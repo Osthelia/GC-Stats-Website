@@ -3821,6 +3821,9 @@
         "addSuccess": "تمت إضافة المشارك.",
         "updateSuccess": "تم تحديث المشارك.",
         "removeSuccess": "تمت إزالة المشارك.",
+        "disqualifiedBadge": "مستبعد",
+        "disqualifiedHint": "مخفي من جداول البطولة وقوائم الفرق والتوقعات. تبقى مبارياته وتُحتسب لخصومه.",
+        "fieldDisqualified": "مستبعد من البطولة",
         "error": {
           "required": "هذا الحقل مطلوب.",
           "tooLong": "طويل جدًا.",

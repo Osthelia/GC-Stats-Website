@@ -14,11 +14,17 @@ import { medianBuchholz, type HeadToHeadRecord } from "@osthelia/bracket-engine"
 
 /**
  * Median-Buchholz in hundredths, like the stored Buchholz: every opponent's current wins, counted once per match
- * against her (a rematch counts twice), without the best and the worst opponent. A bye is no opponent.
+ * against that opponent (a rematch counts twice), without the best and the worst opponent. A bye is no opponent, and neither is
+ * an opponent `isOpponent` refuses (a disqualified team).
  */
-export function buchholzMedianOf(meetings: ReadonlyMap<string, HeadToHeadRecord> | undefined, winsOf: (entrantId: number) => number): number {
+export function buchholzMedianOf(
+  meetings: ReadonlyMap<string, HeadToHeadRecord> | undefined,
+  winsOf: (entrantId: number) => number,
+  isOpponent: (entrantId: number) => boolean = () => true,
+): number {
   const opponentWins: number[] = [];
   for (const [opponentId, meeting] of meetings ?? []) {
+    if (!isOpponent(Number(opponentId))) continue;
     for (let i = 0; i < meeting.wins + meeting.losses; i++) opponentWins.push(winsOf(Number(opponentId)));
   }
   return medianBuchholz(opponentWins) * 100;

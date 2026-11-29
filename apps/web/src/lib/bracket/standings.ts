@@ -16,7 +16,7 @@ import { createSwissStandings, createRoundRobinStandings, type HeadToHeadRecord,
 import { listMatchMapResults, type MatchMapResult, type Tx } from "./repository";
 import { countsForStageScope, parseGroupConfig, type GroupContainerConfig } from "./config-types";
 import { computeContainerPoints } from "./points";
-import { recordsFromMatches } from "./group-progression";
+import { disqualifiedEntrantIds, recordsFromMatches } from "./group-progression";
 import { buchholzMedianOf } from "./median-buchholz";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -139,8 +139,10 @@ export async function computeContainerStandings(game: GameSlug, tx: Tx, containe
     loadGroupRecords(game, tx, containerIds),
   ]);
   const storedById = new Map(storedEntries.map((e) => [e.entrantId, e]));
+  // A disqualified team is left out of the table. Its matches still count for its opponents.
+  const disqualified = await disqualifiedEntrantIds(game, tx, [...storedById.keys(), ...matchRecord.keys()]);
   // Cross-group play: the table is its pinned teams only, whoever else played the counted matches.
-  const entrantIds = pinnedOnly ? [...storedById.keys()] : [...new Set([...storedById.keys(), ...matchRecord.keys()])];
+  const entrantIds = (pinnedOnly ? [...storedById.keys()] : [...new Set([...storedById.keys(), ...matchRecord.keys()])]).filter((id) => !disqualified.has(id));
 
   // A team's current wins, a bye counting as one, as the table shows them.
   const winsOf = (entrantId: number) => (matchRecord.get(entrantId)?.wins ?? 0) + (storedById.get(entrantId)?.hadBye ? 1 : 0);
@@ -156,7 +158,7 @@ export async function computeContainerStandings(game: GameSlug, tx: Tx, containe
       losses: record.losses,
       buchholz: stored?.buchholz ?? 0,
       // Median-Buchholz from the counted matches each time (median-buchholz.ts), nothing is stored.
-      ...(config.type === "swiss" ? { buchholzMedian: buchholzMedianOf(records.meetings.get(entrantId), winsOf) } : {}),
+      ...(config.type === "swiss" ? { buchholzMedian: buchholzMedianOf(records.meetings.get(entrantId), winsOf, (id) => !disqualified.has(id)) } : {}),
       roundDiff: maps.roundWins - maps.roundLosses,
       mapDiff: maps.mapWins - maps.mapLosses,
       meetings: records.meetings.get(entrantId),

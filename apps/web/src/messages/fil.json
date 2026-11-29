@@ -3825,6 +3825,9 @@
         "addSuccess": "Naidagdag ang entrant.",
         "updateSuccess": "Na-update ang entrant.",
         "removeSuccess": "Naalis ang entrant.",
+        "disqualifiedBadge": "Disqualified",
+        "disqualifiedHint": "Nakatago sa mga table, listahan ng koponan at pick'em ng torneo. Nananatili ang mga laban nito at binibilang para sa mga kalaban.",
+        "fieldDisqualified": "Disqualified sa torneo",
         "error": {
           "required": "Kinakailangan ang field na ito.",
           "tooLong": "Masyadong mahaba.",

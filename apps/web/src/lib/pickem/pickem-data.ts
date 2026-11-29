@@ -217,8 +217,11 @@ export async function getPickFormData(game: GameSlug, userId: string, stageId: n
         .from(groupEntries)
         .where(inArray(groupEntries.containerId, groupContainerRows.map((c) => c.id)))
     : [];
+  // A disqualified team can't be picked: it is left out of every group's table.
+  const disqualified = new Set(editorData.entrants.filter((e) => e.disqualified).map((e) => e.id));
   const entrantIdsByContainer = new Map<number, number[]>();
   for (const row of groupEntryRows) {
+    if (disqualified.has(row.entrantId)) continue;
     const list = entrantIdsByContainer.get(row.containerId) ?? [];
     list.push(row.entrantId);
     entrantIdsByContainer.set(row.containerId, list);
@@ -331,8 +334,11 @@ export async function saveStagePicks(game: GameSlug, userId: string, stageId: nu
   const groupEntryRows = groupContainerIds.length
     ? await db.select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId }).from(groupEntries).where(inArray(groupEntries.containerId, groupContainerIds))
     : [];
+  // Same teams as the pick form: a disqualified team is not part of the table to predict.
+  const disqualified = new Set(editorData.entrants.filter((e) => e.disqualified).map((e) => e.id));
   const entrantIdsByContainer = new Map<number, number[]>();
   for (const row of groupEntryRows) {
+    if (disqualified.has(row.entrantId)) continue;
     const list = entrantIdsByContainer.get(row.containerId) ?? [];
     list.push(row.entrantId);
     entrantIdsByContainer.set(row.containerId, list);

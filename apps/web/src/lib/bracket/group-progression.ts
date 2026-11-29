@@ -66,9 +66,31 @@ async function buildSwissHistory(game: GameSlug, tx: Tx, containerId: number): P
     .select()
     .from(matches)
     .where(and(eq(matches.containerId, containerId), eq(matches.status, "completed")));
+  const disqualified = await disqualifiedEntrantIds(game, tx, rows.flatMap((r) => [r.entrantAId, r.entrantBId]));
+  // A match against a disqualified team is a win, but that team is no opponent: like a bye, it adds nothing to a Buchholz.
   return rows
-    .filter((r) => r.entrantAId !== null && r.entrantBId !== null)
+    .filter((r) => r.entrantAId !== null && r.entrantBId !== null && !disqualified.has(r.entrantAId) && !disqualified.has(r.entrantBId))
     .map((r) => ({ round: r.round, aId: String(r.entrantAId), bId: String(r.entrantBId) }));
+}
+
+/** The entrants among `ids` that are disqualified from their tournament. */
+export async function disqualifiedEntrantIds(game: GameSlug, tx: Tx, ids: readonly (number | null)[]): Promise<Set<number>> {
+  const { entrants } = gameTables(game);
+  const unique = [...new Set(ids.filter((id): id is number => id !== null))];
+  if (unique.length === 0) return new Set();
+  const rows = await tx.select({ id: entrants.id }).from(entrants).where(and(inArray(entrants.id, unique), eq(entrants.disqualified, true)));
+  return new Set(rows.map((r) => r.id));
+}
+
+/** Refreshes the stored Buchholz of every group of a tournament, after an entrant was disqualified or reinstated. */
+export async function recomputeTournamentBuchholz(game: GameSlug, tx: Tx, tournamentId: number): Promise<void> {
+  const { stageContainers, stages } = gameTables(game);
+  const groups = await tx
+    .select({ id: stageContainers.id })
+    .from(stageContainers)
+    .innerJoin(stages, eq(stages.id, stageContainers.stageId))
+    .where(and(eq(stages.tournamentId, tournamentId), eq(stageContainers.containerType, "group")));
+  for (const group of groups) await recomputeAndStoreBuchholz(game, tx, group.id);
 }
 
 async function recomputeAndStoreBuchholz(game: GameSlug, tx: Tx, containerId: number): Promise<void> {

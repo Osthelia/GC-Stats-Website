@@ -51,7 +51,7 @@ export type StageEditorData = {
   containers: EditorContainer[];
   matches: EditorMatch[];
   edges: EditorEdge[];
-  entrants: { id: number; displayName: string; seed: number | null; teamId: number | null }[];
+  entrants: { id: number; displayName: string; seed: number | null; teamId: number | null; disqualified: boolean }[];
 };
 
 // Cached per request: generateMetadata and the page both read it.
@@ -69,7 +69,7 @@ export const getStageEditorData = cache(async (game: GameSlug, stageId: number):
     db.select().from(bracketEdges).where(inArray(bracketEdges.fromMatchId, stageMatchIds)),
     db.select().from(matchSeeds).where(inArray(matchSeeds.matchId, stageMatchIds)),
     db
-      .select({ id: entrants.id, displayName: entrants.displayName, seed: entrants.seed, teamId: entrants.teamId })
+      .select({ id: entrants.id, displayName: entrants.displayName, seed: entrants.seed, teamId: entrants.teamId, disqualified: entrants.disqualified })
       .from(entrants)
       .where(inArray(entrants.tournamentId, stageTournamentId))
       .orderBy(asc(entrants.seed)),

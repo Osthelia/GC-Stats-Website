@@ -3821,6 +3821,9 @@
         "addSuccess": "出場チームを追加しました。",
         "updateSuccess": "出場チームを更新しました。",
         "removeSuccess": "出場チームを削除しました。",
+        "disqualifiedBadge": "失格",
+        "disqualifiedHint": "大会の順位表、チーム一覧、Pick'emから非表示になります。試合は残り、対戦相手の成績に数えられます。",
+        "fieldDisqualified": "大会から失格",
         "error": {
           "required": "この項目は必須です。",
           "tooLong": "長すぎます。",

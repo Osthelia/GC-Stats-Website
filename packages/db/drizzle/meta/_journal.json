@@ -610,6 +610,13 @@
       "when": 1795822249305,
       "tag": "0086_val_person_webhooks",
       "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1795973433791,
+      "tag": "0087_entrants_disqualified",
+      "breakpoints": true
     }
   ]
 }

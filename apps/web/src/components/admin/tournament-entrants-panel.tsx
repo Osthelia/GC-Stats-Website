@@ -135,7 +135,16 @@ export function TournamentEntrantsPanel({ tournamentId, entrants, pointTypeOptio
             {rows.map((entrant) => (
               <TableRow key={entrant.id}>
                 <TableCell className="text-muted-foreground">{entrant.seed ?? "-"}</TableCell>
-                <TableCell className="font-medium">{entrant.displayName}</TableCell>
+                <TableCell className="font-medium">
+                  <span className="flex flex-wrap items-center gap-1.5">
+                    <span className={entrant.disqualified ? "text-muted-foreground line-through" : undefined}>{entrant.displayName}</span>
+                    {entrant.disqualified && (
+                      <Badge variant="outline" className="border-destructive/30 bg-destructive/10 text-[10px] text-destructive" title={t("disqualifiedHint")}>
+                        {t("disqualifiedBadge")}
+                      </Badge>
+                    )}
+                  </span>
+                </TableCell>
                 <TableCell>
                   <Badge variant="outline" className={entrant.kind === "team" ? "border-sky-400/20 bg-sky-400/10 text-sky-300" : "border-amber-400/20 bg-amber-400/10 text-amber-300"}>
                     {t(entrant.kind === "team" ? "kindTeam" : "kindPlaceholder")}

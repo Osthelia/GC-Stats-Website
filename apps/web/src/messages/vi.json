@@ -3825,6 +3825,9 @@
         "addSuccess": "Đã thêm đội tham gia.",
         "updateSuccess": "Đã cập nhật đội tham gia.",
         "removeSuccess": "Đã gỡ đội tham gia.",
+        "disqualifiedBadge": "Bị truất quyền",
+        "disqualifiedHint": "Ẩn khỏi bảng xếp hạng, danh sách đội và pick'em của giải. Các trận đấu vẫn giữ và được tính cho đối thủ.",
+        "fieldDisqualified": "Bị truất quyền khỏi giải",
         "error": {
           "required": "Trường này là bắt buộc.",
           "tooLong": "Quá dài.",

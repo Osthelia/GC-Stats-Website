@@ -3825,6 +3825,9 @@
         "addSuccess": "參賽方已新增。",
         "updateSuccess": "參賽方已更新。",
         "removeSuccess": "參賽方已移除。",
+        "disqualifiedBadge": "已取消資格",
+        "disqualifiedHint": "在賽事的積分表、隊伍列表與競猜中隱藏。其比賽保留，並計入對手成績。",
+        "fieldDisqualified": "已被取消賽事資格",
         "error": {
           "required": "此欄位為必填項。",
           "tooLong": "內容過長。",

@@ -3825,6 +3825,9 @@
         "addSuccess": "Peserta ditambahkan.",
         "updateSuccess": "Peserta diperbarui.",
         "removeSuccess": "Peserta dihapus.",
+        "disqualifiedBadge": "Didiskualifikasi",
+        "disqualifiedHint": "Disembunyikan dari tabel, daftar tim, dan pick'em turnamen. Pertandingannya tetap dan dihitung untuk lawannya.",
+        "fieldDisqualified": "Didiskualifikasi dari turnamen",
         "error": {
           "required": "Kolom ini wajib diisi.",
           "tooLong": "Terlalu panjang.",

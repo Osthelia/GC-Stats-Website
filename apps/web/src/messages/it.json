@@ -3825,6 +3825,9 @@
         "addSuccess": "Partecipante aggiunto.",
         "updateSuccess": "Partecipante aggiornato.",
         "removeSuccess": "Partecipante rimosso.",
+        "disqualifiedBadge": "Squalificato",
+        "disqualifiedHint": "Nascosto da classifiche, elenchi squadre e pick'em del torneo. Le sue partite restano e contano per gli avversari.",
+        "fieldDisqualified": "Squalificato dal torneo",
         "error": {
           "required": "Questo campo è obbligatorio.",
           "tooLong": "Troppo lungo.",

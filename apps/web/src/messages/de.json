@@ -3821,6 +3821,9 @@
         "addSuccess": "Teilnehmer hinzugefügt.",
         "updateSuccess": "Teilnehmer aktualisiert.",
         "removeSuccess": "Teilnehmer entfernt.",
+        "disqualifiedBadge": "Disqualifiziert",
+        "disqualifiedHint": "Aus den Tabellen, Teamlisten und dem Pick'em des Turniers ausgeblendet. Die Matches bleiben und zählen für die Gegner.",
+        "fieldDisqualified": "Vom Turnier disqualifiziert",
         "error": {
           "required": "Dieses Feld ist erforderlich.",
           "tooLong": "Zu lang.",

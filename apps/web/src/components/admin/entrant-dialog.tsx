@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FormField } from "@/components/admin/form-field";
+import { SwitchRow } from "@/components/admin/switch-row";
 import { TeamPicker } from "@/components/admin/team-picker";
 import { TournamentPicker } from "@/components/admin/tournament-picker";
 import { addEntrant, updateEntrant, type EntrantFieldErrors, type EntrantInput } from "@/actions/admin-tournament-entrants";
@@ -32,10 +33,11 @@ type FormState = {
   qualificationMode: QualificationMode;
   qualificationTournament: { id: number; name: string } | null;
   qualificationPointTypeId: string;
+  disqualified: boolean;
 };
 
 function emptyState(): FormState {
-  return { kind: "team", team: null, displayName: "", seed: "", qualificationMode: "auto", qualificationTournament: null, qualificationPointTypeId: "" };
+  return { kind: "team", team: null, displayName: "", seed: "", qualificationMode: "auto", qualificationTournament: null, qualificationPointTypeId: "", disqualified: false };
 }
 
 function modeFromEntrant(entrant: AdminEntrantRow): QualificationMode {
@@ -55,6 +57,7 @@ function stateFromEntrant(entrant: AdminEntrantRow): FormState {
         ? { id: entrant.qualificationSourceTournamentId, name: entrant.qualificationSource.tournamentName }
         : null,
     qualificationPointTypeId: entrant.qualificationSourcePointTypeId !== null ? String(entrant.qualificationSourcePointTypeId) : "",
+    disqualified: entrant.disqualified,
   };
 }
 
@@ -97,6 +100,8 @@ export function EntrantDialog({
       qualificationMode: form.qualificationMode,
       qualificationTournamentId: form.qualificationMode === "tournament" ? (form.qualificationTournament?.id ?? null) : null,
       qualificationPointTypeId: form.qualificationMode === "points" && form.qualificationPointTypeId ? Number(form.qualificationPointTypeId) : null,
+      // Only an existing entrant can be disqualified.
+      ...(entrant ? { disqualified: form.disqualified } : {}),
     };
     startTransition(async () => {
       const result = entrant ? await updateEntrant(game, entrant.id, tournamentId, input) : await addEntrant(game, tournamentId, input);
@@ -198,6 +203,17 @@ export function EntrantDialog({
                 </SelectContent>
               </Select>
             </FormField>
+          )}
+
+          {entrant && (
+            <SwitchRow
+              id="en-disqualified"
+              label={t("fieldDisqualified")}
+              description={t("disqualifiedHint")}
+              checked={form.disqualified}
+              onChange={(v) => set("disqualified", v)}
+              disabled={isPending}
+            />
           )}
         </div>
 

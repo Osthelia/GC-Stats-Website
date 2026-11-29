@@ -3821,6 +3821,9 @@
         "addSuccess": "참가팀이 추가되었습니다.",
         "updateSuccess": "참가팀이 수정되었습니다.",
         "removeSuccess": "참가팀이 제거되었습니다.",
+        "disqualifiedBadge": "실격",
+        "disqualifiedHint": "대회 순위표, 팀 목록, 픽뎀에서 숨겨집니다. 경기는 그대로 남고 상대 팀 기록에 반영됩니다.",
+        "fieldDisqualified": "대회에서 실격",
         "error": {
           "required": "필수 항목입니다.",
           "tooLong": "너무 깁니다.",

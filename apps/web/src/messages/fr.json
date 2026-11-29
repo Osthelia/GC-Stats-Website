@@ -3825,6 +3825,9 @@
         "addSuccess": "Entrant ajouté.",
         "updateSuccess": "Entrant mis à jour.",
         "removeSuccess": "Entrant retiré.",
+        "disqualifiedBadge": "Disqualifiée",
+        "disqualifiedHint": "Masquée des classements, listes d'équipes et pick'em du tournoi. Ses matchs restent et comptent pour ses adversaires.",
+        "fieldDisqualified": "Disqualifiée du tournoi",
         "error": {
           "required": "Ce champ est requis.",
           "tooLong": "Trop long.",

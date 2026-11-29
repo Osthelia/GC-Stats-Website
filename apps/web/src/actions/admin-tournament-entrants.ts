@@ -18,6 +18,7 @@ import { requireActorPermission } from "@/lib/rbac";
 import { logActivity, diffChanges, type ActivityChanges, type ActivityLogClient } from "@/lib/activity-log";
 import { searchTournamentsQuery, type TournamentPickerResult } from "@/lib/tournament-search";
 import { QUALIFICATION_MODES, type QualificationMode } from "@/lib/entrant-qualification-source";
+import { recomputeTournamentBuchholz } from "@/lib/bracket/group-progression";
 import type { GameSlug } from "@gc-stats/db/game";
 
 async function requireTournamentsActor(game: GameSlug): Promise<string> {
@@ -44,6 +45,12 @@ export type EntrantInput = {
   qualificationTournamentId: number | null;
   /** Required when the mode is "points". */
   qualificationPointTypeId: number | null;
+  /**
+   * Disqualified from the whole tournament (edit only, a new entrant never is). Its matches stay as they were played
+   * and a win against it still counts, but it is hidden from the tournament's tables, team lists and pick'em, and no
+   * longer counts as an opponent in anyone's Buchholz.
+   */
+  disqualified?: boolean;
 };
 
 export async function searchSourceTournaments(game: GameSlug, query: string): Promise<TournamentPickerResult[]> {
@@ -157,9 +164,18 @@ export async function updateEntrant(game: GameSlug, id: number, tournamentId: nu
   const fieldErrors = await validateEntrant(game, tournamentId, input, id);
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
-  const values = { kind: input.kind, teamId: input.kind === "team" ? input.teamId : null, displayName: input.displayName.trim(), seed: input.seed, ...qualificationColumns(input) };
+  const values = {
+    kind: input.kind,
+    teamId: input.kind === "team" ? input.teamId : null,
+    displayName: input.displayName.trim(),
+    seed: input.seed,
+    ...qualificationColumns(input),
+    disqualified: input.disqualified ?? existingRow.disqualified,
+  };
   await db.transaction(async (tx) => {
     await tx.update(entrants).set(values).where(eq(entrants.id, id));
+    // The stored Buchholz of the tournament's groups counted (or left out) this entrant as an opponent.
+    if (values.disqualified !== existingRow.disqualified) await recomputeTournamentBuchholz(game, tx, tournamentId);
     const changes = diffChanges(existingRow, values);
     if (Object.keys(changes).length > 0) {
       await logEntrantChange(tx, game, tournamentId, actorUserId, `Updated entrant "${values.displayName}" of tournament #${tournamentId}`, { changes, entrant: { entrantId: id } });

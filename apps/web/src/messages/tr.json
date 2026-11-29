@@ -3821,6 +3821,9 @@
         "addSuccess": "Katılımcı eklendi.",
         "updateSuccess": "Katılımcı güncellendi.",
         "removeSuccess": "Katılımcı kaldırıldı.",
+        "disqualifiedBadge": "Diskalifiye",
+        "disqualifiedHint": "Turnuvanın tablolarında, takım listelerinde ve pick'em'de gizlenir. Maçları kalır ve rakipleri için sayılır.",
+        "fieldDisqualified": "Turnuvadan diskalifiye",
         "error": {
           "required": "Bu alan zorunludur.",
           "tooLong": "Çok uzun.",

@@ -3821,6 +3821,9 @@
         "addSuccess": "Uczestnik dodany.",
         "updateSuccess": "Uczestnik zaktualizowany.",
         "removeSuccess": "Uczestnik usunięty.",
+        "disqualifiedBadge": "Zdyskwalifikowana",
+        "disqualifiedHint": "Ukryta w tabelach, listach drużyn i pick'emie turnieju. Jej mecze zostają i liczą się dla rywali.",
+        "fieldDisqualified": "Zdyskwalifikowana z turnieju",
         "error": {
           "required": "To pole jest wymagane.",
           "tooLong": "Za długie.",

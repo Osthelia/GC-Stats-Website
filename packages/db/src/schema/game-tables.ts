@@ -314,6 +314,9 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
     qualificationSourcePointTypeId: bigint("qualification_source_point_type_id", { mode: "number" }).references(() => pointTypes.id, { onDelete: "set null" }),
     // Secret of the team's public veto link, valid for the whole tournament.
     vetoToken: text("veto_token").unique(),
+    // Disqualified from the whole tournament: hidden from its tables, team lists and pick'em, never counted as an
+    // opponent in a Buchholz. Its matches stay, and a win against it still counts as a win.
+    disqualified: boolean("disqualified").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   }, (t) => [
     index(`${p}_entrants_tournament_id_idx`).on(t.tournamentId),
