@@ -4050,6 +4050,7 @@
           "options": {
             "points": "Pontos",
             "buchholz": "Buchholz",
+            "buchholz_median": "Buchholz mediano",
             "map_diff": "Diferença de mapas",
             "game_diff": "Diferença de jogos",
             "round_diff": "Diferença de rounds",

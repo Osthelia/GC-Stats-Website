@@ -4054,6 +4054,7 @@
           "options": {
             "points": "Poin",
             "buchholz": "Buchholz",
+            "buchholz_median": "Buchholz median",
             "map_diff": "Selisih map",
             "game_diff": "Selisih game",
             "round_diff": "Selisih ronde",

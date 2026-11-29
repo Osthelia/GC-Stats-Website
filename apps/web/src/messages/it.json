@@ -4054,6 +4054,7 @@
           "options": {
             "points": "Punti",
             "buchholz": "Buchholz",
+            "buchholz_median": "Buchholz mediano",
             "map_diff": "Differenza mappe",
             "game_diff": "Differenza partite",
             "round_diff": "Differenza round",

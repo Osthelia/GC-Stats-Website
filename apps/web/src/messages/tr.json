@@ -4050,6 +4050,7 @@
           "options": {
             "points": "Puan",
             "buchholz": "Buchholz",
+            "buchholz_median": "Medyan Buchholz",
             "map_diff": "Harita farkı",
             "game_diff": "Oyun farkı",
             "round_diff": "Raunt farkı",

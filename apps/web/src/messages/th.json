@@ -4050,6 +4050,7 @@
           "options": {
             "points": "คะแนน",
             "buchholz": "Buchholz",
+            "buchholz_median": "Buchholz แบบมัธยฐาน",
             "map_diff": "ผลต่างแมพ",
             "game_diff": "ผลต่างเกม",
             "round_diff": "ผลต่างรอบ",

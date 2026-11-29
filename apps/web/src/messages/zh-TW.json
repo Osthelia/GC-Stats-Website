@@ -4054,6 +4054,7 @@
           "options": {
             "points": "積分",
             "buchholz": "Buchholz",
+            "buchholz_median": "中位布赫霍爾茲分",
             "map_diff": "地圖差",
             "game_diff": "對局差",
             "round_diff": "回合差",

@@ -4050,6 +4050,7 @@
           "options": {
             "points": "포인트",
             "buchholz": "Buchholz",
+            "buchholz_median": "메디안 부흐홀츠",
             "map_diff": "맵 득실",
             "game_diff": "게임 득실",
             "round_diff": "라운드 득실",

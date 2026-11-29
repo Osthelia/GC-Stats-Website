@@ -4050,6 +4050,7 @@
           "options": {
             "points": "النقاط",
             "buchholz": "Buchholz",
+            "buchholz_median": "بوخهولز الوسيط",
             "map_diff": "فارق الخرائط",
             "game_diff": "فارق الألعاب",
             "round_diff": "فارق الجولات",

@@ -4050,6 +4050,7 @@
           "options": {
             "points": "ポイント",
             "buchholz": "Buchholz",
+            "buchholz_median": "メディアン・ブッフホルツ",
             "map_diff": "マップ差",
             "game_diff": "ゲーム差",
             "round_diff": "ラウンド差",

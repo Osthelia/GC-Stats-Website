@@ -17,6 +17,7 @@ import { listMatchMapResults, type MatchMapResult, type Tx } from "./repository"
 import { countsForStageScope, parseGroupConfig, type GroupContainerConfig } from "./config-types";
 import { computeContainerPoints } from "./points";
 import { recordsFromMatches } from "./group-progression";
+import { buchholzMedianOf } from "./median-buchholz";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export type GroupStandingsEntry = RankedStandingsEntry & { mapWins: number; mapLosses: number; roundWins: number; roundLosses: number };
@@ -141,6 +142,9 @@ export async function computeContainerStandings(game: GameSlug, tx: Tx, containe
   // Cross-group play: the table is its pinned teams only, whoever else played the counted matches.
   const entrantIds = pinnedOnly ? [...storedById.keys()] : [...new Set([...storedById.keys(), ...matchRecord.keys()])];
 
+  // A team's current wins, a bye counting as one, as the table shows them.
+  const winsOf = (entrantId: number) => (matchRecord.get(entrantId)?.wins ?? 0) + (storedById.get(entrantId)?.hadBye ? 1 : 0);
+
   const dtos: StandingsEntry[] = entrantIds.map((entrantId) => {
     const stored = storedById.get(entrantId);
     const record = matchRecord.get(entrantId) ?? { wins: 0, losses: 0 };
@@ -151,6 +155,8 @@ export async function computeContainerStandings(game: GameSlug, tx: Tx, containe
       wins: record.wins + (stored?.hadBye ? 1 : 0),
       losses: record.losses,
       buchholz: stored?.buchholz ?? 0,
+      // Median-Buchholz from the counted matches each time (median-buchholz.ts), nothing is stored.
+      ...(config.type === "swiss" ? { buchholzMedian: buchholzMedianOf(records.meetings.get(entrantId), winsOf) } : {}),
       roundDiff: maps.roundWins - maps.roundLosses,
       mapDiff: maps.mapWins - maps.mapLosses,
       meetings: records.meetings.get(entrantId),

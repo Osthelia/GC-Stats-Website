@@ -4054,6 +4054,7 @@
           "options": {
             "points": "Puntos",
             "buchholz": "Buchholz",
+            "buchholz_median": "Median Buchholz",
             "map_diff": "Diperensya ng map",
             "game_diff": "Diperensya ng laro",
             "round_diff": "Diperensya ng round",
