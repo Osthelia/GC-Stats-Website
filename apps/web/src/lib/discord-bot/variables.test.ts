@@ -74,21 +74,21 @@ describe("buildAlertFields", () => {
 });
 
 describe("buildAlertImages", () => {
-  it("prefixes the splash art with the base url", () => {
+  it("keeps the CDN splash art as is", () => {
     const images = buildAlertImages("finished", sampleMatch("finished"), undefined, "https://x.test");
-    expect(images.map1).toBe("https://x.test/valorant/maps/splash/ascent.webp");
+    expect(images.map1).toBe("https://cdn.osthelia.org/valorant/maps/icon/ascent.webp");
     expect(images.map4).toBeNull();
-    expect(images.veto7).toBe("https://x.test/valorant/maps/splash/sunset.webp");
+    expect(images.veto7).toBe("https://cdn.osthelia.org/valorant/maps/icon/sunset.webp");
   });
 
   it("falls back to the agent icon when the mvp has no picture", () => {
     const images = buildAlertImages("finished", sampleMatch("finished"), undefined, "");
-    expect(images.mvp).toBe("/valorant/agents/reyna.webp");
-    expect(images.mvpAgent).toBe("/valorant/agents/reyna.webp");
+    expect(images.mvp).toBe("https://cdn.osthelia.org/valorant/agents/icon/reyna.webp");
+    expect(images.mvpAgent).toBe("https://cdn.osthelia.org/valorant/agents/icon/reyna.webp");
   });
 
   it("uses the HD splash of the current map of a live match", () => {
-    expect(buildAlertImages("live", sampleMatch("live"), undefined, "").mapCurrent).toBe("/valorant/maps/splash-hd/sunset.webp");
+    expect(buildAlertImages("live", sampleMatch("live"), undefined, "").mapCurrent).toBe("https://cdn.osthelia.org/valorant/maps/artwork/sunset.webp");
   });
 
   it("has no mvp image for a live match", () => {

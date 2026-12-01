@@ -83,16 +83,19 @@ function teamMvpOf(kind: AlertKind, match: AlertMatch, side: "a" | "b", map?: Al
   return side === "a" ? match.mvpA : match.mvpB;
 }
 
+/** CDN art is already absolute, only the site assets take the base. */
+const withBase = (baseUrl: string, path: string) => (path.startsWith("/") ? `${baseUrl}${path}` : path);
+
 /** Pictures a template can show, by image source. `baseUrl` prefixes the site assets (empty in the browser). */
 export function buildAlertImages(kind: AlertKind, match: AlertMatch, map: AlertMap | undefined, baseUrl: string): Record<string, string | null> {
   const splash = (mapName: string | null | undefined, hd = false) => {
     const path = (hd ? mapSplashHdUrl : mapSplashUrl)(mapName ?? null);
-    return path ? `${baseUrl}${path}` : null;
+    return path ? withBase(baseUrl, path) : null;
   };
   const sortedMaps = [...match.maps].sort((a, b) => a.order - b.order);
   const sortedVetos = [...match.vetos].sort((a, b) => a.order - b.order);
   const mvp = mvpOf(kind, match, map);
-  const agent = mvp?.agentName ? `${baseUrl}${agentIconUrl(mvp.agentName)}` : null;
+  const agent = mvp?.agentName ? withBase(baseUrl, agentIconUrl(mvp.agentName)) : null;
   return {
     teamA: match.logoA,
     teamB: match.logoB,

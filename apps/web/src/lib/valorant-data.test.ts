@@ -6,7 +6,7 @@ import { VALORANT_MAP_KEYS, VALORANT_MINIMAPS, isValorantMapKey } from "./valora
 describe("valorant agents", () => {
   it("slugifies KAY/O", () => {
     expect(agentSlug("KAY/O")).toBe("kayo");
-    expect(agentIconUrl("Jett")).toBe("/valorant/agents/jett.webp");
+    expect(agentIconUrl("Jett")).toBe("https://cdn.osthelia.org/valorant/agents/icon/jett.webp");
   });
 
   it("gives every agent a role", () => {
@@ -16,8 +16,8 @@ describe("valorant agents", () => {
 
 describe("valorant maps", () => {
   it("returns splash urls for the pool", () => {
-    expect(mapSplashUrl("Ascent")).toBe("/valorant/maps/splash/ascent.webp");
-    expect(mapSplashHdUrl("Ascent")).toBe("/valorant/maps/splash-hd/ascent.webp");
+    expect(mapSplashUrl("Ascent")).toBe("https://cdn.osthelia.org/valorant/maps/icon/ascent.webp");
+    expect(mapSplashHdUrl("Ascent")).toBe("https://cdn.osthelia.org/valorant/maps/artwork/ascent.webp");
   });
 
   it("returns null for unknown, empty or sentinel maps", () => {

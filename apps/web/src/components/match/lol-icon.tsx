@@ -17,6 +17,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { cdnUrl } from "@/lib/cdn";
 import type { LeagueRole } from "@gc-stats/lol-stats-engine/lanes";
 
 type Props = {
@@ -72,11 +73,11 @@ export function LolIcon({ kind, url, name, size }: Props) {
   );
 }
 
-const LANE_ICON_NAMES: Record<LeagueRole, string> = { TOP: "Top", JUNGLE: "Jungle", MIDDLE: "Middle", BOTTOM: "Bottom", UTILITY: "Support" };
+const LANE_ICON_NAMES: Record<LeagueRole, string> = { TOP: "top", JUNGLE: "jungle", MIDDLE: "middle", BOTTOM: "bottom", UTILITY: "support" };
 
-/** The icon of a lane (TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY), from public/lol/roles. */
+/** The icon of a lane (TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY), from the CDN. */
 export function laneIconUrl(lane: LeagueRole): string {
-  return `/lol/roles/${LANE_ICON_NAMES[lane]}_icon.png`;
+  return cdnUrl(`lol/roles/${LANE_ICON_NAMES[lane]}_icon.webp`);
 }
 
 /** The lane icons of a League player (Top to Support), each with the lane name as tooltip. Renders nothing for a player without a lane. */

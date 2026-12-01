@@ -9,6 +9,8 @@
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
+import { cdnUrl } from "@/lib/cdn";
+
 export const VALORANT_AGENTS = [
   "Astra",
   "Breach",
@@ -59,7 +61,7 @@ export function agentSlug(agentName: string): string {
 }
 
 export function agentIconUrl(agentName: string): string {
-  return `/valorant/agents/${agentSlug(agentName)}.webp`;
+  return cdnUrl(`valorant/agents/icon/${agentSlug(agentName)}.webp`);
 }
 
 // Rounds fetched before the V1 naming fix stored Riot's `roundResultCode` instead of its label.
@@ -74,5 +76,5 @@ const LEGACY_WIN_TYPE_KEYS: Record<string, string> = {
 export function winTypeIconUrl(winType: string | null): string {
   const raw = winType ? winType.replace(/ /g, "_").toLowerCase() : "round_timer_expired";
   const key = LEGACY_WIN_TYPE_KEYS[raw] ?? raw;
-  return `/valorant/wins/${key}.webp`;
+  return cdnUrl(`valorant/wins/${key}.webp`);
 }
