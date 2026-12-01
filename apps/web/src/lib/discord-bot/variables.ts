@@ -20,7 +20,17 @@ export type AlertMvp = { handle: string; acs: number; imageUrl: string | null; a
 // `by` is the team that made the veto, `side` the side chosen on the map (picks and decider).
 export type AlertVeto = { order: number; type: string; mapName: string; by: "a" | "b" | null; side: "atk" | "def" | null };
 
-export type AlertMap = { id: number; order: number; mapName: string | null; scoreA: number | null; scoreB: number | null; isCompleted: boolean; mvp: AlertMvp | null; mvpA: AlertMvp | null; mvpB: AlertMvp | null };
+export type AlertMap = {
+  id: number;
+  order: number;
+  mapName: string | null;
+  scoreA: number | null;
+  scoreB: number | null;
+  isCompleted: boolean;
+  mvp: AlertMvp | null;
+  mvpA: AlertMvp | null;
+  mvpB: AlertMvp | null;
+};
 
 export type AlertMatch = {
   id: number;
@@ -113,7 +123,8 @@ export function buildAlertFields(kind: AlertKind, match: AlertMatch, t: Translat
 
   const mapLabel = (m: AlertMap) => `${m.mapName ?? t("map", { number: m.order })} ${formatScore(m.scoreA, m.scoreB)}`;
   const teamName = (side: "a" | "b" | null) => (side === "a" ? match.nameA : side === "b" ? match.nameB : "");
-  const vetoLabel = (v: AlertVeto) => (v.type === "decider" ? t("vetoDecider", { map: v.mapName }) : t(v.type === "ban" ? "vetoBan" : "vetoPick", { team: teamName(v.by), map: v.mapName }));
+  const vetoLabel = (v: AlertVeto) =>
+    v.type === "decider" ? t("vetoDecider", { map: v.mapName }) : t(v.type === "ban" ? "vetoBan" : "vetoPick", { team: teamName(v.by), map: v.mapName });
   const vetoAction = (type: string) => t(type === "ban" ? "actionBan" : type === "pick" ? "actionPick" : "actionDecider");
 
   return {
@@ -177,8 +188,28 @@ const KAIRO: AlertMvp = { handle: "Kairo", acs: 301, imageUrl: null, agentName: 
 
 // Sample match shown by the editor canvas and the server preview.
 export const SAMPLE_MAPS: AlertMap[] = [
-  { id: 1, order: 1, mapName: "Ascent", scoreA: 13, scoreB: 9, isCompleted: true, mvp: NOVA, mvpA: NOVA, mvpB: { handle: "Echo", acs: 241, imageUrl: null, agentName: "Omen" } },
-  { id: 2, order: 2, mapName: "Haven", scoreA: 8, scoreB: 13, isCompleted: true, mvp: KAIRO, mvpA: { handle: "Nova", acs: 233, imageUrl: null, agentName: "Jett" }, mvpB: KAIRO },
+  {
+    id: 1,
+    order: 1,
+    mapName: "Ascent",
+    scoreA: 13,
+    scoreB: 9,
+    isCompleted: true,
+    mvp: NOVA,
+    mvpA: NOVA,
+    mvpB: { handle: "Echo", acs: 241, imageUrl: null, agentName: "Omen" },
+  },
+  {
+    id: 2,
+    order: 2,
+    mapName: "Haven",
+    scoreA: 8,
+    scoreB: 13,
+    isCompleted: true,
+    mvp: KAIRO,
+    mvpA: { handle: "Nova", acs: 233, imageUrl: null, agentName: "Jett" },
+    mvpB: KAIRO,
+  },
   { id: 3, order: 3, mapName: "Sunset", scoreA: null, scoreB: null, isCompleted: false, mvp: null, mvpA: null, mvpB: null },
 ];
 

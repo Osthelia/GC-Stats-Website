@@ -120,9 +120,18 @@ export async function listAdminForumMessages(opts: {
 
 export async function getAdminForumMessageCounts(): Promise<{ visible: number; hidden: number; deleted: number }> {
   const [visible, hidden, deleted] = await Promise.all([
-    db.select({ count: sql<number>`count(*)::int` }).from(forumMessages).where(statusCondition("visible")),
-    db.select({ count: sql<number>`count(*)::int` }).from(forumMessages).where(statusCondition("hidden")),
-    db.select({ count: sql<number>`count(*)::int` }).from(forumMessages).where(statusCondition("deleted")),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(forumMessages)
+      .where(statusCondition("visible")),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(forumMessages)
+      .where(statusCondition("hidden")),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(forumMessages)
+      .where(statusCondition("deleted")),
   ]);
   return { visible: visible[0]?.count ?? 0, hidden: hidden[0]?.count ?? 0, deleted: deleted[0]?.count ?? 0 };
 }

@@ -24,6 +24,5 @@ export function AdminEntityLogo({ src, alt, sizeClassName = "size-6" }: { src: s
     );
   }
 
-  // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt={alt} className={cn("shrink-0 rounded-md border object-contain", sizeClassName)} onError={() => setFailed(true)} />;
 }

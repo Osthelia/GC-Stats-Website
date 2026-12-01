@@ -21,7 +21,15 @@ import { getLeaguepediaLinkStatus, normalizeBasePage } from "@/lib/admin-leaguep
 import { refreshGameList, type GameListError } from "@/lib/leaguepedia-games";
 import { isGameListOnCooldown } from "@/lib/leaguepedia-game-list-cooldown";
 import { getAdminMatch } from "@/lib/admin-matches";
-import { prepareGame, commitGame, type GameLoadMode, type GameRef, type PrepareResult, type CommitResult, type PlayerMapping } from "@/lib/lol-import/fetch-league-game";
+import {
+  prepareGame,
+  commitGame,
+  type GameLoadMode,
+  type GameRef,
+  type PrepareResult,
+  type CommitResult,
+  type PlayerMapping,
+} from "@/lib/lol-import/fetch-league-game";
 import { listPersonAccounts, type PersonAccountSummary } from "@/lib/lol-accounts";
 import { isRiotCluster, type LeagueSide } from "@gc-stats/lol-stats-engine";
 import { findGames, getFindGamesBasis, type FindGamesBasis, type FindGamesInput, type FindGamesResult } from "@/lib/lol-import/find-games";
@@ -90,7 +98,15 @@ export type { FindGamesBasis, FindGamesError, FindGamesIncomplete, FindGamesResu
 export type FindGamesRequest = Pick<FindGamesInput, "cluster" | "start" | "end" | "riotIds">;
 
 export type PrepareGameInput = { game: GameRef; mode: GameLoadMode; gameId: number | null };
-export type CommitGameInput = { mode: GameLoadMode; gameId: number | null; game: GameRef; order: number; entrantIdBySide: Record<LeagueSide, number>; mappings: PlayerMapping[]; roleOverrides: Record<string, string | null> };
+export type CommitGameInput = {
+  mode: GameLoadMode;
+  gameId: number | null;
+  game: GameRef;
+  order: number;
+  entrantIdBySide: Record<LeagueSide, number>;
+  mappings: PlayerMapping[];
+  roleOverrides: Record<string, string | null>;
+};
 
 /** The match, when it exists and belongs to the tournament in the URL. */
 async function matchOfTournament(tournamentId: number, matchId: number) {

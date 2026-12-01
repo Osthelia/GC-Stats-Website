@@ -11,7 +11,21 @@
 
 import { and, count, desc, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { users, roles, userRoles, accounts, authenticators, sessions, sanctions, userReports, organizationAccess, organizations, organizationAccessRoles, organizationRoles, gameTables } from "@gc-stats/db";
+import {
+  users,
+  roles,
+  userRoles,
+  accounts,
+  authenticators,
+  sessions,
+  sanctions,
+  userReports,
+  organizationAccess,
+  organizations,
+  organizationAccessRoles,
+  organizationRoles,
+  gameTables,
+} from "@gc-stats/db";
 import type { AdminUserRole } from "@/lib/admin-users";
 import { getAdminPlayerTeamHistory } from "@/lib/admin-players";
 import { sanctionTeamGame, sanctionTeamName, statusOf, type SanctionStatus, type SanctionType } from "@/lib/admin-sanctions";
@@ -71,7 +85,9 @@ export async function getAdminUserProfile(userId: string): Promise<AdminUserProf
     .from(userRoles)
     .innerJoin(roles, eq(roles.id, userRoles.roleId))
     .where(and(eq(userRoles.userId, userId), eq(roles.scopeType, "global"), isNull(userRoles.scopeId), isNotNull(userRoles.game)));
-  const gameRoles = Object.fromEntries(GAMES.map((game) => [game, gameRoleRows.filter((r) => r.game === game).map(({ id, name, isSuperAdmin }) => ({ id, name, isSuperAdmin }))])) as Record<GameSlug, typeof roleRows>;
+  const gameRoles = Object.fromEntries(
+    GAMES.map((game) => [game, gameRoleRows.filter((r) => r.game === game).map(({ id, name, isSuperAdmin }) => ({ id, name, isSuperAdmin }))]),
+  ) as Record<GameSlug, typeof roleRows>;
 
   return { ...row, socials: (row.socials as Record<string, string>) ?? {}, roles: roleRows, gameRoles };
 }
@@ -93,7 +109,7 @@ export async function getAdminUserLinkedPlayers(userId: string): Promise<AdminUs
       const history = await getAdminPlayerTeamHistory(game, person.id);
       const currentTeams = history.filter((h) => h.isCurrent).map((h) => ({ id: h.teamId, name: h.teamName }));
       return { game, id: person.id, handle: person.handle, currentTeams };
-    })
+    }),
   );
   return perGame.filter((p): p is AdminUserLinkedPlayer => p !== null);
 }
@@ -144,7 +160,16 @@ export type AdminUserSanctionRow = {
 
 export async function listUserSanctions(userId: string, limit = 15): Promise<AdminUserSanctionRow[]> {
   const rows = await db
-    .select({ id: sanctions.id, teamId: sanctions.teamId, teamName: sanctionTeamName(), teamGame: sanctions.game, type: sanctions.type, reason: sanctions.reason, endsAt: sanctions.endsAt, revokedAt: sanctions.revokedAt })
+    .select({
+      id: sanctions.id,
+      teamId: sanctions.teamId,
+      teamName: sanctionTeamName(),
+      teamGame: sanctions.game,
+      type: sanctions.type,
+      reason: sanctions.reason,
+      endsAt: sanctions.endsAt,
+      revokedAt: sanctions.revokedAt,
+    })
     .from(sanctions)
     .where(eq(sanctions.userId, userId))
     .orderBy(desc(sanctions.id))
@@ -201,4 +226,3 @@ export async function getAdminUserAuthMethods(userId: string): Promise<AdminUser
     activeSessionCount: Number(activeSessionCountRows[0]?.activeSessionCount ?? 0),
   };
 }
-

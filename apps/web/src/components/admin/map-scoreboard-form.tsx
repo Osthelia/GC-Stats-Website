@@ -49,7 +49,12 @@ function emptyRow(defaultPersonId: string, handle: string | null = null): Scoreb
 }
 
 // Saved rows when present, then the previous lineup, otherwise one row per starter of the roster.
-function initialRows(stats: AdminMapPlayerStatRow[], entrantId: number, roster: AdminRosterMember[], previousLineup: AdminPreviousLineupPlayer[]): ScoreboardRow[] {
+function initialRows(
+  stats: AdminMapPlayerStatRow[],
+  entrantId: number,
+  roster: AdminRosterMember[],
+  previousLineup: AdminPreviousLineupPlayer[],
+): ScoreboardRow[] {
   const existing = rowsFromExisting(stats, entrantId);
   if (existing.length > 0) return existing;
   if (previousLineup.length > 0) return previousLineup.map((p) => emptyRow(String(p.personId), p.handle));
@@ -274,8 +279,24 @@ export function MapScoreboardForm({
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <TeamScoreboardTable teamName={entrantAName} side="a" roster={rosterA} rows={rowsA} onChange={setRowsA} fieldErrors={fieldErrors} canManage={canManage} />
-          <TeamScoreboardTable teamName={entrantBName} side="b" roster={rosterB} rows={rowsB} onChange={setRowsB} fieldErrors={fieldErrors} canManage={canManage} />
+          <TeamScoreboardTable
+            teamName={entrantAName}
+            side="a"
+            roster={rosterA}
+            rows={rowsA}
+            onChange={setRowsA}
+            fieldErrors={fieldErrors}
+            canManage={canManage}
+          />
+          <TeamScoreboardTable
+            teamName={entrantBName}
+            side="b"
+            roster={rosterB}
+            rows={rowsB}
+            onChange={setRowsB}
+            fieldErrors={fieldErrors}
+            canManage={canManage}
+          />
         </div>
 
         {canManage && (

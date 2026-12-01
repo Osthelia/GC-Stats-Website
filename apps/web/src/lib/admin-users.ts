@@ -45,7 +45,12 @@ export const USERS_PAGE_SIZE = 30;
 // Roles are fetched in a second pass keyed on this page's user ids — the role join
 // produces one row per role, so paginating the joined query directly would cut a
 // user's roles off (or return fewer than PAGE_SIZE distinct users) at the boundary.
-export async function listAdminUsers(opts: { q: string; sort: AdminUserSort; direction: SortDirection; page: number }): Promise<{ rows: AdminUserRow[]; total: number }> {
+export async function listAdminUsers(opts: {
+  q: string;
+  sort: AdminUserSort;
+  direction: SortDirection;
+  page: number;
+}): Promise<{ rows: AdminUserRow[]; total: number }> {
   const { q, sort, direction, page } = opts;
 
   let where;
@@ -66,7 +71,10 @@ export async function listAdminUsers(opts: { q: string; sort: AdminUserSort; dir
       .orderBy(orderBy)
       .limit(USERS_PAGE_SIZE)
       .offset((page - 1) * USERS_PAGE_SIZE),
-    db.select({ total: sql<number>`count(*)` }).from(users).where(where),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(users)
+      .where(where),
   ]);
 
   const byUser = new Map<string, AdminUserRow>(userRows.map((r) => [r.id, { ...r, roles: [] }]));

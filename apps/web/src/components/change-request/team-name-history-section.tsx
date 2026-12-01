@@ -23,7 +23,7 @@ export function TeamNameHistorySection({ entries, onChange }: { entries: TeamNam
   const t = useTranslations("suggestEdit.nameHistory");
 
   const [edits, setEdits] = useState<Record<number, EditState>>(() =>
-    Object.fromEntries(entries.map((e) => [e.id, { isVisible: e.isVisible, deleted: false }]))
+    Object.fromEntries(entries.map((e) => [e.id, { isVisible: e.isVisible, deleted: false }])),
   );
   const [name, setName] = useState("");
   const [since, setSince] = useState("");
@@ -86,7 +86,10 @@ export function TeamNameHistorySection({ entries, onChange }: { entries: TeamNam
         {entries.map((entry) => {
           const edit = edits[entry.id]!;
           return (
-            <div key={entry.id} className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border border-neutral-800 px-3 py-2 ${edit.deleted ? "opacity-40" : ""}`}>
+            <div
+              key={entry.id}
+              className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border border-neutral-800 px-3 py-2 ${edit.deleted ? "opacity-40" : ""}`}
+            >
               <div className="flex flex-wrap items-center gap-2 text-[13.5px]">
                 <span className="font-semibold text-neutral-100">{entry.name}</span>
                 <span className="text-[12px] text-neutral-500">

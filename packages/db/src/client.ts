@@ -23,11 +23,10 @@ type Db = NodePgDatabase<typeof schema>;
 // — without this, every module reload would open a fresh pg.Pool and
 // eventually exhaust Postgres' connection limit.
 declare global {
-  // eslint-disable-next-line no-var
   var __gcStatsDbPool: Pool | undefined;
-  // eslint-disable-next-line no-var
+
   var __gcStatsOpenDataDbPool: Pool | undefined;
-  // eslint-disable-next-line no-var
+
   var __gcsReplica: { pool: Pool; state: ReplicaState } | undefined;
 }
 

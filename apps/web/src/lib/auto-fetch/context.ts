@@ -73,7 +73,10 @@ export async function previousEnds(map: LiveMap, endOf: (apiMatchId: string, sta
     .innerJoin(stages, eq(stages.id, stageContainers.stageId))
     .where(and(eq(stages.id, map.stageId), ne(matches.id, map.matchId), gte(matches.scheduledAt, dayStart), lt(matches.scheduledAt, map.scheduledAt)))
     .orderBy(desc(matches.scheduledAt), desc(matches.id));
-  const ends = await endsOfMatches(earlier.map((m) => m.id), endOf);
+  const ends = await endsOfMatches(
+    earlier.map((m) => m.id),
+    endOf,
+  );
   const finished = earlier.filter((m) => ends.has(m.id));
   if (finished.length === 0) return [];
 
@@ -100,11 +103,19 @@ export async function loadTeamContext(map: LiveMap, entrantId: number, now: Date
   const [lastGame, latest, members, roster] = await Promise.all([
     teamId === null ? new Set<number>() : recentPlayerIds(GAME, teamId, map.mapId, map.scheduledAt, 1),
     teamId === null ? new Set<number>() : recentPlayerIds(GAME, teamId, map.mapId, map.scheduledAt),
-    db.select({ personId: entrantMembers.personId, role: entrantMembers.role, isStarter: entrantMembers.isStarter }).from(entrantMembers).where(eq(entrantMembers.entrantId, entrantId)).orderBy(asc(entrantMembers.id)),
+    db
+      .select({ personId: entrantMembers.personId, role: entrantMembers.role, isStarter: entrantMembers.isStarter })
+      .from(entrantMembers)
+      .where(eq(entrantMembers.entrantId, entrantId))
+      .orderBy(asc(entrantMembers.id)),
     teamId === null
       ? []
       : db
-          .select({ personId: rosterMemberships.personId, role: rosterMemberships.role, joinedOn: sql<string | null>`lower(${rosterMemberships.period})::text` })
+          .select({
+            personId: rosterMemberships.personId,
+            role: rosterMemberships.role,
+            joinedOn: sql<string | null>`lower(${rosterMemberships.period})::text`,
+          })
           .from(rosterMemberships)
           .where(and(eq(rosterMemberships.teamId, teamId), current)),
   ]);
@@ -113,7 +124,10 @@ export async function loadTeamContext(map: LiveMap, entrantId: number, now: Date
   // In this team only, and for less than a year
   const memberIds = roster.map((r) => r.personId);
   const elsewhere = memberIds.length
-    ? await db.select({ personId: rosterMemberships.personId }).from(rosterMemberships).where(and(inArray(rosterMemberships.personId, memberIds), ne(rosterMemberships.teamId, teamId!), current))
+    ? await db
+        .select({ personId: rosterMemberships.personId })
+        .from(rosterMemberships)
+        .where(and(inArray(rosterMemberships.personId, memberIds), ne(rosterMemberships.teamId, teamId!), current))
     : [];
   const busy = new Set(elsewhere.map((r) => r.personId));
   const yearAgo = new Date(now.getTime() - 365 * DAY);
@@ -125,7 +139,14 @@ export async function loadTeamContext(map: LiveMap, entrantId: number, now: Date
   const searchPlayers = [...ordered.filter((id) => eligible.has(id)), ...ordered.filter((id) => !eligible.has(id))].slice(0, SEARCH_PLAYERS_PER_TEAM);
 
   const players = roster.filter((r) => r.role === "player" || r.role === "player-igl" || r.role === "sub");
-  const saneRoster = players.every((r) => r.joinedOn !== null) && isSaneRoster(players.map((r) => new Date(r.joinedOn!)), now) ? new Set(players.map((r) => r.personId)) : null;
+  const saneRoster =
+    players.every((r) => r.joinedOn !== null) &&
+    isSaneRoster(
+      players.map((r) => new Date(r.joinedOn!)),
+      now,
+    )
+      ? new Set(players.map((r) => r.personId))
+      : null;
 
   return { recent: playedLately ? latest : new Set(), saneRoster, searchPlayers, eligible };
 }

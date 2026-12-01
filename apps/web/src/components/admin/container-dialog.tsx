@@ -22,7 +22,15 @@ import { RequiredMark } from "@/components/admin/required-mark";
 import { StageStatusSelect } from "@/components/admin/stage-status-select";
 import { TiebreakerOrder } from "@/components/admin/tiebreaker-order";
 import { createContainer, updateContainer, moveContainerToSet, type ContainerFieldErrors, type ContainerInput } from "@/actions/admin-containers";
-import { EMPTY_POINTS, POINTS_FIELDS, allowedTiebreakers, defaultTiebreakers, parseGroupConfig, usesStageScope, type PointsField } from "@/lib/bracket/config-types";
+import {
+  EMPTY_POINTS,
+  POINTS_FIELDS,
+  allowedTiebreakers,
+  defaultTiebreakers,
+  parseGroupConfig,
+  usesStageScope,
+  type PointsField,
+} from "@/lib/bracket/config-types";
 import type { AdminContainerRow } from "@/lib/admin-tournament-detail";
 import type { StageStatus } from "@/lib/stage-status";
 import { useGame } from "@/lib/use-game";
@@ -51,7 +59,8 @@ type FormState = {
   points: Record<PointsField, string>;
 };
 
-const pointsState = (values: Record<PointsField, number>) => Object.fromEntries(POINTS_FIELDS.map((f) => [f, String(values[f])])) as Record<PointsField, string>;
+const pointsState = (values: Record<PointsField, number>) =>
+  Object.fromEntries(POINTS_FIELDS.map((f) => [f, String(values[f])])) as Record<PointsField, string>;
 
 function emptyState(game: GameSlug, parentId: number | null = null): FormState {
   return {
@@ -125,7 +134,8 @@ export function ContainerDialog({
   }, [open, container, defaultParentId, game]);
 
   // An existing group that has matches and isn't stage-scoped yet: its table would shrink to the pinned teams.
-  const switchesToStageScope = form.stageScope && !!container && container.containerType === "group" && container.matchCount > 0 && !usesStageScope(container.config);
+  const switchesToStageScope =
+    form.stageScope && !!container && container.containerType === "group" && container.matchCount > 0 && !usesStageScope(container.config);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((prev) => ({ ...prev, [key]: value }));
 
@@ -213,7 +223,11 @@ export function ContainerDialog({
           </FormField>
 
           <FormField label={t("fieldContainerType")} htmlFor="ctr-type" required hint={container ? t("fieldContainerTypeChangeHint") : undefined}>
-            <Select items={{ bracket: t("containerTypeBracket"), group: t("containerTypeGroup") }} value={form.containerType} onValueChange={(v) => set("containerType", v as ContainerType)}>
+            <Select
+              items={{ bracket: t("containerTypeBracket"), group: t("containerTypeGroup") }}
+              value={form.containerType}
+              onValueChange={(v) => set("containerType", v as ContainerType)}
+            >
               <SelectTrigger id="ctr-type" className="w-full">
                 <SelectValue />
               </SelectTrigger>
@@ -227,7 +241,13 @@ export function ContainerDialog({
           {form.containerType === "group" && (
             <>
               <FormField label={t("fieldGroupFormat")} htmlFor="ctr-group-format" required>
-                <Select items={{ swiss: t("groupFormatSwiss"), round_robin: t("groupFormatRoundRobin") }} value={form.groupFormat} onValueChange={(v) => setForm((prev) => (prev.groupFormat === v ? prev : { ...prev, groupFormat: v as GroupFormat, tiebreakers: defaultTiebreakers(game) }))}>
+                <Select
+                  items={{ swiss: t("groupFormatSwiss"), round_robin: t("groupFormatRoundRobin") }}
+                  value={form.groupFormat}
+                  onValueChange={(v) =>
+                    setForm((prev) => (prev.groupFormat === v ? prev : { ...prev, groupFormat: v as GroupFormat, tiebreakers: defaultTiebreakers(game) }))
+                  }
+                >
                   <SelectTrigger id="ctr-group-format" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
@@ -241,13 +261,39 @@ export function ContainerDialog({
               {form.groupFormat === "swiss" && (
                 <div className="grid grid-cols-3 gap-4">
                   <FormField label={t("fieldQualifyAtWins")} htmlFor="ctr-qualify" error={err("qualifyAtWins")} hint={t("fieldQualifyAtWinsHint")}>
-                    <Input id="ctr-qualify" type="number" min={1} value={form.qualifyAtWins} onChange={(e) => set("qualifyAtWins", e.target.value)} aria-invalid={!!fieldErrors.qualifyAtWins} />
+                    <Input
+                      id="ctr-qualify"
+                      type="number"
+                      min={1}
+                      value={form.qualifyAtWins}
+                      onChange={(e) => set("qualifyAtWins", e.target.value)}
+                      aria-invalid={!!fieldErrors.qualifyAtWins}
+                    />
                   </FormField>
-                  <FormField label={t("fieldEliminateAtLosses")} htmlFor="ctr-eliminate" error={err("eliminateAtLosses")} hint={t("fieldEliminateAtLossesHint")}>
-                    <Input id="ctr-eliminate" type="number" min={1} value={form.eliminateAtLosses} onChange={(e) => set("eliminateAtLosses", e.target.value)} aria-invalid={!!fieldErrors.eliminateAtLosses} />
+                  <FormField
+                    label={t("fieldEliminateAtLosses")}
+                    htmlFor="ctr-eliminate"
+                    error={err("eliminateAtLosses")}
+                    hint={t("fieldEliminateAtLossesHint")}
+                  >
+                    <Input
+                      id="ctr-eliminate"
+                      type="number"
+                      min={1}
+                      value={form.eliminateAtLosses}
+                      onChange={(e) => set("eliminateAtLosses", e.target.value)}
+                      aria-invalid={!!fieldErrors.eliminateAtLosses}
+                    />
                   </FormField>
                   <FormField label={t("fieldMaxRounds")} htmlFor="ctr-max-rounds" required error={err("maxRounds")}>
-                    <Input id="ctr-max-rounds" type="number" min={1} value={form.maxRounds} onChange={(e) => set("maxRounds", e.target.value)} aria-invalid={!!fieldErrors.maxRounds} />
+                    <Input
+                      id="ctr-max-rounds"
+                      type="number"
+                      min={1}
+                      value={form.maxRounds}
+                      onChange={(e) => set("maxRounds", e.target.value)}
+                      aria-invalid={!!fieldErrors.maxRounds}
+                    />
                   </FormField>
                 </div>
               )}
@@ -259,7 +305,9 @@ export function ContainerDialog({
                     {t("fieldMatchScope")}
                   </label>
                   <p className="text-xs text-muted-foreground">{t("fieldMatchScopeHint")}</p>
-                  {form.stageScope && container && container.groupEntryEntrantIds.length === 0 && <p className="text-xs text-destructive">{t("matchScopeNoTeams")}</p>}
+                  {form.stageScope && container && container.groupEntryEntrantIds.length === 0 && (
+                    <p className="text-xs text-destructive">{t("matchScopeNoTeams")}</p>
+                  )}
                   {switchesToStageScope && <p className="text-xs text-destructive">{t("matchScopeSwitchWarning")}</p>}
                 </div>
               )}
@@ -270,7 +318,12 @@ export function ContainerDialog({
                   <RequiredMark />
                 </p>
                 <p className="text-xs text-muted-foreground">{t("tiebreakerOrder.hint")}</p>
-                <TiebreakerOrder value={form.tiebreakers} options={allowedTiebreakers(game, form.groupFormat)} pointsFirst={form.pointsOn} onChange={(next) => set("tiebreakers", next)} />
+                <TiebreakerOrder
+                  value={form.tiebreakers}
+                  options={allowedTiebreakers(game, form.groupFormat)}
+                  pointsFirst={form.pointsOn}
+                  onChange={(next) => set("tiebreakers", next)}
+                />
                 {fieldErrors.tiebreakers && (
                   <p role="alert" className="text-sm text-destructive">
                     {err("tiebreakers")}
@@ -289,28 +342,39 @@ export function ContainerDialog({
                 </label>
                 {form.pointsOn && (
                   <div className="grid gap-3 sm:grid-cols-2">
-                    {(["match", "map", "round", "forfeit"] as const).filter((scope) => scope !== "round" || gameHasMaps(game)).map((scope) => (
-                      <div key={scope} className="flex flex-col gap-2 rounded-md border p-2.5">
-                        <p className="text-xs font-semibold text-muted-foreground">{t(`pointsConfig.scopes.${scope === "map" && !gameHasMaps(game) ? "game" : scope}`)}</p>
-                        <div className="flex gap-2">
-                          {(["Win", "Loss"] as const).map((side) => {
-                            const field = `${scope}${side}` as PointsField;
-                            return (
-                              <FormField key={field} className="flex-1" label={t(side === "Win" ? "pointsConfig.win" : "pointsConfig.loss")} htmlFor={`ctr-points-${field}`} required error={err(`points.${field}`)}>
-                                <Input
-                                  id={`ctr-points-${field}`}
-                                  type="number"
-                                  step={1}
-                                  value={form.points[field]}
-                                  onChange={(e) => setForm((prev) => ({ ...prev, points: { ...prev.points, [field]: e.target.value } }))}
-                                  aria-invalid={!!fieldErrors[`points.${field}`]}
-                                />
-                              </FormField>
-                            );
-                          })}
+                    {(["match", "map", "round", "forfeit"] as const)
+                      .filter((scope) => scope !== "round" || gameHasMaps(game))
+                      .map((scope) => (
+                        <div key={scope} className="flex flex-col gap-2 rounded-md border p-2.5">
+                          <p className="text-xs font-semibold text-muted-foreground">
+                            {t(`pointsConfig.scopes.${scope === "map" && !gameHasMaps(game) ? "game" : scope}`)}
+                          </p>
+                          <div className="flex gap-2">
+                            {(["Win", "Loss"] as const).map((side) => {
+                              const field = `${scope}${side}` as PointsField;
+                              return (
+                                <FormField
+                                  key={field}
+                                  className="flex-1"
+                                  label={t(side === "Win" ? "pointsConfig.win" : "pointsConfig.loss")}
+                                  htmlFor={`ctr-points-${field}`}
+                                  required
+                                  error={err(`points.${field}`)}
+                                >
+                                  <Input
+                                    id={`ctr-points-${field}`}
+                                    type="number"
+                                    step={1}
+                                    value={form.points[field]}
+                                    onChange={(e) => setForm((prev) => ({ ...prev, points: { ...prev.points, [field]: e.target.value } }))}
+                                    aria-invalid={!!fieldErrors[`points.${field}`]}
+                                  />
+                                </FormField>
+                              );
+                            })}
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      ))}
                   </div>
                 )}
               </div>

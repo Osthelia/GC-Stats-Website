@@ -1231,26 +1231,15 @@
           },
           "security": {
             "label": "Sicurezza",
-            "items": [
-              "Autenticazione a due fattori (segreto e codici di recupero, cifrati)",
-              "Passkey, viene conservata solo la chiave pubblica"
-            ]
+            "items": ["Autenticazione a due fattori (segreto e codici di recupero, cifrati)", "Passkey, viene conservata solo la chiave pubblica"]
           },
           "linked": {
             "label": "Account collegati",
-            "items": [
-              "ID Discord, Twitch o Twitter/X",
-              "Nome e avatar su quella piattaforma",
-              "Token di accesso, usati solo per farti accedere"
-            ]
+            "items": ["ID Discord, Twitch o Twitter/X", "Nome e avatar su quella piattaforma", "Token di accesso, usati solo per farti accedere"]
           },
           "developers": {
             "label": "Sviluppatori",
-            "items": [
-              "Chiavi API",
-              "Applicazioni OAuth e autorizzazioni che hai concesso",
-              "Cronologia delle chiamate API"
-            ]
+            "items": ["Chiavi API", "Applicazioni OAuth e autorizzazioni che hai concesso", "Cronologia delle chiamate API"]
           }
         },
         "source": "Tu, alla registrazione e nelle impostazioni. Gli account collegati vengono trasmessi dalla piattaforma quando li colleghi.",
@@ -1262,11 +1251,7 @@
         "groups": {
           "loginLog": {
             "label": "Cronologia degli accessi",
-            "items": [
-              "Accessi, accessi falliti e modifiche di sicurezza",
-              "Data",
-              "Indirizzo IP"
-            ]
+            "items": ["Accessi, accessi falliti e modifiche di sicurezza", "Data", "Indirizzo IP"]
           },
           "accessLogs": {
             "label": "Log di accesso",
@@ -1289,18 +1274,11 @@
         "groups": {
           "requests": {
             "label": "Le tue richieste",
-            "items": [
-              "Proposte di modifica e relative conversazioni con il team",
-              "Segnalazioni che invii"
-            ]
+            "items": ["Proposte di modifica e relative conversazioni con il team", "Segnalazioni che invii"]
           },
           "moderation": {
             "label": "Moderazione",
-            "items": [
-              "Avvertimenti e sanzioni, con il loro motivo",
-              "Messaggi rilevati dal nostro filtro automatico",
-              "Cronologia delle azioni di moderazione"
-            ]
+            "items": ["Avvertimenti e sanzioni, con il loro motivo", "Messaggi rilevati dal nostro filtro automatico", "Cronologia delle azioni di moderazione"]
           }
         },
         "source": "Le tue richieste e segnalazioni, e le decisioni del nostro team di moderazione.",
@@ -1312,28 +1290,15 @@
         "groups": {
           "identity": {
             "label": "Identità",
-            "items": [
-              "Nickname e nickname precedenti",
-              "Nome e cognome",
-              "Paese",
-              "Pronomi",
-              "Data di nascita",
-              "Biografia e social"
-            ]
+            "items": ["Nickname e nickname precedenti", "Nome e cognome", "Paese", "Pronomi", "Data di nascita", "Biografia e social"]
           },
           "career": {
             "label": "Carriera",
-            "items": [
-              "Squadre e ruoli",
-              "Tornei e partite giocate",
-              "Organizzazioni e crediti di produzione"
-            ]
+            "items": ["Squadre e ruoli", "Tornei e partite giocate", "Organizzazioni e crediti di produzione"]
           },
           "hidden": {
             "label": "Mai mostrato",
-            "items": [
-              "Account Riot, usati solo per collegare le statistiche delle partite al profilo giusto"
-            ]
+            "items": ["Account Riot, usati solo per collegare le statistiche delle partite al profilo giusto"]
           }
         },
         "source": "La persona stessa o la sua organizzazione, il nostro team da fonti pubbliche (Liquipedia, annunci ufficiali), o la community tramite una proposta approvata dal nostro team. Gli account Riot provengono dall'API ufficiale di Riot Games o da Leaguepedia, oppure sono inseriti dal nostro team.",
@@ -1345,13 +1310,7 @@
         "groups": {
           "stats": {
             "label": "Per ogni match di Valorant giocato",
-            "items": [
-              "Agenti giocati",
-              "Uccisioni, morti e assist",
-              "Danni",
-              "Economia ed equipaggiamento",
-              "Posizioni sulla mappa"
-            ]
+            "items": ["Agenti giocati", "Uccisioni, morti e assist", "Danni", "Economia ed equipaggiamento", "Posizioni sulla mappa"]
           },
           "league": {
             "label": "Per ogni partita di League of Legends giocata",
@@ -1374,11 +1333,7 @@
         "groups": {
           "content": {
             "label": "Ciò che pubblichi",
-            "items": [
-              "Messaggi del forum",
-              "Reazioni",
-              "Pronostici e gruppi Pick'em"
-            ]
+            "items": ["Messaggi del forum", "Reazioni", "Pronostici e gruppi Pick'em"]
           }
         },
         "source": "Tu.",

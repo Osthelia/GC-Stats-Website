@@ -49,12 +49,18 @@ export async function getTournamentParticipantsWikicode(game: GameSlug, tourname
   const [people, sources, nameRows] = await Promise.all([
     getTournamentLiquipediaPeople(game, tournamentId),
     resolveEntrantQualificationSources(game, db, tournamentId, teamEntrants),
-    db.select({ teamId: liquipediaTeamNames.teamId, name: liquipediaTeamNames.name }).from(liquipediaTeamNames).where(inArray(liquipediaTeamNames.teamId, teamIds)),
+    db
+      .select({ teamId: liquipediaTeamNames.teamId, name: liquipediaTeamNames.name })
+      .from(liquipediaTeamNames)
+      .where(inArray(liquipediaTeamNames.teamId, teamIds)),
   ]);
 
   const sourceTournamentIds = [...new Set([...sources.values()].map((s) => s.tournamentId).filter((id): id is number => id !== null))];
   const sourceTournaments = sourceTournamentIds.length
-    ? await db.select({ id: tournaments.id, name: tournaments.name, liquipediaLink: tournaments.liquipediaLink }).from(tournaments).where(inArray(tournaments.id, sourceTournamentIds))
+    ? await db
+        .select({ id: tournaments.id, name: tournaments.name, liquipediaLink: tournaments.liquipediaLink })
+        .from(tournaments)
+        .where(inArray(tournaments.id, sourceTournamentIds))
     : [];
   const sourceTournamentById = new Map(sourceTournaments.map((t) => [t.id, t]));
   const nameByTeam = new Map(nameRows.map((r) => [r.teamId, r.name]));

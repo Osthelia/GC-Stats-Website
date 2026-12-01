@@ -37,7 +37,9 @@ export function RosterWatchAccountsPanel({ accounts, canManage }: { accounts: Mo
   const [page, setPage] = useState(1);
 
   const needle = search.trim().toLowerCase();
-  const filtered = needle ? accounts.filter((account) => account.teamName.toLowerCase().includes(needle) || account.xHandle.toLowerCase().includes(needle)) : accounts;
+  const filtered = needle
+    ? accounts.filter((account) => account.teamName.toLowerCase().includes(needle) || account.xHandle.toLowerCase().includes(needle))
+    : accounts;
   const totalPages = Math.max(1, Math.ceil(filtered.length / ACCOUNTS_PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const visible = filtered.slice((currentPage - 1) * ACCOUNTS_PAGE_SIZE, currentPage * ACCOUNTS_PAGE_SIZE);
@@ -79,7 +81,13 @@ export function RosterWatchAccountsPanel({ accounts, canManage }: { accounts: Mo
               {t("team")} <span className="text-destructive">*</span>
             </Label>
             <div className="w-56">
-              <TeamPicker value={team} onChange={setTeam} placeholder={t("teamPlaceholder")} searchPlaceholder={t("teamSearch")} noResultsLabel={t("teamNoResults")} />
+              <TeamPicker
+                value={team}
+                onChange={setTeam}
+                placeholder={t("teamPlaceholder")}
+                searchPlaceholder={t("teamSearch")}
+                noResultsLabel={t("teamNoResults")}
+              />
             </div>
             {errors.team && <p className="text-xs text-destructive">{errors.team}</p>}
           </div>
@@ -87,7 +95,15 @@ export function RosterWatchAccountsPanel({ accounts, canManage }: { accounts: Mo
             <Label htmlFor="roster-watch-handle">
               {t("handle")} <span className="text-destructive">*</span>
             </Label>
-            <Input id="roster-watch-handle" value={handle} maxLength={80} placeholder="@handle" aria-invalid={!!errors.handle} onChange={(e) => setHandle(e.target.value)} className="w-56" />
+            <Input
+              id="roster-watch-handle"
+              value={handle}
+              maxLength={80}
+              placeholder="@handle"
+              aria-invalid={!!errors.handle}
+              onChange={(e) => setHandle(e.target.value)}
+              className="w-56"
+            />
             {errors.handle && <p className="text-xs text-destructive">{errors.handle}</p>}
           </div>
           <Button className="mt-[22px]" disabled={isPending} onClick={handleAdd}>
@@ -142,12 +158,19 @@ export function RosterWatchAccountsPanel({ accounts, canManage }: { accounts: Mo
                     @{account.xHandle}
                   </a>
                 </TableCell>
-                <TableCell className="text-sm text-muted-foreground">{account.lastPolledAt ? format.dateTime(new Date(account.lastPolledAt), { dateStyle: "medium", timeStyle: "short" }) : "-"}</TableCell>
+                <TableCell className="text-sm text-muted-foreground">
+                  {account.lastPolledAt ? format.dateTime(new Date(account.lastPolledAt), { dateStyle: "medium", timeStyle: "short" }) : "-"}
+                </TableCell>
                 <TableCell className="max-w-72 truncate text-sm text-destructive" title={account.lastError ?? undefined}>
                   {account.lastError ?? "-"}
                 </TableCell>
                 <TableCell className="text-right">
-                  <Switch checked={account.enabled} disabled={!canManage || isPending} aria-label={t("enabled")} onCheckedChange={(checked) => handleToggle(account, checked)} />
+                  <Switch
+                    checked={account.enabled}
+                    disabled={!canManage || isPending}
+                    aria-label={t("enabled")}
+                    onCheckedChange={(checked) => handleToggle(account, checked)}
+                  />
                 </TableCell>
               </TableRow>
             ))}

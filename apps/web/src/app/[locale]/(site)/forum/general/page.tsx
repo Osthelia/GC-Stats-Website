@@ -34,7 +34,10 @@ export default async function ForumGeneralPage({ searchParams }: { searchParams:
           <p className="text-sm text-[var(--gcs-text-tertiary)]">{t("resultsCount", { count: total })}</p>
         </div>
         {session?.user?.id ? (
-          <Link href="/forum/general/create" className="flex-none rounded-[9px] bg-[#e4ae22] px-4 py-2.5 text-[13.5px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]">
+          <Link
+            href="/forum/general/create"
+            className="flex-none rounded-[9px] bg-[#e4ae22] px-4 py-2.5 text-[13.5px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]"
+          >
             {t("newThread")}
           </Link>
         ) : (
@@ -48,7 +51,9 @@ export default async function ForumGeneralPage({ searchParams }: { searchParams:
       </div>
 
       {threads.length === 0 ? (
-        <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">{t("noThreads")}</p>
+        <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">
+          {t("noThreads")}
+        </p>
       ) : (
         <div className="flex flex-col gap-2">
           {threads.map((thread) => (

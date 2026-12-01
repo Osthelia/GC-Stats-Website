@@ -11,19 +11,7 @@
  */
 
 import { cache } from "react";
-import {
-  and,
-  asc,
-  desc,
-  eq,
-  gte,
-  inArray,
-  isNotNull,
-  lte,
-  ne,
-  or,
-  sql,
-} from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, isNotNull, lte, ne, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { unstable_cache } from "next/cache";
 import { compareMatchPlayers } from "@/lib/match-player-order";
@@ -31,13 +19,7 @@ import { getActiveRatingModelId } from "@/lib/rating/active-model";
 import { db } from "@gc-stats/db/client";
 import { gameTables, leagueTablesOf, seriesMapTableOf, valorantTables, valorantTablesOf } from "@gc-stats/db";
 import { buildTeamDisplayResolver, type TeamDisplayResolver } from "@/lib/historical-team-display";
-import {
-  ECO_TIERS,
-  loadoutTierFor,
-  emptyEcoTierSummary,
-  type EcoTierKey,
-  type EcoTierSummary,
-} from "@/lib/eco-tiers";
+import { ECO_TIERS, loadoutTierFor, emptyEcoTierSummary, type EcoTierKey, type EcoTierSummary } from "@/lib/eco-tiers";
 import { knownScheduledAt } from "@/lib/match-schedule";
 import { MATCH_STATS_TAG, matchTag } from "@/lib/cache-tags";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -98,11 +80,7 @@ type HeaderSideRow = {
   countryCode: string | null;
 };
 
-function resolveSide(
-  side: HeaderSideRow,
-  at: Date,
-  resolver: TeamDisplayResolver,
-): MatchSide {
+function resolveSide(side: HeaderSideRow, at: Date, resolver: TeamDisplayResolver): MatchSide {
   if (side.entrantId == null || side.displayName == null) {
     return { entrantId: side.entrantId, ...TBD_SIDE };
   }
@@ -126,9 +104,7 @@ function resolveSide(
   };
 }
 
-export const getMatchHeader = cache(async (
-  game: GameSlug, matchId: number,
-): Promise<MatchHeader | null> => {
+export const getMatchHeader = cache(async (game: GameSlug, matchId: number): Promise<MatchHeader | null> => {
   const { matches, entrants, teams, tournaments, stages, stageContainers } = gameTables(game);
   const entrantA = alias(entrants, "header_entrant_a");
   const entrantB = alias(entrants, "header_entrant_b");
@@ -184,7 +160,8 @@ export const getMatchHeader = cache(async (
 
   const at = row.scheduledAt ?? new Date();
   const resolver = await buildTeamDisplayResolver(
-    game, [row.a.teamId, row.b.teamId].filter((id): id is number => id != null),
+    game,
+    [row.a.teamId, row.b.teamId].filter((id): id is number => id != null),
   );
 
   return {
@@ -221,10 +198,7 @@ export type MatchVetoStep = {
   sidePickedByIsTeamA: boolean;
 };
 
-export async function getMatchVetos(
-  matchId: number,
-  entrantAId: number | null,
-): Promise<MatchVetoStep[]> {
+export async function getMatchVetos(matchId: number, entrantAId: number | null): Promise<MatchVetoStep[]> {
   const { matchVetos } = valorantTables;
   const rows = await db
     .select({
@@ -242,8 +216,7 @@ export async function getMatchVetos(
   return rows.map((r) => ({
     ...r,
     isTeamA: entrantAId != null && r.entrantId === entrantAId,
-    sidePickedByIsTeamA:
-      entrantAId != null && r.sidePickedByEntrantId === entrantAId,
+    sidePickedByIsTeamA: entrantAId != null && r.sidePickedByEntrantId === entrantAId,
   }));
 }
 
@@ -299,11 +272,7 @@ export type MatchMap = {
   playersB: MatchMapPlayerRow[];
 };
 
-export async function getMatchMaps(
-  game: GameSlug, matchId: number,
-  entrantAId: number | null,
-  entrantBId: number | null,
-): Promise<MatchMap[]> {
+export async function getMatchMaps(game: GameSlug, matchId: number, entrantAId: number | null, entrantBId: number | null): Promise<MatchMap[]> {
   const { people } = gameTables(game);
   const { maps, mapPlayerStats, mapTeamRoundSummary } = valorantTablesOf(game);
   const rows = await db
@@ -358,9 +327,7 @@ export async function getMatchMaps(
       .where(inArray(mapPlayerStats.mapId, mapIds))
       .orderBy(asc(mapPlayerStats.mapId)),
   ]);
-  const sideByMapEntrant = new Map(
-    roundSummary.map((r) => [`${r.mapId}:${r.entrantId}`, r.side]),
-  );
+  const sideByMapEntrant = new Map(roundSummary.map((r) => [`${r.mapId}:${r.entrantId}`, r.side]));
 
   return rows.map((r) => {
     const players = statRows
@@ -384,14 +351,8 @@ export async function getMatchMaps(
       isCompleted: r.isCompleted,
       teamAScore: r.teamAScore,
       teamBScore: r.teamBScore,
-      sideA:
-        entrantAId != null
-          ? (sideByMapEntrant.get(`${r.id}:${entrantAId}`) ?? null)
-          : null,
-      sideB:
-        entrantBId != null
-          ? (sideByMapEntrant.get(`${r.id}:${entrantBId}`) ?? null)
-          : null,
+      sideA: entrantAId != null ? (sideByMapEntrant.get(`${r.id}:${entrantAId}`) ?? null) : null,
+      sideB: entrantBId != null ? (sideByMapEntrant.get(`${r.id}:${entrantBId}`) ?? null) : null,
       note: r.note,
       playersA: players.filter((p) => p.entrantId === entrantAId),
       playersB: players.filter((p) => p.entrantId === entrantBId),
@@ -404,18 +365,15 @@ export async function getMatchMaps(
  * and map fetch actions (`match:{id}`) and by player handle edits (`match-stats`).
  */
 export async function getCompletedMatchStats(
-  game: GameSlug, matchId: number,
+  game: GameSlug,
+  matchId: number,
   entrantAId: number | null,
   entrantBId: number | null,
 ): Promise<[MatchMap[], MatchMapsStats]> {
   // Keyed by the active rating model: a rating recompute (run outside Next) cannot revalidate tags.
   const ratingModelId = await getActiveRatingModelId();
   return unstable_cache(
-    () =>
-      Promise.all([
-        getMatchMaps(game, matchId, entrantAId, entrantBId),
-        getMatchMapsStatsBatch(matchId, entrantAId, entrantBId),
-      ]),
+    () => Promise.all([getMatchMaps(game, matchId, entrantAId, entrantBId), getMatchMapsStatsBatch(matchId, entrantAId, entrantBId)]),
     ["completed-match-stats-v4", game, String(matchId), String(entrantAId), String(entrantBId), String(ratingModelId)],
     { tags: [matchTag(game, matchId), MATCH_STATS_TAG], revalidate: 86400 },
   )();
@@ -455,10 +413,7 @@ export function aggregateMatchStats(
   >();
 
   for (const s of statRows) {
-    const key =
-      s.personId != null
-        ? `p${s.personId}`
-        : `e${s.entrantId}:${s.handle ?? "?"}`;
+    const key = s.personId != null ? `p${s.personId}` : `e${s.entrantId}:${s.handle ?? "?"}`;
     const agg = byPerson.get(key) ?? {
       entrantId: s.entrantId,
       personId: s.personId,
@@ -500,37 +455,31 @@ export function aggregateMatchStats(
     byPerson.set(key, agg);
   }
 
-  const players: MatchMapPlayerRow[] = Array.from(byPerson.values()).map(
-    (a) => ({
-      entrantId: a.entrantId,
-      personId: a.personId,
-      isGhost: a.isGhost,
-      handle: a.handle,
-      agentName: null,
-      agents: Array.from(a.agents),
-      kills: a.kills,
-      deaths: a.deaths,
-      assists: a.assists,
-      acs: Math.round(a.acsSum / a.n),
-      adr: Math.round(a.adrSum / a.n),
-      kastPercentage: a.kastSum / a.n,
-      firstKills: a.firstKills,
-      firstDeaths: a.firstDeaths,
-      headshotPercentage: a.hsSum / a.n,
-      clutchesWon: a.clutchesWon,
-      clutchesPlayed: a.clutchesPlayed,
-      rating: a.ratingRounds > 0 ? a.ratingSum / a.ratingRounds : null,
-      ratingRounds: a.ratingRounds > 0 ? a.ratingRounds : null,
-    }),
-  );
+  const players: MatchMapPlayerRow[] = Array.from(byPerson.values()).map((a) => ({
+    entrantId: a.entrantId,
+    personId: a.personId,
+    isGhost: a.isGhost,
+    handle: a.handle,
+    agentName: null,
+    agents: Array.from(a.agents),
+    kills: a.kills,
+    deaths: a.deaths,
+    assists: a.assists,
+    acs: Math.round(a.acsSum / a.n),
+    adr: Math.round(a.adrSum / a.n),
+    kastPercentage: a.kastSum / a.n,
+    firstKills: a.firstKills,
+    firstDeaths: a.firstDeaths,
+    headshotPercentage: a.hsSum / a.n,
+    clutchesWon: a.clutchesWon,
+    clutchesPlayed: a.clutchesPlayed,
+    rating: a.ratingRounds > 0 ? a.ratingSum / a.ratingRounds : null,
+    ratingRounds: a.ratingRounds > 0 ? a.ratingRounds : null,
+  }));
 
   return {
-    playersA: players
-      .filter((p) => p.entrantId === entrantAId)
-      .sort(compareMatchPlayers),
-    playersB: players
-      .filter((p) => p.entrantId === entrantBId)
-      .sort(compareMatchPlayers),
+    playersA: players.filter((p) => p.entrantId === entrantAId).sort(compareMatchPlayers),
+    playersB: players.filter((p) => p.entrantId === entrantBId).sort(compareMatchPlayers),
   };
 }
 
@@ -567,20 +516,13 @@ export type MatchMapsStats = {
  * in 4 parallel queries regardless of map count. Starts from the match id so it doesn't wait
  * for `getMatchMaps`.
  */
-export async function getMatchMapsStatsBatch(
-  matchId: number,
-  entrantAId: number | null,
-  entrantBId: number | null,
-): Promise<MatchMapsStats> {
+export async function getMatchMapsStatsBatch(matchId: number, entrantAId: number | null, entrantBId: number | null): Promise<MatchMapsStats> {
   const { maps, mapRoundsRaw, mapRoundPlayerLoadoutsRaw, mapRoundKillsRaw } = valorantTables;
   const completedMaps = db
     .select({ id: maps.id })
     .from(maps)
     .where(and(eq(maps.matchId, matchId), eq(maps.isCompleted, true)));
-  const matchRoundIds = db
-    .select({ id: mapRoundsRaw.id })
-    .from(mapRoundsRaw)
-    .where(inArray(mapRoundsRaw.mapId, completedMaps));
+  const matchRoundIds = db.select({ id: mapRoundsRaw.id }).from(mapRoundsRaw).where(inArray(mapRoundsRaw.mapId, completedMaps));
 
   const [mapRows, rounds, loadouts, sheriffKills] = await Promise.all([
     completedMaps,
@@ -612,13 +554,7 @@ export async function getMatchMapsStatsBatch(
         killerPersonId: mapRoundKillsRaw.killerPersonId,
       })
       .from(mapRoundKillsRaw)
-      .where(
-        and(
-          inArray(mapRoundKillsRaw.mapRoundId, matchRoundIds),
-          eq(mapRoundKillsRaw.weapon, "Sheriff"),
-          isNotNull(mapRoundKillsRaw.killerPersonId),
-        ),
-      ),
+      .where(and(inArray(mapRoundKillsRaw.mapRoundId, matchRoundIds), eq(mapRoundKillsRaw.weapon, "Sheriff"), isNotNull(mapRoundKillsRaw.killerPersonId))),
   ]);
   const mapIds = mapRows.map((m) => m.id);
 
@@ -658,17 +594,13 @@ export async function getMatchMapsStatsBatch(
     };
   const roundById = new Map(rounds.map((r) => [r.id, r]));
 
-  const ensurePerf = (perf: MatchPerformance, personId: number) =>
-    (perf[personId] ??= { sheriffKills: 0, k2: 0, k3: 0, k4: 0, k5: 0 });
+  const ensurePerf = (perf: MatchPerformance, personId: number) => (perf[personId] ??= { sheriffKills: 0, k2: 0, k3: 0, k4: 0, k5: 0 });
 
   const spentByRoundEntrant = new Map<string, number>();
   for (const l of loadouts) {
     const round = roundById.get(l.mapRoundId);
     if (round && l.personId != null) {
-      const perMap = ensurePerf(
-        (performanceByMapId[round.mapId] ??= {}),
-        l.personId,
-      );
+      const perMap = ensurePerf((performanceByMapId[round.mapId] ??= {}), l.personId);
       const overall = ensurePerf(aggregatedPerformance, l.personId);
       if (l.kills === 2) {
         perMap.k2++;
@@ -686,10 +618,7 @@ export async function getMatchMapsStatsBatch(
     }
     if (l.entrantId != null && l.loadoutValue != null) {
       const key = `${l.mapRoundId}:${l.entrantId}`;
-      spentByRoundEntrant.set(
-        key,
-        (spentByRoundEntrant.get(key) ?? 0) + l.loadoutValue,
-      );
+      spentByRoundEntrant.set(key, (spentByRoundEntrant.get(key) ?? 0) + l.loadoutValue);
     }
   }
 
@@ -697,16 +626,12 @@ export async function getMatchMapsStatsBatch(
     if (k.killerPersonId == null) continue;
     const round = roundById.get(k.mapRoundId);
     if (!round) continue;
-    ensurePerf((performanceByMapId[round.mapId] ??= {}), k.killerPersonId)
-      .sheriffKills++;
+    ensurePerf((performanceByMapId[round.mapId] ??= {}), k.killerPersonId).sheriffKills++;
     ensurePerf(aggregatedPerformance, k.killerPersonId).sheriffKills++;
   }
 
   if (entrantAId != null && entrantBId != null) {
-    const tiersFor = (
-      roundsSubset: typeof rounds,
-      entrantId: number,
-    ): EcoTierSummary => {
+    const tiersFor = (roundsSubset: typeof rounds, entrantId: number): EcoTierSummary => {
       const tiers = emptyEcoTierSummary();
       for (const round of roundsSubset) {
         const spent = spentByRoundEntrant.get(`${round.id}:${entrantId}`) ?? 0;
@@ -754,14 +679,14 @@ export type MatchEncounter = {
 };
 
 export async function getMatchEncounters(
-  game: GameSlug, matchId: number,
+  game: GameSlug,
+  matchId: number,
   teamAId: number | null,
   teamBId: number | null,
   limit = 8,
 ): Promise<{ teamAWins: number; teamBWins: number; items: MatchEncounter[] }> {
   const { matches, entrants, tournaments, stages, stageContainers } = gameTables(game);
-  if (teamAId == null || teamBId == null || teamAId === teamBId)
-    return { teamAWins: 0, teamBWins: 0, items: [] };
+  if (teamAId == null || teamBId == null || teamAId === teamBId) return { teamAWins: 0, teamBWins: 0, items: [] };
 
   const aIds = db.select({ id: entrants.id }).from(entrants).where(eq(entrants.teamId, teamAId));
   const bIds = db.select({ id: entrants.id }).from(entrants).where(eq(entrants.teamId, teamBId));
@@ -786,14 +711,8 @@ export async function getMatchEncounters(
         eq(matches.status, "completed"),
         ne(matches.id, matchId),
         or(
-          and(
-            inArray(matches.entrantAId, aIds),
-            inArray(matches.entrantBId, bIds),
-          ),
-          and(
-            inArray(matches.entrantAId, bIds),
-            inArray(matches.entrantBId, aIds),
-          ),
+          and(inArray(matches.entrantAId, aIds), inArray(matches.entrantBId, bIds)),
+          and(inArray(matches.entrantAId, bIds), inArray(matches.entrantBId, aIds)),
         ),
       ),
     )
@@ -852,20 +771,11 @@ export async function getMapPoolForPatch(game: GameSlug, patch: string): Promise
     .selectDistinct({ mapName: maps.mapName })
     .from(maps)
     .innerJoin(matches, eq(matches.id, maps.matchId))
-    .where(
-      and(
-        eq(matches.patch, patch),
-        eq(maps.isCompleted, true),
-        isNotNull(maps.mapName),
-      ),
-    );
+    .where(and(eq(matches.patch, patch), eq(maps.isCompleted, true), isNotNull(maps.mapName)));
   return rows.map((r) => r.mapName!).filter(Boolean);
 }
 
-async function teamMapRecords(
-  game: GameSlug, teamId: number,
-  filters?: HeadToHeadFilters,
-): Promise<Map<string, { wins: number; played: number }>> {
+async function teamMapRecords(game: GameSlug, teamId: number, filters?: HeadToHeadFilters): Promise<Map<string, { wins: number; played: number }>> {
   const { matches, entrants, stages, stageContainers } = gameTables(game);
   const { maps } = valorantTablesOf(game);
   const entrantIds = db.select({ id: entrants.id }).from(entrants).where(eq(entrants.teamId, teamId));
@@ -884,9 +794,7 @@ async function teamMapRecords(
     .$dynamic();
   // Stages are only needed for the tournament filter.
   const scoped = filters?.tournamentId
-    ? base
-        .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
-        .innerJoin(stages, eq(stages.id, stageContainers.stageId))
+    ? base.innerJoin(stageContainers, eq(stageContainers.id, matches.containerId)).innerJoin(stages, eq(stages.id, stageContainers.stageId))
     : base;
 
   const rows = await scoped
@@ -897,15 +805,8 @@ async function teamMapRecords(
         isNotNull(maps.teamAScore),
         isNotNull(maps.teamBScore),
         or(isSideA, inArray(matches.entrantBId, entrantIds)),
-        filters?.tournamentId
-          ? eq(stages.tournamentId, filters.tournamentId)
-          : undefined,
-        filters?.start && filters?.end
-          ? and(
-              gte(matches.scheduledAt, filters.start),
-              lte(matches.scheduledAt, filters.end),
-            )
-          : undefined,
+        filters?.tournamentId ? eq(stages.tournamentId, filters.tournamentId) : undefined,
+        filters?.start && filters?.end ? and(gte(matches.scheduledAt, filters.start), lte(matches.scheduledAt, filters.end)) : undefined,
       ),
     )
     .groupBy(maps.mapName);
@@ -915,16 +816,14 @@ async function teamMapRecords(
 
 /** Each team's own win rate per map (radar chart data), independently computed across all of that team's completed maps — not just meetings between the two. */
 export async function getHeadToHeadMapComparison(
-  game: GameSlug, teamAId: number | null,
+  game: GameSlug,
+  teamAId: number | null,
   teamBId: number | null,
   filters?: HeadToHeadFilters,
 ): Promise<HeadToHeadMapRow[]> {
   if (teamAId == null || teamBId == null || teamAId === teamBId) return [];
 
-  const [recA, recB] = await Promise.all([
-    teamMapRecords(game, teamAId, filters),
-    teamMapRecords(game, teamBId, filters),
-  ]);
+  const [recA, recB] = await Promise.all([teamMapRecords(game, teamAId, filters), teamMapRecords(game, teamBId, filters)]);
   let mapNames = new Set([...recA.keys(), ...recB.keys()]);
   if (filters?.mapPool && filters.mapPool.length > 0) {
     const pool = new Set(filters.mapPool);
@@ -940,14 +839,12 @@ export async function getHeadToHeadMapComparison(
         teamA: {
           wins: a.wins,
           timesPlayed: a.played,
-          winPct:
-            a.played > 0 ? Math.round((a.wins / a.played) * 1000) / 10 : 0,
+          winPct: a.played > 0 ? Math.round((a.wins / a.played) * 1000) / 10 : 0,
         },
         teamB: {
           wins: b.wins,
           timesPlayed: b.played,
-          winPct:
-            b.played > 0 ? Math.round((b.wins / b.played) * 1000) / 10 : 0,
+          winPct: b.played > 0 ? Math.round((b.wins / b.played) * 1000) / 10 : 0,
         },
       };
     })
@@ -983,13 +880,8 @@ export async function getMatchStreams(game: GameSlug, matchId: number): Promise<
       languageCode: streamChannels.languageCode,
     })
     .from(matchStreams)
-    .innerJoin(
-      streamChannels,
-      eq(streamChannels.id, matchStreams.streamChannelId),
-    )
-    .where(
-      and(eq(matchStreams.matchId, matchId), eq(streamChannels.isActive, true)),
-    );
+    .innerJoin(streamChannels, eq(streamChannels.id, matchStreams.streamChannelId))
+    .where(and(eq(matchStreams.matchId, matchId), eq(streamChannels.isActive, true)));
   // Official streams first, watchparties after
   return rows.sort((a, b) => Number(a.type === "watchparty") - Number(b.type === "watchparty"));
 }
@@ -1009,16 +901,9 @@ export async function getMatchVods(game: GameSlug, matchId: number): Promise<Mat
     .where(eq(vods.matchId, matchId));
   if (rows.length === 0) return [];
 
-  const mapIds = rows
-    .map((r) => r.mapId)
-    .filter((id): id is number => id != null);
+  const mapIds = rows.map((r) => r.mapId).filter((id): id is number => id != null);
   // map_id is a Valorant map or a LoL game of the series, so the order comes from the table of the game.
-  const mapOrders = mapIds.length
-    ? await db
-        .select({ id: mapTable.id, order: mapTable.order })
-        .from(mapTable)
-        .where(inArray(mapTable.id, mapIds))
-    : [];
+  const mapOrders = mapIds.length ? await db.select({ id: mapTable.id, order: mapTable.order }).from(mapTable).where(inArray(mapTable.id, mapIds)) : [];
   const orderByMapId = new Map(mapOrders.map((m) => [m.id, m.order]));
 
   return rows.map((r) => ({
@@ -1039,9 +924,7 @@ export type MatchPlayerPov = {
   url: string;
 };
 
-export async function getMatchPlayerPovs(
-  game: GameSlug, matchId: number,
-): Promise<MatchPlayerPov[]> {
+export async function getMatchPlayerPovs(game: GameSlug, matchId: number): Promise<MatchPlayerPov[]> {
   const { people, matchPlayerPovs } = gameTables(game);
   const rows = await db
     .select({
@@ -1072,10 +955,7 @@ export async function getLeaguepediaSourceGames(matchId: number): Promise<League
 }
 
 /** Per-player multi-kill breakdown (2k/3k/4k/5k rounds) + Sheriff kills, mirroring V1's MatchStatsService::performanceFor(). Keyed by person id. */
-export type MatchPerformance = Record<
-  number,
-  { sheriffKills: number; k2: number; k3: number; k4: number; k5: number }
->;
+export type MatchPerformance = Record<number, { sheriffKills: number; k2: number; k3: number; k4: number; k5: number }>;
 
 export type MatchEcoSummary = { teamA: EcoTierSummary; teamB: EcoTierSummary };
 

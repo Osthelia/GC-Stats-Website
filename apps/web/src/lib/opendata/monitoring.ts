@@ -69,7 +69,15 @@ export type ConsumerUsage = {
   lastSeen: string;
 };
 
-export type InstanceStatus = { instance: string; level: PressureLevel; lagMs: number; poolWaiting: number; inFlight: number; queued: number; sampledAt: string };
+export type InstanceStatus = {
+  instance: string;
+  level: PressureLevel;
+  lagMs: number;
+  poolWaiting: number;
+  inFlight: number;
+  queued: number;
+  sampledAt: string;
+};
 
 export type MonitoringVerdict = { level: "healthy" | "strained" | "overloaded"; reasons: string[] };
 

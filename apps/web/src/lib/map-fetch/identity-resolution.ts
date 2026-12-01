@@ -55,7 +55,12 @@ export interface MissingPuuidPlayer {
 }
 
 /** Riot players whose puuid isn't yet mapped to a GC-Stats person, not covered by an already-supplied manual mapping either. */
-export function findMissingPuuids(players: RiotPlayerRef[], known: Map<string, number>, manualMapping: Map<string, number>, content: RiotContent): MissingPuuidPlayer[] {
+export function findMissingPuuids(
+  players: RiotPlayerRef[],
+  known: Map<string, number>,
+  manualMapping: Map<string, number>,
+  content: RiotContent,
+): MissingPuuidPlayer[] {
   const missing: MissingPuuidPlayer[] = [];
   for (const player of players) {
     if (known.has(player.puuid) || manualMapping.has(player.puuid)) continue;
@@ -100,7 +105,11 @@ export async function persistPuuidMapping(game: GameSlug, mapping: Map<string, n
         await db.insert(valPersonEsportsAccounts).values({ puuid, personId });
       }
     } catch (err) {
-      console.warn("[map-fetch] puuid mapping to person #%s failed (likely a concurrent conflict): %s", personId, err instanceof Error ? err.message : String(err));
+      console.warn(
+        "[map-fetch] puuid mapping to person #%s failed (likely a concurrent conflict): %s",
+        personId,
+        err instanceof Error ? err.message : String(err),
+      );
       return { ok: false, error: { kind: "puuidConflict" } };
     }
   }

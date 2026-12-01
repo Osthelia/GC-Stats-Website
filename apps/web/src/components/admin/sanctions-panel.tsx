@@ -59,18 +59,30 @@ export function SanctionsPanel({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-end">
-        {canManage && <Button onClick={() => setCreating(true)}>{t("createButton")}</Button>}
-      </div>
+      <div className="flex items-center justify-end">{canManage && <Button onClick={() => setCreating(true)}>{t("createButton")}</Button>}</div>
 
       <div className="overflow-x-auto rounded-md border">
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>{t("columnTarget")}</TableHead>
-              <AdminSortableTh pathname={sortable.pathname} col="type" label={t("columnType")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="type"
+                label={t("columnType")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
               <TableHead>{t("columnReason")}</TableHead>
-              <AdminSortableTh pathname={sortable.pathname} col="startsAt" label={t("columnStartsAt")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="startsAt"
+                label={t("columnStartsAt")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
               <TableHead>{t("columnEndsAt")}</TableHead>
               <TableHead>{t("columnStatus")}</TableHead>
               <TableHead className="text-right">{t("columnActions")}</TableHead>
@@ -112,8 +124,12 @@ export function SanctionsPanel({
                     {row.reason}
                   </p>
                 </TableCell>
-                <TableCell className="text-sm text-muted-foreground"><FormattedDate date={row.startsAt} mode="datetime" /></TableCell>
-                <TableCell className="text-sm text-muted-foreground">{row.endsAt ? <FormattedDate date={row.endsAt} mode="datetime" /> : t("noExpiry")}</TableCell>
+                <TableCell className="text-sm text-muted-foreground">
+                  <FormattedDate date={row.startsAt} mode="datetime" />
+                </TableCell>
+                <TableCell className="text-sm text-muted-foreground">
+                  {row.endsAt ? <FormattedDate date={row.endsAt} mode="datetime" /> : t("noExpiry")}
+                </TableCell>
                 <TableCell>
                   <SanctionStatusBadge status={row.status} />
                 </TableCell>

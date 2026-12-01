@@ -45,8 +45,7 @@ export function FinanceTable({
   const dateFmt = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
   const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
 
-  const categoryLabel = (category: string) =>
-    (FINANCE_CATEGORIES as readonly string[]).includes(category) ? t(`category.${category}`) : category;
+  const categoryLabel = (category: string) => ((FINANCE_CATEGORIES as readonly string[]).includes(category) ? t(`category.${category}`) : category);
 
   function handleDelete() {
     if (!deleting) return;
@@ -71,8 +70,23 @@ export function FinanceTable({
             <TableRow>
               <AdminSortableTh pathname="/admin/finance" col="date" label={t("columnDate")} currentSort={sort} currentDirection={direction} query={query} />
               <AdminSortableTh pathname="/admin/finance" col="label" label={t("columnLabel")} currentSort={sort} currentDirection={direction} query={query} />
-              <AdminSortableTh pathname="/admin/finance" col="category" label={t("columnCategory")} currentSort={sort} currentDirection={direction} query={query} />
-              <AdminSortableTh pathname="/admin/finance" col="amount" label={t("columnAmount")} currentSort={sort} currentDirection={direction} query={query} className="text-right" />
+              <AdminSortableTh
+                pathname="/admin/finance"
+                col="category"
+                label={t("columnCategory")}
+                currentSort={sort}
+                currentDirection={direction}
+                query={query}
+              />
+              <AdminSortableTh
+                pathname="/admin/finance"
+                col="amount"
+                label={t("columnAmount")}
+                currentSort={sort}
+                currentDirection={direction}
+                query={query}
+                className="text-right"
+              />
               <TableHead className="text-right" />
             </TableRow>
           </TableHeader>

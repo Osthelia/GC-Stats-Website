@@ -17,7 +17,9 @@ function ProviderCard({ icon, name, role, body }: { icon: React.ReactNode; name:
   return (
     <div className="rounded-xl bg-black/25 p-4">
       <div className="mb-2 flex items-center gap-2.5">
-        <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] text-[#e4ae22]">{icon}</span>
+        <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] text-[#e4ae22]">
+          {icon}
+        </span>
         <div>
           <p className="text-sm font-semibold text-neutral-50">{name}</p>
           <p className="text-[11px] font-medium text-neutral-500">{role}</p>
@@ -57,7 +59,9 @@ export default function TransparencyPage() {
 
           <div className="space-y-4 rounded-xl border border-[#e4ae22]/25 bg-black/25 p-5">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] text-[#e4ae22]">{icons.database}</span>
+              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] text-[#e4ae22]">
+                {icons.database}
+              </span>
               <div>
                 <p className="text-sm font-semibold text-neutral-50">{t("hosting.infomaniak.name")}</p>
                 <p className="text-[11px] font-medium text-neutral-500">{t("hosting.infomaniak.role")}</p>

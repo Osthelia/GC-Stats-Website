@@ -71,7 +71,14 @@ export function CreateThreadForm({ pickerEmotes }: { pickerEmotes: PickerEmote[]
           </span>
           <EmoteInsertButton emotes={pickerEmotes} onInsert={(name) => bodyRef.current?.insertAtCursor(`:${name}:`)} />
         </div>
-        <MentionTextarea ref={bodyRef} value={body} onChange={setBody} rows={8} maxLength={5000} invalid={error === "bodyRequired" || error === "bodyTooLong"} />
+        <MentionTextarea
+          ref={bodyRef}
+          value={body}
+          onChange={setBody}
+          rows={8}
+          maxLength={5000}
+          invalid={error === "bodyRequired" || error === "bodyTooLong"}
+        />
       </label>
 
       {error && (

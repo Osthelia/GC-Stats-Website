@@ -19,5 +19,9 @@ const STYLES: Record<ReportStatus, string> = {
 
 export function ReportStatusBadge({ status }: { status: ReportStatus }) {
   const t = useTranslations("admin.reports");
-  return <Badge variant="outline" className={cn(STYLES[status])}>{t(`status.${status}`)}</Badge>;
+  return (
+    <Badge variant="outline" className={cn(STYLES[status])}>
+      {t(`status.${status}`)}
+    </Badge>
+  );
 }

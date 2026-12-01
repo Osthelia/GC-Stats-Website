@@ -14,12 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { TrophyIcon, MedalIcon } from "lucide-react";
 import { GOLD, tint } from "@/lib/theme-colors";
 import { ordinalPlacement, placementColor } from "@/lib/ordinal";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export type AchievementListItem = {
   key: number;
@@ -49,9 +44,7 @@ function groupItems(items: AchievementListItem[]) {
     other: [],
   };
   for (const item of items) groups[groupOf(item.category)].push(item);
-  return (["championship", "regional", "other"] as const)
-    .map((key) => ({ key, items: groups[key] }))
-    .filter((g) => g.items.length > 0);
+  return (["championship", "regional", "other"] as const).map((key) => ({ key, items: groups[key] })).filter((g) => g.items.length > 0);
 }
 
 function AchievementRow({ item }: { item: AchievementListItem }) {
@@ -62,15 +55,10 @@ function AchievementRow({ item }: { item: AchievementListItem }) {
       className="flex min-w-0 items-center gap-2 rounded-lg border px-2.5 py-2 transition-all hover:brightness-110 active:scale-[0.98]"
       style={{ borderColor: tint(color, 0.35), background: tint(color, 0.12) }}
     >
-      <span
-        className="w-7 flex-none font-mono text-[10px] font-black"
-        style={{ color }}
-      >
+      <span className="w-7 flex-none font-mono text-[10px] font-black" style={{ color }}>
         {ordinalPlacement(item.placement)}
       </span>
-      <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-neutral-100">
-        {item.label}
-      </span>
+      <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-neutral-100">{item.label}</span>
     </Link>
   );
 }
@@ -104,17 +92,11 @@ function AchievementCard({ item }: { item: AchievementListItem }) {
         }}
       >
         <Icon className="h-4 w-4" />
-        <span className="font-mono text-[10px] leading-none font-black">
-          {ordinalPlacement(item.placement)}
-        </span>
+        <span className="font-mono text-[10px] leading-none font-black">{ordinalPlacement(item.placement)}</span>
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-[13px] font-bold text-neutral-100">
-          {item.label}
-        </span>
-        <span className="truncate font-mono text-[10px] text-neutral-500">
-          {item.subtitle ? `${item.subtitle} · ${item.year}` : item.year}
-        </span>
+        <span className="truncate text-[13px] font-bold text-neutral-100">{item.label}</span>
+        <span className="truncate font-mono text-[10px] text-neutral-500">{item.subtitle ? `${item.subtitle} · ${item.year}` : item.year}</span>
       </div>
     </Link>
   );
@@ -137,46 +119,29 @@ function AchievementsModalBody({ items }: { items: AchievementListItem[] }) {
             >
               <Icon className="h-6 w-6 flex-none" style={{ color }} />
               <div className="flex min-w-0 flex-col">
-                <span className="text-2xl leading-none font-black text-neutral-100">
-                  {items.filter((i) => i.placement === place).length}
-                </span>
-                <span className="truncate font-mono text-[10px] tracking-[0.12em] text-neutral-500 uppercase">
-                  {t(PLACE_KEYS[place])}
-                </span>
+                <span className="text-2xl leading-none font-black text-neutral-100">{items.filter((i) => i.placement === place).length}</span>
+                <span className="truncate font-mono text-[10px] tracking-[0.12em] text-neutral-500 uppercase">{t(PLACE_KEYS[place])}</span>
               </div>
             </div>
           );
         })}
       </div>
-      <div
-        className="grid gap-4"
-        style={{ gridTemplateColumns: `repeat(${groups.length}, minmax(0, 1fr))` }}
-      >
+      <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${groups.length}, minmax(0, 1fr))` }}>
         {groups.map((g) => (
-        <section key={g.key} className="flex flex-col gap-2">
-          <div className="flex items-center gap-2">
-            <span
-              className="h-2 w-2 rounded-full"
-              style={{ background: GROUP_ACCENT[g.key] }}
-            />
-            <span className="font-mono text-[11px] font-bold tracking-[0.12em] text-neutral-300 uppercase">
-              {t(g.key)}
-            </span>
-            <span className="font-mono text-[10px] text-neutral-600">
-              {g.items.length}
-            </span>
-            <div
-              className="h-px flex-1"
-              style={{ background: tint(GROUP_ACCENT[g.key], 0.25) }}
-            />
-          </div>
-          <div className="flex flex-col gap-2">
-            {g.items.map((item) => (
-              <AchievementCard key={item.key} item={item} />
-            ))}
-          </div>
-        </section>
-      ))}
+          <section key={g.key} className="flex flex-col gap-2">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full" style={{ background: GROUP_ACCENT[g.key] }} />
+              <span className="font-mono text-[11px] font-bold tracking-[0.12em] text-neutral-300 uppercase">{t(g.key)}</span>
+              <span className="font-mono text-[10px] text-neutral-600">{g.items.length}</span>
+              <div className="h-px flex-1" style={{ background: tint(GROUP_ACCENT[g.key], 0.25) }} />
+            </div>
+            <div className="flex flex-col gap-2">
+              {g.items.map((item) => (
+                <AchievementCard key={item.key} item={item} />
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );

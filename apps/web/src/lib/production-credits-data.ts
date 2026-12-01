@@ -133,9 +133,7 @@ export async function resolveMapTargets(game: GameSlug, mapIds: number[]) {
 }
 
 /** /dashboard management only (see components/dashboard/org-production-credits-panel.tsx) — the public site reads through `getOrganizationProductionsPage` instead, see below. */
-export async function getOrganizationProductionCredits(
-  game: GameSlug, organizationId: number,
-): Promise<OrgProductionCredit[]> {
+export async function getOrganizationProductionCredits(game: GameSlug, organizationId: number): Promise<OrgProductionCredit[]> {
   const { productionCredits, people, tournaments } = gameTables(game);
   const rows = await db
     .select({
@@ -155,25 +153,17 @@ export async function getOrganizationProductionCredits(
     .where(eq(productionCredits.organizationId, organizationId))
     .orderBy(desc(productionCredits.id));
 
-  const tournamentIds = [
-    ...new Set(
-      rows.map((r) => r.tournamentId).filter((id): id is number => id !== null),
-    ),
-  ];
+  const tournamentIds = [...new Set(rows.map((r) => r.tournamentId).filter((id): id is number => id !== null))];
   const tournamentRows = tournamentIds.length
-    ? await db
-        .select({ id: tournaments.id, name: tournaments.name })
-        .from(tournaments)
-        .where(inArray(tournaments.id, tournamentIds))
+    ? await db.select({ id: tournaments.id, name: tournaments.name }).from(tournaments).where(inArray(tournaments.id, tournamentIds))
     : [];
   const tournamentById = new Map(tournamentRows.map((t) => [t.id, t.name]));
 
-  const matchIds = rows
-    .map((r) => r.matchId)
-    .filter((id): id is number => id !== null);
+  const matchIds = rows.map((r) => r.matchId).filter((id): id is number => id !== null);
   const matchTargetById = await resolveMatchTargets(game, matchIds);
   const mapTargetById = await resolveMapTargets(
-    game, rows.map((r) => r.mapId).filter((id): id is number => id !== null),
+    game,
+    rows.map((r) => r.mapId).filter((id): id is number => id !== null),
   );
 
   return rows.flatMap((r): OrgProductionCredit[] => {
@@ -225,9 +215,7 @@ export async function getOrganizationProductionCredits(
   });
 }
 
-export async function getMatchTournamentId(
-  game: GameSlug, matchId: number,
-): Promise<number | null> {
+export async function getMatchTournamentId(game: GameSlug, matchId: number): Promise<number | null> {
   const { matches, stageContainers, stages } = gameTables(game);
   const [row] = await db
     .select({ tournamentId: stages.tournamentId })
@@ -242,9 +230,7 @@ export async function getMatchTournamentId(
 export type CreditMatchOption = { id: number; label: string };
 
 /** Backs the Match <Select> once a tournament is picked in the add-credit form — plain read, no search-as-you-type needed since a tournament rarely has more than a few dozen matches. */
-export async function getTournamentMatchOptionsForCredit(
-  game: GameSlug, tournamentId: number,
-): Promise<CreditMatchOption[]> {
+export async function getTournamentMatchOptionsForCredit(game: GameSlug, tournamentId: number): Promise<CreditMatchOption[]> {
   const { matches, entrants, stageContainers, stages } = gameTables(game);
   const containerRows = await db
     .select({ id: stageContainers.id })
@@ -271,26 +257,15 @@ export async function getTournamentMatchOptionsForCredit(
     )
     .orderBy(matches.round, matches.id);
 
-  const entrantIds = [
-    ...new Set(
-      matchRows
-        .flatMap((m) => [m.entrantAId, m.entrantBId])
-        .filter((id): id is number => id !== null),
-    ),
-  ];
+  const entrantIds = [...new Set(matchRows.flatMap((m) => [m.entrantAId, m.entrantBId]).filter((id): id is number => id !== null))];
   const entrantRows = entrantIds.length
-    ? await db
-        .select({ id: entrants.id, displayName: entrants.displayName })
-        .from(entrants)
-        .where(inArray(entrants.id, entrantIds))
+    ? await db.select({ id: entrants.id, displayName: entrants.displayName }).from(entrants).where(inArray(entrants.id, entrantIds))
     : [];
   const entrantById = new Map(entrantRows.map((e) => [e.id, e.displayName]));
 
   return matchRows.map((m) => {
-    const aName =
-      m.entrantAId !== null ? (entrantById.get(m.entrantAId) ?? "TBD") : "TBD";
-    const bName =
-      m.entrantBId !== null ? (entrantById.get(m.entrantBId) ?? "TBD") : "TBD";
+    const aName = m.entrantAId !== null ? (entrantById.get(m.entrantAId) ?? "TBD") : "TBD";
+    const bName = m.entrantBId !== null ? (entrantById.get(m.entrantBId) ?? "TBD") : "TBD";
     const round = m.roundName?.trim() || `R${m.round}`;
     const date = m.scheduledAt ? ` · ${m.scheduledAt.toISOString().slice(0, 16).replace("T", " ")} UTC` : "";
     return { id: m.id, label: `${aName} vs ${bName} (${round})${date}` };
@@ -338,9 +313,7 @@ type RawProductionRow = {
   mapId: number | null;
 };
 
-async function resolveTournamentNamesAndDates(
-  game: GameSlug, tournamentIds: number[],
-): Promise<Map<number, { name: string; startDate: Date | null }>> {
+async function resolveTournamentNamesAndDates(game: GameSlug, tournamentIds: number[]): Promise<Map<number, { name: string; startDate: Date | null }>> {
   const { tournaments } = gameTables(game);
   if (tournamentIds.length === 0) return new Map();
   const rows = await db
@@ -351,71 +324,47 @@ async function resolveTournamentNamesAndDates(
     })
     .from(tournaments)
     .where(inArray(tournaments.id, tournamentIds));
-  return new Map(
-    rows.map((t) => [
-      t.id,
-      { name: t.name, startDate: t.startDate ? new Date(t.startDate) : null },
-    ]),
-  );
+  return new Map(rows.map((t) => [t.id, { name: t.name, startDate: t.startDate ? new Date(t.startDate) : null }]));
 }
 
 /** Batch-resolves person/organization/tournament/match info for a set of raw production_credits rows — shared by the org/tournament/person "Production" pages below. */
-async function resolveProductionEntries(
-  game: GameSlug, rows: RawProductionRow[],
-): Promise<ProductionEntry[]> {
+async function resolveProductionEntries(game: GameSlug, rows: RawProductionRow[]): Promise<ProductionEntry[]> {
   const { people } = gameTables(game);
   const personIds = [...new Set(rows.map((r) => r.personId))];
-  const orgIds = [
-    ...new Set(
-      rows
-        .map((r) => r.organizationId)
-        .filter((id): id is number => id !== null),
-    ),
-  ];
-  const matchIds = rows
-    .map((r) => r.matchId)
-    .filter((id): id is number => id !== null);
+  const orgIds = [...new Set(rows.map((r) => r.organizationId).filter((id): id is number => id !== null))];
+  const matchIds = rows.map((r) => r.matchId).filter((id): id is number => id !== null);
   // Match entries carry their own tournament name, only tournament level entries need this lookup.
-  const directTournamentIds = [
-    ...new Set(
-      rows
-        .map((r) => r.tournamentId)
-        .filter((id): id is number => id !== null),
-    ),
-  ];
+  const directTournamentIds = [...new Set(rows.map((r) => r.tournamentId).filter((id): id is number => id !== null))];
 
-  const mapIds = rows
-    .map((r) => r.mapId)
-    .filter((id): id is number => id !== null);
+  const mapIds = rows.map((r) => r.mapId).filter((id): id is number => id !== null);
 
-  const [personRows, orgRows, logosByOrgId, matchTargetById, tournamentInfoById, mapTargetById] =
-    await Promise.all([
-      personIds.length
-        ? db
-            .select({
-              id: people.id,
-              handle: people.handle,
-              countryCode: people.countryCode,
-              secondaryCountryCode: people.secondaryCountryCode,
-            })
-            .from(people)
-            .where(inArray(people.id, personIds))
-        : [],
-      orgIds.length
-        ? db
-            .select({
-              id: organizations.id,
-              name: organizations.name,
-              slug: organizations.slug,
-            })
-            .from(organizations)
-            .where(inArray(organizations.id, orgIds))
-        : [],
-      getCurrentLogoUrlsThemed("organization", orgIds),
-      resolveMatchTargets(game, matchIds),
-      resolveTournamentNamesAndDates(game, directTournamentIds),
-      resolveMapTargets(game, mapIds),
-    ]);
+  const [personRows, orgRows, logosByOrgId, matchTargetById, tournamentInfoById, mapTargetById] = await Promise.all([
+    personIds.length
+      ? db
+          .select({
+            id: people.id,
+            handle: people.handle,
+            countryCode: people.countryCode,
+            secondaryCountryCode: people.secondaryCountryCode,
+          })
+          .from(people)
+          .where(inArray(people.id, personIds))
+      : [],
+    orgIds.length
+      ? db
+          .select({
+            id: organizations.id,
+            name: organizations.name,
+            slug: organizations.slug,
+          })
+          .from(organizations)
+          .where(inArray(organizations.id, orgIds))
+      : [],
+    getCurrentLogoUrlsThemed("organization", orgIds),
+    resolveMatchTargets(game, matchIds),
+    resolveTournamentNamesAndDates(game, directTournamentIds),
+    resolveMapTargets(game, mapIds),
+  ]);
 
   const personById = new Map(personRows.map((p) => [p.id, p]));
   const orgById = new Map(
@@ -434,10 +383,7 @@ async function resolveProductionEntries(
   return rows.flatMap((r): ProductionEntry[] => {
     const person = personById.get(r.personId);
     if (!person) return []; // dangling reference — skip rather than crash the page
-    const organization =
-      r.organizationId !== null
-        ? (orgById.get(r.organizationId) ?? null)
-        : null;
+    const organization = r.organizationId !== null ? (orgById.get(r.organizationId) ?? null) : null;
     const base = {
       id: r.id,
       role: r.role,
@@ -518,11 +464,8 @@ function sortRoles(roles: string[]): string[] {
  * date/name sources (a directly-linked tournament, or the one reached through the entry's match)
  * so ORDER BY/LIMIT run in Postgres instead of resolving and sorting every credit in memory.
  */
-async function paginateProductionRows(
-  game: GameSlug, scopeClause: SQL,
-  opts: ProductionPageOpts<"tournament" | "target" | "date">,
-): Promise<ProductionPage> {
-    const { productionCredits, tournaments, matches, entrants, stageContainers, stages } = gameTables(game);
+async function paginateProductionRows(game: GameSlug, scopeClause: SQL, opts: ProductionPageOpts<"tournament" | "target" | "date">): Promise<ProductionPage> {
+  const { productionCredits, tournaments, matches, entrants, stageContainers, stages } = gameTables(game);
   const pageSize = opts.pageSize ?? DEFAULT_PAGE_SIZE;
 
   const creditMaps = alias(seriesMapTableOf(game), "prod_credit_maps");
@@ -541,10 +484,7 @@ async function paginateProductionRows(
   const targetName = sql`case when ${productionCredits.tournamentId} is not null then '' else coalesce(${matchEntrantA.displayName}, 'TBD') || ' vs ' || coalesce(${matchEntrantB.displayName}, 'TBD') end`;
   const sortExpr = opts.sort === "date" ? entryDate : opts.sort === "target" ? targetName : sortName;
   // Undated entries always last, whatever the direction.
-  const orderBy =
-    opts.direction === "asc"
-      ? sql`${sortExpr} asc nulls last`
-      : sql`${sortExpr} desc nulls last`;
+  const orderBy = opts.direction === "asc" ? sql`${sortExpr} asc nulls last` : sql`${sortExpr} desc nulls last`;
 
   const conditions: SQL[] = [scopeClause];
   if (opts.role) conditions.push(eq(productionCredits.role, opts.role));
@@ -570,10 +510,7 @@ async function paginateProductionRows(
       .leftJoin(matches, eq(matches.id, creditMatchId))
       .leftJoin(matchContainers, eq(matchContainers.id, matches.containerId))
       .leftJoin(matchStages, eq(matchStages.id, matchContainers.stageId))
-      .leftJoin(
-        matchTournaments,
-        eq(matchTournaments.id, matchStages.tournamentId),
-      )
+      .leftJoin(matchTournaments, eq(matchTournaments.id, matchStages.tournamentId))
       .leftJoin(matchEntrantA, eq(matchEntrantA.id, matches.entrantAId))
       .leftJoin(matchEntrantB, eq(matchEntrantB.id, matches.entrantBId))
       .where(whereClause)
@@ -591,10 +528,7 @@ async function paginateProductionRows(
       .leftJoin(creditMaps, eq(creditMaps.id, productionCredits.mapId))
       .leftJoin(matches, eq(matches.id, creditMatchId))
       .where(whereClause),
-    db
-      .selectDistinct({ role: productionCredits.role })
-      .from(productionCredits)
-      .where(scopeClause),
+    db.selectDistinct({ role: productionCredits.role }).from(productionCredits).where(scopeClause),
     selectPage(requestedPage),
   ]);
   const total = countRow?.value ?? 0;
@@ -617,24 +551,23 @@ export type OrganizationProductionSort = "tournament" | "date";
 
 /** Org page's "Production" tab — every production credit given on this organization's behalf, across all its tournaments. */
 export async function getOrganizationProductionsPage(
-  game: GameSlug, organizationId: number,
+  game: GameSlug,
+  organizationId: number,
   opts: ProductionPageOpts<OrganizationProductionSort>,
 ): Promise<ProductionPage> {
   const { productionCredits } = gameTables(game);
-  return paginateProductionRows(
-    game, eq(productionCredits.organizationId, organizationId),
-    opts,
-  );
+  return paginateProductionRows(game, eq(productionCredits.organizationId, organizationId), opts);
 }
 
 export type TournamentProductionSort = "target" | "date";
 
 /** Tournament page's "Production" tab — production credits scoped to this tournament, whether given at the tournament level, on one of its matches or on one of their maps. */
 export async function getTournamentProductionsPage(
-  game: GameSlug, tournamentId: number,
+  game: GameSlug,
+  tournamentId: number,
   opts: ProductionPageOpts<TournamentProductionSort>,
 ): Promise<ProductionPage> {
-    const { productionCredits, matches, stageContainers, stages } = gameTables(game);
+  const { productionCredits, matches, stageContainers, stages } = gameTables(game);
   const mapTable = seriesMapTableOf(game);
   const tournamentMatchIds = db
     .select({ id: matches.id })
@@ -644,13 +577,11 @@ export async function getTournamentProductionsPage(
     .where(eq(stages.tournamentId, tournamentId));
 
   return paginateProductionRows(
-    game, or(
+    game,
+    or(
       eq(productionCredits.tournamentId, tournamentId),
       inArray(productionCredits.matchId, tournamentMatchIds),
-      inArray(
-        productionCredits.mapId,
-        db.select({ id: mapTable.id }).from(mapTable).where(inArray(mapTable.matchId, tournamentMatchIds)),
-      ),
+      inArray(productionCredits.mapId, db.select({ id: mapTable.id }).from(mapTable).where(inArray(mapTable.matchId, tournamentMatchIds))),
     )!,
     opts,
   );
@@ -659,10 +590,7 @@ export async function getTournamentProductionsPage(
 export type PersonProductionSort = "tournament" | "date";
 
 /** People page's "Production" tab — every production this person has been credited on, across every organization. */
-export async function getPersonProductionsPage(
-  game: GameSlug, personId: number,
-  opts: ProductionPageOpts<PersonProductionSort>,
-): Promise<ProductionPage> {
+export async function getPersonProductionsPage(game: GameSlug, personId: number, opts: ProductionPageOpts<PersonProductionSort>): Promise<ProductionPage> {
   const { productionCredits } = gameTables(game);
   return paginateProductionRows(game, eq(productionCredits.personId, personId), opts);
 }

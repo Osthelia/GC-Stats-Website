@@ -17,5 +17,9 @@ const STYLES = {
 
 /** Shared colored active/inactive badge, same palette as the moderation status badges. */
 export function ActiveStatusBadge({ active, activeLabel, inactiveLabel }: { active: boolean; activeLabel: ReactNode; inactiveLabel: ReactNode }) {
-  return <Badge variant="outline" className={cn(active ? STYLES.active : STYLES.inactive)}>{active ? activeLabel : inactiveLabel}</Badge>;
+  return (
+    <Badge variant="outline" className={cn(active ? STYLES.active : STYLES.inactive)}>
+      {active ? activeLabel : inactiveLabel}
+    </Badge>
+  );
 }

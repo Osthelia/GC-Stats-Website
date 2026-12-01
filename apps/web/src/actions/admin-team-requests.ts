@@ -44,13 +44,28 @@ export type CreateTeamRequestInput = {
 };
 
 export type TeamRequestField = "team" | "items" | "message" | "contact";
-export type TeamRequestError = "teamRequired" | "teamNotFound" | "itemsInvalid" | "itemsRequired" | "messageRequired" | "messageTooLong" | "contactRequired" | "contactInvalid" | "contactTooLong" | "urlInvalid" | "emailInvalid" | "discordInvalid" | "alreadyPending" | "notFound" | "invalidState";
+export type TeamRequestError =
+  | "teamRequired"
+  | "teamNotFound"
+  | "itemsInvalid"
+  | "itemsRequired"
+  | "messageRequired"
+  | "messageTooLong"
+  | "contactRequired"
+  | "contactInvalid"
+  | "contactTooLong"
+  | "urlInvalid"
+  | "emailInvalid"
+  | "discordInvalid"
+  | "alreadyPending"
+  | "notFound"
+  | "invalidState";
 
 export type CreateTeamRequestResult = { ok: true; id: number } | { ok: false; error: TeamRequestError; field?: TeamRequestField };
 export type SetTeamRequestStatusResult = { ok: true } | { ok: false; error: TeamRequestError };
 
 function isUniqueViolation(error: unknown): boolean {
-  const code = (error as { code?: string; cause?: { code?: string } } | null);
+  const code = error as { code?: string; cause?: { code?: string } } | null;
   return code?.code === "23505" || code?.cause?.code === "23505";
 }
 
@@ -86,8 +101,12 @@ export async function createTeamRequest(input: CreateTeamRequestInput): Promise<
   const contactValue = typeof input.contactValue === "string" ? input.contactValue.trim() : "";
   const contactLabel = typeof input.contactLabel === "string" ? input.contactLabel.trim() : "";
   if (!contactValue || !contactLabel) return { ok: false, error: "contactRequired", field: "contact" };
-  if (contactValue.length > TEAM_REQUEST_CONTACT_MAX || contactLabel.length > TEAM_REQUEST_CONTACT_MAX) return { ok: false, error: "contactTooLong", field: "contact" };
-  if (!(TEAM_REQUEST_CONTACT_KINDS as readonly string[]).includes(input.contactKind) || !(TEAM_REQUEST_CONTACT_CHANNELS as readonly string[]).includes(input.contactChannel)) {
+  if (contactValue.length > TEAM_REQUEST_CONTACT_MAX || contactLabel.length > TEAM_REQUEST_CONTACT_MAX)
+    return { ok: false, error: "contactTooLong", field: "contact" };
+  if (
+    !(TEAM_REQUEST_CONTACT_KINDS as readonly string[]).includes(input.contactKind) ||
+    !(TEAM_REQUEST_CONTACT_CHANNELS as readonly string[]).includes(input.contactChannel)
+  ) {
     return { ok: false, error: "contactInvalid", field: "contact" };
   }
   if (input.contactChannel === "website" && !isHttpUrl(contactValue)) return { ok: false, error: "urlInvalid", field: "contact" };

@@ -68,7 +68,9 @@ export default function PrivacyPage() {
           <SmallCard title={t("retention.title")}>{t("retention.text")}</SmallCard>
           <SmallCard title={t("rights.title")}>
             <p className="mb-3">{t("rights.text")}</p>
-            <p className="inline-block border border-white/5 bg-[var(--gcs-surface-2)] p-2 text-[10px] font-bold uppercase text-neutral-50">{t("rights.contact")}</p>
+            <p className="inline-block border border-white/5 bg-[var(--gcs-surface-2)] p-2 text-[10px] font-bold uppercase text-neutral-50">
+              {t("rights.contact")}
+            </p>
           </SmallCard>
         </div>
 

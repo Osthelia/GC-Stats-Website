@@ -99,5 +99,9 @@ export function LolObjectiveStrip({
   // No dragons: nothing is shown. Side by side the empty slot keeps its width, so the counts stay in line with the
   // other team's; stacked it would be an empty line, so it is left out.
   const items = dragons.length === 0 && split ? countedItems : [dragonsItem, ...countedItems];
-  return <div className={`flex flex-wrap items-center gap-2 ${split ? "justify-start gap-x-6" : "justify-around"} ${tone}`}>{mirrored ? items.reverse() : items}</div>;
+  return (
+    <div className={`flex flex-wrap items-center gap-2 ${split ? "justify-start gap-x-6" : "justify-around"} ${tone}`}>
+      {mirrored ? items.reverse() : items}
+    </div>
+  );
 }

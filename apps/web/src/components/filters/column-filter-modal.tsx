@@ -203,7 +203,10 @@ export function ColumnFilterButton({ label, activeCount, onClick }: { label: str
       </svg>
       {label}
       {activeCount > 0 && (
-        <span className="flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-[9px] font-black" style={{ background: "#e4ae22", color: "#0b0b0c" }}>
+        <span
+          className="flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-[9px] font-black"
+          style={{ background: "#e4ae22", color: "#0b0b0c" }}
+        >
           {activeCount}
         </span>
       )}
@@ -267,7 +270,11 @@ export function ColumnFilterModal({
       >
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-[13px] font-black tracking-wide text-neutral-100 uppercase">{labels.title}</h3>
-          <button type="button" onClick={onClose} className="rounded-md p-1 text-neutral-500 transition-colors hover:bg-white/5 hover:text-neutral-200 active:scale-90">
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-md p-1 text-neutral-500 transition-colors hover:bg-white/5 hover:text-neutral-200 active:scale-90"
+          >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>

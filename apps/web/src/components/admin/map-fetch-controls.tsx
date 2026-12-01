@@ -193,7 +193,13 @@ function TeamColorAmbiguousDialog({
                 ))}
               </ul>
 
-              <Button size="lg" variant={suggested && roster.color !== suggested ? "outline" : "default"} className="w-full" disabled={pending} onClick={() => onSelect(roster.color)}>
+              <Button
+                size="lg"
+                variant={suggested && roster.color !== suggested ? "outline" : "default"}
+                className="w-full"
+                disabled={pending}
+                onClick={() => onSelect(roster.color)}
+              >
                 {t("selectAsTeamA")}
               </Button>
             </div>
@@ -293,13 +299,31 @@ function MergeSegmentsDialog({
               <div key={index} className="flex flex-col gap-2 rounded-lg border p-3">
                 <div className="grid grid-cols-[1fr_6rem_6rem_auto] items-end gap-2">
                   <FormField label={t("mergeSegmentMatchId")} htmlFor={`merge-matchid-${index}`} required>
-                    <Input id={`merge-matchid-${index}`} className="font-mono text-xs" value={segment.matchId} onChange={(e) => updateSegment(index, { matchId: e.target.value })} />
+                    <Input
+                      id={`merge-matchid-${index}`}
+                      className="font-mono text-xs"
+                      value={segment.matchId}
+                      onChange={(e) => updateSegment(index, { matchId: e.target.value })}
+                    />
                   </FormField>
                   <FormField label={t("mergeSegmentStartRound")} htmlFor={`merge-start-${index}`} required>
-                    <Input id={`merge-start-${index}`} type="number" min={1} value={segment.startRound} onChange={(e) => updateSegment(index, { startRound: e.target.value })} />
+                    <Input
+                      id={`merge-start-${index}`}
+                      type="number"
+                      min={1}
+                      value={segment.startRound}
+                      onChange={(e) => updateSegment(index, { startRound: e.target.value })}
+                    />
                   </FormField>
                   <FormField label={t("mergeSegmentEndRound")} htmlFor={`merge-end-${index}`} required>
-                    <Input id={`merge-end-${index}`} type="number" min={1} disabled={segment.toLastRound} value={segment.toLastRound ? "" : segment.endRound} onChange={(e) => updateSegment(index, { endRound: e.target.value })} />
+                    <Input
+                      id={`merge-end-${index}`}
+                      type="number"
+                      min={1}
+                      disabled={segment.toLastRound}
+                      value={segment.toLastRound ? "" : segment.endRound}
+                      onChange={(e) => updateSegment(index, { endRound: e.target.value })}
+                    />
                   </FormField>
                   <Button
                     type="button"
@@ -327,7 +351,14 @@ function MergeSegmentsDialog({
             ))}
           </div>
 
-          <Button type="button" variant="outline" size="sm" className="self-start" disabled={segments.length >= 5} onClick={() => setSegments((prev) => [...prev, emptySegment()])}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="self-start"
+            disabled={segments.length >= 5}
+            onClick={() => setSegments((prev) => [...prev, emptySegment()])}
+          >
             {t("mergeAddSegment")}
           </Button>
 
@@ -406,7 +437,12 @@ export function MapFetchControls({
     startRenew(async () => {
       const result = await renewMapData(game, mapId, apiMatchId ?? "");
       if (!result.ok) {
-        if (result.error.kind === "mapNotFound" || result.error.kind === "noMatchId" || result.error.kind === "regionNotConfigured" || result.error.kind === "duplicateMatchId") {
+        if (
+          result.error.kind === "mapNotFound" ||
+          result.error.kind === "noMatchId" ||
+          result.error.kind === "regionNotConfigured" ||
+          result.error.kind === "duplicateMatchId"
+        ) {
           toast.error(t(`error.${result.error.kind}`));
         } else if (result.error.kind === "rateLimited") {
           const seconds = result.error.retryAfterSeconds;
@@ -437,9 +473,23 @@ export function MapFetchControls({
         {t("mergeButton")}
       </Button>
 
-      {missingPuuids && <MissingPuuidsDialog mapId={mapId} players={missingPuuids} pending={fetchPending} onCancel={() => setMissingPuuids(null)} onResolve={(mapping) => runFetch({ puuidMapping: mapping })} />}
+      {missingPuuids && (
+        <MissingPuuidsDialog
+          mapId={mapId}
+          players={missingPuuids}
+          pending={fetchPending}
+          onCancel={() => setMissingPuuids(null)}
+          onResolve={(mapping) => runFetch({ puuidMapping: mapping })}
+        />
+      )}
       {ambiguousSide && (
-        <TeamColorAmbiguousDialog rosters={ambiguousSide.rosters} suggested={ambiguousSide.suggested} pending={fetchPending} onCancel={() => setAmbiguousSide(null)} onSelect={(color) => runFetch({ teamAColor: color })} />
+        <TeamColorAmbiguousDialog
+          rosters={ambiguousSide.rosters}
+          suggested={ambiguousSide.suggested}
+          pending={fetchPending}
+          onCancel={() => setAmbiguousSide(null)}
+          onSelect={(color) => runFetch({ teamAColor: color })}
+        />
       )}
       <MergeSegmentsDialog mapId={mapId} open={mergeOpen} onOpenChange={setMergeOpen} onMerged={onMatchId} />
       <GameSearchDialog mapId={mapId} open={searchOpen} onOpenChange={setSearchOpen} onSelect={onMatchId} />

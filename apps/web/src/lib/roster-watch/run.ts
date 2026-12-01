@@ -48,7 +48,16 @@ export interface RosterWatchStore {
 
 export type ClassifyFn = (input: { text: string; media: XSignalMedia[]; teamName: string }) => Promise<ClassifierResult>;
 
-export type RunStats = { accounts: number; failedAccounts: number; apiCalls: number; tweets: number; excluded: number; classified: number; errors: number; retried: number };
+export type RunStats = {
+  accounts: number;
+  failedAccounts: number;
+  apiCalls: number;
+  tweets: number;
+  excluded: number;
+  classified: number;
+  errors: number;
+  retried: number;
+};
 
 /** One line preview of a tweet for the logs. */
 function preview(text: string): string {
@@ -89,17 +98,33 @@ export async function runRosterWatch(deps: {
     try {
       const collected = await collectAccountTweets(provider, account, now);
       stats.apiCalls += collected.apiCalls;
-      console.log("[roster-watch] @%s fetched: %d kept, %d skipped, %d API call(s)", account.xHandle, collected.tweets.length, collected.skipped.length, collected.apiCalls);
-      for (const { tweet, reason } of collected.skipped) console.log("[roster-watch] @%s #%s skipped (%s) | %s", account.xHandle, tweet.id, reason, preview(tweet.text));
+      console.log(
+        "[roster-watch] @%s fetched: %d kept, %d skipped, %d API call(s)",
+        account.xHandle,
+        collected.tweets.length,
+        collected.skipped.length,
+        collected.apiCalls,
+      );
+      for (const { tweet, reason } of collected.skipped)
+        console.log("[roster-watch] @%s #%s skipped (%s) | %s", account.xHandle, tweet.id, reason, preview(tweet.text));
       if (collected.stop) console.log("[roster-watch] @%s stopped paging at #%s (%s)", account.xHandle, collected.stop.tweetId, collected.stop.reason);
 
       const known = await store.existingTweetIds(collected.tweets.map((tweet) => tweet.id));
       const fresh = collected.tweets.filter((tweet) => !known.has(tweet.id));
       stats.tweets += fresh.length;
-      for (const tweet of collected.tweets) if (known.has(tweet.id)) console.log("[roster-watch] @%s #%s already stored, ignored | %s", account.xHandle, tweet.id, preview(tweet.text));
+      for (const tweet of collected.tweets)
+        if (known.has(tweet.id)) console.log("[roster-watch] @%s #%s already stored, ignored | %s", account.xHandle, tweet.id, preview(tweet.text));
 
       for (const tweet of fresh) {
-        const base = { tweetId: tweet.id, accountId: account.id, teamId: account.teamId, tweetUrl: tweet.url, text: tweet.text, media: tweet.media, tweetedAt: tweet.tweetedAt };
+        const base = {
+          tweetId: tweet.id,
+          accountId: account.id,
+          teamId: account.teamId,
+          tweetUrl: tweet.url,
+          text: tweet.text,
+          media: tweet.media,
+          tweetedAt: tweet.tweetedAt,
+        };
         const decision = applyRules({ text: tweet.text, mediaTypes: tweet.media.map((m) => m.type) }, rules);
 
         if (decision.excluded) {
@@ -128,17 +153,26 @@ export async function runRosterWatch(deps: {
             preview(tweet.text),
           );
         } catch (error) {
-          console.error("[roster-watch] @%s #%s classification failed, stored as error, retried next run | %s", account.xHandle, tweet.id, preview(tweet.text), error);
+          console.error(
+            "[roster-watch] @%s #%s classification failed, stored as error, retried next run | %s",
+            account.xHandle,
+            tweet.id,
+            preview(tweet.text),
+            error,
+          );
           await store.insertSignal({ ...base, stage: "error", exclusionRuleId: null, classification: null });
           stats.errors++;
           accountErrors++;
           failedThisRun.add(tweet.id);
           // The stored error row is retried by the retry pass of a later run (recent tweets only).
-          if (++consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) throw new Error(`Classifier failing, run stopped: ${errorMessage(error)}`);
+          if (++consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) throw new Error(`Classifier failing, run stopped: ${errorMessage(error)}`, { cause: error });
         }
       }
 
-      const warnings = [accountErrors > 0 ? `${accountErrors} classification(s) failed` : null, collected.stop?.reason === "max_pages" ? "page limit reached, older tweets skipped" : null].filter(Boolean);
+      const warnings = [
+        accountErrors > 0 ? `${accountErrors} classification(s) failed` : null,
+        collected.stop?.reason === "max_pages" ? "page limit reached, older tweets skipped" : null,
+      ].filter(Boolean);
       await store.updateAccount(account.id, {
         xUserId: collected.userId,
         lastSeenTweetId: collected.newestSeenId ?? account.lastSeenTweetId,
@@ -153,7 +187,8 @@ export async function runRosterWatch(deps: {
     }
   }
 
-  const retryable = consecutiveFailures >= MAX_CONSECUTIVE_FAILURES ? [] : (await store.listErroredSignals()).filter((signal) => !failedThisRun.has(signal.tweetId));
+  const retryable =
+    consecutiveFailures >= MAX_CONSECUTIVE_FAILURES ? [] : (await store.listErroredSignals()).filter((signal) => !failedThisRun.has(signal.tweetId));
   for (const signal of retryable) {
     try {
       const classification = await classify({ text: signal.text, media: signal.media, teamName: signal.teamName });

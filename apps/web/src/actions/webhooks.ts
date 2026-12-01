@@ -26,7 +26,17 @@ import { DEFAULT_GAME } from "@gc-stats/db/game";
 import { searchTeamsQuery } from "@/lib/team-search";
 import type { TeamPickerResult } from "@/lib/team-search";
 import { isDiscordWebhookUrl, validateWebhookUrl, type WebhookUrlError } from "@/lib/webhooks/url-guard";
-import { ROSTER_WEBHOOK_EVENT, WEBHOOK_KINDS, WEBHOOK_LIMITS, WEBHOOK_OFFICIAL_FILTERS, isWebhookEvent, type WebhookEvent, type WebhookKeyScope, type WebhookKind, type WebhookOfficialFilter } from "@/lib/webhooks/shared";
+import {
+  ROSTER_WEBHOOK_EVENT,
+  WEBHOOK_KINDS,
+  WEBHOOK_LIMITS,
+  WEBHOOK_OFFICIAL_FILTERS,
+  isWebhookEvent,
+  type WebhookEvent,
+  type WebhookKeyScope,
+  type WebhookKind,
+  type WebhookOfficialFilter,
+} from "@/lib/webhooks/shared";
 
 export type WebhookEndpointInput = {
   kind: unknown;
@@ -61,8 +71,15 @@ function generateSecret(): string {
 /** Checks the actor may manage this partner key, throws when not signed in or not allowed. */
 async function authorizeKey(scope: WebhookKeyScope): Promise<{ userId: string; keyActive: boolean } | null> {
   if (!Number.isInteger(scope.apiKeyId) || scope.apiKeyId <= 0) return null;
-  const actor = scope.organizationId != null ? await requireDashboardOrgActorPermission(scope.organizationId, ORGANIZATION_PERMISSIONS.apiKeysManage) : await requireApiKeyActor();
-  const [key] = await db.select({ userId: apiKeys.userId, organizationId: apiKeys.organizationId, kind: apiKeys.kind, isActive: apiKeys.isActive }).from(apiKeys).where(eq(apiKeys.id, scope.apiKeyId)).limit(1);
+  const actor =
+    scope.organizationId != null
+      ? await requireDashboardOrgActorPermission(scope.organizationId, ORGANIZATION_PERMISSIONS.apiKeysManage)
+      : await requireApiKeyActor();
+  const [key] = await db
+    .select({ userId: apiKeys.userId, organizationId: apiKeys.organizationId, kind: apiKeys.kind, isActive: apiKeys.isActive })
+    .from(apiKeys)
+    .where(eq(apiKeys.id, scope.apiKeyId))
+    .limit(1);
   if (!key || key.kind !== "partner") return null;
   const owned = scope.organizationId != null ? key.organizationId === scope.organizationId : key.userId === actor.userId;
   return owned ? { userId: actor.userId, keyActive: key.isActive } : null;
@@ -78,7 +95,15 @@ async function findEndpoint(apiKeyId: number, endpointId: unknown) {
   return row ?? null;
 }
 
-type ValidEndpoint = { kind: WebhookKind; url: string; description: string | null; events: WebhookEvent[]; filterRegions: string[]; filterTeamIds: number[]; filterOfficial: WebhookOfficialFilter };
+type ValidEndpoint = {
+  kind: WebhookKind;
+  url: string;
+  description: string | null;
+  events: WebhookEvent[];
+  filterRegions: string[];
+  filterTeamIds: number[];
+  filterOfficial: WebhookOfficialFilter;
+};
 
 async function validateInput(input: WebhookEndpointInput): Promise<{ ok: true; value: ValidEndpoint } | { ok: false; fieldErrors: WebhookFieldErrors }> {
   const fieldErrors: WebhookFieldErrors = {};
@@ -113,7 +138,10 @@ async function validateInput(input: WebhookEndpointInput): Promise<{ ok: true; v
   else if (teamIds.length > 0) {
     const unique = [...new Set(teamIds as number[])];
     const { teams } = valorantTables;
-    const found = await db.select({ id: teams.id }).from(teams).where(and(inArray(teams.id, unique), eq(teams.isGhost, false)));
+    const found = await db
+      .select({ id: teams.id })
+      .from(teams)
+      .where(and(inArray(teams.id, unique), eq(teams.isGhost, false)));
     if (found.length !== unique.length) fieldErrors.filterTeamIds = "unknownTeam";
   }
 
@@ -153,7 +181,14 @@ export async function createWebhookEndpoint(scope: WebhookKeyScope, input: Webho
     .values({ apiKeyId: scope.apiKeyId, ...validated.value, secretEncrypted: encrypt(secret) })
     .returning({ id: webhookEndpoints.id });
   if (!row) throw new Error("webhook endpoint insert returned no row");
-  await logActivity({ subject: "apiKey", subjectId: scope.apiKeyId, event: "updated", description: `Created webhook #${row.id} on API key #${scope.apiKeyId}`, actorUserId: actor.userId, properties: { section: "webhook", webhookId: row.id } });
+  await logActivity({
+    subject: "apiKey",
+    subjectId: scope.apiKeyId,
+    event: "updated",
+    description: `Created webhook #${row.id} on API key #${scope.apiKeyId}`,
+    actorUserId: actor.userId,
+    properties: { section: "webhook", webhookId: row.id },
+  });
   // A Discord endpoint is not signed, its secret is never used.
   return { ok: true, secret: validated.value.kind === "standard" ? secret : undefined };
 }
@@ -179,7 +214,14 @@ export async function updateWebhookEndpoint(scope: WebhookKeyScope, endpointId: 
       updatedAt: new Date(),
     })
     .where(eq(webhookEndpoints.id, endpoint.id));
-  await logActivity({ subject: "apiKey", subjectId: scope.apiKeyId, event: "updated", description: `Updated webhook #${endpoint.id} on API key #${scope.apiKeyId}`, actorUserId: actor.userId, properties: { section: "webhook", webhookId: endpoint.id } });
+  await logActivity({
+    subject: "apiKey",
+    subjectId: scope.apiKeyId,
+    event: "updated",
+    description: `Updated webhook #${endpoint.id} on API key #${scope.apiKeyId}`,
+    actorUserId: actor.userId,
+    properties: { section: "webhook", webhookId: endpoint.id },
+  });
   return { ok: true, secret: secret ?? undefined };
 }
 
@@ -192,7 +234,14 @@ export async function setWebhookEndpointActive(scope: WebhookKeyScope, endpointI
     .update(webhookEndpoints)
     .set({ isActive: active, updatedAt: new Date(), ...(active ? { disabledReason: null, consecutiveFailures: 0 } : {}) })
     .where(eq(webhookEndpoints.id, endpoint.id));
-  await logActivity({ subject: "apiKey", subjectId: scope.apiKeyId, event: "updated", description: `${active ? "Enabled" : "Disabled"} webhook #${endpoint.id} on API key #${scope.apiKeyId}`, actorUserId: actor.userId, properties: { section: "webhook", webhookId: endpoint.id } });
+  await logActivity({
+    subject: "apiKey",
+    subjectId: scope.apiKeyId,
+    event: "updated",
+    description: `${active ? "Enabled" : "Disabled"} webhook #${endpoint.id} on API key #${scope.apiKeyId}`,
+    actorUserId: actor.userId,
+    properties: { section: "webhook", webhookId: endpoint.id },
+  });
   return { ok: true };
 }
 
@@ -202,7 +251,14 @@ export async function deleteWebhookEndpoint(scope: WebhookKeyScope, endpointId: 
   if (!actor || !endpoint) return { ok: false, error: "notFound" };
 
   await db.delete(webhookEndpoints).where(eq(webhookEndpoints.id, endpoint.id));
-  await logActivity({ subject: "apiKey", subjectId: scope.apiKeyId, event: "updated", description: `Deleted webhook #${endpoint.id} on API key #${scope.apiKeyId}`, actorUserId: actor.userId, properties: { section: "webhook", webhookId: endpoint.id } });
+  await logActivity({
+    subject: "apiKey",
+    subjectId: scope.apiKeyId,
+    event: "updated",
+    description: `Deleted webhook #${endpoint.id} on API key #${scope.apiKeyId}`,
+    actorUserId: actor.userId,
+    properties: { section: "webhook", webhookId: endpoint.id },
+  });
   return { ok: true };
 }
 
@@ -219,8 +275,18 @@ export async function rotateWebhookSecret(scope: WebhookKeyScope, endpointId: un
   if (!actor || !endpoint) return { ok: false, error: "notFound" };
 
   const secret = generateSecret();
-  await db.update(webhookEndpoints).set({ secretEncrypted: encrypt(secret), updatedAt: new Date() }).where(eq(webhookEndpoints.id, endpoint.id));
-  await logActivity({ subject: "apiKey", subjectId: scope.apiKeyId, event: "updated", description: `Rotated the secret of webhook #${endpoint.id}`, actorUserId: actor.userId, properties: { section: "webhook", webhookId: endpoint.id } });
+  await db
+    .update(webhookEndpoints)
+    .set({ secretEncrypted: encrypt(secret), updatedAt: new Date() })
+    .where(eq(webhookEndpoints.id, endpoint.id));
+  await logActivity({
+    subject: "apiKey",
+    subjectId: scope.apiKeyId,
+    event: "updated",
+    description: `Rotated the secret of webhook #${endpoint.id}`,
+    actorUserId: actor.userId,
+    properties: { section: "webhook", webhookId: endpoint.id },
+  });
   return { ok: true, secret };
 }
 

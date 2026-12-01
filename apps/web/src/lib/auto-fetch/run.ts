@@ -78,8 +78,8 @@ async function findLiveMaps(now: Date): Promise<LiveMap[]> {
         isNotNull(matches.entrantAId),
         isNotNull(matches.entrantBId),
         gte(matches.scheduledAt, new Date(now.getTime() - LIVE_HOURS * HOUR)),
-        lte(matches.scheduledAt, new Date(now.getTime() + EARLY_MINUTES * 60 * 1000))
-      )
+        lte(matches.scheduledAt, new Date(now.getTime() + EARLY_MINUTES * 60 * 1000)),
+      ),
     )
     .orderBy(desc(matches.scheduledAt), asc(maps.order));
 
@@ -108,7 +108,8 @@ async function processMap(map: LiveMap, budget: RequestBudget, now: Date): Promi
     if (games.has(matchId)) return games.get(matchId)!;
     if (!budget.take()) return null;
     const result = await getMatch(region!, matchId, { esportsFirst, allowRetry: () => budget.take() });
-    const valid = result.ok && result.data.matchInfo && Array.isArray(result.data.players) && Array.isArray(result.data.teams) && Array.isArray(result.data.roundResults);
+    const valid =
+      result.ok && result.data.matchInfo && Array.isArray(result.data.players) && Array.isArray(result.data.teams) && Array.isArray(result.data.roundResults);
     const fetched: Fetched | null = valid && result.ok ? { match: result.data, client: result.servedByRegion === "esports" ? "esports" : "live" } : null;
     if (!result.ok && result.error.kind === "rateLimited") budget.exhaust();
     games.set(matchId, fetched);
@@ -136,7 +137,7 @@ async function processMap(map: LiveMap, budget: RequestBudget, now: Date): Promi
     const esports = await listEsportsPuuids(personId);
     const live = accounts.find((a) => a.id === personId)?.valId;
     const targets: { target: SearchTarget; puuid: string }[] = searchTargets(region, set?.riotClient ?? null).flatMap((target) =>
-      (target.client === "esports" ? esports.slice(-1) : live ? [live] : []).map((puuid) => ({ target, puuid }))
+      (target.client === "esports" ? esports.slice(-1) : live ? [live] : []).map((puuid) => ({ target, puuid })),
     );
     for (const { target, puuid } of targets) {
       if (!budget.take()) break;
@@ -152,7 +153,10 @@ async function processMap(map: LiveMap, budget: RequestBudget, now: Date): Promi
   }
   if (found.size === 0) return "none";
 
-  const used = await db.select({ apiMatchId: maps.apiMatchId }).from(maps).where(and(inArray(maps.apiMatchId, [...found.keys()]), ne(maps.id, map.mapId)));
+  const used = await db
+    .select({ apiMatchId: maps.apiMatchId })
+    .from(maps)
+    .where(and(inArray(maps.apiMatchId, [...found.keys()]), ne(maps.id, map.mapId)));
   for (const row of used) found.delete(row.apiMatchId!);
 
   const content = await getRiotContent(region === "esports" ? "eu" : region);
@@ -163,7 +167,11 @@ async function processMap(map: LiveMap, budget: RequestBudget, now: Date): Promi
     if (!game) continue;
     const { match } = game;
     const participants = match.players.filter((p) => !p.isObserver && (p.teamId === "Red" || p.teamId === "Blue"));
-    const personByPuuid = await findPersonIdsByPuuids(GAME, participants.map((p) => p.puuid), game.client);
+    const personByPuuid = await findPersonIdsByPuuids(
+      GAME,
+      participants.map((p) => p.puuid),
+      game.client,
+    );
     const players = matchPlayers([...personByPuuid.values()], teamA, teamB);
     const score = (color: "Red" | "Blue") => match.teams.find((t) => t.teamId === color)?.roundsWon ?? 0;
     const eligible = (team: TeamContext) => [...entry.via].some((id) => team.eligible.has(id));
@@ -175,8 +183,16 @@ async function processMap(map: LiveMap, budget: RequestBudget, now: Date): Promi
       { id: "gameType", passed: isStandardGame(match) },
       { id: "score", passed: isCoherentScore(score("Red"), score("Blue")), detail: { score: `${score("Red")} - ${score("Blue")}` } },
       { id: "rounds", passed: areRoundsLogical(match) },
-      { id: "knownPlayers", passed: participants.length > 0 && personByPuuid.size === participants.length, detail: { known: personByPuuid.size, total: participants.length } },
-      { id: "timing", passed: isOnTime(match.matchInfo.gameStartMillis, map.scheduledAt.getTime(), ends), detail: { time: new Date(match.matchInfo.gameStartMillis).toISOString() } },
+      {
+        id: "knownPlayers",
+        passed: participants.length > 0 && personByPuuid.size === participants.length,
+        detail: { known: personByPuuid.size, total: participants.length },
+      },
+      {
+        id: "timing",
+        passed: isOnTime(match.matchInfo.gameStartMillis, map.scheduledAt.getTime(), ends),
+        detail: { time: new Date(match.matchInfo.gameStartMillis).toISOString() },
+      },
       { id: "players", passed: players.passed, detail: { a: players.a, b: players.b } },
     ];
 
@@ -200,7 +216,11 @@ async function processMap(map: LiveMap, budget: RequestBudget, now: Date): Promi
     await db
       .insert(candidates)
       .values({ mapId: map.mapId, apiMatchId, status, checks })
-      .onConflictDoUpdate({ target: [candidates.mapId, candidates.apiMatchId], set: { status, checks, updatedAt: sql`now()` }, setWhere: ne(candidates.status, "dismissed") });
+      .onConflictDoUpdate({
+        target: [candidates.mapId, candidates.apiMatchId],
+        set: { status, checks, updatedAt: sql`now()` },
+        setWhere: ne(candidates.status, "dismissed"),
+      });
     if (status === "review") outcome = "review";
   }
   return outcome;
@@ -209,18 +229,33 @@ async function processMap(map: LiveMap, budget: RequestBudget, now: Date): Promi
 /** Stores the match id and its data. The map is left untouched when the data can't be read in full. */
 async function importGame(map: LiveMap, apiMatchId: string): Promise<boolean> {
   const { maps } = valorantTables;
-  const claimed = await db.update(maps).set({ apiMatchId }).where(and(eq(maps.id, map.mapId), isNull(maps.apiMatchId))).returning({ id: maps.id });
+  const claimed = await db
+    .update(maps)
+    .set({ apiMatchId })
+    .where(and(eq(maps.id, map.mapId), isNull(maps.apiMatchId)))
+    .returning({ id: maps.id });
   if (claimed.length === 0) return false;
   let imported = false;
   try {
     imported = (await fetchMapData(GAME, map.mapId)).ok;
   } finally {
-    if (!imported) await db.update(maps).set({ apiMatchId: null }).where(and(eq(maps.id, map.mapId), eq(maps.apiMatchId, apiMatchId)));
+    if (!imported)
+      await db
+        .update(maps)
+        .set({ apiMatchId: null })
+        .where(and(eq(maps.id, map.mapId), eq(maps.apiMatchId, apiMatchId)));
   }
   if (!imported) return false;
 
   await db.delete(candidates).where(and(eq(candidates.mapId, map.mapId), eq(candidates.status, "review")));
-  await logActivity({ subject: "map", subjectId: map.mapId, event: "updated", description: `Auto fetched data of map #${map.mapId}`, actorUserId: null, properties: { matchId: map.matchId, section: "fetch", apiMatchId } });
+  await logActivity({
+    subject: "map",
+    subjectId: map.mapId,
+    event: "updated",
+    description: `Auto fetched data of map #${map.mapId}`,
+    actorUserId: null,
+    properties: { matchId: map.matchId, section: "fetch", apiMatchId },
+  });
   try {
     revalidateTag(matchTag(GAME, map.matchId), { expire: 0 });
   } catch {

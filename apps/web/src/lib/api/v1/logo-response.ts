@@ -47,7 +47,11 @@ export function themedApiLogoUrlsAt(entries: AdminLogoEntry[], atDate: string | 
   return { dark: dark ? toApiLogoUrls(dark) : null, light: light ? toApiLogoUrls(light) : null };
 }
 
-export async function getThemedLogoUrlsBatch<T extends LogoEntityType>(entityType: T, entityIds: number[], ...scope: LogoScope<T>): Promise<Map<number, ApiThemedLogoUrls>> {
+export async function getThemedLogoUrlsBatch<T extends LogoEntityType>(
+  entityType: T,
+  entityIds: number[],
+  ...scope: LogoScope<T>
+): Promise<Map<number, ApiThemedLogoUrls>> {
   const batch = await getEntityLogosBatch(entityType, entityIds, ...scope);
   const map = new Map<number, ApiThemedLogoUrls>();
   for (const id of entityIds) {
@@ -59,7 +63,11 @@ export async function getThemedLogoUrlsBatch<T extends LogoEntityType>(entityTyp
   return map;
 }
 
-export async function getLogoUrlsBatch<T extends LogoEntityType>(entityType: T, entityIds: number[], ...scope: LogoScope<T>): Promise<Map<number, ApiLogoUrls | null>> {
+export async function getLogoUrlsBatch<T extends LogoEntityType>(
+  entityType: T,
+  entityIds: number[],
+  ...scope: LogoScope<T>
+): Promise<Map<number, ApiLogoUrls | null>> {
   const batch = await getEntityLogosBatch(entityType, entityIds, ...scope);
   const map = new Map<number, ApiLogoUrls | null>();
   for (const id of entityIds) {
@@ -70,7 +78,11 @@ export async function getLogoUrlsBatch<T extends LogoEntityType>(entityType: T, 
 }
 
 /** Mirrors the Rust API's `LogoHistoryResponse` (`current` + `history`, `/{id}/logos` and `/{id}/photos` endpoints). */
-export async function getLogoHistoryResponse<T extends LogoEntityType>(entityType: T, entityId: number, ...scope: LogoScope<T>): Promise<ApiLogoHistoryResponse> {
+export async function getLogoHistoryResponse<T extends LogoEntityType>(
+  entityType: T,
+  entityId: number,
+  ...scope: LogoScope<T>
+): Promise<ApiLogoHistoryResponse> {
   const entries = await getEntityLogos(entityType, entityId, ...scope);
   const current = currentLogo(entries);
   const history = entries.filter((e) => e !== current).map(toApiLogoEntry);

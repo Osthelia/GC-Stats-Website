@@ -47,18 +47,19 @@ export default async function AdminPlayerMergePage({
   await requireAdminPermission(locale as AppLocale, PERMISSIONS.playersMerge, game);
   const t = await getTranslations({ locale, namespace: "admin.players.merge" });
 
-  const [player, teamHistory, organizations, production, newsItems, logoItems, matchStatItems, gameStatItems, initialTarget, riotAccountCount] = await Promise.all([
-    getAdminPlayer(game, id),
-    getAdminPlayerTeamHistory(game, id),
-    getPersonOrganizations(game, id),
-    getPersonProductionsPage(game, id, { page: 1, sort: "date", direction: "desc", pageSize: 1000 }),
-    getMergeablePlayerNews(game, id),
-    getEntityLogos("person", id),
-    getMergeablePlayerMapStats(game, id),
-    getMergeablePlayerGameStats(game, id),
-    targetId !== null && targetId !== id ? getPersonSummary(targetId) : Promise.resolve(null),
-    game === "lol" ? countPersonAccounts(id) : game === "valorant" ? countEsportsAccounts(id) : Promise.resolve(0),
-  ]);
+  const [player, teamHistory, organizations, production, newsItems, logoItems, matchStatItems, gameStatItems, initialTarget, riotAccountCount] =
+    await Promise.all([
+      getAdminPlayer(game, id),
+      getAdminPlayerTeamHistory(game, id),
+      getPersonOrganizations(game, id),
+      getPersonProductionsPage(game, id, { page: 1, sort: "date", direction: "desc", pageSize: 1000 }),
+      getMergeablePlayerNews(game, id),
+      getEntityLogos("person", id),
+      getMergeablePlayerMapStats(game, id),
+      getMergeablePlayerGameStats(game, id),
+      targetId !== null && targetId !== id ? getPersonSummary(targetId) : Promise.resolve(null),
+      game === "lol" ? countPersonAccounts(id) : game === "valorant" ? countEsportsAccounts(id) : Promise.resolve(0),
+    ]);
   if (!player) notFound();
 
   return (

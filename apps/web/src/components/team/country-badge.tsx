@@ -51,7 +51,7 @@ export function CountryBadge({
     <span key={key} className={`fi ${cls} ${className ?? "shrink-0 rounded-[2px]"}`} style={{ width: size, height: (size * 11) / 16 }} {...a11yProps} />
   );
 
-  const a11yProps = label ? ({ role: "img" as const, "aria-label": label }) : undefined;
+  const a11yProps = label ? { role: "img" as const, "aria-label": label } : undefined;
 
   if (!secondaryFlagClass) return flag(flagClass, "primary", a11yProps);
 

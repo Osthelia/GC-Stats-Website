@@ -14,7 +14,7 @@
 import { and, eq, ne } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { adminDb as db } from "@gc-stats/db/client";
-import { users, sharedPeople, PERMISSIONS, gameTables, lolPeople, lolPersonAccounts } from "@gc-stats/db";
+import { sharedPeople, PERMISSIONS, gameTables, lolPeople, lolPersonAccounts } from "@gc-stats/db";
 import { requireActorAccess, requireActorPermission } from "@/lib/rbac";
 import { MATCH_STATS_TAG } from "@/lib/cache-tags";
 import { isValidCountryCode } from "@/lib/countries";
@@ -70,11 +70,13 @@ export type PlayerProfileInput = {
   socials: Partial<Record<(typeof SOCIAL_KEYS)[number], string>>;
 };
 
-export type PlayerProfileField = "handle" | "countryCode" | "secondaryCountryCode" | "pronouns" | "vlrId" | "valId" | "esportsPuuids" | "liquipediaLink" | "bio";
+export type PlayerProfileField =
+  "handle" | "countryCode" | "secondaryCountryCode" | "pronouns" | "vlrId" | "valId" | "esportsPuuids" | "liquipediaLink" | "bio";
 export type PlayerProfileFieldErrors = Partial<Record<PlayerProfileField, string>> & {
   socials?: Partial<Record<(typeof SOCIAL_KEYS)[number], string>>;
 };
-export type PlayerProfileResult = { ok: true } | { ok: false; fieldErrors: PlayerProfileFieldErrors; /** Values named by an error text. */ errorValues?: { puuid: string; handle?: string } };
+export type PlayerProfileResult =
+  { ok: true } | { ok: false; fieldErrors: PlayerProfileFieldErrors; /** Values named by an error text. */ errorValues?: { puuid: string; handle?: string } };
 
 function isValidUrl(value: string): boolean {
   try {
@@ -137,7 +139,11 @@ export async function updatePlayerProfile(game: GameSlug, playerId: number, inpu
   // only hit the DB when the value actually changed — Riot IDs are unique
   // per person and normally set by the ingestion pipeline, not typed by hand.
   if (hasRiotIds && !fieldErrors.valId && valId) {
-    const [taken] = await db.select({ id: people.id }).from(people).where(and(eq(people.valId, valId), ne(people.id, playerId))).limit(1);
+    const [taken] = await db
+      .select({ id: people.id })
+      .from(people)
+      .where(and(eq(people.valId, valId), ne(people.id, playerId)))
+      .limit(1);
     if (taken) fieldErrors.valId = "taken";
   }
   const currentPuuids = hasRiotIds ? await listEsportsPuuids(playerId) : [];
@@ -201,10 +207,13 @@ export async function updatePlayerProfile(game: GameSlug, playerId: number, inpu
       const nextPuuids = [...currentPuuids.filter((puuid) => !removedPuuids.includes(puuid)), ...addedPuuids];
       const changes = diffChanges(
         { ...existing, esportsPuuids: currentPuuids },
-        { ...identityValues, ...profileValues, ...(hasRiotIds ? { esportsPuuids: nextPuuids } : {}) }
+        { ...identityValues, ...profileValues, ...(hasRiotIds ? { esportsPuuids: nextPuuids } : {}) },
       );
       if (Object.keys(changes).length > 0) {
-        await logActivity({ game, subject: "player", subjectId: playerId, event: "updated", description: `Updated player #${playerId} (${handle})`, actorUserId, changes }, tx);
+        await logActivity(
+          { game, subject: "player", subjectId: playerId, event: "updated", description: `Updated player #${playerId} (${handle})`, actorUserId, changes },
+          tx,
+        );
       }
     });
   } catch (error) {
@@ -286,7 +295,11 @@ export async function createPlayer(game: GameSlug, input: CreatePlayerInput): Pr
   if (teamId) {
     if (!/^\d+$/.test(teamId)) fieldErrors.teamId = "invalid";
     else {
-      const [team] = await db.select({ id: teams.id }).from(teams).where(eq(teams.id, Number(teamId))).limit(1);
+      const [team] = await db
+        .select({ id: teams.id })
+        .from(teams)
+        .where(eq(teams.id, Number(teamId)))
+        .limit(1);
       if (!team) fieldErrors.teamId = "invalid";
       else teamIdValue = team.id;
     }
@@ -298,10 +311,15 @@ export async function createPlayer(game: GameSlug, input: CreatePlayerInput): Pr
     const created = { id: await createPerson(tx, game, { handle, countryCode: countryCode || null }, { vlrId: vlrIdValue, isActive: true }) };
 
     if (teamIdValue !== null) {
-      await tx.insert(rosterMemberships).values({ personId: created.id, teamId: teamIdValue, role: "player", period: openRangeFrom(new Date().toISOString().slice(0, 10)) });
+      await tx
+        .insert(rosterMemberships)
+        .values({ personId: created.id, teamId: teamIdValue, role: "player", period: openRangeFrom(new Date().toISOString().slice(0, 10)) });
       await logRosterChange(tx, { game, teamId: teamIdValue, personId: created.id, role: "player", actorUserId, action: "Added" });
     }
-    await logActivity({ game, subject: "player", subjectId: created.id, event: "created", description: `Created player #${created.id} (${handle})`, actorUserId }, tx);
+    await logActivity(
+      { game, subject: "player", subjectId: created.id, event: "created", description: `Created player #${created.id} (${handle})`, actorUserId },
+      tx,
+    );
 
     return created;
   });
@@ -321,7 +339,8 @@ export type AddTeamHistoryResult = { ok: true } | { ok: false; fieldErrors: AddT
 
 /** Player-side mirror of admin-teams.ts::addTeamRosterMember — same anti-overlap rule, just keyed the other way (fixed person, picked team). */
 export async function addPlayerTeamHistoryEntry(
-  game: GameSlug, personId: number,
+  game: GameSlug,
+  personId: number,
   teamId: number | null,
   role: string,
   from: string,
@@ -331,7 +350,7 @@ export async function addPlayerTeamHistoryEntry(
   joinSource: string,
   leftSource: string,
   closeMembershipIds: number[] = [],
-  lanes: string[] = []
+  lanes: string[] = [],
 ): Promise<AddTeamHistoryResult> {
   const { people, teams, rosterMemberships } = gameTables(game);
   const actorUserId = await requireAdminActorId(game, PERMISSIONS.playersEdit);
@@ -357,7 +376,11 @@ export async function addPlayerTeamHistoryEntry(
   const [person] = await db.select({ id: people.id }).from(people).where(eq(people.id, personId)).limit(1);
   if (!person) return { ok: false, fieldErrors: { team: "personNotFound" } };
 
-  const [team] = await db.select({ id: teams.id }).from(teams).where(eq(teams.id, teamId as number)).limit(1);
+  const [team] = await db
+    .select({ id: teams.id })
+    .from(teams)
+    .where(eq(teams.id, teamId as number))
+    .limit(1);
   if (!team) return { ok: false, fieldErrors: { team: "teamNotFound" } };
 
   const period = until ? `[${from},${until})` : openRangeFrom(from);
@@ -366,7 +389,19 @@ export async function addPlayerTeamHistoryEntry(
   await db.transaction(async (tx) => {
     if (isOngoing) await closeOpenMemberships(game, tx, closeMembershipIds, personId, teamId as number, from);
 
-    const [created] = await tx.insert(rosterMemberships).values({ personId, teamId: teamId as number, role, period, hasLeft, inactiveSince: inactiveSince || null, joinSource: normalizeRosterSource(joinSource), leftSource: normalizeRosterSource(leftSource) }).returning({ id: rosterMemberships.id });
+    const [created] = await tx
+      .insert(rosterMemberships)
+      .values({
+        personId,
+        teamId: teamId as number,
+        role,
+        period,
+        hasLeft,
+        inactiveSince: inactiveSince || null,
+        joinSource: normalizeRosterSource(joinSource),
+        leftSource: normalizeRosterSource(leftSource),
+      })
+      .returning({ id: rosterMemberships.id });
     await replaceEntryLanes(game, tx, created!.id, role, lanes);
     await logRosterChange(tx, { game, teamId: teamId as number, personId, role, actorUserId, action: "Added" });
   });
@@ -379,7 +414,19 @@ export type TeamHistoryEntryFieldErrors = Partial<Record<TeamHistoryEntryField, 
 export type TeamHistoryEntryResult = { ok: true } | { ok: false; fieldErrors: TeamHistoryEntryFieldErrors };
 
 /** Player-side mirror of admin-teams.ts::updateRosterMemberEntry — inline edit for an existing team-history card (role/join/left/inactive, not reassigning the team itself). */
-export async function updatePlayerTeamHistoryEntry(game: GameSlug, membershipId: number, role: string, from: string, until: string, hasLeft: boolean, inactiveSince: string, joinSource: string, leftSource: string, closeMembershipIds: number[] = [], lanes: string[] = []): Promise<TeamHistoryEntryResult> {
+export async function updatePlayerTeamHistoryEntry(
+  game: GameSlug,
+  membershipId: number,
+  role: string,
+  from: string,
+  until: string,
+  hasLeft: boolean,
+  inactiveSince: string,
+  joinSource: string,
+  leftSource: string,
+  closeMembershipIds: number[] = [],
+  lanes: string[] = [],
+): Promise<TeamHistoryEntryResult> {
   const { rosterMemberships } = gameTables(game);
   const actorUserId = await requireAdminActorId(game, PERMISSIONS.playersEdit);
 
@@ -409,10 +456,25 @@ export async function updatePlayerTeamHistoryEntry(game: GameSlug, membershipId:
   await db.transaction(async (tx) => {
     if (isOngoing) await closeOpenMemberships(game, tx, closeMembershipIds, membership.personId, membership.teamId, from);
 
-    const values = { role, period, hasLeft, inactiveSince: inactiveSince || null, joinSource: normalizeRosterSource(joinSource), leftSource: normalizeRosterSource(leftSource) };
+    const values = {
+      role,
+      period,
+      hasLeft,
+      inactiveSince: inactiveSince || null,
+      joinSource: normalizeRosterSource(joinSource),
+      leftSource: normalizeRosterSource(leftSource),
+    };
     await tx.update(rosterMemberships).set(values).where(eq(rosterMemberships.id, membershipId));
     const laneChanges = await replaceEntryLanes(game, tx, membershipId, role, lanes);
-    await logRosterChange(tx, { game, teamId: membership.teamId, personId: membership.personId, role, actorUserId, action: "Updated", changes: { ...diffChanges(membership, values), ...laneChanges } });
+    await logRosterChange(tx, {
+      game,
+      teamId: membership.teamId,
+      personId: membership.personId,
+      role,
+      actorUserId,
+      action: "Updated",
+      changes: { ...diffChanges(membership, values), ...laneChanges },
+    });
   });
 
   return { ok: true };
@@ -435,7 +497,10 @@ export async function deletePlayer(game: GameSlug, playerId: number): Promise<De
     const outcome = await db.transaction(async (tx) => {
       const removed = await removePersonFromGame(tx, game, playerId);
       if (removed === "inUse") return removed;
-      await logActivity({ game, subject: "player", subjectId: playerId, event: "deleted", description: `Deleted player #${playerId} (${existing.handle})`, actorUserId }, tx);
+      await logActivity(
+        { game, subject: "player", subjectId: playerId, event: "deleted", description: `Deleted player #${playerId} (${existing.handle})`, actorUserId },
+        tx,
+      );
       return removed;
     });
     if (outcome === "inUse") return { ok: false, error: "inUse" };
@@ -462,12 +527,27 @@ export async function addPlayerToGame(targetGame: string, personId: number): Pro
   const created = await db.insert(personProfiles).values({ personId }).onConflictDoNothing().returning({ id: personProfiles.personId });
   if (created.length === 0) return { ok: false, error: "alreadyThere" };
 
-  await logActivity({ game: targetGame, subject: "player", subjectId: personId, event: "updated", description: `Added the ${targetGame} profile of player #${personId} (${person.handle})`, actorUserId });
+  await logActivity({
+    game: targetGame,
+    subject: "player",
+    subjectId: personId,
+    event: "updated",
+    description: `Added the ${targetGame} profile of player #${personId} (${person.handle})`,
+    actorUserId,
+  });
   return { ok: true };
 }
 
 export type RiotAccountError = "notLeague" | "playerNotFound" | "clusterInvalid" | "heldByOther" | "alreadyOnPlayer" | RiotErrorKind;
-export type AddRiotAccountResult = { ok: true } | { ok: false; error: RiotAccountError; /** The typed Riot ID, for riotIdInvalid and riotIdNotFound. */ riotId?: string; /** The person who holds the account, for heldByOther. */ holder?: string; /** Seconds Riot asked to wait, for rateLimited. */ retryAfterSeconds?: number };
+export type AddRiotAccountResult =
+  | { ok: true }
+  | {
+      ok: false;
+      error: RiotAccountError;
+      /** The typed Riot ID, for riotIdInvalid and riotIdNotFound. */ riotId?: string;
+      /** The person who holds the account, for heldByOther. */ holder?: string;
+      /** Seconds Riot asked to wait, for rateLimited. */ retryAfterSeconds?: number;
+    };
 
 /**
  * Adds a Riot account to a League player by Riot ID and region. The relay resolves it to a PUUID (so a typo is
@@ -497,7 +577,18 @@ export async function addPlayerRiotAccount(game: GameSlug, playerId: number, rio
   try {
     await db.transaction(async (tx) => {
       await insertAccount(tx, { puuid: account.data.puuid, personId: playerId, cluster, riotId, source: "admin" });
-      await logActivity({ game, subject: "player", subjectId: playerId, event: "updated", description: `Added the Riot account ${riotId ?? account.data.puuid} to player #${playerId} (${player.handle})`, actorUserId, properties: { riotAccount: "added", riotId, puuid: account.data.puuid, cluster } }, tx);
+      await logActivity(
+        {
+          game,
+          subject: "player",
+          subjectId: playerId,
+          event: "updated",
+          description: `Added the Riot account ${riotId ?? account.data.puuid} to player #${playerId} (${player.handle})`,
+          actorUserId,
+          properties: { riotAccount: "added", riotId, puuid: account.data.puuid, cluster },
+        },
+        tx,
+      );
     });
   } catch (err) {
     if (!isAccountTaken(err)) throw err;
@@ -510,15 +601,33 @@ export async function addPlayerRiotAccount(game: GameSlug, playerId: number, rio
 }
 
 /** Removes a Riot account from a League player. The player's imported stats stay, they are stored per person. */
-export async function removePlayerRiotAccount(game: GameSlug, playerId: number, puuid: string): Promise<{ ok: true } | { ok: false; error: "notLeague" | "notFound" }> {
+export async function removePlayerRiotAccount(
+  game: GameSlug,
+  playerId: number,
+  puuid: string,
+): Promise<{ ok: true } | { ok: false; error: "notLeague" | "notFound" }> {
   if (game !== "lol") return { ok: false, error: "notLeague" };
   const actorUserId = await requireActorPermission(PERMISSIONS.playersEdit, game).then((access) => access.userId);
 
   const removed = await db.transaction(async (tx) => {
-    const [row] = await tx.delete(lolPersonAccounts).where(and(eq(lolPersonAccounts.puuid, puuid), eq(lolPersonAccounts.personId, playerId))).returning({ riotId: lolPersonAccounts.riotId });
+    const [row] = await tx
+      .delete(lolPersonAccounts)
+      .where(and(eq(lolPersonAccounts.puuid, puuid), eq(lolPersonAccounts.personId, playerId)))
+      .returning({ riotId: lolPersonAccounts.riotId });
     if (!row) return false;
     const [player] = await tx.select({ handle: sharedPeople.handle }).from(sharedPeople).where(eq(sharedPeople.id, playerId)).limit(1);
-    await logActivity({ game, subject: "player", subjectId: playerId, event: "updated", description: `Removed the Riot account ${row.riotId ?? puuid} from player #${playerId} (${player?.handle ?? ""})`, actorUserId, properties: { riotAccount: "removed", riotId: row.riotId, puuid } }, tx);
+    await logActivity(
+      {
+        game,
+        subject: "player",
+        subjectId: playerId,
+        event: "updated",
+        description: `Removed the Riot account ${row.riotId ?? puuid} from player #${playerId} (${player?.handle ?? ""})`,
+        actorUserId,
+        properties: { riotAccount: "removed", riotId: row.riotId, puuid },
+      },
+      tx,
+    );
     return true;
   });
   return removed ? { ok: true } : { ok: false, error: "notFound" };

@@ -99,12 +99,26 @@ export function ApiKeysPanel({
             <TableRow>
               {showUser &&
                 (sortable ? (
-                  <AdminSortableTh pathname={sortable.pathname} col="user" label={t("columnUser")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+                  <AdminSortableTh
+                    pathname={sortable.pathname}
+                    col="user"
+                    label={t("columnUser")}
+                    currentSort={sortable.sort}
+                    currentDirection={sortable.direction}
+                    query={sortable.query}
+                  />
                 ) : (
                   <TableHead>{t("columnUser")}</TableHead>
                 ))}
               {sortable ? (
-                <AdminSortableTh pathname={sortable.pathname} col="clientName" label={t("columnClientName")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+                <AdminSortableTh
+                  pathname={sortable.pathname}
+                  col="clientName"
+                  label={t("columnClientName")}
+                  currentSort={sortable.sort}
+                  currentDirection={sortable.direction}
+                  query={sortable.query}
+                />
               ) : (
                 <TableHead>{t("columnClientName")}</TableHead>
               )}
@@ -112,7 +126,14 @@ export function ApiKeysPanel({
               <TableHead>{t("columnRateLimit")}</TableHead>
               <TableHead>{t("columnRequests")}</TableHead>
               {sortable ? (
-                <AdminSortableTh pathname={sortable.pathname} col="status" label={t("columnStatus")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+                <AdminSortableTh
+                  pathname={sortable.pathname}
+                  col="status"
+                  label={t("columnStatus")}
+                  currentSort={sortable.sort}
+                  currentDirection={sortable.direction}
+                  query={sortable.query}
+                />
               ) : (
                 <TableHead>{t("columnStatus")}</TableHead>
               )}
@@ -166,7 +187,13 @@ export function ApiKeysPanel({
                         <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleToggle(key)}>
                           {key.isActive ? t("deactivateButton") : t("activateButton")}
                         </Button>
-                        <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleDelete(key)} className="text-destructive hover:text-destructive">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={isPending}
+                          onClick={() => handleDelete(key)}
+                          className="text-destructive hover:text-destructive"
+                        >
                           {t("deleteButton")}
                         </Button>
                       </>
@@ -180,7 +207,14 @@ export function ApiKeysPanel({
       </div>
 
       {pagination && sortable && (
-        <AdminPagination pathname={sortable.pathname} page={pagination.page} totalPages={pagination.totalPages} total={pagination.total} query={sortable.query} label={`${pagination.total}`} />
+        <AdminPagination
+          pathname={sortable.pathname}
+          page={pagination.page}
+          totalPages={pagination.totalPages}
+          total={pagination.total}
+          query={sortable.query}
+          label={`${pagination.total}`}
+        />
       )}
 
       <ApiKeyDialog apiKey={editing} open={editing !== null} onOpenChange={(open) => !open && setEditing(null)} />

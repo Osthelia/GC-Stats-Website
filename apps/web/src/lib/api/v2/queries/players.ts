@@ -12,9 +12,9 @@
 import { and, asc, desc, eq, gte, ilike, inArray, isNotNull, lt, lte, notInArray, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { readDb as db } from "@gc-stats/db/client";
-import { organizations, gameTables, valorantTables, valorantTablesOf } from "@gc-stats/db";
+import { organizations, gameTables, type valorantTables, valorantTablesOf } from "@gc-stats/db";
 import { isNewsPublishedCondition } from "@/lib/news-publish-condition";
-import { toApiTeamFromJoined, type ApiTeam } from "../../v1/entities";
+import { toApiTeamFromJoined } from "../../v1/entities";
 import { escapeLike, exclusiveUpperBound } from "../../v1/params";
 import { getThemedLogoUrls, getThemedLogoUrlsBatch, themedApiLogoUrlsAt, type ApiThemedLogoUrls } from "../../v1/logo-response";
 import { getPlayerTeamHistory, getPlayerStats, PLAYER_ROSTER_ROLES, type ApiPlayerTeamHistory } from "../../v1/queries/players";
@@ -75,7 +75,13 @@ async function getPlayerAchievementsV2(game: GameSlug, personId: number): Promis
   const seen = new Set<number>();
   const items: ApiAchievementEntry[] = rows
     .filter((r): r is typeof r & { placement: number } => r.placement != null && (seen.has(r.qualificationId) ? false : (seen.add(r.qualificationId), true)))
-    .map((r) => ({ tournament_id: r.tournamentId, tournament_name: r.tournamentName, placement: r.placement, placement_label: r.placementLabel, end_date: r.endDate }));
+    .map((r) => ({
+      tournament_id: r.tournamentId,
+      tournament_name: r.tournamentName,
+      placement: r.placement,
+      placement_label: r.placementLabel,
+      end_date: r.endDate,
+    }));
 
   return { items, titles: items.filter((i) => i.placement === 1).length, podiums: items.length };
 }
@@ -92,7 +98,13 @@ async function getPlayerPressV2(game: GameSlug, personId: number, limit = 10): P
     .orderBy(desc(news.publishedAt))
     .limit(limit);
 
-  return rows.map((r) => ({ title: r.title, slug: r.slug, publisher: r.publisher ?? "GC-Stats", published_at: r.publishedAt ? r.publishedAt.toISOString() : null, lang: r.lang }));
+  return rows.map((r) => ({
+    title: r.title,
+    slug: r.slug,
+    publisher: r.publisher ?? "GC-Stats",
+    published_at: r.publishedAt ? r.publishedAt.toISOString() : null,
+    lang: r.lang,
+  }));
 }
 
 function entrantAAlias(game: GameSlug) {
@@ -206,7 +218,16 @@ async function getPlayerLastTournamentsV2(game: GameSlug, personId: number, limi
     .from(mapPlayerStats)
     .innerJoin(maps, eq(maps.id, mapPlayerStats.mapId))
     .innerJoin(matches, eq(matches.id, maps.matchId))
-    .where(and(eq(mapPlayerStats.personId, personId), inArray(mapPlayerStats.entrantId, entrantRows.map((r) => r.entrantId)), isNotNull(matches.winnerId)));
+    .where(
+      and(
+        eq(mapPlayerStats.personId, personId),
+        inArray(
+          mapPlayerStats.entrantId,
+          entrantRows.map((r) => r.entrantId),
+        ),
+        isNotNull(matches.winnerId),
+      ),
+    );
 
   const record = new Map<number, WinLoss>();
   for (const m of matchRows) {
@@ -230,7 +251,10 @@ function dayBefore(date: string): string {
 /** Past stints carry the team's name and logo as of their last day, `current_name` is always the live name. */
 async function getPlayerTeamHistoryV2(game: GameSlug, personId: number): Promise<ApiPlayerTeamHistoryV2[]> {
   const history = (await getPlayerTeamHistory(game, personId)) ?? [];
-  const resolver = await buildTeamDisplayResolver(game, history.map((h) => h.team_id));
+  const resolver = await buildTeamDisplayResolver(
+    game,
+    history.map((h) => h.team_id),
+  );
 
   return history.map((h) => {
     const lastDay = h.left_at ? dayBefore(h.left_at) : null;
@@ -281,7 +305,10 @@ export async function getPlayerStaffTournamentsV2(game: GameSlug, personId: numb
   const all = [...byEntrant.values()];
   const total = all.length;
   const pageItems = all.slice((filter.page - 1) * filter.perPage, filter.page * filter.perPage);
-  const entries = await buildTournamentEntries(game, pageItems.map((p) => p.row));
+  const entries = await buildTournamentEntries(
+    game,
+    pageItems.map((p) => p.row),
+  );
 
   return {
     page: filter.page,
@@ -342,7 +369,11 @@ export async function getPlayerByIdV2(game: GameSlug, id: number): Promise<ApiPl
 export async function searchPlayersByNameV2(game: GameSlug, query: string): Promise<ApiPlayerFullResponseV2[]> {
   const { people } = gameTables(game);
   const pattern = `${escapeLike(query)}%`;
-  const rows = await db.select().from(people).where(and(ilike(people.handle, pattern), visiblePerson(game))).limit(10);
+  const rows = await db
+    .select()
+    .from(people)
+    .where(and(ilike(people.handle, pattern), visiblePerson(game)))
+    .limit(10);
 
   return Promise.all(rows.map((r) => buildPlayerFullResponse(game, r)));
 }
@@ -351,7 +382,12 @@ export async function searchPlayersByNameV2(game: GameSlug, query: string): Prom
 async function resolvePersonIdByName(game: GameSlug, query: string): Promise<number | null> {
   const { people } = gameTables(game);
   const pattern = `${escapeLike(query)}%`;
-  const [row] = await db.select({ id: people.id }).from(people).where(and(ilike(people.handle, pattern), visiblePerson(game))).orderBy(people.handle).limit(1);
+  const [row] = await db
+    .select({ id: people.id })
+    .from(people)
+    .where(and(ilike(people.handle, pattern), visiblePerson(game)))
+    .orderBy(people.handle)
+    .limit(1);
   return row?.id ?? null;
 }
 
@@ -417,7 +453,9 @@ export async function getPlayerMatchesV2(game: GameSlug, personId: number, filte
   if (filter.opponentId) {
     const opponentEntrants = await db.select({ id: entrants.id }).from(entrants).where(eq(entrants.teamId, filter.opponentId));
     const opponentIds = opponentEntrants.map((e) => e.id);
-    conditions.push(opponentIds.length > 0 ? (or(inArray(matches.entrantAId, opponentIds), inArray(matches.entrantBId, opponentIds)) ?? sql`false`) : sql`false`);
+    conditions.push(
+      opponentIds.length > 0 ? (or(inArray(matches.entrantAId, opponentIds), inArray(matches.entrantBId, opponentIds)) ?? sql`false`) : sql`false`,
+    );
   }
 
   const [countRow] = await db
@@ -515,7 +553,10 @@ export async function listPlayersV2(game: GameSlug, filter: PlayersListFilter): 
   const orderFn = filter.direction === "desc" ? desc : asc;
 
   const [countRow, rows] = await Promise.all([
-    db.select({ total: sql<number>`count(*)` }).from(people).where(and(where, visiblePerson(game))),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(people)
+      .where(and(where, visiblePerson(game))),
     db
       .select()
       .from(people)
@@ -527,7 +568,10 @@ export async function listPlayersV2(game: GameSlug, filter: PlayersListFilter): 
 
   const total = Number(countRow[0]?.total ?? 0);
   const totalPages = total > 0 ? Math.ceil(total / filter.perPage) : 0;
-  const logosByPersonId = await getThemedLogoUrlsBatch("person", rows.map((r) => r.id));
+  const logosByPersonId = await getThemedLogoUrlsBatch(
+    "person",
+    rows.map((r) => r.id),
+  );
 
   return {
     page: filter.page,

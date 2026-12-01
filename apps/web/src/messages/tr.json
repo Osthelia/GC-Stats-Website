@@ -1231,26 +1231,15 @@
           },
           "security": {
             "label": "Güvenlik",
-            "items": [
-              "İki adımlı doğrulama (gizli anahtar ve kurtarma kodları, şifreli)",
-              "Geçiş anahtarları (passkeys), yalnızca açık anahtar saklanır"
-            ]
+            "items": ["İki adımlı doğrulama (gizli anahtar ve kurtarma kodları, şifreli)", "Geçiş anahtarları (passkeys), yalnızca açık anahtar saklanır"]
           },
           "linked": {
             "label": "Bağlı hesaplar",
-            "items": [
-              "Discord, Twitch veya Twitter/X kimliği",
-              "O platformdaki ad ve avatar",
-              "Giriş jetonları, yalnızca giriş yapmanız için kullanılır"
-            ]
+            "items": ["Discord, Twitch veya Twitter/X kimliği", "O platformdaki ad ve avatar", "Giriş jetonları, yalnızca giriş yapmanız için kullanılır"]
           },
           "developers": {
             "label": "Geliştiriciler",
-            "items": [
-              "API anahtarları",
-              "OAuth uygulamaları ve verdiğiniz yetkiler",
-              "API çağrı geçmişi"
-            ]
+            "items": ["API anahtarları", "OAuth uygulamaları ve verdiğiniz yetkiler", "API çağrı geçmişi"]
           }
         },
         "source": "Siz, kayıt sırasında ve ayarlarınızda. Bağlı hesaplar, bağladığınızda platform tarafından iletilir.",
@@ -1262,11 +1251,7 @@
         "groups": {
           "loginLog": {
             "label": "Giriş geçmişi",
-            "items": [
-              "Girişler, başarısız girişler ve güvenlik değişiklikleri",
-              "Tarih",
-              "IP adresi"
-            ]
+            "items": ["Girişler, başarısız girişler ve güvenlik değişiklikleri", "Tarih", "IP adresi"]
           },
           "accessLogs": {
             "label": "Erişim kayıtları",
@@ -1289,18 +1274,11 @@
         "groups": {
           "requests": {
             "label": "Talepleriniz",
-            "items": [
-              "Düzenleme önerileri ve ekiple yapılan yazışmalar",
-              "Gönderdiğiniz şikayetler"
-            ]
+            "items": ["Düzenleme önerileri ve ekiple yapılan yazışmalar", "Gönderdiğiniz şikayetler"]
           },
           "moderation": {
             "label": "Moderasyon",
-            "items": [
-              "Uyarılar ve yaptırımlar, gerekçeleriyle",
-              "Otomatik filtremizin tespit ettiği mesajlar",
-              "Moderasyon işlemleri geçmişi"
-            ]
+            "items": ["Uyarılar ve yaptırımlar, gerekçeleriyle", "Otomatik filtremizin tespit ettiği mesajlar", "Moderasyon işlemleri geçmişi"]
           }
         },
         "source": "Talepleriniz ve şikayetleriniz ile moderasyon ekibimizin kararları.",
@@ -1312,28 +1290,15 @@
         "groups": {
           "identity": {
             "label": "Kimlik",
-            "items": [
-              "Takma ad ve eski takma adlar",
-              "Ad ve soyad",
-              "Ülke",
-              "Zamirler",
-              "Doğum tarihi",
-              "Biyografi ve sosyal medya"
-            ]
+            "items": ["Takma ad ve eski takma adlar", "Ad ve soyad", "Ülke", "Zamirler", "Doğum tarihi", "Biyografi ve sosyal medya"]
           },
           "career": {
             "label": "Kariyer",
-            "items": [
-              "Takımlar ve roller",
-              "Oynanan turnuvalar ve maçlar",
-              "Organizasyonlar ve yapım katkıları"
-            ]
+            "items": ["Takımlar ve roller", "Oynanan turnuvalar ve maçlar", "Organizasyonlar ve yapım katkıları"]
           },
           "hidden": {
             "label": "Asla gösterilmez",
-            "items": [
-              "Riot hesapları, yalnızca maç istatistiklerini doğru profile bağlamak için kullanılır"
-            ]
+            "items": ["Riot hesapları, yalnızca maç istatistiklerini doğru profile bağlamak için kullanılır"]
           }
         },
         "source": "Kişinin kendisi veya organizasyonu, ekibimiz herkese açık kaynaklardan (Liquipedia, resmi duyurular) ya da topluluk, ekibimizin onayladığı bir öneriyle. Riot hesapları, resmi Riot Games API'sinden veya Leaguepedia'dan gelir ya da ekibimiz tarafından girilir.",
@@ -1345,13 +1310,7 @@
         "groups": {
           "stats": {
             "label": "Oynanan her Valorant maçı için",
-            "items": [
-              "Oynanan ajanlar",
-              "Öldürmeler, ölümler ve asistler",
-              "Hasar",
-              "Ekonomi ve ekipman",
-              "Haritadaki konumlar"
-            ]
+            "items": ["Oynanan ajanlar", "Öldürmeler, ölümler ve asistler", "Hasar", "Ekonomi ve ekipman", "Haritadaki konumlar"]
           },
           "league": {
             "label": "Oynanan her League of Legends oyunu için",
@@ -1374,11 +1333,7 @@
         "groups": {
           "content": {
             "label": "Paylaştıklarınız",
-            "items": [
-              "Forum mesajları",
-              "Tepkiler",
-              "Pick'em tahminleri ve grupları"
-            ]
+            "items": ["Forum mesajları", "Tepkiler", "Pick'em tahminleri ve grupları"]
           }
         },
         "source": "Siz.",

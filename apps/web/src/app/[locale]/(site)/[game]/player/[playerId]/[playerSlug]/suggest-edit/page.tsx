@@ -61,7 +61,6 @@ export default async function PlayerSuggestEditPage({ params }: { params: Promis
     getLinkedDiscordId(userId),
   ]);
 
-
   const membershipEntries: MembershipEntryView[] = [
     ...teamHistory.current.map((h) => ({
       membershipId: h.membershipId,

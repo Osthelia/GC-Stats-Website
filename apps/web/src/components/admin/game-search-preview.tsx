@@ -23,7 +23,16 @@ export function useGameSides(preview: GamePreview, a: MatchSide | null, b: Match
   const side = (team: PreviewTeam, entrant: MatchSide | null, id: number): MatchSide =>
     preview.sidesKnown && entrant
       ? { ...entrant, entrantId: id }
-      : { entrantId: id, displayName: t(`color.${team.color}`), teamId: null, isGhost: false, shortName: null, countryCode: null, logoUrl: null, logoUrlLight: null };
+      : {
+          entrantId: id,
+          displayName: t(`color.${team.color}`),
+          teamId: null,
+          isGhost: false,
+          shortName: null,
+          countryCode: null,
+          logoUrl: null,
+          logoUrlLight: null,
+        };
   return [side(preview.teams[0], a, 1), side(preview.teams[1], b, 2)];
 }
 

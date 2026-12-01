@@ -28,7 +28,13 @@ import { readAccountGames, readStoredGames } from "@/lib/matchlist-store";
 import { historyReach, orderGames, orderSuggestions, PLAYING_ROLES, type HistoryReach } from "./suggestions";
 import { searchTargets, type SearchTarget } from "./clients";
 
-export type GameSearchError = { kind: "mapNotFound" } | { kind: "regionNotConfigured" } | { kind: "noAccount" } | { kind: "noSuggestedAccount" } | { kind: "accountNotFound" } | { kind: "relay"; relayError: RiotRelayError };
+export type GameSearchError =
+  | { kind: "mapNotFound" }
+  | { kind: "regionNotConfigured" }
+  | { kind: "noAccount" }
+  | { kind: "noSuggestedAccount" }
+  | { kind: "accountNotFound" }
+  | { kind: "relay"; relayError: RiotRelayError };
 
 export type SearchContext = {
   mapId: number;
@@ -46,7 +52,15 @@ export async function loadSearchContext(game: GameSlug, mapId: number): Promise<
   const { matches, stageContainers, stages, tournaments } = gameTables(game);
   const { maps } = valorantTablesOf(game);
   const [row] = await db
-    .select({ mapName: maps.mapName, scheduledAt: matches.scheduledAt, matchId: matches.id, containerId: matches.containerId, entrantAId: matches.entrantAId, entrantBId: matches.entrantBId, region: tournaments.region })
+    .select({
+      mapName: maps.mapName,
+      scheduledAt: matches.scheduledAt,
+      matchId: matches.id,
+      containerId: matches.containerId,
+      entrantAId: matches.entrantAId,
+      entrantBId: matches.entrantBId,
+      region: tournaments.region,
+    })
     .from(maps)
     .innerJoin(matches, eq(matches.id, maps.matchId))
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
@@ -73,14 +87,24 @@ async function suggestTeam(game: GameSlug, mapId: number, entrantId: number, sch
 
   const [lastGame, members] = await Promise.all([
     entrant.teamId === null ? new Set<number>() : recentPlayerIds(game, entrant.teamId, mapId, scheduledAt, 1),
-    db.select({ personId: entrantMembers.personId, role: entrantMembers.role, isStarter: entrantMembers.isStarter }).from(entrantMembers).where(eq(entrantMembers.entrantId, entrantId)),
+    db
+      .select({ personId: entrantMembers.personId, role: entrantMembers.role, isStarter: entrantMembers.isStarter })
+      .from(entrantMembers)
+      .where(eq(entrantMembers.entrantId, entrantId)),
   ]);
   let roster = members;
   if (roster.length === 0 && entrant.teamId !== null) {
     const current = await db
       .select({ personId: rosterMemberships.personId, role: rosterMemberships.role })
       .from(rosterMemberships)
-      .where(and(eq(rosterMemberships.teamId, entrant.teamId), inArray(rosterMemberships.role, PLAYING_ROLES), eq(rosterMemberships.hasLeft, false), sql`${rosterMemberships.period} @> CURRENT_DATE`));
+      .where(
+        and(
+          eq(rosterMemberships.teamId, entrant.teamId),
+          inArray(rosterMemberships.role, PLAYING_ROLES),
+          eq(rosterMemberships.hasLeft, false),
+          sql`${rosterMemberships.period} @> CURRENT_DATE`,
+        ),
+      );
     roster = current.map((row) => ({ ...row, isStarter: true }));
   }
 
@@ -93,7 +117,7 @@ async function suggestTeam(game: GameSlug, mapId: number, entrantId: number, sch
       if (!person) return null;
       const hasAccount = person.valId !== null || (await listEsportsPuuids(id)).length > 0;
       return { personId: id, handle: person.handle, hasAccount, playedLastGame: lastGame.has(id) };
-    })
+    }),
   );
   return { entrantId, name: entrant.name, players: players.filter((player) => player !== null) };
 }
@@ -136,7 +160,10 @@ async function listGames(context: SearchContext, accounts: SearchAccount[]): Pro
 /** The accounts of a person on the clients the search goes through. */
 async function accountsOfPerson(game: GameSlug, context: SearchContext, personId: number): Promise<SearchAccount[]> {
   const { people } = gameTables(game);
-  const [[person], esports] = await Promise.all([db.select({ valId: people.valId }).from(people).where(eq(people.id, personId)).limit(1), listEsportsPuuids(personId)]);
+  const [[person], esports] = await Promise.all([
+    db.select({ valId: people.valId }).from(people).where(eq(people.id, personId)).limit(1),
+    listEsportsPuuids(personId),
+  ]);
   return searchTargets(context.region, context.setClient).flatMap((target) => {
     const puuids = target.client === "esports" ? esports : person?.valId ? [person.valId] : [];
     return puuids.map((puuid) => ({ player: personId, target, puuid }));
@@ -182,7 +209,8 @@ export type GamePreview = {
   rounds: MatchRound[];
   usedByAnotherMap: boolean;
 };
-export type GamePreviewResult = { ok: true; previews: GamePreview[]; unreadable: number; a: MatchSide | null; b: MatchSide | null } | { ok: false; error: GameSearchError };
+export type GamePreviewResult =
+  { ok: true; previews: GamePreview[]; unreadable: number; a: MatchSide | null; b: MatchSide | null } | { ok: false; error: GameSearchError };
 
 /** Only the games played on the map are previewed, all of them while it is not defined. */
 export async function previewGames(game: GameSlug, context: SearchContext, matchIds: string[]): Promise<GamePreviewResult> {
@@ -192,7 +220,10 @@ export async function previewGames(game: GameSlug, context: SearchContext, match
     getRiotContent(context.region === "esports" ? "eu" : context.region),
     getMatchHeader(game, context.matchId),
     context.entrantAId !== null && context.entrantBId !== null ? loadSideSources(game, context.mapId, context.entrantAId, context.entrantBId) : [],
-    db.select({ apiMatchId: maps.apiMatchId }).from(maps).where(and(inArray(maps.apiMatchId, matchIds), ne(maps.id, context.mapId))),
+    db
+      .select({ apiMatchId: maps.apiMatchId })
+      .from(maps)
+      .where(and(inArray(maps.apiMatchId, matchIds), ne(maps.id, context.mapId))),
   ]);
   const usedIds = new Set(used.map((row) => row.apiMatchId));
 
@@ -217,10 +248,18 @@ export async function previewGames(game: GameSlug, context: SearchContext, match
     if (context.mapName && Object.keys(content.maps).length > 0 && mapName !== context.mapName) continue;
 
     const players = match.players.filter((p) => p.teamId === "Red" || p.teamId === "Blue");
-    const known = await findPersonIdsByPuuids(game, players.map((p) => p.puuid), result.servedByRegion === "esports" ? "esports" : "live");
+    const known = await findPersonIdsByPuuids(
+      game,
+      players.map((p) => p.puuid),
+      result.servedByRegion === "esports" ? "esports" : "live",
+    );
     const personIds = [...known.values()];
     const { people } = gameTables(game);
-    const handles = new Map(personIds.length ? (await db.select({ id: people.id, handle: people.handle }).from(people).where(inArray(people.id, personIds))).map((p) => [p.id, p.handle]) : []);
+    const handles = new Map(
+      personIds.length
+        ? (await db.select({ id: people.id, handle: people.handle }).from(people).where(inArray(people.id, personIds))).map((p) => [p.id, p.handle])
+        : [],
+    );
 
     const side = decideTeamAColor(sources, players, known);
     const left: TeamColor = side?.color ?? "Blue";
@@ -249,7 +288,11 @@ export async function previewGames(game: GameSlug, context: SearchContext, match
       sidesKnown: side !== null,
       rounds: [...match.roundResults]
         .sort((x, y) => x.roundNum - y.roundNum)
-        .map((round) => ({ roundNumber: round.roundNum + 1, winningEntrantId: round.winningTeam === left ? 1 : 2, winType: mapWinType(round.roundResult, round.roundResultCode) })),
+        .map((round) => ({
+          roundNumber: round.roundNum + 1,
+          winningEntrantId: round.winningTeam === left ? 1 : 2,
+          winType: mapWinType(round.roundResult, round.roundResultCode),
+        })),
       usedByAnotherMap: usedIds.has(matchId),
     });
   }

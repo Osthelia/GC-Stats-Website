@@ -49,7 +49,10 @@ export default async function MySanctionDetailPage({ params }: { params: Promise
         {t("detail.backToList")}
       </Link>
 
-      <div className="mt-4 rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] p-6" style={{ borderLeft: `3px solid ${toHex(SANCTION_COLORS[detail.type])}` }}>
+      <div
+        className="mt-4 rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] p-6"
+        style={{ borderLeft: `3px solid ${toHex(SANCTION_COLORS[detail.type])}` }}
+      >
         <div className="mb-4 flex items-start justify-between gap-4">
           <h1 className="text-[22px] font-bold tracking-tight text-neutral-50">{t(`type.${detail.type}`)}</h1>
           <span className="flex-none text-[12.5px] font-semibold text-neutral-400">{t(`status.${detail.status}`)}</span>

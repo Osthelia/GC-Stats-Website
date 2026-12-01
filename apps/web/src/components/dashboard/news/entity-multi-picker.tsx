@@ -177,7 +177,7 @@ export function EntityMultiPicker({
                       disabled={selected}
                       className={cn(
                         "flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-50",
-                        (selected || highlightedIndex === index) && "bg-accent/60"
+                        (selected || highlightedIndex === index) && "bg-accent/60",
                       )}
                     >
                       <span className="truncate">{r.label}</span>
@@ -187,7 +187,7 @@ export function EntityMultiPicker({
               {!loading && results.length === 0 && <p className="px-2 py-1.5 text-sm text-muted-foreground">{noResultsLabel}</p>}
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </div>
   );

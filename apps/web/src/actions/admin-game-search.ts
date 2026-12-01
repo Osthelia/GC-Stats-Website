@@ -15,7 +15,18 @@ import type { GameSlug } from "@gc-stats/db/game";
 import { requireActorPermission } from "@/lib/rbac";
 import { dismissFetchCandidate } from "@/lib/auto-fetch/candidates";
 import { logActivity } from "@/lib/activity-log";
-import { loadSearchContext, previewGames, searchPersonGames, searchRiotIdGames, searchSuggestedGames, suggestPlayers, type GameListResult, type GamePreviewResult, type GameSearchError, type SuggestedTeam } from "@/lib/game-search/search";
+import {
+  loadSearchContext,
+  previewGames,
+  searchPersonGames,
+  searchRiotIdGames,
+  searchSuggestedGames,
+  suggestPlayers,
+  type GameListResult,
+  type GamePreviewResult,
+  type GameSearchError,
+  type SuggestedTeam,
+} from "@/lib/game-search/search";
 
 export type { FoundGame, GamePreview, GameSearchError, PreviewTeam, SuggestedPlayer, SuggestedTeam } from "@/lib/game-search/search";
 
@@ -27,7 +38,14 @@ export async function dismissFetchSuggestion(game: GameSlug, mapId: number, apiM
   const access = await requireActorPermission(PERMISSIONS.tournamentsManage, game);
   if (game !== "valorant" || !Number.isSafeInteger(mapId) || mapId <= 0 || !MATCH_ID_RE.test(String(apiMatchId))) return { ok: false };
   if (!(await dismissFetchCandidate(mapId, apiMatchId))) return { ok: false };
-  await logActivity({ subject: "map", subjectId: mapId, event: "updated", description: `Dismissed a suggested game of map #${mapId}`, actorUserId: access.userId, properties: { section: "fetch", apiMatchId } });
+  await logActivity({
+    subject: "map",
+    subjectId: mapId,
+    event: "updated",
+    description: `Dismissed a suggested game of map #${mapId}`,
+    actorUserId: access.userId,
+    properties: { section: "fetch", apiMatchId },
+  });
   return { ok: true };
 }
 
@@ -40,7 +58,10 @@ async function contextOf(game: GameSlug, mapId: number) {
   return loadSearchContext(game, mapId);
 }
 
-export async function getSuggestedPlayers(game: GameSlug, mapId: number): Promise<{ ok: true; teams: SuggestedTeam[] } | { ok: false; error: GameSearchError }> {
+export async function getSuggestedPlayers(
+  game: GameSlug,
+  mapId: number,
+): Promise<{ ok: true; teams: SuggestedTeam[] } | { ok: false; error: GameSearchError }> {
   const loaded = await contextOf(game, mapId);
   if (!loaded.ok) return loaded;
   return { ok: true, teams: await suggestPlayers(game, loaded.context) };
@@ -64,7 +85,9 @@ export async function searchGamesOfRiotId(game: GameSlug, mapId: number, input: 
   if (!loaded.ok) return loaded;
 
   const gameName = String(input.gameName ?? "").trim();
-  const tagLine = String(input.tagLine ?? "").trim().replace(/^#/, "");
+  const tagLine = String(input.tagLine ?? "")
+    .trim()
+    .replace(/^#/, "");
   const fieldErrors: RiotIdFieldErrors = {};
   if (!gameName) fieldErrors.gameName = "required";
   else if ([...gameName].length < 3 || [...gameName].length > 16 || /[#/\p{Cc}]/u.test(gameName)) fieldErrors.gameName = "invalid";

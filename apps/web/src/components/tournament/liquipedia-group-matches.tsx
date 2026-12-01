@@ -22,7 +22,8 @@ export function LiquipediaGroupMatches({ matches }: { matches: PublicBracketMatc
   const action = useBracketMatchAction();
   const ordered = [...matches].sort((a, b) => a.round - b.round || (a.displayOrder ?? 0) - (b.displayOrder ?? 0) || a.id - b.id);
 
-  if (ordered.length === 0) return <p className="rounded-lg border border-dashed border-neutral-800 px-3 py-6 text-center text-xs text-neutral-500">{t("containerNotStarted")}</p>;
+  if (ordered.length === 0)
+    return <p className="rounded-lg border border-dashed border-neutral-800 px-3 py-6 text-center text-xs text-neutral-500">{t("containerNotStarted")}</p>;
 
   return (
     <ul className="flex flex-col gap-1.5">
@@ -38,11 +39,15 @@ export function LiquipediaGroupMatches({ matches }: { matches: PublicBracketMatc
               style={{ background: "var(--gcs-surface-3)" }}
             >
               <span className="font-mono text-[10px] font-semibold tracking-wide text-neutral-500 uppercase">{match.label ?? `R${match.round}`}</span>
-              <span className={cn("truncate text-right", winnerSide === "a" ? "font-bold text-[#e4ae22]" : "font-medium text-neutral-200")}>{match.entrantAName ?? t("tbd")}</span>
+              <span className={cn("truncate text-right", winnerSide === "a" ? "font-bold text-[#e4ae22]" : "font-medium text-neutral-200")}>
+                {match.entrantAName ?? t("tbd")}
+              </span>
               <span className="font-mono text-xs text-neutral-400 tabular-nums">
                 {hasScore ? `${formatSideScore(match.scoreA, match.entrantAId)} - ${formatSideScore(match.scoreB, match.entrantBId)}` : t("vs")}
               </span>
-              <span className={cn("truncate", winnerSide === "b" ? "font-bold text-[#e4ae22]" : "font-medium text-neutral-200")}>{match.entrantBName ?? t("tbd")}</span>
+              <span className={cn("truncate", winnerSide === "b" ? "font-bold text-[#e4ae22]" : "font-medium text-neutral-200")}>
+                {match.entrantBName ?? t("tbd")}
+              </span>
             </button>
           </li>
         );

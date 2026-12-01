@@ -37,7 +37,7 @@ export function BracketViewerGroupMatches({ tournamentId, containers }: { tourna
               onClick={() => setActiveId(c.id)}
               className={cn(
                 "rounded-md px-3 py-1.5 text-xs font-semibold transition-colors active:scale-[0.97]",
-                c.id === activeId ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/70"
+                c.id === activeId ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/70",
               )}
             >
               {c.name}

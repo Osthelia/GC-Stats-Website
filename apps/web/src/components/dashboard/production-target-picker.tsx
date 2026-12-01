@@ -92,7 +92,9 @@ export function ProductionTargetPicker({
       cancelled = true;
       clearTimeout(timeout);
     };
-  }, [organizationId, level, tournament?.id, match?.id, level === "tournament" ? filter : ""]);
+    // The filter only restarts the search at the tournament level, the other levels filter locally.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game, organizationId, level, tournament?.id, match?.id, level === "tournament" ? filter : ""]);
 
   function goTo(depth: number) {
     setPath((prev) => prev.slice(0, depth));
@@ -210,7 +212,11 @@ export function ProductionTargetPicker({
                   <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 px-3 py-2 text-sm transition-colors hover:bg-accent/40 active:bg-accent/60">
                     <Checkbox checked={checked} onCheckedChange={() => toggle(row)} />
                     <span className="truncate">{row.label}</span>
-                    {inside > 0 && <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-semibold text-primary">{t("selectedInside", { count: inside })}</span>}
+                    {inside > 0 && (
+                      <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+                        {t("selectedInside", { count: inside })}
+                      </span>
+                    )}
                   </label>
                   {level !== "map" && (
                     <button
@@ -250,7 +256,11 @@ function TargetSummary({ value, onChange }: { value: SelectedTarget[]; onChange:
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium">{t("summaryTitle", { count: value.length })}</p>
         {value.length > 0 && (
-          <button type="button" onClick={() => onChange([])} className="rounded-md px-1.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground active:scale-95">
+          <button
+            type="button"
+            onClick={() => onChange([])}
+            className="rounded-md px-1.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground active:scale-95"
+          >
             {t("clearSelection")}
           </button>
         )}

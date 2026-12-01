@@ -89,7 +89,10 @@ export async function listAdminReports(opts: {
       .orderBy(orderBy, desc(userReports.id))
       .limit(REPORTS_PAGE_SIZE)
       .offset((page - 1) * REPORTS_PAGE_SIZE),
-    db.select({ count: sql<number>`count(*)::int` }).from(userReports).where(where),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(userReports)
+      .where(where),
   ]);
   const count = countRows[0]?.count ?? 0;
 
@@ -99,10 +102,30 @@ export async function listAdminReports(opts: {
   const orgIds = [...new Set(rows.map((r) => r.organizationId).filter((v): v is number => v != null))];
 
   const [userRows, messageRows, emoteRows, orgRows] = await Promise.all([
-    userIds.length ? db.select({ id: users.id, username: users.username }).from(reporter).where(or(...userIds.map((id) => eq(reporter.id, id)))) : [],
-    messageIds.length ? db.select({ id: forumMessages.id, body: forumMessages.body }).from(forumMessages).where(or(...messageIds.map((id) => eq(forumMessages.id, id)))) : [],
-    emoteIds.length ? db.select({ id: emotes.id, name: emotes.name }).from(emotes).where(or(...emoteIds.map((id) => eq(emotes.id, id)))) : [],
-    orgIds.length ? db.select({ id: organizations.id, name: organizations.name }).from(organizations).where(or(...orgIds.map((id) => eq(organizations.id, id)))) : [],
+    userIds.length
+      ? db
+          .select({ id: users.id, username: users.username })
+          .from(reporter)
+          .where(or(...userIds.map((id) => eq(reporter.id, id))))
+      : [],
+    messageIds.length
+      ? db
+          .select({ id: forumMessages.id, body: forumMessages.body })
+          .from(forumMessages)
+          .where(or(...messageIds.map((id) => eq(forumMessages.id, id))))
+      : [],
+    emoteIds.length
+      ? db
+          .select({ id: emotes.id, name: emotes.name })
+          .from(emotes)
+          .where(or(...emoteIds.map((id) => eq(emotes.id, id))))
+      : [],
+    orgIds.length
+      ? db
+          .select({ id: organizations.id, name: organizations.name })
+          .from(organizations)
+          .where(or(...orgIds.map((id) => eq(organizations.id, id))))
+      : [],
   ]);
 
   const usernameOf = new Map(userRows.map((u) => [u.id, u.username] as const));
@@ -135,7 +158,10 @@ export async function listAdminReports(opts: {
 }
 
 export async function getAdminReportCounts(): Promise<{ pending: number; resolved: number; dismissed: number }> {
-  const rows = await db.select({ status: userReports.status, count: sql<number>`count(*)::int` }).from(userReports).groupBy(userReports.status);
+  const rows = await db
+    .select({ status: userReports.status, count: sql<number>`count(*)::int` })
+    .from(userReports)
+    .groupBy(userReports.status);
   const result = { pending: 0, resolved: 0, dismissed: 0 };
   for (const row of rows) {
     if (row.status === "pending") result.pending = row.count;

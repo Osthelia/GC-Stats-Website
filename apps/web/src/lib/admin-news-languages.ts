@@ -27,7 +27,12 @@ export type AdminNewsLanguageRow = {
 
 export const NEWS_LANGUAGES_PAGE_SIZE = 30;
 
-export async function listAdminNewsLanguages(opts: { q: string; sort: NewsLanguageSort; direction: SortDirection; page: number }): Promise<{ rows: AdminNewsLanguageRow[]; total: number }> {
+export async function listAdminNewsLanguages(opts: {
+  q: string;
+  sort: NewsLanguageSort;
+  direction: SortDirection;
+  page: number;
+}): Promise<{ rows: AdminNewsLanguageRow[]; total: number }> {
   const { q, sort, direction, page } = opts;
   const conditions = [];
 
@@ -50,7 +55,10 @@ export async function listAdminNewsLanguages(opts: { q: string; sort: NewsLangua
       .orderBy(orderBy, asc(newsLanguages.code))
       .limit(NEWS_LANGUAGES_PAGE_SIZE)
       .offset((page - 1) * NEWS_LANGUAGES_PAGE_SIZE),
-    db.select({ total: sql<number>`count(*)` }).from(newsLanguages).where(where),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(newsLanguages)
+      .where(where),
   ]);
 
   return { rows, total: Number(totalRows[0]?.total ?? 0) };

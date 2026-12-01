@@ -74,7 +74,10 @@ export const getPublicTournamentHeader = cache(async (game: GameSlug, id: number
   let organizer: TournamentHeaderInfo["organizer"] = null;
   if (organizerOrganizationId != null) {
     const [[org], orgLogos] = await Promise.all([
-      db.select({ id: organizations.id, name: organizations.name, slug: organizations.slug }).from(organizations).where(eq(organizations.id, organizerOrganizationId)),
+      db
+        .select({ id: organizations.id, name: organizations.name, slug: organizations.slug })
+        .from(organizations)
+        .where(eq(organizations.id, organizerOrganizationId)),
       getCurrentLogoUrlsThemed("organization", [organizerOrganizationId]),
     ]);
     if (org) organizer = { ...org, logoUrl: orgLogos.get(org.id)?.dark ?? null, logoUrlLight: orgLogos.get(org.id)?.light ?? null };
@@ -199,7 +202,8 @@ export function pickDefaultStage<T extends { startDate: string | null; endDate: 
 
 /** Every public stage for the pills, but only the displayed one (`activeStageId`, else the one running today) gets its bracket built. */
 export async function getPublicTournamentStages(
-  game: GameSlug, tournamentId: number,
+  game: GameSlug,
+  tournamentId: number,
   activeStageId: number | null,
 ): Promise<{ stages: PublicStageSummary[]; activeStage: PublicStage | null }> {
   // The active toggle is a public-visibility switch only — the admin
@@ -207,7 +211,15 @@ export async function getPublicTournamentStages(
   const stages = (await listTournamentStages(game, tournamentId)).filter((s) => s.active);
   const active = stages.find((s) => s.id === activeStageId) ?? pickDefaultStage(stages);
   return {
-    stages: stages.map((s) => ({ id: s.id, name: s.name, sequenceOrder: s.sequenceOrder, status: s.status, startDate: s.startDate, endDate: s.endDate, liquipediaLink: s.liquipediaLink })),
+    stages: stages.map((s) => ({
+      id: s.id,
+      name: s.name,
+      sequenceOrder: s.sequenceOrder,
+      status: s.status,
+      startDate: s.startDate,
+      endDate: s.endDate,
+      liquipediaLink: s.liquipediaLink,
+    })),
     activeStage: active ? await buildStageView(game, active) : null,
   };
 }
@@ -240,84 +252,94 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
   };
   const containers: PublicStageContainer[] = await Promise.all(
     // A set only groups containers, it has nothing to show by itself
-    stage.containers.filter((c) => c.containerType !== "set").map(async (container) => {
-      const isGroup = container.containerType === "group";
+    stage.containers
+      .filter((c) => c.containerType !== "set")
+      .map(async (container) => {
+        const isGroup = container.containerType === "group";
 
-      const containerMatches = (editorData?.matches ?? []).filter((m) => m.containerId === container.id);
-      const resolvedMatches: PublicBracketMatch[] = containerMatches.map((m) => ({
-        ...m,
-        entrantAName: m.entrantAId !== null ? (entrantNameById.get(m.entrantAId) ?? null) : null,
-        entrantBName: m.entrantBId !== null ? (entrantNameById.get(m.entrantBId) ?? null) : null,
-        entrantALogoUrl: entrantLogos(m.entrantAId)?.dark ?? null,
-        entrantALogoUrlLight: entrantLogos(m.entrantAId)?.light ?? null,
-        entrantBLogoUrl: entrantLogos(m.entrantBId)?.dark ?? null,
-        entrantBLogoUrlLight: entrantLogos(m.entrantBId)?.light ?? null,
-      }));
+        const containerMatches = (editorData?.matches ?? []).filter((m) => m.containerId === container.id);
+        const resolvedMatches: PublicBracketMatch[] = containerMatches.map((m) => ({
+          ...m,
+          entrantAName: m.entrantAId !== null ? (entrantNameById.get(m.entrantAId) ?? null) : null,
+          entrantBName: m.entrantBId !== null ? (entrantNameById.get(m.entrantBId) ?? null) : null,
+          entrantALogoUrl: entrantLogos(m.entrantAId)?.dark ?? null,
+          entrantALogoUrlLight: entrantLogos(m.entrantAId)?.light ?? null,
+          entrantBLogoUrl: entrantLogos(m.entrantBId)?.dark ?? null,
+          entrantBLogoUrlLight: entrantLogos(m.entrantBId)?.light ?? null,
+        }));
 
-      // Group containers (Swiss and round-robin alike) never render in the
-      // bracket-canvas graph — round-robin used to (as a grid of match
-      // nodes), but that read poorly as a "bracket". They only ever show
-      // via `matches` (admin bracket viewer's match-list-only display) and
-      // `standings` (public tournament page) below.
-      let graph: PublicStageContainer["graph"];
-      if (!isGroup) {
-        const containerEdges = (editorData?.edges ?? []).filter((e) => containerMatches.some((m) => m.id === e.fromMatchId));
-        const matchRules = await getMatchAdvancementRules(game, db, containerMatches.map((m) => m.id));
-        const matchById = new Map(resolvedMatches.map((m) => [m.id, m]));
-        const qualifiers = matchRules.map((r): PublicMatchQualifier => {
-          const m = matchById.get(r.sourceMatchId)!;
-          const winnerIsA = m.winnerId !== null && m.winnerId === m.entrantAId;
-          const winnerIsB = m.winnerId !== null && m.winnerId === m.entrantBId;
-          const qualifiedIsA = r.outcome === "winner" ? winnerIsA : winnerIsB;
-          const qualifiedIsB = r.outcome === "winner" ? winnerIsB : winnerIsA;
-          return {
-            sourceMatchId: r.sourceMatchId,
-            outcome: r.outcome,
-            entrantName: qualifiedIsA ? m.entrantAName : qualifiedIsB ? m.entrantBName : null,
+        // Group containers (Swiss and round-robin alike) never render in the
+        // bracket-canvas graph — round-robin used to (as a grid of match
+        // nodes), but that read poorly as a "bracket". They only ever show
+        // via `matches` (admin bracket viewer's match-list-only display) and
+        // `standings` (public tournament page) below.
+        let graph: PublicStageContainer["graph"];
+        if (!isGroup) {
+          const containerEdges = (editorData?.edges ?? []).filter((e) => containerMatches.some((m) => m.id === e.fromMatchId));
+          const matchRules = await getMatchAdvancementRules(
+            game,
+            db,
+            containerMatches.map((m) => m.id),
+          );
+          const matchById = new Map(resolvedMatches.map((m) => [m.id, m]));
+          const qualifiers = matchRules.map((r): PublicMatchQualifier => {
+            const m = matchById.get(r.sourceMatchId)!;
+            const winnerIsA = m.winnerId !== null && m.winnerId === m.entrantAId;
+            const winnerIsB = m.winnerId !== null && m.winnerId === m.entrantBId;
+            const qualifiedIsA = r.outcome === "winner" ? winnerIsA : winnerIsB;
+            const qualifiedIsB = r.outcome === "winner" ? winnerIsB : winnerIsA;
+            return {
+              sourceMatchId: r.sourceMatchId,
+              outcome: r.outcome,
+              entrantName: qualifiedIsA ? m.entrantAName : qualifiedIsB ? m.entrantBName : null,
+              label: `${r.destinationTournamentName} · ${r.destinationContainerName}`,
+              url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}?stage=${r.destinationStageId}`,
+            };
+          });
+          graph = { matches: resolvedMatches, edges: containerEdges, qualifiers };
+        }
+        const matches: PublicStageContainer["matches"] = isGroup ? resolvedMatches : undefined;
+
+        let standings: PublicStageContainer["standings"];
+        let showPoints = false;
+        let qualificationRules: PublicStageContainer["qualificationRules"];
+        if (isGroup) {
+          const [ranked, advancementRules] = await Promise.all([
+            computeContainerStandings(game, db, container.id, container.config, stage.containers),
+            getContainerAdvancementRules(game, db, container.id),
+          ]);
+          standings = ranked.map((r) => {
+            const displayName = entrantNameById.get(Number(r.id)) ?? `#${r.id}`;
+            const teamId = entrantTeamIdById.get(Number(r.id)) ?? null;
+            const logos = teamId !== null ? teamLogos.get(teamId) : undefined;
+            return {
+              ...r,
+              displayName,
+              teamHref: teamId !== null && displayName !== null ? `/team/${teamId}/${slugify(displayName)}` : null,
+              logoUrl: logos?.dark ?? null,
+              logoUrlLight: logos?.light ?? null,
+            };
+          });
+          const groupConfig = parseGroupConfig(container.config);
+          showPoints = groupConfig.type === "swiss" && groupConfig.pointsConfig !== null;
+          qualificationRules = advancementRules.map((r) => ({
+            rankFrom: r.rankFrom,
+            rankTo: r.rankTo,
             label: `${r.destinationTournamentName} · ${r.destinationContainerName}`,
             url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}?stage=${r.destinationStageId}`,
-          };
-        });
-        graph = { matches: resolvedMatches, edges: containerEdges, qualifiers };
-      }
-      const matches: PublicStageContainer["matches"] = isGroup ? resolvedMatches : undefined;
+          }));
+        }
 
-      let standings: PublicStageContainer["standings"];
-      let showPoints = false;
-      let qualificationRules: PublicStageContainer["qualificationRules"];
-      if (isGroup) {
-        const [ranked, advancementRules] = await Promise.all([
-          computeContainerStandings(game, db, container.id, container.config, stage.containers),
-          getContainerAdvancementRules(game, db, container.id),
-        ]);
-        standings = ranked.map((r) => {
-          const displayName = entrantNameById.get(Number(r.id)) ?? `#${r.id}`;
-          const teamId = entrantTeamIdById.get(Number(r.id)) ?? null;
-          const logos = teamId !== null ? teamLogos.get(teamId) : undefined;
-          return {
-            ...r,
-            displayName,
-            teamHref: teamId !== null && displayName !== null ? `/team/${teamId}/${slugify(displayName)}` : null,
-            logoUrl: logos?.dark ?? null,
-            logoUrlLight: logos?.light ?? null,
-          };
-        });
-        const groupConfig = parseGroupConfig(container.config);
-        showPoints = groupConfig.type === "swiss" && groupConfig.pointsConfig !== null;
-        qualificationRules = advancementRules.map((r) => ({
-          rankFrom: r.rankFrom,
-          rankTo: r.rankTo,
-          label: `${r.destinationTournamentName} · ${r.destinationContainerName}`,
-          url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}?stage=${r.destinationStageId}`,
-        }));
-      }
-
-      return { ...container, graph, matches, standings, showPoints, qualificationRules };
-    }),
+        return { ...container, graph, matches, standings, showPoints, qualificationRules };
+      }),
   );
 
   const finalStandingsRaw = await finalStandingsPromise;
-  const finalStandingTeamIds = [...new Set(finalStandingsRaw.map((r) => (r.entrantId !== null ? (entrantTeamIdById.get(r.entrantId) ?? null) : null)).filter((id): id is number => id !== null))];
+  const finalStandingTeamIds = [
+    ...new Set(
+      finalStandingsRaw.map((r) => (r.entrantId !== null ? (entrantTeamIdById.get(r.entrantId) ?? null) : null)).filter((id): id is number => id !== null),
+    ),
+  ];
   const finalStandingTeamRows = finalStandingTeamIds.length
     ? await db.select({ id: teams.id, shortName: teams.shortName }).from(teams).where(inArray(teams.id, finalStandingTeamIds))
     : [];
@@ -342,7 +364,17 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
     };
   });
 
-  return { id: stage.id, name: stage.name, sequenceOrder: stage.sequenceOrder, status: stage.status, startDate: stage.startDate, endDate: stage.endDate, liquipediaLink: stage.liquipediaLink, containers, finalStandings };
+  return {
+    id: stage.id,
+    name: stage.name,
+    sequenceOrder: stage.sequenceOrder,
+    status: stage.status,
+    startDate: stage.startDate,
+    endDate: stage.endDate,
+    liquipediaLink: stage.liquipediaLink,
+    containers,
+    finalStandings,
+  };
 }
 
 async function buildStagesView(game: GameSlug, stages: Awaited<ReturnType<typeof listTournamentStages>>): Promise<PublicStage[]> {

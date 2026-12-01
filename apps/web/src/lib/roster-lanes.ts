@@ -112,7 +112,9 @@ export async function resolveEntryLanes(entries: RosterEntryRef[]): Promise<Map<
       continue;
     }
     const games = played.get(`${entry.personId}:${entry.teamId}`) ?? [];
-    const lanes = roleHasLanes(entry.role) ? lanesPlayedInPeriod(games, { since: rangeLower(entry.period), until: rangeUpper(entry.period), hasLeft: entry.hasLeft }) : [];
+    const lanes = roleHasLanes(entry.role)
+      ? lanesPlayedInPeriod(games, { since: rangeLower(entry.period), until: rangeUpper(entry.period), hasLeft: entry.hasLeft })
+      : [];
     resolved.set(entry.membershipId, { lanes, fromGames: lanes.length > 0 });
   }
   return resolved;
@@ -141,14 +143,34 @@ export async function getTournamentLanes(
       .select({ entrantId: gamePlayerStats.entrantId, personId: gamePlayerStats.personId, lane: gamePlayerStats.role })
       .from(gamePlayerStats)
       .innerJoin(entrants, eq(entrants.id, gamePlayerStats.entrantId))
-      .where(and(eq(entrants.tournamentId, tournamentId), inArray(gamePlayerStats.entrantId, [...new Set(people.map((p) => p.entrantId))]), isNotNull(gamePlayerStats.role)))
+      .where(
+        and(
+          eq(entrants.tournamentId, tournamentId),
+          inArray(gamePlayerStats.entrantId, [...new Set(people.map((p) => p.entrantId))]),
+          isNotNull(gamePlayerStats.role),
+        ),
+      )
       .groupBy(gamePlayerStats.entrantId, gamePlayerStats.personId, gamePlayerStats.role),
     withTeam.length === 0
       ? Promise.resolve([])
       : db
-          .select({ membershipId: rosterMemberships.id, personId: rosterMemberships.personId, teamId: rosterMemberships.teamId, role: rosterMemberships.role, period: rosterMemberships.period, hasLeft: rosterMemberships.hasLeft })
+          .select({
+            membershipId: rosterMemberships.id,
+            personId: rosterMemberships.personId,
+            teamId: rosterMemberships.teamId,
+            role: rosterMemberships.role,
+            period: rosterMemberships.period,
+            hasLeft: rosterMemberships.hasLeft,
+          })
           .from(rosterMemberships)
-          .where(and(inArray(rosterMemberships.teamId, [...new Set(withTeam.map((p) => p.teamId!))]), inArray(rosterMemberships.personId, [...new Set(withTeam.map((p) => p.personId))]), inArray(rosterMemberships.role, [...ROLES_WITH_LANES]), sql`${rosterMemberships.period} @> ${startDate}::date`)),
+          .where(
+            and(
+              inArray(rosterMemberships.teamId, [...new Set(withTeam.map((p) => p.teamId!))]),
+              inArray(rosterMemberships.personId, [...new Set(withTeam.map((p) => p.personId))]),
+              inArray(rosterMemberships.role, [...ROLES_WITH_LANES]),
+              sql`${rosterMemberships.period} @> ${startDate}::date`,
+            ),
+          ),
   ]);
   const played = new Map<string, string[]>();
   for (const row of playedRows) {
@@ -160,7 +182,8 @@ export async function getTournamentLanes(
 
   const withoutGames = withTeam.filter((p) => !lanes.has(keyOf(p.entrantId, p.personId)));
   if (withoutGames.length === 0) return lanes;
-  const entryOf = (person: { personId: number; teamId: number | null }) => entryRows.find((row) => row.personId === person.personId && row.teamId === person.teamId);
+  const entryOf = (person: { personId: number; teamId: number | null }) =>
+    entryRows.find((row) => row.personId === person.personId && row.teamId === person.teamId);
   const resolved = await resolveEntryLanes(withoutGames.flatMap((person) => entryOf(person) ?? []));
   for (const person of withoutGames) {
     const entry = entryOf(person);
@@ -185,7 +208,11 @@ export function lanesToStore(game: GameSlug, role: string, lanes: readonly strin
 export async function replaceEntryLanes(game: GameSlug, tx: Tx, membershipId: number, role: string, lanes: readonly string[]): Promise<ActivityChanges> {
   if (!gameHasLanes(game)) return {};
   const { rosterMembershipLanes } = leagueTables;
-  const previous = sortLanes((await tx.select({ lane: rosterMembershipLanes.lane }).from(rosterMembershipLanes).where(eq(rosterMembershipLanes.rosterMembershipId, membershipId))).map((row) => row.lane));
+  const previous = sortLanes(
+    (await tx.select({ lane: rosterMembershipLanes.lane }).from(rosterMembershipLanes).where(eq(rosterMembershipLanes.rosterMembershipId, membershipId))).map(
+      (row) => row.lane,
+    ),
+  );
   const stored = lanesToStore(game, role, lanes);
   if (previous.join() === stored.join()) return {};
   await tx.delete(rosterMembershipLanes).where(eq(rosterMembershipLanes.rosterMembershipId, membershipId));

@@ -50,7 +50,11 @@ async function main() {
       added++;
       continue;
     }
-    const inserted = await db.insert(xMonitoredAccounts).values({ teamId: team.id, xHandle: handle.handle }).onConflictDoNothing({ target: xMonitoredAccounts.xHandle }).returning({ id: xMonitoredAccounts.id });
+    const inserted = await db
+      .insert(xMonitoredAccounts)
+      .values({ teamId: team.id, xHandle: handle.handle })
+      .onConflictDoNothing({ target: xMonitoredAccounts.xHandle })
+      .returning({ id: xMonitoredAccounts.id });
     if (inserted.length > 0) added++;
     else existing++;
   }

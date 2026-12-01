@@ -76,21 +76,58 @@ export function TournamentMatchesFilterBar({
   return (
     <div className="mb-4 flex flex-wrap items-end gap-3">
       {stageOptions.length > 0 && (
-        <ListFilterDropdown label={labels.stageLabel} defaultLabel={labels.stageDefault} defaultHref={buildHref({ stage: "" })} activeLabel={activeStage} options={stageOptions} />
+        <ListFilterDropdown
+          label={labels.stageLabel}
+          defaultLabel={labels.stageDefault}
+          defaultHref={buildHref({ stage: "" })}
+          activeLabel={activeStage}
+          options={stageOptions}
+        />
       )}
       {roundOptions.length > 0 && (
-        <ListFilterDropdown label={labels.roundLabel} defaultLabel={labels.roundDefault} defaultHref={buildHref({ round: "" })} activeLabel={filters.round ?? null} options={roundOptions} />
+        <ListFilterDropdown
+          label={labels.roundLabel}
+          defaultLabel={labels.roundDefault}
+          defaultHref={buildHref({ round: "" })}
+          activeLabel={filters.round ?? null}
+          options={roundOptions}
+        />
       )}
       {teamOptions.length > 0 && (
-        <ListFilterDropdown label={labels.teamLabel} defaultLabel={labels.teamDefault} defaultHref={buildHref({ team: "" })} activeLabel={activeTeam} options={teamOptions} search={{ placeholder: labels.teamSearch, noResult: labels.teamNoResult }} />
+        <ListFilterDropdown
+          label={labels.teamLabel}
+          defaultLabel={labels.teamDefault}
+          defaultHref={buildHref({ team: "" })}
+          activeLabel={activeTeam}
+          options={teamOptions}
+          search={{ placeholder: labels.teamSearch, noResult: labels.teamNoResult }}
+        />
       )}
-      {mapOptions.length > 0 && <ListFilterDropdown label={labels.mapLabel} defaultLabel={labels.mapDefault} defaultHref={buildHref({ map: "" })} activeLabel={filters.map ?? null} options={mapOptions} />}
+      {mapOptions.length > 0 && (
+        <ListFilterDropdown
+          label={labels.mapLabel}
+          defaultLabel={labels.mapDefault}
+          defaultHref={buildHref({ map: "" })}
+          activeLabel={filters.map ?? null}
+          options={mapOptions}
+        />
+      )}
       <Link
         href={buildHref({ sort: isOldest ? "" : "oldest" })}
         aria-label={labels.sortLabel}
         className="ml-auto flex items-center gap-1.5 rounded-full border border-[#e4ae22]/30 bg-[#e4ae22]/10 px-3 py-1.5 text-[9px] font-black tracking-widest text-[#e4ae22] uppercase transition-all hover:bg-[#e4ae22]/20 active:scale-95"
       >
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`flex-none transition-transform ${isOldest ? "rotate-180" : ""}`}>
+        <svg
+          width="10"
+          height="10"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={`flex-none transition-transform ${isOldest ? "rotate-180" : ""}`}
+        >
           <path d="M12 5v14M5 12l7 7 7-7" />
         </svg>
         {isOldest ? labels.sortOldest : labels.sortNewest}

@@ -19,7 +19,12 @@ const TOOLTIP_STYLE = { background: "var(--popover)", border: "1px solid var(--b
 function useBucketFormatter(range: MonitoringRange): (iso: string) => string {
   const locale = useLocale();
   const timeZone = useDisplayTimezone();
-  const format = new Intl.DateTimeFormat(locale, { timeZone, hour: "2-digit", minute: "2-digit", ...(range === "7d" ? { day: "2-digit", month: "2-digit" } : {}) });
+  const format = new Intl.DateTimeFormat(locale, {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    ...(range === "7d" ? { day: "2-digit", month: "2-digit" } : {}),
+  });
   return (iso) => format.format(new Date(iso));
 }
 
@@ -52,7 +57,17 @@ export function OpenDataRequestsChart({ data, range }: { data: RequestBucket[]; 
   );
 }
 
-export function OpenDataPressureChart({ data, range, elevatedLagMs, criticalLagMs }: { data: PressureBucket[]; range: MonitoringRange; elevatedLagMs: number; criticalLagMs: number }) {
+export function OpenDataPressureChart({
+  data,
+  range,
+  elevatedLagMs,
+  criticalLagMs,
+}: {
+  data: PressureBucket[];
+  range: MonitoringRange;
+  elevatedLagMs: number;
+  criticalLagMs: number;
+}) {
   const t = useTranslations("admin.opendataMonitoring.charts");
   const formatBucket = useBucketFormatter(range);
   if (data.every((b) => b.lagMs === 0 && b.poolWaiting === 0 && b.inFlight === 0)) return <EmptyChart label={t("noSamples")} />;

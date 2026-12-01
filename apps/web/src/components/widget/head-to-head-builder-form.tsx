@@ -15,12 +15,20 @@ import { PublicEntityPicker } from "@/components/forms/public-entity-picker";
 import { WidgetCreditToggle } from "@/components/widget/widget-credit-toggle";
 import type { HeadToHeadWidgetParams } from "@/lib/widget-params";
 
-export function HeadToHeadBuilderForm({ initial }: { initial: HeadToHeadWidgetParams & { teamAName: string | null; teamBName: string | null; tournamentName: string | null } }) {
+export function HeadToHeadBuilderForm({
+  initial,
+}: {
+  initial: HeadToHeadWidgetParams & { teamAName: string | null; teamBName: string | null; tournamentName: string | null };
+}) {
   const t = useTranslations("widget.builder");
   const router = useRouter();
 
-  const [teamA, setTeamA] = useState<{ id: number; label: string } | null>(initial.teamA != null && initial.teamAName ? { id: initial.teamA, label: initial.teamAName } : null);
-  const [teamB, setTeamB] = useState<{ id: number; label: string } | null>(initial.teamB != null && initial.teamBName ? { id: initial.teamB, label: initial.teamBName } : null);
+  const [teamA, setTeamA] = useState<{ id: number; label: string } | null>(
+    initial.teamA != null && initial.teamAName ? { id: initial.teamA, label: initial.teamAName } : null,
+  );
+  const [teamB, setTeamB] = useState<{ id: number; label: string } | null>(
+    initial.teamB != null && initial.teamBName ? { id: initial.teamB, label: initial.teamBName } : null,
+  );
   const [tournament, setTournament] = useState<{ id: number; label: string } | null>(
     initial.tournamentId != null && initial.tournamentName ? { id: initial.tournamentId, label: initial.tournamentName } : null,
   );
@@ -83,7 +91,14 @@ export function HeadToHeadBuilderForm({ initial }: { initial: HeadToHeadWidgetPa
       {sameTeam && <p className="text-[11.5px] font-medium text-red-400">{t("sameTeamError")}</p>}
 
       <div>
-        <PublicEntityPicker type="tournament" value={tournament} onChange={setTournament} placeholder={t("tournament")} searchPlaceholder={t("searchTournament")} noResultsLabel={t("noResults")} />
+        <PublicEntityPicker
+          type="tournament"
+          value={tournament}
+          onChange={setTournament}
+          placeholder={t("tournament")}
+          searchPlaceholder={t("searchTournament")}
+          noResultsLabel={t("noResults")}
+        />
         <p className="mt-1.5 text-[10px] text-neutral-500">{t("tournamentHint")}</p>
       </div>
 

@@ -58,7 +58,9 @@ export default function TermsPage() {
 
         <SmallCard title={t("contact.title")}>
           <p className="mb-3">{t("contact.text")}</p>
-          <p className="inline-block border border-white/5 bg-[var(--gcs-surface-2)] p-2 text-[10px] font-bold uppercase text-neutral-50">{t("contact.email")}</p>
+          <p className="inline-block border border-white/5 bg-[var(--gcs-surface-2)] p-2 text-[10px] font-bold uppercase text-neutral-50">
+            {t("contact.email")}
+          </p>
         </SmallCard>
 
         <InfoBar>{t("riotNotice")}</InfoBar>

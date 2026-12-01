@@ -23,13 +23,15 @@ import type { GameSlug } from "@gc-stats/db/game";
 
 export type LiquipediaRowError = { error: LiquipediaNameError | "duplicate" | "nameTaken" | "teamNotInTournament"; teamName?: string };
 
-export type SaveLiquipediaNamesResult =
-  | { ok: true; saved: number }
-  | { ok: false; error?: "empty" | "tooMany"; rowErrors: Record<number, LiquipediaRowError> };
+export type SaveLiquipediaNamesResult = { ok: true; saved: number } | { ok: false; error?: "empty" | "tooMany"; rowErrors: Record<number, LiquipediaRowError> };
 
 const MAX_ROWS = 300;
 
-export async function saveLiquipediaTeamNames(game: GameSlug, tournamentId: number, rows: { teamId: number; name: string }[]): Promise<SaveLiquipediaNamesResult> {
+export async function saveLiquipediaTeamNames(
+  game: GameSlug,
+  tournamentId: number,
+  rows: { teamId: number; name: string }[],
+): Promise<SaveLiquipediaNamesResult> {
   const { entrants, liquipediaTeamNames } = gameTables(game);
   await requireActorPermission(PERMISSIONS.tournamentsManage, game);
 
@@ -74,7 +76,11 @@ export async function saveLiquipediaTeamNames(game: GameSlug, tournamentId: numb
   for (const row of cleaned) if (!registeredIds.has(row.teamId)) rowErrors[row.teamId] = { error: "teamNotInTournament" };
 
   // A name already held by a team outside this submission stays with it.
-  const existing = await findLiquipediaMappings(game, [], cleaned.map((r) => r.name));
+  const existing = await findLiquipediaMappings(
+    game,
+    [],
+    cleaned.map((r) => r.name),
+  );
   for (const mapping of existing) {
     if (seenTeams.has(mapping.teamId)) continue;
     const row = cleaned.find((r) => r.name.toLowerCase() === mapping.name.toLowerCase());
@@ -90,7 +96,11 @@ export async function saveLiquipediaTeamNames(game: GameSlug, tournamentId: numb
     });
   } catch (error) {
     // A concurrent save took one of the names between the check and the insert.
-    const raced = await findLiquipediaMappings(game, [], cleaned.map((r) => r.name));
+    const raced = await findLiquipediaMappings(
+      game,
+      [],
+      cleaned.map((r) => r.name),
+    );
     for (const mapping of raced) {
       if (seenTeams.has(mapping.teamId)) continue;
       const row = cleaned.find((r) => r.name.toLowerCase() === mapping.name.toLowerCase());
@@ -106,10 +116,13 @@ export async function saveLiquipediaTeamNames(game: GameSlug, tournamentId: numb
 export type LiquipediaPersonRowError = { error: LiquipediaNameError | "duplicate" | "nameTaken" | "personNotFound"; teamName?: string };
 
 export type SaveLiquipediaPersonNamesResult =
-  | { ok: true; saved: number }
-  | { ok: false; error?: "empty" | "tooMany"; rowErrors: Record<number, LiquipediaPersonRowError> };
+  { ok: true; saved: number } | { ok: false; error?: "empty" | "tooMany"; rowErrors: Record<number, LiquipediaPersonRowError> };
 
-export async function saveLiquipediaPersonNames(game: GameSlug, tournamentId: number, rows: { personId: number; name: string }[]): Promise<SaveLiquipediaPersonNamesResult> {
+export async function saveLiquipediaPersonNames(
+  game: GameSlug,
+  tournamentId: number,
+  rows: { personId: number; name: string }[],
+): Promise<SaveLiquipediaPersonNamesResult> {
   const { liquipediaPersonNames, people } = gameTables(game);
   await requireActorPermission(PERMISSIONS.tournamentsManage, game);
 
@@ -148,7 +161,11 @@ export async function saveLiquipediaPersonNames(game: GameSlug, tournamentId: nu
   for (const row of cleaned) if (!existingIds.has(row.personId)) rowErrors[row.personId] = { error: "personNotFound" };
 
   // A name already held by a person outside this submission stays with them.
-  const existing = await findLiquipediaPersonMappings(game, [], cleaned.map((r) => r.name));
+  const existing = await findLiquipediaPersonMappings(
+    game,
+    [],
+    cleaned.map((r) => r.name),
+  );
   for (const mapping of existing) {
     if (seenPeople.has(mapping.personId)) continue;
     const row = cleaned.find((r) => r.name.toLowerCase() === mapping.name.toLowerCase());
@@ -164,7 +181,11 @@ export async function saveLiquipediaPersonNames(game: GameSlug, tournamentId: nu
     });
   } catch (error) {
     // A concurrent save took one of the names between the check and the insert.
-    const raced = await findLiquipediaPersonMappings(game, [], cleaned.map((r) => r.name));
+    const raced = await findLiquipediaPersonMappings(
+      game,
+      [],
+      cleaned.map((r) => r.name),
+    );
     for (const mapping of raced) {
       if (seenPeople.has(mapping.personId)) continue;
       const row = cleaned.find((r) => r.name.toLowerCase() === mapping.name.toLowerCase());
@@ -191,11 +212,14 @@ export async function searchLiquipediaPeople(game: GameSlug, query: string, liqu
 export type LiquipediaBracketRowError = { error: BracketTemplateError | "bracketNotInTournament" };
 
 export type SaveLiquipediaBracketTemplatesResult =
-  | { ok: true; saved: number }
-  | { ok: false; error?: "empty" | "tooMany"; rowErrors: Record<number, LiquipediaBracketRowError> };
+  { ok: true; saved: number } | { ok: false; error?: "empty" | "tooMany"; rowErrors: Record<number, LiquipediaBracketRowError> };
 
 /** `rows[].bracketId` is the id of a bracket group's first container (see `getTournamentLiquipediaBrackets`). */
-export async function saveLiquipediaBracketTemplates(game: GameSlug, tournamentId: number, rows: { bracketId: number; template: string }[]): Promise<SaveLiquipediaBracketTemplatesResult> {
+export async function saveLiquipediaBracketTemplates(
+  game: GameSlug,
+  tournamentId: number,
+  rows: { bracketId: number; template: string }[],
+): Promise<SaveLiquipediaBracketTemplatesResult> {
   const { stageContainers } = gameTables(game);
   await requireActorPermission(PERMISSIONS.tournamentsManage, game);
 

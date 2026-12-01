@@ -7,29 +7,17 @@
  */
 
 import { getTranslations, getLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { GOLD, tint } from "@/lib/theme-colors";
 import type { OrganizationPageInfo } from "@/lib/organization-page-data";
 import { CountryBadge, hasCountryFlag } from "@/components/team/country-badge";
 import { countryNames } from "@/lib/countries";
-import {
-  DiscordIcon,
-  TwitchIcon,
-  XIcon,
-  InstagramIcon,
-  YoutubeIcon,
-  TiktokIcon,
-  WebsiteIcon,
-} from "@/components/icons/brand-icons";
+import { DiscordIcon, TwitchIcon, XIcon, InstagramIcon, YoutubeIcon, TiktokIcon, WebsiteIcon } from "@/components/icons/brand-icons";
 import { LiquipediaLinkPill } from "@/components/tournament/liquipedia-link-pill";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 import { EntityTabBar } from "@/components/site/entity-tab-bar";
 import type { AppLocale } from "@/i18n/routing";
 
-const SOCIAL_ICONS: Record<
-  string,
-  (props: { className?: string }) => React.ReactNode
-> = {
+const SOCIAL_ICONS: Record<string, (props: { className?: string }) => React.ReactNode> = {
   twitter: XIcon,
   x: XIcon,
   twitch: TwitchIcon,
@@ -93,10 +81,7 @@ export async function OrganizationHeader({
   };
 
   return (
-    <div
-      className="relative overflow-hidden border-b border-neutral-800"
-      style={{ background: "var(--gcs-surface-3)" }}
-    >
+    <div className="relative overflow-hidden border-b border-neutral-800" style={{ background: "var(--gcs-surface-3)" }}>
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -123,25 +108,18 @@ export async function OrganizationHeader({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <span className="text-4xl font-black text-neutral-500">
-                {organization.name.charAt(0).toUpperCase()}
-              </span>
+              <span className="text-4xl font-black text-neutral-500">{organization.name.charAt(0).toUpperCase()}</span>
             )}
           </div>
 
           <div className="flex min-w-[300px] flex-1 flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
-              {(hasCountryFlag(organization.countryCode) ||
-                hasCountryFlag(organization.secondaryCountryCode)) && (
+              {(hasCountryFlag(organization.countryCode) || hasCountryFlag(organization.secondaryCountryCode)) && (
                 <span className="flex items-center gap-1.5 rounded-md border border-neutral-800 bg-white/5 px-2 py-1">
                   <CountryBadge
                     code={organization.countryCode}
                     secondaryCode={organization.secondaryCountryCode}
-                    label={countryNames(
-                      organization.countryCode,
-                      organization.secondaryCountryCode,
-                      locale as AppLocale,
-                    )}
+                    label={countryNames(organization.countryCode, organization.secondaryCountryCode, locale as AppLocale)}
                   />
                 </span>
               )}
@@ -160,19 +138,11 @@ export async function OrganizationHeader({
               ))}
             </div>
 
-            <h1 className="text-[46px] leading-none font-black tracking-tight text-[var(--gcs-text)]">
-              {organization.name}
-            </h1>
+            <h1 className="text-[46px] leading-none font-black tracking-tight text-[var(--gcs-text)]">{organization.name}</h1>
 
-            <span className="font-mono text-[11px] tracking-[0.1em] text-neutral-500 uppercase">
-              {t("memberCount", { count: memberCount })}
-            </span>
+            <span className="font-mono text-[11px] tracking-[0.1em] text-neutral-500 uppercase">{t("memberCount", { count: memberCount })}</span>
 
-            {organization.bio && (
-              <p className="max-w-[620px] text-[14.5px] leading-relaxed text-neutral-400">
-                {organization.bio}
-              </p>
-            )}
+            {organization.bio && <p className="max-w-[620px] text-[14.5px] leading-relaxed text-neutral-400">{organization.bio}</p>}
 
             {(organization.liquipediaLink || links.length > 0) && (
               <div className="flex flex-wrap gap-2 pb-1 pt-1">

@@ -11,22 +11,10 @@ import { Link } from "@/i18n/navigation";
 import { GOLD, tint } from "@/lib/theme-colors";
 import { REGIONS, normalizeRegion } from "@/lib/tournament-regions";
 import { defaultTournamentLogo } from "@/lib/default-logos";
-import {
-  getPublicTournamentStageLinks,
-  type TournamentHeaderInfo,
-} from "@/lib/tournament-bracket-data";
+import { getPublicTournamentStageLinks, type TournamentHeaderInfo } from "@/lib/tournament-bracket-data";
 import { OrgBadge } from "@/components/organization/org-badge";
 import { LiquipediaLinkPill } from "@/components/tournament/liquipedia-link-pill";
-import {
-  DiscordIcon,
-  TwitchIcon,
-  XIcon,
-  InstagramIcon,
-  YoutubeIcon,
-  TiktokIcon,
-  WebsiteIcon,
-  SOCIAL_BRAND_COLORS,
-} from "@/components/icons/brand-icons";
+import { DiscordIcon, TwitchIcon, XIcon, InstagramIcon, YoutubeIcon, TiktokIcon, WebsiteIcon, SOCIAL_BRAND_COLORS } from "@/components/icons/brand-icons";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 import { HeaderUtilityBar } from "@/components/site/header-utility-bar";
 import { AdminPanelLink } from "@/components/site/admin-panel-link";
@@ -35,10 +23,7 @@ import { isViewerAdmin } from "@/lib/rbac";
 import { EntityTabBar } from "@/components/site/entity-tab-bar";
 import { gameHasMaps, gameHasSeriesGames, gameHasStats, type GameSlug } from "@gc-stats/db/game";
 
-const SOCIAL_ICONS: Record<
-  string,
-  (props: { className?: string }) => React.ReactNode
-> = {
+const SOCIAL_ICONS: Record<string, (props: { className?: string }) => React.ReactNode> = {
   twitter: XIcon,
   x: XIcon,
   twitch: TwitchIcon,
@@ -62,15 +47,7 @@ function formatCalendarDate(locale: string, value: string): string {
 
 function CalendarIcon({ className }: { className?: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="4.5" width="18" height="16" rx="2" />
       <path d="M3 9.5h18M8 2.5v4M16 2.5v4" />
     </svg>
@@ -79,15 +56,7 @@ function CalendarIcon({ className }: { className?: string }) {
 
 function PinIcon({ className }: { className?: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <path d="M12 21s-7-6.1-7-11.5A7 7 0 0119 9.5C19 14.9 12 21 12 21z" />
       <circle cx="12" cy="9.5" r="2.4" />
     </svg>
@@ -96,15 +65,7 @@ function PinIcon({ className }: { className?: string }) {
 
 function CoinsIcon({ className }: { className?: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <ellipse cx="9" cy="7" rx="6" ry="3" />
       <path d="M3 7v5c0 1.66 2.69 3 6 3s6-1.34 6-3V7" />
       <path d="M3 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
@@ -113,15 +74,7 @@ function CoinsIcon({ className }: { className?: string }) {
   );
 }
 
-const TABS = [
-  "overview",
-  "matches",
-  "pickem",
-  "stats",
-  "maps",
-  "champions",
-  "production",
-] as const;
+const TABS = ["overview", "matches", "pickem", "stats", "maps", "champions", "production"] as const;
 
 export async function TournamentHeader({
   game,
@@ -217,10 +170,7 @@ export async function TournamentHeader({
   }
 
   return (
-    <div
-      className="gcs-profile-header relative overflow-hidden border-b border-neutral-800"
-      style={{ background: "var(--gcs-surface-3)" }}
-    >
+    <div className="gcs-profile-header relative overflow-hidden border-b border-neutral-800" style={{ background: "var(--gcs-surface-3)" }}>
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -229,13 +179,11 @@ export async function TournamentHeader({
       />
 
       <HeaderUtilityBar>
-        <ShareMenuButton items={[{ href: `/tournaments/${basePath}/liquipedia`, label: tShare("tournamentWikicode"), icon: "tournament" }]} calendarPath={`/api/calendar/tournament/${tournament.id}.ics`} />
-        {isAdmin && (
-          <AdminPanelLink
-            href={`/admin/tournaments/${tournament.id}`}
-            label={tNav("adminPanel")}
-          />
-        )}
+        <ShareMenuButton
+          items={[{ href: `/tournaments/${basePath}/liquipedia`, label: tShare("tournamentWikicode"), icon: "tournament" }]}
+          calendarPath={`/api/calendar/tournament/${tournament.id}.ics`}
+        />
+        {isAdmin && <AdminPanelLink href={`/admin/tournaments/${tournament.id}`} label={tNav("adminPanel")} />}
       </HeaderUtilityBar>
 
       <div className="relative mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 pt-14 md:pt-9">
@@ -253,11 +201,7 @@ export async function TournamentHeader({
           >
             <ThemedLogoImage
               dark={tournament.logoUrl || defaultTournamentLogo(game)}
-              light={
-                tournament.logoUrlLight ||
-                tournament.logoUrl ||
-                defaultTournamentLogo(game)
-              }
+              light={tournament.logoUrlLight || tournament.logoUrl || defaultTournamentLogo(game)}
               alt={tournament.name}
               width={84}
               height={84}
@@ -288,45 +232,24 @@ export async function TournamentHeader({
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
                     <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-500" />
                   </span>
-                  <span className="text-[10.5px] font-black tracking-wide text-red-400">
-                    {t("statusLive")}
-                  </span>
+                  <span className="text-[10.5px] font-black tracking-wide text-red-400">{t("statusLive")}</span>
                 </span>
               ) : (
                 <span className="rounded-md border border-neutral-800 bg-white/5 px-2 py-1 font-mono text-[10px] font-bold tracking-[0.1em] text-neutral-500 uppercase">
-                  {tournament.status === "finished"
-                    ? t("statusFinished")
-                    : t("statusUpcoming")}
+                  {tournament.status === "finished" ? t("statusFinished") : t("statusUpcoming")}
                 </span>
               )}
             </div>
 
-            <h1 className="text-[38px] leading-tight font-black tracking-tight text-[var(--gcs-text)]">
-              {tournament.name}
-            </h1>
+            <h1 className="text-[38px] leading-tight font-black tracking-tight text-[var(--gcs-text)]">{tournament.name}</h1>
 
-            {tournament.description && (
-              <p className="max-w-[680px] text-[16px] leading-relaxed text-neutral-400">
-                {tournament.description}
-              </p>
-            )}
+            {tournament.description && <p className="max-w-[680px] text-[16px] leading-relaxed text-neutral-400">{tournament.description}</p>}
 
-            {(tournament.liquipediaLink ||
-              stageLinks.length > 0 ||
-              socialLinks.length > 0) && (
+            {(tournament.liquipediaLink || stageLinks.length > 0 || socialLinks.length > 0) && (
               <div className="flex flex-wrap gap-2 pb-1 pt-1">
-                {tournament.liquipediaLink && (
-                  <LiquipediaLinkPill
-                    href={tournament.liquipediaLink}
-                    label={t("liquipedia")}
-                  />
-                )}
+                {tournament.liquipediaLink && <LiquipediaLinkPill href={tournament.liquipediaLink} label={t("liquipedia")} />}
                 {stageLinks.map((s) => (
-                  <LiquipediaLinkPill
-                    key={s.name}
-                    href={s.liquipediaLink}
-                    label={s.name}
-                  />
+                  <LiquipediaLinkPill key={s.name} href={s.liquipediaLink} label={s.name} />
                 ))}
                 {socialLinks.map((l) => {
                   const Icon = l.icon;
@@ -353,27 +276,17 @@ export async function TournamentHeader({
           </div>
 
           <div className="flex w-full flex-none flex-col gap-2 sm:w-[300px]">
-            <span className="font-mono text-[10px] tracking-[0.12em] text-neutral-500 uppercase">
-              {t("quickFacts")}
-            </span>
-            <div
-              className="flex flex-col divide-y divide-neutral-800 rounded-lg border border-neutral-800"
-              style={{ background: "var(--gcs-surface-2)" }}
-            >
+            <span className="font-mono text-[10px] tracking-[0.12em] text-neutral-500 uppercase">{t("quickFacts")}</span>
+            <div className="flex flex-col divide-y divide-neutral-800 rounded-lg border border-neutral-800" style={{ background: "var(--gcs-surface-2)" }}>
               {facts.map((f) => {
                 const Icon = f.icon;
                 return (
-                  <div
-                    key={f.key}
-                    className="flex items-center justify-between gap-3 px-3 py-2.5"
-                  >
+                  <div key={f.key} className="flex items-center justify-between gap-3 px-3 py-2.5">
                     <span className="flex items-center gap-1.5 text-[13px] text-neutral-500">
                       <Icon className="h-3.5 w-3.5 flex-none" />
                       {f.label}
                     </span>
-                    <span className="truncate text-right text-[14px] font-semibold text-neutral-100">
-                      {f.value}
-                    </span>
+                    <span className="truncate text-right text-[14px] font-semibold text-neutral-100">{f.value}</span>
                   </div>
                 );
               })}
@@ -384,7 +297,12 @@ export async function TournamentHeader({
                     href={`/organization/${tournament.organizer.id}/${tournament.organizer.slug}`}
                     className="flex min-w-0 items-center gap-2 text-[14px] font-semibold text-neutral-100 transition-colors hover:text-[#e4ae22] active:scale-[0.97]"
                   >
-                    <OrgBadge name={tournament.organizer.name} logoUrl={tournament.organizer.logoUrl} logoUrlLight={tournament.organizer.logoUrlLight} size={22} />
+                    <OrgBadge
+                      name={tournament.organizer.name}
+                      logoUrl={tournament.organizer.logoUrl}
+                      logoUrlLight={tournament.organizer.logoUrlLight}
+                      size={22}
+                    />
                     <span className="truncate">{tournament.organizer.name}</span>
                   </Link>
                 </div>
@@ -394,7 +312,9 @@ export async function TournamentHeader({
         </div>
 
         <EntityTabBar
-          tabs={TABS.filter((tab) => (tab !== "maps" || gameHasMaps(game)) && (tab !== "champions" || gameHasSeriesGames(game)) && (tab !== "stats" || gameHasStats(game))).map((tab) => ({
+          tabs={TABS.filter(
+            (tab) => (tab !== "maps" || gameHasMaps(game)) && (tab !== "champions" || gameHasSeriesGames(game)) && (tab !== "stats" || gameHasStats(game)),
+          ).map((tab) => ({
             key: tab,
             href: tabHrefs[tab],
             label: tabLabels[tab],

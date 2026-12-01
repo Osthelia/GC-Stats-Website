@@ -14,11 +14,7 @@ import { getPublicTournamentHeader } from "@/lib/tournament-bracket-data";
 import { gameFromParams } from "@/lib/game";
 
 /** Link shared without its slug: send it to the canonical URL. */
-export default async function TournamentIdRedirectPage({
-  params,
-}: {
-  params: Promise<{ tournamentId: string; game: string }>;
-}) {
+export default async function TournamentIdRedirectPage({ params }: { params: Promise<{ tournamentId: string; game: string }> }) {
   const game = await gameFromParams(params);
   const id = parseEntityId((await params).tournamentId);
   if (id === null) notFound();

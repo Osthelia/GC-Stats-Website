@@ -83,7 +83,7 @@ export function NewsConversationPanel({
               </div>
               <p className="whitespace-pre-wrap">{m.body}</p>
             </div>
-          )
+          ),
         )}
       </div>
 

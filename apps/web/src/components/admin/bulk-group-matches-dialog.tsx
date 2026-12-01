@@ -145,10 +145,26 @@ export function BulkGroupMatchesDialog({
                 <div key={row.key} className="flex flex-col gap-1">
                   <div className="flex items-center gap-2">
                     <span className="w-6 shrink-0 text-right text-xs text-muted-foreground tabular-nums">{index + 1}</span>
-                    <EntrantSelect value={row.entrantAId} entrants={entrants} onChange={(id) => updateRow(row.key, { entrantAId: id })} invalid={!!errs?.entrantAId} />
+                    <EntrantSelect
+                      value={row.entrantAId}
+                      entrants={entrants}
+                      onChange={(id) => updateRow(row.key, { entrantAId: id })}
+                      invalid={!!errs?.entrantAId}
+                    />
                     <span className="text-xs text-muted-foreground">vs</span>
-                    <EntrantSelect value={row.entrantBId} entrants={entrants} onChange={(id) => updateRow(row.key, { entrantBId: id })} invalid={!!errs?.entrantBId} />
-                    <Button variant="ghost" size="icon" aria-label={t("bulkMatchesRemoveRow")} onClick={() => setRows((prev) => prev.filter((r) => r.key !== row.key))} disabled={isPending}>
+                    <EntrantSelect
+                      value={row.entrantBId}
+                      entrants={entrants}
+                      onChange={(id) => updateRow(row.key, { entrantBId: id })}
+                      invalid={!!errs?.entrantBId}
+                    />
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={t("bulkMatchesRemoveRow")}
+                      onClick={() => setRows((prev) => prev.filter((r) => r.key !== row.key))}
+                      disabled={isPending}
+                    >
                       <Trash2Icon />
                     </Button>
                   </div>
@@ -169,7 +185,11 @@ export function BulkGroupMatchesDialog({
             </Button>
           </div>
 
-          {recordMismatch && <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">{t("recordMismatchForceHint")}</p>}
+          {recordMismatch && (
+            <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">
+              {t("recordMismatchForceHint")}
+            </p>
+          )}
         </div>
 
         <DialogFooter>

@@ -50,7 +50,11 @@ export function PublicApiSettingsForm({ initialConfig, canManage }: { initialCon
     startTransition(async () => {
       let result: Awaited<ReturnType<typeof updatePublicApiSettings>>;
       try {
-        result = await updatePublicApiSettings({ enabled: form.enabled, ratePerSecond: toNumber(form.ratePerSecond), maxKeysPerUser: toNumber(form.maxKeysPerUser) });
+        result = await updatePublicApiSettings({
+          enabled: form.enabled,
+          ratePerSecond: toNumber(form.ratePerSecond),
+          maxKeysPerUser: toNumber(form.maxKeysPerUser),
+        });
       } catch (error) {
         console.error("[public-api] settings save failed", error);
         toast.error(t("saveFailed"));

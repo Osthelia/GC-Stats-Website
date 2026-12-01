@@ -37,7 +37,7 @@ function isOurSideError(error: RiotRelayError): boolean {
 export async function getMatch(
   region: RiotRelayRegion,
   matchId: string,
-  { esportsFirst = false, allowRetry }: { esportsFirst?: boolean; allowRetry?: () => boolean } = {}
+  { esportsFirst = false, allowRetry }: { esportsFirst?: boolean; allowRetry?: () => boolean } = {},
 ): Promise<RiotRelayResult<RiotMatchDto>> {
   const config = relayConfig();
   if (!config) return { ok: false, error: { kind: "missingConfig" } };
@@ -84,7 +84,11 @@ export async function getAccountByRiotId(region: RiotAccountRegion, gameName: st
 }
 
 /** Forces the relay to refetch this match from Riot (cache refresh only, does not return the data). */
-export async function renewMatch(region: RiotRelayRegion, matchId: string, { esportsFirst = false }: { esportsFirst?: boolean } = {}): Promise<RiotRelayResult<void>> {
+export async function renewMatch(
+  region: RiotRelayRegion,
+  matchId: string,
+  { esportsFirst = false }: { esportsFirst?: boolean } = {},
+): Promise<RiotRelayResult<void>> {
   const config = relayConfig();
   if (!config) return { ok: false, error: { kind: "missingConfig" } };
 
@@ -115,7 +119,12 @@ export async function mergeMatch(region: RiotRelayRegion, segments: MergeSegment
   if (!config) return { ok: false, error: { kind: "missingConfig" } };
 
   const body = JSON.stringify({
-    segments: segments.map((s) => ({ matchId: s.matchId, startRound: s.startRound - 1, endRound: s.endRound === null ? null : s.endRound - 1, renumber: s.renumber })),
+    segments: segments.map((s) => ({
+      matchId: s.matchId,
+      startRound: s.startRound - 1,
+      endRound: s.endRound === null ? null : s.endRound - 1,
+      renumber: s.renumber,
+    })),
   });
 
   const result = await callRelay<RiotMatchDto>(`/match/${region}/merge`, { method: "POST", headers: { "Content-Type": "application/json" }, body }, config);

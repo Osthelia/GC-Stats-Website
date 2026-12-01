@@ -38,7 +38,9 @@ export async function DashboardWebhooksPage({
   const requestedId = requestedKey ? parseEntityId(requestedKey) : null;
   const selected = partnerKeys.find((k) => k.id === requestedId) ?? partnerKeys[0] ?? null;
 
-  const [endpoints, deliveries, regions] = selected ? await Promise.all([listWebhookEndpoints(selected.id), listRecentWebhookDeliveries(selected.id), listWebhookRegions()]) : [[], [], []];
+  const [endpoints, deliveries, regions] = selected
+    ? await Promise.all([listWebhookEndpoints(selected.id), listRecentWebhookDeliveries(selected.id), listWebhookRegions()])
+    : [[], [], []];
 
   return (
     <div className="flex flex-col gap-6">
@@ -60,7 +62,14 @@ export async function DashboardWebhooksPage({
           </CardContent>
         </Card>
       ) : (
-        <WebhooksPanel key={selected.id} scope={{ apiKeyId: selected.id, organizationId }} endpoints={endpoints} deliveries={deliveries} regions={regions} keyActive={selected.isActive} />
+        <WebhooksPanel
+          key={selected.id}
+          scope={{ apiKeyId: selected.id, organizationId }}
+          endpoints={endpoints}
+          deliveries={deliveries}
+          regions={regions}
+          keyActive={selected.isActive}
+        />
       )}
     </div>
   );

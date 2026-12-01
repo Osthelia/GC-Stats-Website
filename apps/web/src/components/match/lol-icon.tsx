@@ -61,8 +61,12 @@ export function LolIcon({ kind, url, name, size }: Props) {
       loading="lazy"
       width={px}
       height={px}
-      style={{...style, clipPath: champion ? "inset(6% round 4px)" : ""}}
-      className={champion ? "flex-none object-cover" : `flex-none border border-neutral-800 bg-(--gcs-surface-2) ${tree ? "object-contain p-[12%]" : "object-cover"} ${shape}`}
+      style={{ ...style, clipPath: champion ? "inset(6% round 4px)" : "" }}
+      className={
+        champion
+          ? "flex-none object-cover"
+          : `flex-none border border-neutral-800 bg-(--gcs-surface-2) ${tree ? "object-contain p-[12%]" : "object-cover"} ${shape}`
+      }
       onError={() => setFailedUrl(url)}
     />
   );
@@ -82,7 +86,16 @@ export function LaneIcons({ lanes, size = 16, className = "" }: { lanes: readonl
   return (
     <span className={`inline-flex flex-none items-center gap-0.5 ${className}`}>
       {lanes.map((lane) => (
-        <img key={lane} src={laneIconUrl(lane)} alt={t(lane)} title={t(lane)} width={size} height={size} className="flex-none" style={{ width: size, height: size }} />
+        <img
+          key={lane}
+          src={laneIconUrl(lane)}
+          alt={t(lane)}
+          title={t(lane)}
+          width={size}
+          height={size}
+          className="flex-none"
+          style={{ width: size, height: size }}
+        />
       ))}
     </span>
   );

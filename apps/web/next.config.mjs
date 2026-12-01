@@ -24,7 +24,9 @@ const nextConfig = {
   serverExternalPackages: ["sharp", "satori"],
   // The alert image renderer reads font files at runtime, which the tracer cannot see.
   // The package.json files are needed too, fonts.ts locates each package through them.
-  outputFileTracingIncludes: { "/**": ["../../node_modules/@fontsource/*/package.json", "../../node_modules/@fontsource/*/files/*-latin-{400,700}-normal.woff"] },
+  outputFileTracingIncludes: {
+    "/**": ["../../node_modules/@fontsource/*/package.json", "../../node_modules/@fontsource/*/files/*-latin-{400,700}-normal.woff"],
+  },
   allowedDevOrigins: ["localhost", "127.0.0.1"],
   // Build-time CDN host for /_next/static (a pull zone whose origin is the app). Unset = served by the app.
   assetPrefix: process.env.ASSET_PREFIX || undefined,
@@ -34,9 +36,7 @@ const nextConfig = {
   async headers() {
     return [
       // Fonts and chunks fetched cross-origin from the CDN host need CORS.
-      ...(process.env.ASSET_PREFIX
-        ? [{ source: "/_next/static/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] }]
-        : []),
+      ...(process.env.ASSET_PREFIX ? [{ source: "/_next/static/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] }] : []),
       {
         source: "/:path*",
         headers: [

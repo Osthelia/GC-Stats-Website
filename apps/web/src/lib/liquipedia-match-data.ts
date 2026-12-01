@@ -117,7 +117,8 @@ export async function loadMatchExportBases(game: GameSlug, matchIds: number[]): 
   const nameByTeam = new Map(nameRows.map((r) => [r.teamId, r.name]));
 
   return matchRows.map((match) => {
-    const channelsOf = (platform: string) => streamRows.filter((r) => r.matchId === match.id && r.platform === platform && isInternationalLanguage(r.languageCode)).map((r) => r.name);
+    const channelsOf = (platform: string) =>
+      streamRows.filter((r) => r.matchId === match.id && r.platform === platform && isInternationalLanguage(r.languageCode)).map((r) => r.name);
     const unlinkedTeams: string[] = [];
     const side = (entrantId: number | null) => {
       const entrant = entrantId !== null ? entrantById.get(entrantId) : undefined;
@@ -168,12 +169,26 @@ async function buildWikicodes(game: GameSlug, matchIds: number[]): Promise<Liqui
   const [bases, vetoRows, mapRows] = await Promise.all([
     loadMatchExportBases(game, matchIds),
     db
-      .select({ matchId: matchVetos.matchId, entrantId: matchVetos.entrantId, mapName: matchVetos.mapName, type: matchVetos.type, side: matchVetos.side, sidePickedBy: matchVetos.sidePickedByEntrantId })
+      .select({
+        matchId: matchVetos.matchId,
+        entrantId: matchVetos.entrantId,
+        mapName: matchVetos.mapName,
+        type: matchVetos.type,
+        side: matchVetos.side,
+        sidePickedBy: matchVetos.sidePickedByEntrantId,
+      })
       .from(matchVetos)
       .where(inArray(matchVetos.matchId, matchIds))
       .orderBy(asc(matchVetos.matchId), asc(matchVetos.order)),
     db
-      .select({ id: maps.id, matchId: maps.matchId, mapName: maps.mapName, apiMatchId: maps.apiMatchId, teamAScore: maps.teamAScore, teamBScore: maps.teamBScore })
+      .select({
+        id: maps.id,
+        matchId: maps.matchId,
+        mapName: maps.mapName,
+        apiMatchId: maps.apiMatchId,
+        teamAScore: maps.teamAScore,
+        teamBScore: maps.teamBScore,
+      })
       .from(maps)
       .where(inArray(maps.matchId, matchIds))
       .orderBy(asc(maps.matchId), asc(maps.order)),
@@ -183,7 +198,12 @@ async function buildWikicodes(game: GameSlug, matchIds: number[]): Promise<Liqui
     ? await db
         .selectDistinctOn([mapRoundsRaw.mapId], { mapId: mapRoundsRaw.mapId, atkEntrantId: mapRoundsRaw.atkEntrantId })
         .from(mapRoundsRaw)
-        .where(inArray(mapRoundsRaw.mapId, mapRows.map((m) => m.id)))
+        .where(
+          inArray(
+            mapRoundsRaw.mapId,
+            mapRows.map((m) => m.id),
+          ),
+        )
         .orderBy(asc(mapRoundsRaw.mapId), asc(mapRoundsRaw.roundNumber))
     : [];
   const firstAtkByMap = new Map(firstRounds.map((r) => [r.mapId, r.atkEntrantId]));

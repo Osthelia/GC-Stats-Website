@@ -69,7 +69,13 @@ export function TournamentStatsTable<K extends StatColumnSetKey>({
   const { identities, extraColumns } = useMemo(() => {
     const identities: StatsTableProps<K>["identities"] = {};
 
-    const agent: StatsExtraColumn = { key: "agent", label: agentLabel, cells: {}, searchValues: {}, filterOptions: agentOptions.map((a) => ({ value: a, label: a })) };
+    const agent: StatsExtraColumn = {
+      key: "agent",
+      label: agentLabel,
+      cells: {},
+      searchValues: {},
+      filterOptions: agentOptions.map((a) => ({ value: a, label: a })),
+    };
     const nationality: StatsExtraColumn = { key: "nationality", label: nationalityLabel, cells: {}, searchValues: {}, sortValues: {} };
     const team: StatsExtraColumn = { key: "team", label: teamLabel, cells: {}, searchValues: {} };
     const countryCodes = new Set<string>();
@@ -164,7 +170,12 @@ export function TournamentStatsTable<K extends StatColumnSetKey>({
         const roles = new Set(p.agents.map((a) => AGENT_ROLE_BY_AGENT[a]).filter((r): r is AgentRole => !!r));
         for (const r of roles) groups.push({ key: r, label: roleLabels[r] });
       } else if (groupBy === "team") {
-        if (p.teamName) groups.push({ key: String(p.teamId ?? p.teamName), label: p.teamName, icon: <TeamBadge tag={p.teamName} logoUrl={p.logoUrl} logoUrlLight={p.logoUrlLight} size={18} /> });
+        if (p.teamName)
+          groups.push({
+            key: String(p.teamId ?? p.teamName),
+            label: p.teamName,
+            icon: <TeamBadge tag={p.teamName} logoUrl={p.logoUrl} logoUrlLight={p.logoUrlLight} size={18} />,
+          });
       } else if (p.countryCode && hasCountryFlag(p.countryCode)) {
         groups.push({ key: p.countryCode, label: countryName(p.countryCode, locale) ?? p.countryCode, icon: <CountryBadge code={p.countryCode} /> });
       }

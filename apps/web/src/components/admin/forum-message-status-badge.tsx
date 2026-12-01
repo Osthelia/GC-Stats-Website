@@ -19,5 +19,9 @@ const STYLES: Record<ForumMessageStatus, string> = {
 
 export function ForumMessageStatusBadge({ status }: { status: ForumMessageStatus }) {
   const t = useTranslations("admin.forum");
-  return <Badge variant="outline" className={cn(STYLES[status])}>{t(`status.${status}`)}</Badge>;
+  return (
+    <Badge variant="outline" className={cn(STYLES[status])}>
+      {t(`status.${status}`)}
+    </Badge>
+  );
 }

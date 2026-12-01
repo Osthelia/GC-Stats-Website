@@ -35,7 +35,11 @@ export interface ImportGameInput {
   rawStored?: boolean;
 }
 
-export type ImportGameError = { kind: "invalidUpload"; errors: string[] } | { kind: "dataDragonUnavailable" } | { kind: "unknownChampions"; ids: number[] } | { kind: "storageUnavailable" };
+export type ImportGameError =
+  | { kind: "invalidUpload"; errors: string[] }
+  | { kind: "dataDragonUnavailable" }
+  | { kind: "unknownChampions"; ids: number[] }
+  | { kind: "storageUnavailable" };
 
 export type ImportGameResult = { ok: true; gameId: number } | { ok: false; error: ImportGameError };
 

@@ -34,9 +34,9 @@ const DRAFT_PHASES: [DraftPhase, DraftType, DraftTurn[]][] = [
   ["pick2", "pick", ["second", "first", "first", "second"]],
 ];
 
-export const LEAGUE_DRAFT_STEPS: readonly DraftStep[] = DRAFT_PHASES
-  .flatMap(([phase, type, turns]) => turns.map((turn) => ({ phase, type, turn })))
-  .map((s, i) => ({ ...s, step: i + 1 }));
+export const LEAGUE_DRAFT_STEPS: readonly DraftStep[] = DRAFT_PHASES.flatMap(([phase, type, turns]) => turns.map((turn) => ({ phase, type, turn }))).map(
+  (s, i) => ({ ...s, step: i + 1 }),
+);
 
 export function draftStep(step: number): DraftStep | null {
   return LEAGUE_DRAFT_STEPS.find((s) => s.step === step) ?? null;
@@ -57,7 +57,7 @@ export function stepSide(step: DraftStep, firstPick: LeagueSide): LeagueSide {
 }
 
 /**
- * Returns the blue side teamId of a match. first checks the known, side then firstpick and as a finally resort 
+ * Returns the blue side teamId of a match. first checks the known, side then firstpick and as a finally resort
  * returns entranceA
  */
 export function blueEntrantOf(input: {
@@ -83,9 +83,7 @@ export interface DraftEntry {
 }
 
 export type DraftProblem =
-  | { kind: "invalidStep"; step: number }
-  | { kind: "unknownChampion"; championName: string }
-  | { kind: "duplicateChampion"; championName: string };
+  { kind: "invalidStep"; step: number } | { kind: "unknownChampion"; championName: string } | { kind: "duplicateChampion"; championName: string };
 
 /**
  * Check for Duplicate Champions and steps. Also for steps that do not exist.

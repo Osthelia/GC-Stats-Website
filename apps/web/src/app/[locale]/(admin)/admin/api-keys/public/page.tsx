@@ -28,7 +28,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "admin.publicApiKeys" });
   return { title: t("title") };
 }
-export default async function AdminPublicApiKeysPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ q?: string; status?: string; page?: string }> }) {
+export default async function AdminPublicApiKeysPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ q?: string; status?: string; page?: string }>;
+}) {
   const { locale } = await params;
   const sp = await searchParams;
   const access = await requireAdminPermission(locale as AppLocale, PERMISSIONS.apiKeysView);
@@ -37,7 +43,11 @@ export default async function AdminPublicApiKeysPage({ params, searchParams }: {
   const q = (sp.q ?? "").trim();
   const status = (PUBLIC_API_KEY_STATUSES as readonly string[]).includes(sp.status ?? "") ? (sp.status as PublicApiKeyStatusFilter) : null;
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
-  const [{ rows, total }, overview, config] = await Promise.all([listAdminPublicApiKeys({ q, status, page }), getGlobalApiKeysOverview("public"), getPublicApiConfig()]);
+  const [{ rows, total }, overview, config] = await Promise.all([
+    listAdminPublicApiKeys({ q, status, page }),
+    getGlobalApiKeysOverview("public"),
+    getPublicApiConfig(),
+  ]);
   const totalPages = Math.max(1, Math.ceil(total / PUBLIC_API_KEYS_PAGE_SIZE));
   const canManage = hasAccess(access, PERMISSIONS.apiKeysManage);
   return (
@@ -51,7 +61,12 @@ export default async function AdminPublicApiKeysPage({ params, searchParams }: {
         <AdminStatCard label={tKeys("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} color="sky" />
         <AdminStatCard label={tKeys("overviewRequests")} value={overview.requestsThisMonth} icon={Send} color="violet" />
         <AdminStatCard label={tKeys("overviewAvgResponse")} value={tKeys("msValue", { value: overview.avgResponseMs })} icon={Timer} color="amber" />
-        <AdminStatCard label={tKeys("overviewErrorRate")} value={`${overview.errorRatePercent}%`} icon={AlertTriangle} color={overview.errorRatePercent > 0 ? "destructive" : "emerald"} />
+        <AdminStatCard
+          label={tKeys("overviewErrorRate")}
+          value={`${overview.errorRatePercent}%`}
+          icon={AlertTriangle}
+          color={overview.errorRatePercent > 0 ? "destructive" : "emerald"}
+        />
       </div>
       <AdminSearchSortBar
         searchPlaceholder={t("searchPlaceholder")}
@@ -91,7 +106,8 @@ export default async function AdminPublicApiKeysPage({ params, searchParams }: {
                       ) : (
                         "-"
                       )}{" "}
-                      · <span className="font-mono text-xs">{key.keyHashPreview}…</span> · <FormattedDate date={key.createdAt} mode="date" /> · {t("requests30d", { count: key.requests30d })}
+                      · <span className="font-mono text-xs">{key.keyHashPreview}…</span> · <FormattedDate date={key.createdAt} mode="date" /> ·{" "}
+                      {t("requests30d", { count: key.requests30d })}
                     </p>
                   </div>
                 </div>
@@ -102,7 +118,14 @@ export default async function AdminPublicApiKeysPage({ params, searchParams }: {
           ))}
         </div>
       )}
-      <AdminPagination pathname="/admin/api-keys/public" page={page} totalPages={totalPages} total={total} query={{ q, ...(status ? { status } : {}) }} label={`${total}`} />
+      <AdminPagination
+        pathname="/admin/api-keys/public"
+        page={page}
+        totalPages={totalPages}
+        total={total}
+        query={{ q, ...(status ? { status } : {}) }}
+        label={`${total}`}
+      />
     </div>
   );
 }

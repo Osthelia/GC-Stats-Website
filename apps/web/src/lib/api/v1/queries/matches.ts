@@ -77,15 +77,15 @@ export function toApiGameMap(row: MapRow): ApiGameMap {
 function MAP_COLUMNS() {
   const { maps } = valorantTables;
   return {
-  id: maps.id,
-  matchId: maps.matchId,
-  apiMatchId: maps.apiMatchId,
-  mapName: maps.mapName,
-  teamAScore: maps.teamAScore,
-  teamBScore: maps.teamBScore,
-  order: maps.order,
-  isCompleted: maps.isCompleted,
-};
+    id: maps.id,
+    matchId: maps.matchId,
+    apiMatchId: maps.apiMatchId,
+    mapName: maps.mapName,
+    teamAScore: maps.teamAScore,
+    teamBScore: maps.teamBScore,
+    order: maps.order,
+    isCompleted: maps.isCompleted,
+  };
 }
 
 export type ApiMatchCore = {
@@ -316,7 +316,12 @@ export async function getMatchStatsResponse(game: GameSlug, matchId: number): Pr
       .where(inArray(mapRoundsRaw.mapId, mapIds))
       .groupBy(mapRoundDamagesRaw.mapRoundId, mapRoundDamagesRaw.attackerPersonId),
     db
-      .select({ mapRoundId: mapRoundKillsRaw.mapRoundId, killerPersonId: mapRoundKillsRaw.killerPersonId, victimPersonId: mapRoundKillsRaw.victimPersonId, timeMs: mapRoundKillsRaw.timeMs })
+      .select({
+        mapRoundId: mapRoundKillsRaw.mapRoundId,
+        killerPersonId: mapRoundKillsRaw.killerPersonId,
+        victimPersonId: mapRoundKillsRaw.victimPersonId,
+        timeMs: mapRoundKillsRaw.timeMs,
+      })
       .from(mapRoundKillsRaw)
       .innerJoin(mapRoundsRaw, eq(mapRoundsRaw.id, mapRoundKillsRaw.mapRoundId))
       .where(inArray(mapRoundsRaw.mapId, mapIds))
@@ -325,7 +330,9 @@ export async function getMatchStatsResponse(game: GameSlug, matchId: number): Pr
 
   const entrantIds = [
     ...new Set(
-      [...playerStatRows.map((p) => p.entrantId), ...roundRows.flatMap((r) => [r.winningEntrantId, r.atkEntrantId, r.defEntrantId])].filter((id): id is number => id != null),
+      [...playerStatRows.map((p) => p.entrantId), ...roundRows.flatMap((r) => [r.winningEntrantId, r.atkEntrantId, r.defEntrantId])].filter(
+        (id): id is number => id != null,
+      ),
     ),
   ];
   const teamByEntrant = await resolveEntrantTeamIds(game, entrantIds);

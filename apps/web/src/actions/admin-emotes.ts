@@ -100,10 +100,7 @@ export async function updateEmote(id: number, input: EmoteInput): Promise<EmoteR
 
   const imagePath = input.imagePath.trim();
 
-  await db
-    .update(emotes)
-    .set({ name: input.name.trim(), imagePath, source: input.source.trim(), isActive: input.isActive })
-    .where(eq(emotes.id, id));
+  await db.update(emotes).set({ name: input.name.trim(), imagePath, source: input.source.trim(), isActive: input.isActive }).where(eq(emotes.id, id));
 
   if (imagePath !== existingRow.imagePath) {
     const oldKey = uploadedEmoteKey(existingRow.imagePath);
@@ -125,15 +122,14 @@ export async function uploadEmoteImage(formData: FormData): Promise<UploadEmoteI
 
   const buffer = Buffer.from(await file.arrayBuffer());
   const validation = await validateImageBuffer(buffer);
-  if (!validation.ok) return { ok: false, error: validation.error === "empty" ? "required" : validation.error === "processingFailed" ? "invalidImage" : validation.error };
+  if (!validation.ok)
+    return { ok: false, error: validation.error === "empty" ? "required" : validation.error === "processingFailed" ? "invalidImage" : validation.error };
 
   const stored = await storeEmoteImage(buffer, file.type);
   return { ok: true, url: stored.url };
 }
 
-export type CopyTeamLogoResult =
-  | { ok: true; url: string; teamName: string }
-  | { ok: false; error: "required" | "teamNotFound" | "teamNoLogo" };
+export type CopyTeamLogoResult = { ok: true; url: string; teamName: string } | { ok: false; error: "required" | "teamNotFound" | "teamNoLogo" };
 
 /** V1 behaviour: the emote gets a frozen copy of the team's current logo, source "teams". */
 export async function copyTeamLogoToEmote(game: GameSlug, teamId: number): Promise<CopyTeamLogoResult> {

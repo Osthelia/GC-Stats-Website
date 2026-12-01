@@ -111,13 +111,30 @@ export function buildTournamentMapInsights(mapPool: TournamentMapPoolRow[]): Tou
 
 // --- Team compositions + agent pick rates per map --------------------------
 
-export type TournamentMapCompTeamUsage = { entrantId: number; teamId: number | null; teamName: string; logoUrl: string | null; logoUrlLight: string | null; count: number; wins: number };
+export type TournamentMapCompTeamUsage = {
+  entrantId: number;
+  teamId: number | null;
+  teamName: string;
+  logoUrl: string | null;
+  logoUrlLight: string | null;
+  count: number;
+  wins: number;
+};
 
 // `entrantId` (not just `matchId`) is what's actually unique here: when both
 // teams in one match draft the exact same comp, that single match produces
 // two entries (one per side) sharing the same `matchId` — React key must be
 // `matchId + entrantId`, not `matchId` alone (caused a duplicate-key warning).
-export type TournamentMapCompMatch = { matchId: number; entrantId: number; teamName: string; opponent: string; ownScore: number; oppScore: number; won: boolean; scheduledAt: Date | null };
+export type TournamentMapCompMatch = {
+  matchId: number;
+  entrantId: number;
+  teamName: string;
+  opponent: string;
+  ownScore: number;
+  oppScore: number;
+  won: boolean;
+  scheduledAt: Date | null;
+};
 
 export type TournamentMapComp = {
   agents: string[];
@@ -142,9 +159,14 @@ export type TournamentMapPickRate = { agent: string; count: number; pickPct: num
  * included them).
  */
 export async function getTournamentMapComps(
-  game: GameSlug, tournamentId: number,
+  game: GameSlug,
+  tournamentId: number,
   filters: MapsFilters,
-): Promise<{ compsByMap: Record<string, TournamentMapComp[]>; pickRatesByMap: Record<string, TournamentMapPickRate[]>; overallPickRates: TournamentMapPickRate[] }> {
+): Promise<{
+  compsByMap: Record<string, TournamentMapComp[]>;
+  pickRatesByMap: Record<string, TournamentMapPickRate[]>;
+  overallPickRates: TournamentMapPickRate[];
+}> {
   const { entrants, matches, stageContainers, stages } = gameTables(game);
   const { maps, mapPlayerStats } = valorantTablesOf(game);
   // One row per (map, entrant) with the agents it drafted.
@@ -165,7 +187,15 @@ export async function getTournamentMapComps(
     .innerJoin(matches, eq(matches.id, maps.matchId))
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
     .innerJoin(stages, eq(stages.id, stageContainers.stageId))
-    .where(and(eq(stages.tournamentId, tournamentId), eq(maps.isCompleted, true), isNotNull(maps.mapName), isNotNull(mapPlayerStats.agentName), ...mapsFilterConditions(game, filters)))
+    .where(
+      and(
+        eq(stages.tournamentId, tournamentId),
+        eq(maps.isCompleted, true),
+        isNotNull(maps.mapName),
+        isNotNull(mapPlayerStats.agentName),
+        ...mapsFilterConditions(game, filters),
+      ),
+    )
     .groupBy(maps.id, mapPlayerStats.entrantId, matches.id);
 
   const entrantIds = [...new Set(groups.flatMap((g) => [g.entrantId, g.entrantAId, g.entrantBId]).filter((id): id is number => id != null))];

@@ -9,18 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-export {
-  getS3Client,
-  getBucket,
-  publicUrl,
-  tryPublicUrl,
-  putObject,
-  getObject,
-  deleteObject,
-  deleteObjects,
-  objectExists,
-  copyObjectWithinBucket,
-} from "./s3";
+export { getS3Client, getBucket, publicUrl, tryPublicUrl, putObject, getObject, deleteObject, deleteObjects, objectExists, copyObjectWithinBucket } from "./s3";
 export { lolImportKey, storeLolImport, readLolImport, gzipJson, gunzipJson } from "./lol-imports";
 export type { LolImportPayload, LolImportSource } from "./lol-imports";
 export { convertToWebp, validateImageBuffer, MAX_IMAGE_BYTES } from "./image";

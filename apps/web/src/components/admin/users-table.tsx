@@ -16,14 +16,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { RoleNameBadge } from "@/components/admin/role-name-badge";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AdminSortableTh } from "@/components/admin/admin-sortable-th";
 import { updateUserGlobalRoles } from "@/actions/admin-users";
@@ -58,13 +51,41 @@ export function UsersTable({
         <Table>
           <TableHeader>
             <TableRow>
-              <AdminSortableTh pathname={sortable.pathname} col="username" label={t("columnUser")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="username"
+                label={t("columnUser")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
               {canViewConnections && (
-                <AdminSortableTh pathname={sortable.pathname} col="email" label={t("columnEmail")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+                <AdminSortableTh
+                  pathname={sortable.pathname}
+                  col="email"
+                  label={t("columnEmail")}
+                  currentSort={sortable.sort}
+                  currentDirection={sortable.direction}
+                  query={sortable.query}
+                />
               )}
               <TableHead>{t("columnRoles")}</TableHead>
-              <AdminSortableTh pathname={sortable.pathname} col="createdAt" label={t("columnJoined")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-              <AdminSortableTh pathname={sortable.pathname} col="lastLoginAt" label={t("columnLastLogin")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="createdAt"
+                label={t("columnJoined")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="lastLoginAt"
+                label={t("columnLastLogin")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
               <TableHead className="text-right" />
             </TableRow>
           </TableHeader>
@@ -119,25 +140,12 @@ export function UsersTable({
         </Table>
       </div>
 
-      <EditRolesDialog
-        key={editing?.id ?? "none"}
-        user={editing}
-        globalRoles={globalRoles}
-        onClose={() => setEditing(null)}
-      />
+      <EditRolesDialog key={editing?.id ?? "none"} user={editing} globalRoles={globalRoles} onClose={() => setEditing(null)} />
     </>
   );
 }
 
-function EditRolesDialog({
-  user,
-  globalRoles,
-  onClose,
-}: {
-  user: AdminUserRow | null;
-  globalRoles: AdminUserRole[];
-  onClose: () => void;
-}) {
+function EditRolesDialog({ user, globalRoles, onClose }: { user: AdminUserRow | null; globalRoles: AdminUserRole[]; onClose: () => void }) {
   const t = useTranslations("admin.users");
   const [isPending, startTransition] = useTransition();
   const [selected, setSelected] = useState<Set<number>>(() => new Set(user?.roles.map((r) => r.id)));

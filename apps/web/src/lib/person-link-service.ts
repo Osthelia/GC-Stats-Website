@@ -34,11 +34,26 @@ export async function linkUserToPersonEntry(game: GameSlug, personId: number, us
   if (!user) return { ok: false, error: "userNotFound" };
 
   // One account links to one person, whatever the game.
-  const [alreadyLinked] = await db.select({ id: sharedPeople.id }).from(sharedPeople).where(and(eq(sharedPeople.userId, userId), ne(sharedPeople.id, personId))).limit(1);
+  const [alreadyLinked] = await db
+    .select({ id: sharedPeople.id })
+    .from(sharedPeople)
+    .where(and(eq(sharedPeople.userId, userId), ne(sharedPeople.id, personId)))
+    .limit(1);
   if (alreadyLinked) return { ok: false, error: "alreadyLinked" };
 
   await setPersonUser(db, personId, userId);
-  await logActivity({ game, subject: "player", subjectId: personId, event: "updated", description: `Linked account ${userId} to player #${personId}`, actorUserId, changes: { userId: { old: null, new: userId } } }, db);
+  await logActivity(
+    {
+      game,
+      subject: "player",
+      subjectId: personId,
+      event: "updated",
+      description: `Linked account ${userId} to player #${personId}`,
+      actorUserId,
+      changes: { userId: { old: null, new: userId } },
+    },
+    db,
+  );
 
   // Retroactively apply any opted-in member-role -> access-role link for
   // every organization this person is currently listed on, now that they
@@ -60,6 +75,17 @@ export async function unlinkUserFromPersonEntry(game: GameSlug, personId: number
   if (!person) return { ok: false, error: "notFound" };
 
   await setPersonUser(db, personId, null);
-  await logActivity({ game, subject: "player", subjectId: personId, event: "updated", description: `Unlinked account from player #${personId}`, actorUserId, changes: { userId: { old: person.userId, new: null } } }, db);
+  await logActivity(
+    {
+      game,
+      subject: "player",
+      subjectId: personId,
+      event: "updated",
+      description: `Unlinked account from player #${personId}`,
+      actorUserId,
+      changes: { userId: { old: person.userId, new: null } },
+    },
+    db,
+  );
   return { ok: true };
 }

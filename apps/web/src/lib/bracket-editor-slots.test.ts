@@ -3,7 +3,8 @@ import { editorSlotSource } from "@/lib/bracket-editor-slots";
 import { roundRows } from "@/lib/bracket-editor-layout";
 
 const knownEntrantIds = new Set([10, 11]);
-const slot = (input: Partial<Parameters<typeof editorSlotSource>[0]>) => editorSlotSource({ fedByEdge: false, seed: undefined, entrantId: null, knownEntrantIds, ...input });
+const slot = (input: Partial<Parameters<typeof editorSlotSource>[0]>) =>
+  editorSlotSource({ fedByEdge: false, seed: undefined, entrantId: null, knownEntrantIds, ...input });
 
 describe("editorSlotSource", () => {
   it("shows the entrant of an imported match that has no seed", () => {
@@ -22,6 +23,12 @@ describe("editorSlotSource", () => {
 
 describe("roundRows", () => {
   it("keeps pinned rows and fills the free ones by id", () => {
-    expect(roundRows([{ id: "30" }, { id: "9", displayOrder: 0 }, { id: "4" }])).toEqual(new Map([["9", 0], ["4", 1], ["30", 2]]));
+    expect(roundRows([{ id: "30" }, { id: "9", displayOrder: 0 }, { id: "4" }])).toEqual(
+      new Map([
+        ["9", 0],
+        ["4", 1],
+        ["30", 2],
+      ]),
+    );
   });
 });

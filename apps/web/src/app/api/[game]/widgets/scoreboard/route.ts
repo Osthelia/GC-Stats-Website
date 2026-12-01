@@ -21,7 +21,12 @@ import { gameFromParams } from "@/lib/game";
 import { publicGameGate } from "@/lib/api/game-gate";
 import { gameHasMaps } from "@gc-stats/db/game";
 
-const HEADERS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Cache-Control": "no-store" };
+const HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Cache-Control": "no-store",
+};
 
 function error(status: number, message: string) {
   return NextResponse.json({ error: message }, { status, headers: HEADERS });
@@ -86,6 +91,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ game
       team_b: team(header.b, map?.teamBScore ?? null, map?.teamAScore ?? null),
       players: map ? [...map.playersA, ...map.playersB].map(player) : [],
     },
-    { headers: HEADERS }
+    { headers: HEADERS },
   );
 }

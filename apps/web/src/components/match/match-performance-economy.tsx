@@ -26,7 +26,9 @@ const PERF_GRID_COLS_MOBILE = "minmax(0,1fr) repeat(6,40px)";
 function AbbrHeader({ abbr, label }: { abbr: string; label: string }) {
   return (
     <Tooltip>
-      <TooltipTrigger className="cursor-help rounded uppercase focus-visible:outline-none focus-visible:text-[#e4ae22] hover:text-[#e4ae22] active:scale-90">{abbr}</TooltipTrigger>
+      <TooltipTrigger className="cursor-help rounded uppercase focus-visible:outline-none focus-visible:text-[#e4ae22] hover:text-[#e4ae22] active:scale-90">
+        {abbr}
+      </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
   );
@@ -77,7 +79,9 @@ export function MatchPerformanceEconomy({
         <div className="min-w-0">
           <span className="block truncate text-sm font-black text-[var(--gcs-text)] italic">{teamAName}</span>
         </div>
-        <span className="shrink-0 px-2 text-center text-[11px] font-black tracking-[0.2em] whitespace-nowrap text-neutral-300 uppercase">{t("performance")}</span>
+        <span className="shrink-0 px-2 text-center text-[11px] font-black tracking-[0.2em] whitespace-nowrap text-neutral-300 uppercase">
+          {t("performance")}
+        </span>
         <div className="min-w-0 text-right">
           <span className="block truncate text-sm font-black text-[var(--gcs-text)] italic">{teamBName}</span>
         </div>
@@ -88,10 +92,17 @@ export function MatchPerformanceEconomy({
           <>
             <div className="no-scrollbar hidden overflow-x-auto md:block">
               <div className="min-w-[640px]">
-                <div className="grid items-center px-1 py-2 text-[11px] font-semibold text-neutral-500 uppercase" style={{ gridTemplateColumns: PERF_GRID_COLS }}>
+                <div
+                  className="grid items-center px-1 py-2 text-[11px] font-semibold text-neutral-500 uppercase"
+                  style={{ gridTemplateColumns: PERF_GRID_COLS }}
+                >
                   <div>{t("colPlayer")}</div>
-                  <div className="text-center"><AbbrHeader abbr="CLT" label={t("clutchesFull")} /></div>
-                  <div className="text-center"><AbbrHeader abbr="SHF" label={t("sheriffFull")} /></div>
+                  <div className="text-center">
+                    <AbbrHeader abbr="CLT" label={t("clutchesFull")} />
+                  </div>
+                  <div className="text-center">
+                    <AbbrHeader abbr="SHF" label={t("sheriffFull")} />
+                  </div>
                   <div className="text-center">2K</div>
                   <div className="text-center">3K</div>
                   <div className="text-center">4K</div>
@@ -101,8 +112,12 @@ export function MatchPerformanceEconomy({
                   <div className="text-center">4K</div>
                   <div className="text-center">3K</div>
                   <div className="text-center">2K</div>
-                  <div className="text-center"><AbbrHeader abbr="SHF" label={t("sheriffFull")} /></div>
-                  <div className="text-center"><AbbrHeader abbr="CLT" label={t("clutchesFull")} /></div>
+                  <div className="text-center">
+                    <AbbrHeader abbr="SHF" label={t("sheriffFull")} />
+                  </div>
+                  <div className="text-center">
+                    <AbbrHeader abbr="CLT" label={t("clutchesFull")} />
+                  </div>
                   <div className="text-right">{t("colPlayer")}</div>
                 </div>
 
@@ -112,7 +127,11 @@ export function MatchPerformanceEconomy({
                   const pfA = left?.personId != null ? performance[left.personId] : undefined;
                   const pfB = right?.personId != null ? performance[right.personId] : undefined;
                   return (
-                    <div key={i} className={`grid items-center rounded-md px-1 py-2 ${i % 2 === 1 ? "bg-white/[0.015]" : ""}`} style={{ gridTemplateColumns: PERF_GRID_COLS }}>
+                    <div
+                      key={i}
+                      className={`grid items-center rounded-md px-1 py-2 ${i % 2 === 1 ? "bg-white/[0.015]" : ""}`}
+                      style={{ gridTemplateColumns: PERF_GRID_COLS }}
+                    >
                       <div className="truncate px-1 text-[13px] font-black text-[var(--gcs-text)] italic">{left?.handle ?? "-"}</div>
                       <div className={`text-center text-[13px] ${clutchColor(left)}`}>{clutchLabel(left)}</div>
                       <div className={`text-center text-[13px] ${cellColor(pfA?.sheriffKills ?? 0)}`}>{pfA?.sheriffKills ?? 0}</div>
@@ -141,10 +160,17 @@ export function MatchPerformanceEconomy({
               ].map((team) => (
                 <div key={team.name}>
                   <div className="mb-2 text-center text-[13px] font-black tracking-wide text-[var(--gcs-text)] uppercase italic">{team.name}</div>
-                  <div className="grid items-center px-1 py-1.5 text-[10px] font-semibold text-neutral-500 uppercase" style={{ gridTemplateColumns: PERF_GRID_COLS_MOBILE }}>
+                  <div
+                    className="grid items-center px-1 py-1.5 text-[10px] font-semibold text-neutral-500 uppercase"
+                    style={{ gridTemplateColumns: PERF_GRID_COLS_MOBILE }}
+                  >
                     <div>{t("colPlayer")}</div>
-                    <div className="text-center"><AbbrHeader abbr="CLT" label={t("clutchesFull")} /></div>
-                    <div className="text-center"><AbbrHeader abbr="SHF" label={t("sheriffFull")} /></div>
+                    <div className="text-center">
+                      <AbbrHeader abbr="CLT" label={t("clutchesFull")} />
+                    </div>
+                    <div className="text-center">
+                      <AbbrHeader abbr="SHF" label={t("sheriffFull")} />
+                    </div>
                     <div className="text-center">2K</div>
                     <div className="text-center">3K</div>
                     <div className="text-center">4K</div>
@@ -153,7 +179,11 @@ export function MatchPerformanceEconomy({
                   {team.stats.map((s, i) => {
                     const pf = s.personId != null ? performance[s.personId] : undefined;
                     return (
-                      <div key={i} className={`grid items-center rounded-md px-1 py-2 ${i % 2 === 1 ? "bg-white/[0.015]" : ""}`} style={{ gridTemplateColumns: PERF_GRID_COLS_MOBILE }}>
+                      <div
+                        key={i}
+                        className={`grid items-center rounded-md px-1 py-2 ${i % 2 === 1 ? "bg-white/[0.015]" : ""}`}
+                        style={{ gridTemplateColumns: PERF_GRID_COLS_MOBILE }}
+                      >
                         <div className="truncate text-[12px] font-black text-[var(--gcs-text)] italic">{s.handle}</div>
                         <div className={`text-center text-[12px] ${clutchColor(s)}`}>{clutchLabel(s)}</div>
                         <div className={`text-center text-[12px] ${cellColor(pf?.sheriffKills ?? 0)}`}>{pf?.sheriffKills ?? 0}</div>

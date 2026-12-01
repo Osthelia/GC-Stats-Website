@@ -51,7 +51,15 @@ export function ForumMessageBody({ body, emotes }: { body: string; emotes: Picke
   return (
     <p className="whitespace-pre-wrap break-words text-[14px] leading-relaxed text-neutral-300">
       {nodes.map((node) => {
-        if (node.emote) return <EmoteImage key={node.key} src={node.emote.imagePath} alt={node.emote.name} className="inline-block h-[1.3em] w-[1.3em] align-text-bottom object-contain" />;
+        if (node.emote)
+          return (
+            <EmoteImage
+              key={node.key}
+              src={node.emote.imagePath}
+              alt={node.emote.name}
+              className="inline-block h-[1.3em] w-[1.3em] align-text-bottom object-contain"
+            />
+          );
         if (node.mention)
           return (
             <Link key={node.key} href={`/user/${node.mention}`} className="font-medium text-[#e4ae22] transition-colors hover:text-[#f5c14e]">

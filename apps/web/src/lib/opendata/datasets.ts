@@ -230,7 +230,15 @@ async function runWithTimeout<T extends Record<string, unknown>>(query: SQL, tim
   // The portal tolerates replication lag. A caller passing another client (webhooks: read after write) stays on it.
   return client === openDataDb ? readWithFallback(run, openDataDb) : run(client);
 }
-export type OpenDataPageQuery = { dataset: OpenDataDataset; sort: string; direction: "asc" | "desc"; page: number; perPage: number; q: string; filters: OpenDataFilter[] };
+export type OpenDataPageQuery = {
+  dataset: OpenDataDataset;
+  sort: string;
+  direction: "asc" | "desc";
+  page: number;
+  perPage: number;
+  q: string;
+  filters: OpenDataFilter[];
+};
 export async function queryOpenDataPage(query: OpenDataPageQuery): Promise<{ rows: OpenDataRow[]; total: number }> {
   const { dataset, sort, direction, page, perPage, q, filters } = query;
   const where = sql.join([searchClause(dataset, q), ...filterClauses(dataset, filters)], sql` and `);
@@ -244,7 +252,10 @@ export async function queryOpenDataPage(query: OpenDataPageQuery): Promise<{ row
     BROWSE_TIMEOUT_MS,
   );
   if (rows.length === 0 && page > 1) {
-    const [countRow] = await runWithTimeout<{ total: number }>(sql`select count(*)::int as total from (${BASE_QUERIES[dataset]}) d where ${where}`, BROWSE_TIMEOUT_MS);
+    const [countRow] = await runWithTimeout<{ total: number }>(
+      sql`select count(*)::int as total from (${BASE_QUERIES[dataset]}) d where ${where}`,
+      BROWSE_TIMEOUT_MS,
+    );
     return { rows: [], total: countRow?.total ?? 0 };
   }
   const total = rows[0]?.__total ?? 0;

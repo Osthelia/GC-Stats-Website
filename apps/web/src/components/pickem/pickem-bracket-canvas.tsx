@@ -12,7 +12,13 @@ import "@xyflow/react/dist/style.css";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ReactFlow, ReactFlowProvider, Background, Controls, type Node, type Edge } from "@xyflow/react";
-import { PickemBracketMatchNode, PICKEM_BRACKET_MATCH_NODE_WIDTH, PICKEM_BRACKET_MATCH_NODE_HEIGHT, type PickemBracketMatchNodeData, type PickemLockedMatch } from "@/components/pickem/pickem-bracket-match-node";
+import {
+  PickemBracketMatchNode,
+  PICKEM_BRACKET_MATCH_NODE_WIDTH,
+  PICKEM_BRACKET_MATCH_NODE_HEIGHT,
+  type PickemBracketMatchNodeData,
+  type PickemLockedMatch,
+} from "@/components/pickem/pickem-bracket-match-node";
 import { BracketElbowEdge } from "@/components/tournament/bracket-elbow-edge";
 import { layoutBracket } from "@osthelia/bracket-engine";
 import { CONTROLS_DARK_STYLE } from "@/lib/bracket-controls-style";
@@ -197,7 +203,21 @@ export function PickemBracketCanvas({
 
     return { nodes, baseEdges, height: Math.max(360, layout.totalHeight) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [containers, matches, edges, virtual, entrantNames, selectedWinners, scoringConfig, scoringVersion, disabled, readOnly, reachableEntrants, containerNameById, t]);
+  }, [
+    containers,
+    matches,
+    edges,
+    virtual,
+    entrantNames,
+    selectedWinners,
+    scoringConfig,
+    scoringVersion,
+    disabled,
+    readOnly,
+    reachableEntrants,
+    containerNameById,
+    t,
+  ]);
 
   const edges_: Edge[] = useMemo(
     () =>
@@ -216,13 +236,16 @@ export function PickemBracketCanvas({
           style: { stroke, strokeWidth: 1.5, opacity: visible ? 1 : 0, transition: "opacity 150ms, stroke 150ms" },
         };
       }),
-    [baseEdges, hoveredNodeId]
+    [baseEdges, hoveredNodeId],
   );
 
   if (nodes.length === 0) return null;
 
   return (
-    <div className="gcs-flow-canvas relative overflow-hidden rounded-xl border border-neutral-800" style={{ background: "var(--gcs-surface-3)", height: `min(${height}px, 75vh)` }}>
+    <div
+      className="gcs-flow-canvas relative overflow-hidden rounded-xl border border-neutral-800"
+      style={{ background: "var(--gcs-surface-3)", height: `min(${height}px, 75vh)` }}
+    >
       <style>{CONTROLS_DARK_STYLE}</style>
       <ReactFlowProvider>
         <ReactFlow

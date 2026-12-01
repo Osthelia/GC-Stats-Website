@@ -11,7 +11,19 @@
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from "recharts";
 import type { HeadToHeadMapRow } from "@/lib/match-page-data";
 
-function H2hTooltip({ active, payload, label, colorA, colorB }: { active?: boolean; payload?: { dataKey: string; value: number; payload: HeadToHeadMapRow }[]; label?: string; colorA: string; colorB: string }) {
+function H2hTooltip({
+  active,
+  payload,
+  label,
+  colorA,
+  colorB,
+}: {
+  active?: boolean;
+  payload?: { dataKey: string; value: number; payload: HeadToHeadMapRow }[];
+  label?: string;
+  colorA: string;
+  colorB: string;
+}) {
   if (!active || !payload || payload.length === 0) return null;
   const row = payload[0]!.payload;
   return (
@@ -29,7 +41,19 @@ function H2hTooltip({ active, payload, label, colorA, colorB }: { active?: boole
   );
 }
 
-export function MatchH2hRadar({ rows, nameA, nameB, colorA, colorB }: { rows: HeadToHeadMapRow[]; nameA: string; nameB: string; colorA: string; colorB: string }) {
+export function MatchH2hRadar({
+  rows,
+  nameA,
+  nameB,
+  colorA,
+  colorB,
+}: {
+  rows: HeadToHeadMapRow[];
+  nameA: string;
+  nameB: string;
+  colorA: string;
+  colorB: string;
+}) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <RadarChart data={rows} outerRadius="70%">

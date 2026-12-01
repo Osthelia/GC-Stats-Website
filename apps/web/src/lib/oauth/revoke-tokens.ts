@@ -28,6 +28,12 @@ export async function revokeOAuthTokens(filter: { userId?: string; clientId?: nu
   }
 
   const now = new Date();
-  await db.update(oauthAccessTokens).set({ revokedAt: now }).where(and(...accessConditions));
-  await db.update(oauthRefreshTokens).set({ revokedAt: now }).where(and(...refreshConditions));
+  await db
+    .update(oauthAccessTokens)
+    .set({ revokedAt: now })
+    .where(and(...accessConditions));
+  await db
+    .update(oauthRefreshTokens)
+    .set({ revokedAt: now })
+    .where(and(...refreshConditions));
 }

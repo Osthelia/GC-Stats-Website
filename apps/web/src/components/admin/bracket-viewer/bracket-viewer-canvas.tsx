@@ -42,8 +42,12 @@ export function BracketViewerCanvas({ tournamentId, containers, tbdLabel }: { to
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
 
   const { nodes, baseEdges, height } = useMemo(() => {
-    const layoutMatches = graphContainers.flatMap((c) => (c.graph?.matches ?? []).map((m) => ({ id: String(m.id), containerId: String(m.containerId), round: m.round, displayOrder: m.displayOrder })));
-    const layoutEdges = graphContainers.flatMap((c) => (c.graph?.edges ?? []).map((e) => ({ fromMatchId: String(e.fromMatchId), toMatchId: String(e.toMatchId), fromResult: e.fromResult })));
+    const layoutMatches = graphContainers.flatMap((c) =>
+      (c.graph?.matches ?? []).map((m) => ({ id: String(m.id), containerId: String(m.containerId), round: m.round, displayOrder: m.displayOrder })),
+    );
+    const layoutEdges = graphContainers.flatMap((c) =>
+      (c.graph?.edges ?? []).map((e) => ({ fromMatchId: String(e.fromMatchId), toMatchId: String(e.toMatchId), fromResult: e.fromResult })),
+    );
     const containerOrder = graphContainers.map((c) => String(c.id));
     const layout = layoutBracket(layoutMatches, layoutEdges, containerOrder, { columnWidth: COLUMN_WIDTH, rowHeight: ROW_HEIGHT, laneGap: LANE_GAP });
     const matchLane = new Map(layoutMatches.map((m) => [m.id, layout.laneIndexByContainer.get(m.containerId)]));
@@ -76,7 +80,7 @@ export function BracketViewerCanvas({ tournamentId, containers, tbdLabel }: { to
           draggable: false,
           selectable: false,
         };
-      })
+      }),
     );
 
     // A match nothing feeds out of (the bracket's final) — the cross-lane
@@ -106,7 +110,7 @@ export function BracketViewerCanvas({ tournamentId, containers, tbdLabel }: { to
           alwaysVisible: !nonTerminalMatchIds.has(String(e.toMatchId)),
           gutterY,
         };
-      })
+      }),
     );
 
     return { nodes, baseEdges, height: Math.max(360, layout.totalHeight) };
@@ -129,7 +133,7 @@ export function BracketViewerCanvas({ tournamentId, containers, tbdLabel }: { to
           style: { stroke, strokeWidth: 1.5, opacity: visible ? 1 : 0, transition: "opacity 150ms, stroke 150ms" },
         };
       }),
-    [baseEdges, hoveredNodeId]
+    [baseEdges, hoveredNodeId],
   );
 
   if (nodes.length === 0) return null;

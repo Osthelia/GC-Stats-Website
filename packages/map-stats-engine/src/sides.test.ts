@@ -13,7 +13,12 @@ import { describe, expect, it } from "vitest";
 import { attackerTeamForRound, computeRoundSides, firstHalfAttackerFallback } from "./sides";
 import type { RiotMatchPlayerDto, RiotRoundResultDto } from "./types";
 
-function round(roundNum: number, winningTeam: "Red" | "Blue", winningTeamRole: "Attacker" | "Defender" | undefined, bombPlanter: string | null = null): RiotRoundResultDto {
+function round(
+  roundNum: number,
+  winningTeam: "Red" | "Blue",
+  winningTeamRole: "Attacker" | "Defender" | undefined,
+  bombPlanter: string | null = null,
+): RiotRoundResultDto {
   return {
     roundNum,
     roundResult: "Eliminated",
@@ -46,8 +51,24 @@ describe("attackerTeamForRound", () => {
 describe("firstHalfAttackerFallback", () => {
   it("picks the team of the first planter in the first half", () => {
     const players: RiotMatchPlayerDto[] = [
-      { puuid: "a", gameName: "A", tagLine: "1", teamId: "Red", characterId: "x", stats: { score: 0, roundsPlayed: 1, kills: 0, deaths: 0, assists: 0, playtimeMillis: 0 }, isObserver: false },
-      { puuid: "b", gameName: "B", tagLine: "1", teamId: "Blue", characterId: "x", stats: { score: 0, roundsPlayed: 1, kills: 0, deaths: 0, assists: 0, playtimeMillis: 0 }, isObserver: false },
+      {
+        puuid: "a",
+        gameName: "A",
+        tagLine: "1",
+        teamId: "Red",
+        characterId: "x",
+        stats: { score: 0, roundsPlayed: 1, kills: 0, deaths: 0, assists: 0, playtimeMillis: 0 },
+        isObserver: false,
+      },
+      {
+        puuid: "b",
+        gameName: "B",
+        tagLine: "1",
+        teamId: "Blue",
+        characterId: "x",
+        stats: { score: 0, roundsPlayed: 1, kills: 0, deaths: 0, assists: 0, playtimeMillis: 0 },
+        isObserver: false,
+      },
     ];
     const rounds = [round(0, "Blue", undefined, null), round(1, "Red", undefined, "b")];
     expect(firstHalfAttackerFallback(rounds, players)).toBe("Blue");

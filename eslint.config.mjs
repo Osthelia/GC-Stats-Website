@@ -1,4 +1,3 @@
-
 import js from "@eslint/js";
 import nextPlugin from "@next/eslint-plugin-next";
 import prettier from "eslint-config-prettier/flat";
@@ -8,14 +7,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
-  globalIgnores([
-    "**/node_modules/",
-    "**/dist/",
-    "**/build/",
-    "**/.next/",
-    "**/next-env.d.ts",
-    "packages/db/drizzle/",
-  ]),
+  globalIgnores(["**/node_modules/", "**/dist/", "**/build/", "**/.next/", "**/next-env.d.ts", "packages/db/drizzle/"]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {
@@ -51,6 +43,8 @@ export default defineConfig(
       ...nextPlugin.configs["core-web-vitals"].rules,
       // The app router has no pages directory
       "@next/next/no-html-link-for-pages": "off",
+      // Logos and photos come from external storage with an onError fallback, next/image does not fit
+      "@next/next/no-img-element": "off",
     },
   },
   // Last, so no rule fights with the formatter

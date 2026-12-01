@@ -18,7 +18,17 @@ const PRONOUN_KEYS: Record<string, "0" | "1" | "2"> = { "0": "0", "1": "1", "2":
  * public "my change requests" thread (same field vocabulary), with no admin
  * component import: admin and public components stay separate.
  */
-export function ChangeRequestValue({ field, value, display, side }: { field: string; value: unknown; display: { personName?: string; teamName?: string; logoPreviewUrl?: string | null; username?: string }; side: "old" | "new" }) {
+export function ChangeRequestValue({
+  field,
+  value,
+  display,
+  side,
+}: {
+  field: string;
+  value: unknown;
+  display: { personName?: string; teamName?: string; logoPreviewUrl?: string | null; username?: string };
+  side: "old" | "new";
+}) {
   const t = useTranslations("accountSettings.changeRequests.detail");
   const tField = useTranslations("suggestEdit.field");
   const tLeft = useTranslations("admin.rosterLeft");
@@ -61,7 +71,15 @@ export function ChangeRequestValue({ field, value, display, side }: { field: str
 
   if (field === "membership_add" || field === "membership_edit") {
     if (side === "old" && field === "membership_add") return <span className="text-neutral-500">{t("noValue")}</span>;
-    const v = value as { role: string; since: string; until: string | null; hasLeft?: boolean; inactiveSince: string | null; joinSource?: string | null; leftSource?: string | null } | null;
+    const v = value as {
+      role: string;
+      since: string;
+      until: string | null;
+      hasLeft?: boolean;
+      inactiveSince: string | null;
+      joinSource?: string | null;
+      leftSource?: string | null;
+    } | null;
     if (!v) return <span className="text-neutral-500">{t("noValue")}</span>;
     return (
       <div className="flex flex-col text-[13px]">
@@ -86,7 +104,12 @@ export function ChangeRequestValue({ field, value, display, side }: { field: str
               {textKey ? (
                 tSource(`option.${textKey}` as "option.none")
               ) : (
-                <a href={source} target="_blank" rel="noopener noreferrer" className="break-all underline underline-offset-2 transition-colors hover:text-neutral-300">
+                <a
+                  href={source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="break-all underline underline-offset-2 transition-colors hover:text-neutral-300"
+                >
                   {tSource("option.link")}
                 </a>
               )}
@@ -142,7 +165,7 @@ export function ChangeRequestValue({ field, value, display, side }: { field: str
     const isThisSide = (field === "logo" && side === "new") || (field === "logo_edit" && side === "new") || (field === "logo_delete" && side === "old");
     if (!isThisSide) return <span className="text-neutral-500">{t("noValue")}</span>;
     if (!display.logoPreviewUrl) return <span className="text-neutral-500">{t("noValue")}</span>;
-    // eslint-disable-next-line @next/next/no-img-element
+
     return <img src={display.logoPreviewUrl} alt="" className="h-12 w-12 rounded-md border border-neutral-800 object-cover" />;
   }
 

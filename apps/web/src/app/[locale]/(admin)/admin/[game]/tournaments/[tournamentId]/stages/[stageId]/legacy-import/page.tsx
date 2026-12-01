@@ -30,7 +30,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: data ? `${t("title")} — ${data.stageName}` : t("title") };
 }
 
-export default async function AdminLegacyBracketImportPage({ params }: { params: Promise<{ locale: string; tournamentId: string; stageId: string; game: string }> }) {
+export default async function AdminLegacyBracketImportPage({
+  params,
+}: {
+  params: Promise<{ locale: string; tournamentId: string; stageId: string; game: string }>;
+}) {
   const game = await gameFromParams(params);
   const { locale, tournamentId, stageId } = await params;
   const id = Number(stageId);

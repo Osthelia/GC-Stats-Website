@@ -42,7 +42,11 @@ export function rosterSourceTextKey(value: string | null | undefined): RosterSou
  * Error code for a source, null when it is empty (no source), a link or an option of its side.
  * `allowSelfDeclared` accepts the player declaration, which only the system and admins can set.
  */
-export function validateRosterSource(value: string | null | undefined, kind: RosterSourceKind, options: { allowSelfDeclared?: boolean } = {}): RosterSourceError | null {
+export function validateRosterSource(
+  value: string | null | undefined,
+  kind: RosterSourceKind,
+  options: { allowSelfDeclared?: boolean } = {},
+): RosterSourceError | null {
   const trimmed = value?.trim();
   if (!trimmed) return null;
   const textKey = rosterSourceTextKey(trimmed);

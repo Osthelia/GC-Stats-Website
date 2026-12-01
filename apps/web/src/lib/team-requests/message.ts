@@ -81,7 +81,9 @@ export function buildTeamRequestMessage(input: MessageInput): string {
     ];
     if (input.unlistedPlayers.length > 0) {
       const list = input.unlistedPlayers.map((p) => `• ${p.handle} (${p.matches} ${p.matches === 1 ? "match" : "matches"})`).join("\n");
-      roster.push(`We also noticed that these players took part in your recent matches without being on that roster, so we may have missed a recent change:\n${list}\nIf you have a moment, any detail you could share would be very helpful.`);
+      roster.push(
+        `We also noticed that these players took part in your recent matches without being on that roster, so we may have missed a recent change:\n${list}\nIf you have a moment, any detail you could share would be very helpful.`,
+      );
     }
     blocks.push(roster.join("\n\n"));
   }

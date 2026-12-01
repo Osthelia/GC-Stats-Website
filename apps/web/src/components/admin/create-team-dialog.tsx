@@ -99,7 +99,13 @@ export function CreateTeamDialog() {
 
             {gameHasVlr(game) && (
               <FormField label={t("edit.fieldVlrId")} htmlFor="create-team-vlr-id" error={err("vlrId")}>
-                <Input id="create-team-vlr-id" inputMode="numeric" value={vlrId} onChange={(e) => setVlrId(e.target.value)} aria-invalid={!!fieldErrors.vlrId} />
+                <Input
+                  id="create-team-vlr-id"
+                  inputMode="numeric"
+                  value={vlrId}
+                  onChange={(e) => setVlrId(e.target.value)}
+                  aria-invalid={!!fieldErrors.vlrId}
+                />
               </FormField>
             )}
           </div>

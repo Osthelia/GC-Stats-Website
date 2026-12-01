@@ -21,7 +21,13 @@ import { renderNotificationEmail } from "@/lib/email/notification-template";
 import { EMAIL_CATEGORIES, type EmailCategory, type NotificationType } from "@/lib/notification-categories";
 import { getLinkedDiscordId, hasJoinedDiscordGuild } from "@/lib/discord-guild-membership";
 import { sendDiscordNotification, type DiscordButton, type DiscordContainer, type DiscordEmbed } from "@/lib/discord-notifications-client";
-import { buildSanctionEmbed, buildReportEmbed, buildChangeRequestDecisionContainer, buildForumContainer, isForumContainerType } from "@/lib/discord-notification-format";
+import {
+  buildSanctionEmbed,
+  buildReportEmbed,
+  buildChangeRequestDecisionContainer,
+  buildForumContainer,
+  isForumContainerType,
+} from "@/lib/discord-notification-format";
 import { isGameSlug, type GameSlug } from "@gc-stats/db/game";
 import { isGamePublic } from "@/lib/public-games";
 
@@ -105,7 +111,11 @@ function openLink(notificationId: number): string {
  */
 async function maybeSendEmail(input: NotifyInput, notificationId: number): Promise<void> {
   try {
-    const [recipient] = await adminDb.select({ email: users.email, preferences: users.preferences }).from(users).where(eq(users.id, input.recipientId)).limit(1);
+    const [recipient] = await adminDb
+      .select({ email: users.email, preferences: users.preferences })
+      .from(users)
+      .where(eq(users.id, input.recipientId))
+      .limit(1);
     if (!recipient?.email) return;
 
     const category = EMAIL_CATEGORY_BY_TYPE[input.type];
@@ -126,7 +136,10 @@ async function maybeSendEmail(input: NotifyInput, notificationId: number): Promi
   }
 }
 
-type DiscordSendPayload = { type: "message"; message: string; images?: string[]; button?: DiscordButton } | { type: "embed"; embed: DiscordEmbed; button?: DiscordButton } | { type: "container"; container: DiscordContainer };
+type DiscordSendPayload =
+  | { type: "message"; message: string; images?: string[]; button?: DiscordButton }
+  | { type: "embed"; embed: DiscordEmbed; button?: DiscordButton }
+  | { type: "container"; container: DiscordContainer };
 
 /**
  * Same opt-in category preference as email, plus two hard gates: the
@@ -261,7 +274,10 @@ export async function markRead(notificationId: number, userId: string): Promise<
 }
 
 export async function markAllRead(userId: string): Promise<void> {
-  await adminDb.update(notifications).set({ readAt: new Date() }).where(and(eq(notifications.userId, userId), isNull(notifications.readAt)));
+  await adminDb
+    .update(notifications)
+    .set({ readAt: new Date() })
+    .where(and(eq(notifications.userId, userId), isNull(notifications.readAt)));
 }
 
 /**
@@ -295,18 +311,32 @@ export async function unreadCount(userId: string): Promise<number> {
   return row?.count ?? 0;
 }
 
-export async function listNotifications(userId: string, { page, unreadOnly }: { page: number; unreadOnly: boolean }): Promise<{ rows: NotificationRow[]; totalPages: number }> {
+export async function listNotifications(
+  userId: string,
+  { page, unreadOnly }: { page: number; unreadOnly: boolean },
+): Promise<{ rows: NotificationRow[]; totalPages: number }> {
   const where = unreadOnly ? and(eq(notifications.userId, userId), isNull(notifications.readAt)) : eq(notifications.userId, userId);
 
   const [rows, countRows] = await Promise.all([
     adminDb
-      .select({ id: notifications.id, type: notifications.type, data: notifications.data, link: notifications.link, authorId: notifications.authorId, readAt: notifications.readAt, createdAt: notifications.createdAt })
+      .select({
+        id: notifications.id,
+        type: notifications.type,
+        data: notifications.data,
+        link: notifications.link,
+        authorId: notifications.authorId,
+        readAt: notifications.readAt,
+        createdAt: notifications.createdAt,
+      })
       .from(notifications)
       .where(where)
       .orderBy(desc(notifications.createdAt))
       .limit(PAGE_SIZE)
       .offset((page - 1) * PAGE_SIZE),
-    adminDb.select({ count: sql<number>`count(*)::int` }).from(notifications).where(where),
+    adminDb
+      .select({ count: sql<number>`count(*)::int` })
+      .from(notifications)
+      .where(where),
   ]);
 
   return { rows: rows as NotificationRow[], totalPages: Math.max(1, Math.ceil((countRows[0]?.count ?? 0) / PAGE_SIZE)) };
@@ -314,7 +344,15 @@ export async function listNotifications(userId: string, { page, unreadOnly }: { 
 
 export async function listRecentNotifications(userId: string, limit: number): Promise<NotificationRow[]> {
   const rows = await adminDb
-    .select({ id: notifications.id, type: notifications.type, data: notifications.data, link: notifications.link, authorId: notifications.authorId, readAt: notifications.readAt, createdAt: notifications.createdAt })
+    .select({
+      id: notifications.id,
+      type: notifications.type,
+      data: notifications.data,
+      link: notifications.link,
+      authorId: notifications.authorId,
+      readAt: notifications.readAt,
+      createdAt: notifications.createdAt,
+    })
     .from(notifications)
     .where(eq(notifications.userId, userId))
     .orderBy(desc(notifications.createdAt))

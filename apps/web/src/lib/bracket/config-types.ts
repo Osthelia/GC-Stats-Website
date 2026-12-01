@@ -23,10 +23,27 @@ export type StandingsPointsConfig = Record<PointsField, number>;
 
 export const MAX_POINTS = 1000;
 
-export const EMPTY_POINTS: StandingsPointsConfig = { matchWin: 0, matchLoss: 0, mapWin: 0, mapLoss: 0, roundWin: 0, roundLoss: 0, forfeitWin: 0, forfeitLoss: 0 };
+export const EMPTY_POINTS: StandingsPointsConfig = {
+  matchWin: 0,
+  matchLoss: 0,
+  mapWin: 0,
+  mapLoss: 0,
+  roundWin: 0,
+  roundLoss: 0,
+  forfeitWin: 0,
+  forfeitLoss: 0,
+};
 
 // Tiebreakers a group format understands, applied after the match record
-export const ROUND_ROBIN_TIEBREAKERS = ["points", "head_to_head", "h2h_map_diff", "h2h_round_diff", "map_diff", "round_diff", "seed"] as const satisfies readonly RoundRobinTiebreaker[];
+export const ROUND_ROBIN_TIEBREAKERS = [
+  "points",
+  "head_to_head",
+  "h2h_map_diff",
+  "h2h_round_diff",
+  "map_diff",
+  "round_diff",
+  "seed",
+] as const satisfies readonly RoundRobinTiebreaker[];
 export const SWISS_TIEBREAKERS = [...ROUND_ROBIN_TIEBREAKERS, "buchholz"] as const satisfies readonly SwissStandingsTiebreaker[];
 
 /** Order applied to a new group, and to one that has none of its own. */
@@ -106,7 +123,7 @@ export function defaultTiebreakers(game: GameSlug): RoundRobinTiebreaker[] {
 
 export function parseGroupConfig(config: unknown): GroupContainerConfig {
   if (!config || typeof config !== "object" || !("type" in config)) {
-    throw new Error("parseGroupConfig: container.config is missing a \"type\" discriminant");
+    throw new Error('parseGroupConfig: container.config is missing a "type" discriminant');
   }
   const type = (config as { type: unknown }).type;
   if (type === "swiss") {

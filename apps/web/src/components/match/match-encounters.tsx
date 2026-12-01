@@ -13,7 +13,19 @@ import type { MatchEncounter, MatchSide } from "@/lib/match-page-data";
 import { TeamBadge } from "@/components/home/team-badge";
 import { FormattedDate } from "@/components/formatted-date";
 
-export async function MatchEncounters({ a, b, teamAWins, teamBWins, items }: { a: MatchSide; b: MatchSide; teamAWins: number; teamBWins: number; items: MatchEncounter[] }) {
+export async function MatchEncounters({
+  a,
+  b,
+  teamAWins,
+  teamBWins,
+  items,
+}: {
+  a: MatchSide;
+  b: MatchSide;
+  teamAWins: number;
+  teamBWins: number;
+  items: MatchEncounter[];
+}) {
   const t = await getTranslations("matchPage");
 
   return (
@@ -48,14 +60,16 @@ export async function MatchEncounters({ a, b, teamAWins, teamBWins, items }: { a
               />
               <div className="min-w-0 flex-1">
                 <div className="truncate font-mono text-[10px] font-bold tracking-widest text-neutral-500 uppercase">{enc.tournamentName}</div>
-                <div className="font-mono text-[10px] text-neutral-600">
-                  {enc.scheduledAt ? <FormattedDate date={enc.scheduledAt} mode="date" /> : "–"}
-                </div>
+                <div className="font-mono text-[10px] text-neutral-600">{enc.scheduledAt ? <FormattedDate date={enc.scheduledAt} mode="date" /> : "–"}</div>
               </div>
               <div className="flex flex-none items-center gap-1.5 font-mono text-sm font-black tracking-tighter">
-                <span style={{ color: enc.result === "win" ? GOLD : "var(--gcs-text)" }}>{enc.scoreA == null ? "–" : enc.scoreA === -1 ? "FF" : enc.scoreA}</span>
+                <span style={{ color: enc.result === "win" ? GOLD : "var(--gcs-text)" }}>
+                  {enc.scoreA == null ? "–" : enc.scoreA === -1 ? "FF" : enc.scoreA}
+                </span>
                 <span className="text-neutral-700">–</span>
-                <span style={{ color: enc.result === "loss" ? GOLD : "var(--gcs-text)" }}>{enc.scoreB == null ? "–" : enc.scoreB === -1 ? "FF" : enc.scoreB}</span>
+                <span style={{ color: enc.result === "loss" ? GOLD : "var(--gcs-text)" }}>
+                  {enc.scoreB == null ? "–" : enc.scoreB === -1 ? "FF" : enc.scoreB}
+                </span>
               </div>
             </Link>
           ))}

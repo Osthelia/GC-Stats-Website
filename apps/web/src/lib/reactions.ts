@@ -32,13 +32,21 @@ export type ReactionSummary = {
 export type PickerEmote = { id: number; name: string; imagePath: string };
 
 export async function getActiveEmotesForPicker(): Promise<PickerEmote[]> {
-  const rows = await adminDb.select({ id: emotes.id, name: emotes.name, imagePath: emotes.imagePath }).from(emotes).where(eq(emotes.isActive, true)).orderBy(emotes.name);
+  const rows = await adminDb
+    .select({ id: emotes.id, name: emotes.name, imagePath: emotes.imagePath })
+    .from(emotes)
+    .where(eq(emotes.isActive, true))
+    .orderBy(emotes.name);
   return rows.map((r) => ({ ...r, imagePath: emoteImageUrl(r.imagePath) }));
 }
 
 // adminDb (caching disabled): a just-toggled reaction must be visible in the summary returned by the same action call.
 /** Batched summary for many reactables at once (same idea as forum-data.ts's attachThreadStats), never one query per row. */
-export async function getReactionSummaries(reactableType: ReactableType, reactableIds: number[], userId: string | null): Promise<Map<number, ReactionSummary[]>> {
+export async function getReactionSummaries(
+  reactableType: ReactableType,
+  reactableIds: number[],
+  userId: string | null,
+): Promise<Map<number, ReactionSummary[]>> {
   if (reactableIds.length === 0) return new Map();
 
   const rows = await adminDb
@@ -73,7 +81,7 @@ export async function getReactionSummaries(reactableType: ReactableType, reactab
   for (const [reactableId, byEmote] of byReactable) {
     result.set(
       reactableId,
-      [...byEmote.values()].sort((a, b) => b.count - a.count)
+      [...byEmote.values()].sort((a, b) => b.count - a.count),
     );
   }
   return result;

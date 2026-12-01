@@ -60,7 +60,11 @@ export function QualificationDestinationFields({
   return (
     <>
       <FormField label={t("fieldDestinationKind")} htmlFor={`${idPrefix}-destination-kind`} required>
-        <Select items={destinationKindItems} value={value.destinationKind} onValueChange={(v) => v && onChange({ destinationKind: v as QualificationDestinationState["destinationKind"] })}>
+        <Select
+          items={destinationKindItems}
+          value={value.destinationKind}
+          onValueChange={(v) => v && onChange({ destinationKind: v as QualificationDestinationState["destinationKind"] })}
+        >
           <SelectTrigger id={`${idPrefix}-destination-kind`} className="w-full">
             <SelectValue />
           </SelectTrigger>
@@ -110,7 +114,14 @@ export function QualificationDestinationFields({
         <>
           <div className="grid grid-cols-2 gap-4">
             <FormField label={t("fieldPlacement")} htmlFor={`${idPrefix}-placement`} required error={err("placement")}>
-              <Input id={`${idPrefix}-placement`} type="number" min={1} value={value.placement} onChange={(e) => onChange({ placement: e.target.value })} aria-invalid={!!errors.placement} />
+              <Input
+                id={`${idPrefix}-placement`}
+                type="number"
+                min={1}
+                value={value.placement}
+                onChange={(e) => onChange({ placement: e.target.value })}
+                aria-invalid={!!errors.placement}
+              />
             </FormField>
             <FormField label={t("fieldPlacementLabel")} htmlFor={`${idPrefix}-placement-label`} required error={err("placementLabel")}>
               <Input
@@ -124,12 +135,27 @@ export function QualificationDestinationFields({
           </div>
 
           <FormField label={t("fieldPoints")} htmlFor={`${idPrefix}-points`} error={err("points")}>
-            <Input id={`${idPrefix}-points`} type="number" min={0} value={value.points} onChange={(e) => onChange({ points: e.target.value })} aria-invalid={!!errors.points} />
+            <Input
+              id={`${idPrefix}-points`}
+              type="number"
+              min={0}
+              value={value.points}
+              onChange={(e) => onChange({ points: e.target.value })}
+              aria-invalid={!!errors.points}
+            />
           </FormField>
 
           <div className="grid grid-cols-2 gap-4">
             <FormField label={t("fieldCashPrizeAmount")} htmlFor={`${idPrefix}-cash-amount`} error={err("cashPrizeAmount")}>
-              <Input id={`${idPrefix}-cash-amount`} type="number" step="0.01" min={0} value={value.cashPrizeAmount} onChange={(e) => onChange({ cashPrizeAmount: e.target.value })} aria-invalid={!!errors.cashPrizeAmount} />
+              <Input
+                id={`${idPrefix}-cash-amount`}
+                type="number"
+                step="0.01"
+                min={0}
+                value={value.cashPrizeAmount}
+                onChange={(e) => onChange({ cashPrizeAmount: e.target.value })}
+                aria-invalid={!!errors.cashPrizeAmount}
+              />
             </FormField>
             <FormField label={t("fieldCashPrizeCurrency")} htmlFor={`${idPrefix}-cash-currency`} error={err("cashPrizeCurrency")}>
               <Input

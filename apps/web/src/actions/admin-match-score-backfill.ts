@@ -89,7 +89,15 @@ async function loadCandidates(game: GameSlug, tournamentId: number): Promise<Can
     .innerJoin(maps, and(eq(maps.matchId, matches.id), eq(maps.isCompleted, true), isNotNull(maps.teamAScore), isNotNull(maps.teamBScore)))
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
     .innerJoin(stages, eq(stages.id, stageContainers.stageId))
-    .where(and(eq(stages.tournamentId, tournamentId), or(isNull(matches.scoreA), isNull(matches.scoreB)), eq(matches.isForfeit, false), isNotNull(matches.entrantAId), isNotNull(matches.entrantBId)))
+    .where(
+      and(
+        eq(stages.tournamentId, tournamentId),
+        or(isNull(matches.scoreA), isNull(matches.scoreB)),
+        eq(matches.isForfeit, false),
+        isNotNull(matches.entrantAId),
+        isNotNull(matches.entrantBId),
+      ),
+    )
     .groupBy(matches.id);
   return rows as Candidate[];
 }
@@ -159,5 +167,12 @@ export async function backfillMatchScoresFromMaps(game: GameSlug, tournamentId: 
     for (const r of resolvable) updateTag(matchTag(game, r.id));
   }
 
-  return { ok: true, resolvable: resolvable.length, undecided, conflicts: conflicts.length, sample: sampleRows(resolvable), conflictSample: sampleRows(conflicts) };
+  return {
+    ok: true,
+    resolvable: resolvable.length,
+    undecided,
+    conflicts: conflicts.length,
+    sample: sampleRows(resolvable),
+    conflictSample: sampleRows(conflicts),
+  };
 }

@@ -37,7 +37,15 @@ export async function recentPlayerIds(game: GameSlug, teamId: number, mapId: num
   const rows = await db
     .select({ personId: mapPlayerStats.personId })
     .from(mapPlayerStats)
-    .where(and(inArray(mapPlayerStats.mapId, latest.map((m) => m.id)), inArray(mapPlayerStats.entrantId, teamEntrantIds)));
+    .where(
+      and(
+        inArray(
+          mapPlayerStats.mapId,
+          latest.map((m) => m.id),
+        ),
+        inArray(mapPlayerStats.entrantId, teamEntrantIds),
+      ),
+    );
   return new Set(rows.flatMap((r) => (r.personId === null ? [] : [r.personId])));
 }
 
@@ -60,10 +68,14 @@ export async function loadSideSources(game: GameSlug, mapId: number, entrantAId:
 
   const [[match], entrantRows] = await Promise.all([
     db.select({ scheduledAt: matches.scheduledAt }).from(maps).innerJoin(matches, eq(matches.id, maps.matchId)).where(eq(maps.id, mapId)).limit(1),
-    db.select({ id: entrants.id, teamId: entrants.teamId }).from(entrants).where(inArray(entrants.id, [entrantAId, entrantBId])),
+    db
+      .select({ id: entrants.id, teamId: entrants.teamId })
+      .from(entrants)
+      .where(inArray(entrants.id, [entrantAId, entrantBId])),
   ]);
   const teamIdOf = (entrantId: number) => entrantRows.find((e) => e.id === entrantId)?.teamId ?? null;
-  const recent = (teamId: number | null) => (teamId === null ? Promise.resolve(new Set<number>()) : recentPlayerIds(game, teamId, mapId, match?.scheduledAt ?? null));
+  const recent = (teamId: number | null) =>
+    teamId === null ? Promise.resolve(new Set<number>()) : recentPlayerIds(game, teamId, mapId, match?.scheduledAt ?? null);
 
   const [recentA, recentB, rosterA, rosterB] = await Promise.all([
     recent(teamIdOf(entrantAId)),

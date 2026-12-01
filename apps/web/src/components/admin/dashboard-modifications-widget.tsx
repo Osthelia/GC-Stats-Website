@@ -19,7 +19,15 @@ import { FormattedDate } from "@/components/formatted-date";
  * See getDashboardModifications for why this is sparser than V1's version
  * (no automatic per-save activity logging in V2 yet).
  */
-export async function DashboardModificationsWidget({ type, data, query }: { type: "team" | "player"; data: DashboardPage<DashboardModificationRow>; query: Record<string, string> }) {
+export async function DashboardModificationsWidget({
+  type,
+  data,
+  query,
+}: {
+  type: "team" | "player";
+  data: DashboardPage<DashboardModificationRow>;
+  query: Record<string, string>;
+}) {
   const rows = data.rows;
   const t = await getTranslations(`admin.dashboard.${type === "team" ? "teamModificationsWidget" : "playerModificationsWidget"}`);
   const tCauser = await getTranslations("admin.dashboard");
@@ -43,10 +51,14 @@ export async function DashboardModificationsWidget({ type, data, query }: { type
                     <AdminEntityLogo src={row.subjectLogoUrl} alt="" sizeClassName="size-5" />
                     <span className="truncate text-xs font-bold">{row.subjectName ?? t("deletedSubject")}</span>
                   </div>
-                  <span className="shrink-0 text-[10px] text-muted-foreground"><FormattedDate date={row.createdAt} mode="datetime" /></span>
+                  <span className="shrink-0 text-[10px] text-muted-foreground">
+                    <FormattedDate date={row.createdAt} mode="datetime" />
+                  </span>
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-2">
-                  <span className="truncate rounded-md bg-amber-400/10 px-2 py-0.5 text-[9px] font-black tracking-widest text-amber-500 uppercase">{row.event ?? "-"}</span>
+                  <span className="truncate rounded-md bg-amber-400/10 px-2 py-0.5 text-[9px] font-black tracking-widest text-amber-500 uppercase">
+                    {row.event ?? "-"}
+                  </span>
                   <span className="shrink-0 text-[10px] text-muted-foreground">{row.causerUsername ?? tCauser("causerSystem")}</span>
                 </div>
               </>

@@ -29,7 +29,13 @@ function emptyState(): FormState {
 }
 
 function stateFromClient(client: AdminOAuthClientRow): FormState {
-  return { name: client.name, redirectUris: client.redirectUris.join("\n"), allowedScopes: client.allowedScopes, isConfidential: client.isConfidential, logoUrl: client.logoUrl ?? "" };
+  return {
+    name: client.name,
+    redirectUris: client.redirectUris.join("\n"),
+    allowedScopes: client.allowedScopes,
+    isConfidential: client.isConfidential,
+    logoUrl: client.logoUrl ?? "",
+  };
 }
 
 export function OAuthClientDialog({
@@ -59,7 +65,10 @@ export function OAuthClientDialog({
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((prev) => ({ ...prev, [key]: value }));
 
   function toggleScope(scope: OAuthScope) {
-    setForm((prev) => ({ ...prev, allowedScopes: prev.allowedScopes.includes(scope) ? prev.allowedScopes.filter((s) => s !== scope) : [...prev.allowedScopes, scope] }));
+    setForm((prev) => ({
+      ...prev,
+      allowedScopes: prev.allowedScopes.includes(scope) ? prev.allowedScopes.filter((s) => s !== scope) : [...prev.allowedScopes, scope],
+    }));
   }
 
   function handleSubmit() {
@@ -130,10 +139,22 @@ export function OAuthClientDialog({
 
           <FormField label={t("fieldClientType")} htmlFor="oc-confidential" hint={client ? t("clientTypeLocked") : undefined}>
             <div className="flex gap-2">
-              <Button type="button" size="sm" variant={form.isConfidential ? "default" : "outline"} onClick={() => set("isConfidential", true)} disabled={!!client}>
+              <Button
+                type="button"
+                size="sm"
+                variant={form.isConfidential ? "default" : "outline"}
+                onClick={() => set("isConfidential", true)}
+                disabled={!!client}
+              >
                 {t("clientTypeConfidential")}
               </Button>
-              <Button type="button" size="sm" variant={!form.isConfidential ? "default" : "outline"} onClick={() => set("isConfidential", false)} disabled={!!client}>
+              <Button
+                type="button"
+                size="sm"
+                variant={!form.isConfidential ? "default" : "outline"}
+                onClick={() => set("isConfidential", false)}
+                disabled={!!client}
+              >
                 {t("clientTypePublic")}
               </Button>
             </div>

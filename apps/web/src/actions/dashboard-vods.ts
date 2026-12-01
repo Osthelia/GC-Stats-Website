@@ -27,7 +27,11 @@ export type { CreditMatchOption } from "@/lib/production-credits-data";
 export type { MatchMapOption } from "@/lib/dashboard-vods-data";
 
 async function isActiveLanguage(code: string): Promise<boolean> {
-  const [row] = await db.select({ code: newsLanguages.code }).from(newsLanguages).where(and(eq(newsLanguages.code, code), eq(newsLanguages.isActive, true))).limit(1);
+  const [row] = await db
+    .select({ code: newsLanguages.code })
+    .from(newsLanguages)
+    .where(and(eq(newsLanguages.code, code), eq(newsLanguages.isActive, true)))
+    .limit(1);
   return !!row;
 }
 
@@ -84,7 +88,17 @@ export async function addVod(game: GameSlug, organizationId: number, input: AddV
       .values({ matchId: input.matchId as number, mapId: input.mapId, organizationId, url: input.url.trim(), languageCode: input.languageCode })
       .returning({ id: vods.id });
     if (!created) throw new Error("Insert returned no row");
-    await logActivity({ subject: "vod", subjectId: created.id, event: "created", description: `Created VOD #${created.id} on match #${input.matchId}`, actorUserId, properties: { organizationId, matchId: input.matchId, mapId: input.mapId } }, tx);
+    await logActivity(
+      {
+        subject: "vod",
+        subjectId: created.id,
+        event: "created",
+        description: `Created VOD #${created.id} on match #${input.matchId}`,
+        actorUserId,
+        properties: { organizationId, matchId: input.matchId, mapId: input.mapId },
+      },
+      tx,
+    );
     return created.id;
   });
   return { ok: true, id };
@@ -112,7 +126,18 @@ export async function updateVod(game: GameSlug, organizationId: number, vodId: n
     await tx.update(vods).set(values).where(eq(vods.id, vodId));
     const changes = diffChanges(existing, values);
     if (Object.keys(changes).length > 0) {
-      await logActivity({ subject: "vod", subjectId: vodId, event: "updated", description: `Updated VOD #${vodId}`, actorUserId, changes, properties: { organizationId, matchId: existing.matchId } }, tx);
+      await logActivity(
+        {
+          subject: "vod",
+          subjectId: vodId,
+          event: "updated",
+          description: `Updated VOD #${vodId}`,
+          actorUserId,
+          changes,
+          properties: { organizationId, matchId: existing.matchId },
+        },
+        tx,
+      );
     }
   });
   return { ok: true };
@@ -129,7 +154,17 @@ export async function deleteVod(game: GameSlug, organizationId: number, vodId: n
 
   await db.transaction(async (tx) => {
     await tx.delete(vods).where(eq(vods.id, vodId));
-    await logActivity({ subject: "vod", subjectId: vodId, event: "deleted", description: `Deleted VOD #${vodId}`, actorUserId, properties: { organizationId, matchId: existing.matchId } }, tx);
+    await logActivity(
+      {
+        subject: "vod",
+        subjectId: vodId,
+        event: "deleted",
+        description: `Deleted VOD #${vodId}`,
+        actorUserId,
+        properties: { organizationId, matchId: existing.matchId },
+      },
+      tx,
+    );
   });
   return { ok: true };
 }

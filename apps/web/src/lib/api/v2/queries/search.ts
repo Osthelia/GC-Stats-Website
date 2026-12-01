@@ -60,7 +60,14 @@ export async function searchV2(game: GameSlug, term: string, perTypeLimit: numbe
   const results = await searchGlobal(game, term, { perTypeLimit });
   const playerIds = results.player.map((p) => p.id);
   const claimed = playerIds.length
-    ? new Set((await db.select({ id: people.id }).from(people).where(and(inArray(people.id, playerIds), isNotNull(people.userId)))).map((r) => r.id))
+    ? new Set(
+        (
+          await db
+            .select({ id: people.id })
+            .from(people)
+            .where(and(inArray(people.id, playerIds), isNotNull(people.userId)))
+        ).map((r) => r.id),
+      )
     : new Set<number>();
 
   return {

@@ -61,7 +61,13 @@ export function AboutTeamCategoriesPanel({ categories, canManage }: { categories
                   <Button variant="ghost" size="xs" onClick={() => setEditing(category)}>
                     {t("editButton")}
                   </Button>
-                  <Button variant="ghost" size="xs" disabled={isPending} onClick={() => handleDelete(category)} className="text-destructive hover:text-destructive">
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    disabled={isPending}
+                    onClick={() => handleDelete(category)}
+                    className="text-destructive hover:text-destructive"
+                  >
                     {t("deleteButton")}
                   </Button>
                 </span>

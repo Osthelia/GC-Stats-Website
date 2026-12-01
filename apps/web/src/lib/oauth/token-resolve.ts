@@ -20,7 +20,13 @@ export type ResolvedAccessToken = { userId: string; clientId: number; scopes: OA
 
 async function lookupAccessToken(hash: string): Promise<ResolvedAccessToken | null> {
   const [row] = await db
-    .select({ userId: oauthAccessTokens.userId, clientId: oauthAccessTokens.clientId, scopes: oauthAccessTokens.scopes, expiresAt: oauthAccessTokens.expiresAt, revokedAt: oauthAccessTokens.revokedAt })
+    .select({
+      userId: oauthAccessTokens.userId,
+      clientId: oauthAccessTokens.clientId,
+      scopes: oauthAccessTokens.scopes,
+      expiresAt: oauthAccessTokens.expiresAt,
+      revokedAt: oauthAccessTokens.revokedAt,
+    })
     .from(oauthAccessTokens)
     // A deactivated client's tokens stop working right away, not at expiry.
     .innerJoin(oauthClients, and(eq(oauthClients.id, oauthAccessTokens.clientId), eq(oauthClients.isActive, true)))

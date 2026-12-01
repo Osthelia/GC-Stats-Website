@@ -13,16 +13,20 @@
 "use server";
 
 import { logoGameClause } from "@/lib/admin-logos";
-import { ensureGameProfile, setPersonUser, removePersonFromGame, listRemainingPersonData, movePersonHiddenData, type PersonRemainingData, riotAccountsTableOf } from "@/lib/person-service";
+import {
+  ensureGameProfile,
+  setPersonUser,
+  removePersonFromGame,
+  listRemainingPersonData,
+  movePersonHiddenData,
+  type PersonRemainingData,
+  riotAccountsTableOf,
+} from "@/lib/person-service";
 import { managesAGameOfPerson } from "@/lib/person-identity-access";
 import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { adminDb as db } from "@gc-stats/db/client";
-import {
-  logos,
-  activityLog,
-  sharedPeople,
-  PERMISSIONS, gameTables, leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
+import { logos, activityLog, sharedPeople, PERMISSIONS, gameTables, leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
 import { MATCH_STATS_TAG } from "@/lib/cache-tags";
 import { rangeLower, closeRange } from "@/lib/daterange";
@@ -74,7 +78,15 @@ type MergeTx = Parameters<Parameters<typeof db.transaction>[0]>[0];
  * source has under that entrant is moved — a partial selection would otherwise credit the target
  * with the whole entrant while most of the individual stats stay on the source.
  */
-async function moveLockedRosterCredits(tx: MergeTx, game: GameSlug, sourcePersonId: number, targetPersonId: number, entrantIds: number[], moved: Map<number, number>, totals: Map<number, number>): Promise<void> {
+async function moveLockedRosterCredits(
+  tx: MergeTx,
+  game: GameSlug,
+  sourcePersonId: number,
+  targetPersonId: number,
+  entrantIds: number[],
+  moved: Map<number, number>,
+  totals: Map<number, number>,
+): Promise<void> {
   const { entrantMembers } = gameTables(game);
   for (const entrantId of entrantIds) {
     if (moved.get(entrantId) !== totals.get(entrantId)) continue;
@@ -105,7 +117,12 @@ async function moveLockedRosterCredits(tx: MergeTx, game: GameSlug, sourcePerson
  * shape). $target's own profile fields are left untouched, $source stays unless
  * `removeSource` is set.
  */
-export async function mergePlayers(game: GameSlug, sourcePersonId: number, targetPersonId: number, selection: PlayerMergeSelection): Promise<MergePlayersResult> {
+export async function mergePlayers(
+  game: GameSlug,
+  sourcePersonId: number,
+  targetPersonId: number,
+  selection: PlayerMergeSelection,
+): Promise<MergePlayersResult> {
   const { people, rosterMemberships, organizationMemberships, productionCredits, newsRelations } = gameTables(game);
   const { mapPlayerStats, mapRoundsRaw, mapRoundKillsRaw, mapRoundDamagesRaw, mapRoundPlayerLoadoutsRaw, mapRoundPlayerPositionsRaw } = valorantTablesOf(game);
   const { gamePlayerStats, gameFramesRaw, gameEventsRaw } = leagueTablesOf(game);
@@ -115,16 +132,32 @@ export async function mergePlayers(game: GameSlug, sourcePersonId: number, targe
 
   const [source] = await db.select({ id: people.id, handle: people.handle, userId: people.userId }).from(people).where(eq(people.id, sourcePersonId)).limit(1);
   if (!source) return { ok: false, error: "sourceNotFound" };
-  const [target] = await db.select({ id: sharedPeople.id, handle: sharedPeople.handle, userId: sharedPeople.userId }).from(sharedPeople).where(eq(sharedPeople.id, targetPersonId)).limit(1);
+  const [target] = await db
+    .select({ id: sharedPeople.id, handle: sharedPeople.handle, userId: sharedPeople.userId })
+    .from(sharedPeople)
+    .where(eq(sharedPeople.id, targetPersonId))
+    .limit(1);
   if (!target) return { ok: false, error: "targetNotFound" };
 
   // Checked up front (not silently skipped mid-transaction like the other categories' dedupe) — the
   // admin explicitly asked to move this one item, so a conflict here is worth a clear rejection.
   if (selection.linkedAccount && source.userId && target.userId) return { ok: false, error: "targetAlreadyLinked" };
   // The source is in this game, the target may only exist in others.
-  if (selection.linkedAccount && !(await managesAGameOfPerson(access.userId, targetPersonId, PERMISSIONS.playersMerge))) return { ok: false, error: "otherGame" };
+  if (selection.linkedAccount && !(await managesAGameOfPerson(access.userId, targetPersonId, PERMISSIONS.playersMerge)))
+    return { ok: false, error: "otherGame" };
 
-  const counts = { teamHistory: 0, organizations: 0, productionCredits: 0, news: 0, logos: 0, matchStats: 0, gameStats: 0, riotAccounts: 0, linkedAccount: false, sourceRemoved: false };
+  const counts = {
+    teamHistory: 0,
+    organizations: 0,
+    productionCredits: 0,
+    news: 0,
+    logos: 0,
+    matchStats: 0,
+    gameStats: 0,
+    riotAccounts: 0,
+    linkedAccount: false,
+    sourceRemoved: false,
+  };
 
   try {
     await db.transaction(async (tx) => {
@@ -141,10 +174,20 @@ export async function mergePlayers(game: GameSlug, sourcePersonId: number, targe
             const openElsewhere = await tx
               .select({ id: rosterMemberships.id, period: rosterMemberships.period })
               .from(rosterMemberships)
-              .where(and(eq(rosterMemberships.personId, targetPersonId), eq(rosterMemberships.role, entry.role), sql`${rosterMemberships.period} @> CURRENT_DATE`, eq(rosterMemberships.hasLeft, false)));
+              .where(
+                and(
+                  eq(rosterMemberships.personId, targetPersonId),
+                  eq(rosterMemberships.role, entry.role),
+                  sql`${rosterMemberships.period} @> CURRENT_DATE`,
+                  eq(rosterMemberships.hasLeft, false),
+                ),
+              );
             const from = rangeLower(entry.period) ?? "";
             for (const row of openElsewhere) {
-              await tx.update(rosterMemberships).set({ period: closeRange(row.period, from), hasLeft: true }).where(eq(rosterMemberships.id, row.id));
+              await tx
+                .update(rosterMemberships)
+                .set({ period: closeRange(row.period, from), hasLeft: true })
+                .where(eq(rosterMemberships.id, row.id));
             }
           }
 
@@ -155,7 +198,12 @@ export async function mergePlayers(game: GameSlug, sourcePersonId: number, targe
 
       if (selection.organizations.length) {
         const entries = await tx
-          .select({ id: organizationMemberships.id, organizationId: organizationMemberships.organizationId, role: organizationMemberships.role, period: organizationMemberships.period })
+          .select({
+            id: organizationMemberships.id,
+            organizationId: organizationMemberships.organizationId,
+            role: organizationMemberships.role,
+            period: organizationMemberships.period,
+          })
           .from(organizationMemberships)
           .where(and(eq(organizationMemberships.personId, sourcePersonId), inArray(organizationMemberships.id, selection.organizations)));
 
@@ -168,8 +216,8 @@ export async function mergePlayers(game: GameSlug, sourcePersonId: number, targe
                 eq(organizationMemberships.personId, targetPersonId),
                 eq(organizationMemberships.organizationId, entry.organizationId),
                 eq(organizationMemberships.role, entry.role),
-                sql`${organizationMemberships.period} && ${entry.period}::daterange`
-              )
+                sql`${organizationMemberships.period} && ${entry.period}::daterange`,
+              ),
             )
             .limit(1);
           // Overlapping (org, role, period) already held by $target — skip rather than violate the
@@ -200,7 +248,9 @@ export async function mergePlayers(game: GameSlug, sourcePersonId: number, targe
         if (targetNewsIdList.length) {
           await tx
             .delete(newsRelations)
-            .where(and(eq(newsRelations.relatableType, "person"), eq(newsRelations.relatableId, sourcePersonId), inArray(newsRelations.newsId, targetNewsIdList)));
+            .where(
+              and(eq(newsRelations.relatableType, "person"), eq(newsRelations.relatableId, sourcePersonId), inArray(newsRelations.newsId, targetNewsIdList)),
+            );
         }
 
         const movable = targetNewsIdList.length ? notInArray(newsRelations.newsId, targetNewsIdList) : undefined;
@@ -209,8 +259,13 @@ export async function mergePlayers(game: GameSlug, sourcePersonId: number, targe
           .set({ relatableId: targetPersonId })
           .where(
             movable
-              ? and(eq(newsRelations.relatableType, "person"), eq(newsRelations.relatableId, sourcePersonId), inArray(newsRelations.newsId, selection.news), movable)
-              : and(eq(newsRelations.relatableType, "person"), eq(newsRelations.relatableId, sourcePersonId), inArray(newsRelations.newsId, selection.news))
+              ? and(
+                  eq(newsRelations.relatableType, "person"),
+                  eq(newsRelations.relatableId, sourcePersonId),
+                  inArray(newsRelations.newsId, selection.news),
+                  movable,
+                )
+              : and(eq(newsRelations.relatableType, "person"), eq(newsRelations.relatableId, sourcePersonId), inArray(newsRelations.newsId, selection.news)),
           )
           .returning({ id: newsRelations.id });
         counts.news = result.length;
@@ -327,17 +382,34 @@ export async function mergePlayers(game: GameSlug, sourcePersonId: number, targe
 
         for (const row of rows) {
           // $target already has stats or frames recorded for this exact game — skip (leaves it on $source).
-          const [statConflict] = await tx.select({ id: gamePlayerStats.id }).from(gamePlayerStats).where(and(eq(gamePlayerStats.personId, targetPersonId), eq(gamePlayerStats.gameId, row.gameId))).limit(1);
+          const [statConflict] = await tx
+            .select({ id: gamePlayerStats.id })
+            .from(gamePlayerStats)
+            .where(and(eq(gamePlayerStats.personId, targetPersonId), eq(gamePlayerStats.gameId, row.gameId)))
+            .limit(1);
           if (statConflict) continue;
-          const [frameConflict] = await tx.select({ frame: gameFramesRaw.frame }).from(gameFramesRaw).where(and(eq(gameFramesRaw.personId, targetPersonId), eq(gameFramesRaw.gameId, row.gameId))).limit(1);
+          const [frameConflict] = await tx
+            .select({ frame: gameFramesRaw.frame })
+            .from(gameFramesRaw)
+            .where(and(eq(gameFramesRaw.personId, targetPersonId), eq(gameFramesRaw.gameId, row.gameId)))
+            .limit(1);
           if (frameConflict) continue;
 
           await tx.update(gamePlayerStats).set({ personId: targetPersonId }).where(eq(gamePlayerStats.id, row.id));
           counts.gameStats++;
 
-          await tx.update(gameFramesRaw).set({ personId: targetPersonId }).where(and(eq(gameFramesRaw.personId, sourcePersonId), eq(gameFramesRaw.gameId, row.gameId)));
-          await tx.update(gameEventsRaw).set({ personId: targetPersonId }).where(and(eq(gameEventsRaw.personId, sourcePersonId), eq(gameEventsRaw.gameId, row.gameId)));
-          await tx.update(gameEventsRaw).set({ targetPersonId }).where(and(eq(gameEventsRaw.targetPersonId, sourcePersonId), eq(gameEventsRaw.gameId, row.gameId)));
+          await tx
+            .update(gameFramesRaw)
+            .set({ personId: targetPersonId })
+            .where(and(eq(gameFramesRaw.personId, sourcePersonId), eq(gameFramesRaw.gameId, row.gameId)));
+          await tx
+            .update(gameEventsRaw)
+            .set({ personId: targetPersonId })
+            .where(and(eq(gameEventsRaw.personId, sourcePersonId), eq(gameEventsRaw.gameId, row.gameId)));
+          await tx
+            .update(gameEventsRaw)
+            .set({ targetPersonId })
+            .where(and(eq(gameEventsRaw.targetPersonId, sourcePersonId), eq(gameEventsRaw.gameId, row.gameId)));
           await tx
             .update(gameEventsRaw)
             .set({ assistantPersonIds: sql`array_replace(${gameEventsRaw.assistantPersonIds}, ${sourcePersonId}::bigint, ${targetPersonId}::bigint)` })
@@ -361,7 +433,11 @@ export async function mergePlayers(game: GameSlug, sourcePersonId: number, targe
       const accountTable = riotAccountsTableOf(game);
       if (accountTable && selection.riotAccounts) {
         // The PUUID is the key, so the accounts cannot collide: they change hands as they are.
-        const moved = await tx.update(accountTable).set({ personId: targetPersonId }).where(eq(accountTable.personId, sourcePersonId)).returning({ puuid: accountTable.puuid });
+        const moved = await tx
+          .update(accountTable)
+          .set({ personId: targetPersonId })
+          .where(eq(accountTable.personId, sourcePersonId))
+          .returning({ puuid: accountTable.puuid });
         counts.riotAccounts = moved.length;
       }
 
@@ -381,7 +457,15 @@ export async function mergePlayers(game: GameSlug, sourcePersonId: number, targe
         subjectType: "person",
         subjectId: String(targetPersonId),
         event: "player.merged",
-        properties: { game, actorUserId: access.userId, sourceId: sourcePersonId, targetId: targetPersonId, sourceHandle: source.handle, targetHandle: target.handle, counts },
+        properties: {
+          game,
+          actorUserId: access.userId,
+          sourceId: sourcePersonId,
+          targetId: targetPersonId,
+          sourceHandle: source.handle,
+          targetHandle: target.handle,
+          counts,
+        },
       });
     });
   } catch (error) {

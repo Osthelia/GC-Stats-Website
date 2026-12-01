@@ -25,7 +25,13 @@ import {
 import { SegmentedTrack, SegmentedButton } from "@/components/stats/segmented";
 import { AgentIcon } from "@/components/match/agent-icon";
 import { RatingValue } from "@/components/stats/rating-value";
-import { ColumnFilterButton, ColumnFilterModal, type ColumnFilter, type ColumnFilterLabels, type ColumnFilterOption } from "@/components/filters/column-filter-modal";
+import {
+  ColumnFilterButton,
+  ColumnFilterModal,
+  type ColumnFilter,
+  type ColumnFilterLabels,
+  type ColumnFilterOption,
+} from "@/components/filters/column-filter-modal";
 
 /**
  * Sortable/filterable stats table with a persisted column picker and a
@@ -123,15 +129,10 @@ export function StatsTable<K extends StatColumnSetKey>({
   const { columns: fixedColumns, defaultSort, rowColumns } = STAT_COLUMN_SETS[columnSet] as unknown as StatColumnSet<AnyStatRow>;
   const defaultVisibleColumns = useMemo(() => fixedColumns.filter((c) => c.defaultVisible).map((c) => c.key), [fixedColumns]);
   const weaponColumns = useMemo(() => rowColumns?.(rows) ?? [], [rowColumns, rows]);
-  const allColumns = useMemo(
-    () => [...fixedColumns, ...weaponColumns],
-    [fixedColumns, weaponColumns],
-  );
+  const allColumns = useMemo(() => [...fixedColumns, ...weaponColumns], [fixedColumns, weaponColumns]);
 
   const storageName = columnSet === "valorant" ? `gcs.stats.cols.${storageKey}` : `gcs.stats.cols.${columnSet}.${storageKey}`;
-  const [visibleCols, setVisibleCols] = useState<string[]>(
-    defaultVisibleColumns,
-  );
+  const [visibleCols, setVisibleCols] = useState<string[]>(defaultVisibleColumns);
   const [colPickerOpen, setColPickerOpen] = useState(false);
   const [mode, setMode] = useState<StatsMode>("avg");
   const [sortCol, setSortCol] = useState(defaultSort);
@@ -140,10 +141,9 @@ export function StatsTable<K extends StatColumnSetKey>({
   const [activeFilters, setActiveFilters] = useState<ColumnFilter[]>([]);
   const [page, setPage] = useState(1);
 
-  const IDENTITY_FILTER_KEY = IDENTITY_SORT_KEY;
   const filterableColumns = useMemo(
     () => [
-      { key: IDENTITY_FILTER_KEY, label: identityColumnLabel },
+      { key: IDENTITY_SORT_KEY, label: identityColumnLabel },
       ...extraColumns.map((c) => ({ key: c.key, label: c.label, options: c.filterOptions })),
       ...fixedColumns.map((c) => ({
         key: c.key,
@@ -166,9 +166,7 @@ export function StatsTable<K extends StatColumnSetKey>({
 
   function toggleCol(key: string) {
     setVisibleCols((prev) => {
-      const next = prev.includes(key)
-        ? prev.filter((k) => k !== key)
-        : [...prev, key];
+      const next = prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key];
       try {
         localStorage.setItem(storageName, JSON.stringify(storedVisibleColumns(next, fixedColumns)));
       } catch {
@@ -219,13 +217,10 @@ export function StatsTable<K extends StatColumnSetKey>({
   }, [rows, allColumns, sortCol, sortAsc, mode, identities, extraColumns]);
 
   const shownColumns = allColumns.filter((c) => visibleCols.includes(c.key));
-  const visibleWeaponCount = weaponColumns.filter((c) =>
-    visibleCols.includes(c.key),
-  ).length;
+  const visibleWeaponCount = weaponColumns.filter((c) => visibleCols.includes(c.key)).length;
 
   function cellSearchValue(row: AnyStatRow, columnKey: string): string {
-    if (columnKey === IDENTITY_FILTER_KEY)
-      return identities[row.groupKey]?.searchValue ?? row.groupKey;
+    if (columnKey === IDENTITY_SORT_KEY) return identities[row.groupKey]?.searchValue ?? row.groupKey;
     const extra = extraColumns.find((c) => c.key === columnKey);
     if (extra) return extra.searchValues?.[row.groupKey] ?? "";
     const col = fixedColumns.find((c) => c.key === columnKey);
@@ -234,13 +229,7 @@ export function StatsTable<K extends StatColumnSetKey>({
 
   const filtered = useMemo(() => {
     if (activeFilters.length === 0) return sorted;
-    return sorted.filter((row) =>
-      activeFilters.every((f) =>
-        cellSearchValue(row, f.columnKey)
-          .toLowerCase()
-          .includes(f.value.trim().toLowerCase()),
-      ),
-    );
+    return sorted.filter((row) => activeFilters.every((f) => cellSearchValue(row, f.columnKey).toLowerCase().includes(f.value.trim().toLowerCase())));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sorted, activeFilters, mode]);
 
@@ -270,10 +259,7 @@ export function StatsTable<K extends StatColumnSetKey>({
   }, [filtered, grouping]);
 
   const totalPages = Math.max(1, Math.ceil(entries.length / STATS_PAGE_SIZE));
-  const paginated = useMemo(
-    () => entries.slice((page - 1) * STATS_PAGE_SIZE, page * STATS_PAGE_SIZE),
-    [entries, page],
-  );
+  const paginated = useMemo(() => entries.slice((page - 1) * STATS_PAGE_SIZE, page * STATS_PAGE_SIZE), [entries, page]);
   const [scrolledX, setScrolledX] = useState(false);
 
   return (
@@ -286,14 +272,7 @@ export function StatsTable<K extends StatColumnSetKey>({
               onClick={() => setColPickerOpen((o) => !o)}
               className="flex items-center gap-1.5 rounded-md bg-white/[0.03] px-3 py-1.5 text-[10px] font-black tracking-wider text-neutral-400 uppercase transition-colors hover:bg-white/[0.06] hover:text-neutral-50"
             >
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />
               </svg>
               {columnsButtonLabel}
@@ -303,16 +282,10 @@ export function StatsTable<K extends StatColumnSetKey>({
           </div>
 
           <SegmentedTrack>
-            <SegmentedButton
-              onClick={() => setMode("avg")}
-              active={mode === "avg"}
-            >
+            <SegmentedButton onClick={() => setMode("avg")} active={mode === "avg"}>
               {modeAvgLabel}
             </SegmentedButton>
-            <SegmentedButton
-              onClick={() => setMode("total")}
-              active={mode === "total"}
-            >
+            <SegmentedButton onClick={() => setMode("total")} active={mode === "total"}>
               {modeTotalLabel}
             </SegmentedButton>
           </SegmentedTrack>
@@ -330,17 +303,11 @@ export function StatsTable<K extends StatColumnSetKey>({
 
         {colPickerOpen && (
           <>
-            <div
-              className="fixed inset-0 z-40"
-              onClick={() => setColPickerOpen(false)}
-            />
+            <div className="fixed inset-0 z-40" onClick={() => setColPickerOpen(false)} />
             <div className="absolute top-11 left-2 z-50 w-56 space-y-0.5 rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] p-2 shadow-2xl">
               <div className="max-h-64 space-y-0.5 overflow-y-auto">
                 {fixedColumns.map((c) => (
-                  <label
-                    key={c.key}
-                    className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-[11px] text-neutral-300 hover:bg-white/[0.04]"
-                  >
+                  <label key={c.key} className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-[11px] text-neutral-300 hover:bg-white/[0.04]">
                     <input
                       type="checkbox"
                       checked={visibleCols.includes(c.key)}
@@ -357,19 +324,9 @@ export function StatsTable<K extends StatColumnSetKey>({
                   <div className="flex items-center justify-between gap-2 rounded px-2 py-1.5 text-[11px] text-neutral-300">
                     <span className="flex items-center gap-2">
                       {weaponsGroupLabel}
-                      <span className="text-neutral-600">
-                        ({visibleWeaponCount})
-                      </span>
+                      <span className="text-neutral-600">({visibleWeaponCount})</span>
                     </span>
-                    <svg
-                      width="10"
-                      height="10"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      className="flex-none text-neutral-600"
-                    >
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="flex-none text-neutral-600">
                       <path d="M9 5l7 7-7 7" />
                     </svg>
                   </div>
@@ -396,11 +353,7 @@ export function StatsTable<K extends StatColumnSetKey>({
         )}
       </div>
 
-      <div
-        className="group/scroll overflow-x-auto"
-        data-scrolled={scrolledX}
-        onScroll={(e) => setScrolledX(e.currentTarget.scrollLeft > 0)}
-      >
+      <div className="group/scroll overflow-x-auto" data-scrolled={scrolledX} onScroll={(e) => setScrolledX(e.currentTarget.scrollLeft > 0)}>
         <table className="w-full min-w-[650px] border-separate border-spacing-0 text-[11px]">
           <thead className="bg-black/20 font-black text-neutral-500 uppercase">
             <tr>
@@ -409,30 +362,13 @@ export function StatsTable<K extends StatColumnSetKey>({
                 onClick={() => sortBy(IDENTITY_SORT_KEY)}
                 className={`${STICKY_CELL} cursor-pointer border-b border-neutral-800/70 bg-[color-mix(in_srgb,var(--gcs-surface)_80%,black)] p-3 text-left transition-colors hover:text-neutral-50 active:text-[#e4ae22]`}
               >
-                <SortLabel
-                  label={identityColumnLabel}
-                  active={sortCol === IDENTITY_SORT_KEY}
-                  sortAsc={sortAsc}
-                  align="start"
-                />
+                <SortLabel label={identityColumnLabel} active={sortCol === IDENTITY_SORT_KEY} sortAsc={sortAsc} align="start" />
               </th>
               {extraColumns.map((c) => (
-                <StatsHeaderCell
-                  key={c.key}
-                  label={c.label}
-                  active={sortCol === c.key}
-                  sortAsc={sortAsc}
-                  onClick={() => sortBy(c.key)}
-                />
+                <StatsHeaderCell key={c.key} label={c.label} active={sortCol === c.key} sortAsc={sortAsc} onClick={() => sortBy(c.key)} />
               ))}
               {shownColumns.map((c) => (
-                <StatsHeaderCell
-                  key={c.key}
-                  label={columnLabels[c.key] ?? c.key}
-                  active={sortCol === c.key}
-                  sortAsc={sortAsc}
-                  onClick={() => sortBy(c.key)}
-                />
+                <StatsHeaderCell key={c.key} label={columnLabels[c.key] ?? c.key} active={sortCol === c.key} sortAsc={sortAsc} onClick={() => sortBy(c.key)} />
               ))}
             </tr>
           </thead>
@@ -452,13 +388,7 @@ export function StatsTable<K extends StatColumnSetKey>({
                     </td>
                   </tr>
                 )}
-                <StatsBodyRow
-                  row={row}
-                  columns={shownColumns}
-                  mode={mode}
-                  identity={identities[row.groupKey]}
-                  extraColumns={extraColumns}
-                />
+                <StatsBodyRow row={row} columns={shownColumns} mode={mode} identity={identities[row.groupKey]} extraColumns={extraColumns} />
               </Fragment>
             ))}
           </tbody>
@@ -466,11 +396,7 @@ export function StatsTable<K extends StatColumnSetKey>({
       </div>
 
       {/* Outside the scroller, so it centers on the visible width */}
-      {filtered.length === 0 && (
-        <p className="p-8 text-center text-[11px] font-black tracking-widest text-neutral-600 uppercase">
-          {noDataLabel}
-        </p>
-      )}
+      {filtered.length === 0 && <p className="p-8 text-center text-[11px] font-black tracking-widest text-neutral-600 uppercase">{noDataLabel}</p>}
 
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-3 border-t border-neutral-800/70 p-3">
@@ -483,9 +409,7 @@ export function StatsTable<K extends StatColumnSetKey>({
             {paginationLabels.previous}
           </button>
           <span className="text-xs text-[var(--gcs-text-tertiary)]">
-            {paginationLabels.pageOf
-              .replace("{page}", String(page))
-              .replace("{total}", String(totalPages))}
+            {paginationLabels.pageOf.replace("{page}", String(page)).replace("{total}", String(totalPages))}
           </span>
           <button
             type="button"
@@ -502,20 +426,9 @@ export function StatsTable<K extends StatColumnSetKey>({
 }
 
 // Identity column stays put on horizontal scroll, with a shadow once content slides under it.
-const STICKY_CELL =
-  "sticky left-0 z-[1] group-data-[scrolled=true]/scroll:shadow-[6px_0_8px_-6px_rgba(0,0,0,0.7)]";
+const STICKY_CELL = "sticky left-0 z-[1] group-data-[scrolled=true]/scroll:shadow-[6px_0_8px_-6px_rgba(0,0,0,0.7)]";
 
-function StatsHeaderCell({
-  label,
-  active,
-  sortAsc,
-  onClick,
-}: {
-  label: string;
-  active: boolean;
-  sortAsc: boolean;
-  onClick: () => void;
-}) {
+function StatsHeaderCell({ label, active, sortAsc, onClick }: { label: string; active: boolean; sortAsc: boolean; onClick: () => void }) {
   return (
     <th
       scope="col"
@@ -527,41 +440,19 @@ function StatsHeaderCell({
   );
 }
 
-function SortLabel({
-  label,
-  active,
-  sortAsc,
-  align = "center",
-}: {
-  label: string;
-  active: boolean;
-  sortAsc: boolean;
-  align?: "start" | "center";
-}) {
+function SortLabel({ label, active, sortAsc, align = "center" }: { label: string; active: boolean; sortAsc: boolean; align?: "start" | "center" }) {
   return (
-      <span className={`flex items-center gap-1 ${align === "start" ? "justify-start" : "justify-center"}`}>
-        {label}
-        <span className="flex flex-col opacity-40">
-          <svg
-            width="7"
-            height="7"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            style={{ color: active && sortAsc ? "#e4ae22" : undefined }}
-          >
-            <path d="M12 3l8 8H4z" />
-          </svg>
-          <svg
-            width="7"
-            height="7"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            style={{ color: active && !sortAsc ? "#e4ae22" : undefined }}
-          >
-            <path d="M12 21l-8-8h16z" />
-          </svg>
-        </span>
+    <span className={`flex items-center gap-1 ${align === "start" ? "justify-start" : "justify-center"}`}>
+      {label}
+      <span className="flex flex-col opacity-40">
+        <svg width="7" height="7" viewBox="0 0 24 24" fill="currentColor" style={{ color: active && sortAsc ? "#e4ae22" : undefined }}>
+          <path d="M12 3l8 8H4z" />
+        </svg>
+        <svg width="7" height="7" viewBox="0 0 24 24" fill="currentColor" style={{ color: active && !sortAsc ? "#e4ae22" : undefined }}>
+          <path d="M12 21l-8-8h16z" />
+        </svg>
       </span>
+    </span>
   );
 }
 
@@ -599,24 +490,16 @@ function StatsBodyRow({
                 </span>
               )
             ))}
-          <span className="truncate font-semibold text-neutral-100">
-            {identity?.label ?? row.groupKey}
-          </span>
+          <span className="truncate font-semibold text-neutral-100">{identity?.label ?? row.groupKey}</span>
         </span>
       </td>
       {extraColumns.map((c) => (
-        <td
-          key={c.key}
-          className="border-b border-neutral-800/40 p-2.5 text-center text-neutral-300"
-        >
+        <td key={c.key} className="border-b border-neutral-800/40 p-2.5 text-center text-neutral-300">
           {c.cells[row.groupKey]}
         </td>
       ))}
       {columns.map((c) => (
-        <td
-          key={c.key}
-          className="border-b border-neutral-800/40 p-2.5 text-center text-neutral-300"
-        >
+        <td key={c.key} className="border-b border-neutral-800/40 p-2.5 text-center text-neutral-300">
           {c.key === "clutches" ? (
             `${clutchFraction(row as StatRow).won}/${clutchFraction(row as StatRow).played}`
           ) : c.format === "rating" ? (

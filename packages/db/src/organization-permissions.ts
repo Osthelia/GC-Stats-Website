@@ -46,9 +46,27 @@ export type OrganizationPermissionName = (typeof ORGANIZATION_PERMISSIONS)[keyof
 export const ORGANIZATION_PERMISSION_GROUPS: { key: string; permissions: OrganizationPermissionName[] }[] = [
   { key: "profile", permissions: [ORGANIZATION_PERMISSIONS.profileEdit, ORGANIZATION_PERMISSIONS.logoUpload] },
   { key: "members", permissions: [ORGANIZATION_PERMISSIONS.membersManage] },
-  { key: "news", permissions: [ORGANIZATION_PERMISSIONS.newsView, ORGANIZATION_PERMISSIONS.newsEdit, ORGANIZATION_PERMISSIONS.newsEditPublished, ORGANIZATION_PERMISSIONS.newsReview, ORGANIZATION_PERMISSIONS.newsPublish, ORGANIZATION_PERMISSIONS.newsDelete] },
+  {
+    key: "news",
+    permissions: [
+      ORGANIZATION_PERMISSIONS.newsView,
+      ORGANIZATION_PERMISSIONS.newsEdit,
+      ORGANIZATION_PERMISSIONS.newsEditPublished,
+      ORGANIZATION_PERMISSIONS.newsReview,
+      ORGANIZATION_PERMISSIONS.newsPublish,
+      ORGANIZATION_PERMISSIONS.newsDelete,
+    ],
+  },
   { key: "media", permissions: [ORGANIZATION_PERMISSIONS.mediaView, ORGANIZATION_PERMISSIONS.mediaUpload, ORGANIZATION_PERMISSIONS.mediaDelete] },
-  { key: "streams", permissions: [ORGANIZATION_PERMISSIONS.streamsView, ORGANIZATION_PERMISSIONS.streamsEdit, ORGANIZATION_PERMISSIONS.streamsDelete, ORGANIZATION_PERMISSIONS.streamsLink] },
+  {
+    key: "streams",
+    permissions: [
+      ORGANIZATION_PERMISSIONS.streamsView,
+      ORGANIZATION_PERMISSIONS.streamsEdit,
+      ORGANIZATION_PERMISSIONS.streamsDelete,
+      ORGANIZATION_PERMISSIONS.streamsLink,
+    ],
+  },
   { key: "vods", permissions: [ORGANIZATION_PERMISSIONS.vodsLink] },
   { key: "staff", permissions: [ORGANIZATION_PERMISSIONS.staffManage] },
   { key: "people", permissions: [ORGANIZATION_PERMISSIONS.peopleCreate, ORGANIZATION_PERMISSIONS.peopleLinkUser, ORGANIZATION_PERMISSIONS.peopleEditProfile] },
@@ -75,6 +93,8 @@ export const LINKED_ORGANIZATION_PERMISSIONS: OrganizationPermissionName[] = [
 
 // A linked organization can never hold these, even through its roles or ceiling:
 // it only manages streams and its members.
-export const LINKED_ORGANIZATION_FORBIDDEN_PERMISSIONS: OrganizationPermissionName[] = ORGANIZATION_PERMISSION_GROUPS.filter((g) => g.key === "news").flatMap((g) => g.permissions);
+export const LINKED_ORGANIZATION_FORBIDDEN_PERMISSIONS: OrganizationPermissionName[] = ORGANIZATION_PERMISSION_GROUPS.filter((g) => g.key === "news").flatMap(
+  (g) => g.permissions,
+);
 
 export const ALL_ORGANIZATION_PERMISSIONS: OrganizationPermissionName[] = ORGANIZATION_PERMISSION_GROUPS.flatMap((g) => g.permissions);

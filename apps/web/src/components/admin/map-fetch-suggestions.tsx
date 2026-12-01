@@ -74,12 +74,19 @@ export function MapFetchSuggestions({
         </div>
       </div>
       {candidates.map((candidate) => (
-        <div key={candidate.apiMatchId} className={cn("flex flex-col gap-2 rounded-md border bg-background p-3", selected === candidate.apiMatchId && "border-primary")}>
+        <div
+          key={candidate.apiMatchId}
+          className={cn("flex flex-col gap-2 rounded-md border bg-background p-3", selected === candidate.apiMatchId && "border-primary")}
+        >
           <p className="font-mono text-xs break-all">{candidate.apiMatchId}</p>
           <ul className="flex flex-col gap-1 text-sm">
             {candidate.checks.map((check) => (
               <li key={check.id} className={cn("flex items-center gap-2", !check.passed && "font-semibold text-destructive")}>
-                {check.passed ? <CheckIcon className="size-4 shrink-0 text-emerald-500" aria-label={t("passed")} /> : <XIcon className="size-4 shrink-0" aria-label={t("failed")} />}
+                {check.passed ? (
+                  <CheckIcon className="size-4 shrink-0 text-emerald-500" aria-label={t("passed")} />
+                ) : (
+                  <XIcon className="size-4 shrink-0" aria-label={t("failed")} />
+                )}
                 <span className="flex-1">{t(`check.${check.id}`)}</span>
                 <span className="text-xs text-muted-foreground">{detailOf(check)}</span>
               </li>

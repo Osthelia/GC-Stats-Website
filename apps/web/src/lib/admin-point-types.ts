@@ -29,7 +29,10 @@ export type AdminPointTypeRow = {
 
 export const POINT_TYPES_PAGE_SIZE = 30;
 
-export async function listAdminPointTypes(game: GameSlug, opts: { q: string; sort: PointTypeSort; direction: SortDirection; page: number }): Promise<{ rows: AdminPointTypeRow[]; total: number }> {
+export async function listAdminPointTypes(
+  game: GameSlug,
+  opts: { q: string; sort: PointTypeSort; direction: SortDirection; page: number },
+): Promise<{ rows: AdminPointTypeRow[]; total: number }> {
   const { pointTypes } = gameTables(game);
   const { q, sort, direction, page } = opts;
   const conditions = [];
@@ -55,7 +58,10 @@ export async function listAdminPointTypes(game: GameSlug, opts: { q: string; sor
       .orderBy(orderBy, asc(pointTypes.id))
       .limit(POINT_TYPES_PAGE_SIZE)
       .offset((page - 1) * POINT_TYPES_PAGE_SIZE),
-    db.select({ total: sql<number>`count(*)` }).from(pointTypes).where(where),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(pointTypes)
+      .where(where),
   ]);
 
   return { rows, total: Number(totalRows[0]?.total ?? 0) };

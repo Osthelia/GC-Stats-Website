@@ -17,7 +17,6 @@ import { PUBLIC_API_CONFIG_DEFAULTS, PUBLIC_API_CONFIG_KEY, PUBLIC_API_LIMIT_BOU
 const CONFIG_CACHE_MS = 15_000;
 
 declare global {
-  // eslint-disable-next-line no-var
   var __gcsPublicApiConfig: { value: PublicApiConfig; expiresAt: number } | undefined;
 }
 

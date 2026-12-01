@@ -1231,26 +1231,15 @@
           },
           "security": {
             "label": "Bảo mật",
-            "items": [
-              "Xác thực hai yếu tố (khóa bí mật và mã khôi phục, đã mã hóa)",
-              "Passkey, chỉ lưu khóa công khai"
-            ]
+            "items": ["Xác thực hai yếu tố (khóa bí mật và mã khôi phục, đã mã hóa)", "Passkey, chỉ lưu khóa công khai"]
           },
           "linked": {
             "label": "Tài khoản liên kết",
-            "items": [
-              "ID Discord, Twitch hoặc Twitter/X",
-              "Tên và ảnh đại diện trên nền tảng đó",
-              "Mã đăng nhập, chỉ dùng để đăng nhập cho bạn"
-            ]
+            "items": ["ID Discord, Twitch hoặc Twitter/X", "Tên và ảnh đại diện trên nền tảng đó", "Mã đăng nhập, chỉ dùng để đăng nhập cho bạn"]
           },
           "developers": {
             "label": "Nhà phát triển",
-            "items": [
-              "Khóa API",
-              "Ứng dụng OAuth và các quyền bạn đã cấp",
-              "Lịch sử gọi API"
-            ]
+            "items": ["Khóa API", "Ứng dụng OAuth và các quyền bạn đã cấp", "Lịch sử gọi API"]
           }
         },
         "source": "Bạn, khi đăng ký và trong phần cài đặt. Tài khoản liên kết do nền tảng gửi khi bạn liên kết.",
@@ -1262,11 +1251,7 @@
         "groups": {
           "loginLog": {
             "label": "Lịch sử đăng nhập",
-            "items": [
-              "Đăng nhập, đăng nhập thất bại và thay đổi bảo mật",
-              "Ngày",
-              "Địa chỉ IP"
-            ]
+            "items": ["Đăng nhập, đăng nhập thất bại và thay đổi bảo mật", "Ngày", "Địa chỉ IP"]
           },
           "accessLogs": {
             "label": "Nhật ký truy cập",
@@ -1289,18 +1274,11 @@
         "groups": {
           "requests": {
             "label": "Yêu cầu của bạn",
-            "items": [
-              "Đề xuất chỉnh sửa và trao đổi với đội ngũ",
-              "Báo cáo bạn gửi"
-            ]
+            "items": ["Đề xuất chỉnh sửa và trao đổi với đội ngũ", "Báo cáo bạn gửi"]
           },
           "moderation": {
             "label": "Kiểm duyệt",
-            "items": [
-              "Cảnh cáo và hình phạt, kèm lý do",
-              "Tin nhắn bị bộ lọc tự động phát hiện",
-              "Lịch sử hành động kiểm duyệt"
-            ]
+            "items": ["Cảnh cáo và hình phạt, kèm lý do", "Tin nhắn bị bộ lọc tự động phát hiện", "Lịch sử hành động kiểm duyệt"]
           }
         },
         "source": "Yêu cầu và báo cáo của bạn, cùng quyết định của đội kiểm duyệt.",
@@ -1312,28 +1290,15 @@
         "groups": {
           "identity": {
             "label": "Danh tính",
-            "items": [
-              "Biệt danh và biệt danh cũ",
-              "Họ và tên",
-              "Quốc gia",
-              "Đại từ",
-              "Ngày sinh",
-              "Tiểu sử và mạng xã hội"
-            ]
+            "items": ["Biệt danh và biệt danh cũ", "Họ và tên", "Quốc gia", "Đại từ", "Ngày sinh", "Tiểu sử và mạng xã hội"]
           },
           "career": {
             "label": "Sự nghiệp",
-            "items": [
-              "Đội và vai trò",
-              "Giải đấu và trận đấu đã chơi",
-              "Tổ chức và ghi công sản xuất"
-            ]
+            "items": ["Đội và vai trò", "Giải đấu và trận đấu đã chơi", "Tổ chức và ghi công sản xuất"]
           },
           "hidden": {
             "label": "Không bao giờ hiển thị",
-            "items": [
-              "Tài khoản Riot, chỉ dùng để liên kết thống kê trận đấu với đúng hồ sơ"
-            ]
+            "items": ["Tài khoản Riot, chỉ dùng để liên kết thống kê trận đấu với đúng hồ sơ"]
           }
         },
         "source": "Chính người đó hoặc tổ chức của họ, đội ngũ của chúng tôi từ nguồn công khai (Liquipedia, thông báo chính thức), hoặc cộng đồng qua đề xuất được đội ngũ duyệt. Tài khoản Riot lấy từ API chính thức của Riot Games hoặc Leaguepedia, hoặc do đội ngũ của chúng tôi nhập.",
@@ -1345,13 +1310,7 @@
         "groups": {
           "stats": {
             "label": "Cho mỗi trận Valorant đã chơi",
-            "items": [
-              "Đặc vụ đã chơi",
-              "Hạ gục, chết và hỗ trợ",
-              "Sát thương",
-              "Kinh tế và trang bị",
-              "Vị trí trên bản đồ"
-            ]
+            "items": ["Đặc vụ đã chơi", "Hạ gục, chết và hỗ trợ", "Sát thương", "Kinh tế và trang bị", "Vị trí trên bản đồ"]
           },
           "league": {
             "label": "Cho mỗi ván League of Legends đã chơi",
@@ -1374,11 +1333,7 @@
         "groups": {
           "content": {
             "label": "Những gì bạn đăng",
-            "items": [
-              "Tin nhắn diễn đàn",
-              "Biểu cảm",
-              "Dự đoán và nhóm Pick'em"
-            ]
+            "items": ["Tin nhắn diễn đàn", "Biểu cảm", "Dự đoán và nhóm Pick'em"]
           }
         },
         "source": "Bạn.",

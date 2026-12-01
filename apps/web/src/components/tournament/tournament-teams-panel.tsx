@@ -78,61 +78,67 @@ export function TournamentTeamsPanel({
       {participants.length === 0 ? (
         <p className="text-sm text-neutral-500">{emptyLabel}</p>
       ) : (
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
-        {participants.map((p) => {
-          const rosterShown = isRosterShown(p.entrantId);
-          const hasRoster = p.roster.length > 0;
-          const inner = p.teamId ? (
-            <Link href={`/team/${p.teamId}/${slugify(p.displayName)}`} className="max-w-full text-[13px] font-bold tracking-tight [overflow-wrap:anywhere] text-neutral-100 transition-colors hover:text-[#e4ae22]">
-              {p.displayName}
-            </Link>
-          ) : (
-            <span className="max-w-full text-[13px] font-bold tracking-tight [overflow-wrap:anywhere] text-neutral-100">{p.displayName}</span>
-          );
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
+          {participants.map((p) => {
+            const rosterShown = isRosterShown(p.entrantId);
+            const hasRoster = p.roster.length > 0;
+            const inner = p.teamId ? (
+              <Link
+                href={`/team/${p.teamId}/${slugify(p.displayName)}`}
+                className="max-w-full text-[13px] font-bold tracking-tight [overflow-wrap:anywhere] text-neutral-100 transition-colors hover:text-[#e4ae22]"
+              >
+                {p.displayName}
+              </Link>
+            ) : (
+              <span className="max-w-full text-[13px] font-bold tracking-tight [overflow-wrap:anywhere] text-neutral-100">{p.displayName}</span>
+            );
 
-          return (
-            <div
-              key={p.entrantId}
-              className="relative flex h-full min-w-0 flex-col items-center gap-2 rounded-xl border border-neutral-800 p-3 text-center transition-colors"
-              style={{ background: "var(--gcs-surface-2)" }}
-            >
-              {p.qualificationSource && (
-                <div className="absolute top-2 right-2">
-                  <QualificationSourceIcon source={p.qualificationSource} />
-                </div>
-              )}
-              {inner}
-
-              <div className="flex w-full flex-1 items-center justify-center">
-                {!rosterShown && <TeamBadge tag={p.shortName ?? "?"} logoUrl={p.logoUrl} logoUrlLight={p.logoUrlLight} size={56} />}
-
-                {rosterShown && hasRoster && (
-                  <div className="flex w-full flex-col items-center justify-center gap-1 rounded-lg py-2" style={{ background: "var(--gcs-surface-3)" }}>
-                    {p.roster.map((player) => (
-                      <span key={player.personId} className="flex w-full items-center justify-center gap-1 truncate text-[12px] font-semibold leading-tight text-neutral-200">
-                        <LaneIcons lanes={player.lanes} size={14} />
-                        <span className="truncate">{player.handle}</span>
-                      </span>
-                    ))}
+            return (
+              <div
+                key={p.entrantId}
+                className="relative flex h-full min-w-0 flex-col items-center gap-2 rounded-xl border border-neutral-800 p-3 text-center transition-colors"
+                style={{ background: "var(--gcs-surface-2)" }}
+              >
+                {p.qualificationSource && (
+                  <div className="absolute top-2 right-2">
+                    <QualificationSourceIcon source={p.qualificationSource} />
                   </div>
                 )}
+                {inner}
 
-                {rosterShown && !hasRoster && <span className="text-[10.5px] text-neutral-500">{noRosterLabel}</span>}
+                <div className="flex w-full flex-1 items-center justify-center">
+                  {!rosterShown && <TeamBadge tag={p.shortName ?? "?"} logoUrl={p.logoUrl} logoUrlLight={p.logoUrlLight} size={56} />}
+
+                  {rosterShown && hasRoster && (
+                    <div className="flex w-full flex-col items-center justify-center gap-1 rounded-lg py-2" style={{ background: "var(--gcs-surface-3)" }}>
+                      {p.roster.map((player) => (
+                        <span
+                          key={player.personId}
+                          className="flex w-full items-center justify-center gap-1 truncate text-[12px] font-semibold leading-tight text-neutral-200"
+                        >
+                          <LaneIcons lanes={player.lanes} size={14} />
+                          <span className="truncate">{player.handle}</span>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {rosterShown && !hasRoster && <span className="text-[10.5px] text-neutral-500">{noRosterLabel}</span>}
+                </div>
+
+                {hasRoster && (
+                  <button
+                    type="button"
+                    onClick={() => toggleCard(p.entrantId)}
+                    className="mt-1 rounded-md border border-neutral-800 bg-white/5 px-2 py-1 text-[10px] font-bold tracking-[0.08em] text-neutral-400 uppercase transition-colors hover:border-[#5c4c22] hover:text-[#e4ae22]"
+                  >
+                    {rosterShown ? hideRosterLabel : showRosterLabel}
+                  </button>
+                )}
               </div>
-
-              {hasRoster && (
-                <button
-                  type="button"
-                  onClick={() => toggleCard(p.entrantId)}
-                  className="mt-1 rounded-md border border-neutral-800 bg-white/5 px-2 py-1 text-[10px] font-bold tracking-[0.08em] text-neutral-400 uppercase transition-colors hover:border-[#5c4c22] hover:text-[#e4ae22]"
-                >
-                  {rosterShown ? hideRosterLabel : showRosterLabel}
-                </button>
-              )}
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
       )}
     </div>
   );

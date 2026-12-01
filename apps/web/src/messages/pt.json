@@ -1238,19 +1238,11 @@
           },
           "linked": {
             "label": "Contas vinculadas",
-            "items": [
-              "ID do Discord, Twitch ou Twitter/X",
-              "Nome e avatar nessa plataforma",
-              "Tokens de conexão, usados apenas para fazer seu login"
-            ]
+            "items": ["ID do Discord, Twitch ou Twitter/X", "Nome e avatar nessa plataforma", "Tokens de conexão, usados apenas para fazer seu login"]
           },
           "developers": {
             "label": "Desenvolvedores",
-            "items": [
-              "Chaves de API",
-              "Aplicativos OAuth e autorizações que você concedeu",
-              "Histórico de chamadas à API"
-            ]
+            "items": ["Chaves de API", "Aplicativos OAuth e autorizações que você concedeu", "Histórico de chamadas à API"]
           }
         },
         "source": "Você, no cadastro e nas suas configurações. As contas vinculadas são enviadas pela plataforma quando você as vincula.",
@@ -1262,11 +1254,7 @@
         "groups": {
           "loginLog": {
             "label": "Histórico de login",
-            "items": [
-              "Logins, falhas de login e mudanças de segurança",
-              "Data",
-              "Endereço IP"
-            ]
+            "items": ["Logins, falhas de login e mudanças de segurança", "Data", "Endereço IP"]
           },
           "accessLogs": {
             "label": "Registros de acesso",
@@ -1289,18 +1277,11 @@
         "groups": {
           "requests": {
             "label": "Seus pedidos",
-            "items": [
-              "Sugestões de edição e suas conversas com a equipe",
-              "Denúncias que você envia"
-            ]
+            "items": ["Sugestões de edição e suas conversas com a equipe", "Denúncias que você envia"]
           },
           "moderation": {
             "label": "Moderação",
-            "items": [
-              "Advertências e sanções, com seu motivo",
-              "Mensagens detectadas pelo nosso filtro automático",
-              "Histórico das ações de moderação"
-            ]
+            "items": ["Advertências e sanções, com seu motivo", "Mensagens detectadas pelo nosso filtro automático", "Histórico das ações de moderação"]
           }
         },
         "source": "Seus pedidos e denúncias, e as decisões da nossa equipe de moderação.",
@@ -1312,28 +1293,15 @@
         "groups": {
           "identity": {
             "label": "Identidade",
-            "items": [
-              "Apelido e apelidos anteriores",
-              "Nome e sobrenome",
-              "País",
-              "Pronomes",
-              "Data de nascimento",
-              "Biografia e redes sociais"
-            ]
+            "items": ["Apelido e apelidos anteriores", "Nome e sobrenome", "País", "Pronomes", "Data de nascimento", "Biografia e redes sociais"]
           },
           "career": {
             "label": "Carreira",
-            "items": [
-              "Equipes e funções",
-              "Torneios e partidas jogadas",
-              "Organizações e créditos de produção"
-            ]
+            "items": ["Equipes e funções", "Torneios e partidas jogadas", "Organizações e créditos de produção"]
           },
           "hidden": {
             "label": "Nunca exibido",
-            "items": [
-              "Contas Riot, usadas apenas para vincular as estatísticas de partidas ao perfil certo"
-            ]
+            "items": ["Contas Riot, usadas apenas para vincular as estatísticas de partidas ao perfil certo"]
           }
         },
         "source": "A própria pessoa ou sua organização, nossa equipe a partir de fontes públicas (Liquipedia, anúncios oficiais), ou a comunidade por meio de uma sugestão aprovada pela nossa equipe. As contas Riot vêm da API oficial da Riot Games ou da Leaguepedia, ou são inseridas pela nossa equipe.",
@@ -1345,13 +1313,7 @@
         "groups": {
           "stats": {
             "label": "Para cada partida de Valorant jogada",
-            "items": [
-              "Agentes jogados",
-              "Abates, mortes e assistências",
-              "Dano",
-              "Economia e equipamento",
-              "Posições no mapa"
-            ]
+            "items": ["Agentes jogados", "Abates, mortes e assistências", "Dano", "Economia e equipamento", "Posições no mapa"]
           },
           "league": {
             "label": "Para cada partida de League of Legends jogada",
@@ -1374,11 +1336,7 @@
         "groups": {
           "content": {
             "label": "O que você publica",
-            "items": [
-              "Mensagens do fórum",
-              "Reações",
-              "Palpites e grupos do Pick'em"
-            ]
+            "items": ["Mensagens do fórum", "Reações", "Palpites e grupos do Pick'em"]
           }
         },
         "source": "Você.",

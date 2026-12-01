@@ -50,7 +50,6 @@ type PressureState = {
 };
 
 declare global {
-  // eslint-disable-next-line no-var
   var __gcsOpenDataPressure: PressureState | undefined;
 }
 

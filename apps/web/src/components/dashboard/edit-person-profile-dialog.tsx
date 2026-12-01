@@ -18,7 +18,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { FormField } from "@/components/admin/form-field";
 import { CountrySelect } from "@/components/admin/country-select";
 import { TagsInput } from "@/components/admin/tags-input";
-import { getPersonProfileForOrganization, updatePersonProfileForOrganization, uploadPersonPhotoForOrganization, type OrgPersonProfileFieldErrors } from "@/actions/dashboard-organizations";
+import {
+  getPersonProfileForOrganization,
+  updatePersonProfileForOrganization,
+  uploadPersonPhotoForOrganization,
+  type OrgPersonProfileFieldErrors,
+} from "@/actions/dashboard-organizations";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 import { PersonPhotoDialog } from "@/components/change-request/person-photo-dialog";
 import type { PhotoConsent } from "@/lib/change-request-fields";
@@ -36,7 +41,17 @@ const PRONOUN_VALUES = ["0", "1", "2"] as const;
  * rather than a full page: this is opened from a member row, not its own
  * route (no dashboard page lists people outside the org roster).
  */
-export function EditPersonProfileDialog({ organizationId, personId, handle, onSaved }: { organizationId: number; personId: number; handle: string; onSaved: (handle: string) => void }) {
+export function EditPersonProfileDialog({
+  organizationId,
+  personId,
+  handle,
+  onSaved,
+}: {
+  organizationId: number;
+  personId: number;
+  handle: string;
+  onSaved: (handle: string) => void;
+}) {
   const game = useGame();
   const t = useTranslations("dashboard.members");
   const [open, setOpen] = useState(false);
@@ -91,7 +106,7 @@ export function EditPersonProfileDialog({ organizationId, personId, handle, onSa
       setPhotoUrl(profile.photoUrl);
       setLoading(false);
     });
-  }, [open, organizationId, personId]);
+  }, [game, open, organizationId, personId]);
 
   function handleSave() {
     setFieldErrors({});
@@ -165,7 +180,15 @@ export function EditPersonProfileDialog({ organizationId, personId, handle, onSa
                 <FormField label={t("editProfilePhotoLabel")} htmlFor="edit-person-photo" hint={t("editProfilePhotoNotes")} error={err("photo")}>
                   <div className="flex items-center gap-3">
                     <OrgLogoTile name={editHandle || handle} logoUrl={photoPreview ?? photoUrl} className="size-20 rounded-lg border text-xl" />
-                    <Button id="edit-person-photo" type="button" variant="outline" size="sm" disabled={isPending} onClick={() => setPhotoDialogOpen(true)} aria-invalid={!!fieldErrors.photo}>
+                    <Button
+                      id="edit-person-photo"
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={isPending}
+                      onClick={() => setPhotoDialogOpen(true)}
+                      aria-invalid={!!fieldErrors.photo}
+                    >
                       {photoPreview || photoUrl ? t("editProfilePhotoReplace") : t("editProfilePhotoChoose")}
                     </Button>
                   </div>
@@ -194,7 +217,12 @@ export function EditPersonProfileDialog({ organizationId, personId, handle, onSa
                   </FormField>
                   <FormField label={t("editProfilePronounsLabel")} htmlFor="edit-person-pronouns" error={err("pronouns")}>
                     <Select
-                      items={{ none: t("editProfilePronounsNone"), [PRONOUN_VALUES[0]]: t("editProfilePronounFeminine"), [PRONOUN_VALUES[1]]: t("editProfilePronounMasculine"), [PRONOUN_VALUES[2]]: t("editProfilePronounNeutral") }}
+                      items={{
+                        none: t("editProfilePronounsNone"),
+                        [PRONOUN_VALUES[0]]: t("editProfilePronounFeminine"),
+                        [PRONOUN_VALUES[1]]: t("editProfilePronounMasculine"),
+                        [PRONOUN_VALUES[2]]: t("editProfilePronounNeutral"),
+                      }}
                       value={pronouns || "none"}
                       onValueChange={(v) => setPronouns(v && v !== "none" ? v : "")}
                     >
@@ -217,11 +245,22 @@ export function EditPersonProfileDialog({ organizationId, personId, handle, onSa
                 <div className="grid grid-cols-2 gap-3">
                   {gameHasVlr(game) && (
                     <FormField label={t("editProfileVlrIdLabel")} htmlFor="edit-person-vlr-id" error={err("vlrId")}>
-                      <Input id="edit-person-vlr-id" inputMode="numeric" value={vlrId} onChange={(e) => setVlrId(e.target.value)} aria-invalid={!!fieldErrors.vlrId} />
+                      <Input
+                        id="edit-person-vlr-id"
+                        inputMode="numeric"
+                        value={vlrId}
+                        onChange={(e) => setVlrId(e.target.value)}
+                        aria-invalid={!!fieldErrors.vlrId}
+                      />
                     </FormField>
                   )}
                   <FormField label={t("editProfileLiquipediaLabel")} htmlFor="edit-person-liquipedia" error={err("liquipediaLink")}>
-                    <Input id="edit-person-liquipedia" value={liquipediaLink} onChange={(e) => setLiquipediaLink(e.target.value)} aria-invalid={!!fieldErrors.liquipediaLink} />
+                    <Input
+                      id="edit-person-liquipedia"
+                      value={liquipediaLink}
+                      onChange={(e) => setLiquipediaLink(e.target.value)}
+                      aria-invalid={!!fieldErrors.liquipediaLink}
+                    />
                   </FormField>
                 </div>
 

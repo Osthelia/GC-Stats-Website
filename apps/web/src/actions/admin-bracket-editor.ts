@@ -79,8 +79,16 @@ export async function generateBracketFromTemplate(game: GameSlug, input: Generat
   // Build the containers this format needs, get their real ids, then hand
   // the id map to the generator/repository — same shared function whether
   // this graph comes from a template or (eventually) the visual editor.
-  async function makeContainer(name: string, containerType: "bracket" | "group" | "set" = "bracket", config: Record<string, unknown> = {}, parentId: number | null = null) {
-    const [row] = await db.insert(stageContainers).values({ stageId: input.stageId, name, containerType, parentId, config, displayOrder: nextContainerDisplayOrder(game, input.stageId) }).returning({ id: stageContainers.id });
+  async function makeContainer(
+    name: string,
+    containerType: "bracket" | "group" | "set" = "bracket",
+    config: Record<string, unknown> = {},
+    parentId: number | null = null,
+  ) {
+    const [row] = await db
+      .insert(stageContainers)
+      .values({ stageId: input.stageId, name, containerType, parentId, config, displayOrder: nextContainerDisplayOrder(game, input.stageId) })
+      .returning({ id: stageContainers.id });
     if (!row) throw new Error("container insert failed");
     return row.id;
   }
@@ -106,7 +114,14 @@ export async function generateBracketFromTemplate(game: GameSlug, input: Generat
     const gfId = await makeContainer("Grand Final", "bracket", {}, setId);
     containerIdMap = { upper: upperId, lower: lowerId, gf: gfId };
     tierByContainerId = { upper: "upper", lower: "lower" };
-    graph = generateDoubleElimination({ upperContainerId: "upper", lowerContainerId: "lower", grandFinalContainerId: "gf", entrantCount, bestOf: input.bestOf, grandFinalBestOf: input.grandFinalBestOf });
+    graph = generateDoubleElimination({
+      upperContainerId: "upper",
+      lowerContainerId: "lower",
+      grandFinalContainerId: "gf",
+      entrantCount,
+      bestOf: input.bestOf,
+      grandFinalBestOf: input.grandFinalBestOf,
+    });
   } else if (input.format === "triple_elimination") {
     // Sequential — same reasoning as double elimination above, this is the
     // format where the bug actually surfaced (Middle/Lower swapped).
@@ -198,7 +213,15 @@ export async function generateBracketFromTemplate(game: GameSlug, input: Generat
 async function resolveSeedSlots(game: GameSlug, containerIds: number[]): Promise<void> {
   const { matches, matchSeeds } = gameTables(game);
   const insertedMatches = await db.select().from(matches).where(inArray(matches.containerId, containerIds));
-  const insertedSeeds = await db.select().from(matchSeeds).where(inArray(matchSeeds.matchId, insertedMatches.map((m) => m.id)));
+  const insertedSeeds = await db
+    .select()
+    .from(matchSeeds)
+    .where(
+      inArray(
+        matchSeeds.matchId,
+        insertedMatches.map((m) => m.id),
+      ),
+    );
   for (const seedRow of insertedSeeds) {
     if (seedRow.sourceType !== "seed") continue;
     const entrantId = (seedRow.sourceRef as { seed: number }).seed;
@@ -209,7 +232,15 @@ async function resolveSeedSlots(game: GameSlug, containerIds: number[]): Promise
 }
 
 export type GroupMatchSlots = { entrantAId: number | null; entrantBId: number | null };
-export type AddGroupMatchInput = GroupMatchSlots & { stageId: number; containerId: number; round: string; bestOf: string; scheduledAt: string | null; /** Optional, the same for every match. Empty means no patch. */ patch?: string; force?: boolean };
+export type AddGroupMatchInput = GroupMatchSlots & {
+  stageId: number;
+  containerId: number;
+  round: string;
+  bestOf: string;
+  scheduledAt: string | null;
+  /** Optional, the same for every match. Empty means no patch. */ patch?: string;
+  force?: boolean;
+};
 export type AddGroupMatchField = "container" | "round" | "bestOf" | "scheduledAt" | "patch" | "entrantAId" | "entrantBId";
 export type AddGroupMatchFieldErrors = Partial<Record<AddGroupMatchField, string>>;
 export type AddGroupMatchResult = { ok: true } | { ok: false; fieldErrors: AddGroupMatchFieldErrors };
@@ -243,9 +274,15 @@ async function recordsBeforeRound(game: GameSlug, containerId: number, round: nu
 }
 
 /** Validates and inserts matches that share a round, best of and date in a group container. A Swiss match is named "Round X (W-L)" from the record of its teams. */
-async function insertGroupMatches(game: GameSlug, input: Omit<AddGroupMatchInput, "entrantAId" | "entrantBId"> & { matches: GroupMatchSlots[] }): Promise<AddGroupMatchesResult> {
+async function insertGroupMatches(
+  game: GameSlug,
+  input: Omit<AddGroupMatchInput, "entrantAId" | "entrantBId"> & { matches: GroupMatchSlots[] },
+): Promise<AddGroupMatchesResult> {
   const { stages, stageContainers, matches, entrants } = gameTables(game);
-  const fail = (fieldErrors: AddGroupMatchFieldErrors, rowErrors: Record<number, Pick<AddGroupMatchFieldErrors, "entrantAId" | "entrantBId">> = {}): AddGroupMatchesResult => ({ ok: false, fieldErrors, rowErrors });
+  const fail = (
+    fieldErrors: AddGroupMatchFieldErrors,
+    rowErrors: Record<number, Pick<AddGroupMatchFieldErrors, "entrantAId" | "entrantBId">> = {},
+  ): AddGroupMatchesResult => ({ ok: false, fieldErrors, rowErrors });
 
   const [row] = await db
     .select({ container: stageContainers, tournamentId: stages.tournamentId })
@@ -284,7 +321,8 @@ async function insertGroupMatches(game: GameSlug, input: Omit<AddGroupMatchInput
 
   const tournamentEntrants = await db.select({ id: entrants.id }).from(entrants).where(eq(entrants.tournamentId, row.tournamentId));
   const validIds = new Set(tournamentEntrants.map((e) => e.id));
-  const records = isSwiss && !fieldErrors.round ? await recordsBeforeRound(game, input.containerId, round) : new Map<number, { wins: number; losses: number }>();
+  const records =
+    isSwiss && !fieldErrors.round ? await recordsBeforeRound(game, input.containerId, round) : new Map<number, { wins: number; losses: number }>();
 
   const rowErrors: Record<number, Pick<AddGroupMatchFieldErrors, "entrantAId" | "entrantBId">> = {};
   const labels: (string | null)[] = [];
@@ -312,7 +350,17 @@ async function insertGroupMatches(game: GameSlug, input: Omit<AddGroupMatchInput
   if (Object.keys(fieldErrors).length > 0 || Object.keys(rowErrors).length > 0) return fail(fieldErrors, rowErrors);
 
   await db.insert(matches).values(
-    input.matches.map((m, i) => ({ containerId: input.containerId, round, bestOf, status: "pending" as const, scheduledAt, patch: patch || null, label: labels[i], entrantAId: m.entrantAId, entrantBId: m.entrantBId }))
+    input.matches.map((m, i) => ({
+      containerId: input.containerId,
+      round,
+      bestOf,
+      status: "pending" as const,
+      scheduledAt,
+      patch: patch || null,
+      label: labels[i],
+      entrantAId: m.entrantAId,
+      entrantBId: m.entrantBId,
+    })),
   );
   if (gameHasDataDragon(game) && patch) after(() => ensurePatchCatalog(patch));
   return { ok: true, count: input.matches.length };
@@ -342,7 +390,11 @@ export async function resetContainer(game: GameSlug, containerId: number, stageI
   const { stageContainers, matches, groupEntries } = gameTables(game);
   await requireTournamentsActor(game);
 
-  const [container] = await db.select({ id: stageContainers.id }).from(stageContainers).where(and(eq(stageContainers.id, containerId), eq(stageContainers.stageId, stageId))).limit(1);
+  const [container] = await db
+    .select({ id: stageContainers.id })
+    .from(stageContainers)
+    .where(and(eq(stageContainers.id, containerId), eq(stageContainers.stageId, stageId)))
+    .limit(1);
   if (!container) return { ok: false, error: "notFound" };
 
   const containerMatches = await db.select().from(matches).where(eq(matches.containerId, containerId));
@@ -572,7 +624,10 @@ export async function saveBracketInPlace(game: GameSlug, input: SaveManualGraphI
       if (!row) throw new Error(`saveBracketInPlace: insert of match "${m.id}" returned no row`);
       idMap.set(m.id, row.id);
       const seeds: (typeof matchSeeds.$inferInsert)[] = [];
-      for (const [slot, source] of [["a", m.slotA], ["b", m.slotB]] as const) {
+      for (const [slot, source] of [
+        ["a", m.slotA],
+        ["b", m.slotB],
+      ] as const) {
         if (source.type === "entrant") seeds.push({ matchId: row.id, slot, sourceType: "seed", sourceRef: { seed: source.entrantId } });
         if (source.type === "bye") seeds.push({ matchId: row.id, slot, sourceType: "bye", sourceRef: {} });
       }
@@ -615,11 +670,19 @@ export async function saveBracketInPlace(game: GameSlug, input: SaveManualGraphI
         else patch.entrantBId = entrantId;
       }
 
-      await tx.update(matches).set({ round: m.round, displayOrder: m.displayOrder, label: m.label, bestOf: m.bestOf, ...patch }).where(eq(matches.id, row.id));
+      await tx
+        .update(matches)
+        .set({ round: m.round, displayOrder: m.displayOrder, label: m.label, bestOf: m.bestOf, ...patch })
+        .where(eq(matches.id, row.id));
     }
 
     const goneEdgeIds = edgeRows
-      .filter((e) => !newEdgeKeys.has(edgeKey(e.fromMatchId, e.fromResult, e.toMatchId, e.toSlot)) && keptIds.has(String(e.toMatchId)) && keptIds.has(String(e.fromMatchId)))
+      .filter(
+        (e) =>
+          !newEdgeKeys.has(edgeKey(e.fromMatchId, e.fromResult, e.toMatchId, e.toSlot)) &&
+          keptIds.has(String(e.toMatchId)) &&
+          keptIds.has(String(e.fromMatchId)),
+      )
       .map((e) => e.id);
     if (goneEdgeIds.length > 0) await tx.delete(bracketEdges).where(inArray(bracketEdges.id, goneEdgeIds));
 
@@ -637,7 +700,10 @@ export async function saveBracketInPlace(game: GameSlug, input: SaveManualGraphI
       const loserId = source.winnerId === source.entrantAId ? source.entrantBId : source.entrantAId;
       const entrantId = e.fromResult === "winner" ? source.winnerId : loserId;
       if (entrantId === null) continue;
-      await tx.update(matches).set(e.toSlot === "a" ? { entrantAId: entrantId } : { entrantBId: entrantId }).where(eq(matches.id, toId));
+      await tx
+        .update(matches)
+        .set(e.toSlot === "a" ? { entrantAId: entrantId } : { entrantBId: entrantId })
+        .where(eq(matches.id, toId));
     }
   });
 
@@ -659,7 +725,13 @@ export type SetRoundScheduledAtResult = { ok: true; count: number } | { ok: fals
  * saved yet in the visual editor has no rows to update — `count` reports
  * how many were actually touched so the UI can surface that).
  */
-export async function setRoundScheduledAt(game: GameSlug, containerId: number, stageId: number, round: number, scheduledAtIso: string | null): Promise<SetRoundScheduledAtResult> {
+export async function setRoundScheduledAt(
+  game: GameSlug,
+  containerId: number,
+  stageId: number,
+  round: number,
+  scheduledAtIso: string | null,
+): Promise<SetRoundScheduledAtResult> {
   const { stageContainers, matches } = gameTables(game);
   await requireTournamentsActor(game);
 
@@ -671,7 +743,11 @@ export async function setRoundScheduledAt(game: GameSlug, containerId: number, s
     if (!scheduledAt) return { ok: false, error: "invalidDate" };
   }
 
-  const [container] = await db.select({ id: stageContainers.id }).from(stageContainers).where(and(eq(stageContainers.id, containerId), eq(stageContainers.stageId, stageId))).limit(1);
+  const [container] = await db
+    .select({ id: stageContainers.id })
+    .from(stageContainers)
+    .where(and(eq(stageContainers.id, containerId), eq(stageContainers.stageId, stageId)))
+    .limit(1);
   if (!container) return { ok: false, error: "containerNotFound" };
 
   const updated = await db

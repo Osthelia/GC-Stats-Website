@@ -20,8 +20,7 @@ import { planLiquipediaImport } from "@/lib/liquipedia-import";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export type LiquipediaImportResult =
-  | { ok: true; created: number; upToDate: number; alreadyPending: number; noPage: string[] }
-  | { ok: false; error: "invalid" | "unreachable" | "busy" };
+  { ok: true; created: number; upToDate: number; alreadyPending: number; noPage: string[] } | { ok: false; error: "invalid" | "unreachable" | "busy" };
 
 // Tournaments being imported right now, so a double submit cannot plan twice before the first insert.
 const runningImports = new Set<number>();
@@ -56,10 +55,22 @@ async function runImport(game: GameSlug, tournamentId: number, userId: string): 
       for (const proposal of plan.proposals) {
         const [row] = await tx
           .insert(changeRequests)
-          .values({ subjectType: proposal.subjectType, subjectId: proposal.subjectId, requestedBy: null, reason: `${proposal.reason} (requested by ${requesterName}, from tournament ${tournament?.name ?? tournamentId})`, status: "pending" })
+          .values({
+            subjectType: proposal.subjectType,
+            subjectId: proposal.subjectId,
+            requestedBy: null,
+            reason: `${proposal.reason} (requested by ${requesterName}, from tournament ${tournament?.name ?? tournamentId})`,
+            status: "pending",
+          })
           .returning({ id: changeRequests.id });
         await tx.insert(changeRequestItems).values(
-          proposal.items.map((item) => ({ changeRequestId: row!.id, field: item.field, oldValue: item.oldValue, newValue: item.newValue, status: "pending" }))
+          proposal.items.map((item) => ({
+            changeRequestId: row!.id,
+            field: item.field,
+            oldValue: item.oldValue,
+            newValue: item.newValue,
+            status: "pending",
+          })),
         );
       }
     });

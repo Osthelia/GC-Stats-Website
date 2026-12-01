@@ -46,11 +46,18 @@ function today() {
   return new Date().toISOString().slice(0, 10);
 }
 
-const roleItemsFor = (t: ReturnType<typeof useTranslations>) =>
-  Object.fromEntries(ORGANIZATION_MEMBER_ROLES.map((r) => [r, t(`role.${r}` as "role.owner")]));
+const roleItemsFor = (t: ReturnType<typeof useTranslations>) => Object.fromEntries(ORGANIZATION_MEMBER_ROLES.map((r) => [r, t(`role.${r}` as "role.owner")]));
 
 /** Per-row linked-account control, gated by the separate peopleLinkUser permission, condensed sibling of admin's PlayerLinkedAccountCard (no Card wrapper, this already lives inside one). */
-function LinkedAccountRow({ organizationId, member, onChanged }: { organizationId: number; member: AdminOrganizationMember; onChanged: (linkedUserId: string | null, linkedUsername: string | null) => void }) {
+function LinkedAccountRow({
+  organizationId,
+  member,
+  onChanged,
+}: {
+  organizationId: number;
+  member: AdminOrganizationMember;
+  onChanged: (linkedUserId: string | null, linkedUsername: string | null) => void;
+}) {
   const game = useGame();
   const t = useTranslations("dashboard.members");
   const [isPending, startTransition] = useTransition();
@@ -201,7 +208,12 @@ function MemberRow({
             )}
           </div>
           {canEditProfile && (
-            <EditPersonProfileDialog organizationId={organizationId} personId={member.personId} handle={member.handle} onSaved={(newHandle) => onSaved({ ...member, handle: newHandle })} />
+            <EditPersonProfileDialog
+              organizationId={organizationId}
+              personId={member.personId}
+              handle={member.handle}
+              onSaved={(newHandle) => onSaved({ ...member, handle: newHandle })}
+            />
           )}
         </div>
 
@@ -266,7 +278,13 @@ function MemberRow({
                 t("save")
               )}
             </Button>
-            <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setDeleteConfirmOpen(true)} className="text-destructive hover:text-destructive">
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={isPending}
+              onClick={() => setDeleteConfirmOpen(true)}
+              className="text-destructive hover:text-destructive"
+            >
               {t("memberDelete")}
             </Button>
           </div>
@@ -463,7 +481,16 @@ export function OrgMembersPanel({
           {current.length > 0 && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {current.map((m) => (
-                <MemberRow key={m.membershipId} organizationId={organizationId} canManage={canManage} canLinkUser={canLinkUser} canEditProfile={canEditProfile} member={m} onSaved={handleRowSaved} onDeleted={handleRowDeleted} />
+                <MemberRow
+                  key={m.membershipId}
+                  organizationId={organizationId}
+                  canManage={canManage}
+                  canLinkUser={canLinkUser}
+                  canEditProfile={canEditProfile}
+                  member={m}
+                  onSaved={handleRowSaved}
+                  onDeleted={handleRowDeleted}
+                />
               ))}
             </div>
           )}
@@ -473,12 +500,20 @@ export function OrgMembersPanel({
               <p className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">{t("memberHistoryTitle")}</p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {past.map((m) => (
-                  <MemberRow key={m.membershipId} organizationId={organizationId} canManage={canManage} canLinkUser={canLinkUser} canEditProfile={canEditProfile} member={m} onSaved={handleRowSaved} onDeleted={handleRowDeleted} />
+                  <MemberRow
+                    key={m.membershipId}
+                    organizationId={organizationId}
+                    canManage={canManage}
+                    canLinkUser={canLinkUser}
+                    canEditProfile={canEditProfile}
+                    member={m}
+                    onSaved={handleRowSaved}
+                    onDeleted={handleRowDeleted}
+                  />
                 ))}
               </div>
             </div>
           )}
-
         </CardContent>
       </Card>
     </div>

@@ -32,7 +32,7 @@ export type OrgActivityLogRow = {
 function organizationScope(organizationId: number) {
   return or(
     and(eq(activityLog.subjectType, "organization"), eq(activityLog.subjectId, String(organizationId))),
-    sql`(${activityLog.properties}->>'organizationId') = ${String(organizationId)}`
+    sql`(${activityLog.properties}->>'organizationId') = ${String(organizationId)}`,
   );
 }
 
@@ -41,7 +41,10 @@ function actorIdOf(properties: unknown): string | null {
   return typeof id === "string" ? id : null;
 }
 
-export async function listOrganizationActivityLog(organizationId: number, opts: { q: string; subject: string; event: string; page: number }): Promise<{ rows: OrgActivityLogRow[]; total: number }> {
+export async function listOrganizationActivityLog(
+  organizationId: number,
+  opts: { q: string; subject: string; event: string; page: number },
+): Promise<{ rows: OrgActivityLogRow[]; total: number }> {
   const { q, subject, event, page } = opts;
 
   const conditions = [organizationScope(organizationId)];
@@ -58,7 +61,10 @@ export async function listOrganizationActivityLog(organizationId: number, opts: 
       .orderBy(desc(activityLog.createdAt), desc(activityLog.id))
       .limit(ORG_ACTIVITY_LOG_PAGE_SIZE)
       .offset((page - 1) * ORG_ACTIVITY_LOG_PAGE_SIZE),
-    db.select({ count: sql<number>`count(*)::int` }).from(activityLog).where(where),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(activityLog)
+      .where(where),
   ]);
 
   const actorIds = [...new Set(rows.map((r) => actorIdOf(r.properties)).filter((id): id is string => !!id))];
@@ -88,7 +94,13 @@ export async function getOrganizationActivityLogFilterOptions(organizationId: nu
     db.selectDistinct({ event: activityLog.event }).from(activityLog).where(where),
   ]);
   return {
-    subjects: subjectRows.map((r) => r.subjectType).filter((v): v is string => !!v).sort(),
-    events: eventRows.map((r) => r.event).filter((v): v is string => !!v).sort(),
+    subjects: subjectRows
+      .map((r) => r.subjectType)
+      .filter((v): v is string => !!v)
+      .sort(),
+    events: eventRows
+      .map((r) => r.event)
+      .filter((v): v is string => !!v)
+      .sort(),
   };
 }

@@ -36,8 +36,8 @@ async function deactivateInactiveEntitiesForGame(game: GameSlug): Promise<string
           select max(m.scheduled_at) from ${gameTables(game).matches} m
           join ${gameTables(game).entrants} e on e.id in (m.entrant_a_id, m.entrant_b_id)
           where e.team_id = ${teams.id} and m.status = 'completed'
-        ) < ${cutoffIso}`
-      )
+        ) < ${cutoffIso}`,
+      ),
     )
     .returning({ id: teams.id });
 
@@ -81,8 +81,8 @@ async function deactivateInactiveEntitiesForGame(game: GameSlug): Promise<string
         sql`not exists (
           select 1 from ${gameTables(game).productionCredits} pc ${creditTournamentJoins}
           where pc.person_id = ${personProfiles.personId} and t.end_date >= ${cutoffDate}::date
-        )`
-      )
+        )`,
+      ),
     )
     .returning({ id: personProfiles.personId });
 

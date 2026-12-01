@@ -87,8 +87,9 @@ export async function fetchMapData(game: GameSlug, mapId: number, options: Fetch
   }
 
   const known = await findPersonIdsByPuuids(
-    game, playerRefs.map((p) => p.puuid),
-    riotClient
+    game,
+    playerRefs.map((p) => p.puuid),
+    riotClient,
   );
 
   const missing = findMissingPuuids(playerRefs, known, new Map(), content);
@@ -102,7 +103,9 @@ export async function fetchMapData(game: GameSlug, mapId: number, options: Fetch
     const rosters = (["Red", "Blue"] as const).map((color) => ({
       color,
       score: match.teams.find((t) => t.teamId === color)?.roundsWon ?? null,
-      players: playerRefs.filter((p) => p.teamId === color).map((p) => ({ displayName: `${p.gameName}#${p.tagLine}`, agentName: resolveAgentName(content, p.characterId) })),
+      players: playerRefs
+        .filter((p) => p.teamId === color)
+        .map((p) => ({ displayName: `${p.gameName}#${p.tagLine}`, agentName: resolveAgentName(content, p.characterId) })),
     }));
     return { ok: false, error: { kind: "teamColorAmbiguous", rosters, suggested: side?.color ?? null } };
   }

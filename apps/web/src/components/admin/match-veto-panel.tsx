@@ -40,15 +40,13 @@ function defaultTypesForBestOf(bestOf: number): ActionType[] {
 
 function buildInitialRows(initial: AdminVetoRow[], bestOf: number): RowState[] {
   if (initial.length > 0) {
-    const rows = initial.map(
-      (v): RowState => ({
-        entrantId: String(v.entrantId),
-        mapName: v.mapName,
-        type: v.type,
-        side: v.side ?? "none",
-        sidePickedBy: v.sidePickedByEntrantId !== null ? String(v.sidePickedByEntrantId) : NONE,
-      })
-    );
+    const rows = initial.map((v): RowState => ({
+      entrantId: String(v.entrantId),
+      mapName: v.mapName,
+      type: v.type,
+      side: v.side ?? "none",
+      sidePickedBy: v.sidePickedByEntrantId !== null ? String(v.sidePickedByEntrantId) : NONE,
+    }));
     while (rows.length < VETO_SLOTS) rows.push(emptyRow());
     return rows.slice(0, VETO_SLOTS);
   }
@@ -75,7 +73,12 @@ export function MatchVetoPanel({
   const [firstTeam, setFirstTeam] = useState<string>(match.entrantAId !== null ? String(match.entrantAId) : NONE);
 
   const canEditVeto = match.entrantAId !== null && match.entrantBId !== null;
-  const otherTeam = match.entrantAId !== null && match.entrantBId !== null ? (String(match.entrantAId) === firstTeam ? String(match.entrantBId) : String(match.entrantAId)) : NONE;
+  const otherTeam =
+    match.entrantAId !== null && match.entrantBId !== null
+      ? String(match.entrantAId) === firstTeam
+        ? String(match.entrantBId)
+        : String(match.entrantAId)
+      : NONE;
 
   const entrantOptions = useMemo(() => {
     if (match.entrantAId === null || match.entrantBId === null) return [];
@@ -97,7 +100,7 @@ export function MatchVetoPanel({
         }
         if ("entrantId" in patch || "type" in patch) next.sidePickedBy = autoSidePicker(next);
         return next;
-      })
+      }),
     );
   }
 
@@ -114,7 +117,7 @@ export function MatchVetoPanel({
       prev.map((row, i) => {
         const next = { ...row, entrantId: i % 2 === 0 ? firstTeam : otherTeam };
         return { ...next, sidePickedBy: autoSidePicker(next) };
-      })
+      }),
     );
   }
 
@@ -250,7 +253,11 @@ export function MatchVetoPanel({
                     </SelectContent>
                   </Select>
 
-                  <Select items={entrantItems} value={bo1DeciderLocked ? row.entrantId : row.sidePickedBy} onValueChange={(v) => v && updateRow(index, { sidePickedBy: v })}>
+                  <Select
+                    items={entrantItems}
+                    value={bo1DeciderLocked ? row.entrantId : row.sidePickedBy}
+                    onValueChange={(v) => v && updateRow(index, { sidePickedBy: v })}
+                  >
                     <SelectTrigger className="w-full text-xs" disabled={sideDisabled || bo1DeciderLocked}>
                       <SelectValue placeholder={t("teamNone")} />
                     </SelectTrigger>

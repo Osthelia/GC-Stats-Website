@@ -24,5 +24,16 @@ export default async function DashboardAuthorNewNewsPage({ params }: { params: P
   await requireAuthorAccess(locale as AppLocale);
   const languages = await listActiveNewsLanguages();
 
-  return <NewsEditorForm organizationId={null} article={null} messages={[]} languages={languages} canEdit canPublish={false} canDelete={false} listHref="/dashboard/author" />;
+  return (
+    <NewsEditorForm
+      organizationId={null}
+      article={null}
+      messages={[]}
+      languages={languages}
+      canEdit
+      canPublish={false}
+      canDelete={false}
+      listHref="/dashboard/author"
+    />
+  );
 }

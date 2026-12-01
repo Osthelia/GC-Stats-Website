@@ -28,7 +28,15 @@ function permissionKey(name: string): string {
  * role system (a /dashboard not built yet, see SUIVI.MD) could ever grant
  * its members — mirrors V1's Publisher max_permissions editor.
  */
-export function OrganizationAccessPanel({ organizationId, initialMaxPermissions, canManage }: { organizationId: number; initialMaxPermissions: string[]; canManage: boolean }) {
+export function OrganizationAccessPanel({
+  organizationId,
+  initialMaxPermissions,
+  canManage,
+}: {
+  organizationId: number;
+  initialMaxPermissions: string[];
+  canManage: boolean;
+}) {
   const t = useTranslations("admin.organizations.edit");
   const [selected, setSelected] = useState<Set<string>>(() => new Set(initialMaxPermissions));
   const [isPending, startTransition] = useTransition();

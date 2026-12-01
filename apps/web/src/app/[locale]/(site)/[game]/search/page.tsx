@@ -8,11 +8,7 @@
 
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link, getPathname } from "@/i18n/navigation";
-import {
-  searchGlobal,
-  type SearchResultItem,
-  type SearchResultType,
-} from "@/lib/search";
+import { searchGlobal, type SearchResultItem, type SearchResultType } from "@/lib/search";
 import { CountryBadge } from "@/components/team/country-badge";
 import { FilterPill, SortPill } from "@/components/filters/filter-pill";
 import { ListPagination } from "@/components/filters/list-pagination";
@@ -23,12 +19,7 @@ import { gameFromParams } from "@/lib/game";
 
 export const generateMetadata = staticTitleMetadata("searchPage.title");
 
-const TYPE_ORDER: SearchResultType[] = [
-  "team",
-  "player",
-  "tournament",
-  "organization",
-];
+const TYPE_ORDER: SearchResultType[] = ["team", "player", "tournament", "organization"];
 type SortKey = "relevance" | "name" | "popularity";
 const PAGE_SIZE = 20;
 // Same limits as V1's SearchController (perTypeLimit: 50, candidateLimit: 100).
@@ -48,17 +39,11 @@ export default async function SearchPage({
   const tTypes = await getTranslations("globalSearch.type");
   const locale = await getLocale();
 
-  const raw = (v: string | string[] | undefined) =>
-    (Array.isArray(v) ? v[0] : v) ?? "";
+  const raw = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
   const query = raw(params.q).trim();
   const typeFilter = raw(params.type) as SearchResultType | "";
   const sortParam = raw(params.sort);
-  const sort: SortKey =
-    sortParam === "name"
-      ? "name"
-      : sortParam === "popularity"
-        ? "popularity"
-        : "relevance";
+  const sort: SortKey = sortParam === "name" ? "name" : sortParam === "popularity" ? "popularity" : "relevance";
   const page = Math.max(1, Number(raw(params.page)) || 1);
 
   const results =
@@ -75,31 +60,20 @@ export default async function SearchPage({
     tournament: results.tournament.length,
     organization: results.organization.length,
   };
-  const totalCount =
-    counts.team + counts.player + counts.tournament + counts.organization;
+  const totalCount = counts.team + counts.player + counts.tournament + counts.organization;
 
   // Mirrors V1's SearchController: types are flattened together first, then
   // the whole list is sorted once ("relevance" score and "popularity" mix
   // teams, players, tournaments and organizations by rank rather than grouping
   // by type first).
-  const items: SearchResultItem[] = TYPE_ORDER.filter(
-    (type) => !typeFilter || type === typeFilter,
-  )
+  const items: SearchResultItem[] = TYPE_ORDER.filter((type) => !typeFilter || type === typeFilter)
     .flatMap((type) => results[type])
-    .sort((a, b) =>
-      sort === "name"
-        ? a.title.localeCompare(b.title)
-        : sort === "popularity"
-          ? b.popularity - a.popularity
-          : b.score - a.score,
-    );
+    .sort((a, b) => (sort === "name" ? a.title.localeCompare(b.title) : sort === "popularity" ? b.popularity - a.popularity : b.score - a.score));
 
   const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
   const pageItems = items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  const linkFor = (
-    overrides: Partial<{ type: string; sort: string; page: number }>,
-  ) => {
+  const linkFor = (overrides: Partial<{ type: string; sort: string; page: number }>) => {
     const qs = new URLSearchParams();
     if (query) qs.set("q", query);
     const nextType = overrides.type !== undefined ? overrides.type : typeFilter;
@@ -114,63 +88,31 @@ export default async function SearchPage({
   return (
     <div className="mx-auto max-w-[1000px] px-6 py-10">
       <h1 className="mb-1 text-2xl font-black text-neutral-50">{t("title")}</h1>
-      <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">
-        {query.length >= 2 ? t("resultsFor", { query }) : t("typeAhead")}
-      </p>
+      <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">{query.length >= 2 ? t("resultsFor", { query }) : t("typeAhead")}</p>
 
       <form
         action={getPathname({ href: `/${game}/search`, locale })}
         method="GET"
         className="mb-6 flex h-11 items-center gap-2 rounded-[10px] border border-neutral-800 bg-[var(--gcs-surface)] px-4"
       >
-        <SearchQueryField
-          name="q"
-          defaultValue={query}
-          placeholder={t("placeholder")}
-          clearLabel={t("clear")}
-        />
+        <SearchQueryField name="q" defaultValue={query} placeholder={t("placeholder")} clearLabel={t("clear")} />
       </form>
 
       {query.length >= 2 && (
         <>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-1.5">
-              <FilterPill
-                href={linkFor({ type: "", page: 1 })}
-                active={!typeFilter}
-                label={t("filterAll")}
-                count={totalCount}
-              />
+              <FilterPill href={linkFor({ type: "", page: 1 })} active={!typeFilter} label={t("filterAll")} count={totalCount} />
               {TYPE_ORDER.map((type) => (
-                <FilterPill
-                  key={type}
-                  href={linkFor({ type, page: 1 })}
-                  active={typeFilter === type}
-                  label={tTypes(type)}
-                  count={counts[type]}
-                />
+                <FilterPill key={type} href={linkFor({ type, page: 1 })} active={typeFilter === type} label={tTypes(type)} count={counts[type]} />
               ))}
             </div>
 
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-semibold text-[var(--gcs-text-tertiary)]">
-                {t("sortLabel")}
-              </span>
-              <SortPill
-                href={linkFor({ sort: "relevance", page: 1 })}
-                active={sort === "relevance"}
-                label={t("sortRelevance")}
-              />
-              <SortPill
-                href={linkFor({ sort: "name", page: 1 })}
-                active={sort === "name"}
-                label={t("sortName")}
-              />
-              <SortPill
-                href={linkFor({ sort: "popularity", page: 1 })}
-                active={sort === "popularity"}
-                label={t("sortPopularity")}
-              />
+              <span className="text-xs font-semibold text-[var(--gcs-text-tertiary)]">{t("sortLabel")}</span>
+              <SortPill href={linkFor({ sort: "relevance", page: 1 })} active={sort === "relevance"} label={t("sortRelevance")} />
+              <SortPill href={linkFor({ sort: "name", page: 1 })} active={sort === "name"} label={t("sortName")} />
+              <SortPill href={linkFor({ sort: "popularity", page: 1 })} active={sort === "popularity"} label={t("sortPopularity")} />
             </div>
           </div>
 
@@ -180,9 +122,7 @@ export default async function SearchPage({
             </p>
           ) : (
             <>
-              <p className="mb-2 text-xs text-[var(--gcs-text-tertiary)]">
-                {t("resultsCount", { count: items.length })}
-              </p>
+              <p className="mb-2 text-xs text-[var(--gcs-text-tertiary)]">{t("resultsCount", { count: items.length })}</p>
               <div className="overflow-hidden rounded-xl border border-neutral-800">
                 {pageItems.map((item) => (
                   <Link
@@ -207,18 +147,9 @@ export default async function SearchPage({
                       </span>
                     )}
                     <span className="flex min-w-0 flex-1 items-center gap-1.5">
-                      <CountryBadge
-                        code={item.countryCode}
-                        secondaryCode={item.secondaryCountryCode}
-                      />
-                      <span className="truncate font-semibold text-neutral-50">
-                        {item.title}
-                      </span>
-                      {item.subtitle && (
-                        <span className="truncate text-xs text-[var(--gcs-text-tertiary)]">
-                          {item.subtitle}
-                        </span>
-                      )}
+                      <CountryBadge code={item.countryCode} secondaryCode={item.secondaryCountryCode} />
+                      <span className="truncate font-semibold text-neutral-50">{item.title}</span>
+                      {item.subtitle && <span className="truncate text-xs text-[var(--gcs-text-tertiary)]">{item.subtitle}</span>}
                     </span>
                     <span className="flex-none rounded px-1.5 py-0.5 font-mono text-[9px] font-black tracking-widest text-[#e4ae22]/80 uppercase">
                       {tTypes(item.type)}

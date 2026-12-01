@@ -24,52 +24,27 @@ export function SegmentedTrack({ children }: { children: React.ReactNode }) {
   );
 }
 
-const SEGMENT_CLASS =
-  "flex-none whitespace-nowrap rounded-md px-3 py-1.5 text-[11.5px] transition-all duration-200 active:scale-[0.96]";
+const SEGMENT_CLASS = "flex-none whitespace-nowrap rounded-md px-3 py-1.5 text-[11.5px] transition-all duration-200 active:scale-[0.96]";
 
-export function SegmentedLink({
-  href,
-  active,
-  children,
-}: {
-  href: string;
-  active: boolean;
-  children: React.ReactNode;
-}) {
+export function SegmentedLink({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
   return (
     <Link
       href={href}
       className={SEGMENT_CLASS}
-      style={
-        active
-          ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 }
-          : { color: "var(--gcs-text-secondary)", fontWeight: 600 }
-      }
+      style={active ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 } : { color: "var(--gcs-text-secondary)", fontWeight: 600 }}
     >
       {children}
     </Link>
   );
 }
 
-export function SegmentedButton({
-  onClick,
-  active,
-  children,
-}: {
-  onClick: () => void;
-  active: boolean;
-  children: React.ReactNode;
-}) {
+export function SegmentedButton({ onClick, active, children }: { onClick: () => void; active: boolean; children: React.ReactNode }) {
   return (
     <button
       type="button"
       onClick={onClick}
       className={`${SEGMENT_CLASS} ${active ? "" : "hover:-translate-y-0.5 hover:bg-white/5"}`}
-      style={
-        active
-          ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 }
-          : { color: "var(--gcs-text-secondary)", fontWeight: 600 }
-      }
+      style={active ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 } : { color: "var(--gcs-text-secondary)", fontWeight: 600 }}
     >
       {children}
     </button>

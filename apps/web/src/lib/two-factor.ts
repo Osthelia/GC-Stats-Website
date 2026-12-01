@@ -11,7 +11,7 @@
  */
 
 import crypto from "node:crypto";
-import { generateSecret as generateTotpSecret, generate, verify, generateURI } from "otplib";
+import { generateSecret as generateTotpSecret, verify, generateURI } from "otplib";
 import QRCode from "qrcode";
 import { and, eq, lt } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";

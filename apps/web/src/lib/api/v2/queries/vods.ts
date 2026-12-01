@@ -111,7 +111,9 @@ export async function getVodsV2(game: GameSlug, filter: VodsFilter): Promise<Api
 
   const organizationIds = [...new Set(rows.map((r) => r.vods.organizationId).filter((id): id is number => id != null))];
   const [orgRows, logosByOrgId] = await Promise.all([
-    organizationIds.length ? db.select({ id: organizations.id, name: organizations.name }).from(organizations).where(inArray(organizations.id, organizationIds)) : Promise.resolve([]),
+    organizationIds.length
+      ? db.select({ id: organizations.id, name: organizations.name }).from(organizations).where(inArray(organizations.id, organizationIds))
+      : Promise.resolve([]),
     getThemedLogoUrlsBatch("organization", organizationIds),
   ]);
   const orgNameById = new Map(orgRows.map((o) => [o.id, o.name]));
@@ -122,7 +124,11 @@ export async function getVodsV2(game: GameSlug, filter: VodsFilter): Promise<Api
     language_code: r.vods.languageCode,
     map_id: r.vods.mapId,
     organization: r.vods.organizationId
-      ? { id: r.vods.organizationId, name: orgNameById.get(r.vods.organizationId) ?? "", logos: logosByOrgId.get(r.vods.organizationId) ?? { dark: null, light: null } }
+      ? {
+          id: r.vods.organizationId,
+          name: orgNameById.get(r.vods.organizationId) ?? "",
+          logos: logosByOrgId.get(r.vods.organizationId) ?? { dark: null, light: null },
+        }
       : null,
     match: {
       id: r.matches.id,

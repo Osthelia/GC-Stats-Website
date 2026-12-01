@@ -85,7 +85,16 @@ describe("banStepForPickTurn", () => {
 
 describe("draftProblem", () => {
   it("is null for a draft with gaps, skipped bans and unplaced picks", () => {
-    expect(draftProblem({ steps: [{ step: 1, championName: "Ahri" }, { step: 9, championName: "Jinx" }], unplacedPicks: ["Leona"], knownChampions: KNOWN })).toBeNull();
+    expect(
+      draftProblem({
+        steps: [
+          { step: 1, championName: "Ahri" },
+          { step: 9, championName: "Jinx" },
+        ],
+        unplacedPicks: ["Leona"],
+        knownChampions: KNOWN,
+      }),
+    ).toBeNull();
     expect(draftProblem({ steps: [], unplacedPicks: [], knownChampions: KNOWN })).toBeNull();
   });
 
@@ -102,7 +111,7 @@ describe("draftProblem", () => {
         ],
         unplacedPicks: [],
         knownChampions: KNOWN,
-      })
+      }),
     ).toEqual({ kind: "invalidStep", step: 1 });
   });
 
@@ -122,7 +131,7 @@ describe("draftProblem", () => {
         ],
         unplacedPicks: [],
         knownChampions: KNOWN,
-      })
+      }),
     ).toEqual({ kind: "duplicateChampion", championName: "Ahri" });
     expect(draftProblem({ steps: [{ step: 7, championName: "Jinx" }], unplacedPicks: ["Jinx"], knownChampions: KNOWN })).toEqual({
       kind: "duplicateChampion",

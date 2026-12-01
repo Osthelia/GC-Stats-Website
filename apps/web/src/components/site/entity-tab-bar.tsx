@@ -44,8 +44,7 @@ export function EntityTabBar({
       });
     const active = activeRef.current;
     if (active && el.scrollWidth > el.clientWidth) {
-      el.scrollLeft =
-        active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2;
+      el.scrollLeft = active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2;
     }
     update();
     el.addEventListener("scroll", update, { passive: true });
@@ -73,11 +72,7 @@ export function EntityTabBar({
             href={tab.href}
             aria-current={on ? "page" : undefined}
             className={`flex-none whitespace-nowrap rounded-t-lg px-4 py-2.5 text-[13.5px] transition-all duration-200 active:opacity-70 ${on ? "" : "hover:bg-white/5"}`}
-            style={
-              on
-                ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 }
-                : { color: "var(--gcs-text-secondary)", fontWeight: 600 }
-            }
+            style={on ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 } : { color: "var(--gcs-text-secondary)", fontWeight: 600 }}
           >
             {tab.label}
           </Link>

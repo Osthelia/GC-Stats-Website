@@ -24,7 +24,16 @@ import {
   UTILITY_ASSIST_SHARE,
 } from "./constants";
 import { atkWinProb, buildRoundTimeline } from "./win-probability";
-import { RATING_COMPONENTS, type RatingComponent, type RatingKill, type RatingMapInput, type RatingPlayerRecord, type RatingRound, type RatingSide, type WinProbCounts } from "./types";
+import {
+  RATING_COMPONENTS,
+  type RatingComponent,
+  type RatingKill,
+  type RatingMapInput,
+  type RatingPlayerRecord,
+  type RatingRound,
+  type RatingSide,
+  type WinProbCounts,
+} from "./types";
 
 function emptySums(): Record<RatingComponent, number> {
   return Object.fromEntries(RATING_COMPONENTS.map((c) => [c, 0])) as Record<RatingComponent, number>;
@@ -41,7 +50,14 @@ function tradedVictims(kills: RatingKill[], teamById: Map<string, RiotTeamId>): 
   for (const kill of sorted) {
     const victimTeam = teamById.get(kill.victim);
     if (teamById.get(kill.killer!) === victimTeam) continue;
-    const avenged = sorted.some((c) => c.victim === kill.killer && c.timeMs >= kill.timeMs && c.timeMs - kill.timeMs <= TRADE_WINDOW_MS && c.killer !== null && teamById.get(c.killer) === victimTeam);
+    const avenged = sorted.some(
+      (c) =>
+        c.victim === kill.killer &&
+        c.timeMs >= kill.timeMs &&
+        c.timeMs - kill.timeMs <= TRADE_WINDOW_MS &&
+        c.killer !== null &&
+        teamById.get(c.killer) === victimTeam,
+    );
     if (avenged) traded.add(kill);
   }
   return traded;
@@ -70,7 +86,13 @@ export function computeRatingRecords(input: RatingMapInput, winProb: WinProbCoun
   return [...records.values()];
 }
 
-function accumulateRound(round: RatingRound, input: RatingMapInput, winProb: WinProbCounts, teamById: Map<string, RiotTeamId>, records: Map<string, RatingPlayerRecord>): void {
+function accumulateRound(
+  round: RatingRound,
+  input: RatingMapInput,
+  winProb: WinProbCounts,
+  teamById: Map<string, RiotTeamId>,
+  records: Map<string, RatingPlayerRecord>,
+): void {
   const sideOf = (id: string): RatingSide => (teamById.get(id) === round.atkTeam ? "atk" : "def");
   const add = (id: string | null, component: RatingComponent, value: number) => {
     if (!id) return;

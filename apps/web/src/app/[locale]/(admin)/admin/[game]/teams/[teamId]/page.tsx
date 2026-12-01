@@ -36,11 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("title") };
 }
 
-export default async function AdminTeamPage({
-  params,
-}: {
-  params: Promise<{ locale: string; teamId: string; game: string }>;
-}) {
+export default async function AdminTeamPage({ params }: { params: Promise<{ locale: string; teamId: string; game: string }> }) {
   const game = await gameFromParams(params);
   const { locale, teamId } = await params;
   const id = parseEntityId(teamId);
@@ -92,14 +88,7 @@ export default async function AdminTeamPage({
           team={team}
           rightExtra={
             <>
-              <EntityLogoPanel
-                namespace="admin.teams.edit"
-                entityType="team"
-                entityId={team.id}
-                displayName={team.name}
-                entries={logos}
-                canEdit={canEdit}
-              />
+              <EntityLogoPanel namespace="admin.teams.edit" entityType="team" entityId={team.id} displayName={team.name} entries={logos} canEdit={canEdit} />
               <TeamNameHistoryPanel teamId={team.id} initialEntries={nameHistory} />
             </>
           }

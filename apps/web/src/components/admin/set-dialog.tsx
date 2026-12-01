@@ -110,7 +110,11 @@ export function SetDialog({
 
           {!existing && sets.length > 0 && (
             <FormField label={t("fieldParentSet")} htmlFor="set-parent" error={err("parentId")} hint={t("fieldParentSetHint")}>
-              <Select items={{ [ROOT_VALUE]: t("parentSetNone"), ...Object.fromEntries(sets.map((s) => [String(s.id), s.label])) }} value={parentId} onValueChange={(v) => setParentId(String(v))}>
+              <Select
+                items={{ [ROOT_VALUE]: t("parentSetNone"), ...Object.fromEntries(sets.map((s) => [String(s.id), s.label])) }}
+                value={parentId}
+                onValueChange={(v) => setParentId(String(v))}
+              >
                 <SelectTrigger id="set-parent" className="w-full" aria-invalid={!!fieldErrors.parentId}>
                   <SelectValue />
                 </SelectTrigger>

@@ -39,7 +39,13 @@ export function GenerateLegacyShapeForm({ stageId, onGenerated }: { stageId: num
   function handleGenerate() {
     setConfirmOpen(false);
     startTransition(async () => {
-      const result = await generateLegacyBracketShape(game, { stageId, format, bestOf: Number(bestOf), grandFinalBestOf: Number(grandFinalBestOf), slotCount: parsedSlotCount });
+      const result = await generateLegacyBracketShape(game, {
+        stageId,
+        format,
+        bestOf: Number(bestOf),
+        grandFinalBestOf: Number(grandFinalBestOf),
+        slotCount: parsedSlotCount,
+      });
       if (!result.ok) {
         toast.error(t(`error.${result.error}`));
         return;
@@ -52,7 +58,11 @@ export function GenerateLegacyShapeForm({ stageId, onGenerated }: { stageId: num
   return (
     <div className="flex flex-wrap items-end gap-3 rounded-md border bg-muted/30 p-3">
       <FormField label={tEditor("templateFormat")} htmlFor="legacy-import-format" className="w-56">
-        <Select items={Object.fromEntries(FORMATS.map((f) => [f, tEditor(`format.${f}`)]))} value={format} onValueChange={(v) => v && setFormat(v as BracketFormat)}>
+        <Select
+          items={Object.fromEntries(FORMATS.map((f) => [f, tEditor(`format.${f}`)]))}
+          value={format}
+          onValueChange={(v) => v && setFormat(v as BracketFormat)}
+        >
           <SelectTrigger id="legacy-import-format" className="w-full">
             <SelectValue />
           </SelectTrigger>

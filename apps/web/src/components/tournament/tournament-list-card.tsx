@@ -33,7 +33,9 @@ export function TournamentListCard({ tournament, game }: { tournament: Tournamen
       <div className="min-w-0 flex-1">
         <div className="overflow-hidden text-ellipsis whitespace-nowrap text-sm font-semibold tracking-tight text-neutral-50">{tournament.name}</div>
         <div className="mt-0.5 flex items-center gap-1.5">
-          <span className="whitespace-nowrap text-[12.5px] font-medium" style={{ color: tournament.regionColor }}>{tournament.region}</span>
+          <span className="whitespace-nowrap text-[12.5px] font-medium" style={{ color: tournament.regionColor }}>
+            {tournament.region}
+          </span>
           <span className="h-[3px] w-[3px] flex-none rounded-full bg-neutral-700" />
           <span className="overflow-hidden text-ellipsis whitespace-nowrap text-[12.5px] text-neutral-500">{tournament.dates}</span>
         </div>

@@ -12,7 +12,7 @@
 import { and, asc, desc, eq, gte, ilike, inArray, lt, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { readDb as db } from "@gc-stats/db/client";
-import { gameTables, valorantTables, valorantTablesOf } from "@gc-stats/db";
+import { gameTables, type valorantTables, valorantTablesOf } from "@gc-stats/db";
 import { escapeLike, exclusiveUpperBound } from "../../v1/params";
 import { qualifiedColumn } from "@/lib/db-search";
 import { playerRoundsPlayedSql } from "@/lib/stats-aggregate-sql";
@@ -20,7 +20,14 @@ import { getThemedLogoUrls, getThemedLogoUrlsBatch, type ApiThemedLogoUrls } fro
 import { buildPhasesByTournamentWithLiquipedia } from "../../v1/queries/tournaments";
 import { toApiTeamFromJoined } from "../../v1/entities";
 import { buildVetosByMatch } from "../../v1/queries/match-vetos";
-import { sideWinrate, type ApiSideWinrate, type ApiCompEntry, type ApiTeamMatchEntry, type ApiPaginatedTeamMatches, type ApiEcoBreakdown } from "../../v1/queries/teams";
+import {
+  sideWinrate,
+  type ApiSideWinrate,
+  type ApiCompEntry,
+  type ApiTeamMatchEntry,
+  type ApiPaginatedTeamMatches,
+  type ApiEcoBreakdown,
+} from "../../v1/queries/teams";
 import { ECO_TIERS, loadoutTierFor, type EcoTierKey } from "@/lib/eco-tiers";
 import type { TournamentMatchesFilter, TournamentMapsFilter, TournamentStatsFilter, TournamentsListFilter } from "../params";
 import { toApiTournamentV2, type ApiTournamentV2, type ApiTournamentPhaseV2 } from "../entities";
@@ -112,7 +119,6 @@ export type ApiTournamentFullResponseV2 = ApiTournamentV2 & {
 };
 
 async function buildTournamentFullResponse(game: GameSlug, row: typeof valorantTables.tournaments.$inferSelect): Promise<ApiTournamentFullResponseV2> {
-  const { tournaments } = gameTables(game);
   const [phasesByTournament, logos, tournamentEntrants] = await Promise.all([
     buildPhasesByTournamentWithLiquipedia(game, [row.id]),
     getThemedLogoUrls("tournament", row.id, game),
@@ -138,7 +144,12 @@ export async function getTournamentByIdV2(game: GameSlug, id: number): Promise<A
 export async function searchTournamentsByNameV2(game: GameSlug, query: string): Promise<ApiTournamentFullResponseV2[]> {
   const { tournaments } = gameTables(game);
   const pattern = `${escapeLike(query)}%`;
-  const rows = await db.select().from(tournaments).where(and(ilike(tournaments.name, pattern), visibleTournament(game))).orderBy(asc(tournaments.name)).limit(20);
+  const rows = await db
+    .select()
+    .from(tournaments)
+    .where(and(ilike(tournaments.name, pattern), visibleTournament(game)))
+    .orderBy(asc(tournaments.name))
+    .limit(20);
 
   return Promise.all(rows.map((r) => buildTournamentFullResponse(game, r)));
 }
@@ -154,7 +165,12 @@ async function tournamentExists(game: GameSlug, id: number): Promise<boolean> {
 export async function resolveTournamentIdByName(game: GameSlug, query: string): Promise<number | null> {
   const { tournaments } = gameTables(game);
   const pattern = `${escapeLike(query)}%`;
-  const [row] = await db.select({ id: tournaments.id }).from(tournaments).where(and(ilike(tournaments.name, pattern), visibleTournament(game))).orderBy(asc(tournaments.name)).limit(1);
+  const [row] = await db
+    .select({ id: tournaments.id })
+    .from(tournaments)
+    .where(and(ilike(tournaments.name, pattern), visibleTournament(game)))
+    .orderBy(asc(tournaments.name))
+    .limit(1);
   return row?.id ?? null;
 }
 
@@ -277,8 +293,21 @@ export async function getTournamentMatchesByNameV2(game: GameSlug, name: string,
 }
 
 export type ApiTournamentMapCompEntry = { comp: string[]; times_played: number };
-export type ApiTournamentTeamMapStats = { wins: number; losses: number; winrate: number; atk: ApiSideWinrate; def: ApiSideWinrate; eco: ApiEcoBreakdown; comps: ApiCompEntry[] };
-export type ApiTournamentMapEntry = { map_name: string; times_played: number; comps: ApiTournamentMapCompEntry[]; team_stats: ApiTournamentTeamMapStats | null };
+export type ApiTournamentTeamMapStats = {
+  wins: number;
+  losses: number;
+  winrate: number;
+  atk: ApiSideWinrate;
+  def: ApiSideWinrate;
+  eco: ApiEcoBreakdown;
+  comps: ApiCompEntry[];
+};
+export type ApiTournamentMapEntry = {
+  map_name: string;
+  times_played: number;
+  comps: ApiTournamentMapCompEntry[];
+  team_stats: ApiTournamentTeamMapStats | null;
+};
 
 /**
  * Map pool for the whole tournament (times played + comps seen, both sides,
@@ -301,7 +330,14 @@ export async function getTournamentMapsV2(game: GameSlug, tournamentId: number, 
   if (teamEntrantIds) conditions.push(or(inArray(matches.entrantAId, teamEntrantIds), inArray(matches.entrantBId, teamEntrantIds)) ?? sql`false`);
 
   const mapRows = await db
-    .select({ mapId: maps.id, mapName: maps.mapName, teamAScore: maps.teamAScore, teamBScore: maps.teamBScore, entrantAId: matches.entrantAId, entrantBId: matches.entrantBId })
+    .select({
+      mapId: maps.id,
+      mapName: maps.mapName,
+      teamAScore: maps.teamAScore,
+      teamBScore: maps.teamBScore,
+      entrantAId: matches.entrantAId,
+      entrantBId: matches.entrantBId,
+    })
     .from(maps)
     .innerJoin(matches, eq(matches.id, maps.matchId))
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
@@ -312,20 +348,37 @@ export async function getTournamentMapsV2(game: GameSlug, tournamentId: number, 
   const mapIds = mapRows.map((r) => r.mapId);
 
   const [compRows, sideRows, rounds] = await Promise.all([
-    db.select({ mapId: mapPlayerStats.mapId, entrantId: mapPlayerStats.entrantId, agentName: mapPlayerStats.agentName }).from(mapPlayerStats).where(inArray(mapPlayerStats.mapId, mapIds)),
+    db
+      .select({ mapId: mapPlayerStats.mapId, entrantId: mapPlayerStats.entrantId, agentName: mapPlayerStats.agentName })
+      .from(mapPlayerStats)
+      .where(inArray(mapPlayerStats.mapId, mapIds)),
     teamEntrantIds
       ? db
-          .select({ mapId: mapTeamRoundSummary.mapId, side: mapTeamRoundSummary.side, roundsPlayed: mapTeamRoundSummary.roundsPlayed, roundsWon: mapTeamRoundSummary.roundsWon })
+          .select({
+            mapId: mapTeamRoundSummary.mapId,
+            side: mapTeamRoundSummary.side,
+            roundsPlayed: mapTeamRoundSummary.roundsPlayed,
+            roundsWon: mapTeamRoundSummary.roundsWon,
+          })
           .from(mapTeamRoundSummary)
           .where(and(inArray(mapTeamRoundSummary.mapId, mapIds), inArray(mapTeamRoundSummary.entrantId, teamEntrantIds)))
       : Promise.resolve([]),
-    teamEntrantIds ? db.select({ id: mapRoundsRaw.id, mapId: mapRoundsRaw.mapId, winningEntrantId: mapRoundsRaw.winningEntrantId }).from(mapRoundsRaw).where(inArray(mapRoundsRaw.mapId, mapIds)) : Promise.resolve([]),
+    teamEntrantIds
+      ? db
+          .select({ id: mapRoundsRaw.id, mapId: mapRoundsRaw.mapId, winningEntrantId: mapRoundsRaw.winningEntrantId })
+          .from(mapRoundsRaw)
+          .where(inArray(mapRoundsRaw.mapId, mapIds))
+      : Promise.resolve([]),
   ]);
 
   const roundIds = rounds.map((r) => r.id);
   const loadouts = roundIds.length
     ? await db
-        .select({ mapRoundId: mapRoundPlayerLoadoutsRaw.mapRoundId, entrantId: mapRoundPlayerLoadoutsRaw.entrantId, loadoutValue: mapRoundPlayerLoadoutsRaw.loadoutValue })
+        .select({
+          mapRoundId: mapRoundPlayerLoadoutsRaw.mapRoundId,
+          entrantId: mapRoundPlayerLoadoutsRaw.entrantId,
+          loadoutValue: mapRoundPlayerLoadoutsRaw.loadoutValue,
+        })
         .from(mapRoundPlayerLoadoutsRaw)
         .where(inArray(mapRoundPlayerLoadoutsRaw.mapRoundId, roundIds))
     : [];
@@ -380,7 +433,18 @@ export async function getTournamentMapsV2(game: GameSlug, tournamentId: number, 
   const byMapName = new Map<string, MapAgg>();
   for (const row of mapRows) {
     const mapName = row.mapName ?? "";
-    const agg = byMapName.get(mapName) ?? { mapName, timesPlayed: 0, comps: new Map(), wins: 0, atkPlayed: 0, atkWon: 0, defPlayed: 0, defWon: 0, eco: emptyEcoTally(), teamComps: new Map() };
+    const agg = byMapName.get(mapName) ?? {
+      mapName,
+      timesPlayed: 0,
+      comps: new Map(),
+      wins: 0,
+      atkPlayed: 0,
+      atkWon: 0,
+      defPlayed: 0,
+      defWon: 0,
+      eco: emptyEcoTally(),
+      teamComps: new Map(),
+    };
     agg.timesPlayed += 1;
 
     for (const entrantId of [row.entrantAId, row.entrantBId]) {
@@ -434,36 +498,34 @@ export async function getTournamentMapsV2(game: GameSlug, tournamentId: number, 
   }
 
   return [...byMapName.values()]
-    .map(
-      (agg): ApiTournamentMapEntry => ({
-        map_name: agg.mapName,
-        times_played: agg.timesPlayed,
-        comps: [...agg.comps.entries()]
-          .map(([key, timesPlayed]) => ({ comp: key.split(","), times_played: timesPlayed }))
-          .sort((a, b) => b.times_played - a.times_played),
-        team_stats: teamEntrantIds
-          ? {
-              wins: agg.wins,
-              losses: agg.timesPlayed - agg.wins,
-              winrate: agg.timesPlayed > 0 ? agg.wins / agg.timesPlayed : 0,
-              atk: sideWinrate(agg.atkPlayed, agg.atkWon),
-              def: sideWinrate(agg.defPlayed, agg.defWon),
-              eco: Object.fromEntries(ECO_TIERS.map((t) => [t.key, sideWinrate(agg.eco[t.key].played, agg.eco[t.key].won)])) as ApiEcoBreakdown,
-              comps: [...agg.teamComps.entries()]
-                .map(([key, c]) => ({
-                  comp: key.split(","),
-                  times_played: c.timesPlayed,
-                  wins: c.wins,
-                  losses: c.timesPlayed - c.wins,
-                  winrate: c.timesPlayed > 0 ? c.wins / c.timesPlayed : 0,
-                  atk: sideWinrate(c.atkPlayed, c.atkWon),
-                  def: sideWinrate(c.defPlayed, c.defWon),
-                }))
-                .sort((a, b) => b.times_played - a.times_played),
-            }
-          : null,
-      }),
-    )
+    .map((agg): ApiTournamentMapEntry => ({
+      map_name: agg.mapName,
+      times_played: agg.timesPlayed,
+      comps: [...agg.comps.entries()]
+        .map(([key, timesPlayed]) => ({ comp: key.split(","), times_played: timesPlayed }))
+        .sort((a, b) => b.times_played - a.times_played),
+      team_stats: teamEntrantIds
+        ? {
+            wins: agg.wins,
+            losses: agg.timesPlayed - agg.wins,
+            winrate: agg.timesPlayed > 0 ? agg.wins / agg.timesPlayed : 0,
+            atk: sideWinrate(agg.atkPlayed, agg.atkWon),
+            def: sideWinrate(agg.defPlayed, agg.defWon),
+            eco: Object.fromEntries(ECO_TIERS.map((t) => [t.key, sideWinrate(agg.eco[t.key].played, agg.eco[t.key].won)])) as ApiEcoBreakdown,
+            comps: [...agg.teamComps.entries()]
+              .map(([key, c]) => ({
+                comp: key.split(","),
+                times_played: c.timesPlayed,
+                wins: c.wins,
+                losses: c.timesPlayed - c.wins,
+                winrate: c.timesPlayed > 0 ? c.wins / c.timesPlayed : 0,
+                atk: sideWinrate(c.atkPlayed, c.atkWon),
+                def: sideWinrate(c.defPlayed, c.defWon),
+              }))
+              .sort((a, b) => b.times_played - a.times_played),
+          }
+        : null,
+    }))
     .sort((a, b) => b.times_played - a.times_played);
 }
 
@@ -615,7 +677,25 @@ export async function getTournamentStatsV2(game: GameSlug, tournamentId: number,
     if (r.personId == null) continue;
     let g = groups.get(r.personId);
     if (!g) {
-      g = { handle: r.handle, countryCode: r.countryCode, agents: new Set(), entrantCounts: new Map(), teamByEntrant: new Map(), mapsPlayed: 0, roundsPlayed: 0, kills: 0, deaths: 0, assists: 0, acs: 0, adr: 0, kast: 0, hs: 0, fk: 0, fd: 0, rating: new RatingAccumulator() };
+      g = {
+        handle: r.handle,
+        countryCode: r.countryCode,
+        agents: new Set(),
+        entrantCounts: new Map(),
+        teamByEntrant: new Map(),
+        mapsPlayed: 0,
+        roundsPlayed: 0,
+        kills: 0,
+        deaths: 0,
+        assists: 0,
+        acs: 0,
+        adr: 0,
+        kast: 0,
+        hs: 0,
+        fk: 0,
+        fd: 0,
+        rating: new RatingAccumulator(),
+      };
       groups.set(r.personId, g);
     }
     g.mapsPlayed += 1;
@@ -723,7 +803,10 @@ export async function listTournamentsV2(game: GameSlug, filter: TournamentsListF
   const orderFn = filter.direction === "desc" ? desc : asc;
 
   const [countRow, rows] = await Promise.all([
-    db.select({ total: sql<number>`count(*)` }).from(tournaments).where(and(where, visibleTournament(game))),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(tournaments)
+      .where(and(where, visibleTournament(game))),
     db
       .select({ tournament: tournaments, teamsCount: listTeamsCountSql(game) })
       .from(tournaments)
@@ -735,7 +818,11 @@ export async function listTournamentsV2(game: GameSlug, filter: TournamentsListF
 
   const total = Number(countRow[0]?.total ?? 0);
   const totalPages = total > 0 ? Math.ceil(total / filter.perPage) : 0;
-  const logosByTournamentId = await getThemedLogoUrlsBatch("tournament", rows.map((r) => r.tournament.id), game);
+  const logosByTournamentId = await getThemedLogoUrlsBatch(
+    "tournament",
+    rows.map((r) => r.tournament.id),
+    game,
+  );
 
   return {
     page: filter.page,

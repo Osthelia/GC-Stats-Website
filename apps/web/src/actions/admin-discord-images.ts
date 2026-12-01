@@ -14,7 +14,15 @@
 
 import { and, eq, inArray, isNotNull, ne } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { discordBotBlacklist, discordBotImageDecisions, discordBotImageReviews, discordBotMessages, discordBotSubscriptions, discordBotTemplates, PERMISSIONS } from "@gc-stats/db";
+import {
+  discordBotBlacklist,
+  discordBotImageDecisions,
+  discordBotImageReviews,
+  discordBotMessages,
+  discordBotSubscriptions,
+  discordBotTemplates,
+  PERMISSIONS,
+} from "@gc-stats/db";
 import { deleteDiscordBackground } from "@gc-stats/storage";
 import { requireActorPermission } from "@/lib/rbac";
 import { DISCORD_IMAGE_SANCTION_REASON_MAX, MESSAGE_IMAGE_REMOVED_HASH, MESSAGE_IMAGE_REMOVAL_QUEUED_HASH } from "@/lib/discord-bot/shared";
@@ -30,7 +38,8 @@ export type DiscordImageSanctionFieldErrors = Partial<{
 
 export type DiscordImageVerifyResult = { ok: true } | { ok: false; error: "notFound" };
 /** `queued`: messages the bot will edit in the coming minutes. */
-export type DiscordImageSanctionResult = { ok: true; queued: number } | { ok: false; error: "notFound" | "invalid"; fieldErrors?: DiscordImageSanctionFieldErrors };
+export type DiscordImageSanctionResult =
+  { ok: true; queued: number } | { ok: false; error: "notFound" | "invalid"; fieldErrors?: DiscordImageSanctionFieldErrors };
 
 export async function verifyDiscordImage(id: number): Promise<DiscordImageVerifyResult> {
   const access = await requireActorPermission(PERMISSIONS.moderationManage);
@@ -58,7 +67,11 @@ export async function sanctionDiscordImage(id: number, input: DiscordImageSancti
   const access = await requireActorPermission(PERMISSIONS.moderationManage);
   if (!Number.isInteger(id) || id <= 0) return { ok: false, error: "notFound" };
 
-  const [review] = await db.select().from(discordBotImageReviews).where(and(eq(discordBotImageReviews.id, id), eq(discordBotImageReviews.status, "pending"))).limit(1);
+  const [review] = await db
+    .select()
+    .from(discordBotImageReviews)
+    .where(and(eq(discordBotImageReviews.id, id), eq(discordBotImageReviews.status, "pending")))
+    .limit(1);
   if (!review) return { ok: false, error: "notFound" };
 
   const fieldErrors: DiscordImageSanctionFieldErrors = {};
@@ -86,7 +99,9 @@ export async function sanctionDiscordImage(id: number, input: DiscordImageSancti
       guildId: review.guildId,
       event: review.event,
       decision: "sanctioned",
-      sanctions: [blacklistGuild && "blacklist_guild", blacklistUser && "blacklist_user", resetImage && "reset_image", editMessages && "edit_messages"].filter((v): v is string => !!v),
+      sanctions: [blacklistGuild && "blacklist_guild", blacklistUser && "blacklist_user", resetImage && "reset_image", editMessages && "edit_messages"].filter(
+        (v): v is string => !!v,
+      ),
       reason,
       editedBy: review.editedBy,
       editorDiscordId: review.editorDiscordId,
@@ -102,23 +117,39 @@ export async function sanctionDiscordImage(id: number, input: DiscordImageSancti
       await tx.delete(discordBotImageReviews).where(eq(discordBotImageReviews.id, review.id));
     } else {
       // Kept as is but sanctioned, it only comes back once edited.
-      await tx.update(discordBotImageReviews).set({ status: "verified", reviewedBy: access.userId, reviewedAt: new Date() }).where(eq(discordBotImageReviews.id, review.id));
+      await tx
+        .update(discordBotImageReviews)
+        .set({ status: "verified", reviewedBy: access.userId, reviewedAt: new Date() })
+        .where(eq(discordBotImageReviews.id, review.id));
     }
     return { queued: queuedCount, removedBackgroundId: backgroundId };
   });
   // The file goes once the database change is committed.
-  if (removedBackgroundId) await deleteDiscordBackground(removedBackgroundId).catch((error) => console.error("[discord-bot] background reset failed (%s)", removedBackgroundId, error));
+  if (removedBackgroundId)
+    await deleteDiscordBackground(removedBackgroundId).catch((error) =>
+      console.error("[discord-bot] background reset failed (%s)", removedBackgroundId, error),
+    );
   return { ok: true, queued };
 }
 
 /** Queues the messages already posted for this alert type, the bot job replaces their image with a notice. */
 async function queueMessageEdits(tx: Tx, guildId: string, event: string): Promise<number> {
-  const subscriptions = tx.select({ id: discordBotSubscriptions.id }).from(discordBotSubscriptions).where(and(eq(discordBotSubscriptions.guildId, guildId), eq(discordBotSubscriptions.event, event)));
+  const subscriptions = tx
+    .select({ id: discordBotSubscriptions.id })
+    .from(discordBotSubscriptions)
+    .where(and(eq(discordBotSubscriptions.guildId, guildId), eq(discordBotSubscriptions.event, event)));
   const queued = await tx
     .update(discordBotMessages)
     .set({ contentHash: MESSAGE_IMAGE_REMOVAL_QUEUED_HASH, updatedAt: new Date() })
     // A message already replaced or deleted on Discord has nothing left to edit.
-    .where(and(inArray(discordBotMessages.subscriptionId, subscriptions), isNotNull(discordBotMessages.messageId), ne(discordBotMessages.contentHash, MESSAGE_IMAGE_REMOVED_HASH), ne(discordBotMessages.contentHash, "deleted")))
+    .where(
+      and(
+        inArray(discordBotMessages.subscriptionId, subscriptions),
+        isNotNull(discordBotMessages.messageId),
+        ne(discordBotMessages.contentHash, MESSAGE_IMAGE_REMOVED_HASH),
+        ne(discordBotMessages.contentHash, "deleted"),
+      ),
+    )
     .returning({ id: discordBotMessages.id });
   return queued.length;
 }

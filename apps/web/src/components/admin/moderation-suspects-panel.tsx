@@ -52,11 +52,25 @@ export function ModerationSuspectsPanel({
       <Table>
         <TableHeader>
           <TableRow>
-            <AdminSortableTh pathname={sortable.pathname} col="source" label={t("columnSource")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+            <AdminSortableTh
+              pathname={sortable.pathname}
+              col="source"
+              label={t("columnSource")}
+              currentSort={sortable.sort}
+              currentDirection={sortable.direction}
+              query={sortable.query}
+            />
             <TableHead>{t("columnUser")}</TableHead>
             <TableHead>{t("columnMatch")}</TableHead>
             <TableHead>{t("columnSnippet")}</TableHead>
-            <AdminSortableTh pathname={sortable.pathname} col="status" label={t("columnStatus")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+            <AdminSortableTh
+              pathname={sortable.pathname}
+              col="status"
+              label={t("columnStatus")}
+              currentSort={sortable.sort}
+              currentDirection={sortable.direction}
+              query={sortable.query}
+            />
             <TableHead className="text-right">{t("columnActions")}</TableHead>
           </TableRow>
         </TableHeader>

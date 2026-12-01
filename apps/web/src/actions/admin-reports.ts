@@ -38,10 +38,7 @@ export async function resolveReport(game: GameSlug, id: number, status: "resolve
   const [existing] = await db.select({ id: userReports.id, reporterId: userReports.reporterId }).from(userReports).where(eq(userReports.id, id)).limit(1);
   if (!existing) return { ok: false, fieldErrors: { note: "notFound" } };
 
-  await db
-    .update(userReports)
-    .set({ status, resolutionNote: trimmedNote, reviewedBy: access.userId, reviewedAt: new Date() })
-    .where(eq(userReports.id, id));
+  await db.update(userReports).set({ status, resolutionNote: trimmedNote, reviewedBy: access.userId, reviewedAt: new Date() }).where(eq(userReports.id, id));
 
   if (existing.reporterId) {
     await notify({ recipientId: existing.reporterId, type: "report.resolved", authorId: access.userId, data: { reportId: id, status } });
@@ -56,6 +53,9 @@ export async function reopenReport(id: number): Promise<ReportResult> {
   const [existing] = await db.select({ id: userReports.id }).from(userReports).where(eq(userReports.id, id)).limit(1);
   if (!existing) return { ok: false, fieldErrors: { note: "notFound" } };
 
-  await db.update(userReports).set({ status: "pending" as ReportStatus, resolutionNote: null, reviewedBy: null, reviewedAt: null }).where(eq(userReports.id, id));
+  await db
+    .update(userReports)
+    .set({ status: "pending" as ReportStatus, resolutionNote: null, reviewedBy: null, reviewedAt: null })
+    .where(eq(userReports.id, id));
   return { ok: true };
 }

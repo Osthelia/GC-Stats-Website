@@ -56,7 +56,6 @@ export function isRangeOrderInvalid(from: string, until: string | null): boolean
   return until <= from;
 }
 
-
 /** "2024-01-01" -> "01/2024" — the compact month/year format roster listings show (mirrors V1's PivotDate::format(..., 'm/Y')). */
 export function monthYear(date: string | null): string | null {
   if (!date) return null;

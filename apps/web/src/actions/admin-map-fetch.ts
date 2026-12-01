@@ -70,7 +70,11 @@ const API_MATCH_ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
  * from the stored one, so Fetch/Renew never act on a stale, unsaved id.
  * Empty or malformed input leaves the stored id alone.
  */
-async function applyFormMatchId(mapId: number, apiMatchId: string | undefined, actorUserId: string): Promise<{ ok: true } | { ok: false; error: { kind: "duplicateMatchId" } }> {
+async function applyFormMatchId(
+  mapId: number,
+  apiMatchId: string | undefined,
+  actorUserId: string,
+): Promise<{ ok: true } | { ok: false; error: { kind: "duplicateMatchId" } }> {
   const { maps } = valorantTables;
   const trimmed = apiMatchId?.trim() ?? "";
   if (!trimmed || !API_MATCH_ID_RE.test(trimmed)) return { ok: true };
@@ -178,7 +182,7 @@ export async function mergeMapSegments(mapId: number, input: MergeSegmentsInput)
       startRound: Number(s.startRound),
       endRound: s.toLastRound ? null : Number(s.endRound),
       renumber: index > 0 && s.renumber,
-    }))
+    })),
   );
   if (!result.ok) return { ok: false, error: result.error };
 

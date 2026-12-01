@@ -219,7 +219,7 @@ async function logIn(config: BotConfig): Promise<string> {
     config,
     token.cookie,
     { action: "login", lgname: config.username, lgpassword: config.password, lgtoken: logintoken },
-    "POST"
+    "POST",
   );
   if (login.body.login?.result !== "Success") throw new LeaguepediaFailure({ kind: "loginFailed" });
 

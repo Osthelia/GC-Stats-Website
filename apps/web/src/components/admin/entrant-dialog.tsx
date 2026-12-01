@@ -122,7 +122,11 @@ export function EntrantDialog({
 
         <div className="flex flex-col gap-4 py-2">
           <FormField label={t("fieldKind")} htmlFor="en-kind" required error={err("kind")}>
-            <Select items={{ team: t("kindTeam"), placeholder: t("kindPlaceholder") }} value={form.kind} onValueChange={(v) => set("kind", v as "team" | "placeholder")}>
+            <Select
+              items={{ team: t("kindTeam"), placeholder: t("kindPlaceholder") }}
+              value={form.kind}
+              onValueChange={(v) => set("kind", v as "team" | "placeholder")}
+            >
               <SelectTrigger id="en-kind" className="w-full">
                 <SelectValue />
               </SelectTrigger>
@@ -135,11 +139,22 @@ export function EntrantDialog({
 
           {form.kind === "team" ? (
             <FormField label={t("fieldTeam")} htmlFor="en-team" required error={err("teamId")}>
-              <TeamPicker value={form.team} onChange={(team) => set("team", team)} placeholder={t("fieldTeamPlaceholder")} searchPlaceholder={t("fieldTeamSearchPlaceholder")} noResultsLabel={t("fieldTeamNoResults")} />
+              <TeamPicker
+                value={form.team}
+                onChange={(team) => set("team", team)}
+                placeholder={t("fieldTeamPlaceholder")}
+                searchPlaceholder={t("fieldTeamSearchPlaceholder")}
+                noResultsLabel={t("fieldTeamNoResults")}
+              />
             </FormField>
           ) : (
             <FormField label={t("fieldDisplayName")} htmlFor="en-display-name" required error={err("displayName")}>
-              <Input id="en-display-name" value={form.displayName} onChange={(e) => set("displayName", e.target.value)} aria-invalid={!!fieldErrors.displayName} />
+              <Input
+                id="en-display-name"
+                value={form.displayName}
+                onChange={(e) => set("displayName", e.target.value)}
+                aria-invalid={!!fieldErrors.displayName}
+              />
             </FormField>
           )}
 

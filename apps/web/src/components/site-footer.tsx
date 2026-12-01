@@ -99,7 +99,16 @@ export function SiteFooter() {
                     <path d={s.path} />
                   </svg>
                 ) : (
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <path d="M4 6h11v7a4 4 0 01-4 4H8a4 4 0 01-4-4V6z" />
                     <path d="M15 7h1.8a2.7 2.7 0 010 5.4H15" />
                     <path d="M4 20h11" />
@@ -133,7 +142,9 @@ export function SiteFooter() {
               {t.rich("madeBy", {
                 link: (chunks) => (
                   <a
-                    href="https://osthelia.org" target="_blank" rel="noopener noreferrer"
+                    href="https://osthelia.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="bg-gradient-to-r from-purple-300 to-purple-300 bg-clip-text text-transparent drop-shadow-[0_0_5px_rgba(192,132,252,0.45)] transition-[filter] hover:drop-shadow-[0_0_10px_rgba(192,132,252,0.8)]"
                   >
                     {chunks}

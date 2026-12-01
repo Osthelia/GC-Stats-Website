@@ -137,8 +137,19 @@ export function LeagueGameDialog({
   const leaguepediaLabel = (g: LeaguepediaGameOption) => {
     const date = g.playedAt ? new Date(g.playedAt).toLocaleDateString(locale) : "";
     // A game already stored is greyed out, except the one being edited, which keeps its own Leaguepedia game.
-    const stored = g.storedAs && g.storedAs.gameId !== editing?.id ? t(g.storedAs.matchId === matchId ? "gameImport.alreadyStoredHere" : "gameImport.alreadyStoredElsewhere", { order: g.storedAs.order }) : "";
-    return [`${g.team1 ?? "?"} vs ${g.team2 ?? "?"}`, t("gameImport.gameNumber", { number: g.gameInMatch }), date, g.hasData ? "" : t("gameImport.noData"), stored].filter(Boolean).join(" · ");
+    const stored =
+      g.storedAs && g.storedAs.gameId !== editing?.id
+        ? t(g.storedAs.matchId === matchId ? "gameImport.alreadyStoredHere" : "gameImport.alreadyStoredElsewhere", { order: g.storedAs.order })
+        : "";
+    return [
+      `${g.team1 ?? "?"} vs ${g.team2 ?? "?"}`,
+      t("gameImport.gameNumber", { number: g.gameInMatch }),
+      date,
+      g.hasData ? "" : t("gameImport.noData"),
+      stored,
+    ]
+      .filter(Boolean)
+      .join(" · ");
   };
   // The page ranks the list: the series' own games first (rankLeaguepediaGames); the rest follows, so a naming difference never hides a game.
   const leaguepediaOptions = leaguepediaGames.map((g) => ({
@@ -147,7 +158,11 @@ export function LeagueGameDialog({
     disabled: !g.hasData || (g.storedAs !== null && g.storedAs.gameId !== editing?.id),
   }));
   const selectedLeaguepedia = leaguepediaGames.find((g) => g.leaguepediaGameId === form.leaguepediaGameId) ?? null;
-  const fetchSource = selectedLeaguepedia?.hasData ? "leaguepedia" : form.leaguepediaGameId === NO_LEAGUEPEDIA && riotCluster(form.apiMatchId) !== null ? "riot" : null;
+  const fetchSource = selectedLeaguepedia?.hasData
+    ? "leaguepedia"
+    : form.leaguepediaGameId === NO_LEAGUEPEDIA && riotCluster(form.apiMatchId) !== null
+      ? "riot"
+      : null;
   const onCooldown = isGameListOnCooldown(leaguepediaLink.fetchedAt);
 
   function selectLeaguepediaGame(id: string) {
@@ -172,7 +187,13 @@ export function LeagueGameDialog({
 
   const refreshBlocked = onCooldown || isRefreshing;
   const refreshGamesButton = (
-    <Button variant="ghost" size="sm" aria-disabled={refreshBlocked} onClick={handleRefreshGames} className={cn(refreshBlocked && "cursor-not-allowed opacity-50")}>
+    <Button
+      variant="ghost"
+      size="sm"
+      aria-disabled={refreshBlocked}
+      onClick={handleRefreshGames}
+      className={cn(refreshBlocked && "cursor-not-allowed opacity-50")}
+    >
       {isRefreshing ? <Loader2Icon className="animate-spin" /> : <RefreshCwIcon />}
       {isRefreshing ? t("gameImport.fetching") : t("gameImport.refreshGames")}
     </Button>
@@ -180,7 +201,9 @@ export function LeagueGameDialog({
 
   // The picked Leaguepedia game, or else the Riot match id typed in the field below.
   const gameRef: GameRef =
-    form.leaguepediaGameId === NO_LEAGUEPEDIA ? { source: "riot", riotMatchId: form.apiMatchId } : { source: "leaguepedia", leaguepediaGameId: form.leaguepediaGameId };
+    form.leaguepediaGameId === NO_LEAGUEPEDIA
+      ? { source: "riot", riotMatchId: form.apiMatchId }
+      : { source: "leaguepedia", leaguepediaGameId: form.leaguepediaGameId };
 
   // Loads the game for the preview. Nothing is stored yet: the admin checks the players and sides first.
   function handlePrepare(mode: "fetch" | "renew" | "reprocess", ref: GameRef = gameRef) {
@@ -195,7 +218,7 @@ export function LeagueGameDialog({
                 count: error.kind === "missingPlayers" ? error.count : 0,
                 ids: error.kind === "unknownChampions" ? error.ids.join(", ") : "",
                 max: error.kind === "handleTooLong" ? error.max : 0,
-              })
+              }),
         );
         return;
       }
@@ -288,7 +311,14 @@ export function LeagueGameDialog({
         <div className="flex flex-col gap-4 py-2">
           <div className="grid grid-cols-2 gap-4">
             <FormField label={t("fieldOrder")} htmlFor="game-order" required error={fieldErr("order")}>
-              <Input id="game-order" type="number" min={1} value={form.order} onChange={(e) => set("order", e.target.value)} aria-invalid={!!fieldErrors.order} />
+              <Input
+                id="game-order"
+                type="number"
+                min={1}
+                value={form.order}
+                onChange={(e) => set("order", e.target.value)}
+                aria-invalid={!!fieldErrors.order}
+              />
             </FormField>
             <FormField label={t("fieldWinner")} htmlFor="game-winner" error={fieldErr("winnerEntrantId") ?? fieldErr("isCompleted")}>
               <Select items={winnerItems} value={form.winner} onValueChange={(v) => set("winner", v as string)}>
@@ -336,7 +366,13 @@ export function LeagueGameDialog({
           )}
 
           <FormField label={t("fieldApiMatchId")} htmlFor="game-api-match-id" hint={t("fieldApiMatchIdHint")} error={fieldErr("apiMatchId")}>
-            <Input id="game-api-match-id" className="font-mono text-xs" value={form.apiMatchId} onChange={(e) => set("apiMatchId", e.target.value)} aria-invalid={!!fieldErrors.apiMatchId} />
+            <Input
+              id="game-api-match-id"
+              className="font-mono text-xs"
+              value={form.apiMatchId}
+              onChange={(e) => set("apiMatchId", e.target.value)}
+              aria-invalid={!!fieldErrors.apiMatchId}
+            />
           </FormField>
 
           {fetchSource !== null && (

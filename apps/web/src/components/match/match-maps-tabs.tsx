@@ -45,7 +45,7 @@ export function MatchMapsTabs({
   bestOf: number;
 }) {
   const t = useTranslations("matchPage");
-  const [activeMapId, setActiveMapId] = useState<number | null>(bestOf === 1 ? maps[0]?.id ?? null : null);
+  const [activeMapId, setActiveMapId] = useState<number | null>(bestOf === 1 ? (maps[0]?.id ?? null) : null);
 
   const activeMap = activeMapId != null ? maps.find((m) => m.id === activeMapId) : null;
 

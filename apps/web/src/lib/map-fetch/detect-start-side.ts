@@ -24,7 +24,13 @@ export async function detectStartingAttacker(game: GameSlug, mapId: number): Pro
   const { matches, stageContainers, stages, tournaments } = gameTables(game);
   const { maps } = valorantTablesOf(game);
   const [row] = await db
-    .select({ apiMatchId: maps.apiMatchId, teamAScore: maps.teamAScore, teamBScore: maps.teamBScore, region: tournaments.region, containerId: matches.containerId })
+    .select({
+      apiMatchId: maps.apiMatchId,
+      teamAScore: maps.teamAScore,
+      teamBScore: maps.teamBScore,
+      region: tournaments.region,
+      containerId: matches.containerId,
+    })
     .from(maps)
     .innerJoin(matches, eq(matches.id, maps.matchId))
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))

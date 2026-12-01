@@ -80,47 +80,28 @@ export function StatsFilterBar({
     href: buildHref({ groupBy: o.value }),
   }));
   const groupByActive = groupByOptions?.find((o) => o.value === (filters.groupBy || groupByOptions[0]?.value))?.label ?? null;
-  const agentActive =
-    agentOptions?.find((o) => o.value === filters.agent)?.label ?? null;
-  const mapActive =
-    mapOptions.find((o) => o.value === filters.map)?.label ?? null;
+  const agentActive = agentOptions?.find((o) => o.value === filters.agent)?.label ?? null;
+  const mapActive = mapOptions.find((o) => o.value === filters.map)?.label ?? null;
 
   return (
     <div className="mb-6 flex flex-col gap-4 rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] p-4 shadow-xl lg:flex-row lg:items-end lg:justify-between">
       <div className="min-w-0">
-        <span className="mb-1.5 ml-1 block text-[9px] font-black tracking-[0.3em] text-neutral-600 uppercase">
-          {labels.periodLabel}
-        </span>
+        <span className="mb-1.5 ml-1 block text-[9px] font-black tracking-[0.3em] text-neutral-600 uppercase">{labels.periodLabel}</span>
         <SegmentedTrack>
-          <SegmentedLink
-            href={buildHref({ days: "0", startDate: "", endDate: "" })}
-            active={filters.days === "0" && !filters.startDate}
-          >
+          <SegmentedLink href={buildHref({ days: "0", startDate: "", endDate: "" })} active={filters.days === "0" && !filters.startDate}>
             {labels.allTime}
           </SegmentedLink>
-          <SegmentedLink
-            href={buildHref({ days: "30", startDate: "", endDate: "" })}
-            active={filters.days === "30" && !filters.startDate}
-          >
+          <SegmentedLink href={buildHref({ days: "30", startDate: "", endDate: "" })} active={filters.days === "30" && !filters.startDate}>
             {labels.last30}
           </SegmentedLink>
-          <SegmentedLink
-            href={buildHref({ days: "60", startDate: "", endDate: "" })}
-            active={filters.days === "60" && !filters.startDate}
-          >
+          <SegmentedLink href={buildHref({ days: "60", startDate: "", endDate: "" })} active={filters.days === "60" && !filters.startDate}>
             {labels.last60}
           </SegmentedLink>
         </SegmentedTrack>
       </div>
 
-      <form
-        method="GET"
-        action={basePath}
-        className="flex flex-wrap items-end gap-3"
-      >
-        {filters.agent && (
-          <input type="hidden" name="agent" value={filters.agent} />
-        )}
+      <form method="GET" action={basePath} className="flex flex-wrap items-end gap-3">
+        {filters.agent && <input type="hidden" name="agent" value={filters.agent} />}
         {filters.map && <input type="hidden" name="map" value={filters.map} />}
         {filters.groupBy && filters.groupBy !== groupByOptions?.[0]?.value && <input type="hidden" name="groupBy" value={filters.groupBy} />}
         {groupByLinkOptions && labels.groupByLabel && (
@@ -134,9 +115,7 @@ export function StatsFilterBar({
             />
           </span>
         )}
-        {filters.days && filters.days !== "0" && (
-          <input type="hidden" name="days" value={filters.days} />
-        )}
+        {filters.days && filters.days !== "0" && <input type="hidden" name="days" value={filters.days} />}
         {agentLinkOptions && (
           <span>
             <ListFilterDropdown
@@ -184,14 +163,7 @@ export function StatsFilterBar({
           className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-3 py-2.5 text-neutral-400 transition-colors hover:border-[#e4ae22]/40 hover:text-[#e4ae22]"
           aria-label={labels.submit}
         >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-          >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </button>

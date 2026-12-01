@@ -14,7 +14,11 @@ import type { DiscordBotEvent, DiscordBotOfficialFilter, DiscordBotSubscriptionV
 const { teams } = valorantTables;
 
 export async function listGuildSubscriptions(guildId: string): Promise<DiscordBotSubscriptionView[]> {
-  const rows = await db.select().from(discordBotSubscriptions).where(eq(discordBotSubscriptions.guildId, guildId)).orderBy(asc(discordBotSubscriptions.createdAt));
+  const rows = await db
+    .select()
+    .from(discordBotSubscriptions)
+    .where(eq(discordBotSubscriptions.guildId, guildId))
+    .orderBy(asc(discordBotSubscriptions.createdAt));
   const teamIds = [...new Set(rows.flatMap((r) => r.filterTeamIds))];
   const teamRows = teamIds.length ? await db.select({ id: teams.id, name: teams.name }).from(teams).where(inArray(teams.id, teamIds)) : [];
   const teamName = new Map(teamRows.map((t) => [t.id, t.name]));

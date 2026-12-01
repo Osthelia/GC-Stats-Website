@@ -33,7 +33,13 @@ async function NewsDiscussion({ game, newsId, slug, page }: { game: GameSlug; ne
   return <ForumThreadPanel threadId={threadId} page={page} game={game} buildHref={(p) => `/news/${slug}?discussionPage=${p}`} />;
 }
 
-export default async function NewsArticlePage({ params, searchParams }: { params: Promise<{ slug: string; game: string }>; searchParams: Promise<{ discussionPage?: string }> }) {
+export default async function NewsArticlePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string; game: string }>;
+  searchParams: Promise<{ discussionPage?: string }>;
+}) {
   const game = await gameFromParams(params);
   const { slug } = await params;
   const sp = await searchParams;

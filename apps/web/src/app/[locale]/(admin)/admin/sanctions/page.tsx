@@ -91,9 +91,20 @@ export default async function AdminSanctionsPage({
         ]}
       />
 
-      <SanctionsPanel rows={rows} canManage={canManage} sortable={{ pathname: "/admin/sanctions", sort, direction, query: { q, status, activeWithin: type, sort, direction } }} />
+      <SanctionsPanel
+        rows={rows}
+        canManage={canManage}
+        sortable={{ pathname: "/admin/sanctions", sort, direction, query: { q, status, activeWithin: type, sort, direction } }}
+      />
 
-      <AdminPagination pathname="/admin/sanctions" page={page} totalPages={totalPages} total={total} query={{ q, status, activeWithin: type, sort, direction }} label={`${total}`} />
+      <AdminPagination
+        pathname="/admin/sanctions"
+        page={page}
+        totalPages={totalPages}
+        total={total}
+        query={{ q, status, activeWithin: type, sort, direction }}
+        label={`${total}`}
+      />
     </div>
   );
 }

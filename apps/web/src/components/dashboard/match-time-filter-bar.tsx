@@ -40,21 +40,32 @@ export function MatchTimeFilterBar({
         <button
           type="button"
           onClick={() => onShowAllChange(false)}
-          className={cn("rounded-md px-2.5 py-1 font-medium transition-colors", !showAll ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground")}
+          className={cn(
+            "rounded-md px-2.5 py-1 font-medium transition-colors",
+            !showAll ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground",
+          )}
         >
           {defaultFilterLabel}
         </button>
         <button
           type="button"
           onClick={() => onShowAllChange(true)}
-          className={cn("rounded-md px-2.5 py-1 font-medium transition-colors", showAll ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground")}
+          className={cn(
+            "rounded-md px-2.5 py-1 font-medium transition-colors",
+            showAll ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground",
+          )}
         >
           {allLabel}
         </button>
       </div>
       {totalPages > 1 && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <button type="button" disabled={page <= 1} onClick={() => onPageChange(page - 1)} className="rounded-md px-2 py-1 font-medium transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40">
+          <button
+            type="button"
+            disabled={page <= 1}
+            onClick={() => onPageChange(page - 1)}
+            className="rounded-md px-2 py-1 font-medium transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
+          >
             {previousLabel}
           </button>
           <span>{pageOfLabel}</span>

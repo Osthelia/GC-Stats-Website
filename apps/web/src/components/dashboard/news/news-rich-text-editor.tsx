@@ -16,19 +16,7 @@ import LinkExtension from "@tiptap/extension-link";
 import Underline from "@tiptap/extension-underline";
 import { TextStyle } from "@tiptap/extension-text-style";
 import { Color } from "@tiptap/extension-color";
-import {
-  Bold,
-  Italic,
-  UnderlineIcon,
-  Strikethrough,
-  List,
-  ListOrdered,
-  Quote,
-  Link2,
-  ImageIcon,
-  Code,
-  Loader2Icon,
-} from "lucide-react";
+import { Bold, Italic, UnderlineIcon, Strikethrough, List, ListOrdered, Quote, Link2, ImageIcon, Code, Loader2Icon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -61,7 +49,7 @@ function ToolbarButton({
       onClick={onClick}
       className={cn(
         "flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40",
-        active && "bg-accent text-accent-foreground"
+        active && "bg-accent text-accent-foreground",
       )}
     >
       {children}
@@ -172,10 +160,18 @@ export function NewsRichTextEditor({
           <Strikethrough className="size-3.5" />
         </ToolbarButton>
         <span className="mx-1 h-4 w-px bg-border" />
-        <ToolbarButton title={t("h2")} active={editor.isActive("heading", { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>
+        <ToolbarButton
+          title={t("h2")}
+          active={editor.isActive("heading", { level: 2 })}
+          onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+        >
           H2
         </ToolbarButton>
-        <ToolbarButton title={t("h3")} active={editor.isActive("heading", { level: 3 })} onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}>
+        <ToolbarButton
+          title={t("h3")}
+          active={editor.isActive("heading", { level: 3 })}
+          onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+        >
           H3
         </ToolbarButton>
         <span className="mx-1 h-4 w-px bg-border" />
@@ -192,7 +188,11 @@ export function NewsRichTextEditor({
         <ToolbarButton title={t("link")} active={editor.isActive("link")} onClick={openLinkDialog}>
           <Link2 className="size-3.5" />
         </ToolbarButton>
-        <ToolbarButton title={onUploadImage ? t("image") : t("imageDisabled")} disabled={!onUploadImage || uploading || picker.checking} onClick={picker.openFilePicker}>
+        <ToolbarButton
+          title={onUploadImage ? t("image") : t("imageDisabled")}
+          disabled={!onUploadImage || uploading || picker.checking}
+          onClick={picker.openFilePicker}
+        >
           {uploading || picker.checking ? <Loader2Icon className="size-3.5 animate-spin" /> : <ImageIcon className="size-3.5" />}
         </ToolbarButton>
         <ToolbarButton title={t("code")} active={editor.isActive("codeBlock")} onClick={() => editor.chain().focus().toggleCodeBlock().run()}>

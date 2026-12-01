@@ -53,6 +53,11 @@ describe("orderSuggestions", () => {
   });
 
   it("stops at seven players", () => {
-    expect(orderSuggestions([], Array.from({ length: 10 }, (_, i) => member(i + 1)))).toHaveLength(7);
+    expect(
+      orderSuggestions(
+        [],
+        Array.from({ length: 10 }, (_, i) => member(i + 1)),
+      ),
+    ).toHaveLength(7);
   });
 });

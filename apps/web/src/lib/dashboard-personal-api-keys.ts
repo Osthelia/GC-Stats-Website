@@ -16,7 +16,14 @@ import type { DashboardApiKeyRow } from "@/lib/dashboard-api-keys";
 /** /dashboard/api-keys — same shape as lib/dashboard-api-keys.ts's org-scoped functions, scoped by api_key.user_id instead of organization_id (see /dashboard/[organizationId]/api-keys for the org version). */
 export async function listPersonalApiKeys(userId: string): Promise<DashboardApiKeyRow[]> {
   const rows = await db
-    .select({ id: apiKeys.id, clientName: apiKeys.clientName, keyHash: apiKeys.keyHash, rateLimit: apiKeys.rateLimit, isActive: apiKeys.isActive, kind: sql<"partner" | "public">`${apiKeys.kind}` })
+    .select({
+      id: apiKeys.id,
+      clientName: apiKeys.clientName,
+      keyHash: apiKeys.keyHash,
+      rateLimit: apiKeys.rateLimit,
+      isActive: apiKeys.isActive,
+      kind: sql<"partner" | "public">`${apiKeys.kind}`,
+    })
     .from(apiKeys)
     .where(eq(apiKeys.userId, userId))
     .orderBy(asc(apiKeys.kind), asc(apiKeys.clientName));
@@ -24,7 +31,12 @@ export async function listPersonalApiKeys(userId: string): Promise<DashboardApiK
   const counts = await db
     .select({ apiKeyId: apiRequestLog.apiKeyId, requestCount: count() })
     .from(apiRequestLog)
-    .where(inArray(apiRequestLog.apiKeyId, rows.map((r) => r.id)))
+    .where(
+      inArray(
+        apiRequestLog.apiKeyId,
+        rows.map((r) => r.id),
+      ),
+    )
     .groupBy(apiRequestLog.apiKeyId);
   const byKey = new Map(counts.map((c) => [c.apiKeyId, Number(c.requestCount)]));
   return rows.map((r) => ({ ...r, keyHashPreview: r.keyHash.slice(0, 10), requestCount: byKey.get(r.id) ?? 0 }));
@@ -36,7 +48,14 @@ export async function getPersonalApiKeysOverview(userId: string): Promise<ApiKey
 }
 export async function getPersonalApiKey(userId: string, apiKeyId: number): Promise<DashboardApiKeyRow | null> {
   const [row] = await db
-    .select({ id: apiKeys.id, clientName: apiKeys.clientName, keyHash: apiKeys.keyHash, rateLimit: apiKeys.rateLimit, isActive: apiKeys.isActive, kind: sql<"partner" | "public">`${apiKeys.kind}` })
+    .select({
+      id: apiKeys.id,
+      clientName: apiKeys.clientName,
+      keyHash: apiKeys.keyHash,
+      rateLimit: apiKeys.rateLimit,
+      isActive: apiKeys.isActive,
+      kind: sql<"partner" | "public">`${apiKeys.kind}`,
+    })
     .from(apiKeys)
     .where(and(eq(apiKeys.id, apiKeyId), eq(apiKeys.userId, userId)))
     .limit(1);

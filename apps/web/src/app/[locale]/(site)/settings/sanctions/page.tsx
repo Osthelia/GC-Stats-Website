@@ -33,13 +33,7 @@ function toHex(color: number): string {
   return `#${color.toString(16).padStart(6, "0")}`;
 }
 
-export default async function MySanctionsPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<{ page?: string }>;
-}) {
+export default async function MySanctionsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ page?: string }> }) {
   const { locale } = await params;
   const { page: pageParam } = await searchParams;
   setRequestLocale(locale as AppLocale);
@@ -65,7 +59,9 @@ export default async function MySanctionsPage({
       <SettingsNav active="sanctions" />
 
       {rows.length === 0 ? (
-        <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">{t("empty")}</p>
+        <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">
+          {t("empty")}
+        </p>
       ) : (
         <div className="flex flex-col gap-2">
           {rows.map((row) => (
@@ -81,7 +77,9 @@ export default async function MySanctionsPage({
                   <FormattedDate date={row.startsAt} mode="date" />
                 </p>
               </div>
-              <span className={`flex-none rounded-full border px-2.5 py-1 text-[11.5px] font-semibold ${STATUS_STYLES[row.status]}`}>{t(`status.${row.status}`)}</span>
+              <span className={`flex-none rounded-full border px-2.5 py-1 text-[11.5px] font-semibold ${STATUS_STYLES[row.status]}`}>
+                {t(`status.${row.status}`)}
+              </span>
             </Link>
           ))}
         </div>

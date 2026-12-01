@@ -45,7 +45,15 @@ export type TournamentContainerTab = {
  * scope tab is active to annotate the bracket with it, not just switch
  * which panel is visible.
  */
-export function TournamentContainerTabs({ tabs, activeId: controlledActiveId, onActiveIdChange }: { tabs: TournamentContainerTab[]; activeId?: number; onActiveIdChange?: (id: number) => void }) {
+export function TournamentContainerTabs({
+  tabs,
+  activeId: controlledActiveId,
+  onActiveIdChange,
+}: {
+  tabs: TournamentContainerTab[];
+  activeId?: number;
+  onActiveIdChange?: (id: number) => void;
+}) {
   const [internalActiveId, setInternalActiveId] = useState(tabs[0]!.id);
   const activeId = controlledActiveId ?? internalActiveId;
   const active = tabs.find((tab) => tab.id === activeId) ?? tabs[0]!;
@@ -70,7 +78,11 @@ export function TournamentContainerTabs({ tabs, activeId: controlledActiveId, on
               type="button"
               onClick={() => selectTab(tab.id)}
               className={`rounded-lg px-3 py-1.5 text-[13px] transition-all duration-200 active:scale-[0.96] ${on ? "" : "hover:-translate-y-0.5 hover:bg-white/[0.06]"}`}
-              style={on ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 } : { background: "var(--gcs-surface-3)", color: "var(--gcs-text-secondary)", fontWeight: 600, border: "1px solid #262626" }}
+              style={
+                on
+                  ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 }
+                  : { background: "var(--gcs-surface-3)", color: "var(--gcs-text-secondary)", fontWeight: 600, border: "1px solid #262626" }
+              }
             >
               {tab.name}
             </button>

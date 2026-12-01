@@ -23,7 +23,12 @@ export async function findSetOfContainer(game: GameSlug, containerId: number): P
   while (id !== null && !seen.has(id)) {
     seen.add(id);
     const [row]: { id: number; parentId: number | null; containerType: string; riotClient: SetRiotClient | null }[] = await db
-      .select({ id: stageContainers.id, parentId: stageContainers.parentId, containerType: stageContainers.containerType, riotClient: stageContainers.riotClient })
+      .select({
+        id: stageContainers.id,
+        parentId: stageContainers.parentId,
+        containerType: stageContainers.containerType,
+        riotClient: stageContainers.riotClient,
+      })
       .from(stageContainers)
       .where(eq(stageContainers.id, id));
     if (!row) return null;
@@ -36,5 +41,8 @@ export async function findSetOfContainer(game: GameSlug, containerId: number): P
 /** Fills the client of a set that has none, a chosen one is never replaced. */
 export async function rememberSetRiotClient(game: GameSlug, setId: number, riotClient: SetRiotClient): Promise<void> {
   const { stageContainers } = gameTables(game);
-  await db.update(stageContainers).set({ riotClient }).where(and(eq(stageContainers.id, setId), isNull(stageContainers.riotClient)));
+  await db
+    .update(stageContainers)
+    .set({ riotClient })
+    .where(and(eq(stageContainers.id, setId), isNull(stageContainers.riotClient)));
 }

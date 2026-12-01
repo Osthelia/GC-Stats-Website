@@ -13,7 +13,17 @@
 
 import { and, eq, inArray, isNotNull, or, sql } from "drizzle-orm";
 import type { adminDb } from "@gc-stats/db/client";
-import { logos, sharedPeople, gameTables, lolGameEventsRaw, lolGameFramesRaw, lolGamePlayerStats, lolPersonAccounts, valPersonEsportsAccounts, valorantTablesOf } from "@gc-stats/db";
+import {
+  logos,
+  sharedPeople,
+  gameTables,
+  lolGameEventsRaw,
+  lolGameFramesRaw,
+  lolGamePlayerStats,
+  lolPersonAccounts,
+  valPersonEsportsAccounts,
+  valorantTablesOf,
+} from "@gc-stats/db";
 import { GAMES, type GameSlug } from "@gc-stats/db/game";
 
 /** The client or transaction a write runs on. */
@@ -44,7 +54,10 @@ export async function ensureGameProfiles(client: PersonWriteClient, game: GameSl
   const unique = [...new Set(personIds)];
   if (unique.length === 0) return;
   const { personProfiles } = gameTables(game);
-  await client.insert(personProfiles).values(unique.map((personId) => ({ personId }))).onConflictDoNothing();
+  await client
+    .insert(personProfiles)
+    .values(unique.map((personId) => ({ personId })))
+    .onConflictDoNothing();
 }
 
 /** Whether the person exists at all, in any game. */
@@ -58,7 +71,7 @@ export async function createPerson(
   client: PersonWriteClient,
   game: GameSlug,
   identity: PersonIdentityValues & { handle: string },
-  profile: ProfileValues = {}
+  profile: ProfileValues = {},
 ): Promise<number> {
   const { personProfiles } = gameTables(game);
   const [created] = await client.insert(sharedPeople).values(identity).returning({ id: sharedPeople.id });
@@ -94,7 +107,13 @@ async function isPersonInLolGames(client: PersonWriteClient, personId: number): 
   const [event] = await client
     .select({ seq: lolGameEventsRaw.seq })
     .from(lolGameEventsRaw)
-    .where(or(eq(lolGameEventsRaw.personId, personId), eq(lolGameEventsRaw.targetPersonId, personId), sql`${personId} = ANY(${lolGameEventsRaw.assistantPersonIds})`))
+    .where(
+      or(
+        eq(lolGameEventsRaw.personId, personId),
+        eq(lolGameEventsRaw.targetPersonId, personId),
+        sql`${personId} = ANY(${lolGameEventsRaw.assistantPersonIds})`,
+      ),
+    )
     .limit(1);
   return Boolean(event);
 }
@@ -111,11 +130,23 @@ async function isPersonInUse(client: PersonWriteClient, game: GameSlug, personId
   // One at a time, a transaction runs a single query at once.
   const [stat] = await client.select({ id: mapPlayerStats.id }).from(mapPlayerStats).where(eq(mapPlayerStats.personId, personId)).limit(1);
   if (stat) return true;
-  const [kill] = await client.select({ id: mapRoundKillsRaw.id }).from(mapRoundKillsRaw).where(or(eq(mapRoundKillsRaw.killerPersonId, personId), eq(mapRoundKillsRaw.victimPersonId, personId))).limit(1);
+  const [kill] = await client
+    .select({ id: mapRoundKillsRaw.id })
+    .from(mapRoundKillsRaw)
+    .where(or(eq(mapRoundKillsRaw.killerPersonId, personId), eq(mapRoundKillsRaw.victimPersonId, personId)))
+    .limit(1);
   if (kill) return true;
-  const [damage] = await client.select({ id: mapRoundDamagesRaw.id }).from(mapRoundDamagesRaw).where(or(eq(mapRoundDamagesRaw.attackerPersonId, personId), eq(mapRoundDamagesRaw.receiverPersonId, personId))).limit(1);
+  const [damage] = await client
+    .select({ id: mapRoundDamagesRaw.id })
+    .from(mapRoundDamagesRaw)
+    .where(or(eq(mapRoundDamagesRaw.attackerPersonId, personId), eq(mapRoundDamagesRaw.receiverPersonId, personId)))
+    .limit(1);
   if (damage) return true;
-  const [position] = await client.select({ id: mapRoundPlayerPositionsRaw.id }).from(mapRoundPlayerPositionsRaw).where(eq(mapRoundPlayerPositionsRaw.personId, personId)).limit(1);
+  const [position] = await client
+    .select({ id: mapRoundPlayerPositionsRaw.id })
+    .from(mapRoundPlayerPositionsRaw)
+    .where(eq(mapRoundPlayerPositionsRaw.personId, personId))
+    .limit(1);
   return Boolean(position);
 }
 
@@ -126,24 +157,39 @@ export function riotAccountsTableOf(game: GameSlug) {
 }
 
 /** What the merge screen can move, and removing the person would delete or leave behind. */
-export type PersonRemainingData = { category: "teamHistory" | "organizations" | "production" | "news" | "logos" | "riotAccounts" | "linkedAccount"; count: number };
+export type PersonRemainingData = {
+  category: "teamHistory" | "organizations" | "production" | "news" | "logos" | "riotAccounts" | "linkedAccount";
+  count: number;
+};
 
 export async function listRemainingPersonData(client: PersonWriteClient, game: GameSlug, personId: number): Promise<PersonRemainingData[]> {
   const { rosterMemberships, organizationMemberships, productionCredits, newsRelations } = gameTables(game);
   // One at a time, a transaction runs a single query at once.
   const rosters = await client.select({ id: rosterMemberships.id }).from(rosterMemberships).where(eq(rosterMemberships.personId, personId));
-  const organizations = await client.select({ id: organizationMemberships.id }).from(organizationMemberships).where(eq(organizationMemberships.personId, personId));
+  const organizations = await client
+    .select({ id: organizationMemberships.id })
+    .from(organizationMemberships)
+    .where(eq(organizationMemberships.personId, personId));
   const credits = await client.select({ id: productionCredits.id }).from(productionCredits).where(eq(productionCredits.personId, personId));
-  const news = await client.select({ id: newsRelations.id }).from(newsRelations).where(and(eq(newsRelations.relatableType, "person"), eq(newsRelations.relatableId, personId)));
+  const news = await client
+    .select({ id: newsRelations.id })
+    .from(newsRelations)
+    .where(and(eq(newsRelations.relatableType, "person"), eq(newsRelations.relatableId, personId)));
   const accountTable = riotAccountsTableOf(game);
   const accounts = accountTable ? await client.select({ puuid: accountTable.puuid }).from(accountTable).where(eq(accountTable.personId, personId)) : [];
   // Logos and the linked account belong to the identity, they are only lost when it goes.
   const identityGoes = !(await hasProfileElsewhere(client, game, personId));
   const ownLogos = identityGoes
-    ? await client.select({ id: logos.id }).from(logos).where(and(eq(logos.entityType, "person"), eq(logos.entityId, personId)))
+    ? await client
+        .select({ id: logos.id })
+        .from(logos)
+        .where(and(eq(logos.entityType, "person"), eq(logos.entityId, personId)))
     : [];
   const linked = identityGoes
-    ? await client.select({ id: sharedPeople.id }).from(sharedPeople).where(and(eq(sharedPeople.id, personId), isNotNull(sharedPeople.userId)))
+    ? await client
+        .select({ id: sharedPeople.id })
+        .from(sharedPeople)
+        .where(and(eq(sharedPeople.id, personId), isNotNull(sharedPeople.userId)))
     : [];
 
   const found: PersonRemainingData[] = [
@@ -164,12 +210,22 @@ export async function listRemainingPersonData(client: PersonWriteClient, game: G
  */
 export async function movePersonHiddenData(client: PersonWriteClient, game: GameSlug, sourcePersonId: number, targetPersonId: number): Promise<void> {
   const { liquipediaPersonNames, entrantMembers, matchPlayerPovs } = gameTables(game);
-  const [targetName] = await client.select({ id: liquipediaPersonNames.id }).from(liquipediaPersonNames).where(eq(liquipediaPersonNames.personId, targetPersonId)).limit(1);
+  const [targetName] = await client
+    .select({ id: liquipediaPersonNames.id })
+    .from(liquipediaPersonNames)
+    .where(eq(liquipediaPersonNames.personId, targetPersonId))
+    .limit(1);
   if (!targetName) await client.update(liquipediaPersonNames).set({ personId: targetPersonId }).where(eq(liquipediaPersonNames.personId, sourcePersonId));
 
-  const targetCredits = await client.select({ entrantId: entrantMembers.entrantId, role: entrantMembers.role }).from(entrantMembers).where(eq(entrantMembers.personId, targetPersonId));
+  const targetCredits = await client
+    .select({ entrantId: entrantMembers.entrantId, role: entrantMembers.role })
+    .from(entrantMembers)
+    .where(eq(entrantMembers.personId, targetPersonId));
   const taken = new Set(targetCredits.map((credit) => `${credit.entrantId}:${credit.role}`));
-  const sourceCredits = await client.select({ id: entrantMembers.id, entrantId: entrantMembers.entrantId, role: entrantMembers.role }).from(entrantMembers).where(eq(entrantMembers.personId, sourcePersonId));
+  const sourceCredits = await client
+    .select({ id: entrantMembers.id, entrantId: entrantMembers.entrantId, role: entrantMembers.role })
+    .from(entrantMembers)
+    .where(eq(entrantMembers.personId, sourcePersonId));
   const movable = sourceCredits.filter((credit) => !taken.has(`${credit.entrantId}:${credit.role}`)).map((credit) => credit.id);
   if (movable.length) await client.update(entrantMembers).set({ personId: targetPersonId }).where(inArray(entrantMembers.id, movable));
 
@@ -193,7 +249,8 @@ async function hasProfileElsewhere(client: PersonWriteClient, game: GameSlug, pe
 export async function removePersonFromGame(client: PersonWriteClient, game: GameSlug, personId: number): Promise<"ok" | "inUse"> {
   if (await isPersonInUse(client, game, personId)) return "inUse";
 
-  const { personProfiles, rosterMemberships, organizationMemberships, productionCredits, liquipediaPersonNames, entrantMembers, matchPlayerPovs } = gameTables(game);
+  const { personProfiles, rosterMemberships, organizationMemberships, productionCredits, liquipediaPersonNames, entrantMembers, matchPlayerPovs } =
+    gameTables(game);
   await client.delete(rosterMemberships).where(eq(rosterMemberships.personId, personId));
   await client.delete(organizationMemberships).where(eq(organizationMemberships.personId, personId));
   await client.delete(productionCredits).where(eq(productionCredits.personId, personId));

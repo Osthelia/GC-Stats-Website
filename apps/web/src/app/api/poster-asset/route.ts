@@ -15,7 +15,14 @@ import { NextResponse } from "next/server";
 const MAX_BYTES = 5 * 1024 * 1024;
 
 // The bucket serves everything as octet-stream, so the type comes from the extension.
-const IMAGE_TYPES: Record<string, string> = { webp: "image/webp", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", svg: "image/svg+xml" };
+const IMAGE_TYPES: Record<string, string> = {
+  webp: "image/webp",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  svg: "image/svg+xml",
+};
 
 function parseUrl(value: string | null | undefined): URL | null {
   try {

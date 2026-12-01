@@ -46,10 +46,21 @@ export async function getStageFinalStandings(game: GameSlug, tx: Tx, stageId: nu
   if (matchIds.length) conditions.push(inArray(stageQualifications.sourceMatchId, matchIds));
   if (conditions.length === 0) return [];
 
-  const rules = await tx.select().from(stageQualifications).where(and(eq(stageQualifications.destinationType, "placement"), or(...conditions)));
+  const rules = await tx
+    .select()
+    .from(stageQualifications)
+    .where(and(eq(stageQualifications.destinationType, "placement"), or(...conditions)));
   if (rules.length === 0) return [];
 
-  const results = await tx.select().from(qualificationResults).where(inArray(qualificationResults.qualificationId, rules.map((r) => r.id)));
+  const results = await tx
+    .select()
+    .from(qualificationResults)
+    .where(
+      inArray(
+        qualificationResults.qualificationId,
+        rules.map((r) => r.id),
+      ),
+    );
   const ruleById = new Map(rules.map((r) => [r.id, r]));
 
   const rows: StageFinalStandingRow[] = [];

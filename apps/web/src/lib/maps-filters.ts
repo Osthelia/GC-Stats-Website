@@ -79,7 +79,11 @@ export function mapsFilterConditions(game: GameSlug, filters: MapsFilters): SQL[
     conditions.push(
       inArray(
         matches.containerId,
-        db.select({ id: stageContainers.id }).from(stageContainers).innerJoin(stages, eq(stages.id, stageContainers.stageId)).where(eq(stages.tournamentId, filters.tournamentId)),
+        db
+          .select({ id: stageContainers.id })
+          .from(stageContainers)
+          .innerJoin(stages, eq(stages.id, stageContainers.stageId))
+          .where(eq(stages.tournamentId, filters.tournamentId)),
       ),
     );
   }

@@ -79,7 +79,10 @@ export function GlobalMatchRow({ match: m, vsLabel }: { match: HomeMatch; vsLabe
       <div className="flex items-center justify-center gap-6 sm:gap-10">
         <div className="flex w-32 flex-none flex-col items-center gap-2 text-center sm:w-48">
           <TeamBadge tag={m.aTag} logoUrl={m.aLogoUrl} logoUrlLight={m.aLogoUrlLight} size={44} />
-          <span className="w-full truncate text-[15px] tracking-tight" style={{ fontWeight: winA ? 700 : 500, color: winA ? GOLD : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)" }}>
+          <span
+            className="w-full truncate text-[15px] tracking-tight"
+            style={{ fontWeight: winA ? 700 : 500, color: winA ? GOLD : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)" }}
+          >
             {m.aName}
           </span>
         </div>
@@ -98,7 +101,10 @@ export function GlobalMatchRow({ match: m, vsLabel }: { match: HomeMatch; vsLabe
 
         <div className="flex w-32 flex-none flex-col items-center gap-2 text-center sm:w-48">
           <TeamBadge tag={m.bTag} logoUrl={m.bLogoUrl} logoUrlLight={m.bLogoUrlLight} size={44} />
-          <span className="w-full truncate text-[15px] tracking-tight" style={{ fontWeight: winB ? 700 : 500, color: winB ? GOLD : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)" }}>
+          <span
+            className="w-full truncate text-[15px] tracking-tight"
+            style={{ fontWeight: winB ? 700 : 500, color: winB ? GOLD : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)" }}
+          >
             {m.bName}
           </span>
         </div>

@@ -36,7 +36,9 @@ function mapMedia(raw: RawMedia[] | undefined): XSignalMedia[] {
     if (item.type === "photo") {
       media.push({ type: "photo", url: item.media_url_https, previewUrl: null });
     } else if (item.type === "video" || item.type === "animated_gif") {
-      const mp4 = (item.video_info?.variants ?? []).filter((v) => v.content_type === "video/mp4" && v.url).sort((a, b) => (b.bitrate ?? 0) - (a.bitrate ?? 0))[0];
+      const mp4 = (item.video_info?.variants ?? [])
+        .filter((v) => v.content_type === "video/mp4" && v.url)
+        .sort((a, b) => (b.bitrate ?? 0) - (a.bitrate ?? 0))[0];
       media.push({ type: "video", url: mp4?.url ?? item.media_url_https, previewUrl: item.media_url_https });
     }
   }

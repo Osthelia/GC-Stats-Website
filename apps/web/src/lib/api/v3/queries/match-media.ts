@@ -130,7 +130,9 @@ async function getVods(game: GameSlug, matchId: number): Promise<ApiMatchVod[]> 
 
   const [mapRows, organizationRows] = await Promise.all([
     mapIds.length ? db.select({ id: maps.id, order: maps.order }).from(maps).where(inArray(maps.id, mapIds)) : [],
-    organizationIds.length ? db.select({ id: organizations.id, name: organizations.name }).from(organizations).where(inArray(organizations.id, organizationIds)) : [],
+    organizationIds.length
+      ? db.select({ id: organizations.id, name: organizations.name }).from(organizations).where(inArray(organizations.id, organizationIds))
+      : [],
   ]);
   const orderByMapId = new Map(mapRows.map((m) => [m.id, m.order]));
   const organizationById = new Map(organizationRows.map((o) => [o.id, o]));

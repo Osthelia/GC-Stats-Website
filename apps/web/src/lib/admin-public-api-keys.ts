@@ -75,7 +75,15 @@ async function withRequests(rows: RawRow[]): Promise<AdminPublicApiKeyRow[]> {
     ? await db
         .select({ apiKeyId: apiRequestLog.apiKeyId, total: sql<number>`count(*)::int` })
         .from(apiRequestLog)
-        .where(and(inArray(apiRequestLog.apiKeyId, rows.map((r) => r.id)), gte(apiRequestLog.createdAt, sql`now() - interval '30 days'`)))
+        .where(
+          and(
+            inArray(
+              apiRequestLog.apiKeyId,
+              rows.map((r) => r.id),
+            ),
+            gte(apiRequestLog.createdAt, sql`now() - interval '30 days'`),
+          ),
+        )
         .groupBy(apiRequestLog.apiKeyId)
     : [];
   const byKey = new Map(counts.map((c) => [c.apiKeyId, c.total]));
@@ -89,12 +97,21 @@ async function withRequests(rows: RawRow[]): Promise<AdminPublicApiKeyRow[]> {
   }));
 }
 
-export async function listAdminPublicApiKeys(opts: { q: string; status: PublicApiKeyStatusFilter | null; page: number }): Promise<{ rows: AdminPublicApiKeyRow[]; total: number }> {
+export async function listAdminPublicApiKeys(opts: {
+  q: string;
+  status: PublicApiKeyStatusFilter | null;
+  page: number;
+}): Promise<{ rows: AdminPublicApiKeyRow[]; total: number }> {
   const conditions: (SQL | undefined)[] = [eq(apiKeys.kind, "public")];
   if (opts.status) conditions.push(STATUS_CLAUSE[opts.status]);
   if (opts.q) {
     const variants = typoVariants(opts.q.toLowerCase());
-    const clauses = variants.flatMap((v) => [foldedIlike(apiKeys.clientName, v), foldedIlike(apiKeys.usageDescription, v), foldedIlike(users.username, v), foldedIlike(users.email, v)]);
+    const clauses = variants.flatMap((v) => [
+      foldedIlike(apiKeys.clientName, v),
+      foldedIlike(apiKeys.usageDescription, v),
+      foldedIlike(users.username, v),
+      foldedIlike(users.email, v),
+    ]);
     if (/^\d+$/.test(opts.q)) clauses.push(eq(apiKeys.id, Number(opts.q)));
     conditions.push(or(...clauses));
   }
@@ -109,7 +126,11 @@ export async function listAdminPublicApiKeys(opts: { q: string; status: PublicAp
       .orderBy(desc(apiKeys.createdAt))
       .limit(PUBLIC_API_KEYS_PAGE_SIZE)
       .offset((opts.page - 1) * PUBLIC_API_KEYS_PAGE_SIZE),
-    db.select({ total: sql<number>`count(*)::int` }).from(apiKeys).leftJoin(users, eq(users.id, apiKeys.userId)).where(where),
+    db
+      .select({ total: sql<number>`count(*)::int` })
+      .from(apiKeys)
+      .leftJoin(users, eq(users.id, apiKeys.userId))
+      .where(where),
   ]);
   return { rows: await withRequests(rows as RawRow[]), total: totalRow?.total ?? 0 };
 }

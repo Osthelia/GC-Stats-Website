@@ -33,7 +33,7 @@ function TournamentLogoTile({ src, name }: { src: string | null; name: string })
   const [failed, setFailed] = useState(false);
   return (
     <div className="flex size-24 shrink-0 items-center justify-center self-center overflow-hidden rounded-xl border bg-muted/40 md:size-28 md:self-start">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {}
       <img src={src && !failed ? src : defaultTournamentLogo(game)} alt={name} className="size-full object-contain p-2" onError={() => setFailed(true)} />
     </div>
   );
@@ -138,7 +138,11 @@ export function TournamentDetailHeader({
             )}
           </div>
 
-          {tournament.description && <p className="mt-3 whitespace-pre-line rounded-md border-l-2 border-l-amber-400 bg-muted/30 p-3 text-sm text-muted-foreground">{tournament.description}</p>}
+          {tournament.description && (
+            <p className="mt-3 whitespace-pre-line rounded-md border-l-2 border-l-amber-400 bg-muted/30 p-3 text-sm text-muted-foreground">
+              {tournament.description}
+            </p>
+          )}
         </div>
 
         <div className="flex w-full flex-row flex-wrap gap-2 md:w-48 md:shrink-0 md:flex-col">

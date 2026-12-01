@@ -42,14 +42,28 @@ export function StageDialog({
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [fieldErrors, setFieldErrors] = useState<StageFieldErrors>({});
-  const [form, setForm] = useState<FormState>({ name: "", sequenceOrder: String(nextSequenceOrder), status: "pending", startDate: "", endDate: "", liquipediaLink: "" });
+  const [form, setForm] = useState<FormState>({
+    name: "",
+    sequenceOrder: String(nextSequenceOrder),
+    status: "pending",
+    startDate: "",
+    endDate: "",
+    liquipediaLink: "",
+  });
 
   useEffect(() => {
     if (open) {
       setForm(
         stage
-          ? { name: stage.name, sequenceOrder: String(stage.sequenceOrder), status: stage.status, startDate: stage.startDate ?? "", endDate: stage.endDate ?? "", liquipediaLink: stage.liquipediaLink ?? "" }
-          : { name: "", sequenceOrder: String(nextSequenceOrder), status: "pending", startDate: "", endDate: "", liquipediaLink: "" }
+          ? {
+              name: stage.name,
+              sequenceOrder: String(stage.sequenceOrder),
+              status: stage.status,
+              startDate: stage.startDate ?? "",
+              endDate: stage.endDate ?? "",
+              liquipediaLink: stage.liquipediaLink ?? "",
+            }
+          : { name: "", sequenceOrder: String(nextSequenceOrder), status: "pending", startDate: "", endDate: "", liquipediaLink: "" },
       );
       setFieldErrors({});
     }
@@ -92,17 +106,36 @@ export function StageDialog({
             <Input id="stg-name" value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} aria-invalid={!!fieldErrors.name} />
           </FormField>
           <FormField label={t("fieldSequenceOrder")} htmlFor="stg-order" required error={err("sequenceOrder")} hint={t("fieldSequenceOrderHint")}>
-            <Input id="stg-order" type="number" min={1} value={form.sequenceOrder} onChange={(e) => setForm((p) => ({ ...p, sequenceOrder: e.target.value }))} aria-invalid={!!fieldErrors.sequenceOrder} />
+            <Input
+              id="stg-order"
+              type="number"
+              min={1}
+              value={form.sequenceOrder}
+              onChange={(e) => setForm((p) => ({ ...p, sequenceOrder: e.target.value }))}
+              aria-invalid={!!fieldErrors.sequenceOrder}
+            />
           </FormField>
           <FormField label={t("fieldStatus")} htmlFor="stg-status" required error={err("status")} hint={t("fieldStatusHint")}>
             <StageStatusSelect id="stg-status" value={form.status} onChange={(status) => setForm((p) => ({ ...p, status }))} invalid={!!fieldErrors.status} />
           </FormField>
           <div className="grid grid-cols-2 gap-4">
             <FormField label={t("fieldStartDate")} htmlFor="stg-start-date" error={err("startDate")}>
-              <Input id="stg-start-date" type="date" value={form.startDate} onChange={(e) => setForm((p) => ({ ...p, startDate: e.target.value }))} aria-invalid={!!fieldErrors.startDate} />
+              <Input
+                id="stg-start-date"
+                type="date"
+                value={form.startDate}
+                onChange={(e) => setForm((p) => ({ ...p, startDate: e.target.value }))}
+                aria-invalid={!!fieldErrors.startDate}
+              />
             </FormField>
             <FormField label={t("fieldEndDate")} htmlFor="stg-end-date" error={err("endDate")}>
-              <Input id="stg-end-date" type="date" value={form.endDate} onChange={(e) => setForm((p) => ({ ...p, endDate: e.target.value }))} aria-invalid={!!fieldErrors.endDate} />
+              <Input
+                id="stg-end-date"
+                type="date"
+                value={form.endDate}
+                onChange={(e) => setForm((p) => ({ ...p, endDate: e.target.value }))}
+                aria-invalid={!!fieldErrors.endDate}
+              />
             </FormField>
           </div>
           <FormField label={t("fieldLiquipedia")} htmlFor="stg-liquipedia" error={err("liquipediaLink")}>

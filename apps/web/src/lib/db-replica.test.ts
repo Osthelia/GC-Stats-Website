@@ -18,7 +18,9 @@ const failure = (code: string) => Object.assign(new Error("failed"), { code });
 
 describe("replicaUrl", () => {
   it("changes the host only", () => {
-    expect(replicaUrl("postgres://u:p%40ss@pg-pooler-rw.data.svc:5432/gcs", "pg-pooler-ro.data.svc")).toBe("postgres://u:p%40ss@pg-pooler-ro.data.svc:5432/gcs");
+    expect(replicaUrl("postgres://u:p%40ss@pg-pooler-rw.data.svc:5432/gcs", "pg-pooler-ro.data.svc")).toBe(
+      "postgres://u:p%40ss@pg-pooler-ro.data.svc:5432/gcs",
+    );
   });
   it("is null without a replica", () => {
     expect(replicaUrl("postgres://u@host/gcs", undefined)).toBeNull();
@@ -52,20 +54,29 @@ describe("createFallbackPool", () => {
   };
 
   it("reads the replica once it answered the probe", async () => {
-    const { reads, primary } = await setup(async () => 1, async () => "replica");
+    const { reads, primary } = await setup(
+      async () => 1,
+      async () => "replica",
+    );
     await expect(reads.query("select 1")).resolves.toBe("replica");
     expect(primary.query).not.toHaveBeenCalled();
   });
 
   it("stays on the primary while the probe fails", async () => {
-    const { reads, replica } = await setup(async () => Promise.reject(failure("ECONNREFUSED")), async () => "replica");
+    const { reads, replica } = await setup(
+      async () => Promise.reject(failure("ECONNREFUSED")),
+      async () => "replica",
+    );
     await expect(reads.query("select 1")).resolves.toBe("primary");
     expect(replica.query).not.toHaveBeenCalled();
   });
 
   it("runs a failed read on the primary, then leaves the replica until the next probe", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    const { reads, replica, later, state } = await setup(async () => 1, async () => Promise.reject(failure("08P01")));
+    const { reads, replica, later, state } = await setup(
+      async () => 1,
+      async () => Promise.reject(failure("08P01")),
+    );
     await expect(reads.query("select 1")).resolves.toBe("primary");
     await expect(reads.query("select 1")).resolves.toBe("primary");
     expect(replica.query).toHaveBeenCalledTimes(1);
@@ -76,7 +87,10 @@ describe("createFallbackPool", () => {
   });
 
   it("does not hide an SQL error", async () => {
-    const { reads, primary } = await setup(async () => 1, async () => Promise.reject(failure("42P01")));
+    const { reads, primary } = await setup(
+      async () => 1,
+      async () => Promise.reject(failure("42P01")),
+    );
     await expect(reads.query("select 1")).rejects.toMatchObject({ code: "42P01" });
     expect(primary.query).not.toHaveBeenCalled();
   });

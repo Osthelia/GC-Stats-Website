@@ -36,7 +36,11 @@ async function requireVetoActor(game: GameSlug, tournamentId: number, scope: Vet
   const { tournaments } = gameTables(game);
   if (scope.organizationId === undefined) return (await requireActorPermission(PERMISSIONS.tournamentsManage, game)).userId;
   const { userId } = await requireDashboardOrgActorPermission(scope.organizationId, ORGANIZATION_PERMISSIONS.vetoManage);
-  const [tournament] = await db.select({ organizerOrganizationId: tournaments.organizerOrganizationId }).from(tournaments).where(eq(tournaments.id, tournamentId)).limit(1);
+  const [tournament] = await db
+    .select({ organizerOrganizationId: tournaments.organizerOrganizationId })
+    .from(tournaments)
+    .where(eq(tournaments.id, tournamentId))
+    .limit(1);
   if (tournament?.organizerOrganizationId !== scope.organizationId) throw new Error("Not authorized");
   return userId;
 }
@@ -67,13 +71,23 @@ export type VetoToggleResult = { ok: true } | { ok: false; error: "notFound" };
 export async function setTournamentVetoEnabled(game: GameSlug, tournamentId: number, enabled: boolean): Promise<VetoToggleResult> {
   const { tournaments } = gameTables(game);
   const { userId: actorUserId } = await requireActorPermission(PERMISSIONS.tournamentsManage, game);
-  const [tournament] = await db.select({ id: tournaments.id, vetoEnabled: tournaments.vetoEnabled }).from(tournaments).where(eq(tournaments.id, tournamentId)).limit(1);
+  const [tournament] = await db
+    .select({ id: tournaments.id, vetoEnabled: tournaments.vetoEnabled })
+    .from(tournaments)
+    .where(eq(tournaments.id, tournamentId))
+    .limit(1);
   if (!tournament) return { ok: false, error: "notFound" };
   if (tournament.vetoEnabled === enabled) return { ok: true };
 
   await db.update(tournaments).set({ vetoEnabled: enabled }).where(eq(tournaments.id, tournamentId));
   if (enabled) await ensureVetoTokens(game, tournamentId);
-  await logActivity({ subject: "tournament", subjectId: tournamentId, event: "updated", description: `${enabled ? "Enabled" : "Disabled"} the live veto of tournament #${tournamentId}`, actorUserId });
+  await logActivity({
+    subject: "tournament",
+    subjectId: tournamentId,
+    event: "updated",
+    description: `${enabled ? "Enabled" : "Disabled"} the live veto of tournament #${tournamentId}`,
+    actorUserId,
+  });
   return { ok: true };
 }
 
@@ -133,7 +147,8 @@ export async function saveVetoSettings(game: GameSlug, tournamentId: number, inp
   if (Object.keys(fieldErrors).length === 0) {
     // The pool of a veto in progress must not move under the teams.
     const current = await getVetoSettings(tournamentId);
-    const poolChanged = JSON.stringify(current.mapPool) !== JSON.stringify(input.mapPool) || (current.mapPoolPatch ?? "") !== (input.mapPool.length > 0 ? "" : patch);
+    const poolChanged =
+      JSON.stringify(current.mapPool) !== JSON.stringify(input.mapPool) || (current.mapPoolPatch ?? "") !== (input.mapPool.length > 0 ? "" : patch);
     if (poolChanged) {
       const [running] = await db
         .select({ matchId: matchVetoSessions.matchId })
@@ -156,15 +171,31 @@ export async function saveVetoSettings(game: GameSlug, tournamentId: number, inp
     mapPool: input.mapPool,
     mapPoolPatch: input.mapPool.length > 0 ? null : patch,
   };
-  await db.insert(tournamentVetoSettings).values({ tournamentId, ...values }).onConflictDoUpdate({ target: tournamentVetoSettings.tournamentId, set: values });
-  await logActivity({ subject: "tournament", subjectId: tournamentId, event: "updated", description: `Saved the veto settings of tournament #${tournamentId}`, actorUserId: actorUserId, properties: { section: "veto", organizationId: scope.organizationId } });
+  await db
+    .insert(tournamentVetoSettings)
+    .values({ tournamentId, ...values })
+    .onConflictDoUpdate({ target: tournamentVetoSettings.tournamentId, set: values });
+  await logActivity({
+    subject: "tournament",
+    subjectId: tournamentId,
+    event: "updated",
+    description: `Saved the veto settings of tournament #${tournamentId}`,
+    actorUserId,
+    properties: { section: "veto", organizationId: scope.organizationId },
+  });
   return { ok: true };
 }
 
 export type MatchPoolResult = { ok: true } | { ok: false; error: "notFound" | "invalidMap" | "duplicateMap" | "poolSize" | "vetoStarted" };
 
 /** Pool of one match, an empty list goes back to the tournament pool. */
-export async function saveMatchVetoPool(game: GameSlug, tournamentId: number, matchId: number, mapPool: string[], scope: VetoScope = {}): Promise<MatchPoolResult> {
+export async function saveMatchVetoPool(
+  game: GameSlug,
+  tournamentId: number,
+  matchId: number,
+  mapPool: string[],
+  scope: VetoScope = {},
+): Promise<MatchPoolResult> {
   const { matchVetoSessions } = valorantTablesOf(game);
   const actorUserId = await requireVetoActor(game, tournamentId, scope);
   if ((await matchTournamentId(game, matchId)) !== tournamentId) return { ok: false, error: "notFound" };
@@ -176,8 +207,18 @@ export async function saveMatchVetoPool(game: GameSlug, tournamentId: number, ma
   const [session] = await db.select({ status: matchVetoSessions.status }).from(matchVetoSessions).where(eq(matchVetoSessions.matchId, matchId)).limit(1);
   if (session && session.status !== "waiting") return { ok: false, error: "vetoStarted" };
 
-  await db.insert(matchVetoSessions).values({ matchId, mapPool }).onConflictDoUpdate({ target: matchVetoSessions.matchId, set: { mapPool, updatedAt: new Date() } });
-  await logActivity({ subject: "match", subjectId: matchId, event: "updated", description: `Saved the veto map pool of match #${matchId}`, actorUserId: actorUserId, properties: { section: "veto", mapPool } });
+  await db
+    .insert(matchVetoSessions)
+    .values({ matchId, mapPool })
+    .onConflictDoUpdate({ target: matchVetoSessions.matchId, set: { mapPool, updatedAt: new Date() } });
+  await logActivity({
+    subject: "match",
+    subjectId: matchId,
+    event: "updated",
+    description: `Saved the veto map pool of match #${matchId}`,
+    actorUserId,
+    properties: { section: "veto", mapPool },
+  });
   return { ok: true };
 }
 
@@ -186,11 +227,22 @@ export type RegenerateLinkResult = { ok: true; token: string } | { ok: false; er
 export async function regenerateTeamVetoLink(game: GameSlug, tournamentId: number, entrantId: number, scope: VetoScope = {}): Promise<RegenerateLinkResult> {
   const { entrants } = gameTables(game);
   const actorUserId = await requireVetoActor(game, tournamentId, scope);
-  const [entrant] = await db.select({ id: entrants.id }).from(entrants).where(and(eq(entrants.id, entrantId), eq(entrants.tournamentId, tournamentId))).limit(1);
+  const [entrant] = await db
+    .select({ id: entrants.id })
+    .from(entrants)
+    .where(and(eq(entrants.id, entrantId), eq(entrants.tournamentId, tournamentId)))
+    .limit(1);
   if (!entrant) return { ok: false, error: "notFound" };
 
   const token = await regenerateVetoToken(game, entrantId);
-  await logActivity({ subject: "tournament", subjectId: tournamentId, event: "updated", description: `Regenerated the veto link of entrant #${entrantId}`, actorUserId: actorUserId, properties: { section: "veto", entrantId } });
+  await logActivity({
+    subject: "tournament",
+    subjectId: tournamentId,
+    event: "updated",
+    description: `Regenerated the veto link of entrant #${entrantId}`,
+    actorUserId,
+    properties: { section: "veto", entrantId },
+  });
   return { ok: true, token };
 }
 
@@ -201,6 +253,13 @@ export async function resetMatchVeto(game: GameSlug, tournamentId: number, match
   if ((await matchTournamentId(game, matchId)) !== tournamentId) return { ok: false, error: "notFound" };
 
   await resetVeto(matchId);
-  await logActivity({ subject: "match", subjectId: matchId, event: "updated", description: `Reset the live veto of match #${matchId}`, actorUserId: actorUserId, properties: { section: "veto" } });
+  await logActivity({
+    subject: "match",
+    subjectId: matchId,
+    event: "updated",
+    description: `Reset the live veto of match #${matchId}`,
+    actorUserId,
+    properties: { section: "veto" },
+  });
   return { ok: true };
 }

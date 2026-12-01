@@ -53,7 +53,10 @@ export async function previewBroadcastImport(game: GameSlug, tournamentId: numbe
       .from(liquipediaPersonNames)
       .innerJoin(people, eq(people.id, liquipediaPersonNames.personId))
       .where(inArray(sql`lower(${liquipediaPersonNames.name})`, names)),
-    db.select({ id: people.id, handle: people.handle }).from(people).where(inArray(sql`lower(${people.handle})`, handles)),
+    db
+      .select({ id: people.id, handle: people.handle })
+      .from(people)
+      .where(inArray(sql`lower(${people.handle})`, handles)),
   ]);
 
   const personByName = new Map(mapped.map((r) => [r.name.toLowerCase(), { id: r.id, handle: r.handle }]));
@@ -124,26 +127,49 @@ export async function importBroadcastCredits(game: GameSlug, tournamentId: numbe
       continue;
     }
     const credits = Array.isArray(row.credits) ? row.credits : [];
-    const valid = credits.length > 0 && credits.length <= MAX_CREDITS_PER_ROW && credits.every((c) => typeof c?.role === "string" && c.role.trim() !== "" && c.role.length <= 100 && (c.title === null || (typeof c.title === "string" && c.title.length <= 150)));
+    const valid =
+      credits.length > 0 &&
+      credits.length <= MAX_CREDITS_PER_ROW &&
+      credits.every(
+        (c) =>
+          typeof c?.role === "string" &&
+          c.role.trim() !== "" &&
+          c.role.length <= 100 &&
+          (c.title === null || (typeof c.title === "string" && c.title.length <= 150)),
+      );
     if (!valid) {
       rowErrors[name] = "invalidCredits";
       continue;
     }
-    cleaned.push({ name, personId: row.personId as number, organizationId: row.organizationId as number, credits: credits.map((c) => ({ role: c.role.trim(), title: c.title?.trim() || null })) });
+    cleaned.push({
+      name,
+      personId: row.personId as number,
+      organizationId: row.organizationId as number,
+      credits: credits.map((c) => ({ role: c.role.trim(), title: c.title?.trim() || null })),
+    });
   }
 
   const personIds = [...new Set(cleaned.map((r) => r.personId))];
   const found = new Set(personIds.length ? (await db.select({ id: people.id }).from(people).where(inArray(people.id, personIds))).map((p) => p.id) : []);
   for (const row of cleaned) if (!found.has(row.personId)) rowErrors[row.name] = "personNotFound";
   const organizationIds = [...new Set(cleaned.map((r) => r.organizationId))];
-  const foundOrganizations = new Set(organizationIds.length ? (await db.select({ id: organizations.id }).from(organizations).where(inArray(organizations.id, organizationIds))).map((o) => o.id) : []);
+  const foundOrganizations = new Set(
+    organizationIds.length
+      ? (await db.select({ id: organizations.id }).from(organizations).where(inArray(organizations.id, organizationIds))).map((o) => o.id)
+      : [],
+  );
   for (const row of cleaned) if (!rowErrors[row.name] && !foundOrganizations.has(row.organizationId)) rowErrors[row.name] = "organizationNotFound";
   if (Object.keys(rowErrors).length > 0) return { ok: false, rowErrors };
   if (cleaned.length === 0) return { ok: false, error: "empty", rowErrors: {} };
 
   return db.transaction(async (tx) => {
     const existing = await tx
-      .select({ personId: productionCredits.personId, organizationId: productionCredits.organizationId, role: productionCredits.role, title: productionCredits.titleOverride })
+      .select({
+        personId: productionCredits.personId,
+        organizationId: productionCredits.organizationId,
+        role: productionCredits.role,
+        title: productionCredits.titleOverride,
+      })
       .from(productionCredits)
       .where(and(eq(productionCredits.tournamentId, tournamentId), inArray(productionCredits.personId, personIds)));
     const known = new Set(existing.map((c) => `${c.personId}:${c.organizationId}:${c.role}:${c.title ?? ""}`));
@@ -163,12 +189,39 @@ export async function importBroadcastCredits(game: GameSlug, tournamentId: numbe
     }
     if (toInsert.length > 0) {
       await tx.insert(productionCredits).values(toInsert);
-      await logActivity({ game, subject: "credit", subjectId: null, event: "created", description: `Imported ${toInsert.length} production credit(s) from Liquipedia on tournament #${tournamentId}`, actorUserId: userId, properties: { tournamentId, personIds, organizationIds } }, tx);
+      await logActivity(
+        {
+          game,
+          subject: "credit",
+          subjectId: null,
+          event: "created",
+          description: `Imported ${toInsert.length} production credit(s) from Liquipedia on tournament #${tournamentId}`,
+          actorUserId: userId,
+          properties: { tournamentId, personIds, organizationIds },
+        },
+        tx,
+      );
     }
 
     // Remember the Liquipedia page so the info import reads the profile, never taking a name or a person already mapped.
-    const mappedPeople = new Set((await tx.select({ personId: liquipediaPersonNames.personId }).from(liquipediaPersonNames).where(inArray(liquipediaPersonNames.personId, personIds))).map((r) => r.personId));
-    const takenNames = new Set((await tx.select({ name: liquipediaPersonNames.name }).from(liquipediaPersonNames).where(inArray(sql`lower(${liquipediaPersonNames.name})`, cleaned.map((r) => r.name.toLowerCase())))).map((r) => r.name.toLowerCase()));
+    const mappedPeople = new Set(
+      (await tx.select({ personId: liquipediaPersonNames.personId }).from(liquipediaPersonNames).where(inArray(liquipediaPersonNames.personId, personIds))).map(
+        (r) => r.personId,
+      ),
+    );
+    const takenNames = new Set(
+      (
+        await tx
+          .select({ name: liquipediaPersonNames.name })
+          .from(liquipediaPersonNames)
+          .where(
+            inArray(
+              sql`lower(${liquipediaPersonNames.name})`,
+              cleaned.map((r) => r.name.toLowerCase()),
+            ),
+          )
+      ).map((r) => r.name.toLowerCase()),
+    );
     const newMappings: { personId: number; name: string }[] = [];
     for (const row of cleaned) {
       if (mappedPeople.has(row.personId) || takenNames.has(row.name.toLowerCase())) continue;

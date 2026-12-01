@@ -45,10 +45,7 @@ export function ThemedLogoImage({
 
   if (failed) {
     return (
-      <div
-        className={cn("flex items-center justify-center bg-muted text-muted-foreground", className)}
-        style={{ width, height }}
-      >
+      <div className={cn("flex items-center justify-center bg-muted text-muted-foreground", className)} style={{ width, height }}>
         <ImageOff className="size-1/2" />
       </div>
     );
@@ -61,7 +58,15 @@ export function ThemedLogoImage({
   return (
     <>
       <Image src={dark} alt={alt} width={width} height={height} className={cn(className, "site-light:hidden")} unoptimized onError={() => setFailed(true)} />
-      <Image src={light} alt={alt} width={width} height={height} className={cn(className, "hidden site-light:block")} unoptimized onError={() => setFailed(true)} />
+      <Image
+        src={light}
+        alt={alt}
+        width={width}
+        height={height}
+        className={cn(className, "hidden site-light:block")}
+        unoptimized
+        onError={() => setFailed(true)}
+      />
     </>
   );
 }

@@ -40,8 +40,8 @@ async function activeGlobalSanction(userId: string, types: string[]) {
         isNull(sanctions.revokedAt),
         or(...types.map((t) => eq(sanctions.type, t))),
         sql`${sanctions.startsAt} <= ${now}`,
-        or(isNull(sanctions.endsAt), gt(sanctions.endsAt, now))
-      )
+        or(isNull(sanctions.endsAt), gt(sanctions.endsAt, now)),
+      ),
     )
     .limit(1);
   return !!row;
@@ -70,14 +70,7 @@ export async function canCreateThread(userId: string): Promise<boolean> {
     .select({ count: sql<number>`count(*)::int` })
     .from(forumMessages)
     .innerJoin(forumThreads, eq(forumThreads.id, forumMessages.threadId))
-    .where(
-      and(
-        eq(forumMessages.userId, userId),
-        isNull(forumMessages.parentId),
-        eq(forumThreads.category, "general"),
-        gt(forumMessages.createdAt, cutoff)
-      )
-    );
+    .where(and(eq(forumMessages.userId, userId), isNull(forumMessages.parentId), eq(forumThreads.category, "general"), gt(forumMessages.createdAt, cutoff)));
   return (row?.count ?? 0) < THREAD_CREATE_LIMIT;
 }
 
@@ -116,7 +109,13 @@ export async function issueAutomodMute(game: GameSlug, userId: string, reason: s
     })
     .returning({ id: sanctions.id });
 
-  await notify({ recipientId: userId, type: "sanction.issued", authorId: null, link: `/settings/sanctions/${created!.id}`, data: { sanctionId: created!.id, sanctionType: "mute" } });
+  await notify({
+    recipientId: userId,
+    type: "sanction.issued",
+    authorId: null,
+    link: `/settings/sanctions/${created!.id}`,
+    data: { sanctionId: created!.id, sanctionType: "mute" },
+  });
 }
 
 export { AUTOMOD_MUTE_FLAG_INTERVAL };

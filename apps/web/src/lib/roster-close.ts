@@ -1,5 +1,5 @@
 import { and, eq, inArray, ne } from "drizzle-orm";
-import { adminDb as db } from "@gc-stats/db/client";
+import { type adminDb as db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
 import type { GameSlug } from "@gc-stats/db/game";
 import { closeRange } from "@/lib/daterange";
@@ -13,8 +13,18 @@ export async function closeOpenMemberships(game: GameSlug, tx: Tx, ids: number[]
   const rows = await tx
     .select({ id: rosterMemberships.id, period: rosterMemberships.period })
     .from(rosterMemberships)
-    .where(and(inArray(rosterMemberships.id, ids), eq(rosterMemberships.personId, personId), ne(rosterMemberships.teamId, teamId), eq(rosterMemberships.hasLeft, false)));
+    .where(
+      and(
+        inArray(rosterMemberships.id, ids),
+        eq(rosterMemberships.personId, personId),
+        ne(rosterMemberships.teamId, teamId),
+        eq(rosterMemberships.hasLeft, false),
+      ),
+    );
   for (const row of rows) {
-    await tx.update(rosterMemberships).set({ period: closeRange(row.period, closeAt), hasLeft: true }).where(eq(rosterMemberships.id, row.id));
+    await tx
+      .update(rosterMemberships)
+      .set({ period: closeRange(row.period, closeAt), hasLeft: true })
+      .where(eq(rosterMemberships.id, row.id));
   }
 }

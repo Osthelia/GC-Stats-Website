@@ -11,7 +11,7 @@
  */
 
 import { eq, inArray } from "drizzle-orm";
-import { gameTables, valorantTables } from "@gc-stats/db";
+import { gameTables, type valorantTables } from "@gc-stats/db";
 import type { Tx } from "./repository";
 import { findGroupRankSeeds, findQualificationSeeds, fillMatchSlotFromSeed } from "./repository";
 import { computeContainerStandings } from "./standings";
@@ -19,10 +19,7 @@ import type { GameSlug } from "@gc-stats/db/game";
 
 async function recordQualification(game: GameSlug, tx: Tx, qualificationId: number, entrantId: number, rank: number | null): Promise<void> {
   const { qualificationResults } = gameTables(game);
-  await tx
-    .insert(qualificationResults)
-    .values({ qualificationId, entrantId, rank })
-    .onConflictDoNothing();
+  await tx.insert(qualificationResults).values({ qualificationId, entrantId, rank }).onConflictDoNothing();
 }
 
 /**
@@ -34,7 +31,7 @@ async function recordQualification(game: GameSlug, tx: Tx, qualificationId: numb
  * `resolveMatchInGraph`'s bracket-edge propagation.
  */
 export async function resolveContainerRankQualifications(game: GameSlug, tx: Tx, container: typeof valorantTables.stageContainers.$inferSelect): Promise<void> {
-  const { stageQualifications, stageContainers } = gameTables(game);
+  const { stageQualifications } = gameTables(game);
   const rules = await tx.select().from(stageQualifications).where(eq(stageQualifications.sourceContainerId, container.id));
   if (rules.length === 0) return;
 
@@ -73,7 +70,11 @@ export async function resolveMatchQualifications(game: GameSlug, tx: Tx, matchId
 export async function resolveContainerMatchQualifications(game: GameSlug, tx: Tx, containerId: number): Promise<void> {
   const { matches } = gameTables(game);
   const containerMatches = await tx.select({ id: matches.id }).from(matches).where(eq(matches.containerId, containerId));
-  await resolveMatchOutcomeRules(game, tx, containerMatches.map((m) => m.id));
+  await resolveMatchOutcomeRules(
+    game,
+    tx,
+    containerMatches.map((m) => m.id),
+  );
 }
 
 async function resolveMatchOutcomeRules(game: GameSlug, tx: Tx, matchIds: number[]): Promise<void> {

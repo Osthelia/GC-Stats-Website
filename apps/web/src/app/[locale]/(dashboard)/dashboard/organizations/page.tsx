@@ -29,7 +29,7 @@ export default async function DashboardAllOrganizationsPage({ params }: { params
   const t = await getTranslations({ locale, namespace: "dashboard.picker" });
   const logoUrls = await getCurrentLogoUrlsThemed(
     "organization",
-    access.memberships.map((m) => m.organizationId)
+    access.memberships.map((m) => m.organizationId),
   );
 
   return (

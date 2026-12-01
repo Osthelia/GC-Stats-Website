@@ -82,9 +82,30 @@ export default async function AdminRolesPage({
         <Table>
           <TableHeader>
             <TableRow>
-              <AdminSortableTh pathname={sortable.pathname} col="name" label={t("columnName")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-              <AdminSortableTh pathname={sortable.pathname} col="memberCount" label={t("columnMembers")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-              <AdminSortableTh pathname={sortable.pathname} col="permissionCount" label={t("columnPermissions")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="name"
+                label={t("columnName")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="memberCount"
+                label={t("columnMembers")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="permissionCount"
+                label={t("columnPermissions")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
               <TableHead className="text-right" />
             </TableRow>
           </TableHeader>

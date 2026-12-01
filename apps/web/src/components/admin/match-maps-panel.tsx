@@ -33,7 +33,10 @@ function emptyInput(order: number): MapInput {
 /** Map preview card linking to the dedicated `.../maps/{mapId}` admin page — V1's admin/matches/show.blade.php map cards use the map's splash art as a background, not the tactical minimap (that one's reserved for heatmaps, cf. lib/valorant-minimaps.ts). */
 function MapCard({ map, tournamentId, matchId, t }: { map: AdminMapRow; tournamentId: number; matchId: number; t: ReturnType<typeof useTranslations> }) {
   const art = mapSplashUrl(map.mapName);
-  const scoreLabel = map.teamAScore !== null && map.teamBScore !== null ? `${map.teamAScore === -1 ? "FF" : map.teamAScore} - ${map.teamBScore === -1 ? "FF" : map.teamBScore}` : "–";
+  const scoreLabel =
+    map.teamAScore !== null && map.teamBScore !== null
+      ? `${map.teamAScore === -1 ? "FF" : map.teamAScore} - ${map.teamBScore === -1 ? "FF" : map.teamBScore}`
+      : "–";
 
   return (
     <Link
@@ -43,7 +46,7 @@ function MapCard({ map, tournamentId, matchId, t }: { map: AdminMapRow; tourname
       <div className="absolute inset-0 bg-muted" />
       {art && (
         <>
-          {/* eslint-disable-next-line @next/next/no-img-element -- fixed local asset, next/image adds no value here */}
+          {}
           <img src={art} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
         </>
@@ -63,7 +66,19 @@ function MapCard({ map, tournamentId, matchId, t }: { map: AdminMapRow; tourname
   );
 }
 
-function AddMapDialog({ matchId, nextOrder, existingMapNames, open, onOpenChange }: { matchId: number; nextOrder: number; existingMapNames: string[]; open: boolean; onOpenChange: (open: boolean) => void }) {
+function AddMapDialog({
+  matchId,
+  nextOrder,
+  existingMapNames,
+  open,
+  onOpenChange,
+}: {
+  matchId: number;
+  nextOrder: number;
+  existingMapNames: string[];
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.matches.maps");
   const router = useRouter();
@@ -107,7 +122,14 @@ function AddMapDialog({ matchId, nextOrder, existingMapNames, open, onOpenChange
         <div className="flex flex-col gap-4 py-2">
           <div className="grid grid-cols-2 gap-4">
             <FormField label={t("columnOrder")} htmlFor="map-order" required error={fieldErr("order")}>
-              <Input id="map-order" type="number" min={1} value={value.order} onChange={(e) => set({ order: e.target.value })} aria-invalid={!!fieldErrors.order} />
+              <Input
+                id="map-order"
+                type="number"
+                min={1}
+                value={value.order}
+                onChange={(e) => set({ order: e.target.value })}
+                aria-invalid={!!fieldErrors.order}
+              />
             </FormField>
             <FormField label={t("columnMap")} htmlFor="map-name" required error={fieldErr("mapName")}>
               <MapPicker
@@ -125,10 +147,24 @@ function AddMapDialog({ matchId, nextOrder, existingMapNames, open, onOpenChange
 
           <div className="grid grid-cols-2 gap-4">
             <FormField label={t("columnScoreA")} htmlFor="map-score-a" hint={t("scoreForfeitHint")} error={fieldErr("teamAScore")}>
-              <Input id="map-score-a" type="number" min={-1} value={value.teamAScore} onChange={(e) => set({ teamAScore: e.target.value })} aria-invalid={!!fieldErrors.teamAScore} />
+              <Input
+                id="map-score-a"
+                type="number"
+                min={-1}
+                value={value.teamAScore}
+                onChange={(e) => set({ teamAScore: e.target.value })}
+                aria-invalid={!!fieldErrors.teamAScore}
+              />
             </FormField>
             <FormField label={t("columnScoreB")} htmlFor="map-score-b" error={fieldErr("teamBScore")}>
-              <Input id="map-score-b" type="number" min={-1} value={value.teamBScore} onChange={(e) => set({ teamBScore: e.target.value })} aria-invalid={!!fieldErrors.teamBScore} />
+              <Input
+                id="map-score-b"
+                type="number"
+                min={-1}
+                value={value.teamBScore}
+                onChange={(e) => set({ teamBScore: e.target.value })}
+                aria-invalid={!!fieldErrors.teamBScore}
+              />
             </FormField>
           </div>
 
@@ -137,7 +173,13 @@ function AddMapDialog({ matchId, nextOrder, existingMapNames, open, onOpenChange
           </FormField>
 
           <FormField label={t("columnApiMatchId")} htmlFor="map-api-match-id" hint={t("apiMatchIdHint")} error={fieldErr("apiMatchId")}>
-            <Input id="map-api-match-id" className="font-mono text-xs" value={value.apiMatchId} onChange={(e) => set({ apiMatchId: e.target.value })} aria-invalid={!!fieldErrors.apiMatchId} />
+            <Input
+              id="map-api-match-id"
+              className="font-mono text-xs"
+              value={value.apiMatchId}
+              onChange={(e) => set({ apiMatchId: e.target.value })}
+              aria-invalid={!!fieldErrors.apiMatchId}
+            />
           </FormField>
 
           <label className="flex items-center gap-2 text-sm">

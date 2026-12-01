@@ -63,7 +63,15 @@ const STATUS_STYLES: Record<AdminChangeRequestItem["status"], string> = {
   failed: "border-destructive/30 bg-destructive/5",
 };
 
-export function ChangeRequestItemCard({ item, canManage, onResolved }: { item: AdminChangeRequestItem; canManage: boolean; onResolved: (updated: AdminChangeRequestItem) => void }) {
+export function ChangeRequestItemCard({
+  item,
+  canManage,
+  onResolved,
+}: {
+  item: AdminChangeRequestItem;
+  canManage: boolean;
+  onResolved: (updated: AdminChangeRequestItem) => void;
+}) {
   const game = useGame();
   const t = useTranslations("admin.changeRequests.detail");
   const tField = useTranslations("suggestEdit.field");
@@ -93,7 +101,13 @@ export function ChangeRequestItemCard({ item, canManage, onResolved }: { item: A
   }
 
   const statusLabel =
-    item.status === "pending" ? t("itemStatusPending") : item.status === "approved" ? t("itemStatusApproved") : item.status === "rejected" ? t("itemStatusRejected") : t("itemStatusFailed");
+    item.status === "pending"
+      ? t("itemStatusPending")
+      : item.status === "approved"
+        ? t("itemStatusApproved")
+        : item.status === "rejected"
+          ? t("itemStatusRejected")
+          : t("itemStatusFailed");
 
   return (
     <div className={`flex flex-col gap-2 rounded-lg border p-3 ${STATUS_STYLES[item.status]}`}>
@@ -115,7 +129,9 @@ export function ChangeRequestItemCard({ item, canManage, onResolved }: { item: A
 
       {item.status === "failed" && item.applyError && (
         <p className="text-sm text-destructive">
-          {t("applyError", { error: t.has(`applyErrorCode.${item.applyError}`) ? t(`applyErrorCode.${item.applyError}` as "applyErrorCode.unknown") : item.applyError })}
+          {t("applyError", {
+            error: t.has(`applyErrorCode.${item.applyError}`) ? t(`applyErrorCode.${item.applyError}` as "applyErrorCode.unknown") : item.applyError,
+          })}
         </p>
       )}
 

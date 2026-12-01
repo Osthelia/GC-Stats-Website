@@ -23,7 +23,11 @@ export async function getMyMissingGameProfiles(personId: number): Promise<GameSl
   const userId = await getCurrentUserId();
   if (!userId || !Number.isInteger(personId) || personId <= 0) return [];
 
-  const [owned] = await db.select({ id: sharedPeople.id }).from(sharedPeople).where(and(eq(sharedPeople.id, personId), eq(sharedPeople.userId, userId))).limit(1);
+  const [owned] = await db
+    .select({ id: sharedPeople.id })
+    .from(sharedPeople)
+    .where(and(eq(sharedPeople.id, personId), eq(sharedPeople.userId, userId)))
+    .limit(1);
   if (!owned) return [];
 
   const missing: GameSlug[] = [];
@@ -43,13 +47,24 @@ export async function addMyGameProfile(game: string, personId: number): Promise<
   if (!userId) return { ok: false, error: "unauthenticated" };
   if (!isGameSlug(game) || !isGamePublic(game)) return { ok: false, error: "invalidGame" };
 
-  const [owned] = await db.select({ id: sharedPeople.id, handle: sharedPeople.handle }).from(sharedPeople).where(and(eq(sharedPeople.id, personId), eq(sharedPeople.userId, userId))).limit(1);
+  const [owned] = await db
+    .select({ id: sharedPeople.id, handle: sharedPeople.handle })
+    .from(sharedPeople)
+    .where(and(eq(sharedPeople.id, personId), eq(sharedPeople.userId, userId)))
+    .limit(1);
   if (!owned) return { ok: false, error: "notYours" };
 
   const { personProfiles } = gameTables(game);
   const created = await db.insert(personProfiles).values({ personId }).onConflictDoNothing().returning({ id: personProfiles.personId });
   if (created.length === 0) return { ok: false, error: "alreadyThere" };
 
-  await logActivity({ game, subject: "player", subjectId: personId, event: "updated", description: `Added the ${game} profile of player #${personId} (${owned.handle})`, actorUserId: userId });
+  await logActivity({
+    game,
+    subject: "player",
+    subjectId: personId,
+    event: "updated",
+    description: `Added the ${game} profile of player #${personId} (${owned.handle})`,
+    actorUserId: userId,
+  });
   return { ok: true };
 }

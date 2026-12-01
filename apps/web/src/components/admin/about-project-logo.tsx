@@ -23,6 +23,5 @@ export function AboutProjectLogo({ src, alt }: { src: string | null; alt: string
     );
   }
 
-  // eslint-disable-next-line @next/next/no-img-element
   return <img ref={imgRef} src={attemptSrc ?? src} alt={alt} className="size-10 shrink-0 rounded-md border object-contain" onError={handleError} />;
 }

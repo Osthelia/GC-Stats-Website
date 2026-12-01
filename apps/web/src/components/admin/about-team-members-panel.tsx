@@ -71,7 +71,7 @@ export function AboutTeamMembersPanel({
                       ))}
                     </div>
                   </TableCell>
-                  <TableCell>{category ? (category.label.fr || category.key) : <span className="text-muted-foreground">{t("noCategory")}</span>}</TableCell>
+                  <TableCell>{category ? category.label.fr || category.key : <span className="text-muted-foreground">{t("noCategory")}</span>}</TableCell>
                   <TableCell>
                     <Badge variant={member.isVisible ? "outline" : "secondary"}>{member.isVisible ? t("visible") : t("hidden")}</Badge>
                   </TableCell>

@@ -25,12 +25,18 @@ import { sendChangeRequestDiscordDecision } from "@/lib/notify";
  */
 async function flushChangeRequestDiscordNoticesForGame(game: GameSlug): Promise<string> {
   const { changeRequestDiscordNotices } = gameTables(game);
-  const due = await db.select({ changeRequestId: changeRequestDiscordNotices.changeRequestId }).from(changeRequestDiscordNotices).where(lte(changeRequestDiscordNotices.scheduledAt, new Date()));
+  const due = await db
+    .select({ changeRequestId: changeRequestDiscordNotices.changeRequestId })
+    .from(changeRequestDiscordNotices)
+    .where(lte(changeRequestDiscordNotices.scheduledAt, new Date()));
   if (due.length === 0) return "no change request discord notice due";
 
   let sent = 0;
   for (const { changeRequestId } of due) {
-    const claimed = await db.delete(changeRequestDiscordNotices).where(eq(changeRequestDiscordNotices.changeRequestId, changeRequestId)).returning({ changeRequestId: changeRequestDiscordNotices.changeRequestId });
+    const claimed = await db
+      .delete(changeRequestDiscordNotices)
+      .where(eq(changeRequestDiscordNotices.changeRequestId, changeRequestId))
+      .returning({ changeRequestId: changeRequestDiscordNotices.changeRequestId });
     if (claimed.length === 0) continue;
 
     if (await sendChangeRequestDiscordDecision(game, changeRequestId)) sent++;

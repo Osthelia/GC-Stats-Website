@@ -30,7 +30,15 @@ function stateFromPointType(pointType: AdminPointTypeRow): FormState {
   return { name: pointType.name, label: pointType.label, startDate: pointType.startDate.slice(0, 10), endDate: pointType.endDate.slice(0, 10) };
 }
 
-export function PointTypeDialog({ pointType, open, onOpenChange }: { pointType: AdminPointTypeRow | null; open: boolean; onOpenChange: (open: boolean) => void }) {
+export function PointTypeDialog({
+  pointType,
+  open,
+  onOpenChange,
+}: {
+  pointType: AdminPointTypeRow | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const game = useGame();
   const t = useTranslations("admin.pointTypes");
   const router = useRouter();
@@ -82,7 +90,13 @@ export function PointTypeDialog({ pointType, open, onOpenChange }: { pointType: 
 
           <div className="grid grid-cols-2 gap-4">
             <FormField label={t("fieldStartDate")} htmlFor="pt-start-date" required error={err("startDate")}>
-              <Input id="pt-start-date" type="date" value={form.startDate} onChange={(e) => set("startDate", e.target.value)} aria-invalid={!!fieldErrors.startDate} />
+              <Input
+                id="pt-start-date"
+                type="date"
+                value={form.startDate}
+                onChange={(e) => set("startDate", e.target.value)}
+                aria-invalid={!!fieldErrors.startDate}
+              />
             </FormField>
             <FormField label={t("fieldEndDate")} htmlFor="pt-end-date" required error={err("endDate")}>
               <Input id="pt-end-date" type="date" value={form.endDate} onChange={(e) => set("endDate", e.target.value)} aria-invalid={!!fieldErrors.endDate} />

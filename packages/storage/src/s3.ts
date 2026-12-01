@@ -11,7 +11,15 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { S3Client, PutObjectCommand, DeleteObjectCommand, DeleteObjectsCommand, CopyObjectCommand, HeadObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
+import {
+  S3Client,
+  PutObjectCommand,
+  DeleteObjectCommand,
+  DeleteObjectsCommand,
+  CopyObjectCommand,
+  HeadObjectCommand,
+  GetObjectCommand,
+} from "@aws-sdk/client-s3";
 
 let cachedClient: S3Client | null = null;
 
@@ -63,7 +71,7 @@ export async function putObject(key: string, body: Buffer, contentType: string, 
       // same key (see replaceLogoFiles), so a long/immutable cache would
       // keep serving the old image for up to a year after an edit.
       CacheControl: "public, max-age=3600",
-    })
+    }),
   );
 }
 
@@ -110,7 +118,5 @@ function encodeKeySegments(key: string): string {
 /** Server-side copy within the same bucket (no download/re-upload) — used to move bytes already uploaded under one key to the key convention another entity type expects, e.g. reconciling a legacy folder name against the current one. */
 export async function copyObjectWithinBucket(fromKey: string, toKey: string): Promise<void> {
   const bucket = getBucket();
-  await getS3Client().send(
-    new CopyObjectCommand({ Bucket: bucket, CopySource: `${bucket}/${encodeKeySegments(fromKey)}`, Key: toKey })
-  );
+  await getS3Client().send(new CopyObjectCommand({ Bucket: bucket, CopySource: `${bucket}/${encodeKeySegments(fromKey)}`, Key: toKey }));
 }

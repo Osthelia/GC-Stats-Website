@@ -44,7 +44,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("title") };
 }
 
-export default async function AdminOpenDataMonitoringPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ range?: string }> }) {
+export default async function AdminOpenDataMonitoringPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ range?: string }>;
+}) {
   const { locale } = await params;
   const sp = await searchParams;
   await requireAdminPermission(locale as AppLocale, PERMISSIONS.settingsView);
@@ -62,7 +68,10 @@ export default async function AdminOpenDataMonitoringPage({ params, searchParams
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <Link href="/admin/settings" className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground active:opacity-70">
+          <Link
+            href="/admin/settings"
+            className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground active:opacity-70"
+          >
             <ArrowLeft className="size-3.5" />
             {t("backToSettings")}
           </Link>
@@ -119,9 +128,24 @@ export default async function AdminOpenDataMonitoringPage({ params, searchParams
         <AdminStatCard label={t("stats.cacheHitRate")} value={percent(summary.cacheHitRate)} icon={Zap} color="emerald" />
         <AdminStatCard label={t("stats.p95")} value={`${summary.p95Ms} ms`} icon={Clock} color={summary.p95Ms >= 3000 ? "orange" : "muted"} />
         <AdminStatCard label={t("stats.avgQueue")} value={`${summary.avgQueueMs} ms`} icon={Hourglass} color="muted" />
-        <AdminStatCard label={t("stats.rateLimited")} value={summary.rateLimited.toLocaleString(locale)} icon={Ban} color={summary.rateLimited > 0 ? "amber" : "muted"} />
-        <AdminStatCard label={t("stats.shed")} value={summary.shed.toLocaleString(locale)} icon={ShieldAlert} color={summary.shed > 0 ? "destructive" : "muted"} />
-        <AdminStatCard label={t("stats.errors")} value={summary.errors.toLocaleString(locale)} icon={AlertTriangle} color={summary.errors > 0 ? "destructive" : "muted"} />
+        <AdminStatCard
+          label={t("stats.rateLimited")}
+          value={summary.rateLimited.toLocaleString(locale)}
+          icon={Ban}
+          color={summary.rateLimited > 0 ? "amber" : "muted"}
+        />
+        <AdminStatCard
+          label={t("stats.shed")}
+          value={summary.shed.toLocaleString(locale)}
+          icon={ShieldAlert}
+          color={summary.shed > 0 ? "destructive" : "muted"}
+        />
+        <AdminStatCard
+          label={t("stats.errors")}
+          value={summary.errors.toLocaleString(locale)}
+          icon={AlertTriangle}
+          color={summary.errors > 0 ? "destructive" : "muted"}
+        />
         <AdminStatCard label={t("stats.authRequired")} value={summary.authRequired.toLocaleString(locale)} icon={Users} color="muted" />
         <AdminStatCard label={t("stats.rowsServed")} value={summary.rowsServed.toLocaleString(locale)} icon={Database} color="muted" />
         <AdminStatCard label={t("stats.elevatedShare")} value={percent(elevatedShare)} icon={Gauge} color={elevatedShare > 0 ? "amber" : "muted"} />
@@ -143,7 +167,12 @@ export default async function AdminOpenDataMonitoringPage({ params, searchParams
             <CardDescription>{t("pressureChartHint", { elevated: data.thresholds.elevatedLagMs, critical: data.thresholds.criticalLagMs })}</CardDescription>
           </CardHeader>
           <CardContent>
-            <OpenDataPressureChart data={data.pressureTimeline} range={range} elevatedLagMs={data.thresholds.elevatedLagMs} criticalLagMs={data.thresholds.criticalLagMs} />
+            <OpenDataPressureChart
+              data={data.pressureTimeline}
+              range={range}
+              elevatedLagMs={data.thresholds.elevatedLagMs}
+              criticalLagMs={data.thresholds.criticalLagMs}
+            />
           </CardContent>
         </Card>
       </div>
@@ -257,7 +286,10 @@ export default async function AdminOpenDataMonitoringPage({ params, searchParams
                     <TableRow key={c.key}>
                       <TableCell>
                         {c.userId ? (
-                          <Link href={`/admin/users/${c.userId}`} className="font-medium underline-offset-4 transition-colors hover:underline active:opacity-70">
+                          <Link
+                            href={`/admin/users/${c.userId}`}
+                            className="font-medium underline-offset-4 transition-colors hover:underline active:opacity-70"
+                          >
                             {c.username ?? c.userId}
                           </Link>
                         ) : (
@@ -266,7 +298,9 @@ export default async function AdminOpenDataMonitoringPage({ params, searchParams
                       </TableCell>
                       <TableCell className="text-right tabular-nums">{c.requests.toLocaleString(locale)}</TableCell>
                       <TableCell className="text-right tabular-nums">{c.exports.toLocaleString(locale)}</TableCell>
-                      <TableCell className={cn("text-right tabular-nums", c.rateLimited > 0 && "text-amber-400")}>{c.rateLimited.toLocaleString(locale)}</TableCell>
+                      <TableCell className={cn("text-right tabular-nums", c.rateLimited > 0 && "text-amber-400")}>
+                        {c.rateLimited.toLocaleString(locale)}
+                      </TableCell>
                       <TableCell className={cn("text-right tabular-nums", c.shed > 0 && "text-destructive")}>{c.shed.toLocaleString(locale)}</TableCell>
                       <TableCell>
                         <FormattedDate date={c.lastSeen} mode="datetime" />

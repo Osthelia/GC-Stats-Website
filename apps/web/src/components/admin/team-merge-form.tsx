@@ -60,23 +60,30 @@ export function TeamMergeForm({
           <>
             {m.handle}
             {m.role !== "player" && <span className="text-muted-foreground"> ({tRole(`role.${m.role}`)})</span>}
-            <span className="text-muted-foreground"> {m.isCurrent ? t("rosterOngoing", { since: m.since ?? "" }) : t("rosterPeriod", { since: m.since ?? "", until: m.until ?? "" })}</span>
+            <span className="text-muted-foreground">
+              {" "}
+              {m.isCurrent ? t("rosterOngoing", { since: m.since ?? "" }) : t("rosterPeriod", { since: m.since ?? "", until: m.until ?? "" })}
+            </span>
           </>
         ),
       })),
-    [rosterItems, t, tRole]
+    [rosterItems, t, tRole],
   );
 
   const tournamentOptions: MergeCategoryItem[] = useMemo(
     () => tournamentItems.map((e) => ({ id: String(e.entrantId), label: e.tournamentName })),
-    [tournamentItems]
+    [tournamentItems],
   );
 
   const newsOptions: MergeCategoryItem[] = useMemo(() => newsItems.map((n) => ({ id: String(n.newsId), label: n.title })), [newsItems]);
 
   const logoOptions: MergeCategoryItem[] = useMemo(
-    () => logoItems.map((l) => ({ id: l.id, label: l.isOngoing ? t("logoOngoing", { since: l.since ?? "" }) : t("logoPeriod", { since: l.since ?? "", until: l.until ?? "" }) })),
-    [logoItems, t]
+    () =>
+      logoItems.map((l) => ({
+        id: l.id,
+        label: l.isOngoing ? t("logoOngoing", { since: l.since ?? "" }) : t("logoPeriod", { since: l.since ?? "", until: l.until ?? "" }),
+      })),
+    [logoItems, t],
   );
 
   function makeToggle(set: Set<string>, setter: (next: Set<string>) => void) {
@@ -141,7 +148,13 @@ export function TeamMergeForm({
         </div>
 
         <div className="flex flex-col gap-4">
-          <MergeCategorySection title={t("categories.roster")} items={rosterOptions} selected={roster} onToggle={makeToggle(roster, setRoster)} onToggleAll={makeToggleAll(rosterOptions, setRoster)} />
+          <MergeCategorySection
+            title={t("categories.roster")}
+            items={rosterOptions}
+            selected={roster}
+            onToggle={makeToggle(roster, setRoster)}
+            onToggleAll={makeToggleAll(rosterOptions, setRoster)}
+          />
           <MergeCategorySection
             title={t("categories.tournaments")}
             hint={t("tournamentsHint")}
@@ -150,8 +163,20 @@ export function TeamMergeForm({
             onToggle={makeToggle(tournamentsSel, setTournamentsSel)}
             onToggleAll={makeToggleAll(tournamentOptions, setTournamentsSel)}
           />
-          <MergeCategorySection title={t("categories.news")} items={newsOptions} selected={news} onToggle={makeToggle(news, setNews)} onToggleAll={makeToggleAll(newsOptions, setNews)} />
-          <MergeCategorySection title={t("categories.logos")} items={logoOptions} selected={logosSel} onToggle={makeToggle(logosSel, setLogosSel)} onToggleAll={makeToggleAll(logoOptions, setLogosSel)} />
+          <MergeCategorySection
+            title={t("categories.news")}
+            items={newsOptions}
+            selected={news}
+            onToggle={makeToggle(news, setNews)}
+            onToggleAll={makeToggleAll(newsOptions, setNews)}
+          />
+          <MergeCategorySection
+            title={t("categories.logos")}
+            items={logoOptions}
+            selected={logosSel}
+            onToggle={makeToggle(logosSel, setLogosSel)}
+            onToggleAll={makeToggleAll(logoOptions, setLogosSel)}
+          />
         </div>
 
         {rosterOptions.length + tournamentOptions.length + newsOptions.length + logoOptions.length === 0 && (
@@ -169,7 +194,9 @@ export function TeamMergeForm({
               t("submit")
             )}
           </Button>
-          <span className="text-xs text-muted-foreground">{target ? t("itemsSelected", { count: totalSelected, target: target.name }) : t("noTargetSelected")}</span>
+          <span className="text-xs text-muted-foreground">
+            {target ? t("itemsSelected", { count: totalSelected, target: target.name }) : t("noTargetSelected")}
+          </span>
         </div>
       </CardContent>
 

@@ -30,7 +30,10 @@ export type AdminDiscordImageRow = {
 };
 
 export async function countPendingDiscordImages(): Promise<number> {
-  const [row] = await db.select({ count: sql<number>`count(*)::int` }).from(discordBotImageReviews).where(eq(discordBotImageReviews.status, "pending"));
+  const [row] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(discordBotImageReviews)
+    .where(eq(discordBotImageReviews.status, "pending"));
   return row?.count ?? 0;
 }
 
@@ -45,14 +48,22 @@ export async function listPendingDiscordImages(page: number): Promise<{ rows: Ad
       .orderBy(asc(discordBotImageReviews.updatedAt), asc(discordBotImageReviews.id))
       .limit(DISCORD_IMAGE_REVIEWS_PAGE_SIZE)
       .offset((page - 1) * DISCORD_IMAGE_REVIEWS_PAGE_SIZE),
-    db.select({ count: sql<number>`count(*)::int` }).from(discordBotImageReviews).where(pending),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(discordBotImageReviews)
+      .where(pending),
   ]);
 
   const userIds = [...new Set(reviews.map((r) => r.editedBy).filter((v): v is string => !!v))];
   const discordIds = [...new Set(reviews.flatMap((r) => [r.guildId, r.editorDiscordId]).filter((v): v is string => !!v))];
   const [userRows, blacklistRows] = await Promise.all([
     userIds.length ? db.select({ id: users.id, username: users.username }).from(users).where(inArray(users.id, userIds)) : [],
-    discordIds.length ? db.select({ kind: discordBotBlacklist.kind, discordId: discordBotBlacklist.discordId }).from(discordBotBlacklist).where(inArray(discordBotBlacklist.discordId, discordIds)) : [],
+    discordIds.length
+      ? db
+          .select({ kind: discordBotBlacklist.kind, discordId: discordBotBlacklist.discordId })
+          .from(discordBotBlacklist)
+          .where(inArray(discordBotBlacklist.discordId, discordIds))
+      : [],
   ]);
   const usernameOf = new Map(userRows.map((u) => [u.id, u.username] as const));
   const blocked = new Set(blacklistRows.map((b) => `${b.kind}:${b.discordId}`));

@@ -46,17 +46,26 @@ function organizationOnGame(game: GameSlug) {
 
 // Teams linked to the organization, in any game.
 function organizationHasTeamAnyGame() {
-  return or(...GAMES.map((game) => {
-    const { teams } = gameTables(game);
-    return exists(db.select({ id: teams.id }).from(teams).where(eq(teams.organizationId, organizations.id)));
-  }))!;
+  return or(
+    ...GAMES.map((game) => {
+      const { teams } = gameTables(game);
+      return exists(db.select({ id: teams.id }).from(teams).where(eq(teams.organizationId, organizations.id)));
+    }),
+  )!;
 }
 
 export const ORGANIZATIONS_PAGE_SIZE = 30;
 
 export type OrganizationKind = "standalone" | "team";
 
-export async function listAdminOrganizations(opts: { game: GameSlug; q: string; sort: OrganizationSort; direction: SortDirection; page: number; kind?: OrganizationKind }): Promise<{ rows: AdminOrganizationRow[]; total: number }> {
+export async function listAdminOrganizations(opts: {
+  game: GameSlug;
+  q: string;
+  sort: OrganizationSort;
+  direction: SortDirection;
+  page: number;
+  kind?: OrganizationKind;
+}): Promise<{ rows: AdminOrganizationRow[]; total: number }> {
   const { game, q, sort, direction, page, kind } = opts;
   const conditions = [organizationOnGame(game)];
 
@@ -92,7 +101,10 @@ export async function listAdminOrganizations(opts: { game: GameSlug; q: string; 
       .orderBy(orderBy, asc(organizations.id))
       .limit(ORGANIZATIONS_PAGE_SIZE)
       .offset((page - 1) * ORGANIZATIONS_PAGE_SIZE),
-    db.select({ total: sql<number>`count(*)` }).from(organizations).where(where),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(organizations)
+      .where(where),
   ]);
 
   return {

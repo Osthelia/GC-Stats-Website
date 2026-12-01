@@ -160,9 +160,7 @@ export function SiteSettingsProvider({ children }: { children: React.ReactNode }
   const setClock24 = useCallback((clock24: boolean) => persist({ ...settings, clock24 }), [settings, persist]);
   const toggleAccent = useCallback(
     (accent: SiteAccent) => {
-      const accents = settings.accents.includes(accent)
-        ? settings.accents.filter((a) => a !== accent)
-        : [...settings.accents, accent];
+      const accents = settings.accents.includes(accent) ? settings.accents.filter((a) => a !== accent) : [...settings.accents, accent];
       persist({ ...settings, accents });
     },
     [settings, persist],

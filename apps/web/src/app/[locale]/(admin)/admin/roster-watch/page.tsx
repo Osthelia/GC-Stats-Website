@@ -99,7 +99,10 @@ export default async function AdminRosterWatchPage({
             key: "period",
             value: period,
             label: t("filters.period"),
-            options: [{ value: "", label: t("filters.periodAny") }, ...ROSTER_WATCH_PERIODS.map((days) => ({ value: days, label: t("filters.periodDays", { days }) }))],
+            options: [
+              { value: "", label: t("filters.periodAny") },
+              ...ROSTER_WATCH_PERIODS.map((days) => ({ value: days, label: t("filters.periodDays", { days }) })),
+            ],
           },
           {
             key: "topic",

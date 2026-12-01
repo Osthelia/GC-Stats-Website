@@ -24,7 +24,15 @@ export type ResolvedApiKey = {
 export type ApiKeyLookup = ResolvedApiKey | { suspended: true } | null;
 async function lookupApiKey(hash: string): Promise<ApiKeyLookup> {
   const [row] = await db
-    .select({ id: apiKeys.id, clientName: apiKeys.clientName, rateLimit: apiKeys.rateLimit, isActive: apiKeys.isActive, kind: apiKeys.kind, userId: apiKeys.userId, suspendedAt: apiKeys.suspendedAt })
+    .select({
+      id: apiKeys.id,
+      clientName: apiKeys.clientName,
+      rateLimit: apiKeys.rateLimit,
+      isActive: apiKeys.isActive,
+      kind: apiKeys.kind,
+      userId: apiKeys.userId,
+      suspendedAt: apiKeys.suspendedAt,
+    })
     .from(apiKeys)
     .where(eq(apiKeys.keyHash, hash))
     .limit(1);

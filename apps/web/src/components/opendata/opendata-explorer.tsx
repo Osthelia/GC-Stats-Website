@@ -293,7 +293,10 @@ export function OpenDataExplorer({ dataset, initial }: { dataset: OpenDataDatase
       </div>
 
       {error && (
-        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-[13.5px] text-neutral-200">
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-[13.5px] text-neutral-200"
+        >
           <span>
             {t(`errors.${error.code}`)}
             {countdown > 0 && <span className="ml-1 text-neutral-400">{t("retryIn", { seconds: countdown })}</span>}
@@ -323,7 +326,10 @@ export function OpenDataExplorer({ dataset, initial }: { dataset: OpenDataDatase
                     <th
                       key={header.id}
                       aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : "none"}
-                      className={cn("border-b border-neutral-800 px-3 py-0 font-semibold whitespace-nowrap", index === 0 && "sticky left-0 z-10 bg-[var(--gcs-surface-2)]")}
+                      className={cn(
+                        "border-b border-neutral-800 px-3 py-0 font-semibold whitespace-nowrap",
+                        index === 0 && "sticky left-0 z-10 bg-[var(--gcs-surface-2)]",
+                      )}
                     >
                       <button
                         type="button"
@@ -334,7 +340,13 @@ export function OpenDataExplorer({ dataset, initial }: { dataset: OpenDataDatase
                         )}
                       >
                         {flexRender(header.column.columnDef.header, header.getContext())}
-                        {sorted === "asc" ? <ArrowUp className="size-3.5" /> : sorted === "desc" ? <ArrowDown className="size-3.5" /> : <ArrowUpDown className="size-3.5 opacity-40" />}
+                        {sorted === "asc" ? (
+                          <ArrowUp className="size-3.5" />
+                        ) : sorted === "desc" ? (
+                          <ArrowDown className="size-3.5" />
+                        ) : (
+                          <ArrowUpDown className="size-3.5 opacity-40" />
+                        )}
                       </button>
                     </th>
                   );
@@ -365,7 +377,10 @@ export function OpenDataExplorer({ dataset, initial }: { dataset: OpenDataDatase
                 {row.getVisibleCells().map((cell, index) => (
                   <td
                     key={cell.id}
-                    className={cn("px-3 py-2 whitespace-nowrap text-neutral-300", index === 0 && "sticky left-0 bg-[var(--gcs-surface)] group-hover:bg-[var(--gcs-surface-2)]")}
+                    className={cn(
+                      "px-3 py-2 whitespace-nowrap text-neutral-300",
+                      index === 0 && "sticky left-0 bg-[var(--gcs-surface)] group-hover:bg-[var(--gcs-surface-2)]",
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>

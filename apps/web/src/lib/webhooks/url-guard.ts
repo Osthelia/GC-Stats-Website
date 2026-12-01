@@ -40,7 +40,8 @@ for (const [prefix, bits] of [
   ["192.168.0.0", 16],
   ["198.18.0.0", 15],
   ["224.0.0.0", 3],
-] as const) BLOCKED_RANGES.addSubnet(prefix, bits, "ipv4");
+] as const)
+  BLOCKED_RANGES.addSubnet(prefix, bits, "ipv4");
 // IPv4 mapped addresses (::ffff:a.b.c.d) are checked against the IPv4 ranges by BlockList itself.
 // Other IPv6 forms embedding an IPv4 address (compatible, NAT64, 6to4, Teredo) are refused whole.
 for (const [prefix, bits] of [
@@ -54,7 +55,8 @@ for (const [prefix, bits] of [
   ["fc00::", 7],
   ["fe80::", 10],
   ["ff00::", 8],
-] as const) BLOCKED_RANGES.addSubnet(prefix, bits, "ipv6");
+] as const)
+  BLOCKED_RANGES.addSubnet(prefix, bits, "ipv6");
 
 /** True for any address a webhook must never reach. */
 export function isPrivateAddress(ip: string): boolean {
@@ -87,7 +89,11 @@ export function validateWebhookUrl(raw: unknown): { ok: true; url: string } | { 
 }
 
 /** `lookup` for https.request: resolves like Node does, then refuses private addresses. */
-export const guardedLookup: typeof dns.lookup = ((hostname: string, options: dns.LookupOptions, callback: (err: NodeJS.ErrnoException | null, address: string | dns.LookupAddress[], family?: number) => void) => {
+export const guardedLookup: typeof dns.lookup = ((
+  hostname: string,
+  options: dns.LookupOptions,
+  callback: (err: NodeJS.ErrnoException | null, address: string | dns.LookupAddress[], family?: number) => void,
+) => {
   dns.lookup(hostname, { ...options, all: true }, (error, addresses) => {
     if (error) return callback(error, "");
     const list = addresses as dns.LookupAddress[];

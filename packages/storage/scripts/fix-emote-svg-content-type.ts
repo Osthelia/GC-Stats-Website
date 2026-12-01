@@ -82,7 +82,7 @@ async function main() {
           Key: key,
           ContentType: "image/svg+xml",
           MetadataDirective: "REPLACE",
-        })
+        }),
       );
       fixed++;
     } catch (err) {

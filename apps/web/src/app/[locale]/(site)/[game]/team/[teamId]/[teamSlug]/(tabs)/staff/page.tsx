@@ -34,7 +34,11 @@ export default async function TeamStaffPage({ params }: { params: Promise<{ team
 
   return (
     <div className="mx-auto max-w-[1000px] px-6 py-7 pb-[70px]">
-      <OrganizationMembers current={staff.current} formers={staff.formers} labels={{ title: t("staffTitle", { team: team.name }), empty: t("noStaff"), formers: t("formerStaff") }} />
+      <OrganizationMembers
+        current={staff.current}
+        formers={staff.formers}
+        labels={{ title: t("staffTitle", { team: team.name }), empty: t("noStaff"), formers: t("formerStaff") }}
+      />
     </div>
   );
 }

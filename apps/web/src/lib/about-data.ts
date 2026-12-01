@@ -75,9 +75,7 @@ export async function getAboutTeam(): Promise<AboutTeamMember[]> {
         socials: (row.socials as Record<string, string>) ?? {},
         roleNames: [],
         displayRole: (row.displayRole as Record<string, string> | null) ?? null,
-        category: row.categoryKey
-          ? { key: row.categoryKey, label: (row.categoryLabel as Record<string, string>) ?? {}, order: row.categoryOrder ?? 0 }
-          : null,
+        category: row.categoryKey ? { key: row.categoryKey, label: (row.categoryLabel as Record<string, string>) ?? {}, order: row.categoryOrder ?? 0 } : null,
         order: row.memberOrder ?? 0,
       };
       byUser.set(row.userId, member);

@@ -56,7 +56,11 @@ export function RoleChecklist({
       )}
       {roles.map((role) => (
         <label key={role.id} className="flex items-center gap-2 text-sm">
-          <Checkbox checked={!selection.isOwner && selection.roleIds.includes(role.id)} onCheckedChange={() => toggleRole(role.id)} disabled={disabled || selection.isOwner} />
+          <Checkbox
+            checked={!selection.isOwner && selection.roleIds.includes(role.id)}
+            onCheckedChange={() => toggleRole(role.id)}
+            disabled={disabled || selection.isOwner}
+          />
           {role.name}
         </label>
       ))}

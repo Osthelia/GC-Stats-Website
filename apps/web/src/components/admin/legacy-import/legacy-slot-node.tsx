@@ -48,7 +48,7 @@ export function LegacySlotNode({ data }: NodeProps & { data: LegacySlotNodeData 
         "w-56 rounded-lg border bg-card p-2 shadow-sm transition-colors",
         !data.filled && "border-dashed",
         clickable && "cursor-pointer border-primary bg-primary/5 hover:bg-primary/10",
-        data.isPending && "opacity-60"
+        data.isPending && "opacity-60",
       )}
       onClick={() => clickable && data.onSlotClick(data.matchId)}
     >
@@ -61,7 +61,12 @@ export function LegacySlotNode({ data }: NodeProps & { data: LegacySlotNodeData 
         </span>
         <div className="flex shrink-0 items-center gap-1.5">
           {data.matchHref && (
-            <Link href={data.matchHref} className="nodrag text-muted-foreground hover:text-foreground" title={tEditor("editMatchLink")} onClick={(e) => e.stopPropagation()}>
+            <Link
+              href={data.matchHref}
+              className="nodrag text-muted-foreground hover:text-foreground"
+              title={tEditor("editMatchLink")}
+              onClick={(e) => e.stopPropagation()}
+            >
               <SquarePenIcon className="size-3.5" />
             </Link>
           )}

@@ -88,9 +88,19 @@ export default async function UserNewsPage({
             <form method="GET" action={basePath} className="flex flex-wrap items-center gap-2">
               <input type="hidden" name="languages" value={languages.join(",")} />
               <div className="flex items-center gap-1.5 overflow-hidden rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] px-2.5 py-1">
-                <input type="date" name="dateFrom" defaultValue={dateFrom} className="w-[124px] bg-transparent text-xs text-neutral-300 [color-scheme:dark] focus:outline-none" />
+                <input
+                  type="date"
+                  name="dateFrom"
+                  defaultValue={dateFrom}
+                  className="w-[124px] bg-transparent text-xs text-neutral-300 [color-scheme:dark] focus:outline-none"
+                />
                 <span className="text-neutral-700">–</span>
-                <input type="date" name="dateTo" defaultValue={dateTo} className="w-[124px] bg-transparent text-xs text-neutral-300 [color-scheme:dark] focus:outline-none" />
+                <input
+                  type="date"
+                  name="dateTo"
+                  defaultValue={dateTo}
+                  className="w-[124px] bg-transparent text-xs text-neutral-300 [color-scheme:dark] focus:outline-none"
+                />
               </div>
               <button
                 type="submit"
@@ -108,7 +118,9 @@ export default async function UserNewsPage({
         </FilterBar>
 
         {articles.length === 0 ? (
-          <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">{t("noArticles")}</p>
+          <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">
+            {t("noArticles")}
+          </p>
         ) : (
           <>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

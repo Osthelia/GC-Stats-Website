@@ -45,7 +45,10 @@ export async function listOwnSanctions(userId: string, page: number): Promise<{ 
       .orderBy(desc(sanctions.id))
       .limit(MY_SANCTIONS_PAGE_SIZE)
       .offset((page - 1) * MY_SANCTIONS_PAGE_SIZE),
-    db.select({ count: sql<number>`count(*)::int` }).from(sanctions).where(where),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(sanctions)
+      .where(where),
   ]);
 
   return {
@@ -64,7 +67,15 @@ export async function listOwnSanctions(userId: string, page: number): Promise<{ 
 /** Ownership checked before returning anything, never a 404 that would confirm the id exists to someone else — and a "note" is never returned, even to its own target. */
 export async function getOwnSanctionDetail(userId: string, id: number): Promise<MySanctionDetail | null> {
   const [row] = await db
-    .select({ id: sanctions.id, userId: sanctions.userId, type: sanctions.type, reason: sanctions.reason, startsAt: sanctions.startsAt, endsAt: sanctions.endsAt, revokedAt: sanctions.revokedAt })
+    .select({
+      id: sanctions.id,
+      userId: sanctions.userId,
+      type: sanctions.type,
+      reason: sanctions.reason,
+      startsAt: sanctions.startsAt,
+      endsAt: sanctions.endsAt,
+      revokedAt: sanctions.revokedAt,
+    })
     .from(sanctions)
     .where(eq(sanctions.id, id))
     .limit(1);

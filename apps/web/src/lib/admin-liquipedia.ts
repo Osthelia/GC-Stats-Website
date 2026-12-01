@@ -71,7 +71,10 @@ export async function getTournamentLiquipediaStages(game: GameSlug, tournamentId
     ? await Promise.all([
         db.select({ id: teams.id, name: teams.name, shortName: teams.shortName }).from(teams).where(inArray(teams.id, teamIds)),
         db.select({ teamId: teamNameHistory.teamId, name: teamNameHistory.name }).from(teamNameHistory).where(inArray(teamNameHistory.teamId, teamIds)),
-        db.select({ teamId: liquipediaTeamNames.teamId, name: liquipediaTeamNames.name }).from(liquipediaTeamNames).where(inArray(liquipediaTeamNames.teamId, teamIds)),
+        db
+          .select({ teamId: liquipediaTeamNames.teamId, name: liquipediaTeamNames.name })
+          .from(liquipediaTeamNames)
+          .where(inArray(liquipediaTeamNames.teamId, teamIds)),
       ])
     : [[], [], []];
 
@@ -110,7 +113,11 @@ export async function getTournamentLiquipediaStages(game: GameSlug, tournamentId
 }
 
 /** Mappings touching either the given teams or the given names (case-insensitive), for conflict checks. */
-export async function findLiquipediaMappings(game: GameSlug, teamIds: number[], names: string[]): Promise<{ teamId: number; name: string; teamName: string }[]> {
+export async function findLiquipediaMappings(
+  game: GameSlug,
+  teamIds: number[],
+  names: string[],
+): Promise<{ teamId: number; name: string; teamName: string }[]> {
   const { teams, liquipediaTeamNames } = gameTables(game);
   const lowered = [...new Set(names.map((n) => n.toLowerCase()))];
   const conditions = [];
@@ -149,7 +156,10 @@ export type LiquipediaTournamentPerson = {
 export async function getTournamentLiquipediaPeople(game: GameSlug, tournamentId: number): Promise<LiquipediaTournamentPerson[]> {
   const { entrants, entrantMembers, rosterMemberships, tournaments, people, liquipediaPersonNames, productionCredits } = gameTables(game);
   const { mapPlayerStats } = valorantTablesOf(game);
-  const [tournament] = await db.select({ startDate: tournaments.startDate, endDate: tournaments.endDate }).from(tournaments).where(eq(tournaments.id, tournamentId));
+  const [tournament] = await db
+    .select({ startDate: tournaments.startDate, endDate: tournaments.endDate })
+    .from(tournaments)
+    .where(eq(tournaments.id, tournamentId));
   if (!tournament) return [];
 
   const entrantRows = await db
@@ -160,7 +170,12 @@ export async function getTournamentLiquipediaPeople(game: GameSlug, tournamentId
   const teamIds = [...new Set(entrantRows.map((e) => e.teamId).filter((id): id is number => id !== null))];
 
   const [memberRows, statRows, staffRows, creditRows] = await Promise.all([
-    entrantIds.length ? db.select({ entrantId: entrantMembers.entrantId, personId: entrantMembers.personId, role: entrantMembers.role }).from(entrantMembers).where(inArray(entrantMembers.entrantId, entrantIds)) : Promise.resolve([]),
+    entrantIds.length
+      ? db
+          .select({ entrantId: entrantMembers.entrantId, personId: entrantMembers.personId, role: entrantMembers.role })
+          .from(entrantMembers)
+          .where(inArray(entrantMembers.entrantId, entrantIds))
+      : Promise.resolve([]),
     gameHasMaps(game) && entrantIds.length
       ? db
           .selectDistinct({ entrantId: mapPlayerStats.entrantId, personId: mapPlayerStats.personId })
@@ -176,11 +191,14 @@ export async function getTournamentLiquipediaPeople(game: GameSlug, tournamentId
               inArray(rosterMemberships.teamId, teamIds),
               notInArray(rosterMemberships.role, PLAYER_ROLES),
               rosterPeriodIsDated(game),
-              sql`${rosterMemberships.period} && daterange(${tournament.startDate}::date, ${tournament.endDate}::date, '[]')`
-            )
+              sql`${rosterMemberships.period} && daterange(${tournament.startDate}::date, ${tournament.endDate}::date, '[]')`,
+            ),
           )
       : Promise.resolve([]),
-    db.selectDistinct({ personId: productionCredits.personId, role: productionCredits.role }).from(productionCredits).where(eq(productionCredits.tournamentId, tournamentId)),
+    db
+      .selectDistinct({ personId: productionCredits.personId, role: productionCredits.role })
+      .from(productionCredits)
+      .where(eq(productionCredits.tournamentId, tournamentId)),
   ]);
 
   // person -> the entrant they appear under (first one wins)
@@ -261,7 +279,11 @@ export async function getTournamentLiquipediaPeople(game: GameSlug, tournamentId
 }
 
 /** Person mappings touching either the given people or the given names (case-insensitive), for conflict checks. */
-export async function findLiquipediaPersonMappings(game: GameSlug, personIds: number[], names: string[]): Promise<{ personId: number; name: string; handle: string }[]> {
+export async function findLiquipediaPersonMappings(
+  game: GameSlug,
+  personIds: number[],
+  names: string[],
+): Promise<{ personId: number; name: string; handle: string }[]> {
   const { people, liquipediaPersonNames } = gameTables(game);
   const lowered = [...new Set(names.map((n) => n.toLowerCase()))];
   const conditions = [];
@@ -317,7 +339,15 @@ export async function getTournamentLiquipediaBrackets(game: GameSlug, tournament
   const containerRows = await db
     .select({ id: stageContainers.id, stageId: stageContainers.stageId, name: stageContainers.name, template: stageContainers.liquipediaBracketTemplate })
     .from(stageContainers)
-    .where(and(inArray(stageContainers.stageId, stageRows.map((s) => s.id)), eq(stageContainers.containerType, "bracket")))
+    .where(
+      and(
+        inArray(
+          stageContainers.stageId,
+          stageRows.map((s) => s.id),
+        ),
+        eq(stageContainers.containerType, "bracket"),
+      ),
+    )
     .orderBy(asc(stageContainers.displayOrder), asc(stageContainers.id));
 
   return stageRows.flatMap((stage) =>
@@ -328,6 +358,6 @@ export async function getTournamentLiquipediaBrackets(game: GameSlug, tournament
       containerNames: group.containers.map((c) => c.name),
       containerIds: group.containers.map((c) => c.id),
       template: group.containers.find((c) => c.template)?.template ?? null,
-    }))
+    })),
   );
 }

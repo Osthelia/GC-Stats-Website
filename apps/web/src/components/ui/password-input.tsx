@@ -1,17 +1,17 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { useTranslations } from "next-intl"
-import { Eye, EyeOff } from "lucide-react"
+import * as React from "react";
+import { useTranslations } from "next-intl";
+import { Eye, EyeOff } from "lucide-react";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
-type PasswordInputProps = Omit<React.ComponentProps<"input">, "type">
+type PasswordInputProps = Omit<React.ComponentProps<"input">, "type">;
 
 function PasswordInput({ className, ...props }: PasswordInputProps) {
-  const t = useTranslations("auth")
-  const [visible, setVisible] = React.useState(false)
-  const Icon = visible ? EyeOff : Eye
+  const t = useTranslations("auth");
+  const [visible, setVisible] = React.useState(false);
+  const Icon = visible ? EyeOff : Eye;
 
   return (
     <div className="relative flex flex-col">
@@ -26,7 +26,7 @@ function PasswordInput({ className, ...props }: PasswordInputProps) {
         <Icon className="size-4" aria-hidden />
       </button>
     </div>
-  )
+  );
 }
 
-export { PasswordInput }
+export { PasswordInput };

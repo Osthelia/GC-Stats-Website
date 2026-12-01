@@ -79,7 +79,7 @@ export function TournamentLiquipediaTalentPanel({ tournamentId, canManage }: { t
       const result = await importBroadcastCredits(
         game,
         tournamentId,
-        selected.map((r) => ({ name: r.name, personId: r.person?.id ?? null, organizationId: r.organization?.id ?? null, credits: r.credits }))
+        selected.map((r) => ({ name: r.name, personId: r.person?.id ?? null, organizationId: r.organization?.id ?? null, credits: r.credits })),
       );
       if (!result.ok) {
         setRowErrors(result.rowErrors);
@@ -102,7 +102,13 @@ export function TournamentLiquipediaTalentPanel({ tournamentId, canManage }: { t
           <CardDescription>{t("wikicodeDescription")}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
-          <Textarea rows={12} value={wikicode} onChange={(e) => setWikicode(e.target.value)} placeholder={t("wikicodePlaceholder")} className="font-mono text-xs" />
+          <Textarea
+            rows={12}
+            value={wikicode}
+            onChange={(e) => setWikicode(e.target.value)}
+            placeholder={t("wikicodePlaceholder")}
+            className="font-mono text-xs"
+          />
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="outline" onClick={handleAnalyze} disabled={isAnalyzing || wikicode.trim() === ""}>
               {isAnalyzing && <Loader2Icon className="animate-spin" />}
@@ -137,7 +143,10 @@ export function TournamentLiquipediaTalentPanel({ tournamentId, canManage }: { t
                     disabled={!canManage}
                     onClick={() => updateRow(row.name, { checked: !row.checked })}
                     aria-label={row.name}
-                    className={cn("flex size-4 items-center justify-center rounded border transition-colors active:opacity-60", row.checked ? "border-primary bg-primary text-primary-foreground" : "border-input")}
+                    className={cn(
+                      "flex size-4 items-center justify-center rounded border transition-colors active:opacity-60",
+                      row.checked ? "border-primary bg-primary text-primary-foreground" : "border-input",
+                    )}
                   >
                     {row.checked && <CheckIcon className="size-3" />}
                   </button>
@@ -149,7 +158,9 @@ export function TournamentLiquipediaTalentPanel({ tournamentId, canManage }: { t
                           {credit.title ?? credit.role}
                         </Badge>
                       ))}
-                      {row.alreadyCredited > 0 && <span className="text-[10px] text-muted-foreground">{t("alreadyCredited", { count: row.alreadyCredited })}</span>}
+                      {row.alreadyCredited > 0 && (
+                        <span className="text-[10px] text-muted-foreground">{t("alreadyCredited", { count: row.alreadyCredited })}</span>
+                      )}
                     </div>
                     {rowErrors[row.name] && (
                       <p role="alert" className="text-xs text-destructive">

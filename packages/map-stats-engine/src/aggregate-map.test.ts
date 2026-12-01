@@ -30,7 +30,10 @@ describe("computeMapAggregates (real Riot match-v1 fixture: 10 players, 21 round
   });
 
   it("splits ability vs weapon/melee kills across all players to match the raw kill counts", () => {
-    const abilityTotal = playerStats.reduce((sum, p) => sum + p.abilityKills.ability1 + p.abilityKills.ability2 + p.abilityKills.grenade + p.abilityKills.ultimate, 0);
+    const abilityTotal = playerStats.reduce(
+      (sum, p) => sum + p.abilityKills.ability1 + p.abilityKills.ability2 + p.abilityKills.grenade + p.abilityKills.ultimate,
+      0,
+    );
     const weaponTotal = playerStats.reduce((sum, p) => sum + Object.values(p.weaponKills).reduce((a, b) => a + b, 0), 0);
     expect(abilityTotal).toBe(8);
     expect(weaponTotal).toBe(136);

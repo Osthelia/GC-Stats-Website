@@ -17,7 +17,15 @@ const REWARD_BADGE_CLASS: Record<string, string> = {
   perfect: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
 };
 
-export async function PickemLeaderboardTable({ entries, rewardsByUserId, currentUserId }: { entries: LeaderboardEntry[]; rewardsByUserId?: Map<string, string[]>; currentUserId?: string | null }) {
+export async function PickemLeaderboardTable({
+  entries,
+  rewardsByUserId,
+  currentUserId,
+}: {
+  entries: LeaderboardEntry[];
+  rewardsByUserId?: Map<string, string[]>;
+  currentUserId?: string | null;
+}) {
   const t = await getTranslations("pickemPage");
 
   if (entries.length === 0) {

@@ -31,8 +31,12 @@ function TournamentLogo({ src, name }: { src: string | null; name: string }) {
   const game = useGame();
   const [failed, setFailed] = useState(false);
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={src && !failed ? src : defaultTournamentLogo(game)} alt={name} className="size-8 shrink-0 rounded-md border object-contain" onError={() => setFailed(true)} />
+    <img
+      src={src && !failed ? src : defaultTournamentLogo(game)}
+      alt={name}
+      className="size-8 shrink-0 rounded-md border object-contain"
+      onError={() => setFailed(true)}
+    />
   );
 }
 
@@ -87,10 +91,31 @@ export function TournamentsPanel({
           <TableHeader>
             <TableRow>
               <TableHead className="w-12" />
-              <AdminSortableTh pathname={sortable.pathname} col="name" label={t("columnName")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="name"
+                label={t("columnName")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
               <TableHead>{t("columnRegion")}</TableHead>
-              <AdminSortableTh pathname={sortable.pathname} col="startDate" label={t("columnDates")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-              <AdminSortableTh pathname={sortable.pathname} col="status" label={t("columnStatus")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="startDate"
+                label={t("columnDates")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="status"
+                label={t("columnStatus")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
               <TableHead className="text-right" />
             </TableRow>
           </TableHeader>
@@ -128,7 +153,13 @@ export function TournamentsPanel({
                       {t("viewButton")}
                     </Button>
                     {canManage && (
-                      <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleDelete(tournament)} className="text-destructive hover:text-destructive">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={isPending}
+                        onClick={() => handleDelete(tournament)}
+                        className="text-destructive hover:text-destructive"
+                      >
                         {t("deleteButton")}
                       </Button>
                     )}

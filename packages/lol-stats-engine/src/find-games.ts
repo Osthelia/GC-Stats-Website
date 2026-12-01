@@ -80,7 +80,7 @@ export function mergeMatchIds(lists: readonly (readonly string[])[], limit = MAX
       if (id !== undefined) inLists.set(id, (inLists.get(id) ?? 0) + 1);
     }
   }
-  
+
   return [...inLists.keys()].sort((a, b) => inLists.get(b)! - inLists.get(a)!).slice(0, limit);
 }
 
@@ -140,7 +140,9 @@ export function checkFoundGame(participants: readonly FoundParticipant[], knowle
 
   const nameMatches: FoundGameCheck["nameMatches"] = { blue: null, red: null };
   if (sideOf.a !== null && sideOf.b !== null) {
-    return sideOf.a === sideOf.b ? { sideOf: { a: null, b: null }, known, players, nameMatches, status: "none" } : { sideOf, known, players, nameMatches, status: "both" };
+    return sideOf.a === sideOf.b
+      ? { sideOf: { a: null, b: null }, known, players, nameMatches, status: "none" }
+      : { sideOf, known, players, nameMatches, status: "both" };
   }
   const foundTeam: FoundTeam | null = sideOf.a !== null ? "a" : sideOf.b !== null ? "b" : null;
   if (foundTeam === null) return { sideOf, known, players, nameMatches, status: "none" };
@@ -148,6 +150,8 @@ export function checkFoundGame(participants: readonly FoundParticipant[], knowle
   const otherTeam = OTHER_TEAM[foundTeam];
   const otherSide = OTHER_SIDE[sideOf[foundTeam]!];
   sideOf[otherTeam] = otherSide;
-  nameMatches[otherSide] = participants.filter((p) => p.side === otherSide && knowledge.names[otherTeam].some((name) => nameCloseness(name, p.riotName) >= NAME_MATCH)).length;
+  nameMatches[otherSide] = participants.filter(
+    (p) => p.side === otherSide && knowledge.names[otherTeam].some((name) => nameCloseness(name, p.riotName) >= NAME_MATCH),
+  ).length;
   return { sideOf, known, players, nameMatches, status: "one" };
 }

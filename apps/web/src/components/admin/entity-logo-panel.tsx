@@ -57,7 +57,6 @@ function LogoImage({ src, alt, className, logoId }: { src: string | null; alt: s
 
   const finalSrc = bust ? `${src}${src.includes("?") ? "&" : "?"}v=${bust}` : src;
 
-  // eslint-disable-next-line @next/next/no-img-element
   return <img src={finalSrc} alt={alt} className={`shrink-0 rounded-md border object-contain ${className}`} onError={() => setFailed(true)} />;
 }
 
@@ -224,7 +223,12 @@ export function EntityLogoPanel({
                 </div>
                 <div className="flex items-center gap-1.5">
                   {entry.theme && (
-                    <Badge variant="outline" className={entry.theme === "dark" ? "border-violet-400/20 bg-violet-400/10 text-violet-300" : "border-amber-400/20 bg-amber-400/10 text-amber-300"}>
+                    <Badge
+                      variant="outline"
+                      className={
+                        entry.theme === "dark" ? "border-violet-400/20 bg-violet-400/10 text-violet-300" : "border-amber-400/20 bg-amber-400/10 text-amber-300"
+                      }
+                    >
                       {entry.theme}
                     </Badge>
                   )}
@@ -342,7 +346,13 @@ export function EntityLogoPanel({
                 <Input id="logo-edit-from" type="date" value={editFrom} onChange={(e) => setEditFrom(e.target.value)} aria-invalid={!!editFieldErrors.from} />
               </FormField>
               <FormField label={t("logoUploadUntilLabel")} htmlFor="logo-edit-until" hint={t("logoUploadUntilHint")} error={editErr("until")}>
-                <Input id="logo-edit-until" type="date" value={editUntil} onChange={(e) => setEditUntil(e.target.value)} aria-invalid={!!editFieldErrors.until} />
+                <Input
+                  id="logo-edit-until"
+                  type="date"
+                  value={editUntil}
+                  onChange={(e) => setEditUntil(e.target.value)}
+                  aria-invalid={!!editFieldErrors.until}
+                />
               </FormField>
             </div>
           </div>

@@ -42,7 +42,11 @@ export async function PlayerLeagueStats({ game, personId, searchParams }: { game
 
   const identities: Record<string, { icon: ReactNode; label: ReactNode; searchValue: string }> = {};
   for (const row of rows) {
-    identities[row.groupKey] = { icon: <LolIcon kind="champion" url={iconUrlOf(row.groupKey)} name={row.groupKey} size={28} />, label: row.groupKey, searchValue: row.groupKey };
+    identities[row.groupKey] = {
+      icon: <LolIcon kind="champion" url={iconUrlOf(row.groupKey)} name={row.groupKey} size={28} />,
+      label: row.groupKey,
+      searchValue: row.groupKey,
+    };
   }
 
   return (
@@ -51,7 +55,11 @@ export async function PlayerLeagueStats({ game, personId, searchParams }: { game
         <LeagueStatsFilterBar
           basePath={`/player/${player.id}/${slugify(player.handle)}/stats`}
           filters={filters}
-          patch={{ label: tLeague("statsFilterPatch"), defaultLabel: tLeague("statsFilterPatchAll"), options: options.patches.map((p) => ({ value: p, label: p })) }}
+          patch={{
+            label: tLeague("statsFilterPatch"),
+            defaultLabel: tLeague("statsFilterPatchAll"),
+            options: options.patches.map((p) => ({ value: p, label: p })),
+          }}
           role={{ label: tLeague(set.labels.mapFilter), defaultLabel: tLeague(set.labels.mapFilterAll), options: leagueRoleOptions((lane) => tLanes(lane)) }}
           champion={{
             label: tLeague(set.labels.agentFilter),

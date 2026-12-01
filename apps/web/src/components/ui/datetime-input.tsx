@@ -48,7 +48,15 @@ export function DateTimeInput({
     onChange(iso);
   }
 
-  const input = <Input type="datetime-local" value={text} onChange={(e) => handleChange(e.target.value)} className={cn(showTimezone ? "flex-1" : undefined, className)} {...props} />;
+  const input = (
+    <Input
+      type="datetime-local"
+      value={text}
+      onChange={(e) => handleChange(e.target.value)}
+      className={cn(showTimezone ? "flex-1" : undefined, className)}
+      {...props}
+    />
+  );
   if (!showTimezone) return input;
 
   return (

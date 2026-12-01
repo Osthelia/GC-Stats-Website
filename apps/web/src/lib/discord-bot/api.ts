@@ -26,7 +26,14 @@ export type DiscordSendResult =
   // `gone`: Discord answered 404 (unknown channel or message), on an edit only the message is lost.
   | { ok: false; permanent: boolean; gone?: boolean; error: string };
 
-async function discordRequest(token: string | null, method: "POST" | "PATCH", path: string, components: DiscordComponent[], attachment?: DiscordAttachment, removeAttachments = false): Promise<DiscordSendResult> {
+async function discordRequest(
+  token: string | null,
+  method: "POST" | "PATCH",
+  path: string,
+  components: DiscordComponent[],
+  attachment?: DiscordAttachment,
+  removeAttachments = false,
+): Promise<DiscordSendResult> {
   if (!token) return { ok: false, permanent: false, error: "bot token not configured" };
   try {
     const headers: Record<string, string> = { Authorization: `Bot ${token}`, "User-Agent": "GCStatsBot (https://gc-stats.app, 1.0)" };
@@ -60,13 +67,32 @@ async function discordRequest(token: string | null, method: "POST" | "PATCH", pa
   }
 }
 
-export function postChannelMessage(token: string | null, channelId: string, components: DiscordComponent[], attachment?: DiscordAttachment): Promise<DiscordSendResult> {
+export function postChannelMessage(
+  token: string | null,
+  channelId: string,
+  components: DiscordComponent[],
+  attachment?: DiscordAttachment,
+): Promise<DiscordSendResult> {
   return discordRequest(token, "POST", `/channels/${encodeURIComponent(channelId)}/messages`, components, attachment);
 }
 
 /** `removeAttachments` drops the image of the message when no new `attachment` replaces it. */
-export function editChannelMessage(token: string | null, channelId: string, messageId: string, components: DiscordComponent[], attachment?: DiscordAttachment, removeAttachments = false): Promise<DiscordSendResult> {
-  return discordRequest(token, "PATCH", `/channels/${encodeURIComponent(channelId)}/messages/${encodeURIComponent(messageId)}`, components, attachment, removeAttachments);
+export function editChannelMessage(
+  token: string | null,
+  channelId: string,
+  messageId: string,
+  components: DiscordComponent[],
+  attachment?: DiscordAttachment,
+  removeAttachments = false,
+): Promise<DiscordSendResult> {
+  return discordRequest(
+    token,
+    "PATCH",
+    `/channels/${encodeURIComponent(channelId)}/messages/${encodeURIComponent(messageId)}`,
+    components,
+    attachment,
+    removeAttachments,
+  );
 }
 
 export type DiscordBotIdentity = { userId: string; name: string; avatarUrl: string | null };
@@ -74,11 +100,19 @@ export type DiscordBotIdentity = { userId: string; name: string; avatarUrl: stri
 /** Bot behind a token, null when Discord rejects it. */
 export async function fetchBotIdentity(token: string): Promise<DiscordBotIdentity | null> {
   try {
-    const response = await fetch(`${DISCORD_API}/users/@me`, { headers: { Authorization: `Bot ${token}` }, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS), cache: "no-store" });
+    const response = await fetch(`${DISCORD_API}/users/@me`, {
+      headers: { Authorization: `Bot ${token}` },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      cache: "no-store",
+    });
     if (!response.ok) return null;
     const user = (await response.json()) as { id?: string; username?: string; avatar?: string | null; bot?: boolean };
     if (!user.id || !user.username || !user.bot) return null;
-    return { userId: user.id, name: user.username, avatarUrl: user.avatar ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128` : null };
+    return {
+      userId: user.id,
+      name: user.username,
+      avatarUrl: user.avatar ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128` : null,
+    };
   } catch {
     return null;
   }

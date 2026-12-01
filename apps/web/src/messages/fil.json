@@ -1231,26 +1231,15 @@
           },
           "security": {
             "label": "Seguridad",
-            "items": [
-              "Two-factor authentication (secret at recovery codes, naka-encrypt)",
-              "Mga passkey, ang public key lang ang iniingatan"
-            ]
+            "items": ["Two-factor authentication (secret at recovery codes, naka-encrypt)", "Mga passkey, ang public key lang ang iniingatan"]
           },
           "linked": {
             "label": "Mga naka-link na account",
-            "items": [
-              "ID sa Discord, Twitch o Twitter/X",
-              "Pangalan at avatar sa platform na iyon",
-              "Mga login token, ginagamit lang para mag-sign in ka"
-            ]
+            "items": ["ID sa Discord, Twitch o Twitter/X", "Pangalan at avatar sa platform na iyon", "Mga login token, ginagamit lang para mag-sign in ka"]
           },
           "developers": {
             "label": "Mga developer",
-            "items": [
-              "Mga API key",
-              "Mga OAuth application at mga pahintulot na ibinigay mo",
-              "Kasaysayan ng mga tawag sa API"
-            ]
+            "items": ["Mga API key", "Mga OAuth application at mga pahintulot na ibinigay mo", "Kasaysayan ng mga tawag sa API"]
           }
         },
         "source": "Ikaw, sa pag-sign up at sa iyong settings. Ang mga naka-link na account ay ipinapadala ng platform kapag ini link mo ang mga ito.",
@@ -1262,11 +1251,7 @@
         "groups": {
           "loginLog": {
             "label": "Kasaysayan ng login",
-            "items": [
-              "Mga login, bigong login at pagbabago sa seguridad",
-              "Petsa",
-              "IP address"
-            ]
+            "items": ["Mga login, bigong login at pagbabago sa seguridad", "Petsa", "IP address"]
           },
           "accessLogs": {
             "label": "Mga access log",
@@ -1289,10 +1274,7 @@
         "groups": {
           "requests": {
             "label": "Ang iyong mga request",
-            "items": [
-              "Mga mungkahing pagbabago at ang usapan tungkol dito kasama ang team",
-              "Mga report na ipinapadala mo"
-            ]
+            "items": ["Mga mungkahing pagbabago at ang usapan tungkol dito kasama ang team", "Mga report na ipinapadala mo"]
           },
           "moderation": {
             "label": "Moderation",
@@ -1312,28 +1294,15 @@
         "groups": {
           "identity": {
             "label": "Pagkakakilanlan",
-            "items": [
-              "Handle at mga dating handle",
-              "Pangalan at apelyido",
-              "Bansa",
-              "Pronouns",
-              "Petsa ng kapanganakan",
-              "Bio at socials"
-            ]
+            "items": ["Handle at mga dating handle", "Pangalan at apelyido", "Bansa", "Pronouns", "Petsa ng kapanganakan", "Bio at socials"]
           },
           "career": {
             "label": "Karera",
-            "items": [
-              "Mga team at papel",
-              "Mga torneo at laban na nilaro",
-              "Mga organisasyon at production credits"
-            ]
+            "items": ["Mga team at papel", "Mga torneo at laban na nilaro", "Mga organisasyon at production credits"]
           },
           "hidden": {
             "label": "Hindi kailanman ipinapakita",
-            "items": [
-              "Mga Riot account, ginagamit lang para i-link ang stats ng laban sa tamang profile"
-            ]
+            "items": ["Mga Riot account, ginagamit lang para i-link ang stats ng laban sa tamang profile"]
           }
         },
         "source": "Ang tao mismo o ang kanyang organisasyon, ang aming team mula sa mga pampublikong source (Liquipedia, opisyal na anunsyo), o ang komunidad sa pamamagitan ng mungkahing inaprubahan ng aming team. Galing ang mga Riot account sa opisyal na API ng Riot Games o sa Leaguepedia, o inilalagay ng aming team.",
@@ -1345,13 +1314,7 @@
         "groups": {
           "stats": {
             "label": "Para sa bawat nilarong Valorant match",
-            "items": [
-              "Mga agent na nilaro",
-              "Kills, deaths at assists",
-              "Damage",
-              "Ekonomiya at loadout",
-              "Mga posisyon sa mapa"
-            ]
+            "items": ["Mga agent na nilaro", "Kills, deaths at assists", "Damage", "Ekonomiya at loadout", "Mga posisyon sa mapa"]
           },
           "league": {
             "label": "Para sa bawat nilarong League of Legends game",
@@ -1374,11 +1337,7 @@
         "groups": {
           "content": {
             "label": "Ang ipinopost mo",
-            "items": [
-              "Mga mensahe sa forum",
-              "Mga reaksyon",
-              "Mga hula at grupo sa Pick'em"
-            ]
+            "items": ["Mga mensahe sa forum", "Mga reaksyon", "Mga hula at grupo sa Pick'em"]
           }
         },
         "source": "Ikaw.",

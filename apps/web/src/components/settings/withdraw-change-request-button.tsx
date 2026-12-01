@@ -58,7 +58,11 @@ export function WithdrawChangeRequestButton({ changeRequestId }: { changeRequest
         >
           {pending ? t("withdrawing") : t("withdrawConfirmButton")}
         </button>
-        <button type="button" onClick={() => setConfirming(false)} className="rounded-[8px] px-3.5 py-2 text-[13px] font-medium text-neutral-400 hover:text-neutral-200">
+        <button
+          type="button"
+          onClick={() => setConfirming(false)}
+          className="rounded-[8px] px-3.5 py-2 text-[13px] font-medium text-neutral-400 hover:text-neutral-200"
+        >
           {t("cancel")}
         </button>
       </div>

@@ -24,6 +24,7 @@ export async function verifyEmailToken(email: string, token: string): Promise<Ve
   if (!valid) return { ok: false, error: "invalidOrExpired" };
 
   const [user] = await db.update(users).set({ emailVerified: new Date() }).where(eq(users.email, email)).returning({ id: users.id });
-  if (user) await logAccountActivity({ userId: user.id, event: "updated", description: "Email address verified", properties: { section: "emailVerification" } });
+  if (user)
+    await logAccountActivity({ userId: user.id, event: "updated", description: "Email address verified", properties: { section: "emailVerification" } });
   return { ok: true };
 }

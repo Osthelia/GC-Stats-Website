@@ -46,44 +46,45 @@ export const sumFloat = (expr: SQL | PgColumn) => sql<number>`coalesce(sum(${exp
 
 export async function aggregateMapPlayerStatsSql(scope: MapPlayerStatsScope, groupBy: "agentName" | "personId"): Promise<StatRow[]> {
   const { mapPlayerStats } = valorantTables;
-  const groupKey = groupBy === "agentName" ? sql<string>`coalesce(${mapPlayerStats.agentName}, '?')` : sql<string>`coalesce(${mapPlayerStats.personId}::text, '?')`;
+  const groupKey =
+    groupBy === "agentName" ? sql<string>`coalesce(${mapPlayerStats.agentName}, '?')` : sql<string>`coalesce(${mapPlayerStats.personId}::text, '?')`;
   const inScope = inArray(mapPlayerStats.id, scope);
   const clutchSum = (field: "won" | "total") =>
     sql`(select coalesce(sum((c.value ->> ${field})::numeric), 0) from jsonb_each(${jsonObject(mapPlayerStats.clutches)}) as c)`;
 
   const totalsQuery = db
-      .select({
-        groupKey,
-        mapsPlayed: sql<number>`count(*)::int`,
-        roundsPlayed: sql<number>`coalesce(sum(${playerRoundsPlayedSql()}), 0)::int`,
-        kills: sumFloat(mapPlayerStats.kills),
-        deaths: sumFloat(mapPlayerStats.deaths),
-        assists: sumFloat(mapPlayerStats.assists),
-        acs: sumFloat(mapPlayerStats.acs),
-        adr: sumFloat(mapPlayerStats.adr),
-        kastPercentage: sumFloat(mapPlayerStats.kastPercentage),
-        firstKills: sumFloat(mapPlayerStats.firstKills),
-        firstDeaths: sumFloat(mapPlayerStats.firstDeaths),
-        headshotPercentage: sumFloat(mapPlayerStats.headshotPercentage),
-        tradeKills: sumFloat(mapPlayerStats.tradeKills),
-        tradedDeaths: sumFloat(mapPlayerStats.tradedDeaths),
-        fallDeaths: sumFloat(mapPlayerStats.fallDeaths),
-        ability1Kills: sumFloat(jsonKey(mapPlayerStats.abilityKills, "ability1")),
-        ability2Kills: sumFloat(jsonKey(mapPlayerStats.abilityKills, "ability2")),
-        grenadeKills: sumFloat(jsonKey(mapPlayerStats.abilityKills, "grenade")),
-        ultimateKills: sumFloat(jsonKey(mapPlayerStats.abilityKills, "ultimate")),
-        multi2k: sumFloat(jsonKey(mapPlayerStats.multikills, "2k")),
-        multi3k: sumFloat(jsonKey(mapPlayerStats.multikills, "3k")),
-        multi4k: sumFloat(jsonKey(mapPlayerStats.multikills, "4k")),
-        multi5k: sumFloat(jsonKey(mapPlayerStats.multikills, "5k")),
-        clutchesWon: sumFloat(clutchSum("won")),
-        clutchesPlayed: sumFloat(clutchSum("total")),
-        ratingWeighted: sumFloat(sql`${mapPlayerStats.rating} * ${mapPlayerStats.ratingRounds}`),
-        ratingRounds: sumFloat(sql`case when ${mapPlayerStats.rating} is not null then ${mapPlayerStats.ratingRounds} end`),
-      })
-      .from(mapPlayerStats)
-      .where(inScope)
-      .groupBy(groupKey);
+    .select({
+      groupKey,
+      mapsPlayed: sql<number>`count(*)::int`,
+      roundsPlayed: sql<number>`coalesce(sum(${playerRoundsPlayedSql()}), 0)::int`,
+      kills: sumFloat(mapPlayerStats.kills),
+      deaths: sumFloat(mapPlayerStats.deaths),
+      assists: sumFloat(mapPlayerStats.assists),
+      acs: sumFloat(mapPlayerStats.acs),
+      adr: sumFloat(mapPlayerStats.adr),
+      kastPercentage: sumFloat(mapPlayerStats.kastPercentage),
+      firstKills: sumFloat(mapPlayerStats.firstKills),
+      firstDeaths: sumFloat(mapPlayerStats.firstDeaths),
+      headshotPercentage: sumFloat(mapPlayerStats.headshotPercentage),
+      tradeKills: sumFloat(mapPlayerStats.tradeKills),
+      tradedDeaths: sumFloat(mapPlayerStats.tradedDeaths),
+      fallDeaths: sumFloat(mapPlayerStats.fallDeaths),
+      ability1Kills: sumFloat(jsonKey(mapPlayerStats.abilityKills, "ability1")),
+      ability2Kills: sumFloat(jsonKey(mapPlayerStats.abilityKills, "ability2")),
+      grenadeKills: sumFloat(jsonKey(mapPlayerStats.abilityKills, "grenade")),
+      ultimateKills: sumFloat(jsonKey(mapPlayerStats.abilityKills, "ultimate")),
+      multi2k: sumFloat(jsonKey(mapPlayerStats.multikills, "2k")),
+      multi3k: sumFloat(jsonKey(mapPlayerStats.multikills, "3k")),
+      multi4k: sumFloat(jsonKey(mapPlayerStats.multikills, "4k")),
+      multi5k: sumFloat(jsonKey(mapPlayerStats.multikills, "5k")),
+      clutchesWon: sumFloat(clutchSum("won")),
+      clutchesPlayed: sumFloat(clutchSum("total")),
+      ratingWeighted: sumFloat(sql`${mapPlayerStats.rating} * ${mapPlayerStats.ratingRounds}`),
+      ratingRounds: sumFloat(sql`case when ${mapPlayerStats.rating} is not null then ${mapPlayerStats.ratingRounds} end`),
+    })
+    .from(mapPlayerStats)
+    .where(inScope)
+    .groupBy(groupKey);
   const weaponsQuery = db.execute<{ group_key: string; weapon: string; kills: number }>(sql`
       select ${groupKey} as group_key, w.key as weapon, sum(w.value::numeric)::float8 as kills
       from ${mapPlayerStats}
@@ -125,7 +126,8 @@ export async function aggregateLeaguePlayerStatsSql(game: GameSlug, scope: SQLWr
   const { games, gamePlayerStats, gameTeamStats } = leagueTablesOf(game);
   const withStats = (expr: SQL | PgColumn) => sql`case when ${gamePlayerStats.hasStats} then ${expr} end`;
   // Gold, damage and vision can be missing from a manual scoreboard: their per minute numbers use only the games that have them.
-  const minutesWith = (column: PgColumn) => sumFloat(sql`case when ${gamePlayerStats.hasStats} and ${column} is not null then ${games.durationSeconds} / 60.0 end`);
+  const minutesWith = (column: PgColumn) =>
+    sumFloat(sql`case when ${gamePlayerStats.hasStats} and ${column} is not null then ${games.durationSeconds} / 60.0 end`);
   // A manual scoreboard has no team stats: its team's kills are the kills of the team's players in that game.
   const teammate = alias(gamePlayerStats, TEAMMATE);
   // Inside a raw sql template an alias renders as its bare name, so the subquery names the table and its alias itself.

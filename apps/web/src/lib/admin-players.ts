@@ -21,7 +21,6 @@ import { resolveEntryLanes, splitEntryLanes, type EntryLanes } from "@/lib/roste
 import { displayRosterRole } from "@/lib/roster-roles";
 import type { LeagueRole } from "@gc-stats/lol-stats-engine";
 
-
 export type PlayerSort = "name" | "country" | "team" | "lastActivity";
 export type SortDirection = "asc" | "desc";
 export type ActiveWithin = "" | "60d" | "120d";
@@ -87,14 +86,17 @@ const ACTIVE_WITHIN_DAYS: Record<Exclude<ActiveWithin, "">, number> = { "60d": 6
 
 export const PLAYERS_PAGE_SIZE = 30;
 
-export async function listAdminPlayers(game: GameSlug, opts: {
-  q: string;
-  sort: PlayerSort;
-  direction: SortDirection;
-  activeWithin: ActiveWithin;
-  status: StatusFilter;
-  page: number;
-}): Promise<{ rows: AdminPlayerRow[]; total: number }> {
+export async function listAdminPlayers(
+  game: GameSlug,
+  opts: {
+    q: string;
+    sort: PlayerSort;
+    direction: SortDirection;
+    activeWithin: ActiveWithin;
+    status: StatusFilter;
+    page: number;
+  },
+): Promise<{ rows: AdminPlayerRow[]; total: number }> {
   const { people, teams } = gameTables(game);
   const { q, sort, direction, activeWithin, status, page } = opts;
   const conditions = [];
@@ -110,7 +112,14 @@ export async function listAdminPlayers(game: GameSlug, opts: {
     // A League player is also found by the Riot ID ("name#tag") of one of the Riot accounts linked to them.
     if (game === "lol") {
       const riotIdMatch = or(...variants.map((v) => foldedIlike(lolPersonAccounts.riotId, v)));
-      clauses.push(exists(db.select({ one: sql`1` }).from(lolPersonAccounts).where(and(eq(lolPersonAccounts.personId, people.id), riotIdMatch))));
+      clauses.push(
+        exists(
+          db
+            .select({ one: sql`1` })
+            .from(lolPersonAccounts)
+            .where(and(eq(lolPersonAccounts.personId, people.id), riotIdMatch)),
+        ),
+      );
     }
     conditions.push(or(...clauses));
   }
@@ -125,7 +134,8 @@ export async function listAdminPlayers(game: GameSlug, opts: {
 
   const currentTeamNameSql = sql<string | null>`(SELECT t.name FROM ${teams} t WHERE t.id = ${currentTeamSql(game)})`;
 
-  const sortCol = sort === "country" ? people.countryCode : sort === "team" ? currentTeamNameSql : sort === "lastActivity" ? lastActivitySql(game) : people.handle;
+  const sortCol =
+    sort === "country" ? people.countryCode : sort === "team" ? currentTeamNameSql : sort === "lastActivity" ? lastActivitySql(game) : people.handle;
   const orderBy = direction === "desc" ? desc(sortCol) : asc(sortCol);
   const where = conditions.length ? and(...conditions) : undefined;
 
@@ -148,7 +158,10 @@ export async function listAdminPlayers(game: GameSlug, opts: {
       .orderBy(orderBy)
       .limit(PLAYERS_PAGE_SIZE)
       .offset((page - 1) * PLAYERS_PAGE_SIZE),
-    db.select({ total: sql<number>`count(*)` }).from(people).where(where),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(people)
+      .where(where),
   ]);
 
   return {

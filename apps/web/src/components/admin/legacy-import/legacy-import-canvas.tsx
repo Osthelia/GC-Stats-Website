@@ -54,7 +54,7 @@ function buildInitial(
   targetMatches: EditorMatch[],
   targetEdges: EditorEdge[],
   entrants: { id: number; displayName: string }[],
-  tbdLabel: string
+  tbdLabel: string,
 ) {
   const layoutInputMatches = targetMatches.map((m) => ({ id: String(m.id), containerId: String(m.containerId), round: m.round, displayOrder: m.displayOrder }));
   const containerOrder = targetContainers.map((c) => String(c.id));
@@ -161,7 +161,7 @@ function LegacyImportCanvasInner({
 
   const initial = useMemo(
     () => buildInitial(tournamentId, targetContainers, targetMatches, targetEdges, entrants, tbdLabel),
-    [tournamentId, targetContainers, targetMatches, targetEdges, entrants, tbdLabel]
+    [tournamentId, targetContainers, targetMatches, targetEdges, entrants, tbdLabel],
   );
 
   const [nodes, setNodes, onNodesChangeRaw] = useNodesState<Node<LegacySlotNodeData>>(initial.nodes);
@@ -186,10 +186,12 @@ function LegacyImportCanvasInner({
       if (containerId === undefined) return;
       const snapped = snapToGrid(node.position.x, node.position.y, String(containerId), layout, LAYOUT_OPTS);
       const displayOrder = rowIndexFromY(snapped.y, String(containerId), layout, LAYOUT_OPTS);
-      setNodes((prev) => prev.map((n) => (n.id === node.id ? { ...n, position: { x: snapped.x, y: snapped.y }, data: { ...n.data, round: snapped.round } } : n)));
+      setNodes((prev) =>
+        prev.map((n) => (n.id === node.id ? { ...n, position: { x: snapped.x, y: snapped.y }, data: { ...n.data, round: snapped.round } } : n)),
+      );
       onMoveMatch(Number(node.id), snapped.round, displayOrder);
     },
-    [targetMatches, layout, setNodes, onMoveMatch]
+    [targetMatches, layout, setNodes, onMoveMatch],
   );
 
   const onConnect = useCallback(
@@ -197,7 +199,7 @@ function LegacyImportCanvasInner({
       if (!connection.source || !connection.target || !connection.sourceHandle || !connection.targetHandle) return;
       onConnectEdge(Number(connection.source), connection.sourceHandle as "winner" | "loser", Number(connection.target), connection.targetHandle as "a" | "b");
     },
-    [onConnectEdge]
+    [onConnectEdge],
   );
 
   const nodesWithHandlers = useMemo(
@@ -213,7 +215,7 @@ function LegacyImportCanvasInner({
           onUnassign,
         },
       })),
-    [nodes, pendingMatchId, selectedPoolMatchId, onSlotClick, onDeleteEmpty, onUnassign]
+    [nodes, pendingMatchId, selectedPoolMatchId, onSlotClick, onDeleteEmpty, onUnassign],
   );
 
   const edgesWithHandlers = useMemo(
@@ -226,7 +228,7 @@ function LegacyImportCanvasInner({
           readOnly: false,
         } as DeletableEdgeData,
       })),
-    [edges, onDisconnectEdge]
+    [edges, onDisconnectEdge],
   );
 
   const roundHeaderNodes: Node<RoundHeaderNodeData>[] = useMemo(() => {
@@ -261,14 +263,14 @@ function LegacyImportCanvasInner({
       const matchChanges = changes.filter((c) => "id" in c && nodes.some((n) => n.id === c.id)) as NodeChange<Node<LegacySlotNodeData>>[];
       onNodesChangeRaw(matchChanges);
     },
-    [onNodesChangeRaw, nodes]
+    [onNodesChangeRaw, nodes],
   );
   const handleNodeDragStop: OnNodeDrag<CanvasNode> = useCallback(
     (event, node) => {
       if (node.type !== "legacySlotNode") return;
       onNodeDragStop(event, node as Node<LegacySlotNodeData>, []);
     },
-    [onNodeDragStop]
+    [onNodeDragStop],
   );
 
   // Selecting an edge and pressing Backspace/Delete is xyflow's own removal
@@ -279,11 +281,12 @@ function LegacyImportCanvasInner({
       for (const change of changes) {
         if (change.type !== "remove") continue;
         const removed = edges.find((e) => e.id === change.id);
-        if (removed) onDisconnectEdge(Number(removed.source), removed.sourceHandle as "winner" | "loser", Number(removed.target), removed.targetHandle as "a" | "b");
+        if (removed)
+          onDisconnectEdge(Number(removed.source), removed.sourceHandle as "winner" | "loser", Number(removed.target), removed.targetHandle as "a" | "b");
       }
       onEdgesChangeRaw(changes.filter((c) => c.type !== "remove"));
     },
-    [edges, onDisconnectEdge, onEdgesChangeRaw]
+    [edges, onDisconnectEdge, onEdgesChangeRaw],
   );
 
   return (

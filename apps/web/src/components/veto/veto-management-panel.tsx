@@ -65,7 +65,7 @@ function MapToggleGrid({ value, onChange, disabled }: { value: string[]; onChang
             onClick={() => onChange(selected ? value.filter((m) => m !== mapName) : [...value, mapName])}
             className={cn(
               "rounded-lg border px-3 py-1.5 text-sm font-medium transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-50",
-              selected ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background hover:bg-muted"
+              selected ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background hover:bg-muted",
             )}
           >
             {mapName}
@@ -97,9 +97,17 @@ function SettingsCard({ data, scope }: { data: VetoManagementData; scope: Scope 
     setErrors({});
     startTransition(async () => {
       const result = await saveVetoSettings(
-        game, data.tournament.id,
-        { firstMoverMode: mode, advantageEntrantId: advantage === NONE ? null : Number(advantage), predefinedSlot: slot, actionTimeoutSeconds: timeout, mapPool: pool, mapPoolPatch: patch },
-        scope
+        game,
+        data.tournament.id,
+        {
+          firstMoverMode: mode,
+          advantageEntrantId: advantage === NONE ? null : Number(advantage),
+          predefinedSlot: slot,
+          actionTimeoutSeconds: timeout,
+          mapPool: pool,
+          mapPoolPatch: patch,
+        },
+        scope,
       );
       if (!result.ok) {
         setErrors(result.fieldErrors);
@@ -188,7 +196,16 @@ function SettingsCard({ data, scope }: { data: VetoManagementData; scope: Scope 
               {t("timeoutLabel")}
               <RequiredMark />
             </Label>
-            <Input id="veto-timeout" type="number" inputMode="numeric" min={10} max={600} value={timeout} onChange={(e) => setTimeoutValue(e.target.value)} aria-invalid={!!errors.actionTimeoutSeconds} />
+            <Input
+              id="veto-timeout"
+              type="number"
+              inputMode="numeric"
+              min={10}
+              max={600}
+              value={timeout}
+              onChange={(e) => setTimeoutValue(e.target.value)}
+              aria-invalid={!!errors.actionTimeoutSeconds}
+            />
             <p className="text-xs text-muted-foreground">{t("timeoutHint")}</p>
             {errors.actionTimeoutSeconds && <p className="text-xs text-destructive">{t(`error.actionTimeoutSeconds.${errors.actionTimeoutSeconds}`)}</p>}
           </div>
@@ -413,7 +430,16 @@ function MatchRow({ match, tournamentId, scope }: { match: VetoManagedMatch; tou
           </div>
         </div>
       )}
-      <ConfirmDialog open={confirmingReset} onOpenChange={setConfirmingReset} title={t("resetTitle")} description={t("resetDescription")} confirmLabel={t("reset")} cancelLabel={t("cancel")} onConfirm={reset} isPending={isPending} />
+      <ConfirmDialog
+        open={confirmingReset}
+        onOpenChange={setConfirmingReset}
+        title={t("resetTitle")}
+        description={t("resetDescription")}
+        confirmLabel={t("reset")}
+        cancelLabel={t("cancel")}
+        onConfirm={reset}
+        isPending={isPending}
+      />
     </div>
   );
 }

@@ -18,7 +18,19 @@
 import { and, eq, inArray, ne, or, sql } from "drizzle-orm";
 // adminDb: these reads must see writes made moments earlier (Hyperdrive caches `db` for 60s).
 import { adminDb as db } from "@gc-stats/db/client";
-import { lolEntrants, lolGamePlayerStats, lolGames, lolLeaguepediaGames, lolLeaguepediaTeamNames, lolMatches, lolPeople, lolPersonAccounts, lolRosterMembershipLanes, lolRosterMemberships, lolTeams } from "@gc-stats/db";
+import {
+  lolEntrants,
+  lolGamePlayerStats,
+  lolGames,
+  lolLeaguepediaGames,
+  lolLeaguepediaTeamNames,
+  lolMatches,
+  lolPeople,
+  lolPersonAccounts,
+  lolRosterMembershipLanes,
+  lolRosterMemberships,
+  lolTeams,
+} from "@gc-stats/db";
 import {
   accountRealm,
   assignedRoles,
@@ -209,7 +221,13 @@ export async function prepareGame(input: PrepareInput): Promise<PrepareResult> {
     b: match.entrantBId,
   });
   const platform = gamePlatform(riotMatch, resolved.riotMatchId);
-  const candidates = await suggestionCandidates(new Map([[match.entrantAId, peopleA], [match.entrantBId, peopleB]]), new Set([...linked.values()].map((person) => person.id)));
+  const candidates = await suggestionCandidates(
+    new Map([
+      [match.entrantAId, peopleA],
+      [match.entrantBId, peopleB],
+    ]),
+    new Set([...linked.values()].map((person) => person.id)),
+  );
 
   const winnerTeam = riotMatch.info.teams.find((t) => t.win);
   return {
@@ -276,12 +294,18 @@ export async function commitGame(input: CommitInput): Promise<CommitResult> {
   if (!validation.ok) return { ok: false, error: { kind: "invalidUpload", errors: validation.errors } };
   if (validation.match.metadata.matchId !== resolved.riotMatchId) return { ok: false, error: { kind: "matchIdMismatch" } };
   // The game number is taken by another game of the series: the store would insert a second one and fail on the unique key.
-  const [taken] = await db.select({ id: lolGames.id, apiMatchId: lolGames.apiMatchId }).from(lolGames).where(and(eq(lolGames.matchId, input.matchId), eq(lolGames.order, input.order))).limit(1);
-  if (taken && taken.id !== input.gameId && taken.apiMatchId !== validation.match.metadata.matchId) return { ok: false, error: { kind: "orderTaken", order: input.order } };
+  const [taken] = await db
+    .select({ id: lolGames.id, apiMatchId: lolGames.apiMatchId })
+    .from(lolGames)
+    .where(and(eq(lolGames.matchId, input.matchId), eq(lolGames.order, input.order)))
+    .limit(1);
+  if (taken && taken.id !== input.gameId && taken.apiMatchId !== validation.match.metadata.matchId)
+    return { ok: false, error: { kind: "orderTaken", order: input.order } };
 
   const playerPuuids = new Set(validation.match.info.participants.map((p) => p.puuid));
   for (const [puuid, role] of Object.entries(input.roleOverrides)) {
-    if (!playerPuuids.has(puuid) || (role !== null && !(LEAGUE_ROLES as readonly string[]).includes(role))) return { ok: false, error: { kind: "roleInvalid" } };
+    if (!playerPuuids.has(puuid) || (role !== null && !(LEAGUE_ROLES as readonly string[]).includes(role)))
+      return { ok: false, error: { kind: "roleInvalid" } };
   }
 
   const puuids = validation.match.info.participants.map((p) => p.puuid);
@@ -317,7 +341,10 @@ export async function commitGame(input: CommitInput): Promise<CommitResult> {
       }
       const mapping = mappingByPuuid.get(participant.puuid);
       if (!mapping) continue;
-      personIdByPuuid.set(participant.puuid, await linkAccount(tx, mapping, { platform, riotId: formatRiotId(participant), seenAt, source: input.game.source }));
+      personIdByPuuid.set(
+        participant.puuid,
+        await linkAccount(tx, mapping, { platform, riotId: formatRiotId(participant), seenAt, source: input.game.source }),
+      );
     }
     return personIdByPuuid;
   };
@@ -340,7 +367,7 @@ export async function commitGame(input: CommitInput): Promise<CommitResult> {
     return { ok: true, gameId: stored.gameId };
   } catch (err) {
     if (err instanceof AccountConflictError) return { ok: false, error: { kind: "accountConflict", puuid: err.puuid } };
-         console.error("[leaguepedia] storing game %d of match #%s failed", input.order, input.matchId, err);
+    console.error("[leaguepedia] storing game %d of match #%s failed", input.order, input.matchId, err);
     return { ok: false, error: { kind: "storeFailed", message: describeStoreError(err) } };
   }
 }
@@ -387,7 +414,8 @@ function mappingsError(mappings: unknown): GameImportError | null {
     if (typeof puuid !== "string") return { kind: "invalidMapping" };
     if (personId !== null && !(Number.isInteger(personId) && (personId as number) > 0)) return { kind: "invalidMapping" };
     if (createHandle !== null && typeof createHandle !== "string") return { kind: "invalidMapping" };
-    if (typeof createHandle === "string" && createHandle.trim().length > LINEUP_HANDLE_MAX_LENGTH) return { kind: "handleTooLong", max: LINEUP_HANDLE_MAX_LENGTH };
+    if (typeof createHandle === "string" && createHandle.trim().length > LINEUP_HANDLE_MAX_LENGTH)
+      return { kind: "handleTooLong", max: LINEUP_HANDLE_MAX_LENGTH };
   }
   return null;
 }
@@ -465,7 +493,10 @@ async function refreshAccounts(match: RiotMatchDto, platform: string, seenAt: Da
   const cluster = clusterForPlatform(platform);
   const seen = sql`${seenAt.toISOString()}::timestamptz`;
   const isNewest = sql`(${a.lastSeenAt} IS NULL OR ${a.lastSeenAt} <= ${seen})`;
-  const participants = sql.join(match.info.participants.map((participant) => sql`(${participant.puuid}::text, ${formatRiotId(participant)}::text)`), sql`, `);
+  const participants = sql.join(
+    match.info.participants.map((participant) => sql`(${participant.puuid}::text, ${formatRiotId(participant)}::text)`),
+    sql`, `,
+  );
   try {
     await db
       .update(a)
@@ -505,7 +536,7 @@ async function resolveGame(tournamentId: number, game: GameRef): Promise<{ riotM
 async function loadGame(
   riotMatchId: string,
   game: GameRef,
-  mode: GameLoadMode
+  mode: GameLoadMode,
 ): Promise<{ ok: true; payload: LolImportPayload; fromBucket: boolean } | { ok: false; error: GameImportError }> {
   if (game.source === "riot") {
     const loaded = await loadRiotGame(riotMatchId, mode, game);
@@ -529,7 +560,11 @@ function riotLoadError(error: RiotGameError): GameImportError {
 }
 
 export async function findMatchEntrants(matchId: number): Promise<{ entrantAId: number; entrantBId: number; entrants: SeriesEntrant[] } | null> {
-  const [match] = await db.select({ entrantAId: lolMatches.entrantAId, entrantBId: lolMatches.entrantBId }).from(lolMatches).where(eq(lolMatches.id, matchId)).limit(1);
+  const [match] = await db
+    .select({ entrantAId: lolMatches.entrantAId, entrantBId: lolMatches.entrantBId })
+    .from(lolMatches)
+    .where(eq(lolMatches.id, matchId))
+    .limit(1);
   if (!match || match.entrantAId === null || match.entrantBId === null) return null;
   const rows = await db
     .select({
@@ -583,7 +618,10 @@ async function suggestionCandidates(knownByEntrant: Map<number, Set<number>>, li
 
   const [known, played, saved] = await Promise.all([
     loadKnownPeople(personIds),
-    db.selectDistinct({ personId: lolGamePlayerStats.personId, lane: lolGamePlayerStats.role }).from(lolGamePlayerStats).where(inArray(lolGamePlayerStats.personId, personIds)),
+    db
+      .selectDistinct({ personId: lolGamePlayerStats.personId, lane: lolGamePlayerStats.role })
+      .from(lolGamePlayerStats)
+      .where(inArray(lolGamePlayerStats.personId, personIds)),
     db
       .select({ personId: lolRosterMemberships.personId, lane: lolRosterMembershipLanes.lane })
       .from(lolRosterMembershipLanes)
@@ -592,13 +630,21 @@ async function suggestionCandidates(knownByEntrant: Map<number, Set<number>>, li
   ]);
 
   const lanesOf = new Map<number, string[]>();
-  for (const row of [...played, ...saved]) if (row.personId !== null && row.lane !== null) lanesOf.set(row.personId, [...(lanesOf.get(row.personId) ?? []), row.lane]);
+  for (const row of [...played, ...saved])
+    if (row.personId !== null && row.lane !== null) lanesOf.set(row.personId, [...(lanesOf.get(row.personId) ?? []), row.lane]);
   const candidateById = new Map(
     [...known.values()]
       .filter((person) => !linkedInGame.has(person.id))
-      .map((person): [number, SuggestionCandidate] => [person.id, { id: person.id, handle: person.handle, aliases: person.aliases, lanes: sortLanes(lanesOf.get(person.id) ?? []) }])
+      .map((person): [number, SuggestionCandidate] => [
+        person.id,
+        { id: person.id, handle: person.handle, aliases: person.aliases, lanes: sortLanes(lanesOf.get(person.id) ?? []) },
+      ]),
   );
-  for (const [entrantId, ids] of knownByEntrant) result.set(entrantId, [...ids].flatMap((id) => candidateById.get(id) ?? []));
+  for (const [entrantId, ids] of knownByEntrant)
+    result.set(
+      entrantId,
+      [...ids].flatMap((id) => candidateById.get(id) ?? []),
+    );
   return result;
 }
 
@@ -626,23 +672,40 @@ export async function loadKnownPeople(personIds: readonly number[]): Promise<Map
   const [people, accounts] = await Promise.all([
     db.select({ id: lolPeople.id, handle: lolPeople.handle, aliases: lolPeople.aliases }).from(lolPeople).where(inArray(lolPeople.id, ids)),
     db
-      .select({ puuid: lolPersonAccounts.puuid, personId: lolPersonAccounts.personId, platform: lolPersonAccounts.platform, cluster: lolPersonAccounts.cluster, lastSeenAt: lolPersonAccounts.lastSeenAt })
+      .select({
+        puuid: lolPersonAccounts.puuid,
+        personId: lolPersonAccounts.personId,
+        platform: lolPersonAccounts.platform,
+        cluster: lolPersonAccounts.cluster,
+        lastSeenAt: lolPersonAccounts.lastSeenAt,
+      })
       .from(lolPersonAccounts)
       .where(inArray(lolPersonAccounts.personId, ids)),
   ]);
-  for (const person of people) known.set(person.id, { id: person.id, handle: person.handle, aliases: Array.isArray(person.aliases) ? (person.aliases as string[]) : [], accounts: [] });
+  for (const person of people)
+    known.set(person.id, { id: person.id, handle: person.handle, aliases: Array.isArray(person.aliases) ? (person.aliases as string[]) : [], accounts: [] });
   for (const account of accounts) known.get(account.personId)?.accounts.push(account);
   return known;
 }
 
 /** The ranked suggestions of one unlinked participant, per entrant. */
-function suggestionsFor(participant: { riotIdGameName?: string }, lane: string | null, candidates: Map<number, SuggestionCandidate[]>): Record<number, PersonRef[]> {
+function suggestionsFor(
+  participant: { riotIdGameName?: string },
+  lane: string | null,
+  candidates: Map<number, SuggestionCandidate[]>,
+): Record<number, PersonRef[]> {
   const riotName = participant.riotIdGameName ?? "";
-  return Object.fromEntries([...candidates].map(([entrantId, list]) => [entrantId, rankSuggestions(riotName, lane, list).map(({ id, handle }) => ({ id, handle }))]));
+  return Object.fromEntries(
+    [...candidates].map(([entrantId, list]) => [entrantId, rankSuggestions(riotName, lane, list).map(({ id, handle }) => ({ id, handle }))]),
+  );
 }
 
 /** Links each side's Leaguepedia team name to the team of the entrant . */
-async function rememberLeaguepediaTeamNames(names: { blue: string | null; red: string | null }, entrants: SeriesEntrant[], sides: Record<LeagueSide, number>): Promise<void> {
+async function rememberLeaguepediaTeamNames(
+  names: { blue: string | null; red: string | null },
+  entrants: SeriesEntrant[],
+  sides: Record<LeagueSide, number>,
+): Promise<void> {
   const links = (["blue", "red"] as const).flatMap((side) => {
     const name = names[side]?.trim();
     const entrant = entrants.find((e) => e.id === sides[side]);
@@ -653,14 +716,18 @@ async function rememberLeaguepediaTeamNames(names: { blue: string | null; red: s
   if (new Set(links.map((l) => l.teamId)).size !== links.length || new Set(links.map((l) => l.name.toLowerCase())).size !== links.length) return;
   try {
     await db.transaction(async (tx) => {
-      await tx
-        .delete(lolLeaguepediaTeamNames)
-        .where(
-          or(
-            inArray(lolLeaguepediaTeamNames.teamId, links.map((l) => l.teamId)),
-            inArray(sql`lower(${lolLeaguepediaTeamNames.name})`, links.map((l) => l.name.toLowerCase()))
-          )
-        );
+      await tx.delete(lolLeaguepediaTeamNames).where(
+        or(
+          inArray(
+            lolLeaguepediaTeamNames.teamId,
+            links.map((l) => l.teamId),
+          ),
+          inArray(
+            sql`lower(${lolLeaguepediaTeamNames.name})`,
+            links.map((l) => l.name.toLowerCase()),
+          ),
+        ),
+      );
       await tx.insert(lolLeaguepediaTeamNames).values(links.map(({ teamId, name }) => ({ teamId, name })));
     });
   } catch (err) {
@@ -690,7 +757,7 @@ export function suggestSides(
   peopleA: Set<number>,
   peopleB: Set<number>,
   entrants: SeriesEntrant[],
-  ids: { a: number; b: number }
+  ids: { a: number; b: number },
 ): { sides: Record<LeagueSide, number>; from: "players" | "names" } | null {
   let aIsBlue = 0;
   let bIsBlue = 0;
@@ -712,7 +779,11 @@ export function suggestSides(
 }
 
 /** The sides from the list's blue and red team names. One recognised name is enough: the other side is the other entrant. */
-export function sidesFromNames(names: { blue: string | null; red: string | null }, entrants: SeriesEntrant[], ids: { a: number; b: number }): Record<LeagueSide, number> | null {
+export function sidesFromNames(
+  names: { blue: string | null; red: string | null },
+  entrants: SeriesEntrant[],
+  ids: { a: number; b: number },
+): Record<LeagueSide, number> | null {
   const candidates = entrants.filter((e) => e.id === ids.a || e.id === ids.b);
   const blue = entrantForName(names.blue, candidates);
   const red = entrantForName(names.red, candidates);
@@ -723,7 +794,8 @@ export function sidesFromNames(names: { blue: string | null; red: string | null 
   return null;
 }
 
-type RiotGameError = { kind: "tournamentRealm" } | { kind: "notInBucket" } | { kind: "storageUnavailable" } | { kind: "riotUnavailable"; error: RiotRelayError };
+type RiotGameError =
+  { kind: "tournamentRealm" } | { kind: "notInBucket" } | { kind: "storageUnavailable" } | { kind: "riotUnavailable"; error: RiotRelayError };
 
 type RiotGameResult = { ok: true; payload: LolImportPayload; fromBucket: boolean } | { ok: false; error: RiotGameError };
 

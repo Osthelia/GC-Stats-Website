@@ -75,7 +75,17 @@ function pickRuns(picks: DraftStep[], side: DraftStep["side"]): DraftStep[][] {
   return runs;
 }
 
-export function LeagueDraft({ draft, blueName, redName, look = "page" }: { draft: LeagueGameDraft; blueName: string; redName: string; look?: "page" | "poster" }) {
+export function LeagueDraft({
+  draft,
+  blueName,
+  redName,
+  look = "page",
+}: {
+  draft: LeagueGameDraft;
+  blueName: string;
+  redName: string;
+  look?: "page" | "poster";
+}) {
   const t = useTranslations("matchPage");
   const teams = [
     { side: "blue" as const, name: blueName, tone: "text-blue-400", color: "#5a7cb4" },

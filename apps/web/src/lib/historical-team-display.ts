@@ -46,7 +46,12 @@ export async function buildTeamDisplayResolver(game: GameSlug, teamIds: number[]
   const { teams, teamNameHistory } = gameTables(game);
   const ids = [...new Set(teamIds)];
   if (ids.length === 0) {
-    return { nameAt: (_teamId, _at, fallbackName) => fallbackName, logosAt: () => ({ dark: null, light: null }), shortNameOf: () => null, logoEntriesOf: () => [] };
+    return {
+      nameAt: (_teamId, _at, fallbackName) => fallbackName,
+      logosAt: () => ({ dark: null, light: null }),
+      shortNameOf: () => null,
+      logoEntriesOf: () => [],
+    };
   }
 
   const [historyRows, currentRows, logosByTeam] = await Promise.all([

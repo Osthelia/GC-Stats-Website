@@ -53,7 +53,17 @@ export function OrganizationEditForm({
   function handleSave() {
     setErrors({});
     startTransition(async () => {
-      const result = await updateOrganizationProfile(organization.id, { name, slug, countryCode, secondaryCountryCode, bio, liquipediaLink, socials, tags, games });
+      const result = await updateOrganizationProfile(organization.id, {
+        name,
+        slug,
+        countryCode,
+        secondaryCountryCode,
+        bio,
+        liquipediaLink,
+        socials,
+        tags,
+        games,
+      });
       if (!result.ok) {
         setErrors(result.fieldErrors);
         toast.error(t("save"));
@@ -110,7 +120,12 @@ export function OrganizationEditForm({
               </div>
 
               <FormField label={t("fieldLiquipedia")} htmlFor="organization-liquipedia" error={err("liquipediaLink")}>
-                <Input id="organization-liquipedia" value={liquipediaLink} onChange={(e) => setLiquipediaLink(e.target.value)} aria-invalid={!!errors.liquipediaLink} />
+                <Input
+                  id="organization-liquipedia"
+                  value={liquipediaLink}
+                  onChange={(e) => setLiquipediaLink(e.target.value)}
+                  aria-invalid={!!errors.liquipediaLink}
+                />
               </FormField>
 
               <FormField label={t("fieldBio")} htmlFor="organization-bio" error={err("bio")}>

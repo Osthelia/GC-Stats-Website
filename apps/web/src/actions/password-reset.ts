@@ -53,7 +53,14 @@ export async function requestPasswordReset(rawEmail: string): Promise<RequestPas
     const link = `${APP_BASE_URL}/${locale}/reset-password?email=${encodeURIComponent(email)}&token=${token}`;
     const { html, text } = renderNotificationEmail(t("subject"), t("body"), link, t("cta"));
     await sendEmail({ to: email, subject: t("subject"), html, text });
-    await logAccountActivity({ userId: user.id, actorUserId: null, event: "updated", description: "Password reset requested", ip, properties: { section: "passwordReset" } });
+    await logAccountActivity({
+      userId: user.id,
+      actorUserId: null,
+      event: "updated",
+      description: "Password reset requested",
+      ip,
+      properties: { section: "passwordReset" },
+    });
   }
 
   return { ok: true };

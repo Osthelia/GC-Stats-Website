@@ -17,15 +17,12 @@ export const generateMetadata = staticTitleMetadata("forum.overview.title");
 
 export default async function ForumPage() {
   const t = await getTranslations("forum.overview");
-  const { totalThreads, totalMessages, latestThreads } =
-    await getForumOverview();
+  const { totalThreads, totalMessages, latestThreads } = await getForumOverview();
 
   return (
     <div className="mx-auto max-w-[900px] px-6 py-10">
       <h1 className="mb-1 text-2xl font-black text-neutral-50">{t("title")}</h1>
-      <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">
-        {t("stats", { threads: totalThreads, messages: totalMessages })}
-      </p>
+      <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">{t("stats", { threads: totalThreads, messages: totalMessages })}</p>
 
       <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center">
         <Link
@@ -33,16 +30,10 @@ export default async function ForumPage() {
           className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-5 transition-colors hover:border-neutral-700 hover:bg-[var(--gcs-hover)] active:scale-[0.99]"
         >
           <div className="min-w-0">
-            <h2 className="text-[15px] font-bold text-neutral-50">
-              {t("generalCategory")}
-            </h2>
-            <p className="text-[13px] text-neutral-400">
-              {t("generalCategoryHint")}
-            </p>
+            <h2 className="text-[15px] font-bold text-neutral-50">{t("generalCategory")}</h2>
+            <p className="text-[13px] text-neutral-400">{t("generalCategoryHint")}</p>
           </div>
-          <span className="flex-none text-[13px] font-semibold text-[#e4ae22]">
-            {t("browse")}
-          </span>
+          <span className="flex-none text-[13px] font-semibold text-[#e4ae22]">{t("browse")}</span>
         </Link>
         <Link
           href="/forum/rules"
@@ -52,9 +43,7 @@ export default async function ForumPage() {
         </Link>
       </div>
 
-      <h2 className="mb-3 text-[13px] font-black tracking-widest text-neutral-500 uppercase">
-        {t("latestThreads")}
-      </h2>
+      <h2 className="mb-3 text-[13px] font-black tracking-widest text-neutral-500 uppercase">{t("latestThreads")}</h2>
 
       {latestThreads.length === 0 ? (
         <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">
@@ -68,23 +57,13 @@ export default async function ForumPage() {
               href={`/forum/threads/${thread.id}`}
               className="flex items-center gap-3 rounded-xl border border-neutral-800/70 bg-[var(--gcs-surface-3)] p-3.5 transition-all hover:translate-x-1 hover:border-neutral-700"
             >
-              <ForumAvatar
-                username={thread.authorUsername}
-                image={thread.authorImage}
-                size={28}
-              />
+              <ForumAvatar username={thread.authorUsername} image={thread.authorImage} size={28} />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[14px] font-semibold text-neutral-50">
-                  {thread.title}
-                </p>
-                <p className="text-[12px] text-neutral-500">
-                  {thread.authorUsername ?? t("deletedAccount")}
-                </p>
+                <p className="truncate text-[14px] font-semibold text-neutral-50">{thread.title}</p>
+                <p className="text-[12px] text-neutral-500">{thread.authorUsername ?? t("deletedAccount")}</p>
               </div>
               <div className="flex-none text-right">
-                <p className="text-[12px] font-medium text-neutral-400">
-                  {t("replyCount", { count: thread.messageCount })}
-                </p>
+                <p className="text-[12px] font-medium text-neutral-400">{t("replyCount", { count: thread.messageCount })}</p>
                 <p className="text-[11px] text-neutral-600">
                   <FormattedDate date={thread.lastMessageAt} mode="date" />
                 </p>

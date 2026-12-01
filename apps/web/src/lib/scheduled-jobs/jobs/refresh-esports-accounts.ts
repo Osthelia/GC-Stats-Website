@@ -25,7 +25,9 @@ export async function refreshEsportsAccounts(): Promise<string> {
     .from(accounts)
     .where(isNotNull(accounts.gameName))
     .groupBy(accounts.personId)
-    .having(sql`max(${accounts.lastSeenAt}) < ${cutoff}::timestamptz AND (max(${accounts.checkedAt}) IS NULL OR max(${accounts.checkedAt}) < ${cutoff}::timestamptz)`)
+    .having(
+      sql`max(${accounts.lastSeenAt}) < ${cutoff}::timestamptz AND (max(${accounts.checkedAt}) IS NULL OR max(${accounts.checkedAt}) < ${cutoff}::timestamptz)`,
+    )
     .orderBy(sql`max(${accounts.checkedAt}) ASC NULLS FIRST`)
     .limit(BATCH_SIZE);
 

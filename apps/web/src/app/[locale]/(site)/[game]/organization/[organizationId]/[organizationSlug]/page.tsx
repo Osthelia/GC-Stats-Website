@@ -38,7 +38,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 // tournament (see lib/entity-id.ts). `organizationSlug` itself is never read
 // back (cosmetic only, never validated), only re-derived from the real name
 // so in-page links stay well-formed even from a stale shared URL.
-export default async function OrganizationPage({ params }: { params: Promise<{ locale: string; organizationId: string; organizationSlug: string; game: string }> }) {
+export default async function OrganizationPage({
+  params,
+}: {
+  params: Promise<{ locale: string; organizationId: string; organizationSlug: string; game: string }>;
+}) {
   const game = await gameFromParams(params);
   const { locale, organizationId } = await params;
   const id = parseEntityId(organizationId);

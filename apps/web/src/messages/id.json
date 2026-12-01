@@ -1231,26 +1231,15 @@
           },
           "security": {
             "label": "Keamanan",
-            "items": [
-              "Autentikasi dua faktor (rahasia dan kode pemulihan, terenkripsi)",
-              "Passkey, hanya kunci publik yang disimpan"
-            ]
+            "items": ["Autentikasi dua faktor (rahasia dan kode pemulihan, terenkripsi)", "Passkey, hanya kunci publik yang disimpan"]
           },
           "linked": {
             "label": "Akun tertaut",
-            "items": [
-              "ID Discord, Twitch, atau Twitter/X",
-              "Nama dan avatar di platform tersebut",
-              "Token login, hanya digunakan untuk memasukkan Anda"
-            ]
+            "items": ["ID Discord, Twitch, atau Twitter/X", "Nama dan avatar di platform tersebut", "Token login, hanya digunakan untuk memasukkan Anda"]
           },
           "developers": {
             "label": "Pengembang",
-            "items": [
-              "Kunci API",
-              "Aplikasi OAuth dan otorisasi yang Anda berikan",
-              "Riwayat panggilan API"
-            ]
+            "items": ["Kunci API", "Aplikasi OAuth dan otorisasi yang Anda berikan", "Riwayat panggilan API"]
           }
         },
         "source": "Anda, saat mendaftar dan di pengaturan. Akun tertaut dikirim oleh platform saat Anda menautkannya.",
@@ -1262,11 +1251,7 @@
         "groups": {
           "loginLog": {
             "label": "Riwayat login",
-            "items": [
-              "Login, login gagal, dan perubahan keamanan",
-              "Tanggal",
-              "Alamat IP"
-            ]
+            "items": ["Login, login gagal, dan perubahan keamanan", "Tanggal", "Alamat IP"]
           },
           "accessLogs": {
             "label": "Log akses",
@@ -1289,18 +1274,11 @@
         "groups": {
           "requests": {
             "label": "Permintaan Anda",
-            "items": [
-              "Usulan perubahan dan diskusinya dengan tim",
-              "Laporan yang Anda kirim"
-            ]
+            "items": ["Usulan perubahan dan diskusinya dengan tim", "Laporan yang Anda kirim"]
           },
           "moderation": {
             "label": "Moderasi",
-            "items": [
-              "Peringatan dan sanksi, beserta alasannya",
-              "Pesan yang terdeteksi oleh filter otomatis kami",
-              "Riwayat tindakan moderasi"
-            ]
+            "items": ["Peringatan dan sanksi, beserta alasannya", "Pesan yang terdeteksi oleh filter otomatis kami", "Riwayat tindakan moderasi"]
           }
         },
         "source": "Permintaan dan laporan Anda, serta keputusan tim moderasi kami.",
@@ -1323,17 +1301,11 @@
           },
           "career": {
             "label": "Karier",
-            "items": [
-              "Tim dan peran",
-              "Turnamen dan pertandingan yang dimainkan",
-              "Organisasi dan kredit produksi"
-            ]
+            "items": ["Tim dan peran", "Turnamen dan pertandingan yang dimainkan", "Organisasi dan kredit produksi"]
           },
           "hidden": {
             "label": "Tidak pernah ditampilkan",
-            "items": [
-              "Akun Riot, hanya digunakan untuk menautkan statistik pertandingan ke profil yang tepat"
-            ]
+            "items": ["Akun Riot, hanya digunakan untuk menautkan statistik pertandingan ke profil yang tepat"]
           }
         },
         "source": "Orang itu sendiri atau organisasinya, tim kami dari sumber publik (Liquipedia, pengumuman resmi), atau komunitas melalui usulan yang disetujui tim kami. Akun Riot berasal dari API resmi Riot Games atau Leaguepedia, atau dimasukkan oleh tim kami.",
@@ -1345,13 +1317,7 @@
         "groups": {
           "stats": {
             "label": "Untuk setiap pertandingan Valorant yang dimainkan",
-            "items": [
-              "Agen yang dimainkan",
-              "Kill, death, dan assist",
-              "Damage",
-              "Ekonomi dan perlengkapan",
-              "Posisi di peta"
-            ]
+            "items": ["Agen yang dimainkan", "Kill, death, dan assist", "Damage", "Ekonomi dan perlengkapan", "Posisi di peta"]
           },
           "league": {
             "label": "Untuk setiap game League of Legends yang dimainkan",
@@ -1374,11 +1340,7 @@
         "groups": {
           "content": {
             "label": "Yang Anda posting",
-            "items": [
-              "Pesan forum",
-              "Reaksi",
-              "Prediksi dan grup Pick'em"
-            ]
+            "items": ["Pesan forum", "Reaksi", "Prediksi dan grup Pick'em"]
           }
         },
         "source": "Anda.",

@@ -20,7 +20,13 @@ export type LiquipediaTalentWikicode = { wikicode: string; creditCount: number; 
 export async function getTournamentTalentWikicode(game: GameSlug, tournamentId: number): Promise<LiquipediaTalentWikicode> {
   const { liquipediaPersonNames, people, productionCredits } = gameTables(game);
   const rows = await db
-    .select({ personId: people.id, handle: people.handle, liquipediaName: liquipediaPersonNames.name, role: productionCredits.role, title: productionCredits.titleOverride })
+    .select({
+      personId: people.id,
+      handle: people.handle,
+      liquipediaName: liquipediaPersonNames.name,
+      role: productionCredits.role,
+      title: productionCredits.titleOverride,
+    })
     .from(productionCredits)
     .innerJoin(people, eq(people.id, productionCredits.personId))
     .leftJoin(liquipediaPersonNames, eq(liquipediaPersonNames.personId, people.id))

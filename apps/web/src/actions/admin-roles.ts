@@ -36,13 +36,7 @@ async function validateRoleName(name: string, excludeRoleId?: number): Promise<{
   const existing = await db
     .select({ id: roles.id })
     .from(roles)
-    .where(
-      and(
-        eq(roles.scopeType, "global"),
-        eq(roles.name, trimmed),
-        excludeRoleId !== undefined ? ne(roles.id, excludeRoleId) : undefined
-      )
-    );
+    .where(and(eq(roles.scopeType, "global"), eq(roles.name, trimmed), excludeRoleId !== undefined ? ne(roles.id, excludeRoleId) : undefined));
   if (existing.length > 0) return { ok: false, error: "nameTaken" };
 
   return { ok: true, name: trimmed };
@@ -61,7 +55,10 @@ export async function createRole(name: string): Promise<RoleNameResult> {
 export async function renameRole(roleId: number, name: string): Promise<ActionResult> {
   await requireSuperAdminActor();
 
-  const [role] = await db.select().from(roles).where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
+  const [role] = await db
+    .select()
+    .from(roles)
+    .where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
   if (!role) return { ok: false, error: "roleNotFound" };
 
   const validated = await validateRoleName(name, roleId);
@@ -74,7 +71,10 @@ export async function renameRole(roleId: number, name: string): Promise<ActionRe
 export async function deleteRole(roleId: number): Promise<ActionResult> {
   await requireSuperAdminActor();
 
-  const [role] = await db.select().from(roles).where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
+  const [role] = await db
+    .select()
+    .from(roles)
+    .where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
   if (!role) return { ok: false, error: "roleNotFound" };
   if (role.isSuperAdmin) return { ok: false, error: "protectedRole" };
 
@@ -85,7 +85,10 @@ export async function deleteRole(roleId: number): Promise<ActionResult> {
 export async function updateRolePermissions(roleId: number, permissionNames: string[]): Promise<ActionResult> {
   await requireSuperAdminActor();
 
-  const [role] = await db.select().from(roles).where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
+  const [role] = await db
+    .select()
+    .from(roles)
+    .where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
   if (!role) return { ok: false, error: "roleNotFound" };
   if (role.isSuperAdmin) return { ok: false, error: "protectedRole" };
 
@@ -94,9 +97,7 @@ export async function updateRolePermissions(roleId: number, permissionNames: str
     return { ok: false, error: "permissionNotFound" };
   }
 
-  const permissionRows = uniqueNames.length
-    ? await db.select({ id: permissions.id }).from(permissions).where(inArray(permissions.name, uniqueNames))
-    : [];
+  const permissionRows = uniqueNames.length ? await db.select({ id: permissions.id }).from(permissions).where(inArray(permissions.name, uniqueNames)) : [];
   if (permissionRows.length !== uniqueNames.length) return { ok: false, error: "permissionNotFound" };
 
   await db.transaction(async (tx) => {
@@ -112,7 +113,10 @@ export async function updateRolePermissions(roleId: number, permissionNames: str
 export async function addRoleMember(roleId: number, userId: string): Promise<ActionResult> {
   await requireSuperAdminActor();
 
-  const [role] = await db.select({ id: roles.id }).from(roles).where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
+  const [role] = await db
+    .select({ id: roles.id })
+    .from(roles)
+    .where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
   if (!role) return { ok: false, error: "roleNotFound" };
 
   const [user] = await db.select({ id: users.id }).from(users).where(eq(users.id, userId));
@@ -125,7 +129,10 @@ export async function addRoleMember(roleId: number, userId: string): Promise<Act
 export async function removeRoleMember(roleId: number, userId: string): Promise<ActionResult> {
   const actor = await requireSuperAdminActor();
 
-  const [role] = await db.select().from(roles).where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
+  const [role] = await db
+    .select()
+    .from(roles)
+    .where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
   if (!role) return { ok: false, error: "roleNotFound" };
 
   if (userId === actor.userId) {

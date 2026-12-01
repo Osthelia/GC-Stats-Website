@@ -41,7 +41,8 @@ export const IMAGE_FIELD_STYLES = {
   },
 } as const;
 
-const BUTTON_BASE = "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-all active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
+const BUTTON_BASE =
+  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-all active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
 const MAX_ZOOM = 4;
 /** Smallest the image gets relative to the exact fit, so the margin stays usable. */
 const PADDING_FIT_RATIO = 0.25;
@@ -131,29 +132,29 @@ export function ImageCropDialog({
 
         <div className={cn("relative h-72 w-full overflow-hidden rounded-lg sm:h-80", st.stage)}>
           {ready && (
-          <Cropper
-            image={src}
-            crop={crop}
-            zoom={zoom}
-            aspect={preset.aspect}
-            minZoom={minZoom}
-            maxZoom={MAX_ZOOM}
-            restrictPosition={!preset.allowPadding}
-            objectFit="contain"
-            showGrid
-            onCropChange={setCrop}
-            onZoomChange={(z) => {
-              setZoom(z);
-              setTooSmall(false);
-            }}
-            onCropComplete={(_, pixels) => setArea(pixels)}
-            onMediaLoaded={(media) => {
-              setNatural({ width: media.naturalWidth, height: media.naturalHeight });
-              const imageRatio = media.naturalWidth / media.naturalHeight;
-              setFitZoom(Math.min(imageRatio / preset.aspect, preset.aspect / imageRatio));
-              setLoaded(true);
-            }}
-          />
+            <Cropper
+              image={src}
+              crop={crop}
+              zoom={zoom}
+              aspect={preset.aspect}
+              minZoom={minZoom}
+              maxZoom={MAX_ZOOM}
+              restrictPosition={!preset.allowPadding}
+              objectFit="contain"
+              showGrid
+              onCropChange={setCrop}
+              onZoomChange={(z) => {
+                setZoom(z);
+                setTooSmall(false);
+              }}
+              onCropComplete={(_, pixels) => setArea(pixels)}
+              onMediaLoaded={(media) => {
+                setNatural({ width: media.naturalWidth, height: media.naturalHeight });
+                const imageRatio = media.naturalWidth / media.naturalHeight;
+                setFitZoom(Math.min(imageRatio / preset.aspect, preset.aspect / imageRatio));
+                setLoaded(true);
+              }}
+            />
           )}
           {!loaded && (
             <div className="absolute inset-0 flex items-center justify-center">
@@ -163,11 +164,34 @@ export function ImageCropDialog({
         </div>
 
         <div className="flex items-center gap-2">
-          <button type="button" aria-label={t("zoomOut")} title={t("zoomOut")} className={iconButton} disabled={exporting} onClick={() => setZoom((z) => Math.max(minZoom, z / ZOOM_STEP))}>
+          <button
+            type="button"
+            aria-label={t("zoomOut")}
+            title={t("zoomOut")}
+            className={iconButton}
+            disabled={exporting}
+            onClick={() => setZoom((z) => Math.max(minZoom, z / ZOOM_STEP))}
+          >
             <ZoomOut className="size-4" />
           </button>
-          <Slider className="min-w-0 flex-1" aria-label={t("zoom")} min={Math.log(minZoom)} max={Math.log(MAX_ZOOM)} step={0.01} value={Math.log(Math.min(MAX_ZOOM, Math.max(zoom, minZoom)))} onValueChange={(v) => setZoom(Math.exp(v))} disabled={exporting || !loaded} />
-          <button type="button" aria-label={t("zoomIn")} title={t("zoomIn")} className={iconButton} disabled={exporting} onClick={() => setZoom((z) => Math.min(MAX_ZOOM, z * ZOOM_STEP))}>
+          <Slider
+            className="min-w-0 flex-1"
+            aria-label={t("zoom")}
+            min={Math.log(minZoom)}
+            max={Math.log(MAX_ZOOM)}
+            step={0.01}
+            value={Math.log(Math.min(MAX_ZOOM, Math.max(zoom, minZoom)))}
+            onValueChange={(v) => setZoom(Math.exp(v))}
+            disabled={exporting || !loaded}
+          />
+          <button
+            type="button"
+            aria-label={t("zoomIn")}
+            title={t("zoomIn")}
+            className={iconButton}
+            disabled={exporting}
+            onClick={() => setZoom((z) => Math.min(MAX_ZOOM, z * ZOOM_STEP))}
+          >
             <ZoomIn className="size-4" />
           </button>
         </div>

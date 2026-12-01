@@ -37,7 +37,15 @@ import { useEffect, useRef, useState } from "react";
 import { Group, Image as KonvaImage, Layer, Line, Rect, Stage, Text, Transformer } from "react-konva";
 import type Konva from "konva";
 import { isLayerLocked } from "@/lib/discord-bot/layer-folders";
-import { conditionsPass, TEMPLATE_CANVAS, TEMPLATE_FONTS, TEMPLATE_FOOTER_HEIGHT, textLayerValue, type AlertTemplate, type TemplateLayer } from "@/lib/discord-bot/template";
+import {
+  conditionsPass,
+  TEMPLATE_CANVAS,
+  TEMPLATE_FONTS,
+  TEMPLATE_FOOTER_HEIGHT,
+  textLayerValue,
+  type AlertTemplate,
+  type TemplateLayer,
+} from "@/lib/discord-bot/template";
 
 const SELECTION_COLOR = "#3b82f6";
 const MIN_SIZE = 10;
@@ -91,7 +99,9 @@ function useFontsReady(template: AlertTemplate): number {
   const key = template.layers.map((l) => (l.type === "text" ? `${l.font}:${l.fontWeight}` : "")).join("|");
   useEffect(() => {
     let cancelled = false;
-    const wanted = new Set(template.layers.flatMap((l) => (l.type === "text" ? [`${l.fontWeight} 20px "${TEMPLATE_FONTS.find((f) => f.id === l.font)?.name}"`] : [])));
+    const wanted = new Set(
+      template.layers.flatMap((l) => (l.type === "text" ? [`${l.fontWeight} 20px "${TEMPLATE_FONTS.find((f) => f.id === l.font)?.name}"`] : [])),
+    );
     Promise.all([...wanted].map((font) => document.fonts.load(font).catch(() => []))).then(() => {
       if (!cancelled) setReady((n) => n + 1);
     });
@@ -147,13 +157,38 @@ function Tile({ width, height, radius, label }: { width: number; height: number;
   return (
     <>
       <Rect width={width} height={height} fill="#2a2d38" cornerRadius={radius} />
-      {label && <Text width={width} height={height} text={label} align="center" verticalAlign="middle" fontStyle="bold" fontSize={Math.min(width, height) / 3} fill="#b8bcc8" />}
+      {label && (
+        <Text
+          width={width}
+          height={height}
+          text={label}
+          align="center"
+          verticalAlign="middle"
+          fontStyle="bold"
+          fontSize={Math.min(width, height) / 3}
+          fill="#b8bcc8"
+        />
+      )}
     </>
   );
 }
 
 /** Sample picture of an image layer, a tile with the initials when there is none. */
-function PictureNode({ url, width, height, fit, radius, label }: { url: string | null; width: number; height: number; fit: "cover" | "contain"; radius: number; label: string }) {
+function PictureNode({
+  url,
+  width,
+  height,
+  fit,
+  radius,
+  label,
+}: {
+  url: string | null;
+  width: number;
+  height: number;
+  fit: "cover" | "contain";
+  radius: number;
+  label: string;
+}) {
   const image = useLoadedImage(url);
   if (!image) return <Tile width={width} height={height} radius={radius} label={label} />;
 
@@ -166,7 +201,17 @@ function PictureNode({ url, width, height, fit, radius, label }: { url: string |
   return <KonvaImage image={image} width={width} height={height} cornerRadius={radius} crop={coverCrop(image, width / height)} />;
 }
 
-function LayerContent({ layer, fields, images, locale }: { layer: TemplateLayer; fields: Record<string, string>; images: Record<string, string | null>; locale: string }) {
+function LayerContent({
+  layer,
+  fields,
+  images,
+  locale,
+}: {
+  layer: TemplateLayer;
+  fields: Record<string, string>;
+  images: Record<string, string | null>;
+  locale: string;
+}) {
   const { width, height } = layer;
 
   if (layer.type === "shape") {
@@ -200,8 +245,17 @@ function LayerContent({ layer, fields, images, locale }: { layer: TemplateLayer;
             : "";
     return (
       <>
-        <PictureNode url={(layer.source === "custom" ? layer.url : images[layer.source]) || null} width={width} height={height} fit={layer.fit} radius={layer.radius} label={label} />
-        {layer.borderWidth > 0 && <Rect width={width} height={height} cornerRadius={layer.radius} stroke={layer.borderColor} strokeWidth={layer.borderWidth} listening={false} />}
+        <PictureNode
+          url={(layer.source === "custom" ? layer.url : images[layer.source]) || null}
+          width={width}
+          height={height}
+          fit={layer.fit}
+          radius={layer.radius}
+          label={label}
+        />
+        {layer.borderWidth > 0 && (
+          <Rect width={width} height={height} cornerRadius={layer.radius} stroke={layer.borderColor} strokeWidth={layer.borderWidth} listening={false} />
+        )}
       </>
     );
   }
@@ -348,7 +402,13 @@ export default function DiscordTemplateCanvas({ template, backgroundUrl, fields,
           {background && <KonvaImage image={background} width={TEMPLATE_CANVAS.width} height={template.height} listening={false} />}
           {artwork && (
             <>
-              <KonvaImage image={artwork} width={TEMPLATE_CANVAS.width} height={template.height} listening={false} crop={coverCrop(artwork, TEMPLATE_CANVAS.width / template.height)} />
+              <KonvaImage
+                image={artwork}
+                width={TEMPLATE_CANVAS.width}
+                height={template.height}
+                listening={false}
+                crop={coverCrop(artwork, TEMPLATE_CANVAS.width / template.height)}
+              />
               <Rect width={TEMPLATE_CANVAS.width} height={template.height} fill="#0e0e0e" opacity={template.artwork.dim} listening={false} />
             </>
           )}
@@ -412,8 +472,18 @@ export default function DiscordTemplateCanvas({ template, backgroundUrl, fields,
             </>
           )}
 
-          {guides.x !== null && <Line points={[guides.x, 0, guides.x, totalHeight]} stroke={GUIDE_COLOR} strokeWidth={1 / scale} dash={[4 / scale, 4 / scale]} listening={false} />}
-          {guides.y !== null && <Line points={[0, guides.y, TEMPLATE_CANVAS.width, guides.y]} stroke={GUIDE_COLOR} strokeWidth={1 / scale} dash={[4 / scale, 4 / scale]} listening={false} />}
+          {guides.x !== null && (
+            <Line points={[guides.x, 0, guides.x, totalHeight]} stroke={GUIDE_COLOR} strokeWidth={1 / scale} dash={[4 / scale, 4 / scale]} listening={false} />
+          )}
+          {guides.y !== null && (
+            <Line
+              points={[0, guides.y, TEMPLATE_CANVAS.width, guides.y]}
+              stroke={GUIDE_COLOR}
+              strokeWidth={1 / scale}
+              dash={[4 / scale, 4 / scale]}
+              listening={false}
+            />
+          )}
 
           <Transformer
             ref={transformerRef}
@@ -427,7 +497,11 @@ export default function DiscordTemplateCanvas({ template, backgroundUrl, fields,
             boundBoxFunc={(oldBox, newBox) => {
               if (newBox.width < MIN_SIZE || newBox.height < MIN_SIZE) return oldBox;
               // The box is in screen pixels, a resize cannot push an upright layer out of the image.
-              const outside = newBox.x < -0.5 || newBox.y < -0.5 || newBox.x + newBox.width > TEMPLATE_CANVAS.width * scale + 0.5 || newBox.y + newBox.height > template.height * scale + 0.5;
+              const outside =
+                newBox.x < -0.5 ||
+                newBox.y < -0.5 ||
+                newBox.x + newBox.width > TEMPLATE_CANVAS.width * scale + 0.5 ||
+                newBox.y + newBox.height > template.height * scale + 0.5;
               return newBox.rotation === 0 && outside ? oldBox : newBox;
             }}
           />

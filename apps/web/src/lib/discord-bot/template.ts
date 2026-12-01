@@ -53,7 +53,10 @@ export const TEMPLATE_TEXT_FIELD_GROUPS = [
   { group: "schedule", fields: ["dateTime", "date", "time"] },
 ] as const;
 export type TemplateTextField = (typeof TEMPLATE_TEXT_FIELD_GROUPS)[number]["fields"][number] | "custom";
-export const TEMPLATE_TEXT_FIELDS = [...TEMPLATE_TEXT_FIELD_GROUPS.flatMap((g) => g.fields), "custom"] as unknown as [TemplateTextField, ...TemplateTextField[]];
+export const TEMPLATE_TEXT_FIELDS = [...TEMPLATE_TEXT_FIELD_GROUPS.flatMap((g) => g.fields), "custom"] as unknown as [
+  TemplateTextField,
+  ...TemplateTextField[],
+];
 
 // Zones offered for the date and time texts.
 export const TEMPLATE_TIMEZONES = [
@@ -444,7 +447,13 @@ export function textBoxX(layer: Pick<TemplateTextLayer, "width">, align: Templat
 export function fitLayerInside<T extends { x: number; y: number; width: number; height: number }>(layer: T, canvasHeight: number): T {
   const width = Math.min(layer.width, TEMPLATE_CANVAS.width);
   const height = Math.min(layer.height, canvasHeight);
-  return { ...layer, width, height, x: Math.min(Math.max(layer.x, 0), TEMPLATE_CANVAS.width - width), y: Math.min(Math.max(layer.y, 0), canvasHeight - height) };
+  return {
+    ...layer,
+    width,
+    height,
+    x: Math.min(Math.max(layer.x, 0), TEMPLATE_CANVAS.width - width),
+    y: Math.min(Math.max(layer.y, 0), canvasHeight - height),
+  };
 }
 
 /** Text a text layer shows for these alert fields. */
@@ -693,7 +702,12 @@ function vetosBlock(y: number, accent: string): TemplateLayer[] {
 }
 
 /** Look of the GC Stats alerts: dark, gold, bold condensed names, then the requested information blocks. */
-export function createGcsTemplate(accent: string, kind: Kind, blocks: readonly TemplateBlock[] = [], background: string = DISCORD_BOT_DEFAULT_BACKGROUND): AlertTemplate {
+export function createGcsTemplate(
+  accent: string,
+  kind: Kind,
+  blocks: readonly TemplateBlock[] = [],
+  background: string = DISCORD_BOT_DEFAULT_BACKGROUND,
+): AlertTemplate {
   // Tall enough for a name on two lines, a single line stays centered in it.
   const name = {
     fontSize: 27,
@@ -850,5 +864,12 @@ function sameValue(a: unknown, b: unknown): boolean {
 
 /** The preset a stored template still matches exactly, null once it was customized. */
 export function presetOfTemplate(template: AlertTemplate, kind: Kind): TemplatePreset | null {
-  return presetsOf(kind).find((preset) => sameValue({ ...createDefaultTemplate(kind, preset), backgroundImageId: null, backgroundColor: "" }, { ...template, backgroundImageId: null, backgroundColor: "" })) ?? null;
+  return (
+    presetsOf(kind).find((preset) =>
+      sameValue(
+        { ...createDefaultTemplate(kind, preset), backgroundImageId: null, backgroundColor: "" },
+        { ...template, backgroundImageId: null, backgroundColor: "" },
+      ),
+    ) ?? null
+  );
 }

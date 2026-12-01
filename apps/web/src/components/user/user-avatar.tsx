@@ -15,13 +15,8 @@ export function UserAvatar({ image, initial, className }: { image: string | null
   const [failed, setFailed] = useState(false);
 
   if (image && !failed) {
-    // eslint-disable-next-line @next/next/no-img-element
     return <img src={image} alt="" className={className} onError={() => setFailed(true)} />;
   }
 
-  return (
-    <span className="flex h-full w-full items-center justify-center text-[40px] font-black text-neutral-600">
-      {initial}
-    </span>
-  );
+  return <span className="flex h-full w-full items-center justify-center text-[40px] font-black text-neutral-600">{initial}</span>;
 }

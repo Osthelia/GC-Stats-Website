@@ -43,17 +43,7 @@ export type CreateFinanceEntryInput = CommonInput & { amount: string; currency: 
 export type UpdateFinanceEntryInput = CommonInput & { amountEur: string; amountUsd: string };
 
 export type FinanceEntryField =
-  | "entryDate"
-  | "type"
-  | "category"
-  | "customCategory"
-  | "label"
-  | "description"
-  | "sourceUrl"
-  | "amount"
-  | "currency"
-  | "amountEur"
-  | "amountUsd";
+  "entryDate" | "type" | "category" | "customCategory" | "label" | "description" | "sourceUrl" | "amount" | "currency" | "amountEur" | "amountUsd";
 export type FinanceEntryFieldErrors = Partial<Record<FinanceEntryField, string>>;
 export type FinanceEntryResult = { ok: true; id: number; staleRate?: boolean } | { ok: false; fieldErrors: FinanceEntryFieldErrors };
 

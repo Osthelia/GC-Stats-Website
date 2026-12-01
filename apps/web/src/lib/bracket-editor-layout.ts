@@ -130,7 +130,7 @@ export function snapToGrid(
   y: number,
   containerId: string,
   layout: Pick<EditorLayoutResult, "laneOffsetY">,
-  opts: EditorLayoutOptions
+  opts: EditorLayoutOptions,
 ): { x: number; y: number; round: number } {
   const laneBaseY = layout.laneOffsetY.get(containerId) ?? 0;
   const round = Math.max(1, Math.round(x / opts.columnWidth) + 1);

@@ -50,7 +50,13 @@ export interface LeaguePlayerStatsRow {
   /** The role quest item, null when the player has none. */
   roleBoundItem: number | null;
   /** The whole rune page: both trees with every selected rune, in order, and the stat shards. */
-  runes: { primaryStyle: number; primaryPerks: number[]; subStyle: number; subPerks: number[]; statPerks: { offense: number; flex: number; defense: number } | null };
+  runes: {
+    primaryStyle: number;
+    primaryPerks: number[];
+    subStyle: number;
+    subPerks: number[];
+    statPerks: { offense: number; flex: number; defense: number } | null;
+  };
   /** The two summoner spell ids (Flash, Ignite...), in the order the player took them. */
   summoners: number[];
 }

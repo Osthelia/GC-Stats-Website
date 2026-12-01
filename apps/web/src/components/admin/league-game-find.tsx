@@ -26,11 +26,17 @@ import { FormField } from "@/components/admin/form-field";
 import { FormattedDate } from "@/components/formatted-date";
 import { useRiotErrorText } from "@/components/admin/use-riot-error-text";
 import { isRiotErrorKind, retryAfterOf, type RiotErrorKind } from "@/lib/riot-errors";
-import { findGamesForMatch, getFindGamesBasisForMatch, type FindGamesBasis, type FindGamesError, type FindGamesResult, type FoundGame } from "@/actions/admin-leaguepedia";
+import {
+  findGamesForMatch,
+  getFindGamesBasisForMatch,
+  type FindGamesBasis,
+  type FindGamesError,
+  type FindGamesResult,
+  type FoundGame,
+} from "@/actions/admin-leaguepedia";
 import { LolSideBadge } from "@/components/admin/lol-side-badge";
 import { RIOT_CLUSTERS, type RiotCluster } from "@gc-stats/lol-stats-engine";
 import { RIOT_CLUSTER_NAMES } from "@/lib/tournament-regions";
-
 
 /** What the admin set for a search. Kept by the dialog, so coming back from the preview shows the same search. */
 export interface FindCriteria {
@@ -87,7 +93,12 @@ export function LeagueGameFind({
         if (!defaultsApplied.current) {
           // First time: the region and the window come from the series.
           defaultsApplied.current = true;
-          setCriteria((prev) => ({ ...prev, cluster: next.region.kind === "cluster" ? next.region.cluster : prev.cluster, start: next.window?.start ?? null, end: next.window?.end ?? null }));
+          setCriteria((prev) => ({
+            ...prev,
+            cluster: next.region.kind === "cluster" ? next.region.cluster : prev.cluster,
+            start: next.window?.start ?? null,
+            end: next.window?.end ?? null,
+          }));
         }
       })
       .catch(() => !cancelled && setLoadFailed(true));
@@ -102,7 +113,15 @@ export function LeagueGameFind({
   // No team has an account on this region, so the search can only start from a typed Riot ID.
   const riotIdRequired = basis !== null && criteria.cluster !== null && knownAccounts === 0;
   const needsRiotId = riotIdRequired && typedRiotIds.length === 0;
-  const canSearch = basis !== null && !regionUnsupported && criteria.cluster !== null && criteria.start !== null && criteria.end !== null && !needsRiotId && !isSearching && !busy;
+  const canSearch =
+    basis !== null &&
+    !regionUnsupported &&
+    criteria.cluster !== null &&
+    criteria.start !== null &&
+    criteria.end !== null &&
+    !needsRiotId &&
+    !isSearching &&
+    !busy;
 
   function search(use: FindCriteria) {
     if (use.cluster === null || use.start === null || use.end === null) return;
@@ -136,7 +155,9 @@ export function LeagueGameFind({
 
       {basis && (
         <div className="flex flex-col gap-3">
-          {basis.region.kind === "cluster" && <p className="text-xs text-muted-foreground">{t("find.regionInferred", { cluster: RIOT_CLUSTER_NAMES[basis.region.cluster] })}</p>}
+          {basis.region.kind === "cluster" && (
+            <p className="text-xs text-muted-foreground">{t("find.regionInferred", { cluster: RIOT_CLUSTER_NAMES[basis.region.cluster] })}</p>
+          )}
           {basis.region.kind === "unsupported" && <p className="text-sm text-destructive">{t("find.regionUnsupported")}</p>}
           {basis.region.kind === "ask" && (
             <FormField label={t("find.regionLabel")} htmlFor="find-cluster" hint={t("find.regionAsk")}>
@@ -171,7 +192,14 @@ export function LeagueGameFind({
                 <FormField label={t("find.riotIdLabel")} htmlFor="find-riot-id-0" hint={t("find.riotIdHint")} required={riotIdRequired}>
                   <div className="flex flex-col gap-2">
                     {criteria.riotIds.map((riotId, index) => (
-                      <Input key={index} id={`find-riot-id-${index}`} className="font-mono text-xs" value={riotId} placeholder={t("find.riotIdPlaceholder")} onChange={(e) => setRiotId(index, e.target.value)} />
+                      <Input
+                        key={index}
+                        id={`find-riot-id-${index}`}
+                        className="font-mono text-xs"
+                        value={riotId}
+                        placeholder={t("find.riotIdPlaceholder")}
+                        onChange={(e) => setRiotId(index, e.target.value)}
+                      />
                     ))}
                   </div>
                 </FormField>
@@ -198,7 +226,12 @@ export function LeagueGameFind({
       {result?.ok && result.incomplete && (
         <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-500">
           <TriangleAlertIcon className="mt-0.5 size-3.5 flex-none" />
-          <p>{t(result.incomplete.rateLimited ? "find.incompleteRateLimited" : "find.incomplete", { failed: result.incomplete.failed, total: result.incomplete.total })}</p>
+          <p>
+            {t(result.incomplete.rateLimited ? "find.incompleteRateLimited" : "find.incomplete", {
+              failed: result.incomplete.failed,
+              total: result.incomplete.total,
+            })}
+          </p>
         </div>
       )}
       {result?.ok && result.games.length === 0 && (
@@ -245,7 +278,21 @@ function errorText(t: Translate, riotText: (kind: RiotErrorKind, riotId?: string
   }
 }
 
-function GameRow({ game, matchId, teamName, busy, onPick, t }: { game: FoundGame; matchId: number; teamName: (entrantId: number | null) => string; busy: boolean; onPick: () => void; t: Translate }) {
+function GameRow({
+  game,
+  matchId,
+  teamName,
+  busy,
+  onPick,
+  t,
+}: {
+  game: FoundGame;
+  matchId: number;
+  teamName: (entrantId: number | null) => string;
+  busy: boolean;
+  onPick: () => void;
+  t: Translate;
+}) {
   const foundSide = (["blue", "red"] as const).find((side) => game.sides[side].known > 0 && game.sides[side].entrantId !== null);
   const otherSide = foundSide === undefined ? undefined : foundSide === "blue" ? "red" : "blue";
   const nameMatches = otherSide === undefined ? null : game.sides[otherSide].nameMatches;
@@ -264,20 +311,32 @@ function GameRow({ game, matchId, teamName, busy, onPick, t }: { game: FoundGame
           {(["blue", "red"] as const).map((side) => (
             <div key={side} className="flex items-center gap-2">
               <LolSideBadge side={side} label={t(side === "blue" ? "gameImport.sideBlue" : "gameImport.sideRed")} />
-              <span>{t("find.sideSummary", { team: teamName(game.sides[side].entrantId), known: game.sides[side].known, players: game.sides[side].players })}</span>
+              <span>
+                {t("find.sideSummary", { team: teamName(game.sides[side].entrantId), known: game.sides[side].known, players: game.sides[side].players })}
+              </span>
             </div>
           ))}
         </div>
         <div className="mt-1 flex flex-wrap gap-1">
           {game.status === "both" && <Badge variant="secondary">{t("find.badgeBoth")}</Badge>}
-          {game.status === "one" && foundSide !== undefined && <Badge variant="outline">{t("find.badgeOne", { name: teamName(game.sides[foundSide].entrantId) })}</Badge>}
+          {game.status === "one" && foundSide !== undefined && (
+            <Badge variant="outline">{t("find.badgeOne", { name: teamName(game.sides[foundSide].entrantId) })}</Badge>
+          )}
           {nameMatches !== null && otherSide !== undefined && game.status === "one" && (
-            <Badge variant="outline">{t("find.badgeNames", { count: nameMatches, total: game.sides[otherSide].players, name: teamName(game.sides[otherSide].entrantId) })}</Badge>
+            <Badge variant="outline">
+              {t("find.badgeNames", { count: nameMatches, total: game.sides[otherSide].players, name: teamName(game.sides[otherSide].entrantId) })}
+            </Badge>
           )}
           {game.typedMatches > 0 && (
-            <Badge variant={game.typedMatches === game.typedTotal ? "default" : "secondary"}>{t("find.badgeRiotIds", { count: game.typedMatches, total: game.typedTotal })}</Badge>
+            <Badge variant={game.typedMatches === game.typedTotal ? "default" : "secondary"}>
+              {t("find.badgeRiotIds", { count: game.typedMatches, total: game.typedTotal })}
+            </Badge>
           )}
-          {game.imported && <Badge variant="outline">{game.imported.matchId === matchId ? t("find.badgeImported", { order: game.imported.order }) : t("find.badgeImportedElsewhere")}</Badge>}
+          {game.imported && (
+            <Badge variant="outline">
+              {game.imported.matchId === matchId ? t("find.badgeImported", { order: game.imported.order }) : t("find.badgeImportedElsewhere")}
+            </Badge>
+          )}
           {game.possibleRemake && <Badge variant="destructive">{t("find.badgeRemake")}</Badge>}
         </div>
       </div>

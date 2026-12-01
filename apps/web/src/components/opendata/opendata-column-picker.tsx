@@ -69,10 +69,18 @@ export function OpenDataColumnPicker({
       {open && (
         <div className="absolute right-0 z-50 mt-1.5 w-64 rounded-[9px] border border-neutral-700 bg-[var(--gcs-surface-2)] p-1 shadow-xl">
           <div className="flex gap-1 border-b border-neutral-800 p-1 pb-1.5">
-            <button type="button" onClick={onShowAll} className="flex-1 rounded-md px-2 py-1 text-[12px] text-neutral-300 transition-colors hover:bg-white/5 active:bg-white/10">
+            <button
+              type="button"
+              onClick={onShowAll}
+              className="flex-1 rounded-md px-2 py-1 text-[12px] text-neutral-300 transition-colors hover:bg-white/5 active:bg-white/10"
+            >
               {showAllLabel}
             </button>
-            <button type="button" onClick={onReset} className="flex-1 rounded-md px-2 py-1 text-[12px] text-neutral-300 transition-colors hover:bg-white/5 active:bg-white/10">
+            <button
+              type="button"
+              onClick={onReset}
+              className="flex-1 rounded-md px-2 py-1 text-[12px] text-neutral-300 transition-colors hover:bg-white/5 active:bg-white/10"
+            >
               {resetLabel}
             </button>
           </div>
@@ -90,7 +98,9 @@ export function OpenDataColumnPicker({
                   onClick={() => onToggle(c.key)}
                   className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] text-neutral-300 transition-colors hover:bg-white/5 active:bg-white/10 disabled:opacity-40"
                 >
-                  <span className={`flex size-4 items-center justify-center rounded-[4px] border ${checked ? "border-[#e4ae22] bg-[#e4ae22] text-[#0e0e0e]" : "border-neutral-600"}`}>
+                  <span
+                    className={`flex size-4 items-center justify-center rounded-[4px] border ${checked ? "border-[#e4ae22] bg-[#e4ae22] text-[#0e0e0e]" : "border-neutral-600"}`}
+                  >
                     {checked && <Check className="size-3" strokeWidth={3} />}
                   </span>
                   <span className="truncate">{c.label}</span>

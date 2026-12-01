@@ -30,9 +30,7 @@ async function requireUserId(): Promise<string> {
   return userId;
 }
 
-export type SetupTwoFactorResult =
-  | { ok: true; secret: string; qrCodeDataUrl: string }
-  | { ok: false; error: "passwordRequired" | "alreadyEnabled" };
+export type SetupTwoFactorResult = { ok: true; secret: string; qrCodeDataUrl: string } | { ok: false; error: "passwordRequired" | "alreadyEnabled" };
 
 /**
  * Starts (or restarts) 2FA setup: generates a fresh TOTP secret and stores
@@ -56,7 +54,10 @@ export async function setupTwoFactor(): Promise<SetupTwoFactorResult> {
   if (user.twoFactorConfirmedAt) return { ok: false, error: "alreadyEnabled" };
 
   const secret = generateSecret();
-  await db.update(users).set({ twoFactorSecret: encrypt(secret) }).where(eq(users.id, userId));
+  await db
+    .update(users)
+    .set({ twoFactorSecret: encrypt(secret) })
+    .where(eq(users.id, userId));
 
   const otpauthUri = buildOtpauthUri(secret, user.email ?? userId);
   const qrCodeDataUrl = await generateQrCodeDataUrl(otpauthUri);
@@ -120,7 +121,10 @@ export async function regenerateRecoveryCodes(password: string): Promise<Regener
   }
 
   const recoveryCodes = generateRecoveryCodes();
-  await db.update(users).set({ twoFactorRecoveryCodes: encrypt(JSON.stringify(recoveryCodes)) }).where(eq(users.id, userId));
+  await db
+    .update(users)
+    .set({ twoFactorRecoveryCodes: encrypt(JSON.stringify(recoveryCodes)) })
+    .where(eq(users.id, userId));
   await logAccountActivity({ userId, event: "updated", description: "Recovery codes regenerated", properties: { section: "twoFactor" } });
   return { ok: true, recoveryCodes };
 }

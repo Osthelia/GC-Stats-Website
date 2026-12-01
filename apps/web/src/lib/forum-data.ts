@@ -39,7 +39,16 @@ export type ForumThreadSummary = {
 
 const visibleMessage = () => and(isNull(forumMessages.hiddenAt), isNull(forumMessages.deletedAt));
 
-async function attachThreadStats(threads: { id: number; title: string | null; createdBy: string | null; lastMessageAt: Date | null; authorUsername: string | null; authorImage: string | null }[]): Promise<ForumThreadSummary[]> {
+async function attachThreadStats(
+  threads: {
+    id: number;
+    title: string | null;
+    createdBy: string | null;
+    lastMessageAt: Date | null;
+    authorUsername: string | null;
+    authorImage: string | null;
+  }[],
+): Promise<ForumThreadSummary[]> {
   if (threads.length === 0) return [];
   const ids = threads.map((t) => t.id);
 
@@ -72,7 +81,10 @@ async function attachThreadStats(threads: { id: number; title: string | null; cr
 
 export async function getForumOverview(): Promise<{ totalThreads: number; totalMessages: number; latestThreads: ForumThreadSummary[] }> {
   const [threadCountRow, messageCountRow, latest] = await Promise.all([
-    db.select({ count: sql<number>`count(*)::int` }).from(forumThreads).where(eq(forumThreads.category, "general")),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(forumThreads)
+      .where(eq(forumThreads.category, "general")),
     db
       .select({ count: sql<number>`count(*)::int` })
       .from(forumMessages)
@@ -118,7 +130,10 @@ export async function getForumThreadsPage(page: number): Promise<{ threads: Foru
       .orderBy(desc(forumThreads.lastMessageAt))
       .limit(FORUM_THREADS_PAGE_SIZE)
       .offset((page - 1) * FORUM_THREADS_PAGE_SIZE),
-    db.select({ count: sql<number>`count(*)::int` }).from(forumThreads).where(eq(forumThreads.category, "general")),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(forumThreads)
+      .where(eq(forumThreads.category, "general")),
   ]);
 
   return { threads: await attachThreadStats(rows), total: countRows[0]?.count ?? 0 };
@@ -173,7 +188,12 @@ export type ForumMessageView = {
 };
 
 /** `game` is the one of the page embedding the thread, the visitor's last browsed game otherwise (general threads). */
-export async function getForumMessagesPage(threadId: number, page: number, userId: string | null, game?: GameSlug): Promise<{ messages: ForumMessageView[]; total: number }> {
+export async function getForumMessagesPage(
+  threadId: number,
+  page: number,
+  userId: string | null,
+  game?: GameSlug,
+): Promise<{ messages: ForumMessageView[]; total: number }> {
   const parentMessages = alias(forumMessages, "parent_messages");
   const parentUsers = alias(users, "parent_users");
 
@@ -201,25 +221,33 @@ export async function getForumMessagesPage(threadId: number, page: number, userI
       .orderBy(forumMessages.createdAt)
       .limit(FORUM_MESSAGES_PAGE_SIZE)
       .offset((page - 1) * FORUM_MESSAGES_PAGE_SIZE),
-    db.select({ count: sql<number>`count(*)::int` }).from(forumMessages).where(and(eq(forumMessages.threadId, threadId), visibleMessage())),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(forumMessages)
+      .where(and(eq(forumMessages.threadId, threadId), visibleMessage())),
   ]);
 
   const [reactionsByMessage, fanTeamsByAuthor] = await Promise.all([
     getReactionSummaries(
       "forum_message",
       rows.map((r) => r.id),
-      userId
+      userId,
     ),
     getUserFanTeamsBatch(
       rows.map((r) => r.authorId).filter((id): id is string => id !== null),
-      game ?? (await getPreferredGame())
+      game ?? (await getPreferredGame()),
     ),
   ]);
 
   return {
     messages: rows.map((r) => {
       const parentAvailable = !!r.parentId && !r.parentHiddenAt && !r.parentDeletedAt;
-      const parentPreview = parentAvailable && r.parentBody ? (r.parentBody.length > PARENT_PREVIEW_LENGTH ? `${r.parentBody.slice(0, PARENT_PREVIEW_LENGTH)}…` : r.parentBody) : null;
+      const parentPreview =
+        parentAvailable && r.parentBody
+          ? r.parentBody.length > PARENT_PREVIEW_LENGTH
+            ? `${r.parentBody.slice(0, PARENT_PREVIEW_LENGTH)}…`
+            : r.parentBody
+          : null;
       return {
         id: r.id,
         authorId: r.authorId,

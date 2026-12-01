@@ -90,7 +90,7 @@ export function computeBasicStats(match: RiotMatchDto): Map<string, BasicStatsRo
     row.kastPercentage = Number((((kastRounds.get(puuid) ?? 0) / roundsPlayed) * 100).toFixed(2));
     const shots = shotCounts.get(puuid);
     const totalShots = shots ? shots.hs + shots.body + shots.leg : 0;
-    row.headshotPercentage = totalShots > 0 ? Number((((shots!.hs) / totalShots) * 100).toFixed(2)) : 0;
+    row.headshotPercentage = totalShots > 0 ? Number(((shots!.hs / totalShots) * 100).toFixed(2)) : 0;
   }
 
   return result;

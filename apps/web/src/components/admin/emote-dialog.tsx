@@ -138,13 +138,26 @@ export function EmoteDialog({
           <div className="flex items-center gap-3">
             <AboutProjectLogo src={form.imagePath || null} alt={form.name} />
             <FormField label={t("fieldImagePath")} htmlFor="emote-image-path" required error={err("imagePath")} className="flex-1">
-              <Input id="emote-image-path" type="url" value={form.imagePath} onChange={(e) => set("imagePath", e.target.value)} aria-invalid={!!fieldErrors.imagePath} />
+              <Input
+                id="emote-image-path"
+                type="url"
+                value={form.imagePath}
+                onChange={(e) => set("imagePath", e.target.value)}
+                aria-invalid={!!fieldErrors.imagePath}
+              />
             </FormField>
           </div>
 
           <FormField label={t("fieldUpload")} htmlFor="emote-upload-file" hint={t("fieldUploadHint")}>
             <div className="flex flex-col gap-2">
-              <ImageUploadField id="emote-upload-file" preset="emote" file={uploadFile} onChange={setUploadFile} error={uploadError ?? undefined} disabled={isUploading} />
+              <ImageUploadField
+                id="emote-upload-file"
+                preset="emote"
+                file={uploadFile}
+                onChange={setUploadFile}
+                error={uploadError ?? undefined}
+                disabled={isUploading}
+              />
               <Button type="button" variant="outline" size="sm" className="self-start" onClick={handleFileUpload} disabled={isUploading || !uploadFile}>
                 {isUploading ? <Loader2 className="size-4 animate-spin" /> : t("uploadButton")}
               </Button>
@@ -155,7 +168,14 @@ export function EmoteDialog({
             <FormField label={t("fieldTeam")} htmlFor="emote-team" hint={t("fieldTeamHint")} error={teamError ?? undefined}>
               <div className="flex items-center gap-2">
                 <div className="flex-1">
-                  <TeamPicker id="emote-team" value={team} onChange={handleTeamSelect} placeholder={t("fieldTeamPlaceholder")} searchPlaceholder={t("fieldTeamSearchPlaceholder")} noResultsLabel={t("fieldTeamNoResults")} />
+                  <TeamPicker
+                    id="emote-team"
+                    value={team}
+                    onChange={handleTeamSelect}
+                    placeholder={t("fieldTeamPlaceholder")}
+                    searchPlaceholder={t("fieldTeamSearchPlaceholder")}
+                    noResultsLabel={t("fieldTeamNoResults")}
+                  />
                 </div>
                 {isCopyingTeam && <Loader2 className="size-4 animate-spin text-muted-foreground" />}
               </div>

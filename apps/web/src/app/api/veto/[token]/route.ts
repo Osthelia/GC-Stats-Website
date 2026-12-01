@@ -22,7 +22,8 @@ const NO_STORE = { "Cache-Control": "no-store" };
 
 export async function GET(request: Request, { params }: Params) {
   const { token } = await params;
-  if (!(await checkRateLimitDb(`veto-poll:${getClientIp(request.headers)}`, 10_000, 150))) return NextResponse.json({ error: "rateLimited" }, { status: 429, headers: NO_STORE });
+  if (!(await checkRateLimitDb(`veto-poll:${getClientIp(request.headers)}`, 10_000, 150)))
+    return NextResponse.json({ error: "rateLimited" }, { status: 429, headers: NO_STORE });
   const requested = Number(new URL(request.url).searchParams.get("match"));
   const view = await getTeamVetoView("valorant", token, Number.isInteger(requested) && requested > 0 ? requested : null);
   if (!view) return NextResponse.json({ error: "notFound" }, { status: 404, headers: NO_STORE });
@@ -42,6 +43,7 @@ export async function POST(request: Request, { params }: Params) {
   if (!parsed) return NextResponse.json({ error: "invalidRequest" }, { status: 400, headers: NO_STORE });
 
   const result = await performVetoAction("valorant", context.entrantId, parsed.matchId, parsed.action);
-  if (!result.ok) return NextResponse.json({ error: result.error }, { status: result.error === "notFound" || result.error === "notAllowed" ? 404 : 409, headers: NO_STORE });
+  if (!result.ok)
+    return NextResponse.json({ error: result.error }, { status: result.error === "notFound" || result.error === "notAllowed" ? 404 : 409, headers: NO_STORE });
   return NextResponse.json({ state: result.state }, { headers: NO_STORE });
 }

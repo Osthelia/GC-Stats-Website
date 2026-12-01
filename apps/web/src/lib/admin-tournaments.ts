@@ -61,14 +61,17 @@ export type AdminTournamentRow = {
 
 export const TOURNAMENTS_PAGE_SIZE = 30;
 
-export async function listAdminTournaments(game: GameSlug, opts: {
-  q: string;
-  sort: TournamentSort;
-  direction: SortDirection;
-  page: number;
-  filters?: AdminTournamentFilter[];
-  active?: TournamentActiveFilter;
-}): Promise<{ rows: AdminTournamentRow[]; total: number }> {
+export async function listAdminTournaments(
+  game: GameSlug,
+  opts: {
+    q: string;
+    sort: TournamentSort;
+    direction: SortDirection;
+    page: number;
+    filters?: AdminTournamentFilter[];
+    active?: TournamentActiveFilter;
+  },
+): Promise<{ rows: AdminTournamentRow[]; total: number }> {
   const { tournaments } = gameTables(game);
   const { q, sort, direction, page, filters = [], active = "" } = opts;
   const conditions = [];
@@ -111,17 +114,27 @@ export async function listAdminTournaments(game: GameSlug, opts: {
       .orderBy(orderBy, asc(tournaments.id))
       .limit(TOURNAMENTS_PAGE_SIZE)
       .offset((page - 1) * TOURNAMENTS_PAGE_SIZE),
-    db.select({ total: sql<number>`count(*)` }).from(tournaments).where(where),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(tournaments)
+      .where(where),
   ]);
 
-  const logoUrls = await getCurrentLogoUrls("tournament", rows.map((r) => r.id), game);
+  const logoUrls = await getCurrentLogoUrls(
+    "tournament",
+    rows.map((r) => r.id),
+    game,
+  );
 
   return { rows: rows.map((r) => ({ ...r, logoUrl: logoUrls.get(r.id) ?? null })), total: Number(totalRows[0]?.total ?? 0) };
 }
 
 export async function getAdminTournamentCounts(game: GameSlug): Promise<{ total: number; upcoming: number; live: number; finished: number }> {
   const { tournaments } = gameTables(game);
-  const rows = await db.select({ status: tournaments.status, count: sql<number>`count(*)::int` }).from(tournaments).groupBy(tournaments.status);
+  const rows = await db
+    .select({ status: tournaments.status, count: sql<number>`count(*)::int` })
+    .from(tournaments)
+    .groupBy(tournaments.status);
   const result = { total: 0, upcoming: 0, live: 0, finished: 0 };
   for (const row of rows) {
     result.total += row.count;
@@ -159,7 +172,12 @@ export const getAdminTournament = cache(async (game: GameSlug, id: number): Prom
     getCurrentLogoUrls("tournament", [id], game),
   ]);
   if (!row) return null;
-  return { ...row.tournament, organizerOrganizationName: row.organizerName, logoUrl: logoUrls.get(id) ?? null, socials: (row.tournament.socials as Record<string, string>) ?? {} };
+  return {
+    ...row.tournament,
+    organizerOrganizationName: row.organizerName,
+    logoUrl: logoUrls.get(id) ?? null,
+    socials: (row.tournament.socials as Record<string, string>) ?? {},
+  };
 });
 
 export async function listPointTypeOptions(game: GameSlug): Promise<{ id: number; name: string; label: string }[]> {

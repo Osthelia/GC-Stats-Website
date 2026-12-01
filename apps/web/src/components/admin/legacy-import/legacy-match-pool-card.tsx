@@ -31,7 +31,9 @@ export function LegacyMatchPoolCard({
   const t = useTranslations("admin.tournaments.legacyImport");
   const locale = useLocale();
 
-  const dateLabel = match.scheduledAt ? new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }).format(new Date(match.scheduledAt)) : null;
+  const dateLabel = match.scheduledAt
+    ? new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }).format(new Date(match.scheduledAt))
+    : null;
 
   return (
     <button
@@ -41,7 +43,7 @@ export function LegacyMatchPoolCard({
       className={cn(
         "flex w-full flex-col gap-1 rounded-md border bg-card p-2 text-left text-xs shadow-sm transition-colors",
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:border-primary/60",
-        selected && "border-primary bg-primary/10 ring-1 ring-primary"
+        selected && "border-primary bg-primary/10 ring-1 ring-primary",
       )}
     >
       <div className="flex items-center justify-between gap-2">

@@ -131,7 +131,14 @@ export function buildTransferEntries(memberships: TransferMembership[], range: M
     };
     const push = (event: Event, from: TransferSide | null, to: TransferSide | null, refs: (string | null)[]) => {
       const { membership } = event;
-      entries.push({ date: event.date, person: membership, from, to, refs: [...new Set(refs.filter((r): r is string => r !== null))], rank: roleRank(membership.role) });
+      entries.push({
+        date: event.date,
+        person: membership,
+        from,
+        to,
+        refs: [...new Set(refs.filter((r): r is string => r !== null))],
+        rank: roleRank(membership.role),
+      });
     };
 
     for (let i = 0; i < pairCount; i++) {
@@ -141,7 +148,10 @@ export function buildTransferEntries(memberships: TransferMembership[], range: M
       const to = sideOf(join);
       // Closing and reopening the same entry on the same day is not a movement.
       if (from && to && from.team === to.team && from.role === to.role) continue;
-      push((join ?? leave)!, from, to, [leave ? refTemplate(leave.membership.leftSource, "left", leave.membership.leftTournament) : null, join ? refTemplate(join.membership.joinSource, "join", join.membership.joinTournament) : null]);
+      push((join ?? leave)!, from, to, [
+        leave ? refTemplate(leave.membership.leftSource, "left", leave.membership.leftTournament) : null,
+        join ? refTemplate(join.membership.joinSource, "join", join.membership.joinTournament) : null,
+      ]);
     }
     for (const event of dayEvents.filter((e) => e.kind === "inactive")) {
       const team = event.membership.teamName;
@@ -164,7 +174,8 @@ function sideKey(side: TransferSide | null): string {
 function personParams(person: TransferEntry["person"], index: number): string[] {
   const suffix = index === 0 ? "" : String(index + 1);
   const params = [`name${suffix}=${escapeParam(person.handle)}`];
-  if (person.liquipediaName && person.liquipediaName.toLowerCase() !== person.handle.toLowerCase()) params.push(`link${suffix}=${escapeParam(person.liquipediaName)}`);
+  if (person.liquipediaName && person.liquipediaName.toLowerCase() !== person.handle.toLowerCase())
+    params.push(`link${suffix}=${escapeParam(person.liquipediaName)}`);
   if (!person.hasPage && person.flag) params.push(`flag${suffix}=${person.flag}`);
   return params;
 }
@@ -291,7 +302,9 @@ export function completeTransferPage(wikicode: string, entries: TransferEntry[])
   const missing = entries.filter((entry) => {
     const listed = page.rows.some((row) => {
       if (row.date !== entry.date) return false;
-      return row.names.has(entry.person.handle.toLowerCase()) || (entry.person.liquipediaName !== null && row.names.has(entry.person.liquipediaName.toLowerCase()));
+      return (
+        row.names.has(entry.person.handle.toLowerCase()) || (entry.person.liquipediaName !== null && row.names.has(entry.person.liquipediaName.toLowerCase()))
+      );
     });
     if (listed && !alreadyListed.includes(entry.person.handle)) alreadyListed.push(entry.person.handle);
     return !listed;

@@ -55,7 +55,11 @@ export async function TournamentChampionInsights({ insights, iconUrls }: { insig
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
       {insights.map((insight) => (
-        <div key={insight.label} className="flex items-center gap-2.5 rounded-lg border border-neutral-800 px-4 py-4" style={{ background: "var(--gcs-surface-2)" }}>
+        <div
+          key={insight.label}
+          className="flex items-center gap-2.5 rounded-lg border border-neutral-800 px-4 py-4"
+          style={{ background: "var(--gcs-surface-2)" }}
+        >
           <ChampionStack names={insight.championNames} iconUrls={iconUrls} />
           <div className="min-w-0 flex-1">
             <div className="font-mono text-[9px] font-black tracking-[0.14em] text-neutral-500 uppercase">{labels[insight.label]}</div>

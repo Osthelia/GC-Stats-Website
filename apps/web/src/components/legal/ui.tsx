@@ -81,7 +81,17 @@ export function SmallCard({ title, children }: { title: string; children: ReactN
 export function InfoBar({ children }: { children: ReactNode }) {
   return (
     <div className="flex items-start gap-4 rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-5">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e4ae22" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 flex-none">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#e4ae22"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="mt-0.5 flex-none"
+      >
         <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
       <p className="text-xs leading-relaxed text-neutral-500">{children}</p>

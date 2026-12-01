@@ -36,11 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("title") };
 }
 
-export default async function AdminOrganizationPage({
-  params,
-}: {
-  params: Promise<{ locale: string; organizationId: string }>;
-}) {
+export default async function AdminOrganizationPage({ params }: { params: Promise<{ locale: string; organizationId: string }> }) {
   const { locale, organizationId } = await params;
   const id = parseEntityId(organizationId);
   if (id === null) notFound();
@@ -69,7 +65,9 @@ export default async function AdminOrganizationPage({
           </Link>
           <h1 className="mt-1 text-2xl font-semibold">{organization.name}</h1>
         </div>
-        {hasAccess(access, PERMISSIONS.organizationsDelete) && <OrganizationDeleteButton organizationId={organization.id} organizationName={organization.name} />}
+        {hasAccess(access, PERMISSIONS.organizationsDelete) && (
+          <OrganizationDeleteButton organizationId={organization.id} organizationName={organization.name} />
+        )}
       </div>
 
       <OrganizationEditForm

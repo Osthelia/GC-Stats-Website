@@ -53,7 +53,10 @@ export function entrantPoints(config: StandingsPointsConfig, entrantId: number, 
 export async function computeContainerPoints(game: GameSlug, tx: Tx, containerIds: number[], config: StandingsPointsConfig): Promise<Map<number, number>> {
   const { matches, groupEntries } = gameTables(game);
   const [completed, entries] = await Promise.all([
-    tx.select().from(matches).where(and(inArray(matches.containerId, containerIds), eq(matches.status, "completed"))),
+    tx
+      .select()
+      .from(matches)
+      .where(and(inArray(matches.containerId, containerIds), eq(matches.status, "completed"))),
     tx.select({ entrantId: groupEntries.entrantId, hadBye: groupEntries.hadBye }).from(groupEntries).where(inArray(groupEntries.containerId, containerIds)),
   ]);
 
@@ -61,7 +64,15 @@ export async function computeContainerPoints(game: GameSlug, tx: Tx, containerId
   // Only Valorant matches have maps, other games score on the match itself.
   if (completed.length > 0 && gameHasMaps(game)) {
     const { maps } = valorantTablesOf(game);
-    const mapRows = await tx.select().from(maps).where(inArray(maps.matchId, completed.map((m) => m.id)));
+    const mapRows = await tx
+      .select()
+      .from(maps)
+      .where(
+        inArray(
+          maps.matchId,
+          completed.map((m) => m.id),
+        ),
+      );
     for (const mp of mapRows) {
       if (!mp.isCompleted || mp.isForfeit || mp.teamAScore === null || mp.teamBScore === null) continue;
       const cur = rounds.get(mp.matchId) ?? { a: 0, b: 0 };

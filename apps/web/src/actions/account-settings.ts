@@ -61,11 +61,7 @@ async function isRecentlyAuthenticated(): Promise<boolean> {
  * required when one is already set (nothing to check against otherwise —
  * covers OAuth/passkey-only accounts adding a password for the first time).
  */
-export async function setPassword(input: {
-  currentPassword: string;
-  newPassword: string;
-  newPasswordConfirmation: string;
-}): Promise<CredentialChangeResult> {
+export async function setPassword(input: { currentPassword: string; newPassword: string; newPasswordConfirmation: string }): Promise<CredentialChangeResult> {
   const userId = await requireUserId();
 
   if (input.newPassword.length < 8) return { ok: false, error: "tooShort" };
@@ -85,7 +81,12 @@ export async function setPassword(input: {
   // token; this tab keeps its own session through the reissue token.
   await db.update(users).set({ passwordHash, sessionsInvalidatedAt: new Date() }).where(eq(users.id, userId));
   await revokeOAuthTokens({ userId });
-  await logAccountActivity({ userId, event: "updated", description: user?.passwordHash ? "Password changed" : "Password set", properties: { section: "password" } });
+  await logAccountActivity({
+    userId,
+    event: "updated",
+    description: user?.passwordHash ? "Password changed" : "Password set",
+    properties: { section: "password" },
+  });
   return { ok: true, reissueToken: await createSessionReissueToken(userId) };
 }
 
@@ -165,7 +166,13 @@ export async function confirmEmailChange(userId: string, newEmail: string, token
   const [previous] = await db.select({ email: users.email }).from(users).where(eq(users.id, userId)).limit(1);
   await db.update(users).set({ email: newEmail, emailVerified: new Date(), sessionsInvalidatedAt: new Date() }).where(eq(users.id, userId));
   await revokeOAuthTokens({ userId });
-  await logAccountActivity({ userId, event: "updated", description: "Email changed", changes: { email: { old: previous?.email ?? null, new: newEmail } }, properties: { section: "email" } });
+  await logAccountActivity({
+    userId,
+    event: "updated",
+    description: "Email changed",
+    changes: { email: { old: previous?.email ?? null, new: newEmail } },
+    properties: { section: "email" },
+  });
   return { ok: true };
 }
 
@@ -199,9 +206,7 @@ export async function deletePasskey(credentialID: string): Promise<ActionResult>
   const authMethods = await countAuthMethods(userId);
   if (authMethods <= 1) return { ok: false, error: "lastAuthMethod" };
 
-  await db
-    .delete(authenticators)
-    .where(and(eq(authenticators.userId, userId), eq(authenticators.credentialID, credentialID)));
+  await db.delete(authenticators).where(and(eq(authenticators.userId, userId), eq(authenticators.credentialID, credentialID)));
   await logAccountActivity({ userId, event: "updated", description: "Passkey removed", properties: { section: "passkey" } });
   return { ok: true };
 }

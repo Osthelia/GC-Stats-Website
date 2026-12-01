@@ -60,14 +60,24 @@ export function PickemGroupMatchList({
           <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("roundLabel", { round })}</h3>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {roundMatches.map((m) => (
-              <GroupMatchCard key={m.id} match={readOnly ? { ...m, locked: true } : m} entrantNames={entrantNames} pickedId={picks[m.id] ?? null} saving={savingMatchIds.has(m.id)} pointsPerMatch={pointsPerMatch} onPick={onPick} />
+              <GroupMatchCard
+                key={m.id}
+                match={readOnly ? { ...m, locked: true } : m}
+                entrantNames={entrantNames}
+                pickedId={picks[m.id] ?? null}
+                saving={savingMatchIds.has(m.id)}
+                pointsPerMatch={pointsPerMatch}
+                onPick={onPick}
+              />
             ))}
           </div>
         </section>
       ))}
 
       {rounds.size === 0 && <p className="rounded-lg border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">{t("groupMatchNone")}</p>}
-      {showNextRoundsHint && rounds.size > 0 && <p className="rounded-lg border border-dashed px-4 py-3 text-center text-sm text-muted-foreground">{t("groupMatchNextRounds")}</p>}
+      {showNextRoundsHint && rounds.size > 0 && (
+        <p className="rounded-lg border border-dashed px-4 py-3 text-center text-sm text-muted-foreground">{t("groupMatchNextRounds")}</p>
+      )}
     </div>
   );
 }
@@ -101,7 +111,15 @@ function GroupMatchCard({
     const content = (
       <>
         <Check className="h-3 w-3 flex-none" style={{ opacity: isPicked ? 1 : 0, color: GOLD }} />
-        <span className="flex-1 truncate text-[12.5px]" style={{ fontWeight: isPicked ? 700 : 500, fontStyle: name === null ? "italic" : "normal", textDecoration: isPicked && lost ? "line-through" : "none", color }}>
+        <span
+          className="flex-1 truncate text-[12.5px]"
+          style={{
+            fontWeight: isPicked ? 700 : 500,
+            fontStyle: name === null ? "italic" : "normal",
+            textDecoration: isPicked && lost ? "line-through" : "none",
+            color,
+          }}
+        >
           {name ?? t("tbdLabel")}
         </span>
         {isPicked && <PickOutcomeIcon outcome={outcome} className="h-3 w-3" />}

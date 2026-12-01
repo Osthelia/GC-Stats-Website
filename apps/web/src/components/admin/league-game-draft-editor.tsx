@@ -157,7 +157,11 @@ export function LeagueGameDraftEditor({
                 <h3 className="text-sm font-semibold">{t(`phase.${phase}`)}</h3>
                 {LEAGUE_DRAFT_STEPS.filter((s) => s.phase === phase && stepSide(s, firstPick) === side).map((s) => {
                   const current = steps[s.step] ?? null;
-                  const usedElsewhere = new Set(Object.entries(steps).filter(([step]) => Number(step) !== s.step).map(([, name]) => name));
+                  const usedElsewhere = new Set(
+                    Object.entries(steps)
+                      .filter(([step]) => Number(step) !== s.step)
+                      .map(([, name]) => name),
+                  );
                   const options = champions.map((name) => ({ id: name, label: name, disabled: usedElsewhere.has(name) }));
                   return (
                     <div key={s.step} className="flex flex-row items-center gap-3">
@@ -184,7 +188,12 @@ export function LeagueGameDraftEditor({
             {unpacedChamps.some((pick) => pick.side === side) && (
               <section className="flex flex-col gap-2">
                 <h3 className="text-sm font-semibold">{t("unplacedTitle")}</h3>
-                <div className="text-sm">{unpacedChamps.filter((pick) => pick.side === side).map((pick) => pick.championName).join(", ")}</div>
+                <div className="text-sm">
+                  {unpacedChamps
+                    .filter((pick) => pick.side === side)
+                    .map((pick) => pick.championName)
+                    .join(", ")}
+                </div>
               </section>
             )}
           </div>

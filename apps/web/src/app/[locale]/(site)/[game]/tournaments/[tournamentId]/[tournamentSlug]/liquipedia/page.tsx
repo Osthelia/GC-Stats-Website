@@ -35,7 +35,17 @@ function BracketSkeleton() {
 }
 
 /** Canvas of one physical bracket, followed by its Liquipedia template when one is linked. */
-function BracketWithTemplate({ game, containers, templates, tbdLabel }: { game: GameSlug; containers: PublicStageContainer[]; templates: Map<number, string>; tbdLabel: string }) {
+function BracketWithTemplate({
+  game,
+  containers,
+  templates,
+  tbdLabel,
+}: {
+  game: GameSlug;
+  containers: PublicStageContainer[];
+  templates: Map<number, string>;
+  tbdLabel: string;
+}) {
   const template = containers.map((c) => templates.get(c.id)).find((value) => value !== undefined);
   return (
     <div className="flex flex-col gap-4">
@@ -46,19 +56,37 @@ function BracketWithTemplate({ game, containers, templates, tbdLabel }: { game: 
 }
 
 /** The stage pills and its bracket, where a click on a match opens its wikicode. */
-async function ExportBracket({ tournamentId, basePath, activeStageId, game }: { tournamentId: number; basePath: string; activeStageId: number | null; game: GameSlug }) {
+async function ExportBracket({
+  tournamentId,
+  basePath,
+  activeStageId,
+  game,
+}: {
+  tournamentId: number;
+  basePath: string;
+  activeStageId: number | null;
+  game: GameSlug;
+}) {
   const [t, tBracket, { stages, activeStage }] = await Promise.all([
     getTranslations("matchLiquipedia"),
     getTranslations("tournamentPage"),
     getPublicTournamentStages(game, tournamentId, activeStageId),
   ]);
-  if (!activeStage) return <p className="rounded-xl border border-dashed border-neutral-800 px-4 py-10 text-center text-sm text-neutral-500">{t("noStages")}</p>;
+  if (!activeStage)
+    return <p className="rounded-xl border border-dashed border-neutral-800 px-4 py-10 text-center text-sm text-neutral-500">{t("noStages")}</p>;
 
   const graphContainers = activeStage.containers.filter((c) => c.graph && c.graph.matches.length > 0);
   const bracketGroups = groupBracketContainers(graphContainers);
-  const templates = await getBracketTemplates(game, graphContainers.map((c) => c.id));
+  const templates = await getBracketTemplates(
+    game,
+    graphContainers.map((c) => c.id),
+  );
   const listContainers = activeStage.containers.filter((c) => !(c.graph && c.graph.matches.length > 0));
-  const listTabs: TournamentContainerTab[] = listContainers.map((c) => ({ id: c.id, name: c.name, content: <LiquipediaGroupMatches matches={c.matches ?? []} /> }));
+  const listTabs: TournamentContainerTab[] = listContainers.map((c) => ({
+    id: c.id,
+    name: c.name,
+    content: <LiquipediaGroupMatches matches={c.matches ?? []} />,
+  }));
 
   return (
     <div className="flex flex-col gap-6">
@@ -72,7 +100,11 @@ async function ExportBracket({ tournamentId, basePath, activeStageId, game }: { 
                 href={{ pathname: `${basePath}/liquipedia`, query: { stage: stage.id } }}
                 aria-current={on ? "page" : undefined}
                 className={`rounded-lg px-3 py-1.5 text-[13px] transition-all duration-200 active:scale-[0.96] ${on ? "" : "hover:-translate-y-0.5 hover:bg-white/[0.06]"}`}
-                style={on ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 } : { background: "var(--gcs-surface-3)", color: "var(--gcs-text-secondary)", fontWeight: 600, border: "1px solid #262626" }}
+                style={
+                  on
+                    ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 }
+                    : { background: "var(--gcs-surface-3)", color: "var(--gcs-text-secondary)", fontWeight: 600, border: "1px solid #262626" }
+                }
               >
                 {stage.name}
               </Link>
@@ -81,7 +113,9 @@ async function ExportBracket({ tournamentId, basePath, activeStageId, game }: { 
         </nav>
       )}
 
-      {activeStage.containers.length === 0 && <p className="rounded-xl border border-dashed border-neutral-800 px-4 py-10 text-center text-sm text-neutral-500">{tBracket("noContainers")}</p>}
+      {activeStage.containers.length === 0 && (
+        <p className="rounded-xl border border-dashed border-neutral-800 px-4 py-10 text-center text-sm text-neutral-500">{tBracket("noContainers")}</p>
+      )}
 
       {graphContainers.length > 0 && (
         <div className="flex flex-col gap-3 rounded-xl border border-neutral-800 p-4" style={{ background: "var(--gcs-surface-2)" }}>
@@ -90,7 +124,15 @@ async function ExportBracket({ tournamentId, basePath, activeStageId, game }: { 
               tabs={bracketGroups.map((g) => ({
                 id: g.containers[0]!.id,
                 name: g.label,
-                content: <BracketWithTemplate key={`${activeStage.id}-${g.key}`} game={game} containers={g.containers} templates={templates} tbdLabel={tBracket("tbd")} />,
+                content: (
+                  <BracketWithTemplate
+                    key={`${activeStage.id}-${g.key}`}
+                    game={game}
+                    containers={g.containers}
+                    templates={templates}
+                    tbdLabel={tBracket("tbd")}
+                  />
+                ),
               }))}
             />
           ) : (
@@ -133,7 +175,12 @@ export default async function TournamentLiquipediaPage({
 
       <LiquipediaExportViewer tournamentId={tournament.id}>
         <Suspense key={requested || "default"} fallback={<BracketSkeleton />}>
-          <ExportBracket game={game} tournamentId={tournament.id} basePath={basePath} activeStageId={Number.isInteger(requested) && requested > 0 ? requested : null} />
+          <ExportBracket
+            game={game}
+            tournamentId={tournament.id}
+            basePath={basePath}
+            activeStageId={Number.isInteger(requested) && requested > 0 ? requested : null}
+          />
         </Suspense>
       </LiquipediaExportViewer>
     </div>

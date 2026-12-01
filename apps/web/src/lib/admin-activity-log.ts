@@ -33,7 +33,12 @@ export type AdminActivityLogRow = {
   createdAt: string;
 };
 
-export async function listAdminActivityLog(opts: { q: string; logName: string; event: string; page: number }): Promise<{ rows: AdminActivityLogRow[]; total: number }> {
+export async function listAdminActivityLog(opts: {
+  q: string;
+  logName: string;
+  event: string;
+  page: number;
+}): Promise<{ rows: AdminActivityLogRow[]; total: number }> {
   const { q, logName, event, page } = opts;
 
   const conditions = [];
@@ -56,7 +61,10 @@ export async function listAdminActivityLog(opts: { q: string; logName: string; e
       .orderBy(desc(activityLog.createdAt), desc(activityLog.id))
       .limit(ACTIVITY_LOG_PAGE_SIZE)
       .offset((page - 1) * ACTIVITY_LOG_PAGE_SIZE),
-    db.select({ count: sql<number>`count(*)::int` }).from(activityLog).where(where),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(activityLog)
+      .where(where),
   ]);
   const count = countRows[0]?.count ?? 0;
 
@@ -95,7 +103,13 @@ export async function getAdminActivityLogFilterOptions(): Promise<{ logNames: st
     db.selectDistinct({ event: activityLog.event }).from(activityLog),
   ]);
   return {
-    logNames: logNameRows.map((r) => r.logName).filter((v): v is string => !!v).sort(),
-    events: eventRows.map((r) => r.event).filter((v): v is string => !!v).sort(),
+    logNames: logNameRows
+      .map((r) => r.logName)
+      .filter((v): v is string => !!v)
+      .sort(),
+    events: eventRows
+      .map((r) => r.event)
+      .filter((v): v is string => !!v)
+      .sort(),
   };
 }

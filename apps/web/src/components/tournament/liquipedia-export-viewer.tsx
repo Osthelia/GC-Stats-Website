@@ -58,7 +58,13 @@ export function LiquipediaExportViewer({ tournamentId, children }: { tournamentI
     const id = ++requestId.current;
     setState({ status: "loading" });
     const request =
-      view.kind === "participants" ? loadParticipantsWikicode(game, tournamentId) : view.kind === "infobox" ? loadInfoboxWikicode(game, tournamentId) : view.kind === "talent" ? loadTalentWikicode(game, tournamentId) : loadMatchWikicode(game, tournamentId, view.match.id);
+      view.kind === "participants"
+        ? loadParticipantsWikicode(game, tournamentId)
+        : view.kind === "infobox"
+          ? loadInfoboxWikicode(game, tournamentId)
+          : view.kind === "talent"
+            ? loadTalentWikicode(game, tournamentId)
+            : loadMatchWikicode(game, tournamentId, view.match.id);
     request
       .then((result) => {
         if (id === requestId.current) setState(result.ok ? { status: "ready", data: result } : { status: "error" });
@@ -66,7 +72,7 @@ export function LiquipediaExportViewer({ tournamentId, children }: { tournamentI
       .catch(() => {
         if (id === requestId.current) setState({ status: "error" });
       });
-  }, [view, tournamentId, attempt]);
+  }, [game, view, tournamentId, attempt]);
 
   const selectMatch = useCallback((match: BracketMatchTarget) => setView({ kind: "match", match }), []);
 
@@ -78,13 +84,18 @@ export function LiquipediaExportViewer({ tournamentId, children }: { tournamentI
         : view?.kind === "talent"
           ? t("talentTab")
           : view?.kind === "match"
-          ? `${view.match.teamA ?? tBracket("tbd")} ${tBracket("vs")} ${view.match.teamB ?? tBracket("tbd")}`
-          : "";
+            ? `${view.match.teamA ?? tBracket("tbd")} ${tBracket("vs")} ${view.match.teamB ?? tBracket("tbd")}`
+            : "";
 
   return (
     <BracketMatchActionProvider value={matchExport ? { onSelect: selectMatch } : null}>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <BigButton icon={<UsersIcon className="size-6" />} title={t("participantsTab")} hint={t("participantsHint")} onClick={() => setView({ kind: "participants" })} />
+        <BigButton
+          icon={<UsersIcon className="size-6" />}
+          title={t("participantsTab")}
+          hint={t("participantsHint")}
+          onClick={() => setView({ kind: "participants" })}
+        />
         <BigButton icon={<InfoIcon className="size-6" />} title={t("infoboxTab")} hint={t("infoboxHint")} onClick={() => setView({ kind: "infobox" })} />
         <BigButton icon={<MicIcon className="size-6" />} title={t("talentTab")} hint={t("talentHint")} onClick={() => setView({ kind: "talent" })} />
       </div>
@@ -103,7 +114,11 @@ export function LiquipediaExportViewer({ tournamentId, children }: { tournamentI
           <DialogDescription className="text-xs text-neutral-500">{t("utcNote")}</DialogDescription>
 
           {state.status === "loading" && (
-            <div role="status" className="flex h-48 items-center justify-center gap-3 rounded-2xl border border-neutral-800 text-sm text-neutral-400" style={{ background: "var(--gcs-surface-3)" }}>
+            <div
+              role="status"
+              className="flex h-48 items-center justify-center gap-3 rounded-2xl border border-neutral-800 text-sm text-neutral-400"
+              style={{ background: "var(--gcs-surface-3)" }}
+            >
               <Loader2 className="size-5 animate-spin" />
               {t("modalLoading")}
             </div>
@@ -125,10 +140,14 @@ export function LiquipediaExportViewer({ tournamentId, children }: { tournamentI
           {state.status === "ready" && (
             <div className="flex min-w-0 flex-col gap-3">
               {state.data.unlinkedTeams.length > 0 && (
-                <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">{t("unlinkedWarning", { teams: state.data.unlinkedTeams.join(", ") })}</p>
+                <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+                  {t("unlinkedWarning", { teams: state.data.unlinkedTeams.join(", ") })}
+                </p>
               )}
               {state.data.unlinkedPeopleCount > 0 && (
-                <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">{t("unlinkedPeopleWarning", { count: state.data.unlinkedPeopleCount })}</p>
+                <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+                  {t("unlinkedPeopleWarning", { count: state.data.unlinkedPeopleCount })}
+                </p>
               )}
               <LiquipediaWikicodeBlock wikicode={state.data.wikicode} />
             </div>

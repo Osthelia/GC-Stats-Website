@@ -49,8 +49,8 @@ async function activateLiveMatchesForGame(game: GameSlug): Promise<string> {
         isNotNull(matches.entrantAId),
         isNotNull(matches.entrantBId),
         gte(matches.scheduledAt, windowStart),
-        lte(matches.scheduledAt, now)
-      )
+        lte(matches.scheduledAt, now),
+      ),
     );
 
   // A match that fell out of the activation window (missed tick, downtime) never re-enters it and would stay `pending` forever unnoticed otherwise.
@@ -58,9 +58,21 @@ async function activateLiveMatchesForGame(game: GameSlug): Promise<string> {
   const stalePending = await db
     .select({ id: matches.id })
     .from(matches)
-    .where(and(eq(matches.status, "pending"), isNotNull(matches.entrantAId), isNotNull(matches.entrantBId), lt(matches.scheduledAt, windowStart), gte(matches.scheduledAt, staleCutoff)));
+    .where(
+      and(
+        eq(matches.status, "pending"),
+        isNotNull(matches.entrantAId),
+        isNotNull(matches.entrantBId),
+        lt(matches.scheduledAt, windowStart),
+        gte(matches.scheduledAt, staleCutoff),
+      ),
+    );
   if (stalePending.length > 0) {
-    console.info("[scheduled:activate-live-matches] %s match(es) missed the activation window and are stuck pending: %s", stalePending.length, stalePending.map((m) => m.id).join(", "));
+    console.info(
+      "[scheduled:activate-live-matches] %s match(es) missed the activation window and are stuck pending: %s",
+      stalePending.length,
+      stalePending.map((m) => m.id).join(", "),
+    );
   }
 
   if (candidates.length === 0) return "no match to activate";
@@ -75,7 +87,9 @@ async function activateLiveMatchesForGame(game: GameSlug): Promise<string> {
   const tournamentByContainer = new Map(containerTournaments.map((c) => [c.containerId, c]));
 
   const entrantIds = [...new Set(candidates.flatMap((m) => [m.entrantAId, m.entrantBId]).filter((id): id is number => id !== null))];
-  const entrantRows = entrantIds.length ? await db.select({ id: entrants.id, displayName: entrants.displayName }).from(entrants).where(inArray(entrants.id, entrantIds)) : [];
+  const entrantRows = entrantIds.length
+    ? await db.select({ id: entrants.id, displayName: entrants.displayName }).from(entrants).where(inArray(entrants.id, entrantIds))
+    : [];
   const entrantNameById = new Map(entrantRows.map((e) => [e.id, e.displayName]));
 
   const tournamentIds = [...new Set([...tournamentByContainer.values()].map((t) => t.tournamentId))];
@@ -117,7 +131,8 @@ async function activateLiveMatchesForGame(game: GameSlug): Promise<string> {
     const entrantAName = match.entrantAId !== null ? (entrantNameById.get(match.entrantAId) ?? "TBD") : "TBD";
     const entrantBName = match.entrantBId !== null ? (entrantNameById.get(match.entrantBId) ?? "TBD") : "TBD";
     // The match is activated either way, the notice is only sent for a public game.
-    if (isGamePublic(game)) await postDiscordWebhook(process.env.DISCORD_MATCH_LIVE_WEBHOOK_URL, `🔴 **LIVE** : ${entrantAName} vs ${entrantBName}\n${tournament.tournamentName}`);
+    if (isGamePublic(game))
+      await postDiscordWebhook(process.env.DISCORD_MATCH_LIVE_WEBHOOK_URL, `🔴 **LIVE** : ${entrantAName} vs ${entrantBName}\n${tournament.tournamentName}`);
 
     activated++;
   }
@@ -142,8 +157,8 @@ async function isChainedToUnfinishedMatch(game: GameSlug, matchId: number, sameT
         ne(matches.id, matchId),
         ne(matches.status, "completed"),
         gte(matches.scheduledAt, chainWindowStart),
-        lte(matches.scheduledAt, chainWindowEnd)
-      )
+        lte(matches.scheduledAt, chainWindowEnd),
+      ),
     )
     .limit(1);
 

@@ -83,7 +83,9 @@ export function ReactionBar({
           aria-label={r.emoteName}
           title={r.emoteName}
           className={`flex items-center gap-1 rounded-full border px-2 py-1 text-[12px] transition-colors ${
-            r.reactedByMe ? "border-[#e4ae22]/70 bg-[#e4ae22]/10 text-[#e4ae22]" : "border-neutral-800 bg-[var(--gcs-surface-2)] text-neutral-400 hover:border-neutral-700"
+            r.reactedByMe
+              ? "border-[#e4ae22]/70 bg-[#e4ae22]/10 text-[#e4ae22]"
+              : "border-neutral-800 bg-[var(--gcs-surface-2)] text-neutral-400 hover:border-neutral-700"
           } disabled:cursor-not-allowed disabled:opacity-70`}
         >
           <EmoteImage src={r.emoteImagePath} alt={r.emoteName} className="size-4 rounded-sm object-contain" />

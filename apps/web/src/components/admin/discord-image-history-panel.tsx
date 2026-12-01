@@ -48,7 +48,9 @@ export async function DiscordImageHistoryPanel({ rows, locale }: { rows: AdminDi
                 {t(`history.sanction.${sanction}`)}
               </Badge>
             ))}
-            <span className="ml-auto text-xs text-muted-foreground">{format.dateTime(new Date(row.decidedAt), { dateStyle: "medium", timeStyle: "short" })}</span>
+            <span className="ml-auto text-xs text-muted-foreground">
+              {format.dateTime(new Date(row.decidedAt), { dateStyle: "medium", timeStyle: "short" })}
+            </span>
           </div>
           <p className="text-muted-foreground">
             {t("server")} <span className="font-mono text-foreground">{row.guildId}</span>

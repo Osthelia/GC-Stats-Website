@@ -18,7 +18,6 @@ import { OPENDATA_CONFIG_DEFAULTS, OPENDATA_CONFIG_KEY, OPENDATA_LIMIT_BOUNDS, t
 const CONFIG_CACHE_MS = 15_000;
 
 declare global {
-  // eslint-disable-next-line no-var
   var __gcsOpenDataConfig: { value: OpenDataConfig; expiresAt: number } | undefined;
 }
 

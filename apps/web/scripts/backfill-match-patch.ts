@@ -27,7 +27,10 @@ function parsePatch(gameVersion: string | undefined): string | null {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function fetchPatch(region: NonNullable<ReturnType<typeof resolveRiotRegion>>, apiMatchId: string): Promise<{ patch: string | null; error: string | null }> {
+async function fetchPatch(
+  region: NonNullable<ReturnType<typeof resolveRiotRegion>>,
+  apiMatchId: string,
+): Promise<{ patch: string | null; error: string | null }> {
   for (let attempt = 0; ; attempt++) {
     const result = await getMatch(region, apiMatchId);
     if (result.ok) return { patch: parsePatch(result.data.matchInfo?.gameVersion), error: null };

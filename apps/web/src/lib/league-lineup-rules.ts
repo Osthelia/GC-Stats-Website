@@ -100,7 +100,10 @@ export function lineupHasStats(input: LineupInput): boolean {
 
 /** True when the build has anything in it. */
 export function buildHasParts(build: LineupBuild | null): boolean {
-  return build !== null && (build.summoners.some((id) => id !== null) || build.keystone !== null || build.secondaryTree !== null || build.items.some((id) => id !== null));
+  return (
+    build !== null &&
+    (build.summoners.some((id) => id !== null) || build.keystone !== null || build.secondaryTree !== null || build.items.some((id) => id !== null))
+  );
 }
 
 const isWhole = (value: unknown): value is number => typeof value === "number" && Number.isInteger(value);
@@ -112,7 +115,15 @@ function buildProblem(build: LineupBuild, catalog: LineupBuildCatalog | null, at
   if (!buildHasParts(build)) return null;
   if (catalog === null) {
     const first: LineupField =
-      build.summoners[0] !== null ? "summoner.0" : build.summoners[1] !== null ? "summoner.1" : build.keystone !== null ? "keystone" : build.secondaryTree !== null ? "secondaryTree" : `item.${build.items.findIndex((id) => id !== null)}`;
+      build.summoners[0] !== null
+        ? "summoner.0"
+        : build.summoners[1] !== null
+          ? "summoner.1"
+          : build.keystone !== null
+            ? "keystone"
+            : build.secondaryTree !== null
+              ? "secondaryTree"
+              : `item.${build.items.findIndex((id) => id !== null)}`;
     return { kind: "buildUnavailable", at: at(first) };
   }
 
@@ -125,7 +136,8 @@ function buildProblem(build: LineupBuild, catalog: LineupBuildCatalog | null, at
   if (build.secondaryTree !== null) {
     if (!isWhole(build.secondaryTree) || !catalog.trees.has(build.secondaryTree)) return { kind: "unknownBuildPart", at: at("secondaryTree") };
     // The secondary tree is the other one: the keystone's own tree can't be taken twice.
-    if (build.keystone !== null && catalog.keystones.get(build.keystone) === build.secondaryTree) return { kind: "secondaryTreeOfKeystone", at: at("secondaryTree") };
+    if (build.keystone !== null && catalog.keystones.get(build.keystone) === build.secondaryTree)
+      return { kind: "secondaryTreeOfKeystone", at: at("secondaryTree") };
   }
   for (const [i, id] of build.items.entries()) {
     if (id === null) continue;
@@ -199,7 +211,8 @@ export function lineupProblem(
   // A scoreboard needs both teams complete, or the kill participation and the averages would be wrong.
   for (const entrantId of context.entrantIds) {
     for (const role of LEAGUE_ROLES) {
-      if (!input.players.some((player) => player.entrantId === entrantId && player.role === role)) return { kind: "playerMissing", at: { entrantId, role, field: "player" } };
+      if (!input.players.some((player) => player.entrantId === entrantId && player.role === role))
+        return { kind: "playerMissing", at: { entrantId, role, field: "player" } };
     }
   }
   for (const player of input.players) {
@@ -215,7 +228,8 @@ export function lineupProblem(
     }
   }
   const duration = input.durationSeconds;
-  if (duration === null || !Number.isInteger(duration) || duration < LINEUP_DURATION_MIN_SECONDS || duration > LINEUP_DURATION_MAX_SECONDS) return { kind: "durationRequired" };
+  if (duration === null || !Number.isInteger(duration) || duration < LINEUP_DURATION_MIN_SECONDS || duration > LINEUP_DURATION_MAX_SECONDS)
+    return { kind: "durationRequired" };
   return null;
 }
 

@@ -71,21 +71,42 @@ async function isRequestedByPerson(request: RequestContext, personId: number): P
     .select({ newValue: changeRequestItems.newValue })
     .from(changeRequestItems)
     .innerJoin(changeRequests, eq(changeRequests.id, changeRequestItems.changeRequestId))
-    .where(and(eq(changeRequestItems.changeRequestId, request.id), eq(changeRequestItems.field, "user_link"), eq(changeRequestItems.status, "approved"), eq(changeRequests.subjectType, "person"), eq(changeRequests.subjectId, personId)));
+    .where(
+      and(
+        eq(changeRequestItems.changeRequestId, request.id),
+        eq(changeRequestItems.field, "user_link"),
+        eq(changeRequestItems.status, "approved"),
+        eq(changeRequests.subjectType, "person"),
+        eq(changeRequests.subjectId, personId),
+      ),
+    );
   return links.some((link) => (link.newValue as { userId?: string } | null)?.userId === request.requestedBy);
 }
 
 type MembershipSources = { joinSource: string | null; leftSource: string | null };
 
 /** The given sources, with the player declaration for an empty one when the person made the request (a left source only exists once they left). */
-async function membershipSources(request: RequestContext, personId: number, given: { joinSource?: string | null; leftSource?: string | null }, hasLeft: boolean): Promise<MembershipSources> {
+async function membershipSources(
+  request: RequestContext,
+  personId: number,
+  given: { joinSource?: string | null; leftSource?: string | null },
+  hasLeft: boolean,
+): Promise<MembershipSources> {
   const joinSource = normalizeRosterSource(given.joinSource);
   const leftSource = hasLeft ? normalizeRosterSource(given.leftSource) : null;
   if (!(await isRequestedByPerson(request, personId))) return { joinSource, leftSource };
   return { joinSource: joinSource ?? ROSTER_SOURCE_TEXTS.declaredByPlayer, leftSource: leftSource ?? (hasLeft ? ROSTER_SOURCE_TEXTS.declaredByPlayer : null) };
 }
 
-async function applyChangeRequestItem(request: RequestContext, subjectType: "team" | "person", subjectId: number, field: string, oldValue: unknown, newValue: unknown, closeMembershipIds: number[]): Promise<void> {
+async function applyChangeRequestItem(
+  request: RequestContext,
+  subjectType: "team" | "person",
+  subjectId: number,
+  field: string,
+  oldValue: unknown,
+  newValue: unknown,
+  closeMembershipIds: number[],
+): Promise<void> {
   const { game } = request;
   const { teams, people, rosterMemberships, teamNameHistory } = gameTables(game);
   // --- Simple profile columns (including socials.<key>) -------------------
@@ -102,11 +123,17 @@ async function applyChangeRequestItem(request: RequestContext, subjectType: "tea
   if (subjectType === "team" && (TEAM_COLUMNS as readonly string[]).includes(field)) {
     const exists = (await db.select({ id: teams.id }).from(teams).where(eq(teams.id, subjectId)).limit(1)).length > 0;
     if (!exists) throw new Error("subjectNotFound");
-    await db.update(teams).set({ [field]: newValue }).where(eq(teams.id, subjectId));
+    await db
+      .update(teams)
+      .set({ [field]: newValue })
+      .where(eq(teams.id, subjectId));
     return;
   }
 
-  if (subjectType === "person" && ((PERSON_IDENTITY_COLUMNS as readonly string[]).includes(field) || (PERSON_PROFILE_COLUMNS as readonly string[]).includes(field))) {
+  if (
+    subjectType === "person" &&
+    ((PERSON_IDENTITY_COLUMNS as readonly string[]).includes(field) || (PERSON_PROFILE_COLUMNS as readonly string[]).includes(field))
+  ) {
     const exists = (await db.select({ id: people.id }).from(people).where(eq(people.id, subjectId)).limit(1)).length > 0;
     if (!exists) throw new Error("subjectNotFound");
     let value: unknown = newValue;
@@ -131,17 +158,36 @@ async function applyChangeRequestItem(request: RequestContext, subjectType: "tea
     await db.transaction(async (tx) => {
       await ensureGameProfile(tx, game, subjectId);
       await closeOpenMemberships(game, tx, closeMembershipIds, subjectId, v.team_id, v.joined_at);
-      await tx.insert(rosterMemberships).values({ personId: subjectId, teamId: v.team_id, role: v.role, period, inactiveSince: null, ...(await membershipSources(request, subjectId, {}, false)) });
+      await tx.insert(rosterMemberships).values({
+        personId: subjectId,
+        teamId: v.team_id,
+        role: v.role,
+        period,
+        inactiveSince: null,
+        ...(await membershipSources(request, subjectId, {}, false)),
+      });
     });
     return;
   }
 
   // --- Roster / team-history membership rows -------------------------------
   if (field === "membership_add") {
-    const v = newValue as { personId: number; teamId: number; role: string; since: string; until: string | null; hasLeft?: boolean; inactiveSince: string | null; joinSource?: string | null; leftSource?: string | null; lanes?: string[] };
+    const v = newValue as {
+      personId: number;
+      teamId: number;
+      role: string;
+      since: string;
+      until: string | null;
+      hasLeft?: boolean;
+      inactiveSince: string | null;
+      joinSource?: string | null;
+      leftSource?: string | null;
+      lanes?: string[];
+    };
     if (!isRosterRoleOf(game, v.role)) throw new Error("invalidRole");
     if (v.lanes !== undefined && !areLanes(v.lanes)) throw new Error("invalidLane");
-    if (validateRosterSource(v.joinSource, "join", { allowSelfDeclared: true }) || validateRosterSource(v.leftSource, "left", { allowSelfDeclared: true })) throw new Error("invalidSource");
+    if (validateRosterSource(v.joinSource, "join", { allowSelfDeclared: true }) || validateRosterSource(v.leftSource, "left", { allowSelfDeclared: true }))
+      throw new Error("invalidSource");
     const person = await personExists(db, v.personId);
     const [team] = await db.select({ id: teams.id }).from(teams).where(eq(teams.id, v.teamId)).limit(1);
     if (!person || !team) throw new Error("entityNotFound");
@@ -152,18 +198,44 @@ async function applyChangeRequestItem(request: RequestContext, subjectType: "tea
     await db.transaction(async (tx) => {
       await ensureGameProfile(tx, game, v.personId);
       if (isOngoing) await closeOpenMemberships(game, tx, closeMembershipIds, v.personId, v.teamId, v.since);
-      const [created] = await tx.insert(rosterMemberships).values({ personId: v.personId, teamId: v.teamId, role: v.role, period, hasLeft, inactiveSince: v.inactiveSince, ...(await membershipSources(request, v.personId, v, hasLeft)) }).returning({ id: rosterMemberships.id });
+      const [created] = await tx
+        .insert(rosterMemberships)
+        .values({
+          personId: v.personId,
+          teamId: v.teamId,
+          role: v.role,
+          period,
+          hasLeft,
+          inactiveSince: v.inactiveSince,
+          ...(await membershipSources(request, v.personId, v, hasLeft)),
+        })
+        .returning({ id: rosterMemberships.id });
       await replaceEntryLanes(game, tx, created!.id, v.role, v.lanes ?? []);
     });
     return;
   }
 
   if (field === "membership_edit") {
-    const v = newValue as { membershipId: number; role: string; since: string; until: string | null; hasLeft?: boolean; inactiveSince: string | null; joinSource?: string | null; leftSource?: string | null; lanes?: string[] };
+    const v = newValue as {
+      membershipId: number;
+      role: string;
+      since: string;
+      until: string | null;
+      hasLeft?: boolean;
+      inactiveSince: string | null;
+      joinSource?: string | null;
+      leftSource?: string | null;
+      lanes?: string[];
+    };
     if (!isRosterRoleOf(game, v.role)) throw new Error("invalidRole");
     if (v.lanes !== undefined && !areLanes(v.lanes)) throw new Error("invalidLane");
-    if (validateRosterSource(v.joinSource, "join", { allowSelfDeclared: true }) || validateRosterSource(v.leftSource, "left", { allowSelfDeclared: true })) throw new Error("invalidSource");
-    const [membership] = await db.select({ id: rosterMemberships.id, personId: rosterMemberships.personId, teamId: rosterMemberships.teamId, hasLeft: rosterMemberships.hasLeft }).from(rosterMemberships).where(eq(rosterMemberships.id, v.membershipId)).limit(1);
+    if (validateRosterSource(v.joinSource, "join", { allowSelfDeclared: true }) || validateRosterSource(v.leftSource, "left", { allowSelfDeclared: true }))
+      throw new Error("invalidSource");
+    const [membership] = await db
+      .select({ id: rosterMemberships.id, personId: rosterMemberships.personId, teamId: rosterMemberships.teamId, hasLeft: rosterMemberships.hasLeft })
+      .from(rosterMemberships)
+      .where(eq(rosterMemberships.id, v.membershipId))
+      .limit(1);
     if (!membership) throw new Error("membershipNotFound");
 
     const period = v.until ? `[${v.since},${v.until})` : openRangeFrom(v.since);
@@ -171,7 +243,10 @@ async function applyChangeRequestItem(request: RequestContext, subjectType: "tea
     const isOngoing = !hasLeft;
     await db.transaction(async (tx) => {
       if (isOngoing) await closeOpenMemberships(game, tx, closeMembershipIds, membership.personId, membership.teamId, v.since);
-      await tx.update(rosterMemberships).set({ role: v.role, period, hasLeft, inactiveSince: v.inactiveSince, ...(await membershipSources(request, membership.personId, v, hasLeft)) }).where(eq(rosterMemberships.id, v.membershipId));
+      await tx
+        .update(rosterMemberships)
+        .set({ role: v.role, period, hasLeft, inactiveSince: v.inactiveSince, ...(await membershipSources(request, membership.personId, v, hasLeft)) })
+        .where(eq(rosterMemberships.id, v.membershipId));
       // A request without lanes (sent before they existed) keeps the saved ones, unless the new role has none.
       if (v.lanes !== undefined || !roleHasLanes(v.role)) await replaceEntryLanes(game, tx, v.membershipId, v.role, v.lanes ?? []);
     });
@@ -195,14 +270,22 @@ async function applyChangeRequestItem(request: RequestContext, subjectType: "tea
   }
   if (field === "name_history_toggle") {
     const v = newValue as { id: number; isVisible: boolean };
-    const [entry] = await db.select({ id: teamNameHistory.id }).from(teamNameHistory).where(and(eq(teamNameHistory.id, v.id), eq(teamNameHistory.teamId, subjectId))).limit(1);
+    const [entry] = await db
+      .select({ id: teamNameHistory.id })
+      .from(teamNameHistory)
+      .where(and(eq(teamNameHistory.id, v.id), eq(teamNameHistory.teamId, subjectId)))
+      .limit(1);
     if (!entry) throw new Error("nameHistoryNotFound");
     await db.update(teamNameHistory).set({ isVisible: v.isVisible }).where(eq(teamNameHistory.id, v.id));
     return;
   }
   if (field === "name_history_delete") {
     const v = oldValue as { id: number };
-    const [entry] = await db.select({ id: teamNameHistory.id }).from(teamNameHistory).where(and(eq(teamNameHistory.id, v.id), eq(teamNameHistory.teamId, subjectId))).limit(1);
+    const [entry] = await db
+      .select({ id: teamNameHistory.id })
+      .from(teamNameHistory)
+      .where(and(eq(teamNameHistory.id, v.id), eq(teamNameHistory.teamId, subjectId)))
+      .limit(1);
     if (!entry) throw new Error("nameHistoryNotFound");
     await db.delete(teamNameHistory).where(eq(teamNameHistory.id, v.id));
     return;
@@ -218,18 +301,35 @@ async function applyChangeRequestItem(request: RequestContext, subjectType: "tea
         const openElsewhere = await tx
           .select({ id: logos.id, period: logos.period })
           .from(logos)
-          .where(and(eq(logos.entityType, subjectType), logoGameClause(subjectType, game), eq(logos.entityId, subjectId), v.theme ? eq(logos.theme, v.theme) : isNull(logos.theme), sql`${logos.period} @> CURRENT_TIMESTAMP`));
+          .where(
+            and(
+              eq(logos.entityType, subjectType),
+              logoGameClause(subjectType, game),
+              eq(logos.entityId, subjectId),
+              v.theme ? eq(logos.theme, v.theme) : isNull(logos.theme),
+              sql`${logos.period} @> CURRENT_TIMESTAMP`,
+            ),
+          );
         for (const row of openElsewhere) {
-          await tx.update(logos).set({ period: closeRange(row.period, v.since) }).where(eq(logos.id, row.id));
+          await tx
+            .update(logos)
+            .set({ period: closeRange(row.period, v.since) })
+            .where(eq(logos.id, row.id));
         }
       }
-      await tx.insert(logos).values({ id: v.logoId, entityType: subjectType, entityId: subjectId, game: logoGameOf(subjectType, game), period, theme: v.theme, isVisible: true });
+      await tx
+        .insert(logos)
+        .values({ id: v.logoId, entityType: subjectType, entityId: subjectId, game: logoGameOf(subjectType, game), period, theme: v.theme, isVisible: true });
     });
     return;
   }
   if (field === "logo_edit") {
     const v = newValue as { logoId: string; theme: string | null; since: string; until: string | null };
-    const [existing] = await db.select({ id: logos.id, entityId: logos.entityId }).from(logos).where(and(eq(logos.id, v.logoId), eq(logos.entityType, subjectType))).limit(1);
+    const [existing] = await db
+      .select({ id: logos.id, entityId: logos.entityId })
+      .from(logos)
+      .where(and(eq(logos.id, v.logoId), eq(logos.entityType, subjectType)))
+      .limit(1);
     if (!existing) throw new Error("logoNotFound");
     const period = v.until ? `[${v.since},${v.until})` : openRangeFrom(v.since);
     const isOngoing = !v.until;
@@ -245,11 +345,14 @@ async function applyChangeRequestItem(request: RequestContext, subjectType: "tea
               eq(logos.entityId, existing.entityId),
               v.theme ? eq(logos.theme, v.theme) : isNull(logos.theme),
               ne(logos.id, v.logoId),
-              sql`${logos.period} @> CURRENT_TIMESTAMP`
-            )
+              sql`${logos.period} @> CURRENT_TIMESTAMP`,
+            ),
           );
         for (const row of openElsewhere) {
-          await tx.update(logos).set({ period: closeRange(row.period, v.since) }).where(eq(logos.id, row.id));
+          await tx
+            .update(logos)
+            .set({ period: closeRange(row.period, v.since) })
+            .where(eq(logos.id, row.id));
         }
       }
       await tx.update(logos).set({ theme: v.theme, period }).where(eq(logos.id, v.logoId));
@@ -258,7 +361,11 @@ async function applyChangeRequestItem(request: RequestContext, subjectType: "tea
   }
   if (field === "logo_delete") {
     const v = oldValue as { logoId: string };
-    const [existing] = await db.select({ id: logos.id }).from(logos).where(and(eq(logos.id, v.logoId), eq(logos.entityType, subjectType))).limit(1);
+    const [existing] = await db
+      .select({ id: logos.id })
+      .from(logos)
+      .where(and(eq(logos.id, v.logoId), eq(logos.entityType, subjectType)))
+      .limit(1);
     if (!existing) throw new Error("logoNotFound");
     await db.delete(logos).where(eq(logos.id, v.logoId));
     await deleteLogoFiles(subjectType, v.logoId).catch(() => {});
@@ -274,7 +381,10 @@ async function applyChangeRequestItem(request: RequestContext, subjectType: "tea
       if (!target) throw new Error("subjectNotFound");
       if (target.userId && target.userId !== v.userId) throw new Error("alreadyLinked");
       if (v.previousPersonId) {
-        await tx.update(sharedPeople).set({ userId: null }).where(and(eq(sharedPeople.id, v.previousPersonId), eq(sharedPeople.userId, v.userId)));
+        await tx
+          .update(sharedPeople)
+          .set({ userId: null })
+          .where(and(eq(sharedPeople.id, v.previousPersonId), eq(sharedPeople.userId, v.userId)));
       }
       await setPersonUser(tx, subjectId, v.userId);
     });
@@ -301,7 +411,13 @@ async function recomputeChangeRequestStatus(game: GameSlug, changeRequestId: num
   await db.update(changeRequests).set({ status, closedBy: actorUserId, closedAt: new Date() }).where(eq(changeRequests.id, changeRequestId));
 
   if (requestedBy) {
-    await notify({ recipientId: requestedBy, type: STATUS_NOTIFICATION_TYPE[status], authorId: actorUserId, link: `/settings/change-requests/${game}/${changeRequestId}`, data: { changeRequestId, game } });
+    await notify({
+      recipientId: requestedBy,
+      type: STATUS_NOTIFICATION_TYPE[status],
+      authorId: actorUserId,
+      link: `/settings/change-requests/${game}/${changeRequestId}`,
+      data: { changeRequestId, game },
+    });
   }
 }
 
@@ -312,7 +428,13 @@ async function recomputeChangeRequestStatus(game: GameSlug, changeRequestId: num
  * with the error recorded, rather than silently leaving it pending forever.
  * Recomputes the parent change_requests.status once every item is resolved.
  */
-export async function resolveChangeRequestItem(game: GameSlug, itemId: number, action: "approve" | "reject", note: string, closeMembershipIds: number[] = []): Promise<ResolveItemResult> {
+export async function resolveChangeRequestItem(
+  game: GameSlug,
+  itemId: number,
+  action: "approve" | "reject",
+  note: string,
+  closeMembershipIds: number[] = [],
+): Promise<ResolveItemResult> {
   const { changeRequests, changeRequestItems } = gameTables(game);
   const access = await requireActorPermission(PERMISSIONS.changeRequestsManage, game);
 
@@ -338,7 +460,15 @@ export async function resolveChangeRequestItem(game: GameSlug, itemId: number, a
     }
 
     try {
-      await applyChangeRequestItem({ game, id: request.id, requestedBy: request.requestedBy }, request.subjectType as "team" | "person", request.subjectId, item.field, item.oldValue, item.newValue, closeMembershipIds);
+      await applyChangeRequestItem(
+        { game, id: request.id, requestedBy: request.requestedBy },
+        request.subjectType as "team" | "person",
+        request.subjectId,
+        item.field,
+        item.oldValue,
+        item.newValue,
+        closeMembershipIds,
+      );
       status = "approved";
       await logActivity({
         game,
@@ -404,7 +534,11 @@ export async function getItemRosterTarget(game: GameSlug, itemId: number): Promi
     hasLeft = v.hasLeft ?? !!v.until;
   } else if (row.field === "membership_edit") {
     const v = row.newValue as { membershipId: number; hasLeft?: boolean; until: string | null };
-    const [membership] = await db.select({ personId: rosterMemberships.personId, teamId: rosterMemberships.teamId, hasLeft: rosterMemberships.hasLeft }).from(rosterMemberships).where(eq(rosterMemberships.id, v.membershipId)).limit(1);
+    const [membership] = await db
+      .select({ personId: rosterMemberships.personId, teamId: rosterMemberships.teamId, hasLeft: rosterMemberships.hasLeft })
+      .from(rosterMemberships)
+      .where(eq(rosterMemberships.id, v.membershipId))
+      .limit(1);
     if (!membership) return null;
     personId = membership.personId;
     teamId = membership.teamId;

@@ -61,7 +61,14 @@ export async function getTeamMapPool(game: GameSlug, teamId: number, filters: Ma
       })
       .from(maps)
       .innerJoin(matches, eq(matches.id, maps.matchId))
-      .where(and(eq(maps.isCompleted, true), isNotNull(maps.mapName), or(isEntrantA, inArray(matches.entrantBId, entrantIds)), ...mapsFilterConditions(game, filters)))
+      .where(
+        and(
+          eq(maps.isCompleted, true),
+          isNotNull(maps.mapName),
+          or(isEntrantA, inArray(matches.entrantBId, entrantIds)),
+          ...mapsFilterConditions(game, filters),
+        ),
+      )
       .groupBy(maps.mapName)
       .orderBy(desc(sql`count(*)`), maps.mapName),
     db
@@ -74,7 +81,9 @@ export async function getTeamMapPool(game: GameSlug, teamId: number, filters: Ma
       .from(mapTeamRoundSummary)
       .innerJoin(maps, eq(maps.id, mapTeamRoundSummary.mapId))
       .innerJoin(matches, eq(matches.id, maps.matchId))
-      .where(and(eq(maps.isCompleted, true), isNotNull(maps.mapName), inArray(mapTeamRoundSummary.entrantId, entrantIds), ...mapsFilterConditions(game, filters)))
+      .where(
+        and(eq(maps.isCompleted, true), isNotNull(maps.mapName), inArray(mapTeamRoundSummary.entrantId, entrantIds), ...mapsFilterConditions(game, filters)),
+      )
       .groupBy(maps.mapName, mapTeamRoundSummary.side),
   ]);
 
@@ -129,7 +138,11 @@ export function buildTeamMapInsights(mapPool: TeamMapPoolRow[]): TeamMapInsight[
     return wrB - wrA;
   })[0]!;
   const bestWinratePct = bestWinrate.timesPlayed > 0 ? Math.round((bestWinrate.wins / bestWinrate.timesPlayed) * 1000) / 10 : null;
-  insights.push({ label: "bestWinrate", mapName: bestWinratePct !== null ? bestWinrate.mapName : null, value: bestWinratePct !== null ? `${bestWinratePct}%` : null });
+  insights.push({
+    label: "bestWinrate",
+    mapName: bestWinratePct !== null ? bestWinrate.mapName : null,
+    value: bestWinratePct !== null ? `${bestWinratePct}%` : null,
+  });
 
   const withAtk = mapPool.filter((m) => m.atkWinPct != null).sort((a, b) => b.atkWinPct! - a.atkWinPct!)[0];
   insights.push({ label: "bestAtk", mapName: withAtk?.mapName ?? null, value: withAtk ? `${withAtk.atkWinPct}%` : null });
@@ -161,7 +174,8 @@ function draftedAgents() {
  * agent's pick rate per map and across the whole pool.
  */
 export async function getTeamMapComps(
-  game: GameSlug, teamId: number,
+  game: GameSlug,
+  teamId: number,
   filters: MapsFilters,
 ): Promise<{ compsByMap: Record<string, TeamMapComp[]>; pickRatesByMap: Record<string, TournamentMapPickRate[]>; overallPickRates: TournamentMapPickRate[] }> {
   const { matches } = gameTables(game);
@@ -181,7 +195,15 @@ export async function getTeamMapComps(
     .from(mapPlayerStats)
     .innerJoin(maps, eq(maps.id, mapPlayerStats.mapId))
     .innerJoin(matches, eq(matches.id, maps.matchId))
-    .where(and(eq(maps.isCompleted, true), isNotNull(maps.mapName), isNotNull(mapPlayerStats.agentName), inArray(mapPlayerStats.entrantId, entrantIds), ...mapsFilterConditions(game, filters)))
+    .where(
+      and(
+        eq(maps.isCompleted, true),
+        isNotNull(maps.mapName),
+        isNotNull(mapPlayerStats.agentName),
+        inArray(mapPlayerStats.entrantId, entrantIds),
+        ...mapsFilterConditions(game, filters),
+      ),
+    )
     .groupBy(maps.id, mapPlayerStats.entrantId, matches.id);
 
   const compByKey = new Map<string, { mapName: string; comp: TeamMapComp }>();
@@ -240,14 +262,23 @@ export async function getTeamMapComps(
 }
 
 /** Maps where this team drafted exactly `agents` on `mapName`, most recent first. */
-export async function getTeamMapCompMatches(game: GameSlug, teamId: number, mapName: string, agents: string[], filters: MapsFilters): Promise<TeamMapCompMatch[]> {
+export async function getTeamMapCompMatches(
+  game: GameSlug,
+  teamId: number,
+  mapName: string,
+  agents: string[],
+  filters: MapsFilters,
+): Promise<TeamMapCompMatch[]> {
   const { entrants, matches } = gameTables(game);
   const { maps, mapPlayerStats } = valorantTablesOf(game);
   const entrantIds = await getTeamEntrantIds(game, teamId);
   if (entrantIds.length === 0) return [];
 
   // Set equality, independent of the agents' order.
-  const wanted = sql`array[${sql.join(agents.map((a) => sql`${a}`), sql`, `)}]::text[]`;
+  const wanted = sql`array[${sql.join(
+    agents.map((a) => sql`${a}`),
+    sql`, `,
+  )}]::text[]`;
   const opponent = alias(entrants, "comp_opponent");
   const rows = await db
     .select({
@@ -262,8 +293,19 @@ export async function getTeamMapCompMatches(game: GameSlug, teamId: number, mapN
     .from(mapPlayerStats)
     .innerJoin(maps, eq(maps.id, mapPlayerStats.mapId))
     .innerJoin(matches, eq(matches.id, maps.matchId))
-    .leftJoin(opponent, eq(opponent.id, sql`case when ${matches.entrantAId} = ${mapPlayerStats.entrantId} then ${matches.entrantBId} else ${matches.entrantAId} end`))
-    .where(and(eq(maps.isCompleted, true), eq(maps.mapName, mapName), isNotNull(mapPlayerStats.agentName), inArray(mapPlayerStats.entrantId, entrantIds), ...mapsFilterConditions(game, filters)))
+    .leftJoin(
+      opponent,
+      eq(opponent.id, sql`case when ${matches.entrantAId} = ${mapPlayerStats.entrantId} then ${matches.entrantBId} else ${matches.entrantAId} end`),
+    )
+    .where(
+      and(
+        eq(maps.isCompleted, true),
+        eq(maps.mapName, mapName),
+        isNotNull(mapPlayerStats.agentName),
+        inArray(mapPlayerStats.entrantId, entrantIds),
+        ...mapsFilterConditions(game, filters),
+      ),
+    )
     .groupBy(maps.id, mapPlayerStats.entrantId, matches.id, opponent.displayName)
     .having(sql`${draftedAgents()} @> ${wanted} and ${draftedAgents()} <@ ${wanted}`)
     .orderBy(sql`${matches.scheduledAt} desc nulls last`);

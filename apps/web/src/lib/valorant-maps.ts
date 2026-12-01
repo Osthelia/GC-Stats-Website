@@ -10,7 +10,21 @@
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
-export const VALORANT_MAP_POOL = ["Abyss", "Ascent", "Bind", "Breeze", "Corrode", "Fracture", "Haven", "Icebox", "Lotus", "Pearl", "Split", "Summit", "Sunset"] as const;
+export const VALORANT_MAP_POOL = [
+  "Abyss",
+  "Ascent",
+  "Bind",
+  "Breeze",
+  "Corrode",
+  "Fracture",
+  "Haven",
+  "Icebox",
+  "Lotus",
+  "Pearl",
+  "Split",
+  "Summit",
+  "Sunset",
+] as const;
 
 // Sentinel for "map not yet decided" — a real, selectable option (not a
 // missing value) so a map row can be created before the deciding map is

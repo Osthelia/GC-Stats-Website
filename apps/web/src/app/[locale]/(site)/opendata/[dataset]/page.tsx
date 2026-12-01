@@ -29,7 +29,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return { title: `${t(`datasets.${dataset}.name`)} · ${t("title")}` };
 }
 
-export default async function OpenDataDatasetPage({ params, searchParams }: { params: Params; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function OpenDataDatasetPage({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { dataset } = await params;
   if (!isOpenDataDataset(dataset)) notFound();
 
@@ -37,17 +43,29 @@ export default async function OpenDataDatasetPage({ params, searchParams }: { pa
   const { blocked } = await getOpenDataAccess();
 
   const raw = await searchParams;
-  const urlParams = new URLSearchParams(Object.entries(raw).flatMap(([k, v]) => (Array.isArray(v) ? v : v === undefined ? [] : [v]).map((value) => [k, value])));
+  const urlParams = new URLSearchParams(
+    Object.entries(raw).flatMap(([k, v]) => (Array.isArray(v) ? v : v === undefined ? [] : [v]).map((value) => [k, value])),
+  );
   const parsed = parseBrowseQuery(dataset, urlParams);
   const meta = OPENDATA_DATASET_META[dataset];
   const initial: OpenDataExplorerInitialState = parsed.ok
-    ? { sort: parsed.query.sort, direction: parsed.query.direction, page: parsed.query.page, perPage: parsed.query.perPage, q: parsed.query.q, filters: parsed.query.filters.map((f) => ({ columnKey: f.column, value: f.value })) }
+    ? {
+        sort: parsed.query.sort,
+        direction: parsed.query.direction,
+        page: parsed.query.page,
+        perPage: parsed.query.perPage,
+        q: parsed.query.q,
+        filters: parsed.query.filters.map((f) => ({ columnKey: f.column, value: f.value })),
+      }
     : { sort: meta.defaultSort, direction: meta.defaultDirection, page: 1, perPage: OPENDATA_DEFAULT_PAGE_SIZE, q: "", filters: [] };
 
   return (
     <div className="mx-auto max-w-[clamp(1100px,88vw,2000px)] space-y-6 px-6 py-12">
       <div className="flex flex-col gap-2">
-        <Link href="/opendata" className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold tracking-wide text-neutral-500 uppercase transition-colors hover:text-[#e4ae22] active:opacity-70">
+        <Link
+          href="/opendata"
+          className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold tracking-wide text-neutral-500 uppercase transition-colors hover:text-[#e4ae22] active:opacity-70"
+        >
           <ArrowLeft className="size-3.5" />
           {t("allDatasets")}
         </Link>

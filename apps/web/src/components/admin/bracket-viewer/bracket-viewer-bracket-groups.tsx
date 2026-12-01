@@ -23,7 +23,15 @@ import type { PublicStageContainer } from "@/lib/tournament-bracket-data";
  * BracketViewerPanel). See `lib/bracket-group-containers.ts` for why groups
  * are detected by container name rather than bracket_edges connectivity.
  */
-export function BracketViewerBracketGroups({ tournamentId, groups, tbdLabel }: { tournamentId: number; groups: BracketContainerGroup<PublicStageContainer>[]; tbdLabel: string }) {
+export function BracketViewerBracketGroups({
+  tournamentId,
+  groups,
+  tbdLabel,
+}: {
+  tournamentId: number;
+  groups: BracketContainerGroup<PublicStageContainer>[];
+  tbdLabel: string;
+}) {
   const [activeKey, setActiveKey] = useState(groups[0]!.key);
   const active = groups.find((g) => g.key === activeKey) ?? groups[0]!;
 
@@ -37,7 +45,7 @@ export function BracketViewerBracketGroups({ tournamentId, groups, tbdLabel }: {
             onClick={() => setActiveKey(g.key)}
             className={cn(
               "rounded-md px-3 py-1.5 text-xs font-semibold transition-colors active:scale-[0.97]",
-              g.key === activeKey ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/70"
+              g.key === activeKey ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/70",
             )}
           >
             {g.label}

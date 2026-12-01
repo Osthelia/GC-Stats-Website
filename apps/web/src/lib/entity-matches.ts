@@ -100,13 +100,25 @@ async function selfMatchesSubquery(game: GameSlug, entity: MatchEntity) {
     const { entrantMembers } = gameTables(game);
     const { games, gamePlayerStats } = leagueTablesOf(game);
     const played = db
-      .select({ matchId: sql<number>`${games.matchId}`.mapWith(Number).as("match_id"), entrantId: sql<number>`${gamePlayerStats.entrantId}`.mapWith(Number).as("entrant_id"), source: sql<number>`0`.as("source") })
+      .select({
+        matchId: sql<number>`${games.matchId}`.mapWith(Number).as("match_id"),
+        entrantId: sql<number>`${gamePlayerStats.entrantId}`.mapWith(Number).as("entrant_id"),
+        source: sql<number>`0`.as("source"),
+      })
       .from(gamePlayerStats)
       .innerJoin(games, eq(games.id, gamePlayerStats.gameId))
       .where(eq(gamePlayerStats.personId, entity.id));
-    const hasStats = db.select({ one: sql`1` }).from(games).innerJoin(gamePlayerStats, eq(gamePlayerStats.gameId, games.id)).where(eq(games.matchId, matches.id));
+    const hasStats = db
+      .select({ one: sql`1` })
+      .from(games)
+      .innerJoin(gamePlayerStats, eq(gamePlayerStats.gameId, games.id))
+      .where(eq(games.matchId, matches.id));
     const rostered = db
-      .select({ matchId: sql<number>`${matches.id}`.mapWith(Number).as("match_id"), entrantId: sql<number>`${entrantMembers.entrantId}`.mapWith(Number).as("entrant_id"), source: sql<number>`1`.as("source") })
+      .select({
+        matchId: sql<number>`${matches.id}`.mapWith(Number).as("match_id"),
+        entrantId: sql<number>`${entrantMembers.entrantId}`.mapWith(Number).as("entrant_id"),
+        source: sql<number>`1`.as("source"),
+      })
       .from(entrantMembers)
       .innerJoin(matches, or(eq(matches.entrantAId, entrantMembers.entrantId), eq(matches.entrantBId, entrantMembers.entrantId)))
       .where(and(eq(entrantMembers.personId, entity.id), notExists(hasStats)));
@@ -247,7 +259,11 @@ async function fetchMatches(game: GameSlug, m: EntityMatchesSq, opts: EntityMatc
     const b = side(r.opponentTeamId, r.opponentDisplayName, at);
     const status = STATUS_FROM_DB[r.status] ?? "upcoming";
     const leader =
-      status === "upcoming" || r.selfScore == null || r.opponentScore == null || r.selfScore === r.opponentScore ? null : r.selfScore > r.opponentScore ? "a" : "b";
+      status === "upcoming" || r.selfScore == null || r.opponentScore == null || r.selfScore === r.opponentScore
+        ? null
+        : r.selfScore > r.opponentScore
+          ? "a"
+          : "b";
 
     return {
       id: r.id,
@@ -275,7 +291,8 @@ async function fetchMatches(game: GameSlug, m: EntityMatchesSq, opts: EntityMatc
 
 /** Matches tab: one page plus the per status counts (counts follow every filter except the status one). */
 export async function getEntityMatchesPage(
-  game: GameSlug, entity: MatchEntity,
+  game: GameSlug,
+  entity: MatchEntity,
   opts: { filters: EntityMatchesFilters; page: number },
 ): Promise<{ items: HomeMatch[]; counts: EntityMatchStatusCounts; total: number }> {
   const counts: EntityMatchStatusCounts = { all: 0, live: 0, upcoming: 0, finished: 0 };
@@ -310,7 +327,11 @@ export async function getEntityMatchesFilterOptions(game: GameSlug, entity: Matc
       .from(m)
       .innerJoin(tournaments, and(eq(tournaments.id, m.tournamentId), visibleTournament(game)))
       .orderBy(m.tournamentName),
-    db.selectDistinct({ id: teams.id, name: teams.name }).from(m).innerJoin(teams, and(eq(teams.id, m.opponentTeamId), visibleTeam(game))).orderBy(teams.name),
+    db
+      .selectDistinct({ id: teams.id, name: teams.name })
+      .from(m)
+      .innerJoin(teams, and(eq(teams.id, m.opponentTeamId), visibleTeam(game)))
+      .orderBy(teams.name),
   ]);
 
   return { tournaments: tournamentRows, opponents: opponentRows };

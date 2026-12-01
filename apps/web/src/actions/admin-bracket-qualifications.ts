@@ -89,7 +89,9 @@ type ValidatedRule = {
 };
 
 /** Two rules with the same source and destination are the same rule. */
-function ruleKey(rule: Pick<ValidatedRule, "sourceContainerId" | "rankFrom" | "rankTo" | "sourceMatchId" | "outcome" | "destinationContainerId" | "placement">): string {
+function ruleKey(
+  rule: Pick<ValidatedRule, "sourceContainerId" | "rankFrom" | "rankTo" | "sourceMatchId" | "outcome" | "destinationContainerId" | "placement">,
+): string {
   const { sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationContainerId, placement } = rule;
   return JSON.stringify([sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationContainerId, placement]);
 }

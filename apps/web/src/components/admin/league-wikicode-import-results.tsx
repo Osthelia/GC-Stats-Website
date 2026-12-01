@@ -43,7 +43,8 @@ function GameResult({ game }: { game: LeagueWikicodeGameResult }) {
   const t = useTranslations("admin.tournaments.matches.wikicode.league.results");
   const fields = (list: LeagueWikicodeGameResult["filled"]) => list.map((field) => t(`field.${field}`)).join(", ");
   const draft = game.draft;
-  const draftText = draft.status === "written" ? t("draft.written") : draft.status === "kept" ? t(`draft.kept.${draft.reason}`) : t(`draft.none.${draft.reason}`);
+  const draftText =
+    draft.status === "written" ? t("draft.written") : draft.status === "kept" ? t(`draft.kept.${draft.reason}`) : t(`draft.none.${draft.reason}`);
   const warns = game.differs.length > 0 || draft.status === "kept" || (draft.status === "none" && draft.reason === "noSide");
 
   return (
@@ -54,7 +55,11 @@ function GameResult({ game }: { game: LeagueWikicodeGameResult }) {
           : "flex items-start gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 p-2.5 text-sm"
       }
     >
-      {warns ? <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-amber-500" /> : <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-emerald-500" />}
+      {warns ? (
+        <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-amber-500" />
+      ) : (
+        <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-emerald-500" />
+      )}
       <div className="flex flex-col gap-0.5">
         <span className="font-medium">{t("gameLabel", { order: game.order })}</span>
         {game.created && <span className="text-xs text-muted-foreground">{t("created")}</span>}

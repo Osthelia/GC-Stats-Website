@@ -112,7 +112,10 @@ export async function getMatchesV2(game: GameSlug, filter: MatchesFilter): Promi
     .limit(filter.perPage)
     .offset((filter.page - 1) * filter.perPage);
 
-  const vetosByMatch = await buildVetosByMatch(game, rows.map((r) => r.id));
+  const vetosByMatch = await buildVetosByMatch(
+    game,
+    rows.map((r) => r.id),
+  );
 
   const data: ApiMatchListEntry[] = rows.map((row) => {
     const teamA = toApiTeamFromJoined(row.teamA);

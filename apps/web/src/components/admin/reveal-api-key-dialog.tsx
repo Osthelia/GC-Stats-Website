@@ -35,9 +35,7 @@ export function RevealApiKeyDialog({ plainKey, onClose }: { plainKey: string | n
           <DialogDescription>{t("revealDescription")}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex items-center gap-2 rounded-md border bg-muted px-3 py-2 font-mono text-sm break-all">
-          {plainKey}
-        </div>
+        <div className="flex items-center gap-2 rounded-md border bg-muted px-3 py-2 font-mono text-sm break-all">{plainKey}</div>
 
         <AdminInfoBar>{t("revealWarning")}</AdminInfoBar>
 

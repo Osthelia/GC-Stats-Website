@@ -14,7 +14,10 @@ describe("TwitterApiIoProvider", () => {
     vi.stubGlobal("fetch", fetchMock);
     const delays: number[] = [];
 
-    const result = await new TwitterApiIoProvider("k", async (ms) => void delays.push(ms)).fetchPage({ handle: "team", since: new Date("2026-06-10T00:00:00Z") }, null);
+    const result = await new TwitterApiIoProvider("k", async (ms) => void delays.push(ms)).fetchPage(
+      { handle: "team", since: new Date("2026-06-10T00:00:00Z") },
+      null,
+    );
 
     expect(result.tweets.map((t) => t.id)).toEqual(["1"]);
     expect(delays).toEqual([5000, 2000]);
@@ -35,7 +38,9 @@ describe("TwitterApiIoProvider", () => {
   it("refuses a handle that could inject search operators", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    await expect(new TwitterApiIoProvider("k", async () => {}).fetchPage({ handle: "team OR from:other", since: new Date() }, null)).rejects.toThrow("Invalid X handle");
+    await expect(new TwitterApiIoProvider("k", async () => {}).fetchPage({ handle: "team OR from:other", since: new Date() }, null)).rejects.toThrow(
+      "Invalid X handle",
+    );
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

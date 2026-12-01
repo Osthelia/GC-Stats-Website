@@ -22,7 +22,6 @@ import { averageScoreRows, championIconMap, gameScoreRows } from "@/lib/league-s
 import type { LeagueSeries } from "@/lib/match-league-games";
 import type { MatchSide } from "@/lib/match-page-data";
 
-
 const ALL_GAMES = "all";
 
 type Props = { series: LeagueSeries; a: MatchSide; b: MatchSide; teamAName: string; teamBName: string };
@@ -35,16 +34,27 @@ export function MatchLeagueGames({ series, a, b, teamAName, teamBName }: Props) 
 
   const iconByChampion = useMemo(() => championIconMap(games), [games]);
   const teamName = (entrantId: number | null) => (entrantId === a.entrantId ? teamAName : entrantId === b.entrantId ? teamBName : null);
-  const teamTag = (entrantId: number | null) => (entrantId === a.entrantId ? (a.shortName ?? teamAName) : entrantId === b.entrantId ? (b.shortName ?? teamBName) : null);
+  const teamTag = (entrantId: number | null) =>
+    entrantId === a.entrantId ? (a.shortName ?? teamAName) : entrantId === b.entrantId ? (b.shortName ?? teamBName) : null;
   const active = activeId === ALL_GAMES ? null : (games.find((g) => g.id === activeId) ?? null);
 
   if (games.length === 0) return <p className="py-10 text-center text-lg font-semibold text-neutral-500">{t("noGames")}</p>;
 
   return (
     <div>
-      <div className="no-scrollbar mb-10 flex snap-x flex-nowrap gap-2.5 overflow-x-auto md:flex-wrap md:justify-center md:overflow-visible" role="tablist" aria-label={t("games")}>
+      <div
+        className="no-scrollbar mb-10 flex snap-x flex-nowrap gap-2.5 overflow-x-auto md:flex-wrap md:justify-center md:overflow-visible"
+        role="tablist"
+        aria-label={t("games")}
+      >
         {played.length > 1 && (
-          <button type="button" role="tab" aria-selected={activeId === ALL_GAMES} onClick={() => setActiveId(ALL_GAMES)} className={tabClass(activeId === ALL_GAMES)}>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeId === ALL_GAMES}
+            onClick={() => setActiveId(ALL_GAMES)}
+            className={tabClass(activeId === ALL_GAMES)}
+          >
             {t("allGames")}
           </button>
         )}
@@ -56,7 +66,9 @@ export function MatchLeagueGames({ series, a, b, teamAName, teamBName }: Props) 
               {t("gameTab", { order: game.order })}
               {game.isForfeit && <span className="font-mono text-[9px] opacity-80">{t("forfeit")}</span>}
               {game.isCompleted && winner && (
-                <span className={`rounded-full px-2 py-0.5 font-mono text-[9px] ${isActive ? "bg-black/15" : "bg-black/30 group-hover:bg-black/50"}`}>{winner}</span>
+                <span className={`rounded-full px-2 py-0.5 font-mono text-[9px] ${isActive ? "bg-black/15" : "bg-black/30 group-hover:bg-black/50"}`}>
+                  {winner}
+                </span>
               )}
             </>
           );
@@ -78,17 +90,26 @@ export function MatchLeagueGames({ series, a, b, teamAName, teamBName }: Props) 
 
       {activeId === ALL_GAMES ? (
         <div className="space-y-4">
-          <LeagueScoreboard header={<MatchScoreboardHeader a={a} b={b} teamAName={teamAName} teamBName={teamBName} />} nameA={teamAName} nameB={teamBName} rowsA={averageScoreRows(averages, a.entrantId, iconByChampion)} rowsB={averageScoreRows(averages, b.entrantId, iconByChampion)} />
+          <LeagueScoreboard
+            header={<MatchScoreboardHeader a={a} b={b} teamAName={teamAName} teamBName={teamBName} />}
+            nameA={teamAName}
+            nameB={teamBName}
+            rowsA={averageScoreRows(averages, a.entrantId, iconByChampion)}
+            rowsB={averageScoreRows(averages, b.entrantId, iconByChampion)}
+          />
         </div>
       ) : active ? (
         <div className="space-y-12">
           {active.note && <p className="text-center text-sm text-neutral-400 italic">{active.note}</p>}
 
-
           {active.draft ? (
             <div>
               <p className="mb-4 text-base font-semibold">{t("draft")}</p>
-              <LeagueDraft draft={active.draft} blueName={teamName(active.draft.blueEntrantId) ?? "–"} redName={teamName(otherEntrantOf(active.draft.blueEntrantId, a.entrantId, b.entrantId)) ?? "–"} />
+              <LeagueDraft
+                draft={active.draft}
+                blueName={teamName(active.draft.blueEntrantId) ?? "–"}
+                redName={teamName(otherEntrantOf(active.draft.blueEntrantId, a.entrantId, b.entrantId)) ?? "–"}
+              />
             </div>
           ) : (
             <p className="text-center text-sm text-neutral-500">{t("draftNotSet")}</p>

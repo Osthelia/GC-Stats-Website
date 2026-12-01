@@ -218,7 +218,10 @@ async function writeRows(tx: RecomputeTx, modelId: number, rows: { statRowId: nu
   for (let i = 0; i < rows.length; i += WRITE_BATCH_ROWS) {
     const values = rows
       .slice(i, i + WRITE_BATCH_ROWS)
-      .map(({ statRowId, result }) => sql`(${statRowId}::bigint, ${result.rating}::real, ${result.rounds}::int, ${JSON.stringify(storedRatingDetails(result))}::jsonb)`);
+      .map(
+        ({ statRowId, result }) =>
+          sql`(${statRowId}::bigint, ${result.rating}::real, ${result.rounds}::int, ${JSON.stringify(storedRatingDetails(result))}::jsonb)`,
+      );
     await tx.execute(sql`
       update ${mapPlayerStats} as m
       set rating = v.rating, rating_rounds = v.rounds, rating_components = v.components, rating_model_id = ${modelId}

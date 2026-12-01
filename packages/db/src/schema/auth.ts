@@ -20,7 +20,9 @@ type AdapterAccountType = "oauth" | "oidc" | "email" | "webauthn";
 // table in this schema keeps bigserial/bigint ids; only FKs pointing at
 // users.id follow suit (see people.ts `people.userId`, content.ts).
 export const users = pgTable("users", {
-  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
   name: text("name"),
   // Nullable at the DB level: Auth.js's adapter `createUser` (OAuth/WebAuthn
   // first sign-in) only ever inserts id/name/email/emailVerified/image — a
@@ -77,7 +79,9 @@ export const users = pgTable("users", {
 export const accounts = pgTable(
   "accounts",
   {
-    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
     type: text("type").$type<AdapterAccountType>().notNull(),
     provider: text("provider").notNull(),
     providerAccountId: text("provider_account_id").notNull(),
@@ -90,11 +94,13 @@ export const accounts = pgTable(
     id_token: text("id_token"),
     session_state: text("session_state"),
   },
-  (t) => [primaryKey({ columns: [t.provider, t.providerAccountId] })]
+  (t) => [primaryKey({ columns: [t.provider, t.providerAccountId] })],
 );
 export const sessions = pgTable("sessions", {
   sessionToken: text("session_token").primaryKey(),
-  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
   expires: timestamp("expires", { withTimezone: true }).notNull(),
 });
 export const verificationTokens = pgTable(
@@ -104,7 +110,7 @@ export const verificationTokens = pgTable(
     token: text("token").notNull(),
     expires: timestamp("expires", { withTimezone: true }).notNull(),
   },
-  (t) => [primaryKey({ columns: [t.identifier, t.token] })]
+  (t) => [primaryKey({ columns: [t.identifier, t.token] })],
 );
 // WebAuthn/passkeys — shape required by Auth.js's `authenticatorsTable`
 // adapter option, used by next-auth/providers/webauthn.
@@ -112,7 +118,9 @@ export const authenticators = pgTable(
   "authenticators",
   {
     credentialID: text("credential_id").notNull().unique(),
-    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
     providerAccountId: text("provider_account_id").notNull(),
     credentialPublicKey: text("credential_public_key").notNull(),
     counter: integer("counter").notNull(),
@@ -123,7 +131,7 @@ export const authenticators = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
   },
-  (t) => [primaryKey({ columns: [t.userId, t.credentialID] })]
+  (t) => [primaryKey({ columns: [t.userId, t.credentialID] })],
 );
 // --- RBAC ---------------------------------------------------------------
 // Replaces Spatie Permission's team-scoped model + its `GLOBAL_ID` sentinel
@@ -139,24 +147,40 @@ export const permissions = pgTable("permissions", {
   name: text("name").notNull().unique(),
   guard: text("guard").notNull().default("web"),
 });
-export const rolePermissions = pgTable("role_permissions", {
-  roleId: bigint("role_id", { mode: "number" }).notNull().references(() => roles.id, { onDelete: "cascade" }),
-  permissionId: bigint("permission_id", { mode: "number" }).notNull().references(() => permissions.id, { onDelete: "cascade" }),
-}, (t) => [primaryKey({ columns: [t.roleId, t.permissionId] })]);
-export const userRoles = pgTable("user_roles", {
-  // Plain bigserial PK instead of a (userId, roleId, scopeId) composite:
-  // Postgres implicitly forces NOT NULL on every column of a primary key,
-  // which would make scopeId=null (the global-role case) impossible to
-  // store. Dedup is enforced instead by the unique index below, which uses
-  // NULLS NOT DISTINCT so two global (scopeId=null) rows for the same
-  // user+role still collide like a normal composite PK would.
-  id: bigserial("id", { mode: "number" }).primaryKey(),
-  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-  roleId: bigint("role_id", { mode: "number" }).notNull().references(() => roles.id, { onDelete: "cascade" }),
-  scopeId: bigint("scope_id", { mode: "number" }), // team_id or publisher_id per roles.scopeType; null when scopeType='global'
-  // Game this assignment is limited to (game content permissions only); null = every game.
-  game: text("game"),
-}, (t) => [unique("user_roles_user_role_scope_unique").on(t.userId, t.roleId, t.scopeId, t.game).nullsNotDistinct()]);
+export const rolePermissions = pgTable(
+  "role_permissions",
+  {
+    roleId: bigint("role_id", { mode: "number" })
+      .notNull()
+      .references(() => roles.id, { onDelete: "cascade" }),
+    permissionId: bigint("permission_id", { mode: "number" })
+      .notNull()
+      .references(() => permissions.id, { onDelete: "cascade" }),
+  },
+  (t) => [primaryKey({ columns: [t.roleId, t.permissionId] })],
+);
+export const userRoles = pgTable(
+  "user_roles",
+  {
+    // Plain bigserial PK instead of a (userId, roleId, scopeId) composite:
+    // Postgres implicitly forces NOT NULL on every column of a primary key,
+    // which would make scopeId=null (the global-role case) impossible to
+    // store. Dedup is enforced instead by the unique index below, which uses
+    // NULLS NOT DISTINCT so two global (scopeId=null) rows for the same
+    // user+role still collide like a normal composite PK would.
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    roleId: bigint("role_id", { mode: "number" })
+      .notNull()
+      .references(() => roles.id, { onDelete: "cascade" }),
+    scopeId: bigint("scope_id", { mode: "number" }), // team_id or publisher_id per roles.scopeType; null when scopeType='global'
+    // Game this assignment is limited to (game content permissions only); null = every game.
+    game: text("game"),
+  },
+  (t) => [unique("user_roles_user_role_scope_unique").on(t.userId, t.roleId, t.scopeId, t.game).nullsNotDistinct()],
+);
 
 // Owner is exactly one of userId (a personal key, /admin/api-keys) or
 // organizationId (an org-scoped key, /dashboard/{id}/api-keys) — CHECK
@@ -183,7 +207,9 @@ export const apiKeys = pgTable("api_key", {
 });
 export const apiKeyReveals = pgTable("api_key_reveals", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
-  apiKeyId: bigint("api_key_id", { mode: "number" }).notNull().references(() => apiKeys.id, { onDelete: "cascade" }),
+  apiKeyId: bigint("api_key_id", { mode: "number" })
+    .notNull()
+    .references(() => apiKeys.id, { onDelete: "cascade" }),
   token: text("token").notNull().unique(),
   keyValueEncrypted: text("key_value_encrypted").notNull(),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),

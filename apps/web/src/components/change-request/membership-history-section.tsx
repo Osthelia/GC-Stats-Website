@@ -40,7 +40,16 @@ export type MembershipEntryView = {
   lanes: LeagueRole[];
 };
 
-type MembershipFields = { role: string; since: string; until: string; hasLeft: boolean; inactiveSince: string; joinSource: string; leftSource: string; lanes: LeagueRole[] };
+type MembershipFields = {
+  role: string;
+  since: string;
+  until: string;
+  hasLeft: boolean;
+  inactiveSince: string;
+  joinSource: string;
+  leftSource: string;
+  lanes: LeagueRole[];
+};
 type EditState = MembershipFields & { deleted: boolean };
 type AddDraft = MembershipFields & { uid: number; entity: { id: number; label: string } | null };
 
@@ -74,8 +83,21 @@ export function MembershipHistorySection({
 
   const [edits, setEdits] = useState<Record<number, EditState>>(() =>
     Object.fromEntries(
-      entries.map((e) => [e.membershipId, { role: e.role, since: e.since ?? today(), until: e.until ?? "", hasLeft: !e.isCurrent, inactiveSince: e.inactiveSince ?? "", joinSource: e.joinSource ?? "", leftSource: e.leftSource ?? "", lanes: e.lanes, deleted: false }])
-    )
+      entries.map((e) => [
+        e.membershipId,
+        {
+          role: e.role,
+          since: e.since ?? today(),
+          until: e.until ?? "",
+          hasLeft: !e.isCurrent,
+          inactiveSince: e.inactiveSince ?? "",
+          joinSource: e.joinSource ?? "",
+          leftSource: e.leftSource ?? "",
+          lanes: e.lanes,
+          deleted: false,
+        },
+      ]),
+    ),
   );
   const [additions, setAdditions] = useState<AddDraft[]>([]);
   const nextAddUid = useRef(0);
@@ -142,7 +164,21 @@ export function MembershipHistorySection({
 
   function addRow() {
     if (additions.length >= MAX_MEMBERSHIP_ADDITIONS) return;
-    const next = [...additions, { uid: nextAddUid.current++, entity: null, role: "player", since: today(), until: "", hasLeft: false, inactiveSince: "", joinSource: "", leftSource: "", lanes: [] }];
+    const next = [
+      ...additions,
+      {
+        uid: nextAddUid.current++,
+        entity: null,
+        role: "player",
+        since: today(),
+        until: "",
+        hasLeft: false,
+        inactiveSince: "",
+        joinSource: "",
+        leftSource: "",
+        lanes: [],
+      },
+    ];
     setAdditions(next);
   }
 
@@ -168,25 +204,56 @@ export function MembershipHistorySection({
         {gameHasLanes(game) && roleHasLanes(value.role) && <PublicLanePicker lanes={value.lanes} onChange={(lanes) => update({ lanes })} />}
         <div className="grid grid-cols-2 gap-1.5">
           <input type="date" value={value.since} onChange={(e) => update({ since: e.target.value })} className={inputClass} />
-          <input type="date" value={value.until} disabled={!value.hasLeft} onChange={(e) => update({ until: e.target.value })} aria-label={t("untilLabel")} className={`${inputClass} disabled:opacity-40`} />
+          <input
+            type="date"
+            value={value.until}
+            disabled={!value.hasLeft}
+            onChange={(e) => update({ until: e.target.value })}
+            aria-label={t("untilLabel")}
+            className={`${inputClass} disabled:opacity-40`}
+          />
         </div>
         <label className="flex items-center gap-2 text-[12.5px] text-neutral-300">
           <input
             type="checkbox"
             checked={value.hasLeft}
-            onChange={(e) => update({ hasLeft: e.target.checked, until: e.target.checked ? value.until : "", leftSource: e.target.checked ? value.leftSource : "" })}
+            onChange={(e) =>
+              update({ hasLeft: e.target.checked, until: e.target.checked ? value.until : "", leftSource: e.target.checked ? value.leftSource : "" })
+            }
             className="h-4 w-4 accent-[#e4ae22]"
           />
           {t("hasLeft")}
         </label>
-        <input type="date" value={value.inactiveSince} onChange={(e) => update({ inactiveSince: e.target.value })} placeholder={t("inactiveSince")} className={inputClass} />
+        <input
+          type="date"
+          value={value.inactiveSince}
+          onChange={(e) => update({ inactiveSince: e.target.value })}
+          placeholder={t("inactiveSince")}
+          className={inputClass}
+        />
         <PublicRosterSourceField kind="join" value={value.joinSource} onChange={(v) => update({ joinSource: v })} />
         {value.hasLeft && <PublicRosterSourceField kind="left" value={value.leftSource} onChange={(v) => update({ leftSource: v })} />}
       </div>
     );
   }
 
-  function renderCard({ key, role, inactiveSince, dimmed, header, body, action }: { key: string; role: string; inactiveSince: string; dimmed: boolean; header: ReactNode; body: ReactNode; action: ReactNode }) {
+  function renderCard({
+    key,
+    role,
+    inactiveSince,
+    dimmed,
+    header,
+    body,
+    action,
+  }: {
+    key: string;
+    role: string;
+    inactiveSince: string;
+    dimmed: boolean;
+    header: ReactNode;
+    body: ReactNode;
+    action: ReactNode;
+  }) {
     const styles = rosterRoleStyles(role, !!inactiveSince);
     return (
       <div key={key} className={`flex flex-col rounded-lg border border-neutral-800 ${dimmed ? "opacity-40" : ""}`}>
@@ -212,7 +279,9 @@ export function MembershipHistorySection({
       dimmed: edit.deleted,
       header: (
         <div className="flex items-center gap-2.5">
-          <div className={`flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-black ${styles.badgeBg} ${styles.badgeText}`}>{initial}</div>
+          <div className={`flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-black ${styles.badgeBg} ${styles.badgeText}`}>
+            {initial}
+          </div>
           <div className="flex min-w-0 flex-col gap-0.5">
             <div className="flex min-w-0 items-center gap-1.5 truncate text-[13.5px] font-semibold text-neutral-100">
               <CountryBadge code={entry.countryCode} secondaryCode={entry.secondaryCountryCode} />
@@ -253,7 +322,11 @@ export function MembershipHistorySection({
       ),
       body: renderFields(draft, (patch) => updateAddition(index, patch)),
       action: (
-        <button type="button" onClick={() => removeAddition(index)} className="self-start text-[12px] text-[#e08585] underline hover:text-[#f0a0a0] active:text-[#c06060]">
+        <button
+          type="button"
+          onClick={() => removeAddition(index)}
+          className="self-start text-[12px] text-[#e08585] underline hover:text-[#f0a0a0] active:text-[#c06060]"
+        >
           {t("remove")}
         </button>
       ),

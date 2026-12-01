@@ -80,7 +80,11 @@ export async function tryStoreLogoPair(entityType: LogoEntityType, buffer: Buffe
 }
 
 /** Same as replaceLogoFiles, but returns the failure cause instead of throwing. */
-export async function tryReplaceLogoFiles(entityType: LogoEntityType, id: string, buffer: Buffer): Promise<{ ok: true } | { ok: false; error: StoreLogoError }> {
+export async function tryReplaceLogoFiles(
+  entityType: LogoEntityType,
+  id: string,
+  buffer: Buffer,
+): Promise<{ ok: true } | { ok: false; error: StoreLogoError }> {
   let encoded: { full: Buffer; thumb: Buffer };
   try {
     encoded = await encodePair(buffer);
@@ -116,10 +120,7 @@ export async function storeLogoPair(entityType: LogoEntityType, buffer: Buffer):
 /** Overwrites the image bytes of an existing logo row in place (same uuid, same keys) — used when editing a logo entry rather than creating a new one. */
 export async function replaceLogoFiles(entityType: LogoEntityType, id: string, buffer: Buffer): Promise<void> {
   const { full, thumb } = await encodePair(buffer);
-  await Promise.all([
-    putObject(logoKey(entityType, id, "full"), full, "image/webp"),
-    putObject(logoKey(entityType, id, "200x200"), thumb, "image/webp"),
-  ]);
+  await Promise.all([putObject(logoKey(entityType, id, "full"), full, "image/webp"), putObject(logoKey(entityType, id, "200x200"), thumb, "image/webp")]);
 }
 
 export async function deleteLogoFiles(entityType: LogoEntityType, id: string): Promise<void> {

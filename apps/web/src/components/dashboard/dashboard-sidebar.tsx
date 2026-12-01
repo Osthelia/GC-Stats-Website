@@ -84,7 +84,13 @@ function NavGroup({ groupKey, label, children }: { groupKey: string; label: stri
         <span>{label}</span>
         <ChevronDown className={cn("size-3.5 shrink-0 transition-transform duration-200", !open && "-rotate-90")} />
       </button>
-      <div className={cn("grid transition-[grid-template-rows] duration-200 ease-linear", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]", "group-data-[collapsible=icon]:grid-rows-[1fr]")}>
+      <div
+        className={cn(
+          "grid transition-[grid-template-rows] duration-200 ease-linear",
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          "group-data-[collapsible=icon]:grid-rows-[1fr]",
+        )}
+      >
         <div className="overflow-hidden">
           <SidebarGroupContent>{children}</SidebarGroupContent>
         </div>
@@ -116,10 +122,17 @@ export function DashboardSidebar({ organizations, isAuthorAdmin = false }: { org
   const activeOrg = organizations.find((o) => o.organizationId === activeOrgId) ?? null;
 
   const routeGame = useRouteGame();
-  const canSee = (item: DashboardNavItem) => !!activeOrg && !(item.vetoOnly && routeGame && !gameHasVeto(routeGame)) && (!item.ownerOnly || activeOrg.isOwner) && (!item.permission || activeOrg.permissions.includes(item.permission)) && !(item.hiddenForTeamLinked && activeOrg.isTeamLinked);
+  const canSee = (item: DashboardNavItem) =>
+    !!activeOrg &&
+    !(item.vetoOnly && routeGame && !gameHasVeto(routeGame)) &&
+    (!item.ownerOnly || activeOrg.isOwner) &&
+    (!item.permission || activeOrg.permissions.includes(item.permission)) &&
+    !(item.hiddenForTeamLinked && activeOrg.isTeamLinked);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  const visibleGroups = activeOrg ? DASHBOARD_ORG_NAV_GROUPS.map((group) => ({ ...group, items: group.items.filter(canSee) })).filter((group) => group.items.length > 0) : [];
+  const visibleGroups = activeOrg
+    ? DASHBOARD_ORG_NAV_GROUPS.map((group) => ({ ...group, items: group.items.filter(canSee) })).filter((group) => group.items.length > 0)
+    : [];
 
   return (
     <Sidebar collapsible="icon">
@@ -136,7 +149,11 @@ export function DashboardSidebar({ organizations, isAuthorAdmin = false }: { org
             <SidebarGroupContent>
               <SidebarMenu className="gap-1.5">
                 <SidebarMenuItem>
-                  <SidebarMenuButton isActive={isDashboardPathIn(pathname, DASHBOARD_ALL_ORGANIZATIONS_HREF)} tooltip={t("allOrganizations")} render={<Link href={DASHBOARD_ALL_ORGANIZATIONS_HREF} />}>
+                  <SidebarMenuButton
+                    isActive={isDashboardPathIn(pathname, DASHBOARD_ALL_ORGANIZATIONS_HREF)}
+                    tooltip={t("allOrganizations")}
+                    render={<Link href={DASHBOARD_ALL_ORGANIZATIONS_HREF} />}
+                  >
                     <Building2 className="size-3.5" />
                     <span>{t("allOrganizations")}</span>
                   </SidebarMenuButton>
@@ -152,7 +169,11 @@ export function DashboardSidebar({ organizations, isAuthorAdmin = false }: { org
               <SidebarMenu className="gap-1.5">
                 {individualSpace.items.map((item) => (
                   <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton isActive={item.exact ? pathname === item.href : isActive(item.href)} tooltip={t(item.labelKey)} render={<Link href={item.href} />}>
+                    <SidebarMenuButton
+                      isActive={item.exact ? pathname === item.href : isActive(item.href)}
+                      tooltip={t(item.labelKey)}
+                      render={<Link href={item.href} />}
+                    >
                       <item.icon className="size-3.5" />
                       <span>{t(item.labelKey)}</span>
                     </SidebarMenuButton>

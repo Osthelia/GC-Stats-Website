@@ -99,7 +99,10 @@ function SideRow({
         </span>
       </span>
       {score !== null && (
-        <span className="font-mono text-[12.5px] tabular-nums" style={{ fontWeight: isWinner ? 800 : 500, color: isWinner ? GOLD : "var(--gcs-text-tertiary)" }}>
+        <span
+          className="font-mono text-[12.5px] tabular-nums"
+          style={{ fontWeight: isWinner ? 800 : 500, color: isWinner ? GOLD : "var(--gcs-text-tertiary)" }}
+        >
           {formatSideScore(score, entrantId)}
         </span>
       )}
@@ -112,9 +115,7 @@ export function BracketMatchNode({ data }: NodeProps & { data: BracketMatchNodeD
 
   const action = useBracketMatchAction();
   const className = `nodrag nopan block w-56 overflow-hidden rounded-lg border transition-colors duration-150 hover:shadow-lg ${live ? "" : "border-neutral-800 hover:border-[#e4ae22]/50"}`;
-  const style = live
-    ? { background: "var(--gcs-surface-3)", borderColor: RED }
-    : { background: "var(--gcs-surface-3)" };
+  const style = live ? { background: "var(--gcs-surface-3)", borderColor: RED } : { background: "var(--gcs-surface-3)" };
 
   const content = (
     <>
@@ -122,7 +123,9 @@ export function BracketMatchNode({ data }: NodeProps & { data: BracketMatchNodeD
       <Handle type="target" position={Position.Left} id="b" style={{ top: CENTER_Y, background: "transparent", border: "none" }} />
 
       <div className="flex items-center justify-between gap-2 border-b border-neutral-800 bg-black/20 px-2.5" style={{ height: HEADER_HEIGHT }}>
-        <span className="truncate text-[10px] font-semibold tracking-wide text-neutral-500 uppercase">{data.label ?? `${data.containerName} · R${data.round}`}</span>
+        <span className="truncate text-[10px] font-semibold tracking-wide text-neutral-500 uppercase">
+          {data.label ?? `${data.containerName} · R${data.round}`}
+        </span>
         {live && (
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ background: RED }} />
@@ -132,8 +135,26 @@ export function BracketMatchNode({ data }: NodeProps & { data: BracketMatchNodeD
       </div>
 
       <div className="divide-y divide-neutral-800/70">
-        <SideRow entrantId={data.entrantAId} name={data.entrantAName} logoUrl={data.entrantALogoUrl} logoUrlLight={data.entrantALogoUrlLight} score={data.scoreA} isWinner={data.winnerSide === "a"} isLoser={data.winnerSide === "b"} tbdLabel={data.tbdLabel} />
-        <SideRow entrantId={data.entrantBId} name={data.entrantBName} logoUrl={data.entrantBLogoUrl} logoUrlLight={data.entrantBLogoUrlLight} score={data.scoreB} isWinner={data.winnerSide === "b"} isLoser={data.winnerSide === "a"} tbdLabel={data.tbdLabel} />
+        <SideRow
+          entrantId={data.entrantAId}
+          name={data.entrantAName}
+          logoUrl={data.entrantALogoUrl}
+          logoUrlLight={data.entrantALogoUrlLight}
+          score={data.scoreA}
+          isWinner={data.winnerSide === "a"}
+          isLoser={data.winnerSide === "b"}
+          tbdLabel={data.tbdLabel}
+        />
+        <SideRow
+          entrantId={data.entrantBId}
+          name={data.entrantBName}
+          logoUrl={data.entrantBLogoUrl}
+          logoUrlLight={data.entrantBLogoUrlLight}
+          score={data.scoreB}
+          isWinner={data.winnerSide === "b"}
+          isLoser={data.winnerSide === "a"}
+          tbdLabel={data.tbdLabel}
+        />
       </div>
 
       {/* Both outgoing edges (winner/loser) leave from the exact same point

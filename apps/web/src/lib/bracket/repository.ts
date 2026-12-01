@@ -40,8 +40,9 @@ export type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0] | typeof db
  * resolve `stage_qualifications`/further wiring afterward.
  */
 export async function persistGeneratedGraph(
-  game: GameSlug, containerIdMap: Record<string, number>,
-  graph: BracketGraph
+  game: GameSlug,
+  containerIdMap: Record<string, number>,
+  graph: BracketGraph,
 ): Promise<{ matchIdMap: Map<string, number> }> {
   const { matches, bracketEdges, matchSeeds } = gameTables(game);
   return db.transaction(async (tx) => {
@@ -76,7 +77,7 @@ export async function persistGeneratedGraph(
           fromResult: edge.fromResult,
           toMatchId: mustResolve(matchIdMap, edge.toMatchId),
           toSlot: edge.toSlot,
-        }))
+        })),
       );
     }
 
@@ -86,7 +87,7 @@ export async function persistGeneratedGraph(
         slot: seed.slot,
         sourceType: seed.source.type,
         sourceRef: remapSeedSourceRef(seed.source, containerIdMap),
-      }))
+      })),
     );
     if (seedRows.length > 0) {
       await tx.insert(matchSeeds).values(seedRows);
@@ -134,9 +135,7 @@ export interface HydratedMatch {
  * current state of every match those edges point to. Real DB ids are
  * stringified for the pure engine functions (which only know string ids).
  */
-export async function hydrateOutgoingSubgraph(
-  game: GameSlug, matchId: number
-): Promise<{ outgoingEdges: BracketEdge[]; downstreamMatches: MatchNode[] }> {
+export async function hydrateOutgoingSubgraph(game: GameSlug, matchId: number): Promise<{ outgoingEdges: BracketEdge[]; downstreamMatches: MatchNode[] }> {
   const { matches, bracketEdges } = gameTables(game);
   const edgeRows = await db.select().from(bracketEdges).where(eq(bracketEdges.fromMatchId, matchId));
   if (edgeRows.length === 0) {
@@ -176,13 +175,17 @@ export async function hydrateOutgoingSubgraph(
  * goes live.
  */
 export async function applyDownstreamPatches(
-  game: GameSlug, tx: Tx,
-  patches: { matchId: string; slot: "a" | "b"; entrantId: string; becomesReady: boolean }[]
+  game: GameSlug,
+  tx: Tx,
+  patches: { matchId: string; slot: "a" | "b"; entrantId: string; becomesReady: boolean }[],
 ): Promise<void> {
   const { matches } = gameTables(game);
   for (const patch of patches) {
     const column = patch.slot === "a" ? { entrantAId: Number(patch.entrantId) } : { entrantBId: Number(patch.entrantId) };
-    await tx.update(matches).set(column).where(eq(matches.id, Number(patch.matchId)));
+    await tx
+      .update(matches)
+      .set(column)
+      .where(eq(matches.id, Number(patch.matchId)));
   }
 }
 
@@ -211,8 +214,8 @@ export async function findGroupRankSeeds(game: GameSlug, tx: Tx, containerId: nu
       and(
         eq(matchSeeds.sourceType, "group_rank"),
         sql`(${matchSeeds.sourceRef}->>'containerId')::int = ${containerId}`,
-        sql`(${matchSeeds.sourceRef}->>'rank')::int = ${rank}`
-      )
+        sql`(${matchSeeds.sourceRef}->>'rank')::int = ${rank}`,
+      ),
     );
 }
 
@@ -223,12 +226,7 @@ export async function findQualificationSeeds(game: GameSlug, tx: Tx, qualificati
   return tx
     .select()
     .from(matchSeeds)
-    .where(
-      and(
-        eq(matchSeeds.sourceType, "qualification"),
-        sql`(${matchSeeds.sourceRef}->>'qualificationId')::int = ${qualificationId}`
-      )
-    );
+    .where(and(eq(matchSeeds.sourceType, "qualification"), sql`(${matchSeeds.sourceRef}->>'qualificationId')::int = ${qualificationId}`));
 }
 
 /** Fills one slot of a match from a resolved seed (group rank or
@@ -237,7 +235,10 @@ export async function findQualificationSeeds(game: GameSlug, tx: Tx, qualificati
 export async function fillMatchSlotFromSeed(game: GameSlug, tx: Tx, matchId: number, slot: "a" | "b", entrantId: number): Promise<void> {
   const { matches } = gameTables(game);
   const [column, value] = slot === "a" ? [matches.entrantAId, { entrantAId: entrantId }] : [matches.entrantBId, { entrantBId: entrantId }];
-  await tx.update(matches).set(value).where(and(eq(matches.id, matchId), isNull(column)));
+  await tx
+    .update(matches)
+    .set(value)
+    .where(and(eq(matches.id, matchId), isNull(column)));
 }
 
 /** A map of a series: a Valorant map, or a LoL game (`lol_games`). */

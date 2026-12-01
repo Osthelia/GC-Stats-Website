@@ -23,7 +23,9 @@ export async function UserBadges({ pronouns, fanTeam, size = "md" }: { pronouns:
 
   return (
     <span className="flex flex-wrap items-center gap-1.5">
-      {pronounLabel && <span className={`rounded-md border border-neutral-800 bg-white/5 ${pill} font-bold tracking-[0.04em] text-neutral-400 uppercase`}>{pronounLabel}</span>}
+      {pronounLabel && (
+        <span className={`rounded-md border border-neutral-800 bg-white/5 ${pill} font-bold tracking-[0.04em] text-neutral-400 uppercase`}>{pronounLabel}</span>
+      )}
       {fanTeam && (
         <Link
           href={`/team/${fanTeam.id}/${slugify(fanTeam.name)}`}

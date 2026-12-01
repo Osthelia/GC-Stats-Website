@@ -122,14 +122,29 @@ export function ListFilterDropdown({
         aria-haspopup="listbox"
         className="flex min-w-[150px] items-center justify-between gap-3 rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-3 transition-colors hover:border-[#e4ae22]/30 hover:bg-[var(--gcs-hover)]"
       >
-        <span className={`text-[10px] font-black tracking-widest uppercase ${activeLabel ? "text-[#e4ae22]" : "text-neutral-500"}`}>{activeLabel ?? defaultLabel}</span>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className={`flex-none text-neutral-500 transition-transform ${open ? "rotate-180" : ""}`}>
+        <span className={`text-[10px] font-black tracking-widest uppercase ${activeLabel ? "text-[#e4ae22]" : "text-neutral-500"}`}>
+          {activeLabel ?? defaultLabel}
+        </span>
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          className={`flex-none text-neutral-500 transition-transform ${open ? "rotate-180" : ""}`}
+        >
           <path d="M6 9l6 6 6-6" />
         </svg>
       </button>
 
       {open && (
-        <div ref={listRef} id={listId} role="listbox" className="absolute z-50 mt-2 max-h-72 w-max min-w-full overflow-y-auto rounded-xl border border-neutral-800 bg-[var(--gcs-surface-2)] shadow-2xl">
+        <div
+          ref={listRef}
+          id={listId}
+          role="listbox"
+          className="absolute z-50 mt-2 max-h-72 w-max min-w-full overflow-y-auto rounded-xl border border-neutral-800 bg-[var(--gcs-surface-2)] shadow-2xl"
+        >
           {search && (
             <div className="sticky top-0 border-b border-neutral-800 bg-[var(--gcs-surface-2)] p-2">
               <input

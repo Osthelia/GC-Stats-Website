@@ -25,7 +25,15 @@ export type PublicApiKeyRow = {
 
 export async function listPublicApiKeys(userId: string): Promise<PublicApiKeyRow[]> {
   const rows = await db
-    .select({ id: apiKeys.id, clientName: apiKeys.clientName, usageDescription: apiKeys.usageDescription, keyHash: apiKeys.keyHash, isActive: apiKeys.isActive, suspendedAt: apiKeys.suspendedAt, createdAt: apiKeys.createdAt })
+    .select({
+      id: apiKeys.id,
+      clientName: apiKeys.clientName,
+      usageDescription: apiKeys.usageDescription,
+      keyHash: apiKeys.keyHash,
+      isActive: apiKeys.isActive,
+      suspendedAt: apiKeys.suspendedAt,
+      createdAt: apiKeys.createdAt,
+    })
     .from(apiKeys)
     .where(and(eq(apiKeys.userId, userId), eq(apiKeys.kind, "public")))
     .orderBy(desc(apiKeys.isActive), desc(apiKeys.createdAt));
@@ -34,11 +42,25 @@ export async function listPublicApiKeys(userId: string): Promise<PublicApiKeyRow
   const counts = await db
     .select({ apiKeyId: apiRequestLog.apiKeyId, total: sql<number>`count(*)::int` })
     .from(apiRequestLog)
-    .where(and(inArray(apiRequestLog.apiKeyId, rows.map((r) => r.id)), gte(apiRequestLog.createdAt, sql`now() - interval '30 days'`)))
+    .where(
+      and(
+        inArray(
+          apiRequestLog.apiKeyId,
+          rows.map((r) => r.id),
+        ),
+        gte(apiRequestLog.createdAt, sql`now() - interval '30 days'`),
+      ),
+    )
     .groupBy(apiRequestLog.apiKeyId);
   const byKey = new Map(counts.map((c) => [c.apiKeyId, c.total]));
 
-  return rows.map(({ keyHash, createdAt, suspendedAt, ...r }) => ({ ...r, suspended: suspendedAt !== null, keyHashPreview: keyHash.slice(0, 10), createdAt: createdAt.toISOString(), requests30d: byKey.get(r.id) ?? 0 }));
+  return rows.map(({ keyHash, createdAt, suspendedAt, ...r }) => ({
+    ...r,
+    suspended: suspendedAt !== null,
+    keyHashPreview: keyHash.slice(0, 10),
+    createdAt: createdAt.toISOString(),
+    requests30d: byKey.get(r.id) ?? 0,
+  }));
 }
 
 /** Active and suspended keys both take a slot, so a suspension cannot be dodged with a new key. */

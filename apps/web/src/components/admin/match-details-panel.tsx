@@ -40,15 +40,7 @@ type StatusValue = (typeof STATUS_VALUES)[number] | "completed";
  * the same `resolveMatch` (Phase 2) used everywhere else so bracket
  * auto-progression still fires.
  */
-export function MatchForm({
-  match,
-  entrants,
-  canManage,
-}: {
-  match: AdminMatchDetail;
-  entrants: { id: number; displayName: string }[];
-  canManage: boolean;
-}) {
+export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDetail; entrants: { id: number; displayName: string }[]; canManage: boolean }) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.matches");
   const router = useRouter();
@@ -135,7 +127,6 @@ export function MatchForm({
     });
   }
 
-
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between space-y-0">
@@ -177,7 +168,11 @@ export function MatchForm({
           </FormField>
 
           <FormField label={t("fieldStatus")} htmlFor="m-status" required error={detailsErr("status")}>
-            <Select items={Object.fromEntries(statusOptions.map((v) => [v, t(`status.${v}`)]))} value={status} onValueChange={(v) => v && setStatus(v as StatusValue)}>
+            <Select
+              items={Object.fromEntries(statusOptions.map((v) => [v, t(`status.${v}`)]))}
+              value={status}
+              onValueChange={(v) => v && setStatus(v as StatusValue)}
+            >
               <SelectTrigger id="m-status" className="w-full" disabled={!canManage}>
                 <SelectValue />
               </SelectTrigger>
@@ -211,20 +206,49 @@ export function MatchForm({
             error={resultErr("score")}
             hint={!bothEntrantsSet ? t("resultNeedsBothEntrants") : t("scoreForfeitHint")}
           >
-            <Input id="m-score-a" type="number" min={-1} value={scoreA} onChange={(e) => setScoreA(e.target.value)} disabled={scoresDisabled} aria-invalid={!!resultErrors.score} />
+            <Input
+              id="m-score-a"
+              type="number"
+              min={-1}
+              value={scoreA}
+              onChange={(e) => setScoreA(e.target.value)}
+              disabled={scoresDisabled}
+              aria-invalid={!!resultErrors.score}
+            />
           </FormField>
           <FormField label={t("fieldScoreB")} htmlFor="m-score-b" error={resultErr("score")}>
-            <Input id="m-score-b" type="number" min={-1} value={scoreB} onChange={(e) => setScoreB(e.target.value)} disabled={scoresDisabled} aria-invalid={!!resultErrors.score} />
+            <Input
+              id="m-score-b"
+              type="number"
+              min={-1}
+              value={scoreB}
+              onChange={(e) => setScoreB(e.target.value)}
+              disabled={scoresDisabled}
+              aria-invalid={!!resultErrors.score}
+            />
           </FormField>
 
           <div className="md:col-span-2">
             <FormField label={t("fieldScheduledAt")} htmlFor="m-scheduled-at" error={detailsErr("scheduledAt")}>
-              <DateTimeInput id="m-scheduled-at" value={scheduledAt} onChange={setScheduledAt} disabled={!canManage} aria-invalid={!!detailsErrors.scheduledAt} />
+              <DateTimeInput
+                id="m-scheduled-at"
+                value={scheduledAt}
+                onChange={setScheduledAt}
+                disabled={!canManage}
+                aria-invalid={!!detailsErrors.scheduledAt}
+              />
             </FormField>
           </div>
 
           <FormField label={t("fieldPatch")} htmlFor="m-patch" error={detailsErr("patch")}>
-            <Input id="m-patch" placeholder="9.03" value={patch} onChange={(e) => setPatch(e.target.value)} disabled={!canManage} aria-invalid={!!detailsErrors.patch} />
+            <Input
+              id="m-patch"
+              placeholder="9.03"
+              value={patch}
+              onChange={(e) => setPatch(e.target.value)}
+              disabled={!canManage}
+              aria-invalid={!!detailsErrors.patch}
+            />
           </FormField>
           <FormField label={t("fieldLabel")} htmlFor="m-label" error={detailsErr("label")}>
             <Input id="m-label" value={label} onChange={(e) => setLabel(e.target.value)} disabled={!canManage} aria-invalid={!!detailsErrors.label} />

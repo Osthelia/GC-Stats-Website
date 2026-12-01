@@ -35,12 +35,18 @@ export async function listOwnChangeRequests(userId: string, page: number): Promi
     GAMES.map(async (game) => {
       const { changeRequests } = gameTables(game);
       const rows = await db
-        .select({ id: changeRequests.id, subjectType: changeRequests.subjectType, subjectId: changeRequests.subjectId, status: changeRequests.status, createdAt: changeRequests.createdAt })
+        .select({
+          id: changeRequests.id,
+          subjectType: changeRequests.subjectType,
+          subjectId: changeRequests.subjectId,
+          status: changeRequests.status,
+          createdAt: changeRequests.createdAt,
+        })
         .from(changeRequests)
         .where(eq(changeRequests.requestedBy, userId))
         .orderBy(desc(changeRequests.id));
       return rows.map((r) => ({ ...r, game }));
-    })
+    }),
   );
   const all = perGame.flat().sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   const pageRows = all.slice((page - 1) * MY_CHANGE_REQUESTS_PAGE_SIZE, page * MY_CHANGE_REQUESTS_PAGE_SIZE);
@@ -52,8 +58,8 @@ export async function listOwnChangeRequests(userId: string, page: number): Promi
         const ids = pageRows.filter((r) => r.game === game && r.subjectType === type).map((r) => r.subjectId);
         const found = await subjectLabels(game, type, ids);
         for (const [id, label] of found) labels.set(`${game}:${type}:${id}`, label);
-      })
-    )
+      }),
+    ),
   );
 
   return {

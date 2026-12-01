@@ -172,7 +172,13 @@ export function OAuthClientsPanel({ clients, canManage }: { clients: AdminOAuthC
                       <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleToggle(client)}>
                         {client.isActive ? t("deactivateButton") : t("activateButton")}
                       </Button>
-                      <Button variant="outline" size="sm" disabled={isPending} onClick={() => setDeleting(client)} className="text-destructive hover:text-destructive">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={isPending}
+                        onClick={() => setDeleting(client)}
+                        className="text-destructive hover:text-destructive"
+                      >
                         {t("deleteButton")}
                       </Button>
                     </div>

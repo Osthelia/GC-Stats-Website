@@ -35,7 +35,18 @@ describe("areRoundsLogical", () => {
     roundNum,
     winningTeam: "Red",
     roundResultCode: "Elimination",
-    playerStats: [{ puuid: "a", kills: Array.from({ length: kills }, () => ({ killer: "a", victim: "b", finishingDamage: { damageType: "Weapon" }, assistants: [], timeSinceRoundStartMillis: 1 })) }],
+    playerStats: [
+      {
+        puuid: "a",
+        kills: Array.from({ length: kills }, () => ({
+          killer: "a",
+          victim: "b",
+          finishingDamage: { damageType: "Weapon" },
+          assistants: [],
+          timeSinceRoundStartMillis: 1,
+        })),
+      },
+    ],
   });
   const match = (rounds: object[], won: number) => ({ roundResults: rounds, teams: [{ teamId: "Red", roundsWon: won }] }) as unknown as RiotMatchDto;
 
@@ -86,7 +97,8 @@ describe("isSaneRoster", () => {
 });
 
 describe("decideOutcome", () => {
-  const checks = (...failed: CheckResult["id"][]) => (["mapName", "score", "timing", "players", "knownPlayers"] as const).map((id) => ({ id, passed: !failed.includes(id) }));
+  const checks = (...failed: CheckResult["id"][]) =>
+    (["mapName", "score", "timing", "players", "knownPlayers"] as const).map((id) => ({ id, passed: !failed.includes(id) }));
   const players = { passed: true, a: 5, b: 5, hasReference: true };
 
   it("imports a game passing everything", () => {

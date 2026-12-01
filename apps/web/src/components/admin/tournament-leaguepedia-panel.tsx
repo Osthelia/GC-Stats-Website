@@ -72,10 +72,17 @@ export function TournamentLeaguepediaPanel({ tournamentId, status, canManage }: 
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button onClick={() => run(startSaving, () => saveLeaguepediaBasePage(tournamentId, basePage))} disabled={!canManage || isPending || basePage.trim() === ""}>
+          <Button
+            onClick={() => run(startSaving, () => saveLeaguepediaBasePage(tournamentId, basePage))}
+            disabled={!canManage || isPending || basePage.trim() === ""}
+          >
             {isSaving ? t("saving") : t("save")}
           </Button>
-          <Button variant="outline" onClick={() => run(startRefreshing, () => refreshLeaguepediaGameList(tournamentId))} disabled={!canManage || isPending || !status.overviewPage || isGameListOnCooldown(status.gamesFetchedAt)}>
+          <Button
+            variant="outline"
+            onClick={() => run(startRefreshing, () => refreshLeaguepediaGameList(tournamentId))}
+            disabled={!canManage || isPending || !status.overviewPage || isGameListOnCooldown(status.gamesFetchedAt)}
+          >
             {isRefreshing ? <Loader2Icon className="animate-spin" /> : null}
             {t("refresh")}
           </Button>

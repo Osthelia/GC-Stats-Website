@@ -64,7 +64,8 @@ export async function searchTeamsByName(game: GameSlug, query: string): Promise<
 
   const logos = await getLogoUrlsBatch(
     "team",
-    rows.map((r) => r.id), game
+    rows.map((r) => r.id),
+    game,
   );
   return rows.map((row) => ({ ...toApiTeam(row), logo: logos.get(row.id) ?? null }));
 }
@@ -203,10 +204,20 @@ function emptyEcoTally(): EcoTally {
 }
 
 type MapSideTally = { atkPlayed: number; atkWon: number; defPlayed: number; defWon: number };
-type MapNameAgg = MapSideTally & { mapName: string; timesPlayed: number; wins: number; eco: EcoTally; comps: Map<string, MapSideTally & { timesPlayed: number; wins: number }> };
+type MapNameAgg = MapSideTally & {
+  mapName: string;
+  timesPlayed: number;
+  wins: number;
+  eco: EcoTally;
+  comps: Map<string, MapSideTally & { timesPlayed: number; wins: number }>;
+};
 
 /** Maps played by the team (winrate + atk/def winrate), with the comps played on each map nested inside. */
-export async function getTeamMaps(game: GameSlug, teamId: number, filter: MapsFilter & { roundName?: string; stageId?: number }): Promise<ApiTeamMapEntry[] | null> {
+export async function getTeamMaps(
+  game: GameSlug,
+  teamId: number,
+  filter: MapsFilter & { roundName?: string; stageId?: number },
+): Promise<ApiTeamMapEntry[] | null> {
   const { matches, stageContainers, stages } = gameTables(game);
   const { maps, mapPlayerStats, mapTeamRoundSummary, mapRoundsRaw, mapRoundPlayerLoadoutsRaw } = valorantTablesOf(game);
   if (!(await teamExists(game, teamId))) return null;
@@ -238,7 +249,12 @@ export async function getTeamMaps(game: GameSlug, teamId: number, filter: MapsFi
 
   const [sideRows, compRows, rounds] = await Promise.all([
     db
-      .select({ mapId: mapTeamRoundSummary.mapId, side: mapTeamRoundSummary.side, roundsPlayed: mapTeamRoundSummary.roundsPlayed, roundsWon: mapTeamRoundSummary.roundsWon })
+      .select({
+        mapId: mapTeamRoundSummary.mapId,
+        side: mapTeamRoundSummary.side,
+        roundsPlayed: mapTeamRoundSummary.roundsPlayed,
+        roundsWon: mapTeamRoundSummary.roundsWon,
+      })
       .from(mapTeamRoundSummary)
       .where(and(inArray(mapTeamRoundSummary.mapId, mapIds), inArray(mapTeamRoundSummary.entrantId, entrantIds))),
     db
@@ -254,7 +270,11 @@ export async function getTeamMaps(game: GameSlug, teamId: number, filter: MapsFi
   const roundIds = rounds.map((r) => r.id);
   const loadouts = roundIds.length
     ? await db
-        .select({ mapRoundId: mapRoundPlayerLoadoutsRaw.mapRoundId, entrantId: mapRoundPlayerLoadoutsRaw.entrantId, loadoutValue: mapRoundPlayerLoadoutsRaw.loadoutValue })
+        .select({
+          mapRoundId: mapRoundPlayerLoadoutsRaw.mapRoundId,
+          entrantId: mapRoundPlayerLoadoutsRaw.entrantId,
+          loadoutValue: mapRoundPlayerLoadoutsRaw.loadoutValue,
+        })
         .from(mapRoundPlayerLoadoutsRaw)
         .where(inArray(mapRoundPlayerLoadoutsRaw.mapRoundId, roundIds))
     : [];
@@ -302,7 +322,17 @@ export async function getTeamMaps(game: GameSlug, teamId: number, filter: MapsFi
     const compKey = comp.join(",");
     const ourEntrantId = isEntrantA ? row.entrantAId : row.entrantBId;
 
-    const agg = byMapName.get(mapName) ?? { mapName, timesPlayed: 0, wins: 0, atkPlayed: 0, atkWon: 0, defPlayed: 0, defWon: 0, eco: emptyEcoTally(), comps: new Map() };
+    const agg = byMapName.get(mapName) ?? {
+      mapName,
+      timesPlayed: 0,
+      wins: 0,
+      atkPlayed: 0,
+      atkWon: 0,
+      defPlayed: 0,
+      defWon: 0,
+      eco: emptyEcoTally(),
+      comps: new Map(),
+    };
     agg.timesPlayed += 1;
     if (won) agg.wins += 1;
     agg.atkPlayed += side.atkPlayed;
@@ -448,7 +478,11 @@ export async function getTeamStats(game: GameSlug, teamId: number, filter: Stats
   const entrantIds = await getTeamEntrantIds(game, teamId, filter.tournamentId);
   const scope: EntityScope = { kind: "team", entrantIds };
 
-  const [avg, situations, postPlant] = await Promise.all([fetchAvgStats(game, scope, filter), fetchTeamSituations(entrantIds, filter), fetchTeamPostPlant(entrantIds, filter)]);
+  const [avg, situations, postPlant] = await Promise.all([
+    fetchAvgStats(game, scope, filter),
+    fetchTeamSituations(entrantIds, filter),
+    fetchTeamPostPlant(entrantIds, filter),
+  ]);
 
   return { ...avg, situations, post_plant: postPlant };
 }

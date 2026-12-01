@@ -56,7 +56,6 @@ type MetricsState = {
 };
 
 declare global {
-  // eslint-disable-next-line no-var
   var __gcsOpenDataMetrics: MetricsState | undefined;
 }
 

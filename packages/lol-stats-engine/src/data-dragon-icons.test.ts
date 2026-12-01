@@ -23,7 +23,7 @@ describe("summonersRiftItemIds", () => {
   });
 
   it("drops items without a map list and keys that are not ids", () => {
-    expect(summonersRiftItemIds({ "1001": {}, "x": { maps: { "11": true } } })).toEqual([]);
+    expect(summonersRiftItemIds({ "1001": {}, x: { maps: { "11": true } } })).toEqual([]);
   });
 });
 
@@ -37,7 +37,7 @@ describe("roleQuestItemIds", () => {
       "3869": { name: "Celestial Opposition", tags: ["Lane"], maps: { "11": true } },
       "2049": { name: "Guardian's Amulet", tags: ["Lane"], maps: { "11": false } },
       "9999": { name: "Quest Hat", tags: ["Boots"], maps: { "11": false } },
-      "x": { name: "Quest", tags: ["Lane"] },
+      x: { name: "Quest", tags: ["Lane"] },
     };
     expect(roleQuestItemIds(items)).toEqual(["1090", "1203", "1221"]);
   });

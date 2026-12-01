@@ -73,14 +73,37 @@ function ResultPanel({ url }: { url: string }) {
   );
 }
 
-function WidgetCard({ name, description, previewUrl, noPreviewLabel, configureLabel, onConfigure }: { name: string; description: string; previewUrl: string | null; noPreviewLabel: string; configureLabel: string; onConfigure: () => void }) {
+function WidgetCard({
+  name,
+  description,
+  previewUrl,
+  noPreviewLabel,
+  configureLabel,
+  onConfigure,
+}: {
+  name: string;
+  description: string;
+  previewUrl: string | null;
+  noPreviewLabel: string;
+  configureLabel: string;
+  onConfigure: () => void;
+}) {
   return (
     <div className="flex flex-col overflow-hidden rounded-xl border border-neutral-800" style={{ background: "var(--gcs-surface)" }}>
       <div className="relative aspect-square overflow-hidden border-b border-neutral-800 bg-black">
         {previewUrl ? (
-          <iframe src={previewUrl} className="pointer-events-none absolute inset-0 h-full w-full" style={{ border: 0 }} loading="lazy" tabIndex={-1} aria-hidden />
+          <iframe
+            src={previewUrl}
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            style={{ border: 0 }}
+            loading="lazy"
+            tabIndex={-1}
+            aria-hidden
+          />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center px-4 text-center text-[10px] font-bold tracking-widest text-neutral-600 uppercase">{noPreviewLabel}</div>
+          <div className="absolute inset-0 flex items-center justify-center px-4 text-center text-[10px] font-bold tracking-widest text-neutral-600 uppercase">
+            {noPreviewLabel}
+          </div>
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">

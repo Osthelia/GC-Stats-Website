@@ -16,7 +16,14 @@ import { gameTables } from "@gc-stats/db";
 import { visibleTeam, visiblePerson, visibleTournament } from "@/lib/ghost-visibility";
 import { WidgetDirectory } from "@/components/widget/widget-directory";
 import { getWidgetPreviewMatch } from "@/lib/widget-data";
-import { WIDGETS_URL, buildHeadToHeadWidgetUrl, buildHeatmapWidgetUrl, parseHeadToHeadWidgetParams, parseHeatmapWidgetParams, type WidgetSearchParams } from "@/lib/widget-params";
+import {
+  WIDGETS_URL,
+  buildHeadToHeadWidgetUrl,
+  buildHeatmapWidgetUrl,
+  parseHeadToHeadWidgetParams,
+  parseHeatmapWidgetParams,
+  type WidgetSearchParams,
+} from "@/lib/widget-params";
 import type { GameSlug } from "@gc-stats/db/game";
 import { gameFromParams } from "@/lib/game";
 
@@ -29,21 +36,30 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 async function teamName(game: GameSlug, id: number | null): Promise<string | null> {
   const { teams } = gameTables(game);
   if (id == null) return null;
-  const [row] = await db.select({ name: teams.name }).from(teams).where(and(eq(teams.id, id), visibleTeam(game)));
+  const [row] = await db
+    .select({ name: teams.name })
+    .from(teams)
+    .where(and(eq(teams.id, id), visibleTeam(game)));
   return row?.name ?? null;
 }
 
 async function playerName(game: GameSlug, id: number | null): Promise<string | null> {
   const { people } = gameTables(game);
   if (id == null) return null;
-  const [row] = await db.select({ handle: people.handle }).from(people).where(and(eq(people.id, id), visiblePerson(game)));
+  const [row] = await db
+    .select({ handle: people.handle })
+    .from(people)
+    .where(and(eq(people.id, id), visiblePerson(game)));
   return row?.handle ?? null;
 }
 
 async function tournamentName(game: GameSlug, id: number | null): Promise<string | null> {
   const { tournaments } = gameTables(game);
   if (id == null) return null;
-  const [row] = await db.select({ name: tournaments.name }).from(tournaments).where(and(eq(tournaments.id, id), visibleTournament(game)));
+  const [row] = await db
+    .select({ name: tournaments.name })
+    .from(tournaments)
+    .where(and(eq(tournaments.id, id), visibleTournament(game)));
   return row?.name ?? null;
 }
 
@@ -70,7 +86,14 @@ export default async function WidgetDirectoryPage({ searchParams, params }: { se
   const heatGeneratedUrl = buildHeatmapWidgetUrl(heat);
   const h2hPreviewUrl = previewMatch ? buildHeadToHeadWidgetUrl({ teamA: previewMatch.teamAId, teamB: previewMatch.teamBId }) : null;
 
-  const hasH2hQuery = h2h.teamA != null || h2h.teamB != null || h2h.tournamentId != null || h2h.startDate != null || h2h.endDate != null || h2h.patch != null || h2h.mapPool.length > 0;
+  const hasH2hQuery =
+    h2h.teamA != null ||
+    h2h.teamB != null ||
+    h2h.tournamentId != null ||
+    h2h.startDate != null ||
+    h2h.endDate != null ||
+    h2h.patch != null ||
+    h2h.mapPool.length > 0;
   const hasHeatmapQuery = heat.map != null || heat.side != null || heat.teamId != null || heat.playerId != null || heat.agent != null;
 
   return (

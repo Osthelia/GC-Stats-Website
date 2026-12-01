@@ -149,7 +149,11 @@ function LockedSideRow({
         {isPicked && <PickOutcomeIcon outcome={locked.outcome} className="h-3 w-3" />}
       </span>
       {isPicked && absent && !invalid && (
-        <span className="flex-none rounded px-1 text-[9px] font-bold tracking-wider uppercase" style={{ color: RED, background: tint(RED, 0.14) }} title={locked.unreachableTooltip}>
+        <span
+          className="flex-none rounded px-1 text-[9px] font-bold tracking-wider uppercase"
+          style={{ color: RED, background: tint(RED, 0.14) }}
+          title={locked.unreachableTooltip}
+        >
           {locked.unreachableBadge}
         </span>
       )}
@@ -168,12 +172,17 @@ function LockedMatchNode({ data, locked }: { data: PickemBracketMatchNodeData; l
   const invalid = guessed.length > 0 && guessed.every((id) => isAbsent(id, locked));
 
   return (
-    <div className="w-56 overflow-hidden rounded-lg border border-neutral-800" style={{ background: "var(--gcs-surface-3)", borderColor: locked.live ? RED : undefined }}>
+    <div
+      className="w-56 overflow-hidden rounded-lg border border-neutral-800"
+      style={{ background: "var(--gcs-surface-3)", borderColor: locked.live ? RED : undefined }}
+    >
       <Handle type="target" position={Position.Left} id="a" style={{ top: CENTER_Y, background: "transparent", border: "none" }} />
       <Handle type="target" position={Position.Left} id="b" style={{ top: CENTER_Y, background: "transparent", border: "none" }} />
 
       <div className="flex items-center justify-between gap-2 border-b border-neutral-800 bg-black/20 px-2.5" style={{ height: HEADER_HEIGHT }}>
-        <span className="truncate text-[10px] font-semibold tracking-wide text-neutral-500 uppercase">{data.label ?? `${data.containerName} · R${data.round}`}</span>
+        <span className="truncate text-[10px] font-semibold tracking-wide text-neutral-500 uppercase">
+          {data.label ?? `${data.containerName} · R${data.round}`}
+        </span>
         {locked.live && (
           <span className="relative flex h-2 w-2 flex-none">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ background: RED }} />
@@ -181,7 +190,11 @@ function LockedMatchNode({ data, locked }: { data: PickemBracketMatchNodeData; l
           </span>
         )}
         {invalid && (
-          <span className="flex flex-none items-center gap-0.5 rounded px-1 text-[9px] font-bold tracking-wider uppercase" style={{ color: RED, background: tint(RED, 0.16) }} title={locked.invalidLabel}>
+          <span
+            className="flex flex-none items-center gap-0.5 rounded px-1 text-[9px] font-bold tracking-wider uppercase"
+            style={{ color: RED, background: tint(RED, 0.16) }}
+            title={locked.invalidLabel}
+          >
             <X className="h-2.5 w-2.5" strokeWidth={3.5} />
             {locked.invalidBadge}
           </span>
@@ -189,8 +202,22 @@ function LockedMatchNode({ data, locked }: { data: PickemBracketMatchNodeData; l
       </div>
 
       <div className="divide-y divide-neutral-800/70">
-        <LockedSideRow entrantId={data.entrantAId} name={data.entrantAName} isPicked={data.entrantAId !== null && data.selectedEntrantId === data.entrantAId} locked={locked} invalid={invalid} tbdLabel={data.tbdLabel} />
-        <LockedSideRow entrantId={data.entrantBId} name={data.entrantBName} isPicked={data.entrantBId !== null && data.selectedEntrantId === data.entrantBId} locked={locked} invalid={invalid} tbdLabel={data.tbdLabel} />
+        <LockedSideRow
+          entrantId={data.entrantAId}
+          name={data.entrantAName}
+          isPicked={data.entrantAId !== null && data.selectedEntrantId === data.entrantAId}
+          locked={locked}
+          invalid={invalid}
+          tbdLabel={data.tbdLabel}
+        />
+        <LockedSideRow
+          entrantId={data.entrantBId}
+          name={data.entrantBName}
+          isPicked={data.entrantBId !== null && data.selectedEntrantId === data.entrantBId}
+          locked={locked}
+          invalid={invalid}
+          tbdLabel={data.tbdLabel}
+        />
       </div>
 
       <PointsFooter data={data} lost={invalid || locked.pointsLost} />
@@ -234,12 +261,30 @@ export function PickemBracketMatchNode({ data }: NodeProps & { data: PickemBrack
       <Handle type="target" position={Position.Left} id="b" style={{ top: CENTER_Y, background: "transparent", border: "none" }} />
 
       <div className="flex items-center border-b border-neutral-800 bg-black/20 px-2.5" style={{ height: HEADER_HEIGHT }}>
-        <span className="truncate text-[10px] font-semibold tracking-wide text-neutral-500 uppercase">{data.label ?? `${data.containerName} · R${data.round}`}</span>
+        <span className="truncate text-[10px] font-semibold tracking-wide text-neutral-500 uppercase">
+          {data.label ?? `${data.containerName} · R${data.round}`}
+        </span>
       </div>
 
       <div className="divide-y divide-neutral-800/70">
-        <SideRow entrantId={data.entrantAId} name={data.entrantAName} isSelected={data.selectedEntrantId === data.entrantAId} isOtherSelected={data.selectedEntrantId !== null && data.selectedEntrantId === data.entrantBId} tbdLabel={data.tbdLabel} disabled={data.disabled} onPick={data.onPick} />
-        <SideRow entrantId={data.entrantBId} name={data.entrantBName} isSelected={data.selectedEntrantId === data.entrantBId} isOtherSelected={data.selectedEntrantId !== null && data.selectedEntrantId === data.entrantAId} tbdLabel={data.tbdLabel} disabled={data.disabled} onPick={data.onPick} />
+        <SideRow
+          entrantId={data.entrantAId}
+          name={data.entrantAName}
+          isSelected={data.selectedEntrantId === data.entrantAId}
+          isOtherSelected={data.selectedEntrantId !== null && data.selectedEntrantId === data.entrantBId}
+          tbdLabel={data.tbdLabel}
+          disabled={data.disabled}
+          onPick={data.onPick}
+        />
+        <SideRow
+          entrantId={data.entrantBId}
+          name={data.entrantBName}
+          isSelected={data.selectedEntrantId === data.entrantBId}
+          isOtherSelected={data.selectedEntrantId !== null && data.selectedEntrantId === data.entrantAId}
+          tbdLabel={data.tbdLabel}
+          disabled={data.disabled}
+          onPick={data.onPick}
+        />
       </div>
 
       <PointsFooter data={data} />

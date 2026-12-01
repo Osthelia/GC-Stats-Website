@@ -110,11 +110,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isParticipants(value: unknown): value is Participant[] {
-  return (
-    Array.isArray(value) &&
-    value.length > 0 &&
-    value.every((p) => isRecord(p) && typeof p.participantId === "number" && typeof p.puuid === "string")
-  );
+  return Array.isArray(value) && value.length > 0 && value.every((p) => isRecord(p) && typeof p.participantId === "number" && typeof p.puuid === "string");
 }
 
 function parseJson(text: string): unknown {

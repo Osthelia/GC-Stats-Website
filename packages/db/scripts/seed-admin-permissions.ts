@@ -33,10 +33,7 @@ async function main() {
   const [superAdmin] = await db.select().from(roles).where(eq(roles.isSuperAdmin, true));
   if (superAdmin) {
     for (const permission of inserted) {
-      await db
-        .insert(rolePermissions)
-        .values({ roleId: superAdmin.id, permissionId: permission.id })
-        .onConflictDoNothing();
+      await db.insert(rolePermissions).values({ roleId: superAdmin.id, permissionId: permission.id }).onConflictDoNothing();
     }
   }
 

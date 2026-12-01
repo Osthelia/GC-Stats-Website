@@ -30,5 +30,16 @@ export default async function DashboardOrganizationNewNewsPage({ params }: { par
   await requireDashboardOrgPermission(locale as AppLocale, id, ORGANIZATION_PERMISSIONS.newsEdit);
   const languages = await listActiveNewsLanguages();
 
-  return <NewsEditorForm organizationId={id} article={null} messages={[]} languages={languages} canEdit canPublish={false} canDelete={false} listHref={`/dashboard/${id}/news`} />;
+  return (
+    <NewsEditorForm
+      organizationId={id}
+      article={null}
+      messages={[]}
+      languages={languages}
+      canEdit
+      canPublish={false}
+      canDelete={false}
+      listHref={`/dashboard/${id}/news`}
+    />
+  );
 }

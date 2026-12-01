@@ -38,7 +38,13 @@ function roundWith(kills: ReturnType<typeof killAt>[]): RiotRoundResultDto {
     plantSite: null,
     defuseRoundTime: 0,
     roundResultCode: "Elimination",
-    playerStats: kills.map((k) => ({ puuid: k.killer, score: 0, economy: { loadoutValue: 0, weapon: "", armor: "", remaining: 0, spent: 0 }, damage: [], kills: [k] })),
+    playerStats: kills.map((k) => ({
+      puuid: k.killer,
+      score: 0,
+      economy: { loadoutValue: 0, weapon: "", armor: "", remaining: 0, spent: 0 },
+      damage: [],
+      kills: [k],
+    })),
   };
 }
 

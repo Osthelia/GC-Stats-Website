@@ -89,7 +89,8 @@ export function PlayerEditForm({
     });
   }
 
-  const err = (field: keyof PlayerProfileFieldErrors) => (errors[field] ? t(`error.${errors[field]}` as "error.required", field === "esportsPuuids" ? errorValues : undefined) : undefined);
+  const err = (field: keyof PlayerProfileFieldErrors) =>
+    errors[field] ? t(`error.${errors[field]}` as "error.required", field === "esportsPuuids" ? errorValues : undefined) : undefined;
 
   return (
     <div className="flex flex-col gap-4">
@@ -128,7 +129,12 @@ export function PlayerEditForm({
                 </FormField>
                 <FormField label={t("fieldPronouns")} htmlFor="player-pronouns" error={err("pronouns")}>
                   <Select
-                    items={{ none: t("fieldPronounsNone"), [PRONOUN_VALUES[0]]: t("pronounFeminine"), [PRONOUN_VALUES[1]]: t("pronounMasculine"), [PRONOUN_VALUES[2]]: t("pronounNeutral") }}
+                    items={{
+                      none: t("fieldPronounsNone"),
+                      [PRONOUN_VALUES[0]]: t("pronounFeminine"),
+                      [PRONOUN_VALUES[1]]: t("pronounMasculine"),
+                      [PRONOUN_VALUES[2]]: t("pronounNeutral"),
+                    }}
                     value={pronouns || "none"}
                     onValueChange={(v) => setPronouns(v && v !== "none" ? v : "")}
                     disabled={!canEdit}
@@ -163,16 +169,37 @@ export function PlayerEditForm({
               <div className="grid grid-cols-2 gap-4">
                 {gameHasVlr(game) && (
                   <FormField label={t("fieldVlrId")} htmlFor="player-vlr-id" error={err("vlrId")}>
-                    <Input id="player-vlr-id" inputMode="numeric" value={vlrId} onChange={(e) => setVlrId(e.target.value)} aria-invalid={!!errors.vlrId} disabled={!canEdit} />
+                    <Input
+                      id="player-vlr-id"
+                      inputMode="numeric"
+                      value={vlrId}
+                      onChange={(e) => setVlrId(e.target.value)}
+                      aria-invalid={!!errors.vlrId}
+                      disabled={!canEdit}
+                    />
                   </FormField>
                 )}
                 <FormField label={t("fieldLiquipedia")} htmlFor="player-liquipedia" error={err("liquipediaLink")}>
-                  <Input id="player-liquipedia" value={liquipediaLink} onChange={(e) => setLiquipediaLink(e.target.value)} aria-invalid={!!errors.liquipediaLink} disabled={!canEdit} />
+                  <Input
+                    id="player-liquipedia"
+                    value={liquipediaLink}
+                    onChange={(e) => setLiquipediaLink(e.target.value)}
+                    aria-invalid={!!errors.liquipediaLink}
+                    disabled={!canEdit}
+                  />
                 </FormField>
               </div>
 
               <FormField label={t("fieldBio")} htmlFor="player-bio" error={err("bio")}>
-                <Textarea id="player-bio" value={bio} onChange={(e) => setBio(e.target.value)} rows={4} maxLength={2000} aria-invalid={!!errors.bio} disabled={!canEdit} />
+                <Textarea
+                  id="player-bio"
+                  value={bio}
+                  onChange={(e) => setBio(e.target.value)}
+                  rows={4}
+                  maxLength={2000}
+                  aria-invalid={!!errors.bio}
+                  disabled={!canEdit}
+                />
               </FormField>
 
               <label className="flex items-center gap-2.5 text-sm">
@@ -201,30 +228,34 @@ export function PlayerEditForm({
           </Card>
 
           {game === "valorant" && (
-          <Card>
-            <CardHeader>
-              <CardTitle>{t("sectionIdentifiers")}</CardTitle>
-            </CardHeader>
-            <CardContent className="grid grid-cols-2 gap-4">
-              <FormField label={t("fieldValId")} htmlFor="player-val-id" error={err("valId")}>
-                <Input id="player-val-id" value={valId} onChange={(e) => setValId(e.target.value)} aria-invalid={!!errors.valId} disabled={!canEdit} />
-              </FormField>
-              <div className="col-span-2 flex flex-col gap-2">
-                <span className="text-sm font-medium">{t("fieldEsportsPuuids")}</span>
-                <p className="text-xs text-muted-foreground">{t("esportsPuuidsHint")}</p>
-                <TagsInput
-                  value={esportsPuuids}
-                  onChange={setEsportsPuuids}
-                  placeholder={t("esportsPuuidsPlaceholder")}
-                  addLabel={t("esportsPuuidsAdd")}
-                  emptyLabel={t("esportsPuuidsEmpty")}
-                  removeLabel={t("esportsPuuidsRemove")}
-                  disabled={!canEdit}
-                />
-                {errors.esportsPuuids && <p role="alert" className="text-xs text-destructive">{err("esportsPuuids")}</p>}
-              </div>
-            </CardContent>
-          </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>{t("sectionIdentifiers")}</CardTitle>
+              </CardHeader>
+              <CardContent className="grid grid-cols-2 gap-4">
+                <FormField label={t("fieldValId")} htmlFor="player-val-id" error={err("valId")}>
+                  <Input id="player-val-id" value={valId} onChange={(e) => setValId(e.target.value)} aria-invalid={!!errors.valId} disabled={!canEdit} />
+                </FormField>
+                <div className="col-span-2 flex flex-col gap-2">
+                  <span className="text-sm font-medium">{t("fieldEsportsPuuids")}</span>
+                  <p className="text-xs text-muted-foreground">{t("esportsPuuidsHint")}</p>
+                  <TagsInput
+                    value={esportsPuuids}
+                    onChange={setEsportsPuuids}
+                    placeholder={t("esportsPuuidsPlaceholder")}
+                    addLabel={t("esportsPuuidsAdd")}
+                    emptyLabel={t("esportsPuuidsEmpty")}
+                    removeLabel={t("esportsPuuidsRemove")}
+                    disabled={!canEdit}
+                  />
+                  {errors.esportsPuuids && (
+                    <p role="alert" className="text-xs text-destructive">
+                      {err("esportsPuuids")}
+                    </p>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
           )}
         </div>
 

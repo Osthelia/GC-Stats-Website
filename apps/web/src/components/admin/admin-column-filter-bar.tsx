@@ -46,7 +46,9 @@ export function AdminColumnFilterBar({ columns, activeFilters, ...mode }: AdminC
   const [rows, setRows] = useState<FilterRow[]>([]);
 
   function openDialog() {
-    setRows(activeFilters.length > 0 ? activeFilters.map((f) => ({ ...f, key: nextRowKey++ })) : [{ key: nextRowKey++, field: columns[0]?.value ?? "", value: "" }]);
+    setRows(
+      activeFilters.length > 0 ? activeFilters.map((f) => ({ ...f, key: nextRowKey++ })) : [{ key: nextRowKey++, field: columns[0]?.value ?? "", value: "" }],
+    );
     setOpen(true);
   }
 
@@ -87,7 +89,11 @@ export function AdminColumnFilterBar({ columns, activeFilters, ...mode }: AdminC
       >
         <FilterIcon className="size-3.5" />
         {t("button")}
-        {activeFilters.length > 0 && <span className="ml-0.5 flex size-4 items-center justify-center rounded-full bg-amber-400 text-[10px] font-bold text-black">{activeFilters.length}</span>}
+        {activeFilters.length > 0 && (
+          <span className="ml-0.5 flex size-4 items-center justify-center rounded-full bg-amber-400 text-[10px] font-bold text-black">
+            {activeFilters.length}
+          </span>
+        )}
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>

@@ -74,7 +74,10 @@ export function GameSwitchTabs({
   // Nothing to switch to with a single game.
   if (items.length < 2) return null;
   const theme = current ? THEME[current] : NEUTRAL_THEME;
-  const index = Math.max(0, items.findIndex((item) => item.game === current));
+  const index = Math.max(
+    0,
+    items.findIndex((item) => item.game === current),
+  );
 
   return (
     <div

@@ -96,7 +96,6 @@ function AccessRow({
       <div className="flex flex-1 flex-col gap-3 p-3">
         <div className="flex items-center gap-2.5">
           {grant.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={grant.image} alt="" className="size-9 shrink-0 rounded-lg object-cover" />
           ) : (
             <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-black text-primary">{initial}</div>
@@ -131,7 +130,13 @@ function AccessRow({
             <Button variant="outline" size="sm" disabled={isPending} onClick={handleSave} className="flex-1">
               {t("save")}
             </Button>
-            <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setRemoveConfirmOpen(true)} className="text-destructive hover:text-destructive">
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={isPending}
+              onClick={() => setRemoveConfirmOpen(true)}
+              className="text-destructive hover:text-destructive"
+            >
               {tAccess("removeButton")}
             </Button>
           </div>

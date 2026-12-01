@@ -33,7 +33,12 @@ export async function getOrganizationLinkedTeams(game: GameSlug, organizationId:
 /** Staff tab of the first public team linked to this organization, null when there is none (standalone, or only ghost teams). */
 export async function getOrganizationStaffHref(game: GameSlug, organizationId: number): Promise<string | null> {
   const { teams } = gameTables(game);
-  const [team] = await db.select({ id: teams.id, name: teams.name }).from(teams).where(and(eq(teams.organizationId, organizationId), visibleTeam(game))).orderBy(asc(teams.name)).limit(1);
+  const [team] = await db
+    .select({ id: teams.id, name: teams.name })
+    .from(teams)
+    .where(and(eq(teams.organizationId, organizationId), visibleTeam(game)))
+    .orderBy(asc(teams.name))
+    .limit(1);
   return team ? `/${game}/team/${team.id}/${slugify(team.name)}/staff` : null;
 }
 

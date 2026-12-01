@@ -30,7 +30,23 @@ export type MatchGameView = AdminLeagueGameRow & { winnerName: string | null };
 
 type PanelTranslations = ReturnType<typeof useTranslations>;
 
-function GameRow({ game, canManage, draftHref, lineupHref, onEdit, onDelete, t }: { game: MatchGameView; canManage: boolean; draftHref: string; lineupHref: string; onEdit: () => void; onDelete: () => void; t: PanelTranslations }) {
+function GameRow({
+  game,
+  canManage,
+  draftHref,
+  lineupHref,
+  onEdit,
+  onDelete,
+  t,
+}: {
+  game: MatchGameView;
+  canManage: boolean;
+  draftHref: string;
+  lineupHref: string;
+  onEdit: () => void;
+  onDelete: () => void;
+  t: PanelTranslations;
+}) {
   return (
     <div className="flex items-center justify-between gap-3 rounded-lg border p-3">
       <div className="min-w-0">

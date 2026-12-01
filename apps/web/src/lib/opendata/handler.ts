@@ -51,10 +51,8 @@ const MAX_PAGE = 100_000;
 type BrowseValue = { rows: OpenDataRow[]; total: number };
 
 declare global {
-  // eslint-disable-next-line no-var
   var __gcsOpenDataCaches:
-    | { browse: OpenDataCache<BrowseValue>; export: OpenDataCache<string>; counts: OpenDataCache<Record<OpenDataDataset, number>> }
-    | undefined;
+    { browse: OpenDataCache<BrowseValue>; export: OpenDataCache<string>; counts: OpenDataCache<Record<OpenDataDataset, number>> } | undefined;
 }
 
 function caches() {
@@ -136,10 +134,12 @@ export function parseBrowseQuery(dataset: OpenDataDataset, params: URLSearchPara
 
   const perPageRaw = params.get("per_page") ?? String(OPENDATA_DEFAULT_PAGE_SIZE);
   const perPage = Number(perPageRaw);
-  if (!(OPENDATA_PAGE_SIZES as readonly number[]).includes(perPage)) return { ok: false, field: "per_page", message: `per_page must be one of ${OPENDATA_PAGE_SIZES.join(", ")}` };
+  if (!(OPENDATA_PAGE_SIZES as readonly number[]).includes(perPage))
+    return { ok: false, field: "per_page", message: `per_page must be one of ${OPENDATA_PAGE_SIZES.join(", ")}` };
 
   const sort = params.get("sort") ?? meta.defaultSort;
-  if (!meta.columns.some((c) => c.key === sort)) return { ok: false, field: "sort", message: `sort must be one of ${meta.columns.map((c) => c.key).join(", ")}` };
+  if (!meta.columns.some((c) => c.key === sort))
+    return { ok: false, field: "sort", message: `sort must be one of ${meta.columns.map((c) => c.key).join(", ")}` };
 
   const direction = params.get("direction") ?? (params.has("sort") ? "asc" : meta.defaultDirection);
   if (direction !== "asc" && direction !== "desc") return { ok: false, field: "direction", message: "direction must be asc or desc" };
@@ -170,7 +170,9 @@ async function withOpenData(
   request: Request,
   datasetParam: string,
   kind: OpenDataRequestKind,
-  prepare: (dataset: OpenDataDataset) => { ok: true; cacheKey: string; load: (onQueue: (ms: number) => void) => Promise<HandlerResult> } | { ok: false; response: NextResponse },
+  prepare: (
+    dataset: OpenDataDataset,
+  ) => { ok: true; cacheKey: string; load: (onQueue: (ms: number) => void) => Promise<HandlerResult> } | { ok: false; response: NextResponse },
 ): Promise<NextResponse> {
   const startedAt = Date.now();
   const pressure = currentPressure();
@@ -179,7 +181,19 @@ async function withOpenData(
   let queueMs = 0;
 
   const log = (dataset: OpenDataDataset, outcome: OpenDataOutcome, statusCode: number, cacheHit = false, rowCount = 0) =>
-    recordOpenDataRequest({ dataset, kind, outcome, statusCode, durationMs: Date.now() - startedAt, queueMs, cacheHit, rowCount, userId, clientHash, pressure });
+    recordOpenDataRequest({
+      dataset,
+      kind,
+      outcome,
+      statusCode,
+      durationMs: Date.now() - startedAt,
+      queueMs,
+      cacheHit,
+      rowCount,
+      userId,
+      clientHash,
+      pressure,
+    });
 
   if (!isOpenDataDataset(datasetParam)) return errorResponse("not_found", 404, { datasets: Object.keys(OPENDATA_DATASET_META) });
   const dataset = datasetParam;
@@ -291,7 +305,14 @@ export function handleOpenDataExport(request: Request, datasetParam: string): Pr
           const rows = await gated(() => queryOpenDataExport(dataset, q, filters), onQueue);
           const source = `${process.env.SITE_URL ?? ""}/opendata/${dataset}`;
           // count stays ahead of the selection, it is read back from the first bytes below.
-          return JSON.stringify({ dataset, generated_at: new Date().toISOString(), source, count: rows.length, ...(filtered ? { q, filters } : {}), data: rows });
+          return JSON.stringify({
+            dataset,
+            generated_at: new Date().toISOString(),
+            source,
+            count: rows.length,
+            ...(filtered ? { q, filters } : {}),
+            data: rows,
+          });
         });
         const date = new Date().toISOString().slice(0, 10);
         const countMatch = /"count":(\d+)/.exec(value.slice(0, 512));

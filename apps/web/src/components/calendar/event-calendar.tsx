@@ -1,9 +1,9 @@
-"use client"; 
+"use client";
 
 import FullCalendar from "@fullcalendar/react";
 import themePlugin from "@fullcalendar/react/themes/pulse"; // YOUR THEME
 import dayGridPlugin from "@fullcalendar/react/daygrid";
-import allLocales from '@fullcalendar/react/locales-all';
+import allLocales from "@fullcalendar/react/locales-all";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -12,9 +12,9 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 // stylesheets
-import '@fullcalendar/react/skeleton.css'; // ALWAYS NEED SKELETON
+import "@fullcalendar/react/skeleton.css"; // ALWAYS NEED SKELETON
 import "@fullcalendar/react/themes/pulse/theme.css";
-import './colors.css';
+import "./colors.css";
 
 import { useSiteSettings } from "@/lib/site-settings";
 import type { CalendarEvent } from "@/lib/calendar-data";
@@ -44,18 +44,21 @@ export default function EventCalendar({ month, date, view, previousMonth, nextMo
   const calendarT = useTranslations("calendar");
   const [range, setRange] = useState<{ title: string; start: string; end: string } | null>(null);
   const searchParams = useSearchParams();
-  const periodHref = useCallback((targetDate: string, targetView = view) => {
-    const query = new URLSearchParams(searchParams.toString());
-    query.set("month", targetDate.slice(0, 7));
-    if (targetView === "week") {
-      query.set("date", targetDate);
-      query.set("view", "week");
-    } else {
-      query.delete("date");
-      query.delete("view");
-    }
-    return `/calendar?${query}`;
-  }, [searchParams, view]);
+  const periodHref = useCallback(
+    (targetDate: string, targetView = view) => {
+      const query = new URLSearchParams(searchParams.toString());
+      query.set("month", targetDate.slice(0, 7));
+      if (targetView === "week") {
+        query.set("date", targetDate);
+        query.set("view", "week");
+      } else {
+        query.delete("date");
+        query.delete("view");
+      }
+      return `/calendar?${query}`;
+    },
+    [searchParams, view],
+  );
   const today = new Intl.DateTimeFormat("sv-SE", {
     timeZone: timezone,
     year: "numeric",
@@ -64,15 +67,14 @@ export default function EventCalendar({ month, date, view, previousMonth, nextMo
   }).format(new Date());
   const previousDate = view === "week" ? offsetDays(date, -7) : `${previousMonth}-14`;
   const nextDate = view === "week" ? offsetDays(date, 7) : `${nextMonth}-14`;
-  const isCurrentPeriod = view === "month" ? month === today.slice(0, 7)
-    : !!range && range.start <= today && today < range.end;
+  const isCurrentPeriod = view === "month" ? month === today.slice(0, 7) : !!range && range.start <= today && today < range.end;
 
   const hasExplicitPeriod = searchParams.has("month");
   const currentMonthDiffers = month !== today.slice(0, 7);
   useEffect(() => {
     if (!hasExplicitPeriod && currentMonthDiffers) router.replace(periodHref(today), { scroll: false });
   }, [hasExplicitPeriod, currentMonthDiffers, router, periodHref, today]);
-  
+
   useEffect(() => {
     router.prefetch(periodHref(previousDate));
     router.prefetch(periodHref(nextDate));
@@ -81,27 +83,19 @@ export default function EventCalendar({ month, date, view, previousMonth, nextMo
   const handleDatesSet = useCallback((info: DatesSetInfo) => {
     setRange({ title: info.view.title, start: info.startStr.slice(0, 10), end: info.endStr.slice(0, 10) });
   }, []);
-  
+
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <div className="flex gap-4">
-          <Button
-            variant="outline"
-            disabled={isCurrentPeriod}
-            onClick={() =>
-              router.push(periodHref(today), { scroll: false })
-            }
-          >
+          <Button variant="outline" disabled={isCurrentPeriod} onClick={() => router.push(periodHref(today), { scroll: false })}>
             {t("today")}
           </Button>
           <Button
             variant="outline"
             size="icon"
             aria-label={calendarT(view === "week" ? "previousWeek" : "previousMonth")}
-            onClick={() =>
-              router.push(periodHref(previousDate), { scroll: false })
-            }
+            onClick={() => router.push(periodHref(previousDate), { scroll: false })}
           >
             <ChevronLeft />
           </Button>
@@ -109,24 +103,22 @@ export default function EventCalendar({ month, date, view, previousMonth, nextMo
             variant="outline"
             size="icon"
             aria-label={calendarT(view === "week" ? "nextWeek" : "nextMonth")}
-            onClick={() =>
-              router.push(periodHref(nextDate), { scroll: false })
-            }
+            onClick={() => router.push(periodHref(nextDate), { scroll: false })}
           >
             <ChevronRight />
           </Button>
           <h2 className="text-xl font-bold">
-            {range?.title ?? new Intl.DateTimeFormat(locale, {
-              month: "long",
-              year: "numeric",
-              timeZone: "UTC",
-            }).format(new Date(`${date}T00:00:00Z`))}
+            {range?.title ??
+              new Intl.DateTimeFormat(locale, {
+                month: "long",
+                year: "numeric",
+                timeZone: "UTC",
+              }).format(new Date(`${date}T00:00:00Z`))}
           </h2>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
           <FilterPill href={periodHref(date, "month")} active={view === "month"} label={calendarT("monthView")} />
           <FilterPill href={periodHref(date, "week")} active={view === "week"} label={calendarT("weekView")} />
-          
         </div>
       </div>
       <FullCalendar
@@ -144,7 +136,8 @@ export default function EventCalendar({ month, date, view, previousMonth, nextMo
           const formatter = new Intl.DateTimeFormat(locale, {
             month: view === "week" ? "short" : "long",
             day: view === "week" ? "numeric" : undefined,
-            year: "numeric", timeZone: "UTC",
+            year: "numeric",
+            timeZone: "UTC",
           });
           const start = new Date(Date.UTC(info.start.year, info.start.month, info.start.day));
           const end = info.end && new Date(Date.UTC(info.end.year, info.end.month, info.end.day));
@@ -164,15 +157,20 @@ export default function EventCalendar({ month, date, view, previousMonth, nextMo
         }}
         events={events.map((event) => {
           // skip match events
-          if (!event.allDay) return event
+          if (!event.allDay) return event;
           const needLightText = event.extendedProps.region === "INT";
           return {
             ...event,
             // set the same color regardless of the theme since the var changes with dark/light mode
-            contrastColor: theme === "dark" ? 
-              (needLightText ? "var(--color-neutral-200)" : "var(--color-neutral-900)") 
-              : !needLightText ? "var(--color-neutral-200)" : "var(--color-neutral-900)",
-          }
+            contrastColor:
+              theme === "dark"
+                ? needLightText
+                  ? "var(--color-neutral-200)"
+                  : "var(--color-neutral-900)"
+                : !needLightText
+                  ? "var(--color-neutral-200)"
+                  : "var(--color-neutral-900)",
+          };
         })}
         eventClass="cursor-pointer"
         eventClick={(info) => {

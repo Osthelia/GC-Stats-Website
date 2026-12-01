@@ -106,7 +106,9 @@ export const ADMIN_NAV_GROUPS: { key: string; labelKey: string; items: AdminNavI
 ];
 
 /** Flattened, in registration order — longest `href` first so a prefix match (e.g. a team detail page under /admin/teams/[id]) resolves to the most specific section rather than a shorter unrelated prefix. */
-export const ADMIN_NAV_ITEMS: AdminNavItem[] = [...ADMIN_TOP_ITEMS, ...ADMIN_GAME_ITEMS, ...ADMIN_NAV_GROUPS.flatMap((g) => g.items)].sort((a, b) => b.href.length - a.href.length);
+export const ADMIN_NAV_ITEMS: AdminNavItem[] = [...ADMIN_TOP_ITEMS, ...ADMIN_GAME_ITEMS, ...ADMIN_NAV_GROUPS.flatMap((g) => g.items)].sort(
+  (a, b) => b.href.length - a.href.length,
+);
 
 /** Resolves any /admin/* pathname (including entity detail pages not themselves in the nav, e.g. /admin/teams/42) to the nav item for its section. */
 export function matchAdminNavItem(rawPathname: string): AdminNavItem | undefined {

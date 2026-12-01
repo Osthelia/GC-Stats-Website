@@ -24,15 +24,20 @@ import type { SignalStatus, Stage, Verdict } from "@/lib/roster-watch/constants"
 const { entrants, groupEntries, matches, stageContainers, stages, teams, tournaments } = valorantTables;
 
 export type ReviewSignalResult =
-  | { ok: true; status: SignalStatus; teamId: number }
-  | { ok: false; error: ReviewError | "notFound"; field?: "reviewTopic" | "reviewNote" };
+  { ok: true; status: SignalStatus; teamId: number } | { ok: false; error: ReviewError | "notFound"; field?: "reviewTopic" | "reviewNote" };
 
 export async function reviewRosterSignal(signalId: number, input: ReviewInput): Promise<ReviewSignalResult> {
   const access = await requireActorPermission(PERMISSIONS.rosterWatchManage);
 
   if (!Number.isInteger(signalId) || signalId <= 0) return { ok: false, error: "notFound" };
   const [signal] = await db
-    .select({ id: xRosterSignals.id, teamId: xRosterSignals.teamId, stage: xRosterSignals.stage, verdict: xRosterSignals.verdict, status: xRosterSignals.status })
+    .select({
+      id: xRosterSignals.id,
+      teamId: xRosterSignals.teamId,
+      stage: xRosterSignals.stage,
+      verdict: xRosterSignals.verdict,
+      status: xRosterSignals.status,
+    })
     .from(xRosterSignals)
     .where(eq(xRosterSignals.id, signalId))
     .limit(1);
@@ -103,7 +108,11 @@ export async function addMonitoredAccount(input: { teamId: number | null; handle
   const [team] = await db.select({ id: teams.id }).from(teams).where(eq(teams.id, input.teamId)).limit(1);
   if (!team) return { ok: false, error: "teamNotFound", field: "team" };
 
-  const [existing] = await db.select({ id: xMonitoredAccounts.id }).from(xMonitoredAccounts).where(sql`lower(${xMonitoredAccounts.xHandle}) = ${handle.handle}`).limit(1);
+  const [existing] = await db
+    .select({ id: xMonitoredAccounts.id })
+    .from(xMonitoredAccounts)
+    .where(sql`lower(${xMonitoredAccounts.xHandle}) = ${handle.handle}`)
+    .limit(1);
   if (existing) return { ok: false, error: "handleTaken", field: "handle" };
 
   const inserted = await db
@@ -133,7 +142,11 @@ export async function searchTournamentsForRosterWatch(query: string): Promise<To
 export async function listTournamentStagesForRosterWatch(tournamentId: number): Promise<{ id: number; name: string }[]> {
   await requireActorPermission(PERMISSIONS.rosterWatchManage);
   if (!Number.isInteger(tournamentId) || tournamentId <= 0) return [];
-  return db.select({ id: stages.id, name: stages.name }).from(stages).where(eq(stages.tournamentId, tournamentId)).orderBy(asc(stages.sequenceOrder), asc(stages.id));
+  return db
+    .select({ id: stages.id, name: stages.name })
+    .from(stages)
+    .where(eq(stages.tournamentId, tournamentId))
+    .orderBy(asc(stages.sequenceOrder), asc(stages.id));
 }
 
 export type ImportAccountsResult =
@@ -143,7 +156,8 @@ export type ImportAccountsResult =
 export async function importTournamentAccounts(input: { tournamentId: number | null; stageId: number | null }): Promise<ImportAccountsResult> {
   const access = await requireActorPermission(PERMISSIONS.rosterWatchManage);
 
-  if (typeof input?.tournamentId !== "number" || !Number.isInteger(input.tournamentId) || input.tournamentId <= 0) return { ok: false, error: "tournamentRequired", field: "tournament" };
+  if (typeof input?.tournamentId !== "number" || !Number.isInteger(input.tournamentId) || input.tournamentId <= 0)
+    return { ok: false, error: "tournamentRequired", field: "tournament" };
   const [tournament] = await db.select({ id: tournaments.id }).from(tournaments).where(eq(tournaments.id, input.tournamentId)).limit(1);
   if (!tournament) return { ok: false, error: "tournamentNotFound", field: "tournament" };
 
@@ -151,7 +165,11 @@ export async function importTournamentAccounts(input: { tournamentId: number | n
   const stageId = input.stageId ?? null;
   if (stageId !== null) {
     if (typeof stageId !== "number" || !Number.isInteger(stageId)) return { ok: false, error: "stageNotFound", field: "stage" };
-    const [stage] = await db.select({ id: stages.id }).from(stages).where(and(eq(stages.id, stageId), eq(stages.tournamentId, tournament.id))).limit(1);
+    const [stage] = await db
+      .select({ id: stages.id })
+      .from(stages)
+      .where(and(eq(stages.id, stageId), eq(stages.tournamentId, tournament.id)))
+      .limit(1);
     if (!stage) return { ok: false, error: "stageNotFound", field: "stage" };
   }
 
@@ -181,7 +199,14 @@ export async function importTournamentAccounts(input: { tournamentId: number | n
     toInsert.push({ teamId: row.teamId, xHandle: handle.handle });
   }
 
-  const inserted = toInsert.length > 0 ? await db.insert(xMonitoredAccounts).values(toInsert).onConflictDoNothing({ target: xMonitoredAccounts.xHandle }).returning({ teamId: xMonitoredAccounts.teamId, handle: xMonitoredAccounts.xHandle }) : [];
+  const inserted =
+    toInsert.length > 0
+      ? await db
+          .insert(xMonitoredAccounts)
+          .values(toInsert)
+          .onConflictDoNothing({ target: xMonitoredAccounts.xHandle })
+          .returning({ teamId: xMonitoredAccounts.teamId, handle: xMonitoredAccounts.xHandle })
+      : [];
   alreadyFollowed += toInsert.length - inserted.length;
 
   await logActivity({
@@ -203,9 +228,17 @@ async function listImportableTeams(tournamentId: number, stageId: number | null)
 
   const containerIds = db.select({ id: stageContainers.id }).from(stageContainers).where(eq(stageContainers.stageId, stageId));
   const inGroup = db.select({ id: groupEntries.entrantId }).from(groupEntries).where(inArray(groupEntries.containerId, containerIds));
-  const inMatchA = db.select({ id: matches.entrantAId }).from(matches).where(and(inArray(matches.containerId, containerIds), isNotNull(matches.entrantAId)));
-  const inMatchB = db.select({ id: matches.entrantBId }).from(matches).where(and(inArray(matches.containerId, containerIds), isNotNull(matches.entrantBId)));
-  return base.where(and(eq(entrants.tournamentId, tournamentId), or(inArray(entrants.id, inGroup), inArray(entrants.id, inMatchA), inArray(entrants.id, inMatchB))));
+  const inMatchA = db
+    .select({ id: matches.entrantAId })
+    .from(matches)
+    .where(and(inArray(matches.containerId, containerIds), isNotNull(matches.entrantAId)));
+  const inMatchB = db
+    .select({ id: matches.entrantBId })
+    .from(matches)
+    .where(and(inArray(matches.containerId, containerIds), isNotNull(matches.entrantBId)));
+  return base.where(
+    and(eq(entrants.tournamentId, tournamentId), or(inArray(entrants.id, inGroup), inArray(entrants.id, inMatchA), inArray(entrants.id, inMatchB))),
+  );
 }
 
 export async function setMonitoredAccountEnabled(accountId: number, enabled: boolean): Promise<AccountResult> {

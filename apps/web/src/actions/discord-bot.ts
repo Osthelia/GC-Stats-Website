@@ -81,7 +81,9 @@ type ValidSubscription = {
 };
 
 /** Signed in user who may manage this server, or the error to return. Blacklisted servers and Discord accounts are refused. */
-async function authorizeGuild(guildId: unknown): Promise<{ ok: true; guildId: string; userId: string } | { ok: false; error: "notAuthenticated" | "forbidden" | "blacklisted" }> {
+async function authorizeGuild(
+  guildId: unknown,
+): Promise<{ ok: true; guildId: string; userId: string } | { ok: false; error: "notAuthenticated" | "forbidden" | "blacklisted" }> {
   const userId = await getCurrentUserId();
   if (!userId) return { ok: false, error: "notAuthenticated" };
   if (typeof guildId !== "string" || !(await getManageableGuild(userId, guildId))) return { ok: false, error: "forbidden" };
@@ -90,7 +92,10 @@ async function authorizeGuild(guildId: unknown): Promise<{ ok: true; guildId: st
   return { ok: true, guildId, userId };
 }
 
-async function validateInput(guildId: string, input: DiscordSubscriptionInput): Promise<{ ok: true; value: ValidSubscription } | { ok: false; error: ActionError; fieldErrors?: DiscordSubscriptionFieldErrors }> {
+async function validateInput(
+  guildId: string,
+  input: DiscordSubscriptionInput,
+): Promise<{ ok: true; value: ValidSubscription } | { ok: false; error: ActionError; fieldErrors?: DiscordSubscriptionFieldErrors }> {
   const fieldErrors: DiscordSubscriptionFieldErrors = {};
 
   const channelId = typeof input.channelId === "string" ? input.channelId : "";
@@ -122,7 +127,10 @@ async function validateInput(guildId: string, input: DiscordSubscriptionInput): 
   else if (teamIds.length > DISCORD_BOT_LIMITS.filterTeams) fieldErrors.filterTeamIds = "tooMany";
   else if (teamIds.length > 0) {
     const unique = [...new Set(teamIds as number[])];
-    const found = await db.select({ id: teams.id }).from(teams).where(and(inArray(teams.id, unique), eq(teams.isGhost, false)));
+    const found = await db
+      .select({ id: teams.id })
+      .from(teams)
+      .where(and(inArray(teams.id, unique), eq(teams.isGhost, false)));
     if (found.length !== unique.length) fieldErrors.filterTeamIds = "unknownTeam";
   }
 
@@ -159,7 +167,11 @@ export async function createDiscordSubscription(guildId: string, input: DiscordS
   return { ok: true };
 }
 
-export async function updateDiscordSubscription(guildId: string, subscriptionId: number, input: DiscordSubscriptionInput): Promise<SaveDiscordSubscriptionResult> {
+export async function updateDiscordSubscription(
+  guildId: string,
+  subscriptionId: number,
+  input: DiscordSubscriptionInput,
+): Promise<SaveDiscordSubscriptionResult> {
   const auth = await authorizeGuild(guildId);
   if (!auth.ok) return auth;
   if (!isId(subscriptionId)) return { ok: false, error: "notFound" };
@@ -203,7 +215,8 @@ export async function deleteDiscordSubscription(guildId: string, subscriptionId:
 
 export type DiscordColorsInput = { live: unknown; finished: unknown; map: unknown; background: unknown; matchButton: unknown };
 export type DiscordColorsFieldErrors = Partial<Record<"live" | "finished" | "map" | "background" | "matchButton", "invalid">>;
-export type SaveDiscordColorsResult = { ok: true } | { ok: false; error: "notAuthenticated" | "forbidden" | "blacklisted" | "invalid"; fieldErrors?: DiscordColorsFieldErrors };
+export type SaveDiscordColorsResult =
+  { ok: true } | { ok: false; error: "notAuthenticated" | "forbidden" | "blacklisted" | "invalid"; fieldErrors?: DiscordColorsFieldErrors };
 
 /** Accent colors, template background and match button of the server, an empty color restores the default. */
 export async function saveDiscordColors(guildId: string, input: DiscordColorsInput): Promise<SaveDiscordColorsResult> {
@@ -221,8 +234,18 @@ export async function saveDiscordColors(guildId: string, input: DiscordColorsInp
   if (typeof input?.matchButton !== "boolean") fieldErrors.matchButton = "invalid";
   if (Object.keys(fieldErrors).length > 0) return { ok: false, error: "invalid", fieldErrors };
 
-  const colors = { colorLive: values.live, colorFinished: values.finished, colorMap: values.map, colorBackground: values.background, matchButton: input.matchButton as boolean, updatedAt: new Date() };
-  await db.insert(discordBotGuildSettings).values({ guildId: auth.guildId, ...colors }).onConflictDoUpdate({ target: discordBotGuildSettings.guildId, set: colors });
+  const colors = {
+    colorLive: values.live,
+    colorFinished: values.finished,
+    colorMap: values.map,
+    colorBackground: values.background,
+    matchButton: input.matchButton as boolean,
+    updatedAt: new Date(),
+  };
+  await db
+    .insert(discordBotGuildSettings)
+    .values({ guildId: auth.guildId, ...colors })
+    .onConflictDoUpdate({ target: discordBotGuildSettings.guildId, set: colors });
   return { ok: true };
 }
 
@@ -238,17 +261,30 @@ export async function connectCustomDiscordBot(guildId: string, token: unknown): 
   const auth = await authorizeGuild(guildId);
   if (!auth.ok) return auth;
 
-  if (!(await checkRateLimit(`discord-bot-connect:${auth.userId}`, CONNECT_WINDOW_MS, CONNECT_MAX_PER_WINDOW))) return { ok: false, error: "invalid", fieldErrors: { token: "rateLimited" } };
+  if (!(await checkRateLimit(`discord-bot-connect:${auth.userId}`, CONNECT_WINDOW_MS, CONNECT_MAX_PER_WINDOW)))
+    return { ok: false, error: "invalid", fieldErrors: { token: "rateLimited" } };
 
   const trimmed = typeof token === "string" ? token.trim() : "";
   if (!trimmed) return { ok: false, error: "invalid", fieldErrors: { token: "required" } };
   const identity = trimmed.length <= 200 ? await fetchBotIdentity(trimmed) : null;
   if (!identity) return { ok: false, error: "invalid", fieldErrors: { token: "invalidToken" } };
 
-  const bot = { botTokenEncrypted: encrypt(trimmed), botUserId: identity.userId, botName: identity.name, botAvatarUrl: identity.avatarUrl, updatedAt: new Date() };
-  await db.insert(discordBotGuildSettings).values({ guildId: auth.guildId, ...bot }).onConflictDoUpdate({ target: discordBotGuildSettings.guildId, set: bot });
+  const bot = {
+    botTokenEncrypted: encrypt(trimmed),
+    botUserId: identity.userId,
+    botName: identity.name,
+    botAvatarUrl: identity.avatarUrl,
+    updatedAt: new Date(),
+  };
+  await db
+    .insert(discordBotGuildSettings)
+    .values({ guildId: auth.guildId, ...bot })
+    .onConflictDoUpdate({ target: discordBotGuildSettings.guildId, set: bot });
   // Alerts switched off because the previous bot lost a channel get another chance.
-  await db.update(discordBotSubscriptions).set({ isActive: true, disabledReason: null, updatedAt: new Date() }).where(eq(discordBotSubscriptions.guildId, auth.guildId));
+  await db
+    .update(discordBotSubscriptions)
+    .set({ isActive: true, disabledReason: null, updatedAt: new Date() })
+    .where(eq(discordBotSubscriptions.guildId, auth.guildId));
   return { ok: true };
 }
 
@@ -270,7 +306,10 @@ const BACKGROUND_MIN_SIDE = 400;
 const BACKGROUND_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
 /** Authorized server and a valid alert type. */
-async function authorizeEvent(guildId: unknown, event: unknown): Promise<{ ok: true; guildId: string; userId: string; event: DiscordBotEvent } | { ok: false; error: TemplateActionError }> {
+async function authorizeEvent(
+  guildId: unknown,
+  event: unknown,
+): Promise<{ ok: true; guildId: string; userId: string; event: DiscordBotEvent } | { ok: false; error: TemplateActionError }> {
   const auth = await authorizeGuild(guildId);
   if (!auth.ok) return auth;
   if (!(DISCORD_BOT_EVENTS as readonly unknown[]).includes(event)) return { ok: false, error: "invalid" };
@@ -278,7 +317,11 @@ async function authorizeEvent(guildId: unknown, event: unknown): Promise<{ ok: t
 }
 
 /** Writes the template of an alert type and puts it back in the review queue. */
-async function writeTemplate(auth: { guildId: string; userId: string; event: DiscordBotEvent }, template: AlertTemplate, imagePins: Record<string, string>): Promise<void> {
+async function writeTemplate(
+  auth: { guildId: string; userId: string; event: DiscordBotEvent },
+  template: AlertTemplate,
+  imagePins: Record<string, string>,
+): Promise<void> {
   const values = { template, imagePins, updatedAt: new Date() };
   await db
     .insert(discordBotTemplates)
@@ -328,7 +371,15 @@ export async function uploadDiscordBackground(guildId: string, event: DiscordBot
 
   const stored_ = (await getGuildTemplates(auth.guildId)).get(auth.event);
   const existing = stored_?.template;
-  const template = { ...(existing ?? createDefaultTemplate(auth.event === "match_live" ? "live" : auth.event === "map_finished" ? "map" : "finished", "score", (await getGuildSettings(auth.guildId))?.colorBackground ?? DISCORD_BOT_DEFAULT_BACKGROUND)), backgroundImageId: stored.id };
+  const template = {
+    ...(existing ??
+      createDefaultTemplate(
+        auth.event === "match_live" ? "live" : auth.event === "map_finished" ? "map" : "finished",
+        "score",
+        (await getGuildSettings(auth.guildId))?.colorBackground ?? DISCORD_BOT_DEFAULT_BACKGROUND,
+      )),
+    backgroundImageId: stored.id,
+  };
   try {
     await writeTemplate(auth, template, stored_?.imagePins ?? {});
   } catch (error) {
@@ -362,7 +413,10 @@ export async function chooseDiscordTemplatePreset(guildId: string, event: Discor
   const kind = KIND_BY_EVENT[auth.event];
   if (typeof preset !== "string" || !(presetsOf(kind) as string[]).includes(preset)) return { ok: false, error: "invalid" };
 
-  const template = { ...createDefaultTemplate(kind, preset as TemplatePreset, (await getGuildSettings(auth.guildId))?.colorBackground ?? DISCORD_BOT_DEFAULT_BACKGROUND), backgroundImageId: await currentBackgroundId(auth.guildId, auth.event) };
+  const template = {
+    ...createDefaultTemplate(kind, preset as TemplatePreset, (await getGuildSettings(auth.guildId))?.colorBackground ?? DISCORD_BOT_DEFAULT_BACKGROUND),
+    backgroundImageId: await currentBackgroundId(auth.guildId, auth.event),
+  };
   await writeTemplate(auth, template, {});
   return { ok: true };
 }
@@ -384,14 +438,25 @@ export async function deleteDiscordTemplate(guildId: string, event: DiscordBotEv
 
 export type SendTestAlertResult =
   | { ok: true }
-  | { ok: false; error: TemplateActionError | "rateLimited" | "channelsUnavailable" | "sendFailed"; fieldErrors?: { channelId: "required" | "unknownChannel" }; issues?: string[] };
+  | {
+      ok: false;
+      error: TemplateActionError | "rateLimited" | "channelsUnavailable" | "sendFailed";
+      fieldErrors?: { channelId: "required" | "unknownChannel" };
+      issues?: string[];
+    };
 
 const TEST_COOLDOWN_MS = 10_000;
 const KIND_BY_EVENT = { match_live: "live", match_finished: "finished", map_finished: "map" } as const;
 const COLOR_FIELD_BY_EVENT = { match_live: "colorLive", match_finished: "colorFinished", map_finished: "colorMap" } as const;
 
 /** Posts the template being edited, filled with the preview match, in a channel of the server. */
-export async function sendDiscordTestAlert(guildId: string, event: DiscordBotEvent, channelId: unknown, locale: unknown, input: unknown): Promise<SendTestAlertResult> {
+export async function sendDiscordTestAlert(
+  guildId: string,
+  event: DiscordBotEvent,
+  channelId: unknown,
+  locale: unknown,
+  input: unknown,
+): Promise<SendTestAlertResult> {
   const auth = await authorizeEvent(guildId, event);
   if (!auth.ok) return auth;
 

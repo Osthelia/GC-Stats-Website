@@ -23,7 +23,12 @@ import { gameFromParams } from "@/lib/game";
 import { publicGameGate } from "@/lib/api/game-gate";
 import { gameHasMaps } from "@gc-stats/db/game";
 
-const HEADERS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Cache-Control": "no-store" };
+const HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Cache-Control": "no-store",
+};
 
 function error(status: number, message: string) {
   return NextResponse.json({ error: message }, { status, headers: HEADERS });
@@ -64,7 +69,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ game
   const [state, header] = await Promise.all([getVetoState(game, matchId), getVetoMatchHeader(game, matchId)]);
   if (!state || !header) return error(404, "Veto not available for this match");
 
-  const team = (id: number, name: string, side: typeof header.a) => ({ id, name, short_name: side.shortName, logo_url: absoluteUrl(side.logoUrl), logo_url_light: absoluteUrl(side.logoUrlLight) });
+  const team = (id: number, name: string, side: typeof header.a) => ({
+    id,
+    name,
+    short_name: side.shortName,
+    logo_url: absoluteUrl(side.logoUrl),
+    logo_url_light: absoluteUrl(side.logoUrlLight),
+  });
   return NextResponse.json(
     {
       match_id: matchId,
@@ -82,8 +93,15 @@ export async function GET(request: Request, { params }: { params: Promise<{ game
       server_now: new Date().toISOString(),
       steps: state.steps.map((s) => ({ kind: s.kind, team_id: s.entrantId, map_index: s.mapIndex })),
       pool: state.pool.map((name) => ({ name, image_url: absoluteUrl(mapSplashUrl(name)) })),
-      vetos: state.records.map((r, index) => ({ order: index + 1, team_id: r.entrantId, map_name: r.mapName, type: r.type, side: r.side, side_picked_by_team_id: r.sidePickedByEntrantId })),
+      vetos: state.records.map((r, index) => ({
+        order: index + 1,
+        team_id: r.entrantId,
+        map_name: r.mapName,
+        type: r.type,
+        side: r.side,
+        side_picked_by_team_id: r.sidePickedByEntrantId,
+      })),
     },
-    { headers: HEADERS }
+    { headers: HEADERS },
   );
 }

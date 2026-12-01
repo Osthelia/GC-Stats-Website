@@ -66,9 +66,30 @@ export function NewsLanguagesPanel({
         <Table>
           <TableHeader>
             <TableRow>
-              <AdminSortableTh pathname={sortable.pathname} col="code" label={t("columnCode")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-              <AdminSortableTh pathname={sortable.pathname} col="name" label={t("columnName")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-              <AdminSortableTh pathname={sortable.pathname} col="sortOrder" label={t("columnSortOrder")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="code"
+                label={t("columnCode")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="name"
+                label={t("columnName")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="sortOrder"
+                label={t("columnSortOrder")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
               <TableHead>{t("columnStatus")}</TableHead>
               <TableHead className="text-right" />
             </TableRow>
@@ -95,7 +116,13 @@ export function NewsLanguagesPanel({
                       <Button variant="outline" size="sm" onClick={() => setEditing(language)}>
                         {t("editButton")}
                       </Button>
-                      <Button variant="outline" size="sm" disabled={isPending} onClick={() => setDeleting(language)} className="text-destructive hover:text-destructive">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={isPending}
+                        onClick={() => setDeleting(language)}
+                        className="text-destructive hover:text-destructive"
+                      >
                         {t("deleteButton")}
                       </Button>
                     </div>

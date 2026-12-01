@@ -46,12 +46,24 @@ function financeConditions(q: string, type: FinanceTypeFilter) {
   return conditions.length ? and(...conditions) : undefined;
 }
 
-export async function listAdminFinanceEntries(opts: { q: string; type: FinanceTypeFilter; sort: FinanceSort; direction: SortDirection; page: number }): Promise<{ rows: AdminFinanceEntry[]; total: number }> {
+export async function listAdminFinanceEntries(opts: {
+  q: string;
+  type: FinanceTypeFilter;
+  sort: FinanceSort;
+  direction: SortDirection;
+  page: number;
+}): Promise<{ rows: AdminFinanceEntry[]; total: number }> {
   const { q, type, sort, direction, page } = opts;
   const where = financeConditions(q, type);
 
   const sortCol =
-    sort === "label" ? financeEntries.label : sort === "category" ? financeEntries.category : sort === "amount" ? financeEntries.amountUsd : financeEntries.entryDate;
+    sort === "label"
+      ? financeEntries.label
+      : sort === "category"
+        ? financeEntries.category
+        : sort === "amount"
+          ? financeEntries.amountUsd
+          : financeEntries.entryDate;
   const orderBy = direction === "desc" ? desc(sortCol) : asc(sortCol);
 
   const [rows, totalRows] = await Promise.all([
@@ -62,7 +74,10 @@ export async function listAdminFinanceEntries(opts: { q: string; type: FinanceTy
       .orderBy(orderBy, desc(financeEntries.id))
       .limit(FINANCE_PAGE_SIZE)
       .offset((page - 1) * FINANCE_PAGE_SIZE),
-    db.select({ total: sql<number>`count(*)` }).from(financeEntries).where(where),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(financeEntries)
+      .where(where),
   ]);
 
   return { rows: rows as AdminFinanceEntry[], total: Number(totalRows[0]?.total ?? 0) };

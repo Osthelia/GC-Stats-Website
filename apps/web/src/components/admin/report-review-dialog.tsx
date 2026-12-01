@@ -92,7 +92,14 @@ export function ReportReviewDialog({
 
           <div className="flex flex-col gap-4 py-2">
             <FormField label={t("noteLabel")} htmlFor="report-note" required error={err}>
-              <Textarea id="report-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("notePlaceholder")} aria-invalid={!!fieldErrors.note} rows={4} />
+              <Textarea
+                id="report-note"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder={t("notePlaceholder")}
+                aria-invalid={!!fieldErrors.note}
+                rows={4}
+              />
             </FormField>
 
             {action === "resolved" && report?.reportedMessageId != null && (
@@ -114,7 +121,12 @@ export function ReportReviewDialog({
             <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
               {t("cancel")}
             </Button>
-            <Button onClick={handleSubmit} disabled={isPending} className={action === "resolved" ? "bg-emerald-600 hover:bg-emerald-700" : undefined} variant={action === "dismissed" ? "outline" : "default"}>
+            <Button
+              onClick={handleSubmit}
+              disabled={isPending}
+              className={action === "resolved" ? "bg-emerald-600 hover:bg-emerald-700" : undefined}
+              variant={action === "dismissed" ? "outline" : "default"}
+            >
               {isPending ? t("saving") : action === "resolved" ? t("resolveConfirm") : t("dismissConfirm")}
             </Button>
           </DialogFooter>

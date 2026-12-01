@@ -14,17 +14,28 @@ import { sharedPeople, valPersonEsportsAccounts as accounts } from "@gc-stats/db
 import type { PersonWriteClient } from "@/lib/person-service";
 
 export async function listEsportsPuuids(personId: number, client: Pick<typeof db, "select"> = db): Promise<string[]> {
-  const rows = await client.select({ puuid: accounts.puuid }).from(accounts).where(eq(accounts.personId, personId)).orderBy(asc(accounts.createdAt), asc(accounts.puuid));
+  const rows = await client
+    .select({ puuid: accounts.puuid })
+    .from(accounts)
+    .where(eq(accounts.personId, personId))
+    .orderBy(asc(accounts.createdAt), asc(accounts.puuid));
   return rows.map((row) => row.puuid);
 }
 
 export async function countEsportsAccounts(personId: number): Promise<number> {
-  const [row] = await db.select({ count: sql<number>`count(*)::int` }).from(accounts).where(eq(accounts.personId, personId));
+  const [row] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(accounts)
+    .where(eq(accounts.personId, personId));
   return row?.count ?? 0;
 }
 
 /** The first of these accounts held by someone other than `personId`. */
-export async function findEsportsAccountHeldByOther(puuids: string[], personId: number, client: Pick<typeof db, "select"> = db): Promise<{ puuid: string; handle: string } | null> {
+export async function findEsportsAccountHeldByOther(
+  puuids: string[],
+  personId: number,
+  client: Pick<typeof db, "select"> = db,
+): Promise<{ puuid: string; handle: string } | null> {
   if (puuids.length === 0) return null;
   const [held] = await client
     .select({ puuid: accounts.puuid, handle: sharedPeople.handle })
@@ -40,7 +51,11 @@ export async function findEsportsAccountHeldByOther(puuids: string[], personId: 
 export async function changeEsportsAccounts(client: PersonWriteClient, personId: number, added: string[], removed: string[]): Promise<string[]> {
   if (removed.length) await client.delete(accounts).where(and(eq(accounts.personId, personId), inArray(accounts.puuid, removed)));
   if (added.length === 0) return [];
-  const stored = await client.insert(accounts).values(added.map((puuid) => ({ puuid, personId }))).onConflictDoNothing().returning({ puuid: accounts.puuid });
+  const stored = await client
+    .insert(accounts)
+    .values(added.map((puuid) => ({ puuid, personId })))
+    .onConflictDoNothing()
+    .returning({ puuid: accounts.puuid });
   return added.filter((puuid) => !stored.some((row) => row.puuid === puuid));
 }
 

@@ -37,7 +37,16 @@ async function currentIp(): Promise<string | null> {
 export async function logAccountActivity(input: AccountActivityInput, client?: ActivityLogClient): Promise<void> {
   const { userId, event, description, actorUserId = userId, ip, changes, properties } = input;
   await logActivity(
-    { subject: "user", subjectId: userId, logName: "account", event, description, actorUserId, changes, properties: { ...properties, ip: ip ?? (await currentIp()) } },
-    client
+    {
+      subject: "user",
+      subjectId: userId,
+      logName: "account",
+      event,
+      description,
+      actorUserId,
+      changes,
+      properties: { ...properties, ip: ip ?? (await currentIp()) },
+    },
+    client,
   );
 }

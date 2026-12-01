@@ -84,7 +84,11 @@ export async function listAdminSanctions(opts: {
   if (q) {
     const numeric = /^\d+$/.test(q);
     const variants = typoVariants(q.toLowerCase());
-    const clauses = [...variants.map((v) => foldedIlike(sanctions.reason, v)), ...variants.map((v) => foldedIlike(users.username, v)), ...variants.map((v) => foldedIlikeExpr(teamName, v))];
+    const clauses = [
+      ...variants.map((v) => foldedIlike(sanctions.reason, v)),
+      ...variants.map((v) => foldedIlike(users.username, v)),
+      ...variants.map((v) => foldedIlikeExpr(teamName, v)),
+    ];
     if (numeric) clauses.push(eq(sanctions.id, Number(q)));
     conditions.push(or(...clauses));
   }

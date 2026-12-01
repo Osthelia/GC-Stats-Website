@@ -109,14 +109,19 @@ function buildInitialGraph(
   initialMatches: EditorMatch[],
   initialEdges: EditorEdge[],
   entrants: { id: number; displayName: string; seed: number | null }[],
-  tbdLabel: string
+  tbdLabel: string,
 ) {
   const graphContainers = containers.filter((c) => c.containerType === "bracket" || (c.config as { type?: string } | null)?.type === "round_robin");
   const containerIds = new Set(graphContainers.map((c) => c.id));
   const relevantMatches = initialMatches.filter((m) => containerIds.has(m.containerId));
   const relevantEdges = initialEdges.filter((e) => relevantMatches.some((m) => m.id === e.fromMatchId));
 
-  const layoutInputMatches = relevantMatches.map((m) => ({ id: String(m.id), containerId: String(m.containerId), round: m.round, displayOrder: m.displayOrder }));
+  const layoutInputMatches = relevantMatches.map((m) => ({
+    id: String(m.id),
+    containerId: String(m.containerId),
+    round: m.round,
+    displayOrder: m.displayOrder,
+  }));
   const containerOrder = graphContainers.map((c) => String(c.id));
   const layout = layoutEditorGrid(layoutInputMatches, containerOrder, LAYOUT_OPTS);
 
@@ -193,7 +198,7 @@ function BracketEditorCanvasInner({
   const tbdLabel = t("tbdLabel");
   const initial = useMemo(
     () => buildInitialGraph(tournamentId, containers, initialMatches, initialEdges, entrants, tbdLabel),
-    [tournamentId, containers, initialMatches, initialEdges, entrants, tbdLabel]
+    [tournamentId, containers, initialMatches, initialEdges, entrants, tbdLabel],
   );
   const [nodes, setNodes, onNodesChange] = useNodesState<Node<MatchNodeData>>(initial.nodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>(initial.edges);
@@ -230,11 +235,11 @@ function BracketEditorCanvasInner({
                   slotBLabel: slot === "b" && source.type === "entrant" ? entrantLabel(source.entrantId, entrants, tbdLabel) : n.data.slotBLabel,
                 },
               }
-            : n
-        )
+            : n,
+        ),
       );
     },
-    [setEdges, setNodes, entrants, tbdLabel]
+    [setEdges, setNodes, entrants, tbdLabel],
   );
 
   // A match is only actually removed once the pending confirm dialog is
@@ -248,7 +253,7 @@ function BracketEditorCanvasInner({
       setEdges((prev) => prev.filter((e) => e.source !== nodeId && e.target !== nodeId));
       setPendingDeleteNodeId(null);
     },
-    [setNodes, setEdges]
+    [setNodes, setEdges],
   );
 
   // Removing a link doesn't just drop the edge — the match it fed goes back
@@ -268,11 +273,11 @@ function BracketEditorCanvasInner({
                   slotB: edge.targetHandle === "b" ? { type: "unset" as const } : n.data.slotB,
                 },
               }
-            : n
-        )
+            : n,
+        ),
       );
     },
-    [setEdges, setNodes]
+    [setEdges, setNodes],
   );
 
   // Nodes are built once from server data; wire the (stable) setSlot callback in.
@@ -281,14 +286,19 @@ function BracketEditorCanvasInner({
       nodes.map((n) => ({
         ...n,
         draggable: !startedIds.has(n.id),
-        data: { ...n.data, onSetSlot: (slot: "a" | "b", source: EditorSlotSource) => setSlot(n.id, slot, source), onDelete: () => requestDeleteNode(n.id), readOnly: startedIds.has(n.id) },
+        data: {
+          ...n.data,
+          onSetSlot: (slot: "a" | "b", source: EditorSlotSource) => setSlot(n.id, slot, source),
+          onDelete: () => requestDeleteNode(n.id),
+          readOnly: startedIds.has(n.id),
+        },
       })),
-    [nodes, setSlot, requestDeleteNode, startedIds]
+    [nodes, setSlot, requestDeleteNode, startedIds],
   );
 
   const edgesWithHandlers = useMemo(
     () => edges.map((e) => ({ ...e, type: "deletable", data: { onDelete: () => deleteEdge(e), readOnly: false } as DeletableEdgeData })),
-    [edges, deleteEdge]
+    [edges, deleteEdge],
   );
 
   const onConnect = useCallback(
@@ -297,14 +307,21 @@ function BracketEditorCanvasInner({
       setEdges((prev) =>
         addEdge(
           { ...connection, type: "deletable", style: { stroke: connection.sourceHandle === "winner" ? "#10b981" : "#f43f5e" } },
-          prev.filter((e) => !(e.target === connection.target && e.targetHandle === targetSlot))
-        )
+          prev.filter((e) => !(e.target === connection.target && e.targetHandle === targetSlot)),
+        ),
       );
       setNodes((prev) =>
-        prev.map((n) => (n.id === connection.target ? { ...n, data: { ...n.data, slotA: targetSlot === "a" ? { type: "edge" } : n.data.slotA, slotB: targetSlot === "b" ? { type: "edge" } : n.data.slotB } } : n))
+        prev.map((n) =>
+          n.id === connection.target
+            ? {
+                ...n,
+                data: { ...n.data, slotA: targetSlot === "a" ? { type: "edge" } : n.data.slotA, slotB: targetSlot === "b" ? { type: "edge" } : n.data.slotB },
+              }
+            : n,
+        ),
       );
     },
-    [setEdges, setNodes]
+    [setEdges, setNodes],
   );
 
   const resolveContainerId = useCallback(
@@ -312,7 +329,7 @@ function BracketEditorCanvasInner({
       const node = nodes.find((n) => n.id === nodeId);
       return node?.data.containerId ?? null;
     },
-    [nodes]
+    [nodes],
   );
 
   // Grid columns are strictly per-container round numbers (cf.
@@ -327,34 +344,37 @@ function BracketEditorCanvasInner({
       if (containerId === null) return;
       const snapped = snapToGrid(node.position.x, node.position.y, String(containerId), initial.layout, LAYOUT_OPTS);
       setNodes((prev) =>
-        prev.map((n) => (n.id === node.id ? { ...n, position: { x: snapped.x, y: snapped.y }, data: { ...n.data, round: snapped.round } } : n))
+        prev.map((n) => (n.id === node.id ? { ...n, position: { x: snapped.x, y: snapped.y }, data: { ...n.data, round: snapped.round } } : n)),
       );
     },
-    [startedIds, resolveContainerId, initial.layout, setNodes]
+    [startedIds, resolveContainerId, initial.layout, setNodes],
   );
 
   const currentGraph: BracketGraph = useMemo(
     () => ({
-      matches: nodesWithHandlers.map(
-        (n): EngineMatchNode => ({
-          id: n.id,
-          containerId: String(resolveContainerId(n.id) ?? "?"),
-          round: n.data.round,
-          label: n.data.label ?? undefined,
-          bestOf: 1,
-          status: "pending",
-          seeds: [
-            ...(n.data.slotA.type === "entrant" ? [{ slot: "a" as const, source: { type: "seed" as const, seed: n.data.slotA.entrantId } }] : []),
-            ...(n.data.slotA.type === "bye" ? [{ slot: "a" as const, source: { type: "bye" as const } }] : []),
-            ...(n.data.slotB.type === "entrant" ? [{ slot: "b" as const, source: { type: "seed" as const, seed: n.data.slotB.entrantId } }] : []),
-            ...(n.data.slotB.type === "bye" ? [{ slot: "b" as const, source: { type: "bye" as const } }] : []),
-          ],
-        })
-      ),
-      edges: edges.map((e) => ({ fromMatchId: e.source, fromResult: e.sourceHandle as "winner" | "loser", toMatchId: e.target, toSlot: e.targetHandle as "a" | "b" })),
+      matches: nodesWithHandlers.map((n): EngineMatchNode => ({
+        id: n.id,
+        containerId: String(resolveContainerId(n.id) ?? "?"),
+        round: n.data.round,
+        label: n.data.label ?? undefined,
+        bestOf: 1,
+        status: "pending",
+        seeds: [
+          ...(n.data.slotA.type === "entrant" ? [{ slot: "a" as const, source: { type: "seed" as const, seed: n.data.slotA.entrantId } }] : []),
+          ...(n.data.slotA.type === "bye" ? [{ slot: "a" as const, source: { type: "bye" as const } }] : []),
+          ...(n.data.slotB.type === "entrant" ? [{ slot: "b" as const, source: { type: "seed" as const, seed: n.data.slotB.entrantId } }] : []),
+          ...(n.data.slotB.type === "bye" ? [{ slot: "b" as const, source: { type: "bye" as const } }] : []),
+        ],
+      })),
+      edges: edges.map((e) => ({
+        fromMatchId: e.source,
+        fromResult: e.sourceHandle as "winner" | "loser",
+        toMatchId: e.target,
+        toSlot: e.targetHandle as "a" | "b",
+      })),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [nodesWithHandlers, edges]
+    [nodesWithHandlers, edges],
   );
 
   const validation = useMemo(() => validateEditorGraph(currentGraph), [currentGraph]);
@@ -420,11 +440,11 @@ function BracketEditorCanvasInner({
       }
     }
     return result;
-  }, [nodesWithHandlers, resolveContainerId, initialMatches, initial.graphContainers, initial.layout]);
+  }, [nodesWithHandlers, resolveContainerId, initialMatches, initial.graphContainers, initial.layout, stageId]);
 
   const displayNodes: CanvasNode[] = useMemo(
     () => [...nodesWithHandlers.map((n) => ({ ...n, data: { ...n.data, invalid: invalidNodeIds.has(n.id) } })), ...roundHeaderNodes],
-    [nodesWithHandlers, invalidNodeIds, roundHeaderNodes]
+    [nodesWithHandlers, invalidNodeIds, roundHeaderNodes],
   );
 
   // Adapters: the managed node state (useNodesState) only ever tracks
@@ -433,17 +453,23 @@ function BracketEditorCanvasInner({
   // change reported for one is simply dropped here rather than applied.
   const handleNodesChange: OnNodesChange<CanvasNode> = useCallback(
     (changes) => {
-      const matchChanges = changes.filter((c) => "id" in c && nodes.some((n) => n.id === c.id) && !(c.type === "remove" && startedIds.has(c.id))) as NodeChange<Node<MatchNodeData>>[];
+      const matchChanges = changes.filter((c) => "id" in c && nodes.some((n) => n.id === c.id) && !(c.type === "remove" && startedIds.has(c.id))) as NodeChange<
+        Node<MatchNodeData>
+      >[];
       onNodesChange(matchChanges);
     },
-    [onNodesChange, nodes, startedIds]
+    [onNodesChange, nodes, startedIds],
   );
   const handleNodeDragStop: OnNodeDrag<CanvasNode> = useCallback(
     (event, node, draggedNodes) => {
       if (node.type !== "matchNode") return;
-      onNodeDragStop(event, node as Node<MatchNodeData>, draggedNodes.filter((n): n is Node<MatchNodeData> => n.type === "matchNode"));
+      onNodeDragStop(
+        event,
+        node as Node<MatchNodeData>,
+        draggedNodes.filter((n): n is Node<MatchNodeData> => n.type === "matchNode"),
+      );
     },
-    [onNodeDragStop]
+    [onNodeDragStop],
   );
 
   // The delete-link button on each edge (DeletableEdge) already resets the
@@ -459,7 +485,7 @@ function BracketEditorCanvasInner({
       }
       onEdgesChange(changes.filter((c) => c.type !== "remove"));
     },
-    [edges, deleteEdge, onEdgesChange]
+    [edges, deleteEdge, onEdgesChange],
   );
 
   function addMatch() {
@@ -542,7 +568,13 @@ function BracketEditorCanvasInner({
     <div className="flex flex-col gap-3">
       {locked && <p className="rounded-md border bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{t("startedNotice")}</p>}
 
-      {!locked && <GenerateTemplateForm stageId={stageId} seededEntrants={entrants.filter((e): e is { id: number; seed: number; displayName: string } => e.seed !== null)} onGenerated={() => router.refresh()} />}
+      {!locked && (
+        <GenerateTemplateForm
+          stageId={stageId}
+          seededEntrants={entrants.filter((e): e is { id: number; seed: number; displayName: string } => e.seed !== null)}
+          onGenerated={() => router.refresh()}
+        />
+      )}
 
       <div className="flex items-center gap-2 text-sm">
         <span className="text-muted-foreground">{t("addMatchLabel")}</span>

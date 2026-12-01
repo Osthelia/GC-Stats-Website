@@ -11,5 +11,9 @@ import { Badge } from "@/components/ui/badge";
 
 /** "Hidden from public" marker on a history entry (team name / logo), same amber accent as the moderation "hidden" status. */
 export function HiddenBadge({ children }: { children: ReactNode }) {
-  return <Badge variant="outline" className="border-amber-400/20 bg-amber-400/10 text-amber-300">{children}</Badge>;
+  return (
+    <Badge variant="outline" className="border-amber-400/20 bg-amber-400/10 text-amber-300">
+      {children}
+    </Badge>
+  );
 }

@@ -28,7 +28,13 @@ function players(): RatingPlayer[] {
   ];
 }
 
-function kill(timeMs: number, killer: string | null, victim: string, assistants: string[] = [], cause: RatingKill["cause"] = killer ? "player" : "self"): RatingKill {
+function kill(
+  timeMs: number,
+  killer: string | null,
+  victim: string,
+  assistants: string[] = [],
+  cause: RatingKill["cause"] = killer ? "player" : "self",
+): RatingKill {
   return { timeMs, cause, killer, victim, assistants };
 }
 
@@ -44,7 +50,8 @@ function input(rounds: RatingRound[]): RatingMapInput {
 function seededCounts(): WinProbCounts {
   const counts: WinProbCounts = {};
   for (const planted of [0, 1]) {
-    for (let diff = -5; diff <= 5; diff++) counts[`d${diff}p${planted}`] = [10000, Math.round(10000 * Math.min(0.97, Math.max(0.03, 0.5 + 0.09 * diff + 0.15 * planted)))];
+    for (let diff = -5; diff <= 5; diff++)
+      counts[`d${diff}p${planted}`] = [10000, Math.round(10000 * Math.min(0.97, Math.max(0.03, 0.5 + 0.09 * diff + 0.15 * planted)))];
   }
   return counts;
 }
@@ -170,7 +177,9 @@ describe("rating model", () => {
     for (let i = 0; i < 24; i++) {
       // r1 kills on most rounds, the rest of the server trades kills evenly.
       const killer = i % 4 === 0 ? "r2" : "r1";
-      rounds.push(round([kill(1000, killer, BLUE[i % 5]!), kill(2000, BLUE[(i + 1) % 5]!, RED[(i % 4) + 1]!)], { roundNum: i, winnerTeam: i % 3 === 0 ? "Blue" : "Red" }));
+      rounds.push(
+        round([kill(1000, killer, BLUE[i % 5]!), kill(2000, BLUE[(i + 1) % 5]!, RED[(i % 4) + 1]!)], { roundNum: i, winnerTeam: i % 3 === 0 ? "Blue" : "Red" }),
+      );
     }
     const maps = [input(rounds), input(rounds.map((r) => ({ ...r, kills: [...r.kills].reverse() })))];
     const counts = {};

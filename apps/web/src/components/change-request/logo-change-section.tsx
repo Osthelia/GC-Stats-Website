@@ -60,7 +60,7 @@ export function LogoChangeSection({
   const isPerson = subjectType === "person";
 
   const [edits, setEdits] = useState<Record<string, EditState>>(() =>
-    Object.fromEntries(logos.map((l) => [l.id, { theme: l.theme ?? NO_THEME, since: l.since ?? today(), until: l.until ?? "", deleted: false }]))
+    Object.fromEntries(logos.map((l) => [l.id, { theme: l.theme ?? NO_THEME, since: l.since ?? today(), until: l.until ?? "", deleted: false }])),
   );
 
   const current = logos.find((l) => l.isOngoing && l.isVisible) ?? null;
@@ -130,7 +130,9 @@ export function LogoChangeSection({
               >
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)]">
-                    {entry.thumbnailUrl && <Image src={entry.thumbnailUrl} alt="" width={32} height={32} className="h-8 w-8 rounded-md object-contain" unoptimized />}
+                    {entry.thumbnailUrl && (
+                      <Image src={entry.thumbnailUrl} alt="" width={32} height={32} className="h-8 w-8 rounded-md object-contain" unoptimized />
+                    )}
                   </div>
                   {!edit.deleted ? (
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -171,7 +173,11 @@ export function LogoChangeSection({
               <div className="flex items-center gap-2">
                 {preview && <Image src={preview} alt="" width={28} height={28} className="h-7 w-7 rounded-md object-cover" unoptimized />}
                 <span className="truncate text-[13px] text-neutral-400">{fileName}</span>
-                <button type="button" onClick={() => handleFile(null)} className="text-[12px] text-neutral-500 underline transition-colors hover:text-neutral-300 active:opacity-70">
+                <button
+                  type="button"
+                  onClick={() => handleFile(null)}
+                  className="text-[12px] text-neutral-500 underline transition-colors hover:text-neutral-300 active:opacity-70"
+                >
                   {t("remove")}
                 </button>
               </div>

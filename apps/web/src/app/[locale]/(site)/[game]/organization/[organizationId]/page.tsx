@@ -15,11 +15,7 @@ import { getOrganizationPageInfo } from "@/lib/organization-page-data";
 import { gameFromParams } from "@/lib/game";
 
 /** Link shared without its slug: send it to the canonical URL. */
-export default async function OrganizationIdRedirectPage({
-  params,
-}: {
-  params: Promise<{ organizationId: string; game: string }>;
-}) {
+export default async function OrganizationIdRedirectPage({ params }: { params: Promise<{ organizationId: string; game: string }> }) {
   const game = await gameFromParams(params);
   const id = parseEntityId((await params).organizationId);
   if (id === null) notFound();

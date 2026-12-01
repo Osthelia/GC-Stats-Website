@@ -31,12 +31,7 @@ export async function resetDataExplorerUsage(): Promise<string> {
 
   const deleted = await db
     .delete(dataExplorerUsages)
-    .where(
-      or(
-        lt(dataExplorerUsages.year, cutoffYear),
-        and(eq(dataExplorerUsages.year, cutoffYear), lt(dataExplorerUsages.month, cutoffMonth))
-      )
-    )
+    .where(or(lt(dataExplorerUsages.year, cutoffYear), and(eq(dataExplorerUsages.year, cutoffYear), lt(dataExplorerUsages.month, cutoffMonth))))
     .returning({ id: dataExplorerUsages.id });
 
   return `pruned ${deleted.length} old Data Explorer usage row(s)`;

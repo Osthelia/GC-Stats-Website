@@ -42,8 +42,7 @@ function validateApiKeyInput(input: ApiKeyInput): { fieldErrors: ApiKeyFieldErro
 }
 export type ApiKeyOwner = { type: "user"; userId: string } | { type: "organization"; organizationId: number };
 export type CreateApiKeyResult =
-  | { ok: true; id: number; plainKey: string }
-  | { ok: false; fieldErrors: ApiKeyFieldErrors; error?: "userNotFound" | "organizationNotFound" };
+  { ok: true; id: number; plainKey: string } | { ok: false; fieldErrors: ApiKeyFieldErrors; error?: "userNotFound" | "organizationNotFound" };
 /**
  * Creation is admin-only for every key, personal or org-scoped — organizations
  * lost self-service creation from /dashboard (they only regenerate/view
@@ -97,7 +96,10 @@ export async function regenerateApiKey(id: number): Promise<RegenerateApiKeyResu
   // Public keys are never regenerated: the owner creates a new one.
   if (!existing || existing.kind !== "partner") return { ok: false, error: "notFound" };
   const plainKey = generatePlainApiKey();
-  await db.update(apiKeys).set({ keyHash: hashApiKey(plainKey) }).where(eq(apiKeys.id, id));
+  await db
+    .update(apiKeys)
+    .set({ keyHash: hashApiKey(plainKey) })
+    .where(eq(apiKeys.id, id));
   return { ok: true, plainKey };
 }
 export type ToggleApiKeyResult = { ok: true } | { ok: false; error: "notFound" };

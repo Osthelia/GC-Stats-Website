@@ -73,7 +73,8 @@ function validateContainer(game: GameSlug, input: ContainerInput): ContainerFiel
   if (input.containerType === "group") {
     if (input.groupFormat === "swiss") {
       if (input.qualifyAtWins !== null && (!Number.isInteger(input.qualifyAtWins) || input.qualifyAtWins < 1)) fieldErrors.qualifyAtWins = "invalid";
-      if (input.eliminateAtLosses !== null && (!Number.isInteger(input.eliminateAtLosses) || input.eliminateAtLosses < 1)) fieldErrors.eliminateAtLosses = "invalid";
+      if (input.eliminateAtLosses !== null && (!Number.isInteger(input.eliminateAtLosses) || input.eliminateAtLosses < 1))
+        fieldErrors.eliminateAtLosses = "invalid";
       if (!Number.isInteger(input.maxRounds) || (input.maxRounds ?? 0) < 1) fieldErrors.maxRounds = "invalid";
     }
     // Swiss pairs inside one container and keeps per-container counters, so only round robin can count the whole stage.
@@ -118,7 +119,13 @@ function buildConfig(input: ContainerInput): Record<string, unknown> {
 async function loadTreeRows(game: GameSlug, stageId: number): Promise<(TreeRow<number> & { name: string })[]> {
   const { stageContainers } = gameTables(game);
   const rows = await db
-    .select({ id: stageContainers.id, parentId: stageContainers.parentId, containerType: stageContainers.containerType, status: stageContainers.status, name: stageContainers.name })
+    .select({
+      id: stageContainers.id,
+      parentId: stageContainers.parentId,
+      containerType: stageContainers.containerType,
+      status: stageContainers.status,
+      name: stageContainers.name,
+    })
     .from(stageContainers)
     .where(eq(stageContainers.stageId, stageId))
     .orderBy(...containerOrderBy(game));
@@ -149,13 +156,26 @@ export async function createContainerSet(game: GameSlug, stageId: number, input:
 
   const [created] = await db
     .insert(stageContainers)
-    .values({ stageId, name: input.name.trim(), status: "pending", containerType: "set", parentId: input.parentId, config: {}, displayOrder: nextContainerDisplayOrder(game, stageId) })
+    .values({
+      stageId,
+      name: input.name.trim(),
+      status: "pending",
+      containerType: "set",
+      parentId: input.parentId,
+      config: {},
+      displayOrder: nextContainerDisplayOrder(game, stageId),
+    })
     .returning({ id: stageContainers.id });
   if (!created) throw new Error("Insert returned no row");
   return { ok: true, id: created.id };
 }
 
-export async function updateContainerSet(game: GameSlug, id: number, stageId: number, input: { name: string; riotClient: string | null }): Promise<ContainerResult> {
+export async function updateContainerSet(
+  game: GameSlug,
+  id: number,
+  stageId: number,
+  input: { name: string; riotClient: string | null },
+): Promise<ContainerResult> {
   await requireTournamentsActor(game);
   const { stageContainers } = gameTables(game);
 
@@ -193,7 +213,10 @@ export async function moveContainerToSet(game: GameSlug, id: number, stageId: nu
   const ordered = placeAmongSiblings(rows, id, parentId, index);
   await db.transaction(async (tx) => {
     for (const [position, containerId] of ordered.entries()) {
-      await tx.update(stageContainers).set({ displayOrder: position + 1, ...(containerId === id ? { parentId } : {}) }).where(eq(stageContainers.id, containerId));
+      await tx
+        .update(stageContainers)
+        .set({ displayOrder: position + 1, ...(containerId === id ? { parentId } : {}) })
+        .where(eq(stageContainers.id, containerId));
     }
   });
   return { ok: true };
@@ -215,7 +238,15 @@ export async function createContainer(game: GameSlug, stageId: number, input: Co
 
   const [created] = await db
     .insert(stageContainers)
-    .values({ stageId, name: input.name.trim(), status: input.status, containerType: input.containerType, parentId: input.parentId, config: buildConfig(input), displayOrder: nextContainerDisplayOrder(game, stageId) })
+    .values({
+      stageId,
+      name: input.name.trim(),
+      status: input.status,
+      containerType: input.containerType,
+      parentId: input.parentId,
+      config: buildConfig(input),
+      displayOrder: nextContainerDisplayOrder(game, stageId),
+    })
     .returning({ id: stageContainers.id });
   if (!created) throw new Error("Insert returned no row");
 
@@ -249,7 +280,10 @@ export async function updateContainer(game: GameSlug, id: number, stageId: numbe
   const config = legacyImportTarget ? { ...buildConfig(input), legacyImportTarget: true } : buildConfig(input);
 
   await db.transaction(async (tx) => {
-    await tx.update(stageContainers).set({ name: input.name.trim(), status: input.status, containerType: input.containerType, config }).where(eq(stageContainers.id, id));
+    await tx
+      .update(stageContainers)
+      .set({ name: input.name.trim(), status: input.status, containerType: input.containerType, config })
+      .where(eq(stageContainers.id, id));
     if (existing.containerType === input.containerType) return;
 
     if (input.containerType === "group") {
@@ -350,9 +384,7 @@ export async function removeEntrantFromContainer(game: GameSlug, containerId: nu
   return { ok: true };
 }
 
-export type SetParticipantsResult =
-  | { ok: true }
-  | { ok: false; error: "invalid" | "notFound" | "notAGroup" | "entrantNotFound" | "entrantHasMatches" };
+export type SetParticipantsResult = { ok: true } | { ok: false; error: "invalid" | "notFound" | "notAGroup" | "entrantNotFound" | "entrantHasMatches" };
 
 /**
  * Replaces the teams listed in a group without needing any match. An entrant
@@ -377,7 +409,10 @@ export async function setContainerParticipants(game: GameSlug, containerId: numb
   if (container.containerType !== "group") return { ok: false, error: "notAGroup" };
 
   const found = wanted.length
-    ? await db.select({ id: entrants.id, seed: entrants.seed }).from(entrants).where(and(inArray(entrants.id, wanted), eq(entrants.tournamentId, container.tournamentId)))
+    ? await db
+        .select({ id: entrants.id, seed: entrants.seed })
+        .from(entrants)
+        .where(and(inArray(entrants.id, wanted), eq(entrants.tournamentId, container.tournamentId)))
     : [];
   if (found.length !== wanted.length) return { ok: false, error: "entrantNotFound" };
 
@@ -395,7 +430,13 @@ export async function setContainerParticipants(game: GameSlug, containerId: numb
   const toAdd = found.filter((e) => !existing.has(e.id));
 
   await db.transaction(async (tx) => {
-    if (toRemove.length) await tx.delete(groupEntries).where(inArray(groupEntries.id, toRemove.map((e) => e.id)));
+    if (toRemove.length)
+      await tx.delete(groupEntries).where(
+        inArray(
+          groupEntries.id,
+          toRemove.map((e) => e.id),
+        ),
+      );
     if (toAdd.length) await tx.insert(groupEntries).values(toAdd.map((e) => ({ containerId, entrantId: e.id, seed: e.seed })));
   });
   return { ok: true };

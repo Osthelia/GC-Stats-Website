@@ -7,7 +7,7 @@
  */
 
 import { useLocale, useTranslations } from "next-intl";
-import { LegalPageHeader, SectionCard, SectionText, Callout, icons } from "@/components/legal/ui";
+import { LegalPageHeader, SectionCard, SectionText, icons } from "@/components/legal/ui";
 import { Link } from "@/i18n/navigation";
 import { formatLastUpdated } from "@/lib/format-date";
 import { staticTitleMetadata } from "@/lib/page-metadata";
@@ -115,7 +115,12 @@ export default function LegalNoticePage() {
           <p className="text-sm leading-relaxed text-neutral-400">
             {t.rich("credits.emotes", {
               link: (chunks) => (
-                <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer" className="text-neutral-50 underline decoration-[#e4ae22] decoration-2 underline-offset-2 transition-colors hover:text-[#e4ae22]">
+                <a
+                  href="https://github.com/jdecked/twemoji"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-neutral-50 underline decoration-[#e4ae22] decoration-2 underline-offset-2 transition-colors hover:text-[#e4ae22]"
+                >
                   {chunks}
                 </a>
               ),

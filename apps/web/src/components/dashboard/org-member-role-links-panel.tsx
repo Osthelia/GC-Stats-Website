@@ -31,7 +31,15 @@ function linkValue(link: OrganizationMemberRoleLink | undefined): string {
  * account gets that member role, see organization_member_role_links'
  * schema comment. Owner-only, same gate as the rest of /dashboard/{id}/permissions.
  */
-export function OrgMemberRoleLinksPanel({ organizationId, roles, initialLinks }: { organizationId: number; roles: OrganizationRoleSummary[]; initialLinks: OrganizationMemberRoleLink[] }) {
+export function OrgMemberRoleLinksPanel({
+  organizationId,
+  roles,
+  initialLinks,
+}: {
+  organizationId: number;
+  roles: OrganizationRoleSummary[];
+  initialLinks: OrganizationMemberRoleLink[];
+}) {
   const t = useTranslations("admin.organizations.edit");
   const tDash = useTranslations("dashboard.permissions");
   const [links, setLinks] = useState(initialLinks);
@@ -69,12 +77,7 @@ export function OrgMemberRoleLinksPanel({ organizationId, roles, initialLinks }:
             return (
               <div key={memberRole} className="flex flex-col gap-1.5">
                 <span className="text-sm font-medium">{t(`role.${memberRole}` as "role.owner")}</span>
-                <Select
-                  items={items}
-                  value={value}
-                  onValueChange={(v) => v && handleChange(memberRole, v)}
-                  disabled={isPending}
-                >
+                <Select items={items} value={value} onValueChange={(v) => v && handleChange(memberRole, v)} disabled={isPending}>
                   <SelectTrigger aria-label={t(`role.${memberRole}` as "role.owner")} className="w-full">
                     <SelectValue />
                   </SelectTrigger>

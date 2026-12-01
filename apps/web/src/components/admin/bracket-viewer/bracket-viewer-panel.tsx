@@ -72,7 +72,11 @@ export async function BracketViewerPanel({
                 <Link
                   key={stage.id}
                   href={{ pathname: `/admin/tournaments/${tournamentId}/${pagePath}`, query: { stage: stage.id } }}
-                  className={on ? "rounded-lg bg-primary px-3 py-1.5 text-[13px] font-bold text-primary-foreground" : "rounded-lg border bg-muted px-3 py-1.5 text-[13px] font-semibold text-muted-foreground hover:text-foreground"}
+                  className={
+                    on
+                      ? "rounded-lg bg-primary px-3 py-1.5 text-[13px] font-bold text-primary-foreground"
+                      : "rounded-lg border bg-muted px-3 py-1.5 text-[13px] font-semibold text-muted-foreground hover:text-foreground"
+                  }
                 >
                   {stage.name}
                 </Link>
@@ -84,13 +88,18 @@ export async function BracketViewerPanel({
         )}
 
         {showEditorLink && (
-          <Link href={`/admin/tournaments/${tournamentId}/stages/${activeStage.id}/editor`} className="text-xs text-muted-foreground hover:text-foreground hover:underline">
+          <Link
+            href={`/admin/tournaments/${tournamentId}/stages/${activeStage.id}/editor`}
+            className="text-xs text-muted-foreground hover:text-foreground hover:underline"
+          >
             {tViewer("openInEditor")}
           </Link>
         )}
       </div>
 
-      {activeStage.containers.length === 0 && <p className="rounded-xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">{t("noContainers")}</p>}
+      {activeStage.containers.length === 0 && (
+        <p className="rounded-xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">{t("noContainers")}</p>
+      )}
 
       {graphContainers.length > 0 && (
         <div className="flex flex-col gap-3 rounded-xl border p-4">

@@ -114,7 +114,11 @@ export async function storeGameData(input: StoreGameInput): Promise<{ gameId: nu
       roleOverrides: input.roleOverrides,
     };
 
-    const [byRiotId] = await tx.select({ id: games.id, matchId: games.matchId, draftEditedAt: games.draftEditedAt }).from(games).where(eq(games.apiMatchId, apiMatchId)).limit(1);
+    const [byRiotId] = await tx
+      .select({ id: games.id, matchId: games.matchId, draftEditedAt: games.draftEditedAt })
+      .from(games)
+      .where(eq(games.apiMatchId, apiMatchId))
+      .limit(1);
     let existing = byRiotId;
     if (input.replaceGameId != null) {
       const [target] = await tx
@@ -134,7 +138,10 @@ export async function storeGameData(input: StoreGameInput): Promise<{ gameId: nu
     let id: number;
     if (existing) {
       id = existing.id;
-      await tx.update(games).set(keepDraft ? gameFields : { ...gameFields, ...importedFirstPick }).where(eq(games.id, id));
+      await tx
+        .update(games)
+        .set(keepDraft ? gameFields : { ...gameFields, ...importedFirstPick })
+        .where(eq(games.id, id));
       // A re-import is a full replacement of what the game had before.
       await tx.delete(gameEventsRaw).where(eq(gameEventsRaw.gameId, id));
       await tx.delete(gameFramesRaw).where(eq(gameFramesRaw.gameId, id));
@@ -142,7 +149,10 @@ export async function storeGameData(input: StoreGameInput): Promise<{ gameId: nu
       await tx.delete(gameTeamStats).where(eq(gameTeamStats.gameId, id));
       await tx.delete(gamePlayerStats).where(eq(gamePlayerStats.gameId, id));
     } else {
-      const [inserted] = await tx.insert(games).values({ ...gameFields, ...importedFirstPick }).returning({ id: games.id });
+      const [inserted] = await tx
+        .insert(games)
+        .values({ ...gameFields, ...importedFirstPick })
+        .returning({ id: games.id });
       id = inserted!.id;
     }
 
@@ -178,16 +188,23 @@ export async function storeGameData(input: StoreGameInput): Promise<{ gameId: nu
       const sideOf = (entrantId: number): LeagueSide => (entrantId === input.entrantIdBySide.blue ? "blue" : "red");
       const differs = draftDiffers(
         summary.draft.map((d) => ({ side: sideOf(d.entrantId), type: d.type, championName: d.championName })),
-        saved.map((d) => ({ side: sideOf(d.entrantId), type: d.type === "ban" ? "ban" : "pick", championName: d.championName }))
+        saved.map((d) => ({ side: sideOf(d.entrantId), type: d.type === "ban" ? "ban" : "pick", championName: d.championName })),
       );
       await tx.update(games).set({ draftImportDiffers: differs }).where(eq(games.id, id));
     }
 
     // set patch if the match has no patch set, by the name fans use (the game version is Riot's internal number)
     const gamePatch = patchOf(match.info.gameVersion);
-    if (gamePatch) await tx.update(matches).set({ patch: publicPatch(gamePatch) }).where(and(eq(matches.id, input.matchId), isNull(matches.patch)));
+    if (gamePatch)
+      await tx
+        .update(matches)
+        .set({ patch: publicPatch(gamePatch) })
+        .where(and(eq(matches.id, input.matchId), isNull(matches.patch)));
     // set the date and time of the match if it has none, to when this game started (a series without a schedule gets the time it was played)
-    await tx.update(matches).set({ scheduledAt: gameFields.startedAt }).where(and(eq(matches.id, input.matchId), isNull(matches.scheduledAt)));
+    await tx
+      .update(matches)
+      .set({ scheduledAt: gameFields.startedAt })
+      .where(and(eq(matches.id, input.matchId), isNull(matches.scheduledAt)));
     if (rows.frames.length) await tx.insert(gameFramesRaw).values(rows.frames);
     if (rows.events.length) await tx.insert(gameEventsRaw).values(rows.events);
 

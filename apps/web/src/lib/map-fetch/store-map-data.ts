@@ -19,7 +19,16 @@ import { computeAliveTimeline, computeMapAggregates, computeRoundSides, rateMap,
 import { resolveAgentName, resolveEquipName, resolveMapName } from "@/lib/riot-content-client";
 import { getActiveRatingModel, RATING_LOCK_KEY } from "@/lib/rating/active-model";
 import { storedRatingDetails } from "@/lib/rating/stored-details";
-import { buildAliveStateRows, buildDamageRows, buildKillRows, buildLoadoutRows, buildPlantDefusePositionRows, buildRoundRows, entrantIdForColor, type RawMapperContext } from "./raw-mapper";
+import {
+  buildAliveStateRows,
+  buildDamageRows,
+  buildKillRows,
+  buildLoadoutRows,
+  buildPlantDefusePositionRows,
+  buildRoundRows,
+  entrantIdForColor,
+  type RawMapperContext,
+} from "./raw-mapper";
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -31,7 +40,10 @@ async function rateIncomingMap(tx: Tx, match: RiotMatchDto, ctx: RawMapperContex
   try {
     const ratingModel = await getActiveRatingModel(tx);
     if (!ratingModel) return none;
-    const results = rateMap(ratingInputFromRiot(match, (id) => resolveAgentName(ctx.content, id)), ratingModel.model);
+    const results = rateMap(
+      ratingInputFromRiot(match, (id) => resolveAgentName(ctx.content, id)),
+      ratingModel.model,
+    );
     return { ratingModel, ratingByPuuid: new Map(results.map((r) => [r.id, r])) };
   } catch (error) {
     console.error("[rating] map %d left unrated", ctx.mapId, error);
@@ -49,7 +61,17 @@ async function rateIncomingMap(tx: Tx, match: RiotMatchDto, ctx: RawMapperContex
  * never interleaves across two transactions.
  */
 export async function storeMapData(match: RiotMatchDto, ctx: RawMapperContext): Promise<void> {
-  const { maps, mapRoundsRaw, mapRoundKillsRaw, mapRoundDamagesRaw, mapRoundAliveStatesRaw, mapRoundPlayerPositionsRaw, mapRoundPlayerLoadoutsRaw, mapPlayerStats, mapTeamRoundSummary } = valorantTables;
+  const {
+    maps,
+    mapRoundsRaw,
+    mapRoundKillsRaw,
+    mapRoundDamagesRaw,
+    mapRoundAliveStatesRaw,
+    mapRoundPlayerPositionsRaw,
+    mapRoundPlayerLoadoutsRaw,
+    mapPlayerStats,
+    mapTeamRoundSummary,
+  } = valorantTables;
   await db.transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(${ctx.mapId})`);
     // Shared with other ingestions, exclusive for a rating recompute: the model read below is never replaced mid-write.

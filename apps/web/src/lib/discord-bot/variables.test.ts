@@ -61,7 +61,7 @@ describe("buildAlertFields", () => {
     expect(fields["veto3.side"]).toBe("sideAttack");
     expect(fields["veto7.team"]).toBe("");
     expect(fields["veto7.action"]).toBe("actionDecider");
-    expect(fields.vetos.split("  ·  ")).toHaveLength(7);
+    expect(fields.vetos!.split("  ·  ")).toHaveLength(7);
     expect(fields.vetos).toContain("vetoDecider:Sunset");
   });
 

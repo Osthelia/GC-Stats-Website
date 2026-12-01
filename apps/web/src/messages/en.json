@@ -1231,26 +1231,15 @@
           },
           "security": {
             "label": "Security",
-            "items": [
-              "Two-factor authentication (secret and recovery codes, encrypted)",
-              "Passkeys, only the public key is kept"
-            ]
+            "items": ["Two-factor authentication (secret and recovery codes, encrypted)", "Passkeys, only the public key is kept"]
           },
           "linked": {
             "label": "Linked accounts",
-            "items": [
-              "Discord, Twitch or Twitter/X ID",
-              "Username and avatar on that platform",
-              "Sign-in tokens, only used to sign you in"
-            ]
+            "items": ["Discord, Twitch or Twitter/X ID", "Username and avatar on that platform", "Sign-in tokens, only used to sign you in"]
           },
           "developers": {
             "label": "Developers",
-            "items": [
-              "API keys",
-              "OAuth applications and the authorizations you granted",
-              "API call history"
-            ]
+            "items": ["API keys", "OAuth applications and the authorizations you granted", "API call history"]
           }
         },
         "source": "You, when signing up and in your settings. Linked accounts are sent by the platform when you link them.",
@@ -1262,11 +1251,7 @@
         "groups": {
           "loginLog": {
             "label": "Login history",
-            "items": [
-              "Logins, failed logins and security changes",
-              "Date",
-              "IP address"
-            ]
+            "items": ["Logins, failed logins and security changes", "Date", "IP address"]
           },
           "accessLogs": {
             "label": "Access logs",
@@ -1289,18 +1274,11 @@
         "groups": {
           "requests": {
             "label": "Your requests",
-            "items": [
-              "Edit suggestions and their discussion with the team",
-              "Reports you send"
-            ]
+            "items": ["Edit suggestions and their discussion with the team", "Reports you send"]
           },
           "moderation": {
             "label": "Moderation",
-            "items": [
-              "Warnings and sanctions, with their reason",
-              "Messages flagged by our automatic filter",
-              "History of moderation actions"
-            ]
+            "items": ["Warnings and sanctions, with their reason", "Messages flagged by our automatic filter", "History of moderation actions"]
           }
         },
         "source": "Your requests and reports, and the decisions of our moderation team.",
@@ -1312,28 +1290,15 @@
         "groups": {
           "identity": {
             "label": "Identity",
-            "items": [
-              "Handle and former handles",
-              "First and last name",
-              "Country",
-              "Pronouns",
-              "Date of birth",
-              "Bio and socials"
-            ]
+            "items": ["Handle and former handles", "First and last name", "Country", "Pronouns", "Date of birth", "Bio and socials"]
           },
           "career": {
             "label": "Career",
-            "items": [
-              "Teams and roles",
-              "Tournaments and matches played",
-              "Organizations and production credits"
-            ]
+            "items": ["Teams and roles", "Tournaments and matches played", "Organizations and production credits"]
           },
           "hidden": {
             "label": "Never shown",
-            "items": [
-              "Riot accounts, only used to link match statistics to the right profile"
-            ]
+            "items": ["Riot accounts, only used to link match statistics to the right profile"]
           }
         },
         "source": "The person themselves or their organization, our team from public sources (Liquipedia, official announcements), or the community through a suggestion approved by our team. Riot accounts come from the official Riot Games API or Leaguepedia, or are entered by our team.",
@@ -1345,13 +1310,7 @@
         "groups": {
           "stats": {
             "label": "For each Valorant match played",
-            "items": [
-              "Agents played",
-              "Kills, deaths and assists",
-              "Damage",
-              "Economy and loadout",
-              "Positions on the map"
-            ]
+            "items": ["Agents played", "Kills, deaths and assists", "Damage", "Economy and loadout", "Positions on the map"]
           },
           "league": {
             "label": "For each League of Legends game played",
@@ -1374,11 +1333,7 @@
         "groups": {
           "content": {
             "label": "What you post",
-            "items": [
-              "Forum messages",
-              "Reactions",
-              "Pick'em predictions and groups"
-            ]
+            "items": ["Forum messages", "Reactions", "Pick'em predictions and groups"]
           }
         },
         "source": "You.",

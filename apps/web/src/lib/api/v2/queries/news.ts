@@ -48,12 +48,24 @@ export async function getNewsV2(game: GameSlug, filter: NewsFilter): Promise<Api
   if (filter.to) conditions.push(lt(news.publishedAt, exclusiveUpperBound(filter.to)));
   if (filter.lang) conditions.push(eq(news.lang, filter.lang));
   if (filter.organizationId) conditions.push(eq(news.organizationId, filter.organizationId));
-  if (filter.teamId) conditions.push(sql`EXISTS (SELECT 1 FROM ${gameTables(game).newsRelations} nr WHERE nr.news_id = ${news.id} AND nr.relatable_type = 'team' AND nr.relatable_id = ${filter.teamId})`);
-  if (filter.personId) conditions.push(sql`EXISTS (SELECT 1 FROM ${gameTables(game).newsRelations} nr WHERE nr.news_id = ${news.id} AND nr.relatable_type = 'person' AND nr.relatable_id = ${filter.personId})`);
-  if (filter.tournamentId) conditions.push(sql`EXISTS (SELECT 1 FROM ${gameTables(game).newsRelations} nr WHERE nr.news_id = ${news.id} AND nr.relatable_type = 'tournament' AND nr.relatable_id = ${filter.tournamentId})`);
+  if (filter.teamId)
+    conditions.push(
+      sql`EXISTS (SELECT 1 FROM ${gameTables(game).newsRelations} nr WHERE nr.news_id = ${news.id} AND nr.relatable_type = 'team' AND nr.relatable_id = ${filter.teamId})`,
+    );
+  if (filter.personId)
+    conditions.push(
+      sql`EXISTS (SELECT 1 FROM ${gameTables(game).newsRelations} nr WHERE nr.news_id = ${news.id} AND nr.relatable_type = 'person' AND nr.relatable_id = ${filter.personId})`,
+    );
+  if (filter.tournamentId)
+    conditions.push(
+      sql`EXISTS (SELECT 1 FROM ${gameTables(game).newsRelations} nr WHERE nr.news_id = ${news.id} AND nr.relatable_type = 'tournament' AND nr.relatable_id = ${filter.tournamentId})`,
+    );
   const where = and(...conditions);
 
-  const [countRow] = await db.select({ total: sql<number>`count(*)` }).from(news).where(where);
+  const [countRow] = await db
+    .select({ total: sql<number>`count(*)` })
+    .from(news)
+    .where(where);
   const total = Number(countRow?.total ?? 0);
   const totalPages = total > 0 ? Math.ceil(total / filter.perPage) : 0;
 
@@ -77,7 +89,9 @@ export async function getNewsV2(game: GameSlug, filter: NewsFilter): Promise<Api
 
   const organizationIds = [...new Set(rows.map((r) => r.organizationId).filter((id): id is number => id != null))];
   const [orgRows, logosByOrgId] = await Promise.all([
-    organizationIds.length ? db.select({ id: organizations.id, name: organizations.name }).from(organizations).where(inArray(organizations.id, organizationIds)) : Promise.resolve([]),
+    organizationIds.length
+      ? db.select({ id: organizations.id, name: organizations.name }).from(organizations).where(inArray(organizations.id, organizationIds))
+      : Promise.resolve([]),
     getThemedLogoUrlsBatch("organization", organizationIds),
   ]);
   const orgNameById = new Map(orgRows.map((o) => [o.id, o.name]));

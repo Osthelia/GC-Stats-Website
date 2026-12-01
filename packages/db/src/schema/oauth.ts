@@ -39,8 +39,12 @@ export const oauthClients = pgTable("oauth_clients", {
 export const oauthAuthorizationCodes = pgTable("oauth_authorization_codes", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
   codeHash: char("code_hash", { length: 64 }).notNull().unique(),
-  clientId: bigint("client_id", { mode: "number" }).notNull().references(() => oauthClients.id, { onDelete: "cascade" }),
-  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  clientId: bigint("client_id", { mode: "number" })
+    .notNull()
+    .references(() => oauthClients.id, { onDelete: "cascade" }),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
   redirectUri: text("redirect_uri").notNull(),
   scopes: text("scopes").array().notNull().default([]),
   codeChallenge: text("code_challenge").notNull(),
@@ -53,8 +57,12 @@ export const oauthAuthorizationCodes = pgTable("oauth_authorization_codes", {
 export const oauthAccessTokens = pgTable("oauth_access_tokens", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
   tokenHash: char("token_hash", { length: 64 }).notNull().unique(),
-  clientId: bigint("client_id", { mode: "number" }).notNull().references(() => oauthClients.id, { onDelete: "cascade" }),
-  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  clientId: bigint("client_id", { mode: "number" })
+    .notNull()
+    .references(() => oauthClients.id, { onDelete: "cascade" }),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
   scopes: text("scopes").array().notNull().default([]),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
   revokedAt: timestamp("revoked_at", { withTimezone: true }),
@@ -69,8 +77,12 @@ export const oauthAccessTokens = pgTable("oauth_access_tokens", {
 export const oauthRefreshTokens = pgTable("oauth_refresh_tokens", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
   tokenHash: char("token_hash", { length: 64 }).notNull().unique(),
-  clientId: bigint("client_id", { mode: "number" }).notNull().references(() => oauthClients.id, { onDelete: "cascade" }),
-  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  clientId: bigint("client_id", { mode: "number" })
+    .notNull()
+    .references(() => oauthClients.id, { onDelete: "cascade" }),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
   scopes: text("scopes").array().notNull().default([]),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
   revokedAt: timestamp("revoked_at", { withTimezone: true }),
@@ -85,11 +97,15 @@ export const oauthConsents = pgTable(
   "oauth_consents",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
-    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-    clientId: bigint("client_id", { mode: "number" }).notNull().references(() => oauthClients.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    clientId: bigint("client_id", { mode: "number" })
+      .notNull()
+      .references(() => oauthClients.id, { onDelete: "cascade" }),
     scopes: text("scopes").array().notNull().default([]),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [unique("oauth_consents_user_client_unique").on(t.userId, t.clientId)]
+  (t) => [unique("oauth_consents_user_client_unique").on(t.userId, t.clientId)],
 );

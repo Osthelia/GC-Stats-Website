@@ -17,7 +17,17 @@ import type { GameSlug } from "@gc-stats/db/game";
 
 export type AdminQualificationSource =
   | { kind: "rank"; containerId: number; containerName: string; stageName: string; rankFrom: number; rankTo: number }
-  | { kind: "match"; matchId: number; containerName: string; stageName: string; round: number; label: string | null; outcome: "winner" | "loser"; entrantAName: string | null; entrantBName: string | null };
+  | {
+      kind: "match";
+      matchId: number;
+      containerName: string;
+      stageName: string;
+      round: number;
+      label: string | null;
+      outcome: "winner" | "loser";
+      entrantAName: string | null;
+      entrantBName: string | null;
+    };
 
 export type AdminQualificationDestination =
   | { kind: "container"; containerId: number; containerName: string; stageName: string; tournamentId: number; tournamentName: string }
@@ -45,7 +55,11 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
       .from(stageContainers)
       .innerJoin(stages, eq(stages.id, stageContainers.stageId))
       .where(eq(stages.tournamentId, tournamentId)),
-    db.select().from(matches).where(inArray(matches.containerId, tournamentContainerIds)).orderBy(asc(matches.containerId), asc(matches.round), asc(matches.id)),
+    db
+      .select()
+      .from(matches)
+      .where(inArray(matches.containerId, tournamentContainerIds))
+      .orderBy(asc(matches.containerId), asc(matches.round), asc(matches.id)),
     db
       .select()
       .from(stageQualifications)
@@ -61,13 +75,27 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
   const [destRows, resultRows] = await Promise.all([
     destContainerIds.length
       ? db
-          .select({ id: stageContainers.id, name: stageContainers.name, stageName: stages.name, tournamentId: tournaments.id, tournamentName: tournaments.name })
+          .select({
+            id: stageContainers.id,
+            name: stageContainers.name,
+            stageName: stages.name,
+            tournamentId: tournaments.id,
+            tournamentName: tournaments.name,
+          })
           .from(stageContainers)
           .innerJoin(stages, eq(stages.id, stageContainers.stageId))
           .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
           .where(inArray(stageContainers.id, destContainerIds))
       : [],
-    db.select().from(qualificationResults).where(inArray(qualificationResults.qualificationId, rules.map((r) => r.id))),
+    db
+      .select()
+      .from(qualificationResults)
+      .where(
+        inArray(
+          qualificationResults.qualificationId,
+          rules.map((r) => r.id),
+        ),
+      ),
   ]);
   const destById = new Map(destRows.map((d) => [d.id, d]));
 
@@ -83,7 +111,14 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
     if (rule.sourceContainerId !== null) {
       const container = containerById.get(rule.sourceContainerId);
       if (!container || rule.rankFrom === null || rule.rankTo === null) continue;
-      source = { kind: "rank", containerId: container.id, containerName: container.name, stageName: container.stageName, rankFrom: rule.rankFrom, rankTo: rule.rankTo };
+      source = {
+        kind: "rank",
+        containerId: container.id,
+        containerName: container.name,
+        stageName: container.stageName,
+        rankFrom: rule.rankFrom,
+        rankTo: rule.rankTo,
+      };
     } else if (rule.sourceMatchId !== null) {
       const match = matchById.get(rule.sourceMatchId);
       const container = match ? containerById.get(match.containerId) : undefined;
@@ -107,10 +142,24 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
     if (rule.destinationType === "container") {
       const dest = rule.destinationContainerId !== null ? destById.get(rule.destinationContainerId) : undefined;
       if (!dest) continue;
-      destination = { kind: "container", containerId: dest.id, containerName: dest.name, stageName: dest.stageName, tournamentId: dest.tournamentId, tournamentName: dest.tournamentName };
+      destination = {
+        kind: "container",
+        containerId: dest.id,
+        containerName: dest.name,
+        stageName: dest.stageName,
+        tournamentId: dest.tournamentId,
+        tournamentName: dest.tournamentName,
+      };
     } else {
       if (rule.placement === null || rule.placementLabel === null) continue;
-      destination = { kind: "placement", placement: rule.placement, placementLabel: rule.placementLabel, points: rule.points, cashPrizeAmount: rule.cashPrizeAmount, cashPrizeCurrency: rule.cashPrizeCurrency };
+      destination = {
+        kind: "placement",
+        placement: rule.placement,
+        placementLabel: rule.placementLabel,
+        points: rule.points,
+        cashPrizeAmount: rule.cashPrizeAmount,
+        cashPrizeCurrency: rule.cashPrizeCurrency,
+      };
     }
 
     const results: AdminQualificationResolvedResult[] = resultRows

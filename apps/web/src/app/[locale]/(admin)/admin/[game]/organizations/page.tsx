@@ -94,10 +94,24 @@ export default async function AdminOrganizationsPage({
         <Table>
           <TableHeader>
             <TableRow>
-              <AdminSortableTh pathname="/admin/organizations" col="name" label={t("columnName")} currentSort={sort} currentDirection={direction} query={thQuery} />
+              <AdminSortableTh
+                pathname="/admin/organizations"
+                col="name"
+                label={t("columnName")}
+                currentSort={sort}
+                currentDirection={direction}
+                query={thQuery}
+              />
               <TableHead>{t("columnCountry")}</TableHead>
               <TableHead>{t("columnTags")}</TableHead>
-              <AdminSortableTh pathname="/admin/organizations" col="members" label={t("columnMembers")} currentSort={sort} currentDirection={direction} query={thQuery} />
+              <AdminSortableTh
+                pathname="/admin/organizations"
+                col="members"
+                label={t("columnMembers")}
+                currentSort={sort}
+                currentDirection={direction}
+                query={thQuery}
+              />
               <TableHead className="text-right" />
             </TableRow>
           </TableHeader>
@@ -147,7 +161,14 @@ export default async function AdminOrganizationsPage({
         </Table>
       </div>
 
-      <AdminPagination pathname="/admin/organizations" page={page} totalPages={totalPages} total={total} query={{ ...thQuery, sort, direction }} label={`${total}`} />
+      <AdminPagination
+        pathname="/admin/organizations"
+        page={page}
+        totalPages={totalPages}
+        total={total}
+        query={{ ...thQuery, sort, direction }}
+        label={`${total}`}
+      />
     </div>
   );
 }

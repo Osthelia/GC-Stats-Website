@@ -42,7 +42,13 @@ export type QualificationRuleFormState = {
   destination: QualificationDestinationState;
 };
 
-export const EMPTY_QUALIFICATION_FORM: QualificationRuleFormState = { source: null, outcome: null, rankFrom: "", rankTo: "", destination: EMPTY_QUALIFICATION_DESTINATION };
+export const EMPTY_QUALIFICATION_FORM: QualificationRuleFormState = {
+  source: null,
+  outcome: null,
+  rankFrom: "",
+  rankTo: "",
+  destination: EMPTY_QUALIFICATION_DESTINATION,
+};
 
 export function qualificationFormFromRule(rule: AdminQualificationRule): QualificationRuleFormState {
   const { source, destination } = rule;
@@ -53,7 +59,12 @@ export function qualificationFormFromRule(rule: AdminQualificationRule): Qualifi
   if (destination.kind === "container") {
     return {
       ...base,
-      destination: { ...EMPTY_QUALIFICATION_DESTINATION, destinationKind: "container", destinationTournament: { id: destination.tournamentId, name: destination.tournamentName }, destinationContainerId: destination.containerId },
+      destination: {
+        ...EMPTY_QUALIFICATION_DESTINATION,
+        destinationKind: "container",
+        destinationTournament: { id: destination.tournamentId, name: destination.tournamentName },
+        destinationContainerId: destination.containerId,
+      },
     };
   }
   return {

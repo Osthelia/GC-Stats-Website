@@ -34,7 +34,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ loca
     return NextResponse.redirect(fallback);
   }
 
-  const [row] = await db.select({ link: notifications.link, userId: notifications.userId }).from(notifications).where(eq(notifications.id, notificationId)).limit(1);
+  const [row] = await db
+    .select({ link: notifications.link, userId: notifications.userId })
+    .from(notifications)
+    .where(eq(notifications.id, notificationId))
+    .limit(1);
   if (!row || row.userId !== userId) {
     return NextResponse.redirect(fallback);
   }

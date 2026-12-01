@@ -31,7 +31,28 @@ const ROLE_LABELS: Record<string, string> = {
 const ROLE_ORDER = Object.keys(ROLE_LABELS);
 
 /** Language prefixes a position can carry ("French Commentator"), written as the `lang` param. */
-const POSITION_LANGUAGES = ["French", "Czech", "Portuguese", "Brazilian", "Spanish", "LATAM", "Chinese", "Thai", "Taiwanese", "Filipino", "Indonesian", "Vietnamese", "Japanese", "Korean", "German", "Russian", "Turkish", "Polish", "Arabic", "Italian"];
+const POSITION_LANGUAGES = [
+  "French",
+  "Czech",
+  "Portuguese",
+  "Brazilian",
+  "Spanish",
+  "LATAM",
+  "Chinese",
+  "Thai",
+  "Taiwanese",
+  "Filipino",
+  "Indonesian",
+  "Vietnamese",
+  "Japanese",
+  "Korean",
+  "German",
+  "Russian",
+  "Turkish",
+  "Polish",
+  "Arabic",
+  "Italian",
+];
 const LANG_PARAM: Record<string, string> = { Brazilian: "Portuguese", LATAM: "Spanish" };
 
 function languageOf(position: string): string | null {
@@ -90,7 +111,12 @@ export function buildTalentWikicode(allCredits: TalentCredit[]): string {
   };
   const cards = [...groups.entries()]
     .sort(([la, a], [lb, b]) => rank(la, a) - rank(lb, b) || la.localeCompare(lb))
-    .map(([label, group]) => cardTemplate(label, group.sort((a, b) => a.handle.localeCompare(b.handle))));
+    .map(([label, group]) =>
+      cardTemplate(
+        label,
+        group.sort((a, b) => a.handle.localeCompare(b.handle)),
+      ),
+    );
 
   return ["===Talent===", "{{box|start|padding=1em}}", cards.join("\n{{box|break|padding=1em}}\n"), "{{box|end}}"].join("\n");
 }

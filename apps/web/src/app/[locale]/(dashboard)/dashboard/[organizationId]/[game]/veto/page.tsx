@@ -73,7 +73,10 @@ export default async function DashboardOrganizationVetoPage({
             <Link
               key={row.id}
               href={`/dashboard/${id}/veto?tournament=${row.id}`}
-              className={cn("rounded-lg border px-3 py-1.5 text-sm transition-all active:scale-95", row.id === selected?.id ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted")}
+              className={cn(
+                "rounded-lg border px-3 py-1.5 text-sm transition-all active:scale-95",
+                row.id === selected?.id ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted",
+              )}
             >
               {row.name}
             </Link>

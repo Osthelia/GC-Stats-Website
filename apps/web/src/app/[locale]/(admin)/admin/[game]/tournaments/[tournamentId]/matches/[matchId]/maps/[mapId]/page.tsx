@@ -36,7 +36,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 // Dedicated single-map admin page. The match overview only shows lightweight
 // map preview cards linking here for full editing/Fetch/Renew/Merge.
-export default async function AdminMapDetailPage({ params }: { params: Promise<{ locale: string; tournamentId: string; matchId: string; mapId: string; game: string }> }) {
+export default async function AdminMapDetailPage({
+  params,
+}: {
+  params: Promise<{ locale: string; tournamentId: string; matchId: string; mapId: string; game: string }>;
+}) {
   const game = await gameFromParams(params);
   if (!gameHasMaps(game)) notFound();
   const { locale, tournamentId, matchId, mapId } = await params;
@@ -62,13 +66,19 @@ export default async function AdminMapDetailPage({ params }: { params: Promise<{
 
   const bothEntrantsSet = match.entrantAId !== null && match.entrantBId !== null;
   const [rosterA, rosterB, playerStats] = bothEntrantsSet
-    ? await Promise.all([getEntrantRoster(game, match.entrantAId!, match.scheduledAt), getEntrantRoster(game, match.entrantBId!, match.scheduledAt), getAdminMapPlayerStats(game, map.id)])
+    ? await Promise.all([
+        getEntrantRoster(game, match.entrantAId!, match.scheduledAt),
+        getEntrantRoster(game, match.entrantBId!, match.scheduledAt),
+        getAdminMapPlayerStats(game, map.id),
+      ])
     : [[], [], []];
 
   // A map with no stats yet starts from the lineup each team last played
   const previousLineupFor = (entrantId: number | null) => {
     const teamId = entrants.find((e) => e.id === entrantId)?.teamId;
-    return teamId == null || playerStats.length > 0 ? [] : getTeamPreviousLineup(game, teamId, id, map.order, match.scheduledAt ? new Date(match.scheduledAt) : new Date());
+    return teamId == null || playerStats.length > 0
+      ? []
+      : getTeamPreviousLineup(game, teamId, id, map.order, match.scheduledAt ? new Date(match.scheduledAt) : new Date());
   };
   const [previousLineupA, previousLineupB] = await Promise.all([previousLineupFor(match.entrantAId), previousLineupFor(match.entrantBId)]);
 
@@ -91,7 +101,15 @@ export default async function AdminMapDetailPage({ params }: { params: Promise<{
         suggestions={suggestions}
         riotPlayers={
           bothEntrantsSet && (
-            <MapPlayersPanel entrantAId={match.entrantAId!} entrantBId={match.entrantBId!} entrantAName={entrantAName} entrantBName={entrantBName} stats={playerStats} previousLineupA={previousLineupA} previousLineupB={previousLineupB} />
+            <MapPlayersPanel
+              entrantAId={match.entrantAId!}
+              entrantBId={match.entrantBId!}
+              entrantAName={entrantAName}
+              entrantBName={entrantBName}
+              stats={playerStats}
+              previousLineupA={previousLineupA}
+              previousLineupB={previousLineupB}
+            />
           )
         }
       />

@@ -58,7 +58,10 @@ export function inferRoles(match: RiotMatchDto, timeline: RiotTimelineDto | null
     if (samples.some((s) => s === null)) return null;
     const costed = players.map((p, i) => ({ id: p.participantId, point: average(samples[i]!), cs: cumulativeCs(timeline, p.participantId, 5) }));
 
-    const assignment = cheapestAssignment(costed.map((c) => c.point), side);
+    const assignment = cheapestAssignment(
+      costed.map((c) => c.point),
+      side,
+    );
     const byRole = new Map<LeagueRole, (typeof costed)[number]>();
     assignment.forEach((role, i) => byRole.set(role, costed[i]!));
 

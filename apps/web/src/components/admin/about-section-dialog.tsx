@@ -94,10 +94,22 @@ export function AboutSectionDialog({ section, open, onOpenChange }: { section: A
           </div>
 
           <FormField label={t("fieldContentFr")} htmlFor="as-content-fr" error={err("contentFr")}>
-            <Textarea id="as-content-fr" rows={5} value={form.contentFr} onChange={(e) => set("contentFr", e.target.value)} aria-invalid={!!fieldErrors.contentFr} />
+            <Textarea
+              id="as-content-fr"
+              rows={5}
+              value={form.contentFr}
+              onChange={(e) => set("contentFr", e.target.value)}
+              aria-invalid={!!fieldErrors.contentFr}
+            />
           </FormField>
           <FormField label={t("fieldContentEn")} htmlFor="as-content-en" error={err("contentEn")}>
-            <Textarea id="as-content-en" rows={5} value={form.contentEn} onChange={(e) => set("contentEn", e.target.value)} aria-invalid={!!fieldErrors.contentEn} />
+            <Textarea
+              id="as-content-en"
+              rows={5}
+              value={form.contentEn}
+              onChange={(e) => set("contentEn", e.target.value)}
+              aria-invalid={!!fieldErrors.contentEn}
+            />
           </FormField>
 
           <FormField label={t("fieldOrder")} htmlFor="as-order" error={err("order")}>

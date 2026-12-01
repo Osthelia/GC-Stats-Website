@@ -25,7 +25,8 @@ export default async function ForumRulesPage() {
   const session = await auth();
 
   const acceptedAt = session?.user?.id
-    ? (await adminDb.select({ forumRulesAcceptedAt: users.forumRulesAcceptedAt }).from(users).where(eq(users.id, session.user.id)).limit(1))[0]?.forumRulesAcceptedAt ?? null
+    ? ((await adminDb.select({ forumRulesAcceptedAt: users.forumRulesAcceptedAt }).from(users).where(eq(users.id, session.user.id)).limit(1))[0]
+        ?.forumRulesAcceptedAt ?? null)
     : null;
 
   return (
@@ -45,7 +46,10 @@ export default async function ForumRulesPage() {
       {!session?.user?.id ? (
         <div className="rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-6 text-center">
           <p className="mb-3 text-[14.5px] text-neutral-300">{t("loginToAccept")}</p>
-          <Link href="/login" className="inline-block rounded-[9px] bg-[#e4ae22] px-5 py-2.5 text-[14px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]">
+          <Link
+            href="/login"
+            className="inline-block rounded-[9px] bg-[#e4ae22] px-5 py-2.5 text-[14px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]"
+          >
             {t("login")}
           </Link>
         </div>

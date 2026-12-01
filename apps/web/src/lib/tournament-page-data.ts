@@ -130,27 +130,40 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
       .where(and(inArray(entrantMembers.entrantId, entrantIds), eq(entrantMembers.isStarter, true)))
       .orderBy(people.handle),
     // League lanes of a roster before its first game come from the roster entries covering the start date.
-    gameHasLanes(game) ? db.select({ startDate: tournaments.startDate }).from(tournaments).where(eq(tournaments.id, tournamentId)).limit(1) : Promise.resolve([]),
+    gameHasLanes(game)
+      ? db.select({ startDate: tournaments.startDate }).from(tournaments).where(eq(tournaments.id, tournamentId)).limit(1)
+      : Promise.resolve([]),
   ]);
 
   const entrantIdsWithLockedRoster = new Set(lockedRows.map((r) => r.entrantId));
   const fallbackEntrantIds = entrantIds.filter((id) => !entrantIdsWithLockedRoster.has(id));
 
   // Without a locked roster, the roster is whoever has played for the entrant: the players of its maps or of its games.
-  const fallbackRows = fallbackEntrantIds.length === 0 ? [] : gameHasMaps(game) ? await mapFallbackRoster(game, fallbackEntrantIds) : await gameFallbackRoster(game, fallbackEntrantIds);
+  const fallbackRows =
+    fallbackEntrantIds.length === 0
+      ? []
+      : gameHasMaps(game)
+        ? await mapFallbackRoster(game, fallbackEntrantIds)
+        : await gameFallbackRoster(game, fallbackEntrantIds);
 
   // League rosters show the lanes of each player, ordered Top to Support.
   const rosterRows = [...lockedRows, ...fallbackRows];
   let lanesByEntrantAndPerson = new Map<string, LeagueRole[]>();
   if (tournament && rosterRows.length > 0) {
     const teamIdByEntrant = new Map(entrantRows.map((e) => [e.id, e.teamId]));
-    lanesByEntrantAndPerson = await getTournamentLanes(tournamentId, tournament.startDate, rosterRows.map((r) => ({ entrantId: r.entrantId, teamId: teamIdByEntrant.get(r.entrantId) ?? null, personId: r.personId })));
+    lanesByEntrantAndPerson = await getTournamentLanes(
+      tournamentId,
+      tournament.startDate,
+      rosterRows.map((r) => ({ entrantId: r.entrantId, teamId: teamIdByEntrant.get(r.entrantId) ?? null, personId: r.personId })),
+    );
   }
 
   const rosterByEntrant = new Map<number, TournamentRosterPlayer[]>();
   for (const r of rosterRows) {
     if (!rosterByEntrant.has(r.entrantId)) rosterByEntrant.set(r.entrantId, []);
-    rosterByEntrant.get(r.entrantId)!.push({ personId: r.personId, handle: r.handle, lanes: lanesByEntrantAndPerson.get(`${r.entrantId}:${r.personId}`) ?? [] });
+    rosterByEntrant
+      .get(r.entrantId)!
+      .push({ personId: r.personId, handle: r.handle, lanes: lanesByEntrantAndPerson.get(`${r.entrantId}:${r.personId}`) ?? [] });
   }
   for (const roster of rosterByEntrant.values()) roster.sort((a, b) => compareByLanes(a.lanes, b.lanes));
 
@@ -221,24 +234,42 @@ function buildTournamentMatchesConditions(game: GameSlug, tournamentId: number, 
   const { entrants, matches, stages } = gameTables(game);
   const conditions = [eq(stages.tournamentId, tournamentId)];
   // Un match sans aucune team assignée n'est pas affiché
-  const entrantTeamIds = db.select({ id: entrants.id }).from(entrants).where(and(eq(entrants.tournamentId, tournamentId), isNotNull(entrants.teamId)));
+  const entrantTeamIds = db
+    .select({ id: entrants.id })
+    .from(entrants)
+    .where(and(eq(entrants.tournamentId, tournamentId), isNotNull(entrants.teamId)));
   conditions.push(or(inArray(matches.entrantAId, entrantTeamIds), inArray(matches.entrantBId, entrantTeamIds))!);
   if (filters?.stageId != null) conditions.push(eq(stages.id, filters.stageId));
   if (filters?.round) conditions.push(eq(matches.label, filters.round));
   if (filters?.teamId != null) {
-    const teamEntrantIds = db.select({ id: entrants.id }).from(entrants).where(and(eq(entrants.tournamentId, tournamentId), eq(entrants.teamId, filters.teamId)));
+    const teamEntrantIds = db
+      .select({ id: entrants.id })
+      .from(entrants)
+      .where(and(eq(entrants.tournamentId, tournamentId), eq(entrants.teamId, filters.teamId)));
     conditions.push(or(inArray(matches.entrantAId, teamEntrantIds), inArray(matches.entrantBId, teamEntrantIds))!);
   }
   if (filters?.map && gameHasMaps(game)) {
     const { maps } = valorantTablesOf(game);
     // "Played" maps only (isCompleted), not veto picks/bans.
-    conditions.push(inArray(matches.id, db.select({ id: maps.matchId }).from(maps).where(and(eq(maps.isCompleted, true), eq(maps.mapName, filters.map)))));
+    conditions.push(
+      inArray(
+        matches.id,
+        db
+          .select({ id: maps.matchId })
+          .from(maps)
+          .where(and(eq(maps.isCompleted, true), eq(maps.mapName, filters.map))),
+      ),
+    );
   }
   return conditions;
 }
 
 /** Matches tab: per status counts for the current filters (the status filter itself aside). */
-export async function getTournamentMatchesStatusCounts(game: GameSlug, tournamentId: number, filters?: TournamentMatchesFilters): Promise<Record<"all" | MatchStatusFilter, number>> {
+export async function getTournamentMatchesStatusCounts(
+  game: GameSlug,
+  tournamentId: number,
+  filters?: TournamentMatchesFilters,
+): Promise<Record<"all" | MatchStatusFilter, number>> {
   const { matches, stageContainers, stages } = gameTables(game);
   const rows = await db
     .select({ status: matches.status, count: sql<number>`count(*)::int` })
@@ -275,7 +306,8 @@ function teamB(game: GameSlug) {
 }
 
 export async function getTournamentMatches(
-  game: GameSlug, tournamentId: number,
+  game: GameSlug,
+  tournamentId: number,
   opts: { statuses?: TournamentMatchStatus[]; limit?: number; liveFirst?: boolean; filters?: TournamentMatchesFilters; page?: number } = {},
 ): Promise<HomeMatch[]> {
   const { matches, stageContainers, stages, tournaments } = gameTables(game);
@@ -316,7 +348,12 @@ export async function getTournamentMatches(
     .orderBy(
       ...(opts.liveFirst
         ? [sql`case when ${matches.status} = 'live' then 0 else 1 end`, desc(matches.scheduledAt)]
-        : [...(opts.filters?.status === "upcoming" ? [sql`case when ${matches.status} = 'live' then 0 else 1 end`] : []), opts.filters?.sort === "oldest" ? sql`abs(extract(epoch from (${matches.scheduledAt} - now()))) desc nulls last` : sql`abs(extract(epoch from (${matches.scheduledAt} - now()))) asc nulls last`]),
+        : [
+            ...(opts.filters?.status === "upcoming" ? [sql`case when ${matches.status} = 'live' then 0 else 1 end`] : []),
+            opts.filters?.sort === "oldest"
+              ? sql`abs(extract(epoch from (${matches.scheduledAt} - now()))) desc nulls last`
+              : sql`abs(extract(epoch from (${matches.scheduledAt} - now()))) asc nulls last`,
+          ]),
       opts.filters?.sort === "oldest" ? asc(matches.id) : desc(matches.id),
     );
 
@@ -417,9 +454,15 @@ export async function getTournamentMatchesFilterOptions(game: GameSlug, tourname
 
   return {
     stages: stageRows,
-    rounds: roundRows.map((r) => r.label).filter((l): l is string => !!l).sort(),
+    rounds: roundRows
+      .map((r) => r.label)
+      .filter((l): l is string => !!l)
+      .sort(),
     teams: teamRows.filter((r): r is { id: number; name: string } => r.id != null),
-    maps: mapRows.map((r) => r.mapName).filter((m): m is string => !!m).sort(),
+    maps: mapRows
+      .map((r) => r.mapName)
+      .filter((m): m is string => !!m)
+      .sort(),
   };
 }
 
@@ -440,8 +483,14 @@ export async function getTournamentStatsFilterOptions(game: GameSlug, tournament
   const [agentRows, mapRows] = await Promise.all([tournamentMaps({ value: mapPlayerStats.agentName }), tournamentMaps({ value: maps.mapName })]);
 
   return {
-    agents: agentRows.map((r) => r.value).filter((a): a is string => !!a).sort(),
-    maps: mapRows.map((r) => r.value).filter((m): m is string => !!m).sort(),
+    agents: agentRows
+      .map((r) => r.value)
+      .filter((a): a is string => !!a)
+      .sort(),
+    maps: mapRows
+      .map((r) => r.value)
+      .filter((m): m is string => !!m)
+      .sort(),
   };
 }
 
@@ -467,7 +516,13 @@ export function tournamentStatsScope(game: GameSlug, tournamentId: number, filte
     .where(and(...conditions));
 }
 
-export type TournamentStatsPlayerMeta = { agents: string[]; teamId: number | null; teamName: string | null; logoUrl: string | null; logoUrlLight: string | null };
+export type TournamentStatsPlayerMeta = {
+  agents: string[];
+  teamId: number | null;
+  teamName: string | null;
+  logoUrl: string | null;
+  logoUrlLight: string | null;
+};
 
 /**
  * Per-player "Agent"/"Team" columns for the tournament stats table (V1
@@ -488,7 +543,12 @@ export async function getTournamentStatsPlayerMeta(game: GameSlug, scope: SQLWra
       .where(and(inArray(mapPlayerStats.id, scope), isNotNull(mapPlayerStats.agentName))),
     // Entrant with the most map rows per player, lowest id on a tie.
     db
-      .selectDistinctOn([mapPlayerStats.personId], { personId: mapPlayerStats.personId, id: entrants.id, teamId: entrants.teamId, displayName: entrants.displayName })
+      .selectDistinctOn([mapPlayerStats.personId], {
+        personId: mapPlayerStats.personId,
+        id: entrants.id,
+        teamId: entrants.teamId,
+        displayName: entrants.displayName,
+      })
       .from(mapPlayerStats)
       .innerJoin(entrants, eq(entrants.id, mapPlayerStats.entrantId))
       .where(inArray(mapPlayerStats.id, scope))
@@ -557,7 +617,10 @@ export function leagueStatsScope(game: GameSlug, tournamentId: number, filters: 
   if (filters.champion) conditions.push(eq(gamePlayerStats.championName, filters.champion));
   if (filters.role) conditions.push(eq(gamePlayerStats.role, filters.role));
 
-  return db.select({ id: gamePlayerStats.id }).from(gamePlayerStats).where(and(...conditions));
+  return db
+    .select({ id: gamePlayerStats.id })
+    .from(gamePlayerStats)
+    .where(and(...conditions));
 }
 
 /** The champions played in the tournament, for the stats page dropdown. */
@@ -598,7 +661,12 @@ export async function getLeagueStatsPlayerMeta(game: GameSlug, scope: SQLWrapper
       .orderBy(desc(played), gamePlayerStats.championName),
     // Entrant with the most game rows per player, lowest id on a tie.
     db
-      .selectDistinctOn([gamePlayerStats.personId], { personId: gamePlayerStats.personId, id: entrants.id, teamId: entrants.teamId, displayName: entrants.displayName })
+      .selectDistinctOn([gamePlayerStats.personId], {
+        personId: gamePlayerStats.personId,
+        id: entrants.id,
+        teamId: entrants.teamId,
+        displayName: entrants.displayName,
+      })
       .from(gamePlayerStats)
       .innerJoin(entrants, eq(entrants.id, gamePlayerStats.entrantId))
       .where(inArray(gamePlayerStats.id, scope))
@@ -635,7 +703,11 @@ export async function getLeagueStatsPlayerMeta(game: GameSlug, scope: SQLWrapper
 
 export type TournamentChampionStats = { rows: ChampionStatRow[]; iconUrls: Record<string, string | null> };
 
-export async function getTournamentChampionStats(game: GameSlug, tournamentId: number, filters: Pick<LeagueStatsFilters, "role" | "patch">): Promise<TournamentChampionStats> {
+export async function getTournamentChampionStats(
+  game: GameSlug,
+  tournamentId: number,
+  filters: Pick<LeagueStatsFilters, "role" | "patch">,
+): Promise<TournamentChampionStats> {
   const { games, gamePlayerStats, gameDraft } = leagueTablesOf(game);
   const gameIds = tournamentGameIds(game, tournamentId, { patch: filters.patch });
 

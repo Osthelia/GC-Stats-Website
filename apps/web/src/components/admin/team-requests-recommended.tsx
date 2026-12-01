@@ -72,7 +72,7 @@ export function TeamRequestsRecommended({ rows, canManage }: { rows: Recommended
                     onClick={() => setTeamId(row.teamId)}
                     className={cn(
                       "flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/50 enabled:hover:bg-muted enabled:active:scale-[0.98]",
-                      teamId === row.teamId && "border-primary bg-primary/10"
+                      teamId === row.teamId && "border-primary bg-primary/10",
                     )}
                   >
                     <AdminEntityLogo src={row.teamLogoUrl} alt={row.teamName} sizeClassName="size-9" />

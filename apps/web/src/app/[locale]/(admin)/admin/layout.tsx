@@ -28,13 +28,7 @@ export const metadata: Metadata = {
   title: { template: "%s | GC Stats", default: "Admin | GC Stats" },
 };
 
-export default async function AdminLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
+export default async function AdminLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const access = await requireAdminAccess(locale as AppLocale);
   // Each game's sidebar group shows what the viewer may do in that game, and only for a game she can administer.
@@ -53,7 +47,7 @@ export default async function AdminLayout({
     gameAccess.map(async ({ game, permissions, isSuperAdmin }) => {
       const canSee = isSuperAdmin || permissions.includes(PERMISSIONS.changeRequestsView);
       return [game, canSee && (await getAdminChangeRequestCounts(game)).pending > 0] as const;
-    })
+    }),
   ).then((pending) => {
     const byGame = {} as Record<GameSlug, Record<string, boolean>>;
     for (const [game, hasPending] of pending) byGame[game] = { "/admin/change-requests": hasPending };
@@ -76,13 +70,7 @@ export default async function AdminLayout({
   return (
     <NextIntlClientProvider>
       <SidebarProvider>
-        <AdminSidebar
-          permissions={[...access.permissions]}
-          isSuperAdmin={access.isSuperAdmin}
-          games={gameAccess}
-          alerts={alerts}
-          gameAlerts={gameAlerts}
-        />
+        <AdminSidebar permissions={[...access.permissions]} isSuperAdmin={access.isSuperAdmin} games={gameAccess} alerts={alerts} gameAlerts={gameAlerts} />
         <SidebarInset>
           <AdminHeader />
           <div className="flex-1 p-6">{children}</div>

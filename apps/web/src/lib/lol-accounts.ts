@@ -53,7 +53,10 @@ export async function listPersonAccounts(personId: number): Promise<PersonAccoun
 }
 
 export async function countPersonAccounts(personId: number): Promise<number> {
-  const [row] = await db.select({ count: sql<number>`count(*)::int` }).from(lolPersonAccounts).where(eq(lolPersonAccounts.personId, personId));
+  const [row] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(lolPersonAccounts)
+    .where(eq(lolPersonAccounts.personId, personId));
   return row?.count ?? 0;
 }
 

@@ -14,12 +14,14 @@
 
 import { pgTable, bigserial, bigint, text, timestamp, unique } from "drizzle-orm/pg-core";
 
-export const migrationIdMap = pgTable("migration_id_map", {
-  id: bigserial("id", { mode: "number" }).primaryKey(),
-  entityType: text("entity_type").notNull(), // e.g. 'team', 'person', 'tournament', 'match'
-  legacyId: bigint("legacy_id", { mode: "number" }).notNull(), // V1 MariaDB primary key
-  newId: bigint("new_id", { mode: "number" }).notNull(), // V2 Postgres primary key
-  migratedAt: timestamp("migrated_at", { withTimezone: true }).notNull().defaultNow(),
-}, (t) => [
-  unique("migration_id_map_entity_legacy_unique").on(t.entityType, t.legacyId),
-]);
+export const migrationIdMap = pgTable(
+  "migration_id_map",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    entityType: text("entity_type").notNull(), // e.g. 'team', 'person', 'tournament', 'match'
+    legacyId: bigint("legacy_id", { mode: "number" }).notNull(), // V1 MariaDB primary key
+    newId: bigint("new_id", { mode: "number" }).notNull(), // V2 Postgres primary key
+    migratedAt: timestamp("migrated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique("migration_id_map_entity_legacy_unique").on(t.entityType, t.legacyId)],
+);

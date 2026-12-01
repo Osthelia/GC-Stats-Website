@@ -75,7 +75,10 @@ export function QualificationRulesPanel({
   const [isPending, startTransition] = useTransition();
   const [rules, setRules] = useState(initialRules);
   // A new rule advances inside this tournament unless another one is picked.
-  const emptyForm: QualificationRuleFormState = { ...EMPTY_QUALIFICATION_FORM, destination: { ...EMPTY_QUALIFICATION_FORM.destination, destinationTournament: tournament } };
+  const emptyForm: QualificationRuleFormState = {
+    ...EMPTY_QUALIFICATION_FORM,
+    destination: { ...EMPTY_QUALIFICATION_FORM.destination, destinationTournament: tournament },
+  };
   const [form, setForm] = useState<QualificationRuleFormState>(emptyForm);
   const [errors, setErrors] = useState<QualificationRuleFieldErrors>({});
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -87,7 +90,13 @@ export function QualificationRulesPanel({
     ...groupContainers.map((c) => ({ id: `group:${c.id}`, label: t("bulk.groupOption", { container: c.name, stage: c.stageName }) })),
     ...matches.map((m) => ({
       id: `match:${m.id}`,
-      label: t("matchOption", { label: m.label ?? t("matchLabelFallback", { round: m.round }), a: m.entrantAName ?? "TBD", b: m.entrantBName ?? "TBD", container: m.containerName, stage: m.stageName }),
+      label: t("matchOption", {
+        label: m.label ?? t("matchLabelFallback", { round: m.round }),
+        a: m.entrantAName ?? "TBD",
+        b: m.entrantBName ?? "TBD",
+        container: m.containerName,
+        stage: m.stageName,
+      }),
     })),
   ];
   const isGroup = form.source?.startsWith("group:") ?? false;
@@ -158,7 +167,9 @@ export function QualificationRulesPanel({
 
       {canManage && (
         <div ref={formRef} className="flex flex-col gap-4 rounded-lg border p-4">
-          <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{editingId === null ? t("formTitleCreate") : t("formTitleEdit")}</h3>
+          <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            {editingId === null ? t("formTitleCreate") : t("formTitleEdit")}
+          </h3>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
             <div className="flex flex-col gap-3">
@@ -198,10 +209,24 @@ export function QualificationRulesPanel({
               {isGroup && (
                 <div className="grid grid-cols-2 gap-4">
                   <FormField label={t("fieldRankFrom")} htmlFor="qr-rank-from" required error={err("rankFrom")}>
-                    <Input id="qr-rank-from" type="number" min={1} value={form.rankFrom} onChange={(e) => patchForm({ rankFrom: e.target.value })} aria-invalid={!!errors.rankFrom} />
+                    <Input
+                      id="qr-rank-from"
+                      type="number"
+                      min={1}
+                      value={form.rankFrom}
+                      onChange={(e) => patchForm({ rankFrom: e.target.value })}
+                      aria-invalid={!!errors.rankFrom}
+                    />
                   </FormField>
                   <FormField label={t("fieldRankTo")} htmlFor="qr-rank-to" required error={err("rankTo")}>
-                    <Input id="qr-rank-to" type="number" min={1} value={form.rankTo} onChange={(e) => patchForm({ rankTo: e.target.value })} aria-invalid={!!errors.rankTo} />
+                    <Input
+                      id="qr-rank-to"
+                      type="number"
+                      min={1}
+                      value={form.rankTo}
+                      onChange={(e) => patchForm({ rankTo: e.target.value })}
+                      aria-invalid={!!errors.rankTo}
+                    />
                   </FormField>
                 </div>
               )}
@@ -262,14 +287,26 @@ export function QualificationRulesPanel({
               <TableRow key={rule.id} data-state={editingId === rule.id ? "selected" : undefined}>
                 <TableCell className="text-sm">{sourceLabel(rule, t)}</TableCell>
                 <TableCell className="text-sm">{destinationLabel(rule, t)}</TableCell>
-                <TableCell className="text-sm text-muted-foreground">{rule.results.length > 0 ? rule.results.map((r) => r.entrantName).join(", ") : t("resultPending")}</TableCell>
+                <TableCell className="text-sm text-muted-foreground">
+                  {rule.results.length > 0 ? rule.results.map((r) => r.entrantName).join(", ") : t("resultPending")}
+                </TableCell>
                 <TableCell className="text-right">
                   {canManage && (
                     <div className="flex justify-end gap-3">
-                      <button type="button" className="text-sm text-primary transition-opacity hover:underline active:opacity-60 disabled:opacity-50" disabled={isPending} onClick={() => startEdit(rule)}>
+                      <button
+                        type="button"
+                        className="text-sm text-primary transition-opacity hover:underline active:opacity-60 disabled:opacity-50"
+                        disabled={isPending}
+                        onClick={() => startEdit(rule)}
+                      >
                         {t("editButton")}
                       </button>
-                      <button type="button" className="text-sm text-destructive transition-opacity hover:underline active:opacity-60 disabled:opacity-50" disabled={isPending} onClick={() => handleDelete(rule)}>
+                      <button
+                        type="button"
+                        className="text-sm text-destructive transition-opacity hover:underline active:opacity-60 disabled:opacity-50"
+                        disabled={isPending}
+                        onClick={() => handleDelete(rule)}
+                      >
                         {t("deleteButton")}
                       </button>
                     </div>

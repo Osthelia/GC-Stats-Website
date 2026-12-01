@@ -24,7 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("pageTitle") };
 }
 
-export default async function DashboardOrganizationWebhooksPage({ params, searchParams }: { params: Promise<{ locale: string; organizationId: string }>; searchParams: Promise<{ key?: string }> }) {
+export default async function DashboardOrganizationWebhooksPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string; organizationId: string }>;
+  searchParams: Promise<{ key?: string }>;
+}) {
   const [{ locale, organizationId }, { key }] = await Promise.all([params, searchParams]);
   const orgId = parseEntityId(organizationId);
   if (orgId === null) notFound();

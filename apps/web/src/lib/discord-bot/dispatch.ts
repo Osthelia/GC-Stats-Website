@@ -21,7 +21,14 @@ import { loadMatchContexts, type MatchContext } from "./match-data";
 import { listBlacklistedGuildIds } from "./moderation";
 import { listTemplates, type StoredTemplate } from "./templates";
 import { listGuildSettings, resolveBotToken, type GuildSettings } from "./settings";
-import { DISCORD_BOT_DEFAULT_BACKGROUND, DISCORD_BOT_DEFAULT_COLORS, GCS_SITE_URL, MESSAGE_IMAGE_REMOVED_HASH, MESSAGE_IMAGE_REMOVAL_QUEUED_HASH, type DiscordBotEvent } from "./shared";
+import {
+  DISCORD_BOT_DEFAULT_BACKGROUND,
+  DISCORD_BOT_DEFAULT_COLORS,
+  GCS_SITE_URL,
+  MESSAGE_IMAGE_REMOVED_HASH,
+  MESSAGE_IMAGE_REMOVAL_QUEUED_HASH,
+  type DiscordBotEvent,
+} from "./shared";
 
 const MAX_SENDS_PER_RUN = 100;
 // A claim without message id older than this belongs to a run that never finished.
@@ -64,12 +71,34 @@ async function disableSubscription(id: number, reason: string): Promise<void> {
 }
 
 /** Posts the alert once (claimed first so overlapping runs cannot double post), or edits the live one when its content changed. */
-async function deliver(sub: Subscription, theme: Theme, ctx: MatchContext, kind: AlertKind, messageKind: string, mapId: number | null, budget: { left: number }): Promise<Outcome | null> {
+async function deliver(
+  sub: Subscription,
+  theme: Theme,
+  ctx: MatchContext,
+  kind: AlertKind,
+  messageKind: string,
+  mapId: number | null,
+  budget: { left: number },
+): Promise<Outcome | null> {
   const { match } = ctx;
   const map = mapId !== null ? match.maps.find((m) => m.id === mapId) : undefined;
   const contentHash = crypto
     .createHash("sha1")
-    .update(JSON.stringify([theme.colors, theme.matchButton, theme.template?.updatedAt ?? null, match.status, match.nameA, match.nameB, match.scoreA, match.scoreB, match.maps.map((m) => [m.id, m.scoreA, m.scoreB, m.isCompleted, m.mvp?.handle ?? null]), match.vetos.length, sub.locale]))
+    .update(
+      JSON.stringify([
+        theme.colors,
+        theme.matchButton,
+        theme.template?.updatedAt ?? null,
+        match.status,
+        match.nameA,
+        match.nameB,
+        match.scoreA,
+        match.scoreB,
+        match.maps.map((m) => [m.id, m.scoreA, m.scoreB, m.isCompleted, m.mvp?.handle ?? null]),
+        match.vetos.length,
+        sub.locale,
+      ]),
+    )
     .digest("hex");
 
   const [existing] = await db
@@ -85,9 +114,27 @@ async function deliver(sub: Subscription, theme: Theme, ctx: MatchContext, kind:
 
   if (existing) {
     // Only the live message follows the match, the others are final once posted.
-    if (kind !== "live" || existing.contentHash === contentHash || existing.contentHash === DELETED_HASH || existing.contentHash === MESSAGE_IMAGE_REMOVED_HASH || existing.contentHash === MESSAGE_IMAGE_REMOVAL_QUEUED_HASH || !existing.messageId || budget.left <= 0) return null;
+    if (
+      kind !== "live" ||
+      existing.contentHash === contentHash ||
+      existing.contentHash === DELETED_HASH ||
+      existing.contentHash === MESSAGE_IMAGE_REMOVED_HASH ||
+      existing.contentHash === MESSAGE_IMAGE_REMOVAL_QUEUED_HASH ||
+      !existing.messageId ||
+      budget.left <= 0
+    )
+      return null;
     budget.left--;
-    const message = await buildAlertMessage(kind, match, sub.locale, map, theme.colors, theme.template?.template ?? null, theme.template?.imagePins ?? {}, theme.matchButton);
+    const message = await buildAlertMessage(
+      kind,
+      match,
+      sub.locale,
+      map,
+      theme.colors,
+      theme.template?.template ?? null,
+      theme.template?.imagePins ?? {},
+      theme.matchButton,
+    );
     const result = await editChannelMessage(theme.token, sub.channelId, existing.messageId, message.components, message.attachment);
     if (result.ok) {
       await db.update(discordBotMessages).set({ contentHash, updatedAt: new Date() }).where(eq(discordBotMessages.id, existing.id));
@@ -112,7 +159,16 @@ async function deliver(sub: Subscription, theme: Theme, ctx: MatchContext, kind:
     .returning({ id: discordBotMessages.id });
   if (!claim) return null;
 
-  const message = await buildAlertMessage(kind, match, sub.locale, map, theme.colors, theme.template?.template ?? null, theme.template?.imagePins ?? {}, theme.matchButton);
+  const message = await buildAlertMessage(
+    kind,
+    match,
+    sub.locale,
+    map,
+    theme.colors,
+    theme.template?.template ?? null,
+    theme.template?.imagePins ?? {},
+    theme.matchButton,
+  );
   const result = await postChannelMessage(theme.token, sub.channelId, message.components, message.attachment);
   if (result.ok) {
     await db.update(discordBotMessages).set({ messageId: result.messageId, updatedAt: new Date() }).where(eq(discordBotMessages.id, claim.id));
@@ -127,7 +183,16 @@ async function deliver(sub: Subscription, theme: Theme, ctx: MatchContext, kind:
 /** Replaces the alerts moderation removed the image of with a notice, as many as the budget allows per run. */
 async function replaceModeratedImages(budget: { left: number }): Promise<number> {
   const queued = await db
-    .select({ id: discordBotMessages.id, messageId: discordBotMessages.messageId, matchId: discordBotMessages.matchId, channelId: discordBotSubscriptions.channelId, guildId: discordBotSubscriptions.guildId, locale: discordBotSubscriptions.locale, event: discordBotSubscriptions.event, color: discordBotSubscriptions.color })
+    .select({
+      id: discordBotMessages.id,
+      messageId: discordBotMessages.messageId,
+      matchId: discordBotMessages.matchId,
+      channelId: discordBotSubscriptions.channelId,
+      guildId: discordBotSubscriptions.guildId,
+      locale: discordBotSubscriptions.locale,
+      event: discordBotSubscriptions.event,
+      color: discordBotSubscriptions.color,
+    })
     .from(discordBotMessages)
     .innerJoin(discordBotSubscriptions, eq(discordBotSubscriptions.id, discordBotMessages.subscriptionId))
     .where(eq(discordBotMessages.contentHash, MESSAGE_IMAGE_REMOVAL_QUEUED_HASH))
@@ -140,7 +205,10 @@ async function replaceModeratedImages(budget: { left: number }): Promise<number>
     if (!message.messageId) continue;
     const guildSettings = settings.get(message.guildId);
     const kind = KIND_BY_EVENT[message.event as DiscordBotEvent];
-    const accent = message.color ?? (kind === "live" ? guildSettings?.colorLive : kind === "map" ? guildSettings?.colorMap : guildSettings?.colorFinished) ?? DISCORD_BOT_DEFAULT_COLORS[kind ?? "finished"];
+    const accent =
+      message.color ??
+      (kind === "live" ? guildSettings?.colorLive : kind === "map" ? guildSettings?.colorMap : guildSettings?.colorFinished) ??
+      DISCORD_BOT_DEFAULT_COLORS[kind ?? "finished"];
     const url = `${GCS_SITE_URL}/${message.locale}/valorant/match/${message.matchId}`;
     const replacement = composeRemovedImageMessage({
       notice: await resolveImageRemovedNotice(message.locale),
@@ -207,7 +275,10 @@ export async function dispatchDiscordBot(): Promise<string> {
         counts[outcome]++;
         // A lost channel was just switched off, its remaining alerts would fail the same way.
         if (outcome === "failed") {
-          const [fresh] = await db.select({ isActive: discordBotSubscriptions.isActive }).from(discordBotSubscriptions).where(eq(discordBotSubscriptions.id, sub.id));
+          const [fresh] = await db
+            .select({ isActive: discordBotSubscriptions.isActive })
+            .from(discordBotSubscriptions)
+            .where(eq(discordBotSubscriptions.id, sub.id));
           if (fresh && !fresh.isActive) {
             disabled.add(sub.id);
             break;

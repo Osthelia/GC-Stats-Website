@@ -59,7 +59,10 @@ export function MatchesPanel({ initialPage }: { initialPage: HomeMatchPage }) {
 
   const todayText = t("today");
   const tomorrowText = t("tomorrow");
-  const allDays = useMemo(() => groupHomeDays(allMatches, { timeZone, locale, todayText, tomorrowText }), [allMatches, timeZone, locale, todayText, tomorrowText]);
+  const allDays = useMemo(
+    () => groupHomeDays(allMatches, { timeZone, locale, todayText, tomorrowText }),
+    [allMatches, timeZone, locale, todayText, tomorrowText],
+  );
 
   const counts = useMemo(() => {
     const c: Record<FilterKey, number> = {
@@ -128,9 +131,7 @@ export function MatchesPanel({ initialPage }: { initialPage: HomeMatchPage }) {
   return (
     <section className="min-w-0">
       <div className="mb-5 flex flex-wrap items-center gap-4">
-        <h2 className="text-xl font-bold tracking-tight text-neutral-50">
-          {t("matchesHeading")}
-        </h2>
+        <h2 className="text-xl font-bold tracking-tight text-neutral-50">{t("matchesHeading")}</h2>
         <div className="flex flex-wrap gap-1.5">
           {tabs.map((tab) => {
             const on = filter === tab.key;
@@ -146,39 +147,18 @@ export function MatchesPanel({ initialPage }: { initialPage: HomeMatchPage }) {
                 }}
                 className="flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13.5px] transition-all hover:-translate-y-px active:translate-y-0"
                 style={{
-                  background: on
-                    ? isLive
-                      ? RED
-                      : "var(--gcs-text)"
-                    : "transparent",
-                  color: on
-                    ? "var(--gcs-bg)"
-                    : isLive
-                      ? "#d8888b"
-                      : "var(--gcs-text-secondary)",
-                  borderColor: on
-                    ? isLive
-                      ? RED
-                      : "var(--gcs-text)"
-                    : isLive
-                      ? tint(RED, 0.35)
-                      : "var(--gcs-border)",
+                  background: on ? (isLive ? RED : "var(--gcs-text)") : "transparent",
+                  color: on ? "var(--gcs-bg)" : isLive ? "#d8888b" : "var(--gcs-text-secondary)",
+                  borderColor: on ? (isLive ? RED : "var(--gcs-text)") : isLive ? tint(RED, 0.35) : "var(--gcs-border)",
                   fontWeight: on ? 600 : 500,
                 }}
               >
-                {tab.live && (
-                  <span
-                    className="h-1.5 w-1.5 flex-none animate-pulse rounded-full"
-                    style={{ background: on ? "var(--gcs-bg)" : RED }}
-                  />
-                )}
+                {tab.live && <span className="h-1.5 w-1.5 flex-none animate-pulse rounded-full" style={{ background: on ? "var(--gcs-bg)" : RED }} />}
                 <span>{tab.label}</span>
                 <span
                   className="text-xs font-medium tabular-nums"
                   style={{
-                    color: on
-                      ? "color-mix(in srgb, var(--gcs-bg) 55%, transparent)"
-                      : "var(--gcs-text-tertiary)",
+                    color: on ? "color-mix(in srgb, var(--gcs-bg) 55%, transparent)" : "var(--gcs-text-tertiary)",
                   }}
                 >
                   {counts[tab.key]}
@@ -191,34 +171,20 @@ export function MatchesPanel({ initialPage }: { initialPage: HomeMatchPage }) {
 
       <div className="flex flex-col gap-[26px]">
         {days.map((day, dayIndex) => (
-          <div
-            key={day.dayKey}
-            className={
-              mobileCapped && dayStartIndex[dayIndex]! >= MOBILE_INITIAL_MATCHES
-                ? "max-md:hidden"
-                : undefined
-            }
-          >
+          <div key={day.dayKey} className={mobileCapped && dayStartIndex[dayIndex]! >= MOBILE_INITIAL_MATCHES ? "max-md:hidden" : undefined}>
             {day.dayKey === upcomingSectionStartKey && (
-              <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-600">
-                {t("sectionUpcoming")}
-              </div>
+              <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-600">{t("sectionUpcoming")}</div>
             )}
             {day.dayKey === pastSectionStartKey && (
-              <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-600">
-                {t("sectionPast")}
-              </div>
+              <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-600">{t("sectionPast")}</div>
             )}
             <div className="mb-2.5 flex items-baseline gap-2 pl-0.5">
-              <span className="text-sm font-semibold tracking-tight text-neutral-50">
-                {day.label}
-              </span>
+              <span className="text-sm font-semibold tracking-tight text-neutral-50">{day.label}</span>
               <span className="text-[13px] text-neutral-600">{day.date}</span>
             </div>
             <div className="overflow-hidden rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)]">
               {day.matches.map((m, i) =>
-                mobileCapped &&
-                dayStartIndex[dayIndex]! + i >= MOBILE_INITIAL_MATCHES ? (
+                mobileCapped && dayStartIndex[dayIndex]! + i >= MOBILE_INITIAL_MATCHES ? (
                   <div key={m.id} className="max-md:hidden">
                     <MatchRow match={m} vsLabel={t("vs")} />
                   </div>
@@ -255,19 +221,11 @@ export function MatchesPanel({ initialPage }: { initialPage: HomeMatchPage }) {
   );
 }
 
-const nameClass =
-  "min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-[14px] tracking-tight min-[781px]:text-[14.5px]";
-const scoreClass =
-  "min-w-[9px] text-[14px] font-bold tabular-nums min-[781px]:text-[15px]";
+const nameClass = "min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-[14px] tracking-tight min-[781px]:text-[14.5px]";
+const scoreClass = "min-w-[9px] text-[14px] font-bold tabular-nums min-[781px]:text-[15px]";
 const badgeSizeClass = "size-[22px] min-[781px]:size-[30px]";
 
-export function MatchRow({
-  match: m,
-  vsLabel,
-}: {
-  match: HomeDay["matches"][number];
-  vsLabel: string;
-}) {
+export function MatchRow({ match: m, vsLabel }: { match: HomeDay["matches"][number]; vsLabel: string }) {
   const done = m.status === "finished";
   const live = m.status === "live";
   const pending = m.status === "upcoming";
@@ -280,14 +238,7 @@ export function MatchRow({
     fontWeight: win ? 600 : 500,
     color: done && !win ? "var(--gcs-text-tertiary)" : "var(--gcs-text)",
   });
-  const scoreColor = (win: boolean) =>
-    win
-      ? live
-        ? RED
-        : GOLD
-      : done
-        ? "var(--gcs-text-tertiary)"
-        : "var(--gcs-text-secondary)";
+  const scoreColor = (win: boolean) => (win ? (live ? RED : GOLD) : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text-secondary)");
 
   return (
     <Link
@@ -297,18 +248,9 @@ export function MatchRow({
     >
       <div className="min-w-0">
         {live ? (
-          <div
-            className="inline-flex items-center gap-1.5 rounded-md py-1 pl-1.5 pr-2"
-            style={{ background: tint(RED, 0.14) }}
-          >
-            <span
-              className="h-1.5 w-1.5 flex-none animate-pulse rounded-full"
-              style={{ background: RED }}
-            />
-            <span
-              className="text-[11.5px] font-semibold tracking-tight"
-              style={{ color: RED }}
-            >
+          <div className="inline-flex items-center gap-1.5 rounded-md py-1 pl-1.5 pr-2" style={{ background: tint(RED, 0.14) }}>
+            <span className="h-1.5 w-1.5 flex-none animate-pulse rounded-full" style={{ background: RED }} />
+            <span className="text-[11.5px] font-semibold tracking-tight" style={{ color: RED }}>
               LIVE
             </span>
           </div>
@@ -329,10 +271,7 @@ export function MatchRow({
 
       {/* One set of badges: 2 rows on mobile, a single centered line from 781px. */}
       <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 min-[781px]:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto_auto_minmax(0,1fr)] min-[781px]:gap-x-1.5 min-[781px]:gap-y-0">
-        <span
-          className={`${nameClass} col-start-2 row-start-1 min-[781px]:col-start-1 min-[781px]:mr-1 min-[781px]:text-right`}
-          style={nameStyle(winA)}
-        >
+        <span className={`${nameClass} col-start-2 row-start-1 min-[781px]:col-start-1 min-[781px]:mr-1 min-[781px]:text-right`} style={nameStyle(winA)}>
           {m.aName}
         </span>
         <TeamBadge
@@ -343,15 +282,10 @@ export function MatchRow({
         />
         {done || live ? (
           <>
-            <span
-              className={`${scoreClass} col-start-3 row-start-1 text-right`}
-              style={{ color: scoreColor(winA) }}
-            >
+            <span className={`${scoreClass} col-start-3 row-start-1 text-right`} style={{ color: scoreColor(winA) }}>
               {m.aScore}
             </span>
-            <span className="col-start-4 row-start-1 hidden text-xs font-medium text-neutral-700 min-[781px]:block">
-              -
-            </span>
+            <span className="col-start-4 row-start-1 hidden text-xs font-medium text-neutral-700 min-[781px]:block">-</span>
             <span
               className={`${scoreClass} col-start-3 row-start-2 text-right min-[781px]:col-start-5 min-[781px]:row-start-1 min-[781px]:text-left`}
               style={{ color: scoreColor(winB) }}
@@ -372,27 +306,17 @@ export function MatchRow({
           logoUrlLight={m.bLogoUrlLight}
           sizeClassName={`${badgeSizeClass} col-start-1 row-start-2 min-[781px]:col-start-6 min-[781px]:row-start-1 min-[781px]:ml-2`}
         />
-        <span
-          className={`${nameClass} col-start-2 row-start-2 min-[781px]:col-start-7 min-[781px]:row-start-1 min-[781px]:ml-1`}
-          style={nameStyle(winB)}
-        >
+        <span className={`${nameClass} col-start-2 row-start-2 min-[781px]:col-start-7 min-[781px]:row-start-1 min-[781px]:ml-1`} style={nameStyle(winB)}>
           {m.bName}
         </span>
       </div>
 
       <div className="min-w-0 text-right max-[780px]:hidden">
         <div className="flex items-center justify-end gap-1.5">
-          <span
-            className="h-1.5 w-1.5 flex-none rounded-sm"
-            style={{ background: region.color }}
-          />
-          <span className="overflow-hidden text-ellipsis whitespace-nowrap text-[13px] font-medium text-neutral-400">
-            {m.event}
-          </span>
+          <span className="h-1.5 w-1.5 flex-none rounded-sm" style={{ background: region.color }} />
+          <span className="overflow-hidden text-ellipsis whitespace-nowrap text-[13px] font-medium text-neutral-400">{m.event}</span>
         </div>
-        <div className="mt-0.5 overflow-hidden text-ellipsis whitespace-nowrap text-xs text-neutral-600">
-          {m.stage}
-        </div>
+        <div className="mt-0.5 overflow-hidden text-ellipsis whitespace-nowrap text-xs text-neutral-600">{m.stage}</div>
       </div>
     </Link>
   );

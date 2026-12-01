@@ -173,7 +173,8 @@ export async function findGames(input: FindGamesInput): Promise<FindGamesResult>
   const accounts = await Promise.all(typed.map((entry) => getLolAccountByRiotId(cluster, entry.gameName, entry.tagLine)));
   const typedPuuids: string[] = [];
   for (const [index, account] of accounts.entries()) {
-    if (!account.ok) return { ok: false, error: account.error.kind === "notFound" ? { kind: "riotIdNotFound", riotId: typed[index]!.riotId } : relayProblem(account.error) };
+    if (!account.ok)
+      return { ok: false, error: account.error.kind === "notFound" ? { kind: "riotIdNotFound", riotId: typed[index]!.riotId } : relayProblem(account.error) };
     typedPuuids.push(account.data.puuid);
   }
 
@@ -184,15 +185,16 @@ export async function findGames(input: FindGamesInput): Promise<FindGamesResult>
 
   const range = { startTime: Math.floor(window.start.getTime() / 1000), endTime: Math.floor(window.end.getTime() / 1000), count: SEED_MATCH_COUNT };
   const lists = await Promise.all(seeds.map((puuid) => getLolTourneyMatchIds(cluster, puuid, range)));
-  
+
   const failures = lists.flatMap((list) => (list.ok ? [] : [list.error]));
   const seedFailures = failures.filter(mayPass);
   if (failures.length === lists.length) return { ok: false, error: relayProblem(seedFailures[0] ?? failures[0]!) };
   const idListOf = new Map(seeds.map((puuid, index) => [puuid, idsOf(lists[index]!)] as const));
-  const listsOf = (puuids: string[]) => puuids.flatMap((puuid) => {
-    const list = idListOf.get(puuid);
-    return list ? [list] : [];
-  });
+  const listsOf = (puuids: string[]) =>
+    puuids.flatMap((puuid) => {
+      const list = idListOf.get(puuid);
+      return list ? [list] : [];
+    });
   // The games every typed player and both teams' seed accounts played are the series, so only those are fetched. When
   // there are none (a player used another account, say), everything found is fetched so the admin can still look.
   const groups = [...typedPuuids.map((puuid) => listsOf([puuid])), listsOf(seedsA), listsOf(seedsB)].filter((group) => group.length > 0);
@@ -218,7 +220,11 @@ export async function findGames(input: FindGamesInput): Promise<FindGamesResult>
   const games = matches.flatMap((result, index): FoundGame[] => {
     if (!result.ok) return [];
     const info = result.data.info;
-    const participants: FoundParticipant[] = info.participants.map((p) => ({ puuid: p.puuid, side: sideForTeamId(p.teamId), riotName: p.riotIdGameName ?? "" }));
+    const participants: FoundParticipant[] = info.participants.map((p) => ({
+      puuid: p.puuid,
+      side: sideForTeamId(p.teamId),
+      riotName: p.riotIdGameName ?? "",
+    }));
     const check = checkFoundGame(participants, knowledge);
     const entrantOf = (side: FoundSide): number | null => (check.sideOf.a === side ? teams.a.entrantId : check.sideOf.b === side ? teams.b.entrantId : null);
     const side = (which: FoundSide): FoundGameSide => ({
@@ -249,7 +255,6 @@ export async function findGames(input: FindGamesInput): Promise<FindGamesResult>
   shown.sort((a, b) => b.typedMatches - a.typedMatches || a.startedAt.localeCompare(b.startedAt));
   return { ok: true, games: shown, incomplete };
 }
-
 
 /** A failure that may pass, as opposed to Riot refusing the request or not knowing the account. */
 function mayPass(error: RiotRelayError): boolean {

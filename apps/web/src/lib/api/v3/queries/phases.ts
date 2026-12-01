@@ -97,7 +97,13 @@ export async function getContainerRefs(game: GameSlug, containerIds: number[]): 
 
   for (let depth = 0; pending.length > 0 && depth < MAX_CONTAINER_DEPTH; depth++) {
     const rows = await db
-      .select({ id: stageContainers.id, name: stageContainers.name, containerType: stageContainers.containerType, config: stageContainers.config, parentId: stageContainers.parentId })
+      .select({
+        id: stageContainers.id,
+        name: stageContainers.name,
+        containerType: stageContainers.containerType,
+        config: stageContainers.config,
+        parentId: stageContainers.parentId,
+      })
       .from(stageContainers)
       .where(inArray(stageContainers.id, pending));
     for (const r of rows) known.set(r.id, { id: r.id, name: r.name, type: toContainerFormat(r.containerType, r.config), parentId: r.parentId });
@@ -138,8 +144,19 @@ export async function withPhases<T extends MatchWithPhaseId>(game: GameSlug, ite
   const { matches } = gameTables(game);
   if (items.length === 0) return [];
   const [phases, matchContainers] = await Promise.all([
-    getPhasesByIds(game, items.map((i) => i.phase_id).filter((id): id is number => id != null)),
-    db.select({ id: matches.id, containerId: matches.containerId }).from(matches).where(inArray(matches.id, items.map((i) => i.id))),
+    getPhasesByIds(
+      game,
+      items.map((i) => i.phase_id).filter((id): id is number => id != null),
+    ),
+    db
+      .select({ id: matches.id, containerId: matches.containerId })
+      .from(matches)
+      .where(
+        inArray(
+          matches.id,
+          items.map((i) => i.id),
+        ),
+      ),
   ]);
   const containerIdByMatch = new Map(matchContainers.map((m) => [m.id, m.containerId]));
   const containers = await getContainerRefs(game, [...containerIdByMatch.values()]);

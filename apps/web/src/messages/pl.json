@@ -1238,19 +1238,11 @@
           },
           "linked": {
             "label": "Połączone konta",
-            "items": [
-              "Identyfikator Discord, Twitch lub Twitter/X",
-              "Nazwa i awatar na tej platformie",
-              "Tokeny logowania, używane tylko do logowania"
-            ]
+            "items": ["Identyfikator Discord, Twitch lub Twitter/X", "Nazwa i awatar na tej platformie", "Tokeny logowania, używane tylko do logowania"]
           },
           "developers": {
             "label": "Deweloperzy",
-            "items": [
-              "Klucze API",
-              "Aplikacje OAuth i przyznane przez Ciebie uprawnienia",
-              "Historia wywołań API"
-            ]
+            "items": ["Klucze API", "Aplikacje OAuth i przyznane przez Ciebie uprawnienia", "Historia wywołań API"]
           }
         },
         "source": "Ty, przy rejestracji i w ustawieniach. Połączone konta przekazuje platforma, gdy je łączysz.",
@@ -1262,11 +1254,7 @@
         "groups": {
           "loginLog": {
             "label": "Historia logowania",
-            "items": [
-              "Logowania, nieudane logowania i zmiany bezpieczeństwa",
-              "Data",
-              "Adres IP"
-            ]
+            "items": ["Logowania, nieudane logowania i zmiany bezpieczeństwa", "Data", "Adres IP"]
           },
           "accessLogs": {
             "label": "Logi dostępu",
@@ -1289,18 +1277,11 @@
         "groups": {
           "requests": {
             "label": "Twoje zgłoszenia",
-            "items": [
-              "Propozycje zmian i rozmowy o nich z zespołem",
-              "Zgłoszenia, które wysyłasz"
-            ]
+            "items": ["Propozycje zmian i rozmowy o nich z zespołem", "Zgłoszenia, które wysyłasz"]
           },
           "moderation": {
             "label": "Moderacja",
-            "items": [
-              "Ostrzeżenia i sankcje, wraz z powodem",
-              "Wiadomości wykryte przez nasz automatyczny filtr",
-              "Historia działań moderacyjnych"
-            ]
+            "items": ["Ostrzeżenia i sankcje, wraz z powodem", "Wiadomości wykryte przez nasz automatyczny filtr", "Historia działań moderacyjnych"]
           }
         },
         "source": "Twoje propozycje i zgłoszenia oraz decyzje naszego zespołu moderacji.",
@@ -1312,28 +1293,15 @@
         "groups": {
           "identity": {
             "label": "Tożsamość",
-            "items": [
-              "Pseudonim i dawne pseudonimy",
-              "Imię i nazwisko",
-              "Kraj",
-              "Zaimki",
-              "Data urodzenia",
-              "Biografia i media społecznościowe"
-            ]
+            "items": ["Pseudonim i dawne pseudonimy", "Imię i nazwisko", "Kraj", "Zaimki", "Data urodzenia", "Biografia i media społecznościowe"]
           },
           "career": {
             "label": "Kariera",
-            "items": [
-              "Drużyny i role",
-              "Rozegrane turnieje i mecze",
-              "Organizacje i napisy produkcyjne"
-            ]
+            "items": ["Drużyny i role", "Rozegrane turnieje i mecze", "Organizacje i napisy produkcyjne"]
           },
           "hidden": {
             "label": "Nigdy nie wyświetlane",
-            "items": [
-              "Konta Riot, używane wyłącznie do powiązania statystyk meczów z właściwym profilem"
-            ]
+            "items": ["Konta Riot, używane wyłącznie do powiązania statystyk meczów z właściwym profilem"]
           }
         },
         "source": "Sama osoba lub jej organizacja, nasz zespół na podstawie źródeł publicznych (Liquipedia, oficjalne ogłoszenia) lub społeczność przez propozycję zatwierdzoną przez nasz zespół. Konta Riot pochodzą z oficjalnego API Riot Games lub z Leaguepedii albo są wpisywane przez nasz zespół.",
@@ -1345,13 +1313,7 @@
         "groups": {
           "stats": {
             "label": "Za każdy rozegrany mecz Valorant",
-            "items": [
-              "Rozegrani agenci",
-              "Zabójstwa, śmierci i asysty",
-              "Obrażenia",
-              "Ekonomia i wyposażenie",
-              "Pozycje na mapie"
-            ]
+            "items": ["Rozegrani agenci", "Zabójstwa, śmierci i asysty", "Obrażenia", "Ekonomia i wyposażenie", "Pozycje na mapie"]
           },
           "league": {
             "label": "Za każdą rozegraną grę League of Legends",
@@ -1374,11 +1336,7 @@
         "groups": {
           "content": {
             "label": "Co publikujesz",
-            "items": [
-              "Wiadomości na forum",
-              "Reakcje",
-              "Typy i grupy Pick'em"
-            ]
+            "items": ["Wiadomości na forum", "Reakcje", "Typy i grupy Pick'em"]
           }
         },
         "source": "Ty.",

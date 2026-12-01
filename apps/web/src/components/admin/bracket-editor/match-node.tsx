@@ -39,7 +39,21 @@ export type MatchNodeData = {
 
 const ENTRANT_BYE = "bye";
 
-function SlotRow({ slot, source, label, entrantOptions, onSetSlot, readOnly }: { slot: "a" | "b"; source: EditorSlotSource; label: string; entrantOptions: MatchNodeData["entrantOptions"]; onSetSlot: MatchNodeData["onSetSlot"]; readOnly: boolean }) {
+function SlotRow({
+  slot,
+  source,
+  label,
+  entrantOptions,
+  onSetSlot,
+  readOnly,
+}: {
+  slot: "a" | "b";
+  source: EditorSlotSource;
+  label: string;
+  entrantOptions: MatchNodeData["entrantOptions"];
+  onSetSlot: MatchNodeData["onSetSlot"];
+  readOnly: boolean;
+}) {
   const t = useTranslations("admin.tournaments.editor");
   const tEntrants = useTranslations("admin.tournaments.entrants");
   const tMatches = useTranslations("admin.tournaments.matches");
@@ -49,11 +63,7 @@ function SlotRow({ slot, source, label, entrantOptions, onSetSlot, readOnly }: {
   }
 
   if (readOnly) {
-    return (
-      <div className="truncate rounded bg-muted px-2 py-1 text-xs">
-        {source.type === "bye" ? t("byeLabel") : label}
-      </div>
-    );
+    return <div className="truncate rounded bg-muted px-2 py-1 text-xs">{source.type === "bye" ? t("byeLabel") : label}</div>;
   }
 
   const options = [
@@ -119,8 +129,22 @@ export function MatchNode({ data }: NodeProps & { data: MatchNodeData }) {
       {data.label && <div className="mb-1 truncate text-xs font-semibold">{data.label}</div>}
 
       <div className="flex flex-col gap-1">
-        <SlotRow slot="a" source={data.slotA} label={data.slotALabel} entrantOptions={data.entrantOptions} onSetSlot={data.onSetSlot} readOnly={data.readOnly} />
-        <SlotRow slot="b" source={data.slotB} label={data.slotBLabel} entrantOptions={data.entrantOptions} onSetSlot={data.onSetSlot} readOnly={data.readOnly} />
+        <SlotRow
+          slot="a"
+          source={data.slotA}
+          label={data.slotALabel}
+          entrantOptions={data.entrantOptions}
+          onSetSlot={data.onSetSlot}
+          readOnly={data.readOnly}
+        />
+        <SlotRow
+          slot="b"
+          source={data.slotB}
+          label={data.slotBLabel}
+          entrantOptions={data.entrantOptions}
+          onSetSlot={data.onSetSlot}
+          readOnly={data.readOnly}
+        />
       </div>
 
       {scheduledLabel && (

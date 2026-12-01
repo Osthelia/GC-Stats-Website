@@ -120,7 +120,12 @@ function PlayerName({ row, side, look }: { row: LeagueScoreRow | null; side: Sid
   if (!row) return <div />;
   const hover = look.interactive ? "transition-colors hover:text-[#e4ae22]" : "";
   const className = `block min-w-0 truncate font-black uppercase italic ${hover} pr-1 ${side === "right" ? "text-right" : ""}`;
-  if (!look.interactive || row.personId == null) return <div className={className} title={row.handle}>{row.handle}</div>;
+  if (!look.interactive || row.personId == null)
+    return (
+      <div className={className} title={row.handle}>
+        {row.handle}
+      </div>
+    );
   return (
     <Link href={`/player/${row.personId}/${slugify(row.handle)}`} className={className} title={row.handle}>
       {row.handle}
@@ -145,17 +150,29 @@ function EmptySlot({ size }: { size: number }) {
 function RunesAndItems({ row, side, size, line = false }: { row: LeagueScoreRow; side: Side; size: number; line?: boolean }) {
   const spellIcons = (row.summoners ?? []).map((spell, i) => <LolIcon key={`spell-${i}`} kind="spell" url={spell.iconUrl} name={spell.name} size={size} />);
   const runeIcons: ReactNode[] = [];
-  if (row.runes?.keystoneIconUrl) runeIcons.push(<LolIcon key="keystone" kind="rune" url={row.runes.keystoneIconUrl} name={row.runes.keystoneName ?? ""} size={size} />);
-  if (row.runes?.secondaryIconUrl) runeIcons.push(<LolIcon key="secondary" kind="tree" url={row.runes.secondaryIconUrl} name={row.runes.secondaryName ?? ""} size={size} />);
+  if (row.runes?.keystoneIconUrl)
+    runeIcons.push(<LolIcon key="keystone" kind="rune" url={row.runes.keystoneIconUrl} name={row.runes.keystoneName ?? ""} size={size} />);
+  if (row.runes?.secondaryIconUrl)
+    runeIcons.push(<LolIcon key="secondary" kind="tree" url={row.runes.secondaryIconUrl} name={row.runes.secondaryName ?? ""} size={size} />);
   const hasItems = (row.items?.length ?? 0) > 0;
   // A manual build keeps its empty slots (null): an empty item slot is drawn as one, an empty trinket slot not at all.
   const slots = [...(row.items ?? [])];
   const trinketItem = slots.pop();
-  const itemIcons = slots.map((item, i) => (item ? <LolIcon key={`item-${i}`} kind="item" url={item.iconUrl} name={item.name} size={size} /> : <EmptySlot key={`item-${i}`} size={size} />));
+  const itemIcons = slots.map((item, i) =>
+    item ? <LolIcon key={`item-${i}`} kind="item" url={item.iconUrl} name={item.name} size={size} /> : <EmptySlot key={`item-${i}`} size={size} />,
+  );
   const trinketIcon = trinketItem ? <LolIcon key="trinket" kind="item" url={trinketItem.iconUrl} name={trinketItem.name} size={size} /> : undefined;
   const roleIcon = row.roleItem ? <LolIcon key="role-item" kind="item" url={row.roleItem.iconUrl} name={row.roleItem.name} size={size} /> : undefined;
   // In a column the role quest item sits under the trinket; in a line there is no under, so it follows the trinket.
-  const trinket = roleIcon && !line ? <div className="flex flex-col items-center">{trinketIcon}{roleIcon}</div> : trinketIcon;
+  const trinket =
+    roleIcon && !line ? (
+      <div className="flex flex-col items-center">
+        {trinketIcon}
+        {roleIcon}
+      </div>
+    ) : (
+      trinketIcon
+    );
   if (hasItems) {
     while (itemIcons.length < ITEM_SLOTS) itemIcons.push(<EmptySlot key={`empty-${itemIcons.length}`} size={size} />);
   }
@@ -241,17 +258,30 @@ function ColumnLabels({ side, grid, look, className = "" }: { side: Side; grid: 
   const t = useTranslations("matchPage");
   // Same order as the cells in ScoreHalf: player, build (no title), then the stats.
   const labels = [
-    <div key="player" className={side === "right" ? "pr-1 text-right" : ""}>{t("colPlayer")}</div>,
+    <div key="player" className={side === "right" ? "pr-1 text-right" : ""}>
+      {t("colPlayer")}
+    </div>,
     <div key="build" aria-hidden />,
-    <div key="kda" className="text-center">K/D/A</div>,
-    <div key="kp" className="text-center">KP</div>,
-    <div key="cs" className="text-center">CS/min</div>,
-    <div key="gpm" className="text-center">Gold/min</div>,
+    <div key="kda" className="text-center">
+      K/D/A
+    </div>,
+    <div key="kp" className="text-center">
+      KP
+    </div>,
+    <div key="cs" className="text-center">
+      CS/min
+    </div>,
+    <div key="gpm" className="text-center">
+      Gold/min
+    </div>,
   ];
   // The right half mirrors the left, so its columns read from the centre outwards.
   const ordered = side === "left" ? labels : [...labels].reverse();
   return (
-    <div className={`grid min-w-0 items-center text-[0.75em] font-black tracking-wide text-neutral-500 uppercase ${look.pad} ${className}`} style={{ gridTemplateColumns: grid }}>
+    <div
+      className={`grid min-w-0 items-center text-[0.75em] font-black tracking-wide text-neutral-500 uppercase ${look.pad} ${className}`}
+      style={{ gridTemplateColumns: grid }}
+    >
       {ordered}
     </div>
   );

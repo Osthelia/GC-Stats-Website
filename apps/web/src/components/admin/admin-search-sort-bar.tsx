@@ -21,7 +21,17 @@ export type AdminListFilter = { key: string; value: string; label: string; optio
 /** "" (no filter) can't be a Select item value (base-ui disallows empty strings) — options use "any" instead, mapped to/from the query string here. */
 const ANY = "any";
 
-function FilterSelect({ value, options, onChange, ariaLabel }: { value: string; options: AdminListOption[]; onChange: (value: string) => void; ariaLabel: string }) {
+function FilterSelect({
+  value,
+  options,
+  onChange,
+  ariaLabel,
+}: {
+  value: string;
+  options: AdminListOption[];
+  onChange: (value: string) => void;
+  ariaLabel: string;
+}) {
   const items = Object.fromEntries(options.map((o) => [o.value || ANY, o.label]));
   return (
     <Select items={items} value={value || ANY} onValueChange={(v) => onChange(v && v !== ANY ? v : "")}>
@@ -95,8 +105,12 @@ export function AdminSearchSortBar({
       <Button type="submit" variant="outline" size="sm">
         {searchSubmitLabel}
       </Button>
-      {activeWithinOptions.length > 0 && <FilterSelect value={activeWithinValue} options={activeWithinOptions} onChange={(v) => pushQuery({ activeWithin: v })} ariaLabel={activeWithinLabel} />}
-      {statusOptions.length > 0 && <FilterSelect value={statusValue} options={statusOptions} onChange={(v) => pushQuery({ status: v })} ariaLabel={statusLabel} />}
+      {activeWithinOptions.length > 0 && (
+        <FilterSelect value={activeWithinValue} options={activeWithinOptions} onChange={(v) => pushQuery({ activeWithin: v })} ariaLabel={activeWithinLabel} />
+      )}
+      {statusOptions.length > 0 && (
+        <FilterSelect value={statusValue} options={statusOptions} onChange={(v) => pushQuery({ status: v })} ariaLabel={statusLabel} />
+      )}
       {extraFilters.map((f) => (
         <FilterSelect key={f.key} value={f.value} options={f.options} onChange={(v) => pushQuery({ [f.key]: v })} ariaLabel={f.label} />
       ))}

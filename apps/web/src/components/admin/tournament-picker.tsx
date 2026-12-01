@@ -122,7 +122,10 @@ export function TournamentPicker({
                     aria-selected={value?.id === r.id}
                     type="button"
                     onClick={() => selectResult(r)}
-                    className={cn("flex w-full items-center rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-accent hover:text-accent-foreground active:scale-[0.99]", value?.id === r.id && "bg-accent/60")}
+                    className={cn(
+                      "flex w-full items-center rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-accent hover:text-accent-foreground active:scale-[0.99]",
+                      value?.id === r.id && "bg-accent/60",
+                    )}
                   >
                     <span className="truncate">{r.name}</span>
                     <span className="ml-auto pl-2 text-xs text-muted-foreground">#{r.id}</span>
@@ -131,7 +134,7 @@ export function TournamentPicker({
               {!loading && results.length === 0 && <p className="px-2 py-1.5 text-sm text-muted-foreground">{noResultsLabel}</p>}
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </>
   );

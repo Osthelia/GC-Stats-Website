@@ -108,7 +108,11 @@ export function AddGroupMatchDialog({
           <FormField label={t("fieldMatchEntrantB")} htmlFor="gm-entrant-b" error={err("entrantBId")}>
             <EntrantSelect id="gm-entrant-b" value={entrantBId} entrants={entrants} onChange={setEntrantBId} invalid={!!fieldErrors.entrantBId} />
           </FormField>
-          {recordMismatch && <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">{t("recordMismatchForceHint")}</p>}
+          {recordMismatch && (
+            <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">
+              {t("recordMismatchForceHint")}
+            </p>
+          )}
         </div>
 
         <DialogFooter>

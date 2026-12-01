@@ -181,7 +181,10 @@ export function buildDamageRows(match: RiotMatchDto, ctx: RawMapperContext, roun
   return rows;
 }
 
-export function buildAliveStateRows(aliveStateRows: { roundNum: number; sequence: number; timeMs: number; atkAlive: number; defAlive: number; winnerSide: "atk" | "def" }[], roundIdByRoundNumber: Map<number, number>): NewAliveStateRow[] {
+export function buildAliveStateRows(
+  aliveStateRows: { roundNum: number; sequence: number; timeMs: number; atkAlive: number; defAlive: number; winnerSide: "atk" | "def" }[],
+  roundIdByRoundNumber: Map<number, number>,
+): NewAliveStateRow[] {
   const rows: NewAliveStateRow[] = [];
   for (const row of aliveStateRows) {
     const mapRoundId = roundIdByRoundNumber.get(row.roundNum);

@@ -54,14 +54,8 @@ export function MatchCard({
       <div className="flex w-[52px] flex-none flex-col items-start gap-1 @min-[480px]:w-[64px]">
         {live ? (
           <span className="flex items-center gap-1.5">
-            <span
-              className="h-1.5 w-1.5 flex-none animate-pulse rounded-full"
-              style={{ background: RED }}
-            />
-            <span
-              className="text-[10.5px] font-black tracking-wide"
-              style={{ color: RED }}
-            >
+            <span className="h-1.5 w-1.5 flex-none animate-pulse rounded-full" style={{ background: RED }} />
+            <span className="text-[10.5px] font-black tracking-wide" style={{ color: RED }}>
               LIVE
             </span>
           </span>
@@ -69,27 +63,16 @@ export function MatchCard({
           <span
             className="rounded-md px-1.5 py-0.5 text-[10.5px] font-black tracking-wide"
             style={{
-              background: resultColor
-                ? tint(resultColor, 0.16)
-                : "rgba(255,255,255,0.07)",
+              background: resultColor ? tint(resultColor, 0.16) : "rgba(255,255,255,0.07)",
               color: resultColor ?? "var(--gcs-text-secondary)",
             }}
           >
             {won ? "W" : lost ? "L" : "–"}
           </span>
         ) : (
-          <FormattedDate
-            date={m.scheduledAt}
-            mode="time"
-            className="font-mono text-[10.5px] font-semibold text-neutral-400"
-          />
+          <FormattedDate date={m.scheduledAt} mode="time" className="font-mono text-[10.5px] font-semibold text-neutral-400" />
         )}
-        <FormattedDate
-          date={m.scheduledAt}
-          mode="date"
-          dateOptions={{ day: "numeric", month: "short" }}
-          className="font-mono text-[10px] text-neutral-600"
-        />
+        <FormattedDate date={m.scheduledAt} mode="date" dateOptions={{ day: "numeric", month: "short" }} className="font-mono text-[10px] text-neutral-600" />
       </div>
 
       {/* Narrow container: one team per line, score on the right, so names keep their width */}
@@ -101,9 +84,7 @@ export function MatchCard({
           logoUrlLight={m.aLogoUrlLight}
           score={done || live ? m.aScore : null}
           nameColor={lost ? "var(--gcs-text-secondary)" : "var(--gcs-text)"}
-          scoreColor={
-            won ? WIN : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)"
-          }
+          scoreColor={won ? WIN : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)"}
         />
         <StackedTeamLine
           name={m.bName}
@@ -112,9 +93,7 @@ export function MatchCard({
           logoUrlLight={m.bLogoUrlLight}
           score={done || live ? m.bScore : null}
           nameColor={won ? "var(--gcs-text-secondary)" : "var(--gcs-text)"}
-          scoreColor={
-            lost ? LOSS : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)"
-          }
+          scoreColor={lost ? LOSS : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)"}
         />
       </div>
 
@@ -134,12 +113,7 @@ export function MatchCard({
           >
             {m.aName}
           </span>
-          <TeamBadge
-            tag={m.aTag}
-            logoUrl={m.aLogoUrl}
-            logoUrlLight={m.aLogoUrlLight}
-            size={30}
-          />
+          <TeamBadge tag={m.aTag} logoUrl={m.aLogoUrl} logoUrlLight={m.aLogoUrlLight} size={30} />
         </div>
 
         <div className="flex flex-none items-center gap-2 font-mono text-lg font-black tabular-nums">
@@ -147,11 +121,7 @@ export function MatchCard({
             <>
               <span
                 style={{
-                  color: won
-                    ? WIN
-                    : done
-                      ? "var(--gcs-text-tertiary)"
-                      : "var(--gcs-text)",
+                  color: won ? WIN : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)",
                 }}
               >
                 {m.aScore}
@@ -159,30 +129,19 @@ export function MatchCard({
               <span className="text-sm font-medium text-neutral-700">–</span>
               <span
                 style={{
-                  color: lost
-                    ? LOSS
-                    : done
-                      ? "var(--gcs-text-tertiary)"
-                      : "var(--gcs-text)",
+                  color: lost ? LOSS : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)",
                 }}
               >
                 {m.bScore}
               </span>
             </>
           ) : (
-            <span className="text-xs font-semibold text-neutral-600">
-              {vsLabel}
-            </span>
+            <span className="text-xs font-semibold text-neutral-600">{vsLabel}</span>
           )}
         </div>
 
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
-          <TeamBadge
-            tag={m.bTag}
-            logoUrl={m.bLogoUrl}
-            logoUrlLight={m.bLogoUrlLight}
-            size={30}
-          />
+          <TeamBadge tag={m.bTag} logoUrl={m.bLogoUrl} logoUrlLight={m.bLogoUrlLight} size={30} />
           <span
             className="max-w-[15ch] truncate text-[15px] font-bold tracking-tight"
             style={{
@@ -205,15 +164,10 @@ export function MatchCard({
           names like "Lower Bracket Round 3". */}
       <div className="hidden min-w-0 flex-none text-right @min-[560px]:block @min-[560px]:w-[240px]">
         <div className="text-[12px] leading-snug font-medium text-neutral-400">
-          <span
-            className="mr-1.5 inline-block h-1.5 w-1.5 rounded-sm align-middle"
-            style={{ background: region.color }}
-          />
+          <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-sm align-middle" style={{ background: region.color }} />
           {m.event}
         </div>
-        <div className="mt-0.5 truncate font-mono text-[10px] text-neutral-600">
-          {m.stage || m.format}
-        </div>
+        <div className="mt-0.5 truncate font-mono text-[10px] text-neutral-600">{m.stage || m.format}</div>
       </div>
     </Link>
   );
@@ -238,23 +192,12 @@ function StackedTeamLine({
 }) {
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <TeamBadge
-        tag={tag}
-        logoUrl={logoUrl}
-        logoUrlLight={logoUrlLight}
-        size={22}
-      />
-      <span
-        className="min-w-0 flex-1 truncate text-[14px] font-bold tracking-tight"
-        style={{ color: nameColor }}
-      >
+      <TeamBadge tag={tag} logoUrl={logoUrl} logoUrlLight={logoUrlLight} size={22} />
+      <span className="min-w-0 flex-1 truncate text-[14px] font-bold tracking-tight" style={{ color: nameColor }}>
         {name}
       </span>
       {score != null && (
-        <span
-          className="flex-none font-mono text-base font-black tabular-nums"
-          style={{ color: scoreColor }}
-        >
+        <span className="flex-none font-mono text-base font-black tabular-nums" style={{ color: scoreColor }}>
           {score}
         </span>
       )}

@@ -61,7 +61,9 @@ export default async function MyChangeRequestsPage({
       <SettingsNav active="change-requests" />
 
       {rows.length === 0 ? (
-        <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">{t("empty")}</p>
+        <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">
+          {t("empty")}
+        </p>
       ) : (
         <div className="flex flex-col gap-2">
           {rows.map((row) => (
@@ -74,7 +76,9 @@ export default async function MyChangeRequestsPage({
                 <p className="truncate text-[14.5px] font-semibold text-neutral-50">{row.subjectLabel ?? `#${row.subjectId}`}</p>
                 <p className="text-[12.5px] text-neutral-500">{t(`subjectType.${row.subjectType}`)}</p>
               </div>
-              <span className={`flex-none rounded-full border px-2.5 py-1 text-[11.5px] font-semibold ${STATUS_STYLES[row.status]}`}>{t(`status.${row.status}`)}</span>
+              <span className={`flex-none rounded-full border px-2.5 py-1 text-[11.5px] font-semibold ${STATUS_STYLES[row.status]}`}>
+                {t(`status.${row.status}`)}
+              </span>
             </Link>
           ))}
         </div>

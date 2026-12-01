@@ -32,7 +32,17 @@ import { isRiotErrorKind } from "@/lib/riot-errors";
 import { useGame } from "@/lib/use-game";
 import type { PersonAccount } from "@/lib/lol-accounts";
 
-export function PlayerRiotAccountsCard({ playerId, playerHandle, accounts, canEdit }: { playerId: number; playerHandle: string; accounts: PersonAccount[]; canEdit: boolean }) {
+export function PlayerRiotAccountsCard({
+  playerId,
+  playerHandle,
+  accounts,
+  canEdit,
+}: {
+  playerId: number;
+  playerHandle: string;
+  accounts: PersonAccount[];
+  canEdit: boolean;
+}) {
   const game = useGame();
   const t = useTranslations("admin.players.edit");
   const riotText = useRiotErrorText();
@@ -82,7 +92,8 @@ export function PlayerRiotAccountsCard({ playerId, playerHandle, accounts, canEd
     });
   }
 
-  const sourceLabel = (source: string) => (source === "admin" ? t("riotAccountSourceAdmin") : source === "leaguepedia" ? "Leaguepedia" : source === "riot" ? "Riot" : source);
+  const sourceLabel = (source: string) =>
+    source === "admin" ? t("riotAccountSourceAdmin") : source === "leaguepedia" ? "Leaguepedia" : source === "riot" ? "Riot" : source;
 
   return (
     <Card>
@@ -104,11 +115,21 @@ export function PlayerRiotAccountsCard({ playerId, playerHandle, accounts, canEd
                     <Badge variant="outline">{account.realm === "tournament" ? t("riotAccountTournament") : t("riotAccountLive")}</Badge>
                     {account.platform && <span>{account.platform}</span>}
                     <span>{sourceLabel(account.source)}</span>
-                    {account.lastSeenAt && <span>{t.rich("riotAccountLastSeen", { date: () => <FormattedDate date={account.lastSeenAt} mode="date" /> })}</span>}
+                    {account.lastSeenAt && (
+                      <span>{t.rich("riotAccountLastSeen", { date: () => <FormattedDate date={account.lastSeenAt} mode="date" /> })}</span>
+                    )}
                   </div>
                 </div>
                 {canEdit && (
-                  <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setRemoving(account)} aria-label={t("riotAccountRemove")} title={t("riotAccountRemove")} className="shrink-0 text-destructive hover:text-destructive">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={isPending}
+                    onClick={() => setRemoving(account)}
+                    aria-label={t("riotAccountRemove")}
+                    title={t("riotAccountRemove")}
+                    className="shrink-0 text-destructive hover:text-destructive"
+                  >
                     <Trash2Icon />
                   </Button>
                 )}
@@ -119,7 +140,13 @@ export function PlayerRiotAccountsCard({ playerId, playerHandle, accounts, canEd
 
         {canEdit && (
           <div className="flex flex-col gap-2 border-t pt-3 sm:flex-row">
-            <Input value={riotId} onChange={(e) => setRiotId(e.target.value)} placeholder="name#tag" aria-label={t("riotAccountIdLabel")} className="font-mono text-xs sm:flex-1" />
+            <Input
+              value={riotId}
+              onChange={(e) => setRiotId(e.target.value)}
+              placeholder="name#tag"
+              aria-label={t("riotAccountIdLabel")}
+              className="font-mono text-xs sm:flex-1"
+            />
             <Select items={RIOT_CLUSTER_NAMES} value={cluster ?? ""} onValueChange={(value) => setCluster(value as RiotCluster)}>
               <SelectTrigger className="sm:w-36" aria-label={t("riotAccountRegionLabel")}>
                 <SelectValue placeholder={t("riotAccountRegionLabel")} />

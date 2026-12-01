@@ -42,11 +42,29 @@ type ContainerNode = TreeNode<TreeRow<number> & { container: AdminContainerRow }
 
 // Containers of a stage as a tree, siblings keep their display order. A stage without sets is a flat list.
 function buildContainerTree(containers: AdminContainerRow[]) {
-  const rows = containers.map((container) => ({ id: container.id, parentId: container.parentId, isSet: container.containerType === "set", status: container.status as string, container }));
+  const rows = containers.map((container) => ({
+    id: container.id,
+    parentId: container.parentId,
+    isSet: container.containerType === "set",
+    status: container.status as string,
+    container,
+  }));
   return { rows, tree: buildTree(rows) };
 }
 
-function ContainerRow({ stage, container, sets, tournamentId, entrants }: { stage: AdminStageRow; container: AdminContainerRow; sets: SetOption[]; tournamentId: number; entrants: AdminEntrantRow[] }) {
+function ContainerRow({
+  stage,
+  container,
+  sets,
+  tournamentId,
+  entrants,
+}: {
+  stage: AdminStageRow;
+  container: AdminContainerRow;
+  sets: SetOption[];
+  tournamentId: number;
+  entrants: AdminEntrantRow[];
+}) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.stages");
   const router = useRouter();
@@ -87,7 +105,6 @@ function ContainerRow({ stage, container, sets, tournamentId, entrants }: { stag
     });
   }
 
-
   function handleReset() {
     if (!window.confirm(t("resetContainerConfirm", { name: container.name }))) return;
     startTransition(async () => {
@@ -102,7 +119,9 @@ function ContainerRow({ stage, container, sets, tournamentId, entrants }: { stag
   }
 
   return (
-    <div className={cn("flex items-center justify-between gap-3 rounded-md border px-3 py-2 transition-opacity", dnd.activeId === container.id && "opacity-40")}>
+    <div
+      className={cn("flex items-center justify-between gap-3 rounded-md border px-3 py-2 transition-opacity", dnd.activeId === container.id && "opacity-40")}
+    >
       <div className="flex items-center gap-2">
         {dnd.enabled && <DragHandle id={container.id} name={container.name} />}
         <div className="flex flex-col gap-0.5">
@@ -110,9 +129,7 @@ function ContainerRow({ stage, container, sets, tournamentId, entrants }: { stag
           <span className="text-xs text-muted-foreground">
             {t(container.containerType === "bracket" ? "containerTypeBracket" : "containerTypeGroup")}
             {" · "}
-            <Badge className={cn("align-middle", stageContainerStatusBadgeClass(container.status))}>
-              {t(`containerStatus.${container.status}`)}
-            </Badge>
+            <Badge className={cn("align-middle", stageContainerStatusBadgeClass(container.status))}>{t(`containerStatus.${container.status}`)}</Badge>
             {" · "}
             {t("matchCount", { count: container.matchCount })}
           </span>
@@ -156,9 +173,26 @@ function ContainerRow({ stage, container, sets, tournamentId, entrants }: { stag
         </Button>
       </div>
 
-      {isStageScoped && <AssignEntrantsDialog containerId={container.id} entrants={entrants} alreadyAssignedIds={container.groupEntryEntrantIds} assignedElsewhere={assignedElsewhere} open={assigning} onOpenChange={setAssigning} />}
+      {isStageScoped && (
+        <AssignEntrantsDialog
+          containerId={container.id}
+          entrants={entrants}
+          alreadyAssignedIds={container.groupEntryEntrantIds}
+          assignedElsewhere={assignedElsewhere}
+          open={assigning}
+          onOpenChange={setAssigning}
+        />
+      )}
       {isGroup && <AddGroupMatchDialog stageId={stage.id} container={container} entrants={entrants} open={addingMatch} onOpenChange={setAddingMatch} />}
-      {isGroup && <GroupParticipantsDialog stageId={stage.id} container={container} entrants={entrants} open={editingParticipants} onOpenChange={setEditingParticipants} />}
+      {isGroup && (
+        <GroupParticipantsDialog
+          stageId={stage.id}
+          container={container}
+          entrants={entrants}
+          open={editingParticipants}
+          onOpenChange={setEditingParticipants}
+        />
+      )}
       {isGroup && <BulkGroupMatchesDialog stageId={stage.id} container={container} entrants={entrants} open={bulkAdding} onOpenChange={setBulkAdding} />}
       <ContainerDialog stageId={stage.id} container={container} sets={sets} open={editingContainer} onOpenChange={setEditingContainer} />
       <ConfirmDialog
@@ -186,12 +220,32 @@ function ContainerRow({ stage, container, sets, tournamentId, entrants }: { stag
 }
 
 // Containers and sets of one level, a set renders the level below it. Drop slots sit between siblings.
-function ContainerTree({ stage, nodes, parentId, ctx }: { stage: AdminStageRow; nodes: ContainerNode[]; parentId: number | null; ctx: { tournamentId: number; entrants: AdminEntrantRow[]; sets: SetOption[]; statuses: Map<number, string>; rows: ContainerNode["row"][]; draggable: boolean } }) {
+function ContainerTree({
+  stage,
+  nodes,
+  parentId,
+  ctx,
+}: {
+  stage: AdminStageRow;
+  nodes: ContainerNode[];
+  parentId: number | null;
+  ctx: {
+    tournamentId: number;
+    entrants: AdminEntrantRow[];
+    sets: SetOption[];
+    statuses: Map<number, string>;
+    rows: ContainerNode["row"][];
+    draggable: boolean;
+  };
+}) {
   const items = nodes.flatMap((node, index) => {
     const { container } = node.row;
     const slot = ctx.draggable ? [<DropSlot key={`slot-${container.id}`} parentId={parentId} index={index} />] : [];
     if (container.containerType !== "set") {
-      return [...slot, <ContainerRow key={container.id} stage={stage} container={container} sets={ctx.sets} tournamentId={ctx.tournamentId} entrants={ctx.entrants} />];
+      return [
+        ...slot,
+        <ContainerRow key={container.id} stage={stage} container={container} sets={ctx.sets} tournamentId={ctx.tournamentId} entrants={ctx.entrants} />,
+      ];
     }
     const inside = subtreeOf(ctx.rows, container.id).filter((r) => !r.isSet);
     return [
@@ -215,18 +269,45 @@ function ContainerTree({ stage, nodes, parentId, ctx }: { stage: AdminStageRow; 
   return items;
 }
 
-function StageContainers({ stage, tournamentId, entrants, sets, canManage }: { stage: AdminStageRow; tournamentId: number; entrants: AdminEntrantRow[]; sets: SetOption[]; canManage: boolean }) {
+function StageContainers({
+  stage,
+  tournamentId,
+  entrants,
+  sets,
+  canManage,
+}: {
+  stage: AdminStageRow;
+  tournamentId: number;
+  entrants: AdminEntrantRow[];
+  sets: SetOption[];
+  canManage: boolean;
+}) {
   const { rows, tree } = buildContainerTree(stage.containers);
   return (
     <StructureDnd stageId={stage.id} enabled={canManage} nodes={stage.containers.map((c) => ({ id: c.id, name: c.name, parentId: c.parentId }))}>
       <div className="flex flex-col">
-        <ContainerTree stage={stage} nodes={tree} parentId={null} ctx={{ tournamentId, entrants, sets, statuses: resolveStatuses(rows), rows, draggable: canManage }} />
+        <ContainerTree
+          stage={stage}
+          nodes={tree}
+          parentId={null}
+          ctx={{ tournamentId, entrants, sets, statuses: resolveStatuses(rows), rows, draggable: canManage }}
+        />
       </div>
     </StructureDnd>
   );
 }
 
-export function TournamentStagesPanel({ tournamentId, stages, entrants, canManage }: { tournamentId: number; stages: AdminStageRow[]; entrants: AdminEntrantRow[]; canManage: boolean }) {
+export function TournamentStagesPanel({
+  tournamentId,
+  stages,
+  entrants,
+  canManage,
+}: {
+  tournamentId: number;
+  stages: AdminStageRow[];
+  entrants: AdminEntrantRow[];
+  canManage: boolean;
+}) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.stages");
   const router = useRouter();
@@ -319,7 +400,13 @@ export function TournamentStagesPanel({ tournamentId, stages, entrants, canManag
                   <Button variant="outline" size="sm" onClick={() => setEditingStage(stage)}>
                     {t("editButton")}
                   </Button>
-                  <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleDeleteStage(stage)} className="text-destructive hover:text-destructive">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={isPending}
+                    onClick={() => handleDeleteStage(stage)}
+                    className="text-destructive hover:text-destructive"
+                  >
                     {t("deleteButton")}
                   </Button>
                 </div>
@@ -335,7 +422,13 @@ export function TournamentStagesPanel({ tournamentId, stages, entrants, canManag
       </div>
 
       <StageDialog tournamentId={tournamentId} stage={null} nextSequenceOrder={stages.length + 1} open={addingStage} onOpenChange={setAddingStage} />
-      <StageDialog tournamentId={tournamentId} stage={editingStage} nextSequenceOrder={editingStage?.sequenceOrder ?? 1} open={editingStage !== null} onOpenChange={(open) => !open && setEditingStage(null)} />
+      <StageDialog
+        tournamentId={tournamentId}
+        stage={editingStage}
+        nextSequenceOrder={editingStage?.sequenceOrder ?? 1}
+        open={editingStage !== null}
+        onOpenChange={(open) => !open && setEditingStage(null)}
+      />
       <StagePickemDialog stage={pickemStage} open={pickemStage !== null} onOpenChange={(open) => !open && setPickemStage(null)} />
       {addingContainerToStage !== null && (
         <ContainerDialog
@@ -346,7 +439,12 @@ export function TournamentStagesPanel({ tournamentId, stages, entrants, canManag
         />
       )}
       {addingSetToStage !== null && (
-        <SetDialog stageId={addingSetToStage} sets={setOptionsOf(stages.find((s) => s.id === addingSetToStage)!)} open={addingSetToStage !== null} onOpenChange={(open) => !open && setAddingSetToStage(null)} />
+        <SetDialog
+          stageId={addingSetToStage}
+          sets={setOptionsOf(stages.find((s) => s.id === addingSetToStage)!)}
+          open={addingSetToStage !== null}
+          onOpenChange={(open) => !open && setAddingSetToStage(null)}
+        />
       )}
     </div>
   );

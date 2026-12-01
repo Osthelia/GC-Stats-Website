@@ -84,12 +84,7 @@ export function PasswordSettings({ hasPassword, canRemove }: { hasPassword: bool
         )}
         <label className="flex flex-col gap-1.5 text-[13px] text-neutral-400">
           {t("newLabel")}
-          <PasswordInput
-            autoComplete="new-password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            className={inputClass}
-          />
+          <PasswordInput autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className={inputClass} />
         </label>
         <label className="flex flex-col gap-1.5 text-[13px] text-neutral-400">
           {t("confirmLabel")}

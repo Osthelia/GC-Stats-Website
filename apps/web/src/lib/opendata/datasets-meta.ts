@@ -11,7 +11,8 @@
 export const OPENDATA_DATASETS = ["tournaments", "teams", "players", "matches", "maps", "map_players"] as const;
 export type OpenDataDataset = (typeof OPENDATA_DATASETS)[number];
 export type OpenDataRequestKind = "browse" | "export";
-export type OpenDataColumnType = "id" | "text" | "longText" | "number" | "decimal" | "date" | "datetime" | "boolean" | "country" | "url" | "socials" | "matchStatus" | "tournamentStatus";
+export type OpenDataColumnType =
+  "id" | "text" | "longText" | "number" | "decimal" | "date" | "datetime" | "boolean" | "country" | "url" | "socials" | "matchStatus" | "tournamentStatus";
 export type OpenDataColumnMeta = {
   key: string;
   type: OpenDataColumnType;
@@ -26,7 +27,12 @@ export type OpenDataDatasetMeta = {
   defaultSort: string;
   defaultDirection: "asc" | "desc";
 };
-const col = (key: string, type: OpenDataColumnType, defaultVisible = true, link?: OpenDataColumnMeta["link"]): OpenDataColumnMeta => ({ key, type, defaultVisible, link });
+const col = (key: string, type: OpenDataColumnType, defaultVisible = true, link?: OpenDataColumnMeta["link"]): OpenDataColumnMeta => ({
+  key,
+  type,
+  defaultVisible,
+  link,
+});
 export const OPENDATA_DATASET_META: Record<OpenDataDataset, OpenDataDatasetMeta> = {
   tournaments: {
     key: "tournaments",

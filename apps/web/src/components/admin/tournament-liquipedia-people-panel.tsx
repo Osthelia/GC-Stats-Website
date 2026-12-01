@@ -37,11 +37,19 @@ function initialRows(people: LiquipediaTournamentPerson[]): Record<number, RowSt
       person.liquipediaName
         ? { name: person.liquipediaName, checked: false, confidence: "linked", score: null }
         : { name: "", checked: false, confidence: "none", score: null },
-    ])
+    ]),
   );
 }
 
-export function TournamentLiquipediaPeoplePanel({ tournamentId, people, canManage }: { tournamentId: number; people: LiquipediaTournamentPerson[]; canManage: boolean }) {
+export function TournamentLiquipediaPeoplePanel({
+  tournamentId,
+  people,
+  canManage,
+}: {
+  tournamentId: number;
+  people: LiquipediaTournamentPerson[];
+  canManage: boolean;
+}) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.liquipedia");
   const router = useRouter();
@@ -61,7 +69,11 @@ export function TournamentLiquipediaPeoplePanel({ tournamentId, people, canManag
 
   // Names already held by a person of this tournament aren't offered again.
   const availableNames = useMemo(() => {
-    const taken = new Set(Object.values(rows).filter((r) => r.confidence === "linked").map((r) => r.name.toLowerCase()));
+    const taken = new Set(
+      Object.values(rows)
+        .filter((r) => r.confidence === "linked")
+        .map((r) => r.name.toLowerCase()),
+    );
     return (parsedEntries ?? []).map((entry) => entry.name).filter((name) => !taken.has(name.toLowerCase()));
   }, [parsedEntries, rows]);
 
@@ -87,11 +99,17 @@ export function TournamentLiquipediaPeoplePanel({ tournamentId, people, canManag
     setRowErrors({});
     setFormError(null);
     // Linked and hand-edited rows are kept as they are, their names aren't suggested again.
-    const takenNames = new Set(Object.values(rows).filter((r) => r.confidence === "linked" || r.confidence === "manual").map((r) => r.name.toLowerCase()));
-    const candidates = people.filter((person) => rows[person.personId]?.confidence !== "linked" && rows[person.personId]?.confidence !== "manual").map((person) => ({ personId: person.personId, names: person.names }));
+    const takenNames = new Set(
+      Object.values(rows)
+        .filter((r) => r.confidence === "linked" || r.confidence === "manual")
+        .map((r) => r.name.toLowerCase()),
+    );
+    const candidates = people
+      .filter((person) => rows[person.personId]?.confidence !== "linked" && rows[person.personId]?.confidence !== "manual")
+      .map((person) => ({ personId: person.personId, names: person.names }));
     const suggestions = suggestPersonMatches(
       candidates,
-      names.filter((name) => !takenNames.has(name.toLowerCase()))
+      names.filter((name) => !takenNames.has(name.toLowerCase())),
     );
     setRows((current) => {
       const next = { ...current };
@@ -113,7 +131,10 @@ export function TournamentLiquipediaPeoplePanel({ tournamentId, people, canManag
     setRows((current) => {
       const row = current[personId]!;
       const wasLinkedUnchanged = row.confidence === "linked" && people.find((person) => person.personId === personId)?.liquipediaName === name;
-      return { ...current, [personId]: { name, checked: name.trim() !== "" && !wasLinkedUnchanged, confidence: row.confidence === "linked" ? "linked" : "manual", score: null } };
+      return {
+        ...current,
+        [personId]: { name, checked: name.trim() !== "" && !wasLinkedUnchanged, confidence: row.confidence === "linked" ? "linked" : "manual", score: null },
+      };
     });
   }
 
@@ -193,7 +214,12 @@ export function TournamentLiquipediaPeoplePanel({ tournamentId, people, canManag
             onClick={() => setShowLinked((v) => !v)}
             className="flex w-fit items-center gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground active:opacity-60"
           >
-            <span className={cn("flex size-4 items-center justify-center rounded border", showLinked ? "border-primary bg-primary text-primary-foreground" : "border-input")}>
+            <span
+              className={cn(
+                "flex size-4 items-center justify-center rounded border",
+                showLinked ? "border-primary bg-primary text-primary-foreground" : "border-input",
+              )}
+            >
               {showLinked && <CheckIcon className="size-3" />}
             </span>
             {t("people.showLinked")}
@@ -204,7 +230,13 @@ export function TournamentLiquipediaPeoplePanel({ tournamentId, people, canManag
           ) : (
             <LiquipediaMappingTable
               items={[
-                ...visiblePeople.map((person) => ({ id: person.personId, label: person.handle, badge: t(`people.kind.${person.kind}`), sublabel: person.teamName, currentName: person.liquipediaName })),
+                ...visiblePeople.map((person) => ({
+                  id: person.personId,
+                  label: person.handle,
+                  badge: t(`people.kind.${person.kind}`),
+                  sublabel: person.teamName,
+                  currentName: person.liquipediaName,
+                })),
                 ...extraPeople.map((person) => ({ id: person.personId, label: person.handle, currentName: null })),
               ]}
               rows={rows}
@@ -212,12 +244,13 @@ export function TournamentLiquipediaPeoplePanel({ tournamentId, people, canManag
               suggestions={availableNames}
               canManage={canManage}
               labelColumn={t("people.columnPerson")}
-              errorText={(error) => (error.error === "nameTaken" ? t(`people.error.${error.error}`, { owner: error.teamName ?? "" }) : t(`error.${error.error}`))}
+              errorText={(error) =>
+                error.error === "nameTaken" ? t(`people.error.${error.error}`, { owner: error.teamName ?? "" }) : t(`error.${error.error}`)
+              }
               onToggle={toggleRow}
               onEditName={editName}
             />
           )}
-
 
           {unmatchedEntries.length > 0 && (
             <div className="flex flex-col gap-2 rounded-md border p-3">

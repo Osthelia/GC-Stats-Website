@@ -45,11 +45,7 @@ export function ApiKeyDailyChart({ labels, requests, errors }: { labels: string[
   const totalErrors = errors.reduce((sum, v) => sum + v, 0);
 
   return (
-    <div
-      style={{ height: 260 }}
-      role="img"
-      aria-label={t("chartSummary", { requests: totalRequests, errors: totalErrors })}
-    >
+    <div style={{ height: 260 }} role="img" aria-label={t("chartSummary", { requests: totalRequests, errors: totalErrors })}>
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
           <defs>

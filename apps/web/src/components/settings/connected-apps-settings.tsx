@@ -72,7 +72,12 @@ export function ConnectedAppsSettings({ apps }: { apps: ConnectedAppRow[] }) {
                   {app.scopes.map((scope: OAuthScope) => t(`scope.${scope}`)).join(", ")} · <FormattedDate date={app.createdAt} mode="date" />
                 </p>
               </div>
-              <RevokeButton label={t("revoke")} confirmLabel={tCommon("confirmClick")} disabled={pendingId === app.clientId} onConfirm={() => handleRevoke(app.clientId)} />
+              <RevokeButton
+                label={t("revoke")}
+                confirmLabel={tCommon("confirmClick")}
+                disabled={pendingId === app.clientId}
+                onConfirm={() => handleRevoke(app.clientId)}
+              />
             </div>
           ))}
         </div>

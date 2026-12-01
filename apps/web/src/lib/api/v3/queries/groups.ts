@@ -116,7 +116,11 @@ export async function getTournamentGroupsV3(game: GameSlug, tournamentId: number
   if (!(await visibleTournamentExists(game, tournamentId))) return null;
 
   if (stageId) {
-    const [stage] = await db.select({ id: stages.id }).from(stages).where(and(eq(stages.id, stageId), eq(stages.tournamentId, tournamentId))).limit(1);
+    const [stage] = await db
+      .select({ id: stages.id })
+      .from(stages)
+      .where(and(eq(stages.id, stageId), eq(stages.tournamentId, tournamentId)))
+      .limit(1);
     if (!stage) return null;
   }
 
@@ -140,9 +144,15 @@ export async function getTournamentGroupsV3(game: GameSlug, tournamentId: number
   const containerIds = containers.map((c) => c.id);
   const [matchRows, entryRows, standingsByContainer, phases, containerRefs] = await Promise.all([
     db.select().from(matches).where(inArray(matches.containerId, containerIds)).orderBy(asc(matches.round), asc(matches.displayOrder), asc(matches.id)),
-    db.select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId, status: groupEntries.status }).from(groupEntries).where(inArray(groupEntries.containerId, containerIds)),
+    db
+      .select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId, status: groupEntries.status })
+      .from(groupEntries)
+      .where(inArray(groupEntries.containerId, containerIds)),
     Promise.all(containers.map(async (c) => [c.id, await computeContainerStandings(game, db, c.id, c.config)] as const)),
-    getPhasesByIds(game, containers.map((c) => c.stageId)),
+    getPhasesByIds(
+      game,
+      containers.map((c) => c.stageId),
+    ),
     getContainerRefs(game, containerIds),
   ]);
   const standingsById = new Map(standingsByContainer);
@@ -157,7 +167,14 @@ export async function getTournamentGroupsV3(game: GameSlug, tournamentId: number
 
   const entrantRows = entrantIds.size
     ? await db
-        .select({ id: entrants.id, displayName: entrants.displayName, teamId: teams.id, teamName: teams.name, shortName: teams.shortName, countryCode: teams.countryCode })
+        .select({
+          id: entrants.id,
+          displayName: entrants.displayName,
+          teamId: teams.id,
+          teamName: teams.name,
+          shortName: teams.shortName,
+          countryCode: teams.countryCode,
+        })
         .from(entrants)
         .leftJoin(teams, eq(teams.id, entrants.teamId))
         .where(inArray(entrants.id, [...entrantIds]))
@@ -186,23 +203,25 @@ export async function getTournamentGroupsV3(game: GameSlug, tournamentId: number
       const entrantId = Number(s.id);
       const participant = participantOf(entrantId);
       if (!participant) return [];
-      return [{
-        ...participant,
-        rank: s.rank,
-        seed: s.seed > 0 ? s.seed : null,
-        status: statusByEntry.get(`${c.id}:${entrantId}`) ?? null,
-        matches_won: s.wins,
-        matches_lost: s.losses,
-        map_wins: s.mapWins,
-        map_losses: s.mapLosses,
-        map_diff: s.mapWins - s.mapLosses,
-        round_wins: s.roundWins,
-        round_losses: s.roundLosses,
-        round_diff: s.roundWins - s.roundLosses,
-        // Stored in hundredths.
-        buchholz: s.buchholz / 100,
-        points: c.parsedConfig.pointsConfig ? (s.points ?? 0) : null,
-      }];
+      return [
+        {
+          ...participant,
+          rank: s.rank,
+          seed: s.seed > 0 ? s.seed : null,
+          status: statusByEntry.get(`${c.id}:${entrantId}`) ?? null,
+          matches_won: s.wins,
+          matches_lost: s.losses,
+          map_wins: s.mapWins,
+          map_losses: s.mapLosses,
+          map_diff: s.mapWins - s.mapLosses,
+          round_wins: s.roundWins,
+          round_losses: s.roundLosses,
+          round_diff: s.roundWins - s.roundLosses,
+          // Stored in hundredths.
+          buchholz: s.buchholz / 100,
+          points: c.parsedConfig.pointsConfig ? (s.points ?? 0) : null,
+        },
+      ];
     });
 
     const rounds: ApiGroupRound[] = [];

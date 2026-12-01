@@ -61,8 +61,9 @@ export async function planLiquipediaLinks(game: GameSlug, wikicode: string, entr
   if (slots.length === 0) return [];
 
   const mappings = await findLiquipediaMappings(
-    game, slots.map((s) => s.teamId),
-    slots.map((s) => s.name)
+    game,
+    slots.map((s) => s.teamId),
+    slots.map((s) => s.name),
   );
   const plans: LiquipediaLinkPlan[] = [];
   for (const s of slots) {
@@ -102,7 +103,12 @@ export async function pastedOpponentsSwapped(game: GameSlug, wikicode: string, e
     .leftJoin(teams, eq(teams.id, entrants.teamId))
     .where(inArray(entrants.id, entrantIds));
   const teamIds = entrantRows.map((e) => e.teamId).filter((id): id is number => id !== null);
-  const linked = teamIds.length ? await db.select({ teamId: liquipediaTeamNames.teamId, name: liquipediaTeamNames.name }).from(liquipediaTeamNames).where(inArray(liquipediaTeamNames.teamId, teamIds)) : [];
+  const linked = teamIds.length
+    ? await db
+        .select({ teamId: liquipediaTeamNames.teamId, name: liquipediaTeamNames.name })
+        .from(liquipediaTeamNames)
+        .where(inArray(liquipediaTeamNames.teamId, teamIds))
+    : [];
 
   const namesOf = (entrantId: number) => {
     const row = entrantRows.find((e) => e.id === entrantId);
@@ -133,13 +139,17 @@ export function decideLiquipediaLinks(plans: LiquipediaLinkPlan[], resolutions: 
 export async function writeLiquipediaLinks(tx: Pick<typeof db, "insert" | "delete">, game: GameSlug, links: LiquipediaLinkPlan[]): Promise<void> {
   if (links.length === 0) return;
   const { liquipediaTeamNames } = gameTables(game);
-  await tx
-    .delete(liquipediaTeamNames)
-    .where(
-      or(
-        inArray(liquipediaTeamNames.teamId, links.map((l) => l.teamId)),
-        inArray(sql`lower(${liquipediaTeamNames.name})`, links.map((l) => l.name.toLowerCase()))
-      )
-    );
+  await tx.delete(liquipediaTeamNames).where(
+    or(
+      inArray(
+        liquipediaTeamNames.teamId,
+        links.map((l) => l.teamId),
+      ),
+      inArray(
+        sql`lower(${liquipediaTeamNames.name})`,
+        links.map((l) => l.name.toLowerCase()),
+      ),
+    ),
+  );
   await tx.insert(liquipediaTeamNames).values(links.map((l) => ({ teamId: l.teamId, name: l.name })));
 }

@@ -61,7 +61,13 @@ export function AboutSectionsPanel({ sections, canManage }: { sections: AboutSec
                   <Button variant="outline" size="sm" onClick={() => setEditing(section)}>
                     {t("editButton")}
                   </Button>
-                  <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleDelete(section)} className="text-destructive hover:text-destructive">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={isPending}
+                    onClick={() => handleDelete(section)}
+                    className="text-destructive hover:text-destructive"
+                  >
                     {t("deleteButton")}
                   </Button>
                 </div>

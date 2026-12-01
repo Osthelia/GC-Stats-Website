@@ -16,7 +16,13 @@ import type { GameSlug } from "@gc-stats/db/game";
 import type { Tx } from "../bracket/repository";
 
 /** Shared activity_log entry for the two "auto-activate on schedule" jobs (matches/tournaments) — no user causer, this is a system action. */
-export async function logAutoActivation(game: GameSlug, subjectType: "match" | "tournament", subjectId: number, description: string, client: Tx = db): Promise<void> {
+export async function logAutoActivation(
+  game: GameSlug,
+  subjectType: "match" | "tournament",
+  subjectId: number,
+  description: string,
+  client: Tx = db,
+): Promise<void> {
   await client.insert(activityLog).values({
     logName: subjectType,
     description,

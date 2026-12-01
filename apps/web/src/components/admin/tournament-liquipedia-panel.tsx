@@ -36,7 +36,7 @@ function initialRows(teams: LiquipediaStageTeam[]): Record<number, RowState> {
       team.liquipediaName
         ? { name: team.liquipediaName, checked: false, confidence: "linked", score: null }
         : { name: "", checked: false, confidence: "none", score: null },
-    ])
+    ]),
   );
 }
 
@@ -56,7 +56,12 @@ export function TournamentLiquipediaPanel({ tournamentId, stages, canManage }: {
             return (
               <TabsTrigger key={s.id} value={s.id} className="gap-2">
                 {s.name}
-                <span className={cn("rounded px-1.5 text-[10px] tabular-nums", linked === s.teams.length ? "bg-emerald-500/15 text-emerald-400" : "bg-amber-500/15 text-amber-400")}>
+                <span
+                  className={cn(
+                    "rounded px-1.5 text-[10px] tabular-nums",
+                    linked === s.teams.length ? "bg-emerald-500/15 text-emerald-400" : "bg-amber-500/15 text-amber-400",
+                  )}
+                >
                   {linked}/{s.teams.length}
                 </span>
               </TabsTrigger>
@@ -91,7 +96,11 @@ function StagePanel({ tournamentId, stage, canManage }: { tournamentId: number; 
 
   // Names already held by a team of this stage aren't offered again.
   const availableNames = useMemo(() => {
-    const taken = new Set(Object.values(rows).filter((r) => r.confidence === "linked").map((r) => r.name.toLowerCase()));
+    const taken = new Set(
+      Object.values(rows)
+        .filter((r) => r.confidence === "linked")
+        .map((r) => r.name.toLowerCase()),
+    );
     return (parsedNames ?? []).filter((name) => !taken.has(name.toLowerCase()));
   }, [parsedNames, rows]);
 
@@ -100,11 +109,15 @@ function StagePanel({ tournamentId, stage, canManage }: { tournamentId: number; 
     setParsedNames(names);
     setRowErrors({});
     setFormError(null);
-    const takenNames = new Set(Object.values(rows).filter((r) => r.confidence === "linked").map((r) => r.name.toLowerCase()));
+    const takenNames = new Set(
+      Object.values(rows)
+        .filter((r) => r.confidence === "linked")
+        .map((r) => r.name.toLowerCase()),
+    );
     const candidates = stage.teams.filter((team) => rows[team.teamId]?.confidence !== "linked").map((team) => ({ teamId: team.teamId, names: team.names }));
     const suggestions = suggestTeamMatches(
       candidates,
-      names.filter((name) => !takenNames.has(name.toLowerCase()))
+      names.filter((name) => !takenNames.has(name.toLowerCase())),
     );
     setRows((current) => {
       const next = { ...current };
@@ -126,7 +139,10 @@ function StagePanel({ tournamentId, stage, canManage }: { tournamentId: number; 
     setRows((current) => {
       const row = current[teamId]!;
       const wasLinkedUnchanged = row.confidence === "linked" && stage.teams.find((team) => team.teamId === teamId)?.liquipediaName === name;
-      return { ...current, [teamId]: { name, checked: name.trim() !== "" && !wasLinkedUnchanged, confidence: row.confidence === "linked" ? "linked" : "manual", score: null } };
+      return {
+        ...current,
+        [teamId]: { name, checked: name.trim() !== "" && !wasLinkedUnchanged, confidence: row.confidence === "linked" ? "linked" : "manual", score: null },
+      };
     });
   }
 
@@ -217,7 +233,12 @@ function StagePanel({ tournamentId, stage, canManage }: { tournamentId: number; 
             onClick={() => setShowLinked((v) => !v)}
             className="flex w-fit items-center gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground active:opacity-60"
           >
-            <span className={cn("flex size-4 items-center justify-center rounded border", showLinked ? "border-primary bg-primary text-primary-foreground" : "border-input")}>
+            <span
+              className={cn(
+                "flex size-4 items-center justify-center rounded border",
+                showLinked ? "border-primary bg-primary text-primary-foreground" : "border-input",
+              )}
+            >
               {showLinked && <CheckIcon className="size-3" />}
             </span>
             {t("showLinked")}

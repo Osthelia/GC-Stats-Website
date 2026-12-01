@@ -88,10 +88,38 @@ export function PointTypesPanel({
         <Table>
           <TableHeader>
             <TableRow>
-              <AdminSortableTh pathname={sortable.pathname} col="name" label={t("columnName")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-              <AdminSortableTh pathname={sortable.pathname} col="label" label={t("columnLabel")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-              <AdminSortableTh pathname={sortable.pathname} col="startDate" label={t("columnStartDate")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-              <AdminSortableTh pathname={sortable.pathname} col="endDate" label={t("columnEndDate")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="name"
+                label={t("columnName")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="label"
+                label={t("columnLabel")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="startDate"
+                label={t("columnStartDate")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="endDate"
+                label={t("columnEndDate")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
               <TableHead>{t("columnStatus")}</TableHead>
               <TableHead className="text-right" />
             </TableRow>
@@ -107,29 +135,35 @@ export function PointTypesPanel({
             {pointTypes.map((pointType) => {
               const validity = pointTypeValidity(pointType);
               return (
-              <TableRow key={pointType.id}>
-                <TableCell className="font-medium">{pointType.name}</TableCell>
-                <TableCell>{pointType.label}</TableCell>
-                <TableCell>{formatDate(pointType.startDate)}</TableCell>
-                <TableCell>{formatDate(pointType.endDate)}</TableCell>
-                <TableCell>
-                  <Badge variant="outline" className={cn(VALIDITY_STYLES[validity])}>
-                    {validityLabels[validity]}
-                  </Badge>
-                </TableCell>
-                <TableCell className="text-right">
-                  {canManage && (
-                    <div className="flex justify-end gap-2">
-                      <Button variant="outline" size="sm" onClick={() => setEditing(pointType)}>
-                        {t("editButton")}
-                      </Button>
-                      <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleDelete(pointType)} className="text-destructive hover:text-destructive">
-                        {t("deleteButton")}
-                      </Button>
-                    </div>
-                  )}
-                </TableCell>
-              </TableRow>
+                <TableRow key={pointType.id}>
+                  <TableCell className="font-medium">{pointType.name}</TableCell>
+                  <TableCell>{pointType.label}</TableCell>
+                  <TableCell>{formatDate(pointType.startDate)}</TableCell>
+                  <TableCell>{formatDate(pointType.endDate)}</TableCell>
+                  <TableCell>
+                    <Badge variant="outline" className={cn(VALIDITY_STYLES[validity])}>
+                      {validityLabels[validity]}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    {canManage && (
+                      <div className="flex justify-end gap-2">
+                        <Button variant="outline" size="sm" onClick={() => setEditing(pointType)}>
+                          {t("editButton")}
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={isPending}
+                          onClick={() => handleDelete(pointType)}
+                          className="text-destructive hover:text-destructive"
+                        >
+                          {t("deleteButton")}
+                        </Button>
+                      </div>
+                    )}
+                  </TableCell>
+                </TableRow>
               );
             })}
           </TableBody>

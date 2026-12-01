@@ -73,8 +73,22 @@ export function ForumMessagesPanel({
             <TableHead>{t("columnThread")}</TableHead>
             <TableHead>{t("columnAuthor")}</TableHead>
             <TableHead>{t("columnMessage")}</TableHead>
-            <AdminSortableTh pathname={sortable.pathname} col="createdAt" label={t("columnCreatedAt")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-            <AdminSortableTh pathname={sortable.pathname} col="status" label={t("columnStatus")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+            <AdminSortableTh
+              pathname={sortable.pathname}
+              col="createdAt"
+              label={t("columnCreatedAt")}
+              currentSort={sortable.sort}
+              currentDirection={sortable.direction}
+              query={sortable.query}
+            />
+            <AdminSortableTh
+              pathname={sortable.pathname}
+              col="status"
+              label={t("columnStatus")}
+              currentSort={sortable.sort}
+              currentDirection={sortable.direction}
+              query={sortable.query}
+            />
             <TableHead className="text-right">{t("columnActions")}</TableHead>
           </TableRow>
         </TableHeader>
@@ -110,12 +124,20 @@ export function ForumMessagesPanel({
                   <p className="truncate text-sm text-muted-foreground" title={row.body}>
                     {row.body}
                   </p>
-                  <a href={row.link} target="_blank" rel="noopener noreferrer" title={t("viewMessageButton")} className="shrink-0 text-muted-foreground hover:text-foreground">
+                  <a
+                    href={row.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={t("viewMessageButton")}
+                    className="shrink-0 text-muted-foreground hover:text-foreground"
+                  >
                     <ExternalLink className="size-4" />
                   </a>
                 </div>
               </TableCell>
-              <TableCell className="text-sm text-muted-foreground"><FormattedDate date={row.createdAt} mode="datetime" /></TableCell>
+              <TableCell className="text-sm text-muted-foreground">
+                <FormattedDate date={row.createdAt} mode="datetime" />
+              </TableCell>
               <TableCell>
                 <ForumMessageStatusBadge status={row.status} />
               </TableCell>
@@ -159,9 +181,7 @@ export function ForumMessagesPanel({
           ))}
         </TableBody>
       </Table>
-      {canSanction && (
-        <SanctionDialog open={sanctionTarget !== null} onOpenChange={(open) => !open && setSanctionTarget(null)} initialUser={sanctionTarget} />
-      )}
+      {canSanction && <SanctionDialog open={sanctionTarget !== null} onOpenChange={(open) => !open && setSanctionTarget(null)} initialUser={sanctionTarget} />}
     </div>
   );
 }

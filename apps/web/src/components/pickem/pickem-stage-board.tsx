@@ -45,11 +45,21 @@ export function PickemStageBoard({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div className="lg:col-span-8">{pickFormData && activeScope ? <PickemPickForm stageId={stageId} data={pickFormData} scoringConfig={activeScope.config} readOnly={readOnly} /> : leftFallback}</div>
+      <div className="lg:col-span-8">
+        {pickFormData && activeScope ? (
+          <PickemPickForm stageId={stageId} data={pickFormData} scoringConfig={activeScope.config} readOnly={readOnly} />
+        ) : (
+          leftFallback
+        )}
+      </div>
 
       <div className="flex flex-col gap-2 lg:col-span-4">
         <h2 className="text-lg font-semibold">{t("leaderboardTitle")}</h2>
-        <TournamentContainerTabs tabs={scopeTabs.map((s) => ({ id: s.id, name: s.label, content: s.content }))} activeId={scopeId} onActiveIdChange={setScopeId} />
+        <TournamentContainerTabs
+          tabs={scopeTabs.map((s) => ({ id: s.id, name: s.label, content: s.content }))}
+          activeId={scopeId}
+          onActiveIdChange={setScopeId}
+        />
       </div>
     </div>
   );

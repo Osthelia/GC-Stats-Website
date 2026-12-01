@@ -99,9 +99,23 @@ export default async function AdminTeamsPage({
           <TableHeader>
             <TableRow>
               <AdminSortableTh pathname="/admin/teams" col="name" label={t("columnName")} currentSort={sort} currentDirection={direction} query={thQuery} />
-              <AdminSortableTh pathname="/admin/teams" col="country" label={t("columnCountry")} currentSort={sort} currentDirection={direction} query={thQuery} />
+              <AdminSortableTh
+                pathname="/admin/teams"
+                col="country"
+                label={t("columnCountry")}
+                currentSort={sort}
+                currentDirection={direction}
+                query={thQuery}
+              />
               <TableHead>{t("columnRoster")}</TableHead>
-              <AdminSortableTh pathname="/admin/teams" col="lastActivity" label={t("columnLastActivity")} currentSort={sort} currentDirection={direction} query={thQuery} />
+              <AdminSortableTh
+                pathname="/admin/teams"
+                col="lastActivity"
+                label={t("columnLastActivity")}
+                currentSort={sort}
+                currentDirection={direction}
+                query={thQuery}
+              />
               <TableHead>{t("columnStatus")}</TableHead>
               <TableHead className="text-right" />
             </TableRow>
@@ -132,7 +146,9 @@ export default async function AdminTeamsPage({
                   </span>
                 </TableCell>
                 <TableCell className="text-muted-foreground">{t("membersCount", { count: team.rosterCount })}</TableCell>
-                <TableCell className="text-muted-foreground">{team.lastActivityAt ? <FormattedDate date={team.lastActivityAt} dateOptions={{ dateStyle: "medium" }} /> : t("never")}</TableCell>
+                <TableCell className="text-muted-foreground">
+                  {team.lastActivityAt ? <FormattedDate date={team.lastActivityAt} dateOptions={{ dateStyle: "medium" }} /> : t("never")}
+                </TableCell>
                 <TableCell>
                   <ActiveStatusBadge active={team.isActive} activeLabel={t("statusActive")} inactiveLabel={t("statusInactive")} />
                 </TableCell>

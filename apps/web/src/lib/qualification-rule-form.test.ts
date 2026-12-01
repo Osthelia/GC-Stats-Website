@@ -13,11 +13,21 @@ const form = { ...EMPTY_QUALIFICATION_FORM, rankFrom: "1", rankTo: "2" };
 
 describe("qualificationFormInput", () => {
   it("reads a group source and ignores the outcome", () => {
-    expect(qualificationFormInput({ ...form, source: "group:12", outcome: "winner" })).toMatchObject({ sourceKind: "rank", sourceContainerId: 12, sourceMatchId: null, outcome: null });
+    expect(qualificationFormInput({ ...form, source: "group:12", outcome: "winner" })).toMatchObject({
+      sourceKind: "rank",
+      sourceContainerId: 12,
+      sourceMatchId: null,
+      outcome: null,
+    });
   });
 
   it("reads a match source with its outcome", () => {
-    expect(qualificationFormInput({ ...form, source: "match:7", outcome: "loser" })).toMatchObject({ sourceKind: "match", sourceContainerId: null, sourceMatchId: 7, outcome: "loser" });
+    expect(qualificationFormInput({ ...form, source: "match:7", outcome: "loser" })).toMatchObject({
+      sourceKind: "match",
+      sourceContainerId: null,
+      sourceMatchId: 7,
+      outcome: "loser",
+    });
   });
 
   it("leaves an empty source to the server validation", () => {
@@ -25,7 +35,16 @@ describe("qualificationFormInput", () => {
   });
 
   it("sends the destination tournament and container", () => {
-    const destination = { ...EMPTY_QUALIFICATION_DESTINATION, destinationKind: "container" as const, destinationTournament: { id: 5, name: "Major" }, destinationContainerId: 9 };
-    expect(qualificationFormInput({ ...form, destination })).toMatchObject({ destinationKind: "container", destinationTournamentId: 5, destinationContainerId: 9 });
+    const destination = {
+      ...EMPTY_QUALIFICATION_DESTINATION,
+      destinationKind: "container" as const,
+      destinationTournament: { id: 5, name: "Major" },
+      destinationContainerId: 9,
+    };
+    expect(qualificationFormInput({ ...form, destination })).toMatchObject({
+      destinationKind: "container",
+      destinationTournamentId: 5,
+      destinationContainerId: 9,
+    });
   });
 });

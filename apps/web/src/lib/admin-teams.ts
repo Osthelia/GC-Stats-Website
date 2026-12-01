@@ -21,7 +21,6 @@ import { resolveEntryLanes, splitEntryLanes, type EntryLanes } from "@/lib/roste
 import { displayRosterRole } from "@/lib/roster-roles";
 import type { LeagueRole } from "@gc-stats/lol-stats-engine";
 
-
 export type TeamSort = "name" | "country" | "lastActivity";
 export type SortDirection = "asc" | "desc";
 export type ActiveWithin = "" | "60d" | "120d";
@@ -63,14 +62,17 @@ const ACTIVE_WITHIN_DAYS: Record<Exclude<ActiveWithin, "">, number> = { "60d": 6
 
 export const TEAMS_PAGE_SIZE = 30;
 
-export async function listAdminTeams(game: GameSlug, opts: {
-  q: string;
-  sort: TeamSort;
-  direction: SortDirection;
-  activeWithin: ActiveWithin;
-  status: StatusFilter;
-  page: number;
-}): Promise<{ rows: AdminTeamRow[]; total: number }> {
+export async function listAdminTeams(
+  game: GameSlug,
+  opts: {
+    q: string;
+    sort: TeamSort;
+    direction: SortDirection;
+    activeWithin: ActiveWithin;
+    status: StatusFilter;
+    page: number;
+  },
+): Promise<{ rows: AdminTeamRow[]; total: number }> {
   const { teams } = gameTables(game);
   const { q, sort, direction, activeWithin, status, page } = opts;
   const conditions = [];
@@ -117,7 +119,10 @@ export async function listAdminTeams(game: GameSlug, opts: {
       .orderBy(orderBy)
       .limit(TEAMS_PAGE_SIZE)
       .offset((page - 1) * TEAMS_PAGE_SIZE),
-    db.select({ total: sql<number>`count(*)` }).from(teams).where(where),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(teams)
+      .where(where),
   ]);
 
   return {
@@ -160,9 +165,10 @@ export async function getAdminTeam(game: GameSlug, id: number): Promise<AdminTea
   if (!found) return null;
   const row = found.team;
   // The private contact points at val_teams, League teams have none.
-  const [contact] = game === "valorant"
-    ? await db.select({ email: teamPrivateContacts.email }).from(teamPrivateContacts).where(eq(teamPrivateContacts.teamId, id)).limit(1)
-    : [];
+  const [contact] =
+    game === "valorant"
+      ? await db.select({ email: teamPrivateContacts.email }).from(teamPrivateContacts).where(eq(teamPrivateContacts.teamId, id)).limit(1)
+      : [];
   return {
     organizationId: row.organizationId,
     organizationName: found.organizationName,

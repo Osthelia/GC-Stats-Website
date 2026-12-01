@@ -69,7 +69,10 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
   const [roundFilter, setRoundFilter] = useState("");
 
   const timeZone = useDisplayTimezone();
-  const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone }), [locale, timeZone]);
+  const dateFormat = useMemo(
+    () => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone }),
+    [locale, timeZone],
+  );
 
   function handleSort(col: SortCol) {
     if (col === sort) setDirection((d) => (d === "asc" ? "desc" : "asc"));
@@ -171,13 +174,19 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
               <TableRow
                 key={match.id}
                 onClick={action ? () => action.onSelect({ id: match.id, teamA: match.entrantAName, teamB: match.entrantBName }) : undefined}
-                className={cn(action ? cn("cursor-pointer transition-colors active:brightness-125", IMPORT_STATUS_ROW_CLASS[action.statuses[match.id] ?? "none"]) : "odd:bg-muted/20")}
+                className={cn(
+                  action
+                    ? cn("cursor-pointer transition-colors active:brightness-125", IMPORT_STATUS_ROW_CLASS[action.statuses[match.id] ?? "none"])
+                    : "odd:bg-muted/20",
+                )}
               >
                 <TableCell className="text-sm text-muted-foreground">{match.round}</TableCell>
                 <TableCell className="font-medium">{match.entrantAName ?? t("tbdLabel")}</TableCell>
                 <TableCell className="font-medium">{match.entrantBName ?? t("tbdLabel")}</TableCell>
                 <TableCell className="text-sm text-muted-foreground">
-                  {match.scoreA !== null && match.scoreB !== null ? `${formatSideScore(match.scoreA, match.entrantAId)} - ${formatSideScore(match.scoreB, match.entrantBId)}` : "–"}
+                  {match.scoreA !== null && match.scoreB !== null
+                    ? `${formatSideScore(match.scoreA, match.entrantAId)} - ${formatSideScore(match.scoreB, match.entrantBId)}`
+                    : "–"}
                 </TableCell>
                 <TableCell>
                   <Badge className={matchStatusBadgeClass(match.status)}>{t(`status.${match.status}`)}</Badge>

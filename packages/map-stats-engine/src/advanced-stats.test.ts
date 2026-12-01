@@ -15,7 +15,15 @@ import { computeRoundSides } from "./sides";
 import type { RiotMatchDto, RiotMatchPlayerDto, RiotRoundResultDto } from "./types";
 
 function player(puuid: string, teamId: "Red" | "Blue"): RiotMatchPlayerDto {
-  return { puuid, gameName: puuid, tagLine: "1", teamId, characterId: "x", stats: { score: 0, roundsPlayed: 1, kills: 0, deaths: 0, assists: 0, playtimeMillis: 0 }, isObserver: false };
+  return {
+    puuid,
+    gameName: puuid,
+    tagLine: "1",
+    teamId,
+    characterId: "x",
+    stats: { score: 0, roundsPlayed: 1, kills: 0, deaths: 0, assists: 0, playtimeMillis: 0 },
+    isObserver: false,
+  };
 }
 
 function killAt(timeMs: number, killer: string, victim: string) {
@@ -83,7 +91,13 @@ describe("computeClutches", () => {
         roundResultCode: "Elimination",
         playerStats: [
           { puuid: "b1", score: 0, economy: { loadoutValue: 0, weapon: "", armor: "", remaining: 0, spent: 0 }, damage: [], kills: [killAt(1, "b1", "r1")] },
-          { puuid: "r2", score: 0, economy: { loadoutValue: 0, weapon: "", armor: "", remaining: 0, spent: 0 }, damage: [], kills: [killAt(2, "r2", "b1"), killAt(3, "r2", "b2")] },
+          {
+            puuid: "r2",
+            score: 0,
+            economy: { loadoutValue: 0, weapon: "", armor: "", remaining: 0, spent: 0 },
+            damage: [],
+            kills: [killAt(2, "r2", "b1"), killAt(3, "r2", "b2")],
+          },
         ],
       },
     ];

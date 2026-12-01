@@ -15,7 +15,18 @@ import { XIcon } from "lucide-react";
 export type DeletableEdgeData = { onDelete: () => void; readOnly: boolean };
 export type DeletableEdgeType = Edge<DeletableEdgeData>;
 
-export function DeletableEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, style, markerEnd, data }: EdgeProps<DeletableEdgeType>) {
+export function DeletableEdge({
+  id,
+  sourceX,
+  sourceY,
+  targetX,
+  targetY,
+  sourcePosition,
+  targetPosition,
+  style,
+  markerEnd,
+  data,
+}: EdgeProps<DeletableEdgeType>) {
   const t = useTranslations("admin.tournaments.editor");
   const [edgePath, labelX, labelY] = getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition });
 

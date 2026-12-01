@@ -9,7 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, desc, eq, gte, ilike, inArray, lt, or, sql } from "drizzle-orm";
+import { and, desc, eq, gte, ilike, inArray, lt, sql } from "drizzle-orm";
 import { readDb as db } from "@gc-stats/db/client";
 import { gameTables, valorantTablesOf } from "@gc-stats/db";
 import { rangeLower, rangeUpper } from "@/lib/daterange";
@@ -62,7 +62,19 @@ async function getCurrentTeamsByPersonId(game: GameSlug, personIds: number[]): P
   for (const row of rows) {
     if (result.get(row.personId)) continue; // keep the first open player-role stint found
     if (!PLAYER_ROSTER_ROLES.has(row.role) || row.hasLeft) continue;
-    result.set(row.personId, toApiTeam({ id: row.teamId, name: row.name, shortName: row.shortName, countryCode: row.countryCode, socials: row.socials, bio: row.bio, vlrId: row.vlrId, isActive: row.isActive }));
+    result.set(
+      row.personId,
+      toApiTeam({
+        id: row.teamId,
+        name: row.name,
+        shortName: row.shortName,
+        countryCode: row.countryCode,
+        socials: row.socials,
+        bio: row.bio,
+        vlrId: row.vlrId,
+        isActive: row.isActive,
+      }),
+    );
   }
   return result;
 }
@@ -72,7 +84,11 @@ export type ApiPlayerFullResponse = ApiPlayer & { current_team: ApiTeam | null; 
 export async function searchPlayersByName(game: GameSlug, query: string): Promise<ApiPlayerFullResponse[]> {
   const { people } = gameTables(game);
   const pattern = `${escapeLike(query)}%`;
-  const rows = await db.select().from(people).where(and(ilike(people.handle, pattern), visiblePerson(game))).limit(20);
+  const rows = await db
+    .select()
+    .from(people)
+    .where(and(ilike(people.handle, pattern), visiblePerson(game)))
+    .limit(20);
 
   const ids = rows.map((r) => r.id);
   const [teamsByPersonId, photos] = await Promise.all([getCurrentTeamsByPersonId(game, ids), getLogoUrlsBatch("person", ids)]);

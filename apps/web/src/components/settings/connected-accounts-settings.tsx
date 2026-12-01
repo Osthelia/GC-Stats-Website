@@ -53,8 +53,8 @@ export function ConnectedAccountsSettings({
   const [pendingProvider, setPendingProvider] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [linked, setLinked] = useState(new Set(linkedProviders));
-  const [notice, setNotice] = useState(linkedNotice ? { type: "success" as const, provider: linkedNotice } : null);
-  const [noticeError, setNoticeError] = useState(linkErrorNotice ?? null);
+  const [notice] = useState(linkedNotice ? { type: "success" as const, provider: linkedNotice } : null);
+  const [noticeError] = useState(linkErrorNotice ?? null);
 
   async function handleConnect(provider: string) {
     setPendingProvider(provider);
@@ -81,7 +81,9 @@ export function ConnectedAccountsSettings({
     <SettingsCard heading={t("heading")}>
       <div className="flex flex-col gap-2.5">
         {notice && (
-          <p className="text-[13px] text-[#7cc48a]">{t("linkedSuccess", { provider: PROVIDERS.find((p) => p.id === notice.provider)?.label ?? notice.provider })}</p>
+          <p className="text-[13px] text-[#7cc48a]">
+            {t("linkedSuccess", { provider: PROVIDERS.find((p) => p.id === notice.provider)?.label ?? notice.provider })}
+          </p>
         )}
         {noticeError && (
           <p role="alert" className="text-[13px] text-[#e08585]">
@@ -94,16 +96,11 @@ export function ConnectedAccountsSettings({
           return (
             <div key={id} className="flex flex-col gap-1.5">
               <div className="flex items-center gap-3 rounded-[10px] border border-neutral-800 px-4 py-3">
-                <span
-                  className="flex h-8 w-8 flex-none items-center justify-center rounded-[8px] text-white"
-                  style={{ background: color }}
-                >
+                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-[8px] text-white" style={{ background: color }}>
                   <Icon className="h-[18px] w-[18px]" />
                 </span>
                 <span className="flex-1 text-[14.5px] font-medium text-neutral-100">{label}</span>
-                <span className={`text-[13px] ${isLinked ? "text-[#7cc48a]" : "text-neutral-500"}`}>
-                  {isLinked ? t("linked") : t("notLinked")}
-                </span>
+                <span className={`text-[13px] ${isLinked ? "text-[#7cc48a]" : "text-neutral-500"}`}>{isLinked ? t("linked") : t("notLinked")}</span>
                 {isLinked && canUnlink && (
                   <UnlinkButton
                     label={t("unlink")}

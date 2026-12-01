@@ -62,7 +62,8 @@ export function MatchFiltersBar({
 
   const activeTournament = options.tournaments.find((t) => t.id === filters.tournamentId)?.name ?? null;
   const activeOpponent = options.opponents.find((o) => o.id === filters.opponentTeamId)?.name ?? null;
-  const activeResult = filters.result === "win" ? labels.resultWin : filters.result === "loss" ? labels.resultLoss : filters.result === "draw" ? labels.resultDraw : null;
+  const activeResult =
+    filters.result === "win" ? labels.resultWin : filters.result === "loss" ? labels.resultLoss : filters.result === "draw" ? labels.resultDraw : null;
 
   return (
     <div className="mb-4 flex flex-wrap items-end gap-3">
@@ -84,7 +85,13 @@ export function MatchFiltersBar({
           options={opponentOptions}
         />
       )}
-      <ListFilterDropdown label={labels.resultLabel} defaultLabel={labels.resultDefault} defaultHref={buildHref({ result: "" })} activeLabel={activeResult} options={resultOptions} />
+      <ListFilterDropdown
+        label={labels.resultLabel}
+        defaultLabel={labels.resultDefault}
+        defaultHref={buildHref({ result: "" })}
+        activeLabel={activeResult}
+        options={resultOptions}
+      />
     </div>
   );
 }

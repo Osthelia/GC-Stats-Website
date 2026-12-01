@@ -54,7 +54,9 @@ export async function listOrganizationVodRows(game: GameSlug, organizationId: nu
   if (rows.length === 0) return [];
 
   const entrantIds = [...new Set(rows.flatMap((r) => [r.entrantAId, r.entrantBId]).filter((id): id is number => id !== null))];
-  const entrantRows = entrantIds.length ? await db.select({ id: entrants.id, displayName: entrants.displayName }).from(entrants).where(inArray(entrants.id, entrantIds)) : [];
+  const entrantRows = entrantIds.length
+    ? await db.select({ id: entrants.id, displayName: entrants.displayName }).from(entrants).where(inArray(entrants.id, entrantIds))
+    : [];
   const entrantById = new Map(entrantRows.map((e) => [e.id, e.displayName]));
 
   const mapIds = rows.map((r) => r.mapId).filter((id): id is number => id !== null);

@@ -33,7 +33,12 @@ export async function listOrganizationRolesWithPermissions(organizationId: numbe
   const permRows = await db
     .select({ roleId: organizationRolePermissions.roleId, permission: organizationRolePermissions.permission })
     .from(organizationRolePermissions)
-    .where(inArray(organizationRolePermissions.roleId, roles.map((r) => r.id)));
+    .where(
+      inArray(
+        organizationRolePermissions.roleId,
+        roles.map((r) => r.id),
+      ),
+    );
 
   return roles.map((role) => ({ ...role, permissions: permRows.filter((p) => p.roleId === role.id).map((p) => p.permission) }));
 }

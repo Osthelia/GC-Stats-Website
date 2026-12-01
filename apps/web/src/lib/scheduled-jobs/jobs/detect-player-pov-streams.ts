@@ -60,9 +60,9 @@ async function detectPlayerPovStreamsForGame(game: GameSlug): Promise<string> {
           isNotNull(matches.entrantBId),
           isNotNull(matches.scheduledAt),
           lte(matches.scheduledAt, preMatchCutoff),
-          gte(matches.scheduledAt, stalePendingCutoff)
-        )
-      )
+          gte(matches.scheduledAt, stalePendingCutoff),
+        ),
+      ),
     );
 
   if (eligibleMatches.length === 0) return "no match to check";
@@ -72,7 +72,10 @@ async function detectPlayerPovStreamsForGame(game: GameSlug): Promise<string> {
 
   const checkableMatches = eligibleMatches
     .map((match) => ({ match, tournament: tournamentByContainer.get(match.containerId) }))
-    .filter((m): m is { match: (typeof eligibleMatches)[number]; tournament: NonNullable<ReturnType<typeof tournamentByContainer.get>> } => !!m.tournament?.active && !!m.tournament.playerPovPhrase);
+    .filter(
+      (m): m is { match: (typeof eligibleMatches)[number]; tournament: NonNullable<ReturnType<typeof tournamentByContainer.get>> } =>
+        !!m.tournament?.active && !!m.tournament.playerPovPhrase,
+    );
 
   if (checkableMatches.length === 0) return "checked 0 match(es), recorded/updated 0 POV stream(s)";
 
@@ -81,7 +84,10 @@ async function detectPlayerPovStreamsForGame(game: GameSlug): Promise<string> {
   const allLogins = [...new Set([...candidatesByEntrant.values()].flat().map((c) => c.login))];
   const liveStreams = allLogins.length ? await getLiveStreams(allLogins) : new Map<string, LiveStream>();
 
-  const streamLoginsByMatch = await getStreamLoginsByMatch(game, checkableMatches.map((m) => m.match.id));
+  const streamLoginsByMatch = await getStreamLoginsByMatch(
+    game,
+    checkableMatches.map((m) => m.match.id),
+  );
 
   let recorded = 0;
 
@@ -133,7 +139,13 @@ async function getStreamLoginsByMatch(game: GameSlug, matchIds: number[]): Promi
   return byMatch;
 }
 
-async function recordLiveCandidates(game: GameSlug, matchId: number, candidates: Candidate[], liveStreams: Map<string, LiveStream>, phrase: string): Promise<number> {
+async function recordLiveCandidates(
+  game: GameSlug,
+  matchId: number,
+  candidates: Candidate[],
+  liveStreams: Map<string, LiveStream>,
+  phrase: string,
+): Promise<number> {
   const { matchPlayerPovs } = gameTables(game);
   if (candidates.length === 0 || liveStreams.size === 0) return 0;
 

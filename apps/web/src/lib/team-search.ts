@@ -37,12 +37,7 @@ export async function searchTeamsQuery(game: GameSlug, query: string, excludeId?
   const excludeClause = and(excludeId !== undefined ? ne(teams.id, excludeId) : undefined, ghostScopeClause(teams.isGhost, ghosts));
 
   if (!q) {
-    return db
-      .select({ id: teams.id, name: teams.name, countryCode: teams.countryCode })
-      .from(teams)
-      .where(excludeClause)
-      .orderBy(teams.name)
-      .limit(8);
+    return db.select({ id: teams.id, name: teams.name, countryCode: teams.countryCode }).from(teams).where(excludeClause).orderBy(teams.name).limit(8);
   }
 
   const numeric = /^\d+$/.test(q);

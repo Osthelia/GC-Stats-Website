@@ -11,11 +11,10 @@
  */
 
 import { cache } from "react";
-import { and, desc, eq, inArray, isNotNull, lte, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, lte, sql } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { visibleTeam } from "@/lib/ghost-visibility";
-import {
-  organizations, newsAuthors, gameTables } from "@gc-stats/db";
+import { organizations, newsAuthors, gameTables } from "@gc-stats/db";
 import { rangeLower, rangeUpper } from "@/lib/daterange";
 import { getEntityLogos, themedLogoUrls, getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
 import { getEntityMatches } from "@/lib/entity-matches";
@@ -150,7 +149,8 @@ export type TeamRosterOptions = {
 };
 
 export async function getTeamRoster(
-  game: GameSlug, teamId: number,
+  game: GameSlug,
+  teamId: number,
   { formers: formersSlice, photos = true }: TeamRosterOptions = {},
 ): Promise<{ current: TeamRosterMember[]; formers: TeamFormerMember[]; formersTotal: number }> {
   const { rosterMemberships, people } = gameTables(game);

@@ -43,7 +43,10 @@ export default async function FinancePage() {
       <FinanceLedger entries={entries} />
 
       <p className="text-center text-xs text-neutral-500">
-        {t("jsonFeedNote")} <a href="/api/finance" className="underline hover:text-neutral-300">/api/finance</a>
+        {t("jsonFeedNote")}{" "}
+        <a href="/api/finance" className="underline hover:text-neutral-300">
+          /api/finance
+        </a>
       </p>
     </div>
   );

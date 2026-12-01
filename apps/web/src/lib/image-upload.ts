@@ -34,7 +34,16 @@ const RASTER = ["image/png", "image/jpeg", "image/webp"] as const;
 
 export const IMAGE_PRESETS = {
   logo: { accept: RASTER, maxMb: 10, minSide: 100, aspect: 1, ratioLabel: "1:1", outputMax: 1024, allowPadding: true, keepGif: false },
-  photo: { accept: PHOTO_ACCEPT.split(","), maxMb: PHOTO_MAX_MB, minSide: PHOTO_MIN_SIDE, aspect: 1, ratioLabel: "1:1", outputMax: 1200, allowPadding: true, keepGif: false },
+  photo: {
+    accept: PHOTO_ACCEPT.split(","),
+    maxMb: PHOTO_MAX_MB,
+    minSide: PHOTO_MIN_SIDE,
+    aspect: 1,
+    ratioLabel: "1:1",
+    outputMax: 1200,
+    allowPadding: true,
+    keepGif: false,
+  },
   cover: { accept: [...RASTER, "image/gif"], maxMb: 10, minSide: 400, aspect: 16 / 9, ratioLabel: "16:9", outputMax: 1600, allowPadding: true, keepGif: true },
   article: { accept: RASTER, maxMb: 10, minSide: 400, aspect: 16 / 9, ratioLabel: "16:9", outputMax: 1600, allowPadding: true, keepGif: false },
   emote: { accept: [...RASTER, "image/gif"], maxMb: 10, minSide: 32, aspect: 1, ratioLabel: "1:1", outputMax: 512, allowPadding: true, keepGif: true },
@@ -60,7 +69,10 @@ export function loadImage(src: string): Promise<HTMLImageElement> {
 }
 
 /** Checks a picked file against the preset, returns the decoded size when it passes. */
-export async function checkImageSource(file: File, preset: ImagePreset): Promise<{ ok: true; width: number; height: number } | { ok: false; error: ImageSourceError }> {
+export async function checkImageSource(
+  file: File,
+  preset: ImagePreset,
+): Promise<{ ok: true; width: number; height: number } | { ok: false; error: ImageSourceError }> {
   if (!preset.accept.includes(file.type)) return { ok: false, error: "invalidType" };
   if (file.size > preset.maxMb * 1024 * 1024) return { ok: false, error: "tooLarge" };
 

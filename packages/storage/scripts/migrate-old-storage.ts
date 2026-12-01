@@ -138,9 +138,7 @@ async function listAllObjects(client: S3Client, bucket: string, prefix?: string)
   const objects: _Object[] = [];
   let continuationToken: string | undefined;
   do {
-    const page = await client.send(
-      new ListObjectsV2Command({ Bucket: bucket, Prefix: prefix, ContinuationToken: continuationToken })
-    );
+    const page = await client.send(new ListObjectsV2Command({ Bucket: bucket, Prefix: prefix, ContinuationToken: continuationToken }));
     objects.push(...(page.Contents ?? []));
     continuationToken = page.IsTruncated ? page.NextContinuationToken : undefined;
   } while (continuationToken);
@@ -169,11 +167,7 @@ function isFolderPlaceholder(key: string, size: number): boolean {
 // player names) through a different Unicode normalization form than the one
 // ListObjectsV2 reports, so GetObject 404s on the exact listed key. Retried
 // once with the NFC and NFD forms of the key before giving up for real.
-async function getObjectWithNormalizedFallback(
-  client: S3Client,
-  bucket: string,
-  key: string
-): Promise<GetObjectCommandOutput> {
+async function getObjectWithNormalizedFallback(client: S3Client, bucket: string, key: string): Promise<GetObjectCommandOutput> {
   try {
     return await withRetry(() => client.send(new GetObjectCommand({ Bucket: bucket, Key: key })));
   } catch (err) {
@@ -197,7 +191,7 @@ async function copyOne(
   newBucket: string,
   key: string,
   size: number,
-  dryRun: boolean
+  dryRun: boolean,
 ): Promise<"copied" | "skipped-exists" | "skipped-too-large" | "skipped-folder"> {
   if (isFolderPlaceholder(key, size)) return "skipped-folder";
   if (size > MAX_OBJECT_BYTES) return "skipped-too-large";
@@ -216,8 +210,8 @@ async function copyOne(
         Body: body,
         ContentType: resolveContentType(key, got.ContentType),
         CacheControl: got.CacheControl,
-      })
-    )
+      }),
+    ),
   );
   return "copied";
 }
@@ -289,7 +283,7 @@ async function main() {
   if (failed.length > 0) {
     const byStatus = new Map<string, number>();
     for (const f of failed) {
-      const label = f.status ? `HTTP ${f.status}` : f.code ?? "inconnu";
+      const label = f.status ? `HTTP ${f.status}` : (f.code ?? "inconnu");
       byStatus.set(label, (byStatus.get(label) ?? 0) + 1);
     }
     console.log("");

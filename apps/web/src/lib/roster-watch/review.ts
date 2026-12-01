@@ -56,7 +56,23 @@ export function planReview(signal: ReviewableSignal, input: ReviewInput): Review
 }
 
 /** x.com paths that look like a profile URL but are not one. */
-const RESERVED_X_ROUTES = new Set(["home", "i", "intent", "search", "explore", "settings", "notifications", "messages", "share", "hashtag", "login", "signup", "compose", "tos", "privacy"]);
+const RESERVED_X_ROUTES = new Set([
+  "home",
+  "i",
+  "intent",
+  "search",
+  "explore",
+  "settings",
+  "notifications",
+  "messages",
+  "share",
+  "hashtag",
+  "login",
+  "signup",
+  "compose",
+  "tos",
+  "privacy",
+]);
 
 export type HandleResult = { ok: true; handle: string } | { ok: false; error: "handleRequired" | "handleInvalid" };
 

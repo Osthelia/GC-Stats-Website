@@ -95,13 +95,7 @@ export function RoleMembersPanel({ roleId, initialMembers }: { roleId: number; i
                     {member.email && <span className="text-xs text-muted-foreground">{member.email}</span>}
                   </div>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={isPending}
-                  onClick={() => handleRemove(member)}
-                  className="text-destructive hover:text-destructive"
-                >
+                <Button variant="ghost" size="sm" disabled={isPending} onClick={() => handleRemove(member)} className="text-destructive hover:text-destructive">
                   {t("memberRemove")}
                 </Button>
               </div>

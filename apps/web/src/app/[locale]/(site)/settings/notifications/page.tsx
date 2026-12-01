@@ -77,7 +77,9 @@ export default async function NotificationsSettingsPage({
       </div>
 
       {rows.length === 0 ? (
-        <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">{t("empty")}</p>
+        <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">
+          {t("empty")}
+        </p>
       ) : (
         <div className="flex flex-col gap-2">
           {rows.map((row) => (

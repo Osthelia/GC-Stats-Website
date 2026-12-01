@@ -26,11 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("title") };
 }
 
-export default async function AdminTeamMergePage({
-  params,
-}: {
-  params: Promise<{ locale: string; teamId: string; game: string }>;
-}) {
+export default async function AdminTeamMergePage({ params }: { params: Promise<{ locale: string; teamId: string; game: string }> }) {
   const game = await gameFromParams(params);
   const { locale, teamId } = await params;
   const id = parseEntityId(teamId);

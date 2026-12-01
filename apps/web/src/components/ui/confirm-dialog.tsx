@@ -1,15 +1,8 @@
-"use client"
+"use client";
 
-import type { ReactNode } from "react"
-import { Button } from "@/components/ui/button"
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
+import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 export function ConfirmDialog({
   open,
@@ -23,16 +16,16 @@ export function ConfirmDialog({
   destructive = true,
   children,
 }: {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  title: string
-  description: string
-  confirmLabel: string
-  cancelLabel: string
-  onConfirm: () => void
-  isPending?: boolean
-  destructive?: boolean
-  children?: ReactNode
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  description: string;
+  confirmLabel: string;
+  cancelLabel: string;
+  onConfirm: () => void;
+  isPending?: boolean;
+  destructive?: boolean;
+  children?: ReactNode;
 }) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
@@ -46,15 +39,11 @@ export function ConfirmDialog({
           <Button variant="outline" disabled={isPending} onClick={() => onOpenChange(false)}>
             {cancelLabel}
           </Button>
-          <Button
-            variant={destructive ? "destructive" : "default"}
-            disabled={isPending}
-            onClick={onConfirm}
-          >
+          <Button variant={destructive ? "destructive" : "default"} disabled={isPending} onClick={onConfirm}>
             {confirmLabel}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

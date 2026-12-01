@@ -114,10 +114,22 @@ export function AboutProjectDialog({ project, open, onOpenChange }: { project: A
           </div>
 
           <FormField label={t("fieldDescriptionFr")} htmlFor="ap-desc-fr" error={err("descriptionFr")}>
-            <Textarea id="ap-desc-fr" rows={3} value={form.descriptionFr} onChange={(e) => set("descriptionFr", e.target.value)} aria-invalid={!!fieldErrors.descriptionFr} />
+            <Textarea
+              id="ap-desc-fr"
+              rows={3}
+              value={form.descriptionFr}
+              onChange={(e) => set("descriptionFr", e.target.value)}
+              aria-invalid={!!fieldErrors.descriptionFr}
+            />
           </FormField>
           <FormField label={t("fieldDescriptionEn")} htmlFor="ap-desc-en" error={err("descriptionEn")}>
-            <Textarea id="ap-desc-en" rows={3} value={form.descriptionEn} onChange={(e) => set("descriptionEn", e.target.value)} aria-invalid={!!fieldErrors.descriptionEn} />
+            <Textarea
+              id="ap-desc-en"
+              rows={3}
+              value={form.descriptionEn}
+              onChange={(e) => set("descriptionEn", e.target.value)}
+              aria-invalid={!!fieldErrors.descriptionEn}
+            />
           </FormField>
 
           <div className="grid grid-cols-2 gap-4">

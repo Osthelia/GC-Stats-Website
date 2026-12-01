@@ -8,11 +8,7 @@
 
 import { getTranslations } from "next-intl/server";
 import type { ProductionPage } from "@/lib/production-credits-data";
-import {
-  buildProductionHref,
-  sortColumnHref,
-  type ParsedProductionParams,
-} from "@/lib/production-list-params";
+import { buildProductionHref, sortColumnHref, type ParsedProductionParams } from "@/lib/production-list-params";
 import { ProductionTable } from "@/components/production/production-table";
 import { ListFilterDropdown } from "@/components/filters/list-filter-dropdown";
 import { ListPagination } from "@/components/filters/list-pagination";
@@ -43,12 +39,7 @@ export async function ProductionSection({
   const t = await getTranslations("production");
   const tRoles = await getTranslations("production.role");
   const roleLabel = (role: string) => (tRoles.has(role) ? tRoles(role) : role);
-  const hrefFor = (overrides: {
-    page?: number;
-    role?: string | null;
-    from?: string | null;
-    to?: string | null;
-  }) =>
+  const hrefFor = (overrides: { page?: number; role?: string | null; from?: string | null; to?: string | null }) =>
     buildProductionHref(pagePath, {
       sort: parsed.sort,
       direction: parsed.direction,
@@ -77,9 +68,7 @@ export async function ProductionSection({
             />
           )}
           <div>
-            <span className="mb-1.5 ml-1 block text-[9px] font-black tracking-[0.3em] text-neutral-600 uppercase">
-              {t("filterDateLabel")}
-            </span>
+            <span className="mb-1.5 ml-1 block text-[9px] font-black tracking-[0.3em] text-neutral-600 uppercase">{t("filterDateLabel")}</span>
             <DateRangeFilter
               path={pagePath}
               hidden={{

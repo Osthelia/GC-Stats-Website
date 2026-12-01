@@ -45,7 +45,19 @@ const MAX_EMPTY_PAGES = 3;
 
 type Sides = { a: MatchSide | null; b: MatchSide | null };
 
-function GameCard({ preview, sides, expanded, onToggle, onUse }: { preview: GamePreview; sides: Sides; expanded: boolean; onToggle: () => void; onUse: () => void }) {
+function GameCard({
+  preview,
+  sides,
+  expanded,
+  onToggle,
+  onUse,
+}: {
+  preview: GamePreview;
+  sides: Sides;
+  expanded: boolean;
+  onToggle: () => void;
+  onUse: () => void;
+}) {
   const t = useTranslations("admin.tournaments.matches.gameSearch");
   const format = useFormatter();
   const shown = useGameSides(preview, sides.a, sides.b);
@@ -53,10 +65,15 @@ function GameCard({ preview, sides, expanded, onToggle, onUse }: { preview: Game
 
   return (
     <li className={cn("overflow-hidden rounded-lg border", expanded && "border-primary")}>
-      <button type="button" aria-expanded={expanded} onClick={onToggle} className="relative block w-full cursor-pointer bg-muted text-left transition outline-none hover:brightness-110 focus-visible:ring-3 focus-visible:ring-ring/50 active:brightness-90">
+      <button
+        type="button"
+        aria-expanded={expanded}
+        onClick={onToggle}
+        className="relative block w-full cursor-pointer bg-muted text-left transition outline-none hover:brightness-110 focus-visible:ring-3 focus-visible:ring-ring/50 active:brightness-90"
+      >
         {art && (
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element -- fixed local asset, next/image adds no value here */}
+            {}
             <img src={art} alt="" className="absolute inset-0 h-full w-full object-cover" />
             <span className="absolute inset-0 bg-black/65" />
           </>
@@ -158,6 +175,8 @@ export function GameSearchDialog({
         }
       })
       .catch(() => setError(t("error.unexpected")));
+    // reset, errorText and t change on every render, the dialog only reloads when it opens or the map changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, mapId]);
 
   /** Reads every game of the match day, then goes on until at least one game of the map shows. */
@@ -166,7 +185,11 @@ export function GameSearchDialog({
     let next = from;
     let added = 0;
     do {
-      const result = await getGamePreviews(game, mapId, games.slice(next, next + PAGE_SIZE).map((g) => g.matchId));
+      const result = await getGamePreviews(
+        game,
+        mapId,
+        games.slice(next, next + PAGE_SIZE).map((g) => g.matchId),
+      );
       if (id !== requestId.current) return;
       if (!result.ok) {
         setError(errorText(result.error));
@@ -199,7 +222,11 @@ export function GameSearchDialog({
       setWarnings([
         ...(limited === 0 || since === null
           ? []
-          : [players === 1 ? t("historyStartsAt", { date: format.dateTime(new Date(since), { dateStyle: "medium" }) }) : t("historyLimited", { count: limited, total: players })]),
+          : [
+              players === 1
+                ? t("historyStartsAt", { date: format.dateTime(new Date(since), { dateStyle: "medium" }) })
+                : t("historyLimited", { count: limited, total: players }),
+            ]),
         ...(result.incomplete ? [t("incomplete")] : []),
       ]);
       await loadPages(result.games, 0, id);
@@ -311,7 +338,13 @@ export function GameSearchDialog({
             >
               <div className="min-w-40 flex-1">
                 <FormField label={t("gameName")} htmlFor="game-search-name" required error={fieldError("gameName")}>
-                  <Input id="game-search-name" value={gameName} maxLength={16} onChange={(e) => setGameName(e.target.value)} aria-invalid={!!fieldErrors.gameName} />
+                  <Input
+                    id="game-search-name"
+                    value={gameName}
+                    maxLength={16}
+                    onChange={(e) => setGameName(e.target.value)}
+                    aria-invalid={!!fieldErrors.gameName}
+                  />
                 </FormField>
               </div>
               <div className="w-28">
@@ -358,7 +391,7 @@ export function GameSearchDialog({
                     ))}
                   </ul>
                 </section>
-              )
+              ),
           )}
           {unreadable > 0 && <p className="text-sm text-muted-foreground">{t("unreadable", { count: unreadable })}</p>}
           {found && found.length === 0 && <p className="text-sm text-muted-foreground">{t("noGames")}</p>}

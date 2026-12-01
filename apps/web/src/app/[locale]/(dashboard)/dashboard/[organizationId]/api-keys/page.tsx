@@ -64,7 +64,12 @@ export default async function DashboardOrganizationApiKeysPage({ params }: { par
         <DashboardStatCard label={t("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} color="sky" />
         <DashboardStatCard label={t("overviewRequests")} value={overview.requestsThisMonth} icon={Send} color="violet" />
         <DashboardStatCard label={t("overviewAvgResponse")} value={t("msValue", { value: overview.avgResponseMs })} icon={Timer} color="amber" />
-        <DashboardStatCard label={t("overviewErrorRate")} value={`${overview.errorRatePercent}%`} icon={AlertTriangle} color={overview.errorRatePercent > 0 ? "destructive" : "emerald"} />
+        <DashboardStatCard
+          label={t("overviewErrorRate")}
+          value={`${overview.errorRatePercent}%`}
+          icon={AlertTriangle}
+          color={overview.errorRatePercent > 0 ? "destructive" : "emerald"}
+        />
       </div>
 
       <DashboardInfoBar>{t("createHint")}</DashboardInfoBar>

@@ -52,7 +52,10 @@ export function TournamentMatchesPanel({ tournamentId, matches, canManage }: { t
   const [filters, setFilters] = useState<AdminActiveFilter[]>([]);
 
   const timeZone = useDisplayTimezone();
-  const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone }), [locale, timeZone]);
+  const dateFormat = useMemo(
+    () => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone }),
+    [locale, timeZone],
+  );
 
   function handleSort(col: SortCol) {
     if (col === sort) setDirection((d) => (d === "asc" ? "desc" : "asc"));
@@ -88,7 +91,8 @@ export function TournamentMatchesPanel({ tournamentId, matches, canManage }: { t
   );
 
   const rows = useMemo(() => {
-    const filtered = filters.length === 0 ? matches : matches.filter((m) => filters.every((f) => cellSearchValue(m, f.field).toLowerCase().includes(f.value.toLowerCase())));
+    const filtered =
+      filters.length === 0 ? matches : matches.filter((m) => filters.every((f) => cellSearchValue(m, f.field).toLowerCase().includes(f.value.toLowerCase())));
     const copy = [...filtered];
     copy.sort((a, b) => compare(a, b, sort) * (direction === "asc" ? 1 : -1));
     return copy;

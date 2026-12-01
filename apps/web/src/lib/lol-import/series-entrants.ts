@@ -37,7 +37,7 @@ export function entrantForName(name: string | null, entrants: readonly SeriesEnt
       ...e.names.map((own) => {
         const result = compareTeamNames(own, name);
         return result && result.confidence !== "possible" ? result.score : 0;
-      })
+      }),
     ),
   }));
   const best = Math.max(0, ...scored.map((s) => s.score));
@@ -49,10 +49,14 @@ export function entrantForName(name: string | null, entrants: readonly SeriesEnt
 export type RankableLeaguepediaGame = { team1: string | null; team2: string | null; playedAt: string | null };
 
 /**
- * Sorts LeagupediaGames in following order: 
+ * Sorts LeagupediaGames in following order:
  * teams match given teams -> date distance to given date -> order from leagupedia
  */
-export function rankLeaguepediaGames<T extends RankableLeaguepediaGame>(games: readonly T[], playingTeams: readonly SeriesEntrant[], playingAt: string | null): T[] {
+export function rankLeaguepediaGames<T extends RankableLeaguepediaGame>(
+  games: readonly T[],
+  playingTeams: readonly SeriesEntrant[],
+  playingAt: string | null,
+): T[] {
   const playingDate = playingAt ? Date.parse(playingAt) : NaN;
   const teamsMatched = (g: T) => {
     const a = entrantForName(g.team1, playingTeams);

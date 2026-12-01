@@ -63,7 +63,11 @@ export function MatchWikicodeImport({ tournamentId, matchId, canManage }: { tour
         }
         setConflicts(null);
         // The League errors carry details, the Valorant ones are plain keys.
-        setError(isLeague ? leagueErrorText(result as Parameters<typeof leagueErrorText>[0]) : t(`error.${result.error}` as "error.required", "values" in result ? result.values : undefined));
+        setError(
+          isLeague
+            ? leagueErrorText(result as Parameters<typeof leagueErrorText>[0])
+            : t(`error.${result.error}` as "error.required", "values" in result ? result.values : undefined),
+        );
         return;
       }
       setConflicts(null);
@@ -131,7 +135,7 @@ export function MatchWikicodeImport({ tournamentId, matchId, canManage }: { tour
                   aria-pressed={choice === value}
                   className={cn(
                     "flex-1 rounded-md border px-3 py-2 text-left text-xs transition-colors active:scale-[0.98]",
-                    choice === value ? "border-primary bg-primary/10 text-foreground" : "border-input text-muted-foreground hover:bg-muted"
+                    choice === value ? "border-primary bg-primary/10 text-foreground" : "border-input text-muted-foreground hover:bg-muted",
                   )}
                 >
                   {label}
@@ -143,7 +147,9 @@ export function MatchWikicodeImport({ tournamentId, matchId, canManage }: { tour
                   <ul className="list-disc pl-4 text-xs text-muted-foreground">
                     <li>{t("conflict.importSays", { name: conflict.importName })}</li>
                     {conflict.currentNameForTeam && <li>{t("conflict.teamLinkedTo", { name: conflict.currentNameForTeam })}</li>}
-                    {conflict.currentTeamForName && <li>{t("conflict.nameLinkedTo", { name: conflict.importName, team: conflict.currentTeamForName.teamName })}</li>}
+                    {conflict.currentTeamForName && (
+                      <li>{t("conflict.nameLinkedTo", { name: conflict.importName, team: conflict.currentTeamForName.teamName })}</li>
+                    )}
                   </ul>
                   <div className="flex flex-col gap-2 sm:flex-row">
                     {option("keep", t("conflict.keep"))}

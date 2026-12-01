@@ -82,17 +82,38 @@ export { ROSTER_ROLES };
 
 /** One roster_memberships row — team roster panel and player team-history panel are the same table, viewed from either fixed side. */
 export type MembershipOperation =
-  | { type: "add"; personId: number; teamId: number; role: string; since: string; until: string | null; hasLeft: boolean; inactiveSince: string | null; joinSource: string | null; leftSource: string | null; lanes?: string[] }
-  | { type: "edit"; membershipId: number; role: string; since: string; until: string | null; hasLeft: boolean; inactiveSince: string | null; joinSource: string | null; leftSource: string | null; lanes?: string[] }
+  | {
+      type: "add";
+      personId: number;
+      teamId: number;
+      role: string;
+      since: string;
+      until: string | null;
+      hasLeft: boolean;
+      inactiveSince: string | null;
+      joinSource: string | null;
+      leftSource: string | null;
+      lanes?: string[];
+    }
+  | {
+      type: "edit";
+      membershipId: number;
+      role: string;
+      since: string;
+      until: string | null;
+      hasLeft: boolean;
+      inactiveSince: string | null;
+      joinSource: string | null;
+      leftSource: string | null;
+      lanes?: string[];
+    }
   | { type: "delete"; membershipId: number };
 
 /** Own guardrail against spam on a public form — admin has no such cap. */
 export const MAX_MEMBERSHIP_ADDITIONS = 6;
 
 export type NameHistoryOperation =
-  | { type: "add"; name: string; since: string; until: string | null }
-  | { type: "toggle"; id: number; isVisible: boolean }
-  | { type: "delete"; id: number };
+  { type: "add"; name: string; since: string; until: string | null } | { type: "toggle"; id: number; isVisible: boolean } | { type: "delete"; id: number };
 
 export type LogoOperation = { type: "edit"; logoId: string; theme: string | null; since: string; until: string | null } | { type: "delete"; logoId: string };
 

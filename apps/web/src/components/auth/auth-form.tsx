@@ -162,9 +162,7 @@ export function AuthForm({ mode, callbackUrl }: { mode: Mode; callbackUrl?: stri
     return (
       <div className="w-full max-w-[420px] rounded-[14px] border border-neutral-800 bg-[var(--gcs-surface)] px-8 py-8">
         <h2 className="mb-1 text-[17px] font-semibold text-neutral-50">{t("twoFactor.title")}</h2>
-        <p className="mb-5 text-[13.5px] leading-[1.6] text-neutral-400">
-          {useRecoveryCode ? t("twoFactor.recoveryDescription") : t("twoFactor.description")}
-        </p>
+        <p className="mb-5 text-[13.5px] leading-[1.6] text-neutral-400">{useRecoveryCode ? t("twoFactor.recoveryDescription") : t("twoFactor.description")}</p>
         <form onSubmit={handleSubmit} className="flex flex-col gap-3.5" noValidate>
           {useRecoveryCode ? (
             <label className="flex flex-col gap-1.5 text-[13px] text-neutral-400">
@@ -329,9 +327,7 @@ export function AuthForm({ mode, callbackUrl }: { mode: Mode; callbackUrl?: stri
               className={inputClass}
               aria-invalid={Boolean(fieldErrors.passwordConfirmation)}
             />
-            {fieldErrors.passwordConfirmation && (
-              <span className={fieldErrorClass}>{t(`error.passwordConfirmation.${fieldErrors.passwordConfirmation}`)}</span>
-            )}
+            {fieldErrors.passwordConfirmation && <span className={fieldErrorClass}>{t(`error.passwordConfirmation.${fieldErrors.passwordConfirmation}`)}</span>}
           </label>
         )}
 

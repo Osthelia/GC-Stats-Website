@@ -40,11 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("title") };
 }
 
-export default async function AdminPlayerPage({
-  params,
-}: {
-  params: Promise<{ locale: string; playerId: string; game: string }>;
-}) {
+export default async function AdminPlayerPage({ params }: { params: Promise<{ locale: string; playerId: string; game: string }> }) {
   const game = await gameFromParams(params);
   const { locale, playerId } = await params;
   const id = parseEntityId(playerId);
@@ -100,14 +96,26 @@ export default async function AdminPlayerPage({
               entries={logos}
               canEdit={hasAccess(access, PERMISSIONS.playersEdit)}
             />
-            <PlayerGamesCard playerId={player.id} currentGame={game} games={personGames?.games ?? [game]} canAdd={hasAccess(access, PERMISSIONS.playersCreate)} />
-            {game === "lol" && <PlayerRiotAccountsCard playerId={player.id} playerHandle={player.handle} accounts={riotAccounts} canEdit={hasAccess(access, PERMISSIONS.playersEdit)} />}
+            <PlayerGamesCard
+              playerId={player.id}
+              currentGame={game}
+              games={personGames?.games ?? [game]}
+              canAdd={hasAccess(access, PERMISSIONS.playersCreate)}
+            />
+            {game === "lol" && (
+              <PlayerRiotAccountsCard
+                playerId={player.id}
+                playerHandle={player.handle}
+                accounts={riotAccounts}
+                canEdit={hasAccess(access, PERMISSIONS.playersEdit)}
+              />
+            )}
             <PlayerLinkedAccountCard playerId={player.id} linkedUser={player.linkedUser} />
           </>
         }
       />
 
-      <PlayerTeamHistoryPanel playerId={player.id} playerHandle={player.handle}initialEntries={history} canEdit={hasAccess(access, PERMISSIONS.playersEdit)} />
+      <PlayerTeamHistoryPanel playerId={player.id} playerHandle={player.handle} initialEntries={history} canEdit={hasAccess(access, PERMISSIONS.playersEdit)} />
     </div>
   );
 }

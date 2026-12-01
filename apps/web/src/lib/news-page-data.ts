@@ -38,7 +38,10 @@ export type PublicNewsListItem = {
 
 const PER_PAGE = 12;
 
-export async function getPublicNewsIndex(game: GameSlug, opts: { languages: string[]; page: number }): Promise<{ items: PublicNewsListItem[]; total: number; perPage: number }> {
+export async function getPublicNewsIndex(
+  game: GameSlug,
+  opts: { languages: string[]; page: number },
+): Promise<{ items: PublicNewsListItem[]; total: number; perPage: number }> {
   const { news } = gameTables(game);
   const { languages, page } = opts;
   const where = and(isNewsPublishedCondition(game), inArray(news.lang, languages));
@@ -66,17 +69,20 @@ export async function getPublicNewsIndex(game: GameSlug, opts: { languages: stri
       .orderBy(desc(news.publishedAt))
       .limit(PER_PAGE)
       .offset((page - 1) * PER_PAGE),
-    db.select({ count: sql<number>`count(*)::int` }).from(news).where(where),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(news)
+      .where(where),
   ]);
   const total = countRows[0]?.count ?? 0;
 
   const logosByOrgId = await getCurrentLogoUrlsThemed(
     "organization",
-    rows.map((r) => r.organizationId).filter((id): id is number => id !== null)
+    rows.map((r) => r.organizationId).filter((id): id is number => id !== null),
   );
   const logosByAuthorId = await getCurrentLogoUrlsThemed(
     "news-author",
-    rows.map((r) => (r.organizationId === null ? r.authorId : null)).filter((id): id is number => id !== null)
+    rows.map((r) => (r.organizationId === null ? r.authorId : null)).filter((id): id is number => id !== null),
   );
 
   return {
@@ -159,7 +165,10 @@ export const getPublicNewsArticle = cache(async (game: GameSlug, slug: string): 
           .limit(1)
       : Promise.resolve([]),
     row.organizationId ? db.select().from(organizations).where(eq(organizations.id, row.organizationId)).limit(1) : Promise.resolve([]),
-    db.select({ relatableType: newsRelations.relatableType, relatableId: newsRelations.relatableId }).from(newsRelations).where(eq(newsRelations.newsId, row.id)),
+    db
+      .select({ relatableType: newsRelations.relatableType, relatableId: newsRelations.relatableId })
+      .from(newsRelations)
+      .where(eq(newsRelations.newsId, row.id)),
   ]);
 
   const authorData = authorRow[0] ?? null;
@@ -198,7 +207,9 @@ export const getPublicNewsArticle = cache(async (game: GameSlug, slug: string): 
   const [teamRows, personRows, tournamentRows] = await Promise.all([
     teamIds.length ? db.select({ id: teams.id, name: teams.name }).from(teams).where(inArray(teams.id, teamIds)) : Promise.resolve([]),
     personIds.length ? db.select({ id: people.id, handle: people.handle }).from(people).where(inArray(people.id, personIds)) : Promise.resolve([]),
-    tournamentIds.length ? db.select({ id: tournaments.id, name: tournaments.name }).from(tournaments).where(inArray(tournaments.id, tournamentIds)) : Promise.resolve([]),
+    tournamentIds.length
+      ? db.select({ id: tournaments.id, name: tournaments.name }).from(tournaments).where(inArray(tournaments.id, tournamentIds))
+      : Promise.resolve([]),
   ]);
 
   return {
@@ -229,8 +240,9 @@ export type UserNewsArticle = PublicNewsListItem;
 const NEWS_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 export async function getUserNewsArticles(
-  game: GameSlug, username: string,
-  opts: { languages: string[]; dateFrom: string; dateTo: string; page: number }
+  game: GameSlug,
+  username: string,
+  opts: { languages: string[]; dateFrom: string; dateTo: string; page: number },
 ): Promise<{ items: UserNewsArticle[]; total: number; perPage: number }> {
   const { news } = gameTables(game);
   const [author] = await db
@@ -275,17 +287,20 @@ export async function getUserNewsArticles(
       .orderBy(desc(news.publishedAt))
       .limit(PER_PAGE)
       .offset((page - 1) * PER_PAGE),
-    db.select({ count: sql<number>`count(*)::int` }).from(news).where(where),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(news)
+      .where(where),
   ]);
   const total = countRows[0]?.count ?? 0;
 
   const logosByOrgId = await getCurrentLogoUrlsThemed(
     "organization",
-    rows.map((r) => r.organizationId).filter((id): id is number => id !== null)
+    rows.map((r) => r.organizationId).filter((id): id is number => id !== null),
   );
   const logosByAuthorId = await getCurrentLogoUrlsThemed(
     "news-author",
-    rows.map((r) => (r.organizationId === null ? r.authorId : null)).filter((id): id is number => id !== null)
+    rows.map((r) => (r.organizationId === null ? r.authorId : null)).filter((id): id is number => id !== null),
   );
 
   const items = rows.map((r) => ({

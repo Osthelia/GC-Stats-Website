@@ -66,9 +66,30 @@ export function EmotesPanel({
         <Table>
           <TableHeader>
             <TableRow>
-              <AdminSortableTh pathname={sortable.pathname} col="name" label={t("columnName")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-              <AdminSortableTh pathname={sortable.pathname} col="source" label={t("columnSource")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-              <AdminSortableTh pathname={sortable.pathname} col="status" label={t("columnStatus")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="name"
+                label={t("columnName")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="source"
+                label={t("columnSource")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
+              <AdminSortableTh
+                pathname={sortable.pathname}
+                col="status"
+                label={t("columnStatus")}
+                currentSort={sortable.sort}
+                currentDirection={sortable.direction}
+                query={sortable.query}
+              />
               <TableHead className="text-right" />
             </TableRow>
           </TableHeader>
@@ -100,7 +121,13 @@ export function EmotesPanel({
                       <Button variant="outline" size="sm" onClick={() => setEditing(emote)}>
                         {t("editButton")}
                       </Button>
-                      <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleDelete(emote)} className="text-destructive hover:text-destructive">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={isPending}
+                        onClick={() => handleDelete(emote)}
+                        className="text-destructive hover:text-destructive"
+                      >
                         {t("deleteButton")}
                       </Button>
                     </div>

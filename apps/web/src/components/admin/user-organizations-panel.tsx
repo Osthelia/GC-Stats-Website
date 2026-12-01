@@ -26,7 +26,11 @@ export async function UserOrganizationsPanel({ organizations }: { organizations:
         ) : (
           <div className="flex flex-col gap-2">
             {organizations.map((org) => (
-              <Link key={org.id} href={`/admin/organizations/${org.id}`} className="flex items-center justify-between gap-3 border-b py-2 text-sm last:border-0 hover:bg-muted/50">
+              <Link
+                key={org.id}
+                href={`/admin/organizations/${org.id}`}
+                className="flex items-center justify-between gap-3 border-b py-2 text-sm last:border-0 hover:bg-muted/50"
+              >
                 <span className="truncate font-medium">{org.name}</span>
                 <div className="flex shrink-0 items-center gap-1.5">
                   {org.isOwner ? (

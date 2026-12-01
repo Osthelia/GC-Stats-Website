@@ -23,19 +23,13 @@ export const metadata: Metadata = {
   title: { template: "%s | GC Stats", default: "Dashboard | GC Stats" },
 };
 
-export default async function DashboardLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
+export default async function DashboardLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const access = await requireDashboardAccess(locale as AppLocale);
 
   const logoUrls = await getCurrentLogoUrlsThemed(
     "organization",
-    access.memberships.map((m) => m.organizationId)
+    access.memberships.map((m) => m.organizationId),
   );
 
   // Sets aren't RSC-serializable across the server/client boundary, so
@@ -64,7 +58,14 @@ export default async function DashboardLayout({
         <DashboardRefreshOnFocus />
         <DashboardSidebar organizations={organizations} isAuthorAdmin={access.isAuthorAdmin} />
         <SidebarInset>
-          <DashboardHeader organizations={switcherOrganizations} isAuthor={access.isAuthor} hasApiKey={access.hasApiKey} hasDiscord={access.hasDiscord} isAuthorAdmin={access.isAuthorAdmin} games={publicGames()} />
+          <DashboardHeader
+            organizations={switcherOrganizations}
+            isAuthor={access.isAuthor}
+            hasApiKey={access.hasApiKey}
+            hasDiscord={access.hasDiscord}
+            isAuthorAdmin={access.isAuthorAdmin}
+            games={publicGames()}
+          />
           <div className="flex-1 p-6">{children}</div>
         </SidebarInset>
       </SidebarProvider>

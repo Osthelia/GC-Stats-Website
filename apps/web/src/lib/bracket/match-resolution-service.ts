@@ -13,7 +13,7 @@
 import { eq, inArray } from "drizzle-orm";
 // adminDb: these reads must see writes made moments earlier.
 import { adminDb as db } from "@gc-stats/db/client";
-import { gameTables, valorantTables } from "@gc-stats/db";
+import { gameTables, type valorantTables } from "@gc-stats/db";
 import { resolveMatchInGraph } from "@osthelia/bracket-engine";
 import { applyDownstreamPatches, hydrateOutgoingSubgraph, getMatch, type Tx } from "./repository";
 import { advanceSwissGroup, advanceRoundRobinGroup } from "./group-progression";
@@ -114,13 +114,13 @@ export async function resolveMatch(game: GameSlug, input: ResolveMatchInput): Pr
 }
 
 async function isContainerJustCompleted(
-  game: GameSlug, tx: Tx,
+  game: GameSlug,
+  tx: Tx,
   container: typeof valorantTables.stageContainers.$inferSelect,
   round: number,
   winnerId: number,
-  loserId: number
+  loserId: number,
 ): Promise<boolean> {
-  const { stageContainers } = gameTables(game);
   if (container.containerType === "group") {
     const config = parseGroupConfig(container.config);
     if (config.type === "swiss") {
@@ -158,14 +158,30 @@ async function completeStageScopedGroups(game: GameSlug, tx: Tx, stageId: number
   if (pending.length === 0) return;
 
   const [stageMatches, pinnedRows] = await Promise.all([
-    tx.select({ containerId: matches.containerId, entrantAId: matches.entrantAId, entrantBId: matches.entrantBId, status: matches.status }).from(matches).where(inArray(matches.containerId, containers.filter(countsForStageScope).map((c) => c.id))),
-    tx.select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId }).from(groupEntries).where(inArray(groupEntries.containerId, pending.map((c) => c.id))),
+    tx
+      .select({ containerId: matches.containerId, entrantAId: matches.entrantAId, entrantBId: matches.entrantBId, status: matches.status })
+      .from(matches)
+      .where(
+        inArray(
+          matches.containerId,
+          containers.filter(countsForStageScope).map((c) => c.id),
+        ),
+      ),
+    tx
+      .select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId })
+      .from(groupEntries)
+      .where(
+        inArray(
+          groupEntries.containerId,
+          pending.map((c) => c.id),
+        ),
+      ),
   ]);
 
   for (const group of pending) {
     const pinned = new Set(pinnedRows.filter((r) => r.containerId === group.id).map((r) => r.entrantId));
     const counted = stageMatches.filter(
-      (m) => m.containerId === group.id || (m.entrantAId !== null && pinned.has(m.entrantAId)) || (m.entrantBId !== null && pinned.has(m.entrantBId))
+      (m) => m.containerId === group.id || (m.entrantAId !== null && pinned.has(m.entrantAId)) || (m.entrantBId !== null && pinned.has(m.entrantBId)),
     );
     if (counted.length > 0 && counted.every((m) => m.status === "completed")) {
       await completeContainer(game, tx, group);

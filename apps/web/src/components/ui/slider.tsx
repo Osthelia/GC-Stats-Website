@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { Slider as SliderPrimitive } from "@base-ui/react/slider"
+import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 function Slider({ className, ...props }: SliderPrimitive.Root.Props<number>) {
   return (
@@ -14,7 +14,7 @@ function Slider({ className, ...props }: SliderPrimitive.Root.Props<number>) {
         </SliderPrimitive.Track>
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
-  )
+  );
 }
 
-export { Slider }
+export { Slider };

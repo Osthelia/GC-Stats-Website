@@ -159,7 +159,7 @@ export function SearchablePicker({
         }}
         className={cn(
           "flex h-8 w-full min-w-0 items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent px-2.5 py-1 text-left text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
-          className
+          className,
         )}
       >
         <span className={cn("truncate", !label && "text-muted-foreground")}>{label ?? placeholder}</span>
@@ -204,7 +204,7 @@ export function SearchablePicker({
                   onClick={() => choose(row.id)}
                   className={cn(
                     "flex w-full items-center rounded-md px-2 py-1.5 text-left text-sm disabled:pointer-events-none disabled:opacity-50",
-                    active === index ? "bg-accent text-accent-foreground" : value === row.id && "bg-accent/60"
+                    active === index ? "bg-accent text-accent-foreground" : value === row.id && "bg-accent/60",
                   )}
                 >
                   <span className="truncate">{row.label}</span>
@@ -213,7 +213,7 @@ export function SearchablePicker({
               {matches.length === 0 && <p className="px-2 py-1.5 text-sm text-muted-foreground">{noResultsLabel}</p>}
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </>
   );

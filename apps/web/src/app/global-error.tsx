@@ -36,18 +36,13 @@ export default function GlobalError({ error, retry }: { error: Error & { digest?
           textAlign: "center",
           backgroundColor: "#0e0e0e",
           color: "#f2f2f2",
-          fontFamily:
-            "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+          fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
         }}
       >
         <style>{`.gcs-global-error-btn:hover { background-color: #1f1f1f; } .gcs-global-error-btn:active { transform: translateY(1px); }`}</style>
         <p style={{ fontSize: "0.75rem", letterSpacing: "0.1em", color: "#7a7a7a" }}>500</p>
-        <h1 style={{ fontSize: "1.5rem", fontWeight: 700, margin: 0 }}>
-          Something went wrong / Une erreur est survenue
-        </h1>
-        <p style={{ color: "#9a9a9a", maxWidth: "28rem" }}>
-          Please reload the page. / Veuillez recharger la page.
-        </p>
+        <h1 style={{ fontSize: "1.5rem", fontWeight: 700, margin: 0 }}>Something went wrong / Une erreur est survenue</h1>
+        <p style={{ color: "#9a9a9a", maxWidth: "28rem" }}>Please reload the page. / Veuillez recharger la page.</p>
         <button
           type="button"
           onClick={() => retry()}

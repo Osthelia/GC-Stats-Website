@@ -72,7 +72,10 @@ export function assignFolder(template: AlertTemplate, layerId: string, folderId:
 
 // An empty folder has no layer to follow: it moves by changing the layer it is shown above.
 function moveEmptyFolder(template: AlertTemplate, shown: TemplateLayer[], folder: TemplateFolder, overId: string, overFolderId: string | null): AlertTemplate {
-  const setAnchor = (anchor: string, folders = template.folders): AlertTemplate => ({ ...template, folders: folders.map((f) => (f.id === folder.id ? { ...f, anchor } : f)) });
+  const setAnchor = (anchor: string, folders = template.folders): AlertTemplate => ({
+    ...template,
+    folders: folders.map((f) => (f.id === folder.id ? { ...f, anchor } : f)),
+  });
   const overFolder = overFolderId !== null ? template.folders.find((f) => f.id === overFolderId) : undefined;
 
   if (overFolder) {

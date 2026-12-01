@@ -37,7 +37,7 @@ export function computeRoundTrades(round: RiotRoundResultDto, teamByPuuid: Map<s
         candidate.victimPuuid === kill.killerPuuid &&
         candidate.timeSinceRoundStartMillis >= kill.timeSinceRoundStartMillis &&
         candidate.timeSinceRoundStartMillis - kill.timeSinceRoundStartMillis <= TRADE_WINDOW_MS &&
-        teamByPuuid.get(candidate.killerPuuid!) === victimTeam
+        teamByPuuid.get(candidate.killerPuuid!) === victimTeam,
     );
     if (avenge?.killerPuuid) {
       tradedVictimPuuids.add(kill.victimPuuid);

@@ -68,7 +68,11 @@ export function NewsPanel({ featured, items }: { featured: HomeNewsItem | null; 
 
       <div className="flex flex-col">
         {items.map((n) => (
-          <Link key={n.slug} href={`/news/${n.slug}`} className="flex gap-2.5 border-t border-neutral-900 py-3.5 transition-transform hover:translate-x-1 hover:text-[#e4ae22]">
+          <Link
+            key={n.slug}
+            href={`/news/${n.slug}`}
+            className="flex gap-2.5 border-t border-neutral-900 py-3.5 transition-transform hover:translate-x-1 hover:text-[#e4ae22]"
+          >
             <PublisherLogo src={n.publisherLogoUrl} srcLight={n.publisherLogoUrlLight} alt={n.publisher} />
             <div className="min-w-0">
               <div className="text-[14.5px] font-semibold leading-snug tracking-tight">{n.title}</div>
