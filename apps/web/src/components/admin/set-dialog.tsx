@@ -18,13 +18,14 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FormField } from "@/components/admin/form-field";
-import { createContainerSet, renameContainerSet, type ContainerFieldErrors } from "@/actions/admin-containers";
+import { createContainerSet, updateContainerSet, type ContainerFieldErrors } from "@/actions/admin-containers";
 import type { AdminContainerRow } from "@/lib/admin-tournament-detail";
 import type { SetOption } from "@/components/admin/container-dialog";
 
 const ROOT_VALUE = "root";
+const NO_CLIENT_VALUE = "none";
 
-/** Creates a set, or renames the one given. A new set can be nested in another set. */
+/** Creates a set, or edits the one given. A new set can be nested in another set. */
 export function SetDialog({
   stageId,
   set: existing,
@@ -47,10 +48,12 @@ export function SetDialog({
   const [fieldErrors, setFieldErrors] = useState<ContainerFieldErrors>({});
   const [name, setName] = useState("");
   const [parentId, setParentId] = useState(ROOT_VALUE);
+  const [riotClient, setRiotClient] = useState(NO_CLIENT_VALUE);
 
   useEffect(() => {
     if (!open) return;
     setName(existing?.name ?? "");
+    setRiotClient(existing?.riotClient ?? NO_CLIENT_VALUE);
     setParentId(defaultParentId === null ? ROOT_VALUE : String(defaultParentId));
     setFieldErrors({});
   }, [open, existing, defaultParentId]);
@@ -59,7 +62,7 @@ export function SetDialog({
     setFieldErrors({});
     startTransition(async () => {
       const result = existing
-        ? await renameContainerSet(game, existing.id, stageId, { name })
+        ? await updateContainerSet(game, existing.id, stageId, { name, riotClient: riotClient === NO_CLIENT_VALUE ? null : riotClient })
         : await createContainerSet(game, stageId, { name, parentId: parentId === ROOT_VALUE ? null : Number(parentId) });
       if (!result.ok) {
         setFieldErrors(result.fieldErrors);
@@ -73,6 +76,8 @@ export function SetDialog({
 
   const err = (field: keyof ContainerFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
 
+  const riotClientItems = { [NO_CLIENT_VALUE]: t("riotClientUnset"), esports: t("riotClientEsports"), region: t("riotClientRegion") };
+
   return (
     <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
       <DialogContent>
@@ -85,6 +90,23 @@ export function SetDialog({
           <FormField label={t("fieldContainerName")} htmlFor="set-name" required error={err("name")}>
             <Input id="set-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!fieldErrors.name} />
           </FormField>
+
+          {existing && game === "valorant" && (
+            <FormField label={t("fieldRiotClient")} htmlFor="set-riot-client" error={err("riotClient")} hint={t("fieldRiotClientHint")}>
+              <Select items={riotClientItems} value={riotClient} onValueChange={(v) => setRiotClient(String(v))}>
+                <SelectTrigger id="set-riot-client" className="w-full" aria-invalid={!!fieldErrors.riotClient}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(riotClientItems).map(([value, label]) => (
+                    <SelectItem key={value} value={value}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </FormField>
+          )}
 
           {!existing && sets.length > 0 && (
             <FormField label={t("fieldParentSet")} htmlFor="set-parent" error={err("parentId")} hint={t("fieldParentSetHint")}>

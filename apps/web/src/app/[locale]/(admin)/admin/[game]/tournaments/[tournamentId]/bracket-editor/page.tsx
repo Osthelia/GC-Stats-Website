@@ -63,7 +63,7 @@ export default async function AdminTournamentBracketPage({ params }: { params: P
 
       <TournamentStagesPanel tournamentId={id} stages={stages} entrants={entrants} canManage={canManage} />
       <TournamentMatchesPanel tournamentId={id} matches={matches} canManage={canManage} />
-      <QualificationRulesPanel tournamentId={id} rules={qualificationRules} groupContainers={groupContainers} matches={matches} canManage={canManage} />
+      <QualificationRulesPanel tournament={{ id, name: tournament.name }} rules={qualificationRules} groupContainers={groupContainers} matches={matches} canManage={canManage} />
     </div>
   );
 }

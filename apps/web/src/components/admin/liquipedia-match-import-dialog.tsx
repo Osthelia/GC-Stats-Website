@@ -68,7 +68,7 @@ function ImportForm({ tournamentId, match, onClose }: { tournamentId: number; ma
       const result = isLeague ? await importLeagueMatchWikicode(game, match.id, wikicode, keep) : await importMatchWikicode(game, match.id, wikicode, keep);
       if (!result.ok) {
         if (result.error === "liquipediaConflict") setError(t("error.invalidResolution"));
-        else setError(isLeague ? leagueErrorText(result as Parameters<typeof leagueErrorText>[0]) : t(`error.${result.error}` as "error.required"));
+        else setError(isLeague ? leagueErrorText(result as Parameters<typeof leagueErrorText>[0]) : t(`error.${result.error}` as "error.required", "values" in result ? result.values : undefined));
         return;
       }
       if ("fetches" in result) setFetches(result.fetches);

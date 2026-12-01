@@ -43,6 +43,7 @@ import { useGame } from "@/lib/use-game";
 import { saveManualGraph, saveBracketInPlace, type EditorSlotSource } from "@/actions/admin-bracket-editor";
 import { layoutEditorGrid, snapToGrid, rowIndexFromY, type EditorLayoutOptions } from "@/lib/bracket-editor-layout";
 import { validateEditorGraph } from "@/lib/bracket-editor-validation";
+import { editorSlotSource } from "@/lib/bracket-editor-slots";
 import { CONTROLS_DARK_STYLE } from "@/lib/bracket-controls-style";
 import type { EditorContainer, EditorMatch, EditorEdge } from "@/lib/admin-bracket-editor-data";
 
@@ -56,15 +57,13 @@ const EDGE_TYPES = { deletable: DeletableEdge };
 /** Round headers are decorative, non-draggable/non-selectable nodes rendered alongside the managed matchNode state — this union is only for the ReactFlow `nodes` prop and its change handlers, never stored in useNodesState itself. */
 type CanvasNode = Node<MatchNodeData> | Node<RoundHeaderNodeData>;
 
-function slotSourceFromEditorMatch(m: EditorMatch, slot: "a" | "b", edges: EditorEdge[]): EditorSlotSource {
-  const fedByEdge = edges.some((e) => e.toMatchId === m.id && e.toSlot === slot);
-  if (fedByEdge) return { type: "edge" };
-  const seed = m.seeds.find((s) => s.slot === slot);
-  if (seed?.sourceType === "bye") return { type: "bye" };
-  if (seed?.sourceType === "seed") return { type: "entrant", entrantId: (seed.sourceRef as { seed: number }).seed };
-  // No edge, no seed: a match created empty (e.g. operations bulk-create,
-  // or a manually-added TBD match) — genuinely not assigned yet.
-  return { type: "unset" };
+function slotSourceFromEditorMatch(m: EditorMatch, slot: "a" | "b", edges: EditorEdge[], knownEntrantIds: ReadonlySet<number>): EditorSlotSource {
+  return editorSlotSource({
+    fedByEdge: edges.some((e) => e.toMatchId === m.id && e.toSlot === slot),
+    seed: m.seeds.find((s) => s.slot === slot),
+    entrantId: slot === "a" ? m.entrantAId : m.entrantBId,
+    knownEntrantIds,
+  });
 }
 
 function entrantLabel(id: number | null, entrants: { id: number; displayName: string }[], tbdLabel: string): string {
@@ -121,9 +120,10 @@ function buildInitialGraph(
   const containerOrder = graphContainers.map((c) => String(c.id));
   const layout = layoutEditorGrid(layoutInputMatches, containerOrder, LAYOUT_OPTS);
 
+  const knownEntrantIds = new Set(entrants.map((e) => e.id));
   const nodes: Node<MatchNodeData>[] = relevantMatches.map((m) => {
-    const slotA = slotSourceFromEditorMatch(m, "a", initialEdges);
-    const slotB = slotSourceFromEditorMatch(m, "b", initialEdges);
+    const slotA = slotSourceFromEditorMatch(m, "a", initialEdges, knownEntrantIds);
+    const slotB = slotSourceFromEditorMatch(m, "b", initialEdges, knownEntrantIds);
 
     return {
       id: String(m.id),
@@ -202,6 +202,17 @@ function BracketEditorCanvasInner({
   const [addContainerId, setAddContainerId] = useState<number | null>(initial.graphContainers[0]?.id ?? null);
   const [addRound, setAddRound] = useState("1");
   const [pendingDeleteNodeId, setPendingDeleteNodeId] = useState<string | null>(null);
+
+  // The canvas state is reloaded when the saved matches change (template generated, new matches saved),
+  // not on other refreshes, so unsaved edits survive a round date change.
+  const savedMatchIds = initialMatches.map((m) => m.id).join(",");
+  const [loadedMatchIds, setLoadedMatchIds] = useState(savedMatchIds);
+  if (loadedMatchIds !== savedMatchIds) {
+    setLoadedMatchIds(savedMatchIds);
+    setNodes(initial.nodes);
+    setEdges(initial.edges);
+    setAddContainerId((current) => current ?? initial.graphContainers[0]?.id ?? null);
+  }
 
   const setSlot = useCallback(
     (nodeId: string, slot: "a" | "b", source: EditorSlotSource) => {

@@ -10,7 +10,7 @@
  */
 
 import { eq, sql } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
 import { getMatchStatsResponse, type ApiMatchStatsResponse, type ApiMapPlayerStat } from "../../v1/queries/matches";
 import { RatingAccumulator } from "../../v1/rating";

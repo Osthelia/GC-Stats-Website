@@ -10,7 +10,7 @@
  */
 
 import { and, desc, eq, ilike } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { organizations, gameTables } from "@gc-stats/db";
 import { isNewsPublishedCondition } from "@/lib/news-publish-condition";
 import { getOrganizationMembers, getOrganizationStreamChannels, getOrganizationVods, type OrganizationMember, type OrganizationStreamChannel, type OrganizationVod } from "@/lib/organization-page-data";

@@ -19,6 +19,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FormField } from "@/components/admin/form-field";
 import { MapFetchControls } from "@/components/admin/map-fetch-controls";
+import { MapFetchSuggestions } from "@/components/admin/map-fetch-suggestions";
+import type { FetchCandidate } from "@/lib/auto-fetch/candidates";
 import { MapPicker } from "@/components/admin/map-picker";
 import { updateMap, type MapInput, type MapFieldErrors } from "@/actions/admin-matches";
 import { MAP_UNKNOWN } from "@/lib/valorant-maps";
@@ -30,7 +32,7 @@ import { useGame } from "@/lib/use-game";
  * row). One component owns the form state so a Merge in the right card can
  * update the apiMatchId field in the left card.
  */
-export function MapDetailForm({ map, canManage, riotPlayers }: { map: AdminMapRow; canManage: boolean; riotPlayers?: ReactNode }) {
+export function MapDetailForm({ map, canManage, riotPlayers, suggestions = [] }: { map: AdminMapRow; canManage: boolean; riotPlayers?: ReactNode; suggestions?: FetchCandidate[] }) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.matches.maps");
   const router = useRouter();
@@ -43,7 +45,7 @@ export function MapDetailForm({ map, canManage, riotPlayers }: { map: AdminMapRo
     teamBScore: map.teamBScore !== null ? String(map.teamBScore) : "",
     isCompleted: map.isCompleted,
     note: map.note ?? "",
-    apiMatchId: map.apiMatchId ?? "",
+    apiMatchId: map.apiMatchId ?? suggestions[0]?.apiMatchId ?? "",
   });
 
   const set = (patch: Partial<MapInput>) => setValue((prev) => ({ ...prev, ...patch }));
@@ -124,6 +126,9 @@ export function MapDetailForm({ map, canManage, riotPlayers }: { map: AdminMapRo
             <CardTitle className="text-sm tracking-wide text-muted-foreground uppercase">{t("riotDataHeading")}</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
+            {!map.apiMatchId && suggestions.length > 0 && (
+              <MapFetchSuggestions mapId={map.id} candidates={suggestions} selected={value.apiMatchId} canManage={canManage} onSelect={(apiMatchId) => set({ apiMatchId })} />
+            )}
             <FormField label={t("columnApiMatchId")} htmlFor="map-api-match-id" hint={t("apiMatchIdHint")} error={fieldErr("apiMatchId")}>
               <Input
                 id="map-api-match-id"
@@ -134,7 +139,7 @@ export function MapDetailForm({ map, canManage, riotPlayers }: { map: AdminMapRo
                 disabled={!canManage}
               />
             </FormField>
-            <MapFetchControls mapId={map.id} apiMatchId={value.apiMatchId.trim() || null} canManage={canManage} onMerged={(apiMatchId) => set({ apiMatchId })} />
+            <MapFetchControls mapId={map.id} apiMatchId={value.apiMatchId.trim() || null} canManage={canManage} onMatchId={(apiMatchId) => set({ apiMatchId })} />
             {riotPlayers}
           </CardContent>
         </Card>

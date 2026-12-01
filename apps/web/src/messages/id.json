@@ -2776,7 +2776,12 @@
         "aliasesRemove": "Hapus",
         "sectionIdentifiers": "Pengenal",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "Riot ID Esports",
+        "fieldEsportsPuuids": "PUUID esports",
+        "esportsPuuidsHint": "Seorang pemain dapat memiliki beberapa akun esports. Akun yang ditemukan saat mengambil peta ditambahkan di sini.",
+        "esportsPuuidsPlaceholder": "Tempel PUUID",
+        "esportsPuuidsAdd": "Tambah",
+        "esportsPuuidsEmpty": "Tidak ada PUUID esports.",
+        "esportsPuuidsRemove": "Hapus",
         "sectionLinkedAccount": "Akun tertaut",
         "linkedAccountNone": "Tidak ada akun tertaut.",
         "linkedAccountUnlink": "Putuskan tautan",
@@ -2837,6 +2842,8 @@
           "manager": "Manajer"
         },
         "error": {
+          "puuidInvalid": "{puuid} bukan PUUID yang valid (tanpa spasi, maksimal 255 karakter).",
+          "puuidTaken": "{puuid} sudah dimiliki oleh {handle}.",
           "required": "Kolom ini wajib diisi.",
           "tooLong": "Kolom ini terlalu panjang.",
           "invalid": "Nilai tidak valid.",
@@ -3928,6 +3935,11 @@
         "setUpdateSuccess": "Nama set diubah.",
         "fieldParentSet": "Set",
         "parentSetNone": "Tidak ada (root stage)",
+        "fieldRiotClient": "Klien Riot",
+        "fieldRiotClientHint": "Server Riot yang menjalankan gim di set ini. Diisi oleh pertandingan pertama yang diimpor.",
+        "riotClientUnset": "Belum diatur",
+        "riotClientEsports": "Esports",
+        "riotClientRegion": "Wilayah turnamen",
         "fieldParentSetHint": "Kontainer dalam sebuah set ditampilkan bersama di bawah namanya.",
         "deleteSetTitle": "Hapus set",
         "deleteSetConfirm": "Hapus permanen set “{name}” beserta seluruh isinya (kontainer dan pertandingan)?",
@@ -4109,28 +4121,17 @@
         "matchLabelFallback": "ronde {round}",
         "destinationContainer": "Maju ke {container} ({stage}, {tournament})",
         "destinationPlacement": "Peringkat {placement} · {label}",
-        "create": {
-          "title": "Aturan kualifikasi baru",
-          "description": "Pilih apa yang menentukan aturan (rentang peringkat grup, atau hasil sebuah pertandingan), lalu apa yang diberikannya."
-        },
-        "edit": {
-          "title": "Sunting aturan kualifikasi",
-          "description": "Mengubah sumber atau tujuan akan mengevaluasi ulang aturan ini saat bracket berikutnya menyelesaikannya."
+        "bulk": {
+          "sourcePlaceholder": "Pilih grup atau hasil pertandingan",
+          "sourceSearch": "Cari grup atau pertandingan",
+          "groupOption": "Klasemen {container} ({stage})"
         },
         "sectionSource": "Sumber",
-        "fieldSourceKind": "Jenis sumber",
-        "sourceKindRank": "Rentang peringkat dalam grup",
-        "sourceKindMatch": "Hasil pertandingan tertentu",
-        "fieldSourceContainer": "Grup",
-        "fieldSourceContainerPlaceholder": "Pilih grup",
         "fieldRankFrom": "Dari peringkat",
         "fieldRankTo": "Sampai peringkat",
-        "fieldSourceMatch": "Pertandingan",
-        "fieldSourceMatchPlaceholder": "Pilih pertandingan",
         "fieldOutcome": "Hasil",
         "outcomeWinner": "Pemenang",
         "outcomeLoser": "Pecundang",
-        "sectionDestination": "Tujuan",
         "fieldDestinationKind": "Jenis tujuan",
         "destinationKindContainer": "Maju ke kontainer lain",
         "destinationKindPlacement": "Peringkat akhir",
@@ -4147,18 +4148,32 @@
         "save": "Simpan",
         "saving": "Menyimpan…",
         "saveSuccess": "Aturan kualifikasi disimpan.",
-        "noContainersNotice": "Belum ada kontainer grup di turnamen ini.",
-        "noMatchesNotice": "Belum ada pertandingan di turnamen ini.",
         "noResultsLabel": "Tidak ada hasil.",
         "error": {
+          "duplicate": "Aturan ini sudah ada di daftar.",
+          "tooManyRows": "Maksimal {max} aturan sekaligus.",
+          "empty": "Tambahkan setidaknya satu aturan.",
+          "invalidRows": "Beberapa aturan perlu diperbaiki, tidak ada yang disimpan.",
           "required": "Kolom ini wajib diisi.",
           "invalid": "Nilai tidak valid.",
           "notFound": "Tidak ditemukan.",
           "mustBeGroupContainer": "Hanya kontainer grup (Swiss atau round robin) yang memiliki klasemen berperingkat, pilih satu, atau ubah sumber menjadi hasil pertandingan.",
           "mustBeAfterRankFrom": "Harus lebih besar dari atau sama dengan peringkat awal.",
           "selfQualification": "Aturan tidak boleh mengirim sumbernya sendiri kembali ke dirinya.",
-          "tooLong": "Terlalu panjang."
-        }
+          "tooLong": "Terlalu panjang.",
+          "notInTournament": "Container ini tidak termasuk dalam turnamen yang dipilih.",
+          "formInvalid": "Beberapa kolom perlu diperbaiki, tidak ada yang disimpan."
+        },
+        "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
+        "formTitleCreate": "Aturan baru",
+        "formTitleEdit": "Ubah aturan",
+        "addSuccess": "Aturan kualifikasi ditambahkan.",
+        "fieldDestinationTournament": "Turnamen tujuan",
+        "fieldDestinationTournamentPlaceholder": "Cari turnamen dengan nama atau ID",
+        "fieldDestinationTournamentSearch": "Nama turnamen atau ID",
+        "fieldDestinationContainerNeedsTournament": "Pilih turnamen terlebih dahulu",
+        "fieldDestinationContainerSearch": "Cari tahap atau container",
+        "loadingContainers": "Memuat tahap…"
       },
       "finalStandings": {
         "heading": "Klasemen akhir",
@@ -4357,6 +4372,7 @@
           "notEnoughEntrantsTriple": "Eliminasi tiga kali memerlukan setidaknya 3 slot.",
           "gslRequiresFour": "Grup GSL memerlukan tepat 4 slot.",
           "invalidBestOf": "Jumlah game harus bilangan bulat positif.",
+          "invalidPosition": "Posisi tidak valid.",
           "invalidRound": "Ronde tidak valid.",
           "containerNotFound": "Kontainer tidak ditemukan.",
           "matchNotEmpty": "Slot ini sudah berisi pertandingan, kembalikan dulu ke kumpulan."
@@ -4463,6 +4479,7 @@
             "empty": "Tidak ada veto di wikicode ini (blok '{{MapVeto}}' hilang atau kosong).",
             "unknownMap": "Wikicode merujuk peta yang tidak ada di kumpulan peta VALORANT saat ini.",
             "duplicateMatchId": "Salah satu ID pertandingan Riot yang diimpor sudah dipakai peta lain.",
+            "repeatedMatchId": "ID pertandingan Riot {matchId} dipakai di beberapa peta ({maps}). Setiap peta butuh ID sendiri.",
             "invalidResolution": "Pilihan tidak valid untuk konflik Liquipedia."
           },
           "liquipediaHint": "Lawan (opponent1, opponent2) juga disimpan sebagai nama Liquipedia tim.",
@@ -4572,6 +4589,62 @@
             "bo1DeciderSameTeam": "Pada BO1, decider dikreditkan ke tim yang sama dengan yang memilih sisinya."
           }
         },
+        "gameSearch": {
+          "title": "Cari gim",
+          "description": "Pilih pemain untuk melihat gim kustomnya di peta ini, lalu pilih yang tepat.",
+          "loading": "Memuat",
+          "noSuggestion": "Tidak ada pemain yang dikenal untuk tim ini.",
+          "noAccountHint": "Tidak ada akun Riot yang tertaut ke pemain ini.",
+          "playedLastGame": "Bermain di gim terakhir tim",
+          "otherPlayer": "Pemain lain",
+          "personPlaceholder": "Pilih profil",
+          "personSearchPlaceholder": "Cari pemain",
+          "personNoResults": "Pemain tidak ditemukan",
+          "gameName": "Nama dalam gim",
+          "tagLine": "Tagline",
+          "search": "Cari",
+          "alreadyUsed": "Sudah dipakai",
+          "use": "Gunakan gim ini",
+          "acs": "ACS",
+          "kills": "Kill",
+          "deaths": "Death",
+          "assists": "Assist",
+          "unreadable": "{count, plural, other {# gim tidak dapat dibaca.}}",
+          "noGames": "Tidak ada gim kustom yang ditemukan.",
+          "noGamesOnMap": "Tidak ada gim di peta ini di antara yang diperiksa.",
+          "matchDay": "Hari pertandingan",
+          "otherGames": "Gim lainnya",
+          "searchAll": "Cari dengan semua pemain yang disarankan",
+          "historyStartsAt": "Riwayat akun ini hanya sampai {date}, gimnya mungkin tidak ada. Coba pemain lain.",
+          "historyLimited": "{count} dari {total} pemain memiliki riwayat yang dimulai setelah pertandingan, gimnya mungkin tidak ada pada mereka.",
+          "incomplete": "Beberapa riwayat tidak dapat dibaca, daftar mungkin tidak lengkap.",
+          "loadMore": "Muat lagi",
+          "close": "Tutup",
+          "color": {
+            "Blue": "Biru",
+            "Red": "Merah"
+          },
+          "error": {
+            "mapNotFound": "Map ini sudah tidak ada.",
+            "regionNotConfigured": "Wilayah turnamen belum dikonfigurasi untuk Riot.",
+            "noAccount": "Tidak ada akun Riot pemain ini yang bisa dicari untuk set ini.",
+            "accountNotFound": "Tidak ada akun dengan Riot ID ini.",
+            "rateLimited": "Terlalu banyak permintaan, coba lagi sebentar.",
+            "relay": "Riot tidak dapat dihubungi, coba lagi.",
+            "unexpected": "Terjadi kesalahan, coba lagi.",
+            "noSuggestedAccount": "Tidak ada akun Riot pemain yang disarankan yang dapat dicari untuk set ini."
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "Masukkan nama dalam gim.",
+              "invalid": "Nama dalam gim terdiri dari 3 sampai 16 karakter, tanpa # atau /."
+            },
+            "tagLine": {
+              "required": "Masukkan tagline.",
+              "invalid": "Tagline terdiri dari 3 sampai 5 huruf atau angka."
+            }
+          }
+        },
         "maps": {
           "heading": "Peta",
           "description": "Peta untuk pertandingan ini, terlepas dari veto. Klik peta untuk menyuntingnya.",
@@ -4657,7 +4730,32 @@
           "personPickerNoResults": "Orang tidak ditemukan.",
           "resolveAndRetry": "Selesaikan dan coba lagi",
           "teamColorAmbiguousTitle": "Sisi mana yang Tim A?",
-          "teamColorAmbiguousDescription": "Belum ada akun Riot di sini yang tertaut ke roster mana pun, sehingga sisi tidak dapat dibedakan secara otomatis. Pilih warna mana yang bermain sebagai Tim A.",
+          "teamColorAmbiguousDescription": "Pemain yang dikenal belum cukup untuk membedakan sisi secara otomatis. Pilih warna yang dimainkan Tim A.",
+          "searchButton": "Cari gim",
+          "suggestions": {
+            "title": "Gim ditemukan, harap validasi",
+            "description": "Pengambilan otomatis belum yakin. Periksa poin yang gagal, lalu ambil data untuk mengonfirmasi, atau abaikan.",
+            "passed": "Lolos",
+            "failed": "Gagal",
+            "teamCounts": "Tim A: {a}, tim B: {b}",
+            "use": "Gunakan gim ini",
+            "selected": "Dipilih",
+            "dismiss": "Abaikan",
+            "dismissing": "Mengabaikan",
+            "dismissError": "Saran ini sudah tidak ada.",
+            "check": {
+              "searchPlayer": "Ditemukan lewat pemain tepercaya",
+              "mapName": "Map yang diharapkan",
+              "gameType": "Gim kustom standar",
+              "score": "Skor masuk akal",
+              "rounds": "Ronde masuk akal dengan kill",
+              "knownPlayers": "Semua peserta dikenal",
+              "timing": "Waktu mulai",
+              "players": "Pemain kedua tim",
+              "fetch": "Data diimpor otomatis"
+            }
+          },
+          "teamColorSuggested": "Disarankan",
           "selectAsTeamA": "Ini Tim A",
           "mergeTitle": "Gabungkan segmen pertandingan",
           "mergeDescription": "Gabungkan 2 sampai 5 ID pertandingan Riot (game yang terpecah karena koneksi ulang) menjadi satu ID sintetis. Fetch peta ini setelahnya untuk menarik datanya.",

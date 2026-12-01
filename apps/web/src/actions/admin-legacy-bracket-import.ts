@@ -27,7 +27,8 @@ import {
   validateGraph,
   type BracketGraph,
 } from "@osthelia/bracket-engine";
-import { persistGeneratedGraph } from "@/lib/bracket/repository";
+import { persistGeneratedGraph, type Tx } from "@/lib/bracket/repository";
+import { roundRows } from "@/lib/bracket-editor-layout";
 import { labelBracketTiers, type BracketTier } from "@/lib/bracket-naming";
 import { requireTournamentsActor, type BracketFormat } from "./admin-bracket-editor";
 import { defaultTiebreakers } from "@/lib/bracket/config-types";
@@ -130,7 +131,9 @@ export async function generateLegacyBracketShape(game: GameSlug, input: Generate
     throw new Error(`generateLegacyBracketShape: generator produced an invalid graph: ${validation.errors.join("; ")}`);
   }
 
-  await persistGeneratedGraph(game, containerIdMap, graph);
+  // The generators number their seeds, which are not entrants: every imported slot starts unfed.
+  const unseeded = { ...graph, matches: graph.matches.map((m) => ({ ...m, seeds: m.seeds.filter((s) => s.source.type !== "seed") })) };
+  await persistGeneratedGraph(game, containerIdMap, unseeded);
 
   return { ok: true };
 }
@@ -158,6 +161,17 @@ async function loadMatchWithContainer(game: GameSlug, matchId: number, stageId: 
   if (!row) return null;
   const isTarget = (row.config as { legacyImportTarget?: boolean } | null)?.legacyImportTarget === true;
   return { match: { id: row.id, containerId: row.containerId, status: row.status, entrantAId: row.entrantAId, entrantBId: row.entrantBId, round: row.round, displayOrder: row.displayOrder, label: row.label, bestOf: row.bestOf }, isTarget };
+}
+
+/** Stores the row every match of a round is drawn at, so swapping or moving one leaves the others in place. */
+async function pinRoundRows(game: GameSlug, tx: Tx, containerId: number, round: number): Promise<Map<number, number>> {
+  const { matches } = gameTables(game);
+  const roundMatches = await tx.select({ id: matches.id, displayOrder: matches.displayOrder }).from(matches).where(and(eq(matches.containerId, containerId), eq(matches.round, round)));
+  const rows = roundRows(roundMatches.map((m) => ({ id: String(m.id), displayOrder: m.displayOrder })));
+  for (const m of roundMatches) {
+    if (m.displayOrder === null) await tx.update(matches).set({ displayOrder: rows.get(String(m.id))! }).where(eq(matches.id, m.id));
+  }
+  return new Map(roundMatches.map((m) => [m.id, rows.get(String(m.id))!]));
 }
 
 export type AssignLegacyMatchInput = { stageId: number; sourceMatchId: number; targetMatchId: number };
@@ -188,11 +202,12 @@ export async function assignLegacyMatchToSlot(game: GameSlug, input: AssignLegac
   }
 
   await db.transaction(async (tx) => {
+    const rows = await pinRoundRows(game, tx, target.match.containerId, target.match.round);
     await tx.update(bracketEdges).set({ fromMatchId: source.match.id }).where(eq(bracketEdges.fromMatchId, target.match.id));
     await tx.update(bracketEdges).set({ toMatchId: source.match.id }).where(eq(bracketEdges.toMatchId, target.match.id));
     await tx
       .update(matches)
-      .set({ containerId: target.match.containerId, round: target.match.round, displayOrder: target.match.displayOrder, label: source.match.label ?? target.match.label })
+      .set({ containerId: target.match.containerId, round: target.match.round, displayOrder: rows.get(target.match.id), label: source.match.label ?? target.match.label })
       .where(eq(matches.id, source.match.id));
     await tx.delete(matches).where(eq(matches.id, target.match.id));
   });
@@ -219,9 +234,10 @@ export async function unassignLegacyMatch(game: GameSlug, input: UnassignLegacyM
   if (!pool) return { ok: false, error: "noPoolContainer" };
 
   await db.transaction(async (tx) => {
+    const rows = await pinRoundRows(game, tx, placed.match.containerId, placed.match.round);
     const [placeholder] = await tx
       .insert(matches)
-      .values({ containerId: placed.match.containerId, round: placed.match.round, displayOrder: placed.match.displayOrder, label: placed.match.label, bestOf: placed.match.bestOf, status: "pending" })
+      .values({ containerId: placed.match.containerId, round: placed.match.round, displayOrder: rows.get(placed.match.id), label: placed.match.label, bestOf: placed.match.bestOf, status: "pending" })
       .returning({ id: matches.id });
     if (!placeholder) throw new Error("unassignLegacyMatch: placeholder insert failed");
 
@@ -305,12 +321,21 @@ export async function moveLegacyTargetMatch(game: GameSlug, input: MoveLegacyTar
   await requireTournamentsActor(game);
 
   if (!Number.isInteger(input.round) || input.round < 1) return { ok: false, error: "invalidRound" };
+  if (input.displayOrder !== null && (!Number.isInteger(input.displayOrder) || input.displayOrder < 0)) return { ok: false, error: "invalidPosition" };
 
   const loaded = await loadMatchWithContainer(game, input.matchId, input.stageId);
   if (!loaded) return { ok: false, error: "notFound" };
   if (!loaded.isTarget) return { ok: false, error: "notAssigned" };
 
-  await db.update(matches).set({ round: input.round, displayOrder: input.displayOrder }).where(eq(matches.id, input.matchId));
+  const { containerId, round } = loaded.match;
+  await db.transaction(async (tx) => {
+    const fromRows = await pinRoundRows(game, tx, containerId, round);
+    const toRows = input.round === round ? fromRows : await pinRoundRows(game, tx, containerId, input.round);
+    // A match dropped on a taken row swaps places with the one there.
+    const occupant = [...toRows].find(([id, row]) => id !== input.matchId && row === input.displayOrder)?.[0];
+    if (occupant !== undefined) await tx.update(matches).set({ round, displayOrder: fromRows.get(input.matchId) }).where(eq(matches.id, occupant));
+    await tx.update(matches).set({ round: input.round, displayOrder: input.displayOrder }).where(eq(matches.id, input.matchId));
+  });
   return { ok: true };
 }
 

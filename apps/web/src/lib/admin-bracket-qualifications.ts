@@ -3,18 +3,16 @@
  *
  * Resolves qualification rules (rank or match based sources advancing
  * entrants to another container or a final placement) for a tournament's
- * bracket editor, plus destination container search.
+ * bracket editor.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, asc, eq, inArray, or, sql } from "drizzle-orm";
-import { foldedIlike } from "@/lib/db-search";
+import { asc, eq, inArray, or } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
-import { containerOrderBy } from "@/lib/bracket/container-order";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export type AdminQualificationSource =
@@ -124,30 +122,4 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
   }
 
   return out;
-}
-
-export type QualificationContainerSearchResult = { id: number; name: string; stageName: string; tournamentId: number; tournamentName: string };
-
-/** Cross-tournament container search for the destination picker (a rule can advance an entrant into another tournament entirely, e.g. regional -> major). */
-export async function searchQualificationDestinationContainers(game: GameSlug, query: string): Promise<QualificationContainerSearchResult[]> {
-  const { stageContainers, stages, tournaments } = gameTables(game);
-  const words = query
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .split(/\s+/)
-    .filter(Boolean);
-
-  // Each word must match the tournament, stage or container name
-  const conditions = words.map((w) => or(foldedIlike(tournaments.name, w), foldedIlike(stages.name, w), foldedIlike(stageContainers.name, w)));
-
-  return db
-    .select({ id: stageContainers.id, name: stageContainers.name, stageName: stages.name, tournamentId: tournaments.id, tournamentName: tournaments.name })
-    .from(stageContainers)
-    .innerJoin(stages, eq(stages.id, stageContainers.stageId))
-    .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
-    .where(and(...conditions))
-    .orderBy(sql`${tournaments.startDate} DESC NULLS LAST`, asc(stages.id), ...containerOrderBy(game))
-    .limit(30);
 }

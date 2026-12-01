@@ -18,6 +18,7 @@ import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
 import { MapArtBanner } from "@/components/admin/map-art-banner";
 import { MapDetailForm } from "@/components/admin/map-detail-form";
+import { listFetchCandidates } from "@/lib/auto-fetch/candidates";
 import { MapPlayersPanel } from "@/components/admin/map-players-panel";
 import { MapScoreboardForm } from "@/components/admin/map-scoreboard-form";
 import { MapDangerZone } from "@/components/admin/map-danger-zone";
@@ -54,6 +55,7 @@ export default async function AdminMapDetailPage({ params }: { params: Promise<{
   if (!match || match.tournamentId !== tournId) notFound();
   if (!map || map.matchId !== id) notFound();
   const canManage = hasAccess(access, PERMISSIONS.tournamentsManage);
+  const suggestions = game === "valorant" && !map.apiMatchId ? await listFetchCandidates(map.id) : [];
 
   const entrantAName = entrants.find((e) => e.id === match.entrantAId)?.displayName ?? t("entrantNone");
   const entrantBName = entrants.find((e) => e.id === match.entrantBId)?.displayName ?? t("entrantNone");
@@ -86,6 +88,7 @@ export default async function AdminMapDetailPage({ params }: { params: Promise<{
       <MapDetailForm
         map={map}
         canManage={canManage}
+        suggestions={suggestions}
         riotPlayers={
           bothEntrantsSet && (
             <MapPlayersPanel entrantAId={match.entrantAId!} entrantBId={match.entrantBId!} entrantAName={entrantAName} entrantBName={entrantBName} stats={playerStats} previousLineupA={previousLineupA} previousLineupB={previousLineupB} />

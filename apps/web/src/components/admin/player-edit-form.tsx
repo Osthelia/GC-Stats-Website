@@ -53,7 +53,8 @@ export function PlayerEditForm({
   const [bio, setBio] = useState(player.bio ?? "");
   const [vlrId, setVlrId] = useState(player.vlrId ? String(player.vlrId) : "");
   const [valId, setValId] = useState(player.valId ?? "");
-  const [esportsValId, setEsportsValId] = useState(player.esportsValId ?? "");
+  const [esportsPuuids, setEsportsPuuids] = useState(player.esportsPuuids);
+  const [errorValues, setErrorValues] = useState<{ puuid: string; handle?: string }>();
   const [liquipediaLink, setLiquipediaLink] = useState(player.liquipediaLink ?? "");
   const [isActive, setIsActive] = useState(player.isActive);
   const [socials, setSocials] = useState<Record<string, string>>(player.socials);
@@ -72,13 +73,15 @@ export function PlayerEditForm({
         bio,
         vlrId,
         valId,
-        esportsValId,
+        esportsPuuids,
+        loadedEsportsPuuids: player.esportsPuuids,
         liquipediaLink,
         isActive,
         socials,
       });
       if (!result.ok) {
         setErrors(result.fieldErrors);
+        setErrorValues(result.errorValues);
         toast.error(t("save"));
         return;
       }
@@ -86,7 +89,7 @@ export function PlayerEditForm({
     });
   }
 
-  const err = (field: keyof PlayerProfileFieldErrors) => (errors[field] ? t(`error.${errors[field]}`) : undefined);
+  const err = (field: keyof PlayerProfileFieldErrors) => (errors[field] ? t(`error.${errors[field]}` as "error.required", field === "esportsPuuids" ? errorValues : undefined) : undefined);
 
   return (
     <div className="flex flex-col gap-4">
@@ -206,9 +209,20 @@ export function PlayerEditForm({
               <FormField label={t("fieldValId")} htmlFor="player-val-id" error={err("valId")}>
                 <Input id="player-val-id" value={valId} onChange={(e) => setValId(e.target.value)} aria-invalid={!!errors.valId} disabled={!canEdit} />
               </FormField>
-              <FormField label={t("fieldEsportsValId")} htmlFor="player-esports-val-id" error={err("esportsValId")}>
-                <Input id="player-esports-val-id" value={esportsValId} onChange={(e) => setEsportsValId(e.target.value)} aria-invalid={!!errors.esportsValId} disabled={!canEdit} />
-              </FormField>
+              <div className="col-span-2 flex flex-col gap-2">
+                <span className="text-sm font-medium">{t("fieldEsportsPuuids")}</span>
+                <p className="text-xs text-muted-foreground">{t("esportsPuuidsHint")}</p>
+                <TagsInput
+                  value={esportsPuuids}
+                  onChange={setEsportsPuuids}
+                  placeholder={t("esportsPuuidsPlaceholder")}
+                  addLabel={t("esportsPuuidsAdd")}
+                  emptyLabel={t("esportsPuuidsEmpty")}
+                  removeLabel={t("esportsPuuidsRemove")}
+                  disabled={!canEdit}
+                />
+                {errors.esportsPuuids && <p role="alert" className="text-xs text-destructive">{err("esportsPuuids")}</p>}
+              </div>
             </CardContent>
           </Card>
           )}

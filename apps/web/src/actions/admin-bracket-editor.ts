@@ -30,6 +30,7 @@ import { persistGeneratedGraph } from "@/lib/bracket/repository";
 import { defaultTiebreakers, parseGroupConfig } from "@/lib/bracket/config-types";
 import { labelBracketTiers, type BracketTier } from "@/lib/bracket-naming";
 import { validateEditorGraph } from "@/lib/bracket-editor-validation";
+import { editorSlotSource } from "@/lib/bracket-editor-slots";
 import { parseIsoInstant } from "@/lib/datetime-local";
 import { PATCH_MAX_LENGTH } from "@/lib/admin-validation";
 import { after } from "next/server";
@@ -496,7 +497,7 @@ const edgeKey = (from: string | number, result: string, to: string | number, slo
  * be changed. A new link from a completed match fills a pending target slot.
  */
 export async function saveBracketInPlace(game: GameSlug, input: SaveManualGraphInput): Promise<SaveManualGraphResult> {
-  const { stages, stageContainers, matches, matchSeeds, bracketEdges } = gameTables(game);
+  const { stages, stageContainers, matches, matchSeeds, bracketEdges, entrants } = gameTables(game);
   await requireTournamentsActor(game);
 
   const [stage] = await db.select().from(stages).where(eq(stages.id, input.stageId));
@@ -519,6 +520,9 @@ export async function saveBracketInPlace(game: GameSlug, input: SaveManualGraphI
   const existingIds = existing.map((m) => m.id);
   const seedRows = existingIds.length > 0 ? await db.select().from(matchSeeds).where(inArray(matchSeeds.matchId, existingIds)) : [];
   const edgeRows = existingIds.length > 0 ? await db.select().from(bracketEdges).where(inArray(bracketEdges.fromMatchId, existingIds)) : [];
+
+  const entrantRows = await db.select({ id: entrants.id }).from(entrants).where(eq(entrants.tournamentId, stage.tournamentId));
+  const knownEntrantIds = new Set(entrantRows.map((e) => e.id));
 
   const existingById = new Map(existing.map((m) => [String(m.id), m]));
   const keptIds = new Set<string>();
@@ -589,13 +593,12 @@ export async function saveBracketInPlace(game: GameSlug, input: SaveManualGraphI
         const oldEdge = edgeRows.find((e) => e.toMatchId === row.id && e.toSlot === slot);
         const newEdge = input.edges.find((e) => e.toMatchId === m.id && e.toSlot === slot);
         const oldSeed = seedRows.find((s) => s.matchId === row.id && s.slot === slot && (s.sourceType === "seed" || s.sourceType === "bye"));
-        const prev: EditorSlotSource = oldEdge
-          ? { type: "edge" }
-          : oldSeed?.sourceType === "bye"
-            ? { type: "bye" }
-            : oldSeed
-              ? { type: "entrant", entrantId: (oldSeed.sourceRef as { seed: number }).seed }
-              : { type: "unset" };
+        const prev = editorSlotSource({
+          fedByEdge: oldEdge !== undefined,
+          seed: seedRows.find((s) => s.matchId === row.id && s.slot === slot),
+          entrantId: slot === "a" ? row.entrantAId : row.entrantBId,
+          knownEntrantIds,
+        });
 
         const changed =
           prev.type !== next.type ||

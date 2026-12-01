@@ -13,7 +13,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { SquarePenIcon, CalendarClockIcon, Trash2Icon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SearchablePicker } from "@/components/admin/searchable-picker";
 import type { EditorSlotSource } from "@/actions/admin-bracket-editor";
 import { useDisplayTimezone } from "@/lib/site-settings";
 
@@ -37,11 +37,12 @@ export type MatchNodeData = {
   scheduledAt: string | null;
 };
 
-const ENTRANT_UNSET = "unset";
 const ENTRANT_BYE = "bye";
 
 function SlotRow({ slot, source, label, entrantOptions, onSetSlot, readOnly }: { slot: "a" | "b"; source: EditorSlotSource; label: string; entrantOptions: MatchNodeData["entrantOptions"]; onSetSlot: MatchNodeData["onSetSlot"]; readOnly: boolean }) {
   const t = useTranslations("admin.tournaments.editor");
+  const tEntrants = useTranslations("admin.tournaments.entrants");
+  const tMatches = useTranslations("admin.tournaments.matches");
 
   if (source.type === "edge") {
     return <div className="truncate rounded bg-muted px-2 py-1 text-xs text-muted-foreground">{label}</div>;
@@ -50,39 +51,32 @@ function SlotRow({ slot, source, label, entrantOptions, onSetSlot, readOnly }: {
   if (readOnly) {
     return (
       <div className="truncate rounded bg-muted px-2 py-1 text-xs">
-        {source.type === "bye" ? t("byeLabel") : source.type === "entrant" ? label : t("tbdLabel")}
+        {source.type === "bye" ? t("byeLabel") : label}
       </div>
     );
   }
 
-  const value = source.type === "entrant" ? String(source.entrantId) : source.type === "bye" ? ENTRANT_BYE : ENTRANT_UNSET;
-  const items: Record<string, string> = { [ENTRANT_UNSET]: t("tbdLabel"), [ENTRANT_BYE]: t("byeLabel"), ...Object.fromEntries(entrantOptions.map((e) => [String(e.id), e.displayName])) };
+  const options = [
+    { id: ENTRANT_BYE, label: t("byeLabel") },
+    ...entrantOptions.map((e) => ({ id: String(e.id), label: e.seed !== null ? `#${e.seed} ${e.displayName}` : e.displayName })),
+  ];
 
   return (
-    <Select
-      items={items}
-      value={value}
-      onValueChange={(v) => {
-        if (!v) return;
-        if (v === ENTRANT_UNSET) onSetSlot(slot, { type: "unset" });
-        else if (v === ENTRANT_BYE) onSetSlot(slot, { type: "bye" });
-        else onSetSlot(slot, { type: "entrant", entrantId: Number(v) });
+    <SearchablePicker
+      value={source.type === "entrant" ? String(source.entrantId) : source.type === "bye" ? ENTRANT_BYE : null}
+      options={options}
+      onChange={(id) => {
+        if (id === null) onSetSlot(slot, { type: "unset" });
+        else if (id === ENTRANT_BYE) onSetSlot(slot, { type: "bye" });
+        else onSetSlot(slot, { type: "entrant", entrantId: Number(id) });
       }}
-    >
-      <SelectTrigger className="nodrag nopan h-7 w-full text-xs">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value={ENTRANT_UNSET}>{t("tbdLabel")}</SelectItem>
-        <SelectItem value={ENTRANT_BYE}>{t("byeLabel")}</SelectItem>
-        {entrantOptions.map((e) => (
-          <SelectItem key={e.id} value={String(e.id)}>
-            {e.seed !== null ? `#${e.seed} ` : ""}
-            {e.displayName}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+      placeholder={t("tbdLabel")}
+      noneLabel={t("tbdLabel")}
+      searchPlaceholder={tEntrants("fieldTeamSearchPlaceholder")}
+      noResultsLabel={tEntrants("fieldTeamNoResults")}
+      ariaLabel={tMatches(slot === "a" ? "columnEntrantA" : "columnEntrantB")}
+      className="nodrag nopan h-7 text-xs"
+    />
   );
 }
 

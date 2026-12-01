@@ -158,6 +158,19 @@ export function parseMapTemplates(wikicode: string): Map<number, WikicodeMapInfo
   return result;
 }
 
+/** The first Riot match id given to several of the first `mapCount` maps, null when each is used once. */
+export function findRepeatedMatchId(maps: Map<number, WikicodeMapInfo>, mapCount: number): { matchId: string; orders: number[] } | null {
+  const ordersById = new Map<string, number[]>();
+  for (const [order, { apiMatchId }] of maps) {
+    if (apiMatchId === null || order > mapCount) continue;
+    ordersById.set(apiMatchId, [...(ordersById.get(apiMatchId) ?? []), order]);
+  }
+  for (const [matchId, orders] of ordersById) {
+    if (orders.length > 1) return { matchId, orders };
+  }
+  return null;
+}
+
 /** Returns the full `{{...}}` template starting at `start` (which must point at its opening braces). */
 function templateAt(wikicode: string, start: number): string {
   let depth = 0;

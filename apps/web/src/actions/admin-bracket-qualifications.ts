@@ -16,7 +16,8 @@ import { eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
-import { searchQualificationDestinationContainers as searchDestinationContainersQuery, type QualificationContainerSearchResult } from "@/lib/admin-bracket-qualifications";
+import { getAdminQualificationRules, type AdminQualificationRule } from "@/lib/admin-bracket-qualifications";
+import { listTournamentContainerOptions, type AdminContainerOption } from "@/lib/admin-tournament-detail";
 import { resolveContainerRankQualifications, resolveContainerMatchQualifications } from "@/lib/bracket/qualification-resolution";
 import type { Tx } from "@/lib/bracket/repository";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -25,9 +26,17 @@ async function requireTournamentsActor(game: GameSlug): Promise<void> {
   await requireActorPermission(PERMISSIONS.tournamentsManage, game);
 }
 
-export async function searchQualificationDestinationContainers(game: GameSlug, query: string): Promise<QualificationContainerSearchResult[]> {
+/** The phases (containers) a rule can advance into, once its destination tournament is chosen. */
+export async function listQualificationDestinationContainers(game: GameSlug, tournamentId: number): Promise<AdminContainerOption[]> {
   await requireActorPermission(PERMISSIONS.tournamentsView, game);
-  return searchDestinationContainersQuery(game, query);
+  if (!Number.isInteger(tournamentId)) return [];
+  return listTournamentContainerOptions(game, tournamentId);
+}
+
+export async function listQualificationRules(game: GameSlug, tournamentId: number): Promise<AdminQualificationRule[]> {
+  await requireActorPermission(PERMISSIONS.tournamentsView, game);
+  if (!Number.isInteger(tournamentId)) return [];
+  return getAdminQualificationRules(game, tournamentId);
 }
 
 export type QualificationRuleField =
@@ -36,6 +45,7 @@ export type QualificationRuleField =
   | "rankTo"
   | "sourceMatchId"
   | "outcome"
+  | "destinationTournamentId"
   | "destinationContainerId"
   | "placement"
   | "placementLabel"
@@ -54,6 +64,7 @@ export type QualificationRuleInput = {
   sourceMatchId: number | null;
   outcome: "winner" | "loser" | null;
   destinationKind: "container" | "placement";
+  destinationTournamentId: number | null;
   destinationContainerId: number | null;
   placement: string;
   placementLabel: string;
@@ -76,6 +87,12 @@ type ValidatedRule = {
   cashPrizeAmount: string | null;
   cashPrizeCurrency: string | null;
 };
+
+/** Two rules with the same source and destination are the same rule. */
+function ruleKey(rule: Pick<ValidatedRule, "sourceContainerId" | "rankFrom" | "rankTo" | "sourceMatchId" | "outcome" | "destinationContainerId" | "placement">): string {
+  const { sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationContainerId, placement } = rule;
+  return JSON.stringify([sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationContainerId, placement]);
+}
 
 async function validateRule(game: GameSlug, input: QualificationRuleInput): Promise<{ fieldErrors: QualificationRuleFieldErrors } | { value: ValidatedRule }> {
   const { stageContainers, matches } = gameTables(game);
@@ -133,13 +150,29 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
   let cashPrizeCurrency: string | null = null;
 
   if (input.destinationKind === "container") {
+    const { tournaments, stages } = gameTables(game);
+    let destinationTournamentFound = false;
+    if (input.destinationTournamentId === null) {
+      fieldErrors.destinationTournamentId = "required";
+    } else {
+      const [tournament] = await db.select({ id: tournaments.id }).from(tournaments).where(eq(tournaments.id, input.destinationTournamentId));
+      if (!tournament) fieldErrors.destinationTournamentId = "notFound";
+      else destinationTournamentFound = true;
+    }
+
     if (input.destinationContainerId === null) {
       fieldErrors.destinationContainerId = "required";
     } else if (sourceContainerIdForSelfCheck !== null && input.destinationContainerId === sourceContainerIdForSelfCheck) {
       fieldErrors.destinationContainerId = "selfQualification";
-    } else {
-      const [dest] = await db.select().from(stageContainers).where(eq(stageContainers.id, input.destinationContainerId));
+    } else if (destinationTournamentFound && input.destinationTournamentId !== null) {
+      const [dest] = await db
+        .select({ id: stageContainers.id, containerType: stageContainers.containerType, tournamentId: stages.tournamentId })
+        .from(stageContainers)
+        .innerJoin(stages, eq(stages.id, stageContainers.stageId))
+        .where(eq(stageContainers.id, input.destinationContainerId));
       if (!dest) fieldErrors.destinationContainerId = "notFound";
+      else if (dest.tournamentId !== input.destinationTournamentId) fieldErrors.destinationContainerId = "notInTournament";
+      else if (dest.containerType === "set") fieldErrors.destinationContainerId = "invalid";
       else destinationContainerId = dest.id;
     }
   } else {
@@ -211,6 +244,7 @@ async function resolveIfSourceAlreadyDecided(game: GameSlug, tx: Tx, value: { so
   }
 }
 
+/** Creates one rule. A rule identical to an existing one is refused. */
 export async function createQualificationRule(game: GameSlug, input: QualificationRuleInput): Promise<QualificationRuleResult> {
   const { stageQualifications } = gameTables(game);
   await requireTournamentsActor(game);
@@ -218,11 +252,16 @@ export async function createQualificationRule(game: GameSlug, input: Qualificati
   const validated = await validateRule(game, input);
   if ("fieldErrors" in validated) return { ok: false, fieldErrors: validated.fieldErrors };
 
-  return db.transaction(async (tx) => {
-    const [row] = await tx.insert(stageQualifications).values(validated.value).returning({ id: stageQualifications.id });
+  const existingRules = await db.select().from(stageQualifications);
+  const key = ruleKey(validated.value);
+  if (existingRules.some((rule) => ruleKey(rule) === key)) return { ok: false, fieldErrors: { general: "duplicate" } };
+
+  const id = await db.transaction(async (tx) => {
+    const [created] = await tx.insert(stageQualifications).values(validated.value).returning({ id: stageQualifications.id });
     await resolveIfSourceAlreadyDecided(game, tx, validated.value);
-    return { ok: true, id: row!.id };
+    return created!.id;
   });
+  return { ok: true, id };
 }
 
 export async function updateQualificationRule(game: GameSlug, id: number, input: QualificationRuleInput): Promise<QualificationRuleResult> {

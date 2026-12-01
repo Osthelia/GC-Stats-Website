@@ -27,6 +27,7 @@ type GamePrefix = "val" | "lol";
 function valPersonColumns() {
   return {
     valId: text("val_id").unique(), // Riot puuid, null for people who never played competitively
+    // No longer used, the esports accounts are rows of `val_person_esports_accounts`. To drop in a later release.
     esportsValId: text("esports_val_id").unique(),
     vlrId: integer("vlr_id"),
   };
@@ -288,7 +289,10 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
     displayOrder: integer("display_order").notNull().default(0),
     // Liquipedia bracket template (`Bracket/8U4L2DSL1D`) this container is drawn with.
     liquipediaBracketTemplate: text("liquipedia_bracket_template"),
+    // Sets only: which Riot client serves their games, empty until the first one is imported.
+    riotClient: text("riot_client").$type<"esports" | "region">(),
   }, (t) => [
+    check(`${p}_stage_containers_riot_client_check`, sql`${t.riotClient} IS NULL OR ${t.riotClient} IN ('esports', 'region')`),
     index(`${p}_stage_containers_stage_id_idx`).on(t.stageId),
     index(`${p}_stage_containers_parent_id_idx`).on(t.parentId),
   ]);
@@ -955,7 +959,41 @@ export function defineValorantTables(g: GameTables) {
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   });
 
-  return { maps, mapRoundsRaw, mapRoundKillsRaw, mapRoundDamagesRaw, mapRoundAliveStatesRaw, mapRoundPlayerPositionsRaw, mapRoundPlayerLoadoutsRaw, mapPlayerStats, mapTeamRoundSummary, matchVetos, tournamentVetoSettings, matchVetoSessions };
+  // Accounts of the esports Riot client. A player has several, their PUUID can change over time.
+  const personEsportsAccounts = pgTable("val_person_esports_accounts", {
+    puuid: text("puuid").primaryKey(),
+    personId: bigint("person_id", { mode: "number" }).notNull().references(() => sharedPeople.id, { onDelete: "cascade" }),
+    gameName: text("game_name"), // last known, null until the account is seen in a game
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }), // start of the latest game played with the account
+    checkedAt: timestamp("checked_at", { withTimezone: true }), // last lookup of the game name on the account API
+  }, (t) => [
+    index("val_person_esports_accounts_person_id_idx").on(t.personId),
+  ]);
+
+  // Custom games seen in the matchlist of an account. Riot only returns the latest games, this keeps the older ones findable.
+  const riotMatchlistEntries = pgTable("val_riot_matchlist_entries", {
+    region: text("region").notNull(), // relay region the list was read on
+    puuid: text("puuid").notNull(),
+    apiMatchId: text("api_match_id").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull(),
+  }, (t) => [
+    primaryKey({ columns: [t.region, t.puuid, t.apiMatchId] }),
+  ]);
+
+  // Games the auto fetch found for a map without being able to import them on its own.
+  const mapFetchCandidates = pgTable("val_map_fetch_candidates", {
+    mapId: bigint("map_id", { mode: "number" }).notNull().references(() => maps.id, { onDelete: "cascade" }),
+    apiMatchId: text("api_match_id").notNull(),
+    status: text("status").$type<"review" | "ignored" | "dismissed">().notNull(),
+    checks: jsonb("checks").notNull().default([]), // [{id, passed, ...}], see lib/auto-fetch/checks.ts
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  }, (t) => [
+    primaryKey({ columns: [t.mapId, t.apiMatchId] }),
+    check("val_map_fetch_candidates_status_check", sql`${t.status} IN ('review', 'ignored', 'dismissed')`),
+  ]);
+
+  return { mapFetchCandidates, maps, mapRoundsRaw, mapRoundKillsRaw, mapRoundDamagesRaw, mapRoundAliveStatesRaw, mapRoundPlayerPositionsRaw, mapRoundPlayerLoadoutsRaw, mapPlayerStats, mapTeamRoundSummary, matchVetos, tournamentVetoSettings, matchVetoSessions, personEsportsAccounts, riotMatchlistEntries };
 }
 
 export type ValorantOnlyTables = ReturnType<typeof defineValorantTables>;
@@ -1271,6 +1309,9 @@ export const valMapTeamRoundSummary = valorantOnly.mapTeamRoundSummary;
 export const valMatchVetos = valorantOnly.matchVetos;
 export const valTournamentVetoSettings = valorantOnly.tournamentVetoSettings;
 export const valMatchVetoSessions = valorantOnly.matchVetoSessions;
+export const valPersonEsportsAccounts = valorantOnly.personEsportsAccounts;
+export const valMapFetchCandidates = valorantOnly.mapFetchCandidates;
+export const valRiotMatchlistEntries = valorantOnly.riotMatchlistEntries;
 export const lolTeams = lol.teams;
 export const lolLiquipediaTeamNames = lol.liquipediaTeamNames;
 export const lolTeamNameHistory = lol.teamNameHistory;

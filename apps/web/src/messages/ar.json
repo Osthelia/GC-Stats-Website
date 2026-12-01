@@ -2742,7 +2742,12 @@
         "aliasesRemove": "إزالة",
         "sectionIdentifiers": "المعرّفات",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "Riot ID للرياضات الإلكترونية",
+        "fieldEsportsPuuids": "معرفات PUUID للرياضات الإلكترونية",
+        "esportsPuuidsHint": "يمكن للاعب أن يمتلك عدة حسابات للرياضات الإلكترونية. تضاف هنا الحسابات التي يتم العثور عليها أثناء جلب الخرائط.",
+        "esportsPuuidsPlaceholder": "الصق معرف PUUID",
+        "esportsPuuidsAdd": "إضافة",
+        "esportsPuuidsEmpty": "لا يوجد PUUID للرياضات الإلكترونية.",
+        "esportsPuuidsRemove": "إزالة",
         "sectionLinkedAccount": "الحساب المرتبط",
         "linkedAccountNone": "لا يوجد حساب مرتبط.",
         "linkedAccountUnlink": "إلغاء الربط",
@@ -2803,6 +2808,8 @@
           "manager": "مدير"
         },
         "error": {
+          "puuidInvalid": "{puuid} ليس معرف PUUID صالحا (بدون مسافات، 255 حرفا كحد أقصى).",
+          "puuidTaken": "{puuid} مرتبط بالفعل بـ {handle}.",
           "required": "هذا الحقل مطلوب.",
           "tooLong": "هذا الحقل طويل جدًا.",
           "invalid": "قيمة غير صالحة.",
@@ -3924,6 +3931,11 @@
         "setUpdateSuccess": "تمت إعادة تسمية المجموعة.",
         "fieldParentSet": "مجموعة",
         "parentSetNone": "بدون (جذر المرحلة)",
+        "fieldRiotClient": "عميل Riot",
+        "fieldRiotClientHint": "خوادم Riot التي تستضيف مباريات هذه المجموعة. تملؤه أول مباراة مستوردة.",
+        "riotClientUnset": "غير محدد",
+        "riotClientEsports": "الرياضات الإلكترونية",
+        "riotClientRegion": "منطقة البطولة",
         "fieldParentSetHint": "تُعرض حاويات المجموعة معًا تحت اسمها.",
         "deleteSetTitle": "حذف المجموعة",
         "deleteSetConfirm": "هل تريد حذف المجموعة «{name}» نهائيًا مع كل محتوياتها (الحاويات والمباريات)؟",
@@ -4105,28 +4117,17 @@
         "matchLabelFallback": "الجولة {round}",
         "destinationContainer": "يتأهل إلى {container} ({stage}، {tournament})",
         "destinationPlacement": "المركز {placement} · {label}",
-        "create": {
-          "title": "قاعدة تأهل جديدة",
-          "description": "اختر ما يحسم القاعدة (نطاق مراكز في مجموعة، أو نتيجة مباراة)، ثم ما تمنحه."
-        },
-        "edit": {
-          "title": "تعديل قاعدة التأهل",
-          "description": "يؤدي تغيير المصدر أو الوجهة إلى إعادة تقييم هذه القاعدة في المرة القادمة التي تحسمها فيها الشجرة."
+        "bulk": {
+          "sourcePlaceholder": "اختر مجموعة أو نتيجة مباراة",
+          "sourceSearch": "ابحث عن مجموعة أو مباراة",
+          "groupOption": "ترتيب {container} ({stage})"
         },
         "sectionSource": "المصدر",
-        "fieldSourceKind": "نوع المصدر",
-        "sourceKindRank": "نطاق مراكز في مجموعة",
-        "sourceKindMatch": "نتيجة مباراة محددة",
-        "fieldSourceContainer": "المجموعة",
-        "fieldSourceContainerPlaceholder": "اختر مجموعة",
         "fieldRankFrom": "من المركز",
         "fieldRankTo": "إلى المركز",
-        "fieldSourceMatch": "المباراة",
-        "fieldSourceMatchPlaceholder": "اختر مباراة",
         "fieldOutcome": "النتيجة",
         "outcomeWinner": "الفائز",
         "outcomeLoser": "الخاسر",
-        "sectionDestination": "الوجهة",
         "fieldDestinationKind": "نوع الوجهة",
         "destinationKindContainer": "يتأهل إلى حاوية أخرى",
         "destinationKindPlacement": "مركز نهائي",
@@ -4143,18 +4144,32 @@
         "save": "حفظ",
         "saving": "جارٍ الحفظ…",
         "saveSuccess": "تم حفظ قاعدة التأهل.",
-        "noContainersNotice": "لا توجد مجموعة متاحة بعد في هذه البطولة.",
-        "noMatchesNotice": "لا توجد مباراة متاحة بعد في هذه البطولة.",
         "noResultsLabel": "لا نتائج.",
         "error": {
+          "duplicate": "هذه القاعدة موجودة بالفعل في القائمة.",
+          "tooManyRows": "{max} قاعدة كحد أقصى في المرة الواحدة.",
+          "empty": "أضف قاعدة واحدة على الأقل.",
+          "invalidRows": "بعض القواعد تحتاج إلى تصحيح، لم يحفظ أي شيء.",
           "required": "هذا الحقل مطلوب.",
           "invalid": "قيمة غير صالحة.",
           "notFound": "غير موجود.",
           "mustBeGroupContainer": "المجموعة وحدها (سويسرية أو دوري) تملك ترتيبًا: اختر مجموعة، أو اجعل المصدر نتيجة مباراة.",
           "mustBeAfterRankFrom": "يجب أن يكون أكبر من المركز الابتدائي أو مساويًا له.",
           "selfQualification": "لا يمكن لقاعدة أن تعيد مصدرها إلى نفسه.",
-          "tooLong": "طويل جدًا."
-        }
+          "tooLong": "طويل جدًا.",
+          "notInTournament": "هذه الحاوية لا تنتمي إلى البطولة المختارة.",
+          "formInvalid": "بعض الحقول تحتاج إلى تصحيح، لم يتم حفظ أي شيء."
+        },
+        "matchOption": "{label}: {a} ضد {b} ({container}، {stage})",
+        "formTitleCreate": "قاعدة جديدة",
+        "formTitleEdit": "تعديل القاعدة",
+        "addSuccess": "تمت إضافة قاعدة التأهل.",
+        "fieldDestinationTournament": "البطولة الوجهة",
+        "fieldDestinationTournamentPlaceholder": "ابحث عن بطولة بالاسم أو المعرف",
+        "fieldDestinationTournamentSearch": "اسم البطولة أو معرفها",
+        "fieldDestinationContainerNeedsTournament": "اختر بطولة أولاً",
+        "fieldDestinationContainerSearch": "ابحث عن مرحلة أو حاوية",
+        "loadingContainers": "جارٍ تحميل المراحل…"
       },
       "finalStandings": {
         "heading": "الترتيب النهائي",
@@ -4353,6 +4368,7 @@
           "notEnoughEntrantsTriple": "يتطلب الإقصاء الثلاثي 3 خانات على الأقل.",
           "gslRequiresFour": "تتطلب مجموعة GSL أربع خانات بالضبط.",
           "invalidBestOf": "يجب أن يكون عدد الخرائط عددًا صحيحًا موجبًا.",
+          "invalidPosition": "موضع غير صالح.",
           "invalidRound": "جولة غير صالحة.",
           "containerNotFound": "الحاوية غير موجودة.",
           "matchNotEmpty": "تحتوي هذه الخانة على مباراة بالفعل، أعدها إلى القائمة أولًا."
@@ -4459,6 +4475,7 @@
             "empty": "لم يُعثر على فيتو في هذا الـ wikicode (كتلة '{{MapVeto}}' مفقودة أو فارغة).",
             "unknownMap": "يشير الـ wikicode إلى خريطة ليست ضمن مجموعة خرائط VALORANT الحالية.",
             "duplicateMatchId": "أحد معرّفات مباريات Riot المستوردة مستخدم بالفعل في خريطة أخرى.",
+            "repeatedMatchId": "معرّف مباراة Riot {matchId} مستخدم في عدة خرائط ({maps}). تحتاج كل خريطة إلى معرّف خاص بها.",
             "invalidResolution": "اختيار غير صالح لتعارض Liquipedia."
           },
           "liquipediaHint": "يُحفظ الخصمان (opponent1 وopponent2) أيضًا كأسماء Liquipedia للفريقين.",
@@ -4568,6 +4585,62 @@
             "bo1DeciderSameTeam": "في BO1، يُنسب الـ Decider إلى الفريق نفسه الذي يختار جانبه."
           }
         },
+        "gameSearch": {
+          "title": "البحث عن اللعبة",
+          "description": "اختر لاعباً لعرض مبارياته المخصصة على هذه الخريطة، ثم حدد المباراة الصحيحة.",
+          "loading": "جارٍ التحميل",
+          "noSuggestion": "لا يوجد لاعب معروف لهذا الفريق.",
+          "noAccountHint": "لا يوجد حساب Riot مرتبط بهذا اللاعب.",
+          "playedLastGame": "شارك في آخر مباراة للفريق",
+          "otherPlayer": "لاعب آخر",
+          "personPlaceholder": "اختر ملفاً شخصياً",
+          "personSearchPlaceholder": "ابحث عن لاعب",
+          "personNoResults": "لم يتم العثور على لاعب",
+          "gameName": "اسم اللعبة",
+          "tagLine": "الوسم",
+          "search": "بحث",
+          "alreadyUsed": "مستخدمة من قبل",
+          "use": "استخدام هذه المباراة",
+          "acs": "ACS",
+          "kills": "القتلات",
+          "deaths": "الوفيات",
+          "assists": "المساعدات",
+          "unreadable": "{count, plural, one {تعذرت قراءة مباراة واحدة.} other {تعذرت قراءة # مباريات.}}",
+          "noGames": "لم يتم العثور على مباراة مخصصة.",
+          "noGamesOnMap": "لا توجد مباراة على هذه الخريطة ضمن المباريات التي تم فحصها.",
+          "matchDay": "يوم المباراة",
+          "otherGames": "مباريات أخرى",
+          "searchAll": "البحث لدى جميع اللاعبين المقترحين",
+          "historyStartsAt": "لا يعود سجل هذا الحساب إلا إلى {date}، قد تكون المباراة غير موجودة. جرّب لاعباً آخر.",
+          "historyLimited": "{count} من أصل {total} لاعبين يبدأ سجلهم بعد المباراة، قد تكون المباراة غير موجودة لديهم.",
+          "incomplete": "تعذرت قراءة بعض السجلات، قد تكون القائمة غير مكتملة.",
+          "loadMore": "عرض المزيد",
+          "close": "إغلاق",
+          "color": {
+            "Blue": "أزرق",
+            "Red": "أحمر"
+          },
+          "error": {
+            "mapNotFound": "هذه الخريطة لم تعد موجودة.",
+            "regionNotConfigured": "منطقة البطولة غير مهيأة لـ Riot.",
+            "noAccount": "لا يمكن البحث في أي حساب Riot لهذا اللاعب ضمن هذه المجموعة.",
+            "accountNotFound": "لا يوجد حساب بمعرّف Riot هذا.",
+            "rateLimited": "طلبات كثيرة جداً، حاول بعد قليل.",
+            "relay": "تعذر الوصول إلى Riot، حاول مرة أخرى.",
+            "unexpected": "حدث خطأ ما، حاول مرة أخرى.",
+            "noSuggestedAccount": "لا يمكن البحث في أي حساب Riot للاعبين المقترحين لهذه المجموعة."
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "أدخل اسم اللعبة.",
+              "invalid": "يتكون اسم اللعبة من 3 إلى 16 حرفاً، دون # أو /."
+            },
+            "tagLine": {
+              "required": "أدخل الوسم.",
+              "invalid": "يتكون الوسم من 3 إلى 5 أحرف أو أرقام."
+            }
+          }
+        },
         "maps": {
           "heading": "الخرائط",
           "description": "خرائط هذه المباراة، بشكل مستقل عن الفيتو. انقر على خريطة لتعديلها.",
@@ -4653,7 +4726,32 @@
           "personPickerNoResults": "لم يتم العثور على أي شخص.",
           "resolveAndRetry": "الحل وإعادة المحاولة",
           "teamColorAmbiguousTitle": "أي جانب هو الفريق A؟",
-          "teamColorAmbiguousDescription": "لا يوجد هنا أي حساب Riot مرتبط بأي من التشكيلتين بعد، لذا لا يمكن التمييز بين الجانبين تلقائيًا. اختر اللون الذي لعب بصفته الفريق A.",
+          "teamColorAmbiguousDescription": "لا يوجد عدد كاف من اللاعبين المعروفين لتحديد الطرفين تلقائياً. اختر اللون الذي لعب به الفريق أ.",
+          "searchButton": "البحث عن اللعبة",
+          "suggestions": {
+            "title": "تم العثور على مباراة، يرجى التحقق منها",
+            "description": "الجلب التلقائي غير متأكد منها. راجع النقاط غير المستوفاة ثم اجلب البيانات للتأكيد، أو استبعدها.",
+            "passed": "ناجح",
+            "failed": "فاشل",
+            "teamCounts": "الفريق أ: {a}، الفريق ب: {b}",
+            "use": "استخدام هذه المباراة",
+            "selected": "محددة",
+            "dismiss": "استبعاد",
+            "dismissing": "جارٍ الاستبعاد",
+            "dismissError": "لم يعد هذا الاقتراح موجوداً.",
+            "check": {
+              "searchPlayer": "عُثر عليها عبر لاعب موثوق",
+              "mapName": "الخريطة المتوقعة",
+              "gameType": "مباراة مخصصة قياسية",
+              "score": "نتيجة منطقية",
+              "rounds": "جولات منطقية تتضمن قتلات",
+              "knownPlayers": "جميع المشاركين معروفون",
+              "timing": "وقت البدء",
+              "players": "لاعبو الفريقين",
+              "fetch": "استيراد البيانات تلقائياً"
+            }
+          },
+          "teamColorSuggested": "مقترح",
           "selectAsTeamA": "هذا هو الفريق A",
           "mergeTitle": "دمج مقاطع المباراة",
           "mergeDescription": "يدمج من 2 إلى 5 معرّفات مباريات Riot (مباراة انقسمت بسبب إعادة اتصال) في معرّف اصطناعي واحد. نفّذ Fetch لهذه الخريطة بعد ذلك لجلب بياناتها.",

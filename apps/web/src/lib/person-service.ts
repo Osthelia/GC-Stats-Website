@@ -13,7 +13,7 @@
 
 import { and, eq, inArray, isNotNull, or, sql } from "drizzle-orm";
 import type { adminDb } from "@gc-stats/db/client";
-import { logos, sharedPeople, gameTables, lolGameEventsRaw, lolGameFramesRaw, lolGamePlayerStats, lolPersonAccounts, valorantTablesOf } from "@gc-stats/db";
+import { logos, sharedPeople, gameTables, lolGameEventsRaw, lolGameFramesRaw, lolGamePlayerStats, lolPersonAccounts, valPersonEsportsAccounts, valorantTablesOf } from "@gc-stats/db";
 import { GAMES, type GameSlug } from "@gc-stats/db/game";
 
 /** The client or transaction a write runs on. */
@@ -119,6 +119,12 @@ async function isPersonInUse(client: PersonWriteClient, game: GameSlug, personId
   return Boolean(position);
 }
 
+/** The table of the Riot accounts a person can have several of in this game. */
+export function riotAccountsTableOf(game: GameSlug) {
+  if (game === "lol") return lolPersonAccounts;
+  return game === "valorant" ? valPersonEsportsAccounts : null;
+}
+
 /** What the merge screen can move, and removing the person would delete or leave behind. */
 export type PersonRemainingData = { category: "teamHistory" | "organizations" | "production" | "news" | "logos" | "riotAccounts" | "linkedAccount"; count: number };
 
@@ -129,7 +135,8 @@ export async function listRemainingPersonData(client: PersonWriteClient, game: G
   const organizations = await client.select({ id: organizationMemberships.id }).from(organizationMemberships).where(eq(organizationMemberships.personId, personId));
   const credits = await client.select({ id: productionCredits.id }).from(productionCredits).where(eq(productionCredits.personId, personId));
   const news = await client.select({ id: newsRelations.id }).from(newsRelations).where(and(eq(newsRelations.relatableType, "person"), eq(newsRelations.relatableId, personId)));
-  const accounts = game === "lol" ? await client.select({ puuid: lolPersonAccounts.puuid }).from(lolPersonAccounts).where(eq(lolPersonAccounts.personId, personId)) : [];
+  const accountTable = riotAccountsTableOf(game);
+  const accounts = accountTable ? await client.select({ puuid: accountTable.puuid }).from(accountTable).where(eq(accountTable.personId, personId)) : [];
   // Logos and the linked account belong to the identity, they are only lost when it goes.
   const identityGoes = !(await hasProfileElsewhere(client, game, personId));
   const ownLogos = identityGoes
@@ -193,7 +200,8 @@ export async function removePersonFromGame(client: PersonWriteClient, game: Game
   await client.delete(liquipediaPersonNames).where(eq(liquipediaPersonNames.personId, personId));
   await client.delete(entrantMembers).where(eq(entrantMembers.personId, personId));
   await client.delete(matchPlayerPovs).where(eq(matchPlayerPovs.personId, personId));
-  if (game === "lol") await client.delete(lolPersonAccounts).where(eq(lolPersonAccounts.personId, personId));
+  const accountTable = riotAccountsTableOf(game);
+  if (accountTable) await client.delete(accountTable).where(eq(accountTable.personId, personId));
   await client.delete(personProfiles).where(eq(personProfiles.personId, personId));
 
   if (!(await hasProfileElsewhere(client, game, personId))) await client.delete(sharedPeople).where(eq(sharedPeople.id, personId));

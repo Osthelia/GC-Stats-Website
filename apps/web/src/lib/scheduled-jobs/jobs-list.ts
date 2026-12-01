@@ -27,6 +27,8 @@ import { dispatchWebhooks } from "./jobs/dispatch-webhooks";
 import { pruneWebhookLogs } from "./jobs/prune-webhook-logs";
 import { dispatchDiscordBot } from "./jobs/dispatch-discord-bot";
 import { rosterWatch } from "./jobs/roster-watch";
+import { refreshEsportsAccounts } from "./jobs/refresh-esports-accounts";
+import { autoFetchMaps } from "./jobs/auto-fetch-maps";
 import { isNoopSummary } from "./for-each-game";
 import { startCronCheckIn } from "./cron-monitor";
 import * as Sentry from "@sentry/nextjs";
@@ -50,6 +52,8 @@ export const jobs: ScheduledJob[] = [
   { name: "prune-webhook-logs", cron: "0 0 * * *", run: pruneWebhookLogs },
   { name: "dispatch-discord-bot", cron: "* * * * *", run: dispatchDiscordBot },
   { name: "roster-watch", cron: "0 6 * * *", run: rosterWatch },
+  { name: "refresh-esports-accounts", cron: "0 0 * * *", run: refreshEsportsAccounts },
+  { name: "auto-fetch-maps", cron: "* * * * *", run: autoFetchMaps },
 ];
 /** Runs every job matching this cron expression, sequentially, swallowing individual failures. Used by the /api/internal/cron route. */
 export async function runJobsForCron(cronExpr: string): Promise<void> {

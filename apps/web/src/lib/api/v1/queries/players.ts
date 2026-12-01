@@ -10,7 +10,7 @@
  */
 
 import { and, desc, eq, gte, ilike, inArray, lt, or, sql } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { gameTables, valorantTablesOf } from "@gc-stats/db";
 import { rangeLower, rangeUpper } from "@/lib/daterange";
 import { toApiPlayer, toApiTeam, type ApiPlayer, type ApiTeam } from "../entities";

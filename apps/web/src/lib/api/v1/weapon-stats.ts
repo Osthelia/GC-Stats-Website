@@ -10,7 +10,7 @@
  */
 
 import { and, eq, gte, inArray, lt, sql } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { gameTables, valorantTables, valorantTablesOf } from "@gc-stats/db";
 import { exclusiveUpperBound, type MapsFilter } from "./params";
 import { jsonObject } from "@/lib/stats-aggregate-sql";

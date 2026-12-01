@@ -10,7 +10,7 @@
  */
 
 import { asc, inArray } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
 import type { GameSlug } from "@gc-stats/db/game";
 

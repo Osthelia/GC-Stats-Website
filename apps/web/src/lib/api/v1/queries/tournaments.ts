@@ -10,7 +10,7 @@
  */
 
 import { and, asc, eq, ilike, inArray } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { gameTables, valorantTables } from "@gc-stats/db";
 import { escapeLike } from "../params";
 import { getLogoUrls, getLogoUrlsBatch, getLogoHistoryResponse, type ApiLogoUrls, type ApiLogoHistoryResponse } from "../logo-response";

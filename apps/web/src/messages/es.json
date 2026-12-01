@@ -2742,7 +2742,12 @@
         "aliasesRemove": "Quitar",
         "sectionIdentifiers": "Identificadores",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "Riot ID de esports",
+        "fieldEsportsPuuids": "PUUID de esports",
+        "esportsPuuidsHint": "Un jugador puede tener varias cuentas de esports. Las cuentas encontradas al obtener los mapas se añaden aquí.",
+        "esportsPuuidsPlaceholder": "Pega un PUUID",
+        "esportsPuuidsAdd": "Añadir",
+        "esportsPuuidsEmpty": "Ningún PUUID de esports.",
+        "esportsPuuidsRemove": "Quitar",
         "sectionLinkedAccount": "Cuenta vinculada",
         "linkedAccountNone": "Ninguna cuenta vinculada.",
         "linkedAccountUnlink": "Desvincular",
@@ -2803,6 +2808,8 @@
           "manager": "Manager"
         },
         "error": {
+          "puuidInvalid": "{puuid} no es un PUUID válido (sin espacios, 255 caracteres como máximo).",
+          "puuidTaken": "{puuid} ya pertenece a {handle}.",
           "required": "Este campo es obligatorio.",
           "tooLong": "Este campo es demasiado largo.",
           "invalid": "Valor no válido.",
@@ -3928,6 +3935,11 @@
         "setUpdateSuccess": "Conjunto renombrado.",
         "fieldParentSet": "Conjunto",
         "parentSetNone": "Ninguno (raíz del stage)",
+        "fieldRiotClient": "Cliente de Riot",
+        "fieldRiotClientHint": "Los servidores de Riot que alojan las partidas de este conjunto. El primer partido importado lo rellena.",
+        "riotClientUnset": "Sin definir",
+        "riotClientEsports": "Esports",
+        "riotClientRegion": "Región del torneo",
         "fieldParentSetHint": "Los contenedores de un conjunto se muestran juntos bajo su nombre.",
         "deleteSetTitle": "Eliminar conjunto",
         "deleteSetConfirm": "¿Eliminar definitivamente el conjunto «{name}» con todo su contenido (contenedores y partidos)?",
@@ -4093,7 +4105,7 @@
         "heading": "Reglas de clasificación",
         "subtitle": "Reglas que deciden quién avanza a dónde y quién termina en qué posición final. El bracket las aplica automáticamente en cuanto se decide el partido o el grupo de origen.",
         "listEmpty": "Aún no hay reglas de clasificación.",
-        "addButton": "Añadir una regla",
+        "addButton": "Añadir regla",
         "columnSource": "Origen",
         "columnDestination": "Destino",
         "columnResult": "Resultado resuelto",
@@ -4109,28 +4121,17 @@
         "matchLabelFallback": "ronda {round}",
         "destinationContainer": "Avanza a {container} ({stage}, {tournament})",
         "destinationPlacement": "Posición {placement} · {label}",
-        "create": {
-          "title": "Nueva regla de clasificación",
-          "description": "Elige qué decide la regla (un rango de puestos de un grupo o el resultado de un partido) y después lo que otorga."
-        },
-        "edit": {
-          "title": "Editar la regla de clasificación",
-          "description": "Cambiar el origen o el destino vuelve a evaluar esta regla la próxima vez que el bracket la resuelva."
+        "bulk": {
+          "sourcePlaceholder": "Elige un grupo o el resultado de un partido",
+          "sourceSearch": "Buscar un grupo o un partido",
+          "groupOption": "Clasificación de {container} ({stage})"
         },
         "sectionSource": "Origen",
-        "fieldSourceKind": "Tipo de origen",
-        "sourceKindRank": "Rango de puestos en un grupo",
-        "sourceKindMatch": "Resultado de un partido concreto",
-        "fieldSourceContainer": "Grupo",
-        "fieldSourceContainerPlaceholder": "Selecciona un grupo",
         "fieldRankFrom": "Desde el puesto",
         "fieldRankTo": "Hasta el puesto",
-        "fieldSourceMatch": "Partido",
-        "fieldSourceMatchPlaceholder": "Selecciona un partido",
         "fieldOutcome": "Resultado",
         "outcomeWinner": "Ganador",
         "outcomeLoser": "Perdedor",
-        "sectionDestination": "Destino",
         "fieldDestinationKind": "Tipo de destino",
         "destinationKindContainer": "Avanza a otro contenedor",
         "destinationKindPlacement": "Posición final",
@@ -4147,18 +4148,32 @@
         "save": "Guardar",
         "saving": "Guardando…",
         "saveSuccess": "Regla de clasificación guardada.",
-        "noContainersNotice": "Aún no hay ningún contenedor de tipo grupo en este torneo.",
-        "noMatchesNotice": "Aún no hay ningún partido en este torneo.",
         "noResultsLabel": "Sin resultados.",
         "error": {
+          "duplicate": "Esta regla ya está en la lista.",
+          "tooManyRows": "Máximo {max} reglas a la vez.",
+          "empty": "Añade al menos una regla.",
+          "invalidRows": "Hay reglas que corregir, no se guardó nada.",
           "required": "Este campo es obligatorio.",
           "invalid": "Valor no válido.",
           "notFound": "No encontrado.",
           "mustBeGroupContainer": "Solo un contenedor de tipo grupo (suizo o round robin) tiene clasificación por puestos, elige uno o cambia el origen a un resultado de partido.",
           "mustBeAfterRankFrom": "Debe ser mayor o igual que el puesto inicial.",
           "selfQualification": "Una regla no puede devolver su propio origen a sí mismo.",
-          "tooLong": "Demasiado largo."
-        }
+          "tooLong": "Demasiado largo.",
+          "notInTournament": "Este contenedor no pertenece al torneo seleccionado.",
+          "formInvalid": "Algunos campos necesitan una corrección, no se guardó nada."
+        },
+        "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
+        "formTitleCreate": "Nueva regla",
+        "formTitleEdit": "Editar regla",
+        "addSuccess": "Regla de clasificación añadida.",
+        "fieldDestinationTournament": "Torneo de destino",
+        "fieldDestinationTournamentPlaceholder": "Busca un torneo por nombre o ID",
+        "fieldDestinationTournamentSearch": "Nombre o ID del torneo",
+        "fieldDestinationContainerNeedsTournament": "Selecciona primero un torneo",
+        "fieldDestinationContainerSearch": "Busca una fase o contenedor",
+        "loadingContainers": "Cargando fases…"
       },
       "finalStandings": {
         "heading": "Clasificación final",
@@ -4357,6 +4372,7 @@
           "notEnoughEntrantsTriple": "La triple eliminación requiere al menos 3 plazas.",
           "gslRequiresFour": "Un grupo GSL requiere exactamente 4 plazas.",
           "invalidBestOf": "El número de partidas debe ser un entero positivo.",
+          "invalidPosition": "Posición no válida.",
           "invalidRound": "Ronda no válida.",
           "containerNotFound": "Contenedor no encontrado.",
           "matchNotEmpty": "Esta plaza ya contiene un partido, devuélvelo primero a la reserva."
@@ -4463,6 +4479,7 @@
             "empty": "No se ha encontrado ningún veto en este wikicode (bloque '{{MapVeto}}' ausente o vacío).",
             "unknownMap": "El wikicode hace referencia a un mapa que no está en el map pool actual de VALORANT.",
             "duplicateMatchId": "Uno de los ID de partido de Riot importados ya lo usa otro mapa.",
+            "repeatedMatchId": "El ID de partido de Riot {matchId} se usa en varios mapas ({maps}). Cada mapa necesita su propio ID.",
             "invalidResolution": "Elección no válida para el conflicto de Liquipedia."
           },
           "liquipediaHint": "Los rivales (opponent1, opponent2) también se guardan como nombres de Liquipedia de los equipos.",
@@ -4572,6 +4589,62 @@
             "bo1DeciderSameTeam": "En BO1, el decider se atribuye al mismo equipo que elige su lado."
           }
         },
+        "gameSearch": {
+          "title": "Buscar la partida",
+          "description": "Elige un jugador para ver sus partidas personalizadas en este mapa y selecciona la correcta.",
+          "loading": "Cargando",
+          "noSuggestion": "No hay jugadores conocidos para este equipo.",
+          "noAccountHint": "Este jugador no tiene ninguna cuenta de Riot vinculada.",
+          "playedLastGame": "Jugó la última partida del equipo",
+          "otherPlayer": "Otro jugador",
+          "personPlaceholder": "Elegir un perfil",
+          "personSearchPlaceholder": "Buscar un jugador",
+          "personNoResults": "No se encontró ningún jugador",
+          "gameName": "Nombre en el juego",
+          "tagLine": "Etiqueta",
+          "search": "Buscar",
+          "alreadyUsed": "Ya utilizada",
+          "use": "Usar esta partida",
+          "acs": "ACS",
+          "kills": "Bajas",
+          "deaths": "Muertes",
+          "assists": "Asistencias",
+          "unreadable": "{count, plural, one {No se pudo leer # partida.} other {No se pudieron leer # partidas.}}",
+          "noGames": "No se encontraron partidas personalizadas.",
+          "noGamesOnMap": "Ninguna partida en este mapa entre las consultadas.",
+          "matchDay": "Día del partido",
+          "otherGames": "Otras partidas",
+          "searchAll": "Buscar con todos los jugadores sugeridos",
+          "historyStartsAt": "El historial de esta cuenta solo llega hasta el {date}, puede que falte la partida. Prueba con otro jugador.",
+          "historyLimited": "{count} de {total} jugadores tienen un historial que empieza después del partido, puede que les falte la partida.",
+          "incomplete": "No se pudieron leer algunos historiales, la lista puede estar incompleta.",
+          "loadMore": "Cargar más",
+          "close": "Cerrar",
+          "color": {
+            "Blue": "Azul",
+            "Red": "Rojo"
+          },
+          "error": {
+            "mapNotFound": "Este mapa ya no existe.",
+            "regionNotConfigured": "La región del torneo no está configurada para Riot.",
+            "noAccount": "No se puede consultar ninguna cuenta de Riot de este jugador para este conjunto.",
+            "accountNotFound": "No se encontró ninguna cuenta con este Riot ID.",
+            "rateLimited": "Demasiadas solicitudes, inténtalo de nuevo en un momento.",
+            "relay": "No se pudo contactar con Riot, inténtalo de nuevo.",
+            "unexpected": "Algo salió mal, inténtalo de nuevo.",
+            "noSuggestedAccount": "No se puede consultar ninguna cuenta de Riot de los jugadores sugeridos para este conjunto."
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "Introduce el nombre en el juego.",
+              "invalid": "El nombre en el juego tiene de 3 a 16 caracteres, sin # ni /."
+            },
+            "tagLine": {
+              "required": "Introduce la etiqueta.",
+              "invalid": "La etiqueta tiene de 3 a 5 letras o dígitos."
+            }
+          }
+        },
         "maps": {
           "heading": "Mapas",
           "description": "Mapas de este partido, independientes del veto. Haz clic en un mapa para editarlo.",
@@ -4657,7 +4730,32 @@
           "personPickerNoResults": "No se ha encontrado ninguna persona.",
           "resolveAndRetry": "Resolver y reintentar",
           "teamColorAmbiguousTitle": "¿Qué lado es el equipo A?",
-          "teamColorAmbiguousDescription": "Ninguna cuenta de Riot de aquí está vinculada todavía a alguno de los dos rosters, así que el lado no se puede distinguir automáticamente. Elige qué color jugó como equipo A.",
+          "teamColorAmbiguousDescription": "No hay suficientes jugadores conocidos para distinguir los bandos automáticamente. Elige el color con el que jugó el equipo A.",
+          "searchButton": "Buscar partida",
+          "suggestions": {
+            "title": "Se encontró una partida, valídala",
+            "description": "La obtención automática tiene dudas. Revisa los puntos fallidos y obtén los datos para confirmar, o descártala.",
+            "passed": "Correcto",
+            "failed": "Fallido",
+            "teamCounts": "Equipo A: {a}, equipo B: {b}",
+            "use": "Usar esta partida",
+            "selected": "Seleccionada",
+            "dismiss": "Descartar",
+            "dismissing": "Descartando",
+            "dismissError": "Esta sugerencia ya no existe.",
+            "check": {
+              "searchPlayer": "Encontrada mediante un jugador fiable",
+              "mapName": "Mapa esperado",
+              "gameType": "Partida personalizada estándar",
+              "score": "Marcador coherente",
+              "rounds": "Rondas coherentes con bajas",
+              "knownPlayers": "Todos los participantes son conocidos",
+              "timing": "Hora de inicio",
+              "players": "Jugadores de ambos equipos",
+              "fetch": "Datos importados automáticamente"
+            }
+          },
+          "teamColorSuggested": "Sugerido",
           "selectAsTeamA": "Este es el equipo A",
           "mergeTitle": "Fusionar segmentos de partido",
           "mergeDescription": "Fusiona de 2 a 5 ID de partido de Riot (una partida dividida por una reconexión) en un único ID sintético. Haz Fetch de este mapa después para recuperar sus datos.",

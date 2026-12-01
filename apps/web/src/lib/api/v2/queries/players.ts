@@ -11,7 +11,7 @@
 
 import { and, asc, desc, eq, gte, ilike, inArray, isNotNull, lt, lte, notInArray, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { organizations, gameTables, valorantTables, valorantTablesOf } from "@gc-stats/db";
 import { isNewsPublishedCondition } from "@/lib/news-publish-condition";
 import { toApiTeamFromJoined, type ApiTeam } from "../../v1/entities";

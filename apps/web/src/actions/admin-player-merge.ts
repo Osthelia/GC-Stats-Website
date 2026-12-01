@@ -13,7 +13,7 @@
 "use server";
 
 import { logoGameClause } from "@/lib/admin-logos";
-import { ensureGameProfile, setPersonUser, removePersonFromGame, listRemainingPersonData, movePersonHiddenData, type PersonRemainingData } from "@/lib/person-service";
+import { ensureGameProfile, setPersonUser, removePersonFromGame, listRemainingPersonData, movePersonHiddenData, type PersonRemainingData, riotAccountsTableOf } from "@/lib/person-service";
 import { managesAGameOfPerson } from "@/lib/person-identity-access";
 import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 import { updateTag } from "next/cache";
@@ -22,7 +22,7 @@ import {
   logos,
   activityLog,
   sharedPeople,
-  PERMISSIONS, gameTables, leagueTablesOf, lolPersonAccounts, valorantTablesOf } from "@gc-stats/db";
+  PERMISSIONS, gameTables, leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
 import { MATCH_STATS_TAG } from "@/lib/cache-tags";
 import { rangeLower, closeRange } from "@/lib/daterange";
@@ -358,9 +358,10 @@ export async function mergePlayers(game: GameSlug, sourcePersonId: number, targe
         counts.linkedAccount = true;
       }
 
-      if (game === "lol" && selection.riotAccounts) {
+      const accountTable = riotAccountsTableOf(game);
+      if (accountTable && selection.riotAccounts) {
         // The PUUID is the key, so the accounts cannot collide: they change hands as they are.
-        const moved = await tx.update(lolPersonAccounts).set({ personId: targetPersonId }).where(eq(lolPersonAccounts.personId, sourcePersonId)).returning({ puuid: lolPersonAccounts.puuid });
+        const moved = await tx.update(accountTable).set({ personId: targetPersonId }).where(eq(accountTable.personId, sourcePersonId)).returning({ puuid: accountTable.puuid });
         counts.riotAccounts = moved.length;
       }
 

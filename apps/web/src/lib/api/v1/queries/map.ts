@@ -11,7 +11,7 @@
 
 import { asc, eq } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { gameTables, valorantTables, valorantTablesOf } from "@gc-stats/db";
 import { toApiTeamFromJoined } from "../entities";
 import { resolveEntrantTeamIds } from "../entrant-teams";

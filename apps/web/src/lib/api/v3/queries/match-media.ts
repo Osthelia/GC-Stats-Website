@@ -10,7 +10,7 @@
  */
 
 import { and, asc, eq, inArray, isNull, or } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { gameTables, organizations, seriesMapTableOf } from "@gc-stats/db";
 import type { GameSlug } from "@gc-stats/db/game";
 import { visiblePerson } from "@/lib/ghost-visibility";

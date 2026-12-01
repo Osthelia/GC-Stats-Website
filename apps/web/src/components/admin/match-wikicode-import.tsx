@@ -63,7 +63,7 @@ export function MatchWikicodeImport({ tournamentId, matchId, canManage }: { tour
         }
         setConflicts(null);
         // The League errors carry details, the Valorant ones are plain keys.
-        setError(isLeague ? leagueErrorText(result as Parameters<typeof leagueErrorText>[0]) : t(`error.${result.error}` as "error.required"));
+        setError(isLeague ? leagueErrorText(result as Parameters<typeof leagueErrorText>[0]) : t(`error.${result.error}` as "error.required", "values" in result ? result.values : undefined));
         return;
       }
       setConflicts(null);

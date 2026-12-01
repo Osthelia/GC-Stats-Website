@@ -23,6 +23,7 @@ import { fetchMapData as runFetchMapData } from "@/lib/map-fetch/fetch-map-data"
 import type { FetchMapResult } from "@/lib/map-fetch/types";
 import { mergeMatch, renewMatch, RIOT_RELAY_REGIONS, type RiotRelayError, type RiotRelayRegion } from "@/lib/riot-relay-client";
 import { resolveRiotRegion } from "@/lib/map-fetch/riot-region";
+import { findSetOfContainer } from "@/lib/map-fetch/set-riot-client";
 import { logActivity } from "@/lib/activity-log";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -51,7 +52,7 @@ async function loadMapRegionContext(game: GameSlug, mapId: number) {
   const { matches, stageContainers, stages, tournaments } = gameTables(game);
   const { maps } = valorantTablesOf(game);
   const [row] = await db
-    .select({ apiMatchId: maps.apiMatchId, tournamentRegion: tournaments.region })
+    .select({ apiMatchId: maps.apiMatchId, containerId: matches.containerId, tournamentRegion: tournaments.region })
     .from(maps)
     .innerJoin(matches, eq(matches.id, maps.matchId))
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
@@ -132,7 +133,8 @@ export async function renewMapData(game: GameSlug, mapId: number, apiMatchId?: s
   const region = resolveRiotRegion(row.tournamentRegion);
   if (!region) return { ok: false, error: { kind: "regionNotConfigured" } };
 
-  const result = await renewMatch(region, row.apiMatchId);
+  const set = await findSetOfContainer(game, row.containerId);
+  const result = await renewMatch(region, row.apiMatchId, { esportsFirst: set?.riotClient === "esports" });
   return result.ok ? { ok: true } : { ok: false, error: result.error };
 }
 

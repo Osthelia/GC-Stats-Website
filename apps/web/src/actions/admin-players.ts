@@ -24,6 +24,7 @@ import { normalizeRosterSource, validateRosterSource } from "@/lib/roster-source
 import { isRosterRoleOf } from "@/lib/roster-roles";
 import { areLanes, formatRiotId, isRiotCluster, parseRiotId } from "@gc-stats/lol-stats-engine";
 import { accountHolder, insertAccount, isAccountTaken } from "@/lib/lol-accounts";
+import { changeEsportsAccounts, findEsportsAccountHeldByOther, listEsportsPuuids } from "@/lib/val-esports-accounts";
 import { getLolAccountByRiotId, relayProblem } from "@/lib/lol-relay-client";
 import type { RiotErrorKind } from "@/lib/riot-errors";
 import { replaceEntryLanes } from "@/lib/roster-lanes";
@@ -61,17 +62,19 @@ export type PlayerProfileInput = {
   bio: string;
   vlrId: string;
   valId: string;
-  esportsValId: string;
+  esportsPuuids: string[];
+  /** The accounts the form was opened with, so one added meanwhile by a map fetch is not removed. */
+  loadedEsportsPuuids: string[];
   liquipediaLink: string;
   isActive: boolean;
   socials: Partial<Record<(typeof SOCIAL_KEYS)[number], string>>;
 };
 
-export type PlayerProfileField = "handle" | "countryCode" | "secondaryCountryCode" | "pronouns" | "vlrId" | "valId" | "esportsValId" | "liquipediaLink" | "bio";
+export type PlayerProfileField = "handle" | "countryCode" | "secondaryCountryCode" | "pronouns" | "vlrId" | "valId" | "esportsPuuids" | "liquipediaLink" | "bio";
 export type PlayerProfileFieldErrors = Partial<Record<PlayerProfileField, string>> & {
   socials?: Partial<Record<(typeof SOCIAL_KEYS)[number], string>>;
 };
-export type PlayerProfileResult = { ok: true } | { ok: false; fieldErrors: PlayerProfileFieldErrors };
+export type PlayerProfileResult = { ok: true } | { ok: false; fieldErrors: PlayerProfileFieldErrors; /** Values named by an error text. */ errorValues?: { puuid: string; handle?: string } };
 
 function isValidUrl(value: string): boolean {
   try {
@@ -121,11 +124,11 @@ export async function updatePlayerProfile(game: GameSlug, playerId: number, inpu
   if (liquipediaLink && !isValidUrl(liquipediaLink)) fieldErrors.liquipediaLink = "invalid";
 
   const valId = input.valId.trim();
-  const esportsValId = input.esportsValId.trim();
+  const esportsPuuids = [...new Set(input.esportsPuuids.map((puuid) => puuid.trim()).filter(Boolean))];
+  let errorValues: { puuid: string; handle?: string } | undefined;
 
   const hasRiotIds = game === "valorant";
   if (hasRiotIds && valId.length > 255) fieldErrors.valId = "tooLong";
-  if (hasRiotIds && esportsValId.length > 255) fieldErrors.esportsValId = "tooLong";
 
   const [existing] = await db.select().from(people).where(eq(people.id, playerId)).limit(1);
   if (!existing) return { ok: false, fieldErrors: { handle: "notFound" } };
@@ -137,9 +140,19 @@ export async function updatePlayerProfile(game: GameSlug, playerId: number, inpu
     const [taken] = await db.select({ id: people.id }).from(people).where(and(eq(people.valId, valId), ne(people.id, playerId))).limit(1);
     if (taken) fieldErrors.valId = "taken";
   }
-  if (hasRiotIds && !fieldErrors.esportsValId && esportsValId) {
-    const [taken] = await db.select({ id: people.id }).from(people).where(and(eq(people.esportsValId, esportsValId), ne(people.id, playerId))).limit(1);
-    if (taken) fieldErrors.esportsValId = "taken";
+  const currentPuuids = hasRiotIds ? await listEsportsPuuids(playerId) : [];
+  const addedPuuids = hasRiotIds ? esportsPuuids.filter((puuid) => !currentPuuids.includes(puuid)) : [];
+  const removedPuuids = hasRiotIds ? currentPuuids.filter((puuid) => input.loadedEsportsPuuids.includes(puuid) && !esportsPuuids.includes(puuid)) : [];
+  const invalidPuuid = addedPuuids.find((puuid) => puuid.length > 255 || /\s/.test(puuid));
+  if (invalidPuuid !== undefined) {
+    fieldErrors.esportsPuuids = "puuidInvalid";
+    errorValues = { puuid: invalidPuuid };
+  } else {
+    const held = await findEsportsAccountHeldByOther(addedPuuids, playerId);
+    if (held) {
+      fieldErrors.esportsPuuids = "puuidTaken";
+      errorValues = held;
+    }
   }
 
   const socials: Record<string, string> = {};
@@ -153,7 +166,7 @@ export async function updatePlayerProfile(game: GameSlug, playerId: number, inpu
   }
   if (Object.keys(socialErrors).length > 0) fieldErrors.socials = socialErrors;
 
-  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors, errorValues };
 
   const aliases = [...new Set(input.aliases.map((a) => a.trim()).filter(Boolean))];
 
@@ -171,16 +184,33 @@ export async function updatePlayerProfile(game: GameSlug, playerId: number, inpu
   const profileValues = {
     liquipediaLink: liquipediaLink || null,
     isActive: input.isActive,
-    ...(hasRiotIds ? { vlrId: vlrIdValue, valId: valId || null, esportsValId: esportsValId || null } : {}),
+    ...(hasRiotIds ? { vlrId: vlrIdValue, valId: valId || null } : {}),
   };
-  await db.transaction(async (tx) => {
-    await updatePersonIdentity(tx, playerId, identityValues);
-    await updatePersonProfile(tx, game, playerId, profileValues);
-    const changes = diffChanges(existing, { ...identityValues, ...profileValues });
-    if (Object.keys(changes).length > 0) {
-      await logActivity({ game, subject: "player", subjectId: playerId, event: "updated", description: `Updated player #${playerId} (${handle})`, actorUserId, changes }, tx);
+  class PuuidTakenError extends Error {
+    constructor(readonly puuid: string) {
+      super("PUUID claimed by another person");
     }
-  });
+  }
+  try {
+    await db.transaction(async (tx) => {
+      await updatePersonIdentity(tx, playerId, identityValues);
+      await updatePersonProfile(tx, game, playerId, profileValues);
+      const [claimedPuuid] = await changeEsportsAccounts(tx, playerId, addedPuuids, removedPuuids);
+      // Another person took the PUUID since the check above, nothing is saved
+      if (claimedPuuid !== undefined) throw new PuuidTakenError(claimedPuuid);
+      const nextPuuids = [...currentPuuids.filter((puuid) => !removedPuuids.includes(puuid)), ...addedPuuids];
+      const changes = diffChanges(
+        { ...existing, esportsPuuids: currentPuuids },
+        { ...identityValues, ...profileValues, ...(hasRiotIds ? { esportsPuuids: nextPuuids } : {}) }
+      );
+      if (Object.keys(changes).length > 0) {
+        await logActivity({ game, subject: "player", subjectId: playerId, event: "updated", description: `Updated player #${playerId} (${handle})`, actorUserId, changes }, tx);
+      }
+    });
+  } catch (error) {
+    if (error instanceof PuuidTakenError) return { ok: false, fieldErrors: { esportsPuuids: "puuidTaken" }, errorValues: { puuid: error.puuid } };
+    throw error;
+  }
   // Match scoreboards show the current handle.
   updateTag(MATCH_STATS_TAG);
 

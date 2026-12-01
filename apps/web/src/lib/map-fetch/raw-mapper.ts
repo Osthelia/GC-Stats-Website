@@ -37,7 +37,7 @@ const WIN_TYPE_BY_CODE: Record<string, string> = {
 };
 
 /** Stores Riot's own `roundResult` label ("Eliminated", "Bomb defused", ...) like V1 did (GameMapController: 'win_type' => $round['roundResult']). */
-function mapWinType(roundResult: string | undefined, roundResultCode: string | undefined): string {
+export function mapWinType(roundResult: string | undefined, roundResultCode: string | undefined): string {
   const label = roundResult?.trim();
   if (label) return label;
   const code = (roundResultCode ?? "").trim().toLowerCase();

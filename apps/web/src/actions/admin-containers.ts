@@ -37,6 +37,7 @@ export type ContainerField =
   | "maxRounds"
   | "matchScope"
   | "tiebreakers"
+  | "riotClient"
   | `points.${PointsField}`;
 export type ContainerFieldErrors = Partial<Record<ContainerField, string>>;
 export type ContainerResult = { ok: true; id: number } | { ok: false; fieldErrors: ContainerFieldErrors };
@@ -154,7 +155,7 @@ export async function createContainerSet(game: GameSlug, stageId: number, input:
   return { ok: true, id: created.id };
 }
 
-export async function renameContainerSet(game: GameSlug, id: number, stageId: number, input: { name: string }): Promise<ContainerResult> {
+export async function updateContainerSet(game: GameSlug, id: number, stageId: number, input: { name: string; riotClient: string | null }): Promise<ContainerResult> {
   await requireTournamentsActor(game);
   const { stageContainers } = gameTables(game);
 
@@ -166,9 +167,12 @@ export async function renameContainerSet(game: GameSlug, id: number, stageId: nu
   if (!existing) return { ok: false, fieldErrors: { name: "notFound" } };
 
   const fieldErrors = validateSetName(input.name);
+  const requestedClient = input.riotClient ?? null;
+  const riotClient = requestedClient === "esports" || requestedClient === "region" ? requestedClient : null;
+  if (requestedClient !== riotClient) fieldErrors.riotClient = "invalid";
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
-  await db.update(stageContainers).set({ name: input.name.trim() }).where(eq(stageContainers.id, id));
+  await db.update(stageContainers).set({ name: input.name.trim(), riotClient }).where(eq(stageContainers.id, id));
   return { ok: true, id };
 }
 

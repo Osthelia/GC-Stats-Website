@@ -10,7 +10,7 @@
  */
 
 import { and, asc, desc, eq, ilike, or, sql } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { organizations, gameTables, valorantTables } from "@gc-stats/db";
 import { isNewsPublishedCondition } from "@/lib/news-publish-condition";
 import { escapeLike } from "../../v1/params";

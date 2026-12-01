@@ -14,6 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SearchablePicker } from "@/components/admin/searchable-picker";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AdminSortableThClient } from "@/components/admin/admin-sortable-th-client";
 import { matchStatusBadgeClass } from "@/lib/status-colors";
@@ -58,6 +59,7 @@ function compare(a: PublicBracketMatch, b: PublicBracketMatch, col: SortCol): nu
  */
 export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId: number; matches: PublicBracketMatch[] }) {
   const t = useTranslations("admin.tournaments.matches");
+  const tEntrants = useTranslations("admin.tournaments.entrants");
   const locale = useLocale();
   const action = useBracketViewerMatchAction();
   const [sort, setSort] = useState<SortCol>("round");
@@ -103,7 +105,6 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
   }
 
   const statusItems: Record<string, string> = { [ANY]: t("filterStatusAny"), ...Object.fromEntries(MATCH_STATUSES.map((s) => [s, t(`status.${s}`)])) };
-  const teamItems: Record<string, string> = { [ANY]: t("filterTeamAny"), ...Object.fromEntries(teamOptions.map((name) => [name, name])) };
 
   return (
     <div className="flex flex-col gap-2">
@@ -121,18 +122,18 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
           </SelectContent>
         </Select>
 
-        <Select items={teamItems} value={teamFilter || ANY} onValueChange={(v) => setTeamFilter(v && v !== ANY ? v : "")}>
-          <SelectTrigger aria-label={t("filterTeamLabel")} className="w-48">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.entries(teamItems).map(([value, label]) => (
-              <SelectItem key={value} value={value}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="w-48">
+          <SearchablePicker
+            value={teamFilter || null}
+            options={teamOptions.map((name) => ({ id: name, label: name }))}
+            onChange={(name) => setTeamFilter(name ?? "")}
+            placeholder={t("filterTeamAny")}
+            noneLabel={t("filterTeamAny")}
+            searchPlaceholder={tEntrants("fieldTeamSearchPlaceholder")}
+            noResultsLabel={tEntrants("fieldTeamNoResults")}
+            ariaLabel={t("filterTeamLabel")}
+          />
+        </div>
 
         <Input
           type="number"

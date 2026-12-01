@@ -12,6 +12,7 @@
 import { sql, eq, or, and, desc, asc, exists, getViewSelectedFields } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { users, gameTables, leagueTablesOf, valorantTablesOf, lolPersonAccounts } from "@gc-stats/db";
+import { listEsportsPuuids } from "@/lib/val-esports-accounts";
 import { rangeLower, rangeUpper } from "@/lib/daterange";
 import { typoVariants } from "@/lib/search-typo";
 import { foldedIlike, qualifiedColumn } from "@/lib/db-search";
@@ -173,7 +174,7 @@ export type AdminPlayerProfile = {
   bio: string | null;
   vlrId: number | null;
   valId: string | null;
-  esportsValId: string | null;
+  esportsPuuids: string[];
   liquipediaLink: string | null;
   isActive: boolean;
   isGhost: boolean;
@@ -206,7 +207,7 @@ export async function getAdminPlayer(game: GameSlug, id: number): Promise<AdminP
     bio: row.person.bio,
     vlrId: row.person.vlrId,
     valId: row.person.valId,
-    esportsValId: row.person.esportsValId,
+    esportsPuuids: game === "valorant" ? await listEsportsPuuids(row.person.id) : [],
     liquipediaLink: row.person.liquipediaLink,
     isActive: row.person.isActive,
     isGhost: row.person.isGhost,

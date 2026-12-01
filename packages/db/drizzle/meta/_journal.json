@@ -610,6 +610,34 @@
       "when": 1795822249305,
       "tag": "0086_val_person_webhooks",
       "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1795863731983,
+      "tag": "0087_val_person_esports_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1795864078924,
+      "tag": "0088_val_riot_client",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1795864667505,
+      "tag": "0089_val_map_fetch_candidates",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1796066163997,
+      "tag": "0090_val_riot_matchlist_entries",
+      "breakpoints": true
     }
   ]
 }

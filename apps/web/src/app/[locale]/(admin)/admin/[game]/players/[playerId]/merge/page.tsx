@@ -13,6 +13,7 @@ import { PERMISSIONS } from "@gc-stats/db";
 import { Link } from "@/i18n/navigation";
 import { getAdminPlayer, getAdminPlayerTeamHistory } from "@/lib/admin-players";
 import { countPersonAccounts } from "@/lib/lol-accounts";
+import { countEsportsAccounts } from "@/lib/val-esports-accounts";
 import { getMergeablePlayerGameStats, getMergeablePlayerMapStats, getMergeablePlayerNews } from "@/lib/admin-player-merge";
 import { getPersonOrganizations } from "@/lib/person-organizations-data";
 import { getPersonProductionsPage } from "@/lib/production-credits-data";
@@ -56,7 +57,7 @@ export default async function AdminPlayerMergePage({
     getMergeablePlayerMapStats(game, id),
     getMergeablePlayerGameStats(game, id),
     targetId !== null && targetId !== id ? getPersonSummary(targetId) : Promise.resolve(null),
-    game === "lol" ? countPersonAccounts(id) : Promise.resolve(0),
+    game === "lol" ? countPersonAccounts(id) : game === "valorant" ? countEsportsAccounts(id) : Promise.resolve(0),
   ]);
   if (!player) notFound();
 

@@ -10,7 +10,7 @@
  */
 
 import { and, eq, inArray, isNotNull, or } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { valorantTables, gameTables } from "@gc-stats/db";
 import { toApiTeamFromJoined, type ApiTeam } from "../../v1/entities";
 import { getThemedLogoUrlsBatch, type ApiThemedLogoUrls } from "../../v1/logo-response";

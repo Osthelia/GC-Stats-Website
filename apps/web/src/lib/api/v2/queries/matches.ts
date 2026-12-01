@@ -11,7 +11,7 @@
 
 import { and, desc, eq, gte, lt, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
 import { exclusiveUpperBound } from "../../v1/params";
 import { toApiTeamFromJoined } from "../../v1/entities";

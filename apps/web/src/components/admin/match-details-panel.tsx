@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DateTimeInput } from "@/components/ui/datetime-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { EntrantSelect } from "@/components/admin/entrant-select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { FormField } from "@/components/admin/form-field";
@@ -134,7 +135,6 @@ export function MatchForm({
     });
   }
 
-  const entrantItems: Record<string, string> = { [ENTRANT_NONE]: t("entrantNone"), ...Object.fromEntries(entrants.map((e) => [String(e.id), e.displayName])) };
 
   return (
     <Card>
@@ -154,34 +154,26 @@ export function MatchForm({
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <FormField label={t("fieldEntrantA")} htmlFor="m-entrant-a" error={detailsErr("entrantAId")}>
-            <Select items={entrantItems} value={entrantAId} onValueChange={(v) => v && setEntrantAId(v)}>
-              <SelectTrigger id="m-entrant-a" className="w-full" disabled={locked || !canManage}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ENTRANT_NONE}>{t("entrantNone")}</SelectItem>
-                {entrants.map((e) => (
-                  <SelectItem key={e.id} value={String(e.id)}>
-                    {e.displayName}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <EntrantSelect
+              id="m-entrant-a"
+              value={entrantAId === ENTRANT_NONE ? null : Number(entrantAId)}
+              entrants={entrants}
+              onChange={(id) => setEntrantAId(id === null ? ENTRANT_NONE : String(id))}
+              noneLabel={t("entrantNone")}
+              disabled={locked || !canManage}
+              invalid={!!detailsErr("entrantAId")}
+            />
           </FormField>
           <FormField label={t("fieldEntrantB")} htmlFor="m-entrant-b" error={detailsErr("entrantBId")}>
-            <Select items={entrantItems} value={entrantBId} onValueChange={(v) => v && setEntrantBId(v)}>
-              <SelectTrigger id="m-entrant-b" className="w-full" disabled={locked || !canManage}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ENTRANT_NONE}>{t("entrantNone")}</SelectItem>
-                {entrants.map((e) => (
-                  <SelectItem key={e.id} value={String(e.id)}>
-                    {e.displayName}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <EntrantSelect
+              id="m-entrant-b"
+              value={entrantBId === ENTRANT_NONE ? null : Number(entrantBId)}
+              entrants={entrants}
+              onChange={(id) => setEntrantBId(id === null ? ENTRANT_NONE : String(id))}
+              noneLabel={t("entrantNone")}
+              disabled={locked || !canManage}
+              invalid={!!detailsErr("entrantBId")}
+            />
           </FormField>
 
           <FormField label={t("fieldStatus")} htmlFor="m-status" required error={detailsErr("status")}>

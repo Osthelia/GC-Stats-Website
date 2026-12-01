@@ -73,6 +73,8 @@ export type AdminContainerRow = {
   id: number;
   name: string;
   containerType: "bracket" | "group" | "set";
+  /** Sets only. */
+  riotClient: "esports" | "region" | null;
   /** Set holding this container, null at the root of the stage (every container of a tournament without sets). */
   parentId: number | null;
   /** Names of the sets above this container, outermost first, joined with " - " (null at the root). */
@@ -169,6 +171,7 @@ export async function listTournamentStages(game: GameSlug, tournamentId: number)
         setPath: setPathOf(c, containerRows.filter((r) => r.stageId === stage.id)),
         config: c.config,
         status: c.status,
+        riotClient: c.riotClient,
         matchCount: countByContainer.get(c.id) ?? 0,
         playedMatchCount: playedByContainer.get(c.id) ?? 0,
         groupEntryEntrantIds: entrantIdsByContainer.get(c.id) ?? [],

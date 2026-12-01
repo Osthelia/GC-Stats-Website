@@ -24,7 +24,7 @@ import { resolveMatch, MatchResolutionValidationError } from "@/lib/bracket/matc
 import { maybeAutoCompleteMatchFromMaps } from "@/lib/bracket/auto-complete-match";
 import { MAP_OPTIONS, MAP_UNKNOWN, VALORANT_MAP_POOL } from "@/lib/valorant-maps";
 import { VALORANT_AGENTS } from "@/lib/valorant-agents";
-import { WIKICODE_MAX_LENGTH, parseMapVeto, parseMapTemplates } from "@/lib/wikicode-import";
+import { WIKICODE_MAX_LENGTH, parseMapVeto, parseMapTemplates, findRepeatedMatchId } from "@/lib/wikicode-import";
 import {
   decideLiquipediaLinks,
   planLiquipediaLinks,
@@ -609,6 +609,7 @@ export type ImportWikicodeError =
   | "empty"
   | "unknownMap"
   | "duplicateMatchId"
+  | "repeatedMatchId"
   | "invalidResolution";
 
 /** Outcome of the Riot fetch run for one imported map. `needsStep` leaves the map's data untouched. */
@@ -618,7 +619,7 @@ export type ImportMapFetch =
 
 export type ImportWikicodeResult =
   | { ok: true; linkedNames: number; fetches: ImportMapFetch[] }
-  | { ok: false; error: ImportWikicodeError }
+  | { ok: false; error: ImportWikicodeError; values?: { matchId: string; maps: string } }
   | { ok: false; error: "liquipediaConflict"; conflicts: LiquipediaImportConflict[] };
 
 export async function importMatchWikicode(
@@ -644,6 +645,9 @@ export async function importMatchWikicode(
   const teamIdForSlot = (slot: "1" | "2") => (slot === "1" ? match.entrantAId! : match.entrantBId!);
   const playOrder = veto.rows.filter((r) => r.type === "pick" || r.type === "decider");
   const mapInfoByStep = parseMapTemplates(trimmed);
+
+  const repeated = findRepeatedMatchId(mapInfoByStep, playOrder.length);
+  if (repeated) return { ok: false, error: "repeatedMatchId", values: { matchId: repeated.matchId, maps: repeated.orders.join(", ") } };
 
   const apiMatchIds = [...mapInfoByStep.values()].map((info) => info.apiMatchId).filter((id): id is string => id !== null);
   if (apiMatchIds.length > 0) {
