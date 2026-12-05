@@ -110,11 +110,11 @@ export async function resolveMatch(game: GameSlug, input: ResolveMatchInput): Pr
 /**
  * Reports a double forfeit: both teams forfeited, so the match is completed without a winner (scores -1 - -1, the
  * forfeit sentinel on both sides) and counts as a loss for both. Only a group match can end this way, and only one
- * nothing in the bracket depends on (no winner or loser link to another match). The group then counts the loss for
+ * nothing in the bracket depends on (no winner or loser link to another match, no qualification rule). The group then counts the loss for
  * both teams, and finishes when it was its last match.
  */
 export async function resolveDoubleForfeit(game: GameSlug, matchId: number): Promise<void> {
-  const { matches, stageContainers } = gameTables(game);
+  const { matches, stageContainers, stageQualifications } = gameTables(game);
   const match = await getMatch(game, matchId);
   if (!match) throw new MatchResolutionValidationError({ matchId: "notFound" });
   if (match.status === "completed") throw new MatchResolutionValidationError({ matchId: "alreadyCompleted" });
@@ -125,6 +125,9 @@ export async function resolveDoubleForfeit(game: GameSlug, matchId: number): Pro
   if (container.containerType !== "group") throw new MatchResolutionValidationError({ score: "bothCannotForfeit" });
   const { outgoingEdges } = await hydrateOutgoingSubgraph(game, matchId);
   if (outgoingEdges.length > 0) throw new MatchResolutionValidationError({ score: "doubleForfeitHasNextMatch" });
+  // A qualification rule on this match needs a winner or a loser, so it would never resolve.
+  const [qualification] = await db.select({ id: stageQualifications.id }).from(stageQualifications).where(eq(stageQualifications.sourceMatchId, matchId)).limit(1);
+  if (qualification) throw new MatchResolutionValidationError({ score: "doubleForfeitHasNextMatch" });
 
   await db.transaction(async (tx) => {
     await tx.update(matches).set({ status: "completed", scoreA: -1, scoreB: -1, winnerId: null, isForfeit: true }).where(eq(matches.id, matchId));
