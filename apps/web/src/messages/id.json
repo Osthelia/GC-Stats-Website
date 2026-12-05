@@ -4071,6 +4071,8 @@
         },
         "fieldSharedRanks": "Tim yang masih seri berbagi peringkat",
         "fieldSharedRanksHint": "Tim yang tidak bisa dipisahkan oleh tiebreaker mendapat peringkat yang sama di tabel (1, 2, 2, 4). Mereka tetap diurutkan menurut seed, dan aturan kualifikasi serta pick'em tetap memakai urutan itu.",
+        "fieldByeWeight": "Bobot bye dalam Buchholz",
+        "fieldByeWeightHint": "Nilai sebuah bye, atau kemenangan melawan tim yang didiskualifikasi, dalam skor tim sebagai lawan di Buchholz dan Median-Buchholz, dari 0 sampai 1 (1 = kemenangan penuh, 0,5 = setengah kemenangan). Tabel tetap menghitungnya sebagai kemenangan penuh.",
         "pointsConfig": {
           "title": "Poin",
           "hint": "Setiap match, map, dan ronde yang dimenangkan atau dikalahkan memberi poin kepada tim. Ronde hanya dihitung pada map dengan skor tercatat. Jika diaktifkan, poin mengurutkan tim sebelum rekor pertandingan dan tiebreaker.",

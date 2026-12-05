@@ -4071,6 +4071,8 @@
         },
         "fieldSharedRanks": "Los equipos aún empatados comparten puesto",
         "fieldSharedRanksHint": "Los equipos que los desempates no logran separar reciben el mismo puesto en la tabla (1, 2, 2, 4). Siguen listados por orden de seed, y las reglas de clasificación y el pick'em siguen usando ese orden.",
+        "fieldByeWeight": "Peso de un bye en el Buchholz",
+        "fieldByeWeightHint": "Lo que vale un bye, o una victoria contra un equipo descalificado, en la puntuación de un equipo como rival en el Buchholz y el Buchholz mediano, de 0 a 1 (1 = una victoria completa, 0,5 = media victoria). La tabla lo sigue contando como una victoria completa.",
         "pointsConfig": {
           "title": "Puntos",
           "hint": "Cada partido, mapa y ronda ganado o perdido da puntos al equipo. Las rondas solo cuentan en los mapas con un marcador registrado. Cuando están activados, los puntos ordenan a los equipos antes que el balance de partidos y los desempates.",

@@ -4067,6 +4067,8 @@
         },
         "fieldSharedRanks": "Drużyny wciąż remisujące dzielą miejsce",
         "fieldSharedRanksHint": "Drużyny, których nie rozdzielą kryteria rozstrzygające, dostają w tabeli to samo miejsce (1, 2, 2, 4). Nadal są wymienione w kolejności rozstawienia, a zasady kwalifikacji i pick'em nadal opierają się na tej kolejności.",
+        "fieldByeWeight": "Waga wolnego losu w Buchholzu",
+        "fieldByeWeightHint": "Ile wolny los albo wygrana z zdyskwalifikowaną drużyną jest warta w wyniku drużyny jako przeciwnika w Buchholzu i medianowym Buchholzu, od 0 do 1 (1 = pełna wygrana, 0,5 = pół wygranej). W tabeli nadal liczy się jako pełna wygrana.",
         "pointsConfig": {
           "title": "Punkty",
           "hint": "Każdy wygrany lub przegrany mecz, mapa i runda daje drużynie punkty. Rundy liczą się tylko na mapach z zapisanym wynikiem. Po włączeniu punkty porządkują drużyny przed bilansem meczów i tiebreakerami.",

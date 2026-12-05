@@ -13,7 +13,8 @@
 import { medianBuchholz, type HeadToHeadRecord } from "@osthelia/bracket-engine";
 
 /**
- * Median-Buchholz in hundredths, like the stored Buchholz: every opponent's current wins, counted once per match
+ * Median-Buchholz in hundredths, like the stored Buchholz: every opponent's current wins as `winsOf` gives them (a bye
+ * or a win against a disqualified team is worth the group's bye weight, so it can be a fraction), counted once per match
  * against that opponent (a rematch counts twice), without the best and the worst opponent. A bye is no opponent, and neither is
  * an opponent `isOpponent` refuses (a disqualified team).
  */
@@ -27,5 +28,5 @@ export function buchholzMedianOf(
     if (!isOpponent(Number(opponentId))) continue;
     for (let i = 0; i < meeting.wins + meeting.losses; i++) opponentWins.push(winsOf(Number(opponentId)));
   }
-  return medianBuchholz(opponentWins) * 100;
+  return Math.round(medianBuchholz(opponentWins) * 100);
 }

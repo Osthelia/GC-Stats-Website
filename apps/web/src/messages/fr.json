@@ -4071,6 +4071,8 @@
         },
         "fieldSharedRanks": "Les équipes toujours à égalité partagent leur rang",
         "fieldSharedRanksHint": "Les équipes que les critères de départage ne séparent pas reçoivent le même rang dans le tableau (1, 2, 2, 4). Elles restent listées dans l'ordre des seeds, et les règles de qualification et le pick'em suivent toujours cet ordre.",
+        "fieldByeWeight": "Poids d'un bye dans le Buchholz",
+        "fieldByeWeightHint": "Ce que vaut un bye, ou une victoire contre une équipe disqualifiée, dans le score d'une équipe en tant qu'adversaire pour le Buchholz et le Buchholz médian, de 0 à 1 (1 = une victoire entière, 0,5 = une demi-victoire). Le tableau le compte toujours comme une victoire entière.",
         "pointsConfig": {
           "title": "Points",
           "hint": "Chaque match, map et round gagné ou perdu rapporte des points à l'équipe. Les rounds ne comptent que sur les maps dont le score est saisi. Une fois activés, les points classent les équipes avant le bilan des matchs et les départages.",

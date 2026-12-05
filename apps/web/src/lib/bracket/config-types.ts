@@ -66,6 +66,7 @@ export interface SwissGroupConfig {
   tiebreakers: SwissStandingsTiebreaker[];
   pointsConfig: StandingsPointsConfig | null;
   sharedRanks: boolean;
+  byeWeight: number;
 }
 
 export interface RoundRobinGroupConfig {
@@ -93,6 +94,16 @@ function parsePointsConfig(raw: unknown): StandingsPointsConfig | null {
     return { ...EMPTY_POINTS, ...Object.fromEntries(Object.entries(legacy).map(([k, v]) => [k, isPointValue(v) ? v : 0])) };
   }
   return Object.fromEntries(POINTS_FIELDS.map((f) => [f, isPointValue(c[f]) ? c[f] : 0])) as StandingsPointsConfig;
+}
+
+export function isByeWeight(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
+}
+
+/** A group's bye weight (see `SwissGroupConfig.byeWeight`), 1 for anything but a Swiss group. Safe on a missing or malformed config. */
+export function byeWeightOf(config: unknown): number {
+  const c = config as { type?: string; byeWeight?: unknown } | null;
+  return c?.type === "swiss" && isByeWeight(c.byeWeight) ? c.byeWeight : 1;
 }
 
 // A game without maps has no rounds, so the round based tiebreakers never apply to it.
@@ -124,6 +135,7 @@ export function parseGroupConfig(config: unknown): GroupContainerConfig {
       tiebreakers: c.tiebreakers ?? [...DEFAULT_TIEBREAKERS],
       pointsConfig: parsePointsConfig(c.pointsConfig),
       sharedRanks: c.sharedRanks === true,
+      byeWeight: byeWeightOf(config),
     };
   }
   if (type === "round_robin") {

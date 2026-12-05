@@ -4067,6 +4067,8 @@
         },
         "fieldSharedRanks": "Hâlâ eşit olan takımlar sırayı paylaşır",
         "fieldSharedRanksHint": "Eşitlik bozma kurallarının ayıramadığı takımlar tabloda aynı sırayı alır (1, 2, 2, 4). Yine seed sırasına göre listelenirler; eleme kuralları ve pick'em yine bu sırayı kullanır.",
+        "fieldByeWeight": "Buchholz'da bay ağırlığı",
+        "fieldByeWeightHint": "Bir bay ya da diskalifiye edilmiş bir takıma karşı alınan galibiyetin, bir takımın rakip olarak Buchholz ve Medyan-Buchholz puanındaki değeri, 0 ile 1 arası (1 = tam galibiyet, 0,5 = yarım galibiyet). Tabloda yine tam galibiyet sayılır.",
         "pointsConfig": {
           "title": "Puan",
           "hint": "Kazanılan veya kaybedilen her maç, harita ve raunt takıma puan kazandırır. Rauntlar yalnızca skoru girilmiş haritalarda sayılır. Etkinleştirildiğinde puanlar, takımları maç karnesinden ve eşitlik bozuculardan önce sıralar.",

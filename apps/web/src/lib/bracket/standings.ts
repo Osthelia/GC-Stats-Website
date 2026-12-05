@@ -130,6 +130,13 @@ async function resolveMatchScope(game: GameSlug, tx: Tx, containerId: number, co
   return { containerIds: siblings.filter(countsForStageScope).map((c) => c.id), pinnedOnly: true };
 }
 
+/** Wins against the given teams, from a team's head to head records. */
+export function winsAgainst(meetings: ReadonlyMap<string, HeadToHeadRecord> | undefined, opponents: ReadonlySet<number>): number {
+  let wins = 0;
+  for (const [opponentId, meeting] of meetings ?? []) if (opponents.has(Number(opponentId))) wins += meeting.wins;
+  return wins;
+}
+
 /** Ranked standings for a group container, using the calculator that
  *  matches its configured format (swiss vs round robin). Wins/losses are
  *  derived from the matches, and an entrant playing in the group without a
@@ -151,8 +158,13 @@ export async function computeContainerStandings(game: GameSlug, tx: Tx, containe
   // Cross-group play: the table is its pinned teams only, whoever else played the counted matches.
   const entrantIds = (pinnedOnly ? [...storedById.keys()] : [...new Set([...storedById.keys(), ...matchRecord.keys()])]).filter((id) => !disqualified.has(id));
 
-  // A team's current wins, a bye counting as one, as the table shows them.
-  const winsOf = (entrantId: number) => (matchRecord.get(entrantId)?.wins ?? 0) + (storedById.get(entrantId)?.hadBye ? 1 : 0);
+  // A team's current wins as an opponent's score in Buchholz. A bye, and a win against a disqualified team, is a full
+  // win on the table but worth the group's bye weight here.
+  const byeWeight = config.type === "swiss" ? config.byeWeight : 1;
+  const winsOf = (entrantId: number) =>
+    (matchRecord.get(entrantId)?.wins ?? 0) +
+    (storedById.get(entrantId)?.hadBye ? byeWeight : 0) -
+    (1 - byeWeight) * winsAgainst(records.meetings.get(entrantId), disqualified);
 
   const dtos: StandingsEntry[] = entrantIds.map((entrantId) => {
     const stored = storedById.get(entrantId);

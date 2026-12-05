@@ -34,3 +34,13 @@ describe("buchholzMedianOf with a disqualified opponent", () => {
     expect(buchholzMedianOf(meetings, (id) => wins[id] ?? 0, (id) => id !== 3)).toBe(200);
   });
 });
+
+describe("buchholzMedianOf with half wins", () => {
+  it("takes an opponent's win against a disqualified team as half a win", () => {
+    // Opponent 2 has 2 wins, one of them against a disqualified team: 1.5.
+    const wins: Record<number, number> = { 1: 4, 2: 1.5, 3: 0, 4: 1 };
+    const meetings = new Map([["1", met(0, 1)], ["2", met(1, 0)], ["3", met(1, 0)], ["4", met(1, 0)]]);
+    // 4 + 1.5 + 0 + 1 without the 4 and the 0.
+    expect(buchholzMedianOf(meetings, (id) => wins[id] ?? 0)).toBe(250);
+  });
+});

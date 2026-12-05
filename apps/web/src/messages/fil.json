@@ -4071,6 +4071,8 @@
         },
         "fieldSharedRanks": "Ang mga team na tabla pa rin ay magkapareho ng ranggo",
         "fieldSharedRanksHint": "Ang mga team na hindi mapaghiwalay ng tiebreakers ay pareho ng ranggo sa table (1, 2, 2, 4). Nakalista pa rin sila ayon sa seed, at iyon pa rin ang sinusunod ng qualification rules at pick'em.",
+        "fieldByeWeight": "Bigat ng bye sa Buchholz",
+        "fieldByeWeightHint": "Ang halaga ng isang bye, o ng panalo laban sa na-disqualify na team, sa score ng isang team bilang kalaban sa Buchholz at Median-Buchholz, mula 0 hanggang 1 (1 = buong panalo, 0.5 = kalahating panalo). Sa table, buong panalo pa rin ito.",
         "pointsConfig": {
           "title": "Puntos",
           "hint": "Bawat match, map at round na naipanalo o natalo ay nagbibigay ng puntos sa team. Binibilang lang ang mga round sa mga map na may naitalang score. Kapag naka-on, inaayos ng puntos ang mga team bago ang rekord ng laban at mga tiebreaker.",

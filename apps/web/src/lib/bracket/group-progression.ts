@@ -13,7 +13,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { gameTables } from "@gc-stats/db";
 import { recomputeBuchholz, type SwissEntrant, type SwissHistoryEntry } from "@osthelia/bracket-engine";
 import type { Tx } from "./repository";
-import type { SwissGroupConfig } from "./config-types";
+import { byeWeightOf, type SwissGroupConfig } from "./config-types";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export interface ResolvedGroupMatch {
@@ -72,7 +72,7 @@ async function applyStatusThresholds(game: GameSlug, tx: Tx, containerId: number
   }
 }
 
-async function buildSwissHistory(game: GameSlug, tx: Tx, containerId: number): Promise<SwissHistoryEntry[]> {
+async function buildSwissHistory(game: GameSlug, tx: Tx, containerId: number): Promise<{ history: SwissHistoryEntry[]; byeWins: Map<number, number> }> {
   const { matches } = gameTables(game);
   const rows = await tx
     .select()
@@ -80,9 +80,16 @@ async function buildSwissHistory(game: GameSlug, tx: Tx, containerId: number): P
     .where(and(eq(matches.containerId, containerId), eq(matches.status, "completed")));
   const disqualified = await disqualifiedEntrantIds(game, tx, rows.flatMap((r) => [r.entrantAId, r.entrantBId]));
   // A match against a disqualified team is a win, but that team is no opponent: like a bye, it adds nothing to a Buchholz.
-  return rows
+  const history = rows
     .filter((r) => r.entrantAId !== null && r.entrantBId !== null && !disqualified.has(r.entrantAId) && !disqualified.has(r.entrantBId))
     .map((r) => ({ round: r.round, aId: String(r.entrantAId), bId: String(r.entrantBId) }));
+  // Those wins, per winner: worth the group's bye weight when the team is someone else's opponent.
+  const byeWins = new Map<number, number>();
+  for (const r of rows) {
+    const loserId = r.winnerId === r.entrantAId ? r.entrantBId : r.entrantAId;
+    if (r.winnerId !== null && loserId !== null && disqualified.has(loserId)) byeWins.set(r.winnerId, (byeWins.get(r.winnerId) ?? 0) + 1);
+  }
+  return { history, byeWins };
 }
 
 /** The entrants among `ids` that are disqualified from their tournament. */
@@ -105,14 +112,17 @@ export async function recomputeTournamentBuchholz(game: GameSlug, tx: Tx, tourna
   for (const group of groups) await recomputeAndStoreBuchholz(game, tx, group.id);
 }
 
-async function recomputeAndStoreBuchholz(game: GameSlug, tx: Tx, containerId: number): Promise<void> {
-  const { groupEntries } = gameTables(game);
+export async function recomputeAndStoreBuchholz(game: GameSlug, tx: Tx, containerId: number): Promise<void> {
+  const { groupEntries, stageContainers } = gameTables(game);
   const entries = await getGroupEntries(game, tx, containerId);
-  const history = await buildSwissHistory(game, tx, containerId);
+  const { history, byeWins } = await buildSwissHistory(game, tx, containerId);
+  const [container] = await tx.select({ config: stageContainers.config }).from(stageContainers).where(eq(stageContainers.id, containerId));
+  const byeWeight = byeWeightOf(container?.config);
   const dtos: SwissEntrant[] = entries.map((e) => ({
     id: String(e.entrantId),
     seed: e.seed ?? 0,
-    wins: e.wins,
+    // The opponent's score in a Buchholz: a bye (a full win in `wins`) and a win against a disqualified team are worth the group's bye weight.
+    wins: e.wins - (1 - byeWeight) * ((e.hadBye ? 1 : 0) + (byeWins.get(e.entrantId) ?? 0)),
     losses: e.losses,
     buchholz: e.buchholz,
     roundDiff: e.roundDiff,
@@ -122,8 +132,9 @@ async function recomputeAndStoreBuchholz(game: GameSlug, tx: Tx, containerId: nu
   const recomputed = recomputeBuchholz(dtos, history);
   for (const r of recomputed) {
     const entry = entries.find((e) => String(e.entrantId) === r.id)!;
-    if (entry.buchholz !== r.buchholz) {
-      await tx.update(groupEntries).set({ buchholz: r.buchholz }).where(eq(groupEntries.id, entry.id));
+    const buchholz = Math.round(r.buchholz);
+    if (entry.buchholz !== buchholz) {
+      await tx.update(groupEntries).set({ buchholz }).where(eq(groupEntries.id, entry.id));
     }
   }
 }

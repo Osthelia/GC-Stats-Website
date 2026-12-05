@@ -4071,6 +4071,8 @@
         },
         "fieldSharedRanks": "Le squadre ancora a pari merito condividono la posizione",
         "fieldSharedRanksHint": "Le squadre che i criteri di spareggio non separano ricevono la stessa posizione in classifica (1, 2, 2, 4). Restano elencate in ordine di seed, e le regole di qualificazione e il pick'em seguono ancora quell'ordine.",
+        "fieldByeWeight": "Peso di un bye nel Buchholz",
+        "fieldByeWeightHint": "Quanto vale un bye, o una vittoria contro una squadra squalificata, nel punteggio di una squadra come avversaria nel Buchholz e nel Buchholz mediano, da 0 a 1 (1 = una vittoria intera, 0,5 = mezza vittoria). La classifica lo conta comunque come una vittoria intera.",
         "pointsConfig": {
           "title": "Punti",
           "hint": "Ogni match, mappa e round vinto o perso dà punti alla squadra. I round contano solo sulle mappe con un punteggio registrato. Se attivi, i punti ordinano le squadre prima del bilancio delle partite e degli spareggi.",

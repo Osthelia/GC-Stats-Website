@@ -4071,6 +4071,8 @@
         },
         "fieldSharedRanks": "Các đội vẫn hòa nhau dùng chung thứ hạng",
         "fieldSharedRanksHint": "Các đội mà tiêu chí phụ không tách được sẽ có cùng thứ hạng trên bảng (1, 2, 2, 4). Họ vẫn được xếp theo thứ tự hạt giống, và luật đi tiếp cùng pick'em vẫn dựa trên thứ tự đó.",
+        "fieldByeWeight": "Trọng số bye trong Buchholz",
+        "fieldByeWeightHint": "Giá trị của một lượt bye, hoặc một trận thắng trước đội bị loại tư cách, trong điểm của một đội với tư cách đối thủ ở Buchholz và Median-Buchholz, từ 0 đến 1 (1 = một trận thắng trọn vẹn, 0,5 = nửa trận thắng). Bảng xếp hạng vẫn tính là một trận thắng trọn vẹn.",
         "pointsConfig": {
           "title": "Điểm",
           "hint": "Mỗi trận, map và round thắng hoặc thua đều mang lại điểm cho đội. Round chỉ được tính trên các map đã ghi tỉ số. Khi bật, điểm xếp hạng các đội trước thành tích trận đấu và các tiêu chí phụ.",
