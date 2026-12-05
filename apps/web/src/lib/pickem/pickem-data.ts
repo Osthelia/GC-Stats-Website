@@ -143,15 +143,24 @@ export async function getUserBracketPicks(game: GameSlug, userId: string, stageI
   return new Map(rows.map((r) => [r.matchId, r.entrantId]));
 }
 
-/** containerId -> predictedRank -> entrantId */
-export async function getUserStandingPicks(game: GameSlug, userId: string, stageId: number): Promise<Map<number, Map<number, number>>> {
+/** Standing picks without the disqualified teams */
+function withoutDisqualified<T extends { userId?: string; containerId: number; entrantId: number; predictedRank: number }>(rows: T[], disqualified: Set<number>): T[] {
+  const removed = rows.filter((r) => disqualified.has(r.entrantId));
+  if (removed.length === 0) return rows;
+  return rows
+    .filter((r) => !disqualified.has(r.entrantId))
+    .map((r) => ({ ...r, predictedRank: r.predictedRank - removed.filter((d) => d.userId === r.userId && d.containerId === r.containerId && d.predictedRank < r.predictedRank).length }));
+}
+
+/** containerId -> predictedRank -> entrantId, without the disqualified teams. */
+export async function getUserStandingPicks(game: GameSlug, userId: string, stageId: number, disqualified: Set<number>): Promise<Map<number, Map<number, number>>> {
   const { pickemStandingPicks } = gameTables(game);
   const rows = await db
     .select({ containerId: pickemStandingPicks.containerId, entrantId: pickemStandingPicks.entrantId, predictedRank: pickemStandingPicks.predictedRank })
     .from(pickemStandingPicks)
     .where(and(eq(pickemStandingPicks.userId, userId), eq(pickemStandingPicks.stageId, stageId)));
   const result = new Map<number, Map<number, number>>();
-  for (const r of rows) {
+  for (const r of withoutDisqualified(rows, disqualified)) {
     const inner = result.get(r.containerId) ?? new Map<number, number>();
     inner.set(r.predictedRank, r.entrantId);
     result.set(r.containerId, inner);
@@ -209,7 +218,9 @@ export async function getPickFormData(game: GameSlug, userId: string, stageId: n
   const entrantNames: Record<number, string> = {};
   for (const e of editorData.entrants) entrantNames[e.id] = e.displayName;
 
-  const [userMatchPicks, userStandingPicks] = await Promise.all([getUserBracketPicks(game, userId, stageId), getUserStandingPicks(game, userId, stageId)]);
+  // A disqualified team can't be picked: it is left out of every group's table.
+  const disqualified = new Set(editorData.entrants.filter((e) => e.disqualified).map((e) => e.id));
+  const [userMatchPicks, userStandingPicks] = await Promise.all([getUserBracketPicks(game, userId, stageId), getUserStandingPicks(game, userId, stageId, disqualified)]);
 
   const groupContainerRows = editorData.containers.filter((c) => c.containerType === "group");
   const groupEntryRows = groupContainerRows.length
@@ -218,8 +229,6 @@ export async function getPickFormData(game: GameSlug, userId: string, stageId: n
         .from(groupEntries)
         .where(inArray(groupEntries.containerId, groupContainerRows.map((c) => c.id)))
     : [];
-  // A disqualified team can't be picked: it is left out of every group's table.
-  const disqualified = new Set(editorData.entrants.filter((e) => e.disqualified).map((e) => e.id));
   const entrantIdsByContainer = new Map<number, number[]>();
   for (const row of groupEntryRows) {
     if (disqualified.has(row.entrantId)) continue;
@@ -440,11 +449,13 @@ async function loadStageLeaderboardContext(game: GameSlug, stageId: number): Pro
   const bracketMatchIds = new Set(bracketMatches.map((m) => m.id));
 
   // Only picks of the stage's current group mode count.
-  const [allMatchPickRows, standingPickRows] = await Promise.all([
+  const [allMatchPickRows, allStandingPickRows] = await Promise.all([
     db.select().from(pickemMatchPicks).where(eq(pickemMatchPicks.stageId, stageId)),
     matchesMode ? Promise.resolve([]) : db.select().from(pickemStandingPicks).where(eq(pickemStandingPicks.stageId, stageId)),
   ]);
   const matchPickRows = allMatchPickRows.filter((r) => bracketMatchIds.has(r.matchId) || groupMatchIds.has(r.matchId));
+  // The real tables leave a disqualified team out, so the picks are read without it too.
+  const standingPickRows = withoutDisqualified(allStandingPickRows, new Set(editorData.entrants.filter((e) => e.disqualified).map((e) => e.id)));
 
   const groupContainers = matchesMode ? [] : editorData.containers.filter((c) => c.containerType === "group" && c.status === "completed");
   const rankings = await Promise.all(groupContainers.map(async (c) => [c.id, await computeContainerStandings(game, db, c.id, c.config, editorData.containers)] as const));
