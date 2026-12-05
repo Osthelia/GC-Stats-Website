@@ -32,7 +32,7 @@ import { labelBracketTiers, type BracketTier } from "@/lib/bracket-naming";
 import { validateEditorGraph } from "@/lib/bracket-editor-validation";
 import { parseIsoInstant } from "@/lib/datetime-local";
 import { PATCH_MAX_LENGTH } from "@/lib/admin-validation";
-import { isDoubleForfeit } from "@/lib/bracket/group-progression";
+import { matchResults } from "@/lib/bracket/match-outcome";
 import { after } from "next/server";
 import { gameHasDataDragon, type GameSlug } from "@gc-stats/db/game";
 import { ensurePatchCatalog } from "@/lib/data-dragon-client";
@@ -224,25 +224,17 @@ export type AddGroupMatchesResult =
 async function recordsBeforeRound(game: GameSlug, containerId: number, round: number): Promise<Map<number, { wins: number; losses: number }>> {
   const { matches } = gameTables(game);
   const played = await db
-    .select({ a: matches.entrantAId, b: matches.entrantBId, winnerId: matches.winnerId, isForfeit: matches.isForfeit, status: matches.status })
+    .select({ entrantAId: matches.entrantAId, entrantBId: matches.entrantBId, winnerId: matches.winnerId, isForfeit: matches.isForfeit, status: matches.status })
     .from(matches)
     .where(and(eq(matches.containerId, containerId), eq(matches.status, "completed"), lt(matches.round, round)));
   const records = new Map<number, { wins: number; losses: number }>();
-  const bump = (id: number | null, key: "wins" | "losses") => {
-    if (id === null) return;
+  const bump = (id: number, key: "wins" | "losses") => {
     const rec = records.get(id) ?? { wins: 0, losses: 0 };
     rec[key] += 1;
     records.set(id, rec);
   };
   for (const m of played) {
-    if (isDoubleForfeit(m)) {
-      bump(m.a, "losses");
-      bump(m.b, "losses");
-      continue;
-    }
-    if (m.winnerId === null) continue;
-    bump(m.winnerId, "wins");
-    bump(m.winnerId === m.a ? m.b : m.a, "losses");
+    for (const r of matchResults(m)) bump(r.entrantId, r.won ? "wins" : "losses");
   }
   return records;
 }

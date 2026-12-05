@@ -14,6 +14,7 @@ import { gameTables } from "@gc-stats/db";
 import { recomputeBuchholz, type SwissEntrant, type SwissHistoryEntry } from "@osthelia/bracket-engine";
 import type { Tx } from "./repository";
 import { byeWeightOf, type SwissGroupConfig } from "./config-types";
+import { matchResults } from "./match-outcome";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export interface ResolvedGroupMatch {
@@ -183,10 +184,6 @@ export async function advanceRoundRobinGroup(game: GameSlug, tx: Tx, m: Resolved
   await bumpRecordAfterMatch(game, tx, m);
 }
 
-export function isDoubleForfeit(m: { status: string; isForfeit: boolean; winnerId: number | null }): boolean {
-  return m.status === "completed" && m.isForfeit && m.winnerId === null;
-}
-
 /** Wins/losses per entrant from the completed matches of the given containers (every entrant with a match is listed). A double forfeit is a loss for both. */
 export async function recordsFromMatches(game: GameSlug, tx: Tx, containerIds: number[]): Promise<Map<number, { wins: number; losses: number }>> {
   const { matches } = gameTables(game);
@@ -200,16 +197,7 @@ export async function recordsFromMatches(game: GameSlug, tx: Tx, containerIds: n
     for (const id of [m.entrantAId, m.entrantBId]) {
       if (id !== null && !record.has(id)) record.set(id, { wins: 0, losses: 0 });
     }
-    if (m.status !== "completed" || m.entrantAId === null || m.entrantBId === null) continue;
-    if (isDoubleForfeit(m)) {
-      record.get(m.entrantAId)!.losses++;
-      record.get(m.entrantBId)!.losses++;
-      continue;
-    }
-    if (m.winnerId === null) continue;
-    const loserId = m.winnerId === m.entrantAId ? m.entrantBId : m.entrantAId;
-    record.get(m.winnerId)!.wins++;
-    record.get(loserId)!.losses++;
+    for (const r of matchResults(m)) record.get(r.entrantId)![r.won ? "wins" : "losses"]++;
   }
   return record;
 }

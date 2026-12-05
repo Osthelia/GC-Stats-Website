@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { Check, Loader2, Lock } from "lucide-react";
 import { GOLD, RED, tint } from "@/lib/theme-colors";
 import { formatSideScore } from "@/lib/match-score-format";
+import { isDoubleForfeit } from "@/lib/bracket/match-outcome";
 import { FormattedDate } from "@/components/formatted-date";
 import { PickOutcomeIcon, OUTCOME_COLORS, type PickOutcome } from "@/components/pickem/pick-outcome-icon";
 import type { PickFormGroupContainer, PickFormGroupMatch } from "@/lib/pickem/pickem-data";
@@ -90,7 +91,7 @@ function GroupMatchCard({
   const t = useTranslations("pickemPage");
   const live = match.status === "live";
   // A double forfeit has no winner: both teams lost, so a pick on either one counts as right.
-  const doubleForfeit = match.status === "completed" && match.isForfeit === true && match.winnerId === null;
+  const doubleForfeit = isDoubleForfeit({ ...match, isForfeit: match.isForfeit ?? false });
   const outcome: PickOutcome = pickedId === null ? "pending" : doubleForfeit ? "correct" : match.winnerId === null ? "pending" : match.winnerId === pickedId ? "correct" : "wrong";
   const earned = outcome === "correct" ? pointsPerMatch : 0;
 

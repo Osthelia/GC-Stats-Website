@@ -17,7 +17,7 @@ import { getStageEditorData, type EditorMatch, type EditorEdge } from "@/lib/adm
 import { listTournamentStages } from "@/lib/admin-tournament-detail";
 import { computeContainerStandings } from "@/lib/bracket/standings";
 import { parseGroupConfig } from "@/lib/bracket/config-types";
-import { isDoubleForfeit } from "@/lib/bracket/group-progression";
+import { isDoubleForfeit } from "@/lib/bracket/match-outcome";
 import { computeVirtualBracket, getPickableMatches } from "./bracket-fill";
 import { scoreBracketMatchPick, scoreStandingPick, scoreGroupMatchPick, isCorrectGroupMatchPick, defaultPickemScoring, PICKEM_SCORING_VERSION, type PhaseScoringConfig } from "./scoring";
 

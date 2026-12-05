@@ -16,7 +16,8 @@ import { createSwissStandings, createRoundRobinStandings, type HeadToHeadRecord,
 import { listMatchMapResults, type MatchMapResult, type Tx } from "./repository";
 import { countsForStageScope, parseGroupConfig, type GroupContainerConfig } from "./config-types";
 import { computeContainerPoints } from "./points";
-import { disqualifiedEntrantIds, isDoubleForfeit, recordsFromMatches } from "./group-progression";
+import { disqualifiedEntrantIds, recordsFromMatches } from "./group-progression";
+import { matchResults } from "./match-outcome";
 import { buchholzMedianOf } from "./median-buchholz";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -76,17 +77,8 @@ export function groupRecords(containerMatches: StandingsMatch[], containerMaps: 
 
   const matchById = new Map(containerMatches.map((m) => [m.id, m]));
   for (const m of containerMatches) {
-    if (m.status !== "completed" || m.entrantAId === null || m.entrantBId === null) continue;
     // A double forfeit is a loss for both, also between them.
-    if (isDoubleForfeit(m)) {
-      addMeeting(m.entrantAId, m.entrantBId, { losses: 1 });
-      addMeeting(m.entrantBId, m.entrantAId, { losses: 1 });
-      continue;
-    }
-    if (m.winnerId === null) continue;
-    const loserId = m.winnerId === m.entrantAId ? m.entrantBId : m.entrantAId;
-    addMeeting(m.winnerId, loserId, { wins: 1 });
-    addMeeting(loserId, m.winnerId, { losses: 1 });
+    for (const r of matchResults(m)) addMeeting(r.entrantId, r.opponentId, r.won ? { wins: 1 } : { losses: 1 });
   }
 
   for (const map of containerMaps) {

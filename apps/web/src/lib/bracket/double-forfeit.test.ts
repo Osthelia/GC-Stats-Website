@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_POINTS } from "./config-types";
-import { isDoubleForfeit } from "./group-progression";
+import { isDoubleForfeit } from "./match-outcome";
 import { entrantPoints, type PointsMatch } from "./points";
 import { groupRecords, type StandingsMatch } from "./standings";
 
