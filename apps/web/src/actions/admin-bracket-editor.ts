@@ -32,6 +32,7 @@ import { labelBracketTiers, type BracketTier } from "@/lib/bracket-naming";
 import { validateEditorGraph } from "@/lib/bracket-editor-validation";
 import { parseIsoInstant } from "@/lib/datetime-local";
 import { PATCH_MAX_LENGTH } from "@/lib/admin-validation";
+import { isDoubleForfeit } from "@/lib/bracket/group-progression";
 import { after } from "next/server";
 import { gameHasDataDragon, type GameSlug } from "@gc-stats/db/game";
 import { ensurePatchCatalog } from "@/lib/data-dragon-client";
@@ -219,11 +220,11 @@ export type AddGroupMatchesResult =
   | { ok: true; count: number }
   | { ok: false; fieldErrors: AddGroupMatchFieldErrors; rowErrors: Record<number, Pick<AddGroupMatchFieldErrors, "entrantAId" | "entrantBId">> };
 
-/** Win/loss record of every entrant over the completed matches of the container played before `round`. */
+/** Win/loss record of every entrant over the completed matches of the container played before `round`. A double forfeit is a loss for both. */
 async function recordsBeforeRound(game: GameSlug, containerId: number, round: number): Promise<Map<number, { wins: number; losses: number }>> {
   const { matches } = gameTables(game);
   const played = await db
-    .select({ a: matches.entrantAId, b: matches.entrantBId, winnerId: matches.winnerId })
+    .select({ a: matches.entrantAId, b: matches.entrantBId, winnerId: matches.winnerId, isForfeit: matches.isForfeit, status: matches.status })
     .from(matches)
     .where(and(eq(matches.containerId, containerId), eq(matches.status, "completed"), lt(matches.round, round)));
   const records = new Map<number, { wins: number; losses: number }>();
@@ -234,6 +235,11 @@ async function recordsBeforeRound(game: GameSlug, containerId: number, round: nu
     records.set(id, rec);
   };
   for (const m of played) {
+    if (isDoubleForfeit(m)) {
+      bump(m.a, "losses");
+      bump(m.b, "losses");
+      continue;
+    }
     if (m.winnerId === null) continue;
     bump(m.winnerId, "wins");
     bump(m.winnerId === m.a ? m.b : m.a, "losses");

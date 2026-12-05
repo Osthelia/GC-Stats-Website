@@ -4058,6 +4058,7 @@
             "game_diff": "게임 득실",
             "round_diff": "라운드 득실",
             "head_to_head": "상대 전적",
+            "head_to_head_points": "상대 전적 승점",
             "h2h_map_diff": "상대 전적 맵 득실차 (2팀)",
             "h2h_game_diff": "상대 전적 게임 득실차 (2팀)",
             "h2h_round_diff": "상대 전적 라운드 득실차 (2팀)",
@@ -4430,7 +4431,7 @@
         "resultNeedsBothEntrants": "결과를 등록하려면 양 팀이 모두 설정되어야 합니다.",
         "fieldScoreA": "팀 A 점수",
         "fieldScoreB": "팀 B 점수",
-        "scoreForfeitHint": "-1 = 상대 팀의 부전승 (별도 체크박스 없음).",
+        "scoreForfeitHint": "-1 = 상대 팀의 부전승 (별도 체크박스 없음). 양쪽 모두 -1 = 양 팀 부전패, 두 팀 모두 패배 (조별 경기만).",
         "fieldWinner": "승자",
         "entrantALabel": "팀 A",
         "entrantBLabel": "팀 B",
@@ -4446,7 +4447,8 @@
           "mustBeAMatchParticipant": "승자는 이 경기의 두 팀 중 하나여야 합니다.",
           "mustBeANonNegativeInteger": "점수는 0 이상의 정수여야 합니다.",
           "mustDetermineAWinner": "점수는 동점일 수 없으며, 경기에는 승자가 있어야 합니다.",
-          "bothCannotForfeit": "두 팀이 동시에 부전패할 수는 없습니다."
+          "bothCannotForfeit": "두 팀이 동시에 부전패할 수 있는 것은 조별 경기뿐입니다.",
+          "doubleForfeitHasNextMatch": "이 경기는 승자나 패자를 다른 경기로 보내므로 두 팀 모두 부전패할 수 없습니다."
         },
         "wikicode": {
           "title": "위키코드에서 가져오기",

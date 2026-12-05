@@ -4058,6 +4058,7 @@
             "game_diff": "Diferença de jogos",
             "round_diff": "Diferença de rounds",
             "head_to_head": "Confronto direto",
+            "head_to_head_points": "Confronto direto por pontos",
             "h2h_map_diff": "Saldo de mapas no confronto direto (2 equipes)",
             "h2h_game_diff": "Saldo de jogos no confronto direto (2 equipes)",
             "h2h_round_diff": "Saldo de rounds no confronto direto (2 equipes)",
@@ -4430,7 +4431,7 @@
         "resultNeedsBothEntrants": "Os dois times devem estar definidos antes de registrar um resultado.",
         "fieldScoreA": "Placar do time A",
         "fieldScoreB": "Placar do time B",
-        "scoreForfeitHint": "-1 = vitória por W.O. para o outro time (sem caixa de seleção separada).",
+        "scoreForfeitHint": "-1 = vitória por W.O. para o outro time (sem caixa de seleção separada). -1 dos dois lados = W.O. duplo, uma derrota para os dois times (apenas partidas de grupo).",
         "fieldWinner": "Vencedor",
         "entrantALabel": "Time A",
         "entrantBLabel": "Time B",
@@ -4446,7 +4447,8 @@
           "mustBeAMatchParticipant": "O vencedor deve ser um dos dois times desta partida.",
           "mustBeANonNegativeInteger": "O placar deve ser um inteiro não negativo.",
           "mustDetermineAWinner": "Os placares não podem estar empatados, uma partida precisa ter um vencedor.",
-          "bothCannotForfeit": "Os dois times não podem dar W.O. ao mesmo tempo."
+          "bothCannotForfeit": "Os dois times só podem dar W.O. ao mesmo tempo em uma partida de grupo.",
+          "doubleForfeitHasNextMatch": "Esta partida envia o vencedor ou o perdedor para outra partida, então os dois times não podem dar W.O."
         },
         "wikicode": {
           "title": "Importar de wikicode",

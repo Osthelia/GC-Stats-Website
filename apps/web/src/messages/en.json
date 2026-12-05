@@ -4062,6 +4062,7 @@
             "game_diff": "Game difference",
             "round_diff": "Round difference",
             "head_to_head": "Head to head",
+            "head_to_head_points": "Head to head points",
             "h2h_map_diff": "Head to head map difference (2 teams)",
             "h2h_game_diff": "Head to head game difference (2 teams)",
             "h2h_round_diff": "Head to head round difference (2 teams)",
@@ -4434,7 +4435,7 @@
         "resultNeedsBothEntrants": "Both teams must be set before a result can be reported.",
         "fieldScoreA": "Team A score",
         "fieldScoreB": "Team B score",
-        "scoreForfeitHint": "-1 = forfeit win for the other team (no separate checkbox).",
+        "scoreForfeitHint": "-1 = forfeit win for the other team (no separate checkbox). -1 on both sides = double forfeit, a loss for both teams (group matches only).",
         "fieldWinner": "Winner",
         "entrantALabel": "Team A",
         "entrantBLabel": "Team B",
@@ -4450,7 +4451,8 @@
           "mustBeAMatchParticipant": "The winner must be one of the two teams in this match.",
           "mustBeANonNegativeInteger": "The score must be a non-negative integer.",
           "mustDetermineAWinner": "Scores can't be tied, a match must have a winner.",
-          "bothCannotForfeit": "Both teams can't forfeit at the same time."
+          "bothCannotForfeit": "Both teams can only forfeit in a group match.",
+          "doubleForfeitHasNextMatch": "This match sends its winner or loser to another match, so both teams can't forfeit it."
         },
         "wikicode": {
           "title": "Import from wikicode",

@@ -4058,6 +4058,7 @@
             "game_diff": "局差",
             "round_diff": "回合差",
             "head_to_head": "相互战绩",
+            "head_to_head_points": "直接对战积分",
             "h2h_map_diff": "相互对战地图净胜数（2支队伍）",
             "h2h_game_diff": "相互对战净胜局数（2支队伍）",
             "h2h_round_diff": "相互对战回合净胜数（2支队伍）",
@@ -4430,7 +4431,7 @@
         "resultNeedsBothEntrants": "必须先设置两支战队才能上报结果。",
         "fieldScoreA": "战队 A 比分",
         "fieldScoreB": "战队 B 比分",
-        "scoreForfeitHint": "-1 表示对方因弃权获胜（无需单独勾选）。",
+        "scoreForfeitHint": "-1 表示对方因弃权获胜（无需单独勾选）。双方均为 -1 表示双方弃权，两队都记一场负（仅限小组赛）。",
         "fieldWinner": "获胜方",
         "entrantALabel": "战队 A",
         "entrantBLabel": "战队 B",
@@ -4446,7 +4447,8 @@
           "mustBeAMatchParticipant": "获胜方必须是该比赛的两支战队之一。",
           "mustBeANonNegativeInteger": "比分必须是非负整数。",
           "mustDetermineAWinner": "比分不能相同，比赛必须分出胜负。",
-          "bothCannotForfeit": "两支战队不能同时弃权。"
+          "bothCannotForfeit": "只有小组赛中两支战队才能同时弃权。",
+          "doubleForfeitHasNextMatch": "这场比赛会把胜者或败者送入另一场比赛，因此两队不能同时弃权。"
         },
         "wikicode": {
           "title": "从 Wiki 代码导入",

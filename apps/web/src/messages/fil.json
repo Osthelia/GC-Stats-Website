@@ -4062,6 +4062,7 @@
             "game_diff": "Diperensya ng laro",
             "round_diff": "Diperensya ng round",
             "head_to_head": "Head to head",
+            "head_to_head_points": "Puntos sa head to head",
             "h2h_map_diff": "Agwat ng mapa sa harapang laban (2 koponan)",
             "h2h_game_diff": "Agwat ng laro sa harapang laban (2 koponan)",
             "h2h_round_diff": "Agwat ng round sa harapang laban (2 koponan)",
@@ -4434,7 +4435,7 @@
         "resultNeedsBothEntrants": "Dapat nakatakda ang parehong team bago makapag-ulat ng resulta.",
         "fieldScoreA": "Iskor ng Team A",
         "fieldScoreB": "Iskor ng Team B",
-        "scoreForfeitHint": "-1 = panalo sa pamamagitan ng forfeit para sa kabilang team (walang hiwalay na checkbox).",
+        "scoreForfeitHint": "-1 = panalo sa pamamagitan ng forfeit para sa kabilang team (walang hiwalay na checkbox). -1 sa magkabilang panig = double forfeit, talo ang dalawang team (mga laban sa grupo lang).",
         "fieldWinner": "Nanalo",
         "entrantALabel": "Team A",
         "entrantBLabel": "Team B",
@@ -4450,7 +4451,8 @@
           "mustBeAMatchParticipant": "Ang nanalo ay dapat isa sa dalawang team sa laban na ito.",
           "mustBeANonNegativeInteger": "Dapat hindi negatibong integer ang iskor.",
           "mustDetermineAWinner": "Hindi maaaring tabla ang iskor, dapat may nanalo ang isang laban.",
-          "bothCannotForfeit": "Hindi maaaring mag-forfeit ang dalawang team nang sabay."
+          "bothCannotForfeit": "Sa laban sa grupo lang puwedeng mag-forfeit ang dalawang team nang sabay.",
+          "doubleForfeitHasNextMatch": "Ipinapadala ng laban na ito ang nanalo o natalo sa ibang laban, kaya hindi puwedeng mag-forfeit ang dalawang team."
         },
         "wikicode": {
           "title": "Mag-import mula sa wikicode",

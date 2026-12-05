@@ -4062,6 +4062,7 @@
             "game_diff": "Hiệu số ván",
             "round_diff": "Hiệu số round",
             "head_to_head": "Đối đầu",
+            "head_to_head_points": "Điểm đối đầu",
             "h2h_map_diff": "Hiệu số bản đồ đối đầu trực tiếp (2 đội)",
             "h2h_game_diff": "Hiệu số ván đối đầu trực tiếp (2 đội)",
             "h2h_round_diff": "Hiệu số vòng đối đầu trực tiếp (2 đội)",
@@ -4434,7 +4435,7 @@
         "resultNeedsBothEntrants": "Cả hai đội phải được đặt trước khi có thể báo cáo kết quả.",
         "fieldScoreA": "Tỉ số đội A",
         "fieldScoreB": "Tỉ số đội B",
-        "scoreForfeitHint": "-1 = đội kia thắng do đối thủ bỏ cuộc (không có ô chọn riêng).",
+        "scoreForfeitHint": "-1 = đội kia thắng do đối thủ bỏ cuộc (không có ô chọn riêng). -1 ở cả hai bên = cả hai đội cùng bỏ cuộc, tính là thua cho cả hai (chỉ trận vòng bảng).",
         "fieldWinner": "Đội thắng",
         "entrantALabel": "Đội A",
         "entrantBLabel": "Đội B",
@@ -4450,7 +4451,8 @@
           "mustBeAMatchParticipant": "Đội thắng phải là một trong hai đội của trận đấu này.",
           "mustBeANonNegativeInteger": "Tỉ số phải là một số nguyên không âm.",
           "mustDetermineAWinner": "Tỉ số không thể hòa, một trận đấu phải có đội thắng.",
-          "bothCannotForfeit": "Hai đội không thể cùng bỏ cuộc."
+          "bothCannotForfeit": "Hai đội chỉ có thể cùng bỏ cuộc trong một trận vòng bảng.",
+          "doubleForfeitHasNextMatch": "Trận này đưa đội thắng hoặc đội thua sang một trận khác, nên cả hai đội không thể cùng bỏ cuộc."
         },
         "wikicode": {
           "title": "Nhập từ wikicode",

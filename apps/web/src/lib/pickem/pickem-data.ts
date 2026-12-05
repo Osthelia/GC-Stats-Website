@@ -17,8 +17,9 @@ import { getStageEditorData, type EditorMatch, type EditorEdge } from "@/lib/adm
 import { listTournamentStages } from "@/lib/admin-tournament-detail";
 import { computeContainerStandings } from "@/lib/bracket/standings";
 import { parseGroupConfig } from "@/lib/bracket/config-types";
+import { isDoubleForfeit } from "@/lib/bracket/group-progression";
 import { computeVirtualBracket, getPickableMatches } from "./bracket-fill";
-import { scoreBracketMatchPick, scoreStandingPick, scoreGroupMatchPick, defaultPickemScoring, PICKEM_SCORING_VERSION, type PhaseScoringConfig } from "./scoring";
+import { scoreBracketMatchPick, scoreStandingPick, scoreGroupMatchPick, isCorrectGroupMatchPick, defaultPickemScoring, PICKEM_SCORING_VERSION, type PhaseScoringConfig } from "./scoring";
 
 export type PickemStagePhase = { id: number; name: string; status: "pending" | "active" | "completed"; startDate: string | null; endDate: string | null };
 
@@ -530,9 +531,11 @@ function scoreStageLeaderboard(ctx: StageLeaderboardContext, config: PhaseScorin
 
     for (const r of userMatchPicks) {
       if (!groupMatchIds.has(r.matchId)) continue;
-      const actualWinnerId = matchById.get(r.matchId)?.winnerId ?? null;
-      score += scoreGroupMatchPick(r.predictedWinnerEntrantId, actualWinnerId, config);
-      if (actualWinnerId !== null && actualWinnerId === r.predictedWinnerEntrantId) correctMatchPicks++;
+      const match = matchById.get(r.matchId);
+      const actualWinnerId = match?.winnerId ?? null;
+      const doubleForfeit = match !== undefined && isDoubleForfeit({ ...match, isForfeit: match.isForfeit ?? false });
+      score += scoreGroupMatchPick(r.predictedWinnerEntrantId, actualWinnerId, config, doubleForfeit);
+      if (isCorrectGroupMatchPick(r.predictedWinnerEntrantId, actualWinnerId, doubleForfeit)) correctMatchPicks++;
     }
 
     let correctStandingPicks = 0;

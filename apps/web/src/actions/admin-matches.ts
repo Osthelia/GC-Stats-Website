@@ -20,7 +20,7 @@ import { PERMISSIONS, gameTables, valorantTables, valorantTablesOf } from "@gc-s
 import { requireActorPermission } from "@/lib/rbac";
 import { matchTag } from "@/lib/cache-tags";
 import { usesStageScope } from "@/lib/bracket/config-types";
-import { resolveMatch, MatchResolutionValidationError } from "@/lib/bracket/match-resolution-service";
+import { resolveMatch, resolveDoubleForfeit, MatchResolutionValidationError } from "@/lib/bracket/match-resolution-service";
 import { maybeAutoCompleteMatchFromMaps } from "@/lib/bracket/auto-complete-match";
 import { MAP_OPTIONS, MAP_UNKNOWN, VALORANT_MAP_POOL } from "@/lib/valorant-maps";
 import { VALORANT_AGENTS } from "@/lib/valorant-agents";
@@ -215,6 +215,37 @@ export async function reportMatchResult(game: GameSlug, matchId: number, input: 
     description: `Reported result of match #${matchId} (${scoreA} - ${scoreB})`,
     actorUserId,
     properties: { section: "result", winnerId: input.winnerId, scoreA, scoreB },
+  });
+  updateTag(matchTag(game, matchId));
+
+  return { ok: true };
+}
+
+/** Reports a double forfeit (-1 - -1): a group match both teams forfeited, a loss for both and no winner. */
+export async function reportDoubleForfeit(game: GameSlug, matchId: number): Promise<ReportResultResult> {
+  const actorUserId = await requireTournamentsActor(game);
+
+  try {
+    await resolveDoubleForfeit(game, matchId);
+  } catch (err) {
+    if (err instanceof MatchResolutionValidationError) {
+      const mapped: ReportResultFieldErrors = {};
+      for (const [field, code] of Object.entries(err.fieldErrors)) {
+        if (field === "score") mapped.score = code;
+        else mapped.matchId = code;
+      }
+      return { ok: false, fieldErrors: mapped };
+    }
+    throw err;
+  }
+  await logActivity({
+    game,
+    subject: "match",
+    subjectId: matchId,
+    event: "updated",
+    description: `Reported a double forfeit for match #${matchId}`,
+    actorUserId,
+    properties: { section: "result", doubleForfeit: true, scoreA: -1, scoreB: -1 },
   });
   updateTag(matchTag(game, matchId));
 

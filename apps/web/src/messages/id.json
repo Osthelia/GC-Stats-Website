@@ -4062,6 +4062,7 @@
             "game_diff": "Selisih game",
             "round_diff": "Selisih ronde",
             "head_to_head": "Head to head",
+            "head_to_head_points": "Poin pertemuan langsung",
             "h2h_map_diff": "Selisih map pada pertemuan langsung (2 tim)",
             "h2h_game_diff": "Selisih game pada pertemuan langsung (2 tim)",
             "h2h_round_diff": "Selisih ronde pada pertemuan langsung (2 tim)",
@@ -4434,7 +4435,7 @@
         "resultNeedsBothEntrants": "Kedua tim harus diatur sebelum hasil dapat dilaporkan.",
         "fieldScoreA": "Skor Tim A",
         "fieldScoreB": "Skor Tim B",
-        "scoreForfeitHint": "-1 = menang walkover untuk tim lain (tanpa kotak centang terpisah).",
+        "scoreForfeitHint": "-1 = menang walkover untuk tim lain (tanpa kotak centang terpisah). -1 di kedua sisi = walkover ganda, kekalahan bagi kedua tim (hanya pertandingan grup).",
         "fieldWinner": "Pemenang",
         "entrantALabel": "Tim A",
         "entrantBLabel": "Tim B",
@@ -4450,7 +4451,8 @@
           "mustBeAMatchParticipant": "Pemenang harus salah satu dari dua tim di pertandingan ini.",
           "mustBeANonNegativeInteger": "Skor harus bilangan bulat tidak negatif.",
           "mustDetermineAWinner": "Skor tidak boleh seri, pertandingan harus memiliki pemenang.",
-          "bothCannotForfeit": "Kedua tim tidak dapat walkover sekaligus."
+          "bothCannotForfeit": "Kedua tim hanya bisa walkover sekaligus di pertandingan grup.",
+          "doubleForfeitHasNextMatch": "Pertandingan ini mengirim pemenang atau yang kalah ke pertandingan lain, jadi kedua tim tidak bisa walkover sekaligus."
         },
         "wikicode": {
           "title": "Impor dari wikicode",

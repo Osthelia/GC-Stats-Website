@@ -4062,6 +4062,7 @@
             "game_diff": "Différence de parties",
             "round_diff": "Différence de rounds",
             "head_to_head": "Confrontation directe",
+            "head_to_head_points": "Confrontation directe aux points",
             "h2h_map_diff": "Différence de maps en confrontation directe (2 équipes)",
             "h2h_game_diff": "Différence de parties en confrontation directe (2 équipes)",
             "h2h_round_diff": "Différence de rounds en confrontation directe (2 équipes)",
@@ -4434,7 +4435,7 @@
         "resultNeedsBothEntrants": "Les deux équipes doivent être définies avant de pouvoir déclarer un résultat.",
         "fieldScoreA": "Score équipe A",
         "fieldScoreB": "Score équipe B",
-        "scoreForfeitHint": "-1 = victoire par forfait pour l'autre équipe (pas de case à cocher séparée).",
+        "scoreForfeitHint": "-1 = victoire par forfait pour l'autre équipe (pas de case à cocher séparée). -1 des deux côtés = double forfait, une défaite pour les deux équipes (matchs de groupe uniquement).",
         "fieldWinner": "Vainqueur",
         "entrantALabel": "Équipe A",
         "entrantBLabel": "Équipe B",
@@ -4450,7 +4451,8 @@
           "mustBeAMatchParticipant": "Le vainqueur doit être l'une des deux équipes du match.",
           "mustBeANonNegativeInteger": "Le score doit être un entier positif ou nul.",
           "mustDetermineAWinner": "Les scores ne peuvent pas être à égalité, un match doit avoir un vainqueur.",
-          "bothCannotForfeit": "Les deux équipes ne peuvent pas être en forfait en même temps."
+          "bothCannotForfeit": "Les deux équipes ne peuvent être en forfait que dans un match de groupe.",
+          "doubleForfeitHasNextMatch": "Ce match envoie son vainqueur ou son perdant vers un autre match, les deux équipes ne peuvent donc pas être en forfait."
         },
         "wikicode": {
           "title": "Import depuis du wikicode",

@@ -4058,6 +4058,7 @@
             "game_diff": "ゲーム差",
             "round_diff": "ラウンド差",
             "head_to_head": "直接対決",
+            "head_to_head_points": "直接対決のポイント",
             "h2h_map_diff": "直接対決のマップ得失差（2チーム）",
             "h2h_game_diff": "直接対決のゲーム得失差（2チーム）",
             "h2h_round_diff": "直接対決のラウンド得失差（2チーム）",
@@ -4430,7 +4431,7 @@
         "resultNeedsBothEntrants": "結果を報告する前に、両チームを設定する必要があります。",
         "fieldScoreA": "チームAのスコア",
         "fieldScoreB": "チームBのスコア",
-        "scoreForfeitHint": "-1 = 相手チームの不戦勝（別のチェックボックスはありません）。",
+        "scoreForfeitHint": "-1 = 相手チームの不戦勝（別のチェックボックスはありません）。両方が -1 = 両者不戦敗、両チームの敗戦（グループの試合のみ）。",
         "fieldWinner": "勝者",
         "entrantALabel": "チームA",
         "entrantBLabel": "チームB",
@@ -4446,7 +4447,8 @@
           "mustBeAMatchParticipant": "勝者はこの試合の2チームのいずれかである必要があります。",
           "mustBeANonNegativeInteger": "スコアは0以上の整数である必要があります。",
           "mustDetermineAWinner": "スコアを同点にすることはできません。試合には勝者が必要です。",
-          "bothCannotForfeit": "両チームが同時に不戦敗になることはできません。"
+          "bothCannotForfeit": "両チームが同時に不戦敗になれるのはグループの試合だけです。",
+          "doubleForfeitHasNextMatch": "この試合は勝者または敗者を別の試合に送るため、両チームを不戦敗にはできません。"
         },
         "wikicode": {
           "title": "Wikicodeからインポート",

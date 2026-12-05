@@ -16,7 +16,7 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { gameTables, valorantTables } from "@gc-stats/db";
 import { resolveMatchInGraph } from "@osthelia/bracket-engine";
 import { applyDownstreamPatches, hydrateOutgoingSubgraph, getMatch, type Tx } from "./repository";
-import { advanceSwissGroup, advanceRoundRobinGroup } from "./group-progression";
+import { advanceSwissGroup, advanceRoundRobinGroup, type ResolvedGroupMatch } from "./group-progression";
 import { resolveContainerRankQualifications, resolveContainerMatchQualifications, resolveMatchQualifications } from "./qualification-resolution";
 import { countsForStageScope, parseGroupConfig, usesStageScope } from "./config-types";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -103,31 +103,56 @@ export async function resolveMatch(game: GameSlug, input: ResolveMatchInput): Pr
     const [container] = await tx.select().from(stageContainers).where(eq(stageContainers.id, match.containerId));
     if (!container) throw new Error(`resolveMatch: container ${match.containerId} not found`);
 
-    const justCompleted = await isContainerJustCompleted(game, tx, container, match.round, input.winnerId, loserId);
-    if (justCompleted) {
-      await completeContainer(game, tx, container);
-    }
-    if (countsForStageScope(container)) {
-      await completeStageScopedGroups(game, tx, container.stageId);
-    }
+    await finishContainerAfterResult(game, tx, container, { containerId: container.id, round: match.round, winnerEntrantId: input.winnerId, loserEntrantId: loserId });
   });
+}
+
+/**
+ * Reports a double forfeit: both teams forfeited, so the match is completed without a winner (scores -1 - -1, the
+ * forfeit sentinel on both sides) and counts as a loss for both. Only a group match can end this way, and only one
+ * nothing in the bracket depends on (no winner or loser link to another match). The group then counts the loss for
+ * both teams, and finishes when it was its last match.
+ */
+export async function resolveDoubleForfeit(game: GameSlug, matchId: number): Promise<void> {
+  const { matches, stageContainers } = gameTables(game);
+  const match = await getMatch(game, matchId);
+  if (!match) throw new MatchResolutionValidationError({ matchId: "notFound" });
+  if (match.status === "completed") throw new MatchResolutionValidationError({ matchId: "alreadyCompleted" });
+  if (match.entrantAId === null || match.entrantBId === null) throw new MatchResolutionValidationError({ matchId: "notReady" });
+
+  const [container] = await db.select().from(stageContainers).where(eq(stageContainers.id, match.containerId));
+  if (!container) throw new Error(`resolveDoubleForfeit: container ${match.containerId} not found`);
+  if (container.containerType !== "group") throw new MatchResolutionValidationError({ score: "bothCannotForfeit" });
+  const { outgoingEdges } = await hydrateOutgoingSubgraph(game, matchId);
+  if (outgoingEdges.length > 0) throw new MatchResolutionValidationError({ score: "doubleForfeitHasNextMatch" });
+
+  await db.transaction(async (tx) => {
+    await tx.update(matches).set({ status: "completed", scoreA: -1, scoreB: -1, winnerId: null, isForfeit: true }).where(eq(matches.id, matchId));
+    await finishContainerAfterResult(game, tx, container, { containerId: container.id, round: match.round, winnerEntrantId: match.entrantAId!, loserEntrantId: match.entrantBId!, doubleForfeit: true });
+  });
+}
+
+/** After a result: the group's bookkeeping, then the container (and its stage) finished once nothing is left to play. */
+async function finishContainerAfterResult(game: GameSlug, tx: Tx, container: typeof valorantTables.stageContainers.$inferSelect, result: ResolvedGroupMatch): Promise<void> {
+  if (await isContainerJustCompleted(game, tx, container, result)) {
+    await completeContainer(game, tx, container);
+  }
+  if (countsForStageScope(container)) {
+    await completeStageScopedGroups(game, tx, container.stageId);
+  }
 }
 
 async function isContainerJustCompleted(
   game: GameSlug, tx: Tx,
   container: typeof valorantTables.stageContainers.$inferSelect,
-  round: number,
-  winnerId: number,
-  loserId: number
+  result: ResolvedGroupMatch
 ): Promise<boolean> {
-  const { stageContainers } = gameTables(game);
   if (container.containerType === "group") {
     const config = parseGroupConfig(container.config);
     if (config.type === "swiss") {
-      const result = await advanceSwissGroup(game, tx, config, { containerId: container.id, round, winnerEntrantId: winnerId, loserEntrantId: loserId });
-      return result.completed;
+      return (await advanceSwissGroup(game, tx, config, result)).completed;
     }
-    await advanceRoundRobinGroup(game, tx, { containerId: container.id, round, winnerEntrantId: winnerId, loserEntrantId: loserId });
+    await advanceRoundRobinGroup(game, tx, result);
     // A stage-scoped group counts matches stored elsewhere too, so completeStageScopedGroups decides for it.
     return config.matchScope === "container" && (await allMatchesCompleted(game, tx, container.id));
   }

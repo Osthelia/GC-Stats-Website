@@ -4058,6 +4058,7 @@
             "game_diff": "Spieldifferenz",
             "round_diff": "Rundendifferenz",
             "head_to_head": "Direkter Vergleich",
+            "head_to_head_points": "Direkter Vergleich nach Punkten",
             "h2h_map_diff": "Mapdifferenz im direkten Vergleich (2 Teams)",
             "h2h_game_diff": "Spieldifferenz im direkten Vergleich (2 Teams)",
             "h2h_round_diff": "Rundendifferenz im direkten Vergleich (2 Teams)",
@@ -4430,7 +4431,7 @@
         "resultNeedsBothEntrants": "Beide Teams müssen festgelegt sein, bevor ein Ergebnis gemeldet werden kann.",
         "fieldScoreA": "Ergebnis Team A",
         "fieldScoreB": "Ergebnis Team B",
-        "scoreForfeitHint": "-1 = Sieg durch Forfeit für das andere Team (keine separate Checkbox).",
+        "scoreForfeitHint": "-1 = Sieg durch Forfeit für das andere Team (keine separate Checkbox). -1 auf beiden Seiten = doppeltes Forfeit, eine Niederlage für beide Teams (nur Gruppenspiele).",
         "fieldWinner": "Sieger",
         "entrantALabel": "Team A",
         "entrantBLabel": "Team B",
@@ -4446,7 +4447,8 @@
           "mustBeAMatchParticipant": "Der Sieger muss eines der beiden Teams dieses Matches sein.",
           "mustBeANonNegativeInteger": "Das Ergebnis muss eine nicht negative ganze Zahl sein.",
           "mustDetermineAWinner": "Die Ergebnisse dürfen nicht unentschieden sein. Ein Match muss einen Sieger haben.",
-          "bothCannotForfeit": "Beide Teams können nicht gleichzeitig aufgeben."
+          "bothCannotForfeit": "Beide Teams können nur in einem Gruppenspiel aufgeben.",
+          "doubleForfeitHasNextMatch": "Dieses Spiel schickt seinen Sieger oder Verlierer in ein anderes Spiel, daher können nicht beide Teams aufgeben."
         },
         "wikicode": {
           "title": "Aus Wikicode importieren",

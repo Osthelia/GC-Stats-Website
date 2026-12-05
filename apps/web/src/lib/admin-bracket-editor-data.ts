@@ -29,6 +29,8 @@ export type EditorMatch = {
   scoreA: number | null;
   scoreB: number | null;
   winnerId: number | null;
+  /** With no winner on a completed match: a double forfeit, a loss for both. */
+  isForfeit?: boolean;
   scheduledAt: string | null;
   seeds: { slot: "a" | "b"; sourceType: string; sourceRef: unknown }[];
 };
@@ -102,6 +104,7 @@ export const getStageEditorData = cache(async (game: GameSlug, stageId: number):
       scoreA: m.scoreA,
       scoreB: m.scoreB,
       winnerId: m.winnerId,
+      isForfeit: m.isForfeit,
       scheduledAt: m.scheduledAt ? m.scheduledAt.toISOString() : null,
       seeds: seedsByMatch.get(m.id) ?? [],
     })),

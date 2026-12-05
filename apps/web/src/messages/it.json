@@ -4062,6 +4062,7 @@
             "game_diff": "Differenza partite",
             "round_diff": "Differenza round",
             "head_to_head": "Scontro diretto",
+            "head_to_head_points": "Scontro diretto a punti",
             "h2h_map_diff": "Differenza mappe negli scontri diretti (2 squadre)",
             "h2h_game_diff": "Differenza partite negli scontri diretti (2 squadre)",
             "h2h_round_diff": "Differenza round negli scontri diretti (2 squadre)",
@@ -4434,7 +4435,7 @@
         "resultNeedsBothEntrants": "Entrambi i team devono essere impostati prima di poter inserire un risultato.",
         "fieldScoreA": "Punteggio team A",
         "fieldScoreB": "Punteggio team B",
-        "scoreForfeitHint": "-1 = vittoria a tavolino per l'altro team (nessuna casella separata).",
+        "scoreForfeitHint": "-1 = vittoria a tavolino per l'altro team (nessuna casella separata). -1 da entrambe le parti = doppia sconfitta a tavolino, una sconfitta per entrambi i team (solo partite dei gironi).",
         "fieldWinner": "Vincitore",
         "entrantALabel": "Team A",
         "entrantBLabel": "Team B",
@@ -4450,7 +4451,8 @@
           "mustBeAMatchParticipant": "Il vincitore deve essere uno dei due team di questo match.",
           "mustBeANonNegativeInteger": "Il punteggio deve essere un intero non negativo.",
           "mustDetermineAWinner": "I punteggi non possono essere in parità, un match deve avere un vincitore.",
-          "bothCannotForfeit": "I due team non possono perdere a tavolino contemporaneamente."
+          "bothCannotForfeit": "I due team possono perdere a tavolino insieme solo in una partita dei gironi.",
+          "doubleForfeitHasNextMatch": "Questa partita manda il vincitore o lo sconfitto a un'altra partita, quindi i due team non possono perdere entrambi a tavolino."
         },
         "wikicode": {
           "title": "Importa da wikicode",

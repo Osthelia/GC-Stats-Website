@@ -26,7 +26,7 @@ export const MAX_POINTS = 1000;
 export const EMPTY_POINTS: StandingsPointsConfig = { matchWin: 0, matchLoss: 0, mapWin: 0, mapLoss: 0, roundWin: 0, roundLoss: 0, forfeitWin: 0, forfeitLoss: 0 };
 
 // Tiebreakers a group format understands, applied after the match record
-export const ROUND_ROBIN_TIEBREAKERS = ["points", "head_to_head", "h2h_map_diff", "h2h_round_diff", "map_diff", "round_diff", "seed"] as const satisfies readonly RoundRobinTiebreaker[];
+export const ROUND_ROBIN_TIEBREAKERS = ["points", "head_to_head", "head_to_head_points", "h2h_map_diff", "h2h_round_diff", "map_diff", "round_diff", "seed"] as const satisfies readonly RoundRobinTiebreaker[];
 export const SWISS_TIEBREAKERS = [...ROUND_ROBIN_TIEBREAKERS, "buchholz", "buchholz_median"] as const satisfies readonly SwissStandingsTiebreaker[];
 
 /** Order applied to a new group, and to one that has none of its own. */

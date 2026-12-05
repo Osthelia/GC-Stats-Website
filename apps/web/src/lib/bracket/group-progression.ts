@@ -19,8 +19,10 @@ import type { GameSlug } from "@gc-stats/db/game";
 export interface ResolvedGroupMatch {
   containerId: number;
   round: number;
+  /** For a double forfeit, it does not metter which team is entered where. */
   winnerEntrantId: number;
   loserEntrantId: number;
+  doubleForfeit?: boolean;
 }
 
 async function getGroupEntries(game: GameSlug, tx: Tx, containerId: number) {
@@ -28,9 +30,19 @@ async function getGroupEntries(game: GameSlug, tx: Tx, containerId: number) {
   return tx.select().from(groupEntries).where(eq(groupEntries.containerId, containerId));
 }
 
-/** Wins/losses bookkeeping shared by every group format (swiss, round robin). */
+/** Wins/losses bookkeeping shared by every group format (swiss, round robin). A double forfeit is a loss for both. */
 export async function bumpRecordAfterMatch(game: GameSlug, tx: Tx, m: ResolvedGroupMatch): Promise<void> {
   const { groupEntries } = gameTables(game);
+  if (m.doubleForfeit) {
+    const both = await tx
+      .select()
+      .from(groupEntries)
+      .where(and(eq(groupEntries.containerId, m.containerId), inArray(groupEntries.entrantId, [m.winnerEntrantId, m.loserEntrantId])));
+    for (const entry of both) {
+      await tx.update(groupEntries).set({ losses: entry.losses + 1 }).where(eq(groupEntries.id, entry.id));
+    }
+    return;
+  }
   const [winnerEntry] = await tx
     .select()
     .from(groupEntries)
@@ -160,11 +172,15 @@ export async function advanceRoundRobinGroup(game: GameSlug, tx: Tx, m: Resolved
   await bumpRecordAfterMatch(game, tx, m);
 }
 
-/** Wins/losses per entrant from the completed matches of the given containers (every entrant with a match is listed). */
+export function isDoubleForfeit(m: { status: string; isForfeit: boolean; winnerId: number | null }): boolean {
+  return m.status === "completed" && m.isForfeit && m.winnerId === null;
+}
+
+/** Wins/losses per entrant from the completed matches of the given containers (every entrant with a match is listed). A double forfeit is a loss for both. */
 export async function recordsFromMatches(game: GameSlug, tx: Tx, containerIds: number[]): Promise<Map<number, { wins: number; losses: number }>> {
   const { matches } = gameTables(game);
   const containerMatches = await tx
-    .select({ entrantAId: matches.entrantAId, entrantBId: matches.entrantBId, winnerId: matches.winnerId, status: matches.status })
+    .select({ entrantAId: matches.entrantAId, entrantBId: matches.entrantBId, winnerId: matches.winnerId, status: matches.status, isForfeit: matches.isForfeit })
     .from(matches)
     .where(inArray(matches.containerId, containerIds));
 
@@ -173,7 +189,13 @@ export async function recordsFromMatches(game: GameSlug, tx: Tx, containerIds: n
     for (const id of [m.entrantAId, m.entrantBId]) {
       if (id !== null && !record.has(id)) record.set(id, { wins: 0, losses: 0 });
     }
-    if (m.status !== "completed" || m.winnerId === null || m.entrantAId === null || m.entrantBId === null) continue;
+    if (m.status !== "completed" || m.entrantAId === null || m.entrantBId === null) continue;
+    if (isDoubleForfeit(m)) {
+      record.get(m.entrantAId)!.losses++;
+      record.get(m.entrantBId)!.losses++;
+      continue;
+    }
+    if (m.winnerId === null) continue;
     const loserId = m.winnerId === m.entrantAId ? m.entrantBId : m.entrantAId;
     record.get(m.winnerId)!.wins++;
     record.get(loserId)!.losses++;

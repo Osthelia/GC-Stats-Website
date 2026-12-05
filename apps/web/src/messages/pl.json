@@ -4058,6 +4058,7 @@
             "game_diff": "Różnica gier",
             "round_diff": "Różnica rund",
             "head_to_head": "Bezpośrednie starcie",
+            "head_to_head_points": "Bezpośrednie starcia – punkty",
             "h2h_map_diff": "Różnica map w meczach bezpośrednich (2 drużyny)",
             "h2h_game_diff": "Różnica gier w meczach bezpośrednich (2 drużyny)",
             "h2h_round_diff": "Różnica rund w meczach bezpośrednich (2 drużyny)",
@@ -4430,7 +4431,7 @@
         "resultNeedsBothEntrants": "Obie drużyny muszą być ustawione, zanim będzie można wpisać wynik.",
         "fieldScoreA": "Wynik drużyny A",
         "fieldScoreB": "Wynik drużyny B",
-        "scoreForfeitHint": "-1 = walkower dla drugiej drużyny (bez osobnego pola wyboru).",
+        "scoreForfeitHint": "-1 = walkower dla drugiej drużyny (bez osobnego pola wyboru). -1 po obu stronach = podwójny walkower, porażka obu drużyn (tylko mecze grupowe).",
         "fieldWinner": "Zwycięzca",
         "entrantALabel": "Drużyna A",
         "entrantBLabel": "Drużyna B",
@@ -4446,7 +4447,8 @@
           "mustBeAMatchParticipant": "Zwycięzcą musi być jedna z dwóch drużyn tego meczu.",
           "mustBeANonNegativeInteger": "Wynik musi być nieujemną liczbą całkowitą.",
           "mustDetermineAWinner": "Wyniki nie mogą być równe, mecz musi mieć zwycięzcę.",
-          "bothCannotForfeit": "Obie drużyny nie mogą jednocześnie przegrać walkowerem."
+          "bothCannotForfeit": "Obie drużyny mogą przegrać walkowerem jednocześnie tylko w meczu grupowym.",
+          "doubleForfeitHasNextMatch": "Ten mecz przekazuje zwycięzcę lub przegranego do innego meczu, więc obie drużyny nie mogą przegrać walkowerem."
         },
         "wikicode": {
           "title": "Import z wikicode",

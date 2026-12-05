@@ -4058,6 +4058,7 @@
             "game_diff": "Oyun farkı",
             "round_diff": "Raunt farkı",
             "head_to_head": "İkili averaj",
+            "head_to_head_points": "İkili averaj puanı",
             "h2h_map_diff": "İkili maçlarda harita farkı (2 takım)",
             "h2h_game_diff": "İkili maçlarda oyun farkı (2 takım)",
             "h2h_round_diff": "İkili maçlarda round farkı (2 takım)",
@@ -4430,7 +4431,7 @@
         "resultNeedsBothEntrants": "Bir sonuç bildirilmeden önce iki takım da ayarlanmalıdır.",
         "fieldScoreA": "Takım A skoru",
         "fieldScoreB": "Takım B skoru",
-        "scoreForfeitHint": "-1 = diğer takım için hükmen galibiyet (ayrı bir onay kutusu yok).",
+        "scoreForfeitHint": "-1 = diğer takım için hükmen galibiyet (ayrı bir onay kutusu yok). İki tarafta da -1 = çifte hükmen mağlubiyet, iki takım için de yenilgi (yalnızca grup maçları).",
         "fieldWinner": "Galip",
         "entrantALabel": "Takım A",
         "entrantBLabel": "Takım B",
@@ -4446,7 +4447,8 @@
           "mustBeAMatchParticipant": "Galip, bu maçtaki iki takımdan biri olmalıdır.",
           "mustBeANonNegativeInteger": "Skor negatif olmayan bir tam sayı olmalıdır.",
           "mustDetermineAWinner": "Skorlar berabere olamaz, bir maçın galibi olmalıdır.",
-          "bothCannotForfeit": "İki takım aynı anda hükmen mağlup olamaz."
+          "bothCannotForfeit": "İki takım aynı anda yalnızca bir grup maçında hükmen mağlup olabilir.",
+          "doubleForfeitHasNextMatch": "Bu maç kazananını veya kaybedenini başka bir maça gönderiyor, bu yüzden iki takım birden hükmen mağlup olamaz."
         },
         "wikicode": {
           "title": "Wikicode'dan içe aktar",
