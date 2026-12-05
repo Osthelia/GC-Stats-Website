@@ -261,7 +261,7 @@ export async function getPickFormData(game: GameSlug, userId: string, stageId: n
     status.phase === "locked" && status.groupPickMode === "standings" ? groupContainerRows.filter((c) => c.status === "completed") : [];
   const rankings = await Promise.all(rankedContainers.map(async (c) => [c.id, await computeContainerStandings(game, db, c.id, c.config)] as const));
   const actualStandingRanks: Record<number, Record<number, number>> = {};
-  for (const [containerId, ranked] of rankings) actualStandingRanks[containerId] = Object.fromEntries(ranked.map((r) => [Number(r.id), r.rank]));
+  for (const [containerId, ranked] of rankings) actualStandingRanks[containerId] = Object.fromEntries(ranked.map((r) => [Number(r.id), r.position]));
 
   return {
     tournamentId: editorData.tournamentId,
@@ -448,7 +448,7 @@ async function loadStageLeaderboardContext(game: GameSlug, stageId: number): Pro
 
   const groupContainers = matchesMode ? [] : editorData.containers.filter((c) => c.containerType === "group" && c.status === "completed");
   const rankings = await Promise.all(groupContainers.map(async (c) => [c.id, await computeContainerStandings(game, db, c.id, c.config, editorData.containers)] as const));
-  const rankByContainerAndEntrant = new Map(rankings.map(([containerId, ranked]) => [containerId, new Map(ranked.map((r) => [Number(r.id), r.rank]))]));
+  const rankByContainerAndEntrant = new Map(rankings.map(([containerId, ranked]) => [containerId, new Map(ranked.map((r) => [Number(r.id), r.position]))]));
 
   const participantIds = [...new Set([...matchPickRows.map((r) => r.userId), ...standingPickRows.map((r) => r.userId)])];
   const nameById = new Map<string, string | null>();

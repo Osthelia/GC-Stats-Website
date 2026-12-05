@@ -4069,6 +4069,8 @@
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Le squadre ancora a pari merito condividono la posizione",
+        "fieldSharedRanksHint": "Le squadre che i criteri di spareggio non separano ricevono la stessa posizione in classifica (1, 2, 2, 4). Restano elencate in ordine di seed, e le regole di qualificazione e il pick'em seguono ancora quell'ordine.",
         "pointsConfig": {
           "title": "Punti",
           "hint": "Ogni match, mappa e round vinto o perso dà punti alla squadra. I round contano solo sulle mappe con un punteggio registrato. Se attivi, i punti ordinano le squadre prima del bilancio delle partite e degli spareggi.",

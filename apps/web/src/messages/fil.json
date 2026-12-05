@@ -4069,6 +4069,8 @@
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Ang mga team na tabla pa rin ay magkapareho ng ranggo",
+        "fieldSharedRanksHint": "Ang mga team na hindi mapaghiwalay ng tiebreakers ay pareho ng ranggo sa table (1, 2, 2, 4). Nakalista pa rin sila ayon sa seed, at iyon pa rin ang sinusunod ng qualification rules at pick'em.",
         "pointsConfig": {
           "title": "Puntos",
           "hint": "Bawat match, map at round na naipanalo o natalo ay nagbibigay ng puntos sa team. Binibilang lang ang mga round sa mga map na may naitalang score. Kapag naka-on, inaayos ng puntos ang mga team bago ang rekord ng laban at mga tiebreaker.",

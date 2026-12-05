@@ -47,6 +47,7 @@ type FormState = {
   maxRounds: string;
   stageScope: boolean;
   tiebreakers: string[];
+  sharedRanks: boolean;
   pointsOn: boolean;
   points: Record<PointsField, string>;
 };
@@ -65,6 +66,7 @@ function emptyState(game: GameSlug, parentId: number | null = null): FormState {
     maxRounds: "5",
     stageScope: false,
     tiebreakers: defaultTiebreakers(game),
+    sharedRanks: false,
     pointsOn: false,
     points: pointsState(EMPTY_POINTS),
   };
@@ -88,6 +90,7 @@ function stateFromContainer(game: GameSlug, container: AdminContainerRow): FormS
   }
   const allowed: readonly string[] = allowedTiebreakers(game, config.type);
   base.tiebreakers = config.tiebreakers.filter((tiebreaker) => allowed.includes(tiebreaker));
+  base.sharedRanks = config.sharedRanks;
   base.pointsOn = config.pointsConfig !== null;
   base.points = pointsState(config.pointsConfig ?? EMPTY_POINTS);
   return base;
@@ -150,6 +153,7 @@ export function ContainerDialog({
             eliminateAtLosses: form.groupFormat === "swiss" && form.eliminateAtLosses.trim() !== "" ? Number(form.eliminateAtLosses) : null,
             maxRounds: form.groupFormat === "swiss" ? Number(form.maxRounds) : null,
             tiebreakers: form.tiebreakers,
+            sharedRanks: form.sharedRanks,
             pointsConfig,
           };
     startTransition(async () => {
@@ -276,6 +280,11 @@ export function ContainerDialog({
                     {err("tiebreakers")}
                   </p>
                 )}
+                <label className="mt-1 flex w-fit cursor-pointer items-center gap-2 text-sm">
+                  <Checkbox checked={form.sharedRanks} onCheckedChange={(checked) => set("sharedRanks", checked === true)} />
+                  {t("fieldSharedRanks")}
+                </label>
+                <p className="text-xs text-muted-foreground">{t("fieldSharedRanksHint")}</p>
               </div>
 
               <div className="flex flex-col gap-3 rounded-md border p-3">

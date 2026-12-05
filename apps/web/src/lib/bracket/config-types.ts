@@ -65,6 +65,7 @@ export interface SwissGroupConfig {
   roundFormat: Record<number, number>;
   tiebreakers: SwissStandingsTiebreaker[];
   pointsConfig: StandingsPointsConfig | null;
+  sharedRanks: boolean;
 }
 
 export interface RoundRobinGroupConfig {
@@ -72,6 +73,8 @@ export interface RoundRobinGroupConfig {
   matchScope: GroupMatchScope;
   tiebreakers: RoundRobinTiebreaker[];
   pointsConfig: StandingsPointsConfig | null;
+  /** Teams the tiebreakers can't separate share their rank (1, 2, 2, 4) on the table. */
+  sharedRanks: boolean;
 }
 
 export type GroupContainerConfig = SwissGroupConfig | RoundRobinGroupConfig;
@@ -120,6 +123,7 @@ export function parseGroupConfig(config: unknown): GroupContainerConfig {
       roundFormat: c.roundFormat ?? {},
       tiebreakers: c.tiebreakers ?? [...DEFAULT_TIEBREAKERS],
       pointsConfig: parsePointsConfig(c.pointsConfig),
+      sharedRanks: c.sharedRanks === true,
     };
   }
   if (type === "round_robin") {
@@ -129,6 +133,7 @@ export function parseGroupConfig(config: unknown): GroupContainerConfig {
       matchScope: c.matchScope === "stage" ? "stage" : "container",
       tiebreakers: c.tiebreakers ?? [...DEFAULT_TIEBREAKERS],
       pointsConfig: parsePointsConfig(c.pointsConfig),
+      sharedRanks: c.sharedRanks === true,
     };
   }
   throw new Error(`parseGroupConfig: unknown group config type "${String(type)}"`);

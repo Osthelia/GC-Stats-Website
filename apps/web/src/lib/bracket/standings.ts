@@ -20,7 +20,7 @@ import { disqualifiedEntrantIds, isDoubleForfeit, recordsFromMatches } from "./g
 import { buchholzMedianOf } from "./median-buchholz";
 import type { GameSlug } from "@gc-stats/db/game";
 
-export type GroupStandingsEntry = RankedStandingsEntry & { mapWins: number; mapLosses: number; roundWins: number; roundLosses: number };
+export type GroupStandingsEntry = RankedStandingsEntry & { position: number; mapWins: number; mapLosses: number; roundWins: number; roundLosses: number };
 
 type MapRecord = { mapWins: number; mapLosses: number; roundWins: number; roundLosses: number };
 export type StandingsMatch = { id: number; entrantAId: number | null; entrantBId: number | null; winnerId: number | null; status: string; isForfeit: boolean };
@@ -172,7 +172,7 @@ export async function computeContainerStandings(game: GameSlug, tx: Tx, containe
       points: points?.get(entrantId) ?? 0,
     };
   });
-  const withMapRecord = (ranked: RankedStandingsEntry[]): GroupStandingsEntry[] =>
+  const withMapRecord = (ranked: (RankedStandingsEntry & { position: number })[]): GroupStandingsEntry[] =>
     ranked.map((r) => ({ ...r, ...(records.totals.get(Number(r.id)) ?? emptyMapRecord()) }));
 
   const calculator =
@@ -180,6 +180,23 @@ export async function computeContainerStandings(game: GameSlug, tx: Tx, containe
   const ranked = calculator.recompute(dtos);
   // Points, when enabled, come before the match record and the tiebreakers.
   if (points) ranked.sort((a, b) => (b.points ?? 0) - (a.points ?? 0));
-  // One rank per entrant, those the chain leaves level are listed in seed order.
-  return withMapRecord(ranked.map((r, i) => ({ ...r, rank: i + 1 })));
+  // Those the chain leaves level are listed in seed order, and share their rank when the group says so.
+  return withMapRecord(assignRanks(ranked, { shared: config.sharedRanks, byPoints: points !== null }));
+}
+
+/**
+ * Final ranks of a table already in order. `position` is each team's place in the list (1, 2, 3, 4): qualification
+ * rules and pick'em go by it. `rank` is what the table shows: the position, or with `shared` the rank of the first
+ * team of a tie the tiebreakers could not break (1, 2, 2, 4). The engine already gives such a tie one rank; when
+ * points rank the table first, the points must be equal too.
+ */
+export function assignRanks<T extends RankedStandingsEntry>(ordered: readonly T[], options: { shared: boolean; byPoints: boolean }): (T & { position: number })[] {
+  const out: (T & { position: number })[] = [];
+  ordered.forEach((entry, i) => {
+    const before = ordered[i - 1];
+    const tied =
+      options.shared && before !== undefined && before.rank === entry.rank && (!options.byPoints || (before.points ?? 0) === (entry.points ?? 0));
+    out.push({ ...entry, position: i + 1, rank: tied ? out[i - 1]!.rank : i + 1 });
+  });
+  return out;
 }

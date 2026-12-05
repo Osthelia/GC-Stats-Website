@@ -4065,6 +4065,8 @@
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Weiterhin gleichstehende Teams teilen sich den Rang",
+        "fieldSharedRanksHint": "Teams, die die Tiebreaker nicht trennen können, bekommen in der Tabelle denselben Rang (1, 2, 2, 4). Sie werden weiter nach Seed aufgelistet, und Qualifikationsregeln sowie Pick'em richten sich weiter nach dieser Reihenfolge.",
         "pointsConfig": {
           "title": "Punkte",
           "hint": "Jedes gewonnene oder verlorene Match, jede Map und jede Runde bringt dem Team Punkte. Runden zählen nur auf Maps mit erfasstem Ergebnis. Wenn aktiviert, ordnen Punkte die Teams vor der Matchbilanz und den Tiebreakern.",

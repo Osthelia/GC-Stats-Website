@@ -4065,6 +4065,8 @@
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Hâlâ eşit olan takımlar sırayı paylaşır",
+        "fieldSharedRanksHint": "Eşitlik bozma kurallarının ayıramadığı takımlar tabloda aynı sırayı alır (1, 2, 2, 4). Yine seed sırasına göre listelenirler; eleme kuralları ve pick'em yine bu sırayı kullanır.",
         "pointsConfig": {
           "title": "Puan",
           "hint": "Kazanılan veya kaybedilen her maç, harita ve raunt takıma puan kazandırır. Rauntlar yalnızca skoru girilmiş haritalarda sayılır. Etkinleştirildiğinde puanlar, takımları maç karnesinden ve eşitlik bozuculardan önce sıralar.",

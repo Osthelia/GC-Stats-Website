@@ -4065,6 +4065,8 @@
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Equipes ainda empatadas dividem a posição",
+        "fieldSharedRanksHint": "Equipes que os critérios de desempate não separam recebem a mesma posição na tabela (1, 2, 2, 4). Continuam listadas pela ordem de seed, e as regras de classificação e o pick'em continuam usando essa ordem.",
         "pointsConfig": {
           "title": "Pontos",
           "hint": "Cada partida, mapa e round ganho ou perdido dá pontos à equipe. Os rounds só contam nos mapas com placar registrado. Quando ativados, os pontos ordenam as equipes antes do retrospecto de partidas e dos desempates.",

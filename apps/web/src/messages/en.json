@@ -4069,6 +4069,8 @@
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Teams still tied share their rank",
+        "fieldSharedRanksHint": "Teams the tiebreakers can't separate get the same rank on the table (1, 2, 2, 4). They are still listed in seed order, and qualification rules and pick'em still go by that order.",
         "pointsConfig": {
           "title": "Points",
           "hint": "Each match, map and round won or lost gives points to the team. Rounds count only on maps with a recorded score. When enabled, points rank the teams before the match record and the tiebreakers.",

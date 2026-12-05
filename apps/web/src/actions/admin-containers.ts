@@ -60,6 +60,8 @@ export type ContainerInput =
       // Ordered, applied after the match record
       tiebreakers: string[];
       pointsConfig: PointsInput;
+      // Teams still tied after the tiebreakers share their rank on the table.
+      sharedRanks?: boolean;
     };
 
 function validateContainer(game: GameSlug, input: ContainerInput): ContainerFieldErrors {
@@ -99,7 +101,8 @@ function buildConfig(input: ContainerInput): Record<string, unknown> {
   if (input.containerType === "bracket") return {};
   const { tiebreakers } = input;
   const pointsConfig = input.pointsConfig && Object.fromEntries(POINTS_FIELDS.map((f) => [f, input.pointsConfig![f]]));
-  if (input.groupFormat === "round_robin") return { type: "round_robin", matchScope: input.matchScope ?? "container", tiebreakers, pointsConfig };
+  const sharedRanks = input.sharedRanks === true;
+  if (input.groupFormat === "round_robin") return { type: "round_robin", matchScope: input.matchScope ?? "container", tiebreakers, pointsConfig, sharedRanks };
   return {
     type: "swiss",
     matchScope: "container",
@@ -110,6 +113,7 @@ function buildConfig(input: ContainerInput): Record<string, unknown> {
     roundFormat: {},
     tiebreakers,
     pointsConfig,
+    sharedRanks,
   };
 }
 
