@@ -20,7 +20,7 @@ import type { GameSlug } from "@gc-stats/db/game";
 export interface ResolvedGroupMatch {
   containerId: number;
   round: number;
-  /** For a double forfeit, it does not metter which team is entered where. */
+  /** For a double forfeit, it does not matter which team is entered where. */
   winnerEntrantId: number;
   loserEntrantId: number;
   doubleForfeit?: boolean;
@@ -102,15 +102,17 @@ export async function disqualifiedEntrantIds(game: GameSlug, tx: Tx, ids: readon
   return new Set(rows.map((r) => r.id));
 }
 
-/** Refreshes the stored Buchholz of every group of a tournament, after an entrant was disqualified or reinstated. */
+/** Refreshes the stored Buchholz of every Swiss group of a tournament (a round robin has none), after an entrant was disqualified or reinstated. */
 export async function recomputeTournamentBuchholz(game: GameSlug, tx: Tx, tournamentId: number): Promise<void> {
   const { stageContainers, stages } = gameTables(game);
   const groups = await tx
-    .select({ id: stageContainers.id })
+    .select({ id: stageContainers.id, config: stageContainers.config })
     .from(stageContainers)
     .innerJoin(stages, eq(stages.id, stageContainers.stageId))
     .where(and(eq(stages.tournamentId, tournamentId), eq(stageContainers.containerType, "group")));
-  for (const group of groups) await recomputeAndStoreBuchholz(game, tx, group.id);
+  for (const group of groups) {
+    if ((group.config as { type?: string } | null)?.type === "swiss") await recomputeAndStoreBuchholz(game, tx, group.id);
+  }
 }
 
 export async function recomputeAndStoreBuchholz(game: GameSlug, tx: Tx, containerId: number): Promise<void> {
