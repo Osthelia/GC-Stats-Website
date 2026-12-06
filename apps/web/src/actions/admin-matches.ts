@@ -22,6 +22,7 @@ import { matchTag } from "@/lib/cache-tags";
 import { usesStageScope } from "@/lib/bracket/config-types";
 import { resolveMatch, resolveDoubleForfeit, MatchResolutionValidationError } from "@/lib/bracket/match-resolution-service";
 import { maybeAutoCompleteMatchFromMaps } from "@/lib/bracket/auto-complete-match";
+import { syncGroupRecordsFromMatches } from "@/lib/bracket/group-progression";
 import { MAP_OPTIONS, MAP_UNKNOWN, VALORANT_MAP_POOL } from "@/lib/valorant-maps";
 import { VALORANT_AGENTS } from "@/lib/valorant-agents";
 import { WIKICODE_MAX_LENGTH, parseMapVeto, parseMapTemplates } from "@/lib/wikicode-import";
@@ -133,8 +134,16 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
+  // A reopened group match drops its result, and the group's record is worked out again without it.
+  // A bracket match keeps its result: its winner and loser have already moved on to the next matches.
+  const [container] = locked && input.status !== "completed"
+    ? await db.select({ containerType: stageContainers.containerType }).from(stageContainers).where(eq(stageContainers.id, existing.containerId)).limit(1)
+    : [];
+  const reopenedGroupMatch = container?.containerType === "group";
+
   const values = {
     ...(locked ? {} : { entrantAId: input.entrantAId, entrantBId: input.entrantBId }),
+    ...(reopenedGroupMatch ? { winnerId: null, scoreA: null, scoreB: null, isForfeit: false } : {}),
     status: input.status,
     bestOf,
     scheduledAt,
@@ -143,6 +152,7 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
   };
   await db.transaction(async (tx) => {
     await tx.update(matches).set(values).where(eq(matches.id, matchId));
+    if (reopenedGroupMatch) await syncGroupRecordsFromMatches(game, tx, existing.containerId);
     const changes = diffChanges(existing, values);
     if (Object.keys(changes).length > 0) {
       await logActivity({ game, subject: "match", subjectId: matchId, event: "updated", description: `Updated match #${matchId}`, actorUserId, changes }, tx);
