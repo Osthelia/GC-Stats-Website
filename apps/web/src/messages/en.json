@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Make a donation",
-      "body": "A one-time or recurring donation on Ko-fi helps us cover hosting and the time spent on the project, without ever putting anything behind a paywall.",
-      "cta": "Support us on Ko-fi"
+      "body": "A one-time or recurring donation helps us cover hosting and the time spent on the project, without ever putting anything behind a paywall."
     },
     "contact": {
       "title": "Get in touch",
@@ -1797,6 +1796,22 @@
     "colChampion": "Champion",
     "allGames": "All games",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Donate",
+    "title": "Support Osthelia",
+    "lead": "Osthelia stays free and independent thanks to you. Pick the platform that suits you.",
+    "close": "Close",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "A donation to the non profit, through a platform made for associations.",
+      "fee": "No fee"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "A single or monthly donation, no commitment.",
+      "fee": "No fee"
+    }
   },
   "footer": {
     "tagline": "Every official Game Changers competition, in one place.",

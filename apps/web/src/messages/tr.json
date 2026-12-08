@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Bağış yapın",
-      "body": "Ko-fi üzerinden tek seferlik veya tekrarlayan bir bağış, hiçbir şeyi ödeme duvarının arkasına koymadan barındırma maliyetlerini ve projeye harcanan zamanı karşılamamıza yardımcı olur.",
-      "cta": "Ko-fi üzerinden destek olun"
+      "body": "Tek seferlik veya tekrarlayan bir bağış, hiçbir şeyi ödeme duvarının arkasına koymadan barındırma maliyetlerini ve projeye harcanan zamanı karşılamamıza yardımcı olur."
     },
     "contact": {
       "title": "Bize ulaşın",
@@ -1797,6 +1796,22 @@
     "colChampion": "Şampiyon",
     "allGames": "Tüm oyunlar",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Bağış yap",
+    "title": "Osthelia'yı destekle",
+    "lead": "Osthelia sizin sayenizde ücretsiz ve bağımsız kalıyor. Size uygun platformu seçin.",
+    "close": "Kapat",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Derneklere özel bir platform üzerinden derneğe bağış.",
+      "fee": "Ücretsiz"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Tek seferlik veya aylık bağış, taahhüt yok.",
+      "fee": "Ücretsiz"
+    }
   },
   "footer": {
     "tagline": "Tüm resmi Game Changers yarışmaları, tek bir yerde.",

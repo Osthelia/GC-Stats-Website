@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Fazer uma doação",
-      "body": "Uma doação única ou recorrente no Ko-fi nos ajuda a cobrir a hospedagem e o tempo dedicado ao projeto, sem nunca colocar nada atrás de um paywall.",
-      "cta": "Apoie a gente no Ko-fi"
+      "body": "Uma doação única ou recorrente nos ajuda a cobrir a hospedagem e o tempo dedicado ao projeto, sem nunca colocar nada atrás de um paywall."
     },
     "contact": {
       "title": "Entre em contato",
@@ -1800,6 +1799,22 @@
     "colChampion": "Campeão",
     "allGames": "Todas as partidas",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Fazer uma doação",
+    "title": "Apoie a Osthelia",
+    "lead": "A Osthelia continua gratuita e independente graças a você. Escolha a plataforma que preferir.",
+    "close": "Fechar",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Uma doação à associação, por uma plataforma feita para associações.",
+      "fee": "Sem taxas"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Uma doação única ou mensal, sem compromisso.",
+      "fee": "Sem taxas"
+    }
   },
   "footer": {
     "tagline": "Todas as competições oficiais Game Changers, em um só lugar.",

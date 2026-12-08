@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Berdonasi",
-      "body": "Donasi sekali atau berulang di Ko-fi membantu kami menutup biaya hosting dan waktu yang dihabiskan untuk proyek ini, tanpa pernah menaruh apa pun di balik paywall.",
-      "cta": "Dukung kami di Ko-fi"
+      "body": "Donasi sekali atau berulang membantu kami menutup biaya hosting dan waktu yang dihabiskan untuk proyek ini, tanpa pernah menaruh apa pun di balik paywall."
     },
     "contact": {
       "title": "Hubungi kami",
@@ -1804,6 +1803,22 @@
     "colChampion": "Champion",
     "allGames": "Semua game",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Berdonasi",
+    "title": "Dukung Osthelia",
+    "lead": "Osthelia tetap gratis dan independen berkat kamu. Pilih platform yang cocok untukmu.",
+    "close": "Tutup",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Donasi untuk asosiasi melalui platform khusus asosiasi.",
+      "fee": "Tanpa biaya"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Donasi sekali atau bulanan, tanpa komitmen.",
+      "fee": "Tanpa biaya"
+    }
   },
   "footer": {
     "tagline": "Setiap kompetisi resmi Game Changers, di satu tempat.",

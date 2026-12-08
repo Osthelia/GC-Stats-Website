@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Faire un don",
-      "body": "Un don ponctuel ou récurrent sur Ko-fi nous aide à couvrir l'hébergement et le temps passé sur le projet, sans jamais rien mettre derrière un paywall.",
-      "cta": "Soutenir sur Ko-fi"
+      "body": "Un don ponctuel ou récurrent nous aide à couvrir l'hébergement et le temps passé sur le projet, sans jamais rien mettre derrière un paywall."
     },
     "contact": {
       "title": "Nous contacter",
@@ -1801,6 +1800,22 @@
     "colChampion": "Champion",
     "allGames": "Toutes les parties",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Faire un don",
+    "title": "Soutenir Osthelia",
+    "lead": "Osthelia reste gratuite et indépendante grâce à vous. Choisissez la plateforme qui vous convient.",
+    "close": "Fermer",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Un don à l'association, via une plateforme dédiée aux associations.",
+      "fee": "Sans frais"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Un don ponctuel ou mensuel, sans engagement.",
+      "fee": "Sans frais"
+    }
   },
   "footer": {
     "tagline": "Toutes les compétitions officielles Game Changers, au même endroit.",

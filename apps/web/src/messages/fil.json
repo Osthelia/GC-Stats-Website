@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Magbigay ng donasyon",
-      "body": "Ang minsanan o paulit-ulit na donasyon sa Ko-fi ay tumutulong sa aming bayaran ang hosting at ang oras na iginugugol sa proyekto, nang hindi naglalagay ng anuman sa likod ng paywall.",
-      "cta": "Suportahan kami sa Ko-fi"
+      "body": "Ang minsanan o paulit-ulit na donasyon ay tumutulong sa aming bayaran ang hosting at ang oras na iginugugol sa proyekto, nang hindi naglalagay ng anuman sa likod ng paywall."
     },
     "contact": {
       "title": "Makipag-ugnayan",
@@ -1801,6 +1800,22 @@
     "colChampion": "Champion",
     "allGames": "Lahat ng laro",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Mag-donate",
+    "title": "Suportahan ang Osthelia",
+    "lead": "Nananatiling libre at malaya ang Osthelia dahil sa iyo. Piliin ang platform na bagay sa iyo.",
+    "close": "Isara",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Donasyon sa asosasyon gamit ang platform na para sa mga asosasyon.",
+      "fee": "Walang bayad"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Minsanan o buwanang donasyon, walang obligasyon.",
+      "fee": "Walang bayad"
+    }
   },
   "footer": {
     "tagline": "Lahat ng opisyal na kompetisyon ng Game Changers, sa isang lugar.",

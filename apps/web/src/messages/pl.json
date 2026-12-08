@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Przekaż darowiznę",
-      "body": "Jednorazowa lub cykliczna darowizna na Ko-fi pomaga nam pokryć koszty hostingu i czas poświęcony projektowi, bez chowania czegokolwiek za paywallem.",
-      "cta": "Wesprzyj nas na Ko-fi"
+      "body": "Jednorazowa lub cykliczna darowizna pomaga nam pokryć koszty hostingu i czas poświęcony projektowi, bez chowania czegokolwiek za paywallem."
     },
     "contact": {
       "title": "Skontaktuj się z nami",
@@ -1800,6 +1799,22 @@
     "colChampion": "Czempion",
     "allGames": "Wszystkie gry",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Przekaż darowiznę",
+    "title": "Wesprzyj Osthelia",
+    "lead": "Dzięki Tobie Osthelia pozostaje darmowa i niezależna. Wybierz platformę, która Ci odpowiada.",
+    "close": "Zamknij",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Darowizna dla stowarzyszenia przez platformę stworzoną dla stowarzyszeń.",
+      "fee": "Bez opłat"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Jednorazowa lub comiesięczna darowizna, bez zobowiązań.",
+      "fee": "Bez opłat"
+    }
   },
   "footer": {
     "tagline": "Wszystkie oficjalne rozgrywki Game Changers w jednym miejscu.",

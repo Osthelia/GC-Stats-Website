@@ -1142,8 +1142,7 @@
     },
     "donate": {
       "title": "후원하기",
-      "body": "Ko-fi를 통한 일회성 또는 정기 후원은 호스팅 비용과 프로젝트에 투입되는 시간을 지원하는 데 도움이 되며, 어떤 것도 유료 장벽 뒤에 두지 않아요.",
-      "cta": "Ko-fi에서 후원하기"
+      "body": "일회성 또는 정기 후원은 호스팅 비용과 프로젝트에 투입되는 시간을 지원하는 데 도움이 되며, 어떤 것도 유료 장벽 뒤에 두지 않아요."
     },
     "contact": {
       "title": "연락하기",
@@ -1789,6 +1788,22 @@
     "colChampion": "챔피언",
     "allGames": "모든 게임",
     "draft": "드래프트"
+  },
+  "donate": {
+    "button": "후원하기",
+    "title": "Osthelia 후원하기",
+    "lead": "여러분 덕분에 Osthelia는 무료이며 독립적으로 운영됩니다. 원하는 플랫폼을 선택하세요.",
+    "close": "닫기",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "단체 전용 플랫폼을 통한 협회 후원이에요.",
+      "fee": "수수료 없음"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "일회성 또는 월간 후원, 약정 없음.",
+      "fee": "수수료 없음"
+    }
   },
   "footer": {
     "tagline": "모든 공식 Game Changers 대회를 한곳에서 만나보세요.",

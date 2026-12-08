@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Quyên góp",
-      "body": "Một khoản quyên góp một lần hoặc định kỳ trên Ko-fi giúp chúng tôi trang trải chi phí lưu trữ và thời gian dành cho dự án, mà không bao giờ đặt bất cứ thứ gì sau bức tường trả phí.",
-      "cta": "Ủng hộ chúng tôi trên Ko-fi"
+      "body": "Một khoản quyên góp một lần hoặc định kỳ giúp chúng tôi trang trải chi phí lưu trữ và thời gian dành cho dự án, mà không bao giờ đặt bất cứ thứ gì sau bức tường trả phí."
     },
     "contact": {
       "title": "Liên hệ",
@@ -1797,6 +1796,22 @@
     "colChampion": "Tướng",
     "allGames": "Tất cả các ván",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Quyên góp",
+    "title": "Ủng hộ Osthelia",
+    "lead": "Nhờ có bạn, Osthelia luôn miễn phí và độc lập. Hãy chọn nền tảng phù hợp với bạn.",
+    "close": "Đóng",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Quyên góp cho hiệp hội qua nền tảng dành riêng cho các hiệp hội.",
+      "fee": "Không mất phí"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Quyên góp một lần hoặc hằng tháng, không ràng buộc.",
+      "fee": "Không mất phí"
+    }
   },
   "footer": {
     "tagline": "Mọi giải đấu Game Changers chính thức, tại một nơi.",

@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Eine Spende tätigen",
-      "body": "Eine einmalige oder wiederkehrende Spende auf Ko-fi hilft uns, Hosting und die für das Projekt aufgewendete Zeit zu decken, ohne jemals etwas hinter eine Bezahlschranke zu stellen.",
-      "cta": "Unterstützen Sie uns auf Ko-fi"
+      "body": "Eine einmalige oder wiederkehrende Spende hilft uns, Hosting und die für das Projekt aufgewendete Zeit zu decken, ohne jemals etwas hinter eine Bezahlschranke zu stellen."
     },
     "contact": {
       "title": "Kontaktieren Sie uns",
@@ -1800,6 +1799,22 @@
     "colChampion": "Champion",
     "allGames": "Alle Spiele",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Spenden",
+    "title": "Osthelia unterstützen",
+    "lead": "Dank dir bleibt Osthelia kostenlos und unabhängig. Wähle die Plattform, die dir passt.",
+    "close": "Schließen",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Eine Spende an den Verein über eine Plattform für Vereine.",
+      "fee": "Ohne Gebühren"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Eine einmalige oder monatliche Spende, ohne Verpflichtung.",
+      "fee": "Ohne Gebühren"
+    }
   },
   "footer": {
     "tagline": "Jeder offizielle Game Changers Wettbewerb, an einem Ort.",

@@ -1142,8 +1142,7 @@
     },
     "donate": {
       "title": "進行捐贈",
-      "body": "在 Ko-fi 上進行一次性或定期捐贈，可以幫助我們支付託管費用及專案投入的時間，同時我們絕不會將任何內容放到付費牆後。",
-      "cta": "在 Ko-fi 上支援我們"
+      "body": "一次性或定期捐贈，可以幫助我們支付託管費用及專案投入的時間，同時我們絕不會將任何內容放到付費牆後。"
     },
     "contact": {
       "title": "聯絡我們",
@@ -1789,6 +1788,22 @@
     "colChampion": "英雄",
     "allGames": "所有對局",
     "draft": "禁選"
+  },
+  "donate": {
+    "button": "捐款",
+    "title": "支持 Osthelia",
+    "lead": "有了你的支持，Osthelia 才能保持免費與獨立。請選擇適合你的平台。",
+    "close": "關閉",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "透過專為社團打造的平台向協會捐款。",
+      "fee": "免手續費"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "單次或每月捐款，無需長期承諾。",
+      "fee": "免手續費"
+    }
   },
   "footer": {
     "tagline": "匯聚所有官方 Game Changers 賽事。",
