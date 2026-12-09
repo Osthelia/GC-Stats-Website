@@ -30,6 +30,7 @@ export type ApiGroupParticipant = {
 
 export type ApiGroupStanding = ApiGroupParticipant & {
   rank: number;
+  position: number;
   seed: number | null;
   status: string | null;
   matches_won: number;
@@ -207,6 +208,7 @@ export async function getTournamentGroupsV3(game: GameSlug, tournamentId: number
         {
           ...participant,
           rank: s.rank,
+          position: s.position,
           seed: s.seed > 0 ? s.seed : null,
           status: statusByEntry.get(`${c.id}:${entrantId}`) ?? null,
           matches_won: s.wins,

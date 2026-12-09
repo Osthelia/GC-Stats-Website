@@ -638,6 +638,13 @@
       "when": 1796066163997,
       "tag": "0090_val_riot_matchlist_entries",
       "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1796816751131,
+      "tag": "0091_entrants_disqualified",
+      "breakpoints": true
     }
   ]
 }

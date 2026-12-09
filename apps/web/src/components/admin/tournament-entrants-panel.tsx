@@ -158,7 +158,16 @@ export function TournamentEntrantsPanel({
             {rows.map((entrant) => (
               <TableRow key={entrant.id}>
                 <TableCell className="text-muted-foreground">{entrant.seed ?? "-"}</TableCell>
-                <TableCell className="font-medium">{entrant.displayName}</TableCell>
+                <TableCell className="font-medium">
+                  <span className="flex flex-wrap items-center gap-1.5">
+                    <span className={entrant.disqualified ? "text-muted-foreground line-through" : undefined}>{entrant.displayName}</span>
+                    {entrant.disqualified && (
+                      <Badge variant="outline" className="border-destructive/30 bg-destructive/10 text-[10px] text-destructive" title={t("disqualifiedHint")}>
+                        {t("disqualifiedBadge")}
+                      </Badge>
+                    )}
+                  </span>
+                </TableCell>
                 <TableCell>
                   <Badge
                     variant="outline"

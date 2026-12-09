@@ -3794,6 +3794,9 @@
         "addSuccess": "參賽方已新增。",
         "updateSuccess": "參賽方已更新。",
         "removeSuccess": "參賽方已移除。",
+        "disqualifiedBadge": "已取消資格",
+        "disqualifiedHint": "在賽事的積分表、隊伍列表與競猜中隱藏。其比賽保留，並計入對手成績。",
+        "fieldDisqualified": "已被取消賽事資格",
         "error": {
           "required": "此欄位為必填項。",
           "tooLong": "內容過長。",
@@ -4028,16 +4031,22 @@
           "options": {
             "points": "積分",
             "buchholz": "Buchholz",
+            "buchholz_median": "中位布赫霍爾茲分",
             "map_diff": "地圖差",
             "game_diff": "對局差",
             "round_diff": "回合差",
             "head_to_head": "直接對戰",
+            "head_to_head_points": "直接對戰積分",
             "h2h_map_diff": "對戰地圖淨勝數（2 支隊伍）",
             "h2h_game_diff": "對戰對局淨勝數（2 支隊伍）",
             "h2h_round_diff": "對戰回合淨勝數（2 支隊伍）",
             "seed": "種子"
           }
         },
+        "fieldSharedRanks": "仍然平手的戰隊共享排名",
+        "fieldSharedRanksHint": "決勝規則無法區分的戰隊在積分榜上獲得相同排名（1、2、2、4）。它們仍按種子順序排列，晉級規則和預測仍按該順序計算。",
+        "fieldByeWeight": "布赫霍爾茲中輪空的權重",
+        "fieldByeWeightHint": "輪空或戰勝被取消資格隊伍的勝場,在布赫霍爾茲和中位布赫霍爾茲中作為對手分數的計算值,範圍 0 到 1(1 = 完整一勝,0.5 = 半勝)。積分表仍按完整一勝計算。",
         "pointsConfig": {
           "title": "積分",
           "hint": "每場勝負的比賽、地圖和回合都會為隊伍帶來積分。回合僅在已記錄比分的地圖上計算。啟用後，積分會優先於比賽戰績與決勝規則決定隊伍排名。",
@@ -4408,7 +4417,7 @@
         "resultNeedsBothEntrants": "必須先設定兩支戰隊才能上報結果。",
         "fieldScoreA": "戰隊 A 比分",
         "fieldScoreB": "戰隊 B 比分",
-        "scoreForfeitHint": "-1 表示對方因棄權獲勝（無需單獨勾選）。",
+        "scoreForfeitHint": "-1 表示對方因棄權獲勝（無需單獨勾選）。雙方皆為 -1 表示雙方棄權，兩隊都記一場負（僅限小組賽）。",
         "fieldWinner": "獲勝方",
         "entrantALabel": "戰隊 A",
         "entrantBLabel": "戰隊 B",
@@ -4424,7 +4433,8 @@
           "mustBeAMatchParticipant": "獲勝方必須是該比賽的兩支戰隊之一。",
           "mustBeANonNegativeInteger": "比分必須是非負整數。",
           "mustDetermineAWinner": "比分不能相同，比賽必須分出勝負。",
-          "bothCannotForfeit": "兩支戰隊不能同時棄權。"
+          "bothCannotForfeit": "只有小組賽中兩支戰隊才能同時棄權。",
+          "doubleForfeitHasNextMatch": "這場比賽會把勝者或敗者送進另一場比賽，因此兩隊不能同時棄權。"
         },
         "wikicode": {
           "title": "從 Wiki 程式碼匯入",

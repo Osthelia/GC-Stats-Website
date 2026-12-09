@@ -55,9 +55,14 @@ type FormState = {
   maxRounds: string;
   stageScope: boolean;
   tiebreakers: string[];
+  sharedRanks: boolean;
+  byeWeight: string;
   pointsOn: boolean;
   points: Record<PointsField, string>;
 };
+
+// The bye weight only matters to these tiebreakers.
+const usesBuchholz = (tiebreakers: string[]) => tiebreakers.includes("buchholz") || tiebreakers.includes("buchholz_median");
 
 const pointsState = (values: Record<PointsField, number>) =>
   Object.fromEntries(POINTS_FIELDS.map((f) => [f, String(values[f])])) as Record<PointsField, string>;
@@ -74,6 +79,8 @@ function emptyState(game: GameSlug, parentId: number | null = null): FormState {
     maxRounds: "5",
     stageScope: false,
     tiebreakers: defaultTiebreakers(game),
+    sharedRanks: false,
+    byeWeight: "1",
     pointsOn: false,
     points: pointsState(EMPTY_POINTS),
   };
@@ -94,9 +101,11 @@ function stateFromContainer(game: GameSlug, container: AdminContainerRow): FormS
     base.qualifyAtWins = config.qualifyAtWins !== null ? String(config.qualifyAtWins) : "";
     base.eliminateAtLosses = config.eliminateAtLosses !== null ? String(config.eliminateAtLosses) : "";
     base.maxRounds = String(config.maxRounds);
+    base.byeWeight = String(config.byeWeight);
   }
   const allowed: readonly string[] = allowedTiebreakers(game, config.type);
   base.tiebreakers = config.tiebreakers.filter((tiebreaker) => allowed.includes(tiebreaker));
+  base.sharedRanks = config.sharedRanks;
   base.pointsOn = config.pointsConfig !== null;
   base.points = pointsState(config.pointsConfig ?? EMPTY_POINTS);
   return base;
@@ -146,6 +155,7 @@ export function ContainerDialog({
       ? (Object.fromEntries(POINTS_FIELDS.map((f) => [f, form.points[f].trim() === "" ? null : Number(form.points[f])])) as Record<PointsField, number | null>)
       : null;
     const parentId = form.parentId === ROOT_VALUE ? null : Number(form.parentId);
+    const showByeWeight = form.groupFormat === "swiss" && usesBuchholz(form.tiebreakers);
     const input: ContainerInput =
       form.containerType === "bracket"
         ? { name: form.name, status: form.status, containerType: "bracket", parentId }
@@ -160,6 +170,9 @@ export function ContainerDialog({
             eliminateAtLosses: form.groupFormat === "swiss" && form.eliminateAtLosses.trim() !== "" ? Number(form.eliminateAtLosses) : null,
             maxRounds: form.groupFormat === "swiss" ? Number(form.maxRounds) : null,
             tiebreakers: form.tiebreakers,
+            sharedRanks: form.sharedRanks,
+            // An empty value is sent as null so the server can say it is invalid
+            ...(showByeWeight ? { byeWeight: form.byeWeight.trim() === "" ? null : Number(form.byeWeight) } : {}),
             pointsConfig,
           };
     startTransition(async () => {
@@ -329,7 +342,27 @@ export function ContainerDialog({
                     {err("tiebreakers")}
                   </p>
                 )}
+                <label className="mt-1 flex w-fit cursor-pointer items-center gap-2 text-sm">
+                  <Checkbox checked={form.sharedRanks} onCheckedChange={(checked) => set("sharedRanks", checked === true)} />
+                  {t("fieldSharedRanks")}
+                </label>
+                <p className="text-xs text-muted-foreground">{t("fieldSharedRanksHint")}</p>
               </div>
+
+              {form.groupFormat === "swiss" && usesBuchholz(form.tiebreakers) && (
+                <FormField label={t("fieldByeWeight")} htmlFor="ctr-bye-weight" required error={err("byeWeight")} hint={t("fieldByeWeightHint")}>
+                  <Input
+                    id="ctr-bye-weight"
+                    type="number"
+                    min={0}
+                    max={1}
+                    step="any"
+                    value={form.byeWeight}
+                    onChange={(e) => set("byeWeight", e.target.value)}
+                    aria-invalid={!!fieldErrors.byeWeight}
+                  />
+                </FormField>
+              )}
 
               <div className="flex flex-col gap-3 rounded-md border p-3">
                 <div>

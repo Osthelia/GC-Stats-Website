@@ -113,7 +113,8 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
     })
     .from(entrants)
     .leftJoin(teams, eq(teams.id, entrants.teamId))
-    .where(and(eq(entrants.tournamentId, tournamentId), stageCondition))
+    // A team disqualified from the tournament is not listed among its teams.
+    .where(and(eq(entrants.tournamentId, tournamentId), eq(entrants.disqualified, false), stageCondition))
     .orderBy(sql`${entrants.seed} nulls last`, entrants.id);
 
   if (entrantRows.length === 0) return [];

@@ -3798,6 +3798,9 @@
         "addSuccess": "出場チームを追加しました。",
         "updateSuccess": "出場チームを更新しました。",
         "removeSuccess": "出場チームを削除しました。",
+        "disqualifiedBadge": "失格",
+        "disqualifiedHint": "大会の順位表、チーム一覧、Pick'emから非表示になります。試合は残り、対戦相手の成績に数えられます。",
+        "fieldDisqualified": "大会から失格",
         "error": {
           "required": "この項目は必須です。",
           "tooLong": "長すぎます。",
@@ -4032,16 +4035,22 @@
           "options": {
             "points": "ポイント",
             "buchholz": "Buchholz",
+            "buchholz_median": "メディアン・ブッフホルツ",
             "map_diff": "マップ差",
             "game_diff": "ゲーム差",
             "round_diff": "ラウンド差",
             "head_to_head": "直接対決",
+            "head_to_head_points": "直接対決のポイント",
             "h2h_map_diff": "直接対決のマップ得失差（2チーム）",
             "h2h_game_diff": "直接対決のゲーム得失差（2チーム）",
             "h2h_round_diff": "直接対決のラウンド得失差（2チーム）",
             "seed": "シード"
           }
         },
+        "fieldSharedRanks": "同率のチームは順位を共有",
+        "fieldSharedRanksHint": "タイブレークで分けられないチームは順位表で同じ順位になります（1、2、2、4）。並びはシード順のままで、進出ルールとピックエムは引き続きその順番を使います。",
+        "fieldByeWeight": "Buchholzにおける不戦勝の重み",
+        "fieldByeWeightHint": "不戦勝、または失格チームへの勝利が、対戦相手としてのチームのスコア(BuchholzとMedian-Buchholz)でどれだけ数えられるか。0から1まで(1 = 1勝、0.5 = 0.5勝)。順位表では引き続き1勝として数えます。",
         "pointsConfig": {
           "title": "ポイント",
           "hint": "勝ったまたは負けた各試合、マップ、ラウンドがチームにポイントを与えます。ラウンドはスコアが記録されたマップでのみ数えられます。有効にすると、ポイントは試合成績とタイブレーカーより先にチームの順位を決めます。",
@@ -4412,7 +4421,7 @@
         "resultNeedsBothEntrants": "結果を報告する前に、両チームを設定する必要があります。",
         "fieldScoreA": "チームAのスコア",
         "fieldScoreB": "チームBのスコア",
-        "scoreForfeitHint": "-1 = 相手チームの不戦勝（別のチェックボックスはありません）。",
+        "scoreForfeitHint": "-1 = 相手チームの不戦勝（別のチェックボックスはありません）。両方が -1 = 両者不戦敗、両チームの敗戦（グループの試合のみ）。",
         "fieldWinner": "勝者",
         "entrantALabel": "チームA",
         "entrantBLabel": "チームB",
@@ -4428,7 +4437,8 @@
           "mustBeAMatchParticipant": "勝者はこの試合の2チームのいずれかである必要があります。",
           "mustBeANonNegativeInteger": "スコアは0以上の整数である必要があります。",
           "mustDetermineAWinner": "スコアを同点にすることはできません。試合には勝者が必要です。",
-          "bothCannotForfeit": "両チームが同時に不戦敗になることはできません。"
+          "bothCannotForfeit": "両チームが同時に不戦敗になれるのはグループの試合だけです。",
+          "doubleForfeitHasNextMatch": "この試合は勝者または敗者を別の試合に送るため、両チームを不戦敗にはできません。"
         },
         "wikicode": {
           "title": "Wikicodeからインポート",

@@ -52,6 +52,8 @@ export type AdminEntrantRow = {
   qualificationSourcePointTypeId: number | null;
   /** Effective source shown in the table: the manual one, else derived from the qualification rules. */
   qualificationSource: EntrantQualificationSource | null;
+  /** Disqualified from the tournament: hidden from its public tables and lists, its matches stay. */
+  disqualified: boolean;
 };
 
 export async function listTournamentEntrants(game: GameSlug, tournamentId: number): Promise<AdminEntrantRow[]> {
@@ -67,6 +69,7 @@ export async function listTournamentEntrants(game: GameSlug, tournamentId: numbe
       qualificationSourceType: entrants.qualificationSourceType,
       qualificationSourceTournamentId: entrants.qualificationSourceTournamentId,
       qualificationSourcePointTypeId: entrants.qualificationSourcePointTypeId,
+      disqualified: entrants.disqualified,
     })
     .from(entrants)
     .where(eq(entrants.tournamentId, tournamentId))

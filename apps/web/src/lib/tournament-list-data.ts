@@ -46,7 +46,7 @@ function teamsCountSql(game: GameSlug) {
   const { tournaments, entrants } = gameTables(game);
   return sql<number>`(
   SELECT COUNT(*) FROM ${entrants} e
-  WHERE e.tournament_id = ${qualifiedColumn(tournaments, "id")} AND e.kind = 'team'
+  WHERE e.tournament_id = ${qualifiedColumn(tournaments, "id")} AND e.kind = 'team' AND NOT e.disqualified
 )`;
 }
 

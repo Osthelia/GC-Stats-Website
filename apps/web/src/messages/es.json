@@ -3806,6 +3806,9 @@
         "addSuccess": "Participante añadido.",
         "updateSuccess": "Participante actualizado.",
         "removeSuccess": "Participante quitado.",
+        "disqualifiedBadge": "Descalificado",
+        "disqualifiedHint": "Oculto en las tablas, listas de equipos y pick'em del torneo. Sus partidas se mantienen y cuentan para sus rivales.",
+        "fieldDisqualified": "Descalificado del torneo",
         "error": {
           "required": "Este campo es obligatorio.",
           "tooLong": "Demasiado largo.",
@@ -4040,16 +4043,22 @@
           "options": {
             "points": "Puntos",
             "buchholz": "Buchholz",
+            "buchholz_median": "Buchholz mediano",
             "map_diff": "Diferencia de mapas",
             "game_diff": "Diferencia de partidas",
             "round_diff": "Diferencia de rondas",
             "head_to_head": "Enfrentamiento directo",
+            "head_to_head_points": "Enfrentamiento directo por puntos",
             "h2h_map_diff": "Diferencia de mapas en el enfrentamiento directo (2 equipos)",
             "h2h_game_diff": "Diferencia de partidas en el enfrentamiento directo (2 equipos)",
             "h2h_round_diff": "Diferencia de rondas en el enfrentamiento directo (2 equipos)",
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Los equipos aún empatados comparten puesto",
+        "fieldSharedRanksHint": "Los equipos que los desempates no logran separar reciben el mismo puesto en la tabla (1, 2, 2, 4). Siguen listados por orden de seed, y las reglas de clasificación y el pick'em siguen usando ese orden.",
+        "fieldByeWeight": "Peso de un bye en el Buchholz",
+        "fieldByeWeightHint": "Lo que vale un bye, o una victoria contra un equipo descalificado, en la puntuación de un equipo como rival en el Buchholz y el Buchholz mediano, de 0 a 1 (1 = una victoria completa, 0,5 = media victoria). La tabla lo sigue contando como una victoria completa.",
         "pointsConfig": {
           "title": "Puntos",
           "hint": "Cada partido, mapa y ronda ganado o perdido da puntos al equipo. Las rondas solo cuentan en los mapas con un marcador registrado. Cuando están activados, los puntos ordenan a los equipos antes que el balance de partidos y los desempates.",
@@ -4420,7 +4429,7 @@
         "resultNeedsBothEntrants": "Los dos equipos deben estar definidos antes de poder registrar un resultado.",
         "fieldScoreA": "Resultado del equipo A",
         "fieldScoreB": "Resultado del equipo B",
-        "scoreForfeitHint": "-1 = victoria por forfeit del otro equipo (sin casilla aparte).",
+        "scoreForfeitHint": "-1 = victoria por forfeit del otro equipo (sin casilla aparte). -1 en ambos lados = doble forfeit, una derrota para los dos equipos (solo partidos de grupo).",
         "fieldWinner": "Ganador",
         "entrantALabel": "Equipo A",
         "entrantBLabel": "Equipo B",
@@ -4436,7 +4445,8 @@
           "mustBeAMatchParticipant": "El ganador debe ser uno de los dos equipos de este partido.",
           "mustBeANonNegativeInteger": "El resultado debe ser un entero no negativo.",
           "mustDetermineAWinner": "Los resultados no pueden estar empatados, un partido debe tener un ganador.",
-          "bothCannotForfeit": "Los dos equipos no pueden perder por forfeit a la vez."
+          "bothCannotForfeit": "Los dos equipos solo pueden perder por forfeit a la vez en un partido de grupo.",
+          "doubleForfeitHasNextMatch": "Este partido envía a su ganador o perdedor a otro partido, así que los dos equipos no pueden perder por forfeit."
         },
         "wikicode": {
           "title": "Importar desde wikicode",

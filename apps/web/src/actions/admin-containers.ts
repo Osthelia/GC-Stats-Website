@@ -15,13 +15,13 @@
 import { and, eq, inArray, or } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables, valorantTablesOf } from "@gc-stats/db";
-import { rebuildGroupEntriesFromMatches } from "@/lib/bracket/group-progression";
+import { rebuildGroupEntriesFromMatches, recomputeAndStoreBuchholz } from "@/lib/bracket/group-progression";
 import { requireActorPermission } from "@/lib/rbac";
 import { containerOrderBy, nextContainerDisplayOrder } from "@/lib/bracket/container-order";
 import { isStageStatus, type StageStatus } from "@/lib/stage-status";
 import { gameHasMaps, type GameSlug } from "@gc-stats/db/game";
 import { checkMove, placeAmongSiblings, subtreeOf, type TreeRow } from "@osthelia/bracket-engine";
-import { MAX_POINTS, POINTS_FIELDS, allowedTiebreakers, type GroupMatchScope, type PointsField } from "@/lib/bracket/config-types";
+import { MAX_POINTS, POINTS_FIELDS, allowedTiebreakers, byeWeightOf, isByeWeight, type GroupMatchScope, type PointsField } from "@/lib/bracket/config-types";
 
 async function requireTournamentsActor(game: GameSlug): Promise<void> {
   await requireActorPermission(PERMISSIONS.tournamentsManage, game);
@@ -37,6 +37,7 @@ export type ContainerField =
   | "maxRounds"
   | "matchScope"
   | "tiebreakers"
+  | "byeWeight"
   | "riotClient"
   | `points.${PointsField}`;
 export type ContainerFieldErrors = Partial<Record<ContainerField, string>>;
@@ -61,6 +62,10 @@ export type ContainerInput =
       // Ordered, applied after the match record
       tiebreakers: string[];
       pointsConfig: PointsInput;
+      // Teams still tied after the tiebreakers share their rank on the table.
+      sharedRanks?: boolean;
+      // Swiss only, sent when a Buchholz tiebreaker is used: a bye's worth as an opponent's score, 0 to 1. Missing means 1.
+      byeWeight?: number | null;
     };
 
 function validateContainer(game: GameSlug, input: ContainerInput): ContainerFieldErrors {
@@ -76,6 +81,7 @@ function validateContainer(game: GameSlug, input: ContainerInput): ContainerFiel
       if (input.eliminateAtLosses !== null && (!Number.isInteger(input.eliminateAtLosses) || input.eliminateAtLosses < 1))
         fieldErrors.eliminateAtLosses = "invalid";
       if (!Number.isInteger(input.maxRounds) || (input.maxRounds ?? 0) < 1) fieldErrors.maxRounds = "invalid";
+      if (input.byeWeight !== undefined && !isByeWeight(input.byeWeight)) fieldErrors.byeWeight = "invalid";
     }
     // Swiss pairs inside one container and keeps per-container counters, so only round robin can count the whole stage.
     if (input.matchScope === "stage" && input.groupFormat !== "round_robin") fieldErrors.matchScope = "roundRobinOnly";
@@ -101,7 +107,8 @@ function buildConfig(input: ContainerInput): Record<string, unknown> {
   if (input.containerType === "bracket") return {};
   const { tiebreakers } = input;
   const pointsConfig = input.pointsConfig && Object.fromEntries(POINTS_FIELDS.map((f) => [f, input.pointsConfig![f]]));
-  if (input.groupFormat === "round_robin") return { type: "round_robin", matchScope: input.matchScope ?? "container", tiebreakers, pointsConfig };
+  const sharedRanks = input.sharedRanks === true;
+  if (input.groupFormat === "round_robin") return { type: "round_robin", matchScope: input.matchScope ?? "container", tiebreakers, pointsConfig, sharedRanks };
   return {
     type: "swiss",
     matchScope: "container",
@@ -112,6 +119,8 @@ function buildConfig(input: ContainerInput): Record<string, unknown> {
     roundFormat: {},
     tiebreakers,
     pointsConfig,
+    sharedRanks,
+    byeWeight: input.byeWeight ?? 1,
   };
 }
 
@@ -284,7 +293,11 @@ export async function updateContainer(game: GameSlug, id: number, stageId: numbe
       .update(stageContainers)
       .set({ name: input.name.trim(), status: input.status, containerType: input.containerType, config })
       .where(eq(stageContainers.id, id));
-    if (existing.containerType === input.containerType) return;
+    if (existing.containerType === input.containerType) {
+      // The stored Buchholz was worked out with the old bye weight.
+      if (input.containerType === "group" && byeWeightOf(existing.config) !== byeWeightOf(config)) await recomputeAndStoreBuchholz(game, tx, id);
+      return;
+    }
 
     if (input.containerType === "group") {
       const containerMatchIds = tx.select({ id: matches.id }).from(matches).where(eq(matches.containerId, id));

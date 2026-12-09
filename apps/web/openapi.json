@@ -2540,7 +2540,12 @@
             ]
           },
           "rank": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Rank shown on the table. Teams the tiebreakers can't separate share it when the group is set to share ranks (1, 2, 2, 4)."
+          },
+          "position": {
+            "type": "integer",
+            "description": "Place in the table, one per team (1, 2, 3, 4), in the order the standings list them. Qualification rules go by it."
           },
           "seed": {
             "type": [
@@ -2595,6 +2600,7 @@
           "name",
           "team",
           "rank",
+          "position",
           "seed",
           "status",
           "matches_won",

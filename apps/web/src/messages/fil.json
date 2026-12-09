@@ -3806,6 +3806,9 @@
         "addSuccess": "Naidagdag ang entrant.",
         "updateSuccess": "Na-update ang entrant.",
         "removeSuccess": "Naalis ang entrant.",
+        "disqualifiedBadge": "Disqualified",
+        "disqualifiedHint": "Nakatago sa mga table, listahan ng koponan at pick'em ng torneo. Nananatili ang mga laban nito at binibilang para sa mga kalaban.",
+        "fieldDisqualified": "Disqualified sa torneo",
         "error": {
           "required": "Kinakailangan ang field na ito.",
           "tooLong": "Masyadong mahaba.",
@@ -4040,16 +4043,22 @@
           "options": {
             "points": "Puntos",
             "buchholz": "Buchholz",
+            "buchholz_median": "Median Buchholz",
             "map_diff": "Diperensya ng map",
             "game_diff": "Diperensya ng laro",
             "round_diff": "Diperensya ng round",
             "head_to_head": "Head to head",
+            "head_to_head_points": "Puntos sa head to head",
             "h2h_map_diff": "Agwat ng mapa sa harapang laban (2 koponan)",
             "h2h_game_diff": "Agwat ng laro sa harapang laban (2 koponan)",
             "h2h_round_diff": "Agwat ng round sa harapang laban (2 koponan)",
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Ang mga team na tabla pa rin ay magkapareho ng ranggo",
+        "fieldSharedRanksHint": "Ang mga team na hindi mapaghiwalay ng tiebreakers ay pareho ng ranggo sa table (1, 2, 2, 4). Nakalista pa rin sila ayon sa seed, at iyon pa rin ang sinusunod ng qualification rules at pick'em.",
+        "fieldByeWeight": "Bigat ng bye sa Buchholz",
+        "fieldByeWeightHint": "Ang halaga ng isang bye, o ng panalo laban sa na-disqualify na team, sa score ng isang team bilang kalaban sa Buchholz at Median-Buchholz, mula 0 hanggang 1 (1 = buong panalo, 0.5 = kalahating panalo). Sa table, buong panalo pa rin ito.",
         "pointsConfig": {
           "title": "Puntos",
           "hint": "Bawat match, map at round na naipanalo o natalo ay nagbibigay ng puntos sa team. Binibilang lang ang mga round sa mga map na may naitalang score. Kapag naka-on, inaayos ng puntos ang mga team bago ang rekord ng laban at mga tiebreaker.",
@@ -4420,7 +4429,7 @@
         "resultNeedsBothEntrants": "Dapat nakatakda ang parehong team bago makapag-ulat ng resulta.",
         "fieldScoreA": "Iskor ng Team A",
         "fieldScoreB": "Iskor ng Team B",
-        "scoreForfeitHint": "-1 = panalo sa pamamagitan ng forfeit para sa kabilang team (walang hiwalay na checkbox).",
+        "scoreForfeitHint": "-1 = panalo sa pamamagitan ng forfeit para sa kabilang team (walang hiwalay na checkbox). -1 sa magkabilang panig = double forfeit, talo ang dalawang team (mga laban sa grupo lang).",
         "fieldWinner": "Nanalo",
         "entrantALabel": "Team A",
         "entrantBLabel": "Team B",
@@ -4436,7 +4445,8 @@
           "mustBeAMatchParticipant": "Ang nanalo ay dapat isa sa dalawang team sa laban na ito.",
           "mustBeANonNegativeInteger": "Dapat hindi negatibong integer ang iskor.",
           "mustDetermineAWinner": "Hindi maaaring tabla ang iskor, dapat may nanalo ang isang laban.",
-          "bothCannotForfeit": "Hindi maaaring mag-forfeit ang dalawang team nang sabay."
+          "bothCannotForfeit": "Sa laban sa grupo lang puwedeng mag-forfeit ang dalawang team nang sabay.",
+          "doubleForfeitHasNextMatch": "Ipinapadala ng laban na ito ang nanalo o natalo sa ibang laban, kaya hindi puwedeng mag-forfeit ang dalawang team."
         },
         "wikicode": {
           "title": "Mag-import mula sa wikicode",

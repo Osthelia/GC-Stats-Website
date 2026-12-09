@@ -13,14 +13,17 @@ import { and, eq, inArray } from "drizzle-orm";
 import { gameTables } from "@gc-stats/db";
 import { recomputeBuchholz, type SwissEntrant, type SwissHistoryEntry } from "@osthelia/bracket-engine";
 import type { Tx } from "./repository";
-import type { SwissGroupConfig } from "./config-types";
+import { byeWeightOf, type SwissGroupConfig } from "./config-types";
+import { matchResults } from "./match-outcome";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export interface ResolvedGroupMatch {
   containerId: number;
   round: number;
+  /** For a double forfeit, it does not matter which team is entered where. */
   winnerEntrantId: number;
   loserEntrantId: number;
+  doubleForfeit?: boolean;
 }
 
 async function getGroupEntries(game: GameSlug, tx: Tx, containerId: number) {
@@ -28,9 +31,22 @@ async function getGroupEntries(game: GameSlug, tx: Tx, containerId: number) {
   return tx.select().from(groupEntries).where(eq(groupEntries.containerId, containerId));
 }
 
-/** Wins/losses bookkeeping shared by every group format (swiss, round robin). */
+/** Wins/losses bookkeeping shared by every group format (swiss, round robin). A double forfeit is a loss for both. */
 export async function bumpRecordAfterMatch(game: GameSlug, tx: Tx, m: ResolvedGroupMatch): Promise<void> {
   const { groupEntries } = gameTables(game);
+  if (m.doubleForfeit) {
+    const both = await tx
+      .select()
+      .from(groupEntries)
+      .where(and(eq(groupEntries.containerId, m.containerId), inArray(groupEntries.entrantId, [m.winnerEntrantId, m.loserEntrantId])));
+    for (const entry of both) {
+      await tx
+        .update(groupEntries)
+        .set({ losses: entry.losses + 1 })
+        .where(eq(groupEntries.id, entry.id));
+    }
+    return;
+  }
   const [winnerEntry] = await tx
     .select()
     .from(groupEntries)
@@ -66,25 +82,66 @@ async function applyStatusThresholds(game: GameSlug, tx: Tx, containerId: number
   }
 }
 
-async function buildSwissHistory(game: GameSlug, tx: Tx, containerId: number): Promise<SwissHistoryEntry[]> {
+async function buildSwissHistory(game: GameSlug, tx: Tx, containerId: number): Promise<{ history: SwissHistoryEntry[]; byeWins: Map<number, number> }> {
   const { matches } = gameTables(game);
   const rows = await tx
     .select()
     .from(matches)
     .where(and(eq(matches.containerId, containerId), eq(matches.status, "completed")));
-  return rows
-    .filter((r) => r.entrantAId !== null && r.entrantBId !== null)
+  const disqualified = await disqualifiedEntrantIds(
+    game,
+    tx,
+    rows.flatMap((r) => [r.entrantAId, r.entrantBId]),
+  );
+  // A match against a disqualified team is a win, but that team is no opponent: like a bye, it adds nothing to a Buchholz.
+  const history = rows
+    .filter((r) => r.entrantAId !== null && r.entrantBId !== null && !disqualified.has(r.entrantAId) && !disqualified.has(r.entrantBId))
     .map((r) => ({ round: r.round, aId: String(r.entrantAId), bId: String(r.entrantBId) }));
+  // Those wins, per winner: worth the group's bye weight when the team is someone else's opponent.
+  const byeWins = new Map<number, number>();
+  for (const r of rows) {
+    const loserId = r.winnerId === r.entrantAId ? r.entrantBId : r.entrantAId;
+    if (r.winnerId !== null && loserId !== null && disqualified.has(loserId)) byeWins.set(r.winnerId, (byeWins.get(r.winnerId) ?? 0) + 1);
+  }
+  return { history, byeWins };
 }
 
-async function recomputeAndStoreBuchholz(game: GameSlug, tx: Tx, containerId: number): Promise<void> {
-  const { groupEntries } = gameTables(game);
+/** The entrants among `ids` that are disqualified from their tournament. */
+export async function disqualifiedEntrantIds(game: GameSlug, tx: Tx, ids: readonly (number | null)[]): Promise<Set<number>> {
+  const { entrants } = gameTables(game);
+  const unique = [...new Set(ids.filter((id): id is number => id !== null))];
+  if (unique.length === 0) return new Set();
+  const rows = await tx
+    .select({ id: entrants.id })
+    .from(entrants)
+    .where(and(inArray(entrants.id, unique), eq(entrants.disqualified, true)));
+  return new Set(rows.map((r) => r.id));
+}
+
+/** Refreshes the stored Buchholz of every Swiss group of a tournament (a round robin has none), after an entrant was disqualified or reinstated. */
+export async function recomputeTournamentBuchholz(game: GameSlug, tx: Tx, tournamentId: number): Promise<void> {
+  const { stageContainers, stages } = gameTables(game);
+  const groups = await tx
+    .select({ id: stageContainers.id, config: stageContainers.config })
+    .from(stageContainers)
+    .innerJoin(stages, eq(stages.id, stageContainers.stageId))
+    .where(and(eq(stages.tournamentId, tournamentId), eq(stageContainers.containerType, "group")));
+  for (const group of groups) {
+    if ((group.config as { type?: string } | null)?.type === "swiss") await recomputeAndStoreBuchholz(game, tx, group.id);
+  }
+}
+
+export async function recomputeAndStoreBuchholz(game: GameSlug, tx: Tx, containerId: number): Promise<void> {
+  const { groupEntries, stageContainers } = gameTables(game);
   const entries = await getGroupEntries(game, tx, containerId);
-  const history = await buildSwissHistory(game, tx, containerId);
+  const { history, byeWins } = await buildSwissHistory(game, tx, containerId);
+  const [container] = await tx.select({ config: stageContainers.config }).from(stageContainers).where(eq(stageContainers.id, containerId));
+  const byeWeight = byeWeightOf(container?.config);
   const dtos: SwissEntrant[] = entries.map((e) => ({
     id: String(e.entrantId),
     seed: e.seed ?? 0,
-    wins: e.wins,
+    // The opponent's score in a Buchholz: a bye (a full win in `wins`) and a win against a disqualified team are worth the group's bye weight.
+    wins: e.wins - (1 - byeWeight) * ((e.hadBye ? 1 : 0) + (byeWins.get(e.entrantId) ?? 0)),
     losses: e.losses,
     buchholz: e.buchholz,
     roundDiff: e.roundDiff,
@@ -94,8 +151,9 @@ async function recomputeAndStoreBuchholz(game: GameSlug, tx: Tx, containerId: nu
   const recomputed = recomputeBuchholz(dtos, history);
   for (const r of recomputed) {
     const entry = entries.find((e) => String(e.entrantId) === r.id)!;
-    if (entry.buchholz !== r.buchholz) {
-      await tx.update(groupEntries).set({ buchholz: r.buchholz }).where(eq(groupEntries.id, entry.id));
+    const buchholz = Math.round(r.buchholz);
+    if (entry.buchholz !== buchholz) {
+      await tx.update(groupEntries).set({ buchholz }).where(eq(groupEntries.id, entry.id));
     }
   }
 }
@@ -144,11 +202,17 @@ export async function advanceRoundRobinGroup(game: GameSlug, tx: Tx, m: Resolved
   await bumpRecordAfterMatch(game, tx, m);
 }
 
-/** Wins/losses per entrant from the completed matches of the given containers (every entrant with a match is listed). */
+/** Wins/losses per entrant from the completed matches of the given containers (every entrant with a match is listed). A double forfeit is a loss for both. */
 export async function recordsFromMatches(game: GameSlug, tx: Tx, containerIds: number[]): Promise<Map<number, { wins: number; losses: number }>> {
   const { matches } = gameTables(game);
   const containerMatches = await tx
-    .select({ entrantAId: matches.entrantAId, entrantBId: matches.entrantBId, winnerId: matches.winnerId, status: matches.status })
+    .select({
+      entrantAId: matches.entrantAId,
+      entrantBId: matches.entrantBId,
+      winnerId: matches.winnerId,
+      status: matches.status,
+      isForfeit: matches.isForfeit,
+    })
     .from(matches)
     .where(inArray(matches.containerId, containerIds));
 
@@ -157,10 +221,7 @@ export async function recordsFromMatches(game: GameSlug, tx: Tx, containerIds: n
     for (const id of [m.entrantAId, m.entrantBId]) {
       if (id !== null && !record.has(id)) record.set(id, { wins: 0, losses: 0 });
     }
-    if (m.status !== "completed" || m.winnerId === null || m.entrantAId === null || m.entrantBId === null) continue;
-    const loserId = m.winnerId === m.entrantAId ? m.entrantBId : m.entrantAId;
-    record.get(m.winnerId)!.wins++;
-    record.get(loserId)!.losses++;
+    for (const r of matchResults(m)) record.get(r.entrantId)![r.won ? "wins" : "losses"]++;
   }
   return record;
 }

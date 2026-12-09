@@ -3798,6 +3798,9 @@
         "addSuccess": "Katılımcı eklendi.",
         "updateSuccess": "Katılımcı güncellendi.",
         "removeSuccess": "Katılımcı kaldırıldı.",
+        "disqualifiedBadge": "Diskalifiye",
+        "disqualifiedHint": "Turnuvanın tablolarında, takım listelerinde ve pick'em'de gizlenir. Maçları kalır ve rakipleri için sayılır.",
+        "fieldDisqualified": "Turnuvadan diskalifiye",
         "error": {
           "required": "Bu alan zorunludur.",
           "tooLong": "Çok uzun.",
@@ -4032,16 +4035,22 @@
           "options": {
             "points": "Puan",
             "buchholz": "Buchholz",
+            "buchholz_median": "Medyan Buchholz",
             "map_diff": "Harita farkı",
             "game_diff": "Oyun farkı",
             "round_diff": "Raunt farkı",
             "head_to_head": "İkili averaj",
+            "head_to_head_points": "İkili averaj puanı",
             "h2h_map_diff": "İkili maçlarda harita farkı (2 takım)",
             "h2h_game_diff": "İkili maçlarda oyun farkı (2 takım)",
             "h2h_round_diff": "İkili maçlarda round farkı (2 takım)",
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Hâlâ eşit olan takımlar sırayı paylaşır",
+        "fieldSharedRanksHint": "Eşitlik bozma kurallarının ayıramadığı takımlar tabloda aynı sırayı alır (1, 2, 2, 4). Yine seed sırasına göre listelenirler; eleme kuralları ve pick'em yine bu sırayı kullanır.",
+        "fieldByeWeight": "Buchholz'da bay ağırlığı",
+        "fieldByeWeightHint": "Bir bay ya da diskalifiye edilmiş bir takıma karşı alınan galibiyetin, bir takımın rakip olarak Buchholz ve Medyan-Buchholz puanındaki değeri, 0 ile 1 arası (1 = tam galibiyet, 0,5 = yarım galibiyet). Tabloda yine tam galibiyet sayılır.",
         "pointsConfig": {
           "title": "Puan",
           "hint": "Kazanılan veya kaybedilen her maç, harita ve raunt takıma puan kazandırır. Rauntlar yalnızca skoru girilmiş haritalarda sayılır. Etkinleştirildiğinde puanlar, takımları maç karnesinden ve eşitlik bozuculardan önce sıralar.",
@@ -4412,7 +4421,7 @@
         "resultNeedsBothEntrants": "Bir sonuç bildirilmeden önce iki takım da ayarlanmalıdır.",
         "fieldScoreA": "Takım A skoru",
         "fieldScoreB": "Takım B skoru",
-        "scoreForfeitHint": "-1 = diğer takım için hükmen galibiyet (ayrı bir onay kutusu yok).",
+        "scoreForfeitHint": "-1 = diğer takım için hükmen galibiyet (ayrı bir onay kutusu yok). İki tarafta da -1 = çifte hükmen mağlubiyet, iki takım için de yenilgi (yalnızca grup maçları).",
         "fieldWinner": "Galip",
         "entrantALabel": "Takım A",
         "entrantBLabel": "Takım B",
@@ -4428,7 +4437,8 @@
           "mustBeAMatchParticipant": "Galip, bu maçtaki iki takımdan biri olmalıdır.",
           "mustBeANonNegativeInteger": "Skor negatif olmayan bir tam sayı olmalıdır.",
           "mustDetermineAWinner": "Skorlar berabere olamaz, bir maçın galibi olmalıdır.",
-          "bothCannotForfeit": "İki takım aynı anda hükmen mağlup olamaz."
+          "bothCannotForfeit": "İki takım aynı anda yalnızca bir grup maçında hükmen mağlup olabilir.",
+          "doubleForfeitHasNextMatch": "Bu maç kazananını veya kaybedenini başka bir maça gönderiyor, bu yüzden iki takım birden hükmen mağlup olamaz."
         },
         "wikicode": {
           "title": "Wikicode'dan içe aktar",

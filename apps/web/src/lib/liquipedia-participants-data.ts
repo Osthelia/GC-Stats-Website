@@ -9,7 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
 import { getTournamentLiquipediaPeople } from "@/lib/admin-liquipedia";
@@ -41,7 +41,8 @@ export async function getTournamentParticipantsWikicode(game: GameSlug, tourname
       qualificationSourcePointTypeId: entrants.qualificationSourcePointTypeId,
     })
     .from(entrants)
-    .where(eq(entrants.tournamentId, tournamentId));
+    // A disqualified team is left out, as everywhere else on the public pages.
+    .where(and(eq(entrants.tournamentId, tournamentId), eq(entrants.disqualified, false)));
   const teamEntrants = entrantRows.filter((e) => e.teamId !== null);
   if (teamEntrants.length === 0) return { wikicode: buildTeamParticipantsWikicode([]), teamCount: 0, unlinkedTeams: [], unlinkedPeopleCount: 0 };
 

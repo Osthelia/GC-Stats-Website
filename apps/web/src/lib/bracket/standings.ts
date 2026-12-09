@@ -22,13 +22,15 @@ import {
 import { listMatchMapResults, type MatchMapResult, type Tx } from "./repository";
 import { countsForStageScope, parseGroupConfig, type GroupContainerConfig } from "./config-types";
 import { computeContainerPoints } from "./points";
-import { recordsFromMatches } from "./group-progression";
+import { disqualifiedEntrantIds, recordsFromMatches } from "./group-progression";
+import { matchResults } from "./match-outcome";
+import { buchholzMedianOf } from "./median-buchholz";
 import type { GameSlug } from "@gc-stats/db/game";
 
-export type GroupStandingsEntry = RankedStandingsEntry & { mapWins: number; mapLosses: number; roundWins: number; roundLosses: number };
+export type GroupStandingsEntry = RankedStandingsEntry & { position: number; mapWins: number; mapLosses: number; roundWins: number; roundLosses: number };
 
 type MapRecord = { mapWins: number; mapLosses: number; roundWins: number; roundLosses: number };
-export type StandingsMatch = { id: number; entrantAId: number | null; entrantBId: number | null; winnerId: number | null; status: string };
+export type StandingsMatch = { id: number; entrantAId: number | null; entrantBId: number | null; winnerId: number | null; status: string; isForfeit: boolean };
 export type StandingsMap = Pick<MatchMapResult, "matchId" | "winner" | "isCompleted" | "isForfeit" | "roundsA" | "roundsB">;
 
 const emptyMapRecord = (): MapRecord => ({ mapWins: 0, mapLosses: 0, roundWins: 0, roundLosses: 0 });
@@ -81,10 +83,8 @@ export function groupRecords(containerMatches: StandingsMatch[], containerMaps: 
 
   const matchById = new Map(containerMatches.map((m) => [m.id, m]));
   for (const m of containerMatches) {
-    if (m.status !== "completed" || m.winnerId === null || m.entrantAId === null || m.entrantBId === null) continue;
-    const loserId = m.winnerId === m.entrantAId ? m.entrantBId : m.entrantAId;
-    addMeeting(m.winnerId, loserId, { wins: 1 });
-    addMeeting(loserId, m.winnerId, { losses: 1 });
+    // A double forfeit is a loss for both, also between them.
+    for (const r of matchResults(m)) addMeeting(r.entrantId, r.opponentId, r.won ? { wins: 1 } : { losses: 1 });
   }
 
   for (const map of containerMaps) {
@@ -141,6 +141,13 @@ async function resolveMatchScope(
   return { containerIds: siblings.filter(countsForStageScope).map((c) => c.id), pinnedOnly: true };
 }
 
+/** Wins against the given teams, from a team's head to head records. */
+export function winsAgainst(meetings: ReadonlyMap<string, HeadToHeadRecord> | undefined, opponents: ReadonlySet<number>): number {
+  let wins = 0;
+  for (const [opponentId, meeting] of meetings ?? []) if (opponents.has(Number(opponentId))) wins += meeting.wins;
+  return wins;
+}
+
 /** Ranked standings for a group container, using the calculator that
  *  matches its configured format (swiss vs round robin). Wins/losses are
  *  derived from the matches, and an entrant playing in the group without a
@@ -163,8 +170,18 @@ export async function computeContainerStandings(
     loadGroupRecords(game, tx, containerIds),
   ]);
   const storedById = new Map(storedEntries.map((e) => [e.entrantId, e]));
+  // A disqualified team is left out of the table. Its matches still count for its opponents.
+  const disqualified = await disqualifiedEntrantIds(game, tx, [...storedById.keys(), ...matchRecord.keys()]);
   // Cross-group play: the table is its pinned teams only, whoever else played the counted matches.
-  const entrantIds = pinnedOnly ? [...storedById.keys()] : [...new Set([...storedById.keys(), ...matchRecord.keys()])];
+  const entrantIds = (pinnedOnly ? [...storedById.keys()] : [...new Set([...storedById.keys(), ...matchRecord.keys()])]).filter((id) => !disqualified.has(id));
+
+  // A team's current wins as an opponent's score in Buchholz. A bye, and a win against a disqualified team, is a full
+  // win on the table but worth the group's bye weight here.
+  const byeWeight = config.type === "swiss" ? config.byeWeight : 1;
+  const winsOf = (entrantId: number) =>
+    (matchRecord.get(entrantId)?.wins ?? 0) +
+    (storedById.get(entrantId)?.hadBye ? byeWeight : 0) -
+    (1 - byeWeight) * winsAgainst(records.meetings.get(entrantId), disqualified);
 
   const dtos: StandingsEntry[] = entrantIds.map((entrantId) => {
     const stored = storedById.get(entrantId);
@@ -176,13 +193,15 @@ export async function computeContainerStandings(
       wins: record.wins + (stored?.hadBye ? 1 : 0),
       losses: record.losses,
       buchholz: stored?.buchholz ?? 0,
+      // Median-Buchholz from the counted matches each time (median-buchholz.ts), nothing is stored.
+      ...(config.type === "swiss" ? { buchholzMedian: buchholzMedianOf(records.meetings.get(entrantId), winsOf, (id) => !disqualified.has(id)) } : {}),
       roundDiff: maps.roundWins - maps.roundLosses,
       mapDiff: maps.mapWins - maps.mapLosses,
       meetings: records.meetings.get(entrantId),
       points: points?.get(entrantId) ?? 0,
     };
   });
-  const withMapRecord = (ranked: RankedStandingsEntry[]): GroupStandingsEntry[] =>
+  const withMapRecord = (ranked: (RankedStandingsEntry & { position: number })[]): GroupStandingsEntry[] =>
     ranked.map((r) => ({ ...r, ...(records.totals.get(Number(r.id)) ?? emptyMapRecord()) }));
 
   const calculator =
@@ -190,6 +209,25 @@ export async function computeContainerStandings(
   const ranked = calculator.recompute(dtos);
   // Points, when enabled, come before the match record and the tiebreakers.
   if (points) ranked.sort((a, b) => (b.points ?? 0) - (a.points ?? 0));
-  // One rank per entrant, those the chain leaves level are listed in seed order.
-  return withMapRecord(ranked.map((r, i) => ({ ...r, rank: i + 1 })));
+  // Those the chain leaves level are listed in seed order, and share their rank when the group says so.
+  return withMapRecord(assignRanks(ranked, { shared: config.sharedRanks, byPoints: points !== null }));
+}
+
+/**
+ * Final ranks of a table already in order. `position` is each team's place in the list (1, 2, 3, 4): qualification
+ * rules and pick'em go by it. `rank` is what the table shows: the position, or with `shared` the rank of the first
+ * team of a tie the tiebreakers could not break (1, 2, 2, 4). The engine already gives such a tie one rank; when
+ * points rank the table first, the points must be equal too.
+ */
+export function assignRanks<T extends RankedStandingsEntry>(
+  ordered: readonly T[],
+  options: { shared: boolean; byPoints: boolean },
+): (T & { position: number })[] {
+  const out: (T & { position: number })[] = [];
+  ordered.forEach((entry, i) => {
+    const before = ordered[i - 1];
+    const tied = options.shared && before !== undefined && before.rank === entry.rank && (!options.byPoints || (before.points ?? 0) === (entry.points ?? 0));
+    out.push({ ...entry, position: i + 1, rank: tied ? out[i - 1]!.rank : i + 1 });
+  });
+  return out;
 }

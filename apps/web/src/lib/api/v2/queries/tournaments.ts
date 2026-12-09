@@ -65,7 +65,8 @@ async function getTournamentEntrantsV2(game: GameSlug, tournamentId: number): Pr
     .select({ id: entrants.id, teamId: entrants.teamId, displayName: entrants.displayName, seed: entrants.seed, shortName: teams.shortName })
     .from(entrants)
     .leftJoin(teams, eq(teams.id, entrants.teamId))
-    .where(eq(entrants.tournamentId, tournamentId))
+    // Same list as the public page: a disqualified team is left out.
+    .where(and(eq(entrants.tournamentId, tournamentId), eq(entrants.disqualified, false)))
     .orderBy(sql`${entrants.seed} nulls last`, entrants.id);
 
   if (entrantRows.length === 0) return [];

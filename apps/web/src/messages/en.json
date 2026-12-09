@@ -3802,6 +3802,9 @@
         "addSuccess": "Entrant added.",
         "updateSuccess": "Entrant updated.",
         "removeSuccess": "Entrant removed.",
+        "disqualifiedBadge": "Disqualified",
+        "disqualifiedHint": "Hidden from the tournament's tables, team lists and pick'em. Its matches stay and count for its opponents.",
+        "fieldDisqualified": "Disqualified from the tournament",
         "error": {
           "required": "This field is required.",
           "tooLong": "Too long.",
@@ -4036,16 +4039,22 @@
           "options": {
             "points": "Points",
             "buchholz": "Buchholz",
+            "buchholz_median": "Median-Buchholz",
             "map_diff": "Map difference",
             "game_diff": "Game difference",
             "round_diff": "Round difference",
             "head_to_head": "Head to head",
+            "head_to_head_points": "Head to head points",
             "h2h_map_diff": "Head to head map difference (2 teams)",
             "h2h_game_diff": "Head to head game difference (2 teams)",
             "h2h_round_diff": "Head to head round difference (2 teams)",
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Teams still tied share their rank",
+        "fieldSharedRanksHint": "Teams the tiebreakers can't separate get the same rank on the table (1, 2, 2, 4). They are still listed in seed order, and qualification rules and pick'em still go by that order.",
+        "fieldByeWeight": "Bye weight in Buchholz",
+        "fieldByeWeightHint": "What a bye, or a win against a disqualified team, is worth in a team's score as someone else's opponent in Buchholz and Median-Buchholz, from 0 to 1 (1 = a full win, 0.5 = half a win). The table still counts it as a full win.",
         "pointsConfig": {
           "title": "Points",
           "hint": "Each match, map and round won or lost gives points to the team. Rounds count only on maps with a recorded score. When enabled, points rank the teams before the match record and the tiebreakers.",
@@ -4416,7 +4425,7 @@
         "resultNeedsBothEntrants": "Both teams must be set before a result can be reported.",
         "fieldScoreA": "Team A score",
         "fieldScoreB": "Team B score",
-        "scoreForfeitHint": "-1 = forfeit win for the other team (no separate checkbox).",
+        "scoreForfeitHint": "-1 = forfeit win for the other team (no separate checkbox). -1 on both sides = double forfeit, a loss for both teams (group matches only).",
         "fieldWinner": "Winner",
         "entrantALabel": "Team A",
         "entrantBLabel": "Team B",
@@ -4432,7 +4441,8 @@
           "mustBeAMatchParticipant": "The winner must be one of the two teams in this match.",
           "mustBeANonNegativeInteger": "The score must be a non-negative integer.",
           "mustDetermineAWinner": "Scores can't be tied, a match must have a winner.",
-          "bothCannotForfeit": "Both teams can't forfeit at the same time."
+          "bothCannotForfeit": "Both teams can only forfeit in a group match.",
+          "doubleForfeitHasNextMatch": "This match sends its winner or loser to another match, so both teams can't forfeit it."
         },
         "wikicode": {
           "title": "Import from wikicode",

@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { Check, Loader2, Lock } from "lucide-react";
 import { GOLD, RED, tint } from "@/lib/theme-colors";
 import { formatSideScore } from "@/lib/match-score-format";
+import { isDoubleForfeit } from "@/lib/bracket/match-outcome";
 import { FormattedDate } from "@/components/formatted-date";
 import { PickOutcomeIcon, OUTCOME_COLORS, type PickOutcome } from "@/components/pickem/pick-outcome-icon";
 import type { PickFormGroupContainer, PickFormGroupMatch } from "@/lib/pickem/pickem-data";
@@ -99,7 +100,10 @@ function GroupMatchCard({
 }) {
   const t = useTranslations("pickemPage");
   const live = match.status === "live";
-  const outcome: PickOutcome = pickedId === null || match.winnerId === null ? "pending" : match.winnerId === pickedId ? "correct" : "wrong";
+  // A double forfeit has no winner: both teams lost, so a pick on either one counts as right.
+  const doubleForfeit = isDoubleForfeit({ ...match, isForfeit: match.isForfeit ?? false });
+  const outcome: PickOutcome =
+    pickedId === null ? "pending" : doubleForfeit ? "correct" : match.winnerId === null ? "pending" : match.winnerId === pickedId ? "correct" : "wrong";
   const earned = outcome === "correct" ? pointsPerMatch : 0;
 
   const side = (entrantId: number | null, score: number | null) => {
@@ -107,7 +111,7 @@ function GroupMatchCard({
     const won = match.winnerId !== null && entrantId === match.winnerId;
     const lost = match.winnerId !== null && !won;
     const name = entrantId !== null ? (entrantNames[entrantId] ?? `#${entrantId}`) : null;
-    const color = name === null || lost ? "var(--gcs-text-tertiary)" : isPicked ? (won ? OUTCOME_COLORS.correct : GOLD) : "var(--gcs-text)";
+    const color = name === null || lost ? "var(--gcs-text-tertiary)" : isPicked ? (won || doubleForfeit ? OUTCOME_COLORS.correct : GOLD) : "var(--gcs-text)";
     const content = (
       <>
         <Check className="h-3 w-3 flex-none" style={{ opacity: isPicked ? 1 : 0, color: GOLD }} />

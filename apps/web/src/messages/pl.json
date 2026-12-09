@@ -3801,6 +3801,9 @@
         "addSuccess": "Uczestnik dodany.",
         "updateSuccess": "Uczestnik zaktualizowany.",
         "removeSuccess": "Uczestnik usunięty.",
+        "disqualifiedBadge": "Zdyskwalifikowana",
+        "disqualifiedHint": "Ukryta w tabelach, listach drużyn i pick'emie turnieju. Jej mecze zostają i liczą się dla rywali.",
+        "fieldDisqualified": "Zdyskwalifikowana z turnieju",
         "error": {
           "required": "To pole jest wymagane.",
           "tooLong": "Za długie.",
@@ -4035,16 +4038,22 @@
           "options": {
             "points": "Punkty",
             "buchholz": "Buchholz",
+            "buchholz_median": "Buchholz medianowy",
             "map_diff": "Różnica map",
             "game_diff": "Różnica gier",
             "round_diff": "Różnica rund",
             "head_to_head": "Bezpośrednie starcie",
+            "head_to_head_points": "Bezpośrednie starcia – punkty",
             "h2h_map_diff": "Różnica map w meczach bezpośrednich (2 drużyny)",
             "h2h_game_diff": "Różnica gier w meczach bezpośrednich (2 drużyny)",
             "h2h_round_diff": "Różnica rund w meczach bezpośrednich (2 drużyny)",
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Drużyny wciąż remisujące dzielą miejsce",
+        "fieldSharedRanksHint": "Drużyny, których nie rozdzielą kryteria rozstrzygające, dostają w tabeli to samo miejsce (1, 2, 2, 4). Nadal są wymienione w kolejności rozstawienia, a zasady kwalifikacji i pick'em nadal opierają się na tej kolejności.",
+        "fieldByeWeight": "Waga wolnego losu w Buchholzu",
+        "fieldByeWeightHint": "Ile wolny los albo wygrana z zdyskwalifikowaną drużyną jest warta w wyniku drużyny jako przeciwnika w Buchholzu i medianowym Buchholzu, od 0 do 1 (1 = pełna wygrana, 0,5 = pół wygranej). W tabeli nadal liczy się jako pełna wygrana.",
         "pointsConfig": {
           "title": "Punkty",
           "hint": "Każdy wygrany lub przegrany mecz, mapa i runda daje drużynie punkty. Rundy liczą się tylko na mapach z zapisanym wynikiem. Po włączeniu punkty porządkują drużyny przed bilansem meczów i tiebreakerami.",
@@ -4415,7 +4424,7 @@
         "resultNeedsBothEntrants": "Obie drużyny muszą być ustawione, zanim będzie można wpisać wynik.",
         "fieldScoreA": "Wynik drużyny A",
         "fieldScoreB": "Wynik drużyny B",
-        "scoreForfeitHint": "-1 = walkower dla drugiej drużyny (bez osobnego pola wyboru).",
+        "scoreForfeitHint": "-1 = walkower dla drugiej drużyny (bez osobnego pola wyboru). -1 po obu stronach = podwójny walkower, porażka obu drużyn (tylko mecze grupowe).",
         "fieldWinner": "Zwycięzca",
         "entrantALabel": "Drużyna A",
         "entrantBLabel": "Drużyna B",
@@ -4431,7 +4440,8 @@
           "mustBeAMatchParticipant": "Zwycięzcą musi być jedna z dwóch drużyn tego meczu.",
           "mustBeANonNegativeInteger": "Wynik musi być nieujemną liczbą całkowitą.",
           "mustDetermineAWinner": "Wyniki nie mogą być równe, mecz musi mieć zwycięzcę.",
-          "bothCannotForfeit": "Obie drużyny nie mogą jednocześnie przegrać walkowerem."
+          "bothCannotForfeit": "Obie drużyny mogą przegrać walkowerem jednocześnie tylko w meczu grupowym.",
+          "doubleForfeitHasNextMatch": "Ten mecz przekazuje zwycięzcę lub przegranego do innego meczu, więc obie drużyny nie mogą przegrać walkowerem."
         },
         "wikicode": {
           "title": "Import z wikicode",

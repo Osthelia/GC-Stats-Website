@@ -99,6 +99,8 @@ export type AdminMatchDetail = {
   scheduledAt: string | null;
   patch: string | null;
   isForfeit: boolean;
+  /** Whether the match belongs to a group (Swiss, round robin), the only place a double forfeit is allowed. */
+  inGroup: boolean;
 };
 
 // Cached per request: generateMetadata and the page both read it.
@@ -124,13 +126,15 @@ export const getAdminMatch = cache(async (game: GameSlug, matchId: number): Prom
       scheduledAt: matches.scheduledAt,
       patch: matches.patch,
       isForfeit: matches.isForfeit,
+      containerType: stageContainers.containerType,
     })
     .from(matches)
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
     .innerJoin(stages, eq(stages.id, stageContainers.stageId))
     .where(eq(matches.id, matchId));
   if (!row) return null;
-  return { ...row, scheduledAt: row.scheduledAt ? row.scheduledAt.toISOString() : null };
+  const { containerType, ...match } = row;
+  return { ...match, inGroup: containerType === "group", scheduledAt: row.scheduledAt ? row.scheduledAt.toISOString() : null };
 });
 
 export type AdminMapRow = {

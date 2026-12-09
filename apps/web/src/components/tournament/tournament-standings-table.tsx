@@ -65,7 +65,7 @@ export async function TournamentStandingsTable({
         </thead>
         <tbody>
           {standings.map((row) => {
-            const rule = qualificationRules.find((r) => row.rank >= r.rankFrom && row.rank <= r.rankTo);
+            const rule = qualificationRules.find((r) => row.position >= r.rankFrom && row.position <= r.rankTo);
             const borderColor = !hasQualificationRules ? "transparent" : rule ? QUALIFIED : ELIMINATED;
             return (
               <tr
