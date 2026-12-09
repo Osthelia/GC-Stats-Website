@@ -10,7 +10,23 @@
  */
 
 import type { ComponentType } from "react";
-import { LayoutDashboard, Building2, Users, UsersRound, Clapperboard, KeyRound, KeySquare, Newspaper, UserRound, Radio, Film, ScrollText, Swords, Webhook, Bot } from "lucide-react";
+import {
+  LayoutDashboard,
+  Building2,
+  Users,
+  UsersRound,
+  Clapperboard,
+  KeyRound,
+  KeySquare,
+  Newspaper,
+  UserRound,
+  Radio,
+  Film,
+  ScrollText,
+  Swords,
+  Webhook,
+  Bot,
+} from "lucide-react";
 import { ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 
 export type DashboardNavItem = {

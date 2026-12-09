@@ -80,7 +80,10 @@ export function GroupParticipantsDialog({
         <div className="flex max-h-[60vh] flex-col gap-1 overflow-y-auto py-2">
           {entrants.length === 0 && <p className="text-sm text-muted-foreground">{t("participantsEmpty")}</p>}
           {entrants.map((e) => (
-            <label key={e.id} className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted active:bg-muted/70">
+            <label
+              key={e.id}
+              className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted active:bg-muted/70"
+            >
               <Checkbox checked={selected.has(e.id)} onCheckedChange={(checked) => toggle(e.id, checked === true)} />
               {e.displayName}
             </label>

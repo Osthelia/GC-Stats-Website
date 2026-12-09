@@ -11,7 +11,23 @@
 import { Switch } from "@/components/ui/switch";
 
 /** Labelled switch of the admin settings forms. */
-export function SwitchRow({ id, label, description, checked, onChange, disabled, error }: { id: string; label: string; description: string; checked: boolean; onChange: (v: boolean) => void; disabled: boolean; error?: string }) {
+export function SwitchRow({
+  id,
+  label,
+  description,
+  checked,
+  onChange,
+  disabled,
+  error,
+}: {
+  id: string;
+  label: string;
+  description: string;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  disabled: boolean;
+  error?: string;
+}) {
   return (
     <div className="flex items-start justify-between gap-4 rounded-lg border p-3">
       <div className="flex flex-col gap-0.5">

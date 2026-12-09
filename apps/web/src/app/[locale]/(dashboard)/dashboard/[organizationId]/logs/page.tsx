@@ -55,7 +55,17 @@ export default async function DashboardOrganizationLogsPage({
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
-      <OrgActivityLogPanel rows={rows} total={total} page={page} totalPages={totalPages} q={q} subject={subject} event={event} subjects={subjects} events={events} />
+      <OrgActivityLogPanel
+        rows={rows}
+        total={total}
+        page={page}
+        totalPages={totalPages}
+        q={q}
+        subject={subject}
+        event={event}
+        subjects={subjects}
+        events={events}
+      />
     </div>
   );
 }

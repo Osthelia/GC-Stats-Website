@@ -42,7 +42,14 @@ async function requireUserId(): Promise<string> {
 }
 
 /** Notifies a replied-to author and any `@username` mentions, never the poster themselves and never the same recipient twice for one message. */
-async function notifyForumMessage(input: { threadId: number; messageId: number; authorId: string; body: string; parentAuthorId?: string | null; parentBody?: string | null }): Promise<void> {
+async function notifyForumMessage(input: {
+  threadId: number;
+  messageId: number;
+  authorId: string;
+  body: string;
+  parentAuthorId?: string | null;
+  parentBody?: string | null;
+}): Promise<void> {
   const notified = new Set<string>([input.authorId]);
   const link = await resolveForumThreadLink(input.threadId, input.messageId);
   const replyExcerpt = excerpt(input.body);
@@ -101,10 +108,7 @@ export async function createGeneralThread(game: GameSlug, input: { title: string
       .insert(forumThreads)
       .values({ category: "general", title, createdBy: userId, lastMessageAt: now })
       .returning({ id: forumThreads.id });
-    const [message] = await tx
-      .insert(forumMessages)
-      .values({ threadId: thread!.id, userId, body, createdAt: now })
-      .returning({ id: forumMessages.id });
+    const [message] = await tx.insert(forumMessages).values({ threadId: thread!.id, userId, body, createdAt: now }).returning({ id: forumMessages.id });
     return { threadId: thread!.id, messageId: message!.id };
   });
 
@@ -114,7 +118,10 @@ export async function createGeneralThread(game: GameSlug, input: { title: string
   return { ok: true, threadId };
 }
 
-export async function postForumMessage(game: GameSlug, input: { threadId: number; body: string; parentId?: number | null }): Promise<ForumActionResult<{ messageId: number }>> {
+export async function postForumMessage(
+  game: GameSlug,
+  input: { threadId: number; body: string; parentId?: number | null },
+): Promise<ForumActionResult<{ messageId: number }>> {
   const userId = await requireUserId();
 
   const guardError = await assertCanPostToForum(userId);
@@ -146,7 +153,10 @@ export async function postForumMessage(game: GameSlug, input: { threadId: number
 
   const now = new Date();
   const messageId = await db.transaction(async (tx) => {
-    const [message] = await tx.insert(forumMessages).values({ threadId: input.threadId, userId, parentId, body, createdAt: now }).returning({ id: forumMessages.id });
+    const [message] = await tx
+      .insert(forumMessages)
+      .values({ threadId: input.threadId, userId, parentId, body, createdAt: now })
+      .returning({ id: forumMessages.id });
     await tx.update(forumThreads).set({ lastMessageAt: now }).where(eq(forumThreads.id, input.threadId));
     return message!.id;
   });

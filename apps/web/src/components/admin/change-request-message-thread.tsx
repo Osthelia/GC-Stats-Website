@@ -19,7 +19,15 @@ import type { ChangeRequestMessageRow } from "@/lib/change-request-messages";
 import { useGame } from "@/lib/use-game";
 
 /** Net-new admin-side reader/writer for change_request_messages — see components/settings/change-request-message-thread.tsx for the public counterpart (kept separate per CLAUDE.md, not shared). */
-export function AdminChangeRequestMessageThread({ changeRequestId, messages, canPost }: { changeRequestId: number; messages: ChangeRequestMessageRow[]; canPost: boolean }) {
+export function AdminChangeRequestMessageThread({
+  changeRequestId,
+  messages,
+  canPost,
+}: {
+  changeRequestId: number;
+  messages: ChangeRequestMessageRow[];
+  canPost: boolean;
+}) {
   const game = useGame();
   const t = useTranslations("admin.changeRequests.detail.thread");
   const router = useRouter();

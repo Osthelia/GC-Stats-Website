@@ -12,7 +12,17 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { championNameOf, compareVersions, internalPatch, missingChampionIds, patchOf, publicPatch, sortPatchesNewestFirst, pickDataDragonVersion, pickStoredVersion } from "./champion-catalog";
+import {
+  championNameOf,
+  compareVersions,
+  internalPatch,
+  missingChampionIds,
+  patchOf,
+  publicPatch,
+  sortPatchesNewestFirst,
+  pickDataDragonVersion,
+  pickStoredVersion,
+} from "./champion-catalog";
 import { namesForEveryChampion } from "./test-helpers";
 import type { RiotMatchDto } from "./types";
 

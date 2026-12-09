@@ -29,7 +29,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return tournamentPageMetadata(game, locale, tournamentId, "pickemPage.groups.heading");
 }
 
-export default async function PickemGroupDetailPage({ params }: { params: Promise<{ tournamentId: string; tournamentSlug: string; groupId: string; game: string }> }) {
+export default async function PickemGroupDetailPage({
+  params,
+}: {
+  params: Promise<{ tournamentId: string; tournamentSlug: string; groupId: string; game: string }>;
+}) {
   const game = await gameFromParams(params);
   const { tournamentId, groupId } = await params;
   const id = parseEntityId(tournamentId);
@@ -56,7 +60,15 @@ export default async function PickemGroupDetailPage({ params }: { params: Promis
   for (const stage of stages) {
     const config = await getStageScoringConfig(game, stage.id, group);
     configByStageId[stage.id] = config;
-    leaderboardByStage.set(stage.id, await computeStageLeaderboard(game, stage.id, config, group.members.map((m) => m.userId)));
+    leaderboardByStage.set(
+      stage.id,
+      await computeStageLeaderboard(
+        game,
+        stage.id,
+        config,
+        group.members.map((m) => m.userId),
+      ),
+    );
   }
 
   const totalScoreByUserId = new Map<string, number>();
@@ -64,7 +76,15 @@ export default async function PickemGroupDetailPage({ params }: { params: Promis
     for (const entry of entries) totalScoreByUserId.set(entry.userId, (totalScoreByUserId.get(entry.userId) ?? 0) + entry.score);
   }
   const overallLeaderboard = group.members
-    .map((m) => ({ userId: m.userId, name: m.name, score: totalScoreByUserId.get(m.userId) ?? 0, totalMatchPicks: 0, correctMatchPicks: 0, totalStandingPicks: 0, correctStandingPicks: 0 }))
+    .map((m) => ({
+      userId: m.userId,
+      name: m.name,
+      score: totalScoreByUserId.get(m.userId) ?? 0,
+      totalMatchPicks: 0,
+      correctMatchPicks: 0,
+      totalStandingPicks: 0,
+      correctStandingPicks: 0,
+    }))
     .sort((a, b) => b.score - a.score);
 
   return (

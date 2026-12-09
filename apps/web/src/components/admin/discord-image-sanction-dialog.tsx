@@ -28,7 +28,15 @@ type FormState = { blacklistGuild: boolean; blacklistUser: boolean; resetImage: 
 
 const EMPTY: FormState = { blacklistGuild: false, blacklistUser: false, resetImage: true, editMessages: true, reason: "" };
 
-export function DiscordImageSanctionDialog({ row, open, onOpenChange }: { row: AdminDiscordImageRow | null; open: boolean; onOpenChange: (open: boolean) => void }) {
+export function DiscordImageSanctionDialog({
+  row,
+  open,
+  onOpenChange,
+}: {
+  row: AdminDiscordImageRow | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const t = useTranslations("admin.moderation.images.sanction");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -87,14 +95,22 @@ export function DiscordImageSanctionDialog({ row, open, onOpenChange }: { row: A
             </p>
             {options.map(({ key, disabled }) => (
               <div key={key} className="flex items-start gap-3 rounded-md border p-3">
-                <Checkbox id={`dis-${key}`} checked={form[key]} disabled={disabled || isPending} onCheckedChange={(checked) => set(key, checked === true)} aria-invalid={!!fieldErrors.sanctions} />
+                <Checkbox
+                  id={`dis-${key}`}
+                  checked={form[key]}
+                  disabled={disabled || isPending}
+                  onCheckedChange={(checked) => set(key, checked === true)}
+                  aria-invalid={!!fieldErrors.sanctions}
+                />
                 <div className="flex flex-col gap-0.5">
                   <Label htmlFor={`dis-${key}`} className="cursor-pointer">
                     {t(`option.${key}.label`)}
                   </Label>
                   <p className="text-xs text-muted-foreground">{t(`option.${key}.hint`)}</p>
                   {disabled && (key === "blacklistGuild" || key === "blacklistUser") && (
-                    <p className="text-xs text-amber-400">{key === "blacklistUser" && !row?.editorDiscordId ? t("error.blacklistUser.noEditor") : t("alreadyBlacklisted")}</p>
+                    <p className="text-xs text-amber-400">
+                      {key === "blacklistUser" && !row?.editorDiscordId ? t("error.blacklistUser.noEditor") : t("alreadyBlacklisted")}
+                    </p>
                   )}
                 </div>
               </div>
@@ -112,7 +128,15 @@ export function DiscordImageSanctionDialog({ row, open, onOpenChange }: { row: A
           </div>
 
           <FormField label={t("reasonLabel")} htmlFor="dis-reason" required error={reasonError} hint={t("reasonHint")}>
-            <Textarea id="dis-reason" rows={3} value={form.reason} maxLength={DISCORD_IMAGE_SANCTION_REASON_MAX} onChange={(e) => set("reason", e.target.value)} aria-invalid={!!fieldErrors.reason} disabled={isPending} />
+            <Textarea
+              id="dis-reason"
+              rows={3}
+              value={form.reason}
+              maxLength={DISCORD_IMAGE_SANCTION_REASON_MAX}
+              onChange={(e) => set("reason", e.target.value)}
+              aria-invalid={!!fieldErrors.reason}
+              disabled={isPending}
+            />
           </FormField>
 
           {formError && (

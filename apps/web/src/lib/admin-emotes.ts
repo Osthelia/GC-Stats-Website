@@ -66,7 +66,10 @@ export async function listAdminEmotes(opts: {
       .orderBy(orderBy, asc(emotes.id))
       .limit(EMOTES_PAGE_SIZE)
       .offset((page - 1) * EMOTES_PAGE_SIZE),
-    db.select({ total: sql<number>`count(*)` }).from(emotes).where(where),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(emotes)
+      .where(where),
   ]);
 
   return { rows: rows.map((r) => ({ ...r, imagePath: emoteImageUrl(r.imagePath) })), total: Number(totalRows[0]?.total ?? 0) };

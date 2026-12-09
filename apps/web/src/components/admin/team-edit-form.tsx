@@ -48,7 +48,9 @@ export function TeamEditForm({
   const [vlrId, setVlrId] = useState(team.vlrId ? String(team.vlrId) : "");
   const [liquipediaLink, setLiquipediaLink] = useState(team.liquipediaLink ?? "");
   const [contactEmail, setContactEmail] = useState(team.contactEmail ?? "");
-  const [organization, setOrganization] = useState<{ id: number; name: string } | null>(team.organizationId !== null ? { id: team.organizationId, name: team.organizationName ?? "" } : null);
+  const [organization, setOrganization] = useState<{ id: number; name: string } | null>(
+    team.organizationId !== null ? { id: team.organizationId, name: team.organizationName ?? "" } : null,
+  );
   const [isActive, setIsActive] = useState(team.isActive);
   const [socials, setSocials] = useState<Record<string, string>>(team.socials);
   const [tags, setTags] = useState<string[]>(team.tags);
@@ -56,7 +58,20 @@ export function TeamEditForm({
   function handleSave() {
     setErrors({});
     startTransition(async () => {
-      const result = await updateTeamProfile(game, team.id, { name, shortName, countryCode, secondaryCountryCode, bio, vlrId, liquipediaLink, organizationId: organization?.id ?? null, isActive, socials, tags, contactEmail });
+      const result = await updateTeamProfile(game, team.id, {
+        name,
+        shortName,
+        countryCode,
+        secondaryCountryCode,
+        bio,
+        vlrId,
+        liquipediaLink,
+        organizationId: organization?.id ?? null,
+        isActive,
+        socials,
+        tags,
+        contactEmail,
+      });
       if (!result.ok) {
         setErrors(result.fieldErrors);
         toast.error(t("save"));
@@ -83,7 +98,13 @@ export function TeamEditForm({
 
               <div className="grid grid-cols-2 gap-4">
                 <FormField label={t("fieldShortName")} htmlFor="team-short-name" error={err("shortName")}>
-                  <Input id="team-short-name" value={shortName} onChange={(e) => setShortName(e.target.value)} maxLength={10} aria-invalid={!!errors.shortName} />
+                  <Input
+                    id="team-short-name"
+                    value={shortName}
+                    onChange={(e) => setShortName(e.target.value)}
+                    maxLength={10}
+                    aria-invalid={!!errors.shortName}
+                  />
                 </FormField>
                 <FormField label={t("fieldCountry")} htmlFor="team-country" error={err("countryCode")}>
                   <CountrySelect
@@ -117,13 +138,25 @@ export function TeamEditForm({
                   </FormField>
                 )}
                 <FormField label={t("fieldLiquipedia")} htmlFor="team-liquipedia" error={err("liquipediaLink")}>
-                  <Input id="team-liquipedia" value={liquipediaLink} onChange={(e) => setLiquipediaLink(e.target.value)} aria-invalid={!!errors.liquipediaLink} />
+                  <Input
+                    id="team-liquipedia"
+                    value={liquipediaLink}
+                    onChange={(e) => setLiquipediaLink(e.target.value)}
+                    aria-invalid={!!errors.liquipediaLink}
+                  />
                 </FormField>
               </div>
 
               {game === "valorant" && (
                 <FormField label={t("fieldContactEmail")} htmlFor="team-contact-email" error={err("contactEmail")} hint={t("contactEmailHint")}>
-                  <Input id="team-contact-email" type="email" maxLength={254} value={contactEmail} onChange={(e) => setContactEmail(e.target.value)} aria-invalid={!!errors.contactEmail} />
+                  <Input
+                    id="team-contact-email"
+                    type="email"
+                    maxLength={254}
+                    value={contactEmail}
+                    onChange={(e) => setContactEmail(e.target.value)}
+                    aria-invalid={!!errors.contactEmail}
+                  />
                 </FormField>
               )}
 

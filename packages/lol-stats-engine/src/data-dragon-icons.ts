@@ -34,7 +34,10 @@ export function summonersRiftItemIds(items: Record<string, { maps?: Record<strin
  */
 export function roleQuestItemIds(items: Record<string, { name?: string; tags?: string[]; maps?: Record<string, boolean> }>): string[] {
   return Object.entries(items)
-    .filter(([id, item]) => Number.isInteger(Number(id)) && item.maps?.[SUMMONERS_RIFT_MAP_ID] !== true && item.tags?.includes("Lane") === true && /quest/i.test(item.name ?? ""))
+    .filter(
+      ([id, item]) =>
+        Number.isInteger(Number(id)) && item.maps?.[SUMMONERS_RIFT_MAP_ID] !== true && item.tags?.includes("Lane") === true && /quest/i.test(item.name ?? ""),
+    )
     .map(([id]) => id);
 }
 

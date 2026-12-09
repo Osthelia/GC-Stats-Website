@@ -92,7 +92,13 @@ export const PERMISSION_GROUPS: { key: string; permissions: PermissionName[] }[]
   { key: "newsLanguages", permissions: [PERMISSIONS.newsLanguagesView, PERMISSIONS.newsLanguagesManage] },
   {
     key: "organizations",
-    permissions: [PERMISSIONS.organizationsView, PERMISSIONS.organizationsEdit, PERMISSIONS.organizationsManageAccess, PERMISSIONS.organizationsDelete, PERMISSIONS.organizationsAccessDashboard],
+    permissions: [
+      PERMISSIONS.organizationsView,
+      PERMISSIONS.organizationsEdit,
+      PERMISSIONS.organizationsManageAccess,
+      PERMISSIONS.organizationsDelete,
+      PERMISSIONS.organizationsAccessDashboard,
+    ],
   },
   { key: "changeRequests", permissions: [PERMISSIONS.changeRequestsView, PERMISSIONS.changeRequestsManage] },
   { key: "tournaments", permissions: [PERMISSIONS.tournamentsView, PERMISSIONS.tournamentsManage] },

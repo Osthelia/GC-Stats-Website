@@ -108,7 +108,10 @@ export default async function AdminUserDetailPage({
           </div>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
-          {t.rich("joinedOn", { date: () => <FormattedDate date={profile.createdAt} dateOptions={{ dateStyle: "medium" }} /> })} · {profile.lastLoginAt ? t.rich("lastLoginOn", { date: () => <FormattedDate date={profile.lastLoginAt} dateOptions={{ dateStyle: "medium" }} /> }) : t("neverLoggedIn")}
+          {t.rich("joinedOn", { date: () => <FormattedDate date={profile.createdAt} dateOptions={{ dateStyle: "medium" }} /> })} ·{" "}
+          {profile.lastLoginAt
+            ? t.rich("lastLoginOn", { date: () => <FormattedDate date={profile.lastLoginAt} dateOptions={{ dateStyle: "medium" }} /> })
+            : t("neverLoggedIn")}
         </p>
         {profile.bio && (
           <p className="mt-2 max-w-2xl text-sm whitespace-pre-line text-muted-foreground">
@@ -131,7 +134,14 @@ export default async function AdminUserDetailPage({
         <div className="flex flex-col gap-6">
           <UserRolesPanel userId={profile.id} currentRoles={profile.roles} allRoles={globalRoles} canManage={access.isSuperAdmin} />
           {GAMES.map((roleGame) => (
-            <UserRolesPanel key={roleGame} userId={profile.id} game={roleGame} currentRoles={profile.gameRoles[roleGame]} allRoles={globalRoles} canManage={access.isSuperAdmin} />
+            <UserRolesPanel
+              key={roleGame}
+              userId={profile.id}
+              game={roleGame}
+              currentRoles={profile.gameRoles[roleGame]}
+              allRoles={globalRoles}
+              canManage={access.isSuperAdmin}
+            />
           ))}
           <AuthorAccessPanel userId={profile.id} isAuthor={profile.isAuthor} canManage={canManageUsers} />
           {canViewPlayer && <LinkedPlayerPanel players={linkedPlayer} />}
@@ -160,7 +170,14 @@ export default async function AdminUserDetailPage({
             canSanction={canIssueSanction}
             sortable={{ pathname: `/admin/users/${profile.id}`, sort: "createdAt", direction: "desc", query: {} }}
           />
-          <AdminPagination pathname={`/admin/users/${profile.id}`} page={messagesPage} totalPages={messagesTotalPages} total={forumMessages.total} query={{}} label={`${forumMessages.total}`} />
+          <AdminPagination
+            pathname={`/admin/users/${profile.id}`}
+            page={messagesPage}
+            totalPages={messagesTotalPages}
+            total={forumMessages.total}
+            query={{}}
+            label={`${forumMessages.total}`}
+          />
         </div>
       )}
     </div>

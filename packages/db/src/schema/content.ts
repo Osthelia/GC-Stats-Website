@@ -11,7 +11,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { pgTable, bigserial, bigint, text, varchar, jsonb, boolean, integer, timestamp, uuid, unique, check, type AnyPgColumn, index } from "drizzle-orm/pg-core";
+import { pgTable, bigserial, bigint, text, varchar, jsonb, boolean, integer, timestamp, uuid, unique, check, type AnyPgColumn } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { users } from "./auth";
 import { organizations } from "./people";
@@ -40,26 +40,32 @@ export const newsLanguages = pgTable("news_languages", {
 });
 
 // --- Forum -----------------------------------------------------------------
-export const forumThreads = pgTable("forum_threads", {
-  id: bigserial("id", { mode: "number" }).primaryKey(),
-  category: text("category").notNull(), // 'tournament' | 'match' | 'news' | 'general'
-  // Game of the linked tournament, match or news; null for general threads.
-  game: text("game"),
-  subjectType: text("subject_type"),
-  subjectId: bigint("subject_id", { mode: "number" }),
-  title: text("title"),
-  createdBy: text("created_by").references(() => users.id, { onDelete: "set null" }),
-  lastMessageAt: timestamp("last_message_at", { withTimezone: true }),
-}, (t) => [
-  // One thread per subject (mirrors V1 findOrCreateThreadFor's firstOrCreate)
-  // — NULLs (general category, no subject) are never considered equal by
-  // Postgres, so this never limits how many general threads can exist.
-  unique("forum_threads_subject_unique").on(t.game, t.subjectType, t.subjectId),
-]);
+export const forumThreads = pgTable(
+  "forum_threads",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    category: text("category").notNull(), // 'tournament' | 'match' | 'news' | 'general'
+    // Game of the linked tournament, match or news; null for general threads.
+    game: text("game"),
+    subjectType: text("subject_type"),
+    subjectId: bigint("subject_id", { mode: "number" }),
+    title: text("title"),
+    createdBy: text("created_by").references(() => users.id, { onDelete: "set null" }),
+    lastMessageAt: timestamp("last_message_at", { withTimezone: true }),
+  },
+  (t) => [
+    // One thread per subject (mirrors V1 findOrCreateThreadFor's firstOrCreate)
+    // — NULLs (general category, no subject) are never considered equal by
+    // Postgres, so this never limits how many general threads can exist.
+    unique("forum_threads_subject_unique").on(t.game, t.subjectType, t.subjectId),
+  ],
+);
 
 export const forumMessages = pgTable("forum_messages", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
-  threadId: bigint("thread_id", { mode: "number" }).notNull().references(() => forumThreads.id, { onDelete: "cascade" }),
+  threadId: bigint("thread_id", { mode: "number" })
+    .notNull()
+    .references(() => forumThreads.id, { onDelete: "cascade" }),
   userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
   parentId: bigint("parent_id", { mode: "number" }).references((): AnyPgColumn => forumMessages.id, { onDelete: "set null" }),
   body: text("body").notNull(),
@@ -108,60 +114,78 @@ export const emotes = pgTable("emotes", {
   isActive: boolean("is_active").notNull().default(true),
 });
 
-export const reactions = pgTable("reactions", {
-  id: bigserial("id", { mode: "number" }).primaryKey(),
-  emoteId: bigint("emote_id", { mode: "number" }).notNull().references(() => emotes.id, { onDelete: "cascade" }),
-  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-  reactableType: text("reactable_type").notNull(),
-  reactableId: bigint("reactable_id", { mode: "number" }).notNull(),
-}, (t) => [
-  // One reaction per user/emote/content (mirrors V1) — toggled, never updated.
-  unique("reactions_reactable_user_emote_unique").on(t.reactableType, t.reactableId, t.userId, t.emoteId),
-]);
+export const reactions = pgTable(
+  "reactions",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    emoteId: bigint("emote_id", { mode: "number" })
+      .notNull()
+      .references(() => emotes.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    reactableType: text("reactable_type").notNull(),
+    reactableId: bigint("reactable_id", { mode: "number" }).notNull(),
+  },
+  (t) => [
+    // One reaction per user/emote/content (mirrors V1) — toggled, never updated.
+    unique("reactions_reactable_user_emote_unique").on(t.reactableType, t.reactableId, t.userId, t.emoteId),
+  ],
+);
 
 // --- Sanctions / moderation identity ----------------------------------------
-export const sanctions = pgTable("sanctions", {
-  id: bigserial("id", { mode: "number" }).primaryKey(),
-  userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
-  teamId: bigint("team_id", { mode: "number" }),
-  // The game of the team (team ids are counted per game); null for a sanction without a team.
-  game: text("game"),
-  issuedBy: text("issued_by").references(() => users.id, { onDelete: "set null" }),
-  type: text("type").notNull(), // 'note' | 'warning' | 'mute' | 'suspension' | 'ban'
-  reason: text("reason").notNull(),
-  startsAt: timestamp("starts_at", { withTimezone: true }).notNull().defaultNow(),
-  endsAt: timestamp("ends_at", { withTimezone: true }),
-  revokedAt: timestamp("revoked_at", { withTimezone: true }),
-  revokedBy: text("revoked_by").references(() => users.id, { onDelete: "set null" }),
-  transferredFrom: bigint("transferred_from", { mode: "number" }),
-}, (t) => [
-  check("sanctions_team_game_check", sql`(${t.teamId} IS NULL) = (${t.game} IS NULL)`),
-]);
+export const sanctions = pgTable(
+  "sanctions",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
+    teamId: bigint("team_id", { mode: "number" }),
+    // The game of the team (team ids are counted per game); null for a sanction without a team.
+    game: text("game"),
+    issuedBy: text("issued_by").references(() => users.id, { onDelete: "set null" }),
+    type: text("type").notNull(), // 'note' | 'warning' | 'mute' | 'suspension' | 'ban'
+    reason: text("reason").notNull(),
+    startsAt: timestamp("starts_at", { withTimezone: true }).notNull().defaultNow(),
+    endsAt: timestamp("ends_at", { withTimezone: true }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    revokedBy: text("revoked_by").references(() => users.id, { onDelete: "set null" }),
+    transferredFrom: bigint("transferred_from", { mode: "number" }),
+  },
+  (t) => [check("sanctions_team_game_check", sql`(${t.teamId} IS NULL) = (${t.game} IS NULL)`)],
+);
 
 export const sanctionIdentities = pgTable("sanction_identities", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
-  sanctionId: bigint("sanction_id", { mode: "number" }).notNull().references(() => sanctions.id, { onDelete: "cascade" }),
+  sanctionId: bigint("sanction_id", { mode: "number" })
+    .notNull()
+    .references(() => sanctions.id, { onDelete: "cascade" }),
   type: text("type").notNull(),
   value: text("value").notNull(),
 });
 
 // --- Data Explorer (AI/BI feature) ------------------------------------------
-export const dataExplorerApiKeys = pgTable("data_explorer_api_keys", {
-  id: bigserial("id", { mode: "number" }).primaryKey(),
-  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-  provider: text("provider").notNull(),
-  isActive: boolean("is_active").notNull().default(true),
-  keyEncrypted: text("key_encrypted").notNull(),
-  linkedAt: timestamp("linked_at", { withTimezone: true }).notNull().defaultNow(),
-  lastValidatedAt: timestamp("last_validated_at", { withTimezone: true }),
-  lastValidationStatus: text("last_validation_status"),
-}, (t) => [
-  unique("data_explorer_api_keys_user_provider_unique").on(t.userId, t.provider),
-]);
+export const dataExplorerApiKeys = pgTable(
+  "data_explorer_api_keys",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    provider: text("provider").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    keyEncrypted: text("key_encrypted").notNull(),
+    linkedAt: timestamp("linked_at", { withTimezone: true }).notNull().defaultNow(),
+    lastValidatedAt: timestamp("last_validated_at", { withTimezone: true }),
+    lastValidationStatus: text("last_validation_status"),
+  },
+  (t) => [unique("data_explorer_api_keys_user_provider_unique").on(t.userId, t.provider)],
+);
 
 export const dataExplorerUsages = pgTable("data_explorer_usages", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
-  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
   year: integer("year").notNull(),
   month: integer("month").notNull(),
   platformRequestsCount: integer("platform_requests_count").notNull().default(0),

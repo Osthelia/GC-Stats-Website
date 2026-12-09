@@ -10,7 +10,13 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { parseEntityId, slugify } from "@/lib/entity-id";
 import { getPublicTournamentHeader } from "@/lib/tournament-bracket-data";
-import { getTournamentMatches, getTournamentMatchesStatusCounts, getTournamentMatchesFilterOptions, parseTournamentMatchesFilters, TOURNAMENT_MATCHES_PAGE_SIZE } from "@/lib/tournament-page-data";
+import {
+  getTournamentMatches,
+  getTournamentMatchesStatusCounts,
+  getTournamentMatchesFilterOptions,
+  parseTournamentMatchesFilters,
+  TOURNAMENT_MATCHES_PAGE_SIZE,
+} from "@/lib/tournament-page-data";
 import { TournamentHeader } from "@/components/tournament/tournament-header";
 import { MatchesList } from "@/components/matches/matches-list";
 import { TournamentMatchesFilterBar } from "@/components/tournament/tournament-matches-filter-bar";

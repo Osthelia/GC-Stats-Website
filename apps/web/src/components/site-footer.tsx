@@ -9,6 +9,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import packageJson from "../../package.json";
+import { DonateButton } from "@/components/site/donate-button";
 import { GcStatsWordmark } from "@/components/site/gc-stats-wordmark";
 import { DISCORD_INVITE_URL } from "@/lib/discord-invite";
 
@@ -30,12 +31,6 @@ const SOCIALS = [
     href: "https://github.com/Osthelia",
     hoverClasses: "hover:border-neutral-500 hover:text-neutral-50 hover:bg-[#1c1c1c] hover:shadow-[0_6px_16px_rgba(255,255,255,.09)]",
     path: "M12 .3a12 12 0 00-3.79 23.4c.6.1.82-.26.82-.58l-.01-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1-.11-.78.41-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.11-3.17 0 0 1-.33 3.3 1.23a11.5 11.5 0 016 0c2.28-1.56 3.29-1.23 3.29-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.21.69.82.57A12 12 0 0012 .3z",
-  },
-  {
-    name: "Ko-fi",
-    href: "https://ko-fi.com/osthelia",
-    hoverClasses: "hover:border-[#ff5e5b] hover:text-[#ff7a78] hover:bg-[#1f1616] hover:shadow-[0_6px_16px_rgba(255,94,91,.18)]",
-    path: null,
   },
 ] as const;
 
@@ -94,19 +89,12 @@ export function SiteFooter() {
                 rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 className={`flex h-9 w-9 items-center justify-center rounded-[10px] border border-neutral-800 bg-[var(--gcs-surface)] text-[var(--gcs-text-secondary)] transition-all hover:-translate-y-[3px] ${s.hoverClasses}`}
               >
-                {s.path ? (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d={s.path} />
-                  </svg>
-                ) : (
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 6h11v7a4 4 0 01-4 4H8a4 4 0 01-4-4V6z" />
-                    <path d="M15 7h1.8a2.7 2.7 0 010 5.4H15" />
-                    <path d="M4 20h11" />
-                  </svg>
-                )}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d={s.path} />
+                </svg>
               </a>
             ))}
+            <DonateButton />
           </div>
         </div>
 
@@ -133,7 +121,9 @@ export function SiteFooter() {
               {t.rich("madeBy", {
                 link: (chunks) => (
                   <a
-                    href="https://osthelia.org" target="_blank" rel="noopener noreferrer"
+                    href="https://osthelia.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="bg-gradient-to-r from-purple-300 to-purple-300 bg-clip-text text-transparent drop-shadow-[0_0_5px_rgba(192,132,252,0.45)] transition-[filter] hover:drop-shadow-[0_0_10px_rgba(192,132,252,0.8)]"
                   >
                     {chunks}

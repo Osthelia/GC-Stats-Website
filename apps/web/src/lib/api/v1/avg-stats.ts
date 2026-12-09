@@ -11,7 +11,7 @@
  */
 
 import { and, eq, gte, inArray, lt, sql, type SQL } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { gameTables, valorantTables, valorantTablesOf } from "@gc-stats/db";
 import { playerRoundsPlayedSql, sumFloat } from "@/lib/stats-aggregate-sql";
 import { exclusiveUpperBound, type StatsFilter } from "./params";

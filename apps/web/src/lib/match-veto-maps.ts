@@ -27,10 +27,16 @@ export async function syncPlayedMapsFromVeto(tx: Tx, matchId: number, rows: { ma
   for (const [index, row] of played.entries()) {
     const existing = existingMaps.find((m) => m.mapName === row.mapName && !keptIds.has(m.id));
     if (existing) {
-      await tx.update(maps).set({ order: index + 1 }).where(eq(maps.id, existing.id));
+      await tx
+        .update(maps)
+        .set({ order: index + 1 })
+        .where(eq(maps.id, existing.id));
       keptIds.add(existing.id);
     } else {
-      const [created] = await tx.insert(maps).values({ matchId, mapName: row.mapName, order: index + 1, isCompleted: false }).returning({ id: maps.id });
+      const [created] = await tx
+        .insert(maps)
+        .values({ matchId, mapName: row.mapName, order: index + 1, isCompleted: false })
+        .returning({ id: maps.id });
       if (created) keptIds.add(created.id);
     }
   }

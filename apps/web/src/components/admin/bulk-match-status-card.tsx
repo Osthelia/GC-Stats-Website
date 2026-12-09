@@ -36,7 +36,15 @@ const STATUSES: MatchStatus[] = ["pending", "live", "completed"];
 type SortCol = "phase" | "round" | "scheduledAt" | "status";
 type Direction = "asc" | "desc";
 
-export function BulkMatchStatusCard({ tournamentId, containers, matches }: { tournamentId: number; containers: AdminContainerOption[]; matches: AdminMatchListRow[] }) {
+export function BulkMatchStatusCard({
+  tournamentId,
+  containers,
+  matches,
+}: {
+  tournamentId: number;
+  containers: AdminContainerOption[];
+  matches: AdminMatchListRow[];
+}) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.operations");
   const locale = useLocale();
@@ -55,7 +63,10 @@ export function BulkMatchStatusCard({ tournamentId, containers, matches }: { tou
   const [targetStatus, setTargetStatus] = useState<MatchStatus>("completed");
 
   const timeZone = useDisplayTimezone();
-  const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone }), [locale, timeZone]);
+  const dateFormat = useMemo(
+    () => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone }),
+    [locale, timeZone],
+  );
 
   // `containers` is already ordered by stage sequence then container id —
   // its index is the "phase" order.
@@ -78,7 +89,8 @@ export function BulkMatchStatusCard({ tournamentId, containers, matches }: { tou
       }
       return true;
     });
-    const byPhase = (a: AdminMatchListRow, b: AdminMatchListRow) => (phaseOrder.get(a.containerId) ?? 0) - (phaseOrder.get(b.containerId) ?? 0) || a.round - b.round || a.id - b.id;
+    const byPhase = (a: AdminMatchListRow, b: AdminMatchListRow) =>
+      (phaseOrder.get(a.containerId) ?? 0) - (phaseOrder.get(b.containerId) ?? 0) || a.round - b.round || a.id - b.id;
     const compare = (a: AdminMatchListRow, b: AdminMatchListRow): number => {
       switch (sort) {
         case "phase":
@@ -161,7 +173,11 @@ export function BulkMatchStatusCard({ tournamentId, containers, matches }: { tou
       <CardContent className="flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <FormField label={t("fieldStage")} htmlFor="op-status-stage">
-            <Select items={{ [ALL]: t("fieldStageAll"), ...Object.fromEntries(stageNames.map((s) => [s, s])) }} value={stageFilter} onValueChange={(v) => v && handleStageChange(v)}>
+            <Select
+              items={{ [ALL]: t("fieldStageAll"), ...Object.fromEntries(stageNames.map((s) => [s, s])) }}
+              value={stageFilter}
+              onValueChange={(v) => v && handleStageChange(v)}
+            >
               <SelectTrigger id="op-status-stage" className="w-full">
                 <SelectValue />
               </SelectTrigger>
@@ -195,7 +211,11 @@ export function BulkMatchStatusCard({ tournamentId, containers, matches }: { tou
             </Select>
           </FormField>
           <FormField label={t("fieldCurrentStatus")} htmlFor="op-status-current">
-            <Select items={{ [ALL]: t("fieldCurrentStatusAll"), ...Object.fromEntries(STATUSES.map((s) => [s, statusLabel(s)])) }} value={statusFilter} onValueChange={(v) => v && setStatusFilter(v)}>
+            <Select
+              items={{ [ALL]: t("fieldCurrentStatusAll"), ...Object.fromEntries(STATUSES.map((s) => [s, statusLabel(s)])) }}
+              value={statusFilter}
+              onValueChange={(v) => v && setStatusFilter(v)}
+            >
               <SelectTrigger id="op-status-current" className="w-full">
                 <SelectValue />
               </SelectTrigger>
@@ -264,7 +284,11 @@ export function BulkMatchStatusCard({ tournamentId, containers, matches }: { tou
         <div className="flex flex-wrap items-end gap-3">
           <p className="text-sm text-muted-foreground">{t("statusSelectedCount", { selected: visibleSelected.length, total: rows.length })}</p>
           <FormField label={t("fieldTargetStatus")} htmlFor="op-status-target" className="ml-auto w-48">
-            <Select items={Object.fromEntries(STATUSES.map((s) => [s, statusLabel(s)]))} value={targetStatus} onValueChange={(v) => v && setTargetStatus(v as MatchStatus)}>
+            <Select
+              items={Object.fromEntries(STATUSES.map((s) => [s, statusLabel(s)]))}
+              value={targetStatus}
+              onValueChange={(v) => v && setTargetStatus(v as MatchStatus)}
+            >
               <SelectTrigger id="op-status-target" className="w-full">
                 <SelectValue />
               </SelectTrigger>

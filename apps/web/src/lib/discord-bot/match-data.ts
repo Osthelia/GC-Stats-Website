@@ -42,7 +42,8 @@ function computeMvps(statRows: StatRow[], mapRows: { id: number; matchId: number
   const totals = new Map<number, Map<string, PlayerTotal>>();
   for (const row of statRows) {
     const best = byMap.get(row.mapId);
-    if (!best || row.acs > best.acs) byMap.set(row.mapId, { handle: row.handle, acs: row.acs, agentName: row.agentName, personId: row.personId, imageUrl: null });
+    if (!best || row.acs > best.acs)
+      byMap.set(row.mapId, { handle: row.handle, acs: row.acs, agentName: row.agentName, personId: row.personId, imageUrl: null });
 
     const matchId = matchOfMap.get(row.mapId);
     if (matchId === undefined) continue;
@@ -69,7 +70,24 @@ function computeMvps(statRows: StatRow[], mapRows: { id: number; matchId: number
 /** Live and recently finished matches (scheduled or played a map within the window), or only the given match whatever its state. */
 export async function loadMatchContexts(onlyMatchId?: number): Promise<MatchContext[]> {
   const since = new Date(Date.now() - FINISHED_WINDOW_HOURS * 60 * 60 * 1000);
-  const scope: SQL | undefined = onlyMatchId !== undefined ? eq(matches.id, onlyMatchId) : or(eq(matches.status, "live"), and(eq(matches.status, "completed"), or(gte(matches.scheduledAt, since), exists(db.select({ one: maps.id }).from(maps).where(and(eq(maps.matchId, matches.id), gte(maps.startedAt, since)))))));
+  const scope: SQL | undefined =
+    onlyMatchId !== undefined
+      ? eq(matches.id, onlyMatchId)
+      : or(
+          eq(matches.status, "live"),
+          and(
+            eq(matches.status, "completed"),
+            or(
+              gte(matches.scheduledAt, since),
+              exists(
+                db
+                  .select({ one: maps.id })
+                  .from(maps)
+                  .where(and(eq(maps.matchId, matches.id), gte(maps.startedAt, since))),
+              ),
+            ),
+          ),
+        );
   const rows = await db
     .select({
       id: matches.id,
@@ -105,30 +123,76 @@ export async function loadMatchContexts(onlyMatchId?: number): Promise<MatchCont
   const teamIds = [...new Set(entrantRows.map((e) => e.teamId).filter((id): id is number => id !== null))];
   const logoByTeam = teamIds.length ? await getCurrentLogoUrls("team", teamIds, "valorant") : new Map<number, string | null>();
   const mapRows = await db
-    .select({ id: maps.id, matchId: maps.matchId, order: maps.order, mapName: maps.mapName, scoreA: maps.teamAScore, scoreB: maps.teamBScore, isCompleted: maps.isCompleted })
+    .select({
+      id: maps.id,
+      matchId: maps.matchId,
+      order: maps.order,
+      mapName: maps.mapName,
+      scoreA: maps.teamAScore,
+      scoreB: maps.teamBScore,
+      isCompleted: maps.isCompleted,
+    })
     .from(maps)
-    .where(inArray(maps.matchId, rows.map((r) => r.id)));
+    .where(
+      inArray(
+        maps.matchId,
+        rows.map((r) => r.id),
+      ),
+    );
 
   const matchIds = rows.map((r) => r.id);
   const vetoRows = await db
-    .select({ matchId: matchVetos.matchId, entrantId: matchVetos.entrantId, mapName: matchVetos.mapName, type: matchVetos.type, order: matchVetos.order, side: matchVetos.side })
+    .select({
+      matchId: matchVetos.matchId,
+      entrantId: matchVetos.entrantId,
+      mapName: matchVetos.mapName,
+      type: matchVetos.type,
+      order: matchVetos.order,
+      side: matchVetos.side,
+    })
     .from(matchVetos)
     .where(inArray(matchVetos.matchId, matchIds));
   const completedMapRows = mapRows.filter((m) => m.isCompleted);
   const statRows: StatRow[] = completedMapRows.length
     ? (
         await db
-          .select({ mapId: mapPlayerStats.mapId, personId: mapPlayerStats.personId, entrantId: mapPlayerStats.entrantId, handle: people.handle, acs: mapPlayerStats.acs, agentName: mapPlayerStats.agentName })
+          .select({
+            mapId: mapPlayerStats.mapId,
+            personId: mapPlayerStats.personId,
+            entrantId: mapPlayerStats.entrantId,
+            handle: people.handle,
+            acs: mapPlayerStats.acs,
+            agentName: mapPlayerStats.agentName,
+          })
           .from(mapPlayerStats)
           .leftJoin(people, eq(people.id, mapPlayerStats.personId))
-          .where(inArray(mapPlayerStats.mapId, completedMapRows.map((m) => m.id)))
-      ).map((s) => ({ mapId: s.mapId, entrantId: s.entrantId, key: s.personId != null ? `p${s.personId}` : `e${s.entrantId}:${s.handle ?? "?"}`, personId: s.personId, handle: s.handle ?? "?", acs: s.acs, agentName: s.agentName }))
+          .where(
+            inArray(
+              mapPlayerStats.mapId,
+              completedMapRows.map((m) => m.id),
+            ),
+          )
+      ).map((s) => ({
+        mapId: s.mapId,
+        entrantId: s.entrantId,
+        key: s.personId != null ? `p${s.personId}` : `e${s.entrantId}:${s.handle ?? "?"}`,
+        personId: s.personId,
+        handle: s.handle ?? "?",
+        acs: s.acs,
+        agentName: s.agentName,
+      }))
     : [];
   const mvps = computeMvps(statRows, mapRows);
   // Best player of each team, from the stats of its own entrant.
   const teamMvps = new Map<number, Mvps>();
   for (const entrantId of new Set(statRows.map((r) => r.entrantId).filter((id): id is number => id !== null))) {
-    teamMvps.set(entrantId, computeMvps(statRows.filter((r) => r.entrantId === entrantId), mapRows));
+    teamMvps.set(
+      entrantId,
+      computeMvps(
+        statRows.filter((r) => r.entrantId === entrantId),
+        mapRows,
+      ),
+    );
   }
   const allMvps = [...mvps.byMap.values(), ...mvps.byMatch.values(), ...[...teamMvps.values()].flatMap((m) => [...m.byMap.values(), ...m.byMatch.values()])];
   const mvpPersonIds = [...new Set(allMvps.map((m) => m.personId).filter((id): id is number => id !== null))];
@@ -167,7 +231,13 @@ export async function loadMatchContexts(onlyMatchId?: number): Promise<MatchCont
           })),
         vetos: vetoRows
           .filter((v) => v.matchId === r.id)
-          .map((v) => ({ order: v.order, type: v.type, mapName: v.mapName, by: v.entrantId === r.entrantAId ? ("a" as const) : v.entrantId === r.entrantBId ? ("b" as const) : null, side: v.side === "atk" || v.side === "def" ? v.side : null })),
+          .map((v) => ({
+            order: v.order,
+            type: v.type,
+            mapName: v.mapName,
+            by: v.entrantId === r.entrantAId ? ("a" as const) : v.entrantId === r.entrantBId ? ("b" as const) : null,
+            side: v.side === "atk" || v.side === "def" ? v.side : null,
+          })),
         mvp: r.status === "completed" ? (mvps.byMatch.get(r.id) ?? null) : null,
         mvpA: r.status === "completed" && r.entrantAId !== null ? (teamMvps.get(r.entrantAId)?.byMatch.get(r.id) ?? null) : null,
         mvpB: r.status === "completed" && r.entrantBId !== null ? (teamMvps.get(r.entrantBId)?.byMatch.get(r.id) ?? null) : null,

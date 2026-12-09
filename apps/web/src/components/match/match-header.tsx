@@ -40,7 +40,9 @@ function TeamBlock({ game, side, name, align }: { game: GameSlug; side: MatchSid
     </div>
   );
   const label = (
-    <h3 className="truncate pr-1 text-lg leading-none font-black tracking-tight text-[var(--gcs-text)] italic transition-colors group-hover:text-[#e4ae22] md:text-xl">{name}</h3>
+    <h3 className="truncate pr-1 text-lg leading-none font-black tracking-tight text-[var(--gcs-text)] italic transition-colors group-hover:text-[#e4ae22] md:text-xl">
+      {name}
+    </h3>
   );
 
   const wrapperClass = `group flex min-w-0 flex-1 items-center gap-3 md:gap-4 ${reversed ? "flex-row-reverse justify-center md:justify-start" : "justify-center md:justify-end"}`;
@@ -84,23 +86,29 @@ export async function MatchHeader({ game, match, children }: { game: GameSlug; m
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-neutral-800" style={{ background: "var(--gcs-surface-3)" }}>
-      <div className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(560px 260px at 50% 0%, ${tint(GOLD, 0.1)}, transparent 65%)` }} />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ background: `radial-gradient(560px 260px at 50% 0%, ${tint(GOLD, 0.1)}, transparent 65%)` }}
+      />
 
       <HeaderUtilityBar>
         <ShareMenuButton
           items={
-            !gameHasLiquipediaMatches(game) ? [] : [
-            { href: `/match/${match.id}/liquipedia`, label: tShare("liquipediaWikicode"), icon: "match" },
-            ...(match.tournamentIsGhost
+            !gameHasLiquipediaMatches(game)
               ? []
               : [
-                  {
-                    href: `/tournaments/${match.tournamentId}/${slugify(match.tournamentName)}/liquipedia?stage=${match.stageId}#match-${match.id}`,
-                    label: tShare("tournamentWikicode"),
-                    icon: "tournament" as const,
-                  },
-                ]),
-          ]}
+                  { href: `/match/${match.id}/liquipedia`, label: tShare("liquipediaWikicode"), icon: "match" },
+                  ...(match.tournamentIsGhost
+                    ? []
+                    : [
+                        {
+                          href: `/tournaments/${match.tournamentId}/${slugify(match.tournamentName)}/liquipedia?stage=${match.stageId}#match-${match.id}`,
+                          label: tShare("tournamentWikicode"),
+                          icon: "tournament" as const,
+                        },
+                      ]),
+                ]
+          }
           calendarPath={match.tournamentIsGhost ? undefined : "/api/calendar/matches.ics"}
           posterMatchId={match.id}
         />
@@ -138,16 +146,24 @@ export async function MatchHeader({ game, match, children }: { game: GameSlug; m
                   </span>
                 </span>
                 <span className="font-mono text-2xl font-black tracking-tighter tabular-nums">
-                  <span style={{ color: (match.scoreA ?? 0) > (match.scoreB ?? 0) ? GOLD : "var(--gcs-text)" }}>{sideLabel(match.scoreA, match.a.entrantId, 0)}</span>
+                  <span style={{ color: (match.scoreA ?? 0) > (match.scoreB ?? 0) ? GOLD : "var(--gcs-text)" }}>
+                    {sideLabel(match.scoreA, match.a.entrantId, 0)}
+                  </span>
                   <span className="mx-1.5 text-neutral-700">–</span>
-                  <span style={{ color: (match.scoreB ?? 0) > (match.scoreA ?? 0) ? GOLD : "var(--gcs-text)" }}>{sideLabel(match.scoreB, match.b.entrantId, 0)}</span>
+                  <span style={{ color: (match.scoreB ?? 0) > (match.scoreA ?? 0) ? GOLD : "var(--gcs-text)" }}>
+                    {sideLabel(match.scoreB, match.b.entrantId, 0)}
+                  </span>
                 </span>
               </div>
             ) : finished ? (
               <span className="font-mono text-3xl font-black tracking-tighter tabular-nums md:text-4xl">
-                <span style={{ color: (match.scoreA ?? 0) > (match.scoreB ?? 0) ? GOLD : "var(--gcs-text)" }}>{sideLabel(match.scoreA, match.a.entrantId, "–")}</span>
+                <span style={{ color: (match.scoreA ?? 0) > (match.scoreB ?? 0) ? GOLD : "var(--gcs-text)" }}>
+                  {sideLabel(match.scoreA, match.a.entrantId, "–")}
+                </span>
                 <span className="mx-2 text-neutral-700">–</span>
-                <span style={{ color: (match.scoreB ?? 0) > (match.scoreA ?? 0) ? GOLD : "var(--gcs-text)" }}>{sideLabel(match.scoreB, match.b.entrantId, "–")}</span>
+                <span style={{ color: (match.scoreB ?? 0) > (match.scoreA ?? 0) ? GOLD : "var(--gcs-text)" }}>
+                  {sideLabel(match.scoreB, match.b.entrantId, "–")}
+                </span>
               </span>
             ) : (
               <span className="rounded-md bg-white/5 px-3 py-1.5 font-mono text-sm font-black tracking-widest text-neutral-300 uppercase">{t("vs")}</span>

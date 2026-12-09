@@ -16,7 +16,15 @@ import type { DashboardPage, DashboardTournamentRow, DashboardTournamentTab } fr
 const TABS: DashboardTournamentTab[] = ["live", "upcoming", "inactive"];
 
 /** Same 3-tab widget as V1's admin dashboard (live/upcoming/inactive tournaments), tab and page kept in the URL. */
-export async function DashboardTournamentsWidget({ tab, data, query }: { tab: DashboardTournamentTab; data: DashboardPage<DashboardTournamentRow>; query: Record<string, string> }) {
+export async function DashboardTournamentsWidget({
+  tab,
+  data,
+  query,
+}: {
+  tab: DashboardTournamentTab;
+  data: DashboardPage<DashboardTournamentRow>;
+  query: Record<string, string>;
+}) {
   const t = await getTranslations("admin.dashboard.tournamentsWidget");
   const { tournamentPage: _page, tournamentTab: _tab, ...otherQuery } = query;
 
@@ -27,7 +35,10 @@ export async function DashboardTournamentsWidget({ tab, data, query }: { tab: Da
           <Link
             key={key}
             href={{ pathname: "/admin", query: { ...otherQuery, tournamentTab: key } }}
-            className={cn("text-[11px] font-bold tracking-widest uppercase transition-colors active:scale-95", tab === key ? "text-amber-400" : "text-muted-foreground hover:text-foreground")}
+            className={cn(
+              "text-[11px] font-bold tracking-widest uppercase transition-colors active:scale-95",
+              tab === key ? "text-amber-400" : "text-muted-foreground hover:text-foreground",
+            )}
           >
             {t(key)}
           </Link>
@@ -41,7 +52,11 @@ export async function DashboardTournamentsWidget({ tab, data, query }: { tab: Da
           {data.rows.map((tournament) => {
             const region = REGIONS[normalizeRegion(tournament.region)];
             return (
-              <Link key={tournament.id} href={`/admin/tournaments/${tournament.id}`} className="block border-b px-4 py-3 transition-colors last:border-0 hover:bg-muted/50">
+              <Link
+                key={tournament.id}
+                href={`/admin/tournaments/${tournament.id}`}
+                className="block border-b px-4 py-3 transition-colors last:border-0 hover:bg-muted/50"
+              >
                 <div className="flex min-h-5 items-center justify-between gap-2">
                   <span className="truncate text-xs font-bold">{tournament.name}</span>
                   <span className="flex shrink-0 items-center gap-1.5">
@@ -50,7 +65,10 @@ export async function DashboardTournamentsWidget({ tab, data, query }: { tab: Da
                   </span>
                 </div>
                 <div className="mt-2 flex items-center justify-between">
-                  <span className="inline-block rounded-md px-2 py-0.5 text-[9px] font-black tracking-widest uppercase" style={{ color: region.color, background: `${region.color}15` }}>
+                  <span
+                    className="inline-block rounded-md px-2 py-0.5 text-[9px] font-black tracking-widest uppercase"
+                    style={{ color: region.color, background: `${region.color}15` }}
+                  >
                     {tournament.region ?? region.label}
                   </span>
                 </div>

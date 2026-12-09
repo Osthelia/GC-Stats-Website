@@ -37,12 +37,7 @@ export function staticTitleMetadata(key: string) {
   };
 }
 
-async function entityMetadata(
-  locale: string,
-  name: string | null | undefined,
-  namespace: string,
-  tabKey?: string,
-): Promise<Metadata> {
+async function entityMetadata(locale: string, name: string | null | undefined, namespace: string, tabKey?: string): Promise<Metadata> {
   if (!name) return {};
   if (!tabKey) return { title: name };
   const t = await getTranslations({ locale: locale as AppLocale, namespace });

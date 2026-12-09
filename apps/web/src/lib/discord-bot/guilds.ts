@@ -64,7 +64,11 @@ async function fetchDiscord<T>(path: string, authorization: string, key: string,
   if (cached && Date.now() - cached.at < ttlMs) return cached.data as T;
   const stale = cached && Date.now() - cached.at < STALE_MAX_MS ? (cached.data as T) : null;
   try {
-    const response = await fetch(`${DISCORD_API}${path}`, { headers: { Authorization: authorization }, signal: AbortSignal.timeout(DISCORD_TIMEOUT_MS), cache: "no-store" });
+    const response = await fetch(`${DISCORD_API}${path}`, {
+      headers: { Authorization: authorization },
+      signal: AbortSignal.timeout(DISCORD_TIMEOUT_MS),
+      cache: "no-store",
+    });
     if (!response.ok) {
       console.warn("[discord-bot] discord request failed (%s, status %d)", path.split("?")[0], response.status);
       // A rejected token or a missing permission must not keep serving the old answer.

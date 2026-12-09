@@ -15,9 +15,19 @@ describe("planReview", () => {
 
   it("requires a valid topic for not roster, the note is optional", () => {
     const unsure = signal({ verdict: "unsure" });
-    expect(planReview(unsure, { action: "marked_not_roster", reviewTopic: "sponsor", reviewNote: "   " })).toMatchObject({ ok: true, patch: { reviewNote: null } });
-    expect(planReview(unsure, { action: "marked_not_roster", reviewTopic: "not_enough_info" })).toMatchObject({ ok: true, patch: { reviewTopic: "not_enough_info", reviewNote: null } });
-    expect(planReview(unsure, { action: "marked_not_roster", reviewTopic: "roster_join", reviewNote: "x" })).toEqual({ ok: false, error: "invalidTopic", field: "reviewTopic" });
+    expect(planReview(unsure, { action: "marked_not_roster", reviewTopic: "sponsor", reviewNote: "   " })).toMatchObject({
+      ok: true,
+      patch: { reviewNote: null },
+    });
+    expect(planReview(unsure, { action: "marked_not_roster", reviewTopic: "not_enough_info" })).toMatchObject({
+      ok: true,
+      patch: { reviewTopic: "not_enough_info", reviewNote: null },
+    });
+    expect(planReview(unsure, { action: "marked_not_roster", reviewTopic: "roster_join", reviewNote: "x" })).toEqual({
+      ok: false,
+      error: "invalidTopic",
+      field: "reviewTopic",
+    });
     expect(planReview(unsure, { action: "marked_not_roster", reviewTopic: "sponsor", reviewNote: " promo code " })).toMatchObject({
       ok: true,
       patch: { status: "marked_not_roster", reviewTopic: "sponsor", reviewNote: "promo code" },
@@ -25,18 +35,30 @@ describe("planReview", () => {
   });
 
   it("allows not roster on roster and unsure tweets only", () => {
-    expect(planReview(signal({ verdict: "roster" }), { action: "marked_not_roster", reviewTopic: "sponsor", reviewNote: "x" })).toMatchObject({ ok: true, patch: { status: "marked_not_roster" } });
-    expect(planReview(signal({ verdict: "not_roster" }), { action: "marked_not_roster", reviewTopic: "sponsor", reviewNote: "x" })).toEqual({ ok: false, error: "invalidState" });
+    expect(planReview(signal({ verdict: "roster" }), { action: "marked_not_roster", reviewTopic: "sponsor", reviewNote: "x" })).toMatchObject({
+      ok: true,
+      patch: { status: "marked_not_roster" },
+    });
+    expect(planReview(signal({ verdict: "not_roster" }), { action: "marked_not_roster", reviewTopic: "sponsor", reviewNote: "x" })).toEqual({
+      ok: false,
+      error: "invalidState",
+    });
   });
 
   it("reports a missed roster from the audit, note optional", () => {
-    expect(planReview(signal({ verdict: "not_roster" }), { action: "reported_missed", reviewNote: "" })).toMatchObject({ ok: true, patch: { status: "reported_missed", reviewNote: null } });
+    expect(planReview(signal({ verdict: "not_roster" }), { action: "reported_missed", reviewNote: "" })).toMatchObject({
+      ok: true,
+      patch: { status: "reported_missed", reviewNote: null },
+    });
     expect(planReview(signal({ stage: "excluded", verdict: null }), { action: "reported_missed", reviewNote: "rule matchday" })).toMatchObject({ ok: true });
     expect(planReview(signal({ verdict: "roster" }), { action: "reported_missed", reviewNote: "" })).toEqual({ ok: false, error: "invalidState" });
   });
 
   it("rejects an oversized note", () => {
-    expect(planReview(signal({ verdict: "unsure" }), { action: "marked_not_roster", reviewTopic: "other", reviewNote: "x".repeat(1001) })).toMatchObject({ ok: false, error: "noteTooLong" });
+    expect(planReview(signal({ verdict: "unsure" }), { action: "marked_not_roster", reviewTopic: "other", reviewNote: "x".repeat(1001) })).toMatchObject({
+      ok: false,
+      error: "noteTooLong",
+    });
   });
 });
 

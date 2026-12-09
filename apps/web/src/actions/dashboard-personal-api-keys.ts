@@ -29,8 +29,21 @@ export async function regeneratePersonalApiKey(id: number): Promise<RegenerateAp
   if (!previousHash) return { ok: false, error: "notFound" };
   const plainKey = generatePlainApiKey();
   await db.transaction(async (tx) => {
-    await tx.update(apiKeys).set({ keyHash: hashApiKey(plainKey) }).where(eq(apiKeys.id, id));
-    await logActivity({ subject: "apiKey", subjectId: id, event: "updated", description: `Regenerated personal API key #${id}`, actorUserId: userId, properties: { section: "regenerate" } }, tx);
+    await tx
+      .update(apiKeys)
+      .set({ keyHash: hashApiKey(plainKey) })
+      .where(eq(apiKeys.id, id));
+    await logActivity(
+      {
+        subject: "apiKey",
+        subjectId: id,
+        event: "updated",
+        description: `Regenerated personal API key #${id}`,
+        actorUserId: userId,
+        properties: { section: "regenerate" },
+      },
+      tx,
+    );
   });
   return { ok: true, plainKey };
 }

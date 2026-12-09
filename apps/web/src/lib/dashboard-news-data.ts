@@ -99,10 +99,17 @@ async function labelForUserId(userId: string | null): Promise<string | null> {
 
 export async function getDashboardNewsArticle(game: GameSlug, scope: DashboardNewsScope, newsId: number): Promise<DashboardNewsArticleDetail | null> {
   const { news, newsRelations, newsImages, teams, people, tournaments } = gameTables(game);
-  const [row] = await db.select().from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [row] = await db
+    .select()
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!row) return null;
 
-  const relations = await db.select({ relatableType: newsRelations.relatableType, relatableId: newsRelations.relatableId }).from(newsRelations).where(eq(newsRelations.newsId, newsId));
+  const relations = await db
+    .select({ relatableType: newsRelations.relatableType, relatableId: newsRelations.relatableId })
+    .from(newsRelations)
+    .where(eq(newsRelations.newsId, newsId));
 
   const teamIds = relations.filter((r) => r.relatableType === "team").map((r) => r.relatableId);
   const personIds = relations.filter((r) => r.relatableType === "person").map((r) => r.relatableId);
@@ -111,9 +118,15 @@ export async function getDashboardNewsArticle(game: GameSlug, scope: DashboardNe
   const [resolvedTeams, resolvedPeople, resolvedTournaments, imageRows, authorRow, submittedByName, reviewedByName] = await Promise.all([
     teamIds.length ? db.select({ id: teams.id, name: teams.name }).from(teams).where(inArray(teams.id, teamIds)) : Promise.resolve([]),
     personIds.length ? db.select({ id: people.id, name: people.handle }).from(people).where(inArray(people.id, personIds)) : Promise.resolve([]),
-    tournamentIds.length ? db.select({ id: tournaments.id, name: tournaments.name }).from(tournaments).where(inArray(tournaments.id, tournamentIds)) : Promise.resolve([]),
+    tournamentIds.length
+      ? db.select({ id: tournaments.id, name: tournaments.name }).from(tournaments).where(inArray(tournaments.id, tournamentIds))
+      : Promise.resolve([]),
     db.select({ id: newsImages.id }).from(newsImages).where(eq(newsImages.newsId, newsId)),
-    db.select({ name: newsAuthors.name }).from(newsAuthors).where(eq(newsAuthors.id, row.authorId as number)).limit(1),
+    db
+      .select({ name: newsAuthors.name })
+      .from(newsAuthors)
+      .where(eq(newsAuthors.id, row.authorId as number))
+      .limit(1),
     labelForUserId(row.submittedBy),
     labelForUserId(row.reviewedBy),
   ]);
@@ -156,7 +169,14 @@ export type DashboardNewsMessage = {
 export async function listDashboardNewsMessages(game: GameSlug, newsId: number): Promise<DashboardNewsMessage[]> {
   const { newsMessages } = gameTables(game);
   const rows = await db
-    .select({ id: newsMessages.id, type: newsMessages.type, body: newsMessages.body, createdAt: newsMessages.createdAt, name: users.name, username: users.username })
+    .select({
+      id: newsMessages.id,
+      type: newsMessages.type,
+      body: newsMessages.body,
+      createdAt: newsMessages.createdAt,
+      name: users.name,
+      username: users.username,
+    })
     .from(newsMessages)
     .leftJoin(users, eq(users.id, newsMessages.userId))
     .where(eq(newsMessages.newsId, newsId))
@@ -194,6 +214,10 @@ export async function getOrCreateAuthorProfileId(userId: string, fallbackName: s
 }
 
 export async function isNewsLanguageActive(code: string): Promise<boolean> {
-  const [row] = await db.select({ code: newsLanguages.code }).from(newsLanguages).where(and(eq(newsLanguages.code, code), eq(newsLanguages.isActive, true))).limit(1);
+  const [row] = await db
+    .select({ code: newsLanguages.code })
+    .from(newsLanguages)
+    .where(and(eq(newsLanguages.code, code), eq(newsLanguages.isActive, true)))
+    .limit(1);
   return !!row;
 }

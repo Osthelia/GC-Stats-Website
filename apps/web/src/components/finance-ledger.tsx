@@ -37,8 +37,7 @@ export function FinanceLedger({ entries }: { entries: FinanceLedgerEntry[] }) {
 
   const amountOf = (entry: FinanceLedgerEntry) => Number(currency === "USD" ? entry.amountUsd : entry.amountEur);
 
-  const categoryLabel = (category: string) =>
-    (FINANCE_CATEGORIES as readonly string[]).includes(category) ? t(`category.${category}`) : category;
+  const categoryLabel = (category: string) => ((FINANCE_CATEGORIES as readonly string[]).includes(category) ? t(`category.${category}`) : category);
 
   const { avgIncome, avgExpense, avgNet, monthCount } = useMemo(() => {
     const monthlyTotals = new Map<string, { income: number; expense: number }>();

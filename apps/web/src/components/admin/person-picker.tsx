@@ -85,6 +85,8 @@ export function PersonPicker({
       });
     }, 250);
     return () => clearTimeout(timeout);
+    // The search callback of the parent changes on every render, so only the query and open state restart the search.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query, open]);
 
   return (
@@ -133,7 +135,7 @@ export function PersonPicker({
                     }}
                     className={cn(
                       "flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent hover:text-accent-foreground",
-                      value?.id === r.id && "bg-accent/60"
+                      value?.id === r.id && "bg-accent/60",
                     )}
                   >
                     <span className="flex min-w-0 items-center gap-2">
@@ -141,7 +143,9 @@ export function PersonPicker({
                       <span className="truncate">{r.handle}</span>
                     </span>
                     <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
-                      {r.inGame === false && <span className="rounded-full border border-border px-1.5 py-0.5">{t("notInGame", { game: GAME_INFO[game].shortName })}</span>}
+                      {r.inGame === false && (
+                        <span className="rounded-full border border-border px-1.5 py-0.5">{t("notInGame", { game: GAME_INFO[game].shortName })}</span>
+                      )}
                       #{r.id}
                     </span>
                   </button>
@@ -149,7 +153,7 @@ export function PersonPicker({
               {!loading && results.length === 0 && <p className="px-2 py-1.5 text-sm text-muted-foreground">{noResultsLabel}</p>}
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </>
   );

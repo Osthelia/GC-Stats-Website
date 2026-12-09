@@ -42,7 +42,11 @@ export type VetoManagementData = {
 export async function getVetoManagementData(game: GameSlug, tournamentId: number): Promise<VetoManagementData | null> {
   const { entrants, matches, stageContainers, stages, tournaments } = gameTables(game);
   const { matchVetoSessions } = valorantTablesOf(game);
-  const [tournament] = await db.select({ id: tournaments.id, name: tournaments.name, vetoEnabled: tournaments.vetoEnabled }).from(tournaments).where(eq(tournaments.id, tournamentId)).limit(1);
+  const [tournament] = await db
+    .select({ id: tournaments.id, name: tournaments.name, vetoEnabled: tournaments.vetoEnabled })
+    .from(tournaments)
+    .where(eq(tournaments.id, tournamentId))
+    .limit(1);
   if (!tournament) return null;
   // Teams added after the activation get their link here.
   if (tournament.vetoEnabled) await ensureVetoTokens(game, tournamentId);
@@ -76,7 +80,18 @@ export async function getVetoManagementData(game: GameSlug, tournamentId: number
       .orderBy(asc(matches.scheduledAt), asc(matches.id)),
   ]);
 
-  const sessions = matchRows.length > 0 ? await db.select().from(matchVetoSessions).where(inArray(matchVetoSessions.matchId, matchRows.map((m) => m.id))) : [];
+  const sessions =
+    matchRows.length > 0
+      ? await db
+          .select()
+          .from(matchVetoSessions)
+          .where(
+            inArray(
+              matchVetoSessions.matchId,
+              matchRows.map((m) => m.id),
+            ),
+          )
+      : [];
   const sessionByMatch = new Map(sessions.map((s) => [s.matchId, s]));
 
   return {

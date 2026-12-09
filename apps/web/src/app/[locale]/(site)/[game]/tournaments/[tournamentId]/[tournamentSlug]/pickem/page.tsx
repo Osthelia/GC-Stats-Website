@@ -73,7 +73,17 @@ export default async function TournamentPickemPage({
   );
 }
 
-async function PickemContent({ game, tournamentId, basePath, requestedStageId }: { game: GameSlug; tournamentId: number; basePath: string; requestedStageId: number | null }) {
+async function PickemContent({
+  game,
+  tournamentId,
+  basePath,
+  requestedStageId,
+}: {
+  game: GameSlug;
+  tournamentId: number;
+  basePath: string;
+  requestedStageId: number | null;
+}) {
   const t = await getTranslations("pickemPage");
   const [stages, session] = await Promise.all([getPickemEnabledStages(game, tournamentId), auth()]);
   const activeStage = stages.find((s) => s.id === requestedStageId) ?? pickDefaultStage(stages) ?? null;
@@ -146,7 +156,9 @@ async function PickemStageSection({ stageId, tournamentId, userId, game }: { sta
   // Once locked, the form only comes back read-only when the user actually made picks.
   const hasPicks =
     !!pickFormData &&
-    (Object.keys(pickFormData.initialMatchPicks).length > 0 || Object.keys(pickFormData.initialGroupMatchPicks).length > 0 || Object.keys(pickFormData.initialStandingPicks).length > 0);
+    (Object.keys(pickFormData.initialMatchPicks).length > 0 ||
+      Object.keys(pickFormData.initialGroupMatchPicks).length > 0 ||
+      Object.keys(pickFormData.initialStandingPicks).length > 0);
   const isLocked = status.phase === "locked";
   const formData = isLocked && !hasPicks ? null : pickFormData;
 

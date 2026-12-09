@@ -28,7 +28,17 @@ function toSafeImageSrc(src: string | null | undefined): string | null {
 }
 
 /** Every logo needs a fallback (CLAUDE.md): the org's own initial when a name is known, a generic building icon otherwise (e.g. no organization selected yet in the header switcher). Shared by OrgSwitcher and the /dashboard org picker. */
-export function OrgLogoTile({ name, logoUrl, darkLogoUrl, className }: { name: string | null; logoUrl: string | null; darkLogoUrl?: string | null; className?: string }) {
+export function OrgLogoTile({
+  name,
+  logoUrl,
+  darkLogoUrl,
+  className,
+}: {
+  name: string | null;
+  logoUrl: string | null;
+  darkLogoUrl?: string | null;
+  className?: string;
+}) {
   const [failed, setFailed] = useState(false);
   const safeLogoUrl = toSafeImageSrc(logoUrl);
   const safeDarkLogoUrl = toSafeImageSrc(darkLogoUrl ?? logoUrl);
@@ -39,19 +49,23 @@ export function OrgLogoTile({ name, logoUrl, darkLogoUrl, className }: { name: s
     if (safeDarkLogoUrl && safeDarkLogoUrl !== safeLogoUrl) {
       return (
         <>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {}
           <img src={safeLogoUrl} alt="" className={cn(imgClass, "dark:hidden")} onError={() => setFailed(true)} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {}
           <img src={safeDarkLogoUrl} alt="" className={cn(imgClass, "hidden dark:block")} onError={() => setFailed(true)} />
         </>
       );
     }
-    // eslint-disable-next-line @next/next/no-img-element
+
     return <img src={safeLogoUrl} alt="" className={imgClass} onError={() => setFailed(true)} />;
   }
 
   if (name) {
-    return <div className={cn("flex shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold uppercase text-primary", className)}>{name.charAt(0)}</div>;
+    return (
+      <div className={cn("flex shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold uppercase text-primary", className)}>
+        {name.charAt(0)}
+      </div>
+    );
   }
 
   return (

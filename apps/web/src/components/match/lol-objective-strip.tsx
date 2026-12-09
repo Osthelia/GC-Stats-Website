@@ -3,7 +3,7 @@
  *
  * One team's objectives in a game, in a row: the towers, barons, heralds and void grubs with their counts, and one icon
  * per dragon in the order they were taken. Shown under the team names of a game's scoreboard. The icons are the artwork
- * in public/lol/scoreboard; a dragon of unknown type shows the generic one.
+ * on the CDN; a dragon of unknown type shows the generic one.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia License v1.0
@@ -13,11 +13,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { cdnUrl } from "@/lib/cdn";
 import type { LeagueGameObjectives } from "@/lib/match-league-games";
 
 type CountedKind = "towers" | "barons" | "heralds" | "grubs";
 
-const SCOREBOARD = "/lol/scoreboard";
+const SCOREBOARD = cdnUrl("lol/scoreboard");
 
 const IMAGES: Record<CountedKind, string> = {
   towers: `${SCOREBOARD}/tower.webp`,
@@ -99,5 +100,9 @@ export function LolObjectiveStrip({
   // No dragons: nothing is shown. Side by side the empty slot keeps its width, so the counts stay in line with the
   // other team's; stacked it would be an empty line, so it is left out.
   const items = dragons.length === 0 && split ? countedItems : [dragonsItem, ...countedItems];
-  return <div className={`flex flex-wrap items-center gap-2 ${split ? "justify-start gap-x-6" : "justify-around"} ${tone}`}>{mirrored ? items.reverse() : items}</div>;
+  return (
+    <div className={`flex flex-wrap items-center gap-2 ${split ? "justify-start gap-x-6" : "justify-around"} ${tone}`}>
+      {mirrored ? items.reverse() : items}
+    </div>
+  );
 }

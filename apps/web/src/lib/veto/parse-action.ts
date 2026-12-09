@@ -19,7 +19,8 @@ export function parseVetoAction(body: unknown): { matchId: number; action: VetoA
   if (type === "chooseFirst" && (who === "self" || who === "opponent")) return { matchId, action: { type, who } };
   if (type === "finished") return { matchId, action: { type } };
   if (type === "play") {
-    if ((kind === "ban" || kind === "pick") && typeof mapName === "string" && mapName.length <= 40) return { matchId, action: { type, action: { kind, mapName } } };
+    if ((kind === "ban" || kind === "pick") && typeof mapName === "string" && mapName.length <= 40)
+      return { matchId, action: { type, action: { kind, mapName } } };
     if (kind === "side" && (side === "atk" || side === "def")) return { matchId, action: { type, action: { kind, side } } };
   }
   return null;

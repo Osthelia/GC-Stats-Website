@@ -90,12 +90,35 @@ function TeamHistoryCard({
     const closeIds = hasLeft ? [] : await resolveConflicts(playerId, playerHandle, entry.teamId, entry.membershipId);
     if (!closeIds) return;
     startTransition(async () => {
-      const result = await updatePlayerTeamHistoryEntry(game, entry.membershipId, role, from, until, hasLeft, inactiveSince, joinSource, hasLeft ? leftSource : "", closeIds, lanes);
+      const result = await updatePlayerTeamHistoryEntry(
+        game,
+        entry.membershipId,
+        role,
+        from,
+        until,
+        hasLeft,
+        inactiveSince,
+        joinSource,
+        hasLeft ? leftSource : "",
+        closeIds,
+        lanes,
+      );
       if (!result.ok) {
         setFieldErrors(result.fieldErrors);
         return;
       }
-      onSaved({ ...entry, role, since: from, until: until || null, hasLeft, isCurrent: !hasLeft, inactiveSince: inactiveSince || null, joinSource: joinSource.trim() || null, leftSource: hasLeft ? leftSource.trim() || null : null, lanes: roleHasLanes(role) ? lanes : [] });
+      onSaved({
+        ...entry,
+        role,
+        since: from,
+        until: until || null,
+        hasLeft,
+        isCurrent: !hasLeft,
+        inactiveSince: inactiveSince || null,
+        joinSource: joinSource.trim() || null,
+        leftSource: hasLeft ? leftSource.trim() || null : null,
+        lanes: roleHasLanes(role) ? lanes : [],
+      });
       toast.success(t("historyAddSubmit"));
     });
   }
@@ -121,7 +144,9 @@ function TeamHistoryCard({
       <div className={cn("h-1 w-full shrink-0", styles.bar)} />
       <div className="flex flex-1 flex-col gap-3 p-3">
         <div className="flex items-center gap-2.5">
-          <div className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-black", styles.badgeBg, styles.badgeText)}>{initial}</div>
+          <div className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-black", styles.badgeBg, styles.badgeText)}>
+            {initial}
+          </div>
           <div className="flex min-w-0 flex-col gap-0.5">
             <div className="flex min-w-0 items-center gap-1.5 truncate font-medium">
               <CountryFlag code={entry.teamCountryCode} secondaryCode={entry.teamSecondaryCountryCode} className="size-3.5 shrink-0" />
@@ -159,7 +184,9 @@ function TeamHistoryCard({
               </p>
             )}
           </div>
-          {gameHasLanes(game) && roleHasLanes(role) && <LanePicker lanes={lanes} onChange={setLanes} gameLanes={entry.gameLanes} invalid={!!fieldErrors.lanes} disabled={!canEdit} />}
+          {gameHasLanes(game) && roleHasLanes(role) && (
+            <LanePicker lanes={lanes} onChange={setLanes} gameLanes={entry.gameLanes} invalid={!!fieldErrors.lanes} disabled={!canEdit} />
+          )}
           <div className="grid grid-cols-2 gap-2">
             <div className="flex flex-col gap-1">
               <Label className="text-[11px] text-muted-foreground">
@@ -187,15 +214,37 @@ function TeamHistoryCard({
           </div>
           <div className="flex flex-col gap-1">
             <Label className="text-[11px] text-muted-foreground">{t("historyInactiveSinceLabel")}</Label>
-            <Input type="date" value={inactiveSince} onChange={(e) => setInactiveSince(e.target.value)} aria-invalid={!!fieldErrors.inactiveSince} disabled={!canEdit} />
+            <Input
+              type="date"
+              value={inactiveSince}
+              onChange={(e) => setInactiveSince(e.target.value)}
+              aria-invalid={!!fieldErrors.inactiveSince}
+              disabled={!canEdit}
+            />
             {err("inactiveSince") && (
               <p role="alert" className="text-xs text-destructive">
                 {err("inactiveSince")}
               </p>
             )}
           </div>
-          <RosterSourceField id={`history-row-${entry.membershipId}-join-source`} kind="join" value={joinSource} onChange={setJoinSource} error={fieldErrors.joinSource} disabled={!canEdit} />
-          {hasLeft && <RosterSourceField id={`history-row-${entry.membershipId}-left-source`} kind="left" value={leftSource} onChange={setLeftSource} error={fieldErrors.leftSource} disabled={!canEdit} />}
+          <RosterSourceField
+            id={`history-row-${entry.membershipId}-join-source`}
+            kind="join"
+            value={joinSource}
+            onChange={setJoinSource}
+            error={fieldErrors.joinSource}
+            disabled={!canEdit}
+          />
+          {hasLeft && (
+            <RosterSourceField
+              id={`history-row-${entry.membershipId}-left-source`}
+              kind="left"
+              value={leftSource}
+              onChange={setLeftSource}
+              error={fieldErrors.leftSource}
+              disabled={!canEdit}
+            />
+          )}
         </div>
 
         {canEdit && (
@@ -266,7 +315,20 @@ export function PlayerTeamHistoryPanel({
     const closeIds = team && !hasLeft ? await resolveConflicts(playerId, playerHandle, team.id) : [];
     if (!closeIds) return;
     startTransition(async () => {
-      const result = await addPlayerTeamHistoryEntry(game, playerId, team?.id ?? null, role, from, until, hasLeft, inactiveSince || null, joinSource, hasLeft ? leftSource : "", closeIds, lanes);
+      const result = await addPlayerTeamHistoryEntry(
+        game,
+        playerId,
+        team?.id ?? null,
+        role,
+        from,
+        until,
+        hasLeft,
+        inactiveSince || null,
+        joinSource,
+        hasLeft ? leftSource : "",
+        closeIds,
+        lanes,
+      );
       if (!result.ok) {
         setFieldErrors(result.fieldErrors);
         return;
@@ -307,91 +369,97 @@ export function PlayerTeamHistoryPanel({
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {canEdit && (
-        <div className="flex flex-col gap-3 border-b pb-4">
-          <p className="text-sm font-medium">{t("historyAddTitle")}</p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="flex flex-col gap-1.5">
-              <Label>
-                {t("historyAddTeamLabel")}
-                <RequiredMark />
-              </Label>
-              <TeamPicker
-                value={team}
-                onChange={setTeam}
-                placeholder={t("historyAddTeamPlaceholder")}
-                searchPlaceholder={t("historyAddTeamSearchPlaceholder")}
-                noResultsLabel={t("historyAddTeamNoResults")}
+          <div className="flex flex-col gap-3 border-b pb-4">
+            <p className="text-sm font-medium">{t("historyAddTitle")}</p>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="flex flex-col gap-1.5">
+                <Label>
+                  {t("historyAddTeamLabel")}
+                  <RequiredMark />
+                </Label>
+                <TeamPicker
+                  value={team}
+                  onChange={setTeam}
+                  placeholder={t("historyAddTeamPlaceholder")}
+                  searchPlaceholder={t("historyAddTeamSearchPlaceholder")}
+                  noResultsLabel={t("historyAddTeamNoResults")}
+                />
+                {err("team") && (
+                  <p role="alert" className="text-xs text-destructive">
+                    {err("team")}
+                  </p>
+                )}
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Label>
+                  {t("historyAddRole")}
+                  <RequiredMark />
+                </Label>
+                <Select items={roleItems} value={role} onValueChange={(v) => v && setRole(v as (typeof ROSTER_ROLES)[number])}>
+                  <SelectTrigger aria-label={t("historyAddRole")} className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {rosterRolesFor(game).map((r) => (
+                      <SelectItem key={r} value={r}>
+                        {roleItems[r]}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {err("role") && (
+                  <p role="alert" className="text-xs text-destructive">
+                    {err("role")}
+                  </p>
+                )}
+              </div>
+              {gameHasLanes(game) && roleHasLanes(role) && <LanePicker lanes={lanes} onChange={setLanes} invalid={!!fieldErrors.lanes} />}
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="history-inactive-since">{t("historyInactiveSinceLabel")}</Label>
+                <Input
+                  id="history-inactive-since"
+                  type="date"
+                  value={inactiveSince}
+                  onChange={(e) => setInactiveSince(e.target.value)}
+                  aria-invalid={!!fieldErrors.inactiveSince}
+                />
+                {err("inactiveSince") && (
+                  <p role="alert" className="text-xs text-destructive">
+                    {err("inactiveSince")}
+                  </p>
+                )}
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="history-from">
+                  {t("historyAddFromLabel")}
+                  <RequiredMark />
+                </Label>
+                <Input id="history-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} aria-invalid={!!fieldErrors.from} />
+                {err("from") && (
+                  <p role="alert" className="text-xs text-destructive">
+                    {err("from")}
+                  </p>
+                )}
+              </div>
+              <RosterLeftFields
+                idPrefix="history"
+                hasLeft={hasLeft}
+                until={until}
+                onChange={(left, date) => {
+                  setHasLeft(left);
+                  setUntil(date);
+                }}
+                error={err("until")}
               />
-              {err("team") && (
-                <p role="alert" className="text-xs text-destructive">
-                  {err("team")}
-                </p>
-              )}
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label>
-                {t("historyAddRole")}
-                <RequiredMark />
-              </Label>
-              <Select items={roleItems} value={role} onValueChange={(v) => v && setRole(v as (typeof ROSTER_ROLES)[number])}>
-                <SelectTrigger aria-label={t("historyAddRole")} className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {rosterRolesFor(game).map((r) => (
-                    <SelectItem key={r} value={r}>
-                      {roleItems[r]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {err("role") && (
-                <p role="alert" className="text-xs text-destructive">
-                  {err("role")}
-                </p>
-              )}
-            </div>
-            {gameHasLanes(game) && roleHasLanes(role) && <LanePicker lanes={lanes} onChange={setLanes} invalid={!!fieldErrors.lanes} />}
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="history-inactive-since">{t("historyInactiveSinceLabel")}</Label>
-              <Input id="history-inactive-since" type="date" value={inactiveSince} onChange={(e) => setInactiveSince(e.target.value)} aria-invalid={!!fieldErrors.inactiveSince} />
-              {err("inactiveSince") && (
-                <p role="alert" className="text-xs text-destructive">
-                  {err("inactiveSince")}
-                </p>
-              )}
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="history-from">
-                {t("historyAddFromLabel")}
-                <RequiredMark />
-              </Label>
-              <Input id="history-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} aria-invalid={!!fieldErrors.from} />
-              {err("from") && (
-                <p role="alert" className="text-xs text-destructive">
-                  {err("from")}
-                </p>
-              )}
-            </div>
-            <RosterLeftFields
-              idPrefix="history"
-              hasLeft={hasLeft}
-              until={until}
-              onChange={(left, date) => {
-                setHasLeft(left);
-                setUntil(date);
-              }}
-              error={err("until")}
-            />
-            <RosterSourceField id="history-source-join" kind="join" value={joinSource} onChange={setJoinSource} error={fieldErrors.joinSource} />
-            {hasLeft && <RosterSourceField id="history-source-left" kind="left" value={leftSource} onChange={setLeftSource} error={fieldErrors.leftSource} />}
-            <div className="flex items-end">
-              <Button variant="outline" disabled={isPending} onClick={handleAdd} className="w-full">
-                {t("historyAddSubmit")}
-              </Button>
+              <RosterSourceField id="history-source-join" kind="join" value={joinSource} onChange={setJoinSource} error={fieldErrors.joinSource} />
+              {hasLeft && <RosterSourceField id="history-source-left" kind="left" value={leftSource} onChange={setLeftSource} error={fieldErrors.leftSource} />}
+              <div className="flex items-end">
+                <Button variant="outline" disabled={isPending} onClick={handleAdd} className="w-full">
+                  {t("historyAddSubmit")}
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
         )}
         {entries.length === 0 && <p className="text-sm text-muted-foreground">{t("historyEmpty")}</p>}
 
@@ -401,7 +469,15 @@ export function PlayerTeamHistoryPanel({
         {current.length > 0 && (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {current.map((entry) => (
-              <TeamHistoryCard key={entry.membershipId} entry={entry} playerId={playerId} playerHandle={playerHandle} canEdit={canEdit} onSaved={handleEntrySaved} onDeleted={handleEntryDeleted} />
+              <TeamHistoryCard
+                key={entry.membershipId}
+                entry={entry}
+                playerId={playerId}
+                playerHandle={playerHandle}
+                canEdit={canEdit}
+                onSaved={handleEntrySaved}
+                onDeleted={handleEntryDeleted}
+              />
             ))}
           </div>
         )}
@@ -411,7 +487,15 @@ export function PlayerTeamHistoryPanel({
             <p className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">{t("historyPastTitle")}</p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {past.map((entry) => (
-                <TeamHistoryCard key={entry.membershipId} entry={entry} playerId={playerId} playerHandle={playerHandle} canEdit={canEdit} onSaved={handleEntrySaved} onDeleted={handleEntryDeleted} />
+                <TeamHistoryCard
+                  key={entry.membershipId}
+                  entry={entry}
+                  playerId={playerId}
+                  playerHandle={playerHandle}
+                  canEdit={canEdit}
+                  onSaved={handleEntrySaved}
+                  onDeleted={handleEntryDeleted}
+                />
               ))}
             </div>
           </div>

@@ -12,7 +12,19 @@ import { useTranslations } from "next-intl";
 import { ChangeRequestValue } from "./change-request-value";
 import type { AdminChangeRequestItem } from "@/lib/admin-change-requests";
 
-const STRUCTURAL_FIELDS = new Set(["membership_add", "membership_edit", "membership_delete", "name_history_add", "name_history_toggle", "name_history_delete", "logo", "logo_edit", "logo_delete", "roster", "user_link"]);
+const STRUCTURAL_FIELDS = new Set([
+  "membership_add",
+  "membership_edit",
+  "membership_delete",
+  "name_history_add",
+  "name_history_toggle",
+  "name_history_delete",
+  "logo",
+  "logo_edit",
+  "logo_delete",
+  "roster",
+  "user_link",
+]);
 
 const STATUS_STYLES: Record<AdminChangeRequestItem["status"], string> = {
   pending: "border-amber-400/30 bg-amber-400/5",
@@ -32,7 +44,13 @@ export function ChangeRequestItemsReadonly({ items }: { items: AdminChangeReques
   }
 
   const statusLabel = (status: AdminChangeRequestItem["status"]) =>
-    status === "pending" ? t("itemStatusPending") : status === "approved" ? t("itemStatusApproved") : status === "rejected" ? t("itemStatusRejected") : t("itemStatusFailed");
+    status === "pending"
+      ? t("itemStatusPending")
+      : status === "approved"
+        ? t("itemStatusApproved")
+        : status === "rejected"
+          ? t("itemStatusRejected")
+          : t("itemStatusFailed");
 
   return (
     <div className="flex flex-col gap-3">

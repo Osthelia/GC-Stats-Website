@@ -40,7 +40,14 @@ export async function updatePublicApiKey(id: unknown, input: { clientName: unkno
   if (!validated.ok) return { ok: false, error: "invalid", fieldErrors: validated.fieldErrors };
 
   await db.update(apiKeys).set(validated.value).where(eq(apiKeys.id, key.id));
-  await logActivity({ subject: "apiKey", subjectId: key.id, event: "updated", description: `Edited public API key #${key.id}`, actorUserId, properties: { kind: "public" } });
+  await logActivity({
+    subject: "apiKey",
+    subjectId: key.id,
+    event: "updated",
+    description: `Edited public API key #${key.id}`,
+    actorUserId,
+    properties: { kind: "public" },
+  });
   return { ok: true };
 }
 
@@ -50,8 +57,18 @@ export async function setPublicApiKeySuspended(id: unknown, suspended: unknown):
   if (!key || typeof suspended !== "boolean") return { ok: false, error: "notFound" };
 
   // `isActive` is left untouched, so lifting gives back the key's own state (active, revoked by its owner or by a block).
-  await db.update(apiKeys).set({ suspendedAt: suspended ? new Date() : null }).where(eq(apiKeys.id, key.id));
-  await logActivity({ subject: "apiKey", subjectId: key.id, event: "updated", description: `${suspended ? "Suspended" : "Lifted the suspension of"} public API key #${key.id}`, actorUserId, properties: { kind: "public", section: "suspension" } });
+  await db
+    .update(apiKeys)
+    .set({ suspendedAt: suspended ? new Date() : null })
+    .where(eq(apiKeys.id, key.id));
+  await logActivity({
+    subject: "apiKey",
+    subjectId: key.id,
+    event: "updated",
+    description: `${suspended ? "Suspended" : "Lifted the suspension of"} public API key #${key.id}`,
+    actorUserId,
+    properties: { kind: "public", section: "suspension" },
+  });
   return { ok: true };
 }
 
@@ -61,7 +78,14 @@ export async function deletePublicApiKey(id: unknown): Promise<AdminPublicApiKey
   if (!key) return { ok: false, error: "notFound" };
 
   await db.delete(apiKeys).where(eq(apiKeys.id, key.id));
-  await logActivity({ subject: "apiKey", subjectId: key.id, event: "deleted", description: `Deleted public API key #${key.id} (${key.clientName})`, actorUserId, properties: { kind: "public" } });
+  await logActivity({
+    subject: "apiKey",
+    subjectId: key.id,
+    event: "deleted",
+    description: `Deleted public API key #${key.id} (${key.clientName})`,
+    actorUserId,
+    properties: { kind: "public" },
+  });
   return { ok: true };
 }
 
@@ -73,9 +97,26 @@ export async function setUserApiAccessBlocked(userId: unknown, blocked: unknown)
   if (!target) return { ok: false, error: "notFound" };
 
   await db.transaction(async (tx) => {
-    await tx.update(users).set({ apiAccessBlockedAt: blocked ? new Date() : null }).where(eq(users.id, userId));
-    if (blocked) await tx.update(apiKeys).set({ isActive: false }).where(and(eq(apiKeys.userId, userId), eq(apiKeys.kind, "public")));
-    await logActivity({ subject: "user", subjectId: userId, event: "updated", description: blocked ? "Blocked API access (public keys revoked)" : "Unblocked API access", actorUserId, properties: { section: "apiAccess" } }, tx);
+    await tx
+      .update(users)
+      .set({ apiAccessBlockedAt: blocked ? new Date() : null })
+      .where(eq(users.id, userId));
+    if (blocked)
+      await tx
+        .update(apiKeys)
+        .set({ isActive: false })
+        .where(and(eq(apiKeys.userId, userId), eq(apiKeys.kind, "public")));
+    await logActivity(
+      {
+        subject: "user",
+        subjectId: userId,
+        event: "updated",
+        description: blocked ? "Blocked API access (public keys revoked)" : "Unblocked API access",
+        actorUserId,
+        properties: { section: "apiAccess" },
+      },
+      tx,
+    );
   });
   return { ok: true };
 }

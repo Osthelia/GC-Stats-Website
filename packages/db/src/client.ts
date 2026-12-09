@@ -4,6 +4,8 @@
  * Provides the drizzle `db` client used across the app: one pg.Pool per Node
  * process (size from DATABASE_POOL_SIZE), pointed at PgBouncer in the cluster,
  * plus a separate small pool for the OpenData portal (OPENDATA_DATABASE_POOL_SIZE).
+ * With DATABASE_REPLICA_HOST set, `readDb` and `readWithFallback` use the read
+ * replica and fall back to the primary (see replica.ts).
  *
  * @copyright Copyright (c) 2026 Osthelia — GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -13,6 +15,7 @@
 import { Pool } from "pg";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as schema from "./schema";
+import { createFallbackPool, createReplicaPool, isReplicaFailure, replicaUrl, type ReplicaState } from "./replica";
 
 type Db = NodePgDatabase<typeof schema>;
 
@@ -20,10 +23,11 @@ type Db = NodePgDatabase<typeof schema>;
 // — without this, every module reload would open a fresh pg.Pool and
 // eventually exhaust Postgres' connection limit.
 declare global {
-  // eslint-disable-next-line no-var
   var __gcStatsDbPool: Pool | undefined;
-  // eslint-disable-next-line no-var
+
   var __gcStatsOpenDataDbPool: Pool | undefined;
+
+  var __gcsReplica: { pool: Pool; state: ReplicaState } | undefined;
 }
 
 // Without a listener, an idle client's socket error (connection dropped by
@@ -34,10 +38,28 @@ function attachPoolErrorHandler(pool: Pool): Pool {
   return pool;
 }
 
-function createPool(sizeEnv: string | undefined, fallbackMax?: number): Pool {
+function poolSize(sizeEnv: string | undefined, fallbackMax?: number): { max?: number } {
   const parsed = Number.parseInt(sizeEnv ?? "", 10);
   const max = parsed > 0 ? parsed : fallbackMax;
-  return attachPoolErrorHandler(new Pool({ connectionString: process.env.DATABASE_URL, ...(max ? { max } : {}) }));
+  return max ? { max } : {};
+}
+
+function createPool(sizeEnv: string | undefined, fallbackMax?: number): Pool {
+  return attachPoolErrorHandler(new Pool({ connectionString: process.env.DATABASE_URL, ...poolSize(sizeEnv, fallbackMax) }));
+}
+
+// null when DATABASE_REPLICA_HOST is empty: every read then goes to the primary.
+let replica: { pool: Pool; state: ReplicaState } | null | undefined;
+function getReplica() {
+  if (replica === undefined) {
+    const url = replicaUrl(process.env.DATABASE_URL, process.env.DATABASE_REPLICA_HOST);
+    replica = url
+      ? (globalThis.__gcsReplica ??
+        createReplicaPool({ connectionString: url, ...poolSize(process.env.DATABASE_REPLICA_POOL_SIZE, 5) }, attachPoolErrorHandler))
+      : null;
+    if (replica && process.env.NODE_ENV !== "production") globalThis.__gcsReplica = replica;
+  }
+  return replica;
 }
 
 let mainPool: Pool | undefined;
@@ -71,6 +93,33 @@ function getOpenDataDb(): Db {
     openDataInstance = drizzle(pool, { schema });
   }
   return openDataInstance;
+}
+
+let readInstance: Db | undefined;
+function getReadDb(): Db {
+  if (!readInstance) {
+    const target = getReplica();
+    readInstance = target ? drizzle(createFallbackPool(target, getMainPool), { schema }) : getDb();
+  }
+  return readInstance;
+}
+
+let replicaInstance: Db | undefined;
+/**
+ * Runs a read only callback (a transaction for instance) on the replica when it is up, and on `primary` otherwise
+ * or when the replica fails. The callback can run twice: it must not write.
+ */
+export async function readWithFallback<T>(read: (client: Db) => Promise<T>, primary: Db): Promise<T> {
+  const target = getReplica();
+  if (!target?.state.isUp()) return read(primary);
+  replicaInstance ??= drizzle(target.pool, { schema });
+  try {
+    return await read(replicaInstance);
+  } catch (error) {
+    if (!isReplicaFailure(error)) throw error;
+    target.state.markDown(error);
+    return read(primary);
+  }
 }
 
 export type DbPoolStats = { total: number; idle: number; waiting: number; max: number };
@@ -114,7 +163,13 @@ function makeDbProxy(resolve: () => Db): Db {
 
 export const db: Db = makeDbProxy(getDb);
 
-/** Read only client for the OpenData portal, see getOpenDataDb. */
+/**
+ * Public read only queries which tolerate replication lag: replica when it is up, primary otherwise. Never for a write,
+ * a transaction, a read which follows a write, or a result cached until an invalidation.
+ */
+export const readDb: Db = makeDbProxy(getReadDb);
+
+/** Client of the OpenData portal (it also writes its logs and rate limits), see getOpenDataDb. */
 export const openDataDb: Db = makeDbProxy(getOpenDataDb);
 
 // Historical name: a second client used to bypass a query cache in front of the

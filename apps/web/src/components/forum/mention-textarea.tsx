@@ -26,13 +26,16 @@ type MentionUser = { id: string; username: string | null; image: string | null }
  * insertion (EmoteInsertButton) stays external and reaches in via the
  * imperative handle, same trick both forms already used for their own ref.
  */
-export const MentionTextarea = forwardRef<MentionTextareaHandle, {
-  value: string;
-  onChange: (value: string) => void;
-  rows: number;
-  maxLength: number;
-  invalid?: boolean;
-}>(function MentionTextarea({ value, onChange, rows, maxLength, invalid }, ref) {
+export const MentionTextarea = forwardRef<
+  MentionTextareaHandle,
+  {
+    value: string;
+    onChange: (value: string) => void;
+    rows: number;
+    maxLength: number;
+    invalid?: boolean;
+  }
+>(function MentionTextarea({ value, onChange, rows, maxLength, invalid }, ref) {
   const t = useTranslations("forum.mention");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [tokenStart, setTokenStart] = useState<number | null>(null);

@@ -45,7 +45,13 @@ export async function listTournamentMatches(game: GameSlug, tournamentId: number
   const entrantA = alias(entrants, "entrant_a");
   const entrantB = alias(entrants, "entrant_b");
   const rows = await db
-    .select({ match: matches, containerName: stageContainers.name, stageName: stages.name, entrantAName: entrantA.displayName, entrantBName: entrantB.displayName })
+    .select({
+      match: matches,
+      containerName: stageContainers.name,
+      stageName: stages.name,
+      entrantAName: entrantA.displayName,
+      entrantBName: entrantB.displayName,
+    })
     .from(matches)
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
     .innerJoin(stages, eq(stages.id, stageContainers.stageId))
@@ -251,8 +257,8 @@ export async function getEntrantRoster(game: GameSlug, entrantId: number, played
                 inArray(rosterMemberships.role, ROSTER_PLAYER_ROLES),
                 playedAt
                   ? sql`${rosterMemberships.period} @> ${playedAt}::timestamptz::date`
-                  : sql`${rosterMemberships.period} && daterange(${tournaments.startDate}::date, ${tournaments.endDate}::date, '[]')`
-              )
+                  : sql`${rosterMemberships.period} && daterange(${tournaments.startDate}::date, ${tournaments.endDate}::date, '[]')`,
+              ),
             )
             .orderBy(asc(people.handle))
         ).map((r) => ({ ...r, isStarter: !ROSTER_BENCH_ROLES.includes(r.role) }));
@@ -352,7 +358,11 @@ export interface LeagueDraftView {
 }
 
 /** The draft of a game of the series, or null when the game is not part of it. */
-export async function getLeagueGameDraft(matchId: number, gameId: number, entrants: { entrantAId: number | null; entrantBId: number | null }): Promise<LeagueDraftView | null> {
+export async function getLeagueGameDraft(
+  matchId: number,
+  gameId: number,
+  entrants: { entrantAId: number | null; entrantBId: number | null },
+): Promise<LeagueDraftView | null> {
   const { games, gameTeamStats, gameDraft } = leagueTablesOf("lol");
   const [game] = await db
     .select({
@@ -414,7 +424,13 @@ export type AdminPreviousLineupPlayer = {
  * Players of the last completed map a team played before the given map: an earlier map of the
  * same match, or any map of an earlier match. Prefills the scoreboard of a map with no stats yet.
  */
-export async function getTeamPreviousLineup(game: GameSlug, teamId: number, matchId: number, mapOrder: number, before: Date): Promise<AdminPreviousLineupPlayer[]> {
+export async function getTeamPreviousLineup(
+  game: GameSlug,
+  teamId: number,
+  matchId: number,
+  mapOrder: number,
+  before: Date,
+): Promise<AdminPreviousLineupPlayer[]> {
   const { matches, entrants, people } = gameTables(game);
   const { maps, mapPlayerStats } = valorantTablesOf(game);
   const [last] = await db
@@ -429,8 +445,8 @@ export async function getTeamPreviousLineup(game: GameSlug, teamId: number, matc
           select 1 from ${mapPlayerStats}
           inner join ${entrants} on ${entrants.id} = ${mapPlayerStats.entrantId}
           where ${mapPlayerStats.mapId} = ${maps.id} and ${entrants.teamId} = ${teamId}
-        )`
-      )
+        )`,
+      ),
     )
     .orderBy(desc(matches.scheduledAt), desc(maps.order))
     .limit(1);
@@ -451,9 +467,7 @@ export async function getTeamPreviousLineup(game: GameSlug, teamId: number, matc
     .innerJoin(people, eq(people.id, mapPlayerStats.personId))
     .where(and(eq(mapPlayerStats.mapId, last.mapId), eq(entrants.teamId, teamId)));
 
-  return rows
-    .sort(compareMatchPlayers)
-    .map((r) => ({ personId: r.personId!, handle: r.handle, valName: r.valName }));
+  return rows.sort(compareMatchPlayers).map((r) => ({ personId: r.personId!, handle: r.handle, valName: r.valName }));
 }
 
 export type { LeagueLineupStats } from "@/lib/league-lineup-rules";
@@ -516,8 +530,17 @@ export async function getLeagueGameLineup(
   };
   const [teamStats, rows, picks, suggestionLists] = await Promise.all([
     db.select({ id: gameTeamStats.gameId }).from(gameTeamStats).where(eq(gameTeamStats.gameId, gameId)).limit(1),
-    db.select(playerColumns).from(gamePlayerStats).innerJoin(people, eq(people.id, gamePlayerStats.personId)).where(eq(gamePlayerStats.gameId, gameId)).orderBy(asc(gamePlayerStats.id)),
-    db.select({ entrantId: gameDraft.entrantId, championName: gameDraft.championName }).from(gameDraft).where(and(eq(gameDraft.gameId, gameId), eq(gameDraft.type, "pick"))).orderBy(asc(gameDraft.order)),
+    db
+      .select(playerColumns)
+      .from(gamePlayerStats)
+      .innerJoin(people, eq(people.id, gamePlayerStats.personId))
+      .where(eq(gamePlayerStats.gameId, gameId))
+      .orderBy(asc(gamePlayerStats.id)),
+    db
+      .select({ entrantId: gameDraft.entrantId, championName: gameDraft.championName })
+      .from(gameDraft)
+      .where(and(eq(gameDraft.gameId, gameId), eq(gameDraft.type, "pick")))
+      .orderBy(asc(gameDraft.order)),
     Promise.all(entrantIds.map((entrantId) => getEntrantRoster("lol", entrantId, match.scheduledAt))),
   ]);
 
@@ -532,7 +555,11 @@ export async function getLeagueGameLineup(
       .orderBy(desc(games.order))
       .limit(1);
     if (previous) {
-      lineupRows = await db.select(playerColumns).from(gamePlayerStats).innerJoin(people, eq(people.id, gamePlayerStats.personId)).where(eq(gamePlayerStats.gameId, previous.id));
+      lineupRows = await db
+        .select(playerColumns)
+        .from(gamePlayerStats)
+        .innerJoin(people, eq(people.id, gamePlayerStats.personId))
+        .where(eq(gamePlayerStats.gameId, previous.id));
       fromPreviousGame = lineupRows.length > 0;
     }
   }
@@ -557,7 +584,10 @@ export async function getLeagueGameLineup(
               handle: row.handle,
               role: row.role,
               championName: fromPreviousGame ? null : row.championName,
-              stats: fromPreviousGame || !row.hasStats ? null : { kills: row.kills, deaths: row.deaths, assists: row.assists, cs: row.cs, gold: row.gold, damage: row.damage, vision: row.vision },
+              stats:
+                fromPreviousGame || !row.hasStats
+                  ? null
+                  : { kills: row.kills, deaths: row.deaths, assists: row.assists, cs: row.cs, gold: row.gold, damage: row.damage, vision: row.vision },
               // A build belongs to its game: the previous game's is not carried over.
               build: fromPreviousGame ? null : buildFromStored(row.summoners, row.items, row.runes),
             },

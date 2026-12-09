@@ -37,7 +37,16 @@ const PROJECT_TYPE_STYLE: Record<AboutProjectType, { icon: (props: { className?:
 
 function CodeIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14" />
     </svg>
   );
@@ -105,7 +114,9 @@ export default async function AboutPage() {
           {groupTeamByCategory(team).map(([category, members]) => (
             <div key={category?.key ?? "__uncategorized__"} className="space-y-5">
               {category && (
-                <h3 className="text-center text-[11px] font-bold tracking-[0.2em] text-neutral-500 uppercase">{localized(category.label, locale as AppLocale)}</h3>
+                <h3 className="text-center text-[11px] font-bold tracking-[0.2em] text-neutral-500 uppercase">
+                  {localized(category.label, locale as AppLocale)}
+                </h3>
               )}
               <div className="flex flex-wrap justify-center gap-6">
                 {members.map((member) => {
@@ -123,7 +134,6 @@ export default async function AboutPage() {
 
                       <div className="relative mb-4 flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-full border border-neutral-800 bg-black/60 pointer-events-none transition-transform group-hover:scale-110">
                         {member.image ? (
-                          // eslint-disable-next-line @next/next/no-img-element
                           <img src={member.image} alt="" className="h-full w-full object-cover" />
                         ) : (
                           <span className="text-2xl font-black text-neutral-600">{displayName.charAt(0).toUpperCase()}</span>
@@ -191,7 +201,14 @@ export default async function AboutPage() {
 
                   {project.logoUrl && (
                     <div className="relative mb-3 flex h-14 w-14 flex-none items-center justify-center transition-transform group-hover:scale-110">
-                      <ThemedLogoImage dark={project.logoUrl} light={project.logoUrl} alt={project.name} width={56} height={56} className="max-h-full max-w-full object-contain" />
+                      <ThemedLogoImage
+                        dark={project.logoUrl}
+                        light={project.logoUrl}
+                        alt={project.name}
+                        width={56}
+                        height={56}
+                        className="max-h-full max-w-full object-contain"
+                      />
                     </div>
                   )}
 
@@ -208,7 +225,13 @@ export default async function AboutPage() {
                   {description && <p className="mt-3 text-xs leading-relaxed whitespace-pre-line text-neutral-400">{description}</p>}
 
                   {project.url && (
-                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="absolute inset-0" aria-label={`${t("projects.visit")} ${project.name}`} />
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="absolute inset-0"
+                      aria-label={`${t("projects.visit")} ${project.name}`}
+                    />
                   )}
                 </div>
               );

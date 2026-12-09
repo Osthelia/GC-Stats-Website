@@ -28,10 +28,22 @@ import { searchTournamentsQuery, type TournamentPickerResult } from "@/lib/tourn
 import { getTournamentMatchOptionsForCredit, type CreditMatchOption } from "@/lib/production-credits-data";
 import { getMatchMapOptions, type MatchMapOption } from "@/lib/dashboard-vods-data";
 import { listMapRefs } from "@/lib/series-map-refs";
-import { validateProductionCreditInput, validateRoleAndTitle, type ProductionCreditInput, type ProductionCreditFieldErrors, type ProductionCreditScope } from "@/lib/production-credit-validation";
+import {
+  validateProductionCreditInput,
+  validateRoleAndTitle,
+  type ProductionCreditInput,
+  type ProductionCreditFieldErrors,
+  type ProductionCreditScope,
+} from "@/lib/production-credit-validation";
 import type { GameSlug } from "@gc-stats/db/game";
 
-export type { ProductionCreditInput, ProductionCreditField, ProductionCreditFieldErrors, ProductionCreditScope, ProductionCreditTarget } from "@/lib/production-credit-validation";
+export type {
+  ProductionCreditInput,
+  ProductionCreditField,
+  ProductionCreditFieldErrors,
+  ProductionCreditScope,
+  ProductionCreditTarget,
+} from "@/lib/production-credit-validation";
 export type { CreditMatchOption } from "@/lib/production-credits-data";
 
 /** Same search as admin's tournament picker (lib/tournament-search.ts), gated by this organization's staffManage permission instead of admin.access. */
@@ -91,7 +103,9 @@ export async function addProductionCredits(game: GameSlug, organizationId: numbe
     .select({ tournamentId: productionCredits.tournamentId, matchId: productionCredits.matchId, mapId: productionCredits.mapId })
     .from(productionCredits)
     .where(and(eq(productionCredits.personId, personId), eq(productionCredits.organizationId, organizationId), eq(productionCredits.role, role)));
-  const alreadyCredited = new Set(existing.flatMap((c) => [c.tournamentId && `tournament:${c.tournamentId}`, c.matchId && `match:${c.matchId}`, c.mapId && `map:${c.mapId}`]).filter(Boolean));
+  const alreadyCredited = new Set(
+    existing.flatMap((c) => [c.tournamentId && `tournament:${c.tournamentId}`, c.matchId && `match:${c.matchId}`, c.mapId && `map:${c.mapId}`]).filter(Boolean),
+  );
 
   const toInsert = [
     ...tournamentIds.filter((id) => !alreadyCredited.has(`tournament:${id}`)).map((id) => ({ tournamentId: id })),
@@ -103,7 +117,17 @@ export async function addProductionCredits(game: GameSlug, organizationId: numbe
   if (toInsert.length > 0) {
     await db.transaction(async (tx) => {
       await tx.insert(productionCredits).values(toInsert.map((target) => ({ personId, organizationId, role, titleOverride, ...target })));
-      await logActivity({ subject: "credit", subjectId: null, event: "created", description: `Created ${toInsert.length} production credit(s) (${role}) for player #${personId}`, actorUserId, properties: { organizationId, personId, role, targets: toInsert } }, tx);
+      await logActivity(
+        {
+          subject: "credit",
+          subjectId: null,
+          event: "created",
+          description: `Created ${toInsert.length} production credit(s) (${role}) for player #${personId}`,
+          actorUserId,
+          properties: { organizationId, personId, role, targets: toInsert },
+        },
+        tx,
+      );
     });
   }
   return { ok: true, created: toInsert.length, skipped: total - toInsert.length };
@@ -128,7 +152,18 @@ export async function updateProductionCredit(game: GameSlug, organizationId: num
     await tx.update(productionCredits).set(values).where(eq(productionCredits.id, creditId));
     const changes = diffChanges(existing, values);
     if (Object.keys(changes).length > 0) {
-      await logActivity({ subject: "credit", subjectId: creditId, event: "updated", description: `Updated production credit #${creditId} of player #${existing.personId}`, actorUserId, changes, properties: { organizationId, personId: existing.personId } }, tx);
+      await logActivity(
+        {
+          subject: "credit",
+          subjectId: creditId,
+          event: "updated",
+          description: `Updated production credit #${creditId} of player #${existing.personId}`,
+          actorUserId,
+          changes,
+          properties: { organizationId, personId: existing.personId },
+        },
+        tx,
+      );
     }
   });
   return { ok: true };
@@ -140,12 +175,26 @@ export async function deleteProductionCredit(game: GameSlug, organizationId: num
   const { productionCredits } = gameTables(game);
   const { userId: actorUserId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.staffManage);
 
-  const [existing] = await db.select({ id: productionCredits.id, organizationId: productionCredits.organizationId, personId: productionCredits.personId, role: productionCredits.role }).from(productionCredits).where(eq(productionCredits.id, creditId)).limit(1);
+  const [existing] = await db
+    .select({ id: productionCredits.id, organizationId: productionCredits.organizationId, personId: productionCredits.personId, role: productionCredits.role })
+    .from(productionCredits)
+    .where(eq(productionCredits.id, creditId))
+    .limit(1);
   if (!existing || existing.organizationId !== organizationId) return { ok: false, error: "notFound" };
 
   await db.transaction(async (tx) => {
     await tx.delete(productionCredits).where(eq(productionCredits.id, creditId));
-    await logActivity({ subject: "credit", subjectId: creditId, event: "deleted", description: `Deleted production credit #${creditId} (${existing.role}) of player #${existing.personId}`, actorUserId, properties: { organizationId, personId: existing.personId } }, tx);
+    await logActivity(
+      {
+        subject: "credit",
+        subjectId: creditId,
+        event: "deleted",
+        description: `Deleted production credit #${creditId} (${existing.role}) of player #${existing.personId}`,
+        actorUserId,
+        properties: { organizationId, personId: existing.personId },
+      },
+      tx,
+    );
   });
   return { ok: true };
 }

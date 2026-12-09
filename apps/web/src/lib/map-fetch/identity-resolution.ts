@@ -13,11 +13,12 @@
 import { eq, inArray } from "drizzle-orm";
 // adminDb: these reads must see writes made moments earlier.
 import { adminDb as db } from "@gc-stats/db/client";
-import { gameTables } from "@gc-stats/db";
+import { gameTables, valPersonEsportsAccounts } from "@gc-stats/db";
 import { resolveAgentName, type RiotContent } from "@/lib/riot-content-client";
 import type { GameSlug } from "@gc-stats/db/game";
 
-export type ValIdColumn = "valId" | "esportsValId";
+/** Which Riot client served the game, each one has its own PUUIDs. */
+export type RiotIdClient = "live" | "esports";
 
 export interface RiotPlayerRef {
   puuid: string;
@@ -27,15 +28,17 @@ export interface RiotPlayerRef {
   characterId: string;
 }
 
-/** Which `people` rows already have a known Riot identity for these puuids, on the given column. */
-export async function findPersonIdsByPuuids(game: GameSlug, puuids: string[], column: ValIdColumn): Promise<Map<string, number>> {
+/** Which people already have these puuids on this Riot client. */
+export async function findPersonIdsByPuuids(game: GameSlug, puuids: string[], client: RiotIdClient): Promise<Map<string, number>> {
   const { people } = gameTables(game);
   if (puuids.length === 0) return new Map();
-  const col = column === "valId" ? people.valId : people.esportsValId;
-  const rows = await db
-    .select({ id: people.id, val: col })
-    .from(people)
-    .where(inArray(col, puuids));
+  const rows =
+    client === "live"
+      ? await db.select({ id: people.id, val: people.valId }).from(people).where(inArray(people.valId, puuids))
+      : await db
+          .select({ id: valPersonEsportsAccounts.personId, val: valPersonEsportsAccounts.puuid })
+          .from(valPersonEsportsAccounts)
+          .where(inArray(valPersonEsportsAccounts.puuid, puuids));
 
   const map = new Map<string, number>();
   for (const row of rows) {
@@ -52,7 +55,12 @@ export interface MissingPuuidPlayer {
 }
 
 /** Riot players whose puuid isn't yet mapped to a GC-Stats person, not covered by an already-supplied manual mapping either. */
-export function findMissingPuuids(players: RiotPlayerRef[], known: Map<string, number>, manualMapping: Map<string, number>, content: RiotContent): MissingPuuidPlayer[] {
+export function findMissingPuuids(
+  players: RiotPlayerRef[],
+  known: Map<string, number>,
+  manualMapping: Map<string, number>,
+  content: RiotContent,
+): MissingPuuidPlayer[] {
   const missing: MissingPuuidPlayer[] = [];
   for (const player of players) {
     if (known.has(player.puuid) || manualMapping.has(player.puuid)) continue;
@@ -72,16 +80,18 @@ export type PersistPuuidMappingResult = { ok: true } | { ok: false; error: { kin
  * Persists an admin-provided puuid -> person mapping. Skips any puuid already
  * claimed by another person (never overwrites an existing link) and reports
  * it as a conflict instead of throwing, including when the pre-check race
- * loses to a concurrent resolution and the unique constraint on
- * `personProfiles.valId`/`personProfiles.esportsValId` rejects the UPDATE.
+ * loses to a concurrent resolution and the unique constraint on the PUUID
+ * rejects the write. A person keeps every esports account but a single live one.
  */
-export async function persistPuuidMapping(game: GameSlug, mapping: Map<string, number>, column: ValIdColumn): Promise<PersistPuuidMappingResult> {
+export async function persistPuuidMapping(game: GameSlug, mapping: Map<string, number>, client: RiotIdClient): Promise<PersistPuuidMappingResult> {
   const { people, personProfiles } = gameTables(game);
   if (mapping.size === 0) return { ok: true };
-  const col = column === "valId" ? people.valId : people.esportsValId;
 
   for (const [puuid, personId] of mapping) {
-    const [conflict] = await db.select({ id: people.id }).from(people).where(eq(col, puuid)).limit(1);
+    const [conflict] =
+      client === "live"
+        ? await db.select({ id: people.id }).from(people).where(eq(people.valId, puuid)).limit(1)
+        : await db.select({ id: valPersonEsportsAccounts.personId }).from(valPersonEsportsAccounts).where(eq(valPersonEsportsAccounts.puuid, puuid)).limit(1);
     // Already linked to this very person (a retry after a later step failed): nothing to do.
     if (conflict?.id === personId) continue;
     if (conflict) {
@@ -89,28 +99,21 @@ export async function persistPuuidMapping(game: GameSlug, mapping: Map<string, n
       return { ok: false, error: { kind: "puuidConflict" } };
     }
     try {
-      if (column === "valId") {
+      if (client === "live") {
         await db.update(personProfiles).set({ valId: puuid }).where(eq(personProfiles.personId, personId));
       } else {
-        await db.update(personProfiles).set({ esportsValId: puuid }).where(eq(personProfiles.personId, personId));
+        await db.insert(valPersonEsportsAccounts).values({ puuid, personId });
       }
     } catch (err) {
-      console.warn("[map-fetch] puuid mapping to person #%s failed (likely a concurrent conflict): %s", personId, err instanceof Error ? err.message : String(err));
+      console.warn(
+        "[map-fetch] puuid mapping to person #%s failed (likely a concurrent conflict): %s",
+        personId,
+        err instanceof Error ? err.message : String(err),
+      );
       return { ok: false, error: { kind: "puuidConflict" } };
     }
   }
   return { ok: true };
-}
-
-/** Which Riot team color ("Red"/"Blue") corresponds to entrant A, via whichever puuids are already resolved to a roster member. Null if ambiguous (no resolved puuid on either side). */
-export function resolveTeamAColor(entrantAPersonIds: Set<number>, entrantBPersonIds: Set<number>, players: RiotPlayerRef[], known: Map<string, number>): "Red" | "Blue" | null {
-  for (const player of players) {
-    const personId = known.get(player.puuid);
-    if (personId === undefined) continue;
-    if (entrantAPersonIds.has(personId)) return player.teamId;
-    if (entrantBPersonIds.has(personId)) return player.teamId === "Red" ? "Blue" : "Red";
-  }
-  return null;
 }
 
 export async function getEntrantPersonIds(game: GameSlug, entrantId: number): Promise<Set<number>> {

@@ -43,9 +43,7 @@ import { areLanes, type LeagueRole } from "@gc-stats/lol-stats-engine";
 import { getStoredLanes, lanesToStore } from "@/lib/roster-lanes";
 
 export type ChangeRequestFieldErrors = Record<string, string>;
-export type SubmitChangeRequestResult =
-  | { ok: true; changeRequestId: number }
-  | { ok: false; fieldErrors: ChangeRequestFieldErrors; formError?: string };
+export type SubmitChangeRequestResult = { ok: true; changeRequestId: number } | { ok: false; fieldErrors: ChangeRequestFieldErrors; formError?: string };
 
 const URL_RE = /^https?:\/\/.+/i;
 const COUNTRY_RE = /^[A-Z]{3}$/;
@@ -83,9 +81,10 @@ function lanesField(game: GameSlug, op: { role: string; lanes?: string[] }): { l
  * text fields in one submission, same convention as actions/admin-logos.ts.
  */
 export async function submitChangeRequest(
-  game: GameSlug, subjectType: ChangeRequestSubjectType,
+  game: GameSlug,
+  subjectType: ChangeRequestSubjectType,
   subjectId: number,
-  formData: FormData
+  formData: FormData,
 ): Promise<SubmitChangeRequestResult> {
   const { teams, people, rosterMemberships, teamNameHistory, changeRequests, changeRequestItems } = gameTables(game);
   const session = await auth();
@@ -225,11 +224,32 @@ export async function submitChangeRequest(
         membershipItems.push({
           field: "membership_add",
           oldValue: null,
-          newValue: { personId: op.personId, teamId: op.teamId, role: op.role, since: op.since, until: op.until, hasLeft: op.hasLeft, inactiveSince: op.inactiveSince, joinSource: normalizeRosterSource(op.joinSource), leftSource: normalizeRosterSource(op.leftSource), ...lanesField(game, op) },
+          newValue: {
+            personId: op.personId,
+            teamId: op.teamId,
+            role: op.role,
+            since: op.since,
+            until: op.until,
+            hasLeft: op.hasLeft,
+            inactiveSince: op.inactiveSince,
+            joinSource: normalizeRosterSource(op.joinSource),
+            leftSource: normalizeRosterSource(op.leftSource),
+            ...lanesField(game, op),
+          },
         });
       } else if (op.type === "edit" || op.type === "delete") {
         const [membership] = await db
-          .select({ id: rosterMemberships.id, personId: rosterMemberships.personId, teamId: rosterMemberships.teamId, role: rosterMemberships.role, period: rosterMemberships.period, hasLeft: rosterMemberships.hasLeft, inactiveSince: rosterMemberships.inactiveSince, joinSource: rosterMemberships.joinSource, leftSource: rosterMemberships.leftSource })
+          .select({
+            id: rosterMemberships.id,
+            personId: rosterMemberships.personId,
+            teamId: rosterMemberships.teamId,
+            role: rosterMemberships.role,
+            period: rosterMemberships.period,
+            hasLeft: rosterMemberships.hasLeft,
+            inactiveSince: rosterMemberships.inactiveSince,
+            joinSource: rosterMemberships.joinSource,
+            leftSource: rosterMemberships.leftSource,
+          })
           .from(rosterMemberships)
           .where(eq(rosterMemberships.id, op.membershipId))
           .limit(1);
@@ -263,7 +283,17 @@ export async function submitChangeRequest(
               leftSource: membership.leftSource,
               ...(gameHasLanes(game) ? { lanes: storedLanes.get(op.membershipId) ?? [] } : {}),
             },
-            newValue: { membershipId: op.membershipId, role: op.role, since: op.since, until: op.until, hasLeft: op.hasLeft, inactiveSince: op.inactiveSince, joinSource: normalizeRosterSource(op.joinSource), leftSource: normalizeRosterSource(op.leftSource), ...lanesField(game, op) },
+            newValue: {
+              membershipId: op.membershipId,
+              role: op.role,
+              since: op.since,
+              until: op.until,
+              hasLeft: op.hasLeft,
+              inactiveSince: op.inactiveSince,
+              joinSource: normalizeRosterSource(op.joinSource),
+              leftSource: normalizeRosterSource(op.leftSource),
+              ...lanesField(game, op),
+            },
           });
         }
       }
@@ -288,9 +318,14 @@ export async function submitChangeRequest(
           if (op.until && !DATE_RE.test(op.until)) return { ok: false, fieldErrors: {}, formError: "invalidNameHistory" };
           nameHistoryItems.push({ field: "name_history_add", oldValue: null, newValue: { name: op.name.trim(), since: op.since, until: op.until } });
         } else {
-          const [entry] = await db.select({ id: teamNameHistory.id }).from(teamNameHistory).where(and(eq(teamNameHistory.id, op.id), eq(teamNameHistory.teamId, subjectId))).limit(1);
+          const [entry] = await db
+            .select({ id: teamNameHistory.id })
+            .from(teamNameHistory)
+            .where(and(eq(teamNameHistory.id, op.id), eq(teamNameHistory.teamId, subjectId)))
+            .limit(1);
           if (!entry) return { ok: false, fieldErrors: {}, formError: "invalidNameHistory" };
-          if (op.type === "toggle") nameHistoryItems.push({ field: "name_history_toggle", oldValue: { id: op.id }, newValue: { id: op.id, isVisible: op.isVisible } });
+          if (op.type === "toggle")
+            nameHistoryItems.push({ field: "name_history_toggle", oldValue: { id: op.id }, newValue: { id: op.id, isVisible: op.isVisible } });
           else nameHistoryItems.push({ field: "name_history_delete", oldValue: { id: op.id }, newValue: null });
         }
       }
@@ -316,7 +351,11 @@ export async function submitChangeRequest(
       } else {
         if (!DATE_RE.test(op.since)) return { ok: false, fieldErrors: {}, formError: "invalidLogo" };
         if (op.until && !DATE_RE.test(op.until)) return { ok: false, fieldErrors: {}, formError: "invalidLogo" };
-        logoHistoryItems.push({ field: "logo_edit", oldValue: { logoId: op.logoId }, newValue: { logoId: op.logoId, theme: op.theme, since: op.since, until: op.until } });
+        logoHistoryItems.push({
+          field: "logo_edit",
+          oldValue: { logoId: op.logoId },
+          newValue: { logoId: op.logoId, theme: op.theme, since: op.since, until: op.until },
+        });
       }
     }
   }
@@ -398,7 +437,7 @@ export async function submitChangeRequest(
           oldValue: item.oldValue,
           newValue: item.newValue,
           status: "pending",
-        }))
+        })),
       );
 
       return row.id;
@@ -436,7 +475,11 @@ export async function postChangeRequestMessage(game: GameSlug, changeRequestId: 
   if (!trimmed) return { ok: false, error: "bodyRequired" };
   if (trimmed.length > MESSAGE_MAX_LENGTH) return { ok: false, error: "bodyTooLong" };
 
-  const [request] = await db.select({ requestedBy: changeRequests.requestedBy, status: changeRequests.status }).from(changeRequests).where(eq(changeRequests.id, changeRequestId)).limit(1);
+  const [request] = await db
+    .select({ requestedBy: changeRequests.requestedBy, status: changeRequests.status })
+    .from(changeRequests)
+    .where(eq(changeRequests.id, changeRequestId))
+    .limit(1);
   if (!request) return { ok: false, error: "notFound" };
 
   const access = await getGlobalAccess(userId, game);
@@ -448,7 +491,13 @@ export async function postChangeRequestMessage(game: GameSlug, changeRequestId: 
   await db.insert(changeRequestMessages).values({ changeRequestId, userId, type: "comment", body: trimmed });
 
   if (isManager && !isOwner && request.requestedBy) {
-    await notify({ recipientId: request.requestedBy, type: "change_request.comment", authorId: userId, link: `/settings/change-requests/${game}/${changeRequestId}`, data: { changeRequestId, game } });
+    await notify({
+      recipientId: request.requestedBy,
+      type: "change_request.comment",
+      authorId: userId,
+      link: `/settings/change-requests/${game}/${changeRequestId}`,
+      data: { changeRequestId, game },
+    });
   }
 
   return { ok: true };
@@ -459,7 +508,11 @@ export async function withdrawChangeRequest(game: GameSlug, changeRequestId: num
   const { changeRequests } = gameTables(game);
   const userId = await requireUserId();
 
-  const [request] = await db.select({ requestedBy: changeRequests.requestedBy, status: changeRequests.status }).from(changeRequests).where(eq(changeRequests.id, changeRequestId)).limit(1);
+  const [request] = await db
+    .select({ requestedBy: changeRequests.requestedBy, status: changeRequests.status })
+    .from(changeRequests)
+    .where(eq(changeRequests.id, changeRequestId))
+    .limit(1);
   if (!request) return { ok: false, error: "notFound" };
   if (request.requestedBy !== userId) return { ok: false, error: "notAuthorized" };
   if (request.status !== "pending") return { ok: false, error: "notPending" };

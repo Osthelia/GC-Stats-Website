@@ -66,7 +66,10 @@ describe("firstPickSideOf", () => {
   it("is red when red made ban turn 1", () => {
     const flipped: RiotMatchDto = {
       ...match,
-      info: { ...match.info, teams: match.info.teams.map((t) => ({ ...t, bans: t.bans.map((b) => ({ ...b, pickTurn: b.pickTurn === 1 ? 2 : b.pickTurn === 2 ? 1 : b.pickTurn })) })) },
+      info: {
+        ...match.info,
+        teams: match.info.teams.map((t) => ({ ...t, bans: t.bans.map((b) => ({ ...b, pickTurn: b.pickTurn === 1 ? 2 : b.pickTurn === 2 ? 1 : b.pickTurn })) })),
+      },
     };
     expect(firstPickSideOf(flipped)).toBe("red");
   });

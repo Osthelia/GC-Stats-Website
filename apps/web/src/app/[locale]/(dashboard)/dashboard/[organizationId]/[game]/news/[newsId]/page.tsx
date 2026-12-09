@@ -25,7 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("editTitle") };
 }
 
-export default async function DashboardOrganizationEditNewsPage({ params }: { params: Promise<{ locale: string; organizationId: string; newsId: string; game: string }> }) {
+export default async function DashboardOrganizationEditNewsPage({
+  params,
+}: {
+  params: Promise<{ locale: string; organizationId: string; newsId: string; game: string }>;
+}) {
   const game = await gameFromParams(params);
   const { locale, organizationId, newsId } = await params;
   const id = parseEntityId(organizationId);

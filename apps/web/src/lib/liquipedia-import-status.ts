@@ -67,9 +67,14 @@ export async function getTournamentImportStatuses(game: GameSlug, tournamentId: 
           await db
             .selectDistinct({ mapId: mapPlayerStats.mapId })
             .from(mapPlayerStats)
-            .where(inArray(mapPlayerStats.mapId, withApiId.map((m) => m.id)))
+            .where(
+              inArray(
+                mapPlayerStats.mapId,
+                withApiId.map((m) => m.id),
+              ),
+            )
         ).map((r) => r.mapId)
-      : []
+      : [],
   );
 
   const byMatch = new Map<number, { withId: number; fetched: number }>();

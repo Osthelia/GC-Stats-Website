@@ -17,7 +17,7 @@ import { getOrganizationAccessCount } from "@/lib/organization-access-data";
 import { getEntityLogos, themedLogoUrls } from "@/lib/admin-logos";
 import { parseEntityId } from "@/lib/entity-id";
 import type { AppLocale } from "@/i18n/routing";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; organizationId: string }> }): Promise<Metadata> {

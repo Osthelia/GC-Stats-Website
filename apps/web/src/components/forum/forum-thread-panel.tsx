@@ -24,7 +24,17 @@ import { ListPagination } from "@/components/filters/list-pagination";
  * pages (V1 mounts the same forum-thread component both ways, see
  * lib/forum-threads.ts).
  */
-export async function ForumThreadPanel({ threadId, page, buildHref, game }: { threadId: number; page: number; buildHref: (page: number) => string; game?: GameSlug }) {
+export async function ForumThreadPanel({
+  threadId,
+  page,
+  buildHref,
+  game,
+}: {
+  threadId: number;
+  page: number;
+  buildHref: (page: number) => string;
+  game?: GameSlug;
+}) {
   const t = await getTranslations("forum.thread");
   const session = await auth();
   const userId = session?.user?.id ?? null;
@@ -40,9 +50,20 @@ export async function ForumThreadPanel({ threadId, page, buildHref, game }: { th
     <ForumReplyProvider>
       <div className="flex flex-col gap-3">
         {messages.length === 0 ? (
-          <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">{t("noMessages")}</p>
+          <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">
+            {t("noMessages")}
+          </p>
         ) : (
-          messages.map((message) => <ForumMessageItem key={message.id} message={message} canReport={!!userId} canReply={status === "ok"} pickerEmotes={pickerEmotes} isAuthenticated={!!userId} />)
+          messages.map((message) => (
+            <ForumMessageItem
+              key={message.id}
+              message={message}
+              canReport={!!userId}
+              canReply={status === "ok"}
+              pickerEmotes={pickerEmotes}
+              isAuthenticated={!!userId}
+            />
+          ))
         )}
 
         <ListPagination

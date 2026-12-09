@@ -36,7 +36,7 @@
   --fc-pulse-background: var(--gcs-surface);
   --fc-pulse-faint: #00000008;
   --fc-pulse-muted: var(--gcs-hover);
-  --fc-pulse-strong: #0000001F;
+  --fc-pulse-strong: #0000001f;
   --fc-pulse-stronger: #00000029;
   --fc-pulse-strongest: #00000033;
 
@@ -51,7 +51,7 @@
 }
 
 @media not print {
-  [data-color-scheme=dark] {
+  [data-color-scheme="dark"] {
     /* secondary */
     --fc-pulse-secondary: var(--fc-pulse-muted);
     --fc-pulse-secondary-over: var(--fc-pulse-strong);
@@ -75,7 +75,7 @@
 
     /* neutral backgrounds */
     --fc-pulse-faint: #ffffff08;
-    --fc-pulse-strong: #ffffff1F;
+    --fc-pulse-strong: #ffffff1f;
     --fc-pulse-stronger: #ffffff29;
     --fc-pulse-strongest: #ffffff33;
 

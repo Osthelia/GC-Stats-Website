@@ -148,7 +148,7 @@ export function MapPicker({
                   onClick={() => select(CLEAR)}
                   className={cn(
                     "block w-full truncate rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground",
-                    activeIndex === 0 && "bg-accent text-accent-foreground"
+                    activeIndex === 0 && "bg-accent text-accent-foreground",
                   )}
                 >
                   {clearLabel}
@@ -166,7 +166,7 @@ export function MapPicker({
                     className={cn(
                       "block w-full truncate rounded-md px-2 py-1.5 text-left text-xs hover:bg-accent hover:text-accent-foreground",
                       (value === m || activeIndex === optionIndex) && "bg-accent/60",
-                      activeIndex === optionIndex && "bg-accent text-accent-foreground"
+                      activeIndex === optionIndex && "bg-accent text-accent-foreground",
                     )}
                   >
                     {m === MAP_UNKNOWN ? unknownLabel : m}
@@ -176,7 +176,7 @@ export function MapPicker({
               {results.length === 0 && <p className="px-2 py-1.5 text-xs text-muted-foreground">{noResultsLabel}</p>}
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </>
   );

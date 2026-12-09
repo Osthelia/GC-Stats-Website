@@ -25,7 +25,10 @@ export async function revokeOAuthConsent(clientId: number): Promise<RevokeOAuthC
   const userId = await getCurrentUserId();
   if (!userId) return { ok: false, error: "unauthenticated" };
 
-  const deleted = await db.delete(oauthConsents).where(and(eq(oauthConsents.userId, userId), eq(oauthConsents.clientId, clientId))).returning({ id: oauthConsents.id });
+  const deleted = await db
+    .delete(oauthConsents)
+    .where(and(eq(oauthConsents.userId, userId), eq(oauthConsents.clientId, clientId)))
+    .returning({ id: oauthConsents.id });
   if (deleted.length === 0) return { ok: false, error: "notFound" };
 
   await revokeOAuthTokens({ userId, clientId });

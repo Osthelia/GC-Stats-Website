@@ -40,7 +40,19 @@ async function TournamentDiscussion({ game, tournamentId, basePath, page }: { ga
  * Suspense boundary below the header rather than blocking the whole page —
  * the header (fast, single row) can paint immediately while this streams in.
  */
-async function TournamentBody({ id, basePath, activeStageId, t, game }: { id: number; basePath: string; activeStageId: number | null; t: Awaited<ReturnType<typeof getTranslations>>; game: GameSlug }) {
+async function TournamentBody({
+  id,
+  basePath,
+  activeStageId,
+  t,
+  game,
+}: {
+  id: number;
+  basePath: string;
+  activeStageId: number | null;
+  t: Awaited<ReturnType<typeof getTranslations>>;
+  game: GameSlug;
+}) {
   const recentMatchesPromise = getTournamentRecentMatches(game, id);
   const { stages, activeStage } = await getPublicTournamentStages(game, id, activeStageId);
   const [recentMatches, participants] = await Promise.all([recentMatchesPromise, getTournamentParticipants(game, id, activeStage?.id ?? null)]);
@@ -125,7 +137,9 @@ export default async function TournamentPage({
 
         <div>
           <h2 className="mb-4 text-lg font-bold text-neutral-100">{t("discussion")}</h2>
-          <Suspense fallback={<div className="h-40 w-full animate-pulse rounded-2xl border border-neutral-800" style={{ background: "var(--gcs-surface-3)" }} />}>
+          <Suspense
+            fallback={<div className="h-40 w-full animate-pulse rounded-2xl border border-neutral-800" style={{ background: "var(--gcs-surface-3)" }} />}
+          >
             <TournamentDiscussion game={game} tournamentId={id} basePath={basePath} page={discussionPage} />
           </Suspense>
         </div>

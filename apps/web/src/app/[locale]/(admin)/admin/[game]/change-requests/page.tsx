@@ -60,7 +60,10 @@ export default async function AdminChangeRequestsPage({
   const origin = (ORIGIN_VALUES as string[]).includes(sp.origin ?? "") ? (sp.origin as ChangeRequestOrigin) : "";
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
 
-  const [{ rows, total }, counts] = await Promise.all([listAdminChangeRequests(game, { q, status, origin, sort, direction, page }), getAdminChangeRequestCounts(game, origin)]);
+  const [{ rows, total }, counts] = await Promise.all([
+    listAdminChangeRequests(game, { q, status, origin, sort, direction, page }),
+    getAdminChangeRequestCounts(game, origin),
+  ]);
   const totalPages = Math.max(1, Math.ceil(total / CHANGE_REQUESTS_PAGE_SIZE));
   const query = { q, status: statusParam, origin, sort, direction };
   // Clicking the active card goes back to every status.
@@ -78,8 +81,22 @@ export default async function AdminChangeRequestsPage({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <AdminStatCard label={t("statusPending")} value={counts.pending} icon={Clock} color="amber" href={cardHref("pending")} active={status === "pending"} />
-        <AdminStatCard label={t("statusApproved")} value={counts.approved} icon={CheckCircle2} color="emerald" href={cardHref("approved")} active={status === "approved"} />
-        <AdminStatCard label={t("statusRejected")} value={counts.rejected} icon={XCircle} color="destructive" href={cardHref("rejected")} active={status === "rejected"} />
+        <AdminStatCard
+          label={t("statusApproved")}
+          value={counts.approved}
+          icon={CheckCircle2}
+          color="emerald"
+          href={cardHref("approved")}
+          active={status === "approved"}
+        />
+        <AdminStatCard
+          label={t("statusRejected")}
+          value={counts.rejected}
+          icon={XCircle}
+          color="destructive"
+          href={cardHref("rejected")}
+          active={status === "rejected"}
+        />
       </div>
 
       <AdminSearchSortBar

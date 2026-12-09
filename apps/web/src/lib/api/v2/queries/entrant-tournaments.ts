@@ -10,8 +10,8 @@
  */
 
 import { and, eq, inArray, isNotNull, or } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
-import { valorantTables, gameTables } from "@gc-stats/db";
+import { readDb as db } from "@gc-stats/db/client";
+import { type valorantTables, gameTables } from "@gc-stats/db";
 import { toApiTeamFromJoined, type ApiTeam } from "../../v1/entities";
 import { getThemedLogoUrlsBatch, type ApiThemedLogoUrls } from "../../v1/logo-response";
 import { toApiTournamentV2, type ApiTournamentV2 } from "../entities";
@@ -71,7 +71,9 @@ async function getBestPlacements(game: GameSlug, entrantIds: number[]): Promise<
     .select({ entrantId: qualificationResults.entrantId, placement: stageQualifications.placement, placementLabel: stageQualifications.placementLabel })
     .from(qualificationResults)
     .innerJoin(stageQualifications, eq(stageQualifications.id, qualificationResults.qualificationId))
-    .where(and(inArray(qualificationResults.entrantId, entrantIds), eq(stageQualifications.destinationType, "placement"), isNotNull(stageQualifications.placement)));
+    .where(
+      and(inArray(qualificationResults.entrantId, entrantIds), eq(stageQualifications.destinationType, "placement"), isNotNull(stageQualifications.placement)),
+    );
 
   for (const p of rows) {
     if (p.placement == null) continue;

@@ -12,7 +12,7 @@
 
 "use server";
 
-import { eq, ne, and, asc, inArray, or, sql } from "drizzle-orm";
+import { eq, ne, and, asc, inArray } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { after } from "next/server";
 import { adminDb as db } from "@gc-stats/db/client";
@@ -25,7 +25,7 @@ import { maybeAutoCompleteMatchFromMaps } from "@/lib/bracket/auto-complete-matc
 import { syncGroupRecordsFromMatches } from "@/lib/bracket/group-progression";
 import { MAP_OPTIONS, MAP_UNKNOWN, VALORANT_MAP_POOL } from "@/lib/valorant-maps";
 import { VALORANT_AGENTS } from "@/lib/valorant-agents";
-import { WIKICODE_MAX_LENGTH, parseMapVeto, parseMapTemplates } from "@/lib/wikicode-import";
+import { WIKICODE_MAX_LENGTH, parseMapVeto, parseMapTemplates, findRepeatedMatchId } from "@/lib/wikicode-import";
 import {
   decideLiquipediaLinks,
   planLiquipediaLinks,
@@ -48,7 +48,16 @@ async function requireTournamentsActor(game: GameSlug): Promise<string> {
   return access.userId;
 }
 
-type MapLogInput = { game: GameSlug; mapId: number; matchId: number; actorUserId: string; description: string; event?: "created" | "updated" | "deleted"; changes?: ActivityChanges; properties?: Record<string, unknown> };
+type MapLogInput = {
+  game: GameSlug;
+  mapId: number;
+  matchId: number;
+  actorUserId: string;
+  description: string;
+  event?: "created" | "updated" | "deleted";
+  changes?: ActivityChanges;
+  properties?: Record<string, unknown>;
+};
 
 /** Map edits are logged on the map itself, with its match in the properties. */
 function logMapChange(client: ActivityLogClient, input: MapLogInput) {
@@ -100,7 +109,11 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
       .limit(1);
     const groupEntrantIds =
       matchTournament!.containerType === "group" && !usesStageScope(matchTournament!.config)
-        ? new Set((await db.select({ entrantId: groupEntries.entrantId }).from(groupEntries).where(eq(groupEntries.containerId, existing.containerId))).map((e) => e.entrantId))
+        ? new Set(
+            (await db.select({ entrantId: groupEntries.entrantId }).from(groupEntries).where(eq(groupEntries.containerId, existing.containerId))).map(
+              (e) => e.entrantId,
+            ),
+          )
         : new Set<number>();
     for (const [field, id] of [
       ["entrantAId", input.entrantAId],
@@ -271,7 +284,11 @@ export async function saveMatchLiveScore(game: GameSlug, matchId: number, input:
   const scoreB = Number(input.scoreB);
   if (!Number.isInteger(scoreA) || !Number.isInteger(scoreB) || scoreA < 0 || scoreB < 0) return { ok: false, fieldErrors: { score: "invalid" } };
 
-  const [match] = await db.select({ status: matches.status, scoreA: matches.scoreA, scoreB: matches.scoreB }).from(matches).where(eq(matches.id, matchId)).limit(1);
+  const [match] = await db
+    .select({ status: matches.status, scoreA: matches.scoreA, scoreB: matches.scoreB })
+    .from(matches)
+    .where(eq(matches.id, matchId))
+    .limit(1);
   if (!match) return { ok: false, fieldErrors: { matchId: "notFound" } };
   if (match.status === "completed") return { ok: false, fieldErrors: { matchId: "alreadyCompleted" } };
 
@@ -279,7 +296,18 @@ export async function saveMatchLiveScore(game: GameSlug, matchId: number, input:
     await tx.update(matches).set({ scoreA, scoreB }).where(eq(matches.id, matchId));
     const changes = diffChanges(match, { scoreA, scoreB });
     if (Object.keys(changes).length > 0) {
-      await logActivity({ game, subject: "match", subjectId: matchId, event: "updated", description: `Updated live score of match #${matchId} (${scoreA} - ${scoreB})`, actorUserId, changes }, tx);
+      await logActivity(
+        {
+          game,
+          subject: "match",
+          subjectId: matchId,
+          event: "updated",
+          description: `Updated live score of match #${matchId} (${scoreA} - ${scoreB})`,
+          actorUserId,
+          changes,
+        },
+        tx,
+      );
     }
   });
   updateTag(matchTag(game, matchId));
@@ -346,14 +374,22 @@ export async function saveMatchVeto(game: GameSlug, matchId: number, rows: VetoR
           order: index + 1,
           side: row.side,
           sidePickedByEntrantId: row.sidePickedByEntrantId,
-        }))
+        })),
       );
     }
 
     await syncPlayedMapsFromVeto(tx, matchId, rows);
     await logActivity(
-      { game, subject: "match", subjectId: matchId, event: "updated", description: `Saved veto of match #${matchId}`, actorUserId, properties: { section: "veto", rows: rows.map((r) => ({ entrantId: r.entrantId, mapName: r.mapName, type: r.type, side: r.side })) } },
-      tx
+      {
+        game,
+        subject: "match",
+        subjectId: matchId,
+        event: "updated",
+        description: `Saved veto of match #${matchId}`,
+        actorUserId,
+        properties: { section: "veto", rows: rows.map((r) => ({ entrantId: r.entrantId, mapName: r.mapName, type: r.type, side: r.side })) },
+      },
+      tx,
     );
   });
   await syncMatchScoreFromMaps(game, matchId);
@@ -457,8 +493,27 @@ export async function addMap(game: GameSlug, matchId: number, input: MapInput): 
       })
       .returning({ id: maps.id });
     if (!row) throw new Error("Insert returned no row");
-    await logMapChange(tx, { game, mapId: row.id, matchId, actorUserId, event: "created", description: `Added map ${input.mapName} to match #${matchId}`, properties: { mapName: input.mapName, order: Number(input.order) } });
-    await logActivity({ game, subject: "match", subjectId: matchId, event: "updated", description: `Added map ${input.mapName} to match #${matchId}`, actorUserId, properties: { section: "maps", mapId: row.id } }, tx);
+    await logMapChange(tx, {
+      game,
+      mapId: row.id,
+      matchId,
+      actorUserId,
+      event: "created",
+      description: `Added map ${input.mapName} to match #${matchId}`,
+      properties: { mapName: input.mapName, order: Number(input.order) },
+    });
+    await logActivity(
+      {
+        game,
+        subject: "match",
+        subjectId: matchId,
+        event: "updated",
+        description: `Added map ${input.mapName} to match #${matchId}`,
+        actorUserId,
+        properties: { section: "maps", mapId: row.id },
+      },
+      tx,
+    );
     return row;
   });
   await syncMatchScoreFromMaps(game, matchId);
@@ -491,7 +546,14 @@ export async function updateMap(game: GameSlug, mapId: number, input: MapInput):
     await tx.update(maps).set(values).where(eq(maps.id, mapId));
     const changes = diffChanges(existing, values);
     if (Object.keys(changes).length > 0) {
-      await logMapChange(tx, { game, mapId, matchId: existing.matchId, actorUserId, description: `Updated map #${mapId} of match #${existing.matchId}`, changes });
+      await logMapChange(tx, {
+        game,
+        mapId,
+        matchId: existing.matchId,
+        actorUserId,
+        description: `Updated map #${mapId} of match #${existing.matchId}`,
+        changes,
+      });
     }
   });
   await syncMatchScoreFromMaps(game, existing.matchId);
@@ -511,8 +573,26 @@ export async function deleteMap(game: GameSlug, mapId: number): Promise<DeleteMa
 
   await db.transaction(async (tx) => {
     await tx.delete(maps).where(eq(maps.id, mapId));
-    await logMapChange(tx, { game, mapId, matchId: existing.matchId, actorUserId, event: "deleted", description: `Deleted map ${existing.mapName} of match #${existing.matchId}` });
-    await logActivity({ game, subject: "match", subjectId: existing.matchId, event: "updated", description: `Deleted map ${existing.mapName} of match #${existing.matchId}`, actorUserId, properties: { section: "maps", mapId } }, tx);
+    await logMapChange(tx, {
+      game,
+      mapId,
+      matchId: existing.matchId,
+      actorUserId,
+      event: "deleted",
+      description: `Deleted map ${existing.mapName} of match #${existing.matchId}`,
+    });
+    await logActivity(
+      {
+        game,
+        subject: "match",
+        subjectId: existing.matchId,
+        event: "updated",
+        description: `Deleted map ${existing.mapName} of match #${existing.matchId}`,
+        actorUserId,
+        properties: { section: "maps", mapId },
+      },
+      tx,
+    );
   });
   await syncMatchScoreFromMaps(game, existing.matchId);
   updateTag(matchTag(game, existing.matchId));
@@ -534,7 +614,14 @@ export async function resetMap(game: GameSlug, mapId: number): Promise<ResetMapR
     await tx.delete(mapTeamRoundSummary).where(eq(mapTeamRoundSummary.mapId, mapId));
     await tx.delete(mapRoundsRaw).where(eq(mapRoundsRaw.mapId, mapId)); // cascades to kills/loadouts/positions
     await tx.update(maps).set({ teamAScore: null, teamBScore: null, isCompleted: false, isForfeit: false }).where(eq(maps.id, mapId));
-    await logMapChange(tx, { game, mapId, matchId: existing.matchId, actorUserId, description: `Reset map #${mapId} of match #${existing.matchId}`, properties: { section: "reset" } });
+    await logMapChange(tx, {
+      game,
+      mapId,
+      matchId: existing.matchId,
+      actorUserId,
+      description: `Reset map #${mapId} of match #${existing.matchId}`,
+      properties: { section: "reset" },
+    });
   });
   await syncMatchScoreFromMaps(game, existing.matchId);
   updateTag(matchTag(game, existing.matchId));
@@ -560,7 +647,8 @@ export type MapPlayerStatInput = {
   headshotPercentage: string;
 };
 export type MapPlayerStatFieldErrors = Record<string, string>;
-export type UpdateMapPlayerStatsResult = { ok: true } | { ok: false; error: "notFound" | "entrantsNotSet" } | { ok: false; fieldErrors: MapPlayerStatFieldErrors };
+export type UpdateMapPlayerStatsResult =
+  { ok: true } | { ok: false; error: "notFound" | "entrantsNotSet" } | { ok: false; fieldErrors: MapPlayerStatFieldErrors };
 
 function validatePlayerStatRow(row: MapPlayerStatInput, prefix: string, errors: MapPlayerStatFieldErrors): void {
   const personId = Number(row.personId);
@@ -591,7 +679,12 @@ function validatePlayerStatRow(row: MapPlayerStatInput, prefix: string, errors: 
 }
 
 /** Replaces every `map_player_stats` row for this map (idempotent, mirrors the Fetch pipeline's delete+reinsert convention) with the manually entered scoreboard. Used when no Riot match id exists to Fetch from. */
-export async function updateMapPlayerStats(game: GameSlug, mapId: number, playersA: MapPlayerStatInput[], playersB: MapPlayerStatInput[]): Promise<UpdateMapPlayerStatsResult> {
+export async function updateMapPlayerStats(
+  game: GameSlug,
+  mapId: number,
+  playersA: MapPlayerStatInput[],
+  playersB: MapPlayerStatInput[],
+): Promise<UpdateMapPlayerStatsResult> {
   const { matches } = gameTables(game);
   const { maps, mapPlayerStats } = valorantTablesOf(game);
   const actorUserId = await requireTournamentsActor(game);
@@ -629,7 +722,14 @@ export async function updateMapPlayerStats(game: GameSlug, mapId: number, player
   await db.transaction(async (tx) => {
     await tx.delete(mapPlayerStats).where(eq(mapPlayerStats.mapId, mapId));
     if (rowsToInsert.length > 0) await tx.insert(mapPlayerStats).values(rowsToInsert);
-    await logMapChange(tx, { game, mapId, matchId: map.matchId, actorUserId, description: `Edited scoreboard of map #${mapId} (${rowsToInsert.length} players)`, properties: { section: "scoreboard", playerIds: rowsToInsert.map((r) => r.personId) } });
+    await logMapChange(tx, {
+      game,
+      mapId,
+      matchId: map.matchId,
+      actorUserId,
+      description: `Edited scoreboard of map #${mapId} (${rowsToInsert.length} players)`,
+      properties: { section: "scoreboard", playerIds: rowsToInsert.map((r) => r.personId) },
+    });
   });
   updateTag(matchTag(game, map.matchId));
 
@@ -644,13 +744,7 @@ export async function updateMapPlayerStats(game: GameSlug, mapId: number, player
 // never resets scores or stats already present: only a Fetch does that.
 
 export type ImportWikicodeError =
-  | "required"
-  | "tooLong"
-  | "missingTeams"
-  | "empty"
-  | "unknownMap"
-  | "duplicateMatchId"
-  | "invalidResolution";
+  "required" | "tooLong" | "missingTeams" | "empty" | "unknownMap" | "duplicateMatchId" | "repeatedMatchId" | "invalidResolution";
 
 /** Outcome of the Riot fetch run for one imported map. `needsStep` leaves the map's data untouched. */
 export type ImportMapFetch =
@@ -659,13 +753,14 @@ export type ImportMapFetch =
 
 export type ImportWikicodeResult =
   | { ok: true; linkedNames: number; fetches: ImportMapFetch[] }
-  | { ok: false; error: ImportWikicodeError }
+  | { ok: false; error: ImportWikicodeError; values?: { matchId: string; maps: string } }
   | { ok: false; error: "liquipediaConflict"; conflicts: LiquipediaImportConflict[] };
 
 export async function importMatchWikicode(
-  game: GameSlug, matchId: number,
+  game: GameSlug,
+  matchId: number,
   wikicode: string,
-  resolutions: LiquipediaLinkResolutions = {}
+  resolutions: LiquipediaLinkResolutions = {},
 ): Promise<ImportWikicodeResult> {
   const { matches } = gameTables(game);
   const { maps, matchVetos, mapPlayerStats } = valorantTablesOf(game);
@@ -685,6 +780,9 @@ export async function importMatchWikicode(
   const teamIdForSlot = (slot: "1" | "2") => (slot === "1" ? match.entrantAId! : match.entrantBId!);
   const playOrder = veto.rows.filter((r) => r.type === "pick" || r.type === "decider");
   const mapInfoByStep = parseMapTemplates(trimmed);
+
+  const repeated = findRepeatedMatchId(mapInfoByStep, playOrder.length);
+  if (repeated) return { ok: false, error: "repeatedMatchId", values: { matchId: repeated.matchId, maps: repeated.orders.join(", ") } };
 
   const apiMatchIds = [...mapInfoByStep.values()].map((info) => info.apiMatchId).filter((id): id is string => id !== null);
   if (apiMatchIds.length > 0) {
@@ -723,7 +821,7 @@ export async function importMatchWikicode(
           side: previous?.side ?? null,
           sidePickedByEntrantId: previous?.sidePickedByEntrantId ?? null,
         };
-      })
+      }),
     );
 
     // Maps are matched by order: scores, completion and stats already entered
@@ -735,16 +833,23 @@ export async function importMatchWikicode(
             await tx
               .selectDistinct({ mapId: mapPlayerStats.mapId })
               .from(mapPlayerStats)
-              .where(inArray(mapPlayerStats.mapId, existingMaps.map((m) => m.id)))
+              .where(
+                inArray(
+                  mapPlayerStats.mapId,
+                  existingMaps.map((m) => m.id),
+                ),
+              )
           ).map((r) => r.mapId)
-        : []
+        : [],
     );
-    const hasData = (m: (typeof existingMaps)[number]) =>
-      m.teamAScore !== null || m.teamBScore !== null || m.isCompleted || statMapIds.has(m.id);
+    const hasData = (m: (typeof existingMaps)[number]) => m.teamAScore !== null || m.teamBScore !== null || m.isCompleted || statMapIds.has(m.id);
 
     // Frees the imported Riot ids first so reordered maps don't hit the unique constraint.
     if (apiMatchIds.length > 0) {
-      await tx.update(maps).set({ apiMatchId: null }).where(and(eq(maps.matchId, matchId), inArray(maps.apiMatchId, apiMatchIds)));
+      await tx
+        .update(maps)
+        .set({ apiMatchId: null })
+        .where(and(eq(maps.matchId, matchId), inArray(maps.apiMatchId, apiMatchIds)));
     }
 
     const existingByOrder = new Map(existingMaps.map((m) => [m.order, m]));
@@ -755,10 +860,7 @@ export async function importMatchWikicode(
       if (existing) {
         const keptApiMatchId = existing.apiMatchId && !apiMatchIds.includes(existing.apiMatchId) ? existing.apiMatchId : null;
         const finalApiMatchId = info?.apiMatchId ?? keptApiMatchId;
-        await tx
-          .update(maps)
-          .set({ mapName: row.mapName, apiMatchId: finalApiMatchId })
-          .where(eq(maps.id, existing.id));
+        await tx.update(maps).set({ mapName: row.mapName, apiMatchId: finalApiMatchId }).where(eq(maps.id, existing.id));
         // A map already fetched with the same Riot id keeps its data.
         if (finalApiMatchId && !(statMapIds.has(existing.id) && existing.apiMatchId === finalApiMatchId)) fetchOrders.push(order);
         continue;
@@ -780,7 +882,18 @@ export async function importMatchWikicode(
 
     const staleMapIds = existingMaps.filter((m) => m.order > playOrder.length && !hasData(m)).map((m) => m.id);
     if (staleMapIds.length > 0) await tx.delete(maps).where(inArray(maps.id, staleMapIds));
-    await logActivity({ game, subject: "match", subjectId: matchId, event: "updated", description: `Imported Liquipedia wikicode into match #${matchId}`, actorUserId, properties: { section: "wikicodeImport", maps: playOrder.length } }, tx);
+    await logActivity(
+      {
+        game,
+        subject: "match",
+        subjectId: matchId,
+        event: "updated",
+        description: `Imported Liquipedia wikicode into match #${matchId}`,
+        actorUserId,
+        properties: { section: "wikicodeImport", maps: playOrder.length },
+      },
+      tx,
+    );
   });
   updateTag(matchTag(game, matchId));
 
@@ -805,7 +918,11 @@ function colorFromMapScore(rosters: TeamColorRoster[], teamAScore: number | null
 async function fetchImportedMaps(game: GameSlug, matchId: number, orders: number[], actorUserId: string): Promise<ImportMapFetch[]> {
   const { maps } = valorantTablesOf(game);
   if (orders.length === 0) return [];
-  const rows = await db.select({ id: maps.id, order: maps.order, mapName: maps.mapName, teamAScore: maps.teamAScore, teamBScore: maps.teamBScore }).from(maps).where(and(eq(maps.matchId, matchId), inArray(maps.order, orders))).orderBy(asc(maps.order));
+  const rows = await db
+    .select({ id: maps.id, order: maps.order, mapName: maps.mapName, teamAScore: maps.teamAScore, teamBScore: maps.teamBScore })
+    .from(maps)
+    .where(and(eq(maps.matchId, matchId), inArray(maps.order, orders)))
+    .orderBy(asc(maps.order));
 
   const outcomes: ImportMapFetch[] = [];
   for (const row of rows) {
@@ -844,7 +961,12 @@ async function syncVetoSidesFromRounds(game: GameSlug, matchId: number, entrantA
   const firstRounds = await db
     .selectDistinctOn([mapRoundsRaw.mapId], { mapId: mapRoundsRaw.mapId, atkEntrantId: mapRoundsRaw.atkEntrantId })
     .from(mapRoundsRaw)
-    .where(inArray(mapRoundsRaw.mapId, mapRows.map((m) => m.id)))
+    .where(
+      inArray(
+        mapRoundsRaw.mapId,
+        mapRows.map((m) => m.id),
+      ),
+    )
     .orderBy(asc(mapRoundsRaw.mapId), asc(mapRoundsRaw.roundNumber));
   const atkByMapId = new Map(firstRounds.map((r) => [r.mapId, r.atkEntrantId]));
 

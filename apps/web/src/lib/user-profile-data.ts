@@ -72,7 +72,7 @@ export async function getUserFanTeam(userId: string, game: GameSlug): Promise<Us
   const { teams } = gameTables(game);
   const columns = FAN_TEAM_COLUMNS[game];
   const result = await db.execute<{ team_id: number | null; team_tag: string | null }>(
-    sql`select ${sql.identifier(columns.team)} as team_id, ${sql.identifier(columns.tag)} as team_tag from users where id = ${userId} limit 1`
+    sql`select ${sql.identifier(columns.team)} as team_id, ${sql.identifier(columns.tag)} as team_tag from users where id = ${userId} limit 1`,
   );
   const row = result.rows[0];
   if (!row?.team_id) return null;
@@ -83,7 +83,14 @@ export async function getUserFanTeam(userId: string, game: GameSlug): Promise<Us
   const logos = await getEntityLogos("team", team.id, game);
   const themed = themedLogoUrls(logos, "team");
 
-  return { id: team.id, name: team.name, displayName: team.shortName || team.name, tag: row.team_tag || null, logoUrl: themed.dark, logoUrlLight: themed.light };
+  return {
+    id: team.id,
+    name: team.name,
+    displayName: team.shortName || team.name,
+    tag: row.team_tag || null,
+    logoUrl: themed.dark,
+    logoUrlLight: themed.light,
+  };
 }
 
 /**
@@ -103,8 +110,8 @@ export async function getUserFanTeamsBatch(userIds: string[], game: GameSlug): P
   const result = await db.execute<UserTeamRow>(
     sql`select id, ${sql.identifier(columns.team)} as team_id, ${sql.identifier(columns.tag)} as team_tag from users where id in (${sql.join(
       distinctIds.map((id) => sql`${id}`),
-      sql`, `
-    )})`
+      sql`, `,
+    )})`,
   );
   const rows: UserTeamRow[] = result.rows;
   const rowsWithTeam = rows
@@ -121,7 +128,14 @@ export async function getUserFanTeamsBatch(userIds: string[], game: GameSlug): P
     const team = teamsById.get(row.team_id);
     if (!team) continue;
     const themed = logosByTeam.get(row.team_id) ?? { dark: null, light: null };
-    map.set(row.id, { id: team.id, name: team.name, displayName: team.shortName || team.name, tag: row.team_tag || null, logoUrl: themed.dark, logoUrlLight: themed.light });
+    map.set(row.id, {
+      id: team.id,
+      name: team.name,
+      displayName: team.shortName || team.name,
+      tag: row.team_tag || null,
+      logoUrl: themed.dark,
+      logoUrlLight: themed.light,
+    });
   }
 
   return map;
@@ -157,7 +171,7 @@ export async function getUserProfileStats(userId: string): Promise<UserProfileSt
           .where(and(eq(news.authorId, authorRow.id), isNewsPublishedCondition(game)))
           .limit(1);
         return Boolean(articleRow);
-      })
+      }),
     );
     hasNewsArticles = found.some(Boolean);
   }

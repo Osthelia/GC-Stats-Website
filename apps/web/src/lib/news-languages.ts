@@ -34,7 +34,7 @@ const listStoredActiveNewsLanguages = unstable_cache(
       .where(eq(newsLanguages.isActive, true))
       .orderBy(asc(newsLanguages.sortOrder), asc(newsLanguages.code)),
   ["news-languages-active"],
-  { revalidate: 3600, tags: [NEWS_LANGUAGES_TAG] }
+  { revalidate: 3600, tags: [NEWS_LANGUAGES_TAG] },
 );
 
 // Language name in the viewer's locale, keeping the stored name for codes Intl doesn't know (e.g. "inter").

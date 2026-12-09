@@ -43,8 +43,21 @@ export async function regenerateOrganizationApiKey(organizationId: number, id: n
 
   const plainKey = generatePlainApiKey();
   await db.transaction(async (tx) => {
-    await tx.update(apiKeys).set({ keyHash: hashApiKey(plainKey) }).where(eq(apiKeys.id, id));
-    await logActivity({ subject: "apiKey", subjectId: id, event: "updated", description: `Regenerated API key #${id}`, actorUserId, properties: { section: "regenerate", organizationId } }, tx);
+    await tx
+      .update(apiKeys)
+      .set({ keyHash: hashApiKey(plainKey) })
+      .where(eq(apiKeys.id, id));
+    await logActivity(
+      {
+        subject: "apiKey",
+        subjectId: id,
+        event: "updated",
+        description: `Regenerated API key #${id}`,
+        actorUserId,
+        properties: { section: "regenerate", organizationId },
+      },
+      tx,
+    );
   });
   return { ok: true, plainKey };
 }

@@ -51,7 +51,10 @@ function originCondition(game: GameSlug, origin: ChangeRequestOrigin) {
   return origin === "system" ? isNull(changeRequests.requestedBy) : isNotNull(changeRequests.requestedBy);
 }
 
-export async function getAdminChangeRequestCounts(game: GameSlug, origin: ChangeRequestOrigin | "" = ""): Promise<{ pending: number; approved: number; rejected: number }> {
+export async function getAdminChangeRequestCounts(
+  game: GameSlug,
+  origin: ChangeRequestOrigin | "" = "",
+): Promise<{ pending: number; approved: number; rejected: number }> {
   const { changeRequests } = gameTables(game);
   const rows = await db
     .select({ status: changeRequests.status, count: sql<number>`count(*)::int` })
@@ -81,14 +84,17 @@ export async function subjectLabels(game: GameSlug, subjectType: ChangeRequestSu
   return map;
 }
 
-export async function listAdminChangeRequests(game: GameSlug, opts: {
-  q: string;
-  status: ChangeRequestStatus | "";
-  origin: ChangeRequestOrigin | "";
-  sort: ChangeRequestSort;
-  direction: SortDirection;
-  page: number;
-}): Promise<{ rows: AdminChangeRequestRow[]; total: number }> {
+export async function listAdminChangeRequests(
+  game: GameSlug,
+  opts: {
+    q: string;
+    status: ChangeRequestStatus | "";
+    origin: ChangeRequestOrigin | "";
+    sort: ChangeRequestSort;
+    direction: SortDirection;
+    page: number;
+  },
+): Promise<{ rows: AdminChangeRequestRow[]; total: number }> {
   const { changeRequests, changeRequestItems, teams, people } = gameTables(game);
   const { q, status, origin, sort, direction, page } = opts;
 
@@ -106,8 +112,14 @@ export async function listAdminChangeRequests(game: GameSlug, opts: {
       personClauses.push(eq(people.id, Number(q)));
     }
     const [teamRows, personRows] = await Promise.all([
-      db.select({ id: teams.id }).from(teams).where(or(...teamClauses)),
-      db.select({ id: people.id }).from(people).where(or(...personClauses)),
+      db
+        .select({ id: teams.id })
+        .from(teams)
+        .where(or(...teamClauses)),
+      db
+        .select({ id: people.id })
+        .from(people)
+        .where(or(...personClauses)),
     ]);
     matchingIds = [
       ...teamRows.map((r) => ({ subjectType: "team" as const, subjectId: r.id })),
@@ -120,7 +132,14 @@ export async function listAdminChangeRequests(game: GameSlug, opts: {
   if (origin) conditions.push(originCondition(game, origin));
   if (matchingIds !== null) {
     const usernameVariants = q ? typoVariants(q.toLowerCase()) : [];
-    const [byUsername] = usernameVariants.length ? [await db.select({ id: users.id }).from(users).where(or(...usernameVariants.map((v) => foldedIlike(users.username, v))))] : [[]];
+    const [byUsername] = usernameVariants.length
+      ? [
+          await db
+            .select({ id: users.id })
+            .from(users)
+            .where(or(...usernameVariants.map((v) => foldedIlike(users.username, v)))),
+        ]
+      : [[]];
     const userIds = byUsername.map((r) => r.id);
     const subjectMatch = matchingIds.length
       ? or(...matchingIds.map((m) => and(eq(changeRequests.subjectType, m.subjectType), eq(changeRequests.subjectId, m.subjectId))))
@@ -154,7 +173,10 @@ export async function listAdminChangeRequests(game: GameSlug, opts: {
       .orderBy(orderBy, desc(changeRequests.id))
       .limit(CHANGE_REQUESTS_PAGE_SIZE)
       .offset((page - 1) * CHANGE_REQUESTS_PAGE_SIZE),
-    db.select({ count: sql<number>`count(*)::int` }).from(changeRequests).where(where),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(changeRequests)
+      .where(where),
   ]);
   const count = countRows[0]?.count ?? 0;
 
@@ -169,8 +191,8 @@ export async function listAdminChangeRequests(game: GameSlug, opts: {
         .where(
           inArray(
             changeRequestItems.changeRequestId,
-            rows.map((r) => r.id)
-          )
+            rows.map((r) => r.id),
+          ),
         )
         .groupBy(changeRequestItems.changeRequestId, changeRequestItems.status)
     : [];
@@ -236,7 +258,12 @@ export type AdminChangeRequestDetail = {
 };
 
 /** Player linked to the requester's account, and whether it is the edited person (or, for a team, a member of it). */
-async function getRequesterPlayer(game: GameSlug, requestedBy: string | null, subjectType: "team" | "person", subjectId: number): Promise<AdminChangeRequestDetail["requesterPlayer"]> {
+async function getRequesterPlayer(
+  game: GameSlug,
+  requestedBy: string | null,
+  subjectType: "team" | "person",
+  subjectId: number,
+): Promise<AdminChangeRequestDetail["requesterPlayer"]> {
   if (!requestedBy) return null;
   const { rosterMemberships } = gameTables(game);
   const [player] = await db.select({ personId: people.id, handle: people.handle }).from(people).where(eq(people.userId, requestedBy)).limit(1);
@@ -327,7 +354,12 @@ export async function getAdminChangeRequestDetail(game: GameSlug, id: number): P
   const [personNames, teamNames, linkUsernames] = await Promise.all([
     subjectLabels(game, "person", [...otherPersonIds]),
     subjectLabels(game, "team", [...otherTeamIds]),
-    linkUserIds.size > 0 ? db.select({ id: users.id, username: users.username }).from(users).where(inArray(users.id, [...linkUserIds])) : Promise.resolve([]),
+    linkUserIds.size > 0
+      ? db
+          .select({ id: users.id, username: users.username })
+          .from(users)
+          .where(inArray(users.id, [...linkUserIds]))
+      : Promise.resolve([]),
   ]);
   const usernameById = new Map(linkUsernames.map((u) => [u.id, u.username]));
 

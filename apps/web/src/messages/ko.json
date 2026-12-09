@@ -739,11 +739,7 @@
     "riotData": {
       "title": "Riot 경기 데이터",
       "text": "GC Stats는 추적 대상 대회의 일부로 확인된 경기에 대해 Riot Games 공식 API에서 직접 경기 통계를 가져와요. League of Legends는 통계를 Leaguepedia에서 가져오거나, 저희 팀이 직접 입력하기도 해요. 여기에는 다음이 포함돼요.",
-      "items": [
-        "참가 선수의 Riot ID (게임 이름 및 태그라인)",
-        "추적 대상 대회의 일부로 확인된 경기의 전적",
-        "경기 내 통계: 스코어보드, 퍼포먼스 요약 등"
-      ],
+      "items": ["참가 선수의 Riot ID (게임 이름 및 태그라인)", "추적 대상 대회의 일부로 확인된 경기의 전적", "경기 내 통계: 스코어보드, 퍼포먼스 요약 등"],
       "optIn": "이는 공개된 경쟁 데이터이므로, 추적 대상 대회 경기에 등장하는 모든 선수의 기본 경기 참여 정보(이름, 통계)가 기록돼요. 추가 프로필 정보(자기소개, 소셜 링크, 사진)는 선수 또는 팀의 동의가 있을 때만 추가돼요.",
       "correction": "본 데이터에 등장하는 선수로서 정정이나 삭제를 요청하고 싶다면 언제든지 문의해 주세요 (자세한 내용은 개인정보처리방침을 참고해 주세요)."
     },
@@ -896,11 +892,7 @@
     },
     "infoNeeded": {
       "title": "제공해야 할 정보",
-      "items": [
-        "해당 페이지의 링크(URL) 또는 콘텐츠에 대한 정확한 설명",
-        "소유권 증명 또는 공식 프로필 링크",
-        "요청의 성격(전체 삭제 또는 수정)"
-      ]
+      "items": ["해당 페이지의 링크(URL) 또는 콘텐츠에 대한 정확한 설명", "소유권 증명 또는 공식 프로필 링크", "요청의 성격(전체 삭제 또는 수정)"]
     },
     "channels": {
       "discord": "Discord로 연락하기",
@@ -1150,8 +1142,7 @@
     },
     "donate": {
       "title": "후원하기",
-      "body": "Ko-fi를 통한 일회성 또는 정기 후원은 호스팅 비용과 프로젝트에 투입되는 시간을 지원하는 데 도움이 되며, 어떤 것도 유료 장벽 뒤에 두지 않아요.",
-      "cta": "Ko-fi에서 후원하기"
+      "body": "일회성 또는 정기 후원은 호스팅 비용과 프로젝트에 투입되는 시간을 지원하는 데 도움이 되며, 어떤 것도 유료 장벽 뒤에 두지 않아요."
     },
     "contact": {
       "title": "연락하기",
@@ -1231,26 +1222,15 @@
           },
           "security": {
             "label": "보안",
-            "items": [
-              "2단계 인증(비밀 키와 복구 코드, 암호화)",
-              "패스키(공개 키만 보관)"
-            ]
+            "items": ["2단계 인증(비밀 키와 복구 코드, 암호화)", "패스키(공개 키만 보관)"]
           },
           "linked": {
             "label": "연결된 계정",
-            "items": [
-              "Discord, Twitch 또는 Twitter/X ID",
-              "해당 플랫폼의 이름과 아바타",
-              "로그인 토큰(로그인에만 사용)"
-            ]
+            "items": ["Discord, Twitch 또는 Twitter/X ID", "해당 플랫폼의 이름과 아바타", "로그인 토큰(로그인에만 사용)"]
           },
           "developers": {
             "label": "개발자",
-            "items": [
-              "API 키",
-              "OAuth 애플리케이션과 허용한 권한",
-              "API 호출 기록"
-            ]
+            "items": ["API 키", "OAuth 애플리케이션과 허용한 권한", "API 호출 기록"]
           }
         },
         "source": "가입 시와 설정에서 회원님이 입력한 정보. 연결된 계정은 연결할 때 해당 플랫폼이 전달합니다.",
@@ -1262,11 +1242,7 @@
         "groups": {
           "loginLog": {
             "label": "로그인 기록",
-            "items": [
-              "로그인, 로그인 실패, 보안 변경",
-              "날짜",
-              "IP 주소"
-            ]
+            "items": ["로그인, 로그인 실패, 보안 변경", "날짜", "IP 주소"]
           },
           "accessLogs": {
             "label": "접속 로그",
@@ -1289,18 +1265,11 @@
         "groups": {
           "requests": {
             "label": "회원님의 요청",
-            "items": [
-              "수정 제안과 팀과의 대화",
-              "회원님이 보낸 신고"
-            ]
+            "items": ["수정 제안과 팀과의 대화", "회원님이 보낸 신고"]
           },
           "moderation": {
             "label": "운영 관리",
-            "items": [
-              "경고와 제재, 그리고 그 사유",
-              "자동 필터가 감지한 메시지",
-              "운영 조치 기록"
-            ]
+            "items": ["경고와 제재, 그리고 그 사유", "자동 필터가 감지한 메시지", "운영 조치 기록"]
           }
         },
         "source": "회원님의 요청과 신고, 그리고 운영팀의 결정.",
@@ -1312,28 +1281,15 @@
         "groups": {
           "identity": {
             "label": "신원",
-            "items": [
-              "닉네임과 이전 닉네임",
-              "이름과 성",
-              "국가",
-              "대명사",
-              "생년월일",
-              "소개와 SNS"
-            ]
+            "items": ["닉네임과 이전 닉네임", "이름과 성", "국가", "대명사", "생년월일", "소개와 SNS"]
           },
           "career": {
             "label": "경력",
-            "items": [
-              "팀과 역할",
-              "참가한 대회와 경기",
-              "조직과 제작 크레딧"
-            ]
+            "items": ["팀과 역할", "참가한 대회와 경기", "조직과 제작 크레딧"]
           },
           "hidden": {
             "label": "표시되지 않음",
-            "items": [
-              "Riot 계정. 경기 통계를 올바른 프로필에 연결하는 데만 사용"
-            ]
+            "items": ["Riot 계정. 경기 통계를 올바른 프로필에 연결하는 데만 사용"]
           }
         },
         "source": "본인 또는 소속 조직, 공개 자료(Liquipedia, 공식 발표)를 바탕으로 한 저희 팀, 또는 저희 팀이 승인한 커뮤니티 제안. Riot 계정은 Riot Games 공식 API나 Leaguepedia에서 가져오거나 저희 팀이 입력합니다.",
@@ -1345,13 +1301,7 @@
         "groups": {
           "stats": {
             "label": "플레이한 VALORANT 경기마다",
-            "items": [
-              "플레이한 요원",
-              "킬, 데스, 어시스트",
-              "피해량",
-              "경제와 장비",
-              "맵 위의 위치"
-            ]
+            "items": ["플레이한 요원", "킬, 데스, 어시스트", "피해량", "경제와 장비", "맵 위의 위치"]
           },
           "league": {
             "label": "플레이한 League of Legends 게임마다",
@@ -1374,11 +1324,7 @@
         "groups": {
           "content": {
             "label": "게시한 내용",
-            "items": [
-              "포럼 메시지",
-              "반응",
-              "Pick'em 예측과 그룹"
-            ]
+            "items": ["포럼 메시지", "반응", "Pick'em 예측과 그룹"]
           }
         },
         "source": "회원님.",
@@ -1842,6 +1788,22 @@
     "colChampion": "챔피언",
     "allGames": "모든 게임",
     "draft": "드래프트"
+  },
+  "donate": {
+    "button": "후원하기",
+    "title": "Osthelia 후원하기",
+    "lead": "여러분 덕분에 Osthelia는 무료이며 독립적으로 운영됩니다. 원하는 플랫폼을 선택하세요.",
+    "close": "닫기",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "단체 전용 플랫폼을 통한 협회 후원이에요.",
+      "fee": "수수료 없음"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "일회성 또는 월간 후원, 약정 없음.",
+      "fee": "수수료 없음"
+    }
   },
   "footer": {
     "tagline": "모든 공식 Game Changers 대회를 한곳에서 만나보세요.",
@@ -2742,7 +2704,12 @@
         "aliasesRemove": "삭제",
         "sectionIdentifiers": "식별자",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "e스포츠 Riot ID",
+        "fieldEsportsPuuids": "e스포츠 PUUID",
+        "esportsPuuidsHint": "선수는 여러 e스포츠 계정을 가질 수 있습니다. 맵을 가져올 때 발견된 계정이 여기에 추가됩니다.",
+        "esportsPuuidsPlaceholder": "PUUID 붙여넣기",
+        "esportsPuuidsAdd": "추가",
+        "esportsPuuidsEmpty": "e스포츠 PUUID가 없습니다.",
+        "esportsPuuidsRemove": "제거",
         "sectionLinkedAccount": "연동된 계정",
         "linkedAccountNone": "연동된 계정이 없습니다.",
         "linkedAccountUnlink": "연동 해제",
@@ -2803,6 +2770,8 @@
           "manager": "매니저"
         },
         "error": {
+          "puuidInvalid": "{puuid}은(는) 올바른 PUUID가 아닙니다(공백 없이 최대 255자).",
+          "puuidTaken": "{puuid}은(는) 이미 {handle}의 계정입니다.",
           "required": "이 필드는 필수입니다.",
           "tooLong": "이 필드가 너무 깁니다.",
           "invalid": "잘못된 값입니다.",
@@ -3927,6 +3896,11 @@
         "setUpdateSuccess": "세트 이름을 변경했습니다.",
         "fieldParentSet": "세트",
         "parentSetNone": "없음(스테이지 최상위)",
+        "fieldRiotClient": "Riot 클라이언트",
+        "fieldRiotClientHint": "이 세트의 게임이 진행되는 Riot 서버입니다. 처음 가져온 경기로 채워집니다.",
+        "riotClientUnset": "설정 안 됨",
+        "riotClientEsports": "e스포츠",
+        "riotClientRegion": "대회 지역",
         "fieldParentSetHint": "세트에 속한 컨테이너는 세트 이름 아래에 함께 표시됩니다.",
         "deleteSetTitle": "세트 삭제",
         "deleteSetConfirm": "세트 “{name}”와 그 안의 모든 항목(컨테이너와 경기)을 영구 삭제할까요?",
@@ -4114,28 +4088,17 @@
         "matchLabelFallback": "{round}라운드",
         "destinationContainer": "{container} ({stage}, {tournament})로 진출",
         "destinationPlacement": "순위 {placement} · {label}",
-        "create": {
-          "title": "새 진출 규칙",
-          "description": "규칙을 결정하는 조건(그룹의 순위 범위 또는 경기 결과)을 선택한 다음, 그로 인해 부여되는 결과를 선택하세요."
-        },
-        "edit": {
-          "title": "진출 규칙 수정",
-          "description": "출처나 대상을 변경하면 다음 번 브래킷이 처리할 때 이 규칙이 다시 평가됩니다."
+        "bulk": {
+          "sourcePlaceholder": "그룹 또는 경기 결과 선택",
+          "sourceSearch": "그룹 또는 경기 검색",
+          "groupOption": "{container} 순위표 ({stage})"
         },
         "sectionSource": "출처",
-        "fieldSourceKind": "출처 유형",
-        "sourceKindRank": "그룹 내 순위 범위",
-        "sourceKindMatch": "특정 경기의 결과",
-        "fieldSourceContainer": "그룹",
-        "fieldSourceContainerPlaceholder": "그룹 선택",
         "fieldRankFrom": "시작 순위",
         "fieldRankTo": "종료 순위",
-        "fieldSourceMatch": "경기",
-        "fieldSourceMatchPlaceholder": "경기 선택",
         "fieldOutcome": "결과",
         "outcomeWinner": "승자",
         "outcomeLoser": "패자",
-        "sectionDestination": "대상",
         "fieldDestinationKind": "대상 유형",
         "destinationKindContainer": "다른 컨테이너로 진출",
         "destinationKindPlacement": "최종 순위",
@@ -4152,18 +4115,32 @@
         "save": "저장",
         "saving": "저장 중…",
         "saveSuccess": "진출 규칙이 저장되었습니다.",
-        "noContainersNotice": "이 토너먼트에는 아직 사용 가능한 그룹 컨테이너가 없습니다.",
-        "noMatchesNotice": "이 토너먼트에는 아직 사용 가능한 경기가 없습니다.",
         "noResultsLabel": "결과가 없습니다.",
         "error": {
+          "duplicate": "이미 목록에 있는 규칙입니다.",
+          "tooManyRows": "한 번에 최대 {max}개의 규칙을 추가할 수 있습니다.",
+          "empty": "규칙을 하나 이상 추가하세요.",
+          "invalidRows": "수정이 필요한 규칙이 있어 아무것도 저장되지 않았습니다.",
           "required": "필수 항목입니다.",
           "invalid": "값이 올바르지 않습니다.",
           "notFound": "찾을 수 없습니다.",
           "mustBeGroupContainer": "순위 정보는 그룹(Swiss 또는 Round robin) 컨테이너에만 있습니다. 그룹을 선택하거나, 출처를 경기 결과로 전환하세요.",
           "mustBeAfterRankFrom": "시작 순위보다 크거나 같아야 합니다.",
           "selfQualification": "규칙은 자신의 출처를 다시 자기 자신으로 되돌릴 수 없습니다.",
-          "tooLong": "너무 깁니다."
-        }
+          "tooLong": "너무 깁니다.",
+          "notInTournament": "이 컨테이너는 선택한 토너먼트에 속하지 않습니다.",
+          "formInvalid": "일부 항목을 수정해야 합니다. 아무것도 저장되지 않았습니다."
+        },
+        "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
+        "formTitleCreate": "새 규칙",
+        "formTitleEdit": "규칙 수정",
+        "addSuccess": "진출 규칙이 추가되었습니다.",
+        "fieldDestinationTournament": "대상 토너먼트",
+        "fieldDestinationTournamentPlaceholder": "이름 또는 ID로 토너먼트 검색",
+        "fieldDestinationTournamentSearch": "토너먼트 이름 또는 ID",
+        "fieldDestinationContainerNeedsTournament": "먼저 토너먼트를 선택하세요",
+        "fieldDestinationContainerSearch": "스테이지 또는 컨테이너 검색",
+        "loadingContainers": "스테이지 불러오는 중…"
       },
       "finalStandings": {
         "heading": "최종 순위",
@@ -4362,6 +4339,7 @@
           "notEnoughEntrantsTriple": "트리플 엘리미네이션은 최소 3개의 슬롯이 필요합니다.",
           "gslRequiresFour": "GSL 그룹은 정확히 4개의 슬롯이 필요합니다.",
           "invalidBestOf": "게임 수는 양의 정수여야 합니다.",
+          "invalidPosition": "잘못된 위치입니다.",
           "invalidRound": "유효하지 않은 라운드입니다.",
           "containerNotFound": "컨테이너를 찾을 수 없습니다.",
           "matchNotEmpty": "이 슬롯에는 이미 경기가 있습니다. 먼저 풀로 되돌리세요."
@@ -4469,6 +4447,7 @@
             "empty": "이 위키코드에서 밴픽을 찾을 수 없습니다('{{MapVeto}}' 블록이 없거나 비어 있음).",
             "unknownMap": "위키코드가 현재 발로란트 맵 풀에 없는 맵을 참조하고 있습니다.",
             "duplicateMatchId": "가져온 라이엇 경기 ID 중 하나가 이미 다른 맵에서 사용 중입니다.",
+            "repeatedMatchId": "라이엇 경기 ID {matchId}가 여러 맵({maps})에서 사용되었습니다. 맵마다 고유한 ID가 필요합니다.",
             "invalidResolution": "Liquipedia 충돌에 대한 선택이 올바르지 않습니다."
           },
           "liquipediaHint": "상대 팀(opponent1, opponent2)도 팀의 Liquipedia 이름으로 저장됩니다.",
@@ -4578,6 +4557,62 @@
             "bo1DeciderSameTeam": "BO1에서는 데사이더 맵의 소속 팀과 진영 선택 팀이 동일합니다."
           }
         },
+        "gameSearch": {
+          "title": "게임 검색",
+          "description": "플레이어를 선택해 이 맵의 사용자 설정 게임을 확인한 다음 알맞은 게임을 고르세요.",
+          "loading": "불러오는 중",
+          "noSuggestion": "이 팀에 등록된 선수가 없습니다.",
+          "noAccountHint": "이 선수에게 연결된 Riot 계정이 없습니다.",
+          "playedLastGame": "팀의 마지막 게임에 출전",
+          "otherPlayer": "다른 선수",
+          "personPlaceholder": "프로필 선택",
+          "personSearchPlaceholder": "선수 검색",
+          "personNoResults": "선수를 찾을 수 없습니다",
+          "gameName": "게임 이름",
+          "tagLine": "태그라인",
+          "search": "검색",
+          "alreadyUsed": "이미 사용됨",
+          "use": "이 게임 사용",
+          "acs": "ACS",
+          "kills": "킬",
+          "deaths": "데스",
+          "assists": "어시스트",
+          "unreadable": "{count, plural, other {게임 #개를 읽을 수 없습니다.}}",
+          "noGames": "사용자 지정 게임이 없습니다.",
+          "noGamesOnMap": "확인한 게임 중 이 맵에서 진행된 게임이 없습니다.",
+          "matchDay": "경기 당일",
+          "otherGames": "다른 게임",
+          "searchAll": "추천 플레이어 전체로 검색",
+          "historyStartsAt": "이 계정의 기록은 {date}까지만 남아 있어 게임이 없을 수 있습니다. 다른 플레이어를 선택해 보세요.",
+          "historyLimited": "{total}명 중 {count}명의 기록이 경기 이후부터 시작되어 해당 게임이 없을 수 있습니다.",
+          "incomplete": "일부 기록을 읽지 못해 목록이 불완전할 수 있습니다.",
+          "loadMore": "더 보기",
+          "close": "닫기",
+          "color": {
+            "Blue": "파랑",
+            "Red": "빨강"
+          },
+          "error": {
+            "mapNotFound": "이 맵은 더 이상 존재하지 않습니다.",
+            "regionNotConfigured": "대회 지역이 Riot용으로 설정되지 않았습니다.",
+            "noAccount": "이 세트에서 검색할 수 있는 이 선수의 Riot 계정이 없습니다.",
+            "accountNotFound": "이 Riot ID의 계정을 찾을 수 없습니다.",
+            "rateLimited": "요청이 너무 많습니다. 잠시 후 다시 시도하세요.",
+            "relay": "Riot에 연결할 수 없습니다. 다시 시도하세요.",
+            "unexpected": "문제가 발생했습니다. 다시 시도하세요.",
+            "noSuggestedAccount": "이 세트에서 조회할 수 있는 추천 플레이어의 Riot 계정이 없습니다."
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "게임 이름을 입력하세요.",
+              "invalid": "게임 이름은 3~16자이며 #과 /는 사용할 수 없습니다."
+            },
+            "tagLine": {
+              "required": "태그라인을 입력하세요.",
+              "invalid": "태그라인은 3~5자의 문자 또는 숫자입니다."
+            }
+          }
+        },
         "maps": {
           "heading": "맵",
           "description": "밴픽과는 별도인 이 경기의 맵입니다. 맵을 클릭하여 편집하세요.",
@@ -4663,7 +4698,32 @@
           "personPickerNoResults": "인물을 찾을 수 없습니다.",
           "resolveAndRetry": "해결 후 재시도",
           "teamColorAmbiguousTitle": "어느 진영이 팀 A입니까?",
-          "teamColorAmbiguousDescription": "여기 있는 라이엇 계정 중 어느 것도 아직 로스터에 연결되지 않아 진영을 자동으로 구분할 수 없습니다. 팀 A로 플레이한 색상을 선택하세요.",
+          "teamColorAmbiguousDescription": "확인된 선수가 부족해 진영을 자동으로 구분할 수 없습니다. 팀 A가 플레이한 색상을 선택하세요.",
+          "searchButton": "게임 검색",
+          "suggestions": {
+            "title": "게임을 찾았습니다. 확인해 주세요",
+            "description": "자동 가져오기가 확신하지 못합니다. 실패한 항목을 확인한 뒤 데이터를 가져와 확정하거나 제외하세요.",
+            "passed": "통과",
+            "failed": "실패",
+            "teamCounts": "팀 A: {a}, 팀 B: {b}",
+            "use": "이 게임 사용",
+            "selected": "선택됨",
+            "dismiss": "제외",
+            "dismissing": "제외하는 중",
+            "dismissError": "이 추천은 더 이상 존재하지 않습니다.",
+            "check": {
+              "searchPlayer": "신뢰할 수 있는 선수를 통해 발견",
+              "mapName": "예상한 맵",
+              "gameType": "표준 사용자 지정 게임",
+              "score": "타당한 점수",
+              "rounds": "킬이 있는 타당한 라운드",
+              "knownPlayers": "모든 참가자가 등록됨",
+              "timing": "시작 시각",
+              "players": "양 팀 선수",
+              "fetch": "데이터 자동 가져오기"
+            }
+          },
+          "teamColorSuggested": "추천",
           "selectAsTeamA": "이것이 팀 A입니다",
           "mergeTitle": "경기 세그먼트 병합",
           "mergeDescription": "2개에서 5개의 라이엇 경기 ID(재접속으로 나뉜 게임)를 하나의 합성 ID로 병합합니다. 이후 이 맵을 가져와 데이터를 불러오세요.",

@@ -46,7 +46,7 @@ export async function listDashboardAuthors(): Promise<DashboardAuthorRow[]> {
           })
           .from(news)
           .groupBy(news.authorId);
-      })
+      }),
     ),
   ]);
 
@@ -57,7 +57,7 @@ export async function listDashboardAuthors(): Promise<DashboardAuthorRow[]> {
   }
   const logoUrls = await getCurrentLogoUrlsThemed(
     "news-author",
-    rows.map((r) => r.id)
+    rows.map((r) => r.id),
   );
 
   return rows.map((r) => ({

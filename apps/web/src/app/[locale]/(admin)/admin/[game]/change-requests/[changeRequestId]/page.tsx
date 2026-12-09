@@ -61,9 +61,12 @@ export default async function AdminChangeRequestDetailPage({ params }: { params:
           <p className={`mt-1 text-sm ${detail.requesterPlayer?.matchesSubject ? "text-emerald-400" : "text-muted-foreground"}`}>
             {!detail.requesterPlayer
               ? t("detail.requesterNoPlayer")
-              : t(`detail.${detail.subjectType === "team" ? "requesterTeam" : "requesterPlayer"}${detail.requesterPlayer.matchesSubject ? "Match" : "Other"}` as "detail.requesterPlayerMatch", {
-                  handle: detail.requesterPlayer.handle,
-                })}
+              : t(
+                  `detail.${detail.subjectType === "team" ? "requesterTeam" : "requesterPlayer"}${detail.requesterPlayer.matchesSubject ? "Match" : "Other"}` as "detail.requesterPlayerMatch",
+                  {
+                    handle: detail.requesterPlayer.handle,
+                  },
+                )}
           </p>
         )}
         <p className="mt-2 text-sm">

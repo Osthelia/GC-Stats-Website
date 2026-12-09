@@ -97,7 +97,6 @@ function AccessRow({
       <div className="flex flex-1 flex-col gap-3 p-3">
         <div className="flex items-center gap-2.5">
           {grant.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={grant.image} alt="" className="size-9 shrink-0 rounded-lg object-cover" />
           ) : (
             <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-sm font-black">{initial}</div>
@@ -126,7 +125,13 @@ function AccessRow({
             <Button variant="outline" size="sm" disabled={isPending} onClick={handleSave} className="flex-1">
               {t("save")}
             </Button>
-            <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setRemoveConfirmOpen(true)} className="text-destructive hover:text-destructive">
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={isPending}
+              onClick={() => setRemoveConfirmOpen(true)}
+              className="text-destructive hover:text-destructive"
+            >
               {tAccess("removeButton")}
             </Button>
           </div>
@@ -246,7 +251,15 @@ export function OrganizationDashboardAccessPanel({
         {grants.length > 0 && (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {grants.map((g) => (
-              <AccessRow key={g.accessId} organizationId={organizationId} canManage={canManage} roles={roles} grant={g} onSaved={handleSaved} onDeleted={handleDeleted} />
+              <AccessRow
+                key={g.accessId}
+                organizationId={organizationId}
+                canManage={canManage}
+                roles={roles}
+                grant={g}
+                onSaved={handleSaved}
+                onDeleted={handleDeleted}
+              />
             ))}
           </div>
         )}

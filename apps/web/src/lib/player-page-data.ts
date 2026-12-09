@@ -14,8 +14,7 @@ import { cache } from "react";
 import { and, desc, eq, gte, inArray, isNotNull, lte, sql, type SQLWrapper } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { visiblePerson } from "@/lib/ghost-visibility";
-import {
-  organizations, newsAuthors, gameTables, leagueTablesOf, valorantTables, valorantTablesOf } from "@gc-stats/db";
+import { organizations, newsAuthors, gameTables, leagueTablesOf, valorantTables, valorantTablesOf } from "@gc-stats/db";
 import { sortLanes, sortPatchesNewestFirst, type LeagueRole } from "@gc-stats/lol-stats-engine";
 import { resolveEntryLanes, type EntryLanes } from "@/lib/roster-lanes";
 import { displayRosterRole } from "@/lib/roster-roles";
@@ -109,22 +108,51 @@ export async function getPlayerTabAvailability(game: GameSlug, personId: number)
   const matchTraces = (): SQLWrapper[] => {
     if (gameHasMaps(game)) {
       const { mapPlayerStats } = valorantTablesOf(game);
-      return [db.select({ one: sql`1` }).from(mapPlayerStats).where(eq(mapPlayerStats.personId, personId))];
+      return [
+        db
+          .select({ one: sql`1` })
+          .from(mapPlayerStats)
+          .where(eq(mapPlayerStats.personId, personId)),
+      ];
     }
     const { gamePlayerStats } = leagueTablesOf(game);
     return [
-      db.select({ one: sql`1` }).from(gamePlayerStats).where(eq(gamePlayerStats.personId, personId)),
-      db.select({ one: sql`1` }).from(entrantMembers).where(eq(entrantMembers.personId, personId)),
+      db
+        .select({ one: sql`1` })
+        .from(gamePlayerStats)
+        .where(eq(gamePlayerStats.personId, personId)),
+      db
+        .select({ one: sql`1` })
+        .from(entrantMembers)
+        .where(eq(entrantMembers.personId, personId)),
     ];
   };
-  const hasMatches = sql<boolean>`${sql.join(matchTraces().map((trace) => sql`exists(${trace})`), sql` or `)}`.mapWith(Boolean);
+  const hasMatches = sql<boolean>`${sql.join(
+    matchTraces().map((trace) => sql`exists(${trace})`),
+    sql` or `,
+  )}`.mapWith(Boolean);
 
   const [row] = await db
     .select({
       hasMatches,
-      hasTeamHistory: exists(db.select({ one: sql`1` }).from(rosterMemberships).where(eq(rosterMemberships.personId, personId))),
-      hasOrganization: exists(db.select({ one: sql`1` }).from(organizationMemberships).where(eq(organizationMemberships.personId, personId))),
-      hasCredit: exists(db.select({ one: sql`1` }).from(productionCredits).where(eq(productionCredits.personId, personId))),
+      hasTeamHistory: exists(
+        db
+          .select({ one: sql`1` })
+          .from(rosterMemberships)
+          .where(eq(rosterMemberships.personId, personId)),
+      ),
+      hasOrganization: exists(
+        db
+          .select({ one: sql`1` })
+          .from(organizationMemberships)
+          .where(eq(organizationMemberships.personId, personId)),
+      ),
+      hasCredit: exists(
+        db
+          .select({ one: sql`1` })
+          .from(productionCredits)
+          .where(eq(productionCredits.personId, personId)),
+      ),
     })
     .from(people)
     .where(eq(people.id, personId));
@@ -159,78 +187,86 @@ export type PlayerTeamHistoryEntry = {
 };
 
 /** Deduplicated per request: the overview reads it from two Suspense boundaries. */
-export const getPlayerTeamHistory = cache(async (game: GameSlug, personId: number): Promise<{ current: PlayerTeamHistoryEntry[]; formers: PlayerTeamHistoryEntry[] }> => {
-  const { teams, rosterMemberships } = gameTables(game);
-  const rows = await db
-    .select({
-      membershipId: rosterMemberships.id,
-      teamId: teams.id,
-      teamName: teams.name,
-      teamShortName: teams.shortName,
-      teamCountryCode: teams.countryCode,
-      teamSecondaryCountryCode: teams.secondaryCountryCode,
-      role: rosterMemberships.role,
-      period: rosterMemberships.period,
-      hasLeft: rosterMemberships.hasLeft,
-      inactiveSince: rosterMemberships.inactiveSince,
-      joinSource: rosterMemberships.joinSource,
-      leftSource: rosterMemberships.leftSource,
-    })
-    .from(rosterMemberships)
-    .innerJoin(teams, eq(teams.id, rosterMemberships.teamId))
-    .where(eq(rosterMemberships.personId, personId))
-    .orderBy(desc(rosterMemberships.id));
+export const getPlayerTeamHistory = cache(
+  async (game: GameSlug, personId: number): Promise<{ current: PlayerTeamHistoryEntry[]; formers: PlayerTeamHistoryEntry[] }> => {
+    const { teams, rosterMemberships } = gameTables(game);
+    const rows = await db
+      .select({
+        membershipId: rosterMemberships.id,
+        teamId: teams.id,
+        teamName: teams.name,
+        teamShortName: teams.shortName,
+        teamCountryCode: teams.countryCode,
+        teamSecondaryCountryCode: teams.secondaryCountryCode,
+        role: rosterMemberships.role,
+        period: rosterMemberships.period,
+        hasLeft: rosterMemberships.hasLeft,
+        inactiveSince: rosterMemberships.inactiveSince,
+        joinSource: rosterMemberships.joinSource,
+        leftSource: rosterMemberships.leftSource,
+      })
+      .from(rosterMemberships)
+      .innerJoin(teams, eq(teams.id, rosterMemberships.teamId))
+      .where(eq(rosterMemberships.personId, personId))
+      .orderBy(desc(rosterMemberships.id));
 
-  const [logosByTeamId, lanesByMembershipId] = await Promise.all([
-    getCurrentLogoUrlsThemed("team", [...new Set(rows.map((r) => r.teamId))], game),
-    gameHasLanes(game) ? resolveEntryLanes(rows.map((r) => ({ ...r, personId }))) : new Map<number, EntryLanes>(),
-  ]);
+    const [logosByTeamId, lanesByMembershipId] = await Promise.all([
+      getCurrentLogoUrlsThemed("team", [...new Set(rows.map((r) => r.teamId))], game),
+      gameHasLanes(game) ? resolveEntryLanes(rows.map((r) => ({ ...r, personId }))) : new Map<number, EntryLanes>(),
+    ]);
 
-  const currentByTeamId = new Map<number, PlayerTeamHistoryEntry>();
-  const formers: PlayerTeamHistoryEntry[] = [];
+    const currentByTeamId = new Map<number, PlayerTeamHistoryEntry>();
+    const formers: PlayerTeamHistoryEntry[] = [];
 
-  for (const r of rows) {
-    const entry: PlayerTeamHistoryEntry = {
-      membershipId: r.membershipId,
-      teamId: r.teamId,
-      teamName: r.teamName,
-      teamShortName: r.teamShortName,
-      teamCountryCode: r.teamCountryCode,
-      teamSecondaryCountryCode: r.teamSecondaryCountryCode,
-      role: displayRosterRole(game, r.role),
-      since: rangeLower(r.period),
-      until: rangeUpper(r.period),
-      inactiveSince: r.inactiveSince,
-      joinSource: r.joinSource,
-      leftSource: r.leftSource,
-      teamLogoUrl: logosByTeamId.get(r.teamId)?.dark ?? null,
-      teamLogoUrlLight: logosByTeamId.get(r.teamId)?.light ?? null,
-      lanes: lanesByMembershipId.get(r.membershipId)?.lanes ?? [],
-      lanesFromGames: lanesByMembershipId.get(r.membershipId)?.fromGames ?? false,
-    };
-    if (r.hasLeft) {
-      formers.push(entry);
-      continue;
+    for (const r of rows) {
+      const entry: PlayerTeamHistoryEntry = {
+        membershipId: r.membershipId,
+        teamId: r.teamId,
+        teamName: r.teamName,
+        teamShortName: r.teamShortName,
+        teamCountryCode: r.teamCountryCode,
+        teamSecondaryCountryCode: r.teamSecondaryCountryCode,
+        role: displayRosterRole(game, r.role),
+        since: rangeLower(r.period),
+        until: rangeUpper(r.period),
+        inactiveSince: r.inactiveSince,
+        joinSource: r.joinSource,
+        leftSource: r.leftSource,
+        teamLogoUrl: logosByTeamId.get(r.teamId)?.dark ?? null,
+        teamLogoUrlLight: logosByTeamId.get(r.teamId)?.light ?? null,
+        lanes: lanesByMembershipId.get(r.membershipId)?.lanes ?? [],
+        lanesFromGames: lanesByMembershipId.get(r.membershipId)?.fromGames ?? false,
+      };
+      if (r.hasLeft) {
+        formers.push(entry);
+        continue;
+      }
+      // A person can have several open roster_memberships rows for the same
+      // team (unclosed migration data) — keep the one with a known "since",
+      // or the most recent (rows come ordered by id desc) otherwise.
+      const existing = currentByTeamId.get(r.teamId);
+      if (existing && (existing.since !== null || entry.since === null)) continue;
+      currentByTeamId.set(r.teamId, entry);
     }
-    // A person can have several open roster_memberships rows for the same
-    // team (unclosed migration data) — keep the one with a known "since",
-    // or the most recent (rows come ordered by id desc) otherwise.
-    const existing = currentByTeamId.get(r.teamId);
-    if (existing && (existing.since !== null || entry.since === null)) continue;
-    currentByTeamId.set(r.teamId, entry);
-  }
 
-  const current = [...currentByTeamId.values()];
-  formers.sort((a, b) => (b.until ?? "").localeCompare(a.until ?? ""));
+    const current = [...currentByTeamId.values()];
+    formers.sort((a, b) => (b.until ?? "").localeCompare(a.until ?? ""));
 
-  return { current, formers };
-});
+    return { current, formers };
+  },
+);
 
 export const getPlayerCurrentLanes = cache(async (game: GameSlug, personId: number): Promise<LeagueRole[]> => {
   if (!gameHasLanes(game)) return [];
   const { rosterMemberships } = gameTables(game);
   const rows = await db
-    .select({ membershipId: rosterMemberships.id, teamId: rosterMemberships.teamId, role: rosterMemberships.role, period: rosterMemberships.period, hasLeft: rosterMemberships.hasLeft })
+    .select({
+      membershipId: rosterMemberships.id,
+      teamId: rosterMemberships.teamId,
+      role: rosterMemberships.role,
+      period: rosterMemberships.period,
+      hasLeft: rosterMemberships.hasLeft,
+    })
     .from(rosterMemberships)
     .where(and(eq(rosterMemberships.personId, personId), eq(rosterMemberships.hasLeft, false)));
   const lanes = await resolveEntryLanes(rows.map((r) => ({ ...r, personId })));
@@ -240,7 +276,11 @@ export const getPlayerCurrentLanes = cache(async (game: GameSlug, personId: numb
 /** Handle only, for the `/player/{id}` redirect to the canonical URL. */
 export async function getPlayerHandle(game: GameSlug, id: number): Promise<string | null> {
   const { people } = gameTables(game);
-  const [row] = await db.select({ handle: people.handle }).from(people).where(and(eq(people.id, id), visiblePerson(game))).limit(1);
+  const [row] = await db
+    .select({ handle: people.handle })
+    .from(people)
+    .where(and(eq(people.id, id), visiblePerson(game)))
+    .limit(1);
   return row?.handle ?? null;
 }
 
@@ -304,7 +344,9 @@ export async function getPlayerAchievements(game: GameSlug, personId: number): P
   // person had overlapping memberships (e.g. player then briefly also coach)
   // — dedupe by qualification id.
   const seen = new Set<number>();
-  const items = rows.filter((r): r is typeof r & { placement: number } => r.placement != null && (seen.has(r.qualificationId) ? false : (seen.add(r.qualificationId), true)));
+  const items = rows.filter(
+    (r): r is typeof r & { placement: number } => r.placement != null && (seen.has(r.qualificationId) ? false : (seen.add(r.qualificationId), true)),
+  );
 
   return {
     items,
@@ -326,8 +368,14 @@ export async function getPlayerStatsFilterOptions(personId: number): Promise<{ a
   ]);
 
   return {
-    agents: agentRows.map((r) => r.agentName).filter((a): a is string => !!a).sort(),
-    maps: mapRows.map((r) => r.mapName).filter((m): m is string => !!m).sort(),
+    agents: agentRows
+      .map((r) => r.agentName)
+      .filter((a): a is string => !!a)
+      .sort(),
+    maps: mapRows
+      .map((r) => r.mapName)
+      .filter((m): m is string => !!m)
+      .sort(),
   };
 }
 
@@ -416,7 +464,9 @@ export async function getPlayerPress(game: GameSlug, personId: number, locale: A
     .innerJoin(news, eq(news.id, newsRelations.newsId))
     .leftJoin(organizations, eq(organizations.id, news.organizationId))
     .leftJoin(newsAuthors, eq(newsAuthors.id, news.authorId))
-    .where(and(eq(newsRelations.relatableType, "person"), eq(newsRelations.relatableId, personId), isNewsPublishedCondition(game), inArray(news.lang, languages)))
+    .where(
+      and(eq(newsRelations.relatableType, "person"), eq(newsRelations.relatableId, personId), isNewsPublishedCondition(game), inArray(news.lang, languages)),
+    )
     .orderBy(desc(news.publishedAt))
     .limit(limit);
 

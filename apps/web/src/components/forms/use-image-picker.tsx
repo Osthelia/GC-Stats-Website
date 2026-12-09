@@ -18,7 +18,15 @@ type Source = { name: string; url: string };
  * File choice, constraint check and crop dialog, shared by the upload field and by
  * the buttons that upload straight away (news images). `onPick` receives the cropped file.
  */
-export function useImagePicker({ preset: presetName, variant = "app", onPick }: { preset: ImagePresetName; variant?: ImageFieldVariant; onPick: (file: File) => void }) {
+export function useImagePicker({
+  preset: presetName,
+  variant = "app",
+  onPick,
+}: {
+  preset: ImagePresetName;
+  variant?: ImageFieldVariant;
+  onPick: (file: File) => void;
+}) {
   const preset = IMAGE_PRESETS[presetName];
   const inputRef = useRef<HTMLInputElement>(null);
   // `source` is the original behind the current result, `pending` a file picked but not cropped yet.

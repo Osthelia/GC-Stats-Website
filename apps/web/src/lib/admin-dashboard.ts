@@ -9,7 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, asc, count, desc, eq, gte, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, isNull, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { adminDb as db } from "@gc-stats/db/client";
 import { activityLog, users, gameTables } from "@gc-stats/db";
@@ -42,14 +42,18 @@ function resolvePage(requested: number, total: number) {
 function tournamentTabFilters(game: GameSlug) {
   const { tournaments } = gameTables(game);
   return {
-  live: eq(tournaments.status, "live"),
-  upcoming: eq(tournaments.status, "upcoming"),
-  inactive: eq(tournaments.active, false),
-};
+    live: eq(tournaments.status, "live"),
+    upcoming: eq(tournaments.status, "upcoming"),
+    inactive: eq(tournaments.active, false),
+  };
 }
 
 /** Same 3 buckets as V1's admin dashboard tabs (live/upcoming/inactive), one paginated tab at a time. */
-export async function getDashboardTournaments(game: GameSlug, tab: DashboardTournamentTab, requestedPage: number): Promise<DashboardPage<DashboardTournamentRow>> {
+export async function getDashboardTournaments(
+  game: GameSlug,
+  tab: DashboardTournamentTab,
+  requestedPage: number,
+): Promise<DashboardPage<DashboardTournamentRow>> {
   const { tournaments } = gameTables(game);
   const where = tournamentTabFilters(game)[tab];
   const [{ total } = { total: 0 }] = await db.select({ total: count() }).from(tournaments).where(where);
@@ -158,7 +162,11 @@ export type DashboardModificationRow = {
  * reading activity_log the same way (logName + subjectType). Rows are written
  * by the edit actions through lib/activity-log.ts.
  */
-export async function getDashboardModifications(game: GameSlug, subjectType: "team" | "player", requestedPage: number): Promise<DashboardPage<DashboardModificationRow>> {
+export async function getDashboardModifications(
+  game: GameSlug,
+  subjectType: "team" | "player",
+  requestedPage: number,
+): Promise<DashboardPage<DashboardModificationRow>> {
   const { teams, people } = gameTables(game);
   const where = and(eq(activityLog.logName, subjectType), eq(activityLog.subjectType, subjectType), sql`${activityLog.properties}->>'game' = ${game}`);
   const [{ total } = { total: 0 }] = await db.select({ total: count() }).from(activityLog).where(where);
@@ -187,7 +195,11 @@ export async function getDashboardModifications(game: GameSlug, subjectType: "te
         ? db.select({ id: teams.id, name: teams.name }).from(teams).where(inArray(teams.id, subjectIds))
         : db.select({ id: people.id, name: people.handle }).from(people).where(inArray(people.id, subjectIds))
       : Promise.resolve([]),
-    subjectIds.length ? (subjectType === "team" ? getCurrentLogoUrlsThemed("team", subjectIds, game) : getCurrentLogoUrlsThemed("person", subjectIds)) : Promise.resolve(new Map()),
+    subjectIds.length
+      ? subjectType === "team"
+        ? getCurrentLogoUrlsThemed("team", subjectIds, game)
+        : getCurrentLogoUrlsThemed("person", subjectIds)
+      : Promise.resolve(new Map()),
     actorUserIds.length ? db.select({ id: users.id, username: users.username }).from(users).where(inArray(users.id, actorUserIds)) : Promise.resolve([]),
   ]);
   const subjectById = new Map(subjectRows.map((s) => [s.id, s.name]));

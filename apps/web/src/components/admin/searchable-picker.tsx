@@ -36,6 +36,9 @@ export function SearchablePicker({
   searchPlaceholder,
   noResultsLabel,
   invalid,
+  disabled,
+  className,
+  ariaLabel,
 }: {
   id?: string;
   /** The chosen option's id, or null for none. */
@@ -47,6 +50,11 @@ export function SearchablePicker({
   searchPlaceholder: string;
   noResultsLabel: string;
   invalid?: boolean;
+  disabled?: boolean;
+  /** Extra classes of the closed select. */
+  className?: string;
+  /** Accessible name of a select that has no label of its own. */
+  ariaLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -67,8 +75,9 @@ export function SearchablePicker({
       if (contentRef.current?.contains(target)) return;
       setOpen(false);
     }
-    document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
+    // Capture phase, since a canvas can stop the propagation of its mousedown events.
+    document.addEventListener("mousedown", onClickOutside, true);
+    return () => document.removeEventListener("mousedown", onClickOutside, true);
   }, []);
 
   // Keeps the highlighted row in view while the arrow keys move it.
@@ -134,6 +143,8 @@ export function SearchablePicker({
         ref={triggerRef}
         type="button"
         aria-invalid={invalid}
+        aria-label={ariaLabel}
+        disabled={disabled}
         onClick={() => {
           setActive(0);
           setOpen((o) => !o);
@@ -146,7 +157,10 @@ export function SearchablePicker({
           setActive(startingRow(event.key));
           setOpen(true);
         }}
-        className="flex h-8 w-full min-w-0 items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent px-2.5 py-1 text-left text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
+        className={cn(
+          "flex h-8 w-full min-w-0 items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent px-2.5 py-1 text-left text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+          className,
+        )}
       >
         <span className={cn("truncate", !label && "text-muted-foreground")}>{label ?? placeholder}</span>
         <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
@@ -190,7 +204,7 @@ export function SearchablePicker({
                   onClick={() => choose(row.id)}
                   className={cn(
                     "flex w-full items-center rounded-md px-2 py-1.5 text-left text-sm disabled:pointer-events-none disabled:opacity-50",
-                    active === index ? "bg-accent text-accent-foreground" : value === row.id && "bg-accent/60"
+                    active === index ? "bg-accent text-accent-foreground" : value === row.id && "bg-accent/60",
                   )}
                 >
                   <span className="truncate">{row.label}</span>
@@ -199,7 +213,7 @@ export function SearchablePicker({
               {matches.length === 0 && <p className="px-2 py-1.5 text-sm text-muted-foreground">{noResultsLabel}</p>}
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </>
   );

@@ -51,11 +51,18 @@ describe("parseLolMatchWikicode", () => {
     const code = match(`${GAME_1}\n    |map2={{Map|winner=2|length=30:00}}\n    |map3={{Map|winner=1|length=25:10}}`);
     const result = parseLolMatchWikicode(code);
     if (!result.ok) throw new Error("expected ok");
-    expect(result.match.games.map((g) => [g.order, g.winner])).toEqual([[1, 1], [2, 2], [3, 1]]);
+    expect(result.match.games.map((g) => [g.order, g.winner])).toEqual([
+      [1, 1],
+      [2, 2],
+      [3, 1],
+    ]);
   });
 
   it("reads a Bo5 and leaves out empty games that are still to be played", () => {
-    const code = match(`${GAME_1}\n    |map2={{Map|winner=2}}\n    |map3={{Map}}\n    |map4={{Map}}\n    |map5={{Map}}`, "|bestof=5\n    |opponent1={{TeamOpponent|A}}\n    |opponent2={{TeamOpponent|B}}");
+    const code = match(
+      `${GAME_1}\n    |map2={{Map|winner=2}}\n    |map3={{Map}}\n    |map4={{Map}}\n    |map5={{Map}}`,
+      "|bestof=5\n    |opponent1={{TeamOpponent|A}}\n    |opponent2={{TeamOpponent|B}}",
+    );
     const result = parseLolMatchWikicode(code);
     if (!result.ok) throw new Error("expected ok");
     expect(result.match.bestOf).toBe(5);
@@ -175,7 +182,15 @@ describe("draftFromWikicode", () => {
   });
 
   it("uses the display name from the champion resolution", () => {
-    const draft = draftFromWikicode(game, new Map([["ksante", "K'Sante"], ["locke", "Locke"]]), "blue", "blue");
+    const draft = draftFromWikicode(
+      game,
+      new Map([
+        ["ksante", "K'Sante"],
+        ["locke", "Locke"],
+      ]),
+      "blue",
+      "blue",
+    );
     expect(draft.steps[0]?.championName).toBe("Locke");
     expect(draft.unplacedPicks.some((p) => p.championName === "K'Sante")).toBe(true);
   });

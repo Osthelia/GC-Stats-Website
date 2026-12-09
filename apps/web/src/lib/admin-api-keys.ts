@@ -37,7 +37,12 @@ async function withRequestCounts(rows: Omit<AdminApiKeyRow, "requestCount">[]): 
   const counts = await db
     .select({ apiKeyId: apiRequestLog.apiKeyId, requestCount: count() })
     .from(apiRequestLog)
-    .where(inArray(apiRequestLog.apiKeyId, rows.map((r) => r.id)))
+    .where(
+      inArray(
+        apiRequestLog.apiKeyId,
+        rows.map((r) => r.id),
+      ),
+    )
     .groupBy(apiRequestLog.apiKeyId);
   const byKey = new Map(counts.map((c) => [c.apiKeyId, Number(c.requestCount)]));
   return rows.map((r) => ({ ...r, requestCount: byKey.get(r.id) ?? 0 }));
@@ -45,7 +50,12 @@ async function withRequestCounts(rows: Omit<AdminApiKeyRow, "requestCount">[]): 
 export const API_KEYS_PAGE_SIZE = 30;
 /** All API keys across every user AND every organization — /admin/api-keys. Personal keys are created from the owning user's admin page; org-scoped keys are created from /dashboard, this is read-only for those. */
 /** Partner keys only, the public ones have their own page (lib/admin-public-api-keys.ts). */
-export async function listAdminApiKeys(opts: { q: string; sort: ApiKeySort; direction: SortDirection; page: number }): Promise<{ rows: AdminApiKeyRow[]; total: number }> {
+export async function listAdminApiKeys(opts: {
+  q: string;
+  sort: ApiKeySort;
+  direction: SortDirection;
+  page: number;
+}): Promise<{ rows: AdminApiKeyRow[]; total: number }> {
   const { q, sort, direction, page } = opts;
   const conditions: (SQL | undefined)[] = [eq(apiKeys.kind, "partner")];
   if (q) {
@@ -95,7 +105,10 @@ export async function listAdminApiKeys(opts: { q: string; sort: ApiKeySort; dire
 }
 /** Global "developer dashboard" summary across every active key, any owner — /admin/api-keys' equivalent of the per-organization overview on /dashboard. */
 export async function getGlobalApiKeysOverview(kind: "partner" | "public"): Promise<ApiKeysOverview> {
-  const activeRows = await db.select({ id: apiKeys.id }).from(apiKeys).where(and(eq(apiKeys.isActive, true), eq(apiKeys.kind, kind)));
+  const activeRows = await db
+    .select({ id: apiKeys.id })
+    .from(apiKeys)
+    .where(and(eq(apiKeys.isActive, true), eq(apiKeys.kind, kind)));
   return getApiKeysOverview(activeRows.map((r) => r.id));
 }
 export async function getAdminApiKey(id: number): Promise<AdminApiKeyRow | null> {

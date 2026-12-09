@@ -12,7 +12,16 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { averageSeriesLines, kdaRatio, killParticipation, otherEntrantOf, perMinute, seriesScoreThrough, type PlayerGameLine, type SeriesGameResult } from "./series-stats";
+import {
+  averageSeriesLines,
+  kdaRatio,
+  killParticipation,
+  otherEntrantOf,
+  perMinute,
+  seriesScoreThrough,
+  type PlayerGameLine,
+  type SeriesGameResult,
+} from "./series-stats";
 
 function line(overrides: Partial<PlayerGameLine>): PlayerGameLine {
   return {
@@ -92,7 +101,17 @@ describe("averageSeriesLines", () => {
       line({ kills: 4, deaths: 2, assists: 6, killParticipation: 50, csPerMinute: 8, goldPerMinute: 400 }),
       line({ hasStats: false, championName: "Jinx", killParticipation: 0, csPerMinute: null, goldPerMinute: null }),
     ]);
-    expect(average).toMatchObject({ games: 2, statGames: 1, hasStats: true, kills: 4, deaths: 2, assists: 6, killParticipation: 50, csPerMinute: 8, goldPerMinute: 400 });
+    expect(average).toMatchObject({
+      games: 2,
+      statGames: 1,
+      hasStats: true,
+      kills: 4,
+      deaths: 2,
+      assists: 6,
+      killParticipation: 50,
+      csPerMinute: 8,
+      goldPerMinute: 400,
+    });
     expect(average!.champions).toEqual(["Ahri", "Jinx"]);
   });
 

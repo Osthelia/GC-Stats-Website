@@ -25,7 +25,13 @@ export type ConnectedAppRow = {
 /** Backs /settings/connections — every third-party client a user has granted consent to. */
 export async function listUserOAuthConsents(userId: string): Promise<ConnectedAppRow[]> {
   const rows = await db
-    .select({ clientId: oauthConsents.clientId, name: oauthClients.name, logoUrl: oauthClients.logoUrl, scopes: oauthConsents.scopes, createdAt: oauthConsents.createdAt })
+    .select({
+      clientId: oauthConsents.clientId,
+      name: oauthClients.name,
+      logoUrl: oauthClients.logoUrl,
+      scopes: oauthConsents.scopes,
+      createdAt: oauthConsents.createdAt,
+    })
     .from(oauthConsents)
     .innerJoin(oauthClients, eq(oauthClients.id, oauthConsents.clientId))
     .where(eq(oauthConsents.userId, userId));

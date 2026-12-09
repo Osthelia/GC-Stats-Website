@@ -36,11 +36,17 @@ export async function getTournamentInfoboxWikicode(game: GameSlug, tournamentId:
   let maps: string[] = [];
   if (gameHasMaps(game)) {
     const { tournamentVetoSettings } = valorantTablesOf(game);
-    const [settings] = await db.select({ mapPool: tournamentVetoSettings.mapPool }).from(tournamentVetoSettings).where(eq(tournamentVetoSettings.tournamentId, tournamentId));
+    const [settings] = await db
+      .select({ mapPool: tournamentVetoSettings.mapPool })
+      .from(tournamentVetoSettings)
+      .where(eq(tournamentVetoSettings.tournamentId, tournamentId));
     maps = settings?.mapPool ?? [];
   }
 
-  const teams = await db.select({ id: entrants.id }).from(entrants).where(and(eq(entrants.tournamentId, tournamentId), isNotNull(entrants.teamId)));
+  const teams = await db
+    .select({ id: entrants.id })
+    .from(entrants)
+    .where(and(eq(entrants.tournamentId, tournamentId), isNotNull(entrants.teamId)));
   const allSocials = (row.socials as Record<string, string>) ?? {};
   const socials = Object.fromEntries(INFOBOX_SOCIAL_KEYS.filter((key) => allSocials[key]?.trim()).map((key) => [key, allSocials[key]!]));
 

@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Berdonasi",
-      "body": "Donasi sekali atau berulang di Ko-fi membantu kami menutup biaya hosting dan waktu yang dihabiskan untuk proyek ini, tanpa pernah menaruh apa pun di balik paywall.",
-      "cta": "Dukung kami di Ko-fi"
+      "body": "Donasi sekali atau berulang membantu kami menutup biaya hosting dan waktu yang dihabiskan untuk proyek ini, tanpa pernah menaruh apa pun di balik paywall."
     },
     "contact": {
       "title": "Hubungi kami",
@@ -1231,26 +1230,15 @@
           },
           "security": {
             "label": "Keamanan",
-            "items": [
-              "Autentikasi dua faktor (rahasia dan kode pemulihan, terenkripsi)",
-              "Passkey, hanya kunci publik yang disimpan"
-            ]
+            "items": ["Autentikasi dua faktor (rahasia dan kode pemulihan, terenkripsi)", "Passkey, hanya kunci publik yang disimpan"]
           },
           "linked": {
             "label": "Akun tertaut",
-            "items": [
-              "ID Discord, Twitch, atau Twitter/X",
-              "Nama dan avatar di platform tersebut",
-              "Token login, hanya digunakan untuk memasukkan Anda"
-            ]
+            "items": ["ID Discord, Twitch, atau Twitter/X", "Nama dan avatar di platform tersebut", "Token login, hanya digunakan untuk memasukkan Anda"]
           },
           "developers": {
             "label": "Pengembang",
-            "items": [
-              "Kunci API",
-              "Aplikasi OAuth dan otorisasi yang Anda berikan",
-              "Riwayat panggilan API"
-            ]
+            "items": ["Kunci API", "Aplikasi OAuth dan otorisasi yang Anda berikan", "Riwayat panggilan API"]
           }
         },
         "source": "Anda, saat mendaftar dan di pengaturan. Akun tertaut dikirim oleh platform saat Anda menautkannya.",
@@ -1262,11 +1250,7 @@
         "groups": {
           "loginLog": {
             "label": "Riwayat login",
-            "items": [
-              "Login, login gagal, dan perubahan keamanan",
-              "Tanggal",
-              "Alamat IP"
-            ]
+            "items": ["Login, login gagal, dan perubahan keamanan", "Tanggal", "Alamat IP"]
           },
           "accessLogs": {
             "label": "Log akses",
@@ -1289,18 +1273,11 @@
         "groups": {
           "requests": {
             "label": "Permintaan Anda",
-            "items": [
-              "Usulan perubahan dan diskusinya dengan tim",
-              "Laporan yang Anda kirim"
-            ]
+            "items": ["Usulan perubahan dan diskusinya dengan tim", "Laporan yang Anda kirim"]
           },
           "moderation": {
             "label": "Moderasi",
-            "items": [
-              "Peringatan dan sanksi, beserta alasannya",
-              "Pesan yang terdeteksi oleh filter otomatis kami",
-              "Riwayat tindakan moderasi"
-            ]
+            "items": ["Peringatan dan sanksi, beserta alasannya", "Pesan yang terdeteksi oleh filter otomatis kami", "Riwayat tindakan moderasi"]
           }
         },
         "source": "Permintaan dan laporan Anda, serta keputusan tim moderasi kami.",
@@ -1323,17 +1300,11 @@
           },
           "career": {
             "label": "Karier",
-            "items": [
-              "Tim dan peran",
-              "Turnamen dan pertandingan yang dimainkan",
-              "Organisasi dan kredit produksi"
-            ]
+            "items": ["Tim dan peran", "Turnamen dan pertandingan yang dimainkan", "Organisasi dan kredit produksi"]
           },
           "hidden": {
             "label": "Tidak pernah ditampilkan",
-            "items": [
-              "Akun Riot, hanya digunakan untuk menautkan statistik pertandingan ke profil yang tepat"
-            ]
+            "items": ["Akun Riot, hanya digunakan untuk menautkan statistik pertandingan ke profil yang tepat"]
           }
         },
         "source": "Orang itu sendiri atau organisasinya, tim kami dari sumber publik (Liquipedia, pengumuman resmi), atau komunitas melalui usulan yang disetujui tim kami. Akun Riot berasal dari API resmi Riot Games atau Leaguepedia, atau dimasukkan oleh tim kami.",
@@ -1345,13 +1316,7 @@
         "groups": {
           "stats": {
             "label": "Untuk setiap pertandingan Valorant yang dimainkan",
-            "items": [
-              "Agen yang dimainkan",
-              "Kill, death, dan assist",
-              "Damage",
-              "Ekonomi dan perlengkapan",
-              "Posisi di peta"
-            ]
+            "items": ["Agen yang dimainkan", "Kill, death, dan assist", "Damage", "Ekonomi dan perlengkapan", "Posisi di peta"]
           },
           "league": {
             "label": "Untuk setiap game League of Legends yang dimainkan",
@@ -1374,11 +1339,7 @@
         "groups": {
           "content": {
             "label": "Yang Anda posting",
-            "items": [
-              "Pesan forum",
-              "Reaksi",
-              "Prediksi dan grup Pick'em"
-            ]
+            "items": ["Pesan forum", "Reaksi", "Prediksi dan grup Pick'em"]
           }
         },
         "source": "Anda.",
@@ -1842,6 +1803,22 @@
     "colChampion": "Champion",
     "allGames": "Semua game",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Berdonasi",
+    "title": "Dukung Osthelia",
+    "lead": "Osthelia tetap gratis dan independen berkat kamu. Pilih platform yang cocok untukmu.",
+    "close": "Tutup",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Donasi untuk asosiasi melalui platform khusus asosiasi.",
+      "fee": "Tanpa biaya"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Donasi sekali atau bulanan, tanpa komitmen.",
+      "fee": "Tanpa biaya"
+    }
   },
   "footer": {
     "tagline": "Setiap kompetisi resmi Game Changers, di satu tempat.",
@@ -2776,7 +2753,12 @@
         "aliasesRemove": "Hapus",
         "sectionIdentifiers": "Pengenal",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "Riot ID Esports",
+        "fieldEsportsPuuids": "PUUID esports",
+        "esportsPuuidsHint": "Seorang pemain dapat memiliki beberapa akun esports. Akun yang ditemukan saat mengambil peta ditambahkan di sini.",
+        "esportsPuuidsPlaceholder": "Tempel PUUID",
+        "esportsPuuidsAdd": "Tambah",
+        "esportsPuuidsEmpty": "Tidak ada PUUID esports.",
+        "esportsPuuidsRemove": "Hapus",
         "sectionLinkedAccount": "Akun tertaut",
         "linkedAccountNone": "Tidak ada akun tertaut.",
         "linkedAccountUnlink": "Putuskan tautan",
@@ -2837,6 +2819,8 @@
           "manager": "Manajer"
         },
         "error": {
+          "puuidInvalid": "{puuid} bukan PUUID yang valid (tanpa spasi, maksimal 255 karakter).",
+          "puuidTaken": "{puuid} sudah dimiliki oleh {handle}.",
           "required": "Kolom ini wajib diisi.",
           "tooLong": "Kolom ini terlalu panjang.",
           "invalid": "Nilai tidak valid.",
@@ -3931,6 +3915,11 @@
         "setUpdateSuccess": "Nama set diubah.",
         "fieldParentSet": "Set",
         "parentSetNone": "Tidak ada (root stage)",
+        "fieldRiotClient": "Klien Riot",
+        "fieldRiotClientHint": "Server Riot yang menjalankan gim di set ini. Diisi oleh pertandingan pertama yang diimpor.",
+        "riotClientUnset": "Belum diatur",
+        "riotClientEsports": "Esports",
+        "riotClientRegion": "Wilayah turnamen",
         "fieldParentSetHint": "Kontainer dalam sebuah set ditampilkan bersama di bawah namanya.",
         "deleteSetTitle": "Hapus set",
         "deleteSetConfirm": "Hapus permanen set “{name}” beserta seluruh isinya (kontainer dan pertandingan)?",
@@ -4118,28 +4107,17 @@
         "matchLabelFallback": "ronde {round}",
         "destinationContainer": "Maju ke {container} ({stage}, {tournament})",
         "destinationPlacement": "Peringkat {placement} · {label}",
-        "create": {
-          "title": "Aturan kualifikasi baru",
-          "description": "Pilih apa yang menentukan aturan (rentang peringkat grup, atau hasil sebuah pertandingan), lalu apa yang diberikannya."
-        },
-        "edit": {
-          "title": "Sunting aturan kualifikasi",
-          "description": "Mengubah sumber atau tujuan akan mengevaluasi ulang aturan ini saat bracket berikutnya menyelesaikannya."
+        "bulk": {
+          "sourcePlaceholder": "Pilih grup atau hasil pertandingan",
+          "sourceSearch": "Cari grup atau pertandingan",
+          "groupOption": "Klasemen {container} ({stage})"
         },
         "sectionSource": "Sumber",
-        "fieldSourceKind": "Jenis sumber",
-        "sourceKindRank": "Rentang peringkat dalam grup",
-        "sourceKindMatch": "Hasil pertandingan tertentu",
-        "fieldSourceContainer": "Grup",
-        "fieldSourceContainerPlaceholder": "Pilih grup",
         "fieldRankFrom": "Dari peringkat",
         "fieldRankTo": "Sampai peringkat",
-        "fieldSourceMatch": "Pertandingan",
-        "fieldSourceMatchPlaceholder": "Pilih pertandingan",
         "fieldOutcome": "Hasil",
         "outcomeWinner": "Pemenang",
         "outcomeLoser": "Pecundang",
-        "sectionDestination": "Tujuan",
         "fieldDestinationKind": "Jenis tujuan",
         "destinationKindContainer": "Maju ke kontainer lain",
         "destinationKindPlacement": "Peringkat akhir",
@@ -4156,18 +4134,32 @@
         "save": "Simpan",
         "saving": "Menyimpan…",
         "saveSuccess": "Aturan kualifikasi disimpan.",
-        "noContainersNotice": "Belum ada kontainer grup di turnamen ini.",
-        "noMatchesNotice": "Belum ada pertandingan di turnamen ini.",
         "noResultsLabel": "Tidak ada hasil.",
         "error": {
+          "duplicate": "Aturan ini sudah ada di daftar.",
+          "tooManyRows": "Maksimal {max} aturan sekaligus.",
+          "empty": "Tambahkan setidaknya satu aturan.",
+          "invalidRows": "Beberapa aturan perlu diperbaiki, tidak ada yang disimpan.",
           "required": "Kolom ini wajib diisi.",
           "invalid": "Nilai tidak valid.",
           "notFound": "Tidak ditemukan.",
           "mustBeGroupContainer": "Hanya kontainer grup (Swiss atau round robin) yang memiliki klasemen berperingkat, pilih satu, atau ubah sumber menjadi hasil pertandingan.",
           "mustBeAfterRankFrom": "Harus lebih besar dari atau sama dengan peringkat awal.",
           "selfQualification": "Aturan tidak boleh mengirim sumbernya sendiri kembali ke dirinya.",
-          "tooLong": "Terlalu panjang."
-        }
+          "tooLong": "Terlalu panjang.",
+          "notInTournament": "Container ini tidak termasuk dalam turnamen yang dipilih.",
+          "formInvalid": "Beberapa kolom perlu diperbaiki, tidak ada yang disimpan."
+        },
+        "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
+        "formTitleCreate": "Aturan baru",
+        "formTitleEdit": "Ubah aturan",
+        "addSuccess": "Aturan kualifikasi ditambahkan.",
+        "fieldDestinationTournament": "Turnamen tujuan",
+        "fieldDestinationTournamentPlaceholder": "Cari turnamen dengan nama atau ID",
+        "fieldDestinationTournamentSearch": "Nama turnamen atau ID",
+        "fieldDestinationContainerNeedsTournament": "Pilih turnamen terlebih dahulu",
+        "fieldDestinationContainerSearch": "Cari tahap atau container",
+        "loadingContainers": "Memuat tahap…"
       },
       "finalStandings": {
         "heading": "Klasemen akhir",
@@ -4366,6 +4358,7 @@
           "notEnoughEntrantsTriple": "Eliminasi tiga kali memerlukan setidaknya 3 slot.",
           "gslRequiresFour": "Grup GSL memerlukan tepat 4 slot.",
           "invalidBestOf": "Jumlah game harus bilangan bulat positif.",
+          "invalidPosition": "Posisi tidak valid.",
           "invalidRound": "Ronde tidak valid.",
           "containerNotFound": "Kontainer tidak ditemukan.",
           "matchNotEmpty": "Slot ini sudah berisi pertandingan, kembalikan dulu ke kumpulan."
@@ -4473,6 +4466,7 @@
             "empty": "Tidak ada veto di wikicode ini (blok '{{MapVeto}}' hilang atau kosong).",
             "unknownMap": "Wikicode merujuk peta yang tidak ada di kumpulan peta VALORANT saat ini.",
             "duplicateMatchId": "Salah satu ID pertandingan Riot yang diimpor sudah dipakai peta lain.",
+            "repeatedMatchId": "ID pertandingan Riot {matchId} dipakai di beberapa peta ({maps}). Setiap peta butuh ID sendiri.",
             "invalidResolution": "Pilihan tidak valid untuk konflik Liquipedia."
           },
           "liquipediaHint": "Lawan (opponent1, opponent2) juga disimpan sebagai nama Liquipedia tim.",
@@ -4582,6 +4576,62 @@
             "bo1DeciderSameTeam": "Pada BO1, decider dikreditkan ke tim yang sama dengan yang memilih sisinya."
           }
         },
+        "gameSearch": {
+          "title": "Cari gim",
+          "description": "Pilih pemain untuk melihat gim kustomnya di peta ini, lalu pilih yang tepat.",
+          "loading": "Memuat",
+          "noSuggestion": "Tidak ada pemain yang dikenal untuk tim ini.",
+          "noAccountHint": "Tidak ada akun Riot yang tertaut ke pemain ini.",
+          "playedLastGame": "Bermain di gim terakhir tim",
+          "otherPlayer": "Pemain lain",
+          "personPlaceholder": "Pilih profil",
+          "personSearchPlaceholder": "Cari pemain",
+          "personNoResults": "Pemain tidak ditemukan",
+          "gameName": "Nama dalam gim",
+          "tagLine": "Tagline",
+          "search": "Cari",
+          "alreadyUsed": "Sudah dipakai",
+          "use": "Gunakan gim ini",
+          "acs": "ACS",
+          "kills": "Kill",
+          "deaths": "Death",
+          "assists": "Assist",
+          "unreadable": "{count, plural, other {# gim tidak dapat dibaca.}}",
+          "noGames": "Tidak ada gim kustom yang ditemukan.",
+          "noGamesOnMap": "Tidak ada gim di peta ini di antara yang diperiksa.",
+          "matchDay": "Hari pertandingan",
+          "otherGames": "Gim lainnya",
+          "searchAll": "Cari dengan semua pemain yang disarankan",
+          "historyStartsAt": "Riwayat akun ini hanya sampai {date}, gimnya mungkin tidak ada. Coba pemain lain.",
+          "historyLimited": "{count} dari {total} pemain memiliki riwayat yang dimulai setelah pertandingan, gimnya mungkin tidak ada pada mereka.",
+          "incomplete": "Beberapa riwayat tidak dapat dibaca, daftar mungkin tidak lengkap.",
+          "loadMore": "Muat lagi",
+          "close": "Tutup",
+          "color": {
+            "Blue": "Biru",
+            "Red": "Merah"
+          },
+          "error": {
+            "mapNotFound": "Map ini sudah tidak ada.",
+            "regionNotConfigured": "Wilayah turnamen belum dikonfigurasi untuk Riot.",
+            "noAccount": "Tidak ada akun Riot pemain ini yang bisa dicari untuk set ini.",
+            "accountNotFound": "Tidak ada akun dengan Riot ID ini.",
+            "rateLimited": "Terlalu banyak permintaan, coba lagi sebentar.",
+            "relay": "Riot tidak dapat dihubungi, coba lagi.",
+            "unexpected": "Terjadi kesalahan, coba lagi.",
+            "noSuggestedAccount": "Tidak ada akun Riot pemain yang disarankan yang dapat dicari untuk set ini."
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "Masukkan nama dalam gim.",
+              "invalid": "Nama dalam gim terdiri dari 3 sampai 16 karakter, tanpa # atau /."
+            },
+            "tagLine": {
+              "required": "Masukkan tagline.",
+              "invalid": "Tagline terdiri dari 3 sampai 5 huruf atau angka."
+            }
+          }
+        },
         "maps": {
           "heading": "Peta",
           "description": "Peta untuk pertandingan ini, terlepas dari veto. Klik peta untuk menyuntingnya.",
@@ -4667,7 +4717,32 @@
           "personPickerNoResults": "Orang tidak ditemukan.",
           "resolveAndRetry": "Selesaikan dan coba lagi",
           "teamColorAmbiguousTitle": "Sisi mana yang Tim A?",
-          "teamColorAmbiguousDescription": "Belum ada akun Riot di sini yang tertaut ke roster mana pun, sehingga sisi tidak dapat dibedakan secara otomatis. Pilih warna mana yang bermain sebagai Tim A.",
+          "teamColorAmbiguousDescription": "Pemain yang dikenal belum cukup untuk membedakan sisi secara otomatis. Pilih warna yang dimainkan Tim A.",
+          "searchButton": "Cari gim",
+          "suggestions": {
+            "title": "Gim ditemukan, harap validasi",
+            "description": "Pengambilan otomatis belum yakin. Periksa poin yang gagal, lalu ambil data untuk mengonfirmasi, atau abaikan.",
+            "passed": "Lolos",
+            "failed": "Gagal",
+            "teamCounts": "Tim A: {a}, tim B: {b}",
+            "use": "Gunakan gim ini",
+            "selected": "Dipilih",
+            "dismiss": "Abaikan",
+            "dismissing": "Mengabaikan",
+            "dismissError": "Saran ini sudah tidak ada.",
+            "check": {
+              "searchPlayer": "Ditemukan lewat pemain tepercaya",
+              "mapName": "Map yang diharapkan",
+              "gameType": "Gim kustom standar",
+              "score": "Skor masuk akal",
+              "rounds": "Ronde masuk akal dengan kill",
+              "knownPlayers": "Semua peserta dikenal",
+              "timing": "Waktu mulai",
+              "players": "Pemain kedua tim",
+              "fetch": "Data diimpor otomatis"
+            }
+          },
+          "teamColorSuggested": "Disarankan",
           "selectAsTeamA": "Ini Tim A",
           "mergeTitle": "Gabungkan segmen pertandingan",
           "mergeDescription": "Gabungkan 2 sampai 5 ID pertandingan Riot (game yang terpecah karena koneksi ulang) menjadi satu ID sintetis. Fetch peta ini setelahnya untuk menarik datanya.",

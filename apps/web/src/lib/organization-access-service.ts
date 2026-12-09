@@ -30,7 +30,13 @@ export type AddAccessResult = { ok: true } | { ok: false; fieldErrors: AddAccess
  * requireActorPermission vs requireDashboardOrgActorPermission at each call
  * site. Mirrors lib/organization-membership-service.ts's split.
  */
-export async function addOrganizationAccessEntry(organizationId: number, userId: string | null, selection: AccessRoleSelection, actorIsOwner: boolean, actorUserId: string): Promise<AddAccessResult> {
+export async function addOrganizationAccessEntry(
+  organizationId: number,
+  userId: string | null,
+  selection: AccessRoleSelection,
+  actorIsOwner: boolean,
+  actorUserId: string,
+): Promise<AddAccessResult> {
   const fieldErrors: AddAccessFieldErrors = {};
   if (!userId) fieldErrors.user = "required";
   const roleError = await assertRolesGrantable(organizationId, selection, actorIsOwner);
@@ -38,7 +44,11 @@ export async function addOrganizationAccessEntry(organizationId: number, userId:
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
-  const [user] = await db.select({ id: users.id }).from(users).where(eq(users.id, userId as string)).limit(1);
+  const [user] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.id, userId as string))
+    .limit(1);
   if (!user) return { ok: false, fieldErrors: { user: "userNotFound" } };
 
   const [existing] = await db
@@ -49,14 +59,24 @@ export async function addOrganizationAccessEntry(organizationId: number, userId:
   if (existing) return { ok: false, fieldErrors: { user: "alreadyHasAccess" } };
 
   await db.transaction(async (tx) => {
-    const [created] = await tx.insert(organizationAccess).values({ userId: userId as string, organizationId, isOwner: selection.isOwner }).returning({ id: organizationAccess.id });
+    const [created] = await tx
+      .insert(organizationAccess)
+      .values({ userId: userId as string, organizationId, isOwner: selection.isOwner })
+      .returning({ id: organizationAccess.id });
     if (!created) throw new Error("Insert returned no row");
     if (!selection.isOwner && selection.roleIds.length > 0) {
       await tx.insert(organizationAccessRoles).values(selection.roleIds.map((roleId) => ({ accessId: created.id, roleId })));
     }
     await logActivity(
-      { subject: "organization", subjectId: organizationId, event: "updated", description: `Granted dashboard access to user ${userId} on organization #${organizationId}`, actorUserId, properties: { section: "access", userId, isOwner: selection.isOwner, roleIds: selection.roleIds } },
-      tx
+      {
+        subject: "organization",
+        subjectId: organizationId,
+        event: "updated",
+        description: `Granted dashboard access to user ${userId} on organization #${organizationId}`,
+        actorUserId,
+        properties: { section: "access", userId, isOwner: selection.isOwner, roleIds: selection.roleIds },
+      },
+      tx,
     );
   });
 
@@ -67,7 +87,14 @@ export type AccessEntryFieldErrors = Partial<Record<"role", string>>;
 export type AccessEntryResult = { ok: true } | { ok: false; fieldErrors: AccessEntryFieldErrors };
 
 /** `checkCanModify` is false for admin callers (always trusted, never blocked by assertCanModifyGrant), true for /dashboard callers. */
-export async function updateOrganizationAccessRolesEntry(organizationId: number, accessId: number, selection: AccessRoleSelection, actorIsOwner: boolean, checkCanModify: boolean, actorUserId: string): Promise<AccessEntryResult> {
+export async function updateOrganizationAccessRolesEntry(
+  organizationId: number,
+  accessId: number,
+  selection: AccessRoleSelection,
+  actorIsOwner: boolean,
+  checkCanModify: boolean,
+  actorUserId: string,
+): Promise<AccessEntryResult> {
   const fieldErrors: AccessEntryFieldErrors = {};
   const roleError = await assertRolesGrantable(organizationId, selection, actorIsOwner);
   if (roleError) fieldErrors.role = roleError;
@@ -105,7 +132,7 @@ export async function updateOrganizationAccessRolesEntry(organizationId: number,
         changes: existing.isOwner !== selection.isOwner ? { isOwner: { old: existing.isOwner, new: selection.isOwner } } : undefined,
         properties: { section: "access", userId: existing.userId, isOwner: selection.isOwner, roleIds: selection.roleIds },
       },
-      tx
+      tx,
     );
   });
 
@@ -114,7 +141,13 @@ export async function updateOrganizationAccessRolesEntry(organizationId: number,
 
 export type AccessActionResult = { ok: true } | { ok: false; error: string };
 
-export async function removeOrganizationAccessEntry(organizationId: number, accessId: number, actorIsOwner: boolean, checkCanModify: boolean, actorUserId: string): Promise<AccessActionResult> {
+export async function removeOrganizationAccessEntry(
+  organizationId: number,
+  accessId: number,
+  actorIsOwner: boolean,
+  checkCanModify: boolean,
+  actorUserId: string,
+): Promise<AccessActionResult> {
   const [existing] = await db
     .select({ id: organizationAccess.id, userId: organizationAccess.userId, isOwner: organizationAccess.isOwner })
     .from(organizationAccess)
@@ -134,8 +167,15 @@ export async function removeOrganizationAccessEntry(organizationId: number, acce
   await db.transaction(async (tx) => {
     await tx.delete(organizationAccess).where(eq(organizationAccess.id, accessId));
     await logActivity(
-      { subject: "organization", subjectId: organizationId, event: "updated", description: `Revoked dashboard access of user ${existing.userId} on organization #${organizationId}`, actorUserId, properties: { section: "access", userId: existing.userId, wasOwner: existing.isOwner } },
-      tx
+      {
+        subject: "organization",
+        subjectId: organizationId,
+        event: "updated",
+        description: `Revoked dashboard access of user ${existing.userId} on organization #${organizationId}`,
+        actorUserId,
+        properties: { section: "access", userId: existing.userId, wasOwner: existing.isOwner },
+      },
+      tx,
     );
   });
   return { ok: true };

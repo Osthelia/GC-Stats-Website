@@ -103,7 +103,16 @@ export function OrgProfileForm({ organization, canEdit }: { organization: AdminO
   function handleSave() {
     setErrors({});
     startTransition(async () => {
-      const result = await updateDashboardOrganizationProfile(organization.id, { name, slug, countryCode, secondaryCountryCode, bio, liquipediaLink, socials, tags });
+      const result = await updateDashboardOrganizationProfile(organization.id, {
+        name,
+        slug,
+        countryCode,
+        secondaryCountryCode,
+        bio,
+        liquipediaLink,
+        socials,
+        tags,
+      });
       if (!result.ok) {
         setErrors(result.fieldErrors);
         toast.error(t("save"));
@@ -155,7 +164,12 @@ export function OrgProfileForm({ organization, canEdit }: { organization: AdminO
             </div>
 
             <FormField label={t("fieldLiquipedia")} htmlFor="dashboard-org-liquipedia" error={err("liquipediaLink")}>
-              <Input id="dashboard-org-liquipedia" value={liquipediaLink} onChange={(e) => setLiquipediaLink(e.target.value)} aria-invalid={!!errors.liquipediaLink} />
+              <Input
+                id="dashboard-org-liquipedia"
+                value={liquipediaLink}
+                onChange={(e) => setLiquipediaLink(e.target.value)}
+                aria-invalid={!!errors.liquipediaLink}
+              />
             </FormField>
 
             <FormField label={t("fieldBio")} htmlFor="dashboard-org-bio" error={err("bio")}>

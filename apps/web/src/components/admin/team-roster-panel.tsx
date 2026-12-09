@@ -26,7 +26,13 @@ import { RosterLeftFields } from "@/components/admin/roster-left-fields";
 import { RosterSourceField } from "@/components/admin/roster-source-field";
 import { MemberSortSelect, sortMembers, type MemberSortKey } from "@/components/admin/member-sort-select";
 import { useRosterConflicts } from "@/components/admin/roster-conflict-dialog";
-import { addTeamRosterMember, updateRosterMemberEntry, deleteRosterMembership, type AddRosterMemberFieldErrors, type RosterEntryFieldErrors } from "@/actions/admin-teams";
+import {
+  addTeamRosterMember,
+  updateRosterMemberEntry,
+  deleteRosterMembership,
+  type AddRosterMemberFieldErrors,
+  type RosterEntryFieldErrors,
+} from "@/actions/admin-teams";
 import { ROSTER_ROLES, rosterRoleStyles, rosterRolesFor, roleHasLanes } from "@/lib/roster-roles";
 import { LanePicker } from "@/components/admin/lane-picker";
 import { gameHasLanes } from "@gc-stats/db/game";
@@ -46,7 +52,17 @@ const roleItemsFor = (t: ReturnType<typeof useTranslations>) => Object.fromEntri
  * role/joined_at/left_at (here also inactive_since) are real inputs on
  * every card, current or past, not just newly-added ones.
  */
-function RosterRow({ member, teamId, onSaved, onDeleted }: { member: AdminTeamRosterMember; teamId: number; onSaved: (updated: AdminTeamRosterMember) => void; onDeleted: (membershipId: number) => void }) {
+function RosterRow({
+  member,
+  teamId,
+  onSaved,
+  onDeleted,
+}: {
+  member: AdminTeamRosterMember;
+  teamId: number;
+  onSaved: (updated: AdminTeamRosterMember) => void;
+  onDeleted: (membershipId: number) => void;
+}) {
   const game = useGame();
   const t = useTranslations("admin.teams.edit");
   const [isPending, startTransition] = useTransition();
@@ -70,12 +86,35 @@ function RosterRow({ member, teamId, onSaved, onDeleted }: { member: AdminTeamRo
     const closeIds = hasLeft ? [] : await resolveConflicts(member.personId, member.handle, teamId, member.membershipId);
     if (!closeIds) return;
     startTransition(async () => {
-      const result = await updateRosterMemberEntry(game, member.membershipId, role, from, until, hasLeft, inactiveSince, joinSource, hasLeft ? leftSource : "", closeIds, lanes);
+      const result = await updateRosterMemberEntry(
+        game,
+        member.membershipId,
+        role,
+        from,
+        until,
+        hasLeft,
+        inactiveSince,
+        joinSource,
+        hasLeft ? leftSource : "",
+        closeIds,
+        lanes,
+      );
       if (!result.ok) {
         setFieldErrors(result.fieldErrors);
         return;
       }
-      onSaved({ ...member, role, since: from, until: until || null, hasLeft, isCurrent: !hasLeft, inactiveSince: inactiveSince || null, joinSource: joinSource.trim() || null, leftSource: hasLeft ? leftSource.trim() || null : null, lanes: roleHasLanes(role) ? lanes : [] });
+      onSaved({
+        ...member,
+        role,
+        since: from,
+        until: until || null,
+        hasLeft,
+        isCurrent: !hasLeft,
+        inactiveSince: inactiveSince || null,
+        joinSource: joinSource.trim() || null,
+        leftSource: hasLeft ? leftSource.trim() || null : null,
+        lanes: roleHasLanes(role) ? lanes : [],
+      });
       toast.success(t("rosterAddSubmit"));
     });
   }
@@ -104,7 +143,9 @@ function RosterRow({ member, teamId, onSaved, onDeleted }: { member: AdminTeamRo
       <div className={cn("h-1 w-full shrink-0", styles.bar)} />
       <div className="flex flex-1 flex-col gap-3 p-3">
         <div className="flex items-center gap-2.5">
-          <div className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-black", styles.badgeBg, styles.badgeText)}>{initial}</div>
+          <div className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-black", styles.badgeBg, styles.badgeText)}>
+            {initial}
+          </div>
           <div className="flex min-w-0 flex-col gap-0.5">
             <div className="flex min-w-0 items-center gap-1.5 truncate font-medium">
               <CountryFlag code={member.countryCode} secondaryCode={member.secondaryCountryCode} className="size-3.5 shrink-0" />
@@ -142,7 +183,9 @@ function RosterRow({ member, teamId, onSaved, onDeleted }: { member: AdminTeamRo
               </p>
             )}
           </div>
-          {gameHasLanes(game) && roleHasLanes(role) && <LanePicker lanes={lanes} onChange={setLanes} gameLanes={member.gameLanes} invalid={!!fieldErrors.lanes} />}
+          {gameHasLanes(game) && roleHasLanes(role) && (
+            <LanePicker lanes={lanes} onChange={setLanes} gameLanes={member.gameLanes} invalid={!!fieldErrors.lanes} />
+          )}
           <div className="grid grid-cols-2 gap-2">
             <div className="flex flex-col gap-1">
               <Label className="text-[11px] text-muted-foreground">
@@ -176,8 +219,22 @@ function RosterRow({ member, teamId, onSaved, onDeleted }: { member: AdminTeamRo
               </p>
             )}
           </div>
-          <RosterSourceField id={`roster-row-${member.membershipId}-join-source`} kind="join" value={joinSource} onChange={setJoinSource} error={fieldErrors.joinSource} />
-          {hasLeft && <RosterSourceField id={`roster-row-${member.membershipId}-left-source`} kind="left" value={leftSource} onChange={setLeftSource} error={fieldErrors.leftSource} />}
+          <RosterSourceField
+            id={`roster-row-${member.membershipId}-join-source`}
+            kind="join"
+            value={joinSource}
+            onChange={setJoinSource}
+            error={fieldErrors.joinSource}
+          />
+          {hasLeft && (
+            <RosterSourceField
+              id={`roster-row-${member.membershipId}-left-source`}
+              kind="left"
+              value={leftSource}
+              onChange={setLeftSource}
+              error={fieldErrors.leftSource}
+            />
+          )}
         </div>
 
         <div className="flex gap-2">
@@ -232,7 +289,20 @@ export function TeamRosterPanel({ teamId, initialMembers }: { teamId: number; in
     const closeIds = person && !hasLeft ? await resolveConflicts(person.id, person.handle, teamId) : [];
     if (!closeIds) return;
     startTransition(async () => {
-      const result = await addTeamRosterMember(game, teamId, person?.id ?? null, role, from, until, hasLeft, inactiveSince || null, joinSource, hasLeft ? leftSource : "", closeIds, lanes);
+      const result = await addTeamRosterMember(
+        game,
+        teamId,
+        person?.id ?? null,
+        role,
+        from,
+        until,
+        hasLeft,
+        inactiveSince || null,
+        joinSource,
+        hasLeft ? leftSource : "",
+        closeIds,
+        lanes,
+      );
       if (!result.ok) {
         setFieldErrors(result.fieldErrors);
         return;
@@ -377,7 +447,6 @@ export function TeamRosterPanel({ teamId, initialMembers }: { teamId: number; in
             </div>
           </div>
         )}
-
       </CardContent>
       {conflictDialog}
     </Card>

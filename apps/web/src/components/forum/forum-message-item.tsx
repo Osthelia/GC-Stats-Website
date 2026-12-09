@@ -18,7 +18,19 @@ import { UserBadges } from "@/components/user/user-badges";
 import type { ForumMessageView } from "@/lib/forum-data";
 import type { PickerEmote } from "@/lib/reactions";
 
-export async function ForumMessageItem({ message, canReport, canReply, pickerEmotes, isAuthenticated }: { message: ForumMessageView; canReport: boolean; canReply: boolean; pickerEmotes: PickerEmote[]; isAuthenticated: boolean }) {
+export async function ForumMessageItem({
+  message,
+  canReport,
+  canReply,
+  pickerEmotes,
+  isAuthenticated,
+}: {
+  message: ForumMessageView;
+  canReport: boolean;
+  canReply: boolean;
+  pickerEmotes: PickerEmote[];
+  isAuthenticated: boolean;
+}) {
   const t = await getTranslations("forum.message");
 
   return (
@@ -50,13 +62,21 @@ export async function ForumMessageItem({ message, canReport, canReply, pickerEmo
             href={`#message-${message.parentId}`}
             className="mb-2 flex flex-col gap-0.5 rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] px-3 py-1.5 transition-colors hover:border-neutral-700"
           >
-            <span className="text-[11.5px] font-medium text-[#e4ae22]">{t("replyingTo", { username: message.parentAuthorUsername ?? t("deletedAccount") })}</span>
+            <span className="text-[11.5px] font-medium text-[#e4ae22]">
+              {t("replyingTo", { username: message.parentAuthorUsername ?? t("deletedAccount") })}
+            </span>
             {message.parentPreview && <span className="truncate text-[12.5px] text-neutral-500">{message.parentPreview}</span>}
           </a>
         )}
 
         <ForumMessageBody body={message.body} emotes={pickerEmotes} />
-        <ReactionBar reactableType="forum_message" reactableId={message.id} initialReactions={message.reactions} pickerEmotes={pickerEmotes} isAuthenticated={isAuthenticated} />
+        <ReactionBar
+          reactableType="forum_message"
+          reactableId={message.id}
+          initialReactions={message.reactions}
+          pickerEmotes={pickerEmotes}
+          isAuthenticated={isAuthenticated}
+        />
       </div>
     </div>
   );

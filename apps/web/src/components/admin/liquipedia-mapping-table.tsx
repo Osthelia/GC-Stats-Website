@@ -89,14 +89,14 @@ export function LiquipediaMappingTable({
                 className={cn(
                   "border-t transition-colors select-none active:brightness-125",
                   canManage && "cursor-pointer",
-                  row.checked ? "bg-emerald-500/10 hover:bg-emerald-500/15" : "bg-red-500/10 hover:bg-red-500/15"
+                  row.checked ? "bg-emerald-500/10 hover:bg-emerald-500/15" : "bg-red-500/10 hover:bg-red-500/15",
                 )}
               >
                 <td className="px-3 py-2 align-top">
                   <span
                     className={cn(
                       "mt-1.5 flex size-4 items-center justify-center rounded border",
-                      row.checked ? "border-emerald-500 bg-emerald-500 text-white" : "border-red-500/70 text-red-400"
+                      row.checked ? "border-emerald-500 bg-emerald-500 text-white" : "border-red-500/70 text-red-400",
                     )}
                     aria-label={row.checked ? t("rowChecked") : t("rowUnchecked")}
                   >

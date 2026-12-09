@@ -35,7 +35,10 @@ async function requireUserId(): Promise<string> {
 type FanTeamIds = Record<GameSlug, { teamId: number | null; teamTag: string }>;
 
 async function getUserFanTeamIds(userId: string): Promise<FanTeamIds> {
-  const select = GAMES.map((game) => sql`${sql.identifier(FAN_TEAM_COLUMNS[game].team)} as ${sql.identifier(`${game}_team`)}, ${sql.identifier(FAN_TEAM_COLUMNS[game].tag)} as ${sql.identifier(`${game}_tag`)}`);
+  const select = GAMES.map(
+    (game) =>
+      sql`${sql.identifier(FAN_TEAM_COLUMNS[game].team)} as ${sql.identifier(`${game}_team`)}, ${sql.identifier(FAN_TEAM_COLUMNS[game].tag)} as ${sql.identifier(`${game}_tag`)}`,
+  );
   const result = await db.execute<Record<string, string | number | null>>(sql`select ${sql.join(select, sql`, `)} from users where id = ${userId} limit 1`);
   const row = result.rows[0];
   const ids = {} as FanTeamIds;
@@ -64,7 +67,11 @@ export type MyProfile = {
 async function loadFanTeam(game: GameSlug, teamId: number | null, teamTag: string): Promise<MyFanTeam> {
   if (teamId === null) return { team: null, teamTag: "" };
   const { teams } = gameTables(game);
-  const [row] = await db.select({ id: teams.id, name: teams.name, countryCode: teams.countryCode, tags: teams.tags }).from(teams).where(eq(teams.id, teamId)).limit(1);
+  const [row] = await db
+    .select({ id: teams.id, name: teams.name, countryCode: teams.countryCode, tags: teams.tags })
+    .from(teams)
+    .where(eq(teams.id, teamId))
+    .limit(1);
   if (!row) return { team: null, teamTag: "" };
   return { team: { id: row.id, name: row.name, countryCode: row.countryCode, tags: (row.tags as string[] | null) ?? [] }, teamTag };
 }
@@ -84,7 +91,9 @@ export async function getMyProfile(): Promise<MyProfile> {
   if (!row) throw new Error("User not found");
 
   // The fan team of a game visitors can't see yet is kept but not shown.
-  const loaded = await Promise.all(GAMES.map((game) => (isGamePublic(game) ? loadFanTeam(game, fanIds[game].teamId, fanIds[game].teamTag) : { team: null, teamTag: "" })));
+  const loaded = await Promise.all(
+    GAMES.map((game) => (isGamePublic(game) ? loadFanTeam(game, fanIds[game].teamId, fanIds[game].teamTag) : { team: null, teamTag: "" })),
+  );
   const fanTeams = {} as Record<GameSlug, MyFanTeam>;
   GAMES.forEach((game, index) => {
     fanTeams[game] = loaded[index]!;
@@ -125,7 +134,11 @@ export async function updateMyProfile(input: UserProfileInput): Promise<UpdatePr
     const pick = input.fanTeams[game] ?? { teamId: null, teamTag: "" };
     picks[game] = { teamId: null, teamTag: null };
     if (pick.teamId === null) continue;
-    const [team] = await db.select({ id: teams.id, tags: teams.tags }).from(teams).where(and(eq(teams.id, pick.teamId), visibleTeam(game))).limit(1);
+    const [team] = await db
+      .select({ id: teams.id, tags: teams.tags })
+      .from(teams)
+      .where(and(eq(teams.id, pick.teamId), visibleTeam(game)))
+      .limit(1);
     if (!team) {
       fieldErrors[`teamTag.${game}`] = "invalidTeam";
       continue;
@@ -138,14 +151,23 @@ export async function updateMyProfile(input: UserProfileInput): Promise<UpdatePr
   }
 
   if (!fieldErrors.username) {
-    const [collision] = await db.select({ id: users.id }).from(users).where(and(eq(users.username, username), ne(users.id, userId))).limit(1);
+    const [collision] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(and(eq(users.username, username), ne(users.id, userId)))
+      .limit(1);
     if (collision) fieldErrors.username = "taken";
   }
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
   const [current, currentFan] = await Promise.all([
-    db.select({ name: users.name, username: users.username, pronouns: users.pronouns, bio: users.bio, socials: users.socials }).from(users).where(eq(users.id, userId)).limit(1).then((r) => r[0]),
+    db
+      .select({ name: users.name, username: users.username, pronouns: users.pronouns, bio: users.bio, socials: users.socials })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1)
+      .then((r) => r[0]),
     getUserFanTeamIds(userId),
   ]);
 
@@ -159,15 +181,32 @@ export async function updateMyProfile(input: UserProfileInput): Promise<UpdatePr
   }
 
   await db.transaction(async (tx) => {
-    await tx.update(users).set({ name, username, pronouns, bio: bio || null, socials }).where(eq(users.id, userId));
+    await tx
+      .update(users)
+      .set({ name, username, pronouns, bio: bio || null, socials })
+      .where(eq(users.id, userId));
     for (const game of shown) {
       const columns = FAN_TEAM_COLUMNS[game];
-      await tx.execute(sql`update users set ${sql.identifier(columns.team)} = ${picks[game].teamId}, ${sql.identifier(columns.tag)} = ${picks[game].teamTag} where id = ${userId}`);
+      await tx.execute(
+        sql`update users set ${sql.identifier(columns.team)} = ${picks[game].teamId}, ${sql.identifier(columns.tag)} = ${picks[game].teamTag} where id = ${userId}`,
+      );
     }
 
     const changes = diffChanges({ ...current, ...fanBefore }, { name, username, pronouns, bio: bio || null, socials, ...fanAfter });
     if (Object.keys(changes).length > 0) {
-      await logActivity({ subject: "user", subjectId: userId, logName: "moderation", event: "updated", description: `Updated profile of user ${username}`, actorUserId: userId, changes, properties: { section: "profile" } }, tx);
+      await logActivity(
+        {
+          subject: "user",
+          subjectId: userId,
+          logName: "moderation",
+          event: "updated",
+          description: `Updated profile of user ${username}`,
+          actorUserId: userId,
+          changes,
+          properties: { section: "profile" },
+        },
+        tx,
+      );
     }
   });
 

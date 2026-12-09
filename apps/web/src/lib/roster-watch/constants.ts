@@ -12,12 +12,35 @@ export const VERDICTS = ["roster", "not_roster", "unsure"] as const;
 export type Verdict = (typeof VERDICTS)[number];
 
 export const ROSTER_TOPICS = ["roster_join", "roster_leave", "roster_bench", "staff_change"] as const;
-export const NON_ROSTER_TOPICS = ["match_promo", "match_result", "highlight", "sponsor", "merch", "giveaway", "stream", "content", "community", "noise", "wrong_game"] as const;
+export const NON_ROSTER_TOPICS = [
+  "match_promo",
+  "match_result",
+  "highlight",
+  "sponsor",
+  "merch",
+  "giveaway",
+  "stream",
+  "content",
+  "community",
+  "noise",
+  "wrong_game",
+] as const;
 export const TOPICS = [...ROSTER_TOPICS, "tryouts", ...NON_ROSTER_TOPICS, "other"] as const;
 export type Topic = (typeof TOPICS)[number];
 
 /** Topics an admin can pick when a tweet is not about the roster, "not_enough_info" is for tweets too vague to be sorted. */
-export const REVIEW_TOPICS = ["not_enough_info", "wrong_game", "match_promo", "match_result", "highlight", "sponsor", "merch", "giveaway", "content", "other"] as const;
+export const REVIEW_TOPICS = [
+  "not_enough_info",
+  "wrong_game",
+  "match_promo",
+  "match_result",
+  "highlight",
+  "sponsor",
+  "merch",
+  "giveaway",
+  "content",
+  "other",
+] as const;
 export type ReviewTopic = (typeof REVIEW_TOPICS)[number];
 
 export const STAGES = ["excluded", "classified", "error"] as const;

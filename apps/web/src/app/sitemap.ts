@@ -84,10 +84,19 @@ async function gameEntries(game: GameSlug, localize: Localize): Promise<Metadata
   return [
     ...GAME_STATIC_PATHS.map(({ path, priority, changeFrequency }) => ({ ...localize(`/${game}${path}`), priority, changeFrequency })),
     ...tournamentRows.flatMap((t) =>
-      TOURNAMENT_TABS.map((tab) => ({ ...localize(`/${game}/tournaments/${t.id}/${slugify(t.name)}${tab}`), priority: 0.9, changeFrequency: "weekly" as const })),
+      TOURNAMENT_TABS.map((tab) => ({
+        ...localize(`/${game}/tournaments/${t.id}/${slugify(t.name)}${tab}`),
+        priority: 0.9,
+        changeFrequency: "weekly" as const,
+      })),
     ),
     ...teamRows.map((t) => ({ ...localize(`/${game}/team/${t.id}/${slugify(t.name)}`), priority: 0.6, changeFrequency: "weekly" as const })),
-    ...newsRows.map((n) => ({ ...localize(`/${game}/news/${n.slug}`), priority: 0.7, changeFrequency: "monthly" as const, lastModified: n.publishedAt ?? undefined })),
+    ...newsRows.map((n) => ({
+      ...localize(`/${game}/news/${n.slug}`),
+      priority: 0.7,
+      changeFrequency: "monthly" as const,
+      lastModified: n.publishedAt ?? undefined,
+    })),
   ];
 }
 

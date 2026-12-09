@@ -10,10 +10,17 @@
  */
 
 import { and, desc, eq, ilike } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { organizations, gameTables } from "@gc-stats/db";
 import { isNewsPublishedCondition } from "@/lib/news-publish-condition";
-import { getOrganizationMembers, getOrganizationStreamChannels, getOrganizationVods, type OrganizationMember, type OrganizationStreamChannel, type OrganizationVod } from "@/lib/organization-page-data";
+import {
+  getOrganizationMembers,
+  getOrganizationStreamChannels,
+  getOrganizationVods,
+  type OrganizationMember,
+  type OrganizationStreamChannel,
+  type OrganizationVod,
+} from "@/lib/organization-page-data";
 import { escapeLike } from "../../v1/params";
 import { getThemedLogoUrls, type ApiThemedLogoUrls } from "../../v1/logo-response";
 import type { ApiPressEntry } from "./teams";
@@ -67,7 +74,13 @@ async function getOrganizationPressV2(game: GameSlug, organizationId: number, or
     .orderBy(desc(news.publishedAt))
     .limit(limit);
 
-  return rows.map((r) => ({ title: r.title, slug: r.slug, publisher: organizationName, published_at: r.publishedAt ? r.publishedAt.toISOString() : null, lang: r.lang }));
+  return rows.map((r) => ({
+    title: r.title,
+    slug: r.slug,
+    publisher: organizationName,
+    published_at: r.publishedAt ? r.publishedAt.toISOString() : null,
+    lang: r.lang,
+  }));
 }
 
 export type ApiOrganizationFullResponseV2 = {

@@ -56,7 +56,14 @@ export default async function AdminTournamentDetailPage({ params }: { params: Pr
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
           <TournamentStagesOverview tournamentId={id} stages={stages} />
-          <EntityLogoPanel namespace="admin.tournaments.logo" entityType="tournament" entityId={id} displayName={tournament.name} entries={logos} canEdit={canManage} />
+          <EntityLogoPanel
+            namespace="admin.tournaments.logo"
+            entityType="tournament"
+            entityId={id}
+            displayName={tournament.name}
+            entries={logos}
+            canEdit={canManage}
+          />
         </div>
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
           <Link href={`/admin/tournaments/${id}/veto`} className={buttonVariants({ variant: "outline" })}>

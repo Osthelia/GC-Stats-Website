@@ -17,20 +17,26 @@ import { users } from "./auth";
 
 // One identity per person, shared by every game. What only concerns a game (active/ghost flags,
 // Liquipedia page, Riot ids) lives in that game's `*_person_profiles`, see game-tables.ts.
-export const sharedPeople = pgTable("people", {
-  id: bigserial("id", { mode: "number" }).primaryKey(),
-  handle: text("handle").notNull(),
-  aliases: jsonb("aliases"),
-  firstName: text("first_name"),
-  lastName: text("last_name"),
-  countryCode: char("country_code", { length: 3 }),
-  secondaryCountryCode: char("secondary_country_code", { length: 3 }),
-  pronouns: smallint("pronouns"),
-  birthDate: date("birth_date"),
-  bio: text("bio"),
-  socials: jsonb("socials").notNull().default({}),
-  userId: text("user_id").unique().references(() => users.id, { onDelete: "set null" }),
-}, (t) => [index("people_handle_lower_idx").on(sql`lower(${t.handle})`)]);
+export const sharedPeople = pgTable(
+  "people",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    handle: text("handle").notNull(),
+    aliases: jsonb("aliases"),
+    firstName: text("first_name"),
+    lastName: text("last_name"),
+    countryCode: char("country_code", { length: 3 }),
+    secondaryCountryCode: char("secondary_country_code", { length: 3 }),
+    pronouns: smallint("pronouns"),
+    birthDate: date("birth_date"),
+    bio: text("bio"),
+    socials: jsonb("socials").notNull().default({}),
+    userId: text("user_id")
+      .unique()
+      .references(() => users.id, { onDelete: "set null" }),
+  },
+  (t) => [index("people_handle_lower_idx").on(sql`lower(${t.handle})`)],
+);
 
 export const organizations = pgTable("organizations", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
@@ -61,10 +67,12 @@ export const organizationRoles = pgTable(
   "organization_roles",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
-    organizationId: bigint("organization_id", { mode: "number" }).notNull().references(() => organizations.id, { onDelete: "cascade" }),
+    organizationId: bigint("organization_id", { mode: "number" })
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
   },
-  (t) => [unique("organization_roles_org_name_unique").on(t.organizationId, t.name)]
+  (t) => [unique("organization_roles_org_name_unique").on(t.organizationId, t.name)],
 );
 
 // Who can actually sign in and use /dashboard for this organization — keyed
@@ -81,11 +89,15 @@ export const organizationAccess = pgTable(
   "organization_access",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
-    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-    organizationId: bigint("organization_id", { mode: "number" }).notNull().references(() => organizations.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    organizationId: bigint("organization_id", { mode: "number" })
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
     isOwner: boolean("is_owner").notNull().default(false),
   },
-  (t) => [unique("organization_access_user_org_unique").on(t.userId, t.organizationId)]
+  (t) => [unique("organization_access_user_org_unique").on(t.userId, t.organizationId)],
 );
 
 // One row per extra role a non-owner organization_access grant holds — see
@@ -95,10 +107,14 @@ export const organizationAccessRoles = pgTable(
   "organization_access_roles",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
-    accessId: bigint("access_id", { mode: "number" }).notNull().references(() => organizationAccess.id, { onDelete: "cascade" }),
-    roleId: bigint("role_id", { mode: "number" }).notNull().references(() => organizationRoles.id, { onDelete: "cascade" }),
+    accessId: bigint("access_id", { mode: "number" })
+      .notNull()
+      .references(() => organizationAccess.id, { onDelete: "cascade" }),
+    roleId: bigint("role_id", { mode: "number" })
+      .notNull()
+      .references(() => organizationRoles.id, { onDelete: "cascade" }),
   },
-  (t) => [unique("organization_access_roles_unique").on(t.accessId, t.roleId)]
+  (t) => [unique("organization_access_roles_unique").on(t.accessId, t.roleId)],
 );
 
 // What one organization_roles row grants on /dashboard for its organization
@@ -109,10 +125,12 @@ export const organizationRolePermissions = pgTable(
   "organization_role_permissions",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
-    roleId: bigint("role_id", { mode: "number" }).notNull().references(() => organizationRoles.id, { onDelete: "cascade" }),
+    roleId: bigint("role_id", { mode: "number" })
+      .notNull()
+      .references(() => organizationRoles.id, { onDelete: "cascade" }),
     permission: text("permission").notNull(),
   },
-  (t) => [unique("organization_role_permissions_unique").on(t.roleId, t.permission)]
+  (t) => [unique("organization_role_permissions_unique").on(t.roleId, t.permission)],
 );
 
 // Opt-in link from a public roster role (organization_memberships.role) to a
@@ -127,26 +145,30 @@ export const organizationMemberRoleLinks = pgTable(
   "organization_member_role_links",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
-    organizationId: bigint("organization_id", { mode: "number" }).notNull().references(() => organizations.id, { onDelete: "cascade" }),
+    organizationId: bigint("organization_id", { mode: "number" })
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
     memberRole: text("member_role").notNull(), // one of ORGANIZATION_MEMBER_ROLES
     // NULL = the immutable 'owner' sentinel, same convention as organization_access.role_id.
     permissionRoleId: bigint("permission_role_id", { mode: "number" }).references(() => organizationRoles.id),
   },
-  (t) => [unique("organization_member_role_links_org_role_unique").on(t.organizationId, t.memberRole)]
+  (t) => [unique("organization_member_role_links_org_role_unique").on(t.organizationId, t.memberRole)],
 );
 
 // Polymorphic logo/photo history (Team, Person, Tournament, NewsAuthor,
 // NewsPublisher) - kept as type+id discriminant without a DB-level FK,
 // consistent with DATABASES.MD Â§6's default for peripheral polymorphism.
-export const logos = pgTable("logos", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  entityType: text("entity_type").notNull(), // 'team' | 'person' | 'tournament' | 'news_author' | 'news_publisher'
-  entityId: bigint("entity_id", { mode: "number" }).notNull(),
-  // Game of a team, person or tournament logo; null for global entities (news authors, publishers).
-  game: text("game"),
-  period: tstzrange("period").notNull(),
-  theme: text("theme"), // 'light' | 'dark' | null = theme-agnostic
-  isVisible: boolean("is_visible").notNull().default(true),
-}, (t) => [
-  index("logos_entity_idx").on(t.game, t.entityType, t.entityId),
-]);
+export const logos = pgTable(
+  "logos",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    entityType: text("entity_type").notNull(), // 'team' | 'person' | 'tournament' | 'news_author' | 'news_publisher'
+    entityId: bigint("entity_id", { mode: "number" }).notNull(),
+    // Game of a team, person or tournament logo; null for global entities (news authors, publishers).
+    game: text("game"),
+    period: tstzrange("period").notNull(),
+    theme: text("theme"), // 'light' | 'dark' | null = theme-agnostic
+    isVisible: boolean("is_visible").notNull().default(true),
+  },
+  (t) => [index("logos_entity_idx").on(t.game, t.entityType, t.entityId)],
+);

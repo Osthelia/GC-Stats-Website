@@ -51,7 +51,9 @@ function validateText(value: unknown, bounds: { min: number; max: number }): Pub
 }
 
 /** Name and usage of a public key, as created by its owner or edited by an admin. */
-export function validatePublicApiKeyFields(input: Record<PublicApiKeyField, unknown>): { ok: true; value: Record<PublicApiKeyField, string> } | { ok: false; fieldErrors: PublicApiKeyFieldErrors } {
+export function validatePublicApiKeyFields(
+  input: Record<PublicApiKeyField, unknown>,
+): { ok: true; value: Record<PublicApiKeyField, string> } | { ok: false; fieldErrors: PublicApiKeyFieldErrors } {
   const fieldErrors: PublicApiKeyFieldErrors = {};
   for (const field of Object.keys(PUBLIC_API_KEY_FIELD_LIMITS) as PublicApiKeyField[]) {
     const error = validateText(input[field], PUBLIC_API_KEY_FIELD_LIMITS[field]);

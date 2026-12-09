@@ -22,7 +22,10 @@ export async function ForumPostGate({ status, children }: { status: ForumPostSta
     return (
       <div className="rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-6 text-center">
         <p className="mb-3 text-[14.5px] text-neutral-300">{t("guest")}</p>
-        <Link href="/login" className="inline-block rounded-[9px] bg-[#e4ae22] px-5 py-2.5 text-[14px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]">
+        <Link
+          href="/login"
+          className="inline-block rounded-[9px] bg-[#e4ae22] px-5 py-2.5 text-[14px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]"
+        >
           {t("guestLogin")}
         </Link>
       </div>
@@ -48,7 +51,10 @@ export async function ForumPostGate({ status, children }: { status: ForumPostSta
   return (
     <div className="rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-6 text-center">
       <p className="mb-3 text-[14.5px] text-neutral-300">{t("rulesNotAccepted")}</p>
-      <Link href="/forum/rules" className="inline-block rounded-[9px] bg-[#e4ae22] px-5 py-2.5 text-[14px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]">
+      <Link
+        href="/forum/rules"
+        className="inline-block rounded-[9px] bg-[#e4ae22] px-5 py-2.5 text-[14px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]"
+      >
         {t("rulesNotAcceptedCta")}
       </Link>
     </div>

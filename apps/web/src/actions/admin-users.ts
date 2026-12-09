@@ -66,7 +66,17 @@ export async function updateUserGlobalRoles(targetUserId: string, roleIds: numbe
     }
     const changes = diffChanges({ roleIds: previousRoles.map((r) => r.roleId).sort((a, b) => a - b) }, { roleIds: [...uniqueRoleIds].sort((a, b) => a - b) });
     if (Object.keys(changes).length > 0) {
-      await logAccountActivity({ userId: targetUserId, actorUserId: actorId, event: "updated", description: game === null ? "Global roles updated" : `Roles updated for ${game}`, changes, properties: { section: "roles", game } }, tx);
+      await logAccountActivity(
+        {
+          userId: targetUserId,
+          actorUserId: actorId,
+          event: "updated",
+          description: game === null ? "Global roles updated" : `Roles updated for ${game}`,
+          changes,
+          properties: { section: "roles", game },
+        },
+        tx,
+      );
     }
   });
 

@@ -26,7 +26,9 @@ export function WidgetCreditToggle({ checked, onChange }: { checked: boolean; on
           checked ? "border-[#e4ae22] bg-[#e4ae22]/10 text-neutral-50" : "border-neutral-700 bg-[var(--gcs-surface-2)] text-neutral-400 hover:bg-white/5"
         }`}
       >
-        <span className={`flex size-4 flex-none items-center justify-center rounded border ${checked ? "border-[#e4ae22] bg-[#e4ae22] text-[#0e0e0e]" : "border-neutral-600"}`}>
+        <span
+          className={`flex size-4 flex-none items-center justify-center rounded border ${checked ? "border-[#e4ae22] bg-[#e4ae22] text-[#0e0e0e]" : "border-neutral-600"}`}
+        >
           {checked && <Check className="size-3" strokeWidth={3} />}
         </span>
         {t("credit")}

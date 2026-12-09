@@ -52,7 +52,8 @@ export async function approveAuthorization(params: AuthorizeParams): Promise<Aut
   const client = await resolveOAuthClient(params.clientId);
   if (!client || !client.redirectUris.includes(params.redirectUri)) return { error: "invalid_request" };
   if (!Array.isArray(params.scopes) || params.scopes.some((s) => !client.allowedScopes.includes(s))) return { error: "invalid_request" };
-  if (typeof params.codeChallenge !== "string" || !isValidCodeChallenge(params.codeChallenge) || params.codeChallengeMethod !== "S256") return { error: "invalid_request" };
+  if (typeof params.codeChallenge !== "string" || !isValidCodeChallenge(params.codeChallenge) || params.codeChallengeMethod !== "S256")
+    return { error: "invalid_request" };
   if (params.state !== null && typeof params.state !== "string") return { error: "invalid_request" };
 
   const [existingConsent] = await db

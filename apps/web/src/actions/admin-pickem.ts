@@ -40,7 +40,11 @@ async function hasPicksOfMode(game: GameSlug, stageId: number, mode: GroupPickMo
     .from(matches)
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
     .where(and(eq(stageContainers.stageId, stageId), eq(stageContainers.containerType, "group")));
-  const [row] = await db.select({ id: pickemMatchPicks.id }).from(pickemMatchPicks).where(and(eq(pickemMatchPicks.stageId, stageId), inArray(pickemMatchPicks.matchId, groupMatchIds))).limit(1);
+  const [row] = await db
+    .select({ id: pickemMatchPicks.id })
+    .from(pickemMatchPicks)
+    .where(and(eq(pickemMatchPicks.stageId, stageId), inArray(pickemMatchPicks.matchId, groupMatchIds)))
+    .limit(1);
   return !!row;
 }
 export type StagePickemSettingsResult = { ok: true } | { ok: false; fieldErrors: StagePickemSettingsFieldErrors };
@@ -58,7 +62,11 @@ export async function updateStagePickemSettings(game: GameSlug, stageId: number,
 
   if (!GROUP_PICK_MODES.includes(input.groupPickMode)) return { ok: false, fieldErrors: { groupPickMode: "invalid" } };
 
-  const [current] = await db.select({ groupPickMode: pickemStageSettings.groupPickMode }).from(pickemStageSettings).where(eq(pickemStageSettings.stageId, stageId)).limit(1);
+  const [current] = await db
+    .select({ groupPickMode: pickemStageSettings.groupPickMode })
+    .from(pickemStageSettings)
+    .where(eq(pickemStageSettings.stageId, stageId))
+    .limit(1);
   const currentMode = current?.groupPickMode ?? "standings";
   // The field is only shown for stages with groups, any other stage keeps its mode.
   const [groupContainer] = await db

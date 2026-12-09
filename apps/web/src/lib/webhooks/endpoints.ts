@@ -12,7 +12,14 @@
 import { asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { valorantTables, webhookDeliveries, webhookEndpoints } from "@gc-stats/db";
-import { isWebhookEvent, type WebhookDeliveryStatus, type WebhookDeliveryView, type WebhookEndpointView, type WebhookKind, type WebhookOfficialFilter } from "./shared";
+import {
+  isWebhookEvent,
+  type WebhookDeliveryStatus,
+  type WebhookDeliveryView,
+  type WebhookEndpointView,
+  type WebhookKind,
+  type WebhookOfficialFilter,
+} from "./shared";
 
 const RECENT_DELIVERIES = 30;
 
@@ -59,11 +66,18 @@ export async function listRecentWebhookDeliveries(apiKeyId: number): Promise<Web
     .where(eq(webhookEndpoints.apiKeyId, apiKeyId))
     .orderBy(desc(webhookDeliveries.id))
     .limit(RECENT_DELIVERIES);
-  return rows.map((r) => ({ ...r, status: r.status as WebhookDeliveryStatus, createdAt: r.createdAt.toISOString(), deliveredAt: r.deliveredAt?.toISOString() ?? null }));
+  return rows.map((r) => ({
+    ...r,
+    status: r.status as WebhookDeliveryStatus,
+    createdAt: r.createdAt.toISOString(),
+    deliveredAt: r.deliveredAt?.toISOString() ?? null,
+  }));
 }
 
 /** Regions of the public tournaments, the choices of the region filter. */
 export async function listWebhookRegions(): Promise<string[]> {
-  const result = await db.execute<{ region: string }>(sql`select distinct region from val_tournaments where active and not is_ghost and region is not null and region <> '' order by region`);
+  const result = await db.execute<{ region: string }>(
+    sql`select distinct region from val_tournaments where active and not is_ghost and region is not null and region <> '' order by region`,
+  );
   return result.rows.map((r) => r.region);
 }

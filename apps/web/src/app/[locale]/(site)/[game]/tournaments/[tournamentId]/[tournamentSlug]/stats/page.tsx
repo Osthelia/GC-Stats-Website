@@ -75,7 +75,10 @@ export default async function TournamentStatsPage({
   // Grouping is a Valorant feature (by agent, role, team or country); the League table is always flat.
   const groupBy = parseStatsGroupBy(sp);
 
-  const [stats, t] = await Promise.all([league ? loadLeagueStats(game, id, leagueFilters) : loadValorantStats(game, id, filters), getTranslations("tournamentPage")]);
+  const [stats, t] = await Promise.all([
+    league ? loadLeagueStats(game, id, leagueFilters) : loadValorantStats(game, id, filters),
+    getTranslations("tournamentPage"),
+  ]);
   const { players, agentOptions, mapOptions, weaponColumns } = stats;
   const set = STAT_COLUMN_SETS[stats.columnSet];
 
@@ -94,7 +97,12 @@ export default async function TournamentStatsPage({
     noDataLabel: t("statsNoData"),
     identityColumnLabel: t("statsIdentityColumn"),
     players,
-    roleLabels: { duelist: t("statsRole.duelist"), initiator: t("statsRole.initiator"), controller: t("statsRole.controller"), sentinel: t("statsRole.sentinel") },
+    roleLabels: {
+      duelist: t("statsRole.duelist"),
+      initiator: t("statsRole.initiator"),
+      controller: t("statsRole.controller"),
+      sentinel: t("statsRole.sentinel"),
+    },
     ungroupedLabel: t("statsGroupUnknown"),
     agentOptions: agentOptions.map((a) => a.value),
     agentLabel: t(set.labels.agentColumn),
@@ -126,7 +134,12 @@ export default async function TournamentStatsPage({
             filters={leagueFilters}
             patch={{ label: t("statsFilterPatch"), defaultLabel: t("statsFilterPatchAll"), options: stats.patches.map((p) => ({ value: p, label: p })) }}
             role={{ label: t(set.labels.mapFilter), defaultLabel: t(set.labels.mapFilterAll), options: mapOptions }}
-            champion={{ label: t(set.labels.agentFilter), defaultLabel: t(set.labels.agentFilterAll), options: agentOptions, search: { placeholder: t("statsFilterChampionSearch"), noResult: t("statsFilterChampionNoResult") } }}
+            champion={{
+              label: t(set.labels.agentFilter),
+              defaultLabel: t(set.labels.agentFilterAll),
+              options: agentOptions,
+              search: { placeholder: t("statsFilterChampionSearch"), noResult: t("statsFilterChampionNoResult") },
+            }}
           />
         ) : (
           <StatsFilterBar
@@ -181,8 +194,15 @@ type StatsPlayerMeta = {
   logoUrlLight: string | null;
 };
 
-async function statsPlayers(game: GameSlug, rows: { groupKey: string }[], playerMeta: Map<number, StatsPlayerMeta>): Promise<Record<string, TournamentStatsPlayer>> {
-  const people = await getPeopleHandles(game, rows.map((r) => Number(r.groupKey)));
+async function statsPlayers(
+  game: GameSlug,
+  rows: { groupKey: string }[],
+  playerMeta: Map<number, StatsPlayerMeta>,
+): Promise<Record<string, TournamentStatsPlayer>> {
+  const people = await getPeopleHandles(
+    game,
+    rows.map((r) => Number(r.groupKey)),
+  );
   const players: Record<string, TournamentStatsPlayer> = {};
   for (const row of rows) {
     const personId = Number(row.groupKey);

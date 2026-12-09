@@ -76,13 +76,32 @@ export async function updateMyAuthorProfile(input: AuthorProfileInput): Promise<
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
-  const [current] = await db.select({ name: newsAuthors.name, slug: newsAuthors.slug, bio: newsAuthors.bio }).from(newsAuthors).where(eq(newsAuthors.id, authorId)).limit(1);
+  const [current] = await db
+    .select({ name: newsAuthors.name, slug: newsAuthors.slug, bio: newsAuthors.bio })
+    .from(newsAuthors)
+    .where(eq(newsAuthors.id, authorId))
+    .limit(1);
 
   await db.transaction(async (tx) => {
-    await tx.update(newsAuthors).set({ name, slug, bio: bio || null }).where(eq(newsAuthors.id, authorId));
+    await tx
+      .update(newsAuthors)
+      .set({ name, slug, bio: bio || null })
+      .where(eq(newsAuthors.id, authorId));
     const changes = diffChanges(current ?? {}, { name, slug, bio: bio || null });
     if (Object.keys(changes).length > 0) {
-      await logActivity({ subject: "author", subjectId: authorId, logName: "moderation", event: "updated", description: `Updated author profile #${authorId} (${name})`, actorUserId: userId, changes, properties: { section: "profile" } }, tx);
+      await logActivity(
+        {
+          subject: "author",
+          subjectId: authorId,
+          logName: "moderation",
+          event: "updated",
+          description: `Updated author profile #${authorId} (${name})`,
+          actorUserId: userId,
+          changes,
+          properties: { section: "profile" },
+        },
+        tx,
+      );
     }
   });
 
@@ -108,12 +127,31 @@ export async function uploadMyAuthorLogo(formData: FormData): Promise<UploadAuth
 
   try {
     await db.transaction(async (tx) => {
-      const openExisting = await tx.select({ id: logos.id, period: logos.period }).from(logos).where(and(eq(logos.entityType, "news-author"), eq(logos.entityId, authorId)));
+      const openExisting = await tx
+        .select({ id: logos.id, period: logos.period })
+        .from(logos)
+        .where(and(eq(logos.entityType, "news-author"), eq(logos.entityId, authorId)));
       for (const row of openExisting) {
-        await tx.update(logos).set({ period: closeRange(row.period, today) }).where(eq(logos.id, row.id));
+        await tx
+          .update(logos)
+          .set({ period: closeRange(row.period, today) })
+          .where(eq(logos.id, row.id));
       }
-      await tx.insert(logos).values({ id: stored.id, entityType: "news-author", entityId: authorId, period: openRangeFrom(today), theme: null, isVisible: true });
-      await logActivity({ subject: "author", subjectId: authorId, logName: "moderation", event: "updated", description: `Replaced logo of author profile #${authorId}`, actorUserId: userId, properties: { section: "logo", logoId: stored.id } }, tx);
+      await tx
+        .insert(logos)
+        .values({ id: stored.id, entityType: "news-author", entityId: authorId, period: openRangeFrom(today), theme: null, isVisible: true });
+      await logActivity(
+        {
+          subject: "author",
+          subjectId: authorId,
+          logName: "moderation",
+          event: "updated",
+          description: `Replaced logo of author profile #${authorId}`,
+          actorUserId: userId,
+          properties: { section: "logo", logoId: stored.id },
+        },
+        tx,
+      );
     });
   } catch (error) {
     await deleteLogoFiles("news-author", stored.id).catch(() => {});
@@ -126,12 +164,27 @@ export async function uploadMyAuthorLogo(formData: FormData): Promise<UploadAuth
 export async function deleteMyAuthorLogo(logoId: string): Promise<{ ok: true } | { ok: false; error: "notFound" }> {
   const { authorId, userId } = await resolveMyAuthor();
 
-  const [row] = await db.select({ id: logos.id }).from(logos).where(and(eq(logos.id, logoId), eq(logos.entityType, "news-author"), eq(logos.entityId, authorId))).limit(1);
+  const [row] = await db
+    .select({ id: logos.id })
+    .from(logos)
+    .where(and(eq(logos.id, logoId), eq(logos.entityType, "news-author"), eq(logos.entityId, authorId)))
+    .limit(1);
   if (!row) return { ok: false, error: "notFound" };
 
   await db.transaction(async (tx) => {
     await tx.delete(logos).where(eq(logos.id, logoId));
-    await logActivity({ subject: "author", subjectId: authorId, logName: "moderation", event: "updated", description: `Removed logo of author profile #${authorId}`, actorUserId: userId, properties: { section: "logo", logoId } }, tx);
+    await logActivity(
+      {
+        subject: "author",
+        subjectId: authorId,
+        logName: "moderation",
+        event: "updated",
+        description: `Removed logo of author profile #${authorId}`,
+        actorUserId: userId,
+        properties: { section: "logo", logoId },
+      },
+      tx,
+    );
   });
   await deleteLogoFiles("news-author", logoId).catch(() => {});
 

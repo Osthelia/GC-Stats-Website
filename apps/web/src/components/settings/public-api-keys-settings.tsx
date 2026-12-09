@@ -55,7 +55,9 @@ function NewKeyReveal({ plainKey, onDismiss }: { plainKey: string; onDismiss: ()
       <p className="text-[13.5px] font-semibold text-[#7cc48a]">{t("created.title")}</p>
       <p className="text-[13px] text-neutral-400">{t("created.warning")}</p>
       <div className="flex items-center gap-2">
-        <code className="min-w-0 flex-1 overflow-x-auto rounded-[8px] border border-neutral-800 bg-black/30 px-3 py-2 font-mono text-[12.5px] text-neutral-100">{plainKey}</code>
+        <code className="min-w-0 flex-1 overflow-x-auto rounded-[8px] border border-neutral-800 bg-black/30 px-3 py-2 font-mono text-[12.5px] text-neutral-100">
+          {plainKey}
+        </code>
         <button
           type="button"
           onClick={handleCopy}
@@ -65,14 +67,32 @@ function NewKeyReveal({ plainKey, onDismiss }: { plainKey: string; onDismiss: ()
           {copied ? <Check className="size-4 text-[#7cc48a]" /> : <Copy className="size-4" />}
         </button>
       </div>
-      <button type="button" onClick={onDismiss} className="w-fit rounded-[8px] px-3 py-1.5 text-[13px] font-medium text-neutral-300 transition-colors hover:bg-white/5 active:bg-white/10">
+      <button
+        type="button"
+        onClick={onDismiss}
+        className="w-fit rounded-[8px] px-3 py-1.5 text-[13px] font-medium text-neutral-300 transition-colors hover:bg-white/5 active:bg-white/10"
+      >
         {t("created.dismiss")}
       </button>
     </div>
   );
 }
 
-export function PublicApiKeysSettings({ keys, blocked, discordUrl, enabled, ratePerSecond, maxKeys }: { keys: PublicApiKeyRow[]; blocked: boolean; discordUrl: string; enabled: boolean; ratePerSecond: number; maxKeys: number }) {
+export function PublicApiKeysSettings({
+  keys,
+  blocked,
+  discordUrl,
+  enabled,
+  ratePerSecond,
+  maxKeys,
+}: {
+  keys: PublicApiKeyRow[];
+  blocked: boolean;
+  discordUrl: string;
+  enabled: boolean;
+  ratePerSecond: number;
+  maxKeys: number;
+}) {
   const t = useTranslations("accountSettings.publicApi");
   const tCommon = useTranslations("accountSettings");
   const router = useRouter();
@@ -149,7 +169,12 @@ export function PublicApiKeysSettings({ keys, blocked, discordUrl, enabled, rate
         {blocked ? (
           <p className="text-[13.5px] text-[#e08585]">
             {t("blocked")}{" "}
-            <a href={discordUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline-offset-4 transition-colors hover:underline active:opacity-70">
+            <a
+              href={discordUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline-offset-4 transition-colors hover:underline active:opacity-70"
+            >
               {t("contactDiscord")}
             </a>
           </p>
@@ -244,16 +269,29 @@ export function PublicApiKeysSettings({ keys, blocked, discordUrl, enabled, rate
                   {key.suspended && (
                     <p className="mt-1 text-[12.5px] text-amber-400">
                       {t("list.suspendedHint")}{" "}
-                      <a href={discordUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline-offset-4 transition-colors hover:underline active:opacity-70">
+                      <a
+                        href={discordUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline-offset-4 transition-colors hover:underline active:opacity-70"
+                      >
                         {t("contactDiscord")}
                       </a>
                     </p>
                   )}
                   <p className="mt-1 text-[12px] text-neutral-500">
-                    <span className="font-mono">{key.keyHashPreview}…</span> · <FormattedDate date={key.createdAt} mode="date" /> · {t("list.requests", { count: key.requests30d })}
+                    <span className="font-mono">{key.keyHashPreview}…</span> · <FormattedDate date={key.createdAt} mode="date" /> ·{" "}
+                    {t("list.requests", { count: key.requests30d })}
                   </p>
                 </div>
-                {key.isActive && !key.suspended && <RevokeButton label={t("list.revoke")} confirmLabel={tCommon("confirmClick")} disabled={revokingId === key.id} onConfirm={() => handleRevoke(key.id)} />}
+                {key.isActive && !key.suspended && (
+                  <RevokeButton
+                    label={t("list.revoke")}
+                    confirmLabel={tCommon("confirmClick")}
+                    disabled={revokingId === key.id}
+                    onConfirm={() => handleRevoke(key.id)}
+                  />
+                )}
               </div>
             ))}
           </div>

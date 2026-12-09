@@ -15,7 +15,17 @@ import { and, eq, isNull, ne, sql } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { adminDb as db } from "@gc-stats/db/client";
 import { isPersonOrganizationMember } from "@/lib/organization-membership-service";
-import { organizations, organizationAccessRoles, organizationRoles, organizationRolePermissions, organizationMemberRoleLinks, users, logos, ORGANIZATION_PERMISSIONS, ALL_ORGANIZATION_PERMISSIONS, gameTables } from "@gc-stats/db";
+import {
+  organizations,
+  organizationAccessRoles,
+  organizationRoles,
+  organizationRolePermissions,
+  organizationMemberRoleLinks,
+  logos,
+  ORGANIZATION_PERMISSIONS,
+  ALL_ORGANIZATION_PERMISSIONS,
+  gameTables,
+} from "@gc-stats/db";
 import { tryStoreLogoPair, deleteLogoFiles, validateImageBuffer, MAX_IMAGE_BYTES } from "@gc-stats/storage";
 import { requireDashboardOrgActorPermission, requireDashboardOrgOwnerActor } from "@/lib/dashboard-rbac";
 import { MATCH_STATS_TAG } from "@/lib/cache-tags";
@@ -84,12 +94,31 @@ export async function updateDashboardOrganizationProfile(organizationId: number,
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
   const [existing] = await db.select().from(organizations).where(eq(organizations.id, organizationId)).limit(1);
-  const values = { name, slug, countryCode: countryCode || null, secondaryCountryCode: secondaryCountryCode || null, bio: bio || null, liquipediaLink: liquipediaLink || null, socials, tags };
+  const values = {
+    name,
+    slug,
+    countryCode: countryCode || null,
+    secondaryCountryCode: secondaryCountryCode || null,
+    bio: bio || null,
+    liquipediaLink: liquipediaLink || null,
+    socials,
+    tags,
+  };
   await db.transaction(async (tx) => {
     await tx.update(organizations).set(values).where(eq(organizations.id, organizationId));
     const changes = existing ? diffChanges(existing, values) : {};
     if (Object.keys(changes).length > 0) {
-      await logActivity({ subject: "organization", subjectId: organizationId, event: "updated", description: `Updated organization #${organizationId} (${name})`, actorUserId, changes }, tx);
+      await logActivity(
+        {
+          subject: "organization",
+          subjectId: organizationId,
+          event: "updated",
+          description: `Updated organization #${organizationId} (${name})`,
+          actorUserId,
+          changes,
+        },
+        tx,
+      );
     }
   });
 
@@ -120,8 +149,16 @@ export async function searchUsersForOrganization(organizationId: number, query: 
 export async function searchPeopleForOrganization(game: GameSlug, organizationId: number, query: string): Promise<PersonPickerResult[]> {
   const { organizationMemberships } = gameTables(game);
   await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.staffManage);
-  const memberRows = await db.selectDistinct({ personId: organizationMemberships.personId }).from(organizationMemberships).where(eq(organizationMemberships.organizationId, organizationId));
-  return searchPeopleQuery(game, query, undefined, memberRows.map((r) => r.personId));
+  const memberRows = await db
+    .selectDistinct({ personId: organizationMemberships.personId })
+    .from(organizationMemberships)
+    .where(eq(organizationMemberships.organizationId, organizationId));
+  return searchPeopleQuery(
+    game,
+    query,
+    undefined,
+    memberRows.map((r) => r.personId),
+  );
 }
 
 /**
@@ -136,7 +173,14 @@ export async function searchPeopleForNewOrganizationMember(game: GameSlug, organ
   return searchPeopleQuery(game, query, undefined, undefined, "exclude", "all");
 }
 
-export async function addDashboardOrganizationMember(game: GameSlug, organizationId: number, personId: number | null, role: string, from: string, until: string): Promise<AddMemberResult> {
+export async function addDashboardOrganizationMember(
+  game: GameSlug,
+  organizationId: number,
+  personId: number | null,
+  role: string,
+  from: string,
+  until: string,
+): Promise<AddMemberResult> {
   const { userId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.membersManage);
   return addOrganizationMemberEntry(game, organizationId, personId, role, from, until, userId);
 }
@@ -167,7 +211,18 @@ export async function createPersonForOrganization(game: GameSlug, organizationId
 
   const created = await db.transaction(async (tx) => {
     const row = { id: await createPerson(tx, game, { handle: trimmedHandle, countryCode: trimmedCountry || null }, { isActive: true }), handle: trimmedHandle };
-    await logActivity({ game, subject: "player", subjectId: row.id, event: "created", description: `Created player #${row.id} (${row.handle})`, actorUserId, properties: { organizationId } }, tx);
+    await logActivity(
+      {
+        game,
+        subject: "player",
+        subjectId: row.id,
+        event: "created",
+        description: `Created player #${row.id} (${row.handle})`,
+        actorUserId,
+        properties: { organizationId },
+      },
+      tx,
+    );
     return row;
   });
 
@@ -278,7 +333,12 @@ export type OrgPersonProfileResult = { ok: true } | { ok: false; fieldErrors: Or
 const ORG_PRONOUN_OPTIONS = [0, 1, 2] as const;
 
 /** Write side — same field scope as getPersonProfileForOrganization above, same validation rules as admin's updatePlayerProfile for the fields they share. */
-export async function updatePersonProfileForOrganization(game: GameSlug, organizationId: number, personId: number, input: OrgPersonProfileInput): Promise<OrgPersonProfileResult> {
+export async function updatePersonProfileForOrganization(
+  game: GameSlug,
+  organizationId: number,
+  personId: number,
+  input: OrgPersonProfileInput,
+): Promise<OrgPersonProfileResult> {
   const { people } = gameTables(game);
   const { userId: actorUserId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.peopleEditProfile);
   if (!(await isPersonOrganizationMember(game, organizationId, personId))) return { ok: false, fieldErrors: { handle: "notFound" } };
@@ -312,7 +372,11 @@ export async function updatePersonProfileForOrganization(game: GameSlug, organiz
   if (liquipediaLink && !isValidUrl(liquipediaLink)) fieldErrors.liquipediaLink = "invalid";
 
   if (gameHasVlr(game) && !fieldErrors.vlrId && vlrIdValue !== null) {
-    const [taken] = await db.select({ id: people.id }).from(people).where(and(eq(people.vlrId, vlrIdValue), ne(people.id, personId))).limit(1);
+    const [taken] = await db
+      .select({ id: people.id })
+      .from(people)
+      .where(and(eq(people.vlrId, vlrIdValue), ne(people.id, personId)))
+      .limit(1);
     if (taken) fieldErrors.vlrId = "taken";
   }
 
@@ -347,7 +411,19 @@ export async function updatePersonProfileForOrganization(game: GameSlug, organiz
     await updatePersonProfile(tx, game, personId, profileValues);
     const changes = existing ? diffChanges(existing, { ...identityValues, ...profileValues }) : {};
     if (Object.keys(changes).length > 0) {
-      await logActivity({ game, subject: "player", subjectId: personId, event: "updated", description: `Updated player #${personId} (${handle})`, actorUserId, changes, properties: { organizationId } }, tx);
+      await logActivity(
+        {
+          game,
+          subject: "player",
+          subjectId: personId,
+          event: "updated",
+          description: `Updated player #${personId} (${handle})`,
+          actorUserId,
+          changes,
+          properties: { organizationId },
+        },
+        tx,
+      );
     }
   });
   // Match scoreboards show the current handle.
@@ -359,7 +435,12 @@ export async function updatePersonProfileForOrganization(game: GameSlug, organiz
 export type UploadPersonPhotoResult = { ok: true } | { ok: false; error: string };
 
 /** Replaces the person's neutral photo (their previous one is closed, not deleted, so the logo history stays intact). */
-export async function uploadPersonPhotoForOrganization(game: GameSlug, organizationId: number, personId: number, formData: FormData): Promise<UploadPersonPhotoResult> {
+export async function uploadPersonPhotoForOrganization(
+  game: GameSlug,
+  organizationId: number,
+  personId: number,
+  formData: FormData,
+): Promise<UploadPersonPhotoResult> {
   const { userId: actorUserId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.peopleEditProfile);
   if (!(await isPersonOrganizationMember(game, organizationId, personId))) return { ok: false, error: "notFound" };
 
@@ -386,12 +467,30 @@ export async function uploadPersonPhotoForOrganization(game: GameSlug, organizat
       const openNeutral = await tx
         .select({ id: logos.id, period: logos.period })
         .from(logos)
-        .where(and(eq(logos.entityType, "person"), isNull(logos.game), eq(logos.entityId, personId), isNull(logos.theme), sql`${logos.period} @> CURRENT_TIMESTAMP`));
+        .where(
+          and(eq(logos.entityType, "person"), isNull(logos.game), eq(logos.entityId, personId), isNull(logos.theme), sql`${logos.period} @> CURRENT_TIMESTAMP`),
+        );
       for (const row of openNeutral) {
-        await tx.update(logos).set({ period: closeRange(row.period, today) }).where(eq(logos.id, row.id));
+        await tx
+          .update(logos)
+          .set({ period: closeRange(row.period, today) })
+          .where(eq(logos.id, row.id));
       }
-      await tx.insert(logos).values({ id: stored.id, entityType: "person", entityId: personId, game: null, period: openRangeFrom(today), theme: null, isVisible: true });
-      await logActivity({ game, subject: "player", subjectId: personId, event: "updated", description: `Added logo of player #${personId}`, actorUserId, properties: { section: "logo", logoId: stored.id, organizationId, photoConsent, photoConsentAt: new Date().toISOString() } }, tx);
+      await tx
+        .insert(logos)
+        .values({ id: stored.id, entityType: "person", entityId: personId, game: null, period: openRangeFrom(today), theme: null, isVisible: true });
+      await logActivity(
+        {
+          game,
+          subject: "player",
+          subjectId: personId,
+          event: "updated",
+          description: `Added logo of player #${personId}`,
+          actorUserId,
+          properties: { section: "logo", logoId: stored.id, organizationId, photoConsent, photoConsentAt: new Date().toISOString() },
+        },
+        tx,
+      );
     });
   } catch (error) {
     await deleteLogoFiles("person", stored.id).catch(() => {});
@@ -401,7 +500,14 @@ export async function uploadPersonPhotoForOrganization(game: GameSlug, organizat
   return { ok: true };
 }
 
-export async function updateDashboardOrganizationMember(game: GameSlug, organizationId: number, membershipId: number, role: string, from: string, until: string): Promise<MemberEntryResult> {
+export async function updateDashboardOrganizationMember(
+  game: GameSlug,
+  organizationId: number,
+  membershipId: number,
+  role: string,
+  from: string,
+  until: string,
+): Promise<MemberEntryResult> {
   const { userId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.membersManage);
   return updateOrganizationMemberEntry(game, membershipId, role, from, until, userId, organizationId);
 }
@@ -420,7 +526,11 @@ export async function addDashboardOrganizationAccess(organizationId: number, use
   return addOrganizationAccessEntry(organizationId, userId, selection, membership.isOwner, actorUserId);
 }
 
-export async function updateDashboardOrganizationAccessRoles(organizationId: number, accessId: number, selection: AccessRoleSelection): Promise<AccessEntryResult> {
+export async function updateDashboardOrganizationAccessRoles(
+  organizationId: number,
+  accessId: number,
+  selection: AccessRoleSelection,
+): Promise<AccessEntryResult> {
   const { membership, userId: actorUserId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.membersManage);
   return updateOrganizationAccessRolesEntry(organizationId, accessId, selection, membership.isOwner, true, actorUserId);
 }
@@ -456,13 +566,26 @@ export async function createOrganizationRole(organizationId: number, name: strin
   const { userId: actorUserId } = await requireDashboardOrgOwnerActor(organizationId);
 
   const existing = await listOrganizationRoles(organizationId);
-  const error = validateRoleName(name, existing.map((r) => r.name));
+  const error = validateRoleName(
+    name,
+    existing.map((r) => r.name),
+  );
   if (error) return { ok: false, fieldErrors: { name: error } };
 
   const id = await db.transaction(async (tx) => {
     const [created] = await tx.insert(organizationRoles).values({ organizationId, name: name.trim() }).returning({ id: organizationRoles.id });
     if (!created) throw new Error("Insert returned no row");
-    await logActivity({ subject: "organization", subjectId: organizationId, event: "updated", description: `Created role "${name.trim()}" on organization #${organizationId}`, actorUserId, properties: { section: "roles", roleId: created.id } }, tx);
+    await logActivity(
+      {
+        subject: "organization",
+        subjectId: organizationId,
+        event: "updated",
+        description: `Created role "${name.trim()}" on organization #${organizationId}`,
+        actorUserId,
+        properties: { section: "roles", roleId: created.id },
+      },
+      tx,
+    );
     return created.id;
   });
   return { ok: true, id };
@@ -481,13 +604,27 @@ export async function renameOrganizationRole(organizationId: number, roleId: num
   if (!role) return { ok: false, fieldErrors: { name: "notFound" } };
 
   const existing = (await listOrganizationRoles(organizationId)).filter((r) => r.id !== roleId);
-  const error = validateRoleName(name, existing.map((r) => r.name));
+  const error = validateRoleName(
+    name,
+    existing.map((r) => r.name),
+  );
   if (error) return { ok: false, fieldErrors: { name: error } };
 
   await db.transaction(async (tx) => {
     await tx.update(organizationRoles).set({ name: name.trim() }).where(eq(organizationRoles.id, roleId));
     if (role.name !== name.trim()) {
-      await logActivity({ subject: "organization", subjectId: organizationId, event: "updated", description: `Renamed role #${roleId} on organization #${organizationId}`, actorUserId, changes: { name: { old: role.name, new: name.trim() } }, properties: { section: "roles", roleId } }, tx);
+      await logActivity(
+        {
+          subject: "organization",
+          subjectId: organizationId,
+          event: "updated",
+          description: `Renamed role #${roleId} on organization #${organizationId}`,
+          actorUserId,
+          changes: { name: { old: role.name, new: name.trim() } },
+          properties: { section: "roles", roleId },
+        },
+        tx,
+      );
     }
   });
   return { ok: true };
@@ -509,12 +646,26 @@ export async function deleteOrganizationRole(organizationId: number, roleId: num
   const [inUse] = await db.select({ id: organizationAccessRoles.id }).from(organizationAccessRoles).where(eq(organizationAccessRoles.roleId, roleId)).limit(1);
   if (inUse) return { ok: false, error: "roleInUse" };
 
-  const [linkedToMemberRole] = await db.select({ id: organizationMemberRoleLinks.id }).from(organizationMemberRoleLinks).where(eq(organizationMemberRoleLinks.permissionRoleId, roleId)).limit(1);
+  const [linkedToMemberRole] = await db
+    .select({ id: organizationMemberRoleLinks.id })
+    .from(organizationMemberRoleLinks)
+    .where(eq(organizationMemberRoleLinks.permissionRoleId, roleId))
+    .limit(1);
   if (linkedToMemberRole) return { ok: false, error: "roleInUse" };
 
   await db.transaction(async (tx) => {
     await tx.delete(organizationRoles).where(eq(organizationRoles.id, roleId));
-    await logActivity({ subject: "organization", subjectId: organizationId, event: "updated", description: `Deleted role "${role.name}" on organization #${organizationId}`, actorUserId, properties: { section: "roles", roleId } }, tx);
+    await logActivity(
+      {
+        subject: "organization",
+        subjectId: organizationId,
+        event: "updated",
+        description: `Deleted role "${role.name}" on organization #${organizationId}`,
+        actorUserId,
+        properties: { section: "roles", roleId },
+      },
+      tx,
+    );
   });
   return { ok: true };
 }
@@ -527,17 +678,33 @@ export type SetMemberRoleLinkResult = { ok: true } | { ok: false; error: string 
  * this organization's own custom roles — see autoGrantAccessForMemberRole
  * (organization-membership-service.ts) for what a link actually does.
  */
-export async function setOrganizationMemberRoleLink(organizationId: number, memberRole: string, target: "none" | "owner" | number): Promise<SetMemberRoleLinkResult> {
+export async function setOrganizationMemberRoleLink(
+  organizationId: number,
+  memberRole: string,
+  target: "none" | "owner" | number,
+): Promise<SetMemberRoleLinkResult> {
   const { userId: actorUserId } = await requireDashboardOrgOwnerActor(organizationId);
 
   if (!(ORGANIZATION_MEMBER_ROLES as readonly string[]).includes(memberRole)) return { ok: false, error: "invalidRole" };
 
   const logLink = (tx: Parameters<Parameters<typeof db.transaction>[0]>[0]) =>
-    logActivity({ subject: "organization", subjectId: organizationId, event: "updated", description: `Set permission role of member role "${memberRole}" to ${target} on organization #${organizationId}`, actorUserId, properties: { section: "roles", memberRole, target } }, tx);
+    logActivity(
+      {
+        subject: "organization",
+        subjectId: organizationId,
+        event: "updated",
+        description: `Set permission role of member role "${memberRole}" to ${target} on organization #${organizationId}`,
+        actorUserId,
+        properties: { section: "roles", memberRole, target },
+      },
+      tx,
+    );
 
   if (target === "none") {
     await db.transaction(async (tx) => {
-      await tx.delete(organizationMemberRoleLinks).where(and(eq(organizationMemberRoleLinks.organizationId, organizationId), eq(organizationMemberRoleLinks.memberRole, memberRole)));
+      await tx
+        .delete(organizationMemberRoleLinks)
+        .where(and(eq(organizationMemberRoleLinks.organizationId, organizationId), eq(organizationMemberRoleLinks.memberRole, memberRole)));
       await logLink(tx);
     });
     return { ok: true };
@@ -545,7 +712,11 @@ export async function setOrganizationMemberRoleLink(organizationId: number, memb
 
   let permissionRoleId: number | null = null;
   if (target !== "owner") {
-    const [role] = await db.select({ id: organizationRoles.id }).from(organizationRoles).where(and(eq(organizationRoles.id, target), eq(organizationRoles.organizationId, organizationId))).limit(1);
+    const [role] = await db
+      .select({ id: organizationRoles.id })
+      .from(organizationRoles)
+      .where(and(eq(organizationRoles.id, target), eq(organizationRoles.organizationId, organizationId)))
+      .limit(1);
     if (!role) return { ok: false, error: "invalidRole" };
     permissionRoleId = role.id;
   }
@@ -563,7 +734,11 @@ export async function setOrganizationMemberRoleLink(organizationId: number, memb
 
 export type UpdateRolePermissionsResult = { ok: true } | { ok: false; error: "invalidRole" };
 
-export async function updateOrganizationRolePermissions(organizationId: number, roleId: number, permissionNames: string[]): Promise<UpdateRolePermissionsResult> {
+export async function updateOrganizationRolePermissions(
+  organizationId: number,
+  roleId: number,
+  permissionNames: string[],
+): Promise<UpdateRolePermissionsResult> {
   const { membership, userId: actorUserId } = await requireDashboardOrgOwnerActor(organizationId);
 
   const [role] = await db
@@ -580,7 +755,14 @@ export async function updateOrganizationRolePermissions(organizationId: number, 
   const allowed: Set<string> = new Set(ALL_ORGANIZATION_PERMISSIONS.filter((p) => ceiling.has(p)));
   const permissions = [...new Set(permissionNames)].filter((p) => allowed.has(p));
 
-  const previous = (await db.select({ permission: organizationRolePermissions.permission }).from(organizationRolePermissions).where(eq(organizationRolePermissions.roleId, roleId))).map((r) => r.permission).sort();
+  const previous = (
+    await db
+      .select({ permission: organizationRolePermissions.permission })
+      .from(organizationRolePermissions)
+      .where(eq(organizationRolePermissions.roleId, roleId))
+  )
+    .map((r) => r.permission)
+    .sort();
 
   await db.transaction(async (tx) => {
     await tx.delete(organizationRolePermissions).where(eq(organizationRolePermissions.roleId, roleId));
@@ -589,7 +771,18 @@ export async function updateOrganizationRolePermissions(organizationId: number, 
     }
     const changes = diffChanges({ permissions: previous }, { permissions: [...permissions].sort() });
     if (Object.keys(changes).length > 0) {
-      await logActivity({ subject: "organization", subjectId: organizationId, event: "updated", description: `Updated permissions of role #${roleId} on organization #${organizationId}`, actorUserId, changes, properties: { section: "roles", roleId } }, tx);
+      await logActivity(
+        {
+          subject: "organization",
+          subjectId: organizationId,
+          event: "updated",
+          description: `Updated permissions of role #${roleId} on organization #${organizationId}`,
+          actorUserId,
+          changes,
+          properties: { section: "roles", roleId },
+        },
+        tx,
+      );
     }
   });
 
@@ -633,10 +826,25 @@ export async function uploadDashboardOrganizationLogo(organizationId: number, fo
         .from(logos)
         .where(and(eq(logos.entityType, "organization"), eq(logos.entityId, organizationId), theme ? eq(logos.theme, theme) : isNull(logos.theme)));
       for (const row of openExisting) {
-        await tx.update(logos).set({ period: closeRange(row.period, today) }).where(eq(logos.id, row.id));
+        await tx
+          .update(logos)
+          .set({ period: closeRange(row.period, today) })
+          .where(eq(logos.id, row.id));
       }
-      await tx.insert(logos).values({ id: stored.id, entityType: "organization", entityId: organizationId, period: openRangeFrom(today), theme, isVisible: true });
-      await logActivity({ subject: "organization", subjectId: organizationId, event: "updated", description: `Added logo of organization #${organizationId}`, actorUserId, properties: { section: "logo", logoId: stored.id } }, tx);
+      await tx
+        .insert(logos)
+        .values({ id: stored.id, entityType: "organization", entityId: organizationId, period: openRangeFrom(today), theme, isVisible: true });
+      await logActivity(
+        {
+          subject: "organization",
+          subjectId: organizationId,
+          event: "updated",
+          description: `Added logo of organization #${organizationId}`,
+          actorUserId,
+          properties: { section: "logo", logoId: stored.id },
+        },
+        tx,
+      );
     });
   } catch (error) {
     await deleteLogoFiles("organization", stored.id).catch(() => {});
@@ -658,7 +866,17 @@ export async function deleteDashboardOrganizationLogo(organizationId: number, lo
 
   await db.transaction(async (tx) => {
     await tx.delete(logos).where(eq(logos.id, logoId));
-    await logActivity({ subject: "organization", subjectId: organizationId, event: "updated", description: `Deleted logo of organization #${organizationId}`, actorUserId, properties: { section: "logo", logoId } }, tx);
+    await logActivity(
+      {
+        subject: "organization",
+        subjectId: organizationId,
+        event: "updated",
+        description: `Deleted logo of organization #${organizationId}`,
+        actorUserId,
+        properties: { section: "logo", logoId },
+      },
+      tx,
+    );
   });
   await deleteLogoFiles("organization", logoId).catch(() => {});
 

@@ -15,7 +15,17 @@ import { Loader2 } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-export function WebhookKeySelect({ keys, selectedId, basePath, label }: { keys: { id: number; clientName: string }[]; selectedId: number; basePath: string; label: string }) {
+export function WebhookKeySelect({
+  keys,
+  selectedId,
+  basePath,
+  label,
+}: {
+  keys: { id: number; clientName: string }[];
+  selectedId: number;
+  basePath: string;
+  label: string;
+}) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 

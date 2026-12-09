@@ -69,7 +69,10 @@ async function fetchBatch(game: GameSlug, titles: string[]): Promise<LiquipediaP
     formatversion: "1",
     titles: titles.join("|"),
   });
-  const response = await fetch(`${apiUrl(game)}?${params}`, { headers: { "User-Agent": USER_AGENT, "Accept-Encoding": "gzip" }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  const response = await fetch(`${apiUrl(game)}?${params}`, {
+    headers: { "User-Agent": USER_AGENT, "Accept-Encoding": "gzip" },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
   if (!response.ok) throw new Error(`Liquipedia API responded ${response.status}`);
   const data = (await response.json()) as ApiResponse;
 

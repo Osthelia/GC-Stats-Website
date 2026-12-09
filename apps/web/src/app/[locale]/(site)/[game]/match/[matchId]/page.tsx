@@ -94,7 +94,19 @@ async function MatchExtras({ matchId, match, isCompleted, game }: { matchId: num
   );
 }
 
-async function MatchStatsSection({ matchId, match, teamAName, teamBName, game }: { matchId: number; match: MatchHeaderData; teamAName: string; teamBName: string; game: GameSlug }) {
+async function MatchStatsSection({
+  matchId,
+  match,
+  teamAName,
+  teamBName,
+  game,
+}: {
+  matchId: number;
+  match: MatchHeaderData;
+  teamAName: string;
+  teamBName: string;
+  game: GameSlug;
+}) {
   const [maps, { roundsByMapId, performanceByMapId, ecoByMapId, aggregatedPerformance, aggregatedEco }] =
     match.status === "completed"
       ? await getCompletedMatchStats(game, matchId, match.a.entrantId, match.b.entrantId)
@@ -122,7 +134,17 @@ async function MatchStatsSection({ matchId, match, teamAName, teamBName, game }:
   );
 }
 
-async function MatchLeagueGamesSection({ matchId, match, teamAName, teamBName }: { matchId: number; match: MatchHeaderData; teamAName: string; teamBName: string }) {
+async function MatchLeagueGamesSection({
+  matchId,
+  match,
+  teamAName,
+  teamBName,
+}: {
+  matchId: number;
+  match: MatchHeaderData;
+  teamAName: string;
+  teamBName: string;
+}) {
   const series = await getMatchLeagueGames(matchId, match.patch, { entrantAId: match.a.entrantId, entrantBId: match.b.entrantId });
   return <MatchLeagueGames series={series} a={match.a} b={match.b} teamAName={teamAName} teamBName={teamBName} />;
 }
@@ -152,7 +174,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: withSection(`${teamAName} ${t("vs")} ${teamBName}`, match.tournamentName) };
 }
 
-export default async function Page({ params, searchParams }: { params: Promise<{ locale: string; matchId: string; game: string }>; searchParams: Promise<{ discussionPage?: string }> }) {
+export default async function Page({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string; matchId: string; game: string }>;
+  searchParams: Promise<{ discussionPage?: string }>;
+}) {
   const game = await gameFromParams(params);
   const { matchId: matchIdParam } = await params;
   const sp = await searchParams;

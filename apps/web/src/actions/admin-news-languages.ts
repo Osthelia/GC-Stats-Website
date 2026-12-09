@@ -85,10 +85,7 @@ export async function updateNewsLanguage(code: string, input: NewsLanguageInput)
   // Renaming the code itself would orphan every news.lang FK pointing at the
   // old value — simplest safe rule: the code is fixed once created, only
   // name/order/active can change. Mirrors "id is forever" elsewhere.
-  await db
-    .update(newsLanguages)
-    .set({ name: input.name.trim(), sortOrder: input.sortOrder, isActive: input.isActive })
-    .where(eq(newsLanguages.code, code));
+  await db.update(newsLanguages).set({ name: input.name.trim(), sortOrder: input.sortOrder, isActive: input.isActive }).where(eq(newsLanguages.code, code));
   updateTag(NEWS_LANGUAGES_TAG);
 
   return { ok: true, code };

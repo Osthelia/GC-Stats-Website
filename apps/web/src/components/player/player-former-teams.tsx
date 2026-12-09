@@ -49,21 +49,15 @@ export async function PlayerFormerTeams({
   const t = await getTranslations("playerPage");
   const tRoles = await getTranslations("teamPage.role");
   const shown = limit == null ? teams : teams.slice(0, limit);
-  const historyHref =
-    linkHref === null ? null : (linkHref ?? `/player/${segment}/history`);
+  const historyHref = linkHref === null ? null : (linkHref ?? `/player/${segment}/history`);
 
   return (
     <div>
       <div className="mb-3 flex items-baseline gap-2">
-        <h2 className="text-[13px] font-extrabold tracking-[0.13em] text-neutral-50 uppercase">
-          {t("formerTeams")}
-        </h2>
+        <h2 className="text-[13px] font-extrabold tracking-[0.13em] text-neutral-50 uppercase">{t("formerTeams")}</h2>
         <span className="flex-1" />
         {historyHref && (
-          <Link
-            href={historyHref}
-            className="font-mono text-[11px] text-[#e4ae22] hover:underline"
-          >
+          <Link href={historyHref} className="font-mono text-[11px] text-[#e4ae22] hover:underline">
             {t("history")}
           </Link>
         )}
@@ -79,31 +73,18 @@ export async function PlayerFormerTeams({
               href={`/team/${team.teamId}/${slugify(team.teamName)}`}
               className="grid grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-2.5 border-b border-neutral-900 bg-[var(--gcs-surface-2)] p-2.5 transition-colors last:border-b-0 hover:bg-[var(--gcs-hover)]"
             >
-              <TeamBadge
-                tag={team.teamShortName ?? team.teamName}
-                logoUrl={team.teamLogoUrl}
-                logoUrlLight={team.teamLogoUrlLight}
-                size={30}
-              />
+              <TeamBadge tag={team.teamShortName ?? team.teamName} logoUrl={team.teamLogoUrl} logoUrlLight={team.teamLogoUrlLight} size={30} />
               <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="truncate text-[13.5px] font-semibold text-neutral-100">
-                  {team.teamName}
-                </span>
+                <span className="truncate text-[13.5px] font-semibold text-neutral-100">{team.teamName}</span>
                 <span className="flex items-center gap-1.5">
-                  <span
-                    className="font-mono text-[9.5px] tracking-widest uppercase"
-                    style={{ color: mutedRoleColor(team.role) }}
-                  >
-                    {tRoles.has(team.role)
-                      ? tRoles(team.role, { pronouns: pronouns ?? 2 })
-                      : team.role}
+                  <span className="font-mono text-[9.5px] tracking-widest uppercase" style={{ color: mutedRoleColor(team.role) }}>
+                    {tRoles.has(team.role) ? tRoles(team.role, { pronouns: pronouns ?? 2 }) : team.role}
                   </span>
                   <LaneIcons lanes={team.lanes} size={12} />
                 </span>
               </span>
               <span className="font-mono text-[10.5px] text-neutral-600">
-                {displayMonthYear(team.since, t("unknownDate"))} –{" "}
-                {displayMonthYear(team.until, t("unknownDate"))}
+                {displayMonthYear(team.since, t("unknownDate"))} – {displayMonthYear(team.until, t("unknownDate"))}
               </span>
             </Link>
           ))}

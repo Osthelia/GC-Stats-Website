@@ -28,11 +28,14 @@ export function useRosterConflicts() {
   const game = useGame();
   const [request, setRequest] = useState<Request | null>(null);
 
-  const resolveConflicts = useCallback(async (personId: number, handle: string, teamId: number, excludeMembershipId?: number): Promise<number[] | null> => {
-    const conflicts = await getRosterConflicts(game, personId, teamId, excludeMembershipId);
-    if (conflicts.length === 0) return [];
-    return new Promise((resolve) => setRequest({ handle, conflicts, resolve }));
-  }, []);
+  const resolveConflicts = useCallback(
+    async (personId: number, handle: string, teamId: number, excludeMembershipId?: number): Promise<number[] | null> => {
+      const conflicts = await getRosterConflicts(game, personId, teamId, excludeMembershipId);
+      if (conflicts.length === 0) return [];
+      return new Promise((resolve) => setRequest({ handle, conflicts, resolve }));
+    },
+    [game],
+  );
 
   function answer(ids: number[] | null) {
     request?.resolve(ids);

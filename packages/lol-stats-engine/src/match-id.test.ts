@@ -9,7 +9,19 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { accountRealm, accountsOnRealm, clusterForPlatform, clusterForRegion, formatRiotId, isRiotCluster, isTournamentRealm, parseRiotId, platformOfMatchId, realmOf, riotCluster } from "./match-id";
+import {
+  accountRealm,
+  accountsOnRealm,
+  clusterForPlatform,
+  clusterForRegion,
+  formatRiotId,
+  isRiotCluster,
+  isTournamentRealm,
+  parseRiotId,
+  platformOfMatchId,
+  realmOf,
+  riotCluster,
+} from "./match-id";
 
 describe("riotCluster", () => {
   it("routes a match to the cluster of its platform", () => {

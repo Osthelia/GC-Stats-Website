@@ -23,7 +23,11 @@ export async function MapsFiltersBar({
 }) {
   const t = await getTranslations("mapsFilters");
 
-  const tournamentOptions = (tournaments ?? []).map((o) => ({ value: String(o.id), label: o.name, href: mapsFiltersHref(basePath, filters, { tournamentId: o.id }) }));
+  const tournamentOptions = (tournaments ?? []).map((o) => ({
+    value: String(o.id),
+    label: o.name,
+    href: mapsFiltersHref(basePath, filters, { tournamentId: o.id }),
+  }));
   const activeTournament = tournaments?.find((o) => o.id === filters.tournamentId)?.name ?? null;
 
   return (

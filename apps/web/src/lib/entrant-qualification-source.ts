@@ -98,19 +98,34 @@ async function findAutoSources(game: GameSlug, client: Db, tournamentId: number,
 }
 
 /** Effective source of each entrant (manual choice wins, else the qualification rules), keyed by entrant id. Entrants without any source are absent. */
-export async function resolveEntrantQualificationSources(game: GameSlug, client: Db, tournamentId: number, rows: EntrantSourceInput[]): Promise<Map<number, EntrantQualificationSource>> {
+export async function resolveEntrantQualificationSources(
+  game: GameSlug,
+  client: Db,
+  tournamentId: number,
+  rows: EntrantSourceInput[],
+): Promise<Map<number, EntrantQualificationSource>> {
   const { pointTypes, tournaments } = gameTables(game);
   const autoTeamIds = rows.filter((r) => !r.qualificationSourceManual && r.teamId !== null).map((r) => r.teamId as number);
   const autoByTeam = await findAutoSources(game, client, tournamentId, [...new Set(autoTeamIds)]);
 
-  const manualTournamentIds = [...new Set(rows.filter((r) => r.qualificationSourceManual && r.qualificationSourceTournamentId !== null).map((r) => r.qualificationSourceTournamentId as number))];
+  const manualTournamentIds = [
+    ...new Set(
+      rows.filter((r) => r.qualificationSourceManual && r.qualificationSourceTournamentId !== null).map((r) => r.qualificationSourceTournamentId as number),
+    ),
+  ];
   const manualTournaments = manualTournamentIds.length
     ? await client.select({ id: tournaments.id, name: tournaments.name }).from(tournaments).where(inArray(tournaments.id, manualTournamentIds))
     : [];
   const tournamentNameById = new Map(manualTournaments.map((t) => [t.id, t.name]));
 
-  const pointTypeIds = [...new Set(rows.filter((r) => r.qualificationSourceManual && r.qualificationSourcePointTypeId !== null).map((r) => r.qualificationSourcePointTypeId as number))];
-  const pointTypeRows = pointTypeIds.length ? await client.select({ id: pointTypes.id, label: pointTypes.label }).from(pointTypes).where(inArray(pointTypes.id, pointTypeIds)) : [];
+  const pointTypeIds = [
+    ...new Set(
+      rows.filter((r) => r.qualificationSourceManual && r.qualificationSourcePointTypeId !== null).map((r) => r.qualificationSourcePointTypeId as number),
+    ),
+  ];
+  const pointTypeRows = pointTypeIds.length
+    ? await client.select({ id: pointTypes.id, label: pointTypes.label }).from(pointTypes).where(inArray(pointTypes.id, pointTypeIds))
+    : [];
   const pointTypeLabelById = new Map(pointTypeRows.map((p) => [p.id, p.label]));
 
   const out = new Map<number, EntrantQualificationSource>();
@@ -123,7 +138,8 @@ export async function resolveEntrantQualificationSources(game: GameSlug, client:
         type,
         tournamentId: sourceTournamentId,
         tournamentName: sourceTournamentId !== null ? (tournamentNameById.get(sourceTournamentId) ?? null) : null,
-        pointTypeLabel: type === "points" && row.qualificationSourcePointTypeId !== null ? (pointTypeLabelById.get(row.qualificationSourcePointTypeId) ?? null) : null,
+        pointTypeLabel:
+          type === "points" && row.qualificationSourcePointTypeId !== null ? (pointTypeLabelById.get(row.qualificationSourcePointTypeId) ?? null) : null,
         detail: null,
         origin: "manual",
       });

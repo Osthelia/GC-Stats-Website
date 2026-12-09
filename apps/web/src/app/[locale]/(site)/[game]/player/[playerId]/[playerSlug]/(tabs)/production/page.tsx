@@ -12,10 +12,7 @@ import { getTranslations } from "next-intl/server";
 import { parseEntityId, slugify } from "@/lib/entity-id";
 import { getPlayerPageInfo } from "@/lib/player-page-data";
 import { getPersonOrganizations } from "@/lib/person-organizations-data";
-import {
-  getPersonProductionsPage,
-  type PersonProductionSort,
-} from "@/lib/production-credits-data";
+import { getPersonProductionsPage, type PersonProductionSort } from "@/lib/production-credits-data";
 import { parseProductionParams } from "@/lib/production-list-params";
 import { PlayerCurrentOrganizations } from "@/components/player/player-current-organizations";
 import { PlayerFormerOrganizations } from "@/components/player/player-former-organizations";
@@ -48,23 +45,20 @@ export default async function PlayerProductionPage({
   const sp = await searchParams;
   const parsed = parseProductionParams(sp, SORTS, "date");
 
-  const [player, page, organizations, t, tProduction] =
-    await Promise.all([
-      getPlayerPageInfo(game, id),
-      getPersonProductionsPage(game, id, parsed),
-      getPersonOrganizations(game, id),
-      getTranslations("playerPage"),
-      getTranslations("production"),
-    ]);
+  const [player, page, organizations, t, tProduction] = await Promise.all([
+    getPlayerPageInfo(game, id),
+    getPersonProductionsPage(game, id, parsed),
+    getPersonOrganizations(game, id),
+    getTranslations("playerPage"),
+    getTranslations("production"),
+  ]);
   if (!player) return playerNotInGame(game, id);
   const pagePath = `/player/${player.id}/${slugify(player.handle)}/production`;
 
   return (
     <div>
       <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-7 pb-[70px]">
-        <h1 className="mb-6 text-lg font-black tracking-tight text-neutral-50">
-          {t("productionTitle", { player: player.handle })}
-        </h1>
+        <h1 className="mb-6 text-lg font-black tracking-tight text-neutral-50">{t("productionTitle", { player: player.handle })}</h1>
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="flex min-w-0 flex-col gap-4">
@@ -80,14 +74,8 @@ export default async function PlayerProductionPage({
           </div>
 
           <div className="flex min-w-0 flex-col gap-7">
-            <PlayerCurrentOrganizations
-              organizations={organizations.current}
-              pronouns={player.pronouns}
-            />
-            <PlayerFormerOrganizations
-              organizations={organizations.formers}
-              pronouns={player.pronouns}
-            />
+            <PlayerCurrentOrganizations organizations={organizations.current} pronouns={player.pronouns} />
+            <PlayerFormerOrganizations organizations={organizations.formers} pronouns={player.pronouns} />
           </div>
         </div>
       </div>

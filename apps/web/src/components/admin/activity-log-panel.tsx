@@ -30,7 +30,11 @@ const EVENT_STYLES: Record<string, string> = {
 function EventBadge({ event }: { event: string | null }) {
   const t = useTranslations("admin.activityLog");
   if (!event) return <span className="text-sm text-muted-foreground">–</span>;
-  return <Badge variant="outline" className={cn(EVENT_STYLES[event] ?? "border-border bg-muted text-muted-foreground")}>{t.has(`event.${event}`) ? t(`event.${event}`) : event}</Badge>;
+  return (
+    <Badge variant="outline" className={cn(EVENT_STYLES[event] ?? "border-border bg-muted text-muted-foreground")}>
+      {t.has(`event.${event}`) ? t(`event.${event}`) : event}
+    </Badge>
+  );
 }
 
 function hasDetails(row: AdminActivityLogRow): boolean {
@@ -80,7 +84,8 @@ export function ActivityLogPanel({ rows }: { rows: AdminActivityLogRow[] }) {
               <Fragment key={row.id}>
                 <TableRow className={cn(expandable && "cursor-pointer")} onClick={() => expandable && toggle(row.id)}>
                   <TableCell>
-                    {expandable && (isOpen ? <ChevronDown className="size-4 text-muted-foreground" /> : <ChevronRight className="size-4 text-muted-foreground" />)}
+                    {expandable &&
+                      (isOpen ? <ChevronDown className="size-4 text-muted-foreground" /> : <ChevronRight className="size-4 text-muted-foreground" />)}
                   </TableCell>
                   <TableCell className="max-w-96">
                     <p className="truncate text-sm" title={row.description}>
@@ -103,7 +108,9 @@ export function ActivityLogPanel({ rows }: { rows: AdminActivityLogRow[] }) {
                       t("systemCauser")
                     )}
                   </TableCell>
-                  <TableCell className="text-sm text-muted-foreground"><FormattedDate date={row.createdAt} mode="datetime" /></TableCell>
+                  <TableCell className="text-sm text-muted-foreground">
+                    <FormattedDate date={row.createdAt} mode="datetime" />
+                  </TableCell>
                 </TableRow>
                 {expandable && isOpen && (
                   <TableRow className="bg-muted/30 hover:bg-muted/30">
@@ -113,7 +120,9 @@ export function ActivityLogPanel({ rows }: { rows: AdminActivityLogRow[] }) {
                         {row.attributeChanges != null && (
                           <div>
                             <p className="text-xs font-semibold text-muted-foreground">{t("attributeChanges")}</p>
-                            <pre className="mt-1 max-h-48 overflow-auto rounded-md bg-background p-2 text-xs">{JSON.stringify(row.attributeChanges, null, 2)}</pre>
+                            <pre className="mt-1 max-h-48 overflow-auto rounded-md bg-background p-2 text-xs">
+                              {JSON.stringify(row.attributeChanges, null, 2)}
+                            </pre>
                           </div>
                         )}
                         {row.properties != null && (

@@ -123,7 +123,14 @@ export function AuthorLogoPanel({
           </DialogHeader>
 
           <FormField label={t("logoUploadFileLabel")} htmlFor="author-logo-file" required>
-            <ImageUploadField id="author-logo-file" preset="logo" file={file} onChange={setFile} error={error ? t(`error.${error}` as "error.empty") : undefined} disabled={isPending} />
+            <ImageUploadField
+              id="author-logo-file"
+              preset="logo"
+              file={file}
+              onChange={setFile}
+              error={error ? t(`error.${error}` as "error.empty") : undefined}
+              disabled={isPending}
+            />
           </FormField>
 
           <DialogFooter>

@@ -13,7 +13,18 @@ import { unstable_cache } from "next/cache";
 import { and, asc, eq, inArray, isNotNull } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { gameTables, leagueTablesOf } from "@gc-stats/db";
-import { averageSeriesLines, blueEntrantOf, draftStep, killParticipation, LEAGUE_DRAFT_STEPS, perMinute, seriesScoreThrough, stepSide, type LeagueSide, type SeriesAverage } from "@gc-stats/lol-stats-engine";
+import {
+  averageSeriesLines,
+  blueEntrantOf,
+  draftStep,
+  killParticipation,
+  LEAGUE_DRAFT_STEPS,
+  perMinute,
+  seriesScoreThrough,
+  stepSide,
+  type LeagueSide,
+  type SeriesAverage,
+} from "@gc-stats/lol-stats-engine";
 import { MATCH_STATS_TAG, matchTag } from "@/lib/cache-tags";
 import { getDisplayCatalog } from "@/lib/data-dragon-client";
 import { lolIconUrl } from "@/lib/lol-icons";
@@ -96,7 +107,11 @@ function dragonTypesOf(team: { dragons: number }, stored: string[] | null): (str
   return stored !== null && stored.length === team.dragons ? stored : Array.from({ length: team.dragons }, (): null => null);
 }
 
-async function loadLeagueMatchGames(matchId: number, patch: string | null, entrants: { entrantAId: number | null; entrantBId: number | null }): Promise<LeagueSeries> {
+async function loadLeagueMatchGames(
+  matchId: number,
+  patch: string | null,
+  entrants: { entrantAId: number | null; entrantBId: number | null },
+): Promise<LeagueSeries> {
   const { games, gameTeamStats, gameDraft, gamePlayerStats } = leagueTablesOf("lol");
   const { people } = gameTables("lol");
 
@@ -184,7 +199,9 @@ async function loadLeagueMatchGames(matchId: number, patch: string | null, entra
 
     const steps = draft.flatMap((row): LeagueGameDraftStep[] => {
       const step = row.order === null ? null : draftStep(row.order);
-      return step ? [{ step: step.step, type: step.type, side: stepSide(step, firstPick), championName: row.championName, iconUrl: championIconUrl(row.championName) }] : [];
+      return step
+        ? [{ step: step.step, type: step.type, side: stepSide(step, firstPick), championName: row.championName, iconUrl: championIconUrl(row.championName) }]
+        : [];
     });
 
     return {
@@ -216,7 +233,9 @@ async function loadLeagueMatchGames(matchId: number, patch: string | null, entra
           // A manual scoreboard has no team stats: its team's kills are its players' kills.
           const teamKills =
             teams.find((team) => team.entrantId === row.entrantId)?.kills ??
-            playerRows.filter((other) => other.gameId === game.id && other.entrantId === row.entrantId && other.hasStats).reduce((total, other) => total + other.kills, 0);
+            playerRows
+              .filter((other) => other.gameId === game.id && other.entrantId === row.entrantId && other.hasStats)
+              .reduce((total, other) => total + other.kills, 0);
           return {
             entrantId: row.entrantId,
             personId: row.personId,
@@ -232,15 +251,23 @@ async function loadLeagueMatchGames(matchId: number, patch: string | null, entra
             csPerMinute: row.hasStats ? perMinute(row.cs, game.durationSeconds) : null,
             goldPerMinute: row.hasStats && row.gold !== null ? perMinute(row.gold, game.durationSeconds) : null,
             items: (row.items as number[]).map((id) => (id === 0 ? null : { name: itemNames[String(id)] ?? "Item", iconUrl: lolIconUrl("items", String(id)) })),
-            summoners: (row.summoners as number[]).filter((id) => id !== 0).map((id) => ({ name: summonerNames[String(id)] ?? "", iconUrl: lolIconUrl("spells", String(id)) })),
-            roleItem: row.roleBoundItem === null ? null : { name: itemNames[String(row.roleBoundItem)] ?? "Item", iconUrl: lolIconUrl("items", String(row.roleBoundItem)) },
+            summoners: (row.summoners as number[])
+              .filter((id) => id !== 0)
+              .map((id) => ({ name: summonerNames[String(id)] ?? "", iconUrl: lolIconUrl("spells", String(id)) })),
+            roleItem:
+              row.roleBoundItem === null
+                ? null
+                : { name: itemNames[String(row.roleBoundItem)] ?? "Item", iconUrl: lolIconUrl("items", String(row.roleBoundItem)) },
             runes: runesOf(row.runes, runeNames),
           };
         }),
     };
   });
 
-  const scored = loaded.map((game): LeagueMatchGame => ({ ...game, scoreAfter: seriesScoreThrough(loaded, game.order, entrants.entrantAId, entrants.entrantBId) }));
+  const scored = loaded.map((game): LeagueMatchGame => ({
+    ...game,
+    scoreAfter: seriesScoreThrough(loaded, game.order, entrants.entrantAId, entrants.entrantBId),
+  }));
   const averages = averageSeriesLines(scored.filter((game) => game.isCompleted).flatMap((game) => game.players));
   return { games: scored, averages };
 }
@@ -249,10 +276,14 @@ async function loadLeagueMatchGames(matchId: number, patch: string | null, entra
  * The games of a LoL series, cached a day. Invalidated with the rest of the match (`match:{id}`) by the admin game
  * actions, and by player handle edits (`match-stats`).
  */
-export function getMatchLeagueGames(matchId: number, patch: string | null, entrants: { entrantAId: number | null; entrantBId: number | null }): Promise<LeagueSeries> {
+export function getMatchLeagueGames(
+  matchId: number,
+  patch: string | null,
+  entrants: { entrantAId: number | null; entrantBId: number | null },
+): Promise<LeagueSeries> {
   return unstable_cache(
     () => loadLeagueMatchGames(matchId, patch, entrants),
-    ["match-league-series-v13",String(matchId), patch ?? "", String(entrants.entrantAId), String(entrants.entrantBId)],
+    ["match-league-series-v13", String(matchId), patch ?? "", String(entrants.entrantAId), String(entrants.entrantBId)],
     { tags: [matchTag("lol", matchId), MATCH_STATS_TAG], revalidate: 86400 },
   )();
 }

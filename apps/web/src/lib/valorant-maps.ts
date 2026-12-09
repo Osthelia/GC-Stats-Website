@@ -10,7 +10,23 @@
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
-export const VALORANT_MAP_POOL = ["Abyss", "Ascent", "Bind", "Breeze", "Corrode", "Fracture", "Haven", "Icebox", "Lotus", "Pearl", "Split", "Summit", "Sunset"] as const;
+import { cdnUrl } from "@/lib/cdn";
+
+export const VALORANT_MAP_POOL = [
+  "Abyss",
+  "Ascent",
+  "Bind",
+  "Breeze",
+  "Corrode",
+  "Fracture",
+  "Haven",
+  "Icebox",
+  "Lotus",
+  "Pearl",
+  "Split",
+  "Summit",
+  "Sunset",
+] as const;
 
 // Sentinel for "map not yet decided" — a real, selectable option (not a
 // missing value) so a map row can be created before the deciding map is
@@ -19,16 +35,16 @@ export const MAP_UNKNOWN = "Unknown";
 
 export const MAP_OPTIONS = [...VALORANT_MAP_POOL, MAP_UNKNOWN] as const;
 
-/** Full-width splash art (V1 `storage/maps/{name}.webp`, ported verbatim to `public/valorant/maps/splash/`) — distinct from the top-down tactical minimap in lib/valorant-minimaps.ts. Null for `MAP_UNKNOWN`/an unrecognized name: no fallback image, callers render a plain surface instead. */
+/** Splash art from the CDN, small size — distinct from the top-down tactical minimap in lib/valorant-minimaps.ts. Null for `MAP_UNKNOWN`/an unrecognized name: no fallback image, callers render a plain surface instead. */
 export function mapSplashUrl(mapName: string | null): string | null {
   if (!mapName) return null;
   const slug = mapName.toLowerCase();
   if (!(VALORANT_MAP_POOL as readonly string[]).includes(mapName)) return null;
-  return `/valorant/maps/splash/${slug}.webp`;
+  return cdnUrl(`valorant/maps/icon/${slug}.webp`);
 }
 
-/** High quality version of the splash, for the Discord alert images. */
+/** Large version of the splash, for the Discord alert images. */
 export function mapSplashHdUrl(mapName: string | null): string | null {
-  const url = mapSplashUrl(mapName);
-  return url ? url.replace("/splash/", "/splash-hd/") : null;
+  if (!mapSplashUrl(mapName)) return null;
+  return cdnUrl(`valorant/maps/artwork/${mapName!.toLowerCase()}.webp`);
 }

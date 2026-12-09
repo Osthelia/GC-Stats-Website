@@ -53,7 +53,9 @@ export function CalendarTeamFilter({ game, selectedTeam }: { game: GameSlug; sel
         />
       </div>
       {selectedTeam && (
-        <Button variant="outline" size="sm" onClick={() => changeTeam(null)}>{t("calendar.allTeams")}</Button>
+        <Button variant="outline" size="sm" onClick={() => changeTeam(null)}>
+          {t("calendar.allTeams")}
+        </Button>
       )}
     </div>
   );

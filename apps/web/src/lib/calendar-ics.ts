@@ -54,7 +54,10 @@ function foldLine(line: string): string {
 }
 
 function formatUtc(date: Date): string {
-  return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  return date
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}/, "");
 }
 
 export function parseLocale(value: string | null): AppLocale {
@@ -87,7 +90,11 @@ export async function buildMatchCalendar(game: GameSlug, scope: CalendarScope, l
   let calendarName: string;
 
   if (scope.kind === "team") {
-    const [team] = await db.select({ name: teams.name }).from(teams).where(and(eq(teams.id, scope.teamId), visibleTeam(game))).limit(1);
+    const [team] = await db
+      .select({ name: teams.name })
+      .from(teams)
+      .where(and(eq(teams.id, scope.teamId), visibleTeam(game)))
+      .limit(1);
     if (!team) return null;
     calendarName = t("teamName", { team: team.name });
     const teamEntrants = db.select({ id: entrants.id }).from(entrants).where(eq(entrants.teamId, scope.teamId));
@@ -134,7 +141,10 @@ export async function buildMatchCalendar(game: GameSlug, scope: CalendarScope, l
     ? await db.select({ id: entrants.id, displayName: entrants.displayName, teamId: entrants.teamId }).from(entrants).where(inArray(entrants.id, entrantIds))
     : [];
   const entrantById = new Map(entrantRows.map((e) => [e.id, e]));
-  const resolver = await buildTeamDisplayResolver(game, entrantRows.map((e) => e.teamId).filter((id): id is number => id !== null));
+  const resolver = await buildTeamDisplayResolver(
+    game,
+    entrantRows.map((e) => e.teamId).filter((id): id is number => id !== null),
+  );
 
   const tbd = t("tbd");
   const sideName = (entrantId: number | null, at: Date) => {

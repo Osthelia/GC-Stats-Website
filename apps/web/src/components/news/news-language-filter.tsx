@@ -26,7 +26,15 @@ import { cn } from "@/lib/utils";
  * set never changes what the home feed/team/player/org news widgets show
  * elsewhere.
  */
-export function NewsLanguageFilter({ basePath, activeLanguages, options }: { basePath: string; activeLanguages: string[]; options: { code: string; name: string }[] }) {
+export function NewsLanguageFilter({
+  basePath,
+  activeLanguages,
+  options,
+}: {
+  basePath: string;
+  activeLanguages: string[];
+  options: { code: string; name: string }[];
+}) {
   const t = useTranslations("newsPage.languageFilter");
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -67,7 +75,7 @@ export function NewsLanguageFilter({ basePath, activeLanguages, options }: { bas
             onClick={() => toggle(option.code)}
             className={cn(
               "rounded-full border px-2.5 py-1 text-[10px] font-bold tracking-wide uppercase transition-all hover:-translate-y-0.5",
-              active ? "border-[#e4ae22]/50 bg-[#e4ae22]/10 text-[#e4ae22]" : "border-neutral-800 text-neutral-500 hover:border-neutral-700"
+              active ? "border-[#e4ae22]/50 bg-[#e4ae22]/10 text-[#e4ae22]" : "border-neutral-800 text-neutral-500 hover:border-neutral-700",
             )}
           >
             {option.name}

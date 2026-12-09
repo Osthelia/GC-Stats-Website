@@ -114,7 +114,8 @@ async function computeHeatmapPositions(game: GameSlug, filters: HeatmapFilters):
     })
     .map((row) => {
       const { x, y } = projectToMinimap(calibration, row.x, row.y);
-      const side: "atk" | "def" | null = row.statsEntrantId == null ? null : row.statsEntrantId === row.atkEntrantId ? "atk" : row.statsEntrantId === row.defEntrantId ? "def" : null;
+      const side: "atk" | "def" | null =
+        row.statsEntrantId == null ? null : row.statsEntrantId === row.atkEntrantId ? "atk" : row.statsEntrantId === row.defEntrantId ? "def" : null;
       return { x, y, side, eventType: row.eventType };
     });
 }

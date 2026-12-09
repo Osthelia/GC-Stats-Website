@@ -220,7 +220,7 @@ export function GlobalSearch() {
       clearTimeout(handle);
       controller.abort();
     };
-  }, [query]);
+  }, [game, query]);
 
   const flatItems = query.trim().length >= MIN_QUERY_LENGTH ? TYPE_ORDER.flatMap((type) => results[type]) : [];
   const totalResults = flatItems.length;
@@ -317,10 +317,16 @@ export function GlobalSearch() {
         />
 
         {loading ? (
-          <span className="absolute right-3 h-3 w-3 flex-none animate-spin rounded-full border-2 border-[#e4ae22] border-t-transparent" role="status" aria-label={t("searching")} />
+          <span
+            className="absolute right-3 h-3 w-3 flex-none animate-spin rounded-full border-2 border-[#e4ae22] border-t-transparent"
+            role="status"
+            aria-label={t("searching")}
+          />
         ) : (
           !open && (
-            <kbd className="pointer-events-none absolute right-3 hidden rounded border border-neutral-800 px-1.5 py-0.5 font-mono text-[10px] leading-none text-neutral-600 lg:block">Ctrl K</kbd>
+            <kbd className="pointer-events-none absolute right-3 hidden rounded border border-neutral-800 px-1.5 py-0.5 font-mono text-[10px] leading-none text-neutral-600 lg:block">
+              Ctrl K
+            </kbd>
           )
         )}
       </div>
@@ -385,7 +391,9 @@ export function GlobalSearch() {
                 }
                 return (
                   <div key={type}>
-                    <div className="border-b border-neutral-800 bg-white/[0.02] px-3.5 py-1.5 text-[10px] font-black tracking-[0.2em] text-[#e4ae22]/80 uppercase">{tTypes(type)}</div>
+                    <div className="border-b border-neutral-800 bg-white/[0.02] px-3.5 py-1.5 text-[10px] font-black tracking-[0.2em] text-[#e4ae22]/80 uppercase">
+                      {tTypes(type)}
+                    </div>
                     {items.map((item, i) => (
                       <ResultRow
                         key={`${item.type}-${item.id}`}
@@ -408,7 +416,16 @@ export function GlobalSearch() {
                 className="flex w-full items-center justify-center gap-2 border-t border-neutral-800 bg-white/[0.02] px-4 py-2.5 text-[11px] font-black tracking-widest text-[#e4ae22] uppercase transition-colors hover:bg-[var(--gcs-hover)]"
               >
                 {t("seeMore")}
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </button>

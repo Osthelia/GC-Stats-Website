@@ -13,17 +13,7 @@ import { ThemedLogoImage } from "@/components/site/themed-logo-image";
  * `TeamBadge`, but organizations have no static default logo asset, so the
  * fallback is drawn (not another image) like `OrganizationHeader`'s own avatar.
  */
-export function OrgBadge({
-  name,
-  logoUrl,
-  logoUrlLight,
-  size = 30,
-}: {
-  name: string;
-  logoUrl?: string | null;
-  logoUrlLight?: string | null;
-  size?: number;
-}) {
+export function OrgBadge({ name, logoUrl, logoUrlLight, size = 30 }: { name: string; logoUrl?: string | null; logoUrlLight?: string | null; size?: number }) {
   const dark = logoUrl ?? logoUrlLight ?? null;
   const light = logoUrlLight ?? logoUrl ?? null;
   return (

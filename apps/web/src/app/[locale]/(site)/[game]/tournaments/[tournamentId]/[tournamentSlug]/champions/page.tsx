@@ -49,7 +49,11 @@ export default async function TournamentChampionsPage({
   // There is no champion filter here, so a `?champion=` left from the stats page is dropped.
   const filters = { ...parseLeagueStatsFilters(await searchParams), champion: "" };
 
-  const [{ rows, iconUrls }, patches, t] = await Promise.all([getTournamentChampionStats(game, id, filters), getTournamentPatches(game, id), getTranslations("tournamentPage")]);
+  const [{ rows, iconUrls }, patches, t] = await Promise.all([
+    getTournamentChampionStats(game, id, filters),
+    getTournamentPatches(game, id),
+    getTranslations("tournamentPage"),
+  ]);
   const tLanes = await getTranslations("lanes");
   const set = STAT_COLUMN_SETS.lolChampions;
 

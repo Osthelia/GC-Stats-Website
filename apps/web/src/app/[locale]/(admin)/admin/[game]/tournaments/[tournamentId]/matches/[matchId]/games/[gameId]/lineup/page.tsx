@@ -28,7 +28,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /** The lineup of one LoL game entered by hand (who played, lanes, champions, optional build and scoreboard). Viewing needs tournamentsView, saving needs tournamentsManage. */
-export default async function AdminLeagueGameLineupPage({ params }: { params: Promise<{ locale: string; tournamentId: string; matchId: string; gameId: string; game: string }> }) {
+export default async function AdminLeagueGameLineupPage({
+  params,
+}: {
+  params: Promise<{ locale: string; tournamentId: string; matchId: string; gameId: string; game: string }>;
+}) {
   const game = await gameFromParams(params);
   if (!gameHasSeriesGames(game)) notFound();
   const { locale, tournamentId, matchId, gameId } = await params;
@@ -48,11 +52,15 @@ export default async function AdminLeagueGameLineupPage({ params }: { params: Pr
   if (!lineup) notFound();
   const canManage = hasAccess(access, PERMISSIONS.tournamentsManage);
   // Only an editor of a game entered by hand needs the pickers' options: asking Data Dragon (and storing a catalog) is not for a read-only view.
-  const [champions, buildOptions] = canManage && !lineup.imported ? await Promise.all([fetchChampionNamesForPatch(match.patch), getBuildOptions(match.patch)]) : [[], null];
+  const [champions, buildOptions] =
+    canManage && !lineup.imported ? await Promise.all([fetchChampionNamesForPatch(match.patch), getBuildOptions(match.patch)]) : [[], null];
   const lineupT = await getTranslations("admin.tournaments.matches.lineup");
 
-  const entrantName = (entrantId: number | null) => (entrantId === null ? t("entrantNone") : (entrants.find((e) => e.id === entrantId)?.displayName ?? t("entrantNone")));
-  const seriesEntrants = [match.entrantAId, match.entrantBId].flatMap((entrantId) => (entrantId === null ? [] : [{ id: entrantId, name: entrantName(entrantId) }]));
+  const entrantName = (entrantId: number | null) =>
+    entrantId === null ? t("entrantNone") : (entrants.find((e) => e.id === entrantId)?.displayName ?? t("entrantNone"));
+  const seriesEntrants = [match.entrantAId, match.entrantBId].flatMap((entrantId) =>
+    entrantId === null ? [] : [{ id: entrantId, name: entrantName(entrantId) }],
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -70,7 +78,15 @@ export default async function AdminLeagueGameLineupPage({ params }: { params: Pr
       {seriesEntrants.length < 2 ? (
         <p className="text-sm text-muted-foreground">{lineupT("error.entrantsUnset")}</p>
       ) : (
-        <LeagueGameLineupEditor tournamentId={tournId} matchId={id} entrants={seriesEntrants} lineup={lineup} champions={champions} buildOptions={buildOptions} canManage={canManage} />
+        <LeagueGameLineupEditor
+          tournamentId={tournId}
+          matchId={id}
+          entrants={seriesEntrants}
+          lineup={lineup}
+          champions={champions}
+          buildOptions={buildOptions}
+          canManage={canManage}
+        />
       )}
     </div>
   );

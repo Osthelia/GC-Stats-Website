@@ -29,9 +29,16 @@ export type DuplicatePair = { source: DuplicateSide; target: DuplicateSide };
 const MAX_DUPLICATES = 200;
 
 /** A person's identity, for the merge target picked from a link. */
-export async function getPersonSummary(personId: number): Promise<{ id: number; handle: string; countryCode: string | null; secondaryCountryCode: string | null } | null> {
+export async function getPersonSummary(
+  personId: number,
+): Promise<{ id: number; handle: string; countryCode: string | null; secondaryCountryCode: string | null } | null> {
   const [person] = await db
-    .select({ id: sharedPeople.id, handle: sharedPeople.handle, countryCode: sharedPeople.countryCode, secondaryCountryCode: sharedPeople.secondaryCountryCode })
+    .select({
+      id: sharedPeople.id,
+      handle: sharedPeople.handle,
+      countryCode: sharedPeople.countryCode,
+      secondaryCountryCode: sharedPeople.secondaryCountryCode,
+    })
     .from(sharedPeople)
     .where(eq(sharedPeople.id, personId))
     .limit(1);
@@ -72,8 +79,20 @@ export async function listPlayerDuplicates(game: GameSlug): Promise<DuplicatePai
     .limit(MAX_DUPLICATES);
 
   return rows.map((r) => {
-    const sideA: DuplicateSide = { id: r.aId, handle: r.aHandle, countryCode: r.aCountry, secondaryCountryCode: r.aSecondary, games: GAMES.filter((g) => (g === "valorant" ? r.aValorant : r.aLol)) };
-    const sideB: DuplicateSide = { id: r.bId, handle: r.bHandle, countryCode: r.bCountry, secondaryCountryCode: r.bSecondary, games: GAMES.filter((g) => (g === "valorant" ? r.bValorant : r.bLol)) };
+    const sideA: DuplicateSide = {
+      id: r.aId,
+      handle: r.aHandle,
+      countryCode: r.aCountry,
+      secondaryCountryCode: r.aSecondary,
+      games: GAMES.filter((g) => (g === "valorant" ? r.aValorant : r.aLol)),
+    };
+    const sideB: DuplicateSide = {
+      id: r.bId,
+      handle: r.bHandle,
+      countryCode: r.bCountry,
+      secondaryCountryCode: r.bSecondary,
+      games: GAMES.filter((g) => (g === "valorant" ? r.bValorant : r.bLol)),
+    };
     return sideA.games.includes(game) ? { source: sideA, target: sideB } : { source: sideB, target: sideA };
   });
 }

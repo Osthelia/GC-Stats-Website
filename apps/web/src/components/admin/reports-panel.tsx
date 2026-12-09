@@ -94,12 +94,26 @@ export function ReportsPanel({
       <Table>
         <TableHeader>
           <TableRow>
-            <AdminSortableTh pathname={sortable.pathname} col="category" label={t("columnCategory")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+            <AdminSortableTh
+              pathname={sortable.pathname}
+              col="category"
+              label={t("columnCategory")}
+              currentSort={sortable.sort}
+              currentDirection={sortable.direction}
+              query={sortable.query}
+            />
             <TableHead>{t("columnTarget")}</TableHead>
             <TableHead>{t("columnReason")}</TableHead>
             <TableHead>{t("columnReporter")}</TableHead>
             <TableHead>{t("columnOrganization")}</TableHead>
-            <AdminSortableTh pathname={sortable.pathname} col="status" label={t("columnStatus")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+            <AdminSortableTh
+              pathname={sortable.pathname}
+              col="status"
+              label={t("columnStatus")}
+              currentSort={sortable.sort}
+              currentDirection={sortable.direction}
+              query={sortable.query}
+            />
             <TableHead className="text-right">{t("columnActions")}</TableHead>
           </TableRow>
         </TableHeader>
@@ -143,11 +157,20 @@ export function ReportsPanel({
               <TableCell className="text-right">
                 {canManage && row.status === "pending" ? (
                   <div className="flex justify-end gap-2">
-                    <Button size="sm" className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={() => setReviewing({ report: row, action: "resolved" })}>
+                    <Button
+                      size="sm"
+                      className="bg-emerald-600 text-white hover:bg-emerald-700"
+                      onClick={() => setReviewing({ report: row, action: "resolved" })}
+                    >
                       <CheckCircle2 className="size-4" />
                       {t("resolveButton")}
                     </Button>
-                    <Button size="sm" variant="outline" className="text-destructive hover:text-destructive" onClick={() => setReviewing({ report: row, action: "dismissed" })}>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="text-destructive hover:text-destructive"
+                      onClick={() => setReviewing({ report: row, action: "dismissed" })}
+                    >
                       <XCircle className="size-4" />
                       {t("dismissButton")}
                     </Button>
@@ -169,7 +192,12 @@ export function ReportsPanel({
         </TableBody>
       </Table>
 
-      <ReportReviewDialog report={reviewing?.report ?? null} action={reviewing?.action ?? "resolved"} open={reviewing !== null} onOpenChange={(open) => !open && setReviewing(null)} />
+      <ReportReviewDialog
+        report={reviewing?.report ?? null}
+        action={reviewing?.action ?? "resolved"}
+        open={reviewing !== null}
+        onOpenChange={(open) => !open && setReviewing(null)}
+      />
     </div>
   );
 }

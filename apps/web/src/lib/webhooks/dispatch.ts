@@ -121,7 +121,13 @@ async function fanOutEvents(): Promise<[number, number]> {
     if (claimed.rows.length === 0) return [0, 0];
 
     const endpoints: ActiveEndpoint[] = await tx
-      .select({ id: webhookEndpoints.id, events: webhookEndpoints.events, filterRegions: webhookEndpoints.filterRegions, filterTeamIds: webhookEndpoints.filterTeamIds, filterOfficial: webhookEndpoints.filterOfficial })
+      .select({
+        id: webhookEndpoints.id,
+        events: webhookEndpoints.events,
+        filterRegions: webhookEndpoints.filterRegions,
+        filterTeamIds: webhookEndpoints.filterTeamIds,
+        filterOfficial: webhookEndpoints.filterOfficial,
+      })
       .from(webhookEndpoints)
       .innerJoin(apiKeys, and(eq(apiKeys.id, webhookEndpoints.apiKeyId), eq(apiKeys.isActive, true), eq(apiKeys.kind, "partner")))
       .where(eq(webhookEndpoints.isActive, true));
@@ -150,7 +156,8 @@ async function fanOutEvents(): Promise<[number, number]> {
         data: entity.row,
       };
       for (const endpoint of endpoints) {
-        if (matchesEndpoint(endpoint, e.event_type, entity.context)) values.push({ endpointId: endpoint.id, eventType: e.event_type, entityId: e.entity_id, payload });
+        if (matchesEndpoint(endpoint, e.event_type, entity.context))
+          values.push({ endpointId: endpoint.id, eventType: e.event_type, entityId: e.entity_id, payload });
       }
     }
     for (let i = 0; i < values.length; i += 500) await tx.insert(webhookDeliveries).values(values.slice(i, i + 500));
@@ -232,7 +239,17 @@ export function postWebhook(url: string, secret: string, deliveryId: number, eve
   });
 }
 
-type DueDelivery = { id: number; endpointId: number; eventType: string; payload: unknown; attempts: number; kind: string; url: string; secretEncrypted: string; usable: boolean };
+type DueDelivery = {
+  id: number;
+  endpointId: number;
+  eventType: string;
+  payload: unknown;
+  attempts: number;
+  kind: string;
+  url: string;
+  secretEncrypted: string;
+  usable: boolean;
+};
 
 /**
  * `scheduled`: failures are retried, then count toward disabling the endpoint.
@@ -251,7 +268,10 @@ async function attempt(delivery: DueDelivery, mode: AttemptMode = "scheduled"): 
   const attempts = delivery.attempts + 1;
 
   if (result.ok) {
-    await db.update(webhookDeliveries).set({ status: "success", attempts, lastStatusCode: result.statusCode, lastError: null, deliveredAt: new Date() }).where(eq(webhookDeliveries.id, delivery.id));
+    await db
+      .update(webhookDeliveries)
+      .set({ status: "success", attempts, lastStatusCode: result.statusCode, lastError: null, deliveredAt: new Date() })
+      .where(eq(webhookDeliveries.id, delivery.id));
     await db.update(webhookEndpoints).set({ consecutiveFailures: 0, lastSuccessAt: new Date() }).where(eq(webhookEndpoints.id, delivery.endpointId));
     return result;
   }
@@ -319,7 +339,12 @@ async function leaseDeliveries(where: ReturnType<typeof sql>, limit: number): Pr
     .from(webhookDeliveries)
     .innerJoin(webhookEndpoints, eq(webhookEndpoints.id, webhookDeliveries.endpointId))
     .innerJoin(apiKeys, eq(apiKeys.id, webhookEndpoints.apiKeyId))
-    .where(inArray(webhookDeliveries.id, leased.rows.map((r) => r.id)));
+    .where(
+      inArray(
+        webhookDeliveries.id,
+        leased.rows.map((r) => r.id),
+      ),
+    );
   return rows.map(({ endpointActive, keyActive, keyKind, ...r }) => ({ ...r, usable: endpointActive && keyActive && keyKind === "partner" }));
 }
 
@@ -329,7 +354,10 @@ async function sendDue(): Promise<{ sent: number; failed: number }> {
   let failed = 0;
   for (let i = 0; i < due.length; i += SEND_CONCURRENCY) {
     const results = await Promise.all(due.slice(i, i + SEND_CONCURRENCY).map((d) => attempt(d).catch(() => ({ ok: false }) as SendResult)));
-    for (const r of results) r.ok ? sent++ : failed++;
+    for (const r of results) {
+      if (r.ok) sent++;
+      else failed++;
+    }
   }
   return { sent, failed };
 }

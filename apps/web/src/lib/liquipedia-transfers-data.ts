@@ -16,7 +16,13 @@ import { rangeLower, rangeUpper } from "@/lib/daterange";
 import { liquipediaFlagCode } from "@/lib/countries";
 import { liquipediaTitleFromLink } from "@/lib/liquipedia-api";
 import { ROSTER_SOURCE_TEXTS } from "@/lib/roster-source";
-import { buildTransferEntries, completeTransferPage, type MonthRange, type TransferMembership, type TransferPageError } from "@/lib/liquipedia-transfers-wikicode";
+import {
+  buildTransferEntries,
+  completeTransferPage,
+  type MonthRange,
+  type TransferMembership,
+  type TransferPageError,
+} from "@/lib/liquipedia-transfers-wikicode";
 
 export type TransfersWikicode = {
   wikicode: string;
@@ -63,10 +69,14 @@ async function getMonthMemberships(game: GameSlug, range: MonthRange): Promise<M
         eq(teams.isGhost, false),
         or(
           and(sql`lower(${rosterMemberships.period}) >= ${range.start}::date`, sql`lower(${rosterMemberships.period}) < ${range.end}::date`),
-          and(eq(rosterMemberships.hasLeft, true), sql`upper(${rosterMemberships.period}) >= ${range.start}::date`, sql`upper(${rosterMemberships.period}) < ${range.end}::date`),
-          and(isNotNull(rosterMemberships.inactiveSince), gte(rosterMemberships.inactiveSince, range.start), lt(rosterMemberships.inactiveSince, range.end))
-        )
-      )
+          and(
+            eq(rosterMemberships.hasLeft, true),
+            sql`upper(${rosterMemberships.period}) >= ${range.start}::date`,
+            sql`upper(${rosterMemberships.period}) < ${range.end}::date`,
+          ),
+          and(isNotNull(rosterMemberships.inactiveSince), gte(rosterMemberships.inactiveSince, range.start), lt(rosterMemberships.inactiveSince, range.end)),
+        ),
+      ),
     );
 
   return rows.map((row) => ({
@@ -110,16 +120,18 @@ async function resolveSourceTournaments(game: GameSlug, memberships: MonthMember
         inArray(entrantMembers.personId, [...new Set(needing.map((m) => m.personId))]),
         inArray(entrants.teamId, [...new Set(needing.map((m) => m.teamId))]),
         isNotNull(tournaments.liquipediaLink),
-        eq(tournaments.isGhost, false)
-      )
+        eq(tournaments.isGhost, false),
+      ),
     )
     .orderBy(tournaments.startDate);
 
   const page = (link: string | null) => (link ? liquipediaTitleFromLink(link).replaceAll(" ", "_") : null);
   for (const m of needing) {
     const own = played.filter((p) => p.personId === m.personId && p.teamId === m.teamId);
-    if (m.joinSource === ROSTER_SOURCE_TEXTS.startedTournament) m.joinTournament = page(own.find((p) => !m.since || p.startDate >= m.since)?.liquipediaLink ?? null);
-    if (m.leftSource === ROSTER_SOURCE_TEXTS.stoppedTournament) m.leftTournament = page(own.filter((p) => !m.until || p.startDate < m.until).at(-1)?.liquipediaLink ?? null);
+    if (m.joinSource === ROSTER_SOURCE_TEXTS.startedTournament)
+      m.joinTournament = page(own.find((p) => !m.since || p.startDate >= m.since)?.liquipediaLink ?? null);
+    if (m.leftSource === ROSTER_SOURCE_TEXTS.stoppedTournament)
+      m.leftTournament = page(own.filter((p) => !m.until || p.startDate < m.until).at(-1)?.liquipediaLink ?? null);
   }
 }
 

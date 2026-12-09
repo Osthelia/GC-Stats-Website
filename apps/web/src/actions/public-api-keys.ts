@@ -46,9 +46,22 @@ export async function createPublicApiKey(input: { clientName: unknown; usageDesc
     if (owner.blockedAt) return { ok: false, error: "blocked" };
     if ((await countUsedPublicApiKeySlots(userId, tx)) >= config.maxKeysPerUser) return { ok: false, error: "tooManyKeys", max: config.maxKeysPerUser };
 
-    const [row] = await tx.insert(apiKeys).values({ userId, clientName, usageDescription, keyHash: hashApiKey(plainKey), kind: "public" }).returning({ id: apiKeys.id });
+    const [row] = await tx
+      .insert(apiKeys)
+      .values({ userId, clientName, usageDescription, keyHash: hashApiKey(plainKey), kind: "public" })
+      .returning({ id: apiKeys.id });
     if (!row) throw new Error("public API key insert returned no row");
-    await logActivity({ subject: "apiKey", subjectId: row.id, event: "created", description: `Created public API key #${row.id} (${clientName})`, actorUserId: userId, properties: { kind: "public" } }, tx);
+    await logActivity(
+      {
+        subject: "apiKey",
+        subjectId: row.id,
+        event: "created",
+        description: `Created public API key #${row.id} (${clientName})`,
+        actorUserId: userId,
+        properties: { kind: "public" },
+      },
+      tx,
+    );
     return { ok: true, plainKey };
   });
 }
@@ -65,6 +78,13 @@ export async function revokePublicApiKey(id: unknown): Promise<RevokePublicApiKe
     .returning({ id: apiKeys.id });
   if (updated.length === 0) return { ok: false, error: "notFound" };
 
-  await logActivity({ subject: "apiKey", subjectId: id, event: "updated", description: `Revoked public API key #${id}`, actorUserId: userId, properties: { kind: "public", section: "revoke" } });
+  await logActivity({
+    subject: "apiKey",
+    subjectId: id,
+    event: "updated",
+    description: `Revoked public API key #${id}`,
+    actorUserId: userId,
+    properties: { kind: "public", section: "revoke" },
+  });
   return { ok: true };
 }

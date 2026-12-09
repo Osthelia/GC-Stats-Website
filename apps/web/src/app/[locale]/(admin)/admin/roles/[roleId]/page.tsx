@@ -27,11 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("title") };
 }
 
-export default async function AdminRolePage({
-  params,
-}: {
-  params: Promise<{ locale: string; roleId: string }>;
-}) {
+export default async function AdminRolePage({ params }: { params: Promise<{ locale: string; roleId: string }> }) {
   const { locale, roleId } = await params;
   const id = Number(roleId);
   if (!Number.isInteger(id) || id <= 0) notFound();

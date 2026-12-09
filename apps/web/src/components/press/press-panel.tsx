@@ -18,17 +18,7 @@ export type PressItem = {
 };
 
 /** "Press" card — shared by any entity's overview tab (team, player, ...). */
-export function PressPanel({
-  items,
-  title,
-  emptyLabel,
-  langNote,
-}: {
-  items: PressItem[];
-  title: string;
-  emptyLabel: string;
-  langNote: string;
-}) {
+export function PressPanel({ items, title, emptyLabel, langNote }: { items: PressItem[]; title: string; emptyLabel: string; langNote: string }) {
   return (
     <div>
       <div className="mb-3 flex items-baseline gap-2">

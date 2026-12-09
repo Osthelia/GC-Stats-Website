@@ -28,7 +28,13 @@ export type ChangeRequestMessageRow = {
 export async function listChangeRequestMessages(game: GameSlug, changeRequestId: number): Promise<ChangeRequestMessageRow[]> {
   const { changeRequestMessages } = gameTables(game);
   const rows = await db
-    .select({ id: changeRequestMessages.id, userId: changeRequestMessages.userId, username: users.username, type: changeRequestMessages.type, body: changeRequestMessages.body })
+    .select({
+      id: changeRequestMessages.id,
+      userId: changeRequestMessages.userId,
+      username: users.username,
+      type: changeRequestMessages.type,
+      body: changeRequestMessages.body,
+    })
     .from(changeRequestMessages)
     .leftJoin(users, eq(users.id, changeRequestMessages.userId))
     .where(eq(changeRequestMessages.changeRequestId, changeRequestId))

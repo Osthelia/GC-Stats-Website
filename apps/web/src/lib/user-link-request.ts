@@ -45,8 +45,8 @@ export async function getUserLinkStatus(game: GameSlug, userId: string, personId
         eq(changeRequests.requestedBy, userId),
         eq(changeRequests.status, "pending"),
         eq(changeRequestItems.field, "user_link"),
-        eq(changeRequestItems.status, "pending")
-      )
+        eq(changeRequestItems.status, "pending"),
+      ),
     )
     .limit(1);
   if (pendingRequest) return { state: "pending" };

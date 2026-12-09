@@ -27,7 +27,11 @@ const DATASET_ICONS: Record<OpenDataDataset, ComponentType<{ className?: string 
   map_players: ListOrdered,
 };
 function Code({ children }: { children: string }) {
-  return <code className="block overflow-x-auto rounded-lg border border-neutral-800 bg-black/30 px-3 py-2 font-mono text-[12.5px] text-neutral-200">{children}</code>;
+  return (
+    <code className="block overflow-x-auto rounded-lg border border-neutral-800 bg-black/30 px-3 py-2 font-mono text-[12.5px] text-neutral-200">
+      {children}
+    </code>
+  );
 }
 export default async function OpenDataPage() {
   const t = await getTranslations("openData");

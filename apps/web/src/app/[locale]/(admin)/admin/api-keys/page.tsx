@@ -60,7 +60,12 @@ export default async function AdminApiKeysPage({
         <AdminStatCard label={t("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} color="sky" />
         <AdminStatCard label={t("overviewRequests")} value={overview.requestsThisMonth} icon={Send} color="violet" />
         <AdminStatCard label={t("overviewAvgResponse")} value={t("msValue", { value: overview.avgResponseMs })} icon={Timer} color="amber" />
-        <AdminStatCard label={t("overviewErrorRate")} value={`${overview.errorRatePercent}%`} icon={AlertTriangle} color={overview.errorRatePercent > 0 ? "destructive" : "emerald"} />
+        <AdminStatCard
+          label={t("overviewErrorRate")}
+          value={`${overview.errorRatePercent}%`}
+          icon={AlertTriangle}
+          color={overview.errorRatePercent > 0 ? "destructive" : "emerald"}
+        />
       </div>
 
       <AdminSearchSortBar

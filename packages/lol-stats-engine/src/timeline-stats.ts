@@ -112,4 +112,3 @@ export function computeDragonTypes(rows: LeagueTimelineRows): Record<LeagueSide,
   }
   return types;
 }
-

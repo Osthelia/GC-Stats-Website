@@ -10,7 +10,6 @@
 
 import { useTranslations } from "next-intl";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Separator } from "@/components/ui/separator";
 import { HeaderAuthStatus } from "@/components/header-auth-status";
 import { AdminTimezoneSelect } from "@/components/admin/admin-timezone-select";
 import { usePathname } from "@/i18n/navigation";

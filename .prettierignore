@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.next/
+*.tsbuildinfo
+
+# Generated files
+package-lock.json
+next-env.d.ts
+packages/db/drizzle/
+apps/web/openapi.json
+
+# Markdown is written by hand
+*.md
+
+# Local tooling
+.idea/
+.claude/

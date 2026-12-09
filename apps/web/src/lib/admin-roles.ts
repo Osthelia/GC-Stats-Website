@@ -29,7 +29,12 @@ export type SortDirection = "asc" | "desc";
 export const ROLES_PAGE_SIZE = 30;
 
 /** Global-scope roles only — /admin/roles never touches this `roles` table's 'team'/'publisher' scopeType values. /dashboard's org-level permissions don't use this table at all, see lib/dashboard-rbac.ts. */
-export async function listGlobalRolesWithCounts(opts: { q: string; sort: AdminRoleSort; direction: SortDirection; page: number }): Promise<{ rows: AdminRoleRow[]; total: number }> {
+export async function listGlobalRolesWithCounts(opts: {
+  q: string;
+  sort: AdminRoleSort;
+  direction: SortDirection;
+  page: number;
+}): Promise<{ rows: AdminRoleRow[]; total: number }> {
   const { q, sort, direction, page } = opts;
 
   const conditions = [eq(roles.scopeType, "global")];
@@ -67,7 +72,10 @@ export async function listGlobalRolesWithCounts(opts: { q: string; sort: AdminRo
       .orderBy(orderBy, asc(roles.name))
       .limit(ROLES_PAGE_SIZE)
       .offset((page - 1) * ROLES_PAGE_SIZE),
-    db.select({ total: count(roles.id) }).from(roles).where(where),
+    db
+      .select({ total: count(roles.id) })
+      .from(roles)
+      .where(where),
   ]);
 
   return {
@@ -87,7 +95,10 @@ export type AdminRoleDetail = {
 };
 
 export async function getGlobalRoleDetail(roleId: number): Promise<AdminRoleDetail | null> {
-  const [role] = await db.select().from(roles).where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
+  const [role] = await db
+    .select()
+    .from(roles)
+    .where(and(eq(roles.id, roleId), eq(roles.scopeType, "global")));
   if (!role) return null;
 
   const [permissionRows, memberRows] = await Promise.all([

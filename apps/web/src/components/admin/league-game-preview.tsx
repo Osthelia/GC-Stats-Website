@@ -23,7 +23,16 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { DialogFooter } from "@/components/ui/dialog";
 import { FormField } from "@/components/admin/form-field";
 import { PersonPicker } from "@/components/admin/person-picker";
-import { commitGameForMatch, getLolPersonAccounts, type GameRef, type GamePreview, type PersonAccountSummary, type PersonRef, type PlayerMapping, type PreviewPlayer } from "@/actions/admin-leaguepedia";
+import {
+  commitGameForMatch,
+  getLolPersonAccounts,
+  type GameRef,
+  type GamePreview,
+  type PersonAccountSummary,
+  type PersonRef,
+  type PlayerMapping,
+  type PreviewPlayer,
+} from "@/actions/admin-leaguepedia";
 import { LINEUP_HANDLE_MAX_LENGTH } from "@/lib/league-lineup-rules";
 import { LolSideBadge } from "@/components/admin/lol-side-badge";
 import { useRiotErrorText } from "@/components/admin/use-riot-error-text";
@@ -67,7 +76,7 @@ export function GameImportPreview({
   // The accounts of the people picked for an unlinked account, for the note that a second account is added.
   const [accountsOf, setAccountsOf] = useState<Record<number, PersonAccountSummary[]>>({});
   const [mappings, setMappings] = useState<Record<string, Mapping>>(() =>
-    Object.fromEntries(unlinked.map((p) => [p.puuid, { mode: "existing", person: null, handle: p.riotId.split("#")[0] ?? "" } satisfies Mapping]))
+    Object.fromEntries(unlinked.map((p) => [p.puuid, { mode: "existing", person: null, handle: p.riotId.split("#")[0] ?? "" } satisfies Mapping])),
   );
 
   const entrantName = (id: number | undefined) => preview.entrants.find((e) => e.id === id)?.name ?? "";
@@ -79,7 +88,9 @@ export function GameImportPreview({
   });
   const canSave = sidesChosen && mappingsResolved && !isPending;
   const winnerName = preview.winner && sides[preview.winner] !== undefined ? entrantName(sides[preview.winner]) : null;
-  const winnerText = preview.winner ? t("gameImport.winnerLabel", { name: winnerName || t(preview.winner === "blue" ? "gameImport.sideBlue" : "gameImport.sideRed") }) : t("gameImport.noWinner");
+  const winnerText = preview.winner
+    ? t("gameImport.winnerLabel", { name: winnerName || t(preview.winner === "blue" ? "gameImport.sideBlue" : "gameImport.sideRed") })
+    : t("gameImport.noWinner");
 
   function setMapping(puuid: string, next: Partial<Mapping>) {
     setMappings((prev) => ({ ...prev, [puuid]: { ...prev[puuid]!, ...next } }));
@@ -92,10 +103,14 @@ export function GameImportPreview({
     startTransition(async () => {
       const mappingList: PlayerMapping[] = unlinked.map((p) => {
         const m = mappings[p.puuid]!;
-        return m.mode === "existing" ? { puuid: p.puuid, personId: m.person!.id, createHandle: null } : { puuid: p.puuid, personId: null, createHandle: m.handle.trim() };
+        return m.mode === "existing"
+          ? { puuid: p.puuid, personId: m.person!.id, createHandle: null }
+          : { puuid: p.puuid, personId: null, createHandle: m.handle.trim() };
       });
       // Only the roles the admin changed from the lobby roles are kept; the others keep following the lobby.
-      const roleOverrides = Object.fromEntries(preview.players.filter((p) => (roles[p.puuid] ?? null) !== p.assignedRole).map((p) => [p.puuid, roles[p.puuid] ?? null]));
+      const roleOverrides = Object.fromEntries(
+        preview.players.filter((p) => (roles[p.puuid] ?? null) !== p.assignedRole).map((p) => [p.puuid, roles[p.puuid] ?? null]),
+      );
       const result = await commitGameForMatch(tournamentId, matchId, {
         mode: preview.mode,
         gameId,
@@ -108,8 +123,14 @@ export function GameImportPreview({
       if (!result.ok) {
         const count = result.error.kind === "missingPlayers" ? result.error.count : 0;
         const ids = result.error.kind === "unknownChampions" ? result.error.ids.join(", ") : "";
-        const description = result.error.kind === "storeFailed" ? result.error.message : result.error.kind === "invalidUpload" ? result.error.errors.join("; ") : undefined;
-        toast.error(isRelayProblemKind(result.error.kind) ? riotText(result.error.kind, undefined, retryAfterOf(result.error)) : t(`gameImport.error.${result.error.kind}`, { count, order, ids, max: result.error.kind === "handleTooLong" ? result.error.max : 0 }), { description });
+        const description =
+          result.error.kind === "storeFailed" ? result.error.message : result.error.kind === "invalidUpload" ? result.error.errors.join("; ") : undefined;
+        toast.error(
+          isRelayProblemKind(result.error.kind)
+            ? riotText(result.error.kind, undefined, retryAfterOf(result.error))
+            : t(`gameImport.error.${result.error.kind}`, { count, order, ids, max: result.error.kind === "handleTooLong" ? result.error.max : 0 }),
+          { description },
+        );
         return;
       }
       onSaved();
@@ -130,7 +151,11 @@ export function GameImportPreview({
         <div className="text-sm font-semibold">{t("gameImport.sidesTitle")}</div>
         {(["blue", "red"] as const).map((side) => (
           <FormField key={side} label={t(side === "blue" ? "gameImport.blueSide" : "gameImport.redSide")} htmlFor={`side-${side}`}>
-            <Select items={entrantItems} value={sides[side] !== undefined ? String(sides[side]) : ""} onValueChange={(v) => setSides((prev) => ({ ...prev, [side]: Number(v) }))}>
+            <Select
+              items={entrantItems}
+              value={sides[side] !== undefined ? String(sides[side]) : ""}
+              onValueChange={(v) => setSides((prev) => ({ ...prev, [side]: Number(v) }))}
+            >
               <SelectTrigger id={`side-${side}`} className="w-full">
                 <SelectValue placeholder={t("gameImport.chooseEntrant")} />
               </SelectTrigger>
@@ -145,7 +170,9 @@ export function GameImportPreview({
           </FormField>
         ))}
         {preview.suggestionFrom && (
-          <p className="text-xs text-muted-foreground">{t(preview.suggestionFrom === "players" ? "gameImport.suggestedPlayers" : "gameImport.suggestedNames")}</p>
+          <p className="text-xs text-muted-foreground">
+            {t(preview.suggestionFrom === "players" ? "gameImport.suggestedPlayers" : "gameImport.suggestedNames")}
+          </p>
         )}
       </div>
 
@@ -210,7 +237,7 @@ function PlayerRow({
     <div className="grid grid-cols-1 gap-2 rounded-lg border p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="min-w-0 text-sm">
         <div className="flex items-center gap-2">
-          <LolSideBadge side={player.side} label={sideLabel}  />
+          <LolSideBadge side={player.side} label={sideLabel} />
           <span className="truncate font-medium">{player.riotId}</span>
         </div>
         <div className="text-xs text-muted-foreground">
@@ -268,7 +295,12 @@ function PlayerRow({
                 noResultsLabel={t("gameImport.noResults")}
               />
             ) : (
-              <Input maxLength={LINEUP_HANDLE_MAX_LENGTH} value={mapping?.handle ?? ""} onChange={(e) => onChange({ handle: e.target.value })} placeholder={t("gameImport.newHandle")} />
+              <Input
+                maxLength={LINEUP_HANDLE_MAX_LENGTH}
+                value={mapping?.handle ?? ""}
+                onChange={(e) => onChange({ handle: e.target.value })}
+                placeholder={t("gameImport.newHandle")}
+              />
             )}
             {mapping?.mode === "existing" && mapping.person && existingAccounts !== undefined && existingAccounts.length > 0 && (
               <p className="text-xs text-amber-500">

@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Make a donation",
-      "body": "A one-time or recurring donation on Ko-fi helps us cover hosting and the time spent on the project, without ever putting anything behind a paywall.",
-      "cta": "Support us on Ko-fi"
+      "body": "A one-time or recurring donation helps us cover hosting and the time spent on the project, without ever putting anything behind a paywall."
     },
     "contact": {
       "title": "Get in touch",
@@ -1231,26 +1230,15 @@
           },
           "security": {
             "label": "Security",
-            "items": [
-              "Two-factor authentication (secret and recovery codes, encrypted)",
-              "Passkeys, only the public key is kept"
-            ]
+            "items": ["Two-factor authentication (secret and recovery codes, encrypted)", "Passkeys, only the public key is kept"]
           },
           "linked": {
             "label": "Linked accounts",
-            "items": [
-              "Discord, Twitch or Twitter/X ID",
-              "Username and avatar on that platform",
-              "Sign-in tokens, only used to sign you in"
-            ]
+            "items": ["Discord, Twitch or Twitter/X ID", "Username and avatar on that platform", "Sign-in tokens, only used to sign you in"]
           },
           "developers": {
             "label": "Developers",
-            "items": [
-              "API keys",
-              "OAuth applications and the authorizations you granted",
-              "API call history"
-            ]
+            "items": ["API keys", "OAuth applications and the authorizations you granted", "API call history"]
           }
         },
         "source": "You, when signing up and in your settings. Linked accounts are sent by the platform when you link them.",
@@ -1262,11 +1250,7 @@
         "groups": {
           "loginLog": {
             "label": "Login history",
-            "items": [
-              "Logins, failed logins and security changes",
-              "Date",
-              "IP address"
-            ]
+            "items": ["Logins, failed logins and security changes", "Date", "IP address"]
           },
           "accessLogs": {
             "label": "Access logs",
@@ -1289,18 +1273,11 @@
         "groups": {
           "requests": {
             "label": "Your requests",
-            "items": [
-              "Edit suggestions and their discussion with the team",
-              "Reports you send"
-            ]
+            "items": ["Edit suggestions and their discussion with the team", "Reports you send"]
           },
           "moderation": {
             "label": "Moderation",
-            "items": [
-              "Warnings and sanctions, with their reason",
-              "Messages flagged by our automatic filter",
-              "History of moderation actions"
-            ]
+            "items": ["Warnings and sanctions, with their reason", "Messages flagged by our automatic filter", "History of moderation actions"]
           }
         },
         "source": "Your requests and reports, and the decisions of our moderation team.",
@@ -1312,28 +1289,15 @@
         "groups": {
           "identity": {
             "label": "Identity",
-            "items": [
-              "Handle and former handles",
-              "First and last name",
-              "Country",
-              "Pronouns",
-              "Date of birth",
-              "Bio and socials"
-            ]
+            "items": ["Handle and former handles", "First and last name", "Country", "Pronouns", "Date of birth", "Bio and socials"]
           },
           "career": {
             "label": "Career",
-            "items": [
-              "Teams and roles",
-              "Tournaments and matches played",
-              "Organizations and production credits"
-            ]
+            "items": ["Teams and roles", "Tournaments and matches played", "Organizations and production credits"]
           },
           "hidden": {
             "label": "Never shown",
-            "items": [
-              "Riot accounts, only used to link match statistics to the right profile"
-            ]
+            "items": ["Riot accounts, only used to link match statistics to the right profile"]
           }
         },
         "source": "The person themselves or their organization, our team from public sources (Liquipedia, official announcements), or the community through a suggestion approved by our team. Riot accounts come from the official Riot Games API or Leaguepedia, or are entered by our team.",
@@ -1345,13 +1309,7 @@
         "groups": {
           "stats": {
             "label": "For each Valorant match played",
-            "items": [
-              "Agents played",
-              "Kills, deaths and assists",
-              "Damage",
-              "Economy and loadout",
-              "Positions on the map"
-            ]
+            "items": ["Agents played", "Kills, deaths and assists", "Damage", "Economy and loadout", "Positions on the map"]
           },
           "league": {
             "label": "For each League of Legends game played",
@@ -1374,11 +1332,7 @@
         "groups": {
           "content": {
             "label": "What you post",
-            "items": [
-              "Forum messages",
-              "Reactions",
-              "Pick'em predictions and groups"
-            ]
+            "items": ["Forum messages", "Reactions", "Pick'em predictions and groups"]
           }
         },
         "source": "You.",
@@ -1842,6 +1796,22 @@
     "colChampion": "Champion",
     "allGames": "All games",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Donate",
+    "title": "Support Osthelia",
+    "lead": "Osthelia stays free and independent thanks to you. Pick the platform that suits you.",
+    "close": "Close",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "A donation to the non profit, through a platform made for associations.",
+      "fee": "No fee"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "A single or monthly donation, no commitment.",
+      "fee": "No fee"
+    }
   },
   "footer": {
     "tagline": "Every official Game Changers competition, in one place.",
@@ -2742,7 +2712,12 @@
         "aliasesRemove": "Remove",
         "sectionIdentifiers": "Identifiers",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "Esports Riot ID",
+        "fieldEsportsPuuids": "Esports PUUIDs",
+        "esportsPuuidsHint": "A player can have several esports accounts. The accounts found while fetching maps are added here.",
+        "esportsPuuidsPlaceholder": "Paste a PUUID",
+        "esportsPuuidsAdd": "Add",
+        "esportsPuuidsEmpty": "No esports PUUID.",
+        "esportsPuuidsRemove": "Remove",
         "sectionLinkedAccount": "Linked account",
         "linkedAccountNone": "No linked account.",
         "linkedAccountUnlink": "Unlink",
@@ -2803,6 +2778,8 @@
           "manager": "Manager"
         },
         "error": {
+          "puuidInvalid": "{puuid} is not a valid PUUID (no spaces, 255 characters at most).",
+          "puuidTaken": "{puuid} already belongs to {handle}.",
           "required": "This field is required.",
           "tooLong": "This field is too long.",
           "invalid": "Invalid value.",
@@ -3931,6 +3908,11 @@
         "setUpdateSuccess": "Set renamed.",
         "fieldParentSet": "Set",
         "parentSetNone": "None (root of the stage)",
+        "fieldRiotClient": "Riot client",
+        "fieldRiotClientHint": "Which Riot servers host the games of this set. The first imported match fills it.",
+        "riotClientUnset": "Not set",
+        "riotClientEsports": "Esports",
+        "riotClientRegion": "Tournament region",
         "fieldParentSetHint": "Containers in a set are shown together under its name.",
         "deleteSetTitle": "Delete set",
         "deleteSetConfirm": "Permanently delete the set “{name}” with everything inside it (containers and matches)?",
@@ -4102,7 +4084,7 @@
         "heading": "Qualification rules",
         "subtitle": "Rules that decide who advances where, and who ends up in which final placement. The bracket applies them automatically once the source match or group is decided.",
         "listEmpty": "No qualification rules yet.",
-        "addButton": "Add a rule",
+        "addButton": "Add rule",
         "columnSource": "Source",
         "columnDestination": "Destination",
         "columnResult": "Resolved result",
@@ -4118,28 +4100,17 @@
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Advances to {container} ({stage}, {tournament})",
         "destinationPlacement": "Placement {placement} · {label}",
-        "create": {
-          "title": "New qualification rule",
-          "description": "Choose what decides the rule (a group's rank range, or a match's outcome), then what it grants."
-        },
-        "edit": {
-          "title": "Edit qualification rule",
-          "description": "Changing the source or destination re-evaluates this rule the next time the bracket resolves it."
+        "bulk": {
+          "sourcePlaceholder": "Select a group or a match result",
+          "sourceSearch": "Search a group or a match",
+          "groupOption": "Standings of {container} ({stage})"
         },
         "sectionSource": "Source",
-        "fieldSourceKind": "Source type",
-        "sourceKindRank": "Rank range in a group",
-        "sourceKindMatch": "Outcome of a specific match",
-        "fieldSourceContainer": "Group",
-        "fieldSourceContainerPlaceholder": "Select a group",
         "fieldRankFrom": "From rank",
         "fieldRankTo": "To rank",
-        "fieldSourceMatch": "Match",
-        "fieldSourceMatchPlaceholder": "Select a match",
         "fieldOutcome": "Outcome",
         "outcomeWinner": "Winner",
         "outcomeLoser": "Loser",
-        "sectionDestination": "Destination",
         "fieldDestinationKind": "Destination type",
         "destinationKindContainer": "Advances to another container",
         "destinationKindPlacement": "Final placement",
@@ -4156,18 +4127,32 @@
         "save": "Save",
         "saving": "Saving…",
         "saveSuccess": "Qualification rule saved.",
-        "noContainersNotice": "No group container available yet in this tournament.",
-        "noMatchesNotice": "No match available yet in this tournament.",
         "noResultsLabel": "No results.",
         "error": {
+          "duplicate": "This rule is already in the list.",
+          "tooManyRows": "Up to {max} rules at once.",
+          "empty": "Add at least one rule.",
+          "invalidRows": "Some rules need a correction, nothing was saved.",
           "required": "This field is required.",
           "invalid": "Invalid value.",
           "notFound": "Not found.",
           "mustBeGroupContainer": "Only a group (Swiss or round robin) container has ranked standings, pick one, or switch the source to a match outcome instead.",
           "mustBeAfterRankFrom": "Must be greater than or equal to the starting rank.",
           "selfQualification": "A rule can't send its own source back into itself.",
-          "tooLong": "Too long."
-        }
+          "tooLong": "Too long.",
+          "notInTournament": "This container does not belong to the selected tournament.",
+          "formInvalid": "Some fields need a correction, nothing was saved."
+        },
+        "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
+        "formTitleCreate": "New rule",
+        "formTitleEdit": "Edit rule",
+        "addSuccess": "Qualification rule added.",
+        "fieldDestinationTournament": "Destination tournament",
+        "fieldDestinationTournamentPlaceholder": "Search a tournament by name or ID",
+        "fieldDestinationTournamentSearch": "Tournament name or ID",
+        "fieldDestinationContainerNeedsTournament": "Select a tournament first",
+        "fieldDestinationContainerSearch": "Search a stage or container",
+        "loadingContainers": "Loading stages…"
       },
       "finalStandings": {
         "heading": "Final standings",
@@ -4366,6 +4351,7 @@
           "notEnoughEntrantsTriple": "Triple elimination requires at least 3 slots.",
           "gslRequiresFour": "A GSL group requires exactly 4 slots.",
           "invalidBestOf": "The number of games must be a positive integer.",
+          "invalidPosition": "Invalid position.",
           "invalidRound": "Invalid round.",
           "containerNotFound": "Container not found.",
           "matchNotEmpty": "This slot already holds a match, send it back to the pool first."
@@ -4473,6 +4459,7 @@
             "empty": "No veto found in this wikicode (missing or empty '{{MapVeto}}' block).",
             "unknownMap": "The wikicode references a map that isn't in the current VALORANT map pool.",
             "duplicateMatchId": "One of the imported Riot match ids is already used by another map.",
+            "repeatedMatchId": "The Riot match id {matchId} is used on several maps ({maps}). Each map needs its own id.",
             "invalidResolution": "Invalid choice for the Liquipedia conflict."
           },
           "liquipediaHint": "The opponents (opponent1, opponent2) are also saved as the teams' Liquipedia names.",
@@ -4582,6 +4569,62 @@
             "bo1DeciderSameTeam": "In BO1, the decider is credited to, and its side chosen by, the same team."
           }
         },
+        "gameSearch": {
+          "title": "Search the game",
+          "description": "Pick a player to list their custom games on this map, then choose the right one.",
+          "loading": "Loading",
+          "noSuggestion": "No known player for this team.",
+          "noAccountHint": "No Riot account is linked to this player.",
+          "playedLastGame": "Played the team's last game",
+          "otherPlayer": "Another player",
+          "personPlaceholder": "Choose a profile",
+          "personSearchPlaceholder": "Search a player",
+          "personNoResults": "No player found",
+          "gameName": "Game name",
+          "tagLine": "Tag line",
+          "search": "Search",
+          "alreadyUsed": "Already used",
+          "use": "Use this game",
+          "acs": "ACS",
+          "kills": "Kills",
+          "deaths": "Deaths",
+          "assists": "Assists",
+          "unreadable": "{count, plural, one {# game could not be read.} other {# games could not be read.}}",
+          "noGames": "No custom game found.",
+          "noGamesOnMap": "No game on this map among those checked.",
+          "matchDay": "Match day",
+          "otherGames": "Other games",
+          "searchAll": "Search all suggested players",
+          "historyStartsAt": "The history of this account only goes back to {date}, the game may be missing. Try another player.",
+          "historyLimited": "{count} of {total} players have a history starting after the match, the game may be missing for them.",
+          "incomplete": "Some histories could not be read, the list may be incomplete.",
+          "loadMore": "Load more",
+          "close": "Close",
+          "color": {
+            "Blue": "Blue",
+            "Red": "Red"
+          },
+          "error": {
+            "mapNotFound": "This map no longer exists.",
+            "regionNotConfigured": "The tournament region is not configured for Riot.",
+            "noAccount": "No Riot account of this player can be searched for this set.",
+            "accountNotFound": "No account found with this Riot ID.",
+            "rateLimited": "Too many requests, try again in a moment.",
+            "relay": "Riot could not be reached, try again.",
+            "unexpected": "Something went wrong, try again.",
+            "noSuggestedAccount": "No Riot account of the suggested players can be searched for this set."
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "Enter the game name.",
+              "invalid": "The game name has 3 to 16 characters, without # or /."
+            },
+            "tagLine": {
+              "required": "Enter the tag line.",
+              "invalid": "The tag line has 3 to 5 letters or digits."
+            }
+          }
+        },
         "maps": {
           "heading": "Maps",
           "description": "Maps for this match, independent of the veto. Click a map to edit it.",
@@ -4667,7 +4710,32 @@
           "personPickerNoResults": "No person found.",
           "resolveAndRetry": "Resolve and retry",
           "teamColorAmbiguousTitle": "Which side is Team A?",
-          "teamColorAmbiguousDescription": "No Riot account here is linked to either roster yet, so the side can't be told apart automatically. Pick which color played as Team A.",
+          "teamColorAmbiguousDescription": "Not enough known players to tell the sides apart automatically. Pick which color played as Team A.",
+          "searchButton": "Search game",
+          "suggestions": {
+            "title": "A game was found, please validate it",
+            "description": "The automatic fetch is not sure about it. Check the failed points, then fetch the data to confirm, or dismiss it.",
+            "passed": "Passed",
+            "failed": "Failed",
+            "teamCounts": "Team A: {a}, team B: {b}",
+            "use": "Use this game",
+            "selected": "Selected",
+            "dismiss": "Dismiss",
+            "dismissing": "Dismissing",
+            "dismissError": "This suggestion no longer exists.",
+            "check": {
+              "searchPlayer": "Found through a reliable player",
+              "mapName": "Expected map",
+              "gameType": "Standard custom game",
+              "score": "Coherent score",
+              "rounds": "Coherent rounds with kills",
+              "knownPlayers": "Every participant is known",
+              "timing": "Start time",
+              "players": "Players of both teams",
+              "fetch": "Data imported automatically"
+            }
+          },
+          "teamColorSuggested": "Suggested",
           "selectAsTeamA": "This is Team A",
           "mergeTitle": "Merge match segments",
           "mergeDescription": "Fuse 2 to 5 Riot match IDs (a game split by a reconnection) into one synthetic ID. Fetch this map afterward to pull its data.",

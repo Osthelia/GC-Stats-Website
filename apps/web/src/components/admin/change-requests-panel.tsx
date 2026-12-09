@@ -33,8 +33,22 @@ export function ChangeRequestsPanel({
             <TableHead>{t("columnSubject")}</TableHead>
             <TableHead>{t("columnRequester")}</TableHead>
             <TableHead>{t("columnItems")}</TableHead>
-            <AdminSortableTh pathname={sortable.pathname} col="status" label={t("columnStatus")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
-            <AdminSortableTh pathname={sortable.pathname} col="createdAt" label={t("columnCreatedAt")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+            <AdminSortableTh
+              pathname={sortable.pathname}
+              col="status"
+              label={t("columnStatus")}
+              currentSort={sortable.sort}
+              currentDirection={sortable.direction}
+              query={sortable.query}
+            />
+            <AdminSortableTh
+              pathname={sortable.pathname}
+              col="createdAt"
+              label={t("columnCreatedAt")}
+              currentSort={sortable.sort}
+              currentDirection={sortable.direction}
+              query={sortable.query}
+            />
             <TableHead className="text-right" />
           </TableRow>
         </TableHeader>
@@ -61,7 +75,9 @@ export function ChangeRequestsPanel({
               <TableCell>
                 <ChangeRequestStatusBadge status={row.status} />
               </TableCell>
-              <TableCell className="text-sm text-muted-foreground"><FormattedDate date={row.createdAt} /></TableCell>
+              <TableCell className="text-sm text-muted-foreground">
+                <FormattedDate date={row.createdAt} />
+              </TableCell>
               <TableCell className="text-right">
                 <Button variant="outline" size="sm" render={<Link href={`/admin/change-requests/${row.id}`} />}>
                   {t("viewButton")}

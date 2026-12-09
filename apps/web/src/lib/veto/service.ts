@@ -19,7 +19,19 @@ import { matchTag } from "@/lib/cache-tags";
 import { VALORANT_MAP_POOL } from "@/lib/valorant-maps";
 import { syncPlayedMapsFromVeto } from "@/lib/match-veto-maps";
 import { postDiscordWebhook } from "@/lib/discord-webhook";
-import { VETO_GRACE_SECONDS, buildVetoSteps, computeVetoProgress, requiredPoolSize, stepEntrantId, validateVetoAction, type VetoActionInput, type VetoProgress, type VetoRecord, type VetoSide, type VetoStep } from "./engine";
+import {
+  VETO_GRACE_SECONDS,
+  buildVetoSteps,
+  computeVetoProgress,
+  requiredPoolSize,
+  stepEntrantId,
+  validateVetoAction,
+  type VetoActionInput,
+  type VetoProgress,
+  type VetoRecord,
+  type VetoSide,
+  type VetoStep,
+} from "./engine";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export type VetoStatus = "waiting" | "choosing" | "running" | "done";
@@ -34,7 +46,14 @@ export type VetoSettings = {
   mapPoolPatch: string | null;
 };
 
-export const DEFAULT_VETO_SETTINGS: VetoSettings = { firstMoverMode: "coin_toss", advantageEntrantId: null, predefinedSlot: "a", actionTimeoutSeconds: 60, mapPool: [], mapPoolPatch: null };
+export const DEFAULT_VETO_SETTINGS: VetoSettings = {
+  firstMoverMode: "coin_toss",
+  advantageEntrantId: null,
+  predefinedSlot: "a",
+  actionTimeoutSeconds: 60,
+  mapPool: [],
+  mapPoolPatch: null,
+};
 
 /** Secret of a team's veto link, 192 bits. */
 function newVetoToken(): string {
@@ -58,9 +77,15 @@ export async function getVetoSettings(tournamentId: number): Promise<VetoSetting
 /** Gives a token to every team of the tournament that has none yet. */
 export async function ensureVetoTokens(game: GameSlug, tournamentId: number): Promise<void> {
   const { entrants } = gameTables(game);
-  const missing = await db.select({ id: entrants.id }).from(entrants).where(and(eq(entrants.tournamentId, tournamentId), eq(entrants.kind, "team"), sql`${entrants.vetoToken} is null`));
+  const missing = await db
+    .select({ id: entrants.id })
+    .from(entrants)
+    .where(and(eq(entrants.tournamentId, tournamentId), eq(entrants.kind, "team"), sql`${entrants.vetoToken} is null`));
   for (const row of missing) {
-    await db.update(entrants).set({ vetoToken: newVetoToken() }).where(and(eq(entrants.id, row.id), sql`${entrants.vetoToken} is null`));
+    await db
+      .update(entrants)
+      .set({ vetoToken: newVetoToken() })
+      .where(and(eq(entrants.id, row.id), sql`${entrants.vetoToken} is null`));
   }
 }
 
@@ -83,7 +108,10 @@ export async function mapPoolFromPatch(game: GameSlug, patch: string): Promise<s
     .groupBy(maps.mapName)
     .orderBy(desc(sql`count(*)`), asc(maps.mapName))
     .limit(7);
-  return rows.map((r) => r.mapName ?? "").filter(Boolean).sort();
+  return rows
+    .map((r) => r.mapName ?? "")
+    .filter(Boolean)
+    .sort();
 }
 
 /** Match pool, else tournament pool, else the maps of the tournament patch. */
@@ -108,7 +136,14 @@ export async function getTeamContext(game: GameSlug, token: string): Promise<Tea
   return row ?? null;
 }
 
-export type TeamMatchRow = { id: number; status: "pending" | "live" | "completed"; scheduledAt: Date | null; entrantAId: number; entrantBId: number; opponentName: string };
+export type TeamMatchRow = {
+  id: number;
+  status: "pending" | "live" | "completed";
+  scheduledAt: Date | null;
+  entrantAId: number;
+  entrantBId: number;
+  opponentName: string;
+};
 
 /** Matches of the team with both teams known, not finished first (soonest first), then the finished ones. */
 export async function listTeamMatches(game: GameSlug, entrantId: number): Promise<TeamMatchRow[]> {
@@ -119,10 +154,14 @@ export async function listTeamMatches(game: GameSlug, entrantId: number): Promis
     .where(and(or(eq(matches.entrantAId, entrantId), eq(matches.entrantBId, entrantId)), isNotNull(matches.entrantAId), isNotNull(matches.entrantBId)));
   const known = rows.filter((r): r is typeof r & { entrantAId: number; entrantBId: number } => r.entrantAId !== null && r.entrantBId !== null);
   const opponentIds = known.map((r) => (r.entrantAId === entrantId ? r.entrantBId : r.entrantAId));
-  const names = opponentIds.length > 0 ? await db.select({ id: entrants.id, displayName: entrants.displayName }).from(entrants).where(inArray(entrants.id, opponentIds)) : [];
+  const names =
+    opponentIds.length > 0
+      ? await db.select({ id: entrants.id, displayName: entrants.displayName }).from(entrants).where(inArray(entrants.id, opponentIds))
+      : [];
   const nameById = new Map(names.map((n) => [n.id, n.displayName]));
 
-  const rank = (m: { status: string; scheduledAt: Date | null; id: number }) => [m.status === "completed" ? 1 : 0, m.scheduledAt?.getTime() ?? Number.MAX_SAFE_INTEGER, m.id] as const;
+  const rank = (m: { status: string; scheduledAt: Date | null; id: number }) =>
+    [m.status === "completed" ? 1 : 0, m.scheduledAt?.getTime() ?? Number.MAX_SAFE_INTEGER, m.id] as const;
   return known
     .map((r) => ({ ...r, opponentName: nameById.get(r.entrantAId === entrantId ? r.entrantBId : r.entrantAId) ?? "TBD" }))
     .sort((x, y) => {
@@ -133,12 +172,20 @@ export async function listTeamMatches(game: GameSlug, entrantId: number): Promis
 }
 
 export type VetoAction =
-  | { type: "ready"; ready: boolean }
-  | { type: "chooseFirst"; who: "self" | "opponent" }
-  | { type: "play"; action: VetoActionInput }
-  | { type: "finished" };
+  { type: "ready"; ready: boolean } | { type: "chooseFirst"; who: "self" | "opponent" } | { type: "play"; action: VetoActionInput } | { type: "finished" };
 
-export type VetoActionError = "notFound" | "notAllowed" | "wrongPhase" | "notYourTurn" | "wrongStep" | "mapUnavailable" | "invalidSide" | "noStep" | "poolInvalid" | "alreadyNotified" | "matchCompleted";
+export type VetoActionError =
+  | "notFound"
+  | "notAllowed"
+  | "wrongPhase"
+  | "notYourTurn"
+  | "wrongStep"
+  | "mapUnavailable"
+  | "invalidSide"
+  | "noStep"
+  | "poolInvalid"
+  | "alreadyNotified"
+  | "matchCompleted";
 
 export type VetoPublicState = {
   version: number;
@@ -298,14 +345,34 @@ async function loadCtx(game: GameSlug, tx: Tx, matchId: number): Promise<Ctx | n
   const [session] = await tx.select().from(matchVetoSessions).where(eq(matchVetoSessions.matchId, matchId)).for("update").limit(1);
   if (!session) return null;
   const [entrantRow] = await tx.select({ tournamentId: entrants.tournamentId }).from(entrants).where(eq(entrants.id, match.entrantAId)).limit(1);
-  const [settingsRow] = entrantRow ? await tx.select().from(tournamentVetoSettings).where(eq(tournamentVetoSettings.tournamentId, entrantRow.tournamentId)).limit(1) : [];
+  const [settingsRow] = entrantRow
+    ? await tx.select().from(tournamentVetoSettings).where(eq(tournamentVetoSettings.tournamentId, entrantRow.tournamentId)).limit(1)
+    : [];
   const settings: VetoSettings = settingsRow
-    ? { firstMoverMode: settingsRow.firstMoverMode as FirstMoverMode, advantageEntrantId: settingsRow.advantageEntrantId, predefinedSlot: settingsRow.predefinedSlot === "b" ? "b" : "a", actionTimeoutSeconds: settingsRow.actionTimeoutSeconds, mapPool: settingsRow.mapPool, mapPoolPatch: settingsRow.mapPoolPatch }
+    ? {
+        firstMoverMode: settingsRow.firstMoverMode as FirstMoverMode,
+        advantageEntrantId: settingsRow.advantageEntrantId,
+        predefinedSlot: settingsRow.predefinedSlot === "b" ? "b" : "a",
+        actionTimeoutSeconds: settingsRow.actionTimeoutSeconds,
+        mapPool: settingsRow.mapPool,
+        mapPoolPatch: settingsRow.mapPoolPatch,
+      }
     : DEFAULT_VETO_SETTINGS;
-  const records = (await tx.select().from(matchVetos).where(eq(matchVetos.matchId, matchId)).orderBy(asc(matchVetos.order))).map(
-    (r): VetoRecord => ({ entrantId: r.entrantId, mapName: r.mapName, type: r.type as VetoRecord["type"], side: (r.side as VetoSide | null) ?? null, sidePickedByEntrantId: r.sidePickedByEntrantId })
-  );
-  const pool = session.mapPool.length > 0 ? session.mapPool : settings.mapPool.length > 0 ? settings.mapPool : settings.mapPoolPatch ? await mapPoolFromPatch(game, settings.mapPoolPatch) : [];
+  const records = (await tx.select().from(matchVetos).where(eq(matchVetos.matchId, matchId)).orderBy(asc(matchVetos.order))).map((r): VetoRecord => ({
+    entrantId: r.entrantId,
+    mapName: r.mapName,
+    type: r.type as VetoRecord["type"],
+    side: (r.side as VetoSide | null) ?? null,
+    sidePickedByEntrantId: r.sidePickedByEntrantId,
+  }));
+  const pool =
+    session.mapPool.length > 0
+      ? session.mapPool
+      : settings.mapPool.length > 0
+        ? settings.mapPool
+        : settings.mapPoolPatch
+          ? await mapPoolFromPatch(game, settings.mapPoolPatch)
+          : [];
   return {
     matchId,
     bestOf: match.bestOf,
@@ -334,14 +401,34 @@ async function persistCtx(tx: Tx, ctx: Ctx) {
   if (ctx.recordsDirty) {
     await tx.delete(matchVetos).where(eq(matchVetos.matchId, ctx.matchId));
     if (ctx.records.length > 0) {
-      await tx.insert(matchVetos).values(ctx.records.map((r, index) => ({ matchId: ctx.matchId, entrantId: r.entrantId, mapName: r.mapName, type: r.type, order: index + 1, side: r.side, sidePickedByEntrantId: r.sidePickedByEntrantId })));
+      await tx.insert(matchVetos).values(
+        ctx.records.map((r, index) => ({
+          matchId: ctx.matchId,
+          entrantId: r.entrantId,
+          mapName: r.mapName,
+          type: r.type,
+          order: index + 1,
+          side: r.side,
+          sidePickedByEntrantId: r.sidePickedByEntrantId,
+        })),
+      );
     }
     if (ctx.status === "done") await syncPlayedMapsFromVeto(tx, ctx.matchId, ctx.records);
   }
   ctx.version += 1;
   await tx
     .update(matchVetoSessions)
-    .set({ status: ctx.status, readyA: ctx.readyA, readyB: ctx.readyB, coinTossWinnerId: ctx.coinTossWinnerId, firstEntrantId: ctx.firstEntrantId, stepStartedAt: ctx.stepStartedAt, staffNotifiedAt: ctx.staffNotifiedAt, version: ctx.version, updatedAt: new Date() })
+    .set({
+      status: ctx.status,
+      readyA: ctx.readyA,
+      readyB: ctx.readyB,
+      coinTossWinnerId: ctx.coinTossWinnerId,
+      firstEntrantId: ctx.firstEntrantId,
+      stepStartedAt: ctx.stepStartedAt,
+      staffNotifiedAt: ctx.staffNotifiedAt,
+      version: ctx.version,
+      updatedAt: new Date(),
+    })
     .where(eq(matchVetoSessions.matchId, ctx.matchId));
 }
 
@@ -377,7 +464,10 @@ function toPublicState(ctx: Ctx, names: { a: string; b: string }): VetoPublicSta
 
 async function entrantNames(game: GameSlug, a: number, b: number): Promise<{ a: string; b: string }> {
   const { entrants } = gameTables(game);
-  const rows = await db.select({ id: entrants.id, displayName: entrants.displayName }).from(entrants).where(inArray(entrants.id, [a, b]));
+  const rows = await db
+    .select({ id: entrants.id, displayName: entrants.displayName })
+    .from(entrants)
+    .where(inArray(entrants.id, [a, b]));
   return { a: rows.find((r) => r.id === a)?.displayName ?? "TBD", b: rows.find((r) => r.id === b)?.displayName ?? "TBD" };
 }
 
@@ -468,7 +558,17 @@ export async function resetVeto(matchId: number): Promise<void> {
     await syncPlayedMapsFromVeto(tx, matchId, []);
     await tx
       .update(matchVetoSessions)
-      .set({ status: "waiting", readyA: false, readyB: false, coinTossWinnerId: null, firstEntrantId: null, stepStartedAt: null, staffNotifiedAt: null, version: sql`${matchVetoSessions.version} + 1`, updatedAt: new Date() })
+      .set({
+        status: "waiting",
+        readyA: false,
+        readyB: false,
+        coinTossWinnerId: null,
+        firstEntrantId: null,
+        stepStartedAt: null,
+        staffNotifiedAt: null,
+        version: sql`${matchVetoSessions.version} + 1`,
+        updatedAt: new Date(),
+      })
       .where(eq(matchVetoSessions.matchId, matchId));
   });
   revalidateTag(matchTag("valorant", matchId), { expire: 0 });

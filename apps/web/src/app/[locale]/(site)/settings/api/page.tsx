@@ -45,7 +45,14 @@ export default async function ApiSettingsPage({ params }: { params: Promise<{ lo
 
       <SettingsNav active="api" />
 
-      <PublicApiKeysSettings keys={keys} blocked={blocked} discordUrl={DISCORD_INVITE_URL} enabled={config.enabled} ratePerSecond={config.ratePerSecond} maxKeys={config.maxKeysPerUser} />
+      <PublicApiKeysSettings
+        keys={keys}
+        blocked={blocked}
+        discordUrl={DISCORD_INVITE_URL}
+        enabled={config.enabled}
+        ratePerSecond={config.ratePerSecond}
+        maxKeys={config.maxKeysPerUser}
+      />
     </div>
   );
 }

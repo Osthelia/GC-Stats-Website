@@ -34,7 +34,14 @@ export default async function PlayerTabsLayout({ children, params }: { children:
 
   return (
     <div>
-      <PlayerHeader game={game} player={player} segment={`${player.id}/${slugify(player.handle)}`} achievements={achievements} availability={availability} lanes={currentLanes} />
+      <PlayerHeader
+        game={game}
+        player={player}
+        segment={`${player.id}/${slugify(player.handle)}`}
+        achievements={achievements}
+        availability={availability}
+        lanes={currentLanes}
+      />
       <PlayerOtherGames games={(personGames?.games ?? []).filter((g) => g !== game)} segment={`${player.id}/${slugify(player.handle)}`} />
       <AddGameProfileBanner personId={player.id} segment={`${player.id}/${slugify(player.handle)}`} />
       {children}

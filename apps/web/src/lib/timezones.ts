@@ -52,7 +52,8 @@ export const TIMEZONE_IDS = [
 
 /** UTC offset of `timeZone` at `at` as "+02:00" / "−05:00", DST included. */
 export function timezoneOffset(timeZone: string, at: Date = new Date()): string {
-  const raw = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "longOffset" }).formatToParts(at).find((p) => p.type === "timeZoneName")?.value ?? "GMT";
+  const raw =
+    new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "longOffset" }).formatToParts(at).find((p) => p.type === "timeZoneName")?.value ?? "GMT";
   const m = /([+\-−])(\d{2}):(\d{2})/.exec(raw);
   if (!m) return "+00:00";
   return `${m[1] === "+" ? "+" : "−"}${m[2]}:${m[3]}`;

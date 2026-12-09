@@ -20,7 +20,17 @@ export type AlertMvp = { handle: string; acs: number; imageUrl: string | null; a
 // `by` is the team that made the veto, `side` the side chosen on the map (picks and decider).
 export type AlertVeto = { order: number; type: string; mapName: string; by: "a" | "b" | null; side: "atk" | "def" | null };
 
-export type AlertMap = { id: number; order: number; mapName: string | null; scoreA: number | null; scoreB: number | null; isCompleted: boolean; mvp: AlertMvp | null; mvpA: AlertMvp | null; mvpB: AlertMvp | null };
+export type AlertMap = {
+  id: number;
+  order: number;
+  mapName: string | null;
+  scoreA: number | null;
+  scoreB: number | null;
+  isCompleted: boolean;
+  mvp: AlertMvp | null;
+  mvpA: AlertMvp | null;
+  mvpB: AlertMvp | null;
+};
 
 export type AlertMatch = {
   id: number;
@@ -73,16 +83,19 @@ function teamMvpOf(kind: AlertKind, match: AlertMatch, side: "a" | "b", map?: Al
   return side === "a" ? match.mvpA : match.mvpB;
 }
 
+/** CDN art is already absolute, only the site assets take the base. */
+const withBase = (baseUrl: string, path: string) => (path.startsWith("/") ? `${baseUrl}${path}` : path);
+
 /** Pictures a template can show, by image source. `baseUrl` prefixes the site assets (empty in the browser). */
 export function buildAlertImages(kind: AlertKind, match: AlertMatch, map: AlertMap | undefined, baseUrl: string): Record<string, string | null> {
   const splash = (mapName: string | null | undefined, hd = false) => {
     const path = (hd ? mapSplashHdUrl : mapSplashUrl)(mapName ?? null);
-    return path ? `${baseUrl}${path}` : null;
+    return path ? withBase(baseUrl, path) : null;
   };
   const sortedMaps = [...match.maps].sort((a, b) => a.order - b.order);
   const sortedVetos = [...match.vetos].sort((a, b) => a.order - b.order);
   const mvp = mvpOf(kind, match, map);
-  const agent = mvp?.agentName ? `${baseUrl}${agentIconUrl(mvp.agentName)}` : null;
+  const agent = mvp?.agentName ? withBase(baseUrl, agentIconUrl(mvp.agentName)) : null;
   return {
     teamA: match.logoA,
     teamB: match.logoB,
@@ -113,7 +126,8 @@ export function buildAlertFields(kind: AlertKind, match: AlertMatch, t: Translat
 
   const mapLabel = (m: AlertMap) => `${m.mapName ?? t("map", { number: m.order })} ${formatScore(m.scoreA, m.scoreB)}`;
   const teamName = (side: "a" | "b" | null) => (side === "a" ? match.nameA : side === "b" ? match.nameB : "");
-  const vetoLabel = (v: AlertVeto) => (v.type === "decider" ? t("vetoDecider", { map: v.mapName }) : t(v.type === "ban" ? "vetoBan" : "vetoPick", { team: teamName(v.by), map: v.mapName }));
+  const vetoLabel = (v: AlertVeto) =>
+    v.type === "decider" ? t("vetoDecider", { map: v.mapName }) : t(v.type === "ban" ? "vetoBan" : "vetoPick", { team: teamName(v.by), map: v.mapName });
   const vetoAction = (type: string) => t(type === "ban" ? "actionBan" : type === "pick" ? "actionPick" : "actionDecider");
 
   return {
@@ -177,8 +191,28 @@ const KAIRO: AlertMvp = { handle: "Kairo", acs: 301, imageUrl: null, agentName: 
 
 // Sample match shown by the editor canvas and the server preview.
 export const SAMPLE_MAPS: AlertMap[] = [
-  { id: 1, order: 1, mapName: "Ascent", scoreA: 13, scoreB: 9, isCompleted: true, mvp: NOVA, mvpA: NOVA, mvpB: { handle: "Echo", acs: 241, imageUrl: null, agentName: "Omen" } },
-  { id: 2, order: 2, mapName: "Haven", scoreA: 8, scoreB: 13, isCompleted: true, mvp: KAIRO, mvpA: { handle: "Nova", acs: 233, imageUrl: null, agentName: "Jett" }, mvpB: KAIRO },
+  {
+    id: 1,
+    order: 1,
+    mapName: "Ascent",
+    scoreA: 13,
+    scoreB: 9,
+    isCompleted: true,
+    mvp: NOVA,
+    mvpA: NOVA,
+    mvpB: { handle: "Echo", acs: 241, imageUrl: null, agentName: "Omen" },
+  },
+  {
+    id: 2,
+    order: 2,
+    mapName: "Haven",
+    scoreA: 8,
+    scoreB: 13,
+    isCompleted: true,
+    mvp: KAIRO,
+    mvpA: { handle: "Nova", acs: 233, imageUrl: null, agentName: "Jett" },
+    mvpB: KAIRO,
+  },
   { id: 3, order: 3, mapName: "Sunset", scoreA: null, scoreB: null, isCompleted: false, mvp: null, mvpA: null, mvpB: null },
 ];
 

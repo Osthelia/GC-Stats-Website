@@ -41,7 +41,10 @@ import type { GameSlug } from "@gc-stats/db/game";
  * take (e.g. the private conversation: both a writer and a reviewer can
  * post in it) — org scope passes if the actor holds at least one.
  */
-async function resolveScope(organizationId: number | null, orgPermission: string | string[]): Promise<{ userId: string; authorId: number; scope: DashboardNewsScope; membership: DashboardOrgMembership | null }> {
+async function resolveScope(
+  organizationId: number | null,
+  orgPermission: string | string[],
+): Promise<{ userId: string; authorId: number; scope: DashboardNewsScope; membership: DashboardOrgMembership | null }> {
   let userId: string;
   let membership: DashboardOrgMembership | null = null;
   if (organizationId !== null) {
@@ -62,7 +65,11 @@ async function resolveScope(organizationId: number | null, orgPermission: string
 }
 
 /** Only meaningful for an org-scoped article — an org can byline any known author, not just whoever is writing it. Individual /dashboard/author articles always keep the writer's own byline (requestedAuthorId ignored). */
-async function resolveArticleAuthorId(organizationId: number | null, requestedAuthorId: number | null, fallbackAuthorId: number): Promise<{ authorId: number; invalid: boolean }> {
+async function resolveArticleAuthorId(
+  organizationId: number | null,
+  requestedAuthorId: number | null,
+  fallbackAuthorId: number,
+): Promise<{ authorId: number; invalid: boolean }> {
   if (organizationId === null || requestedAuthorId === null) return { authorId: fallbackAuthorId, invalid: false };
   const [row] = await db.select({ id: newsAuthors.id }).from(newsAuthors).where(eq(newsAuthors.id, requestedAuthorId)).limit(1);
   if (!row) return { authorId: fallbackAuthorId, invalid: true };
@@ -74,11 +81,27 @@ async function insertNewsMessage(game: GameSlug, newsId: number, userId: string,
   await db.insert(newsMessages).values({ newsId, userId, type, body });
 }
 
-type NewsLogInput = { userId: string; organizationId: number | null; newsId: number; event: ActivityEvent; description: string; changes?: ActivityChanges; section?: string };
+type NewsLogInput = {
+  userId: string;
+  organizationId: number | null;
+  newsId: number;
+  event: ActivityEvent;
+  description: string;
+  changes?: ActivityChanges;
+  section?: string;
+};
 
 /** Individual articles (organizationId null) are logged too, but only org articles show in an org's log tab. */
 async function logNews({ userId, organizationId, newsId, event, description, changes, section }: NewsLogInput): Promise<void> {
-  await logActivity({ subject: "news", subjectId: newsId, event, description, actorUserId: userId, changes, properties: { organizationId, ...(section && { section }) } });
+  await logActivity({
+    subject: "news",
+    subjectId: newsId,
+    event,
+    description,
+    actorUserId: userId,
+    changes,
+    properties: { organizationId, ...(section && { section }) },
+  });
 }
 
 export type NewsArticleField = "title" | "slug" | "lang" | "excerpt" | "content" | "authorId";
@@ -102,7 +125,11 @@ export type NewsArticleInput = {
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-async function validateArticle(game: GameSlug, input: NewsArticleInput, excludeId?: number): Promise<{ fieldErrors: NewsArticleFieldErrors; slug: string; content: string }> {
+async function validateArticle(
+  game: GameSlug,
+  input: NewsArticleInput,
+  excludeId?: number,
+): Promise<{ fieldErrors: NewsArticleFieldErrors; slug: string; content: string }> {
   const { news } = gameTables(game);
   const fieldErrors: NewsArticleFieldErrors = {};
 
@@ -110,7 +137,7 @@ async function validateArticle(game: GameSlug, input: NewsArticleInput, excludeI
   if (!title) fieldErrors.title = "required";
   else if (title.length > 255) fieldErrors.title = "tooLong";
 
-  let slug = input.slug.trim() || (title ? slugify(title, "article") : "");
+  const slug = input.slug.trim() || (title ? slugify(title, "article") : "");
   if (slug.length > 255) fieldErrors.slug = "tooLong";
   else if (slug && !SLUG_RE.test(slug)) fieldErrors.slug = "invalid";
 
@@ -167,11 +194,25 @@ export async function createDashboardNewsArticle(game: GameSlug, organizationId:
   return { ok: true, id: created.id };
 }
 
-export async function updateDashboardNewsArticle(game: GameSlug, organizationId: number | null, newsId: number, input: NewsArticleInput): Promise<NewsArticleResult> {
+export async function updateDashboardNewsArticle(
+  game: GameSlug,
+  organizationId: number | null,
+  newsId: number,
+  input: NewsArticleInput,
+): Promise<NewsArticleResult> {
   const { news } = gameTables(game);
-  const { userId, authorId: selfAuthorId, scope, membership } = await resolveScope(organizationId, [ORGANIZATION_PERMISSIONS.newsEdit, ORGANIZATION_PERMISSIONS.newsEditPublished]);
+  const {
+    userId,
+    authorId: selfAuthorId,
+    scope,
+    membership,
+  } = await resolveScope(organizationId, [ORGANIZATION_PERMISSIONS.newsEdit, ORGANIZATION_PERMISSIONS.newsEditPublished]);
 
-  const [existing] = await db.select().from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select()
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, fieldErrors: { title: "notFound" } };
   if (isUnderReview(existing.status)) return { ok: false, fieldErrors: {}, error: "locked" };
   if (existing.status === "published") {
@@ -196,7 +237,8 @@ export async function updateDashboardNewsArticle(game: GameSlug, organizationId:
   // The body is too large for a before/after diff, only flag that it changed.
   const changes = diffChanges(existing, values);
   if (existing.content !== content) changes.content = { old: null, new: "changed" };
-  if (Object.keys(changes).length > 0) await logNews({ userId, organizationId, newsId, event: "updated", description: `Updated news article #${newsId} (${values.title})`, changes });
+  if (Object.keys(changes).length > 0)
+    await logNews({ userId, organizationId, newsId, event: "updated", description: `Updated news article #${newsId} (${values.title})`, changes });
 
   return { ok: true, id: newsId };
 }
@@ -213,11 +255,20 @@ export type SimpleNewsResult = { ok: true } | { ok: false; error: "notFound" | "
  * 'approved' (the PR-style gate); the individual /dashboard/author space has
  * no review step, so any status may be published directly, same as before.
  */
-export async function publishDashboardNewsArticle(game: GameSlug, organizationId: number | null, newsId: number, scheduledAt?: string | null): Promise<SimpleNewsResult> {
+export async function publishDashboardNewsArticle(
+  game: GameSlug,
+  organizationId: number | null,
+  newsId: number,
+  scheduledAt?: string | null,
+): Promise<SimpleNewsResult> {
   const { news } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, ORGANIZATION_PERMISSIONS.newsPublish);
 
-  const [existing] = await db.select({ id: news.id, status: news.status, publishedAt: news.publishedAt }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id, status: news.status, publishedAt: news.publishedAt })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
   if (organizationId !== null && existing.status !== "approved") return { ok: false, error: "invalidState" };
 
@@ -231,7 +282,18 @@ export async function publishDashboardNewsArticle(game: GameSlug, organizationId
   await db.update(news).set({ status: "published", publishedAt: publishAt, updatedAt: new Date() }).where(eq(news.id, newsId));
   const scheduled = publishAt.getTime() > Date.now();
   await insertNewsMessage(game, newsId, userId, scheduled ? "scheduled" : "published", publishAt.toISOString());
-  await logNews({ userId, organizationId, newsId, event: "updated", description: `${scheduled ? "Scheduled" : "Published"} news article #${newsId}`, section: "status", changes: { status: { old: existing.status, new: "published" }, publishedAt: { old: existing.publishedAt?.toISOString() ?? null, new: publishAt.toISOString() } } });
+  await logNews({
+    userId,
+    organizationId,
+    newsId,
+    event: "updated",
+    description: `${scheduled ? "Scheduled" : "Published"} news article #${newsId}`,
+    section: "status",
+    changes: {
+      status: { old: existing.status, new: "published" },
+      publishedAt: { old: existing.publishedAt?.toISOString() ?? null, new: publishAt.toISOString() },
+    },
+  });
 
   return { ok: true };
 }
@@ -241,13 +303,25 @@ export async function unpublishDashboardNewsArticle(game: GameSlug, organization
   const { news } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, ORGANIZATION_PERMISSIONS.newsPublish);
 
-  const [existing] = await db.select({ id: news.id, status: news.status }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id, status: news.status })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
   if (existing.status !== "published") return { ok: false, error: "invalidState" };
 
   await db.update(news).set({ status: "draft", publishedAt: null, updatedAt: new Date() }).where(eq(news.id, newsId));
   await insertNewsMessage(game, newsId, userId, "unpublished", "");
-  await logNews({ userId, organizationId, newsId, event: "updated", description: `Unpublished news article #${newsId}`, section: "status", changes: { status: { old: "published", new: "draft" } } });
+  await logNews({
+    userId,
+    organizationId,
+    newsId,
+    event: "updated",
+    description: `Unpublished news article #${newsId}`,
+    section: "status",
+    changes: { status: { old: "published", new: "draft" } },
+  });
 
   return { ok: true };
 }
@@ -257,13 +331,25 @@ export async function submitDashboardNewsForReview(game: GameSlug, organizationI
   const { news } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, ORGANIZATION_PERMISSIONS.newsEdit);
 
-  const [existing] = await db.select({ id: news.id, status: news.status }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id, status: news.status })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
   if (existing.status !== "draft" && existing.status !== "changes_requested") return { ok: false, error: "invalidState" };
 
   await db.update(news).set({ status: "in_review", submittedBy: userId, submittedAt: new Date(), updatedAt: new Date() }).where(eq(news.id, newsId));
   await insertNewsMessage(game, newsId, userId, "submitted", "");
-  await logNews({ userId, organizationId, newsId, event: "updated", description: `Submitted news article #${newsId} for review`, section: "status", changes: { status: { old: existing.status, new: "in_review" } } });
+  await logNews({
+    userId,
+    organizationId,
+    newsId,
+    event: "updated",
+    description: `Submitted news article #${newsId} for review`,
+    section: "status",
+    changes: { status: { old: existing.status, new: "in_review" } },
+  });
 
   return { ok: true };
 }
@@ -273,13 +359,25 @@ export async function approveDashboardNewsArticle(game: GameSlug, organizationId
   const { news } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, ORGANIZATION_PERMISSIONS.newsReview);
 
-  const [existing] = await db.select({ id: news.id, status: news.status }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id, status: news.status })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
   if (existing.status !== "in_review") return { ok: false, error: "invalidState" };
 
   await db.update(news).set({ status: "approved", reviewedBy: userId, reviewedAt: new Date(), updatedAt: new Date() }).where(eq(news.id, newsId));
   await insertNewsMessage(game, newsId, userId, "approved", "");
-  await logNews({ userId, organizationId, newsId, event: "updated", description: `Approved news article #${newsId}`, section: "status", changes: { status: { old: "in_review", new: "approved" } } });
+  await logNews({
+    userId,
+    organizationId,
+    newsId,
+    event: "updated",
+    description: `Approved news article #${newsId}`,
+    section: "status",
+    changes: { status: { old: "in_review", new: "approved" } },
+  });
 
   return { ok: true };
 }
@@ -291,7 +389,11 @@ export async function requestDashboardNewsChanges(game: GameSlug, organizationId
   const { news } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, ORGANIZATION_PERMISSIONS.newsReview);
 
-  const [existing] = await db.select({ id: news.id, status: news.status }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id, status: news.status })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
   if (existing.status !== "in_review") return { ok: false, error: "invalidState" };
 
@@ -300,7 +402,15 @@ export async function requestDashboardNewsChanges(game: GameSlug, organizationId
 
   await db.update(news).set({ status: "changes_requested", reviewedBy: userId, reviewedAt: new Date(), updatedAt: new Date() }).where(eq(news.id, newsId));
   await insertNewsMessage(game, newsId, userId, "changes_requested", trimmed);
-  await logNews({ userId, organizationId, newsId, event: "updated", description: `Requested changes on news article #${newsId}`, section: "status", changes: { status: { old: "in_review", new: "changes_requested" } } });
+  await logNews({
+    userId,
+    organizationId,
+    newsId,
+    event: "updated",
+    description: `Requested changes on news article #${newsId}`,
+    section: "status",
+    changes: { status: { old: "in_review", new: "changes_requested" } },
+  });
 
   return { ok: true };
 }
@@ -317,7 +427,11 @@ export async function postDashboardNewsMessage(game: GameSlug, organizationId: n
     ORGANIZATION_PERMISSIONS.newsPublish,
   ]);
 
-  const [existing] = await db.select({ id: news.id }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
   const trimmed = body.trim();
@@ -333,11 +447,23 @@ export async function archiveDashboardNewsArticle(game: GameSlug, organizationId
   const { news } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, ORGANIZATION_PERMISSIONS.newsDelete);
 
-  const [existing] = await db.select({ id: news.id, status: news.status }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id, status: news.status })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
   await db.update(news).set({ status: "archived", updatedAt: new Date() }).where(eq(news.id, newsId));
-  await logNews({ userId, organizationId, newsId, event: "updated", description: `Archived news article #${newsId}`, section: "status", changes: { status: { old: existing.status, new: "archived" } } });
+  await logNews({
+    userId,
+    organizationId,
+    newsId,
+    event: "updated",
+    description: `Archived news article #${newsId}`,
+    section: "status",
+    changes: { status: { old: existing.status, new: "archived" } },
+  });
   return { ok: true };
 }
 
@@ -346,12 +472,24 @@ export async function unarchiveDashboardNewsArticle(game: GameSlug, organization
   const { news } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, ORGANIZATION_PERMISSIONS.newsDelete);
 
-  const [existing] = await db.select({ id: news.id, status: news.status }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id, status: news.status })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
   if (existing.status !== "archived") return { ok: false, error: "invalidState" };
 
   await db.update(news).set({ status: "draft", updatedAt: new Date() }).where(eq(news.id, newsId));
-  await logNews({ userId, organizationId, newsId, event: "updated", description: `Unarchived news article #${newsId}`, section: "status", changes: { status: { old: "archived", new: "draft" } } });
+  await logNews({
+    userId,
+    organizationId,
+    newsId,
+    event: "updated",
+    description: `Unarchived news article #${newsId}`,
+    section: "status",
+    changes: { status: { old: "archived", new: "draft" } },
+  });
   return { ok: true };
 }
 
@@ -359,7 +497,11 @@ export async function deleteDashboardNewsArticle(game: GameSlug, organizationId:
   const { news, newsImages } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, ORGANIZATION_PERMISSIONS.newsDelete);
 
-  const [existing] = await db.select({ id: news.id, title: news.title }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id, title: news.title })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
   const images = await db.select({ id: newsImages.id }).from(newsImages).where(eq(newsImages.newsId, newsId));
@@ -378,31 +520,62 @@ export async function deleteDashboardNewsArticle(game: GameSlug, organizationId:
 export async function toggleDashboardNewsFeature(game: GameSlug, organizationId: number | null, newsId: number, value: boolean): Promise<SimpleNewsResult> {
   const { news } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, ORGANIZATION_PERMISSIONS.newsPublish);
-  const [existing] = await db.select({ id: news.id, isFeatured: news.isFeatured }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id, isFeatured: news.isFeatured })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
   await db.update(news).set({ isFeatured: value, updatedAt: new Date() }).where(eq(news.id, newsId));
-  await logNews({ userId, organizationId, newsId, event: "updated", description: `${value ? "Featured" : "Unfeatured"} news article #${newsId}`, changes: { isFeatured: { old: existing.isFeatured, new: value } } });
+  await logNews({
+    userId,
+    organizationId,
+    newsId,
+    event: "updated",
+    description: `${value ? "Featured" : "Unfeatured"} news article #${newsId}`,
+    changes: { isFeatured: { old: existing.isFeatured, new: value } },
+  });
   return { ok: true };
 }
 
 export async function toggleDashboardNewsShowOnHome(game: GameSlug, organizationId: number | null, newsId: number, value: boolean): Promise<SimpleNewsResult> {
   const { news } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, ORGANIZATION_PERMISSIONS.newsPublish);
-  const [existing] = await db.select({ id: news.id, showOnHome: news.showOnHome }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id, showOnHome: news.showOnHome })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
   await db.update(news).set({ showOnHome: value, updatedAt: new Date() }).where(eq(news.id, newsId));
-  await logNews({ userId, organizationId, newsId, event: "updated", description: `${value ? "Showed" : "Hid"} news article #${newsId} on home`, changes: { showOnHome: { old: existing.showOnHome, new: value } } });
+  await logNews({
+    userId,
+    organizationId,
+    newsId,
+    event: "updated",
+    description: `${value ? "Showed" : "Hid"} news article #${newsId} on home`,
+    changes: { showOnHome: { old: existing.showOnHome, new: value } },
+  });
   return { ok: true };
 }
 
 export type SyncNewsRelationsInput = { teamIds: number[]; personIds: number[]; tournamentIds: number[] };
 
-export async function syncDashboardNewsRelations(game: GameSlug, organizationId: number | null, newsId: number, input: SyncNewsRelationsInput): Promise<SimpleNewsResult> {
+export async function syncDashboardNewsRelations(
+  game: GameSlug,
+  organizationId: number | null,
+  newsId: number,
+  input: SyncNewsRelationsInput,
+): Promise<SimpleNewsResult> {
   const { news, newsRelations } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, [ORGANIZATION_PERMISSIONS.newsEdit, ORGANIZATION_PERMISSIONS.newsEditPublished]);
-  const [existing] = await db.select({ id: news.id }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
   await db.delete(newsRelations).where(eq(newsRelations.newsId, newsId));
@@ -422,10 +595,19 @@ export type UploadNewsImageResult = { ok: true; id: string; url: string } | { ok
 
 const MAX_NEWS_IMAGE_BYTES = 10 * 1024 * 1024;
 
-export async function uploadDashboardNewsImage(game: GameSlug, organizationId: number | null, newsId: number, formData: FormData): Promise<UploadNewsImageResult> {
+export async function uploadDashboardNewsImage(
+  game: GameSlug,
+  organizationId: number | null,
+  newsId: number,
+  formData: FormData,
+): Promise<UploadNewsImageResult> {
   const { news, newsImages } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, [ORGANIZATION_PERMISSIONS.newsEdit, ORGANIZATION_PERMISSIONS.newsEditPublished]);
-  const [existing] = await db.select({ id: news.id, authorId: news.authorId }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id, authorId: news.authorId })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
   const file = formData.get("file");
@@ -446,16 +628,27 @@ export async function uploadDashboardNewsImage(game: GameSlug, organizationId: n
 export async function setDashboardNewsCover(game: GameSlug, organizationId: number | null, newsId: number, newsImageId: string): Promise<SimpleNewsResult> {
   const { news, newsImages } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, [ORGANIZATION_PERMISSIONS.newsEdit, ORGANIZATION_PERMISSIONS.newsEditPublished]);
-  const [existing] = await db.select({ id: news.id }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
   // Only one of THIS article's own uploaded images can become its cover —
   // mirrors V1's NewsMediaController::setCover, prevents pointing the cover
   // at an arbitrary image row via a tampered id.
-  const [image] = await db.select({ id: newsImages.id }).from(newsImages).where(and(eq(newsImages.id, newsImageId), eq(newsImages.newsId, newsId))).limit(1);
+  const [image] = await db
+    .select({ id: newsImages.id })
+    .from(newsImages)
+    .where(and(eq(newsImages.id, newsImageId), eq(newsImages.newsId, newsId)))
+    .limit(1);
   if (!image) return { ok: false, error: "notFound" };
 
-  await db.update(news).set({ imageCover: newsImageUrl(newsImageId), updatedAt: new Date() }).where(eq(news.id, newsId));
+  await db
+    .update(news)
+    .set({ imageCover: newsImageUrl(newsImageId), updatedAt: new Date() })
+    .where(eq(news.id, newsId));
   await logNews({ userId, organizationId, newsId, event: "updated", description: `Changed cover of news article #${newsId}`, section: "image" });
 
   return { ok: true };
@@ -464,10 +657,18 @@ export async function setDashboardNewsCover(game: GameSlug, organizationId: numb
 export async function deleteDashboardNewsImage(game: GameSlug, organizationId: number | null, newsId: number, newsImageId: string): Promise<SimpleNewsResult> {
   const { news, newsImages } = gameTables(game);
   const { userId, scope } = await resolveScope(organizationId, [ORGANIZATION_PERMISSIONS.newsEdit, ORGANIZATION_PERMISSIONS.newsEditPublished]);
-  const [existing] = await db.select({ id: news.id }).from(news).where(and(eq(news.id, newsId), scopeCondition(game, scope))).limit(1);
+  const [existing] = await db
+    .select({ id: news.id })
+    .from(news)
+    .where(and(eq(news.id, newsId), scopeCondition(game, scope)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
-  const [image] = await db.select({ id: newsImages.id }).from(newsImages).where(and(eq(newsImages.id, newsImageId), eq(newsImages.newsId, newsId))).limit(1);
+  const [image] = await db
+    .select({ id: newsImages.id })
+    .from(newsImages)
+    .where(and(eq(newsImages.id, newsImageId), eq(newsImages.newsId, newsId)))
+    .limit(1);
   if (!image) return { ok: false, error: "notFound" };
 
   await db.delete(newsImages).where(eq(newsImages.id, newsImageId));
@@ -480,7 +681,8 @@ export async function deleteDashboardNewsImage(game: GameSlug, organizationId: n
 async function requireNewsEditAccess(organizationId: number | null): Promise<void> {
   if (organizationId !== null) {
     const { membership } = await requireDashboardOrgActor(organizationId);
-    if (!hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.newsEdit) && !hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.newsEditPublished)) throw new Error("Not authorized");
+    if (!hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.newsEdit) && !hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.newsEditPublished))
+      throw new Error("Not authorized");
     return;
   }
   await requireAuthorActor();

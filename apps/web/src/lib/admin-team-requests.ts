@@ -29,7 +29,7 @@ import {
   type TeamRequestTab,
 } from "@/lib/team-requests/constants";
 
-const { entrants, mapPlayerStats, maps, matches, people, rosterMemberships, teams, tournaments } = valorantTables;
+const { entrants, mapPlayerStats, maps, matches, people, teams, tournaments } = valorantTables;
 
 const PLAYER_ROLES = ["player", "player-igl", "sub"];
 const MANAGER_ROLES = ["manager"];
@@ -94,7 +94,12 @@ function windowStart(): Date {
 }
 
 function noRequestYet() {
-  return notExists(db.select({ one: sql`1` }).from(teamInfoRequests).where(eq(teamInfoRequests.teamId, teams.id)));
+  return notExists(
+    db
+      .select({ one: sql`1` })
+      .from(teamInfoRequests)
+      .where(eq(teamInfoRequests.teamId, teams.id)),
+  );
 }
 
 function recommendedConditions() {
@@ -104,7 +109,7 @@ function recommendedConditions() {
     isNotNull(matches.scheduledAt),
     gte(matches.scheduledAt, windowStart()),
     lte(matches.scheduledAt, new Date()),
-    noRequestYet()
+    noRequestYet(),
   );
 }
 
@@ -136,7 +141,11 @@ export async function listRecommendedTeams(): Promise<RecommendedTeamRow[]> {
     }))
     .sort((x, y) => y.lastPlayedAt.localeCompare(x.lastPlayedAt));
 
-  const logos = await getCurrentLogoUrls("team", list.map((r) => r.teamId), "valorant");
+  const logos = await getCurrentLogoUrls(
+    "team",
+    list.map((r) => r.teamId),
+    "valorant",
+  );
   return list.map((r) => ({ ...r, teamLogoUrl: logos.get(r.teamId) ?? null }));
 }
 
@@ -154,11 +163,7 @@ export async function getTeamRequestCounts(userId: string, scope: TeamRequestSco
   const owner = scope === "mine" ? eq(teamInfoRequests.createdBy, userId) : undefined;
   const [recommended, byStatus] = await Promise.all([
     countRecommendedTeams(),
-    db
-      .select({ status: teamInfoRequests.status, total: count() })
-      .from(teamInfoRequests)
-      .where(owner)
-      .groupBy(teamInfoRequests.status),
+    db.select({ status: teamInfoRequests.status, total: count() }).from(teamInfoRequests).where(owner).groupBy(teamInfoRequests.status),
   ]);
   const get = (status: string) => byStatus.find((r) => r.status === status)?.total ?? 0;
   return { recommended, pending: get("pending"), done: get("done") };
@@ -234,7 +239,10 @@ function channelContacts(socials: Record<string, string | null>, kind: TeamReque
 }
 
 /** Players who played one of the last matches without a roster stint covering that day. */
-async function findUnlistedPlayers(teamId: number, stints: { personId: number; role: string; since: string | null; until: string | null }[]): Promise<UnlistedPlayer[]> {
+async function findUnlistedPlayers(
+  teamId: number,
+  stints: { personId: number; role: string; since: string | null; until: string | null }[],
+): Promise<UnlistedPlayer[]> {
   const recent = await db
     .select({ matchId: matches.id, entrantId: entrants.id, scheduledAt: matches.scheduledAt })
     .from(entrants)
@@ -249,7 +257,12 @@ async function findUnlistedPlayers(teamId: number, stints: { personId: number; r
     .from(mapPlayerStats)
     .innerJoin(maps, eq(maps.id, mapPlayerStats.mapId))
     .innerJoin(people, eq(people.id, mapPlayerStats.personId))
-    .where(inArray(maps.matchId, recent.map((m) => m.matchId)));
+    .where(
+      inArray(
+        maps.matchId,
+        recent.map((m) => m.matchId),
+      ),
+    );
 
   const matchById = new Map(recent.map((m) => [`${m.matchId}:${m.entrantId}`, m]));
   const found = new Map<number, UnlistedPlayer>();
@@ -260,7 +273,8 @@ async function findUnlistedPlayers(teamId: number, stints: { personId: number; r
     if (!match?.scheduledAt) continue;
     const day = match.scheduledAt.toISOString().slice(0, 10);
     const covered = stints.some(
-      (s) => s.personId === row.personId && PLAYER_ROLES.includes(s.role) && (!s.since || s.since.slice(0, 10) <= day) && (!s.until || s.until.slice(0, 10) >= day)
+      (s) =>
+        s.personId === row.personId && PLAYER_ROLES.includes(s.role) && (!s.since || s.since.slice(0, 10) <= day) && (!s.until || s.until.slice(0, 10) >= day),
     );
     if (covered) continue;
 
@@ -358,7 +372,10 @@ export async function getTeamRequestContext(teamId: number, userId: string): Pro
     socials,
     currentRoster,
     pastRoster,
-    unlistedPlayers: await findUnlistedPlayers(teamId, roster.map((m) => ({ personId: m.personId, role: m.role, since: m.since, until: m.until }))),
+    unlistedPlayers: await findUnlistedPlayers(
+      teamId,
+      roster.map((m) => ({ personId: m.personId, role: m.role, since: m.since, until: m.until })),
+    ),
     contacts: uniqueContacts,
     lastContact: last ? { kind: last.kind as TeamRequestContactKind, channel: last.channel as TeamRequestContactChannel, value: last.value } : null,
     pendingRequestId: pending[0]?.id ?? null,

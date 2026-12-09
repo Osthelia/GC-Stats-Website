@@ -34,8 +34,14 @@ export function CountryFlag({ code, secondaryCode, className }: { code: string |
   // styles always win over stylesheet rules here), not a class.
   return (
     <span className={cn("relative inline-block shrink-0 overflow-hidden rounded-[2px]", className)}>
-      <span className={cn("fi", flagClass)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", clipPath: "polygon(0 0, 100% 0, 0 100%)" }} />
-      <span className={cn("fi", secondaryFlagClass)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }} />
+      <span
+        className={cn("fi", flagClass)}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
+      />
+      <span
+        className={cn("fi", secondaryFlagClass)}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
+      />
     </span>
   );
 }

@@ -38,13 +38,7 @@ function GenericError({ message }: { message: string }) {
   );
 }
 
-export default async function OAuthAuthorizePage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<SearchParams>;
-}) {
+export default async function OAuthAuthorizePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<SearchParams> }) {
   const { locale } = await params;
   setRequestLocale(locale as AppLocale);
   const sp = await searchParams;

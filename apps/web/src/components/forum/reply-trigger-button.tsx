@@ -14,7 +14,17 @@ import { useForumReply } from "@/components/forum/forum-reply-context";
 
 const PREVIEW_LENGTH = 140;
 
-export function ReplyTriggerButton({ messageId, authorUsername, body, canReply }: { messageId: number; authorUsername: string | null; body: string; canReply: boolean }) {
+export function ReplyTriggerButton({
+  messageId,
+  authorUsername,
+  body,
+  canReply,
+}: {
+  messageId: number;
+  authorUsername: string | null;
+  body: string;
+  canReply: boolean;
+}) {
   const t = useTranslations("forum.message");
   const { setReplyTarget } = useForumReply();
 

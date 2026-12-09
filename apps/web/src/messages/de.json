@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Eine Spende tätigen",
-      "body": "Eine einmalige oder wiederkehrende Spende auf Ko-fi hilft uns, Hosting und die für das Projekt aufgewendete Zeit zu decken, ohne jemals etwas hinter eine Bezahlschranke zu stellen.",
-      "cta": "Unterstützen Sie uns auf Ko-fi"
+      "body": "Eine einmalige oder wiederkehrende Spende hilft uns, Hosting und die für das Projekt aufgewendete Zeit zu decken, ohne jemals etwas hinter eine Bezahlschranke zu stellen."
     },
     "contact": {
       "title": "Kontaktieren Sie uns",
@@ -1238,19 +1237,11 @@
           },
           "linked": {
             "label": "Verknüpfte Konten",
-            "items": [
-              "Discord, Twitch oder Twitter/X-ID",
-              "Name und Avatar auf dieser Plattform",
-              "Anmeldetoken, nur für deine Anmeldung verwendet"
-            ]
+            "items": ["Discord, Twitch oder Twitter/X-ID", "Name und Avatar auf dieser Plattform", "Anmeldetoken, nur für deine Anmeldung verwendet"]
           },
           "developers": {
             "label": "Entwickler",
-            "items": [
-              "API-Schlüssel",
-              "OAuth-Anwendungen und von dir erteilte Berechtigungen",
-              "Verlauf der API-Aufrufe"
-            ]
+            "items": ["API-Schlüssel", "OAuth-Anwendungen und von dir erteilte Berechtigungen", "Verlauf der API-Aufrufe"]
           }
         },
         "source": "Du, bei der Registrierung und in deinen Einstellungen. Verknüpfte Konten werden von der Plattform übermittelt, wenn du sie verknüpfst.",
@@ -1262,11 +1253,7 @@
         "groups": {
           "loginLog": {
             "label": "Anmeldeverlauf",
-            "items": [
-              "Anmeldungen, fehlgeschlagene Anmeldungen und Sicherheitsänderungen",
-              "Datum",
-              "IP-Adresse"
-            ]
+            "items": ["Anmeldungen, fehlgeschlagene Anmeldungen und Sicherheitsänderungen", "Datum", "IP-Adresse"]
           },
           "accessLogs": {
             "label": "Zugriffsprotokolle",
@@ -1289,18 +1276,11 @@
         "groups": {
           "requests": {
             "label": "Deine Anfragen",
-            "items": [
-              "Änderungsvorschläge und der Austausch mit dem Team dazu",
-              "Meldungen, die du sendest"
-            ]
+            "items": ["Änderungsvorschläge und der Austausch mit dem Team dazu", "Meldungen, die du sendest"]
           },
           "moderation": {
             "label": "Moderation",
-            "items": [
-              "Verwarnungen und Sanktionen, mit ihrem Grund",
-              "Vom automatischen Filter erkannte Nachrichten",
-              "Verlauf der Moderationsaktionen"
-            ]
+            "items": ["Verwarnungen und Sanktionen, mit ihrem Grund", "Vom automatischen Filter erkannte Nachrichten", "Verlauf der Moderationsaktionen"]
           }
         },
         "source": "Deine Anfragen und Meldungen sowie die Entscheidungen unseres Moderationsteams.",
@@ -1312,28 +1292,15 @@
         "groups": {
           "identity": {
             "label": "Identität",
-            "items": [
-              "Spielername und frühere Namen",
-              "Vor- und Nachname",
-              "Land",
-              "Pronomen",
-              "Geburtsdatum",
-              "Biografie und soziale Netzwerke"
-            ]
+            "items": ["Spielername und frühere Namen", "Vor- und Nachname", "Land", "Pronomen", "Geburtsdatum", "Biografie und soziale Netzwerke"]
           },
           "career": {
             "label": "Karriere",
-            "items": [
-              "Teams und Rollen",
-              "Gespielte Turniere und Matches",
-              "Organisationen und Produktionscredits"
-            ]
+            "items": ["Teams und Rollen", "Gespielte Turniere und Matches", "Organisationen und Produktionscredits"]
           },
           "hidden": {
             "label": "Nie angezeigt",
-            "items": [
-              "Riot-Konten, nur verwendet, um Spielstatistiken dem richtigen Profil zuzuordnen"
-            ]
+            "items": ["Riot-Konten, nur verwendet, um Spielstatistiken dem richtigen Profil zuzuordnen"]
           }
         },
         "source": "Die Person selbst oder ihre Organisation, unser Team aus öffentlichen Quellen (Liquipedia, offizielle Ankündigungen) oder die Community über einen von unserem Team geprüften Vorschlag. Riot-Konten stammen aus der offiziellen Riot-Games-API oder von Leaguepedia oder werden von unserem Team eingetragen.",
@@ -1345,13 +1312,7 @@
         "groups": {
           "stats": {
             "label": "Für jedes gespielte Valorant-Match",
-            "items": [
-              "Gespielte Agenten",
-              "Kills, Tode und Assists",
-              "Schaden",
-              "Wirtschaft und Ausrüstung",
-              "Positionen auf der Karte"
-            ]
+            "items": ["Gespielte Agenten", "Kills, Tode und Assists", "Schaden", "Wirtschaft und Ausrüstung", "Positionen auf der Karte"]
           },
           "league": {
             "label": "Für jedes gespielte League-of-Legends-Spiel",
@@ -1374,11 +1335,7 @@
         "groups": {
           "content": {
             "label": "Was du veröffentlichst",
-            "items": [
-              "Forennachrichten",
-              "Reaktionen",
-              "Pick'em-Tipps und Gruppen"
-            ]
+            "items": ["Forennachrichten", "Reaktionen", "Pick'em-Tipps und Gruppen"]
           }
         },
         "source": "Du.",
@@ -1842,6 +1799,22 @@
     "colChampion": "Champion",
     "allGames": "Alle Spiele",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Spenden",
+    "title": "Osthelia unterstützen",
+    "lead": "Dank dir bleibt Osthelia kostenlos und unabhängig. Wähle die Plattform, die dir passt.",
+    "close": "Schließen",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Eine Spende an den Verein über eine Plattform für Vereine.",
+      "fee": "Ohne Gebühren"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Eine einmalige oder monatliche Spende, ohne Verpflichtung.",
+      "fee": "Ohne Gebühren"
+    }
   },
   "footer": {
     "tagline": "Jeder offizielle Game Changers Wettbewerb, an einem Ort.",
@@ -2742,7 +2715,12 @@
         "aliasesRemove": "Entfernen",
         "sectionIdentifiers": "Kennungen",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "Esports Riot ID",
+        "fieldEsportsPuuids": "Esport PUUIDs",
+        "esportsPuuidsHint": "Ein Spieler kann mehrere Esport Konten haben. Beim Abrufen der Karten gefundene Konten werden hier hinzugefügt.",
+        "esportsPuuidsPlaceholder": "PUUID einfügen",
+        "esportsPuuidsAdd": "Hinzufügen",
+        "esportsPuuidsEmpty": "Keine Esport PUUID.",
+        "esportsPuuidsRemove": "Entfernen",
         "sectionLinkedAccount": "Verknüpftes Konto",
         "linkedAccountNone": "Kein verknüpftes Konto.",
         "linkedAccountUnlink": "Verknüpfung aufheben",
@@ -2803,6 +2781,8 @@
           "manager": "Manager:in"
         },
         "error": {
+          "puuidInvalid": "{puuid} ist keine gültige PUUID (keine Leerzeichen, höchstens 255 Zeichen).",
+          "puuidTaken": "{puuid} gehört bereits zu {handle}.",
           "required": "Dieses Feld ist erforderlich.",
           "tooLong": "Dieses Feld ist zu lang.",
           "invalid": "Ungültiger Wert.",
@@ -3927,6 +3907,11 @@
         "setUpdateSuccess": "Set umbenannt.",
         "fieldParentSet": "Set",
         "parentSetNone": "Keins (Stage-Ebene)",
+        "fieldRiotClient": "Riot Client",
+        "fieldRiotClientHint": "Die Riot Server, auf denen die Partien dieses Sets laufen. Das erste importierte Match füllt den Wert.",
+        "riotClientUnset": "Nicht festgelegt",
+        "riotClientEsports": "Esport",
+        "riotClientRegion": "Turnierregion",
         "fieldParentSetHint": "Container eines Sets werden gemeinsam unter seinem Namen angezeigt.",
         "deleteSetTitle": "Set löschen",
         "deleteSetConfirm": "Das Set „{name}“ mit allem Inhalt (Container und Matches) endgültig löschen?",
@@ -4114,28 +4099,17 @@
         "matchLabelFallback": "Runde {round}",
         "destinationContainer": "Kommt weiter zu {container} ({stage}, {tournament})",
         "destinationPlacement": "Platzierung {placement} · {label}",
-        "create": {
-          "title": "Neue Qualifikationsregel",
-          "description": "Legen Sie fest, was die Regel bestimmt (ein Rangbereich einer Gruppe oder das Ergebnis eines Matches), und danach, was sie gewährt."
-        },
-        "edit": {
-          "title": "Qualifikationsregel bearbeiten",
-          "description": "Eine Änderung der Quelle oder des Ziels führt dazu, dass diese Regel beim nächsten Auflösen im Bracket neu bewertet wird."
+        "bulk": {
+          "sourcePlaceholder": "Gruppe oder Matchergebnis wählen",
+          "sourceSearch": "Gruppe oder Match suchen",
+          "groupOption": "Tabelle von {container} ({stage})"
         },
         "sectionSource": "Quelle",
-        "fieldSourceKind": "Quelltyp",
-        "sourceKindRank": "Rangbereich in einer Gruppe",
-        "sourceKindMatch": "Ergebnis eines bestimmten Matches",
-        "fieldSourceContainer": "Gruppe",
-        "fieldSourceContainerPlaceholder": "Eine Gruppe auswählen",
         "fieldRankFrom": "Von Rang",
         "fieldRankTo": "Bis Rang",
-        "fieldSourceMatch": "Match",
-        "fieldSourceMatchPlaceholder": "Ein Match auswählen",
         "fieldOutcome": "Ergebnis",
         "outcomeWinner": "Sieger",
         "outcomeLoser": "Verlierer",
-        "sectionDestination": "Ziel",
         "fieldDestinationKind": "Zieltyp",
         "destinationKindContainer": "Kommt weiter in einen anderen Container",
         "destinationKindPlacement": "Endplatzierung",
@@ -4152,18 +4126,32 @@
         "save": "Speichern",
         "saving": "Speichern…",
         "saveSuccess": "Qualifikationsregel gespeichert.",
-        "noContainersNotice": "In diesem Turnier ist noch kein Gruppencontainer verfügbar.",
-        "noMatchesNotice": "In diesem Turnier ist noch kein Match verfügbar.",
         "noResultsLabel": "Keine Ergebnisse.",
         "error": {
+          "duplicate": "Diese Regel steht bereits in der Liste.",
+          "tooManyRows": "Höchstens {max} Regeln auf einmal.",
+          "empty": "Fügen Sie mindestens eine Regel hinzu.",
+          "invalidRows": "Einige Regeln müssen korrigiert werden, nichts wurde gespeichert.",
           "required": "Dieses Feld ist erforderlich.",
           "invalid": "Ungültiger Wert.",
           "notFound": "Nicht gefunden.",
           "mustBeGroupContainer": "Nur ein Gruppencontainer (Swiss oder Round Robin) hat eine Rangtabelle. Wählen Sie einen aus, oder stellen Sie die Quelle stattdessen auf ein Matchergebnis um.",
           "mustBeAfterRankFrom": "Muss größer oder gleich dem Startrang sein.",
           "selfQualification": "Eine Regel kann ihre eigene Quelle nicht wieder in sich selbst zurückschicken.",
-          "tooLong": "Zu lang."
-        }
+          "tooLong": "Zu lang.",
+          "notInTournament": "Dieser Container gehört nicht zum ausgewählten Turnier.",
+          "formInvalid": "Einige Felder müssen korrigiert werden, es wurde nichts gespeichert."
+        },
+        "matchOption": "{label}: {a} gegen {b} ({container}, {stage})",
+        "formTitleCreate": "Neue Regel",
+        "formTitleEdit": "Regel bearbeiten",
+        "addSuccess": "Qualifikationsregel hinzugefügt.",
+        "fieldDestinationTournament": "Zielturnier",
+        "fieldDestinationTournamentPlaceholder": "Turnier nach Name oder ID suchen",
+        "fieldDestinationTournamentSearch": "Turniername oder ID",
+        "fieldDestinationContainerNeedsTournament": "Wähle zuerst ein Turnier aus",
+        "fieldDestinationContainerSearch": "Phase oder Container suchen",
+        "loadingContainers": "Phasen werden geladen…"
       },
       "finalStandings": {
         "heading": "Endstand",
@@ -4362,6 +4350,7 @@
           "notEnoughEntrantsTriple": "Ein dreifaches K.o. System erfordert mindestens 3 Slots.",
           "gslRequiresFour": "Eine GSL Gruppe erfordert genau 4 Slots.",
           "invalidBestOf": "Die Anzahl der Spiele muss eine positive ganze Zahl sein.",
+          "invalidPosition": "Ungültige Position.",
           "invalidRound": "Ungültige Runde.",
           "containerNotFound": "Container nicht gefunden.",
           "matchNotEmpty": "Dieser Slot enthält bereits ein Match. Schicken Sie es zuerst zurück in den Pool."
@@ -4469,6 +4458,7 @@
             "empty": "Kein Veto in diesem Wikicode gefunden (fehlender oder leerer '{{MapVeto}}' Block).",
             "unknownMap": "Der Wikicode verweist auf eine Map, die nicht im aktuellen VALORANT Map Pool enthalten ist.",
             "duplicateMatchId": "Eine der importierten Riot Match IDs wird bereits von einer anderen Map verwendet.",
+            "repeatedMatchId": "Die Riot Match ID {matchId} wird für mehrere Maps verwendet ({maps}). Jede Map braucht ihre eigene ID.",
             "invalidResolution": "Ungültige Auswahl für den Liquipedia Konflikt."
           },
           "liquipediaHint": "Die Gegner (opponent1, opponent2) werden auch als Liquipedia Namen der Teams gespeichert.",
@@ -4578,6 +4568,62 @@
             "bo1DeciderSameTeam": "Bei BO1 wird der Decider demselben Team zugeschrieben, das auch die Seite wählt."
           }
         },
+        "gameSearch": {
+          "title": "Partie suchen",
+          "description": "Wähle einen Spieler, um seine benutzerdefinierten Spiele auf dieser Karte anzuzeigen, und wähle dann das richtige aus.",
+          "loading": "Wird geladen",
+          "noSuggestion": "Kein bekannter Spieler für dieses Team.",
+          "noAccountHint": "Mit diesem Spieler ist kein Riot Konto verknüpft.",
+          "playedLastGame": "Hat die letzte Partie des Teams gespielt",
+          "otherPlayer": "Anderer Spieler",
+          "personPlaceholder": "Profil wählen",
+          "personSearchPlaceholder": "Spieler suchen",
+          "personNoResults": "Kein Spieler gefunden",
+          "gameName": "Spielname",
+          "tagLine": "Tag",
+          "search": "Suchen",
+          "alreadyUsed": "Bereits verwendet",
+          "use": "Diese Partie verwenden",
+          "acs": "ACS",
+          "kills": "Kills",
+          "deaths": "Tode",
+          "assists": "Assists",
+          "unreadable": "{count, plural, one {# Partie konnte nicht gelesen werden.} other {# Partien konnten nicht gelesen werden.}}",
+          "noGames": "Keine benutzerdefinierte Partie gefunden.",
+          "noGamesOnMap": "Unter den geprüften Spielen ist keines auf dieser Karte.",
+          "matchDay": "Spieltag",
+          "otherGames": "Andere Spiele",
+          "searchAll": "Mit allen vorgeschlagenen Spielern suchen",
+          "historyStartsAt": "Der Verlauf dieses Kontos reicht nur bis {date} zurück, das Spiel fehlt möglicherweise. Versuche einen anderen Spieler.",
+          "historyLimited": "Bei {count} von {total} Spielern beginnt der Verlauf erst nach dem Match, das Spiel fehlt dort möglicherweise.",
+          "incomplete": "Einige Verläufe konnten nicht gelesen werden, die Liste ist möglicherweise unvollständig.",
+          "loadMore": "Mehr laden",
+          "close": "Schließen",
+          "color": {
+            "Blue": "Blau",
+            "Red": "Rot"
+          },
+          "error": {
+            "mapNotFound": "Diese Map existiert nicht mehr.",
+            "regionNotConfigured": "Die Turnierregion ist nicht für Riot eingerichtet.",
+            "noAccount": "Für dieses Set kann kein Riot Konto dieses Spielers durchsucht werden.",
+            "accountNotFound": "Kein Konto mit dieser Riot ID gefunden.",
+            "rateLimited": "Zu viele Anfragen, versuche es gleich noch einmal.",
+            "relay": "Riot ist nicht erreichbar, versuche es erneut.",
+            "unexpected": "Etwas ist schiefgelaufen, versuche es erneut.",
+            "noSuggestedAccount": "Kein Riot Konto der vorgeschlagenen Spieler kann für dieses Set durchsucht werden."
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "Gib den Spielnamen ein.",
+              "invalid": "Der Spielname hat 3 bis 16 Zeichen, ohne # oder /."
+            },
+            "tagLine": {
+              "required": "Gib den Tag ein.",
+              "invalid": "Der Tag hat 3 bis 5 Buchstaben oder Ziffern."
+            }
+          }
+        },
         "maps": {
           "heading": "Maps",
           "description": "Maps für dieses Match, unabhängig vom Veto. Klicken Sie auf eine Map, um sie zu bearbeiten.",
@@ -4663,7 +4709,32 @@
           "personPickerNoResults": "Keine Person gefunden.",
           "resolveAndRetry": "Auflösen und erneut versuchen",
           "teamColorAmbiguousTitle": "Welche Seite ist Team A?",
-          "teamColorAmbiguousDescription": "Kein Riot Account hier ist bislang mit einem der beiden Kader verknüpft, daher kann die Seite nicht automatisch unterschieden werden. Wählen Sie aus, welche Farbe als Team A gespielt hat.",
+          "teamColorAmbiguousDescription": "Zu wenige bekannte Spieler, um die Seiten automatisch zu unterscheiden. Wähle die Farbe, mit der Team A gespielt hat.",
+          "searchButton": "Partie suchen",
+          "suggestions": {
+            "title": "Eine Partie wurde gefunden, bitte bestätigen",
+            "description": "Der automatische Abruf ist sich nicht sicher. Prüfe die nicht erfüllten Punkte und rufe dann die Daten zur Bestätigung ab, oder verwirf die Partie.",
+            "passed": "Erfüllt",
+            "failed": "Nicht erfüllt",
+            "teamCounts": "Team A: {a}, Team B: {b}",
+            "use": "Diese Partie verwenden",
+            "selected": "Ausgewählt",
+            "dismiss": "Verwerfen",
+            "dismissing": "Wird verworfen",
+            "dismissError": "Dieser Vorschlag existiert nicht mehr.",
+            "check": {
+              "searchPlayer": "Über einen verlässlichen Spieler gefunden",
+              "mapName": "Erwartete Map",
+              "gameType": "Normale benutzerdefinierte Partie",
+              "score": "Schlüssiges Ergebnis",
+              "rounds": "Schlüssige Runden mit Kills",
+              "knownPlayers": "Alle Teilnehmer sind bekannt",
+              "timing": "Startzeit",
+              "players": "Spieler beider Teams",
+              "fetch": "Daten automatisch importiert"
+            }
+          },
+          "teamColorSuggested": "Vorschlag",
           "selectAsTeamA": "Dies ist Team A",
           "mergeTitle": "Match Segmente zusammenführen",
           "mergeDescription": "Führen Sie 2 bis 5 Riot Match IDs (ein durch eine Verbindungsunterbrechung geteiltes Spiel) zu einer synthetischen ID zusammen. Rufen Sie diese Map anschließend ab, um ihre Daten zu laden.",

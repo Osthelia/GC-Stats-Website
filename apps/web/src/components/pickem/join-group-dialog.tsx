@@ -52,7 +52,13 @@ export function JoinGroupDialog({ open, onOpenChange }: { open: boolean; onOpenC
 
         <div className="py-2">
           <FormField label={t("fieldCode")} htmlFor="pickem-join-code" required error={error ?? undefined}>
-            <Input id="pickem-join-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} aria-invalid={!!error} className="font-mono tracking-widest uppercase" />
+            <Input
+              id="pickem-join-code"
+              value={code}
+              onChange={(e) => setCode(e.target.value.toUpperCase())}
+              aria-invalid={!!error}
+              className="font-mono tracking-widest uppercase"
+            />
           </FormField>
         </div>
 

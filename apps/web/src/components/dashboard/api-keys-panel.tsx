@@ -84,7 +84,9 @@ export function ApiKeysPanel({
                       </div>
                     </TableCell>
                     <TableCell className="font-mono text-xs text-muted-foreground">{key.keyHashPreview}…</TableCell>
-                    <TableCell className="text-muted-foreground">{key.kind === "public" ? t("publicRateLimit") : (key.rateLimit ?? t("noRateLimit"))}</TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {key.kind === "public" ? t("publicRateLimit") : (key.rateLimit ?? t("noRateLimit"))}
+                    </TableCell>
                     <TableCell className="text-muted-foreground">{key.requestCount}</TableCell>
                     <TableCell>
                       <ActiveStatusBadge active={key.isActive} activeLabel={t("statusActive")} inactiveLabel={t("statusInactive")} />

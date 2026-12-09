@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buildFromStored, lineupHasStats, lineupProblem, storedBuild, type LineupBuild, type LineupBuildCatalog, type LineupInput, type LineupPlayerInput } from "./league-lineup-rules";
+import {
+  buildFromStored,
+  lineupHasStats,
+  lineupProblem,
+  storedBuild,
+  type LineupBuild,
+  type LineupBuildCatalog,
+  type LineupInput,
+  type LineupPlayerInput,
+} from "./league-lineup-rules";
 
 const LANES = ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY"] as const;
 const stats = { kills: 2, deaths: 1, assists: 5, cs: 200, gold: 11000, damage: 15000, vision: 30 };
@@ -38,26 +47,64 @@ describe("lineupProblem", () => {
     const [a, b] = team(1, 10, false);
     const onB = { entrantId: 1, role: "JUNGLE", field: "player" };
     expect(lineupProblem({ players: [a!, { ...b!, person: { id: 10 } }], durationSeconds: null }, context)).toEqual({ kind: "duplicatePerson", at: onB });
-    expect(lineupProblem({ players: [{ ...a!, person: { newHandle: "Faker" } }, { ...b!, person: { newHandle: " faker " } }], durationSeconds: null }, context)).toEqual({ kind: "duplicatePerson", at: onB });
+    expect(
+      lineupProblem(
+        {
+          players: [
+            { ...a!, person: { newHandle: "Faker" } },
+            { ...b!, person: { newHandle: " faker " } },
+          ],
+          durationSeconds: null,
+        },
+        context,
+      ),
+    ).toEqual({ kind: "duplicatePerson", at: onB });
     expect(lineupProblem({ players: [{ ...a!, entrantId: 3 }], durationSeconds: null }, context)).toEqual({ kind: "notAnEntrant" });
-    expect(lineupProblem({ players: [{ ...a!, person: { newHandle: "  " } }], durationSeconds: null }, context)).toEqual({ kind: "invalidHandle", at: { entrantId: 1, role: "TOP", field: "player" } });
+    expect(lineupProblem({ players: [{ ...a!, person: { newHandle: "  " } }], durationSeconds: null }, context)).toEqual({
+      kind: "invalidHandle",
+      at: { entrantId: 1, role: "TOP", field: "player" },
+    });
   });
 
   it("checks the champions against the patch, once per game, and allows an unknown one", () => {
     const [a, b] = team(1, 10, false);
     const on = (role: string) => ({ entrantId: 1, role, field: "champion" });
     expect(lineupProblem({ players: [{ ...a!, championName: "Ahri" }, b!], durationSeconds: null }, context)).toBeNull();
-    expect(lineupProblem({ players: [{ ...a!, championName: "Teemo" }], durationSeconds: null }, context)).toEqual({ kind: "unknownChampion", championName: "Teemo", at: on("TOP") });
-    expect(lineupProblem({ players: [{ ...a!, championName: "Ahri" }, { ...b!, championName: "Ahri" }], durationSeconds: null }, context)).toEqual({ kind: "duplicateChampion", championName: "Ahri", at: on("JUNGLE") });
-    expect(lineupProblem({ players: [{ ...a!, championName: "Ahri" }], durationSeconds: null }, { ...context, knownChampions: new Set() })).toEqual({ kind: "championsUnavailable", at: on("TOP") });
+    expect(lineupProblem({ players: [{ ...a!, championName: "Teemo" }], durationSeconds: null }, context)).toEqual({
+      kind: "unknownChampion",
+      championName: "Teemo",
+      at: on("TOP"),
+    });
+    expect(
+      lineupProblem(
+        {
+          players: [
+            { ...a!, championName: "Ahri" },
+            { ...b!, championName: "Ahri" },
+          ],
+          durationSeconds: null,
+        },
+        context,
+      ),
+    ).toEqual({ kind: "duplicateChampion", championName: "Ahri", at: on("JUNGLE") });
+    expect(lineupProblem({ players: [{ ...a!, championName: "Ahri" }], durationSeconds: null }, { ...context, knownChampions: new Set() })).toEqual({
+      kind: "championsUnavailable",
+      at: on("TOP"),
+    });
   });
 
   it("needs a scoreboard for every player of both full teams, and the game length", () => {
     const full: LineupInput = { players: [...team(1, 10, true), ...team(2, 20, true)], durationSeconds: 1800 };
     expect(lineupHasStats(full)).toBe(true);
     expect(lineupProblem(full, context)).toBeNull();
-    expect(lineupProblem({ ...full, players: full.players.slice(1) }, context)).toEqual({ kind: "playerMissing", at: { entrantId: 1, role: "TOP", field: "player" } });
-    expect(lineupProblem({ ...full, players: full.players.map((p, i) => (i === 3 ? { ...p, stats: null } : p)) }, context)).toEqual({ kind: "statMissing", at: { entrantId: 1, role: "BOTTOM", field: "kills" } });
+    expect(lineupProblem({ ...full, players: full.players.slice(1) }, context)).toEqual({
+      kind: "playerMissing",
+      at: { entrantId: 1, role: "TOP", field: "player" },
+    });
+    expect(lineupProblem({ ...full, players: full.players.map((p, i) => (i === 3 ? { ...p, stats: null } : p)) }, context)).toEqual({
+      kind: "statMissing",
+      at: { entrantId: 1, role: "BOTTOM", field: "kills" },
+    });
     expect(lineupProblem({ ...full, durationSeconds: null }, context)).toEqual({ kind: "durationRequired" });
     expect(lineupProblem({ ...full, players: full.players.map((p, i) => (i === 0 ? { ...p, stats: { ...stats, kills: -1 } } : p)) }, context)).toEqual({
       kind: "invalidStat",
@@ -75,7 +122,8 @@ describe("lineupProblem", () => {
     const full: LineupInput = { players: [...team(1, 10, true), ...team(2, 20, true)], durationSeconds: 1800 };
     const without = (key: string) => ({ ...full, players: full.players.map((p, i) => (i === 7 ? { ...p, stats: { ...stats, [key]: null } } : p)) });
     for (const key of ["gold", "damage", "vision"]) expect(lineupProblem(without(key), context)).toBeNull();
-    for (const key of ["kills", "deaths", "assists", "cs"]) expect(lineupProblem(without(key), context)).toEqual({ kind: "statMissing", at: { entrantId: 2, role: "MIDDLE", field: key } });
+    for (const key of ["kills", "deaths", "assists", "cs"])
+      expect(lineupProblem(without(key), context)).toEqual({ kind: "statMissing", at: { entrantId: 2, role: "MIDDLE", field: key } });
   });
 
   it("checks a build against the patch, every part optional", () => {

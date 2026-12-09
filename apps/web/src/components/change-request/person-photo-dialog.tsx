@@ -160,7 +160,12 @@ export function PersonPhotoDialog({
                   })}
                 </p>
                 <label className={`flex cursor-pointer items-start gap-2.5 rounded-[9px] border p-3 text-[13.5px] ${st.card}`}>
-                  <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className={`mt-0.5 h-4 w-4 flex-none ${st.accent}`} />
+                  <input
+                    type="checkbox"
+                    checked={accepted}
+                    onChange={(e) => setAccepted(e.target.checked)}
+                    className={`mt-0.5 h-4 w-4 flex-none ${st.accent}`}
+                  />
                   <span>
                     {t(`legalCheckbox.${capacity}`)} <span className={st.error}>*</span>
                   </span>
@@ -189,7 +194,9 @@ export function PersonPhotoDialog({
                 <h3 className={`text-[12px] font-semibold uppercase tracking-wide ${st.small}`}>{t("rulesTitle")}</h3>
                 <ul className={`flex flex-col gap-2 text-[13.5px] leading-relaxed ${st.body}`}>
                   {RULES.map((key) => (
-                    <RuleItem key={key} styles={st}>{t(key)}</RuleItem>
+                    <RuleItem key={key} styles={st}>
+                      {t(key)}
+                    </RuleItem>
                   ))}
                 </ul>
               </div>

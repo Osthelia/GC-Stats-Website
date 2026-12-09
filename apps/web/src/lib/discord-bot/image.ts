@@ -19,7 +19,16 @@ import sharp from "sharp";
 import { discordBackgroundUrl } from "@gc-stats/storage";
 import { loadRenderFonts } from "./fonts";
 import { GCS_SITE_URL } from "./shared";
-import { conditionsPass, TEMPLATE_CANVAS, TEMPLATE_FONTS, TEMPLATE_FOOTER_HEIGHT, textLayerValue, type AlertTemplate, type TemplateFontId, type TemplateLayer } from "./template";
+import {
+  conditionsPass,
+  TEMPLATE_CANVAS,
+  TEMPLATE_FONTS,
+  TEMPLATE_FOOTER_HEIGHT,
+  textLayerValue,
+  type AlertTemplate,
+  type TemplateFontId,
+  type TemplateLayer,
+} from "./template";
 
 const ASSET_TIMEOUT_MS = 5000;
 const ASSET_MAX_BYTES = 10 * 1024 * 1024;
@@ -67,7 +76,16 @@ function ipv6Groups(address: string): number[] | null {
 }
 
 function isPrivateIpv4(a: number, b: number): boolean {
-  return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || a >= 224;
+  return (
+    a === 0 ||
+    a === 10 ||
+    a === 127 ||
+    (a === 100 && b >= 64 && b <= 127) ||
+    (a === 169 && b === 254) ||
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && b === 168) ||
+    a >= 224
+  );
 }
 
 function isPrivateAddress(address: string): boolean {
@@ -187,7 +205,11 @@ async function toDataUri(url: string, resize?: Resize, external = false, pins?: 
     }
     if (!input) return null;
     let pipeline = sharp(input);
-    if (resize) pipeline = pipeline.resize(Math.round(resize.width * PIXEL_RATIO), Math.round(resize.height * PIXEL_RATIO), { fit: resize.fit, background: { r: 0, g: 0, b: 0, alpha: 0 } });
+    if (resize)
+      pipeline = pipeline.resize(Math.round(resize.width * PIXEL_RATIO), Math.round(resize.height * PIXEL_RATIO), {
+        fit: resize.fit,
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      });
     return `data:image/png;base64,${(await pipeline.png().toBuffer()).toString("base64")}`;
   } catch {
     return null;
@@ -227,7 +249,16 @@ function fallbackTile(layer: Box, name: string, radius: number): Node {
   return {
     type: "div",
     props: {
-      style: { ...absolute(layer), alignItems: "center", justifyContent: "center", backgroundColor: "#2a2d38", color: "#b8bcc8", borderRadius: radius, fontSize: size / 3, fontWeight: 700 },
+      style: {
+        ...absolute(layer),
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "#2a2d38",
+        color: "#b8bcc8",
+        borderRadius: radius,
+        fontSize: size / 3,
+        fontWeight: 700,
+      },
       children: name ? initials(name) : "",
     },
   };
@@ -287,7 +318,17 @@ function renderFooter(data: AlertImageData, logo: string | null, top: number, wi
   return {
     type: "div",
     props: {
-      style: { position: "absolute", left: 0, top, width, height: TEMPLATE_FOOTER_HEIGHT, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 40px" },
+      style: {
+        position: "absolute",
+        left: 0,
+        top,
+        width,
+        height: TEMPLATE_FOOTER_HEIGHT,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "0 40px",
+      },
       children: [
         {
           type: "div",
@@ -299,7 +340,10 @@ function renderFooter(data: AlertImageData, logo: string | null, top: number, wi
             ],
           },
         } as Node,
-        { type: "div", props: { style: { ...label, fontWeight: 400, letterSpacing: 1, textTransform: "none", color: FOOTER_MUTED }, children: data.footerUrl ?? "" } } as Node,
+        {
+          type: "div",
+          props: { style: { ...label, fontWeight: 400, letterSpacing: 1, textTransform: "none", color: FOOTER_MUTED }, children: data.footerUrl ?? "" },
+        } as Node,
       ],
     },
   };
@@ -336,7 +380,10 @@ export async function renderTemplateImage(template: AlertTemplate, data: AlertIm
     template.footer ? load(`${GCS_SITE_URL}/favicon.svg`, { width: 64, height: 64, fit: "contain" }) : null,
     Promise.all(
       layers.map((l) => {
-        if (l.type === "image") return l.source === "custom" ? load(l.url, { width: l.width, height: l.height, fit: l.fit }, true) : load(data.images[l.source], { width: l.width, height: l.height, fit: l.fit });
+        if (l.type === "image")
+          return l.source === "custom"
+            ? load(l.url, { width: l.width, height: l.height, fit: l.fit }, true)
+            : load(data.images[l.source], { width: l.width, height: l.height, fit: l.fit });
         return null;
       }),
     ),
@@ -349,10 +396,27 @@ export async function renderTemplateImage(template: AlertTemplate, data: AlertIm
     props: {
       style: { display: "flex", position: "relative", width, height, backgroundColor: template.backgroundColor, fontFamily: "Inter" },
       children: [
-        ...(background ? [{ type: "img", props: { src: background, style: { position: "absolute", left: 0, top: 0, width, height: template.height } } } as Node] : []),
+        ...(background
+          ? [{ type: "img", props: { src: background, style: { position: "absolute", left: 0, top: 0, width, height: template.height } } } as Node]
+          : []),
         // Darkens the artwork so the texts stay readable.
         ...(background && artworkUrl
-          ? [{ type: "div", props: { style: { position: "absolute", left: 0, top: 0, width, height, display: "flex", backgroundImage: `linear-gradient(180deg, ${shade(dim - 0.15)} 0%, ${shade(dim + 0.15)} 100%)` } } } as Node]
+          ? [
+              {
+                type: "div",
+                props: {
+                  style: {
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    width,
+                    height,
+                    display: "flex",
+                    backgroundImage: `linear-gradient(180deg, ${shade(dim - 0.15)} 0%, ${shade(dim + 0.15)} 100%)`,
+                  },
+                },
+              } as Node,
+            ]
           : []),
         ...layers.map((layer, i) => renderLayer(layer, data, uris[i] ?? null)),
         ...(template.footer ? [renderFooter(data, footerLogo, template.height, width)] : []),
@@ -361,5 +425,7 @@ export async function renderTemplateImage(template: AlertTemplate, data: AlertIm
   };
 
   const svg = await satori(root as unknown as Parameters<typeof satori>[0], { width, height, fonts });
-  return sharp(Buffer.from(svg), { density: 72 * PIXEL_RATIO }).png().toBuffer();
+  return sharp(Buffer.from(svg), { density: 72 * PIXEL_RATIO })
+    .png()
+    .toBuffer();
 }

@@ -62,14 +62,21 @@ function PosterLogo({ url, alt, size }: { url: string | null; alt: string; size:
   const [failed, setFailed] = useState(false);
   const fallback = defaultTeamLogos(useGame()).dark;
   const src = failed || !url ? fallback : assetSrc(url);
-  return <img src={src} alt={alt} width={size} height={size} style={{ width: size, height: size }} className="object-contain" onError={() => setFailed(true)} />;
+  return (
+    <img src={src} alt={alt} width={size} height={size} style={{ width: size, height: size }} className="object-contain" onError={() => setFailed(true)} />
+  );
 }
 
 function PosterAgent({ agent, overlap }: { agent: string; overlap: boolean }) {
   const [failed, setFailed] = useState(false);
   const box = "h-[36px] w-[36px] flex-none rounded-md border border-white/10 bg-[#1c1c1c] ring-2 ring-[#111111]";
   const style = overlap ? { marginLeft: -AGENT_OVERLAP } : undefined;
-  if (failed) return <span style={style} className={`${box} flex items-center justify-center text-[15px] font-black text-white/40 uppercase`}>{agent.slice(0, 1)}</span>;
+  if (failed)
+    return (
+      <span style={style} className={`${box} flex items-center justify-center text-[15px] font-black text-white/40 uppercase`}>
+        {agent.slice(0, 1)}
+      </span>
+    );
   return <img src={agentIconUrl(agent)} alt={agent} width={36} height={36} style={style} className={`${box} object-contain`} onError={() => setFailed(true)} />;
 }
 
@@ -99,7 +106,19 @@ function TeamHead({ side, name, align }: { side: MatchSide; name: string; align:
   );
 }
 
-function PosterHeader({ data, map, game, teamAName, teamBName }: { data: PosterData; map: MatchMap | null; game: LeagueMatchGame | null; teamAName: string; teamBName: string }) {
+function PosterHeader({
+  data,
+  map,
+  game,
+  teamAName,
+  teamBName,
+}: {
+  data: PosterData;
+  map: MatchMap | null;
+  game: LeagueMatchGame | null;
+  teamAName: string;
+  teamBName: string;
+}) {
   const { match } = data;
   const scoreA = game ? game.scoreAfter.a : map ? map.teamAScore : match.scoreA;
   const scoreB = game ? game.scoreAfter.b : map ? map.teamBScore : match.scoreB;
@@ -114,10 +133,16 @@ function PosterHeader({ data, map, game, teamAName, teamBName }: { data: PosterD
       {splash ? (
         <>
           <img src={splash} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
-          <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(14,14,14,0.55) 0%, rgba(14,14,14,0.8) 100%)" }} />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{ background: "linear-gradient(180deg, rgba(14,14,14,0.55) 0%, rgba(14,14,14,0.8) 100%)" }}
+          />
         </>
       ) : (
-        <div className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(760px 200px at 50% 0%, ${tint(GOLD, 0.1)}, transparent 65%)` }} />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: `radial-gradient(760px 200px at 50% 0%, ${tint(GOLD, 0.1)}, transparent 65%)` }}
+        />
       )}
 
       <div className="pointer-events-none absolute top-1/2 -left-20 -translate-y-1/2 opacity-[0.13]">
@@ -129,7 +154,9 @@ function PosterHeader({ data, map, game, teamAName, teamBName }: { data: PosterD
 
       <div className="relative flex flex-col items-center gap-1 text-center">
         <span className="font-mono text-[18px] font-bold tracking-widest text-neutral-300 uppercase">{match.tournamentName}</span>
-        <span className="font-mono text-[15px]" style={{ color: splash ? "#d4d4d4" : FAINT }}>{match.stageName}</span>
+        <span className="font-mono text-[15px]" style={{ color: splash ? "#d4d4d4" : FAINT }}>
+          {match.stageName}
+        </span>
       </div>
 
       <div className="relative mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
@@ -146,22 +173,24 @@ function PosterHeader({ data, map, game, teamAName, teamBName }: { data: PosterD
 
       {map && (
         <div className="relative mt-3 flex justify-center">
-          <span
-            className="font-mono text-[22px] leading-none font-black tracking-widest text-white uppercase"
-          >
-            {map.mapName}
-          </span>
+          <span className="font-mono text-[22px] leading-none font-black tracking-widest text-white uppercase">{map.mapName}</span>
         </div>
       )}
 
       {!map && playedMaps.length > 0 && (
         <div className="relative mt-5 flex justify-center gap-4">
           {playedMaps.map((m) => (
-            <div key={m.id} className="relative flex items-center gap-4 overflow-hidden rounded-full border border-white/10 bg-white/5 px-8 py-2.5 font-mono text-[24px] font-black tracking-widest uppercase">
+            <div
+              key={m.id}
+              className="relative flex items-center gap-4 overflow-hidden rounded-full border border-white/10 bg-white/5 px-8 py-2.5 font-mono text-[24px] font-black tracking-widest uppercase"
+            >
               {mapSplashUrl(m.mapName) && (
                 <>
                   <img src={mapSplashUrl(m.mapName)!} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
-                  <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(14,14,14,0.75) 0%, rgba(14,14,14,0.45) 100%)" }} />
+                  <div
+                    className="pointer-events-none absolute inset-0"
+                    style={{ background: "linear-gradient(90deg, rgba(14,14,14,0.75) 0%, rgba(14,14,14,0.45) 100%)" }}
+                  />
                 </>
               )}
               <span className="relative text-white">{m.mapName}</span>
@@ -200,30 +229,56 @@ function PlayerStats({ p, mirrored, mvp }: { p: MatchMapPlayerRow | null; mirror
   const name = (
     <div key="name" className={`flex min-w-0 items-center gap-2 ${mirrored ? "flex-row-reverse" : "-ml-1.5"}`}>
       <span className={`min-w-0 truncate text-[21px] font-black text-white uppercase italic ${mirrored ? "pr-1.5" : "pr-2"}`}>{p.handle}</span>
-      {mvp && <span className="flex-none rounded px-1.5 py-px text-[11px] font-black text-black uppercase" style={{ background: GOLD }}>{t("mvp")}</span>}
+      {mvp && (
+        <span className="flex-none rounded px-1.5 py-px text-[11px] font-black text-black uppercase" style={{ background: GOLD }}>
+          {t("mvp")}
+        </span>
+      )}
     </div>
   );
   const cells = [
-    <StatCell key="acs" className="text-white">{p.acs}</StatCell>,
+    <StatCell key="acs" className="text-white">
+      {p.acs}
+    </StatCell>,
     <StatCell key="kda" className="whitespace-nowrap">
       <span className="text-white">{p.kills}</span>
-      <span className="mx-1" style={{ color: FAINT }}>/</span>
+      <span className="mx-1" style={{ color: FAINT }}>
+        /
+      </span>
       <span style={{ color: "#f87171" }}>{p.deaths}</span>
-      <span className="mx-1" style={{ color: FAINT }}>/</span>
+      <span className="mx-1" style={{ color: FAINT }}>
+        /
+      </span>
       <span style={{ color: MUTED }}>{p.assists}</span>
     </StatCell>,
-    <StatCell key="adr" className="text-white/80">{p.adr}</StatCell>,
-    <StatCell key="kast" className="text-white/80">{Math.round(p.kastPercentage)}%</StatCell>,
+    <StatCell key="adr" className="text-white/80">
+      {p.adr}
+    </StatCell>,
+    <StatCell key="kast" className="text-white/80">
+      {Math.round(p.kastPercentage)}%
+    </StatCell>,
     <StatCell key="fk" style={{ color: p.firstKills > p.firstDeaths ? "#4ade80" : MUTED }}>
       {p.firstKills}-{p.firstDeaths}
     </StatCell>,
-    <StatCell key="hs" style={{ color: MUTED }}>{Math.round(p.headshotPercentage)}%</StatCell>,
+    <StatCell key="hs" style={{ color: MUTED }}>
+      {Math.round(p.headshotPercentage)}%
+    </StatCell>,
   ];
   // Right side mirrors the left, so the stat order flips and the player column hugs the edge.
   return mirrored ? [...cells.reverse(), name, agents] : [agents, name, ...cells];
 }
 
-function PosterScoreboard({ playersA, playersB, nameA, nameB }: { playersA: MatchMapPlayerRow[]; playersB: MatchMapPlayerRow[]; nameA: string; nameB: string }) {
+function PosterScoreboard({
+  playersA,
+  playersB,
+  nameA,
+  nameB,
+}: {
+  playersA: MatchMapPlayerRow[];
+  playersB: MatchMapPlayerRow[];
+  nameA: string;
+  nameB: string;
+}) {
   const t = useTranslations("matchPage");
   const rows = Math.max(playersA.length, playersB.length);
   const maxAcs = playersA.concat(playersB).reduce<number | null>((max, s) => (max == null || s.acs > max ? s.acs : max), null);
@@ -233,15 +288,23 @@ function PosterScoreboard({ playersA, playersB, nameA, nameB }: { playersA: Matc
   return (
     <section className="flex flex-none flex-col overflow-hidden rounded-2xl border border-neutral-800" style={{ background: "#111111" }}>
       <div className="grid flex-none items-center gap-x-3 border-b border-white/10 px-8 py-3" style={{ gridTemplateColumns: GRID_COLS, color: MUTED }}>
-        <div className="col-span-2 truncate text-[17px] font-black tracking-wide uppercase" style={{ color: "#d4d4d4" }}>{nameA}</div>
+        <div className="col-span-2 truncate text-[17px] font-black tracking-wide uppercase" style={{ color: "#d4d4d4" }}>
+          {nameA}
+        </div>
         {labels.map((l) => (
-          <div key={`a${l}`} className={label}>{l}</div>
+          <div key={`a${l}`} className={label}>
+            {l}
+          </div>
         ))}
         <div aria-hidden />
         {[...labels].reverse().map((l) => (
-          <div key={`b${l}`} className={label}>{l}</div>
+          <div key={`b${l}`} className={label}>
+            {l}
+          </div>
         ))}
-        <div className="col-span-2 truncate text-right text-[17px] font-black tracking-wide uppercase" style={{ color: "#d4d4d4" }}>{nameB}</div>
+        <div className="col-span-2 truncate text-right text-[17px] font-black tracking-wide uppercase" style={{ color: "#d4d4d4" }}>
+          {nameB}
+        </div>
       </div>
 
       <div className="flex flex-col">
@@ -249,7 +312,11 @@ function PosterScoreboard({ playersA, playersB, nameA, nameB }: { playersA: Matc
           const left = playersA[i] ?? null;
           const right = playersB[i] ?? null;
           return (
-            <div key={i} className="grid h-15.5 items-center gap-x-3 px-8" style={{ gridTemplateColumns: GRID_COLS, background: i % 2 === 1 ? "rgba(255,255,255,0.025)" : undefined }}>
+            <div
+              key={i}
+              className="grid h-15.5 items-center gap-x-3 px-8"
+              style={{ gridTemplateColumns: GRID_COLS, background: i % 2 === 1 ? "rgba(255,255,255,0.025)" : undefined }}
+            >
               <PlayerStats p={left} mirrored={false} mvp={left != null && left.acs === maxAcs} />
               <div aria-hidden className="h-3/5 w-px justify-self-center bg-white/10" />
               <PlayerStats p={right} mirrored mvp={right != null && right.acs === maxAcs} />
@@ -274,7 +341,11 @@ function RoundCell({ round, entrantId, color, numberBelow }: { round: MatchRound
 
       <div
         className="flex aspect-square w-11 items-center justify-center rounded-lg border"
-        style={won ? { borderColor: tint(color, 0.5), background: tint(color, 0.14) } : { borderColor: "rgba(255,255,255,0.08)", background: "rgba(0,0,0,0.35)", opacity: 0.45 }}
+        style={
+          won
+            ? { borderColor: tint(color, 0.5), background: tint(color, 0.14) }
+            : { borderColor: "rgba(255,255,255,0.08)", background: "rgba(0,0,0,0.35)", opacity: 0.45 }
+        }
       >
         {won && <img src={winTypeIconUrl(round.winType)} alt={round.winType ?? "timeout"} className="h-3/4 w-3/4 object-contain brightness-110" />}
       </div>
@@ -299,7 +370,10 @@ function PosterRoundHistory({ rounds, a, b }: { rounds: MatchRound[]; a: MatchSi
         <div className={`flex h-17 w-17 flex-none items-center justify-center ${i > 0 ? "invisible" : ""}`}>
           <PosterLogo url={side.logoUrl} alt={side.displayName} size={56} />
         </div>
-        <div className="grid min-w-0 flex-1" style={{ gridTemplateColumns: `repeat(${wrapped ? lineSize : line.length}, minmax(0, 1fr))`, alignItems: numberBelow ? "start" : "end" }}>
+        <div
+          className="grid min-w-0 flex-1"
+          style={{ gridTemplateColumns: `repeat(${wrapped ? lineSize : line.length}, minmax(0, 1fr))`, alignItems: numberBelow ? "start" : "end" }}
+        >
           {line.map((round) => (
             <RoundCell key={round.roundNumber} round={round} entrantId={side.entrantId} color={color} numberBelow={numberBelow} />
           ))}
@@ -308,7 +382,11 @@ function PosterRoundHistory({ rounds, a, b }: { rounds: MatchRound[]; a: MatchSi
     ));
 
   return (
-    <section className="flex flex-none flex-col gap-3 overflow-hidden rounded-2xl border border-neutral-800 px-8 py-5" style={{ background: "#111111" }} aria-label={t("roundHistory")}>
+    <section
+      className="flex flex-none flex-col gap-3 overflow-hidden rounded-2xl border border-neutral-800 px-8 py-5"
+      style={{ background: "#111111" }}
+      aria-label={t("roundHistory")}
+    >
       <div className="flex flex-col gap-2">{row(a, BLUE, false)}</div>
       <div className="h-px w-full bg-linear-to-r from-transparent via-white/15 to-transparent" />
       <div className="flex flex-col gap-2">{row(b, RED, true)}</div>
@@ -335,8 +413,12 @@ function posterRows(rows: LeagueScoreRow[]): LeagueScoreRow[] {
 function PosterNameBar({ nameA, nameB }: { nameA: string; nameB: string }) {
   return (
     <div className="grid flex-none grid-cols-2 items-center border-b border-white/10 py-3">
-      <div className="truncate px-6 text-[17px] font-black tracking-wide uppercase" style={{ color: "#d4d4d4" }}>{nameA}</div>
-      <div className="truncate border-l border-white/10 px-6 text-right text-[17px] font-black tracking-wide uppercase" style={{ color: "#d4d4d4" }}>{nameB}</div>
+      <div className="truncate px-6 text-[17px] font-black tracking-wide uppercase" style={{ color: "#d4d4d4" }}>
+        {nameA}
+      </div>
+      <div className="truncate border-l border-white/10 px-6 text-right text-[17px] font-black tracking-wide uppercase" style={{ color: "#d4d4d4" }}>
+        {nameB}
+      </div>
     </div>
   );
 }
@@ -348,7 +430,21 @@ function posterDraft(draft: LeagueGameDraft): LeagueGameDraft {
   };
 }
 
-function PosterLeagueBody({ data, selectedId, a, b, nameA, nameB }: { data: PosterData; selectedId: number | null; a: MatchSide; b: MatchSide; nameA: string; nameB: string }) {
+function PosterLeagueBody({
+  data,
+  selectedId,
+  a,
+  b,
+  nameA,
+  nameB,
+}: {
+  data: PosterData;
+  selectedId: number | null;
+  a: MatchSide;
+  b: MatchSide;
+  nameA: string;
+  nameB: string;
+}) {
   const t = useTranslations("matchPage");
   const games = data.games ?? [];
   const icons = championIconMap(games);
@@ -358,7 +454,9 @@ function PosterLeagueBody({ data, selectedId, a, b, nameA, nameB }: { data: Post
     return (
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between px-2">
-          <span className={sectionTitle} style={{ color: GOLD }}>{t("allGames")}</span>
+          <span className={sectionTitle} style={{ color: GOLD }}>
+            {t("allGames")}
+          </span>
         </div>
         <LeagueScoreboard
           look="poster"
@@ -376,13 +474,26 @@ function PosterLeagueBody({ data, selectedId, a, b, nameA, nameB }: { data: Post
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between px-2">
-        <span className={sectionTitle} style={{ color: GOLD }}>{t("gameTab", { order: game.order })}</span>
-        {game.isForfeit && <span className="font-mono text-[17px]" style={{ color: MUTED }}>{t("forfeit")}</span>}
+        <span className={sectionTitle} style={{ color: GOLD }}>
+          {t("gameTab", { order: game.order })}
+        </span>
+        {game.isForfeit && (
+          <span className="font-mono text-[17px]" style={{ color: MUTED }}>
+            {t("forfeit")}
+          </span>
+        )}
       </div>
       {game.draft && (
         <div className="flex flex-col gap-3">
-          <span className="px-2 font-mono text-[17px] font-black tracking-widest uppercase" style={{ color: MUTED }}>{t("draft")}</span>
-          <LeagueDraft draft={posterDraft(game.draft)} blueName={nameOf(game.draft.blueEntrantId)} redName={nameOf(otherEntrantOf(game.draft.blueEntrantId, a.entrantId, b.entrantId))} look="poster" />
+          <span className="px-2 font-mono text-[17px] font-black tracking-widest uppercase" style={{ color: MUTED }}>
+            {t("draft")}
+          </span>
+          <LeagueDraft
+            draft={posterDraft(game.draft)}
+            blueName={nameOf(game.draft.blueEntrantId)}
+            redName={nameOf(otherEntrantOf(game.draft.blueEntrantId, a.entrantId, b.entrantId))}
+            look="poster"
+          />
         </div>
       )}
       <LeagueScoreboard
@@ -423,7 +534,11 @@ export function MatchPoster({ data, mapId, url, watermark }: { data: PosterData;
   const playersB = map ? map.playersB : data.aggregated.playersB;
 
   return (
-    <div data-site-theme="dark" className="flex flex-col gap-6 overflow-hidden px-10 py-8" style={{ width: POSTER_WIDTH, background: "#0e0e0e", color: "#fff" }}>
+    <div
+      data-site-theme="dark"
+      className="flex flex-col gap-6 overflow-hidden px-10 py-8"
+      style={{ width: POSTER_WIDTH, background: "#0e0e0e", color: "#fff" }}
+    >
       <PosterHeader data={data} map={map} game={game} teamAName={teamAName} teamBName={teamBName} />
       {data.games ? (
         <PosterLeagueBody data={data} selectedId={mapId} a={match.a} b={match.b} nameA={teamAName} nameB={teamBName} />

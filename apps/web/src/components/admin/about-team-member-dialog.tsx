@@ -94,7 +94,7 @@ export function AboutTeamMemberDialog({
     <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{member ? (member.name || member.username) : ""}</DialogTitle>
+          <DialogTitle>{member ? member.name || member.username : ""}</DialogTitle>
           <DialogDescription>{t("editDescription")}</DialogDescription>
         </DialogHeader>
 
@@ -118,16 +118,33 @@ export function AboutTeamMemberDialog({
 
             <div className="grid grid-cols-2 gap-4">
               <FormField label={t("fieldDisplayRoleFr")} htmlFor="atm-role-fr" error={err("displayRoleFr")} hint={t("fieldDisplayRoleHint")}>
-                <Input id="atm-role-fr" value={form.displayRoleFr} onChange={(e) => set("displayRoleFr", e.target.value)} aria-invalid={!!fieldErrors.displayRoleFr} />
+                <Input
+                  id="atm-role-fr"
+                  value={form.displayRoleFr}
+                  onChange={(e) => set("displayRoleFr", e.target.value)}
+                  aria-invalid={!!fieldErrors.displayRoleFr}
+                />
               </FormField>
               <FormField label={t("fieldDisplayRoleEn")} htmlFor="atm-role-en" error={err("displayRoleEn")}>
-                <Input id="atm-role-en" value={form.displayRoleEn} onChange={(e) => set("displayRoleEn", e.target.value)} aria-invalid={!!fieldErrors.displayRoleEn} />
+                <Input
+                  id="atm-role-en"
+                  value={form.displayRoleEn}
+                  onChange={(e) => set("displayRoleEn", e.target.value)}
+                  aria-invalid={!!fieldErrors.displayRoleEn}
+                />
               </FormField>
             </div>
 
             <div className="grid grid-cols-2 items-end gap-4">
               <FormField label={t("fieldOrder")} htmlFor="atm-order" error={err("order")}>
-                <Input id="atm-order" type="number" min="0" value={form.order} onChange={(e) => set("order", e.target.value)} aria-invalid={!!fieldErrors.order} />
+                <Input
+                  id="atm-order"
+                  type="number"
+                  min="0"
+                  value={form.order}
+                  onChange={(e) => set("order", e.target.value)}
+                  aria-invalid={!!fieldErrors.order}
+                />
               </FormField>
               <label className="flex items-center gap-2 pb-2 text-sm">
                 <Checkbox checked={form.isVisible} onCheckedChange={(checked) => set("isVisible", checked === true)} />

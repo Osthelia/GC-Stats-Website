@@ -12,6 +12,7 @@
 import { sql, eq, or, and, desc, asc, exists, getViewSelectedFields } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { users, gameTables, leagueTablesOf, valorantTablesOf, lolPersonAccounts } from "@gc-stats/db";
+import { listEsportsPuuids } from "@/lib/val-esports-accounts";
 import { rangeLower, rangeUpper } from "@/lib/daterange";
 import { typoVariants } from "@/lib/search-typo";
 import { foldedIlike, qualifiedColumn } from "@/lib/db-search";
@@ -19,7 +20,6 @@ import { gameHasLanes, gameHasMaps, gameHasSeriesGames, gameHasVlr, type GameSlu
 import { resolveEntryLanes, splitEntryLanes, type EntryLanes } from "@/lib/roster-lanes";
 import { displayRosterRole } from "@/lib/roster-roles";
 import type { LeagueRole } from "@gc-stats/lol-stats-engine";
-
 
 export type PlayerSort = "name" | "country" | "team" | "lastActivity";
 export type SortDirection = "asc" | "desc";
@@ -86,14 +86,17 @@ const ACTIVE_WITHIN_DAYS: Record<Exclude<ActiveWithin, "">, number> = { "60d": 6
 
 export const PLAYERS_PAGE_SIZE = 30;
 
-export async function listAdminPlayers(game: GameSlug, opts: {
-  q: string;
-  sort: PlayerSort;
-  direction: SortDirection;
-  activeWithin: ActiveWithin;
-  status: StatusFilter;
-  page: number;
-}): Promise<{ rows: AdminPlayerRow[]; total: number }> {
+export async function listAdminPlayers(
+  game: GameSlug,
+  opts: {
+    q: string;
+    sort: PlayerSort;
+    direction: SortDirection;
+    activeWithin: ActiveWithin;
+    status: StatusFilter;
+    page: number;
+  },
+): Promise<{ rows: AdminPlayerRow[]; total: number }> {
   const { people, teams } = gameTables(game);
   const { q, sort, direction, activeWithin, status, page } = opts;
   const conditions = [];
@@ -109,7 +112,14 @@ export async function listAdminPlayers(game: GameSlug, opts: {
     // A League player is also found by the Riot ID ("name#tag") of one of the Riot accounts linked to them.
     if (game === "lol") {
       const riotIdMatch = or(...variants.map((v) => foldedIlike(lolPersonAccounts.riotId, v)));
-      clauses.push(exists(db.select({ one: sql`1` }).from(lolPersonAccounts).where(and(eq(lolPersonAccounts.personId, people.id), riotIdMatch))));
+      clauses.push(
+        exists(
+          db
+            .select({ one: sql`1` })
+            .from(lolPersonAccounts)
+            .where(and(eq(lolPersonAccounts.personId, people.id), riotIdMatch)),
+        ),
+      );
     }
     conditions.push(or(...clauses));
   }
@@ -124,7 +134,8 @@ export async function listAdminPlayers(game: GameSlug, opts: {
 
   const currentTeamNameSql = sql<string | null>`(SELECT t.name FROM ${teams} t WHERE t.id = ${currentTeamSql(game)})`;
 
-  const sortCol = sort === "country" ? people.countryCode : sort === "team" ? currentTeamNameSql : sort === "lastActivity" ? lastActivitySql(game) : people.handle;
+  const sortCol =
+    sort === "country" ? people.countryCode : sort === "team" ? currentTeamNameSql : sort === "lastActivity" ? lastActivitySql(game) : people.handle;
   const orderBy = direction === "desc" ? desc(sortCol) : asc(sortCol);
   const where = conditions.length ? and(...conditions) : undefined;
 
@@ -147,7 +158,10 @@ export async function listAdminPlayers(game: GameSlug, opts: {
       .orderBy(orderBy)
       .limit(PLAYERS_PAGE_SIZE)
       .offset((page - 1) * PLAYERS_PAGE_SIZE),
-    db.select({ total: sql<number>`count(*)` }).from(people).where(where),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(people)
+      .where(where),
   ]);
 
   return {
@@ -173,7 +187,7 @@ export type AdminPlayerProfile = {
   bio: string | null;
   vlrId: number | null;
   valId: string | null;
-  esportsValId: string | null;
+  esportsPuuids: string[];
   liquipediaLink: string | null;
   isActive: boolean;
   isGhost: boolean;
@@ -206,7 +220,7 @@ export async function getAdminPlayer(game: GameSlug, id: number): Promise<AdminP
     bio: row.person.bio,
     vlrId: row.person.vlrId,
     valId: row.person.valId,
-    esportsValId: row.person.esportsValId,
+    esportsPuuids: game === "valorant" ? await listEsportsPuuids(row.person.id) : [],
     liquipediaLink: row.person.liquipediaLink,
     isActive: row.person.isActive,
     isGhost: row.person.isGhost,

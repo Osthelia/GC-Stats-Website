@@ -37,11 +37,23 @@ function compare(a: AdminEntrantRow, b: AdminEntrantRow, col: SortCol): number {
     case "type":
       return a.kind.localeCompare(b.kind);
     case "qualification":
-      return (a.qualificationSource?.tournamentName ?? a.qualificationSource?.pointTypeLabel ?? a.qualificationSource?.type ?? "").localeCompare(b.qualificationSource?.tournamentName ?? b.qualificationSource?.pointTypeLabel ?? b.qualificationSource?.type ?? "");
+      return (a.qualificationSource?.tournamentName ?? a.qualificationSource?.pointTypeLabel ?? a.qualificationSource?.type ?? "").localeCompare(
+        b.qualificationSource?.tournamentName ?? b.qualificationSource?.pointTypeLabel ?? b.qualificationSource?.type ?? "",
+      );
   }
 }
 
-export function TournamentEntrantsPanel({ tournamentId, entrants, pointTypeOptions, canManage }: { tournamentId: number; entrants: AdminEntrantRow[]; pointTypeOptions: { id: number; label: string }[]; canManage: boolean }) {
+export function TournamentEntrantsPanel({
+  tournamentId,
+  entrants,
+  pointTypeOptions,
+  canManage,
+}: {
+  tournamentId: number;
+  entrants: AdminEntrantRow[];
+  pointTypeOptions: { id: number; label: string }[];
+  canManage: boolean;
+}) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.entrants");
   const tSource = useTranslations("qualificationSource");
@@ -77,11 +89,22 @@ export function TournamentEntrantsPanel({ tournamentId, entrants, pointTypeOptio
     if (field === "name") return entrant.displayName;
     if (field === "type") return t(entrant.kind === "team" ? "kindTeam" : "kindPlaceholder");
     if (field === "seed") return entrant.seed != null ? String(entrant.seed) : "";
-    if (field === "qualification") return entrant.qualificationSource ? (entrant.qualificationSource.tournamentName ?? entrant.qualificationSource.pointTypeLabel ?? tSource(entrant.qualificationSource.type)) : "";
+    if (field === "qualification")
+      return entrant.qualificationSource
+        ? (entrant.qualificationSource.tournamentName ?? entrant.qualificationSource.pointTypeLabel ?? tSource(entrant.qualificationSource.type))
+        : "";
     return "";
   }
 
-  const filterColumns = useMemo(() => [{ value: "name", label: t("columnName") }, { value: "type", label: t("columnType") }, { value: "seed", label: t("columnSeed") }, { value: "qualification", label: t("columnQualification") }], [t]);
+  const filterColumns = useMemo(
+    () => [
+      { value: "name", label: t("columnName") },
+      { value: "type", label: t("columnType") },
+      { value: "seed", label: t("columnSeed") },
+      { value: "qualification", label: t("columnQualification") },
+    ],
+    [t],
+  );
 
   const rows = useMemo(() => {
     const filtered =
@@ -91,7 +114,7 @@ export function TournamentEntrantsPanel({ tournamentId, entrants, pointTypeOptio
             filters.every((f) => {
               const cell = stripAccents(cellSearchValue(e, f.field).toLowerCase());
               return typoVariants(f.value.toLowerCase()).some((variant) => cell.includes(variant));
-            })
+            }),
           );
     const copy = [...filtered];
     copy.sort((a, b) => compare(a, b, sort) * (direction === "asc" ? 1 : -1));
@@ -146,7 +169,10 @@ export function TournamentEntrantsPanel({ tournamentId, entrants, pointTypeOptio
                   </span>
                 </TableCell>
                 <TableCell>
-                  <Badge variant="outline" className={entrant.kind === "team" ? "border-sky-400/20 bg-sky-400/10 text-sky-300" : "border-amber-400/20 bg-amber-400/10 text-amber-300"}>
+                  <Badge
+                    variant="outline"
+                    className={entrant.kind === "team" ? "border-sky-400/20 bg-sky-400/10 text-sky-300" : "border-amber-400/20 bg-amber-400/10 text-amber-300"}
+                  >
                     {t(entrant.kind === "team" ? "kindTeam" : "kindPlaceholder")}
                   </Badge>
                 </TableCell>
@@ -168,7 +194,13 @@ export function TournamentEntrantsPanel({ tournamentId, entrants, pointTypeOptio
                       <Button variant="outline" size="sm" onClick={() => setEditing(entrant)}>
                         {t("editButton")}
                       </Button>
-                      <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleRemove(entrant)} className="text-destructive hover:text-destructive">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={isPending}
+                        onClick={() => handleRemove(entrant)}
+                        className="text-destructive hover:text-destructive"
+                      >
                         {t("removeButton")}
                       </Button>
                     </div>
@@ -180,7 +212,13 @@ export function TournamentEntrantsPanel({ tournamentId, entrants, pointTypeOptio
         </Table>
       </div>
 
-      <EntrantDialog tournamentId={tournamentId} pointTypeOptions={pointTypeOptions} entrant={editing} open={editing !== null} onOpenChange={(open) => !open && setEditing(null)} />
+      <EntrantDialog
+        tournamentId={tournamentId}
+        pointTypeOptions={pointTypeOptions}
+        entrant={editing}
+        open={editing !== null}
+        onOpenChange={(open) => !open && setEditing(null)}
+      />
     </div>
   );
 }

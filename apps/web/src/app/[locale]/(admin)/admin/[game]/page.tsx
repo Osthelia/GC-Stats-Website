@@ -9,7 +9,7 @@
 import type { Metadata } from "next";
 import { gameFromParams } from "@/lib/game";
 import { getTranslations } from "next-intl/server";
-import { Users, Shield, Trophy, User, Gamepad2 } from "lucide-react";
+import { Shield, Trophy, User, Gamepad2 } from "lucide-react";
 import { Link, redirect } from "@/i18n/navigation";
 import { PERMISSIONS } from "@gc-stats/db";
 import { hasAccess, listAdminGames, requireAdminAccess } from "@/lib/rbac";
@@ -36,7 +36,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("title") };
 }
 
-export default async function AdminDashboardPage({ params, searchParams }: { params: Promise<{ locale: string; game: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function AdminDashboardPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string; game: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale } = await params;
   const game = await gameFromParams(params);
   const access = await requireAdminAccess(locale as AppLocale, game);

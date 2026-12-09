@@ -11,7 +11,21 @@
 
 import { eq, exists, inArray, or } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { organizations, organizationAccess, organizationAccessRoles, organizationRoles, organizationRolePermissions, users, apiKeys, ORGANIZATION_PERMISSIONS, ALL_ORGANIZATION_PERMISSIONS, LINKED_ORGANIZATION_PERMISSIONS, LINKED_ORGANIZATION_FORBIDDEN_PERMISSIONS, PERMISSIONS, gameTables } from "@gc-stats/db";
+import {
+  organizations,
+  organizationAccess,
+  organizationAccessRoles,
+  organizationRoles,
+  organizationRolePermissions,
+  users,
+  apiKeys,
+  ORGANIZATION_PERMISSIONS,
+  ALL_ORGANIZATION_PERMISSIONS,
+  LINKED_ORGANIZATION_PERMISSIONS,
+  LINKED_ORGANIZATION_FORBIDDEN_PERMISSIONS,
+  PERMISSIONS,
+  gameTables,
+} from "@gc-stats/db";
 import { getSession } from "@/lib/session";
 import { redirect } from "@/i18n/navigation";
 import { getGlobalAccess, hasAccess } from "@/lib/rbac";
@@ -72,10 +86,12 @@ async function getHasPersonalApiKey(userId: string): Promise<boolean> {
 
 /** True when the organization runs a team in any game, public or not: permissions depend on it. */
 function orgHasTeamSql() {
-  return or(...GAMES.map((game) => {
-    const { teams } = gameTables(game);
-    return exists(db.select({ id: teams.id }).from(teams).where(eq(teams.organizationId, organizations.id)));
-  }))!;
+  return or(
+    ...GAMES.map((game) => {
+      const { teams } = gameTables(game);
+      return exists(db.select({ id: teams.id }).from(teams).where(eq(teams.organizationId, organizations.id)));
+    }),
+  )!;
 }
 
 /**
@@ -126,13 +142,18 @@ export async function getDashboardMemberships(userId: string): Promise<Dashboard
     const myRoles = roleRows.filter((rr) => rr.accessId === r.accessId);
     const granted = r.isOwner
       ? ceiling
-      : new Set(permRows.filter((pr) => myRoles.some((mr) => mr.roleId === pr.roleId)).map((pr) => pr.permission).filter((p) => ceiling.has(p)));
+      : new Set(
+          permRows
+            .filter((pr) => myRoles.some((mr) => mr.roleId === pr.roleId))
+            .map((pr) => pr.permission)
+            .filter((p) => ceiling.has(p)),
+        );
     return {
       organizationId: r.organizationId,
       organizationName: r.organizationName,
       organizationSlug: r.organizationSlug,
       organizationTags: Array.isArray(r.tags) ? (r.tags as string[]) : [],
-      roleName: r.isOwner ? "owner" : (myRoles.map((mr) => mr.roleName).join(", ") || "-"),
+      roleName: r.isOwner ? "owner" : myRoles.map((mr) => mr.roleName).join(", ") || "-",
       isOwner: r.isOwner,
       permissions: r.isTeamLinked ? applyLinkedPermissions(granted) : granted,
       isTeamLinked: r.isTeamLinked,
@@ -324,7 +345,10 @@ export async function requireNewsWriterActor(): Promise<{ userId: string }> {
 }
 
 /** Same as requireDashboardAccess, plus access to this specific organization — redirects to /dashboard (not /) so the viewer lands back inside their own space instead of getting bounced out entirely. */
-export async function requireDashboardOrgAccess(locale: AppLocale, organizationId: number): Promise<{ access: DashboardAccess; membership: DashboardOrgMembership }> {
+export async function requireDashboardOrgAccess(
+  locale: AppLocale,
+  organizationId: number,
+): Promise<{ access: DashboardAccess; membership: DashboardOrgMembership }> {
   const access = await requireDashboardAccess(locale);
   const membership = access.memberships.find((m) => m.organizationId === organizationId);
   if (!membership) redirect({ href: "/dashboard", locale });
@@ -332,7 +356,11 @@ export async function requireDashboardOrgAccess(locale: AppLocale, organizationI
 }
 
 /** Same as requireDashboardOrgAccess, plus a specific org-scoped permission. */
-export async function requireDashboardOrgPermission(locale: AppLocale, organizationId: number, permission: string): Promise<{ access: DashboardAccess; membership: DashboardOrgMembership }> {
+export async function requireDashboardOrgPermission(
+  locale: AppLocale,
+  organizationId: number,
+  permission: string,
+): Promise<{ access: DashboardAccess; membership: DashboardOrgMembership }> {
   const result = await requireDashboardOrgAccess(locale, organizationId);
   if (!hasOrgPermission(result.membership, permission)) redirect({ href: `/dashboard/${organizationId}`, locale });
   return result;
@@ -352,7 +380,10 @@ export async function requireDashboardOrgActor(organizationId: number): Promise<
 }
 
 /** Same as requireDashboardOrgActor, plus a specific org-scoped permission. */
-export async function requireDashboardOrgActorPermission(organizationId: number, permission: string): Promise<{ userId: string; membership: DashboardOrgMembership }> {
+export async function requireDashboardOrgActorPermission(
+  organizationId: number,
+  permission: string,
+): Promise<{ userId: string; membership: DashboardOrgMembership }> {
   const result = await requireDashboardOrgActor(organizationId);
   if (!hasOrgPermission(result.membership, permission)) throw new Error("Not authorized");
   return result;

@@ -19,7 +19,17 @@ import { FormField } from "@/components/admin/form-field";
 import { updatePublicApiKey } from "@/actions/admin-public-api-keys";
 import { PUBLIC_API_KEY_FIELD_LIMITS, type PublicApiKeyField, type PublicApiKeyFieldErrors } from "@/lib/public-api/config-shared";
 
-export function PublicApiKeyEditForm({ id, clientName, usageDescription, canManage }: { id: number; clientName: string; usageDescription: string; canManage: boolean }) {
+export function PublicApiKeyEditForm({
+  id,
+  clientName,
+  usageDescription,
+  canManage,
+}: {
+  id: number;
+  clientName: string;
+  usageDescription: string;
+  canManage: boolean;
+}) {
   const t = useTranslations("admin.publicApiKeys");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();

@@ -9,7 +9,15 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-export const WEBHOOK_EVENTS = ["match.created", "match.updated", "tournament.created", "tournament.updated", "team.updated", "player.updated", "roster.updated"] as const;
+export const WEBHOOK_EVENTS = [
+  "match.created",
+  "match.updated",
+  "tournament.created",
+  "tournament.updated",
+  "team.updated",
+  "player.updated",
+  "roster.updated",
+] as const;
 export type WebhookEvent = (typeof WEBHOOK_EVENTS)[number];
 
 export function isWebhookEvent(value: unknown): value is WebhookEvent {

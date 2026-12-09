@@ -26,7 +26,12 @@ export async function searchTournamentsQuery(game: GameSlug, query: string, opts
   const q = query.trim();
   const scope = opts.onlyTournamentIds ? inArray(tournaments.id, opts.onlyTournamentIds.length > 0 ? opts.onlyTournamentIds : [-1]) : undefined;
   if (!q) {
-    return db.select({ id: tournaments.id, name: tournaments.name }).from(tournaments).where(and(visibleTournament(game), scope)).orderBy(tournaments.name).limit(8);
+    return db
+      .select({ id: tournaments.id, name: tournaments.name })
+      .from(tournaments)
+      .where(and(visibleTournament(game), scope))
+      .orderBy(tournaments.name)
+      .limit(8);
   }
 
   const numeric = /^\d+$/.test(q);

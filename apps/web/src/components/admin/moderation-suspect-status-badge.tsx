@@ -19,5 +19,9 @@ const STYLES: Record<ModerationSuspectStatus, string> = {
 
 export function ModerationSuspectStatusBadge({ status }: { status: ModerationSuspectStatus }) {
   const t = useTranslations("admin.moderation");
-  return <Badge variant="outline" className={cn(STYLES[status])}>{t(`status.${status}`)}</Badge>;
+  return (
+    <Badge variant="outline" className={cn(STYLES[status])}>
+      {t(`status.${status}`)}
+    </Badge>
+  );
 }

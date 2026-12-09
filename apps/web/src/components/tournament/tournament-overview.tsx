@@ -26,7 +26,17 @@ function formatStageDateRange(stage: Pick<PublicStage, "startDate" | "endDate">,
   return fmt((stage.startDate ?? stage.endDate)!, true);
 }
 
-export async function TournamentOverview({ game, basePath, stages, activeStage }: { game: GameSlug; basePath: string; stages: PublicStageSummary[]; activeStage: PublicStage | null }) {
+export async function TournamentOverview({
+  game,
+  basePath,
+  stages,
+  activeStage,
+}: {
+  game: GameSlug;
+  basePath: string;
+  stages: PublicStageSummary[];
+  activeStage: PublicStage | null;
+}) {
   const t = await getTranslations("tournamentPage");
   const locale = await getLocale();
 
@@ -72,14 +82,16 @@ export async function TournamentOverview({ game, basePath, stages, activeStage }
                 key={stage.id}
                 href={{ pathname: `/tournaments/${basePath}`, query: { stage: stage.id } }}
                 className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-[13px] transition-all duration-200 active:scale-[0.96] ${on ? "" : "hover:-translate-y-0.5 hover:bg-white/[0.06]"}`}
-                style={on ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 } : { background: "var(--gcs-surface-3)", color: "var(--gcs-text-secondary)", fontWeight: 600, border: "1px solid #262626" }}
+                style={
+                  on
+                    ? { background: GOLD, color: "#0b0b0c", fontWeight: 700 }
+                    : { background: "var(--gcs-surface-3)", color: "var(--gcs-text-secondary)", fontWeight: 600, border: "1px solid #262626" }
+                }
               >
                 <span className="h-1.5 w-1.5 flex-none rounded-full" style={{ background: on ? "#0b0b0c" : "#737373" }} />
                 <span className="flex flex-col items-start">
                   {stage.name}
-                  {dateRange && (
-                    <span className="font-mono text-[10px] font-normal tracking-wide opacity-70">{dateRange}</span>
-                  )}
+                  {dateRange && <span className="font-mono text-[10px] font-normal tracking-wide opacity-70">{dateRange}</span>}
                 </span>
               </Link>
             );
@@ -87,7 +99,9 @@ export async function TournamentOverview({ game, basePath, stages, activeStage }
         </div>
       )}
 
-      {activeStage.containers.length === 0 && <p className="rounded-xl border border-dashed border-neutral-800 px-4 py-10 text-center text-sm text-neutral-500">{t("noContainers")}</p>}
+      {activeStage.containers.length === 0 && (
+        <p className="rounded-xl border border-dashed border-neutral-800 px-4 py-10 text-center text-sm text-neutral-500">{t("noContainers")}</p>
+      )}
 
       {graphContainers.length > 0 && (
         <div className="flex flex-col gap-3 rounded-xl border border-neutral-800 p-4" style={{ background: "var(--gcs-surface-2)" }}>

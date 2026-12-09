@@ -43,7 +43,9 @@ function StatusToggle({ red, onToggle, label }: { red: boolean; onToggle: () => 
       aria-label={label}
       className={cn(
         "flex size-7 shrink-0 items-center justify-center rounded-md border transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90",
-        red ? "border-destructive/40 bg-destructive/15 text-destructive hover:bg-destructive/25" : "border-emerald-500/40 bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500/25"
+        red
+          ? "border-destructive/40 bg-destructive/15 text-destructive hover:bg-destructive/25"
+          : "border-emerald-500/40 bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500/25",
       )}
     >
       {red ? <X className="size-4" /> : <Check className="size-4" />}
@@ -90,7 +92,7 @@ function RosterGroupsView({ groups, labels }: { groups: RosterGroups; labels: Re
               <span className="w-16 shrink-0 pt-0.5 text-xs font-medium text-muted-foreground">{labels[group]}</span>
               <Chips names={groups[group]} />
             </div>
-          )
+          ),
       )}
     </div>
   );
@@ -114,7 +116,13 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
   const [copied, setCopied] = useState(false);
 
   function generate(ctx: TeamRequestContext, items: Set<TeamRequestItem>) {
-    return buildTeamRequestMessage({ teamName: ctx.teamName, items, roster: ctx.currentRoster, unlistedPlayers: ctx.unlistedPlayers, signature: ctx.signature });
+    return buildTeamRequestMessage({
+      teamName: ctx.teamName,
+      items,
+      roster: ctx.currentRoster,
+      unlistedPlayers: ctx.unlistedPlayers,
+      signature: ctx.signature,
+    });
   }
 
   useEffect(() => {
@@ -149,7 +157,6 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
       cancelled = true;
     };
     // The context is loaded once per team.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [teamId]);
 
   function toggle(item: TeamRequestItem) {
@@ -253,15 +260,21 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
             <div key={key} className="flex items-center gap-3 px-3 py-2">
               <StatusToggle red={red.has(key)} onToggle={() => toggle(key)} label={t("toggle", { item: tSocial(key) })} />
               <span className="w-28 shrink-0 text-sm font-medium">{tSocial(key)}</span>
-              <span className={cn("min-w-0 flex-1 truncate text-sm", !context.socials[key] && "text-muted-foreground")}>{context.socials[key] ?? t("missing")}</span>
-              {context.socials[key] && <OpenContactLink channel={key === "twitter" || key === "discord" ? key : "website"} value={context.socials[key]!} label={t("open")} />}
+              <span className={cn("min-w-0 flex-1 truncate text-sm", !context.socials[key] && "text-muted-foreground")}>
+                {context.socials[key] ?? t("missing")}
+              </span>
+              {context.socials[key] && (
+                <OpenContactLink channel={key === "twitter" || key === "discord" ? key : "website"} value={context.socials[key]!} label={t("open")} />
+              )}
             </div>
           ))}
           <div className="flex flex-col gap-3 px-3 py-2">
             <div className="flex items-center gap-3">
               <StatusToggle red={red.has("roster")} onToggle={() => toggle("roster")} label={t("toggle", { item: t("roster") })} />
               <span className="w-28 shrink-0 text-sm font-medium">{t("roster")}</span>
-              <span className="text-sm text-muted-foreground">{t("rosterCount", { current: context.currentRoster.length, past: context.pastRoster.length })}</span>
+              <span className="text-sm text-muted-foreground">
+                {t("rosterCount", { current: context.currentRoster.length, past: context.pastRoster.length })}
+              </span>
             </div>
             <div className="flex flex-col gap-3 pl-10">
               <div className="flex flex-col gap-1.5">
@@ -328,7 +341,10 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
               const key = suggestionKey(c);
               const selected = contactKey === key;
               return (
-                <div key={key} className={cn("flex max-w-full items-center gap-1 rounded-lg border p-1 transition-colors", selected ? "border-primary bg-primary/10" : "")}>
+                <div
+                  key={key}
+                  className={cn("flex max-w-full items-center gap-1 rounded-lg border p-1 transition-colors", selected ? "border-primary bg-primary/10" : "")}
+                >
                   <button
                     type="button"
                     role="radio"
@@ -352,10 +368,20 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
           {(
             [
               { key: CUSTOM_FREE, label: t("customFree"), placeholder: t("customFreePlaceholder"), value: customFree, set: setCustomFree, channel: "other" },
-              { key: CUSTOM_EMAIL, label: t("customEmail"), placeholder: t("customEmailPlaceholder"), value: customEmail, set: setCustomEmail, channel: "email" },
+              {
+                key: CUSTOM_EMAIL,
+                label: t("customEmail"),
+                placeholder: t("customEmailPlaceholder"),
+                value: customEmail,
+                set: setCustomEmail,
+                channel: "email",
+              },
             ] as const
           ).map((field) => (
-            <div key={field.key} className={cn("flex flex-col gap-1.5 rounded-lg border p-2 transition-colors", contactKey === field.key ? "border-primary bg-primary/10" : "")}>
+            <div
+              key={field.key}
+              className={cn("flex flex-col gap-1.5 rounded-lg border p-2 transition-colors", contactKey === field.key ? "border-primary bg-primary/10" : "")}
+            >
               <label htmlFor={field.key} className="text-xs font-medium text-muted-foreground">
                 {field.label}
               </label>

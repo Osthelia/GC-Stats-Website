@@ -145,9 +145,7 @@
 /* iOS Safari zooms into any focused field under 16px. Unlayered so it beats
    the text-[..] utilities. */
 @media (pointer: coarse) {
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(
-      [type="color"]
-    ),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
   textarea,
   select,
   [contenteditable="true"] {

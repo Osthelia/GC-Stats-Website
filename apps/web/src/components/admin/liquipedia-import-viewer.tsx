@@ -22,7 +22,15 @@ import { gameHasSeriesGames } from "@gc-stats/db/game";
 
 const LEGEND: LiquipediaImportStatus[] = ["none", "partial", "done"];
 
-export function LiquipediaImportViewer({ tournamentId, statuses, children }: { tournamentId: number; statuses: Record<number, LiquipediaImportStatus>; children: ReactNode }) {
+export function LiquipediaImportViewer({
+  tournamentId,
+  statuses,
+  children,
+}: {
+  tournamentId: number;
+  statuses: Record<number, LiquipediaImportStatus>;
+  children: ReactNode;
+}) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.liquipediaImportPage");
   const tLeague = useTranslations("admin.tournaments.liquipediaImportPage.league");

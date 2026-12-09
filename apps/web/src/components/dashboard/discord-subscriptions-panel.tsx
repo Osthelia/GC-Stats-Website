@@ -79,14 +79,23 @@ function SubscriptionDialog({
   const [isPending, startTransition] = useTransition();
   const [form, setForm] = useState<FormState>(
     editing
-      ? { channelId: editing.channelId, event: editing.event, locale: editing.locale, filterRegions: editing.filterRegions, filterTeams: editing.filterTeams, filterOfficial: editing.filterOfficial, color: editing.color }
+      ? {
+          channelId: editing.channelId,
+          event: editing.event,
+          locale: editing.locale,
+          filterRegions: editing.filterRegions,
+          filterTeams: editing.filterTeams,
+          filterOfficial: editing.filterOfficial,
+          color: editing.color,
+        }
       : { channelId: "", event: "match_live", locale: defaultLocale, filterRegions: [], filterTeams: [], filterOfficial: "official", color: null },
   );
   const [fieldErrors, setFieldErrors] = useState<DiscordSubscriptionFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((prev) => ({ ...prev, [key]: value }));
-  const err = (field: keyof DiscordSubscriptionFieldErrors) => (fieldErrors[field] ? t(`error.${field}.${fieldErrors[field]}`, { ...DISCORD_BOT_LIMITS }) : undefined);
+  const err = (field: keyof DiscordSubscriptionFieldErrors) =>
+    fieldErrors[field] ? t(`error.${field}.${fieldErrors[field]}`, { ...DISCORD_BOT_LIMITS }) : undefined;
 
   const channelItems = Object.fromEntries(channels.map((c) => [c.id, `#${c.name}`]));
   const eventItems = Object.fromEntries(DISCORD_BOT_EVENTS.map((e) => [e, t(`event.${e}`)]));
@@ -250,7 +259,12 @@ function SubscriptionDialog({
                         {team.name}
                         <button
                           type="button"
-                          onClick={() => set("filterTeams", form.filterTeams.filter((x) => x.id !== team.id))}
+                          onClick={() =>
+                            set(
+                              "filterTeams",
+                              form.filterTeams.filter((x) => x.id !== team.id),
+                            )
+                          }
                           aria-label={t("removeTeam", { name: team.name })}
                           className="rounded-sm p-0.5 transition-colors hover:bg-background/60 active:bg-background"
                         >
@@ -346,14 +360,22 @@ export function DiscordSubscriptionsPanel({
         </CardTitle>
         <CardDescription>{t("alertsDescription")}</CardDescription>
         <CardAction>
-          <Button size="sm" onClick={() => setDialog({ editing: null })} disabled={!channels || subscriptions.length >= DISCORD_BOT_LIMITS.subscriptionsPerGuild}>
+          <Button
+            size="sm"
+            onClick={() => setDialog({ editing: null })}
+            disabled={!channels || subscriptions.length >= DISCORD_BOT_LIMITS.subscriptionsPerGuild}
+          >
             <Plus />
             {t("add")}
           </Button>
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        {!channels && <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-600 dark:text-amber-400">{t("channelsUnavailable")}</p>}
+        {!channels && (
+          <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-600 dark:text-amber-400">
+            {t("channelsUnavailable")}
+          </p>
+        )}
 
         {subscriptions.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("empty")}</p>
@@ -364,12 +386,19 @@ export function DiscordSubscriptionsPanel({
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium">{t(`event.${subscription.event}`)}</p>
-                    <p className="truncate text-xs text-muted-foreground">{channelName(subscription.channelId) ? `#${channelName(subscription.channelId)}` : t("channelMissing")}</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {channelName(subscription.channelId) ? `#${channelName(subscription.channelId)}` : t("channelMissing")}
+                    </p>
                     {subscription.disabledReason && !subscription.isActive && <p className="mt-1 text-xs text-destructive">{t("disabledLostChannel")}</p>}
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-muted-foreground">{subscription.isActive ? t("active") : t("inactive")}</span>
-                    <Switch checked={subscription.isActive} onCheckedChange={() => handleToggle(subscription)} disabled={busy === `toggle-${subscription.id}`} aria-label={t("toggle")} />
+                    <Switch
+                      checked={subscription.isActive}
+                      onCheckedChange={() => handleToggle(subscription)}
+                      disabled={busy === `toggle-${subscription.id}`}
+                      aria-label={t("toggle")}
+                    />
                   </div>
                 </div>
 

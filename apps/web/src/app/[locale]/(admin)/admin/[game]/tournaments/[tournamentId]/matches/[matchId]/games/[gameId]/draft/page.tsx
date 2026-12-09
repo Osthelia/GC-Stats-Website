@@ -29,7 +29,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /** The draft of one game of a LoL series. Viewing needs tournamentsView, saving needs tournamentsManage. */
-export default async function AdminLeagueGameDraftPage({ params }: { params: Promise<{ locale: string; tournamentId: string; matchId: string; gameId: string; game: string }> }) {
+export default async function AdminLeagueGameDraftPage({
+  params,
+}: {
+  params: Promise<{ locale: string; tournamentId: string; matchId: string; gameId: string; game: string }>;
+}) {
   const game = await gameFromParams(params);
   if (!gameHasSeriesGames(game)) notFound();
   const { locale, tournamentId, matchId, gameId } = await params;
@@ -54,8 +58,11 @@ export default async function AdminLeagueGameDraftPage({ params }: { params: Pro
   const canManage = hasAccess(access, PERMISSIONS.tournamentsManage);
   const draftT = await getTranslations("admin.tournaments.matches.draft");
 
-  const entrantName = (entrantId: number | null) => (entrantId === null ? t("entrantNone") : (entrants.find((e) => e.id === entrantId)?.displayName ?? t("entrantNone")));
-  const seriesEntrants = [match.entrantAId, match.entrantBId].flatMap((entrantId) => (entrantId === null ? [] : [{ id: entrantId, name: entrantName(entrantId) }]));
+  const entrantName = (entrantId: number | null) =>
+    entrantId === null ? t("entrantNone") : (entrants.find((e) => e.id === entrantId)?.displayName ?? t("entrantNone"));
+  const seriesEntrants = [match.entrantAId, match.entrantBId].flatMap((entrantId) =>
+    entrantId === null ? [] : [{ id: entrantId, name: entrantName(entrantId) }],
+  );
 
   return (
     <div className="flex flex-col gap-6">

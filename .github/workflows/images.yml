@@ -44,10 +44,9 @@ jobs:
       packages: write
     strategy:
       fail-fast: false
+      # `matrix` is not available in a job-level `if`: the CDN variant is left out of pull requests (previews) here instead.
       matrix:
-        include:
-          - { image: gc-stats-web, target: runner }
-          - { image: gc-stats-web-migrate, target: migrator }
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"image":"gc-stats-web","target":"runner"},{"image":"gc-stats-web-migrate","target":"migrator"}]' || '[{"image":"gc-stats-web","target":"runner"},{"image":"gc-stats-web-migrate","target":"migrator"},{"image":"gc-stats-web-cdn","target":"runner","assetPrefix":"https://static.gc-stats.app"}]') }}
     env:
       IMAGE: ghcr.io/osthelia/${{ matrix.image }}
       TAG: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -70,6 +69,8 @@ jobs:
         with:
           context: .
           target: ${{ matrix.target }}
+          build-args: |
+            ASSET_PREFIX=${{ matrix.assetPrefix }}
           load: true
           tags: ${{ env.IMAGE }}:${{ env.TAG }}
           cache-from: type=gha,scope=${{ matrix.image }}

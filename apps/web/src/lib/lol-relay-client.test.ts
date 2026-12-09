@@ -60,7 +60,12 @@ describe("isLolRelayAvailable", () => {
     expect(await (await load())()).toBe(false);
     vi.resetModules();
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("connect ECONNREFUSED"); }));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new Error("connect ECONNREFUSED");
+      }),
+    );
     expect(await (await load())()).toBe(false);
   });
 

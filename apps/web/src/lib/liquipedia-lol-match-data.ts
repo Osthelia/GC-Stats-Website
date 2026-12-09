@@ -25,15 +25,33 @@ async function buildWikicodes(game: GameSlug, matchIds: number[]): Promise<Liqui
   if (bases.length === 0) return [];
 
   const gameRows = await db
-    .select({ id: games.id, matchId: games.matchId, order: games.order, winnerEntrantId: games.winnerEntrantId, durationSeconds: games.durationSeconds, draftBlueEntrantId: games.draftBlueEntrantId })
+    .select({
+      id: games.id,
+      matchId: games.matchId,
+      order: games.order,
+      winnerEntrantId: games.winnerEntrantId,
+      durationSeconds: games.durationSeconds,
+      draftBlueEntrantId: games.draftBlueEntrantId,
+    })
     .from(games)
     .where(inArray(games.matchId, matchIds))
     .orderBy(asc(games.matchId), asc(games.order));
   const gameIds = gameRows.map((g) => g.id);
   const [sideRows, playerRows, banRows] = gameIds.length
     ? await Promise.all([
-        db.select({ gameId: gameTeamStats.gameId, entrantId: gameTeamStats.entrantId, side: gameTeamStats.side }).from(gameTeamStats).where(inArray(gameTeamStats.gameId, gameIds)),
-        db.select({ gameId: gamePlayerStats.gameId, entrantId: gamePlayerStats.entrantId, role: gamePlayerStats.role, championName: gamePlayerStats.championName }).from(gamePlayerStats).where(inArray(gamePlayerStats.gameId, gameIds)),
+        db
+          .select({ gameId: gameTeamStats.gameId, entrantId: gameTeamStats.entrantId, side: gameTeamStats.side })
+          .from(gameTeamStats)
+          .where(inArray(gameTeamStats.gameId, gameIds)),
+        db
+          .select({
+            gameId: gamePlayerStats.gameId,
+            entrantId: gamePlayerStats.entrantId,
+            role: gamePlayerStats.role,
+            championName: gamePlayerStats.championName,
+          })
+          .from(gamePlayerStats)
+          .where(inArray(gamePlayerStats.gameId, gameIds)),
         db
           .select({ gameId: gameDraft.gameId, entrantId: gameDraft.entrantId, championName: gameDraft.championName, order: gameDraft.order })
           .from(gameDraft)

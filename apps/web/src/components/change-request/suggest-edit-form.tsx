@@ -81,22 +81,22 @@ export function SuggestEditForm({
   const game = useGame();
   const t = useTranslations("suggestEdit");
   const fields = fieldsForSubject(subjectType);
-  const textLikeFields = fields.filter((f) => f.type === "text" || f.type === "textarea" || f.type === "url" || f.type === "discordId" || f.type === "country" || f.type === "select");
+  const textLikeFields = fields.filter(
+    (f) => f.type === "text" || f.type === "textarea" || f.type === "url" || f.type === "discordId" || f.type === "country" || f.type === "select",
+  );
   const booleanFields = fields.filter((f) => f.type === "boolean");
   const tagsFields = fields.filter((f) => f.type === "tags");
   const socialFields = fields.filter((f) => f.key.startsWith("socials."));
   const profileFields = fields.filter((f) => !f.key.startsWith("socials."));
 
   const [values, setValues] = useState<Record<string, string>>(() =>
-    Object.fromEntries(
-      textLikeFields.map((f) => [f.key, f.type === "select" ? readSelectValue(entity, f.key) : readFieldValue(entity, f.key)])
-    )
+    Object.fromEntries(textLikeFields.map((f) => [f.key, f.type === "select" ? readSelectValue(entity, f.key) : readFieldValue(entity, f.key)])),
   );
   const [booleans, setBooleans] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(booleanFields.map((f) => [f.key, readBooleanValue(entity, f.key)]))
+    Object.fromEntries(booleanFields.map((f) => [f.key, readBooleanValue(entity, f.key)])),
   );
   const [tagsValues, setTagsValues] = useState<Record<string, string[]>>(() =>
-    Object.fromEntries(tagsFields.map((f) => [f.key, readTagsValue(entity, f.key)]))
+    Object.fromEntries(tagsFields.map((f) => [f.key, readTagsValue(entity, f.key)])),
   );
   const [reason, setReason] = useState("");
   const [linkUser, setLinkUser] = useState(false);
@@ -153,7 +153,10 @@ export function SuggestEditForm({
       <div className="rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-7 text-center">
         <p className="mb-1 text-[15px] font-semibold text-[#7cc48a]">{t("success")}</p>
         <p className="mb-5 text-[13.5px] text-neutral-400">{t("successHint")}</p>
-        <Link href={backHref} className="inline-block rounded-[9px] bg-[#e4ae22] px-4 py-2.5 text-[14px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]">
+        <Link
+          href={backHref}
+          className="inline-block rounded-[9px] bg-[#e4ae22] px-4 py-2.5 text-[14px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]"
+        >
           {t("backToPage")}
         </Link>
       </div>

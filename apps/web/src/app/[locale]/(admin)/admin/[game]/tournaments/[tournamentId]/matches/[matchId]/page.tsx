@@ -67,8 +67,15 @@ export default async function AdminMatchShowPage({ params }: { params: Promise<{
   if (!match || match.tournamentId !== tournId) notFound();
   const canManage = hasAccess(access, PERMISSIONS.tournamentsManage);
   // The series' own games first (its two teams, played closest to its scheduled time), so the add game dialog opens on them.
-  const leaguepediaGames = rankLeaguepediaGames(tournamentLeaguepediaGames, seriesEntrants?.entrants ?? [], match.scheduledAt ? new Date(match.scheduledAt).toISOString() : null);
-  const leaguepediaLink = leaguepediaStatus && { linked: leaguepediaStatus.overviewPage !== null, fetchedAt: leaguepediaStatus.gamesFetchedAt?.toISOString() ?? null };
+  const leaguepediaGames = rankLeaguepediaGames(
+    tournamentLeaguepediaGames,
+    seriesEntrants?.entrants ?? [],
+    match.scheduledAt ? new Date(match.scheduledAt).toISOString() : null,
+  );
+  const leaguepediaLink = leaguepediaStatus && {
+    linked: leaguepediaStatus.overviewPage !== null,
+    fetchedAt: leaguepediaStatus.gamesFetchedAt?.toISOString() ?? null,
+  };
 
   const entrantAName = entrants.find((e) => e.id === match.entrantAId)?.displayName ?? t("entrantNone");
   const entrantBName = entrants.find((e) => e.id === match.entrantBId)?.displayName ?? t("entrantNone");
@@ -76,7 +83,6 @@ export default async function AdminMatchShowPage({ params }: { params: Promise<{
   const matchEntrants: LeagueGameEntrant[] = [match.entrantAId, match.entrantBId]
     .filter((entrantId): entrantId is number => entrantId !== null)
     .map((entrantId) => ({ id: entrantId, name: entrants.find((e) => e.id === entrantId)?.displayName ?? t("entrantNone") }));
-
 
   const infoRows: { label: string; value: React.ReactNode }[] = [
     { label: t("fieldStatus"), value: <Badge className={matchStatusBadgeClass(match.status)}>{t(`status.${match.status}`)}</Badge> },
@@ -90,7 +96,10 @@ export default async function AdminMatchShowPage({ params }: { params: Promise<{
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
-        <Link href={`/admin/tournaments/${tournId}/bracket${match.stageId ? `?stage=${match.stageId}` : ""}`} className="text-sm text-muted-foreground hover:text-foreground">
+        <Link
+          href={`/admin/tournaments/${tournId}/bracket${match.stageId ? `?stage=${match.stageId}` : ""}`}
+          className="text-sm text-muted-foreground hover:text-foreground"
+        >
           {t("backToBracket")}
         </Link>
         <AdminPublicLinkButton href={`/match/${id}`} label={t("publicPageButton")} />
@@ -139,7 +148,16 @@ export default async function AdminMatchShowPage({ params }: { params: Promise<{
         <div className="lg:col-span-5">
           {gameHasMaps(game) && <MatchMapsPanel tournamentId={tournId} matchId={id} maps={mapRows} canManage={canManage} />}
           {gameHasSeriesGames(game) && leaguepediaLink && (
-            <MatchGamesPanel tournamentId={tournId} matchId={id} games={games} entrants={matchEntrants} leaguepediaGames={leaguepediaGames} leaguepediaLink={leaguepediaLink} relayAvailable={relayAvailable} canManage={canManage} />
+            <MatchGamesPanel
+              tournamentId={tournId}
+              matchId={id}
+              games={games}
+              entrants={matchEntrants}
+              leaguepediaGames={leaguepediaGames}
+              leaguepediaLink={leaguepediaLink}
+              relayAvailable={relayAvailable}
+              canManage={canManage}
+            />
           )}
         </div>
       </div>

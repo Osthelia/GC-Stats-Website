@@ -17,7 +17,12 @@ export async function LiquipediaSourceFooter({ sourced, href }: { sourced: boole
   return (
     <p className="mx-auto mt-10 max-w-7xl px-4 pb-10 text-center text-xs text-neutral-500">
       {t("text")}{" "}
-      <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-neutral-400 underline-offset-2 transition-colors hover:text-[#e4ae22] hover:underline active:opacity-70">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-neutral-400 underline-offset-2 transition-colors hover:text-[#e4ae22] hover:underline active:opacity-70"
+      >
         {t("link")}
       </a>
     </p>

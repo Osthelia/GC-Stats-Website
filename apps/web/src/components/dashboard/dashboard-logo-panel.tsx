@@ -30,7 +30,17 @@ const NO_THEME = "__none__";
  * just needs to set or replace its light/dark logo. Full history management
  * stays /admin-only.
  */
-export function DashboardLogoPanel({ organizationId, displayName, entries: initialEntries, canEdit }: { organizationId: number; displayName: string; entries: AdminLogoEntry[]; canEdit: boolean }) {
+export function DashboardLogoPanel({
+  organizationId,
+  displayName,
+  entries: initialEntries,
+  canEdit,
+}: {
+  organizationId: number;
+  displayName: string;
+  entries: AdminLogoEntry[];
+  canEdit: boolean;
+}) {
   const t = useTranslations("dashboard.profile");
   const router = useRouter();
   const [entries, setEntries] = useState(initialEntries);
@@ -102,7 +112,13 @@ export function DashboardLogoPanel({ organizationId, displayName, entries: initi
             <div className="flex flex-col gap-1">
               <span className="text-xs font-medium text-muted-foreground">{t("logoLightLabel")}</span>
               {canEdit && lightEntry && (
-                <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setRemoveConfirm(lightEntry)} className="h-auto justify-start p-0 text-xs text-destructive hover:text-destructive">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={isPending}
+                  onClick={() => setRemoveConfirm(lightEntry)}
+                  className="h-auto justify-start p-0 text-xs text-destructive hover:text-destructive"
+                >
                   {t("logoDeleteButton")}
                 </Button>
               )}
@@ -113,7 +129,13 @@ export function DashboardLogoPanel({ organizationId, displayName, entries: initi
             <div className="flex flex-col gap-1">
               <span className="text-xs font-medium text-muted-foreground">{t("logoDarkLabel")}</span>
               {canEdit && darkEntry && (
-                <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setRemoveConfirm(darkEntry)} className="h-auto justify-start p-0 text-xs text-destructive hover:text-destructive">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={isPending}
+                  onClick={() => setRemoveConfirm(darkEntry)}
+                  className="h-auto justify-start p-0 text-xs text-destructive hover:text-destructive"
+                >
                   {t("logoDeleteButton")}
                 </Button>
               )}
@@ -128,7 +150,13 @@ export function DashboardLogoPanel({ organizationId, displayName, entries: initi
               {hasAny ? t("logoReplaceButton") : t("logoUploadButton")}
             </Button>
             {neutral && !lightEntry && !darkEntry && (
-              <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setRemoveConfirm(neutral)} className="text-destructive hover:text-destructive">
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={isPending}
+                onClick={() => setRemoveConfirm(neutral)}
+                className="text-destructive hover:text-destructive"
+              >
                 {t("logoDeleteButton")}
               </Button>
             )}
@@ -154,7 +182,14 @@ export function DashboardLogoPanel({ organizationId, displayName, entries: initi
           </DialogHeader>
 
           <FormField label={t("logoUploadFileLabel")} htmlFor="dashboard-logo-file" required>
-            <ImageUploadField id="dashboard-logo-file" preset="logo" file={file} onChange={setFile} error={error ? t(`error.${error}` as "error.required") : undefined} disabled={isPending} />
+            <ImageUploadField
+              id="dashboard-logo-file"
+              preset="logo"
+              file={file}
+              onChange={setFile}
+              error={error ? t(`error.${error}` as "error.required") : undefined}
+              disabled={isPending}
+            />
           </FormField>
 
           <FormField label={t("logoUploadThemeLabel")} htmlFor="dashboard-logo-theme">

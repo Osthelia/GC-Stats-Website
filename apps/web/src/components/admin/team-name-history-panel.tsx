@@ -19,12 +19,7 @@ import { Label } from "@/components/ui/label";
 import { HiddenBadge } from "@/components/admin/hidden-badge";
 import { RequiredMark } from "@/components/admin/required-mark";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import {
-  addTeamNameHistoryEntry,
-  deleteTeamNameHistoryEntry,
-  toggleTeamNameHistoryVisibility,
-  type NameHistoryFieldErrors,
-} from "@/actions/admin-teams";
+import { addTeamNameHistoryEntry, deleteTeamNameHistoryEntry, toggleTeamNameHistoryVisibility, type NameHistoryFieldErrors } from "@/actions/admin-teams";
 import type { AdminTeamNameHistoryEntry } from "@/lib/admin-teams";
 import { useGame } from "@/lib/use-game";
 
@@ -108,7 +103,14 @@ export function TeamNameHistoryPanel({ teamId, initialEntries }: { teamId: numbe
                 {t("nameHistoryFieldFrom")}
                 <RequiredMark />
               </Label>
-              <Input id="name-history-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="w-40" aria-invalid={!!fieldErrors.from} />
+              <Input
+                id="name-history-from"
+                type="date"
+                value={from}
+                onChange={(e) => setFrom(e.target.value)}
+                className="w-40"
+                aria-invalid={!!fieldErrors.from}
+              />
               {err("from") && (
                 <p role="alert" className="text-xs text-destructive">
                   {err("from")}
@@ -117,7 +119,14 @@ export function TeamNameHistoryPanel({ teamId, initialEntries }: { teamId: numbe
             </div>
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="name-history-until">{t("nameHistoryFieldUntil")}</Label>
-              <Input id="name-history-until" type="date" value={until} onChange={(e) => setUntil(e.target.value)} className="w-40" aria-invalid={!!fieldErrors.until} />
+              <Input
+                id="name-history-until"
+                type="date"
+                value={until}
+                onChange={(e) => setUntil(e.target.value)}
+                className="w-40"
+                aria-invalid={!!fieldErrors.until}
+              />
               {err("until") && (
                 <p role="alert" className="text-xs text-destructive">
                   {err("until")}
@@ -137,7 +146,9 @@ export function TeamNameHistoryPanel({ teamId, initialEntries }: { teamId: numbe
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{entry.name}</span>
                 <span className="text-xs text-muted-foreground">
-                  {entry.until ? t("nameHistoryPeriod", { since: entry.since ?? "?", until: entry.until }) : t("nameHistoryOngoing", { since: entry.since ?? "?" })}
+                  {entry.until
+                    ? t("nameHistoryPeriod", { since: entry.since ?? "?", until: entry.until })
+                    : t("nameHistoryOngoing", { since: entry.since ?? "?" })}
                 </span>
                 {!entry.isVisible && <HiddenBadge>{t("nameHistoryHidden")}</HiddenBadge>}
               </div>

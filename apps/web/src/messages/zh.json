@@ -739,11 +739,7 @@
     "riotData": {
       "title": "Riot 比赛数据",
       "text": "对于被识别为受追踪赛事一部分的比赛，GC Stats 直接通过 Riot Games 官方 API 获取比赛数据。League of Legends 的统计也可能来自 Leaguepedia，或由我们团队手动录入。这些数据包括：",
-      "items": [
-        "参赛选手的 Riot ID（游戏名及标签）",
-        "被识别为受追踪赛事一部分的比赛历史",
-        "比赛内统计：计分板、表现概览等"
-      ],
+      "items": ["参赛选手的 Riot ID（游戏名及标签）", "被识别为受追踪赛事一部分的比赛历史", "比赛内统计：计分板、表现概览等"],
       "optIn": "对于出现在受追踪赛事比赛中的任何选手，我们都会记录基本的参赛信息（姓名、数据），因为这属于公开的竞技数据。额外的资料信息（简介、社交账号、照片）只有在选手或战队同意后才会添加。",
       "correction": "如果您是数据中出现的选手，并希望申请更正或删除，您可以随时联系我们（详见我们的隐私政策）。"
     },
@@ -896,11 +892,7 @@
     },
     "infoNeeded": {
       "title": "需提供的信息",
-      "items": [
-        "该页面的链接（URL）或内容的精确描述。",
-        "所有权证明或指向您官方资料的链接。",
-        "请求的性质（完全删除或更新）。"
-      ]
+      "items": ["该页面的链接（URL）或内容的精确描述。", "所有权证明或指向您官方资料的链接。", "请求的性质（完全删除或更新）。"]
     },
     "channels": {
       "discord": "通过 Discord 联系",
@@ -1150,8 +1142,7 @@
     },
     "donate": {
       "title": "进行捐赠",
-      "body": "在 Ko-fi 上进行一次性或定期捐赠，可以帮助我们支付托管费用及项目投入的时间，同时我们绝不会将任何内容放到付费墙后。",
-      "cta": "在 Ko-fi 上支持我们"
+      "body": "一次性或定期捐赠，可以帮助我们支付托管费用及项目投入的时间，同时我们绝不会将任何内容放到付费墙后。"
     },
     "contact": {
       "title": "联系我们",
@@ -1220,37 +1211,19 @@
         "groups": {
           "profile": {
             "label": "账户",
-            "items": [
-              "电子邮箱",
-              "用户名",
-              "密码（哈希处理，从不以明文保存）",
-              "显示偏好和喜爱的战队",
-              "代词、简介和社交账号（如果你填写）",
-              "最后登录日期"
-            ]
+            "items": ["电子邮箱", "用户名", "密码（哈希处理，从不以明文保存）", "显示偏好和喜爱的战队", "代词、简介和社交账号（如果你填写）", "最后登录日期"]
           },
           "security": {
             "label": "安全",
-            "items": [
-              "双重验证（密钥和恢复码，已加密）",
-              "通行密钥（仅保存公钥）"
-            ]
+            "items": ["双重验证（密钥和恢复码，已加密）", "通行密钥（仅保存公钥）"]
           },
           "linked": {
             "label": "已关联账户",
-            "items": [
-              "Discord、Twitch 或 Twitter/X ID",
-              "该平台上的名称和头像",
-              "登录令牌（仅用于让你登录）"
-            ]
+            "items": ["Discord、Twitch 或 Twitter/X ID", "该平台上的名称和头像", "登录令牌（仅用于让你登录）"]
           },
           "developers": {
             "label": "开发者",
-            "items": [
-              "API 密钥",
-              "OAuth 应用和你授予的权限",
-              "API 调用记录"
-            ]
+            "items": ["API 密钥", "OAuth 应用和你授予的权限", "API 调用记录"]
           }
         },
         "source": "你在注册和设置中填写的信息。已关联账户的信息在你关联时由平台发送。",
@@ -1262,11 +1235,7 @@
         "groups": {
           "loginLog": {
             "label": "登录记录",
-            "items": [
-              "登录、登录失败和安全设置变更",
-              "日期",
-              "IP 地址"
-            ]
+            "items": ["登录、登录失败和安全设置变更", "日期", "IP 地址"]
           },
           "accessLogs": {
             "label": "访问日志",
@@ -1289,18 +1258,11 @@
         "groups": {
           "requests": {
             "label": "你的请求",
-            "items": [
-              "修改建议以及与团队的沟通",
-              "你提交的举报"
-            ]
+            "items": ["修改建议以及与团队的沟通", "你提交的举报"]
           },
           "moderation": {
             "label": "管理",
-            "items": [
-              "警告和处罚及其原因",
-              "被自动过滤器检测到的消息",
-              "管理操作记录"
-            ]
+            "items": ["警告和处罚及其原因", "被自动过滤器检测到的消息", "管理操作记录"]
           }
         },
         "source": "你的请求和举报，以及我们管理团队的决定。",
@@ -1312,28 +1274,15 @@
         "groups": {
           "identity": {
             "label": "身份",
-            "items": [
-              "游戏 ID 和曾用 ID",
-              "姓名",
-              "国家",
-              "代词",
-              "出生日期",
-              "简介和社交账号"
-            ]
+            "items": ["游戏 ID 和曾用 ID", "姓名", "国家", "代词", "出生日期", "简介和社交账号"]
           },
           "career": {
             "label": "生涯",
-            "items": [
-              "战队和职位",
-              "参加过的赛事和比赛",
-              "组织和制作署名"
-            ]
+            "items": ["战队和职位", "参加过的赛事和比赛", "组织和制作署名"]
           },
           "hidden": {
             "label": "从不显示",
-            "items": [
-              "Riot 账户，仅用于将比赛统计关联到正确的资料"
-            ]
+            "items": ["Riot 账户，仅用于将比赛统计关联到正确的资料"]
           }
         },
         "source": "本人或其所属组织，我们团队根据公开来源（Liquipedia、官方公告）添加，或社区提交并经我们团队审核的建议。Riot 账户来自 Riot Games 官方 API 或 Leaguepedia，或由我们团队录入。",
@@ -1345,13 +1294,7 @@
         "groups": {
           "stats": {
             "label": "每场已进行的 VALORANT 比赛",
-            "items": [
-              "使用的特工",
-              "击杀、死亡和助攻",
-              "伤害",
-              "经济和装备",
-              "地图上的位置"
-            ]
+            "items": ["使用的特工", "击杀、死亡和助攻", "伤害", "经济和装备", "地图上的位置"]
           },
           "league": {
             "label": "每局已进行的 League of Legends 对局",
@@ -1374,11 +1317,7 @@
         "groups": {
           "content": {
             "label": "你发布的内容",
-            "items": [
-              "论坛消息",
-              "表情回应",
-              "Pick'em 预测和小组"
-            ]
+            "items": ["论坛消息", "表情回应", "Pick'em 预测和小组"]
           }
         },
         "source": "你。",
@@ -1842,6 +1781,22 @@
     "colChampion": "英雄",
     "allGames": "全部对局",
     "draft": "选人"
+  },
+  "donate": {
+    "button": "捐赠",
+    "title": "支持 Osthelia",
+    "lead": "有了你的支持，Osthelia 才能保持免费和独立。请选择适合你的平台。",
+    "close": "关闭",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "通过专为社团打造的平台向协会捐款。",
+      "fee": "无手续费"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "一次性或每月捐赠，无需长期承诺。",
+      "fee": "无手续费"
+    }
   },
   "footer": {
     "tagline": "汇聚所有官方 Game Changers 赛事。",
@@ -2742,7 +2697,12 @@
         "aliasesRemove": "移除",
         "sectionIdentifiers": "标识符",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "电竞 Riot ID",
+        "fieldEsportsPuuids": "电竞 PUUID",
+        "esportsPuuidsHint": "一名选手可以拥有多个电竞账号。抓取地图时发现的账号会添加到这里。",
+        "esportsPuuidsPlaceholder": "粘贴 PUUID",
+        "esportsPuuidsAdd": "添加",
+        "esportsPuuidsEmpty": "暂无电竞 PUUID。",
+        "esportsPuuidsRemove": "移除",
         "sectionLinkedAccount": "已绑定账户",
         "linkedAccountNone": "未绑定账户。",
         "linkedAccountUnlink": "解除绑定",
@@ -2803,6 +2763,8 @@
           "manager": "经理"
         },
         "error": {
+          "puuidInvalid": "{puuid} 不是有效的 PUUID（不含空格，最多 255 个字符）。",
+          "puuidTaken": "{puuid} 已属于 {handle}。",
           "required": "此字段为必填项。",
           "tooLong": "此字段过长。",
           "invalid": "值无效。",
@@ -3927,6 +3889,11 @@
         "setUpdateSuccess": "已重命名集合。",
         "fieldParentSet": "集合",
         "parentSetNone": "无(阶段根级)",
+        "fieldRiotClient": "Riot 客户端",
+        "fieldRiotClientHint": "承载该组比赛的 Riot 服务器。首场导入的比赛会自动填写。",
+        "riotClientUnset": "未设置",
+        "riotClientEsports": "电竞",
+        "riotClientRegion": "赛事地区",
         "fieldParentSetHint": "集合中的容器会在其名称下一起显示。",
         "deleteSetTitle": "删除集合",
         "deleteSetConfirm": "确定永久删除集合“{name}”及其全部内容(容器和比赛)吗?",
@@ -4114,28 +4081,17 @@
         "matchLabelFallback": "第 {round} 轮",
         "destinationContainer": "晋级至 {container}（{stage}，{tournament}）",
         "destinationPlacement": "名次 {placement} · {label}",
-        "create": {
-          "title": "新建晋级规则",
-          "description": "选择决定该规则的因素（小组名次范围，或比赛结果），再选择其授予的资格。"
-        },
-        "edit": {
-          "title": "编辑晋级规则",
-          "description": "修改来源或目标后，该规则将在对阵表下次判定时重新计算。"
+        "bulk": {
+          "sourcePlaceholder": "选择小组或比赛结果",
+          "sourceSearch": "搜索小组或比赛",
+          "groupOption": "{container} 积分榜（{stage}）"
         },
         "sectionSource": "来源",
-        "fieldSourceKind": "来源类型",
-        "sourceKindRank": "小组名次范围",
-        "sourceKindMatch": "特定比赛的结果",
-        "fieldSourceContainer": "小组",
-        "fieldSourceContainerPlaceholder": "选择一个小组",
         "fieldRankFrom": "起始名次",
         "fieldRankTo": "结束名次",
-        "fieldSourceMatch": "比赛",
-        "fieldSourceMatchPlaceholder": "选择一场比赛",
         "fieldOutcome": "结果",
         "outcomeWinner": "获胜方",
         "outcomeLoser": "失败方",
-        "sectionDestination": "目标",
         "fieldDestinationKind": "目标类型",
         "destinationKindContainer": "晋级至另一个容器",
         "destinationKindPlacement": "最终名次",
@@ -4152,18 +4108,32 @@
         "save": "保存",
         "saving": "保存中…",
         "saveSuccess": "晋级规则已保存。",
-        "noContainersNotice": "该赛事暂无可用的小组容器。",
-        "noMatchesNotice": "该赛事暂无可用的比赛。",
         "noResultsLabel": "无结果。",
         "error": {
+          "duplicate": "该规则已在列表中。",
+          "tooManyRows": "一次最多 {max} 条规则。",
+          "empty": "请至少添加一条规则。",
+          "invalidRows": "部分规则需要修改，未保存任何内容。",
           "required": "此字段为必填项。",
           "invalid": "值无效。",
           "notFound": "未找到。",
           "mustBeGroupContainer": "只有小组（瑞士轮或循环赛）容器才有名次排名，请选择一个小组，或改为按比赛结果设置来源。",
           "mustBeAfterRankFrom": "必须大于或等于起始名次。",
           "selfQualification": "规则不能将自身来源重新指回自身。",
-          "tooLong": "内容过长。"
-        }
+          "tooLong": "内容过长。",
+          "notInTournament": "此容器不属于所选赛事。",
+          "formInvalid": "部分字段需要修正，未保存任何内容。"
+        },
+        "matchOption": "{label}：{a} vs {b}（{container}，{stage}）",
+        "formTitleCreate": "新建规则",
+        "formTitleEdit": "编辑规则",
+        "addSuccess": "已添加晋级规则。",
+        "fieldDestinationTournament": "目标赛事",
+        "fieldDestinationTournamentPlaceholder": "按名称或 ID 搜索赛事",
+        "fieldDestinationTournamentSearch": "赛事名称或 ID",
+        "fieldDestinationContainerNeedsTournament": "请先选择赛事",
+        "fieldDestinationContainerSearch": "搜索阶段或容器",
+        "loadingContainers": "正在加载阶段…"
       },
       "finalStandings": {
         "heading": "最终排名",
@@ -4362,6 +4332,7 @@
           "notEnoughEntrantsTriple": "三败淘汰赛至少需要 3 个名额。",
           "gslRequiresFour": "GSL 小组必须正好有 4 个名额。",
           "invalidBestOf": "局数必须是正整数。",
+          "invalidPosition": "位置无效。",
           "invalidRound": "轮次无效。",
           "containerNotFound": "未找到该容器。",
           "matchNotEmpty": "该名额已有比赛，请先将其送回比赛池。"
@@ -4469,6 +4440,7 @@
             "empty": "此 Wiki 代码中未找到选禁信息（缺少或为空的“{{MapVeto}}”代码块）。",
             "unknownMap": "此 Wiki 代码引用了当前 VALORANT 地图池中不存在的地图。",
             "duplicateMatchId": "其中一个导入的 Riot 比赛 ID 已被另一张地图使用。",
+            "repeatedMatchId": "Riot 比赛 ID {matchId} 被用于多张地图（{maps}）。每张地图需要各自的 ID。",
             "invalidResolution": "Liquipedia 冲突的选择无效。"
           },
           "liquipediaHint": "对阵双方（opponent1、opponent2）也会保存为战队的 Liquipedia 名称。",
@@ -4578,6 +4550,62 @@
             "bo1DeciderSameTeam": "在 BO1 中，Decider 归属及其阵营选择均由同一支战队决定。"
           }
         },
+        "gameSearch": {
+          "title": "查找对局",
+          "description": "选择一名选手，查看其在此地图上的自定义对局，然后选出正确的一场。",
+          "loading": "加载中",
+          "noSuggestion": "该队伍没有已知选手。",
+          "noAccountHint": "该选手未关联 Riot 账号。",
+          "playedLastGame": "参加了队伍最近一场对局",
+          "otherPlayer": "其他选手",
+          "personPlaceholder": "选择资料",
+          "personSearchPlaceholder": "搜索选手",
+          "personNoResults": "未找到选手",
+          "gameName": "游戏名称",
+          "tagLine": "标签",
+          "search": "搜索",
+          "alreadyUsed": "已被使用",
+          "use": "使用此对局",
+          "acs": "ACS",
+          "kills": "击杀",
+          "deaths": "死亡",
+          "assists": "助攻",
+          "unreadable": "{count, plural, other {有 # 场对局无法读取。}}",
+          "noGames": "未找到自定义对局。",
+          "noGamesOnMap": "已检查的对局中没有在此地图进行的。",
+          "matchDay": "比赛日",
+          "otherGames": "其他对局",
+          "searchAll": "用所有推荐选手搜索",
+          "historyStartsAt": "该账号的记录最早只到 {date}，可能缺少这场对局。请尝试其他选手。",
+          "historyLimited": "{total} 名选手中有 {count} 名的记录开始于比赛之后，他们的记录中可能缺少这场对局。",
+          "incomplete": "部分记录读取失败，列表可能不完整。",
+          "loadMore": "加载更多",
+          "close": "关闭",
+          "color": {
+            "Blue": "蓝色",
+            "Red": "红色"
+          },
+          "error": {
+            "mapNotFound": "该地图已不存在。",
+            "regionNotConfigured": "赛事地区尚未针对 Riot 进行配置。",
+            "noAccount": "该选手没有可用于此组查询的 Riot 账号。",
+            "accountNotFound": "未找到使用此 Riot ID 的账号。",
+            "rateLimited": "请求过多，请稍后再试。",
+            "relay": "无法连接到 Riot，请重试。",
+            "unexpected": "出现问题，请重试。",
+            "noSuggestedAccount": "此组别无法查询任何推荐选手的 Riot 账号。"
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "请输入游戏名称。",
+              "invalid": "游戏名称为 3 到 16 个字符，不能包含 # 或 /。"
+            },
+            "tagLine": {
+              "required": "请输入标签。",
+              "invalid": "标签为 3 到 5 个字母或数字。"
+            }
+          }
+        },
         "maps": {
           "heading": "地图",
           "description": "此比赛的地图，独立于选禁流程，点击一张地图即可编辑。",
@@ -4663,7 +4691,32 @@
           "personPickerNoResults": "未找到人员。",
           "resolveAndRetry": "解决并重试",
           "teamColorAmbiguousTitle": "哪一方是战队 A？",
-          "teamColorAmbiguousDescription": "目前没有任何 Riot 账户绑定到任一名单，因此无法自动区分阵营，请选择哪个颜色代表战队 A。",
+          "teamColorAmbiguousDescription": "已知选手不足，无法自动区分双方。请选择 A 队使用的颜色。",
+          "searchButton": "查找对局",
+          "suggestions": {
+            "title": "已找到一场对局，请确认",
+            "description": "自动获取无法确定。请检查未通过的项目，然后获取数据以确认，或将其忽略。",
+            "passed": "通过",
+            "failed": "未通过",
+            "teamCounts": "A 队：{a}，B 队：{b}",
+            "use": "使用此对局",
+            "selected": "已选择",
+            "dismiss": "忽略",
+            "dismissing": "正在忽略",
+            "dismissError": "该建议已不存在。",
+            "check": {
+              "searchPlayer": "通过可靠选手找到",
+              "mapName": "地图符合预期",
+              "gameType": "标准自定义对局",
+              "score": "比分合理",
+              "rounds": "回合合理且有击杀",
+              "knownPlayers": "所有参与者均已知",
+              "timing": "开始时间",
+              "players": "双方队伍的选手",
+              "fetch": "数据自动导入"
+            }
+          },
+          "teamColorSuggested": "推荐",
           "selectAsTeamA": "这是战队 A",
           "mergeTitle": "合并比赛分段",
           "mergeDescription": "将 2 到 5 个 Riot 比赛 ID（因重连而被拆分的一局比赛）合并为一个合成 ID，合并后请抓取此地图以获取数据。",

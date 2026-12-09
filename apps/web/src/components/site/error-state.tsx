@@ -34,20 +34,13 @@ export function ErrorState({
   compact?: boolean;
 }) {
   return (
-    <div
-      className={cn(
-        "flex flex-col items-center justify-center px-6 py-20 text-center",
-        compact ? "min-h-[50vh]" : "min-h-[70vh]"
-      )}
-    >
+    <div className={cn("flex flex-col items-center justify-center px-6 py-20 text-center", compact ? "min-h-[50vh]" : "min-h-[70vh]")}>
       {!compact && (
         <Link href="/" className="mb-10 text-lg font-bold tracking-tight text-neutral-50">
           <GcStatsWordmark />
         </Link>
       )}
-      <div className="mb-5 flex size-14 items-center justify-center rounded-full bg-neutral-900 text-neutral-400">
-        {icon}
-      </div>
+      <div className="mb-5 flex size-14 items-center justify-center rounded-full bg-neutral-900 text-neutral-400">{icon}</div>
       <p className="mb-2 font-mono text-xs font-medium tracking-widest text-neutral-600">{code}</p>
       <h1 className="mb-2 text-[26px] font-bold tracking-tight text-neutral-50">{title}</h1>
       <p className="mb-8 max-w-md text-[15px] leading-[1.6] text-neutral-400">{body}</p>

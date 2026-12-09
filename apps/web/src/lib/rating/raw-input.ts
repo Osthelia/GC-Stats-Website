@@ -12,7 +12,15 @@
 import { asc, inArray, and } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { valorantTables } from "@gc-stats/db";
-import { agentKey, agentRole, heuristicAttackerForRound, ratingKillCause, type RatingMapInput, type RatingRound, type RiotTeamId } from "@gc-stats/map-stats-engine";
+import {
+  agentKey,
+  agentRole,
+  heuristicAttackerForRound,
+  ratingKillCause,
+  type RatingMapInput,
+  type RatingRound,
+  type RiotTeamId,
+} from "@gc-stats/map-stats-engine";
 
 const { mapPlayerStats, mapRoundDamagesRaw, mapRoundKillsRaw, mapRoundPlayerLoadoutsRaw, mapRoundPlayerPositionsRaw, mapRoundsRaw } = valorantTables;
 
@@ -45,7 +53,13 @@ export async function loadRawRatingMaps(mapIds: number[]): Promise<RawRatingMap[
 
   const [players, rounds] = await Promise.all([
     db
-      .select({ id: mapPlayerStats.id, mapId: mapPlayerStats.mapId, personId: mapPlayerStats.personId, entrantId: mapPlayerStats.entrantId, agentName: mapPlayerStats.agentName })
+      .select({
+        id: mapPlayerStats.id,
+        mapId: mapPlayerStats.mapId,
+        personId: mapPlayerStats.personId,
+        entrantId: mapPlayerStats.entrantId,
+        agentName: mapPlayerStats.agentName,
+      })
       .from(mapPlayerStats)
       .where(inArray(mapPlayerStats.mapId, mapIds)),
     db
@@ -77,11 +91,20 @@ export async function loadRawRatingMaps(mapIds: number[]): Promise<RawRatingMap[
           .from(mapRoundKillsRaw)
           .where(inArray(mapRoundKillsRaw.mapRoundId, roundIds)),
         db
-          .select({ roundId: mapRoundDamagesRaw.mapRoundId, attacker: mapRoundDamagesRaw.attackerPersonId, receiver: mapRoundDamagesRaw.receiverPersonId, damage: mapRoundDamagesRaw.damage })
+          .select({
+            roundId: mapRoundDamagesRaw.mapRoundId,
+            attacker: mapRoundDamagesRaw.attackerPersonId,
+            receiver: mapRoundDamagesRaw.receiverPersonId,
+            damage: mapRoundDamagesRaw.damage,
+          })
           .from(mapRoundDamagesRaw)
           .where(inArray(mapRoundDamagesRaw.mapRoundId, roundIds)),
         db
-          .select({ roundId: mapRoundPlayerLoadoutsRaw.mapRoundId, personId: mapRoundPlayerLoadoutsRaw.personId, loadoutValue: mapRoundPlayerLoadoutsRaw.loadoutValue })
+          .select({
+            roundId: mapRoundPlayerLoadoutsRaw.mapRoundId,
+            personId: mapRoundPlayerLoadoutsRaw.personId,
+            loadoutValue: mapRoundPlayerLoadoutsRaw.loadoutValue,
+          })
           .from(mapRoundPlayerLoadoutsRaw)
           .where(inArray(mapRoundPlayerLoadoutsRaw.mapRoundId, roundIds)),
         db
@@ -154,7 +177,9 @@ export async function loadRawRatingMaps(mapIds: number[]): Promise<RawRatingMap[
           victim: String(k.victim),
           assistants: (k.assistants ?? []).map(String),
         })),
-        damages: (damagesByRound.get(round.id) ?? []).filter((d) => d.attacker !== null).map((d) => ({ attacker: String(d.attacker), receiver: String(d.receiver), damage: d.damage })),
+        damages: (damagesByRound.get(round.id) ?? [])
+          .filter((d) => d.attacker !== null)
+          .map((d) => ({ attacker: String(d.attacker), receiver: String(d.receiver), damage: d.damage })),
       };
       input.rounds.push(ratingRound);
     }

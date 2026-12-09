@@ -41,7 +41,8 @@ export function ImageConstraints({ preset: presetName, variant = "app" }: { pres
   );
 }
 
-const BUTTON = "inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-all active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
+const BUTTON =
+  "inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-all active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
 
 /**
  * Single image field shared by every upload form: states the constraints, checks the file,
@@ -102,7 +103,6 @@ export function ImageUploadField({
               <ImageOff className={cn("size-5", st.text)} />
             </div>
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={preview} alt="" className={cn("size-16 shrink-0 rounded-md object-contain", st.stage)} onError={() => setPreviewFailed(true)} />
           )}
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -149,9 +149,13 @@ export function ImageUploadField({
           className={cn(
             "flex w-full flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed px-4 py-6 text-center text-sm transition-all active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50",
             variant === "public"
-              ? dragging ? "border-[#e4ae22] bg-[#e4ae22]/10" : "border-neutral-700 bg-[var(--gcs-surface-2)] hover:border-[#e4ae22]/60"
-              : dragging ? "border-primary bg-primary/10" : "border-border bg-muted/40 hover:border-primary/60",
-            errorText && (variant === "public" ? "border-[#e08585]" : "border-destructive")
+              ? dragging
+                ? "border-[#e4ae22] bg-[#e4ae22]/10"
+                : "border-neutral-700 bg-[var(--gcs-surface-2)] hover:border-[#e4ae22]/60"
+              : dragging
+                ? "border-primary bg-primary/10"
+                : "border-border bg-muted/40 hover:border-primary/60",
+            errorText && (variant === "public" ? "border-[#e08585]" : "border-destructive"),
           )}
         >
           {picker.checking ? <Loader2 className={cn("size-5 animate-spin", st.text)} /> : <Upload className={cn("size-5", st.text)} />}

@@ -6,15 +6,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-export function SettingsCard({
-  heading,
-  description,
-  children,
-}: {
-  heading: string;
-  description?: string;
-  children: React.ReactNode;
-}) {
+export function SettingsCard({ heading, description, children }: { heading: string; description?: string; children: React.ReactNode }) {
   return (
     <section className="rounded-[14px] border border-neutral-800 bg-[var(--gcs-surface)] p-6">
       <h2 className="text-[17px] font-semibold text-neutral-50">{heading}</h2>

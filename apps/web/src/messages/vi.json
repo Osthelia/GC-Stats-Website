@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Quyên góp",
-      "body": "Một khoản quyên góp một lần hoặc định kỳ trên Ko-fi giúp chúng tôi trang trải chi phí lưu trữ và thời gian dành cho dự án, mà không bao giờ đặt bất cứ thứ gì sau bức tường trả phí.",
-      "cta": "Ủng hộ chúng tôi trên Ko-fi"
+      "body": "Một khoản quyên góp một lần hoặc định kỳ giúp chúng tôi trang trải chi phí lưu trữ và thời gian dành cho dự án, mà không bao giờ đặt bất cứ thứ gì sau bức tường trả phí."
     },
     "contact": {
       "title": "Liên hệ",
@@ -1231,26 +1230,15 @@
           },
           "security": {
             "label": "Bảo mật",
-            "items": [
-              "Xác thực hai yếu tố (khóa bí mật và mã khôi phục, đã mã hóa)",
-              "Passkey, chỉ lưu khóa công khai"
-            ]
+            "items": ["Xác thực hai yếu tố (khóa bí mật và mã khôi phục, đã mã hóa)", "Passkey, chỉ lưu khóa công khai"]
           },
           "linked": {
             "label": "Tài khoản liên kết",
-            "items": [
-              "ID Discord, Twitch hoặc Twitter/X",
-              "Tên và ảnh đại diện trên nền tảng đó",
-              "Mã đăng nhập, chỉ dùng để đăng nhập cho bạn"
-            ]
+            "items": ["ID Discord, Twitch hoặc Twitter/X", "Tên và ảnh đại diện trên nền tảng đó", "Mã đăng nhập, chỉ dùng để đăng nhập cho bạn"]
           },
           "developers": {
             "label": "Nhà phát triển",
-            "items": [
-              "Khóa API",
-              "Ứng dụng OAuth và các quyền bạn đã cấp",
-              "Lịch sử gọi API"
-            ]
+            "items": ["Khóa API", "Ứng dụng OAuth và các quyền bạn đã cấp", "Lịch sử gọi API"]
           }
         },
         "source": "Bạn, khi đăng ký và trong phần cài đặt. Tài khoản liên kết do nền tảng gửi khi bạn liên kết.",
@@ -1262,11 +1250,7 @@
         "groups": {
           "loginLog": {
             "label": "Lịch sử đăng nhập",
-            "items": [
-              "Đăng nhập, đăng nhập thất bại và thay đổi bảo mật",
-              "Ngày",
-              "Địa chỉ IP"
-            ]
+            "items": ["Đăng nhập, đăng nhập thất bại và thay đổi bảo mật", "Ngày", "Địa chỉ IP"]
           },
           "accessLogs": {
             "label": "Nhật ký truy cập",
@@ -1289,18 +1273,11 @@
         "groups": {
           "requests": {
             "label": "Yêu cầu của bạn",
-            "items": [
-              "Đề xuất chỉnh sửa và trao đổi với đội ngũ",
-              "Báo cáo bạn gửi"
-            ]
+            "items": ["Đề xuất chỉnh sửa và trao đổi với đội ngũ", "Báo cáo bạn gửi"]
           },
           "moderation": {
             "label": "Kiểm duyệt",
-            "items": [
-              "Cảnh cáo và hình phạt, kèm lý do",
-              "Tin nhắn bị bộ lọc tự động phát hiện",
-              "Lịch sử hành động kiểm duyệt"
-            ]
+            "items": ["Cảnh cáo và hình phạt, kèm lý do", "Tin nhắn bị bộ lọc tự động phát hiện", "Lịch sử hành động kiểm duyệt"]
           }
         },
         "source": "Yêu cầu và báo cáo của bạn, cùng quyết định của đội kiểm duyệt.",
@@ -1312,28 +1289,15 @@
         "groups": {
           "identity": {
             "label": "Danh tính",
-            "items": [
-              "Biệt danh và biệt danh cũ",
-              "Họ và tên",
-              "Quốc gia",
-              "Đại từ",
-              "Ngày sinh",
-              "Tiểu sử và mạng xã hội"
-            ]
+            "items": ["Biệt danh và biệt danh cũ", "Họ và tên", "Quốc gia", "Đại từ", "Ngày sinh", "Tiểu sử và mạng xã hội"]
           },
           "career": {
             "label": "Sự nghiệp",
-            "items": [
-              "Đội và vai trò",
-              "Giải đấu và trận đấu đã chơi",
-              "Tổ chức và ghi công sản xuất"
-            ]
+            "items": ["Đội và vai trò", "Giải đấu và trận đấu đã chơi", "Tổ chức và ghi công sản xuất"]
           },
           "hidden": {
             "label": "Không bao giờ hiển thị",
-            "items": [
-              "Tài khoản Riot, chỉ dùng để liên kết thống kê trận đấu với đúng hồ sơ"
-            ]
+            "items": ["Tài khoản Riot, chỉ dùng để liên kết thống kê trận đấu với đúng hồ sơ"]
           }
         },
         "source": "Chính người đó hoặc tổ chức của họ, đội ngũ của chúng tôi từ nguồn công khai (Liquipedia, thông báo chính thức), hoặc cộng đồng qua đề xuất được đội ngũ duyệt. Tài khoản Riot lấy từ API chính thức của Riot Games hoặc Leaguepedia, hoặc do đội ngũ của chúng tôi nhập.",
@@ -1345,13 +1309,7 @@
         "groups": {
           "stats": {
             "label": "Cho mỗi trận Valorant đã chơi",
-            "items": [
-              "Đặc vụ đã chơi",
-              "Hạ gục, chết và hỗ trợ",
-              "Sát thương",
-              "Kinh tế và trang bị",
-              "Vị trí trên bản đồ"
-            ]
+            "items": ["Đặc vụ đã chơi", "Hạ gục, chết và hỗ trợ", "Sát thương", "Kinh tế và trang bị", "Vị trí trên bản đồ"]
           },
           "league": {
             "label": "Cho mỗi ván League of Legends đã chơi",
@@ -1374,11 +1332,7 @@
         "groups": {
           "content": {
             "label": "Những gì bạn đăng",
-            "items": [
-              "Tin nhắn diễn đàn",
-              "Biểu cảm",
-              "Dự đoán và nhóm Pick'em"
-            ]
+            "items": ["Tin nhắn diễn đàn", "Biểu cảm", "Dự đoán và nhóm Pick'em"]
           }
         },
         "source": "Bạn.",
@@ -1842,6 +1796,22 @@
     "colChampion": "Tướng",
     "allGames": "Tất cả các ván",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Quyên góp",
+    "title": "Ủng hộ Osthelia",
+    "lead": "Nhờ có bạn, Osthelia luôn miễn phí và độc lập. Hãy chọn nền tảng phù hợp với bạn.",
+    "close": "Đóng",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Quyên góp cho hiệp hội qua nền tảng dành riêng cho các hiệp hội.",
+      "fee": "Không mất phí"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Quyên góp một lần hoặc hằng tháng, không ràng buộc.",
+      "fee": "Không mất phí"
+    }
   },
   "footer": {
     "tagline": "Mọi giải đấu Game Changers chính thức, tại một nơi.",
@@ -2776,7 +2746,12 @@
         "aliasesRemove": "Gỡ bỏ",
         "sectionIdentifiers": "Định danh",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "Riot ID Esports",
+        "fieldEsportsPuuids": "PUUID esports",
+        "esportsPuuidsHint": "Một tuyển thủ có thể có nhiều tài khoản esports. Các tài khoản tìm thấy khi lấy dữ liệu bản đồ được thêm vào đây.",
+        "esportsPuuidsPlaceholder": "Dán PUUID",
+        "esportsPuuidsAdd": "Thêm",
+        "esportsPuuidsEmpty": "Chưa có PUUID esports.",
+        "esportsPuuidsRemove": "Xóa",
         "sectionLinkedAccount": "Tài khoản đã liên kết",
         "linkedAccountNone": "Không có tài khoản liên kết.",
         "linkedAccountUnlink": "Hủy liên kết",
@@ -2837,6 +2812,8 @@
           "manager": "Quản lý"
         },
         "error": {
+          "puuidInvalid": "{puuid} không phải PUUID hợp lệ (không có khoảng trắng, tối đa 255 ký tự).",
+          "puuidTaken": "{puuid} đã thuộc về {handle}.",
           "required": "Trường này là bắt buộc.",
           "tooLong": "Trường này quá dài.",
           "invalid": "Giá trị không hợp lệ.",
@@ -3931,6 +3908,11 @@
         "setUpdateSuccess": "Đã đổi tên bộ.",
         "fieldParentSet": "Bộ",
         "parentSetNone": "Không có (gốc của stage)",
+        "fieldRiotClient": "Máy khách Riot",
+        "fieldRiotClientHint": "Máy chủ Riot tổ chức các ván đấu của nhóm này. Trận đầu tiên được nhập sẽ điền giá trị.",
+        "riotClientUnset": "Chưa đặt",
+        "riotClientEsports": "Esports",
+        "riotClientRegion": "Khu vực của giải",
         "fieldParentSetHint": "Các container trong một bộ được hiển thị cùng nhau dưới tên của bộ.",
         "deleteSetTitle": "Xóa bộ",
         "deleteSetConfirm": "Xóa vĩnh viễn bộ “{name}” cùng toàn bộ nội dung bên trong (container và trận đấu)?",
@@ -4118,28 +4100,17 @@
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Đi tiếp đến {container} ({stage}, {tournament})",
         "destinationPlacement": "Thứ hạng {placement} · {label}",
-        "create": {
-          "title": "Quy tắc giành quyền mới",
-          "description": "Chọn điều quyết định quy tắc (một khoảng hạng của bảng, hoặc kết quả của một trận đấu), rồi chọn điều nó cấp."
-        },
-        "edit": {
-          "title": "Sửa quy tắc giành quyền",
-          "description": "Đổi nguồn hoặc đích sẽ đánh giá lại quy tắc này vào lần tiếp theo nhánh đấu xử lý nó."
+        "bulk": {
+          "sourcePlaceholder": "Chọn bảng hoặc kết quả trận đấu",
+          "sourceSearch": "Tìm bảng hoặc trận đấu",
+          "groupOption": "Bảng xếp hạng {container} ({stage})"
         },
         "sectionSource": "Nguồn",
-        "fieldSourceKind": "Loại nguồn",
-        "sourceKindRank": "Khoảng hạng trong một bảng",
-        "sourceKindMatch": "Kết quả của một trận đấu cụ thể",
-        "fieldSourceContainer": "Bảng",
-        "fieldSourceContainerPlaceholder": "Chọn một bảng",
         "fieldRankFrom": "Từ hạng",
         "fieldRankTo": "Đến hạng",
-        "fieldSourceMatch": "Trận đấu",
-        "fieldSourceMatchPlaceholder": "Chọn một trận đấu",
         "fieldOutcome": "Kết quả",
         "outcomeWinner": "Đội thắng",
         "outcomeLoser": "Đội thua",
-        "sectionDestination": "Đích",
         "fieldDestinationKind": "Loại đích",
         "destinationKindContainer": "Đi tiếp đến một vùng chứa khác",
         "destinationKindPlacement": "Thứ hạng chung cuộc",
@@ -4156,18 +4127,32 @@
         "save": "Lưu",
         "saving": "Đang lưu…",
         "saveSuccess": "Đã lưu quy tắc giành quyền.",
-        "noContainersNotice": "Giải đấu này chưa có vùng chứa dạng bảng nào.",
-        "noMatchesNotice": "Giải đấu này chưa có trận đấu nào.",
         "noResultsLabel": "Không có kết quả.",
         "error": {
+          "duplicate": "Quy tắc này đã có trong danh sách.",
+          "tooManyRows": "Tối đa {max} quy tắc mỗi lần.",
+          "empty": "Hãy thêm ít nhất một quy tắc.",
+          "invalidRows": "Một số quy tắc cần sửa, chưa lưu gì cả.",
           "required": "Trường này là bắt buộc.",
           "invalid": "Giá trị không hợp lệ.",
           "notFound": "Không tìm thấy.",
           "mustBeGroupContainer": "Chỉ vùng chứa dạng bảng (Swiss hoặc round robin) mới có bảng xếp hạng, hãy chọn một bảng, hoặc đổi nguồn sang kết quả của một trận đấu.",
           "mustBeAfterRankFrom": "Phải lớn hơn hoặc bằng hạng bắt đầu.",
           "selfQualification": "Một quy tắc không thể đưa nguồn của chính nó quay lại chính nó.",
-          "tooLong": "Quá dài."
-        }
+          "tooLong": "Quá dài.",
+          "notInTournament": "Container này không thuộc giải đấu đã chọn.",
+          "formInvalid": "Một số trường cần chỉnh sửa, chưa có gì được lưu."
+        },
+        "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
+        "formTitleCreate": "Quy tắc mới",
+        "formTitleEdit": "Chỉnh sửa quy tắc",
+        "addSuccess": "Đã thêm quy tắc vòng loại.",
+        "fieldDestinationTournament": "Giải đấu đích",
+        "fieldDestinationTournamentPlaceholder": "Tìm giải đấu theo tên hoặc ID",
+        "fieldDestinationTournamentSearch": "Tên hoặc ID giải đấu",
+        "fieldDestinationContainerNeedsTournament": "Chọn giải đấu trước",
+        "fieldDestinationContainerSearch": "Tìm giai đoạn hoặc container",
+        "loadingContainers": "Đang tải giai đoạn…"
       },
       "finalStandings": {
         "heading": "Bảng xếp hạng cuối cùng",
@@ -4366,6 +4351,7 @@
           "notEnoughEntrantsTriple": "Loại trực tiếp ba nhánh cần ít nhất 3 vị trí.",
           "gslRequiresFour": "Một bảng GSL cần đúng 4 vị trí.",
           "invalidBestOf": "Số ván phải là một số nguyên dương.",
+          "invalidPosition": "Vị trí không hợp lệ.",
           "invalidRound": "Round không hợp lệ.",
           "containerNotFound": "Không tìm thấy vùng chứa.",
           "matchNotEmpty": "Vị trí này đã có một trận đấu, hãy trả nó về kho trước."
@@ -4473,6 +4459,7 @@
             "empty": "Không tìm thấy veto trong wikicode này (thiếu hoặc trống khối '{{MapVeto}}').",
             "unknownMap": "Wikicode tham chiếu một bản đồ không có trong map pool VALORANT hiện tại.",
             "duplicateMatchId": "Một trong các ID trận Riot được nhập đã được dùng cho một bản đồ khác.",
+            "repeatedMatchId": "ID trận Riot {matchId} được dùng cho nhiều bản đồ ({maps}). Mỗi bản đồ cần một ID riêng.",
             "invalidResolution": "Lựa chọn không hợp lệ cho xung đột Liquipedia."
           },
           "liquipediaHint": "Các đối thủ (opponent1, opponent2) cũng được lưu làm tên Liquipedia của các đội.",
@@ -4582,6 +4569,62 @@
             "bo1DeciderSameTeam": "Ở BO1, decider được tính cho, và phe của nó do chọn bởi, cùng một đội."
           }
         },
+        "gameSearch": {
+          "title": "Tìm ván đấu",
+          "description": "Chọn một người chơi để xem các ván tùy chỉnh của họ trên bản đồ này, rồi chọn đúng ván.",
+          "loading": "Đang tải",
+          "noSuggestion": "Chưa có người chơi nào được biết cho đội này.",
+          "noAccountHint": "Người chơi này chưa liên kết tài khoản Riot.",
+          "playedLastGame": "Đã thi đấu ván gần nhất của đội",
+          "otherPlayer": "Người chơi khác",
+          "personPlaceholder": "Chọn hồ sơ",
+          "personSearchPlaceholder": "Tìm người chơi",
+          "personNoResults": "Không tìm thấy người chơi",
+          "gameName": "Tên trong game",
+          "tagLine": "Tagline",
+          "search": "Tìm kiếm",
+          "alreadyUsed": "Đã được dùng",
+          "use": "Dùng ván này",
+          "acs": "ACS",
+          "kills": "Hạ gục",
+          "deaths": "Tử vong",
+          "assists": "Hỗ trợ",
+          "unreadable": "{count, plural, other {Không đọc được # ván đấu.}}",
+          "noGames": "Không tìm thấy ván tùy chỉnh nào.",
+          "noGamesOnMap": "Không có ván nào trên bản đồ này trong số đã kiểm tra.",
+          "matchDay": "Ngày thi đấu",
+          "otherGames": "Các ván khác",
+          "searchAll": "Tìm với tất cả người chơi được gợi ý",
+          "historyStartsAt": "Lịch sử của tài khoản này chỉ kéo dài đến {date}, ván đấu có thể bị thiếu. Hãy thử người chơi khác.",
+          "historyLimited": "{count} trong số {total} người chơi có lịch sử bắt đầu sau trận đấu, ván đấu có thể bị thiếu ở họ.",
+          "incomplete": "Không đọc được một số lịch sử, danh sách có thể chưa đầy đủ.",
+          "loadMore": "Tải thêm",
+          "close": "Đóng",
+          "color": {
+            "Blue": "Xanh",
+            "Red": "Đỏ"
+          },
+          "error": {
+            "mapNotFound": "Bản đồ này không còn tồn tại.",
+            "regionNotConfigured": "Khu vực của giải chưa được cấu hình cho Riot.",
+            "noAccount": "Không có tài khoản Riot nào của người chơi này có thể tra cứu cho nhóm này.",
+            "accountNotFound": "Không tìm thấy tài khoản với Riot ID này.",
+            "rateLimited": "Quá nhiều yêu cầu, hãy thử lại sau giây lát.",
+            "relay": "Không kết nối được tới Riot, hãy thử lại.",
+            "unexpected": "Đã xảy ra lỗi, hãy thử lại.",
+            "noSuggestedAccount": "Không thể tra cứu tài khoản Riot nào của các người chơi được gợi ý cho bộ này."
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "Nhập tên trong game.",
+              "invalid": "Tên trong game gồm 3 đến 16 ký tự, không có # hoặc /."
+            },
+            "tagLine": {
+              "required": "Nhập tagline.",
+              "invalid": "Tagline gồm 3 đến 5 chữ cái hoặc chữ số."
+            }
+          }
+        },
         "maps": {
           "heading": "Bản đồ",
           "description": "Các bản đồ của trận đấu này, độc lập với veto. Nhấp vào một bản đồ để sửa.",
@@ -4667,7 +4710,32 @@
           "personPickerNoResults": "Không tìm thấy người.",
           "resolveAndRetry": "Xử lý và thử lại",
           "teamColorAmbiguousTitle": "Phe nào là đội A?",
-          "teamColorAmbiguousDescription": "Chưa có tài khoản Riot nào ở đây được liên kết với đội hình của hai đội, nên không thể tự động phân biệt các phe. Hãy chọn màu nào đã chơi với tư cách đội A.",
+          "teamColorAmbiguousDescription": "Chưa đủ người chơi đã biết để tự động phân biệt hai bên. Hãy chọn màu mà đội A đã chơi.",
+          "searchButton": "Tìm ván đấu",
+          "suggestions": {
+            "title": "Đã tìm thấy một ván đấu, vui lòng xác nhận",
+            "description": "Hệ thống lấy tự động chưa chắc chắn. Kiểm tra các mục không đạt, rồi lấy dữ liệu để xác nhận, hoặc bỏ qua.",
+            "passed": "Đạt",
+            "failed": "Không đạt",
+            "teamCounts": "Đội A: {a}, đội B: {b}",
+            "use": "Dùng ván này",
+            "selected": "Đã chọn",
+            "dismiss": "Bỏ qua",
+            "dismissing": "Đang bỏ qua",
+            "dismissError": "Đề xuất này không còn tồn tại.",
+            "check": {
+              "searchPlayer": "Tìm thấy qua người chơi đáng tin cậy",
+              "mapName": "Đúng bản đồ dự kiến",
+              "gameType": "Ván tùy chỉnh tiêu chuẩn",
+              "score": "Tỉ số hợp lý",
+              "rounds": "Các hiệp hợp lý và có hạ gục",
+              "knownPlayers": "Mọi người tham gia đều đã biết",
+              "timing": "Giờ bắt đầu",
+              "players": "Người chơi của hai đội",
+              "fetch": "Tự động nhập dữ liệu"
+            }
+          },
+          "teamColorSuggested": "Đề xuất",
           "selectAsTeamA": "Đây là đội A",
           "mergeTitle": "Gộp các đoạn trận đấu",
           "mergeDescription": "Hợp nhất 2 đến 5 ID trận Riot (một ván bị chia cắt do kết nối lại) thành một ID tổng hợp. Hãy Fetch bản đồ này sau đó để lấy dữ liệu.",

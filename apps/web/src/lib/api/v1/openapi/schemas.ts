@@ -15,7 +15,7 @@ import { z } from "./zod";
 
 export const ErrorResponseSchema = z
   .object({
-    error: z.string().openapi({ example: "Invalid \"id\": expected a positive integer" }),
+    error: z.string().openapi({ example: 'Invalid "id": expected a positive integer' }),
   })
   .openapi("ErrorResponse");
 
@@ -250,7 +250,7 @@ export const ApiSituationEntrySchema = z
   .openapi("SituationEntry");
 
 const situationsBySideSchema = z.record(z.string(), ApiSituationEntrySchema).openapi({
-  description: "Keyed by \"<your alive count>v<enemy alive count>\" (e.g. \"3v2\"), from 0v0 to 5v5.",
+  description: 'Keyed by "<your alive count>v<enemy alive count>" (e.g. "3v2"), from 0v0 to 5v5.',
 });
 
 export const ApiSideSituationsSchema = z
@@ -325,11 +325,14 @@ export const ApiPaginatedTeamMatchesSchema = z
   .openapi("PaginatedTeamMatches");
 
 /** Path parameter for every `/{id}` route, a positive integer serialized as the URL segment. */
-export const idPathParamSchema = z.string().regex(/^\d+$/).openapi({
-  param: { name: "id", in: "path" },
-  example: "123",
-  description: "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\").",
-});
+export const idPathParamSchema = z
+  .string()
+  .regex(/^\d+$/)
+  .openapi({
+    param: { name: "id", in: "path" },
+    example: "123",
+    description: 'Positive integer id, passed as a URL path segment (e.g. "/teams/123").',
+  });
 
 export const namePathParamSchema = z.string().openapi({
   param: { name: "name", in: "path" },
@@ -338,32 +341,76 @@ export const namePathParamSchema = z.string().openapi({
 });
 
 export const mapsFilterQuerySchema = z.object({
-  from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().openapi({ param: { name: "from", in: "query" }, example: "2026-01-01", description: "Inclusive lower bound (YYYY-MM-DD)." }),
-  to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().openapi({ param: { name: "to", in: "query" }, example: "2026-12-31", description: "Inclusive upper bound (YYYY-MM-DD)." }),
-  tournament_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "tournament_id", in: "query" }, description: "Restricts to a single tournament." }),
+  from: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .openapi({ param: { name: "from", in: "query" }, example: "2026-01-01", description: "Inclusive lower bound (YYYY-MM-DD)." }),
+  to: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .openapi({ param: { name: "to", in: "query" }, example: "2026-12-31", description: "Inclusive upper bound (YYYY-MM-DD)." }),
+  tournament_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "tournament_id", in: "query" }, description: "Restricts to a single tournament." }),
 });
 
 export const statsFilterQuerySchema = mapsFilterQuerySchema.extend({
-  agent: z.string().optional().openapi({ param: { name: "agent", in: "query" }, description: "Restricts to a single agent name." }),
+  agent: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "agent", in: "query" }, description: "Restricts to a single agent name." }),
 });
 
 export const matchHistoryFilterQuerySchema = mapsFilterQuerySchema.extend({
-  opponent_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "opponent_id", in: "query" }, description: "Restricts to matches against this team id." }),
-  status: z.enum(["pending", "live", "completed"]).optional().openapi({ param: { name: "status", in: "query" } }),
-  phase_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "phase_id", in: "query" }, description: "Restricts to a single tournament stage." }),
-  page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
-  per_page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
+  opponent_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "opponent_id", in: "query" }, description: "Restricts to matches against this team id." }),
+  status: z
+    .enum(["pending", "live", "completed"])
+    .optional()
+    .openapi({ param: { name: "status", in: "query" } }),
+  phase_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "phase_id", in: "query" }, description: "Restricts to a single tournament stage." }),
+  page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
+  per_page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
 });
 
 /** V2 team scoped sub endpoints (matches/maps) — `../../v2/queries/teams.ts`, `matchHistoryFilterQuerySchema`/`mapsFilterQuerySchema` widened with `round_name`. */
 
 export const teamMatchesFilterQuerySchema = matchHistoryFilterQuerySchema.extend({
-  round_name: z.string().optional().openapi({ param: { name: "round_name", in: "query" }, description: "Restricts to a single round label (e.g. \"Grand Final\")." }),
+  round_name: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "round_name", in: "query" }, description: 'Restricts to a single round label (e.g. "Grand Final").' }),
 });
 
 export const teamMapsFilterQuerySchema = mapsFilterQuerySchema.extend({
-  round_name: z.string().optional().openapi({ param: { name: "round_name", in: "query" }, description: "Restricts to a single round label (e.g. \"Grand Final\")." }),
-  phase_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "phase_id", in: "query" }, description: "Restricts to a single tournament stage." }),
+  round_name: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "round_name", in: "query" }, description: 'Restricts to a single round label (e.g. "Grand Final").' }),
+  phase_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "phase_id", in: "query" }, description: "Restricts to a single tournament stage." }),
 });
 
 export const ApiTournamentSchema = z
@@ -545,7 +592,7 @@ export const ApiPhaseSchema = z
     type: z
       .enum(["bracket", "swiss", "round_robin", "group", "set", "mixed"])
       .nullable()
-      .openapi({ description: "Format of the phase's containers, \"mixed\" when it holds several different ones, null when it has none yet." }),
+      .openapi({ description: 'Format of the phase\'s containers, "mixed" when it holds several different ones, null when it has none yet.' }),
     status: z.enum(["pending", "active", "completed"]),
     order: z.number().int().openapi({ description: "Position of the phase in its tournament, starting at the first one played." }),
     start_date: z.string().nullable(),
@@ -563,7 +610,9 @@ export const ApiContainerPathItemSchema = z
   .openapi("ContainerPathItem");
 
 export const ApiMatchContainerSchema = ApiContainerPathItemSchema.extend({
-  path: z.array(ApiContainerPathItemSchema).openapi({ description: "Sets above the container, outermost first, ending with the container itself (e.g. Group Stage, Group A, Lower Bracket)." }),
+  path: z
+    .array(ApiContainerPathItemSchema)
+    .openapi({ description: "Sets above the container, outermost first, ending with the container itself (e.g. Group Stage, Group A, Lower Bracket)." }),
 }).openapi("MatchContainer");
 
 export const ApiTeamMatchEntryV3Schema = ApiTeamMatchEntrySchema.omit({ phase_id: true })
@@ -637,17 +686,24 @@ export const ApiMatchPlayerTotalsSchema = z
   })
   .openapi("MatchPlayerTotals");
 
-export const ApiMatchV3ResponseSchema = ApiMatchStatsResponseSchema.omit({ phase_id: true }).extend({
-  phase: ApiPhaseSchema.nullable(),
-  container: ApiMatchContainerSchema.nullable(),
-  player_stats: z.array(ApiMatchPlayerTotalsSchema).openapi({ description: "Per player stats combined over every completed map of the match. Per map stats are in maps[].player_stats." }),
-  streams: z.array(ApiMatchStreamSchema),
-  player_povs: z.array(ApiMatchPlayerPovSchema),
-  vods: z.array(ApiMatchVodSchema),
-  encounters: ApiMatchEncountersSchema,
-  radar_chart_widget_url: z.string().nullable().openapi({ description: "Absolute URL to the OBS head to head radar chart widget for these two teams, null if either side is a bye/TBD." }),
-  pickem: ApiPickemVotesSchema,
-}).openapi("MatchV3Response");
+export const ApiMatchV3ResponseSchema = ApiMatchStatsResponseSchema.omit({ phase_id: true })
+  .extend({
+    phase: ApiPhaseSchema.nullable(),
+    container: ApiMatchContainerSchema.nullable(),
+    player_stats: z
+      .array(ApiMatchPlayerTotalsSchema)
+      .openapi({ description: "Per player stats combined over every completed map of the match. Per map stats are in maps[].player_stats." }),
+    streams: z.array(ApiMatchStreamSchema),
+    player_povs: z.array(ApiMatchPlayerPovSchema),
+    vods: z.array(ApiMatchVodSchema),
+    encounters: ApiMatchEncountersSchema,
+    radar_chart_widget_url: z
+      .string()
+      .nullable()
+      .openapi({ description: "Absolute URL to the OBS head to head radar chart widget for these two teams, null if either side is a bye/TBD." }),
+    pickem: ApiPickemVotesSchema,
+  })
+  .openapi("MatchV3Response");
 
 export const ApiMapFullResponseSchema = ApiGameMapSchema.extend({
   player_stats: z.array(ApiMapPlayerStatSchema),
@@ -752,7 +808,9 @@ export const ApiTeamFullResponseV2Schema = ApiTeamV2Schema.extend({
   achievements: ApiAchievementsResponseSchema,
   last_matches: ApiPaginatedTeamMatchesSchema,
   current_roster: z.array(ApiPlayerSchema),
-  last_tournaments: z.array(ApiTournamentEntrySchema).openapi({ description: "Last 10 tournaments the team registered for, most recent first. W/L counts decided matches only." }),
+  last_tournaments: z
+    .array(ApiTournamentEntrySchema)
+    .openapi({ description: "Last 10 tournaments the team registered for, most recent first. W/L counts decided matches only." }),
   press: z.array(ApiPressEntrySchema),
 }).openapi("TeamFullResponseV2");
 
@@ -777,8 +835,16 @@ export const ApiPaginatedStaffTournamentsSchema = z
   .openapi("PaginatedStaffTournaments");
 
 export const paginationQuerySchema = z.object({
-  page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
-  per_page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
+  page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
+  per_page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
 });
 
 export const ApiPlayerFullResponseV2Schema = ApiPlayerV2Schema.extend({
@@ -882,23 +948,65 @@ export const ApiTournamentFullResponseV2Schema = ApiTournamentV2Schema.extend({
 /** Tournament scoped sub endpoints (matches/maps/stats) — `../../v2/queries/tournaments.ts`. */
 
 export const tournamentScopeFilterQuerySchema = z.object({
-  from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().openapi({ param: { name: "from", in: "query" }, example: "2026-01-01", description: "Inclusive lower bound (YYYY-MM-DD)." }),
-  to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().openapi({ param: { name: "to", in: "query" }, example: "2026-12-31", description: "Inclusive upper bound (YYYY-MM-DD)." }),
-  team_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "team_id", in: "query" }, description: "Restricts to a single team's entrant(s)." }),
-  round_name: z.string().optional().openapi({ param: { name: "round_name", in: "query" }, description: "Restricts to a single round label (e.g. \"Grand Final\")." }),
-  phase_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "phase_id", in: "query" }, description: "Restricts to a single tournament stage." }),
+  from: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .openapi({ param: { name: "from", in: "query" }, example: "2026-01-01", description: "Inclusive lower bound (YYYY-MM-DD)." }),
+  to: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .openapi({ param: { name: "to", in: "query" }, example: "2026-12-31", description: "Inclusive upper bound (YYYY-MM-DD)." }),
+  team_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "team_id", in: "query" }, description: "Restricts to a single team's entrant(s)." }),
+  round_name: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "round_name", in: "query" }, description: 'Restricts to a single round label (e.g. "Grand Final").' }),
+  phase_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "phase_id", in: "query" }, description: "Restricts to a single tournament stage." }),
 });
 
 export const tournamentMatchesFilterQuerySchema = tournamentScopeFilterQuerySchema.extend({
-  status: z.enum(["pending", "live", "completed"]).optional().openapi({ param: { name: "status", in: "query" } }),
-  page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
-  per_page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
+  status: z
+    .enum(["pending", "live", "completed"])
+    .optional()
+    .openapi({ param: { name: "status", in: "query" } }),
+  page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
+  per_page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
 });
 
 export const tournamentStatsFilterQuerySchema = tournamentScopeFilterQuerySchema.extend({
-  agent: z.string().optional().openapi({ param: { name: "agent", in: "query" }, description: "Restricts to a single agent name." }),
-  role: z.string().optional().openapi({ param: { name: "role", in: "query" }, description: "Restricts to players holding this roster role for their team at the time of the match (e.g. \"player\", \"player-igl\", \"coach\")." }),
-  nationality: z.string().optional().openapi({ param: { name: "nationality", in: "query" }, description: "Restricts to players with this country code (ISO 3166-1 alpha-3, e.g. \"USA\")." }),
+  agent: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "agent", in: "query" }, description: "Restricts to a single agent name." }),
+  role: z
+    .string()
+    .optional()
+    .openapi({
+      param: { name: "role", in: "query" },
+      description: 'Restricts to players holding this roster role for their team at the time of the match (e.g. "player", "player-igl", "coach").',
+    }),
+  nationality: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "nationality", in: "query" }, description: 'Restricts to players with this country code (ISO 3166-1 alpha-3, e.g. "USA").' }),
 });
 
 export const ApiTournamentMapCompEntrySchema = z
@@ -925,7 +1033,9 @@ export const ApiTournamentMapEntrySchema = z
     map_name: z.string(),
     times_played: z.number().int(),
     comps: z.array(ApiTournamentMapCompEntrySchema),
-    team_stats: ApiTournamentTeamMapStatsSchema.nullable().openapi({ description: "Present only when the `team_id` filter is given: that team's winrate, side split and comps for this map." }),
+    team_stats: ApiTournamentTeamMapStatsSchema.nullable().openapi({
+      description: "Present only when the `team_id` filter is given: that team's winrate, side split and comps for this map.",
+    }),
   })
   .openapi("TournamentMapEntry");
 
@@ -1006,15 +1116,50 @@ export const ApiPaginatedVodsSchema = z
   .openapi("PaginatedVods");
 
 export const vodsFilterQuerySchema = z.object({
-  from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().openapi({ param: { name: "from", in: "query" }, example: "2026-01-01", description: "Inclusive lower bound on the match date (YYYY-MM-DD)." }),
-  to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().openapi({ param: { name: "to", in: "query" }, example: "2026-12-31", description: "Inclusive upper bound on the match date (YYYY-MM-DD)." }),
-  tournament_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "tournament_id", in: "query" }, description: "Restricts to a single tournament." }),
-  team_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "team_id", in: "query" }, description: "Restricts to VODs of matches where this team played, either side." }),
-  organization_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "organization_id", in: "query" }, description: "Restricts to VODs published by this organization." }),
-  match_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "match_id", in: "query" }, description: "Restricts to a single match." }),
-  language_code: z.string().optional().openapi({ param: { name: "language_code", in: "query" }, description: "Restricts to a single VOD language (e.g. \"en\")." }),
-  page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
-  per_page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
+  from: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .openapi({ param: { name: "from", in: "query" }, example: "2026-01-01", description: "Inclusive lower bound on the match date (YYYY-MM-DD)." }),
+  to: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .openapi({ param: { name: "to", in: "query" }, example: "2026-12-31", description: "Inclusive upper bound on the match date (YYYY-MM-DD)." }),
+  tournament_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "tournament_id", in: "query" }, description: "Restricts to a single tournament." }),
+  team_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "team_id", in: "query" }, description: "Restricts to VODs of matches where this team played, either side." }),
+  organization_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "organization_id", in: "query" }, description: "Restricts to VODs published by this organization." }),
+  match_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "match_id", in: "query" }, description: "Restricts to a single match." }),
+  language_code: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "language_code", in: "query" }, description: 'Restricts to a single VOD language (e.g. "en").' }),
+  page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
+  per_page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
 });
 
 export const ApiNewsOrganizationRefSchema = z
@@ -1050,27 +1195,96 @@ export const ApiPaginatedNewsSchema = z
   .openapi("PaginatedNews");
 
 export const newsFilterQuerySchema = z.object({
-  from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().openapi({ param: { name: "from", in: "query" }, example: "2026-01-01", description: "Inclusive lower bound on the publish date (YYYY-MM-DD)." }),
-  to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().openapi({ param: { name: "to", in: "query" }, example: "2026-12-31", description: "Inclusive upper bound on the publish date (YYYY-MM-DD)." }),
-  lang: z.string().optional().openapi({ param: { name: "lang", in: "query" }, description: "Restricts to a single article language (e.g. \"en\")." }),
-  organization_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "organization_id", in: "query" }, description: "Restricts to articles published by this organization." }),
-  team_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "team_id", in: "query" }, description: "Restricts to articles about this team." }),
-  person_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "person_id", in: "query" }, description: "Restricts to articles about this player." }),
-  tournament_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "tournament_id", in: "query" }, description: "Restricts to articles about this tournament." }),
-  page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
-  per_page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
+  from: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .openapi({ param: { name: "from", in: "query" }, example: "2026-01-01", description: "Inclusive lower bound on the publish date (YYYY-MM-DD)." }),
+  to: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .openapi({ param: { name: "to", in: "query" }, example: "2026-12-31", description: "Inclusive upper bound on the publish date (YYYY-MM-DD)." }),
+  lang: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "lang", in: "query" }, description: 'Restricts to a single article language (e.g. "en").' }),
+  organization_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "organization_id", in: "query" }, description: "Restricts to articles published by this organization." }),
+  team_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "team_id", in: "query" }, description: "Restricts to articles about this team." }),
+  person_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "person_id", in: "query" }, description: "Restricts to articles about this player." }),
+  tournament_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "tournament_id", in: "query" }, description: "Restricts to articles about this tournament." }),
+  page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
+  per_page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
 });
 
 export const matchesFilterQuerySchema = z.object({
-  from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().openapi({ param: { name: "from", in: "query" }, example: "2026-01-01", description: "Inclusive lower bound on the match date (YYYY-MM-DD)." }),
-  to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().openapi({ param: { name: "to", in: "query" }, example: "2026-12-31", description: "Inclusive upper bound on the match date (YYYY-MM-DD)." }),
-  team_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "team_id", in: "query" }, description: "Restricts to matches where this team played, either side." }),
-  tournament_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "tournament_id", in: "query" }, description: "Restricts to a single tournament." }),
-  phase_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "phase_id", in: "query" }, description: "Restricts to a single stage." }),
-  round_name: z.string().optional().openapi({ param: { name: "round_name", in: "query" }, description: "Restricts to a single round label (e.g. \"Grand Final\")." }),
-  status: z.enum(["pending", "live", "completed"]).optional().openapi({ param: { name: "status", in: "query" } }),
-  page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
-  per_page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
+  from: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .openapi({ param: { name: "from", in: "query" }, example: "2026-01-01", description: "Inclusive lower bound on the match date (YYYY-MM-DD)." }),
+  to: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .openapi({ param: { name: "to", in: "query" }, example: "2026-12-31", description: "Inclusive upper bound on the match date (YYYY-MM-DD)." }),
+  team_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "team_id", in: "query" }, description: "Restricts to matches where this team played, either side." }),
+  tournament_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "tournament_id", in: "query" }, description: "Restricts to a single tournament." }),
+  phase_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "phase_id", in: "query" }, description: "Restricts to a single stage." }),
+  round_name: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "round_name", in: "query" }, description: 'Restricts to a single round label (e.g. "Grand Final").' }),
+  status: z
+    .enum(["pending", "live", "completed"])
+    .optional()
+    .openapi({ param: { name: "status", in: "query" } }),
+  page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
+  per_page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
 });
 
 export const ApiTeamListEntrySchema = ApiTeamV2Schema.extend({
@@ -1088,12 +1302,32 @@ export const ApiPaginatedTeamsSchema = z
   .openapi("PaginatedTeams");
 
 export const teamsListFilterQuerySchema = z.object({
-  name: z.string().optional().openapi({ param: { name: "name", in: "query" }, description: "Prefix match on the team's name or short name." }),
-  country_code: z.string().optional().openapi({ param: { name: "country_code", in: "query" }, description: "Alpha 3 country code (e.g. \"FRA\")." }),
-  is_active: z.enum(["true", "false"]).optional().openapi({ param: { name: "is_active", in: "query" } }),
-  direction: z.enum(["asc", "desc"]).optional().openapi({ param: { name: "direction", in: "query" }, description: "Sort by name, defaults to \"asc\"." }),
-  page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
-  per_page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
+  name: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "name", in: "query" }, description: "Prefix match on the team's name or short name." }),
+  country_code: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "country_code", in: "query" }, description: 'Alpha 3 country code (e.g. "FRA").' }),
+  is_active: z
+    .enum(["true", "false"])
+    .optional()
+    .openapi({ param: { name: "is_active", in: "query" } }),
+  direction: z
+    .enum(["asc", "desc"])
+    .optional()
+    .openapi({ param: { name: "direction", in: "query" }, description: 'Sort by name, defaults to "asc".' }),
+  page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
+  per_page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
 });
 
 export const ApiPlayerListEntrySchema = ApiPlayerV2Schema.extend({
@@ -1111,12 +1345,32 @@ export const ApiPaginatedPlayersSchema = z
   .openapi("PaginatedPlayers");
 
 export const playersListFilterQuerySchema = z.object({
-  handle: z.string().optional().openapi({ param: { name: "handle", in: "query" }, description: "Prefix match on the player's handle." }),
-  country_code: z.string().optional().openapi({ param: { name: "country_code", in: "query" }, description: "Alpha 3 country code (e.g. \"FRA\")." }),
-  is_active: z.enum(["true", "false"]).optional().openapi({ param: { name: "is_active", in: "query" } }),
-  direction: z.enum(["asc", "desc"]).optional().openapi({ param: { name: "direction", in: "query" }, description: "Sort by handle, defaults to \"asc\"." }),
-  page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
-  per_page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
+  handle: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "handle", in: "query" }, description: "Prefix match on the player's handle." }),
+  country_code: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "country_code", in: "query" }, description: 'Alpha 3 country code (e.g. "FRA").' }),
+  is_active: z
+    .enum(["true", "false"])
+    .optional()
+    .openapi({ param: { name: "is_active", in: "query" } }),
+  direction: z
+    .enum(["asc", "desc"])
+    .optional()
+    .openapi({ param: { name: "direction", in: "query" }, description: 'Sort by handle, defaults to "asc".' }),
+  page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
+  per_page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
 });
 
 export const ApiTournamentListEntrySchema = ApiTournamentV2Schema.extend({
@@ -1135,14 +1389,41 @@ export const ApiPaginatedTournamentsSchema = z
   .openapi("PaginatedTournaments");
 
 export const tournamentsListFilterQuerySchema = z.object({
-  region: z.string().optional().openapi({ param: { name: "region", in: "query" } }),
-  category: z.string().optional().openapi({ param: { name: "category", in: "query" } }),
-  year: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "year", in: "query" }, description: "Calendar year of the tournament's start date." }),
-  active: z.enum(["true", "false"]).optional().openapi({ param: { name: "active", in: "query" }, description: "Left unset returns both active and inactive tournaments." }),
-  sort: z.enum(["date", "name"]).optional().openapi({ param: { name: "sort", in: "query" }, description: "Defaults to \"date\" (start_date)." }),
-  direction: z.enum(["asc", "desc"]).optional().openapi({ param: { name: "direction", in: "query" }, description: "Defaults to \"desc\" for date, \"asc\" for name." }),
-  page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
-  per_page: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
+  region: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "region", in: "query" } }),
+  category: z
+    .string()
+    .optional()
+    .openapi({ param: { name: "category", in: "query" } }),
+  year: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "year", in: "query" }, description: "Calendar year of the tournament's start date." }),
+  active: z
+    .enum(["true", "false"])
+    .optional()
+    .openapi({ param: { name: "active", in: "query" }, description: "Left unset returns both active and inactive tournaments." }),
+  sort: z
+    .enum(["date", "name"])
+    .optional()
+    .openapi({ param: { name: "sort", in: "query" }, description: 'Defaults to "date" (start_date).' }),
+  direction: z
+    .enum(["asc", "desc"])
+    .optional()
+    .openapi({ param: { name: "direction", in: "query" }, description: 'Defaults to "desc" for date, "asc" for name.' }),
+  page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "page", in: "query" }, example: "1", description: "1 indexed, defaults to 1." }),
+  per_page: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "per_page", in: "query" }, example: "20", description: "Defaults to 20, capped at 50." }),
 });
 
 export const ApiSearchResultItemSchema = z
@@ -1157,7 +1438,9 @@ export const ApiSearchResultItemSchema = z
     logo_url_light: z.string().nullable(),
     path: z.string(),
     score: z.number().int(),
-    popularity: z.number().int().openapi({ description: "Matches played in the last 90 days (by the team or player, in the tournament, in the organizer's tournaments), plus the fans of a team." }),
+    popularity: z.number().int().openapi({
+      description: "Matches played in the last 90 days (by the team or player, in the tournament, in the organizer's tournaments), plus the fans of a team.",
+    }),
   })
   .openapi("SearchResultItem");
 
@@ -1171,8 +1454,15 @@ export const ApiSearchResultsSchema = z
   .openapi("SearchResults");
 
 export const searchFilterQuerySchema = z.object({
-  q: z.string().min(2).openapi({ param: { name: "q", in: "query" }, example: "liquid", description: "Search term, at least 2 characters." }),
-  limit: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "limit", in: "query" }, example: "5", description: "Max results per entity type, defaults to 5, capped at 20." }),
+  q: z
+    .string()
+    .min(2)
+    .openapi({ param: { name: "q", in: "query" }, example: "liquid", description: "Search term, at least 2 characters." }),
+  limit: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "limit", in: "query" }, example: "5", description: "Max results per entity type, defaults to 5, capped at 20." }),
 });
 
 const ApiGroupParticipantShape = {
@@ -1232,7 +1522,9 @@ export const ApiGroupSchema = z
       uses_points: z.boolean(),
     }),
     standings: z.array(ApiGroupStandingSchema),
-    rounds: z.array(z.object({ round: z.number().int(), matches: z.array(ApiGroupMatchSchema) })).openapi({ description: "Matches grouped by round, in play order." }),
+    rounds: z
+      .array(z.object({ round: z.number().int(), matches: z.array(ApiGroupMatchSchema) }))
+      .openapi({ description: "Matches grouped by round, in play order." }),
   })
   .openapi("Group");
 
@@ -1244,5 +1536,9 @@ export const ApiTournamentGroupsSchema = z
   .openapi("TournamentGroups");
 
 export const tournamentGroupsFilterQuerySchema = z.object({
-  phase_id: z.string().regex(/^\d+$/).optional().openapi({ param: { name: "phase_id", in: "query" }, description: "Restricts to the groups of a single tournament phase." }),
+  phase_id: z
+    .string()
+    .regex(/^\d+$/)
+    .optional()
+    .openapi({ param: { name: "phase_id", in: "query" }, description: "Restricts to the groups of a single tournament phase." }),
 });

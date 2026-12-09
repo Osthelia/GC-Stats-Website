@@ -40,7 +40,9 @@ export default async function DashboardDiscordServerPage({ params }: { params: P
   if (!guild) notFound();
 
   const t = await getTranslations({ locale, namespace: "dashboard.discord" });
-  const [channels, subscriptions, regions] = guild.botJoined ? await Promise.all([listGuildTextChannels(guild.id), listGuildSubscriptions(guild.id), listWebhookRegions()]) : [null, [], []];
+  const [channels, subscriptions, regions] = guild.botJoined
+    ? await Promise.all([listGuildTextChannels(guild.id), listGuildSubscriptions(guild.id), listWebhookRegions()])
+    : [null, [], []];
   const settings = toSettingsView(await getGuildSettings(guild.id));
   const templates = [...(await getGuildTemplates(guild.id)).entries()].map(([event, stored]) => ({
     event,
@@ -69,7 +71,13 @@ export default async function DashboardDiscordServerPage({ params }: { params: P
 
       <DiscordCustomizationPanel guildId={guild.id} settings={settings} inviteUrl={settings.bot ? getGcsBotInviteUrl(guild.id, settings.bot.userId) : null} />
 
-      <DiscordTemplatesPanel guildId={guild.id} templates={templates} locale={locale} channels={channels} background={settings.colors.background ?? DISCORD_BOT_DEFAULT_BACKGROUND} />
+      <DiscordTemplatesPanel
+        guildId={guild.id}
+        templates={templates}
+        locale={locale}
+        channels={channels}
+        background={settings.colors.background ?? DISCORD_BOT_DEFAULT_BACKGROUND}
+      />
 
       {guild.botJoined ? (
         <DiscordSubscriptionsPanel guildId={guild.id} subscriptions={subscriptions} channels={channels} regions={regions} defaultLocale={locale} />

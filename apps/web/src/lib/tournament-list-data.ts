@@ -53,10 +53,16 @@ function teamsCountSql(game: GameSlug) {
 // Filter options only change through the admin tournament actions, which invalidate the tag.
 const getTournamentFacets = unstable_cache(
   async (game: GameSlug): Promise<{ regions: string[]; categories: string[]; years: number[] }> => {
-        const { tournaments } = gameTables(game);
+    const { tournaments } = gameTables(game);
     const [regionRows, categoryRows, yearRows] = await Promise.all([
-      db.selectDistinct({ region: tournaments.region }).from(tournaments).where(and(eq(tournaments.active, true), visibleTournament(game), sql`${tournaments.region} IS NOT NULL`)),
-      db.selectDistinct({ category: tournaments.category }).from(tournaments).where(and(eq(tournaments.active, true), visibleTournament(game), sql`${tournaments.category} IS NOT NULL`)),
+      db
+        .selectDistinct({ region: tournaments.region })
+        .from(tournaments)
+        .where(and(eq(tournaments.active, true), visibleTournament(game), sql`${tournaments.region} IS NOT NULL`)),
+      db
+        .selectDistinct({ category: tournaments.category })
+        .from(tournaments)
+        .where(and(eq(tournaments.active, true), visibleTournament(game), sql`${tournaments.category} IS NOT NULL`)),
       db
         .selectDistinct({ year: sql<number>`EXTRACT(YEAR FROM ${tournaments.startDate})::int` })
         .from(tournaments)
@@ -75,14 +81,17 @@ const getTournamentFacets = unstable_cache(
 // Mirrors V1's public TournamentController::index() exactly: only active
 // tournaments are listed, region/category are exact matches, year filters on
 // the calendar year of start_date, sort is date (start_date) or name, 12/page.
-export async function listPublicTournaments(game: GameSlug, opts: {
-  region: string;
-  category: string;
-  year: string;
-  sort: TournamentListSort;
-  direction: SortDirection;
-  page: number;
-}): Promise<{ rows: TournamentListRow[]; total: number; regions: string[]; categories: string[]; years: number[] }> {
+export async function listPublicTournaments(
+  game: GameSlug,
+  opts: {
+    region: string;
+    category: string;
+    year: string;
+    sort: TournamentListSort;
+    direction: SortDirection;
+    page: number;
+  },
+): Promise<{ rows: TournamentListRow[]; total: number; regions: string[]; categories: string[]; years: number[] }> {
   const { tournaments } = gameTables(game);
   const conditions = [eq(tournaments.active, true), visibleTournament(game)];
   if (opts.region) conditions.push(eq(tournaments.region, opts.region));
@@ -114,11 +123,18 @@ export async function listPublicTournaments(game: GameSlug, opts: {
       .orderBy(orderFn(orderCol))
       .limit(PAGE_SIZE)
       .offset((opts.page - 1) * PAGE_SIZE),
-    db.select({ count: sql<number>`count(*)` }).from(tournaments).where(where),
+    db
+      .select({ count: sql<number>`count(*)` })
+      .from(tournaments)
+      .where(where),
     getTournamentFacets(game),
   ]);
 
-  const logosByTournamentId = await getCurrentLogoUrlsThemed("tournament", rows.map((r) => r.id), game);
+  const logosByTournamentId = await getCurrentLogoUrlsThemed(
+    "tournament",
+    rows.map((r) => r.id),
+    game,
+  );
 
   return {
     rows: rows.map((r) => ({ ...r, logoUrl: logosByTournamentId.get(r.id)?.dark ?? null, logoUrlLight: logosByTournamentId.get(r.id)?.light ?? null })),

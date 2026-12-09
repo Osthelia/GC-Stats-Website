@@ -13,7 +13,7 @@ import { and, asc, count, desc, eq, gte, ilike, ne, or, type SQL } from "drizzle
 import { adminDb as db } from "@gc-stats/db/client";
 import { users, xMonitoredAccounts, xRosterSignals, type XSignalMedia, valorantTables } from "@gc-stats/db";
 import { getCurrentLogoUrls } from "@/lib/admin-logos";
-import { ROSTER_WATCH_PERIODS, TOPICS, type SignalStatus, type Stage, type Topic, type Verdict } from "@/lib/roster-watch/constants";
+import { type ROSTER_WATCH_PERIODS, TOPICS, type SignalStatus, type Stage, type Topic, type Verdict } from "@/lib/roster-watch/constants";
 
 const { teams } = valorantTables;
 

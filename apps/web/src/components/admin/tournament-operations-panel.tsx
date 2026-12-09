@@ -29,7 +29,15 @@ import { gameHasMaps } from "@gc-stats/db/game";
 const ALL_CONTAINERS = "all";
 const BEST_OF_VALUES = ["1", "3", "5"] as const;
 
-export function TournamentOperationsPanel({ tournamentId, containers, matches }: { tournamentId: number; containers: AdminContainerOption[]; matches: AdminMatchListRow[] }) {
+export function TournamentOperationsPanel({
+  tournamentId,
+  containers,
+  matches,
+}: {
+  tournamentId: number;
+  containers: AdminContainerOption[];
+  matches: AdminMatchListRow[];
+}) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.operations");
 
@@ -84,11 +92,20 @@ function PatchCard({ tournamentId, containers }: { tournamentId: number; contain
       <CardContent className="flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField label={t("fieldPatch")} htmlFor="op-patch" required error={err("patch")}>
-            <Input id="op-patch" placeholder={t("fieldPatchPlaceholder")} value={patch} onChange={(e) => setPatch(e.target.value)} aria-invalid={!!fieldErrors.patch} />
+            <Input
+              id="op-patch"
+              placeholder={t("fieldPatchPlaceholder")}
+              value={patch}
+              onChange={(e) => setPatch(e.target.value)}
+              aria-invalid={!!fieldErrors.patch}
+            />
           </FormField>
           <FormField label={t("fieldContainerScope")} htmlFor="op-container" error={err("containerId")}>
             <Select
-              items={{ [ALL_CONTAINERS]: t("fieldContainerScopeAll"), ...Object.fromEntries(containers.map((c) => [String(c.id), `${c.stageName} · ${c.name}`])) }}
+              items={{
+                [ALL_CONTAINERS]: t("fieldContainerScopeAll"),
+                ...Object.fromEntries(containers.map((c) => [String(c.id), `${c.stageName} · ${c.name}`])),
+              }}
               value={containerId}
               onValueChange={(v) => v && setContainerId(v)}
             >
@@ -161,7 +178,11 @@ function BulkCreateCard({ tournamentId, containers }: { tournamentId: number; co
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <FormField label={t("fieldTargetContainer")} htmlFor="op-target-container" required error={err("containerId")}>
-          <Select items={Object.fromEntries(containers.map((c) => [String(c.id), `${c.stageName} · ${c.name}`]))} value={containerId} onValueChange={(v) => v && setContainerId(v)}>
+          <Select
+            items={Object.fromEntries(containers.map((c) => [String(c.id), `${c.stageName} · ${c.name}`]))}
+            value={containerId}
+            onValueChange={(v) => v && setContainerId(v)}
+          >
             <SelectTrigger id="op-target-container" className="w-full">
               <SelectValue />
             </SelectTrigger>

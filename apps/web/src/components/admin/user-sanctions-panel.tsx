@@ -51,7 +51,11 @@ export function UserSanctionsPanel({
         ) : (
           <div className="flex flex-col gap-2">
             {sanctions.map((s) => (
-              <Link key={s.id} href="/admin/sanctions" className="flex items-center justify-between gap-3 border-b py-2 text-sm last:border-0 hover:bg-muted/50">
+              <Link
+                key={s.id}
+                href="/admin/sanctions"
+                className="flex items-center justify-between gap-3 border-b py-2 text-sm last:border-0 hover:bg-muted/50"
+              >
                 <div className="flex min-w-0 items-center gap-2">
                   <SanctionTypeBadge type={s.type} />
                   <span className="truncate text-muted-foreground">{s.reason}</span>

@@ -10,10 +10,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { parseEntityId, slugify } from "@/lib/entity-id";
 import { getPublicTournamentHeader } from "@/lib/tournament-bracket-data";
-import {
-  getTournamentProductionsPage,
-  type TournamentProductionSort,
-} from "@/lib/production-credits-data";
+import { getTournamentProductionsPage, type TournamentProductionSort } from "@/lib/production-credits-data";
 import { parseProductionParams } from "@/lib/production-list-params";
 import { TournamentHeader } from "@/components/tournament/tournament-header";
 import { ProductionSection } from "@/components/production/production-section";
@@ -58,17 +55,10 @@ export default async function TournamentProductionPage({
 
   return (
     <div>
-      <TournamentHeader
-        game={game}
-        tournament={tournament}
-        basePath={basePath}
-        activeTab="production"
-      />
+      <TournamentHeader game={game} tournament={tournament} basePath={basePath} activeTab="production" />
 
       <div className="mx-auto flex max-w-[clamp(1500px,88vw,2400px)] flex-col gap-6 px-6 py-7 pb-[70px]">
-        <h1 className="text-lg font-black tracking-tight text-neutral-50">
-          {t("productionTitle", { tournament: tournament.name })}
-        </h1>
+        <h1 className="text-lg font-black tracking-tight text-neutral-50">{t("productionTitle", { tournament: tournament.name })}</h1>
 
         <ProductionSection
           page={page}

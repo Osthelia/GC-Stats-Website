@@ -15,7 +15,17 @@ import { useGame } from "@/lib/use-game";
 import { gameHasMaps } from "@gc-stats/db/game";
 
 // Ordered list of tiebreakers, applied in the order shown after the fixed criteria (points if enabled, match record)
-export function TiebreakerOrder({ value, options, pointsFirst, onChange }: { value: string[]; options: readonly string[]; pointsFirst: boolean; onChange: (next: string[]) => void }) {
+export function TiebreakerOrder({
+  value,
+  options,
+  pointsFirst,
+  onChange,
+}: {
+  value: string[];
+  options: readonly string[];
+  pointsFirst: boolean;
+  onChange: (next: string[]) => void;
+}) {
   const t = useTranslations("admin.tournaments.stages.tiebreakerOrder");
   const game = useGame();
   // A game without maps counts games, not maps
@@ -45,7 +55,14 @@ export function TiebreakerOrder({ value, options, pointsFirst, onChange }: { val
             <Button type="button" variant="ghost" size="icon-xs" aria-label={t("moveUp")} disabled={index === 0} onClick={() => move(index, -1)}>
               <ArrowUpIcon />
             </Button>
-            <Button type="button" variant="ghost" size="icon-xs" aria-label={t("moveDown")} disabled={index === value.length - 1} onClick={() => move(index, 1)}>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-label={t("moveDown")}
+              disabled={index === value.length - 1}
+              onClick={() => move(index, 1)}
+            >
               <ArrowDownIcon />
             </Button>
             <Button type="button" variant="ghost" size="icon-xs" aria-label={t("remove")} onClick={() => onChange(value.filter((v) => v !== key))}>

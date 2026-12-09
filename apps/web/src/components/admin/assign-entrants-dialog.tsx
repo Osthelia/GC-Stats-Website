@@ -83,7 +83,10 @@ export function AssignEntrantsDialog({
             const otherGroup = assignedElsewhere[entrant.id];
             const locked = alreadyAssignedIds.includes(entrant.id) || otherGroup !== undefined;
             return (
-              <label key={entrant.id} className={cn("flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent", otherGroup !== undefined && "opacity-50")}>
+              <label
+                key={entrant.id}
+                className={cn("flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent", otherGroup !== undefined && "opacity-50")}
+              >
                 <Checkbox checked={selected.has(entrant.id)} disabled={locked} onCheckedChange={() => toggle(entrant.id)} />
                 <span className="flex-1 truncate">{entrant.displayName}</span>
                 {otherGroup !== undefined && <span className="text-xs text-muted-foreground">{t("assignEntrantsInGroup", { name: otherGroup })}</span>}

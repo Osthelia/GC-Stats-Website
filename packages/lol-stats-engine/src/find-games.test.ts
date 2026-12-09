@@ -9,7 +9,16 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { checkFoundGame, defaultSearchWindow, isPossibleRemake, isValidSearchWindow, mergeMatchIds, pickSeedAccounts, sharedMatchIds, type FoundParticipant } from "./find-games";
+import {
+  checkFoundGame,
+  defaultSearchWindow,
+  isPossibleRemake,
+  isValidSearchWindow,
+  mergeMatchIds,
+  pickSeedAccounts,
+  sharedMatchIds,
+  type FoundParticipant,
+} from "./find-games";
 
 describe("defaultSearchWindow", () => {
   it("is one hour before to four hours after the scheduled time", () => {
@@ -49,8 +58,13 @@ describe("pickSeedAccounts", () => {
 
   it("keeps the live accounts of the cluster, the most recently seen first", () => {
     const picked = pickSeedAccounts(
-      [account("old", "EUW1", "2026-01-01T00:00Z"), account("new", "EUN1", "2026-03-01T00:00Z"), account("kr", "KR", "2026-04-01T00:00Z"), account("realm", "LOLTMNT01", "2026-05-01T00:00Z")],
-      "europe"
+      [
+        account("old", "EUW1", "2026-01-01T00:00Z"),
+        account("new", "EUN1", "2026-03-01T00:00Z"),
+        account("kr", "KR", "2026-04-01T00:00Z"),
+        account("realm", "LOLTMNT01", "2026-05-01T00:00Z"),
+      ],
+      "europe",
     );
     expect(picked.map((a) => a.puuid)).toEqual(["new", "old"]);
   });
@@ -69,7 +83,12 @@ describe("pickSeedAccounts", () => {
 
 describe("mergeMatchIds", () => {
   it("lists each id once, the ones in more lists first", () => {
-    expect(mergeMatchIds([["EUW1_1", "EUW1_2"], ["EUW1_2", "EUW1_3"]])).toEqual(["EUW1_2", "EUW1_1", "EUW1_3"]);
+    expect(
+      mergeMatchIds([
+        ["EUW1_1", "EUW1_2"],
+        ["EUW1_2", "EUW1_3"],
+      ]),
+    ).toEqual(["EUW1_2", "EUW1_1", "EUW1_3"]);
   });
 
   it("keeps a game two accounts share when the limit cuts the rest", () => {
@@ -79,7 +98,13 @@ describe("mergeMatchIds", () => {
   });
 
   it("takes from each list in turn before the limit cuts", () => {
-    const merged = mergeMatchIds([["A1", "A2", "A3", "A4"], ["B1", "B2"]], 4);
+    const merged = mergeMatchIds(
+      [
+        ["A1", "A2", "A3", "A4"],
+        ["B1", "B2"],
+      ],
+      4,
+    );
     expect(merged).toEqual(["A1", "B1", "A2", "B2"]);
   });
 
@@ -123,7 +148,8 @@ describe("isPossibleRemake", () => {
 });
 
 describe("checkFoundGame", () => {
-  const side = (side: "blue" | "red", names: string[], puuidPrefix: string): FoundParticipant[] => names.map((riotName, i) => ({ puuid: `${puuidPrefix}${i}`, side, riotName }));
+  const side = (side: "blue" | "red", names: string[], puuidPrefix: string): FoundParticipant[] =>
+    names.map((riotName, i) => ({ puuid: `${puuidPrefix}${i}`, side, riotName }));
   const players = [...side("blue", ["AaA", "BbB", "CcC", "DdD", "EeE"], "a"), ...side("red", ["Fox One", "Two", "Three", "Four", "Five"], "r")];
   const accountsOf = (prefix: string, count: number) => new Set(Array.from({ length: count }, (_, i) => `${prefix}${i}`));
   const none = new Set<string>();

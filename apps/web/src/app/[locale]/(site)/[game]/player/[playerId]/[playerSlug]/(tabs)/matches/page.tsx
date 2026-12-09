@@ -10,10 +10,15 @@ import { notFound } from "next/navigation";
 import { playerNotInGame } from "@/lib/person-games-data";
 import { getTranslations } from "next-intl/server";
 import { parseEntityId, slugify } from "@/lib/entity-id";
+import { getPlayerPageInfo } from "@/lib/player-page-data";
 import {
-  getPlayerPageInfo,
-} from "@/lib/player-page-data";
-import { getEntityMatchesPage, getEntityMatchesFilterOptions, parseEntityMatchesFilters, entityMatchesHref, entityMatchesStatusHrefs, ENTITY_MATCHES_PAGE_SIZE } from "@/lib/entity-matches";
+  getEntityMatchesPage,
+  getEntityMatchesFilterOptions,
+  parseEntityMatchesFilters,
+  entityMatchesHref,
+  entityMatchesStatusHrefs,
+  ENTITY_MATCHES_PAGE_SIZE,
+} from "@/lib/entity-matches";
 import { MatchesList } from "@/components/matches/matches-list";
 import { MatchFiltersBar } from "@/components/matches/match-filters-bar";
 import { ListPagination } from "@/components/filters/list-pagination";

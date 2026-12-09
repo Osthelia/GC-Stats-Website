@@ -99,7 +99,9 @@ export function TournamentDialog({
   useEffect(() => {
     if (open) {
       setForm(tournament ? stateFromTournament(tournament) : emptyState());
-      setOrganizer(tournament?.organizerOrganizationId != null ? { id: tournament.organizerOrganizationId, name: tournament.organizerOrganizationName ?? "" } : null);
+      setOrganizer(
+        tournament?.organizerOrganizationId != null ? { id: tournament.organizerOrganizationId, name: tournament.organizerOrganizationName ?? "" } : null,
+      );
       setFieldErrors({});
     }
   }, [open, tournament]);
@@ -147,7 +149,13 @@ export function TournamentDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <FormField label={t("fieldStartDate")} htmlFor="tn-start-date" required error={err("startDate")}>
-              <Input id="tn-start-date" type="date" value={form.startDate} onChange={(e) => set("startDate", e.target.value)} aria-invalid={!!fieldErrors.startDate} />
+              <Input
+                id="tn-start-date"
+                type="date"
+                value={form.startDate}
+                onChange={(e) => set("startDate", e.target.value)}
+                aria-invalid={!!fieldErrors.startDate}
+              />
             </FormField>
             <FormField label={t("fieldEndDate")} htmlFor="tn-end-date" required error={err("endDate")}>
               <Input id="tn-end-date" type="date" value={form.endDate} onChange={(e) => set("endDate", e.target.value)} aria-invalid={!!fieldErrors.endDate} />
@@ -156,7 +164,11 @@ export function TournamentDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <FormField label={t("fieldStatus")} htmlFor="tn-status" required error={err("status")}>
-              <Select items={Object.fromEntries(STATUS_VALUES.map((s) => [s, t(`status.${s}`)]))} value={form.status} onValueChange={(v) => v && set("status", v)}>
+              <Select
+                items={Object.fromEntries(STATUS_VALUES.map((s) => [s, t(`status.${s}`)]))}
+                value={form.status}
+                onValueChange={(v) => v && set("status", v)}
+              >
                 <SelectTrigger id="tn-status" aria-invalid={!!fieldErrors.status} className="w-full">
                   <SelectValue />
                 </SelectTrigger>
@@ -231,7 +243,13 @@ export function TournamentDialog({
           </div>
 
           <FormField label={t("fieldDescription")} htmlFor="tn-description" error={err("description")}>
-            <Textarea id="tn-description" rows={3} value={form.description} onChange={(e) => set("description", e.target.value)} aria-invalid={!!fieldErrors.description} />
+            <Textarea
+              id="tn-description"
+              rows={3}
+              value={form.description}
+              onChange={(e) => set("description", e.target.value)}
+              aria-invalid={!!fieldErrors.description}
+            />
           </FormField>
 
           <FormField label={t("fieldKeywords")} htmlFor="tn-keywords" error={err("keywords")}>
@@ -259,7 +277,12 @@ export function TournamentDialog({
           </FormField>
 
           <FormField label={t("fieldPlayerPovPhrase")} htmlFor="tn-pov-phrase" error={err("playerPovPhrase")}>
-            <Input id="tn-pov-phrase" value={form.playerPovPhrase} onChange={(e) => set("playerPovPhrase", e.target.value)} aria-invalid={!!fieldErrors.playerPovPhrase} />
+            <Input
+              id="tn-pov-phrase"
+              value={form.playerPovPhrase}
+              onChange={(e) => set("playerPovPhrase", e.target.value)}
+              aria-invalid={!!fieldErrors.playerPovPhrase}
+            />
           </FormField>
 
           <label className="flex items-center gap-2 text-sm">

@@ -32,7 +32,10 @@ export type GameFieldPlan = {
 };
 
 /** The winner and length of a game. `existing` is null when the game doesn't exist yet. */
-export function planGameFields(existing: Pick<ExistingGameState, "winnerEntrantId" | "durationSeconds"> | null, wiki: { winnerEntrantId: number | null; lengthSeconds: number | null }): GameFieldPlan {
+export function planGameFields(
+  existing: Pick<ExistingGameState, "winnerEntrantId" | "durationSeconds"> | null,
+  wiki: { winnerEntrantId: number | null; lengthSeconds: number | null },
+): GameFieldPlan {
   const plan: GameFieldPlan = { values: {}, filled: [], differs: [] };
   if (wiki.winnerEntrantId !== null) {
     if (!existing || existing.winnerEntrantId === null) {

@@ -12,12 +12,7 @@ import type { GameSlug } from "@gc-stats/db/game";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { parseEntityId, slugify } from "@/lib/entity-id";
-import {
-  getPlayerPageInfo,
-  getPlayerTeamHistory,
-  getPlayerRecentMatches,
-  getPlayerPress,
-} from "@/lib/player-page-data";
+import { getPlayerPageInfo, getPlayerTeamHistory, getPlayerRecentMatches, getPlayerPress } from "@/lib/player-page-data";
 import { getPersonOrganizations } from "@/lib/person-organizations-data";
 import { PlayerCurrentTeam } from "@/components/player/player-current-team";
 import { PlayerFormerTeams } from "@/components/player/player-former-teams";
@@ -76,11 +71,7 @@ async function OverviewFormers({ id, pronouns, basePath, game }: { id: number; p
 // (see lib/entity-id.ts). `playerSlug` itself is never read back (cosmetic
 // only, never validated), only re-derived from the real handle so in-page
 // links stay well-formed even from a stale shared URL.
-export default async function PlayerPage({
-  params,
-}: {
-  params: Promise<{ locale: string; playerId: string; playerSlug: string; game: string }>;
-}) {
+export default async function PlayerPage({ params }: { params: Promise<{ locale: string; playerId: string; playerSlug: string; game: string }> }) {
   const game = await gameFromParams(params);
   const { locale, playerId } = await params;
   const id = parseEntityId(playerId);

@@ -89,7 +89,14 @@ export async function registerWithPassword(input: RegisterInput): Promise<Regist
 
   const passwordHash = await bcrypt.hash(input.password, 12);
   const [created] = await db.insert(users).values({ name, username, email, passwordHash }).returning({ id: users.id });
-  if (created) await logAccountActivity({ userId: created.id, event: "created", description: `Account created with email and password (${username})`, ip, properties: { section: "account", method: "credentials", username } });
+  if (created)
+    await logAccountActivity({
+      userId: created.id,
+      event: "created",
+      description: `Account created with email and password (${username})`,
+      ip,
+      properties: { section: "account", method: "credentials", username },
+    });
 
   await sendVerificationEmail(email);
 

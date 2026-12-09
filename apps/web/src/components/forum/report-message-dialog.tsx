@@ -47,7 +47,11 @@ export function ReportMessageDialog({ messageId, onClose }: { messageId: number;
         {submitted ? (
           <div className="text-center">
             <p className="mb-4 text-[14.5px] font-semibold text-[#7cc48a]">{t("success")}</p>
-            <button type="button" onClick={onClose} className="rounded-[9px] bg-[#e4ae22] px-5 py-2.5 text-[14px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]">
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-[9px] bg-[#e4ae22] px-5 py-2.5 text-[14px] font-semibold text-[#0e0e0e] transition-colors hover:bg-[#c9981d]"
+            >
               {t("close")}
             </button>
           </div>
@@ -62,7 +66,11 @@ export function ReportMessageDialog({ messageId, onClose }: { messageId: number;
                 {t("categoryLabel")}
                 <span className="text-[#e08585]">*</span>
               </span>
-              <PublicSelect value={category} onChange={(v) => setCategory(v as ReportCategory)} options={REPORT_CATEGORIES.map((c) => ({ value: c, label: t(`category.${c}`) }))} />
+              <PublicSelect
+                value={category}
+                onChange={(v) => setCategory(v as ReportCategory)}
+                options={REPORT_CATEGORIES.map((c) => ({ value: c, label: t(`category.${c}`) }))}
+              />
             </label>
 
             <label className="flex flex-col gap-1.5">

@@ -79,7 +79,11 @@ export function ShareMenuButton({ items = [], calendarPath, posterMatchId }: { i
       </button>
 
       {open && (
-        <div role="menu" className="absolute right-0 z-30 mt-2 w-56 rounded-xl border border-neutral-800 p-1.5 shadow-xl" style={{ background: "var(--gcs-surface-2)" }}>
+        <div
+          role="menu"
+          className="absolute right-0 z-30 mt-2 w-56 rounded-xl border border-neutral-800 p-1.5 shadow-xl"
+          style={{ background: "var(--gcs-surface-2)" }}
+        >
           {posterMatchId != null && (
             <button
               type="button"
@@ -97,13 +101,7 @@ export function ShareMenuButton({ items = [], calendarPath, posterMatchId }: { i
           {items.map((item) => {
             const Icon = ICONS[item.icon];
             return (
-              <Link
-                key={item.href}
-                role="menuitem"
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={ITEM_CLASS}
-              >
+              <Link key={item.href} role="menuitem" href={item.href} onClick={() => setOpen(false)} className={ITEM_CLASS}>
                 <Icon className="h-3.5 w-3.5 flex-none text-neutral-500" />
                 {item.label}
               </Link>

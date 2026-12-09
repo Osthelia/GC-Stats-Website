@@ -99,7 +99,7 @@ export function NewsListTable({
   });
 
   const sorted = [...filtered].sort((a, b) => {
-    let cmp = 0;
+    let cmp: number;
     if (sort === "title") cmp = a.title.localeCompare(b.title);
     else if (sort === "status") cmp = a.status.localeCompare(b.status);
     else if (sort === "lang") cmp = a.lang.localeCompare(b.lang);
@@ -140,7 +140,11 @@ export function NewsListTable({
 
       <div className="flex flex-wrap items-center gap-2">
         <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("searchPlaceholder")} className="w-full sm:w-56" />
-        <Select items={{ [ALL]: t("filterStatusAll"), ...Object.fromEntries(STATUS_FILTERS.map((s) => [s, tStatus(s)])) }} value={statusFilter} onValueChange={(v) => v && setStatusFilter(v)}>
+        <Select
+          items={{ [ALL]: t("filterStatusAll"), ...Object.fromEntries(STATUS_FILTERS.map((s) => [s, tStatus(s)])) }}
+          value={statusFilter}
+          onValueChange={(v) => v && setStatusFilter(v)}
+        >
           <SelectTrigger className="w-full sm:w-44">
             <SelectValue />
           </SelectTrigger>
@@ -153,7 +157,11 @@ export function NewsListTable({
             ))}
           </SelectContent>
         </Select>
-        <Select items={{ [ALL]: t("filterLangAll"), ...Object.fromEntries(langOptions.map((l) => [l, l.toUpperCase()])) }} value={langFilter} onValueChange={(v) => v && setLangFilter(v)}>
+        <Select
+          items={{ [ALL]: t("filterLangAll"), ...Object.fromEntries(langOptions.map((l) => [l, l.toUpperCase()])) }}
+          value={langFilter}
+          onValueChange={(v) => v && setLangFilter(v)}
+        >
           <SelectTrigger className="w-full sm:w-36">
             <SelectValue />
           </SelectTrigger>

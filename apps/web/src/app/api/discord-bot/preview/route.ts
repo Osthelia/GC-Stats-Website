@@ -37,19 +37,36 @@ async function authorizeGuild(userId: string, guildId: string): Promise<Response
   if (access === "forbidden") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   const [guildBlocked, userBlocked] = await Promise.all([isBlacklisted("guild", guildId), isUserBlacklisted(userId)]);
   if (guildBlocked || userBlocked) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  if (!(await checkRateLimit(`discord-bot-preview:${userId}`, PREVIEW_WINDOW_MS, PREVIEW_MAX_PER_WINDOW))) return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+  if (!(await checkRateLimit(`discord-bot-preview:${userId}`, PREVIEW_WINDOW_MS, PREVIEW_MAX_PER_WINDOW)))
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
   return null;
 }
 
-async function renderPreview(userId: string, event: DiscordBotEvent, locale: string, template: AlertTemplate, imagePins?: Record<string, string>): Promise<Response> {
+async function renderPreview(
+  userId: string,
+  event: DiscordBotEvent,
+  locale: string,
+  template: AlertTemplate,
+  imagePins?: Record<string, string>,
+): Promise<Response> {
   if (!(DISCORD_BOT_EVENTS as readonly string[]).includes(event)) return NextResponse.json({ error: "Invalid event" }, { status: 400 });
 
-  if (externalImageUrls(template).length > 0 && !(await checkRateLimit(`discord-bot-preview-external:${userId}`, PREVIEW_WINDOW_MS, EXTERNAL_PREVIEW_MAX_PER_WINDOW))) return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+  if (
+    externalImageUrls(template).length > 0 &&
+    !(await checkRateLimit(`discord-bot-preview-external:${userId}`, PREVIEW_WINDOW_MS, EXTERNAL_PREVIEW_MAX_PER_WINDOW))
+  )
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
 
   const kind = KIND_BY_EVENT[event];
   const { matchId, fields, images } = await resolvePreviewData(kind, locale);
   try {
-    const png = await renderTemplateImage(template, { fields, images, locale, footerUrl: `${GCS_SITE_URL.replace(/^https?:\/\//, "")}/${locale}/valorant/match/${matchId}`, imagePins });
+    const png = await renderTemplateImage(template, {
+      fields,
+      images,
+      locale,
+      footerUrl: `${GCS_SITE_URL.replace(/^https?:\/\//, "")}/${locale}/valorant/match/${matchId}`,
+      imagePins,
+    });
     return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png", "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("[discord-bot] preview render failed (%s)", event, error);
@@ -75,7 +92,12 @@ export async function GET(request: Request) {
     if (!kind || !(presetsOf(kind) as string[]).includes(preset)) return NextResponse.json({ error: "Invalid preset" }, { status: 400 });
     const denied = await authorizeGuild(userId, guildId);
     if (denied) return denied;
-    return renderPreview(userId, event, resolveLocale(params.get("locale")), createDefaultTemplate(kind, preset as TemplatePreset, (await getGuildSettings(guildId))?.colorBackground ?? DISCORD_BOT_DEFAULT_BACKGROUND));
+    return renderPreview(
+      userId,
+      event,
+      resolveLocale(params.get("locale")),
+      createDefaultTemplate(kind, preset as TemplatePreset, (await getGuildSettings(guildId))?.colorBackground ?? DISCORD_BOT_DEFAULT_BACKGROUND),
+    );
   }
   // Checked before the lookup so a server's templates are not probed by outsiders.
   const denied = await authorizeGuild(userId, guildId);

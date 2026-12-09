@@ -11,20 +11,8 @@
 import "@xyflow/react/dist/style.css";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import {
-  ReactFlow,
-  ReactFlowProvider,
-  Background,
-  Controls,
-  type Node,
-  type Edge,
-} from "@xyflow/react";
-import {
-  BracketMatchNode,
-  BRACKET_MATCH_NODE_WIDTH,
-  BRACKET_MATCH_NODE_HEIGHT,
-  type BracketMatchNodeData,
-} from "@/components/tournament/bracket-match-node";
+import { ReactFlow, ReactFlowProvider, Background, Controls, type Node, type Edge } from "@xyflow/react";
+import { BracketMatchNode, BRACKET_MATCH_NODE_WIDTH, BRACKET_MATCH_NODE_HEIGHT, type BracketMatchNodeData } from "@/components/tournament/bracket-match-node";
 import {
   BracketQualifierNode,
   BRACKET_QUALIFIER_NODE_WIDTH,
@@ -35,10 +23,7 @@ import { BracketElbowEdge } from "@/components/tournament/bracket-elbow-edge";
 import { layoutBracket } from "@osthelia/bracket-engine";
 import { CONTROLS_DARK_STYLE } from "@/lib/bracket-controls-style";
 import { GOLD, RED } from "@/lib/theme-colors";
-import type {
-  PublicBracketMatch,
-  PublicStageContainer,
-} from "@/lib/tournament-bracket-data";
+import type { PublicBracketMatch, PublicStageContainer } from "@/lib/tournament-bracket-data";
 
 // Same green used for a qualified/positive state elsewhere on the tournament
 // page (tournament-standings-table.tsx) — the previous stock Tailwind
@@ -71,15 +56,9 @@ function focusMatchIds(matches: PublicBracketMatch[]): string[] {
   if (matches.length === 0) return [];
   const live = matches.filter((m) => m.status === "live");
   if (live.length > 0) return live.map((m) => String(m.id));
-  const pending = matches.filter(
-    (m) =>
-      m.status === "pending" && m.entrantAId !== null && m.entrantBId !== null,
-  );
+  const pending = matches.filter((m) => m.status === "pending" && m.entrantAId !== null && m.entrantBId !== null);
   const pool = pending.length > 0 ? pending : matches;
-  const round =
-    pending.length > 0
-      ? Math.min(...pool.map((m) => m.round))
-      : Math.max(...pool.map((m) => m.round));
+  const round = pending.length > 0 ? Math.min(...pool.map((m) => m.round)) : Math.max(...pool.map((m) => m.round));
   return pool.filter((m) => m.round === round).map((m) => String(m.id));
 }
 
@@ -113,13 +92,7 @@ const EDGE_TYPES = { bracketElbow: BracketElbowEdge };
  * spaghetti. Hovering a match reveals every link touching it, in both
  * directions (2026-08-31, explicit user request).
  */
-export function TournamentBracketCanvas({
-  containers,
-  tbdLabel,
-}: {
-  containers: PublicStageContainer[];
-  tbdLabel: string;
-}) {
+export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: PublicStageContainer[]; tbdLabel: string }) {
   const t = useTranslations("tournamentPage");
   // Memoized so a hover re-render doesn't redo the whole layout below.
   const graphContainers = useMemo(() => containers.filter((c) => c.graph), [containers]);
@@ -151,12 +124,7 @@ export function TournamentBracketCanvas({
       rowHeight: ROW_HEIGHT,
       laneGap: LANE_GAP,
     });
-    const matchLane = new Map(
-      layoutMatches.map((m) => [
-        m.id,
-        layout.laneIndexByContainer.get(m.containerId),
-      ]),
-    );
+    const matchLane = new Map(layoutMatches.map((m) => [m.id, layout.laneIndexByContainer.get(m.containerId)]));
     // A match nothing else feeds out of (the bracket's final, or a final
     // decider) — the cross-lane winner connector into it (e.g. Lower bracket
     // champion into the Grand Final) always shows, hover or not: it's the
@@ -165,49 +133,41 @@ export function TournamentBracketCanvas({
     // (explicit user report, 2026-09-21).
     const nonTerminalMatchIds = new Set(layoutEdges.map((e) => e.fromMatchId));
 
-    const matchNodes: Node<BracketMatchNodeData>[] = graphContainers.flatMap(
-      (container) =>
-        (container.graph?.matches ?? []).map((m: PublicBracketMatch) => {
-          const winnerSide: "a" | "b" | null =
-            m.winnerId === null
-              ? null
-              : m.winnerId === m.entrantAId
-                ? "a"
-                : m.winnerId === m.entrantBId
-                  ? "b"
-                  : null;
-          const pos = layout.positions.get(String(m.id)) ?? { x: 0, y: 0 };
+    const matchNodes: Node<BracketMatchNodeData>[] = graphContainers.flatMap((container) =>
+      (container.graph?.matches ?? []).map((m: PublicBracketMatch) => {
+        const winnerSide: "a" | "b" | null = m.winnerId === null ? null : m.winnerId === m.entrantAId ? "a" : m.winnerId === m.entrantBId ? "b" : null;
+        const pos = layout.positions.get(String(m.id)) ?? { x: 0, y: 0 };
 
-          return {
-            id: String(m.id),
-            type: "bracketMatchNode",
-            position: pos,
-            width: BRACKET_MATCH_NODE_WIDTH,
-            height: BRACKET_MATCH_NODE_HEIGHT,
-            data: {
-              matchId: m.id,
-              containerName: container.name,
-              round: m.round,
-              label: m.label,
-              status: m.status,
-              entrantAId: m.entrantAId,
-              entrantAName: m.entrantAName,
-              entrantALogoUrl: m.entrantALogoUrl,
-              entrantALogoUrlLight: m.entrantALogoUrlLight,
-              entrantBId: m.entrantBId,
-              entrantBName: m.entrantBName,
-              entrantBLogoUrl: m.entrantBLogoUrl,
-              entrantBLogoUrlLight: m.entrantBLogoUrlLight,
-              scoreA: m.scoreA,
-              scoreB: m.scoreB,
-              winnerSide,
-              tbdLabel,
-              matchHref: `/match/${m.id}`,
-            } satisfies BracketMatchNodeData,
-            draggable: false,
-            selectable: false,
-          };
-        }),
+        return {
+          id: String(m.id),
+          type: "bracketMatchNode",
+          position: pos,
+          width: BRACKET_MATCH_NODE_WIDTH,
+          height: BRACKET_MATCH_NODE_HEIGHT,
+          data: {
+            matchId: m.id,
+            containerName: container.name,
+            round: m.round,
+            label: m.label,
+            status: m.status,
+            entrantAId: m.entrantAId,
+            entrantAName: m.entrantAName,
+            entrantALogoUrl: m.entrantALogoUrl,
+            entrantALogoUrlLight: m.entrantALogoUrlLight,
+            entrantBId: m.entrantBId,
+            entrantBName: m.entrantBName,
+            entrantBLogoUrl: m.entrantBLogoUrl,
+            entrantBLogoUrlLight: m.entrantBLogoUrlLight,
+            scoreA: m.scoreA,
+            scoreB: m.scoreB,
+            winnerSide,
+            tbdLabel,
+            matchHref: `/match/${m.id}`,
+          } satisfies BracketMatchNodeData,
+          draggable: false,
+          selectable: false,
+        };
+      }),
     );
 
     // V1's "Qualified" column: one slot per winner/loser advancing to
@@ -277,14 +237,8 @@ export function TournamentBracketCanvas({
         // the gutter landed above the whole topmost lane instead of between
         // the two actual lanes, so the line shot up past its target then
         // doubled back down into it (explicit user report, 2026-09-17).
-        const lowerLane =
-          sourceLane !== undefined && targetLane !== undefined
-            ? Math.max(sourceLane, targetLane)
-            : targetLane;
-        const gutterY =
-          crossLane && lowerLane !== undefined
-            ? (layout.laneOffsetY.get(lowerLane) ?? 0) - LANE_GAP / 2
-            : undefined;
+        const lowerLane = sourceLane !== undefined && targetLane !== undefined ? Math.max(sourceLane, targetLane) : targetLane;
+        const gutterY = crossLane && lowerLane !== undefined ? (layout.laneOffsetY.get(lowerLane) ?? 0) - LANE_GAP / 2 : undefined;
         return {
           id: `${e.fromMatchId}:${e.fromResult}->${e.toMatchId}:${e.toSlot}`,
           source: String(e.fromMatchId),
@@ -293,17 +247,14 @@ export function TournamentBracketCanvas({
           targetHandle: e.toSlot,
           fromResult: e.fromResult,
           crossLane,
-          alwaysVisible:
-            e.fromResult === "winner" && !nonTerminalMatchIds.has(String(e.toMatchId)),
+          alwaysVisible: e.fromResult === "winner" && !nonTerminalMatchIds.has(String(e.toMatchId)),
           gutterY,
         };
       }),
     );
     const baseEdges = [...bracketEdges, ...qualifierEdges];
 
-    const focusIds = focusMatchIds(
-      graphContainers.flatMap((c) => c.graph?.matches ?? []),
-    );
+    const focusIds = focusMatchIds(graphContainers.flatMap((c) => c.graph?.matches ?? []));
 
     return {
       nodes,
@@ -320,15 +271,9 @@ export function TournamentBracketCanvas({
   const edges: Edge[] = useMemo(
     () =>
       baseEdges.map((e) => {
-        const touchesHovered =
-          hoveredNodeId !== null &&
-          (e.source === hoveredNodeId || e.target === hoveredNodeId);
+        const touchesHovered = hoveredNodeId !== null && (e.source === hoveredNodeId || e.target === hoveredNodeId);
         const visible = !e.crossLane || e.alwaysVisible || touchesHovered;
-        const stroke = touchesHovered
-          ? e.fromResult === "winner"
-            ? WINNER_EDGE_COLOR
-            : RED
-          : GOLD;
+        const stroke = touchesHovered ? (e.fromResult === "winner" ? WINNER_EDGE_COLOR : RED) : GOLD;
         return {
           id: e.id,
           source: e.source,
@@ -432,19 +377,14 @@ export function TournamentBracketCanvas({
           zooms (`zoomActivationKeyCode`), plain wheel pans, but that's not
           discoverable on its own. */}
       {(!touch || exploring) && (
-        <div
-          className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2"
-          aria-hidden="true"
-        >
+        <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2" aria-hidden="true">
           <span className="rounded bg-black/40 px-2 py-1 text-[10px] font-bold tracking-widest whitespace-nowrap text-neutral-400 uppercase backdrop-blur-sm">
             {touch ? (
               t("zoomHintTouch")
             ) : (
               <>
                 {/* Nom de touche clavier, identique EN/FR, pas de t() */}
-                <kbd className="rounded bg-white/10 px-1 py-0.5">
-                  Ctrl
-                </kbd> + {t("zoomHint")}
+                <kbd className="rounded bg-white/10 px-1 py-0.5">Ctrl</kbd> + {t("zoomHint")}
               </>
             )}
           </span>

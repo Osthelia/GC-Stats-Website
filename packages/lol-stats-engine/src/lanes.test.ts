@@ -48,7 +48,14 @@ describe("sortLanes", () => {
 });
 
 describe("lanesPlayedInPeriod", () => {
-  const games = [game("TOP", "2025-02-01"), game("TOP", "2025-03-01"), game("MIDDLE", "2025-04-01"), game("MIDDLE", "2025-05-01"), game("MIDDLE", "2025-06-01"), game("JUNGLE", null)];
+  const games = [
+    game("TOP", "2025-02-01"),
+    game("TOP", "2025-03-01"),
+    game("MIDDLE", "2025-04-01"),
+    game("MIDDLE", "2025-05-01"),
+    game("MIDDLE", "2025-06-01"),
+    game("JUNGLE", null),
+  ];
 
   it("counts only the games inside the period, the day after the last one excluded", () => {
     expect(lanesPlayedInPeriod(games, { since: "2025-02-01", until: "2025-05-01", hasLeft: true })).toEqual(["TOP", "MIDDLE"]);

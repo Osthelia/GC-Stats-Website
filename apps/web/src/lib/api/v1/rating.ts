@@ -18,7 +18,9 @@ const { mapPlayerStats } = valorantTables;
 export const ratedRoundsSql = sql<number>`coalesce(sum(${mapPlayerStats.ratingRounds}) filter (where ${mapPlayerStats.rating} is not null), 0)::int`;
 
 /** Rating averaged over maps, weighted by rated rounds, null when no map has a rating. */
-export const weightedRatingSql = sql<number | null>`(sum(${mapPlayerStats.rating}::float8 * ${mapPlayerStats.ratingRounds}) filter (where ${mapPlayerStats.rating} is not null) / nullif(sum(${mapPlayerStats.ratingRounds}) filter (where ${mapPlayerStats.rating} is not null), 0))::float8`;
+export const weightedRatingSql = sql<
+  number | null
+>`(sum(${mapPlayerStats.rating}::float8 * ${mapPlayerStats.ratingRounds}) filter (where ${mapPlayerStats.rating} is not null) / nullif(sum(${mapPlayerStats.ratingRounds}) filter (where ${mapPlayerStats.rating} is not null), 0))::float8`;
 
 export function roundRating(value: number | null | undefined): number | null {
   return value == null ? null : Math.round(value * 100) / 100;

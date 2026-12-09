@@ -136,7 +136,13 @@ export function FinanceEntryDialog({ entry, open, onOpenChange }: { entry: Admin
         <div className="flex flex-col gap-4 py-2">
           <div className="grid grid-cols-2 gap-4">
             <FormField label={t("fieldDate")} htmlFor="fe-date" required error={err("entryDate")}>
-              <Input id="fe-date" type="date" value={form.entryDate} onChange={(e) => set("entryDate", e.target.value)} aria-invalid={!!fieldErrors.entryDate} />
+              <Input
+                id="fe-date"
+                type="date"
+                value={form.entryDate}
+                onChange={(e) => set("entryDate", e.target.value)}
+                aria-invalid={!!fieldErrors.entryDate}
+              />
             </FormField>
 
             <FormField label={t("fieldType")} htmlFor="fe-type" required>
@@ -174,7 +180,12 @@ export function FinanceEntryDialog({ entry, open, onOpenChange }: { entry: Admin
 
             {form.category === "Other" && (
               <FormField label={t("fieldCustomCategory")} htmlFor="fe-custom-category" required error={err("customCategory")}>
-                <Input id="fe-custom-category" value={form.customCategory} onChange={(e) => set("customCategory", e.target.value)} aria-invalid={!!fieldErrors.customCategory} />
+                <Input
+                  id="fe-custom-category"
+                  value={form.customCategory}
+                  onChange={(e) => set("customCategory", e.target.value)}
+                  aria-invalid={!!fieldErrors.customCategory}
+                />
               </FormField>
             )}
           </div>
@@ -182,16 +193,40 @@ export function FinanceEntryDialog({ entry, open, onOpenChange }: { entry: Admin
           {entry ? (
             <div className="grid grid-cols-2 gap-4">
               <FormField label={t("fieldAmountEur")} htmlFor="fe-amount-eur" required error={err("amountEur")}>
-                <Input id="fe-amount-eur" type="number" step="0.01" min="0.01" value={form.amountEur} onChange={(e) => set("amountEur", e.target.value)} aria-invalid={!!fieldErrors.amountEur} />
+                <Input
+                  id="fe-amount-eur"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  value={form.amountEur}
+                  onChange={(e) => set("amountEur", e.target.value)}
+                  aria-invalid={!!fieldErrors.amountEur}
+                />
               </FormField>
               <FormField label={t("fieldAmountUsd")} htmlFor="fe-amount-usd" required error={err("amountUsd")}>
-                <Input id="fe-amount-usd" type="number" step="0.01" min="0.01" value={form.amountUsd} onChange={(e) => set("amountUsd", e.target.value)} aria-invalid={!!fieldErrors.amountUsd} />
+                <Input
+                  id="fe-amount-usd"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  value={form.amountUsd}
+                  onChange={(e) => set("amountUsd", e.target.value)}
+                  aria-invalid={!!fieldErrors.amountUsd}
+                />
               </FormField>
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4">
               <FormField label={t("fieldAmount")} htmlFor="fe-amount" required error={err("amount")}>
-                <Input id="fe-amount" type="number" step="0.01" min="0.01" value={form.amount} onChange={(e) => set("amount", e.target.value)} aria-invalid={!!fieldErrors.amount} />
+                <Input
+                  id="fe-amount"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  value={form.amount}
+                  onChange={(e) => set("amount", e.target.value)}
+                  aria-invalid={!!fieldErrors.amount}
+                />
               </FormField>
               <FormField label={t("fieldCurrency")} htmlFor="fe-currency" required error={err("currency")}>
                 <Select items={currencyItems} value={form.currency} onValueChange={(v) => set("currency", v as FormState["currency"])}>
@@ -208,11 +243,23 @@ export function FinanceEntryDialog({ entry, open, onOpenChange }: { entry: Admin
           )}
 
           <FormField label={t("fieldDescription")} htmlFor="fe-description" error={err("description")}>
-            <Textarea id="fe-description" rows={3} value={form.description} onChange={(e) => set("description", e.target.value)} aria-invalid={!!fieldErrors.description} />
+            <Textarea
+              id="fe-description"
+              rows={3}
+              value={form.description}
+              onChange={(e) => set("description", e.target.value)}
+              aria-invalid={!!fieldErrors.description}
+            />
           </FormField>
 
           <FormField label={t("fieldSourceUrl")} htmlFor="fe-source-url" error={err("sourceUrl")} hint={t("fieldSourceUrlHint")}>
-            <Input id="fe-source-url" type="url" value={form.sourceUrl} onChange={(e) => set("sourceUrl", e.target.value)} aria-invalid={!!fieldErrors.sourceUrl} />
+            <Input
+              id="fe-source-url"
+              type="url"
+              value={form.sourceUrl}
+              onChange={(e) => set("sourceUrl", e.target.value)}
+              aria-invalid={!!fieldErrors.sourceUrl}
+            />
           </FormField>
         </div>
 

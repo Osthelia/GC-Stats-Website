@@ -21,8 +21,7 @@ export const generateMetadata = staticTitleMetadata("discordBot.title");
 const FEATURES = ["live", "finished", "map", "filters"] as const;
 const STEPS = ["invite", "login", "configure"] as const;
 
-const buttonClass =
-  "inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold transition-all active:scale-95";
+const buttonClass = "inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold transition-all active:scale-95";
 
 export default async function DiscordBotPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -33,7 +32,11 @@ export default async function DiscordBotPage({ params }: { params: Promise<{ loc
   // The dashboard needs a linked Discord account: visitors sign in with it, signed in members without one link it in their settings.
   const userId = await getCurrentUserId();
   const discordLinked = userId ? !!(await getLinkedDiscordId(userId)) : false;
-  const dashboardHref = !userId ? { pathname: "/login", query: { callbackUrl: "/dashboard/discord" } } : discordLinked ? "/dashboard/discord" : "/settings/account";
+  const dashboardHref = !userId
+    ? { pathname: "/login", query: { callbackUrl: "/dashboard/discord" } }
+    : discordLinked
+      ? "/dashboard/discord"
+      : "/settings/account";
 
   return (
     <div className="mx-auto max-w-5xl space-y-5 px-6 py-16">

@@ -24,7 +24,13 @@ export type AdminContainerOption = { id: number; name: string; stageName: string
 export async function listTournamentContainerOptions(game: GameSlug, tournamentId: number): Promise<AdminContainerOption[]> {
   const { stages, stageContainers } = gameTables(game);
   const rows = await db
-    .select({ id: stageContainers.id, name: stageContainers.name, stageName: stages.name, containerType: stageContainers.containerType, stageOrder: stages.sequenceOrder })
+    .select({
+      id: stageContainers.id,
+      name: stageContainers.name,
+      stageName: stages.name,
+      containerType: stageContainers.containerType,
+      stageOrder: stages.sequenceOrder,
+    })
     .from(stageContainers)
     .innerJoin(stages, eq(stages.id, stageContainers.stageId))
     .where(eq(stages.tournamentId, tournamentId))
@@ -76,6 +82,8 @@ export type AdminContainerRow = {
   id: number;
   name: string;
   containerType: "bracket" | "group" | "set";
+  /** Sets only. */
+  riotClient: "esports" | "region" | null;
   /** Set holding this container, null at the root of the stage (every container of a tournament without sets). */
   parentId: number | null;
   /** Names of the sets above this container, outermost first, joined with " - " (null at the root). */
@@ -121,13 +129,24 @@ export async function listTournamentStages(game: GameSlug, tournamentId: number)
 
   const [stageRows, containerRows, matchCounts, groupEntryRows, pickemRows] = await Promise.all([
     db.select().from(stages).where(eq(stages.tournamentId, tournamentId)).orderBy(asc(stages.sequenceOrder), asc(stages.id)),
-    db.select().from(stageContainers).where(inArray(stageContainers.stageId, tournamentStageIds)).orderBy(...containerOrderBy(game)),
     db
-      .select({ containerId: matches.containerId, count: sql<number>`count(*)::int`, played: sql<number>`count(*) filter (where ${matches.status} in ('live', 'completed'))::int` })
+      .select()
+      .from(stageContainers)
+      .where(inArray(stageContainers.stageId, tournamentStageIds))
+      .orderBy(...containerOrderBy(game)),
+    db
+      .select({
+        containerId: matches.containerId,
+        count: sql<number>`count(*)::int`,
+        played: sql<number>`count(*) filter (where ${matches.status} in ('live', 'completed'))::int`,
+      })
       .from(matches)
       .where(inArray(matches.containerId, tournamentContainerIds))
       .groupBy(matches.containerId),
-    db.select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId }).from(groupEntries).where(inArray(groupEntries.containerId, tournamentContainerIds)),
+    db
+      .select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId })
+      .from(groupEntries)
+      .where(inArray(groupEntries.containerId, tournamentContainerIds)),
     db.select().from(pickemStageSettings).where(inArray(pickemStageSettings.stageId, tournamentStageIds)),
   ]);
   if (stageRows.length === 0) return [];
@@ -147,7 +166,9 @@ export async function listTournamentStages(game: GameSlug, tournamentId: number)
 
   const setPathOf = (c: (typeof containerRows)[number], stageRowsOfContainers: typeof containerRows) => {
     const tree = stageRowsOfContainers.map((r) => ({ id: r.id, parentId: r.parentId, isSet: r.containerType === "set", status: r.status }));
-    const names = setChain(tree, c.parentId).reverse().map((id) => stageRowsOfContainers.find((r) => r.id === id)!.name);
+    const names = setChain(tree, c.parentId)
+      .reverse()
+      .map((id) => stageRowsOfContainers.find((r) => r.id === id)!.name);
     return names.length > 0 ? names.join(" - ") : null;
   };
 
@@ -163,18 +184,21 @@ export async function listTournamentStages(game: GameSlug, tournamentId: number)
     pickemEnabled: pickemByStage.get(stage.id)?.enabled ?? false,
     pickemOpensAt: pickemByStage.get(stage.id)?.opensAt.toISOString() ?? null,
     pickemGroupPickMode: pickemByStage.get(stage.id)?.groupPickMode ?? "standings",
-    containers: inTreeOrder(containerRows.filter((c) => c.stageId === stage.id))
-      .map((c) => ({
-        id: c.id,
-        name: c.name,
-        containerType: c.containerType,
-        parentId: c.parentId,
-        setPath: setPathOf(c, containerRows.filter((r) => r.stageId === stage.id)),
-        config: c.config,
-        status: c.status,
-        matchCount: countByContainer.get(c.id) ?? 0,
-        playedMatchCount: playedByContainer.get(c.id) ?? 0,
-        groupEntryEntrantIds: entrantIdsByContainer.get(c.id) ?? [],
-      })),
+    containers: inTreeOrder(containerRows.filter((c) => c.stageId === stage.id)).map((c) => ({
+      id: c.id,
+      name: c.name,
+      containerType: c.containerType,
+      parentId: c.parentId,
+      setPath: setPathOf(
+        c,
+        containerRows.filter((r) => r.stageId === stage.id),
+      ),
+      config: c.config,
+      status: c.status,
+      riotClient: c.riotClient,
+      matchCount: countByContainer.get(c.id) ?? 0,
+      playedMatchCount: playedByContainer.get(c.id) ?? 0,
+      groupEntryEntrantIds: entrantIdsByContainer.get(c.id) ?? [],
+    })),
   }));
 }

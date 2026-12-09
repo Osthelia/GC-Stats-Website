@@ -15,10 +15,21 @@ type PillMap = { id: number; mapName: string; teamAScore: number | null; teamBSc
 const isPlayed = (m: PillMap) => m.teamAScore != null && m.teamBScore != null && !(m.teamAScore === -1 && m.teamBScore === -1);
 
 export const PILL_ACTIVE_CLASS = "scale-105 bg-[#e4ae22] text-black shadow-[0_0_18px_rgba(228,174,34,0.35)]";
-export const PILL_INACTIVE_CLASS = "bg-white/5 text-neutral-400 hover:-translate-y-0.5 hover:bg-white/10 hover:text-neutral-200 active:translate-y-0 active:scale-95";
+export const PILL_INACTIVE_CLASS =
+  "bg-white/5 text-neutral-400 hover:-translate-y-0.5 hover:bg-white/10 hover:text-neutral-200 active:translate-y-0 active:scale-95";
 
 /** Map selector pill bar. Switches which map's stats show below, no navigation (mirrors V1). `activeMapId` null means the aggregated "All Maps" tab is active. */
-export function MatchMapPills({ maps, bestOf, activeMapId, onSelect }: { maps: PillMap[]; bestOf: number; activeMapId: number | null; onSelect: (mapId: number | null) => void }) {
+export function MatchMapPills({
+  maps,
+  bestOf,
+  activeMapId,
+  onSelect,
+}: {
+  maps: PillMap[];
+  bestOf: number;
+  activeMapId: number | null;
+  onSelect: (mapId: number | null) => void;
+}) {
   const t = useTranslations("matchPage");
 
   return (
@@ -53,7 +64,13 @@ export function MatchMapPills({ maps, bestOf, activeMapId, onSelect }: { maps: P
         return (
           <button key={m.id} type="button" onClick={() => onSelect(m.id)} role="tab" aria-selected={active} className={className}>
             {m.mapName}
-            {scoreLabel && <span className={`ml-2.5 rounded-full px-2 py-0.5 font-mono text-[9px] transition-colors ${active ? "bg-black/15" : "bg-black/30 group-hover:bg-black/50"}`}>{scoreLabel}</span>}
+            {scoreLabel && (
+              <span
+                className={`ml-2.5 rounded-full px-2 py-0.5 font-mono text-[9px] transition-colors ${active ? "bg-black/15" : "bg-black/30 group-hover:bg-black/50"}`}
+              >
+                {scoreLabel}
+              </span>
+            )}
           </button>
         );
       })}

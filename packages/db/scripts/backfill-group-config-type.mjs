@@ -20,25 +20,25 @@ async function main() {
     `select sc.id from stage_containers sc
      where sc.container_type = 'group' and (sc.config is null or sc.config->>'type' is null)
        and not (sc.name = any($1))`,
-    [SWISS_NAMES]
+    [SWISS_NAMES],
   );
   const swissCandidates = await pool.query(
     `select sc.id from stage_containers sc
      where sc.container_type = 'group' and (sc.config is null or sc.config->>'type' is null)
        and sc.name = any($1)`,
-    [SWISS_NAMES]
+    [SWISS_NAMES],
   );
   console.log("round_robin candidates:", rrCandidates.rows.length, "swiss candidates:", swissCandidates.rows.length);
 
   const rrRes = await pool.query(
     `update stage_containers set config = config || '{"type":"round_robin"}'::jsonb
      where id = any($1) and (config is null or config->>'type' is null)`,
-    [rrCandidates.rows.map((r) => r.id)]
+    [rrCandidates.rows.map((r) => r.id)],
   );
   const swissRes = await pool.query(
     `update stage_containers set config = config || '{"type":"swiss"}'::jsonb
      where id = any($1) and (config is null or config->>'type' is null)`,
-    [swissCandidates.rows.map((r) => r.id)]
+    [swissCandidates.rows.map((r) => r.id)],
   );
   console.log("round_robin updated:", rrRes.rowCount, "swiss updated:", swissRes.rowCount);
 
@@ -46,7 +46,7 @@ async function main() {
     `select count(*) from tournaments t
      join stages s on s.tournament_id = t.id and s.active
      join stage_containers sc on sc.stage_id = s.id
-     where sc.container_type = 'group' and (sc.config is null or sc.config->>'type' is null)`
+     where sc.container_type = 'group' and (sc.config is null or sc.config->>'type' is null)`,
   );
   console.log("remaining broken (active stages):", remaining.rows[0].count);
 

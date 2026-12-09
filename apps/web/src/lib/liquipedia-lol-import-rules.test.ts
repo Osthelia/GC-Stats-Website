@@ -11,7 +11,11 @@ describe("planGameFields", () => {
   });
 
   it("does not complete a new game without a winner", () => {
-    expect(planGameFields(null, { winnerEntrantId: null, lengthSeconds: 1800 })).toEqual({ values: { durationSeconds: 1800 }, filled: ["duration"], differs: [] });
+    expect(planGameFields(null, { winnerEntrantId: null, lengthSeconds: 1800 })).toEqual({
+      values: { durationSeconds: 1800 },
+      filled: ["duration"],
+      differs: [],
+    });
   });
 
   it("fills only the empty fields of an existing game", () => {
@@ -25,7 +29,11 @@ describe("planGameFields", () => {
   });
 
   it("is quiet when the game already says the same", () => {
-    expect(planGameFields({ winnerEntrantId: 7, durationSeconds: 2201 }, { winnerEntrantId: 7, lengthSeconds: 2201 })).toEqual({ values: {}, filled: [], differs: [] });
+    expect(planGameFields({ winnerEntrantId: 7, durationSeconds: 2201 }, { winnerEntrantId: 7, lengthSeconds: 2201 })).toEqual({
+      values: {},
+      filled: [],
+      differs: [],
+    });
   });
 });
 

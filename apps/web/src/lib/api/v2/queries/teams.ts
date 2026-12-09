@@ -10,12 +10,19 @@
  */
 
 import { and, asc, desc, eq, ilike, or, sql } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
-import { organizations, gameTables, valorantTables } from "@gc-stats/db";
+import { readDb as db } from "@gc-stats/db/client";
+import { organizations, gameTables, type valorantTables } from "@gc-stats/db";
 import { isNewsPublishedCondition } from "@/lib/news-publish-condition";
 import { escapeLike } from "../../v1/params";
 import { getThemedLogoUrls, getThemedLogoUrlsBatch, type ApiThemedLogoUrls } from "../../v1/logo-response";
-import { getTeamPlayers, getTeamMatches, getTeamMaps, type ApiPaginatedTeamMatches, type ApiTeamPlayersResponse, type ApiTeamMapEntry } from "../../v1/queries/teams";
+import {
+  getTeamPlayers,
+  getTeamMatches,
+  getTeamMaps,
+  type ApiPaginatedTeamMatches,
+  type ApiTeamPlayersResponse,
+  type ApiTeamMapEntry,
+} from "../../v1/queries/teams";
 import { toApiTeamV2, type ApiTeamV2 } from "../entities";
 import { buildTournamentEntries, type ApiTournamentEntry } from "./entrant-tournaments";
 import type { TeamMatchesFilter, TeamMapsFilter, TeamsListFilter } from "../params";
@@ -49,7 +56,13 @@ async function getTeamAchievementsV2(game: GameSlug, teamId: number): Promise<Ap
 
   const items: ApiAchievementEntry[] = rows
     .filter((r): r is typeof r & { placement: number } => r.placement != null && r.placement <= 3)
-    .map((r) => ({ tournament_id: r.tournamentId, tournament_name: r.tournamentName, placement: r.placement, placement_label: r.placementLabel, end_date: r.endDate }));
+    .map((r) => ({
+      tournament_id: r.tournamentId,
+      tournament_name: r.tournamentName,
+      placement: r.placement,
+      placement_label: r.placementLabel,
+      end_date: r.endDate,
+    }));
 
   return { items, titles: items.filter((i) => i.placement === 1).length, podiums: items.length };
 }
@@ -68,7 +81,13 @@ async function getTeamPressV2(game: GameSlug, teamId: number, limit = 10): Promi
     .orderBy(desc(news.publishedAt))
     .limit(limit);
 
-  return rows.map((r) => ({ title: r.title, slug: r.slug, publisher: r.publisher ?? "GC-Stats", published_at: r.publishedAt ? r.publishedAt.toISOString() : null, lang: r.lang }));
+  return rows.map((r) => ({
+    title: r.title,
+    slug: r.slug,
+    publisher: r.publisher ?? "GC-Stats",
+    published_at: r.publishedAt ? r.publishedAt.toISOString() : null,
+    lang: r.lang,
+  }));
 }
 
 /** Last tournaments the team registered for (one entry per entrant), with final placement and W/L on decided matches. */
@@ -98,7 +117,6 @@ export type ApiTeamFullResponseV2 = ApiTeamV2 & {
 const EMPTY_MATCHES: ApiPaginatedTeamMatches = { page: 1, per_page: 20, total: 0, total_pages: 0, data: [] };
 
 async function buildTeamFullResponse(game: GameSlug, row: typeof valorantTables.teams.$inferSelect): Promise<ApiTeamFullResponseV2> {
-  const { teams } = gameTables(game);
   const [logos, achievements, lastMatches, roster, lastTournaments, press] = await Promise.all([
     getThemedLogoUrls("team", row.id, game),
     getTeamAchievementsV2(game, row.id),
@@ -190,7 +208,10 @@ export async function listTeamsV2(game: GameSlug, filter: TeamsListFilter): Prom
   const orderFn = filter.direction === "desc" ? desc : asc;
 
   const [countRow, rows] = await Promise.all([
-    db.select({ total: sql<number>`count(*)` }).from(teams).where(and(where, visibleTeam(game))),
+    db
+      .select({ total: sql<number>`count(*)` })
+      .from(teams)
+      .where(and(where, visibleTeam(game))),
     db
       .select()
       .from(teams)
@@ -202,7 +223,11 @@ export async function listTeamsV2(game: GameSlug, filter: TeamsListFilter): Prom
 
   const total = Number(countRow[0]?.total ?? 0);
   const totalPages = total > 0 ? Math.ceil(total / filter.perPage) : 0;
-  const logosByTeamId = await getThemedLogoUrlsBatch("team", rows.map((r) => r.id), game);
+  const logosByTeamId = await getThemedLogoUrlsBatch(
+    "team",
+    rows.map((r) => r.id),
+    game,
+  );
 
   return {
     page: filter.page,

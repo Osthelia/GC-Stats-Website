@@ -113,20 +113,32 @@ export function SanctionDialog({
                 <button
                   type="button"
                   onClick={() => setTargetMode("user")}
-                  className={cn("rounded-md px-3 py-1 text-xs font-medium transition-colors", targetMode === "user" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}
+                  className={cn(
+                    "rounded-md px-3 py-1 text-xs font-medium transition-colors",
+                    targetMode === "user" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                  )}
                 >
                   {t("targetUser")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setTargetMode("team")}
-                  className={cn("rounded-md px-3 py-1 text-xs font-medium transition-colors", targetMode === "team" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}
+                  className={cn(
+                    "rounded-md px-3 py-1 text-xs font-medium transition-colors",
+                    targetMode === "team" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                  )}
                 >
                   {t("targetTeam")}
                 </button>
               </div>
               {targetMode === "user" ? (
-                <UserPicker value={user} onChange={setUser} placeholder={t("pickUserPlaceholder")} searchPlaceholder={t("pickUserSearchPlaceholder")} noResultsLabel={t("pickNoResults")} />
+                <UserPicker
+                  value={user}
+                  onChange={setUser}
+                  placeholder={t("pickUserPlaceholder")}
+                  searchPlaceholder={t("pickUserSearchPlaceholder")}
+                  noResultsLabel={t("pickNoResults")}
+                />
               ) : (
                 <div className="flex flex-col gap-2">
                   <div role="group" aria-label={tGame("switcherLabel")} className="inline-flex w-fit rounded-lg border border-input p-0.5">
@@ -140,7 +152,10 @@ export function SanctionDialog({
                           if (option !== teamGame) setTeam(null);
                           setTeamGame(option);
                         }}
-                        className={cn("rounded-md px-3 py-1 text-xs font-medium transition-colors", teamGame === option ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}
+                        className={cn(
+                          "rounded-md px-3 py-1 text-xs font-medium transition-colors",
+                          teamGame === option ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                        )}
                       >
                         {tGame(option)}
                       </button>

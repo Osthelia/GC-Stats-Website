@@ -105,7 +105,12 @@ function leaders(rows: ChampionStatRow[], score: (row: ChampionStatRow) => numbe
 /** Most picked, most banned, highest presence, best win rate and best KDA (both need `minPicks` picks, the KDA picks with stats). A highlight nobody earns is left out. */
 export function buildChampionInsights(rows: ChampionStatRow[], minPicks = MIN_PICKS_FOR_RATES): ChampionInsight[] {
   const insights: ChampionInsight[] = [];
-  const add = (label: ChampionInsightLabel, candidates: ChampionStatRow[], score: (row: ChampionStatRow) => number, shown: (row: ChampionStatRow) => string) => {
+  const add = (
+    label: ChampionInsightLabel,
+    candidates: ChampionStatRow[],
+    score: (row: ChampionStatRow) => number,
+    shown: (row: ChampionStatRow) => string,
+  ) => {
     const top = leaders(candidates, score, shown);
     if (top.length > 0) insights.push({ label, championNames: top.map((row) => row.groupKey), value: shown(top[0]!) });
   };
@@ -115,8 +120,18 @@ export function buildChampionInsights(rows: ChampionStatRow[], minPicks = MIN_PI
   const pickedEnough = rows.filter((r) => r.totals.picks >= minPicks);
   const statsEnough = rows.filter((r) => r.totals.statPicks >= minPicks);
 
-  add("mostPicked", rows, (r) => r.totals.picks, (r) => String(r.totals.picks));
-  add("mostBanned", rows, (r) => r.totals.bans, (r) => String(r.totals.bans));
+  add(
+    "mostPicked",
+    rows,
+    (r) => r.totals.picks,
+    (r) => String(r.totals.picks),
+  );
+  add(
+    "mostBanned",
+    rows,
+    (r) => r.totals.bans,
+    (r) => String(r.totals.bans),
+  );
   add("highestPresence", rows, presence, (r) => `${presence(r).toFixed(1)}%`);
   add("highestWinRate", pickedEnough, winRate, (r) => `${winRate(r).toFixed(1)}%`);
   add("highestKda", statsEnough, kda, (r) => kda(r).toFixed(2));

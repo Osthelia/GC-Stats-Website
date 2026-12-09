@@ -66,7 +66,11 @@ export const getStageEditorData = cache(async (game: GameSlug, stageId: number):
 
   const [[stage], containerRows, matchRows, edgeRows, seedRows, entrantRows] = await Promise.all([
     db.select().from(stages).where(eq(stages.id, stageId)),
-    db.select().from(stageContainers).where(eq(stageContainers.stageId, stageId)).orderBy(...containerOrderBy(game)),
+    db
+      .select()
+      .from(stageContainers)
+      .where(eq(stageContainers.stageId, stageId))
+      .orderBy(...containerOrderBy(game)),
     db.select().from(matches).where(inArray(matches.containerId, stageContainerIds)).orderBy(asc(matches.round), asc(matches.id)),
     db.select().from(bracketEdges).where(inArray(bracketEdges.fromMatchId, stageMatchIds)),
     db.select().from(matchSeeds).where(inArray(matchSeeds.matchId, stageMatchIds)),
@@ -90,7 +94,9 @@ export const getStageEditorData = cache(async (game: GameSlug, stageId: number):
     stageName: stage.name,
     stageStatus: stage.status,
     tournamentId: stage.tournamentId,
-    containers: containerRows.flatMap((c) => (c.containerType === "set" ? [] : [{ id: c.id, name: c.name, containerType: c.containerType, config: c.config, status: c.status }])),
+    containers: containerRows.flatMap((c) =>
+      c.containerType === "set" ? [] : [{ id: c.id, name: c.name, containerType: c.containerType, config: c.config, status: c.status }],
+    ),
     matches: matchRows.map((m) => ({
       id: m.id,
       containerId: m.containerId,

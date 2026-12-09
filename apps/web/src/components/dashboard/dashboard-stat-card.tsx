@@ -20,7 +20,17 @@ const COLOR_STYLES = {
 } as const;
 
 /** Small colored count tile, mirrors components/admin/admin-stat-card.tsx (kept separate, admin and dashboard never share components). */
-export function DashboardStatCard({ label, value, icon: Icon, color }: { label: string; value: ReactNode; icon: ComponentType<{ className?: string }>; color: keyof typeof COLOR_STYLES }) {
+export function DashboardStatCard({
+  label,
+  value,
+  icon: Icon,
+  color,
+}: {
+  label: string;
+  value: ReactNode;
+  icon: ComponentType<{ className?: string }>;
+  color: keyof typeof COLOR_STYLES;
+}) {
   return (
     <Card>
       <CardContent className="flex items-center gap-3 py-1">

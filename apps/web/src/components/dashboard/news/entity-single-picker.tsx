@@ -118,7 +118,12 @@ export function EntitySinglePicker({
       </button>
 
       {value && (
-        <button type="button" onClick={() => onChange(null)} aria-label={clearLabel} className="shrink-0 rounded-sm p-1 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
+        <button
+          type="button"
+          onClick={() => onChange(null)}
+          aria-label={clearLabel}
+          className="shrink-0 rounded-sm p-1 text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+        >
           <XIcon className="size-3.5" />
         </button>
       )}
@@ -163,7 +168,7 @@ export function EntitySinglePicker({
                     onClick={() => selectResult(r)}
                     className={cn(
                       "flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent hover:text-accent-foreground",
-                      (value?.id === r.id || highlightedIndex === index) && "bg-accent/60"
+                      (value?.id === r.id || highlightedIndex === index) && "bg-accent/60",
                     )}
                   >
                     <span className="truncate">{r.label}</span>
@@ -172,7 +177,7 @@ export function EntitySinglePicker({
               {!loading && results.length === 0 && <p className="px-2 py-1.5 text-sm text-muted-foreground">{noResultsLabel}</p>}
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </div>
   );

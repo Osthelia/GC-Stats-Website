@@ -18,7 +18,10 @@ export function getClientIp(headers: Headers): string {
   // entries from the right.
   const forwardedFor = headers.get("x-forwarded-for");
   if (forwardedFor) {
-    const hops = forwardedFor.split(",").map((h) => h.trim()).filter(Boolean);
+    const hops = forwardedFor
+      .split(",")
+      .map((h) => h.trim())
+      .filter(Boolean);
     const trusted = Math.max(1, Number.parseInt(process.env.TRUSTED_PROXY_COUNT ?? "1", 10) || 1);
     const ip = hops[Math.max(0, hops.length - trusted)];
     if (ip) return ip;

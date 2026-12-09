@@ -87,16 +87,17 @@ export function computeClutches(match: RiotMatchDto): Map<string, Record<string,
 }
 
 function teamBuyTier(round: RiotRoundResultDto, team: RiotTeamId, teamByPuuid: Map<string, RiotTeamId>): "eco" | "force" | "fullBuy" {
-  const total = round.playerStats
-    .filter((ps) => teamByPuuid.get(ps.puuid) === team)
-    .reduce((sum, ps) => sum + (ps.economy?.loadoutValue ?? 0), 0);
+  const total = round.playerStats.filter((ps) => teamByPuuid.get(ps.puuid) === team).reduce((sum, ps) => sum + (ps.economy?.loadoutValue ?? 0), 0);
   if (total <= TEAM_ECO_MAX_LOADOUT) return "eco";
   if (total <= TEAM_FORCE_MAX_LOADOUT) return "force";
   return "fullBuy";
 }
 
 /** Per-player breakdown by buy type (pistol/eco/force/fullBuy) and by side (atk/def). */
-export function computeRoundTypeSplits(match: RiotMatchDto, sidesByRound: Map<number, RoundSides>): Map<string, Record<string, RoundTypeSplitBuy | RoundTypeSplitSide>> {
+export function computeRoundTypeSplits(
+  match: RiotMatchDto,
+  sidesByRound: Map<number, RoundSides>,
+): Map<string, Record<string, RoundTypeSplitBuy | RoundTypeSplitSide>> {
   const teamByPuuid = new Map(match.players.map((p) => [p.puuid, p.teamId as RiotTeamId]));
   const result = new Map<string, Record<string, RoundTypeSplitBuy | RoundTypeSplitSide>>();
 

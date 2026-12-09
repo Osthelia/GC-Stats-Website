@@ -614,8 +614,36 @@
     {
       "idx": 87,
       "version": "7",
-      "when": 1795973433791,
-      "tag": "0087_entrants_disqualified",
+      "when": 1795863731983,
+      "tag": "0087_val_person_esports_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1795864078924,
+      "tag": "0088_val_riot_client",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1795864667505,
+      "tag": "0089_val_map_fetch_candidates",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1796066163997,
+      "tag": "0090_val_riot_matchlist_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1796816751131,
+      "tag": "0091_entrants_disqualified",
       "breakpoints": true
     }
   ]

@@ -59,7 +59,7 @@ export function HeaderAuthStatus({ isAdmin = false, isDashboard = false, compact
         >
           {user?.image ? (
             // Arbitrary host (OAuth provider avatar) — plain <img>, not next/image.
-            // eslint-disable-next-line @next/next/no-img-element
+
             <img src={user.image} alt="" className="h-7 w-7 flex-none rounded-full object-cover" />
           ) : (
             <span

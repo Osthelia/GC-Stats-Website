@@ -122,7 +122,11 @@ export function LegacyImportWorkspace({
         <>
           <div className="flex flex-wrap items-end gap-3 rounded-md border bg-muted/30 p-3">
             <FormField label={tEditor("addMatchLabel")} htmlFor="legacy-import-add-container" className="w-56">
-              <Select items={Object.fromEntries(targetContainers.map((c) => [String(c.id), c.name]))} value={addContainerId !== null ? String(addContainerId) : undefined} onValueChange={(v) => v && setAddContainerId(Number(v))}>
+              <Select
+                items={Object.fromEntries(targetContainers.map((c) => [String(c.id), c.name]))}
+                value={addContainerId !== null ? String(addContainerId) : undefined}
+                onValueChange={(v) => v && setAddContainerId(Number(v))}
+              >
                 <SelectTrigger id="legacy-import-add-container" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
@@ -147,7 +151,13 @@ export function LegacyImportWorkspace({
           </div>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_1fr]">
-            <LegacyMatchPool matches={poolMatches} entrants={entrants} selectedMatchId={selectedPoolMatchId} isPending={isPending} onSelect={handleSelectPoolMatch} />
+            <LegacyMatchPool
+              matches={poolMatches}
+              entrants={entrants}
+              selectedMatchId={selectedPoolMatchId}
+              isPending={isPending}
+              onSelect={handleSelectPoolMatch}
+            />
             <LegacyImportCanvas
               stageId={stageId}
               tournamentId={tournamentId}

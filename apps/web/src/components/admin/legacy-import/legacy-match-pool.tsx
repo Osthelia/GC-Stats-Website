@@ -56,7 +56,9 @@ export function LegacyMatchPool({
         <p className="text-xs text-muted-foreground">{t("poolCountLabel", { count: matches.length })}</p>
       </div>
 
-      {selectedMatchId !== null && <p className="rounded-md border border-primary/40 bg-primary/5 px-2 py-1.5 text-xs text-primary">{t("selectedInstructions")}</p>}
+      {selectedMatchId !== null && (
+        <p className="rounded-md border border-primary/40 bg-primary/5 px-2 py-1.5 text-xs text-primary">{t("selectedInstructions")}</p>
+      )}
 
       <div className="relative">
         <SearchIcon className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />

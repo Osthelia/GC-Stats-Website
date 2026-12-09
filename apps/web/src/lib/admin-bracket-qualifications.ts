@@ -3,23 +3,31 @@
  *
  * Resolves qualification rules (rank or match based sources advancing
  * entrants to another container or a final placement) for a tournament's
- * bracket editor, plus destination container search.
+ * bracket editor.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, asc, eq, inArray, or, sql } from "drizzle-orm";
-import { foldedIlike } from "@/lib/db-search";
+import { asc, eq, inArray, or } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
-import { containerOrderBy } from "@/lib/bracket/container-order";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export type AdminQualificationSource =
   | { kind: "rank"; containerId: number; containerName: string; stageName: string; rankFrom: number; rankTo: number }
-  | { kind: "match"; matchId: number; containerName: string; stageName: string; round: number; label: string | null; outcome: "winner" | "loser"; entrantAName: string | null; entrantBName: string | null };
+  | {
+      kind: "match";
+      matchId: number;
+      containerName: string;
+      stageName: string;
+      round: number;
+      label: string | null;
+      outcome: "winner" | "loser";
+      entrantAName: string | null;
+      entrantBName: string | null;
+    };
 
 export type AdminQualificationDestination =
   | { kind: "container"; containerId: number; containerName: string; stageName: string; tournamentId: number; tournamentName: string }
@@ -47,7 +55,11 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
       .from(stageContainers)
       .innerJoin(stages, eq(stages.id, stageContainers.stageId))
       .where(eq(stages.tournamentId, tournamentId)),
-    db.select().from(matches).where(inArray(matches.containerId, tournamentContainerIds)).orderBy(asc(matches.containerId), asc(matches.round), asc(matches.id)),
+    db
+      .select()
+      .from(matches)
+      .where(inArray(matches.containerId, tournamentContainerIds))
+      .orderBy(asc(matches.containerId), asc(matches.round), asc(matches.id)),
     db
       .select()
       .from(stageQualifications)
@@ -63,13 +75,27 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
   const [destRows, resultRows] = await Promise.all([
     destContainerIds.length
       ? db
-          .select({ id: stageContainers.id, name: stageContainers.name, stageName: stages.name, tournamentId: tournaments.id, tournamentName: tournaments.name })
+          .select({
+            id: stageContainers.id,
+            name: stageContainers.name,
+            stageName: stages.name,
+            tournamentId: tournaments.id,
+            tournamentName: tournaments.name,
+          })
           .from(stageContainers)
           .innerJoin(stages, eq(stages.id, stageContainers.stageId))
           .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
           .where(inArray(stageContainers.id, destContainerIds))
       : [],
-    db.select().from(qualificationResults).where(inArray(qualificationResults.qualificationId, rules.map((r) => r.id))),
+    db
+      .select()
+      .from(qualificationResults)
+      .where(
+        inArray(
+          qualificationResults.qualificationId,
+          rules.map((r) => r.id),
+        ),
+      ),
   ]);
   const destById = new Map(destRows.map((d) => [d.id, d]));
 
@@ -85,7 +111,14 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
     if (rule.sourceContainerId !== null) {
       const container = containerById.get(rule.sourceContainerId);
       if (!container || rule.rankFrom === null || rule.rankTo === null) continue;
-      source = { kind: "rank", containerId: container.id, containerName: container.name, stageName: container.stageName, rankFrom: rule.rankFrom, rankTo: rule.rankTo };
+      source = {
+        kind: "rank",
+        containerId: container.id,
+        containerName: container.name,
+        stageName: container.stageName,
+        rankFrom: rule.rankFrom,
+        rankTo: rule.rankTo,
+      };
     } else if (rule.sourceMatchId !== null) {
       const match = matchById.get(rule.sourceMatchId);
       const container = match ? containerById.get(match.containerId) : undefined;
@@ -109,10 +142,24 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
     if (rule.destinationType === "container") {
       const dest = rule.destinationContainerId !== null ? destById.get(rule.destinationContainerId) : undefined;
       if (!dest) continue;
-      destination = { kind: "container", containerId: dest.id, containerName: dest.name, stageName: dest.stageName, tournamentId: dest.tournamentId, tournamentName: dest.tournamentName };
+      destination = {
+        kind: "container",
+        containerId: dest.id,
+        containerName: dest.name,
+        stageName: dest.stageName,
+        tournamentId: dest.tournamentId,
+        tournamentName: dest.tournamentName,
+      };
     } else {
       if (rule.placement === null || rule.placementLabel === null) continue;
-      destination = { kind: "placement", placement: rule.placement, placementLabel: rule.placementLabel, points: rule.points, cashPrizeAmount: rule.cashPrizeAmount, cashPrizeCurrency: rule.cashPrizeCurrency };
+      destination = {
+        kind: "placement",
+        placement: rule.placement,
+        placementLabel: rule.placementLabel,
+        points: rule.points,
+        cashPrizeAmount: rule.cashPrizeAmount,
+        cashPrizeCurrency: rule.cashPrizeCurrency,
+      };
     }
 
     const results: AdminQualificationResolvedResult[] = resultRows
@@ -124,30 +171,4 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
   }
 
   return out;
-}
-
-export type QualificationContainerSearchResult = { id: number; name: string; stageName: string; tournamentId: number; tournamentName: string };
-
-/** Cross-tournament container search for the destination picker (a rule can advance an entrant into another tournament entirely, e.g. regional -> major). */
-export async function searchQualificationDestinationContainers(game: GameSlug, query: string): Promise<QualificationContainerSearchResult[]> {
-  const { stageContainers, stages, tournaments } = gameTables(game);
-  const words = query
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .split(/\s+/)
-    .filter(Boolean);
-
-  // Each word must match the tournament, stage or container name
-  const conditions = words.map((w) => or(foldedIlike(tournaments.name, w), foldedIlike(stages.name, w), foldedIlike(stageContainers.name, w)));
-
-  return db
-    .select({ id: stageContainers.id, name: stageContainers.name, stageName: stages.name, tournamentId: tournaments.id, tournamentName: tournaments.name })
-    .from(stageContainers)
-    .innerJoin(stages, eq(stages.id, stageContainers.stageId))
-    .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
-    .where(and(...conditions))
-    .orderBy(sql`${tournaments.startDate} DESC NULLS LAST`, asc(stages.id), ...containerOrderBy(game))
-    .limit(30);
 }

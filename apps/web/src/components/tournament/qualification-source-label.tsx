@@ -14,7 +14,15 @@ import { slugify } from "@/lib/entity-id";
 import type { EntrantQualificationSource } from "@/lib/entrant-qualification-source";
 
 /** "Qualified via {tournament}" (linked), or the invite / points wording. Shared by the public teams panel and the admin entrants table. */
-export function QualificationSourceLabel({ source, linkClassName, plain = false }: { source: EntrantQualificationSource; linkClassName?: string; plain?: boolean }) {
+export function QualificationSourceLabel({
+  source,
+  linkClassName,
+  plain = false,
+}: {
+  source: EntrantQualificationSource;
+  linkClassName?: string;
+  plain?: boolean;
+}) {
   const t = useTranslations("qualificationSource");
 
   if (source.type === "invite") return <>{t("invite")}</>;

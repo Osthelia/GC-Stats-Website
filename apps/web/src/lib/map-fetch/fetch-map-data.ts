@@ -18,9 +18,13 @@ import { gameTables, valorantTablesOf } from "@gc-stats/db";
 import { getMatch, type RiotRelayRegion } from "@/lib/riot-relay-client";
 import { getRiotContent, resolveAgentName } from "@/lib/riot-content-client";
 import { maybeAutoCompleteMatchFromMaps } from "@/lib/bracket/auto-complete-match";
-import { findMissingPuuids, findPersonIdsByPuuids, getEntrantPersonIds, persistPuuidMapping, resolveTeamAColor, type RiotPlayerRef, type ValIdColumn } from "./identity-resolution";
+import { findMissingPuuids, findPersonIdsByPuuids, persistPuuidMapping, type RiotPlayerRef, type RiotIdClient } from "./identity-resolution";
 import { resolveRiotRegion } from "./riot-region";
 import { storeMapData } from "./store-map-data";
+import { decideTeamAColor } from "./team-side";
+import { loadSideSources } from "./team-side-sources";
+import { findSetOfContainer, rememberSetRiotClient } from "./set-riot-client";
+import { recordSeenEsportsAccounts } from "@/lib/val-esports-accounts";
 import type { FetchMapResult } from "./types";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -37,6 +41,7 @@ export async function fetchMapData(game: GameSlug, mapId: number, options: Fetch
       mapId: maps.id,
       apiMatchId: maps.apiMatchId,
       matchId: matches.id,
+      containerId: matches.containerId,
       entrantAId: matches.entrantAId,
       entrantBId: matches.entrantBId,
       tournamentRegion: tournaments.region,
@@ -56,7 +61,8 @@ export async function fetchMapData(game: GameSlug, mapId: number, options: Fetch
   const region: RiotRelayRegion | null = resolveRiotRegion(row.tournamentRegion);
   if (!region) return { ok: false, error: { kind: "regionNotConfigured" } };
 
-  const relayResult = await getMatch(region, row.apiMatchId);
+  const set = await findSetOfContainer(game, row.containerId);
+  const relayResult = await getMatch(region, row.apiMatchId, { esportsFirst: set?.riotClient === "esports" });
   if (!relayResult.ok) return { ok: false, error: { kind: "relay", relayError: relayResult.error } };
 
   const match = relayResult.data;
@@ -68,7 +74,7 @@ export async function fetchMapData(game: GameSlug, mapId: number, options: Fetch
   // "esports" is a valid match-v1 shard for the relay's retry but not a valid
   // content-v1 shard, so using it here would silently return empty content.
   const content = await getRiotContent(region);
-  const column: ValIdColumn = relayResult.servedByRegion === "esports" ? "esportsValId" : "valId";
+  const riotClient: RiotIdClient = relayResult.servedByRegion === "esports" ? "esports" : "live";
 
   const playerRefs: RiotPlayerRef[] = match.players
     .filter((p) => !p.isObserver)
@@ -76,13 +82,14 @@ export async function fetchMapData(game: GameSlug, mapId: number, options: Fetch
 
   const manualMapping = options.puuidMapping ?? new Map<string, number>();
   if (manualMapping.size > 0) {
-    const persistResult = await persistPuuidMapping(game, manualMapping, column);
+    const persistResult = await persistPuuidMapping(game, manualMapping, riotClient);
     if (!persistResult.ok) return { ok: false, error: persistResult.error };
   }
 
   const known = await findPersonIdsByPuuids(
-    game, playerRefs.map((p) => p.puuid),
-    column
+    game,
+    playerRefs.map((p) => p.puuid),
+    riotClient,
   );
 
   const missing = findMissingPuuids(playerRefs, known, new Map(), content);
@@ -90,15 +97,17 @@ export async function fetchMapData(game: GameSlug, mapId: number, options: Fetch
     return { ok: false, error: { kind: "missingPuuids", players: missing } };
   }
 
-  const [entrantAPersonIds, entrantBPersonIds] = await Promise.all([getEntrantPersonIds(game, row.entrantAId), getEntrantPersonIds(game, row.entrantBId)]);
-  const teamAColor = options.teamAColor ?? resolveTeamAColor(entrantAPersonIds, entrantBPersonIds, playerRefs, known);
+  const side = options.teamAColor ? null : decideTeamAColor(await loadSideSources(game, row.mapId, row.entrantAId, row.entrantBId), playerRefs, known);
+  const teamAColor = options.teamAColor ?? (side?.certain ? side.color : null);
   if (!teamAColor) {
     const rosters = (["Red", "Blue"] as const).map((color) => ({
       color,
       score: match.teams.find((t) => t.teamId === color)?.roundsWon ?? null,
-      players: playerRefs.filter((p) => p.teamId === color).map((p) => ({ displayName: `${p.gameName}#${p.tagLine}`, agentName: resolveAgentName(content, p.characterId) })),
+      players: playerRefs
+        .filter((p) => p.teamId === color)
+        .map((p) => ({ displayName: `${p.gameName}#${p.tagLine}`, agentName: resolveAgentName(content, p.characterId) })),
     }));
-    return { ok: false, error: { kind: "teamColorAmbiguous", rosters } };
+    return { ok: false, error: { kind: "teamColorAmbiguous", rosters, suggested: side?.color ?? null } };
   }
 
   await storeMapData(match, {
@@ -109,6 +118,16 @@ export async function fetchMapData(game: GameSlug, mapId: number, options: Fetch
     personIdByPuuid: known,
     content,
   });
+
+  if (set && !set.riotClient) await rememberSetRiotClient(game, set.id, riotClient === "esports" ? "esports" : "region");
+
+  if (riotClient === "esports") {
+    try {
+      await recordSeenEsportsAccounts(playerRefs, new Date(match.matchInfo.gameStartMillis));
+    } catch (err) {
+      console.warn("[map-fetch] esports account update failed for map #%s: %s", row.mapId, err instanceof Error ? err.message : String(err));
+    }
+  }
 
   // "release-13.05-shipping-11-5350494" -> "13.05"
   const patch = match.matchInfo.gameVersion?.match(/^release-(\d+(?:\.\d+)*)/)?.[1];

@@ -47,7 +47,12 @@ export async function listOrganizationAccess(organizationId: number): Promise<Or
     .select({ accessId: organizationAccessRoles.accessId, roleId: organizationAccessRoles.roleId, roleName: organizationRoles.name })
     .from(organizationAccessRoles)
     .innerJoin(organizationRoles, eq(organizationRoles.id, organizationAccessRoles.roleId))
-    .where(inArray(organizationAccessRoles.accessId, grants.map((g) => g.accessId)));
+    .where(
+      inArray(
+        organizationAccessRoles.accessId,
+        grants.map((g) => g.accessId),
+      ),
+    );
 
   return grants.map((g) => {
     const myRoles = roleRows.filter((r) => r.accessId === g.accessId);

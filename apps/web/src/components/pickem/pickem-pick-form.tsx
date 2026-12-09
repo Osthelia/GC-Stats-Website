@@ -43,7 +43,17 @@ const NO_SELECTION = "none";
  * pick saved on click (`submitGroupMatchPick`), the save button only covers
  * the bracket.
  */
-export function PickemPickForm({ stageId, data, scoringConfig, readOnly = false }: { stageId: number; data: PickFormData; scoringConfig: PhaseScoringConfig; readOnly?: boolean }) {
+export function PickemPickForm({
+  stageId,
+  data,
+  scoringConfig,
+  readOnly = false,
+}: {
+  stageId: number;
+  data: PickFormData;
+  scoringConfig: PhaseScoringConfig;
+  readOnly?: boolean;
+}) {
   const game = useGame();
   const t = useTranslations("pickemPage");
   const router = useRouter();
@@ -61,11 +71,17 @@ export function PickemPickForm({ stageId, data, scoringConfig, readOnly = false 
   const predictedGroupRank = (containerId: number, rank: number): number | null => standingPicks[containerId]?.[rank] ?? null;
 
   const virtual = useMemo(
-    () => computeVirtualBracket(data.bracketMatches, data.bracketEdges, matchPicksMap, predictedGroupRank, { guessOnly: bracketReadOnly && data.scoringVersion >= 2 }),
+    () =>
+      computeVirtualBracket(data.bracketMatches, data.bracketEdges, matchPicksMap, predictedGroupRank, {
+        guessOnly: bracketReadOnly && data.scoringVersion >= 2,
+      }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data.bracketMatches, data.bracketEdges, matchPicksMap, standingPicks, bracketReadOnly, data.scoringVersion]
+    [data.bracketMatches, data.bracketEdges, matchPicksMap, standingPicks, bracketReadOnly, data.scoringVersion],
   );
-  const reachableEntrants = useMemo(() => (bracketReadOnly ? getReachableEntrants(data.bracketMatches, data.bracketEdges) : null), [data.bracketMatches, data.bracketEdges, bracketReadOnly]);
+  const reachableEntrants = useMemo(
+    () => (bracketReadOnly ? getReachableEntrants(data.bracketMatches, data.bracketEdges) : null),
+    [data.bracketMatches, data.bracketEdges, bracketReadOnly],
+  );
   const pickableMatchIds = useMemo(() => new Set(getPickableMatches(virtual).map((m) => m.matchId)), [virtual]);
 
   function pickWinner(matchId: number, entrantId: number) {
@@ -132,7 +148,7 @@ export function PickemPickForm({ stageId, data, scoringConfig, readOnly = false 
   function handleSubmit() {
     const matchPicksInput = Object.entries(matchPicks).map(([matchId, entrantId]) => ({ matchId: Number(matchId), entrantId }));
     const standingPicksInput = Object.entries(standingPicks).flatMap(([containerId, ranks]) =>
-      Object.entries(ranks).map(([rank, entrantId]) => ({ containerId: Number(containerId), predictedRank: Number(rank), entrantId }))
+      Object.entries(ranks).map(([rank, entrantId]) => ({ containerId: Number(containerId), predictedRank: Number(rank), entrantId })),
     );
 
     startTransition(async () => {
@@ -146,10 +162,12 @@ export function PickemPickForm({ stageId, data, scoringConfig, readOnly = false 
     });
   }
 
-  const groupsComplete = matchesMode || data.groupContainers.every((c) => {
-    const picked = standingPicks[c.containerId] ?? {};
-    return Object.keys(picked).length === c.entrants.length;
-  });
+  const groupsComplete =
+    matchesMode ||
+    data.groupContainers.every((c) => {
+      const picked = standingPicks[c.containerId] ?? {};
+      return Object.keys(picked).length === c.entrants.length;
+    });
   const bracketComplete = [...pickableMatchIds].every((id) => matchPicks[id] !== undefined);
   const canSubmit = groupsComplete && bracketComplete;
 
@@ -189,7 +207,12 @@ export function PickemPickForm({ stageId, data, scoringConfig, readOnly = false 
               return (
                 <div key={rank} className="flex items-center gap-3">
                   <span className="w-10 flex-none text-sm font-semibold text-muted-foreground">#{rank}</span>
-                  <div className="flex h-9 flex-1 items-center gap-2 rounded-md border px-3 text-sm" style={outcome === "pending" ? undefined : { borderColor: tint(OUTCOME_COLORS[outcome], 0.45), background: tint(OUTCOME_COLORS[outcome], 0.08) }}>
+                  <div
+                    className="flex h-9 flex-1 items-center gap-2 rounded-md border px-3 text-sm"
+                    style={
+                      outcome === "pending" ? undefined : { borderColor: tint(OUTCOME_COLORS[outcome], 0.45), background: tint(OUTCOME_COLORS[outcome], 0.08) }
+                    }
+                  >
                     <span className="flex-1 truncate font-medium">{entrantId !== null ? (data.entrantNames[entrantId] ?? `#${entrantId}`) : "-"}</span>
                     {outcome === "wrong" && <span className="text-xs text-muted-foreground">{t("standingActualRank", { rank: actualRank! })}</span>}
                     <PickOutcomeIcon outcome={outcome} />
@@ -213,7 +236,11 @@ export function PickemPickForm({ stageId, data, scoringConfig, readOnly = false 
               return (
                 <div key={rank} className="flex items-center gap-3">
                   <span className="w-10 flex-none text-sm font-semibold text-muted-foreground">#{rank}</span>
-                  <Select items={items} value={selected !== null ? String(selected) : NO_SELECTION} onValueChange={(v) => v && pickStandingRank(container.containerId, rank, v === NO_SELECTION ? null : Number(v))}>
+                  <Select
+                    items={items}
+                    value={selected !== null ? String(selected) : NO_SELECTION}
+                    onValueChange={(v) => v && pickStandingRank(container.containerId, rank, v === NO_SELECTION ? null : Number(v))}
+                  >
                     <SelectTrigger className="flex-1" aria-label={t("standingRankLabel", { rank })}>
                       <SelectValue />
                     </SelectTrigger>
@@ -262,7 +289,9 @@ export function PickemPickForm({ stageId, data, scoringConfig, readOnly = false 
                     <PickemBracketCanvas
                       containers={g.containers.map((c) => ({ id: c.containerId, name: c.name }))}
                       matches={data.bracketMatches.filter((m) => containerIds.has(m.containerId))}
-                      edges={data.bracketEdges.filter((e) => containerIds.has(matchContainerById.get(e.fromMatchId) ?? -1) && containerIds.has(matchContainerById.get(e.toMatchId) ?? -1))}
+                      edges={data.bracketEdges.filter(
+                        (e) => containerIds.has(matchContainerById.get(e.fromMatchId) ?? -1) && containerIds.has(matchContainerById.get(e.toMatchId) ?? -1),
+                      )}
                       virtual={virtual}
                       entrantNames={data.entrantNames}
                       selectedWinners={matchPicksMap}

@@ -28,7 +28,15 @@ export type OrganizationStreamChannelRow = {
 export async function listOrganizationStreamChannelRows(game: GameSlug, organizationId: number): Promise<OrganizationStreamChannelRow[]> {
   const { streamChannels } = gameTables(game);
   const rows = await db
-    .select({ id: streamChannels.id, name: streamChannels.name, platform: streamChannels.platform, type: streamChannels.type, url: streamChannels.url, languageCode: streamChannels.languageCode, isActive: streamChannels.isActive })
+    .select({
+      id: streamChannels.id,
+      name: streamChannels.name,
+      platform: streamChannels.platform,
+      type: streamChannels.type,
+      url: streamChannels.url,
+      languageCode: streamChannels.languageCode,
+      isActive: streamChannels.isActive,
+    })
     .from(streamChannels)
     .where(eq(streamChannels.organizationId, organizationId))
     .orderBy(asc(streamChannels.name));
@@ -51,7 +59,10 @@ export type OrganizationStreamLink = {
 /** Every match currently linked to one of this organization's channels — match_streams has no id of its own, its composite key (matchId, channelId) is the identity used to unlink. */
 export async function listOrganizationStreamLinks(game: GameSlug, organizationId: number): Promise<OrganizationStreamLink[]> {
   const { streamChannels, matchStreams, matches, entrants, stageContainers, stages, tournaments } = gameTables(game);
-  const channels = await db.select({ id: streamChannels.id, name: streamChannels.name }).from(streamChannels).where(eq(streamChannels.organizationId, organizationId));
+  const channels = await db
+    .select({ id: streamChannels.id, name: streamChannels.name })
+    .from(streamChannels)
+    .where(eq(streamChannels.organizationId, organizationId));
   if (channels.length === 0) return [];
   const channelById = new Map(channels.map((c) => [c.id, c.name]));
 
@@ -70,11 +81,18 @@ export async function listOrganizationStreamLinks(game: GameSlug, organizationId
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
     .innerJoin(stages, eq(stages.id, stageContainers.stageId))
     .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
-    .where(inArray(matchStreams.streamChannelId, channels.map((c) => c.id)))
+    .where(
+      inArray(
+        matchStreams.streamChannelId,
+        channels.map((c) => c.id),
+      ),
+    )
     .orderBy(desc(matches.id));
 
   const entrantIds = [...new Set(links.flatMap((l) => [l.entrantAId, l.entrantBId]).filter((id): id is number => id !== null))];
-  const entrantRows = entrantIds.length ? await db.select({ id: entrants.id, displayName: entrants.displayName }).from(entrants).where(inArray(entrants.id, entrantIds)) : [];
+  const entrantRows = entrantIds.length
+    ? await db.select({ id: entrants.id, displayName: entrants.displayName }).from(entrants).where(inArray(entrants.id, entrantIds))
+    : [];
   const entrantById = new Map(entrantRows.map((e) => [e.id, e.displayName]));
 
   return links.map((l) => {

@@ -38,5 +38,16 @@ export default async function DashboardAuthorEditNewsPage({ params }: { params: 
 
   const messages = await listDashboardNewsMessages(game, article.id);
 
-  return <NewsEditorForm organizationId={null} article={article} messages={messages} languages={languages} canEdit canPublish canDelete listHref="/dashboard/author" />;
+  return (
+    <NewsEditorForm
+      organizationId={null}
+      article={article}
+      messages={messages}
+      languages={languages}
+      canEdit
+      canPublish
+      canDelete
+      listHref="/dashboard/author"
+    />
+  );
 }

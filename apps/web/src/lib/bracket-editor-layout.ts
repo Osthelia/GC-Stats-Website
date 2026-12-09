@@ -47,6 +47,25 @@ export interface EditorLayoutResult {
   totalHeight: number;
 }
 
+/** Row of each match of one round: pinned matches keep theirs, the others fill the free rows by id. */
+export function roundRows(roundMatches: Pick<EditorLayoutMatchInput, "id" | "displayOrder">[]): Map<string, number> {
+  const rows = new Map<string, number>();
+  const usedRows = new Set<number>();
+  for (const m of roundMatches) {
+    if (m.displayOrder === undefined || m.displayOrder === null) continue;
+    rows.set(m.id, m.displayOrder);
+    usedRows.add(m.displayOrder);
+  }
+  let nextRow = 0;
+  const auto = roundMatches.filter((m) => !rows.has(m.id)).sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+  for (const m of auto) {
+    while (usedRows.has(nextRow)) nextRow++;
+    rows.set(m.id, nextRow);
+    usedRows.add(nextRow);
+  }
+  return rows;
+}
+
 export function layoutEditorGrid(matches: EditorLayoutMatchInput[], containerOrder: string[], opts: EditorLayoutOptions): EditorLayoutResult {
   const { columnWidth, rowHeight, laneGap, headerHeight } = opts;
 
@@ -79,23 +98,7 @@ export function layoutEditorGrid(matches: EditorLayoutMatchInput[], containerOrd
     let maxRows = 0;
     for (const round of rounds) {
       const roundMatches = byRound.get(round)!;
-      const explicit = roundMatches.filter((m) => m.displayOrder !== undefined && m.displayOrder !== null);
-      const auto = roundMatches
-        .filter((m) => m.displayOrder === undefined || m.displayOrder === null)
-        .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
-
-      const rowByMatchId = new Map<string, number>();
-      const usedRows = new Set<number>();
-      for (const m of explicit) {
-        rowByMatchId.set(m.id, m.displayOrder as number);
-        usedRows.add(m.displayOrder as number);
-      }
-      let nextRow = 0;
-      for (const m of auto) {
-        while (usedRows.has(nextRow)) nextRow++;
-        rowByMatchId.set(m.id, nextRow);
-        usedRows.add(nextRow);
-      }
+      const rowByMatchId = roundRows(roundMatches);
 
       let maxRowThisRound = 0;
       for (const m of roundMatches) {
@@ -127,7 +130,7 @@ export function snapToGrid(
   y: number,
   containerId: string,
   layout: Pick<EditorLayoutResult, "laneOffsetY">,
-  opts: EditorLayoutOptions
+  opts: EditorLayoutOptions,
 ): { x: number; y: number; round: number } {
   const laneBaseY = layout.laneOffsetY.get(containerId) ?? 0;
   const round = Math.max(1, Math.round(x / opts.columnWidth) + 1);

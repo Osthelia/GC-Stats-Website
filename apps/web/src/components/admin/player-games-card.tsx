@@ -55,7 +55,9 @@ export function PlayerGamesCard({ playerId, currentGame, games, canAdd }: { play
             <div key={game} className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 flex-col">
                 <span className="truncate text-sm font-medium">{GAME_INFO[game].name}</span>
-                <span className="text-xs text-muted-foreground">{game === currentGame ? t("gameCurrent") : hasProfile ? t("gameHasProfile") : t("gameNoProfile")}</span>
+                <span className="text-xs text-muted-foreground">
+                  {game === currentGame ? t("gameCurrent") : hasProfile ? t("gameHasProfile") : t("gameNoProfile")}
+                </span>
               </div>
               {hasProfile && game !== currentGame && (
                 <Button variant="outline" size="sm" render={<Link href={withGame(`/admin/players/${playerId}`, game)} />}>

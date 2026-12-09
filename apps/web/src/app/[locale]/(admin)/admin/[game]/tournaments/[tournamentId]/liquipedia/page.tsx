@@ -41,7 +41,11 @@ export default async function AdminTournamentLiquipediaPage({ params }: { params
   const tournament = await getAdminTournament(game, id);
   if (!tournament) notFound();
 
-  const [stages, people, brackets] = await Promise.all([getTournamentLiquipediaStages(game, id), getTournamentLiquipediaPeople(game, id), getTournamentLiquipediaBrackets(game, id)]);
+  const [stages, people, brackets] = await Promise.all([
+    getTournamentLiquipediaStages(game, id),
+    getTournamentLiquipediaPeople(game, id),
+    getTournamentLiquipediaBrackets(game, id),
+  ]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -56,7 +60,13 @@ export default async function AdminTournamentLiquipediaPage({ params }: { params
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <TournamentLiquipediaSections tournamentId={id} stages={stages} people={people} brackets={brackets} canManage={hasAccess(access, PERMISSIONS.tournamentsManage)} />
+      <TournamentLiquipediaSections
+        tournamentId={id}
+        stages={stages}
+        people={people}
+        brackets={brackets}
+        canManage={hasAccess(access, PERMISSIONS.tournamentsManage)}
+      />
     </div>
   );
 }

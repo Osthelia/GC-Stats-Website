@@ -5,7 +5,23 @@ import type { ChampionStatRow, LeagueStatRow } from "./stats-aggregate";
 const leagueRow = (totals: Partial<LeagueStatRow["totals"]>, mapsPlayed: number): LeagueStatRow => ({
   groupKey: "1",
   mapsPlayed,
-  totals: { statGames: 0, wins: 0, kills: 0, deaths: 0, assists: 0, teamKills: 0, cs: 0, gold: 0, damage: 0, vision: 0, minutes: 0, goldMinutes: 0, damageMinutes: 0, visionMinutes: 0, ...totals },
+  totals: {
+    statGames: 0,
+    wins: 0,
+    kills: 0,
+    deaths: 0,
+    assists: 0,
+    teamKills: 0,
+    cs: 0,
+    gold: 0,
+    damage: 0,
+    vision: 0,
+    minutes: 0,
+    goldMinutes: 0,
+    damageMinutes: 0,
+    visionMinutes: 0,
+    ...totals,
+  },
   averages: { goldDiff10: NaN, goldDiff15: NaN, xpDiff10: NaN, xpDiff15: NaN, csDiff10: NaN, csDiff15: NaN },
 });
 const leagueValue = (key: string, row: LeagueStatRow) => LEAGUE_STAT_COLUMNS.find((c) => c.key === key)!.value(row, "avg");

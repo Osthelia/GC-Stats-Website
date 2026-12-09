@@ -12,10 +12,7 @@
 export type VetoSide = "atk" | "def";
 export type VetoActor = "first" | "second";
 
-export type VetoStep =
-  | { kind: "ban"; actor: VetoActor }
-  | { kind: "pick"; actor: VetoActor }
-  | { kind: "side"; actor: VetoActor; mapIndex: number };
+export type VetoStep = { kind: "ban"; actor: VetoActor } | { kind: "pick"; actor: VetoActor } | { kind: "side"; actor: VetoActor; mapIndex: number };
 
 /** One recorded veto row, in order. A decider has `type: "decider"`. */
 export type VetoRecord = {

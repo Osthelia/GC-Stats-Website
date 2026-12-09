@@ -44,7 +44,19 @@ function filterStreamsByLocale(streams: MatchStream[], locale: string): MatchStr
   return matching.length > 0 ? matching : streams;
 }
 
-export async function MatchMedia({ streams: allStreams, vods, povs, isCompleted, game }: { streams: MatchStream[]; vods: MatchVod[]; povs: MatchPlayerPov[]; isCompleted: boolean; game: GameSlug }) {
+export async function MatchMedia({
+  streams: allStreams,
+  vods,
+  povs,
+  isCompleted,
+  game,
+}: {
+  streams: MatchStream[];
+  vods: MatchVod[];
+  povs: MatchPlayerPov[];
+  isCompleted: boolean;
+  game: GameSlug;
+}) {
   const [t, locale] = await Promise.all([getTranslations("matchPage"), getLocale()]);
   const streams = filterStreamsByLocale(allStreams, locale);
   const primaryCount = isCompleted ? vods.length : streams.length;
@@ -72,7 +84,11 @@ export async function MatchMedia({ streams: allStreams, vods, povs, isCompleted,
                     <a key={s.id} href={s.url} target="_blank" rel="noreferrer noopener" className={linkClassName}>
                       <Icon className="h-3.5 w-3.5 flex-none text-neutral-400" />
                       {s.name}
-                      {s.type === "watchparty" && <span className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-widest text-neutral-400 uppercase">{t("watchparty")}</span>}
+                      {s.type === "watchparty" && (
+                        <span className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-widest text-neutral-400 uppercase">
+                          {t("watchparty")}
+                        </span>
+                      )}
                       <LanguageFlag code={s.languageCode} />
                     </a>
                   );

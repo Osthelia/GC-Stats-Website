@@ -61,7 +61,11 @@ export function AddGameProfileBanner({ personId, segment }: { personId: number; 
   return (
     <div className="mx-auto flex max-w-[1400px] flex-col gap-3 px-6 pt-6">
       {missing.map((game) => (
-        <div key={game} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-800 px-5 py-4" style={{ background: "var(--gcs-surface-3)" }}>
+        <div
+          key={game}
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-800 px-5 py-4"
+          style={{ background: "var(--gcs-surface-3)" }}
+        >
           <div className="min-w-0">
             <p className="text-[14.5px] font-semibold text-neutral-50">{t("title", { game: GAME_INFO[game].name })}</p>
             <p className="text-[13px] text-neutral-400">{t("description", { game: GAME_INFO[game].name })}</p>
@@ -73,7 +77,11 @@ export function AddGameProfileBanner({ personId, segment }: { personId: number; 
         </div>
       ))}
       {added.map((game) => (
-        <div key={game} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-800 px-5 py-4" style={{ background: "var(--gcs-surface-3)" }}>
+        <div
+          key={game}
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-800 px-5 py-4"
+          style={{ background: "var(--gcs-surface-3)" }}
+        >
           <p className="text-[14.5px] text-neutral-200">{t("done", { game: GAME_INFO[game].name })}</p>
           <Button variant="outline" render={<Link href={withGame(`/player/${segment}`, game)} />}>
             {t("open", { game: GAME_INFO[game].name })}

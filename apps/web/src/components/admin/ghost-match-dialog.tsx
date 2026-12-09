@@ -88,7 +88,14 @@ function PlayerSlots({
                 />
               </div>
               {slot.person && (
-                <Button type="button" variant="ghost" size="icon-sm" onClick={() => update(i, { person: null, handle: "" })} aria-label={t("clear")} disabled={disabled}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={() => update(i, { person: null, handle: "" })}
+                  aria-label={t("clear")}
+                  disabled={disabled}
+                >
                   <XIcon />
                 </Button>
               )}
@@ -184,7 +191,8 @@ export function GhostMatchDialog() {
     });
   }
 
-  const err = (field: Exclude<keyof GhostMatchFieldErrors, "gcPlayers" | "opponentPlayers">) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
+  const err = (field: Exclude<keyof GhostMatchFieldErrors, "gcPlayers" | "opponentPlayers">) =>
+    fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined;
 
   return (
     <>
@@ -208,16 +216,31 @@ export function GhostMatchDialog() {
           <div className="flex flex-col gap-4 py-2">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FormField label={t("fieldTournament")} htmlFor="ghost-tournament" required error={err("tournamentName")} hint={t("fieldTournamentHint")}>
-                <Input id="ghost-tournament" value={tournamentName} onChange={(e) => setTournamentName(e.target.value)} aria-invalid={!!fieldErrors.tournamentName} />
+                <Input
+                  id="ghost-tournament"
+                  value={tournamentName}
+                  onChange={(e) => setTournamentName(e.target.value)}
+                  aria-invalid={!!fieldErrors.tournamentName}
+                />
               </FormField>
               <FormField label={t("fieldStage")} htmlFor="ghost-stage" required error={err("stageName")}>
-                <Input id="ghost-stage" value={stageName} onChange={(e) => setStageName(e.target.value)} placeholder={t("fieldStagePlaceholder")} aria-invalid={!!fieldErrors.stageName} />
+                <Input
+                  id="ghost-stage"
+                  value={stageName}
+                  onChange={(e) => setStageName(e.target.value)}
+                  placeholder={t("fieldStagePlaceholder")}
+                  aria-invalid={!!fieldErrors.stageName}
+                />
               </FormField>
               <FormField label={t("fieldScheduledAt")} htmlFor="ghost-scheduled-at" required error={err("scheduledAt")}>
                 <DateTimeInput id="ghost-scheduled-at" value={scheduledAt} onChange={setScheduledAt} aria-invalid={!!fieldErrors.scheduledAt} />
               </FormField>
               <FormField label={t("fieldBestOf")} htmlFor="ghost-best-of" required error={err("bestOf")}>
-                <Select items={Object.fromEntries(GHOST_MATCH_BEST_OF_VALUES.map((v) => [v, `BO${v}`]))} value={bestOf} onValueChange={(v) => v && setBestOf(v)}>
+                <Select
+                  items={Object.fromEntries(GHOST_MATCH_BEST_OF_VALUES.map((v) => [v, `BO${v}`]))}
+                  value={bestOf}
+                  onValueChange={(v) => v && setBestOf(v)}
+                >
                   <SelectTrigger id="ghost-best-of" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
@@ -234,7 +257,13 @@ export function GhostMatchDialog() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FormField label={t("fieldGcTeam")} htmlFor="ghost-gc-team" required error={err("gcTeamId")}>
-                <TeamPicker value={gcTeam} onChange={pickGcTeam} placeholder={t("teamPickPlaceholder")} searchPlaceholder={t("searchPlaceholder")} noResultsLabel={t("noResults")} />
+                <TeamPicker
+                  value={gcTeam}
+                  onChange={pickGcTeam}
+                  placeholder={t("teamPickPlaceholder")}
+                  searchPlaceholder={t("searchPlaceholder")}
+                  noResultsLabel={t("noResults")}
+                />
               </FormField>
               <FormField label={t("fieldOpponent")} htmlFor="ghost-opponent-name" required error={err("opponent")}>
                 <div className="flex items-center gap-1">

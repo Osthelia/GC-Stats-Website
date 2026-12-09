@@ -67,9 +67,7 @@ export async function TeamRoster({ members }: { members: TeamRosterMember[] }) {
     <div>
       <div className="mb-3 flex items-baseline gap-2">
         <h2 className="text-[13px] font-extrabold tracking-[0.13em] text-neutral-50 uppercase">{t("currentRoster")}</h2>
-        {members.length > 0 && (
-          <span className="font-mono text-[11px] text-neutral-600">{t("rosterCount", { players, staff })}</span>
-        )}
+        {members.length > 0 && <span className="font-mono text-[11px] text-neutral-600">{t("rosterCount", { players, staff })}</span>}
       </div>
 
       {sorted.length === 0 ? (
@@ -125,7 +123,9 @@ export async function TeamRoster({ members }: { members: TeamRosterMember[] }) {
                       >
                         {t.has(`role.${role}` as "role.player") ? t(`role.${role}` as "role.player", { pronouns: m.pronouns ?? 2 }) : role}
                       </span>
-                      <span className="truncate font-mono text-[9px] font-bold text-neutral-500 uppercase tracking-widest">{displayMonthYear(m.since, t("unknownDate"))}</span>
+                      <span className="truncate font-mono text-[9px] font-bold text-neutral-500 uppercase tracking-widest">
+                        {displayMonthYear(m.since, t("unknownDate"))}
+                      </span>
                     </div>
                     {isInactive && (
                       <div className="mt-0.5 truncate font-mono text-[9px] font-bold text-neutral-600 uppercase tracking-widest">

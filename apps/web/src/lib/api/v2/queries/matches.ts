@@ -11,7 +11,7 @@
 
 import { and, desc, eq, gte, lt, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
 import { exclusiveUpperBound } from "../../v1/params";
 import { toApiTeamFromJoined } from "../../v1/entities";
@@ -112,7 +112,10 @@ export async function getMatchesV2(game: GameSlug, filter: MatchesFilter): Promi
     .limit(filter.perPage)
     .offset((filter.page - 1) * filter.perPage);
 
-  const vetosByMatch = await buildVetosByMatch(game, rows.map((r) => r.id));
+  const vetosByMatch = await buildVetosByMatch(
+    game,
+    rows.map((r) => r.id),
+  );
 
   const data: ApiMatchListEntry[] = rows.map((row) => {
     const teamA = toApiTeamFromJoined(row.teamA);

@@ -16,16 +16,7 @@ import { CountryBadge, hasCountryFlag } from "@/components/team/country-badge";
 import { AchievementsList } from "@/components/site/achievements-list";
 import { abbreviateTournamentName } from "@/lib/home-data";
 import { slugify } from "@/lib/entity-id";
-import {
-  DiscordIcon,
-  TwitchIcon,
-  XIcon,
-  InstagramIcon,
-  YoutubeIcon,
-  TiktokIcon,
-  WebsiteIcon,
-  SOCIAL_BRAND_COLORS,
-} from "@/components/icons/brand-icons";
+import { DiscordIcon, TwitchIcon, XIcon, InstagramIcon, YoutubeIcon, TiktokIcon, WebsiteIcon, SOCIAL_BRAND_COLORS } from "@/components/icons/brand-icons";
 import { LiquipediaLinkPill } from "@/components/tournament/liquipedia-link-pill";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 import { HeaderUtilityBar } from "@/components/site/header-utility-bar";
@@ -34,10 +25,7 @@ import { AdminPanelLink } from "@/components/site/admin-panel-link";
 import { isViewerAdmin } from "@/lib/rbac";
 import { EntityTabBar } from "@/components/site/entity-tab-bar";
 
-const SOCIAL_ICONS: Record<
-  string,
-  (props: { className?: string }) => React.ReactNode
-> = {
+const SOCIAL_ICONS: Record<string, (props: { className?: string }) => React.ReactNode> = {
   twitter: XIcon,
   x: XIcon,
   twitch: TwitchIcon,
@@ -106,10 +94,7 @@ export async function TeamHeader({
   };
 
   return (
-    <div
-      className="gcs-profile-header relative overflow-hidden border-b border-neutral-800"
-      style={{ background: "var(--gcs-surface-3)" }}
-    >
+    <div className="gcs-profile-header relative overflow-hidden border-b border-neutral-800" style={{ background: "var(--gcs-surface-3)" }}>
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -119,26 +104,12 @@ export async function TeamHeader({
 
       <HeaderUtilityBar>
         <ShareMenuButton calendarPath={`/api/calendar/team/${team.id}.ics`} />
-        {isAdmin && (
-          <AdminPanelLink
-            href={`/admin/teams/${team.id}`}
-            label={tNav("adminPanel")}
-          />
-        )}
+        {isAdmin && <AdminPanelLink href={`/admin/teams/${team.id}`} label={tNav("adminPanel")} />}
         <Link
           href={`/team/${segment}/suggest-edit`}
           className="flex items-center gap-1.5 rounded-lg border border-neutral-800 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-neutral-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#5c4c22] hover:text-[#e4ae22] active:scale-[0.97]"
         >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
           </svg>
           {t("suggestEdit")}
@@ -167,9 +138,7 @@ export async function TeamHeader({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <span className="text-[40px] font-black text-neutral-600">
-                {(team.shortName ?? team.name).charAt(0).toUpperCase()}
-              </span>
+              <span className="text-[40px] font-black text-neutral-600">{(team.shortName ?? team.name).charAt(0).toUpperCase()}</span>
             )}
           </div>
 
@@ -187,40 +156,20 @@ export async function TeamHeader({
                   {team.shortName}
                 </span>
               )}
-              {(hasCountryFlag(team.countryCode) ||
-                hasCountryFlag(team.secondaryCountryCode)) && (
-                <CountryBadge
-                  code={team.countryCode}
-                  secondaryCode={team.secondaryCountryCode}
-                  size={26}
-                />
+              {(hasCountryFlag(team.countryCode) || hasCountryFlag(team.secondaryCountryCode)) && (
+                <CountryBadge code={team.countryCode} secondaryCode={team.secondaryCountryCode} size={26} />
               )}
             </div>
 
             <div className="flex items-baseline gap-2">
-              <h1 className="text-[46px] leading-none font-black tracking-tight text-[var(--gcs-text)]">
-                {team.name}
-              </h1>
-              {!team.isActive && (
-                <span className="text-xs font-medium text-neutral-500">
-                  {t("inactive")}
-                </span>
-              )}
+              <h1 className="text-[46px] leading-none font-black tracking-tight text-[var(--gcs-text)]">{team.name}</h1>
+              {!team.isActive && <span className="text-xs font-medium text-neutral-500">{t("inactive")}</span>}
             </div>
 
-            {team.bio && (
-              <p className="max-w-[1100px] text-[14.5px] leading-relaxed text-neutral-400">
-                {team.bio}
-              </p>
-            )}
+            {team.bio && <p className="max-w-[1100px] text-[14.5px] leading-relaxed text-neutral-400">{team.bio}</p>}
 
             <div className="flex flex-wrap gap-2 pb-1 pt-1">
-              {team.liquipediaLink && (
-                <LiquipediaLinkPill
-                  href={team.liquipediaLink}
-                  label={t("liquipedia")}
-                />
-              )}
+              {team.liquipediaLink && <LiquipediaLinkPill href={team.liquipediaLink} label={t("liquipedia")} />}
               {links.map((l) => {
                 const Icon = l.icon;
                 return (
@@ -246,22 +195,16 @@ export async function TeamHeader({
 
           <div className="flex w-full flex-none flex-col gap-2 sm:w-[300px]">
             <div className="flex items-baseline gap-2">
-              <span className="font-mono text-[10px] tracking-[0.12em] text-neutral-500 uppercase">
-                {t("achievements")}
-              </span>
+              <span className="font-mono text-[10px] tracking-[0.12em] text-neutral-500 uppercase">{t("achievements")}</span>
               {achievements.items.length > 0 && (
                 <span className="font-mono text-[10px] text-neutral-600">
-                  {achievements.titles} {t("titles").toLowerCase()} ·{" "}
-                  {achievements.podiums} {t("podiums").toLowerCase()}
+                  {achievements.titles} {t("titles").toLowerCase()} · {achievements.podiums} {t("podiums").toLowerCase()}
                 </span>
               )}
             </div>
 
             {achievements.items.length === 0 ? (
-              <div
-                className="rounded-lg border border-neutral-800 px-3 py-2.5 text-xs text-neutral-500"
-                style={{ background: "var(--gcs-surface-2)" }}
-              >
+              <div className="rounded-lg border border-neutral-800 px-3 py-2.5 text-xs text-neutral-500" style={{ background: "var(--gcs-surface-2)" }}>
                 {t("noTitle")}
               </div>
             ) : (

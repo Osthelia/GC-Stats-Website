@@ -13,7 +13,7 @@
 import { eq, inArray } from "drizzle-orm";
 // adminDb: these reads must see writes made moments earlier.
 import { adminDb as db } from "@gc-stats/db/client";
-import { gameTables, valorantTables } from "@gc-stats/db";
+import { gameTables, type valorantTables } from "@gc-stats/db";
 import { resolveMatchInGraph } from "@osthelia/bracket-engine";
 import { applyDownstreamPatches, hydrateOutgoingSubgraph, getMatch, type Tx } from "./repository";
 import { advanceSwissGroup, advanceRoundRobinGroup, type ResolvedGroupMatch } from "./group-progression";
@@ -103,7 +103,12 @@ export async function resolveMatch(game: GameSlug, input: ResolveMatchInput): Pr
     const [container] = await tx.select().from(stageContainers).where(eq(stageContainers.id, match.containerId));
     if (!container) throw new Error(`resolveMatch: container ${match.containerId} not found`);
 
-    await finishContainerAfterResult(game, tx, container, { containerId: container.id, round: match.round, winnerEntrantId: input.winnerId, loserEntrantId: loserId });
+    await finishContainerAfterResult(game, tx, container, {
+      containerId: container.id,
+      round: match.round,
+      winnerEntrantId: input.winnerId,
+      loserEntrantId: loserId,
+    });
   });
 }
 
@@ -126,17 +131,32 @@ export async function resolveDoubleForfeit(game: GameSlug, matchId: number): Pro
   const { outgoingEdges } = await hydrateOutgoingSubgraph(game, matchId);
   if (outgoingEdges.length > 0) throw new MatchResolutionValidationError({ score: "doubleForfeitHasNextMatch" });
   // A qualification rule on this match needs a winner or a loser, so it would never resolve.
-  const [qualification] = await db.select({ id: stageQualifications.id }).from(stageQualifications).where(eq(stageQualifications.sourceMatchId, matchId)).limit(1);
+  const [qualification] = await db
+    .select({ id: stageQualifications.id })
+    .from(stageQualifications)
+    .where(eq(stageQualifications.sourceMatchId, matchId))
+    .limit(1);
   if (qualification) throw new MatchResolutionValidationError({ score: "doubleForfeitHasNextMatch" });
 
   await db.transaction(async (tx) => {
     await tx.update(matches).set({ status: "completed", scoreA: -1, scoreB: -1, winnerId: null, isForfeit: true }).where(eq(matches.id, matchId));
-    await finishContainerAfterResult(game, tx, container, { containerId: container.id, round: match.round, winnerEntrantId: match.entrantAId!, loserEntrantId: match.entrantBId!, doubleForfeit: true });
+    await finishContainerAfterResult(game, tx, container, {
+      containerId: container.id,
+      round: match.round,
+      winnerEntrantId: match.entrantAId!,
+      loserEntrantId: match.entrantBId!,
+      doubleForfeit: true,
+    });
   });
 }
 
 /** After a result: the group's bookkeeping, then the container (and its stage) finished once nothing is left to play. */
-async function finishContainerAfterResult(game: GameSlug, tx: Tx, container: typeof valorantTables.stageContainers.$inferSelect, result: ResolvedGroupMatch): Promise<void> {
+async function finishContainerAfterResult(
+  game: GameSlug,
+  tx: Tx,
+  container: typeof valorantTables.stageContainers.$inferSelect,
+  result: ResolvedGroupMatch,
+): Promise<void> {
   if (await isContainerJustCompleted(game, tx, container, result)) {
     await completeContainer(game, tx, container);
   }
@@ -146,9 +166,10 @@ async function finishContainerAfterResult(game: GameSlug, tx: Tx, container: typ
 }
 
 async function isContainerJustCompleted(
-  game: GameSlug, tx: Tx,
+  game: GameSlug,
+  tx: Tx,
   container: typeof valorantTables.stageContainers.$inferSelect,
-  result: ResolvedGroupMatch
+  result: ResolvedGroupMatch,
 ): Promise<boolean> {
   if (container.containerType === "group") {
     const config = parseGroupConfig(container.config);
@@ -186,14 +207,30 @@ async function completeStageScopedGroups(game: GameSlug, tx: Tx, stageId: number
   if (pending.length === 0) return;
 
   const [stageMatches, pinnedRows] = await Promise.all([
-    tx.select({ containerId: matches.containerId, entrantAId: matches.entrantAId, entrantBId: matches.entrantBId, status: matches.status }).from(matches).where(inArray(matches.containerId, containers.filter(countsForStageScope).map((c) => c.id))),
-    tx.select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId }).from(groupEntries).where(inArray(groupEntries.containerId, pending.map((c) => c.id))),
+    tx
+      .select({ containerId: matches.containerId, entrantAId: matches.entrantAId, entrantBId: matches.entrantBId, status: matches.status })
+      .from(matches)
+      .where(
+        inArray(
+          matches.containerId,
+          containers.filter(countsForStageScope).map((c) => c.id),
+        ),
+      ),
+    tx
+      .select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId })
+      .from(groupEntries)
+      .where(
+        inArray(
+          groupEntries.containerId,
+          pending.map((c) => c.id),
+        ),
+      ),
   ]);
 
   for (const group of pending) {
     const pinned = new Set(pinnedRows.filter((r) => r.containerId === group.id).map((r) => r.entrantId));
     const counted = stageMatches.filter(
-      (m) => m.containerId === group.id || (m.entrantAId !== null && pinned.has(m.entrantAId)) || (m.entrantBId !== null && pinned.has(m.entrantBId))
+      (m) => m.containerId === group.id || (m.entrantAId !== null && pinned.has(m.entrantAId)) || (m.entrantBId !== null && pinned.has(m.entrantBId)),
     );
     if (counted.length > 0 && counted.every((m) => m.status === "completed")) {
       await completeContainer(game, tx, group);

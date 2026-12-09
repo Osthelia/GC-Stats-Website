@@ -130,7 +130,9 @@ export function MatchPosterDialog({ matchId, open, onOpenChange }: { matchId: nu
       ? []
       : state.data.games
         ? state.data.games.filter((g) => g.isCompleted).map((g) => ({ id: g.id, label: tMatch("gameTab", { order: g.order }) }))
-        : state.data.maps.filter((m) => m.isCompleted && m.teamAScore != null && m.teamBScore != null && !(m.teamAScore === -1 && m.teamBScore === -1)).map((m) => ({ id: m.id, label: m.mapName }));
+        : state.data.maps
+            .filter((m) => m.isCompleted && m.teamAScore != null && m.teamBScore != null && !(m.teamAScore === -1 && m.teamBScore === -1))
+            .map((m) => ({ id: m.id, label: m.mapName }));
   const url = typeof window === "undefined" ? "" : `${window.location.host}/${game}/match/${matchId}`;
 
   return (
@@ -143,18 +145,39 @@ export function MatchPosterDialog({ matchId, open, onOpenChange }: { matchId: nu
 
         {choices.length > 0 && (
           <div className="flex flex-wrap gap-2" role="tablist" aria-label={tMatch("maps")}>
-            <button type="button" role="tab" aria-selected={mapId == null} onClick={() => setMapId(null)} className={`${PILL_BASE} ${mapId == null ? PILL_ACTIVE : PILL_IDLE}`}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mapId == null}
+              onClick={() => setMapId(null)}
+              className={`${PILL_BASE} ${mapId == null ? PILL_ACTIVE : PILL_IDLE}`}
+            >
               {state.status === "ready" && state.data.games ? tMatch("allGames") : tMatch("allMaps")}
             </button>
             {choices.map((c) => (
-              <button key={c.id} type="button" role="tab" aria-selected={mapId === c.id} onClick={() => setMapId(c.id)} className={`${PILL_BASE} ${mapId === c.id ? PILL_ACTIVE : PILL_IDLE}`}>
+              <button
+                key={c.id}
+                type="button"
+                role="tab"
+                aria-selected={mapId === c.id}
+                onClick={() => setMapId(c.id)}
+                className={`${PILL_BASE} ${mapId === c.id ? PILL_ACTIVE : PILL_IDLE}`}
+              >
                 {c.label}
               </button>
             ))}
           </div>
         )}
 
-        <div ref={frameCallback} className="relative w-full overflow-hidden rounded-xl border border-neutral-800" style={{ background: "var(--gcs-surface-2)", height: ready && posterHeight > 0 ? posterHeight * scale : undefined, minHeight: ready ? undefined : 240 }}>
+        <div
+          ref={frameCallback}
+          className="relative w-full overflow-hidden rounded-xl border border-neutral-800"
+          style={{
+            background: "var(--gcs-surface-2)",
+            height: ready && posterHeight > 0 ? posterHeight * scale : undefined,
+            minHeight: ready ? undefined : 240,
+          }}
+        >
           {state.status === "ready" && scale > 0 && (
             <div style={{ width: POSTER_WIDTH, transform: `scale(${scale})`, transformOrigin: "top left" }}>
               <div ref={posterRef} style={{ width: POSTER_WIDTH }}>
@@ -189,25 +212,25 @@ export function MatchPosterDialog({ matchId, open, onOpenChange }: { matchId: nu
             {t("watermark")}
           </label>
           <div className="flex items-center gap-3">
-          {exportFailed && <span className="text-xs text-red-400">{t(exportFailed === "copy" ? "copyError" : "exportError")}</span>}
-          <button
-            type="button"
-            onClick={copy}
-            disabled={state.status !== "ready" || exporting}
-            className="flex items-center gap-2 rounded-lg border border-neutral-700 bg-white/5 px-4 py-2 text-xs font-black tracking-widest text-neutral-200 uppercase transition-all duration-200 hover:-translate-y-0.5 hover:border-neutral-500 hover:text-white active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50"
-          >
-            {copied ? <CheckIcon className="h-3.5 w-3.5 text-emerald-400" /> : <CopyIcon className="h-3.5 w-3.5" />}
-            {copied ? t("copied") : t("copy")}
-          </button>
-          <button
-            type="button"
-            onClick={download}
-            disabled={state.status !== "ready" || exporting}
-            className="flex items-center gap-2 rounded-lg bg-[#e4ae22] px-4 py-2 text-xs font-black tracking-widest text-black uppercase transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50"
-          >
-            {exporting ? <Loader2Icon className="h-3.5 w-3.5 animate-spin" /> : <DownloadIcon className="h-3.5 w-3.5" />}
-            {exporting ? t("exporting") : t("download")}
-          </button>
+            {exportFailed && <span className="text-xs text-red-400">{t(exportFailed === "copy" ? "copyError" : "exportError")}</span>}
+            <button
+              type="button"
+              onClick={copy}
+              disabled={state.status !== "ready" || exporting}
+              className="flex items-center gap-2 rounded-lg border border-neutral-700 bg-white/5 px-4 py-2 text-xs font-black tracking-widest text-neutral-200 uppercase transition-all duration-200 hover:-translate-y-0.5 hover:border-neutral-500 hover:text-white active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50"
+            >
+              {copied ? <CheckIcon className="h-3.5 w-3.5 text-emerald-400" /> : <CopyIcon className="h-3.5 w-3.5" />}
+              {copied ? t("copied") : t("copy")}
+            </button>
+            <button
+              type="button"
+              onClick={download}
+              disabled={state.status !== "ready" || exporting}
+              className="flex items-center gap-2 rounded-lg bg-[#e4ae22] px-4 py-2 text-xs font-black tracking-widest text-black uppercase transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50"
+            >
+              {exporting ? <Loader2Icon className="h-3.5 w-3.5 animate-spin" /> : <DownloadIcon className="h-3.5 w-3.5" />}
+              {exporting ? t("exporting") : t("download")}
+            </button>
           </div>
         </div>
       </DialogContent>

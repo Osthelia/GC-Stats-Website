@@ -37,16 +37,45 @@ function permissionFor(entityType: LogoEntityType): string {
 }
 
 /** Logo edits are logged on the entity that owns the logo (news authors are not tracked). */
-async function logLogoChange(client: ActivityLogClient, game: GameSlug, entityType: LogoEntityType, entityId: number, actorUserId: string, action: "Added" | "Updated" | "Deleted", logoId: string): Promise<void> {
-  const subject: ActivitySubject | null = entityType === "team" ? "team" : entityType === "person" ? "player" : entityType === "organization" ? "organization" : entityType === "tournament" ? "tournament" : null;
+async function logLogoChange(
+  client: ActivityLogClient,
+  game: GameSlug,
+  entityType: LogoEntityType,
+  entityId: number,
+  actorUserId: string,
+  action: "Added" | "Updated" | "Deleted",
+  logoId: string,
+): Promise<void> {
+  const subject: ActivitySubject | null =
+    entityType === "team"
+      ? "team"
+      : entityType === "person"
+        ? "player"
+        : entityType === "organization"
+          ? "organization"
+          : entityType === "tournament"
+            ? "tournament"
+            : null;
   if (!subject) return;
-  await logActivity({ game, subject, subjectId: entityId, event: "updated", description: `${action} logo of ${subject} #${entityId}`, actorUserId, properties: { section: "logo", logoId } }, client);
+  await logActivity(
+    {
+      game,
+      subject,
+      subjectId: entityId,
+      event: "updated",
+      description: `${action} logo of ${subject} #${entityId}`,
+      actorUserId,
+      properties: { section: "logo", logoId },
+    },
+    client,
+  );
 }
 
 async function entityExists(game: GameSlug, entityType: LogoEntityType, entityId: number): Promise<boolean> {
   const { people, teams, tournaments } = gameTables(game);
   if (entityType === "team") return (await db.select({ id: teams.id }).from(teams).where(eq(teams.id, entityId)).limit(1)).length > 0;
-  if (entityType === "organization") return (await db.select({ id: organizations.id }).from(organizations).where(eq(organizations.id, entityId)).limit(1)).length > 0;
+  if (entityType === "organization")
+    return (await db.select({ id: organizations.id }).from(organizations).where(eq(organizations.id, entityId)).limit(1)).length > 0;
   if (entityType === "tournament") return (await db.select({ id: tournaments.id }).from(tournaments).where(eq(tournaments.id, entityId)).limit(1)).length > 0;
   return (await db.select({ id: people.id }).from(people).where(eq(people.id, entityId)).limit(1)).length > 0;
 }
@@ -114,11 +143,14 @@ export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityTyp
               logoGameClause(entityType, game),
               eq(logos.entityId, entityId),
               theme ? eq(logos.theme, theme) : isNull(logos.theme),
-              sql`${logos.period} @> CURRENT_TIMESTAMP`
-            )
+              sql`${logos.period} @> CURRENT_TIMESTAMP`,
+            ),
           );
         for (const row of openElsewhere) {
-          await tx.update(logos).set({ period: closeRange(row.period, from) }).where(eq(logos.id, row.id));
+          await tx
+            .update(logos)
+            .set({ period: closeRange(row.period, from) })
+            .where(eq(logos.id, row.id));
         }
       }
 
@@ -154,7 +186,8 @@ export async function updateEntityLogo(game: GameSlug, entityType: LogoEntityTyp
     .where(and(eq(logos.id, logoId), eq(logos.entityType, entityType), logoGameClause(entityType, game)))
     .limit(1);
   // A person's photo is shared by every game, editing it takes a profile in the game the actor manages.
-  if (!existing || (entityType === "person" && !(await entityExists(game, entityType, existing.entityId)))) return { ok: false, fieldErrors: { file: "notFound" } };
+  if (!existing || (entityType === "person" && !(await entityExists(game, entityType, existing.entityId))))
+    return { ok: false, fieldErrors: { file: "notFound" } };
 
   const fieldErrors: UpdateLogoFieldErrors = {};
 
@@ -207,11 +240,14 @@ export async function updateEntityLogo(game: GameSlug, entityType: LogoEntityTyp
             eq(logos.entityId, existing.entityId),
             theme ? eq(logos.theme, theme) : isNull(logos.theme),
             ne(logos.id, logoId),
-            sql`${logos.period} @> CURRENT_TIMESTAMP`
-          )
+            sql`${logos.period} @> CURRENT_TIMESTAMP`,
+          ),
         );
       for (const row of openElsewhere) {
-        await tx.update(logos).set({ period: closeRange(row.period, from) }).where(eq(logos.id, row.id));
+        await tx
+          .update(logos)
+          .set({ period: closeRange(row.period, from) })
+          .where(eq(logos.id, row.id));
       }
     }
 

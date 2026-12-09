@@ -16,7 +16,11 @@ const WINDOW_MS = 60_000;
  * limit of /admin/settings, shared by every public key of the same account. `cost` lets a heavier endpoint
  * (teams/players = 10) consume more of the window per call. Returns true when the call is allowed.
  */
-export async function checkRateLimit(key: Pick<ResolvedApiKey, "id" | "kind" | "rateLimit" | "userId">, publicRatePerSecond: number, cost = 1): Promise<boolean> {
+export async function checkRateLimit(
+  key: Pick<ResolvedApiKey, "id" | "kind" | "rateLimit" | "userId">,
+  publicRatePerSecond: number,
+  cost = 1,
+): Promise<boolean> {
   if (key.kind === "public") return checkKeyedRateLimit(`apikey:public:user:${key.userId ?? `key${key.id}`}`, PUBLIC_API_WINDOW_MS, publicRatePerSecond, cost);
   if (key.rateLimit == null) return true;
   return checkKeyedRateLimit(`apikey:${key.id}`, WINDOW_MS, key.rateLimit, cost);

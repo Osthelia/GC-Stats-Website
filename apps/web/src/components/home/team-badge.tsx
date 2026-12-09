@@ -15,7 +15,19 @@ import { useGame } from "@/lib/use-game";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 
 /** `sizeClassName` replaces the fixed `size` box (responsive sizes); `size` stays the image's intrinsic size. */
-export function TeamBadge({ tag, size = 30, logoUrl, logoUrlLight, sizeClassName }: { tag: string; size?: number; logoUrl?: string | null; logoUrlLight?: string | null; sizeClassName?: string }) {
+export function TeamBadge({
+  tag,
+  size = 30,
+  logoUrl,
+  logoUrlLight,
+  sizeClassName,
+}: {
+  tag: string;
+  size?: number;
+  logoUrl?: string | null;
+  logoUrlLight?: string | null;
+  sizeClassName?: string;
+}) {
   const defaults = defaultTeamLogos(useGame());
   const dark = logoUrl ?? defaults.dark;
   const light = logoUrlLight ?? logoUrl ?? defaults.light;

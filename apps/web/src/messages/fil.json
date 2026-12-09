@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Magbigay ng donasyon",
-      "body": "Ang minsanan o paulit-ulit na donasyon sa Ko-fi ay tumutulong sa aming bayaran ang hosting at ang oras na iginugugol sa proyekto, nang hindi naglalagay ng anuman sa likod ng paywall.",
-      "cta": "Suportahan kami sa Ko-fi"
+      "body": "Ang minsanan o paulit-ulit na donasyon ay tumutulong sa aming bayaran ang hosting at ang oras na iginugugol sa proyekto, nang hindi naglalagay ng anuman sa likod ng paywall."
     },
     "contact": {
       "title": "Makipag-ugnayan",
@@ -1231,26 +1230,15 @@
           },
           "security": {
             "label": "Seguridad",
-            "items": [
-              "Two-factor authentication (secret at recovery codes, naka-encrypt)",
-              "Mga passkey, ang public key lang ang iniingatan"
-            ]
+            "items": ["Two-factor authentication (secret at recovery codes, naka-encrypt)", "Mga passkey, ang public key lang ang iniingatan"]
           },
           "linked": {
             "label": "Mga naka-link na account",
-            "items": [
-              "ID sa Discord, Twitch o Twitter/X",
-              "Pangalan at avatar sa platform na iyon",
-              "Mga login token, ginagamit lang para mag-sign in ka"
-            ]
+            "items": ["ID sa Discord, Twitch o Twitter/X", "Pangalan at avatar sa platform na iyon", "Mga login token, ginagamit lang para mag-sign in ka"]
           },
           "developers": {
             "label": "Mga developer",
-            "items": [
-              "Mga API key",
-              "Mga OAuth application at mga pahintulot na ibinigay mo",
-              "Kasaysayan ng mga tawag sa API"
-            ]
+            "items": ["Mga API key", "Mga OAuth application at mga pahintulot na ibinigay mo", "Kasaysayan ng mga tawag sa API"]
           }
         },
         "source": "Ikaw, sa pag-sign up at sa iyong settings. Ang mga naka-link na account ay ipinapadala ng platform kapag ini link mo ang mga ito.",
@@ -1262,11 +1250,7 @@
         "groups": {
           "loginLog": {
             "label": "Kasaysayan ng login",
-            "items": [
-              "Mga login, bigong login at pagbabago sa seguridad",
-              "Petsa",
-              "IP address"
-            ]
+            "items": ["Mga login, bigong login at pagbabago sa seguridad", "Petsa", "IP address"]
           },
           "accessLogs": {
             "label": "Mga access log",
@@ -1289,10 +1273,7 @@
         "groups": {
           "requests": {
             "label": "Ang iyong mga request",
-            "items": [
-              "Mga mungkahing pagbabago at ang usapan tungkol dito kasama ang team",
-              "Mga report na ipinapadala mo"
-            ]
+            "items": ["Mga mungkahing pagbabago at ang usapan tungkol dito kasama ang team", "Mga report na ipinapadala mo"]
           },
           "moderation": {
             "label": "Moderation",
@@ -1312,28 +1293,15 @@
         "groups": {
           "identity": {
             "label": "Pagkakakilanlan",
-            "items": [
-              "Handle at mga dating handle",
-              "Pangalan at apelyido",
-              "Bansa",
-              "Pronouns",
-              "Petsa ng kapanganakan",
-              "Bio at socials"
-            ]
+            "items": ["Handle at mga dating handle", "Pangalan at apelyido", "Bansa", "Pronouns", "Petsa ng kapanganakan", "Bio at socials"]
           },
           "career": {
             "label": "Karera",
-            "items": [
-              "Mga team at papel",
-              "Mga torneo at laban na nilaro",
-              "Mga organisasyon at production credits"
-            ]
+            "items": ["Mga team at papel", "Mga torneo at laban na nilaro", "Mga organisasyon at production credits"]
           },
           "hidden": {
             "label": "Hindi kailanman ipinapakita",
-            "items": [
-              "Mga Riot account, ginagamit lang para i-link ang stats ng laban sa tamang profile"
-            ]
+            "items": ["Mga Riot account, ginagamit lang para i-link ang stats ng laban sa tamang profile"]
           }
         },
         "source": "Ang tao mismo o ang kanyang organisasyon, ang aming team mula sa mga pampublikong source (Liquipedia, opisyal na anunsyo), o ang komunidad sa pamamagitan ng mungkahing inaprubahan ng aming team. Galing ang mga Riot account sa opisyal na API ng Riot Games o sa Leaguepedia, o inilalagay ng aming team.",
@@ -1345,13 +1313,7 @@
         "groups": {
           "stats": {
             "label": "Para sa bawat nilarong Valorant match",
-            "items": [
-              "Mga agent na nilaro",
-              "Kills, deaths at assists",
-              "Damage",
-              "Ekonomiya at loadout",
-              "Mga posisyon sa mapa"
-            ]
+            "items": ["Mga agent na nilaro", "Kills, deaths at assists", "Damage", "Ekonomiya at loadout", "Mga posisyon sa mapa"]
           },
           "league": {
             "label": "Para sa bawat nilarong League of Legends game",
@@ -1374,11 +1336,7 @@
         "groups": {
           "content": {
             "label": "Ang ipinopost mo",
-            "items": [
-              "Mga mensahe sa forum",
-              "Mga reaksyon",
-              "Mga hula at grupo sa Pick'em"
-            ]
+            "items": ["Mga mensahe sa forum", "Mga reaksyon", "Mga hula at grupo sa Pick'em"]
           }
         },
         "source": "Ikaw.",
@@ -1842,6 +1800,22 @@
     "colChampion": "Champion",
     "allGames": "Lahat ng laro",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Mag-donate",
+    "title": "Suportahan ang Osthelia",
+    "lead": "Nananatiling libre at malaya ang Osthelia dahil sa iyo. Piliin ang platform na bagay sa iyo.",
+    "close": "Isara",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Donasyon sa asosasyon gamit ang platform na para sa mga asosasyon.",
+      "fee": "Walang bayad"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Minsanan o buwanang donasyon, walang obligasyon.",
+      "fee": "Walang bayad"
+    }
   },
   "footer": {
     "tagline": "Lahat ng opisyal na kompetisyon ng Game Changers, sa isang lugar.",
@@ -2776,7 +2750,12 @@
         "aliasesRemove": "Alisin",
         "sectionIdentifiers": "Mga identifier",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "Esports Riot ID",
+        "fieldEsportsPuuids": "Mga esports PUUID",
+        "esportsPuuidsHint": "Maaaring magkaroon ng ilang esports account ang isang manlalaro. Dito idinadagdag ang mga account na nakita habang kinukuha ang mga mapa.",
+        "esportsPuuidsPlaceholder": "I-paste ang PUUID",
+        "esportsPuuidsAdd": "Idagdag",
+        "esportsPuuidsEmpty": "Walang esports PUUID.",
+        "esportsPuuidsRemove": "Alisin",
         "sectionLinkedAccount": "Naka-link na account",
         "linkedAccountNone": "Walang naka-link na account.",
         "linkedAccountUnlink": "I-unlink",
@@ -2837,6 +2816,8 @@
           "manager": "Manager"
         },
         "error": {
+          "puuidInvalid": "Hindi wastong PUUID ang {puuid} (walang puwang, hanggang 255 karakter).",
+          "puuidTaken": "Pagmamay-ari na ni {handle} ang {puuid}.",
           "required": "Kinakailangan ang field na ito.",
           "tooLong": "Masyadong mahaba ang field na ito.",
           "invalid": "Hindi wastong value.",
@@ -3931,6 +3912,11 @@
         "setUpdateSuccess": "Napalitan ang pangalan ng set.",
         "fieldParentSet": "Set",
         "parentSetNone": "Wala (ugat ng stage)",
+        "fieldRiotClient": "Riot client",
+        "fieldRiotClientHint": "Ang mga Riot server na nagho-host ng mga laro ng set na ito. Pinupunan ito ng unang na-import na laban.",
+        "riotClientUnset": "Hindi nakatakda",
+        "riotClientEsports": "Esports",
+        "riotClientRegion": "Rehiyon ng torneo",
         "fieldParentSetHint": "Magkakasamang ipinapakita ang mga container ng set sa ilalim ng pangalan nito.",
         "deleteSetTitle": "Burahin ang set",
         "deleteSetConfirm": "Permanenteng burahin ang set na “{name}” kasama ang lahat ng laman nito (mga container at laban)?",
@@ -4102,7 +4088,7 @@
         "heading": "Mga patakaran ng qualification",
         "subtitle": "Mga patakarang nagpapasya kung sino ang uusad saan, at sino ang mapupunta sa aling pangwakas na placement. Awtomatikong inilalapat ng bracket ang mga ito kapag napagpasyahan na ang pinagmulang laban o group.",
         "listEmpty": "Wala pang patakaran ng qualification.",
-        "addButton": "Magdagdag ng patakaran",
+        "addButton": "Magdagdag ng tuntunin",
         "columnSource": "Pinagmulan",
         "columnDestination": "Destinasyon",
         "columnResult": "Nalutas na resulta",
@@ -4118,28 +4104,17 @@
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Uusad sa {container} ({stage}, {tournament})",
         "destinationPlacement": "Placement {placement} · {label}",
-        "create": {
-          "title": "Bagong patakaran ng qualification",
-          "description": "Piliin kung ano ang nagpapasya sa patakaran (saklaw ng ranggo ng group, o kalalabasan ng laban), pagkatapos kung ano ang ibinibigay nito."
-        },
-        "edit": {
-          "title": "I-edit ang patakaran ng qualification",
-          "description": "Ang pagpapalit ng pinagmulan o destinasyon ay muling susuriin ang patakarang ito sa susunod na paglutas ng bracket dito."
+        "bulk": {
+          "sourcePlaceholder": "Pumili ng grupo o resulta ng laban",
+          "sourceSearch": "Maghanap ng grupo o laban",
+          "groupOption": "Standings ng {container} ({stage})"
         },
         "sectionSource": "Pinagmulan",
-        "fieldSourceKind": "Uri ng pinagmulan",
-        "sourceKindRank": "Saklaw ng ranggo sa isang group",
-        "sourceKindMatch": "Kalalabasan ng isang partikular na laban",
-        "fieldSourceContainer": "Group",
-        "fieldSourceContainerPlaceholder": "Pumili ng group",
         "fieldRankFrom": "Mula sa ranggo",
         "fieldRankTo": "Hanggang sa ranggo",
-        "fieldSourceMatch": "Laban",
-        "fieldSourceMatchPlaceholder": "Pumili ng laban",
         "fieldOutcome": "Kalalabasan",
         "outcomeWinner": "Nanalo",
         "outcomeLoser": "Natalo",
-        "sectionDestination": "Destinasyon",
         "fieldDestinationKind": "Uri ng destinasyon",
         "destinationKindContainer": "Uusad sa ibang container",
         "destinationKindPlacement": "Pangwakas na placement",
@@ -4156,18 +4131,32 @@
         "save": "I-save",
         "saving": "Sine-save…",
         "saveSuccess": "Na-save ang patakaran ng qualification.",
-        "noContainersNotice": "Wala pang available na group container sa torneong ito.",
-        "noMatchesNotice": "Wala pang available na laban sa torneong ito.",
         "noResultsLabel": "Walang resulta.",
         "error": {
+          "duplicate": "Nasa listahan na ang tuntuning ito.",
+          "tooManyRows": "Hanggang {max} tuntunin nang sabay.",
+          "empty": "Magdagdag ng kahit isang tuntunin.",
+          "invalidRows": "May mga tuntuning kailangang itama, walang na-save.",
           "required": "Kinakailangan ang field na ito.",
           "invalid": "Hindi wastong value.",
           "notFound": "Hindi nahanap.",
           "mustBeGroupContainer": "Group (Swiss o round robin) na container lamang ang may ranked standings, pumili ng isa, o ilipat na lang ang pinagmulan sa kalalabasan ng laban.",
           "mustBeAfterRankFrom": "Dapat ay mas malaki o katumbas ng panimulang ranggo.",
           "selfQualification": "Hindi maaaring ibalik ng patakaran ang sarili nitong pinagmulan sa sarili nito.",
-          "tooLong": "Masyadong mahaba."
-        }
+          "tooLong": "Masyadong mahaba.",
+          "notInTournament": "Hindi kabilang sa napiling torneo ang container na ito.",
+          "formInvalid": "May ilang field na kailangang itama, walang naitalang datos."
+        },
+        "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
+        "formTitleCreate": "Bagong tuntunin",
+        "formTitleEdit": "Baguhin ang tuntunin",
+        "addSuccess": "Naidagdag ang tuntunin sa kwalipikasyon.",
+        "fieldDestinationTournament": "Destinasyong torneo",
+        "fieldDestinationTournamentPlaceholder": "Maghanap ng torneo sa pangalan o ID",
+        "fieldDestinationTournamentSearch": "Pangalan o ID ng torneo",
+        "fieldDestinationContainerNeedsTournament": "Pumili muna ng torneo",
+        "fieldDestinationContainerSearch": "Maghanap ng yugto o container",
+        "loadingContainers": "Kinukuha ang mga yugto…"
       },
       "finalStandings": {
         "heading": "Pangwakas na standings",
@@ -4366,6 +4355,7 @@
           "notEnoughEntrantsTriple": "Nangangailangan ang triple elimination ng hindi bababa sa 3 slot.",
           "gslRequiresFour": "Nangangailangan ang GSL group ng eksaktong 4 na slot.",
           "invalidBestOf": "Dapat positibong integer ang bilang ng mga laro.",
+          "invalidPosition": "Di-wastong posisyon.",
           "invalidRound": "Hindi wastong round.",
           "containerNotFound": "Hindi nahanap ang container.",
           "matchNotEmpty": "May laban na ang slot na ito, ibalik muna ito sa pool."
@@ -4473,6 +4463,7 @@
             "empty": "Walang nahanap na veto sa wikicode na ito (nawawala o walang laman ang block na '{{MapVeto}}').",
             "unknownMap": "Ang wikicode ay tumutukoy sa mapa na wala sa kasalukuyang VALORANT map pool.",
             "duplicateMatchId": "Ginagamit na ng ibang mapa ang isa sa mga na-import na Riot match id.",
+            "repeatedMatchId": "Ginagamit ang Riot match ID na {matchId} sa ilang mapa ({maps}). Kailangan ng sariling ID ang bawat mapa.",
             "invalidResolution": "Hindi wastong pagpili para sa conflict ng Liquipedia."
           },
           "liquipediaHint": "Ang mga kalaban (opponent1, opponent2) ay sine-save rin bilang mga pangalan ng mga team sa Liquipedia.",
@@ -4582,6 +4573,62 @@
             "bo1DeciderSameTeam": "Sa BO1, ang decider ay ibinibigay sa, at ang panig nito ay pinipili ng, parehong team."
           }
         },
+        "gameSearch": {
+          "title": "Hanapin ang laro",
+          "description": "Pumili ng player para makita ang kanilang mga custom game sa mapang ito, saka piliin ang tama.",
+          "loading": "Naglo-load",
+          "noSuggestion": "Walang kilalang manlalaro sa team na ito.",
+          "noAccountHint": "Walang Riot account na naka-link sa manlalarong ito.",
+          "playedLastGame": "Naglaro sa huling laro ng team",
+          "otherPlayer": "Ibang manlalaro",
+          "personPlaceholder": "Pumili ng profile",
+          "personSearchPlaceholder": "Maghanap ng manlalaro",
+          "personNoResults": "Walang nahanap na manlalaro",
+          "gameName": "Pangalan sa laro",
+          "tagLine": "Tag",
+          "search": "Maghanap",
+          "alreadyUsed": "Nagamit na",
+          "use": "Gamitin ang larong ito",
+          "acs": "ACS",
+          "kills": "Kills",
+          "deaths": "Deaths",
+          "assists": "Assists",
+          "unreadable": "{count, plural, one {# laro ang hindi mabasa.} other {# laro ang hindi mabasa.}}",
+          "noGames": "Walang nahanap na custom na laro.",
+          "noGamesOnMap": "Walang laro sa mapang ito sa mga nasuri.",
+          "matchDay": "Araw ng laban",
+          "otherGames": "Iba pang laro",
+          "searchAll": "Maghanap gamit ang lahat ng iminumungkahing player",
+          "historyStartsAt": "Hanggang {date} lang ang history ng account na ito, maaaring wala ang laro. Subukan ang ibang player.",
+          "historyLimited": "{count} sa {total} player ang may history na nagsimula pagkatapos ng laban, maaaring wala sa kanila ang laro.",
+          "incomplete": "May mga history na hindi nabasa, maaaring hindi kumpleto ang listahan.",
+          "loadMore": "Magpakita pa",
+          "close": "Isara",
+          "color": {
+            "Blue": "Asul",
+            "Red": "Pula"
+          },
+          "error": {
+            "mapNotFound": "Wala na ang mapang ito.",
+            "regionNotConfigured": "Hindi naka-configure para sa Riot ang rehiyon ng torneo.",
+            "noAccount": "Walang Riot account ng manlalarong ito ang maaaring hanapin para sa set na ito.",
+            "accountNotFound": "Walang account na may Riot ID na ito.",
+            "rateLimited": "Masyadong maraming kahilingan, subukan muli maya-maya.",
+            "relay": "Hindi maabot ang Riot, subukan muli.",
+            "unexpected": "May nangyaring mali, subukan muli.",
+            "noSuggestedAccount": "Walang Riot account ng mga iminumungkahing player ang maaaring hanapan para sa set na ito."
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "Ilagay ang pangalan sa laro.",
+              "invalid": "Ang pangalan sa laro ay may 3 hanggang 16 na karakter, walang # o /."
+            },
+            "tagLine": {
+              "required": "Ilagay ang tag.",
+              "invalid": "Ang tag ay may 3 hanggang 5 letra o numero."
+            }
+          }
+        },
         "maps": {
           "heading": "Mga Mapa",
           "description": "Mga mapa para sa laban na ito, hiwalay sa veto. I-click ang isang mapa para i-edit ito.",
@@ -4667,7 +4714,32 @@
           "personPickerNoResults": "Walang nahanap na tao.",
           "resolveAndRetry": "Lutasin at subukan muli",
           "teamColorAmbiguousTitle": "Aling panig ang Team A?",
-          "teamColorAmbiguousDescription": "Walang Riot account dito na naka-link sa alinmang roster, kaya hindi awtomatikong matutukoy ang panig. Piliin kung aling kulay ang naglaro bilang Team A.",
+          "teamColorAmbiguousDescription": "Kulang ang kilalang manlalaro para awtomatikong matukoy ang mga panig. Piliin ang kulay na ginamit ng Team A.",
+          "searchButton": "Hanapin ang laro",
+          "suggestions": {
+            "title": "May nahanap na laro, paki-validate",
+            "description": "Hindi sigurado ang awtomatikong pagkuha. Suriin ang mga pumalyang punto, saka kunin ang data para kumpirmahin, o balewalain ito.",
+            "passed": "Pasado",
+            "failed": "Palya",
+            "teamCounts": "Team A: {a}, team B: {b}",
+            "use": "Gamitin ang larong ito",
+            "selected": "Napili",
+            "dismiss": "Balewalain",
+            "dismissing": "Binabalewala",
+            "dismissError": "Wala na ang mungkahing ito.",
+            "check": {
+              "searchPlayer": "Nahanap sa maaasahang manlalaro",
+              "mapName": "Inaasahang mapa",
+              "gameType": "Karaniwang custom na laro",
+              "score": "Tugmang iskor",
+              "rounds": "Tugmang mga round na may kills",
+              "knownPlayers": "Kilala ang lahat ng kalahok",
+              "timing": "Oras ng pagsisimula",
+              "players": "Mga manlalaro ng dalawang team",
+              "fetch": "Awtomatikong na-import ang data"
+            }
+          },
+          "teamColorSuggested": "Mungkahi",
           "selectAsTeamA": "Ito ang Team A",
           "mergeTitle": "Pagsamahin ang mga segment ng laban",
           "mergeDescription": "Pagsamahin ang 2 hanggang 5 Riot match ID (larong nahati dahil sa reconnection) sa isang synthetic na ID. Kunin ang mapang ito pagkatapos para hilahin ang data nito.",

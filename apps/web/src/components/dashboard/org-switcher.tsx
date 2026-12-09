@@ -15,7 +15,13 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { DASHBOARD_AUTHOR_ADMIN_HREF, DASHBOARD_DISCORD_HREF, isDashboardPathIn, stripDashboardGame } from "@/lib/dashboard-nav-items";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 
-export type DashboardOrgSwitcherItem = { organizationId: number; organizationName: string; logoUrl: string | null; darkLogoUrl: string | null; isGlobalAdminOverride: boolean };
+export type DashboardOrgSwitcherItem = {
+  organizationId: number;
+  organizationName: string;
+  logoUrl: string | null;
+  darkLogoUrl: string | null;
+  isGlobalAdminOverride: boolean;
+};
 
 /** Header org switcher, replaces the old sidebar "Vos organisations" list. Reads the active organization from the URL, same pattern as DashboardSidebar. `isAuthor`/`hasApiKey` each add a fixed individual-space entry so a member with several kinds of access can jump between them from anywhere. */
 export function OrgSwitcher({
@@ -71,8 +77,8 @@ export function OrgSwitcher({
         : isDiscordSpace
           ? t("discordSpace")
           : active
-          ? active.organizationName
-          : t("selectOrganization");
+            ? active.organizationName
+            : t("selectOrganization");
 
   return (
     <div ref={rootRef} className="relative">
@@ -92,7 +98,12 @@ export function OrgSwitcher({
         ) : isDiscordSpace ? (
           <Bot className="size-5 rounded-md text-muted-foreground" />
         ) : (
-          <OrgLogoTile name={active?.organizationName ?? null} logoUrl={active?.logoUrl ?? null} darkLogoUrl={active?.darkLogoUrl ?? null} className="size-5 rounded-md" />
+          <OrgLogoTile
+            name={active?.organizationName ?? null}
+            logoUrl={active?.logoUrl ?? null}
+            darkLogoUrl={active?.darkLogoUrl ?? null}
+            className="size-5 rounded-md"
+          />
         )}
         <span className="max-w-40 truncate">{label}</span>
         <ChevronsUpDown className="size-3.5 shrink-0 text-muted-foreground" />
@@ -164,7 +175,9 @@ export function OrgSwitcher({
               <OrgLogoTile name={org.organizationName} logoUrl={org.logoUrl} darkLogoUrl={org.darkLogoUrl} className="size-6 rounded-md" />
               <span className="min-w-0 flex-1 truncate">{org.organizationName}</span>
               {org.isGlobalAdminOverride && (
-                <span className="flex-none rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400">{t("adminAccess")}</span>
+                <span className="flex-none rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400">
+                  {t("adminAccess")}
+                </span>
               )}
               {org.organizationId === activeId && <Check className="size-3.5 shrink-0 text-primary" />}
             </Link>

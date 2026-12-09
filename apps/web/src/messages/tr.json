@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "Bağış yapın",
-      "body": "Ko-fi üzerinden tek seferlik veya tekrarlayan bir bağış, hiçbir şeyi ödeme duvarının arkasına koymadan barındırma maliyetlerini ve projeye harcanan zamanı karşılamamıza yardımcı olur.",
-      "cta": "Ko-fi üzerinden destek olun"
+      "body": "Tek seferlik veya tekrarlayan bir bağış, hiçbir şeyi ödeme duvarının arkasına koymadan barındırma maliyetlerini ve projeye harcanan zamanı karşılamamıza yardımcı olur."
     },
     "contact": {
       "title": "Bize ulaşın",
@@ -1231,26 +1230,15 @@
           },
           "security": {
             "label": "Güvenlik",
-            "items": [
-              "İki adımlı doğrulama (gizli anahtar ve kurtarma kodları, şifreli)",
-              "Geçiş anahtarları (passkeys), yalnızca açık anahtar saklanır"
-            ]
+            "items": ["İki adımlı doğrulama (gizli anahtar ve kurtarma kodları, şifreli)", "Geçiş anahtarları (passkeys), yalnızca açık anahtar saklanır"]
           },
           "linked": {
             "label": "Bağlı hesaplar",
-            "items": [
-              "Discord, Twitch veya Twitter/X kimliği",
-              "O platformdaki ad ve avatar",
-              "Giriş jetonları, yalnızca giriş yapmanız için kullanılır"
-            ]
+            "items": ["Discord, Twitch veya Twitter/X kimliği", "O platformdaki ad ve avatar", "Giriş jetonları, yalnızca giriş yapmanız için kullanılır"]
           },
           "developers": {
             "label": "Geliştiriciler",
-            "items": [
-              "API anahtarları",
-              "OAuth uygulamaları ve verdiğiniz yetkiler",
-              "API çağrı geçmişi"
-            ]
+            "items": ["API anahtarları", "OAuth uygulamaları ve verdiğiniz yetkiler", "API çağrı geçmişi"]
           }
         },
         "source": "Siz, kayıt sırasında ve ayarlarınızda. Bağlı hesaplar, bağladığınızda platform tarafından iletilir.",
@@ -1262,11 +1250,7 @@
         "groups": {
           "loginLog": {
             "label": "Giriş geçmişi",
-            "items": [
-              "Girişler, başarısız girişler ve güvenlik değişiklikleri",
-              "Tarih",
-              "IP adresi"
-            ]
+            "items": ["Girişler, başarısız girişler ve güvenlik değişiklikleri", "Tarih", "IP adresi"]
           },
           "accessLogs": {
             "label": "Erişim kayıtları",
@@ -1289,18 +1273,11 @@
         "groups": {
           "requests": {
             "label": "Talepleriniz",
-            "items": [
-              "Düzenleme önerileri ve ekiple yapılan yazışmalar",
-              "Gönderdiğiniz şikayetler"
-            ]
+            "items": ["Düzenleme önerileri ve ekiple yapılan yazışmalar", "Gönderdiğiniz şikayetler"]
           },
           "moderation": {
             "label": "Moderasyon",
-            "items": [
-              "Uyarılar ve yaptırımlar, gerekçeleriyle",
-              "Otomatik filtremizin tespit ettiği mesajlar",
-              "Moderasyon işlemleri geçmişi"
-            ]
+            "items": ["Uyarılar ve yaptırımlar, gerekçeleriyle", "Otomatik filtremizin tespit ettiği mesajlar", "Moderasyon işlemleri geçmişi"]
           }
         },
         "source": "Talepleriniz ve şikayetleriniz ile moderasyon ekibimizin kararları.",
@@ -1312,28 +1289,15 @@
         "groups": {
           "identity": {
             "label": "Kimlik",
-            "items": [
-              "Takma ad ve eski takma adlar",
-              "Ad ve soyad",
-              "Ülke",
-              "Zamirler",
-              "Doğum tarihi",
-              "Biyografi ve sosyal medya"
-            ]
+            "items": ["Takma ad ve eski takma adlar", "Ad ve soyad", "Ülke", "Zamirler", "Doğum tarihi", "Biyografi ve sosyal medya"]
           },
           "career": {
             "label": "Kariyer",
-            "items": [
-              "Takımlar ve roller",
-              "Oynanan turnuvalar ve maçlar",
-              "Organizasyonlar ve yapım katkıları"
-            ]
+            "items": ["Takımlar ve roller", "Oynanan turnuvalar ve maçlar", "Organizasyonlar ve yapım katkıları"]
           },
           "hidden": {
             "label": "Asla gösterilmez",
-            "items": [
-              "Riot hesapları, yalnızca maç istatistiklerini doğru profile bağlamak için kullanılır"
-            ]
+            "items": ["Riot hesapları, yalnızca maç istatistiklerini doğru profile bağlamak için kullanılır"]
           }
         },
         "source": "Kişinin kendisi veya organizasyonu, ekibimiz herkese açık kaynaklardan (Liquipedia, resmi duyurular) ya da topluluk, ekibimizin onayladığı bir öneriyle. Riot hesapları, resmi Riot Games API'sinden veya Leaguepedia'dan gelir ya da ekibimiz tarafından girilir.",
@@ -1345,13 +1309,7 @@
         "groups": {
           "stats": {
             "label": "Oynanan her Valorant maçı için",
-            "items": [
-              "Oynanan ajanlar",
-              "Öldürmeler, ölümler ve asistler",
-              "Hasar",
-              "Ekonomi ve ekipman",
-              "Haritadaki konumlar"
-            ]
+            "items": ["Oynanan ajanlar", "Öldürmeler, ölümler ve asistler", "Hasar", "Ekonomi ve ekipman", "Haritadaki konumlar"]
           },
           "league": {
             "label": "Oynanan her League of Legends oyunu için",
@@ -1374,11 +1332,7 @@
         "groups": {
           "content": {
             "label": "Paylaştıklarınız",
-            "items": [
-              "Forum mesajları",
-              "Tepkiler",
-              "Pick'em tahminleri ve grupları"
-            ]
+            "items": ["Forum mesajları", "Tepkiler", "Pick'em tahminleri ve grupları"]
           }
         },
         "source": "Siz.",
@@ -1842,6 +1796,22 @@
     "colChampion": "Şampiyon",
     "allGames": "Tüm oyunlar",
     "draft": "Draft"
+  },
+  "donate": {
+    "button": "Bağış yap",
+    "title": "Osthelia'yı destekle",
+    "lead": "Osthelia sizin sayenizde ücretsiz ve bağımsız kalıyor. Size uygun platformu seçin.",
+    "close": "Kapat",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Derneklere özel bir platform üzerinden derneğe bağış.",
+      "fee": "Ücretsiz"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "Tek seferlik veya aylık bağış, taahhüt yok.",
+      "fee": "Ücretsiz"
+    }
   },
   "footer": {
     "tagline": "Tüm resmi Game Changers yarışmaları, tek bir yerde.",
@@ -2742,7 +2712,12 @@
         "aliasesRemove": "Kaldır",
         "sectionIdentifiers": "Kimlikler",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "E-spor Riot ID",
+        "fieldEsportsPuuids": "Espor PUUID'leri",
+        "esportsPuuidsHint": "Bir oyuncunun birden fazla espor hesabı olabilir. Haritalar alınırken bulunan hesaplar buraya eklenir.",
+        "esportsPuuidsPlaceholder": "Bir PUUID yapıştırın",
+        "esportsPuuidsAdd": "Ekle",
+        "esportsPuuidsEmpty": "Espor PUUID'si yok.",
+        "esportsPuuidsRemove": "Kaldır",
         "sectionLinkedAccount": "Bağlı hesap",
         "linkedAccountNone": "Bağlı hesap yok.",
         "linkedAccountUnlink": "Bağlantıyı kaldır",
@@ -2803,6 +2778,8 @@
           "manager": "Yönetici"
         },
         "error": {
+          "puuidInvalid": "{puuid} geçerli bir PUUID değil (boşluk olmadan, en fazla 255 karakter).",
+          "puuidTaken": "{puuid} zaten {handle} adlı oyuncuya ait.",
           "required": "Bu alan zorunludur.",
           "tooLong": "Bu alan çok uzun.",
           "invalid": "Geçersiz değer.",
@@ -3927,6 +3904,11 @@
         "setUpdateSuccess": "Küme yeniden adlandırıldı.",
         "fieldParentSet": "Küme",
         "parentSetNone": "Yok (stage kökü)",
+        "fieldRiotClient": "Riot istemcisi",
+        "fieldRiotClientHint": "Bu setin oyunlarını barındıran Riot sunucuları. İlk içe aktarılan maç bunu doldurur.",
+        "riotClientUnset": "Ayarlanmadı",
+        "riotClientEsports": "Espor",
+        "riotClientRegion": "Turnuva bölgesi",
         "fieldParentSetHint": "Bir kümedeki konteynerler adı altında birlikte gösterilir.",
         "deleteSetTitle": "Kümeyi sil",
         "deleteSetConfirm": "“{name}” kümesi, içindeki her şeyle (konteynerler ve maçlar) birlikte kalıcı olarak silinsin mi?",
@@ -4114,28 +4096,17 @@
         "matchLabelFallback": "tur {round}",
         "destinationContainer": "{container} ({stage}, {tournament}) aşamasına ilerler",
         "destinationPlacement": "Sıralama {placement} · {label}",
-        "create": {
-          "title": "Yeni kalifikasyon kuralı",
-          "description": "Önce kuralı neyin belirlediğini seçin (bir grubun sıra aralığı veya bir maçın sonucu), sonra neyi kazandıracağını belirleyin."
-        },
-        "edit": {
-          "title": "Kalifikasyon kuralını düzenle",
-          "description": "Kaynağı veya hedefi değiştirmek, braket bu kuralı bir sonraki çözümlediğinde yeniden değerlendirilmesini sağlar."
+        "bulk": {
+          "sourcePlaceholder": "Bir grup veya maç sonucu seçin",
+          "sourceSearch": "Grup veya maç ara",
+          "groupOption": "{container} sıralaması ({stage})"
         },
         "sectionSource": "Kaynak",
-        "fieldSourceKind": "Kaynak türü",
-        "sourceKindRank": "Bir gruptaki sıra aralığı",
-        "sourceKindMatch": "Belirli bir maçın sonucu",
-        "fieldSourceContainer": "Grup",
-        "fieldSourceContainerPlaceholder": "Bir grup seç",
         "fieldRankFrom": "Başlangıç sırası",
         "fieldRankTo": "Bitiş sırası",
-        "fieldSourceMatch": "Maç",
-        "fieldSourceMatchPlaceholder": "Bir maç seç",
         "fieldOutcome": "Sonuç",
         "outcomeWinner": "Galip",
         "outcomeLoser": "Mağlup",
-        "sectionDestination": "Hedef",
         "fieldDestinationKind": "Hedef türü",
         "destinationKindContainer": "Başka bir konteynere ilerler",
         "destinationKindPlacement": "Final sıralaması",
@@ -4152,18 +4123,32 @@
         "save": "Kaydet",
         "saving": "Kaydediliyor…",
         "saveSuccess": "Kalifikasyon kuralı kaydedildi.",
-        "noContainersNotice": "Bu turnuvada henüz mevcut bir grup konteyneri yok.",
-        "noMatchesNotice": "Bu turnuvada henüz mevcut bir maç yok.",
         "noResultsLabel": "Sonuç yok.",
         "error": {
+          "duplicate": "Bu kural zaten listede.",
+          "tooManyRows": "Tek seferde en fazla {max} kural.",
+          "empty": "En az bir kural ekleyin.",
+          "invalidRows": "Bazı kuralların düzeltilmesi gerekiyor, hiçbir şey kaydedilmedi.",
           "required": "Bu alan zorunludur.",
           "invalid": "Geçersiz değer.",
           "notFound": "Bulunamadı.",
           "mustBeGroupContainer": "Yalnızca bir grup (İsviçre veya lig usulü) konteynerinde sıralı puan durumu vardır, birini seçin veya kaynağı bir maç sonucuna çevirin.",
           "mustBeAfterRankFrom": "Başlangıç sırasına eşit veya ondan büyük olmalıdır.",
           "selfQualification": "Bir kural, kendi kaynağını tekrar kendisine gönderemez.",
-          "tooLong": "Çok uzun."
-        }
+          "tooLong": "Çok uzun.",
+          "notInTournament": "Bu konteyner seçilen turnuvaya ait değil.",
+          "formInvalid": "Bazı alanların düzeltilmesi gerekiyor, hiçbir şey kaydedilmedi."
+        },
+        "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
+        "formTitleCreate": "Yeni kural",
+        "formTitleEdit": "Kuralı düzenle",
+        "addSuccess": "Eleme kuralı eklendi.",
+        "fieldDestinationTournament": "Hedef turnuva",
+        "fieldDestinationTournamentPlaceholder": "Turnuvayı ad veya ID ile ara",
+        "fieldDestinationTournamentSearch": "Turnuva adı veya ID",
+        "fieldDestinationContainerNeedsTournament": "Önce bir turnuva seçin",
+        "fieldDestinationContainerSearch": "Bir aşama veya konteyner ara",
+        "loadingContainers": "Aşamalar yükleniyor…"
       },
       "finalStandings": {
         "heading": "Final sıralaması",
@@ -4362,6 +4347,7 @@
           "notEnoughEntrantsTriple": "Üçlü eleme en az 3 slot gerektirir.",
           "gslRequiresFour": "Bir GSL grubu tam olarak 4 slot gerektirir.",
           "invalidBestOf": "Oyun sayısı pozitif bir tam sayı olmalıdır.",
+          "invalidPosition": "Geçersiz konum.",
           "invalidRound": "Geçersiz tur.",
           "containerNotFound": "Konteyner bulunamadı.",
           "matchNotEmpty": "Bu slotta zaten bir maç var, önce havuza geri gönderin."
@@ -4469,6 +4455,7 @@
             "empty": "Bu wikicode'da veto bulunamadı (eksik veya boş '{{MapVeto}}' bloğu).",
             "unknownMap": "Wikicode, mevcut VALORANT harita havuzunda olmayan bir haritaya referans veriyor.",
             "duplicateMatchId": "İçe aktarılan Riot maç kimliklerinden biri zaten başka bir harita tarafından kullanılıyor.",
+            "repeatedMatchId": "{matchId} Riot maç kimliği birden fazla haritada kullanılıyor ({maps}). Her haritanın kendi kimliği olmalıdır.",
             "invalidResolution": "Liquipedia çakışması için geçersiz seçim."
           },
           "liquipediaHint": "Rakipler (opponent1, opponent2) takımların Liquipedia adı olarak da kaydedilir.",
@@ -4578,6 +4565,62 @@
             "bo1DeciderSameTeam": "BO1'de decider aynı takıma yazılır ve tarafı o takım tarafından seçilir."
           }
         },
+        "gameSearch": {
+          "title": "Oyunu ara",
+          "description": "Bu haritadaki özel oyunlarını listelemek için bir oyuncu seç, ardından doğru olanı belirle.",
+          "loading": "Yükleniyor",
+          "noSuggestion": "Bu takım için bilinen oyuncu yok.",
+          "noAccountHint": "Bu oyuncuya bağlı bir Riot hesabı yok.",
+          "playedLastGame": "Takımın son oyununda oynadı",
+          "otherPlayer": "Başka bir oyuncu",
+          "personPlaceholder": "Profil seç",
+          "personSearchPlaceholder": "Oyuncu ara",
+          "personNoResults": "Oyuncu bulunamadı",
+          "gameName": "Oyun adı",
+          "tagLine": "Etiket",
+          "search": "Ara",
+          "alreadyUsed": "Zaten kullanılıyor",
+          "use": "Bu oyunu kullan",
+          "acs": "ACS",
+          "kills": "Öldürme",
+          "deaths": "Ölüm",
+          "assists": "Asist",
+          "unreadable": "{count, plural, one {# oyun okunamadı.} other {# oyun okunamadı.}}",
+          "noGames": "Özel oyun bulunamadı.",
+          "noGamesOnMap": "İncelenen oyunlar arasında bu haritada oynanan yok.",
+          "matchDay": "Maç günü",
+          "otherGames": "Diğer oyunlar",
+          "searchAll": "Önerilen tüm oyuncularla ara",
+          "historyStartsAt": "Bu hesabın geçmişi yalnızca {date} tarihine kadar uzanıyor, oyun eksik olabilir. Başka bir oyuncu dene.",
+          "historyLimited": "{total} oyuncudan {count} tanesinin geçmişi maçtan sonra başlıyor, oyun onlarda eksik olabilir.",
+          "incomplete": "Bazı geçmişler okunamadı, liste eksik olabilir.",
+          "loadMore": "Daha fazla yükle",
+          "close": "Kapat",
+          "color": {
+            "Blue": "Mavi",
+            "Red": "Kırmızı"
+          },
+          "error": {
+            "mapNotFound": "Bu harita artık yok.",
+            "regionNotConfigured": "Turnuva bölgesi Riot için yapılandırılmamış.",
+            "noAccount": "Bu set için oyuncunun aranabilecek bir Riot hesabı yok.",
+            "accountNotFound": "Bu Riot ID ile hesap bulunamadı.",
+            "rateLimited": "Çok fazla istek, birazdan tekrar deneyin.",
+            "relay": "Riot'a ulaşılamadı, tekrar deneyin.",
+            "unexpected": "Bir şeyler ters gitti, tekrar deneyin.",
+            "noSuggestedAccount": "Bu set için önerilen oyuncuların hiçbir Riot hesabı aranamıyor."
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "Oyun adını girin.",
+              "invalid": "Oyun adı 3 ila 16 karakterdir, # veya / içeremez."
+            },
+            "tagLine": {
+              "required": "Etiketi girin.",
+              "invalid": "Etiket 3 ila 5 harf veya rakamdır."
+            }
+          }
+        },
         "maps": {
           "heading": "Haritalar",
           "description": "Bu maçın vetodan bağımsız haritaları. Düzenlemek için bir haritaya tıklayın.",
@@ -4663,7 +4706,32 @@
           "personPickerNoResults": "Kişi bulunamadı.",
           "resolveAndRetry": "Çözümle ve tekrar dene",
           "teamColorAmbiguousTitle": "Hangi taraf Takım A?",
-          "teamColorAmbiguousDescription": "Burada henüz iki kadrodan birine bağlı bir Riot hesabı yok, bu yüzden taraf otomatik olarak ayırt edilemiyor. Hangi rengin Takım A olarak oynadığını seçin.",
+          "teamColorAmbiguousDescription": "Tarafları otomatik ayırt edecek kadar bilinen oyuncu yok. A takımının oynadığı rengi seçin.",
+          "searchButton": "Oyun ara",
+          "suggestions": {
+            "title": "Bir oyun bulundu, lütfen doğrulayın",
+            "description": "Otomatik alma emin değil. Başarısız maddeleri kontrol edin, ardından onaylamak için verileri alın ya da oyunu reddedin.",
+            "passed": "Geçti",
+            "failed": "Kaldı",
+            "teamCounts": "A takımı: {a}, B takımı: {b}",
+            "use": "Bu oyunu kullan",
+            "selected": "Seçildi",
+            "dismiss": "Reddet",
+            "dismissing": "Reddediliyor",
+            "dismissError": "Bu öneri artık yok.",
+            "check": {
+              "searchPlayer": "Güvenilir bir oyuncu üzerinden bulundu",
+              "mapName": "Beklenen harita",
+              "gameType": "Standart özel oyun",
+              "score": "Tutarlı skor",
+              "rounds": "Öldürme içeren tutarlı roundlar",
+              "knownPlayers": "Tüm katılımcılar biliniyor",
+              "timing": "Başlangıç saati",
+              "players": "İki takımın oyuncuları",
+              "fetch": "Veriler otomatik aktarıldı"
+            }
+          },
+          "teamColorSuggested": "Önerilen",
           "selectAsTeamA": "Bu Takım A",
           "mergeTitle": "Maç segmentlerini birleştir",
           "mergeDescription": "Bir bağlantı kopması nedeniyle bölünmüş bir oyunun 2 ile 5 arasındaki Riot maç kimliğini tek bir sentetik kimlikte birleştirir. Verisini çekmek için ardından bu haritayı Getirin.",

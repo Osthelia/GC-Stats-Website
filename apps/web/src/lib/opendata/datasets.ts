@@ -11,7 +11,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 import { sql, type SQL } from "drizzle-orm";
-import { db, openDataDb } from "@gc-stats/db/client";
+import { db, openDataDb, readWithFallback } from "@gc-stats/db/client";
 import { foldedIlikeExpr } from "@/lib/db-search";
 import { stripAccents } from "@/lib/search-typo";
 import { OPENDATA_DATASET_META, OPENDATA_LIST_VALUES, isIntegerColumnType, type OpenDataDataset, type OpenDataFilter, type OpenDataRow } from "./datasets-meta";
@@ -221,13 +221,24 @@ function sortExpression(dataset: OpenDataDataset, sort: string): SQL {
   return sql`d.${sql.identifier(sort)}`;
 }
 async function runWithTimeout<T extends Record<string, unknown>>(query: SQL, timeoutMs: number, client: typeof db = openDataDb): Promise<T[]> {
-  return client.transaction(async (tx) => {
-    await tx.execute(sql.raw(`set local statement_timeout = ${timeoutMs}`));
-    const result = await tx.execute(query);
-    return result.rows as T[];
-  });
+  const run = (target: typeof db) =>
+    target.transaction(async (tx) => {
+      await tx.execute(sql.raw(`set local statement_timeout = ${timeoutMs}`));
+      const result = await tx.execute(query);
+      return result.rows as T[];
+    });
+  // The portal tolerates replication lag. A caller passing another client (webhooks: read after write) stays on it.
+  return client === openDataDb ? readWithFallback(run, openDataDb) : run(client);
 }
-export type OpenDataPageQuery = { dataset: OpenDataDataset; sort: string; direction: "asc" | "desc"; page: number; perPage: number; q: string; filters: OpenDataFilter[] };
+export type OpenDataPageQuery = {
+  dataset: OpenDataDataset;
+  sort: string;
+  direction: "asc" | "desc";
+  page: number;
+  perPage: number;
+  q: string;
+  filters: OpenDataFilter[];
+};
 export async function queryOpenDataPage(query: OpenDataPageQuery): Promise<{ rows: OpenDataRow[]; total: number }> {
   const { dataset, sort, direction, page, perPage, q, filters } = query;
   const where = sql.join([searchClause(dataset, q), ...filterClauses(dataset, filters)], sql` and `);
@@ -241,7 +252,10 @@ export async function queryOpenDataPage(query: OpenDataPageQuery): Promise<{ row
     BROWSE_TIMEOUT_MS,
   );
   if (rows.length === 0 && page > 1) {
-    const [countRow] = await runWithTimeout<{ total: number }>(sql`select count(*)::int as total from (${BASE_QUERIES[dataset]}) d where ${where}`, BROWSE_TIMEOUT_MS);
+    const [countRow] = await runWithTimeout<{ total: number }>(
+      sql`select count(*)::int as total from (${BASE_QUERIES[dataset]}) d where ${where}`,
+      BROWSE_TIMEOUT_MS,
+    );
     return { rows: [], total: countRow?.total ?? 0 };
   }
   const total = rows[0]?.__total ?? 0;

@@ -154,7 +154,11 @@ const CHAMPION_ALIASES: Record<string, string> = {
 
 /** "K'Sante" → "ksante", "Nunu & Willump" → "nunuwillump". Letters and digits only, lower case. */
 export function championKey(name: string): string {
-  return name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  return name
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
 }
 
 export type ChampionResolution = { ok: true; byWikicodeName: Map<string, string> } | { ok: false; unknown: string[] };
@@ -250,7 +254,9 @@ export type LolMatchWikicodeInput = {
 /** The champions of a team in lane order, from the player rows. Only when the five lanes are each there once. */
 export function championsInLaneOrder(players: { role: string | null; championName: string | null }[]): string[] {
   const byRole = LEAGUE_ROLES.map((role) => players.filter((player) => player.role === role));
-  return players.length === LEAGUE_ROLES.length && byRole.every((matching) => matching.length === 1) ? byRole.flatMap(([player]) => (player ? [player.championName ?? ""] : [])) : [];
+  return players.length === LEAGUE_ROLES.length && byRole.every((matching) => matching.length === 1)
+    ? byRole.flatMap(([player]) => (player ? [player.championName ?? ""] : []))
+    : [];
 }
 
 function buildGame(index: number, game: WikicodeLolBuildGame): string {
@@ -259,7 +265,10 @@ function buildGame(index: number, game: WikicodeLolBuildGame): string {
     params.push(`team1side=${game.team1Side}`);
     params.push(`team2side=${game.team1Side === "blue" ? "red" : "blue"}`);
   }
-  for (const [team, champions, bans] of [[1, game.team1Champions, game.team1Bans], [2, game.team2Champions, game.team2Bans]] as const) {
+  for (const [team, champions, bans] of [
+    [1, game.team1Champions, game.team1Bans],
+    [2, game.team2Champions, game.team2Bans],
+  ] as const) {
     champions.forEach((name, slot) => {
       if (name !== "") params.push(`t${team}c${slot + 1}=${championKey(name)}`);
     });
@@ -275,7 +284,8 @@ function buildGame(index: number, game: WikicodeLolBuildGame): string {
 /** The `{{Match}}` of a series. */
 export function buildLolMatchWikicode(input: LolMatchWikicodeInput): string {
   const scoreOnly = input.forfeitWinner === null && input.completed && input.games.length === 0 && input.score !== null;
-  const score = (slot: 1 | 2) => (input.forfeitWinner !== null ? `|score=${input.forfeitWinner === slot ? "W" : "FF"}` : scoreOnly && input.score ? `|score=${input.score[slot]}` : "");
+  const score = (slot: 1 | 2) =>
+    input.forfeitWinner !== null ? `|score=${input.forfeitWinner === slot ? "W" : "FF"}` : scoreOnly && input.score ? `|score=${input.score[slot]}` : "";
   const lines = ["{{Match", `|bestof=${input.bestOf}`];
   lines.push(`|opponent1={{TeamOpponent|${input.opponent1}${score(1)}}}`);
   lines.push(`|opponent2={{TeamOpponent|${input.opponent2}${score(2)}}}`);

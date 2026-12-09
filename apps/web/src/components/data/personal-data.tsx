@@ -12,7 +12,9 @@ import type { ReactNode } from "react";
 
 function IconTile({ children }: { children: ReactNode }) {
   return (
-    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] text-[#e4ae22]">{children}</span>
+    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] text-[#e4ae22]">
+      {children}
+    </span>
   );
 }
 
@@ -64,7 +66,17 @@ export function DataGroupHeading({ title, badge, isPublic, children }: { title: 
 export type PersonalDataGroup = { label: string; items: string[] };
 export type PersonalDataDetail = { label: string; value: string };
 
-export function PersonalDataCard({ icon, title, groups, details }: { icon: ReactNode; title: string; groups: PersonalDataGroup[]; details: PersonalDataDetail[] }) {
+export function PersonalDataCard({
+  icon,
+  title,
+  groups,
+  details,
+}: {
+  icon: ReactNode;
+  title: string;
+  groups: PersonalDataGroup[];
+  details: PersonalDataDetail[];
+}) {
   return (
     <div className="flex flex-col gap-5 rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-6 sm:p-7">
       <div className="flex items-center gap-3">

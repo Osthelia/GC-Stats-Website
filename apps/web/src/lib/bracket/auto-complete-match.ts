@@ -50,7 +50,10 @@ export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: nu
   const majority = Math.ceil(match.bestOf / 2);
   // BO1: the match score IS the map's round score, not a 1-0 map-win tally. LoL has no rounds, so its BO1 stays 1-0.
   const decidingMap = playedMaps[0];
-  const [scoreA, scoreB] = match.bestOf === 1 && decidingMap && decidingMap.roundsA !== null && decidingMap.roundsB !== null ? [decidingMap.roundsA, decidingMap.roundsB] : [winsA, winsB];
+  const [scoreA, scoreB] =
+    match.bestOf === 1 && decidingMap && decidingMap.roundsA !== null && decidingMap.roundsB !== null
+      ? [decidingMap.roundsA, decidingMap.roundsB]
+      : [winsA, winsB];
   const winnerId = winsA >= majority ? match.entrantAId : winsB >= majority ? match.entrantBId : null;
 
   // Valorant only: a closed unplayed map is completed without any score; it reopens if the series is no longer decided.
@@ -59,7 +62,15 @@ export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: nu
     const isUnscored = (map: (typeof mapResults)[number]) => map.roundsA === null && map.roundsB === null;
     const toToggle = mapResults.filter((map) => isUnscored(map) && map.isCompleted === (winnerId === null));
     if (toToggle.length > 0) {
-      await db.update(maps).set({ isCompleted: winnerId !== null }).where(inArray(maps.id, toToggle.map((map) => map.id)));
+      await db
+        .update(maps)
+        .set({ isCompleted: winnerId !== null })
+        .where(
+          inArray(
+            maps.id,
+            toToggle.map((map) => map.id),
+          ),
+        );
     }
   }
 

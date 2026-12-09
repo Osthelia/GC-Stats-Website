@@ -53,10 +53,16 @@ export async function bumpRecordAfterMatch(game: GameSlug, tx: Tx, m: ResolvedGr
     .from(groupEntries)
     .where(and(eq(groupEntries.containerId, m.containerId), eq(groupEntries.entrantId, m.loserEntrantId)));
   if (winnerEntry) {
-    await tx.update(groupEntries).set({ wins: winnerEntry.wins + 1 }).where(eq(groupEntries.id, winnerEntry.id));
+    await tx
+      .update(groupEntries)
+      .set({ wins: winnerEntry.wins + 1 })
+      .where(eq(groupEntries.id, winnerEntry.id));
   }
   if (loserEntry) {
-    await tx.update(groupEntries).set({ losses: loserEntry.losses + 1 }).where(eq(groupEntries.id, loserEntry.id));
+    await tx
+      .update(groupEntries)
+      .set({ losses: loserEntry.losses + 1 })
+      .where(eq(groupEntries.id, loserEntry.id));
   }
 }
 
@@ -219,10 +225,15 @@ export async function rebuildGroupEntriesFromMatches(game: GameSlug, tx: Tx, con
   const record = await recordsFromMatches(game, tx, [containerId]);
   if (record.size === 0) return;
 
-  const seedRows = await tx.select({ id: entrants.id, seed: entrants.seed }).from(entrants).where(inArray(entrants.id, [...record.keys()]));
+  const seedRows = await tx
+    .select({ id: entrants.id, seed: entrants.seed })
+    .from(entrants)
+    .where(inArray(entrants.id, [...record.keys()]));
   const seedById = new Map(seedRows.map((r) => [r.id, r.seed]));
 
-  await tx.insert(groupEntries).values([...record].map(([entrantId, r]) => ({ containerId, entrantId, seed: seedById.get(entrantId) ?? null, wins: r.wins, losses: r.losses })));
+  await tx
+    .insert(groupEntries)
+    .values([...record].map(([entrantId, r]) => ({ containerId, entrantId, seed: seedById.get(entrantId) ?? null, wins: r.wins, losses: r.losses })));
   await recomputeAndStoreBuchholz(game, tx, containerId);
 }
 

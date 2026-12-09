@@ -40,7 +40,12 @@ export function GameSwitcher({ games, className }: { games: ViewableGame[]; clas
 
   return (
     <GameSwitchTabs
-      items={games.map(({ game, preview }) => ({ game, href: targetFor(pathname, game), label: t(game), notPublic: preview ? t("notPublicBadge") : undefined }))}
+      items={games.map(({ game, preview }) => ({
+        game,
+        href: targetFor(pathname, game),
+        label: t(game),
+        notPublic: preview ? t("notPublicBadge") : undefined,
+      }))}
       current={current}
       groupLabel={t("switcherLabel")}
       className={cn("flex-none", className)}
@@ -102,7 +107,11 @@ export function GameDropdown({ games, open, onToggle }: { games: ViewableGame[];
               >
                 <GameMark game={slug} />
                 <span>{t(slug)}</span>
-                {preview && <span className="ml-auto rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-amber-400">{t("notPublicBadge")}</span>}
+                {preview && (
+                  <span className="ml-auto rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-amber-400">
+                    {t("notPublicBadge")}
+                  </span>
+                )}
               </Link>
             );
           })}

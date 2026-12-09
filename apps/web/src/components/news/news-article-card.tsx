@@ -15,7 +15,9 @@ import type { PublicNewsListItem } from "@/lib/news-page-data";
 function PublisherLogo({ src, srcLight, alt }: { src: string | null; srcLight: string | null; alt: string }) {
   if (!src && !srcLight) {
     return (
-      <span className="flex size-7 flex-none items-center justify-center rounded-md bg-white/[0.08] text-[11px] font-bold text-neutral-300">{alt.charAt(0).toUpperCase()}</span>
+      <span className="flex size-7 flex-none items-center justify-center rounded-md bg-white/[0.08] text-[11px] font-bold text-neutral-300">
+        {alt.charAt(0).toUpperCase()}
+      </span>
     );
   }
   return (

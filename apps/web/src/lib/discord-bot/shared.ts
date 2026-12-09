@@ -75,7 +75,13 @@ export type DiscordBotSettingsView = {
 };
 
 /** Image template of an alert type, as shown in the dashboard. `updatedAt` busts the preview cache. */
-export type DiscordBotTemplateView = { event: DiscordBotEvent; template: AlertTemplate; backgroundUrl: string | null; hasBackground: boolean; updatedAt: number };
+export type DiscordBotTemplateView = {
+  event: DiscordBotEvent;
+  template: AlertTemplate;
+  backgroundUrl: string | null;
+  hasBackground: boolean;
+  updatedAt: number;
+};
 
 export type DiscordBotSubscriptionView = {
   id: number;

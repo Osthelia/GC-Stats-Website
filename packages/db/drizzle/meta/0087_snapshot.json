@@ -1,5 +1,5 @@
 {
-  "id": "69aad879-c2c8-4370-8198-66e63694d1c8",
+  "id": "7035c894-fd43-4890-8846-11f813e9d351",
   "prevId": "5345914f-5183-45d4-92f0-1f6a246943e5",
   "version": "7",
   "dialect": "postgresql",
@@ -2348,13 +2348,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
-        },
-        "disqualified": {
-          "name": "disqualified",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
         },
         "created_at": {
           "name": "created_at",
@@ -8063,13 +8056,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "disqualified": {
-          "name": "disqualified",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -11027,6 +11013,80 @@
           "tableTo": "organizations",
           "columnsFrom": [
             "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.val_person_esports_accounts": {
+      "name": "val_person_esports_accounts",
+      "schema": "",
+      "columns": {
+        "puuid": {
+          "name": "puuid",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "person_id": {
+          "name": "person_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "game_name": {
+          "name": "game_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "last_seen_at": {
+          "name": "last_seen_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "val_person_esports_accounts_person_id_idx": {
+          "name": "val_person_esports_accounts_person_id_idx",
+          "columns": [
+            {
+              "expression": "person_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "val_person_esports_accounts_person_id_people_id_fk": {
+          "name": "val_person_esports_accounts_person_id_people_id_fk",
+          "tableFrom": "val_person_esports_accounts",
+          "tableTo": "people",
+          "columnsFrom": [
+            "person_id"
           ],
           "columnsTo": [
             "id"

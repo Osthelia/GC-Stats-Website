@@ -55,6 +55,8 @@ export async function queueRosterWebhooks(signal: ValidatedRosterSignal): Promis
       media: signal.media,
     },
   };
-  await db.insert(webhookDeliveries).values(matching.map((endpoint) => ({ endpointId: endpoint.id, eventType: ROSTER_WEBHOOK_EVENT, entityId: signal.id, payload })));
+  await db
+    .insert(webhookDeliveries)
+    .values(matching.map((endpoint) => ({ endpointId: endpoint.id, eventType: ROSTER_WEBHOOK_EVENT, entityId: signal.id, payload })));
   return matching.length;
 }

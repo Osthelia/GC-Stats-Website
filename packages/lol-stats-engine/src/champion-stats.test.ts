@@ -12,7 +12,16 @@
 import { describe, expect, it } from "vitest";
 import { buildChampionInsights, buildChampionStatRows, championPresence, championWinRate, type ChampionPickRow } from "./champion-stats";
 
-const pick = (championName: string, picks: number, wins: number, roles: string[] = ["MIDDLE"]): ChampionPickRow => ({ championName, picks, statPicks: picks, wins, kills: picks * 3, deaths: picks, assists: picks * 4, roles });
+const pick = (championName: string, picks: number, wins: number, roles: string[] = ["MIDDLE"]): ChampionPickRow => ({
+  championName,
+  picks,
+  statPicks: picks,
+  wins,
+  kills: picks * 3,
+  deaths: picks,
+  assists: picks * 4,
+  roles,
+});
 
 describe("championPresence", () => {
   it("counts picks and bans against the games played", () => {
@@ -33,7 +42,14 @@ describe("championWinRate", () => {
 });
 
 describe("buildChampionStatRows", () => {
-  const rows = buildChampionStatRows([pick("Ahri", 4, 3, ["UTILITY", "MIDDLE"])], [{ championName: "Ahri", bans: 2 }, { championName: "Jinx", bans: 5 }], 10);
+  const rows = buildChampionStatRows(
+    [pick("Ahri", 4, 3, ["UTILITY", "MIDDLE"])],
+    [
+      { championName: "Ahri", bans: 2 },
+      { championName: "Jinx", bans: 5 },
+    ],
+    10,
+  );
   const byName = new Map(rows.map((r) => [r.groupKey, r]));
 
   it("joins the bans of a picked champion onto its row", () => {
@@ -50,7 +66,14 @@ describe("buildChampionStatRows", () => {
 });
 
 describe("buildChampionInsights", () => {
-  const rows = buildChampionStatRows([pick("Ahri", 5, 3), pick("Jinx", 1, 1), pick("Leona", 3, 3)], [{ championName: "Ahri", bans: 1 }, { championName: "Sivir", bans: 4 }], 10);
+  const rows = buildChampionStatRows(
+    [pick("Ahri", 5, 3), pick("Jinx", 1, 1), pick("Leona", 3, 3)],
+    [
+      { championName: "Ahri", bans: 1 },
+      { championName: "Sivir", bans: 4 },
+    ],
+    10,
+  );
   const insight = (label: string) => buildChampionInsights(rows).find((i) => i.label === label);
 
   it("names the most picked and the most banned", () => {

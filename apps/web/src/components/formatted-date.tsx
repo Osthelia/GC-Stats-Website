@@ -71,7 +71,8 @@ export function FormattedDate({
 
   const formatted = new Intl.DateTimeFormat(locale, options).format(d);
   return (
-    <span className={className} style={style}>
+    // Server (Node ICU) and browser ICU can format the same date differently, which is harmless here.
+    <span className={className} style={style} suppressHydrationWarning>
       {formatted}
     </span>
   );

@@ -47,7 +47,11 @@ export async function TeamMapPoolPanel({ insights, overallPickRates }: { insight
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
       <div className="flex flex-col gap-3 lg:col-span-1">
         {insights.map((insight) => (
-          <div key={insight.label} className="flex items-center gap-2.5 rounded-lg border border-neutral-800 px-4 py-4" style={{ background: "var(--gcs-surface-2)" }}>
+          <div
+            key={insight.label}
+            className="flex items-center gap-2.5 rounded-lg border border-neutral-800 px-4 py-4"
+            style={{ background: "var(--gcs-surface-2)" }}
+          >
             <span className="h-1.5 w-1.5 flex-none rounded-full" style={{ background: INSIGHT_COLORS[insight.label] }} />
             <div className="min-w-0 flex-1">
               <div className="font-mono text-[9px] font-black tracking-[0.14em] text-neutral-500 uppercase">{insightLabels[insight.label]}</div>
@@ -62,7 +66,13 @@ export async function TeamMapPoolPanel({ insights, overallPickRates }: { insight
 
       <div className="lg:col-span-3">
         <h3 className="mb-2.5 text-[11px] font-black tracking-[0.14em] text-neutral-400 uppercase">{t("mapsPickRatesOverallTitle")}</h3>
-        <PickRateList rates={overallPickRates} emptyLabel={t("mapsPickRatesEmpty")} initialLimit={10} showMoreLabel={t("mapsPickRatesShowMore")} showLessLabel={t("mapsPickRatesShowLess")} />
+        <PickRateList
+          rates={overallPickRates}
+          emptyLabel={t("mapsPickRatesEmpty")}
+          initialLimit={10}
+          showMoreLabel={t("mapsPickRatesShowMore")}
+          showLessLabel={t("mapsPickRatesShowLess")}
+        />
       </div>
     </div>
   );

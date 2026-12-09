@@ -29,7 +29,11 @@ export async function DashboardMatchesWidget({ data, query }: { data: DashboardP
       ) : (
         <div>
           {matches.map((match) => (
-            <Link key={match.id} href={`/admin/tournaments/${match.tournamentId}/matches/${match.id}`} className="block border-b px-4 py-3 transition-colors last:border-0 hover:bg-muted/50">
+            <Link
+              key={match.id}
+              href={`/admin/tournaments/${match.tournamentId}/matches/${match.id}`}
+              className="block border-b px-4 py-3 transition-colors last:border-0 hover:bg-muted/50"
+            >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-1.5">
                   <AdminEntityLogo src={match.aLogoUrl} alt="" sizeClassName="size-5" />
@@ -49,14 +53,25 @@ export async function DashboardMatchesWidget({ data, query }: { data: DashboardP
                 >
                   {match.status === "live" ? t("statusLive") : t("statusPending")}
                 </span>
-                <span className="text-[10px] text-muted-foreground">{match.scheduledAt ? <FormattedDate date={match.scheduledAt} mode="datetime" /> : "-"}</span>
+                <span className="text-[10px] text-muted-foreground">
+                  {match.scheduledAt ? <FormattedDate date={match.scheduledAt} mode="datetime" /> : "-"}
+                </span>
               </div>
             </Link>
           ))}
         </div>
       )}
 
-      <AdminPagination pathname="/admin" pageParam="matchPage" page={data.page} totalPages={data.totalPages} total={data.total} query={query} label={`${data.total}`} className="border-t px-4 py-2" />
+      <AdminPagination
+        pathname="/admin"
+        pageParam="matchPage"
+        page={data.page}
+        totalPages={data.totalPages}
+        total={data.total}
+        query={query}
+        label={`${data.total}`}
+        className="border-t px-4 py-2"
+      />
     </div>
   );
 }

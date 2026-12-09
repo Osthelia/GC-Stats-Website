@@ -16,6 +16,7 @@ import { gameTables, valorantTablesOf } from "@gc-stats/db";
 import { computeRoundSides } from "@gc-stats/map-stats-engine";
 import { getMatch } from "@/lib/riot-relay-client";
 import { resolveRiotRegion } from "./riot-region";
+import { findSetOfContainer } from "./set-riot-client";
 import type { GameSlug } from "@gc-stats/db/game";
 
 /** The entrant (A or B) that started on attack, null when the map has no usable scores or the Riot match can't be read or matched. */
@@ -23,7 +24,13 @@ export async function detectStartingAttacker(game: GameSlug, mapId: number): Pro
   const { matches, stageContainers, stages, tournaments } = gameTables(game);
   const { maps } = valorantTablesOf(game);
   const [row] = await db
-    .select({ apiMatchId: maps.apiMatchId, teamAScore: maps.teamAScore, teamBScore: maps.teamBScore, region: tournaments.region })
+    .select({
+      apiMatchId: maps.apiMatchId,
+      teamAScore: maps.teamAScore,
+      teamBScore: maps.teamBScore,
+      region: tournaments.region,
+      containerId: matches.containerId,
+    })
     .from(maps)
     .innerJoin(matches, eq(matches.id, maps.matchId))
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
@@ -37,7 +44,8 @@ export async function detectStartingAttacker(game: GameSlug, mapId: number): Pro
 
   const region = resolveRiotRegion(row.region);
   if (!region) return null;
-  const result = await getMatch(region, row.apiMatchId);
+  const set = await findSetOfContainer(game, row.containerId);
+  const result = await getMatch(region, row.apiMatchId, { esportsFirst: set?.riotClient === "esports" });
   if (!result.ok || !Array.isArray(result.data.teams) || !Array.isArray(result.data.roundResults)) return null;
   const match = result.data;
 

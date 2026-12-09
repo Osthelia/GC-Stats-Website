@@ -9,7 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { desc, eq, asc, and, gte, lt, lte, inArray } from "drizzle-orm";
+import { desc, eq, asc, and, gte, lt, inArray } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { unstable_cache } from "next/cache";
 import { db } from "@gc-stats/db/client";
@@ -30,7 +30,25 @@ export type MatchStatus = "live" | "upcoming" | "finished";
 
 const MATCH_STATUS: Record<string, MatchStatus> = { pending: "upcoming", live: "live", completed: "finished" };
 
-const INTL_LOCALE: Record<AppLocale, string> = { fr: "fr-FR", en: "en-US", es: "es-ES", pt: "pt-BR", tr: "tr-TR", ja: "ja-JP", ko: "ko-KR", de: "de-DE", zh: "zh-CN", it: "it-IT", pl: "pl-PL", ar: "ar", th: "th-TH", id: "id-ID", vi: "vi-VN", fil: "fil-PH", "zh-TW": "zh-TW" };
+const INTL_LOCALE: Record<AppLocale, string> = {
+  fr: "fr-FR",
+  en: "en-US",
+  es: "es-ES",
+  pt: "pt-BR",
+  tr: "tr-TR",
+  ja: "ja-JP",
+  ko: "ko-KR",
+  de: "de-DE",
+  zh: "zh-CN",
+  it: "it-IT",
+  pl: "pl-PL",
+  ar: "ar",
+  th: "th-TH",
+  id: "id-ID",
+  vi: "vi-VN",
+  fil: "fil-PH",
+  "zh-TW": "zh-TW",
+};
 
 // Display only — shortens "Game Changers <year>" to "GC <year>" (any year,
 // requested explicitly for the home feed, now reused anywhere else a
@@ -250,11 +268,11 @@ export async function getHomeNews(game: GameSlug, locale: AppLocale, languages: 
 
   const logosByOrgId = await getCurrentLogoUrlsThemed(
     "organization",
-    rows.map((r) => r.organizationId).filter((id): id is number => id !== null)
+    rows.map((r) => r.organizationId).filter((id): id is number => id !== null),
   );
   const logosByAuthorId = await getCurrentLogoUrlsThemed(
     "news-author",
-    rows.map((r) => (r.organizationId === null ? r.authorId : null)).filter((id): id is number => id !== null)
+    rows.map((r) => (r.organizationId === null ? r.authorId : null)).filter((id): id is number => id !== null),
   );
 
   const toItem = (r: (typeof rows)[number]): HomeNewsItem => ({
@@ -287,20 +305,35 @@ export type HomeTournament = {
 // Plain objects only (no Map): unstable_cache stores JSON.
 const getActiveHomeTournaments = unstable_cache(
   async (game: GameSlug) => {
-        const { tournaments } = gameTables(game);
+    const { tournaments } = gameTables(game);
     const rows = await db
-      .select({ id: tournaments.id, name: tournaments.name, region: tournaments.region, status: tournaments.status, startDate: tournaments.startDate, endDate: tournaments.endDate })
+      .select({
+        id: tournaments.id,
+        name: tournaments.name,
+        region: tournaments.region,
+        status: tournaments.status,
+        startDate: tournaments.startDate,
+        endDate: tournaments.endDate,
+      })
       .from(tournaments)
       .where(and(eq(tournaments.active, true), visibleTournament(game), inArray(tournaments.status, ["live", "upcoming"])))
       .orderBy(asc(tournaments.startDate));
-    const logosByTournamentId = await getCurrentLogoUrlsThemed("tournament", rows.map((t) => t.id), game);
+    const logosByTournamentId = await getCurrentLogoUrlsThemed(
+      "tournament",
+      rows.map((t) => t.id),
+      game,
+    );
     return rows.map((t) => ({ ...t, logoUrl: logosByTournamentId.get(t.id)?.dark ?? null, logoUrlLight: logosByTournamentId.get(t.id)?.light ?? null }));
   },
   ["home-tournaments"],
-  { revalidate: 300, tags: [HOME_TOURNAMENTS_TAG] }
+  { revalidate: 300, tags: [HOME_TOURNAMENTS_TAG] },
 );
 
-export async function getHomeTournamentGroups(game: GameSlug, regions: Record<RegionKey, { label: string; color: string }>, locale: AppLocale): Promise<{ label: "ongoing" | "upcomingGroup"; items: HomeTournament[] }[]> {
+export async function getHomeTournamentGroups(
+  game: GameSlug,
+  regions: Record<RegionKey, { label: string; color: string }>,
+  locale: AppLocale,
+): Promise<{ label: "ongoing" | "upcomingGroup"; items: HomeTournament[] }[]> {
   const rows = await getActiveHomeTournaments(game);
   const dateFormat = new Intl.DateTimeFormat(INTL_LOCALE[locale], { day: "numeric", month: "short" });
   const fmt = (d: string) => dateFormat.format(new Date(d));

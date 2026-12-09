@@ -24,12 +24,7 @@ import { CountryFlag } from "@/components/admin/country-flag";
 import { RequiredMark } from "@/components/admin/required-mark";
 import { ProductionTargetPicker, type SelectedTarget } from "@/components/dashboard/production-target-picker";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import {
-  addProductionCredits,
-  updateProductionCredit,
-  deleteProductionCredit,
-  type ProductionCreditFieldErrors,
-} from "@/actions/dashboard-production-credits";
+import { addProductionCredits, updateProductionCredit, deleteProductionCredit, type ProductionCreditFieldErrors } from "@/actions/dashboard-production-credits";
 import { searchPeopleForOrganization } from "@/actions/dashboard-organizations";
 import { PRODUCTION_CREDIT_ROLES, PRODUCTION_CREDIT_ROLE_OTHER } from "@/lib/production-credit-roles";
 import type { OrgProductionCredit } from "@/lib/production-credits-data";
@@ -49,7 +44,8 @@ function roleItemsFor(t: ReturnType<typeof useTranslations>): Record<string, str
 
 function targetLabel(t: ReturnType<typeof useTranslations>, credit: OrgProductionCredit): string {
   if (credit.target.scope === "tournament") return t("targetTournament", { name: credit.target.tournamentName });
-  if (credit.target.scope === "map") return t("targetMap", { map: credit.target.mapLabel, label: credit.target.label, tournament: credit.target.tournamentName ?? "?" });
+  if (credit.target.scope === "map")
+    return t("targetMap", { map: credit.target.mapLabel, label: credit.target.label, tournament: credit.target.tournamentName ?? "?" });
   return t("targetMatch", { label: credit.target.label, tournament: credit.target.tournamentName ?? "?" });
 }
 
@@ -167,7 +163,13 @@ function CreditRow({
 
           <div className="flex flex-col gap-1">
             <Label className="text-[11px] text-muted-foreground">{t("titleOverrideLabel")}</Label>
-            <Input value={titleOverride} onChange={(e) => setTitleOverride(e.target.value)} placeholder={t("titleOverridePlaceholder")} aria-invalid={!!fieldErrors.titleOverride} disabled={!canManage} />
+            <Input
+              value={titleOverride}
+              onChange={(e) => setTitleOverride(e.target.value)}
+              placeholder={t("titleOverridePlaceholder")}
+              aria-invalid={!!fieldErrors.titleOverride}
+              disabled={!canManage}
+            />
             {err("titleOverride") && (
               <p role="alert" className="text-xs text-destructive">
                 {err("titleOverride")}
@@ -188,7 +190,13 @@ function CreditRow({
                 t("save")
               )}
             </Button>
-            <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setDeleteConfirmOpen(true)} className="text-destructive hover:text-destructive">
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={isPending}
+              onClick={() => setDeleteConfirmOpen(true)}
+              className="text-destructive hover:text-destructive"
+            >
               {t("deleteButton")}
             </Button>
           </div>
@@ -311,7 +319,12 @@ function AddCreditForm({ organizationId, onAdded }: { organizationId: number; on
 
         <div className="flex flex-col gap-1.5">
           <Label>{t("titleOverrideLabel")}</Label>
-          <Input value={titleOverride} onChange={(e) => setTitleOverride(e.target.value)} placeholder={t("titleOverridePlaceholder")} aria-invalid={!!fieldErrors.titleOverride} />
+          <Input
+            value={titleOverride}
+            onChange={(e) => setTitleOverride(e.target.value)}
+            placeholder={t("titleOverridePlaceholder")}
+            aria-invalid={!!fieldErrors.titleOverride}
+          />
           {err("titleOverride") && (
             <p role="alert" className="text-xs text-destructive">
               {err("titleOverride")}
@@ -338,7 +351,15 @@ function AddCreditForm({ organizationId, onAdded }: { organizationId: number; on
   );
 }
 
-export function OrgProductionCreditsPanel({ organizationId, initialCredits, canManage }: { organizationId: number; initialCredits: OrgProductionCredit[]; canManage: boolean }) {
+export function OrgProductionCreditsPanel({
+  organizationId,
+  initialCredits,
+  canManage,
+}: {
+  organizationId: number;
+  initialCredits: OrgProductionCredit[];
+  canManage: boolean;
+}) {
   const t = useTranslations("dashboard.credits");
   const router = useRouter();
   const [credits, setCredits] = useState(initialCredits);

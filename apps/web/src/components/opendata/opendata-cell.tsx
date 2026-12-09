@@ -35,7 +35,10 @@ export function OpenDataCell({ column, row }: { column: OpenDataColumnMeta; row:
   const wrapLink = (content: React.ReactNode) =>
     column.link && linkId != null ? (
       // The datasets are Valorant's, so the links name the game rather than taking the viewer's.
-      <Link href={withGame(`${column.link.path}/${linkId}`, "valorant")} className="text-neutral-100 underline-offset-4 transition-colors hover:text-[#e4ae22] hover:underline active:opacity-70">
+      <Link
+        href={withGame(`${column.link.path}/${linkId}`, "valorant")}
+        className="text-neutral-100 underline-offset-4 transition-colors hover:text-[#e4ae22] hover:underline active:opacity-70"
+      >
         {content}
       </Link>
     ) : (
@@ -52,7 +55,11 @@ export function OpenDataCell({ column, row }: { column: OpenDataColumnMeta; row:
     case "datetime":
       return <FormattedDate date={String(value)} mode="datetime" />;
     case "boolean":
-      return value ? <Pill className="bg-emerald-500/15 text-emerald-400">{t("yes")}</Pill> : <Pill className="bg-neutral-500/15 text-neutral-400">{t("no")}</Pill>;
+      return value ? (
+        <Pill className="bg-emerald-500/15 text-emerald-400">{t("yes")}</Pill>
+      ) : (
+        <Pill className="bg-neutral-500/15 text-neutral-400">{t("no")}</Pill>
+      );
     case "country":
       return (
         <span className="inline-flex items-center gap-1.5">
@@ -62,7 +69,12 @@ export function OpenDataCell({ column, row }: { column: OpenDataColumnMeta; row:
       );
     case "url":
       return isHttpUrl(String(value)) ? (
-        <a href={String(value)} target="_blank" rel="noopener noreferrer nofollow" className="text-sky-400 underline-offset-4 transition-colors hover:underline active:opacity-70">
+        <a
+          href={String(value)}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          className="text-sky-400 underline-offset-4 transition-colors hover:underline active:opacity-70"
+        >
           {t("openLink")}
         </a>
       ) : (
@@ -95,7 +107,11 @@ export function OpenDataCell({ column, row }: { column: OpenDataColumnMeta; row:
     }
     case "matchStatus":
     case "tournamentStatus":
-      return <Pill className={STATUS_STYLE[String(value)] ?? "bg-neutral-500/15 text-neutral-400"}>{t.has(`status.${value}`) ? t(`status.${value}` as never) : String(value)}</Pill>;
+      return (
+        <Pill className={STATUS_STYLE[String(value)] ?? "bg-neutral-500/15 text-neutral-400"}>
+          {t.has(`status.${value}`) ? t(`status.${value}` as never) : String(value)}
+        </Pill>
+      );
     case "longText":
       return (
         <span className="block max-w-[320px] truncate" title={String(value)}>

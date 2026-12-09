@@ -21,7 +21,13 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { FormField } from "@/components/admin/form-field";
 import { cn } from "@/lib/utils";
-import { createOrganizationRole, renameOrganizationRole, deleteOrganizationRole, updateOrganizationRolePermissions, type RoleFieldErrors } from "@/actions/dashboard-organizations";
+import {
+  createOrganizationRole,
+  renameOrganizationRole,
+  deleteOrganizationRole,
+  updateOrganizationRolePermissions,
+  type RoleFieldErrors,
+} from "@/actions/dashboard-organizations";
 import type { OrganizationRoleWithPermissions } from "@/lib/organization-roles-data";
 const OWNER_TAB = "owner";
 
@@ -38,12 +44,22 @@ function permissionKey(name: string): string {
  * organization itself. See organization_roles/organization_access in
  * packages/db/src/schema/people.ts.
  */
-export function OrgRoleManager({ organizationId, maxPermissions, initialRoles }: { organizationId: number; maxPermissions: string[]; initialRoles: OrganizationRoleWithPermissions[] }) {
+export function OrgRoleManager({
+  organizationId,
+  maxPermissions,
+  initialRoles,
+}: {
+  organizationId: number;
+  maxPermissions: string[];
+  initialRoles: OrganizationRoleWithPermissions[];
+}) {
   const t = useTranslations("admin.organizations.edit");
   const tDash = useTranslations("dashboard.permissions");
   const [roles, setRoles] = useState(initialRoles);
   const [activeTab, setActiveTab] = useState<string>(roles[0] ? String(roles[0].id) : OWNER_TAB);
-  const [selectedByRole, setSelectedByRole] = useState<Record<number, Set<string>>>(() => Object.fromEntries(initialRoles.map((r) => [r.id, new Set(r.permissions)])));
+  const [selectedByRole, setSelectedByRole] = useState<Record<number, Set<string>>>(() =>
+    Object.fromEntries(initialRoles.map((r) => [r.id, new Set(r.permissions)])),
+  );
   const [isPending, startTransition] = useTransition();
 
   const [createOpen, setCreateOpen] = useState(false);
@@ -159,7 +175,7 @@ export function OrgRoleManager({ organizationId, maxPermissions, initialRoles }:
             onClick={() => setActiveTab(OWNER_TAB)}
             className={cn(
               "rounded-full border px-3 py-1 text-sm font-medium transition-all hover:-translate-y-0.5",
-              activeTab === OWNER_TAB ? "border-amber-400 bg-amber-400 text-black" : "border-border bg-transparent text-muted-foreground hover:text-foreground"
+              activeTab === OWNER_TAB ? "border-amber-400 bg-amber-400 text-black" : "border-border bg-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {t("role.owner")}
@@ -173,12 +189,19 @@ export function OrgRoleManager({ organizationId, maxPermissions, initialRoles }:
                 onClick={() => setActiveTab(String(role.id))}
                 className={cn(
                   "rounded-full border px-3 py-1 text-sm font-medium transition-all hover:-translate-y-0.5",
-                  activeTab === String(role.id) ? "border-primary bg-primary text-primary-foreground" : "border-border bg-transparent text-muted-foreground hover:text-foreground"
+                  activeTab === String(role.id)
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-transparent text-muted-foreground hover:text-foreground",
                 )}
               >
                 {role.name}
               </button>
-              <button type="button" aria-label={tDash("renameButton")} onClick={() => openRename(role)} className="rounded-full p-1 text-muted-foreground transition-colors hover:text-foreground">
+              <button
+                type="button"
+                aria-label={tDash("renameButton")}
+                onClick={() => openRename(role)}
+                className="rounded-full p-1 text-muted-foreground transition-colors hover:text-foreground"
+              >
                 <Pencil className="size-3" />
               </button>
               <button

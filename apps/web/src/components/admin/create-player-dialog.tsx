@@ -14,14 +14,7 @@ import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FormField } from "@/components/admin/form-field";
 import { CountrySelect } from "@/components/admin/country-select";
 import { TeamPicker } from "@/components/admin/team-picker";
@@ -103,7 +96,13 @@ export function CreatePlayerDialog() {
 
             {gameHasVlr(game) && (
               <FormField label={t("edit.fieldVlrId")} htmlFor="create-player-vlr-id" error={err("vlrId")}>
-                <Input id="create-player-vlr-id" inputMode="numeric" value={vlrId} onChange={(e) => setVlrId(e.target.value)} aria-invalid={!!fieldErrors.vlrId} />
+                <Input
+                  id="create-player-vlr-id"
+                  inputMode="numeric"
+                  value={vlrId}
+                  onChange={(e) => setVlrId(e.target.value)}
+                  aria-invalid={!!fieldErrors.vlrId}
+                />
               </FormField>
             )}
 

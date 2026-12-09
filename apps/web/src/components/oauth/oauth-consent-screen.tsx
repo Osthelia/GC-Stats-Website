@@ -26,7 +26,19 @@ function ClientLogo({ logoUrl, name }: { logoUrl: string | null; name: string })
   return <img src={logoUrl} alt={name} className="h-14 w-14 rounded-[14px] object-cover" onError={() => setBroken(true)} />;
 }
 
-export function OAuthConsentScreen({ clientName, clientLogoUrl, username, scopes, params }: { clientName: string; clientLogoUrl: string | null; username: string; scopes: OAuthScope[]; params: AuthorizeParams }) {
+export function OAuthConsentScreen({
+  clientName,
+  clientLogoUrl,
+  username,
+  scopes,
+  params,
+}: {
+  clientName: string;
+  clientLogoUrl: string | null;
+  username: string;
+  scopes: OAuthScope[];
+  params: AuthorizeParams;
+}) {
   const t = useTranslations("oauth.consent");
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState(false);
@@ -74,7 +86,11 @@ export function OAuthConsentScreen({ clientName, clientLogoUrl, username, scopes
           ))}
         </ul>
 
-        {error && <p role="alert" className="mb-4 text-[13px] text-[#e08585]">{t("error")}</p>}
+        {error && (
+          <p role="alert" className="mb-4 text-[13px] text-[#e08585]">
+            {t("error")}
+          </p>
+        )}
 
         <div className="flex gap-3">
           <button

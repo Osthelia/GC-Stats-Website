@@ -117,27 +117,58 @@ export async function searchGlobal(game: GameSlug, rawTerm: string, opts: { perT
 
   const [teamRows, playerRows, tournamentRows, organizationRows] = await Promise.all([
     db
-      .select({ id: teams.id, name: teams.name, shortName: teams.shortName, countryCode: teams.countryCode, secondaryCountryCode: teams.secondaryCountryCode, isActive: teams.isActive })
+      .select({
+        id: teams.id,
+        name: teams.name,
+        shortName: teams.shortName,
+        countryCode: teams.countryCode,
+        secondaryCountryCode: teams.secondaryCountryCode,
+        isActive: teams.isActive,
+      })
       .from(teams)
       .where(and(visibleTeam(game), or(...variants.flatMap((v) => [specialCharFoldedIlike(teams.name, v), specialCharFoldedIlike(teams.shortName, v)]))))
       .orderBy(desc(teams.isActive), specialCharPrefixRank(teams.name, base))
       .limit(candidateLimit),
     db
-      .select({ id: people.id, handle: people.handle, countryCode: people.countryCode, secondaryCountryCode: people.secondaryCountryCode, isActive: people.isActive, lastPlayedAt })
+      .select({
+        id: people.id,
+        handle: people.handle,
+        countryCode: people.countryCode,
+        secondaryCountryCode: people.secondaryCountryCode,
+        isActive: people.isActive,
+        lastPlayedAt,
+      })
       .from(people)
       .where(and(visiblePerson(game), or(...variants.map((v) => specialCharFoldedIlike(people.handle, v)))))
       // Exact handles come before recency, so the limit never drops them.
-      .orderBy(desc(people.isActive), specialCharExactRank(people.handle, base), specialCharPrefixRank(people.handle, base), sql`${lastPlayedAt} desc nulls last`)
+      .orderBy(
+        desc(people.isActive),
+        specialCharExactRank(people.handle, base),
+        specialCharPrefixRank(people.handle, base),
+        sql`${lastPlayedAt} desc nulls last`,
+      )
       .limit(candidateLimit),
     db
       .select({ id: tournaments.id, name: tournaments.name, region: tournaments.region })
       .from(tournaments)
       // V1 only ever searches active tournaments (Tournament::where('active', true)).
-      .where(and(eq(tournaments.active, true), visibleTournament(game), or(...variants.flatMap((v) => [specialCharFoldedIlike(tournaments.name, v), specialCharFoldedArrayIlike(tournaments.keywords, v)]))))
+      .where(
+        and(
+          eq(tournaments.active, true),
+          visibleTournament(game),
+          or(...variants.flatMap((v) => [specialCharFoldedIlike(tournaments.name, v), specialCharFoldedArrayIlike(tournaments.keywords, v)])),
+        ),
+      )
       .orderBy(specialCharPrefixRank(tournaments.name, base))
       .limit(candidateLimit),
     db
-      .select({ id: organizations.id, name: organizations.name, slug: organizations.slug, countryCode: organizations.countryCode, secondaryCountryCode: organizations.secondaryCountryCode })
+      .select({
+        id: organizations.id,
+        name: organizations.name,
+        slug: organizations.slug,
+        countryCode: organizations.countryCode,
+        secondaryCountryCode: organizations.secondaryCountryCode,
+      })
       .from(organizations)
       .where(
         and(
@@ -146,31 +177,63 @@ export async function searchGlobal(game: GameSlug, rawTerm: string, opts: { perT
           // fold of the name, on top of the folded name match.
           or(...variants.flatMap((v) => [specialCharFoldedIlike(organizations.name, v), specialCharFoldedIlike(organizations.slug, v)])),
           // A team-linked organization has no public page.
-          organizationHasNoTeam(game)
-        )
+          organizationHasNoTeam(game),
+        ),
       )
       .orderBy(specialCharPrefixRank(organizations.name, base))
       .limit(candidateLimit),
   ]);
 
   const [teamLogos, personLogos, tournamentLogos, organizationLogos] = await Promise.all([
-    getEntityLogosBatch("team", teamRows.map((t) => t.id), game),
-    getEntityLogosBatch("person", playerRows.map((p) => p.id)),
-    getEntityLogosBatch("tournament", tournamentRows.map((t) => t.id), game),
-    getEntityLogosBatch("organization", organizationRows.map((o) => o.id)),
+    getEntityLogosBatch(
+      "team",
+      teamRows.map((t) => t.id),
+      game,
+    ),
+    getEntityLogosBatch(
+      "person",
+      playerRows.map((p) => p.id),
+    ),
+    getEntityLogosBatch(
+      "tournament",
+      tournamentRows.map((t) => t.id),
+      game,
+    ),
+    getEntityLogosBatch(
+      "organization",
+      organizationRows.map((o) => o.id),
+    ),
   ]);
 
   const [teamPopularity, playerPopularity, tournamentPopularity, organizationPopularity] = await Promise.all([
-    getPopularity(game, "team", teamRows.map((t) => t.id)),
-    getPopularity(game, "player", playerRows.map((p) => p.id)),
-    getPopularity(game, "tournament", tournamentRows.map((t) => t.id)),
-    getPopularity(game, "organization", organizationRows.map((o) => o.id)),
+    getPopularity(
+      game,
+      "team",
+      teamRows.map((t) => t.id),
+    ),
+    getPopularity(
+      game,
+      "player",
+      playerRows.map((p) => p.id),
+    ),
+    getPopularity(
+      game,
+      "tournament",
+      tournamentRows.map((t) => t.id),
+    ),
+    getPopularity(
+      game,
+      "organization",
+      organizationRows.map((o) => o.id),
+    ),
   ]);
 
   const team: SearchResultItem[] = teamRows
     .map((t) => {
       const popularity = teamPopularity.get(t.id) ?? 0;
-      const score = Math.max(scoreMatch(t.name, base, termLen, popularity), t.shortName ? scoreMatch(t.shortName, base, termLen, popularity) : 0) - inactivePenalty(t.isActive);
+      const score =
+        Math.max(scoreMatch(t.name, base, termLen, popularity), t.shortName ? scoreMatch(t.shortName, base, termLen, popularity) : 0) -
+        inactivePenalty(t.isActive);
       return { row: t, score, popularity };
     })
     .sort((a, b) => b.score - a.score)

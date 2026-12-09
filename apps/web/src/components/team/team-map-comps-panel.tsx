@@ -95,7 +95,12 @@ export function TeamMapCompsPanel({
     });
     const cached = matchesByKey.get(key);
     if (opening && (cached === undefined || cached === "error")) {
-      if (cached === "error") setMatchesByKey((prev) => { const next = new Map(prev); next.delete(key); return next; });
+      if (cached === "error")
+        setMatchesByKey((prev) => {
+          const next = new Map(prev);
+          next.delete(key);
+          return next;
+        });
       void loadMatches(key, comp);
     }
   };
@@ -104,11 +109,7 @@ export function TeamMapCompsPanel({
     <div className="flex min-w-0 flex-col gap-4">
       <SegmentedTrack>
         {mapPool.map((m) => (
-          <SegmentedButton
-            key={m.mapName}
-            active={activeMap === m.mapName}
-            onClick={() => setActiveMap(m.mapName)}
-          >
+          <SegmentedButton key={m.mapName} active={activeMap === m.mapName} onClick={() => setActiveMap(m.mapName)}>
             {m.mapName}
           </SegmentedButton>
         ))}
@@ -119,18 +120,10 @@ export function TeamMapCompsPanel({
           className="flex flex-wrap items-center gap-x-6 gap-y-1.5 rounded-lg border border-neutral-800 px-4 py-3"
           style={{ background: "var(--gcs-surface-2)" }}
         >
-          <span className="text-[15px] font-bold text-neutral-100">
-            {activeMapRow.mapName}
-          </span>
+          <span className="text-[15px] font-bold text-neutral-100">{activeMapRow.mapName}</span>
           <span className="font-mono text-xs tabular-nums text-neutral-400">
             {t("mapsRecord")}{" "}
-            <span
-              className={
-                activeMapRow.wins >= activeMapRow.losses
-                  ? "text-[#3fb950]"
-                  : "text-neutral-300"
-              }
-            >
+            <span className={activeMapRow.wins >= activeMapRow.losses ? "text-[#3fb950]" : "text-neutral-300"}>
               {activeMapRow.wins}-{activeMapRow.losses}
             </span>
           </span>
@@ -140,39 +133,25 @@ export function TeamMapCompsPanel({
           <span
             className="font-mono text-xs tabular-nums"
             style={{
-              color:
-                activeMapRow.atkWinPct != null
-                  ? "#f2555a"
-                  : "var(--gcs-text-tertiary)",
+              color: activeMapRow.atkWinPct != null ? "#f2555a" : "var(--gcs-text-tertiary)",
             }}
           >
-            {t("mapsAtkWin")}{" "}
-            {activeMapRow.atkWinPct != null
-              ? `${activeMapRow.atkWinPct}%`
-              : "–"}
+            {t("mapsAtkWin")} {activeMapRow.atkWinPct != null ? `${activeMapRow.atkWinPct}%` : "–"}
           </span>
           <span
             className="font-mono text-xs tabular-nums"
             style={{
-              color:
-                activeMapRow.defWinPct != null
-                  ? "#4c8bf5"
-                  : "var(--gcs-text-tertiary)",
+              color: activeMapRow.defWinPct != null ? "#4c8bf5" : "var(--gcs-text-tertiary)",
             }}
           >
-            {t("mapsDefWin")}{" "}
-            {activeMapRow.defWinPct != null
-              ? `${activeMapRow.defWinPct}%`
-              : "–"}
+            {t("mapsDefWin")} {activeMapRow.defWinPct != null ? `${activeMapRow.defWinPct}%` : "–"}
           </span>
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
         <div className="lg:col-span-3">
-          <h3 className="mb-2.5 text-[11px] font-black tracking-[0.14em] text-neutral-400 uppercase">
-            {t("mapsCompsTitle")}
-          </h3>
+          <h3 className="mb-2.5 text-[11px] font-black tracking-[0.14em] text-neutral-400 uppercase">{t("mapsCompsTitle")}</h3>
           {comps.length === 0 ? (
             <p className="text-sm text-neutral-500">{t("mapsCompsEmpty")}</p>
           ) : (
@@ -182,11 +161,7 @@ export function TeamMapCompsPanel({
                 const open = openComps.has(key);
                 const compMatches = matchesByKey.get(key);
                 return (
-                  <div
-                    key={key}
-                    className="overflow-hidden rounded-lg border border-neutral-800"
-                    style={{ background: "var(--gcs-surface-2)" }}
-                  >
+                  <div key={key} className="overflow-hidden rounded-lg border border-neutral-800" style={{ background: "var(--gcs-surface-2)" }}>
                     <button
                       type="button"
                       onClick={() => toggleComp(key, comp)}
@@ -200,10 +175,7 @@ export function TeamMapCompsPanel({
                       </div>
                       <div className="flex flex-none items-center gap-3">
                         <span className="font-mono text-xs tabular-nums text-neutral-400">
-                          {t("mapsCompsPlayed", { count: comp.count })} ·{" "}
-                          <span style={{ color: GOLD }}>
-                            {comp.winPct ?? 0}%
-                          </span>
+                          {t("mapsCompsPlayed", { count: comp.count })} · <span style={{ color: GOLD }}>{comp.winPct ?? 0}%</span>
                         </span>
                         <ChevronIcon open={open} />
                       </div>
@@ -217,13 +189,9 @@ export function TeamMapCompsPanel({
                             {t("mapsCompsLoading")}
                           </p>
                         ) : compMatches === "error" ? (
-                          <p className="px-2 py-2 text-xs text-[#f2555a]">
-                            {t("mapsCompsLoadError")}
-                          </p>
+                          <p className="px-2 py-2 text-xs text-[#f2555a]">{t("mapsCompsLoadError")}</p>
                         ) : compMatches.length === 0 ? (
-                          <p className="px-2 py-2 text-xs text-neutral-500">
-                            {t("mapsCompsEmpty")}
-                          </p>
+                          <p className="px-2 py-2 text-xs text-neutral-500">{t("mapsCompsEmpty")}</p>
                         ) : (
                           compMatches.map((m) => (
                             <Link
@@ -235,9 +203,7 @@ export function TeamMapCompsPanel({
                                 <span
                                   className="h-1.5 w-1.5 flex-none rounded-full"
                                   style={{
-                                    background: m.won
-                                      ? "#3fb950"
-                                      : tint("#f2555a", 0.7),
+                                    background: m.won ? "#3fb950" : tint("#f2555a", 0.7),
                                   }}
                                 />
                                 <span className="truncate">
@@ -245,11 +211,7 @@ export function TeamMapCompsPanel({
                                 </span>
                               </span>
                               <span className="flex flex-none items-center gap-2">
-                                <FormattedDate
-                                  date={m.scheduledAt}
-                                  mode="date"
-                                  className="text-neutral-600"
-                                />
+                                <FormattedDate date={m.scheduledAt} mode="date" className="text-neutral-600" />
                                 <span className="font-mono tabular-nums text-neutral-300">
                                   {m.ownScore}-{m.oppScore}
                                 </span>
@@ -267,13 +229,8 @@ export function TeamMapCompsPanel({
         </div>
 
         <div className="lg:col-span-2">
-          <h3 className="mb-2.5 text-[11px] font-black tracking-[0.14em] text-neutral-400 uppercase">
-            {t("mapsPickRatesTitle")}
-          </h3>
-          <PickRateList
-            rates={pickRates}
-            emptyLabel={t("mapsPickRatesEmpty")}
-          />
+          <h3 className="mb-2.5 text-[11px] font-black tracking-[0.14em] text-neutral-400 uppercase">{t("mapsPickRatesTitle")}</h3>
+          <PickRateList rates={pickRates} emptyLabel={t("mapsPickRatesEmpty")} />
         </div>
       </div>
     </div>

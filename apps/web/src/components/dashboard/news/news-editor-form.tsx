@@ -71,7 +71,11 @@ export function NewsEditorForm({
   const [excerpt, setExcerpt] = useState(article?.excerpt ?? "");
   const [content, setContent] = useState(article?.content ?? "");
   const [author, setAuthor] = useState<EntityOption | null>(article ? { id: article.authorId, label: article.authorName } : null);
-  const [relations, setRelations] = useState<NewsRelationsValue>({ teams: article?.teams ?? [], people: article?.people ?? [], tournaments: article?.tournaments ?? [] });
+  const [relations, setRelations] = useState<NewsRelationsValue>({
+    teams: article?.teams ?? [],
+    people: article?.people ?? [],
+    tournaments: article?.tournaments ?? [],
+  });
   const [images, setImages] = useState(article?.images ?? []);
   const [coverUrl, setCoverUrl] = useState(article?.imageCover ?? null);
 
@@ -169,7 +173,14 @@ export function NewsEditorForm({
               )}
 
               <FormField label={t("fieldExcerpt")} htmlFor="news-excerpt" hint={t("fieldExcerptHint")} error={err("excerpt")}>
-                <Textarea id="news-excerpt" rows={2} value={excerpt} onChange={(e) => setExcerpt(e.target.value)} disabled={!editable} aria-invalid={!!fieldErrors.excerpt} />
+                <Textarea
+                  id="news-excerpt"
+                  rows={2}
+                  value={excerpt}
+                  onChange={(e) => setExcerpt(e.target.value)}
+                  disabled={!editable}
+                  aria-invalid={!!fieldErrors.excerpt}
+                />
               </FormField>
 
               <FormField label={t("fieldContent")} htmlFor="news-content" required error={err("content")}>

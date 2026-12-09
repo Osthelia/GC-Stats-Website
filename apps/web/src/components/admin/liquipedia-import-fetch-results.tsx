@@ -47,7 +47,11 @@ export function LiquipediaImportFetchResults({ tournamentId, matchId, fetches }:
               : "flex items-start gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 p-2.5 text-sm"
           }
         >
-          {fetch.status === "fetched" ? <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-emerald-500" /> : <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-amber-500" />}
+          {fetch.status === "fetched" ? (
+            <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-emerald-500" />
+          ) : (
+            <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-amber-500" />
+          )}
           <div className="flex flex-col gap-0.5">
             <span className="font-medium">{t("mapLabel", { order: fetch.order, map: fetch.mapName })}</span>
             {fetch.status === "fetched" ? (

@@ -11,7 +11,7 @@
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
-import { users, gameTables, valorantTables } from "@gc-stats/db";
+import { users, gameTables, type valorantTables } from "@gc-stats/db";
 import type { GameSlug } from "@gc-stats/db/game";
 import { getStageEditorData, type EditorMatch, type EditorEdge } from "@/lib/admin-bracket-editor-data";
 import { listTournamentStages } from "@/lib/admin-tournament-detail";
@@ -19,7 +19,15 @@ import { computeContainerStandings } from "@/lib/bracket/standings";
 import { parseGroupConfig } from "@/lib/bracket/config-types";
 import { isDoubleForfeit } from "@/lib/bracket/match-outcome";
 import { computeVirtualBracket, getPickableMatches } from "./bracket-fill";
-import { scoreBracketMatchPick, scoreStandingPick, scoreGroupMatchPick, isCorrectGroupMatchPick, defaultPickemScoring, PICKEM_SCORING_VERSION, type PhaseScoringConfig } from "./scoring";
+import {
+  scoreBracketMatchPick,
+  scoreStandingPick,
+  scoreGroupMatchPick,
+  isCorrectGroupMatchPick,
+  defaultPickemScoring,
+  PICKEM_SCORING_VERSION,
+  type PhaseScoringConfig,
+} from "./scoring";
 
 export type PickemStagePhase = { id: number; name: string; status: "pending" | "active" | "completed"; startDate: string | null; endDate: string | null };
 
@@ -52,7 +60,9 @@ export function isGroupMatchLocked(match: Pick<EditorMatch, "status" | "entrantA
 /** Public-facing stage list for a tournament's pick'em tab — active (publicly visible) stages with pick'em enabled, in stage order. */
 export async function getPickemEnabledStages(game: GameSlug, tournamentId: number): Promise<PickemStagePhase[]> {
   const stages = await listTournamentStages(game, tournamentId);
-  return stages.filter((s) => s.active && s.pickemEnabled).map((s) => ({ id: s.id, name: s.name, status: s.status, startDate: s.startDate, endDate: s.endDate }));
+  return stages
+    .filter((s) => s.active && s.pickemEnabled)
+    .map((s) => ({ id: s.id, name: s.name, status: s.status, startDate: s.startDate, endDate: s.endDate }));
 }
 
 export type PickemPhase = "notConfigured" | "notOpenYet" | "open" | "locked";
@@ -88,13 +98,14 @@ export async function getStagePickemStatus(game: GameSlug, stageId: number): Pro
     .where(matchesMode ? and(eq(stageContainers.stageId, stageId), eq(stageContainers.containerType, "bracket")) : eq(stageContainers.stageId, stageId));
   const [stage] = matchesMode ? await db.select({ status: stages.status }).from(stages).where(eq(stages.id, stageId)) : [];
   const groupStatuses = matchesMode
-    ? await db.select({ status: stageContainers.status }).from(stageContainers).where(and(eq(stageContainers.stageId, stageId), eq(stageContainers.containerType, "group")))
+    ? await db
+        .select({ status: stageContainers.status })
+        .from(stageContainers)
+        .where(and(eq(stageContainers.stageId, stageId), eq(stageContainers.containerType, "group")))
     : [];
 
   const closesAtRaw = row?.earliest ?? null;
-  const closesAt = closesAtRaw
-      ? new Date(closesAtRaw)
-      : null;
+  const closesAt = closesAtRaw ? new Date(closesAtRaw) : null;
   const enabled = settings?.enabled ?? false;
   const opensAt = settings?.opensAt ?? null;
 
@@ -144,16 +155,28 @@ export async function getUserBracketPicks(game: GameSlug, userId: string, stageI
 }
 
 /** Standing picks without the disqualified teams */
-function withoutDisqualified<T extends { userId?: string; containerId: number; entrantId: number; predictedRank: number }>(rows: T[], disqualified: Set<number>): T[] {
+function withoutDisqualified<T extends { userId?: string; containerId: number; entrantId: number; predictedRank: number }>(
+  rows: T[],
+  disqualified: Set<number>,
+): T[] {
   const removed = rows.filter((r) => disqualified.has(r.entrantId));
   if (removed.length === 0) return rows;
   return rows
     .filter((r) => !disqualified.has(r.entrantId))
-    .map((r) => ({ ...r, predictedRank: r.predictedRank - removed.filter((d) => d.userId === r.userId && d.containerId === r.containerId && d.predictedRank < r.predictedRank).length }));
+    .map((r) => ({
+      ...r,
+      predictedRank:
+        r.predictedRank - removed.filter((d) => d.userId === r.userId && d.containerId === r.containerId && d.predictedRank < r.predictedRank).length,
+    }));
 }
 
 /** containerId -> predictedRank -> entrantId, without the disqualified teams. */
-export async function getUserStandingPicks(game: GameSlug, userId: string, stageId: number, disqualified: Set<number>): Promise<Map<number, Map<number, number>>> {
+export async function getUserStandingPicks(
+  game: GameSlug,
+  userId: string,
+  stageId: number,
+  disqualified: Set<number>,
+): Promise<Map<number, Map<number, number>>> {
   const { pickemStandingPicks } = gameTables(game);
   const rows = await db
     .select({ containerId: pickemStandingPicks.containerId, entrantId: pickemStandingPicks.entrantId, predictedRank: pickemStandingPicks.predictedRank })
@@ -220,14 +243,22 @@ export async function getPickFormData(game: GameSlug, userId: string, stageId: n
 
   // A disqualified team can't be picked: it is left out of every group's table.
   const disqualified = new Set(editorData.entrants.filter((e) => e.disqualified).map((e) => e.id));
-  const [userMatchPicks, userStandingPicks] = await Promise.all([getUserBracketPicks(game, userId, stageId), getUserStandingPicks(game, userId, stageId, disqualified)]);
+  const [userMatchPicks, userStandingPicks] = await Promise.all([
+    getUserBracketPicks(game, userId, stageId),
+    getUserStandingPicks(game, userId, stageId, disqualified),
+  ]);
 
   const groupContainerRows = editorData.containers.filter((c) => c.containerType === "group");
   const groupEntryRows = groupContainerRows.length
     ? await db
         .select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId })
         .from(groupEntries)
-        .where(inArray(groupEntries.containerId, groupContainerRows.map((c) => c.id)))
+        .where(
+          inArray(
+            groupEntries.containerId,
+            groupContainerRows.map((c) => c.id),
+          ),
+        )
     : [];
   const entrantIdsByContainer = new Map<number, number[]>();
   for (const row of groupEntryRows) {
@@ -245,10 +276,13 @@ export async function getPickFormData(game: GameSlug, userId: string, stageId: n
     entrants: (entrantIdsByContainer.get(c.id) ?? []).map((id) => ({ id, name: entrantNames[id] ?? `#${id}` })),
   }));
 
-  const bracketContainers: PickFormBracketContainer[] = editorData.containers.filter((c) => c.containerType === "bracket").map((c) => ({ containerId: c.id, name: c.name }));
+  const bracketContainers: PickFormBracketContainer[] = editorData.containers
+    .filter((c) => c.containerType === "bracket")
+    .map((c) => ({ containerId: c.id, name: c.name }));
   const { bracketMatches, bracketEdges } = getStageBracketMatchesAndEdges(editorData);
 
-  const groupMatches: PickFormGroupMatch[] = status.groupPickMode === "matches" ? getStageGroupMatches(editorData).map((m) => ({ ...m, locked: isGroupMatchLocked(m, now) })) : [];
+  const groupMatches: PickFormGroupMatch[] =
+    status.groupPickMode === "matches" ? getStageGroupMatches(editorData).map((m) => ({ ...m, locked: isGroupMatchLocked(m, now) })) : [];
   const groupMatchIds = new Set(groupMatches.map((m) => m.id));
 
   const initialMatchPicks: Record<number, number> = {};
@@ -266,8 +300,7 @@ export async function getPickFormData(game: GameSlug, userId: string, stageId: n
   }
 
   // Only the locked read-only view checks standings against the real ranks.
-  const rankedContainers =
-    status.phase === "locked" && status.groupPickMode === "standings" ? groupContainerRows.filter((c) => c.status === "completed") : [];
+  const rankedContainers = status.phase === "locked" && status.groupPickMode === "standings" ? groupContainerRows.filter((c) => c.status === "completed") : [];
   const rankings = await Promise.all(rankedContainers.map(async (c) => [c.id, await computeContainerStandings(game, db, c.id, c.config)] as const));
   const actualStandingRanks: Record<number, Record<number, number>> = {};
   for (const [containerId, ranked] of rankings) actualStandingRanks[containerId] = Object.fromEntries(ranked.map((r) => [Number(r.id), r.position]));
@@ -342,7 +375,10 @@ export async function saveStagePicks(game: GameSlug, userId: string, stageId: nu
 
   const groupContainerIds = standingsMode ? editorData.containers.filter((c) => c.containerType === "group").map((c) => c.id) : [];
   const groupEntryRows = groupContainerIds.length
-    ? await db.select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId }).from(groupEntries).where(inArray(groupEntries.containerId, groupContainerIds))
+    ? await db
+        .select({ containerId: groupEntries.containerId, entrantId: groupEntries.entrantId })
+        .from(groupEntries)
+        .where(inArray(groupEntries.containerId, groupContainerIds))
     : [];
   // Same teams as the pick form: a disqualified team is not part of the table to predict.
   const disqualified = new Set(editorData.entrants.filter((e) => e.disqualified).map((e) => e.id));
@@ -368,7 +404,9 @@ export async function saveStagePicks(game: GameSlug, userId: string, stageId: nu
   const bracketMatchIds = bracketMatches.map((m) => m.id);
   await db.transaction(async (tx) => {
     if (bracketMatchIds.length > 0) {
-      await tx.delete(pickemMatchPicks).where(and(eq(pickemMatchPicks.userId, userId), eq(pickemMatchPicks.stageId, stageId), inArray(pickemMatchPicks.matchId, bracketMatchIds)));
+      await tx
+        .delete(pickemMatchPicks)
+        .where(and(eq(pickemMatchPicks.userId, userId), eq(pickemMatchPicks.stageId, stageId), inArray(pickemMatchPicks.matchId, bracketMatchIds)));
     }
     await tx.delete(pickemStandingPicks).where(and(eq(pickemStandingPicks.userId, userId), eq(pickemStandingPicks.stageId, stageId)));
 
@@ -376,7 +414,9 @@ export async function saveStagePicks(game: GameSlug, userId: string, stageId: nu
       await tx.insert(pickemMatchPicks).values(input.matchPicks.map((p) => ({ userId, stageId, matchId: p.matchId, predictedWinnerEntrantId: p.entrantId })));
     }
     if (input.standingPicks.length > 0) {
-      await tx.insert(pickemStandingPicks).values(input.standingPicks.map((p) => ({ userId, stageId, containerId: p.containerId, entrantId: p.entrantId, predictedRank: p.predictedRank })));
+      await tx
+        .insert(pickemStandingPicks)
+        .values(input.standingPicks.map((p) => ({ userId, stageId, containerId: p.containerId, entrantId: p.entrantId, predictedRank: p.predictedRank })));
     }
   });
 
@@ -458,7 +498,9 @@ async function loadStageLeaderboardContext(game: GameSlug, stageId: number): Pro
   const standingPickRows = withoutDisqualified(allStandingPickRows, new Set(editorData.entrants.filter((e) => e.disqualified).map((e) => e.id)));
 
   const groupContainers = matchesMode ? [] : editorData.containers.filter((c) => c.containerType === "group" && c.status === "completed");
-  const rankings = await Promise.all(groupContainers.map(async (c) => [c.id, await computeContainerStandings(game, db, c.id, c.config, editorData.containers)] as const));
+  const rankings = await Promise.all(
+    groupContainers.map(async (c) => [c.id, await computeContainerStandings(game, db, c.id, c.config, editorData.containers)] as const),
+  );
   const rankByContainerAndEntrant = new Map(rankings.map(([containerId, ranked]) => [containerId, new Map(ranked.map((r) => [Number(r.id), r.position]))]));
 
   const participantIds = [...new Set([...matchPickRows.map((r) => r.userId), ...standingPickRows.map((r) => r.userId)])];
@@ -480,7 +522,7 @@ async function loadStageLeaderboardContext(game: GameSlug, stageId: number): Pro
     matchPickRows,
     standingPickRows,
     rankByContainerAndEntrant,
-    nameById
+    nameById,
   };
 }
 
@@ -493,7 +535,17 @@ async function loadStageLeaderboardContext(game: GameSlug, stageId: number): Pro
  * directly).
  */
 function scoreStageLeaderboard(ctx: StageLeaderboardContext, config: PhaseScoringConfig, restrictToUserIds?: string[]): LeaderboardEntry[] {
-  const { scoringVersion, matchById, bracketMatches, bracketEdges, bracketMatchIds, groupMatchIds, matchPickRows, standingPickRows, rankByContainerAndEntrant } = ctx;
+  const {
+    scoringVersion,
+    matchById,
+    bracketMatches,
+    bracketEdges,
+    bracketMatchIds,
+    groupMatchIds,
+    matchPickRows,
+    standingPickRows,
+    rankByContainerAndEntrant,
+  } = ctx;
   let participantIds = new Set<string>([...matchPickRows.map((r) => r.userId), ...standingPickRows.map((r) => r.userId)]);
   if (restrictToUserIds) {
     const allowed = new Set(restrictToUserIds);
@@ -572,7 +624,12 @@ function scoreStageLeaderboard(ctx: StageLeaderboardContext, config: PhaseScorin
 }
 
 /** `config` null scores with the stage's default config (`defaultPickemScoring` of its scoring version). */
-export async function computeStageLeaderboard(game: GameSlug, stageId: number, config: PhaseScoringConfig | null, restrictToUserIds?: string[]): Promise<LeaderboardEntry[]> {
+export async function computeStageLeaderboard(
+  game: GameSlug,
+  stageId: number,
+  config: PhaseScoringConfig | null,
+  restrictToUserIds?: string[],
+): Promise<LeaderboardEntry[]> {
   const ctx = await loadStageLeaderboardContext(game, stageId);
   if (!ctx) return [];
   return scoreStageLeaderboard(ctx, config ?? defaultPickemScoring(ctx.scoringVersion), restrictToUserIds);
@@ -586,7 +643,10 @@ export async function getMyGroupsForTournament(game: GameSlug, userId: string, t
   if (groupRows.length === 0) return [];
 
   const groupIds = groupRows.map((g) => g.id);
-  const memberRows = await db.select({ groupId: pickemGroupMembers.groupId, userId: pickemGroupMembers.userId }).from(pickemGroupMembers).where(inArray(pickemGroupMembers.groupId, groupIds));
+  const memberRows = await db
+    .select({ groupId: pickemGroupMembers.groupId, userId: pickemGroupMembers.userId })
+    .from(pickemGroupMembers)
+    .where(inArray(pickemGroupMembers.groupId, groupIds));
 
   const memberIdsByGroup = new Map<number, string[]>();
   for (const r of memberRows) {
@@ -597,7 +657,13 @@ export async function getMyGroupsForTournament(game: GameSlug, userId: string, t
 
   return groupRows
     .filter((g) => (memberIdsByGroup.get(g.id) ?? []).includes(userId))
-    .map((g) => ({ id: g.id, name: g.name, scoringMode: g.scoringMode, memberCount: (memberIdsByGroup.get(g.id) ?? []).length, isOwner: g.ownerUserId === userId }));
+    .map((g) => ({
+      id: g.id,
+      name: g.name,
+      scoringMode: g.scoringMode,
+      memberCount: (memberIdsByGroup.get(g.id) ?? []).length,
+      isOwner: g.ownerUserId === userId,
+    }));
 }
 
 export type PickemGroupDetail = {
@@ -634,14 +700,20 @@ export async function getGroupDetail(game: GameSlug, groupId: number): Promise<P
 
 async function getStageScoringVersion(game: GameSlug, stageId: number): Promise<number> {
   const { pickemStageSettings } = gameTables(game);
-  const [row] = await db.select({ scoringVersion: pickemStageSettings.scoringVersion }).from(pickemStageSettings).where(eq(pickemStageSettings.stageId, stageId));
+  const [row] = await db
+    .select({ scoringVersion: pickemStageSettings.scoringVersion })
+    .from(pickemStageSettings)
+    .where(eq(pickemStageSettings.stageId, stageId));
   return row?.scoringVersion ?? PICKEM_SCORING_VERSION;
 }
 
 /** A group's custom points for a stage, or null when it has none saved yet. */
 async function getGroupPhasePoints(game: GameSlug, groupId: number, stageId: number): Promise<PhaseScoringConfig | null> {
   const { pickemGroupPhasePoints } = gameTables(game);
-  const [row] = await db.select().from(pickemGroupPhasePoints).where(and(eq(pickemGroupPhasePoints.groupId, groupId), eq(pickemGroupPhasePoints.stageId, stageId)));
+  const [row] = await db
+    .select()
+    .from(pickemGroupPhasePoints)
+    .where(and(eq(pickemGroupPhasePoints.groupId, groupId), eq(pickemGroupPhasePoints.stageId, stageId)));
   if (!row) return null;
   return {
     teamCorrectPoints: row.teamCorrectPoints,
@@ -653,7 +725,11 @@ async function getGroupPhasePoints(game: GameSlug, groupId: number, stageId: num
 }
 
 /** Scoring config of a stage, for a group (its custom points when it uses them) or the global default. */
-export async function getStageScoringConfig(game: GameSlug, stageId: number, group?: { id: number; scoringMode: "default" | "custom" }): Promise<PhaseScoringConfig> {
+export async function getStageScoringConfig(
+  game: GameSlug,
+  stageId: number,
+  group?: { id: number; scoringMode: "default" | "custom" },
+): Promise<PhaseScoringConfig> {
   const custom = group?.scoringMode === "custom" ? await getGroupPhasePoints(game, group.id, stageId) : null;
   return custom ?? defaultPickemScoring(await getStageScoringVersion(game, stageId));
 }
@@ -680,12 +756,23 @@ export async function getStageScoringScopes(game: GameSlug, stageId: number, tou
 
   const groups = await getMyGroupsForTournament(game, userId, tournamentId);
   const groupScopes = await Promise.all(
-    groups.map(async (g) => ({ g, detail: await getGroupDetail(game, g.id), custom: g.scoringMode === "custom" ? await getGroupPhasePoints(game, g.id, stageId) : null }))
+    groups.map(async (g) => ({
+      g,
+      detail: await getGroupDetail(game, g.id),
+      custom: g.scoringMode === "custom" ? await getGroupPhasePoints(game, g.id, stageId) : null,
+    })),
   );
   for (const { g, detail, custom } of groupScopes) {
     if (!detail) continue;
     const config = custom ?? defaultConfig;
-    scopes.push({ scope: { kind: "group", groupId: g.id, groupName: g.name }, config, leaderboard: score(config, detail.members.map((m) => m.userId)) });
+    scopes.push({
+      scope: { kind: "group", groupId: g.id, groupName: g.name },
+      config,
+      leaderboard: score(
+        config,
+        detail.members.map((m) => m.userId),
+      ),
+    });
   }
   return scopes;
 }

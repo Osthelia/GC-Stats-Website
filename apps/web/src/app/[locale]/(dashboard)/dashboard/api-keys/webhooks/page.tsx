@@ -21,7 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("pageTitle") };
 }
 
-export default async function DashboardPersonalWebhooksPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ key?: string }> }) {
+export default async function DashboardPersonalWebhooksPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ key?: string }>;
+}) {
   const [{ locale }, { key }] = await Promise.all([params, searchParams]);
   const { userId } = await requireApiKeyAccess(locale as AppLocale);
   const keys = await listPersonalApiKeys(userId);

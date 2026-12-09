@@ -23,7 +23,8 @@ export interface RoundState {
   planted: boolean;
 }
 
-export type TimelineEvent = { type: "plant"; before: RoundState; after: RoundState } | { type: "kill"; kill: RatingKill; before: RoundState; after: RoundState };
+export type TimelineEvent =
+  { type: "plant"; before: RoundState; after: RoundState } | { type: "kill"; kill: RatingKill; before: RoundState; after: RoundState };
 
 export interface RoundTimeline {
   econ: EconBucket;

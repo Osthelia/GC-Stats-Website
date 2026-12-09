@@ -10,7 +10,7 @@
  */
 
 import { and, inArray, isNotNull } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
 import { searchGlobal, type SearchResultItem } from "@/lib/search";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -60,7 +60,14 @@ export async function searchV2(game: GameSlug, term: string, perTypeLimit: numbe
   const results = await searchGlobal(game, term, { perTypeLimit });
   const playerIds = results.player.map((p) => p.id);
   const claimed = playerIds.length
-    ? new Set((await db.select({ id: people.id }).from(people).where(and(inArray(people.id, playerIds), isNotNull(people.userId)))).map((r) => r.id))
+    ? new Set(
+        (
+          await db
+            .select({ id: people.id })
+            .from(people)
+            .where(and(inArray(people.id, playerIds), isNotNull(people.userId)))
+        ).map((r) => r.id),
+      )
     : new Set<number>();
 
   return {

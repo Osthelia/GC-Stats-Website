@@ -58,7 +58,8 @@ describe("classifyTweet", () => {
     vi.unstubAllEnvs();
   });
 
-  const toolResponse = (input: object) => new Response(JSON.stringify({ content: [{ type: "tool_use", input }], usage: { input_tokens: 10, output_tokens: 5 } }), { status: 200 });
+  const toolResponse = (input: object) =>
+    new Response(JSON.stringify({ content: [{ type: "tool_use", input }], usage: { input_tokens: 10, output_tokens: 5 } }), { status: 200 });
   const input = { text: "hello", media: [], teamName: "T" };
 
   it("retries a 429 with exponential delays then succeeds", async () => {

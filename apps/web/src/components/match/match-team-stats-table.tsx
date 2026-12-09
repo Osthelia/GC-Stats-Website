@@ -69,7 +69,10 @@ export function MatchTeamStatsTable({
 
       <div className="no-scrollbar hidden w-full overflow-x-auto md:block">
         <div className="w-full min-w-[1270px]">
-          <div className="grid gap-3 border-b border-neutral-800 px-3 py-2 text-[10px] font-black tracking-wide text-neutral-500 uppercase" style={{ gridTemplateColumns: GRID_COLS }}>
+          <div
+            className="grid gap-3 border-b border-neutral-800 px-3 py-2 text-[10px] font-black tracking-wide text-neutral-500 uppercase"
+            style={{ gridTemplateColumns: GRID_COLS }}
+          >
             <div>{t("colAgent")}</div>
             <div>{t("colPlayer")}</div>
             <div aria-hidden />
@@ -117,7 +120,11 @@ export function MatchTeamStatsTable({
               const rightAgents = right ? (right.agents.length ? right.agents : right.agentName ? [right.agentName] : []) : [];
 
               return (
-                <div key={i} className={`grid items-center gap-3 px-3 py-2.5 transition-colors hover:bg-white/2.5 ${i % 2 === 1 ? "bg-white/2" : ""}`} style={{ gridTemplateColumns: GRID_COLS }}>
+                <div
+                  key={i}
+                  className={`grid items-center gap-3 px-3 py-2.5 transition-colors hover:bg-white/2.5 ${i % 2 === 1 ? "bg-white/2" : ""}`}
+                  style={{ gridTemplateColumns: GRID_COLS }}
+                >
                   <div className="flex flex-wrap gap-1.5">
                     {leftAgents.map((agent, ai) => (
                       <AgentIcon key={ai} agent={agent} size="h-7 w-7" />
@@ -130,7 +137,9 @@ export function MatchTeamStatsTable({
                         <PlayerLink p={left} className="min-w-0 truncate px-1 transition-colors hover:text-[#e4ae22]">
                           {left.handle}
                         </PlayerLink>
-                        {isMvp(left) && <span className="shrink-0 rounded bg-[#e4ae22] px-1.5 py-0.5 text-[9px] font-black text-black uppercase">{t("mvp")}</span>}
+                        {isMvp(left) && (
+                          <span className="shrink-0 rounded bg-[#e4ae22] px-1.5 py-0.5 text-[9px] font-black text-black uppercase">{t("mvp")}</span>
+                        )}
                       </div>
                     )}
                   </div>
@@ -151,13 +160,17 @@ export function MatchTeamStatsTable({
                   </div>
                   <div className="text-center text-[12.5px] text-neutral-300">{left?.adr ?? ""}</div>
                   <div className="text-center text-[12.5px] font-semibold text-neutral-300">{left ? `${Math.round(left.kastPercentage)}%` : ""}</div>
-                  <div className={`text-center text-[12.5px] font-semibold ${left ? fkColor(left.firstKills, left.firstDeaths) : "text-neutral-600"}`}>{left ? `${left.firstKills}-${left.firstDeaths}` : ""}</div>
+                  <div className={`text-center text-[12.5px] font-semibold ${left ? fkColor(left.firstKills, left.firstDeaths) : "text-neutral-600"}`}>
+                    {left ? `${left.firstKills}-${left.firstDeaths}` : ""}
+                  </div>
                   <div className="text-center text-[12.5px] text-neutral-400">{left ? `${Math.round(left.headshotPercentage)}%` : ""}</div>
 
                   <div aria-hidden className="h-full w-px justify-self-center bg-white/5" />
 
                   <div className="text-center text-[12.5px] text-neutral-400">{right ? `${Math.round(right.headshotPercentage)}%` : ""}</div>
-                  <div className={`text-center text-[12.5px] font-semibold ${right ? fkColor(right.firstKills, right.firstDeaths) : "text-neutral-600"}`}>{right ? `${right.firstKills}-${right.firstDeaths}` : ""}</div>
+                  <div className={`text-center text-[12.5px] font-semibold ${right ? fkColor(right.firstKills, right.firstDeaths) : "text-neutral-600"}`}>
+                    {right ? `${right.firstKills}-${right.firstDeaths}` : ""}
+                  </div>
                   <div className="text-center text-[12.5px] font-semibold text-neutral-300">{right ? `${Math.round(right.kastPercentage)}%` : ""}</div>
                   <div className="text-center text-[12.5px] text-neutral-300">{right?.adr ?? ""}</div>
                   <div className="text-center text-[12.5px] whitespace-nowrap tabular-nums">
@@ -178,7 +191,9 @@ export function MatchTeamStatsTable({
                   <div className="min-w-0 text-right text-[13px] font-black text-(--gcs-text) uppercase italic">
                     {right && (
                       <div className="flex min-w-0 items-center justify-end gap-2">
-                        {isMvp(right) && <span className="shrink-0 rounded bg-[#e4ae22] px-1.5 py-0.5 text-[9px] font-black text-black uppercase">{t("mvp")}</span>}
+                        {isMvp(right) && (
+                          <span className="shrink-0 rounded bg-[#e4ae22] px-1.5 py-0.5 text-[9px] font-black text-black uppercase">{t("mvp")}</span>
+                        )}
                         <PlayerLink p={right} className="min-w-0 truncate px-1 transition-colors hover:text-[#e4ae22]">
                           {right.handle}
                         </PlayerLink>
@@ -207,7 +222,10 @@ export function MatchTeamStatsTable({
             <div className="mb-2 px-3 text-center text-[13px] font-black tracking-wide text-(--gcs-text) uppercase italic">{team.name}</div>
             <div className="no-scrollbar overflow-x-auto">
               <div className="min-w-[460px] px-3">
-                <div className="grid items-center gap-2 pb-1.5 text-[9px] font-black tracking-wide text-neutral-500 uppercase" style={{ gridTemplateColumns: GRID_COLS_MOBILE }}>
+                <div
+                  className="grid items-center gap-2 pb-1.5 text-[9px] font-black tracking-wide text-neutral-500 uppercase"
+                  style={{ gridTemplateColumns: GRID_COLS_MOBILE }}
+                >
                   <div />
                   <div>{t("colPlayer")}</div>
                   <div className="text-center text-neutral-300" title={t("ratingFull")}>

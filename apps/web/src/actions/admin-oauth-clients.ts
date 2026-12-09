@@ -51,7 +51,14 @@ function validateOAuthClientInput(input: OAuthClientInput): { fieldErrors: OAuth
   if (!name) fieldErrors.name = "required";
   else if (name.length > 100) fieldErrors.name = "tooLong";
 
-  const redirectUris = [...new Set(input.redirectUris.split("\n").map((line) => line.trim()).filter(Boolean))];
+  const redirectUris = [
+    ...new Set(
+      input.redirectUris
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean),
+    ),
+  ];
   if (redirectUris.length === 0) fieldErrors.redirectUris = "required";
   else if (redirectUris.some((uri) => !isValidRedirectUri(uri))) fieldErrors.redirectUris = "invalid";
 
@@ -71,7 +78,8 @@ function validateOAuthClientInput(input: OAuthClientInput): { fieldErrors: OAuth
   return { fieldErrors, redirectUris };
 }
 
-export type CreateOAuthClientResult = { ok: true; id: number; clientId: string; clientSecret: string | null } | { ok: false; fieldErrors: OAuthClientFieldErrors };
+export type CreateOAuthClientResult =
+  { ok: true; id: number; clientId: string; clientSecret: string | null } | { ok: false; fieldErrors: OAuthClientFieldErrors };
 
 export async function createOAuthClient(input: OAuthClientInput): Promise<CreateOAuthClientResult> {
   await requireOAuthClientsActor();
@@ -131,12 +139,19 @@ export type RegenerateOAuthClientSecretResult = { ok: true; clientSecret: string
 export async function regenerateOAuthClientSecret(id: number): Promise<RegenerateOAuthClientSecretResult> {
   await requireOAuthClientsActor();
 
-  const [existing] = await db.select({ clientId: oauthClients.clientId, isConfidential: oauthClients.isConfidential }).from(oauthClients).where(eq(oauthClients.id, id)).limit(1);
+  const [existing] = await db
+    .select({ clientId: oauthClients.clientId, isConfidential: oauthClients.isConfidential })
+    .from(oauthClients)
+    .where(eq(oauthClients.id, id))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
   if (!existing.isConfidential) return { ok: false, error: "publicClient" };
 
   const plainSecret = generateOpaqueToken("gcs_cs_");
-  await db.update(oauthClients).set({ clientSecretHash: hashOpaqueToken(plainSecret) }).where(eq(oauthClients.id, id));
+  await db
+    .update(oauthClients)
+    .set({ clientSecretHash: hashOpaqueToken(plainSecret) })
+    .where(eq(oauthClients.id, id));
   return { ok: true, clientSecret: plainSecret };
 }
 

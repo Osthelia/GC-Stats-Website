@@ -28,16 +28,15 @@ async function syncPermissions(pool) {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-    const { rows } = await client.query(
-      `INSERT INTO permissions (name) SELECT unnest($1::text[]) ON CONFLICT (name) DO NOTHING RETURNING name`,
-      [ALL_PERMISSIONS]
-    );
+    const { rows } = await client.query(`INSERT INTO permissions (name) SELECT unnest($1::text[]) ON CONFLICT (name) DO NOTHING RETURNING name`, [
+      ALL_PERMISSIONS,
+    ]);
     await client.query(
       `INSERT INTO role_permissions (role_id, permission_id)
        SELECT r.id, p.id FROM roles r CROSS JOIN permissions p
        WHERE r.is_super_admin AND p.name = ANY($1::text[])
        ON CONFLICT DO NOTHING`,
-      [ALL_PERMISSIONS]
+      [ALL_PERMISSIONS],
     );
     await client.query("COMMIT");
     console.log("Permissions synced (%d new)", rows.length);

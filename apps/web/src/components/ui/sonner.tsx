@@ -1,37 +1,37 @@
-"use client"
+"use client";
 
-import { useEffect } from "react"
-import { useTheme } from "next-themes"
-import { useTranslations } from "next-intl"
-import { toast, Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+import { useEffect } from "react";
+import { useTheme } from "next-themes";
+import { useTranslations } from "next-intl";
+import { toast, Toaster as Sonner, type ToasterProps } from "sonner";
+import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react";
 
-const TOAST_DURATION_MS = 4000
+const TOAST_DURATION_MS = 4000;
 
 // Sonner met son timer en pause quand l'onglet est masqué : on ferme nous même après la durée
 function useForcedToastExpiry() {
   useEffect(() => {
-    const firstSeen = new Map<string | number, number>()
+    const firstSeen = new Map<string | number, number>();
     const timer = setInterval(() => {
-      const now = Date.now()
-      const live = new Set<string | number>()
+      const now = Date.now();
+      const live = new Set<string | number>();
       for (const item of toast.getToasts()) {
-        if (!("type" in item) || item.type === "loading") continue
-        live.add(item.id)
-        const seen = firstSeen.get(item.id) ?? now
-        firstSeen.set(item.id, seen)
-        if (now - seen >= TOAST_DURATION_MS + 500) toast.dismiss(item.id)
+        if (!("type" in item) || item.type === "loading") continue;
+        live.add(item.id);
+        const seen = firstSeen.get(item.id) ?? now;
+        firstSeen.set(item.id, seen);
+        if (now - seen >= TOAST_DURATION_MS + 500) toast.dismiss(item.id);
       }
-      for (const id of firstSeen.keys()) if (!live.has(id)) firstSeen.delete(id)
-    }, 500)
-    return () => clearInterval(timer)
-  }, [])
+      for (const id of firstSeen.keys()) if (!live.has(id)) firstSeen.delete(id);
+    }, 500);
+    return () => clearInterval(timer);
+  }, []);
 }
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
-  const t = useTranslations("toast")
-  useForcedToastExpiry()
+  const { theme = "system" } = useTheme();
+  const t = useTranslations("toast");
+  useForcedToastExpiry();
 
   return (
     <Sonner
@@ -42,21 +42,11 @@ const Toaster = ({ ...props }: ToasterProps) => {
       duration={TOAST_DURATION_MS}
       closeButton
       icons={{
-        success: (
-          <CircleCheckIcon className="size-5" />
-        ),
-        info: (
-          <InfoIcon className="size-5" />
-        ),
-        warning: (
-          <TriangleAlertIcon className="size-5" />
-        ),
-        error: (
-          <OctagonXIcon className="size-5" />
-        ),
-        loading: (
-          <Loader2Icon className="size-5 animate-spin" />
-        ),
+        success: <CircleCheckIcon className="size-5" />,
+        info: <InfoIcon className="size-5" />,
+        warning: <TriangleAlertIcon className="size-5" />,
+        error: <OctagonXIcon className="size-5" />,
+        loading: <Loader2Icon className="size-5 animate-spin" />,
       }}
       style={
         {
@@ -81,7 +71,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }}
       {...props}
     />
-  )
-}
+  );
+};
 
-export { Toaster }
+export { Toaster };

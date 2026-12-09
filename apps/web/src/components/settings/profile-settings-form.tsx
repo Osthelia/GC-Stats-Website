@@ -68,12 +68,15 @@ function FanTeamField({ game, state, onChange, error }: { game: GameSlug; state:
           </button>
         )}
       </div>
-
       {state.team &&
         (state.tags.length > 0 ? (
           <label className="mt-1 flex max-w-[280px] flex-col gap-1.5">
             <span>{t("teamTagLabel")}</span>
-            <PublicSelect value={state.tag} onChange={(tag) => onChange({ ...state, tag })} options={[{ value: "", label: t("teamTagNone") }, ...state.tags.map((tag) => ({ value: tag, label: tag }))]} />
+            <PublicSelect
+              value={state.tag}
+              onChange={(tag) => onChange({ ...state, tag })}
+              options={[{ value: "", label: t("teamTagNone") }, ...state.tags.map((tag) => ({ value: tag, label: tag }))]}
+            />
           </label>
         ) : (
           <p className="mt-1 text-[11.5px] text-neutral-500">{t("teamNoTags")}</p>
@@ -99,8 +102,8 @@ export function ProfileSettingsForm({ profile, games }: { profile: MyProfile; ga
         GAMES.map((game) => {
           const { team, teamTag } = profile.fanTeams[game];
           return [game, { team: team ? { id: team.id, label: team.name } : null, tags: team?.tags ?? [], tag: teamTag }];
-        })
-      ) as Record<GameSlug, FanTeamState>
+        }),
+      ) as Record<GameSlug, FanTeamState>,
   );
   const [socials, setSocials] = useState<Record<string, string>>(profile.socials);
   const [fieldErrors, setFieldErrors] = useState<UserProfileFieldErrors>({});
@@ -109,10 +112,7 @@ export function ProfileSettingsForm({ profile, games }: { profile: MyProfile; ga
 
   const err = (field: string) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
 
-  const pronounOptions = [
-    { value: "", label: t("pronounsNone") },
-    ...PRONOUN_OPTIONS.map((p) => ({ value: String(p), label: t(`pronounsOption.${p}`) })),
-  ];
+  const pronounOptions = [{ value: "", label: t("pronounsNone") }, ...PRONOUN_OPTIONS.map((p) => ({ value: String(p), label: t(`pronounsOption.${p}`) }))];
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -125,7 +125,10 @@ export function ProfileSettingsForm({ profile, games }: { profile: MyProfile; ga
       username,
       pronouns,
       bio,
-      fanTeams: Object.fromEntries(GAMES.map((game) => [game, { teamId: fanTeams[game].team?.id ?? null, teamTag: fanTeams[game].tag }])) as Record<GameSlug, { teamId: number | null; teamTag: string }>,
+      fanTeams: Object.fromEntries(GAMES.map((game) => [game, { teamId: fanTeams[game].team?.id ?? null, teamTag: fanTeams[game].tag }])) as Record<
+        GameSlug,
+        { teamId: number | null; teamTag: string }
+      >,
       socials,
     });
     setPending(false);
@@ -163,7 +166,13 @@ export function ProfileSettingsForm({ profile, games }: { profile: MyProfile; ga
                 {t("usernameLabel")}
                 <span className="text-[#e08585]">*</span>
               </span>
-              <input value={username} onChange={(e) => setUsername(e.target.value)} aria-invalid={!!fieldErrors.username} maxLength={32} className={inputClass} />
+              <input
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                aria-invalid={!!fieldErrors.username}
+                maxLength={32}
+                className={inputClass}
+              />
               {err("username") ? (
                 <span className="text-[12px] text-[#e08585]">{err("username")}</span>
               ) : (
@@ -179,19 +188,18 @@ export function ProfileSettingsForm({ profile, games }: { profile: MyProfile; ga
           </label>
 
           {games.map((game) => (
-            <FanTeamField key={game} game={game} state={fanTeams[game]} onChange={(state) => setFanTeams((prev) => ({ ...prev, [game]: state }))} error={err(`teamTag.${game}`)} />
+            <FanTeamField
+              key={game}
+              game={game}
+              state={fanTeams[game]}
+              onChange={(state) => setFanTeams((prev) => ({ ...prev, [game]: state }))}
+              error={err(`teamTag.${game}`)}
+            />
           ))}
 
           <label className="flex flex-col gap-1.5 text-[13px] text-neutral-400">
             {t("bioLabel")}
-            <textarea
-              value={bio}
-              onChange={(e) => setBio(e.target.value)}
-              aria-invalid={!!fieldErrors.bio}
-              rows={4}
-              maxLength={2000}
-              className={inputClass}
-            />
+            <textarea value={bio} onChange={(e) => setBio(e.target.value)} aria-invalid={!!fieldErrors.bio} rows={4} maxLength={2000} className={inputClass} />
             {err("bio") && <span className="text-[12px] text-[#e08585]">{err("bio")}</span>}
           </label>
         </div>

@@ -39,9 +39,14 @@ function MediaThumb({ media, label }: { media: RosterWatchRow["media"][number]; 
   const preview = media.type === "photo" ? media.url : media.previewUrl;
 
   return (
-    <a href={media.url} target="_blank" rel="noopener noreferrer" aria-label={label} className="relative block size-14 overflow-hidden rounded-md border bg-muted transition-all hover:opacity-80 active:scale-95">
+    <a
+      href={media.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="relative block size-14 overflow-hidden rounded-md border bg-muted transition-all hover:opacity-80 active:scale-95"
+    >
       {preview && !failed ? (
-        // eslint-disable-next-line @next/next/no-img-element
         <img src={preview} alt="" className="size-full object-cover" onError={() => setFailed(true)} />
       ) : (
         <div className="flex size-full items-center justify-center text-muted-foreground">
@@ -71,10 +76,24 @@ export function RosterWatchPanel({
       <Table>
         <TableHeader>
           <TableRow>
-            <AdminSortableTh pathname={sortable.pathname} col="team" label={t("columnTeam")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+            <AdminSortableTh
+              pathname={sortable.pathname}
+              col="team"
+              label={t("columnTeam")}
+              currentSort={sortable.sort}
+              currentDirection={sortable.direction}
+              query={sortable.query}
+            />
             <TableHead>{t("columnTweet")}</TableHead>
             <TableHead>{t("columnType")}</TableHead>
-            <AdminSortableTh pathname={sortable.pathname} col="tweetedAt" label={t("columnDate")} currentSort={sortable.sort} currentDirection={sortable.direction} query={sortable.query} />
+            <AdminSortableTh
+              pathname={sortable.pathname}
+              col="tweetedAt"
+              label={t("columnDate")}
+              currentSort={sortable.sort}
+              currentDirection={sortable.direction}
+              query={sortable.query}
+            />
             <TableHead className="text-right">{t("columnReview")}</TableHead>
           </TableRow>
         </TableHeader>
@@ -104,7 +123,12 @@ export function RosterWatchPanel({
                   </div>
                 )}
                 {row.llmReason && <p className="mt-2 text-xs text-muted-foreground">{row.llmReason}</p>}
-                <a href={row.tweetUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground active:opacity-70">
+                <a
+                  href={row.tweetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground active:opacity-70"
+                >
                   <ExternalLink className="size-3.5" />
                   {t("card.openTweet")}
                 </a>

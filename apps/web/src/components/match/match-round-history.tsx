@@ -28,7 +28,9 @@ function RoundCell({ round, side, entrantId, numberBelow }: { round: MatchRound;
   const won = entrantId != null && round.winningEntrantId === entrantId;
   const color = side === "a" ? "blue" : "red";
   const number = (
-    <span className={`font-mono text-[8px] leading-none font-black ${round.roundNumber > REGULATION_LENGTH ? "text-[#e4ae22]/70" : "text-neutral-600 group-hover:text-neutral-400"}`}>
+    <span
+      className={`font-mono text-[8px] leading-none font-black ${round.roundNumber > REGULATION_LENGTH ? "text-[#e4ae22]/70" : "text-neutral-600 group-hover:text-neutral-400"}`}
+    >
       {String(round.roundNumber).padStart(2, "0")}
     </span>
   );
@@ -75,7 +77,11 @@ export function MatchRoundHistory({ rounds, a, b }: { rounds: MatchRound[]; a: M
   const logoBLight = b.logoUrlLight ?? b.logoUrl ?? defaults.light;
 
   return (
-    <section className="w-full overflow-hidden rounded-2xl border border-neutral-800 shadow-2xl" style={{ background: "var(--gcs-surface-2)" }} aria-label={t("roundHistory")}>
+    <section
+      className="w-full overflow-hidden rounded-2xl border border-neutral-800 shadow-2xl"
+      style={{ background: "var(--gcs-surface-2)" }}
+      aria-label={t("roundHistory")}
+    >
       <div className="space-y-3 p-4 md:hidden">
         <div className="grid grid-cols-[1.75rem_1fr] items-center gap-2">
           <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/10 p-1 shadow-[0_0_10px_rgba(59,130,246,0.4)]">
@@ -121,7 +127,9 @@ export function MatchRoundHistory({ rounds, a, b }: { rounds: MatchRound[]; a: M
         <div className="space-y-2">
           {chunks.map((c, i) => (
             <div key={i} className="flex items-center gap-3">
-              <div className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/10 p-1.5 shadow-[0_0_10px_rgba(59,130,246,0.4)] ${i > 0 ? "invisible" : ""}`}>
+              <div
+                className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/10 p-1.5 shadow-[0_0_10px_rgba(59,130,246,0.4)] ${i > 0 ? "invisible" : ""}`}
+              >
                 <ThemedLogoImage dark={logoA} light={logoALight} alt={teamAName} width={36} height={36} className="h-full w-full object-contain" />
               </div>
               <div className="grow overflow-hidden">
@@ -138,13 +146,18 @@ export function MatchRoundHistory({ rounds, a, b }: { rounds: MatchRound[]; a: M
 
         <div className="relative h-px w-full">
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          <div className="absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-white/20" style={{ background: "var(--gcs-surface-2)" }} />
+          <div
+            className="absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-white/20"
+            style={{ background: "var(--gcs-surface-2)" }}
+          />
         </div>
 
         <div className="space-y-2">
           {chunks.map((c, i) => (
             <div key={i} className="flex items-center gap-3">
-              <div className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-red-500/30 bg-red-500/10 p-1.5 shadow-[0_0_10px_rgba(239,68,68,0.4)] ${i > 0 ? "invisible" : ""}`}>
+              <div
+                className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-red-500/30 bg-red-500/10 p-1.5 shadow-[0_0_10px_rgba(239,68,68,0.4)] ${i > 0 ? "invisible" : ""}`}
+              >
                 <ThemedLogoImage dark={logoB} light={logoBLight} alt={teamBName} width={36} height={36} className="h-full w-full object-contain" />
               </div>
               <div className="grow overflow-hidden">

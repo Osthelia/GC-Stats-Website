@@ -36,7 +36,9 @@ export async function OrganizationStreamsPanel({ channels }: { channels: Organiz
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] font-bold text-[var(--gcs-text)]">{c.name}</span>
-                  <span className="font-mono text-[10px] tracking-widest text-neutral-500 uppercase">{c.platform} · {c.type === "watchparty" ? t("streamTypeWatchparty") : t("streamTypeOfficial")} · {c.languageCode}</span>
+                  <span className="font-mono text-[10px] tracking-widest text-neutral-500 uppercase">
+                    {c.platform} · {c.type === "watchparty" ? t("streamTypeWatchparty") : t("streamTypeOfficial")} · {c.languageCode}
+                  </span>
                 </span>
               </a>
             );

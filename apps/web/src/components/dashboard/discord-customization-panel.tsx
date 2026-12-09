@@ -182,7 +182,14 @@ function BotCard({ guildId, settings, inviteUrl }: { guildId: string; settings: 
         ) : (
           <form onSubmit={handleConnect} className="flex flex-col gap-3">
             <FormField label={t("tokenLabel")} htmlFor="dc-bot-token" required error={tokenError} hint={t("tokenHint")}>
-              <Input id="dc-bot-token" type="password" autoComplete="off" value={token} onChange={(event) => setToken(event.target.value)} aria-invalid={!!tokenError} />
+              <Input
+                id="dc-bot-token"
+                type="password"
+                autoComplete="off"
+                value={token}
+                onChange={(event) => setToken(event.target.value)}
+                aria-invalid={!!tokenError}
+              />
             </FormField>
             {formError && (
               <p role="alert" className="text-sm text-destructive">

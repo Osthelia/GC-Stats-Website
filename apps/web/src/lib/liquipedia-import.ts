@@ -60,7 +60,14 @@ async function pendingImportSubjects(game: GameSlug, subjectType: "team" | "pers
   const rows = await db
     .select({ subjectId: changeRequests.subjectId })
     .from(changeRequests)
-    .where(and(eq(changeRequests.subjectType, subjectType), inArray(changeRequests.subjectId, ids), eq(changeRequests.status, "pending"), like(changeRequests.reason, `${LIQUIPEDIA_IMPORT_REASON}%`)));
+    .where(
+      and(
+        eq(changeRequests.subjectType, subjectType),
+        inArray(changeRequests.subjectId, ids),
+        eq(changeRequests.status, "pending"),
+        like(changeRequests.reason, `${LIQUIPEDIA_IMPORT_REASON}%`),
+      ),
+    );
   return new Set(rows.map((r) => r.subjectId));
 }
 
@@ -80,7 +87,10 @@ async function planTeams(game: GameSlug, tournamentId: number, plan: ImportPlan)
   const [rows, pending, fetched] = await Promise.all([
     db.select().from(teams).where(inArray(teams.id, ids)),
     pendingImportSubjects(game, "team", ids),
-    fetchLiquipediaPages(game, [...mapped.values()].map((m) => m.name)),
+    fetchLiquipediaPages(
+      game,
+      [...mapped.values()].map((m) => m.name),
+    ),
   ]);
   const pages = new Map(fetched.map((p) => [p.requested, p]));
 
@@ -132,7 +142,9 @@ async function planTeams(game: GameSlug, tournamentId: number, plan: ImportPlan)
 async function planPeople(game: GameSlug, tournamentId: number, plan: ImportPlan): Promise<void> {
   const { people } = gameTables(game);
   const mapped = new Map(
-    (await getTournamentLiquipediaPeople(game, tournamentId)).filter((p) => p.liquipediaName).map((p) => [p.personId, { label: p.handle, name: p.liquipediaName! }])
+    (await getTournamentLiquipediaPeople(game, tournamentId))
+      .filter((p) => p.liquipediaName)
+      .map((p) => [p.personId, { label: p.handle, name: p.liquipediaName! }]),
   );
   if (mapped.size === 0) return;
 
@@ -140,7 +152,10 @@ async function planPeople(game: GameSlug, tournamentId: number, plan: ImportPlan
   const [rows, pending, fetched] = await Promise.all([
     db.select().from(people).where(inArray(people.id, ids)),
     pendingImportSubjects(game, "person", ids),
-    fetchLiquipediaPages(game, [...mapped.values()].map((m) => m.name)),
+    fetchLiquipediaPages(
+      game,
+      [...mapped.values()].map((m) => m.name),
+    ),
   ]);
   const pages = new Map(fetched.map((p) => [p.requested, p]));
 

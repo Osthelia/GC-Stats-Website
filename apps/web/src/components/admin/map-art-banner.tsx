@@ -36,7 +36,7 @@ export async function MapArtBanner({
       <div className="absolute inset-0 bg-muted" />
       {art && (
         <>
-          {/* eslint-disable-next-line @next/next/no-img-element -- fixed local asset, next/image adds no value here */}
+          {}
           <img src={art} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/30" />
         </>

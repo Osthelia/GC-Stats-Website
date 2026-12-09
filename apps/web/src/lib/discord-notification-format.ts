@@ -10,7 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { eq, inArray } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import type { getTranslations } from "next-intl/server";
 import { db } from "@gc-stats/db/client";
 import { sanctions, userReports, gameTables } from "@gc-stats/db";
@@ -46,7 +46,11 @@ function translate(t: Translator, key: string, values?: Record<string, unknown>)
 
 /** Builds the sanction.issued embed, reading the sanction's reason/dates fresh (notify() only stores the type in its own data payload). */
 export async function buildSanctionEmbed(t: Translator, sanctionId: number): Promise<{ embed: DiscordEmbed } | null> {
-  const [row] = await db.select({ type: sanctions.type, reason: sanctions.reason, startsAt: sanctions.startsAt, endsAt: sanctions.endsAt }).from(sanctions).where(eq(sanctions.id, sanctionId)).limit(1);
+  const [row] = await db
+    .select({ type: sanctions.type, reason: sanctions.reason, startsAt: sanctions.startsAt, endsAt: sanctions.endsAt })
+    .from(sanctions)
+    .where(eq(sanctions.id, sanctionId))
+    .limit(1);
   if (!row) return null;
 
   const type = row.type as SanctionType;
@@ -77,7 +81,11 @@ export async function buildReportEmbed(t: Translator, reportId: number, status: 
   if (!row) return null;
 
   const fields: DiscordEmbedField[] = [
-    { name: translate(t, "forum.report.categoryLabel"), value: tHas(t, `forum.report.category.${row.category}`) ? translate(t, `forum.report.category.${row.category}`) : row.category, inline: true },
+    {
+      name: translate(t, "forum.report.categoryLabel"),
+      value: tHas(t, `forum.report.category.${row.category}`) ? translate(t, `forum.report.category.${row.category}`) : row.category,
+      inline: true,
+    },
     { name: translate(t, "forum.report.reasonLabel"), value: row.reason.slice(0, 1024) },
   ];
   if (row.resolutionNote) fields.push({ name: translate(t, "admin.reports.noteLabel"), value: row.resolutionNote.slice(0, 1024) });
@@ -112,7 +120,8 @@ function formatFieldValue(value: unknown, t: Translator): string {
     if (entries.length === 0) return translate(t, "admin.changeRequests.detail.noValue");
     return entries
       .map(([key, v]) => {
-        if (key === "role" && typeof v === "string") return tHas(t, `suggestEdit.roster.roleOption.${v}`) ? translate(t, `suggestEdit.roster.roleOption.${v}`) : v;
+        if (key === "role" && typeof v === "string")
+          return tHas(t, `suggestEdit.roster.roleOption.${v}`) ? translate(t, `suggestEdit.roster.roleOption.${v}`) : v;
         return String(v);
       })
       .join(", ");
@@ -170,13 +179,25 @@ export function isForumContainerType(type: string): type is ForumContainerType {
  * in `notify.ts`'s data payload) — no DB read here, so it still renders the
  * message as it was when the notification fired even if since edited/deleted.
  */
-export function buildForumContainer(t: Translator, type: ForumContainerType, data: Record<string, unknown>, link: string, buttonLabel: string): DiscordContainer {
+export function buildForumContainer(
+  t: Translator,
+  type: ForumContainerType,
+  data: Record<string, unknown>,
+  link: string,
+  buttonLabel: string,
+): DiscordContainer {
   const title = translate(t, `notifications.type.${type}.title`);
-  const blocks: DiscordContainerBlock[] = [{ kind: "text", content: `**${ATTRIBUTION}**\n${title}` }, { kind: "separator", divider: true }];
+  const blocks: DiscordContainerBlock[] = [
+    { kind: "text", content: `**${ATTRIBUTION}**\n${title}` },
+    { kind: "separator", divider: true },
+  ];
 
   const sourceExcerpt = typeof data.sourceExcerpt === "string" ? data.sourceExcerpt : null;
   if (sourceExcerpt) {
-    const quoted = sourceExcerpt.split("\n").map((line) => `> ${line}`).join("\n");
+    const quoted = sourceExcerpt
+      .split("\n")
+      .map((line) => `> ${line}`)
+      .join("\n");
     blocks.push({ kind: "text", content: `**${translate(t, "notifications.discordSourceLabel")}**\n${quoted}` });
   }
 
@@ -202,10 +223,21 @@ export type ChangeRequestDecision = { recipientId: string; container: DiscordCon
  * coalesce several item resolutions, so this always reflects every item's
  * latest status, not just the one that last fired.
  */
-export async function buildChangeRequestDecisionContainer(game: GameSlug, t: Translator, changeRequestId: number, link: string, viewButtonLabel: string): Promise<ChangeRequestDecision> {
+export async function buildChangeRequestDecisionContainer(
+  game: GameSlug,
+  t: Translator,
+  changeRequestId: number,
+  link: string,
+  viewButtonLabel: string,
+): Promise<ChangeRequestDecision> {
   const { changeRequests, changeRequestItems, teams, people } = gameTables(game);
   const [request] = await db
-    .select({ subjectType: changeRequests.subjectType, subjectId: changeRequests.subjectId, requestedBy: changeRequests.requestedBy, status: changeRequests.status })
+    .select({
+      subjectType: changeRequests.subjectType,
+      subjectId: changeRequests.subjectId,
+      requestedBy: changeRequests.requestedBy,
+      status: changeRequests.status,
+    })
     .from(changeRequests)
     .where(eq(changeRequests.id, changeRequestId))
     .limit(1);
@@ -213,7 +245,13 @@ export async function buildChangeRequestDecisionContainer(game: GameSlug, t: Tra
   const status = request.status as "approved" | "rejected" | "partial";
 
   const items = await db
-    .select({ field: changeRequestItems.field, oldValue: changeRequestItems.oldValue, newValue: changeRequestItems.newValue, status: changeRequestItems.status, resolutionNote: changeRequestItems.resolutionNote })
+    .select({
+      field: changeRequestItems.field,
+      oldValue: changeRequestItems.oldValue,
+      newValue: changeRequestItems.newValue,
+      status: changeRequestItems.status,
+      resolutionNote: changeRequestItems.resolutionNote,
+    })
     .from(changeRequestItems)
     .where(eq(changeRequestItems.changeRequestId, changeRequestId));
   if (items.length === 0) return null;
@@ -221,15 +259,22 @@ export async function buildChangeRequestDecisionContainer(game: GameSlug, t: Tra
   let subjectName: string;
   if (request.subjectType === "team") {
     const [team] = await db.select({ name: teams.name }).from(teams).where(eq(teams.id, request.subjectId)).limit(1);
-    subjectName = team ? `${translate(t, "admin.changeRequests.subjectTeam")} · ${team.name}` : translate(t, "admin.changeRequests.unknownSubject", { id: request.subjectId });
+    subjectName = team
+      ? `${translate(t, "admin.changeRequests.subjectTeam")} · ${team.name}`
+      : translate(t, "admin.changeRequests.unknownSubject", { id: request.subjectId });
   } else {
     const [person] = await db.select({ handle: people.handle }).from(people).where(eq(people.id, request.subjectId)).limit(1);
-    subjectName = person ? `${translate(t, "admin.changeRequests.subjectPerson")} · ${person.handle}` : translate(t, "admin.changeRequests.unknownSubject", { id: request.subjectId });
+    subjectName = person
+      ? `${translate(t, "admin.changeRequests.subjectPerson")} · ${person.handle}`
+      : translate(t, "admin.changeRequests.unknownSubject", { id: request.subjectId });
   }
 
   const header = `**${ATTRIBUTION}**\n${translate(t, `notifications.type.change_request.${status}.title`)}\n${subjectName}`;
 
-  const blocks: DiscordContainerBlock[] = [{ kind: "text", content: header }, { kind: "separator", divider: true }];
+  const blocks: DiscordContainerBlock[] = [
+    { kind: "text", content: header },
+    { kind: "separator", divider: true },
+  ];
   for (const chunk of chunkItemLines(items.map((item) => itemLine(item, t)))) {
     blocks.push({ kind: "text", content: chunk });
   }

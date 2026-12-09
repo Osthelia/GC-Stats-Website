@@ -34,7 +34,14 @@ export type RegenerateApiKeyResult = { ok: true; plainKey: string } | { ok: fals
 
 export async function listOrganizationApiKeys(organizationId: number): Promise<DashboardApiKeyRow[]> {
   const rows = await db
-    .select({ id: apiKeys.id, clientName: apiKeys.clientName, keyHash: apiKeys.keyHash, rateLimit: apiKeys.rateLimit, isActive: apiKeys.isActive, kind: sql<"partner" | "public">`${apiKeys.kind}` })
+    .select({
+      id: apiKeys.id,
+      clientName: apiKeys.clientName,
+      keyHash: apiKeys.keyHash,
+      rateLimit: apiKeys.rateLimit,
+      isActive: apiKeys.isActive,
+      kind: sql<"partner" | "public">`${apiKeys.kind}`,
+    })
     .from(apiKeys)
     .where(eq(apiKeys.organizationId, organizationId))
     .orderBy(asc(apiKeys.clientName));
@@ -44,7 +51,12 @@ export async function listOrganizationApiKeys(organizationId: number): Promise<D
   const counts = await db
     .select({ apiKeyId: apiRequestLog.apiKeyId, requestCount: count() })
     .from(apiRequestLog)
-    .where(inArray(apiRequestLog.apiKeyId, rows.map((r) => r.id)))
+    .where(
+      inArray(
+        apiRequestLog.apiKeyId,
+        rows.map((r) => r.id),
+      ),
+    )
     .groupBy(apiRequestLog.apiKeyId);
   const byKey = new Map(counts.map((c) => [c.apiKeyId, Number(c.requestCount)]));
 
@@ -59,7 +71,14 @@ export async function getOrganizationApiKeysOverview(organizationId: number): Pr
 
 export async function getOrganizationApiKey(organizationId: number, apiKeyId: number): Promise<DashboardApiKeyRow | null> {
   const [row] = await db
-    .select({ id: apiKeys.id, clientName: apiKeys.clientName, keyHash: apiKeys.keyHash, rateLimit: apiKeys.rateLimit, isActive: apiKeys.isActive, kind: sql<"partner" | "public">`${apiKeys.kind}` })
+    .select({
+      id: apiKeys.id,
+      clientName: apiKeys.clientName,
+      keyHash: apiKeys.keyHash,
+      rateLimit: apiKeys.rateLimit,
+      isActive: apiKeys.isActive,
+      kind: sql<"partner" | "public">`${apiKeys.kind}`,
+    })
     .from(apiKeys)
     .where(and(eq(apiKeys.id, apiKeyId), eq(apiKeys.organizationId, organizationId)))
     .limit(1);

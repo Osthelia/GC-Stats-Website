@@ -35,8 +35,7 @@ function today() {
   return new Date().toISOString().slice(0, 10);
 }
 
-const roleItemsFor = (t: ReturnType<typeof useTranslations>) =>
-  Object.fromEntries(ORGANIZATION_MEMBER_ROLES.map((r) => [r, t(`role.${r}` as "role.owner")]));
+const roleItemsFor = (t: ReturnType<typeof useTranslations>) => Object.fromEntries(ORGANIZATION_MEMBER_ROLES.map((r) => [r, t(`role.${r}` as "role.owner")]));
 
 /** One membership row, editable in place — mirrors TeamRosterPanel's RosterRow, without the inactive-since concept (organization_memberships has no such column). */
 function MemberRow({
@@ -169,7 +168,15 @@ function MemberRow({
   );
 }
 
-export function OrganizationMembersPanel({ organizationId, initialMembers, canManage }: { organizationId: number; initialMembers: AdminOrganizationMember[]; canManage: boolean }) {
+export function OrganizationMembersPanel({
+  organizationId,
+  initialMembers,
+  canManage,
+}: {
+  organizationId: number;
+  initialMembers: AdminOrganizationMember[];
+  canManage: boolean;
+}) {
   const game = useGame();
   const t = useTranslations("admin.organizations.edit");
   const [members, setMembers] = useState(initialMembers);

@@ -27,14 +27,23 @@ import { cn } from "@/lib/utils";
 import { useGame } from "@/lib/use-game";
 
 function initialRows(brackets: LiquipediaBracketGroup[]): Record<number, RowState> {
-  return Object.fromEntries(brackets.map((b) => [b.id, b.template ? { name: b.template, checked: false, confidence: "linked", score: null } : { name: "", checked: false, confidence: "none", score: null }]));
+  return Object.fromEntries(
+    brackets.map((b) => [
+      b.id,
+      b.template ? { name: b.template, checked: false, confidence: "linked", score: null } : { name: "", checked: false, confidence: "none", score: null },
+    ]),
+  );
 }
 
 /**
  * The entry written for this stage (`matchsection=` equal to the stage name), else the only one of the wikicode.
  * When several unlinked brackets share the stage, the name is only a hint and stays unchecked.
  */
-function suggestTemplate(bracket: LiquipediaBracketGroup, entries: BracketEntry[], unlinked: LiquipediaBracketGroup[]): { name: string; confident: boolean; checked: boolean } | null {
+function suggestTemplate(
+  bracket: LiquipediaBracketGroup,
+  entries: BracketEntry[],
+  unlinked: LiquipediaBracketGroup[],
+): { name: string; confident: boolean; checked: boolean } | null {
   const stageEntries = entries.filter((e) => e.matchSection?.toLowerCase() === bracket.stageName.toLowerCase());
   const templates = new Set(stageEntries.map((e) => e.template));
   if (templates.size === 1) {
@@ -45,7 +54,15 @@ function suggestTemplate(bracket: LiquipediaBracketGroup, entries: BracketEntry[
   return null;
 }
 
-export function TournamentLiquipediaBracketsPanel({ tournamentId, brackets, canManage }: { tournamentId: number; brackets: LiquipediaBracketGroup[]; canManage: boolean }) {
+export function TournamentLiquipediaBracketsPanel({
+  tournamentId,
+  brackets,
+  canManage,
+}: {
+  tournamentId: number;
+  brackets: LiquipediaBracketGroup[];
+  canManage: boolean;
+}) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.liquipedia");
   const router = useRouter();
@@ -89,7 +106,10 @@ export function TournamentLiquipediaBracketsPanel({ tournamentId, brackets, canM
     setRows((current) => {
       const row = current[id]!;
       const unchanged = row.confidence === "linked" && brackets.find((b) => b.id === id)?.template === name;
-      return { ...current, [id]: { name, checked: name.trim() !== "" && !unchanged, confidence: row.confidence === "linked" ? "linked" : "manual", score: null } };
+      return {
+        ...current,
+        [id]: { name, checked: name.trim() !== "" && !unchanged, confidence: row.confidence === "linked" ? "linked" : "manual", score: null },
+      };
     });
   }
 
@@ -138,7 +158,13 @@ export function TournamentLiquipediaBracketsPanel({ tournamentId, brackets, canM
           <CardDescription>{t("brackets.wikicodeDescription")}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
-          <Textarea rows={10} value={wikicode} onChange={(e) => setWikicode(e.target.value)} placeholder={t("brackets.wikicodePlaceholder")} className="font-mono text-xs" />
+          <Textarea
+            rows={10}
+            value={wikicode}
+            onChange={(e) => setWikicode(e.target.value)}
+            placeholder={t("brackets.wikicodePlaceholder")}
+            className="font-mono text-xs"
+          />
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="outline" onClick={handleAnalyze} disabled={wikicode.trim() === ""}>
               {t("brackets.analyzeButton")}

@@ -53,16 +53,26 @@ export default async function AdminApiKeyStatsPage({ params }: { params: Promise
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <Link href={publicKey ? "/admin/api-keys/public" : "/admin/api-keys"} className="flex w-fit items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+        <Link
+          href={publicKey ? "/admin/api-keys/public" : "/admin/api-keys"}
+          className="flex w-fit items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+        >
           <ArrowLeft className="size-4" />
           {t("backToKeys")}
         </Link>
         <div className="flex items-center gap-3">
           <h1 className="text-2xl font-semibold">{key.clientName}</h1>
-          {publicKey ? <PublicApiKeyStatusBadges apiKey={publicKey} /> : <ActiveStatusBadge active={key.isActive} activeLabel={t("statusActive")} inactiveLabel={t("statusInactive")} />}
+          {publicKey ? (
+            <PublicApiKeyStatusBadges apiKey={publicKey} />
+          ) : (
+            <ActiveStatusBadge active={key.isActive} activeLabel={t("statusActive")} inactiveLabel={t("statusInactive")} />
+          )}
         </div>
         <p className="text-sm text-muted-foreground">
-          {t("owner")} <Link href={ownerHref} className="text-foreground hover:underline">{ownerLabel}</Link>
+          {t("owner")}{" "}
+          <Link href={ownerHref} className="text-foreground hover:underline">
+            {ownerLabel}
+          </Link>
         </p>
       </div>
 
@@ -73,7 +83,12 @@ export default async function AdminApiKeyStatsPage({ params }: { params: Promise
             <PublicApiKeyActions apiKey={publicKey} canManage={canManage} showStats={false} />
           </CardHeader>
           <CardContent>
-            <PublicApiKeyEditForm id={publicKey.id} clientName={publicKey.clientName} usageDescription={publicKey.usageDescription ?? ""} canManage={canManage} />
+            <PublicApiKeyEditForm
+              id={publicKey.id}
+              clientName={publicKey.clientName}
+              usageDescription={publicKey.usageDescription ?? ""}
+              canManage={canManage}
+            />
           </CardContent>
         </Card>
       )}

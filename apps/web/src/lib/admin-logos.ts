@@ -111,7 +111,7 @@ function periodContainsDate(since: string | null, until: string | null, at: stri
 export function logoAt(entries: AdminLogoEntry[], atDate: string, theme?: string | null): AdminLogoEntry | null {
   const candidates = entries.filter((e) => periodContainsDate(e.since, e.until, atDate) && e.isVisible);
   const themed = theme ? candidates.find((e) => e.theme === theme) : undefined;
-  return (themed ?? candidates.find((e) => !e.theme) ?? candidates[0]) ?? currentLogo(entries, theme);
+  return themed ?? candidates.find((e) => !e.theme) ?? candidates[0] ?? currentLogo(entries, theme);
 }
 
 /**
@@ -123,7 +123,11 @@ export function logoAt(entries: AdminLogoEntry[], atDate: string, theme?: string
  * theme) but never for the public site, which must vary the logo with the
  * viewer's dark/light choice — see `themedLogoUrls`/`getCurrentLogoUrlsThemed`.
  */
-export async function getCurrentLogoUrls<T extends LogoEntityType>(entityType: T, entityIds: number[], ...scope: LogoScope<T>): Promise<Map<number, string | null>> {
+export async function getCurrentLogoUrls<T extends LogoEntityType>(
+  entityType: T,
+  entityIds: number[],
+  ...scope: LogoScope<T>
+): Promise<Map<number, string | null>> {
   const batch = await getEntityLogosBatch(entityType, entityIds, ...scope);
   const map = new Map<number, string | null>();
   for (const id of entityIds) map.set(id, displayLogoUrl(currentLogo(batch.get(id) ?? []), entityType));
@@ -150,7 +154,11 @@ export function themedLogoUrlsAt(entries: AdminLogoEntry[], entityType: LogoEnti
 }
 
 /** Batched `themedLogoUrls` — the public-site counterpart to `getCurrentLogoUrls`. */
-export async function getCurrentLogoUrlsThemed<T extends LogoEntityType>(entityType: T, entityIds: number[], ...scope: LogoScope<T>): Promise<Map<number, ThemedLogoUrls>> {
+export async function getCurrentLogoUrlsThemed<T extends LogoEntityType>(
+  entityType: T,
+  entityIds: number[],
+  ...scope: LogoScope<T>
+): Promise<Map<number, ThemedLogoUrls>> {
   const batch = await getEntityLogosBatch(entityType, entityIds, ...scope);
   const map = new Map<number, ThemedLogoUrls>();
   for (const id of entityIds) map.set(id, themedLogoUrls(batch.get(id) ?? [], entityType));
@@ -163,7 +171,11 @@ export async function getCurrentLogoUrlsThemed<T extends LogoEntityType>(entityT
  * (up to a few dozen rows across teams/people/organizations) without an
  * N+1 round-trip per candidate.
  */
-export async function getEntityLogosBatch<T extends LogoEntityType>(entityType: T, entityIds: number[], ...scope: LogoScope<T>): Promise<Map<number, AdminLogoEntry[]>> {
+export async function getEntityLogosBatch<T extends LogoEntityType>(
+  entityType: T,
+  entityIds: number[],
+  ...scope: LogoScope<T>
+): Promise<Map<number, AdminLogoEntry[]>> {
   const map = new Map<number, AdminLogoEntry[]>();
   if (entityIds.length === 0) return map;
 

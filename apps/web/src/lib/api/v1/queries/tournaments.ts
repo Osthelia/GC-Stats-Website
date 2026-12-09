@@ -10,8 +10,8 @@
  */
 
 import { and, asc, eq, ilike, inArray } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
-import { gameTables, valorantTables } from "@gc-stats/db";
+import { readDb as db } from "@gc-stats/db/client";
+import { gameTables, type valorantTables } from "@gc-stats/db";
 import { escapeLike } from "../params";
 import { getLogoUrls, getLogoUrlsBatch, getLogoHistoryResponse, type ApiLogoUrls, type ApiLogoHistoryResponse } from "../logo-response";
 import { visibleTournament } from "@/lib/ghost-visibility";
@@ -44,7 +44,6 @@ export type ApiTournamentPhase = {
 export type ApiTournamentFullResponse = ApiTournament & { phases: ApiTournamentPhase[]; logo: ApiLogoUrls | null };
 
 export function toApiTournament(game: GameSlug, row: typeof valorantTables.tournaments.$inferSelect): ApiTournament {
-  const { tournaments } = gameTables(game);
   return {
     id: row.id,
     name: row.name,
@@ -77,15 +76,15 @@ async function buildPhasesByTournamentRaw(game: GameSlug, tournamentIds: number[
 
   const containerRows =
     stageIds.length > 0
-      ? await db
-          .select({ id: stageContainers.id, stageId: stageContainers.stageId })
-          .from(stageContainers)
-          .where(inArray(stageContainers.stageId, stageIds))
+      ? await db.select({ id: stageContainers.id, stageId: stageContainers.stageId }).from(stageContainers).where(inArray(stageContainers.stageId, stageIds))
       : [];
   const stageIdByContainerId = new Map(containerRows.map((c) => [c.id, c.stageId]));
   const containerIds = containerRows.map((c) => c.id);
 
-  const matchRows = containerIds.length > 0 ? await db.select({ id: matches.id, containerId: matches.containerId }).from(matches).where(inArray(matches.containerId, containerIds)) : [];
+  const matchRows =
+    containerIds.length > 0
+      ? await db.select({ id: matches.id, containerId: matches.containerId }).from(matches).where(inArray(matches.containerId, containerIds))
+      : [];
 
   const matchIdsByStage = new Map<number, number[]>();
   for (const m of matchRows) {
@@ -131,7 +130,12 @@ async function buildPhasesByTournament(game: GameSlug, tournamentIds: number[]):
 export async function searchTournamentsByName(game: GameSlug, query: string): Promise<ApiTournamentFullResponse[]> {
   const { tournaments } = gameTables(game);
   const pattern = `${escapeLike(query)}%`;
-  const rows = await db.select().from(tournaments).where(and(ilike(tournaments.name, pattern), visibleTournament(game))).orderBy(asc(tournaments.name)).limit(20);
+  const rows = await db
+    .select()
+    .from(tournaments)
+    .where(and(ilike(tournaments.name, pattern), visibleTournament(game)))
+    .orderBy(asc(tournaments.name))
+    .limit(20);
 
   const ids = rows.map((r) => r.id);
   const [phasesByTournament, logos] = await Promise.all([buildPhasesByTournament(game, ids), getLogoUrlsBatch("tournament", ids, game)]);

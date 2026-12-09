@@ -15,7 +15,18 @@ import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { closestCenter, DndContext, pointerWithin, type CollisionDetection, type Modifier, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
+import {
+  closestCenter,
+  DndContext,
+  pointerWithin,
+  type CollisionDetection,
+  type Modifier,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
 import { SortableContext, sortableKeyboardCoordinates, useSortable, type SortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import {
@@ -143,7 +154,23 @@ function ColorInput({ id, value, onChange }: { id: string; value: string; onChan
   );
 }
 
-function NumberField({ id, label, value, min, max, step = 1, onChange }: { id: string; label: string; value: number; min: number; max: number; step?: number; onChange: (value: number) => void }) {
+function NumberField({
+  id,
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  onChange: (value: number) => void;
+}) {
   return (
     <FormField label={label} htmlFor={id}>
       <Input
@@ -188,7 +215,19 @@ function SliderField({
   );
 }
 
-function SimpleSelect<T extends string>({ id, label, value, items, onChange }: { id: string; label: string; value: T; items: Record<string, string>; onChange: (value: T) => void }) {
+function SimpleSelect<T extends string>({
+  id,
+  label,
+  value,
+  items,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: T;
+  items: Record<string, string>;
+  onChange: (value: T) => void;
+}) {
   return (
     <FormField label={label} htmlFor={id}>
       <Select items={items} value={value} onValueChange={(v) => v && onChange(v as T)}>
@@ -310,17 +349,33 @@ function SortableLayerRow({
   // Rows do not make room while dragging (a folder would slip away), the row under the pointer shows where the drop lands.
   // A layer coming from above lands inside the folder, one coming from below lands above it, like on any other row.
   const dropInto = isOver && !isDragging && id.startsWith(FOLDER_ROW_PREFIX) && !String(dragged?.id ?? "").startsWith(FOLDER_ROW_PREFIX) && activeIndex < index;
-  const dropLine = isOver && !isDragging && !dropInto ? (activeIndex < index ? "shadow-[inset_0_-2px_0_var(--color-primary)]" : "shadow-[inset_0_2px_0_var(--color-primary)]") : "";
+  const dropLine =
+    isOver && !isDragging && !dropInto
+      ? activeIndex < index
+        ? "shadow-[inset_0_-2px_0_var(--color-primary)]"
+        : "shadow-[inset_0_2px_0_var(--color-primary)]"
+      : "";
   return (
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform) }}
       className={`flex items-center rounded text-sm ${dropInto ? "ring-2 ring-primary" : ""} ${dropLine} ${indent ? "ml-4" : ""} ${isDragging ? "relative z-10 shadow-md" : ""} ${active ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
     >
-      <button ref={setActivatorNodeRef} type="button" className="cursor-grab touch-none px-1.5 py-2 opacity-60 hover:opacity-100 active:cursor-grabbing" {...attributes} {...listeners}>
+      <button
+        ref={setActivatorNodeRef}
+        type="button"
+        className="cursor-grab touch-none px-1.5 py-2 opacity-60 hover:opacity-100 active:cursor-grabbing"
+        {...attributes}
+        {...listeners}
+      >
         <GripVertical className="size-3.5" />
       </button>
-      <button type="button" onClick={onSelect} aria-pressed={active} className="flex min-w-0 flex-1 items-center gap-2 py-1.5 pr-2 text-left transition-transform active:scale-[0.99]">
+      <button
+        type="button"
+        onClick={onSelect}
+        aria-pressed={active}
+        className="flex min-w-0 flex-1 items-center gap-2 py-1.5 pr-2 text-left transition-transform active:scale-[0.99]"
+      >
         {children}
       </button>
       {trailing}
@@ -558,7 +613,12 @@ export function DiscordTemplateEditor({
         }
         if (result.fieldErrors) setTestError(t(`testError.${result.fieldErrors.channelId}`));
         else if (result.issues?.length) setTestError(result.issues.join(", "));
-        else setTestError(result.error === "rateLimited" || result.error === "channelsUnavailable" || result.error === "sendFailed" ? t(`testError.${result.error}`) : t(`error.${result.error}`));
+        else
+          setTestError(
+            result.error === "rateLimited" || result.error === "channelsUnavailable" || result.error === "sendFailed"
+              ? t(`testError.${result.error}`)
+              : t(`error.${result.error}`),
+          );
       } catch {
         setTestError(t("error.network"));
       }
@@ -657,7 +717,8 @@ export function DiscordTemplateEditor({
     if (!open) return;
     function onKey(keyEvent: KeyboardEvent) {
       const target = keyEvent.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable || target.getAttribute("role") === "combobox")) return;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable || target.getAttribute("role") === "combobox"))
+        return;
       if (selectedId === LAYOUT_ID || selectedId.startsWith(FOLDER_ROW_PREFIX)) return;
       if (keyEvent.key === "Delete" || keyEvent.key === "Backspace") {
         // Backspace on a focused button or select belongs to that control.
@@ -808,7 +869,8 @@ export function DiscordTemplateEditor({
   const conditionKeyLabels = Object.fromEntries(TEMPLATE_CONDITION_KEYS.map((k) => [k, variableLabel(k)]));
   // The name of a map is listed once (`map1`), `map1.name` stays valid in saved templates.
   const pickerKeys = (TEMPLATE_VARIABLE_GROUPS.find((g) => g.group === variableGroup)?.keys ?? []).filter((k) => !/^map\d\.name$/.test(k));
-  const layerName = (layer: TemplateLayer) => (layer.type === "text" ? layer.text.trim().slice(0, 28) || t("field.custom") : layer.type === "image" ? sourceLabel(layer.source) : t("shape"));
+  const layerName = (layer: TemplateLayer) =>
+    layer.type === "text" ? layer.text.trim().slice(0, 28) || t("field.custom") : layer.type === "image" ? sourceLabel(layer.source) : t("shape");
   const LayerIcon = (layer: TemplateLayer) => (layer.type === "text" ? Type : layer.type === "image" ? ImageIcon : Shapes);
 
   function patchCondition(layer: TemplateLayer, index: number, patch: Partial<TemplateCondition>) {
@@ -952,7 +1014,14 @@ export function DiscordTemplateEditor({
               </button>
             </div>
             {selected && (
-              <Button type="button" variant="outline" size="sm" className="text-destructive hover:text-destructive" disabled={selectedLocked} onClick={() => remove(selected.id)}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="text-destructive hover:text-destructive"
+                disabled={selectedLocked}
+                onClick={() => remove(selected.id)}
+              >
                 <Trash2 />
                 {t("delete")}
               </Button>
@@ -1006,11 +1075,10 @@ export function DiscordTemplateEditor({
                       <Loader2 className="size-5 animate-spin text-muted-foreground" />
                     </div>
                   )}
-                  {preview.state === "error" && <p className="absolute inset-0 flex items-center justify-center text-sm text-destructive">{t("previewError")}</p>}
-                  {preview.url && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={preview.url} alt={t("previewTitle")} className="size-full object-cover" />
+                  {preview.state === "error" && (
+                    <p className="absolute inset-0 flex items-center justify-center text-sm text-destructive">{t("previewError")}</p>
                   )}
+                  {preview.url && <img src={preview.url} alt={t("previewTitle")} className="size-full object-cover" />}
                 </div>
               </div>
             )}
@@ -1021,7 +1089,12 @@ export function DiscordTemplateEditor({
             {selectedFolder ? (
               <div className="flex flex-col gap-3 rounded-lg border p-3">
                 <p className="text-sm font-medium">{t("folder")}</p>
-                <FormField label={t("folderName")} htmlFor="tpl-folder-name" required error={selectedFolder.name.trim() === "" ? t("folderNameRequired") : null}>
+                <FormField
+                  label={t("folderName")}
+                  htmlFor="tpl-folder-name"
+                  required
+                  error={selectedFolder.name.trim() === "" ? t("folderNameRequired") : null}
+                >
                   <Input
                     id="tpl-folder-name"
                     value={selectedFolder.name}
@@ -1034,7 +1107,13 @@ export function DiscordTemplateEditor({
                   {t("lockFolder")}
                 </label>
                 <p className="text-xs text-muted-foreground">{t("folderHint")}</p>
-                <Button type="button" variant="outline" size="sm" className="text-destructive hover:text-destructive" onClick={() => removeFolder(selectedFolder.id)}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="text-destructive hover:text-destructive"
+                  onClick={() => removeFolder(selectedFolder.id)}
+                >
                   <Trash2 />
                   {t("deleteFolder")}
                 </Button>
@@ -1061,7 +1140,11 @@ export function DiscordTemplateEditor({
                   </div>
                 </div>
 
-                {selectedLocked && <p className="rounded-md bg-muted px-2 py-1.5 text-xs text-muted-foreground">{selected.locked ? t("layerLockedHint") : t("folderLockedHint")}</p>}
+                {selectedLocked && (
+                  <p className="rounded-md bg-muted px-2 py-1.5 text-xs text-muted-foreground">
+                    {selected.locked ? t("layerLockedHint") : t("folderLockedHint")}
+                  </p>
+                )}
                 <fieldset disabled={selectedLocked} className="contents">
                   <Tabs defaultValue="content">
                     <TabsList className="w-full">
@@ -1102,13 +1185,25 @@ export function DiscordTemplateEditor({
                       {selected.type === "image" && (
                         <>
                           <FormField label={t("sourceLabel")} htmlFor="tpl-source">
-                            <Button id="tpl-source" type="button" variant="outline" className="justify-between" onClick={() => openPicker({ mode: "change", id: selected.id })}>
+                            <Button
+                              id="tpl-source"
+                              type="button"
+                              variant="outline"
+                              className="justify-between"
+                              onClick={() => openPicker({ mode: "change", id: selected.id })}
+                            >
                               <span className="truncate">{sourceLabel(selected.source)}</span>
                               <ImageIcon />
                             </Button>
                           </FormField>
                           {selected.source === "custom" && (
-                            <FormField label={t("customUrl")} htmlFor="tpl-custom-url" required error={selected.url === "" ? t("customUrlRequired") : null} hint={t("customUrlHint")}>
+                            <FormField
+                              label={t("customUrl")}
+                              htmlFor="tpl-custom-url"
+                              required
+                              error={selected.url === "" ? t("customUrlRequired") : null}
+                              hint={t("customUrlHint")}
+                            >
                               <Input
                                 id="tpl-custom-url"
                                 type="url"
@@ -1119,7 +1214,13 @@ export function DiscordTemplateEditor({
                               />
                             </FormField>
                           )}
-                          <SimpleSelect id="tpl-fit" label={t("fit.label")} value={selected.fit} items={fitItems} onChange={(fit: "cover" | "contain") => patchLayer(selected.id, { fit })} />
+                          <SimpleSelect
+                            id="tpl-fit"
+                            label={t("fit.label")}
+                            value={selected.fit}
+                            items={fitItems}
+                            onChange={(fit: "cover" | "contain") => patchLayer(selected.id, { fit })}
+                          />
                           <p className="text-xs text-muted-foreground">{t("imageFallbackHint")}</p>
                         </>
                       )}
@@ -1128,8 +1229,22 @@ export function DiscordTemplateEditor({
 
                     <TabsContent value="layout" className="flex flex-col gap-3 pt-2">
                       <div className="grid grid-cols-2 gap-2">
-                        <NumberField id="tpl-x" label="X" value={selected.x} min={0} max={TEMPLATE_CANVAS.width - selected.width} onChange={(x) => patchLayer(selected.id, { x }, `x-${selected.id}`)} />
-                        <NumberField id="tpl-y" label="Y" value={selected.y} min={0} max={template.height - selected.height} onChange={(y) => patchLayer(selected.id, { y }, `y-${selected.id}`)} />
+                        <NumberField
+                          id="tpl-x"
+                          label="X"
+                          value={selected.x}
+                          min={0}
+                          max={TEMPLATE_CANVAS.width - selected.width}
+                          onChange={(x) => patchLayer(selected.id, { x }, `x-${selected.id}`)}
+                        />
+                        <NumberField
+                          id="tpl-y"
+                          label="Y"
+                          value={selected.y}
+                          min={0}
+                          max={template.height - selected.height}
+                          onChange={(y) => patchLayer(selected.id, { y }, `y-${selected.id}`)}
+                        />
                         <NumberField
                           id="tpl-w"
                           label={t("width")}
@@ -1215,7 +1330,15 @@ export function DiscordTemplateEditor({
                               ["bottom", AlignEndHorizontal, "alignBottom"],
                             ] as const
                           ).map(([axis, Icon, label]) => (
-                            <Button key={axis} type="button" variant="outline" size="icon-sm" aria-label={t(label)} title={t(label)} onClick={() => align(selected, axis)}>
+                            <Button
+                              key={axis}
+                              type="button"
+                              variant="outline"
+                              size="icon-sm"
+                              aria-label={t(label)}
+                              title={t(label)}
+                              onClick={() => align(selected, axis)}
+                            >
                               <Icon />
                             </Button>
                           ))}
@@ -1294,7 +1417,11 @@ export function DiscordTemplateEditor({
                             />
                           </div>
                           <FormField label={t("color")} htmlFor="tpl-color">
-                            <ColorInput id="tpl-color" value={selected.color} onChange={(color) => patchLayer(selected.id, { color }, `color-${selected.id}`)} />
+                            <ColorInput
+                              id="tpl-color"
+                              value={selected.color}
+                              onChange={(color) => patchLayer(selected.id, { color }, `color-${selected.id}`)}
+                            />
                           </FormField>
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                             <label className="flex items-center gap-2 text-sm">
@@ -1358,7 +1485,9 @@ export function DiscordTemplateEditor({
                                 value={selected.shadow.blur}
                                 min={0}
                                 max={40}
-                                onChange={(blur) => selected.shadow && patchLayer(selected.id, { shadow: { ...selected.shadow, blur } }, `shadow-${selected.id}`)}
+                                onChange={(blur) =>
+                                  selected.shadow && patchLayer(selected.id, { shadow: { ...selected.shadow, blur } }, `shadow-${selected.id}`)
+                                }
                               />
                               <NumberField
                                 id="tpl-shadow-x"
@@ -1401,7 +1530,11 @@ export function DiscordTemplateEditor({
                               onChange={(borderWidth) => patchLayer(selected.id, { borderWidth }, `bw-${selected.id}`)}
                             />
                             <FormField label={t("borderColor")} htmlFor="tpl-border-color">
-                              <ColorInput id="tpl-border-color" value={selected.borderColor} onChange={(borderColor) => patchLayer(selected.id, { borderColor }, `bc-${selected.id}`)} />
+                              <ColorInput
+                                id="tpl-border-color"
+                                value={selected.borderColor}
+                                onChange={(borderColor) => patchLayer(selected.id, { borderColor }, `bc-${selected.id}`)}
+                              />
                             </FormField>
                           </div>
                         </>
@@ -1410,7 +1543,11 @@ export function DiscordTemplateEditor({
                       {selected.type === "shape" && (
                         <>
                           <FormField label={t("color")} htmlFor="tpl-shape-color">
-                            <ColorInput id="tpl-shape-color" value={selected.color} onChange={(color) => patchLayer(selected.id, { color }, `color-${selected.id}`)} />
+                            <ColorInput
+                              id="tpl-shape-color"
+                              value={selected.color}
+                              onChange={(color) => patchLayer(selected.id, { color }, `color-${selected.id}`)}
+                            />
                           </FormField>
                           <label className="flex items-center gap-2 text-sm">
                             <Switch
@@ -1426,7 +1563,11 @@ export function DiscordTemplateEditor({
                           {selected.color2 !== null && (
                             <div className="grid grid-cols-2 gap-2 rounded-md border p-2">
                               <FormField label={t("color2")} htmlFor="tpl-shape-color2">
-                                <ColorInput id="tpl-shape-color2" value={selected.color2} onChange={(color2) => patchLayer(selected.id, { color2 }, `color2-${selected.id}`)} />
+                                <ColorInput
+                                  id="tpl-shape-color2"
+                                  value={selected.color2}
+                                  onChange={(color2) => patchLayer(selected.id, { color2 }, `color2-${selected.id}`)}
+                                />
                               </FormField>
                               <NumberField
                                 id="tpl-angle"
@@ -1456,7 +1597,11 @@ export function DiscordTemplateEditor({
                               onChange={(borderWidth) => patchLayer(selected.id, { borderWidth }, `bw-${selected.id}`)}
                             />
                             <FormField label={t("borderColor")} htmlFor="tpl-border-color">
-                              <ColorInput id="tpl-border-color" value={selected.borderColor} onChange={(borderColor) => patchLayer(selected.id, { borderColor }, `bc-${selected.id}`)} />
+                              <ColorInput
+                                id="tpl-border-color"
+                                value={selected.borderColor}
+                                onChange={(borderColor) => patchLayer(selected.id, { borderColor }, `bc-${selected.id}`)}
+                              />
                             </FormField>
                           </div>
                         </>
@@ -1533,7 +1678,13 @@ export function DiscordTemplateEditor({
                           </div>
                         );
                       })}
-                      <Button type="button" variant="outline" size="sm" onClick={() => addCondition(selected)} disabled={selected.visible.length >= TEMPLATE_LIMITS.conditions}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => addCondition(selected)}
+                        disabled={selected.visible.length >= TEMPLATE_LIMITS.conditions}
+                      >
                         <Plus />
                         {t("addCondition")}
                       </Button>
@@ -1545,7 +1696,13 @@ export function DiscordTemplateEditor({
               <div className="flex flex-col gap-3 rounded-lg border p-3">
                 <p className="text-sm font-medium">{t("layoutLayer")}</p>
                 <div className="flex flex-col gap-2 rounded-md border p-2">
-                  <SimpleSelect id="tpl-preset" label={t("templateLabel")} value={preset ?? presets.at(-1) ?? "score"} items={presetItems} onChange={(value: TemplatePreset) => setPreset(value)} />
+                  <SimpleSelect
+                    id="tpl-preset"
+                    label={t("templateLabel")}
+                    value={preset ?? presets.at(-1) ?? "score"}
+                    items={presetItems}
+                    onChange={(value: TemplatePreset) => setPreset(value)}
+                  />
                   <Button type="button" variant="outline" size="sm" onClick={applyPreset}>
                     <Layers />
                     {t("applyTemplate")}
@@ -1561,7 +1718,11 @@ export function DiscordTemplateEditor({
                   onChange={(height) => update((prev) => ({ ...prev, height }), "canvas-height")}
                 />
                 <FormField label={t("backgroundColor")} htmlFor="tpl-bg">
-                  <ColorInput id="tpl-bg" value={template.backgroundColor} onChange={(value) => update((prev) => ({ ...prev, backgroundColor: value }), "background")} />
+                  <ColorInput
+                    id="tpl-bg"
+                    value={template.backgroundColor}
+                    onChange={(value) => update((prev) => ({ ...prev, backgroundColor: value }), "background")}
+                  />
                 </FormField>
                 <label className="flex items-center gap-2 text-sm">
                   <Switch checked={template.footer} onCheckedChange={(footer) => update((prev) => ({ ...prev, footer }))} />

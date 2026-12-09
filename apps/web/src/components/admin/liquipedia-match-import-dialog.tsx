@@ -30,10 +30,20 @@ import { gameHasSeriesGames } from "@gc-stats/db/game";
 import type { BracketViewerMatchTarget } from "@/components/admin/bracket-viewer/bracket-viewer-match-action";
 import { useGame } from "@/lib/use-game";
 
-export function LiquipediaMatchImportDialog({ tournamentId, match, onClose }: { tournamentId: number; match: BracketViewerMatchTarget | null; onClose: () => void }) {
+export function LiquipediaMatchImportDialog({
+  tournamentId,
+  match,
+  onClose,
+}: {
+  tournamentId: number;
+  match: BracketViewerMatchTarget | null;
+  onClose: () => void;
+}) {
   return (
     <Dialog open={match !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-xl">{match && <ImportForm key={match.id} tournamentId={tournamentId} match={match} onClose={onClose} />}</DialogContent>
+      <DialogContent className="sm:max-w-xl">
+        {match && <ImportForm key={match.id} tournamentId={tournamentId} match={match} onClose={onClose} />}
+      </DialogContent>
     </Dialog>
   );
 }
@@ -68,7 +78,12 @@ function ImportForm({ tournamentId, match, onClose }: { tournamentId: number; ma
       const result = isLeague ? await importLeagueMatchWikicode(game, match.id, wikicode, keep) : await importMatchWikicode(game, match.id, wikicode, keep);
       if (!result.ok) {
         if (result.error === "liquipediaConflict") setError(t("error.invalidResolution"));
-        else setError(isLeague ? leagueErrorText(result as Parameters<typeof leagueErrorText>[0]) : t(`error.${result.error}` as "error.required"));
+        else
+          setError(
+            isLeague
+              ? leagueErrorText(result as Parameters<typeof leagueErrorText>[0])
+              : t(`error.${result.error}` as "error.required", "values" in result ? result.values : undefined),
+          );
         return;
       }
       if ("fetches" in result) setFetches(result.fetches);

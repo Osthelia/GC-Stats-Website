@@ -38,13 +38,23 @@ export async function buildAccountExport(userId: string) {
     .where(eq(users.id, userId))
     .limit(1);
 
-  const linkedAccounts = await db.select({ provider: accounts.provider, providerAccountId: accounts.providerAccountId }).from(accounts).where(eq(accounts.userId, userId));
+  const linkedAccounts = await db
+    .select({ provider: accounts.provider, providerAccountId: accounts.providerAccountId })
+    .from(accounts)
+    .where(eq(accounts.userId, userId));
 
   const linkedPlayerProfiles: Record<string, unknown> = {};
   for (const game of GAMES) {
     const { people, rosterMemberships, teams } = gameTables(game);
     const [person] = await db
-      .select({ id: people.id, handle: people.handle, firstName: people.firstName, lastName: people.lastName, countryCode: people.countryCode, bio: people.bio })
+      .select({
+        id: people.id,
+        handle: people.handle,
+        firstName: people.firstName,
+        lastName: people.lastName,
+        countryCode: people.countryCode,
+        bio: people.bio,
+      })
       .from(people)
       .where(eq(people.userId, userId))
       .limit(1);

@@ -11,15 +11,7 @@
 import { useState, type ReactNode } from "react";
 
 /** Below `sm`, folds the filter rows behind a "Filters (n)" button so results show on the first screen. */
-export function FilterBarMobileToggle({
-  label,
-  activeCount,
-  children,
-}: {
-  label: string;
-  activeCount: number;
-  children: ReactNode;
-}) {
+export function FilterBarMobileToggle({ label, activeCount, children }: { label: string; activeCount: number; children: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -60,9 +52,7 @@ export function FilterBarMobileToggle({
           <path d="M6 9l6 6 6-6" />
         </svg>
       </button>
-      <div className={`${open ? "mt-2 block" : "hidden"} sm:mt-0 sm:block`}>
-        {children}
-      </div>
+      <div className={`${open ? "mt-2 block" : "hidden"} sm:mt-0 sm:block`}>{children}</div>
     </div>
   );
 }

@@ -66,7 +66,14 @@ export default async function AdminActivityLogPage({
 
       <ActivityLogPanel rows={rows} />
 
-      <AdminPagination pathname="/admin/activity-log" page={page} totalPages={totalPages} total={total} query={{ q, activeWithin: logName, status: event }} label={`${total}`} />
+      <AdminPagination
+        pathname="/admin/activity-log"
+        page={page}
+        totalPages={totalPages}
+        total={total}
+        query={{ q, activeWithin: logName, status: event }}
+        label={`${total}`}
+      />
     </div>
   );
 }

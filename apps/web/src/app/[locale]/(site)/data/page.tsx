@@ -104,7 +104,10 @@ export default function DataPage() {
 
       <InfoBar>
         {t("rights")}{" "}
-        <Link href="/privacy" className="font-medium text-neutral-300 underline decoration-[#e4ae22] decoration-2 underline-offset-2 transition hover:text-neutral-50 active:opacity-70">
+        <Link
+          href="/privacy"
+          className="font-medium text-neutral-300 underline decoration-[#e4ae22] decoration-2 underline-offset-2 transition hover:text-neutral-50 active:opacity-70"
+        >
           {t("privacyLink")}
         </Link>
       </InfoBar>

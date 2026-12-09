@@ -35,7 +35,13 @@ export function AdminOrgList({ organizations }: { organizations: AdminOrgListIte
     <div className="flex flex-col gap-3">
       <div className="relative max-w-sm">
         <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("searchPlaceholder")} aria-label={t("searchPlaceholder")} className="pl-8" />
+        <Input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t("searchPlaceholder")}
+          aria-label={t("searchPlaceholder")}
+          className="pl-8"
+        />
       </div>
 
       <div className="flex flex-wrap gap-1.5">
@@ -49,7 +55,11 @@ export function AdminOrgList({ organizations }: { organizations: AdminOrgListIte
               onClick={() => setActiveTag(tag)}
               className={cn(
                 "rounded-full border px-2.5 py-1 text-xs font-medium outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring active:scale-95",
-                selected ? (tag ? organizationTagStyle(tag) : "border-primary/40 bg-primary/10 text-primary") : "bg-card text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                selected
+                  ? tag
+                    ? organizationTagStyle(tag)
+                    : "border-primary/40 bg-primary/10 text-primary"
+                  : "bg-card text-muted-foreground hover:bg-accent hover:text-accent-foreground",
               )}
             >
               {tag ? tTags(tag) : t("filterTagAll")}
@@ -70,7 +80,9 @@ export function AdminOrgList({ organizations }: { organizations: AdminOrgListIte
             >
               <OrgLogoTile name={o.organizationName} logoUrl={o.logoUrl} darkLogoUrl={o.darkLogoUrl} className="size-10" />
               <span className="min-w-0 flex-1 truncate font-medium">{o.organizationName}</span>
-              <span className="flex-none rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">{t("adminBadge")}</span>
+              <span className="flex-none rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+                {t("adminBadge")}
+              </span>
             </Link>
           ))}
         </div>

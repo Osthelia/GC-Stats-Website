@@ -58,7 +58,12 @@ type RowState = { person: RowPerson | null; championName: string | null; stats: 
 type ShownProblem = { message: string; rowKey: string | null; field: LineupField | "duration" | null };
 
 const EMPTY_STATS: Record<LineupStatKey, string> = { kills: "", deaths: "", assists: "", cs: "", gold: "", damage: "", vision: "" };
-const emptyBuild = (): LineupBuild => ({ summoners: Array(LINEUP_SUMMONER_SLOTS).fill(null), keystone: null, secondaryTree: null, items: Array(LINEUP_ITEM_SLOTS).fill(null) });
+const emptyBuild = (): LineupBuild => ({
+  summoners: Array(LINEUP_SUMMONER_SLOTS).fill(null),
+  keystone: null,
+  secondaryTree: null,
+  items: Array(LINEUP_ITEM_SLOTS).fill(null),
+});
 const emptyRow = (): RowState => ({ person: null, championName: null, stats: { ...EMPTY_STATS }, build: emptyBuild(), buildOpen: false });
 const rowKey = (entrantId: number, lane: LeagueRole) => `${entrantId}:${lane}`;
 /** The id of a field's control, so a problem can focus it. */
@@ -74,7 +79,9 @@ function initialRows(lineup: LeagueLineupView): Record<string, RowState> {
     rows[rowKey(player.entrantId, player.role as LeagueRole)] = {
       person: { id: player.personId, handle: player.handle },
       championName: player.championName,
-      stats: stats ? (Object.fromEntries(LINEUP_STAT_KEYS.map((key) => [key, stats[key] === null ? "" : String(stats[key])])) as Record<LineupStatKey, string>) : { ...EMPTY_STATS },
+      stats: stats
+        ? (Object.fromEntries(LINEUP_STAT_KEYS.map((key) => [key, stats[key] === null ? "" : String(stats[key])])) as Record<LineupStatKey, string>)
+        : { ...EMPTY_STATS },
       build: player.build ?? emptyBuild(),
       buildOpen: player.build !== null,
     };
@@ -144,7 +151,9 @@ export function LeagueGameLineupEditor({
           person: "id" in row.person ? { id: row.person.id } : { newHandle: row.person.newHandle },
           role: lane,
           championName: row.championName,
-          stats: withStats ? (Object.fromEntries(LINEUP_STAT_KEYS.map((key) => [key, statValue(row.stats[key])])) as Record<LineupStatKey, number | null>) : null,
+          stats: withStats
+            ? (Object.fromEntries(LINEUP_STAT_KEYS.map((key) => [key, statValue(row.stats[key])])) as Record<LineupStatKey, number | null>)
+            : null,
           build: buildHasParts(row.build) ? row.build : null,
         });
       }
@@ -212,14 +221,22 @@ export function LeagueGameLineupEditor({
   /** The problem's message when it is on this field of this row. */
   const problemAt = (key: string, field: LineupField): string | null => (problem && problem.rowKey === key && problem.field === field ? problem.message : null);
 
-  const championOptions = (current: string | null) => champions.map((name) => ({ id: name, label: name, disabled: name !== current && usedChampions.has(name) }));
+  const championOptions = (current: string | null) =>
+    champions.map((name) => ({ id: name, label: name, disabled: name !== current && usedChampions.has(name) }));
   // An id the patch doesn't list (a build saved on another patch) stays choosable, by its number.
   const optionsOf = (list: BuildOption[], current: number | null, disabled?: (option: BuildOption) => boolean): SearchablePickerOption[] => {
     const options = list.map((option) => ({ id: String(option.id), label: option.name, disabled: disabled?.(option) ?? false }));
     return current !== null && !list.some((option) => option.id === current) ? [{ id: String(current), label: `#${current}` }, ...options] : options;
   };
 
-  function buildPicker(key: string, field: LineupField, label: string, value: number | null, options: SearchablePickerOption[], onChange: (id: number | null) => void) {
+  function buildPicker(
+    key: string,
+    field: LineupField,
+    label: string,
+    value: number | null,
+    options: SearchablePickerOption[],
+    onChange: (id: number | null) => void,
+  ) {
     const error = problemAt(key, field);
     return (
       <Field key={field} label={label} htmlFor={fieldId(key, field)} error={error}>
@@ -250,7 +267,9 @@ export function LeagueGameLineupEditor({
               setBuild(key, { summoners: row.build.summoners.map((value, i) => (i === slot ? next : value)) }),
             ),
           )}
-          {buildPicker(key, "keystone", t("keystone"), row.build.keystone, optionsOf(options.keystones, row.build.keystone), (next) => setBuild(key, { keystone: next }))}
+          {buildPicker(key, "keystone", t("keystone"), row.build.keystone, optionsOf(options.keystones, row.build.keystone), (next) =>
+            setBuild(key, { keystone: next }),
+          )}
           {buildPicker(
             key,
             "secondaryTree",
@@ -308,7 +327,9 @@ export function LeagueGameLineupEditor({
         )}
       </div>
 
-      {problem && problem.field === null && <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">{problem.message}</p>}
+      {problem && problem.field === null && (
+        <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">{problem.message}</p>
+      )}
 
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
         {entrants.map((entrant) => {
@@ -338,7 +359,10 @@ export function LeagueGameLineupEditor({
                           <div
                             id={fieldId(key, "player")}
                             tabIndex={-1}
-                            className={cn("flex items-center gap-2 rounded-lg outline-none", playerProblem && "border border-destructive px-2 ring-3 ring-destructive/20")}
+                            className={cn(
+                              "flex items-center gap-2 rounded-lg outline-none",
+                              playerProblem && "border border-destructive px-2 ring-3 ring-destructive/20",
+                            )}
                           >
                             <span className="min-w-0 flex-1 truncate text-sm font-medium">
                               {row.person.newHandle}
@@ -374,7 +398,13 @@ export function LeagueGameLineupEditor({
                             {!row.person && freeSuggestions.length > 0 && (
                               <div className="flex flex-wrap gap-1">
                                 {freeSuggestions.map((person) => (
-                                  <Button key={person.id} size="xs" variant="outline" disabled={!canManage} onClick={() => setRow(key, { person: { id: person.id, handle: person.handle } })}>
+                                  <Button
+                                    key={person.id}
+                                    size="xs"
+                                    variant="outline"
+                                    disabled={!canManage}
+                                    onClick={() => setRow(key, { person: { id: person.id, handle: person.handle } })}
+                                  >
                                     {person.handle}
                                   </Button>
                                 ))}
@@ -383,11 +413,17 @@ export function LeagueGameLineupEditor({
                             {/* The select stays in place once a player is chosen, like the champion select, so the focus stays in the row. */}
                             <div className="flex items-center gap-1">
                               {/* The wrapper carries the field's id and its red frame: a problem scrolls to it and marks it. */}
-                              <div id={fieldId(key, "player")} tabIndex={-1} className={cn("min-w-0 flex-1 rounded-lg outline-none", playerProblem && "ring-3 ring-destructive/40")}>
+                              <div
+                                id={fieldId(key, "player")}
+                                tabIndex={-1}
+                                className={cn("min-w-0 flex-1 rounded-lg outline-none", playerProblem && "ring-3 ring-destructive/40")}
+                              >
                                 <PersonPicker
                                   value={row.person}
                                   // A player already in the lineup can't play a second lane.
-                                  onChange={(person) => person && !usedPersonIds.has(person.id) && setRow(key, { person: { id: person.id, handle: person.handle } })}
+                                  onChange={(person) =>
+                                    person && !usedPersonIds.has(person.id) && setRow(key, { person: { id: person.id, handle: person.handle } })
+                                  }
                                   placeholder={t("pickPlayer")}
                                   searchPlaceholder={t("searchPlayer")}
                                   noResultsLabel={t("noResults")}
@@ -461,7 +497,13 @@ export function LeagueGameLineupEditor({
                     )}
 
                     <div className="flex flex-col gap-2">
-                      <Button size="xs" variant="ghost" className="self-start" aria-expanded={row.buildOpen} onClick={() => setRow(key, { buildOpen: !row.buildOpen })}>
+                      <Button
+                        size="xs"
+                        variant="ghost"
+                        className="self-start"
+                        aria-expanded={row.buildOpen}
+                        onClick={() => setRow(key, { buildOpen: !row.buildOpen })}
+                      >
                         {row.buildOpen ? <ChevronDownIcon className="size-3.5" /> : <ChevronRightIcon className="size-3.5" />}
                         {t("build")}
                         {!row.buildOpen && buildHasParts(row.build) && <span className="text-muted-foreground">({t("buildSet")})</span>}
@@ -486,12 +528,28 @@ export function LeagueGameLineupEditor({
 }
 
 /** A labelled field with its problem, when it has one, under it in red. */
-function Field({ label, htmlFor, error, required = false, children }: { label: string; htmlFor: string; error: string | null; required?: boolean; children: ReactNode }) {
+function Field({
+  label,
+  htmlFor,
+  error,
+  required = false,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  error: string | null;
+  required?: boolean;
+  children: ReactNode;
+}) {
   return (
     <div className="flex min-w-0 flex-col gap-1">
       <Label htmlFor={htmlFor} className={cn("min-w-0 gap-0.5 text-[11px] text-muted-foreground", error && "text-destructive")}>
         <span className="truncate">{label}</span>
-        {required && <span className="shrink-0"><RequiredMark /></span>}
+        {required && (
+          <span className="shrink-0">
+            <RequiredMark />
+          </span>
+        )}
       </Label>
       {children}
       {error && (

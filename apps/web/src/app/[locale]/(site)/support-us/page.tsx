@@ -8,6 +8,7 @@
 
 import { useTranslations } from "next-intl";
 import { LegalPageHeader, LegalIntro, SectionCard, SectionText, SmallCard, ChannelCard, icons } from "@/components/legal/ui";
+import { DonateButton } from "@/components/site/donate-button";
 import { Link } from "@/i18n/navigation";
 import { staticTitleMetadata } from "@/lib/page-metadata";
 
@@ -52,17 +53,9 @@ export default function SupportUsPage() {
           </div>
         </SectionCard>
 
-        <SectionCard icon={icons.coffee} title={t("donate.title")}>
+        <SectionCard icon={icons.heart} title={t("donate.title")}>
           <SectionText>{t("donate.body")}</SectionText>
-          <a
-            href="https://ko-fi.com/osthelia"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#e4ae22] px-4 py-2 text-[13px] font-semibold text-[#0e0e0e] transition hover:bg-[#c9981d]"
-          >
-            {icons.coffee}
-            {t("donate.cta")}
-          </a>
+          <DonateButton variant="primary" />
         </SectionCard>
 
         <SectionCard icon={icons.mail} title={t("contact.title")}>

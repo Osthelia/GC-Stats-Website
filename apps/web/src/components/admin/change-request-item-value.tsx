@@ -14,7 +14,17 @@ import { rosterSourceTextKey } from "@/lib/roster-source";
 const PRONOUN_KEYS: Record<string, "0" | "1" | "2"> = { "0": "0", "1": "1", "2": "2" };
 
 /** Renders one field's old/new value for the review UI — same field vocabulary as change-request-fields.ts, plus the structural ops (membership_*, name_history_*, logo*) which don't map to a single scalar. */
-export function ChangeRequestValue({ field, value, display, side }: { field: string; value: unknown; display: { personName?: string; teamName?: string; logoPreviewUrl?: string | null; username?: string }; side: "old" | "new" }) {
+export function ChangeRequestValue({
+  field,
+  value,
+  display,
+  side,
+}: {
+  field: string;
+  value: unknown;
+  display: { personName?: string; teamName?: string; logoPreviewUrl?: string | null; username?: string };
+  side: "old" | "new";
+}) {
   const t = useTranslations("admin.changeRequests.detail");
   const tField = useTranslations("suggestEdit.field");
   const tLeft = useTranslations("admin.rosterLeft");
@@ -57,7 +67,16 @@ export function ChangeRequestValue({ field, value, display, side }: { field: str
 
   if (field === "membership_add" || field === "membership_edit") {
     if (side === "old" && field === "membership_add") return <span className="text-muted-foreground">{t("noValue")}</span>;
-    const v = value as { role: string; since: string; until: string | null; hasLeft?: boolean; inactiveSince: string | null; joinSource?: string | null; leftSource?: string | null; lanes?: string[] } | null;
+    const v = value as {
+      role: string;
+      since: string;
+      until: string | null;
+      hasLeft?: boolean;
+      inactiveSince: string | null;
+      joinSource?: string | null;
+      leftSource?: string | null;
+      lanes?: string[];
+    } | null;
     if (!v) return <span className="text-muted-foreground">{t("noValue")}</span>;
     return (
       <div className="flex flex-col text-sm">
@@ -139,7 +158,7 @@ export function ChangeRequestValue({ field, value, display, side }: { field: str
     const isThisSide = (field === "logo" && side === "new") || (field === "logo_edit" && side === "new") || (field === "logo_delete" && side === "old");
     if (!isThisSide) return <span className="text-muted-foreground">{t("noValue")}</span>;
     if (!display.logoPreviewUrl) return <span className="text-muted-foreground">{t("noValue")}</span>;
-    // eslint-disable-next-line @next/next/no-img-element
+
     return <img src={display.logoPreviewUrl} alt="" className="size-12 rounded-md border object-cover" />;
   }
 

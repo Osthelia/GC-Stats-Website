@@ -201,7 +201,7 @@ function AddVodForm({ organizationId, languages, onAdded }: { organizationId: nu
     return () => {
       cancelled = true;
     };
-  }, [organizationId, tournament]);
+  }, [game, organizationId, tournament]);
 
   useEffect(() => {
     setMapId(null);
@@ -219,7 +219,7 @@ function AddVodForm({ organizationId, languages, onAdded }: { organizationId: nu
     return () => {
       cancelled = true;
     };
-  }, [organizationId, scope, matchId]);
+  }, [game, organizationId, scope, matchId]);
 
   function handleAdd() {
     setFieldErrors({});
@@ -244,8 +244,14 @@ function AddVodForm({ organizationId, languages, onAdded }: { organizationId: nu
     });
   }
 
-  const matchItems = { [NONE_MATCH]: loadingMatches ? t("matchLoading") : !tournament ? t("matchPickTournamentFirst") : t("matchPlaceholder"), ...Object.fromEntries(matchOptions.map((m) => [String(m.id), m.label])) };
-  const mapItems = { [NONE_MATCH]: loadingMaps ? t(unitKeys.loading) : t(unitKeys.placeholder), ...Object.fromEntries(mapOptions.map((m) => [String(m.id), m.label])) };
+  const matchItems = {
+    [NONE_MATCH]: loadingMatches ? t("matchLoading") : !tournament ? t("matchPickTournamentFirst") : t("matchPlaceholder"),
+    ...Object.fromEntries(matchOptions.map((m) => [String(m.id), m.label])),
+  };
+  const mapItems = {
+    [NONE_MATCH]: loadingMaps ? t(unitKeys.loading) : t(unitKeys.placeholder),
+    ...Object.fromEntries(mapOptions.map((m) => [String(m.id), m.label])),
+  };
 
   return (
     <div className="flex flex-col gap-3 border-b pb-4">
@@ -272,7 +278,12 @@ function AddVodForm({ organizationId, languages, onAdded }: { organizationId: nu
             {t("matchLabel")}
             <RequiredMark />
           </Label>
-          <Select items={matchItems} value={matchId !== null ? String(matchId) : NONE_MATCH} onValueChange={(v) => setMatchId(v && v !== NONE_MATCH ? Number(v) : null)} disabled={!tournament || loadingMatches}>
+          <Select
+            items={matchItems}
+            value={matchId !== null ? String(matchId) : NONE_MATCH}
+            onValueChange={(v) => setMatchId(v && v !== NONE_MATCH ? Number(v) : null)}
+            disabled={!tournament || loadingMatches}
+          >
             <SelectTrigger className="w-full">
               <SelectValue />
             </SelectTrigger>
@@ -309,7 +320,12 @@ function AddVodForm({ organizationId, languages, onAdded }: { organizationId: nu
               {t(unitKeys.label)}
               <RequiredMark />
             </Label>
-            <Select items={mapItems} value={mapId !== null ? String(mapId) : NONE_MATCH} onValueChange={(v) => setMapId(v && v !== NONE_MATCH ? Number(v) : null)} disabled={loadingMaps}>
+            <Select
+              items={mapItems}
+              value={mapId !== null ? String(mapId) : NONE_MATCH}
+              onValueChange={(v) => setMapId(v && v !== NONE_MATCH ? Number(v) : null)}
+              disabled={loadingMaps}
+            >
               <SelectTrigger className="w-full">
                 <SelectValue />
               </SelectTrigger>
@@ -363,7 +379,17 @@ function AddVodForm({ organizationId, languages, onAdded }: { organizationId: nu
   );
 }
 
-export function OrgVodsPanel({ organizationId, initialVods, languages, canManage }: { organizationId: number; initialVods: OrganizationVodRow[]; languages: NewsLanguageOption[]; canManage: boolean }) {
+export function OrgVodsPanel({
+  organizationId,
+  initialVods,
+  languages,
+  canManage,
+}: {
+  organizationId: number;
+  initialVods: OrganizationVodRow[];
+  languages: NewsLanguageOption[];
+  canManage: boolean;
+}) {
   const t = useTranslations("dashboard.vods");
   const router = useRouter();
   const [vods, setVods] = useState(initialVods);

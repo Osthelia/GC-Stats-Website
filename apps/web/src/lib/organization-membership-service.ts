@@ -12,7 +12,6 @@
  */
 
 import { and, eq, ne, sql } from "drizzle-orm";
-import type { PgTransaction } from "drizzle-orm/pg-core";
 import { db, adminDb } from "@gc-stats/db/client";
 import { organizations, organizationAccess, organizationAccessRoles, organizationMemberRoleLinks, gameTables } from "@gc-stats/db";
 import { closeRange, isRangeOrderInvalid, openRangeFrom } from "@/lib/daterange";
@@ -21,7 +20,7 @@ import { logActivity, diffChanges, type ActivityChanges } from "@/lib/activity-l
 import { ensureGameProfile, personExists } from "@/lib/person-service";
 import type { GameSlug } from "@gc-stats/db/game";
 
-type Db = typeof db | PgTransaction<any, any, any>;
+type Db = typeof db | Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 /**
  * Opt-in bridge from the "visual" roster (organization_memberships) to real
@@ -68,7 +67,15 @@ export type MemberEntryResult = { ok: true } | { ok: false; fieldErrors: MemberE
 
 export type MembershipActionResult = { ok: true } | { ok: false; error: string };
 
-type MemberLogInput = { game: GameSlug; organizationId: number; personId: number; role: string; actorUserId: string; action: "Added" | "Updated" | "Removed"; changes?: ActivityChanges };
+type MemberLogInput = {
+  game: GameSlug;
+  organizationId: number;
+  personId: number;
+  role: string;
+  actorUserId: string;
+  action: "Added" | "Updated" | "Removed";
+  changes?: ActivityChanges;
+};
 
 /** An organization roster edit is logged on the organization, and on the player so both histories show it. */
 async function logMemberChange(tx: Db, input: MemberLogInput): Promise<void> {
@@ -96,7 +103,15 @@ function validateEntryFields(role: string, from: string, until: string): Partial
  * requireActorPermission vs requireDashboardOrgActorPermission at each call
  * site.
  */
-export async function addOrganizationMemberEntry(game: GameSlug, organizationId: number, personId: number | null, role: string, from: string, until: string, actorUserId: string): Promise<AddMemberResult> {
+export async function addOrganizationMemberEntry(
+  game: GameSlug,
+  organizationId: number,
+  personId: number | null,
+  role: string,
+  from: string,
+  until: string,
+  actorUserId: string,
+): Promise<AddMemberResult> {
   const { organizationMemberships } = gameTables(game);
   const fieldErrors: AddMemberFieldErrors = { ...validateEntryFields(role, from, until) };
   if (!personId) fieldErrors.person = "required";
@@ -126,11 +141,14 @@ export async function addOrganizationMemberEntry(game: GameSlug, organizationId:
             eq(organizationMemberships.personId, personId as number),
             eq(organizationMemberships.organizationId, organizationId),
             eq(organizationMemberships.role, role),
-            sql`${organizationMemberships.period} @> CURRENT_DATE`
-          )
+            sql`${organizationMemberships.period} @> CURRENT_DATE`,
+          ),
         );
       for (const row of openElsewhere) {
-        await tx.update(organizationMemberships).set({ period: closeRange(row.period, from) }).where(eq(organizationMemberships.id, row.id));
+        await tx
+          .update(organizationMemberships)
+          .set({ period: closeRange(row.period, from) })
+          .where(eq(organizationMemberships.id, row.id));
       }
     }
 
@@ -143,7 +161,15 @@ export async function addOrganizationMemberEntry(game: GameSlug, organizationId:
 }
 
 /** `expectedOrganizationId` scopes the lookup for /dashboard callers (a caller only allowed to manage one organization must not be able to touch another org's membership by guessing an id) — admin omits it. */
-export async function updateOrganizationMemberEntry(game: GameSlug, membershipId: number, role: string, from: string, until: string, actorUserId: string, expectedOrganizationId?: number): Promise<MemberEntryResult> {
+export async function updateOrganizationMemberEntry(
+  game: GameSlug,
+  membershipId: number,
+  role: string,
+  from: string,
+  until: string,
+  actorUserId: string,
+  expectedOrganizationId?: number,
+): Promise<MemberEntryResult> {
   const { organizationMemberships } = gameTables(game);
   const fieldErrors: MemberEntryFieldErrors = validateEntryFields(role, from, until);
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
@@ -167,27 +193,45 @@ export async function updateOrganizationMemberEntry(game: GameSlug, membershipId
             eq(organizationMemberships.organizationId, membership.organizationId),
             eq(organizationMemberships.role, role),
             sql`${organizationMemberships.period} @> CURRENT_DATE`,
-            ne(organizationMemberships.id, membershipId)
-          )
+            ne(organizationMemberships.id, membershipId),
+          ),
         );
       for (const row of openElsewhere) {
-        await tx.update(organizationMemberships).set({ period: closeRange(row.period, from) }).where(eq(organizationMemberships.id, row.id));
+        await tx
+          .update(organizationMemberships)
+          .set({ period: closeRange(row.period, from) })
+          .where(eq(organizationMemberships.id, row.id));
       }
     }
 
     await tx.update(organizationMemberships).set({ role, period }).where(eq(organizationMemberships.id, membershipId));
     if (isOngoing) await autoGrantAccessForMemberRole(game, tx, membership.organizationId, membership.personId, role);
-    await logMemberChange(tx, { game, organizationId: membership.organizationId, personId: membership.personId, role, actorUserId, action: "Updated", changes: diffChanges(membership, { role, period }) });
+    await logMemberChange(tx, {
+      game,
+      organizationId: membership.organizationId,
+      personId: membership.personId,
+      role,
+      actorUserId,
+      action: "Updated",
+      changes: diffChanges(membership, { role, period }),
+    });
   });
 
   return { ok: true };
 }
 
-export async function deleteOrganizationMembershipEntry(game: GameSlug, membershipId: number, actorUserId: string, expectedOrganizationId?: number): Promise<MembershipActionResult> {
+export async function deleteOrganizationMembershipEntry(
+  game: GameSlug,
+  membershipId: number,
+  actorUserId: string,
+  expectedOrganizationId?: number,
+): Promise<MembershipActionResult> {
   const { organizationMemberships } = gameTables(game);
   const [membership] = await db
     .select({ organizationId: organizationMemberships.organizationId, personId: organizationMemberships.personId, role: organizationMemberships.role })
-    .from(organizationMemberships).where(eq(organizationMemberships.id, membershipId)).limit(1);
+    .from(organizationMemberships)
+    .where(eq(organizationMemberships.id, membershipId))
+    .limit(1);
   if (!membership || (expectedOrganizationId !== undefined && membership.organizationId !== expectedOrganizationId)) {
     return { ok: false, error: "notFound" };
   }

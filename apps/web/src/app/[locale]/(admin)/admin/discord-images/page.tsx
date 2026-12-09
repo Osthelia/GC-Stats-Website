@@ -12,7 +12,12 @@ import { PERMISSIONS } from "@gc-stats/db";
 import { AdminPagination } from "@/components/admin/admin-pagination";
 import { DiscordImageHistoryPanel } from "@/components/admin/discord-image-history-panel";
 import { DiscordImageReviewsPanel } from "@/components/admin/discord-image-reviews-panel";
-import { DISCORD_IMAGE_HISTORY_PAGE_SIZE, DISCORD_IMAGE_REVIEWS_PAGE_SIZE, listDiscordImageDecisions, listPendingDiscordImages } from "@/lib/admin-discord-image-reviews";
+import {
+  DISCORD_IMAGE_HISTORY_PAGE_SIZE,
+  DISCORD_IMAGE_REVIEWS_PAGE_SIZE,
+  listDiscordImageDecisions,
+  listPendingDiscordImages,
+} from "@/lib/admin-discord-image-reviews";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
 
@@ -48,7 +53,14 @@ export default async function AdminDiscordImagesPage({
 
       <DiscordImageReviewsPanel rows={rows} canManage={hasAccess(access, PERMISSIONS.moderationManage)} />
 
-      <AdminPagination pathname="/admin/discord-images" page={page} totalPages={totalPages} total={total} query={{ historyPage: String(historyPage) }} label={`${total}`} />
+      <AdminPagination
+        pathname="/admin/discord-images"
+        page={page}
+        totalPages={totalPages}
+        total={total}
+        query={{ historyPage: String(historyPage) }}
+        label={`${total}`}
+      />
 
       <div>
         <h2 className="text-lg font-semibold">{t("history.title")}</h2>

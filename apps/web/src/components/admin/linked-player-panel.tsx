@@ -27,30 +27,32 @@ export async function LinkedPlayerPanel({ players }: { players: AdminUserLinkedP
           <p className="text-sm text-muted-foreground">{t("none")}</p>
         ) : (
           players.map((player) => (
-          <div key={player.game} className="mb-4 last:mb-0">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <span className="text-sm font-medium">{player.handle} <span className="text-xs font-normal text-muted-foreground">({tGame(player.game)})</span></span>
-              <Link href={`/admin/${player.game}/players/${player.id}`} className={buttonVariants({ size: "sm", variant: "outline" })}>
-                {t("view")}
-              </Link>
-            </div>
-            <p className="mb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("currentTeams")}</p>
-            {player.currentTeams.length === 0 ? (
-              <p className="text-xs text-muted-foreground">{t("noCurrentTeam")}</p>
-            ) : (
-              <div className="flex flex-wrap gap-1.5">
-                {player.currentTeams.map((team) => (
-                  <Link
-                    key={team.id}
-                    href={`/admin/${player.game}/teams/${team.id}`}
-                    className="rounded-md border bg-muted px-2 py-1 text-xs font-medium transition-colors hover:bg-muted/70"
-                  >
-                    {team.name}
-                  </Link>
-                ))}
+            <div key={player.game} className="mb-4 last:mb-0">
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <span className="text-sm font-medium">
+                  {player.handle} <span className="text-xs font-normal text-muted-foreground">({tGame(player.game)})</span>
+                </span>
+                <Link href={`/admin/${player.game}/players/${player.id}`} className={buttonVariants({ size: "sm", variant: "outline" })}>
+                  {t("view")}
+                </Link>
               </div>
-            )}
-          </div>
+              <p className="mb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("currentTeams")}</p>
+              {player.currentTeams.length === 0 ? (
+                <p className="text-xs text-muted-foreground">{t("noCurrentTeam")}</p>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {player.currentTeams.map((team) => (
+                    <Link
+                      key={team.id}
+                      href={`/admin/${player.game}/teams/${team.id}`}
+                      className="rounded-md border bg-muted px-2 py-1 text-xs font-medium transition-colors hover:bg-muted/70"
+                    >
+                      {team.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           ))
         )}
       </CardContent>

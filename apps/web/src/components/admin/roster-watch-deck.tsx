@@ -29,16 +29,22 @@ import type { RosterWatchRow } from "@/lib/admin-roster-watch";
 import type { AppLocale } from "@/i18n/routing";
 import type { ReviewInput } from "@/lib/roster-watch/review";
 
-const BIG_BUTTON = "h-14 flex-1 gap-2 border border-neutral-700 bg-black px-4 text-base text-white transition-transform hover:bg-neutral-900 active:scale-95 active:bg-neutral-800";
+const BIG_BUTTON =
+  "h-14 flex-1 gap-2 border border-neutral-700 bg-black px-4 text-base text-white transition-transform hover:bg-neutral-900 active:scale-95 active:bg-neutral-800";
 
 function MediaBlock({ media, label }: { media: RosterWatchRow["media"][number]; label: string }) {
   const [failed, setFailed] = useState(false);
   const preview = media.type === "photo" ? media.url : media.previewUrl;
 
   return (
-    <a href={media.url} target="_blank" rel="noopener noreferrer" aria-label={label} className="relative flex min-h-40 items-center justify-center overflow-hidden rounded-lg border bg-muted transition-opacity hover:opacity-90 active:opacity-70">
+    <a
+      href={media.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="relative flex min-h-40 items-center justify-center overflow-hidden rounded-lg border bg-muted transition-opacity hover:opacity-90 active:opacity-70"
+    >
       {preview && !failed ? (
-        // eslint-disable-next-line @next/next/no-img-element
         <img src={preview} alt="" className="max-h-[60vh] w-full object-contain" onError={() => setFailed(true)} />
       ) : (
         <ImageOff className="size-8 text-muted-foreground" />
@@ -139,7 +145,11 @@ export function RosterWatchDeck({ rows, canManage }: { rows: RosterWatchRow[]; c
         <p className="whitespace-pre-wrap break-words text-lg leading-relaxed">{shownText || t("card.noText")}</p>
 
         {hasTranslation && (
-          <button type="button" className="inline-flex items-center gap-1.5 self-start text-xs text-muted-foreground transition-colors hover:text-foreground active:opacity-70" onClick={() => setShowOriginal((value) => !value)}>
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 self-start text-xs text-muted-foreground transition-colors hover:text-foreground active:opacity-70"
+            onClick={() => setShowOriginal((value) => !value)}
+          >
             <Languages className="size-3.5" />
             {t(showOriginal ? "deck.showTranslation" : "deck.showOriginal")}
           </button>
@@ -163,7 +173,12 @@ export function RosterWatchDeck({ rows, canManage }: { rows: RosterWatchRow[]; c
         </div>
         {row.llmReason && <p className="text-sm text-muted-foreground">{row.llmReason}</p>}
 
-        <a href={row.tweetUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 self-start text-xs text-muted-foreground transition-colors hover:text-foreground active:opacity-70">
+        <a
+          href={row.tweetUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 self-start text-xs text-muted-foreground transition-colors hover:text-foreground active:opacity-70"
+        >
           <ExternalLink className="size-3.5" />
           {t("card.openTweet")}
         </a>
@@ -207,7 +222,11 @@ export function RosterWatchDeck({ rows, canManage }: { rows: RosterWatchRow[]; c
                   <ArrowLeft />
                   {t("deck.back")}
                 </Button>
-                <Button disabled={isPending} className={BIG_BUTTON} onClick={() => submit("confirm", { action: "marked_not_roster", reviewTopic, reviewNote: note })}>
+                <Button
+                  disabled={isPending}
+                  className={BIG_BUTTON}
+                  onClick={() => submit("confirm", { action: "marked_not_roster", reviewTopic, reviewNote: note })}
+                >
                   {busyAction === "confirm" ? <Loader2 className="animate-spin" /> : <Check />}
                   {t("deck.confirm")}
                 </Button>

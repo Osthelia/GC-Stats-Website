@@ -27,7 +27,11 @@ export async function MatchVetos({ steps, teamATag, teamBTag }: { steps: MatchVe
           steps.map((s) => {
             const isBan = s.type === "ban";
             const isDecider = s.type === "decider";
-            const colorClass = isBan ? "text-[#f2555a] border-[#f2555a]/40" : isDecider ? "text-[#7fa8ff] border-[#7fa8ff]/40" : "text-[#4ade80] border-[#4ade80]/40";
+            const colorClass = isBan
+              ? "text-[#f2555a] border-[#f2555a]/40"
+              : isDecider
+                ? "text-[#7fa8ff] border-[#7fa8ff]/40"
+                : "text-[#4ade80] border-[#4ade80]/40";
             const tag = s.isTeamA ? teamATag : teamBTag;
             const sideTag = s.sidePickedByIsTeamA ? teamATag : teamBTag;
 
@@ -39,7 +43,9 @@ export async function MatchVetos({ steps, teamATag, teamBTag }: { steps: MatchVe
                   </span>
                 </div>
 
-                <span className={`mb-2 font-mono text-[9px] font-black tracking-tight text-neutral-500 uppercase ${isDecider ? "invisible" : ""}`}>{tag.slice(0, 6)}</span>
+                <span className={`mb-2 font-mono text-[9px] font-black tracking-tight text-neutral-500 uppercase ${isDecider ? "invisible" : ""}`}>
+                  {tag.slice(0, 6)}
+                </span>
 
                 <div className="flex flex-col items-center">
                   <span className="mb-1 text-xs font-black tracking-[0.1em] text-[var(--gcs-text)] uppercase italic">{s.mapName}</span>

@@ -26,7 +26,11 @@ import type { GameSlug } from "@gc-stats/db/game";
 export type { CreditMatchOption } from "@/lib/production-credits-data";
 
 async function isActiveLanguage(code: string): Promise<boolean> {
-  const [row] = await db.select({ code: newsLanguages.code }).from(newsLanguages).where(and(eq(newsLanguages.code, code), eq(newsLanguages.isActive, true))).limit(1);
+  const [row] = await db
+    .select({ code: newsLanguages.code })
+    .from(newsLanguages)
+    .where(and(eq(newsLanguages.code, code), eq(newsLanguages.isActive, true)))
+    .limit(1);
   return !!row;
 }
 
@@ -66,10 +70,28 @@ export async function createStreamChannel(game: GameSlug, organizationId: number
   const id = await db.transaction(async (tx) => {
     const [created] = await tx
       .insert(streamChannels)
-      .values({ organizationId, name, platform: input.platform, type: input.type, url: input.url.trim(), languageCode: input.languageCode, isActive: input.isActive })
+      .values({
+        organizationId,
+        name,
+        platform: input.platform,
+        type: input.type,
+        url: input.url.trim(),
+        languageCode: input.languageCode,
+        isActive: input.isActive,
+      })
       .returning({ id: streamChannels.id });
     if (!created) throw new Error("Insert returned no row");
-    await logActivity({ subject: "stream", subjectId: created.id, event: "created", description: `Created stream channel #${created.id} (${name})`, actorUserId, properties: { organizationId } }, tx);
+    await logActivity(
+      {
+        subject: "stream",
+        subjectId: created.id,
+        event: "created",
+        description: `Created stream channel #${created.id} (${name})`,
+        actorUserId,
+        properties: { organizationId },
+      },
+      tx,
+    );
     return created.id;
   });
   return { ok: true, id };
@@ -77,7 +99,12 @@ export async function createStreamChannel(game: GameSlug, organizationId: number
 
 export type UpdateStreamChannelResult = { ok: true } | { ok: false; fieldErrors: StreamChannelFieldErrors; error?: "notFound" };
 
-export async function updateStreamChannel(game: GameSlug, organizationId: number, channelId: number, input: StreamChannelInput): Promise<UpdateStreamChannelResult> {
+export async function updateStreamChannel(
+  game: GameSlug,
+  organizationId: number,
+  channelId: number,
+  input: StreamChannelInput,
+): Promise<UpdateStreamChannelResult> {
   const { streamChannels } = gameTables(game);
   const { userId: actorUserId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.streamsEdit);
 
@@ -92,7 +119,18 @@ export async function updateStreamChannel(game: GameSlug, organizationId: number
     await tx.update(streamChannels).set(values).where(eq(streamChannels.id, channelId));
     const changes = diffChanges(existing, values);
     if (Object.keys(changes).length > 0) {
-      await logActivity({ subject: "stream", subjectId: channelId, event: "updated", description: `Updated stream channel #${channelId} (${name})`, actorUserId, changes, properties: { organizationId } }, tx);
+      await logActivity(
+        {
+          subject: "stream",
+          subjectId: channelId,
+          event: "updated",
+          description: `Updated stream channel #${channelId} (${name})`,
+          actorUserId,
+          changes,
+          properties: { organizationId },
+        },
+        tx,
+      );
     }
   });
   return { ok: true };
@@ -104,12 +142,26 @@ export async function deleteStreamChannel(game: GameSlug, organizationId: number
   const { streamChannels } = gameTables(game);
   const { userId: actorUserId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.streamsDelete);
 
-  const [existing] = await db.select({ organizationId: streamChannels.organizationId, name: streamChannels.name }).from(streamChannels).where(eq(streamChannels.id, channelId)).limit(1);
+  const [existing] = await db
+    .select({ organizationId: streamChannels.organizationId, name: streamChannels.name })
+    .from(streamChannels)
+    .where(eq(streamChannels.id, channelId))
+    .limit(1);
   if (!existing || existing.organizationId !== organizationId) return { ok: false, error: "notFound" };
 
   await db.transaction(async (tx) => {
     await tx.delete(streamChannels).where(eq(streamChannels.id, channelId));
-    await logActivity({ subject: "stream", subjectId: channelId, event: "deleted", description: `Deleted stream channel #${channelId} (${existing.name})`, actorUserId, properties: { organizationId } }, tx);
+    await logActivity(
+      {
+        subject: "stream",
+        subjectId: channelId,
+        event: "deleted",
+        description: `Deleted stream channel #${channelId} (${existing.name})`,
+        actorUserId,
+        properties: { organizationId },
+      },
+      tx,
+    );
   });
   return { ok: true };
 }
@@ -126,13 +178,24 @@ export async function getMatchOptionsForStreamLink(game: GameSlug, organizationI
   const options = await getTournamentMatchOptionsForCredit(game, tournamentId);
   const teamIds = await getOrganizationTeamIds(game, organizationId);
   if (teamIds.length === 0) return options;
-  const allowed = await filterMatchIdsInvolvingTeams(game, options.map((o) => o.id), teamIds);
+  const allowed = await filterMatchIdsInvolvingTeams(
+    game,
+    options.map((o) => o.id),
+    teamIds,
+  );
   return options.filter((o) => allowed.has(o.id));
 }
 
-export type LinkStreamResult = { ok: true } | { ok: false; error: "channelNotFound" | "matchNotFound" | "matchNotInTournament" | "matchNotInTeams" | "alreadyLinked" };
+export type LinkStreamResult =
+  { ok: true } | { ok: false; error: "channelNotFound" | "matchNotFound" | "matchNotInTournament" | "matchNotInTeams" | "alreadyLinked" };
 
-export async function linkStreamChannelToMatch(game: GameSlug, organizationId: number, channelId: number, tournamentId: number, matchId: number): Promise<LinkStreamResult> {
+export async function linkStreamChannelToMatch(
+  game: GameSlug,
+  organizationId: number,
+  channelId: number,
+  tournamentId: number,
+  matchId: number,
+): Promise<LinkStreamResult> {
   const { streamChannels, matchStreams } = gameTables(game);
   const { userId: actorUserId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.streamsLink);
 
@@ -146,12 +209,26 @@ export async function linkStreamChannelToMatch(game: GameSlug, organizationId: n
   const teamIds = await getOrganizationTeamIds(game, organizationId);
   if (teamIds.length > 0 && !(await filterMatchIdsInvolvingTeams(game, [matchId], teamIds)).has(matchId)) return { ok: false, error: "matchNotInTeams" };
 
-  const [existing] = await db.select().from(matchStreams).where(and(eq(matchStreams.matchId, matchId), eq(matchStreams.streamChannelId, channelId))).limit(1);
+  const [existing] = await db
+    .select()
+    .from(matchStreams)
+    .where(and(eq(matchStreams.matchId, matchId), eq(matchStreams.streamChannelId, channelId)))
+    .limit(1);
   if (existing) return { ok: false, error: "alreadyLinked" };
 
   await db.transaction(async (tx) => {
     await tx.insert(matchStreams).values({ matchId, streamChannelId: channelId });
-    await logActivity({ subject: "stream", subjectId: channelId, event: "updated", description: `Linked stream channel #${channelId} to match #${matchId}`, actorUserId, properties: { section: "links", organizationId, matchId, tournamentId } }, tx);
+    await logActivity(
+      {
+        subject: "stream",
+        subjectId: channelId,
+        event: "updated",
+        description: `Linked stream channel #${channelId} to match #${matchId}`,
+        actorUserId,
+        properties: { section: "links", organizationId, matchId, tournamentId },
+      },
+      tx,
+    );
   });
   return { ok: true };
 }
@@ -167,7 +244,13 @@ export type LinkManyStreamResult = { ok: true; linked: number; alreadyLinked: nu
  * tournament, since the caller only ever passes matchIds it already fetched
  * for this exact tournament.
  */
-export async function linkStreamChannelToMatches(game: GameSlug, organizationId: number, channelId: number, tournamentId: number, matchIds: number[]): Promise<LinkManyStreamResult> {
+export async function linkStreamChannelToMatches(
+  game: GameSlug,
+  organizationId: number,
+  channelId: number,
+  tournamentId: number,
+  matchIds: number[],
+): Promise<LinkManyStreamResult> {
   const { streamChannels, matchStreams, matches, stageContainers, stages } = gameTables(game);
   const { userId: actorUserId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.streamsLink);
 
@@ -204,7 +287,17 @@ export async function linkStreamChannelToMatches(game: GameSlug, organizationId:
   if (toInsert.length > 0) {
     await db.transaction(async (tx) => {
       await tx.insert(matchStreams).values(toInsert.map((matchId) => ({ matchId, streamChannelId: channelId })));
-      await logActivity({ subject: "stream", subjectId: channelId, event: "updated", description: `Linked stream channel #${channelId} to ${toInsert.length} matches`, actorUserId, properties: { section: "links", organizationId, matchIds: toInsert, tournamentId } }, tx);
+      await logActivity(
+        {
+          subject: "stream",
+          subjectId: channelId,
+          event: "updated",
+          description: `Linked stream channel #${channelId} to ${toInsert.length} matches`,
+          actorUserId,
+          properties: { section: "links", organizationId, matchIds: toInsert, tournamentId },
+        },
+        tx,
+      );
     });
   }
 
@@ -222,7 +315,17 @@ export async function unlinkStreamChannelFromMatch(game: GameSlug, organizationI
 
   await db.transaction(async (tx) => {
     await tx.delete(matchStreams).where(and(eq(matchStreams.matchId, matchId), eq(matchStreams.streamChannelId, channelId)));
-    await logActivity({ subject: "stream", subjectId: channelId, event: "updated", description: `Unlinked stream channel #${channelId} from match #${matchId}`, actorUserId, properties: { section: "links", organizationId, matchId } }, tx);
+    await logActivity(
+      {
+        subject: "stream",
+        subjectId: channelId,
+        event: "updated",
+        description: `Unlinked stream channel #${channelId} from match #${matchId}`,
+        actorUserId,
+        properties: { section: "links", organizationId, matchId },
+      },
+      tx,
+    );
   });
   return { ok: true };
 }

@@ -36,7 +36,15 @@ function overallStatus(items: AdminChangeRequestItem[]): ChangeRequestStatus {
  * page), with local state tracking status so the header badge and the
  * bulk-action buttons stay in sync without a router.refresh().
  */
-export function ChangeRequestDetailPanel({ detail, canManage, messages }: { detail: AdminChangeRequestDetail; canManage: boolean; messages: ChangeRequestMessageRow[] }) {
+export function ChangeRequestDetailPanel({
+  detail,
+  canManage,
+  messages,
+}: {
+  detail: AdminChangeRequestDetail;
+  canManage: boolean;
+  messages: ChangeRequestMessageRow[];
+}) {
   const game = useGame();
   const t = useTranslations("admin.changeRequests.detail");
   const [items, setItems] = useState(detail.items);
@@ -63,7 +71,7 @@ export function ChangeRequestDetailPanel({ detail, canManage, messages }: { deta
           const match = results.find((r) => r.itemId === it.id);
           if (!match || !match.result.ok) return it;
           return { ...it, status: match.result.status, applyError: match.result.applyError, resolutionNote: note.trim() || null };
-        })
+        }),
       );
       setBulkNote("");
       if (results.some((r) => !r.result.ok && r.result.error === "otherGame")) toast.error(t("applyErrorCode.otherGame"));
@@ -81,7 +89,13 @@ export function ChangeRequestDetailPanel({ detail, canManage, messages }: { deta
               <Button size="sm" disabled={isPending} onClick={() => setBulkAction("approve")}>
                 {t("approveAll")}
               </Button>
-              <Button size="sm" variant="outline" disabled={isPending} onClick={() => setBulkAction("reject")} className="text-destructive hover:text-destructive">
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={isPending}
+                onClick={() => setBulkAction("reject")}
+                className="text-destructive hover:text-destructive"
+              >
                 {t("rejectAll")}
               </Button>
             </div>

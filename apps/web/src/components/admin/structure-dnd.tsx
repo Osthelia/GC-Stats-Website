@@ -11,7 +11,20 @@
 import { createContext, useContext, useMemo, useState, useTransition, type ReactNode } from "react";
 import { useGame } from "@/lib/use-game";
 import { useTranslations } from "next-intl";
-import { DndContext, DragOverlay, KeyboardSensor, PointerSensor, closestCenter, useDraggable, useDroppable, useSensor, useSensors, type CollisionDetection, type DragEndEvent, type DragStartEvent } from "@dnd-kit/core";
+import {
+  DndContext,
+  DragOverlay,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useDraggable,
+  useDroppable,
+  useSensor,
+  useSensors,
+  type CollisionDetection,
+  type DragEndEvent,
+  type DragStartEvent,
+} from "@dnd-kit/core";
 import { GripVerticalIcon, Loader2Icon } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
@@ -71,7 +84,7 @@ export function StructureDnd({ stageId, nodes, enabled, children }: { stageId: n
     const blocked = new Set<number>();
     if (active) {
       blocked.add(active.id);
-      for (let grew = true; grew; ) {
+      for (let grew = true; grew;) {
         grew = false;
         for (const n of nodes) {
           if (n.parentId !== null && blocked.has(n.parentId) && !blocked.has(n.id)) {
@@ -81,7 +94,9 @@ export function StructureDnd({ stageId, nodes, enabled, children }: { stageId: n
         }
       }
     }
-    const current = active ? { parentId: active.parentId, index: nodes.filter((n) => n.parentId === active.parentId).findIndex((n) => n.id === active.id) } : null;
+    const current = active
+      ? { parentId: active.parentId, index: nodes.filter((n) => n.parentId === active.parentId).findIndex((n) => n.id === active.id) }
+      : null;
     return { enabled, activeId, blocked, current };
   }, [enabled, activeId, byId, nodes]);
 
@@ -131,7 +146,9 @@ export function StructureDnd({ stageId, nodes, enabled, children }: { stageId: n
           {pending && <Loader2Icon className="absolute top-2 right-2 size-4 animate-spin text-muted-foreground" />}
         </div>
         <DragOverlay dropAnimation={null}>
-          {activeId !== null && <div className="w-fit rounded-lg border border-primary bg-card px-3 py-2 text-sm font-semibold shadow-lg">{nameOf(activeId)}</div>}
+          {activeId !== null && (
+            <div className="w-fit rounded-lg border border-primary bg-card px-3 py-2 text-sm font-semibold shadow-lg">{nameOf(activeId)}</div>
+          )}
         </DragOverlay>
       </DndContext>
     </Ctx.Provider>
@@ -151,7 +168,14 @@ export function DropSlot({ parentId, index, empty = false }: { parentId: number 
     // The node stays mounted so the set can be dropped on, the hint only shows while a container is dragged
     const visible = activeId !== null && !disabled;
     return (
-      <div ref={setNodeRef} className={cn("rounded-lg border border-dashed text-xs transition-colors", visible ? "border-primary/60 px-3 py-2 text-muted-foreground" : "h-0 overflow-hidden border-transparent", isOver && "border-primary bg-primary/10 text-foreground")}>
+      <div
+        ref={setNodeRef}
+        className={cn(
+          "rounded-lg border border-dashed text-xs transition-colors",
+          visible ? "border-primary/60 px-3 py-2 text-muted-foreground" : "h-0 overflow-hidden border-transparent",
+          isOver && "border-primary bg-primary/10 text-foreground",
+        )}
+      >
         {visible && t("dndDropHere")}
       </div>
     );
@@ -168,7 +192,17 @@ export function DragHandle({ id, name }: { id: number; name: string }) {
   const t = useTranslations("admin.tournaments.stages");
   const { attributes, listeners, setNodeRef } = useDraggable({ id });
   return (
-    <Button ref={setNodeRef} type="button" variant="ghost" size="icon-sm" className="cursor-grab touch-none active:cursor-grabbing" aria-label={t("dndHandle", { name })} title={t("dndHandle", { name })} {...attributes} {...listeners}>
+    <Button
+      ref={setNodeRef}
+      type="button"
+      variant="ghost"
+      size="icon-sm"
+      className="cursor-grab touch-none active:cursor-grabbing"
+      aria-label={t("dndHandle", { name })}
+      title={t("dndHandle", { name })}
+      {...attributes}
+      {...listeners}
+    >
       <GripVerticalIcon />
     </Button>
   );

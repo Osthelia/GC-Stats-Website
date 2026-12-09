@@ -58,9 +58,13 @@ function SideRow({
 }) {
   return (
     <div className="flex items-center justify-between gap-2 px-2.5" style={{ height: ROW_HEIGHT }}>
-      <span className={cn("truncate text-[12.5px]", isWinner ? "font-bold text-green-500" : isLoser ? "text-muted-foreground" : "font-medium")}>{name ?? tbdLabel}</span>
+      <span className={cn("truncate text-[12.5px]", isWinner ? "font-bold text-green-500" : isLoser ? "text-muted-foreground" : "font-medium")}>
+        {name ?? tbdLabel}
+      </span>
       {score !== null && (
-        <span className={cn("font-mono text-[12.5px] tabular-nums", isWinner ? "font-extrabold text-green-500" : "text-muted-foreground")}>{formatSideScore(score, entrantId)}</span>
+        <span className={cn("font-mono text-[12.5px] tabular-nums", isWinner ? "font-extrabold text-green-500" : "text-muted-foreground")}>
+          {formatSideScore(score, entrantId)}
+        </span>
       )}
     </div>
   );
@@ -83,7 +87,9 @@ export function BracketViewerMatchNode({ data }: NodeProps & { data: BracketView
       <Handle type="target" position={Position.Left} id="b" style={{ top: CENTER_Y, background: "transparent", border: "none" }} />
 
       <div className="flex items-center justify-between gap-2 border-b bg-muted/40 px-2.5" style={{ height: HEADER_HEIGHT }}>
-        <span className="truncate text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">{data.label ?? `${data.containerName} · R${data.round}`}</span>
+        <span className="truncate text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
+          {data.label ?? `${data.containerName} · R${data.round}`}
+        </span>
         {live && (
           <span className="flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5">
             <span className="relative flex h-1 w-1">
@@ -95,8 +101,22 @@ export function BracketViewerMatchNode({ data }: NodeProps & { data: BracketView
       </div>
 
       <div className="divide-y">
-        <SideRow entrantId={data.entrantAId} name={data.entrantAName} score={data.scoreA} isWinner={data.winnerSide === "a"} isLoser={data.winnerSide === "b"} tbdLabel={data.tbdLabel} />
-        <SideRow entrantId={data.entrantBId} name={data.entrantBName} score={data.scoreB} isWinner={data.winnerSide === "b"} isLoser={data.winnerSide === "a"} tbdLabel={data.tbdLabel} />
+        <SideRow
+          entrantId={data.entrantAId}
+          name={data.entrantAName}
+          score={data.scoreA}
+          isWinner={data.winnerSide === "a"}
+          isLoser={data.winnerSide === "b"}
+          tbdLabel={data.tbdLabel}
+        />
+        <SideRow
+          entrantId={data.entrantBId}
+          name={data.entrantBName}
+          score={data.scoreB}
+          isWinner={data.winnerSide === "b"}
+          isLoser={data.winnerSide === "a"}
+          tbdLabel={data.tbdLabel}
+        />
       </div>
 
       <Handle type="source" position={Position.Right} id="winner" style={{ top: CENTER_Y, background: "transparent", border: "none" }} />

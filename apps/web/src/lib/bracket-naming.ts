@@ -57,7 +57,11 @@ export const GC_STATS_NAMING_SCHEME: BracketNamingScheme = {
  * from the generator itself) are left exactly as the generator labeled
  * them.
  */
-export function labelBracketTiers(graph: BracketGraph, tierByContainerId: Partial<Record<string, BracketTier>>, scheme: BracketNamingScheme = GC_STATS_NAMING_SCHEME): BracketGraph {
+export function labelBracketTiers(
+  graph: BracketGraph,
+  tierByContainerId: Partial<Record<string, BracketTier>>,
+  scheme: BracketNamingScheme = GC_STATS_NAMING_SCHEME,
+): BracketGraph {
   const maxRoundByContainer = new Map<string, number>();
   for (const m of graph.matches) {
     if (!(m.containerId in tierByContainerId)) continue;

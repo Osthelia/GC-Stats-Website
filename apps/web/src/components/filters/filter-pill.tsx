@@ -18,7 +18,9 @@ export function FilterPill({ href, active, label, count }: { href: string; activ
     <Link
       href={href}
       className={`rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
-        active ? "border-[#e4ae22] bg-[#e4ae22] text-[#0e0e0e]" : "border-neutral-800 bg-[var(--gcs-surface)] text-[var(--gcs-text-dim)] hover:bg-[var(--gcs-hover)] hover:text-[var(--gcs-text)]"
+        active
+          ? "border-[#e4ae22] bg-[#e4ae22] text-[#0e0e0e]"
+          : "border-neutral-800 bg-[var(--gcs-surface)] text-[var(--gcs-text-dim)] hover:bg-[var(--gcs-hover)] hover:text-[var(--gcs-text)]"
       }`}
     >
       {label} {count !== undefined && <span className="opacity-70">{count}</span>}

@@ -35,7 +35,6 @@ function ReviewImage({ src, alt }: { src: string; alt: string }) {
           <ImageOff className="size-5" />
         </div>
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt={alt} className="size-full object-contain" onLoad={() => setState("ready")} onError={() => setState("failed")} />
       )}
     </div>
@@ -75,7 +74,13 @@ export function DiscordImageReviewsPanel({ rows, canManage }: { rows: AdminDisco
         {rows.map((row) => (
           <Card key={row.id} size="sm">
             <CardContent className="flex flex-col gap-3">
-              <a href={row.imageUrl} target="_blank" rel="noreferrer" className="group relative block overflow-hidden rounded-md border bg-muted/30" aria-label={t("openImage")}>
+              <a
+                href={row.imageUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group relative block overflow-hidden rounded-md border bg-muted/30"
+                aria-label={t("openImage")}
+              >
                 <ReviewImage src={row.imageUrl} alt={t("imageAlt")} />
                 <span className="absolute right-2 top-2 rounded-md bg-background/80 p-1 opacity-0 transition-opacity group-hover:opacity-100">
                   <ExternalLink className="size-3.5" />

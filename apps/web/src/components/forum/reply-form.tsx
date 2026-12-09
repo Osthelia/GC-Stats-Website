@@ -49,11 +49,18 @@ export function ReplyForm({ threadId, pickerEmotes }: { threadId: number; picker
   }
 
   return (
-    <form id="forum-reply-form" onSubmit={handleSubmit} noValidate className="flex flex-col gap-3 rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-5">
+    <form
+      id="forum-reply-form"
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex flex-col gap-3 rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-5"
+    >
       {replyTarget && (
         <div className="flex items-start gap-2 rounded-[9px] border border-neutral-700 bg-[var(--gcs-surface-2)] px-3.5 py-2.5">
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-medium text-[#e4ae22]">{tMessage("replyingTo", { username: replyTarget.authorUsername ?? tMessage("deletedAccount") })}</p>
+            <p className="text-[12px] font-medium text-[#e4ae22]">
+              {tMessage("replyingTo", { username: replyTarget.authorUsername ?? tMessage("deletedAccount") })}
+            </p>
             <p className="truncate text-[13px] text-neutral-400">{replyTarget.preview}</p>
           </div>
           <button
@@ -75,7 +82,14 @@ export function ReplyForm({ threadId, pickerEmotes }: { threadId: number; picker
           </span>
           <EmoteInsertButton emotes={pickerEmotes} onInsert={(name) => textareaRef.current?.insertAtCursor(`:${name}:`)} />
         </div>
-        <MentionTextarea ref={textareaRef} value={body} onChange={setBody} rows={4} maxLength={3000} invalid={error === "bodyRequired" || error === "bodyTooLong"} />
+        <MentionTextarea
+          ref={textareaRef}
+          value={body}
+          onChange={setBody}
+          rows={4}
+          maxLength={3000}
+          invalid={error === "bodyRequired" || error === "bodyTooLong"}
+        />
       </label>
 
       {error && (

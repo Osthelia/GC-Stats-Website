@@ -16,6 +16,6 @@ export function EmoteImage({ src, alt, className }: { src: string; alt: string; 
   if (failed) {
     return <span className={`${className} flex items-center justify-center text-[10px] font-semibold text-neutral-500`}>{alt.charAt(0).toUpperCase()}</span>;
   }
-  // eslint-disable-next-line @next/next/no-img-element
+
   return <img ref={imgRef} src={attemptSrc ?? src} alt={alt} className={className} onError={handleError} />;
 }

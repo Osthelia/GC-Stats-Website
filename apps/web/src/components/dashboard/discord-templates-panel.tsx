@@ -20,14 +20,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DiscordTemplateEditor } from "@/components/dashboard/discord-template-editor";
-import {
-  chooseDiscordTemplatePreset,
-  removeDiscordBackground,
-  uploadDiscordBackground,
-  type SaveDiscordTemplateResult,
-} from "@/actions/discord-bot";
+import { chooseDiscordTemplatePreset, removeDiscordBackground, uploadDiscordBackground, type SaveDiscordTemplateResult } from "@/actions/discord-bot";
 import { DISCORD_BOT_EVENTS, type DiscordBotChannel, type DiscordBotEvent, type DiscordBotTemplateView } from "@/lib/discord-bot/shared";
-import { createDefaultTemplate, presetOfTemplate, presetsOf, TEMPLATE_ACCENT, TEMPLATE_FOOTER_HEIGHT, type TemplatePreset } from "@/lib/discord-bot/template";
+import {
+  createDefaultTemplate,
+  presetOfTemplate,
+  presetsOf,
+  type TEMPLATE_ACCENT,
+  TEMPLATE_FOOTER_HEIGHT,
+  type TemplatePreset,
+} from "@/lib/discord-bot/template";
 
 const ACCENT_KEY: Record<DiscordBotEvent, keyof typeof TEMPLATE_ACCENT> = { match_live: "live", match_finished: "finished", map_finished: "map" };
 const ACCEPT = "image/png,image/jpeg,image/webp";
@@ -38,7 +40,21 @@ const defaultPresetOf = (event: DiscordBotEvent): TemplatePreset => presetsOf(AC
 const PREVIEW_MAX_RETRIES = 2;
 const PREVIEW_RETRY_DELAY_MS = 1500;
 
-function Preview({ guildId, event, version, locale, ratio, preset }: { guildId: string; event: DiscordBotEvent; version: number; locale: string; ratio: number; preset?: TemplatePreset }) {
+function Preview({
+  guildId,
+  event,
+  version,
+  locale,
+  ratio,
+  preset,
+}: {
+  guildId: string;
+  event: DiscordBotEvent;
+  version: number;
+  locale: string;
+  ratio: number;
+  preset?: TemplatePreset;
+}) {
   const t = useTranslations("dashboard.discord.templates");
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
@@ -64,13 +80,34 @@ function Preview({ guildId, event, version, locale, ratio, preset }: { guildId: 
         </div>
       )}
       {/* The preview is a generated PNG behind auth, next/image would add nothing. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img key={src} src={src} alt={t("previewAlt")} className={state === "ready" ? "size-full object-cover" : "hidden"} onLoad={() => setState("ready")} onError={handleError} />
+      {}
+      <img
+        key={src}
+        src={src}
+        alt={t("previewAlt")}
+        className={state === "ready" ? "size-full object-cover" : "hidden"}
+        onLoad={() => setState("ready")}
+        onError={handleError}
+      />
     </div>
   );
 }
 
-function TemplateRow({ guildId, event, template, locale, channels, background }: { guildId: string; event: DiscordBotEvent; template: DiscordBotTemplateView | null; locale: string; channels: DiscordBotChannel[] | null; background: string }) {
+function TemplateRow({
+  guildId,
+  event,
+  template,
+  locale,
+  channels,
+  background,
+}: {
+  guildId: string;
+  event: DiscordBotEvent;
+  template: DiscordBotTemplateView | null;
+  locale: string;
+  channels: DiscordBotChannel[] | null;
+  background: string;
+}) {
   const t = useTranslations("dashboard.discord");
   const tt = useTranslations("dashboard.discord.templates");
   const router = useRouter();
@@ -98,7 +135,11 @@ function TemplateRow({ guildId, event, template, locale, channels, background }:
 
   const kind = ACCENT_KEY[event];
   const presetValue = template ? (presetOfTemplate(template.template, kind) ?? "custom") : "none";
-  const presetItems = { none: tt("presetNone"), ...Object.fromEntries(presetsOf(kind).map((p) => [p, tt(`preset.${p}`)])), ...(presetValue === "custom" ? { custom: tt("presetCustom") } : {}) };
+  const presetItems = {
+    none: tt("presetNone"),
+    ...Object.fromEntries(presetsOf(kind).map((p) => [p, tt(`preset.${p}`)])),
+    ...(presetValue === "custom" ? { custom: tt("presetCustom") } : {}),
+  };
 
   function handlePreset(next: string) {
     if (next === presetValue || next === "custom") return;
@@ -184,7 +225,19 @@ function TemplateRow({ guildId, event, template, locale, channels, background }:
 }
 
 /** `channels` is null when the bot cannot read the channels of the server. */
-export function DiscordTemplatesPanel({ guildId, templates, locale, channels, background }: { guildId: string; templates: DiscordBotTemplateView[]; locale: string; channels: DiscordBotChannel[] | null; background: string }) {
+export function DiscordTemplatesPanel({
+  guildId,
+  templates,
+  locale,
+  channels,
+  background,
+}: {
+  guildId: string;
+  templates: DiscordBotTemplateView[];
+  locale: string;
+  channels: DiscordBotChannel[] | null;
+  background: string;
+}) {
   const t = useTranslations("dashboard.discord.templates");
   return (
     <Card>
@@ -197,7 +250,15 @@ export function DiscordTemplatesPanel({ guildId, templates, locale, channels, ba
       </CardHeader>
       <CardContent className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {DISCORD_BOT_EVENTS.map((event) => (
-          <TemplateRow key={event} guildId={guildId} event={event} template={templates.find((x) => x.event === event) ?? null} locale={locale} channels={channels} background={background} />
+          <TemplateRow
+            key={event}
+            guildId={guildId}
+            event={event}
+            template={templates.find((x) => x.event === event) ?? null}
+            locale={locale}
+            channels={channels}
+            background={background}
+          />
         ))}
       </CardContent>
     </Card>

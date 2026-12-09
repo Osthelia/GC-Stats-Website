@@ -88,9 +88,20 @@ export default async function AdminModerationPage({
         ]}
       />
 
-      <ModerationSuspectsPanel rows={rows} canManage={canManage} sortable={{ pathname: "/admin/moderation", sort, direction, query: { q, status, sort, direction } }} />
+      <ModerationSuspectsPanel
+        rows={rows}
+        canManage={canManage}
+        sortable={{ pathname: "/admin/moderation", sort, direction, query: { q, status, sort, direction } }}
+      />
 
-      <AdminPagination pathname="/admin/moderation" page={page} totalPages={totalPages} total={total} query={{ q, status, sort, direction }} label={`${total}`} />
+      <AdminPagination
+        pathname="/admin/moderation"
+        page={page}
+        totalPages={totalPages}
+        total={total}
+        query={{ q, status, sort, direction }}
+        label={`${total}`}
+      />
     </div>
   );
 }

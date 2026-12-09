@@ -86,7 +86,13 @@ export function AboutProjectsPanel({ projects, canManage }: { projects: AboutPro
                       <Button variant="outline" size="sm" onClick={() => setEditing(project)}>
                         {t("editButton")}
                       </Button>
-                      <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleDelete(project)} className="text-destructive hover:text-destructive">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={isPending}
+                        onClick={() => handleDelete(project)}
+                        className="text-destructive hover:text-destructive"
+                      >
                         {t("deleteButton")}
                       </Button>
                     </div>

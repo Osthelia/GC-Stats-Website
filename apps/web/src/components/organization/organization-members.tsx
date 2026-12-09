@@ -59,10 +59,17 @@ export async function OrganizationMembers({
                   </span>
                 </span>
                 <span className="flex min-w-0 items-center gap-1 text-[12.5px] font-bold text-[var(--gcs-text)]">
-                  <CountryBadge code={m.countryCode} secondaryCode={m.secondaryCountryCode} label={countryNames(m.countryCode, m.secondaryCountryCode, locale as AppLocale)} />
+                  <CountryBadge
+                    code={m.countryCode}
+                    secondaryCode={m.secondaryCountryCode}
+                    label={countryNames(m.countryCode, m.secondaryCountryCode, locale as AppLocale)}
+                  />
                   <span className="max-w-[110px] truncate">{m.handle}</span>
                 </span>
-                <span className="rounded-sm px-1.5 py-0.5 font-mono text-[8px] font-black tracking-widest uppercase" style={{ background: color.bg, color: color.text }}>
+                <span
+                  className="rounded-sm px-1.5 py-0.5 font-mono text-[8px] font-black tracking-widest uppercase"
+                  style={{ background: color.bg, color: color.text }}
+                >
                   {roleLabel}
                 </span>
               </Link>

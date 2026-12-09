@@ -66,38 +66,22 @@ export async function ProductionTable({
 
   const eventLabel = (entry: ProductionEntry): string => {
     if (entry.target.scope === "tournament") {
-      if (
-        currentTournamentId != null &&
-        entry.target.tournamentId === currentTournamentId
-      )
-        return t("targetEntireTournament");
+      if (currentTournamentId != null && entry.target.tournamentId === currentTournamentId) return t("targetEntireTournament");
       return t("targetTournament", { name: entry.target.tournamentName });
     }
     if (entry.target.scope === "map") {
       const map = entry.target.mapLabel;
-      if (
-        currentTournamentId != null &&
-        entry.target.tournamentId === currentTournamentId
-      )
-        return t("targetMapShort", { map, label: entry.target.label });
+      if (currentTournamentId != null && entry.target.tournamentId === currentTournamentId) return t("targetMapShort", { map, label: entry.target.label });
       return t("targetMap", {
         map,
         label: entry.target.label,
-        tournament: entry.target.tournamentName
-          ? abbreviateTournamentName(entry.target.tournamentName)
-          : "?",
+        tournament: entry.target.tournamentName ? abbreviateTournamentName(entry.target.tournamentName) : "?",
       });
     }
-    if (
-      currentTournamentId != null &&
-      entry.target.tournamentId === currentTournamentId
-    )
-      return entry.target.label;
+    if (currentTournamentId != null && entry.target.tournamentId === currentTournamentId) return entry.target.label;
     return t("targetMatch", {
       label: entry.target.label,
-      tournament: entry.target.tournamentName
-        ? abbreviateTournamentName(entry.target.tournamentName)
-        : "?",
+      tournament: entry.target.tournamentName ? abbreviateTournamentName(entry.target.tournamentName) : "?",
     });
   };
 
@@ -111,10 +95,7 @@ export async function ProductionTable({
       href={`/player/${e.person.id}/${slugify(e.person.handle)}`}
       className="flex min-w-0 items-center gap-1.5 font-semibold text-neutral-100 transition-colors hover:text-[#e4ae22] active:opacity-70"
     >
-      <CountryBadge
-        code={e.person.countryCode}
-        secondaryCode={e.person.secondaryCountryCode}
-      />
+      <CountryBadge code={e.person.countryCode} secondaryCode={e.person.secondaryCountryCode} />
       <span className="truncate">{e.person.handle}</span>
     </Link>
   );
@@ -134,10 +115,7 @@ export async function ProductionTable({
 
   const titleOverride = (e: ProductionEntry) =>
     e.titleOverride ? (
-      <span
-        title={e.titleOverride}
-        className="line-clamp-2 text-[11px] break-words text-neutral-500"
-      >
+      <span title={e.titleOverride} className="line-clamp-2 text-[11px] break-words text-neutral-500">
         {e.titleOverride}
       </span>
     ) : null;
@@ -148,12 +126,7 @@ export async function ProductionTable({
         href={`/organization/${e.organization.id}/${e.organization.slug}`}
         className="flex min-w-0 items-center gap-1.5 text-neutral-300 transition-colors hover:text-[#e4ae22] active:opacity-70"
       >
-        <OrgBadge
-          name={e.organization.name}
-          logoUrl={e.organization.logoUrl}
-          logoUrlLight={e.organization.logoUrlLight}
-          size={20}
-        />
+        <OrgBadge name={e.organization.name} logoUrl={e.organization.logoUrl} logoUrlLight={e.organization.logoUrlLight} size={20} />
         <span className="truncate">{e.organization.name}</span>
       </Link>
     ) : (
@@ -162,11 +135,7 @@ export async function ProductionTable({
 
   const dateCell = (e: ProductionEntry) =>
     e.date ? (
-      <FormattedDate
-        date={e.date}
-        mode={showTime ? "datetime" : "date"}
-        className="font-mono text-[11px] whitespace-nowrap text-neutral-500"
-      />
+      <FormattedDate date={e.date} mode={showTime ? "datetime" : "date"} className="font-mono text-[11px] whitespace-nowrap text-neutral-500" />
     ) : (
       <span className="text-neutral-600">-</span>
     );
@@ -203,14 +172,7 @@ export async function ProductionTable({
 
   columns.push({
     key: "event",
-    header: (
-      <SortLink
-        label={eventColumnLabel}
-        href={eventSort.href}
-        active={eventSort.active}
-        direction={eventSort.direction}
-      />
-    ),
+    header: <SortLink label={eventColumnLabel} href={eventSort.href} active={eventSort.active} direction={eventSort.direction} />,
     width: "minmax(0,1fr)",
     cell: (e) => (
       <Link
@@ -225,14 +187,7 @@ export async function ProductionTable({
 
   columns.push({
     key: "date",
-    header: (
-      <SortLink
-        label={t("colDate")}
-        href={dateSort.href}
-        active={dateSort.active}
-        direction={dateSort.direction}
-      />
-    ),
+    header: <SortLink label={t("colDate")} href={dateSort.href} active={dateSort.active} direction={dateSort.direction} />,
     width: showTime ? "150px" : "96px",
     cell: dateCell,
   });
@@ -240,23 +195,15 @@ export async function ProductionTable({
   const gridTemplateColumns = columns.map((c) => c.width).join(" ");
 
   if (entries.length === 0) {
-    return (
-      <p className="text-sm text-neutral-500">{emptyLabel ?? t("empty")}</p>
-    );
+    return <p className="text-sm text-neutral-500">{emptyLabel ?? t("empty")}</p>;
   }
 
   return (
     <>
       <div className="hidden overflow-hidden rounded-xl border border-neutral-800 sm:block">
-        <div
-          className="grid gap-3 border-b border-neutral-800 bg-white/[0.02] px-3 py-2.5"
-          style={{ gridTemplateColumns }}
-        >
+        <div className="grid gap-3 border-b border-neutral-800 bg-white/[0.02] px-3 py-2.5" style={{ gridTemplateColumns }}>
           {columns.map((c) => (
-            <div
-              key={c.key}
-              className="flex min-w-0 items-center font-mono text-[10px] font-black tracking-[0.12em] text-neutral-500 uppercase"
-            >
+            <div key={c.key} className="flex min-w-0 items-center font-mono text-[10px] font-black tracking-[0.12em] text-neutral-500 uppercase">
               {c.header}
             </div>
           ))}
@@ -278,41 +225,21 @@ export async function ProductionTable({
 
       <div className="flex flex-col gap-2 sm:hidden">
         <div className="flex items-center gap-3 px-1 font-mono text-[10px] font-black tracking-[0.12em] text-neutral-500 uppercase">
-          <SortLink
-            label={eventColumnLabel}
-            href={eventSort.href}
-            active={eventSort.active}
-            direction={eventSort.direction}
-          />
-          <SortLink
-            label={t("colDate")}
-            href={dateSort.href}
-            active={dateSort.active}
-            direction={dateSort.direction}
-          />
+          <SortLink label={eventColumnLabel} href={eventSort.href} active={eventSort.active} direction={eventSort.direction} />
+          <SortLink label={t("colDate")} href={dateSort.href} active={dateSort.active} direction={dateSort.direction} />
         </div>
         {entries.map((e) => (
-          <div
-            key={e.id}
-            className="flex flex-col gap-1.5 rounded-xl border border-neutral-800 bg-[var(--gcs-surface-2)] px-3 py-2.5 text-[13px]"
-          >
+          <div key={e.id} className="flex flex-col gap-1.5 rounded-xl border border-neutral-800 bg-[var(--gcs-surface-2)] px-3 py-2.5 text-[13px]">
             <div className="flex min-w-0 items-center gap-2">
-              {showPerson && (
-                <div className="min-w-0 flex-1">{personCell(e)}</div>
-              )}
+              {showPerson && <div className="min-w-0 flex-1">{personCell(e)}</div>}
               {roleBadge(e)}
             </div>
             {titleOverride(e)}
-            <Link
-              href={eventHref(e)}
-              className="line-clamp-2 break-words text-neutral-300 transition-colors hover:text-[#e4ae22] active:opacity-70"
-            >
+            <Link href={eventHref(e)} className="line-clamp-2 break-words text-neutral-300 transition-colors hover:text-[#e4ae22] active:opacity-70">
               {eventLabel(e)}
             </Link>
             <div className="flex min-w-0 items-center gap-2">
-              {showOrganization && (
-                <div className="min-w-0 flex-1">{organizationCell(e)}</div>
-              )}
+              {showOrganization && <div className="min-w-0 flex-1">{organizationCell(e)}</div>}
               <div className="ml-auto flex-none">{dateCell(e)}</div>
             </div>
           </div>

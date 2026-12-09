@@ -55,7 +55,13 @@ export async function adminDisableTwoFactor(userId: string): Promise<ActionResul
     .set({ twoFactorSecret: null, twoFactorRecoveryCodes: null, twoFactorConfirmedAt: null, sessionsInvalidatedAt: new Date() })
     .where(eq(users.id, userId));
   await revokeOAuthTokens({ userId });
-  await logAccountActivity({ userId, actorUserId: actor.userId, event: "updated", description: "Two-factor authentication removed by an admin", properties: { section: "twoFactor" } });
+  await logAccountActivity({
+    userId,
+    actorUserId: actor.userId,
+    event: "updated",
+    description: "Two-factor authentication removed by an admin",
+    properties: { section: "twoFactor" },
+  });
   return { ok: true };
 }
 
@@ -76,7 +82,13 @@ export async function adminRevokeUserSessions(userId: string): Promise<ActionRes
   // OAuth tokens die too: signing out a compromised account must cover third party apps.
   await db.update(users).set({ sessionsInvalidatedAt: new Date() }).where(eq(users.id, userId));
   await revokeOAuthTokens({ userId });
-  await logAccountActivity({ userId, actorUserId: actor.userId, event: "updated", description: "All sessions revoked by an admin", properties: { section: "sessions" } });
+  await logAccountActivity({
+    userId,
+    actorUserId: actor.userId,
+    event: "updated",
+    description: "All sessions revoked by an admin",
+    properties: { section: "sessions" },
+  });
   return { ok: true };
 }
 
@@ -88,6 +100,13 @@ export async function setUserAuthorAccess(userId: string, isAuthor: boolean): Pr
   if (!existing) return { ok: false, error: "notFound" };
 
   await db.update(users).set({ isAuthor }).where(eq(users.id, userId));
-  await logAccountActivity({ userId, actorUserId: actor.userId, event: "updated", description: isAuthor ? "Author access granted" : "Author access removed", changes: { isAuthor: { old: existing.isAuthor, new: isAuthor } }, properties: { section: "authorAccess" } });
+  await logAccountActivity({
+    userId,
+    actorUserId: actor.userId,
+    event: "updated",
+    description: isAuthor ? "Author access granted" : "Author access removed",
+    changes: { isAuthor: { old: existing.isAuthor, new: isAuthor } },
+    properties: { section: "authorAccess" },
+  });
   return { ok: true };
 }

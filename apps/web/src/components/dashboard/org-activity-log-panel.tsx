@@ -114,8 +114,18 @@ export function OrgActivityLogPanel({
         <Button type="submit" variant="outline" size="sm" disabled={isPending}>
           {t("searchSubmit")}
         </Button>
-        <FilterSelect value={subject} ariaLabel={t("subjectLabel")} onChange={(v) => pushQuery({ subject: v })} options={[{ value: "", label: t("subjectAny") }, ...subjects.map((v) => ({ value: v, label: subjectLabel(v) }))]} />
-        <FilterSelect value={event} ariaLabel={t("eventLabel")} onChange={(v) => pushQuery({ event: v })} options={[{ value: "", label: t("eventAny") }, ...events.map((v) => ({ value: v, label: eventLabel(v) }))]} />
+        <FilterSelect
+          value={subject}
+          ariaLabel={t("subjectLabel")}
+          onChange={(v) => pushQuery({ subject: v })}
+          options={[{ value: "", label: t("subjectAny") }, ...subjects.map((v) => ({ value: v, label: subjectLabel(v) }))]}
+        />
+        <FilterSelect
+          value={event}
+          ariaLabel={t("eventLabel")}
+          onChange={(v) => pushQuery({ event: v })}
+          options={[{ value: "", label: t("eventAny") }, ...events.map((v) => ({ value: v, label: eventLabel(v) }))]}
+        />
         {isPending && <Loader2 className="size-4 animate-spin text-muted-foreground" aria-label={t("loading")} />}
       </form>
 
@@ -146,13 +156,17 @@ export function OrgActivityLogPanel({
               return (
                 <Fragment key={row.id}>
                   <TableRow className={cn(expandable && "cursor-pointer")} onClick={() => expandable && toggle(row.id)}>
-                    <TableCell>{expandable && <ChevronDown className={cn("size-4 text-muted-foreground transition-transform", !isOpen && "-rotate-90")} />}</TableCell>
+                    <TableCell>
+                      {expandable && <ChevronDown className={cn("size-4 text-muted-foreground transition-transform", !isOpen && "-rotate-90")} />}
+                    </TableCell>
                     <TableCell className="max-w-96">
                       <p className="truncate text-sm" title={row.description}>
                         {row.description}
                       </p>
                     </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">{row.subjectType ? `${subjectLabel(row.subjectType)}${row.subjectId ? ` #${row.subjectId}` : ""}` : "-"}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">
+                      {row.subjectType ? `${subjectLabel(row.subjectType)}${row.subjectId ? ` #${row.subjectId}` : ""}` : "-"}
+                    </TableCell>
                     <TableCell>
                       {row.event ? (
                         <Badge variant="outline" className={cn(EVENT_STYLES[row.event] ?? "border-border bg-muted text-muted-foreground")}>
@@ -196,13 +210,25 @@ export function OrgActivityLogPanel({
         <div className="flex items-center justify-between gap-4">
           <span className="text-sm text-muted-foreground">{t("total", { count: total })}</span>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" disabled={page <= 1 || isPending} aria-label={t("previous")} onClick={() => pushQuery({ page: String(page - 1) })}>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page <= 1 || isPending}
+              aria-label={t("previous")}
+              onClick={() => pushQuery({ page: String(page - 1) })}
+            >
               <ChevronLeft className="size-4" />
             </Button>
             <span className="text-sm text-muted-foreground">
               {page} / {totalPages}
             </span>
-            <Button variant="outline" size="sm" disabled={page >= totalPages || isPending} aria-label={t("next")} onClick={() => pushQuery({ page: String(page + 1) })}>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page >= totalPages || isPending}
+              aria-label={t("next")}
+              onClick={() => pushQuery({ page: String(page + 1) })}
+            >
               <ChevronRight className="size-4" />
             </Button>
           </div>

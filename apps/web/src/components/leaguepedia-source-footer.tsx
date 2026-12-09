@@ -22,7 +22,12 @@ export async function LeaguepediaSourceFooter({ games }: { games: LeaguepediaSou
       {games.map((game, i) => (
         <Fragment key={game.order}>
           {i > 0 && ", "}
-          <a href={game.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-neutral-400 underline-offset-2 transition-colors hover:text-[#e4ae22] hover:underline active:opacity-70">
+          <a
+            href={game.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-neutral-400 underline-offset-2 transition-colors hover:text-[#e4ae22] hover:underline active:opacity-70"
+          >
             {t("game", { order: game.order })}
           </a>
         </Fragment>

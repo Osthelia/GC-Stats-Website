@@ -91,8 +91,16 @@ export async function bulkPatchMatches(game: GameSlug, tournamentId: number, inp
       .returning({ id: matches.id });
     if (rows.length > 0) {
       await logActivity(
-        { game, subject: "tournament", subjectId: tournamentId, event: "updated", description: `Set patch "${patch}" on ${rows.length} matches of tournament #${tournamentId}`, actorUserId, properties: { section: "bulkPatch", patch, matchIds: rows.map((r) => r.id) } },
-        tx
+        {
+          game,
+          subject: "tournament",
+          subjectId: tournamentId,
+          event: "updated",
+          description: `Set patch "${patch}" on ${rows.length} matches of tournament #${tournamentId}`,
+          actorUserId,
+          properties: { section: "bulkPatch", patch, matchIds: rows.map((r) => r.id) },
+        },
+        tx,
       );
     }
     return rows;
@@ -133,7 +141,10 @@ export async function bulkCreateMatches(game: GameSlug, tournamentId: number, in
 
   const containerId = input.containerId as number;
 
-  const [maxRoundRow] = await db.select({ maxRound: sql<number>`coalesce(max(${matches.round}), 0)::int` }).from(matches).where(eq(matches.containerId, containerId));
+  const [maxRoundRow] = await db
+    .select({ maxRound: sql<number>`coalesce(max(${matches.round}), 0)::int` })
+    .from(matches)
+    .where(eq(matches.containerId, containerId));
   const round = (maxRoundRow?.maxRound ?? 0) + 1;
 
   const rows = Array.from({ length: count }, () => ({
@@ -147,15 +158,22 @@ export async function bulkCreateMatches(game: GameSlug, tournamentId: number, in
   const created = await db.transaction(async (tx) => {
     const inserted = await tx.insert(matches).values(rows).returning({ id: matches.id });
     await logActivity(
-      { game, subject: "tournament", subjectId: tournamentId, event: "updated", description: `Created ${inserted.length} matches in tournament #${tournamentId}`, actorUserId, properties: { section: "bulkCreate", containerId, round, matchIds: inserted.map((r) => r.id) } },
-      tx
+      {
+        game,
+        subject: "tournament",
+        subjectId: tournamentId,
+        event: "updated",
+        description: `Created ${inserted.length} matches in tournament #${tournamentId}`,
+        actorUserId,
+        properties: { section: "bulkCreate", containerId, round, matchIds: inserted.map((r) => r.id) },
+      },
+      tx,
     );
     return inserted;
   });
 
   return { ok: true, count: created.length };
 }
-
 
 export type MatchStatus = "pending" | "live" | "completed";
 export type BulkStatusResult = { ok: true; updated: number; skippedNoResult: number } | { ok: false; error: "invalidStatus" | "noMatches" | "matchNotFound" };
@@ -194,12 +212,28 @@ export async function bulkSetMatchStatus(game: GameSlug, tournamentId: number, m
     const rows = await tx
       .update(matches)
       .set({ status })
-      .where(and(inArray(matches.id, eligible.map((r) => r.id)), ne(matches.status, status)))
+      .where(
+        and(
+          inArray(
+            matches.id,
+            eligible.map((r) => r.id),
+          ),
+          ne(matches.status, status),
+        ),
+      )
       .returning({ id: matches.id });
     if (rows.length > 0) {
       await logActivity(
-        { game, subject: "tournament", subjectId: tournamentId, event: "updated", description: `Set status "${status}" on ${rows.length} matches of tournament #${tournamentId}`, actorUserId, properties: { section: "bulkStatus", status, matchIds: rows.map((r) => r.id) } },
-        tx
+        {
+          game,
+          subject: "tournament",
+          subjectId: tournamentId,
+          event: "updated",
+          description: `Set status "${status}" on ${rows.length} matches of tournament #${tournamentId}`,
+          actorUserId,
+          properties: { section: "bulkStatus", status, matchIds: rows.map((r) => r.id) },
+        },
+        tx,
       );
     }
     return rows;

@@ -3,7 +3,7 @@
 // (see SUIVI.md). Re-run only if you need to regenerate a wiped stub;
 // once a route gets real content, its file is no longer "generated".
 import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 
 const APP_DIR = join(import.meta.dirname, "..", "src", "app", "[locale]");
 

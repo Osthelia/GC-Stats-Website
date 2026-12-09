@@ -29,7 +29,15 @@ function stateFromCategory(category: AboutTeamCategoryRow): FormState {
   return { key: category.key, labelFr: category.label.fr ?? "", labelEn: category.label.en ?? "", order: String(category.order) };
 }
 
-export function AboutTeamCategoryDialog({ category, open, onOpenChange }: { category: AboutTeamCategoryRow | null; open: boolean; onOpenChange: (open: boolean) => void }) {
+export function AboutTeamCategoryDialog({
+  category,
+  open,
+  onOpenChange,
+}: {
+  category: AboutTeamCategoryRow | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const t = useTranslations("admin.about.team.categories");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();

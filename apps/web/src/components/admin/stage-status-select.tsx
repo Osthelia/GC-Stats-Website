@@ -13,7 +13,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { STAGE_STATUSES, type StageStatus } from "@/lib/stage-status";
 
 /** Status picker for both stages and containers. */
-export function StageStatusSelect({ id, value, onChange, invalid }: { id: string; value: StageStatus; onChange: (value: StageStatus) => void; invalid?: boolean }) {
+export function StageStatusSelect({
+  id,
+  value,
+  onChange,
+  invalid,
+}: {
+  id: string;
+  value: StageStatus;
+  onChange: (value: StageStatus) => void;
+  invalid?: boolean;
+}) {
   const t = useTranslations("admin.tournaments.stages");
   const items = Object.fromEntries(STAGE_STATUSES.map((s) => [s, t(`stageStatus.${s}`)]));
 

@@ -37,9 +37,12 @@ export function useRouter() {
   return useMemo(() => {
     return {
       ...router,
-      push: (href: Parameters<typeof router.push>[0], options?: Parameters<typeof router.push>[1]) => router.push(resolveHref(href, game) as typeof href, options),
-      replace: (href: Parameters<typeof router.replace>[0], options?: Parameters<typeof router.replace>[1]) => router.replace(resolveHref(href, game) as typeof href, options),
-      prefetch: (href: Parameters<typeof router.prefetch>[0], options?: Parameters<typeof router.prefetch>[1]) => router.prefetch(resolveHref(href, game) as typeof href, options),
+      push: (href: Parameters<typeof router.push>[0], options?: Parameters<typeof router.push>[1]) =>
+        router.push(resolveHref(href, game) as typeof href, options),
+      replace: (href: Parameters<typeof router.replace>[0], options?: Parameters<typeof router.replace>[1]) =>
+        router.replace(resolveHref(href, game) as typeof href, options),
+      prefetch: (href: Parameters<typeof router.prefetch>[0], options?: Parameters<typeof router.prefetch>[1]) =>
+        router.prefetch(resolveHref(href, game) as typeof href, options),
     };
   }, [router, game]);
 }

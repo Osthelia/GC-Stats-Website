@@ -14,6 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SearchablePicker } from "@/components/admin/searchable-picker";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AdminSortableThClient } from "@/components/admin/admin-sortable-th-client";
 import { matchStatusBadgeClass } from "@/lib/status-colors";
@@ -58,6 +59,7 @@ function compare(a: PublicBracketMatch, b: PublicBracketMatch, col: SortCol): nu
  */
 export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId: number; matches: PublicBracketMatch[] }) {
   const t = useTranslations("admin.tournaments.matches");
+  const tEntrants = useTranslations("admin.tournaments.entrants");
   const locale = useLocale();
   const action = useBracketViewerMatchAction();
   const [sort, setSort] = useState<SortCol>("round");
@@ -67,7 +69,10 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
   const [roundFilter, setRoundFilter] = useState("");
 
   const timeZone = useDisplayTimezone();
-  const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone }), [locale, timeZone]);
+  const dateFormat = useMemo(
+    () => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone }),
+    [locale, timeZone],
+  );
 
   function handleSort(col: SortCol) {
     if (col === sort) setDirection((d) => (d === "asc" ? "desc" : "asc"));
@@ -103,7 +108,6 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
   }
 
   const statusItems: Record<string, string> = { [ANY]: t("filterStatusAny"), ...Object.fromEntries(MATCH_STATUSES.map((s) => [s, t(`status.${s}`)])) };
-  const teamItems: Record<string, string> = { [ANY]: t("filterTeamAny"), ...Object.fromEntries(teamOptions.map((name) => [name, name])) };
 
   return (
     <div className="flex flex-col gap-2">
@@ -121,18 +125,18 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
           </SelectContent>
         </Select>
 
-        <Select items={teamItems} value={teamFilter || ANY} onValueChange={(v) => setTeamFilter(v && v !== ANY ? v : "")}>
-          <SelectTrigger aria-label={t("filterTeamLabel")} className="w-48">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.entries(teamItems).map(([value, label]) => (
-              <SelectItem key={value} value={value}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="w-48">
+          <SearchablePicker
+            value={teamFilter || null}
+            options={teamOptions.map((name) => ({ id: name, label: name }))}
+            onChange={(name) => setTeamFilter(name ?? "")}
+            placeholder={t("filterTeamAny")}
+            noneLabel={t("filterTeamAny")}
+            searchPlaceholder={tEntrants("fieldTeamSearchPlaceholder")}
+            noResultsLabel={tEntrants("fieldTeamNoResults")}
+            ariaLabel={t("filterTeamLabel")}
+          />
+        </div>
 
         <Input
           type="number"
@@ -170,13 +174,19 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
               <TableRow
                 key={match.id}
                 onClick={action ? () => action.onSelect({ id: match.id, teamA: match.entrantAName, teamB: match.entrantBName }) : undefined}
-                className={cn(action ? cn("cursor-pointer transition-colors active:brightness-125", IMPORT_STATUS_ROW_CLASS[action.statuses[match.id] ?? "none"]) : "odd:bg-muted/20")}
+                className={cn(
+                  action
+                    ? cn("cursor-pointer transition-colors active:brightness-125", IMPORT_STATUS_ROW_CLASS[action.statuses[match.id] ?? "none"])
+                    : "odd:bg-muted/20",
+                )}
               >
                 <TableCell className="text-sm text-muted-foreground">{match.round}</TableCell>
                 <TableCell className="font-medium">{match.entrantAName ?? t("tbdLabel")}</TableCell>
                 <TableCell className="font-medium">{match.entrantBName ?? t("tbdLabel")}</TableCell>
                 <TableCell className="text-sm text-muted-foreground">
-                  {match.scoreA !== null && match.scoreB !== null ? `${formatSideScore(match.scoreA, match.entrantAId)} - ${formatSideScore(match.scoreB, match.entrantBId)}` : "–"}
+                  {match.scoreA !== null && match.scoreB !== null
+                    ? `${formatSideScore(match.scoreA, match.entrantAId)} - ${formatSideScore(match.scoreB, match.entrantBId)}`
+                    : "–"}
                 </TableCell>
                 <TableCell>
                   <Badge className={matchStatusBadgeClass(match.status)}>{t(`status.${match.status}`)}</Badge>

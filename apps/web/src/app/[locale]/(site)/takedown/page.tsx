@@ -8,7 +8,7 @@
 
 import { useTranslations } from "next-intl";
 import { LegalPageHeader, LegalIntro, SectionCard, SectionText, SectionList, ChannelCard, InfoBar, icons } from "@/components/legal/ui";
-import { DISCORD_INVITE_URL, DISCORD_INVITE_LABEL } from "@/lib/discord-invite";
+import { DISCORD_INVITE_URL } from "@/lib/discord-invite";
 import { staticTitleMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = staticTitleMetadata("takedown.title");

@@ -1150,8 +1150,7 @@
     },
     "donate": {
       "title": "寄付する",
-      "body": "Ko-fiでの単発または継続的な寄付は、ホスティング費用やプロジェクトに費やす時間を支えるために役立ち、有料の壁の向こうに何かを置くことは決してありません。",
-      "cta": "Ko-fiで支援する"
+      "body": "単発または継続的な寄付は、ホスティング費用やプロジェクトに費やす時間を支えるために役立ち、有料の壁の向こうに何かを置くことは決してありません。"
     },
     "contact": {
       "title": "お問い合わせ",
@@ -1231,26 +1230,15 @@
           },
           "security": {
             "label": "セキュリティ",
-            "items": [
-              "二要素認証（シークレットとリカバリーコード、暗号化）",
-              "パスキー（公開鍵のみ保存）"
-            ]
+            "items": ["二要素認証（シークレットとリカバリーコード、暗号化）", "パスキー（公開鍵のみ保存）"]
           },
           "linked": {
             "label": "連携アカウント",
-            "items": [
-              "Discord、Twitch、Twitter/XのID",
-              "そのプラットフォームでの名前とアバター",
-              "ログイン用トークン（ログインにのみ使用）"
-            ]
+            "items": ["Discord、Twitch、Twitter/XのID", "そのプラットフォームでの名前とアバター", "ログイン用トークン（ログインにのみ使用）"]
           },
           "developers": {
             "label": "開発者",
-            "items": [
-              "APIキー",
-              "OAuthアプリケーションと許可した権限",
-              "API呼び出し履歴"
-            ]
+            "items": ["APIキー", "OAuthアプリケーションと許可した権限", "API呼び出し履歴"]
           }
         },
         "source": "登録時と設定画面であなたが入力したもの。連携アカウントは、連携時にプラットフォームから送られます。",
@@ -1262,11 +1250,7 @@
         "groups": {
           "loginLog": {
             "label": "ログイン履歴",
-            "items": [
-              "ログイン、ログイン失敗、セキュリティの変更",
-              "日付",
-              "IPアドレス"
-            ]
+            "items": ["ログイン、ログイン失敗、セキュリティの変更", "日付", "IPアドレス"]
           },
           "accessLogs": {
             "label": "アクセスログ",
@@ -1289,18 +1273,11 @@
         "groups": {
           "requests": {
             "label": "あなたのリクエスト",
-            "items": [
-              "編集提案とチームとのやり取り",
-              "あなたが送った通報"
-            ]
+            "items": ["編集提案とチームとのやり取り", "あなたが送った通報"]
           },
           "moderation": {
             "label": "モデレーション",
-            "items": [
-              "警告と処分、およびその理由",
-              "自動フィルターが検出したメッセージ",
-              "モデレーション操作の履歴"
-            ]
+            "items": ["警告と処分、およびその理由", "自動フィルターが検出したメッセージ", "モデレーション操作の履歴"]
           }
         },
         "source": "あなたのリクエストと通報、そしてモデレーションチームの判断。",
@@ -1312,28 +1289,15 @@
         "groups": {
           "identity": {
             "label": "身元情報",
-            "items": [
-              "プレイヤー名と過去の名前",
-              "氏名",
-              "国",
-              "代名詞",
-              "生年月日",
-              "自己紹介とSNS"
-            ]
+            "items": ["プレイヤー名と過去の名前", "氏名", "国", "代名詞", "生年月日", "自己紹介とSNS"]
           },
           "career": {
             "label": "経歴",
-            "items": [
-              "チームと役割",
-              "出場した大会と試合",
-              "組織と制作クレジット"
-            ]
+            "items": ["チームと役割", "出場した大会と試合", "組織と制作クレジット"]
           },
           "hidden": {
             "label": "表示されません",
-            "items": [
-              "Riotアカウント。試合の統計を正しいプロフィールに紐付けるためにのみ使用"
-            ]
+            "items": ["Riotアカウント。試合の統計を正しいプロフィールに紐付けるためにのみ使用"]
           }
         },
         "source": "本人またはその所属組織、公開情報（Liquipedia、公式発表）をもとにした私たちのチーム、またはチームが承認したコミュニティからの提案。RiotアカウントはRiot Gamesの公式APIまたはLeaguepediaから取得するか、私たちのチームが入力します。",
@@ -1345,13 +1309,7 @@
         "groups": {
           "stats": {
             "label": "プレイしたVALORANTの試合ごと",
-            "items": [
-              "使用エージェント",
-              "キル、デス、アシスト",
-              "ダメージ",
-              "エコノミーと装備",
-              "マップ上の位置"
-            ]
+            "items": ["使用エージェント", "キル、デス、アシスト", "ダメージ", "エコノミーと装備", "マップ上の位置"]
           },
           "league": {
             "label": "プレイしたLeague of Legendsのゲームごと",
@@ -1374,11 +1332,7 @@
         "groups": {
           "content": {
             "label": "投稿したもの",
-            "items": [
-              "フォーラムのメッセージ",
-              "リアクション",
-              "Pick'emの予想とグループ"
-            ]
+            "items": ["フォーラムのメッセージ", "リアクション", "Pick'emの予想とグループ"]
           }
         },
         "source": "あなた。",
@@ -1842,6 +1796,22 @@
     "colChampion": "チャンピオン",
     "allGames": "全ゲーム",
     "draft": "ドラフト"
+  },
+  "donate": {
+    "button": "寄付する",
+    "title": "Osthelia を支援する",
+    "lead": "皆さまのおかげで、Osthelia は無料で独立した活動を続けています。ご希望のプラットフォームを選んでください。",
+    "close": "閉じる",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "団体向けのプラットフォームを通じた、協会への寄付です。",
+      "fee": "手数料なし"
+    },
+    "assoconnect": {
+      "name": "Asso Connect",
+      "body": "単発または毎月の寄付。継続の義務はありません。",
+      "fee": "手数料なし"
+    }
   },
   "footer": {
     "tagline": "すべての公式Game Changers大会を、ここに集約。",
@@ -2742,7 +2712,12 @@
         "aliasesRemove": "削除",
         "sectionIdentifiers": "識別子",
         "fieldValId": "Riot ID",
-        "fieldEsportsValId": "Esports Riot ID",
+        "fieldEsportsPuuids": "eスポーツ PUUID",
+        "esportsPuuidsHint": "プレイヤーは複数のeスポーツアカウントを持つことができます。マップの取得時に見つかったアカウントはここに追加されます。",
+        "esportsPuuidsPlaceholder": "PUUIDを貼り付け",
+        "esportsPuuidsAdd": "追加",
+        "esportsPuuidsEmpty": "eスポーツ PUUIDはありません。",
+        "esportsPuuidsRemove": "削除",
         "sectionLinkedAccount": "連携アカウント",
         "linkedAccountNone": "連携されたアカウントはありません。",
         "linkedAccountUnlink": "連携解除",
@@ -2803,6 +2778,8 @@
           "manager": "マネージャー"
         },
         "error": {
+          "puuidInvalid": "{puuid} は有効なPUUIDではありません（空白なし、255文字以内）。",
+          "puuidTaken": "{puuid} はすでに {handle} のものです。",
           "required": "この項目は必須です。",
           "tooLong": "この項目は長すぎます。",
           "invalid": "無効な値です。",
@@ -3927,6 +3904,11 @@
         "setUpdateSuccess": "セット名を変更しました。",
         "fieldParentSet": "セット",
         "parentSetNone": "なし(ステージ直下)",
+        "fieldRiotClient": "Riotクライアント",
+        "fieldRiotClientHint": "このセットの試合を実施するRiotサーバーです。最初に取り込んだ試合で設定されます。",
+        "riotClientUnset": "未設定",
+        "riotClientEsports": "eスポーツ",
+        "riotClientRegion": "大会の地域",
         "fieldParentSetHint": "セット内のコンテナは、その名前の下にまとめて表示されます。",
         "deleteSetTitle": "セットを削除",
         "deleteSetConfirm": "セット「{name}」を中身(コンテナと試合)ごと完全に削除しますか?",
@@ -4114,28 +4096,17 @@
         "matchLabelFallback": "ラウンド{round}",
         "destinationContainer": "{container}（{stage}、{tournament}）に進出",
         "destinationPlacement": "順位{placement}・{label}",
-        "create": {
-          "title": "新規通過ルール",
-          "description": "ルールを決めるもの（グループの順位範囲、または試合結果）を選択し、次に何を付与するかを選択してください。"
-        },
-        "edit": {
-          "title": "通過ルールを編集",
-          "description": "ソースまたは宛先を変更すると、次にブラケットが解決するタイミングでこのルールが再評価されます。"
+        "bulk": {
+          "sourcePlaceholder": "グループまたは試合結果を選択",
+          "sourceSearch": "グループまたは試合を検索",
+          "groupOption": "{container} の順位表（{stage}）"
         },
         "sectionSource": "ソース",
-        "fieldSourceKind": "ソースの種別",
-        "sourceKindRank": "グループ内の順位範囲",
-        "sourceKindMatch": "特定の試合の結果",
-        "fieldSourceContainer": "グループ",
-        "fieldSourceContainerPlaceholder": "グループを選択",
         "fieldRankFrom": "開始順位",
         "fieldRankTo": "終了順位",
-        "fieldSourceMatch": "試合",
-        "fieldSourceMatchPlaceholder": "試合を選択",
         "fieldOutcome": "結果",
         "outcomeWinner": "勝者",
         "outcomeLoser": "敗者",
-        "sectionDestination": "宛先",
         "fieldDestinationKind": "宛先の種別",
         "destinationKindContainer": "別のコンテナに進出",
         "destinationKindPlacement": "最終順位",
@@ -4152,18 +4123,32 @@
         "save": "保存",
         "saving": "保存中…",
         "saveSuccess": "通過ルールを保存しました。",
-        "noContainersNotice": "このトーナメントにはまだ利用可能なグループコンテナがありません。",
-        "noMatchesNotice": "このトーナメントにはまだ利用可能な試合がありません。",
         "noResultsLabel": "結果がありません。",
         "error": {
+          "duplicate": "このルールはすでにリストにあります。",
+          "tooManyRows": "一度に追加できるルールは{max}件までです。",
+          "empty": "ルールを1件以上追加してください。",
+          "invalidRows": "修正が必要なルールがあります。何も保存されていません。",
           "required": "この項目は必須です。",
           "invalid": "無効な値です。",
           "notFound": "見つかりません。",
           "mustBeGroupContainer": "順位表を持つのはグループ（スイスまたは総当たり）コンテナのみです。グループを選択するか、ソースを試合結果に切り替えてください。",
           "mustBeAfterRankFrom": "開始順位以上である必要があります。",
           "selfQualification": "ルールは自分自身のソースを自分自身に戻すことはできません。",
-          "tooLong": "長すぎます。"
-        }
+          "tooLong": "長すぎます。",
+          "notInTournament": "このコンテナは選択したトーナメントに属していません。",
+          "formInvalid": "一部の項目を修正してください。保存は行われていません。"
+        },
+        "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
+        "formTitleCreate": "新しいルール",
+        "formTitleEdit": "ルールを編集",
+        "addSuccess": "出場資格ルールを追加しました。",
+        "fieldDestinationTournament": "進出先のトーナメント",
+        "fieldDestinationTournamentPlaceholder": "名前または ID でトーナメントを検索",
+        "fieldDestinationTournamentSearch": "トーナメント名または ID",
+        "fieldDestinationContainerNeedsTournament": "先にトーナメントを選択してください",
+        "fieldDestinationContainerSearch": "ステージまたはコンテナを検索",
+        "loadingContainers": "ステージを読み込み中…"
       },
       "finalStandings": {
         "heading": "最終順位",
@@ -4362,6 +4347,7 @@
           "notEnoughEntrantsTriple": "トリプルエリミネーションには少なくとも3つの枠が必要です。",
           "gslRequiresFour": "GSLグループにはちょうど4つの枠が必要です。",
           "invalidBestOf": "試合数は正の整数である必要があります。",
+          "invalidPosition": "位置が無効です。",
           "invalidRound": "無効なラウンドです。",
           "containerNotFound": "コンテナが見つかりません。",
           "matchNotEmpty": "この枠にはすでに試合が入っています。先にプールに戻してください。"
@@ -4469,6 +4455,7 @@
             "empty": "このWikicodeにヴィートが見つかりません（'{{MapVeto}}'ブロックが欠落しているか空です）。",
             "unknownMap": "このWikicodeは、現在のVALORANTマッププールにないマップを参照しています。",
             "duplicateMatchId": "インポートされたRiot試合IDの1つが、すでに別のマップで使用されています。",
+            "repeatedMatchId": "Riot試合ID {matchId} が複数のマップ（{maps}）で使用されています。マップごとに固有のIDが必要です。",
             "invalidResolution": "Liquipediaの競合に対する選択が無効です。"
           },
           "liquipediaHint": "対戦相手（opponent1、opponent2）もチームのLiquipedia名として保存されます。",
@@ -4578,6 +4565,62 @@
             "bo1DeciderSameTeam": "BO1では、デサイダーは同じチームに割り当てられ、そのチームがサイドを選択します。"
           }
         },
+        "gameSearch": {
+          "title": "試合を検索",
+          "description": "プレイヤーを選ぶとこのマップのカスタムゲームが表示されます。正しいゲームを選んでください。",
+          "loading": "読み込み中",
+          "noSuggestion": "このチームの登録選手がいません。",
+          "noAccountHint": "この選手にはRiotアカウントが紐付いていません。",
+          "playedLastGame": "チームの直近の試合に出場",
+          "otherPlayer": "別の選手",
+          "personPlaceholder": "プロフィールを選択",
+          "personSearchPlaceholder": "選手を検索",
+          "personNoResults": "選手が見つかりません",
+          "gameName": "ゲーム名",
+          "tagLine": "タグライン",
+          "search": "検索",
+          "alreadyUsed": "使用済み",
+          "use": "この試合を使う",
+          "acs": "ACS",
+          "kills": "キル",
+          "deaths": "デス",
+          "assists": "アシスト",
+          "unreadable": "{count, plural, other {#件の試合を読み込めませんでした。}}",
+          "noGames": "カスタムゲームが見つかりません。",
+          "noGamesOnMap": "確認したゲームの中に、このマップのものはありません。",
+          "matchDay": "試合当日",
+          "otherGames": "その他のゲーム",
+          "searchAll": "候補の全プレイヤーで検索",
+          "historyStartsAt": "このアカウントの履歴は{date}までしかさかのぼれないため、ゲームが含まれていない可能性があります。別のプレイヤーを試してください。",
+          "historyLimited": "{total}人中{count}人の履歴は試合より後から始まるため、そのプレイヤーにはゲームがない可能性があります。",
+          "incomplete": "一部の履歴を読み込めなかったため、一覧が不完全な可能性があります。",
+          "loadMore": "さらに表示",
+          "close": "閉じる",
+          "color": {
+            "Blue": "青",
+            "Red": "赤"
+          },
+          "error": {
+            "mapNotFound": "このマップは存在しません。",
+            "regionNotConfigured": "大会の地域がRiot向けに設定されていません。",
+            "noAccount": "このセットで検索できるRiotアカウントがこの選手にはありません。",
+            "accountNotFound": "このRiot IDのアカウントは見つかりません。",
+            "rateLimited": "リクエストが多すぎます。しばらくしてからお試しください。",
+            "relay": "Riotに接続できません。もう一度お試しください。",
+            "unexpected": "問題が発生しました。もう一度お試しください。",
+            "noSuggestedAccount": "このセットでは候補プレイヤーのRiotアカウントを検索できません。"
+          },
+          "fieldError": {
+            "gameName": {
+              "required": "ゲーム名を入力してください。",
+              "invalid": "ゲーム名は3〜16文字で、#と/は使えません。"
+            },
+            "tagLine": {
+              "required": "タグラインを入力してください。",
+              "invalid": "タグラインは3〜5文字の英数字です。"
+            }
+          }
+        },
         "maps": {
           "heading": "マップ",
           "description": "この試合のマップ（ヴィートとは独立しています）。マップをクリックすると編集できます。",
@@ -4663,7 +4706,32 @@
           "personPickerNoResults": "人物が見つかりません。",
           "resolveAndRetry": "解決して再試行",
           "teamColorAmbiguousTitle": "どちらのサイドがチームAですか",
-          "teamColorAmbiguousDescription": "ここにあるRiotアカウントはどちらのロスターにも紐付けられていないため、サイドを自動的に判別できません。どちらの色がチームAとしてプレイしたかを選択してください。",
+          "teamColorAmbiguousDescription": "登録済みの選手が少ないため、サイドを自動で判定できません。チームAがプレーした色を選んでください。",
+          "searchButton": "試合を検索",
+          "suggestions": {
+            "title": "試合が見つかりました。確認してください",
+            "description": "自動取得では判定しきれません。不合格の項目を確認し、データを取得して確定するか、却下してください。",
+            "passed": "合格",
+            "failed": "不合格",
+            "teamCounts": "チームA: {a}、チームB: {b}",
+            "use": "この試合を使う",
+            "selected": "選択中",
+            "dismiss": "却下",
+            "dismissing": "却下中",
+            "dismissError": "この候補は存在しません。",
+            "check": {
+              "searchPlayer": "信頼できる選手から検出",
+              "mapName": "想定どおりのマップ",
+              "gameType": "標準のカスタムゲーム",
+              "score": "妥当なスコア",
+              "rounds": "キルのある妥当なラウンド",
+              "knownPlayers": "参加者全員が登録済み",
+              "timing": "開始時刻",
+              "players": "両チームの選手",
+              "fetch": "データの自動取り込み"
+            }
+          },
+          "teamColorSuggested": "おすすめ",
           "selectAsTeamA": "これがチームAです",
           "mergeTitle": "試合セグメントを結合",
           "mergeDescription": "2〜5個のRiot試合ID（再接続によって分割されたゲーム）を1つの合成IDに融合します。データを取得するには、後でこのマップをFetchしてください。",

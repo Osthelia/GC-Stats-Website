@@ -39,16 +39,8 @@ export async function DateRangeFilter({
   const action = getPathname({ href: path, locale });
 
   return (
-    <form
-      method="GET"
-      action={action}
-      className="flex flex-wrap items-center gap-2"
-    >
-      {Object.entries(hidden).map(([name, value]) =>
-        value ? (
-          <input key={name} type="hidden" name={name} value={value} />
-        ) : null,
-      )}
+    <form method="GET" action={action} className="flex flex-wrap items-center gap-2">
+      {Object.entries(hidden).map(([name, value]) => (value ? <input key={name} type="hidden" name={name} value={value} /> : null))}
       <div className="flex items-center gap-1.5 overflow-hidden rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] px-2.5 py-1">
         <input
           type="date"
@@ -73,10 +65,7 @@ export async function DateRangeFilter({
         {applyLabel}
       </button>
       {(from || to) && (
-        <Link
-          href={clearHref}
-          className="text-xs font-medium text-neutral-500 transition-colors hover:text-neutral-300 active:opacity-70"
-        >
+        <Link href={clearHref} className="text-xs font-medium text-neutral-500 transition-colors hover:text-neutral-300 active:opacity-70">
           {clearLabel}
         </Link>
       )}

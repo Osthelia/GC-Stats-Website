@@ -41,7 +41,6 @@ import {
 } from "@/actions/dashboard-streams";
 import { useGame } from "@/lib/use-game";
 
-
 function platformItems(t: ReturnType<typeof useTranslations>): Record<string, string> {
   return Object.fromEntries(STREAM_PLATFORMS.map((p) => [p, t(`platform.${p}` as "platform.twitch")]));
 }
@@ -50,7 +49,21 @@ function typeItems(t: ReturnType<typeof useTranslations>): Record<string, string
   return Object.fromEntries(STREAM_CHANNEL_TYPES.map((v) => [v, t(`type.${v}` as "type.official")]));
 }
 
-function TypeField({ value, onChange, items, error, disabled, compact }: { value: string; onChange: (v: string) => void; items: Record<string, string>; error?: string; disabled?: boolean; compact?: boolean }) {
+function TypeField({
+  value,
+  onChange,
+  items,
+  error,
+  disabled,
+  compact,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  items: Record<string, string>;
+  error?: string;
+  disabled?: boolean;
+  compact?: boolean;
+}) {
   const t = useTranslations("dashboard.streams");
   return (
     <div className={`flex flex-col ${compact ? "gap-1" : "gap-1.5"}`}>
@@ -95,7 +108,14 @@ function ChannelRow({
   const game = useGame();
   const t = useTranslations("dashboard.streams");
   const [isPending, startTransition] = useTransition();
-  const [form, setForm] = useState<StreamChannelInput>({ name: channel.name, platform: channel.platform, type: channel.type, url: channel.url, languageCode: channel.languageCode, isActive: channel.isActive });
+  const [form, setForm] = useState<StreamChannelInput>({
+    name: channel.name,
+    platform: channel.platform,
+    type: channel.type,
+    url: channel.url,
+    languageCode: channel.languageCode,
+    isActive: channel.isActive,
+  });
   const [fieldErrors, setFieldErrors] = useState<StreamChannelFieldErrors>({});
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
 
@@ -113,7 +133,15 @@ function ChannelRow({
         setFieldErrors(result.fieldErrors);
         return;
       }
-      onSaved({ id: channel.id, name: form.name.trim(), platform: form.platform, type: form.type, url: form.url.trim(), languageCode: form.languageCode, isActive: form.isActive });
+      onSaved({
+        id: channel.id,
+        name: form.name.trim(),
+        platform: form.platform,
+        type: form.type,
+        url: form.url.trim(),
+        languageCode: form.languageCode,
+        isActive: form.isActive,
+      });
       toast.success(t("saveSuccess"));
     });
   }
@@ -204,7 +232,13 @@ function ChannelRow({
               </Button>
             )}
             {canDelete && (
-              <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setDeleteConfirmOpen(true)} className="text-destructive hover:text-destructive">
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={isPending}
+                onClick={() => setDeleteConfirmOpen(true)}
+                className="text-destructive hover:text-destructive"
+              >
                 {t("deleteButton")}
               </Button>
             )}
@@ -230,7 +264,14 @@ function AddChannelForm({ organizationId, languages, onAdded }: { organizationId
   const game = useGame();
   const t = useTranslations("dashboard.streams");
   const [isPending, startTransition] = useTransition();
-  const [form, setForm] = useState<StreamChannelInput>({ name: "", platform: STREAM_PLATFORMS[0], type: STREAM_CHANNEL_TYPES[0], url: "", languageCode: languages[0]?.code ?? "", isActive: true });
+  const [form, setForm] = useState<StreamChannelInput>({
+    name: "",
+    platform: STREAM_PLATFORMS[0],
+    type: STREAM_CHANNEL_TYPES[0],
+    url: "",
+    languageCode: languages[0]?.code ?? "",
+    isActive: true,
+  });
   const [fieldErrors, setFieldErrors] = useState<StreamChannelFieldErrors>({});
 
   const set = <K extends keyof StreamChannelInput>(key: K, value: StreamChannelInput[K]) => setForm((prev) => ({ ...prev, [key]: value }));
@@ -322,7 +363,17 @@ function AddChannelForm({ organizationId, languages, onAdded }: { organizationId
   );
 }
 
-function AddLinkForm({ organizationId, channels, languages, onAdded }: { organizationId: number; channels: OrganizationStreamChannelRow[]; languages: NewsLanguageOption[]; onAdded: () => void }) {
+function AddLinkForm({
+  organizationId,
+  channels,
+  languages,
+  onAdded,
+}: {
+  organizationId: number;
+  channels: OrganizationStreamChannelRow[];
+  languages: NewsLanguageOption[];
+  onAdded: () => void;
+}) {
   const game = useGame();
   const t = useTranslations("dashboard.streams");
   const [isPending, startTransition] = useTransition();
@@ -335,7 +386,8 @@ function AddLinkForm({ organizationId, channels, languages, onAdded }: { organiz
   const [error, setError] = useState<string | null>(null);
 
   const platItems = platformItems(t);
-  const channelLabel = (c: OrganizationStreamChannelRow) => `${c.name} (${platItems[c.platform] ?? c.platform} - ${languages.find((l) => l.code === c.languageCode)?.name ?? c.languageCode})`;
+  const channelLabel = (c: OrganizationStreamChannelRow) =>
+    `${c.name} (${platItems[c.platform] ?? c.platform} - ${languages.find((l) => l.code === c.languageCode)?.name ?? c.languageCode})`;
   const channelItems = Object.fromEntries(channels.map((c) => [String(c.id), channelLabel(c)]));
 
   useEffect(() => {
@@ -355,7 +407,7 @@ function AddLinkForm({ organizationId, channels, languages, onAdded }: { organiz
     return () => {
       cancelled = true;
     };
-  }, [organizationId, tournament]);
+  }, [game, organizationId, tournament]);
 
   const visibleMatches = matchOptions.filter((m) => m.label.toLowerCase().includes(matchFilter.toLowerCase()));
 
@@ -432,10 +484,18 @@ function AddLinkForm({ organizationId, channels, languages, onAdded }: { organiz
             </Label>
             <div className="flex items-center gap-3">
               <span className="text-xs text-muted-foreground">{t("matchSelectedCount", { count: selectedMatchIds.size })}</span>
-              <button type="button" onClick={() => setSelectedMatchIds(new Set(visibleMatches.map((m) => m.id)))} className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">
+              <button
+                type="button"
+                onClick={() => setSelectedMatchIds(new Set(visibleMatches.map((m) => m.id)))}
+                className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
                 {t("matchSelectAll")}
               </button>
-              <button type="button" onClick={() => setSelectedMatchIds(new Set())} className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">
+              <button
+                type="button"
+                onClick={() => setSelectedMatchIds(new Set())}
+                className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
                 {t("matchClearSelection")}
               </button>
             </div>
@@ -573,7 +633,13 @@ export function OrgStreamsPanel({
                         </div>
                         <span className="text-xs text-muted-foreground">{l.tournamentName}</span>
                       </div>
-                      <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setUnlinking(l)} className="shrink-0 text-destructive hover:text-destructive">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={isPending}
+                        onClick={() => setUnlinking(l)}
+                        className="shrink-0 text-destructive hover:text-destructive"
+                      >
                         {t("unlinkButton")}
                       </Button>
                     </div>

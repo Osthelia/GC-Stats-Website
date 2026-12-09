@@ -11,7 +11,8 @@
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 
-const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function WidgetBuilderModal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   const t = useTranslations("widget");

@@ -11,15 +11,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Generic styled single-choice dropdown for the public site — CLAUDE.md forbids the native `<select>` for closed lists. */
-export function PublicSelect({
-  value,
-  onChange,
-  options,
-}: {
-  value: string;
-  onChange: (value: string) => void;
-  options: { value: string; label: string }[];
-}) {
+export function PublicSelect({ value, onChange, options }: { value: string; onChange: (value: string) => void; options: { value: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 

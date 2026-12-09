@@ -49,7 +49,14 @@ function columns(game: GameSlug) {
  *
  * `scope` "all" also finds people who have no profile in this game yet, to add them to it.
  */
-export async function searchPeopleQuery(game: GameSlug, query: string, excludeId?: number, restrictToPersonIds?: number[], ghosts: GhostScope = "exclude", scope: PersonSearchScope = "game"): Promise<PersonPickerResult[]> {
+export async function searchPeopleQuery(
+  game: GameSlug,
+  query: string,
+  excludeId?: number,
+  restrictToPersonIds?: number[],
+  ghosts: GhostScope = "exclude",
+  scope: PersonSearchScope = "game",
+): Promise<PersonPickerResult[]> {
   const { people, personProfiles } = gameTables(game);
   if (restrictToPersonIds && restrictToPersonIds.length === 0) return [];
 
@@ -68,7 +75,13 @@ export async function searchPeopleQuery(game: GameSlug, query: string, excludeId
   const run = (where: SQL | undefined, order: SQL | PgColumn, limit: number): Promise<PersonPickerResult[]> => {
     if (!all) return db.select(columns(game)).from(people).where(where).orderBy(order).limit(limit);
     return db
-      .select({ id: sharedPeople.id, handle: sharedPeople.handle, countryCode: sharedPeople.countryCode, secondaryCountryCode: sharedPeople.secondaryCountryCode, inGame: sql<boolean>`${personProfiles.personId} is not null` })
+      .select({
+        id: sharedPeople.id,
+        handle: sharedPeople.handle,
+        countryCode: sharedPeople.countryCode,
+        secondaryCountryCode: sharedPeople.secondaryCountryCode,
+        inGame: sql<boolean>`${personProfiles.personId} is not null`,
+      })
       .from(sharedPeople)
       .leftJoin(personProfiles, eq(personProfiles.personId, sharedPeople.id))
       .where(where)

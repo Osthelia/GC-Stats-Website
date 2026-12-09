@@ -66,7 +66,9 @@ export default async function DashboardOrganizationStreamsPage({ params }: { par
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
       {linkedTeams.length > 0 && (
-        <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{t("teamScopeHint", { teams: linkedTeams.map((team) => team.name).join(", ") })}</p>
+        <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
+          {t("teamScopeHint", { teams: linkedTeams.map((team) => team.name).join(", ") })}
+        </p>
       )}
       <OrgStreamsPanel
         organizationId={id}

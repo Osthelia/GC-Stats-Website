@@ -67,11 +67,16 @@ export async function mergeTeams(game: GameSlug, sourceTeamId: number, targetTea
   await db.transaction(async (tx) => {
     // The private contact points at val_teams, so it only moves between Valorant teams.
     // It moves (never duplicates) when the target has none; otherwise it stays with the source.
-    const [sourceContact] = game === "valorant"
-      ? await tx.select({ email: teamPrivateContacts.email }).from(teamPrivateContacts).where(eq(teamPrivateContacts.teamId, sourceTeamId)).limit(1)
-      : [];
+    const [sourceContact] =
+      game === "valorant"
+        ? await tx.select({ email: teamPrivateContacts.email }).from(teamPrivateContacts).where(eq(teamPrivateContacts.teamId, sourceTeamId)).limit(1)
+        : [];
     if (sourceContact) {
-      const moved = await tx.insert(teamPrivateContacts).values({ teamId: targetTeamId, email: sourceContact.email }).onConflictDoNothing().returning({ teamId: teamPrivateContacts.teamId });
+      const moved = await tx
+        .insert(teamPrivateContacts)
+        .values({ teamId: targetTeamId, email: sourceContact.email })
+        .onConflictDoNothing()
+        .returning({ teamId: teamPrivateContacts.teamId });
       if (moved.length > 0) {
         await tx.delete(teamPrivateContacts).where(eq(teamPrivateContacts.teamId, sourceTeamId));
         counts.contact = 1;
@@ -80,7 +85,13 @@ export async function mergeTeams(game: GameSlug, sourceTeamId: number, targetTea
 
     if (selection.roster.length) {
       const entries = await tx
-        .select({ id: rosterMemberships.id, personId: rosterMemberships.personId, role: rosterMemberships.role, period: rosterMemberships.period, hasLeft: rosterMemberships.hasLeft })
+        .select({
+          id: rosterMemberships.id,
+          personId: rosterMemberships.personId,
+          role: rosterMemberships.role,
+          period: rosterMemberships.period,
+          hasLeft: rosterMemberships.hasLeft,
+        })
         .from(rosterMemberships)
         .where(and(eq(rosterMemberships.teamId, sourceTeamId), inArray(rosterMemberships.id, selection.roster)));
 
@@ -94,12 +105,16 @@ export async function mergeTeams(game: GameSlug, sourceTeamId: number, targetTea
                 eq(rosterMemberships.personId, entry.personId),
                 eq(rosterMemberships.role, entry.role),
                 ne(rosterMemberships.teamId, sourceTeamId),
-                sql`${rosterMemberships.period} @> CURRENT_DATE`, eq(rosterMemberships.hasLeft, false)
-              )
+                sql`${rosterMemberships.period} @> CURRENT_DATE`,
+                eq(rosterMemberships.hasLeft, false),
+              ),
             );
           const from = rangeLower(entry.period) ?? "";
           for (const row of openElsewhere) {
-            await tx.update(rosterMemberships).set({ period: closeRange(row.period, from), hasLeft: true }).where(eq(rosterMemberships.id, row.id));
+            await tx
+              .update(rosterMemberships)
+              .set({ period: closeRange(row.period, from), hasLeft: true })
+              .where(eq(rosterMemberships.id, row.id));
           }
         }
 
@@ -149,7 +164,7 @@ export async function mergeTeams(game: GameSlug, sourceTeamId: number, targetTea
         .where(
           movable
             ? and(eq(newsRelations.relatableType, "team"), eq(newsRelations.relatableId, sourceTeamId), inArray(newsRelations.newsId, selection.news), movable)
-            : and(eq(newsRelations.relatableType, "team"), eq(newsRelations.relatableId, sourceTeamId), inArray(newsRelations.newsId, selection.news))
+            : and(eq(newsRelations.relatableType, "team"), eq(newsRelations.relatableId, sourceTeamId), inArray(newsRelations.newsId, selection.news)),
         )
         .returning({ id: newsRelations.id });
       counts.news = result.length;
@@ -170,7 +185,15 @@ export async function mergeTeams(game: GameSlug, sourceTeamId: number, targetTea
       subjectType: "team",
       subjectId: String(targetTeamId),
       event: "team.merged",
-      properties: { game, actorUserId: access.userId, sourceId: sourceTeamId, targetId: targetTeamId, sourceName: source.name, targetName: target.name, counts },
+      properties: {
+        game,
+        actorUserId: access.userId,
+        sourceId: sourceTeamId,
+        targetId: targetTeamId,
+        sourceName: source.name,
+        targetName: target.name,
+        counts,
+      },
     });
   });
 

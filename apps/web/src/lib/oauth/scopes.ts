@@ -49,7 +49,14 @@ export async function resolveOAuthClaims(userId: string, scopes: OAuthScope[], g
     const rows = await db
       .select({ id: sanctions.id, type: sanctions.type, startsAt: sanctions.startsAt, endsAt: sanctions.endsAt })
       .from(sanctions)
-      .where(and(eq(sanctions.userId, userId), ne(sanctions.type, "note"), isNull(sanctions.revokedAt), or(isNull(sanctions.endsAt), gt(sanctions.endsAt, sql`now()`))))
+      .where(
+        and(
+          eq(sanctions.userId, userId),
+          ne(sanctions.type, "note"),
+          isNull(sanctions.revokedAt),
+          or(isNull(sanctions.endsAt), gt(sanctions.endsAt, sql`now()`)),
+        ),
+      )
       .orderBy(desc(sanctions.id));
     claims.activeSanctions = rows.map((r) => ({
       id: r.id,
@@ -60,7 +67,10 @@ export async function resolveOAuthClaims(userId: string, scopes: OAuthScope[], g
   }
 
   if (scopes.includes("linked_accounts")) {
-    const linked = await db.select({ provider: accounts.provider, providerAccountId: accounts.providerAccountId }).from(accounts).where(eq(accounts.userId, userId));
+    const linked = await db
+      .select({ provider: accounts.provider, providerAccountId: accounts.providerAccountId })
+      .from(accounts)
+      .where(eq(accounts.userId, userId));
     claims.linkedAccounts = linked;
   }
 
@@ -78,7 +88,13 @@ export async function resolveOAuthClaims(userId: string, scopes: OAuthScope[], g
     if (scopes.includes("teams")) {
       const rows = person
         ? await db
-            .select({ teamId: teams.id, teamName: teams.name, role: rosterMemberships.role, period: rosterMemberships.period, hasLeft: rosterMemberships.hasLeft })
+            .select({
+              teamId: teams.id,
+              teamName: teams.name,
+              role: rosterMemberships.role,
+              period: rosterMemberships.period,
+              hasLeft: rosterMemberships.hasLeft,
+            })
             .from(rosterMemberships)
             .innerJoin(teams, eq(teams.id, rosterMemberships.teamId))
             .where(eq(rosterMemberships.personId, person.id))
@@ -96,7 +112,12 @@ export async function resolveOAuthClaims(userId: string, scopes: OAuthScope[], g
     if (scopes.includes("org")) {
       const rows = person
         ? await db
-            .select({ organizationId: organizations.id, organizationName: organizations.name, role: organizationMemberships.role, period: organizationMemberships.period })
+            .select({
+              organizationId: organizations.id,
+              organizationName: organizations.name,
+              role: organizationMemberships.role,
+              period: organizationMemberships.period,
+            })
             .from(organizationMemberships)
             .innerJoin(organizations, eq(organizations.id, organizationMemberships.organizationId))
             .where(eq(organizationMemberships.personId, person.id))
@@ -116,7 +137,12 @@ export async function resolveOAuthClaims(userId: string, scopes: OAuthScope[], g
   // (userinfo.player only ever shows an approved link).
   if (scopes.includes("link_player")) {
     const [request] = await db
-      .select({ changeRequestId: changeRequests.id, personId: changeRequests.subjectId, status: changeRequestItems.status, resolvedAt: changeRequestItems.resolvedAt })
+      .select({
+        changeRequestId: changeRequests.id,
+        personId: changeRequests.subjectId,
+        status: changeRequestItems.status,
+        resolvedAt: changeRequestItems.resolvedAt,
+      })
       .from(changeRequests)
       .innerJoin(changeRequestItems, eq(changeRequestItems.changeRequestId, changeRequests.id))
       .where(and(eq(changeRequests.subjectType, "person"), eq(changeRequests.requestedBy, userId), eq(changeRequestItems.field, "user_link")))
@@ -124,7 +150,12 @@ export async function resolveOAuthClaims(userId: string, scopes: OAuthScope[], g
       .limit(1);
 
     claims.playerLinkRequest = request
-      ? { changeRequestId: request.changeRequestId, personId: request.personId, status: request.status, resolvedAt: request.resolvedAt ? request.resolvedAt.toISOString() : null }
+      ? {
+          changeRequestId: request.changeRequestId,
+          personId: request.personId,
+          status: request.status,
+          resolvedAt: request.resolvedAt ? request.resolvedAt.toISOString() : null,
+        }
       : null;
   }
 

@@ -337,7 +337,8 @@ registerRoute({
   notFound: true,
 });
 
-const PHASE_NOTE = "Same as the V2 endpoint, with a full phase object (id, name, type, status, order, dates) instead of phase_id on each match. The phase_id filter is unchanged.";
+const PHASE_NOTE =
+  "Same as the V2 endpoint, with a full phase object (id, name, type, status, order, dates) instead of phase_id on each match. The phase_id filter is unchanged.";
 
 registerRoute({
   method: "get",
@@ -427,7 +428,10 @@ registerRoute({
   summary: "Get a tournament's swiss and round robin groups, resolved by name (V3)",
   tags: ["Tournaments"],
   request: { params: nameParams, query: tournamentGroupsFilterQuerySchema },
-  response: jsonResponseSchema(ApiTournamentGroupsSchema, "Same as /valorant/v3/tournaments/{id}/groups, for the first tournament whose name starts with the given string."),
+  response: jsonResponseSchema(
+    ApiTournamentGroupsSchema,
+    "Same as /valorant/v3/tournaments/{id}/groups, for the first tournament whose name starts with the given string.",
+  ),
   notFound: true,
 });
 
@@ -460,7 +464,10 @@ registerRoute({
   description: RATELIMIT_COST_10,
   tags: ["Teams"],
   request: { params: idParams },
-  response: jsonResponseSchema(ApiTeamFullResponseV2Schema, "The team plus its Liquipedia link, themed logos, achievements, last 20 matches, current roster, last 10 tournaments (placement, W/L) and last 10 press articles."),
+  response: jsonResponseSchema(
+    ApiTeamFullResponseV2Schema,
+    "The team plus its Liquipedia link, themed logos, achievements, last 20 matches, current roster, last 10 tournaments (placement, W/L) and last 10 press articles.",
+  ),
   notFound: true,
 });
 
@@ -471,7 +478,10 @@ registerRoute({
   description: RATELIMIT_COST_10,
   tags: ["Teams"],
   request: { params: nameParams },
-  response: jsonResponseSchema(z.array(ApiTeamFullResponseV2Schema), "Teams whose name or short name starts with the given string, each with its full V2 profile."),
+  response: jsonResponseSchema(
+    z.array(ApiTeamFullResponseV2Schema),
+    "Teams whose name or short name starts with the given string, each with its full V2 profile.",
+  ),
 });
 
 registerRoute({
@@ -490,7 +500,10 @@ registerRoute({
   summary: "Get a team's match history, resolved by name (V2)",
   tags: ["Teams"],
   request: { params: nameParams, query: teamMatchesFilterQuerySchema },
-  response: jsonResponseSchema(ApiPaginatedTeamMatchesSchema, "Same as /valorant/v2/teams/{id}/matches, for the first team whose name or short name starts with the given string."),
+  response: jsonResponseSchema(
+    ApiPaginatedTeamMatchesSchema,
+    "Same as /valorant/v2/teams/{id}/matches, for the first team whose name or short name starts with the given string.",
+  ),
   notFound: true,
 });
 
@@ -510,7 +523,10 @@ registerRoute({
   summary: "Get a team's map stats, resolved by name (V2)",
   tags: ["Teams"],
   request: { params: nameParams, query: teamMapsFilterQuerySchema },
-  response: jsonResponseSchema(z.array(ApiTeamMapEntrySchema), "Same as /valorant/v2/teams/{id}/maps, for the first team whose name or short name starts with the given string."),
+  response: jsonResponseSchema(
+    z.array(ApiTeamMapEntrySchema),
+    "Same as /valorant/v2/teams/{id}/maps, for the first team whose name or short name starts with the given string.",
+  ),
   notFound: true,
 });
 
@@ -521,7 +537,10 @@ registerRoute({
   description: RATELIMIT_COST_10,
   tags: ["Players"],
   request: { params: idParams },
-  response: jsonResponseSchema(ApiPlayerFullResponseV2Schema, "The player plus their Liquipedia link, claimed flag, themed photo, achievements, last 20 matches, current and past teams (name and logos at the time, plus current name), last 10 tournaments (placement, W/L) and last 10 press articles."),
+  response: jsonResponseSchema(
+    ApiPlayerFullResponseV2Schema,
+    "The player plus their Liquipedia link, claimed flag, themed photo, achievements, last 20 matches, current and past teams (name and logos at the time, plus current name), last 10 tournaments (placement, W/L) and last 10 press articles.",
+  ),
   notFound: true,
 });
 
@@ -541,7 +560,10 @@ registerRoute({
   summary: "Get a player's match history (V2)",
   tags: ["Players"],
   request: { params: idParams, query: teamMatchesFilterQuerySchema },
-  response: jsonResponseSchema(ApiPaginatedTeamMatchesSchema, "Paginated match history for matches this player is confirmed to have played, most recent first."),
+  response: jsonResponseSchema(
+    ApiPaginatedTeamMatchesSchema,
+    "Paginated match history for matches this player is confirmed to have played, most recent first.",
+  ),
   notFound: true,
 });
 
@@ -551,7 +573,10 @@ registerRoute({
   summary: "Get a player's match history, resolved by name (V2)",
   tags: ["Players"],
   request: { params: nameParams, query: teamMatchesFilterQuerySchema },
-  response: jsonResponseSchema(ApiPaginatedTeamMatchesSchema, "Same as /valorant/v2/players/{id}/matches, for the first player whose handle starts with the given string."),
+  response: jsonResponseSchema(
+    ApiPaginatedTeamMatchesSchema,
+    "Same as /valorant/v2/players/{id}/matches, for the first player whose handle starts with the given string.",
+  ),
   notFound: true,
 });
 
@@ -561,7 +586,10 @@ registerRoute({
   summary: "Get the tournaments a player followed as team staff (V2)",
   tags: ["Players"],
   request: { params: idParams, query: paginationQuerySchema },
-  response: jsonResponseSchema(ApiPaginatedStaffTournamentsSchema, "Tournaments played by a team while this person held a staff role on it (coach, analyst, manager, etc.), most recent first. W/L is the team's, on decided matches."),
+  response: jsonResponseSchema(
+    ApiPaginatedStaffTournamentsSchema,
+    "Tournaments played by a team while this person held a staff role on it (coach, analyst, manager, etc.), most recent first. W/L is the team's, on decided matches.",
+  ),
   notFound: true,
 });
 
@@ -571,7 +599,10 @@ registerRoute({
   summary: "Get the tournaments a player followed as team staff, resolved by name (V2)",
   tags: ["Players"],
   request: { params: nameParams, query: paginationQuerySchema },
-  response: jsonResponseSchema(ApiPaginatedStaffTournamentsSchema, "Same as /valorant/v2/players/{id}/staff-tournaments, for the first player whose handle starts with the given string."),
+  response: jsonResponseSchema(
+    ApiPaginatedStaffTournamentsSchema,
+    "Same as /valorant/v2/players/{id}/staff-tournaments, for the first player whose handle starts with the given string.",
+  ),
   notFound: true,
 });
 
@@ -601,7 +632,10 @@ registerRoute({
   summary: "Get a tournament's full profile (V2)",
   tags: ["Tournaments"],
   request: { params: idParams },
-  response: jsonResponseSchema(ApiTournamentFullResponseV2Schema, "The tournament plus its Liquipedia link, themed logos, stages (each with its own Liquipedia link) and entrants with their locked roster."),
+  response: jsonResponseSchema(
+    ApiTournamentFullResponseV2Schema,
+    "The tournament plus its Liquipedia link, themed logos, stages (each with its own Liquipedia link) and entrants with their locked roster.",
+  ),
   notFound: true,
 });
 
@@ -611,7 +645,10 @@ registerRoute({
   summary: "Search tournaments by name, full profile (V2)",
   tags: ["Tournaments"],
   request: { params: nameParams },
-  response: jsonResponseSchema(z.array(ApiTournamentFullResponseV2Schema), "Tournaments whose name starts with the given string, each with its full V2 profile."),
+  response: jsonResponseSchema(
+    z.array(ApiTournamentFullResponseV2Schema),
+    "Tournaments whose name starts with the given string, each with its full V2 profile.",
+  ),
 });
 
 registerRoute({
@@ -620,7 +657,10 @@ registerRoute({
   summary: "Get a tournament's match history (V2)",
   tags: ["Tournaments"],
   request: { params: idParams, query: tournamentMatchesFilterQuerySchema },
-  response: jsonResponseSchema(ApiPaginatedTeamMatchesSchema, "Paginated match history for the whole tournament, most recent first, each with its map vetoes in order."),
+  response: jsonResponseSchema(
+    ApiPaginatedTeamMatchesSchema,
+    "Paginated match history for the whole tournament, most recent first, each with its map vetoes in order.",
+  ),
   notFound: true,
 });
 
@@ -630,7 +670,10 @@ registerRoute({
   summary: "Get a tournament's match history, resolved by name (V2)",
   tags: ["Tournaments"],
   request: { params: nameParams, query: tournamentMatchesFilterQuerySchema },
-  response: jsonResponseSchema(ApiPaginatedTeamMatchesSchema, "Same as /valorant/v2/tournaments/{id}/matches, for the first tournament whose name starts with the given string."),
+  response: jsonResponseSchema(
+    ApiPaginatedTeamMatchesSchema,
+    "Same as /valorant/v2/tournaments/{id}/matches, for the first tournament whose name starts with the given string.",
+  ),
   notFound: true,
 });
 
@@ -640,7 +683,10 @@ registerRoute({
   summary: "Get a tournament's map pool stats (V2)",
   tags: ["Tournaments"],
   request: { params: idParams, query: tournamentScopeFilterQuerySchema },
-  response: jsonResponseSchema(z.array(ApiTournamentMapEntrySchema), "Times played and comps per map across the tournament, plus a team's own winrate on it when `team_id` is given."),
+  response: jsonResponseSchema(
+    z.array(ApiTournamentMapEntrySchema),
+    "Times played and comps per map across the tournament, plus a team's own winrate on it when `team_id` is given.",
+  ),
   notFound: true,
 });
 
@@ -650,7 +696,10 @@ registerRoute({
   summary: "Get a tournament's map pool stats, resolved by name (V2)",
   tags: ["Tournaments"],
   request: { params: nameParams, query: tournamentScopeFilterQuerySchema },
-  response: jsonResponseSchema(z.array(ApiTournamentMapEntrySchema), "Same as /valorant/v2/tournaments/{id}/maps, for the first tournament whose name starts with the given string."),
+  response: jsonResponseSchema(
+    z.array(ApiTournamentMapEntrySchema),
+    "Same as /valorant/v2/tournaments/{id}/maps, for the first tournament whose name starts with the given string.",
+  ),
   notFound: true,
 });
 
@@ -670,7 +719,10 @@ registerRoute({
   summary: "Get a tournament's per player stats, resolved by name (V2)",
   tags: ["Tournaments"],
   request: { params: nameParams, query: tournamentStatsFilterQuerySchema },
-  response: jsonResponseSchema(z.array(ApiTournamentStatsEntrySchema), "Same as /valorant/v2/tournaments/{id}/stats, for the first tournament whose name starts with the given string."),
+  response: jsonResponseSchema(
+    z.array(ApiTournamentStatsEntrySchema),
+    "Same as /valorant/v2/tournaments/{id}/stats, for the first tournament whose name starts with the given string.",
+  ),
   notFound: true,
 });
 
@@ -681,7 +733,10 @@ registerRoute({
   description: RATELIMIT_COST_10,
   tags: ["Organizations"],
   request: { params: idParams },
-  response: jsonResponseSchema(ApiOrganizationFullResponseV2Schema, "The organization plus its themed logos, members (current/former), stream channels, last 10 VODs and last 10 press articles."),
+  response: jsonResponseSchema(
+    ApiOrganizationFullResponseV2Schema,
+    "The organization plus its themed logos, members (current/former), stream channels, last 10 VODs and last 10 press articles.",
+  ),
   notFound: true,
 });
 
@@ -692,7 +747,10 @@ registerRoute({
   description: RATELIMIT_COST_10,
   tags: ["Organizations"],
   request: { params: nameParams },
-  response: jsonResponseSchema(z.array(ApiOrganizationFullResponseV2Schema), "Organizations whose name starts with the given string, each with its full V2 profile."),
+  response: jsonResponseSchema(
+    z.array(ApiOrganizationFullResponseV2Schema),
+    "Organizations whose name starts with the given string, each with its full V2 profile.",
+  ),
 });
 
 registerRoute({

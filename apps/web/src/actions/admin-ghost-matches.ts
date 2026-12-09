@@ -235,17 +235,29 @@ export async function createGhostMatch(game: GameSlug, input: GhostMatchInput): 
       .where(and(eq(stages.tournamentId, tournamentId), sql`lower(${stages.name}) = lower(${stageName})`))
       .limit(1);
     if (!stage) {
-      const [order] = await tx.select({ next: sql<number>`coalesce(max(${stages.sequenceOrder}), 0) + 1` }).from(stages).where(eq(stages.tournamentId, tournamentId));
-      [stage] = await tx.insert(stages).values({ tournamentId, name: stageName, sequenceOrder: Number(order?.next ?? 1) }).returning({ id: stages.id });
+      const [order] = await tx
+        .select({ next: sql<number>`coalesce(max(${stages.sequenceOrder}), 0) + 1` })
+        .from(stages)
+        .where(eq(stages.tournamentId, tournamentId));
+      [stage] = await tx
+        .insert(stages)
+        .values({ tournamentId, name: stageName, sequenceOrder: Number(order?.next ?? 1) })
+        .returning({ id: stages.id });
     }
 
     let [container] = await tx.select({ id: stageContainers.id }).from(stageContainers).where(eq(stageContainers.stageId, stage!.id)).limit(1);
     if (!container) {
-      [container] = await tx.insert(stageContainers).values({ stageId: stage!.id, name: stageName, containerType: "bracket" }).returning({ id: stageContainers.id });
+      [container] = await tx
+        .insert(stageContainers)
+        .values({ stageId: stage!.id, name: stageName, containerType: "bracket" })
+        .returning({ id: stageContainers.id });
     }
 
     if (!opponentTeam) {
-      const [row] = await tx.insert(teams).values({ name: opponentTeamName, isGhost: true, isActive: true, socials: {}, tags: [] }).returning({ id: teams.id, name: teams.name });
+      const [row] = await tx
+        .insert(teams)
+        .values({ name: opponentTeamName, isGhost: true, isActive: true, socials: {}, tags: [] })
+        .returning({ id: teams.id, name: teams.name });
       opponentTeam = row!;
     }
 
@@ -291,17 +303,41 @@ export type PromoteGhostResult = { ok: true } | { ok: false; error: "notFound" }
 export async function promoteGhostTeam(game: GameSlug, teamId: number): Promise<PromoteGhostResult> {
   const { teams } = gameTables(game);
   const { userId: actorUserId } = await requireActorPermission(PERMISSIONS.teamsEdit, game);
-  const updated = await db.update(teams).set({ isGhost: false }).where(and(eq(teams.id, teamId), eq(teams.isGhost, true))).returning({ id: teams.id });
+  const updated = await db
+    .update(teams)
+    .set({ isGhost: false })
+    .where(and(eq(teams.id, teamId), eq(teams.isGhost, true)))
+    .returning({ id: teams.id });
   if (!updated.length) return { ok: false, error: "notFound" };
-  await logActivity({ game, subject: "team", subjectId: teamId, event: "updated", description: `Promoted ghost team #${teamId} to a public team`, actorUserId, changes: { isGhost: { old: true, new: false } } });
+  await logActivity({
+    game,
+    subject: "team",
+    subjectId: teamId,
+    event: "updated",
+    description: `Promoted ghost team #${teamId} to a public team`,
+    actorUserId,
+    changes: { isGhost: { old: true, new: false } },
+  });
   return { ok: true };
 }
 
 export async function promoteGhostPlayer(game: GameSlug, personId: number): Promise<PromoteGhostResult> {
   const { personProfiles } = gameTables(game);
   const { userId: actorUserId } = await requireActorPermission(PERMISSIONS.playersEdit, game);
-  const updated = await db.update(personProfiles).set({ isGhost: false }).where(and(eq(personProfiles.personId, personId), eq(personProfiles.isGhost, true))).returning({ id: personProfiles.personId });
+  const updated = await db
+    .update(personProfiles)
+    .set({ isGhost: false })
+    .where(and(eq(personProfiles.personId, personId), eq(personProfiles.isGhost, true)))
+    .returning({ id: personProfiles.personId });
   if (!updated.length) return { ok: false, error: "notFound" };
-  await logActivity({ game, subject: "player", subjectId: personId, event: "updated", description: `Promoted ghost player #${personId} to a public player`, actorUserId, changes: { isGhost: { old: true, new: false } } });
+  await logActivity({
+    game,
+    subject: "player",
+    subjectId: personId,
+    event: "updated",
+    description: `Promoted ghost player #${personId} to a public player`,
+    actorUserId,
+    changes: { isGhost: { old: true, new: false } },
+  });
   return { ok: true };
 }

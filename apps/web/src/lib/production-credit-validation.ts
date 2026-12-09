@@ -72,7 +72,8 @@ export function validateProductionCreditInput(input: ProductionCreditInput): Val
   if (!input.personId) fieldErrors.person = "required";
   if (input.targets.length === 0) fieldErrors.targets = "targetsRequired";
   else if (input.targets.length > MAX_PRODUCTION_CREDIT_TARGETS) fieldErrors.targets = "tooManyTargets";
-  else if (input.targets.some((t) => !["tournament", "match", "map"].includes(t.scope) || !Number.isInteger(t.id) || t.id <= 0)) fieldErrors.targets = "invalidTarget";
+  else if (input.targets.some((t) => !["tournament", "match", "map"].includes(t.scope) || !Number.isInteger(t.id) || t.id <= 0))
+    fieldErrors.targets = "invalidTarget";
 
   return { fieldErrors, role, titleOverride };
 }

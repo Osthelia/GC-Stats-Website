@@ -16,10 +16,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DateTimeInput } from "@/components/ui/datetime-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { EntrantSelect } from "@/components/admin/entrant-select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { FormField } from "@/components/admin/form-field";
-import { updateMatchDetails, reportMatchResult, reportDoubleForfeit, saveMatchLiveScore, type MatchDetailsFieldErrors, type ReportResultFieldErrors } from "@/actions/admin-matches";
+import {
+  updateMatchDetails,
+  reportMatchResult,
+  reportDoubleForfeit,
+  saveMatchLiveScore,
+  type MatchDetailsFieldErrors,
+  type ReportResultFieldErrors,
+} from "@/actions/admin-matches";
 import { matchStatusBadgeClass } from "@/lib/status-colors";
 import type { AdminMatchDetail } from "@/lib/admin-matches";
 import { useGame } from "@/lib/use-game";
@@ -39,15 +47,7 @@ type StatusValue = (typeof STATUS_VALUES)[number] | "completed";
  * the same `resolveMatch` (Phase 2) used everywhere else so bracket
  * auto-progression still fires.
  */
-export function MatchForm({
-  match,
-  entrants,
-  canManage,
-}: {
-  match: AdminMatchDetail;
-  entrants: { id: number; displayName: string }[];
-  canManage: boolean;
-}) {
+export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDetail; entrants: { id: number; displayName: string }[]; canManage: boolean }) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.matches");
   const router = useRouter();
@@ -145,8 +145,6 @@ export function MatchForm({
     });
   }
 
-  const entrantItems: Record<string, string> = { [ENTRANT_NONE]: t("entrantNone"), ...Object.fromEntries(entrants.map((e) => [String(e.id), e.displayName])) };
-
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between space-y-0">
@@ -165,38 +163,34 @@ export function MatchForm({
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <FormField label={t("fieldEntrantA")} htmlFor="m-entrant-a" error={detailsErr("entrantAId")}>
-            <Select items={entrantItems} value={entrantAId} onValueChange={(v) => v && setEntrantAId(v)}>
-              <SelectTrigger id="m-entrant-a" className="w-full" disabled={locked || !canManage}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ENTRANT_NONE}>{t("entrantNone")}</SelectItem>
-                {entrants.map((e) => (
-                  <SelectItem key={e.id} value={String(e.id)}>
-                    {e.displayName}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <EntrantSelect
+              id="m-entrant-a"
+              value={entrantAId === ENTRANT_NONE ? null : Number(entrantAId)}
+              entrants={entrants}
+              onChange={(id) => setEntrantAId(id === null ? ENTRANT_NONE : String(id))}
+              noneLabel={t("entrantNone")}
+              disabled={locked || !canManage}
+              invalid={!!detailsErr("entrantAId")}
+            />
           </FormField>
           <FormField label={t("fieldEntrantB")} htmlFor="m-entrant-b" error={detailsErr("entrantBId")}>
-            <Select items={entrantItems} value={entrantBId} onValueChange={(v) => v && setEntrantBId(v)}>
-              <SelectTrigger id="m-entrant-b" className="w-full" disabled={locked || !canManage}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ENTRANT_NONE}>{t("entrantNone")}</SelectItem>
-                {entrants.map((e) => (
-                  <SelectItem key={e.id} value={String(e.id)}>
-                    {e.displayName}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <EntrantSelect
+              id="m-entrant-b"
+              value={entrantBId === ENTRANT_NONE ? null : Number(entrantBId)}
+              entrants={entrants}
+              onChange={(id) => setEntrantBId(id === null ? ENTRANT_NONE : String(id))}
+              noneLabel={t("entrantNone")}
+              disabled={locked || !canManage}
+              invalid={!!detailsErr("entrantBId")}
+            />
           </FormField>
 
           <FormField label={t("fieldStatus")} htmlFor="m-status" required error={detailsErr("status")}>
-            <Select items={Object.fromEntries(statusOptions.map((v) => [v, t(`status.${v}`)]))} value={status} onValueChange={(v) => v && setStatus(v as StatusValue)}>
+            <Select
+              items={Object.fromEntries(statusOptions.map((v) => [v, t(`status.${v}`)]))}
+              value={status}
+              onValueChange={(v) => v && setStatus(v as StatusValue)}
+            >
               <SelectTrigger id="m-status" className="w-full" disabled={!canManage}>
                 <SelectValue />
               </SelectTrigger>
@@ -225,21 +219,50 @@ export function MatchForm({
           </FormField>
 
           <FormField label={t("fieldScoreA")} htmlFor="m-score-a" error={resultErr("score")}>
-            <Input id="m-score-a" type="number" min={-1} value={scoreA} onChange={(e) => setScoreA(e.target.value)} disabled={scoresDisabled} aria-invalid={!!resultErrors.score} />
+            <Input
+              id="m-score-a"
+              type="number"
+              min={-1}
+              value={scoreA}
+              onChange={(e) => setScoreA(e.target.value)}
+              disabled={scoresDisabled}
+              aria-invalid={!!resultErrors.score}
+            />
           </FormField>
           <FormField label={t("fieldScoreB")} htmlFor="m-score-b" error={resultErr("score")}>
-            <Input id="m-score-b" type="number" min={-1} value={scoreB} onChange={(e) => setScoreB(e.target.value)} disabled={scoresDisabled} aria-invalid={!!resultErrors.score} />
+            <Input
+              id="m-score-b"
+              type="number"
+              min={-1}
+              value={scoreB}
+              onChange={(e) => setScoreB(e.target.value)}
+              disabled={scoresDisabled}
+              aria-invalid={!!resultErrors.score}
+            />
           </FormField>
           <p className="-mt-2 text-xs text-muted-foreground md:col-span-2">{!bothEntrantsSet ? t("resultNeedsBothEntrants") : t("scoreForfeitHint")}</p>
 
           <div className="md:col-span-2">
             <FormField label={t("fieldScheduledAt")} htmlFor="m-scheduled-at" error={detailsErr("scheduledAt")}>
-              <DateTimeInput id="m-scheduled-at" value={scheduledAt} onChange={setScheduledAt} disabled={!canManage} aria-invalid={!!detailsErrors.scheduledAt} />
+              <DateTimeInput
+                id="m-scheduled-at"
+                value={scheduledAt}
+                onChange={setScheduledAt}
+                disabled={!canManage}
+                aria-invalid={!!detailsErrors.scheduledAt}
+              />
             </FormField>
           </div>
 
           <FormField label={t("fieldPatch")} htmlFor="m-patch" error={detailsErr("patch")}>
-            <Input id="m-patch" placeholder="9.03" value={patch} onChange={(e) => setPatch(e.target.value)} disabled={!canManage} aria-invalid={!!detailsErrors.patch} />
+            <Input
+              id="m-patch"
+              placeholder="9.03"
+              value={patch}
+              onChange={(e) => setPatch(e.target.value)}
+              disabled={!canManage}
+              aria-invalid={!!detailsErrors.patch}
+            />
           </FormField>
           <FormField label={t("fieldLabel")} htmlFor="m-label" error={detailsErr("label")}>
             <Input id="m-label" value={label} onChange={(e) => setLabel(e.target.value)} disabled={!canManage} aria-invalid={!!detailsErrors.label} />

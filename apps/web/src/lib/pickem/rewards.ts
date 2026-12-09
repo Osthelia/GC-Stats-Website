@@ -32,7 +32,11 @@ export async function ensureStageRewardsComputed(game: GameSlug, stageId: number
   const [stage] = await db.select({ id: stages.id, status: stages.status }).from(stages).where(eq(stages.id, stageId)).limit(1);
   if (!stage || stage.status !== "completed") return;
 
-  const [settings] = await db.select({ enabled: pickemStageSettings.enabled, groupPickMode: pickemStageSettings.groupPickMode }).from(pickemStageSettings).where(eq(pickemStageSettings.stageId, stageId)).limit(1);
+  const [settings] = await db
+    .select({ enabled: pickemStageSettings.enabled, groupPickMode: pickemStageSettings.groupPickMode })
+    .from(pickemStageSettings)
+    .where(eq(pickemStageSettings.stageId, stageId))
+    .limit(1);
   if (!settings?.enabled) return;
 
   const [existing] = await db.select({ id: pickemRewards.id }).from(pickemRewards).where(eq(pickemRewards.stageId, stageId)).limit(1);
@@ -44,7 +48,9 @@ export async function ensureStageRewardsComputed(game: GameSlug, stageId: number
   // Matches mode: every group match is a match pick, there are no standings to rank.
   const matchesMode = settings.groupPickMode === "matches";
   const pickedContainerTypes = new Set(matchesMode ? ["bracket", "group"] : ["bracket"]);
-  const totalPickableMatches = editorData.matches.filter((m) => pickedContainerTypes.has(editorData.containers.find((c) => c.id === m.containerId)?.containerType ?? "")).length;
+  const totalPickableMatches = editorData.matches.filter((m) =>
+    pickedContainerTypes.has(editorData.containers.find((c) => c.id === m.containerId)?.containerType ?? ""),
+  ).length;
   const groupContainerIds = matchesMode ? [] : editorData.containers.filter((c) => c.containerType === "group").map((c) => c.id);
   const totalStandingEntrants = groupContainerIds.length
     ? (await db.select({ containerId: groupEntries.containerId }).from(groupEntries).where(inArray(groupEntries.containerId, groupContainerIds))).length
@@ -79,20 +85,37 @@ export async function ensureStageRewardsComputed(game: GameSlug, stageId: number
 }
 
 /** Self-contained rewards for display OUTSIDE a stage's own page (e.g. a user's public profile) — each row carries the tournament/phase name it was earned for, since that context isn't implicit there. */
-export type UserRewardRow = { kind: "top1pct" | "top5pct" | "perfect"; tournamentId: number; tournamentName: string; tournamentHref: string; stageName: string; awardedAt: string };
+export type UserRewardRow = {
+  kind: "top1pct" | "top5pct" | "perfect";
+  tournamentId: number;
+  tournamentName: string;
+  tournamentHref: string;
+  stageName: string;
+  awardedAt: string;
+};
 
 export async function getUserRewards(userId: string): Promise<UserRewardRow[]> {
   const perGame = await Promise.all(
     publicGames().map(async (game) => {
       const { pickemRewards, stages, tournaments } = gameTables(game);
       const rows = await db
-        .select({ kind: pickemRewards.kind, awardedAt: pickemRewards.awardedAt, stageName: stages.name, tournamentId: tournaments.id, tournamentName: tournaments.name })
+        .select({
+          kind: pickemRewards.kind,
+          awardedAt: pickemRewards.awardedAt,
+          stageName: stages.name,
+          tournamentId: tournaments.id,
+          tournamentName: tournaments.name,
+        })
         .from(pickemRewards)
         .innerJoin(stages, eq(stages.id, pickemRewards.stageId))
         .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
         .where(eq(pickemRewards.userId, userId));
-      return rows.map((r) => ({ ...r, awardedAt: r.awardedAt.toISOString(), tournamentHref: `/${game}/tournaments/${r.tournamentId}/${slugify(r.tournamentName)}` }));
-    })
+      return rows.map((r) => ({
+        ...r,
+        awardedAt: r.awardedAt.toISOString(),
+        tournamentHref: `/${game}/tournaments/${r.tournamentId}/${slugify(r.tournamentName)}`,
+      }));
+    }),
   );
   return perGame.flat().sort((a, b) => b.awardedAt.localeCompare(a.awardedAt));
 }

@@ -64,7 +64,9 @@ export function CountrySelect({
   }, []);
 
   const filtered = query
-    ? countries.filter((c) => (countryName(c.code, locale) ?? c.code).toLowerCase().includes(query.toLowerCase()) || c.code.toLowerCase().includes(query.toLowerCase()))
+    ? countries.filter(
+        (c) => (countryName(c.code, locale) ?? c.code).toLowerCase().includes(query.toLowerCase()) || c.code.toLowerCase().includes(query.toLowerCase()),
+      )
     : countries;
 
   const selectedLabel = countryName(value || null, locale);
@@ -81,7 +83,7 @@ export function CountrySelect({
         className={cn(
           "flex h-8 w-full items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent px-2.5 py-1 text-left text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
           "aria-[invalid]:border-destructive aria-[invalid]:ring-3 aria-[invalid]:ring-destructive/20 dark:bg-input/30",
-          "disabled:cursor-not-allowed disabled:opacity-50"
+          "disabled:cursor-not-allowed disabled:opacity-50",
         )}
       >
         <span className="flex min-w-0 items-center gap-2">
@@ -126,12 +128,12 @@ export function CountrySelect({
                   }}
                   className={cn(
                     "flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent hover:text-accent-foreground",
-                    value === c.code && "bg-accent/60"
+                    value === c.code && "bg-accent/60",
                   )}
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <CountryFlag code={c.code} className="size-3.5" />
-                    <span className="truncate">{(countryName(c.code, locale) ?? c.code)}</span>
+                    <span className="truncate">{countryName(c.code, locale) ?? c.code}</span>
                   </span>
                   <span className="shrink-0 text-xs text-muted-foreground">{c.code}</span>
                 </button>
@@ -139,7 +141,7 @@ export function CountrySelect({
               {filtered.length === 0 && <p className="px-2 py-1.5 text-sm text-muted-foreground">—</p>}
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </>
   );

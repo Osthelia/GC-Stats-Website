@@ -47,7 +47,7 @@ export function computeVirtualBracket(
   edges: EditorEdge[],
   predictedWinners: ReadonlyMap<number, number>,
   predictedGroupRank: (containerId: number, rank: number) => number | null,
-  { guessOnly = false }: { guessOnly?: boolean } = {}
+  { guessOnly = false }: { guessOnly?: boolean } = {},
 ): Map<number, VirtualMatch> {
   const winners = new Map(predictedWinners);
   const matchById = new Map(bracketMatches.map((m) => [m.id, m]));
@@ -124,7 +124,7 @@ export function computeVirtualBracket(
 function topologicalOrder(
   matches: EditorMatch[],
   incomingByMatch: Map<number, Partial<Record<"a" | "b", EditorEdge>>>,
-  outgoingByFromMatch: Map<number, EditorEdge[]>
+  outgoingByFromMatch: Map<number, EditorEdge[]>,
 ): EditorMatch[] {
   const matchById = new Map(matches.map((m) => [m.id, m]));
   const remainingIncoming = new Map<number, number>();

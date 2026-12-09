@@ -37,7 +37,11 @@ export type LeagueScoreRow = {
 
 /** The champion icon of each name, from any game it was played in: the averages only know the name. */
 export function championIconMap(games: LeagueMatchGame[]): Map<string, string | null> {
-  return new Map(games.flatMap((game) => game.players).flatMap((player): [string, string | null][] => (player.championName === null ? [] : [[player.championName, player.championIconUrl]])));
+  return new Map(
+    games
+      .flatMap((game) => game.players)
+      .flatMap((player): [string, string | null][] => (player.championName === null ? [] : [[player.championName, player.championIconUrl]])),
+  );
 }
 
 export function gameScoreRows(game: LeagueMatchGame, entrantId: number | null): LeagueScoreRow[] {

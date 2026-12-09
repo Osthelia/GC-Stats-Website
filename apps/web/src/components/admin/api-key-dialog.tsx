@@ -169,7 +169,14 @@ export function ApiKeyDialog({
             <Input id="ak-client-name" value={form.clientName} onChange={(e) => set("clientName", e.target.value)} aria-invalid={!!fieldErrors.clientName} />
           </FormField>
           <FormField label={t("fieldRateLimit")} htmlFor="ak-rate-limit" error={err("rateLimit")} hint={t("fieldRateLimitHint")}>
-            <Input id="ak-rate-limit" type="number" min="1" value={form.rateLimit} onChange={(e) => set("rateLimit", e.target.value)} aria-invalid={!!fieldErrors.rateLimit} />
+            <Input
+              id="ak-rate-limit"
+              type="number"
+              min="1"
+              value={form.rateLimit}
+              onChange={(e) => set("rateLimit", e.target.value)}
+              aria-invalid={!!fieldErrors.rateLimit}
+            />
           </FormField>
         </div>
 

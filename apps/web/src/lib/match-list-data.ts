@@ -10,17 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import {
-  and,
-  eq,
-  gte,
-  lt,
-  inArray,
-  isNotNull,
-  sql,
-  type SQL,
-  type AnyColumn,
-} from "drizzle-orm";
+import { and, eq, gte, lt, inArray, isNotNull, sql, type SQL, type AnyColumn } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { unstable_cache } from "next/cache";
 import { db } from "@gc-stats/db/client";
@@ -58,9 +48,7 @@ const FALLBACK_RESULTS_LIMIT = 30;
 
 // TBD matches have no scheduled date: always last, whatever the direction.
 function orderNullsLast(column: AnyColumn, direction: SortDirection): SQL {
-  return direction === "asc"
-    ? sql`${column} asc nulls last`
-    : sql`${column} desc nulls last`;
+  return direction === "asc" ? sql`${column} asc nulls last` : sql`${column} desc nulls last`;
 }
 
 type RawMatchRow = {
@@ -93,22 +81,22 @@ function entrantB(game: GameSlug) {
 function listColumns(game: GameSlug) {
   const { matches, tournaments } = gameTables(game);
   return {
-  id: matches.id,
-  status: matches.status,
-  scheduledAt: matches.scheduledAt,
-  bestOf: matches.bestOf,
-  label: matches.label,
-  scoreA: matches.scoreA,
-  scoreB: matches.scoreB,
-  entrantAId: matches.entrantAId,
-  entrantBId: matches.entrantBId,
-  aDisplayName: entrantA(game).displayName,
-  aTeamId: entrantA(game).teamId,
-  bDisplayName: entrantB(game).displayName,
-  bTeamId: entrantB(game).teamId,
-  region: tournaments.region,
-  tournamentName: tournaments.name,
-};
+    id: matches.id,
+    status: matches.status,
+    scheduledAt: matches.scheduledAt,
+    bestOf: matches.bestOf,
+    label: matches.label,
+    scoreA: matches.scoreA,
+    scoreB: matches.scoreB,
+    entrantAId: matches.entrantAId,
+    entrantBId: matches.entrantBId,
+    aDisplayName: entrantA(game).displayName,
+    aTeamId: entrantA(game).teamId,
+    bDisplayName: entrantB(game).displayName,
+    bTeamId: entrantB(game).teamId,
+    region: tournaments.region,
+    tournamentName: tournaments.name,
+  };
 }
 
 // Both entrants are required to render a row, so inner joins drop nothing the list would show.
@@ -127,7 +115,7 @@ function selectListRows(game: GameSlug) {
 // Region/category options, invalidated with the tournament facets.
 const getMatchFacets = unstable_cache(
   async (game: GameSlug): Promise<{ regions: string[]; categories: string[] }> => {
-        const { tournaments } = gameTables(game);
+    const { tournaments } = gameTables(game);
     const [regionRows, categoryRows] = await Promise.all([
       db
         .selectDistinct({ region: tournaments.region })
@@ -155,9 +143,8 @@ const getMatchFacets = unstable_cache(
 
 async function enrichMatchRows(game: GameSlug, rows: RawMatchRow[]): Promise<HomeMatch[]> {
   const resolver = await buildTeamDisplayResolver(
-    game, rows
-      .flatMap((r) => [r.aTeamId, r.bTeamId])
-      .filter((id): id is number => id != null),
+    game,
+    rows.flatMap((r) => [r.aTeamId, r.bTeamId]).filter((id): id is number => id != null),
   );
   const side = (teamId: number | null, displayName: string, at: Date) => {
     if (teamId == null) {
@@ -179,21 +166,8 @@ async function enrichMatchRows(game: GameSlug, rows: RawMatchRow[]): Promise<Hom
     const a = side(m.aTeamId, m.aDisplayName, at);
     const b = side(m.bTeamId, m.bDisplayName, at);
 
-    const status: HomeMatch["status"] =
-      m.status === "live"
-        ? "live"
-        : m.status === "completed"
-          ? "finished"
-          : "upcoming";
-    const leader =
-      status === "upcoming" ||
-      m.scoreA == null ||
-      m.scoreB == null ||
-      m.scoreA === m.scoreB
-        ? null
-        : m.scoreA > m.scoreB
-          ? "a"
-          : "b";
+    const status: HomeMatch["status"] = m.status === "live" ? "live" : m.status === "completed" ? "finished" : "upcoming";
+    const leader = status === "upcoming" || m.scoreA == null || m.scoreB == null || m.scoreA === m.scoreB ? null : m.scoreA > m.scoreB ? "a" : "b";
 
     homeMatches.push({
       id: m.id,
@@ -220,16 +194,19 @@ async function enrichMatchRows(game: GameSlug, rows: RawMatchRow[]): Promise<Hom
   return homeMatches;
 }
 
-export async function listPublicMatches(game: GameSlug, opts: {
-  status: MatchListStatus;
-  region: string;
-  category: string;
-  dateFrom: string;
-  dateTo: string;
-  sort: MatchListSort;
-  direction: SortDirection;
-  page: number;
-}): Promise<{
+export async function listPublicMatches(
+  game: GameSlug,
+  opts: {
+    status: MatchListStatus;
+    region: string;
+    category: string;
+    dateFrom: string;
+    dateTo: string;
+    sort: MatchListSort;
+    direction: SortDirection;
+    page: number;
+  },
+): Promise<{
   rows: HomeMatch[];
   total: number;
   regions: string[];
@@ -243,22 +220,14 @@ export async function listPublicMatches(game: GameSlug, opts: {
   // Filters that narrow the counted set regardless of the status tab itself
   // (so switching status tabs never resets the region/category/date the user picked).
   // Matches without both entrants can't be rendered, filtered in SQL so counts and pages stay accurate.
-  const baseConditions: SQL[] = [
-    isNotNull(matches.entrantAId),
-    isNotNull(matches.entrantBId),
-    visibleTournament(game),
-  ];
+  const baseConditions: SQL[] = [isNotNull(matches.entrantAId), isNotNull(matches.entrantBId), visibleTournament(game)];
   if (opts.region) baseConditions.push(eq(tournaments.region, opts.region));
-  if (opts.category)
-    baseConditions.push(eq(tournaments.category, opts.category));
+  if (opts.category) baseConditions.push(eq(tournaments.category, opts.category));
   // Filters on the match's own scheduled date (not the tournament's start/end
   // date) — a tournament can span weeks, but a match falls on exactly one day.
   // `dateTo` is inclusive of the whole day, hence `< dateTo + 1 day` rather
   // than `<= dateTo` (scheduledAt carries a time-of-day component).
-  if (opts.dateFrom && DATE_RE.test(opts.dateFrom))
-    baseConditions.push(
-      gte(matches.scheduledAt, new Date(`${opts.dateFrom}T00:00:00.000Z`)),
-    );
+  if (opts.dateFrom && DATE_RE.test(opts.dateFrom)) baseConditions.push(gte(matches.scheduledAt, new Date(`${opts.dateFrom}T00:00:00.000Z`)));
   if (opts.dateTo && DATE_RE.test(opts.dateTo)) {
     const upperBound = new Date(`${opts.dateTo}T00:00:00.000Z`);
     upperBound.setUTCDate(upperBound.getUTCDate() + 1);
@@ -267,16 +236,12 @@ export async function listPublicMatches(game: GameSlug, opts: {
   const baseWhere = and(...baseConditions);
 
   const conditions: SQL[] = [...baseConditions];
-  if (opts.status !== "all")
-    conditions.push(inArray(matches.status, STATUS_TO_DB[opts.status]));
+  if (opts.status !== "all") conditions.push(inArray(matches.status, STATUS_TO_DB[opts.status]));
   const where = and(...conditions);
 
   const orderBys =
     opts.sort === "tournament"
-      ? [
-          orderNullsLast(tournaments.name, opts.direction),
-          orderNullsLast(matches.scheduledAt, opts.direction),
-        ]
+      ? [orderNullsLast(tournaments.name, opts.direction), orderNullsLast(matches.scheduledAt, opts.direction)]
       : [orderNullsLast(matches.scheduledAt, opts.direction)];
 
   const selectPage = (page: number) =>
@@ -286,19 +251,18 @@ export async function listPublicMatches(game: GameSlug, opts: {
       .limit(PAGE_SIZE)
       .offset((page - 1) * PAGE_SIZE);
 
-  const [requestedRows, facets, statusCountRows] =
-    await Promise.all([
-      selectPage(opts.page),
-      getMatchFacets(game),
-      db
-        .select({ status: matches.status, count: sql<number>`count(*)` })
-        .from(matches)
-        .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
-        .innerJoin(stages, eq(stages.id, stageContainers.stageId))
-        .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
-        .where(baseWhere)
-        .groupBy(matches.status),
-    ]);
+  const [requestedRows, facets, statusCountRows] = await Promise.all([
+    selectPage(opts.page),
+    getMatchFacets(game),
+    db
+      .select({ status: matches.status, count: sql<number>`count(*)` })
+      .from(matches)
+      .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
+      .innerJoin(stages, eq(stages.id, stageContainers.stageId))
+      .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
+      .where(baseWhere)
+      .groupBy(matches.status),
+  ]);
 
   const statusCounts: Record<MatchListStatus, number> = {
     all: 0,

@@ -139,7 +139,7 @@ export default async function DashboardAuthorArticlePage({ params }: { params: P
                           ))}
                         </div>
                       </div>
-                    )
+                    ),
                 )}
               </CardContent>
             </Card>

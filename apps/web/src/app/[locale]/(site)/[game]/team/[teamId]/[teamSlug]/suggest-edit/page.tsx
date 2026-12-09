@@ -57,7 +57,6 @@ export default async function TeamSuggestEditPage({ params }: { params: Promise<
     db.select({ isActive: teams.isActive }).from(teams).where(eq(teams.id, id)).limit(1),
   ]);
 
-
   const membershipEntries: MembershipEntryView[] = [
     ...roster.current.map((m) => ({
       membershipId: m.membershipId,

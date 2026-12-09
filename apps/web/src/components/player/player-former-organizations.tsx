@@ -34,7 +34,9 @@ export async function PlayerFormerOrganizations({ organizations, pronouns }: { o
               <OrgBadge name={org.name} logoUrl={org.logoUrl} logoUrlLight={org.logoUrlLight} size={30} />
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="truncate text-[13.5px] font-semibold text-neutral-100">{org.name}</span>
-                <span className="font-mono text-[9.5px] tracking-widest text-neutral-500 uppercase">{tRoles.has(org.role) ? tRoles(org.role, { pronouns: pronouns ?? 2 }) : org.role}</span>
+                <span className="font-mono text-[9.5px] tracking-widest text-neutral-500 uppercase">
+                  {tRoles.has(org.role) ? tRoles(org.role, { pronouns: pronouns ?? 2 }) : org.role}
+                </span>
               </span>
               <span className="font-mono text-[10.5px] text-neutral-600">
                 {displayMonthYear(org.since, t("unknownDate"))} → {displayMonthYear(org.until, t("unknownDate"))}

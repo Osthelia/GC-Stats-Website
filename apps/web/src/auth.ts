@@ -110,7 +110,14 @@ const providers: Provider[] = [
 
       // Throttled attempts are not logged, so a flood can't fill the table.
       const logFailure = (userId: string | null, reason: string) =>
-        logQuietly({ userId, actorUserId: null, event: "login_failed", description: `Failed login attempt for ${email}`, ip, properties: { method: "credentials", email, reason } });
+        logQuietly({
+          userId,
+          actorUserId: null,
+          event: "login_failed",
+          description: `Failed login attempt for ${email}`,
+          ip,
+          properties: { method: "credentials", email, reason },
+        });
 
       const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
       const valid = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_PASSWORD_HASH);
@@ -233,9 +240,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               id_token: account.id_token,
               session_state: typeof account.session_state === "string" ? account.session_state : undefined,
             });
-            await logQuietly({ userId: activeUserId, event: "updated", description: `Linked ${account.provider} account`, properties: { section: "linkedAccount", provider: account.provider } });
+            await logQuietly({
+              userId: activeUserId,
+              event: "updated",
+              description: `Linked ${account.provider} account`,
+              properties: { section: "linkedAccount", provider: account.provider },
+            });
           } else {
-            await syncProviderUsername(account.provider, account.providerAccountId, profile).catch((error) => console.error("[auth] provider username sync failed (%s)", account.provider, error));
+            await syncProviderUsername(account.provider, account.providerAccountId, profile).catch((error) =>
+              console.error("[auth] provider username sync failed (%s)", account.provider, error),
+            );
           }
           await markEmailVerifiedFromProvider(activeUserId, account.provider, profile);
           return `/settings/account?linked=${account.provider}`;
@@ -320,7 +334,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (account) {
           await markEmailVerifiedFromProvider(user.id, account.provider, profile);
           // The account row is only guaranteed to exist here, after the adapter linked it.
-          await syncProviderUsername(account.provider, account.providerAccountId, profile).catch((error) => console.error("[auth] provider username sync failed (%s)", account.provider, error));
+          await syncProviderUsername(account.provider, account.providerAccountId, profile).catch((error) =>
+            console.error("[auth] provider username sync failed (%s)", account.provider, error),
+          );
         }
         const method = account?.provider ?? "credentials";
         await logQuietly({ userId: user.id, event: "login", description: `Logged in with ${method}`, properties: { method } });

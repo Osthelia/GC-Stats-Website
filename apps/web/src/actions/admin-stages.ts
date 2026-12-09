@@ -90,7 +90,11 @@ export async function updateStage(game: GameSlug, id: number, tournamentId: numb
   const { stages } = gameTables(game);
   await requireTournamentsActor(game);
 
-  const [existingRow] = await db.select({ id: stages.id }).from(stages).where(and(eq(stages.id, id), eq(stages.tournamentId, tournamentId))).limit(1);
+  const [existingRow] = await db
+    .select({ id: stages.id })
+    .from(stages)
+    .where(and(eq(stages.id, id), eq(stages.tournamentId, tournamentId)))
+    .limit(1);
   if (!existingRow) return { ok: false, fieldErrors: { name: "notFound" } };
 
   const fieldErrors = validateStage(input);
@@ -132,7 +136,11 @@ export async function deleteStage(game: GameSlug, id: number, tournamentId: numb
   const { stages } = gameTables(game);
   await requireTournamentsActor(game);
 
-  const [existing] = await db.select({ id: stages.id }).from(stages).where(and(eq(stages.id, id), eq(stages.tournamentId, tournamentId))).limit(1);
+  const [existing] = await db
+    .select({ id: stages.id })
+    .from(stages)
+    .where(and(eq(stages.id, id), eq(stages.tournamentId, tournamentId)))
+    .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
   try {

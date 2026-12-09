@@ -65,7 +65,15 @@ type FormState = {
   filterOfficial: WebhookOfficialFilter;
 };
 
-const EMPTY_FORM: FormState = { kind: "standard", url: "", description: "", events: [...WEBHOOK_EVENTS], filterRegions: [], filterTeams: [], filterOfficial: "all" };
+const EMPTY_FORM: FormState = {
+  kind: "standard",
+  url: "",
+  description: "",
+  events: [...WEBHOOK_EVENTS],
+  filterRegions: [],
+  filterTeams: [],
+  filterOfficial: "all",
+};
 
 const DELIVERY_STATUS_CLASS: Record<string, string> = {
   success: "bg-emerald-500/15 text-emerald-500",
@@ -111,7 +119,15 @@ function EndpointDialog({
   const [isPending, startTransition] = useTransition();
   const [form, setForm] = useState<FormState>(
     editing
-      ? { kind: editing.kind, url: editing.url, description: editing.description ?? "", events: editing.events, filterRegions: editing.filterRegions, filterTeams: editing.filterTeams, filterOfficial: editing.filterOfficial }
+      ? {
+          kind: editing.kind,
+          url: editing.url,
+          description: editing.description ?? "",
+          events: editing.events,
+          filterRegions: editing.filterRegions,
+          filterTeams: editing.filterTeams,
+          filterOfficial: editing.filterOfficial,
+        }
       : EMPTY_FORM,
   );
   const [fieldErrors, setFieldErrors] = useState<WebhookFieldErrors>({});
@@ -181,27 +197,43 @@ function EndpointDialog({
           </FormField>
 
           <FormField label={t("url")} htmlFor="wh-url" required error={err("url")} hint={discord ? t("urlHintDiscord") : t("urlHint")}>
-            <Input id="wh-url" value={form.url} onChange={(e) => set("url", e.target.value)} placeholder={discord ? "https://discord.com/api/webhooks/..." : "https://example.com/webhooks/gcs"} maxLength={WEBHOOK_LIMITS.urlMaxLength} aria-invalid={!!fieldErrors.url} />
+            <Input
+              id="wh-url"
+              value={form.url}
+              onChange={(e) => set("url", e.target.value)}
+              placeholder={discord ? "https://discord.com/api/webhooks/..." : "https://example.com/webhooks/gcs"}
+              maxLength={WEBHOOK_LIMITS.urlMaxLength}
+              aria-invalid={!!fieldErrors.url}
+            />
           </FormField>
 
           <FormField label={t("descriptionLabel")} htmlFor="wh-description" error={err("description")}>
-            <Input id="wh-description" value={form.description} onChange={(e) => set("description", e.target.value)} maxLength={WEBHOOK_LIMITS.descriptionMaxLength} aria-invalid={!!fieldErrors.description} />
+            <Input
+              id="wh-description"
+              value={form.description}
+              onChange={(e) => set("description", e.target.value)}
+              maxLength={WEBHOOK_LIMITS.descriptionMaxLength}
+              aria-invalid={!!fieldErrors.description}
+            />
           </FormField>
 
           {!discord && (
-          <FormField label={t("events")} htmlFor="wh-events" required error={err("events")}>
-            <div id="wh-events" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {WEBHOOK_EVENTS.map((event) => (
-                <label key={event} className="flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors hover:bg-muted active:bg-muted/70">
-                  <Checkbox checked={form.events.includes(event)} onCheckedChange={() => set("events", toggle(form.events, event))} />
-                  <span className="flex flex-col">
-                    <span className="font-medium">{t(`event.${event}`)}</span>
-                    <span className="font-mono text-[11px] text-muted-foreground">{event}</span>
-                  </span>
-                </label>
-              ))}
-            </div>
-          </FormField>
+            <FormField label={t("events")} htmlFor="wh-events" required error={err("events")}>
+              <div id="wh-events" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {WEBHOOK_EVENTS.map((event) => (
+                  <label
+                    key={event}
+                    className="flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors hover:bg-muted active:bg-muted/70"
+                  >
+                    <Checkbox checked={form.events.includes(event)} onCheckedChange={() => set("events", toggle(form.events, event))} />
+                    <span className="flex flex-col">
+                      <span className="font-medium">{t(`event.${event}`)}</span>
+                      <span className="font-mono text-[11px] text-muted-foreground">{event}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </FormField>
           )}
 
           <div className="flex flex-col gap-3 rounded-lg border p-3">
@@ -210,41 +242,43 @@ function EndpointDialog({
               <p className="text-xs text-muted-foreground">{t("filtersHint")}</p>
             </div>
 
-            {!discord && (<>
-            <FormField label={t("official.label")} htmlFor="wh-official" error={err("filterOfficial")}>
-              <Select items={officialItems} value={form.filterOfficial} onValueChange={(v) => v && set("filterOfficial", v as WebhookOfficialFilter)}>
-                <SelectTrigger id="wh-official" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {WEBHOOK_OFFICIAL_FILTERS.map((v) => (
-                    <SelectItem key={v} value={v}>
-                      {officialItems[v]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
+            {!discord && (
+              <>
+                <FormField label={t("official.label")} htmlFor="wh-official" error={err("filterOfficial")}>
+                  <Select items={officialItems} value={form.filterOfficial} onValueChange={(v) => v && set("filterOfficial", v as WebhookOfficialFilter)}>
+                    <SelectTrigger id="wh-official" className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {WEBHOOK_OFFICIAL_FILTERS.map((v) => (
+                        <SelectItem key={v} value={v}>
+                          {officialItems[v]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </FormField>
 
-            <FormField label={t("regions")} htmlFor="wh-regions" error={err("filterRegions")} hint={t("regionsHint")}>
-              <div id="wh-regions" className="flex flex-wrap gap-1.5">
-                {regions.map((region) => {
-                  const on = form.filterRegions.includes(region);
-                  return (
-                    <button
-                      key={region}
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => set("filterRegions", toggle(form.filterRegions, region))}
-                      className={`rounded-full border px-2.5 py-1 text-xs transition-all active:scale-95 ${on ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted"}`}
-                    >
-                      {region}
-                    </button>
-                  );
-                })}
-              </div>
-            </FormField>
-            </>)}
+                <FormField label={t("regions")} htmlFor="wh-regions" error={err("filterRegions")} hint={t("regionsHint")}>
+                  <div id="wh-regions" className="flex flex-wrap gap-1.5">
+                    {regions.map((region) => {
+                      const on = form.filterRegions.includes(region);
+                      return (
+                        <button
+                          key={region}
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() => set("filterRegions", toggle(form.filterRegions, region))}
+                          className={`rounded-full border px-2.5 py-1 text-xs transition-all active:scale-95 ${on ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted"}`}
+                        >
+                          {region}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </FormField>
+              </>
+            )}
 
             <FormField label={t("teams")} htmlFor="wh-teams" error={err("filterTeamIds")} hint={t("teamsHint")}>
               <div className="flex flex-col gap-2">
@@ -266,7 +300,12 @@ function EndpointDialog({
                         {team.name}
                         <button
                           type="button"
-                          onClick={() => set("filterTeams", form.filterTeams.filter((x) => x.id !== team.id))}
+                          onClick={() =>
+                            set(
+                              "filterTeams",
+                              form.filterTeams.filter((x) => x.id !== team.id),
+                            )
+                          }
                           aria-label={t("removeTeam", { name: team.name })}
                           className="rounded-sm p-0.5 transition-colors hover:bg-background/60 active:bg-background"
                         >
@@ -392,7 +431,9 @@ export function WebhooksPanel({
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
-        {!keyActive && <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-600 dark:text-amber-400">{t("keyInactive")}</p>}
+        {!keyActive && (
+          <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-600 dark:text-amber-400">{t("keyInactive")}</p>
+        )}
 
         {endpoints.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("empty")}</p>
@@ -411,7 +452,12 @@ export function WebhooksPanel({
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-muted-foreground">{endpoint.isActive ? t("active") : t("inactive")}</span>
-                    <Switch checked={endpoint.isActive} onCheckedChange={() => handleToggle(endpoint)} disabled={busy === `toggle-${endpoint.id}`} aria-label={t("toggle")} />
+                    <Switch
+                      checked={endpoint.isActive}
+                      onCheckedChange={() => handleToggle(endpoint)}
+                      disabled={busy === `toggle-${endpoint.id}`}
+                      aria-label={t("toggle")}
+                    />
                   </div>
                 </div>
 
@@ -443,7 +489,12 @@ export function WebhooksPanel({
                 </dl>
 
                 <div className="flex flex-wrap gap-2">
-                  <Button variant="outline" size="sm" onClick={async () => reportSend(await run(`test-${endpoint.id}`, () => sendWebhookTest(scope, endpoint.id)))} disabled={busy === `test-${endpoint.id}`}>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={async () => reportSend(await run(`test-${endpoint.id}`, () => sendWebhookTest(scope, endpoint.id)))}
+                    disabled={busy === `test-${endpoint.id}`}
+                  >
                     <Send />
                     {busy === `test-${endpoint.id}` ? t("testing") : t("test")}
                   </Button>
@@ -501,7 +552,9 @@ export function WebhooksPanel({
                     </TableCell>
                     <TableCell className="max-w-[220px] truncate font-mono text-xs text-muted-foreground">{endpointUrl.get(d.endpointId) ?? "-"}</TableCell>
                     <TableCell>
-                      <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${DELIVERY_STATUS_CLASS[d.status] ?? ""}`}>{t(`status.${d.status}`)}</span>
+                      <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${DELIVERY_STATUS_CLASS[d.status] ?? ""}`}>
+                        {t(`status.${d.status}`)}
+                      </span>
                       {(d.lastStatusCode != null || d.lastError) && d.status !== "success" && (
                         <span className="ml-1.5 text-xs text-muted-foreground">{d.lastError ?? d.lastStatusCode}</span>
                       )}
@@ -509,7 +562,12 @@ export function WebhooksPanel({
                     <TableCell className="text-xs tabular-nums">{d.attempts}</TableCell>
                     <TableCell className="text-right">
                       {d.status !== "pending" && (
-                        <Button variant="ghost" size="xs" onClick={async () => reportSend(await run(`redeliver-${d.id}`, () => redeliverWebhook(scope, d.id)))} disabled={busy === `redeliver-${d.id}`}>
+                        <Button
+                          variant="ghost"
+                          size="xs"
+                          onClick={async () => reportSend(await run(`redeliver-${d.id}`, () => redeliverWebhook(scope, d.id)))}
+                          disabled={busy === `redeliver-${d.id}`}
+                        >
                           <RotateCw />
                           {t("redeliver")}
                         </Button>

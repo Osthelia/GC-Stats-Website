@@ -30,9 +30,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function parseDate(value: string | string[] | undefined): string | null {
   const raw = typeof value === "string" ? value.trim() : "";
-  return DATE_RE.test(raw) && !Number.isNaN(Date.parse(`${raw}T00:00:00Z`))
-    ? raw
-    : null;
+  return DATE_RE.test(raw) && !Number.isNaN(Date.parse(`${raw}T00:00:00Z`)) ? raw : null;
 }
 
 export function parseProductionParams<Sort extends string>(
@@ -40,19 +38,12 @@ export function parseProductionParams<Sort extends string>(
   sorts: readonly Sort[],
   defaultSort: Sort,
 ): ParsedProductionParams<Sort> {
-  const rawSort =
-    typeof searchParams.sort === "string" ? searchParams.sort : undefined;
-  const sort =
-    rawSort && (sorts as readonly string[]).includes(rawSort)
-      ? (rawSort as Sort)
-      : defaultSort;
+  const rawSort = typeof searchParams.sort === "string" ? searchParams.sort : undefined;
+  const sort = rawSort && (sorts as readonly string[]).includes(rawSort) ? (rawSort as Sort) : defaultSort;
   const direction: "asc" | "desc" = searchParams.dir === "asc" ? "asc" : "desc";
-  const rawPage = Array.isArray(searchParams.page)
-    ? searchParams.page[0]
-    : searchParams.page;
+  const rawPage = Array.isArray(searchParams.page) ? searchParams.page[0] : searchParams.page;
   const page = Math.max(1, Number(rawPage) || 1);
-  const rawRole =
-    typeof searchParams.role === "string" ? searchParams.role.trim() : "";
+  const rawRole = typeof searchParams.role === "string" ? searchParams.role.trim() : "";
   const role = rawRole && rawRole.length <= ROLE_MAX_LENGTH ? rawRole : null;
   return {
     sort,
@@ -83,18 +74,9 @@ export function buildProductionHref(
 }
 
 /** Href for a sort-column header: clicking an already-active column toggles direction, clicking another resets to a sensible default direction and page 1. */
-export function sortColumnHref(
-  basePath: string,
-  current: ParsedProductionParams<string>,
-  column: string,
-  defaultDirection: "asc" | "desc" = "desc",
-): string {
+export function sortColumnHref(basePath: string, current: ParsedProductionParams<string>, column: string, defaultDirection: "asc" | "desc" = "desc"): string {
   const active = current.sort === column;
-  const direction = active
-    ? current.direction === "asc"
-      ? "desc"
-      : "asc"
-    : defaultDirection;
+  const direction = active ? (current.direction === "asc" ? "desc" : "asc") : defaultDirection;
   return buildProductionHref(basePath, {
     sort: column,
     direction,

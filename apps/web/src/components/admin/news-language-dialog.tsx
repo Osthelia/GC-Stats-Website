@@ -30,7 +30,15 @@ function stateFromLanguage(language: AdminNewsLanguageRow): FormState {
   return { code: language.code, name: language.name, sortOrder: String(language.sortOrder), isActive: language.isActive };
 }
 
-export function NewsLanguageDialog({ language, open, onOpenChange }: { language: AdminNewsLanguageRow | null; open: boolean; onOpenChange: (open: boolean) => void }) {
+export function NewsLanguageDialog({
+  language,
+  open,
+  onOpenChange,
+}: {
+  language: AdminNewsLanguageRow | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const t = useTranslations("admin.newsLanguages");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -82,7 +90,13 @@ export function NewsLanguageDialog({ language, open, onOpenChange }: { language:
 
           <div className="grid grid-cols-2 items-end gap-4">
             <FormField label={t("fieldSortOrder")} htmlFor="nl-sort-order" error={err("sortOrder")}>
-              <Input id="nl-sort-order" type="number" value={form.sortOrder} onChange={(e) => set("sortOrder", e.target.value)} aria-invalid={!!fieldErrors.sortOrder} />
+              <Input
+                id="nl-sort-order"
+                type="number"
+                value={form.sortOrder}
+                onChange={(e) => set("sortOrder", e.target.value)}
+                aria-invalid={!!fieldErrors.sortOrder}
+              />
             </FormField>
             <label className="flex items-center gap-2 pb-2 text-sm">
               <Checkbox checked={form.isActive} onCheckedChange={(checked) => set("isActive", checked === true)} />

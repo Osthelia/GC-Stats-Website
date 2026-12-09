@@ -87,10 +87,7 @@ export async function deleteAboutTeamCategory(id: number): Promise<DeleteCategor
 
 export type MemberField = "displayRoleFr" | "displayRoleEn" | "order";
 export type MemberFieldErrors = Partial<Record<MemberField, string>>;
-export type MemberResult =
-  | { ok: true }
-  | { ok: false; fieldErrors: MemberFieldErrors }
-  | { ok: false; error: "notFound" };
+export type MemberResult = { ok: true } | { ok: false; fieldErrors: MemberFieldErrors } | { ok: false; error: "notFound" };
 
 export type SaveAboutTeamMemberInput = {
   userId: string;

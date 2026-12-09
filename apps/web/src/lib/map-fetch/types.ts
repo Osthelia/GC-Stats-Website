@@ -21,7 +21,7 @@ export type FetchMapError =
   | { kind: "relay"; relayError: RiotRelayError }
   | { kind: "invalidResponse" }
   | { kind: "missingPuuids"; players: MissingPuuidPlayer[] }
-  | { kind: "teamColorAmbiguous"; rosters: TeamColorRoster[] }
+  | { kind: "teamColorAmbiguous"; rosters: TeamColorRoster[]; suggested: "Red" | "Blue" | null }
   | { kind: "puuidConflict" }
   | { kind: "duplicateMatchId" };
 

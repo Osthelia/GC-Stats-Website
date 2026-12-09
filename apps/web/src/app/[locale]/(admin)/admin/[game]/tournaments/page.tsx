@@ -56,7 +56,9 @@ export default async function AdminTournamentsPage({
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
   const active: TournamentActiveFilter = sp.active === "active" || sp.active === "inactive" ? sp.active : "";
 
-  const filters: AdminActiveFilter[] = TOURNAMENT_FILTER_FIELDS.map((field) => ({ field, value: (sp[`f_${field}`] ?? "").trim() })).filter((f) => f.value !== "");
+  const filters: AdminActiveFilter[] = TOURNAMENT_FILTER_FIELDS.map((field) => ({ field, value: (sp[`f_${field}`] ?? "").trim() })).filter(
+    (f) => f.value !== "",
+  );
   const filterQuery = Object.fromEntries(filters.map((f) => [`f_${f.field}`, f.value]));
 
   const [{ rows: tournaments, total }, pointTypeOptions, counts] = await Promise.all([
@@ -119,7 +121,14 @@ export default async function AdminTournamentsPage({
         sortable={{ pathname: "/admin/tournaments", sort, direction, query: { q, sort, direction, active, ...filterQuery } }}
       />
 
-      <AdminPagination pathname="/admin/tournaments" page={page} totalPages={totalPages} total={total} query={{ q, sort, direction, active, ...filterQuery }} label={`${total}`} />
+      <AdminPagination
+        pathname="/admin/tournaments"
+        page={page}
+        totalPages={totalPages}
+        total={total}
+        query={{ q, sort, direction, active, ...filterQuery }}
+        label={`${total}`}
+      />
     </div>
   );
 }

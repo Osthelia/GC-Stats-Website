@@ -18,7 +18,17 @@
 import { and, eq, isNull, lt, or, sql } from "drizzle-orm";
 import { adminDb as db, db as cachedDb } from "@gc-stats/db/client";
 import { lolDataDragonCatalogs, lolDataDragonIcons } from "@gc-stats/db";
-import { compareVersions, internalPatch, missingIcons, patchOf, pickDataDragonVersion, pickStoredVersion, roleQuestItemIds, summonersRiftItemIds, type DataDragonIconRef } from "@gc-stats/lol-stats-engine";
+import {
+  compareVersions,
+  internalPatch,
+  missingIcons,
+  patchOf,
+  pickDataDragonVersion,
+  pickStoredVersion,
+  roleQuestItemIds,
+  summonersRiftItemIds,
+  type DataDragonIconRef,
+} from "@gc-stats/lol-stats-engine";
 import { buildOptionsOf, type LeagueBuildOptions } from "@/lib/league-build-options";
 import { convertToWebp, putObject } from "@gc-stats/storage";
 import { lolIconKey, lolIconUrl, type LolIconKind } from "./lol-icons";
@@ -251,7 +261,11 @@ export async function getBuildOptions(patch: string | null): Promise<LeagueBuild
     const known = buildOptionsByVersion.get(catalog.version);
     if (known) return known;
     const base = `${CDN}/${catalog.version}/data/${LOCALE}`;
-    const [items, summoners, runeStyles] = await Promise.all([getJson<ItemFile>(`${base}/item.json`), getJson<SummonerFile>(`${base}/summoner.json`), getJson<RuneStyleFile[]>(`${base}/runesReforged.json`)]);
+    const [items, summoners, runeStyles] = await Promise.all([
+      getJson<ItemFile>(`${base}/item.json`),
+      getJson<SummonerFile>(`${base}/summoner.json`),
+      getJson<RuneStyleFile[]>(`${base}/runesReforged.json`),
+    ]);
     const options = buildOptionsOf({ items, summoners, runeStyles });
     buildOptionsByVersion.set(catalog.version, options);
     return options;
@@ -268,7 +282,12 @@ async function storedVersions(reader: Reader = db): Promise<string[]> {
 
 async function loadStored(version: string, reader: Reader = db): Promise<DataDragonCatalog | null> {
   const [row] = await reader
-    .select({ champions: lolDataDragonCatalogs.champions, items: lolDataDragonCatalogs.items, runes: lolDataDragonCatalogs.runes, summoners: lolDataDragonCatalogs.summoners })
+    .select({
+      champions: lolDataDragonCatalogs.champions,
+      items: lolDataDragonCatalogs.items,
+      runes: lolDataDragonCatalogs.runes,
+      summoners: lolDataDragonCatalogs.summoners,
+    })
     .from(lolDataDragonCatalogs)
     .where(eq(lolDataDragonCatalogs.version, version));
   return row ? remember(version, row.champions, row.items, row.runes, row.summoners) : null;
@@ -278,7 +297,13 @@ async function loadStored(version: string, reader: Reader = db): Promise<DataDra
  * Two imports can race on the same new version, so the second insert does nothing. A failed write only means
  * the next import fetches the version again, so it is logged and not thrown.
  */
-async function storeCatalog(version: string, champions: ChampionRecords, items: ItemRecords, runes: RuneRecords | null, summoners: SummonerRecords | null): Promise<void> {
+async function storeCatalog(
+  version: string,
+  champions: ChampionRecords,
+  items: ItemRecords,
+  runes: RuneRecords | null,
+  summoners: SummonerRecords | null,
+): Promise<void> {
   try {
     await db.insert(lolDataDragonCatalogs).values({ version, champions, items, runes, summoners }).onConflictDoNothing();
   } catch (err) {
@@ -286,7 +311,13 @@ async function storeCatalog(version: string, champions: ChampionRecords, items: 
   }
 }
 
-function remember(version: string, champions: ChampionRecords, items: ItemRecords, runes: RuneRecords | null, summoners: SummonerRecords | null): DataDragonCatalog {
+function remember(
+  version: string,
+  champions: ChampionRecords,
+  items: ItemRecords,
+  runes: RuneRecords | null,
+  summoners: SummonerRecords | null,
+): DataDragonCatalog {
   const catalog: DataDragonCatalog = {
     version,
     championNameById: new Map(Object.entries(champions).map(([id, c]) => [Number(id), c.name])),
@@ -390,7 +421,10 @@ async function takeSyncLock(version: string): Promise<boolean> {
       and(
         eq(lolDataDragonCatalogs.version, version),
         isNull(lolDataDragonCatalogs.iconsSyncedAt),
-        or(isNull(lolDataDragonCatalogs.iconsSyncStartedAt), lt(lolDataDragonCatalogs.iconsSyncStartedAt, sql`now() - ${`${ICON_SYNC_LOCK_MINUTES} minutes`}::interval`)),
+        or(
+          isNull(lolDataDragonCatalogs.iconsSyncStartedAt),
+          lt(lolDataDragonCatalogs.iconsSyncStartedAt, sql`now() - ${`${ICON_SYNC_LOCK_MINUTES} minutes`}::interval`),
+        ),
       ),
     )
     .returning({ version: lolDataDragonCatalogs.version });
@@ -406,7 +440,10 @@ async function syncIcons(version: string): Promise<boolean> {
     getJson<SummonerFile>(`${base}/summoner.json`),
     getJson<RuneStyleFile[]>(`${base}/runesReforged.json`),
   ]);
-  await db.update(lolDataDragonCatalogs).set({ runes: parseRuneNames(runeStyles), summoners: parseSummonerNames(spells) }).where(eq(lolDataDragonCatalogs.version, version));
+  await db
+    .update(lolDataDragonCatalogs)
+    .set({ runes: parseRuneNames(runeStyles), summoners: parseSummonerNames(spells) })
+    .where(eq(lolDataDragonCatalogs.version, version));
 
   const wanted = iconsOfVersion(version, champions, items, spells, runeStyles);
   const stored = await db.select({ kind: lolDataDragonIcons.kind, id: lolDataDragonIcons.iconId }).from(lolDataDragonIcons);
@@ -423,9 +460,11 @@ function iconsOfVersion(version: string, champions: ChampionFile, items: ItemFil
   for (const champion of Object.values(champions.data)) {
     icons.push({ kind: "champions", id: champion.id, size: 128, url: `${CDN}/${version}/img/champion/${champion.id}.png` });
   }
-  for (const id of [...summonersRiftItemIds(items.data), ...roleQuestItemIds(items.data)]) icons.push({ kind: "items", id, size: 64, url: `${CDN}/${version}/img/item/${id}.png` });
+  for (const id of [...summonersRiftItemIds(items.data), ...roleQuestItemIds(items.data)])
+    icons.push({ kind: "items", id, size: 64, url: `${CDN}/${version}/img/item/${id}.png` });
   // Data Dragon names each spell's image by its own name, so the numeric id comes from the file.
-  for (const spell of Object.values(spells.data)) icons.push({ kind: "spells", id: spell.key, size: 64, url: `${CDN}/${version}/img/spell/${spell.image.full}` });
+  for (const spell of Object.values(spells.data))
+    icons.push({ kind: "spells", id: spell.key, size: 64, url: `${CDN}/${version}/img/spell/${spell.image.full}` });
   for (const style of runeStyles) {
     icons.push({ kind: "runes", id: String(style.id), size: 64, url: `${CDN}/img/${style.icon}` });
     for (const slot of style.slots) for (const rune of slot.runes) icons.push({ kind: "runes", id: String(rune.id), size: 64, url: `${CDN}/img/${rune.icon}` });

@@ -16,5 +16,9 @@ const STYLES = {
 
 /** Global role chip, shared by the users list and a user's own roles panel. Super admin gets a distinct color, same idea as the "protected" badge on /admin/roles. */
 export function RoleNameBadge({ name, isSuperAdmin }: { name: string; isSuperAdmin: boolean }) {
-  return <Badge variant="outline" className={cn(isSuperAdmin ? STYLES.superAdmin : STYLES.regular)}>{name}</Badge>;
+  return (
+    <Badge variant="outline" className={cn(isSuperAdmin ? STYLES.superAdmin : STYLES.regular)}>
+      {name}
+    </Badge>
+  );
 }

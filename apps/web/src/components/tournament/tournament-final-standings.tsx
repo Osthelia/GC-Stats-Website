@@ -58,12 +58,16 @@ export async function TournamentFinalStandings({ rows }: { rows: PublicFinalStan
           {row.teamHref ? (
             <Link href={row.teamHref} className="group flex items-center gap-2">
               <TeamBadge tag={row.shortName ?? row.displayName ?? ""} logoUrl={row.logoUrl} logoUrlLight={row.logoUrlLight} size={20} />
-              <span className={`truncate text-[11px] font-bold uppercase transition-colors group-hover:text-[#e4ae22] md:text-xs ${podium ? "text-neutral-100" : "text-neutral-300"}`}>
+              <span
+                className={`truncate text-[11px] font-bold uppercase transition-colors group-hover:text-[#e4ae22] md:text-xs ${podium ? "text-neutral-100" : "text-neutral-300"}`}
+              >
                 {row.displayName}
               </span>
             </Link>
           ) : (
-            <span className={`truncate text-[11px] font-bold uppercase md:text-xs ${row.displayName === null ? "text-neutral-500" : podium ? "text-neutral-100" : "text-neutral-300"}`}>
+            <span
+              className={`truncate text-[11px] font-bold uppercase md:text-xs ${row.displayName === null ? "text-neutral-500" : podium ? "text-neutral-100" : "text-neutral-300"}`}
+            >
               {row.displayName ?? t("tbd")}
             </span>
           )}

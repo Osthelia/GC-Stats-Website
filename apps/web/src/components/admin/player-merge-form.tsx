@@ -87,11 +87,14 @@ export function PlayerMergeForm({
           <>
             {entry.teamName}
             {entry.role !== "player" && <span className="text-muted-foreground"> ({tRole(`role.${entry.role}`)})</span>}
-            <span className="text-muted-foreground"> {entry.isCurrent ? t("periodOngoing", { since: entry.since ?? "" }) : t("periodRange", { since: entry.since ?? "", until: entry.until ?? "" })}</span>
+            <span className="text-muted-foreground">
+              {" "}
+              {entry.isCurrent ? t("periodOngoing", { since: entry.since ?? "" }) : t("periodRange", { since: entry.since ?? "", until: entry.until ?? "" })}
+            </span>
           </>
         ),
       })),
-    [teamHistoryItems, t, tRole]
+    [teamHistoryItems, t, tRole],
   );
 
   const organizationOptions: MergeCategoryItem[] = useMemo(
@@ -100,12 +103,16 @@ export function PlayerMergeForm({
         id: String(entry.membershipId),
         label: (
           <>
-            {entry.name} <span className="text-muted-foreground">({tOrgRole.has(entry.role) ? tOrgRole(entry.role, { pronouns: playerPronouns ?? 2 }) : entry.role})</span>
-            <span className="text-muted-foreground"> {entry.until ? t("periodRange", { since: entry.since ?? "", until: entry.until }) : t("periodOngoing", { since: entry.since ?? "" })}</span>
+            {entry.name}{" "}
+            <span className="text-muted-foreground">({tOrgRole.has(entry.role) ? tOrgRole(entry.role, { pronouns: playerPronouns ?? 2 }) : entry.role})</span>
+            <span className="text-muted-foreground">
+              {" "}
+              {entry.until ? t("periodRange", { since: entry.since ?? "", until: entry.until }) : t("periodOngoing", { since: entry.since ?? "" })}
+            </span>
           </>
         ),
       })),
-    [organizationItems, playerPronouns, t, tOrgRole]
+    [organizationItems, playerPronouns, t, tOrgRole],
   );
 
   const productionOptions: MergeCategoryItem[] = useMemo(
@@ -116,22 +123,29 @@ export function PlayerMergeForm({
           <>
             {tProduction(`role.${entry.role}`)}
             {entry.titleOverride && <span className="text-muted-foreground"> ({entry.titleOverride})</span>}
-            <span className="text-muted-foreground"> {entry.target.scope === "tournament"
-              ? entry.target.tournamentName
-              : entry.target.scope === "map"
-                ? tProduction("targetMap", { map: entry.target.mapLabel, label: entry.target.label, tournament: entry.target.tournamentName ?? "" })
-                : tProduction("targetMatch", { label: entry.target.label, tournament: entry.target.tournamentName ?? "" })}</span>
+            <span className="text-muted-foreground">
+              {" "}
+              {entry.target.scope === "tournament"
+                ? entry.target.tournamentName
+                : entry.target.scope === "map"
+                  ? tProduction("targetMap", { map: entry.target.mapLabel, label: entry.target.label, tournament: entry.target.tournamentName ?? "" })
+                  : tProduction("targetMatch", { label: entry.target.label, tournament: entry.target.tournamentName ?? "" })}
+            </span>
           </>
         ),
       })),
-    [productionItems, tProduction]
+    [productionItems, tProduction],
   );
 
   const newsOptions: MergeCategoryItem[] = useMemo(() => newsItems.map((n) => ({ id: String(n.newsId), label: n.title })), [newsItems]);
 
   const logoOptions: MergeCategoryItem[] = useMemo(
-    () => logoItems.map((l) => ({ id: l.id, label: l.isOngoing ? t("periodOngoing", { since: l.since ?? "" }) : t("periodRange", { since: l.since ?? "", until: l.until ?? "" }) })),
-    [logoItems, t]
+    () =>
+      logoItems.map((l) => ({
+        id: l.id,
+        label: l.isOngoing ? t("periodOngoing", { since: l.since ?? "" }) : t("periodRange", { since: l.since ?? "", until: l.until ?? "" }),
+      })),
+    [logoItems, t],
   );
 
   const matchStatOptions: MergeCategoryItem[] = useMemo(
@@ -141,11 +155,14 @@ export function PlayerMergeForm({
         label: (
           <>
             {entry.tournamentName}
-            <span className="text-muted-foreground"> {entry.mapName ?? "?"} ({entry.agentName ?? "?"})</span>
+            <span className="text-muted-foreground">
+              {" "}
+              {entry.mapName ?? "?"} ({entry.agentName ?? "?"})
+            </span>
           </>
         ),
       })),
-    [matchStatItems]
+    [matchStatItems],
   );
 
   const gameStatOptions: MergeCategoryItem[] = useMemo(
@@ -163,7 +180,7 @@ export function PlayerMergeForm({
           </>
         ),
       })),
-    [gameStatItems]
+    [gameStatItems],
   );
 
   function makeToggle(set: Set<string>, setter: (next: Set<string>) => void) {
@@ -179,7 +196,16 @@ export function PlayerMergeForm({
     return (checked: boolean) => setter(checked ? new Set(items.map((i) => i.id)) : new Set());
   }
 
-  const totalSelected = teamHistory.size + organizations.size + production.size + news.size + logosSel.size + matchStats.size + gameStats.size + (linkedAccount ? 1 : 0) + (riotAccounts && riotAccountCount > 0 ? 1 : 0);
+  const totalSelected =
+    teamHistory.size +
+    organizations.size +
+    production.size +
+    news.size +
+    logosSel.size +
+    matchStats.size +
+    gameStats.size +
+    (linkedAccount ? 1 : 0) +
+    (riotAccounts && riotAccountCount > 0 ? 1 : 0);
   const canSubmit = totalSelected > 0 || removeSource;
 
   function handleSubmit() {
@@ -206,7 +232,9 @@ export function PlayerMergeForm({
       });
       if (!result.ok) {
         if (result.error === "sourceHasData") {
-          const items = result.remaining.map(({ category, count }) => (category === "riotAccounts" ? t("categories.riotAccounts", { count }) : `${t(`categories.${category}`)} (${count})`));
+          const items = result.remaining.map(({ category, count }) =>
+            category === "riotAccounts" ? t("categories.riotAccounts", { count }) : `${t(`categories.${category}`)} (${count})`,
+          );
           toast.error(t("error.sourceHasData", { items: items.join(", ") }));
         } else {
           toast.error(t(`error.${result.error}`));
@@ -277,14 +305,28 @@ export function PlayerMergeForm({
             onToggle={makeToggle(gameStats, setGameStats)}
             onToggleAll={makeToggleAll(gameStatOptions, setGameStats)}
           />
-          <MergeCategorySection title={t("categories.news")} items={newsOptions} selected={news} onToggle={makeToggle(news, setNews)} onToggleAll={makeToggleAll(newsOptions, setNews)} />
-          <MergeCategorySection title={t("categories.logos")} items={logoOptions} selected={logosSel} onToggle={makeToggle(logosSel, setLogosSel)} onToggleAll={makeToggleAll(logoOptions, setLogosSel)} />
+          <MergeCategorySection
+            title={t("categories.news")}
+            items={newsOptions}
+            selected={news}
+            onToggle={makeToggle(news, setNews)}
+            onToggleAll={makeToggleAll(newsOptions, setNews)}
+          />
+          <MergeCategorySection
+            title={t("categories.logos")}
+            items={logoOptions}
+            selected={logosSel}
+            onToggle={makeToggle(logosSel, setLogosSel)}
+            onToggleAll={makeToggleAll(logoOptions, setLogosSel)}
+          />
 
           {riotAccountCount > 0 && (
             <div className="border-t pt-4">
               <label className="flex cursor-pointer items-center gap-2">
                 <Checkbox checked={riotAccounts} onCheckedChange={(checked) => setRiotAccounts(checked === true)} />
-                <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("categories.riotAccounts", { count: riotAccountCount })}</span>
+                <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                  {t("categories.riotAccounts", { count: riotAccountCount })}
+                </span>
               </label>
               <p className="mt-1 text-xs text-muted-foreground">{t("riotAccountsHint")}</p>
             </div>
@@ -301,9 +343,16 @@ export function PlayerMergeForm({
           )}
         </div>
 
-        {teamHistoryOptions.length + organizationOptions.length + productionOptions.length + newsOptions.length + logoOptions.length + matchStatOptions.length + gameStatOptions.length === 0 && !hasLinkedAccount && riotAccountCount === 0 && (
-          <p className="text-sm text-muted-foreground">{t("nothingToMove")}</p>
-        )}
+        {teamHistoryOptions.length +
+          organizationOptions.length +
+          productionOptions.length +
+          newsOptions.length +
+          logoOptions.length +
+          matchStatOptions.length +
+          gameStatOptions.length ===
+          0 &&
+          !hasLinkedAccount &&
+          riotAccountCount === 0 && <p className="text-sm text-muted-foreground">{t("nothingToMove")}</p>}
 
         <div className="border-t pt-4">
           <label className="flex cursor-pointer items-center gap-2">
@@ -324,7 +373,9 @@ export function PlayerMergeForm({
               t("submit")
             )}
           </Button>
-          <span className="text-xs text-muted-foreground">{target ? t("itemsSelected", { count: totalSelected, target: target.handle }) : t("noTargetSelected")}</span>
+          <span className="text-xs text-muted-foreground">
+            {target ? t("itemsSelected", { count: totalSelected, target: target.handle }) : t("noTargetSelected")}
+          </span>
         </div>
       </CardContent>
 

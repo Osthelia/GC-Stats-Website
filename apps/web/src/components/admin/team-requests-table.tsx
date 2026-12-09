@@ -92,8 +92,21 @@ function RequestRow({ row, canManage }: { row: TeamRequestRow; canManage: boolea
           {t("message")}
         </Button>
         {canManage && (
-          <Button type="button" size="sm" variant={row.status === "pending" ? "default" : "outline"} onClick={changeStatus} disabled={isPending} className="active:scale-95">
-            {isPending ? <Loader2 className="size-4 animate-spin" /> : row.status === "pending" ? <Check className="size-4" /> : <RotateCcw className="size-4" />}
+          <Button
+            type="button"
+            size="sm"
+            variant={row.status === "pending" ? "default" : "outline"}
+            onClick={changeStatus}
+            disabled={isPending}
+            className="active:scale-95"
+          >
+            {isPending ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : row.status === "pending" ? (
+              <Check className="size-4" />
+            ) : (
+              <RotateCcw className="size-4" />
+            )}
             {t(row.status === "pending" ? "markDone" : "reopen")}
           </Button>
         )}

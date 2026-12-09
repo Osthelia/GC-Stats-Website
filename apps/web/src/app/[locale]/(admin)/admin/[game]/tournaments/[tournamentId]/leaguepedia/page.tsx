@@ -34,7 +34,6 @@ export default async function AdminTournamentLeaguepediaPage({ params }: { param
   if (!Number.isInteger(id) || game !== "lol") notFound();
 
   const access = await requireAdminPermission(locale as AppLocale, PERMISSIONS.tournamentsView, game);
-  const t = await getTranslations({ locale, namespace: "admin.tournaments.leaguepedia" });
   const tBack = await getTranslations({ locale, namespace: "admin.tournaments.liquipedia" });
 
   const tournament = await getAdminTournament(game, id);

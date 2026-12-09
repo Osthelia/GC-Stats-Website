@@ -109,7 +109,7 @@ export function TwoFactorSettings({ hasPassword, enabled }: { hasPassword: boole
           <p className="text-[13.5px] leading-[1.6] text-neutral-400">{t("setupDescription")}</p>
           {qrCodeDataUrl && (
             // Locally generated data: URL (qrcode package), not a remote image, so next/image adds no value here.
-            // eslint-disable-next-line @next/next/no-img-element
+
             <img src={qrCodeDataUrl} alt={t("qrCodeAlt")} className="h-[180px] w-[180px] self-start rounded-[10px] bg-white p-2" />
           )}
           <div className="flex flex-col gap-1">
@@ -120,14 +120,7 @@ export function TwoFactorSettings({ hasPassword, enabled }: { hasPassword: boole
           </div>
           <label className="flex flex-col gap-1.5 text-[13px] text-neutral-400">
             {t("codeLabel")}
-            <input
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              className={inputClass}
-            />
+            <input type="text" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} className={inputClass} />
           </label>
           {error && (
             <p role="alert" className="text-[13px] text-[#e08585]">
@@ -189,10 +182,7 @@ export function TwoFactorSettings({ hasPassword, enabled }: { hasPassword: boole
       <div className="flex flex-col gap-4">
         {hasPassword && (
           <div className="flex items-center gap-2.5">
-            <span
-              className={`h-2 w-2 flex-none rounded-full ${enabled ? "bg-[#7cc48a]" : "bg-neutral-600"}`}
-              aria-hidden="true"
-            />
+            <span className={`h-2 w-2 flex-none rounded-full ${enabled ? "bg-[#7cc48a]" : "bg-neutral-600"}`} aria-hidden="true" />
             <span className="text-[13.5px] text-neutral-300">{enabled ? t("enabled") : t("disabled")}</span>
           </div>
         )}
@@ -245,12 +235,7 @@ export function TwoFactorSettings({ hasPassword, enabled }: { hasPassword: boole
               <div className="flex flex-col gap-3 rounded-[10px] border border-neutral-800 p-4">
                 <label className="flex flex-col gap-1.5 text-[13px] text-neutral-400">
                   {t("confirmPasswordLabel")}
-                  <PasswordInput
-                    autoComplete="current-password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className={inputClass}
-                  />
+                  <PasswordInput autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
                 </label>
                 {error && (
                   <p role="alert" className="text-[13px] text-[#e08585]">

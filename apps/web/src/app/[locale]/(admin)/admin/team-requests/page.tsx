@@ -60,7 +60,14 @@ export default async function AdminTeamRequestsPage({
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <AdminStatCard label={t("tabs.recommended")} value={counts.recommended} icon={Sparkles} color="violet" href={tabHref("recommended")} active={tab === "recommended"} />
+        <AdminStatCard
+          label={t("tabs.recommended")}
+          value={counts.recommended}
+          icon={Sparkles}
+          color="violet"
+          href={tabHref("recommended")}
+          active={tab === "recommended"}
+        />
         <AdminStatCard label={t("tabs.pending")} value={counts.pending} icon={Hourglass} color="amber" href={tabHref("pending")} active={tab === "pending"} />
         <AdminStatCard label={t("tabs.done")} value={counts.done} icon={CheckCircle2} color="emerald" href={tabHref("done")} active={tab === "done"} />
       </div>
@@ -85,7 +92,14 @@ export default async function AdminTeamRequestsPage({
       {requests ? (
         <>
           <TeamRequestsTable rows={requests.rows} canManage={canManage} />
-          <AdminPagination pathname="/admin/team-requests" page={page} totalPages={totalPages} total={requests.total} query={query} label={`${requests.total}`} />
+          <AdminPagination
+            pathname="/admin/team-requests"
+            page={page}
+            totalPages={totalPages}
+            total={requests.total}
+            query={query}
+            label={`${requests.total}`}
+          />
         </>
       ) : (
         <TeamRequestsRecommended rows={recommended} canManage={canManage} />

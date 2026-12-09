@@ -49,8 +49,14 @@ export async function listGuildSettings(guildIds: string[]): Promise<Map<string,
 
 export function toSettingsView(settings: GuildSettings | undefined): DiscordBotSettingsView {
   return {
-    bot: settings?.botTokenEncrypted && settings.botUserId ? { userId: settings.botUserId, name: settings.botName ?? "", avatarUrl: settings.botAvatarUrl } : null,
+    bot:
+      settings?.botTokenEncrypted && settings.botUserId ? { userId: settings.botUserId, name: settings.botName ?? "", avatarUrl: settings.botAvatarUrl } : null,
     matchButton: settings?.matchButton ?? true,
-    colors: { live: settings?.colorLive ?? null, finished: settings?.colorFinished ?? null, map: settings?.colorMap ?? null, background: settings?.colorBackground ?? null },
+    colors: {
+      live: settings?.colorLive ?? null,
+      finished: settings?.colorFinished ?? null,
+      map: settings?.colorMap ?? null,
+      background: settings?.colorBackground ?? null,
+    },
   };
 }

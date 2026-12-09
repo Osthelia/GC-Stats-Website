@@ -24,7 +24,11 @@ function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-export function HeatmapBuilderForm({ initial }: { initial: HeatmapWidgetParams & { teamName: string | null; playerName: string | null; tournamentName: string | null } }) {
+export function HeatmapBuilderForm({
+  initial,
+}: {
+  initial: HeatmapWidgetParams & { teamName: string | null; playerName: string | null; tournamentName: string | null };
+}) {
   const t = useTranslations("widget.builder");
   const router = useRouter();
 
@@ -35,8 +39,12 @@ export function HeatmapBuilderForm({ initial }: { initial: HeatmapWidgetParams &
   const [startDate, setStartDate] = useState(initial.startDate ?? "");
   const [endDate, setEndDate] = useState(initial.endDate ?? "");
   const [side, setSide] = useState<string | null>(initial.side);
-  const [team, setTeam] = useState<{ id: number; label: string } | null>(initial.teamId != null && initial.teamName ? { id: initial.teamId, label: initial.teamName } : null);
-  const [player, setPlayer] = useState<{ id: number; label: string } | null>(initial.playerId != null && initial.playerName ? { id: initial.playerId, label: initial.playerName } : null);
+  const [team, setTeam] = useState<{ id: number; label: string } | null>(
+    initial.teamId != null && initial.teamName ? { id: initial.teamId, label: initial.teamName } : null,
+  );
+  const [player, setPlayer] = useState<{ id: number; label: string } | null>(
+    initial.playerId != null && initial.playerName ? { id: initial.playerId, label: initial.playerName } : null,
+  );
   const [timeReference, setTimeReference] = useState<string>(initial.timeReference);
   const [timeStart, setTimeStart] = useState(initial.timeStart != null ? String(initial.timeStart) : "");
   const [timeEnd, setTimeEnd] = useState(initial.timeEnd != null ? String(initial.timeEnd) : "");
@@ -82,11 +90,23 @@ export function HeatmapBuilderForm({ initial }: { initial: HeatmapWidgetParams &
         <label className="mb-2 block text-[10px] font-bold tracking-widest text-neutral-500 uppercase">
           {t("map")} <span className="text-red-500">*</span>
         </label>
-        <PublicOptionalSelect value={map} onChange={setMap} placeholder={t("mapPlaceholder")} options={VALORANT_MAP_KEYS.map((m) => ({ value: m, label: capitalize(m) }))} />
+        <PublicOptionalSelect
+          value={map}
+          onChange={setMap}
+          placeholder={t("mapPlaceholder")}
+          options={VALORANT_MAP_KEYS.map((m) => ({ value: m, label: capitalize(m) }))}
+        />
       </div>
 
       <div>
-        <PublicEntityPicker type="tournament" value={tournament} onChange={setTournament} placeholder={t("tournament")} searchPlaceholder={t("searchTournament")} noResultsLabel={t("noResults")} />
+        <PublicEntityPicker
+          type="tournament"
+          value={tournament}
+          onChange={setTournament}
+          placeholder={t("tournament")}
+          searchPlaceholder={t("searchTournament")}
+          noResultsLabel={t("noResults")}
+        />
         <p className="mt-1.5 text-[10px] text-neutral-500">{t("tournamentHint")}</p>
       </div>
 
@@ -125,8 +145,22 @@ export function HeatmapBuilderForm({ initial }: { initial: HeatmapWidgetParams &
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <PublicEntityPicker type="team" value={team} onChange={setTeam} placeholder={t("team")} searchPlaceholder={t("searchTeam")} noResultsLabel={t("noResults")} />
-        <PublicEntityPicker type="player" value={player} onChange={setPlayer} placeholder={t("player")} searchPlaceholder={t("searchPlayer")} noResultsLabel={t("noResults")} />
+        <PublicEntityPicker
+          type="team"
+          value={team}
+          onChange={setTeam}
+          placeholder={t("team")}
+          searchPlaceholder={t("searchTeam")}
+          noResultsLabel={t("noResults")}
+        />
+        <PublicEntityPicker
+          type="player"
+          value={player}
+          onChange={setPlayer}
+          placeholder={t("player")}
+          searchPlaceholder={t("searchPlayer")}
+          noResultsLabel={t("noResults")}
+        />
       </div>
 
       <div>

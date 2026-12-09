@@ -12,7 +12,13 @@
 import { eq, inArray } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { gameTables } from "@gc-stats/db";
-import { createSwissStandings, createRoundRobinStandings, type HeadToHeadRecord, type RankedStandingsEntry, type StandingsEntry } from "@osthelia/bracket-engine";
+import {
+  createSwissStandings,
+  createRoundRobinStandings,
+  type HeadToHeadRecord,
+  type RankedStandingsEntry,
+  type StandingsEntry,
+} from "@osthelia/bracket-engine";
 import { listMatchMapResults, type MatchMapResult, type Tx } from "./repository";
 import { countsForStageScope, parseGroupConfig, type GroupContainerConfig } from "./config-types";
 import { computeContainerPoints } from "./points";
@@ -99,14 +105,27 @@ export function groupRecords(containerMatches: StandingsMatch[], containerMaps: 
 async function loadGroupRecords(game: GameSlug, tx: Tx, containerIds: number[]) {
   const { matches } = gameTables(game);
   const containerMatches = await tx.select().from(matches).where(inArray(matches.containerId, containerIds));
-  return groupRecords(containerMatches, await listMatchMapResults(game, tx, containerMatches.map((m) => m.id)));
+  return groupRecords(
+    containerMatches,
+    await listMatchMapResults(
+      game,
+      tx,
+      containerMatches.map((m) => m.id),
+    ),
+  );
 }
 
 type StageContainerRef = { id: number; containerType: string; config: unknown };
 
 /** Which containers a group's matches are read from, and whether its table is limited to the pinned teams.
  *  `stageContainers` (every container of the group's stage) saves the lookup for callers that already hold them. */
-async function resolveMatchScope(game: GameSlug, tx: Tx, containerId: number, config: GroupContainerConfig, stageContainers?: StageContainerRef[]): Promise<{ containerIds: number[]; pinnedOnly: boolean }> {
+async function resolveMatchScope(
+  game: GameSlug,
+  tx: Tx,
+  containerId: number,
+  config: GroupContainerConfig,
+  stageContainers?: StageContainerRef[],
+): Promise<{ containerIds: number[]; pinnedOnly: boolean }> {
   if (config.matchScope === "container") return { containerIds: [containerId], pinnedOnly: false };
   let siblings = stageContainers;
   if (!siblings) {
@@ -134,7 +153,13 @@ export function winsAgainst(meetings: ReadonlyMap<string, HeadToHeadRecord> | un
  *  derived from the matches, and an entrant playing in the group without a
  *  `group_entries` row is still listed. Pass the stage's containers when
  *  the caller already has them, a stage-scoped group then needs no lookup. */
-export async function computeContainerStandings(game: GameSlug, tx: Tx, containerId: number, rawConfig: unknown, stageContainers?: StageContainerRef[]): Promise<GroupStandingsEntry[]> {
+export async function computeContainerStandings(
+  game: GameSlug,
+  tx: Tx,
+  containerId: number,
+  rawConfig: unknown,
+  stageContainers?: StageContainerRef[],
+): Promise<GroupStandingsEntry[]> {
   const { groupEntries } = gameTables(game);
   const config = parseGroupConfig(rawConfig);
   const { containerIds, pinnedOnly } = await resolveMatchScope(game, tx, containerId, config, stageContainers);

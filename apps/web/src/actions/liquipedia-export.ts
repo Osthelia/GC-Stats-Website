@@ -20,8 +20,7 @@ import { getPublicTournamentHeader } from "@/lib/tournament-bracket-data";
 import { gameHasLiquipediaMatches, gameHasSeriesGames, type GameSlug } from "@gc-stats/db/game";
 
 export type LiquipediaExportResult =
-  | { ok: true; wikicode: string; unlinkedTeams: string[]; unlinkedPeopleCount: number }
-  | { ok: false; error: "invalid" | "notFound" };
+  { ok: true; wikicode: string; unlinkedTeams: string[]; unlinkedPeopleCount: number } | { ok: false; error: "invalid" | "notFound" };
 
 async function visibleTournament(game: GameSlug, tournamentId: number): Promise<boolean> {
   return Number.isInteger(tournamentId) && (await getPublicTournamentHeader(game, tournamentId)) !== null;
@@ -51,5 +50,7 @@ export async function loadInfoboxWikicode(game: GameSlug, tournamentId: number):
 export async function loadTalentWikicode(game: GameSlug, tournamentId: number): Promise<LiquipediaExportResult> {
   if (!(await visibleTournament(game, tournamentId))) return { ok: false, error: "notFound" };
   const data = await getTournamentTalentWikicode(game, tournamentId);
-  return data.creditCount > 0 ? { ok: true, wikicode: data.wikicode, unlinkedTeams: [], unlinkedPeopleCount: data.unlinkedPeopleCount } : { ok: false, error: "notFound" };
+  return data.creditCount > 0
+    ? { ok: true, wikicode: data.wikicode, unlinkedTeams: [], unlinkedPeopleCount: data.unlinkedPeopleCount }
+    : { ok: false, error: "notFound" };
 }

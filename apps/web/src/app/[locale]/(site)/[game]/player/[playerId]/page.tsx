@@ -14,11 +14,7 @@ import { getPlayerHandle } from "@/lib/player-page-data";
 import { gameFromParams } from "@/lib/game";
 
 /** Link shared without its slug: send it to the canonical URL. */
-export default async function PlayerIdRedirectPage({
-  params,
-}: {
-  params: Promise<{ playerId: string; game: string }>;
-}) {
+export default async function PlayerIdRedirectPage({ params }: { params: Promise<{ playerId: string; game: string }> }) {
   const game = await gameFromParams(params);
   const id = parseEntityId((await params).playerId);
   if (id === null) notFound();

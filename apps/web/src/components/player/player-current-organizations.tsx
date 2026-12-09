@@ -55,10 +55,15 @@ export async function PlayerCurrentOrganizations({
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold tracking-tight text-[var(--gcs-text)]">{org.name}</p>
                   <div className="mt-1 flex min-w-0 items-center gap-2">
-                    <span className="flex-none rounded-sm px-1.5 py-0.5 font-mono text-[8px] font-black tracking-widest uppercase" style={{ background: color.bg, color: color.text }}>
+                    <span
+                      className="flex-none rounded-sm px-1.5 py-0.5 font-mono text-[8px] font-black tracking-widest uppercase"
+                      style={{ background: color.bg, color: color.text }}
+                    >
                       {roleLabel}
                     </span>
-                    <span className="truncate font-mono text-[9px] font-bold tracking-widest text-neutral-500 uppercase">{displayMonthYear(org.since, t("unknownDate"))}</span>
+                    <span className="truncate font-mono text-[9px] font-bold tracking-widest text-neutral-500 uppercase">
+                      {displayMonthYear(org.since, t("unknownDate"))}
+                    </span>
                   </div>
                 </div>
               </Link>

@@ -25,7 +25,12 @@ import { VETO_GRACE_SECONDS, type VetoRecord, type VetoSide } from "@/lib/veto/e
 const POLL_MS = 1000;
 const POLL_HIDDEN_MS = 6000;
 
-type PlayBody = { type: "ready"; ready: boolean } | { type: "chooseFirst"; who: "self" | "opponent" } | { type: "play"; kind: "ban" | "pick"; mapName: string } | { type: "play"; kind: "side"; side: VetoSide } | { type: "finished" };
+type PlayBody =
+  | { type: "ready"; ready: boolean }
+  | { type: "chooseFirst"; who: "self" | "opponent" }
+  | { type: "play"; kind: "ban" | "pick"; mapName: string }
+  | { type: "play"; kind: "side"; side: VetoSide }
+  | { type: "finished" };
 
 export function VetoRoom({ token, initial }: { token: string; initial: TeamVetoView }) {
   const t = useTranslations("veto");
@@ -47,7 +52,15 @@ export function VetoRoom({ token, initial }: { token: string; initial: TeamVetoV
       clockOffset.current = new Date(next.serverNow).getTime() - Date.now();
       // A finished pinned match falls back to the team's current one.
       if (pinned && next.matchId !== pinned) setPinnedMatchId(null);
-      setView((prev) => (prev.matchId === next.matchId && prev.state?.version === next.state?.version && prev.matches.length === next.matches.length && prev.prevMatchId === next.prevMatchId && prev.nextMatchId === next.nextMatchId ? prev : next));
+      setView((prev) =>
+        prev.matchId === next.matchId &&
+        prev.state?.version === next.state?.version &&
+        prev.matches.length === next.matches.length &&
+        prev.prevMatchId === next.prevMatchId &&
+        prev.nextMatchId === next.nextMatchId
+          ? prev
+          : next,
+      );
     } catch {
       // Next tick retries.
     }
@@ -73,7 +86,11 @@ export function VetoRoom({ token, initial }: { token: string; initial: TeamVetoV
     setPending(true);
     setError(null);
     try {
-      const response = await fetch(`/api/veto/${encodeURIComponent(token)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ matchId: view.matchId, ...body }) });
+      const response = await fetch(`/api/veto/${encodeURIComponent(token)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ matchId: view.matchId, ...body }),
+      });
       const data = (await response.json().catch(() => ({}))) as { state?: VetoPublicState; error?: string };
       if (!response.ok || !data.state) {
         setError(t(`error.${data.error ?? "unknown"}`));
@@ -102,7 +119,13 @@ export function VetoRoom({ token, initial }: { token: string; initial: TeamVetoV
   const viewerId = view.viewerEntrantId;
   const opponent = viewerId === state.entrantA.id ? state.entrantB : state.entrantA;
   const nameOf = (id: number | null) => (id === state.entrantA.id ? state.entrantA.name : id === state.entrantB.id ? state.entrantB.name : "");
-  const remainingMs = state.stepStartedAt && state.timeoutSeconds > 0 ? Math.min(state.timeoutSeconds * 1000, new Date(state.stepStartedAt).getTime() + (state.timeoutSeconds + VETO_GRACE_SECONDS) * 1000 - (now + clockOffset.current)) : null;
+  const remainingMs =
+    state.stepStartedAt && state.timeoutSeconds > 0
+      ? Math.min(
+          state.timeoutSeconds * 1000,
+          new Date(state.stepStartedAt).getTime() + (state.timeoutSeconds + VETO_GRACE_SECONDS) * 1000 - (now + clockOffset.current),
+        )
+      : null;
 
   return (
     <Shell tournamentName={view.tournamentName}>
@@ -284,7 +307,13 @@ function ActionPanel({
           <SideButton side="def" disabled={pending} onClick={() => onSend({ type: "play", kind: "side", side: "def" })} />
         </div>
       ) : (
-        <MapGrid maps={state.pool} records={state.records} kind={step.kind} disabled={pending} onChoose={(mapName) => onSend({ type: "play", kind: step.kind as "ban" | "pick", mapName })} />
+        <MapGrid
+          maps={state.pool}
+          records={state.records}
+          kind={step.kind}
+          disabled={pending}
+          onChoose={(mapName) => onSend({ type: "play", kind: step.kind as "ban" | "pick", mapName })}
+        />
       )}
     </Panel>
   );
@@ -297,7 +326,7 @@ function Panel({ tone, title, aside, children }: { tone: "ban" | "pick" | "neutr
         "flex flex-col gap-3 rounded-xl border p-4",
         tone === "ban" && "border-red-500/50 bg-red-500/5",
         tone === "pick" && "border-blue-500/50 bg-blue-500/5",
-        tone === "neutral" && "bg-card"
+        tone === "neutral" && "bg-card",
       )}
     >
       {(title || aside) && (
@@ -313,7 +342,11 @@ function Panel({ tone, title, aside, children }: { tone: "ban" | "pick" | "neutr
 
 function Countdown({ ms }: { ms: number }) {
   const seconds = Math.max(0, Math.ceil(ms / 1000));
-  return <span className={cn("rounded-md bg-muted px-2 py-1 font-mono text-sm font-bold tabular-nums", seconds <= 10 && "bg-destructive/20 text-destructive")}>{seconds}s</span>;
+  return (
+    <span className={cn("rounded-md bg-muted px-2 py-1 font-mono text-sm font-bold tabular-nums", seconds <= 10 && "bg-destructive/20 text-destructive")}>
+      {seconds}s
+    </span>
+  );
 }
 
 function SideButton({ side, disabled, onClick }: { side: VetoSide; disabled: boolean; onClick: () => void }) {
@@ -327,7 +360,19 @@ function SideButton({ side, disabled, onClick }: { side: VetoSide; disabled: boo
   );
 }
 
-function MapGrid({ maps, records, kind, disabled, onChoose }: { maps: string[]; records: VetoRecord[]; kind: "ban" | "pick"; disabled: boolean; onChoose: (mapName: string) => void }) {
+function MapGrid({
+  maps,
+  records,
+  kind,
+  disabled,
+  onChoose,
+}: {
+  maps: string[];
+  records: VetoRecord[];
+  kind: "ban" | "pick";
+  disabled: boolean;
+  onChoose: (mapName: string) => void;
+}) {
   const used = useMemo(() => new Set(records.map((r) => r.mapName)), [records]);
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -343,11 +388,13 @@ function MapGrid({ maps, records, kind, disabled, onChoose }: { maps: string[]; 
               "group relative aspect-[16/10] overflow-hidden rounded-lg border-2 border-transparent bg-muted text-left transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
               !taken && kind === "ban" && "hover:border-red-500 active:scale-95",
               !taken && kind === "pick" && "hover:border-blue-500 active:scale-95",
-              taken && "cursor-not-allowed opacity-30 grayscale"
+              taken && "cursor-not-allowed opacity-30 grayscale",
             )}
           >
             <MapImage mapName={mapName} />
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 pt-6 pb-1.5 text-sm font-bold text-white">{mapName}</span>
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 pt-6 pb-1.5 text-sm font-bold text-white">
+              {mapName}
+            </span>
           </button>
         );
       })}
@@ -359,7 +406,7 @@ function MapImage({ mapName }: { mapName: string }) {
   const [failed, setFailed] = useState(false);
   const url = mapSplashUrl(mapName);
   if (!url || failed) return <span className="absolute inset-0 bg-muted" />;
-  // eslint-disable-next-line @next/next/no-img-element
+
   return <img src={url} alt="" className="absolute inset-0 size-full object-cover" onError={() => setFailed(true)} />;
 }
 
@@ -392,12 +439,19 @@ function StepsTimeline({ state, nameOf }: { state: VetoPublicState; nameOf: (id:
               step.kind === "ban" && "border-red-500/40",
               step.kind === "pick" && "border-blue-500/40",
               current && "ring-2 ring-foreground/60",
-              !done && !current && "opacity-60"
+              !done && !current && "opacity-60",
             )}
           >
             {step.kind !== "side" && record && <MapImage mapName={record.mapName} />}
             {step.kind !== "side" && record && <span className="absolute inset-0 bg-black/55" />}
-            <span className={cn("relative font-bold tracking-wide uppercase", step.kind === "ban" && "text-red-500", step.kind === "pick" && "text-blue-500", record && step.kind !== "side" && "text-white")}>
+            <span
+              className={cn(
+                "relative font-bold tracking-wide uppercase",
+                step.kind === "ban" && "text-red-500",
+                step.kind === "pick" && "text-blue-500",
+                record && step.kind !== "side" && "text-white",
+              )}
+            >
               {t(`stepLabel.${step.kind}`)}
             </span>
             <span className={cn("relative", record && step.kind !== "side" ? "text-white" : "text-muted-foreground")}>

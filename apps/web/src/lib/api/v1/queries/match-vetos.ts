@@ -10,7 +10,7 @@
  */
 
 import { asc, inArray } from "drizzle-orm";
-import { db } from "@gc-stats/db/client";
+import { readDb as db } from "@gc-stats/db/client";
 import { valorantTablesOf } from "@gc-stats/db";
 import { resolveEntrantTeamIds } from "../entrant-teams";
 import type { GameSlug } from "@gc-stats/db/game";

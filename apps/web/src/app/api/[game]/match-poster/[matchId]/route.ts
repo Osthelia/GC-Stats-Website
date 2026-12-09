@@ -34,7 +34,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ mat
   const [maps, { roundsByMapId }] =
     match.status === "completed"
       ? await getCompletedMatchStats(game, matchId, match.a.entrantId, match.b.entrantId)
-      : await Promise.all([getMatchMaps(game, matchId, match.a.entrantId, match.b.entrantId), getMatchMapsStatsBatch(matchId, match.a.entrantId, match.b.entrantId)]);
+      : await Promise.all([
+          getMatchMaps(game, matchId, match.a.entrantId, match.b.entrantId),
+          getMatchMapsStatsBatch(matchId, match.a.entrantId, match.b.entrantId),
+        ]);
   const aggregated = aggregateMatchStats(maps, match.a.entrantId, match.b.entrantId);
 
   return NextResponse.json({ match, maps, aggregated, roundsByMapId });

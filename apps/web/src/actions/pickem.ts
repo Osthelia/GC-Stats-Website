@@ -108,7 +108,11 @@ export async function joinPickemGroupByCode(game: GameSlug, code: string): Promi
   const [group] = await db.select({ id: pickemGroups.id }).from(pickemGroups).where(eq(pickemGroups.joinCode, normalized)).limit(1);
   if (!group) return { ok: false, error: "codeNotFound" };
 
-  const [existing] = await db.select({ id: pickemGroupMembers.id }).from(pickemGroupMembers).where(and(eq(pickemGroupMembers.groupId, group.id), eq(pickemGroupMembers.userId, userId))).limit(1);
+  const [existing] = await db
+    .select({ id: pickemGroupMembers.id })
+    .from(pickemGroupMembers)
+    .where(and(eq(pickemGroupMembers.groupId, group.id), eq(pickemGroupMembers.userId, userId)))
+    .limit(1);
   if (existing) return { ok: false, error: "alreadyMember" };
 
   await db.insert(pickemGroupMembers).values({ groupId: group.id, userId });
@@ -129,7 +133,11 @@ export async function leavePickemGroup(game: GameSlug, groupId: number): Promise
 
 async function requireGroupOwner(game: GameSlug, groupId: number, userId: string): Promise<ActionResult<{ stageIds: number[] }>> {
   const { pickemGroups, stages } = gameTables(game);
-  const [group] = await db.select({ ownerUserId: pickemGroups.ownerUserId, tournamentId: pickemGroups.tournamentId }).from(pickemGroups).where(eq(pickemGroups.id, groupId)).limit(1);
+  const [group] = await db
+    .select({ ownerUserId: pickemGroups.ownerUserId, tournamentId: pickemGroups.tournamentId })
+    .from(pickemGroups)
+    .where(eq(pickemGroups.id, groupId))
+    .limit(1);
   if (!group) return { ok: false, error: "notFound" };
   if (group.ownerUserId !== userId) return { ok: false, error: "forbidden" };
   const stageRows = await db.select({ id: stages.id }).from(stages).where(eq(stages.tournamentId, group.tournamentId));
@@ -146,7 +154,13 @@ export async function setGroupScoringMode(game: GameSlug, groupId: number, mode:
   return { ok: true };
 }
 
-export type GroupPhasePointsInput = { teamCorrectPoints: number; outcomeCorrectPoints: number; advancementPerRoundPoints: number; standingRankPoints: number; groupMatchPoints: number };
+export type GroupPhasePointsInput = {
+  teamCorrectPoints: number;
+  outcomeCorrectPoints: number;
+  advancementPerRoundPoints: number;
+  standingRankPoints: number;
+  groupMatchPoints: number;
+};
 export type GroupPhasePointsFieldErrors = Partial<Record<keyof GroupPhasePointsInput, string>>;
 export type SetGroupPhasePointsResult = { ok: true } | { ok: false; fieldErrors: GroupPhasePointsFieldErrors } | { ok: false; error: string };
 

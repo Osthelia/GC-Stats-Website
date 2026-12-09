@@ -19,12 +19,17 @@ export function EntrantSelect({
   entrants,
   onChange,
   invalid,
+  disabled,
+  noneLabel,
 }: {
   id?: string;
   value: number | null;
-  entrants: AdminEntrantRow[];
+  entrants: Pick<AdminEntrantRow, "id" | "displayName">[];
   onChange: (entrantId: number | null) => void;
   invalid?: boolean;
+  disabled?: boolean;
+  /** Text of the empty choice, TBD by default. */
+  noneLabel?: string;
 }) {
   const t = useTranslations("admin.tournaments.stages");
   const tEntrants = useTranslations("admin.tournaments.entrants");
@@ -35,11 +40,12 @@ export function EntrantSelect({
       value={value === null ? null : String(value)}
       options={entrants.map((e) => ({ id: String(e.id), label: e.displayName }))}
       onChange={(entrantId) => onChange(entrantId === null ? null : Number(entrantId))}
-      placeholder={t("addMatchEntrantTbd")}
-      noneLabel={t("addMatchEntrantTbd")}
+      placeholder={noneLabel ?? t("addMatchEntrantTbd")}
+      noneLabel={noneLabel ?? t("addMatchEntrantTbd")}
       searchPlaceholder={tEntrants("fieldTeamSearchPlaceholder")}
       noResultsLabel={tEntrants("fieldTeamNoResults")}
       invalid={invalid}
+      disabled={disabled}
     />
   );
 }

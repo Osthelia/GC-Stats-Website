@@ -16,7 +16,7 @@ export function AdminPagination({
   pathname,
   page,
   totalPages,
-  total,
+  total: _total,
   query,
   label,
   className,

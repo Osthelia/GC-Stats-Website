@@ -17,6 +17,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { cdnUrl } from "@/lib/cdn";
 import type { LeagueRole } from "@gc-stats/lol-stats-engine/lanes";
 
 type Props = {
@@ -61,18 +62,22 @@ export function LolIcon({ kind, url, name, size }: Props) {
       loading="lazy"
       width={px}
       height={px}
-      style={{...style, clipPath: champion ? "inset(6% round 4px)" : ""}}
-      className={champion ? "flex-none object-cover" : `flex-none border border-neutral-800 bg-(--gcs-surface-2) ${tree ? "object-contain p-[12%]" : "object-cover"} ${shape}`}
+      style={{ ...style, clipPath: champion ? "inset(6% round 4px)" : "" }}
+      className={
+        champion
+          ? "flex-none object-cover"
+          : `flex-none border border-neutral-800 bg-(--gcs-surface-2) ${tree ? "object-contain p-[12%]" : "object-cover"} ${shape}`
+      }
       onError={() => setFailedUrl(url)}
     />
   );
 }
 
-const LANE_ICON_NAMES: Record<LeagueRole, string> = { TOP: "Top", JUNGLE: "Jungle", MIDDLE: "Middle", BOTTOM: "Bottom", UTILITY: "Support" };
+const LANE_ICON_NAMES: Record<LeagueRole, string> = { TOP: "top", JUNGLE: "jungle", MIDDLE: "middle", BOTTOM: "bottom", UTILITY: "support" };
 
-/** The icon of a lane (TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY), from public/lol/roles. */
+/** The icon of a lane (TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY), from the CDN. */
 export function laneIconUrl(lane: LeagueRole): string {
-  return `/lol/roles/${LANE_ICON_NAMES[lane]}_icon.png`;
+  return cdnUrl(`lol/roles/${LANE_ICON_NAMES[lane]}_icon.webp`);
 }
 
 /** The lane icons of a League player (Top to Support), each with the lane name as tooltip. Renders nothing for a player without a lane. */
@@ -82,7 +87,16 @@ export function LaneIcons({ lanes, size = 16, className = "" }: { lanes: readonl
   return (
     <span className={`inline-flex flex-none items-center gap-0.5 ${className}`}>
       {lanes.map((lane) => (
-        <img key={lane} src={laneIconUrl(lane)} alt={t(lane)} title={t(lane)} width={size} height={size} className="flex-none" style={{ width: size, height: size }} />
+        <img
+          key={lane}
+          src={laneIconUrl(lane)}
+          alt={t(lane)}
+          title={t(lane)}
+          width={size}
+          height={size}
+          className="flex-none"
+          style={{ width: size, height: size }}
+        />
       ))}
     </span>
   );

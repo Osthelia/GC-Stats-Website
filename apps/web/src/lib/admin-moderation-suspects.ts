@@ -83,12 +83,20 @@ export async function listAdminModerationSuspects(opts: {
       .orderBy(orderBy, desc(moderationSuspects.id))
       .limit(MODERATION_SUSPECTS_PAGE_SIZE)
       .offset((page - 1) * MODERATION_SUSPECTS_PAGE_SIZE),
-    db.select({ count: sql<number>`count(*)::int` }).from(moderationSuspects).where(where),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(moderationSuspects)
+      .where(where),
   ]);
   const count = countRows[0]?.count ?? 0;
 
   const userIds = [...new Set(rows.flatMap((r) => [r.userId, r.reviewedBy]).filter((v): v is string => !!v))];
-  const userRows = userIds.length ? await db.select({ id: users.id, username: users.username }).from(users).where(or(...userIds.map((id) => eq(users.id, id)))) : [];
+  const userRows = userIds.length
+    ? await db
+        .select({ id: users.id, username: users.username })
+        .from(users)
+        .where(or(...userIds.map((id) => eq(users.id, id))))
+    : [];
   const usernameOf = new Map(userRows.map((u) => [u.id, u.username] as const));
 
   return {
@@ -111,7 +119,10 @@ export async function listAdminModerationSuspects(opts: {
 }
 
 export async function getAdminModerationSuspectCounts(): Promise<{ pending: number; actioned: number; dismissed: number }> {
-  const rows = await db.select({ status: moderationSuspects.status, count: sql<number>`count(*)::int` }).from(moderationSuspects).groupBy(moderationSuspects.status);
+  const rows = await db
+    .select({ status: moderationSuspects.status, count: sql<number>`count(*)::int` })
+    .from(moderationSuspects)
+    .groupBy(moderationSuspects.status);
   const result = { pending: 0, actioned: 0, dismissed: 0 };
   for (const row of rows) {
     if (row.status === "pending") result.pending = row.count;
