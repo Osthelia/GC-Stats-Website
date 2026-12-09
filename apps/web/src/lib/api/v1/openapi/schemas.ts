@@ -1474,8 +1474,14 @@ const ApiGroupParticipantShape = {
 export const ApiGroupStandingSchema = z
   .object({
     ...ApiGroupParticipantShape,
-    rank: z.number().int().openapi({ description: "Rank shown on the table. Teams the tiebreakers can't separate share it when the group is set to share ranks (1, 2, 2, 4)." }),
-    position: z.number().int().openapi({ description: "Place in the table, one per team (1, 2, 3, 4), in the order the standings list them. Qualification rules go by it." }),
+    rank: z
+      .number()
+      .int()
+      .openapi({ description: "Rank shown on the table. Teams the tiebreakers can't separate share it when the group is set to share ranks (1, 2, 2, 4)." }),
+    position: z
+      .number()
+      .int()
+      .openapi({ description: "Place in the table, one per team (1, 2, 3, 4), in the order the standings list them. Qualification rules go by it." }),
     seed: z.number().int().nullable(),
     status: z.string().nullable().openapi({ description: "active, qualified or eliminated." }),
     matches_won: z.number().int(),

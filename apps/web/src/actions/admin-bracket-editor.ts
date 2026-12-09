@@ -256,7 +256,13 @@ export type AddGroupMatchesResult =
 async function recordsBeforeRound(game: GameSlug, containerId: number, round: number): Promise<Map<number, { wins: number; losses: number }>> {
   const { matches } = gameTables(game);
   const played = await db
-    .select({ entrantAId: matches.entrantAId, entrantBId: matches.entrantBId, winnerId: matches.winnerId, isForfeit: matches.isForfeit, status: matches.status })
+    .select({
+      entrantAId: matches.entrantAId,
+      entrantBId: matches.entrantBId,
+      winnerId: matches.winnerId,
+      isForfeit: matches.isForfeit,
+      status: matches.status,
+    })
     .from(matches)
     .where(and(eq(matches.containerId, containerId), eq(matches.status, "completed"), lt(matches.round, round)));
   const records = new Map<number, { wins: number; losses: number }>();

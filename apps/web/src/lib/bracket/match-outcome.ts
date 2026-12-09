@@ -25,7 +25,14 @@ export function matchResults(m: {
 }): { entrantId: number; opponentId: number; won: boolean }[] {
   const { entrantAId: a, entrantBId: b } = m;
   if (m.status !== "completed" || a === null || b === null) return [];
-  if (isDoubleForfeit(m)) return [{ entrantId: a, opponentId: b, won: false }, { entrantId: b, opponentId: a, won: false }];
+  if (isDoubleForfeit(m))
+    return [
+      { entrantId: a, opponentId: b, won: false },
+      { entrantId: b, opponentId: a, won: false },
+    ];
   if (m.winnerId === null) return [];
-  return [{ entrantId: a, opponentId: b, won: m.winnerId === a }, { entrantId: b, opponentId: a, won: m.winnerId === b }];
+  return [
+    { entrantId: a, opponentId: b, won: m.winnerId === a },
+    { entrantId: b, opponentId: a, won: m.winnerId === b },
+  ];
 }

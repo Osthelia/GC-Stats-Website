@@ -37,7 +37,16 @@ type FormState = {
 };
 
 function emptyState(): FormState {
-  return { kind: "team", team: null, displayName: "", seed: "", qualificationMode: "auto", qualificationTournament: null, qualificationPointTypeId: "", disqualified: false };
+  return {
+    kind: "team",
+    team: null,
+    displayName: "",
+    seed: "",
+    qualificationMode: "auto",
+    qualificationTournament: null,
+    qualificationPointTypeId: "",
+    disqualified: false,
+  };
 }
 
 function modeFromEntrant(entrant: AdminEntrantRow): QualificationMode {

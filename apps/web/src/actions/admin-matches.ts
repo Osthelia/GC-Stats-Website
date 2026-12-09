@@ -149,9 +149,10 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
 
   // A reopened group match drops its result, and the group's record is worked out again without it.
   // A bracket match keeps its result: its winner and loser have already moved on to the next matches.
-  const [container] = locked && input.status !== "completed"
-    ? await db.select({ containerType: stageContainers.containerType }).from(stageContainers).where(eq(stageContainers.id, existing.containerId)).limit(1)
-    : [];
+  const [container] =
+    locked && input.status !== "completed"
+      ? await db.select({ containerType: stageContainers.containerType }).from(stageContainers).where(eq(stageContainers.id, existing.containerId)).limit(1)
+      : [];
   const reopenedGroupMatch = container?.containerType === "group";
 
   const values = {

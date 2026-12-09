@@ -219,12 +219,14 @@ export async function computeContainerStandings(
  * team of a tie the tiebreakers could not break (1, 2, 2, 4). The engine already gives such a tie one rank; when
  * points rank the table first, the points must be equal too.
  */
-export function assignRanks<T extends RankedStandingsEntry>(ordered: readonly T[], options: { shared: boolean; byPoints: boolean }): (T & { position: number })[] {
+export function assignRanks<T extends RankedStandingsEntry>(
+  ordered: readonly T[],
+  options: { shared: boolean; byPoints: boolean },
+): (T & { position: number })[] {
   const out: (T & { position: number })[] = [];
   ordered.forEach((entry, i) => {
     const before = ordered[i - 1];
-    const tied =
-      options.shared && before !== undefined && before.rank === entry.rank && (!options.byPoints || (before.points ?? 0) === (entry.points ?? 0));
+    const tied = options.shared && before !== undefined && before.rank === entry.rank && (!options.byPoints || (before.points ?? 0) === (entry.points ?? 0));
     out.push({ ...entry, position: i + 1, rank: tied ? out[i - 1]!.rank : i + 1 });
   });
   return out;

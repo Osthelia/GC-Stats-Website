@@ -102,7 +102,8 @@ function GroupMatchCard({
   const live = match.status === "live";
   // A double forfeit has no winner: both teams lost, so a pick on either one counts as right.
   const doubleForfeit = isDoubleForfeit({ ...match, isForfeit: match.isForfeit ?? false });
-  const outcome: PickOutcome = pickedId === null ? "pending" : doubleForfeit ? "correct" : match.winnerId === null ? "pending" : match.winnerId === pickedId ? "correct" : "wrong";
+  const outcome: PickOutcome =
+    pickedId === null ? "pending" : doubleForfeit ? "correct" : match.winnerId === null ? "pending" : match.winnerId === pickedId ? "correct" : "wrong";
   const earned = outcome === "correct" ? pointsPerMatch : 0;
 
   const side = (entrantId: number | null, score: number | null) => {

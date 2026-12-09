@@ -40,7 +40,10 @@ export async function bumpRecordAfterMatch(game: GameSlug, tx: Tx, m: ResolvedGr
       .from(groupEntries)
       .where(and(eq(groupEntries.containerId, m.containerId), inArray(groupEntries.entrantId, [m.winnerEntrantId, m.loserEntrantId])));
     for (const entry of both) {
-      await tx.update(groupEntries).set({ losses: entry.losses + 1 }).where(eq(groupEntries.id, entry.id));
+      await tx
+        .update(groupEntries)
+        .set({ losses: entry.losses + 1 })
+        .where(eq(groupEntries.id, entry.id));
     }
     return;
   }
@@ -85,7 +88,11 @@ async function buildSwissHistory(game: GameSlug, tx: Tx, containerId: number): P
     .select()
     .from(matches)
     .where(and(eq(matches.containerId, containerId), eq(matches.status, "completed")));
-  const disqualified = await disqualifiedEntrantIds(game, tx, rows.flatMap((r) => [r.entrantAId, r.entrantBId]));
+  const disqualified = await disqualifiedEntrantIds(
+    game,
+    tx,
+    rows.flatMap((r) => [r.entrantAId, r.entrantBId]),
+  );
   // A match against a disqualified team is a win, but that team is no opponent: like a bye, it adds nothing to a Buchholz.
   const history = rows
     .filter((r) => r.entrantAId !== null && r.entrantBId !== null && !disqualified.has(r.entrantAId) && !disqualified.has(r.entrantBId))
@@ -104,7 +111,10 @@ export async function disqualifiedEntrantIds(game: GameSlug, tx: Tx, ids: readon
   const { entrants } = gameTables(game);
   const unique = [...new Set(ids.filter((id): id is number => id !== null))];
   if (unique.length === 0) return new Set();
-  const rows = await tx.select({ id: entrants.id }).from(entrants).where(and(inArray(entrants.id, unique), eq(entrants.disqualified, true)));
+  const rows = await tx
+    .select({ id: entrants.id })
+    .from(entrants)
+    .where(and(inArray(entrants.id, unique), eq(entrants.disqualified, true)));
   return new Set(rows.map((r) => r.id));
 }
 
@@ -196,7 +206,13 @@ export async function advanceRoundRobinGroup(game: GameSlug, tx: Tx, m: Resolved
 export async function recordsFromMatches(game: GameSlug, tx: Tx, containerIds: number[]): Promise<Map<number, { wins: number; losses: number }>> {
   const { matches } = gameTables(game);
   const containerMatches = await tx
-    .select({ entrantAId: matches.entrantAId, entrantBId: matches.entrantBId, winnerId: matches.winnerId, status: matches.status, isForfeit: matches.isForfeit })
+    .select({
+      entrantAId: matches.entrantAId,
+      entrantBId: matches.entrantBId,
+      winnerId: matches.winnerId,
+      status: matches.status,
+      isForfeit: matches.isForfeit,
+    })
     .from(matches)
     .where(inArray(matches.containerId, containerIds));
 
