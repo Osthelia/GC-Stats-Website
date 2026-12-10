@@ -122,7 +122,11 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
             setResultErrors({ score: "byeNeedsForfeitScore" });
             return;
           }
-          const byeResult = await reportMatchResult(game, match.id, { winnerId: Number(entrantAId === ENTRANT_NONE ? entrantBId : entrantAId), scoreA, scoreB });
+          const byeResult = await reportMatchResult(game, match.id, {
+            winnerId: Number(entrantAId === ENTRANT_NONE ? entrantBId : entrantAId),
+            scoreA,
+            scoreB,
+          });
           if (!byeResult.ok) {
             setResultErrors(byeResult.fieldErrors);
             return;

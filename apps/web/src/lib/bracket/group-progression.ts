@@ -39,7 +39,12 @@ export async function bumpRecordAfterMatch(game: GameSlug, tx: Tx, m: ResolvedGr
     const both = await tx
       .select()
       .from(groupEntries)
-      .where(and(eq(groupEntries.containerId, m.containerId), inArray(groupEntries.entrantId, [m.winnerEntrantId, ...(m.loserEntrantId === null ? [] : [m.loserEntrantId])])));
+      .where(
+        and(
+          eq(groupEntries.containerId, m.containerId),
+          inArray(groupEntries.entrantId, [m.winnerEntrantId, ...(m.loserEntrantId === null ? [] : [m.loserEntrantId])]),
+        ),
+      );
     for (const entry of both) {
       await tx
         .update(groupEntries)
