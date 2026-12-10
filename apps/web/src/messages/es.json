@@ -4446,6 +4446,7 @@
           "mustBeANonNegativeInteger": "El resultado debe ser un entero no negativo.",
           "mustDetermineAWinner": "Los resultados no pueden estar empatados, un partido debe tener un ganador.",
           "bothCannotForfeit": "Los dos equipos solo pueden perder por forfeit a la vez en un partido de grupo.",
+          "byeNeedsForfeitScore": "Para un BYE, el lado vacío debe tener la puntuación -1.",
           "doubleForfeitHasNextMatch": "Este partido envía a su ganador o perdedor a otro partido, así que los dos equipos no pueden perder por forfeit."
         },
         "wikicode": {

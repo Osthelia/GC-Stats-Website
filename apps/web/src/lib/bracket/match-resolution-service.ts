@@ -60,8 +60,13 @@ export async function resolveMatch(game: GameSlug, input: ResolveMatchInput): Pr
   const match = await getMatch(game, input.matchId);
   if (!match) throw new MatchResolutionValidationError({ matchId: "notFound" });
   if (match.status === "completed") throw new MatchResolutionValidationError({ matchId: "alreadyCompleted" });
-  if (match.entrantAId === null || match.entrantBId === null) {
+  // BYE: a single team is set, the empty side carries the -1 forfeit score and the present team wins.
+  const isBye = match.entrantAId === null || match.entrantBId === null;
+  if (match.entrantAId === null && match.entrantBId === null) {
     throw new MatchResolutionValidationError({ matchId: "notReady" });
+  }
+  if (isBye && (match.entrantAId === null ? input.scoreA : input.scoreB) !== -1) {
+    throw new MatchResolutionValidationError({ score: "byeNeedsForfeitScore" });
   }
   if (input.winnerId !== match.entrantAId && input.winnerId !== match.entrantBId) {
     throw new MatchResolutionValidationError({ winnerId: "mustBeAMatchParticipant" });
@@ -82,7 +87,10 @@ export async function resolveMatch(game: GameSlug, input: ResolveMatchInput): Pr
 
   const loserId = input.winnerId === match.entrantAId ? match.entrantBId : match.entrantAId;
 
-  const { outgoingEdges, downstreamMatches } = await hydrateOutgoingSubgraph(game, input.matchId);
+  const hydrated = await hydrateOutgoingSubgraph(game, input.matchId);
+  const { downstreamMatches } = hydrated;
+  // A BYE has no loser to send down a loser edge.
+  const outgoingEdges = loserId === null ? hydrated.outgoingEdges.filter((e) => e.fromResult !== "loser") : hydrated.outgoingEdges;
   const { patches } = resolveMatchInGraph({
     matchId: String(input.matchId),
     winnerId: String(input.winnerId),

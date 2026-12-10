@@ -4438,6 +4438,7 @@
           "mustBeANonNegativeInteger": "スコアは0以上の整数である必要があります。",
           "mustDetermineAWinner": "スコアを同点にすることはできません。試合には勝者が必要です。",
           "bothCannotForfeit": "両チームが同時に不戦敗になれるのはグループの試合だけです。",
+          "byeNeedsForfeitScore": "BYE の場合、空いている側のスコアは -1 にする必要があります。",
           "doubleForfeitHasNextMatch": "この試合は勝者または敗者を別の試合に送るため、両チームを不戦敗にはできません。"
         },
         "wikicode": {

@@ -4442,6 +4442,7 @@
           "mustBeANonNegativeInteger": "The score must be a non-negative integer.",
           "mustDetermineAWinner": "Scores can't be tied, a match must have a winner.",
           "bothCannotForfeit": "Both teams can only forfeit in a group match.",
+          "byeNeedsForfeitScore": "For a BYE, the empty side must have the score -1.",
           "doubleForfeitHasNextMatch": "This match sends its winner or loser to another match, so both teams can't forfeit it."
         },
         "wikicode": {

@@ -4423,6 +4423,7 @@
           "mustBeANonNegativeInteger": "比分必须是非负整数。",
           "mustDetermineAWinner": "比分不能相同，比赛必须分出胜负。",
           "bothCannotForfeit": "只有小组赛中两支战队才能同时弃权。",
+          "byeNeedsForfeitScore": "BYE 时，空缺的一方比分必须为 -1。",
           "doubleForfeitHasNextMatch": "这场比赛会把胜者或败者送入另一场比赛，因此两队不能同时弃权。"
         },
         "wikicode": {

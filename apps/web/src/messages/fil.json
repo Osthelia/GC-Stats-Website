@@ -4446,6 +4446,7 @@
           "mustBeANonNegativeInteger": "Dapat hindi negatibong integer ang iskor.",
           "mustDetermineAWinner": "Hindi maaaring tabla ang iskor, dapat may nanalo ang isang laban.",
           "bothCannotForfeit": "Sa laban sa grupo lang puwedeng mag-forfeit ang dalawang team nang sabay.",
+          "byeNeedsForfeitScore": "Para sa BYE, dapat -1 ang score ng walang lamang panig.",
           "doubleForfeitHasNextMatch": "Ipinapadala ng laban na ito ang nanalo o natalo sa ibang laban, kaya hindi puwedeng mag-forfeit ang dalawang team."
         },
         "wikicode": {

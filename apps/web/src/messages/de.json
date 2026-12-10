@@ -4441,6 +4441,7 @@
           "mustBeANonNegativeInteger": "Das Ergebnis muss eine nicht negative ganze Zahl sein.",
           "mustDetermineAWinner": "Die Ergebnisse dürfen nicht unentschieden sein. Ein Match muss einen Sieger haben.",
           "bothCannotForfeit": "Beide Teams können nur in einem Gruppenspiel aufgeben.",
+          "byeNeedsForfeitScore": "Bei einem BYE muss die leere Seite das Ergebnis -1 haben.",
           "doubleForfeitHasNextMatch": "Dieses Spiel schickt seinen Sieger oder Verlierer in ein anderes Spiel, daher können nicht beide Teams aufgeben."
         },
         "wikicode": {

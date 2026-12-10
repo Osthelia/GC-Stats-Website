@@ -4430,6 +4430,7 @@
           "mustBeANonNegativeInteger": "점수는 0 이상의 정수여야 합니다.",
           "mustDetermineAWinner": "점수는 동점일 수 없으며, 경기에는 승자가 있어야 합니다.",
           "bothCannotForfeit": "두 팀이 동시에 부전패할 수 있는 것은 조별 경기뿐입니다.",
+          "byeNeedsForfeitScore": "BYE의 경우 비어 있는 쪽의 점수는 -1이어야 합니다.",
           "doubleForfeitHasNextMatch": "이 경기는 승자나 패자를 다른 경기로 보내므로 두 팀 모두 부전패할 수 없습니다."
         },
         "wikicode": {

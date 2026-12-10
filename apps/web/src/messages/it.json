@@ -4442,6 +4442,7 @@
           "mustBeANonNegativeInteger": "Il punteggio deve essere un intero non negativo.",
           "mustDetermineAWinner": "I punteggi non possono essere in parità, un match deve avere un vincitore.",
           "bothCannotForfeit": "I due team possono perdere a tavolino insieme solo in una partita dei gironi.",
+          "byeNeedsForfeitScore": "Per un BYE, il lato vuoto deve avere il punteggio -1.",
           "doubleForfeitHasNextMatch": "Questa partita manda il vincitore o lo sconfitto a un'altra partita, quindi i due team non possono perdere entrambi a tavolino."
         },
         "wikicode": {

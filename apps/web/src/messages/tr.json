@@ -4438,6 +4438,7 @@
           "mustBeANonNegativeInteger": "Skor negatif olmayan bir tam sayı olmalıdır.",
           "mustDetermineAWinner": "Skorlar berabere olamaz, bir maçın galibi olmalıdır.",
           "bothCannotForfeit": "İki takım aynı anda yalnızca bir grup maçında hükmen mağlup olabilir.",
+          "byeNeedsForfeitScore": "BYE için boş taraf -1 skoruna sahip olmalıdır.",
           "doubleForfeitHasNextMatch": "Bu maç kazananını veya kaybedenini başka bir maça gönderiyor, bu yüzden iki takım birden hükmen mağlup olamaz."
         },
         "wikicode": {

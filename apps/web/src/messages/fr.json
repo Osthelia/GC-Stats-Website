@@ -4446,6 +4446,7 @@
           "mustBeANonNegativeInteger": "Le score doit être un entier positif ou nul.",
           "mustDetermineAWinner": "Les scores ne peuvent pas être à égalité, un match doit avoir un vainqueur.",
           "bothCannotForfeit": "Les deux équipes ne peuvent être en forfait que dans un match de groupe.",
+          "byeNeedsForfeitScore": "Pour un BYE, le côté vide doit avoir le score -1.",
           "doubleForfeitHasNextMatch": "Ce match envoie son vainqueur ou son perdant vers un autre match, les deux équipes ne peuvent donc pas être en forfait."
         },
         "wikicode": {

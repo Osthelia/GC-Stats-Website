@@ -22,7 +22,8 @@ export interface ResolvedGroupMatch {
   round: number;
   /** For a double forfeit, it does not matter which team is entered where. */
   winnerEntrantId: number;
-  loserEntrantId: number;
+  /** Null for a BYE (the match had a single team): nobody takes the loss. */
+  loserEntrantId: number | null;
   doubleForfeit?: boolean;
 }
 
@@ -38,7 +39,7 @@ export async function bumpRecordAfterMatch(game: GameSlug, tx: Tx, m: ResolvedGr
     const both = await tx
       .select()
       .from(groupEntries)
-      .where(and(eq(groupEntries.containerId, m.containerId), inArray(groupEntries.entrantId, [m.winnerEntrantId, m.loserEntrantId])));
+      .where(and(eq(groupEntries.containerId, m.containerId), inArray(groupEntries.entrantId, [m.winnerEntrantId, ...(m.loserEntrantId === null ? [] : [m.loserEntrantId])])));
     for (const entry of both) {
       await tx
         .update(groupEntries)
@@ -51,10 +52,13 @@ export async function bumpRecordAfterMatch(game: GameSlug, tx: Tx, m: ResolvedGr
     .select()
     .from(groupEntries)
     .where(and(eq(groupEntries.containerId, m.containerId), eq(groupEntries.entrantId, m.winnerEntrantId)));
-  const [loserEntry] = await tx
-    .select()
-    .from(groupEntries)
-    .where(and(eq(groupEntries.containerId, m.containerId), eq(groupEntries.entrantId, m.loserEntrantId)));
+  const [loserEntry] =
+    m.loserEntrantId === null
+      ? []
+      : await tx
+          .select()
+          .from(groupEntries)
+          .where(and(eq(groupEntries.containerId, m.containerId), eq(groupEntries.entrantId, m.loserEntrantId)));
   if (winnerEntry) {
     await tx
       .update(groupEntries)

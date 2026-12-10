@@ -4449,6 +4449,7 @@
           "mustBeANonNegativeInteger": "Skor harus bilangan bulat tidak negatif.",
           "mustDetermineAWinner": "Skor tidak boleh seri, pertandingan harus memiliki pemenang.",
           "bothCannotForfeit": "Kedua tim hanya bisa walkover sekaligus di pertandingan grup.",
+          "byeNeedsForfeitScore": "Untuk BYE, sisi yang kosong harus memiliki skor -1.",
           "doubleForfeitHasNextMatch": "Pertandingan ini mengirim pemenang atau yang kalah ke pertandingan lain, jadi kedua tim tidak bisa walkover sekaligus."
         },
         "wikicode": {

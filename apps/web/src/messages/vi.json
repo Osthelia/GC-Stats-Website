@@ -4442,6 +4442,7 @@
           "mustBeANonNegativeInteger": "Tỉ số phải là một số nguyên không âm.",
           "mustDetermineAWinner": "Tỉ số không thể hòa, một trận đấu phải có đội thắng.",
           "bothCannotForfeit": "Hai đội chỉ có thể cùng bỏ cuộc trong một trận vòng bảng.",
+          "byeNeedsForfeitScore": "Với BYE, bên còn trống phải có điểm -1.",
           "doubleForfeitHasNextMatch": "Trận này đưa đội thắng hoặc đội thua sang một trận khác, nên cả hai đội không thể cùng bỏ cuộc."
         },
         "wikicode": {

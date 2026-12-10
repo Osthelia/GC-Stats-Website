@@ -4441,6 +4441,7 @@
           "mustBeANonNegativeInteger": "O placar deve ser um inteiro não negativo.",
           "mustDetermineAWinner": "Os placares não podem estar empatados, uma partida precisa ter um vencedor.",
           "bothCannotForfeit": "Os dois times só podem dar W.O. ao mesmo tempo em uma partida de grupo.",
+          "byeNeedsForfeitScore": "Para um BYE, o lado vazio deve ter a pontuação -1.",
           "doubleForfeitHasNextMatch": "Esta partida envia o vencedor ou o perdedor para outra partida, então os dois times não podem dar W.O."
         },
         "wikicode": {

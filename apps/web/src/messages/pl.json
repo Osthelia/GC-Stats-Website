@@ -4441,6 +4441,7 @@
           "mustBeANonNegativeInteger": "Wynik musi być nieujemną liczbą całkowitą.",
           "mustDetermineAWinner": "Wyniki nie mogą być równe, mecz musi mieć zwycięzcę.",
           "bothCannotForfeit": "Obie drużyny mogą przegrać walkowerem jednocześnie tylko w meczu grupowym.",
+          "byeNeedsForfeitScore": "W przypadku BYE puste miejsce musi mieć wynik -1.",
           "doubleForfeitHasNextMatch": "Ten mecz przekazuje zwycięzcę lub przegranego do innego meczu, więc obie drużyny nie mogą przegrać walkowerem."
         },
         "wikicode": {

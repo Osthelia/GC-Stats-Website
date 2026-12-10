@@ -4434,6 +4434,7 @@
           "mustBeANonNegativeInteger": "比分必須是非負整數。",
           "mustDetermineAWinner": "比分不能相同，比賽必須分出勝負。",
           "bothCannotForfeit": "只有小組賽中兩支戰隊才能同時棄權。",
+          "byeNeedsForfeitScore": "BYE 時，空缺的一方比分必須為 -1。",
           "doubleForfeitHasNextMatch": "這場比賽會把勝者或敗者送進另一場比賽，因此兩隊不能同時棄權。"
         },
         "wikicode": {
