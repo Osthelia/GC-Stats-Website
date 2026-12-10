@@ -1810,10 +1810,10 @@
       "body": "Uma doação à associação, por uma plataforma feita para associações.",
       "fee": "Sem taxas"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "Uma doação única ou mensal, sem compromisso.",
-      "fee": "Sem taxas"
+      "fee": "2,90 % + 0,35 €"
     }
   },
   "footer": {

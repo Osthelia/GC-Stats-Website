@@ -1810,10 +1810,10 @@
       "body": "Darowizna dla stowarzyszenia przez platformę stworzoną dla stowarzyszeń.",
       "fee": "Bez opłat"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "Jednorazowa lub comiesięczna darowizna, bez zobowiązań.",
-      "fee": "Bez opłat"
+      "fee": "2,90 % + 0,35 €"
     }
   },
   "footer": {

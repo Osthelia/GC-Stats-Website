@@ -1807,10 +1807,10 @@
       "body": "Derneklere özel bir platform üzerinden derneğe bağış.",
       "fee": "Ücretsiz"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "Tek seferlik veya aylık bağış, taahhüt yok.",
-      "fee": "Ücretsiz"
+      "fee": "2,90 % + 0,35 €"
     }
   },
   "footer": {

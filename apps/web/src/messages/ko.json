@@ -1799,10 +1799,10 @@
       "body": "단체 전용 플랫폼을 통한 협회 후원이에요.",
       "fee": "수수료 없음"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "일회성 또는 월간 후원, 약정 없음.",
-      "fee": "수수료 없음"
+      "fee": "2.90% + €0.35"
     }
   },
   "footer": {

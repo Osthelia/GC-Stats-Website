@@ -1807,10 +1807,10 @@
       "body": "Quyên góp cho hiệp hội qua nền tảng dành riêng cho các hiệp hội.",
       "fee": "Không mất phí"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "Quyên góp một lần hoặc hằng tháng, không ràng buộc.",
-      "fee": "Không mất phí"
+      "fee": "2,90 % + 0,35 €"
     }
   },
   "footer": {

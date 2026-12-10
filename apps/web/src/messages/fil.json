@@ -1811,10 +1811,10 @@
       "body": "Donasyon sa asosasyon gamit ang platform na para sa mga asosasyon.",
       "fee": "Walang bayad"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "Minsanan o buwanang donasyon, walang obligasyon.",
-      "fee": "Walang bayad"
+      "fee": "2.90% + €0.35"
     }
   },
   "footer": {

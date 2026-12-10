@@ -1799,10 +1799,10 @@
       "body": "透過專為社團打造的平台向協會捐款。",
       "fee": "免手續費"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "單次或每月捐款，無需長期承諾。",
-      "fee": "免手續費"
+      "fee": "2.90% + €0.35"
     }
   },
   "footer": {

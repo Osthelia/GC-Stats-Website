@@ -1814,10 +1814,10 @@
       "body": "Donasi untuk asosiasi melalui platform khusus asosiasi.",
       "fee": "Tanpa biaya"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "Donasi sekali atau bulanan, tanpa komitmen.",
-      "fee": "Tanpa biaya"
+      "fee": "2,90 % + 0,35 €"
     }
   },
   "footer": {

@@ -1792,10 +1792,10 @@
       "body": "通过专为社团打造的平台向协会捐款。",
       "fee": "无手续费"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "一次性或每月捐赠，无需长期承诺。",
-      "fee": "无手续费"
+      "fee": "2.90% + €0.35"
     }
   },
   "footer": {

@@ -1810,10 +1810,10 @@
       "body": "Eine Spende an den Verein über eine Plattform für Vereine.",
       "fee": "Ohne Gebühren"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "Eine einmalige oder monatliche Spende, ohne Verpflichtung.",
-      "fee": "Ohne Gebühren"
+      "fee": "2,90 % + 0,35 €"
     }
   },
   "footer": {

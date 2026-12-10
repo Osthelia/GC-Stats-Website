@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 // Same platforms as the support dialog of osthelia.org, keep both in sync.
 const DONATION_OPTIONS = [
   { key: "helloasso", href: "https://www.helloasso.com/associations/osthelia/formulaires/1" },
-  { key: "assoconnect", href: "https://osthelia.assoconnect.com/collect/donation/01M95JN1EXC7FYGQ9RFTTTDW5K/osthelia" },
+  { key: "paypal", href: "https://www.paypal.com/donate/?hosted_button_id=AGZ5M6NWP72RS" },
 ] as const;
 
 const TRIGGER_CLASSES = {
@@ -62,7 +62,7 @@ export function DonateButton({ variant = "footer" }: { variant?: keyof typeof TR
                 <span className="flex min-w-0 flex-col gap-1">
                   <strong className="font-semibold">{t(`${key}.name`)}</strong>
                   <span className="text-[13px] text-muted-foreground">{t(`${key}.body`)}</span>
-                  <span className="text-xs font-semibold text-[#e4ae22]">{t(`${key}.fee`)}</span>
+                  {t.has(`${key}.fee`) ? <span className="text-xs font-semibold text-[#e4ae22]">{t(`${key}.fee`)}</span> : null}
                 </span>
                 <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
               </a>

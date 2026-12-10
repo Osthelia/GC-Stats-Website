@@ -1807,10 +1807,10 @@
       "body": "Una donazione all'associazione, tramite una piattaforma pensata per le associazioni.",
       "fee": "Nessuna commissione"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "Una donazione singola o mensile, senza impegno.",
-      "fee": "Nessuna commissione"
+      "fee": "2,90 % + 0,35 €"
     }
   },
   "footer": {
