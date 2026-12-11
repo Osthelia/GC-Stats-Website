@@ -26,7 +26,15 @@ export type StageField = "name" | "sequenceOrder" | "status" | "startDate" | "en
 export type StageFieldErrors = Partial<Record<StageField, string>>;
 export type StageResult = { ok: true; id: number } | { ok: false; fieldErrors: StageFieldErrors };
 
-export type StageInput = { name: string; sequenceOrder: number; status: StageStatus; startDate: string | null; endDate: string | null; liquipediaLink: string; matchWinPoints: number | null };
+export type StageInput = {
+  name: string;
+  sequenceOrder: number;
+  status: StageStatus;
+  startDate: string | null;
+  endDate: string | null;
+  liquipediaLink: string;
+  matchWinPoints: number | null;
+};
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 

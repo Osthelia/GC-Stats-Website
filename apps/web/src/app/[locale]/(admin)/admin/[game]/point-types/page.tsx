@@ -44,7 +44,11 @@ export default async function AdminPointTypesPage({
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
 
   const { rows: pointTypes, total } = await listAdminPointTypes(game, { q, sort, direction, page });
-  const logoMap = await getEntityLogosBatch("point-type", pointTypes.map((p) => p.id), game);
+  const logoMap = await getEntityLogosBatch(
+    "point-type",
+    pointTypes.map((p) => p.id),
+    game,
+  );
   const logos = Object.fromEntries(logoMap);
   const logoUrls = Object.fromEntries(pointTypes.map((p) => [p.id, currentLogo(logoMap.get(p.id) ?? [])?.thumbnailUrl ?? null]));
   const totalPages = Math.max(1, Math.ceil(total / POINT_TYPES_PAGE_SIZE));

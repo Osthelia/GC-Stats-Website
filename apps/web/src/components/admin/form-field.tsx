@@ -42,7 +42,9 @@ export function FormField({
         {hint && (
           <Tooltip>
             <TooltipTrigger
-              render={<button type="button" aria-label={hint} className="text-muted-foreground hover:text-foreground cursor-help transition-colors active:scale-90" />}
+              render={
+                <button type="button" aria-label={hint} className="text-muted-foreground hover:text-foreground cursor-help transition-colors active:scale-90" />
+              }
             >
               <InfoIcon className="size-3.5" />
             </TooltipTrigger>

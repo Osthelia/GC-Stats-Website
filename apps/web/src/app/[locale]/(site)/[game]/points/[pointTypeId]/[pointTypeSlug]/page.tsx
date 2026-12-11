@@ -49,7 +49,14 @@ export default async function PointsPage({ params }: { params: Params }) {
         <div className="mx-auto flex max-w-[clamp(1500px,88vw,2400px)] items-center gap-5 px-6 py-8">
           <div className="flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-xl border border-neutral-800 bg-white/5">
             {info.logoUrl ? (
-              <ThemedLogoImage dark={info.logoUrl} light={info.logoUrlLight ?? info.logoUrl} alt={info.name} width={80} height={80} className="h-full w-full object-contain p-2" />
+              <ThemedLogoImage
+                dark={info.logoUrl}
+                light={info.logoUrlLight ?? info.logoUrl}
+                alt={info.name}
+                width={80}
+                height={80}
+                className="h-full w-full object-contain p-2"
+              />
             ) : (
               <TrophyIcon className="h-8 w-8" style={{ color: GOLD }} />
             )}

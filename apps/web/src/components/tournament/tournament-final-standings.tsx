@@ -41,10 +41,7 @@ export async function TournamentFinalStandings({ rows, pointsHref = null }: { ro
   function PointsCell({ href, children }: { href: string | null; children: React.ReactNode }) {
     if (!href) return <div className="w-9 shrink-0 text-center">{children}</div>;
     return (
-      <Link
-        href={href}
-        className="w-9 shrink-0 rounded-md text-center transition-all duration-200 hover:bg-white/5 hover:text-[#e4ae22] active:scale-[0.95]"
-      >
+      <Link href={href} className="w-9 shrink-0 rounded-md text-center transition-all duration-200 hover:bg-white/5 hover:text-[#e4ae22] active:scale-[0.95]">
         {children}
       </Link>
     );

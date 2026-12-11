@@ -22,7 +22,15 @@ import type { AdminStageRow } from "@/lib/admin-tournament-detail";
 import type { StageStatus } from "@/lib/stage-status";
 import { useGame } from "@/lib/use-game";
 
-type FormState = { name: string; sequenceOrder: string; status: StageStatus; startDate: string; endDate: string; liquipediaLink: string; matchWinPoints: string };
+type FormState = {
+  name: string;
+  sequenceOrder: string;
+  status: StageStatus;
+  startDate: string;
+  endDate: string;
+  liquipediaLink: string;
+  matchWinPoints: string;
+};
 
 export function StageDialog({
   tournamentId,
