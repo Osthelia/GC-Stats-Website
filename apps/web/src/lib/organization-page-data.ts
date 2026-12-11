@@ -17,6 +17,8 @@ import { rangeLower, rangeUpper, rangeIsOpen } from "@/lib/daterange";
 import { getEntityLogos, themedLogoUrls, getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
 import { visibleTournament } from "@/lib/ghost-visibility";
 import { REGIONS, normalizeRegion } from "@/lib/tournament-regions";
+import { getTranslations } from "next-intl/server";
+import { formatTournamentDates } from "@/lib/tournament-dates";
 import { slugify } from "@/lib/entity-id";
 import { abbreviateTournamentName } from "@/lib/home-data";
 import type { TournamentListCardItem } from "@/components/tournament/tournament-list-card";
@@ -345,8 +347,7 @@ export async function getOrganizationTournaments(game: GameSlug, organizationId:
     rows.map((r) => r.id),
     game,
   );
-  const format = new Intl.DateTimeFormat(TOURNAMENT_DATE_LOCALES[locale], { day: "numeric", month: "short", year: "numeric" });
-  const fmt = (d: string) => format.format(new Date(`${d.slice(0, 10)}T00:00:00`));
+  const unknownDatesLabel = (await getTranslations({ locale, namespace: "tournamentDates" }))("unknown");
 
   return rows.map((r) => {
     const region = REGIONS[normalizeRegion(r.region)];
@@ -356,7 +357,11 @@ export async function getOrganizationTournaments(game: GameSlug, organizationId:
       name: abbreviateTournamentName(r.name),
       region: region.label,
       regionColor: region.color,
-      dates: `${fmt(r.startDate)} - ${fmt(r.endDate)}`,
+      dates: formatTournamentDates(TOURNAMENT_DATE_LOCALES[locale], r.startDate, r.endDate, {
+        unknownLabel: unknownDatesLabel,
+        dayFormat: { day: "numeric", month: "short", year: "numeric" },
+        separator: " - ",
+      }),
       logoUrl: logos.get(r.id)?.dark ?? null,
       logoUrlLight: logos.get(r.id)?.light ?? null,
     };

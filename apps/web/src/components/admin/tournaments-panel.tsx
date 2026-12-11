@@ -8,7 +8,7 @@
 
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter, Link } from "@/i18n/navigation";
@@ -25,6 +25,7 @@ import { defaultTournamentLogo } from "@/lib/default-logos";
 import { cn } from "@/lib/utils";
 import type { AdminTournamentRow, SortDirection } from "@/lib/admin-tournaments";
 import { useGame } from "@/lib/use-game";
+import { formatTournamentDates } from "@/lib/tournament-dates";
 
 /** Every logo needs a fallback (CLAUDE.md) — the site's default tournament icon, same as V1's `$tournament->logo` and the public site, rather than a generic broken-image glyph. */
 function TournamentLogo({ src, name }: { src: string | null; name: string }) {
@@ -58,8 +59,9 @@ export function TournamentsPanel({
   const [creating, setCreating] = useState(false);
   const [isPending, startTransition] = useTransition();
 
-  const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }), [locale]);
-  const formatDate = (value: string) => dateFormat.format(new Date(`${value.slice(0, 10)}T00:00:00`));
+  const tDates = useTranslations("tournamentDates");
+  const formatDates = (start: string | null, end: string | null) =>
+    formatTournamentDates(locale, start, end, { unknownLabel: tDates("unknown"), dayFormat: { day: "2-digit", month: "short", year: "numeric" } });
 
   function handleDelete(tournament: AdminTournamentRow) {
     if (!window.confirm(t("deleteConfirm", { name: tournament.name }))) return;
@@ -141,9 +143,7 @@ export function TournamentsPanel({
                   </div>
                 </TableCell>
                 <TableCell className="text-muted-foreground">{tournament.region ?? "-"}</TableCell>
-                <TableCell className="text-sm text-muted-foreground">
-                  {formatDate(tournament.startDate)} → {formatDate(tournament.endDate)}
-                </TableCell>
+                <TableCell className="text-sm text-muted-foreground">{formatDates(tournament.startDate, tournament.endDate)}</TableCell>
                 <TableCell>
                   <Badge className={tournamentStatusBadgeClass(tournament.status)}>{t(`status.${tournament.status}`)}</Badge>
                 </TableCell>

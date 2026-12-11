@@ -60,10 +60,17 @@ export async function TournamentOverview({
   // groupBracketContainers splits those apart so each gets its own canvas
   // instead of being merged into one giant unrelated mess (see that file's
   // docstring; bug report 2026-09-12, tournament 244).
-  const graphContainers = activeStage.containers.filter((c) => c.graph && c.graph.matches.length > 0);
-  const bracketGroups = groupBracketContainers(graphContainers);
-  const tabContainers = activeStage.containers.filter((c) => !(c.graph && c.graph.matches.length > 0));
-  const containerTabs: TournamentContainerTab[] = tabContainers.map((c) => ({
+  const isGraph = (c: PublicStage["containers"][number]) => Boolean(c.graph && c.graph.matches.length > 0);
+  // Consecutive runs of graph / non-graph containers, rendered in the stage's own container order
+  // (e.g. a Swiss group placed before a bracket must show before it).
+  const runs: { graph: boolean; containers: PublicStage["containers"] }[] = [];
+  for (const c of activeStage.containers) {
+    const graph = isGraph(c);
+    const last = runs[runs.length - 1];
+    if (last && last.graph === graph) last.containers.push(c);
+    else runs.push({ graph, containers: [c] });
+  }
+  const renderTab = (c: PublicStage["containers"][number]): TournamentContainerTab => ({
     id: c.id,
     name: c.name,
     content: c.standings ? (
@@ -71,7 +78,27 @@ export async function TournamentOverview({
     ) : (
       <p className="rounded-lg border border-dashed border-neutral-800 px-3 py-6 text-center text-xs text-neutral-500">{t("containerNotStarted")}</p>
     ),
-  }));
+  });
+  const renderRun = (run: (typeof runs)[number], index: number) => {
+    if (!run.graph) return <TournamentContainerTabs key={`tabs-${index}`} tabs={run.containers.map(renderTab)} />;
+    const bracketGroups = groupBracketContainers(run.containers);
+    return (
+      <div key={`graph-${index}`} className="flex flex-col gap-3 rounded-xl border border-neutral-800 p-4" style={{ background: "var(--gcs-surface-2)" }}>
+        {/* Keyed by stage so switching stages remounts the canvas (fitView only runs on mount). */}
+        {bracketGroups.length > 1 ? (
+          <TournamentContainerTabs
+            tabs={bracketGroups.map((g) => ({
+              id: g.containers[0]!.id,
+              name: g.label,
+              content: <TournamentBracketCanvasLazy key={`${activeStage.id}-${g.key}`} containers={g.containers} tbdLabel={t("tbd")} />,
+            }))}
+          />
+        ) : (
+          <TournamentBracketCanvasLazy key={`${activeStage.id}-${index}`} containers={run.containers} tbdLabel={t("tbd")} />
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -106,27 +133,7 @@ export async function TournamentOverview({
         <p className="rounded-xl border border-dashed border-neutral-800 px-4 py-10 text-center text-sm text-neutral-500">{t("noContainers")}</p>
       )}
 
-      {graphContainers.length > 0 && (
-        <div className="flex flex-col gap-3 rounded-xl border border-neutral-800 p-4" style={{ background: "var(--gcs-surface-2)" }}>
-          {/* Keyed by stage so switching stages remounts the canvas — React
-              Flow's `fitView` only fits once on mount, not on later prop
-              changes, so without this the bracket would stay framed for
-              whichever stage was active first. */}
-          {bracketGroups.length > 1 ? (
-            <TournamentContainerTabs
-              tabs={bracketGroups.map((g) => ({
-                id: g.containers[0]!.id,
-                name: g.label,
-                content: <TournamentBracketCanvasLazy key={`${activeStage.id}-${g.key}`} containers={g.containers} tbdLabel={t("tbd")} />,
-              }))}
-            />
-          ) : (
-            <TournamentBracketCanvasLazy key={activeStage.id} containers={graphContainers} tbdLabel={t("tbd")} />
-          )}
-        </div>
-      )}
-
-      {containerTabs.length > 0 && <TournamentContainerTabs tabs={containerTabs} />}
+      {runs.map(renderRun)}
 
       <TournamentFinalStandings rows={activeStage.finalStandings} pointsHref={pointsHref} />
     </div>

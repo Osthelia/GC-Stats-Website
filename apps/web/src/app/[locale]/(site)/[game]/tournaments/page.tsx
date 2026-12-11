@@ -18,21 +18,9 @@ import { ListPagination } from "@/components/filters/list-pagination";
 import { TournamentBadge } from "@/components/tournament/tournament-badge";
 import { staticTitleMetadata } from "@/lib/page-metadata";
 import { gameFromParams } from "@/lib/game";
+import { formatTournamentDates } from "@/lib/tournament-dates";
 
 export const generateMetadata = staticTitleMetadata("tournamentsPage.title");
-
-// One formatter per locale, reused by every card.
-const dateFormatters = new Map<string, Intl.DateTimeFormat>();
-
-// Calendar dates (no time of day): formatted in UTC so no timezone shifts the day.
-function fmtDate(locale: string, d: string) {
-  let formatter = dateFormatters.get(locale);
-  if (!formatter) {
-    formatter = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" });
-    dateFormatters.set(locale, formatter);
-  }
-  return formatter.format(new Date(`${d.slice(0, 10)}T00:00:00Z`));
-}
 
 export default async function TournamentsPage({
   searchParams,
@@ -43,7 +31,7 @@ export default async function TournamentsPage({
 }) {
   const game = await gameFromParams(routeParams);
   const params = await searchParams;
-  const [t, locale] = await Promise.all([getTranslations("tournamentsPage"), getLocale()]);
+  const [t, tDates, locale] = await Promise.all([getTranslations("tournamentsPage"), getTranslations("tournamentDates"), getLocale()]);
 
   const raw = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
   const region = raw(params.region);
@@ -200,7 +188,11 @@ export default async function TournamentsPage({
 
                 <div className="flex items-center justify-between gap-3 border-t border-neutral-800/70 pt-3">
                   <span className="font-mono text-[11px] text-neutral-500">
-                    {fmtDate(locale, tour.startDate)} - {fmtDate(locale, tour.endDate)}
+                    {formatTournamentDates(locale, tour.startDate, tour.endDate, {
+                      unknownLabel: tDates("unknown"),
+                      dayFormat: { day: "numeric", month: "short" },
+                      separator: " - ",
+                    })}
                   </span>
                   <div className="flex flex-none items-center gap-3 text-[11.5px] text-neutral-400">
                     <span className="flex items-center gap-1">

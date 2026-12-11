@@ -88,7 +88,7 @@ export function QualificationDestinationFields({
             />
           </FormField>
 
-          <FormField label={t("fieldDestinationContainer")} htmlFor={`${idPrefix}-destination-container`} required error={err("destinationContainerId")}>
+          <FormField label={t("fieldDestinationContainer")} htmlFor={`${idPrefix}-destination-container`} error={err("destinationContainerId")}>
             {loading ? (
               <div className="flex h-8 items-center gap-2 text-sm text-muted-foreground">
                 <Loader2Icon className="size-4 animate-spin" />

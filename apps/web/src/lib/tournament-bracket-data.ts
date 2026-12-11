@@ -32,8 +32,8 @@ export type TournamentHeaderInfo = {
   logoUrlLight: string | null;
   region: string | null;
   category: string | null;
-  startDate: string;
-  endDate: string;
+  startDate: string | null;
+  endDate: string | null;
   status: string;
   location: string | null;
   prizePool: string | null;
@@ -297,8 +297,8 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
               sourceMatchId: r.sourceMatchId,
               outcome: r.outcome,
               entrantName: qualifiedIsA ? m.entrantAName : qualifiedIsB ? m.entrantBName : null,
-              label: `${r.destinationTournamentName} · ${r.destinationContainerName}`,
-              url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}?stage=${r.destinationStageId}`,
+              label: r.destinationContainerName ? `${r.destinationTournamentName} · ${r.destinationContainerName}` : r.destinationTournamentName,
+              url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}${r.destinationStageId !== null ? `?stage=${r.destinationStageId}` : ""}`,
             };
           });
           graph = { matches: resolvedMatches, edges: containerEdges, qualifiers };
@@ -330,8 +330,8 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
           qualificationRules = advancementRules.map((r) => ({
             rankFrom: r.rankFrom,
             rankTo: r.rankTo,
-            label: `${r.destinationTournamentName} · ${r.destinationContainerName}`,
-            url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}?stage=${r.destinationStageId}`,
+            label: r.destinationContainerName ? `${r.destinationTournamentName} · ${r.destinationContainerName}` : r.destinationTournamentName,
+            url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}${r.destinationStageId !== null ? `?stage=${r.destinationStageId}` : ""}`,
           }));
         }
 

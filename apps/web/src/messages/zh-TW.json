@@ -645,6 +645,9 @@
     "ongoing": "進行中",
     "upcomingGroup": "即將開始"
   },
+  "tournamentDates": {
+    "unknown": "未定"
+  },
   "formattedDate": {
     "unknown": "未知日期"
   },
@@ -3790,6 +3793,7 @@
         "tooMany": "關鍵詞過多（最多 20 個）。",
         "invalid": "值無效。",
         "beforeStart": "結束日期必須晚於或等於開始日期。",
+        "requiredWithEndDate": "請先設定開始日期，再設定結束日期。",
         "notFound": "未找到該賽事。",
         "hasPlayedMatches": "無法刪除：該賽事已有已進行的比賽，請先移除其階段/對陣表。"
       },
@@ -4126,6 +4130,7 @@
         "sourceMatchLoser": "{label}（{container}，{stage}）的失敗方",
         "matchLabelFallback": "第 {round} 輪",
         "destinationContainer": "晉級至 {container}（{stage}，{tournament}）",
+        "destinationTournament": "晉級至 {tournament}",
         "destinationPlacement": "名次 {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "選擇小組或比賽結果",

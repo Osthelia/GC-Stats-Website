@@ -297,7 +297,7 @@ export type PlayerAchievement = {
   teamName: string;
   placement: number;
   placementLabel: string | null;
-  endDate: string;
+  endDate: string | null;
 };
 
 /**

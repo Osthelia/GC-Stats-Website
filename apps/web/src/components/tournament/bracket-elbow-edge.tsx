@@ -8,7 +8,7 @@
 
 "use client";
 
-import { BaseEdge, type EdgeProps } from "@xyflow/react";
+import { BaseEdge, Position, type EdgeProps } from "@xyflow/react";
 
 export type BracketElbowEdgeData = {
   /**
@@ -50,12 +50,27 @@ const GAP_INSET = 18;
  * produce a pointless few-px sideways jog instead of a straight line
  * (explicit user report, 2026-09-17).
  */
-export function BracketElbowEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, data }: EdgeProps & { data?: BracketElbowEdgeData }) {
+export function BracketElbowEdge({
+  id,
+  sourceX,
+  sourceY,
+  targetX,
+  targetY,
+  targetPosition,
+  style,
+  markerEnd,
+  data,
+}: EdgeProps & { data?: BracketElbowEdgeData }) {
   const gutterY = data?.gutterY;
   const midX = sourceX + (targetX - sourceX) / 2;
 
   let path: string;
-  if (gutterY === undefined) {
+  if (targetPosition === Position.Top) {
+    // Target hangs below the source: leave the right side, drop into the gap above the target, then come in from the top.
+    const outX = sourceX + GAP_INSET / 2;
+    const gapY = targetY - 7;
+    path = `M ${sourceX},${sourceY} L ${outX},${sourceY} L ${outX},${gapY} L ${targetX},${gapY} L ${targetX},${targetY}`;
+  } else if (gutterY === undefined) {
     path = `M ${sourceX},${sourceY} L ${midX},${sourceY} L ${midX},${targetY} L ${targetX},${targetY}`;
   } else {
     const nearSourceX = sourceX + GAP_INSET;

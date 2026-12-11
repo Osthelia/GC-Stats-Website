@@ -21,6 +21,7 @@ import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 import { HeaderUtilityBar } from "@/components/site/header-utility-bar";
 import { AdminPanelLink } from "@/components/site/admin-panel-link";
 import { ShareMenuButton } from "@/components/site/share-menu-button";
+import { formatTournamentDates } from "@/lib/tournament-dates";
 import { isViewerAdmin } from "@/lib/rbac";
 import { EntityTabBar } from "@/components/site/entity-tab-bar";
 import { gameHasMaps, gameHasSeriesGames, gameHasStats, type GameSlug } from "@gc-stats/db/game";
@@ -34,18 +35,6 @@ const SOCIAL_ICONS: Record<string, (props: { className?: string }) => React.Reac
   tiktok: TiktokIcon,
   discord: DiscordIcon,
 };
-
-// tournaments.start_date/end_date are calendar dates, not instants (no time
-// component) — <FormattedDate> is timezone-aware and would risk shifting
-// the displayed day, same reasoning already applied to finance-ledger.tsx
-// and point-types-panel.tsx. Format directly, no `timeZone` option.
-function formatCalendarDate(locale: string, value: string): string {
-  return new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(`${value.slice(0, 10)}T00:00:00`));
-}
 
 function CalendarIcon({ className }: { className?: string }) {
   return (
@@ -89,8 +78,9 @@ export async function TournamentHeader({
   basePath: string;
   activeTab: (typeof TABS)[number];
 }) {
-  const [t, tNav, tShare, locale, isAdmin, stageLinks] = await Promise.all([
+  const [t, tDates, tNav, tShare, locale, isAdmin, stageLinks] = await Promise.all([
     getTranslations("tournamentPage"),
+    getTranslations("tournamentDates"),
     getTranslations("nav"),
     getTranslations("share"),
     getLocale(),
@@ -128,7 +118,10 @@ export async function TournamentHeader({
       key: "dates",
       icon: CalendarIcon,
       label: t("factDates"),
-      value: `${formatCalendarDate(locale, tournament.startDate)} → ${formatCalendarDate(locale, tournament.endDate)}`,
+      value: formatTournamentDates(locale, tournament.startDate, tournament.endDate, {
+        unknownLabel: tDates("unknown"),
+        dayFormat: { day: "numeric", month: "short", year: "numeric" },
+      }),
     },
   ];
   if (tournament.location)

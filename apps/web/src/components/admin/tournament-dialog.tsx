@@ -58,8 +58,8 @@ function stateFromTournament(tournament: AdminTournamentDetailRow): FormState {
     name: tournament.name,
     region: tournament.region ?? "",
     category: tournament.category ?? "",
-    startDate: tournament.startDate.slice(0, 10),
-    endDate: tournament.endDate.slice(0, 10),
+    startDate: tournament.startDate?.slice(0, 10) ?? "",
+    endDate: tournament.endDate?.slice(0, 10) ?? "",
     status: tournament.status,
     active: tournament.active,
     isOfficial: tournament.isOfficial,
@@ -148,7 +148,7 @@ export function TournamentDialog({
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("fieldStartDate")} htmlFor="tn-start-date" required error={err("startDate")}>
+            <FormField label={t("fieldStartDate")} htmlFor="tn-start-date" error={err("startDate")}>
               <Input
                 id="tn-start-date"
                 type="date"
@@ -157,7 +157,7 @@ export function TournamentDialog({
                 aria-invalid={!!fieldErrors.startDate}
               />
             </FormField>
-            <FormField label={t("fieldEndDate")} htmlFor="tn-end-date" required error={err("endDate")}>
+            <FormField label={t("fieldEndDate")} htmlFor="tn-end-date" error={err("endDate")}>
               <Input id="tn-end-date" type="date" value={form.endDate} onChange={(e) => set("endDate", e.target.value)} aria-invalid={!!fieldErrors.endDate} />
             </FormField>
           </div>

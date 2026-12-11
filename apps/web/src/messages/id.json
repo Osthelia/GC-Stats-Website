@@ -645,6 +645,9 @@
     "ongoing": "Berlangsung",
     "upcomingGroup": "Mendatang"
   },
+  "tournamentDates": {
+    "unknown": "TIDAK DIKETAHUI"
+  },
   "formattedDate": {
     "unknown": "Tanggal tidak diketahui"
   },
@@ -3805,6 +3808,7 @@
         "tooMany": "Terlalu banyak kata kunci (maksimal 20).",
         "invalid": "Nilai tidak valid.",
         "beforeStart": "Tanggal selesai harus sama dengan atau setelah tanggal mulai.",
+        "requiredWithEndDate": "Tetapkan tanggal mulai sebelum tanggal selesai.",
         "notFound": "Turnamen tidak ditemukan.",
         "hasPlayedMatches": "Tidak dapat dihapus: turnamen ini memiliki pertandingan yang sudah dimainkan. Hapus dulu tahap/bracketnya."
       },
@@ -4141,6 +4145,7 @@
         "sourceMatchLoser": "Pecundang {label} ({container}, {stage})",
         "matchLabelFallback": "ronde {round}",
         "destinationContainer": "Maju ke {container} ({stage}, {tournament})",
+        "destinationTournament": "Lolos ke {tournament}",
         "destinationPlacement": "Peringkat {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Pilih grup atau hasil pertandingan",

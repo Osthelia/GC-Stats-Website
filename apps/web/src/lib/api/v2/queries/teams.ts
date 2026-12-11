@@ -30,7 +30,13 @@ import { visibleTeam } from "@/lib/ghost-visibility";
 import { rejectGhost } from "@/lib/api/v1/ghost";
 import type { GameSlug } from "@gc-stats/db/game";
 
-export type ApiAchievementEntry = { tournament_id: number; tournament_name: string; placement: number; placement_label: string | null; end_date: string };
+export type ApiAchievementEntry = {
+  tournament_id: number;
+  tournament_name: string;
+  placement: number;
+  placement_label: string | null;
+  end_date: string | null;
+};
 export type ApiAchievementsResponse = { items: ApiAchievementEntry[]; titles: number; podiums: number };
 
 /** Top 3 finishes only — same rule as the public team page (`getTeamAchievements`, lib/team-page-data.ts), duplicated here in the API's own snake_case shape. */

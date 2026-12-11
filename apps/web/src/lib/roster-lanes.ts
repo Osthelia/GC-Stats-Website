@@ -127,7 +127,7 @@ export async function resolveEntryLanes(entries: RosterEntryRef[]): Promise<Map<
  */
 export async function getTournamentLanes(
   tournamentId: number,
-  startDate: string,
+  startDate: string | null,
   people: { entrantId: number; teamId: number | null; personId: number }[],
 ): Promise<Map<string, LeagueRole[]>> {
   const lanes = new Map<string, LeagueRole[]>();
@@ -168,7 +168,7 @@ export async function getTournamentLanes(
               inArray(rosterMemberships.teamId, [...new Set(withTeam.map((p) => p.teamId!))]),
               inArray(rosterMemberships.personId, [...new Set(withTeam.map((p) => p.personId))]),
               inArray(rosterMemberships.role, [...ROLES_WITH_LANES]),
-              sql`${rosterMemberships.period} @> ${startDate}::date`,
+              sql`${rosterMemberships.period} @> ${startDate ?? new Date().toISOString().slice(0, 10)}::date`,
             ),
           ),
   ]);

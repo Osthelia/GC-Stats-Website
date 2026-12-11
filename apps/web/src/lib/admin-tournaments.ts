@@ -52,8 +52,8 @@ export type AdminTournamentRow = {
   logoUrl: string | null;
   region: string | null;
   category: string | null;
-  startDate: string;
-  endDate: string;
+  startDate: string | null;
+  endDate: string | null;
   status: string;
   active: boolean;
   isGhost: boolean;

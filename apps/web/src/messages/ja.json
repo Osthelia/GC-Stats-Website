@@ -645,6 +645,9 @@
     "ongoing": "開催中",
     "upcomingGroup": "今後の予定"
   },
+  "tournamentDates": {
+    "unknown": "未定"
+  },
   "formattedDate": {
     "unknown": "日付不明"
   },
@@ -3794,6 +3797,7 @@
         "tooMany": "キーワードが多すぎます（最大20個）。",
         "invalid": "無効な値です。",
         "beforeStart": "終了日は開始日以降である必要があります。",
+        "requiredWithEndDate": "終了日の前に開始日を設定してください。",
         "notFound": "トーナメントが見つかりません。",
         "hasPlayedMatches": "削除できません。このトーナメントにはすでにプレイ済みの試合があります。先にステージやブラケットを削除してください。"
       },
@@ -4130,6 +4134,7 @@
         "sourceMatchLoser": "{label}（{container}、{stage}）の敗者",
         "matchLabelFallback": "ラウンド{round}",
         "destinationContainer": "{container}（{stage}、{tournament}）に進出",
+        "destinationTournament": "{tournament} に進出",
         "destinationPlacement": "順位{placement}・{label}",
         "bulk": {
           "sourcePlaceholder": "グループまたは試合結果を選択",

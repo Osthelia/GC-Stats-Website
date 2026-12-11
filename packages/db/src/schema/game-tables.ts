@@ -271,8 +271,9 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       category: text("category"),
       prizePool: text("prize_pool"),
       location: text("location"),
-      startDate: date("start_date").notNull(),
-      endDate: date("end_date").notNull(),
+      // Both null = date unknown. Only an end date alone is not allowed; a start date alone shows its month.
+      startDate: date("start_date"),
+      endDate: date("end_date"),
       status: text("status").notNull().default("upcoming"), // 'upcoming' | 'live' | 'finished'
       description: text("description"),
       // Extra search terms (abbreviations, former names) matched by the searches.
@@ -528,6 +529,9 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       sourceMatchId: bigint("source_match_id", { mode: "number" }).references(() => matches.id, { onDelete: "cascade" }),
       outcome: matchResultEnum("outcome"),
       destinationType: text("destination_type").notNull(), // 'container' | 'placement'
+      // Tournament a 'container' rule advances into. Always set for such a rule, even without a destination container (the
+      // phase is not decided yet); then it is the only link to the tournament.
+      destinationTournamentId: bigint("destination_tournament_id", { mode: "number" }).references(() => tournaments.id, { onDelete: "cascade" }),
       destinationContainerId: bigint("destination_container_id", { mode: "number" }).references(() => stageContainers.id, { onDelete: "cascade" }), // may be in ANOTHER tournament
       placement: integer("placement"),
       placementLabel: text("placement_label"),

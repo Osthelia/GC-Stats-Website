@@ -48,6 +48,8 @@ const TOUCH_MIN_FIT_ZOOM = 0.55;
 
 // Vertical gap between two qualifier slots hanging off the same match (its winner AND loser both advancing somewhere).
 const QUALIFIER_GAP = 8;
+// Vertical gap between a match and the qualifier slot hanging below it.
+const QUALIFIER_BELOW_GAP = 14;
 
 const NODE_TYPES = { bracketMatchNode: BracketMatchNode, bracketQualifierNode: BracketQualifierNode };
 
@@ -186,13 +188,17 @@ export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: 
       const index = siblings.indexOf(q);
       const pos = layout.positions.get(source) ?? { x: 0, y: 0 };
       const offsetY = (index - (siblings.length - 1) / 2) * (BRACKET_QUALIFIER_NODE_HEIGHT + QUALIFIER_GAP);
+      // A match with a following match has no free column to its right, so its qualifier hangs below it instead.
+      const below = nonTerminalMatchIds.has(source);
       return {
         id: `qualifier-${i}`,
         type: "bracketQualifierNode",
-        position: {
-          x: (laneMaxX.get(matchLane.get(source)) ?? pos.x) + COLUMN_WIDTH,
-          y: pos.y + (BRACKET_MATCH_NODE_HEIGHT - BRACKET_QUALIFIER_NODE_HEIGHT) / 2 + offsetY,
-        },
+        position: below
+          ? { x: pos.x, y: pos.y + BRACKET_MATCH_NODE_HEIGHT + QUALIFIER_BELOW_GAP + index * (BRACKET_QUALIFIER_NODE_HEIGHT + QUALIFIER_GAP) }
+          : {
+              x: (laneMaxX.get(matchLane.get(source)) ?? pos.x) + COLUMN_WIDTH,
+              y: pos.y + (BRACKET_MATCH_NODE_HEIGHT - BRACKET_QUALIFIER_NODE_HEIGHT) / 2 + offsetY,
+            },
         width: BRACKET_QUALIFIER_NODE_WIDTH,
         height: BRACKET_QUALIFIER_NODE_HEIGHT,
         data: {
@@ -204,6 +210,8 @@ export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: 
               ? t("qualifiedTooltipWinner", { destination: q.label })
               : t("qualifiedTooltipLoser", { destination: q.label }),
           href: q.url,
+          outcome: q.outcome,
+          below,
         } satisfies BracketQualifierNodeData,
         draggable: false,
         selectable: false,
@@ -219,6 +227,7 @@ export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: 
       fromResult: q.outcome,
       crossLane: false,
       alwaysVisible: true,
+      isQualifier: true,
       gutterY: undefined as number | undefined,
     }));
 
@@ -248,6 +257,7 @@ export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: 
           fromResult: e.fromResult,
           crossLane,
           alwaysVisible: e.fromResult === "winner" && !nonTerminalMatchIds.has(String(e.toMatchId)),
+          isQualifier: false,
           gutterY,
         };
       }),
@@ -273,7 +283,8 @@ export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: 
       baseEdges.map((e) => {
         const touchesHovered = hoveredNodeId !== null && (e.source === hoveredNodeId || e.target === hoveredNodeId);
         const visible = !e.crossLane || e.alwaysVisible || touchesHovered;
-        const stroke = touchesHovered ? (e.fromResult === "winner" ? WINNER_EDGE_COLOR : RED) : GOLD;
+        // Qualifier links are always colored by outcome (green winner / red loser).
+        const stroke = touchesHovered || e.isQualifier ? (e.fromResult === "winner" ? WINNER_EDGE_COLOR : RED) : GOLD;
         return {
           id: e.id,
           source: e.source,

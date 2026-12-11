@@ -421,8 +421,8 @@ export const ApiTournamentSchema = z
     category: z.string().nullable(),
     prize_pool: z.string().nullable(),
     location: z.string().nullable(),
-    start_date: z.string(),
-    end_date: z.string(),
+    start_date: z.string().nullable(),
+    end_date: z.string().nullable(),
     status: z.string(),
     description: z.string().nullable(),
   })
@@ -755,7 +755,7 @@ export const ApiAchievementEntrySchema = z
     tournament_name: z.string(),
     placement: z.number().int(),
     placement_label: z.string().nullable(),
-    end_date: z.string(),
+    end_date: z.string().nullable(),
   })
   .openapi("AchievementEntry");
 

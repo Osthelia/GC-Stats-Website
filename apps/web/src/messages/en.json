@@ -645,6 +645,9 @@
     "ongoing": "Ongoing",
     "upcomingGroup": "Upcoming"
   },
+  "tournamentDates": {
+    "unknown": "UNKNOWN"
+  },
   "formattedDate": {
     "unknown": "Unknown date"
   },
@@ -3800,6 +3803,7 @@
         "tooMany": "Too many keywords (20 maximum).",
         "invalid": "Invalid value.",
         "beforeStart": "The end date must be on or after the start date.",
+        "requiredWithEndDate": "Set a start date before the end date.",
         "notFound": "Tournament not found.",
         "hasPlayedMatches": "Can't delete: this tournament has matches that were already played. Remove its stages/brackets first."
       },
@@ -4136,6 +4140,7 @@
         "sourceMatchLoser": "Loser of {label} ({container}, {stage})",
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Advances to {container} ({stage}, {tournament})",
+        "destinationTournament": "Advances to {tournament}",
         "destinationPlacement": "Placement {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Select a group or a match result",

@@ -645,6 +645,9 @@
     "ongoing": "En curso",
     "upcomingGroup": "Próximos"
   },
+  "tournamentDates": {
+    "unknown": "DESCONOCIDA"
+  },
   "formattedDate": {
     "unknown": "Fecha desconocida"
   },
@@ -3804,6 +3807,7 @@
         "tooMany": "Demasiadas palabras clave (20 como máximo).",
         "invalid": "Valor no válido.",
         "beforeStart": "La fecha de fin debe ser igual o posterior a la fecha de inicio.",
+        "requiredWithEndDate": "Indica una fecha de inicio antes de la fecha de fin.",
         "notFound": "Torneo no encontrado.",
         "hasPlayedMatches": "No se puede eliminar: este torneo tiene partidos ya jugados. Elimina primero sus fases/brackets."
       },
@@ -4140,6 +4144,7 @@
         "sourceMatchLoser": "Perdedor de {label} ({container}, {stage})",
         "matchLabelFallback": "ronda {round}",
         "destinationContainer": "Avanza a {container} ({stage}, {tournament})",
+        "destinationTournament": "Avanza a {tournament}",
         "destinationPlacement": "Posición {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Elige un grupo o el resultado de un partido",

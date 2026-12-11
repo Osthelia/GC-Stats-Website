@@ -8,7 +8,7 @@
 
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { CalendarDaysIcon, MapPinIcon, CoinsIcon } from "lucide-react";
@@ -26,6 +26,7 @@ import { defaultTournamentLogo } from "@/lib/default-logos";
 import { cn } from "@/lib/utils";
 import type { AdminTournamentDetailRow } from "@/lib/admin-tournaments";
 import { useGame } from "@/lib/use-game";
+import { formatTournamentDates } from "@/lib/tournament-dates";
 
 /** Every logo needs a fallback (CLAUDE.md) — the site's default tournament icon, same as V1's `$tournament->logo` (always resolves to something, never a broken/missing image). */
 function TournamentLogoTile({ src, name }: { src: string | null; name: string }) {
@@ -55,8 +56,9 @@ export function TournamentDetailHeader({
   const [editing, setEditing] = useState(false);
   const [isPending, startTransition] = useTransition();
 
-  const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }), [locale]);
-  const formatDate = (value: string) => dateFormat.format(new Date(`${value.slice(0, 10)}T00:00:00`));
+  const tDates = useTranslations("tournamentDates");
+  const formatDates = (start: string | null, end: string | null) =>
+    formatTournamentDates(locale, start, end, { unknownLabel: tDates("unknown"), dayFormat: { day: "2-digit", month: "short", year: "numeric" } });
 
   function handleToggleActive() {
     if (!window.confirm(tournament.active ? t("deactivateConfirm") : t("activateConfirm"))) return;
@@ -122,7 +124,7 @@ export function TournamentDetailHeader({
           <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <CalendarDaysIcon className="size-3.5" />
-              {formatDate(tournament.startDate)} → {formatDate(tournament.endDate)}
+              {formatDates(tournament.startDate, tournament.endDate)}
             </span>
             {tournament.location && (
               <span className="flex items-center gap-1.5">

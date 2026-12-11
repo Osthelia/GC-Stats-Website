@@ -80,6 +80,7 @@ type ValidatedRule = {
   sourceMatchId: number | null;
   outcome: "winner" | "loser" | null;
   destinationType: "container" | "placement";
+  destinationTournamentId: number | null;
   destinationContainerId: number | null;
   placement: number | null;
   placementLabel: string | null;
@@ -90,10 +91,13 @@ type ValidatedRule = {
 
 /** Two rules with the same source and destination are the same rule. */
 function ruleKey(
-  rule: Pick<ValidatedRule, "sourceContainerId" | "rankFrom" | "rankTo" | "sourceMatchId" | "outcome" | "destinationContainerId" | "placement">,
+  rule: Pick<
+    ValidatedRule,
+    "sourceContainerId" | "rankFrom" | "rankTo" | "sourceMatchId" | "outcome" | "destinationTournamentId" | "destinationContainerId" | "placement"
+  >,
 ): string {
-  const { sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationContainerId, placement } = rule;
-  return JSON.stringify([sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationContainerId, placement]);
+  const { sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationTournamentId, destinationContainerId, placement } = rule;
+  return JSON.stringify([sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationTournamentId, destinationContainerId, placement]);
 }
 
 async function validateRule(game: GameSlug, input: QualificationRuleInput): Promise<{ fieldErrors: QualificationRuleFieldErrors } | { value: ValidatedRule }> {
@@ -144,6 +148,7 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
     else outcome = input.outcome;
   }
 
+  let destinationTournamentId: number | null = null;
   let destinationContainerId: number | null = null;
   let placement: number | null = null;
   let placementLabel: string | null = null;
@@ -153,29 +158,29 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
 
   if (input.destinationKind === "container") {
     const { tournaments, stages } = gameTables(game);
-    let destinationTournamentFound = false;
     if (input.destinationTournamentId === null) {
       fieldErrors.destinationTournamentId = "required";
     } else {
       const [tournament] = await db.select({ id: tournaments.id }).from(tournaments).where(eq(tournaments.id, input.destinationTournamentId));
       if (!tournament) fieldErrors.destinationTournamentId = "notFound";
-      else destinationTournamentFound = true;
+      else destinationTournamentId = tournament.id;
     }
 
-    if (input.destinationContainerId === null) {
-      fieldErrors.destinationContainerId = "required";
-    } else if (sourceContainerIdForSelfCheck !== null && input.destinationContainerId === sourceContainerIdForSelfCheck) {
-      fieldErrors.destinationContainerId = "selfQualification";
-    } else if (destinationTournamentFound && input.destinationTournamentId !== null) {
-      const [dest] = await db
-        .select({ id: stageContainers.id, containerType: stageContainers.containerType, tournamentId: stages.tournamentId })
-        .from(stageContainers)
-        .innerJoin(stages, eq(stages.id, stageContainers.stageId))
-        .where(eq(stageContainers.id, input.destinationContainerId));
-      if (!dest) fieldErrors.destinationContainerId = "notFound";
-      else if (dest.tournamentId !== input.destinationTournamentId) fieldErrors.destinationContainerId = "notInTournament";
-      else if (dest.containerType === "set") fieldErrors.destinationContainerId = "invalid";
-      else destinationContainerId = dest.id;
+    // The destination container is optional: the phase may not be decided yet.
+    if (input.destinationContainerId !== null) {
+      if (sourceContainerIdForSelfCheck !== null && input.destinationContainerId === sourceContainerIdForSelfCheck) {
+        fieldErrors.destinationContainerId = "selfQualification";
+      } else if (destinationTournamentId !== null) {
+        const [dest] = await db
+          .select({ id: stageContainers.id, containerType: stageContainers.containerType, tournamentId: stages.tournamentId })
+          .from(stageContainers)
+          .innerJoin(stages, eq(stages.id, stageContainers.stageId))
+          .where(eq(stageContainers.id, input.destinationContainerId));
+        if (!dest) fieldErrors.destinationContainerId = "notFound";
+        else if (dest.tournamentId !== destinationTournamentId) fieldErrors.destinationContainerId = "notInTournament";
+        else if (dest.containerType === "set") fieldErrors.destinationContainerId = "invalid";
+        else destinationContainerId = dest.id;
+      }
     }
   } else {
     const parsedPlacement = Number(input.placement);
@@ -215,6 +220,7 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
       sourceMatchId,
       outcome,
       destinationType: input.destinationKind,
+      destinationTournamentId,
       destinationContainerId,
       placement,
       placementLabel,

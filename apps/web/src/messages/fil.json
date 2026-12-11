@@ -645,6 +645,9 @@
     "ongoing": "Kasalukuyan",
     "upcomingGroup": "Paparating"
   },
+  "tournamentDates": {
+    "unknown": "HINDI ALAM"
+  },
   "formattedDate": {
     "unknown": "Hindi alam na petsa"
   },
@@ -3802,6 +3805,7 @@
         "tooMany": "Masyadong maraming keyword (hanggang 20).",
         "invalid": "Hindi wastong value.",
         "beforeStart": "Dapat ay kapareho o pagkatapos ng petsa ng simula ang petsa ng pagtatapos.",
+        "requiredWithEndDate": "Magtakda ng petsa ng simula bago ang petsa ng pagtatapos.",
         "notFound": "Hindi nahanap ang torneo.",
         "hasPlayedMatches": "Hindi mabubura: may mga laban na ang torneong ito na nalaro na. Alisin muna ang mga stage/bracket nito."
       },
@@ -4138,6 +4142,7 @@
         "sourceMatchLoser": "Natalo sa {label} ({container}, {stage})",
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Uusad sa {container} ({stage}, {tournament})",
+        "destinationTournament": "Aabante sa {tournament}",
         "destinationPlacement": "Placement {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Pumili ng grupo o resulta ng laban",

@@ -10,7 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
@@ -76,7 +76,7 @@ async function findAutoSources(game: GameSlug, client: Db, tournamentId: number,
     .where(
       and(
         eq(stageQualifications.destinationType, "container"),
-        inArray(stageQualifications.destinationContainerId, destinationContainerIds),
+        or(eq(stageQualifications.destinationTournamentId, tournamentId), inArray(stageQualifications.destinationContainerId, destinationContainerIds)),
         inArray(sourceEntrant.teamId, teamIds),
         ne(sourceEntrant.tournamentId, tournamentId),
       ),

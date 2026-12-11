@@ -146,7 +146,8 @@ export const getCalendarMonth = unstable_cache(
         .where(
           and(
             lt(tournaments.startDate, to),
-            gte(tournaments.endDate, from),
+            // A tournament with only a start date lasts that day. Without a start date it is not on the calendar.
+            gte(sql`coalesce(${tournaments.endDate}, ${tournaments.startDate})`, from),
             tournamentFilters,
             filters.teamId === undefined
               ? undefined
@@ -163,21 +164,25 @@ export const getCalendarMonth = unstable_cache(
     ]);
 
     return [
-      ...tournamentRows.map((tournament) => {
-        const exclusiveEnd = new Date(`${tournament.end}T00:00:00Z`);
+      ...tournamentRows.flatMap((tournament) => {
+        // Never null here (the query requires a start date), narrowed for the types.
+        if (!tournament.start) return [];
+        const exclusiveEnd = new Date(`${tournament.end ?? tournament.start}T00:00:00Z`);
         exclusiveEnd.setUTCDate(exclusiveEnd.getUTCDate() + 1);
         const regionMeta = REGIONS[normalizeRegion(tournament.region)];
 
-        return {
-          id: `tournament-${tournament.id}`,
-          title: tournament.name,
-          start: tournament.start,
-          // FullCalendar's all-day end is exclusive; the database's is inclusive.
-          end: exclusiveEnd.toISOString().slice(0, 10),
-          allDay: true,
-          color: regionMeta.color,
-          extendedProps: { href: `/tournaments/${tournament.id}/${slugify(tournament.name, "tournament")}`, region: regionMeta.short },
-        };
+        return [
+          {
+            id: `tournament-${tournament.id}`,
+            title: tournament.name,
+            start: tournament.start,
+            // FullCalendar's all-day end is exclusive; the database's is inclusive.
+            end: exclusiveEnd.toISOString().slice(0, 10),
+            allDay: true,
+            color: regionMeta.color,
+            extendedProps: { href: `/tournaments/${tournament.id}/${slugify(tournament.name, "tournament")}`, region: regionMeta.short },
+          },
+        ];
       }),
       ...matchRows.map((match) => ({
         id: `match-${match.id}`,

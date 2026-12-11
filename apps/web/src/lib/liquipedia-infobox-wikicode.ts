@@ -13,8 +13,8 @@
 export type InfoboxInput = {
   name: string;
   organizer: string | null;
-  startDate: string;
-  endDate: string;
+  startDate: string | null;
+  endDate: string | null;
   /** Raw prize pool text such as "€35,000". */
   prizePool: string | null;
   /** Social handles by Liquipedia key (twitter, twitch, discord, youtube, ...). */
@@ -68,8 +68,8 @@ export function buildInfoboxWikicode(input: InfoboxInput): string {
     ["type", toComplete("Online or Offline")],
     ["country", toComplete()],
     ["gc", "true"],
-    ["sdate", input.startDate],
-    ["edate", input.endDate],
+    ["sdate", input.startDate ?? toComplete("start date")],
+    ["edate", input.endDate ?? toComplete("end date")],
     ["localcurrency", prize?.currency ?? toComplete("currency code")],
     ["prizepool", prize?.amount ?? toComplete("amount")],
     ...Object.entries(input.socials).map(([key, value]): [string, string | null] => [key, socialHandle(key, value)]),

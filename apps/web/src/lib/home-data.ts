@@ -22,6 +22,8 @@ import { buildTeamDisplayResolver } from "@/lib/historical-team-display";
 import { slugify } from "@/lib/entity-id";
 import { formatSideScore } from "@/lib/match-score-format";
 import { isNewsPublishedCondition } from "@/lib/news-publish-condition";
+import { getTranslations } from "next-intl/server";
+import { formatTournamentDates } from "@/lib/tournament-dates";
 import { HOME_TOURNAMENTS_TAG } from "@/lib/cache-tags";
 import type { AppLocale } from "@/i18n/routing";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -339,9 +341,8 @@ export async function getHomeTournamentGroups(
   const cutoff = new Date();
   cutoff.setMonth(cutoff.getMonth() + 3);
   const cutoffIso = cutoff.toISOString().slice(0, 10);
-  const rows = allRows.filter((t) => t.status === "live" || t.startDate.slice(0, 10) <= cutoffIso);
-  const dateFormat = new Intl.DateTimeFormat(INTL_LOCALE[locale], { day: "numeric", month: "short" });
-  const fmt = (d: string) => dateFormat.format(new Date(d));
+  const rows = allRows.filter((t) => t.status === "live" || (t.startDate !== null && t.startDate.slice(0, 10) <= cutoffIso));
+  const unknownDatesLabel = (await getTranslations({ locale, namespace: "tournamentDates" }))("unknown");
 
   const toTournament = (t: (typeof rows)[number]): HomeTournament => {
     // normalizeRegion always returns a key of REGIONS ("other" when unknown).
@@ -353,7 +354,11 @@ export async function getHomeTournamentGroups(
       name: abbreviateTournamentName(t.name),
       region: region.label,
       regionColor: region.color,
-      dates: `${fmt(t.startDate)} – ${fmt(t.endDate)}`,
+      dates: formatTournamentDates(INTL_LOCALE[locale], t.startDate, t.endDate, {
+        unknownLabel: unknownDatesLabel,
+        dayFormat: { day: "numeric", month: "short" },
+        separator: " – ",
+      }),
       logoUrl: t.logoUrl,
       logoUrlLight: t.logoUrlLight,
     };

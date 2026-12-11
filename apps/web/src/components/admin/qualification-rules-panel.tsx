@@ -48,10 +48,12 @@ function sourceLabel(rule: AdminQualificationRule, t: ReturnType<typeof useTrans
 
 function destinationLabel(rule: AdminQualificationRule, t: ReturnType<typeof useTranslations>): string {
   if (rule.destination.kind === "container") {
+    const tournament = `${rule.destination.tournamentName} #${rule.destination.tournamentId}`;
+    if (rule.destination.containerName === null) return t("destinationTournament", { tournament });
     return t("destinationContainer", {
       container: rule.destination.containerName,
-      stage: rule.destination.stageName,
-      tournament: `${rule.destination.tournamentName} #${rule.destination.tournamentId}`,
+      stage: rule.destination.stageName ?? "",
+      tournament,
     });
   }
   return t("destinationPlacement", { placement: rule.destination.placement, label: rule.destination.placementLabel });

@@ -25,8 +25,8 @@ export type ApiTournament = {
   category: string | null;
   prize_pool: string | null;
   location: string | null;
-  start_date: string;
-  end_date: string;
+  start_date: string | null;
+  end_date: string | null;
   status: string;
   description: string | null;
 };

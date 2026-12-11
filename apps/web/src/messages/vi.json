@@ -645,6 +645,9 @@
     "ongoing": "Đang diễn ra",
     "upcomingGroup": "Sắp diễn ra"
   },
+  "tournamentDates": {
+    "unknown": "CHƯA XÁC ĐỊNH"
+  },
   "formattedDate": {
     "unknown": "Ngày không xác định"
   },
@@ -3798,6 +3801,7 @@
         "tooMany": "Quá nhiều từ khóa (tối đa 20).",
         "invalid": "Giá trị không hợp lệ.",
         "beforeStart": "Ngày kết thúc phải bằng hoặc sau ngày bắt đầu.",
+        "requiredWithEndDate": "Hãy đặt ngày bắt đầu trước ngày kết thúc.",
         "notFound": "Không tìm thấy giải đấu.",
         "hasPlayedMatches": "Không thể xóa: giải đấu này có các trận đấu đã được chơi. Hãy gỡ các giai đoạn/nhánh đấu của nó trước."
       },
@@ -4134,6 +4138,7 @@
         "sourceMatchLoser": "Đội thua của {label} ({container}, {stage})",
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Đi tiếp đến {container} ({stage}, {tournament})",
+        "destinationTournament": "Đi tiếp đến {tournament}",
         "destinationPlacement": "Thứ hạng {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Chọn bảng hoặc kết quả trận đấu",

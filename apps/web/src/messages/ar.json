@@ -645,6 +645,9 @@
     "ongoing": "جارية",
     "upcomingGroup": "القادمة"
   },
+  "tournamentDates": {
+    "unknown": "غير معروف"
+  },
   "formattedDate": {
     "unknown": "تاريخ غير معروف"
   },
@@ -3790,6 +3793,7 @@
         "tooMany": "عدد الكلمات المفتاحية كبير جدًا (20 كحد أقصى).",
         "invalid": "قيمة غير صالحة.",
         "beforeStart": "يجب أن يكون تاريخ الانتهاء مساويًا لتاريخ البدء أو بعده.",
+        "requiredWithEndDate": "حدّد تاريخ بداية قبل تاريخ النهاية.",
         "notFound": "البطولة غير موجودة.",
         "hasPlayedMatches": "لا يمكن الحذف: تحتوي هذه البطولة على مباريات لُعبت بالفعل. احذف مراحلها وشجراتها أولًا."
       },
@@ -4126,6 +4130,7 @@
         "sourceMatchLoser": "الخاسر في {label} ({container}، {stage})",
         "matchLabelFallback": "الجولة {round}",
         "destinationContainer": "يتأهل إلى {container} ({stage}، {tournament})",
+        "destinationTournament": "ينتقل إلى {tournament}",
         "destinationPlacement": "المركز {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "اختر مجموعة أو نتيجة مباراة",

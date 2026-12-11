@@ -645,6 +645,9 @@
     "ongoing": "กำลังแข่งขัน",
     "upcomingGroup": "กำลังจะมาถึง"
   },
+  "tournamentDates": {
+    "unknown": "ไม่ทราบ"
+  },
   "formattedDate": {
     "unknown": "ไม่ทราบวันที่"
   },
@@ -3782,6 +3785,7 @@
         "tooMany": "คีย์เวิร์ดมากเกินไป (สูงสุด 20)",
         "invalid": "ค่าไม่ถูกต้อง",
         "beforeStart": "วันสิ้นสุดต้องตรงหรือหลังวันเริ่มต้น",
+        "requiredWithEndDate": "กำหนดวันเริ่มก่อนวันสิ้นสุด",
         "notFound": "ไม่พบทัวร์นาเมนต์",
         "hasPlayedMatches": "ลบไม่ได้: ทัวร์นาเมนต์นี้มีแมตช์ที่แข่งไปแล้ว ลบสเตจ/สายการแข่งขันก่อน"
       },
@@ -4118,6 +4122,7 @@
         "sourceMatchLoser": "ผู้แพ้ของ {label} ({container}, {stage})",
         "matchLabelFallback": "รอบ {round}",
         "destinationContainer": "ผ่านไปยัง {container} ({stage}, {tournament})",
+        "destinationTournament": "เข้ารอบไปยัง {tournament}",
         "destinationPlacement": "อันดับ {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "เลือกกลุ่มหรือผลการแข่งขัน",

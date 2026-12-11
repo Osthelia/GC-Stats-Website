@@ -30,8 +30,8 @@ export type TournamentListRow = {
   category: string | null;
   prizePool: string | null;
   location: string | null;
-  startDate: string;
-  endDate: string;
+  startDate: string | null;
+  endDate: string | null;
   status: string;
   teamsCount: number;
   logoUrl: string | null;
