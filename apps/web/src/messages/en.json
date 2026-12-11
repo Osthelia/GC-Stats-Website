@@ -8,11 +8,9 @@
     "tournaments": "Tournaments",
     "news": "News",
     "calendar": "Calendar",
-    "forum": "Forum",
     "about": "About",
     "search": "Search",
     "login": "Login",
-    "signIn": "Sign in",
     "register": "Register",
     "myProfile": "My profile",
     "myAccount": "My account",
@@ -101,11 +99,6 @@
       "error": {
         "invalid": "Please enter a valid email address.",
         "tooManyAttempts": "Too many attempts. Please wait a while and try again."
-      },
-      "email": {
-        "subject": "Reset your GC-Stats password",
-        "body": "Click the button below to choose a new password. This link expires in 1 hour.",
-        "cta": "Reset password"
       }
     },
     "resetPassword": {
@@ -255,7 +248,6 @@
       "notLinked": "Not linked",
       "connect": "Connect",
       "unlink": "Unlink",
-      "unlinkSuccess": "Account unlinked.",
       "linkedSuccess": "{provider} connected.",
       "error": {
         "lastAuthMethod": "This is your only sign-in method: add another one (a password or a passkey) before unlinking it.",
@@ -673,10 +665,6 @@
     "noNewsLanguageFound": "No language found.",
     "newsLanguagesCount": "{count, plural, one {# language} other {# languages}}"
   },
-  "comingSoon": {
-    "title": "Page under construction",
-    "body": "This page is part of GC-Stats V2, currently in development."
-  },
   "errors": {
     "backHome": "Back to home",
     "backToDashboard": "Back to dashboard",
@@ -702,11 +690,6 @@
       "code": "401",
       "title": "Sign in required",
       "body": "You need to be signed in to access this page."
-    },
-    "global": {
-      "title": "Something went wrong",
-      "body": "An unexpected error occurred. Please reload the page.",
-      "reload": "Reload page"
     }
   },
   "aboutPage": {
@@ -1116,8 +1099,7 @@
     "actionDecider": "Decider",
     "sideAttack": "Attack",
     "sideDefense": "Defense",
-    "openMatch": "Open the match",
-    "imageRemoved": "The image of this alert was removed by GC Stats moderation."
+    "openMatch": "Open the match"
   },
   "supportUs": {
     "title": "Support us",
@@ -1353,7 +1335,6 @@
     "ledgerTitle": "Ledger",
     "empty": "No entries recorded yet.",
     "income": "Income",
-    "expense": "Expense",
     "jsonFeedNote": "This ledger is also available as JSON, for other GC Stats projects that reuse these entries, at",
     "category": {
       "Donation": "Donation",
@@ -1405,10 +1386,6 @@
     "history": "History →",
     "noFormers": "No former members recorded.",
     "historyTitle": "{team} - Players history",
-    "historyCurrent": "Current roster",
-    "historyFormer": "Former members",
-    "historyNoCurrent": "No roster members yet.",
-    "historyNoFormer": "No former members recorded.",
     "historyPrevious": "Previous",
     "historyNext": "Next",
     "historyPageOf": "Page {page} of {total}",
@@ -1531,7 +1508,6 @@
     "matchesFilterResultLoss": "Loss",
     "matchesFilterResultDraw": "Draw",
     "tabStats": "Stats",
-    "statsTitle": "{player} - Stats",
     "statsIdentityColumn": "Agent",
     "statsColumnsButton": "Columns",
     "statsModeAvg": "Average",
@@ -1589,10 +1565,6 @@
       "tradedDeaths": "Traded deaths"
     },
     "historyTitle": "{player} - Teams history",
-    "historyCurrent": "Current teams",
-    "historyFormer": "Former teams",
-    "historyNoCurrent": "No current team.",
-    "historyNoFormer": "No former teams recorded.",
     "historyPrevious": "Previous",
     "historyNext": "Next",
     "historyPageOf": "Page {page} of {total}",
@@ -1719,7 +1691,6 @@
   },
   "matchPage": {
     "statusLive": "Live",
-    "statusCompleted": "Completed",
     "statusUpcoming": "Upcoming",
     "bestOf": "Best of {n}",
     "unknownDate": "Date to be announced",
@@ -1732,11 +1703,7 @@
     "noMaps": "No maps recorded for this match yet.",
     "notPlayedYet": "Not played yet",
     "notPlayed": "Not played",
-    "noScoreboard": "No scoreboard available.",
     "colAgent": "Agent",
-    "colKills": "K",
-    "colDeaths": "D",
-    "colAssists": "A",
     "colRating": "R",
     "colAcs": "ACS",
     "colAdr": "ADR",
@@ -1768,10 +1735,8 @@
     "allMaps": "All Maps",
     "vs": "vs",
     "mvp": "MVP",
-    "statsCaption": "{team} stats",
     "noVeto": "No veto data",
     "roundHistory": "Round history",
-    "unknownTournament": "Unknown tournament",
     "teamTbd": "TBD",
     "teamBye": "BYE",
     "discussion": "Discussion",
@@ -1784,7 +1749,6 @@
     "duration": "Duration",
     "forfeit": "Forfeit",
     "towers": "Towers",
-    "inhibitors": "Inhibitors",
     "dragons": "Dragons",
     "barons": "Barons",
     "heralds": "Rift Heralds",
@@ -1793,7 +1757,6 @@
     "ban": "Ban",
     "pick": "Pick",
     "unplacedPicks": "Picks not placed yet",
-    "colChampion": "Champion",
     "allGames": "All games",
     "draft": "Draft"
   },
@@ -1835,10 +1798,6 @@
     "legal": "Legal notice",
     "terms": "Terms of use",
     "privacy": "Privacy",
-    "data": "Data",
-    "transparency": "Transparency",
-    "finance": "Finance",
-    "developers": "Developers",
     "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord bot"
@@ -2054,7 +2013,6 @@
     "dashboard": {
       "title": "Dashboard",
       "subtitle": "Overview of the platform.",
-      "users": "Users",
       "teams": "Teams",
       "tournaments": "Tournaments",
       "players": "Players",
@@ -2153,9 +2111,7 @@
         }
       },
       "account": {
-        "heading": "Account",
-        "bio": "Bio",
-        "socials": "Social links"
+        "bio": "Bio"
       },
       "linkedPlayer": {
         "title": "Player",
@@ -2181,7 +2137,6 @@
         "title": "Organizations",
         "empty": "No organization access.",
         "owner": "Owner",
-        "role": "Role",
         "noRole": "No role"
       },
       "messagesPanel": {
@@ -2521,14 +2476,11 @@
         },
         "cancel": "Cancel",
         "confirmTitle": "Confirm deletion",
-        "rosterSince": "Since {date}",
         "rosterOngoing": "{since} → today",
         "rosterPeriod": "{since} → {until}",
         "rosterPast": "Past member",
-        "rosterInactiveSince": "Inactive since {date}",
         "rosterInactiveSinceLabel": "Inactive since",
         "rosterAddFromLabel": "Joined on",
-        "rosterAddUntilLabel": "Left on",
         "rosterDelete": "Delete",
         "rosterDeleteConfirm": "Permanently delete {handle} from the roster? This can't be undone.",
         "conflictTitle": "Close other teams?",
@@ -2539,9 +2491,6 @@
         "rosterDeleteError": {
           "notFound": "This roster entry no longer exists."
         },
-        "rosterMarkInactive": "Mark inactive",
-        "rosterMarkActive": "Mark active",
-        "rosterRemove": "Remove",
         "rosterEmpty": "No active members.",
         "rosterAddTitle": "Add a member",
         "rosterAddPersonLabel": "Person",
@@ -2722,7 +2671,6 @@
         "linkedAccountNone": "No linked account.",
         "linkedAccountUnlink": "Unlink",
         "linkedAccountUnlinkConfirm": "Unlink account {username} from this player?",
-        "linkedAccountPickLabel": "Link an account",
         "linkedAccountPlaceholder": "Select…",
         "linkedAccountSearchPlaceholder": "Search a handle or email…",
         "linkedAccountNoResults": "No results.",
@@ -2744,16 +2692,11 @@
         "fieldLiquipedia": "Liquipedia link",
         "fieldActive": "Active player",
         "fieldTeam": "Current team",
-        "fieldTeamNone": "(None)",
         "save": "Save",
         "saveSuccess": "Profile updated.",
-        "historyRole": "{role} - {team}",
-        "historySince": "since {date}",
-        "historyUntil": "until {date}",
         "historyEmpty": "No history.",
         "historyPastTitle": "History",
         "historyPast": "Past team",
-        "historyInactiveSince": "Inactive since {date}",
         "historyInactiveSinceLabel": "Inactive since",
         "historyAddTitle": "Add a team",
         "historyAddTeamLabel": "Team",
@@ -2762,7 +2705,6 @@
         "historyAddTeamNoResults": "No results.",
         "historyAddRole": "Role",
         "historyAddFromLabel": "Joined on",
-        "historyAddUntilLabel": "Left on",
         "historyAddSubmit": "Add",
         "historyDelete": "Delete",
         "historyDeleteConfirm": "Permanently delete this stint at {team}? This can't be undone.",
@@ -3209,7 +3151,6 @@
       "msValue": "{value} ms",
       "chartHeading": "Requests per day",
       "chartEmpty": "No requests in the last 30 days.",
-      "chartSummary": "{requests, plural, =0 {No requests} one {1 request} other {# requests}} and {errors, plural, =0 {no errors} one {1 error} other {# errors}} over the last 30 days.",
       "endpointsHeading": "Endpoints",
       "endpointsEmpty": "No requests in the last 30 days.",
       "columnEndpoint": "Endpoint",
@@ -4041,8 +3982,6 @@
         "assignEntrantsEmpty": "No entrants in this tournament.",
         "assignEntrantsInGroup": "In {name}",
         "assignEntrantsSuccess": "Entrants updated.",
-        "startSwissButton": "Start round 1",
-        "startSwissSuccess": "Round 1 generated.",
         "addMatchButton": "Add a match",
         "addMatchTitle": "Add a match in {name}",
         "addMatchDescription": "The match is added to the chosen round, even if the group has already started. Teams can stay TBD and be assigned later from the match page.",
@@ -4479,7 +4418,6 @@
         "publicPageButton": "View public page",
         "backToMatch": "← {entrantA} vs {entrantB}",
         "vetoNavButton": "Veto",
-        "mapsNavButton": "Maps",
         "roundLabel": "Round {round}",
         "vsLabel": "VS",
         "infoHeading": "Information",
@@ -4517,9 +4455,6 @@
           "entrantNotFound": "Entrant not found.",
           "entrantNotInGroup": "This team isn't assigned to this group."
         },
-        "resultHeading": "Result",
-        "finalScore": "Final score: {scoreA} - {scoreB}",
-        "wasForfeit": "forfeit win",
         "resultNeedsBothEntrants": "Both teams must be set before a result can be reported.",
         "fieldScoreA": "Team A score",
         "fieldScoreB": "Team B score",
@@ -4527,9 +4462,6 @@
         "fieldWinner": "Winner",
         "entrantALabel": "Team A",
         "entrantBLabel": "Team B",
-        "fieldIsForfeit": "Forfeit win",
-        "resultSubmitButton": "Save result",
-        "resultSaveSuccess": "Result saved.",
         "resultError": {
           "required": "This field is required.",
           "invalid": "Invalid value.",
@@ -4637,8 +4569,6 @@
           "columnTeam": "Team",
           "columnMap": "Map",
           "columnType": "Type",
-          "columnSide": "Side",
-          "columnSidePickedBy": "Side picked by",
           "mapLabel": "Map",
           "teamNone": "None",
           "mapNone": "None",
@@ -6955,7 +6885,6 @@
     "news": {
       "title": "News",
       "subtitle": "Articles published under this organization.",
-      "authorSubtitle": "Your articles, published individually.",
       "readOnlyHint": "You don't have permission to manage this organization's articles.",
       "empty": "No articles yet.",
       "noResults": "No article matches these filters.",
@@ -7050,7 +6979,6 @@
       "editor": {
         "createTitle": "New article",
         "editTitle": "Edit article",
-        "sectionContent": "Content",
         "sectionCover": "Cover image",
         "sectionRelations": "Related items",
         "sectionStatus": "Status",
@@ -7137,6 +7065,7 @@
     },
     "author": {
       "title": "Author profile",
+      "subtitle": "Choose a photo for your author profile.",
       "fieldName": "Display name",
       "fieldSlug": "Slug",
       "fieldBio": "Bio",
@@ -7508,8 +7437,6 @@
         "presetNone": "Text message, no image",
         "presetChoose": "Template",
         "presetSaved": "Template saved",
-        "presetLabel": "Starting design",
-        "presetHint": "Choose the information shown by the image. Everything stays editable afterwards.",
         "preset": {
           "score": "Score only",
           "maps": "Score and maps",
@@ -7518,11 +7445,6 @@
           "full": "Complete"
         },
         "footer": "Footer",
-        "footerHint": "Adds the GC Stats band with the match link under the image.",
-        "footerSaved": "Footer updated",
-        "toggle": "Use an image for this alert type",
-        "enabled": "Image alert enabled",
-        "disabled": "Back to the text message",
         "addBackground": "Add a background",
         "changeBackground": "Change the background",
         "removeBackground": "Remove the background",
@@ -7831,7 +7753,6 @@
     "clear": "Clear",
     "title": "Search",
     "placeholder": "Search teams, players, tournaments, organizations…",
-    "submit": "Search",
     "resultsFor": "Results for \"{query}\"",
     "resultsCount": "{count, plural, one {# result} other {# results}}",
     "filterAll": "All",
@@ -7885,8 +7806,7 @@
       "previewNotice": "Preview: this article isn't published yet. Only people who can manage it can see this page."
     },
     "author": {
-      "noArticles": "No articles yet.",
-      "articlesByUser": "Articles by {name}"
+      "noArticles": "No articles yet."
     }
   },
   "matchesPage": {
@@ -7998,7 +7918,6 @@
       "current": "Current",
       "history": "History",
       "none": "None",
-      "choose": "Choose an image…",
       "remove": "Remove",
       "undoRemove": "Undo",
       "addNew": "Add a new logo",
@@ -8045,10 +7964,6 @@
         "ruleFace": "Face clearly visible and centered.",
         "rulePose": "Professional pose.",
         "ruleJersey": "Wearing the official jersey if possible.",
-        "technicalTitle": "Image requirements",
-        "ruleFormat": "Format: JPG, PNG or WebP.",
-        "ruleWeight": "Maximum weight: {max} MB.",
-        "ruleSize": "Minimum size: {min} px on the shortest side, a square photo is best.",
         "confirm": "Use this photo"
       }
     },
@@ -8113,7 +8028,6 @@
       "title": "Your account",
       "checkbox": "This is me: link my account to {name}",
       "hint": "Staff will check that this profile is really yours before linking it to your account.",
-      "replaces": "Your account is currently linked to {previous}: that link will be replaced once approved.",
       "state": {
         "linkedToYou": "This profile is already linked to your account.",
         "linkedToOther": "This profile is already linked to another account. Contact staff if you think it's a mistake.",
@@ -8193,9 +8107,6 @@
     "statusFinished": "Finished",
     "containerTypeBracket": "Bracket",
     "containerTypeGroup": "Group",
-    "containerStatusPending": "Pending",
-    "containerStatusActive": "In progress",
-    "containerStatusCompleted": "Completed",
     "matchCount": "{count, plural, one {# match} other {# matches}}",
     "recentMatches": "Recent matches",
     "seeAll": "See all →",
@@ -8494,8 +8405,6 @@
     "configure": "Configure",
     "close": "Close",
     "noPreview": "No preview available yet",
-    "heatmapCanvasLabel": "Position heatmap on {map}",
-    "previewTitle": "Heatmap preview",
     "available": {
       "headToHead": {
         "name": "Face to Face",

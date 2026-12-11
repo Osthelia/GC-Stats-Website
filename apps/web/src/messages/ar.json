@@ -8,11 +8,9 @@
     "tournaments": "البطولات",
     "calendar": "التقويم",
     "news": "الأخبار",
-    "forum": "المنتدى",
     "about": "من نحن",
     "search": "بحث",
     "login": "تسجيل الدخول",
-    "signIn": "تسجيل الدخول",
     "register": "إنشاء حساب",
     "myProfile": "ملفي الشخصي",
     "myAccount": "حسابي",
@@ -101,11 +99,6 @@
       "error": {
         "invalid": "يرجى إدخال بريد إلكتروني صالح.",
         "tooManyAttempts": "محاولات كثيرة جدًا. يرجى الانتظار قليلًا ثم المحاولة مجددًا."
-      },
-      "email": {
-        "subject": "إعادة تعيين كلمة مرور GC-Stats",
-        "body": "انقر على الزر أدناه لاختيار كلمة مرور جديدة. تنتهي صلاحية هذا الرابط خلال ساعة واحدة.",
-        "cta": "إعادة تعيين كلمة المرور"
       }
     },
     "resetPassword": {
@@ -255,7 +248,6 @@
       "notLinked": "غير مرتبط",
       "connect": "ربط",
       "unlink": "إلغاء الربط",
-      "unlinkSuccess": "تم إلغاء ربط الحساب.",
       "linkedSuccess": "تم ربط {provider}.",
       "error": {
         "lastAuthMethod": "هذه طريقة تسجيل الدخول الوحيدة لديك: أضف طريقة أخرى (كلمة مرور أو مفتاح مرور) قبل إلغاء ربطها.",
@@ -673,10 +665,6 @@
     "noNewsLanguageFound": "لم يتم العثور على أي لغة.",
     "newsLanguagesCount": "{count, plural, zero {لا توجد لغات} one {لغة واحدة} two {لغتان} few {# لغات} many {# لغة} other {# لغة}}"
   },
-  "comingSoon": {
-    "title": "الصفحة قيد الإنشاء",
-    "body": "هذه الصفحة جزء من GC-Stats V2 الذي لا يزال قيد التطوير."
-  },
   "errors": {
     "backHome": "العودة إلى الرئيسية",
     "backToDashboard": "العودة إلى لوحة التحكم",
@@ -702,11 +690,6 @@
       "code": "401",
       "title": "تسجيل الدخول مطلوب",
       "body": "يجب أن تسجّل الدخول للوصول إلى هذه الصفحة."
-    },
-    "global": {
-      "title": "حدث خطأ ما",
-      "body": "حدث خطأ غير متوقع. يرجى إعادة تحميل الصفحة.",
-      "reload": "إعادة تحميل الصفحة"
     }
   },
   "aboutPage": {
@@ -1112,8 +1095,7 @@
     "actionDecider": "Decider",
     "sideAttack": "هجوم",
     "sideDefense": "دفاع",
-    "openMatch": "فتح المباراة",
-    "imageRemoved": "تمت إزالة صورة هذا التنبيه بواسطة إشراف GC Stats."
+    "openMatch": "فتح المباراة"
   },
   "supportUs": {
     "title": "ادعمنا",
@@ -1349,7 +1331,6 @@
     "ledgerTitle": "السجل",
     "empty": "لا توجد قيود مسجّلة بعد.",
     "income": "دخل",
-    "expense": "مصروف",
     "jsonFeedNote": "هذا السجل متاح أيضًا بصيغة JSON، لمشاريع GC Stats الأخرى التي تعيد استخدام هذه القيود، على العنوان",
     "category": {
       "Donation": "تبرع",
@@ -1401,10 +1382,6 @@
     "history": "السجل ←",
     "noFormers": "لا يوجد أعضاء سابقون مسجّلون.",
     "historyTitle": "{team} - سجل اللاعبات",
-    "historyCurrent": "التشكيلة الحالية",
-    "historyFormer": "الأعضاء السابقون",
-    "historyNoCurrent": "لا يوجد أعضاء في التشكيلة بعد.",
-    "historyNoFormer": "لا يوجد أعضاء سابقون مسجّلون.",
     "historyPrevious": "السابق",
     "historyNext": "التالي",
     "historyPageOf": "الصفحة {page} من {total}",
@@ -1527,7 +1504,6 @@
     "matchesFilterResultLoss": "خسارة",
     "matchesFilterResultDraw": "تعادل",
     "tabStats": "الإحصائيات",
-    "statsTitle": "{player} - الإحصائيات",
     "statsIdentityColumn": "العميل",
     "statsColumnsButton": "الأعمدة",
     "statsModeAvg": "المتوسط",
@@ -1585,10 +1561,6 @@
       "tradedDeaths": "وفيات تمت مقايضتها"
     },
     "historyTitle": "{player} - سجل الفرق",
-    "historyCurrent": "الفرق الحالية",
-    "historyFormer": "الفرق السابقة",
-    "historyNoCurrent": "لا يوجد فريق حالي.",
-    "historyNoFormer": "لا توجد فرق سابقة مسجّلة.",
     "historyPrevious": "السابق",
     "historyNext": "التالي",
     "historyPageOf": "الصفحة {page} من {total}",
@@ -1715,7 +1687,6 @@
   },
   "matchPage": {
     "statusLive": "مباشر",
-    "statusCompleted": "منتهية",
     "statusUpcoming": "قادمة",
     "bestOf": "أفضل من {n}",
     "unknownDate": "التاريخ سيُعلن لاحقًا",
@@ -1728,11 +1699,7 @@
     "noMaps": "لا توجد خرائط مسجّلة لهذه المباراة بعد.",
     "notPlayedYet": "لم تُلعب بعد",
     "notPlayed": "لم تُلعب",
-    "noScoreboard": "لا توجد لوحة نتائج متاحة.",
     "colAgent": "العميل",
-    "colKills": "K",
-    "colDeaths": "D",
-    "colAssists": "A",
     "colRating": "R",
     "colAcs": "ACS",
     "colAdr": "ADR",
@@ -1764,10 +1731,8 @@
     "allMaps": "كل الخرائط",
     "vs": "ضد",
     "mvp": "MVP",
-    "statsCaption": "إحصائيات {team}",
     "noVeto": "لا توجد بيانات فيتو",
     "roundHistory": "سجل الجولات",
-    "unknownTournament": "بطولة غير معروفة",
     "teamTbd": "TBD",
     "teamBye": "BYE",
     "discussion": "النقاش",
@@ -1780,7 +1745,6 @@
     "duration": "المدة",
     "forfeit": "انسحاب",
     "towers": "الأبراج",
-    "inhibitors": "المثبطات",
     "dragons": "التنانين",
     "barons": "البارونات",
     "heralds": "رائد الشق",
@@ -1789,7 +1753,6 @@
     "ban": "حظر",
     "pick": "اختيار",
     "unplacedPicks": "اختيارات لم تُوضع بعد",
-    "colChampion": "البطل",
     "allGames": "كل المباريات",
     "draft": "المسودة"
   },
@@ -1831,10 +1794,6 @@
     "legal": "الإشعارات القانونية",
     "terms": "شروط الاستخدام",
     "privacy": "الخصوصية",
-    "data": "البيانات",
-    "transparency": "الشفافية",
-    "finance": "الشؤون المالية",
-    "developers": "المطورون",
     "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
     "productDiscordBot": "بوت ديسكورد"
@@ -2050,7 +2009,6 @@
     "dashboard": {
       "title": "لوحة التحكم",
       "subtitle": "نظرة عامة على المنصة.",
-      "users": "المستخدمون",
       "teams": "الفرق",
       "tournaments": "البطولات",
       "players": "اللاعبات",
@@ -2149,9 +2107,7 @@
         }
       },
       "account": {
-        "heading": "الحساب",
-        "bio": "النبذة",
-        "socials": "روابط الشبكات الاجتماعية"
+        "bio": "النبذة"
       },
       "linkedPlayer": {
         "title": "اللاعبة",
@@ -2177,7 +2133,6 @@
         "title": "المنظمات",
         "empty": "لا وصول إلى أي منظمة.",
         "owner": "المالك",
-        "role": "الدور",
         "noRole": "لا دور"
       },
       "messagesPanel": {
@@ -2517,14 +2472,11 @@
         },
         "cancel": "إلغاء",
         "confirmTitle": "تأكيد الحذف",
-        "rosterSince": "منذ {date}",
         "rosterOngoing": "{since} ← اليوم",
         "rosterPeriod": "{since} ← {until}",
         "rosterPast": "عضو سابق",
-        "rosterInactiveSince": "غير نشطة منذ {date}",
         "rosterInactiveSinceLabel": "غير نشطة منذ",
         "rosterAddFromLabel": "تاريخ الانضمام",
-        "rosterAddUntilLabel": "تاريخ المغادرة",
         "rosterDelete": "حذف",
         "rosterDeleteConfirm": "هل تريد حذف {handle} من التشكيلة نهائيًا؟ لا يمكن التراجع عن ذلك.",
         "conflictTitle": "هل تريد إنهاء الفرق الأخرى؟",
@@ -2535,9 +2487,6 @@
         "rosterDeleteError": {
           "notFound": "هذا الإدخال في التشكيلة لم يعد موجودًا."
         },
-        "rosterMarkInactive": "تعيين كغير نشطة",
-        "rosterMarkActive": "تعيين كنشطة",
-        "rosterRemove": "إزالة",
         "rosterEmpty": "لا أعضاء نشطين.",
         "rosterAddTitle": "إضافة عضو",
         "rosterAddPersonLabel": "الشخص",
@@ -2718,7 +2667,6 @@
         "linkedAccountNone": "لا يوجد حساب مرتبط.",
         "linkedAccountUnlink": "إلغاء الربط",
         "linkedAccountUnlinkConfirm": "هل تريد إلغاء ربط الحساب {username} بهذه اللاعبة؟",
-        "linkedAccountPickLabel": "ربط حساب",
         "linkedAccountPlaceholder": "اختر…",
         "linkedAccountSearchPlaceholder": "ابحث عن اسم مستعار أو بريد إلكتروني…",
         "linkedAccountNoResults": "لا نتائج.",
@@ -2740,16 +2688,11 @@
         "fieldLiquipedia": "رابط Liquipedia",
         "fieldActive": "لاعبة نشطة",
         "fieldTeam": "الفريق الحالي",
-        "fieldTeamNone": "(لا شيء)",
         "save": "حفظ",
         "saveSuccess": "تم تحديث الملف.",
-        "historyRole": "{role} - {team}",
-        "historySince": "منذ {date}",
-        "historyUntil": "حتى {date}",
         "historyEmpty": "لا يوجد سجل.",
         "historyPastTitle": "السجل",
         "historyPast": "فريق سابق",
-        "historyInactiveSince": "غير نشطة منذ {date}",
         "historyInactiveSinceLabel": "غير نشطة منذ",
         "historyAddTitle": "إضافة فريق",
         "historyAddTeamLabel": "الفريق",
@@ -2758,7 +2701,6 @@
         "historyAddTeamNoResults": "لا نتائج.",
         "historyAddRole": "الدور",
         "historyAddFromLabel": "تاريخ الانضمام",
-        "historyAddUntilLabel": "تاريخ المغادرة",
         "historyAddSubmit": "إضافة",
         "historyDelete": "حذف",
         "historyDeleteConfirm": "هل تريد حذف هذه الفترة في {team} نهائيًا؟ لا يمكن التراجع عن ذلك.",
@@ -3205,7 +3147,6 @@
       "msValue": "{value} ms",
       "chartHeading": "الطلبات يوميًا",
       "chartEmpty": "لا طلبات خلال آخر 30 يومًا.",
-      "chartSummary": "{requests, plural, =0 {لا طلبات} zero {لا طلبات} one {طلب واحد} two {طلبان} few {# طلبات} many {# طلبًا} other {# طلب}} و{errors, plural, =0 {لا أخطاء} zero {لا أخطاء} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}} خلال آخر 30 يومًا.",
       "endpointsHeading": "نقاط النهاية",
       "endpointsEmpty": "لا طلبات خلال آخر 30 يومًا.",
       "columnEndpoint": "نقطة النهاية",
@@ -3427,6 +3368,54 @@
           "saveFailed": "تعذر حفظ الشعار. حاول مرة أخرى بعد قليل.",
           "empty": "يرجى اختيار صورة.",
           "notFound": "هذا الشعار لم يعد موجودًا."
+        }
+      },
+      "adjustmentsButton": "التعديلات",
+      "adjustments": {
+        "title": "نقاط يدوية: {name}",
+        "description": "أضف نقاطًا إلى فريق أو اخصمها منه. الفئة هي عمود الترتيب الذي تظهر فيه النقاط، ويُعرض السبب علنًا.",
+        "columnTeam": "الفريق",
+        "columnCategory": "الفئة",
+        "columnPoints": "النقاط",
+        "columnReason": "السبب",
+        "columnDate": "التاريخ",
+        "loading": "جارٍ التحميل…",
+        "empty": "لا توجد نقاط يدوية بعد.",
+        "editButton": "تعديل",
+        "deleteButton": "حذف",
+        "createTitle": "إضافة نقاط يدوية",
+        "editTitle": "تعديل النقاط اليدوية",
+        "fieldTeam": "الفريق",
+        "fieldTeamPlaceholder": "اختر فريقًا",
+        "fieldTeamSearchPlaceholder": "ابحث عن فريق…",
+        "fieldTeamNoResults": "لم يتم العثور على فريق.",
+        "fieldType": "النوع",
+        "typeAdd": "إضافة",
+        "typeRemove": "خصم",
+        "fieldPoints": "النقاط",
+        "fieldCategory": "الفئة",
+        "fieldCategoryHint": "نص حر. تُجمع النقاط ذات الفئة نفسها في عمود واحد من الترتيب العام.",
+        "fieldDate": "التاريخ",
+        "fieldReason": "السبب",
+        "fieldReasonHint": "يُعرض علنًا عند تمرير المؤشر فوق النقاط أو في تفاصيل الفريق.",
+        "add": "إضافة",
+        "save": "حفظ",
+        "saving": "جارٍ الحفظ…",
+        "cancelEdit": "إلغاء التعديل",
+        "close": "إغلاق",
+        "createSuccess": "تمت إضافة النقاط اليدوية.",
+        "updateSuccess": "تم تحديث النقاط اليدوية.",
+        "deleteSuccess": "تم حذف النقاط اليدوية.",
+        "deleteConfirm": "هل تريد حذف هذه النقاط اليدوية الخاصة بـ {team}؟",
+        "error": {
+          "required": "هذا الحقل مطلوب.",
+          "invalid": "تاريخ غير صالح.",
+          "tooLong": "طويل جدًا.",
+          "notInteger": "يجب أن يكون عددًا صحيحًا.",
+          "zero": "يجب ألا يكون صفرًا.",
+          "tooLarge": "كبير جدًا.",
+          "teamNotFound": "لم يتم العثور على الفريق.",
+          "notFound": "لم يتم العثور على النقاط اليدوية."
         }
       }
     },
@@ -3983,8 +3972,6 @@
         "assignEntrantsEmpty": "لا يوجد مشاركون في هذه البطولة.",
         "assignEntrantsInGroup": "في {name}",
         "assignEntrantsSuccess": "تم تحديث المشاركين.",
-        "startSwissButton": "بدء الجولة 1",
-        "startSwissSuccess": "تم إنشاء الجولة 1.",
         "addMatchButton": "إضافة مباراة",
         "addMatchTitle": "إضافة مباراة في {name}",
         "addMatchDescription": "تُضاف المباراة إلى الجولة المختارة حتى لو بدأت المجموعة بالفعل. يمكن أن تبقى الفرق بحالة TBD وتُسند لاحقًا من صفحة المباراة.",
@@ -4421,7 +4408,6 @@
         "publicPageButton": "عرض الصفحة العامة",
         "backToMatch": "→ {entrantA} ضد {entrantB}",
         "vetoNavButton": "الفيتو",
-        "mapsNavButton": "الخرائط",
         "roundLabel": "الجولة {round}",
         "vsLabel": "ضد",
         "infoHeading": "المعلومات",
@@ -4459,9 +4445,6 @@
           "entrantNotFound": "المشارك غير موجود.",
           "entrantNotInGroup": "هذا الفريق غير مُسند إلى هذه المجموعة."
         },
-        "resultHeading": "النتيجة",
-        "finalScore": "النتيجة النهائية: {scoreA} - {scoreB}",
-        "wasForfeit": "فوز بالانسحاب",
         "resultNeedsBothEntrants": "يجب تحديد الفريقين قبل إدخال النتيجة.",
         "fieldScoreA": "نتيجة الفريق A",
         "fieldScoreB": "نتيجة الفريق B",
@@ -4469,9 +4452,6 @@
         "fieldWinner": "الفائز",
         "entrantALabel": "الفريق A",
         "entrantBLabel": "الفريق B",
-        "fieldIsForfeit": "فوز بالانسحاب",
-        "resultSubmitButton": "حفظ النتيجة",
-        "resultSaveSuccess": "تم حفظ النتيجة.",
         "resultError": {
           "required": "هذا الحقل مطلوب.",
           "invalid": "قيمة غير صالحة.",
@@ -4579,8 +4559,6 @@
           "columnTeam": "الفريق",
           "columnMap": "الخريطة",
           "columnType": "النوع",
-          "columnSide": "الجانب",
-          "columnSidePickedBy": "اختار الجانب",
           "mapLabel": "الخريطة",
           "teamNone": "لا شيء",
           "mapNone": "لا شيء",
@@ -6903,7 +6881,6 @@
     "news": {
       "title": "الأخبار",
       "subtitle": "المقالات المنشورة باسم هذه المنظمة.",
-      "authorSubtitle": "مقالاتك، المنشورة بصفة فردية.",
       "readOnlyHint": "ليست لديك صلاحية إدارة مقالات هذه المنظمة.",
       "empty": "لا توجد مقالات بعد.",
       "noResults": "لا يوجد مقال يطابق هذه الفلاتر.",
@@ -6998,7 +6975,6 @@
       "editor": {
         "createTitle": "مقال جديد",
         "editTitle": "تعديل المقال",
-        "sectionContent": "المحتوى",
         "sectionCover": "صورة الغلاف",
         "sectionRelations": "العناصر المرتبطة",
         "sectionStatus": "الحالة",
@@ -7085,6 +7061,7 @@
     },
     "author": {
       "title": "ملف الكاتب",
+      "subtitle": "اختر صورة لملفك الشخصي ككاتب.",
       "fieldName": "الاسم المعروض",
       "fieldSlug": "المعرّف النصي (Slug)",
       "fieldBio": "النبذة",
@@ -7456,8 +7433,6 @@
         "presetNone": "رسالة نصية بدون صورة",
         "presetChoose": "قالب",
         "presetSaved": "تم حفظ القالب",
-        "presetLabel": "التصميم الأولي",
-        "presetHint": "اختر المعلومات التي تعرضها الصورة. يبقى كل شيء قابلاً للتعديل لاحقاً.",
         "preset": {
           "score": "النتيجة فقط",
           "maps": "النتيجة والخرائط",
@@ -7466,11 +7441,6 @@
           "full": "كامل"
         },
         "footer": "التذييل",
-        "footerHint": "يضيف شريط GC Stats مع رابط المباراة أسفل الصورة.",
-        "footerSaved": "تم تحديث التذييل",
-        "toggle": "استخدام صورة لهذا النوع من التنبيهات",
-        "enabled": "تم تفعيل تنبيه الصورة",
-        "disabled": "العودة إلى الرسالة النصية",
         "addBackground": "إضافة خلفية",
         "changeBackground": "تغيير الخلفية",
         "removeBackground": "إزالة الخلفية",
@@ -7779,7 +7749,6 @@
     "clear": "مسح",
     "title": "بحث",
     "placeholder": "ابحث عن فرق أو لاعبات أو بطولات أو منظمات…",
-    "submit": "بحث",
     "resultsFor": "نتائج البحث عن \"{query}\"",
     "resultsCount": "{count, plural, zero {لا نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}",
     "filterAll": "الكل",
@@ -7833,8 +7802,7 @@
       "previewNotice": "معاينة: لم يُنشر هذا المقال بعد. لا يرى هذه الصفحة إلا من يستطيع إدارته."
     },
     "author": {
-      "noArticles": "لا توجد مقالات بعد.",
-      "articlesByUser": "مقالات {name}"
+      "noArticles": "لا توجد مقالات بعد."
     }
   },
   "matchesPage": {
@@ -7946,7 +7914,6 @@
       "current": "الحالي",
       "history": "السجل",
       "none": "لا شيء",
-      "choose": "اختر صورة…",
       "remove": "إزالة",
       "undoRemove": "تراجع",
       "addNew": "إضافة شعار جديد",
@@ -7993,10 +7960,6 @@
         "ruleFace": "الوجه ظاهر بوضوح وفي المنتصف.",
         "rulePose": "وضعية احترافية.",
         "ruleJersey": "بالقميص الرسمي إن أمكن.",
-        "technicalTitle": "متطلبات الصورة",
-        "ruleFormat": "الصيغة: JPG أو PNG أو WebP.",
-        "ruleWeight": "الحجم الأقصى: {max} ميغابايت.",
-        "ruleSize": "الحجم الأدنى: {min} بكسل على أقصر ضلع، والصورة المربعة هي الأفضل.",
         "confirm": "استخدام هذه الصورة"
       }
     },
@@ -8061,7 +8024,6 @@
       "title": "حسابك",
       "checkbox": "هذا أنا: اربط حسابي بـ {name}",
       "hint": "سيتحقق الفريق من أن هذا الملف يخصك فعلًا قبل ربطه بحسابك.",
-      "replaces": "حسابك مرتبط حاليًا بـ {previous}: سيتم استبدال هذا الربط بعد الموافقة.",
       "state": {
         "linkedToYou": "هذا الملف مرتبط بحسابك بالفعل.",
         "linkedToOther": "هذا الملف مرتبط بحساب آخر بالفعل. تواصل مع الفريق إذا كنت تعتقد أن هذا خطأ.",
@@ -8141,9 +8103,6 @@
     "statusFinished": "منتهية",
     "containerTypeBracket": "شجرة",
     "containerTypeGroup": "مجموعة",
-    "containerStatusPending": "قيد الانتظار",
-    "containerStatusActive": "جارية",
-    "containerStatusCompleted": "منتهية",
     "matchCount": "{count, plural, zero {لا مباريات} one {مباراة واحدة} two {مباراتان} few {# مباريات} many {# مباراة} other {# مباراة}}",
     "recentMatches": "آخر المباريات",
     "seeAll": "عرض الكل ←",
@@ -8442,8 +8401,6 @@
     "configure": "إعداد",
     "close": "إغلاق",
     "noPreview": "لا توجد معاينة متاحة بعد",
-    "heatmapCanvasLabel": "خريطة حرارية للمواقع على {map}",
-    "previewTitle": "معاينة الخريطة الحرارية",
     "available": {
       "headToHead": {
         "name": "وجهًا لوجه",

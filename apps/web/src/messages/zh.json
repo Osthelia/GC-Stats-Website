@@ -8,11 +8,9 @@
     "tournaments": "赛事",
     "calendar": "赛程",
     "news": "新闻",
-    "forum": "论坛",
     "about": "关于",
     "search": "搜索",
     "login": "登录",
-    "signIn": "登录",
     "register": "注册",
     "myProfile": "我的资料",
     "myAccount": "我的账户",
@@ -101,11 +99,6 @@
       "error": {
         "invalid": "请输入有效的邮箱地址。",
         "tooManyAttempts": "尝试次数过多，请稍等片刻后再试。"
-      },
-      "email": {
-        "subject": "重置您的 GC-Stats 密码",
-        "body": "点击下方按钮设置新密码，此链接将于 1 小时后失效。",
-        "cta": "重置密码"
       }
     },
     "resetPassword": {
@@ -255,7 +248,6 @@
       "notLinked": "未绑定",
       "connect": "绑定",
       "unlink": "解除绑定",
-      "unlinkSuccess": "账户已解除绑定。",
       "linkedSuccess": "{provider} 已绑定。",
       "error": {
         "lastAuthMethod": "这是您唯一的登录方式，请先添加另一种方式（密码或通行密钥），再解除绑定。",
@@ -673,10 +665,6 @@
     "noNewsLanguageFound": "未找到语言。",
     "newsLanguagesCount": "{count, plural, other {# 种语言}}"
   },
-  "comingSoon": {
-    "title": "页面建设中",
-    "body": "此页面属于正在开发中的 GC-Stats V2。"
-  },
   "errors": {
     "backHome": "返回首页",
     "backToDashboard": "返回控制台",
@@ -702,11 +690,6 @@
       "code": "401",
       "title": "需要登录",
       "body": "您需要登录才能访问此页面。"
-    },
-    "global": {
-      "title": "出现了错误",
-      "body": "发生了意外错误，请重新加载页面。",
-      "reload": "重新加载页面"
     }
   },
   "aboutPage": {
@@ -1108,8 +1091,7 @@
     "actionDecider": "Decider",
     "sideAttack": "进攻方",
     "sideDefense": "防守方",
-    "openMatch": "打开比赛",
-    "imageRemoved": "此提醒的图片已被 GC Stats 审核团队移除。"
+    "openMatch": "打开比赛"
   },
   "supportUs": {
     "title": "支持我们",
@@ -1338,7 +1320,6 @@
     "ledgerTitle": "账目",
     "empty": "暂无记录。",
     "income": "收入",
-    "expense": "支出",
     "jsonFeedNote": "此账目也以 JSON 格式提供，供其他复用这些数据的 GC Stats 项目使用，地址为",
     "category": {
       "Donation": "捐赠",
@@ -1390,10 +1371,6 @@
     "history": "历史 →",
     "noFormers": "暂无历史成员记录。",
     "historyTitle": "{team} - 选手历史",
-    "historyCurrent": "现役名单",
-    "historyFormer": "历史成员",
-    "historyNoCurrent": "暂无名单成员。",
-    "historyNoFormer": "暂无历史成员记录。",
     "historyPrevious": "上一页",
     "historyNext": "下一页",
     "historyPageOf": "第 {page} 页，共 {total} 页",
@@ -1516,7 +1493,6 @@
     "matchesFilterResultLoss": "负",
     "matchesFilterResultDraw": "平",
     "tabStats": "数据",
-    "statsTitle": "{player} - 数据统计",
     "statsIdentityColumn": "特工",
     "statsColumnsButton": "列",
     "statsModeAvg": "平均值",
@@ -1574,10 +1550,6 @@
       "tradedDeaths": "被换命死亡"
     },
     "historyTitle": "{player} - 战队历史",
-    "historyCurrent": "现役战队",
-    "historyFormer": "历史战队",
-    "historyNoCurrent": "暂无现役战队。",
-    "historyNoFormer": "暂无历史战队记录。",
     "historyPrevious": "上一页",
     "historyNext": "下一页",
     "historyPageOf": "第 {page} 页，共 {total} 页",
@@ -1704,7 +1676,6 @@
   },
   "matchPage": {
     "statusLive": "直播中",
-    "statusCompleted": "已结束",
     "statusUpcoming": "即将开始",
     "bestOf": "BO{n}",
     "unknownDate": "日期待定",
@@ -1717,11 +1688,7 @@
     "noMaps": "该比赛暂无地图记录。",
     "notPlayedYet": "尚未进行",
     "notPlayed": "未进行",
-    "noScoreboard": "暂无记分板数据。",
     "colAgent": "特工",
-    "colKills": "击杀",
-    "colDeaths": "死亡",
-    "colAssists": "助攻",
     "colRating": "R",
     "colAcs": "ACS",
     "colAdr": "ADR",
@@ -1753,10 +1720,8 @@
     "allMaps": "所有地图",
     "vs": "对",
     "mvp": "MVP",
-    "statsCaption": "{team} 数据",
     "noVeto": "暂无选禁数据",
     "roundHistory": "回合历史",
-    "unknownTournament": "未知赛事",
     "teamTbd": "待定",
     "teamBye": "轮空",
     "discussion": "讨论",
@@ -1769,7 +1734,6 @@
     "duration": "时长",
     "forfeit": "投降",
     "towers": "防御塔",
-    "inhibitors": "抑制器",
     "dragons": "小龙",
     "barons": "大龙",
     "heralds": "峡谷先锋",
@@ -1778,7 +1742,6 @@
     "ban": "禁用",
     "pick": "选用",
     "unplacedPicks": "未放置的选用",
-    "colChampion": "英雄",
     "allGames": "全部对局",
     "draft": "选人"
   },
@@ -1820,10 +1783,6 @@
     "legal": "法律声明",
     "terms": "使用条款",
     "privacy": "隐私政策",
-    "data": "数据",
-    "transparency": "透明度",
-    "finance": "财务",
-    "developers": "开发者",
     "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord 机器人"
@@ -2039,7 +1998,6 @@
     "dashboard": {
       "title": "控制台",
       "subtitle": "平台概览。",
-      "users": "用户",
       "teams": "战队",
       "tournaments": "赛事",
       "players": "选手",
@@ -2138,9 +2096,7 @@
         }
       },
       "account": {
-        "heading": "账户",
-        "bio": "简介",
-        "socials": "社交链接"
+        "bio": "简介"
       },
       "linkedPlayer": {
         "title": "选手",
@@ -2166,7 +2122,6 @@
         "title": "机构",
         "empty": "无机构访问权限。",
         "owner": "所有者",
-        "role": "角色",
         "noRole": "无角色"
       },
       "messagesPanel": {
@@ -2506,14 +2461,11 @@
         },
         "cancel": "取消",
         "confirmTitle": "确认删除",
-        "rosterSince": "自 {date} 起",
         "rosterOngoing": "{since} → 至今",
         "rosterPeriod": "{since} → {until}",
         "rosterPast": "历史成员",
-        "rosterInactiveSince": "自 {date} 起不再活跃",
         "rosterInactiveSinceLabel": "不再活跃起始于",
         "rosterAddFromLabel": "加入于",
-        "rosterAddUntilLabel": "离开于",
         "rosterDelete": "删除",
         "rosterDeleteConfirm": "确定要将 {handle} 从名单中永久删除吗？此操作无法撤销。",
         "conflictTitle": "是否结束其他战队？",
@@ -2524,9 +2476,6 @@
         "rosterDeleteError": {
           "notFound": "该名单记录已不存在。"
         },
-        "rosterMarkInactive": "标记为不活跃",
-        "rosterMarkActive": "标记为活跃",
-        "rosterRemove": "移除",
         "rosterEmpty": "暂无活跃成员。",
         "rosterAddTitle": "添加成员",
         "rosterAddPersonLabel": "人员",
@@ -2707,7 +2656,6 @@
         "linkedAccountNone": "未绑定账户。",
         "linkedAccountUnlink": "解除绑定",
         "linkedAccountUnlinkConfirm": "确定要将账户 {username} 与此选手解除绑定吗？",
-        "linkedAccountPickLabel": "绑定账户",
         "linkedAccountPlaceholder": "选择…",
         "linkedAccountSearchPlaceholder": "搜索用户名或邮箱…",
         "linkedAccountNoResults": "无结果。",
@@ -2729,16 +2677,11 @@
         "fieldLiquipedia": "Liquipedia 链接",
         "fieldActive": "活跃选手",
         "fieldTeam": "现役战队",
-        "fieldTeamNone": "（无）",
         "save": "保存",
         "saveSuccess": "资料已更新。",
-        "historyRole": "{role}，{team}",
-        "historySince": "自 {date} 起",
-        "historyUntil": "至 {date}",
         "historyEmpty": "暂无历史记录。",
         "historyPastTitle": "历史记录",
         "historyPast": "历史战队",
-        "historyInactiveSince": "自 {date} 起不再活跃",
         "historyInactiveSinceLabel": "不再活跃起始于",
         "historyAddTitle": "添加战队",
         "historyAddTeamLabel": "战队",
@@ -2747,7 +2690,6 @@
         "historyAddTeamNoResults": "无结果。",
         "historyAddRole": "角色",
         "historyAddFromLabel": "加入于",
-        "historyAddUntilLabel": "离开于",
         "historyAddSubmit": "添加",
         "historyDelete": "删除",
         "historyDeleteConfirm": "确定要永久删除这段在 {team} 的经历吗？此操作无法撤销。",
@@ -3194,7 +3136,6 @@
       "msValue": "{value} 毫秒",
       "chartHeading": "每日请求数",
       "chartEmpty": "最近 30 天内没有请求。",
-      "chartSummary": "最近 30 天内共有 {requests, plural, =0 {0 次请求} other {# 次请求}}，{errors, plural, =0 {0 次错误} other {# 次错误}}。",
       "endpointsHeading": "接口",
       "endpointsEmpty": "最近 30 天内没有请求。",
       "columnEndpoint": "接口",
@@ -3416,6 +3357,54 @@
           "saveFailed": "无法保存徽标。请稍后再试。",
           "empty": "请选择一张图片。",
           "notFound": "该商标已不存在。"
+        }
+      },
+      "adjustmentsButton": "调整",
+      "adjustments": {
+        "title": "手动积分:{name}",
+        "description": "为战队增加或扣除积分。类别是积分显示所在的排名列,原因将公开显示。",
+        "columnTeam": "战队",
+        "columnCategory": "类别",
+        "columnPoints": "积分",
+        "columnReason": "原因",
+        "columnDate": "日期",
+        "loading": "加载中…",
+        "empty": "暂无手动积分。",
+        "editButton": "编辑",
+        "deleteButton": "删除",
+        "createTitle": "添加手动积分",
+        "editTitle": "编辑手动积分",
+        "fieldTeam": "战队",
+        "fieldTeamPlaceholder": "选择战队",
+        "fieldTeamSearchPlaceholder": "搜索战队…",
+        "fieldTeamNoResults": "未找到战队。",
+        "fieldType": "类型",
+        "typeAdd": "增加",
+        "typeRemove": "扣除",
+        "fieldPoints": "积分",
+        "fieldCategory": "类别",
+        "fieldCategoryHint": "自由文本。相同类别的积分会合并在公开排名的同一列中。",
+        "fieldDate": "日期",
+        "fieldReason": "原因",
+        "fieldReasonHint": "鼠标悬停在积分上或在战队明细中公开显示。",
+        "add": "添加",
+        "save": "保存",
+        "saving": "保存中…",
+        "cancelEdit": "取消编辑",
+        "close": "关闭",
+        "createSuccess": "已添加手动积分。",
+        "updateSuccess": "已更新手动积分。",
+        "deleteSuccess": "已删除手动积分。",
+        "deleteConfirm": "删除 {team} 的这些手动积分?",
+        "error": {
+          "required": "此字段为必填项。",
+          "invalid": "日期无效。",
+          "tooLong": "太长。",
+          "notInteger": "必须为整数。",
+          "zero": "不能为零。",
+          "tooLarge": "数值过大。",
+          "teamNotFound": "未找到战队。",
+          "notFound": "未找到手动积分。"
         }
       }
     },
@@ -3972,8 +3961,6 @@
         "assignEntrantsEmpty": "该赛事暂无参赛方。",
         "assignEntrantsInGroup": "已在 {name}",
         "assignEntrantsSuccess": "参赛方已更新。",
-        "startSwissButton": "开始第 1 轮",
-        "startSwissSuccess": "第 1 轮已生成。",
         "addMatchButton": "添加比赛",
         "addMatchTitle": "在 {name} 中添加比赛",
         "addMatchDescription": "即使小组已经开始，比赛也会添加到所选轮次。队伍可以暂定为待定，之后在比赛页面分配。",
@@ -4410,7 +4397,6 @@
         "publicPageButton": "查看公开页面",
         "backToMatch": "← {entrantA} 对 {entrantB}",
         "vetoNavButton": "选禁",
-        "mapsNavButton": "地图",
         "roundLabel": "第 {round} 轮",
         "vsLabel": "VS",
         "infoHeading": "信息",
@@ -4448,9 +4434,6 @@
           "entrantNotFound": "未找到该参赛方。",
           "entrantNotInGroup": "该队伍未分配到此小组。"
         },
-        "resultHeading": "结果",
-        "finalScore": "最终比分：{scoreA} - {scoreB}",
-        "wasForfeit": "弃权获胜",
         "resultNeedsBothEntrants": "必须先设置两支战队才能上报结果。",
         "fieldScoreA": "战队 A 比分",
         "fieldScoreB": "战队 B 比分",
@@ -4458,9 +4441,6 @@
         "fieldWinner": "获胜方",
         "entrantALabel": "战队 A",
         "entrantBLabel": "战队 B",
-        "fieldIsForfeit": "弃权获胜",
-        "resultSubmitButton": "保存结果",
-        "resultSaveSuccess": "结果已保存。",
         "resultError": {
           "required": "此字段为必填项。",
           "invalid": "值无效。",
@@ -4568,8 +4548,6 @@
           "columnTeam": "战队",
           "columnMap": "地图",
           "columnType": "类型",
-          "columnSide": "阵营",
-          "columnSidePickedBy": "阵营选择方",
           "mapLabel": "地图",
           "teamNone": "无",
           "mapNone": "无",
@@ -6892,7 +6870,6 @@
     "news": {
       "title": "资讯",
       "subtitle": "以此机构名义发布的文章。",
-      "authorSubtitle": "您以个人名义发布的文章。",
       "readOnlyHint": "您没有权限管理此机构的文章。",
       "empty": "暂无文章。",
       "noResults": "没有符合这些筛选条件的文章。",
@@ -6987,7 +6964,6 @@
       "editor": {
         "createTitle": "新建文章",
         "editTitle": "编辑文章",
-        "sectionContent": "正文",
         "sectionCover": "封面图片",
         "sectionRelations": "关联项",
         "sectionStatus": "状态",
@@ -7074,6 +7050,7 @@
     },
     "author": {
       "title": "作者资料",
+      "subtitle": "请为你的作者资料选择一张照片。",
       "fieldName": "显示名称",
       "fieldSlug": "Slug",
       "fieldBio": "简介",
@@ -7445,8 +7422,6 @@
         "presetNone": "文本消息，无图片",
         "presetChoose": "模板",
         "presetSaved": "模板已保存",
-        "presetLabel": "起始设计",
-        "presetHint": "选择图片显示的信息，之后一切仍可编辑。",
         "preset": {
           "score": "仅比分",
           "maps": "比分与地图",
@@ -7455,11 +7430,6 @@
           "full": "完整"
         },
         "footer": "页脚",
-        "footerHint": "在图片下方添加带有比赛链接的 GC Stats 横幅。",
-        "footerSaved": "页脚已更新",
-        "toggle": "此类提醒使用图片",
-        "enabled": "已启用图片提醒",
-        "disabled": "已恢复为文本消息",
         "addBackground": "添加背景",
         "changeBackground": "更换背景",
         "removeBackground": "移除背景",
@@ -7768,7 +7738,6 @@
     "clear": "清除",
     "title": "搜索",
     "placeholder": "搜索战队、选手、赛事、机构…",
-    "submit": "搜索",
     "resultsFor": "“{query}”的搜索结果",
     "resultsCount": "{count, plural, other {# 条结果}}",
     "filterAll": "全部",
@@ -7822,8 +7791,7 @@
       "previewNotice": "预览：此文章尚未发布，只有可管理它的人员能看到此页面。"
     },
     "author": {
-      "noArticles": "暂无文章。",
-      "articlesByUser": "{name} 发布的文章"
+      "noArticles": "暂无文章。"
     }
   },
   "matchesPage": {
@@ -7935,7 +7903,6 @@
       "current": "当前",
       "history": "历史",
       "none": "无",
-      "choose": "选择图片…",
       "remove": "移除",
       "undoRemove": "撤销",
       "addNew": "添加新商标",
@@ -7982,10 +7949,6 @@
         "ruleFace": "面部清晰可见并居中。",
         "rulePose": "专业的姿态。",
         "ruleJersey": "如有可能，穿着官方球衣。",
-        "technicalTitle": "图片要求",
-        "ruleFormat": "格式：JPG、PNG 或 WebP。",
-        "ruleWeight": "最大大小：{max} MB。",
-        "ruleSize": "最小尺寸：最短边不少于 {min} 像素，正方形照片最佳。",
         "confirm": "使用这张照片"
       }
     },
@@ -8050,7 +8013,6 @@
       "title": "你的账户",
       "checkbox": "这是我：将我的账户绑定到 {name}",
       "hint": "在绑定到你的账户之前，工作人员会核实此资料确实属于你。",
-      "replaces": "你的账户目前绑定到 {previous}：批准后该绑定将被替换。",
       "state": {
         "linkedToYou": "此资料已绑定到你的账户。",
         "linkedToOther": "此资料已绑定到其他账户。如果你认为有误，请联系工作人员。",
@@ -8130,9 +8092,6 @@
     "statusFinished": "已结束",
     "containerTypeBracket": "对阵表",
     "containerTypeGroup": "小组",
-    "containerStatusPending": "未开始",
-    "containerStatusActive": "进行中",
-    "containerStatusCompleted": "已完成",
     "matchCount": "{count, plural, other {# 场比赛}}",
     "recentMatches": "近期比赛",
     "seeAll": "查看全部 →",
@@ -8431,8 +8390,6 @@
     "configure": "配置",
     "close": "关闭",
     "noPreview": "暂无可用预览",
-    "heatmapCanvasLabel": "{map} 位置热力图",
-    "previewTitle": "热力图预览",
     "available": {
       "headToHead": {
         "name": "对比雷达图",

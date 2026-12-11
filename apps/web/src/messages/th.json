@@ -8,11 +8,9 @@
     "tournaments": "ทัวร์นาเมนต์",
     "calendar": "ปฏิทินการแข่งขัน",
     "news": "ข่าว",
-    "forum": "ฟอรัม",
     "about": "เกี่ยวกับเรา",
     "search": "ค้นหา",
     "login": "เข้าสู่ระบบ",
-    "signIn": "เข้าสู่ระบบ",
     "register": "สมัครสมาชิก",
     "myProfile": "โปรไฟล์ของฉัน",
     "myAccount": "บัญชีของฉัน",
@@ -101,11 +99,6 @@
       "error": {
         "invalid": "กรุณากรอกอีเมลที่ถูกต้อง",
         "tooManyAttempts": "ลองหลายครั้งเกินไป กรุณารอสักพักแล้วลองใหม่"
-      },
-      "email": {
-        "subject": "รีเซ็ตรหัสผ่าน GC-Stats ของคุณ",
-        "body": "คลิกปุ่มด้านล่างเพื่อตั้งรหัสผ่านใหม่ ลิงก์นี้จะหมดอายุใน 1 ชั่วโมง",
-        "cta": "รีเซ็ตรหัสผ่าน"
       }
     },
     "resetPassword": {
@@ -255,7 +248,6 @@
       "notLinked": "ยังไม่เชื่อมต่อ",
       "connect": "เชื่อมต่อ",
       "unlink": "ยกเลิกการเชื่อมต่อ",
-      "unlinkSuccess": "ยกเลิกการเชื่อมต่อบัญชีแล้ว",
       "linkedSuccess": "เชื่อมต่อ {provider} แล้ว",
       "error": {
         "lastAuthMethod": "นี่เป็นวิธีเข้าสู่ระบบเดียวของคุณ: เพิ่มวิธีอื่น (รหัสผ่านหรือพาสคีย์) ก่อนยกเลิกการเชื่อมต่อ",
@@ -673,10 +665,6 @@
     "noNewsLanguageFound": "ไม่พบภาษา",
     "newsLanguagesCount": "{count, plural, other {# ภาษา}}"
   },
-  "comingSoon": {
-    "title": "หน้านี้กำลังอยู่ระหว่างการพัฒนา",
-    "body": "หน้านี้เป็นส่วนหนึ่งของ GC-Stats V2 ซึ่งกำลังอยู่ระหว่างการพัฒนา"
-  },
   "errors": {
     "backHome": "กลับหน้าแรก",
     "backToDashboard": "กลับไปที่แดชบอร์ด",
@@ -702,11 +690,6 @@
       "code": "401",
       "title": "ต้องเข้าสู่ระบบ",
       "body": "คุณต้องเข้าสู่ระบบเพื่อเข้าถึงหน้านี้"
-    },
-    "global": {
-      "title": "เกิดข้อผิดพลาด",
-      "body": "เกิดข้อผิดพลาดที่ไม่คาดคิด กรุณาโหลดหน้านี้ใหม่",
-      "reload": "โหลดหน้าใหม่"
     }
   },
   "aboutPage": {
@@ -1104,8 +1087,7 @@
     "actionDecider": "Decider",
     "sideAttack": "บุก",
     "sideDefense": "รับ",
-    "openMatch": "เปิดแมตช์",
-    "imageRemoved": "รูปภาพของการแจ้งเตือนนี้ถูกลบโดยทีมตรวจสอบของ GC Stats"
+    "openMatch": "เปิดแมตช์"
   },
   "supportUs": {
     "title": "สนับสนุนเรา",
@@ -1341,7 +1323,6 @@
     "ledgerTitle": "บัญชี",
     "empty": "ยังไม่มีรายการที่บันทึก",
     "income": "รายรับ",
-    "expense": "รายจ่าย",
     "jsonFeedNote": "บัญชีนี้มีให้ในรูปแบบ JSON ด้วย สำหรับโปรเจกต์อื่นของ GC Stats ที่นำรายการเหล่านี้ไปใช้ ที่",
     "category": {
       "Donation": "เงินบริจาค",
@@ -1393,10 +1374,6 @@
     "history": "ประวัติ →",
     "noFormers": "ไม่มีอดีตสมาชิกที่บันทึกไว้",
     "historyTitle": "{team} - ประวัติผู้เล่น",
-    "historyCurrent": "โรสเตอร์ปัจจุบัน",
-    "historyFormer": "อดีตสมาชิก",
-    "historyNoCurrent": "ยังไม่มีสมาชิกในโรสเตอร์",
-    "historyNoFormer": "ไม่มีอดีตสมาชิกที่บันทึกไว้",
     "historyPrevious": "ก่อนหน้า",
     "historyNext": "ถัดไป",
     "historyPageOf": "หน้า {page} จาก {total}",
@@ -1519,7 +1496,6 @@
     "matchesFilterResultLoss": "แพ้",
     "matchesFilterResultDraw": "เสมอ",
     "tabStats": "สถิติ",
-    "statsTitle": "{player} - สถิติ",
     "statsIdentityColumn": "เอเจนต์",
     "statsColumnsButton": "คอลัมน์",
     "statsModeAvg": "ค่าเฉลี่ย",
@@ -1577,10 +1553,6 @@
       "tradedDeaths": "การตายที่ถูกเทรด"
     },
     "historyTitle": "{player} - ประวัติทีม",
-    "historyCurrent": "ทีมปัจจุบัน",
-    "historyFormer": "ทีมเก่า",
-    "historyNoCurrent": "ไม่มีทีมปัจจุบัน",
-    "historyNoFormer": "ไม่มีทีมเก่าที่บันทึกไว้",
     "historyPrevious": "ก่อนหน้า",
     "historyNext": "ถัดไป",
     "historyPageOf": "หน้า {page} จาก {total}",
@@ -1707,7 +1679,6 @@
   },
   "matchPage": {
     "statusLive": "ถ่ายทอดสด",
-    "statusCompleted": "จบแล้ว",
     "statusUpcoming": "กำลังจะมาถึง",
     "bestOf": "Best of {n}",
     "unknownDate": "รอประกาศวันที่",
@@ -1720,11 +1691,7 @@
     "noMaps": "ยังไม่มีแมพที่บันทึกไว้สำหรับแมตช์นี้",
     "notPlayedYet": "ยังไม่ได้เล่น",
     "notPlayed": "ไม่ได้เล่น",
-    "noScoreboard": "ไม่มีสกอร์บอร์ด",
     "colAgent": "เอเจนต์",
-    "colKills": "K",
-    "colDeaths": "D",
-    "colAssists": "A",
     "colRating": "R",
     "colAcs": "ACS",
     "colAdr": "ADR",
@@ -1756,10 +1723,8 @@
     "allMaps": "ทุกแมพ",
     "vs": "vs",
     "mvp": "MVP",
-    "statsCaption": "สถิติของ {team}",
     "noVeto": "ไม่มีข้อมูลการวีโต้",
     "roundHistory": "ประวัติรอบ",
-    "unknownTournament": "ไม่ทราบทัวร์นาเมนต์",
     "teamTbd": "TBD",
     "teamBye": "BYE",
     "discussion": "การสนทนา",
@@ -1772,7 +1737,6 @@
     "duration": "ระยะเวลา",
     "forfeit": "ยอมแพ้",
     "towers": "ป้อม",
-    "inhibitors": "อินฮิบิเตอร์",
     "dragons": "ดราก้อน",
     "barons": "บารอน",
     "heralds": "เฮรัลด์",
@@ -1781,7 +1745,6 @@
     "ban": "แบน",
     "pick": "พิก",
     "unplacedPicks": "พิกที่ยังไม่ได้วาง",
-    "colChampion": "แชมป์",
     "allGames": "ทุกเกม",
     "draft": "ดราฟต์"
   },
@@ -1823,10 +1786,6 @@
     "legal": "ข้อมูลทางกฎหมาย",
     "terms": "ข้อกำหนดการใช้งาน",
     "privacy": "ความเป็นส่วนตัว",
-    "data": "ข้อมูล",
-    "transparency": "ความโปร่งใส",
-    "finance": "การเงิน",
-    "developers": "นักพัฒนา",
     "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
     "productDiscordBot": "บอท Discord"
@@ -2042,7 +2001,6 @@
     "dashboard": {
       "title": "แดชบอร์ด",
       "subtitle": "ภาพรวมของแพลตฟอร์ม",
-      "users": "ผู้ใช้",
       "teams": "ทีม",
       "tournaments": "ทัวร์นาเมนต์",
       "players": "ผู้เล่น",
@@ -2141,9 +2099,7 @@
         }
       },
       "account": {
-        "heading": "บัญชี",
-        "bio": "ประวัติย่อ",
-        "socials": "ลิงก์โซเชียล"
+        "bio": "ประวัติย่อ"
       },
       "linkedPlayer": {
         "title": "ผู้เล่น",
@@ -2169,7 +2125,6 @@
         "title": "องค์กร",
         "empty": "ไม่มีสิทธิ์เข้าถึงองค์กร",
         "owner": "เจ้าของ",
-        "role": "บทบาท",
         "noRole": "ไม่มีบทบาท"
       },
       "messagesPanel": {
@@ -2509,14 +2464,11 @@
         },
         "cancel": "ยกเลิก",
         "confirmTitle": "ยืนยันการลบ",
-        "rosterSince": "ตั้งแต่ {date}",
         "rosterOngoing": "{since} → วันนี้",
         "rosterPeriod": "{since} → {until}",
         "rosterPast": "อดีตสมาชิก",
-        "rosterInactiveSince": "ไม่ได้ลงเล่นตั้งแต่ {date}",
         "rosterInactiveSinceLabel": "ไม่ได้ลงเล่นตั้งแต่",
         "rosterAddFromLabel": "เข้าร่วมเมื่อ",
-        "rosterAddUntilLabel": "ออกเมื่อ",
         "rosterDelete": "ลบ",
         "rosterDeleteConfirm": "ลบ {handle} ออกจากโรสเตอร์อย่างถาวรใช่ไหม? ไม่สามารถย้อนกลับได้",
         "conflictTitle": "ปิดทีมอื่นหรือไม่?",
@@ -2527,9 +2479,6 @@
         "rosterDeleteError": {
           "notFound": "รายการในโรสเตอร์นี้ไม่มีอยู่แล้ว"
         },
-        "rosterMarkInactive": "ทำเครื่องหมายว่าไม่ได้ลงเล่น",
-        "rosterMarkActive": "ทำเครื่องหมายว่าลงเล่น",
-        "rosterRemove": "นำออก",
         "rosterEmpty": "ไม่มีสมาชิกที่ยังลงเล่น",
         "rosterAddTitle": "เพิ่มสมาชิก",
         "rosterAddPersonLabel": "บุคคล",
@@ -2710,7 +2659,6 @@
         "linkedAccountNone": "ไม่มีบัญชีที่เชื่อมโยง",
         "linkedAccountUnlink": "ยกเลิกการเชื่อมโยง",
         "linkedAccountUnlinkConfirm": "ยกเลิกการเชื่อมโยงบัญชี {username} กับผู้เล่นนี้ใช่ไหม?",
-        "linkedAccountPickLabel": "เชื่อมโยงบัญชี",
         "linkedAccountPlaceholder": "เลือก…",
         "linkedAccountSearchPlaceholder": "ค้นหาชื่อหรืออีเมล…",
         "linkedAccountNoResults": "ไม่มีผลลัพธ์",
@@ -2732,16 +2680,11 @@
         "fieldLiquipedia": "ลิงก์ Liquipedia",
         "fieldActive": "ผู้เล่นที่ยังเคลื่อนไหว",
         "fieldTeam": "ทีมปัจจุบัน",
-        "fieldTeamNone": "(ไม่มี)",
         "save": "บันทึก",
         "saveSuccess": "อัปเดตโปรไฟล์แล้ว",
-        "historyRole": "{role} - {team}",
-        "historySince": "ตั้งแต่ {date}",
-        "historyUntil": "จนถึง {date}",
         "historyEmpty": "ไม่มีประวัติ",
         "historyPastTitle": "ประวัติ",
         "historyPast": "ทีมเก่า",
-        "historyInactiveSince": "ไม่ได้ลงเล่นตั้งแต่ {date}",
         "historyInactiveSinceLabel": "ไม่ได้ลงเล่นตั้งแต่",
         "historyAddTitle": "เพิ่มทีม",
         "historyAddTeamLabel": "ทีม",
@@ -2750,7 +2693,6 @@
         "historyAddTeamNoResults": "ไม่มีผลลัพธ์",
         "historyAddRole": "บทบาท",
         "historyAddFromLabel": "เข้าร่วมเมื่อ",
-        "historyAddUntilLabel": "ออกเมื่อ",
         "historyAddSubmit": "เพิ่ม",
         "historyDelete": "ลบ",
         "historyDeleteConfirm": "ลบช่วงเวลาที่อยู่กับ {team} อย่างถาวรใช่ไหม? ไม่สามารถย้อนกลับได้",
@@ -3197,7 +3139,6 @@
       "msValue": "{value} ms",
       "chartHeading": "คำขอต่อวัน",
       "chartEmpty": "ไม่มีคำขอใน 30 วันที่ผ่านมา",
-      "chartSummary": "{requests, plural, =0 {ไม่มีคำขอ} other {# คำขอ}} และ {errors, plural, =0 {ไม่มีข้อผิดพลาด} other {# ข้อผิดพลาด}} ใน 30 วันที่ผ่านมา",
       "endpointsHeading": "Endpoint",
       "endpointsEmpty": "ไม่มีคำขอใน 30 วันที่ผ่านมา",
       "columnEndpoint": "Endpoint",
@@ -3419,6 +3360,54 @@
           "saveFailed": "ไม่สามารถบันทึกโลโก้ได้ โปรดลองอีกครั้งในอีกสักครู่",
           "empty": "กรุณาเลือกรูปภาพ",
           "notFound": "โลโก้นี้ไม่มีอยู่แล้ว"
+        }
+      },
+      "adjustmentsButton": "การปรับแต้ม",
+      "adjustments": {
+        "title": "แต้มแบบกำหนดเอง: {name}",
+        "description": "เพิ่มหรือหักแต้มให้ทีม หมวดหมู่คือคอลัมน์ของอันดับที่แต้มจะแสดง และเหตุผลจะแสดงต่อสาธารณะ",
+        "columnTeam": "ทีม",
+        "columnCategory": "หมวดหมู่",
+        "columnPoints": "แต้ม",
+        "columnReason": "เหตุผล",
+        "columnDate": "วันที่",
+        "loading": "กำลังโหลด…",
+        "empty": "ยังไม่มีแต้มแบบกำหนดเอง",
+        "editButton": "แก้ไข",
+        "deleteButton": "ลบ",
+        "createTitle": "เพิ่มแต้มแบบกำหนดเอง",
+        "editTitle": "แก้ไขแต้มแบบกำหนดเอง",
+        "fieldTeam": "ทีม",
+        "fieldTeamPlaceholder": "เลือกทีม",
+        "fieldTeamSearchPlaceholder": "ค้นหาทีม…",
+        "fieldTeamNoResults": "ไม่พบทีม",
+        "fieldType": "ประเภท",
+        "typeAdd": "เพิ่ม",
+        "typeRemove": "หัก",
+        "fieldPoints": "แต้ม",
+        "fieldCategory": "หมวดหมู่",
+        "fieldCategoryHint": "ข้อความอิสระ แต้มที่อยู่ในหมวดหมู่เดียวกันจะถูกรวมไว้ในคอลัมน์เดียวของอันดับสาธารณะ",
+        "fieldDate": "วันที่",
+        "fieldReason": "เหตุผล",
+        "fieldReasonHint": "แสดงต่อสาธารณะเมื่อเลื่อนเมาส์ไปบนแต้มหรือในรายละเอียดของทีม",
+        "add": "เพิ่ม",
+        "save": "บันทึก",
+        "saving": "กำลังบันทึก…",
+        "cancelEdit": "ยกเลิกการแก้ไข",
+        "close": "ปิด",
+        "createSuccess": "เพิ่มแต้มแบบกำหนดเองแล้ว",
+        "updateSuccess": "อัปเดตแต้มแบบกำหนดเองแล้ว",
+        "deleteSuccess": "ลบแต้มแบบกำหนดเองแล้ว",
+        "deleteConfirm": "ลบแต้มแบบกำหนดเองนี้ของ {team} หรือไม่?",
+        "error": {
+          "required": "ต้องกรอกช่องนี้",
+          "invalid": "วันที่ไม่ถูกต้อง",
+          "tooLong": "ยาวเกินไป",
+          "notInteger": "ต้องเป็นจำนวนเต็ม",
+          "zero": "ต้องไม่เป็นศูนย์",
+          "tooLarge": "ใหญ่เกินไป",
+          "teamNotFound": "ไม่พบทีม",
+          "notFound": "ไม่พบแต้มแบบกำหนดเอง"
         }
       }
     },
@@ -3975,8 +3964,6 @@
         "assignEntrantsEmpty": "ไม่มีผู้เข้าแข่งขันในทัวร์นาเมนต์นี้",
         "assignEntrantsInGroup": "อยู่ใน {name}",
         "assignEntrantsSuccess": "อัปเดตผู้เข้าแข่งขันแล้ว",
-        "startSwissButton": "เริ่มรอบที่ 1",
-        "startSwissSuccess": "สร้างรอบที่ 1 แล้ว",
         "addMatchButton": "เพิ่มแมตช์",
         "addMatchTitle": "เพิ่มแมตช์ใน {name}",
         "addMatchDescription": "แมตช์จะถูกเพิ่มในรอบที่เลือก แม้กลุ่มจะเริ่มแล้วก็ตาม ทีมสามารถเป็น TBD และกำหนดภายหลังจากหน้าแมตช์ได้",
@@ -4413,7 +4400,6 @@
         "publicPageButton": "ดูหน้าสาธารณะ",
         "backToMatch": "← {entrantA} vs {entrantB}",
         "vetoNavButton": "วีโต้",
-        "mapsNavButton": "แมพ",
         "roundLabel": "รอบ {round}",
         "vsLabel": "VS",
         "infoHeading": "ข้อมูล",
@@ -4451,9 +4437,6 @@
           "entrantNotFound": "ไม่พบผู้เข้าแข่งขัน",
           "entrantNotInGroup": "ทีมนี้ไม่ได้ถูกกำหนดให้อยู่ในกลุ่มนี้"
         },
-        "resultHeading": "ผลการแข่งขัน",
-        "finalScore": "คะแนนสุดท้าย: {scoreA} - {scoreB}",
-        "wasForfeit": "ชนะเพราะอีกฝ่ายสละสิทธิ์",
         "resultNeedsBothEntrants": "ต้องกำหนดทั้งสองทีมก่อนจึงจะบันทึกผลได้",
         "fieldScoreA": "คะแนนทีม A",
         "fieldScoreB": "คะแนนทีม B",
@@ -4461,9 +4444,6 @@
         "fieldWinner": "ผู้ชนะ",
         "entrantALabel": "ทีม A",
         "entrantBLabel": "ทีม B",
-        "fieldIsForfeit": "ชนะเพราะอีกฝ่ายสละสิทธิ์",
-        "resultSubmitButton": "บันทึกผล",
-        "resultSaveSuccess": "บันทึกผลแล้ว",
         "resultError": {
           "required": "จำเป็นต้องกรอกช่องนี้",
           "invalid": "ค่าไม่ถูกต้อง",
@@ -4571,8 +4551,6 @@
           "columnTeam": "ทีม",
           "columnMap": "แมพ",
           "columnType": "ประเภท",
-          "columnSide": "ฝั่ง",
-          "columnSidePickedBy": "ฝั่งเลือกโดย",
           "mapLabel": "แมพ",
           "teamNone": "ไม่มี",
           "mapNone": "ไม่มี",
@@ -6895,7 +6873,6 @@
     "news": {
       "title": "ข่าว",
       "subtitle": "บทความที่เผยแพร่ในนามขององค์กรนี้",
-      "authorSubtitle": "บทความของคุณ ที่เผยแพร่ในนามตัวเอง",
       "readOnlyHint": "คุณไม่มีสิทธิ์จัดการบทความขององค์กรนี้",
       "empty": "ยังไม่มีบทความ",
       "noResults": "ไม่มีบทความที่ตรงกับตัวกรองเหล่านี้",
@@ -6990,7 +6967,6 @@
       "editor": {
         "createTitle": "บทความใหม่",
         "editTitle": "แก้ไขบทความ",
-        "sectionContent": "เนื้อหา",
         "sectionCover": "ภาพปก",
         "sectionRelations": "รายการที่เกี่ยวข้อง",
         "sectionStatus": "สถานะ",
@@ -7077,6 +7053,7 @@
     },
     "author": {
       "title": "โปรไฟล์ผู้เขียน",
+      "subtitle": "เลือกรูปภาพสำหรับโปรไฟล์ผู้เขียนของคุณ",
       "fieldName": "ชื่อที่แสดง",
       "fieldSlug": "Slug",
       "fieldBio": "ประวัติย่อ",
@@ -7448,8 +7425,6 @@
         "presetNone": "ข้อความตัวอักษร ไม่มีรูปภาพ",
         "presetChoose": "เทมเพลต",
         "presetSaved": "บันทึกเทมเพลตแล้ว",
-        "presetLabel": "ดีไซน์เริ่มต้น",
-        "presetHint": "เลือกข้อมูลที่จะแสดงในรูปภาพ หลังจากนั้นแก้ไขได้ทุกอย่าง",
         "preset": {
           "score": "สกอร์อย่างเดียว",
           "maps": "สกอร์และแมพ",
@@ -7458,11 +7433,6 @@
           "full": "ครบถ้วน"
         },
         "footer": "ส่วนท้าย",
-        "footerHint": "เพิ่มแถบ GC Stats พร้อมลิงก์แมตช์ไว้ใต้รูปภาพ",
-        "footerSaved": "อัปเดตส่วนท้ายแล้ว",
-        "toggle": "ใช้รูปภาพสำหรับการแจ้งเตือนประเภทนี้",
-        "enabled": "เปิดใช้การแจ้งเตือนแบบรูปภาพแล้ว",
-        "disabled": "กลับไปใช้ข้อความ",
         "addBackground": "เพิ่มพื้นหลัง",
         "changeBackground": "เปลี่ยนพื้นหลัง",
         "removeBackground": "ลบพื้นหลัง",
@@ -7771,7 +7741,6 @@
     "clear": "ล้าง",
     "title": "ค้นหา",
     "placeholder": "ค้นหาทีม ผู้เล่น ทัวร์นาเมนต์ องค์กร…",
-    "submit": "ค้นหา",
     "resultsFor": "ผลลัพธ์สำหรับ \"{query}\"",
     "resultsCount": "{count, plural, other {# ผลลัพธ์}}",
     "filterAll": "ทั้งหมด",
@@ -7825,8 +7794,7 @@
       "previewNotice": "ตัวอย่าง: บทความนี้ยังไม่ได้เผยแพร่ เฉพาะผู้ที่จัดการบทความได้เท่านั้นที่เห็นหน้านี้"
     },
     "author": {
-      "noArticles": "ยังไม่มีบทความ",
-      "articlesByUser": "บทความโดย {name}"
+      "noArticles": "ยังไม่มีบทความ"
     }
   },
   "matchesPage": {
@@ -7938,7 +7906,6 @@
       "current": "ปัจจุบัน",
       "history": "ประวัติ",
       "none": "ไม่มี",
-      "choose": "เลือกรูปภาพ…",
       "remove": "นำออก",
       "undoRemove": "เลิกทำ",
       "addNew": "เพิ่มโลโก้ใหม่",
@@ -7985,10 +7952,6 @@
         "ruleFace": "เห็นใบหน้าชัดเจนและอยู่ตรงกลาง",
         "rulePose": "ท่าทางที่เป็นมืออาชีพ",
         "ruleJersey": "สวมเสื้อทีมอย่างเป็นทางการหากเป็นไปได้",
-        "technicalTitle": "ข้อกำหนดของรูปภาพ",
-        "ruleFormat": "รูปแบบ: JPG, PNG หรือ WebP",
-        "ruleWeight": "ขนาดไฟล์สูงสุด: {max} MB",
-        "ruleSize": "ขนาดขั้นต่ำ: {min} px ที่ด้านสั้นที่สุด รูปสี่เหลี่ยมจัตุรัสจะดีที่สุด",
         "confirm": "ใช้รูปภาพนี้"
       }
     },
@@ -8053,7 +8016,6 @@
       "title": "บัญชีของคุณ",
       "checkbox": "นี่คือฉัน: เชื่อมโยงบัญชีของฉันกับ {name}",
       "hint": "ทีมงานจะตรวจสอบว่าโปรไฟล์นี้เป็นของคุณจริงก่อนเชื่อมโยงกับบัญชีของคุณ",
-      "replaces": "บัญชีของคุณเชื่อมโยงกับ {previous} อยู่ในขณะนี้: การเชื่อมโยงนั้นจะถูกแทนที่เมื่อได้รับอนุมัติ",
       "state": {
         "linkedToYou": "โปรไฟล์นี้เชื่อมโยงกับบัญชีของคุณแล้ว",
         "linkedToOther": "โปรไฟล์นี้เชื่อมโยงกับบัญชีอื่นแล้ว ติดต่อทีมงานหากคุณคิดว่าเป็นความผิดพลาด",
@@ -8133,9 +8095,6 @@
     "statusFinished": "จบแล้ว",
     "containerTypeBracket": "สายการแข่งขัน",
     "containerTypeGroup": "กลุ่ม",
-    "containerStatusPending": "รอดำเนินการ",
-    "containerStatusActive": "กำลังแข่งขัน",
-    "containerStatusCompleted": "จบแล้ว",
     "matchCount": "{count, plural, other {# แมตช์}}",
     "recentMatches": "แมตช์ล่าสุด",
     "seeAll": "ดูทั้งหมด →",
@@ -8434,8 +8393,6 @@
     "configure": "ตั้งค่า",
     "close": "ปิด",
     "noPreview": "ยังไม่มีตัวอย่าง",
-    "heatmapCanvasLabel": "ฮีตแมพตำแหน่งบน {map}",
-    "previewTitle": "ตัวอย่างฮีตแมพ",
     "available": {
       "headToHead": {
         "name": "ตัวต่อตัว",

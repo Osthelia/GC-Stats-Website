@@ -8,11 +8,9 @@
     "tournaments": "Giải đấu",
     "news": "Tin tức",
     "calendar": "Lịch",
-    "forum": "Diễn đàn",
     "about": "Giới thiệu",
     "search": "Tìm kiếm",
     "login": "Đăng nhập",
-    "signIn": "Đăng nhập",
     "register": "Đăng ký",
     "myProfile": "Hồ sơ của tôi",
     "myAccount": "Tài khoản của tôi",
@@ -101,11 +99,6 @@
       "error": {
         "invalid": "Vui lòng nhập địa chỉ email hợp lệ.",
         "tooManyAttempts": "Quá nhiều lần thử. Vui lòng đợi một lúc rồi thử lại."
-      },
-      "email": {
-        "subject": "Đặt lại mật khẩu GC-Stats của bạn",
-        "body": "Nhấp vào nút bên dưới để chọn mật khẩu mới. Liên kết này hết hạn sau 1 giờ.",
-        "cta": "Đặt lại mật khẩu"
       }
     },
     "resetPassword": {
@@ -255,7 +248,6 @@
       "notLinked": "Chưa liên kết",
       "connect": "Kết nối",
       "unlink": "Hủy liên kết",
-      "unlinkSuccess": "Đã hủy liên kết tài khoản.",
       "linkedSuccess": "Đã kết nối {provider}.",
       "error": {
         "lastAuthMethod": "Đây là cách đăng nhập duy nhất của bạn: hãy thêm một cách khác (mật khẩu hoặc passkey) trước khi hủy liên kết.",
@@ -673,10 +665,6 @@
     "noNewsLanguageFound": "Không tìm thấy ngôn ngữ.",
     "newsLanguagesCount": "{count, plural, other {# ngôn ngữ}}"
   },
-  "comingSoon": {
-    "title": "Trang đang được xây dựng",
-    "body": "Trang này thuộc GC-Stats V2, hiện đang được phát triển."
-  },
   "errors": {
     "backHome": "Quay lại trang chủ",
     "backToDashboard": "Quay lại bảng điều khiển",
@@ -702,11 +690,6 @@
       "code": "401",
       "title": "Cần đăng nhập",
       "body": "Bạn cần đăng nhập để truy cập trang này."
-    },
-    "global": {
-      "title": "Đã xảy ra lỗi",
-      "body": "Đã xảy ra lỗi không mong muốn. Vui lòng tải lại trang.",
-      "reload": "Tải lại trang"
     }
   },
   "aboutPage": {
@@ -1116,8 +1099,7 @@
     "actionDecider": "Decider",
     "sideAttack": "Tấn công",
     "sideDefense": "Phòng thủ",
-    "openMatch": "Mở trận đấu",
-    "imageRemoved": "Hình ảnh của cảnh báo này đã bị đội kiểm duyệt GC Stats gỡ bỏ."
+    "openMatch": "Mở trận đấu"
   },
   "supportUs": {
     "title": "Ủng hộ chúng tôi",
@@ -1353,7 +1335,6 @@
     "ledgerTitle": "Sổ cái",
     "empty": "Chưa có khoản nào được ghi nhận.",
     "income": "Thu",
-    "expense": "Chi",
     "jsonFeedNote": "Sổ cái này cũng có sẵn dưới dạng JSON, dành cho các dự án GC Stats khác tái sử dụng các khoản này, tại",
     "category": {
       "Donation": "Quyên góp",
@@ -1405,10 +1386,6 @@
     "history": "Lịch sử →",
     "noFormers": "Chưa ghi nhận cựu thành viên nào.",
     "historyTitle": "{team} - Lịch sử tuyển thủ",
-    "historyCurrent": "Đội hình hiện tại",
-    "historyFormer": "Cựu thành viên",
-    "historyNoCurrent": "Chưa có thành viên đội hình.",
-    "historyNoFormer": "Chưa ghi nhận cựu thành viên nào.",
     "historyPrevious": "Trước",
     "historyNext": "Sau",
     "historyPageOf": "Trang {page} trên {total}",
@@ -1531,7 +1508,6 @@
     "matchesFilterResultLoss": "Thua",
     "matchesFilterResultDraw": "Hòa",
     "tabStats": "Thống kê",
-    "statsTitle": "{player} - Thống kê",
     "statsIdentityColumn": "Tướng",
     "statsColumnsButton": "Cột",
     "statsModeAvg": "Trung bình",
@@ -1589,10 +1565,6 @@
       "tradedDeaths": "Traded deaths"
     },
     "historyTitle": "{player} - Lịch sử đội",
-    "historyCurrent": "Đội hiện tại",
-    "historyFormer": "Các đội cũ",
-    "historyNoCurrent": "Không có đội hiện tại.",
-    "historyNoFormer": "Chưa ghi nhận đội cũ nào.",
     "historyPrevious": "Trước",
     "historyNext": "Sau",
     "historyPageOf": "Trang {page} trên {total}",
@@ -1719,7 +1691,6 @@
   },
   "matchPage": {
     "statusLive": "Trực tiếp",
-    "statusCompleted": "Đã kết thúc",
     "statusUpcoming": "Sắp diễn ra",
     "bestOf": "Best of {n}",
     "unknownDate": "Ngày sẽ được thông báo",
@@ -1732,11 +1703,7 @@
     "noMaps": "Chưa có bản đồ nào được ghi nhận cho trận đấu này.",
     "notPlayedYet": "Chưa chơi",
     "notPlayed": "Không chơi",
-    "noScoreboard": "Không có bảng điểm.",
     "colAgent": "Tướng",
-    "colKills": "K",
-    "colDeaths": "D",
-    "colAssists": "A",
     "colRating": "R",
     "colAcs": "ACS",
     "colAdr": "ADR",
@@ -1768,10 +1735,8 @@
     "allMaps": "Tất cả bản đồ",
     "vs": "vs",
     "mvp": "MVP",
-    "statsCaption": "Thống kê {team}",
     "noVeto": "Không có dữ liệu veto",
     "roundHistory": "Lịch sử round",
-    "unknownTournament": "Giải đấu không xác định",
     "teamTbd": "TBD",
     "teamBye": "BYE",
     "discussion": "Thảo luận",
@@ -1784,7 +1749,6 @@
     "duration": "Thời lượng",
     "forfeit": "Bỏ cuộc",
     "towers": "Trụ",
-    "inhibitors": "Nhà lính",
     "dragons": "Rồng",
     "barons": "Baron",
     "heralds": "Sứ Giả Khe Nứt",
@@ -1793,7 +1757,6 @@
     "ban": "Cấm",
     "pick": "Chọn",
     "unplacedPicks": "Lượt chọn chưa được xếp vị trí",
-    "colChampion": "Tướng",
     "allGames": "Tất cả các ván",
     "draft": "Draft"
   },
@@ -1835,10 +1798,6 @@
     "legal": "Thông tin pháp lý",
     "terms": "Điều khoản sử dụng",
     "privacy": "Quyền riêng tư",
-    "data": "Dữ liệu",
-    "transparency": "Minh bạch",
-    "finance": "Tài chính",
-    "developers": "Nhà phát triển",
     "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot Discord"
@@ -2054,7 +2013,6 @@
     "dashboard": {
       "title": "Bảng điều khiển",
       "subtitle": "Tổng quan về nền tảng.",
-      "users": "Người dùng",
       "teams": "Đội",
       "tournaments": "Giải đấu",
       "players": "Tuyển thủ",
@@ -2153,9 +2111,7 @@
         }
       },
       "account": {
-        "heading": "Tài khoản",
-        "bio": "Tiểu sử",
-        "socials": "Liên kết mạng xã hội"
+        "bio": "Tiểu sử"
       },
       "linkedPlayer": {
         "title": "Tuyển thủ",
@@ -2181,7 +2137,6 @@
         "title": "Tổ chức",
         "empty": "Không có quyền truy cập tổ chức nào.",
         "owner": "Chủ sở hữu",
-        "role": "Vai trò",
         "noRole": "Không có vai trò"
       },
       "messagesPanel": {
@@ -2521,14 +2476,11 @@
         },
         "cancel": "Hủy",
         "confirmTitle": "Xác nhận xóa",
-        "rosterSince": "Từ {date}",
         "rosterOngoing": "{since} → hôm nay",
         "rosterPeriod": "{since} → {until}",
         "rosterPast": "Cựu thành viên",
-        "rosterInactiveSince": "Không hoạt động từ {date}",
         "rosterInactiveSinceLabel": "Không hoạt động từ",
         "rosterAddFromLabel": "Gia nhập vào",
-        "rosterAddUntilLabel": "Rời vào",
         "rosterDelete": "Xóa",
         "rosterDeleteConfirm": "Xóa vĩnh viễn {handle} khỏi đội hình? Không thể hoàn tác.",
         "conflictTitle": "Đóng các đội khác?",
@@ -2539,9 +2491,6 @@
         "rosterDeleteError": {
           "notFound": "Mục đội hình này không còn tồn tại."
         },
-        "rosterMarkInactive": "Đánh dấu không hoạt động",
-        "rosterMarkActive": "Đánh dấu đang hoạt động",
-        "rosterRemove": "Gỡ bỏ",
         "rosterEmpty": "Không có thành viên đang hoạt động.",
         "rosterAddTitle": "Thêm một thành viên",
         "rosterAddPersonLabel": "Người",
@@ -2756,7 +2705,6 @@
         "linkedAccountNone": "Không có tài khoản liên kết.",
         "linkedAccountUnlink": "Hủy liên kết",
         "linkedAccountUnlinkConfirm": "Hủy liên kết tài khoản {username} khỏi tuyển thủ này?",
-        "linkedAccountPickLabel": "Liên kết một tài khoản",
         "linkedAccountPlaceholder": "Chọn…",
         "linkedAccountSearchPlaceholder": "Tìm một biệt danh hoặc email…",
         "linkedAccountNoResults": "Không có kết quả.",
@@ -2778,16 +2726,11 @@
         "fieldLiquipedia": "Liên kết Liquipedia",
         "fieldActive": "Tuyển thủ đang hoạt động",
         "fieldTeam": "Đội hiện tại",
-        "fieldTeamNone": "(Không có)",
         "save": "Lưu",
         "saveSuccess": "Đã cập nhật hồ sơ.",
-        "historyRole": "{role} - {team}",
-        "historySince": "từ {date}",
-        "historyUntil": "đến {date}",
         "historyEmpty": "Chưa có lịch sử.",
         "historyPastTitle": "Lịch sử",
         "historyPast": "Đội cũ",
-        "historyInactiveSince": "Không hoạt động từ {date}",
         "historyInactiveSinceLabel": "Không hoạt động từ",
         "historyAddTitle": "Thêm một đội",
         "historyAddTeamLabel": "Đội",
@@ -2796,7 +2739,6 @@
         "historyAddTeamNoResults": "Không có kết quả.",
         "historyAddRole": "Vai trò",
         "historyAddFromLabel": "Gia nhập vào",
-        "historyAddUntilLabel": "Rời vào",
         "historyAddSubmit": "Thêm",
         "historyDelete": "Xóa",
         "historyDeleteConfirm": "Xóa vĩnh viễn giai đoạn này tại {team}? Không thể hoàn tác.",
@@ -3209,7 +3151,6 @@
       "msValue": "{value} ms",
       "chartHeading": "Yêu cầu mỗi ngày",
       "chartEmpty": "Không có yêu cầu nào trong 30 ngày qua.",
-      "chartSummary": "{requests, plural, =0 {Không có yêu cầu} other {# yêu cầu}} và {errors, plural, =0 {không có lỗi} other {# lỗi}} trong 30 ngày qua.",
       "endpointsHeading": "Endpoint",
       "endpointsEmpty": "Không có yêu cầu nào trong 30 ngày qua.",
       "columnEndpoint": "Endpoint",
@@ -3431,6 +3372,54 @@
           "saveFailed": "Không thể lưu logo. Hãy thử lại sau một lát.",
           "empty": "Vui lòng chọn một hình ảnh.",
           "notFound": "Logo này không còn tồn tại."
+        }
+      },
+      "adjustmentsButton": "Điều chỉnh",
+      "adjustments": {
+        "title": "Điểm thủ công: {name}",
+        "description": "Cộng hoặc trừ điểm cho một đội. Danh mục là cột của bảng xếp hạng nơi điểm xuất hiện, và lý do được hiển thị công khai.",
+        "columnTeam": "Đội",
+        "columnCategory": "Danh mục",
+        "columnPoints": "Điểm",
+        "columnReason": "Lý do",
+        "columnDate": "Ngày",
+        "loading": "Đang tải…",
+        "empty": "Chưa có điểm thủ công.",
+        "editButton": "Sửa",
+        "deleteButton": "Xóa",
+        "createTitle": "Thêm điểm thủ công",
+        "editTitle": "Sửa điểm thủ công",
+        "fieldTeam": "Đội",
+        "fieldTeamPlaceholder": "Chọn một đội",
+        "fieldTeamSearchPlaceholder": "Tìm đội…",
+        "fieldTeamNoResults": "Không tìm thấy đội.",
+        "fieldType": "Loại",
+        "typeAdd": "Cộng",
+        "typeRemove": "Trừ",
+        "fieldPoints": "Điểm",
+        "fieldCategory": "Danh mục",
+        "fieldCategoryHint": "Văn bản tự do. Các điểm cùng danh mục được gộp vào một cột của bảng xếp hạng công khai.",
+        "fieldDate": "Ngày",
+        "fieldReason": "Lý do",
+        "fieldReasonHint": "Hiển thị công khai khi di chuột qua điểm hoặc trong chi tiết của đội.",
+        "add": "Thêm",
+        "save": "Lưu",
+        "saving": "Đang lưu…",
+        "cancelEdit": "Hủy chỉnh sửa",
+        "close": "Đóng",
+        "createSuccess": "Đã thêm điểm thủ công.",
+        "updateSuccess": "Đã cập nhật điểm thủ công.",
+        "deleteSuccess": "Đã xóa điểm thủ công.",
+        "deleteConfirm": "Xóa các điểm thủ công này của {team}?",
+        "error": {
+          "required": "Trường này là bắt buộc.",
+          "invalid": "Ngày không hợp lệ.",
+          "tooLong": "Quá dài.",
+          "notInteger": "Phải là số nguyên.",
+          "zero": "Không được bằng không.",
+          "tooLarge": "Quá lớn.",
+          "teamNotFound": "Không tìm thấy đội.",
+          "notFound": "Không tìm thấy điểm thủ công."
         }
       }
     },
@@ -3991,8 +3980,6 @@
         "assignEntrantsEmpty": "Giải đấu này chưa có đội tham gia nào.",
         "assignEntrantsInGroup": "Trong {name}",
         "assignEntrantsSuccess": "Đã cập nhật đội tham gia.",
-        "startSwissButton": "Bắt đầu round 1",
-        "startSwissSuccess": "Đã tạo round 1.",
         "addMatchButton": "Thêm một trận đấu",
         "addMatchTitle": "Thêm một trận đấu vào {name}",
         "addMatchDescription": "Trận đấu được thêm vào round đã chọn, ngay cả khi bảng đã bắt đầu. Các đội có thể để TBD và gán sau từ trang trận đấu.",
@@ -4429,7 +4416,6 @@
         "publicPageButton": "Xem trang công khai",
         "backToMatch": "← {entrantA} vs {entrantB}",
         "vetoNavButton": "Veto",
-        "mapsNavButton": "Bản đồ",
         "roundLabel": "Round {round}",
         "vsLabel": "VS",
         "infoHeading": "Thông tin",
@@ -4467,9 +4453,6 @@
           "entrantNotFound": "Không tìm thấy đội tham gia.",
           "entrantNotInGroup": "Đội này chưa được gán vào bảng này."
         },
-        "resultHeading": "Kết quả",
-        "finalScore": "Tỉ số chung cuộc: {scoreA} - {scoreB}",
-        "wasForfeit": "thắng do đối thủ bỏ cuộc",
         "resultNeedsBothEntrants": "Cả hai đội phải được đặt trước khi có thể báo cáo kết quả.",
         "fieldScoreA": "Tỉ số đội A",
         "fieldScoreB": "Tỉ số đội B",
@@ -4477,9 +4460,6 @@
         "fieldWinner": "Đội thắng",
         "entrantALabel": "Đội A",
         "entrantBLabel": "Đội B",
-        "fieldIsForfeit": "Thắng do đối thủ bỏ cuộc",
-        "resultSubmitButton": "Lưu kết quả",
-        "resultSaveSuccess": "Đã lưu kết quả.",
         "resultError": {
           "required": "Trường này là bắt buộc.",
           "invalid": "Giá trị không hợp lệ.",
@@ -4587,8 +4567,6 @@
           "columnTeam": "Đội",
           "columnMap": "Bản đồ",
           "columnType": "Loại",
-          "columnSide": "Phe",
-          "columnSidePickedBy": "Phe được chọn bởi",
           "mapLabel": "Bản đồ",
           "teamNone": "Không có",
           "mapNone": "Không có",
@@ -6907,7 +6885,6 @@
     "news": {
       "title": "Tin tức",
       "subtitle": "Các bài viết được xuất bản dưới tổ chức này.",
-      "authorSubtitle": "Các bài viết của bạn, xuất bản với tư cách cá nhân.",
       "readOnlyHint": "Bạn không có quyền quản lý các bài viết của tổ chức này.",
       "empty": "Chưa có bài viết.",
       "noResults": "Không có bài viết nào khớp với các bộ lọc này.",
@@ -7002,7 +6979,6 @@
       "editor": {
         "createTitle": "Bài viết mới",
         "editTitle": "Sửa bài viết",
-        "sectionContent": "Nội dung",
         "sectionCover": "Ảnh bìa",
         "sectionRelations": "Mục liên quan",
         "sectionStatus": "Trạng thái",
@@ -7089,6 +7065,7 @@
     },
     "author": {
       "title": "Hồ sơ tác giả",
+      "subtitle": "Chọn một ảnh cho hồ sơ tác giả của bạn.",
       "fieldName": "Tên hiển thị",
       "fieldSlug": "Slug",
       "fieldBio": "Tiểu sử",
@@ -7460,8 +7437,6 @@
         "presetNone": "Tin nhắn văn bản, không có hình ảnh",
         "presetChoose": "Mẫu",
         "presetSaved": "Đã lưu mẫu",
-        "presetLabel": "Thiết kế ban đầu",
-        "presetHint": "Chọn thông tin hiển thị trên ảnh. Sau đó mọi thứ vẫn có thể chỉnh sửa.",
         "preset": {
           "score": "Chỉ tỷ số",
           "maps": "Tỷ số và map",
@@ -7470,11 +7445,6 @@
           "full": "Đầy đủ"
         },
         "footer": "Chân trang",
-        "footerHint": "Thêm dải GC Stats kèm liên kết trận đấu bên dưới ảnh.",
-        "footerSaved": "Đã cập nhật chân trang",
-        "toggle": "Dùng hình ảnh cho loại cảnh báo này",
-        "enabled": "Đã bật cảnh báo bằng hình ảnh",
-        "disabled": "Quay lại tin nhắn văn bản",
         "addBackground": "Thêm nền",
         "changeBackground": "Đổi nền",
         "removeBackground": "Xóa nền",
@@ -7783,7 +7753,6 @@
     "clear": "Xóa",
     "title": "Tìm kiếm",
     "placeholder": "Tìm đội, tuyển thủ, giải đấu, tổ chức…",
-    "submit": "Tìm kiếm",
     "resultsFor": "Kết quả cho \"{query}\"",
     "resultsCount": "{count, plural, other {# kết quả}}",
     "filterAll": "Tất cả",
@@ -7837,8 +7806,7 @@
       "previewNotice": "Xem trước: bài viết này chưa được xuất bản. Chỉ những người có quyền quản lý mới xem được trang này."
     },
     "author": {
-      "noArticles": "Chưa có bài viết.",
-      "articlesByUser": "Bài viết của {name}"
+      "noArticles": "Chưa có bài viết."
     }
   },
   "matchesPage": {
@@ -7950,7 +7918,6 @@
       "current": "Hiện tại",
       "history": "Lịch sử",
       "none": "Không có",
-      "choose": "Chọn một hình ảnh…",
       "remove": "Gỡ bỏ",
       "undoRemove": "Hoàn tác",
       "addNew": "Thêm logo mới",
@@ -7997,10 +7964,6 @@
         "ruleFace": "Khuôn mặt rõ ràng và ở giữa.",
         "rulePose": "Tư thế chuyên nghiệp.",
         "ruleJersey": "Mặc áo đấu chính thức nếu có thể.",
-        "technicalTitle": "Yêu cầu về hình ảnh",
-        "ruleFormat": "Định dạng: JPG, PNG hoặc WebP.",
-        "ruleWeight": "Dung lượng tối đa: {max} MB.",
-        "ruleSize": "Kích thước tối thiểu: {min} px ở cạnh ngắn nhất, ảnh vuông là tốt nhất.",
         "confirm": "Dùng ảnh này"
       }
     },
@@ -8065,7 +8028,6 @@
       "title": "Tài khoản của bạn",
       "checkbox": "Đây là tôi: liên kết tài khoản của tôi với {name}",
       "hint": "Đội ngũ sẽ kiểm tra hồ sơ này có thật sự là của bạn trước khi liên kết với tài khoản của bạn.",
-      "replaces": "Tài khoản của bạn hiện đang liên kết với {previous}: liên kết đó sẽ bị thay thế sau khi được chấp thuận.",
       "state": {
         "linkedToYou": "Hồ sơ này đã được liên kết với tài khoản của bạn.",
         "linkedToOther": "Hồ sơ này đã được liên kết với một tài khoản khác. Hãy liên hệ đội ngũ nếu bạn cho rằng đây là nhầm lẫn.",
@@ -8145,9 +8107,6 @@
     "statusFinished": "Đã kết thúc",
     "containerTypeBracket": "Nhánh đấu",
     "containerTypeGroup": "Bảng",
-    "containerStatusPending": "Đang chờ",
-    "containerStatusActive": "Đang diễn ra",
-    "containerStatusCompleted": "Đã hoàn thành",
     "matchCount": "{count, plural, other {# trận đấu}}",
     "recentMatches": "Trận đấu gần đây",
     "seeAll": "Xem tất cả →",
@@ -8446,8 +8405,6 @@
     "configure": "Cấu hình",
     "close": "Đóng",
     "noPreview": "Chưa có bản xem trước",
-    "heatmapCanvasLabel": "Heatmap vị trí trên {map}",
-    "previewTitle": "Xem trước heatmap",
     "available": {
       "headToHead": {
         "name": "Đối đầu",

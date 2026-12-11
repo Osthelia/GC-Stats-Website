@@ -8,11 +8,9 @@
     "tournaments": "대회",
     "calendar": "일정",
     "news": "뉴스",
-    "forum": "포럼",
     "about": "소개",
     "search": "검색",
     "login": "로그인",
-    "signIn": "로그인",
     "register": "회원가입",
     "myProfile": "내 프로필",
     "myAccount": "내 계정",
@@ -101,11 +99,6 @@
       "error": {
         "invalid": "유효한 이메일 주소를 입력해 주세요.",
         "tooManyAttempts": "시도 횟수가 너무 많아요. 잠시 후 다시 시도해 주세요."
-      },
-      "email": {
-        "subject": "GC-Stats 비밀번호 재설정",
-        "body": "아래 버튼을 클릭해 새 비밀번호를 설정하세요. 이 링크는 1시간 후 만료돼요.",
-        "cta": "비밀번호 재설정"
       }
     },
     "resetPassword": {
@@ -255,7 +248,6 @@
       "notLinked": "연결 안 됨",
       "connect": "연결하기",
       "unlink": "연결 해제",
-      "unlinkSuccess": "계정 연결이 해제되었어요.",
       "linkedSuccess": "{provider} 계정이 연결되었어요.",
       "error": {
         "lastAuthMethod": "이것이 유일한 로그인 방법이에요. 연결을 해제하기 전에 다른 방법(비밀번호 또는 패스키)을 추가해 주세요.",
@@ -673,10 +665,6 @@
     "noNewsLanguageFound": "언어를 찾을 수 없어요.",
     "newsLanguagesCount": "{count, plural, other {언어 #개}}"
   },
-  "comingSoon": {
-    "title": "준비 중인 페이지",
-    "body": "이 페이지는 현재 개발 중인 GC-Stats V2의 일부예요."
-  },
   "errors": {
     "backHome": "홈으로 돌아가기",
     "backToDashboard": "대시보드로 돌아가기",
@@ -702,11 +690,6 @@
       "code": "401",
       "title": "로그인이 필요해요",
       "body": "이 페이지에 접근하려면 로그인이 필요해요."
-    },
-    "global": {
-      "title": "문제가 발생했어요",
-      "body": "예기치 않은 오류가 발생했어요. 페이지를 새로고침해 주세요.",
-      "reload": "페이지 새로고침"
     }
   },
   "aboutPage": {
@@ -1108,8 +1091,7 @@
     "actionDecider": "Decider",
     "sideAttack": "공격",
     "sideDefense": "수비",
-    "openMatch": "경기 열기",
-    "imageRemoved": "이 알림의 이미지는 GC Stats 운영진에 의해 삭제되었습니다."
+    "openMatch": "경기 열기"
   },
   "supportUs": {
     "title": "후원하기",
@@ -1345,7 +1327,6 @@
     "ledgerTitle": "장부",
     "empty": "아직 기록된 내역이 없어요.",
     "income": "수입",
-    "expense": "지출",
     "jsonFeedNote": "이 장부는 해당 항목을 재사용하는 다른 GC Stats 프로젝트를 위해 JSON 형식으로도 제공돼요, 여기에서 확인할 수 있어요",
     "category": {
       "Donation": "후원",
@@ -1397,10 +1378,6 @@
     "history": "이력 →",
     "noFormers": "기록된 이전 멤버가 없어요.",
     "historyTitle": "{team} · 선수 이력",
-    "historyCurrent": "현재 로스터",
-    "historyFormer": "이전 멤버",
-    "historyNoCurrent": "아직 로스터 멤버가 없어요.",
-    "historyNoFormer": "기록된 이전 멤버가 없어요.",
     "historyPrevious": "이전",
     "historyNext": "다음",
     "historyPageOf": "{total} 중 {page} 페이지",
@@ -1523,7 +1500,6 @@
     "matchesFilterResultLoss": "패배",
     "matchesFilterResultDraw": "무승부",
     "tabStats": "통계",
-    "statsTitle": "{player} · 통계",
     "statsIdentityColumn": "요원",
     "statsColumnsButton": "열 선택",
     "statsModeAvg": "평균",
@@ -1581,10 +1557,6 @@
       "tradedDeaths": "트레이드당한 데스"
     },
     "historyTitle": "{player} · 팀 이력",
-    "historyCurrent": "현재 소속 팀",
-    "historyFormer": "이전 소속 팀",
-    "historyNoCurrent": "현재 소속 팀이 없어요.",
-    "historyNoFormer": "기록된 이전 소속 팀이 없어요.",
     "historyPrevious": "이전",
     "historyNext": "다음",
     "historyPageOf": "{total} 중 {page} 페이지",
@@ -1711,7 +1683,6 @@
   },
   "matchPage": {
     "statusLive": "라이브",
-    "statusCompleted": "종료",
     "statusUpcoming": "예정",
     "bestOf": "Best of {n}",
     "unknownDate": "날짜 미정",
@@ -1724,11 +1695,7 @@
     "noMaps": "이 경기에 기록된 맵이 아직 없어요.",
     "notPlayedYet": "아직 진행되지 않음",
     "notPlayed": "진행되지 않음",
-    "noScoreboard": "스코어보드가 없어요.",
     "colAgent": "요원",
-    "colKills": "K",
-    "colDeaths": "D",
-    "colAssists": "A",
     "colRating": "R",
     "colAcs": "ACS",
     "colAdr": "ADR",
@@ -1760,10 +1727,8 @@
     "allMaps": "모든 맵",
     "vs": "vs",
     "mvp": "MVP",
-    "statsCaption": "{team} 통계",
     "noVeto": "베토 데이터가 없어요",
     "roundHistory": "라운드 히스토리",
-    "unknownTournament": "알 수 없는 대회",
     "teamTbd": "TBD",
     "teamBye": "BYE",
     "discussion": "토론",
@@ -1776,7 +1741,6 @@
     "duration": "경기 시간",
     "forfeit": "기권",
     "towers": "포탑",
-    "inhibitors": "억제기",
     "dragons": "드래곤",
     "barons": "바론",
     "heralds": "전령",
@@ -1785,7 +1749,6 @@
     "ban": "밴",
     "pick": "픽",
     "unplacedPicks": "배치되지 않은 픽",
-    "colChampion": "챔피언",
     "allGames": "모든 게임",
     "draft": "드래프트"
   },
@@ -1827,10 +1790,6 @@
     "legal": "법적 고지",
     "terms": "이용 약관",
     "privacy": "개인정보처리방침",
-    "data": "데이터",
-    "transparency": "투명성",
-    "finance": "재정",
-    "developers": "개발자",
     "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
     "productDiscordBot": "디스코드 봇"
@@ -2046,7 +2005,6 @@
     "dashboard": {
       "title": "대시보드",
       "subtitle": "플랫폼 현황 개요입니다.",
-      "users": "사용자",
       "teams": "팀",
       "tournaments": "대회",
       "players": "선수",
@@ -2145,9 +2103,7 @@
         }
       },
       "account": {
-        "heading": "계정",
-        "bio": "소개",
-        "socials": "소셜 링크"
+        "bio": "소개"
       },
       "linkedPlayer": {
         "title": "선수",
@@ -2173,7 +2129,6 @@
         "title": "단체",
         "empty": "단체 접근 권한이 없습니다.",
         "owner": "소유자",
-        "role": "역할",
         "noRole": "역할 없음"
       },
       "messagesPanel": {
@@ -2513,14 +2468,11 @@
         },
         "cancel": "취소",
         "confirmTitle": "삭제 확인",
-        "rosterSince": "{date}부터",
         "rosterOngoing": "{since} → 현재",
         "rosterPeriod": "{since} → {until}",
         "rosterPast": "이전 멤버",
-        "rosterInactiveSince": "{date}부터 비활성",
         "rosterInactiveSinceLabel": "비활성 시작일",
         "rosterAddFromLabel": "합류일",
-        "rosterAddUntilLabel": "탈퇴일",
         "rosterDelete": "삭제",
         "rosterDeleteConfirm": "{handle}을(를) 로스터에서 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
         "conflictTitle": "다른 팀을 종료할까요?",
@@ -2531,9 +2483,6 @@
         "rosterDeleteError": {
           "notFound": "이 로스터 항목은 더 이상 존재하지 않습니다."
         },
-        "rosterMarkInactive": "비활성으로 표시",
-        "rosterMarkActive": "활성으로 표시",
-        "rosterRemove": "제거",
         "rosterEmpty": "활성 멤버가 없습니다.",
         "rosterAddTitle": "멤버 추가",
         "rosterAddPersonLabel": "인물",
@@ -2714,7 +2663,6 @@
         "linkedAccountNone": "연동된 계정이 없습니다.",
         "linkedAccountUnlink": "연동 해제",
         "linkedAccountUnlinkConfirm": "계정 {username}을(를) 이 선수와의 연동에서 해제하시겠습니까?",
-        "linkedAccountPickLabel": "계정 연동",
         "linkedAccountPlaceholder": "선택…",
         "linkedAccountSearchPlaceholder": "핸들 또는 이메일 검색…",
         "linkedAccountNoResults": "결과가 없습니다.",
@@ -2736,16 +2684,11 @@
         "fieldLiquipedia": "Liquipedia 링크",
         "fieldActive": "활성 선수",
         "fieldTeam": "현재 소속 팀",
-        "fieldTeamNone": "(없음)",
         "save": "저장",
         "saveSuccess": "프로필이 업데이트되었습니다.",
-        "historyRole": "{role} - {team}",
-        "historySince": "{date}부터",
-        "historyUntil": "{date}까지",
         "historyEmpty": "이력이 없습니다.",
         "historyPastTitle": "이력",
         "historyPast": "이전 소속 팀",
-        "historyInactiveSince": "{date}부터 비활성",
         "historyInactiveSinceLabel": "비활성 시작일",
         "historyAddTitle": "소속 팀 추가",
         "historyAddTeamLabel": "팀",
@@ -2754,7 +2697,6 @@
         "historyAddTeamNoResults": "결과가 없습니다.",
         "historyAddRole": "역할",
         "historyAddFromLabel": "합류일",
-        "historyAddUntilLabel": "탈퇴일",
         "historyAddSubmit": "추가",
         "historyDelete": "삭제",
         "historyDeleteConfirm": "{team}에서의 이 활동 기간을 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
@@ -3201,7 +3143,6 @@
       "msValue": "{value}ms",
       "chartHeading": "일별 요청 수",
       "chartEmpty": "최근 30일간 요청이 없습니다.",
-      "chartSummary": "최근 30일간 {requests, plural, =0 {요청 없음} other {요청 #건}}, {errors, plural, =0 {오류 없음} other {오류 #건}}.",
       "endpointsHeading": "엔드포인트",
       "endpointsEmpty": "최근 30일간 요청이 없습니다.",
       "columnEndpoint": "엔드포인트",
@@ -3423,6 +3364,54 @@
           "saveFailed": "로고를 저장할 수 없습니다. 잠시 후 다시 시도해 주세요.",
           "empty": "이미지를 선택해 주세요.",
           "notFound": "이 로고는 더 이상 존재하지 않습니다."
+        }
+      },
+      "adjustmentsButton": "조정",
+      "adjustments": {
+        "title": "수동 포인트: {name}",
+        "description": "팀에 포인트를 추가하거나 차감합니다. 카테고리는 포인트가 표시되는 순위표의 열이며, 사유는 공개적으로 표시됩니다.",
+        "columnTeam": "팀",
+        "columnCategory": "카테고리",
+        "columnPoints": "포인트",
+        "columnReason": "사유",
+        "columnDate": "날짜",
+        "loading": "불러오는 중…",
+        "empty": "수동 포인트가 아직 없습니다.",
+        "editButton": "수정",
+        "deleteButton": "삭제",
+        "createTitle": "수동 포인트 추가",
+        "editTitle": "수동 포인트 수정",
+        "fieldTeam": "팀",
+        "fieldTeamPlaceholder": "팀 선택",
+        "fieldTeamSearchPlaceholder": "팀 검색…",
+        "fieldTeamNoResults": "팀을 찾을 수 없습니다.",
+        "fieldType": "유형",
+        "typeAdd": "추가",
+        "typeRemove": "차감",
+        "fieldPoints": "포인트",
+        "fieldCategory": "카테고리",
+        "fieldCategoryHint": "자유 입력. 같은 카테고리의 포인트는 공개 순위표의 한 열로 묶입니다.",
+        "fieldDate": "날짜",
+        "fieldReason": "사유",
+        "fieldReasonHint": "포인트에 마우스를 올리거나 팀의 상세 내역에서 공개적으로 표시됩니다.",
+        "add": "추가",
+        "save": "저장",
+        "saving": "저장 중…",
+        "cancelEdit": "수정 취소",
+        "close": "닫기",
+        "createSuccess": "수동 포인트를 추가했습니다.",
+        "updateSuccess": "수동 포인트를 업데이트했습니다.",
+        "deleteSuccess": "수동 포인트를 삭제했습니다.",
+        "deleteConfirm": "{team}의 이 수동 포인트를 삭제하시겠습니까?",
+        "error": {
+          "required": "필수 항목입니다.",
+          "invalid": "잘못된 날짜입니다.",
+          "tooLong": "너무 깁니다.",
+          "notInteger": "정수여야 합니다.",
+          "zero": "0일 수 없습니다.",
+          "tooLarge": "너무 큽니다.",
+          "teamNotFound": "팀을 찾을 수 없습니다.",
+          "notFound": "수동 포인트를 찾을 수 없습니다."
         }
       }
     },
@@ -3979,8 +3968,6 @@
         "assignEntrantsEmpty": "이 토너먼트에 참가팀이 없습니다.",
         "assignEntrantsInGroup": "{name} 소속",
         "assignEntrantsSuccess": "참가팀이 수정되었습니다.",
-        "startSwissButton": "1라운드 시작",
-        "startSwissSuccess": "1라운드가 생성되었습니다.",
         "addMatchButton": "경기 추가",
         "addMatchTitle": "{name}에 경기 추가",
         "addMatchDescription": "그룹이 이미 시작되었더라도 선택한 라운드에 경기가 추가됩니다. 팀은 TBD로 두었다가 나중에 경기 페이지에서 배정할 수 있습니다.",
@@ -4417,7 +4404,6 @@
         "publicPageButton": "공개 페이지 보기",
         "backToMatch": "← {entrantA} vs {entrantB}",
         "vetoNavButton": "밴픽",
-        "mapsNavButton": "맵",
         "roundLabel": "라운드 {round}",
         "vsLabel": "VS",
         "infoHeading": "정보",
@@ -4455,9 +4441,6 @@
           "entrantNotFound": "참가자를 찾을 수 없습니다.",
           "entrantNotInGroup": "이 팀은 이 그룹에 배정되어 있지 않습니다."
         },
-        "resultHeading": "결과",
-        "finalScore": "최종 스코어: {scoreA} - {scoreB}",
-        "wasForfeit": "부전승",
         "resultNeedsBothEntrants": "결과를 등록하려면 양 팀이 모두 설정되어야 합니다.",
         "fieldScoreA": "팀 A 점수",
         "fieldScoreB": "팀 B 점수",
@@ -4465,9 +4448,6 @@
         "fieldWinner": "승자",
         "entrantALabel": "팀 A",
         "entrantBLabel": "팀 B",
-        "fieldIsForfeit": "부전승",
-        "resultSubmitButton": "결과 저장",
-        "resultSaveSuccess": "결과가 저장되었습니다.",
         "resultError": {
           "required": "필수 항목입니다.",
           "invalid": "유효하지 않은 값입니다.",
@@ -4575,8 +4555,6 @@
           "columnTeam": "팀",
           "columnMap": "맵",
           "columnType": "유형",
-          "columnSide": "진영",
-          "columnSidePickedBy": "진영 선택 팀",
           "mapLabel": "맵",
           "teamNone": "없음",
           "mapNone": "없음",
@@ -6899,7 +6877,6 @@
     "news": {
       "title": "뉴스",
       "subtitle": "이 조직 명의로 게시된 기사입니다.",
-      "authorSubtitle": "개별로 게시된 내 기사입니다.",
       "readOnlyHint": "이 조직의 기사를 관리할 권한이 없습니다.",
       "empty": "아직 기사가 없습니다.",
       "noResults": "이 필터에 해당하는 기사가 없습니다.",
@@ -6994,7 +6971,6 @@
       "editor": {
         "createTitle": "새 기사",
         "editTitle": "기사 수정",
-        "sectionContent": "내용",
         "sectionCover": "커버 이미지",
         "sectionRelations": "관련 항목",
         "sectionStatus": "상태",
@@ -7081,6 +7057,7 @@
     },
     "author": {
       "title": "작성자 프로필",
+      "subtitle": "작성자 프로필에 사용할 사진을 선택하세요.",
       "fieldName": "표시 이름",
       "fieldSlug": "슬러그",
       "fieldBio": "소개",
@@ -7452,8 +7429,6 @@
         "presetNone": "텍스트 메시지, 이미지 없음",
         "presetChoose": "템플릿",
         "presetSaved": "템플릿 저장됨",
-        "presetLabel": "시작 디자인",
-        "presetHint": "이미지에 표시할 정보를 선택하세요. 이후에도 모두 수정할 수 있습니다.",
         "preset": {
           "score": "점수만",
           "maps": "점수와 맵",
@@ -7462,11 +7437,6 @@
           "full": "전체"
         },
         "footer": "푸터",
-        "footerHint": "이미지 아래에 매치 링크가 포함된 GC Stats 밴드를 추가합니다.",
-        "footerSaved": "푸터가 업데이트되었습니다",
-        "toggle": "이 알림 유형에 이미지 사용",
-        "enabled": "이미지 알림이 활성화되었습니다",
-        "disabled": "텍스트 메시지로 되돌렸습니다",
         "addBackground": "배경 추가",
         "changeBackground": "배경 변경",
         "removeBackground": "배경 제거",
@@ -7775,7 +7745,6 @@
     "clear": "지우기",
     "title": "검색",
     "placeholder": "팀, 선수, 대회, 단체 검색…",
-    "submit": "검색",
     "resultsFor": "\"{query}\"에 대한 결과",
     "resultsCount": "{count, plural, other {결과 #개}}",
     "filterAll": "전체",
@@ -7829,8 +7798,7 @@
       "previewNotice": "미리보기: 이 기사는 아직 게시되지 않았어요. 관리 권한이 있는 사람만 이 페이지를 볼 수 있어요."
     },
     "author": {
-      "noArticles": "아직 작성된 기사가 없어요.",
-      "articlesByUser": "{name}님의 기사"
+      "noArticles": "아직 작성된 기사가 없어요."
     }
   },
   "matchesPage": {
@@ -7942,7 +7910,6 @@
       "current": "현재",
       "history": "기록",
       "none": "없음",
-      "choose": "이미지 선택…",
       "remove": "삭제",
       "undoRemove": "취소",
       "addNew": "새 로고 추가",
@@ -7989,10 +7956,6 @@
         "ruleFace": "얼굴이 선명하게 보이고 중앙에 위치해야 합니다.",
         "rulePose": "프로다운 자세.",
         "ruleJersey": "가능하면 공식 유니폼 착용.",
-        "technicalTitle": "이미지 요건",
-        "ruleFormat": "형식: JPG, PNG 또는 WebP.",
-        "ruleWeight": "최대 용량: {max} MB.",
-        "ruleSize": "최소 크기: 짧은 변 기준 {min} px, 정사각형 사진이 가장 좋습니다.",
         "confirm": "이 사진 사용"
       }
     },
@@ -8057,7 +8020,6 @@
       "title": "내 계정",
       "checkbox": "본인입니다: 내 계정을 {name}에 연결",
       "hint": "계정에 연결하기 전에 스태프가 이 프로필이 실제로 본인의 것인지 확인합니다.",
-      "replaces": "현재 계정이 {previous}에 연결되어 있습니다. 승인되면 이 연결이 대체됩니다.",
       "state": {
         "linkedToYou": "이 프로필은 이미 내 계정에 연결되어 있습니다.",
         "linkedToOther": "이 프로필은 이미 다른 계정에 연결되어 있습니다. 오류라고 생각되면 스태프에게 문의하세요.",
@@ -8137,9 +8099,6 @@
     "statusFinished": "종료",
     "containerTypeBracket": "브래킷",
     "containerTypeGroup": "그룹",
-    "containerStatusPending": "대기 중",
-    "containerStatusActive": "진행 중",
-    "containerStatusCompleted": "완료",
     "matchCount": "{count, plural, other {경기 #개}}",
     "recentMatches": "최근 경기",
     "seeAll": "전체 보기 →",
@@ -8438,8 +8397,6 @@
     "configure": "설정",
     "close": "닫기",
     "noPreview": "아직 미리보기를 사용할 수 없어요",
-    "heatmapCanvasLabel": "{map}의 포지션 히트맵",
-    "previewTitle": "히트맵 미리보기",
     "available": {
       "headToHead": {
         "name": "Face to Face",

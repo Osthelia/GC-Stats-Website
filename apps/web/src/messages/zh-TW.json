@@ -8,11 +8,9 @@
     "tournaments": "賽事",
     "news": "新聞",
     "calendar": "賽程",
-    "forum": "論壇",
     "about": "關於",
     "search": "搜尋",
     "login": "登入",
-    "signIn": "登入",
     "register": "註冊",
     "myProfile": "我的資料",
     "myAccount": "我的帳戶",
@@ -101,11 +99,6 @@
       "error": {
         "invalid": "請輸入有效的電子郵件地址。",
         "tooManyAttempts": "嘗試次數過多，請稍等片刻後再試。"
-      },
-      "email": {
-        "subject": "重置您的 GC-Stats 密碼",
-        "body": "點選下方按鈕設定新密碼，此連結將於 1 小時後失效。",
-        "cta": "重置密碼"
       }
     },
     "resetPassword": {
@@ -255,7 +248,6 @@
       "notLinked": "未綁定",
       "connect": "綁定",
       "unlink": "解除綁定",
-      "unlinkSuccess": "帳戶已解除綁定。",
       "linkedSuccess": "{provider} 已綁定。",
       "error": {
         "lastAuthMethod": "這是您唯一的登入方式，請先新增另一種方式（密碼或通行金鑰），再解除綁定。",
@@ -673,10 +665,6 @@
     "noNewsLanguageFound": "未找到語言。",
     "newsLanguagesCount": "{count, plural, other {# 種語言}}"
   },
-  "comingSoon": {
-    "title": "頁面建設中",
-    "body": "此頁面屬於正在開發中的 GC-Stats V2。"
-  },
   "errors": {
     "backHome": "返回首頁",
     "backToDashboard": "返回控制台",
@@ -702,11 +690,6 @@
       "code": "401",
       "title": "需要登入",
       "body": "您需要登入才能訪問此頁面。"
-    },
-    "global": {
-      "title": "出現了錯誤",
-      "body": "發生了意外錯誤，請重新載入頁面。",
-      "reload": "重新載入頁面"
     }
   },
   "aboutPage": {
@@ -1108,8 +1091,7 @@
     "actionDecider": "Decider",
     "sideAttack": "進攻方",
     "sideDefense": "防守方",
-    "openMatch": "開啟比賽",
-    "imageRemoved": "此提醒的圖片已被 GC Stats 審核團隊移除。"
+    "openMatch": "開啟比賽"
   },
   "supportUs": {
     "title": "支援我們",
@@ -1345,7 +1327,6 @@
     "ledgerTitle": "帳目",
     "empty": "暫無記錄。",
     "income": "收入",
-    "expense": "支出",
     "jsonFeedNote": "此帳目也以 JSON 格式提供，供其他複用這些資料的 GC Stats 專案使用，地址為",
     "category": {
       "Donation": "捐贈",
@@ -1397,10 +1378,6 @@
     "history": "歷史 →",
     "noFormers": "暫無歷史成員記錄。",
     "historyTitle": "{team} - 選手歷史",
-    "historyCurrent": "現役名單",
-    "historyFormer": "歷史成員",
-    "historyNoCurrent": "暫無名單成員。",
-    "historyNoFormer": "暫無歷史成員記錄。",
     "historyPrevious": "上一頁",
     "historyNext": "下一頁",
     "historyPageOf": "第 {page} 頁，共 {total} 頁",
@@ -1523,7 +1500,6 @@
     "matchesFilterResultLoss": "負",
     "matchesFilterResultDraw": "平",
     "tabStats": "資料",
-    "statsTitle": "{player} - 數據統計",
     "statsIdentityColumn": "特工",
     "statsColumnsButton": "列",
     "statsModeAvg": "平均值",
@@ -1581,10 +1557,6 @@
       "tradedDeaths": "被換命死亡"
     },
     "historyTitle": "{player} - 戰隊歷史",
-    "historyCurrent": "現役戰隊",
-    "historyFormer": "歷史戰隊",
-    "historyNoCurrent": "暫無現役戰隊。",
-    "historyNoFormer": "暫無歷史戰隊記錄。",
     "historyPrevious": "上一頁",
     "historyNext": "下一頁",
     "historyPageOf": "第 {page} 頁，共 {total} 頁",
@@ -1711,7 +1683,6 @@
   },
   "matchPage": {
     "statusLive": "直播中",
-    "statusCompleted": "已結束",
     "statusUpcoming": "即將開始",
     "bestOf": "BO{n}",
     "unknownDate": "日期待定",
@@ -1724,11 +1695,7 @@
     "noMaps": "該比賽暫無地圖記錄。",
     "notPlayedYet": "尚未進行",
     "notPlayed": "未進行",
-    "noScoreboard": "暫無記分板資料。",
     "colAgent": "特工",
-    "colKills": "擊殺",
-    "colDeaths": "死亡",
-    "colAssists": "助攻",
     "colRating": "R",
     "colAcs": "ACS",
     "colAdr": "ADR",
@@ -1760,10 +1727,8 @@
     "allMaps": "所有地圖",
     "vs": "對",
     "mvp": "MVP",
-    "statsCaption": "{team} 資料",
     "noVeto": "暫無選禁資料",
     "roundHistory": "回合歷史",
-    "unknownTournament": "未知賽事",
     "teamTbd": "待定",
     "teamBye": "輪空",
     "discussion": "討論",
@@ -1776,7 +1741,6 @@
     "duration": "時長",
     "forfeit": "棄權",
     "towers": "防禦塔",
-    "inhibitors": "抑制器",
     "dragons": "小龍",
     "barons": "大龍",
     "heralds": "峽谷先鋒",
@@ -1785,7 +1749,6 @@
     "ban": "禁用",
     "pick": "選用",
     "unplacedPicks": "尚未安排位置的選用",
-    "colChampion": "英雄",
     "allGames": "所有對局",
     "draft": "禁選"
   },
@@ -1827,10 +1790,6 @@
     "legal": "法律宣告",
     "terms": "使用條款",
     "privacy": "隱私政策",
-    "data": "資料",
-    "transparency": "透明度",
-    "finance": "財務",
-    "developers": "開發者",
     "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord 機器人"
@@ -2046,7 +2005,6 @@
     "dashboard": {
       "title": "控制台",
       "subtitle": "平臺概覽。",
-      "users": "使用者",
       "teams": "戰隊",
       "tournaments": "賽事",
       "players": "選手",
@@ -2145,9 +2103,7 @@
         }
       },
       "account": {
-        "heading": "帳戶",
-        "bio": "簡介",
-        "socials": "社群連結"
+        "bio": "簡介"
       },
       "linkedPlayer": {
         "title": "選手",
@@ -2173,7 +2129,6 @@
         "title": "機構",
         "empty": "無機構訪問許可權。",
         "owner": "所有者",
-        "role": "角色",
         "noRole": "無角色"
       },
       "messagesPanel": {
@@ -2513,14 +2468,11 @@
         },
         "cancel": "取消",
         "confirmTitle": "確認刪除",
-        "rosterSince": "自 {date} 起",
         "rosterOngoing": "{since} → 至今",
         "rosterPeriod": "{since} → {until}",
         "rosterPast": "歷史成員",
-        "rosterInactiveSince": "自 {date} 起不再活躍",
         "rosterInactiveSinceLabel": "不再活躍起始於",
         "rosterAddFromLabel": "加入於",
-        "rosterAddUntilLabel": "離開於",
         "rosterDelete": "刪除",
         "rosterDeleteConfirm": "確定要將 {handle} 從名單中永久刪除嗎？此操作無法撤銷。",
         "conflictTitle": "是否結束其他戰隊？",
@@ -2531,9 +2483,6 @@
         "rosterDeleteError": {
           "notFound": "該名單記錄已不存在。"
         },
-        "rosterMarkInactive": "標記為不活躍",
-        "rosterMarkActive": "標記為活躍",
-        "rosterRemove": "移除",
         "rosterEmpty": "暫無活躍成員。",
         "rosterAddTitle": "新增成員",
         "rosterAddPersonLabel": "人員",
@@ -2748,7 +2697,6 @@
         "linkedAccountNone": "未綁定帳戶。",
         "linkedAccountUnlink": "解除綁定",
         "linkedAccountUnlinkConfirm": "確定要將帳戶 {username} 與此選手解除綁定嗎？",
-        "linkedAccountPickLabel": "綁定帳戶",
         "linkedAccountPlaceholder": "選擇…",
         "linkedAccountSearchPlaceholder": "搜尋使用者名稱或電子郵件…",
         "linkedAccountNoResults": "無結果。",
@@ -2770,16 +2718,11 @@
         "fieldLiquipedia": "Liquipedia 連結",
         "fieldActive": "活躍選手",
         "fieldTeam": "現役戰隊",
-        "fieldTeamNone": "（無）",
         "save": "儲存",
         "saveSuccess": "資料已更新。",
-        "historyRole": "{role}，{team}",
-        "historySince": "自 {date} 起",
-        "historyUntil": "至 {date}",
         "historyEmpty": "暫無歷史記錄。",
         "historyPastTitle": "歷史記錄",
         "historyPast": "歷史戰隊",
-        "historyInactiveSince": "自 {date} 起不再活躍",
         "historyInactiveSinceLabel": "不再活躍起始於",
         "historyAddTitle": "新增戰隊",
         "historyAddTeamLabel": "戰隊",
@@ -2788,7 +2731,6 @@
         "historyAddTeamNoResults": "無結果。",
         "historyAddRole": "角色",
         "historyAddFromLabel": "加入於",
-        "historyAddUntilLabel": "離開於",
         "historyAddSubmit": "新增",
         "historyDelete": "刪除",
         "historyDeleteConfirm": "確定要永久刪除這段在 {team} 的經歷嗎？此操作無法撤銷。",
@@ -3201,7 +3143,6 @@
       "msValue": "{value} 毫秒",
       "chartHeading": "每日請求數",
       "chartEmpty": "最近 30 天內沒有請求。",
-      "chartSummary": "最近 30 天內共有 {requests, plural, =0 {0 次請求} other {# 次請求}}，{errors, plural, =0 {0 次錯誤} other {# 次錯誤}}。",
       "endpointsHeading": "介面",
       "endpointsEmpty": "最近 30 天內沒有請求。",
       "columnEndpoint": "介面",
@@ -3423,6 +3364,54 @@
           "saveFailed": "無法儲存徽標。請稍後再試。",
           "empty": "請選擇一張圖片。",
           "notFound": "該商標已不存在。"
+        }
+      },
+      "adjustmentsButton": "調整",
+      "adjustments": {
+        "title": "手動積分:{name}",
+        "description": "為戰隊增加或扣除積分。類別是積分顯示所在的排名欄,原因將公開顯示。",
+        "columnTeam": "戰隊",
+        "columnCategory": "類別",
+        "columnPoints": "積分",
+        "columnReason": "原因",
+        "columnDate": "日期",
+        "loading": "載入中…",
+        "empty": "尚無手動積分。",
+        "editButton": "編輯",
+        "deleteButton": "刪除",
+        "createTitle": "新增手動積分",
+        "editTitle": "編輯手動積分",
+        "fieldTeam": "戰隊",
+        "fieldTeamPlaceholder": "選擇戰隊",
+        "fieldTeamSearchPlaceholder": "搜尋戰隊…",
+        "fieldTeamNoResults": "找不到戰隊。",
+        "fieldType": "類型",
+        "typeAdd": "增加",
+        "typeRemove": "扣除",
+        "fieldPoints": "積分",
+        "fieldCategory": "類別",
+        "fieldCategoryHint": "自由文字。相同類別的積分會合併在公開排名的同一欄中。",
+        "fieldDate": "日期",
+        "fieldReason": "原因",
+        "fieldReasonHint": "滑鼠移至積分上或在戰隊明細中公開顯示。",
+        "add": "新增",
+        "save": "儲存",
+        "saving": "儲存中…",
+        "cancelEdit": "取消編輯",
+        "close": "關閉",
+        "createSuccess": "已新增手動積分。",
+        "updateSuccess": "已更新手動積分。",
+        "deleteSuccess": "已刪除手動積分。",
+        "deleteConfirm": "刪除 {team} 的這些手動積分?",
+        "error": {
+          "required": "此欄位為必填。",
+          "invalid": "日期無效。",
+          "tooLong": "太長。",
+          "notInteger": "必須為整數。",
+          "zero": "不能為零。",
+          "tooLarge": "數值過大。",
+          "teamNotFound": "找不到戰隊。",
+          "notFound": "找不到手動積分。"
         }
       }
     },
@@ -3983,8 +3972,6 @@
         "assignEntrantsEmpty": "該賽事暫無參賽方。",
         "assignEntrantsInGroup": "位於 {name}",
         "assignEntrantsSuccess": "參賽方已更新。",
-        "startSwissButton": "開始第 1 輪",
-        "startSwissSuccess": "第 1 輪已生成。",
         "addMatchButton": "新增比賽",
         "addMatchTitle": "在 {name} 中新增比賽",
         "addMatchDescription": "即使小組已經開始，比賽也會新增到所選輪次。隊伍可以暫定為待定，之後在比賽頁面分配。",
@@ -4421,7 +4408,6 @@
         "publicPageButton": "檢視公開頁面",
         "backToMatch": "← {entrantA} 對 {entrantB}",
         "vetoNavButton": "選禁",
-        "mapsNavButton": "地圖",
         "roundLabel": "第 {round} 輪",
         "vsLabel": "VS",
         "infoHeading": "資訊",
@@ -4459,9 +4445,6 @@
           "entrantNotFound": "未找到該參賽方。",
           "entrantNotInGroup": "該隊伍未分配到此小組。"
         },
-        "resultHeading": "結果",
-        "finalScore": "最終比分：{scoreA} - {scoreB}",
-        "wasForfeit": "棄權獲勝",
         "resultNeedsBothEntrants": "必須先設定兩支戰隊才能上報結果。",
         "fieldScoreA": "戰隊 A 比分",
         "fieldScoreB": "戰隊 B 比分",
@@ -4469,9 +4452,6 @@
         "fieldWinner": "獲勝方",
         "entrantALabel": "戰隊 A",
         "entrantBLabel": "戰隊 B",
-        "fieldIsForfeit": "棄權獲勝",
-        "resultSubmitButton": "儲存結果",
-        "resultSaveSuccess": "結果已儲存。",
         "resultError": {
           "required": "此欄位為必填項。",
           "invalid": "值無效。",
@@ -4579,8 +4559,6 @@
           "columnTeam": "戰隊",
           "columnMap": "地圖",
           "columnType": "類型",
-          "columnSide": "陣營",
-          "columnSidePickedBy": "陣營選擇方",
           "mapLabel": "地圖",
           "teamNone": "無",
           "mapNone": "無",
@@ -6899,7 +6877,6 @@
     "news": {
       "title": "資訊",
       "subtitle": "以此機構名義發布的文章。",
-      "authorSubtitle": "您以個人名義發布的文章。",
       "readOnlyHint": "您沒有許可權管理此機構的文章。",
       "empty": "暫無文章。",
       "noResults": "沒有符合這些篩選條件的文章。",
@@ -6994,7 +6971,6 @@
       "editor": {
         "createTitle": "新建文章",
         "editTitle": "編輯文章",
-        "sectionContent": "正文",
         "sectionCover": "封面圖片",
         "sectionRelations": "關聯項",
         "sectionStatus": "狀態",
@@ -7081,6 +7057,7 @@
     },
     "author": {
       "title": "作者資料",
+      "subtitle": "請為你的作者檔案選擇一張照片。",
       "fieldName": "顯示名稱",
       "fieldSlug": "Slug",
       "fieldBio": "簡介",
@@ -7452,8 +7429,6 @@
         "presetNone": "文字訊息，無圖片",
         "presetChoose": "範本",
         "presetSaved": "範本已儲存",
-        "presetLabel": "起始設計",
-        "presetHint": "選擇圖片顯示的資訊，之後一切仍可編輯。",
         "preset": {
           "score": "僅比分",
           "maps": "比分與地圖",
@@ -7462,11 +7437,6 @@
           "full": "完整"
         },
         "footer": "頁尾",
-        "footerHint": "在圖片下方加入附有比賽連結的 GC Stats 橫幅。",
-        "footerSaved": "頁尾已更新",
-        "toggle": "此類提醒使用圖片",
-        "enabled": "已啟用圖片提醒",
-        "disabled": "已恢復為文字訊息",
         "addBackground": "新增背景",
         "changeBackground": "更換背景",
         "removeBackground": "移除背景",
@@ -7775,7 +7745,6 @@
     "clear": "清除",
     "title": "搜尋",
     "placeholder": "搜尋戰隊、選手、賽事、機構…",
-    "submit": "搜尋",
     "resultsFor": "「{query}」的搜尋結果",
     "resultsCount": "{count, plural, other {# 條結果}}",
     "filterAll": "全部",
@@ -7829,8 +7798,7 @@
       "previewNotice": "預覽：此文章尚未發布，只有可管理它的人員能看到此頁面。"
     },
     "author": {
-      "noArticles": "暫無文章。",
-      "articlesByUser": "{name} 發布的文章"
+      "noArticles": "暫無文章。"
     }
   },
   "matchesPage": {
@@ -7942,7 +7910,6 @@
       "current": "當前",
       "history": "歷史",
       "none": "無",
-      "choose": "選擇圖片…",
       "remove": "移除",
       "undoRemove": "撤銷",
       "addNew": "新增新商標",
@@ -7989,10 +7956,6 @@
         "ruleFace": "面部清晰可見並居中。",
         "rulePose": "專業的姿態。",
         "ruleJersey": "如有可能，穿著官方球衣。",
-        "technicalTitle": "圖片要求",
-        "ruleFormat": "格式：JPG、PNG 或 WebP。",
-        "ruleWeight": "最大大小：{max} MB。",
-        "ruleSize": "最小尺寸：最短邊不少於 {min} 畫素，正方形照片最佳。",
         "confirm": "使用這張照片"
       }
     },
@@ -8057,7 +8020,6 @@
       "title": "你的帳戶",
       "checkbox": "這是我：將我的帳戶綁定到 {name}",
       "hint": "在綁定到你的帳戶之前，工作人員會核實此資料確實屬於你。",
-      "replaces": "你的帳戶目前綁定到 {previous}：批准後該綁定將被替換。",
       "state": {
         "linkedToYou": "此資料已綁定到你的帳戶。",
         "linkedToOther": "此資料已綁定到其他帳戶。如果你認為有誤，請聯絡工作人員。",
@@ -8137,9 +8099,6 @@
     "statusFinished": "已結束",
     "containerTypeBracket": "對陣表",
     "containerTypeGroup": "小組",
-    "containerStatusPending": "未開始",
-    "containerStatusActive": "進行中",
-    "containerStatusCompleted": "已完成",
     "matchCount": "{count, plural, other {# 場比賽}}",
     "recentMatches": "近期比賽",
     "seeAll": "檢視全部 →",
@@ -8438,8 +8397,6 @@
     "configure": "配置",
     "close": "關閉",
     "noPreview": "暫無可用預覽",
-    "heatmapCanvasLabel": "{map} 位置熱力圖",
-    "previewTitle": "熱力圖預覽",
     "available": {
       "headToHead": {
         "name": "對比雷達圖",

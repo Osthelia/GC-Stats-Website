@@ -8,11 +8,9 @@
     "tournaments": "Torneios",
     "calendar": "Calendário",
     "news": "Notícias",
-    "forum": "Fórum",
     "about": "Sobre",
     "search": "Buscar",
     "login": "Entrar",
-    "signIn": "Entrar",
     "register": "Cadastrar",
     "myProfile": "Meu perfil",
     "myAccount": "Minha conta",
@@ -101,11 +99,6 @@
       "error": {
         "invalid": "Informe um endereço de e-mail válido.",
         "tooManyAttempts": "Muitas tentativas. Aguarde um pouco e tente novamente."
-      },
-      "email": {
-        "subject": "Redefina sua senha do GC-Stats",
-        "body": "Clique no botão abaixo para escolher uma nova senha. Este link expira em 1 hora.",
-        "cta": "Redefinir senha"
       }
     },
     "resetPassword": {
@@ -255,7 +248,6 @@
       "notLinked": "Não vinculada",
       "connect": "Conectar",
       "unlink": "Desvincular",
-      "unlinkSuccess": "Conta desvinculada.",
       "linkedSuccess": "{provider} conectado.",
       "error": {
         "lastAuthMethod": "Este é seu único método de login: adicione outro (uma senha ou uma passkey) antes de desvinculá-lo.",
@@ -673,10 +665,6 @@
     "noNewsLanguageFound": "Nenhum idioma encontrado.",
     "newsLanguagesCount": "{count, plural, one {# idioma} other {# idiomas}}"
   },
-  "comingSoon": {
-    "title": "Página em construção",
-    "body": "Esta página faz parte do GC-Stats V2, atualmente em desenvolvimento."
-  },
   "errors": {
     "backHome": "Voltar para o início",
     "backToDashboard": "Voltar para o dashboard",
@@ -702,11 +690,6 @@
       "code": "401",
       "title": "Login necessário",
       "body": "Você precisa estar conectado para acessar esta página."
-    },
-    "global": {
-      "title": "Algo deu errado",
-      "body": "Ocorreu um erro inesperado. Recarregue a página.",
-      "reload": "Recarregar página"
     }
   },
   "aboutPage": {
@@ -1116,8 +1099,7 @@
     "actionDecider": "Decider",
     "sideAttack": "Ataque",
     "sideDefense": "Defesa",
-    "openMatch": "Abrir o jogo",
-    "imageRemoved": "A imagem deste alerta foi removida pela moderação do GC Stats."
+    "openMatch": "Abrir o jogo"
   },
   "supportUs": {
     "title": "Apoie a gente",
@@ -1356,7 +1338,6 @@
     "ledgerTitle": "Livro-caixa",
     "empty": "Nenhum lançamento registrado ainda.",
     "income": "Receita",
-    "expense": "Despesa",
     "jsonFeedNote": "Este livro-caixa também está disponível em JSON, para outros projetos do GC Stats que reutilizam esses lançamentos, em",
     "category": {
       "Donation": "Doação",
@@ -1408,10 +1389,6 @@
     "history": "Histórico →",
     "noFormers": "Nenhum ex-membro registrado.",
     "historyTitle": "{team} - Histórico de jogadoras",
-    "historyCurrent": "Roster atual",
-    "historyFormer": "Ex-membros",
-    "historyNoCurrent": "Nenhum membro no roster ainda.",
-    "historyNoFormer": "Nenhum ex-membro registrado.",
     "historyPrevious": "Anterior",
     "historyNext": "Próxima",
     "historyPageOf": "Página {page} de {total}",
@@ -1534,7 +1511,6 @@
     "matchesFilterResultLoss": "Derrota",
     "matchesFilterResultDraw": "Empate",
     "tabStats": "Estatísticas",
-    "statsTitle": "{player} - Estatísticas",
     "statsIdentityColumn": "Agente",
     "statsColumnsButton": "Colunas",
     "statsModeAvg": "Média",
@@ -1592,10 +1568,6 @@
       "tradedDeaths": "Mortes trocadas"
     },
     "historyTitle": "{player} - Histórico de times",
-    "historyCurrent": "Times atuais",
-    "historyFormer": "Times anteriores",
-    "historyNoCurrent": "Nenhum time atual.",
-    "historyNoFormer": "Nenhum time anterior registrado.",
     "historyPrevious": "Anterior",
     "historyNext": "Próxima",
     "historyPageOf": "Página {page} de {total}",
@@ -1722,7 +1694,6 @@
   },
   "matchPage": {
     "statusLive": "Ao vivo",
-    "statusCompleted": "Encerrada",
     "statusUpcoming": "Em breve",
     "bestOf": "Melhor de {n}",
     "unknownDate": "Data a ser anunciada",
@@ -1735,11 +1706,7 @@
     "noMaps": "Nenhum mapa registrado para esta partida ainda.",
     "notPlayedYet": "Ainda não jogado",
     "notPlayed": "Não jogada",
-    "noScoreboard": "Nenhum placar disponível.",
     "colAgent": "Agente",
-    "colKills": "K",
-    "colDeaths": "D",
-    "colAssists": "A",
     "colRating": "R",
     "colAcs": "ACS",
     "colAdr": "ADR",
@@ -1771,10 +1738,8 @@
     "allMaps": "Todos os mapas",
     "vs": "vs",
     "mvp": "MVP",
-    "statsCaption": "Estatísticas de {team}",
     "noVeto": "Sem dados de veto",
     "roundHistory": "Histórico de rounds",
-    "unknownTournament": "Torneio desconhecido",
     "teamTbd": "A definir",
     "teamBye": "BYE",
     "discussion": "Discussão",
@@ -1787,7 +1752,6 @@
     "duration": "Duração",
     "forfeit": "Rendição",
     "towers": "Torres",
-    "inhibitors": "Inibidores",
     "dragons": "Dragões",
     "barons": "Barões",
     "heralds": "Arautos",
@@ -1796,7 +1760,6 @@
     "ban": "Ban",
     "pick": "Pick",
     "unplacedPicks": "Picks não posicionados",
-    "colChampion": "Campeão",
     "allGames": "Todas as partidas",
     "draft": "Draft"
   },
@@ -1838,10 +1801,6 @@
     "legal": "Informações legais",
     "terms": "Termos de uso",
     "privacy": "Privacidade",
-    "data": "Dados",
-    "transparency": "Transparência",
-    "finance": "Finanças",
-    "developers": "Desenvolvedores",
     "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot do Discord"
@@ -2057,7 +2016,6 @@
     "dashboard": {
       "title": "Dashboard",
       "subtitle": "Visão geral da plataforma.",
-      "users": "Usuários",
       "teams": "Times",
       "tournaments": "Torneios",
       "players": "Jogadoras",
@@ -2156,9 +2114,7 @@
         }
       },
       "account": {
-        "heading": "Conta",
-        "bio": "Bio",
-        "socials": "Redes sociais"
+        "bio": "Bio"
       },
       "linkedPlayer": {
         "title": "Jogadora",
@@ -2184,7 +2140,6 @@
         "title": "Organizações",
         "empty": "Nenhum acesso a organizações.",
         "owner": "Proprietário(a)",
-        "role": "Cargo",
         "noRole": "Sem cargo"
       },
       "messagesPanel": {
@@ -2524,14 +2479,11 @@
         },
         "cancel": "Cancelar",
         "confirmTitle": "Confirmar exclusão",
-        "rosterSince": "Desde {date}",
         "rosterOngoing": "{since} → hoje",
         "rosterPeriod": "{since} → {until}",
         "rosterPast": "Ex-membro",
-        "rosterInactiveSince": "Inativa desde {date}",
         "rosterInactiveSinceLabel": "Inativa desde",
         "rosterAddFromLabel": "Entrou em",
-        "rosterAddUntilLabel": "Saiu em",
         "rosterDelete": "Excluir",
         "rosterDeleteConfirm": "Excluir {handle} do roster permanentemente? Isso não pode ser desfeito.",
         "conflictTitle": "Encerrar as outras equipes?",
@@ -2542,9 +2494,6 @@
         "rosterDeleteError": {
           "notFound": "Esta entrada de roster não existe mais."
         },
-        "rosterMarkInactive": "Marcar como inativa",
-        "rosterMarkActive": "Marcar como ativa",
-        "rosterRemove": "Remover",
         "rosterEmpty": "Nenhum membro ativo.",
         "rosterAddTitle": "Adicionar um membro",
         "rosterAddPersonLabel": "Pessoa",
@@ -2725,7 +2674,6 @@
         "linkedAccountNone": "Nenhuma conta vinculada.",
         "linkedAccountUnlink": "Desvincular",
         "linkedAccountUnlinkConfirm": "Desvincular a conta {username} desta jogadora?",
-        "linkedAccountPickLabel": "Vincular uma conta",
         "linkedAccountPlaceholder": "Selecionar…",
         "linkedAccountSearchPlaceholder": "Buscar um nick ou e-mail…",
         "linkedAccountNoResults": "Nenhum resultado.",
@@ -2747,16 +2695,11 @@
         "fieldLiquipedia": "Link da Liquipedia",
         "fieldActive": "Jogadora ativa",
         "fieldTeam": "Time atual",
-        "fieldTeamNone": "(Nenhum)",
         "save": "Salvar",
         "saveSuccess": "Perfil atualizado.",
-        "historyRole": "{role} - {team}",
-        "historySince": "desde {date}",
-        "historyUntil": "até {date}",
         "historyEmpty": "Sem histórico.",
         "historyPastTitle": "Histórico",
         "historyPast": "Time anterior",
-        "historyInactiveSince": "Inativa desde {date}",
         "historyInactiveSinceLabel": "Inativa desde",
         "historyAddTitle": "Adicionar um time",
         "historyAddTeamLabel": "Time",
@@ -2765,7 +2708,6 @@
         "historyAddTeamNoResults": "Nenhum resultado.",
         "historyAddRole": "Função",
         "historyAddFromLabel": "Entrou em",
-        "historyAddUntilLabel": "Saiu em",
         "historyAddSubmit": "Adicionar",
         "historyDelete": "Excluir",
         "historyDeleteConfirm": "Excluir permanentemente esta passagem por {team}? Isso não pode ser desfeito.",
@@ -3212,7 +3154,6 @@
       "msValue": "{value} ms",
       "chartHeading": "Requisições por dia",
       "chartEmpty": "Nenhuma requisição nos últimos 30 dias.",
-      "chartSummary": "{requests, plural, =0 {Nenhuma requisição} one {1 requisição} other {# requisições}} e {errors, plural, =0 {nenhum erro} one {1 erro} other {# erros}} nos últimos 30 dias.",
       "endpointsHeading": "Endpoints",
       "endpointsEmpty": "Nenhuma requisição nos últimos 30 dias.",
       "columnEndpoint": "Endpoint",
@@ -3434,6 +3375,54 @@
           "saveFailed": "Não foi possível guardar o logo. Tente novamente daqui a pouco.",
           "empty": "Escolha uma imagem.",
           "notFound": "Este logo não existe mais."
+        }
+      },
+      "adjustmentsButton": "Ajustes",
+      "adjustments": {
+        "title": "Pontos manuais: {name}",
+        "description": "Adicione ou retire pontos de uma equipa. A categoria é a coluna da classificação em que os pontos aparecem e o motivo é mostrado publicamente.",
+        "columnTeam": "Equipa",
+        "columnCategory": "Categoria",
+        "columnPoints": "Pontos",
+        "columnReason": "Motivo",
+        "columnDate": "Data",
+        "loading": "A carregar…",
+        "empty": "Ainda não há pontos manuais.",
+        "editButton": "Editar",
+        "deleteButton": "Eliminar",
+        "createTitle": "Adicionar pontos manuais",
+        "editTitle": "Editar pontos manuais",
+        "fieldTeam": "Equipa",
+        "fieldTeamPlaceholder": "Escolher uma equipa",
+        "fieldTeamSearchPlaceholder": "Pesquisar uma equipa…",
+        "fieldTeamNoResults": "Nenhuma equipa encontrada.",
+        "fieldType": "Tipo",
+        "typeAdd": "Adição",
+        "typeRemove": "Remoção",
+        "fieldPoints": "Pontos",
+        "fieldCategory": "Categoria",
+        "fieldCategoryHint": "Texto livre. Os pontos da mesma categoria são agrupados numa coluna da classificação pública.",
+        "fieldDate": "Data",
+        "fieldReason": "Motivo",
+        "fieldReasonHint": "Mostrado publicamente ao passar o rato sobre os pontos ou no detalhe da equipa.",
+        "add": "Adicionar",
+        "save": "Guardar",
+        "saving": "A guardar…",
+        "cancelEdit": "Cancelar edição",
+        "close": "Fechar",
+        "createSuccess": "Pontos manuais adicionados.",
+        "updateSuccess": "Pontos manuais atualizados.",
+        "deleteSuccess": "Pontos manuais eliminados.",
+        "deleteConfirm": "Eliminar estes pontos manuais de {team}?",
+        "error": {
+          "required": "Este campo é obrigatório.",
+          "invalid": "Data inválida.",
+          "tooLong": "Demasiado longo.",
+          "notInteger": "Tem de ser um número inteiro.",
+          "zero": "Não pode ser zero.",
+          "tooLarge": "Demasiado grande.",
+          "teamNotFound": "Equipa não encontrada.",
+          "notFound": "Pontos manuais não encontrados."
         }
       }
     },
@@ -3990,8 +3979,6 @@
         "assignEntrantsEmpty": "Nenhum participante neste torneio.",
         "assignEntrantsInGroup": "Em {name}",
         "assignEntrantsSuccess": "Participantes atualizados.",
-        "startSwissButton": "Iniciar a rodada 1",
-        "startSwissSuccess": "Rodada 1 gerada.",
         "addMatchButton": "Adicionar partida",
         "addMatchTitle": "Adicionar partida em {name}",
         "addMatchDescription": "A partida é adicionada à rodada escolhida, mesmo que o grupo já tenha começado. Os times podem ficar a definir e ser atribuídos depois na página da partida.",
@@ -4428,7 +4415,6 @@
         "publicPageButton": "Ver página pública",
         "backToMatch": "← {entrantA} vs {entrantB}",
         "vetoNavButton": "Veto",
-        "mapsNavButton": "Mapas",
         "roundLabel": "Rodada {round}",
         "vsLabel": "VS",
         "infoHeading": "Informações",
@@ -4466,9 +4452,6 @@
           "entrantNotFound": "Participante não encontrado.",
           "entrantNotInGroup": "Este time não está atribuído a este grupo."
         },
-        "resultHeading": "Resultado",
-        "finalScore": "Placar final: {scoreA} - {scoreB}",
-        "wasForfeit": "vitória por W.O.",
         "resultNeedsBothEntrants": "Os dois times devem estar definidos antes de registrar um resultado.",
         "fieldScoreA": "Placar do time A",
         "fieldScoreB": "Placar do time B",
@@ -4476,9 +4459,6 @@
         "fieldWinner": "Vencedor",
         "entrantALabel": "Time A",
         "entrantBLabel": "Time B",
-        "fieldIsForfeit": "Vitória por W.O.",
-        "resultSubmitButton": "Salvar resultado",
-        "resultSaveSuccess": "Resultado salvo.",
         "resultError": {
           "required": "Este campo é obrigatório.",
           "invalid": "Valor inválido.",
@@ -4586,8 +4566,6 @@
           "columnTeam": "Time",
           "columnMap": "Mapa",
           "columnType": "Tipo",
-          "columnSide": "Lado",
-          "columnSidePickedBy": "Lado escolhido por",
           "mapLabel": "Mapa",
           "teamNone": "Nenhum",
           "mapNone": "Nenhum",
@@ -6910,7 +6888,6 @@
     "news": {
       "title": "Notícias",
       "subtitle": "Artigos publicados sob esta organização.",
-      "authorSubtitle": "Seus artigos, publicados individualmente.",
       "readOnlyHint": "Você não tem permissão para gerenciar os artigos desta organização.",
       "empty": "Nenhum artigo ainda.",
       "noResults": "Nenhum artigo corresponde a estes filtros.",
@@ -7005,7 +6982,6 @@
       "editor": {
         "createTitle": "Novo artigo",
         "editTitle": "Editar artigo",
-        "sectionContent": "Conteúdo",
         "sectionCover": "Imagem de capa",
         "sectionRelations": "Itens relacionados",
         "sectionStatus": "Status",
@@ -7092,6 +7068,7 @@
     },
     "author": {
       "title": "Perfil de autor",
+      "subtitle": "Escolha uma foto para o seu perfil de autor.",
       "fieldName": "Nome exibido",
       "fieldSlug": "Slug",
       "fieldBio": "Bio",
@@ -7463,8 +7440,6 @@
         "presetNone": "Mensagem de texto, sem imagem",
         "presetChoose": "Modelo",
         "presetSaved": "Modelo guardado",
-        "presetLabel": "Design inicial",
-        "presetHint": "Escolha as informações exibidas pela imagem. Tudo continua editável depois.",
         "preset": {
           "score": "Só o placar",
           "maps": "Placar e mapas",
@@ -7473,11 +7448,6 @@
           "full": "Completo"
         },
         "footer": "Rodapé",
-        "footerHint": "Adiciona sob a imagem a faixa GC Stats com o link da partida.",
-        "footerSaved": "Rodapé atualizado",
-        "toggle": "Usar uma imagem para este tipo de alerta",
-        "enabled": "Alerta em imagem ativado",
-        "disabled": "Voltar à mensagem de texto",
         "addBackground": "Adicionar um fundo",
         "changeBackground": "Alterar o fundo",
         "removeBackground": "Remover o fundo",
@@ -7786,7 +7756,6 @@
     "clear": "Limpar",
     "title": "Buscar",
     "placeholder": "Buscar times, jogadoras, torneios, organizações…",
-    "submit": "Buscar",
     "resultsFor": "Resultados para \"{query}\"",
     "resultsCount": "{count, plural, one {# resultado} other {# resultados}}",
     "filterAll": "Todos",
@@ -7840,8 +7809,7 @@
       "previewNotice": "Pré-visualização: este artigo ainda não foi publicado. Apenas quem pode gerenciá-lo consegue ver esta página."
     },
     "author": {
-      "noArticles": "Nenhum artigo ainda.",
-      "articlesByUser": "Artigos de {name}"
+      "noArticles": "Nenhum artigo ainda."
     }
   },
   "matchesPage": {
@@ -7953,7 +7921,6 @@
       "current": "Atual",
       "history": "Histórico",
       "none": "Nenhum",
-      "choose": "Escolher uma imagem…",
       "remove": "Remover",
       "undoRemove": "Desfazer",
       "addNew": "Adicionar um novo logo",
@@ -8000,10 +7967,6 @@
         "ruleFace": "Rosto claramente visível e centralizado.",
         "rulePose": "Postura profissional.",
         "ruleJersey": "Se possível, com a camisa oficial.",
-        "technicalTitle": "Requisitos da imagem",
-        "ruleFormat": "Formato: JPG, PNG ou WebP.",
-        "ruleWeight": "Peso máximo: {max} MB.",
-        "ruleSize": "Tamanho mínimo: {min} px no lado mais curto, o ideal é uma foto quadrada.",
         "confirm": "Usar esta foto"
       }
     },
@@ -8068,7 +8031,6 @@
       "title": "Sua conta",
       "checkbox": "Sou eu: vincular minha conta a {name}",
       "hint": "A equipe vai verificar se este perfil é realmente seu antes de vinculá-lo à sua conta.",
-      "replaces": "Sua conta está vinculada atualmente a {previous}: esse vínculo será substituído após a aprovação.",
       "state": {
         "linkedToYou": "Este perfil já está vinculado à sua conta.",
         "linkedToOther": "Este perfil já está vinculado a outra conta. Fale com a equipe se achar que é um erro.",
@@ -8148,9 +8110,6 @@
     "statusFinished": "Encerrado",
     "containerTypeBracket": "Bracket",
     "containerTypeGroup": "Grupo",
-    "containerStatusPending": "Pendente",
-    "containerStatusActive": "Em andamento",
-    "containerStatusCompleted": "Concluído",
     "matchCount": "{count, plural, one {# partida} other {# partidas}}",
     "recentMatches": "Partidas recentes",
     "seeAll": "Ver tudo →",
@@ -8449,8 +8408,6 @@
     "configure": "Configurar",
     "close": "Fechar",
     "noPreview": "Nenhuma pré-visualização disponível ainda",
-    "heatmapCanvasLabel": "Mapa de calor de posições em {map}",
-    "previewTitle": "Pré-visualização do mapa de calor",
     "available": {
       "headToHead": {
         "name": "Frente a Frente",
