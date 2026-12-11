@@ -78,7 +78,7 @@ export function EntrantDialog({
   onOpenChange,
 }: {
   tournamentId: number;
-  pointTypeOptions: { id: number; label: string }[];
+  pointTypeOptions: { id: number; name: string }[];
   entrant: AdminEntrantRow | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -211,7 +211,7 @@ export function EntrantDialog({
           {form.qualificationMode === "points" && (
             <FormField label={t("fieldQualificationPointType")} htmlFor="en-qualification-point-type" required error={err("qualificationPointTypeId")}>
               <Select
-                items={Object.fromEntries(pointTypeOptions.map((p) => [String(p.id), p.label]))}
+                items={Object.fromEntries(pointTypeOptions.map((p) => [String(p.id), p.name]))}
                 value={form.qualificationPointTypeId}
                 onValueChange={(v) => set("qualificationPointTypeId", v ?? "")}
               >
@@ -221,7 +221,7 @@ export function EntrantDialog({
                 <SelectContent>
                   {pointTypeOptions.map((p) => (
                     <SelectItem key={p.id} value={String(p.id)}>
-                      {p.label}
+                      {p.name}
                     </SelectItem>
                   ))}
                 </SelectContent>

@@ -258,7 +258,6 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
   const pointTypes = pgTable(`${p}_point_types` as `${P}_point_types`, {
     id: bigserial("id", { mode: "number" }).primaryKey(),
     name: text("name").notNull(),
-    label: text("label").notNull(),
     startDate: date("start_date").notNull(),
     endDate: date("end_date").notNull(),
   });
@@ -332,6 +331,8 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       // admin editing.
       active: boolean("active").notNull().default(true),
       liquipediaLink: text("liquipedia_link"),
+      // Points the tournament's point type awards a team for each match it wins in this stage (0 = none).
+      matchWinPoints: integer("match_win_points").notNull().default(0),
     },
     (t) => [index(`${p}_stages_tournament_id_idx`).on(t.tournamentId)],
   );
@@ -565,7 +566,10 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       .references(() => pointTypes.id, { onDelete: "cascade" }),
     amount: integer("amount").notNull(), // signed ledger entry, SUM not counter
     qualificationResultId: bigint("qualification_result_id", { mode: "number" }).references(() => qualificationResults.id, { onDelete: "cascade" }),
+    // Manual adjustment: the reason is shown publicly, the category (free text) names the ranking column it lands in.
     reason: text("reason"),
+    category: text("category").notNull().default(""),
+    awardedAt: date("awarded_at").notNull().defaultNow(),
   });
 
   const news = pgTable(

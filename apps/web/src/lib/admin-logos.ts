@@ -17,10 +17,10 @@ import { logoUrl } from "@gc-stats/storage";
 import { rangeLower, rangeUpper, rangeIsOpen } from "@/lib/daterange";
 import type { GameSlug } from "@gc-stats/db/game";
 
-export type LogoEntityType = "team" | "person" | "organization" | "news-author" | "tournament";
+export type LogoEntityType = "team" | "person" | "organization" | "news-author" | "tournament" | "point-type";
 
 /** Entity types that exist once per game: their logos are looked up with the game too. People are shared by every game, so is their photo. */
-export type GameLogoEntityType = "team" | "tournament";
+export type GameLogoEntityType = "team" | "tournament" | "point-type";
 export type LogoScope<T extends LogoEntityType> = T extends GameLogoEntityType ? [game: GameSlug] : [];
 
 /** Where-condition on the logo's game: the game for per-game entities, none for the global ones. */
@@ -29,7 +29,7 @@ function gameClause(entityType: LogoEntityType, scope: [GameSlug?]) {
   return game ? eq(logos.game, game) : isNull(logos.game);
 }
 
-const GAME_LOGO_ENTITY_TYPES: readonly LogoEntityType[] = ["team", "tournament"];
+const GAME_LOGO_ENTITY_TYPES: readonly LogoEntityType[] = ["team", "tournament", "point-type"];
 
 /** Game stored on a logo row: the game of a team or tournament, null for people, organizations and news authors. */
 export function logoGameOf(entityType: LogoEntityType, game: GameSlug): GameSlug | null {

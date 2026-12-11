@@ -48,7 +48,7 @@ export function TournamentsPanel({
 }: {
   tournaments: AdminTournamentRow[];
   canManage: boolean;
-  pointTypeOptions: { id: number; name: string; label: string }[];
+  pointTypeOptions: { id: number; name: string }[];
   sortable: { pathname: string; sort: string; direction: SortDirection; query: Record<string, string> };
 }) {
   const game = useGame();

@@ -27,7 +27,7 @@ export type EntrantQualificationSource = {
   type: QualificationSourceType;
   tournamentId: number | null;
   tournamentName: string | null;
-  pointTypeLabel: string | null;
+  pointTypeName: string | null;
   /** Container and rank the team came from, only known for an automatic source. */
   detail: string | null;
   origin: "auto" | "manual";
@@ -89,7 +89,7 @@ async function findAutoSources(game: GameSlug, client: Db, tournamentId: number,
       type: "tournament",
       tournamentId: row.tournamentId,
       tournamentName: row.tournamentName,
-      pointTypeLabel: null,
+      pointTypeName: null,
       detail: row.rank !== null ? `${row.containerName} #${row.rank}` : row.containerName,
       origin: "auto",
     });
@@ -124,9 +124,9 @@ export async function resolveEntrantQualificationSources(
     ),
   ];
   const pointTypeRows = pointTypeIds.length
-    ? await client.select({ id: pointTypes.id, label: pointTypes.label }).from(pointTypes).where(inArray(pointTypes.id, pointTypeIds))
+    ? await client.select({ id: pointTypes.id, name: pointTypes.name }).from(pointTypes).where(inArray(pointTypes.id, pointTypeIds))
     : [];
-  const pointTypeLabelById = new Map(pointTypeRows.map((p) => [p.id, p.label]));
+  const pointTypeNameById = new Map(pointTypeRows.map((p) => [p.id, p.name]));
 
   const out = new Map<number, EntrantQualificationSource>();
   for (const row of rows) {
@@ -138,8 +138,8 @@ export async function resolveEntrantQualificationSources(
         type,
         tournamentId: sourceTournamentId,
         tournamentName: sourceTournamentId !== null ? (tournamentNameById.get(sourceTournamentId) ?? null) : null,
-        pointTypeLabel:
-          type === "points" && row.qualificationSourcePointTypeId !== null ? (pointTypeLabelById.get(row.qualificationSourcePointTypeId) ?? null) : null,
+        pointTypeName:
+          type === "points" && row.qualificationSourcePointTypeId !== null ? (pointTypeNameById.get(row.qualificationSourcePointTypeId) ?? null) : null,
         detail: null,
         origin: "manual",
       });

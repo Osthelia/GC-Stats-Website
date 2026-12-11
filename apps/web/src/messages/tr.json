@@ -3352,7 +3352,6 @@
       "searchSubmit": "Ara",
       "heading": "Puan türleri",
       "columnName": "İsim",
-      "columnLabel": "Etiket",
       "columnStartDate": "Başlangıç tarihi",
       "columnEndDate": "Bitiş tarihi",
       "columnStatus": "Durum",
@@ -3368,8 +3367,7 @@
       "editTitle": "Puan türünü düzenle",
       "editDescription": "Bir turnuva, geçerlilik süresi içindeyken bu puan türüne bağlanabilir.",
       "fieldName": "İsim",
-      "fieldNameHint": "Dahili tanımlayıcı, örn. \"Cash Cup Points\" (aynı puan sisteminin yıllık satırlarında tekrar kullanılır).",
-      "fieldLabel": "Etiket",
+      "fieldNameHint": "Herkese açık gösterilir, örn. \"Cash Cup Points\" (aynı puan sistemi için her yıl yeniden kullanılır).",
       "fieldStartDate": "Başlangıç tarihi",
       "fieldEndDate": "Bitiş tarihi",
       "cancel": "İptal",
@@ -3386,6 +3384,54 @@
         "beforeStart": "Bitiş tarihi, başlangıç tarihiyle aynı veya sonrasında olmalıdır.",
         "overlapping": "Bu isimde başka bir puan türü zaten bu tarih aralığını kapsıyor.",
         "notFound": "Puan türü bulunamadı."
+      },
+      "logo": {
+        "sectionLogo": "Logo",
+        "logoNoneYet": "Henüz logo yok.",
+        "logoHistoryEmpty": "Logo geçmişi yok.",
+        "logoHistoryHidden": "Gizli",
+        "logoUploadButton": "Logo yükle",
+        "logoUploadDialogTitle": "Logo yükle",
+        "logoUploadDialogDescription": "WebP olarak saklanır (tam boy + 200×200 küçük resim). Mevcut logo yapmak için \"Bitiş\" alanını boş bırakın.",
+        "logoUploadFileLabel": "Görsel",
+        "logoUploadThemeLabel": "Tema",
+        "logoUploadThemeNone": "(Nötr tema)",
+        "logoUploadThemeLight": "Açık",
+        "logoUploadThemeDark": "Koyu",
+        "logoUploadFromLabel": "Başlangıç",
+        "logoUploadUntilLabel": "Bitiş",
+        "logoUploadUntilHint": "Mevcut logo için boş bırakın.",
+        "logoUploadCancel": "İptal",
+        "logoUploadSubmit": "Yükle",
+        "logoUploadSubmitting": "Yükleniyor…",
+        "logoUploadSuccess": "Logo yüklendi.",
+        "logoEditButton": "Düzenle",
+        "logoEditDialogTitle": "Logoyu düzenle",
+        "logoEditDialogDescription": "Temayı/tarihleri değiştirin veya görseli değiştirin (isteğe bağlı): URL aynı kalır.",
+        "logoEditFileLabel": "Görseli değiştir (isteğe bağlı)",
+        "logoEditSubmit": "Kaydet",
+        "logoEditSuccess": "Logo güncellendi.",
+        "logoDeleteButton": "Sil",
+        "logoDeleteConfirm": "Bu logo kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+        "logoDeleteSuccess": "Logo silindi.",
+        "logoDeleteError": {
+          "notFound": "Bu logo artık mevcut değil."
+        },
+        "cancel": "İptal",
+        "confirmTitle": "Silmeyi onayla",
+        "error": {
+          "required": "Bu alan zorunludur.",
+          "invalid": "Geçersiz değer.",
+          "invalidDate": "Geçersiz tarih.",
+          "beforeStart": "Başlangıç tarihinden sonra olmalıdır.",
+          "tooLarge": "Görsel çok büyük (maksimum 10 MB).",
+          "invalidImage": "Bu dosya geçerli bir görsel değil.",
+          "processingFailed": "Bu görsel işlenemedi. Başka bir dosya deneyin veya PNG ya da JPEG olarak yeniden dışa aktarın.",
+          "storageFailed": "Görsel depolamaya kaydedilemedi. Birazdan tekrar deneyin.",
+          "saveFailed": "Logo kaydedilemedi. Birazdan tekrar deneyin.",
+          "empty": "Lütfen bir görsel seçin.",
+          "notFound": "Bu logo artık mevcut değil."
+        }
       }
     },
     "newsLanguages": {
@@ -4069,7 +4115,9 @@
         "fieldMatchScope": "Takımlar diğer grupların takımlarıyla da oynar (bu ayara sahip diğer grupların maçları sayılır)",
         "fieldMatchScopeHint": "Yalnızca bu gruba atanan takımlar listelenir ve tamamlanmış maçları, bu aşamada bu ayara da sahip her grupta sayılır. Bu ayarı olmayan gruplardaki maçlar sayılmaz. Takımları kaydettikten sonra atayın. Yalnızca round robin.",
         "matchScopeNoTeams": "Bu gruba henüz takım atanmadı, bu yüzden tablosu boş. Önce takım atayın.",
-        "matchScopeSwitchWarning": "Aşama kapsamına geçmek yalnızca atanan takımları listeler. Bu grupta oynayıp atanmamış takımlar, siz atayana kadar tablodan kaybolur."
+        "matchScopeSwitchWarning": "Aşama kapsamına geçmek yalnızca atanan takımları listeler. Bu grupta oynayıp atanmamış takımlar, siz atayana kadar tablodan kaybolur.",
+        "fieldMatchWinPoints": "Maç galibiyeti başına puan",
+        "fieldMatchWinPointsHint": "Bir takımın bu aşamada kazandığı her maç için aldığı puan, turnuvanın puan türüne sayılır. Puan yoksa 0 girin."
       },
       "bracketPage": {
         "title": "Braket yönetimi",
@@ -5372,7 +5420,9 @@
           "fetch": "Leaguepedia okunamadı. Daha sonra tekrar deneyin."
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "Puan türü ara",
+      "fieldPointTypeNoResults": "Puan türü bulunamadı"
     },
     "reports": {
       "title": "Bildirimler",
@@ -8257,7 +8307,8 @@
     "mapsPickRatesShowLess": "Daha az göster",
     "factOrganizer": "Organizatör",
     "vs": "vs",
-    "standingsGames": "Oyunlar"
+    "standingsGames": "Oyunlar",
+    "points": "Puanlar"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8937,5 +8988,15 @@
       "multikills_4k": "4K",
       "multikills_5k": "5K"
     }
+  },
+  "pointsPage": {
+    "eyebrow": "Puanlar",
+    "empty": "Henüz hiçbir takım puan kazanmadı.",
+    "colRank": "Sıra",
+    "colTeam": "Takım",
+    "colTotal": "Toplam",
+    "breakdownOpen": "{team} takımının puan dökümünü göster",
+    "breakdownPlacement": "Final sonucu",
+    "breakdownMatchWins": "Maç galibiyetleri: {count} × {points}"
   }
 }

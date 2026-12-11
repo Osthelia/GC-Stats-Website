@@ -3352,7 +3352,6 @@
       "searchSubmit": "Cerca",
       "heading": "Tipi di punti",
       "columnName": "Nome",
-      "columnLabel": "Etichetta",
       "columnStartDate": "Data di inizio",
       "columnEndDate": "Data di fine",
       "columnStatus": "Stato",
@@ -3368,8 +3367,7 @@
       "editTitle": "Modifica tipo di punti",
       "editDescription": "Un torneo può essere collegato a questo tipo di punti finché rientra nel suo periodo di validità.",
       "fieldName": "Nome",
-      "fieldNameHint": "Identificatore interno, ad esempio \"Cash Cup Points\" (riutilizzato nelle righe annuali dello stesso sistema di punti).",
-      "fieldLabel": "Etichetta",
+      "fieldNameHint": "Mostrato pubblicamente, es. \"Cash Cup Points\" (riutilizzato ogni anno per lo stesso sistema di punti).",
       "fieldStartDate": "Data di inizio",
       "fieldEndDate": "Data di fine",
       "cancel": "Annulla",
@@ -3386,6 +3384,54 @@
         "beforeStart": "La data di fine deve essere uguale o successiva alla data di inizio.",
         "overlapping": "Un altro tipo di punti con questo nome copre già questo intervallo di date.",
         "notFound": "Tipo di punti non trovato."
+      },
+      "logo": {
+        "sectionLogo": "Logo",
+        "logoNoneYet": "Ancora nessun logo.",
+        "logoHistoryEmpty": "Nessuno storico dei loghi.",
+        "logoHistoryHidden": "Nascosto",
+        "logoUploadButton": "Carica un logo",
+        "logoUploadDialogTitle": "Carica un logo",
+        "logoUploadDialogDescription": "Salvato in WebP (dimensione piena + miniatura 200×200). Lascia vuoto \"Fino al\" per renderlo il logo attuale.",
+        "logoUploadFileLabel": "Immagine",
+        "logoUploadThemeLabel": "Tema",
+        "logoUploadThemeNone": "(Tema neutro)",
+        "logoUploadThemeLight": "Chiaro",
+        "logoUploadThemeDark": "Scuro",
+        "logoUploadFromLabel": "Dal",
+        "logoUploadUntilLabel": "Fino al",
+        "logoUploadUntilHint": "Lascia vuoto per il logo attuale.",
+        "logoUploadCancel": "Annulla",
+        "logoUploadSubmit": "Carica",
+        "logoUploadSubmitting": "Caricamento…",
+        "logoUploadSuccess": "Logo caricato.",
+        "logoEditButton": "Modifica",
+        "logoEditDialogTitle": "Modifica logo",
+        "logoEditDialogDescription": "Cambia tema/date o sostituisci l'immagine: l'URL resta lo stesso.",
+        "logoEditFileLabel": "Sostituisci immagine",
+        "logoEditSubmit": "Salva",
+        "logoEditSuccess": "Logo aggiornato.",
+        "logoDeleteButton": "Elimina",
+        "logoDeleteConfirm": "Eliminare definitivamente questo logo? L'operazione è irreversibile.",
+        "logoDeleteSuccess": "Logo eliminato.",
+        "logoDeleteError": {
+          "notFound": "Questo logo non esiste più."
+        },
+        "cancel": "Annulla",
+        "confirmTitle": "Conferma eliminazione",
+        "error": {
+          "required": "Questo campo è obbligatorio.",
+          "invalid": "Valore non valido.",
+          "invalidDate": "Data non valida.",
+          "beforeStart": "Deve essere successiva alla data di inizio.",
+          "tooLarge": "Immagine troppo grande (massimo 10 MB).",
+          "invalidImage": "Questo file non è un'immagine valida.",
+          "processingFailed": "Impossibile elaborare questa immagine. Prova con un altro file o esportala di nuovo come PNG o JPEG.",
+          "storageFailed": "Impossibile salvare l'immagine nell'archivio. Riprova tra un attimo.",
+          "saveFailed": "Impossibile salvare il logo. Riprova tra un attimo.",
+          "empty": "Scegli un'immagine.",
+          "notFound": "Questo logo non esiste più."
+        }
       }
     },
     "newsLanguages": {
@@ -4073,7 +4119,9 @@
         "fieldMatchScope": "Le squadre giocano anche contro squadre di altri gruppi (conta le partite degli altri gruppi con questa impostazione)",
         "fieldMatchScopeHint": "Sono elencate solo le squadre assegnate a questo gruppo e contano le loro partite concluse in ogni gruppo di questa fase che ha anch'esso questa impostazione. Le partite dei gruppi senza non contano. Assegna le squadre dopo il salvataggio. Solo round robin.",
         "matchScopeNoTeams": "Nessuna squadra è ancora assegnata a questo gruppo, quindi la tabella è vuota. Assegna prima delle squadre.",
-        "matchScopeSwitchWarning": "Passando all'ambito della fase vengono elencate solo le squadre assegnate. Le squadre che hanno giocato in questo gruppo ma non sono assegnate spariranno dalla tabella finché non le assegni."
+        "matchScopeSwitchWarning": "Passando all'ambito della fase vengono elencate solo le squadre assegnate. Le squadre che hanno giocato in questo gruppo ma non sono assegnate spariranno dalla tabella finché non le assegni.",
+        "fieldMatchWinPoints": "Punti per vittoria di partita",
+        "fieldMatchWinPointsHint": "Punti che una squadra ottiene per ogni partita vinta in questo stage, conteggiati nel tipo di punti del torneo. Usa 0 per nessuno."
       },
       "bracketPage": {
         "title": "Gestione bracket",
@@ -5372,7 +5420,9 @@
           "fetch": "Impossibile leggere Leaguepedia. Riprova più tardi."
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "Cerca un tipo di punti",
+      "fieldPointTypeNoResults": "Nessun tipo di punti trovato"
     },
     "reports": {
       "title": "Segnalazioni",
@@ -8257,7 +8307,8 @@
     "mapsPickRatesShowLess": "Mostra meno",
     "factOrganizer": "Organizzatore",
     "vs": "vs",
-    "standingsGames": "Partite"
+    "standingsGames": "Partite",
+    "points": "Punti"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8937,5 +8988,15 @@
       "multikills_4k": "4K",
       "multikills_5k": "5K"
     }
+  },
+  "pointsPage": {
+    "eyebrow": "Punti",
+    "empty": "Nessuna squadra ha ancora ottenuto punti.",
+    "colRank": "Posizione",
+    "colTeam": "Squadra",
+    "colTotal": "Totale",
+    "breakdownOpen": "Mostra il dettaglio dei punti di {team}",
+    "breakdownPlacement": "Risultato finale",
+    "breakdownMatchWins": "Vittorie di partita: {count} × {points}"
   }
 }

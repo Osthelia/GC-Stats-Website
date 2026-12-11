@@ -8,7 +8,9 @@
 
 "use client";
 
+import { InfoIcon } from "lucide-react";
 import { Label } from "@/components/ui/label";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { RequiredMark } from "@/components/admin/required-mark";
 import { cn } from "@/lib/utils";
 
@@ -32,12 +34,23 @@ export function FormField({
 }) {
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <Label htmlFor={htmlFor}>
-        {label}
-        {required && <RequiredMark />}
-      </Label>
+      <div className="flex items-center gap-1.5">
+        <Label htmlFor={htmlFor}>
+          {label}
+          {required && <RequiredMark />}
+        </Label>
+        {hint && (
+          <Tooltip>
+            <TooltipTrigger
+              render={<button type="button" aria-label={hint} className="text-muted-foreground hover:text-foreground cursor-help transition-colors active:scale-90" />}
+            >
+              <InfoIcon className="size-3.5" />
+            </TooltipTrigger>
+            <TooltipContent className="max-w-xs">{hint}</TooltipContent>
+          </Tooltip>
+        )}
+      </div>
       {children}
-      {hint && !error && <p className="text-xs text-muted-foreground">{hint}</p>}
       {error && (
         <p role="alert" className="text-xs text-destructive">
           {error}

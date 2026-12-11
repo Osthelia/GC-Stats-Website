@@ -22,11 +22,11 @@ async function requireTournamentsActor(game: GameSlug): Promise<void> {
   await requireActorPermission(PERMISSIONS.tournamentsManage, game);
 }
 
-export type StageField = "name" | "sequenceOrder" | "status" | "startDate" | "endDate" | "liquipediaLink";
+export type StageField = "name" | "sequenceOrder" | "status" | "startDate" | "endDate" | "liquipediaLink" | "matchWinPoints";
 export type StageFieldErrors = Partial<Record<StageField, string>>;
 export type StageResult = { ok: true; id: number } | { ok: false; fieldErrors: StageFieldErrors };
 
-export type StageInput = { name: string; sequenceOrder: number; status: StageStatus; startDate: string | null; endDate: string | null; liquipediaLink: string };
+export type StageInput = { name: string; sequenceOrder: number; status: StageStatus; startDate: string | null; endDate: string | null; liquipediaLink: string; matchWinPoints: number | null };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -52,6 +52,9 @@ function validateStage(input: StageInput): StageFieldErrors {
   if (!fieldErrors.startDate && !fieldErrors.endDate && input.startDate !== null && input.endDate !== null && input.endDate < input.startDate) {
     fieldErrors.endDate = "endBeforeStart";
   }
+
+  if (input.matchWinPoints === null || input.matchWinPoints === undefined) fieldErrors.matchWinPoints = "required";
+  else if (!Number.isInteger(input.matchWinPoints) || input.matchWinPoints < 0 || input.matchWinPoints > 100000) fieldErrors.matchWinPoints = "invalid";
 
   const liquipediaLink = input.liquipediaLink.trim();
   if (liquipediaLink && !isValidUrl(liquipediaLink)) fieldErrors.liquipediaLink = "invalid";
@@ -79,6 +82,7 @@ export async function createStage(game: GameSlug, tournamentId: number, input: S
       startDate: input.startDate,
       endDate: input.endDate,
       liquipediaLink: input.liquipediaLink.trim() || null,
+      matchWinPoints: input.matchWinPoints ?? 0,
     })
     .returning({ id: stages.id });
   if (!created) throw new Error("Insert returned no row");
@@ -109,6 +113,7 @@ export async function updateStage(game: GameSlug, id: number, tournamentId: numb
       startDate: input.startDate,
       endDate: input.endDate,
       liquipediaLink: input.liquipediaLink.trim() || null,
+      matchWinPoints: input.matchWinPoints ?? 0,
     })
     .where(eq(stages.id, id));
   return { ok: true, id };

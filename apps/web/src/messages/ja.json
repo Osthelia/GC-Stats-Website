@@ -3352,7 +3352,6 @@
       "searchSubmit": "検索",
       "heading": "ポイント種別",
       "columnName": "名前",
-      "columnLabel": "ラベル",
       "columnStartDate": "開始日",
       "columnEndDate": "終了日",
       "columnStatus": "状態",
@@ -3368,8 +3367,7 @@
       "editTitle": "ポイント種別を編集",
       "editDescription": "有効期間内である限り、大会をこのポイント種別に紐付けられます。",
       "fieldName": "名前",
-      "fieldNameHint": "内部識別子です。例：「Cash Cup Points」（同一制度の年ごとの行で再利用されます）。",
-      "fieldLabel": "ラベル",
+      "fieldNameHint": "公開表示されます。例:「Cash Cup Points」(同じポイント制度では毎年再利用されます)。",
       "fieldStartDate": "開始日",
       "fieldEndDate": "終了日",
       "cancel": "キャンセル",
@@ -3386,6 +3384,54 @@
         "beforeStart": "終了日は開始日以降である必要があります。",
         "overlapping": "同じ名前の別のポイント種別が、すでにこの期間を含んでいます。",
         "notFound": "ポイント種別が見つかりません。"
+      },
+      "logo": {
+        "sectionLogo": "ロゴ",
+        "logoNoneYet": "まだロゴがありません。",
+        "logoHistoryEmpty": "ロゴ履歴はありません。",
+        "logoHistoryHidden": "非表示",
+        "logoUploadButton": "ロゴをアップロード",
+        "logoUploadDialogTitle": "ロゴをアップロード",
+        "logoUploadDialogDescription": "WebP形式（フルサイズ + 200×200サムネイル）で保存されます。「終了日」を空にすると現在のロゴになります。",
+        "logoUploadFileLabel": "画像",
+        "logoUploadThemeLabel": "テーマ",
+        "logoUploadThemeNone": "（テーマなし）",
+        "logoUploadThemeLight": "ライト",
+        "logoUploadThemeDark": "ダーク",
+        "logoUploadFromLabel": "開始日",
+        "logoUploadUntilLabel": "終了日",
+        "logoUploadUntilHint": "現在のロゴにする場合は空欄のままにしてください。",
+        "logoUploadCancel": "キャンセル",
+        "logoUploadSubmit": "アップロード",
+        "logoUploadSubmitting": "アップロード中…",
+        "logoUploadSuccess": "ロゴをアップロードしました。",
+        "logoEditButton": "編集",
+        "logoEditDialogTitle": "ロゴを編集",
+        "logoEditDialogDescription": "テーマ/日付を変更するか、画像を置き換えます（任意）。URLは変わりません。",
+        "logoEditFileLabel": "画像を置き換える（任意）",
+        "logoEditSubmit": "保存",
+        "logoEditSuccess": "ロゴを更新しました。",
+        "logoDeleteButton": "削除",
+        "logoDeleteConfirm": "このロゴを完全に削除しますか。この操作は元に戻せません。",
+        "logoDeleteSuccess": "ロゴを削除しました。",
+        "logoDeleteError": {
+          "notFound": "このロゴはすでに存在しません。"
+        },
+        "cancel": "キャンセル",
+        "confirmTitle": "削除の確認",
+        "error": {
+          "required": "この項目は必須です。",
+          "invalid": "無効な値です。",
+          "invalidDate": "無効な日付です。",
+          "beforeStart": "開始日より後にしてください。",
+          "tooLarge": "画像が大きすぎます（最大10MB）。",
+          "invalidImage": "このファイルは有効な画像ではありません。",
+          "processingFailed": "この画像を処理できませんでした。別のファイルを試すか、PNG または JPEG で書き出し直してください。",
+          "storageFailed": "画像をストレージに保存できませんでした。しばらくしてからもう一度お試しください。",
+          "saveFailed": "ロゴを保存できませんでした。しばらくしてからもう一度お試しください。",
+          "empty": "画像を選択してください。",
+          "notFound": "このロゴはすでに存在しません。"
+        }
       }
     },
     "newsLanguages": {
@@ -4069,7 +4115,9 @@
         "fieldMatchScope": "チームは他グループのチームとも対戦する(同じ設定の他グループの試合を集計)",
         "fieldMatchScopeHint": "このグループに割り当てたチームのみが表示され、このステージで同じ設定を持つグループでの終了済みの試合が集計されます。この設定のないグループの試合は集計されません。チームは保存後に割り当ててください。ラウンドロビンのみ。",
         "matchScopeNoTeams": "このグループにはまだチームが割り当てられていないため、表は空です。先にチームを割り当ててください。",
-        "matchScopeSwitchWarning": "ステージ全体に切り替えると、割り当て済みのチームのみが表示されます。このグループで試合をしたが割り当てられていないチームは、割り当てるまで表から消えます。"
+        "matchScopeSwitchWarning": "ステージ全体に切り替えると、割り当て済みのチームのみが表示されます。このグループで試合をしたが割り当てられていないチームは、割り当てるまで表から消えます。",
+        "fieldMatchWinPoints": "試合勝利ごとのポイント",
+        "fieldMatchWinPointsHint": "このステージで勝利した試合ごとにチームが獲得するポイントで、大会のポイント種別に加算されます。なしの場合は0にしてください。"
       },
       "bracketPage": {
         "title": "ブラケット管理",
@@ -5372,7 +5420,9 @@
           "fetch": "Leaguepedia を読み込めませんでした。しばらくしてから再度お試しください。"
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "ポイント種別を検索",
+      "fieldPointTypeNoResults": "ポイント種別が見つかりません"
     },
     "reports": {
       "title": "通報",
@@ -8257,7 +8307,8 @@
     "mapsPickRatesShowLess": "表示を減らす",
     "factOrganizer": "主催者",
     "vs": "vs",
-    "standingsGames": "ゲーム"
+    "standingsGames": "ゲーム",
+    "points": "ポイント"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8937,5 +8988,15 @@
       "multikills_4k": "4K",
       "multikills_5k": "5K"
     }
+  },
+  "pointsPage": {
+    "eyebrow": "ポイント",
+    "empty": "まだポイントを獲得したチームはありません。",
+    "colRank": "順位",
+    "colTeam": "チーム",
+    "colTotal": "合計",
+    "breakdownOpen": "{team}のポイント内訳を表示",
+    "breakdownPlacement": "最終結果",
+    "breakdownMatchWins": "試合勝利: {count} × {points}"
   }
 }

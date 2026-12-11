@@ -31,11 +31,14 @@ export async function TournamentOverview({
   basePath,
   stages,
   activeStage,
+  pointsHref = null,
 }: {
   game: GameSlug;
   basePath: string;
   stages: PublicStageSummary[];
   activeStage: PublicStage | null;
+  /** Public ranking of the tournament's point type, when it has one. */
+  pointsHref?: string | null;
 }) {
   const t = await getTranslations("tournamentPage");
   const locale = await getLocale();
@@ -125,7 +128,7 @@ export async function TournamentOverview({
 
       {containerTabs.length > 0 && <TournamentContainerTabs tabs={containerTabs} />}
 
-      <TournamentFinalStandings rows={activeStage.finalStandings} />
+      <TournamentFinalStandings rows={activeStage.finalStandings} pointsHref={pointsHref} />
     </div>
   );
 }

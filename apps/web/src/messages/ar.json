@@ -3348,7 +3348,6 @@
       "searchSubmit": "بحث",
       "heading": "أنواع النقاط",
       "columnName": "الاسم",
-      "columnLabel": "التسمية",
       "columnStartDate": "تاريخ البدء",
       "columnEndDate": "تاريخ الانتهاء",
       "columnStatus": "الحالة",
@@ -3364,8 +3363,7 @@
       "editTitle": "تعديل نوع النقاط",
       "editDescription": "يمكن ربط بطولة بنوع النقاط هذا ما دامت ضمن فترة صلاحيته.",
       "fieldName": "الاسم",
-      "fieldNameHint": "معرّف داخلي، مثل \"Cash Cup Points\" (يُعاد استخدامه في الصفوف السنوية لنظام النقاط نفسه).",
-      "fieldLabel": "التسمية",
+      "fieldNameHint": "يظهر للعامة، مثل \"Cash Cup Points\" (يُعاد استخدامه كل سنة لنفس نظام النقاط).",
       "fieldStartDate": "تاريخ البدء",
       "fieldEndDate": "تاريخ الانتهاء",
       "cancel": "إلغاء",
@@ -3382,6 +3380,54 @@
         "beforeStart": "يجب أن يكون تاريخ الانتهاء مساويًا لتاريخ البدء أو بعده.",
         "overlapping": "يغطي نوع نقاط آخر بهذا الاسم هذه الفترة الزمنية بالفعل.",
         "notFound": "نوع النقاط غير موجود."
+      },
+      "logo": {
+        "sectionLogo": "الشعار",
+        "logoNoneYet": "لا يوجد شعار بعد.",
+        "logoHistoryEmpty": "لا يوجد سجل للشعارات.",
+        "logoHistoryHidden": "مخفي",
+        "logoUploadButton": "رفع شعار",
+        "logoUploadDialogTitle": "رفع شعار",
+        "logoUploadDialogDescription": "يُخزَّن بصيغة WebP (الحجم الكامل + صورة مصغّرة 200×200). اترك حقل \"حتى\" فارغًا ليصبح الشعار الحالي.",
+        "logoUploadFileLabel": "الصورة",
+        "logoUploadThemeLabel": "المظهر",
+        "logoUploadThemeNone": "(مظهر محايد)",
+        "logoUploadThemeLight": "فاتح",
+        "logoUploadThemeDark": "داكن",
+        "logoUploadFromLabel": "من",
+        "logoUploadUntilLabel": "حتى",
+        "logoUploadUntilHint": "اتركه فارغًا للشعار الحالي.",
+        "logoUploadCancel": "إلغاء",
+        "logoUploadSubmit": "رفع",
+        "logoUploadSubmitting": "جارٍ الرفع…",
+        "logoUploadSuccess": "تم رفع الشعار.",
+        "logoEditButton": "تعديل",
+        "logoEditDialogTitle": "تعديل الشعار",
+        "logoEditDialogDescription": "غيّر المظهر أو التواريخ، أو استبدل الصورة: يبقى الرابط نفسه.",
+        "logoEditFileLabel": "استبدال الصورة",
+        "logoEditSubmit": "حفظ",
+        "logoEditSuccess": "تم تحديث الشعار.",
+        "logoDeleteButton": "حذف",
+        "logoDeleteConfirm": "هل تريد حذف هذا الشعار نهائيًا؟ لا يمكن التراجع عن ذلك.",
+        "logoDeleteSuccess": "تم حذف الشعار.",
+        "logoDeleteError": {
+          "notFound": "هذا الشعار لم يعد موجودًا."
+        },
+        "cancel": "إلغاء",
+        "confirmTitle": "تأكيد الحذف",
+        "error": {
+          "required": "هذا الحقل مطلوب.",
+          "invalid": "قيمة غير صالحة.",
+          "invalidDate": "تاريخ غير صالح.",
+          "beforeStart": "يجب أن يكون بعد تاريخ البدء.",
+          "tooLarge": "الصورة كبيرة جدًا (10 ميغابايت كحد أقصى).",
+          "invalidImage": "هذا الملف ليس صورة صالحة.",
+          "processingFailed": "تعذرت معالجة هذه الصورة. جرب ملفاً آخر أو أعد تصديرها بصيغة PNG أو JPEG.",
+          "storageFailed": "تعذر حفظ الصورة في التخزين. حاول مرة أخرى بعد قليل.",
+          "saveFailed": "تعذر حفظ الشعار. حاول مرة أخرى بعد قليل.",
+          "empty": "يرجى اختيار صورة.",
+          "notFound": "هذا الشعار لم يعد موجودًا."
+        }
       }
     },
     "newsLanguages": {
@@ -4065,7 +4111,9 @@
         "fieldMatchScope": "الفرق تلعب أيضًا ضد فرق من مجموعات أخرى (احتساب مباريات المجموعات الأخرى التي لها هذا الإعداد)",
         "fieldMatchScopeHint": "تُعرض فقط الفرق المعيّنة لهذه المجموعة، وتُحتسب مبارياتها المكتملة في كل مجموعة من هذه المرحلة لها هذا الإعداد أيضًا. لا تُحتسب مباريات المجموعات التي ليس لها هذا الإعداد. عيّن الفرق بعد الحفظ. دوري فقط (Round robin).",
         "matchScopeNoTeams": "لم تُعيَّن أي فرق لهذه المجموعة بعد، لذا جدولها فارغ. عيّن لها فرقًا أولًا.",
-        "matchScopeSwitchWarning": "التبديل إلى نطاق المرحلة يعرض الفرق المعيّنة فقط. الفرق التي لعبت في هذه المجموعة ولم تُعيَّن ستختفي من جدولها حتى تعيّنها."
+        "matchScopeSwitchWarning": "التبديل إلى نطاق المرحلة يعرض الفرق المعيّنة فقط. الفرق التي لعبت في هذه المجموعة ولم تُعيَّن ستختفي من جدولها حتى تعيّنها.",
+        "fieldMatchWinPoints": "النقاط لكل فوز في مباراة",
+        "fieldMatchWinPointsHint": "النقاط التي يحصل عليها الفريق عن كل مباراة يفوز بها في هذه المرحلة، وتُحتسب ضمن نوع نقاط البطولة. استخدم 0 لعدم منح نقاط."
       },
       "bracketPage": {
         "title": "إدارة الشجرة",
@@ -5368,7 +5416,9 @@
           "fetch": "تعذرت قراءة Leaguepedia. حاول مرة أخرى لاحقاً."
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "ابحث عن نوع نقاط",
+      "fieldPointTypeNoResults": "لم يتم العثور على نوع نقاط"
     },
     "reports": {
       "title": "البلاغات",
@@ -8253,7 +8303,8 @@
     "mapsPickRatesShowLess": "عرض أقل",
     "factOrganizer": "المنظم",
     "vs": "ضد",
-    "standingsGames": "الألعاب"
+    "standingsGames": "الألعاب",
+    "points": "النقاط"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8933,5 +8984,15 @@
       "multikills_4k": "4K",
       "multikills_5k": "5K"
     }
+  },
+  "pointsPage": {
+    "eyebrow": "النقاط",
+    "empty": "لم يحصل أي فريق على نقاط بعد.",
+    "colRank": "الترتيب",
+    "colTeam": "الفريق",
+    "colTotal": "المجموع",
+    "breakdownOpen": "عرض تفاصيل نقاط {team}",
+    "breakdownPlacement": "النتيجة النهائية",
+    "breakdownMatchWins": "الفوز في المباريات: {count} × {points}"
   }
 }

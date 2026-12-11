@@ -25,7 +25,7 @@ const PODIUM_ACCENT: Record<number, { badge: string; row: string }> = {
  * design ported from V1's `leaderboard.blade.php` (podium-accented top 3,
  * plain list for the rest), minus the "—" placeholder CLAUDE.md forbids.
  */
-export async function TournamentFinalStandings({ rows }: { rows: PublicFinalStandingRow[] }) {
+export async function TournamentFinalStandings({ rows, pointsHref = null }: { rows: PublicFinalStandingRow[]; pointsHref?: string | null }) {
   if (rows.length === 0) return null;
 
   const t = await getTranslations("tournamentPage");
@@ -36,6 +36,19 @@ export async function TournamentFinalStandings({ rows }: { rows: PublicFinalStan
   const numberFmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
   const moneyFmt = (row: PublicFinalStandingRow) =>
     row.cashPrizeAmount !== null && row.cashPrizeCurrency ? `${numberFmt.format(Number(row.cashPrizeAmount))} ${row.cashPrizeCurrency}` : null;
+
+  // The points open the public ranking of the point type, when the tournament has one.
+  function PointsCell({ href, children }: { href: string | null; children: React.ReactNode }) {
+    if (!href) return <div className="w-9 shrink-0 text-center">{children}</div>;
+    return (
+      <Link
+        href={href}
+        className="w-9 shrink-0 rounded-md text-center transition-all duration-200 hover:bg-white/5 hover:text-[#e4ae22] active:scale-[0.95]"
+      >
+        {children}
+      </Link>
+    );
+  }
 
   function Row({ row, podium }: { row: PublicFinalStandingRow; podium: boolean }) {
     const accent = PODIUM_ACCENT[row.placement] ?? PODIUM_ACCENT[3]!;
@@ -76,10 +89,10 @@ export async function TournamentFinalStandings({ rows }: { rows: PublicFinalStan
 
         <div className="flex flex-none items-center gap-3 md:gap-6">
           {row.points !== null && (
-            <div className="w-9 shrink-0 text-center">
+            <PointsCell href={pointsHref}>
               <div className={`truncate text-[11px] font-black md:text-xs ${podium ? "text-neutral-100" : "text-neutral-300"}`}>{row.points}</div>
               <div className="text-[7px] font-bold tracking-widest text-neutral-600 uppercase md:text-[8px]">{t("finalStandingsPoints")}</div>
-            </div>
+            </PointsCell>
           )}
           {hasMoney && (
             <div className="min-w-24 shrink-0 text-center md:min-w-28">

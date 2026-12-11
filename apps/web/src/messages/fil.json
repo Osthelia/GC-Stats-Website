@@ -3356,7 +3356,6 @@
       "searchSubmit": "Maghanap",
       "heading": "Mga uri ng puntos",
       "columnName": "Pangalan",
-      "columnLabel": "Label",
       "columnStartDate": "Petsa ng simula",
       "columnEndDate": "Petsa ng pagtatapos",
       "columnStatus": "Katayuan",
@@ -3372,8 +3371,7 @@
       "editTitle": "I-edit ang uri ng puntos",
       "editDescription": "Maaaring itali ang isang torneo sa uri ng puntos na ito habang nasa loob ito ng panahon ng bisa.",
       "fieldName": "Pangalan",
-      "fieldNameHint": "Panloob na identifier, hal. \"Cash Cup Points\" (ginagamit muli sa mga taunang hanay ng parehong sistema ng puntos).",
-      "fieldLabel": "Label",
+      "fieldNameHint": "Pampublikong ipinapakita, hal. \"Cash Cup Points\" (ginagamit muli taon-taon para sa parehong sistema ng puntos).",
       "fieldStartDate": "Petsa ng simula",
       "fieldEndDate": "Petsa ng pagtatapos",
       "cancel": "Kanselahin",
@@ -3390,6 +3388,54 @@
         "beforeStart": "Dapat ay kapareho o pagkatapos ng petsa ng simula ang petsa ng pagtatapos.",
         "overlapping": "Sakop na ng isa pang uri ng puntos na may ganitong pangalan ang saklaw ng petsang ito.",
         "notFound": "Hindi nahanap ang uri ng puntos."
+      },
+      "logo": {
+        "sectionLogo": "Logo",
+        "logoNoneYet": "Wala pang logo.",
+        "logoHistoryEmpty": "Walang kasaysayan ng logo.",
+        "logoHistoryHidden": "Nakatago",
+        "logoUploadButton": "Mag-upload ng logo",
+        "logoUploadDialogTitle": "Mag-upload ng logo",
+        "logoUploadDialogDescription": "Iniimbak bilang WebP (buong laki + 200×200 thumbnail). Iwanang walang laman ang \"Hanggang\" para gawin itong kasalukuyang logo.",
+        "logoUploadFileLabel": "Larawan",
+        "logoUploadThemeLabel": "Tema",
+        "logoUploadThemeNone": "(Neutral na tema)",
+        "logoUploadThemeLight": "Maliwanag",
+        "logoUploadThemeDark": "Madilim",
+        "logoUploadFromLabel": "Mula",
+        "logoUploadUntilLabel": "Hanggang",
+        "logoUploadUntilHint": "Iwanang walang laman para sa kasalukuyang logo.",
+        "logoUploadCancel": "Kanselahin",
+        "logoUploadSubmit": "I-upload",
+        "logoUploadSubmitting": "Ina-upload…",
+        "logoUploadSuccess": "Na-upload ang logo.",
+        "logoEditButton": "I-edit",
+        "logoEditDialogTitle": "I-edit ang logo",
+        "logoEditDialogDescription": "Baguhin ang tema/mga petsa, o palitan ang larawan (opsyonal): nananatiling pareho ang URL.",
+        "logoEditFileLabel": "Palitan ang larawan (opsyonal)",
+        "logoEditSubmit": "I-save",
+        "logoEditSuccess": "Na-update ang logo.",
+        "logoDeleteButton": "Burahin",
+        "logoDeleteConfirm": "Permanenteng burahin ang logo na ito? Hindi na ito maibabalik.",
+        "logoDeleteSuccess": "Nabura na ang logo.",
+        "logoDeleteError": {
+          "notFound": "Wala na ang logo na ito."
+        },
+        "cancel": "Kanselahin",
+        "confirmTitle": "Kumpirmahin ang pagbura",
+        "error": {
+          "required": "Kinakailangan ang field na ito.",
+          "invalid": "Hindi wastong value.",
+          "invalidDate": "Hindi wastong petsa.",
+          "beforeStart": "Dapat ay pagkatapos ng petsa ng simula.",
+          "tooLarge": "Masyadong malaki ang larawan (hanggang 10 MB).",
+          "invalidImage": "Hindi wastong larawan ang file na ito.",
+          "processingFailed": "Hindi mapoproseso ang larawang ito. Subukan ang ibang file o i-export muli bilang PNG o JPEG.",
+          "storageFailed": "Hindi ma-save sa storage ang larawan. Subukan muli sa ilang sandali.",
+          "saveFailed": "Hindi ma-save ang logo. Subukan muli sa ilang sandali.",
+          "empty": "Pumili ng larawan.",
+          "notFound": "Wala na ang logo na ito."
+        }
       }
     },
     "newsLanguages": {
@@ -4077,7 +4123,9 @@
         "fieldMatchScope": "Naglalaro rin ang mga team laban sa mga team ng ibang group (bilangin ang mga laban ng ibang group na may ganitong setting)",
         "fieldMatchScopeHint": "Ang mga team lang na naka-pin sa group na ito ang ililista, at mabibilang ang mga natapos nilang laban sa bawat group ng stage na ito na may ganitong setting din. Hindi binibilang ang mga laban sa mga group na wala nito. I-pin ang mga team pagkatapos mag-save. Para lang sa round robin.",
         "matchScopeNoTeams": "Wala pang naka-pin na team sa group na ito, kaya walang laman ang table nito. Mag-assign muna ng mga team dito.",
-        "matchScopeSwitchWarning": "Kapag lumipat sa stage scope, ang mga naka-pin na team lang ang ililista. Ang mga team na naglaro sa group na ito pero hindi naka-pin ay mawawala sa table nito hanggang i-pin mo sila."
+        "matchScopeSwitchWarning": "Kapag lumipat sa stage scope, ang mga naka-pin na team lang ang ililista. Ang mga team na naglaro sa group na ito pero hindi naka-pin ay mawawala sa table nito hanggang i-pin mo sila.",
+        "fieldMatchWinPoints": "Puntos bawat panalo sa laban",
+        "fieldMatchWinPointsHint": "Puntos na nakukuha ng koponan sa bawat laban na napanalunan sa stage na ito, binibilang sa uri ng puntos ng torneo. Maglagay ng 0 kung wala."
       },
       "bracketPage": {
         "title": "Pamamahala ng bracket",
@@ -5376,7 +5424,9 @@
           "fetch": "Hindi mabasa ang Leaguepedia. Subukan muli mamaya."
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "Maghanap ng uri ng puntos",
+      "fieldPointTypeNoResults": "Walang nahanap na uri ng puntos"
     },
     "reports": {
       "title": "Mga Ulat",
@@ -8261,7 +8311,8 @@
     "mapsPickRatesShowLess": "Magpakita ng kaunti",
     "factOrganizer": "Organizer",
     "vs": "vs",
-    "standingsGames": "Mga laro"
+    "standingsGames": "Mga laro",
+    "points": "Puntos"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8941,5 +8992,15 @@
     "lol": "League of Legends",
     "notPublicBadge": "Hindi pa pampubliko",
     "previewBanner": "Hindi pa pampubliko ang {game}. Admin lang ang nakakakita ng page na ito."
+  },
+  "pointsPage": {
+    "eyebrow": "Puntos",
+    "empty": "Wala pang koponang nakakuha ng puntos.",
+    "colRank": "Ranggo",
+    "colTeam": "Koponan",
+    "colTotal": "Kabuuan",
+    "breakdownOpen": "Tingnan ang detalye ng puntos ng {team}",
+    "breakdownPlacement": "Pinal na resulta",
+    "breakdownMatchWins": "Mga panalo sa laban: {count} × {points}"
   }
 }

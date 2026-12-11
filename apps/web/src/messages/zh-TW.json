@@ -3344,7 +3344,6 @@
       "searchSubmit": "搜尋",
       "heading": "積分類型",
       "columnName": "名稱",
-      "columnLabel": "標籤",
       "columnStartDate": "開始日期",
       "columnEndDate": "結束日期",
       "columnStatus": "狀態",
@@ -3360,8 +3359,7 @@
       "editTitle": "編輯積分類型",
       "editDescription": "賽事可在有效期內綁定此積分類型。",
       "fieldName": "名稱",
-      "fieldNameHint": "內部識別符號，例如「Cash Cup Points」（同一積分體系各年份行會複用此名稱）。",
-      "fieldLabel": "標籤",
+      "fieldNameHint": "將公開顯示,例如「Cash Cup Points」(同一積分體系每年重複使用)。",
       "fieldStartDate": "開始日期",
       "fieldEndDate": "結束日期",
       "cancel": "取消",
@@ -3378,6 +3376,54 @@
         "beforeStart": "結束日期必須晚於或等於開始日期。",
         "overlapping": "已存在同名積分類型覆蓋了該日期範圍。",
         "notFound": "未找到該積分類型。"
+      },
+      "logo": {
+        "sectionLogo": "商標",
+        "logoNoneYet": "暫無商標。",
+        "logoHistoryEmpty": "暫無商標歷史。",
+        "logoHistoryHidden": "已隱藏",
+        "logoUploadButton": "上傳商標",
+        "logoUploadDialogTitle": "上傳商標",
+        "logoUploadDialogDescription": "以 WebP 格式儲存（原圖 + 200×200 縮圖）。將「截止」留空即可設為當前商標。",
+        "logoUploadFileLabel": "圖片",
+        "logoUploadThemeLabel": "主題",
+        "logoUploadThemeNone": "（中性主題）",
+        "logoUploadThemeLight": "淺色",
+        "logoUploadThemeDark": "深色",
+        "logoUploadFromLabel": "起始",
+        "logoUploadUntilLabel": "截止",
+        "logoUploadUntilHint": "留空表示這是當前商標。",
+        "logoUploadCancel": "取消",
+        "logoUploadSubmit": "上傳",
+        "logoUploadSubmitting": "上傳中…",
+        "logoUploadSuccess": "商標已上傳。",
+        "logoEditButton": "編輯",
+        "logoEditDialogTitle": "編輯商標",
+        "logoEditDialogDescription": "修改主題/日期，或替換圖片（可選），URL 保持不變。",
+        "logoEditFileLabel": "替換圖片（可選）",
+        "logoEditSubmit": "儲存",
+        "logoEditSuccess": "商標已更新。",
+        "logoDeleteButton": "刪除",
+        "logoDeleteConfirm": "確定要永久刪除此商標嗎？此操作無法撤銷。",
+        "logoDeleteSuccess": "商標已刪除。",
+        "logoDeleteError": {
+          "notFound": "該商標已不存在。"
+        },
+        "cancel": "取消",
+        "confirmTitle": "確認刪除",
+        "error": {
+          "required": "此欄位為必填項。",
+          "invalid": "值無效。",
+          "invalidDate": "日期無效。",
+          "beforeStart": "必須晚於開始日期。",
+          "tooLarge": "圖片過大（最多 10 MB）。",
+          "invalidImage": "該檔案不是有效的圖片。",
+          "processingFailed": "無法處理此圖片。請換一個檔案，或重新匯出為 PNG 或 JPEG。",
+          "storageFailed": "無法將圖片儲存到儲存。請稍後再試。",
+          "saveFailed": "無法儲存徽標。請稍後再試。",
+          "empty": "請選擇一張圖片。",
+          "notFound": "該商標已不存在。"
+        }
       }
     },
     "newsLanguages": {
@@ -4065,7 +4111,9 @@
         "fieldMatchScope": "隊伍也會與其他小組的隊伍交手（計入具有相同設定的其他小組的比賽）",
         "fieldMatchScopeHint": "只會列出已固定在此小組的隊伍，且其在本階段同樣具有此設定的小組中已完成的比賽都會計入。沒有此設定的小組的比賽不計入。請在儲存後固定隊伍。僅適用於迴圈賽。",
         "matchScopeNoTeams": "此小組尚未固定任何隊伍，因此積分表是空的。請先為其指派隊伍。",
-        "matchScopeSwitchWarning": "切換為階段範圍後只會列出已固定的隊伍。曾在此小組比賽但未固定的隊伍，在固定之前不會顯示於積分表。"
+        "matchScopeSwitchWarning": "切換為階段範圍後只會列出已固定的隊伍。曾在此小組比賽但未固定的隊伍，在固定之前不會顯示於積分表。",
+        "fieldMatchWinPoints": "每場比賽勝利積分",
+        "fieldMatchWinPointsHint": "隊伍在此階段每贏一場比賽獲得的積分,計入賽事的積分類型。無積分請填 0。"
       },
       "bracketPage": {
         "title": "對陣表管理",
@@ -5364,7 +5412,9 @@
           "fetch": "無法讀取 Leaguepedia，請稍後再試。"
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "搜尋積分類型",
+      "fieldPointTypeNoResults": "找不到積分類型"
     },
     "reports": {
       "title": "舉報",
@@ -8249,7 +8299,8 @@
     "mapsPickRatesShowLess": "收起",
     "factOrganizer": "主辦方",
     "vs": "對",
-    "standingsGames": "場數"
+    "standingsGames": "場數",
+    "points": "積分"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8929,5 +8980,15 @@
     "lol": "League of Legends",
     "notPublicBadge": "未公開",
     "previewBanner": "{game} 尚未公開，只有管理員可以看到此頁面。"
+  },
+  "pointsPage": {
+    "eyebrow": "積分",
+    "empty": "還沒有隊伍獲得積分。",
+    "colRank": "排名",
+    "colTeam": "隊伍",
+    "colTotal": "總計",
+    "breakdownOpen": "查看 {team} 的積分明細",
+    "breakdownPlacement": "最終結果",
+    "breakdownMatchWins": "比賽勝利:{count} × {points}"
   }
 }

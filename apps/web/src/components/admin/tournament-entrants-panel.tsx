@@ -37,8 +37,8 @@ function compare(a: AdminEntrantRow, b: AdminEntrantRow, col: SortCol): number {
     case "type":
       return a.kind.localeCompare(b.kind);
     case "qualification":
-      return (a.qualificationSource?.tournamentName ?? a.qualificationSource?.pointTypeLabel ?? a.qualificationSource?.type ?? "").localeCompare(
-        b.qualificationSource?.tournamentName ?? b.qualificationSource?.pointTypeLabel ?? b.qualificationSource?.type ?? "",
+      return (a.qualificationSource?.tournamentName ?? a.qualificationSource?.pointTypeName ?? a.qualificationSource?.type ?? "").localeCompare(
+        b.qualificationSource?.tournamentName ?? b.qualificationSource?.pointTypeName ?? b.qualificationSource?.type ?? "",
       );
   }
 }
@@ -51,7 +51,7 @@ export function TournamentEntrantsPanel({
 }: {
   tournamentId: number;
   entrants: AdminEntrantRow[];
-  pointTypeOptions: { id: number; label: string }[];
+  pointTypeOptions: { id: number; name: string }[];
   canManage: boolean;
 }) {
   const game = useGame();
@@ -91,7 +91,7 @@ export function TournamentEntrantsPanel({
     if (field === "seed") return entrant.seed != null ? String(entrant.seed) : "";
     if (field === "qualification")
       return entrant.qualificationSource
-        ? (entrant.qualificationSource.tournamentName ?? entrant.qualificationSource.pointTypeLabel ?? tSource(entrant.qualificationSource.type))
+        ? (entrant.qualificationSource.tournamentName ?? entrant.qualificationSource.pointTypeName ?? tSource(entrant.qualificationSource.type))
         : "";
     return "";
   }

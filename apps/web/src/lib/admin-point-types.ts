@@ -16,13 +16,12 @@ import { typoVariants } from "@/lib/search-typo";
 import { foldedIlike } from "@/lib/db-search";
 import type { GameSlug } from "@gc-stats/db/game";
 
-export type PointTypeSort = "name" | "label" | "startDate" | "endDate";
+export type PointTypeSort = "name" | "startDate" | "endDate";
 export type SortDirection = "asc" | "desc";
 
 export type AdminPointTypeRow = {
   id: number;
   name: string;
-  label: string;
   startDate: string;
   endDate: string;
 };
@@ -40,14 +39,14 @@ export async function listAdminPointTypes(
   if (q) {
     const numeric = /^\d+$/.test(q);
     const variants = typoVariants(q.toLowerCase());
-    const clauses = variants.flatMap((v) => [foldedIlike(pointTypes.name, v), foldedIlike(pointTypes.label, v)]);
+    const clauses = variants.map((v) => foldedIlike(pointTypes.name, v));
     if (numeric) clauses.push(eq(pointTypes.id, Number(q)));
     conditions.push(or(...clauses));
   }
 
   const where = conditions.length ? and(...conditions) : undefined;
 
-  const sortCol = sort === "label" ? pointTypes.label : sort === "startDate" ? pointTypes.startDate : sort === "endDate" ? pointTypes.endDate : pointTypes.name;
+  const sortCol = sort === "startDate" ? pointTypes.startDate : sort === "endDate" ? pointTypes.endDate : pointTypes.name;
   const orderBy = direction === "desc" ? desc(sortCol) : asc(sortCol);
 
   const [rows, totalRows] = await Promise.all([

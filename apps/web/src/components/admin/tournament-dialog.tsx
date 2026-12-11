@@ -21,13 +21,13 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { FormField } from "@/components/admin/form-field";
 import { TagsInput } from "@/components/admin/tags-input";
 import { OrganizationPicker } from "@/components/admin/organization-picker";
+import { SearchablePicker } from "@/components/admin/searchable-picker";
 import { createTournament, updateTournament, type TournamentFieldErrors, type TournamentInput } from "@/actions/admin-tournaments";
 import type { AdminTournamentDetailRow } from "@/lib/admin-tournaments";
 import { useGame } from "@/lib/use-game";
 
 const STATUS_VALUES = ["upcoming", "live", "finished"] as const;
 const SOCIAL_KEYS = ["twitter", "twitch", "instagram", "youtube", "tiktok", "discord", "website"] as const;
-const NONE = "none";
 
 type FormState = TournamentInput;
 
@@ -83,7 +83,7 @@ export function TournamentDialog({
   onSaved,
 }: {
   tournament: AdminTournamentDetailRow | null;
-  pointTypeOptions: { id: number; name: string; label: string }[];
+  pointTypeOptions: { id: number; name: string }[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSaved?: (id: number) => void;
@@ -162,7 +162,7 @@ export function TournamentDialog({
             </FormField>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col gap-4">
             <FormField label={t("fieldStatus")} htmlFor="tn-status" required error={err("status")}>
               <Select
                 items={Object.fromEntries(STATUS_VALUES.map((s) => [s, t(`status.${s}`)]))}
@@ -183,23 +183,17 @@ export function TournamentDialog({
             </FormField>
 
             <FormField label={t("fieldPointType")} htmlFor="tn-point-type" error={err("pointTypeId")}>
-              <Select
-                items={{ [NONE]: t("fieldPointTypeNone"), ...Object.fromEntries(pointTypeOptions.map((p) => [String(p.id), `${p.name} (${p.label})`])) }}
-                value={form.pointTypeId === null ? NONE : String(form.pointTypeId)}
-                onValueChange={(v) => set("pointTypeId", v === NONE ? null : Number(v))}
-              >
-                <SelectTrigger id="tn-point-type" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NONE}>{t("fieldPointTypeNone")}</SelectItem>
-                  {pointTypeOptions.map((p) => (
-                    <SelectItem key={p.id} value={String(p.id)}>
-                      {p.name} ({p.label})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchablePicker
+                id="tn-point-type"
+                value={form.pointTypeId === null ? null : String(form.pointTypeId)}
+                options={pointTypeOptions.map((p) => ({ id: String(p.id), label: p.name }))}
+                onChange={(id) => set("pointTypeId", id === null ? null : Number(id))}
+                placeholder={t("fieldPointTypeNone")}
+                noneLabel={t("fieldPointTypeNone")}
+                searchPlaceholder={t("fieldPointTypeSearch")}
+                noResultsLabel={t("fieldPointTypeNoResults")}
+                invalid={!!fieldErrors.pointTypeId}
+              />
             </FormField>
           </div>
 

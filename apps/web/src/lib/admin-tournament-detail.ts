@@ -108,6 +108,7 @@ export type AdminStageRow = {
   startDate: string | null;
   endDate: string | null;
   liquipediaLink: string | null;
+  matchWinPoints: number;
   containers: AdminContainerRow[];
   pickemEnabled: boolean;
   pickemOpensAt: string | null;
@@ -181,6 +182,7 @@ export async function listTournamentStages(game: GameSlug, tournamentId: number)
     startDate: stage.startDate,
     endDate: stage.endDate,
     liquipediaLink: stage.liquipediaLink,
+    matchWinPoints: stage.matchWinPoints,
     pickemEnabled: pickemByStage.get(stage.id)?.enabled ?? false,
     pickemOpensAt: pickemByStage.get(stage.id)?.opensAt.toISOString() ?? null,
     pickemGroupPickMode: pickemByStage.get(stage.id)?.groupPickMode ?? "standings",

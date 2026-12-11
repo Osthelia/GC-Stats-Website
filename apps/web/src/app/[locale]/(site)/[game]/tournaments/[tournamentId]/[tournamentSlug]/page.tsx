@@ -44,11 +44,13 @@ async function TournamentBody({
   id,
   basePath,
   activeStageId,
+  pointsHref,
   t,
   game,
 }: {
   id: number;
   basePath: string;
+  pointsHref: string | null;
   activeStageId: number | null;
   t: Awaited<ReturnType<typeof getTranslations>>;
   game: GameSlug;
@@ -61,7 +63,7 @@ async function TournamentBody({
     <>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <TournamentOverview game={game} basePath={basePath} stages={stages} activeStage={activeStage} />
+          <TournamentOverview game={game} basePath={basePath} stages={stages} activeStage={activeStage} pointsHref={pointsHref} />
         </div>
         <div className="lg:col-span-4">
           <RecentMatchesPanel
@@ -132,7 +134,14 @@ export default async function TournamentPage({
       <TournamentHeader game={game} tournament={tournament} basePath={basePath} activeTab="overview" />
       <div className="mx-auto flex max-w-[clamp(1500px,88vw,2400px)] flex-col gap-8 px-6 py-7 pb-[70px]">
         <Suspense fallback={<TournamentBodySkeleton />}>
-          <TournamentBody game={game} id={id} basePath={basePath} activeStageId={activeStageId} t={t} />
+          <TournamentBody
+            game={game}
+            id={id}
+            basePath={basePath}
+            activeStageId={activeStageId}
+            pointsHref={tournament.pointType ? `/points/${tournament.pointType.id}/${slugify(tournament.pointType.name)}` : null}
+            t={t}
+          />
         </Suspense>
 
         <div>

@@ -8,12 +8,14 @@
 
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { slugify } from "@/lib/entity-id";
 import { GOLD, tint } from "@/lib/theme-colors";
 import { REGIONS, normalizeRegion } from "@/lib/tournament-regions";
 import { defaultTournamentLogo } from "@/lib/default-logos";
 import { getPublicTournamentStageLinks, type TournamentHeaderInfo } from "@/lib/tournament-bracket-data";
 import { OrgBadge } from "@/components/organization/org-badge";
 import { LiquipediaLinkPill } from "@/components/tournament/liquipedia-link-pill";
+import { PointsLinkPill } from "@/components/tournament/points-link-pill";
 import { DiscordIcon, TwitchIcon, XIcon, InstagramIcon, YoutubeIcon, TiktokIcon, WebsiteIcon, SOCIAL_BRAND_COLORS } from "@/components/icons/brand-icons";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 import { HeaderUtilityBar } from "@/components/site/header-utility-bar";
@@ -245,9 +247,12 @@ export async function TournamentHeader({
 
             {tournament.description && <p className="max-w-[680px] text-[16px] leading-relaxed text-neutral-400">{tournament.description}</p>}
 
-            {(tournament.liquipediaLink || stageLinks.length > 0 || socialLinks.length > 0) && (
+            {(tournament.liquipediaLink || tournament.pointType || stageLinks.length > 0 || socialLinks.length > 0) && (
               <div className="flex flex-wrap gap-2 pb-1 pt-1">
                 {tournament.liquipediaLink && <LiquipediaLinkPill href={tournament.liquipediaLink} label={t("liquipedia")} />}
+                {tournament.pointType && (
+                  <PointsLinkPill href={`/points/${tournament.pointType.id}/${slugify(tournament.pointType.name)}`} label={t("points")} />
+                )}
                 {stageLinks.map((s) => (
                   <LiquipediaLinkPill key={s.name} href={s.liquipediaLink} label={s.name} />
                 ))}

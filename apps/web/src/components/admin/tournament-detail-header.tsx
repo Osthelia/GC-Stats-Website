@@ -45,7 +45,7 @@ export function TournamentDetailHeader({
   canManage,
 }: {
   tournament: AdminTournamentDetailRow;
-  pointTypeOptions: { id: number; name: string; label: string }[];
+  pointTypeOptions: { id: number; name: string }[];
   canManage: boolean;
 }) {
   const game = useGame();

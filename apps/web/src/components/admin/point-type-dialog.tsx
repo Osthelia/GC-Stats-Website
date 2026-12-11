@@ -16,26 +16,30 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FormField } from "@/components/admin/form-field";
+import { EntityLogoPanel } from "@/components/admin/entity-logo-panel";
 import { createPointType, updatePointType, type PointTypeFieldErrors } from "@/actions/admin-point-types";
 import type { AdminPointTypeRow } from "@/lib/admin-point-types";
+import type { AdminLogoEntry } from "@/lib/admin-logos";
 import { useGame } from "@/lib/use-game";
 
-type FormState = { name: string; label: string; startDate: string; endDate: string };
+type FormState = { name: string; startDate: string; endDate: string };
 
 function emptyState(): FormState {
-  return { name: "", label: "", startDate: "", endDate: "" };
+  return { name: "", startDate: "", endDate: "" };
 }
 
 function stateFromPointType(pointType: AdminPointTypeRow): FormState {
-  return { name: pointType.name, label: pointType.label, startDate: pointType.startDate.slice(0, 10), endDate: pointType.endDate.slice(0, 10) };
+  return { name: pointType.name, startDate: pointType.startDate.slice(0, 10), endDate: pointType.endDate.slice(0, 10) };
 }
 
 export function PointTypeDialog({
   pointType,
+  logoEntries,
   open,
   onOpenChange,
 }: {
   pointType: AdminPointTypeRow | null;
+  logoEntries?: AdminLogoEntry[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -84,10 +88,6 @@ export function PointTypeDialog({
             <Input id="pt-name" value={form.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!fieldErrors.name} />
           </FormField>
 
-          <FormField label={t("fieldLabel")} htmlFor="pt-label" required error={err("label")}>
-            <Input id="pt-label" value={form.label} onChange={(e) => set("label", e.target.value)} aria-invalid={!!fieldErrors.label} />
-          </FormField>
-
           <div className="grid grid-cols-2 gap-4">
             <FormField label={t("fieldStartDate")} htmlFor="pt-start-date" required error={err("startDate")}>
               <Input
@@ -102,6 +102,17 @@ export function PointTypeDialog({
               <Input id="pt-end-date" type="date" value={form.endDate} onChange={(e) => set("endDate", e.target.value)} aria-invalid={!!fieldErrors.endDate} />
             </FormField>
           </div>
+
+          {pointType && (
+            <EntityLogoPanel
+              namespace="admin.pointTypes.logo"
+              entityType="point-type"
+              entityId={pointType.id}
+              displayName={pointType.name}
+              entries={logoEntries ?? []}
+              canEdit
+            />
+          )}
         </div>
 
         <DialogFooter>

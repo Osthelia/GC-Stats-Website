@@ -3344,7 +3344,6 @@
       "searchSubmit": "검색",
       "heading": "포인트 유형",
       "columnName": "이름",
-      "columnLabel": "라벨",
       "columnStartDate": "시작일",
       "columnEndDate": "종료일",
       "columnStatus": "상태",
@@ -3360,8 +3359,7 @@
       "editTitle": "포인트 유형 수정",
       "editDescription": "유효 기간 내에 토너먼트를 이 포인트 유형에 연결할 수 있습니다.",
       "fieldName": "이름",
-      "fieldNameHint": "내부 식별자입니다. 예: \"Cash Cup Points\" (동일한 포인트 체계의 연도별 항목에서 재사용됨).",
-      "fieldLabel": "라벨",
+      "fieldNameHint": "공개적으로 표시됩니다. 예: \"Cash Cup Points\" (같은 포인트 체계에서 매년 재사용됩니다).",
       "fieldStartDate": "시작일",
       "fieldEndDate": "종료일",
       "cancel": "취소",
@@ -3378,6 +3376,54 @@
         "beforeStart": "종료일은 시작일과 같거나 이후여야 합니다.",
         "overlapping": "동일한 이름의 다른 포인트 유형이 이미 이 기간을 포함하고 있습니다.",
         "notFound": "포인트 유형을 찾을 수 없습니다."
+      },
+      "logo": {
+        "sectionLogo": "로고",
+        "logoNoneYet": "아직 로고가 없습니다.",
+        "logoHistoryEmpty": "로고 이력이 없습니다.",
+        "logoHistoryHidden": "숨김",
+        "logoUploadButton": "로고 업로드",
+        "logoUploadDialogTitle": "로고 업로드",
+        "logoUploadDialogDescription": "WebP 형식(원본 크기 + 200×200 썸네일)으로 저장됩니다. \"종료일\"을 비워 두면 현재 로고로 설정됩니다.",
+        "logoUploadFileLabel": "이미지",
+        "logoUploadThemeLabel": "테마",
+        "logoUploadThemeNone": "(중립 테마)",
+        "logoUploadThemeLight": "라이트",
+        "logoUploadThemeDark": "다크",
+        "logoUploadFromLabel": "시작일",
+        "logoUploadUntilLabel": "종료일",
+        "logoUploadUntilHint": "현재 로고로 설정하려면 비워 두세요.",
+        "logoUploadCancel": "취소",
+        "logoUploadSubmit": "업로드",
+        "logoUploadSubmitting": "업로드 중…",
+        "logoUploadSuccess": "로고가 업로드되었습니다.",
+        "logoEditButton": "편집",
+        "logoEditDialogTitle": "로고 편집",
+        "logoEditDialogDescription": "테마 또는 날짜를 변경하거나 이미지를 교체할 수 있습니다(선택 사항). URL은 그대로 유지됩니다.",
+        "logoEditFileLabel": "이미지 교체(선택 사항)",
+        "logoEditSubmit": "저장",
+        "logoEditSuccess": "로고가 업데이트되었습니다.",
+        "logoDeleteButton": "삭제",
+        "logoDeleteConfirm": "이 로고를 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+        "logoDeleteSuccess": "로고가 삭제되었습니다.",
+        "logoDeleteError": {
+          "notFound": "이 로고는 더 이상 존재하지 않습니다."
+        },
+        "cancel": "취소",
+        "confirmTitle": "삭제 확인",
+        "error": {
+          "required": "이 항목은 필수입니다.",
+          "invalid": "값이 유효하지 않습니다.",
+          "invalidDate": "날짜가 유효하지 않습니다.",
+          "beforeStart": "시작일 이후여야 합니다.",
+          "tooLarge": "이미지가 너무 큽니다(최대 10MB).",
+          "invalidImage": "유효한 이미지 파일이 아닙니다.",
+          "processingFailed": "이 이미지를 처리할 수 없습니다. 다른 파일을 사용하거나 PNG 또는 JPEG로 다시 내보내 주세요.",
+          "storageFailed": "이미지를 저장소에 저장할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+          "saveFailed": "로고를 저장할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+          "empty": "이미지를 선택해 주세요.",
+          "notFound": "이 로고는 더 이상 존재하지 않습니다."
+        }
       }
     },
     "newsLanguages": {
@@ -4061,7 +4107,9 @@
         "fieldMatchScope": "팀이 다른 그룹의 팀과도 경기함 (같은 설정을 가진 다른 그룹의 경기 집계)",
         "fieldMatchScopeHint": "이 그룹에 배정된 팀만 표시되며, 이 스테이지에서 같은 설정을 가진 그룹에서 치른 해당 팀의 완료된 경기가 집계됩니다. 이 설정이 없는 그룹의 경기는 집계되지 않습니다. 저장 후 팀을 배정하세요. 라운드 로빈 전용.",
         "matchScopeNoTeams": "이 그룹에 배정된 팀이 아직 없어 표가 비어 있습니다. 먼저 팀을 배정하세요.",
-        "matchScopeSwitchWarning": "스테이지 범위로 전환하면 배정된 팀만 표시됩니다. 이 그룹에서 경기했지만 배정되지 않은 팀은 배정하기 전까지 표에서 사라집니다."
+        "matchScopeSwitchWarning": "스테이지 범위로 전환하면 배정된 팀만 표시됩니다. 이 그룹에서 경기했지만 배정되지 않은 팀은 배정하기 전까지 표에서 사라집니다.",
+        "fieldMatchWinPoints": "경기 승리당 포인트",
+        "fieldMatchWinPointsHint": "이 스테이지에서 이긴 경기마다 팀이 얻는 포인트이며 대회의 포인트 유형에 합산됩니다. 없으면 0을 입력하세요."
       },
       "bracketPage": {
         "title": "브래킷 관리",
@@ -5364,7 +5412,9 @@
           "fetch": "Leaguepedia를 읽을 수 없습니다. 나중에 다시 시도하세요."
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "포인트 유형 검색",
+      "fieldPointTypeNoResults": "포인트 유형을 찾을 수 없습니다"
     },
     "reports": {
       "title": "신고",
@@ -8249,7 +8299,8 @@
     "mapsPickRatesShowLess": "간단히 보기",
     "factOrganizer": "주최자",
     "vs": "vs",
-    "standingsGames": "게임"
+    "standingsGames": "게임",
+    "points": "포인트"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8929,5 +8980,15 @@
       "multikills_4k": "4K",
       "multikills_5k": "5K"
     }
+  },
+  "pointsPage": {
+    "eyebrow": "포인트",
+    "empty": "아직 포인트를 획득한 팀이 없습니다.",
+    "colRank": "순위",
+    "colTeam": "팀",
+    "colTotal": "합계",
+    "breakdownOpen": "{team}의 포인트 내역 보기",
+    "breakdownPlacement": "최종 결과",
+    "breakdownMatchWins": "경기 승리: {count} × {points}"
   }
 }

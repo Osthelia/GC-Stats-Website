@@ -3352,7 +3352,6 @@
       "searchSubmit": "Tìm kiếm",
       "heading": "Loại điểm",
       "columnName": "Tên",
-      "columnLabel": "Nhãn",
       "columnStartDate": "Ngày bắt đầu",
       "columnEndDate": "Ngày kết thúc",
       "columnStatus": "Trạng thái",
@@ -3368,8 +3367,7 @@
       "editTitle": "Sửa loại điểm",
       "editDescription": "Một giải đấu có thể được gắn vào loại điểm này khi nó nằm trong thời hạn hiệu lực.",
       "fieldName": "Tên",
-      "fieldNameHint": "Định danh nội bộ, ví dụ \"Cash Cup Points\" (dùng lại cho các dòng theo năm của cùng một hệ thống điểm).",
-      "fieldLabel": "Nhãn",
+      "fieldNameHint": "Hiển thị công khai, ví dụ \"Cash Cup Points\" (dùng lại mỗi năm cho cùng một hệ thống điểm).",
       "fieldStartDate": "Ngày bắt đầu",
       "fieldEndDate": "Ngày kết thúc",
       "cancel": "Hủy",
@@ -3386,6 +3384,54 @@
         "beforeStart": "Ngày kết thúc phải bằng hoặc sau ngày bắt đầu.",
         "overlapping": "Một loại điểm khác có tên này đã bao phủ khoảng ngày này.",
         "notFound": "Không tìm thấy loại điểm."
+      },
+      "logo": {
+        "sectionLogo": "Logo",
+        "logoNoneYet": "Chưa có logo.",
+        "logoHistoryEmpty": "Chưa có lịch sử logo.",
+        "logoHistoryHidden": "Đã ẩn",
+        "logoUploadButton": "Tải lên logo",
+        "logoUploadDialogTitle": "Tải lên logo",
+        "logoUploadDialogDescription": "Được lưu dưới dạng WebP (kích thước đầy đủ + ảnh thu nhỏ 200×200). Để trống \"Đến\" để đặt làm logo hiện tại.",
+        "logoUploadFileLabel": "Hình ảnh",
+        "logoUploadThemeLabel": "Giao diện",
+        "logoUploadThemeNone": "(Giao diện trung lập)",
+        "logoUploadThemeLight": "Sáng",
+        "logoUploadThemeDark": "Tối",
+        "logoUploadFromLabel": "Từ",
+        "logoUploadUntilLabel": "Đến",
+        "logoUploadUntilHint": "Để trống cho logo hiện tại.",
+        "logoUploadCancel": "Hủy",
+        "logoUploadSubmit": "Tải lên",
+        "logoUploadSubmitting": "Đang tải lên…",
+        "logoUploadSuccess": "Đã tải lên logo.",
+        "logoEditButton": "Sửa",
+        "logoEditDialogTitle": "Sửa logo",
+        "logoEditDialogDescription": "Đổi giao diện/ngày, hoặc thay hình ảnh (tùy chọn): URL vẫn giữ nguyên.",
+        "logoEditFileLabel": "Thay hình ảnh (tùy chọn)",
+        "logoEditSubmit": "Lưu",
+        "logoEditSuccess": "Đã cập nhật logo.",
+        "logoDeleteButton": "Xóa",
+        "logoDeleteConfirm": "Xóa vĩnh viễn logo này? Không thể hoàn tác.",
+        "logoDeleteSuccess": "Đã xóa logo.",
+        "logoDeleteError": {
+          "notFound": "Logo này không còn tồn tại."
+        },
+        "cancel": "Hủy",
+        "confirmTitle": "Xác nhận xóa",
+        "error": {
+          "required": "Trường này là bắt buộc.",
+          "invalid": "Giá trị không hợp lệ.",
+          "invalidDate": "Ngày không hợp lệ.",
+          "beforeStart": "Phải sau ngày bắt đầu.",
+          "tooLarge": "Hình ảnh quá lớn (tối đa 10 MB).",
+          "invalidImage": "Tệp này không phải là hình ảnh hợp lệ.",
+          "processingFailed": "Không thể xử lý hình ảnh này. Hãy thử tệp khác hoặc xuất lại dưới dạng PNG hoặc JPEG.",
+          "storageFailed": "Không thể lưu hình ảnh vào bộ nhớ. Hãy thử lại sau một lát.",
+          "saveFailed": "Không thể lưu logo. Hãy thử lại sau một lát.",
+          "empty": "Vui lòng chọn một hình ảnh.",
+          "notFound": "Logo này không còn tồn tại."
+        }
       }
     },
     "newsLanguages": {
@@ -4073,7 +4119,9 @@
         "fieldMatchScope": "Các đội cũng đấu với đội của bảng khác (tính các trận của những bảng khác có cùng cài đặt này)",
         "fieldMatchScopeHint": "Chỉ các đội được ghim vào bảng này được liệt kê, và các trận đã hoàn thành của họ được tính ở mọi bảng trong giai đoạn này cũng có cài đặt này. Các trận ở bảng không có cài đặt này không được tính. Hãy ghim các đội sau khi lưu. Chỉ áp dụng cho vòng tròn.",
         "matchScopeNoTeams": "Chưa có đội nào được ghim vào bảng này nên bảng xếp hạng đang trống. Hãy gán đội cho bảng trước.",
-        "matchScopeSwitchWarning": "Chuyển sang phạm vi giai đoạn sẽ chỉ liệt kê các đội đã ghim. Những đội đã thi đấu trong bảng này nhưng chưa được ghim sẽ biến mất khỏi bảng xếp hạng cho đến khi bạn ghim họ."
+        "matchScopeSwitchWarning": "Chuyển sang phạm vi giai đoạn sẽ chỉ liệt kê các đội đã ghim. Những đội đã thi đấu trong bảng này nhưng chưa được ghim sẽ biến mất khỏi bảng xếp hạng cho đến khi bạn ghim họ.",
+        "fieldMatchWinPoints": "Điểm cho mỗi trận thắng",
+        "fieldMatchWinPointsHint": "Điểm đội nhận được cho mỗi trận thắng trong stage này, được tính vào loại điểm của giải đấu. Nhập 0 nếu không có."
       },
       "bracketPage": {
         "title": "Quản lý nhánh đấu",
@@ -5372,7 +5420,9 @@
           "fetch": "Không thể đọc Leaguepedia. Hãy thử lại sau."
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "Tìm loại điểm",
+      "fieldPointTypeNoResults": "Không tìm thấy loại điểm"
     },
     "reports": {
       "title": "Báo cáo",
@@ -8257,7 +8307,8 @@
     "mapsPickRatesShowLess": "Hiện ít hơn",
     "factOrganizer": "Đơn vị tổ chức",
     "vs": "vs",
-    "standingsGames": "Ván"
+    "standingsGames": "Ván",
+    "points": "Điểm"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8937,5 +8988,15 @@
     "lol": "League of Legends",
     "notPublicBadge": "Chưa công khai",
     "previewBanner": "{game} chưa công khai. Chỉ quản trị viên mới xem được trang này."
+  },
+  "pointsPage": {
+    "eyebrow": "Điểm",
+    "empty": "Chưa có đội nào giành được điểm.",
+    "colRank": "Hạng",
+    "colTeam": "Đội",
+    "colTotal": "Tổng",
+    "breakdownOpen": "Xem chi tiết điểm của {team}",
+    "breakdownPlacement": "Kết quả cuối cùng",
+    "breakdownMatchWins": "Trận thắng: {count} × {points}"
   }
 }

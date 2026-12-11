@@ -22,7 +22,7 @@ import type { AdminStageRow } from "@/lib/admin-tournament-detail";
 import type { StageStatus } from "@/lib/stage-status";
 import { useGame } from "@/lib/use-game";
 
-type FormState = { name: string; sequenceOrder: string; status: StageStatus; startDate: string; endDate: string; liquipediaLink: string };
+type FormState = { name: string; sequenceOrder: string; status: StageStatus; startDate: string; endDate: string; liquipediaLink: string; matchWinPoints: string };
 
 export function StageDialog({
   tournamentId,
@@ -49,6 +49,7 @@ export function StageDialog({
     startDate: "",
     endDate: "",
     liquipediaLink: "",
+    matchWinPoints: "0",
   });
 
   useEffect(() => {
@@ -62,8 +63,9 @@ export function StageDialog({
               startDate: stage.startDate ?? "",
               endDate: stage.endDate ?? "",
               liquipediaLink: stage.liquipediaLink ?? "",
+              matchWinPoints: String(stage.matchWinPoints),
             }
-          : { name: "", sequenceOrder: String(nextSequenceOrder), status: "pending", startDate: "", endDate: "", liquipediaLink: "" },
+          : { name: "", sequenceOrder: String(nextSequenceOrder), status: "pending", startDate: "", endDate: "", liquipediaLink: "", matchWinPoints: "0" },
       );
       setFieldErrors({});
     }
@@ -78,6 +80,7 @@ export function StageDialog({
       startDate: form.startDate || null,
       endDate: form.endDate || null,
       liquipediaLink: form.liquipediaLink,
+      matchWinPoints: form.matchWinPoints.trim() === "" ? null : Number(form.matchWinPoints),
     };
     startTransition(async () => {
       const result = stage ? await updateStage(game, stage.id, tournamentId, input) : await createStage(game, tournamentId, input);
@@ -138,6 +141,17 @@ export function StageDialog({
               />
             </FormField>
           </div>
+          <FormField label={t("fieldMatchWinPoints")} htmlFor="stg-match-win-points" required error={err("matchWinPoints")} hint={t("fieldMatchWinPointsHint")}>
+            <Input
+              id="stg-match-win-points"
+              type="number"
+              min={0}
+              step={1}
+              value={form.matchWinPoints}
+              onChange={(e) => setForm((p) => ({ ...p, matchWinPoints: e.target.value }))}
+              aria-invalid={!!fieldErrors.matchWinPoints}
+            />
+          </FormField>
           <FormField label={t("fieldLiquipedia")} htmlFor="stg-liquipedia" error={err("liquipediaLink")}>
             <Input
               id="stg-liquipedia"

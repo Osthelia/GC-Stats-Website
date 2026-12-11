@@ -18,9 +18,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { AdminSortableTh } from "@/components/admin/admin-sortable-th";
 import { AdminPagination } from "@/components/admin/admin-pagination";
 import { PointTypeDialog } from "@/components/admin/point-type-dialog";
+import { PointAdjustmentsDialog } from "@/components/admin/point-adjustments-dialog";
 import { deletePointType } from "@/actions/admin-point-types";
 import { cn } from "@/lib/utils";
 import type { AdminPointTypeRow, SortDirection } from "@/lib/admin-point-types";
+import type { AdminLogoEntry } from "@/lib/admin-logos";
+import { AdminEntityLogo } from "@/components/admin/admin-entity-logo";
 import { useGame } from "@/lib/use-game";
 
 type PointTypeValidity = "active" | "upcoming" | "expired";
@@ -41,11 +44,16 @@ function pointTypeValidity(pointType: AdminPointTypeRow): PointTypeValidity {
 
 export function PointTypesPanel({
   pointTypes,
+  logos,
+  logoUrls,
   canManage,
   sortable,
   pagination,
 }: {
   pointTypes: AdminPointTypeRow[];
+  logos: Record<number, AdminLogoEntry[]>;
+  /** Current thumbnail of each point type, resolved on the server. */
+  logoUrls: Record<number, string | null>;
   canManage: boolean;
   sortable: { pathname: string; sort: string; direction: SortDirection; query: Record<string, string> };
   pagination: { page: number; totalPages: number; total: number };
@@ -57,6 +65,7 @@ export function PointTypesPanel({
   const validityLabels: Record<PointTypeValidity, string> = { active: t("statusActive"), upcoming: t("statusUpcoming"), expired: t("statusExpired") };
   const [editing, setEditing] = useState<AdminPointTypeRow | null>(null);
   const [creating, setCreating] = useState(false);
+  const [adjusting, setAdjusting] = useState<AdminPointTypeRow | null>(null);
   const [isPending, startTransition] = useTransition();
 
   // Calendar dates (no time component, no timezone) — mirrors finance-ledger.tsx,
@@ -98,14 +107,6 @@ export function PointTypesPanel({
               />
               <AdminSortableTh
                 pathname={sortable.pathname}
-                col="label"
-                label={t("columnLabel")}
-                currentSort={sortable.sort}
-                currentDirection={sortable.direction}
-                query={sortable.query}
-              />
-              <AdminSortableTh
-                pathname={sortable.pathname}
                 col="startDate"
                 label={t("columnStartDate")}
                 currentSort={sortable.sort}
@@ -127,7 +128,7 @@ export function PointTypesPanel({
           <TableBody>
             {pointTypes.length === 0 && (
               <TableRow>
-                <TableCell colSpan={6} className="py-8 text-center text-sm text-muted-foreground">
+                <TableCell colSpan={5} className="py-8 text-center text-sm text-muted-foreground">
                   {t("empty")}
                 </TableCell>
               </TableRow>
@@ -136,8 +137,12 @@ export function PointTypesPanel({
               const validity = pointTypeValidity(pointType);
               return (
                 <TableRow key={pointType.id}>
-                  <TableCell className="font-medium">{pointType.name}</TableCell>
-                  <TableCell>{pointType.label}</TableCell>
+                  <TableCell className="font-medium">
+                    <div className="flex items-center gap-2">
+                      <AdminEntityLogo src={logoUrls[pointType.id] ?? null} alt={pointType.name} sizeClassName="size-7" />
+                      {pointType.name}
+                    </div>
+                  </TableCell>
                   <TableCell>{formatDate(pointType.startDate)}</TableCell>
                   <TableCell>{formatDate(pointType.endDate)}</TableCell>
                   <TableCell>
@@ -146,22 +151,27 @@ export function PointTypesPanel({
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    {canManage && (
-                      <div className="flex justify-end gap-2">
-                        <Button variant="outline" size="sm" onClick={() => setEditing(pointType)}>
-                          {t("editButton")}
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          disabled={isPending}
-                          onClick={() => handleDelete(pointType)}
-                          className="text-destructive hover:text-destructive"
-                        >
-                          {t("deleteButton")}
-                        </Button>
-                      </div>
-                    )}
+                    <div className="flex justify-end gap-2">
+                      <Button variant="outline" size="sm" onClick={() => setAdjusting(pointType)}>
+                        {t("adjustmentsButton")}
+                      </Button>
+                      {canManage && (
+                        <>
+                          <Button variant="outline" size="sm" onClick={() => setEditing(pointType)}>
+                            {t("editButton")}
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={isPending}
+                            onClick={() => handleDelete(pointType)}
+                            className="text-destructive hover:text-destructive"
+                          >
+                            {t("deleteButton")}
+                          </Button>
+                        </>
+                      )}
+                    </div>
                   </TableCell>
                 </TableRow>
               );
@@ -179,7 +189,13 @@ export function PointTypesPanel({
         label={`${pagination.total}`}
       />
 
-      <PointTypeDialog pointType={editing} open={editing !== null} onOpenChange={(open) => !open && setEditing(null)} />
+      <PointTypeDialog
+        pointType={editing}
+        logoEntries={editing ? logos[editing.id] : undefined}
+        open={editing !== null}
+        onOpenChange={(open) => !open && setEditing(null)}
+      />
+      <PointAdjustmentsDialog pointType={adjusting} open={adjusting !== null} onOpenChange={(open) => !open && setAdjusting(null)} canManage={canManage} />
       <PointTypeDialog pointType={null} open={creating} onOpenChange={setCreating} />
     </div>
   );

@@ -3355,7 +3355,6 @@
       "searchSubmit": "Suchen",
       "heading": "Punktetypen",
       "columnName": "Name",
-      "columnLabel": "Bezeichnung",
       "columnStartDate": "Startdatum",
       "columnEndDate": "Enddatum",
       "columnStatus": "Status",
@@ -3371,8 +3370,7 @@
       "editTitle": "Punktetyp bearbeiten",
       "editDescription": "Ein Turnier kann an diesen Punktetyp gebunden werden, solange es innerhalb seines Gültigkeitszeitraums liegt.",
       "fieldName": "Name",
-      "fieldNameHint": "Interne Kennung, z. B. \"Cash Cup Points\" (wiederverwendet über die jährlichen Einträge desselben Punktesystems).",
-      "fieldLabel": "Bezeichnung",
+      "fieldNameHint": "Öffentlich sichtbar, z. B. \"Cash Cup Points\" (wird jedes Jahr für dasselbe Punktesystem wiederverwendet).",
       "fieldStartDate": "Startdatum",
       "fieldEndDate": "Enddatum",
       "cancel": "Abbrechen",
@@ -3389,6 +3387,54 @@
         "beforeStart": "Das Enddatum muss am oder nach dem Startdatum liegen.",
         "overlapping": "Ein anderer Punktetyp mit diesem Namen deckt diesen Zeitraum bereits ab.",
         "notFound": "Punktetyp nicht gefunden."
+      },
+      "logo": {
+        "sectionLogo": "Logo",
+        "logoNoneYet": "Noch kein Logo.",
+        "logoHistoryEmpty": "Keine Logo Historie.",
+        "logoHistoryHidden": "Ausgeblendet",
+        "logoUploadButton": "Logo hochladen",
+        "logoUploadDialogTitle": "Logo hochladen",
+        "logoUploadDialogDescription": "Wird als WebP gespeichert (volle Größe + 200×200 Vorschaubild). Lassen Sie \"Bis\" leer, um es zum aktuellen Logo zu machen.",
+        "logoUploadFileLabel": "Bild",
+        "logoUploadThemeLabel": "Thema",
+        "logoUploadThemeNone": "(Neutrales Thema)",
+        "logoUploadThemeLight": "Hell",
+        "logoUploadThemeDark": "Dunkel",
+        "logoUploadFromLabel": "Von",
+        "logoUploadUntilLabel": "Bis",
+        "logoUploadUntilHint": "Leer lassen für das aktuelle Logo.",
+        "logoUploadCancel": "Abbrechen",
+        "logoUploadSubmit": "Hochladen",
+        "logoUploadSubmitting": "Wird hochgeladen…",
+        "logoUploadSuccess": "Logo hochgeladen.",
+        "logoEditButton": "Bearbeiten",
+        "logoEditDialogTitle": "Logo bearbeiten",
+        "logoEditDialogDescription": "Thema/Daten ändern oder das Bild ersetzen (optional): die URL bleibt gleich.",
+        "logoEditFileLabel": "Bild ersetzen (optional)",
+        "logoEditSubmit": "Speichern",
+        "logoEditSuccess": "Logo aktualisiert.",
+        "logoDeleteButton": "Löschen",
+        "logoDeleteConfirm": "Dieses Logo endgültig löschen? Dies kann nicht rückgängig gemacht werden.",
+        "logoDeleteSuccess": "Logo gelöscht.",
+        "logoDeleteError": {
+          "notFound": "Dieses Logo existiert nicht mehr."
+        },
+        "cancel": "Abbrechen",
+        "confirmTitle": "Löschung bestätigen",
+        "error": {
+          "required": "Dieses Feld ist erforderlich.",
+          "invalid": "Ungültiger Wert.",
+          "invalidDate": "Ungültiges Datum.",
+          "beforeStart": "Muss nach dem Startdatum liegen.",
+          "tooLarge": "Bild zu groß (max. 10 MB).",
+          "invalidImage": "Diese Datei ist kein gültiges Bild.",
+          "processingFailed": "Dieses Bild konnte nicht verarbeitet werden. Versuche eine andere Datei oder exportiere es erneut als PNG oder JPEG.",
+          "storageFailed": "Das Bild konnte nicht im Speicher abgelegt werden. Versuche es gleich noch einmal.",
+          "saveFailed": "Das Logo konnte nicht gespeichert werden. Versuche es gleich noch einmal.",
+          "empty": "Bitte wählen Sie ein Bild aus.",
+          "notFound": "Dieses Logo existiert nicht mehr."
+        }
       }
     },
     "newsLanguages": {
@@ -4072,7 +4118,9 @@
         "fieldMatchScope": "Teams spielen auch gegen Teams anderer Gruppen (Spiele der anderen Gruppen mit dieser Einstellung zählen)",
         "fieldMatchScopeHint": "Es werden nur die dieser Gruppe zugewiesenen Teams gelistet; ihre abgeschlossenen Spiele zählen in jeder Gruppe dieser Phase, die diese Einstellung ebenfalls hat. Spiele in Gruppen ohne sie zählen nicht. Teams nach dem Speichern zuweisen. Nur Round Robin.",
         "matchScopeNoTeams": "Dieser Gruppe sind noch keine Teams zugewiesen, daher ist die Tabelle leer. Weise ihr zuerst Teams zu.",
-        "matchScopeSwitchWarning": "Beim Wechsel auf Phasen-Umfang werden nur die zugewiesenen Teams gelistet. Teams, die in dieser Gruppe gespielt haben, aber nicht zugewiesen sind, verschwinden aus der Tabelle, bis du sie zuweist."
+        "matchScopeSwitchWarning": "Beim Wechsel auf Phasen-Umfang werden nur die zugewiesenen Teams gelistet. Teams, die in dieser Gruppe gespielt haben, aber nicht zugewiesen sind, verschwinden aus der Tabelle, bis du sie zuweist.",
+        "fieldMatchWinPoints": "Punkte pro Matchsieg",
+        "fieldMatchWinPointsHint": "Punkte, die ein Team für jedes in diesem Stage gewonnene Match erhält, gezählt im Punktetyp des Turniers. 0 für keine."
       },
       "bracketPage": {
         "title": "Bracket Verwaltung",
@@ -5375,7 +5423,9 @@
           "fetch": "Leaguepedia konnte nicht gelesen werden. Versuche es später erneut."
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "Punktetyp suchen",
+      "fieldPointTypeNoResults": "Kein Punktetyp gefunden"
     },
     "reports": {
       "title": "Meldungen",
@@ -8260,7 +8310,8 @@
     "mapsPickRatesShowLess": "Weniger anzeigen",
     "factOrganizer": "Veranstalter",
     "vs": "gegen",
-    "standingsGames": "Spiele"
+    "standingsGames": "Spiele",
+    "points": "Punkte"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8940,5 +8991,15 @@
       "multikills_4k": "4K",
       "multikills_5k": "5K"
     }
+  },
+  "pointsPage": {
+    "eyebrow": "Punkte",
+    "empty": "Noch kein Team hat Punkte erhalten.",
+    "colRank": "Rang",
+    "colTeam": "Team",
+    "colTotal": "Gesamt",
+    "breakdownOpen": "Punkteaufschlüsselung von {team} anzeigen",
+    "breakdownPlacement": "Endergebnis",
+    "breakdownMatchWins": "Matchsiege: {count} × {points}"
   }
 }

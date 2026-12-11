@@ -3356,7 +3356,6 @@
       "searchSubmit": "Rechercher",
       "heading": "Types de points",
       "columnName": "Nom",
-      "columnLabel": "Libellé",
       "columnStartDate": "Date de début",
       "columnEndDate": "Date de fin",
       "columnStatus": "Statut",
@@ -3372,8 +3371,7 @@
       "editTitle": "Modifier le type de points",
       "editDescription": "Un tournoi peut être lié à ce type de points tant qu'il est dans sa période de validité.",
       "fieldName": "Nom",
-      "fieldNameHint": "Identifiant interne, ex. « Cash Cup Points » (réutilisé sur les lignes annuelles d'un même système de points).",
-      "fieldLabel": "Libellé",
+      "fieldNameHint": "Affiché publiquement, ex. \"Cash Cup Points\" (réutilisé d'une année à l'autre pour le même système de points).",
       "fieldStartDate": "Date de début",
       "fieldEndDate": "Date de fin",
       "cancel": "Annuler",
@@ -3385,11 +3383,107 @@
       "deleteConfirm": "Supprimer définitivement le type de points « {name} » ? Les tournois qui y sont liés seront déliés, et ses entrées de points seront supprimées. Action irréversible.",
       "error": {
         "required": "Ce champ est requis.",
-        "tooLong": "Trop long.",
         "invalid": "Date invalide.",
         "beforeStart": "La date de fin doit être postérieure ou égale à la date de début.",
         "overlapping": "Un autre type de points avec ce nom couvre déjà cette période.",
-        "notFound": "Type de points introuvable."
+        "notFound": "Type de points introuvable.",
+        "tooLong": "Trop long."
+      },
+      "logo": {
+        "sectionLogo": "Logo",
+        "logoNoneYet": "Aucun logo pour l'instant.",
+        "logoHistoryEmpty": "Aucun historique de logo.",
+        "logoHistoryHidden": "Masqué",
+        "logoUploadButton": "Importer un logo",
+        "logoUploadDialogTitle": "Importer un logo",
+        "logoUploadDialogDescription": "Stocké en WebP (taille réelle + miniature 200×200). Laisser \"Jusqu'au\" vide pour en faire le logo actuel.",
+        "logoUploadFileLabel": "Image",
+        "logoUploadThemeLabel": "Thème",
+        "logoUploadThemeNone": "(Thème neutre)",
+        "logoUploadThemeLight": "Clair",
+        "logoUploadThemeDark": "Sombre",
+        "logoUploadFromLabel": "Depuis le",
+        "logoUploadUntilLabel": "Jusqu'au",
+        "logoUploadUntilHint": "Laisser vide pour le logo actuel.",
+        "logoUploadCancel": "Annuler",
+        "logoUploadSubmit": "Importer",
+        "logoUploadSubmitting": "Import en cours…",
+        "logoUploadSuccess": "Logo importé.",
+        "logoEditButton": "Modifier",
+        "logoEditDialogTitle": "Modifier le logo",
+        "logoEditDialogDescription": "Changer le thème/les dates, ou remplacer l'image (optionnel) : l'URL reste la même.",
+        "logoEditFileLabel": "Remplacer l'image (optionnel)",
+        "logoEditSubmit": "Enregistrer",
+        "logoEditSuccess": "Logo mis à jour.",
+        "logoDeleteButton": "Supprimer",
+        "logoDeleteConfirm": "Supprimer définitivement ce logo ? Cette action est irréversible.",
+        "logoDeleteSuccess": "Logo supprimé.",
+        "logoDeleteError": {
+          "notFound": "Ce logo n'existe plus."
+        },
+        "cancel": "Annuler",
+        "confirmTitle": "Confirmer la suppression",
+        "error": {
+          "required": "Ce champ est requis.",
+          "invalid": "Valeur invalide.",
+          "invalidDate": "Date invalide.",
+          "beforeStart": "Doit être après la date de début.",
+          "tooLarge": "Image trop volumineuse (10 Mo max).",
+          "invalidImage": "Ce fichier n'est pas une image valide.",
+          "processingFailed": "Cette image n'a pas pu être traitée. Essaie un autre fichier ou réexporte-la en PNG ou JPEG.",
+          "storageFailed": "L'image n'a pas pu être enregistrée sur le stockage. Réessaie dans un instant.",
+          "saveFailed": "Le logo n'a pas pu être enregistré. Réessaie dans un instant.",
+          "empty": "Merci de choisir une image.",
+          "notFound": "Type de points introuvable."
+        }
+      },
+      "adjustmentsButton": "Ajustements",
+      "adjustments": {
+        "title": "Points manuels : {name}",
+        "description": "Ajoutez ou retirez des points à une équipe. La catégorie est la colonne du classement où les points apparaissent, et la raison est affichée publiquement.",
+        "columnTeam": "Équipe",
+        "columnCategory": "Catégorie",
+        "columnPoints": "Points",
+        "columnReason": "Raison",
+        "columnDate": "Date",
+        "loading": "Chargement…",
+        "empty": "Aucun point manuel pour le moment.",
+        "editButton": "Modifier",
+        "deleteButton": "Supprimer",
+        "createTitle": "Ajouter des points manuels",
+        "editTitle": "Modifier des points manuels",
+        "fieldTeam": "Équipe",
+        "fieldTeamPlaceholder": "Choisir une équipe",
+        "fieldTeamSearchPlaceholder": "Rechercher une équipe…",
+        "fieldTeamNoResults": "Aucune équipe trouvée.",
+        "fieldType": "Type",
+        "typeAdd": "Ajout",
+        "typeRemove": "Retrait",
+        "fieldPoints": "Points",
+        "fieldCategory": "Catégorie",
+        "fieldCategoryHint": "Texte libre. Les points d'une même catégorie sont regroupés dans une colonne du classement public.",
+        "fieldDate": "Date",
+        "fieldReason": "Raison",
+        "fieldReasonHint": "Affichée publiquement au survol des points ou dans le détail de l'équipe.",
+        "add": "Ajouter",
+        "save": "Enregistrer",
+        "saving": "Enregistrement…",
+        "cancelEdit": "Annuler la modification",
+        "close": "Fermer",
+        "createSuccess": "Points manuels ajoutés.",
+        "updateSuccess": "Points manuels modifiés.",
+        "deleteSuccess": "Points manuels supprimés.",
+        "deleteConfirm": "Supprimer ces points manuels de {team} ?",
+        "error": {
+          "required": "Ce champ est obligatoire.",
+          "invalid": "Date invalide.",
+          "tooLong": "Trop long.",
+          "notInteger": "Doit être un nombre entier.",
+          "zero": "Ne doit pas être égal à zéro.",
+          "tooLarge": "Trop grand.",
+          "teamNotFound": "Équipe introuvable.",
+          "notFound": "Points manuels introuvables."
+        }
       }
     },
     "newsLanguages": {
@@ -3714,6 +3808,8 @@
       "fieldStatus": "Statut",
       "fieldPointType": "Type de points",
       "fieldPointTypeNone": "Aucun",
+      "fieldPointTypeSearch": "Rechercher un type de points",
+      "fieldPointTypeNoResults": "Aucun type de points trouvé",
       "fieldActive": "Tournoi actif",
       "fieldOfficial": "Tournoi officiel",
       "officialHint": "Événement du circuit officiel. Les abonnés aux webhooks peuvent filtrer les tournois officiels et non officiels.",
@@ -4077,7 +4173,9 @@
         "fieldMatchScope": "Les équipes jouent aussi contre celles d'autres groupes (compter les matchs des autres groupes avec ce réglage)",
         "fieldMatchScopeHint": "Seules les équipes assignées à ce groupe sont listées, et leurs matchs terminés comptent dans chaque groupe de cette phase qui a aussi ce réglage. Les matchs des groupes sans ce réglage ne comptent pas. Assignez les équipes après l'enregistrement. Round robin uniquement.",
         "matchScopeNoTeams": "Aucune équipe n'est encore assignée à ce groupe, son classement est donc vide. Assignez-lui d'abord des équipes.",
-        "matchScopeSwitchWarning": "Passer à la portée de la phase ne liste que les équipes assignées. Les équipes qui ont joué dans ce groupe sans être assignées disparaîtront de son classement tant que vous ne les assignez pas."
+        "matchScopeSwitchWarning": "Passer à la portée de la phase ne liste que les équipes assignées. Les équipes qui ont joué dans ce groupe sans être assignées disparaîtront de son classement tant que vous ne les assignez pas.",
+        "fieldMatchWinPoints": "Points par victoire de match",
+        "fieldMatchWinPointsHint": "Points gagnés par une équipe pour chaque match remporté dans ce stage, comptés dans le type de points du tournoi. Mettre 0 pour aucun."
       },
       "bracketPage": {
         "title": "Gestion du bracket",
@@ -8261,7 +8359,8 @@
     "mapsPickRatesShowLess": "Réduire",
     "factOrganizer": "Organisateur",
     "vs": "vs",
-    "standingsGames": "Parties"
+    "standingsGames": "Parties",
+    "points": "Points"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8941,5 +9040,15 @@
       "multikills_4k": "4K",
       "multikills_5k": "5K"
     }
+  },
+  "pointsPage": {
+    "eyebrow": "Points",
+    "empty": "Aucune équipe n'a encore gagné de points.",
+    "colRank": "Rang",
+    "colTeam": "Équipe",
+    "colTotal": "Total",
+    "breakdownOpen": "Voir le détail des points de {team}",
+    "breakdownPlacement": "Résultat final",
+    "breakdownMatchWins": "Victoires de match : {count} × {points}"
   }
 }

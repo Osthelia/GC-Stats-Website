@@ -3340,7 +3340,6 @@
       "searchSubmit": "ค้นหา",
       "heading": "ประเภทคะแนน",
       "columnName": "ชื่อ",
-      "columnLabel": "ป้ายกำกับ",
       "columnStartDate": "วันเริ่มต้น",
       "columnEndDate": "วันสิ้นสุด",
       "columnStatus": "สถานะ",
@@ -3356,8 +3355,7 @@
       "editTitle": "แก้ไขประเภทคะแนน",
       "editDescription": "ทัวร์นาเมนต์สามารถผูกกับประเภทคะแนนนี้ได้ตราบเท่าที่อยู่ในช่วงเวลาที่มีผล",
       "fieldName": "ชื่อ",
-      "fieldNameHint": "รหัสภายใน เช่น \"Cash Cup Points\" (ใช้ซ้ำในแถวรายปีของระบบคะแนนเดียวกัน)",
-      "fieldLabel": "ป้ายกำกับ",
+      "fieldNameHint": "แสดงต่อสาธารณะ เช่น \"Cash Cup Points\" (ใช้ซ้ำทุกปีสำหรับระบบแต้มเดียวกัน)",
       "fieldStartDate": "วันเริ่มต้น",
       "fieldEndDate": "วันสิ้นสุด",
       "cancel": "ยกเลิก",
@@ -3374,6 +3372,54 @@
         "beforeStart": "วันสิ้นสุดต้องตรงหรือหลังวันเริ่มต้น",
         "overlapping": "มีประเภทคะแนนอื่นชื่อนี้ครอบคลุมช่วงวันที่นี้อยู่แล้ว",
         "notFound": "ไม่พบประเภทคะแนน"
+      },
+      "logo": {
+        "sectionLogo": "โลโก้",
+        "logoNoneYet": "ยังไม่มีโลโก้",
+        "logoHistoryEmpty": "ไม่มีประวัติโลโก้",
+        "logoHistoryHidden": "ซ่อนอยู่",
+        "logoUploadButton": "อัปโหลดโลโก้",
+        "logoUploadDialogTitle": "อัปโหลดโลโก้",
+        "logoUploadDialogDescription": "จัดเก็บเป็น WebP (ขนาดเต็ม + ภาพย่อ 200×200) เว้นช่อง \"จนถึง\" ว่างไว้เพื่อให้เป็นโลโก้ปัจจุบัน",
+        "logoUploadFileLabel": "รูปภาพ",
+        "logoUploadThemeLabel": "ธีม",
+        "logoUploadThemeNone": "(ธีมกลาง)",
+        "logoUploadThemeLight": "สว่าง",
+        "logoUploadThemeDark": "มืด",
+        "logoUploadFromLabel": "ตั้งแต่",
+        "logoUploadUntilLabel": "จนถึง",
+        "logoUploadUntilHint": "เว้นว่างไว้สำหรับโลโก้ปัจจุบัน",
+        "logoUploadCancel": "ยกเลิก",
+        "logoUploadSubmit": "อัปโหลด",
+        "logoUploadSubmitting": "กำลังอัปโหลด…",
+        "logoUploadSuccess": "อัปโหลดโลโก้แล้ว",
+        "logoEditButton": "แก้ไข",
+        "logoEditDialogTitle": "แก้ไขโลโก้",
+        "logoEditDialogDescription": "เปลี่ยนธีม/วันที่ หรือแทนที่รูปภาพ: URL ยังคงเดิม",
+        "logoEditFileLabel": "แทนที่รูปภาพ",
+        "logoEditSubmit": "บันทึก",
+        "logoEditSuccess": "อัปเดตโลโก้แล้ว",
+        "logoDeleteButton": "ลบ",
+        "logoDeleteConfirm": "ลบโลโก้นี้อย่างถาวรใช่ไหม? ไม่สามารถย้อนกลับได้",
+        "logoDeleteSuccess": "ลบโลโก้แล้ว",
+        "logoDeleteError": {
+          "notFound": "โลโก้นี้ไม่มีอยู่แล้ว"
+        },
+        "cancel": "ยกเลิก",
+        "confirmTitle": "ยืนยันการลบ",
+        "error": {
+          "required": "จำเป็นต้องกรอกช่องนี้",
+          "invalid": "ค่าไม่ถูกต้อง",
+          "invalidDate": "วันที่ไม่ถูกต้อง",
+          "beforeStart": "ต้องอยู่หลังวันเริ่มต้น",
+          "tooLarge": "รูปภาพใหญ่เกินไป (สูงสุด 10 MB)",
+          "invalidImage": "ไฟล์นี้ไม่ใช่รูปภาพที่ถูกต้อง",
+          "processingFailed": "ไม่สามารถประมวลผลรูปภาพนี้ได้ ลองใช้ไฟล์อื่นหรือส่งออกใหม่เป็น PNG หรือ JPEG",
+          "storageFailed": "ไม่สามารถบันทึกรูปภาพลงที่จัดเก็บได้ โปรดลองอีกครั้งในอีกสักครู่",
+          "saveFailed": "ไม่สามารถบันทึกโลโก้ได้ โปรดลองอีกครั้งในอีกสักครู่",
+          "empty": "กรุณาเลือกรูปภาพ",
+          "notFound": "โลโก้นี้ไม่มีอยู่แล้ว"
+        }
       }
     },
     "newsLanguages": {
@@ -4057,7 +4103,9 @@
         "fieldMatchScope": "ทีมแข่งกับทีมจากกลุ่มอื่นด้วย (นับแมตช์ของกลุ่มอื่นที่ใช้การตั้งค่านี้)",
         "fieldMatchScopeHint": "แสดงเฉพาะทีมที่กำหนดให้กลุ่มนี้ และนับแมตช์ที่จบแล้วของทีมเหล่านั้นในทุกกลุ่มของสเตจนี้ที่ใช้การตั้งค่านี้ด้วย แมตช์ในกลุ่มที่ไม่ได้ใช้การตั้งค่านี้จะไม่นับ กำหนดทีมหลังบันทึก ใช้ได้เฉพาะ round robin",
         "matchScopeNoTeams": "ยังไม่มีทีมที่กำหนดให้กลุ่มนี้ ตารางจึงว่างเปล่า โปรดกำหนดทีมก่อน",
-        "matchScopeSwitchWarning": "การเปลี่ยนเป็นขอบเขตทั้งสเตจจะแสดงเฉพาะทีมที่กำหนดไว้ ทีมที่เคยแข่งในกลุ่มนี้แต่ไม่ได้กำหนดจะหายจากตารางจนกว่าจะกำหนด"
+        "matchScopeSwitchWarning": "การเปลี่ยนเป็นขอบเขตทั้งสเตจจะแสดงเฉพาะทีมที่กำหนดไว้ ทีมที่เคยแข่งในกลุ่มนี้แต่ไม่ได้กำหนดจะหายจากตารางจนกว่าจะกำหนด",
+        "fieldMatchWinPoints": "แต้มต่อการชนะหนึ่งแมตช์",
+        "fieldMatchWinPointsHint": "แต้มที่ทีมได้รับต่อทุกแมตช์ที่ชนะในสเตจนี้ นับรวมในประเภทแต้มของทัวร์นาเมนต์ ใส่ 0 หากไม่ให้แต้ม"
       },
       "bracketPage": {
         "title": "จัดการสายการแข่งขัน",
@@ -5360,7 +5408,9 @@
           "fetch": "ไม่สามารถอ่าน Leaguepedia ได้ โปรดลองใหม่ภายหลัง"
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "ค้นหาประเภทแต้ม",
+      "fieldPointTypeNoResults": "ไม่พบประเภทแต้ม"
     },
     "reports": {
       "title": "การรายงาน",
@@ -8245,7 +8295,8 @@
     "mapsPickRatesShowLess": "แสดงน้อยลง",
     "factOrganizer": "ผู้จัด",
     "vs": "vs",
-    "standingsGames": "เกม"
+    "standingsGames": "เกม",
+    "points": "แต้ม"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8925,5 +8976,15 @@
       "multikills_4k": "4K",
       "multikills_5k": "5K"
     }
+  },
+  "pointsPage": {
+    "eyebrow": "แต้ม",
+    "empty": "ยังไม่มีทีมใดได้รับแต้ม",
+    "colRank": "อันดับ",
+    "colTeam": "ทีม",
+    "colTotal": "รวม",
+    "breakdownOpen": "ดูรายละเอียดแต้มของ {team}",
+    "breakdownPlacement": "ผลสุดท้าย",
+    "breakdownMatchWins": "ชนะแมตช์: {count} × {points}"
   }
 }

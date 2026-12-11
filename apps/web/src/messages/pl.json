@@ -3355,7 +3355,6 @@
       "searchSubmit": "Szukaj",
       "heading": "Rodzaje punktów",
       "columnName": "Nazwa",
-      "columnLabel": "Etykieta",
       "columnStartDate": "Data początkowa",
       "columnEndDate": "Data końcowa",
       "columnStatus": "Status",
@@ -3371,8 +3370,7 @@
       "editTitle": "Edytuj rodzaj punktów",
       "editDescription": "Turniej można powiązać z tym rodzajem punktów, dopóki mieści się w okresie jego ważności.",
       "fieldName": "Nazwa",
-      "fieldNameHint": "Wewnętrzny identyfikator, np. \"Cash Cup Points\" (używany ponownie w rocznych wierszach tego samego systemu punktowego).",
-      "fieldLabel": "Etykieta",
+      "fieldNameHint": "Wyświetlane publicznie, np. \"Cash Cup Points\" (używane ponownie co roku dla tego samego systemu punktów).",
       "fieldStartDate": "Data początkowa",
       "fieldEndDate": "Data końcowa",
       "cancel": "Anuluj",
@@ -3389,6 +3387,54 @@
         "beforeStart": "Data końcowa musi być taka sama lub późniejsza niż data początkowa.",
         "overlapping": "Inny rodzaj punktów o tej nazwie obejmuje już ten zakres dat.",
         "notFound": "Nie znaleziono rodzaju punktów."
+      },
+      "logo": {
+        "sectionLogo": "Logo",
+        "logoNoneYet": "Brak logo.",
+        "logoHistoryEmpty": "Brak historii logo.",
+        "logoHistoryHidden": "Ukryte",
+        "logoUploadButton": "Prześlij logo",
+        "logoUploadDialogTitle": "Prześlij logo",
+        "logoUploadDialogDescription": "Zapisywane jako WebP (pełny rozmiar + miniatura 200×200). Zostaw pole \"Do\" puste, aby ustawić je jako obecne logo.",
+        "logoUploadFileLabel": "Obraz",
+        "logoUploadThemeLabel": "Motyw",
+        "logoUploadThemeNone": "(Motyw neutralny)",
+        "logoUploadThemeLight": "Jasny",
+        "logoUploadThemeDark": "Ciemny",
+        "logoUploadFromLabel": "Od",
+        "logoUploadUntilLabel": "Do",
+        "logoUploadUntilHint": "Zostaw puste dla obecnego logo.",
+        "logoUploadCancel": "Anuluj",
+        "logoUploadSubmit": "Prześlij",
+        "logoUploadSubmitting": "Przesyłanie…",
+        "logoUploadSuccess": "Logo przesłane.",
+        "logoEditButton": "Edytuj",
+        "logoEditDialogTitle": "Edytuj logo",
+        "logoEditDialogDescription": "Zmień motyw/daty lub podmień obraz: URL pozostaje ten sam.",
+        "logoEditFileLabel": "Podmień obraz",
+        "logoEditSubmit": "Zapisz",
+        "logoEditSuccess": "Logo zaktualizowane.",
+        "logoDeleteButton": "Usuń",
+        "logoDeleteConfirm": "Trwale usunąć to logo? Tej operacji nie można cofnąć.",
+        "logoDeleteSuccess": "Logo usunięte.",
+        "logoDeleteError": {
+          "notFound": "To logo już nie istnieje."
+        },
+        "cancel": "Anuluj",
+        "confirmTitle": "Potwierdź usunięcie",
+        "error": {
+          "required": "To pole jest wymagane.",
+          "invalid": "Nieprawidłowa wartość.",
+          "invalidDate": "Nieprawidłowa data.",
+          "beforeStart": "Musi być późniejsza niż data początkowa.",
+          "tooLarge": "Obraz jest za duży (maksymalnie 10 MB).",
+          "invalidImage": "Ten plik nie jest prawidłowym obrazem.",
+          "processingFailed": "Nie udało się przetworzyć tego obrazu. Spróbuj innego pliku lub wyeksportuj go ponownie jako PNG albo JPEG.",
+          "storageFailed": "Nie udało się zapisać obrazu w magazynie. Spróbuj ponownie za chwilę.",
+          "saveFailed": "Nie udało się zapisać logo. Spróbuj ponownie za chwilę.",
+          "empty": "Wybierz obraz.",
+          "notFound": "To logo już nie istnieje."
+        }
       }
     },
     "newsLanguages": {
@@ -4072,7 +4118,9 @@
         "fieldMatchScope": "Drużyny grają też z drużynami z innych grup (liczą się mecze z innych grup z tym ustawieniem)",
         "fieldMatchScopeHint": "Wyświetlane są tylko drużyny przypisane do tej grupy, a ich zakończone mecze liczą się w każdej grupie tego etapu, która też ma to ustawienie. Mecze z grup bez niego się nie liczą. Przypisz drużyny po zapisaniu. Tylko round robin.",
         "matchScopeNoTeams": "Do tej grupy nie przypisano jeszcze drużyn, więc jej tabela jest pusta. Najpierw przypisz drużyny.",
-        "matchScopeSwitchWarning": "Przejście na zakres etapu wyświetla tylko przypisane drużyny. Drużyny, które grały w tej grupie, ale nie są przypisane, znikną z jej tabeli, dopóki ich nie przypiszesz."
+        "matchScopeSwitchWarning": "Przejście na zakres etapu wyświetla tylko przypisane drużyny. Drużyny, które grały w tej grupie, ale nie są przypisane, znikną z jej tabeli, dopóki ich nie przypiszesz.",
+        "fieldMatchWinPoints": "Punkty za wygrany mecz",
+        "fieldMatchWinPointsHint": "Punkty, które drużyna zdobywa za każdy wygrany mecz w tym stage'u, liczone w typie punktów turnieju. Wpisz 0, aby ich nie przyznawać."
       },
       "bracketPage": {
         "title": "Zarządzanie drabinką",
@@ -5375,7 +5423,9 @@
           "fetch": "Nie udało się odczytać Leaguepedia. Spróbuj ponownie później."
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "Szukaj typu punktów",
+      "fieldPointTypeNoResults": "Nie znaleziono typu punktów"
     },
     "reports": {
       "title": "Zgłoszenia",
@@ -8260,7 +8310,8 @@
     "mapsPickRatesShowLess": "Pokaż mniej",
     "factOrganizer": "Organizator",
     "vs": "vs",
-    "standingsGames": "Gry"
+    "standingsGames": "Gry",
+    "points": "Punkty"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8940,5 +8991,15 @@
       "multikills_4k": "4K",
       "multikills_5k": "5K"
     }
+  },
+  "pointsPage": {
+    "eyebrow": "Punkty",
+    "empty": "Żadna drużyna nie zdobyła jeszcze punktów.",
+    "colRank": "Miejsce",
+    "colTeam": "Drużyna",
+    "colTotal": "Razem",
+    "breakdownOpen": "Pokaż podział punktów drużyny {team}",
+    "breakdownPlacement": "Wynik końcowy",
+    "breakdownMatchWins": "Wygrane mecze: {count} × {points}"
   }
 }

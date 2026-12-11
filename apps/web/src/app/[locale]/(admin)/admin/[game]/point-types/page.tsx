@@ -13,10 +13,11 @@ import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
 import { PointTypesPanel } from "@/components/admin/point-types-panel";
 import { listAdminPointTypes, POINT_TYPES_PAGE_SIZE, type PointTypeSort, type SortDirection } from "@/lib/admin-point-types";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
+import { currentLogo, getEntityLogosBatch } from "@/lib/admin-logos";
 import type { AppLocale } from "@/i18n/routing";
 import { gameFromParams } from "@/lib/game";
 
-const SORT_VALUES: PointTypeSort[] = ["name", "label", "startDate", "endDate"];
+const SORT_VALUES: PointTypeSort[] = ["name", "startDate", "endDate"];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -43,6 +44,9 @@ export default async function AdminPointTypesPage({
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
 
   const { rows: pointTypes, total } = await listAdminPointTypes(game, { q, sort, direction, page });
+  const logoMap = await getEntityLogosBatch("point-type", pointTypes.map((p) => p.id), game);
+  const logos = Object.fromEntries(logoMap);
+  const logoUrls = Object.fromEntries(pointTypes.map((p) => [p.id, currentLogo(logoMap.get(p.id) ?? [])?.thumbnailUrl ?? null]));
   const totalPages = Math.max(1, Math.ceil(total / POINT_TYPES_PAGE_SIZE));
   const canManage = hasAccess(access, PERMISSIONS.pointTypesManage);
 
@@ -69,6 +73,8 @@ export default async function AdminPointTypesPage({
 
       <PointTypesPanel
         pointTypes={pointTypes}
+        logos={logos}
+        logoUrls={logoUrls}
         canManage={canManage}
         sortable={{ pathname: "/admin/point-types", sort, direction, query: { q, sort, direction } }}
         pagination={{ page, totalPages, total }}

@@ -42,11 +42,12 @@ export type TournamentHeaderInfo = {
   socials: Record<string, string>;
   playerPovPhrase: string | null;
   organizer: { id: number; name: string; slug: string; logoUrl: string | null; logoUrlLight: string | null } | null;
+  pointType: { id: number; name: string } | null;
 };
 
 /** Deduplicated per request (page, header and metadata can all ask for it). */
 export const getPublicTournamentHeader = cache(async (game: GameSlug, id: number): Promise<TournamentHeaderInfo | null> => {
-  const { tournaments } = gameTables(game);
+  const { tournaments, pointTypes } = gameTables(game);
   const [[row], logosByTournamentId] = await Promise.all([
     db
       .select({
@@ -64,13 +65,16 @@ export const getPublicTournamentHeader = cache(async (game: GameSlug, id: number
         socials: tournaments.socials,
         playerPovPhrase: tournaments.playerPovPhrase,
         organizerOrganizationId: tournaments.organizerOrganizationId,
+        pointTypeId: pointTypes.id,
+        pointTypeName: pointTypes.name,
       })
       .from(tournaments)
+      .leftJoin(pointTypes, eq(pointTypes.id, tournaments.pointTypeId))
       .where(and(eq(tournaments.id, id), visibleTournament(game))),
     getCurrentLogoUrlsThemed("tournament", [id], game),
   ]);
   if (!row) return null;
-  const { organizerOrganizationId, ...tournamentRow } = row;
+  const { organizerOrganizationId, pointTypeId, pointTypeName, ...tournamentRow } = row;
   let organizer: TournamentHeaderInfo["organizer"] = null;
   if (organizerOrganizationId != null) {
     const [[org], orgLogos] = await Promise.all([
@@ -85,6 +89,7 @@ export const getPublicTournamentHeader = cache(async (game: GameSlug, id: number
   return {
     ...tournamentRow,
     organizer,
+    pointType: pointTypeId !== null && pointTypeName !== null ? { id: pointTypeId, name: pointTypeName } : null,
     socials: (row.socials as Record<string, string>) ?? {},
     logoUrl: logosByTournamentId.get(id)?.dark ?? null,
     logoUrlLight: logosByTournamentId.get(id)?.light ?? null,
