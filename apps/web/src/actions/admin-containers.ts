@@ -14,12 +14,12 @@
 
 import { and, eq, inArray, or } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { PERMISSIONS, gameTables, valorantTablesOf } from "@gc-stats/db";
+import { PERMISSIONS, gameTables } from "@gc-stats/db";
 import { rebuildGroupEntriesFromMatches, recomputeAndStoreBuchholz } from "@/lib/bracket/group-progression";
 import { requireActorPermission } from "@/lib/rbac";
 import { containerOrderBy, nextContainerDisplayOrder } from "@/lib/bracket/container-order";
 import { isStageStatus, type StageStatus } from "@/lib/stage-status";
-import { gameHasMaps, type GameSlug } from "@gc-stats/db/game";
+import { type GameSlug } from "@gc-stats/db/game";
 import { checkMove, placeAmongSiblings, subtreeOf, type TreeRow } from "@osthelia/bracket-engine";
 import { MAX_POINTS, POINTS_FIELDS, allowedTiebreakers, byeWeightOf, isByeWeight, type GroupMatchScope, type PointsField } from "@/lib/bracket/config-types";
 
@@ -334,15 +334,7 @@ export async function deleteContainer(game: GameSlug, id: number, stageId: numbe
     if (played) return { ok: false, error: "hasPlayedMatches" };
   }
 
-  await db.transaction(async (tx) => {
-    if (gameHasMaps(game)) {
-      // map_round_player_positions_raw.map_id has no ON DELETE CASCADE, cleared first so the maps can go.
-      const { maps, mapRoundPlayerPositionsRaw } = valorantTablesOf(game);
-      const containerMapIds = tx.select({ id: maps.id }).from(maps).innerJoin(matches, eq(matches.id, maps.matchId)).where(inArray(matches.containerId, ids));
-      await tx.delete(mapRoundPlayerPositionsRaw).where(inArray(mapRoundPlayerPositionsRaw.mapId, containerMapIds));
-    }
-    await tx.delete(stageContainers).where(eq(stageContainers.id, id));
-  });
+  await db.delete(stageContainers).where(eq(stageContainers.id, id));
   return { ok: true };
 }
 

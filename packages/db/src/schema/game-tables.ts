@@ -1101,7 +1101,7 @@ export function defineValorantTables(g: GameTables) {
         .references(() => mapRoundsRaw.id, { onDelete: "cascade" }),
       mapId: bigint("map_id", { mode: "number" })
         .notNull()
-        .references(() => maps.id), // denormalized for indexed heatmap filtering
+        .references(() => maps.id, { onDelete: "cascade" }), // denormalized for indexed heatmap filtering
       eventType: text("event_type").notNull(), // 'kill' | 'plant' | 'defuse'
       mapRoundKillId: bigint("map_round_kill_id", { mode: "number" }).references(() => mapRoundKillsRaw.id, { onDelete: "set null" }),
       personId: bigint("person_id", { mode: "number" })
