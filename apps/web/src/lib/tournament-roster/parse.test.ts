@@ -71,6 +71,25 @@ describe("parseRosterText", () => {
     expect(single("Coach-K")).toEqual([expect.objectContaining({ name: "Coach-K", role: "player" })]);
   });
 
+  it("reads a role written under the name", () => {
+    const text = "NOUVEAU MIX GC 🌹\n\n🇵🇱 @alpha\n \n🇫🇮 @bravo\n (sub)\n\n🇬🇧 @charlie\n (C)\n🇫🇷 @delta\n (M)\n🇪🇸 @echo\n (AC)\n\n#WIN 🌹";
+    expect(single(text).map((m) => [m.twitter, m.role])).toEqual([
+      ["alpha", "player"],
+      ["bravo", "sub"],
+      ["charlie", "coach"],
+      ["delta", "manager"],
+      ["echo", "assistant coach"],
+    ]);
+  });
+
+  it.each([
+    ["@foo (remplaçante)", "sub"],
+    ["@foo (coach adjoint)", "assistant coach"],
+    ["Coach assistant : @foo", "assistant coach"],
+  ])("reads the French role of %s", (line, role) => {
+    expect(single(line)).toEqual([expect.objectContaining({ twitter: "foo", role })]);
+  });
+
   it("splits one block per team", () => {
     const { teams } = parseRosterText("Team One (@teamone)\nalpha#111\nbravo#222\n\nTeam Two\ncharlie#333", "multi");
     expect(teams.map((t) => [t.name, t.twitter, t.members.length])).toEqual([

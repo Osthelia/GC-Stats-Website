@@ -8174,6 +8174,11 @@
     "useLinkedDiscord": "Gunakan akun Discord saya yang tertaut"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "Pemain",
+      "coaching": "Tim pelatih",
+      "management": "Manajemen"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "Pengganti",

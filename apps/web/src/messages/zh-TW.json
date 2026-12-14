@@ -8159,6 +8159,11 @@
     "useLinkedDiscord": "使用我已關聯的 Discord 帳號"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "選手",
+      "coaching": "教練團",
+      "management": "管理層"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "替補",

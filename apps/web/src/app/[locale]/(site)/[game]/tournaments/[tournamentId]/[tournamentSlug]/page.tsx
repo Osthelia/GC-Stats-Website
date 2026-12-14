@@ -88,6 +88,7 @@ async function TournamentBody({
         noRosterLabel={t("noRoster")}
         emptyLabel={t("noParticipants")}
         roleLabels={Object.fromEntries(ENTRANT_ROLES.filter((role) => role !== "player").map((role) => [role, t(`rosterRole.${role}`)]))}
+        groupLabels={{ players: t("rosterGroup.players"), coaching: t("rosterGroup.coaching"), management: t("rosterGroup.management") }}
       />
     </>
   );

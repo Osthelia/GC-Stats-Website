@@ -8167,6 +8167,11 @@
     "useLinkedDiscord": "Bağlı Discord hesabımı kullan"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "Oyuncular",
+      "coaching": "Teknik ekip",
+      "management": "Yönetim"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "Yedek",

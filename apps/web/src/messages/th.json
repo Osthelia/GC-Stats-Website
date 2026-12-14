@@ -8155,6 +8155,11 @@
     "useLinkedDiscord": "ใช้บัญชี Discord ที่เชื่อมต่อไว้"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "ผู้เล่น",
+      "coaching": "ทีมโค้ช",
+      "management": "ฝ่ายบริหาร"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "ตัวสำรอง",

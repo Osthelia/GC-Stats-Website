@@ -8152,6 +8152,11 @@
     "useLinkedDiscord": "使用我已关联的 Discord 账号"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "选手",
+      "coaching": "教练组",
+      "management": "管理层"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "替补",

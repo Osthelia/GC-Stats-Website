@@ -49,13 +49,20 @@ const ROLE_WORDS: Record<string, EntrantRole> = {
   sub: "sub",
   substitute: "sub",
   remplaçant: "sub",
+  remplaçante: "sub",
+  remplacant: "sub",
+  remplacante: "sub",
   "stand in": "stand_in",
   standin: "stand_in",
   coach: "coach",
   "head coach": "coach",
   entraîneur: "coach",
+  entraineur: "coach",
   "assistant coach": "assistant coach",
   "asst coach": "assistant coach",
+  "coach assistant": "assistant coach",
+  "coach adjoint": "assistant coach",
+  "entraîneur adjoint": "assistant coach",
   "performance coach": "performance coach",
   analyst: "analyst",
   analyste: "analyst",
@@ -93,7 +100,7 @@ const OTHER_URL = /https?:\/\/\S+/gi;
 const HANDLE = /(?<![A-Za-z0-9_.])@([A-Za-z0-9_]{1,15})(?![A-Za-z0-9_])/g;
 // No space before the "#", so a hashtag after a word is not read as a Riot ID.
 const RIOT_ID = /^(.*[^\s#])#([\p{L}\p{N}]{3,5})(?![\p{L}\p{N}_])/u;
-const PROSE_WORDS = /(?<!\p{L})(our|the|welcome|introducing|roster|lineup|team|with|new|please|proud|announce|nous|notre|voici|bienvenue)(?!\p{L})/iu;
+const PROSE_WORDS = /(?<!\p{L})(our|the|welcome|nouveau|nouvelle|introducing|roster|lineup|team|with|new|please|proud|announce|nous|notre|voici|bienvenue)(?!\p{L})/iu;
 const MAX_NAME_WORDS = 4;
 
 function wordKey(text: string): string {
@@ -242,6 +249,8 @@ export function parseRosterText(text: string, mode: RosterTextMode): ParsedRoste
   let section: EntrantRole = "player";
   let sectionUsed = false;
   let startsBlock = true;
+  // The member of the line above, for a role written under the name.
+  let previous: ParsedMember | null = null;
 
   const current = (): ParsedTeam => {
     if (team) return team;
@@ -253,6 +262,7 @@ export function parseRosterText(text: string, mode: RosterTextMode): ParsedRoste
   for (const raw of text.normalize("NFKC").split(/\r?\n/)) {
     if (!raw.trim()) {
       startsBlock = true;
+      previous = null;
       if (sectionUsed) section = "player";
       if (mode === "multi") team = null;
       continue;
@@ -260,10 +270,19 @@ export function parseRosterText(text: string, mode: RosterTextMode): ParsedRoste
     const line = raw.replace(EMOJI, " ").replace(BULLET, "").replace(/\s+/g, " ").trim();
     if (!line || /^(#\S+\s*)+$/.test(line)) continue;
 
+    if (previous && /^\(.+\)$/.test(line)) {
+      const { rest, role } = extractRole(line);
+      if (!rest && role) {
+        previous.role = mainRole([previous.role, role])!;
+        continue;
+      }
+    }
+
     const sectionRole = SECTIONS[wordKey(line.replace(/\s*:$/, ""))];
     if (sectionRole) {
       section = sectionRole;
       sectionUsed = false;
+      previous = null;
       continue;
     }
 
@@ -277,11 +296,13 @@ export function parseRosterText(text: string, mode: RosterTextMode): ParsedRoste
       teams.push(team);
       section = "player";
       startsBlock = false;
+      previous = null;
       continue;
     }
     startsBlock = false;
 
     const read = readLine(line, section);
+    previous = read.prose ? null : (read.members.at(-1) ?? null);
     if (read.prose || read.members.length === 0) ignored.push(line);
     if (read.members.length === 0) continue;
     const target = current();

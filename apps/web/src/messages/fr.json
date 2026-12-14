@@ -8171,6 +8171,11 @@
     "useLinkedDiscord": "Utiliser mon compte Discord lié"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "Joueurs·euses",
+      "coaching": "Coaching",
+      "management": "Management"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "Remplaçant",

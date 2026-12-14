@@ -8163,6 +8163,11 @@
     "useLinkedDiscord": "استخدام حساب Discord المرتبط بي"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "اللاعبات",
+      "coaching": "الطاقم التدريبي",
+      "management": "الإدارة"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "احتياطية",

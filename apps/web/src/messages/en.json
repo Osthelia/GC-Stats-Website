@@ -8167,6 +8167,11 @@
     "useLinkedDiscord": "Use my linked Discord account"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "Players",
+      "coaching": "Coaching",
+      "management": "Management"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "Sub",

@@ -8159,6 +8159,11 @@
     "useLinkedDiscord": "연동된 Discord 계정 사용"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "선수",
+      "coaching": "코칭 스태프",
+      "management": "매니지먼트"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "서브",

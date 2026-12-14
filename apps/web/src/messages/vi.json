@@ -8167,6 +8167,11 @@
     "useLinkedDiscord": "Dùng tài khoản Discord đã liên kết của tôi"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "Tuyển thủ",
+      "coaching": "Ban huấn luyện",
+      "management": "Quản lý"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "Dự bị",

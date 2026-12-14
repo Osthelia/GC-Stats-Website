@@ -8171,6 +8171,11 @@
     "useLinkedDiscord": "Gamitin ang aking naka-link na Discord account"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "Mga manlalaro",
+      "coaching": "Coaching staff",
+      "management": "Pamunuan"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "Sub",

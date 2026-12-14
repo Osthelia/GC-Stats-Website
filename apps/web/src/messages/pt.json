@@ -8170,6 +8170,11 @@
     "useLinkedDiscord": "Usar minha conta do Discord vinculada"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "Jogadoras",
+      "coaching": "Comissão técnica",
+      "management": "Gestão"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "Reserva",

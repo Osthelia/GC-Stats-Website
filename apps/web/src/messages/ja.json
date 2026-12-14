@@ -8167,6 +8167,11 @@
     "useLinkedDiscord": "連携済みの Discord アカウントを使用"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "選手",
+      "coaching": "コーチ陣",
+      "management": "マネジメント"
+    },
     "rosterRole": {
       "player-igl": "IGL",
       "sub": "サブ",
