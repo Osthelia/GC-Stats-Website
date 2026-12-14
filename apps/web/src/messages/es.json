@@ -2383,7 +2383,8 @@
           "ownerOnly": "Solo un propietario puede conceder o modificar el rol de propietario.",
           "userNotFound": "Cuenta no encontrada.",
           "alreadyHasAccess": "Esta cuenta ya tiene acceso a esta organización.",
-          "openConflict": "Ya existe una entrada en curso con este rol."
+          "openConflict": "Ya existe una entrada en curso con este rol.",
+          "overlap": "Otro logo de este tema ya cubre este periodo (inicio: {since}, fin: {until})."
         },
         "fieldGames": "Juegos",
         "viewPublic": "Ver página pública",
@@ -2414,7 +2415,10 @@
         "accessEditDescription": "Cambia los roles de dashboard de esta cuenta.",
         "memberConflictTitle": "¿Cerrar la entrada en curso?",
         "memberConflictDescription": "{handle} ya tiene una entrada en curso como {role}. Al guardar se cierra en la fecha de inicio de esta.",
-        "memberConflictConfirm": "Cerrar y guardar"
+        "memberConflictConfirm": "Cerrar y guardar",
+        "logoUploadFromHint": "Dejar vacío para desde siempre.",
+        "logoSinceAlways": "Desde siempre",
+        "logoUntilOngoing": "en curso"
       },
       "filterKindLabel": "Tipo de organización",
       "filterKindAll": "Todas las organizaciones",
@@ -2609,7 +2613,8 @@
           "empty": "Elige una imagen.",
           "requiresLeft": "Marca « Ha dejado el equipo » para indicar una fecha de salida.",
           "invalidDiscordId": "Introduce un ID de usuario de Discord válido (de 17 a 20 dígitos) o una invitación de servidor (discord.gg/...).",
-          "invalidEmail": "Introduce una dirección de email válida."
+          "invalidEmail": "Introduce una dirección de email válida.",
+          "overlap": "Otro logo de este tema ya cubre este periodo (inicio: {since}, fin: {until})."
         },
         "fieldOrganization": "Organización",
         "organizationPlaceholder": "Seleccionar una organización",
@@ -2619,7 +2624,10 @@
         "organizationHint": "Una organización vinculada pierde su página pública: sus miembros aparecen como el staff de este equipo y gestiona desde el panel los streams de los partidos de este equipo.",
         "discordHint": "ID de usuario de Discord (Modo desarrollador, clic derecho en el perfil, Copiar ID de usuario) o enlace de invitación de servidor.",
         "rosterAddUntilLabel": "Salida el",
-        "rosterInactiveSince": "Inactivo desde el {date}"
+        "rosterInactiveSince": "Inactivo desde el {date}",
+        "logoUploadFromHint": "Dejar vacío para desde siempre.",
+        "logoSinceAlways": "Desde siempre",
+        "logoUntilOngoing": "en curso"
       },
       "merge": {
         "title": "Fusionar el equipo",
@@ -2822,7 +2830,8 @@
           "saveFailed": "No se pudo guardar el logo. Inténtalo de nuevo en un momento.",
           "empty": "Elige una imagen.",
           "invalidDiscordId": "Introduce un ID de usuario de Discord válido (de 17 a 20 dígitos) o una invitación de servidor (discord.gg/...).",
-          "requiresLeft": "Marca « Ha dejado el equipo » para indicar una fecha de salida."
+          "requiresLeft": "Marca « Ha dejado el equipo » para indicar una fecha de salida.",
+          "overlap": "Otro logo de este tema ya cubre este periodo (inicio: {since}, fin: {until})."
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "ID de usuario de Discord (Modo desarrollador, clic derecho en el perfil, Copiar ID de usuario) o enlace de invitación de servidor.",
@@ -2885,7 +2894,10 @@
         "deleteChooseGame": "Perfil de {game}",
         "deleteGameError": "{game}: {reason}",
         "historyAddUntilLabel": "Salida el",
-        "historyInactiveSince": "Inactivo desde el {date}"
+        "historyInactiveSince": "Inactivo desde el {date}",
+        "logoUploadFromHint": "Dejar vacío para desde siempre.",
+        "logoSinceAlways": "Desde siempre",
+        "logoUntilOngoing": "en curso"
       },
       "merge": {
         "title": "Fusionar el jugador",
@@ -3375,8 +3387,12 @@
           "storageFailed": "No se pudo guardar la imagen en el almacenamiento. Inténtalo de nuevo en un momento.",
           "saveFailed": "No se pudo guardar el logo. Inténtalo de nuevo en un momento.",
           "empty": "Elige una imagen.",
-          "notFound": "Tipo de puntos no encontrado."
-        }
+          "notFound": "Tipo de puntos no encontrado.",
+          "overlap": "Otro logo de este tema ya cubre este periodo (inicio: {since}, fin: {until})."
+        },
+        "logoUploadFromHint": "Dejar vacío para desde siempre.",
+        "logoSinceAlways": "Desde siempre",
+        "logoUntilOngoing": "en curso"
       },
       "adjustmentsButton": "Ajustes",
       "adjustments": {
@@ -4181,7 +4197,10 @@
         "matchScopeNoTeams": "Aún no hay equipos asignados a este grupo, así que su tabla está vacía. Asígnale equipos primero.",
         "matchScopeSwitchWarning": "Al cambiar al ámbito de fase solo se listan los equipos asignados. Los equipos que jugaron en este grupo pero no están asignados desaparecerán de su tabla hasta que los asignes.",
         "fieldMatchWinPoints": "Puntos por victoria de partido",
-        "fieldMatchWinPointsHint": "Puntos que gana un equipo por cada partido ganado en este stage, contados en el tipo de puntos del torneo. Usa 0 para ninguno."
+        "fieldMatchWinPointsHint": "Puntos que gana un equipo por cada partido ganado en este stage, contados en el tipo de puntos del torneo. Usa 0 para ninguno.",
+        "entrantSearchPlaceholder": "Buscar un equipo",
+        "entrantUnassignedOnly": "Solo sin grupo",
+        "entrantNoResults": "No se encontró ningún equipo."
       },
       "bracketPage": {
         "title": "Gestión del bracket",
@@ -4208,7 +4227,6 @@
         "matchLabelFallback": "ronda {round}",
         "destinationContainer": "Avanza a {container} ({stage}, {tournament})",
         "destinationTournament": "Avanza a {tournament}",
-        "destinationPlacement": "Posición {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Elige un grupo o el resultado de un partido",
           "sourceSearch": "Buscar un grupo o un partido",
@@ -4225,9 +4243,7 @@
         "destinationKindPlacement": "Posición final",
         "fieldDestinationContainer": "Contenedor de destino",
         "fieldDestinationContainerPlaceholder": "Busca un torneo, una fase o un contenedor",
-        "fieldPlacement": "Posición",
-        "fieldPlacementLabel": "Etiqueta de la posición",
-        "fieldPlacementLabelPlaceholder": "p. ej. Campeón, Subcampeón, 3.º-4.º",
+        "fieldPlacement": "Desde el puesto",
         "fieldPoints": "Puntos",
         "fieldCashPrizeAmount": "Importe del premio en metálico",
         "fieldCashPrizeCurrency": "Moneda",
@@ -4250,7 +4266,8 @@
           "selfQualification": "Una regla no puede devolver su propio origen a sí mismo.",
           "tooLong": "Demasiado largo.",
           "notInTournament": "Este contenedor no pertenece al torneo seleccionado.",
-          "formInvalid": "Algunos campos necesitan una corrección, no se guardó nada."
+          "formInvalid": "Algunos campos necesitan una corrección, no se guardó nada.",
+          "mustBeAfterPlacement": "Debe ser mayor o igual que el primer puesto."
         },
         "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "Nueva regla",
@@ -4261,7 +4278,29 @@
         "fieldDestinationTournamentSearch": "Nombre o ID del torneo",
         "fieldDestinationContainerNeedsTournament": "Selecciona primero un torneo",
         "fieldDestinationContainerSearch": "Busca una fase o contenedor",
-        "loadingContainers": "Cargando fases…"
+        "loadingContainers": "Cargando fases…",
+        "automatic": {
+          "button": "Creación automática",
+          "title": "Creación automática",
+          "modeLeaderboard": "Clasificación desde los brackets",
+          "modeGroups": "Creación en bloque para grupos",
+          "loading": "Cargando el torneo…",
+          "noBrackets": "No queda ningún bracket conocido por completar. Se detectan los brackets de eliminación simple, doble y triple sin reglas.",
+          "noGroups": "Este torneo no tiene grupos.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "Ganador de {match}",
+          "loser": "Perdedor de {match}",
+          "selectAll": "Seleccionar todo",
+          "clearAll": "Quitar selección",
+          "groupsField": "Grupos de origen",
+          "setHeading": "{stage}, {set}",
+          "create": "Crear reglas",
+          "creating": "Creando…",
+          "success": "{count, plural, one {# regla creada.} other {# reglas creadas.}}",
+          "loadError": "No se pudieron cargar los datos."
+        },
+        "fieldPlacementTo": "Hasta el puesto",
+        "placementToHint": "Último puesto de una posición compartida, por ejemplo 6 para 5.º-6.º. Dejar vacío para un puesto único."
       },
       "finalStandings": {
         "heading": "Clasificación final",
@@ -5421,8 +5460,12 @@
           "storageFailed": "No se pudo guardar la imagen en el almacenamiento. Inténtalo de nuevo en un momento.",
           "saveFailed": "No se pudo guardar el logo. Inténtalo de nuevo en un momento.",
           "empty": "Elige una imagen.",
-          "notFound": "Torneo no encontrado."
-        }
+          "notFound": "Torneo no encontrado.",
+          "overlap": "Otro logo de este tema ya cubre este periodo (inicio: {since}, fin: {until})."
+        },
+        "logoUploadFromHint": "Dejar vacío para desde siempre.",
+        "logoSinceAlways": "Desde siempre",
+        "logoUntilOngoing": "en curso"
       },
       "fieldOrganizer": "Organizador",
       "organizerPlaceholder": "Seleccionar una organización",
@@ -8963,5 +9006,12 @@
     "title": "Recursos",
     "subtitle": "Enlaces útiles de la escena Game Changers de {game}: servidores de Discord, reglamentos y más.",
     "empty": "Todavía no hay recursos."
+  },
+  "placement": {
+    "first": "Primer puesto",
+    "second": "Segundo puesto",
+    "third": "Tercer puesto",
+    "single": "{rank}.º puesto",
+    "range": "{from}.º-{to}.º puesto"
   }
 }

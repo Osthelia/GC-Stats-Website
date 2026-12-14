@@ -14,7 +14,7 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Loader2Icon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { Loader2Icon, PencilIcon, PlusIcon, Trash2Icon, WandSparklesIcon } from "lucide-react";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
@@ -23,6 +23,7 @@ import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminSelectField, type AdminSelectOption } from "@/components/admin/admin-select-field";
+import { AutomaticRulesDialog } from "@/components/admin/automatic-rules-dialog";
 import { QualificationDestinationFields } from "@/components/admin/qualification-destination-fields";
 import {
   createQualificationRule,
@@ -35,6 +36,7 @@ import type { AdminQualificationRule } from "@/lib/admin-bracket-qualifications"
 import type { AdminContainerOption } from "@/lib/admin-tournament-detail";
 import type { AdminMatchListRow } from "@/lib/admin-matches";
 import { EMPTY_QUALIFICATION_FORM, qualificationFormFromRule, qualificationFormInput, type QualificationRuleFormState } from "@/lib/qualification-rule-form";
+import { placementLabel, type PlacementTranslator } from "@/lib/placement";
 import { useGame } from "@/lib/use-game";
 
 function sourceLabel(rule: AdminQualificationRule, t: ReturnType<typeof useTranslations>): string {
@@ -49,7 +51,7 @@ function sourceLabel(rule: AdminQualificationRule, t: ReturnType<typeof useTrans
     : t("sourceMatchLoser", { label, container: rule.source.containerName, stage: rule.source.stageName });
 }
 
-function destinationLabel(rule: AdminQualificationRule, t: ReturnType<typeof useTranslations>): string {
+function destinationLabel(rule: AdminQualificationRule, t: ReturnType<typeof useTranslations>, tPlacement: PlacementTranslator): string {
   if (rule.destination.kind === "container") {
     const tournament = `${rule.destination.tournamentName} #${rule.destination.tournamentId}`;
     if (rule.destination.containerName === null) return t("destinationTournament", { tournament });
@@ -59,7 +61,7 @@ function destinationLabel(rule: AdminQualificationRule, t: ReturnType<typeof use
       tournament,
     });
   }
-  return t("destinationPlacement", { placement: rule.destination.placement, label: rule.destination.placementLabel });
+  return placementLabel(tPlacement, rule.destination.placement, rule.destination.placementTo);
 }
 
 export function QualificationRulesPanel({
@@ -77,6 +79,7 @@ export function QualificationRulesPanel({
 }) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.qualifications");
+  const tPlacement = useTranslations("placement");
   const [isPending, startTransition] = useTransition();
   const [rules, setRules] = useState(initialRules);
   // A new rule advances inside this tournament unless another one is picked.
@@ -89,6 +92,7 @@ export function QualificationRulesPanel({
   const [editingId, setEditingId] = useState<number | null>(null);
   const [deleting, setDeleting] = useState<AdminQualificationRule | null>(null);
   const [formOpen, setFormOpen] = useState(false);
+  const [automaticOpen, setAutomaticOpen] = useState(false);
 
   useEffect(() => setRules(initialRules), [initialRules]);
 
@@ -176,19 +180,24 @@ export function QualificationRulesPanel({
 
   const columns = useMemo<ColumnDef<AdminQualificationRule>[]>(
     () => [
-      { id: "source", header: t("columnSource"), enableSorting: false, cell: ({ row }) => <span className="text-sm">{sourceLabel(row.original, t)}</span> },
+      {
+        id: "source",
+        header: t("columnSource"),
+        enableSorting: false,
+        cell: ({ row }) => <span className="block min-w-40 text-sm whitespace-normal">{sourceLabel(row.original, t)}</span>,
+      },
       {
         id: "destination",
         header: t("columnDestination"),
         enableSorting: false,
-        cell: ({ row }) => <span className="text-sm">{destinationLabel(row.original, t)}</span>,
+        cell: ({ row }) => <span className="block min-w-40 text-sm whitespace-normal">{destinationLabel(row.original, t, tPlacement)}</span>,
       },
       {
         id: "result",
         header: t("columnResult"),
         enableSorting: false,
         cell: ({ row }) => (
-          <span className="text-sm text-muted-foreground">
+          <span className="block min-w-32 text-sm whitespace-normal text-muted-foreground">
             {row.original.results.length > 0 ? row.original.results.map((r) => r.entrantName).join(", ") : t("resultPending")}
           </span>
         ),
@@ -227,7 +236,7 @@ export function QualificationRulesPanel({
     ],
     // startEdit only uses stable setters.
 
-    [t, canManage, isPending],
+    [t, tPlacement, canManage, isPending],
   );
 
   return (
@@ -236,10 +245,16 @@ export function QualificationRulesPanel({
       description={t("subtitle")}
       actions={
         canManage ? (
-          <Button onClick={startCreate}>
-            <PlusIcon />
-            {t("addButton")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={() => setAutomaticOpen(true)}>
+              <WandSparklesIcon />
+              {t("automatic.button")}
+            </Button>
+            <Button onClick={startCreate}>
+              <PlusIcon />
+              {t("addButton")}
+            </Button>
+          </div>
         ) : undefined
       }
     >
@@ -328,12 +343,6 @@ export function QualificationRulesPanel({
                     {err("general")}
                   </p>
                 )}
-
-                {errors.general && (
-                  <p role="alert" className="text-sm text-destructive">
-                    {err("general")}
-                  </p>
-                )}
               </div>
 
               <DialogFooter>
@@ -351,6 +360,8 @@ export function QualificationRulesPanel({
 
         <DataTable columns={columns} data={rules} getRowId={(row) => String(row.id)} empty={t("listEmpty")} />
       </div>
+
+      {canManage && <AutomaticRulesDialog tournament={tournament} open={automaticOpen} onOpenChange={setAutomaticOpen} onCreated={refreshRules} />}
 
       <AdminConfirmDialog
         open={deleting !== null}

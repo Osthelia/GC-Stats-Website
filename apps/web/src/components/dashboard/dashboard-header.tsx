@@ -24,6 +24,7 @@ export function DashboardHeader({
   hasApiKey = false,
   hasDiscord = false,
   isAuthorAdmin = false,
+  isAdmin,
   games,
 }: {
   organizations: DashboardOrgSwitcherItem[];
@@ -31,6 +32,7 @@ export function DashboardHeader({
   hasApiKey?: boolean;
   hasDiscord?: boolean;
   isAuthorAdmin?: boolean;
+  isAdmin: boolean;
   games: readonly GameSlug[];
 }) {
   const t = useTranslations("dashboard.nav");
@@ -46,7 +48,7 @@ export function DashboardHeader({
         <DashboardGameSwitcher games={games} />
         <OrgSwitcher organizations={organizations} isAuthor={isAuthor} hasApiKey={hasApiKey} hasDiscord={hasDiscord} isAuthorAdmin={isAuthorAdmin} />
         <AdminSettingsMenu />
-        <AdminUserMenu isDashboard />
+        <AdminUserMenu isAdmin={isAdmin} isDashboard />
       </div>
     </header>
   );

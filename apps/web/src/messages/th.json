@@ -2367,7 +2367,8 @@
           "ownerOnly": "เฉพาะเจ้าของเท่านั้นที่สามารถให้หรือแก้ไขบทบาทเจ้าของได้",
           "userNotFound": "ไม่พบบัญชี",
           "alreadyHasAccess": "บัญชีนี้มีสิทธิ์เข้าถึงองค์กรนี้อยู่แล้ว",
-          "openConflict": "มีรายการที่กำลังดำเนินอยู่ในบทบาทนี้แล้ว"
+          "openConflict": "มีรายการที่กำลังดำเนินอยู่ในบทบาทนี้แล้ว",
+          "overlap": "มีโลโก้อื่นของธีมนี้ครอบคลุมช่วงเวลานี้แล้ว (เริ่ม: {since}, สิ้นสุด: {until})"
         },
         "fieldGames": "เกม",
         "viewPublic": "ดูหน้าสาธารณะ",
@@ -2398,7 +2399,10 @@
         "accessEditDescription": "เปลี่ยนบทบาทในแดชบอร์ดของบัญชีนี้",
         "memberConflictTitle": "ปิดรายการที่กำลังดำเนินอยู่หรือไม่",
         "memberConflictDescription": "{handle} มีรายการที่กำลังดำเนินอยู่ในบทบาท {role} แล้ว เมื่อบันทึก รายการนั้นจะถูกปิดในวันเริ่มต้นของรายการนี้",
-        "memberConflictConfirm": "ปิดและบันทึก"
+        "memberConflictConfirm": "ปิดและบันทึก",
+        "logoUploadFromHint": "เว้นว่างไว้หากใช้มาตั้งแต่ต้น",
+        "logoSinceAlways": "ตั้งแต่ต้น",
+        "logoUntilOngoing": "ปัจจุบัน"
       },
       "filterKindLabel": "ประเภทองค์กร",
       "filterKindAll": "ทุกองค์กร",
@@ -2593,7 +2597,8 @@
           "empty": "กรุณาเลือกรูปภาพ",
           "requiresLeft": "เลือก « ออกจากทีมแล้ว » เพื่อระบุวันที่ออก",
           "invalidDiscordId": "กรอก Discord User ID ที่ถูกต้อง (17 ถึง 20 หลัก) หรือลิงก์เชิญเซิร์ฟเวอร์ (discord.gg/...)",
-          "invalidEmail": "กรอกที่อยู่อีเมลที่ถูกต้อง"
+          "invalidEmail": "กรอกที่อยู่อีเมลที่ถูกต้อง",
+          "overlap": "มีโลโก้อื่นของธีมนี้ครอบคลุมช่วงเวลานี้แล้ว (เริ่ม: {since}, สิ้นสุด: {until})"
         },
         "fieldOrganization": "องค์กร",
         "organizationPlaceholder": "เลือกองค์กร",
@@ -2603,7 +2608,10 @@
         "organizationHint": "องค์กรที่เชื่อมโยงจะไม่มีหน้าสาธารณะ สมาชิกจะแสดงเป็นสตาฟของทีมนี้ และจัดการสตรีมของแมตช์ของทีมนี้ได้จากแดชบอร์ด",
         "discordHint": "Discord User ID (โหมดนักพัฒนา, คลิกขวาที่โปรไฟล์, คัดลอก User ID) หรือลิงก์เชิญเซิร์ฟเวอร์",
         "rosterAddUntilLabel": "ออกเมื่อ",
-        "rosterInactiveSince": "ไม่ได้ลงเล่นตั้งแต่ {date}"
+        "rosterInactiveSince": "ไม่ได้ลงเล่นตั้งแต่ {date}",
+        "logoUploadFromHint": "เว้นว่างไว้หากใช้มาตั้งแต่ต้น",
+        "logoSinceAlways": "ตั้งแต่ต้น",
+        "logoUntilOngoing": "ปัจจุบัน"
       },
       "merge": {
         "title": "รวมทีม",
@@ -2806,7 +2814,8 @@
           "saveFailed": "ไม่สามารถบันทึกโลโก้ได้ โปรดลองอีกครั้งในอีกสักครู่",
           "empty": "กรุณาเลือกรูปภาพ",
           "invalidDiscordId": "กรอก Discord User ID ที่ถูกต้อง (17 ถึง 20 หลัก) หรือลิงก์เชิญเซิร์ฟเวอร์ (discord.gg/...)",
-          "requiresLeft": "เลือก « ออกจากทีมแล้ว » เพื่อระบุวันที่ออก"
+          "requiresLeft": "เลือก « ออกจากทีมแล้ว » เพื่อระบุวันที่ออก",
+          "overlap": "มีโลโก้อื่นของธีมนี้ครอบคลุมช่วงเวลานี้แล้ว (เริ่ม: {since}, สิ้นสุด: {until})"
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "Discord User ID (โหมดนักพัฒนา, คลิกขวาที่โปรไฟล์, คัดลอก User ID) หรือลิงก์เชิญเซิร์ฟเวอร์",
@@ -2869,7 +2878,10 @@
         "deleteChooseGame": "โปรไฟล์ {game}",
         "deleteGameError": "{game}: {reason}",
         "historyAddUntilLabel": "ออกเมื่อ",
-        "historyInactiveSince": "ไม่ได้ลงเล่นตั้งแต่ {date}"
+        "historyInactiveSince": "ไม่ได้ลงเล่นตั้งแต่ {date}",
+        "logoUploadFromHint": "เว้นว่างไว้หากใช้มาตั้งแต่ต้น",
+        "logoSinceAlways": "ตั้งแต่ต้น",
+        "logoUntilOngoing": "ปัจจุบัน"
       },
       "merge": {
         "title": "รวมผู้เล่น",
@@ -3359,8 +3371,12 @@
           "storageFailed": "ไม่สามารถบันทึกรูปภาพลงที่จัดเก็บได้ โปรดลองอีกครั้งในอีกสักครู่",
           "saveFailed": "ไม่สามารถบันทึกโลโก้ได้ โปรดลองอีกครั้งในอีกสักครู่",
           "empty": "กรุณาเลือกรูปภาพ",
-          "notFound": "โลโก้นี้ไม่มีอยู่แล้ว"
-        }
+          "notFound": "โลโก้นี้ไม่มีอยู่แล้ว",
+          "overlap": "มีโลโก้อื่นของธีมนี้ครอบคลุมช่วงเวลานี้แล้ว (เริ่ม: {since}, สิ้นสุด: {until})"
+        },
+        "logoUploadFromHint": "เว้นว่างไว้หากใช้มาตั้งแต่ต้น",
+        "logoSinceAlways": "ตั้งแต่ต้น",
+        "logoUntilOngoing": "ปัจจุบัน"
       },
       "adjustmentsButton": "การปรับแต้ม",
       "adjustments": {
@@ -4159,7 +4175,10 @@
         "matchScopeNoTeams": "ยังไม่มีทีมที่กำหนดให้กลุ่มนี้ ตารางจึงว่างเปล่า โปรดกำหนดทีมก่อน",
         "matchScopeSwitchWarning": "การเปลี่ยนเป็นขอบเขตทั้งสเตจจะแสดงเฉพาะทีมที่กำหนดไว้ ทีมที่เคยแข่งในกลุ่มนี้แต่ไม่ได้กำหนดจะหายจากตารางจนกว่าจะกำหนด",
         "fieldMatchWinPoints": "แต้มต่อการชนะหนึ่งแมตช์",
-        "fieldMatchWinPointsHint": "แต้มที่ทีมได้รับต่อทุกแมตช์ที่ชนะในสเตจนี้ นับรวมในประเภทแต้มของทัวร์นาเมนต์ ใส่ 0 หากไม่ให้แต้ม"
+        "fieldMatchWinPointsHint": "แต้มที่ทีมได้รับต่อทุกแมตช์ที่ชนะในสเตจนี้ นับรวมในประเภทแต้มของทัวร์นาเมนต์ ใส่ 0 หากไม่ให้แต้ม",
+        "entrantSearchPlaceholder": "ค้นหาทีม",
+        "entrantUnassignedOnly": "เฉพาะทีมที่ยังไม่มีกลุ่ม",
+        "entrantNoResults": "ไม่พบทีม"
       },
       "bracketPage": {
         "title": "จัดการสายการแข่งขัน",
@@ -4186,7 +4205,6 @@
         "matchLabelFallback": "รอบ {round}",
         "destinationContainer": "ผ่านไปยัง {container} ({stage}, {tournament})",
         "destinationTournament": "เข้ารอบไปยัง {tournament}",
-        "destinationPlacement": "อันดับ {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "เลือกกลุ่มหรือผลการแข่งขัน",
           "sourceSearch": "ค้นหากลุ่มหรือแมตช์",
@@ -4203,9 +4221,7 @@
         "destinationKindPlacement": "อันดับสุดท้าย",
         "fieldDestinationContainer": "คอนเทนเนอร์ปลายทาง",
         "fieldDestinationContainerPlaceholder": "ค้นหาทัวร์นาเมนต์ สเตจ หรือคอนเทนเนอร์",
-        "fieldPlacement": "อันดับ",
-        "fieldPlacementLabel": "ป้ายอันดับ",
-        "fieldPlacementLabelPlaceholder": "เช่น แชมป์ รองแชมป์ อันดับ 3-4",
+        "fieldPlacement": "จากอันดับ",
         "fieldPoints": "แต้ม",
         "fieldCashPrizeAmount": "จำนวนเงินรางวัล",
         "fieldCashPrizeCurrency": "สกุลเงิน",
@@ -4228,7 +4244,8 @@
           "selfQualification": "กฎไม่สามารถส่งต้นทางกลับไปยังตัวมันเองได้",
           "tooLong": "ยาวเกินไป",
           "notInTournament": "คอนเทนเนอร์นี้ไม่ได้อยู่ในทัวร์นาเมนต์ที่เลือก",
-          "formInvalid": "บางช่องต้องแก้ไข ยังไม่ได้บันทึกข้อมูลใดๆ"
+          "formInvalid": "บางช่องต้องแก้ไข ยังไม่ได้บันทึกข้อมูลใดๆ",
+          "mustBeAfterPlacement": "ต้องมากกว่าหรือเท่ากับอันดับแรก"
         },
         "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "กฎใหม่",
@@ -4239,7 +4256,29 @@
         "fieldDestinationTournamentSearch": "ชื่อหรือ ID ของทัวร์นาเมนต์",
         "fieldDestinationContainerNeedsTournament": "เลือกทัวร์นาเมนต์ก่อน",
         "fieldDestinationContainerSearch": "ค้นหาสเตจหรือคอนเทนเนอร์",
-        "loadingContainers": "กำลังโหลดสเตจ…"
+        "loadingContainers": "กำลังโหลดสเตจ…",
+        "automatic": {
+          "button": "สร้างอัตโนมัติ",
+          "title": "สร้างอัตโนมัติ",
+          "modeLeaderboard": "อันดับจากแบร็กเก็ต",
+          "modeGroups": "สร้างพร้อมกันสำหรับกลุ่ม",
+          "loading": "กำลังโหลดทัวร์นาเมนต์…",
+          "noBrackets": "ไม่มีแบร็กเก็ตที่รู้จักให้เติม ระบบตรวจจับแบร็กเก็ตแบบแพ้คัดออกหนึ่ง สอง และสามครั้งที่ยังไม่มีกฎ",
+          "noGroups": "ทัวร์นาเมนต์นี้ไม่มีกลุ่ม",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "ผู้ชนะ {match}",
+          "loser": "ผู้แพ้ {match}",
+          "selectAll": "เลือกทั้งหมด",
+          "clearAll": "ล้างการเลือก",
+          "groupsField": "กลุ่มต้นทาง",
+          "setHeading": "{stage}, {set}",
+          "create": "สร้างกฎ",
+          "creating": "กำลังสร้าง…",
+          "success": "{count, plural, other {สร้างกฎแล้ว # ข้อ}}",
+          "loadError": "ไม่สามารถโหลดข้อมูลได้"
+        },
+        "fieldPlacementTo": "ถึงอันดับ",
+        "placementToHint": "อันดับสุดท้ายของอันดับร่วม เช่น 6 สำหรับ 5-6 เว้นว่างไว้หากเป็นอันดับเดียว"
       },
       "finalStandings": {
         "heading": "อันดับสุดท้าย",
@@ -5399,8 +5438,12 @@
           "storageFailed": "ไม่สามารถบันทึกรูปภาพลงที่จัดเก็บได้ โปรดลองอีกครั้งในอีกสักครู่",
           "saveFailed": "ไม่สามารถบันทึกโลโก้ได้ โปรดลองอีกครั้งในอีกสักครู่",
           "empty": "กรุณาเลือกรูปภาพ",
-          "notFound": "ไม่พบทัวร์นาเมนต์"
-        }
+          "notFound": "ไม่พบทัวร์นาเมนต์",
+          "overlap": "มีโลโก้อื่นของธีมนี้ครอบคลุมช่วงเวลานี้แล้ว (เริ่ม: {since}, สิ้นสุด: {until})"
+        },
+        "logoUploadFromHint": "เว้นว่างไว้หากใช้มาตั้งแต่ต้น",
+        "logoSinceAlways": "ตั้งแต่ต้น",
+        "logoUntilOngoing": "ปัจจุบัน"
       },
       "fieldOrganizer": "ผู้จัด",
       "organizerPlaceholder": "เลือกองค์กร",
@@ -8947,5 +8990,12 @@
     "title": "แหล่งข้อมูล",
     "subtitle": "ลิงก์ที่มีประโยชน์ของวงการ Game Changers {game}: เซิร์ฟเวอร์ Discord กฎการแข่งขัน และอื่น ๆ",
     "empty": "ยังไม่มีแหล่งข้อมูล"
+  },
+  "placement": {
+    "first": "อันดับ 1",
+    "second": "อันดับ 2",
+    "third": "อันดับ 3",
+    "single": "อันดับ {rank}",
+    "range": "อันดับ {from}-{to}"
   }
 }

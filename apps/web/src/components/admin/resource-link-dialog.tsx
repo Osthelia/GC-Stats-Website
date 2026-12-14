@@ -203,7 +203,14 @@ export function ResourceLinkDialog({
 
       <AdminField label={t("fieldUpload")} htmlFor="rl-upload">
         <div className="flex flex-col gap-2">
-          <AdminImageUploadField id="rl-upload" preset="logo" file={uploadFile} onChange={setUploadFile} error={uploadError ?? undefined} disabled={isUploading} />
+          <AdminImageUploadField
+            id="rl-upload"
+            preset="logo"
+            file={uploadFile}
+            onChange={setUploadFile}
+            error={uploadError ?? undefined}
+            disabled={isUploading}
+          />
           <Button type="button" variant="outline" size="sm" className="self-start" onClick={handleUpload} disabled={isUploading || !uploadFile}>
             {isUploading ? <Spinner /> : t("uploadButton")}
           </Button>

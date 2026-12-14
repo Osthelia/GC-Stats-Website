@@ -19,7 +19,7 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { logos, sharedPeople, PERMISSIONS, gameTables } from "@gc-stats/db";
 import { deleteLogoFiles } from "@gc-stats/storage";
 import { requireActorPermission } from "@/lib/rbac";
-import { openRangeFrom, closeRange } from "@/lib/daterange";
+import { openRangeFrom, closeRange, utcDayBound, utcDayPeriod } from "@/lib/daterange";
 import { closeOpenMemberships } from "@/lib/roster-close";
 import { ROSTER_SOURCE_TEXTS, normalizeRosterSource, validateRosterSource } from "@/lib/roster-source";
 import { isRosterRoleOf, roleHasLanes } from "@/lib/roster-roles";
@@ -294,8 +294,9 @@ async function applyChangeRequestItem(
   // --- Logo history -----------------------------------------------------
   if (field === "logo") {
     const v = newValue as { logoId: string; theme: string | null; since: string; until: string | null };
-    const period = v.until ? `[${v.since},${v.until})` : openRangeFrom(v.since);
-    const isOngoing = !v.until;
+    const period = utcDayPeriod(v.since, v.until);
+    // Without a start date there is nothing to close the current logo at.
+    const isOngoing = !v.until && !!v.since;
     await db.transaction(async (tx) => {
       if (isOngoing) {
         const openElsewhere = await tx
@@ -313,7 +314,7 @@ async function applyChangeRequestItem(
         for (const row of openElsewhere) {
           await tx
             .update(logos)
-            .set({ period: closeRange(row.period, v.since) })
+            .set({ period: closeRange(row.period, utcDayBound(v.since)) })
             .where(eq(logos.id, row.id));
         }
       }
@@ -331,8 +332,9 @@ async function applyChangeRequestItem(
       .where(and(eq(logos.id, v.logoId), eq(logos.entityType, subjectType)))
       .limit(1);
     if (!existing) throw new Error("logoNotFound");
-    const period = v.until ? `[${v.since},${v.until})` : openRangeFrom(v.since);
-    const isOngoing = !v.until;
+    const period = utcDayPeriod(v.since, v.until);
+    // Without a start date there is nothing to close the current logo at.
+    const isOngoing = !v.until && !!v.since;
     await db.transaction(async (tx) => {
       if (isOngoing) {
         const openElsewhere = await tx
@@ -351,7 +353,7 @@ async function applyChangeRequestItem(
         for (const row of openElsewhere) {
           await tx
             .update(logos)
-            .set({ period: closeRange(row.period, v.since) })
+            .set({ period: closeRange(row.period, utcDayBound(v.since)) })
             .where(eq(logos.id, row.id));
         }
       }

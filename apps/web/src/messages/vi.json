@@ -2379,7 +2379,8 @@
           "ownerOnly": "Chỉ chủ sở hữu mới có thể cấp hoặc sửa vai trò chủ sở hữu.",
           "userNotFound": "Không tìm thấy tài khoản.",
           "alreadyHasAccess": "Tài khoản này đã có quyền truy cập vào tổ chức này.",
-          "openConflict": "Đã tồn tại một mục đang diễn ra với vai trò này."
+          "openConflict": "Đã tồn tại một mục đang diễn ra với vai trò này.",
+          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until})."
         },
         "fieldGames": "Game",
         "viewPublic": "Xem trang công khai",
@@ -2410,7 +2411,10 @@
         "accessEditDescription": "Thay đổi vai trò bảng điều khiển của tài khoản này.",
         "memberConflictTitle": "Đóng mục đang diễn ra?",
         "memberConflictDescription": "{handle} đã có một mục đang diễn ra với vai trò {role}. Khi lưu, mục đó sẽ được đóng vào ngày bắt đầu của mục này.",
-        "memberConflictConfirm": "Đóng và lưu"
+        "memberConflictConfirm": "Đóng và lưu",
+        "logoUploadFromHint": "Để trống nếu áp dụng từ trước đến nay.",
+        "logoSinceAlways": "Từ trước đến nay",
+        "logoUntilOngoing": "đang áp dụng"
       },
       "filterKindLabel": "Loại tổ chức",
       "filterKindAll": "Tất cả tổ chức",
@@ -2605,7 +2609,8 @@
           "empty": "Vui lòng chọn một hình ảnh.",
           "requiresLeft": "Hãy chọn ô \"Đã rời đội\" để đặt ngày rời.",
           "invalidDiscordId": "Nhập ID người dùng Discord hợp lệ (17 đến 20 chữ số) hoặc lời mời máy chủ (discord.gg/...).",
-          "invalidEmail": "Nhập địa chỉ email hợp lệ."
+          "invalidEmail": "Nhập địa chỉ email hợp lệ.",
+          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until})."
         },
         "fieldOrganization": "Tổ chức",
         "organizationPlaceholder": "Chọn một tổ chức",
@@ -2615,7 +2620,10 @@
         "organizationHint": "Một tổ chức được liên kết sẽ mất trang công khai của nó: các thành viên của nó hiển thị là nhân sự của đội này, và nó quản lý các stream của trận đấu của đội này từ bảng điều khiển.",
         "discordHint": "ID người dùng Discord (chế độ Developer, nhấp chuột phải vào hồ sơ, Copy User ID) hoặc liên kết mời máy chủ.",
         "rosterAddUntilLabel": "Rời vào",
-        "rosterInactiveSince": "Không hoạt động từ {date}"
+        "rosterInactiveSince": "Không hoạt động từ {date}",
+        "logoUploadFromHint": "Để trống nếu áp dụng từ trước đến nay.",
+        "logoSinceAlways": "Từ trước đến nay",
+        "logoUntilOngoing": "đang áp dụng"
       },
       "merge": {
         "title": "Gộp đội",
@@ -2876,12 +2884,16 @@
           "saveFailed": "Không thể lưu logo. Hãy thử lại sau một lát.",
           "empty": "Vui lòng chọn một hình ảnh.",
           "invalidDiscordId": "Nhập ID người dùng Discord hợp lệ (17 đến 20 chữ số) hoặc lời mời máy chủ (discord.gg/...).",
-          "requiresLeft": "Hãy chọn ô \"Đã rời đội\" để đặt ngày rời."
+          "requiresLeft": "Hãy chọn ô \"Đã rời đội\" để đặt ngày rời.",
+          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until})."
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "ID người dùng Discord (chế độ Developer, nhấp chuột phải vào hồ sơ, Copy User ID) hoặc liên kết mời máy chủ.",
         "historyAddUntilLabel": "Rời vào",
-        "historyInactiveSince": "Không hoạt động từ {date}"
+        "historyInactiveSince": "Không hoạt động từ {date}",
+        "logoUploadFromHint": "Để trống nếu áp dụng từ trước đến nay.",
+        "logoSinceAlways": "Từ trước đến nay",
+        "logoUntilOngoing": "đang áp dụng"
       },
       "merge": {
         "title": "Gộp tuyển thủ",
@@ -3371,8 +3383,12 @@
           "storageFailed": "Không thể lưu hình ảnh vào bộ nhớ. Hãy thử lại sau một lát.",
           "saveFailed": "Không thể lưu logo. Hãy thử lại sau một lát.",
           "empty": "Vui lòng chọn một hình ảnh.",
-          "notFound": "Logo này không còn tồn tại."
-        }
+          "notFound": "Logo này không còn tồn tại.",
+          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until})."
+        },
+        "logoUploadFromHint": "Để trống nếu áp dụng từ trước đến nay.",
+        "logoSinceAlways": "Từ trước đến nay",
+        "logoUntilOngoing": "đang áp dụng"
       },
       "adjustmentsButton": "Điều chỉnh",
       "adjustments": {
@@ -4175,7 +4191,10 @@
         "matchScopeNoTeams": "Chưa có đội nào được ghim vào bảng này nên bảng xếp hạng đang trống. Hãy gán đội cho bảng trước.",
         "matchScopeSwitchWarning": "Chuyển sang phạm vi giai đoạn sẽ chỉ liệt kê các đội đã ghim. Những đội đã thi đấu trong bảng này nhưng chưa được ghim sẽ biến mất khỏi bảng xếp hạng cho đến khi bạn ghim họ.",
         "fieldMatchWinPoints": "Điểm cho mỗi trận thắng",
-        "fieldMatchWinPointsHint": "Điểm đội nhận được cho mỗi trận thắng trong stage này, được tính vào loại điểm của giải đấu. Nhập 0 nếu không có."
+        "fieldMatchWinPointsHint": "Điểm đội nhận được cho mỗi trận thắng trong stage này, được tính vào loại điểm của giải đấu. Nhập 0 nếu không có.",
+        "entrantSearchPlaceholder": "Tìm đội",
+        "entrantUnassignedOnly": "Chỉ đội chưa có bảng",
+        "entrantNoResults": "Không tìm thấy đội nào."
       },
       "bracketPage": {
         "title": "Quản lý nhánh đấu",
@@ -4202,7 +4221,6 @@
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Đi tiếp đến {container} ({stage}, {tournament})",
         "destinationTournament": "Đi tiếp đến {tournament}",
-        "destinationPlacement": "Thứ hạng {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Chọn bảng hoặc kết quả trận đấu",
           "sourceSearch": "Tìm bảng hoặc trận đấu",
@@ -4219,9 +4237,7 @@
         "destinationKindPlacement": "Thứ hạng chung cuộc",
         "fieldDestinationContainer": "Vùng chứa đích",
         "fieldDestinationContainerPlaceholder": "Tìm một giải đấu, giai đoạn hoặc vùng chứa",
-        "fieldPlacement": "Thứ hạng",
-        "fieldPlacementLabel": "Nhãn thứ hạng",
-        "fieldPlacementLabelPlaceholder": "ví dụ: Vô địch, Á quân, Hạng 3 và 4",
+        "fieldPlacement": "Từ hạng",
         "fieldPoints": "Điểm",
         "fieldCashPrizeAmount": "Số tiền thưởng",
         "fieldCashPrizeCurrency": "Tiền tệ",
@@ -4244,7 +4260,8 @@
           "selfQualification": "Một quy tắc không thể đưa nguồn của chính nó quay lại chính nó.",
           "tooLong": "Quá dài.",
           "notInTournament": "Container này không thuộc giải đấu đã chọn.",
-          "formInvalid": "Một số trường cần chỉnh sửa, chưa có gì được lưu."
+          "formInvalid": "Một số trường cần chỉnh sửa, chưa có gì được lưu.",
+          "mustBeAfterPlacement": "Phải lớn hơn hoặc bằng hạng đầu."
         },
         "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "Quy tắc mới",
@@ -4255,7 +4272,29 @@
         "fieldDestinationTournamentSearch": "Tên hoặc ID giải đấu",
         "fieldDestinationContainerNeedsTournament": "Chọn giải đấu trước",
         "fieldDestinationContainerSearch": "Tìm giai đoạn hoặc container",
-        "loadingContainers": "Đang tải giai đoạn…"
+        "loadingContainers": "Đang tải giai đoạn…",
+        "automatic": {
+          "button": "Tạo tự động",
+          "title": "Tạo tự động",
+          "modeLeaderboard": "Xếp hạng từ nhánh đấu",
+          "modeGroups": "Tạo hàng loạt cho bảng đấu",
+          "loading": "Đang tải giải đấu…",
+          "noBrackets": "Không còn nhánh đấu đã biết nào cần bổ sung. Hệ thống nhận diện nhánh loại trực tiếp đơn, kép và ba chưa có quy tắc.",
+          "noGroups": "Giải đấu này không có bảng đấu.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "Đội thắng {match}",
+          "loser": "Đội thua {match}",
+          "selectAll": "Chọn tất cả",
+          "clearAll": "Bỏ chọn",
+          "groupsField": "Bảng nguồn",
+          "setHeading": "{stage}, {set}",
+          "create": "Tạo quy tắc",
+          "creating": "Đang tạo…",
+          "success": "{count, plural, other {Đã tạo # quy tắc.}}",
+          "loadError": "Không thể tải dữ liệu."
+        },
+        "fieldPlacementTo": "Đến hạng",
+        "placementToHint": "Hạng cuối của vị trí đồng hạng, ví dụ 6 cho hạng 5-6. Để trống nếu chỉ một hạng."
       },
       "finalStandings": {
         "heading": "Bảng xếp hạng cuối cùng",
@@ -5415,8 +5454,12 @@
           "storageFailed": "Không thể lưu hình ảnh vào bộ nhớ. Hãy thử lại sau một lát.",
           "saveFailed": "Không thể lưu logo. Hãy thử lại sau một lát.",
           "empty": "Vui lòng chọn một hình ảnh.",
-          "notFound": "Không tìm thấy giải đấu."
-        }
+          "notFound": "Không tìm thấy giải đấu.",
+          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until})."
+        },
+        "logoUploadFromHint": "Để trống nếu áp dụng từ trước đến nay.",
+        "logoSinceAlways": "Từ trước đến nay",
+        "logoUntilOngoing": "đang áp dụng"
       },
       "fieldOrganizer": "Đơn vị tổ chức",
       "organizerPlaceholder": "Chọn một tổ chức",
@@ -8959,5 +9002,12 @@
     "title": "Tài nguyên",
     "subtitle": "Các liên kết hữu ích của cộng đồng Game Changers {game}: máy chủ Discord, luật thi đấu và hơn thế nữa.",
     "empty": "Chưa có tài nguyên nào."
+  },
+  "placement": {
+    "first": "Hạng nhất",
+    "second": "Hạng nhì",
+    "third": "Hạng ba",
+    "single": "Hạng {rank}",
+    "range": "Hạng {from}-{to}"
   }
 }

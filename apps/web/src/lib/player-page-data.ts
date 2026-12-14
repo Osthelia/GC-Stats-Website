@@ -296,7 +296,6 @@ export type PlayerAchievement = {
   category: string | null;
   teamName: string;
   placement: number;
-  placementLabel: string | null;
   endDate: string | null;
 };
 
@@ -312,7 +311,6 @@ export async function getPlayerAchievements(game: GameSlug, personId: number): P
     .select({
       qualificationId: stageQualifications.id,
       placement: stageQualifications.placement,
-      placementLabel: stageQualifications.placementLabel,
       tournamentId: tournaments.id,
       tournamentName: tournaments.name,
       category: tournaments.category,

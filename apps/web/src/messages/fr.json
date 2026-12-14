@@ -2383,7 +2383,8 @@
           "ownerOnly": "Seul un propriétaire peut donner ou modifier le rôle propriétaire.",
           "userNotFound": "Compte introuvable.",
           "alreadyHasAccess": "Ce compte a déjà accès à cette organisation.",
-          "openConflict": "Une entrée en cours avec ce rôle existe déjà."
+          "openConflict": "Une entrée en cours avec ce rôle existe déjà.",
+          "overlap": "Un autre logo de ce thème couvre déjà cette période (début : {since}, fin : {until})."
         },
         "fieldGames": "Jeux",
         "viewPublic": "Voir la page publique",
@@ -2414,7 +2415,10 @@
         "accessEditDescription": "Modifie les rôles dashboard de ce compte.",
         "memberConflictTitle": "Clôturer l'entrée en cours ?",
         "memberConflictDescription": "{handle} a déjà une entrée en cours en tant que {role}. L'enregistrement la clôture à la date de début de celle-ci.",
-        "memberConflictConfirm": "Clôturer et enregistrer"
+        "memberConflictConfirm": "Clôturer et enregistrer",
+        "logoUploadFromHint": "Laisser vide pour depuis toujours.",
+        "logoSinceAlways": "Depuis toujours",
+        "logoUntilOngoing": "en cours"
       },
       "filterKindLabel": "Type d'organisation",
       "filterKindAll": "Toutes les organisations",
@@ -2609,7 +2613,8 @@
           "empty": "Merci de choisir une image.",
           "requiresLeft": "Coche « A quitté la team » pour renseigner une date de départ.",
           "invalidDiscordId": "Indiquez une ID utilisateur Discord valide (17 à 20 chiffres) ou une invitation de serveur (discord.gg/...).",
-          "invalidEmail": "Saisissez une adresse email valide."
+          "invalidEmail": "Saisissez une adresse email valide.",
+          "overlap": "Un autre logo de ce thème couvre déjà cette période (début : {since}, fin : {until})."
         },
         "fieldOrganization": "Organisation",
         "organizationPlaceholder": "Sélectionner une organisation",
@@ -2619,7 +2624,10 @@
         "organizationHint": "Une organisation liée perd sa page publique : ses membres apparaissent comme le staff de cette team, et elle gère depuis le dashboard les streams des matchs de cette team.",
         "discordHint": "ID utilisateur Discord (Mode développeur, clic droit sur le profil, Copier l'identifiant) ou lien d'invitation de serveur.",
         "rosterAddUntilLabel": "Parti le",
-        "rosterInactiveSince": "Inactif·ve depuis {date}"
+        "rosterInactiveSince": "Inactif·ve depuis {date}",
+        "logoUploadFromHint": "Laisser vide pour depuis toujours.",
+        "logoSinceAlways": "Depuis toujours",
+        "logoUntilOngoing": "en cours"
       },
       "merge": {
         "title": "Fusionner l'équipe",
@@ -2822,7 +2830,8 @@
           "saveFailed": "Le logo n'a pas pu être enregistré. Réessaie dans un instant.",
           "empty": "Merci de choisir une image.",
           "invalidDiscordId": "Indiquez une ID utilisateur Discord valide (17 à 20 chiffres) ou une invitation de serveur (discord.gg/...).",
-          "requiresLeft": "Coche « A quitté la team » pour renseigner une date de départ."
+          "requiresLeft": "Coche « A quitté la team » pour renseigner une date de départ.",
+          "overlap": "Un autre logo de ce thème couvre déjà cette période (début : {since}, fin : {until})."
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "ID utilisateur Discord (Mode développeur, clic droit sur le profil, Copier l'identifiant) ou lien d'invitation de serveur.",
@@ -2885,7 +2894,10 @@
         "deleteChooseGame": "Profil {game}",
         "deleteGameError": "{game} : {reason}",
         "historyAddUntilLabel": "Parti le",
-        "historyInactiveSince": "Inactif·ve depuis {date}"
+        "historyInactiveSince": "Inactif·ve depuis {date}",
+        "logoUploadFromHint": "Laisser vide pour depuis toujours.",
+        "logoSinceAlways": "Depuis toujours",
+        "logoUntilOngoing": "en cours"
       },
       "merge": {
         "title": "Fusionner le joueur·se",
@@ -3375,8 +3387,12 @@
           "storageFailed": "L'image n'a pas pu être enregistrée sur le stockage. Réessaie dans un instant.",
           "saveFailed": "Le logo n'a pas pu être enregistré. Réessaie dans un instant.",
           "empty": "Merci de choisir une image.",
-          "notFound": "Type de points introuvable."
-        }
+          "notFound": "Type de points introuvable.",
+          "overlap": "Un autre logo de ce thème couvre déjà cette période (début : {since}, fin : {until})."
+        },
+        "logoUploadFromHint": "Laisser vide pour depuis toujours.",
+        "logoSinceAlways": "Depuis toujours",
+        "logoUntilOngoing": "en cours"
       },
       "adjustmentsButton": "Ajustements",
       "adjustments": {
@@ -4181,7 +4197,10 @@
         "matchScopeNoTeams": "Aucune équipe n'est encore assignée à ce groupe, son classement est donc vide. Assignez-lui d'abord des équipes.",
         "matchScopeSwitchWarning": "Passer à la portée de la phase ne liste que les équipes assignées. Les équipes qui ont joué dans ce groupe sans être assignées disparaîtront de son classement tant que vous ne les assignez pas.",
         "fieldMatchWinPoints": "Points par victoire de match",
-        "fieldMatchWinPointsHint": "Points gagnés par une équipe pour chaque match remporté dans ce stage, comptés dans le type de points du tournoi. Mettre 0 pour aucun."
+        "fieldMatchWinPointsHint": "Points gagnés par une équipe pour chaque match remporté dans ce stage, comptés dans le type de points du tournoi. Mettre 0 pour aucun.",
+        "entrantSearchPlaceholder": "Rechercher une équipe",
+        "entrantUnassignedOnly": "Sans groupe uniquement",
+        "entrantNoResults": "Aucune équipe trouvée."
       },
       "bracketPage": {
         "title": "Gestion du bracket",
@@ -4208,7 +4227,6 @@
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Avance vers {container} ({stage}, {tournament})",
         "destinationTournament": "Avance vers {tournament}",
-        "destinationPlacement": "Placement {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Choisir un groupe ou un résultat de match",
           "sourceSearch": "Rechercher un groupe ou un match",
@@ -4225,9 +4243,7 @@
         "destinationKindPlacement": "Placement final",
         "fieldDestinationContainer": "Container de destination",
         "fieldDestinationContainerPlaceholder": "Rechercher un tournoi, un stage ou un container",
-        "fieldPlacement": "Placement",
-        "fieldPlacementLabel": "Libellé du placement",
-        "fieldPlacementLabelPlaceholder": "ex. Champion, Finaliste, 3e-4e",
+        "fieldPlacement": "De la place",
         "fieldPoints": "Points",
         "fieldCashPrizeAmount": "Montant du cash prize",
         "fieldCashPrizeCurrency": "Devise",
@@ -4250,7 +4266,8 @@
           "selfQualification": "Une règle ne peut pas renvoyer sa propre source vers elle-même.",
           "tooLong": "Trop long.",
           "notInTournament": "Ce container n'appartient pas au tournoi sélectionné.",
-          "formInvalid": "Certains champs sont à corriger, rien n'a été enregistré."
+          "formInvalid": "Certains champs sont à corriger, rien n'a été enregistré.",
+          "mustBeAfterPlacement": "Doit être supérieur ou égal à la première place."
         },
         "matchOption": "{label} : {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "Nouvelle règle",
@@ -4261,7 +4278,29 @@
         "fieldDestinationTournamentSearch": "Nom ou ID du tournoi",
         "fieldDestinationContainerNeedsTournament": "Choisis d'abord un tournoi",
         "fieldDestinationContainerSearch": "Rechercher une phase ou un container",
-        "loadingContainers": "Chargement des phases…"
+        "loadingContainers": "Chargement des phases…",
+        "automatic": {
+          "button": "Création automatique",
+          "title": "Création automatique",
+          "modeLeaderboard": "Classement depuis les brackets",
+          "modeGroups": "Création groupée pour les groupes",
+          "loading": "Chargement du tournoi…",
+          "noBrackets": "Aucun bracket connu à compléter. Les brackets à élimination simple, double et triple sans règles existantes sont détectés.",
+          "noGroups": "Ce tournoi n'a aucun groupe.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "Vainqueur de {match}",
+          "loser": "Perdant de {match}",
+          "selectAll": "Tout sélectionner",
+          "clearAll": "Tout retirer",
+          "groupsField": "Groupes sources",
+          "setHeading": "{stage}, {set}",
+          "create": "Créer les règles",
+          "creating": "Création…",
+          "success": "{count, plural, one {# règle créée.} other {# règles créées.}}",
+          "loadError": "Impossible de charger les données."
+        },
+        "fieldPlacementTo": "À la place",
+        "placementToHint": "Dernière place d'un classement partagé, par exemple 6 pour 5-6e. Laisser vide pour une place unique."
       },
       "finalStandings": {
         "heading": "Classement final",
@@ -5421,8 +5460,12 @@
           "storageFailed": "L'image n'a pas pu être enregistrée sur le stockage. Réessaie dans un instant.",
           "saveFailed": "Le logo n'a pas pu être enregistré. Réessaie dans un instant.",
           "empty": "Merci de choisir une image.",
-          "notFound": "Tournoi introuvable."
-        }
+          "notFound": "Tournoi introuvable.",
+          "overlap": "Un autre logo de ce thème couvre déjà cette période (début : {since}, fin : {until})."
+        },
+        "logoUploadFromHint": "Laisser vide pour depuis toujours.",
+        "logoSinceAlways": "Depuis toujours",
+        "logoUntilOngoing": "en cours"
       },
       "fieldOrganizer": "Organisateur",
       "organizerPlaceholder": "Sélectionner une organisation",
@@ -8963,5 +9006,12 @@
     "title": "Ressources",
     "subtitle": "Les liens utiles de la scène Game Changers {game} : serveurs Discord, règlements et plus encore.",
     "empty": "Aucune ressource pour le moment."
+  },
+  "placement": {
+    "first": "Première place",
+    "second": "Deuxième place",
+    "third": "Troisième place",
+    "single": "{rank}e place",
+    "range": "{from}-{to}e place"
   }
 }

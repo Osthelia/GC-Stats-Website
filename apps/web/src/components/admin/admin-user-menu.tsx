@@ -15,7 +15,13 @@ import { signOut, useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { Avatar, AvatarFallback, AvatarImage } from "@osthelia/dashboard-ui/components/avatar";
 import { Button } from "@osthelia/dashboard-ui/components/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@osthelia/dashboard-ui/components/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@osthelia/dashboard-ui/components/dropdown-menu";
 import { Skeleton } from "@osthelia/dashboard-ui/components/skeleton";
 import { Link } from "@/i18n/navigation";
 

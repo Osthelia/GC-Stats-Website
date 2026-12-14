@@ -2386,7 +2386,8 @@
           "ownerOnly": "Hanya pemilik yang dapat memberikan atau menyunting peran pemilik.",
           "userNotFound": "Akun tidak ditemukan.",
           "alreadyHasAccess": "Akun ini sudah memiliki akses ke organisasi ini.",
-          "openConflict": "Sudah ada entri berjalan dengan peran ini."
+          "openConflict": "Sudah ada entri berjalan dengan peran ini.",
+          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until})."
         },
         "fieldGames": "Game",
         "viewPublic": "Lihat halaman publik",
@@ -2417,7 +2418,10 @@
         "accessEditDescription": "Ubah peran dashboard akun ini.",
         "memberConflictTitle": "Tutup entri yang sedang berjalan?",
         "memberConflictDescription": "{handle} sudah memiliki entri berjalan sebagai {role}. Menyimpan akan menutupnya pada tanggal mulai entri ini.",
-        "memberConflictConfirm": "Tutup dan simpan"
+        "memberConflictConfirm": "Tutup dan simpan",
+        "logoUploadFromHint": "Kosongkan untuk sejak awal.",
+        "logoSinceAlways": "Sejak awal",
+        "logoUntilOngoing": "berlangsung"
       },
       "filterKindLabel": "Jenis organisasi",
       "filterKindAll": "Semua organisasi",
@@ -2612,7 +2616,8 @@
           "empty": "Silakan pilih gambar.",
           "requiresLeft": "Centang kotak \"Sudah keluar dari tim\" untuk mengatur tanggal keluar.",
           "invalidDiscordId": "Masukkan ID pengguna Discord yang valid (17 sampai 20 digit) atau undangan server (discord.gg/...).",
-          "invalidEmail": "Masukkan alamat email yang valid."
+          "invalidEmail": "Masukkan alamat email yang valid.",
+          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until})."
         },
         "fieldOrganization": "Organisasi",
         "organizationPlaceholder": "Pilih organisasi",
@@ -2622,7 +2627,10 @@
         "organizationHint": "Organisasi yang tertaut kehilangan halaman publiknya: anggotanya muncul sebagai staf tim ini, dan ia mengelola siaran pertandingan tim ini dari dasbor.",
         "discordHint": "ID pengguna Discord (mode Developer, klik kanan pada profil, Salin ID Pengguna) atau tautan undangan server.",
         "rosterAddUntilLabel": "Keluar pada",
-        "rosterInactiveSince": "Tidak aktif sejak {date}"
+        "rosterInactiveSince": "Tidak aktif sejak {date}",
+        "logoUploadFromHint": "Kosongkan untuk sejak awal.",
+        "logoSinceAlways": "Sejak awal",
+        "logoUntilOngoing": "berlangsung"
       },
       "merge": {
         "title": "Gabungkan tim",
@@ -2883,12 +2891,16 @@
           "saveFailed": "Logo tidak dapat disimpan. Coba lagi sebentar lagi.",
           "empty": "Silakan pilih gambar.",
           "invalidDiscordId": "Masukkan ID pengguna Discord yang valid (17 sampai 20 digit) atau undangan server (discord.gg/...).",
-          "requiresLeft": "Centang kotak \"Sudah keluar dari tim\" untuk mengatur tanggal keluar."
+          "requiresLeft": "Centang kotak \"Sudah keluar dari tim\" untuk mengatur tanggal keluar.",
+          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until})."
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "ID pengguna Discord (mode Developer, klik kanan pada profil, Salin ID Pengguna) atau tautan undangan server.",
         "historyAddUntilLabel": "Keluar pada",
-        "historyInactiveSince": "Tidak aktif sejak {date}"
+        "historyInactiveSince": "Tidak aktif sejak {date}",
+        "logoUploadFromHint": "Kosongkan untuk sejak awal.",
+        "logoSinceAlways": "Sejak awal",
+        "logoUntilOngoing": "berlangsung"
       },
       "merge": {
         "title": "Gabungkan pemain",
@@ -3378,8 +3390,12 @@
           "storageFailed": "Gambar tidak dapat disimpan ke penyimpanan. Coba lagi sebentar lagi.",
           "saveFailed": "Logo tidak dapat disimpan. Coba lagi sebentar lagi.",
           "empty": "Silakan pilih gambar.",
-          "notFound": "Logo ini sudah tidak ada."
-        }
+          "notFound": "Logo ini sudah tidak ada.",
+          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until})."
+        },
+        "logoUploadFromHint": "Kosongkan untuk sejak awal.",
+        "logoSinceAlways": "Sejak awal",
+        "logoUntilOngoing": "berlangsung"
       },
       "adjustmentsButton": "Penyesuaian",
       "adjustments": {
@@ -4182,7 +4198,10 @@
         "matchScopeNoTeams": "Belum ada tim yang disematkan ke grup ini, jadi tabelnya kosong. Tetapkan tim ke grup ini terlebih dahulu.",
         "matchScopeSwitchWarning": "Beralih ke cakupan stage hanya akan menampilkan tim yang disematkan. Tim yang bermain di grup ini tetapi tidak disematkan akan hilang dari tabelnya sampai Anda menyematkannya.",
         "fieldMatchWinPoints": "Poin per kemenangan pertandingan",
-        "fieldMatchWinPointsHint": "Poin yang didapat tim untuk setiap pertandingan yang dimenangkan di stage ini, dihitung dalam jenis poin turnamen. Isi 0 jika tanpa poin."
+        "fieldMatchWinPointsHint": "Poin yang didapat tim untuk setiap pertandingan yang dimenangkan di stage ini, dihitung dalam jenis poin turnamen. Isi 0 jika tanpa poin.",
+        "entrantSearchPlaceholder": "Cari tim",
+        "entrantUnassignedOnly": "Hanya tanpa grup",
+        "entrantNoResults": "Tim tidak ditemukan."
       },
       "bracketPage": {
         "title": "Manajemen bracket",
@@ -4209,7 +4228,6 @@
         "matchLabelFallback": "ronde {round}",
         "destinationContainer": "Maju ke {container} ({stage}, {tournament})",
         "destinationTournament": "Lolos ke {tournament}",
-        "destinationPlacement": "Peringkat {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Pilih grup atau hasil pertandingan",
           "sourceSearch": "Cari grup atau pertandingan",
@@ -4226,9 +4244,7 @@
         "destinationKindPlacement": "Peringkat akhir",
         "fieldDestinationContainer": "Kontainer tujuan",
         "fieldDestinationContainerPlaceholder": "Cari turnamen, tahap, atau kontainer",
-        "fieldPlacement": "Peringkat",
-        "fieldPlacementLabel": "Label peringkat",
-        "fieldPlacementLabelPlaceholder": "mis. Juara, Runner up, 3 sampai 4",
+        "fieldPlacement": "Dari peringkat",
         "fieldPoints": "Poin",
         "fieldCashPrizeAmount": "Jumlah hadiah uang",
         "fieldCashPrizeCurrency": "Mata uang",
@@ -4251,7 +4267,8 @@
           "selfQualification": "Aturan tidak boleh mengirim sumbernya sendiri kembali ke dirinya.",
           "tooLong": "Terlalu panjang.",
           "notInTournament": "Container ini tidak termasuk dalam turnamen yang dipilih.",
-          "formInvalid": "Beberapa kolom perlu diperbaiki, tidak ada yang disimpan."
+          "formInvalid": "Beberapa kolom perlu diperbaiki, tidak ada yang disimpan.",
+          "mustBeAfterPlacement": "Harus lebih besar atau sama dengan peringkat awal."
         },
         "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "Aturan baru",
@@ -4262,7 +4279,29 @@
         "fieldDestinationTournamentSearch": "Nama turnamen atau ID",
         "fieldDestinationContainerNeedsTournament": "Pilih turnamen terlebih dahulu",
         "fieldDestinationContainerSearch": "Cari tahap atau container",
-        "loadingContainers": "Memuat tahap…"
+        "loadingContainers": "Memuat tahap…",
+        "automatic": {
+          "button": "Pembuatan otomatis",
+          "title": "Pembuatan otomatis",
+          "modeLeaderboard": "Peringkat dari bracket",
+          "modeGroups": "Buat massal untuk grup",
+          "loading": "Memuat turnamen…",
+          "noBrackets": "Tidak ada bracket yang dikenal untuk dilengkapi. Bracket eliminasi tunggal, ganda, dan tiga kali tanpa aturan akan terdeteksi.",
+          "noGroups": "Turnamen ini tidak memiliki grup.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "Pemenang {match}",
+          "loser": "Yang kalah di {match}",
+          "selectAll": "Pilih semua",
+          "clearAll": "Batalkan pilihan",
+          "groupsField": "Grup sumber",
+          "setHeading": "{stage}, {set}",
+          "create": "Buat aturan",
+          "creating": "Membuat…",
+          "success": "{count, plural, other {# aturan dibuat.}}",
+          "loadError": "Data tidak dapat dimuat."
+        },
+        "fieldPlacementTo": "Sampai peringkat",
+        "placementToHint": "Peringkat terakhir dari posisi bersama, misalnya 6 untuk 5-6. Kosongkan untuk satu peringkat."
       },
       "finalStandings": {
         "heading": "Klasemen akhir",
@@ -5422,8 +5461,12 @@
           "storageFailed": "Gambar tidak dapat disimpan ke penyimpanan. Coba lagi sebentar lagi.",
           "saveFailed": "Logo tidak dapat disimpan. Coba lagi sebentar lagi.",
           "empty": "Silakan pilih gambar.",
-          "notFound": "Turnamen tidak ditemukan."
-        }
+          "notFound": "Turnamen tidak ditemukan.",
+          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until})."
+        },
+        "logoUploadFromHint": "Kosongkan untuk sejak awal.",
+        "logoSinceAlways": "Sejak awal",
+        "logoUntilOngoing": "berlangsung"
       },
       "fieldOrganizer": "Penyelenggara",
       "organizerPlaceholder": "Pilih organisasi",
@@ -8966,5 +9009,12 @@
     "title": "Sumber daya",
     "subtitle": "Tautan berguna untuk skena Game Changers {game}: server Discord, buku aturan, dan lainnya.",
     "empty": "Belum ada sumber daya."
+  },
+  "placement": {
+    "first": "Juara pertama",
+    "second": "Juara kedua",
+    "third": "Juara ketiga",
+    "single": "Peringkat {rank}",
+    "range": "Peringkat {from}-{to}"
   }
 }

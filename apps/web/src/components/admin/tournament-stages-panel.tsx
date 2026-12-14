@@ -192,6 +192,7 @@ function ContainerRow({
           stageId={stage.id}
           container={container}
           entrants={entrants}
+          assignedElsewhere={assignedElsewhere}
           open={editingParticipants}
           onOpenChange={setEditingParticipants}
         />

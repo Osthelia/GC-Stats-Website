@@ -349,7 +349,7 @@ export async function submitChangeRequest(
       if (op.type === "delete") {
         logoHistoryItems.push({ field: "logo_delete", oldValue: { logoId: op.logoId }, newValue: null });
       } else {
-        if (!DATE_RE.test(op.since)) return { ok: false, fieldErrors: {}, formError: "invalidLogo" };
+        if (op.since && !DATE_RE.test(op.since)) return { ok: false, fieldErrors: {}, formError: "invalidLogo" };
         if (op.until && !DATE_RE.test(op.until)) return { ok: false, fieldErrors: {}, formError: "invalidLogo" };
         logoHistoryItems.push({
           field: "logo_edit",

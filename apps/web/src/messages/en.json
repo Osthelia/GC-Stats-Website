@@ -2379,7 +2379,8 @@
           "ownerOnly": "Only an owner can grant or edit the owner role.",
           "userNotFound": "Account not found.",
           "alreadyHasAccess": "This account already has access to this organization.",
-          "openConflict": "An ongoing entry with this role already exists."
+          "openConflict": "An ongoing entry with this role already exists.",
+          "overlap": "Another logo with this theme already covers this period (start: {since}, end: {until})."
         },
         "fieldGames": "Games",
         "viewPublic": "View public page",
@@ -2410,7 +2411,10 @@
         "accessEditDescription": "Change the dashboard roles of this account.",
         "memberConflictTitle": "Close the current entry?",
         "memberConflictDescription": "{handle} already has an ongoing entry as {role}. Saving closes it on the start date of this one.",
-        "memberConflictConfirm": "Close and save"
+        "memberConflictConfirm": "Close and save",
+        "logoUploadFromHint": "Leave empty for since forever.",
+        "logoSinceAlways": "Since forever",
+        "logoUntilOngoing": "ongoing"
       },
       "filterKindLabel": "Organization type",
       "filterKindAll": "All organizations",
@@ -2605,7 +2609,8 @@
           "empty": "Please choose an image.",
           "requiresLeft": "Pick the \"Has left the team\" box to set a leave date.",
           "invalidDiscordId": "Enter a valid Discord user ID (17 to 20 digits) or a server invite (discord.gg/...).",
-          "invalidEmail": "Enter a valid email address."
+          "invalidEmail": "Enter a valid email address.",
+          "overlap": "Another logo with this theme already covers this period (start: {since}, end: {until})."
         },
         "fieldOrganization": "Organization",
         "organizationPlaceholder": "Select an organization",
@@ -2615,7 +2620,10 @@
         "organizationHint": "A linked organization loses its public page: its members appear as this team's staff, and it manages the streams of this team's matches from the dashboard.",
         "discordHint": "Discord user ID (Developer mode, right click on the profile, Copy User ID) or a server invite link.",
         "rosterAddUntilLabel": "Left on",
-        "rosterInactiveSince": "Inactive since {date}"
+        "rosterInactiveSince": "Inactive since {date}",
+        "logoUploadFromHint": "Leave empty for since forever.",
+        "logoSinceAlways": "Since forever",
+        "logoUntilOngoing": "ongoing"
       },
       "merge": {
         "title": "Merge team",
@@ -2818,7 +2826,8 @@
           "saveFailed": "The logo couldn't be saved. Try again in a moment.",
           "empty": "Please choose an image.",
           "invalidDiscordId": "Enter a valid Discord user ID (17 to 20 digits) or a server invite (discord.gg/...).",
-          "requiresLeft": "Pick the \"Has left the team\" box to set a leave date."
+          "requiresLeft": "Pick the \"Has left the team\" box to set a leave date.",
+          "overlap": "Another logo with this theme already covers this period (start: {since}, end: {until})."
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "Discord user ID (Developer mode, right click on the profile, Copy User ID) or a server invite link.",
@@ -2881,7 +2890,10 @@
         "deleteChooseGame": "{game} profile",
         "deleteGameError": "{game}: {reason}",
         "historyAddUntilLabel": "Left on",
-        "historyInactiveSince": "Inactive since {date}"
+        "historyInactiveSince": "Inactive since {date}",
+        "logoUploadFromHint": "Leave empty for since forever.",
+        "logoSinceAlways": "Since forever",
+        "logoUntilOngoing": "ongoing"
       },
       "merge": {
         "title": "Merge player",
@@ -3371,8 +3383,12 @@
           "storageFailed": "The image couldn't be saved to storage. Try again in a moment.",
           "saveFailed": "The logo couldn't be saved. Try again in a moment.",
           "empty": "Please choose an image.",
-          "notFound": "Point type not found."
-        }
+          "notFound": "Point type not found.",
+          "overlap": "Another logo with this theme already covers this period (start: {since}, end: {until})."
+        },
+        "logoUploadFromHint": "Leave empty for since forever.",
+        "logoSinceAlways": "Since forever",
+        "logoUntilOngoing": "ongoing"
       },
       "adjustmentsButton": "Adjustments",
       "adjustments": {
@@ -4177,7 +4193,10 @@
         "matchScopeNoTeams": "No teams are pinned to this group yet, so its table is empty. Assign teams to it first.",
         "matchScopeSwitchWarning": "Switching to stage scope lists only the pinned teams. Teams that played in this group but aren't pinned will disappear from its table until you pin them.",
         "fieldMatchWinPoints": "Points per match win",
-        "fieldMatchWinPointsHint": "Points a team earns for each match it wins in this stage, counted in the tournament's point type. Use 0 for none."
+        "fieldMatchWinPointsHint": "Points a team earns for each match it wins in this stage, counted in the tournament's point type. Use 0 for none.",
+        "entrantSearchPlaceholder": "Search a team",
+        "entrantUnassignedOnly": "Unassigned only",
+        "entrantNoResults": "No team found."
       },
       "bracketPage": {
         "title": "Bracket management",
@@ -4204,7 +4223,6 @@
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Advances to {container} ({stage}, {tournament})",
         "destinationTournament": "Advances to {tournament}",
-        "destinationPlacement": "Placement {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Select a group or a match result",
           "sourceSearch": "Search a group or a match",
@@ -4221,9 +4239,7 @@
         "destinationKindPlacement": "Final placement",
         "fieldDestinationContainer": "Destination container",
         "fieldDestinationContainerPlaceholder": "Search a tournament, stage or container",
-        "fieldPlacement": "Placement",
-        "fieldPlacementLabel": "Placement label",
-        "fieldPlacementLabelPlaceholder": "e.g. Champion, Runner-up, 3rd-4th",
+        "fieldPlacement": "From place",
         "fieldPoints": "Points",
         "fieldCashPrizeAmount": "Cash prize amount",
         "fieldCashPrizeCurrency": "Currency",
@@ -4246,7 +4262,8 @@
           "selfQualification": "A rule can't send its own source back into itself.",
           "tooLong": "Too long.",
           "notInTournament": "This container does not belong to the selected tournament.",
-          "formInvalid": "Some fields need a correction, nothing was saved."
+          "formInvalid": "Some fields need a correction, nothing was saved.",
+          "mustBeAfterPlacement": "Must be greater than or equal to the first place."
         },
         "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "New rule",
@@ -4257,7 +4274,29 @@
         "fieldDestinationTournamentSearch": "Tournament name or ID",
         "fieldDestinationContainerNeedsTournament": "Select a tournament first",
         "fieldDestinationContainerSearch": "Search a stage or container",
-        "loadingContainers": "Loading stages…"
+        "loadingContainers": "Loading stages…",
+        "automatic": {
+          "button": "Automatic creation",
+          "title": "Automatic creation",
+          "modeLeaderboard": "Leaderboard from brackets",
+          "modeGroups": "Bulk create for groups",
+          "loading": "Loading the tournament…",
+          "noBrackets": "No known bracket left to fill. Single, double and triple elimination brackets without existing rules are detected.",
+          "noGroups": "This tournament has no group.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "Winner of {match}",
+          "loser": "Loser of {match}",
+          "selectAll": "Select all",
+          "clearAll": "Clear",
+          "groupsField": "Source groups",
+          "setHeading": "{stage}, {set}",
+          "create": "Create rules",
+          "creating": "Creating…",
+          "success": "{count, plural, one {# rule created.} other {# rules created.}}",
+          "loadError": "The data could not be loaded."
+        },
+        "fieldPlacementTo": "To place",
+        "placementToHint": "Last place of a shared placement, such as 6 for 5-6th. Leave empty for a single place."
       },
       "finalStandings": {
         "heading": "Final standings",
@@ -5417,8 +5456,12 @@
           "storageFailed": "The image couldn't be saved to storage. Try again in a moment.",
           "saveFailed": "The logo couldn't be saved. Try again in a moment.",
           "empty": "Please choose an image.",
-          "notFound": "Tournament not found."
-        }
+          "notFound": "Tournament not found.",
+          "overlap": "Another logo with this theme already covers this period (start: {since}, end: {until})."
+        },
+        "logoUploadFromHint": "Leave empty for since forever.",
+        "logoSinceAlways": "Since forever",
+        "logoUntilOngoing": "ongoing"
       },
       "fieldOrganizer": "Organizer",
       "organizerPlaceholder": "Select an organization",
@@ -8959,5 +9002,12 @@
     "title": "Resources",
     "subtitle": "Useful links of the {game} Game Changers scene: Discord servers, rulebooks and more.",
     "empty": "No resources yet."
+  },
+  "placement": {
+    "first": "First place",
+    "second": "Second place",
+    "third": "Third place",
+    "single": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place",
+    "range": "{from}-{to, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place"
   }
 }

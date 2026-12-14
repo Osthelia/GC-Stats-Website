@@ -2371,7 +2371,8 @@
           "ownerOnly": "只有所有者才能授予或修改所有者角色。",
           "userNotFound": "未找到該帳戶。",
           "alreadyHasAccess": "該帳戶已擁有此機構的訪問許可權。",
-          "openConflict": "此角色已有一筆進行中的紀錄。"
+          "openConflict": "此角色已有一筆進行中的紀錄。",
+          "overlap": "此主題的另一個標誌已涵蓋這段期間（開始：{since}，結束：{until}）。"
         },
         "fieldGames": "遊戲",
         "viewPublic": "檢視公開頁面",
@@ -2402,7 +2403,10 @@
         "accessEditDescription": "修改此帳號的控制台角色。",
         "memberConflictTitle": "結束進行中的紀錄？",
         "memberConflictDescription": "{handle} 已有一筆角色為 {role} 的進行中紀錄。儲存後，該紀錄將於本紀錄的開始日期結束。",
-        "memberConflictConfirm": "結束並儲存"
+        "memberConflictConfirm": "結束並儲存",
+        "logoUploadFromHint": "留空表示一直以來。",
+        "logoSinceAlways": "一直以來",
+        "logoUntilOngoing": "進行中"
       },
       "filterKindLabel": "組織類型",
       "filterKindAll": "所有組織",
@@ -2597,7 +2601,8 @@
           "empty": "請選擇一張圖片。",
           "requiresLeft": "勾選「已離開戰隊」後才能填寫離開日期。",
           "invalidDiscordId": "請輸入有效的 Discord 使用者 ID(17 到 20 位數字)或伺服器邀請連結(discord.gg/...)。",
-          "invalidEmail": "請輸入有效的電子郵件地址。"
+          "invalidEmail": "請輸入有效的電子郵件地址。",
+          "overlap": "此主題的另一個標誌已涵蓋這段期間（開始：{since}，結束：{until}）。"
         },
         "fieldOrganization": "組織",
         "organizationPlaceholder": "選擇組織",
@@ -2607,7 +2612,10 @@
         "organizationHint": "關聯的組織將失去公開頁面：其成員會顯示為該戰隊的工作人員，並且可在後臺管理該戰隊比賽的直播。",
         "discordHint": "Discord 使用者 ID(開發者模式,右鍵點選個人資料,複製使用者 ID)或伺服器邀請連結。",
         "rosterAddUntilLabel": "離開於",
-        "rosterInactiveSince": "自 {date} 起不再活躍"
+        "rosterInactiveSince": "自 {date} 起不再活躍",
+        "logoUploadFromHint": "留空表示一直以來。",
+        "logoSinceAlways": "一直以來",
+        "logoUntilOngoing": "進行中"
       },
       "merge": {
         "title": "合併戰隊",
@@ -2868,12 +2876,16 @@
           "saveFailed": "無法儲存徽標。請稍後再試。",
           "empty": "請選擇一張圖片。",
           "invalidDiscordId": "請輸入有效的 Discord 使用者 ID(17 到 20 位數字)或伺服器邀請連結(discord.gg/...)。",
-          "requiresLeft": "勾選「已離開戰隊」後才能填寫離開日期。"
+          "requiresLeft": "勾選「已離開戰隊」後才能填寫離開日期。",
+          "overlap": "此主題的另一個標誌已涵蓋這段期間（開始：{since}，結束：{until}）。"
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "Discord 使用者 ID(開發者模式,右鍵點選個人資料,複製使用者 ID)或伺服器邀請連結。",
         "historyAddUntilLabel": "離開於",
-        "historyInactiveSince": "自 {date} 起不再活躍"
+        "historyInactiveSince": "自 {date} 起不再活躍",
+        "logoUploadFromHint": "留空表示一直以來。",
+        "logoSinceAlways": "一直以來",
+        "logoUntilOngoing": "進行中"
       },
       "merge": {
         "title": "合併選手",
@@ -3363,8 +3375,12 @@
           "storageFailed": "無法將圖片儲存到儲存。請稍後再試。",
           "saveFailed": "無法儲存徽標。請稍後再試。",
           "empty": "請選擇一張圖片。",
-          "notFound": "該商標已不存在。"
-        }
+          "notFound": "該商標已不存在。",
+          "overlap": "此主題的另一個標誌已涵蓋這段期間（開始：{since}，結束：{until}）。"
+        },
+        "logoUploadFromHint": "留空表示一直以來。",
+        "logoSinceAlways": "一直以來",
+        "logoUntilOngoing": "進行中"
       },
       "adjustmentsButton": "調整",
       "adjustments": {
@@ -4167,7 +4183,10 @@
         "matchScopeNoTeams": "此小組尚未固定任何隊伍，因此積分表是空的。請先為其指派隊伍。",
         "matchScopeSwitchWarning": "切換為階段範圍後只會列出已固定的隊伍。曾在此小組比賽但未固定的隊伍，在固定之前不會顯示於積分表。",
         "fieldMatchWinPoints": "每場比賽勝利積分",
-        "fieldMatchWinPointsHint": "隊伍在此階段每贏一場比賽獲得的積分,計入賽事的積分類型。無積分請填 0。"
+        "fieldMatchWinPointsHint": "隊伍在此階段每贏一場比賽獲得的積分,計入賽事的積分類型。無積分請填 0。",
+        "entrantSearchPlaceholder": "搜尋戰隊",
+        "entrantUnassignedOnly": "僅顯示未分組",
+        "entrantNoResults": "找不到戰隊。"
       },
       "bracketPage": {
         "title": "對陣表管理",
@@ -4194,7 +4213,6 @@
         "matchLabelFallback": "第 {round} 輪",
         "destinationContainer": "晉級至 {container}（{stage}，{tournament}）",
         "destinationTournament": "晉級至 {tournament}",
-        "destinationPlacement": "名次 {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "選擇小組或比賽結果",
           "sourceSearch": "搜尋小組或比賽",
@@ -4211,9 +4229,7 @@
         "destinationKindPlacement": "最終名次",
         "fieldDestinationContainer": "目標容器",
         "fieldDestinationContainerPlaceholder": "搜尋賽事、階段或容器",
-        "fieldPlacement": "名次",
-        "fieldPlacementLabel": "名次標籤",
-        "fieldPlacementLabelPlaceholder": "例如冠軍、亞軍、第三四名",
+        "fieldPlacement": "起始名次",
         "fieldPoints": "積分",
         "fieldCashPrizeAmount": "獎金金額",
         "fieldCashPrizeCurrency": "貨幣",
@@ -4236,7 +4252,8 @@
           "selfQualification": "規則不能將自身來源重新指回自身。",
           "tooLong": "內容過長。",
           "notInTournament": "此容器不屬於所選賽事。",
-          "formInvalid": "部分欄位需要修正，尚未儲存任何內容。"
+          "formInvalid": "部分欄位需要修正，尚未儲存任何內容。",
+          "mustBeAfterPlacement": "必須大於或等於起始名次。"
         },
         "matchOption": "{label}：{a} vs {b}（{container}，{stage}）",
         "formTitleCreate": "新增規則",
@@ -4247,7 +4264,29 @@
         "fieldDestinationTournamentSearch": "賽事名稱或 ID",
         "fieldDestinationContainerNeedsTournament": "請先選擇賽事",
         "fieldDestinationContainerSearch": "搜尋階段或容器",
-        "loadingContainers": "正在載入階段…"
+        "loadingContainers": "正在載入階段…",
+        "automatic": {
+          "button": "自動建立",
+          "title": "自動建立",
+          "modeLeaderboard": "依對戰表產生排名",
+          "modeGroups": "批次建立分組規則",
+          "loading": "正在載入賽事…",
+          "noBrackets": "沒有可補充的已知對戰表。系統可辨識尚無規則的單敗、雙敗和三敗淘汰對戰表。",
+          "noGroups": "此賽事沒有分組。",
+          "bracketHeading": "{stage}（{containers}）",
+          "winner": "{match} 勝者",
+          "loser": "{match} 敗者",
+          "selectAll": "全選",
+          "clearAll": "清除",
+          "groupsField": "來源分組",
+          "setHeading": "{stage}，{set}",
+          "create": "建立規則",
+          "creating": "建立中…",
+          "success": "{count, plural, other {已建立 # 條規則。}}",
+          "loadError": "無法載入資料。"
+        },
+        "fieldPlacementTo": "結束名次",
+        "placementToHint": "並列名次的最後一名，例如第5-6名填6。單一名次請留空。"
       },
       "finalStandings": {
         "heading": "最終排名",
@@ -5407,8 +5446,12 @@
           "storageFailed": "無法將圖片儲存到儲存。請稍後再試。",
           "saveFailed": "無法儲存徽標。請稍後再試。",
           "empty": "請選擇一張圖片。",
-          "notFound": "未找到該賽事。"
-        }
+          "notFound": "未找到該賽事。",
+          "overlap": "此主題的另一個標誌已涵蓋這段期間（開始：{since}，結束：{until}）。"
+        },
+        "logoUploadFromHint": "留空表示一直以來。",
+        "logoSinceAlways": "一直以來",
+        "logoUntilOngoing": "進行中"
       },
       "fieldOrganizer": "主辦方",
       "organizerPlaceholder": "選擇組織",
@@ -8951,5 +8994,12 @@
     "title": "資源",
     "subtitle": "{game} Game Changers 賽場的實用連結：Discord 伺服器、規則手冊等。",
     "empty": "目前沒有資源。"
+  },
+  "placement": {
+    "first": "第一名",
+    "second": "第二名",
+    "third": "第三名",
+    "single": "第{rank}名",
+    "range": "第{from}-{to}名"
   }
 }

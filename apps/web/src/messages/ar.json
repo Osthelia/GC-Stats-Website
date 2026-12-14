@@ -2375,7 +2375,8 @@
           "ownerOnly": "المالك وحده يمكنه منح دور المالك أو تعديله.",
           "userNotFound": "الحساب غير موجود.",
           "alreadyHasAccess": "هذا الحساب لديه وصول إلى هذه المنظمة بالفعل.",
-          "openConflict": "يوجد بالفعل سجل جارٍ بهذا الدور."
+          "openConflict": "يوجد بالفعل سجل جارٍ بهذا الدور.",
+          "overlap": "يوجد شعار آخر بهذا المظهر يغطي هذه الفترة بالفعل (البداية: {since}، النهاية: {until})."
         },
         "fieldGames": "الألعاب",
         "viewPublic": "عرض الصفحة العامة",
@@ -2406,7 +2407,10 @@
         "accessEditDescription": "غيّر أدوار لوحة التحكم لهذا الحساب.",
         "memberConflictTitle": "هل تريد إغلاق السجل الجاري؟",
         "memberConflictDescription": "لدى {handle} سجل جارٍ بدور {role}. عند الحفظ سيُغلق في تاريخ بداية هذا السجل.",
-        "memberConflictConfirm": "إغلاق وحفظ"
+        "memberConflictConfirm": "إغلاق وحفظ",
+        "logoUploadFromHint": "اتركه فارغًا للدلالة على منذ البداية.",
+        "logoSinceAlways": "منذ البداية",
+        "logoUntilOngoing": "مستمر"
       },
       "filterKindLabel": "نوع المؤسسة",
       "filterKindAll": "كل المؤسسات",
@@ -2601,7 +2605,8 @@
           "empty": "يرجى اختيار صورة.",
           "requiresLeft": "حدد « غادر الفريق » لإدخال تاريخ المغادرة.",
           "invalidDiscordId": "أدخل معرّف مستخدم Discord صالحًا (من 17 إلى 20 رقمًا) أو دعوة خادم (discord.gg/...).",
-          "invalidEmail": "أدخل عنوان بريد إلكتروني صالحًا."
+          "invalidEmail": "أدخل عنوان بريد إلكتروني صالحًا.",
+          "overlap": "يوجد شعار آخر بهذا المظهر يغطي هذه الفترة بالفعل (البداية: {since}، النهاية: {until})."
         },
         "fieldOrganization": "المؤسسة",
         "organizationPlaceholder": "اختر مؤسسة",
@@ -2611,7 +2616,10 @@
         "organizationHint": "تفقد المؤسسة المرتبطة صفحتها العامة: يظهر أعضاؤها كطاقم لهذا الفريق، وتدير من لوحة التحكم بثوث مباريات هذا الفريق.",
         "discordHint": "معرّف مستخدم Discord (وضع المطور، نقر بزر الماوس الأيمن على الملف الشخصي، نسخ معرّف المستخدم) أو رابط دعوة خادم.",
         "rosterAddUntilLabel": "تاريخ المغادرة",
-        "rosterInactiveSince": "غير نشطة منذ {date}"
+        "rosterInactiveSince": "غير نشطة منذ {date}",
+        "logoUploadFromHint": "اتركه فارغًا للدلالة على منذ البداية.",
+        "logoSinceAlways": "منذ البداية",
+        "logoUntilOngoing": "مستمر"
       },
       "merge": {
         "title": "دمج الفريق",
@@ -2814,7 +2822,8 @@
           "saveFailed": "تعذر حفظ الشعار. حاول مرة أخرى بعد قليل.",
           "empty": "يرجى اختيار صورة.",
           "invalidDiscordId": "أدخل معرّف مستخدم Discord صالحًا (من 17 إلى 20 رقمًا) أو دعوة خادم (discord.gg/...).",
-          "requiresLeft": "حدد « غادر الفريق » لإدخال تاريخ المغادرة."
+          "requiresLeft": "حدد « غادر الفريق » لإدخال تاريخ المغادرة.",
+          "overlap": "يوجد شعار آخر بهذا المظهر يغطي هذه الفترة بالفعل (البداية: {since}، النهاية: {until})."
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "معرّف مستخدم Discord (وضع المطور، نقر بزر الماوس الأيمن على الملف الشخصي، نسخ معرّف المستخدم) أو رابط دعوة خادم.",
@@ -2877,7 +2886,10 @@
         "deleteChooseGame": "ملف {game}",
         "deleteGameError": "{game}: {reason}",
         "historyAddUntilLabel": "تاريخ المغادرة",
-        "historyInactiveSince": "غير نشطة منذ {date}"
+        "historyInactiveSince": "غير نشطة منذ {date}",
+        "logoUploadFromHint": "اتركه فارغًا للدلالة على منذ البداية.",
+        "logoSinceAlways": "منذ البداية",
+        "logoUntilOngoing": "مستمر"
       },
       "merge": {
         "title": "دمج اللاعبة",
@@ -3367,8 +3379,12 @@
           "storageFailed": "تعذر حفظ الصورة في التخزين. حاول مرة أخرى بعد قليل.",
           "saveFailed": "تعذر حفظ الشعار. حاول مرة أخرى بعد قليل.",
           "empty": "يرجى اختيار صورة.",
-          "notFound": "هذا الشعار لم يعد موجودًا."
-        }
+          "notFound": "هذا الشعار لم يعد موجودًا.",
+          "overlap": "يوجد شعار آخر بهذا المظهر يغطي هذه الفترة بالفعل (البداية: {since}، النهاية: {until})."
+        },
+        "logoUploadFromHint": "اتركه فارغًا للدلالة على منذ البداية.",
+        "logoSinceAlways": "منذ البداية",
+        "logoUntilOngoing": "مستمر"
       },
       "adjustmentsButton": "التعديلات",
       "adjustments": {
@@ -4167,7 +4183,10 @@
         "matchScopeNoTeams": "لم تُعيَّن أي فرق لهذه المجموعة بعد، لذا جدولها فارغ. عيّن لها فرقًا أولًا.",
         "matchScopeSwitchWarning": "التبديل إلى نطاق المرحلة يعرض الفرق المعيّنة فقط. الفرق التي لعبت في هذه المجموعة ولم تُعيَّن ستختفي من جدولها حتى تعيّنها.",
         "fieldMatchWinPoints": "النقاط لكل فوز في مباراة",
-        "fieldMatchWinPointsHint": "النقاط التي يحصل عليها الفريق عن كل مباراة يفوز بها في هذه المرحلة، وتُحتسب ضمن نوع نقاط البطولة. استخدم 0 لعدم منح نقاط."
+        "fieldMatchWinPointsHint": "النقاط التي يحصل عليها الفريق عن كل مباراة يفوز بها في هذه المرحلة، وتُحتسب ضمن نوع نقاط البطولة. استخدم 0 لعدم منح نقاط.",
+        "entrantSearchPlaceholder": "ابحث عن فريق",
+        "entrantUnassignedOnly": "غير المعينة فقط",
+        "entrantNoResults": "لم يتم العثور على أي فريق."
       },
       "bracketPage": {
         "title": "إدارة الشجرة",
@@ -4194,7 +4213,6 @@
         "matchLabelFallback": "الجولة {round}",
         "destinationContainer": "يتأهل إلى {container} ({stage}، {tournament})",
         "destinationTournament": "ينتقل إلى {tournament}",
-        "destinationPlacement": "المركز {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "اختر مجموعة أو نتيجة مباراة",
           "sourceSearch": "ابحث عن مجموعة أو مباراة",
@@ -4211,9 +4229,7 @@
         "destinationKindPlacement": "مركز نهائي",
         "fieldDestinationContainer": "الحاوية الوجهة",
         "fieldDestinationContainerPlaceholder": "ابحث عن بطولة أو مرحلة أو حاوية",
-        "fieldPlacement": "المركز",
-        "fieldPlacementLabel": "تسمية المركز",
-        "fieldPlacementLabelPlaceholder": "مثل البطل، الوصيف، 3-4",
+        "fieldPlacement": "من المركز",
         "fieldPoints": "النقاط",
         "fieldCashPrizeAmount": "قيمة الجائزة المالية",
         "fieldCashPrizeCurrency": "العملة",
@@ -4236,7 +4252,8 @@
           "selfQualification": "لا يمكن لقاعدة أن تعيد مصدرها إلى نفسه.",
           "tooLong": "طويل جدًا.",
           "notInTournament": "هذه الحاوية لا تنتمي إلى البطولة المختارة.",
-          "formInvalid": "بعض الحقول تحتاج إلى تصحيح، لم يتم حفظ أي شيء."
+          "formInvalid": "بعض الحقول تحتاج إلى تصحيح، لم يتم حفظ أي شيء.",
+          "mustBeAfterPlacement": "يجب أن يكون أكبر من أو يساوي المركز الأول."
         },
         "matchOption": "{label}: {a} ضد {b} ({container}، {stage})",
         "formTitleCreate": "قاعدة جديدة",
@@ -4247,7 +4264,29 @@
         "fieldDestinationTournamentSearch": "اسم البطولة أو معرفها",
         "fieldDestinationContainerNeedsTournament": "اختر بطولة أولاً",
         "fieldDestinationContainerSearch": "ابحث عن مرحلة أو حاوية",
-        "loadingContainers": "جارٍ تحميل المراحل…"
+        "loadingContainers": "جارٍ تحميل المراحل…",
+        "automatic": {
+          "button": "إنشاء تلقائي",
+          "title": "إنشاء تلقائي",
+          "modeLeaderboard": "الترتيب من الأقواس",
+          "modeGroups": "إنشاء جماعي للمجموعات",
+          "loading": "جارٍ تحميل البطولة…",
+          "noBrackets": "لا يوجد قوس معروف لإكماله. يتم التعرف على أقواس الإقصاء الفردي والمزدوج والثلاثي التي لا تحتوي على قواعد.",
+          "noGroups": "لا تحتوي هذه البطولة على أي مجموعة.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "الفائز في {match}",
+          "loser": "الخاسر في {match}",
+          "selectAll": "تحديد الكل",
+          "clearAll": "إلغاء التحديد",
+          "groupsField": "المجموعات المصدر",
+          "setHeading": "{stage}، {set}",
+          "create": "إنشاء القواعد",
+          "creating": "جارٍ الإنشاء…",
+          "success": "{count, plural, one {تم إنشاء قاعدة واحدة.} two {تم إنشاء قاعدتين.} few {تم إنشاء # قواعد.} other {تم إنشاء # قاعدة.}}",
+          "loadError": "تعذر تحميل البيانات."
+        },
+        "fieldPlacementTo": "إلى المركز",
+        "placementToHint": "آخر مركز في ترتيب مشترك، مثل 6 لـ 5-6. اتركه فارغًا لمركز واحد."
       },
       "finalStandings": {
         "heading": "الترتيب النهائي",
@@ -5407,8 +5446,12 @@
           "storageFailed": "تعذر حفظ الصورة في التخزين. حاول مرة أخرى بعد قليل.",
           "saveFailed": "تعذر حفظ الشعار. حاول مرة أخرى بعد قليل.",
           "empty": "يرجى اختيار صورة.",
-          "notFound": "البطولة غير موجودة."
-        }
+          "notFound": "البطولة غير موجودة.",
+          "overlap": "يوجد شعار آخر بهذا المظهر يغطي هذه الفترة بالفعل (البداية: {since}، النهاية: {until})."
+        },
+        "logoUploadFromHint": "اتركه فارغًا للدلالة على منذ البداية.",
+        "logoSinceAlways": "منذ البداية",
+        "logoUntilOngoing": "مستمر"
       },
       "fieldOrganizer": "المنظم",
       "organizerPlaceholder": "اختر منظمة",
@@ -8955,5 +8998,12 @@
     "title": "الموارد",
     "subtitle": "روابط مفيدة لمشهد Game Changers في {game}: خوادم Discord وكتب القواعد والمزيد.",
     "empty": "لا توجد موارد بعد."
+  },
+  "placement": {
+    "first": "المركز الأول",
+    "second": "المركز الثاني",
+    "third": "المركز الثالث",
+    "single": "المركز {rank}",
+    "range": "المركز {from}-{to}"
   }
 }

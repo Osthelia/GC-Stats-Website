@@ -119,13 +119,14 @@ export function QualificationDestinationFields({
                 aria-invalid={!!errors.placement}
               />
             </AdminField>
-            <AdminField label={t("fieldPlacementLabel")} htmlFor={`${idPrefix}-placement-label`} required error={err("placementLabel")}>
+            <AdminField label={t("fieldPlacementTo")} htmlFor={`${idPrefix}-placement-to`} error={err("placementTo")} hint={t("placementToHint")}>
               <Input
-                id={`${idPrefix}-placement-label`}
-                value={value.placementLabel}
-                placeholder={t("fieldPlacementLabelPlaceholder")}
-                onChange={(e) => onChange({ placementLabel: e.target.value })}
-                aria-invalid={!!errors.placementLabel}
+                id={`${idPrefix}-placement-to`}
+                type="number"
+                min={1}
+                value={value.placementTo}
+                onChange={(e) => onChange({ placementTo: e.target.value })}
+                aria-invalid={!!errors.placementTo}
               />
             </AdminField>
           </div>

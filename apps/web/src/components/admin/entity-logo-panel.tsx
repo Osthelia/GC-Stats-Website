@@ -21,7 +21,14 @@ import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { HiddenBadge } from "@/components/admin/hidden-badge";
-import { uploadEntityLogo, updateEntityLogo, deleteEntityLogo, type UploadLogoFieldErrors, type UpdateLogoFieldErrors } from "@/actions/admin-logos";
+import {
+  uploadEntityLogo,
+  updateEntityLogo,
+  deleteEntityLogo,
+  type LogoConflict,
+  type UploadLogoFieldErrors,
+  type UpdateLogoFieldErrors,
+} from "@/actions/admin-logos";
 import type { AdminLogoEntry, LogoEntityType } from "@/lib/admin-logos";
 import { cn } from "@/lib/utils";
 import { formatCalendarDate } from "@/lib/calendar-date";
@@ -100,6 +107,8 @@ export function EntityLogoPanel({
   const [form, setForm] = useState<LogoForm>({ file: null, theme: NO_THEME, from: todayIso(), until: "" });
   const [fieldErrors, setFieldErrors] = useState<UploadLogoFieldErrors & UpdateLogoFieldErrors>({});
 
+  const [conflict, setConflict] = useState<LogoConflict | null>(null);
+
   const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }), [locale]);
   const formatDate = (value: string | null) => formatCalendarDate(dateFormat, value, "?");
 
@@ -112,7 +121,7 @@ export function EntityLogoPanel({
   }
 
   function openEdit(entry: AdminLogoEntry) {
-    setForm({ file: null, theme: entry.theme ?? NO_THEME, from: entry.since ?? todayIso(), until: entry.until ?? "" });
+    setForm({ file: null, theme: entry.theme ?? NO_THEME, from: entry.since ?? "", until: entry.until ?? "" });
     setFieldErrors({});
     setEditing(entry);
   }
@@ -134,6 +143,7 @@ export function EntityLogoPanel({
     startTransition(async () => {
       const result = target ? await updateEntityLogo(game, entityType, target.id, formData) : await uploadEntityLogo(game, entityType, entityId, formData);
       if (!result.ok) {
+        setConflict(result.conflict ?? null);
         setFieldErrors(result.fieldErrors);
         return;
       }
@@ -165,7 +175,15 @@ export function EntityLogoPanel({
     });
   }
 
-  const err = (field: keyof (UploadLogoFieldErrors & UpdateLogoFieldErrors)) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
+  const sinceLabel = (since: string | null) => (since ? formatDate(since) : t("logoSinceAlways"));
+
+  function err(field: keyof (UploadLogoFieldErrors & UpdateLogoFieldErrors)) {
+    const code = fieldErrors[field];
+    if (!code) return undefined;
+    if (code !== "overlap") return t(`error.${code}`);
+    const until = conflict?.until ? formatDate(conflict.until) : t("logoUntilOngoing");
+    return t("error.overlap", { since: sinceLabel(conflict?.since ?? null), until });
+  }
 
   const columns = useMemo<ColumnDef<AdminLogoEntry>[]>(
     () => [
@@ -184,7 +202,7 @@ export function EntityLogoPanel({
         id: "since",
         accessorFn: (entry) => entry.since ?? "",
         header: ({ column }) => <SortHeader column={column}>{t("logoUploadFromLabel")}</SortHeader>,
-        cell: ({ row }) => <span className="text-muted-foreground">{formatDate(row.original.since)}</span>,
+        cell: ({ row }) => <span className="text-muted-foreground">{sinceLabel(row.original.since)}</span>,
       },
       {
         id: "until",
@@ -293,7 +311,7 @@ export function EntityLogoPanel({
         </AdminField>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <AdminField label={t("logoUploadFromLabel")} htmlFor="logo-form-from" required error={err("from")}>
+          <AdminField label={t("logoUploadFromLabel")} htmlFor="logo-form-from" hint={t("logoUploadFromHint")} error={err("from")}>
             <DateInput id="logo-form-from" value={form.from} onChange={(v) => set("from", v)} aria-invalid={!!fieldErrors.from} />
           </AdminField>
           <AdminField label={t("logoUploadUntilLabel")} htmlFor="logo-form-until" hint={t("logoUploadUntilHint")} error={err("until")}>

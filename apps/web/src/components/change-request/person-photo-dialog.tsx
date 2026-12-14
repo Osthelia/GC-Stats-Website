@@ -202,7 +202,12 @@ export function PersonPhotoDialog({
                   {variant === "dashboard" ? (
                     <Checkbox checked={accepted} onCheckedChange={(checked) => setAccepted(checked === true)} className="mt-0.5" />
                   ) : (
-                    <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5 h-4 w-4 flex-none accent-[#e4ae22]" />
+                    <input
+                      type="checkbox"
+                      checked={accepted}
+                      onChange={(e) => setAccepted(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 flex-none accent-[#e4ae22]"
+                    />
                   )}
                   <span>
                     {t(`legalCheckbox.${capacity}`)} <span className={st.error}>*</span>

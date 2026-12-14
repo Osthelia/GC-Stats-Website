@@ -14,19 +14,24 @@
 // V1 migration sentinel for "date unknown" (never a real membership start).
 const UNKNOWN_DATE_SENTINEL = "1900-01-01";
 
+// Timestamp bounds come back quoted (`["2024-01-01 00:00:00+00",)`), date bounds do not.
+function unquote(bound: string | undefined): string | null {
+  return bound?.replace(/^"|"$/g, "") || null;
+}
+
 // Postgres stores `[1900-01-01,1900-01-01)` (start and end both unknown) as `empty`.
 const EMPTY_RANGE = "empty";
 
 export function rangeLower(range: string): string | null {
   if (range === EMPTY_RANGE) return UNKNOWN_DATE_SENTINEL;
   const match = range.match(/^[[(]([^,]*),/);
-  return match && match[1] ? match[1] : null;
+  return unquote(match?.[1]);
 }
 
 export function rangeUpper(range: string): string | null {
   if (range === EMPTY_RANGE) return UNKNOWN_DATE_SENTINEL;
   const match = range.match(/,([^\])]*)[\])]$/);
-  return match && match[1] ? match[1] : null;
+  return unquote(match?.[1]);
 }
 
 export function rangeIsOpen(range: string): boolean {
@@ -36,6 +41,16 @@ export function rangeIsOpen(range: string): boolean {
 /** `[from,)` — a period starting today with no end, i.e. "current". */
 export function openRangeFrom(date: string): string {
   return `[${date},)`;
+}
+
+/** A calendar date as a `tstzrange` bound: midnight UTC, whatever the database session's timezone. Empty stays unbounded. */
+export function utcDayBound(date: string | null): string {
+  return date ? `${date} 00:00:00+00` : "";
+}
+
+/** `tstzrange` literal between two calendar dates, an empty one leaving that side unbounded. */
+export function utcDayPeriod(from: string | null, until: string | null): string {
+  return `[${utcDayBound(from)},${utcDayBound(until)})`;
 }
 
 /** Closes an open range at `until` (exclusive upper bound), keeping the original lower bound. */

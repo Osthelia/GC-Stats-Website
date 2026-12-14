@@ -15,7 +15,7 @@ import { AdminSettingsMenu } from "@/components/admin/admin-settings-menu";
 import { usePathname } from "@/i18n/navigation";
 import { matchAdminNavItem } from "@/lib/admin-nav-items";
 
-export function AdminHeader() {
+export function AdminHeader({ isDashboard }: { isDashboard: boolean }) {
   const t = useTranslations("admin.nav");
   const pathname = usePathname();
   const current = matchAdminNavItem(pathname);
@@ -28,7 +28,7 @@ export function AdminHeader() {
       </div>
       <div className="ml-auto flex items-center gap-3">
         <AdminSettingsMenu />
-        <AdminUserMenu isAdmin />
+        <AdminUserMenu isAdmin isDashboard={isDashboard} />
       </div>
     </header>
   );

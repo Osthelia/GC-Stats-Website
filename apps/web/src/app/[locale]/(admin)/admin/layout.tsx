@@ -11,6 +11,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { GAMES, type GameSlug } from "@gc-stats/db/game";
 import { PERMISSIONS } from "@gc-stats/db";
 import { getGlobalAccess, requireAdminAccess } from "@/lib/rbac";
+import { hasDashboardAccess } from "@/lib/dashboard-rbac";
 import { getAdminChangeRequestCounts } from "@/lib/admin-change-requests";
 import type { AppLocale } from "@/i18n/routing";
 import { SidebarProvider, SidebarInset } from "@osthelia/dashboard-ui/components/sidebar";
@@ -65,12 +66,13 @@ export default async function AdminLayout({ children, params }: { children: Reac
     const counts = await getRosterWatchTabCounts();
     return counts.roster + counts.unsure > 0;
   })();
-  const [gameAlerts, discordImages, reports, rosterWatch, moderation] = await Promise.all([
+  const [gameAlerts, discordImages, reports, rosterWatch, moderation, isDashboard] = await Promise.all([
     pendingChangeRequests,
     can(PERMISSIONS.moderationView) ? countPendingDiscordImages().then((count) => count > 0) : false,
     can(PERMISSIONS.reportsView) ? getAdminReportCounts().then((counts) => counts.pending > 0) : false,
     pendingRosterWatch,
     can(PERMISSIONS.moderationView) ? getAdminModerationSuspectCounts().then((counts) => counts.pending > 0) : false,
+    hasDashboardAccess(access.userId),
   ]);
   gameAlerts.valorant["/admin/roster-watch"] = rosterWatch;
   const alerts = {
@@ -94,7 +96,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
                 gameAlerts={gameAlerts}
               />
               <SidebarInset className="bg-transparent">
-                <AdminHeader />
+                <AdminHeader isDashboard={isDashboard} />
                 <div className="flex flex-1 flex-col gap-6 p-4 pt-2 md:p-6 md:pt-2">{children}</div>
               </SidebarInset>
             </SidebarProvider>

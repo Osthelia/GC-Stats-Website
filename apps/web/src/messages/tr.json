@@ -2379,7 +2379,8 @@
           "ownerOnly": "Sahip rolünü yalnızca bir sahip verebilir veya düzenleyebilir.",
           "userNotFound": "Hesap bulunamadı.",
           "alreadyHasAccess": "Bu hesabın bu organizasyona erişimi zaten var.",
-          "openConflict": "Bu role sahip devam eden bir kayıt zaten var."
+          "openConflict": "Bu role sahip devam eden bir kayıt zaten var.",
+          "overlap": "Bu temaya ait başka bir logo bu dönemi zaten kapsıyor (başlangıç: {since}, bitiş: {until})."
         },
         "fieldGames": "Oyunlar",
         "viewPublic": "Herkese açık sayfayı gör",
@@ -2410,7 +2411,10 @@
         "accessEditDescription": "Bu hesabın panel rollerini değiştir.",
         "memberConflictTitle": "Devam eden kayıt kapatılsın mı?",
         "memberConflictDescription": "{handle} için {role} rolünde devam eden bir kayıt zaten var. Kaydedince bu kaydın başlangıç tarihinde kapatılır.",
-        "memberConflictConfirm": "Kapat ve kaydet"
+        "memberConflictConfirm": "Kapat ve kaydet",
+        "logoUploadFromHint": "En başından beri için boş bırakın.",
+        "logoSinceAlways": "En başından beri",
+        "logoUntilOngoing": "devam ediyor"
       },
       "filterKindLabel": "Organizasyon türü",
       "filterKindAll": "Tüm organizasyonlar",
@@ -2605,7 +2609,8 @@
           "empty": "Lütfen bir görsel seçin.",
           "requiresLeft": "Ayrılış tarihi girmek için « Takımdan ayrıldı » kutusunu işaretle.",
           "invalidDiscordId": "Geçerli bir Discord kullanıcı kimliği (17 ila 20 rakam) veya sunucu daveti (discord.gg/...) girin.",
-          "invalidEmail": "Geçerli bir email adresi girin."
+          "invalidEmail": "Geçerli bir email adresi girin.",
+          "overlap": "Bu temaya ait başka bir logo bu dönemi zaten kapsıyor (başlangıç: {since}, bitiş: {until})."
         },
         "fieldOrganization": "Organizasyon",
         "organizationPlaceholder": "Bir organizasyon seç",
@@ -2615,7 +2620,10 @@
         "organizationHint": "Bağlı bir organizasyon herkese açık sayfasını kaybeder: üyeleri bu takımın kadrosu olarak görünür ve panelden bu takımın maçlarının yayınlarını yönetir.",
         "discordHint": "Discord kullanıcı kimliği (Geliştirici modu, profile sağ tık, Kullanıcı Kimliğini Kopyala) veya sunucu davet bağlantısı.",
         "rosterAddUntilLabel": "Ayrılış tarihi",
-        "rosterInactiveSince": "{date} tarihinden beri inaktif"
+        "rosterInactiveSince": "{date} tarihinden beri inaktif",
+        "logoUploadFromHint": "En başından beri için boş bırakın.",
+        "logoSinceAlways": "En başından beri",
+        "logoUntilOngoing": "devam ediyor"
       },
       "merge": {
         "title": "Takımı birleştir",
@@ -2818,7 +2826,8 @@
           "saveFailed": "Logo kaydedilemedi. Birazdan tekrar deneyin.",
           "empty": "Lütfen bir görsel seçin.",
           "invalidDiscordId": "Geçerli bir Discord kullanıcı kimliği (17 ila 20 rakam) veya sunucu daveti (discord.gg/...) girin.",
-          "requiresLeft": "Ayrılış tarihi girmek için « Takımdan ayrıldı » kutusunu işaretle."
+          "requiresLeft": "Ayrılış tarihi girmek için « Takımdan ayrıldı » kutusunu işaretle.",
+          "overlap": "Bu temaya ait başka bir logo bu dönemi zaten kapsıyor (başlangıç: {since}, bitiş: {until})."
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "Discord kullanıcı kimliği (Geliştirici modu, profile sağ tık, Kullanıcı Kimliğini Kopyala) veya sunucu davet bağlantısı.",
@@ -2881,7 +2890,10 @@
         "deleteChooseGame": "{game} profili",
         "deleteGameError": "{game}: {reason}",
         "historyAddUntilLabel": "Ayrılış tarihi",
-        "historyInactiveSince": "{date} tarihinden beri inaktif"
+        "historyInactiveSince": "{date} tarihinden beri inaktif",
+        "logoUploadFromHint": "En başından beri için boş bırakın.",
+        "logoSinceAlways": "En başından beri",
+        "logoUntilOngoing": "devam ediyor"
       },
       "merge": {
         "title": "Oyuncuyu birleştir",
@@ -3371,8 +3383,12 @@
           "storageFailed": "Görsel depolamaya kaydedilemedi. Birazdan tekrar deneyin.",
           "saveFailed": "Logo kaydedilemedi. Birazdan tekrar deneyin.",
           "empty": "Lütfen bir görsel seçin.",
-          "notFound": "Bu logo artık mevcut değil."
-        }
+          "notFound": "Bu logo artık mevcut değil.",
+          "overlap": "Bu temaya ait başka bir logo bu dönemi zaten kapsıyor (başlangıç: {since}, bitiş: {until})."
+        },
+        "logoUploadFromHint": "En başından beri için boş bırakın.",
+        "logoSinceAlways": "En başından beri",
+        "logoUntilOngoing": "devam ediyor"
       },
       "adjustmentsButton": "Düzenlemeler",
       "adjustments": {
@@ -4171,7 +4187,10 @@
         "matchScopeNoTeams": "Bu gruba henüz takım atanmadı, bu yüzden tablosu boş. Önce takım atayın.",
         "matchScopeSwitchWarning": "Aşama kapsamına geçmek yalnızca atanan takımları listeler. Bu grupta oynayıp atanmamış takımlar, siz atayana kadar tablodan kaybolur.",
         "fieldMatchWinPoints": "Maç galibiyeti başına puan",
-        "fieldMatchWinPointsHint": "Bir takımın bu aşamada kazandığı her maç için aldığı puan, turnuvanın puan türüne sayılır. Puan yoksa 0 girin."
+        "fieldMatchWinPointsHint": "Bir takımın bu aşamada kazandığı her maç için aldığı puan, turnuvanın puan türüne sayılır. Puan yoksa 0 girin.",
+        "entrantSearchPlaceholder": "Takım ara",
+        "entrantUnassignedOnly": "Yalnızca grupsuzlar",
+        "entrantNoResults": "Takım bulunamadı."
       },
       "bracketPage": {
         "title": "Braket yönetimi",
@@ -4198,7 +4217,6 @@
         "matchLabelFallback": "tur {round}",
         "destinationContainer": "{container} ({stage}, {tournament}) aşamasına ilerler",
         "destinationTournament": "{tournament} turnuvasına yükselir",
-        "destinationPlacement": "Sıralama {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Bir grup veya maç sonucu seçin",
           "sourceSearch": "Grup veya maç ara",
@@ -4215,9 +4233,7 @@
         "destinationKindPlacement": "Final sıralaması",
         "fieldDestinationContainer": "Hedef konteyner",
         "fieldDestinationContainerPlaceholder": "Bir turnuva, aşama veya konteyner ara",
-        "fieldPlacement": "Sıralama",
-        "fieldPlacementLabel": "Sıralama etiketi",
-        "fieldPlacementLabelPlaceholder": "örn. Şampiyon, Finalist, 3.-4.",
+        "fieldPlacement": "Başlangıç sırası",
         "fieldPoints": "Puan",
         "fieldCashPrizeAmount": "Para ödülü tutarı",
         "fieldCashPrizeCurrency": "Para birimi",
@@ -4240,7 +4256,8 @@
           "selfQualification": "Bir kural, kendi kaynağını tekrar kendisine gönderemez.",
           "tooLong": "Çok uzun.",
           "notInTournament": "Bu konteyner seçilen turnuvaya ait değil.",
-          "formInvalid": "Bazı alanların düzeltilmesi gerekiyor, hiçbir şey kaydedilmedi."
+          "formInvalid": "Bazı alanların düzeltilmesi gerekiyor, hiçbir şey kaydedilmedi.",
+          "mustBeAfterPlacement": "İlk sıraya eşit veya daha büyük olmalıdır."
         },
         "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "Yeni kural",
@@ -4251,7 +4268,29 @@
         "fieldDestinationTournamentSearch": "Turnuva adı veya ID",
         "fieldDestinationContainerNeedsTournament": "Önce bir turnuva seçin",
         "fieldDestinationContainerSearch": "Bir aşama veya konteyner ara",
-        "loadingContainers": "Aşamalar yükleniyor…"
+        "loadingContainers": "Aşamalar yükleniyor…",
+        "automatic": {
+          "button": "Otomatik oluşturma",
+          "title": "Otomatik oluşturma",
+          "modeLeaderboard": "Braketlerden sıralama",
+          "modeGroups": "Gruplar için toplu oluşturma",
+          "loading": "Turnuva yükleniyor…",
+          "noBrackets": "Doldurulacak bilinen braket yok. Kuralı olmayan tekli, çiftli ve üçlü eleme braketleri algılanır.",
+          "noGroups": "Bu turnuvada grup yok.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "{match} kazananı",
+          "loser": "{match} kaybedeni",
+          "selectAll": "Tümünü seç",
+          "clearAll": "Seçimi temizle",
+          "groupsField": "Kaynak gruplar",
+          "setHeading": "{stage}, {set}",
+          "create": "Kuralları oluştur",
+          "creating": "Oluşturuluyor…",
+          "success": "{count, plural, one {# kural oluşturuldu.} other {# kural oluşturuldu.}}",
+          "loadError": "Veriler yüklenemedi."
+        },
+        "fieldPlacementTo": "Bitiş sırası",
+        "placementToHint": "Paylaşılan sıralamanın son sırası, örneğin 5.-6. için 6. Tek sıra için boş bırakın."
       },
       "finalStandings": {
         "heading": "Final sıralaması",
@@ -5411,8 +5450,12 @@
           "storageFailed": "Görsel depolamaya kaydedilemedi. Birazdan tekrar deneyin.",
           "saveFailed": "Logo kaydedilemedi. Birazdan tekrar deneyin.",
           "empty": "Lütfen bir görsel seçin.",
-          "notFound": "Turnuva bulunamadı."
-        }
+          "notFound": "Turnuva bulunamadı.",
+          "overlap": "Bu temaya ait başka bir logo bu dönemi zaten kapsıyor (başlangıç: {since}, bitiş: {until})."
+        },
+        "logoUploadFromHint": "En başından beri için boş bırakın.",
+        "logoSinceAlways": "En başından beri",
+        "logoUntilOngoing": "devam ediyor"
       },
       "fieldOrganizer": "Organizatör",
       "organizerPlaceholder": "Bir organizasyon seç",
@@ -8959,5 +9002,12 @@
     "title": "Kaynaklar",
     "subtitle": "{game} Game Changers sahnesinin faydalı bağlantıları: Discord sunucuları, kural kitapları ve daha fazlası.",
     "empty": "Henüz kaynak yok."
+  },
+  "placement": {
+    "first": "Birincilik",
+    "second": "İkincilik",
+    "third": "Üçüncülük",
+    "single": "{rank}. sıra",
+    "range": "{from}.-{to}. sıra"
   }
 }

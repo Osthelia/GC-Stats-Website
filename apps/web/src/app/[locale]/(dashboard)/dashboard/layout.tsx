@@ -9,6 +9,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { requireDashboardAccess } from "@/lib/dashboard-rbac";
+import { ADMIN_ACCESS_PERMISSION, getGlobalAccess, hasAccess } from "@/lib/rbac";
 import { getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
 import type { AppLocale } from "@/i18n/routing";
 import { SidebarProvider, SidebarInset } from "@osthelia/dashboard-ui/components/sidebar";
@@ -30,6 +31,8 @@ export const metadata: Metadata = {
 export default async function DashboardLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const access = await requireDashboardAccess(locale as AppLocale);
+
+  const isAdmin = hasAccess(await getGlobalAccess(access.userId), ADMIN_ACCESS_PERMISSION);
 
   const logoUrls = await getCurrentLogoUrlsThemed(
     "organization",
@@ -74,6 +77,7 @@ export default async function DashboardLayout({ children, params }: { children: 
                   hasApiKey={access.hasApiKey}
                   hasDiscord={access.hasDiscord}
                   isAuthorAdmin={access.isAuthorAdmin}
+                  isAdmin={isAdmin}
                   games={publicGames()}
                 />
                 <div className="flex flex-1 flex-col gap-6 p-4 pt-2 md:p-6 md:pt-2">{children}</div>

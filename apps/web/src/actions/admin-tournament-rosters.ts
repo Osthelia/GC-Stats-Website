@@ -90,7 +90,17 @@ export async function analyseRosterText(
 }
 
 export type RosterError =
-  "required" | "invalid" | "tooLong" | "tooMany" | "notFound" | "duplicate" | "duplicateTeam" | "teamExists" | "tournamentNotFound" | "createForbidden" | "accountHeld";
+  | "required"
+  | "invalid"
+  | "tooLong"
+  | "tooMany"
+  | "notFound"
+  | "duplicate"
+  | "duplicateTeam"
+  | "teamExists"
+  | "tournamentNotFound"
+  | "createForbidden"
+  | "accountHeld";
 
 /** Errors are keyed `block.{i}`, `block.{i}.team` or `block.{i}.member.{j}.{role|person|handle|twitter}`. */
 export type SaveRostersResult = { ok: true; teams: number; players: number } | { ok: false; errors: Record<string, RosterError> };

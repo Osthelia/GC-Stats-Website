@@ -2383,7 +2383,8 @@
           "ownerOnly": "May-ari lamang ang makakapagbigay o makakapag-edit ng tungkulin ng may-ari.",
           "userNotFound": "Hindi nahanap ang account.",
           "alreadyHasAccess": "May access na ang account na ito sa organisasyong ito.",
-          "openConflict": "May kasalukuyang entry na na may ganitong role."
+          "openConflict": "May kasalukuyang entry na na may ganitong role.",
+          "overlap": "May ibang logo sa temang ito na sumasakop na sa panahong ito (simula: {since}, wakas: {until})."
         },
         "fieldGames": "Mga laro",
         "viewPublic": "Tingnan ang pampublikong pahina",
@@ -2414,7 +2415,10 @@
         "accessEditDescription": "Baguhin ang mga dashboard role ng account na ito.",
         "memberConflictTitle": "Isara ang kasalukuyang entry?",
         "memberConflictDescription": "May kasalukuyang entry na si {handle} bilang {role}. Kapag sinave, isasara ito sa petsa ng simula ng entry na ito.",
-        "memberConflictConfirm": "Isara at i-save"
+        "memberConflictConfirm": "Isara at i-save",
+        "logoUploadFromHint": "Iwanang blangko kung mula pa noon.",
+        "logoSinceAlways": "Mula pa noon",
+        "logoUntilOngoing": "kasalukuyan"
       },
       "filterKindLabel": "Uri ng organisasyon",
       "filterKindAll": "Lahat ng organisasyon",
@@ -2609,7 +2613,8 @@
           "empty": "Pumili ng larawan.",
           "requiresLeft": "Lagyan ng tsek ang kahong \"Umalis na sa team\" para magtakda ng petsa ng pag-alis.",
           "invalidDiscordId": "Maglagay ng wastong Discord user ID (17 hanggang 20 digit) o imbitasyon sa server (discord.gg/...).",
-          "invalidEmail": "Maglagay ng wastong email address."
+          "invalidEmail": "Maglagay ng wastong email address.",
+          "overlap": "May ibang logo sa temang ito na sumasakop na sa panahong ito (simula: {since}, wakas: {until})."
         },
         "fieldOrganization": "Organisasyon",
         "organizationPlaceholder": "Pumili ng organisasyon",
@@ -2619,7 +2624,10 @@
         "organizationHint": "Nawawala ang pampublikong pahina ng naka-link na organisasyon: lumalabas ang mga miyembro nito bilang staff ng team na ito, at pinamamahalaan nito ang mga stream ng mga laban ng team na ito mula sa dashboard.",
         "discordHint": "Discord user ID (Developer mode, right click sa profile, Copy User ID) o link ng imbitasyon sa server.",
         "rosterAddUntilLabel": "Umalis noong",
-        "rosterInactiveSince": "Hindi aktibo mula {date}"
+        "rosterInactiveSince": "Hindi aktibo mula {date}",
+        "logoUploadFromHint": "Iwanang blangko kung mula pa noon.",
+        "logoSinceAlways": "Mula pa noon",
+        "logoUntilOngoing": "kasalukuyan"
       },
       "merge": {
         "title": "Pagsamahin ang team",
@@ -2880,12 +2888,16 @@
           "saveFailed": "Hindi ma-save ang logo. Subukan muli sa ilang sandali.",
           "empty": "Pumili ng larawan.",
           "invalidDiscordId": "Maglagay ng wastong Discord user ID (17 hanggang 20 digit) o imbitasyon sa server (discord.gg/...).",
-          "requiresLeft": "Lagyan ng tsek ang kahong \"Umalis na sa team\" para magtakda ng petsa ng pag-alis."
+          "requiresLeft": "Lagyan ng tsek ang kahong \"Umalis na sa team\" para magtakda ng petsa ng pag-alis.",
+          "overlap": "May ibang logo sa temang ito na sumasakop na sa panahong ito (simula: {since}, wakas: {until})."
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "Discord user ID (Developer mode, right click sa profile, Copy User ID) o link ng imbitasyon sa server.",
         "historyAddUntilLabel": "Umalis noong",
-        "historyInactiveSince": "Hindi aktibo mula {date}"
+        "historyInactiveSince": "Hindi aktibo mula {date}",
+        "logoUploadFromHint": "Iwanang blangko kung mula pa noon.",
+        "logoSinceAlways": "Mula pa noon",
+        "logoUntilOngoing": "kasalukuyan"
       },
       "merge": {
         "title": "Pagsamahin ang manlalaro",
@@ -3375,8 +3387,12 @@
           "storageFailed": "Hindi ma-save sa storage ang larawan. Subukan muli sa ilang sandali.",
           "saveFailed": "Hindi ma-save ang logo. Subukan muli sa ilang sandali.",
           "empty": "Pumili ng larawan.",
-          "notFound": "Wala na ang logo na ito."
-        }
+          "notFound": "Wala na ang logo na ito.",
+          "overlap": "May ibang logo sa temang ito na sumasakop na sa panahong ito (simula: {since}, wakas: {until})."
+        },
+        "logoUploadFromHint": "Iwanang blangko kung mula pa noon.",
+        "logoSinceAlways": "Mula pa noon",
+        "logoUntilOngoing": "kasalukuyan"
       },
       "adjustmentsButton": "Mga adjustment",
       "adjustments": {
@@ -4179,7 +4195,10 @@
         "matchScopeNoTeams": "Wala pang naka-pin na team sa group na ito, kaya walang laman ang table nito. Mag-assign muna ng mga team dito.",
         "matchScopeSwitchWarning": "Kapag lumipat sa stage scope, ang mga naka-pin na team lang ang ililista. Ang mga team na naglaro sa group na ito pero hindi naka-pin ay mawawala sa table nito hanggang i-pin mo sila.",
         "fieldMatchWinPoints": "Puntos bawat panalo sa laban",
-        "fieldMatchWinPointsHint": "Puntos na nakukuha ng koponan sa bawat laban na napanalunan sa stage na ito, binibilang sa uri ng puntos ng torneo. Maglagay ng 0 kung wala."
+        "fieldMatchWinPointsHint": "Puntos na nakukuha ng koponan sa bawat laban na napanalunan sa stage na ito, binibilang sa uri ng puntos ng torneo. Maglagay ng 0 kung wala.",
+        "entrantSearchPlaceholder": "Maghanap ng team",
+        "entrantUnassignedOnly": "Walang grupo lang",
+        "entrantNoResults": "Walang nakitang team."
       },
       "bracketPage": {
         "title": "Pamamahala ng bracket",
@@ -4206,7 +4225,6 @@
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Uusad sa {container} ({stage}, {tournament})",
         "destinationTournament": "Aabante sa {tournament}",
-        "destinationPlacement": "Placement {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Pumili ng grupo o resulta ng laban",
           "sourceSearch": "Maghanap ng grupo o laban",
@@ -4223,9 +4241,7 @@
         "destinationKindPlacement": "Pangwakas na placement",
         "fieldDestinationContainer": "Container na destinasyon",
         "fieldDestinationContainerPlaceholder": "Maghanap ng torneo, stage o container",
-        "fieldPlacement": "Placement",
-        "fieldPlacementLabel": "Label ng placement",
-        "fieldPlacementLabelPlaceholder": "hal. Champion, Runner up, 3rd hanggang 4th",
+        "fieldPlacement": "Mula puwesto",
         "fieldPoints": "Mga puntos",
         "fieldCashPrizeAmount": "Halaga ng cash prize",
         "fieldCashPrizeCurrency": "Pera",
@@ -4248,7 +4264,8 @@
           "selfQualification": "Hindi maaaring ibalik ng patakaran ang sarili nitong pinagmulan sa sarili nito.",
           "tooLong": "Masyadong mahaba.",
           "notInTournament": "Hindi kabilang sa napiling torneo ang container na ito.",
-          "formInvalid": "May ilang field na kailangang itama, walang naitalang datos."
+          "formInvalid": "May ilang field na kailangang itama, walang naitalang datos.",
+          "mustBeAfterPlacement": "Dapat mas mataas o katumbas ng unang puwesto."
         },
         "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "Bagong tuntunin",
@@ -4259,7 +4276,29 @@
         "fieldDestinationTournamentSearch": "Pangalan o ID ng torneo",
         "fieldDestinationContainerNeedsTournament": "Pumili muna ng torneo",
         "fieldDestinationContainerSearch": "Maghanap ng yugto o container",
-        "loadingContainers": "Kinukuha ang mga yugto…"
+        "loadingContainers": "Kinukuha ang mga yugto…",
+        "automatic": {
+          "button": "Awtomatikong paggawa",
+          "title": "Awtomatikong paggawa",
+          "modeLeaderboard": "Leaderboard mula sa mga bracket",
+          "modeGroups": "Maramihang paggawa para sa mga group",
+          "loading": "Nilo-load ang tournament…",
+          "noBrackets": "Walang kilalang bracket na kailangang punan. Natutukoy ang single, double at triple elimination bracket na wala pang rule.",
+          "noGroups": "Walang group ang tournament na ito.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "Nanalo sa {match}",
+          "loser": "Natalo sa {match}",
+          "selectAll": "Piliin lahat",
+          "clearAll": "Alisin ang pili",
+          "groupsField": "Mga pinagmulang group",
+          "setHeading": "{stage}, {set}",
+          "create": "Gumawa ng mga rule",
+          "creating": "Ginagawa…",
+          "success": "{count, plural, one {# rule ang nagawa.} other {# na rule ang nagawa.}}",
+          "loadError": "Hindi ma-load ang data."
+        },
+        "fieldPlacementTo": "Hanggang puwesto",
+        "placementToHint": "Huling puwesto ng pinaghahatiang ranggo, gaya ng 6 para sa 5-6. Iwang blangko para sa iisang puwesto."
       },
       "finalStandings": {
         "heading": "Pangwakas na standings",
@@ -5419,8 +5458,12 @@
           "storageFailed": "Hindi ma-save sa storage ang larawan. Subukan muli sa ilang sandali.",
           "saveFailed": "Hindi ma-save ang logo. Subukan muli sa ilang sandali.",
           "empty": "Pumili ng larawan.",
-          "notFound": "Hindi nahanap ang torneo."
-        }
+          "notFound": "Hindi nahanap ang torneo.",
+          "overlap": "May ibang logo sa temang ito na sumasakop na sa panahong ito (simula: {since}, wakas: {until})."
+        },
+        "logoUploadFromHint": "Iwanang blangko kung mula pa noon.",
+        "logoSinceAlways": "Mula pa noon",
+        "logoUntilOngoing": "kasalukuyan"
       },
       "fieldOrganizer": "Organizer",
       "organizerPlaceholder": "Pumili ng organisasyon",
@@ -8963,5 +9006,12 @@
     "title": "Mga Resource",
     "subtitle": "Mga kapaki-pakinabang na link ng {game} Game Changers scene: mga Discord server, rulebook at iba pa.",
     "empty": "Wala pang resource."
+  },
+  "placement": {
+    "first": "Unang puwesto",
+    "second": "Ikalawang puwesto",
+    "third": "Ikatlong puwesto",
+    "single": "Ika-{rank} puwesto",
+    "range": "Ika-{from}-{to} puwesto"
   }
 }

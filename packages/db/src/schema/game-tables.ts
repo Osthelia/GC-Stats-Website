@@ -550,8 +550,9 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       // phase is not decided yet); then it is the only link to the tournament.
       destinationTournamentId: bigint("destination_tournament_id", { mode: "number" }).references(() => tournaments.id, { onDelete: "cascade" }),
       destinationContainerId: bigint("destination_container_id", { mode: "number" }).references(() => stageContainers.id, { onDelete: "cascade" }), // may be in ANOTHER tournament
+      // First and last place the rule awards ("5th to 6th"), equal for a single place. The displayed text is built from them.
       placement: integer("placement"),
-      placementLabel: text("placement_label"),
+      placementTo: integer("placement_to"),
       points: integer("points"),
       cashPrizeAmount: numeric("cash_prize_amount", { precision: 12, scale: 2 }),
       cashPrizeCurrency: varchar("cash_prize_currency", { length: 8 }), // symbol (€, $, £, ...), not an ISO code

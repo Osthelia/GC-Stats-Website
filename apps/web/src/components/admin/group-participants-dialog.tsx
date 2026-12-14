@@ -12,8 +12,8 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { EntrantChecklist } from "@/components/admin/entrant-checklist";
 import { setContainerParticipants } from "@/actions/admin-containers";
 import type { AdminContainerRow, AdminEntrantRow } from "@/lib/admin-tournament-detail";
 import { useGame } from "@/lib/use-game";
@@ -23,12 +23,15 @@ export function GroupParticipantsDialog({
   stageId,
   container,
   entrants,
+  assignedElsewhere,
   open,
   onOpenChange,
 }: {
   stageId: number;
   container: AdminContainerRow;
   entrants: AdminEntrantRow[];
+  /** Entrant id -> name of the other group of the same stage it is already in. */
+  assignedElsewhere: Record<number, string>;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -80,23 +83,19 @@ export function GroupParticipantsDialog({
       pending={isPending}
       footerExtra={<span className="text-xs text-muted-foreground">{t("participantsCount", { count: selected.size })}</span>}
     >
-      <div className="flex max-h-[60vh] flex-col gap-1 overflow-y-auto">
-        {entrants.length === 0 && <p className="text-sm text-muted-foreground">{t("participantsEmpty")}</p>}
-        {entrants.map((e) => (
-          <label
-            key={e.id}
-            className="flex shrink-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted active:bg-muted/70"
-          >
-            <Checkbox checked={selected.has(e.id)} onCheckedChange={(checked) => toggle(e.id, checked === true)} />
-            {e.displayName}
-          </label>
-        ))}
-        {error && (
-          <p role="alert" className="text-sm text-destructive">
-            {error}
-          </p>
-        )}
-      </div>
+      <EntrantChecklist
+        entrants={entrants}
+        selected={selected}
+        onToggle={toggle}
+        savedIds={container.groupEntryEntrantIds}
+        assignedElsewhere={assignedElsewhere}
+        emptyLabel={t("participantsEmpty")}
+      />
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </AdminFormDialog>
   );
 }

@@ -2364,7 +2364,8 @@
           "ownerOnly": "只有所有者才能授予或修改所有者角色。",
           "userNotFound": "未找到该账户。",
           "alreadyHasAccess": "该账户已拥有此机构的访问权限。",
-          "openConflict": "该角色已存在一条进行中的记录。"
+          "openConflict": "该角色已存在一条进行中的记录。",
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
         },
         "fieldGames": "游戏",
         "viewPublic": "查看公开页面",
@@ -2395,7 +2396,10 @@
         "accessEditDescription": "修改此账号的控制面板角色。",
         "memberConflictTitle": "结束进行中的记录？",
         "memberConflictDescription": "{handle} 已有一条角色为 {role} 的进行中记录。保存后，该记录将在本记录的开始日期结束。",
-        "memberConflictConfirm": "结束并保存"
+        "memberConflictConfirm": "结束并保存",
+        "logoUploadFromHint": "留空表示一直以来。",
+        "logoSinceAlways": "一直以来",
+        "logoUntilOngoing": "进行中"
       },
       "filterKindLabel": "组织类型",
       "filterKindAll": "所有组织",
@@ -2590,7 +2594,8 @@
           "empty": "请选择一张图片。",
           "requiresLeft": "勾选“已离开战队”后才能填写离开日期。",
           "invalidDiscordId": "请输入有效的 Discord 用户 ID(17 到 20 位数字)或服务器邀请链接(discord.gg/...)。",
-          "invalidEmail": "请输入有效的邮箱地址。"
+          "invalidEmail": "请输入有效的邮箱地址。",
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
         },
         "fieldOrganization": "组织",
         "organizationPlaceholder": "选择组织",
@@ -2600,7 +2605,10 @@
         "organizationHint": "关联的组织将失去公开页面：其成员会显示为该战队的工作人员，并且可在后台管理该战队比赛的直播。",
         "discordHint": "Discord 用户 ID(开发者模式,右键点击个人资料,复制用户 ID)或服务器邀请链接。",
         "rosterAddUntilLabel": "离开于",
-        "rosterInactiveSince": "自 {date} 起不再活跃"
+        "rosterInactiveSince": "自 {date} 起不再活跃",
+        "logoUploadFromHint": "留空表示一直以来。",
+        "logoSinceAlways": "一直以来",
+        "logoUntilOngoing": "进行中"
       },
       "merge": {
         "title": "合并战队",
@@ -2803,7 +2811,8 @@
           "saveFailed": "无法保存徽标。请稍后再试。",
           "empty": "请选择一张图片。",
           "invalidDiscordId": "请输入有效的 Discord 用户 ID(17 到 20 位数字)或服务器邀请链接(discord.gg/...)。",
-          "requiresLeft": "勾选“已离开战队”后才能填写离开日期。"
+          "requiresLeft": "勾选“已离开战队”后才能填写离开日期。",
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "Discord 用户 ID(开发者模式,右键点击个人资料,复制用户 ID)或服务器邀请链接。",
@@ -2866,7 +2875,10 @@
         "deleteChooseGame": "{game} 资料",
         "deleteGameError": "{game}：{reason}",
         "historyAddUntilLabel": "离开于",
-        "historyInactiveSince": "自 {date} 起不再活跃"
+        "historyInactiveSince": "自 {date} 起不再活跃",
+        "logoUploadFromHint": "留空表示一直以来。",
+        "logoSinceAlways": "一直以来",
+        "logoUntilOngoing": "进行中"
       },
       "merge": {
         "title": "合并选手",
@@ -3356,8 +3368,12 @@
           "storageFailed": "无法将图片保存到存储。请稍后再试。",
           "saveFailed": "无法保存徽标。请稍后再试。",
           "empty": "请选择一张图片。",
-          "notFound": "该商标已不存在。"
-        }
+          "notFound": "该商标已不存在。",
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
+        },
+        "logoUploadFromHint": "留空表示一直以来。",
+        "logoSinceAlways": "一直以来",
+        "logoUntilOngoing": "进行中"
       },
       "adjustmentsButton": "调整",
       "adjustments": {
@@ -4156,7 +4172,10 @@
         "matchScopeNoTeams": "本组尚未分配任何队伍,因此积分表为空。请先为其分配队伍。",
         "matchScopeSwitchWarning": "切换为整个阶段范围后,只会列出已分配的队伍。在本组比赛过但未分配的队伍,在分配之前会从积分表中消失。",
         "fieldMatchWinPoints": "每场比赛胜利积分",
-        "fieldMatchWinPointsHint": "队伍在此阶段每赢一场比赛获得的积分,计入赛事的积分类型。无积分请填 0。"
+        "fieldMatchWinPointsHint": "队伍在此阶段每赢一场比赛获得的积分,计入赛事的积分类型。无积分请填 0。",
+        "entrantSearchPlaceholder": "搜索战队",
+        "entrantUnassignedOnly": "仅显示未分组",
+        "entrantNoResults": "未找到战队。"
       },
       "bracketPage": {
         "title": "对阵表管理",
@@ -4183,7 +4202,6 @@
         "matchLabelFallback": "第 {round} 轮",
         "destinationContainer": "晋级至 {container}（{stage}，{tournament}）",
         "destinationTournament": "晋级至 {tournament}",
-        "destinationPlacement": "名次 {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "选择小组或比赛结果",
           "sourceSearch": "搜索小组或比赛",
@@ -4200,9 +4218,7 @@
         "destinationKindPlacement": "最终名次",
         "fieldDestinationContainer": "目标容器",
         "fieldDestinationContainerPlaceholder": "搜索赛事、阶段或容器",
-        "fieldPlacement": "名次",
-        "fieldPlacementLabel": "名次标签",
-        "fieldPlacementLabelPlaceholder": "例如冠军、亚军、第三四名",
+        "fieldPlacement": "起始名次",
         "fieldPoints": "积分",
         "fieldCashPrizeAmount": "奖金金额",
         "fieldCashPrizeCurrency": "货币",
@@ -4225,7 +4241,8 @@
           "selfQualification": "规则不能将自身来源重新指回自身。",
           "tooLong": "内容过长。",
           "notInTournament": "此容器不属于所选赛事。",
-          "formInvalid": "部分字段需要修正，未保存任何内容。"
+          "formInvalid": "部分字段需要修正，未保存任何内容。",
+          "mustBeAfterPlacement": "必须大于或等于起始名次。"
         },
         "matchOption": "{label}：{a} vs {b}（{container}，{stage}）",
         "formTitleCreate": "新建规则",
@@ -4236,7 +4253,29 @@
         "fieldDestinationTournamentSearch": "赛事名称或 ID",
         "fieldDestinationContainerNeedsTournament": "请先选择赛事",
         "fieldDestinationContainerSearch": "搜索阶段或容器",
-        "loadingContainers": "正在加载阶段…"
+        "loadingContainers": "正在加载阶段…",
+        "automatic": {
+          "button": "自动创建",
+          "title": "自动创建",
+          "modeLeaderboard": "根据对阵图生成排名",
+          "modeGroups": "批量创建小组规则",
+          "loading": "正在加载赛事…",
+          "noBrackets": "没有可补充的已知对阵图。系统可识别尚无规则的单败、双败和三败淘汰对阵图。",
+          "noGroups": "此赛事没有小组。",
+          "bracketHeading": "{stage}（{containers}）",
+          "winner": "{match} 胜者",
+          "loser": "{match} 败者",
+          "selectAll": "全选",
+          "clearAll": "清除",
+          "groupsField": "来源小组",
+          "setHeading": "{stage}，{set}",
+          "create": "创建规则",
+          "creating": "创建中…",
+          "success": "{count, plural, other {已创建 # 条规则。}}",
+          "loadError": "无法加载数据。"
+        },
+        "fieldPlacementTo": "结束名次",
+        "placementToHint": "并列名次的最后一名，例如第5-6名填6。单一名次请留空。"
       },
       "finalStandings": {
         "heading": "最终排名",
@@ -5396,8 +5435,12 @@
           "storageFailed": "无法将图片保存到存储。请稍后再试。",
           "saveFailed": "无法保存徽标。请稍后再试。",
           "empty": "请选择一张图片。",
-          "notFound": "未找到该赛事。"
-        }
+          "notFound": "未找到该赛事。",
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
+        },
+        "logoUploadFromHint": "留空表示一直以来。",
+        "logoSinceAlways": "一直以来",
+        "logoUntilOngoing": "进行中"
       },
       "fieldOrganizer": "主办方",
       "organizerPlaceholder": "选择组织",
@@ -8944,5 +8987,12 @@
     "title": "资源",
     "subtitle": "{game} Game Changers 赛场的实用链接：Discord 服务器、规则手册等。",
     "empty": "暂无资源。"
+  },
+  "placement": {
+    "first": "第一名",
+    "second": "第二名",
+    "third": "第三名",
+    "single": "第{rank}名",
+    "range": "第{from}-{to}名"
   }
 }

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - players
  *
  * Query helpers for the API v2 player endpoints: listing, profile, match
@@ -9,6 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+import { englishPlacementLabel } from "@/lib/placement-en";
 import { and, asc, desc, eq, gte, ilike, inArray, isNotNull, lt, lte, notInArray, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { readDb as db } from "@gc-stats/db/client";
@@ -47,7 +48,7 @@ async function getPlayerAchievementsV2(game: GameSlug, personId: number): Promis
     .select({
       qualificationId: stageQualifications.id,
       placement: stageQualifications.placement,
-      placementLabel: stageQualifications.placementLabel,
+      placementTo: stageQualifications.placementTo,
       tournamentId: tournaments.id,
       tournamentName: tournaments.name,
       endDate: tournaments.endDate,
@@ -79,7 +80,7 @@ async function getPlayerAchievementsV2(game: GameSlug, personId: number): Promis
       tournament_id: r.tournamentId,
       tournament_name: r.tournamentName,
       placement: r.placement,
-      placement_label: r.placementLabel,
+      placement_label: englishPlacementLabel(r.placement, r.placementTo ?? r.placement),
       end_date: r.endDate,
     }));
 

@@ -2379,7 +2379,8 @@
           "ownerOnly": "オーナーロールの付与または編集はオーナーのみ行えます。",
           "userNotFound": "アカウントが見つかりません。",
           "alreadyHasAccess": "このアカウントはすでにこの組織へのアクセス権を持っています。",
-          "openConflict": "この役割の継続中の項目はすでに存在します。"
+          "openConflict": "この役割の継続中の項目はすでに存在します。",
+          "overlap": "このテーマの別のロゴがすでにこの期間をカバーしています（開始：{since}、終了：{until}）。"
         },
         "fieldGames": "ゲーム",
         "viewPublic": "公開ページを見る",
@@ -2410,7 +2411,10 @@
         "accessEditDescription": "このアカウントのダッシュボードの役割を変更します。",
         "memberConflictTitle": "継続中の項目を終了しますか？",
         "memberConflictDescription": "{handle}には{role}として継続中の項目があります。保存すると、この項目の開始日で終了します。",
-        "memberConflictConfirm": "終了して保存"
+        "memberConflictConfirm": "終了して保存",
+        "logoUploadFromHint": "最初からの場合は空欄にしてください。",
+        "logoSinceAlways": "最初から",
+        "logoUntilOngoing": "現在まで"
       },
       "filterKindLabel": "組織の種類",
       "filterKindAll": "すべての組織",
@@ -2605,7 +2609,8 @@
           "empty": "画像を選択してください。",
           "requiresLeft": "脱退日を入力するには「チームを離脱済み」にチェックを入れてください。",
           "invalidDiscordId": "有効な Discord ユーザー ID(17〜20桁)またはサーバー招待(discord.gg/...)を入力してください。",
-          "invalidEmail": "有効なメールアドレスを入力してください。"
+          "invalidEmail": "有効なメールアドレスを入力してください。",
+          "overlap": "このテーマの別のロゴがすでにこの期間をカバーしています（開始：{since}、終了：{until}）。"
         },
         "fieldOrganization": "組織",
         "organizationPlaceholder": "組織を選択",
@@ -2615,7 +2620,10 @@
         "organizationHint": "リンクされた組織は公開ページがなくなり、そのメンバーはこのチームのスタッフとして表示されます。組織はダッシュボードからこのチームの試合の配信を管理できます。",
         "discordHint": "Discord ユーザー ID(開発者モード、プロフィールを右クリック、ユーザー ID をコピー)またはサーバー招待リンク。",
         "rosterAddUntilLabel": "脱退日",
-        "rosterInactiveSince": "{date} から非アクティブ"
+        "rosterInactiveSince": "{date} から非アクティブ",
+        "logoUploadFromHint": "最初からの場合は空欄にしてください。",
+        "logoSinceAlways": "最初から",
+        "logoUntilOngoing": "現在まで"
       },
       "merge": {
         "title": "チームを統合",
@@ -2818,7 +2826,8 @@
           "saveFailed": "ロゴを保存できませんでした。しばらくしてからもう一度お試しください。",
           "empty": "画像を選択してください。",
           "invalidDiscordId": "有効な Discord ユーザー ID(17〜20桁)またはサーバー招待(discord.gg/...)を入力してください。",
-          "requiresLeft": "脱退日を入力するには「チームを離脱済み」にチェックを入れてください。"
+          "requiresLeft": "脱退日を入力するには「チームを離脱済み」にチェックを入れてください。",
+          "overlap": "このテーマの別のロゴがすでにこの期間をカバーしています（開始：{since}、終了：{until}）。"
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "Discord ユーザー ID(開発者モード、プロフィールを右クリック、ユーザー ID をコピー)またはサーバー招待リンク。",
@@ -2881,7 +2890,10 @@
         "deleteChooseGame": "{game}のプロフィール",
         "deleteGameError": "{game}: {reason}",
         "historyAddUntilLabel": "脱退日",
-        "historyInactiveSince": "{date} から非アクティブ"
+        "historyInactiveSince": "{date} から非アクティブ",
+        "logoUploadFromHint": "最初からの場合は空欄にしてください。",
+        "logoSinceAlways": "最初から",
+        "logoUntilOngoing": "現在まで"
       },
       "merge": {
         "title": "選手を統合",
@@ -3371,8 +3383,12 @@
           "storageFailed": "画像をストレージに保存できませんでした。しばらくしてからもう一度お試しください。",
           "saveFailed": "ロゴを保存できませんでした。しばらくしてからもう一度お試しください。",
           "empty": "画像を選択してください。",
-          "notFound": "このロゴはすでに存在しません。"
-        }
+          "notFound": "このロゴはすでに存在しません。",
+          "overlap": "このテーマの別のロゴがすでにこの期間をカバーしています（開始：{since}、終了：{until}）。"
+        },
+        "logoUploadFromHint": "最初からの場合は空欄にしてください。",
+        "logoSinceAlways": "最初から",
+        "logoUntilOngoing": "現在まで"
       },
       "adjustmentsButton": "調整",
       "adjustments": {
@@ -4171,7 +4187,10 @@
         "matchScopeNoTeams": "このグループにはまだチームが割り当てられていないため、表は空です。先にチームを割り当ててください。",
         "matchScopeSwitchWarning": "ステージ全体に切り替えると、割り当て済みのチームのみが表示されます。このグループで試合をしたが割り当てられていないチームは、割り当てるまで表から消えます。",
         "fieldMatchWinPoints": "試合勝利ごとのポイント",
-        "fieldMatchWinPointsHint": "このステージで勝利した試合ごとにチームが獲得するポイントで、大会のポイント種別に加算されます。なしの場合は0にしてください。"
+        "fieldMatchWinPointsHint": "このステージで勝利した試合ごとにチームが獲得するポイントで、大会のポイント種別に加算されます。なしの場合は0にしてください。",
+        "entrantSearchPlaceholder": "チームを検索",
+        "entrantUnassignedOnly": "グループ未所属のみ",
+        "entrantNoResults": "チームが見つかりません。"
       },
       "bracketPage": {
         "title": "ブラケット管理",
@@ -4198,7 +4217,6 @@
         "matchLabelFallback": "ラウンド{round}",
         "destinationContainer": "{container}（{stage}、{tournament}）に進出",
         "destinationTournament": "{tournament} に進出",
-        "destinationPlacement": "順位{placement}・{label}",
         "bulk": {
           "sourcePlaceholder": "グループまたは試合結果を選択",
           "sourceSearch": "グループまたは試合を検索",
@@ -4215,9 +4233,7 @@
         "destinationKindPlacement": "最終順位",
         "fieldDestinationContainer": "宛先コンテナ",
         "fieldDestinationContainerPlaceholder": "トーナメント、ステージ、コンテナを検索",
-        "fieldPlacement": "順位",
-        "fieldPlacementLabel": "順位ラベル",
-        "fieldPlacementLabelPlaceholder": "例: 優勝、準優勝、3〜4位",
+        "fieldPlacement": "開始順位",
         "fieldPoints": "ポイント",
         "fieldCashPrizeAmount": "賞金額",
         "fieldCashPrizeCurrency": "通貨",
@@ -4240,7 +4256,8 @@
           "selfQualification": "ルールは自分自身のソースを自分自身に戻すことはできません。",
           "tooLong": "長すぎます。",
           "notInTournament": "このコンテナは選択したトーナメントに属していません。",
-          "formInvalid": "一部の項目を修正してください。保存は行われていません。"
+          "formInvalid": "一部の項目を修正してください。保存は行われていません。",
+          "mustBeAfterPlacement": "開始順位以上にする必要があります。"
         },
         "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "新しいルール",
@@ -4251,7 +4268,29 @@
         "fieldDestinationTournamentSearch": "トーナメント名または ID",
         "fieldDestinationContainerNeedsTournament": "先にトーナメントを選択してください",
         "fieldDestinationContainerSearch": "ステージまたはコンテナを検索",
-        "loadingContainers": "ステージを読み込み中…"
+        "loadingContainers": "ステージを読み込み中…",
+        "automatic": {
+          "button": "自動作成",
+          "title": "自動作成",
+          "modeLeaderboard": "ブラケットから順位を作成",
+          "modeGroups": "グループ一括作成",
+          "loading": "大会を読み込み中…",
+          "noBrackets": "追加できる既知のブラケットはありません。ルールのないシングル、ダブル、トリプルエリミネーションが検出されます。",
+          "noGroups": "この大会にはグループがありません。",
+          "bracketHeading": "{stage}（{containers}）",
+          "winner": "{match}の勝者",
+          "loser": "{match}の敗者",
+          "selectAll": "すべて選択",
+          "clearAll": "選択解除",
+          "groupsField": "対象グループ",
+          "setHeading": "{stage}、{set}",
+          "create": "ルールを作成",
+          "creating": "作成中…",
+          "success": "{count, plural, other {#件のルールを作成しました。}}",
+          "loadError": "データを読み込めませんでした。"
+        },
+        "fieldPlacementTo": "最終順位",
+        "placementToHint": "同順位の最後の順位です（5-6位なら6）。単独順位の場合は空欄にします。"
       },
       "finalStandings": {
         "heading": "最終順位",
@@ -5411,8 +5450,12 @@
           "storageFailed": "画像をストレージに保存できませんでした。しばらくしてからもう一度お試しください。",
           "saveFailed": "ロゴを保存できませんでした。しばらくしてからもう一度お試しください。",
           "empty": "画像を選択してください。",
-          "notFound": "トーナメントが見つかりません。"
-        }
+          "notFound": "トーナメントが見つかりません。",
+          "overlap": "このテーマの別のロゴがすでにこの期間をカバーしています（開始：{since}、終了：{until}）。"
+        },
+        "logoUploadFromHint": "最初からの場合は空欄にしてください。",
+        "logoSinceAlways": "最初から",
+        "logoUntilOngoing": "現在まで"
       },
       "fieldOrganizer": "主催者",
       "organizerPlaceholder": "組織を選択",
@@ -8959,5 +9002,12 @@
     "title": "リソース",
     "subtitle": "{game}のGame Changersシーンの便利なリンク集：Discordサーバー、ルールブックなど。",
     "empty": "リソースはまだありません。"
+  },
+  "placement": {
+    "first": "優勝",
+    "second": "準優勝",
+    "third": "3位",
+    "single": "{rank}位",
+    "range": "{from}-{to}位"
   }
 }

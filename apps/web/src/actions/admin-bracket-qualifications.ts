@@ -16,7 +16,12 @@ import { eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
-import { getAdminQualificationRules, type AdminQualificationRule } from "@/lib/admin-bracket-qualifications";
+import {
+  getAdminQualificationRules,
+  getAutomaticRuleOptions,
+  type AdminQualificationRule,
+  type AutomaticRuleOptions,
+} from "@/lib/admin-bracket-qualifications";
 import { listTournamentContainerOptions, type AdminContainerOption } from "@/lib/admin-tournament-detail";
 import { resolveContainerRankQualifications, resolveContainerMatchQualifications } from "@/lib/bracket/qualification-resolution";
 import type { Tx } from "@/lib/bracket/repository";
@@ -48,7 +53,7 @@ export type QualificationRuleField =
   | "destinationTournamentId"
   | "destinationContainerId"
   | "placement"
-  | "placementLabel"
+  | "placementTo"
   | "points"
   | "cashPrizeAmount"
   | "cashPrizeCurrency"
@@ -67,7 +72,8 @@ export type QualificationRuleInput = {
   destinationTournamentId: number | null;
   destinationContainerId: number | null;
   placement: string;
-  placementLabel: string;
+  /** Last place awarded, empty for a single place. */
+  placementTo: string;
   points: string;
   cashPrizeAmount: string;
   cashPrizeCurrency: string;
@@ -83,7 +89,7 @@ type ValidatedRule = {
   destinationTournamentId: number | null;
   destinationContainerId: number | null;
   placement: number | null;
-  placementLabel: string | null;
+  placementTo: number | null;
   points: number | null;
   cashPrizeAmount: string | null;
   cashPrizeCurrency: string | null;
@@ -93,11 +99,19 @@ type ValidatedRule = {
 function ruleKey(
   rule: Pick<
     ValidatedRule,
-    "sourceContainerId" | "rankFrom" | "rankTo" | "sourceMatchId" | "outcome" | "destinationTournamentId" | "destinationContainerId" | "placement"
+    | "sourceContainerId"
+    | "rankFrom"
+    | "rankTo"
+    | "sourceMatchId"
+    | "outcome"
+    | "destinationTournamentId"
+    | "destinationContainerId"
+    | "placement"
+    | "placementTo"
   >,
 ): string {
-  const { sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationTournamentId, destinationContainerId, placement } = rule;
-  return JSON.stringify([sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationTournamentId, destinationContainerId, placement]);
+  const { sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationTournamentId, destinationContainerId, placement, placementTo } = rule;
+  return JSON.stringify([sourceContainerId, rankFrom, rankTo, sourceMatchId, outcome, destinationTournamentId, destinationContainerId, placement, placementTo]);
 }
 
 async function validateRule(game: GameSlug, input: QualificationRuleInput): Promise<{ fieldErrors: QualificationRuleFieldErrors } | { value: ValidatedRule }> {
@@ -151,7 +165,7 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
   let destinationTournamentId: number | null = null;
   let destinationContainerId: number | null = null;
   let placement: number | null = null;
-  let placementLabel: string | null = null;
+  let placementTo: number | null = null;
   let points: number | null = null;
   let cashPrizeAmount: string | null = null;
   let cashPrizeCurrency: string | null = null;
@@ -187,10 +201,10 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
     if (!input.placement || !Number.isInteger(parsedPlacement) || parsedPlacement < 1) fieldErrors.placement = "invalid";
     else placement = parsedPlacement;
 
-    const trimmedLabel = input.placementLabel.trim();
-    if (!trimmedLabel) fieldErrors.placementLabel = "required";
-    else if (trimmedLabel.length > 50) fieldErrors.placementLabel = "tooLong";
-    else placementLabel = trimmedLabel;
+    const parsedPlacementTo = input.placementTo.trim() ? Number(input.placementTo) : parsedPlacement;
+    if (!Number.isInteger(parsedPlacementTo) || parsedPlacementTo < 1) fieldErrors.placementTo = "invalid";
+    else if (placement !== null && parsedPlacementTo < placement) fieldErrors.placementTo = "mustBeAfterPlacement";
+    else placementTo = parsedPlacementTo;
 
     if (input.points.trim()) {
       const parsedPoints = Number(input.points);
@@ -223,7 +237,7 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
       destinationTournamentId,
       destinationContainerId,
       placement,
-      placementLabel,
+      placementTo,
       points,
       cashPrizeAmount,
       cashPrizeCurrency,
@@ -300,4 +314,123 @@ export async function deleteQualificationRule(game: GameSlug, id: number): Promi
 
   await db.delete(stageQualifications).where(eq(stageQualifications.id, id));
   return { ok: true };
+}
+
+/** More than any tournament needs at once, it only bounds what a forged request can ask for. */
+const MAX_BULK_RULES = 300;
+
+export async function listAutomaticRuleOptions(game: GameSlug, tournamentId: number): Promise<AutomaticRuleOptions> {
+  await requireActorPermission(PERMISSIONS.tournamentsView, game);
+  if (!Number.isInteger(tournamentId)) return { brackets: [], groupSets: [] };
+  return getAutomaticRuleOptions(game, tournamentId);
+}
+
+/** Inserts the rules that don't exist yet, all of them or none, and resolves those whose source is already decided. */
+async function insertNewRules(game: GameSlug, values: ValidatedRule[]): Promise<number> {
+  const { stageQualifications } = gameTables(game);
+  const keys = new Set((await db.select().from(stageQualifications)).map(ruleKey));
+  const fresh = values.filter((value) => {
+    const key = ruleKey(value);
+    if (keys.has(key)) return false;
+    keys.add(key);
+    return true;
+  });
+  if (fresh.length === 0) return 0;
+
+  await db.transaction(async (tx) => {
+    await tx.insert(stageQualifications).values(fresh);
+    // Once per source: resolving covers every rule anchored on it.
+    const sources = new Map(fresh.map((v) => [`${v.sourceContainerId}:${v.sourceMatchId}`, v]));
+    for (const source of sources.values()) await resolveIfSourceAlreadyDecided(game, tx, source);
+  });
+  return fresh.length;
+}
+
+export type LeaderboardRuleInput = { matchId: number; outcome: "winner" | "loser"; placement: number; placementTo: number };
+export type BulkRuleError = "empty" | "tooManyRows" | "invalidRows" | "duplicate";
+export type LeaderboardRulesResult = { ok: true; count: number } | { ok: false; error: BulkRuleError; rowErrors: Record<number, QualificationRuleFieldErrors> };
+
+/** Creates the final placement rules picked among the suggestions. Row errors are keyed by the row's index. */
+export async function createLeaderboardRules(game: GameSlug, tournamentId: number, rows: LeaderboardRuleInput[]): Promise<LeaderboardRulesResult> {
+  const { stages, stageContainers, matches } = gameTables(game);
+  await requireTournamentsActor(game);
+  const fail = (error: BulkRuleError, rowErrors: Record<number, QualificationRuleFieldErrors> = {}) => ({ ok: false as const, error, rowErrors });
+
+  if (rows.length === 0) return fail("empty");
+  if (rows.length > MAX_BULK_RULES) return fail("tooManyRows");
+
+  const ownMatches = await db
+    .select({ id: matches.id })
+    .from(matches)
+    .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
+    .innerJoin(stages, eq(stages.id, stageContainers.stageId))
+    .where(eq(stages.tournamentId, tournamentId));
+  const ownMatchIds = new Set(ownMatches.map((m) => m.id));
+
+  const values: ValidatedRule[] = [];
+  const rowErrors: Record<number, QualificationRuleFieldErrors> = {};
+  for (const [index, row] of rows.entries()) {
+    const validated = await validateRule(game, {
+      sourceKind: "match",
+      sourceContainerId: null,
+      rankFrom: "",
+      rankTo: "",
+      sourceMatchId: row.matchId,
+      outcome: row.outcome,
+      destinationKind: "placement",
+      destinationTournamentId: null,
+      destinationContainerId: null,
+      placement: String(row.placement),
+      placementTo: String(row.placementTo),
+      points: "",
+      cashPrizeAmount: "",
+      cashPrizeCurrency: "",
+    });
+    if ("fieldErrors" in validated) rowErrors[index] = validated.fieldErrors;
+    else if (!ownMatchIds.has(row.matchId)) rowErrors[index] = { sourceMatchId: "notFound" };
+    else values.push(validated.value);
+  }
+  if (Object.keys(rowErrors).length > 0) return fail("invalidRows", rowErrors);
+
+  const count = await insertNewRules(game, values);
+  return count > 0 ? { ok: true, count } : fail("duplicate");
+}
+
+export type GroupRulesInput = Omit<QualificationRuleInput, "sourceKind" | "sourceContainerId" | "sourceMatchId" | "outcome"> & {
+  containerIds: number[];
+};
+export type GroupRulesResult = { ok: true; count: number } | { ok: false; fieldErrors: QualificationRuleFieldErrors };
+
+/** The same rank range and destination for several groups at once, one rule per group. */
+export async function createGroupQualificationRules(game: GameSlug, tournamentId: number, input: GroupRulesInput): Promise<GroupRulesResult> {
+  const { stages, stageContainers } = gameTables(game);
+  await requireTournamentsActor(game);
+
+  const { containerIds, ...shared } = input;
+  if (containerIds.length === 0) return { ok: false, fieldErrors: { sourceContainerId: "required" } };
+  if (containerIds.length > MAX_BULK_RULES) return { ok: false, fieldErrors: { general: "tooManyRows" } };
+
+  const ownContainers = await db
+    .select({ id: stageContainers.id })
+    .from(stageContainers)
+    .innerJoin(stages, eq(stages.id, stageContainers.stageId))
+    .where(eq(stages.tournamentId, tournamentId));
+  const ownContainerIds = new Set(ownContainers.map((c) => c.id));
+
+  const values: ValidatedRule[] = [];
+  for (const containerId of new Set(containerIds)) {
+    if (!ownContainerIds.has(containerId)) return { ok: false, fieldErrors: { sourceContainerId: "notFound" } };
+    const validated = await validateRule(game, {
+      ...shared,
+      sourceKind: "rank",
+      sourceContainerId: containerId,
+      sourceMatchId: null,
+      outcome: null,
+    });
+    if ("fieldErrors" in validated) return { ok: false, fieldErrors: validated.fieldErrors };
+    values.push(validated.value);
+  }
+
+  const count = await insertNewRules(game, values);
+  return count > 0 ? { ok: true, count } : { ok: false, fieldErrors: { general: "duplicate" } };
 }
