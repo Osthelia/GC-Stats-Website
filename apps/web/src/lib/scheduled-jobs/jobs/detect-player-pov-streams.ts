@@ -10,19 +10,20 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, eq, gte, inArray, isNotNull, lte, or } from "drizzle-orm";
+import { and, eq, gte, inArray, isNotNull, isNull, lte, or, sql } from "drizzle-orm";
 import { forEachGame } from "../for-each-game";
 import type { GameSlug } from "@gc-stats/db/game";
 import { db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
 import { getLiveStreams, type LiveStream } from "@/lib/twitch-client";
+import { ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
+import { buildPovCandidates, type PovCandidate } from "@/lib/player-pov-candidates";
+import { twitchLoginFrom } from "@/lib/twitch-login";
 
 /** Start checking this long before the scheduled kickoff. */
 const PRE_MATCH_WINDOW_MINUTES = 20;
 /** Safety net: stop checking a still-`pending` match this stale — covers stuck/bad data, not a real delay. */
 const MAX_PENDING_AGE_HOURS = 6;
-
-type Candidate = { login: string; entrantId: number; personId: number | null };
 
 /**
  * For every match approaching or currently live, checks Twitch for the
@@ -31,11 +32,8 @@ type Candidate = { login: string; entrantId: number; personId: number | null };
  * player_pov_phrase (case-insensitive).
  *
  * Simplified from V1's matches:detect-player-povs: candidates are the
- * roster locked for this match (entrant_members), not a mix of the team's
- * current roster and whoever played its last 5 matches — V2 has no
- * populated per-player game stats yet to mine that from (cf. SUIVI.md,
- * "Fetch map" not built), and entrant_members is already the source of
- * truth for "who played for this entrant in this tournament".
+ * roster locked for the tournament (entrant_members), or the team's current
+ * roster when none is locked. Whoever played its last matches is not mixed in.
  */
 async function detectPlayerPovStreamsForGame(game: GameSlug): Promise<string> {
   const { matches } = gameTables(game);
@@ -93,7 +91,7 @@ async function detectPlayerPovStreamsForGame(game: GameSlug): Promise<string> {
 
   for (const { match, tournament } of checkableMatches) {
     const streamLogins = streamLoginsByMatch.get(match.id);
-    // Une chaine déjà notée comme stream du match n'est pas un POV
+    // A channel already listed as a stream of the match is not a POV.
     const candidates = [match.entrantAId, match.entrantBId]
       .filter((id): id is number => id !== null)
       .flatMap((id) => candidatesByEntrant.get(id) ?? [])
@@ -116,7 +114,7 @@ async function getTournamentsByContainer(game: GameSlug, containerIds: number[])
   return new Map(rows.map((r) => [r.containerId, r]));
 }
 
-/** Logins Twitch des stream channels liés à chaque match. */
+/** Twitch logins of the stream channels linked to each match. */
 async function getStreamLoginsByMatch(game: GameSlug, matchIds: number[]): Promise<Map<number, Set<string>>> {
   const { matchStreams, streamChannels } = gameTables(game);
   const byMatch = new Map<number, Set<string>>();
@@ -129,7 +127,7 @@ async function getStreamLoginsByMatch(game: GameSlug, matchIds: number[]): Promi
     .where(and(inArray(matchStreams.matchId, matchIds), eq(streamChannels.platform, "twitch")));
 
   for (const row of rows) {
-    const login = row.url.match(/twitch\.tv\/([^/?#\s]+)/i)?.[1]?.toLowerCase();
+    const login = twitchLoginFrom(row.url);
     if (!login) continue;
     const logins = byMatch.get(row.matchId) ?? new Set<string>();
     logins.add(login);
@@ -142,7 +140,7 @@ async function getStreamLoginsByMatch(game: GameSlug, matchIds: number[]): Promi
 async function recordLiveCandidates(
   game: GameSlug,
   matchId: number,
-  candidates: Candidate[],
+  candidates: PovCandidate[],
   liveStreams: Map<string, LiveStream>,
   phrase: string,
 ): Promise<number> {
@@ -178,51 +176,49 @@ async function recordLiveCandidates(
   return recorded;
 }
 
-/** Batches Twitch login lookup across every entrant of every checkable match in this tick, keyed by entrant id. */
-async function candidatesForEntrants(game: GameSlug, entrantIds: number[]): Promise<Map<number, Candidate[]>> {
-  const { entrants, entrantMembers, teams, people } = gameTables(game);
-  const candidatesByEntrant = new Map<number, Candidate[]>();
-  const seenLoginByEntrant = new Map<number, Set<string>>();
-  const push = (entrantId: number, candidate: Candidate) => {
-    const seen = seenLoginByEntrant.get(entrantId) ?? new Set<string>();
-    if (seen.has(candidate.login)) return;
-    seen.add(candidate.login);
-    seenLoginByEntrant.set(entrantId, seen);
-    candidatesByEntrant.set(entrantId, [...(candidatesByEntrant.get(entrantId) ?? []), candidate]);
-  };
-
-  if (entrantIds.length === 0) return candidatesByEntrant;
+/** Loads the rosters and socials of every checkable entrant of this tick, see buildPovCandidates. */
+async function candidatesForEntrants(game: GameSlug, entrantIds: number[]): Promise<Map<number, PovCandidate[]>> {
+  const { entrants, entrantMembers, rosterMemberships, teams, people } = gameTables(game);
+  if (entrantIds.length === 0) return new Map();
 
   const entrantRows = await db.select({ id: entrants.id, teamId: entrants.teamId }).from(entrants).where(inArray(entrants.id, entrantIds));
-  const teamIds = entrantRows.map((e) => e.teamId).filter((id): id is number => id !== null);
+  const teamIds = [...new Set(entrantRows.map((e) => e.teamId).filter((id): id is number => id !== null))];
 
-  if (teamIds.length > 0) {
-    const teamRows = await db.select({ id: teams.id, socials: teams.socials }).from(teams).where(inArray(teams.id, teamIds));
-    const entrantByTeamId = new Map(entrantRows.filter((e) => e.teamId !== null).map((e) => [e.teamId as number, e.id]));
-    for (const team of teamRows) {
-      const login = (team.socials as Record<string, string>)?.twitch;
-      const entrantId = entrantByTeamId.get(team.id);
-      if (login && entrantId) push(entrantId, { login: login.toLowerCase(), entrantId, personId: null });
-    }
-  }
+  const [teamRows, lockedMembers, currentMembers] = await Promise.all([
+    teamIds.length ? db.select({ id: teams.id, socials: teams.socials }).from(teams).where(inArray(teams.id, teamIds)) : [],
+    db
+      .select({ entrantId: entrantMembers.entrantId, personId: entrantMembers.personId })
+      .from(entrantMembers)
+      .where(and(inArray(entrantMembers.entrantId, entrantIds), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES))),
+    teamIds.length
+      ? db
+          .select({ teamId: rosterMemberships.teamId, personId: rosterMemberships.personId })
+          .from(rosterMemberships)
+          .where(
+            and(
+              inArray(rosterMemberships.teamId, teamIds),
+              inArray(rosterMemberships.role, ENTRANT_PLAYER_ROLES),
+              eq(rosterMemberships.hasLeft, false),
+              isNull(rosterMemberships.inactiveSince),
+              sql`${rosterMemberships.period} @> CURRENT_DATE`,
+            ),
+          )
+      : [],
+  ]);
 
-  const memberRows = await db
-    .select({ entrantId: entrantMembers.entrantId, personId: entrantMembers.personId })
-    .from(entrantMembers)
-    .where(and(inArray(entrantMembers.entrantId, entrantIds), inArray(entrantMembers.role, ["player", "stand_in"])));
+  const personIds = [...new Set([...lockedMembers, ...currentMembers].map((m) => m.personId))];
+  const personRows = personIds.length
+    ? await db.select({ id: people.id, socials: people.socials }).from(people).where(inArray(people.id, personIds))
+    : [];
+  const twitchOf = (socials: unknown) => (socials as Record<string, unknown> | null)?.twitch;
 
-  const personIds = [...new Set(memberRows.map((m) => m.personId))];
-  if (personIds.length > 0) {
-    const personRows = await db.select({ id: people.id, socials: people.socials }).from(people).where(inArray(people.id, personIds));
-    const socialsByPersonId = new Map(personRows.map((p) => [p.id, (p.socials as Record<string, string>)?.twitch]));
-
-    for (const member of memberRows) {
-      const login = socialsByPersonId.get(member.personId);
-      if (login) push(member.entrantId, { login: login.toLowerCase(), entrantId: member.entrantId, personId: member.personId });
-    }
-  }
-
-  return candidatesByEntrant;
+  return buildPovCandidates({
+    entrants: entrantRows,
+    lockedMembers,
+    currentMembers,
+    teamTwitch: new Map(teamRows.map((t) => [t.id, twitchOf(t.socials)])),
+    personTwitch: new Map(personRows.map((p) => [p.id, twitchOf(p.socials)])),
+  });
 }
 
 export function detectPlayerPovStreams(): Promise<string> {
