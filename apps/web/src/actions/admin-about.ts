@@ -15,7 +15,7 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { aboutProjects, PERMISSIONS } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
 import { ABOUT_PROJECT_TYPES } from "@/lib/admin-about";
-import { isValidUrl } from "@/lib/admin-validation";
+import { isValidUrl, MAX_NUMBER } from "@/lib/admin-validation";
 
 async function requireAboutActor(): Promise<void> {
   // Re-checked here, not just relied on from the /admin layout guard — a
@@ -62,7 +62,7 @@ function validateProject(input: ProjectInput): { fieldErrors: ProjectFieldErrors
   else if (logoUrl.length > 255) fieldErrors.logoUrl = "tooLong";
 
   const orderNum = input.order.trim() === "" ? 0 : Number(input.order);
-  if (!Number.isInteger(orderNum) || orderNum < 0) fieldErrors.order = "invalid";
+  if (!Number.isInteger(orderNum) || orderNum < 0 || orderNum > MAX_NUMBER) fieldErrors.order = "invalid";
 
   return { fieldErrors, orderNum };
 }

@@ -60,7 +60,7 @@ export function TournamentEntrantsPanel({
       const result = await removeEntrant(game, entrant.id, tournamentId);
       setRemoving(null);
       if (!result.ok) {
-        toast.error(t(`error.${result.error}`));
+        toast.error(result.error === "inMatches" ? t("error.inMatches", { matches: result.matches }) : t(`error.${result.error}`));
         return;
       }
       router.refresh();

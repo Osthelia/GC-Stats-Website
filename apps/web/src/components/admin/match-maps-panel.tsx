@@ -108,6 +108,7 @@ function AddMapDialog({
       onOpenChange(false);
       router.refresh();
       toast.success(t("mapAddSuccess"));
+      if (result.resultLocked) toast.warning(t("resultLocked"));
     });
   }
 

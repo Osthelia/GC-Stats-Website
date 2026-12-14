@@ -38,6 +38,7 @@ export function MapDangerZone({ mapId, tournamentId, matchId }: { mapId: number;
       }
       router.refresh();
       toast.success(t("resetMapSuccess"));
+      if (result.resultLocked) toast.warning(t("resultLocked"));
     });
   }
 
@@ -50,6 +51,7 @@ export function MapDangerZone({ mapId, tournamentId, matchId }: { mapId: number;
         return;
       }
       toast.success(t("mapDeleteSuccess"));
+      if (result.resultLocked) toast.warning(t("resultLocked"));
       router.push(`/admin/tournaments/${tournamentId}/matches/${matchId}`);
     });
   }

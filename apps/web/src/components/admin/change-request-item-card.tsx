@@ -93,7 +93,7 @@ export function ChangeRequestItemCard({
     startTransition(async () => {
       const result = await resolveChangeRequestItem(game, item.id, action, note, closeIds);
       if (!result.ok) {
-        toast.error(t(result.error === "otherGame" ? "applyErrorCode.otherGame" : "actionError"));
+        toast.error(t(result.error === "otherGame" ? "applyErrorCode.otherGame" : result.error === "alreadyResolved" ? "alreadyResolved" : "actionError"));
         return;
       }
       onResolved({ ...item, status: result.status, applyError: result.applyError, resolutionNote: note.trim() || null });

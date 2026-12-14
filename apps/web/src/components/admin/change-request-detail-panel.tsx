@@ -77,6 +77,7 @@ export function ChangeRequestDetailPanel({
       );
       setBulkNote("");
       if (results.some((r) => !r.result.ok && r.result.error === "otherGame")) toast.error(t("applyErrorCode.otherGame"));
+      else if (results.some((r) => !r.result.ok && r.result.error === "alreadyResolved")) toast.error(t("alreadyResolved"));
       else toast.success(t("actionSuccess"));
     });
   }

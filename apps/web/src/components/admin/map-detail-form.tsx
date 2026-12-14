@@ -74,6 +74,7 @@ export function MapDetailForm({
       }
       router.refresh();
       toast.success(t("mapUpdateSuccess"));
+      if (result.resultLocked) toast.warning(t("resultLocked"));
     });
   }
 

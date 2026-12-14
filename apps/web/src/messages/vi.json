@@ -2461,7 +2461,8 @@
         "deleteSuccess": "Đã xóa đội.",
         "deleteError": {
           "notFound": "Không tìm thấy đội.",
-          "inUse": "Đội này vẫn còn các trận đấu hoặc lịch sử giải đấu đã ghi nhận và không thể xóa."
+          "inUse": "Đội này vẫn còn các trận đấu hoặc lịch sử giải đấu đã ghi nhận và không thể xóa.",
+          "inTournaments": "Đội này đã đăng ký tại: {tournaments}. Hãy gỡ đội khỏi đó hoặc gộp vào đội khác trước."
         },
         "sectionProfile": "Hồ sơ",
         "sectionSocials": "Liên kết mạng xã hội",
@@ -3556,7 +3557,8 @@
           "match": "Khớp",
           "noAccountNetworks": "Chưa có mạng xã hội nào kết nối với tài khoản.",
           "noProfileNetworks": "Hồ sơ chưa có mạng xã hội."
-        }
+        },
+        "alreadyResolved": "Yêu cầu này đã được xử lý. Hãy tải lại trang."
       }
     },
     "roles": {
@@ -3933,7 +3935,8 @@
           "alreadyRegistered": "Đội này đã đăng ký cho giải đấu này.",
           "teamNotFound": "Không tìm thấy đội.",
           "sameTournament": "Nguồn không thể là giải đấu này.",
-          "pointTypeNotFound": "Không tìm thấy loại điểm."
+          "pointTypeNotFound": "Không tìm thấy loại điểm.",
+          "inMatches": "Không thể gỡ: bên tham dự này vẫn đang được dùng trong các trận {matches}."
         },
         "columnQualification": "Giành quyền",
         "originAuto": "Tự động",
@@ -4143,7 +4146,8 @@
           "cannotMove": "Không thể di chuyển vùng chứa này thêm nữa.",
           "parentInvalid": "Không thể dùng bộ này ở đây.",
           "tiebreakersInvalid": "Chỉ dùng mỗi tiêu chí một lần, từ danh sách có sẵn.",
-          "pointsValue": "Nhập số nguyên từ -1000 đến 1000."
+          "pointsValue": "Nhập số nguyên từ -1000 đến 1000.",
+          "stageHasPlayedMatchesForceHint": "Giai đoạn này có trận đã đấu. Hãy chọn xóa cưỡng bức nếu vẫn muốn xóa."
         },
         "tiebreakerOrder": {
           "title": "Tiêu chí phụ",
@@ -4531,7 +4535,7 @@
         "deleteSuccess": "Đã xóa trận đấu.",
         "deleteError": {
           "notFound": "Không tìm thấy trận đấu.",
-          "completedLocked": "Không thể xóa một trận đấu đã kết thúc."
+          "completedLocked": "Không thể xóa một trận đấu đã kết thúc. Hãy đổi trạng thái, lưu, rồi xóa."
         },
         "status": {
           "pending": "Sắp diễn ra",
@@ -4909,7 +4913,8 @@
             "mergeInvalidMatchId": "Một trong các ID trận Riot không hợp lệ.",
             "mergeInvalidRoundRange": "Round đầu của mỗi đoạn phải trước round cuối của nó.",
             "mergeMapNotFound": "Bản đồ này không còn tồn tại."
-          }
+          },
+          "resultLocked": "Kết quả được giữ nguyên: các trận tiếp theo đã bắt đầu nên đội thắng và tỷ số của trận này không thay đổi."
         },
         "liquipediaImportButton": "Nhập trận đấu từ Liquipedia",
         "draft": {
@@ -5126,7 +5131,8 @@
             "riotSuccess": "Đã lưu ván từ Riot",
             "riotTournamentRealm": "Ván này được chơi trên tournament realm nên không thể lấy từ Riot API."
           },
-          "lineupButton": "Đội hình ra sân"
+          "lineupButton": "Đội hình ra sân",
+          "resultLocked": "Kết quả được giữ nguyên: các trận tiếp theo đã bắt đầu nên đội thắng và tỷ số của trận này không thay đổi."
         },
         "lineup": {
           "metaTitle": "Đội hình ra sân",

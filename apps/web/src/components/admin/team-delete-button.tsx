@@ -30,7 +30,7 @@ export function TeamDeleteButton({ teamId, teamName }: { teamId: number; teamNam
       const result = await deleteTeam(game, teamId);
       if (!result.ok) {
         setConfirmOpen(false);
-        toast.error(t(`deleteError.${result.error}`));
+        toast.error(result.error === "inTournaments" ? t("deleteError.inTournaments", { tournaments: result.tournaments }) : t(`deleteError.${result.error}`));
         return;
       }
       toast.success(t("deleteSuccess"));

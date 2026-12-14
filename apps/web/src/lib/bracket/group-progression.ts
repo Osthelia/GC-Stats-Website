@@ -78,7 +78,7 @@ export async function bumpRecordAfterMatch(game: GameSlug, tx: Tx, m: ResolvedGr
   }
 }
 
-async function applyStatusThresholds(game: GameSlug, tx: Tx, containerId: number, config: SwissGroupConfig): Promise<void> {
+export async function applyStatusThresholds(game: GameSlug, tx: Tx, containerId: number, config: SwissGroupConfig): Promise<void> {
   const { groupEntries } = gameTables(game);
   const entries = await getGroupEntries(game, tx, containerId);
   for (const entry of entries) {

@@ -12,6 +12,7 @@
 
 "use server";
 
+import { MAX_NUMBER } from "@/lib/admin-validation";
 import { and, eq, inArray, or } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
@@ -77,10 +78,14 @@ function validateContainer(game: GameSlug, input: ContainerInput): ContainerFiel
 
   if (input.containerType === "group") {
     if (input.groupFormat === "swiss") {
-      if (input.qualifyAtWins !== null && (!Number.isInteger(input.qualifyAtWins) || input.qualifyAtWins < 1)) fieldErrors.qualifyAtWins = "invalid";
-      if (input.eliminateAtLosses !== null && (!Number.isInteger(input.eliminateAtLosses) || input.eliminateAtLosses < 1))
+      if (input.qualifyAtWins !== null && (!Number.isInteger(input.qualifyAtWins) || input.qualifyAtWins < 1 || input.qualifyAtWins > MAX_NUMBER))
+        fieldErrors.qualifyAtWins = "invalid";
+      if (
+        input.eliminateAtLosses !== null &&
+        (!Number.isInteger(input.eliminateAtLosses) || input.eliminateAtLosses < 1 || input.eliminateAtLosses > MAX_NUMBER)
+      )
         fieldErrors.eliminateAtLosses = "invalid";
-      if (!Number.isInteger(input.maxRounds) || (input.maxRounds ?? 0) < 1) fieldErrors.maxRounds = "invalid";
+      if (!Number.isInteger(input.maxRounds) || (input.maxRounds ?? 0) < 1 || (input.maxRounds ?? 0) > MAX_NUMBER) fieldErrors.maxRounds = "invalid";
       if (input.byeWeight !== undefined && !isByeWeight(input.byeWeight)) fieldErrors.byeWeight = "invalid";
     }
     // Swiss pairs inside one container and keeps per-container counters, so only round robin can count the whole stage.

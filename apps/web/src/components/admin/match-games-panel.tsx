@@ -119,6 +119,7 @@ export function MatchGamesPanel({
       setDeleting(null);
       router.refresh();
       toast.success(t("deleteSuccess"));
+      if (result.resultLocked) toast.warning(t("resultLocked"));
     });
   }
 

@@ -12,6 +12,7 @@
 
 "use server";
 
+import { MAX_NUMBER } from "@/lib/admin-validation";
 import { eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
@@ -140,11 +141,11 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
     }
 
     const parsedFrom = Number(input.rankFrom);
-    if (!input.rankFrom || !Number.isInteger(parsedFrom) || parsedFrom < 1) fieldErrors.rankFrom = "invalid";
+    if (!input.rankFrom || !Number.isInteger(parsedFrom) || parsedFrom < 1 || parsedFrom > MAX_NUMBER) fieldErrors.rankFrom = "invalid";
     else rankFrom = parsedFrom;
 
     const parsedTo = Number(input.rankTo);
-    if (!input.rankTo || !Number.isInteger(parsedTo) || parsedTo < 1) fieldErrors.rankTo = "invalid";
+    if (!input.rankTo || !Number.isInteger(parsedTo) || parsedTo < 1 || parsedTo > MAX_NUMBER) fieldErrors.rankTo = "invalid";
     else if (rankFrom !== null && parsedTo < rankFrom) fieldErrors.rankTo = "mustBeAfterRankFrom";
     else rankTo = parsedTo;
   } else {
@@ -198,23 +199,23 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
     }
   } else {
     const parsedPlacement = Number(input.placement);
-    if (!input.placement || !Number.isInteger(parsedPlacement) || parsedPlacement < 1) fieldErrors.placement = "invalid";
+    if (!input.placement || !Number.isInteger(parsedPlacement) || parsedPlacement < 1 || parsedPlacement > MAX_NUMBER) fieldErrors.placement = "invalid";
     else placement = parsedPlacement;
 
     const parsedPlacementTo = input.placementTo.trim() ? Number(input.placementTo) : parsedPlacement;
-    if (!Number.isInteger(parsedPlacementTo) || parsedPlacementTo < 1) fieldErrors.placementTo = "invalid";
+    if (!Number.isInteger(parsedPlacementTo) || parsedPlacementTo < 1 || parsedPlacementTo > MAX_NUMBER) fieldErrors.placementTo = "invalid";
     else if (placement !== null && parsedPlacementTo < placement) fieldErrors.placementTo = "mustBeAfterPlacement";
     else placementTo = parsedPlacementTo;
 
     if (input.points.trim()) {
       const parsedPoints = Number(input.points);
-      if (!Number.isInteger(parsedPoints) || parsedPoints < 0) fieldErrors.points = "invalid";
+      if (!Number.isInteger(parsedPoints) || parsedPoints < 0 || parsedPoints > MAX_NUMBER) fieldErrors.points = "invalid";
       else points = parsedPoints;
     }
 
     if (input.cashPrizeAmount.trim()) {
       const parsedAmount = Number(input.cashPrizeAmount);
-      if (!Number.isFinite(parsedAmount) || parsedAmount < 0) fieldErrors.cashPrizeAmount = "invalid";
+      if (!Number.isFinite(parsedAmount) || parsedAmount < 0 || parsedAmount >= 10_000_000_000) fieldErrors.cashPrizeAmount = "invalid";
       else cashPrizeAmount = parsedAmount.toFixed(2);
 
       const trimmedCurrency = input.cashPrizeCurrency.trim();

@@ -2465,7 +2465,8 @@
         "deleteSuccess": "Équipe supprimée.",
         "deleteError": {
           "notFound": "Équipe introuvable.",
-          "inUse": "Cette équipe a encore des matchs ou un historique de tournoi enregistrés et ne peut pas être supprimée."
+          "inUse": "Cette équipe a encore des matchs ou un historique de tournoi enregistrés et ne peut pas être supprimée.",
+          "inTournaments": "Cette équipe est inscrite à : {tournaments}. Retirez la de ces tournois ou fusionnez la avec une autre équipe d'abord."
         },
         "sectionProfile": "Profil",
         "sectionSocials": "Réseaux sociaux",
@@ -3560,7 +3561,8 @@
           "match": "Correspond",
           "noAccountNetworks": "Aucun réseau connecté au compte.",
           "noProfileNetworks": "Aucun réseau sur le profil."
-        }
+        },
+        "alreadyResolved": "Cette demande a déjà été traitée. Actualisez la page."
       }
     },
     "roles": {
@@ -3939,7 +3941,8 @@
           "alreadyRegistered": "Cette équipe est déjà inscrite à ce tournoi.",
           "teamNotFound": "Équipe introuvable.",
           "sameTournament": "La source ne peut pas être ce tournoi.",
-          "pointTypeNotFound": "Type de points introuvable."
+          "pointTypeNotFound": "Type de points introuvable.",
+          "inMatches": "Impossible de retirer : ce participant est encore utilisé par les matchs {matches}."
         },
         "columnQualification": "Qualification",
         "originAuto": "Auto",
@@ -4149,7 +4152,8 @@
           "cannotMove": "Ce container ne peut pas aller plus loin.",
           "parentInvalid": "Cet ensemble ne peut pas être utilisé ici.",
           "tiebreakersInvalid": "Utilisez chaque départage une seule fois, parmi la liste proposée.",
-          "pointsValue": "Utilisez un nombre entier entre -1000 et 1000."
+          "pointsValue": "Utilisez un nombre entier entre -1000 et 1000.",
+          "stageHasPlayedMatchesForceHint": "Ce stage a des matchs joués. Cochez l'option de suppression forcée pour le supprimer quand même."
         },
         "tiebreakerOrder": {
           "title": "Départages",
@@ -4537,7 +4541,7 @@
         "deleteSuccess": "Match supprimé.",
         "deleteError": {
           "notFound": "Match introuvable.",
-          "completedLocked": "Impossible de supprimer un match terminé."
+          "completedLocked": "Impossible de supprimer un match terminé. Changez son statut, enregistrez, puis supprimez le."
         },
         "status": {
           "pending": "À venir",
@@ -4915,7 +4919,8 @@
             "mergeInvalidMatchId": "Un des ID de match Riot est invalide.",
             "mergeInvalidRoundRange": "Le premier round de chaque segment doit précéder son dernier round.",
             "mergeMapNotFound": "Cette map n'existe plus."
-          }
+          },
+          "resultLocked": "Résultat conservé : des matchs suivants ont déjà commencé, le vainqueur et le score de ce match n'ont pas été modifiés."
         },
         "draft": {
           "metaTitle": "Draft",
@@ -5131,7 +5136,8 @@
             "riotSuccess": "Partie enregistrée depuis Riot",
             "riotTournamentRealm": "Cette partie a été jouée sur le royaume du tournoi, elle ne peut donc pas être récupérée depuis l'API de Riot."
           },
-          "lineupButton": "Composition"
+          "lineupButton": "Composition",
+          "resultLocked": "Résultat conservé : des matchs suivants ont déjà commencé, le vainqueur et le score de ce match n'ont pas été modifiés."
         },
         "liquipediaImportButton": "Import de match Liquipedia",
         "lineup": {

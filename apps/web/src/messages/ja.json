@@ -2461,7 +2461,8 @@
         "deleteSuccess": "チームを削除しました。",
         "deleteError": {
           "notFound": "チームが見つかりません。",
-          "inUse": "このチームには試合またはトーナメント履歴の記録が残っているため削除できません。"
+          "inUse": "このチームには試合またはトーナメント履歴の記録が残っているため削除できません。",
+          "inTournaments": "このチームは次の大会に登録されています：{tournaments}。先に大会から外すか、別のチームに統合してください。"
         },
         "sectionProfile": "プロフィール",
         "sectionSocials": "ソーシャルリンク",
@@ -3556,7 +3557,8 @@
           "match": "一致",
           "noAccountNetworks": "アカウントに接続されたネットワークはありません。",
           "noProfileNetworks": "プロフィールにネットワークはありません。"
-        }
+        },
+        "alreadyResolved": "このリクエストは処理済みです。ページを再読み込みしてください。"
       }
     },
     "roles": {
@@ -3929,7 +3931,8 @@
           "alreadyRegistered": "このチームはすでにこのトーナメントに登録されています。",
           "teamNotFound": "チームが見つかりません。",
           "sameTournament": "この大会を経路にはできません。",
-          "pointTypeNotFound": "ポイント種別が見つかりません。"
+          "pointTypeNotFound": "ポイント種別が見つかりません。",
+          "inMatches": "削除できません。この参加者は次の試合でまだ使われています：{matches}。"
         },
         "columnQualification": "出場経路",
         "originAuto": "自動",
@@ -4139,7 +4142,8 @@
           "cannotMove": "このコンテナはこれ以上移動できません。",
           "parentInvalid": "このセットはここでは使用できません。",
           "tiebreakersInvalid": "各タイブレーカーは提示されたリストから一度だけ使用してください。",
-          "pointsValue": "-1000から1000までの整数を入力してください。"
+          "pointsValue": "-1000から1000までの整数を入力してください。",
+          "stageHasPlayedMatchesForceHint": "このステージには実施済みの試合があります。それでも削除する場合は強制削除にチェックを入れてください。"
         },
         "tiebreakerOrder": {
           "title": "タイブレーカー",
@@ -4527,7 +4531,7 @@
         "deleteSuccess": "試合を削除しました。",
         "deleteError": {
           "notFound": "試合が見つかりません。",
-          "completedLocked": "終了した試合は削除できません。"
+          "completedLocked": "終了した試合は削除できません。ステータスを変更して保存してから削除してください。"
         },
         "status": {
           "pending": "開催予定",
@@ -4905,7 +4909,8 @@
             "mergeInvalidMatchId": "Riot試合IDのいずれかが無効です。",
             "mergeInvalidRoundRange": "各セグメントの最初のラウンドは最後のラウンドより前である必要があります。",
             "mergeMapNotFound": "このマップはもう存在しません。"
-          }
+          },
+          "resultLocked": "結果は維持されました。後続の試合がすでに開始されているため、この試合の勝者とスコアは変更されていません。"
         },
         "draft": {
           "metaTitle": "ドラフト",
@@ -5121,7 +5126,8 @@
             "riotSuccess": "Riot から保存しました",
             "riotTournamentRealm": "このゲームはトーナメントレルムで行われたため、Riot API から取得することはできません。"
           },
-          "lineupButton": "出場メンバー"
+          "lineupButton": "出場メンバー",
+          "resultLocked": "結果は維持されました。後続の試合がすでに開始されているため、この試合の勝者とスコアは変更されていません。"
         },
         "liquipediaImportButton": "Liquipedia試合インポート",
         "lineup": {

@@ -11,7 +11,7 @@
 
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { adminDb as db } from "@gc-stats/db/client";
 import { organizations, PERMISSIONS, gameTables } from "@gc-stats/db";
@@ -269,29 +269,30 @@ export async function toggleTournamentActive(game: GameSlug, id: number): Promis
 export type DeleteTournamentResult = { ok: true } | { ok: false; error: "notFound" | "hasPlayedMatches" };
 
 export async function deleteTournament(game: GameSlug, id: number): Promise<DeleteTournamentResult> {
-  const { tournaments } = gameTables(game);
+  const { tournaments, stages, stageContainers, matches } = gameTables(game);
   const actorUserId = await requireTournamentsActor(game);
 
   const [existing] = await db.select({ id: tournaments.id, name: tournaments.name }).from(tournaments).where(eq(tournaments.id, id)).limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
-  try {
-    await db.transaction(async (tx) => {
-      await tx.delete(tournaments).where(eq(tournaments.id, id));
-      await logActivity(
-        { game, subject: "tournament", subjectId: id, event: "deleted", description: `Deleted tournament #${id} (${existing.name})`, actorUserId },
-        tx,
-      );
-    });
-  } catch (err) {
-    // Known schema gap (documented in SUIVI.md): matches.entrant_*_id has no
-    // ON DELETE, so a tournament with matches that reference real entrants
-    // can't cascade-delete cleanly — surface a precise error instead of a
-    // raw Postgres FK violation reaching the UI.
-    const code = (err as { cause?: { code?: string } }).cause?.code;
-    if (code === "23503") return { ok: false, error: "hasPlayedMatches" };
-    throw err;
-  }
+  const [played] = await db
+    .select({ id: matches.id })
+    .from(matches)
+    .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
+    .innerJoin(stages, eq(stages.id, stageContainers.stageId))
+    .where(and(eq(stages.tournamentId, id), inArray(matches.status, ["live", "completed"])))
+    .limit(1);
+  if (played) return { ok: false, error: "hasPlayedMatches" };
+
+  await db.transaction(async (tx) => {
+    // Stages go first: matches.entrant_*_id has no ON DELETE, so the entrants cascade fails while a match still names one.
+    await tx.delete(stages).where(eq(stages.tournamentId, id));
+    await tx.delete(tournaments).where(eq(tournaments.id, id));
+    await logActivity(
+      { game, subject: "tournament", subjectId: id, event: "deleted", description: `Deleted tournament #${id} (${existing.name})`, actorUserId },
+      tx,
+    );
+  });
   updateTag(HOME_TOURNAMENTS_TAG);
   updateTag(TOURNAMENT_FACETS_TAG);
   return { ok: true };

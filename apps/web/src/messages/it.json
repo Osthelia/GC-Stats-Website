@@ -2461,7 +2461,8 @@
         "deleteSuccess": "Team eliminato.",
         "deleteError": {
           "notFound": "Team non trovato.",
-          "inUse": "Questo team ha ancora match registrati o uno storico di tornei e non può essere eliminato."
+          "inUse": "Questo team ha ancora match registrati o uno storico di tornei e non può essere eliminato.",
+          "inTournaments": "Questa squadra è iscritta a: {tournaments}. Rimuovila da questi tornei o uniscila prima a un'altra squadra."
         },
         "sectionProfile": "Profilo",
         "sectionSocials": "Link social",
@@ -3556,7 +3557,8 @@
           "match": "Corrisponde",
           "noAccountNetworks": "Nessun social collegato all'account.",
           "noProfileNetworks": "Nessun social sul profilo."
-        }
+        },
+        "alreadyResolved": "Questa richiesta è già stata gestita. Aggiorna la pagina."
       }
     },
     "roles": {
@@ -3933,7 +3935,8 @@
           "alreadyRegistered": "Questo team è già iscritto a questo torneo.",
           "teamNotFound": "Team non trovato.",
           "sameTournament": "L'origine non può essere questo torneo.",
-          "pointTypeNotFound": "Tipo di punti non trovato."
+          "pointTypeNotFound": "Tipo di punti non trovato.",
+          "inMatches": "Impossibile rimuovere: questo partecipante è ancora usato dai match {matches}."
         },
         "columnQualification": "Qualificazione",
         "originAuto": "Auto",
@@ -4143,7 +4146,8 @@
           "cannotMove": "Questo contenitore non può essere spostato oltre.",
           "parentInvalid": "Questo insieme non può essere usato qui.",
           "tiebreakersInvalid": "Usa ogni spareggio una sola volta, dall'elenco proposto.",
-          "pointsValue": "Usa un numero intero tra -1000 e 1000."
+          "pointsValue": "Usa un numero intero tra -1000 e 1000.",
+          "stageHasPlayedMatchesForceHint": "Questa fase ha match giocati. Seleziona l'eliminazione forzata per eliminarla comunque."
         },
         "tiebreakerOrder": {
           "title": "Spareggi",
@@ -4531,7 +4535,7 @@
         "deleteSuccess": "Match eliminato.",
         "deleteError": {
           "notFound": "Match non trovato.",
-          "completedLocked": "Un match concluso non può essere eliminato."
+          "completedLocked": "Un match concluso non può essere eliminato. Cambia il suo stato, salva, poi eliminalo."
         },
         "status": {
           "pending": "In arrivo",
@@ -4909,7 +4913,8 @@
             "mergeInvalidMatchId": "Uno degli ID match Riot non è valido.",
             "mergeInvalidRoundRange": "Il primo round di ogni segmento deve precedere l'ultimo.",
             "mergeMapNotFound": "Questa mappa non esiste più."
-          }
+          },
+          "resultLocked": "Risultato mantenuto: le partite successive sono già iniziate, quindi il vincitore e il punteggio di questa partita non sono stati modificati."
         },
         "draft": {
           "metaTitle": "Draft",
@@ -5125,7 +5130,8 @@
             "riotSuccess": "Partita salvata da Riot",
             "riotTournamentRealm": "Questa partita è stata giocata nel realm del torneo, quindi non può essere recuperata dall'API di Riot."
           },
-          "lineupButton": "Formazione"
+          "lineupButton": "Formazione",
+          "resultLocked": "Risultato mantenuto: le partite successive sono già iniziate, quindi il vincitore e il punteggio di questa partita non sono stati modificati."
         },
         "liquipediaImportButton": "Importa partita da Liquipedia",
         "lineup": {

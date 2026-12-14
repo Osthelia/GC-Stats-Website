@@ -32,7 +32,7 @@ import { labelBracketTiers, type BracketTier } from "@/lib/bracket-naming";
 import { validateEditorGraph } from "@/lib/bracket-editor-validation";
 import { editorSlotSource } from "@/lib/bracket-editor-slots";
 import { parseIsoInstant } from "@/lib/datetime-local";
-import { PATCH_MAX_LENGTH } from "@/lib/admin-validation";
+import { PATCH_MAX_LENGTH, MAX_NUMBER } from "@/lib/admin-validation";
 import { matchResults } from "@/lib/bracket/match-outcome";
 import { after } from "next/server";
 import { gameHasDataDragon, type GameSlug } from "@gc-stats/db/game";
@@ -67,8 +67,8 @@ export async function generateBracketFromTemplate(game: GameSlug, input: Generat
   if (entrantCount < 2) return { ok: false, error: "notEnoughEntrants" };
   if (input.format === "triple_elimination" && entrantCount < 3) return { ok: false, error: "notEnoughEntrantsTriple" };
   if (input.format === "gsl_group" && entrantCount !== 4) return { ok: false, error: "gslRequiresFour" };
-  if (!Number.isInteger(input.bestOf) || input.bestOf < 1) return { ok: false, error: "invalidBestOf" };
-  if (!Number.isInteger(input.grandFinalBestOf) || input.grandFinalBestOf < 1) return { ok: false, error: "invalidBestOf" };
+  if (!Number.isInteger(input.bestOf) || input.bestOf < 1 || input.bestOf > 99) return { ok: false, error: "invalidBestOf" };
+  if (!Number.isInteger(input.grandFinalBestOf) || input.grandFinalBestOf < 1 || input.grandFinalBestOf > 99) return { ok: false, error: "invalidBestOf" };
 
   const existingContainers = await db.select({ id: stageContainers.id }).from(stageContainers).where(eq(stageContainers.stageId, input.stageId));
   if (existingContainers.length > 0) {
@@ -518,6 +518,8 @@ export async function saveManualGraph(game: GameSlug, input: SaveManualGraphInpu
   const entrantError = await findEntrantMismatch(game, input, stage.tournamentId);
   if (entrantError) return { ok: false, error: entrantError };
 
+  if (hasOutOfRangeNumbers(input)) return { ok: false, error: "invalidGraph" };
+
   const graph = buildSaveGraph(input);
 
   const validation = validateEditorGraph(graph);
@@ -542,6 +544,11 @@ export async function saveManualGraph(game: GameSlug, input: SaveManualGraphInpu
 }
 
 // --- In-place save (started brackets) ------------------------------------
+
+/** Round, row and best of as sent by the editor must fit their columns. */
+function hasOutOfRangeNumbers(input: SaveManualGraphInput): boolean {
+  return input.matches.some((m) => [m.round, m.displayOrder, m.bestOf].some((n) => !Number.isInteger(n) || n < 0 || n > MAX_NUMBER));
+}
 
 const edgeKey = (from: string | number, result: string, to: string | number, slot: string) => `${from}:${result}->${to}:${slot}`;
 
@@ -568,6 +575,8 @@ export async function saveBracketInPlace(game: GameSlug, input: SaveManualGraphI
 
   const entrantError = await findEntrantMismatch(game, input, stage.tournamentId);
   if (entrantError) return { ok: false, error: entrantError };
+
+  if (hasOutOfRangeNumbers(input)) return { ok: false, error: "invalidGraph" };
 
   const validation = validateEditorGraph(buildSaveGraph(input));
   if (!validation.valid) return { ok: false, error: "invalidGraph", validationErrors: validation.errors };
@@ -739,7 +748,7 @@ export async function setRoundScheduledAt(
   const { stageContainers, matches } = gameTables(game);
   await requireTournamentsActor(game);
 
-  if (!Number.isInteger(round) || round < 1) return { ok: false, error: "invalidRound" };
+  if (!Number.isInteger(round) || round < 1 || round > MAX_NUMBER) return { ok: false, error: "invalidRound" };
 
   let scheduledAt: Date | null = null;
   if (scheduledAtIso !== null) {

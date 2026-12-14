@@ -2461,7 +2461,8 @@
         "deleteSuccess": "Takım silindi.",
         "deleteError": {
           "notFound": "Takım bulunamadı.",
-          "inUse": "Bu takımın kayıtlı maçları veya turnuva geçmişi olduğu için silinemez."
+          "inUse": "Bu takımın kayıtlı maçları veya turnuva geçmişi olduğu için silinemez.",
+          "inTournaments": "Bu takım şuralara kayıtlı: {tournaments}. Önce oradan çıkarın veya başka bir takımla birleştirin."
         },
         "sectionProfile": "Profil",
         "sectionSocials": "Sosyal medya bağlantıları",
@@ -3556,7 +3557,8 @@
           "match": "Eşleşiyor",
           "noAccountNetworks": "Hesaba bağlı ağ yok.",
           "noProfileNetworks": "Profilde ağ yok."
-        }
+        },
+        "alreadyResolved": "Bu istek zaten işlendi. Sayfayı yenileyin."
       }
     },
     "roles": {
@@ -3929,7 +3931,8 @@
           "alreadyRegistered": "Bu takım bu turnuvaya zaten kayıtlı.",
           "teamNotFound": "Takım bulunamadı.",
           "sameTournament": "Kaynak bu turnuva olamaz.",
-          "pointTypeNotFound": "Puan türü bulunamadı."
+          "pointTypeNotFound": "Puan türü bulunamadı.",
+          "inMatches": "Çıkarılamıyor: bu katılımcı hâlâ {matches} maçlarında kullanılıyor."
         },
         "columnQualification": "Katılım hakkı",
         "originAuto": "Otomatik",
@@ -4139,7 +4142,8 @@
           "cannotMove": "Bu konteyner daha fazla taşınamaz.",
           "parentInvalid": "Bu küme burada kullanılamaz.",
           "tiebreakersInvalid": "Her eşitlik bozucuyu önerilen listeden yalnızca bir kez kullanın.",
-          "pointsValue": "-1000 ile 1000 arasında bir tam sayı girin."
+          "pointsValue": "-1000 ile 1000 arasında bir tam sayı girin.",
+          "stageHasPlayedMatchesForceHint": "Bu aşamada oynanmış maçlar var. Yine de silmek için zorla silme seçeneğini işaretleyin."
         },
         "tiebreakerOrder": {
           "title": "Eşitlik bozucular",
@@ -4527,7 +4531,7 @@
         "deleteSuccess": "Maç silindi.",
         "deleteError": {
           "notFound": "Maç bulunamadı.",
-          "completedLocked": "Bitmiş bir maç silinemez."
+          "completedLocked": "Bitmiş bir maç silinemez. Durumunu değiştirin, kaydedin, sonra silin."
         },
         "status": {
           "pending": "Yaklaşan",
@@ -4905,7 +4909,8 @@
             "mergeInvalidMatchId": "Riot maç kimliklerinden biri geçersiz.",
             "mergeInvalidRoundRange": "Her segmentin ilk round'u son round'undan önce olmalıdır.",
             "mergeMapNotFound": "Bu harita artık mevcut değil."
-          }
+          },
+          "resultLocked": "Sonuç korundu: sonraki maçlar çoktan başladığı için bu maçın kazananı ve skoru değiştirilmedi."
         },
         "draft": {
           "metaTitle": "Draft",
@@ -5121,7 +5126,8 @@
             "riotSuccess": "Maç Riot'tan kaydedildi",
             "riotTournamentRealm": "Bu maç turnuva realm'inde oynandı, bu yüzden Riot API'sinden alınamaz."
           },
-          "lineupButton": "Kadro dizilişi"
+          "lineupButton": "Kadro dizilişi",
+          "resultLocked": "Sonuç korundu: sonraki maçlar çoktan başladığı için bu maçın kazananı ve skoru değiştirilmedi."
         },
         "liquipediaImportButton": "Liquipedia maç içe aktarma",
         "lineup": {

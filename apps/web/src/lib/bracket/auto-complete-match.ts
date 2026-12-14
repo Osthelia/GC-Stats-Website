@@ -17,6 +17,7 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { gameTables, valorantTablesOf } from "@gc-stats/db";
 import { resolveMatch } from "./match-resolution-service";
 import { listMatchMapResults } from "./repository";
+import { reopenMatchResult } from "./reopen-match-result";
 import { gameHasMaps, type GameSlug } from "@gc-stats/db/game";
 
 /**
@@ -26,15 +27,17 @@ import { gameHasMaps, type GameSlug } from "@gc-stats/db/game";
  * what actually propagates the win through the bracket (bracketEdges, group
  * standings, qualifications). Mirrors V1's GameMapController::recomputeMatchScore.
  *
- * An already completed match only gets its score corrected when the winner
- * stays the same: flipping the winner would need the bracket propagation
- * undone, which stays a manual reset.
+ * An already completed match follows its corrected maps too. A new winner, or
+ * a series no longer decided, first takes back the old propagation, which is
+ * only possible while nothing fed by the result has started: otherwise the
+ * match is left as is and "resultLocked" is returned. Forfeits are never
+ * touched.
  *
  * Always called AFTER the map data transaction has committed, never nested
  * inside it — `resolveMatch` opens its own transaction on a separate
  * connection, which would not see uncommitted writes from an outer one.
  */
-export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: number): Promise<void> {
+export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: number): Promise<"resultLocked" | undefined> {
   const { matches } = gameTables(game);
   const [match] = await db.select().from(matches).where(eq(matches.id, matchId)).limit(1);
   if (!match) return;
@@ -75,10 +78,19 @@ export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: nu
   }
 
   if (match.status === "completed") {
-    if (!match.isForfeit && winnerId !== null && winnerId === match.winnerId && (match.scoreA !== scoreA || match.scoreB !== scoreB)) {
-      await db.update(matches).set({ scoreA, scoreB }).where(eq(matches.id, matchId));
+    if (match.isForfeit || match.winnerId === null || mapResults.length === 0) return;
+    if (winnerId === match.winnerId) {
+      if (match.scoreA !== scoreA || match.scoreB !== scoreB) await db.update(matches).set({ scoreA, scoreB }).where(eq(matches.id, matchId));
+      return;
     }
-    return;
+    if (winnerId === null) {
+      // Maps of older matches may be partly filled in: only a full series can contradict the recorded result.
+      const recordedMaps = match.bestOf === 1 ? 1 : (match.scoreA ?? Infinity) + (match.scoreB ?? Infinity);
+      if (playedMaps.length < recordedMaps) return;
+    } else if (winnerId === match.entrantAId ? winsA <= winsB : winsB <= winsA) {
+      return;
+    }
+    if (!(await reopenMatchResult(game, matchId))) return "resultLocked";
   }
 
   if (winnerId !== null) {
@@ -90,7 +102,8 @@ export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: nu
   if (mapResults.length === 0) return;
   const runningA = playedMaps.length > 0 ? scoreA : null;
   const runningB = playedMaps.length > 0 ? scoreB : null;
-  if (match.scoreA !== runningA || match.scoreB !== runningB) {
+  // A reopened match has just lost its stored score.
+  if (match.status === "completed" || match.scoreA !== runningA || match.scoreB !== runningB) {
     await db.update(matches).set({ scoreA: runningA, scoreB: runningB }).where(eq(matches.id, matchId));
   }
 }

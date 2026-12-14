@@ -11,6 +11,9 @@
 /** The longest patch a match can hold: the match form and the League wikicode import both check it. */
 export const PATCH_MAX_LENGTH = 20;
 
+/** Upper bound of the counts, orders, ranks and scores typed in a form: a larger value overflows the integer columns. */
+export const MAX_NUMBER = 1_000_000;
+
 export function isValidUrl(value: string): boolean {
   try {
     const url = new URL(value);

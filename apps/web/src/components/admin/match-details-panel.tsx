@@ -72,6 +72,14 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
   const [scoreA, setScoreA] = useState(match.scoreA !== null ? String(match.scoreA) : "");
   const [scoreB, setScoreB] = useState(match.scoreB !== null ? String(match.scoreB) : "");
 
+  /** Picking another team than the stored one empties the score fields, the old result does not apply to it. */
+  function changeEntrant(set: (value: string) => void, stored: number | null, id: number | null) {
+    set(id === null ? ENTRANT_NONE : String(id));
+    if (stored === null || stored === id) return;
+    setScoreA("");
+    setScoreB("");
+  }
+
   const bothEntrantsSet = entrantAId !== ENTRANT_NONE && entrantBId !== ENTRANT_NONE;
   // BYE: exactly one team set, the empty side gets -1 and the present team wins.
   const noEntrantSet = entrantAId === ENTRANT_NONE && entrantBId === ENTRANT_NONE;
@@ -201,7 +209,7 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
               id="m-entrant-a"
               value={entrantAId === ENTRANT_NONE ? null : Number(entrantAId)}
               entrants={entrants}
-              onChange={(id) => setEntrantAId(id === null ? ENTRANT_NONE : String(id))}
+              onChange={(id) => changeEntrant(setEntrantAId, match.entrantAId, id)}
               noneLabel={t("entrantNone")}
               disabled={locked || !canManage}
               invalid={!!detailsErr("entrantAId")}
@@ -212,7 +220,7 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
               id="m-entrant-b"
               value={entrantBId === ENTRANT_NONE ? null : Number(entrantBId)}
               entrants={entrants}
-              onChange={(id) => setEntrantBId(id === null ? ENTRANT_NONE : String(id))}
+              onChange={(id) => changeEntrant(setEntrantBId, match.entrantBId, id)}
               noneLabel={t("entrantNone")}
               disabled={locked || !canManage}
               invalid={!!detailsErr("entrantBId")}

@@ -38,7 +38,7 @@ import { detectStartingAttacker } from "@/lib/map-fetch/detect-start-side";
 import type { FetchMapError, TeamColorRoster } from "@/lib/map-fetch/types";
 import { syncPlayedMapsFromVeto } from "@/lib/match-veto-maps";
 import { parseIsoInstant } from "@/lib/datetime-local";
-import { PATCH_MAX_LENGTH } from "@/lib/admin-validation";
+import { PATCH_MAX_LENGTH, MAX_NUMBER } from "@/lib/admin-validation";
 import { logActivity, diffChanges, type ActivityChanges, type ActivityLogClient } from "@/lib/activity-log";
 import { gameHasDataDragon, type GameSlug } from "@gc-stats/db/game";
 import { ensurePatchCatalog } from "@/lib/data-dragon-client";
@@ -155,9 +155,14 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
       : [];
   const reopenedGroupMatch = container?.containerType === "group";
 
+  // A result belongs to the teams that played it: replacing one of them (a reopened bracket match) drops it.
+  const replacedTeam =
+    !locked &&
+    ((existing.entrantAId !== null && existing.entrantAId !== input.entrantAId) || (existing.entrantBId !== null && existing.entrantBId !== input.entrantBId));
+
   const values = {
     ...(locked ? {} : { entrantAId: input.entrantAId, entrantBId: input.entrantBId }),
-    ...(reopenedGroupMatch ? { winnerId: null, scoreA: null, scoreB: null, isForfeit: false } : {}),
+    ...(reopenedGroupMatch || replacedTeam ? { winnerId: null, scoreA: null, scoreB: null, isForfeit: false } : {}),
     status: input.status,
     bestOf,
     scheduledAt,
@@ -212,8 +217,8 @@ export async function reportMatchResult(game: GameSlug, matchId: number, input: 
   const fieldErrors: ReportResultFieldErrors = {};
   const scoreA = Number(input.scoreA);
   const scoreB = Number(input.scoreB);
-  if (!Number.isInteger(scoreA) || scoreA < -1) fieldErrors.score = "invalid";
-  else if (!Number.isInteger(scoreB) || scoreB < -1) fieldErrors.score = "invalid";
+  if (!Number.isInteger(scoreA) || scoreA < -1 || scoreA > MAX_NUMBER) fieldErrors.score = "invalid";
+  else if (!Number.isInteger(scoreB) || scoreB < -1 || scoreB > MAX_NUMBER) fieldErrors.score = "invalid";
   else if (scoreA === -1 && scoreB === -1) fieldErrors.score = "bothCannotForfeit";
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
@@ -283,7 +288,8 @@ export async function saveMatchLiveScore(game: GameSlug, matchId: number, input:
 
   const scoreA = Number(input.scoreA);
   const scoreB = Number(input.scoreB);
-  if (!Number.isInteger(scoreA) || !Number.isInteger(scoreB) || scoreA < 0 || scoreB < 0) return { ok: false, fieldErrors: { score: "invalid" } };
+  if (!Number.isInteger(scoreA) || !Number.isInteger(scoreB) || scoreA < 0 || scoreB < 0 || scoreA > MAX_NUMBER || scoreB > MAX_NUMBER)
+    return { ok: false, fieldErrors: { score: "invalid" } };
 
   const [match] = await db
     .select({ status: matches.status, scoreA: matches.scoreA, scoreB: matches.scoreB })
@@ -412,7 +418,8 @@ export type MapInput = {
   note: string;
   apiMatchId: string;
 };
-export type MapResult = { ok: true; id: number } | { ok: false; fieldErrors: MapFieldErrors };
+/** `resultLocked`: the maps now disagree with the recorded result, but later matches have started. */
+export type MapResult = { ok: true; id: number; resultLocked?: boolean } | { ok: false; fieldErrors: MapFieldErrors };
 
 const API_MATCH_ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
 
@@ -422,7 +429,7 @@ async function validateMapInput(input: MapInput, currentMapId: number | null): P
   if (!MAP_OPTIONS.includes(input.mapName as (typeof MAP_OPTIONS)[number])) fieldErrors.mapName = "invalid";
 
   const order = Number(input.order);
-  if (!Number.isInteger(order) || order < 1) fieldErrors.order = "invalid";
+  if (!Number.isInteger(order) || order < 1 || order > MAX_NUMBER) fieldErrors.order = "invalid";
 
   // -1 is V1's forfeit sentinel (no boolean field, cf. reportMatchResult) —
   // valid on either score, just not both at once (a map needs a winner).
@@ -432,7 +439,7 @@ async function validateMapInput(input: MapInput, currentMapId: number | null): P
   ] as const) {
     if (value.trim() === "") continue;
     const n = Number(value);
-    if (!Number.isInteger(n) || n < -1) fieldErrors[field] = "invalid";
+    if (!Number.isInteger(n) || n < -1 || n > MAX_NUMBER) fieldErrors[field] = "invalid";
   }
   if (input.teamAScore.trim() !== "" && input.teamBScore.trim() !== "" && Number(input.teamAScore) === -1 && Number(input.teamBScore) === -1) {
     fieldErrors.teamAScore = "bothCannotForfeit";
@@ -455,11 +462,12 @@ async function validateMapInput(input: MapInput, currentMapId: number | null): P
 }
 
 /** Keeps the match score in line with its maps after a manual map change; never fails the map save itself. */
-async function syncMatchScoreFromMaps(game: GameSlug, matchId: number): Promise<void> {
+async function syncMatchScoreFromMaps(game: GameSlug, matchId: number): Promise<boolean> {
   try {
-    await maybeAutoCompleteMatchFromMaps(game, matchId);
+    return (await maybeAutoCompleteMatchFromMaps(game, matchId)) === "resultLocked";
   } catch (err) {
     console.warn("[admin-matches] match score sync failed for match #%s: %s", matchId, err instanceof Error ? err.message : String(err));
+    return false;
   }
 }
 
@@ -517,10 +525,10 @@ export async function addMap(game: GameSlug, matchId: number, input: MapInput): 
     );
     return row;
   });
-  await syncMatchScoreFromMaps(game, matchId);
+  const resultLocked = await syncMatchScoreFromMaps(game, matchId);
   updateTag(matchTag(game, matchId));
 
-  return { ok: true, id: created.id };
+  return { ok: true, id: created.id, resultLocked };
 }
 
 export async function updateMap(game: GameSlug, mapId: number, input: MapInput): Promise<MapResult> {
@@ -557,13 +565,13 @@ export async function updateMap(game: GameSlug, mapId: number, input: MapInput):
       });
     }
   });
-  await syncMatchScoreFromMaps(game, existing.matchId);
+  const resultLocked = await syncMatchScoreFromMaps(game, existing.matchId);
   updateTag(matchTag(game, existing.matchId));
 
-  return { ok: true, id: mapId };
+  return { ok: true, id: mapId, resultLocked };
 }
 
-export type DeleteMapResult = { ok: true } | { ok: false; error: "notFound" };
+export type DeleteMapResult = { ok: true; resultLocked?: boolean } | { ok: false; error: "notFound" };
 
 export async function deleteMap(game: GameSlug, mapId: number): Promise<DeleteMapResult> {
   const { maps } = valorantTablesOf(game);
@@ -595,12 +603,12 @@ export async function deleteMap(game: GameSlug, mapId: number): Promise<DeleteMa
       tx,
     );
   });
-  await syncMatchScoreFromMaps(game, existing.matchId);
+  const resultLocked = await syncMatchScoreFromMaps(game, existing.matchId);
   updateTag(matchTag(game, existing.matchId));
-  return { ok: true };
+  return { ok: true, resultLocked };
 }
 
-export type ResetMapResult = { ok: true } | { ok: false; error: "notFound" };
+export type ResetMapResult = { ok: true; resultLocked?: boolean } | { ok: false; error: "notFound" };
 
 /** V1's "Reset map" (admin.matches.maps.reset) — wipes stats/rounds/score but keeps apiMatchId/mapName so a Fetch can be retried. */
 export async function resetMap(game: GameSlug, mapId: number): Promise<ResetMapResult> {
@@ -624,10 +632,10 @@ export async function resetMap(game: GameSlug, mapId: number): Promise<ResetMapR
       properties: { section: "reset" },
     });
   });
-  await syncMatchScoreFromMaps(game, existing.matchId);
+  const resultLocked = await syncMatchScoreFromMaps(game, existing.matchId);
   updateTag(matchTag(game, existing.matchId));
 
-  return { ok: true };
+  return { ok: true, resultLocked };
 }
 
 // --- Manual scoreboard (no Riot match id available, e.g. old LAN games) ----
@@ -653,7 +661,7 @@ export type UpdateMapPlayerStatsResult =
 
 function validatePlayerStatRow(row: MapPlayerStatInput, prefix: string, errors: MapPlayerStatFieldErrors): void {
   const personId = Number(row.personId);
-  if (!Number.isInteger(personId) || personId < 1) errors[`${prefix}-personId`] = "required";
+  if (!Number.isInteger(personId) || personId < 1 || personId > MAX_NUMBER * 1000) errors[`${prefix}-personId`] = "required";
   if (!VALORANT_AGENTS.includes(row.agentName as (typeof VALORANT_AGENTS)[number])) errors[`${prefix}-agentName`] = "invalid";
   if (row.valName !== null && (typeof row.valName !== "string" || row.valName.length > 64)) errors[`${prefix}-valName`] = "invalid";
 
@@ -667,7 +675,7 @@ function validatePlayerStatRow(row: MapPlayerStatInput, prefix: string, errors: 
     ["firstDeaths", row.firstDeaths],
   ] as const) {
     const n = Number(value);
-    if (value.trim() === "" || !Number.isInteger(n) || n < 0) errors[`${prefix}-${field}`] = "invalid";
+    if (value.trim() === "" || !Number.isInteger(n) || n < 0 || n > MAX_NUMBER) errors[`${prefix}-${field}`] = "invalid";
   }
 
   for (const [field, value] of [

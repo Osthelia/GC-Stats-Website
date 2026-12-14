@@ -302,6 +302,7 @@ export function LeagueGameDialog({
       onOpenChange(false);
       router.refresh();
       toast.success(t("saveSuccess"));
+      if (result.resultLocked) toast.warning(t("resultLocked"));
     });
   }
 

@@ -334,22 +334,25 @@ export function TournamentStagesPanel({
   const [addingSetToStage, setAddingSetToStage] = useState<number | null>(null);
   const [deletingStage, setDeletingStage] = useState<AdminStageRow | null>(null);
   const [togglingStage, setTogglingStage] = useState<AdminStageRow | null>(null);
+  const [forceStageDelete, setForceStageDelete] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   // Sets a container of the stage can be put in, labelled with the sets above them
   const setOptionsOf = (stage: AdminStageRow): SetOption[] =>
     stage.containers.filter((c) => c.containerType === "set").map((c) => ({ id: c.id, label: [c.setPath, c.name].filter(Boolean).join(" - ") }));
 
+  const playedStageMatches = deletingStage?.containers.reduce((sum, c) => sum + c.playedMatchCount, 0) ?? 0;
+
   function handleDeleteStage() {
     if (!deletingStage) return;
     const stage = deletingStage;
     startTransition(async () => {
-      const result = await deleteStage(game, stage.id, tournamentId);
-      setDeletingStage(null);
+      const result = await deleteStage(game, stage.id, tournamentId, forceStageDelete);
       if (!result.ok) {
-        toast.error(t(`error.${result.error}`));
+        toast.error(t(`error.${result.error === "hasPlayedMatches" ? "stageHasPlayedMatchesForceHint" : result.error}`));
         return;
       }
+      setDeletingStage(null);
       router.refresh();
       toast.success(t("deleteSuccess"));
     });
@@ -422,7 +425,10 @@ export function TournamentStagesPanel({
                   variant="outline"
                   size="sm"
                   disabled={isPending}
-                  onClick={() => setDeletingStage(stage)}
+                  onClick={() => {
+                    setForceStageDelete(false);
+                    setDeletingStage(stage);
+                  }}
                   className="text-destructive hover:text-destructive"
                 >
                   {t("deleteButton")}
@@ -473,7 +479,17 @@ export function TournamentStagesPanel({
         onConfirm={handleDeleteStage}
         pending={isPending}
         destructive
-      />
+      >
+        {playedStageMatches > 0 && (
+          <div className="flex flex-col gap-2 rounded-md border border-destructive/40 bg-destructive/5 p-3">
+            <p className="text-sm text-destructive">{t("deleteContainerPlayedWarning", { count: playedStageMatches })}</p>
+            <label className="flex cursor-pointer items-center gap-2 text-sm">
+              <Checkbox checked={forceStageDelete} disabled={isPending} onCheckedChange={(checked) => setForceStageDelete(checked === true)} />
+              {t("deleteContainerForce")}
+            </label>
+          </div>
+        )}
+      </AdminConfirmDialog>
       <AdminConfirmDialog
         open={togglingStage !== null}
         onOpenChange={(open) => !open && setTogglingStage(null)}

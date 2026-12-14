@@ -63,7 +63,7 @@ export default async function AdminMatchEditPage({ params }: { params: Promise<{
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start">
         <div className="lg:col-span-2">
-          <MatchForm match={match} entrants={entrants} canManage={canManage} />
+          <MatchForm key={`${match.status}:${match.scoreA}:${match.scoreB}`} match={match} entrants={entrants} canManage={canManage} />
         </div>
         <MatchWikicodeImport tournamentId={tournId} matchId={id} canManage={canManage} />
       </div>

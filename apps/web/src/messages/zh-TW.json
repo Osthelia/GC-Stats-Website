@@ -2453,7 +2453,8 @@
         "deleteSuccess": "戰隊已刪除。",
         "deleteError": {
           "notFound": "未找到該戰隊。",
-          "inUse": "該戰隊仍有比賽或賽事歷史記錄，無法刪除。"
+          "inUse": "該戰隊仍有比賽或賽事歷史記錄，無法刪除。",
+          "inTournaments": "此隊伍已報名：{tournaments}。請先將其移出，或併入其他隊伍。"
         },
         "sectionProfile": "資料",
         "sectionSocials": "社群連結",
@@ -3548,7 +3549,8 @@
           "match": "相符",
           "noAccountNetworks": "帳號未連接任何社群網路。",
           "noProfileNetworks": "個人檔案中沒有社群網路。"
-        }
+        },
+        "alreadyResolved": "此請求已處理過。請重新整理頁面。"
       }
     },
     "roles": {
@@ -3925,7 +3927,8 @@
           "alreadyRegistered": "該戰隊已報名此賽事。",
           "teamNotFound": "未找到該戰隊。",
           "sameTournament": "來源不能是當前賽事。",
-          "pointTypeNotFound": "未找到積分類型。"
+          "pointTypeNotFound": "未找到積分類型。",
+          "inMatches": "無法移除：比賽 {matches} 仍在使用此參賽者。"
         },
         "columnQualification": "晉級來源",
         "originAuto": "自動",
@@ -4135,7 +4138,8 @@
           "cannotMove": "此容器無法再移動。",
           "parentInvalid": "此集合無法在此處使用。",
           "tiebreakersInvalid": "每個決勝規則只能從所列選項中使用一次。",
-          "pointsValue": "請輸入 -1000 到 1000 之間的整數。"
+          "pointsValue": "請輸入 -1000 到 1000 之間的整數。",
+          "stageHasPlayedMatchesForceHint": "此階段有已進行的比賽。若仍要刪除，請勾選強制刪除。"
         },
         "tiebreakerOrder": {
           "title": "決勝規則",
@@ -4523,7 +4527,7 @@
         "deleteSuccess": "比賽已刪除。",
         "deleteError": {
           "notFound": "未找到該比賽。",
-          "completedLocked": "已結束的比賽無法刪除。"
+          "completedLocked": "已結束的比賽無法刪除。請先變更狀態並儲存，然後再刪除。"
         },
         "status": {
           "pending": "即將開始",
@@ -4901,7 +4905,8 @@
             "mergeInvalidMatchId": "其中一個 Riot 比賽 ID 無效。",
             "mergeInvalidRoundRange": "每個分段的起始回合必須早於其結束回合。",
             "mergeMapNotFound": "該地圖已不存在。"
-          }
+          },
+          "resultLocked": "結果已保留：後續比賽已經開始，因此本場比賽的勝方和比分未變更。"
         },
         "liquipediaImportButton": "Liquipedia 比賽匯入",
         "draft": {
@@ -5118,7 +5123,8 @@
             "riotSuccess": "已從 Riot 儲存對局",
             "riotTournamentRealm": "此對局是在錦標賽伺服器（tournament realm）上進行的，因此無法從 Riot API 取得。"
           },
-          "lineupButton": "出賽陣容"
+          "lineupButton": "出賽陣容",
+          "resultLocked": "結果已保留：後續比賽已經開始，因此本場比賽的勝方和比分未變更。"
         },
         "lineup": {
           "metaTitle": "出賽陣容",

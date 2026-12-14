@@ -2465,7 +2465,8 @@
         "deleteSuccess": "Equipo eliminado.",
         "deleteError": {
           "notFound": "Equipo no encontrado.",
-          "inUse": "Este equipo aún tiene partidos registrados o historial de torneos y no se puede eliminar."
+          "inUse": "Este equipo aún tiene partidos registrados o historial de torneos y no se puede eliminar.",
+          "inTournaments": "Este equipo está inscrito en: {tournaments}. Quítalo de ellos o fusiónalo con otro equipo primero."
         },
         "sectionProfile": "Perfil",
         "sectionSocials": "Redes sociales",
@@ -3560,7 +3561,8 @@
           "match": "Coincide",
           "noAccountNetworks": "Ninguna red conectada a la cuenta.",
           "noProfileNetworks": "Ninguna red en el perfil."
-        }
+        },
+        "alreadyResolved": "Esta solicitud ya fue tratada. Actualiza la página."
       }
     },
     "roles": {
@@ -3939,7 +3941,8 @@
           "alreadyRegistered": "Este equipo ya está inscrito en este torneo.",
           "teamNotFound": "Equipo no encontrado.",
           "sameTournament": "El origen no puede ser este torneo.",
-          "pointTypeNotFound": "Tipo de puntos no encontrado."
+          "pointTypeNotFound": "Tipo de puntos no encontrado.",
+          "inMatches": "No se puede quitar: este participante sigue usado en los partidos {matches}."
         },
         "columnQualification": "Clasificación",
         "originAuto": "Auto",
@@ -4149,7 +4152,8 @@
           "cannotMove": "Este contenedor no se puede mover más.",
           "parentInvalid": "Este conjunto no se puede usar aquí.",
           "tiebreakersInvalid": "Usa cada desempate una sola vez, de la lista propuesta.",
-          "pointsValue": "Usa un número entero entre -1000 y 1000."
+          "pointsValue": "Usa un número entero entre -1000 y 1000.",
+          "stageHasPlayedMatchesForceHint": "Esta fase tiene partidos jugados. Marca la eliminación forzada para eliminarla de todos modos."
         },
         "tiebreakerOrder": {
           "title": "Desempates",
@@ -4537,7 +4541,7 @@
         "deleteSuccess": "Partido eliminado.",
         "deleteError": {
           "notFound": "Partido no encontrado.",
-          "completedLocked": "Un partido finalizado no se puede eliminar."
+          "completedLocked": "Un partido finalizado no se puede eliminar. Cambia su estado, guarda y luego elimínalo."
         },
         "status": {
           "pending": "Próximo",
@@ -4915,7 +4919,8 @@
             "mergeInvalidMatchId": "Uno de los ID de partido de Riot no es válido.",
             "mergeInvalidRoundRange": "La primera ronda de cada segmento debe ser anterior a su última ronda.",
             "mergeMapNotFound": "Este mapa ya no existe."
-          }
+          },
+          "resultLocked": "Resultado conservado: los partidos siguientes ya han comenzado, así que el ganador y el marcador de este partido no se han modificado."
         },
         "draft": {
           "metaTitle": "Selección",
@@ -5131,7 +5136,8 @@
             "riotSuccess": "Partida guardada desde Riot",
             "riotTournamentRealm": "Esta partida se jugó en el reino de torneos, así que no se puede obtener de la API de Riot."
           },
-          "lineupButton": "Alineación"
+          "lineupButton": "Alineación",
+          "resultLocked": "Resultado conservado: los partidos siguientes ya han comenzado, así que el ganador y el marcador de este partido no se han modificado."
         },
         "liquipediaImportButton": "Importar partido de Liquipedia",
         "lineup": {

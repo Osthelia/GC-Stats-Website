@@ -2465,7 +2465,8 @@
         "deleteSuccess": "Nabura na ang team.",
         "deleteError": {
           "notFound": "Hindi nahanap ang team.",
-          "inUse": "May naitalang mga laban o kasaysayan ng torneo pa ang team na ito at hindi ito mabubura."
+          "inUse": "May naitalang mga laban o kasaysayan ng torneo pa ang team na ito at hindi ito mabubura.",
+          "inTournaments": "Nakarehistro ang koponang ito sa: {tournaments}. Alisin muna ito roon o isanib sa ibang koponan."
         },
         "sectionProfile": "Profile",
         "sectionSocials": "Mga social link",
@@ -3560,7 +3561,8 @@
           "match": "Tugma",
           "noAccountNetworks": "Walang network na nakakonekta sa account.",
           "noProfileNetworks": "Walang network sa profile."
-        }
+        },
+        "alreadyResolved": "Naasikaso na ang kahilingang ito. I-refresh ang pahina."
       }
     },
     "roles": {
@@ -3937,7 +3939,8 @@
           "alreadyRegistered": "Rehistrado na ang team na ito sa torneong ito.",
           "teamNotFound": "Hindi nahanap ang team.",
           "sameTournament": "Hindi maaaring ang torneong ito ang pinagmulan.",
-          "pointTypeNotFound": "Hindi nahanap ang uri ng puntos."
+          "pointTypeNotFound": "Hindi nahanap ang uri ng puntos.",
+          "inMatches": "Hindi maaalis: ginagamit pa ang kalahok na ito sa mga laban na {matches}."
         },
         "columnQualification": "Qualification",
         "originAuto": "Awtomatiko",
@@ -4147,7 +4150,8 @@
           "cannotMove": "Hindi na maililipat pa ang container na ito.",
           "parentInvalid": "Hindi magagamit ang set na ito rito.",
           "tiebreakersInvalid": "Gamitin ang bawat tiebreaker nang isang beses lang, mula sa listahan.",
-          "pointsValue": "Maglagay ng buong numero mula -1000 hanggang 1000."
+          "pointsValue": "Maglagay ng buong numero mula -1000 hanggang 1000.",
+          "stageHasPlayedMatchesForceHint": "May mga nalaro nang laban ang yugtong ito. Lagyan ng tsek ang sapilitang pagbura para burahin pa rin."
         },
         "tiebreakerOrder": {
           "title": "Mga tiebreaker",
@@ -4535,7 +4539,7 @@
         "deleteSuccess": "Nabura na ang laban.",
         "deleteError": {
           "notFound": "Hindi nahanap ang laban.",
-          "completedLocked": "Hindi maaaring burahin ang tapos nang laban."
+          "completedLocked": "Hindi maaaring burahin ang tapos nang laban. Palitan ang status nito, i-save, saka burahin."
         },
         "status": {
           "pending": "Paparating",
@@ -4913,7 +4917,8 @@
             "mergeInvalidMatchId": "Hindi wasto ang isa sa mga Riot match ID.",
             "mergeInvalidRoundRange": "Dapat nauuna ang unang round ng bawat segment sa huling round nito.",
             "mergeMapNotFound": "Wala na ang mapang ito."
-          }
+          },
+          "resultLocked": "Napanatili ang resulta: nagsimula na ang mga susunod na laban, kaya hindi binago ang nanalo at iskor ng laban na ito."
         },
         "liquipediaImportButton": "Liquipedia Match Import",
         "draft": {
@@ -5130,7 +5135,8 @@
             "riotSuccess": "Na-store ang laro mula sa Riot",
             "riotTournamentRealm": "Nilaro ang larong ito sa tournament realm, kaya hindi ito makukuha sa Riot API."
           },
-          "lineupButton": "Lineup"
+          "lineupButton": "Lineup",
+          "resultLocked": "Napanatili ang resulta: nagsimula na ang mga susunod na laban, kaya hindi binago ang nanalo at iskor ng laban na ito."
         },
         "lineup": {
           "metaTitle": "Lineup",

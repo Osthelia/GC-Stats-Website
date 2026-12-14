@@ -11,6 +11,7 @@
 
 "use server";
 
+import { MAX_NUMBER } from "@/lib/admin-validation";
 import { eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { aboutTeamCategories, aboutTeamMemberSettings, users, PERMISSIONS } from "@gc-stats/db";
@@ -53,7 +54,7 @@ export async function saveAboutTeamCategory(input: SaveAboutTeamCategoryInput): 
   else if (labelEn.length > 100) fieldErrors.labelEn = "tooLong";
 
   const orderNum = input.order.trim() === "" ? 0 : Number(input.order);
-  if (!Number.isInteger(orderNum) || orderNum < 0) fieldErrors.order = "invalid";
+  if (!Number.isInteger(orderNum) || orderNum < 0 || orderNum > MAX_NUMBER) fieldErrors.order = "invalid";
 
   if (input.isNew) {
     const [existing] = await db.select({ id: aboutTeamCategories.id }).from(aboutTeamCategories).where(eq(aboutTeamCategories.key, key)).limit(1);
@@ -112,7 +113,7 @@ export async function saveAboutTeamMemberSettings(input: SaveAboutTeamMemberInpu
   if (displayRoleEn.length > 100) fieldErrors.displayRoleEn = "tooLong";
 
   const orderNum = input.order.trim() === "" ? 0 : Number(input.order);
-  if (!Number.isInteger(orderNum) || orderNum < 0) fieldErrors.order = "invalid";
+  if (!Number.isInteger(orderNum) || orderNum < 0 || orderNum > MAX_NUMBER) fieldErrors.order = "invalid";
 
   const [targetUser] = await db.select({ id: users.id }).from(users).where(eq(users.id, input.userId)).limit(1);
   if (!targetUser) return { ok: false, error: "notFound" };

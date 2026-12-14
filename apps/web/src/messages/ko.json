@@ -2453,7 +2453,8 @@
         "deleteSuccess": "팀이 삭제되었습니다.",
         "deleteError": {
           "notFound": "팀을 찾을 수 없습니다.",
-          "inUse": "이 팀에는 기록된 경기 또는 대회 이력이 있어 삭제할 수 없습니다."
+          "inUse": "이 팀에는 기록된 경기 또는 대회 이력이 있어 삭제할 수 없습니다.",
+          "inTournaments": "이 팀은 다음 대회에 등록되어 있습니다: {tournaments}. 먼저 대회에서 제외하거나 다른 팀에 병합하세요."
         },
         "sectionProfile": "프로필",
         "sectionSocials": "소셜 링크",
@@ -3548,7 +3549,8 @@
           "match": "일치",
           "noAccountNetworks": "계정에 연결된 네트워크가 없습니다.",
           "noProfileNetworks": "프로필에 네트워크가 없습니다."
-        }
+        },
+        "alreadyResolved": "이미 처리된 요청입니다. 페이지를 새로고침하세요."
       }
     },
     "roles": {
@@ -3921,7 +3923,8 @@
           "alreadyRegistered": "이 팀은 이미 이 토너먼트에 등록되어 있습니다.",
           "teamNotFound": "팀을 찾을 수 없습니다.",
           "sameTournament": "출처는 이 대회일 수 없습니다.",
-          "pointTypeNotFound": "포인트 유형을 찾을 수 없습니다."
+          "pointTypeNotFound": "포인트 유형을 찾을 수 없습니다.",
+          "inMatches": "제거할 수 없습니다. 이 참가자는 다음 경기에서 아직 사용 중입니다: {matches}."
         },
         "columnQualification": "진출 경로",
         "originAuto": "자동",
@@ -4131,7 +4134,8 @@
           "cannotMove": "이 컨테이너는 더 이상 이동할 수 없습니다.",
           "parentInvalid": "이 세트는 여기에서 사용할 수 없습니다.",
           "tiebreakersInvalid": "제시된 목록에서 각 타이브레이커를 한 번만 사용하세요.",
-          "pointsValue": "-1000에서 1000 사이의 정수를 입력하세요."
+          "pointsValue": "-1000에서 1000 사이의 정수를 입력하세요.",
+          "stageHasPlayedMatchesForceHint": "이 스테이지에는 진행된 경기가 있습니다. 그래도 삭제하려면 강제 삭제를 선택하세요."
         },
         "tiebreakerOrder": {
           "title": "타이브레이커",
@@ -4519,7 +4523,7 @@
         "deleteSuccess": "경기가 삭제되었습니다.",
         "deleteError": {
           "notFound": "경기를 찾을 수 없습니다.",
-          "completedLocked": "종료된 경기는 삭제할 수 없습니다."
+          "completedLocked": "종료된 경기는 삭제할 수 없습니다. 상태를 변경하고 저장한 다음 삭제하세요."
         },
         "status": {
           "pending": "예정",
@@ -4897,7 +4901,8 @@
             "mergeInvalidMatchId": "라이엇 경기 ID 중 하나가 유효하지 않습니다.",
             "mergeInvalidRoundRange": "각 세그먼트의 시작 라운드는 종료 라운드보다 앞서야 합니다.",
             "mergeMapNotFound": "이 맵은 더 이상 존재하지 않습니다."
-          }
+          },
+          "resultLocked": "결과가 유지되었습니다. 이후 경기가 이미 시작되어 이 경기의 승자와 점수는 변경되지 않았습니다."
         },
         "draft": {
           "metaTitle": "드래프트",
@@ -5113,7 +5118,8 @@
             "riotSuccess": "Riot에서 게임을 저장했습니다",
             "riotTournamentRealm": "이 게임은 토너먼트 렐름에서 플레이되어 Riot API에서 가져올 수 없습니다."
           },
-          "lineupButton": "출전 명단"
+          "lineupButton": "출전 명단",
+          "resultLocked": "결과가 유지되었습니다. 이후 경기가 이미 시작되어 이 경기의 승자와 점수는 변경되지 않았습니다."
         },
         "liquipediaImportButton": "Liquipedia 경기 가져오기",
         "lineup": {
