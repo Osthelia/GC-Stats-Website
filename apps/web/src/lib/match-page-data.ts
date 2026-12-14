@@ -11,7 +11,7 @@
  */
 
 import { cache } from "react";
-import { and, asc, desc, eq, gte, inArray, isNotNull, lte, ne, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lte, ne, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { unstable_cache } from "next/cache";
 import { compareMatchPlayers } from "@/lib/match-player-order";
@@ -22,6 +22,7 @@ import { buildTeamDisplayResolver, type TeamDisplayResolver } from "@/lib/histor
 import { ECO_TIERS, loadoutTierFor, emptyEcoTierSummary, type EcoTierKey, type EcoTierSummary } from "@/lib/eco-tiers";
 import { knownScheduledAt } from "@/lib/match-schedule";
 import { MATCH_STATS_TAG, matchTag } from "@/lib/cache-tags";
+import { visiblePerson } from "@/lib/ghost-visibility";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export { ECO_TIERS, emptyEcoTierSummary, type EcoTierKey, type EcoTierSummary };
@@ -937,7 +938,8 @@ export async function getMatchPlayerPovs(game: GameSlug, matchId: number): Promi
     })
     .from(matchPlayerPovs)
     .leftJoin(people, eq(people.id, matchPlayerPovs.personId))
-    .where(eq(matchPlayerPovs.matchId, matchId));
+    .where(and(eq(matchPlayerPovs.matchId, matchId), or(isNull(matchPlayerPovs.personId), visiblePerson(game))))
+    .orderBy(asc(matchPlayerPovs.id));
   return rows;
 }
 
