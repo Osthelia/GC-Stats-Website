@@ -20,7 +20,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { AdminField } from "@/components/admin/admin-field";
 import { TeamPicker } from "@/components/admin/team-picker";
 import { AboutProjectLogo } from "@/components/admin/about-project-logo";
-import { ImageUploadField } from "@/components/forms/image-upload-field";
+import { AdminImageUploadField } from "@/components/admin/admin-image-upload";
 import { copyTeamLogoToEmote, createEmote, updateEmote, uploadEmoteImage, type EmoteFieldErrors } from "@/actions/admin-emotes";
 import type { AdminEmoteRow } from "@/lib/admin-emotes";
 import { useGame } from "@/lib/use-game";
@@ -150,7 +150,7 @@ export function EmoteDialog({
 
           <AdminField label={t("fieldUpload")} htmlFor="emote-upload-file" hint={t("fieldUploadHint")}>
             <div className="flex flex-col gap-2">
-              <ImageUploadField
+              <AdminImageUploadField
                 id="emote-upload-file"
                 preset="emote"
                 file={uploadFile}

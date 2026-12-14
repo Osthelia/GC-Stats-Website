@@ -12,7 +12,7 @@ import { useTranslations } from "next-intl";
 import type { GameSlug } from "@gc-stats/db/game";
 import { SidebarTrigger } from "@osthelia/dashboard-ui/components/sidebar";
 import { AdminSettingsMenu } from "@/components/admin/admin-settings-menu";
-import { HeaderAuthStatus } from "@/components/header-auth-status";
+import { AdminUserMenu } from "@/components/admin/admin-user-menu";
 import { usePathname } from "@/i18n/navigation";
 import { matchDashboardNavItemLabel, stripDashboardGame } from "@/lib/dashboard-nav-items";
 import { DashboardGameSwitcher } from "@/components/dashboard/dashboard-game-switcher";
@@ -46,7 +46,7 @@ export function DashboardHeader({
         <DashboardGameSwitcher games={games} />
         <OrgSwitcher organizations={organizations} isAuthor={isAuthor} hasApiKey={hasApiKey} hasDiscord={hasDiscord} isAuthorAdmin={isAuthorAdmin} />
         <AdminSettingsMenu />
-        <HeaderAuthStatus isDashboard />
+        <AdminUserMenu isDashboard />
       </div>
     </header>
   );

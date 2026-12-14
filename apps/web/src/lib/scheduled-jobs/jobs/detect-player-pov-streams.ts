@@ -16,6 +16,7 @@ import type { GameSlug } from "@gc-stats/db/game";
 import { db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
 import { getLiveStreams, type LiveStream } from "@/lib/twitch-client";
+import { ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 
 /** Start checking this long before the scheduled kickoff. */
 const PRE_MATCH_WINDOW_MINUTES = 20;
@@ -209,7 +210,7 @@ async function candidatesForEntrants(game: GameSlug, entrantIds: number[]): Prom
   const memberRows = await db
     .select({ entrantId: entrantMembers.entrantId, personId: entrantMembers.personId })
     .from(entrantMembers)
-    .where(and(inArray(entrantMembers.entrantId, entrantIds), inArray(entrantMembers.role, ["player", "stand_in"])));
+    .where(and(inArray(entrantMembers.entrantId, entrantIds), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES)));
 
   const personIds = [...new Set(memberRows.map((m) => m.personId))];
   if (personIds.length > 0) {

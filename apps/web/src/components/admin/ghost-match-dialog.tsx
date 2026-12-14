@@ -19,7 +19,7 @@ import { SwordsIcon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Input } from "@osthelia/dashboard-ui/components/input";
-import { DateTimeInput } from "@/components/ui/datetime-input";
+import { DateTimeInput } from "@/components/admin/admin-datetime-input";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { AdminSelectField } from "@/components/admin/admin-select-field";

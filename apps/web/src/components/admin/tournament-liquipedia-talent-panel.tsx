@@ -15,9 +15,10 @@ import { useState, useTransition } from "react";
 import { useGame } from "@/lib/use-game";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { CheckIcon, Loader2Icon } from "lucide-react";
+import { Loader2Icon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
 import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { AdminSectionCard } from "@/components/admin/admin-section-card";
@@ -25,7 +26,6 @@ import { PersonPicker } from "@/components/admin/person-picker";
 import { OrganizationPicker } from "@/components/admin/organization-picker";
 import { searchLiquipediaPeople } from "@/actions/admin-liquipedia";
 import { importBroadcastCredits, previewBroadcastImport, type BroadcastPreviewRow, type BroadcastRowError } from "@/actions/liquipedia-broadcast-import";
-import { cn } from "@/lib/utils";
 
 type Row = BroadcastPreviewRow & { checked: boolean; organization: { id: number; name: string } | null };
 
@@ -134,18 +134,12 @@ export function TournamentLiquipediaTalentPanel({ tournamentId, canManage }: { t
           <div className="flex flex-col divide-y rounded-md border">
             {rows.map((row) => (
               <div key={row.name} className="grid grid-cols-1 items-center gap-2 p-3 sm:grid-cols-[auto_1fr_1fr_1fr]">
-                <button
-                  type="button"
+                <Checkbox
                   disabled={!canManage}
-                  onClick={() => updateRow(row.name, { checked: !row.checked })}
+                  checked={row.checked}
+                  onCheckedChange={(checked) => updateRow(row.name, { checked: checked === true })}
                   aria-label={row.name}
-                  className={cn(
-                    "flex size-4 items-center justify-center rounded border transition-colors active:opacity-60",
-                    row.checked ? "border-primary bg-primary text-primary-foreground" : "border-input",
-                  )}
-                >
-                  {row.checked && <CheckIcon className="size-3" />}
-                </button>
+                />
                 <div className="flex min-w-0 flex-col gap-1">
                   <span className="truncate text-sm font-medium">{row.name}</span>
                   <div className="flex flex-wrap items-center gap-1">

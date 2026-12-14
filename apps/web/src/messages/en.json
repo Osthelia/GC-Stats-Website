@@ -3682,6 +3682,97 @@
       "remove": "Remove filter"
     },
     "tournaments": {
+      "rosters": {
+        "title": "Tournament rosters",
+        "back": "Back to {name}",
+        "importHeading": "Import from text",
+        "modeLabel": "The text holds",
+        "mode": {
+          "single": "One roster",
+          "multi": "Several rosters",
+          "teams": "A list of teams"
+        },
+        "targetLabel": "Entrant",
+        "targetNone": "Not registered yet",
+        "targetHint": "The entrant receiving the roster. Keep “Not registered yet” to choose the team on the next screen.",
+        "textLabel": "Pasted text",
+        "textHint": {
+          "single": "A tweet, a page or a list. Read: @handles, Riot IDs (name#tag), names and roles such as (C) coach, (AC) assistant coach, (M) manager, IGL, SUB.",
+          "multi": "One block per team, separated by an empty line. The first line of a block is the team name, its X handle can follow.",
+          "teams": "One team per line. The teams are registered without touching any roster."
+        },
+        "analyse": "Read the text",
+        "analysing": "Looking for accounts…",
+        "entrantsHeading": "Entrants",
+        "noEntrants": "No entrants registered.",
+        "noRoster": "No roster entered",
+        "edit": "Edit",
+        "reviewHeading": "Check before saving",
+        "relayWarning": "Riot accounts could not all be looked up, check the players matched by name.",
+        "ignoredLines": "{count, plural, one {# line ignored} other {# lines ignored}}",
+        "team": "Team",
+        "newTeamName": "New team name",
+        "teamPlaceholder": "Choose a team…",
+        "search": "Search…",
+        "noTeam": "No team found.",
+        "createTeam": "Create the team",
+        "readAs": "Written as “{name}”",
+        "discard": "Discard",
+        "teamOnly": "The team is registered, its roster stays as it is.",
+        "replaces": "{count, plural, one {Saving replaces the # member already entered.} other {Saving replaces the # members already entered.}}",
+        "via": {
+          "account": "Riot account",
+          "twitter": "X account",
+          "name": "Name only"
+        },
+        "newPerson": "New player",
+        "toPick": "To choose",
+        "include": "Include",
+        "handle": "Player name",
+        "playerPlaceholder": "Choose a player…",
+        "noPlayer": "No player found.",
+        "roleLabel": "Role",
+        "pickExisting": "Pick existing",
+        "createPerson": "Create new",
+        "removeMember": "Remove",
+        "addMember": "Add member",
+        "save": "Save",
+        "saving": "Saving…",
+        "cancel": "Cancel",
+        "saved": "Saved {teams, plural, one {# team} other {# teams}} and {players, plural, one {# member} other {# members}}.",
+        "role": {
+          "player": "Player",
+          "player-igl": "Player (IGL)",
+          "sub": "Sub",
+          "stand_in": "Stand in",
+          "coach": "Coach",
+          "assistant coach": "Assistant Coach",
+          "performance coach": "Performance Coach",
+          "analyst": "Analyst",
+          "manager": "Manager"
+        },
+        "error": {
+          "required": "This field is required.",
+          "invalid": "Invalid value.",
+          "tooLong": "Too long.",
+          "tooMany": "Too many teams or members at once.",
+          "notFound": "Not found, reload the page.",
+          "duplicate": "This person is listed twice with the same role.",
+          "duplicateTeam": "This team appears twice.",
+          "tournamentNotFound": "Tournament not found.",
+          "entrantNotFound": "Entrant not found.",
+          "createForbidden": "You can't create players, pick an existing one.",
+          "accountHeld": "This account already belongs to a player, pick them.",
+          "textRequired": "Paste some text first.",
+          "textTooLong": "The text is too long.",
+          "modeInvalid": "Invalid value.",
+          "nothingFound": "No player or team was found in this text.",
+          "checkFields": "Check the highlighted fields.",
+          "unexpected": "Something went wrong, try again.",
+          "teamExists": "A team with this name already exists, pick it."
+        },
+        "ambiguousTeam": "Several teams match this name, pick one."
+      },
       "title": "Tournaments",
       "subtitle": "Create and manage tournaments, their stages, brackets and entrants.",
       "searchPlaceholder": "Tournament name…",
@@ -3779,6 +3870,7 @@
         "hasPlayedMatches": "Can't delete: this tournament has matches that were already played. Remove its stages/brackets first."
       },
       "entrants": {
+        "rostersButton": "Rosters",
         "heading": "Entrants",
         "empty": "No entrants registered.",
         "quickAddHeading": "Quick add",
@@ -4324,7 +4416,7 @@
       "legacyImport": {
         "title": "Legacy bracket import",
         "subtitle": "Place already migrated matches onto a real bracket structure, without touching their scores, maps or stats. You can also add matches and adjust the structure freely, like a normal tournament.",
-        "backToEditor": "← Back to editor",
+        "backToEditor": "Back to editor",
         "generateButton": "Generate",
         "generating": "Generating…",
         "generateConfirm": "Generate a new empty structure for this stage? Every slot starts unassigned, ready to receive a match from the pool.",
@@ -5696,13 +5788,6 @@
       "promoteError": {
         "notFound": "Ghost profile not found."
       }
-    },
-    "memberSort": {
-      "label": "Sort by",
-      "name": "Name",
-      "role": "Role",
-      "joined": "Join date",
-      "left": "Leave date"
     },
     "rosterLeft": {
       "hasLeft": "Has left the team",
@@ -8039,6 +8124,16 @@
     "useLinkedDiscord": "Use my linked Discord account"
   },
   "tournamentPage": {
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "Sub",
+      "stand_in": "Stand in",
+      "coach": "Coach",
+      "assistant coach": "Asst. coach",
+      "performance coach": "Perf. coach",
+      "analyst": "Analyst",
+      "manager": "Manager"
+    },
     "tabOverview": "Overview",
     "statusLive": "Live",
     "noStages": "This tournament doesn't have a stage set up yet.",

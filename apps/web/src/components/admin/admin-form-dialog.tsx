@@ -54,8 +54,12 @@ export function AdminFormDialog({
       <DialogContent className={cn("max-h-[90vh] overflow-y-auto", SIZES[size], className)}>
         <form
           className="contents"
+          // Validation is done by the server, which returns the errors field by field.
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
+            // A dialog opened from another one would otherwise submit its parent too.
+            e.stopPropagation();
             onSubmit();
           }}
         >

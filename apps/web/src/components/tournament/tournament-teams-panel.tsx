@@ -16,6 +16,17 @@ import { slugify } from "@/lib/entity-id";
 import { LaneIcons } from "@/components/match/lol-icon";
 import type { TournamentParticipant } from "@/lib/tournament-page-data";
 
+/** A person holding several roles is listed once, with all of them. */
+function groupByPerson(roster: TournamentParticipant["roster"]) {
+  const byPerson = new Map<number, { player: TournamentParticipant["roster"][number]; roles: string[] }>();
+  for (const player of roster) {
+    const entry = byPerson.get(player.personId);
+    if (entry) entry.roles.push(player.role);
+    else byPerson.set(player.personId, { player, roles: [player.role] });
+  }
+  return [...byPerson.values()];
+}
+
 /**
  * "Teams participating" grid, mirroring V1's tournament show page
  * (public/tournament/show.blade.php's `teams_participating` block): one
@@ -32,6 +43,7 @@ export function TournamentTeamsPanel({
   hideRosterLabel,
   noRosterLabel,
   emptyLabel,
+  roleLabels,
 }: {
   participants: TournamentParticipant[];
   title: string;
@@ -41,6 +53,8 @@ export function TournamentTeamsPanel({
   hideRosterLabel: string;
   noRosterLabel: string;
   emptyLabel: string;
+  /** Short label per role, a role without one (starting player) shows nothing. */
+  roleLabels: Record<string, string>;
 }) {
   const [showAllRosters, setShowAllRosters] = useState(false);
   const [flipped, setFlipped] = useState<Set<number>>(new Set());
@@ -111,13 +125,18 @@ export function TournamentTeamsPanel({
 
                   {rosterShown && hasRoster && (
                     <div className="flex w-full flex-col items-center justify-center gap-1 rounded-lg py-2" style={{ background: "var(--gcs-surface-3)" }}>
-                      {p.roster.map((player) => (
+                      {groupByPerson(p.roster).map(({ player, roles }) => (
                         <span
                           key={player.personId}
                           className="flex w-full items-center justify-center gap-1 truncate text-[12px] font-semibold leading-tight text-neutral-200"
                         >
                           <LaneIcons lanes={player.lanes} size={14} />
                           <span className="truncate">{player.handle}</span>
+                          {roles.some((role) => roleLabels[role]) && (
+                            <span className="shrink-0 text-[9.5px] font-bold tracking-[0.06em] text-neutral-500 uppercase">
+                              {roles.flatMap((role) => roleLabels[role] ?? []).join(" / ")}
+                            </span>
+                          )}
                         </span>
                       ))}
                     </div>

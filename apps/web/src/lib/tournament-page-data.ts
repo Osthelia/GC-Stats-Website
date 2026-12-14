@@ -27,9 +27,17 @@ import { resolveDateBounds } from "@/lib/stats-filters";
 import { resolveEntrantQualificationSources, type EntrantQualificationSource } from "@/lib/entrant-qualification-source";
 import { gameHasLanes, gameHasMaps, type GameSlug } from "@gc-stats/db/game";
 import { getTournamentLanes } from "@/lib/roster-lanes";
+import { displayRosterRole, ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 
 /** `lanes` (Top to Support) is League only, empty for Valorant. */
-export type TournamentRosterPlayer = { personId: number; handle: string; lanes: LeagueRole[] };
+export type TournamentRosterPlayer = { personId: number; handle: string; role: string; lanes: LeagueRole[] };
+
+/** Starters first, then subs and stand ins, the staff last. */
+function roleRank(role: string): number {
+  if (role === "player" || role === "player-igl") return 0;
+  if (role === "sub") return 1;
+  return role === "stand_in" ? 2 : 3;
+}
 
 export type TournamentParticipant = {
   entrantId: number;
@@ -79,7 +87,8 @@ async function gameFallbackRoster(game: GameSlug, entrantIds: number[]) {
  *
  * Roster source mirrors the priority documented in SUIVI.md ("Décisions
  * prises (entrants...)"): `entrant_members` (the locked-for-this-tournament
- * roster) first, falling back to the players who actually have recorded
+ * roster) first, completed by whoever played without being listed (shown as
+ * stand ins). Without any listed player, the roster is the players who have recorded
  * stats for the entrant (`map_player_stats`, or `lol_game_player_stats` for LoL) — the same signal V1's
  * tournament page used (it never had a per-tournament roster table at all)
  * — for tournaments migrated from V1, which never populated
@@ -125,10 +134,10 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
     getCurrentLogoUrlsThemed("team", teamIds, game),
     resolveEntrantQualificationSources(game, db, tournamentId, entrantRows),
     db
-      .select({ entrantId: entrantMembers.entrantId, personId: people.id, handle: people.handle })
+      .select({ entrantId: entrantMembers.entrantId, personId: people.id, handle: people.handle, role: entrantMembers.role })
       .from(entrantMembers)
       .innerJoin(people, eq(people.id, entrantMembers.personId))
-      .where(and(inArray(entrantMembers.entrantId, entrantIds), eq(entrantMembers.isStarter, true)))
+      .where(inArray(entrantMembers.entrantId, entrantIds))
       .orderBy(people.handle),
     // League lanes of a roster before its first game come from the roster entries covering the start date.
     gameHasLanes(game)
@@ -136,16 +145,16 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
       : Promise.resolve([]),
   ]);
 
-  const entrantIdsWithLockedRoster = new Set(lockedRows.map((r) => r.entrantId));
-  const fallbackEntrantIds = entrantIds.filter((id) => !entrantIdsWithLockedRoster.has(id));
-
-  // Without a locked roster, the roster is whoever has played for the entrant: the players of its maps or of its games.
-  const fallbackRows =
-    fallbackEntrantIds.length === 0
+  // Whoever has played for the entrant: the players of its maps or of its games.
+  const playedRows = gameHasMaps(game) ? await mapFallbackRoster(game, entrantIds) : await gameFallbackRoster(game, entrantIds);
+  // With listed players, someone else who played filled in. A list holding only staff says nothing about the players.
+  const entrantIdsWithListedPlayers = new Set(lockedRows.filter((r) => ENTRANT_PLAYER_ROLES.includes(r.role)).map((r) => r.entrantId));
+  const listed = new Set(lockedRows.map((r) => `${r.entrantId}:${r.personId}`));
+  const fallbackRows = playedRows.flatMap((r) =>
+    r.entrantId === null || listed.has(`${r.entrantId}:${r.personId}`)
       ? []
-      : gameHasMaps(game)
-        ? await mapFallbackRoster(game, fallbackEntrantIds)
-        : await gameFallbackRoster(game, fallbackEntrantIds);
+      : [{ ...r, entrantId: r.entrantId, role: entrantIdsWithListedPlayers.has(r.entrantId) ? "stand_in" : "player" }],
+  );
 
   // League rosters show the lanes of each player, ordered Top to Support.
   const rosterRows = [...lockedRows, ...fallbackRows];
@@ -162,11 +171,14 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
   const rosterByEntrant = new Map<number, TournamentRosterPlayer[]>();
   for (const r of rosterRows) {
     if (!rosterByEntrant.has(r.entrantId)) rosterByEntrant.set(r.entrantId, []);
-    rosterByEntrant
-      .get(r.entrantId)!
-      .push({ personId: r.personId, handle: r.handle, lanes: lanesByEntrantAndPerson.get(`${r.entrantId}:${r.personId}`) ?? [] });
+    rosterByEntrant.get(r.entrantId)!.push({
+      personId: r.personId,
+      handle: r.handle,
+      role: displayRosterRole(game, r.role),
+      lanes: lanesByEntrantAndPerson.get(`${r.entrantId}:${r.personId}`) ?? [],
+    });
   }
-  for (const roster of rosterByEntrant.values()) roster.sort((a, b) => compareByLanes(a.lanes, b.lanes));
+  for (const roster of rosterByEntrant.values()) roster.sort((a, b) => roleRank(a.role) - roleRank(b.role) || compareByLanes(a.lanes, b.lanes));
 
   return entrantRows.map((e) => ({
     entrantId: e.id,

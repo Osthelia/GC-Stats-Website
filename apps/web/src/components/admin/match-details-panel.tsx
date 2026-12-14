@@ -16,7 +16,7 @@ import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
-import { DateTimeInput } from "@/components/ui/datetime-input";
+import { DateTimeInput } from "@/components/admin/admin-datetime-input";
 import { EntrantSelect } from "@/components/admin/entrant-select";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminSectionCard } from "@/components/admin/admin-section-card";

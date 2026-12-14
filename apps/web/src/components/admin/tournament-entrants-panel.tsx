@@ -11,10 +11,10 @@
 import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { PencilIcon, Trash2Icon } from "lucide-react";
-import { useRouter } from "@/i18n/navigation";
+import { PencilIcon, Trash2Icon, UsersIcon } from "lucide-react";
+import { Link, useRouter } from "@/i18n/navigation";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
-import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Button, buttonVariants } from "@osthelia/dashboard-ui/components/button";
 import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
 import { AdminColumnFilterBar, type AdminActiveFilter } from "@/components/admin/admin-column-filter-bar";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
@@ -175,7 +175,17 @@ export function TournamentEntrantsPanel({
     <AdminSectionCard
       title={t("heading")}
       className="min-w-0"
-      actions={<AdminColumnFilterBar columns={filterColumns} activeFilters={filters} onApply={setFilters} />}
+      actions={
+        <div className="flex items-center gap-2">
+          {canManage && (
+            <Link href={`/admin/tournaments/${tournamentId}/rosters`} className={buttonVariants({ variant: "outline", size: "sm" })}>
+              <UsersIcon />
+              {t("rostersButton")}
+            </Link>
+          )}
+          <AdminColumnFilterBar columns={filterColumns} activeFilters={filters} onApply={setFilters} />
+        </div>
+      }
     >
       <div className="flex flex-col gap-4">
         {canManage && <QuickAddEntrant tournamentId={tournamentId} />}

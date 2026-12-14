@@ -256,15 +256,17 @@ function EndpointDialog({
                 {regions.map((region) => {
                   const on = form.filterRegions.includes(region);
                   return (
-                    <button
+                    <Button
                       key={region}
                       type="button"
+                      size="xs"
+                      variant={on ? "default" : "outline"}
+                      className="rounded-full"
                       aria-pressed={on}
                       onClick={() => set("filterRegions", toggle(form.filterRegions, region))}
-                      className={`rounded-full border px-2.5 py-1 text-xs transition-all active:scale-95 ${on ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted"}`}
                     >
                       {region}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>

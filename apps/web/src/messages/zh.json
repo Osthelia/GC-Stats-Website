@@ -3667,6 +3667,97 @@
       "remove": "移除筛选"
     },
     "tournaments": {
+      "rosters": {
+        "title": "赛事名单",
+        "back": "返回 {name}",
+        "importHeading": "从文本导入",
+        "modeLabel": "文本内容为",
+        "mode": {
+          "single": "单个名单",
+          "multi": "多个名单",
+          "teams": "战队列表"
+        },
+        "targetLabel": "参赛方",
+        "targetNone": "尚未报名",
+        "targetHint": "接收该名单的参赛方。保留“尚未报名”即可在下一步选择战队。",
+        "textLabel": "粘贴的文本",
+        "textHint": {
+          "single": "推文、网页或列表均可。可识别：@账号、Riot ID（name#tag）、名字以及职位，例如 (C) 教练、(AC) 助理教练、(M) 经理、IGL、SUB。",
+          "multi": "每支战队一个区块，区块之间用空行分隔。区块第一行为战队名称，后面可附上其 X 账号。",
+          "teams": "每行一支战队。仅为战队报名，不改动任何名单。"
+        },
+        "analyse": "读取文本",
+        "analysing": "正在查找账号…",
+        "entrantsHeading": "参赛方",
+        "noEntrants": "暂无参赛方报名。",
+        "noRoster": "尚未录入名单",
+        "edit": "编辑",
+        "reviewHeading": "保存前请核对",
+        "relayWarning": "部分 Riot 账号未能查询，请核对按名字匹配的选手。",
+        "ignoredLines": "{count, plural, other {已忽略 # 行}}",
+        "team": "战队",
+        "newTeamName": "新战队名称",
+        "teamPlaceholder": "选择一支战队…",
+        "search": "搜索…",
+        "noTeam": "未找到战队。",
+        "createTeam": "创建战队",
+        "readAs": "原文写作“{name}”",
+        "discard": "舍弃",
+        "teamOnly": "仅为战队报名，其名单保持不变。",
+        "replaces": "{count, plural, other {保存将替换已录入的 # 名成员。}}",
+        "via": {
+          "account": "Riot 账号",
+          "twitter": "X 账号",
+          "name": "仅名字"
+        },
+        "newPerson": "新选手",
+        "toPick": "待选择",
+        "include": "包含",
+        "handle": "选手名称",
+        "playerPlaceholder": "选择一名选手…",
+        "noPlayer": "未找到选手。",
+        "roleLabel": "职位",
+        "pickExisting": "选择已有选手",
+        "createPerson": "新建",
+        "removeMember": "移除",
+        "addMember": "添加成员",
+        "save": "保存",
+        "saving": "保存中…",
+        "cancel": "取消",
+        "saved": "已保存 {teams, plural, other {# 支战队}}和 {players, plural, other {# 名成员}}。",
+        "role": {
+          "player": "选手",
+          "player-igl": "选手（指挥）",
+          "sub": "替补",
+          "stand_in": "Stand in",
+          "coach": "教练",
+          "assistant coach": "助理教练",
+          "performance coach": "状态教练",
+          "analyst": "分析师",
+          "manager": "经理"
+        },
+        "error": {
+          "required": "此字段为必填项。",
+          "invalid": "无效的值。",
+          "tooLong": "内容过长。",
+          "tooMany": "一次处理的战队或成员过多。",
+          "notFound": "未找到，请刷新页面。",
+          "duplicate": "此人以相同职位出现了两次。",
+          "duplicateTeam": "该战队出现了两次。",
+          "tournamentNotFound": "未找到该赛事。",
+          "entrantNotFound": "未找到该参赛方。",
+          "createForbidden": "你无权创建选手，请选择已有选手。",
+          "accountHeld": "该账号已属于某位选手，请选择该选手。",
+          "textRequired": "请先粘贴文本。",
+          "textTooLong": "文本过长。",
+          "modeInvalid": "无效的值。",
+          "nothingFound": "未在此文本中找到任何选手或战队。",
+          "checkFields": "请检查标出的字段。",
+          "unexpected": "出错了，请重试。",
+          "teamExists": "已存在同名战队，请直接选择。"
+        },
+        "ambiguousTeam": "有多支战队匹配该名称，请选择一支。"
+      },
       "title": "赛事",
       "subtitle": "创建及管理赛事及其阶段、对阵表和参赛方。",
       "searchPlaceholder": "赛事名称…",
@@ -3758,6 +3849,7 @@
         "hasPlayedMatches": "无法删除：该赛事已有已进行的比赛，请先移除其阶段/对阵表。"
       },
       "entrants": {
+        "rostersButton": "名单",
         "heading": "参赛方",
         "empty": "暂无参赛方报名。",
         "quickAddHeading": "快速添加",
@@ -4303,7 +4395,7 @@
       "legacyImport": {
         "title": "历史对阵表导入",
         "subtitle": "将已迁移的比赛放入真实的对阵表结构中，不改动其比分、地图或数据。您也可以像普通赛事一样自由添加比赛及调整结构。",
-        "backToEditor": "← 返回编辑器",
+        "backToEditor": "返回编辑器",
         "generateButton": "生成",
         "generating": "生成中…",
         "generateConfirm": "确定要为此阶段生成一个新的空结构吗？每个名额都从未分配开始，等待从比赛池中分配。",
@@ -5681,13 +5773,6 @@
       "promoteError": {
         "notFound": "未找到幽灵资料。"
       }
-    },
-    "memberSort": {
-      "label": "排序方式",
-      "name": "名称",
-      "role": "角色",
-      "joined": "加入日期",
-      "left": "离开日期"
     },
     "rosterLeft": {
       "hasLeft": "已离开战队",
@@ -8024,6 +8109,16 @@
     "useLinkedDiscord": "使用我已关联的 Discord 账号"
   },
   "tournamentPage": {
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "替补",
+      "stand_in": "Stand in",
+      "coach": "教练",
+      "assistant coach": "助理教练",
+      "performance coach": "状态教练",
+      "analyst": "分析师",
+      "manager": "经理"
+    },
     "tabOverview": "概览",
     "statusLive": "直播中",
     "noStages": "此赛事尚未设置任何阶段。",

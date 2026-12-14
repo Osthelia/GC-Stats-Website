@@ -14,7 +14,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Trash2Icon, UploadIcon } from "lucide-react";
 import { Button } from "@osthelia/dashboard-ui/components/button";
-import { ImageUploadField } from "@/components/forms/image-upload-field";
+import { AdminImageUploadField } from "@/components/admin/admin-image-upload";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
@@ -164,7 +164,7 @@ export function DashboardLogoPanel({
         pending={isPending}
       >
         <AdminField label={t("logoUploadFileLabel")} htmlFor="dashboard-logo-file" required>
-          <ImageUploadField
+          <AdminImageUploadField
             id="dashboard-logo-file"
             preset="logo"
             file={file}

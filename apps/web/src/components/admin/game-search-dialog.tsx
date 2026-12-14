@@ -13,15 +13,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { ChevronDownIcon, Loader2Icon } from "lucide-react";
+import { ChevronDownIcon } from "lucide-react";
 import { useGame } from "@/lib/use-game";
 import { cn } from "@/lib/utils";
 import { mapSplashUrl } from "@/lib/valorant-maps";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminField } from "@/components/admin/admin-field";
 import { PersonPicker } from "@/components/admin/person-picker";
 import { GameSearchPreview, useGameSides } from "@/components/admin/game-search-preview";
 import { searchPeopleForMapFetch } from "@/actions/admin-ghost-matches";
@@ -64,7 +65,7 @@ function GameCard({
   const art = mapSplashUrl(preview.mapName);
 
   return (
-    <li className={cn("overflow-hidden rounded-lg border", expanded && "border-primary")}>
+    <li className={cn("overflow-hidden rounded-xl border", expanded && "border-primary")}>
       <button
         type="button"
         aria-expanded={expanded}
@@ -273,7 +274,7 @@ export function GameSearchDialog({
         </DialogHeader>
 
         <div className="flex flex-col gap-4">
-          {teams === null && <Loader2Icon className="mx-auto size-5 animate-spin text-muted-foreground" aria-label={t("loading")} />}
+          {teams === null && <Spinner className="mx-auto size-5 text-muted-foreground" aria-label={t("loading")} />}
           {teams && teams.length > 0 && (
             <div className="grid gap-3 sm:grid-cols-2">
               {teams.map((team) => (
@@ -314,8 +315,8 @@ export function GameSearchDialog({
             </Button>
           )}
 
-          <div className="flex flex-col gap-3 rounded-md border p-3">
-            <FormField label={t("otherPlayer")} htmlFor="game-search-person">
+          <div className="flex flex-col gap-3 rounded-xl border p-3">
+            <AdminField label={t("otherPlayer")} htmlFor="game-search-person">
               <PersonPicker
                 value={person}
                 onChange={(next) => {
@@ -327,7 +328,7 @@ export function GameSearchDialog({
                 noResultsLabel={t("personNoResults")}
                 search={(query) => searchPeopleForMapFetch(game, mapId, query)}
               />
-            </FormField>
+            </AdminField>
             <form
               className="flex flex-wrap items-start gap-2"
               onSubmit={(event) => {
@@ -337,7 +338,7 @@ export function GameSearchDialog({
               }}
             >
               <div className="min-w-40 flex-1">
-                <FormField label={t("gameName")} htmlFor="game-search-name" required error={fieldError("gameName")}>
+                <AdminField label={t("gameName")} htmlFor="game-search-name" required error={fieldError("gameName")}>
                   <Input
                     id="game-search-name"
                     value={gameName}
@@ -345,12 +346,12 @@ export function GameSearchDialog({
                     onChange={(e) => setGameName(e.target.value)}
                     aria-invalid={!!fieldErrors.gameName}
                   />
-                </FormField>
+                </AdminField>
               </div>
               <div className="w-28">
-                <FormField label={t("tagLine")} htmlFor="game-search-tag" required error={fieldError("tagLine")}>
+                <AdminField label={t("tagLine")} htmlFor="game-search-tag" required error={fieldError("tagLine")}>
                   <Input id="game-search-tag" value={tagLine} maxLength={6} onChange={(e) => setTagLine(e.target.value)} aria-invalid={!!fieldErrors.tagLine} />
-                </FormField>
+                </AdminField>
               </div>
               <Button type="submit" variant="outline" className="mt-5.5" disabled={loading}>
                 {t("search")}
@@ -359,13 +360,13 @@ export function GameSearchDialog({
           </div>
 
           {error && (
-            <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
+            <p role="alert" className="rounded-xl border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
               {error}
             </p>
           )}
 
           {warnings.map((warning) => (
-            <p key={warning} role="status" className="rounded-md border border-amber-500/40 bg-amber-500/5 p-3 text-sm text-amber-700 dark:text-amber-400">
+            <p key={warning} role="status" className="rounded-xl border border-warning/40 bg-warning/5 p-3 text-sm text-warning">
               {warning}
             </p>
           ))}
@@ -398,7 +399,7 @@ export function GameSearchDialog({
           {!loading && !error && found && found.length > 0 && previews.length === 0 && <p className="text-sm text-muted-foreground">{t("noGamesOnMap")}</p>}
           {loading && (
             <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-              <Loader2Icon className="size-4 animate-spin" />
+              <Spinner />
               {t("loading")}
             </p>
           )}

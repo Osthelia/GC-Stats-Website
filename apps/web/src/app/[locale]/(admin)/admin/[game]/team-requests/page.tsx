@@ -15,7 +15,7 @@ import { AdminStatLink } from "@/components/admin/admin-stat-link";
 import { AdminTableCard } from "@/components/admin/admin-table-card";
 import { TeamRequestsRecommended } from "@/components/admin/team-requests-recommended";
 import { TeamRequestsTable } from "@/components/admin/team-requests-table";
-import { Button } from "@/components/ui/button";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Link } from "@/i18n/navigation";
 import { getTeamRequestCounts, listRecommendedTeams, listTeamRequests } from "@/lib/admin-team-requests";
 import { TEAM_REQUEST_PAGE_SIZE, TEAM_REQUEST_SCOPES, TEAM_REQUEST_TABS, type TeamRequestScope, type TeamRequestTab } from "@/lib/team-requests/constants";
@@ -82,15 +82,10 @@ export default async function AdminTeamRequestsPage({
           actions={
             <div className="flex items-center gap-2" role="group" aria-label={t("scopeLabel")}>
               {TEAM_REQUEST_SCOPES.map((value) => (
-                <Button
-                  key={value}
-                  variant={scope === value ? "default" : "outline"}
-                  size="sm"
-                  aria-pressed={scope === value}
-                  className="active:scale-95"
-                  render={<Link href={{ pathname: "/admin/team-requests", query: { tab, scope: value } }} />}
-                >
-                  {t(`scope.${value}`)}
+                <Button key={value} variant={scope === value ? "default" : "outline"} size="sm" asChild>
+                  <Link href={{ pathname: "/admin/team-requests", query: { tab, scope: value } }} aria-current={scope === value ? "true" : undefined}>
+                    {t(`scope.${value}`)}
+                  </Link>
                 </Button>
               ))}
             </div>

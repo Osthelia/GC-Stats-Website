@@ -22,7 +22,7 @@ import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { NewsStatusBadge } from "@/components/dashboard/news/news-status-badge";
 import { FormattedDate } from "@/components/formatted-date";
-import { DateTimeInput } from "@/components/ui/datetime-input";
+import { DateTimeInput } from "@/components/admin/admin-datetime-input";
 import { useDisplayTimezone } from "@/lib/site-settings";
 import { timezoneLabel } from "@/lib/datetime-local";
 import {

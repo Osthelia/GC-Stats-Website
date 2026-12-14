@@ -11,7 +11,7 @@ import { SearchX } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import { ErrorState } from "@/components/site/error-state";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -29,7 +29,11 @@ export default function DashboardNotFound() {
       icon={<SearchX className="size-6" />}
       title={t("notFound.title")}
       body={t("notFound.body")}
-      primaryAction={<Button render={<Link href="/dashboard" />}>{t("backToDashboard")}</Button>}
+      primaryAction={
+        <Button asChild>
+          <Link href="/dashboard">{t("backToDashboard")}</Link>
+        </Button>
+      }
     />
   );
 }

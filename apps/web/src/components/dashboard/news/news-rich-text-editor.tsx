@@ -16,8 +16,7 @@ import { ImageIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { RichTextEditor, RichTextToolbarButton } from "@osthelia/dashboard-ui/components/rich-text-editor";
 import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
-import { useImagePicker } from "@/components/forms/use-image-picker";
-import { formatLabel } from "@/lib/image-upload";
+import { useAdminImagePicker } from "@/components/admin/admin-image-upload";
 import { NEWS_FONT_SIZES } from "@/lib/news-font-sizes";
 
 // Color is kept so imported articles do not lose it on save, the toolbar does not offer it.
@@ -46,7 +45,6 @@ export function NewsRichTextEditor({
   invalid?: boolean;
 }) {
   const t = useTranslations("dashboard.news.editor.toolbar");
-  const tImage = useTranslations("imageUpload");
   const [uploading, setUploading] = useState(false);
   // The picker lives outside the toolbar, so the editor is remembered when the image button is pressed.
   const [editor, setEditor] = useState<Editor | null>(null);
@@ -62,7 +60,7 @@ export function NewsRichTextEditor({
     }
   }
 
-  const picker = useImagePicker({ preset: "article", onPick: (file) => void handleImagePick(file) });
+  const picker = useAdminImagePicker({ preset: "article", onPick: (file) => void handleImagePick(file) });
   const busy = uploading || picker.checking;
 
   return (
@@ -120,9 +118,9 @@ export function NewsRichTextEditor({
         )}
       />
       {picker.element}
-      {picker.error && (
+      {picker.errorText && (
         <p role="alert" className="text-xs text-destructive">
-          {tImage(`error.${picker.error}`, { max: picker.preset.maxMb, min: picker.preset.minSide, formats: picker.preset.accept.map(formatLabel).join(", ") })}
+          {picker.errorText}
         </p>
       )}
     </div>

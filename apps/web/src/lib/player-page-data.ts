@@ -17,7 +17,7 @@ import { visiblePerson } from "@/lib/ghost-visibility";
 import { organizations, newsAuthors, gameTables, leagueTablesOf, valorantTables, valorantTablesOf } from "@gc-stats/db";
 import { sortLanes, sortPatchesNewestFirst, type LeagueRole } from "@gc-stats/lol-stats-engine";
 import { resolveEntryLanes, type EntryLanes } from "@/lib/roster-lanes";
-import { displayRosterRole } from "@/lib/roster-roles";
+import { displayRosterRole, ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 import { rangeLower, rangeUpper } from "@/lib/daterange";
 import { rosterPeriodIsDated } from "@/lib/roster-sql";
 import { getEntityLogos, themedLogoUrls, getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
@@ -124,7 +124,7 @@ export async function getPlayerTabAvailability(game: GameSlug, personId: number)
       db
         .select({ one: sql`1` })
         .from(entrantMembers)
-        .where(eq(entrantMembers.personId, personId)),
+        .where(and(eq(entrantMembers.personId, personId), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES))),
     ];
   };
   const hasMatches = sql<boolean>`${sql.join(

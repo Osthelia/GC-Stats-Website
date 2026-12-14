@@ -3682,6 +3682,97 @@
       "remove": "フィルターを削除"
     },
     "tournaments": {
+      "rosters": {
+        "title": "大会のロースター",
+        "back": "{name}に戻る",
+        "importHeading": "テキストから取り込む",
+        "modeLabel": "テキストの内容",
+        "mode": {
+          "single": "ロースター1件",
+          "multi": "複数のロースター",
+          "teams": "チーム一覧"
+        },
+        "targetLabel": "出場チーム",
+        "targetNone": "未登録",
+        "targetHint": "ロースターを受け取る出場チームです。次の画面でチームを選ぶ場合は「未登録」のままにしてください。",
+        "textLabel": "貼り付けたテキスト",
+        "textHint": {
+          "single": "ツイート、ページ、またはリスト。読み取る内容：@ハンドル、Riot ID（name#tag）、名前、役割（(C) コーチ、(AC) アシスタントコーチ、(M) マネージャー、IGL、SUB など）。",
+          "multi": "チームごとに1ブロックとし、空行で区切ります。ブロックの1行目はチーム名で、続けてXのハンドルを記載できます。",
+          "teams": "1行に1チーム。ロースターには手を加えずにチームを登録します。"
+        },
+        "analyse": "テキストを読み取る",
+        "analysing": "アカウントを検索中…",
+        "entrantsHeading": "出場チーム",
+        "noEntrants": "登録された出場チームがありません。",
+        "noRoster": "ロースター未入力",
+        "edit": "編集",
+        "reviewHeading": "保存前に確認",
+        "relayWarning": "一部のRiotアカウントを検索できませんでした。名前で一致した選手を確認してください。",
+        "ignoredLines": "{count, plural, other {#行を無視しました}}",
+        "team": "チーム",
+        "newTeamName": "新しいチーム名",
+        "teamPlaceholder": "チームを選択…",
+        "search": "検索…",
+        "noTeam": "チームが見つかりません。",
+        "createTeam": "チームを作成",
+        "readAs": "テキストの表記：「{name}」",
+        "discard": "破棄",
+        "teamOnly": "チームのみ登録し、ロースターは変更しません。",
+        "replaces": "{count, plural, other {保存すると、入力済みのメンバー#人が置き換えられます。}}",
+        "via": {
+          "account": "Riotアカウント",
+          "twitter": "Xアカウント",
+          "name": "名前のみ"
+        },
+        "newPerson": "新規選手",
+        "toPick": "要選択",
+        "include": "含める",
+        "handle": "選手名",
+        "playerPlaceholder": "選手を選択…",
+        "noPlayer": "選手が見つかりません。",
+        "roleLabel": "役割",
+        "pickExisting": "既存から選択",
+        "createPerson": "新規作成",
+        "removeMember": "削除",
+        "addMember": "メンバーを追加",
+        "save": "保存",
+        "saving": "保存中…",
+        "cancel": "キャンセル",
+        "saved": "{teams, plural, other {#チーム}}と{players, plural, other {#人のメンバー}}を保存しました。",
+        "role": {
+          "player": "選手",
+          "player-igl": "選手（IGL）",
+          "sub": "サブ",
+          "stand_in": "Stand in",
+          "coach": "コーチ",
+          "assistant coach": "アシスタントコーチ",
+          "performance coach": "パフォーマンスコーチ",
+          "analyst": "アナリスト",
+          "manager": "マネージャー"
+        },
+        "error": {
+          "required": "この項目は必須です。",
+          "invalid": "無効な値です。",
+          "tooLong": "長すぎます。",
+          "tooMany": "一度に指定できるチームまたはメンバーが多すぎます。",
+          "notFound": "見つかりません。ページを再読み込みしてください。",
+          "duplicate": "この人物が同じ役割で2回記載されています。",
+          "duplicateTeam": "このチームが2回記載されています。",
+          "tournamentNotFound": "大会が見つかりません。",
+          "entrantNotFound": "出場チームが見つかりません。",
+          "createForbidden": "選手を作成する権限がありません。既存の選手を選んでください。",
+          "accountHeld": "このアカウントはすでに別の選手に登録されています。その選手を選んでください。",
+          "textRequired": "先にテキストを貼り付けてください。",
+          "textTooLong": "テキストが長すぎます。",
+          "modeInvalid": "無効な値です。",
+          "nothingFound": "このテキストから選手もチームも見つかりませんでした。",
+          "checkFields": "強調表示された項目を確認してください。",
+          "unexpected": "問題が発生しました。もう一度お試しください。",
+          "teamExists": "この名前のチームはすでに存在します。そのチームを選択してください。"
+        },
+        "ambiguousTeam": "この名前に一致するチームが複数あります。1つ選択してください。"
+      },
       "title": "トーナメント",
       "subtitle": "トーナメントとそのステージ、ブラケット、出場チームを作成、管理します。",
       "searchPlaceholder": "トーナメント名…",
@@ -3773,6 +3864,7 @@
         "hasPlayedMatches": "削除できません。このトーナメントにはすでにプレイ済みの試合があります。先にステージやブラケットを削除してください。"
       },
       "entrants": {
+        "rostersButton": "ロースター",
         "heading": "出場チーム",
         "empty": "登録された出場チームがありません。",
         "quickAddHeading": "クイック追加",
@@ -4318,7 +4410,7 @@
       "legacyImport": {
         "title": "レガシーブラケットインポート",
         "subtitle": "移行済みの試合を、スコアやマップ、統計に触れることなく実際のブラケット構造に配置します。通常のトーナメントと同様に、試合の追加や構造の自由な調整も可能です。",
-        "backToEditor": "← エディターに戻る",
+        "backToEditor": "エディターに戻る",
         "generateButton": "生成",
         "generating": "生成中…",
         "generateConfirm": "このステージ用の新しい空の構造を生成しますか。すべての枠は未割り当てで始まり、プールから試合を受け取る準備が整います。",
@@ -5696,13 +5788,6 @@
       "promoteError": {
         "notFound": "ゴーストプロフィールが見つかりません。"
       }
-    },
-    "memberSort": {
-      "label": "並び替え",
-      "name": "名前",
-      "role": "ロール",
-      "joined": "加入日",
-      "left": "退団日"
     },
     "rosterLeft": {
       "hasLeft": "チームを離脱済み",
@@ -8039,6 +8124,16 @@
     "useLinkedDiscord": "連携済みの Discord アカウントを使用"
   },
   "tournamentPage": {
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "サブ",
+      "stand_in": "Stand in",
+      "coach": "コーチ",
+      "assistant coach": "アシスタント",
+      "performance coach": "パフォーマンス",
+      "analyst": "アナリスト",
+      "manager": "マネージャー"
+    },
     "tabOverview": "概要",
     "statusLive": "ライブ",
     "noStages": "この大会にはまだフェーズが設定されていません。",

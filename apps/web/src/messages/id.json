@@ -3689,6 +3689,97 @@
       "remove": "Hapus filter"
     },
     "tournaments": {
+      "rosters": {
+        "title": "Roster turnamen",
+        "back": "Kembali ke {name}",
+        "importHeading": "Impor dari teks",
+        "modeLabel": "Teks berisi",
+        "mode": {
+          "single": "Satu roster",
+          "multi": "Beberapa roster",
+          "teams": "Daftar tim"
+        },
+        "targetLabel": "Peserta",
+        "targetNone": "Belum terdaftar",
+        "targetHint": "Peserta yang menerima roster. Biarkan “Belum terdaftar” untuk memilih tim di layar berikutnya.",
+        "textLabel": "Teks yang ditempel",
+        "textHint": {
+          "single": "Sebuah tweet, halaman, atau daftar. Yang dibaca: @handle, Riot ID (name#tag), nama, dan peran seperti (C) pelatih, (AC) asisten pelatih, (M) manajer, IGL, SUB.",
+          "multi": "Satu blok per tim, dipisahkan oleh baris kosong. Baris pertama blok adalah nama tim, lalu dapat diikuti handle X tim tersebut.",
+          "teams": "Satu tim per baris. Tim didaftarkan tanpa mengubah roster mana pun."
+        },
+        "analyse": "Baca teks",
+        "analysing": "Mencari akun…",
+        "entrantsHeading": "Peserta",
+        "noEntrants": "Tidak ada peserta terdaftar.",
+        "noRoster": "Belum ada roster",
+        "edit": "Sunting",
+        "reviewHeading": "Periksa sebelum menyimpan",
+        "relayWarning": "Tidak semua akun Riot dapat dicari, periksa pemain yang dicocokkan berdasarkan nama.",
+        "ignoredLines": "{count, plural, other {# baris diabaikan}}",
+        "team": "Tim",
+        "newTeamName": "Nama tim baru",
+        "teamPlaceholder": "Pilih tim…",
+        "search": "Cari…",
+        "noTeam": "Tim tidak ditemukan.",
+        "createTeam": "Buat tim",
+        "readAs": "Tertulis sebagai “{name}”",
+        "discard": "Buang",
+        "teamOnly": "Tim didaftarkan, rosternya tetap seperti semula.",
+        "replaces": "{count, plural, other {Menyimpan akan menggantikan # anggota yang sudah dimasukkan.}}",
+        "via": {
+          "account": "Akun Riot",
+          "twitter": "Akun X",
+          "name": "Nama saja"
+        },
+        "newPerson": "Pemain baru",
+        "toPick": "Perlu dipilih",
+        "include": "Sertakan",
+        "handle": "Nama pemain",
+        "playerPlaceholder": "Pilih pemain…",
+        "noPlayer": "Pemain tidak ditemukan.",
+        "roleLabel": "Peran",
+        "pickExisting": "Pilih yang ada",
+        "createPerson": "Buat baru",
+        "removeMember": "Hapus",
+        "addMember": "Tambah anggota",
+        "save": "Simpan",
+        "saving": "Menyimpan…",
+        "cancel": "Batal",
+        "saved": "{teams, plural, other {# tim}} dan {players, plural, other {# anggota}} disimpan.",
+        "role": {
+          "player": "Pemain",
+          "player-igl": "Pemain (IGL)",
+          "sub": "Pengganti",
+          "stand_in": "Stand in",
+          "coach": "Pelatih",
+          "assistant coach": "Asisten Pelatih",
+          "performance coach": "Pelatih Performa",
+          "analyst": "Analis",
+          "manager": "Manajer"
+        },
+        "error": {
+          "required": "Kolom ini wajib diisi.",
+          "invalid": "Nilai tidak valid.",
+          "tooLong": "Terlalu panjang.",
+          "tooMany": "Terlalu banyak tim atau anggota sekaligus.",
+          "notFound": "Tidak ditemukan, muat ulang halaman.",
+          "duplicate": "Orang ini tercantum dua kali dengan peran yang sama.",
+          "duplicateTeam": "Tim ini muncul dua kali.",
+          "tournamentNotFound": "Turnamen tidak ditemukan.",
+          "entrantNotFound": "Peserta tidak ditemukan.",
+          "createForbidden": "Anda tidak dapat membuat pemain, pilih yang sudah ada.",
+          "accountHeld": "Akun ini sudah dimiliki seorang pemain, pilih pemain tersebut.",
+          "textRequired": "Tempel teks terlebih dahulu.",
+          "textTooLong": "Teks terlalu panjang.",
+          "modeInvalid": "Nilai tidak valid.",
+          "nothingFound": "Tidak ada pemain atau tim yang ditemukan dalam teks ini.",
+          "checkFields": "Periksa kolom yang ditandai.",
+          "unexpected": "Terjadi kesalahan, coba lagi.",
+          "teamExists": "Tim dengan nama ini sudah ada, pilih tim tersebut."
+        },
+        "ambiguousTeam": "Beberapa tim cocok dengan nama ini, pilih salah satu."
+      },
       "title": "Turnamen",
       "subtitle": "Buat dan kelola turnamen, tahap, bracket, dan pesertanya.",
       "searchPlaceholder": "Nama turnamen…",
@@ -3784,6 +3875,7 @@
         "hasPlayedMatches": "Tidak dapat dihapus: turnamen ini memiliki pertandingan yang sudah dimainkan. Hapus dulu tahap/bracketnya."
       },
       "entrants": {
+        "rostersButton": "Roster",
         "heading": "Peserta",
         "empty": "Tidak ada peserta terdaftar.",
         "quickAddHeading": "Tambah cepat",
@@ -4329,7 +4421,7 @@
       "legacyImport": {
         "title": "Impor bracket lama",
         "subtitle": "Tempatkan pertandingan yang sudah dimigrasi ke struktur bracket sungguhan, tanpa menyentuh skor, peta, atau statistiknya. Anda juga dapat menambah pertandingan dan menyesuaikan struktur dengan bebas, seperti turnamen biasa.",
-        "backToEditor": "← Kembali ke editor",
+        "backToEditor": "Kembali ke editor",
         "generateButton": "Buat",
         "generating": "Membuat…",
         "generateConfirm": "Buat struktur kosong baru untuk tahap ini? Setiap slot dimulai tanpa penetapan, siap menerima pertandingan dari kumpulan.",
@@ -5703,13 +5795,6 @@
       "promoteError": {
         "notFound": "Profil hantu tidak ditemukan."
       }
-    },
-    "memberSort": {
-      "label": "Urutkan berdasarkan",
-      "name": "Nama",
-      "role": "Peran",
-      "joined": "Tanggal bergabung",
-      "left": "Tanggal keluar"
     },
     "rosterLeft": {
       "hasLeft": "Sudah keluar dari tim",
@@ -8046,6 +8131,16 @@
     "useLinkedDiscord": "Gunakan akun Discord saya yang tertaut"
   },
   "tournamentPage": {
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "Pengganti",
+      "stand_in": "Stand in",
+      "coach": "Pelatih",
+      "assistant coach": "Asisten pelatih",
+      "performance coach": "Pelatih performa",
+      "analyst": "Analis",
+      "manager": "Manajer"
+    },
     "tabOverview": "Ikhtisar",
     "statusLive": "Langsung",
     "noStages": "Turnamen ini belum memiliki tahap yang disiapkan.",

@@ -49,7 +49,7 @@ export function ApiKeyEndpointsTable({ endpoints }: { endpoints: Endpoint[] }) {
         <button
           type="button"
           onClick={() => toggleSort(sortKey)}
-          className={cn("flex cursor-pointer items-center gap-1 hover:text-foreground", active && "text-foreground")}
+          className={cn("flex cursor-pointer items-center gap-1 hover:text-foreground active:translate-y-px", active && "text-foreground")}
         >
           {label}
           {active && (direction === "asc" ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />)}

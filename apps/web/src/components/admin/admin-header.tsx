@@ -10,7 +10,7 @@
 
 import { useTranslations } from "next-intl";
 import { SidebarTrigger } from "@osthelia/dashboard-ui/components/sidebar";
-import { HeaderAuthStatus } from "@/components/header-auth-status";
+import { AdminUserMenu } from "@/components/admin/admin-user-menu";
 import { AdminSettingsMenu } from "@/components/admin/admin-settings-menu";
 import { usePathname } from "@/i18n/navigation";
 import { matchAdminNavItem } from "@/lib/admin-nav-items";
@@ -28,7 +28,7 @@ export function AdminHeader() {
       </div>
       <div className="ml-auto flex items-center gap-3">
         <AdminSettingsMenu />
-        <HeaderAuthStatus isAdmin />
+        <AdminUserMenu isAdmin />
       </div>
     </header>
   );

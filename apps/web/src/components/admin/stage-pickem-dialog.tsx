@@ -12,7 +12,7 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { DateTimeInput } from "@/components/ui/datetime-input";
+import { DateTimeInput } from "@/components/admin/admin-datetime-input";
 import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { AdminField } from "@/components/admin/admin-field";

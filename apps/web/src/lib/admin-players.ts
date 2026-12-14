@@ -18,7 +18,7 @@ import { typoVariants } from "@/lib/search-typo";
 import { foldedIlike, foldedJsonValuesIlike, qualifiedColumn } from "@/lib/db-search";
 import { gameHasLanes, gameHasMaps, gameHasSeriesGames, gameHasVlr, type GameSlug } from "@gc-stats/db/game";
 import { resolveEntryLanes, splitEntryLanes, type EntryLanes } from "@/lib/roster-lanes";
-import { displayRosterRole } from "@/lib/roster-roles";
+import { displayRosterRole, ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 import type { LeagueRole } from "@gc-stats/lol-stats-engine";
 
 export type PlayerSort = "name" | "country" | "team" | "lastActivity";
@@ -60,7 +60,10 @@ function lastActivitySql(game: GameSlug) {
     const lockedRoster = sql`(
   SELECT MAX(m.scheduled_at) FROM ${entrantMembers} em
   JOIN ${matches} m ON em.entrant_id IN (m.entrant_a_id, m.entrant_b_id)
-  WHERE em.person_id = ${qualifiedColumn(people, "id")}
+  WHERE em.person_id = ${qualifiedColumn(people, "id")} AND em.role IN (${sql.join(
+    ENTRANT_PLAYER_ROLES.map((role) => sql`${role}`),
+    sql`, `,
+  )})
 )`;
     if (!gameHasSeriesGames(game)) return sql<string | null>`${lockedRoster}`;
     // A series made of games also has the games the person played (player stats of a stored game): the start of the

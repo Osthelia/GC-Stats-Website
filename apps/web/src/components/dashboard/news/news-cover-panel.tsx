@@ -19,10 +19,8 @@ import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { AdminInfoHint } from "@/components/admin/admin-info-hint";
 import { AdminSectionCard } from "@/components/admin/admin-section-card";
-import { ImageConstraints } from "@/components/forms/image-upload-field";
-import { useImagePicker } from "@/components/forms/use-image-picker";
+import { AdminImageRequirementsHint, useAdminImagePicker } from "@/components/admin/admin-image-upload";
 import { cn } from "@/lib/utils";
-import { formatLabel } from "@/lib/image-upload";
 import { uploadDashboardNewsImage, setDashboardNewsCover, deleteDashboardNewsImage } from "@/actions/dashboard-news";
 import { useGame } from "@/lib/use-game";
 
@@ -45,7 +43,6 @@ export function NewsCoverPanel({
 }) {
   const game = useGame();
   const t = useTranslations("dashboard.news.editor");
-  const tImage = useTranslations("imageUpload");
   const [isPending, startTransition] = useTransition();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -64,7 +61,7 @@ export function NewsCoverPanel({
     });
   }
 
-  const picker = useImagePicker({ preset: "cover", onPick: handleUpload });
+  const picker = useAdminImagePicker({ preset: "cover", onPick: handleUpload });
 
   function handleSetCover(imageId: string, url: string) {
     setBusyId(imageId);
@@ -154,16 +151,18 @@ export function NewsCoverPanel({
       )}
 
       {picker.element}
-      <Button type="button" variant="outline" size="sm" disabled={isPending || picker.checking} onClick={picker.openFilePicker} className="w-fit">
-        {isPending || picker.checking ? <Spinner /> : <UploadIcon />}
-        {t("coverUploadButton")}
-      </Button>
-      {picker.error && (
+      <div className="flex items-center gap-2">
+        <Button type="button" variant="outline" size="sm" disabled={isPending || picker.checking} onClick={picker.openFilePicker} className="w-fit">
+          {isPending || picker.checking ? <Spinner /> : <UploadIcon />}
+          {t("coverUploadButton")}
+        </Button>
+        <AdminImageRequirementsHint preset="cover" />
+      </div>
+      {picker.errorText && (
         <p role="alert" className="text-xs text-destructive">
-          {tImage(`error.${picker.error}`, { max: picker.preset.maxMb, min: picker.preset.minSide, formats: picker.preset.accept.map(formatLabel).join(", ") })}
+          {picker.errorText}
         </p>
       )}
-      <ImageConstraints preset="cover" />
 
       <AdminConfirmDialog
         open={confirmDeleteId !== null}

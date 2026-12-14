@@ -60,7 +60,7 @@ export default async function AdminBracketEditorPage({ params }: { params: Promi
       />
 
       {swissContainers.length > 0 && (
-        <p className="rounded-md border bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
+        <p className="rounded-xl border bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
           {t("swissContainersNotice", { names: swissContainers.map((c) => c.name).join(", ") })}
         </p>
       )}

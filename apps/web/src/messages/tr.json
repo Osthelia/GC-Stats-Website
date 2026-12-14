@@ -3682,6 +3682,97 @@
       "remove": "Filtreyi kaldır"
     },
     "tournaments": {
+      "rosters": {
+        "title": "Turnuva kadroları",
+        "back": "{name} sayfasına dön",
+        "importHeading": "Metinden içe aktar",
+        "modeLabel": "Metnin içeriği",
+        "mode": {
+          "single": "Tek kadro",
+          "multi": "Birden fazla kadro",
+          "teams": "Takım listesi"
+        },
+        "targetLabel": "Katılımcı",
+        "targetNone": "Henüz kayıtlı değil",
+        "targetHint": "Kadroyu alacak katılımcı. Takımı sonraki ekranda seçmek için “Henüz kayıtlı değil” seçeneğini bırakın.",
+        "textLabel": "Yapıştırılan metin",
+        "textHint": {
+          "single": "Bir tweet, bir sayfa veya bir liste. Okunanlar: @hesaplar, Riot ID’ler (name#tag), isimler ve (C) koç, (AC) yardımcı koç, (M) menajer, IGL, SUB gibi roller.",
+          "multi": "Her takım için bir blok, boş bir satırla ayrılır. Bloğun ilk satırı takım adıdır, ardından X hesabı gelebilir.",
+          "teams": "Her satıra bir takım. Takımlar hiçbir kadroya dokunulmadan kaydedilir."
+        },
+        "analyse": "Metni oku",
+        "analysing": "Hesaplar aranıyor…",
+        "entrantsHeading": "Katılımcılar",
+        "noEntrants": "Kayıtlı katılımcı yok.",
+        "noRoster": "Kadro girilmedi",
+        "edit": "Düzenle",
+        "reviewHeading": "Kaydetmeden önce kontrol edin",
+        "relayWarning": "Bazı Riot hesapları aranamadı, isimle eşleşen oyuncuları kontrol edin.",
+        "ignoredLines": "{count, plural, one {# satır yok sayıldı} other {# satır yok sayıldı}}",
+        "team": "Takım",
+        "newTeamName": "Yeni takım adı",
+        "teamPlaceholder": "Bir takım seç…",
+        "search": "Ara…",
+        "noTeam": "Takım bulunamadı.",
+        "createTeam": "Takımı oluştur",
+        "readAs": "“{name}” olarak yazılmış",
+        "discard": "Çıkar",
+        "teamOnly": "Takım kaydedilir, kadrosu olduğu gibi kalır.",
+        "replaces": "{count, plural, one {Kaydetmek, daha önce girilen # üyenin yerini alır.} other {Kaydetmek, daha önce girilen # üyenin yerini alır.}}",
+        "via": {
+          "account": "Riot hesabı",
+          "twitter": "X hesabı",
+          "name": "Yalnızca isim"
+        },
+        "newPerson": "Yeni oyuncu",
+        "toPick": "Seçilecek",
+        "include": "Dahil et",
+        "handle": "Oyuncu adı",
+        "playerPlaceholder": "Bir oyuncu seç…",
+        "noPlayer": "Oyuncu bulunamadı.",
+        "roleLabel": "Rol",
+        "pickExisting": "Mevcut olanı seç",
+        "createPerson": "Yeni oluştur",
+        "removeMember": "Kaldır",
+        "addMember": "Üye ekle",
+        "save": "Kaydet",
+        "saving": "Kaydediliyor…",
+        "cancel": "İptal",
+        "saved": "{teams, plural, one {# takım} other {# takım}} ve {players, plural, one {# üye} other {# üye}} kaydedildi.",
+        "role": {
+          "player": "Oyuncu",
+          "player-igl": "Oyuncu (IGL)",
+          "sub": "Yedek",
+          "stand_in": "Stand in",
+          "coach": "Koç",
+          "assistant coach": "Yardımcı Koç",
+          "performance coach": "Performans Koçu",
+          "analyst": "Analist",
+          "manager": "Menajer"
+        },
+        "error": {
+          "required": "Bu alan zorunludur.",
+          "invalid": "Geçersiz değer.",
+          "tooLong": "Çok uzun.",
+          "tooMany": "Aynı anda çok fazla takım veya üye var.",
+          "notFound": "Bulunamadı, sayfayı yenileyin.",
+          "duplicate": "Bu kişi aynı rolle iki kez listelenmiş.",
+          "duplicateTeam": "Bu takım iki kez geçiyor.",
+          "tournamentNotFound": "Turnuva bulunamadı.",
+          "entrantNotFound": "Katılımcı bulunamadı.",
+          "createForbidden": "Oyuncu oluşturamazsınız, mevcut birini seçin.",
+          "accountHeld": "Bu hesap zaten bir oyuncuya ait, o oyuncuyu seçin.",
+          "textRequired": "Önce bir metin yapıştırın.",
+          "textTooLong": "Metin çok uzun.",
+          "modeInvalid": "Geçersiz değer.",
+          "nothingFound": "Bu metinde oyuncu veya takım bulunamadı.",
+          "checkFields": "İşaretli alanları kontrol edin.",
+          "unexpected": "Bir şeyler ters gitti, tekrar deneyin.",
+          "teamExists": "Bu ada sahip bir takım zaten var, onu seçin."
+        },
+        "ambiguousTeam": "Bu adla eşleşen birden fazla takım var, birini seçin."
+      },
       "title": "Turnuvalar",
       "subtitle": "Turnuvaları, aşamalarını, braketlerini ve katılımcılarını oluştur ve yönet.",
       "searchPlaceholder": "Turnuva adı…",
@@ -3773,6 +3864,7 @@
         "hasPlayedMatches": "Silinemez: bu turnuvada zaten oynanmış maçlar var. Önce aşamalarını/braketlerini kaldırın."
       },
       "entrants": {
+        "rostersButton": "Kadrolar",
         "heading": "Katılımcılar",
         "empty": "Kayıtlı katılımcı yok.",
         "quickAddHeading": "Hızlı ekle",
@@ -4318,7 +4410,7 @@
       "legacyImport": {
         "title": "Eski braket içe aktarımı",
         "subtitle": "Skorlarına, haritalarına veya istatistiklerine dokunmadan, zaten taşınmış maçları gerçek bir braket yapısına yerleştirin. Ayrıca normal bir turnuva gibi maç ekleyebilir ve yapıyı serbestçe düzenleyebilirsiniz.",
-        "backToEditor": "← Editöre dön",
+        "backToEditor": "Editöre dön",
         "generateButton": "Oluştur",
         "generating": "Oluşturuluyor…",
         "generateConfirm": "Bu aşama için yeni boş bir yapı oluşturulsun mu? Her slot havuzdan bir maç almaya hazır, atanmamış olarak başlar.",
@@ -5696,13 +5788,6 @@
       "promoteError": {
         "notFound": "Hayalet profil bulunamadı."
       }
-    },
-    "memberSort": {
-      "label": "Sırala",
-      "name": "İsim",
-      "role": "Rol",
-      "joined": "Katılma tarihi",
-      "left": "Ayrılma tarihi"
     },
     "rosterLeft": {
       "hasLeft": "Takımdan ayrıldı",
@@ -8039,6 +8124,16 @@
     "useLinkedDiscord": "Bağlı Discord hesabımı kullan"
   },
   "tournamentPage": {
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "Yedek",
+      "stand_in": "Stand in",
+      "coach": "Koç",
+      "assistant coach": "Yrd. koç",
+      "performance coach": "Perf. koçu",
+      "analyst": "Analist",
+      "manager": "Menajer"
+    },
     "tabOverview": "Genel bakış",
     "statusLive": "Canlı",
     "noStages": "Bu turnuvada henüz bir aşama oluşturulmadı.",

@@ -6,18 +6,18 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@osthelia/dashboard-ui/components/skeleton";
 
 export default function Loading() {
   return (
     <div className="flex flex-col gap-6">
       <Skeleton className="h-12 w-72" />
-      <Skeleton className="h-10 w-96" />
-      <div className="flex flex-col gap-3">
-        {Array.from({ length: 4 }, (_, i) => (
-          <Skeleton key={i} className="h-40 w-full" />
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {Array.from({ length: 3 }, (_, i) => (
+          <Skeleton key={i} className="h-28 rounded-2xl" />
         ))}
       </div>
+      <Skeleton className="h-96 w-full rounded-2xl" />
     </div>
   );
 }

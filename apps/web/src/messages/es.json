@@ -3686,6 +3686,97 @@
       "remove": "Quitar el filtro"
     },
     "tournaments": {
+      "rosters": {
+        "title": "Rosters del torneo",
+        "back": "Volver a {name}",
+        "importHeading": "Importar desde un texto",
+        "modeLabel": "El texto contiene",
+        "mode": {
+          "single": "Un roster",
+          "multi": "Varios rosters",
+          "teams": "Una lista de equipos"
+        },
+        "targetLabel": "Participante",
+        "targetNone": "Aún no inscrito",
+        "targetHint": "El participante que recibe el roster. Deja «Aún no inscrito» para elegir el equipo en la pantalla siguiente.",
+        "textLabel": "Texto pegado",
+        "textHint": {
+          "single": "Un tweet, una página o una lista. Se leen: las @cuentas, los Riot ID (name#tag), los nombres y los roles como (C) coach, (AC) coach asistente, (M) manager, IGL, SUB.",
+          "multi": "Un bloque por equipo, separados por una línea vacía. La primera línea de un bloque es el nombre del equipo, su cuenta de X puede ir a continuación.",
+          "teams": "Un equipo por línea. Los equipos se inscriben sin tocar ningún roster."
+        },
+        "analyse": "Leer el texto",
+        "analysing": "Buscando cuentas…",
+        "entrantsHeading": "Participantes",
+        "noEntrants": "No hay participantes inscritos.",
+        "noRoster": "Ningún roster introducido",
+        "edit": "Editar",
+        "reviewHeading": "Revisar antes de guardar",
+        "relayWarning": "No se han podido buscar todas las cuentas de Riot, revisa los jugadores encontrados por su nombre.",
+        "ignoredLines": "{count, plural, one {# línea ignorada} other {# líneas ignoradas}}",
+        "team": "Equipo",
+        "newTeamName": "Nombre del nuevo equipo",
+        "teamPlaceholder": "Elige un equipo…",
+        "search": "Buscar…",
+        "noTeam": "No se ha encontrado ningún equipo.",
+        "createTeam": "Crear el equipo",
+        "readAs": "Escrito como «{name}»",
+        "discard": "Descartar",
+        "teamOnly": "El equipo se inscribe, su roster se queda como está.",
+        "replaces": "{count, plural, one {Al guardar se sustituye el # miembro ya introducido.} other {Al guardar se sustituyen los # miembros ya introducidos.}}",
+        "via": {
+          "account": "Cuenta de Riot",
+          "twitter": "Cuenta de X",
+          "name": "Solo nombre"
+        },
+        "newPerson": "Nuevo jugador",
+        "toPick": "Por elegir",
+        "include": "Incluir",
+        "handle": "Nombre del jugador",
+        "playerPlaceholder": "Elige un jugador…",
+        "noPlayer": "No se ha encontrado ningún jugador.",
+        "roleLabel": "Rol",
+        "pickExisting": "Elegir existente",
+        "createPerson": "Crear nuevo",
+        "removeMember": "Quitar",
+        "addMember": "Añadir miembro",
+        "save": "Guardar",
+        "saving": "Guardando…",
+        "cancel": "Cancelar",
+        "saved": "Se han guardado {teams, plural, one {# equipo} other {# equipos}} y {players, plural, one {# miembro} other {# miembros}}.",
+        "role": {
+          "player": "Jugador",
+          "player-igl": "Jugador (IGL)",
+          "sub": "Suplente",
+          "stand_in": "Stand in",
+          "coach": "Coach",
+          "assistant coach": "Coach asistente",
+          "performance coach": "Coach de rendimiento",
+          "analyst": "Analista",
+          "manager": "Manager"
+        },
+        "error": {
+          "required": "Este campo es obligatorio.",
+          "invalid": "Valor no válido.",
+          "tooLong": "Demasiado largo.",
+          "tooMany": "Demasiados equipos o miembros a la vez.",
+          "notFound": "No encontrado, recarga la página.",
+          "duplicate": "Esta persona aparece dos veces con el mismo rol.",
+          "duplicateTeam": "Este equipo aparece dos veces.",
+          "tournamentNotFound": "Torneo no encontrado.",
+          "entrantNotFound": "Participante no encontrado.",
+          "createForbidden": "No puedes crear jugadores, elige uno existente.",
+          "accountHeld": "Esta cuenta ya pertenece a un jugador, elígelo.",
+          "textRequired": "Primero pega un texto.",
+          "textTooLong": "El texto es demasiado largo.",
+          "modeInvalid": "Valor no válido.",
+          "nothingFound": "No se ha encontrado ningún jugador ni equipo en este texto.",
+          "checkFields": "Revisa los campos marcados.",
+          "unexpected": "Algo ha salido mal, inténtalo de nuevo.",
+          "teamExists": "Ya existe un equipo con este nombre, selecciónalo."
+        },
+        "ambiguousTeam": "Varios equipos coinciden con este nombre, elige uno."
+      },
       "title": "Torneos",
       "subtitle": "Crea y gestiona los torneos, sus fases, brackets y participantes.",
       "searchPlaceholder": "Nombre del torneo…",
@@ -3783,6 +3874,7 @@
         "hasPlayedMatches": "No se puede eliminar: este torneo tiene partidos ya jugados. Elimina primero sus fases/brackets."
       },
       "entrants": {
+        "rostersButton": "Rosters",
         "heading": "Participantes",
         "empty": "No hay participantes inscritos.",
         "quickAddHeading": "Añadido rápido",
@@ -4328,7 +4420,7 @@
       "legacyImport": {
         "title": "Importación de bracket antiguo",
         "subtitle": "Coloca los partidos ya migrados en una estructura de bracket real, sin tocar sus resultados, mapas ni estadísticas. También puedes añadir partidos y ajustar la estructura libremente, como en un torneo normal.",
-        "backToEditor": "← Volver al editor",
+        "backToEditor": "Volver al editor",
         "generateButton": "Generar",
         "generating": "Generando…",
         "generateConfirm": "¿Generar una nueva estructura vacía para esta fase? Todas las plazas empiezan sin asignar, listas para recibir un partido de la reserva.",
@@ -5700,13 +5792,6 @@
       "promoteError": {
         "notFound": "Perfil fantasma no encontrado."
       }
-    },
-    "memberSort": {
-      "label": "Ordenar por",
-      "name": "Nombre",
-      "role": "Rol",
-      "joined": "Fecha de ingreso",
-      "left": "Fecha de salida"
     },
     "rosterLeft": {
       "hasLeft": "Ha dejado el equipo",
@@ -8043,6 +8128,16 @@
     "useLinkedDiscord": "Usar mi cuenta de Discord vinculada"
   },
   "tournamentPage": {
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "Suplente",
+      "stand_in": "Stand in",
+      "coach": "Coach",
+      "assistant coach": "Coach asist.",
+      "performance coach": "Coach rend.",
+      "analyst": "Analista",
+      "manager": "Manager"
+    },
     "tabOverview": "Resumen",
     "statusLive": "En directo",
     "noStages": "Este torneo aún no tiene ninguna fase configurada.",

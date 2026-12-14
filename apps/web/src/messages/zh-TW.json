@@ -3674,6 +3674,97 @@
       "remove": "移除篩選"
     },
     "tournaments": {
+      "rosters": {
+        "title": "賽事名單",
+        "back": "返回 {name}",
+        "importHeading": "從文字匯入",
+        "modeLabel": "文字內容為",
+        "mode": {
+          "single": "單一名單",
+          "multi": "多份名單",
+          "teams": "戰隊清單"
+        },
+        "targetLabel": "參賽方",
+        "targetNone": "尚未報名",
+        "targetHint": "接收該名單的參賽方。保留「尚未報名」即可在下一步選擇戰隊。",
+        "textLabel": "貼上的文字",
+        "textHint": {
+          "single": "推文、網頁或清單皆可。可辨識：@帳號、Riot ID（name#tag）、名字以及職位，例如 (C) 教練、(AC) 助理教練、(M) 經理、IGL、SUB。",
+          "multi": "每支戰隊一個區塊，區塊之間以空行分隔。區塊第一行為戰隊名稱，後面可附上其 X 帳號。",
+          "teams": "每行一支戰隊。僅為戰隊報名，不更動任何名單。"
+        },
+        "analyse": "讀取文字",
+        "analysing": "正在尋找帳號…",
+        "entrantsHeading": "參賽方",
+        "noEntrants": "暫無參賽方報名。",
+        "noRoster": "尚未輸入名單",
+        "edit": "編輯",
+        "reviewHeading": "儲存前請確認",
+        "relayWarning": "部分 Riot 帳號未能查詢，請確認以名字比對到的選手。",
+        "ignoredLines": "{count, plural, other {已忽略 # 行}}",
+        "team": "戰隊",
+        "newTeamName": "新戰隊名稱",
+        "teamPlaceholder": "選擇一支戰隊…",
+        "search": "搜尋…",
+        "noTeam": "未找到戰隊。",
+        "createTeam": "建立戰隊",
+        "readAs": "原文寫作「{name}」",
+        "discard": "捨棄",
+        "teamOnly": "僅為戰隊報名，其名單維持不變。",
+        "replaces": "{count, plural, other {儲存將取代已輸入的 # 名成員。}}",
+        "via": {
+          "account": "Riot 帳號",
+          "twitter": "X 帳號",
+          "name": "僅名字"
+        },
+        "newPerson": "新選手",
+        "toPick": "待選擇",
+        "include": "納入",
+        "handle": "選手名稱",
+        "playerPlaceholder": "選擇一名選手…",
+        "noPlayer": "未找到選手。",
+        "roleLabel": "職位",
+        "pickExisting": "選擇現有選手",
+        "createPerson": "新增",
+        "removeMember": "移除",
+        "addMember": "新增成員",
+        "save": "儲存",
+        "saving": "儲存中…",
+        "cancel": "取消",
+        "saved": "已儲存 {teams, plural, other {# 支戰隊}}和 {players, plural, other {# 名成員}}。",
+        "role": {
+          "player": "選手",
+          "player-igl": "選手（指揮）",
+          "sub": "替補",
+          "stand_in": "Stand in",
+          "coach": "教練",
+          "assistant coach": "助理教練",
+          "performance coach": "狀態教練",
+          "analyst": "分析師",
+          "manager": "經理"
+        },
+        "error": {
+          "required": "此欄位為必填項。",
+          "invalid": "無效的值。",
+          "tooLong": "內容過長。",
+          "tooMany": "一次處理的戰隊或成員過多。",
+          "notFound": "未找到，請重新整理頁面。",
+          "duplicate": "此人以相同職位出現了兩次。",
+          "duplicateTeam": "該戰隊出現了兩次。",
+          "tournamentNotFound": "未找到該賽事。",
+          "entrantNotFound": "未找到該參賽方。",
+          "createForbidden": "你無權建立選手，請選擇現有選手。",
+          "accountHeld": "該帳號已屬於某位選手，請選擇該選手。",
+          "textRequired": "請先貼上文字。",
+          "textTooLong": "文字過長。",
+          "modeInvalid": "無效的值。",
+          "nothingFound": "未在此文字中找到任何選手或戰隊。",
+          "checkFields": "請檢查標示的欄位。",
+          "unexpected": "發生錯誤，請再試一次。",
+          "teamExists": "已有同名戰隊，請直接選擇。"
+        },
+        "ambiguousTeam": "有多支戰隊符合此名稱，請選擇一支。"
+      },
       "title": "賽事",
       "subtitle": "建立及管理賽事及其階段、對陣表和參賽方。",
       "searchPlaceholder": "賽事名稱…",
@@ -3769,6 +3860,7 @@
         "hasPlayedMatches": "無法刪除：該賽事已有已進行的比賽，請先移除其階段/對陣表。"
       },
       "entrants": {
+        "rostersButton": "名單",
         "heading": "參賽方",
         "empty": "暫無參賽方報名。",
         "quickAddHeading": "快速新增",
@@ -4314,7 +4406,7 @@
       "legacyImport": {
         "title": "歷史對陣表匯入",
         "subtitle": "將已遷移的比賽放入真實的對陣表結構中，不改動其比分、地圖或資料。您也可以像普通賽事一樣自由新增比賽及調整結構。",
-        "backToEditor": "← 返回編輯器",
+        "backToEditor": "返回編輯器",
         "generateButton": "生成",
         "generating": "生成中…",
         "generateConfirm": "確定要為此階段生成一個新的空結構嗎？每個名額都從未分配開始，等待從比賽池中分配。",
@@ -5688,13 +5780,6 @@
       "promoteError": {
         "notFound": "未找到幽靈資料。"
       }
-    },
-    "memberSort": {
-      "label": "排序方式",
-      "name": "名稱",
-      "role": "角色",
-      "joined": "加入日期",
-      "left": "離開日期"
     },
     "rosterLeft": {
       "hasLeft": "已離開戰隊",
@@ -8031,6 +8116,16 @@
     "useLinkedDiscord": "使用我已關聯的 Discord 帳號"
   },
   "tournamentPage": {
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "替補",
+      "stand_in": "Stand in",
+      "coach": "教練",
+      "assistant coach": "助理教練",
+      "performance coach": "狀態教練",
+      "analyst": "分析師",
+      "manager": "經理"
+    },
     "tabOverview": "概覽",
     "statusLive": "直播中",
     "noStages": "此賽事尚未設定任何階段。",

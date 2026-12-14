@@ -3682,6 +3682,97 @@
       "remove": "Bỏ bộ lọc"
     },
     "tournaments": {
+      "rosters": {
+        "title": "Đội hình giải đấu",
+        "back": "Quay lại {name}",
+        "importHeading": "Nhập từ văn bản",
+        "modeLabel": "Văn bản gồm",
+        "mode": {
+          "single": "Một đội hình",
+          "multi": "Nhiều đội hình",
+          "teams": "Danh sách các đội"
+        },
+        "targetLabel": "Đội tham gia",
+        "targetNone": "Chưa đăng ký",
+        "targetHint": "Đội tham gia sẽ nhận đội hình. Giữ “Chưa đăng ký” để chọn đội ở màn hình tiếp theo.",
+        "textLabel": "Văn bản đã dán",
+        "textHint": {
+          "single": "Một tweet, một trang hoặc một danh sách. Nội dung được đọc: @tài khoản, Riot ID (name#tag), tên và vai trò như (C) huấn luyện viên, (AC) trợ lý huấn luyện viên, (M) quản lý, IGL, SUB.",
+          "multi": "Mỗi đội một khối, cách nhau bằng một dòng trống. Dòng đầu của khối là tên đội, có thể kèm theo tài khoản X của đội.",
+          "teams": "Mỗi dòng một đội. Các đội được đăng ký mà không thay đổi đội hình nào."
+        },
+        "analyse": "Đọc văn bản",
+        "analysing": "Đang tìm tài khoản…",
+        "entrantsHeading": "Đội tham gia",
+        "noEntrants": "Chưa có đội nào đăng ký.",
+        "noRoster": "Chưa nhập đội hình",
+        "edit": "Sửa",
+        "reviewHeading": "Kiểm tra trước khi lưu",
+        "relayWarning": "Không thể tra cứu hết các tài khoản Riot, hãy kiểm tra những tuyển thủ được khớp theo tên.",
+        "ignoredLines": "{count, plural, other {Đã bỏ qua # dòng}}",
+        "team": "Đội",
+        "newTeamName": "Tên đội mới",
+        "teamPlaceholder": "Chọn một đội…",
+        "search": "Tìm kiếm…",
+        "noTeam": "Không tìm thấy đội.",
+        "createTeam": "Tạo đội",
+        "readAs": "Được viết là “{name}”",
+        "discard": "Loại bỏ",
+        "teamOnly": "Đội được đăng ký, đội hình giữ nguyên.",
+        "replaces": "{count, plural, other {Lưu sẽ thay thế # thành viên đã nhập.}}",
+        "via": {
+          "account": "Tài khoản Riot",
+          "twitter": "Tài khoản X",
+          "name": "Chỉ có tên"
+        },
+        "newPerson": "Tuyển thủ mới",
+        "toPick": "Cần chọn",
+        "include": "Bao gồm",
+        "handle": "Tên tuyển thủ",
+        "playerPlaceholder": "Chọn một tuyển thủ…",
+        "noPlayer": "Không tìm thấy tuyển thủ.",
+        "roleLabel": "Vai trò",
+        "pickExisting": "Chọn có sẵn",
+        "createPerson": "Tạo mới",
+        "removeMember": "Xóa",
+        "addMember": "Thêm thành viên",
+        "save": "Lưu",
+        "saving": "Đang lưu…",
+        "cancel": "Hủy",
+        "saved": "Đã lưu {teams, plural, other {# đội}} và {players, plural, other {# thành viên}}.",
+        "role": {
+          "player": "Tuyển thủ",
+          "player-igl": "Tuyển thủ (IGL)",
+          "sub": "Dự bị",
+          "stand_in": "Stand in",
+          "coach": "Huấn luyện viên",
+          "assistant coach": "Trợ lý huấn luyện viên",
+          "performance coach": "Huấn luyện viên hiệu suất",
+          "analyst": "Nhà phân tích",
+          "manager": "Quản lý"
+        },
+        "error": {
+          "required": "Trường này là bắt buộc.",
+          "invalid": "Giá trị không hợp lệ.",
+          "tooLong": "Quá dài.",
+          "tooMany": "Quá nhiều đội hoặc thành viên cùng lúc.",
+          "notFound": "Không tìm thấy, hãy tải lại trang.",
+          "duplicate": "Người này được liệt kê hai lần với cùng một vai trò.",
+          "duplicateTeam": "Đội này xuất hiện hai lần.",
+          "tournamentNotFound": "Không tìm thấy giải đấu.",
+          "entrantNotFound": "Không tìm thấy đội tham gia.",
+          "createForbidden": "Bạn không thể tạo tuyển thủ, hãy chọn một người có sẵn.",
+          "accountHeld": "Tài khoản này đã thuộc về một tuyển thủ, hãy chọn người đó.",
+          "textRequired": "Hãy dán văn bản trước.",
+          "textTooLong": "Văn bản quá dài.",
+          "modeInvalid": "Giá trị không hợp lệ.",
+          "nothingFound": "Không tìm thấy tuyển thủ hoặc đội nào trong văn bản này.",
+          "checkFields": "Kiểm tra các trường được đánh dấu.",
+          "unexpected": "Đã xảy ra lỗi, hãy thử lại.",
+          "teamExists": "Đã có đội mang tên này, hãy chọn đội đó."
+        },
+        "ambiguousTeam": "Có nhiều đội khớp với tên này, hãy chọn một đội."
+      },
       "title": "Giải đấu",
       "subtitle": "Tạo và quản lý giải đấu, các giai đoạn, nhánh đấu và đội tham gia của chúng.",
       "searchPlaceholder": "Tên giải đấu…",
@@ -3777,6 +3868,7 @@
         "hasPlayedMatches": "Không thể xóa: giải đấu này có các trận đấu đã được chơi. Hãy gỡ các giai đoạn/nhánh đấu của nó trước."
       },
       "entrants": {
+        "rostersButton": "Đội hình",
         "heading": "Đội tham gia",
         "empty": "Chưa có đội nào đăng ký.",
         "quickAddHeading": "Thêm nhanh",
@@ -4322,7 +4414,7 @@
       "legacyImport": {
         "title": "Nhập nhánh đấu cũ",
         "subtitle": "Đặt các trận đấu đã được chuyển đổi vào một cấu trúc nhánh đấu thật, mà không đụng đến tỉ số, bản đồ hay thống kê của chúng. Bạn cũng có thể thêm trận đấu và điều chỉnh cấu trúc tự do, như một giải đấu bình thường.",
-        "backToEditor": "← Quay lại trình chỉnh sửa",
+        "backToEditor": "Quay lại trình chỉnh sửa",
         "generateButton": "Tạo",
         "generating": "Đang tạo…",
         "generateConfirm": "Tạo một cấu trúc trống mới cho giai đoạn này? Mọi vị trí bắt đầu ở trạng thái chưa gán, sẵn sàng nhận một trận đấu từ kho.",
@@ -5696,13 +5788,6 @@
       "promoteError": {
         "notFound": "Không tìm thấy hồ sơ ghost."
       }
-    },
-    "memberSort": {
-      "label": "Sắp xếp theo",
-      "name": "Tên",
-      "role": "Vai trò",
-      "joined": "Ngày gia nhập",
-      "left": "Ngày rời"
     },
     "rosterLeft": {
       "hasLeft": "Đã rời đội",
@@ -8039,6 +8124,16 @@
     "useLinkedDiscord": "Dùng tài khoản Discord đã liên kết của tôi"
   },
   "tournamentPage": {
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "Dự bị",
+      "stand_in": "Stand in",
+      "coach": "HLV",
+      "assistant coach": "Trợ lý HLV",
+      "performance coach": "HLV hiệu suất",
+      "analyst": "Phân tích",
+      "manager": "Quản lý"
+    },
     "tabOverview": "Tổng quan",
     "statusLive": "Trực tiếp",
     "noStages": "Giải đấu này chưa có giai đoạn nào được thiết lập.",

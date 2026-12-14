@@ -15,7 +15,7 @@ import { useRouter } from "@/i18n/navigation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
-import { FormField } from "@/components/admin/form-field";
+import { AdminField } from "@/components/admin/admin-field";
 import { updatePublicApiKey } from "@/actions/admin-public-api-keys";
 import { PUBLIC_API_KEY_FIELD_LIMITS, type PublicApiKeyField, type PublicApiKeyFieldErrors } from "@/lib/public-api/config-shared";
 
@@ -59,7 +59,7 @@ export function PublicApiKeyEditForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <FormField label={t("clientName")} htmlFor="pk-name" required error={err("clientName")}>
+      <AdminField label={t("clientName")} htmlFor="pk-name" required error={err("clientName")}>
         <Input
           id="pk-name"
           value={form.clientName}
@@ -69,8 +69,8 @@ export function PublicApiKeyEditForm({
           aria-invalid={!!fieldErrors.clientName}
           className="text-base font-medium"
         />
-      </FormField>
-      <FormField label={t("usageDescription")} htmlFor="pk-usage" required error={err("usageDescription")}>
+      </AdminField>
+      <AdminField label={t("usageDescription")} htmlFor="pk-usage" required error={err("usageDescription")}>
         <Textarea
           id="pk-usage"
           value={form.usageDescription}
@@ -81,7 +81,7 @@ export function PublicApiKeyEditForm({
           aria-invalid={!!fieldErrors.usageDescription}
           className="min-h-48 text-[15px] leading-relaxed"
         />
-      </FormField>
+      </AdminField>
       {canManage && (
         <Button type="submit" disabled={isPending} className="w-fit">
           {isPending ? t("saving") : t("save")}

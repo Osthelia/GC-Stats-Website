@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - round-header-node
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -14,8 +14,8 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { CalendarIcon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { DateTimeInput } from "@/components/ui/datetime-input";
-import { Button } from "@/components/ui/button";
+import { DateTimeInput } from "@/components/admin/admin-datetime-input";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import { setRoundScheduledAt } from "@/actions/admin-bracket-editor";
 import { useGame } from "@/lib/use-game";
 
@@ -69,7 +69,7 @@ export function RoundHeaderNode({ data }: NodeProps & { data: RoundHeaderNodeDat
       </div>
       <div className="flex items-center gap-1.5">
         <DateTimeInput value={value} onChange={setValue} showTimezone={false} className="h-7 flex-1 text-xs" />
-        <Button size="sm" variant="outline" className="h-7 px-2 text-xs" disabled={isPending} onClick={apply}>
+        <Button size="sm" variant="outline" className="h-7 rounded-lg px-2 text-xs" disabled={isPending} onClick={apply}>
           {t("bulkDateApply")}
         </Button>
       </div>

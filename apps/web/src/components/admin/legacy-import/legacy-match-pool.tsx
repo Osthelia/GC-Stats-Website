@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - legacy-match-pool
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -11,7 +11,7 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { SearchIcon } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { Input } from "@osthelia/dashboard-ui/components/input";
 import { stripAccents } from "@/lib/search-typo";
 import { LegacyMatchPoolCard } from "@/components/admin/legacy-import/legacy-match-pool-card";
 import type { EditorMatch } from "@/lib/admin-bracket-editor-data";

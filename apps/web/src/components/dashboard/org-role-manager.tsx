@@ -202,36 +202,32 @@ export function OrgRoleManager({
     });
   }
 
-  const pill = "rounded-full border px-3 py-1 text-sm font-medium transition-all hover:-translate-y-0.5 active:translate-y-0 active:scale-95";
-
   return (
     <AdminSectionCard title={tDash("title")} description={tDash("hint")} contentClassName="flex flex-col gap-6">
       <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={tDash("roleColumn")}>
-        <button
+        <Button
           type="button"
+          size="sm"
+          variant="outline"
           aria-pressed={activeTab === OWNER_TAB}
           onClick={() => setActiveTab(OWNER_TAB)}
-          className={cn(
-            pill,
-            activeTab === OWNER_TAB ? "border-amber-400 bg-amber-400 text-black" : "border-border text-muted-foreground hover:text-foreground",
-          )}
+          className={cn("rounded-full", activeTab === OWNER_TAB && "border-amber-400 bg-amber-400 text-black hover:bg-amber-400 hover:text-black")}
         >
           {t("role.owner")}
-        </button>
+        </Button>
 
         {roles.map((role) => (
-          <button
+          <Button
             key={role.id}
             type="button"
+            size="sm"
+            variant={activeTab === String(role.id) ? "default" : "outline"}
             aria-pressed={activeTab === String(role.id)}
             onClick={() => setActiveTab(String(role.id))}
-            className={cn(
-              pill,
-              activeTab === String(role.id) ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground",
-            )}
+            className="rounded-full"
           >
             {role.name}
-          </button>
+          </Button>
         ))}
 
         <Button type="button" variant="outline" size="sm" className="ml-1 rounded-full" onClick={() => setCreateOpen(true)}>

@@ -21,7 +21,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { DataTable, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { AdminSectionCard } from "@/components/admin/admin-section-card";
-import { FormField } from "@/components/admin/form-field";
+import { AdminField } from "@/components/admin/admin-field";
 import { AdminSelectField, type AdminSelectOption } from "@/components/admin/admin-select-field";
 import { QualificationDestinationFields } from "@/components/admin/qualification-destination-fields";
 import {
@@ -254,7 +254,7 @@ export function QualificationRulesPanel({
               <div className="flex flex-col gap-4 py-2">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
                   <div className="flex flex-col gap-3">
-                    <FormField label={t("sectionSource")} htmlFor="qr-source" required error={sourceError}>
+                    <AdminField label={t("sectionSource")} htmlFor="qr-source" required error={sourceError}>
                       <AdminSelectField
                         id="qr-source"
                         value={form.source ?? ""}
@@ -263,10 +263,10 @@ export function QualificationRulesPanel({
                         labels={{ placeholder: t("bulk.sourcePlaceholder"), search: t("bulk.sourceSearch"), empty: t("noResultsLabel") }}
                         invalid={!!sourceError}
                       />
-                    </FormField>
+                    </AdminField>
 
                     {isMatch && (
-                      <FormField label={t("fieldOutcome")} htmlFor="qr-outcome-winner" required error={err("outcome")}>
+                      <AdminField label={t("fieldOutcome")} htmlFor="qr-outcome-winner" required error={err("outcome")}>
                         <div className="grid grid-cols-2 gap-2" role="group" aria-label={t("fieldOutcome")}>
                           {(["winner", "loser"] as const).map((outcome) => (
                             <Button
@@ -281,12 +281,12 @@ export function QualificationRulesPanel({
                             </Button>
                           ))}
                         </div>
-                      </FormField>
+                      </AdminField>
                     )}
 
                     {isGroup && (
                       <div className="grid grid-cols-2 gap-4">
-                        <FormField label={t("fieldRankFrom")} htmlFor="qr-rank-from" required error={err("rankFrom")}>
+                        <AdminField label={t("fieldRankFrom")} htmlFor="qr-rank-from" required error={err("rankFrom")}>
                           <Input
                             id="qr-rank-from"
                             type="number"
@@ -295,8 +295,8 @@ export function QualificationRulesPanel({
                             onChange={(e) => patchForm({ rankFrom: e.target.value })}
                             aria-invalid={!!errors.rankFrom}
                           />
-                        </FormField>
-                        <FormField label={t("fieldRankTo")} htmlFor="qr-rank-to" required error={err("rankTo")}>
+                        </AdminField>
+                        <AdminField label={t("fieldRankTo")} htmlFor="qr-rank-to" required error={err("rankTo")}>
                           <Input
                             id="qr-rank-to"
                             type="number"
@@ -305,7 +305,7 @@ export function QualificationRulesPanel({
                             onChange={(e) => patchForm({ rankTo: e.target.value })}
                             aria-invalid={!!errors.rankTo}
                           />
-                        </FormField>
+                        </AdminField>
                       </div>
                     )}
                   </div>

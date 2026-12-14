@@ -13,7 +13,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Input } from "@osthelia/dashboard-ui/components/input";
-import { DateTimeInput } from "@/components/ui/datetime-input";
+import { DateTimeInput } from "@/components/admin/admin-datetime-input";
 import { useDisplayTimezone } from "@/lib/site-settings";
 import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { AdminSectionCard } from "@/components/admin/admin-section-card";

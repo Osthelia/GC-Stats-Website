@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - match-node
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -13,7 +13,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { SquarePenIcon, CalendarClockIcon, Trash2Icon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { SearchablePicker } from "@/components/admin/searchable-picker";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import type { EditorSlotSource } from "@/actions/admin-bracket-editor";
 import { useDisplayTimezone } from "@/lib/site-settings";
 
@@ -38,6 +39,7 @@ export type MatchNodeData = {
 };
 
 const ENTRANT_BYE = "bye";
+const ENTRANT_UNSET = "unset";
 
 function SlotRow({
   slot,
@@ -67,25 +69,23 @@ function SlotRow({
   }
 
   const options = [
-    { id: ENTRANT_BYE, label: t("byeLabel") },
-    ...entrantOptions.map((e) => ({ id: String(e.id), label: e.seed !== null ? `#${e.seed} ${e.displayName}` : e.displayName })),
+    { value: ENTRANT_UNSET, label: t("tbdLabel") },
+    { value: ENTRANT_BYE, label: t("byeLabel") },
+    ...entrantOptions.map((e) => ({ value: String(e.id), label: e.seed !== null ? `#${e.seed} ${e.displayName}` : e.displayName })),
   ];
 
   return (
-    <SearchablePicker
-      value={source.type === "entrant" ? String(source.entrantId) : source.type === "bye" ? ENTRANT_BYE : null}
+    <AdminSelectField
+      value={source.type === "entrant" ? String(source.entrantId) : source.type === "bye" ? ENTRANT_BYE : ENTRANT_UNSET}
       options={options}
-      onChange={(id) => {
-        if (id === null) onSetSlot(slot, { type: "unset" });
+      onValueChange={(id) => {
+        if (id === ENTRANT_UNSET) onSetSlot(slot, { type: "unset" });
         else if (id === ENTRANT_BYE) onSetSlot(slot, { type: "bye" });
         else onSetSlot(slot, { type: "entrant", entrantId: Number(id) });
       }}
-      placeholder={t("tbdLabel")}
-      noneLabel={t("tbdLabel")}
-      searchPlaceholder={tEntrants("fieldTeamSearchPlaceholder")}
-      noResultsLabel={tEntrants("fieldTeamNoResults")}
-      ariaLabel={tMatches(slot === "a" ? "columnEntrantA" : "columnEntrantB")}
-      className="nodrag nopan h-7 text-xs"
+      labels={{ search: tEntrants("fieldTeamSearchPlaceholder"), empty: tEntrants("fieldTeamNoResults") }}
+      aria-label={tMatches(slot === "a" ? "columnEntrantA" : "columnEntrantB")}
+      className="nodrag nopan [&>button]:h-7 [&>button]:rounded-lg [&>button]:px-2 [&>button]:text-xs"
     />
   );
 }
@@ -115,14 +115,17 @@ export function MatchNode({ data }: NodeProps & { data: MatchNodeData }) {
             </Link>
           )}
           {!data.readOnly && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-xs"
               className="nodrag cursor-pointer text-muted-foreground hover:text-destructive"
               title={t("deleteMatchButton")}
+              aria-label={t("deleteMatchButton")}
               onClick={data.onDelete}
             >
               <Trash2Icon className="size-3.5" />
-            </button>
+            </Button>
           )}
         </div>
       </div>

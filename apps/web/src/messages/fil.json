@@ -3686,6 +3686,97 @@
       "remove": "Alisin ang filter"
     },
     "tournaments": {
+      "rosters": {
+        "title": "Mga roster ng tournament",
+        "back": "Bumalik sa {name}",
+        "importHeading": "Mag-import mula sa text",
+        "modeLabel": "Laman ng text",
+        "mode": {
+          "single": "Isang roster",
+          "multi": "Maraming roster",
+          "teams": "Listahan ng mga team"
+        },
+        "targetLabel": "Entrant",
+        "targetNone": "Hindi pa rehistrado",
+        "targetHint": "Ang entrant na tatanggap ng roster. Panatilihin ang “Hindi pa rehistrado” para piliin ang team sa susunod na screen.",
+        "textLabel": "Na-paste na text",
+        "textHint": {
+          "single": "Isang tweet, page, o listahan. Binabasa ang: mga @handle, Riot ID (name#tag), mga pangalan, at mga role gaya ng (C) coach, (AC) assistant coach, (M) manager, IGL, SUB.",
+          "multi": "Isang block bawat team, pinaghihiwalay ng blankong linya. Ang unang linya ng block ay pangalan ng team, maaaring kasunod ang X handle nito.",
+          "teams": "Isang team bawat linya. Irerehistro ang mga team nang hindi ginagalaw ang anumang roster."
+        },
+        "analyse": "Basahin ang text",
+        "analysing": "Hinahanap ang mga account…",
+        "entrantsHeading": "Mga Entrant",
+        "noEntrants": "Walang rehistradong entrant.",
+        "noRoster": "Walang nailagay na roster",
+        "edit": "I-edit",
+        "reviewHeading": "Suriin bago i-save",
+        "relayWarning": "Hindi nahanap ang lahat ng Riot account, suriin ang mga player na itinugma ayon sa pangalan.",
+        "ignoredLines": "{count, plural, one {# linyang binalewala} other {# na linyang binalewala}}",
+        "team": "Team",
+        "newTeamName": "Pangalan ng bagong team",
+        "teamPlaceholder": "Pumili ng team…",
+        "search": "Maghanap…",
+        "noTeam": "Walang nahanap na team.",
+        "createTeam": "Gawin ang team",
+        "readAs": "Nakasulat bilang “{name}”",
+        "discard": "Itapon",
+        "teamOnly": "Irerehistro ang team, mananatili ang roster nito.",
+        "replaces": "{count, plural, one {Papalitan ng pag-save ang # miyembrong nailagay na.} other {Papalitan ng pag-save ang # na miyembrong nailagay na.}}",
+        "via": {
+          "account": "Riot account",
+          "twitter": "X account",
+          "name": "Pangalan lang"
+        },
+        "newPerson": "Bagong player",
+        "toPick": "Pipiliin pa",
+        "include": "Isama",
+        "handle": "Pangalan ng player",
+        "playerPlaceholder": "Pumili ng player…",
+        "noPlayer": "Walang nahanap na player.",
+        "roleLabel": "Role",
+        "pickExisting": "Pumili ng umiiral",
+        "createPerson": "Gumawa ng bago",
+        "removeMember": "Alisin",
+        "addMember": "Magdagdag ng miyembro",
+        "save": "I-save",
+        "saving": "Sine-save…",
+        "cancel": "Kanselahin",
+        "saved": "Na-save ang {teams, plural, one {# team} other {# na team}} at {players, plural, one {# miyembro} other {# na miyembro}}.",
+        "role": {
+          "player": "Manlalaro",
+          "player-igl": "Manlalaro (IGL)",
+          "sub": "Sub",
+          "stand_in": "Stand in",
+          "coach": "Coach",
+          "assistant coach": "Assistant Coach",
+          "performance coach": "Performance Coach",
+          "analyst": "Analyst",
+          "manager": "Manager"
+        },
+        "error": {
+          "required": "Kinakailangan ang field na ito.",
+          "invalid": "Hindi wastong value.",
+          "tooLong": "Masyadong mahaba.",
+          "tooMany": "Masyadong maraming team o miyembro nang sabay.",
+          "notFound": "Hindi nahanap, i-reload ang page.",
+          "duplicate": "Dalawang beses nakalista ang taong ito sa parehong role.",
+          "duplicateTeam": "Dalawang beses lumabas ang team na ito.",
+          "tournamentNotFound": "Hindi nahanap ang tournament.",
+          "entrantNotFound": "Hindi nahanap ang entrant.",
+          "createForbidden": "Hindi ka maaaring gumawa ng player, pumili ng umiiral na.",
+          "accountHeld": "Pag-aari na ng isang player ang account na ito, piliin siya.",
+          "textRequired": "Mag-paste muna ng text.",
+          "textTooLong": "Masyadong mahaba ang text.",
+          "modeInvalid": "Hindi wastong value.",
+          "nothingFound": "Walang nahanap na player o team sa text na ito.",
+          "checkFields": "Suriin ang mga naka-highlight na field.",
+          "unexpected": "Nagkaproblema, subukang muli.",
+          "teamExists": "May team na may ganitong pangalan, piliin ito."
+        },
+        "ambiguousTeam": "Maraming team ang tumutugma sa pangalang ito, pumili ng isa."
+      },
       "title": "Mga Torneo",
       "subtitle": "Gumawa at pamahalaan ang mga torneo, ang kanilang mga stage, bracket, at entrant.",
       "searchPlaceholder": "Pangalan ng torneo…",
@@ -3781,6 +3872,7 @@
         "hasPlayedMatches": "Hindi mabubura: may mga laban na ang torneong ito na nalaro na. Alisin muna ang mga stage/bracket nito."
       },
       "entrants": {
+        "rostersButton": "Mga Roster",
         "heading": "Mga Entrant",
         "empty": "Walang rehistradong entrant.",
         "quickAddHeading": "Mabilis na pagdagdag",
@@ -4326,7 +4418,7 @@
       "legacyImport": {
         "title": "Pag-import ng legacy na bracket",
         "subtitle": "Ilagay ang mga nailipat nang laban sa tunay na istruktura ng bracket, nang hindi ginagalaw ang kanilang iskor, mapa, o estadistika. Maaari ka ring magdagdag ng mga laban at ayusin nang malaya ang istruktura, tulad ng normal na torneo.",
-        "backToEditor": "← Bumalik sa editor",
+        "backToEditor": "Bumalik sa editor",
         "generateButton": "Buuin",
         "generating": "Binubuo…",
         "generateConfirm": "Bumuo ng bagong walang lamang istruktura para sa stage na ito? Magsisimula ang bawat slot na walang nakatalaga, handang tumanggap ng laban mula sa pool.",
@@ -5700,13 +5792,6 @@
       "promoteError": {
         "notFound": "Hindi nahanap ang ghost profile."
       }
-    },
-    "memberSort": {
-      "label": "Pagsunud-sunurin ayon sa",
-      "name": "Pangalan",
-      "role": "Tungkulin",
-      "joined": "Petsa ng pagsali",
-      "left": "Petsa ng pag-alis"
     },
     "rosterLeft": {
       "hasLeft": "Umalis na sa team",
@@ -8043,6 +8128,16 @@
     "useLinkedDiscord": "Gamitin ang aking naka-link na Discord account"
   },
   "tournamentPage": {
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "Sub",
+      "stand_in": "Stand in",
+      "coach": "Coach",
+      "assistant coach": "Asst. coach",
+      "performance coach": "Perf. coach",
+      "analyst": "Analyst",
+      "manager": "Manager"
+    },
     "tabOverview": "Pangkalahatang-ideya",
     "statusLive": "Live",
     "noStages": "Wala pang naka-set up na stage ang torneong ito.",

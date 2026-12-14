@@ -65,7 +65,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@osthelia/dashboard-ui/components/select";
 import { Skeleton } from "@osthelia/dashboard-ui/components/skeleton";
-import { Slider } from "@/components/ui/slider";
+import { Slider } from "@osthelia/dashboard-ui/components/slider";
 import { Switch } from "@osthelia/dashboard-ui/components/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@osthelia/dashboard-ui/components/tabs";
 import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
@@ -210,7 +210,7 @@ function SliderField({
 }) {
   return (
     <AdminField label={`${label} (${display})`} htmlFor={id}>
-      <Slider id={id} value={value} min={min} max={max} step={step} onValueChange={(v) => onChange(Array.isArray(v) ? (v[0] ?? value) : (v as number))} />
+      <Slider id={id} aria-label={label} value={[value]} min={min} max={max} step={step} onValueChange={([next]) => onChange(next ?? value)} />
     </AdminField>
   );
 }
@@ -248,14 +248,9 @@ function SimpleSelect<T extends string>({
 
 function Chip({ active, onClick, children, mono }: { active: boolean; onClick: () => void; children: React.ReactNode; mono?: boolean }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`rounded-md border px-2 py-1 text-xs transition-colors active:scale-95 ${mono ? "font-mono" : "font-medium"} ${active ? "border-primary bg-primary text-primary-foreground" : "bg-muted hover:bg-accent"}`}
-    >
+    <Button type="button" size="xs" variant={active ? "default" : "outline"} onClick={onClick} aria-pressed={active} className={mono ? "font-mono" : undefined}>
       {children}
-    </button>
+    </Button>
   );
 }
 
@@ -1844,15 +1839,17 @@ export function DiscordTemplateEditor({
             <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
               <div className="flex gap-1 overflow-x-auto sm:flex-col sm:overflow-y-auto">
                 {TEMPLATE_IMAGE_CATEGORIES.map((c) => (
-                  <button
+                  <Button
                     key={c.category}
                     type="button"
                     onClick={() => setPickerCategory(c.category)}
                     aria-pressed={c.category === pickerCategory}
-                    className={`shrink-0 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors active:scale-[0.98] ${c.category === pickerCategory ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
+                    size="sm"
+                    variant={c.category === pickerCategory ? "default" : "ghost"}
+                    className="shrink-0 justify-start"
                   >
                     {t(`imageCategory.${c.category}`)}
-                  </button>
+                  </Button>
                 ))}
               </div>
               <div className="flex min-h-0 flex-col gap-2">
@@ -1881,15 +1878,17 @@ export function DiscordTemplateEditor({
                     {(TEMPLATE_IMAGE_CATEGORIES.find((c) => c.category === pickerCategory)?.sources ?? []).map((source) => {
                       const { size } = imageCategoryOf(source);
                       return (
-                        <button
+                        <Button
                           key={source}
                           type="button"
                           onClick={() => choosePicture(source)}
-                          className="flex items-center justify-between gap-3 rounded px-2 py-1.5 text-left text-sm transition-colors hover:bg-muted active:scale-[0.99] active:bg-primary active:text-primary-foreground"
+                          variant="ghost"
+                          size="sm"
+                          className="shrink-0 justify-between gap-3"
                         >
                           <span>{sourceLabel(source)}</span>
                           <span className="shrink-0 font-mono text-xs text-muted-foreground">{`${size.width} x ${size.height}`}</span>
-                        </button>
+                        </Button>
                       );
                     })}
                   </div>
@@ -1907,15 +1906,17 @@ export function DiscordTemplateEditor({
             <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
               <div className="flex gap-1 overflow-x-auto sm:flex-col sm:overflow-y-auto">
                 {categories.map((c) => (
-                  <button
+                  <Button
                     key={c}
                     type="button"
                     onClick={() => setVariableGroup(c === "maps" ? "map1" : c === "vetos" ? "veto1" : c)}
                     aria-pressed={c === category}
-                    className={`shrink-0 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors active:scale-[0.98] ${c === category ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
+                    size="sm"
+                    variant={c === category ? "default" : "ghost"}
+                    className="shrink-0 justify-start"
                   >
                     {categoryLabel(c)}
-                  </button>
+                  </Button>
                 ))}
               </div>
               <div className="flex min-h-0 flex-col gap-2">
@@ -1930,18 +1931,20 @@ export function DiscordTemplateEditor({
                 )}
                 <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto rounded-md border p-1">
                   {pickerKeys.map((key) => (
-                    <button
+                    <Button
                       key={key}
                       type="button"
                       onClick={() => {
                         if (selected) insertVariable(selected, key);
                         setVariablesOpen(false);
                       }}
-                      className="flex items-center justify-between gap-3 rounded px-2 py-1.5 text-left text-sm transition-colors hover:bg-muted active:scale-[0.99] active:bg-primary active:text-primary-foreground"
+                      variant="ghost"
+                      size="sm"
+                      className="shrink-0 justify-between gap-3"
                     >
                       <span>{variableLabel(key)}</span>
                       <span className="shrink-0 font-mono text-xs text-muted-foreground">{`{${key}}`}</span>
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>

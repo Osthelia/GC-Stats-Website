@@ -15,7 +15,7 @@ import { ImageOffIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
-import { ImageUploadField } from "@/components/forms/image-upload-field";
+import { AdminImageUploadField } from "@/components/admin/admin-image-upload";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
@@ -267,7 +267,7 @@ export function EntityLogoPanel({
         pending={isPending}
       >
         <AdminField label={editing ? t("logoEditFileLabel") : t("logoUploadFileLabel")} htmlFor="logo-form-file" required={!editing}>
-          <ImageUploadField
+          <AdminImageUploadField
             id="logo-form-file"
             preset="logo"
             file={form.file}

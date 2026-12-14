@@ -14,12 +14,15 @@
 import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Check, CheckCircle2, Copy, ExternalLink, Loader2, TriangleAlert, X } from "lucide-react";
+import { Check, CheckCircle2, Copy, ExternalLink, TriangleAlert, X } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card } from "@osthelia/dashboard-ui/components/card";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
 import { AdminEntityLogo } from "@/components/admin/admin-entity-logo";
 import { createTeamRequest, loadTeamRequestContext, type TeamRequestField } from "@/actions/admin-team-requests";
 import { buildTeamRequestMessage, groupRoster, type RosterGroups } from "@/lib/team-requests/message";
@@ -45,7 +48,7 @@ function StatusToggle({ red, onToggle, label }: { red: boolean; onToggle: () => 
         "flex size-7 shrink-0 items-center justify-center rounded-md border transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90",
         red
           ? "border-destructive/40 bg-destructive/15 text-destructive hover:bg-destructive/25"
-          : "border-emerald-500/40 bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500/25",
+          : "border-success/40 bg-success/15 text-success hover:bg-success/25",
       )}
     >
       {red ? <X className="size-4" /> : <Check className="size-4" />}
@@ -213,13 +216,13 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
     });
   }
 
-  if (loadFailed) return <p className="rounded-xl border p-8 text-center text-sm text-destructive">{tError("teamNotFound")}</p>;
+  if (loadFailed) return <Card className="items-center px-8 text-sm text-destructive">{tError("teamNotFound")}</Card>;
   if (!context) {
     return (
-      <div className="flex items-center justify-center gap-2 rounded-xl border py-16 text-sm text-muted-foreground">
-        <Loader2 className="size-4 animate-spin" />
+      <Card className="flex-row items-center justify-center gap-2 py-16 text-sm text-muted-foreground">
+        <Spinner />
         {t("loading")}
-      </div>
+      </Card>
     );
   }
 
@@ -230,7 +233,7 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
   const hasCurrent = context.currentRoster.length > 0;
 
   return (
-    <div className="flex flex-col gap-6 rounded-xl border bg-card p-5">
+    <Card className="px-6">
       <header className="flex items-center gap-3">
         <AdminEntityLogo src={context.logoUrl} alt={context.teamName} sizeClassName="size-10" />
         <div>
@@ -240,15 +243,17 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
       </header>
 
       {context.pendingRequestId !== null && (
-        <p className="flex items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-500">
+        <p className="flex items-center gap-2 rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning">
           <TriangleAlert className="size-4 shrink-0" />
           {t("alreadyPending")}
         </p>
       )}
 
       <section className="flex flex-col gap-2">
-        <h3 className="text-sm font-semibold">{t("dataTitle")}</h3>
-        <p className="text-xs text-muted-foreground">{t("dataHint")}</p>
+        <h3 className="flex items-center gap-1.5 text-sm font-semibold">
+          {t("dataTitle")}
+          <AdminInfoHint>{t("dataHint")}</AdminInfoHint>
+        </h3>
         <div className="divide-y rounded-lg border">
           <div className="flex items-center gap-3 px-3 py-2">
             <StatusToggle red={red.has("logo")} onToggle={() => toggle("logo")} label={t("toggle", { item: t("logo") })} />
@@ -288,14 +293,14 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
                 </div>
               )}
               {context.unlistedPlayers.length > 0 && (
-                <div className="flex flex-col gap-1 rounded-md border border-amber-500/40 bg-amber-500/10 p-2">
-                  <p className="flex items-center gap-1.5 text-xs font-medium text-amber-500">
+                <div className="flex flex-col gap-1 rounded-md border border-warning/40 bg-warning/10 p-2">
+                  <p className="flex items-center gap-1.5 text-xs font-medium text-warning">
                     <TriangleAlert className="size-3.5" />
                     {t("unlistedTitle")}
                   </p>
                   <ul className="flex flex-wrap gap-1.5">
                     {context.unlistedPlayers.map((p) => (
-                      <li key={p.personId} className="rounded-md border border-amber-500/30 px-2 py-0.5 text-sm">
+                      <li key={p.personId} className="rounded-md border border-warning/30 px-2 py-0.5 text-sm">
                         {p.handle} <span className="text-muted-foreground">({t("unlistedMatches", { count: p.matches })})</span>
                       </li>
                     ))}
@@ -310,9 +315,12 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
 
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold">{t("messageTitle")}</h3>
-          <Button type="button" variant="outline" size="sm" onClick={copy} className="active:scale-95">
-            {copied ? <CheckCircle2 className="size-4 text-emerald-500" /> : <Copy className="size-4" />}
+          <h3 className="flex items-center gap-1.5 text-sm font-semibold">
+            {t("messageTitle")}
+            <AdminInfoHint>{t("messageHint")}</AdminInfoHint>
+          </h3>
+          <Button type="button" variant="outline" size="sm" onClick={copy}>
+            {copied ? <CheckCircle2 className="size-4 text-success" /> : <Copy className="size-4" />}
             {copied ? t("copied") : t("copy")}
           </Button>
         </div>
@@ -325,7 +333,6 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
           }}
           aria-invalid={Boolean(errors.message)}
         />
-        <p className="text-xs text-muted-foreground">{t("messageHint")}</p>
         {errors.message && <p className="text-sm text-destructive">{errors.message}</p>}
       </section>
 
@@ -408,14 +415,14 @@ export function TeamRequestBuilder({ teamId, onDone }: { teamId: number; onDone:
       </section>
 
       <footer className="flex justify-end gap-2">
-        <Button type="button" variant="outline" onClick={onDone} disabled={isPending} className="active:scale-95">
+        <Button type="button" variant="outline" onClick={onDone} disabled={isPending}>
           {t("cancel")}
         </Button>
-        <Button type="button" onClick={submit} disabled={isPending} className="active:scale-95">
-          {isPending && <Loader2 className="size-4 animate-spin" />}
+        <Button type="button" onClick={submit} disabled={isPending}>
+          {isPending && <Spinner />}
           {t("validate")}
         </Button>
       </footer>
-    </div>
+    </Card>
   );
 }

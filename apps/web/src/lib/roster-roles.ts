@@ -19,6 +19,22 @@ import { gameHasIgl, type GameSlug } from "@gc-stats/db/game";
 
 export const ROSTER_ROLES = ["player", "player-igl", "sub", "coach", "assistant coach", "performance coach", "analyst", "manager"] as const;
 
+/** Roles of a tournament roster: the team roster ones, plus someone filling in for this tournament only. */
+export const ENTRANT_ROLES = [...ROSTER_ROLES, "stand_in"] as const;
+export type EntrantRole = (typeof ENTRANT_ROLES)[number];
+
+/** The entrant roles that play: coaches and staff never count as having played. */
+export const ENTRANT_PLAYER_ROLES: string[] = ["player", "player-igl", "sub", "stand_in"];
+
+/** Only these are the starting players, subs and stand ins are not. */
+export function isStarterRole(role: string): boolean {
+  return role === "player" || role === "player-igl";
+}
+
+export function entrantRolesFor(game: GameSlug): readonly EntrantRole[] {
+  return gameHasIgl(game) ? ENTRANT_ROLES : ENTRANT_ROLES.filter((role) => role !== "player-igl");
+}
+
 /** Only players and subs have lanes, a coach or analyst entry does not. */
 export const ROLES_WITH_LANES = ["player", "sub"] as const;
 

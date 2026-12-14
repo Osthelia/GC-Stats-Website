@@ -6,7 +6,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@osthelia/dashboard-ui/components/skeleton";
 
 export default function Loading() {
   return (

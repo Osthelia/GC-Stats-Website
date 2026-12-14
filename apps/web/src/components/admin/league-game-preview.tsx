@@ -17,11 +17,13 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DialogFooter } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { DialogFooter } from "@osthelia/dashboard-ui/components/dialog";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { PersonPicker } from "@/components/admin/person-picker";
 import {
   commitGameForMatch,
@@ -80,7 +82,7 @@ export function GameImportPreview({
   );
 
   const entrantName = (id: number | undefined) => preview.entrants.find((e) => e.id === id)?.name ?? "";
-  const entrantItems = Object.fromEntries(preview.entrants.map((e) => [String(e.id), e.name]));
+  const entrantOptions = preview.entrants.map((e) => ({ value: String(e.id), label: e.name }));
   const sidesChosen = sides.blue !== undefined && sides.red !== undefined && sides.blue !== sides.red;
   const mappingsResolved = unlinked.every((p) => {
     const m = mappings[p.puuid];
@@ -148,36 +150,30 @@ export function GameImportPreview({
       </div>
 
       <div className="flex flex-col gap-3">
-        <div className="text-sm font-semibold">{t("gameImport.sidesTitle")}</div>
+        <div className="flex items-center gap-1.5 text-sm font-semibold">
+          {t("gameImport.sidesTitle")}
+          {preview.suggestionFrom && (
+            <AdminInfoHint>{t(preview.suggestionFrom === "players" ? "gameImport.suggestedPlayers" : "gameImport.suggestedNames")}</AdminInfoHint>
+          )}
+        </div>
         {(["blue", "red"] as const).map((side) => (
-          <FormField key={side} label={t(side === "blue" ? "gameImport.blueSide" : "gameImport.redSide")} htmlFor={`side-${side}`}>
-            <Select
-              items={entrantItems}
+          <AdminField key={side} label={t(side === "blue" ? "gameImport.blueSide" : "gameImport.redSide")} htmlFor={`side-${side}`}>
+            <AdminSelectField
+              id={`side-${side}`}
+              options={entrantOptions}
               value={sides[side] !== undefined ? String(sides[side]) : ""}
               onValueChange={(v) => setSides((prev) => ({ ...prev, [side]: Number(v) }))}
-            >
-              <SelectTrigger id={`side-${side}`} className="w-full">
-                <SelectValue placeholder={t("gameImport.chooseEntrant")} />
-              </SelectTrigger>
-              <SelectContent>
-                {preview.entrants.map((e) => (
-                  <SelectItem key={e.id} value={String(e.id)}>
-                    {e.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
+              labels={{ placeholder: t("gameImport.chooseEntrant") }}
+            />
+          </AdminField>
         ))}
-        {preview.suggestionFrom && (
-          <p className="text-xs text-muted-foreground">
-            {t(preview.suggestionFrom === "players" ? "gameImport.suggestedPlayers" : "gameImport.suggestedNames")}
-          </p>
-        )}
       </div>
 
       <div className="flex flex-col gap-2">
-        <div className="text-sm font-semibold">{t("gameImport.playersTitle")}</div>
+        <div className="flex items-center gap-1.5 text-sm font-semibold">
+          {t("gameImport.playersTitle")}
+          {unlinked.length > 0 && <AdminInfoHint>{t("gameImport.unresolvedHint")}</AdminInfoHint>}
+        </div>
         {preview.players.map((p) => (
           <PlayerRow
             key={p.puuid}
@@ -192,7 +188,6 @@ export function GameImportPreview({
             sideLabel={t(p.side === "blue" ? "gameImport.sideBlue" : "gameImport.sideRed")}
           />
         ))}
-        {unlinked.length > 0 && <p className="text-xs text-muted-foreground">{t("gameImport.unresolvedHint")}</p>}
       </div>
 
       <DialogFooter>
@@ -200,6 +195,7 @@ export function GameImportPreview({
           {t("gameImport.back")}
         </Button>
         <Button onClick={handleSave} disabled={!canSave}>
+          {isPending && <Spinner />}
           {isPending ? t("saving") : t("gameImport.saveGame")}
         </Button>
       </DialogFooter>
@@ -231,10 +227,10 @@ function PlayerRow({
   const t = useTranslations("admin.tournaments.matches.games");
   const kda = `${player.kills} / ${player.deaths} / ${player.assists}`;
   const realmLabel = (realm: "live" | "tournament") => t(realm === "live" ? "gameImport.realmLive" : "gameImport.realmTournament");
-  const roleItems: Record<string, string> = { [NO_ROLE]: t("gameImport.roleNone"), ...Object.fromEntries(ROLE_OPTIONS.map((r) => [r, r])) };
+  const roleOptions = [{ value: NO_ROLE, label: t("gameImport.roleNone") }, ...ROLE_OPTIONS.map((r) => ({ value: r as string, label: r as string }))];
 
   return (
-    <div className="grid grid-cols-1 gap-2 rounded-lg border p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-2 rounded-xl border p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="min-w-0 text-sm">
         <div className="flex items-center gap-2">
           <LolSideBadge side={player.side} label={sideLabel} />
@@ -244,21 +240,16 @@ function PlayerRow({
           {player.championName} · {kda}
         </div>
         <div className="mt-1 flex items-center gap-2">
-          <Select items={roleItems} value={role ?? NO_ROLE} onValueChange={(v) => onRoleChange(v === NO_ROLE ? null : (v as string))}>
-            <SelectTrigger className="h-7 w-32 text-xs" aria-label={t("gameImport.roleLabel")}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={NO_ROLE}>{t("gameImport.roleNone")}</SelectItem>
-              {ROLE_OPTIONS.map((r) => (
-                <SelectItem key={r} value={r}>
-                  {r}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <AdminSelectField
+            aria-label={t("gameImport.roleLabel")}
+            className="w-36"
+            searchable={false}
+            options={roleOptions}
+            value={role ?? NO_ROLE}
+            onValueChange={(v) => onRoleChange(v === NO_ROLE ? null : v)}
+          />
           {player.positionRole !== null && player.positionRole !== player.assignedRole && (
-            <span className="text-xs text-amber-500">{t("gameImport.positionRole", { role: player.positionRole })}</span>
+            <span className="text-xs text-warning">{t("gameImport.positionRole", { role: player.positionRole })}</span>
           )}
         </div>
       </div>
@@ -303,7 +294,7 @@ function PlayerRow({
               />
             )}
             {mapping?.mode === "existing" && mapping.person && existingAccounts !== undefined && existingAccounts.length > 0 && (
-              <p className="text-xs text-amber-500">
+              <p className="text-xs text-warning">
                 {t("gameImport.accountNote", {
                   realm: realmLabel(game.realm),
                   platform: game.platform,

@@ -12,6 +12,8 @@ import { getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { requireDashboardAccess } from "@/lib/dashboard-rbac";
 import { getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { IconTile } from "@osthelia/dashboard-ui/components/icon-tile";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 import { AdminOrgList } from "@/components/dashboard/admin-org-list";
 import type { AppLocale } from "@/i18n/routing";
@@ -58,7 +60,7 @@ export default async function DashboardHomePage({ params }: { params: Promise<{ 
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-6">
         <div>
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
 
@@ -66,47 +68,45 @@ export default async function DashboardHomePage({ params }: { params: Promise<{ 
           {access.isAuthorAdmin && (
             <Link
               href="/dashboard/authors"
-              className="flex items-center gap-3 rounded-lg border border-dashed bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              className="flex items-center gap-3 border-dashed rounded-2xl border border-border/60 bg-card p-4 shadow-soft transition-all outline-none hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft-lg focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-0 active:scale-[0.99]"
             >
-              <span className="flex size-10 flex-none items-center justify-center rounded-md bg-muted text-muted-foreground">
-                <UsersRound className="size-5" />
-              </span>
+              <IconTile>
+                <UsersRound />
+              </IconTile>
               <span className="min-w-0 flex-1 truncate font-medium">{t("authorAdminSpace")}</span>
-              <span className="flex-none rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
-                {t("adminBadge")}
-              </span>
+              <Badge variant="warning">{t("adminBadge")}</Badge>
             </Link>
           )}
           {access.isAuthor && (
             <Link
               href="/dashboard/author"
-              className="flex items-center gap-3 rounded-lg border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card p-4 shadow-soft transition-all outline-none hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft-lg focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-0 active:scale-[0.99]"
             >
-              <span className="flex size-10 flex-none items-center justify-center rounded-md bg-muted text-muted-foreground">
-                <Newspaper className="size-5" />
-              </span>
+              <IconTile>
+                <Newspaper />
+              </IconTile>
               <span className="min-w-0 truncate font-medium">{t("authorSpace")}</span>
             </Link>
           )}
           {access.hasApiKey && (
             <Link
               href="/dashboard/api-keys"
-              className="flex items-center gap-3 rounded-lg border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card p-4 shadow-soft transition-all outline-none hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft-lg focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-0 active:scale-[0.99]"
             >
-              <span className="flex size-10 flex-none items-center justify-center rounded-md bg-muted text-muted-foreground">
-                <KeySquare className="size-5" />
-              </span>
+              <IconTile>
+                <KeySquare />
+              </IconTile>
               <span className="min-w-0 truncate font-medium">{t("apiKeySpace")}</span>
             </Link>
           )}
           {access.hasDiscord && (
             <Link
               href="/dashboard/discord"
-              className="flex items-center gap-3 rounded-lg border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md active:scale-[0.99]"
+              className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card p-4 shadow-soft transition-all outline-none hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft-lg focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-0 active:scale-[0.99]"
             >
-              <span className="flex size-10 flex-none items-center justify-center rounded-md bg-muted text-muted-foreground">
-                <Bot className="size-5" />
-              </span>
+              <IconTile>
+                <Bot />
+              </IconTile>
               <span className="min-w-0 truncate font-medium">{t("discordSpace")}</span>
             </Link>
           )}
@@ -114,7 +114,7 @@ export default async function DashboardHomePage({ params }: { params: Promise<{ 
             <Link
               key={m.organizationId}
               href={`/dashboard/${m.organizationId}`}
-              className="flex items-center gap-3 rounded-lg border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card p-4 shadow-soft transition-all outline-none hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft-lg focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-0 active:scale-[0.99]"
             >
               <OrgLogoTile
                 name={m.organizationName}

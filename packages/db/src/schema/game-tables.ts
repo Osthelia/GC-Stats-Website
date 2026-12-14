@@ -419,6 +419,24 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
     (t) => [unique(`${p}_entrant_members_entrant_person_role_unique`).on(t.entrantId, t.personId, t.role)],
   );
 
+  // How an outside source names a team (a pasted announcement, a tournament site), so an import recognises it again.
+  // Many names can point to one team.
+  const teamExternalLinks = pgTable(
+    `${p}_team_external_links` as `${P}_team_external_links`,
+    {
+      id: bigserial("id", { mode: "number" }).primaryKey(),
+      source: text("source").$type<"text" | "challengermode" | "battlefy">().notNull(),
+      // The id of the team on the source when it has one, else its normalized name.
+      externalKey: text("external_key").notNull(),
+      label: text("label").notNull(), // the name as the source writes it
+      teamId: bigint("team_id", { mode: "number" })
+        .notNull()
+        .references(() => teams.id, { onDelete: "cascade" }),
+      createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    },
+    (t) => [unique(`${p}_team_external_links_source_key_unique`).on(t.source, t.externalKey), index(`${p}_team_external_links_team_id_idx`).on(t.teamId)],
+  );
+
   const groupEntries = pgTable(
     `${p}_group_entries` as `${P}_group_entries`,
     {
@@ -962,6 +980,7 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
     stageContainers,
     entrants,
     entrantMembers,
+    teamExternalLinks,
     groupEntries,
     containerStandingsRules,
     matches,
@@ -1673,6 +1692,7 @@ export const valStages = val.stages;
 export const valStageContainers = val.stageContainers;
 export const valEntrants = val.entrants;
 export const valEntrantMembers = val.entrantMembers;
+export const valTeamExternalLinks = val.teamExternalLinks;
 export const valGroupEntries = val.groupEntries;
 export const valContainerStandingsRules = val.containerStandingsRules;
 export const valMatches = val.matches;
@@ -1731,6 +1751,7 @@ export const lolStages = lol.stages;
 export const lolStageContainers = lol.stageContainers;
 export const lolEntrants = lol.entrants;
 export const lolEntrantMembers = lol.entrantMembers;
+export const lolTeamExternalLinks = lol.teamExternalLinks;
 export const lolGroupEntries = lol.groupEntries;
 export const lolContainerStandingsRules = lol.containerStandingsRules;
 export const lolMatches = lol.matches;

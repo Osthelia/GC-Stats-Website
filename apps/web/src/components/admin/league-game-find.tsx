@@ -15,14 +15,15 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Loader2Icon, TriangleAlertIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { DateTimeInput } from "@/components/ui/datetime-input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DialogFooter } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { TriangleAlertIcon } from "lucide-react";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { DialogFooter } from "@osthelia/dashboard-ui/components/dialog";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { DateTimeInput } from "@/components/admin/admin-datetime-input";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { FormattedDate } from "@/components/formatted-date";
 import { useRiotErrorText } from "@/components/admin/use-riot-error-text";
 import { isRiotErrorKind, retryAfterOf, type RiotErrorKind } from "@/lib/riot-errors";
@@ -139,7 +140,7 @@ export function LeagueGameFind({
 
   return (
     <div className="flex flex-col gap-4 py-2">
-      <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-500">
+      <div className="flex items-start gap-2 rounded-xl border border-warning/40 bg-warning/10 p-3 text-xs text-warning">
         <TriangleAlertIcon className="mt-0.5 size-3.5 flex-none" />
         <p>{t("find.relayWarning")}</p>
       </div>
@@ -160,36 +161,30 @@ export function LeagueGameFind({
           )}
           {basis.region.kind === "unsupported" && <p className="text-sm text-destructive">{t("find.regionUnsupported")}</p>}
           {basis.region.kind === "ask" && (
-            <FormField label={t("find.regionLabel")} htmlFor="find-cluster" hint={t("find.regionAsk")}>
-              <Select items={RIOT_CLUSTER_NAMES} value={criteria.cluster ?? ""} onValueChange={(value) => set({ cluster: value as RiotCluster })}>
-                <SelectTrigger id="find-cluster" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {RIOT_CLUSTERS.map((key) => (
-                    <SelectItem key={key} value={key}>
-                      {RIOT_CLUSTER_NAMES[key]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
+            <AdminField label={t("find.regionLabel")} htmlFor="find-cluster" hint={t("find.regionAsk")}>
+              <AdminSelectField
+                id="find-cluster"
+                searchable={false}
+                options={RIOT_CLUSTERS.map((key) => ({ value: key, label: RIOT_CLUSTER_NAMES[key] }))}
+                value={criteria.cluster ?? ""}
+                onValueChange={(value) => set({ cluster: value as RiotCluster })}
+              />
+            </AdminField>
           )}
 
           {!regionUnsupported && (
             <>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                <FormField label={t("find.windowStart")} htmlFor="find-start" required>
+                <AdminField label={t("find.windowStart")} htmlFor="find-start" required hint={basis.scheduledAt ? t("find.windowHint") : t("find.noSchedule")}>
                   <DateTimeInput id="find-start" value={criteria.start} onChange={(start) => set({ start })} />
-                </FormField>
-                <FormField label={t("find.windowEnd")} htmlFor="find-end" required>
+                </AdminField>
+                <AdminField label={t("find.windowEnd")} htmlFor="find-end" required>
                   <DateTimeInput id="find-end" value={criteria.end} onChange={(end) => set({ end })} />
-                </FormField>
+                </AdminField>
               </div>
-              <p className="text-xs text-muted-foreground">{basis.scheduledAt ? t("find.windowHint") : t("find.noSchedule")}</p>
 
               <div className="flex flex-col gap-2">
-                <FormField label={t("find.riotIdLabel")} htmlFor="find-riot-id-0" hint={t("find.riotIdHint")} required={riotIdRequired}>
+                <AdminField label={t("find.riotIdLabel")} htmlFor="find-riot-id-0" hint={t("find.riotIdHint")} required={riotIdRequired}>
                   <div className="flex flex-col gap-2">
                     {criteria.riotIds.map((riotId, index) => (
                       <Input
@@ -202,13 +197,13 @@ export function LeagueGameFind({
                       />
                     ))}
                   </div>
-                </FormField>
+                </AdminField>
                 <div>
                   <Button variant="outline" size="sm" onClick={() => set({ riotIds: [...criteria.riotIds, ""] })}>
                     {t("find.addRiotId")}
                   </Button>
                 </div>
-                {needsRiotId && <p className="text-xs text-amber-500">{t("find.riotIdRequired")}</p>}
+                {needsRiotId && <p className="text-xs text-warning">{t("find.riotIdRequired")}</p>}
               </div>
             </>
           )}
@@ -217,14 +212,14 @@ export function LeagueGameFind({
 
       <div>
         <Button onClick={() => search(criteria)} disabled={!canSearch}>
-          {isSearching ? <Loader2Icon className="animate-spin" /> : null}
+          {isSearching ? <Spinner /> : null}
           {isSearching ? t("find.searching") : t("find.search")}
         </Button>
       </div>
 
       {result && !result.ok && <p className="text-sm text-destructive">{errorText(t, riotText, result.error)}</p>}
       {result?.ok && result.incomplete && (
-        <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-500">
+        <div className="flex items-start gap-2 rounded-xl border border-warning/40 bg-warning/10 p-3 text-xs text-warning">
           <TriangleAlertIcon className="mt-0.5 size-3.5 flex-none" />
           <p>
             {t(result.incomplete.rateLimited ? "find.incompleteRateLimited" : "find.incomplete", {
@@ -298,7 +293,7 @@ function GameRow({
   const nameMatches = otherSide === undefined ? null : game.sides[otherSide].nameMatches;
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border p-3 md:flex-row md:items-center md:justify-between">
+    <div className="flex flex-col gap-2 rounded-xl border p-3 md:flex-row md:items-center md:justify-between">
       <div className="min-w-0 text-sm">
         <div className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
           <FormattedDate date={game.startedAt} mode="datetime" />

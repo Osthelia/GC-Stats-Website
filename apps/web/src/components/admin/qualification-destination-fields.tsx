@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Loader2Icon } from "lucide-react";
 import { Input } from "@osthelia/dashboard-ui/components/input";
-import { FormField } from "@/components/admin/form-field";
+import { AdminField } from "@/components/admin/admin-field";
 import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { TournamentPicker } from "@/components/admin/tournament-picker";
 import { listQualificationDestinationContainers, type QualificationRuleFieldErrors } from "@/actions/admin-bracket-qualifications";
@@ -57,7 +57,7 @@ export function QualificationDestinationFields({
 
   return (
     <>
-      <FormField label={t("fieldDestinationKind")} htmlFor={`${idPrefix}-destination-kind`} required>
+      <AdminField label={t("fieldDestinationKind")} htmlFor={`${idPrefix}-destination-kind`} required>
         <AdminSelectField
           id={`${idPrefix}-destination-kind`}
           searchable={false}
@@ -68,11 +68,11 @@ export function QualificationDestinationFields({
           ]}
           onValueChange={(v) => v && onChange({ destinationKind: v as QualificationDestinationState["destinationKind"] })}
         />
-      </FormField>
+      </AdminField>
 
       {value.destinationKind === "container" ? (
         <>
-          <FormField label={t("fieldDestinationTournament")} htmlFor={`${idPrefix}-destination-tournament`} required error={err("destinationTournamentId")}>
+          <AdminField label={t("fieldDestinationTournament")} htmlFor={`${idPrefix}-destination-tournament`} required error={err("destinationTournamentId")}>
             <TournamentPicker
               id={`${idPrefix}-destination-tournament`}
               value={value.destinationTournament}
@@ -81,9 +81,9 @@ export function QualificationDestinationFields({
               searchPlaceholder={t("fieldDestinationTournamentSearch")}
               noResultsLabel={t("noResultsLabel")}
             />
-          </FormField>
+          </AdminField>
 
-          <FormField label={t("fieldDestinationContainer")} htmlFor={`${idPrefix}-destination-container`} error={err("destinationContainerId")}>
+          <AdminField label={t("fieldDestinationContainer")} htmlFor={`${idPrefix}-destination-container`} error={err("destinationContainerId")}>
             {loading ? (
               <div className="flex h-8 items-center gap-2 text-sm text-muted-foreground">
                 <Loader2Icon className="size-4 animate-spin" />
@@ -104,12 +104,12 @@ export function QualificationDestinationFields({
                 invalid={!!errors.destinationContainerId}
               />
             )}
-          </FormField>
+          </AdminField>
         </>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("fieldPlacement")} htmlFor={`${idPrefix}-placement`} required error={err("placement")}>
+            <AdminField label={t("fieldPlacement")} htmlFor={`${idPrefix}-placement`} required error={err("placement")}>
               <Input
                 id={`${idPrefix}-placement`}
                 type="number"
@@ -118,8 +118,8 @@ export function QualificationDestinationFields({
                 onChange={(e) => onChange({ placement: e.target.value })}
                 aria-invalid={!!errors.placement}
               />
-            </FormField>
-            <FormField label={t("fieldPlacementLabel")} htmlFor={`${idPrefix}-placement-label`} required error={err("placementLabel")}>
+            </AdminField>
+            <AdminField label={t("fieldPlacementLabel")} htmlFor={`${idPrefix}-placement-label`} required error={err("placementLabel")}>
               <Input
                 id={`${idPrefix}-placement-label`}
                 value={value.placementLabel}
@@ -127,10 +127,10 @@ export function QualificationDestinationFields({
                 onChange={(e) => onChange({ placementLabel: e.target.value })}
                 aria-invalid={!!errors.placementLabel}
               />
-            </FormField>
+            </AdminField>
           </div>
 
-          <FormField label={t("fieldPoints")} htmlFor={`${idPrefix}-points`} error={err("points")}>
+          <AdminField label={t("fieldPoints")} htmlFor={`${idPrefix}-points`} error={err("points")}>
             <Input
               id={`${idPrefix}-points`}
               type="number"
@@ -139,10 +139,10 @@ export function QualificationDestinationFields({
               onChange={(e) => onChange({ points: e.target.value })}
               aria-invalid={!!errors.points}
             />
-          </FormField>
+          </AdminField>
 
           <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("fieldCashPrizeAmount")} htmlFor={`${idPrefix}-cash-amount`} error={err("cashPrizeAmount")}>
+            <AdminField label={t("fieldCashPrizeAmount")} htmlFor={`${idPrefix}-cash-amount`} error={err("cashPrizeAmount")}>
               <Input
                 id={`${idPrefix}-cash-amount`}
                 type="number"
@@ -152,8 +152,8 @@ export function QualificationDestinationFields({
                 onChange={(e) => onChange({ cashPrizeAmount: e.target.value })}
                 aria-invalid={!!errors.cashPrizeAmount}
               />
-            </FormField>
-            <FormField label={t("fieldCashPrizeCurrency")} htmlFor={`${idPrefix}-cash-currency`} error={err("cashPrizeCurrency")}>
+            </AdminField>
+            <AdminField label={t("fieldCashPrizeCurrency")} htmlFor={`${idPrefix}-cash-currency`} error={err("cashPrizeCurrency")}>
               <Input
                 id={`${idPrefix}-cash-currency`}
                 maxLength={8}
@@ -162,7 +162,7 @@ export function QualificationDestinationFields({
                 onChange={(e) => onChange({ cashPrizeCurrency: e.target.value })}
                 aria-invalid={!!errors.cashPrizeCurrency}
               />
-            </FormField>
+            </AdminField>
           </div>
         </>
       )}

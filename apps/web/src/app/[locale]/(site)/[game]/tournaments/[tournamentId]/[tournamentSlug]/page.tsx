@@ -17,6 +17,7 @@ import { findOrCreateThreadFor } from "@/lib/forum-threads";
 import { TournamentHeader } from "@/components/tournament/tournament-header";
 import { TournamentOverview } from "@/components/tournament/tournament-overview";
 import { TournamentTeamsPanel } from "@/components/tournament/tournament-teams-panel";
+import { ENTRANT_ROLES } from "@/lib/roster-roles";
 import { RecentMatchesPanel } from "@/components/matches/recent-matches-panel";
 import { ForumThreadPanel } from "@/components/forum/forum-thread-panel";
 import type { Metadata } from "next";
@@ -86,6 +87,7 @@ async function TournamentBody({
         hideRosterLabel={t("hideRoster")}
         noRosterLabel={t("noRoster")}
         emptyLabel={t("noParticipants")}
+        roleLabels={Object.fromEntries(ENTRANT_ROLES.filter((role) => role !== "player").map((role) => [role, t(`rosterRole.${role}`)]))}
       />
     </>
   );

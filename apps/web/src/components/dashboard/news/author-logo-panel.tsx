@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@osthelia/dashboard-ui/components/button";
-import { ImageUploadField } from "@/components/forms/image-upload-field";
+import { AdminImageUploadField } from "@/components/admin/admin-image-upload";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
@@ -118,7 +118,7 @@ export function AuthorLogoPanel({
         pending={isPending}
       >
         <AdminField label={t("logoUploadFileLabel")} htmlFor="author-logo-file" required>
-          <ImageUploadField
+          <AdminImageUploadField
             id="author-logo-file"
             preset="logo"
             file={file}

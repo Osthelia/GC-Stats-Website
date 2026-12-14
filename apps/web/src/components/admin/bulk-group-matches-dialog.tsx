@@ -17,7 +17,7 @@ import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Input } from "@osthelia/dashboard-ui/components/input";
-import { DateTimeInput } from "@/components/ui/datetime-input";
+import { DateTimeInput } from "@/components/admin/admin-datetime-input";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { AdminField } from "@/components/admin/admin-field";
 import { EntrantSelect } from "@/components/admin/entrant-select";

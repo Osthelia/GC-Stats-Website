@@ -6,7 +6,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@osthelia/dashboard-ui/components/skeleton";
 
 // Monitoring aggregates can take a moment over 7 days.
 export default function Loading() {

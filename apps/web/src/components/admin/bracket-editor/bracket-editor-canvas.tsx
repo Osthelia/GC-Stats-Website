@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - bracket-editor-canvas
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -30,10 +30,11 @@ import {
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import type { BracketGraph, MatchNode as EngineMatchNode } from "@osthelia/bracket-engine";
 import { MatchNode, type MatchNodeData } from "@/components/admin/bracket-editor/match-node";
 import { RoundHeaderNode, type RoundHeaderNodeData } from "@/components/admin/bracket-editor/round-header-node";
@@ -566,7 +567,7 @@ function BracketEditorCanvasInner({
 
   return (
     <div className="flex flex-col gap-3">
-      {locked && <p className="rounded-md border bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{t("startedNotice")}</p>}
+      {locked && <p className="rounded-xl border bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{t("startedNotice")}</p>}
 
       {!locked && (
         <GenerateTemplateForm
@@ -578,30 +579,21 @@ function BracketEditorCanvasInner({
 
       <div className="flex items-center gap-2 text-sm">
         <span className="text-muted-foreground">{t("addMatchLabel")}</span>
-        <Select
-          items={Object.fromEntries(initial.graphContainers.map((c) => [String(c.id), c.name]))}
-          value={addContainerId !== null ? String(addContainerId) : undefined}
-          onValueChange={(v) => v && setAddContainerId(Number(v))}
-        >
-          <SelectTrigger className="h-8 w-48 text-sm">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {initial.graphContainers.map((c) => (
-              <SelectItem key={c.id} value={String(c.id)}>
-                {c.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Input type="number" min={1} className="h-8 w-20" value={addRound} onChange={(e) => setAddRound(e.target.value)} />
+        <AdminSelectField
+          aria-label={t("addMatchLabel")}
+          className="w-48"
+          options={initial.graphContainers.map((c) => ({ value: String(c.id), label: c.name }))}
+          value={addContainerId !== null ? String(addContainerId) : ""}
+          onValueChange={(v) => setAddContainerId(Number(v))}
+        />
+        <Input type="number" min={1} className="w-20" value={addRound} onChange={(e) => setAddRound(e.target.value)} />
         <Button variant="outline" size="sm" onClick={addMatch}>
           {t("addMatchButton")}
         </Button>
         <span className="text-xs text-muted-foreground">{t("addMatchTbdHint")}</span>
       </div>
 
-      <div className="gcs-flow-canvas h-[600px] rounded-md border">
+      <div className="gcs-flow-canvas h-[600px] overflow-hidden rounded-2xl border bg-card">
         <style>{CONTROLS_DARK_STYLE}</style>
         <ReactFlow<CanvasNode>
           nodes={displayNodes}
@@ -625,13 +617,14 @@ function BracketEditorCanvasInner({
 
       <div className="flex items-center gap-3">
         <Button onClick={handleSave} disabled={isSaving || !validation.valid}>
+          {isSaving && <Spinner />}
           {isSaving ? t("saving") : t("saveButton")}
         </Button>
         {!validation.valid && <span className="text-sm text-destructive">{t("validationErrors", { count: validation.errors.length })}</span>}
-        {validation.valid && <span className="text-sm text-emerald-600">{t("validationOk")}</span>}
+        {validation.valid && <span className="text-sm text-success">{t("validationOk")}</span>}
       </div>
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={pendingDeleteNodeId !== null}
         onOpenChange={(open) => !open && setPendingDeleteNodeId(null)}
         title={t("deleteMatchTitle")}
@@ -639,6 +632,7 @@ function BracketEditorCanvasInner({
         confirmLabel={t("deleteMatchConfirmButton")}
         cancelLabel={t("cancel")}
         onConfirm={() => pendingDeleteNodeId && deleteNode(pendingDeleteNodeId)}
+        destructive
       />
     </div>
   );

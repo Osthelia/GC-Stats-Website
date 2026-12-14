@@ -17,6 +17,7 @@ import { useTranslations } from "next-intl";
 import { CheckIcon, XIcon } from "lucide-react";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
 import { RequiredMark } from "@/components/admin/required-mark";
 import type { MatchConfidence } from "@/lib/liquipedia-team-match";
 import { cn } from "@/lib/utils";
@@ -64,35 +65,35 @@ export function LiquipediaMappingTable({
   const t = useTranslations("admin.tournaments.liquipedia");
 
   return (
-    <div className="overflow-x-auto rounded-xl border">
-      <table className="w-full text-sm">
-        <thead className="bg-muted/40 text-left text-xs text-muted-foreground">
-          <tr>
-            <th className="w-10 px-3 py-2" />
-            <th className="px-3 py-2 font-medium">{labelColumn}</th>
-            <th className="px-3 py-2 font-medium">
+    <div className="overflow-hidden rounded-xl border">
+      <Table>
+        <TableHeader className="bg-muted/40">
+          <TableRow>
+            <TableHead className="h-9 w-10 px-3" />
+            <TableHead className="h-9 px-3">{labelColumn}</TableHead>
+            <TableHead className="h-9 px-3">
               {nameColumn ?? t("columnName")}
               <RequiredMark />
-            </th>
-            <th className="px-3 py-2 font-medium">{t("columnConfidence")}</th>
-          </tr>
-        </thead>
-        <tbody>
+            </TableHead>
+            <TableHead className="h-9 px-3">{t("columnConfidence")}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {items.map((item) => {
             const row = rows[item.id]!;
             const error = rowErrors[item.id];
             return (
-              <tr
+              <TableRow
                 key={item.id}
                 onClick={() => onToggle(item.id)}
                 aria-selected={row.checked}
                 className={cn(
-                  "border-t transition-colors select-none active:brightness-125",
+                  "select-none active:brightness-125",
                   canManage && "cursor-pointer",
                   row.checked ? "bg-success/10 hover:bg-success/15" : "bg-destructive/10 hover:bg-destructive/15",
                 )}
               >
-                <td className="px-3 py-2 align-top">
+                <TableCell className="px-3 py-2 align-top whitespace-normal">
                   <span
                     className={cn(
                       "mt-1.5 flex size-4 items-center justify-center rounded border",
@@ -102,8 +103,8 @@ export function LiquipediaMappingTable({
                   >
                     {row.checked ? <CheckIcon className="size-3" /> : <XIcon className="size-3" />}
                   </span>
-                </td>
-                <td className="px-3 py-2 align-top">
+                </TableCell>
+                <TableCell className="px-3 py-2 align-top whitespace-normal">
                   <div className="mt-1 flex items-center gap-2 font-medium">
                     {item.label}
                     {item.badge && (
@@ -116,8 +117,8 @@ export function LiquipediaMappingTable({
                   {item.currentName && row.confidence === "linked" && row.name !== item.currentName && (
                     <div className="text-xs text-muted-foreground">{t("currentName", { name: item.currentName })}</div>
                   )}
-                </td>
-                <td className="px-3 py-2 align-top" onClick={(e) => e.stopPropagation()}>
+                </TableCell>
+                <TableCell className="px-3 py-2 align-top whitespace-normal" onClick={(e) => e.stopPropagation()}>
                   <LiquipediaNameInput
                     value={row.name}
                     suggestions={suggestions}
@@ -131,18 +132,18 @@ export function LiquipediaMappingTable({
                       {errorText(error)}
                     </p>
                   )}
-                </td>
-                <td className="px-3 py-2 align-top">
+                </TableCell>
+                <TableCell className="px-3 py-2 align-top whitespace-normal">
                   <Badge variant={CONFIDENCE_VARIANT[row.confidence]} className="mt-1">
                     {t(`confidence.${row.confidence}`)}
                     {row.score !== null && row.confidence !== "exact" ? ` ${row.score}%` : row.confidence === "exact" ? " 100%" : ""}
                   </Badge>
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             );
           })}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
   );
 }

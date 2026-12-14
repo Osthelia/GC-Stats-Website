@@ -15,7 +15,7 @@ import { useRouter } from "@/i18n/navigation";
 import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
 import { Segmented } from "@osthelia/dashboard-ui/components/segmented";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
-import { DateTimeInput } from "@/components/ui/datetime-input";
+import { DateTimeInput } from "@/components/admin/admin-datetime-input";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { AdminRemoteSelect } from "@/components/admin/admin-remote-select";

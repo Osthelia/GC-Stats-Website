@@ -187,7 +187,7 @@ export function LogoChangeSection({
       ) : (
         <div className="flex flex-col gap-2 border-t border-neutral-800 pt-4">
           <span className="text-[13px] font-medium text-neutral-300">{t("addNew")}</span>
-          <ImageUploadField id="logo-change-file" preset="logo" variant="public" file={newFile} onChange={(file) => handleFile(file)} />
+          <ImageUploadField id="logo-change-file" preset="logo" file={newFile} onChange={(file) => handleFile(file)} />
           <div className="flex flex-wrap items-center gap-2">
             <PublicSelect
               value={newTheme}

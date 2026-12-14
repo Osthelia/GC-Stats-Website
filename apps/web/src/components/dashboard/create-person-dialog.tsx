@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - create-person-dialog
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -11,10 +11,10 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { CountrySelect } from "@/components/admin/country-select";
 import { createPersonForOrganization, type CreatePersonFieldErrors } from "@/actions/dashboard-organizations";
 import { useGame } from "@/lib/use-game";
@@ -57,46 +57,34 @@ export function CreatePersonDialog({ organizationId, onCreated }: { organization
       <Button type="button" variant="outline" size="sm" onClick={() => setOpen(true)}>
         {t("createPersonButton")}
       </Button>
-      <Dialog
+      <AdminFormDialog
         open={open}
         onOpenChange={(next) => {
           setOpen(next);
           if (!next) reset();
         }}
+        title={t("createPersonTitle")}
+        description={t("createPersonDescription")}
+        submitLabel={t("createPersonSubmit")}
+        cancelLabel={t("createPersonCancel")}
+        onSubmit={handleSubmit}
+        pending={isPending}
       >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("createPersonTitle")}</DialogTitle>
-            <DialogDescription>{t("createPersonDescription")}</DialogDescription>
-          </DialogHeader>
+        <AdminField label={t("createPersonHandleLabel")} htmlFor="create-person-handle" required error={err("handle")}>
+          <Input id="create-person-handle" value={handle} onChange={(e) => setHandle(e.target.value)} aria-invalid={!!fieldErrors.handle} />
+        </AdminField>
 
-          <div className="flex flex-col gap-4 py-2">
-            <FormField label={t("createPersonHandleLabel")} htmlFor="create-person-handle" required error={err("handle")}>
-              <Input id="create-person-handle" value={handle} onChange={(e) => setHandle(e.target.value)} aria-invalid={!!fieldErrors.handle} />
-            </FormField>
-
-            <FormField label={t("createPersonCountryLabel")} htmlFor="create-person-country" error={err("countryCode")}>
-              <CountrySelect
-                id="create-person-country"
-                value={countryCode}
-                onChange={setCountryCode}
-                placeholder={t("createPersonCountryPlaceholder")}
-                clearLabel={t("createPersonCountryClear")}
-                invalid={!!fieldErrors.countryCode}
-              />
-            </FormField>
-          </div>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
-              {t("createPersonCancel")}
-            </Button>
-            <Button onClick={handleSubmit} disabled={isPending}>
-              {t("createPersonSubmit")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        <AdminField label={t("createPersonCountryLabel")} htmlFor="create-person-country" error={err("countryCode")}>
+          <CountrySelect
+            id="create-person-country"
+            value={countryCode}
+            onChange={setCountryCode}
+            placeholder={t("createPersonCountryPlaceholder")}
+            clearLabel={t("createPersonCountryClear")}
+            invalid={!!fieldErrors.countryCode}
+          />
+        </AdminField>
+      </AdminFormDialog>
     </>
   );
 }
