@@ -15,13 +15,12 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Loader2Icon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { RequiredMark } from "@/components/admin/required-mark";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { AdminField } from "@/components/admin/admin-field";
 import { LiquipediaImportFetchResults } from "@/components/admin/liquipedia-import-fetch-results";
 import { importMatchWikicode, type ImportMapFetch } from "@/actions/admin-matches";
 import { importLeagueMatchWikicode } from "@/actions/admin-lol-games";
@@ -116,11 +115,7 @@ function ImportForm({ tournamentId, match, onClose }: { tournamentId: number; ma
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{pageCopy("dialogDescription")}</DialogDescription>
       </DialogHeader>
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="liquipedia-match-wikicode">
-          {tPage("wikicodeLabel")}
-          <RequiredMark />
-        </Label>
+      <AdminField label={tPage("wikicodeLabel")} htmlFor="liquipedia-match-wikicode" required error={error}>
         <Textarea
           id="liquipedia-match-wikicode"
           rows={10}
@@ -131,18 +126,13 @@ function ImportForm({ tournamentId, match, onClose }: { tournamentId: number; ma
           aria-invalid={!!error}
           disabled={isPending}
         />
-        {error && (
-          <p role="alert" className="text-xs text-destructive">
-            {error}
-          </p>
-        )}
         {isPending && (
           <p className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Loader2Icon className="size-3.5 animate-spin" />
+            <Spinner className="size-3.5" />
             {pageCopy("importingHint")}
           </p>
         )}
-      </div>
+      </AdminField>
       <DialogFooter>
         <Button variant="outline" onClick={onClose} disabled={isPending}>
           {tPage("close")}

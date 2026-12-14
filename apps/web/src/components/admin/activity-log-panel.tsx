@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - activity-log-panel
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -12,29 +12,27 @@ import { Fragment, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { AdminTableCard } from "@/components/admin/admin-table-card";
+import type { AdminListFilterDef } from "@/components/admin/admin-list-toolbar";
 import { cn } from "@/lib/utils";
 import type { AdminActivityLogRow } from "@/lib/admin-activity-log";
 import { FormattedDate } from "@/components/formatted-date";
 
-const EVENT_STYLES: Record<string, string> = {
-  created: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
-  updated: "border-sky-400/20 bg-sky-400/10 text-sky-300",
-  deleted: "border-destructive/20 bg-destructive/10 text-destructive",
-  login: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
-  login_failed: "border-destructive/20 bg-destructive/10 text-destructive",
-  logout: "border-border bg-muted text-muted-foreground",
+const EVENT_VARIANTS: Record<string, "success" | "info" | "destructive" | "secondary"> = {
+  created: "success",
+  updated: "info",
+  deleted: "destructive",
+  login: "success",
+  login_failed: "destructive",
+  logout: "secondary",
 };
 
 function EventBadge({ event }: { event: string | null }) {
   const t = useTranslations("admin.activityLog");
   if (!event) return <span className="text-sm text-muted-foreground">–</span>;
-  return (
-    <Badge variant="outline" className={cn(EVENT_STYLES[event] ?? "border-border bg-muted text-muted-foreground")}>
-      {t.has(`event.${event}`) ? t(`event.${event}`) : event}
-    </Badge>
-  );
+  return <Badge variant={EVENT_VARIANTS[event] ?? "secondary"}>{t.has(`event.${event}`) ? t(`event.${event}`) : event}</Badge>;
 }
 
 function hasDetails(row: AdminActivityLogRow): boolean {
@@ -43,7 +41,16 @@ function hasDetails(row: AdminActivityLogRow): boolean {
   return hasProps || hasChanges;
 }
 
-export function ActivityLogPanel({ rows }: { rows: AdminActivityLogRow[] }) {
+/** Table of the activity log: search and filters in the card header, expandable rows, pager in the footer. */
+export function ActivityLogPanel({
+  rows,
+  pagination,
+  search,
+}: {
+  rows: AdminActivityLogRow[];
+  pagination: { page: number; totalPages: number; total: number; pathname: string; query: Record<string, string> };
+  search: { placeholder: string; value: string; filters?: AdminListFilterDef[] };
+}) {
   const t = useTranslations("admin.activityLog");
   const [expanded, setExpanded] = useState<Set<number>>(new Set());
 
@@ -57,10 +64,10 @@ export function ActivityLogPanel({ rows }: { rows: AdminActivityLogRow[] }) {
   }
 
   return (
-    <div className="overflow-x-auto rounded-md border">
+    <AdminTableCard search={{ searchPlaceholder: search.placeholder, searchValue: search.value, filters: search.filters, query: {} }} pager={pagination}>
       <Table>
         <TableHeader>
-          <TableRow>
+          <TableRow className="bg-muted/40 hover:bg-muted/40">
             <TableHead className="w-8" />
             <TableHead>{t("columnDescription")}</TableHead>
             <TableHead>{t("columnSubject")}</TableHead>
@@ -71,8 +78,8 @@ export function ActivityLogPanel({ rows }: { rows: AdminActivityLogRow[] }) {
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
-            <TableRow>
-              <TableCell colSpan={6} className="py-8 text-center text-sm text-muted-foreground">
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">
                 {t("empty")}
               </TableCell>
             </TableRow>
@@ -99,7 +106,11 @@ export function ActivityLogPanel({ rows }: { rows: AdminActivityLogRow[] }) {
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
                     {row.actorUserId ? (
-                      <Link href={`/admin/users/${row.actorUserId}`} className="text-primary hover:underline" onClick={(e) => e.stopPropagation()}>
+                      <Link
+                        href={`/admin/users/${row.actorUserId}`}
+                        className="text-primary underline-offset-4 hover:underline focus-visible:underline"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         {row.actorUsername ?? t("viewCauser")}
                       </Link>
                     ) : row.causerType ? (
@@ -140,6 +151,6 @@ export function ActivityLogPanel({ rows }: { rows: AdminActivityLogRow[] }) {
           })}
         </TableBody>
       </Table>
-    </div>
+    </AdminTableCard>
   );
 }

@@ -12,15 +12,16 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { UserPicker } from "@/components/admin/user-picker";
 import { linkUserToPlayer, unlinkUserFromPlayer } from "@/actions/admin-players";
 import type { AdminLinkedUser } from "@/lib/admin-players";
 import { useGame } from "@/lib/use-game";
 
-export function PlayerLinkedAccountCard({ playerId, linkedUser }: { playerId: number; linkedUser: AdminLinkedUser | null }) {
+export function PlayerLinkedAccountCard({ playerId, linkedUser, canEdit }: { playerId: number; linkedUser: AdminLinkedUser | null; canEdit: boolean }) {
   const game = useGame();
   const t = useTranslations("admin.players.edit");
   const router = useRouter();
@@ -39,71 +40,75 @@ export function PlayerLinkedAccountCard({ playerId, linkedUser }: { playerId: nu
         return;
       }
       setPicked(null);
-      toast.success(t("linkedAccountLink"));
+      toast.success(t("linkedAccountLinked"));
       router.refresh();
     });
   }
 
-  function handleUnlink() {
-    if (!linkedUser) return;
-    setUnlinkConfirmOpen(true);
-  }
-
   function confirmUnlink() {
-    setUnlinkConfirmOpen(false);
     startTransition(async () => {
       const result = await unlinkUserFromPlayer(game, playerId);
+      setUnlinkConfirmOpen(false);
       if (!result.ok) {
         toast.error(t(`error.${result.error}` as "error.invalid"));
         return;
       }
-      toast.success(t("linkedAccountUnlink"));
+      toast.success(t("linkedAccountUnlinked"));
       router.refresh();
     });
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("sectionLinkedAccount")}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        {linkedUser ? (
-          <div className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2">
-            <div className="flex flex-col">
-              <span className="font-medium">{linkedUser.username ?? "—"}</span>
-              {linkedUser.email && <span className="text-xs text-muted-foreground">{linkedUser.email}</span>}
-            </div>
-            <Button variant="ghost" size="sm" disabled={isPending} onClick={handleUnlink} className="text-destructive hover:text-destructive">
+    <AdminSectionCard title={t("sectionLinkedAccount")} contentClassName="flex flex-col gap-3">
+      {linkedUser ? (
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-border/60 px-3 py-2">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-medium">{linkedUser.username ?? "-"}</span>
+            {linkedUser.email && <span className="truncate text-xs text-muted-foreground">{linkedUser.email}</span>}
+          </div>
+          {canEdit && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isPending}
+              onClick={() => setUnlinkConfirmOpen(true)}
+              className="text-destructive hover:text-destructive"
+            >
               {t("linkedAccountUnlink")}
             </Button>
-          </div>
-        ) : (
-          <>
-            <p className="text-sm text-muted-foreground">{t("linkedAccountNone")}</p>
+          )}
+        </div>
+      ) : (
+        <>
+          <p className="text-sm text-muted-foreground">{t("linkedAccountNone")}</p>
+          {canEdit && (
             <div className="flex items-center gap-2">
-              <UserPicker
-                value={picked}
-                onChange={setPicked}
-                placeholder={t("linkedAccountPlaceholder")}
-                searchPlaceholder={t("linkedAccountSearchPlaceholder")}
-                noResultsLabel={t("linkedAccountNoResults")}
-              />
-              <Button variant="outline" size="sm" disabled={isPending || !picked} onClick={handleLink}>
+              <div className="min-w-0 flex-1">
+                <UserPicker
+                  value={picked}
+                  onChange={setPicked}
+                  placeholder={t("linkedAccountPlaceholder")}
+                  searchPlaceholder={t("linkedAccountSearchPlaceholder")}
+                  noResultsLabel={t("linkedAccountNoResults")}
+                />
+              </div>
+              <Button type="button" variant="outline" disabled={isPending || !picked} onClick={handleLink}>
+                {isPending && <Spinner />}
                 {t("linkedAccountLink")}
               </Button>
             </div>
-            {error && (
-              <p role="alert" className="text-xs text-destructive">
-                {error}
-              </p>
-            )}
-          </>
-        )}
-      </CardContent>
+          )}
+          {error && (
+            <p role="alert" className="text-xs text-destructive">
+              {error}
+            </p>
+          )}
+        </>
+      )}
 
       {linkedUser && (
-        <ConfirmDialog
+        <AdminConfirmDialog
           open={unlinkConfirmOpen}
           onOpenChange={setUnlinkConfirmOpen}
           title={t("confirmTitle")}
@@ -111,9 +116,10 @@ export function PlayerLinkedAccountCard({ playerId, linkedUser }: { playerId: nu
           confirmLabel={t("linkedAccountUnlink")}
           cancelLabel={t("cancel")}
           onConfirm={confirmUnlink}
-          isPending={isPending}
+          pending={isPending}
+          destructive
         />
       )}
-    </Card>
+    </AdminSectionCard>
   );
 }

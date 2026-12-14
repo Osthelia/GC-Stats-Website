@@ -14,6 +14,7 @@
 import { useState } from "react";
 import { useLocale } from "next-intl";
 import { Input } from "@/components/ui/input";
+import { DateTimeLocalInput } from "@osthelia/dashboard-ui/components/date-input";
 import { useDisplayTimezone } from "@/lib/site-settings";
 import { isoToZonedInput, timezoneLabel, zonedInputToIso } from "@/lib/datetime-local";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,7 @@ export function DateTimeInput({
   value,
   onChange,
   showTimezone = true,
+  legacy = false,
   className,
   ...props
 }: Omit<React.ComponentProps<"input">, "type" | "value" | "onChange"> & {
@@ -29,6 +31,8 @@ export function DateTimeInput({
   value: string | null;
   onChange: (iso: string | null) => void;
   showTimezone?: boolean;
+  /** Pre dashboard v2 input look (screens not migrated yet). */
+  legacy?: boolean;
 }) {
   const locale = useLocale();
   const timeZone = useDisplayTimezone();
@@ -48,14 +52,11 @@ export function DateTimeInput({
     onChange(iso);
   }
 
-  const input = (
-    <Input
-      type="datetime-local"
-      value={text}
-      onChange={(e) => handleChange(e.target.value)}
-      className={cn(showTimezone ? "flex-1" : undefined, className)}
-      {...props}
-    />
+  const inputClassName = cn(showTimezone ? "flex-1" : undefined, className);
+  const input = legacy ? (
+    <Input type="datetime-local" value={text} onChange={(e) => handleChange(e.target.value)} className={inputClassName} {...props} />
+  ) : (
+    <DateTimeLocalInput value={text} onChange={handleChange} className={inputClassName} {...props} />
   );
   if (!showTimezone) return input;
 

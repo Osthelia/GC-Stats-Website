@@ -127,9 +127,9 @@ function RequestRow({ row, canManage }: { row: TeamRequestRow; canManage: boolea
 export function TeamRequestsTable({ rows, canManage }: { rows: TeamRequestRow[]; canManage: boolean }) {
   const t = useTranslations("admin.teamRequests.table");
 
-  if (rows.length === 0) return <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">{t("empty")}</p>;
+  if (rows.length === 0) return <p className="p-6 text-center text-sm text-muted-foreground">{t("empty")}</p>;
   return (
-    <ul className="divide-y rounded-lg border">
+    <ul className="divide-y">
       {rows.map((row) => (
         <RequestRow key={row.id} row={row} canManage={canManage} />
       ))}

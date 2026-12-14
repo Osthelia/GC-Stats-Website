@@ -8,7 +8,7 @@
 
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { listAboutSections, listAboutProjects, type AboutProjectType } from "@/lib/admin-about";
+import { listAboutProjects, type AboutProjectType } from "@/lib/admin-about";
 import { getAboutTeam, type AboutTeamMember } from "@/lib/about-data";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 import { LinkedText } from "@/components/site/linked-text";
@@ -17,6 +17,9 @@ import type { AppLocale } from "@/i18n/routing";
 import { staticTitleMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = staticTitleMetadata("aboutPage.title");
+
+/** Static page sections, their texts live in the `aboutPage.sections.<key>` messages. */
+const ABOUT_SECTION_KEYS = ["why", "branding"] as const;
 
 const SOCIAL_ICONS: Record<string, (props: { className?: string }) => React.ReactNode> = {
   twitter: XIcon,
@@ -74,13 +77,7 @@ function groupTeamByCategory(team: AboutTeamMember[]): [TeamCategory, AboutTeamM
 }
 
 export default async function AboutPage() {
-  const [t, locale, sections, projects, team] = await Promise.all([
-    getTranslations("aboutPage"),
-    getLocale(),
-    listAboutSections(),
-    listAboutProjects(),
-    getAboutTeam(),
-  ]);
+  const [t, locale, projects, team] = await Promise.all([getTranslations("aboutPage"), getLocale(), listAboutProjects(), getAboutTeam()]);
 
   const activeProjects = projects.filter((p) => p.isActive);
 
@@ -90,21 +87,16 @@ export default async function AboutPage() {
         <h1 className="text-3xl font-black tracking-tight text-neutral-50 uppercase sm:text-4xl">{t("title")}</h1>
       </div>
 
-      {sections.map((section) => {
-        const title = localized(section.title, locale as AppLocale);
-        const content = localized(section.content, locale as AppLocale);
-        if (!title && !content) return null;
-        return (
-          <section key={section.id} className="space-y-3">
-            <div className="border-b border-neutral-800 pb-2">
-              <h2 className="text-xs font-bold tracking-[0.2em] text-neutral-200 uppercase">{title}</h2>
-            </div>
-            <p className="text-sm leading-relaxed whitespace-pre-line text-neutral-400">
-              <LinkedText text={content} />
-            </p>
-          </section>
-        );
-      })}
+      {ABOUT_SECTION_KEYS.map((key) => (
+        <section key={key} className="space-y-3">
+          <div className="border-b border-neutral-800 pb-2">
+            <h2 className="text-xs font-bold tracking-[0.2em] text-neutral-200 uppercase">{t(`sections.${key}.title`)}</h2>
+          </div>
+          <p className="text-sm leading-relaxed whitespace-pre-line text-neutral-400">
+            <LinkedText text={t(`sections.${key}.content`)} />
+          </p>
+        </section>
+      ))}
 
       {team.length > 0 && (
         <section className="space-y-8">

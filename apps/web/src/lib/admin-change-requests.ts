@@ -12,7 +12,7 @@
 
 import { and, asc, desc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { users, sharedPeople as people, gameTables } from "@gc-stats/db";
+import { users, accounts, sharedPeople as people, gameTables } from "@gc-stats/db";
 import { logoUrl } from "@gc-stats/storage";
 import { typoVariants } from "@/lib/search-typo";
 import { foldedIlike } from "@/lib/db-search";
@@ -243,6 +243,8 @@ export type AdminChangeRequestItem = {
   display: { personName?: string; teamName?: string; logoPreviewUrl?: string | null; username?: string };
 };
 
+export type RequesterNetwork = { provider: string; accountId: string; username: string | null };
+
 export type AdminChangeRequestDetail = {
   id: number;
   subjectType: ChangeRequestSubjectType;
@@ -251,6 +253,13 @@ export type AdminChangeRequestDetail = {
   requestedByUsername: string | null;
   /** Player profile linked to the requester's account, null when there is none (or no requester). */
   requesterPlayer: { personId: number; handle: string; matchesSubject: boolean } | null;
+  requesterUserId: string | null;
+  /** Networks of the requester's account (sign in providers), empty without requester. */
+  requesterNetworks: RequesterNetwork[];
+  /** Socials of the edited profile (person subjects only), empty for a team. */
+  subjectSocials: Record<string, string>;
+  /** Whether the edited profile is linked to an account, and which one. */
+  subjectLink: { state: "none" } | { state: "requester" } | { state: "other"; username: string | null };
   reason: string | null;
   status: ChangeRequestStatus;
   createdAt: string;
@@ -298,6 +307,30 @@ export async function getAdminChangeRequestDetail(game: GameSlug, id: number): P
   if (!row) return null;
 
   const requesterPlayer = await getRequesterPlayer(game, row.requestedBy, row.subjectType === "team" ? "team" : "person", row.subjectId);
+
+  const requesterNetworks: RequesterNetwork[] = row.requestedBy
+    ? (
+        await db
+          .select({ provider: accounts.provider, accountId: accounts.providerAccountId, username: accounts.providerUsername })
+          .from(accounts)
+          .where(eq(accounts.userId, row.requestedBy))
+      ).sort((a, b) => a.provider.localeCompare(b.provider))
+    : [];
+
+  let subjectSocials: Record<string, string> = {};
+  let subjectLink: AdminChangeRequestDetail["subjectLink"] = { state: "none" };
+  if (row.subjectType === "person") {
+    const [subject] = await db
+      .select({ socials: people.socials, userId: people.userId, linkedUsername: users.username })
+      .from(people)
+      .leftJoin(users, eq(users.id, people.userId))
+      .where(eq(people.id, row.subjectId))
+      .limit(1);
+    if (subject) {
+      subjectSocials = (subject.socials as Record<string, string>) ?? {};
+      if (subject.userId) subjectLink = subject.userId === row.requestedBy ? { state: "requester" } : { state: "other", username: subject.linkedUsername };
+    }
+  }
 
   const resolvedByAlias = users;
   const items = await db
@@ -370,6 +403,10 @@ export async function getAdminChangeRequestDetail(game: GameSlug, id: number): P
     subjectLabel: label,
     requestedByUsername: row.requestedByUsername,
     requesterPlayer,
+    requesterUserId: row.requestedBy,
+    requesterNetworks,
+    subjectSocials,
+    subjectLink,
     reason: row.reason,
     status: row.status as ChangeRequestStatus,
     createdAt: row.createdAt.toISOString(),

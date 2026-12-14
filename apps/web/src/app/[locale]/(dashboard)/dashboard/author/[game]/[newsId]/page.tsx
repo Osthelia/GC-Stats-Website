@@ -11,7 +11,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { requireAuthorAccess } from "@/lib/dashboard-rbac";
 import { getDashboardNewsArticle, findMyAuthorId, listDashboardNewsMessages } from "@/lib/dashboard-news-data";
-import { listActiveNewsLanguages } from "@/lib/news-languages";
+import { listSiteLanguages } from "@/lib/news-languages";
 import { parseEntityId } from "@/lib/entity-id";
 import type { AppLocale } from "@/i18n/routing";
 import { NewsEditorForm } from "@/components/dashboard/news/news-editor-form";
@@ -33,7 +33,7 @@ export default async function DashboardAuthorEditNewsPage({ params }: { params: 
   const authorId = await findMyAuthorId(userId);
   if (authorId === null) notFound();
 
-  const [article, languages] = await Promise.all([getDashboardNewsArticle(game, { authorId }, articleId), listActiveNewsLanguages()]);
+  const [article, languages] = await Promise.all([getDashboardNewsArticle(game, { authorId }, articleId), listSiteLanguages()]);
   if (!article) notFound();
 
   const messages = await listDashboardNewsMessages(game, article.id);

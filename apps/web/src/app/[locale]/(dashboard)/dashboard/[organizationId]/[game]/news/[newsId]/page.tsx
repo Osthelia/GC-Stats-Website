@@ -12,7 +12,7 @@ import { getTranslations } from "next-intl/server";
 import { ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 import { requireDashboardOrgPermission, hasOrgPermission } from "@/lib/dashboard-rbac";
 import { getDashboardNewsArticle, listDashboardNewsMessages } from "@/lib/dashboard-news-data";
-import { listActiveNewsLanguages } from "@/lib/news-languages";
+import { listSiteLanguages } from "@/lib/news-languages";
 import { parseEntityId } from "@/lib/entity-id";
 import { redirect } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -43,7 +43,7 @@ export default async function DashboardOrganizationEditNewsPage({
   const canPublish = hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.newsPublish);
   const canDelete = hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.newsDelete);
 
-  const [article, languages] = await Promise.all([getDashboardNewsArticle(game, { organizationId: id }, articleId), listActiveNewsLanguages()]);
+  const [article, languages] = await Promise.all([getDashboardNewsArticle(game, { organizationId: id }, articleId), listSiteLanguages()]);
   if (!article) notFound();
 
   if (!canEdit && !canEditPublished && !canReview && !canPublish) {

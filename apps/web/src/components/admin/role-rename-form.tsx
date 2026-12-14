@@ -12,10 +12,11 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { AdminField } from "@/components/admin/admin-field";
 import { renameRole } from "@/actions/admin-roles";
 
 export function RoleRenameForm({ roleId, initialName }: { roleId: number; initialName: string }) {
@@ -39,20 +40,16 @@ export function RoleRenameForm({ roleId, initialName }: { roleId: number; initia
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("sectionName")}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        <FormField label={t("fieldName")} htmlFor="role-name" required error={error ? t(`error.${error}`) : undefined}>
-          <Input id="role-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!error} />
-        </FormField>
-        <div>
-          <Button size="sm" onClick={handleSave} disabled={isPending || !name.trim() || name.trim() === initialName}>
-            {t("save")}
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+    <AdminSectionCard title={t("sectionName")} contentClassName="flex flex-col gap-3">
+      <AdminField label={t("fieldName")} htmlFor="role-name" required error={error ? t(`error.${error}`) : undefined}>
+        <Input id="role-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!error} />
+      </AdminField>
+      <div>
+        <Button size="sm" onClick={handleSave} disabled={isPending || !name.trim() || name.trim() === initialName}>
+          {isPending && <Spinner />}
+          {t("save")}
+        </Button>
+      </div>
+    </AdminSectionCard>
   );
 }

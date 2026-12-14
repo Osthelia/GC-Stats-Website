@@ -9,7 +9,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
 import { EmotesPanel } from "@/components/admin/emotes-panel";
 import { listAdminEmotes, listEmoteSources, EMOTES_PAGE_SIZE, type EmoteSort, type EmoteStatusFilter, type SortDirection } from "@/lib/admin-emotes";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
@@ -49,27 +48,9 @@ export default async function AdminEmotesPage({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
-
-      <AdminSearchSortBar
-        searchPlaceholder={t("searchPlaceholder")}
-        searchSubmitLabel={t("searchSubmit")}
-        searchValue={q}
-        sort={sort}
-        direction={direction}
-        activeWithinValue=""
-        activeWithinLabel=""
-        activeWithinOptions={[]}
-        statusValue={status}
-        statusLabel={t("statusLabel")}
-        statusOptions={[
-          { value: "", label: t("statusAny") },
-          { value: "active", label: t("statusActive") },
-          { value: "inactive", label: t("statusInactive") },
-        ]}
-      />
 
       <EmotesPanel
         emotes={rows}
@@ -77,6 +58,22 @@ export default async function AdminEmotesPage({
         sortable={{ pathname: "/admin/emotes", sort, direction, query: { q, status, sort, direction } }}
         pagination={{ page, totalPages, total }}
         existingSources={existingSources}
+        search={{
+          placeholder: t("searchPlaceholder"),
+          value: q,
+          filters: [
+            {
+              key: "status",
+              value: status,
+              label: t("statusLabel"),
+              options: [
+                { value: "", label: t("statusAny") },
+                { value: "active", label: t("statusActive") },
+                { value: "inactive", label: t("statusInactive") },
+              ],
+            },
+          ],
+        }}
       />
     </div>
   );

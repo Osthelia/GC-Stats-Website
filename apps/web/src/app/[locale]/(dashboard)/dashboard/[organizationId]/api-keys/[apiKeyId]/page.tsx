@@ -11,10 +11,10 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft, Activity, Clock, Gauge, TrendingUp, Webhook } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card, CardContent, CardHeader, CardTitle, StatCard } from "@osthelia/dashboard-ui/components/card";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { ActiveStatusBadge } from "@/components/admin/active-status-badge";
-import { DashboardStatCard } from "@/components/dashboard/dashboard-stat-card";
 import { ApiKeyDailyChart } from "@/components/dashboard/api-key-daily-chart";
 import { ApiKeyEndpointsTable } from "@/components/dashboard/api-key-endpoints-table";
 import { ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
@@ -46,28 +46,33 @@ export default async function DashboardApiKeyStatsPage({ params }: { params: Pro
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <Link href={`/dashboard/${orgId}/api-keys`} className="flex w-fit items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="size-4" />
-          {t("backToKeys")}
-        </Link>
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-semibold">{key.clientName}</h1>
-          <ActiveStatusBadge active={key.isActive} activeLabel={t("statusActive")} inactiveLabel={t("statusInactive")} />
-          {showWebhooks && (
-            <Button variant="outline" size="sm" className="ml-auto" render={<Link href={`/dashboard/${orgId}/webhooks?key=${keyId}`} />}>
-              <Webhook />
-              {t("webhooksButton")}
+      <PageHeader
+        variant="plain"
+        back={
+          <Link href={`/dashboard/${orgId}/api-keys`} className="flex w-fit items-center gap-1.5 text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-4" />
+            {t("backToKeys")}
+          </Link>
+        }
+        title={key.clientName}
+        badges={<ActiveStatusBadge active={key.isActive} activeLabel={t("statusActive")} inactiveLabel={t("statusInactive")} />}
+        subtitle={t("subtitle")}
+        actions={
+          showWebhooks && (
+            <Button variant="outline" asChild>
+              <Link href={`/dashboard/${orgId}/webhooks?key=${keyId}`}>
+                <Webhook />
+                {t("webhooksButton")}
+              </Link>
             </Button>
-          )}
-        </div>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
+          )
+        }
+      />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <DashboardStatCard label={t("volume24h")} value={stats.volume.day} icon={Activity} color="sky" />
-        <DashboardStatCard label={t("volume7d")} value={stats.volume.week} icon={TrendingUp} color="violet" />
-        <DashboardStatCard label={t("volume30d")} value={stats.volume.month} icon={Gauge} color="amber" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard label={t("volume24h")} value={stats.volume.day} icon={Activity} tone="info" />
+        <StatCard label={t("volume7d")} value={stats.volume.week} icon={TrendingUp} tone="primary" />
+        <StatCard label={t("volume30d")} value={stats.volume.month} icon={Gauge} tone="warning" />
       </div>
 
       <Card>

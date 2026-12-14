@@ -33,7 +33,6 @@ function DailyTooltip({ active, payload, label }: { active?: boolean; payload?: 
   );
 }
 
-/** Mirrors components/dashboard/api-key-daily-chart.tsx (kept separate per CLAUDE.md admin/dashboard component split). */
 export function ApiKeyDailyChart({ labels, requests, errors }: { labels: string[]; requests: number[]; errors: number[] }) {
   const t = useTranslations("admin.apiKeyStats");
   const data: DailyPoint[] = labels.map((date, i) => ({ date: date.slice(5), requests: requests[i] ?? 0, errors: errors[i] ?? 0 }));

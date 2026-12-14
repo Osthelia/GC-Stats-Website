@@ -13,9 +13,10 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
 import { PERMISSION_GROUPS } from "@gc-stats/db";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { updateRolePermissions } from "@/actions/admin-roles";
 
 /** "teams.edit" -> "teams_edit", to key into admin.roles.permissionNames (i18n keys can't contain dots — they're read as nesting). */
@@ -51,34 +52,29 @@ export function RolePermissionsForm({ roleId, isSuperAdmin, initialPermissions }
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("sectionPermissions")}</CardTitle>
-        {isSuperAdmin && <CardDescription>{t("protectedRoleHint")}</CardDescription>}
-      </CardHeader>
-      <CardContent className="flex flex-col gap-5">
-        {PERMISSION_GROUPS.map((group) => (
-          <div key={group.key} className="flex flex-col gap-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t(`permissionGroups.${group.key}`)}</h3>
-            <div className="flex flex-col gap-1.5">
-              {group.permissions.map((name) => (
-                <label key={name} className="flex items-center gap-2.5 text-sm">
-                  <Checkbox checked={isSuperAdmin || selected.has(name)} disabled={isSuperAdmin} onCheckedChange={() => toggle(name)} />
-                  {t(`permissionNames.${permissionKey(name)}`)}
-                </label>
-              ))}
-            </div>
+    <AdminSectionCard title={t("sectionPermissions")} description={isSuperAdmin ? t("protectedRoleHint") : undefined} contentClassName="flex flex-col gap-5">
+      {PERMISSION_GROUPS.map((group) => (
+        <div key={group.key} className="flex flex-col gap-2">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t(`permissionGroups.${group.key}`)}</h3>
+          <div className="flex flex-col gap-1.5">
+            {group.permissions.map((name) => (
+              <label key={name} className="flex cursor-pointer items-center gap-2.5 text-sm">
+                <Checkbox checked={isSuperAdmin || selected.has(name)} disabled={isSuperAdmin} onCheckedChange={() => toggle(name)} />
+                {t(`permissionNames.${permissionKey(name)}`)}
+              </label>
+            ))}
           </div>
-        ))}
+        </div>
+      ))}
 
-        {!isSuperAdmin && (
-          <div>
-            <Button size="sm" onClick={handleSave} disabled={isPending}>
-              {t("save")}
-            </Button>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+      {!isSuperAdmin && (
+        <div>
+          <Button size="sm" onClick={handleSave} disabled={isPending}>
+            {isPending && <Spinner />}
+            {t("save")}
+          </Button>
+        </div>
+      )}
+    </AdminSectionCard>
   );
 }

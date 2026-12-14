@@ -8,7 +8,7 @@
 
 "use client";
 
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
 
 export type RoleChecklistSelection = { isOwner: boolean; roleIds: number[] };
 

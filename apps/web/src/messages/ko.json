@@ -697,6 +697,16 @@
   },
   "aboutPage": {
     "title": "GC-Stats 소개",
+    "sections": {
+      "why": {
+        "title": "왜?",
+        "content": "GC Stats는 하나의 좌절감에서 시작되었습니다. VLR이 Cash Cup의 조별 스테이지를 더 이상 다루지 않기로 결정했을 때, 저는 슬프고 실망스러웠습니다. 설명을 듣고 싶어 그들의 Discord에서 이해할 수 없다는 의견을 전했지만, 아무런 답도 얻지 못했습니다. 대신 어차피 우리는 통계를 위해 하는 게 아니지 않느냐는 댓글이 달렸고, 그 댓글은 이후 삭제되었습니다.\n\n저는 좌절했습니다. 화가 났습니다. 그리고 스스로에게 말했죠. \"Fuck it, 나만의 VLR을 만들겠어.\" 그렇게 두 달간의 개발과 수없이 많은 잠 못 이루는 밤이 걸린 프로젝트가 탄생했습니다.\n\n프로젝트를 준비하면서 Game Changers가 실제로 얼마나 기록이 부실한지 알게 되었습니다. VLR과 Liquipedia에는 오래되었거나, 불완전하거나, 심지어 서로 모순되는 정보가 자주 있었습니다. 저는 스스로에게 어려운 질문을 던지기 시작했습니다. 이 모든 데이터를 어떻게 오류 없이 모을 수 있을까? 수년간 쌓인 공백과 실수를 어떻게 바로잡을 수 있을까? 2025년 이전의 데이터를 보존하는 것이 과연 가능할까?\n\n솔직히 아직 모든 답을 알지는 못합니다. 하지만 답을 찾기 위해 제 모든 것을 쏟을 것입니다. 혼자서, 그리고 바라건대 함께해 줄 분들의 도움을 받으면서요.\n\n데이터는 공개될 것입니다. 이 프로젝트는 커뮤니티의 아이디어와 피드백으로 다듬어지며 커뮤니티와 함께 성장할 것입니다. 그리고 무엇보다, 어떤 대회도 빠지지 않을 것입니다. 규모나 티어에 상관없이 모든 공식 대회를 다루고, 커뮤니티가 알려 주는 대회도 모두 다룰 것입니다.\n\nVLR은 한때 제 자부심이었습니다. 제 경력과 팀, 최고의 순간들을 보여 줄 수 있는 이력서 같은 곳이었죠. 언젠가는 어딘가에 지원할 때 그 대신 제 GC Stats 프로필을, 더 큰 자부심과 함께 공유할 수 있기를 바랍니다."
+      },
+      "branding": {
+        "title": "브랜딩",
+        "content": "GC-Stats의 비주얼은 분명 최고는 아닙니다. 저희는 에셋, 로고, 그 밖의 어떤 콘텐츠에도 AI를 사용하지 않기로 결정했습니다.\n\n그래픽 디자이너가 아니다 보니 가장 예쁘지는 않지만, 이 정도면 충분합니다.\n\n저희 에셋: https://kdrive.infomaniak.com/app/share/3832823/4009e578-332e-4231-88a2-a5069bee2cfb"
+      }
+    },
     "team": {
       "title": "팀 소개"
     },
@@ -1966,9 +1976,29 @@
   },
   "admin": {
     "timezone": {
-      "label": "관리자 시간대",
-      "hint": "관리자 화면의 모든 날짜는 이 시간대로 표시되고 편집됩니다.",
       "changed": "관리자 시간대가 {timezone}(으)로 설정되었습니다."
+    },
+    "header": {
+      "theme": "테마",
+      "themeLight": "라이트",
+      "themeDark": "다크",
+      "themeSystem": "시스템",
+      "administration": "관리",
+      "settings": "설정",
+      "settingsOpen": "설정 열기",
+      "settingsLead": "이 브라우저에만 적용됩니다.",
+      "language": "언어",
+      "timezone": "시간대",
+      "timezoneNow": "현재 시간",
+      "density": "화면 표시",
+      "sidebarDensity": "사이드바",
+      "densityNormal": "보통",
+      "densityCompact": "간결하게",
+      "densityNormalHint": "여유로운 간격으로 읽기 쉽습니다.",
+      "densityCompactHint": "간격을 줄여 화면에 더 많은 행을 표시합니다.",
+      "selectPlaceholder": "선택",
+      "selectSearch": "검색...",
+      "selectEmpty": "결과가 없습니다."
     },
     "nav": {
       "dashboard": "대시보드",
@@ -1982,9 +2012,7 @@
       "apiKeys": "API 키",
       "emotes": "이모트",
       "pointTypes": "포인트 유형",
-      "newsLanguages": "뉴스 언어",
       "changeRequests": "변경 요청",
-      "finance": "재무",
       "about": "소개 / 프로젝트",
       "backToSite": "사이트로 돌아가기",
       "pendingChangeRequests": "대기 중인 변경 요청",
@@ -2036,13 +2064,14 @@
         "empty": "최근 변경 내역이 없습니다.",
         "deletedSubject": "삭제된 선수"
       },
+      "previousPage": "이전 페이지",
+      "nextPage": "다음 페이지",
       "causerSystem": "시스템"
     },
     "users": {
       "title": "사용자",
       "subtitle": "계정과 역할 배정을 관리합니다.",
       "searchPlaceholder": "사용자명 또는 이메일로 검색…",
-      "searchSubmit": "검색",
       "columnUser": "사용자",
       "columnEmail": "이메일",
       "columnRoles": "역할",
@@ -2143,7 +2172,6 @@
       "title": "단체",
       "subtitle": "단체(주최사, 제작사, 미디어)와 그 접근 권한을 관리합니다.",
       "searchPlaceholder": "이름, 슬러그 또는 ID…",
-      "searchSubmit": "검색",
       "columnName": "단체",
       "columnCountry": "국가",
       "columnTags": "태그",
@@ -2249,8 +2277,7 @@
           "staff": "스태프",
           "people": "인물",
           "apiKeys": "API 키",
-          "logs": "로그",
-          "veto": "맵 밴"
+          "logs": "로그"
         },
         "accessPermissionNames": {
           "organization_profile_edit": "프로필 편집(이름, 소셜 링크, 태그)",
@@ -2275,14 +2302,12 @@
           "organization_people_link_user": "인물을 사용자 계정에 연결",
           "organization_people_edit_profile": "인물 프로필 편집(기본 및 상세 정보)",
           "organization_api_keys_manage": "단체의 API 키 관리",
-          "organization_logs_view": "조직 로그 보기",
-          "organization_veto_manage": "주최한 대회의 실시간 맵 밴 관리"
+          "organization_logs_view": "조직 로그 보기"
         },
         "accessError": {
           "notFound": "단체를 찾을 수 없습니다."
         },
         "memberPast": "이전 구성원",
-        "memberHistoryTitle": "이력",
         "memberAddFromLabel": "시작일",
         "memberAddUntilLabel": "종료일",
         "memberDelete": "삭제",
@@ -2295,7 +2320,6 @@
         "memberAddPersonNoResults": "결과가 없습니다.",
         "memberAddRole": "역할",
         "memberAddSubmit": "추가",
-        "memberAddSubmitting": "추가 중…",
         "role": {
           "owner": "소유자",
           "president": "회장",
@@ -2346,9 +2370,39 @@
           "lastOwner": "단체에는 항상 최소 한 명의 소유자가 있어야 합니다.",
           "ownerOnly": "소유자 역할은 소유자만 부여하거나 수정할 수 있습니다.",
           "userNotFound": "계정을 찾을 수 없습니다.",
-          "alreadyHasAccess": "이 계정은 이미 이 단체에 대한 접근 권한을 가지고 있습니다."
+          "alreadyHasAccess": "이 계정은 이미 이 단체에 대한 접근 권한을 가지고 있습니다.",
+          "openConflict": "이 역할로 진행 중인 항목이 이미 있습니다."
         },
-        "fieldGames": "게임"
+        "fieldGames": "게임",
+        "viewPublic": "공개 페이지 보기",
+        "currentMembers": "{count, plural, other {현재 멤버 #명}}",
+        "saveError": "일부 항목이 올바르지 않아요.",
+        "accessSaveSuccess": "권한이 업데이트되었습니다.",
+        "memberAddSuccess": "멤버가 추가되었습니다.",
+        "memberEditSuccess": "멤버가 업데이트되었습니다.",
+        "memberDeleteSuccess": "멤버가 제거되었습니다.",
+        "memberDeleteError": "더 이상 존재하지 않는 멤버입니다.",
+        "memberAddDescription": "이 조직의 공개 로스터에 인물을 추가합니다.",
+        "memberEditTitle": "{handle} 수정",
+        "memberEditDescription": "이 멤버의 역할과 날짜를 변경합니다.",
+        "memberColumnMember": "멤버",
+        "memberColumnStatus": "상태",
+        "memberCurrent": "현재",
+        "memberEdit": "편집",
+        "memberSearchPlaceholder": "멤버 검색…",
+        "memberFilterLabel": "멤버 상태",
+        "memberFilterAll": "전체 ({count})",
+        "memberFilterCurrent": "현재 ({count})",
+        "memberFilterPast": "이전 ({count})",
+        "accessColumnAccount": "계정",
+        "accessEdit": "역할 편집",
+        "accessSearchPlaceholder": "계정 검색…",
+        "accessAddDescription": "계정에 이 조직의 대시보드 접근 권한을 부여합니다.",
+        "accessEditTitle": "{name}의 역할",
+        "accessEditDescription": "이 계정의 대시보드 역할을 변경합니다.",
+        "memberConflictTitle": "진행 중인 항목을 종료할까요?",
+        "memberConflictDescription": "{handle}님은 이미 {role} 역할로 진행 중인 항목이 있습니다. 저장하면 이 항목의 시작일에 종료됩니다.",
+        "memberConflictConfirm": "종료하고 저장"
       },
       "filterKindLabel": "조직 유형",
       "filterKindAll": "모든 조직",
@@ -2360,7 +2414,6 @@
       "subtitle": "팀 프로필과 로스터를 관리합니다.",
       "searchPlaceholder": "이름, ID 또는 VLR ID…",
       "searchPlaceholderLol": "이름 또는 ID…",
-      "searchSubmit": "검색",
       "activeWithinLabel": "최근 활동",
       "activeWithinAny": "전체 기간",
       "activeWithin60": "60일 이내 활동",
@@ -2402,7 +2455,6 @@
         "sectionSocials": "소셜 링크",
         "sectionTags": "팬 태그",
         "sectionRoster": "로스터",
-        "rosterHistoryTitle": "이력",
         "sectionNameHistory": "이름 변경 이력",
         "sectionLogo": "로고",
         "fieldName": "이름",
@@ -2425,8 +2477,6 @@
         "tagsEmpty": "태그가 없습니다.",
         "tagsRemove": "삭제",
         "nameHistoryEmpty": "기록된 이름 변경이 없습니다.",
-        "nameHistoryPeriod": "{since} → {until}",
-        "nameHistoryOngoing": "{since} → 현재",
         "nameHistoryHidden": "숨김",
         "nameHistoryShow": "표시",
         "nameHistoryHide": "숨기기",
@@ -2488,6 +2538,30 @@
           "notFound": "이 로스터 항목은 더 이상 존재하지 않습니다."
         },
         "rosterEmpty": "활성 멤버가 없습니다.",
+        "saveError": "일부 항목이 올바르지 않아요.",
+        "statusActive": "적용 중",
+        "statusInactive": "비활동",
+        "currentMembers": "{count, plural, =0 {현재 멤버 없음} other {현재 멤버 #명}}",
+        "rosterColumnMember": "멤버",
+        "rosterColumnLanes": "라인",
+        "rosterColumnStatus": "상태",
+        "rosterCurrent": "현재",
+        "rosterEdit": "편집",
+        "rosterEditTitle": "{handle} 수정",
+        "rosterEditDescription": "이 로스터 항목의 역할, 날짜, 출처를 변경합니다.",
+        "rosterAddDescription": "인물을 선택한 다음 이 팀에서의 역할과 활동 기간을 설정하세요.",
+        "rosterAddSuccess": "로스터에 멤버를 추가했습니다.",
+        "rosterEditSuccess": "로스터 항목을 업데이트했습니다.",
+        "rosterDeleteSuccess": "로스터 항목을 삭제했습니다.",
+        "rosterSearchPlaceholder": "멤버 검색…",
+        "rosterFilterLabel": "로스터 필터",
+        "rosterFilterAll": "전체 ({count})",
+        "rosterFilterCurrent": "현재 ({count})",
+        "rosterFilterPast": "기록 ({count})",
+        "nameHistoryAddDescription": "이 팀이 이전에 사용한 이름을 사용 기간과 함께 기록합니다.",
+        "nameHistoryAddSuccess": "기록에 이름을 추가했습니다.",
+        "nameHistoryDeleteSuccess": "기록에서 이름을 삭제했습니다.",
+        "nameHistoryToday": "오늘",
         "rosterAddTitle": "멤버 추가",
         "rosterAddPersonLabel": "인물",
         "rosterAddPersonPlaceholder": "선택…",
@@ -2531,7 +2605,9 @@
         "organizationNoResults": "조직을 찾을 수 없습니다",
         "organizationClear": "해제",
         "organizationHint": "연결된 조직은 공개 페이지가 사라지고, 구성원은 이 팀의 스태프로 표시됩니다. 조직은 대시보드에서 이 팀 경기의 스트림을 관리합니다.",
-        "discordHint": "Discord 사용자 ID(개발자 모드, 프로필 우클릭, 사용자 ID 복사) 또는 서버 초대 링크."
+        "discordHint": "Discord 사용자 ID(개발자 모드, 프로필 우클릭, 사용자 ID 복사) 또는 서버 초대 링크.",
+        "rosterAddUntilLabel": "탈퇴일",
+        "rosterInactiveSince": "{date}부터 비활성"
       },
       "merge": {
         "title": "팀 병합",
@@ -2573,7 +2649,6 @@
       "subtitle": "프로필과 소속 팀을 관리합니다.",
       "searchPlaceholder": "핸들, ID 또는 VLR ID…",
       "searchPlaceholderLol": "핸들, ID 또는 Riot ID…",
-      "searchSubmit": "검색",
       "activeWithinLabel": "최근 활동",
       "activeWithinAny": "전체 기간",
       "activeWithin60": "60일 이내 활동",
@@ -2655,7 +2730,6 @@
         "aliasesAdd": "추가",
         "aliasesEmpty": "별칭이 없습니다.",
         "aliasesRemove": "삭제",
-        "sectionIdentifiers": "식별자",
         "fieldValId": "Riot ID",
         "fieldEsportsPuuids": "e스포츠 PUUID",
         "esportsPuuidsHint": "선수는 여러 e스포츠 계정을 가질 수 있습니다. 맵을 가져올 때 발견된 계정이 여기에 추가됩니다.",
@@ -2691,7 +2765,6 @@
         "save": "저장",
         "saveSuccess": "프로필이 업데이트되었습니다.",
         "historyEmpty": "이력이 없습니다.",
-        "historyPastTitle": "이력",
         "historyPast": "이전 소속 팀",
         "historyInactiveSinceLabel": "비활성 시작일",
         "historyAddTitle": "소속 팀 추가",
@@ -2760,21 +2833,47 @@
         "riotAccountErrorHeldByOther": "이 Riot 계정은 이미 {handle}의 것입니다.",
         "riotAccountErrorAlreadyOnPlayer": "이 선수는 이미 이 Riot 계정을 가지고 있습니다.",
         "riotAccountErrorGeneric": "Riot 계정을 변경할 수 없습니다.",
-        "sectionGames": "게임",
-        "gamesHint": "한 사람에 게임별 프로필 하나. 이름, 국가, 대명사, 소개, 별칭, SNS, 사진, 연결된 계정은 공유되고 나머지는 게임별로 관리됩니다.",
         "sharedHint": "이름, 국가, 대명사, 소개, 별칭, SNS, 사진은 이 사람의 다른 게임과 공유됩니다.",
-        "gameCurrent": "현재 게임",
-        "gameHasProfile": "프로필 있음",
         "gameNoProfile": "아직 프로필 없음",
-        "gameOpen": "열기",
         "gameAddButton": "{game}에 추가",
-        "gameAdding": "추가 중...",
         "gameAddSuccess": "{game}에 추가했습니다.",
         "gameAddError": {
           "invalidGame": "존재하지 않는 게임입니다.",
           "notFound": "이 선수는 더 이상 존재하지 않습니다.",
           "alreadyThere": "이 선수는 이미 이 게임의 프로필이 있습니다."
-        }
+        },
+        "saveError": "일부 값이 올바르지 않습니다. 강조 표시된 항목을 확인하세요.",
+        "statusActive": "적용 중",
+        "statusInactive": "비활동",
+        "sectionGameData": "{game} 데이터",
+        "gameDataHint": "이 게임에만 적용됩니다. 이 인물의 다른 게임은 각자의 데이터를 유지합니다.",
+        "historyColumnTeam": "팀",
+        "historyColumnLanes": "라인",
+        "historyColumnStatus": "상태",
+        "historyCurrent": "현재",
+        "historyEdit": "편집",
+        "historyEditTitle": "{team} 활동 기간 수정",
+        "historyEditDescription": "이 활동 기간의 역할, 날짜, 출처입니다.",
+        "historyAddDescription": "이 선수의 팀 활동 기간을 추가합니다.",
+        "historyAddSuccess": "기록에 팀을 추가했습니다.",
+        "historyEditSuccess": "활동 기간을 업데이트했습니다.",
+        "historyDeleteSuccess": "활동 기간을 삭제했습니다.",
+        "historySearchPlaceholder": "팀 검색…",
+        "historyFilterLabel": "팀 기록 필터",
+        "historyFilterAll": "전체 ({count})",
+        "historyFilterCurrent": "현재 ({count})",
+        "historyFilterPast": "이전 ({count})",
+        "linkedAccountLinked": "계정을 연결했습니다.",
+        "linkedAccountUnlinked": "계정 연결을 해제했습니다.",
+        "gameAddConfirmTitle": "{game} 프로필을 만들까요?",
+        "gameAddConfirmDescription": "{handle}님의 {game} 프로필이 생성됩니다. 이름, 국가, 사진 등 공유 데이터는 다시 사용되고 나머지는 비어 있는 상태로 시작합니다.",
+        "gameAddConfirmSubmit": "프로필 만들기",
+        "deleteChooseDescription": "{handle}님은 여러 게임에 프로필이 있습니다. 삭제할 프로필을 선택하세요. 이 작업은 되돌릴 수 없습니다.",
+        "deleteChooseLabel": "삭제할 프로필",
+        "deleteChooseGame": "{game} 프로필",
+        "deleteGameError": "{game}: {reason}",
+        "historyAddUntilLabel": "탈퇴일",
+        "historyInactiveSince": "{date}부터 비활성"
       },
       "merge": {
         "title": "선수 병합",
@@ -2850,106 +2949,9 @@
         "notFound": "Riot에 이 요청에 대한 데이터가 없습니다. 계정이나 경기가 없거나 이 지역에 없습니다."
       }
     },
-    "finance": {
-      "title": "재무",
-      "subtitle": "공개 /finance 페이지의 기반이 되는 장부입니다.",
-      "searchPlaceholder": "항목명으로 검색…",
-      "searchSubmit": "검색",
-      "typeLabel": "유형",
-      "typeAny": "전체 유형",
-      "typeIncome": "수입",
-      "typeExpense": "지출",
-      "statIncome": "총 수입",
-      "statExpense": "총 지출",
-      "statNet": "순액",
-      "columnDate": "날짜",
-      "columnLabel": "항목명",
-      "columnCategory": "분류",
-      "columnAmount": "금액",
-      "noResults": "항목을 찾을 수 없습니다.",
-      "editButton": "수정",
-      "deleteButton": "삭제",
-      "confirmTitle": "삭제 확인",
-      "deleteConfirm": "\"{label}\"을(를) 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
-      "deleteSuccess": "항목이 삭제되었습니다.",
-      "cancel": "취소",
-      "save": "저장",
-      "saving": "저장 중…",
-      "fieldDate": "날짜",
-      "fieldType": "유형",
-      "fieldLabel": "항목명",
-      "fieldCategory": "분류",
-      "fieldCustomCategory": "사용자 지정 분류",
-      "fieldAmount": "금액",
-      "fieldCurrency": "통화",
-      "fieldAmountEur": "금액 (EUR)",
-      "fieldAmountUsd": "금액 (USD)",
-      "fieldDescription": "설명",
-      "fieldSourceUrl": "출처 URL",
-      "fieldSourceUrlHint": "영수증, 청구서 또는 후원 페이지 링크(선택).",
-      "category": {
-        "Donation": "후원",
-        "Advertising": "광고",
-        "Infrastructure": "인프라",
-        "Software & Licenses": "소프트웨어 및 라이선스",
-        "Other": "기타"
-      },
-      "create": {
-        "button": "항목 추가",
-        "title": "재무 항목 추가",
-        "description": "금액과 통화를 하나만 입력하면 USD와 EUR 모두 저장되며, 실시간 EUR/USD 환율로 변환됩니다.",
-        "success": "항목이 생성되었습니다.",
-        "staleRate": "실시간 EUR/USD 환율을 가져올 수 없어 이 항목은 1:1 환율로 변환되었습니다. 금액을 확인하고 수정해 주세요."
-      },
-      "edit": {
-        "title": "재무 항목 수정",
-        "description": "저장된 두 금액(EUR, USD) 모두 이 화면에서 직접 수정할 수 있습니다.",
-        "updateSuccess": "항목이 업데이트되었습니다."
-      },
-      "error": {
-        "invalid": "잘못된 값입니다.",
-        "required": "이 필드는 필수입니다.",
-        "tooShort": "너무 짧습니다.",
-        "tooLong": "너무 깁니다.",
-        "notFound": "항목을 찾을 수 없습니다."
-      }
-    },
     "about": {
       "title": "소개 / 프로젝트",
       "subtitle": "공개 /about 페이지의 콘텐츠 블록과 소개된 프로젝트입니다.",
-      "sections": {
-        "heading": "섹션",
-        "empty": "아직 섹션이 없습니다.",
-        "noContent": "내용이 없습니다.",
-        "createButton": "섹션 추가",
-        "editButton": "수정",
-        "deleteButton": "삭제",
-        "deleteConfirm": "\"{key}\" 섹션을 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
-        "deleteSuccess": "섹션이 삭제되었습니다.",
-        "createTitle": "섹션 추가",
-        "createDescription": "키는 이 섹션을 공개 페이지에서 식별하며, 이후에는 변경할 수 없습니다.",
-        "editTitle": "섹션 수정 - {key}",
-        "editDescription": "두 언어의 제목과 내용입니다.",
-        "saveSuccess": "섹션이 저장되었습니다.",
-        "cancel": "취소",
-        "save": "저장",
-        "saving": "저장 중…",
-        "fieldKey": "키",
-        "fieldKeyHint": "소문자, 숫자, 하이픈만 사용 가능합니다(예: \"mission\").",
-        "fieldTitleFr": "제목 (FR)",
-        "fieldTitleEn": "제목 (EN)",
-        "fieldContentFr": "내용 (FR)",
-        "fieldContentEn": "내용 (EN)",
-        "fieldOrder": "표시 순서",
-        "error": {
-          "required": "이 필드는 필수입니다.",
-          "tooLong": "너무 깁니다.",
-          "invalid": "잘못된 값입니다.",
-          "invalidKey": "소문자, 숫자, 하이픈만 사용 가능합니다.",
-          "keyTaken": "이 키를 가진 섹션이 이미 존재합니다.",
-          "notFound": "섹션을 찾을 수 없습니다."
-        }
-      },
       "projects": {
         "heading": "프로젝트",
         "empty": "아직 프로젝트가 없습니다.",
@@ -3028,7 +3030,6 @@
           "colRoles": "역할",
           "colCategory": "분류",
           "colVisible": "공개 여부",
-          "colActions": "작업",
           "editButton": "수정",
           "editDescription": "공개 About 페이지에서의 분류, 표시 역할 및 공개 여부입니다.",
           "saveSuccess": "멤버 설정이 저장되었습니다.",
@@ -3057,7 +3058,6 @@
       "title": "API 키",
       "subtitle": "모든 사용자 또는 조직에 발급된 API 키입니다. 개인 및 조직 키의 생성과 수명 주기 관리는 이곳에서만 이루어집니다.",
       "searchPlaceholder": "클라이언트 이름, 사용자명, ID…",
-      "searchSubmit": "검색",
       "heading": "API 키",
       "columnUser": "소유자",
       "columnClientName": "클라이언트",
@@ -3229,7 +3229,6 @@
       "title": "이모트",
       "subtitle": "포럼과 반응에 사용할 수 있는 이모트입니다.",
       "searchPlaceholder": "이모트 이름…",
-      "searchSubmit": "검색",
       "heading": "이모트",
       "columnName": "이름",
       "columnSource": "출처",
@@ -3238,7 +3237,6 @@
       "statusInactive": "비활성",
       "statusLabel": "상태",
       "statusAny": "모든 상태",
-      "resultsCount": "이모트 {count}개",
       "empty": "이모트가 없습니다.",
       "createButton": "이모트 추가",
       "editButton": "수정",
@@ -3286,7 +3284,6 @@
       "title": "포인트 유형",
       "subtitle": "토너먼트를 연결할 수 있는 이름 있는 포인트 체계이며, 각각 고유한 유효 기간을 가집니다.",
       "searchPlaceholder": "이름 또는 라벨…",
-      "searchSubmit": "검색",
       "heading": "포인트 유형",
       "columnName": "이름",
       "columnStartDate": "시작일",
@@ -3324,7 +3321,6 @@
       },
       "logo": {
         "sectionLogo": "로고",
-        "logoNoneYet": "아직 로고가 없습니다.",
         "logoHistoryEmpty": "로고 이력이 없습니다.",
         "logoHistoryHidden": "숨김",
         "logoUploadButton": "로고 업로드",
@@ -3419,52 +3415,10 @@
         }
       }
     },
-    "newsLanguages": {
-      "title": "뉴스 언어",
-      "subtitle": "대시보드 및 공개 사이트에서 뉴스 기사에 선택할 수 있는 언어입니다.",
-      "searchPlaceholder": "코드 또는 이름…",
-      "searchSubmit": "검색",
-      "heading": "언어",
-      "columnCode": "코드",
-      "columnName": "이름",
-      "columnSortOrder": "순서",
-      "columnStatus": "상태",
-      "statusActive": "활성",
-      "statusInactive": "비활성",
-      "empty": "언어가 없습니다.",
-      "createButton": "언어 추가",
-      "editButton": "수정",
-      "deleteButton": "삭제",
-      "createTitle": "언어 추가",
-      "editTitle": "언어 수정",
-      "dialogDescription": "비활성 언어는 새 기사의 언어 선택 창과 공개 필터에 더 이상 표시되지 않지만, 이미 해당 언어로 작성된 기사는 계속 표시됩니다.",
-      "fieldCode": "코드",
-      "fieldCodeHint": "예: \"en\", \"fr\", \"zh_Hans\". 생성 후 변경할 수 없습니다.",
-      "fieldName": "표시 이름",
-      "fieldSortOrder": "표시 순서",
-      "fieldIsActive": "활성",
-      "cancel": "취소",
-      "save": "저장",
-      "saving": "저장 중…",
-      "createSuccess": "언어가 생성되었습니다.",
-      "updateSuccess": "언어가 수정되었습니다.",
-      "deleteSuccess": "언어가 삭제되었습니다.",
-      "deleteConfirm": "\"{name}\" 언어를 영구적으로 삭제하시겠습니까?",
-      "confirmTitle": "삭제 확인",
-      "error": {
-        "required": "필수 입력 항목입니다.",
-        "tooLong": "너무 깁니다.",
-        "invalid": "코드가 올바르지 않습니다 (예: \"en\", \"zh_Hans\").",
-        "duplicate": "이미 존재하는 코드입니다.",
-        "notFound": "언어를 찾을 수 없습니다.",
-        "inUse": "삭제할 수 없습니다. 이 언어를 사용하는 기사가 하나 이상 있습니다."
-      }
-    },
     "changeRequests": {
       "title": "변경 요청",
       "subtitle": "공개 팀/선수 페이지의 \"수정 제안\"을 통해 제출된 편집 제안입니다.",
       "searchPlaceholder": "제목 또는 요청자 사용자명…",
-      "searchSubmit": "검색",
       "statusLabel": "상태",
       "statusAny": "모든 상태",
       "statusPending": "대기 중",
@@ -3550,7 +3504,16 @@
           "deletedAccount": "삭제된 계정",
           "replyPlaceholder": "요청자에게 답장…",
           "send": "보내기",
-          "error": "문제가 발생했습니다."
+          "error": "문제가 발생했습니다.",
+          "requesterTag": "요청자",
+          "closed": "처리가 완료된 요청이라 토론이 종료되었습니다.",
+          "errors": {
+            "bodyRequired": "먼저 메시지를 입력하세요.",
+            "bodyTooLong": "메시지가 너무 깁니다(최대 2000자).",
+            "notFound": "이 변경 요청이 더 이상 존재하지 않아요.",
+            "notAuthorized": "여기에 글을 쓸 권한이 없습니다.",
+            "resolved": "처리가 완료된 요청이라 토론이 종료되었습니다."
+          }
         },
         "requesterNoPlayer": "요청자에게 연결된 플레이어 계정이 없습니다.",
         "requesterPlayerMatch": "연결된 플레이어 계정: {handle}, 수정 대상 프로필입니다.",
@@ -3558,14 +3521,24 @@
         "requesterTeamMatch": "연결된 플레이어 계정: {handle}, 수정 대상 팀의 로스터에 있습니다.",
         "requesterTeamOther": "연결된 플레이어 계정: {handle}, 수정 대상 팀의 로스터에 없습니다.",
         "joinSource": "영입 출처",
-        "leftSource": "방출 출처"
+        "leftSource": "방출 출처",
+        "itemsHeading": "제안된 변경 사항",
+        "networks": {
+          "linked": "이 프로필에 연결된 계정",
+          "linkedOther": "프로필이 다른 계정에 연결됨 ({username})",
+          "notLinked": "계정이 이 프로필에 연결되지 않음",
+          "account": "계정 네트워크(로그인)",
+          "profile": "프로필 네트워크",
+          "match": "일치",
+          "noAccountNetworks": "계정에 연결된 네트워크가 없습니다.",
+          "noProfileNetworks": "프로필에 네트워크가 없습니다."
+        }
       }
     },
     "roles": {
       "title": "역할 및 권한",
       "subtitle": "전역 역할과 각 역할이 부여하는 권한입니다. 슈퍼 관리자 전용입니다.",
       "searchPlaceholder": "역할 검색…",
-      "searchSubmit": "검색",
       "noResults": "역할을 찾을 수 없습니다.",
       "columnName": "역할",
       "columnMembers": "멤버",
@@ -3576,7 +3549,7 @@
       "allPermissions": "모든 권한",
       "protectedBadge": "보호됨",
       "protectedRoleHint": "슈퍼 관리자는 항상 모든 권한을 가지며, 이는 수정할 수 없습니다.",
-      "backToList": "← 역할로 돌아가기",
+      "backToList": "역할로 돌아가기",
       "fieldName": "이름",
       "save": "저장",
       "saveSuccess": "저장되었습니다.",
@@ -3591,12 +3564,10 @@
         "users": "사용자",
         "teams": "팀",
         "players": "선수",
-        "finance": "재무",
         "about": "소개 / 프로젝트",
         "apiKeys": "API 키",
         "emotes": "이모트",
         "pointTypes": "포인트 유형",
-        "newsLanguages": "뉴스 언어",
         "organizations": "조직",
         "changeRequests": "변경 요청",
         "tournaments": "토너먼트",
@@ -3626,8 +3597,6 @@
         "players_edit": "선수 수정 (프로필, 팀 이력, 연동 계정)",
         "players_delete": "선수 삭제",
         "players_merge": "선수 병합",
-        "finance_view": "재무 원장 조회",
-        "finance_manage": "재무 원장 관리 (생성, 수정, 삭제)",
         "about_view": "소개 페이지 콘텐츠 조회",
         "about_manage": "소개 페이지 콘텐츠 관리 (섹션, 프로젝트)",
         "api_keys_view": "API 키 조회",
@@ -3636,8 +3605,6 @@
         "emotes_manage": "이모트 관리 (생성, 수정, 삭제)",
         "point_types_view": "포인트 유형 조회",
         "point_types_manage": "포인트 유형 관리 (생성, 수정, 삭제)",
-        "news_languages_view": "뉴스 언어 조회",
-        "news_languages_manage": "뉴스 언어 관리 (생성, 수정, 삭제)",
         "organizations_view": "조직 조회",
         "organizations_edit": "조직 수정 (프로필, 로고, 태그)",
         "organizations_manage_access": "조직 접근 관리 (최대 권한, 멤버, 소유자)",
@@ -3703,13 +3670,13 @@
       "valuePlaceholder": "값…",
       "addAnother": "필터 추가",
       "apply": "적용",
-      "clear": "초기화"
+      "clear": "초기화",
+      "remove": "필터 제거"
     },
     "tournaments": {
       "title": "토너먼트",
       "subtitle": "토너먼트와 그 스테이지, 브래킷, 참가팀을 생성하고 관리합니다.",
       "searchPlaceholder": "토너먼트 이름…",
-      "searchSubmit": "검색",
       "heading": "토너먼트",
       "statTotal": "전체 토너먼트",
       "columnName": "이름",
@@ -3807,7 +3774,6 @@
         "quickAddCreatePlaceholder": "또는 새 팀을 만들어 추가…",
         "quickAddCreateButton": "생성 후 추가",
         "quickAddSuccess": "팀이 추가되었습니다.",
-        "columnSeed": "시드",
         "columnName": "이름",
         "columnType": "유형",
         "editButton": "수정",
@@ -3888,6 +3854,7 @@
         "fieldEndDate": "종료일",
         "fieldLiquipedia": "리퀴피디아 링크",
         "cancel": "취소",
+        "confirm": "확인",
         "save": "저장",
         "saving": "저장 중…",
         "addSuccess": "스테이지가 추가되었습니다.",
@@ -4109,7 +4076,7 @@
       "bracketPage": {
         "title": "브래킷 관리",
         "subtitle": "토너먼트의 스테이지, 컨테이너, 비주얼 에디터입니다.",
-        "backToTournament": "← 토너먼트로 돌아가기"
+        "backToTournament": "토너먼트로 돌아가기"
       },
       "qualifications": {
         "heading": "진출 규칙",
@@ -4205,7 +4172,7 @@
       "operations": {
         "title": "운영",
         "subtitle": "이 토너먼트의 경기에 대한 일괄 작업입니다.",
-        "backToTournament": "← 토너먼트로 돌아가기",
+        "backToTournament": "토너먼트로 돌아가기",
         "patchSectionTitle": "패치 일괄 업데이트",
         "patchSectionHint": "여러 경기에 한 번에 패치 버전을 적용합니다. 컨테이너와 날짜 범위 필터를 선택적으로 사용할 수 있습니다.",
         "fieldPatch": "패치",
@@ -4270,8 +4237,8 @@
       "editor": {
         "title": "브래킷 편집기",
         "subtitle": "템플릿으로 브래킷을 생성한 후 자유롭게 조정하세요. 승자/패자를 다음 경기로 드래그하여 연결할 수 있습니다.",
-        "backToTournament": "← 토너먼트로 돌아가기",
-        "legacyImportLink": "레거시 경기 가져오기 →",
+        "backToTournament": "토너먼트로 돌아가기",
+        "legacyImportLink": "레거시 경기 가져오기",
         "startedNotice": "편집 잠금 해제됨: 진행되었거나 진행 중인 경기는 고정되며, 나머지는 결과 손실 없이 변경할 수 있습니다.",
         "swissContainersNotice": "이 스테이지의 스위스 그룹({names})은 이 편집기가 아닌 토너먼트 페이지에서 관리됩니다. 스위스 라운드는 각 결과 이후 동적으로 생성되므로 고정된 그래프가 없습니다.",
         "templateFormat": "포맷",
@@ -4391,6 +4358,8 @@
       },
       "matches": {
         "listHeading": "경기",
+        "searchPlaceholder": "경기 검색",
+        "statusFilterAny": "모든 상태",
         "listEmpty": "경기가 없습니다.",
         "columnContainer": "컨테이너",
         "columnRound": "라운드",
@@ -4409,14 +4378,12 @@
         "deleteButton": "삭제",
         "tbdLabel": "TBD",
         "editTitle": "경기 편집",
-        "backToBracket": "← 브래킷으로 돌아가기",
+        "backToBracket": "브래킷으로 돌아가기",
         "publicPageButton": "공개 페이지 보기",
-        "backToMatch": "← {entrantA} vs {entrantB}",
+        "backToMatch": "{entrantA} vs {entrantB}",
         "vetoNavButton": "밴픽",
         "roundLabel": "라운드 {round}",
         "vsLabel": "VS",
-        "infoHeading": "정보",
-        "infoContainer": "컨테이너",
         "deleteConfirm": "이 경기를 영구적으로 삭제하시겠습니까?",
         "deleteSuccess": "경기가 삭제되었습니다.",
         "deleteError": {
@@ -4591,7 +4558,9 @@
             "banHasNoSide": "밴에는 진영이나 진영 선택 팀이 없습니다.",
             "invalidSide": "유효하지 않은 진영입니다.",
             "bo1DeciderSameTeam": "BO1에서는 데사이더 맵의 소속 팀과 진영 선택 팀이 동일합니다."
-          }
+          },
+          "columnSide": "진영",
+          "columnSidePickedBy": "진영 선택 팀"
         },
         "gameSearch": {
           "title": "게임 검색",
@@ -5273,13 +5242,6 @@
         "fieldGcTeam": "GC 팀",
         "fieldOpponent": "상대 팀",
         "teamPickPlaceholder": "팀 선택",
-        "opponentPickPlaceholder": "기존 고스트 팀",
-        "opponentNewPlaceholder": "또는 새 팀 이름",
-        "gcPlayers": "GC 팀 로스터",
-        "opponentPlayers": "상대 로스터",
-        "playerPickPlaceholder": "선수 {n}",
-        "newHandlePlaceholder": "새 고스트 프로필 닉네임",
-        "or": "또는",
         "clear": "제거",
         "searchPlaceholder": "검색...",
         "noResults": "결과 없음",
@@ -5293,9 +5255,16 @@
           "invalid": "잘못된 값입니다.",
           "notFound": "찾을 수 없습니다.",
           "notGhost": "이 프로필은 고스트 프로필이 아닙니다.",
-          "ghostTeam": "고스트 팀이 아닌 커버하는 팀을 선택하세요.",
-          "duplicate": "이미 선택된 선수입니다."
-        }
+          "ghostTeam": "고스트 팀이 아닌 커버하는 팀을 선택하세요."
+        },
+        "tournamentPlaceholder": "다루지 않은 대회 선택",
+        "tournamentCustom": "새 대회",
+        "tournamentCustomPlaceholder": "새 대회 이름",
+        "tournamentBackToList": "목록으로 돌아가기",
+        "opponentPlaceholder": "다루지 않은 팀 선택",
+        "opponentCustom": "새 팀",
+        "opponentCustomPlaceholder": "새 팀 이름",
+        "opponentBackToList": "목록으로 돌아가기"
       },
       "logo": {
         "sectionLogo": "로고",
@@ -5400,6 +5369,8 @@
         }
       },
       "leaguepediaButton": "Leaguepedia",
+      "activateAction": "활성화",
+      "deactivateAction": "비활성화",
       "fieldPointTypeSearch": "포인트 유형 검색",
       "fieldPointTypeNoResults": "포인트 유형을 찾을 수 없습니다"
     },
@@ -5407,7 +5378,6 @@
       "title": "신고",
       "subtitle": "다른 계정, 포럼 메시지 또는 반응에 대해 접수된 사용자 신고입니다.",
       "searchPlaceholder": "사유 또는 카테고리...",
-      "searchSubmit": "검색",
       "statusLabel": "상태",
       "statusAny": "모든 상태",
       "status": {
@@ -5438,7 +5408,6 @@
       "resolveConfirm": "해결됨으로 표시",
       "dismissConfirm": "신고 기각",
       "cancel": "취소",
-      "saving": "저장 중...",
       "resolveSuccess": "신고가 해결됨으로 표시되었습니다.",
       "dismissSuccess": "신고가 기각되었습니다.",
       "reviewedBy": "{username}님이 검토함",
@@ -5461,7 +5430,6 @@
       "title": "자동 검열",
       "subtitle": "의심스러운 단어가 포함되어 자동으로 표시된 포럼 메시지입니다.",
       "searchPlaceholder": "일치한 단어 또는 메시지...",
-      "searchSubmit": "검색",
       "statusLabel": "상태",
       "statusAny": "모든 상태",
       "status": {
@@ -5474,7 +5442,6 @@
       "columnMatch": "일치한 단어",
       "columnSnippet": "메시지",
       "columnStatus": "상태",
-      "columnActions": "작업",
       "empty": "표시된 메시지가 없습니다.",
       "unknownUser": "삭제된 계정",
       "actionButton": "조치 취하기",
@@ -5555,6 +5522,8 @@
         },
         "editor": "편집자",
         "history": {
+          "columnDecision": "결정",
+          "columnDate": "날짜",
           "title": "기록",
           "subtitle": "알림 이미지에 내려진 모든 결정이며, 이미지가 초기화된 후에도 보관됩니다.",
           "empty": "아직 결정이 없습니다.",
@@ -5575,7 +5544,6 @@
       "title": "포럼 메시지",
       "subtitle": "대회, 매치, 뉴스 포럼 스레드에 게시된 모든 메시지를 관리합니다.",
       "searchPlaceholder": "메시지 내용 또는 작성자...",
-      "searchSubmit": "검색",
       "statusLabel": "상태",
       "statusAny": "모든 상태",
       "status": {
@@ -5613,13 +5581,13 @@
       "statDeleted": "삭제됨",
       "error": {
         "notFound": "이 메시지는 더 이상 존재하지 않습니다."
-      }
+      },
+      "cancel": "취소"
     },
     "sanctions": {
       "title": "제재",
       "subtitle": "계정 또는 팀에 발부된 메모, 경고, 음소거, 정지, 밴입니다.",
       "searchPlaceholder": "사유 또는 사용자 이름...",
-      "searchSubmit": "검색",
       "statusLabel": "상태",
       "statusAny": "모든 상태",
       "status": {
@@ -5642,7 +5610,6 @@
       "columnStartsAt": "시작",
       "columnEndsAt": "종료",
       "columnStatus": "상태",
-      "columnActions": "작업",
       "empty": "제재가 없습니다.",
       "unknownTarget": "삭제된 대상",
       "targetUser": "사용자",
@@ -5687,7 +5654,6 @@
       "title": "활동 로그",
       "subtitle": "관리자 패널 전반에서 추적되는 모든 생성, 수정, 삭제 기록입니다.",
       "searchPlaceholder": "설명...",
-      "searchSubmit": "검색",
       "logNameLabel": "로그",
       "logNameAny": "모든 로그",
       "eventLabel": "이벤트",
@@ -5734,119 +5700,6 @@
       "hasLeft": "팀을 떠남",
       "untilLabel": "탈퇴일",
       "unknownHint": "종료일을 알 수 없습니다. 모르면 비워 두세요."
-    },
-    "vetoManagement": {
-      "title": "실시간 맵 밴",
-      "subtitle": "팀은 비공개 링크에서 맵을 밴하고, 결과는 진행에 맞춰 경기에 반영됩니다.",
-      "openPage": "실시간 맵 밴",
-      "backToTournament": "{name}(으)로 돌아가기",
-      "enableTitle": "활성화",
-      "enableDescription": "활성화하면 대회의 모든 팀이 비공개 밴 링크를 받고, 주최자는 대시보드에서 밴을 관리할 수 있습니다.",
-      "enabled": "활성화됨",
-      "disabled": "비활성화됨",
-      "enableButton": "밴 활성화",
-      "disableButton": "밴 비활성화",
-      "enabledSuccess": "실시간 밴이 활성화되었습니다.",
-      "disabledSuccess": "실시간 밴이 비활성화되었습니다.",
-      "settingsTitle": "설정",
-      "settingsDescription": "대회의 모든 경기에 적용되는 규칙입니다.",
-      "firstMoverLabel": "밴을 시작하는 팀",
-      "mode": {
-        "coin_toss": "동전 던지기로 결정",
-        "coin_toss_winner": "동전 던지기 승자가 결정",
-        "advantage": "어드밴티지 팀이 결정",
-        "predefined": "사전 지정"
-      },
-      "modeHint": {
-        "coin_toss": "동전 던지기로 먼저 밴할 팀을 정합니다.",
-        "coin_toss_winner": "동전 던지기로 승자를 정하고, 승자가 먼저 밴할 팀을 선택합니다.",
-        "advantage": "어드밴티지가 설정된 팀이 먼저 밴할 팀을 선택합니다.",
-        "predefined": "선택한 슬롯(경기의 A팀 또는 B팀)의 팀이 항상 먼저 밴합니다."
-      },
-      "advantageLabel": "어드밴티지 팀",
-      "advantageNone": "팀 선택",
-      "slotLabel": "시작하는 팀",
-      "slotA": "A팀",
-      "slotB": "B팀",
-      "timeoutLabel": "행동당 제한 시간(초)",
-      "timeoutHint": "시간이 초과된 팀에는 무작위 맵 또는 진영이 배정됩니다. 10에서 600 사이로 입력하세요.",
-      "poolLabel": "맵 풀",
-      "poolCount": "{count}개 선택됨, 7개가 필요합니다.",
-      "patchLabel": "또는 패치의 맵 사용",
-      "patchHint": "위에서 선택한 맵이 없을 때 사용됩니다(예: 11.07). 해당 패치에서 플레이된 맵이 사용됩니다.",
-      "saveButton": "저장",
-      "saving": "저장 중...",
-      "saveSuccess": "설정이 저장되었습니다.",
-      "saveFailed": "올바르지 않은 항목이 있습니다.",
-      "linksTitle": "팀 링크",
-      "linksDescription": "각 팀은 대회 전체에서 사용하는 비공개 링크가 하나 있습니다. 링크를 가진 사람은 누구나 계정 없이 팀을 대신해 밴할 수 있습니다.",
-      "noEntrants": "이 대회에는 아직 팀이 없습니다.",
-      "noLink": "아직 링크 없음",
-      "generate": "생성",
-      "copyLink": "링크 복사",
-      "copied": "복사됨",
-      "copyFailed": "링크를 복사하지 못했습니다.",
-      "regenerate": "재생성",
-      "regenerated": "새 링크가 생성되었습니다. 이전 링크는 더 이상 작동하지 않습니다.",
-      "regenerateTitle": "이 링크를 재생성할까요?",
-      "regenerateDescription": "{team}의 현재 링크는 즉시 작동하지 않게 됩니다. 새 링크를 팀에 전달하세요.",
-      "cancel": "취소",
-      "matchesTitle": "경기",
-      "matchesDescription": "경기의 맵 풀을 조정하거나 시작된 밴을 초기화합니다.",
-      "noMatches": "예정된 경기가 없습니다.",
-      "teamsUnknown": "팀이 아직 정해지지 않았습니다",
-      "editPool": "맵 풀",
-      "matchPoolHint": "이 경기에만 적용되는 맵입니다. 선택하지 않으면 대회 풀이 사용됩니다.",
-      "useTournamentPool": "대회 풀 사용",
-      "poolSaved": "맵 풀이 저장되었습니다.",
-      "reset": "초기화",
-      "resetTitle": "이 밴을 초기화할까요?",
-      "resetDescription": "이미 선택한 모든 밴, 픽, 진영이 삭제되며 팀은 다시 준비해야 합니다.",
-      "resetDone": "밴이 초기화되었습니다.",
-      "status": {
-        "waiting": "대기 중",
-        "choosing": "시작 팀 선택 중",
-        "running": "진행 중",
-        "done": "완료"
-      },
-      "error": {
-        "notFound": "찾을 수 없습니다.",
-        "firstMoverMode": {
-          "invalid": "올바른 옵션을 선택하세요."
-        },
-        "advantageEntrantId": {
-          "required": "어드밴티지 팀을 선택하세요.",
-          "invalid": "이 팀은 대회에 참가하지 않았습니다."
-        },
-        "predefinedSlot": {
-          "invalid": "A팀 또는 B팀을 선택하세요."
-        },
-        "actionTimeoutSeconds": {
-          "required": "시간을 입력하세요.",
-          "notInteger": "초는 정수로 입력하세요.",
-          "outOfRange": "10초에서 600초 사이로 입력하세요."
-        },
-        "mapPool": {
-          "required": "맵 7개를 선택하거나 패치를 지정하세요.",
-          "invalidMap": "올바르지 않은 맵이 있습니다.",
-          "duplicateMap": "같은 맵이 두 번 선택되었습니다.",
-          "poolSize": "정확히 7개의 맵을 선택하세요.",
-          "vetoRunning": "밴이 진행 중입니다. 풀을 변경하기 전에 종료될 때까지 기다리거나 초기화하세요."
-        },
-        "mapPoolPatch": {
-          "invalidPatch": "11.07과 같은 형식으로 패치를 입력하세요.",
-          "patchUnknown": "이 패치에서는 7개 맵의 풀을 만들 수 없습니다. 직접 선택하세요."
-        },
-        "matchPool": {
-          "notFound": "경기를 찾을 수 없습니다.",
-          "invalidMap": "올바르지 않은 맵이 있습니다.",
-          "duplicateMap": "같은 맵이 두 번 선택되었습니다.",
-          "poolSize": "정확히 7개의 맵을 선택하거나, 대회 풀을 사용하려면 선택하지 마세요.",
-          "vetoStarted": "밴이 이미 시작되었습니다. 먼저 초기화하세요."
-        }
-      },
-      "copyOverlay": "오버레이 링크",
-      "overlayCopied": "오버레이 링크가 복사되었습니다. 브라우저 소스로 추가하세요."
     },
     "personPicker": {
       "notInGame": "아직 {game}에 없음"
@@ -6014,6 +5867,8 @@
       "subtitle": "사용자가 설정에서 생성한 키입니다. 계정당 초당 {rate}회 요청 제한.",
       "searchPlaceholder": "이름, 설명 또는 사용자로 검색",
       "statusFilter": "상태",
+      "statusAll": "전체",
+      "columnCreated": "생성일",
       "status": {
         "active": "활성",
         "suspended": "정지됨",
@@ -6203,7 +6058,6 @@
         }
       },
       "searchPlaceholder": "트윗 또는 팀 검색",
-      "searchSubmit": "검색",
       "statusLabel": "상태",
       "columnTeam": "팀",
       "columnTweet": "트윗",
@@ -6408,7 +6262,6 @@
       "allAuthors": "모든 작성자",
       "authorAdminSpace": "작성자",
       "logs": "로그",
-      "veto": "맵 밴",
       "webhooks": "Webhook",
       "discordSpace": "Discord 봇",
       "discordServers": "내 서버"
@@ -6523,7 +6376,13 @@
       "removeButton": "회수",
       "removeConfirm": "{name}의 이 조직에 대한 대시보드 접근 권한을 회수하시겠습니까?",
       "removeSuccess": "접근 권한이 회수되었습니다.",
-      "saveSuccess": "역할이 업데이트되었습니다."
+      "saveSuccess": "역할이 업데이트되었습니다.",
+      "hint": "이 조직의 대시보드를 열 수 있는 계정과 해당 역할입니다.",
+      "searchPlaceholder": "계정 검색",
+      "editButton": "편집",
+      "editTitle": "{name}의 접근 권한 수정",
+      "editDescription": "이 계정이 대시보드에서 갖는 역할을 변경합니다.",
+      "addDescription": "계정과 이 조직의 대시보드에서 가질 역할을 선택하세요."
     },
     "members": {
       "title": "멤버",
@@ -6610,6 +6469,15 @@
       "discordIdHint": "Discord 사용자 ID(개발자 모드, 프로필 우클릭, 사용자 ID 복사) 또는 서버 초대 링크."
     },
     "credits": {
+      "editButton": "수정",
+      "editTitle": "{handle}의 크레딧 수정",
+      "editDescription": "역할 또는 표시 직함을 변경하세요.",
+      "columnTarget": "크레딧 대상",
+      "searchPlaceholder": "크레딧 검색…",
+      "filterAllTournaments": "모든 대회",
+      "filterAllPeople": "모든 인물",
+      "filterAllRoles": "모든 역할",
+      "noMatch": "필터와 일치하는 크레딧이 없습니다.",
       "title": "제작 크레딧",
       "hint": "이 조직을 위해 토너먼트 또는 매치를 중계, 제작, 주최한 인물입니다. 해당 토너먼트 또는 매치 페이지에 표시됩니다.",
       "readOnlyHint": "이 조직의 제작 크레딧을 관리할 권한이 없습니다.",
@@ -6626,7 +6494,6 @@
       "titleOverrideLabel": "표시될 직함",
       "titleOverridePlaceholder": "예: 게스트 해설자",
       "addSubmit": "추가 ({count})",
-      "addSubmitting": "추가 중…",
       "addSuccess": "{created, plural, =0 {추가된 크레딧이 없습니다.} other {크레딧 #개를 추가했습니다.}}",
       "save": "저장",
       "saving": "저장 중…",
@@ -6737,30 +6604,17 @@
       "deleteError": "이 채널을 삭제할 수 없습니다.",
       "unlinkError": "이 매치의 연결을 해제할 수 없습니다.",
       "linksTitle": "연결된 매치",
-      "linksHint": "채널을 중계한 매치에 연결하면, 매치 페이지에 표시됩니다.",
       "channelLabel": "채널",
       "channelPlaceholder": "채널 선택…",
       "tournamentLabel": "토너먼트",
-      "tournamentPlaceholder": "선택…",
-      "tournamentSearchPlaceholder": "토너먼트 검색…",
-      "tournamentNoResults": "결과가 없습니다.",
-      "clear": "지우기",
       "matchLabel": "매치",
-      "matchPlaceholder": "이 토너먼트에 해당하는 매치가 없습니다.",
-      "matchSearchPlaceholder": "매치 필터…",
-      "matchSelectedCount": "{count, plural, =0 {선택된 매치 없음} other {매치 #개 선택됨}}",
-      "matchSelectAll": "전체 선택",
-      "matchClearSelection": "지우기",
-      "matchLoading": "불러오는 중…",
       "linkSubmit": "연결",
       "linkManySuccess": "{linked, plural, =0 {새로 연결된 매치 없음} other {매치 #개 연결됨}}{alreadyLinked, plural, =0 {} other { (이미 연결된 매치 {alreadyLinked}개)}}.",
       "linkEmpty": "아직 연결된 매치가 없습니다.",
       "linkFilterEmpty": "연결된 예정 매치가 없습니다.",
       "filterUpcoming": "예정",
       "filterAll": "전체",
-      "previous": "이전",
       "next": "다음",
-      "pageOf": "{page} / {total} 페이지",
       "unlinkButton": "연결 해제",
       "unlinkConfirm": "이 채널을 해당 매치에서 연결 해제하시겠습니까?",
       "unlinkSuccess": "매치 연결이 해제되었습니다.",
@@ -6776,15 +6630,30 @@
         "matchNotInTournament": "이 매치는 선택한 토너먼트에 속하지 않습니다.",
         "alreadyLinked": "이 채널은 이미 이 매치에 연결되어 있습니다.",
         "invalidType": "잘못된 유형입니다.",
-        "matchNotInTeams": "이 경기에는 조직의 팀이 포함되어 있지 않습니다."
+        "matchNotInTeams": "이 경기에는 조직의 팀이 포함되어 있지 않습니다.",
+        "matchesRequired": "경기를 하나 이상 선택하세요."
       },
-      "teamScopeHint": "조직이 {teams} 팀을 관리합니다. 이 팀의 경기에만 스트림을 연결할 수 있습니다."
+      "teamScopeHint": "조직이 {teams} 팀을 관리합니다. 이 팀의 경기에만 스트림을 연결할 수 있습니다.",
+      "editTitle": "{name} 수정",
+      "editButton": "편집",
+      "statusLabel": "상태",
+      "statusActive": "적용 중",
+      "statusInactive": "비활동",
+      "channelSearchPlaceholder": "채널 검색…",
+      "linkSearchPlaceholder": "연결된 경기 검색…",
+      "linkSubmitCount": "연결 ({count})",
+      "matchesLabel": "경기",
+      "dateLabel": "날짜"
     },
     "vods": {
       "title": "VOD",
       "subtitle": "이 조직의 매치에 연결된 다시보기 영상으로, 매치 페이지에 표시됩니다.",
       "readOnlyHint": "이 조직의 VOD를 관리할 권한이 없습니다.",
       "empty": "VOD가 없습니다.",
+      "editTitle": "VOD 수정",
+      "editButton": "편집",
+      "searchPlaceholder": "VOD 검색…",
+      "dateLabel": "날짜",
       "addTitle": "VOD 추가",
       "tournamentLabel": "토너먼트",
       "tournamentPlaceholder": "선택…",
@@ -6843,7 +6712,6 @@
       "title": "API 키",
       "subtitle": "이 조직에 발급된 API 키입니다.",
       "readOnlyHint": "이 조직의 API 키를 관리할 권한이 없습니다.",
-      "heading": "API 키",
       "columnClientName": "클라이언트",
       "columnKey": "키",
       "columnRateLimit": "요청 제한",
@@ -6853,6 +6721,7 @@
       "statusActive": "활성",
       "statusInactive": "비활성",
       "empty": "API 키가 없습니다.",
+      "searchPlaceholder": "키 검색",
       "overviewActiveKeys": "활성 키",
       "overviewRequests": "이번 달 요청 수",
       "overviewAvgResponse": "평균 응답 시간",
@@ -6934,7 +6803,6 @@
       "roleDeleted": "역할이 삭제되었습니다.",
       "memberRoleLinksTitle": "멤버 역할 자동 부여",
       "memberRoleLinksHint": "선택 사항입니다. 연결된 계정을 가진 사람이 이 로스터 역할 중 하나를 받으면, 해당하는 대시보드 역할을 자동으로 부여합니다. 이미 대시보드 접근 권한을 가진 계정에는 영향을 주지 않습니다.",
-      "memberRoleLinkNone": "(연결 안 됨)",
       "memberRoleLinkSaved": "연결이 업데이트되었습니다.",
       "error": {
         "required": "이 항목은 필수입니다.",
@@ -6943,7 +6811,11 @@
         "roleNameTaken": "이 조직에 이미 같은 이름의 역할이 있습니다.",
         "notFound": "역할을 찾을 수 없습니다.",
         "roleInUse": "이 역할은 아직 최소 하나의 계정에 지정되어 있습니다. 먼저 해당 계정에서 제거하세요."
-      }
+      },
+      "permissionsTitle": "권한",
+      "memberRoleLinksEmpty": "연결된 로스터 역할이 없습니다.",
+      "memberRoleLinkRemove": "이 로스터 역할 연결 해제",
+      "memberRoleLinkAdd": "로스터 역할 추가"
     },
     "news": {
       "title": "뉴스",
@@ -7096,7 +6968,18 @@
           "linkCancel": "취소",
           "image": "이미지 삽입",
           "imageDisabled": "이미지를 삽입하려면 먼저 초안을 저장하세요",
-          "code": "코드 블록"
+          "code": "코드 블록",
+          "toolbar": "서식",
+          "rule": "구분선",
+          "unlink": "링크 제거",
+          "undo": "실행 취소",
+          "redo": "다시 실행",
+          "textStyle": "텍스트 스타일",
+          "paragraph": "일반 텍스트",
+          "h1": "제목 1",
+          "h4": "제목 4",
+          "textSize": "글자 크기",
+          "defaultSize": "기본값"
         },
         "error": {
           "required": "이 항목은 필수입니다.",
@@ -7160,12 +7043,10 @@
       "title": "조직 로그",
       "subtitle": "이 조직의 이름으로 이루어진 모든 변경 사항입니다.",
       "searchPlaceholder": "설명...",
-      "searchSubmit": "검색",
       "subjectLabel": "대상",
       "subjectAny": "모든 대상",
       "eventLabel": "이벤트",
       "eventAny": "모든 이벤트",
-      "loading": "불러오는 중",
       "event": {
         "created": "생성",
         "updated": "수정",
@@ -7193,15 +7074,7 @@
       "columnCreatedAt": "날짜",
       "empty": "기록된 활동이 없습니다.",
       "systemCauser": "시스템",
-      "total": "{count, plural, other {#건}}",
-      "previous": "이전 페이지",
       "next": "다음 페이지"
-    },
-    "veto": {
-      "title": "맵 밴",
-      "subtitle": "조직이 주최하는 대회의 실시간 밴을 설정합니다.",
-      "readOnlyHint": "맵 밴을 관리할 권한이 없습니다.",
-      "noTournaments": "조직의 대회 중 맵 밴이 활성화된 대회가 없습니다. GC Stats 관리자가 활성화해 드립니다."
     },
     "webhooks": {
       "title": "Webhook",
@@ -7795,6 +7668,29 @@
           "sendFailed": "테스트를 보내지 못했습니다. 봇이 이 채널에 쓸 수 있는지 확인하세요."
         }
       }
+    },
+    "targetPicker": {
+      "breadcrumb": "대회 및 경기",
+      "levelTournaments": "대회",
+      "level": {
+        "tournament": "대회",
+        "match": "경기"
+      },
+      "tournamentSearchPlaceholder": "대회 검색…",
+      "matchSearchPlaceholder": "경기 검색…",
+      "tournamentEmpty": "대회를 찾을 수 없습니다.",
+      "matchEmpty": "이 대회에는 경기가 없습니다.",
+      "loading": "불러오는 중…",
+      "selectAll": "모두 선택",
+      "deselectAll": "모두 선택 해제",
+      "clearSelection": "모두 지우기",
+      "selectedInside": "{count}개 선택됨",
+      "openLevel": "{name} 열기",
+      "openMatches": "경기",
+      "goBack": "뒤로 가기",
+      "summaryTitle": "선택 ({count})",
+      "summaryEmpty": "아직 선택된 항목이 없습니다.",
+      "removeTarget": "{name} 제거"
     }
   },
   "globalSearch": {
@@ -8651,69 +8547,6 @@
     "points": "{label} 포인트로 진출",
     "pointsUnknown": "포인트로 진출",
     "iconLabel": "진출 경로"
-  },
-  "veto": {
-    "title": "맵 밴",
-    "invalidLinkTitle": "올바르지 않은 밴 링크",
-    "invalidLinkHint": "이 링크가 올바르지 않거나 이 대회에서 밴이 활성화되지 않았습니다. 주최자에게 새 링크를 요청하세요.",
-    "noMatch": "지금은 밴할 경기가 없습니다. 다음 경기가 준비되면 이 페이지가 자동으로 업데이트됩니다.",
-    "you": "우리 팀",
-    "opponent": "상대 팀",
-    "ready": "준비 완료",
-    "bestOf": "BO{count}",
-    "poolError": "이 경기의 맵 풀이 아직 완성되지 않았습니다. 주최자에게 설정을 요청하세요.",
-    "waitingTitle": "밴할 준비가 되었나요?",
-    "waitingHint": "양 팀이 모두 준비되면 밴이 시작됩니다.",
-    "readyButton": "준비 완료",
-    "cancelReady": "아직 준비 안 됨",
-    "chooseFirstTitle": "누가 밴을 시작할까요?",
-    "chooseFirstHint": "먼저 밴할 팀을 선택하세요.",
-    "weStart": "우리가 시작",
-    "opponentStarts": "{team} 시작",
-    "waitingChoice": "{team}이(가) 시작 팀을 선택하고 있습니다.",
-    "yourTurn": {
-      "ban": "당신의 차례입니다: 맵을 밴하세요",
-      "pick": "당신의 차례입니다: 맵을 픽하세요",
-      "side": "당신의 차례입니다: 진영을 선택하세요"
-    },
-    "stepWaiting": {
-      "ban": "상대가 밴할 맵을 고르고 있습니다.",
-      "pick": "상대가 픽할 맵을 고르고 있습니다.",
-      "side": "상대가 진영을 고르고 있습니다."
-    },
-    "theirTurn": "{team}의 차례",
-    "attack": "공격",
-    "defense": "수비",
-    "toBeDecided": "미정",
-    "stepLabel": {
-      "ban": "밴",
-      "pick": "픽",
-      "side": "진영",
-      "decider": "디사이더"
-    },
-    "vetoDone": "밴이 끝났습니다. 경기 힘내세요!",
-    "gameFinishedHint": "경기가 끝나면 이 버튼을 눌러 GC Stats 스태프에게 알려 주세요. 대회 주최자에게는 알림이 가지 않습니다.",
-    "gameFinishedButton": "경기가 끝났습니다",
-    "staffNotified": "GC Stats 스태프에게 알렸습니다(대회 주최자에게는 알리지 않았습니다).",
-    "previousMatch": "이전 경기",
-    "nextMatch": "다음 경기",
-    "error": {
-      "unknown": "문제가 발생했습니다. 다시 시도하세요.",
-      "network": "연결에 문제가 있습니다. 다시 시도하세요.",
-      "notFound": "이 경기는 사용할 수 없습니다.",
-      "notAllowed": "이 경기의 참가자가 아닙니다.",
-      "wrongPhase": "지금은 이 행동을 할 수 없습니다.",
-      "notYourTurn": "당신의 차례가 아닙니다.",
-      "wrongStep": "예상된 행동이 아닙니다.",
-      "mapUnavailable": "이 맵은 사용할 수 없습니다.",
-      "invalidSide": "올바르지 않은 진영입니다.",
-      "noStep": "밴이 이미 끝났습니다.",
-      "poolInvalid": "이 경기의 맵 풀이 완성되지 않았습니다.",
-      "alreadyNotified": "스태프에게 이미 알렸습니다.",
-      "matchCompleted": "이 경기는 이미 끝났습니다.",
-      "rateLimited": "요청이 너무 많습니다. 잠시 기다려 주세요.",
-      "invalidRequest": "올바르지 않은 요청입니다."
-    }
   },
   "game": {
     "switcherLabel": "게임",

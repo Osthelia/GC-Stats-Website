@@ -8,660 +8,331 @@
 
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { RequiredMark } from "@/components/admin/required-mark";
-import { EntitySinglePicker } from "@/components/dashboard/news/entity-single-picker";
-import type { EntityOption } from "@/components/dashboard/news/entity-multi-picker";
-import { STREAM_PLATFORMS, STREAM_CHANNEL_TYPES } from "@/lib/stream-platforms";
+import { PencilIcon, PlusIcon, Trash2Icon, UnlinkIcon } from "lucide-react";
+import { useRouter } from "@/i18n/navigation";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Segmented } from "@osthelia/dashboard-ui/components/segmented";
+import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
+import { OrgStreamChannelDialog } from "@/components/dashboard/org-stream-channel-dialog";
+import { OrgStreamLinkForm } from "@/components/dashboard/org-stream-link-form";
+import { deleteStreamChannel, unlinkStreamChannelFromMatch } from "@/actions/dashboard-streams";
 import type { OrganizationStreamChannelRow, OrganizationStreamLink } from "@/lib/dashboard-streams-data";
 import type { NewsLanguageOption } from "@/lib/news-languages";
-import { useMatchTimeFilter } from "@/hooks/use-match-time-filter";
-import { MatchTimeFilterBar } from "@/components/dashboard/match-time-filter-bar";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import {
-  createStreamChannel,
-  updateStreamChannel,
-  deleteStreamChannel,
-  searchTournamentsForStreamLink,
-  getMatchOptionsForStreamLink,
-  linkStreamChannelToMatches,
-  unlinkStreamChannelFromMatch,
-  type StreamChannelInput,
-  type StreamChannelFieldErrors,
-  type CreditMatchOption,
-} from "@/actions/dashboard-streams";
 import { useGame } from "@/lib/use-game";
 
-function platformItems(t: ReturnType<typeof useTranslations>): Record<string, string> {
-  return Object.fromEntries(STREAM_PLATFORMS.map((p) => [p, t(`platform.${p}` as "platform.twitch")]));
-}
+type TimeFilter = "upcoming" | "all";
 
-function typeItems(t: ReturnType<typeof useTranslations>): Record<string, string> {
-  return Object.fromEntries(STREAM_CHANNEL_TYPES.map((v) => [v, t(`type.${v}` as "type.official")]));
-}
-
-function TypeField({
-  value,
-  onChange,
-  items,
-  error,
-  disabled,
-  compact,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  items: Record<string, string>;
-  error?: string;
-  disabled?: boolean;
-  compact?: boolean;
-}) {
-  const t = useTranslations("dashboard.streams");
-  return (
-    <div className={`flex flex-col ${compact ? "gap-1" : "gap-1.5"}`}>
-      <Label className={compact ? "text-[11px] text-muted-foreground" : undefined}>
-        {t("typeLabel")}
-        <RequiredMark />
-      </Label>
-      <Select items={items} value={value} onValueChange={(v) => v && onChange(v)} disabled={disabled}>
-        <SelectTrigger aria-invalid={!!error} className="w-full">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {STREAM_CHANNEL_TYPES.map((v) => (
-            <SelectItem key={v} value={v}>
-              {items[v]}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      {error && <p className="text-xs text-destructive">{error}</p>}
-    </div>
-  );
-}
-
-function ChannelRow({
-  organizationId,
-  canEdit,
-  canDelete,
-  channel,
-  languages,
-  onSaved,
-  onDeleted,
-}: {
-  organizationId: number;
-  canEdit: boolean;
-  canDelete: boolean;
-  channel: OrganizationStreamChannelRow;
-  languages: NewsLanguageOption[];
-  onSaved: (updated: OrganizationStreamChannelRow) => void;
-  onDeleted: (id: number) => void;
-}) {
-  const game = useGame();
-  const t = useTranslations("dashboard.streams");
-  const [isPending, startTransition] = useTransition();
-  const [form, setForm] = useState<StreamChannelInput>({
-    name: channel.name,
-    platform: channel.platform,
-    type: channel.type,
-    url: channel.url,
-    languageCode: channel.languageCode,
-    isActive: channel.isActive,
-  });
-  const [fieldErrors, setFieldErrors] = useState<StreamChannelFieldErrors>({});
-  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
-
-  const set = <K extends keyof StreamChannelInput>(key: K, value: StreamChannelInput[K]) => setForm((prev) => ({ ...prev, [key]: value }));
-  const platItems = platformItems(t);
-  const typItems = typeItems(t);
-  const langItems = Object.fromEntries(languages.map((l) => [l.code, l.name]));
-  const err = (field: keyof StreamChannelFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}` as "error.required") : undefined);
-
-  function handleSave() {
-    setFieldErrors({});
-    startTransition(async () => {
-      const result = await updateStreamChannel(game, organizationId, channel.id, form);
-      if (!result.ok) {
-        setFieldErrors(result.fieldErrors);
-        return;
-      }
-      onSaved({
-        id: channel.id,
-        name: form.name.trim(),
-        platform: form.platform,
-        type: form.type,
-        url: form.url.trim(),
-        languageCode: form.languageCode,
-        isActive: form.isActive,
-      });
-      toast.success(t("saveSuccess"));
-    });
-  }
-
-  function confirmDelete() {
-    setDeleteConfirmOpen(false);
-    startTransition(async () => {
-      const result = await deleteStreamChannel(game, organizationId, channel.id);
-      if (!result.ok) {
-        toast.error(t("deleteError"));
-        return;
-      }
-      onDeleted(channel.id);
-      toast.success(t("deleteSuccess"));
-    });
-  }
-
-  return (
-    <div className="flex flex-col gap-3 rounded-lg border p-3">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="flex flex-col gap-1">
-          <Label className="text-[11px] text-muted-foreground">
-            {t("nameLabel")}
-            <RequiredMark />
-          </Label>
-          <Input value={form.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!fieldErrors.name} disabled={!canEdit} />
-          {err("name") && <p className="text-xs text-destructive">{err("name")}</p>}
-        </div>
-        <div className="flex flex-col gap-1">
-          <Label className="text-[11px] text-muted-foreground">
-            {t("platformLabel")}
-            <RequiredMark />
-          </Label>
-          <Select items={platItems} value={form.platform} onValueChange={(v) => v && set("platform", v)} disabled={!canEdit}>
-            <SelectTrigger aria-invalid={!!fieldErrors.platform} className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {STREAM_PLATFORMS.map((p) => (
-                <SelectItem key={p} value={p}>
-                  {platItems[p]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {err("platform") && <p className="text-xs text-destructive">{err("platform")}</p>}
-        </div>
-        <TypeField value={form.type} onChange={(v) => set("type", v)} items={typItems} error={err("type")} disabled={!canEdit} compact />
-        <div className="flex flex-col gap-1">
-          <Label className="text-[11px] text-muted-foreground">
-            {t("urlLabel")}
-            <RequiredMark />
-          </Label>
-          <Input value={form.url} onChange={(e) => set("url", e.target.value)} aria-invalid={!!fieldErrors.url} disabled={!canEdit} />
-          {err("url") && <p className="text-xs text-destructive">{err("url")}</p>}
-        </div>
-        <div className="flex flex-col gap-1">
-          <Label className="text-[11px] text-muted-foreground">
-            {t("languageLabel")}
-            <RequiredMark />
-          </Label>
-          <Select items={langItems} value={form.languageCode} onValueChange={(v) => v && set("languageCode", v)} disabled={!canEdit}>
-            <SelectTrigger aria-invalid={!!fieldErrors.languageCode} className="w-full">
-              <SelectValue placeholder={t("languagePlaceholder")} />
-            </SelectTrigger>
-            <SelectContent>
-              {languages.map((l) => (
-                <SelectItem key={l.code} value={l.code}>
-                  {l.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {err("languageCode") && <p className="text-xs text-destructive">{err("languageCode")}</p>}
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between">
-        <label className="flex items-center gap-2 text-sm">
-          <Checkbox checked={form.isActive} onCheckedChange={(checked) => set("isActive", checked === true)} disabled={!canEdit} />
-          {t("activeLabel")}
-        </label>
-        {(canEdit || canDelete) && (
-          <div className="flex gap-2">
-            {canEdit && (
-              <Button variant="outline" size="sm" disabled={isPending} onClick={handleSave}>
-                {t("save")}
-              </Button>
-            )}
-            {canDelete && (
-              <Button
-                variant="ghost"
-                size="sm"
-                disabled={isPending}
-                onClick={() => setDeleteConfirmOpen(true)}
-                className="text-destructive hover:text-destructive"
-              >
-                {t("deleteButton")}
-              </Button>
-            )}
-          </div>
-        )}
-      </div>
-
-      <ConfirmDialog
-        open={deleteConfirmOpen}
-        onOpenChange={setDeleteConfirmOpen}
-        title={t("deleteButton")}
-        description={t("deleteConfirm", { name: channel.name })}
-        confirmLabel={t("deleteButton")}
-        cancelLabel={t("cancel")}
-        onConfirm={confirmDelete}
-        isPending={isPending}
-      />
-    </div>
-  );
-}
-
-function AddChannelForm({ organizationId, languages, onAdded }: { organizationId: number; languages: NewsLanguageOption[]; onAdded: () => void }) {
-  const game = useGame();
-  const t = useTranslations("dashboard.streams");
-  const [isPending, startTransition] = useTransition();
-  const [form, setForm] = useState<StreamChannelInput>({
-    name: "",
-    platform: STREAM_PLATFORMS[0],
-    type: STREAM_CHANNEL_TYPES[0],
-    url: "",
-    languageCode: languages[0]?.code ?? "",
-    isActive: true,
-  });
-  const [fieldErrors, setFieldErrors] = useState<StreamChannelFieldErrors>({});
-
-  const set = <K extends keyof StreamChannelInput>(key: K, value: StreamChannelInput[K]) => setForm((prev) => ({ ...prev, [key]: value }));
-  const platItems = platformItems(t);
-  const typItems = typeItems(t);
-  const langItems = Object.fromEntries(languages.map((l) => [l.code, l.name]));
-  const err = (field: keyof StreamChannelFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}` as "error.required") : undefined);
-
-  function handleAdd() {
-    setFieldErrors({});
-    startTransition(async () => {
-      const result = await createStreamChannel(game, organizationId, form);
-      if (!result.ok) {
-        setFieldErrors(result.fieldErrors);
-        return;
-      }
-      setForm({ name: "", platform: STREAM_PLATFORMS[0], type: STREAM_CHANNEL_TYPES[0], url: "", languageCode: languages[0]?.code ?? "", isActive: true });
-      toast.success(t("addSuccess"));
-      onAdded();
-    });
-  }
-
-  return (
-    <div className="flex flex-col gap-3 border-b pb-4">
-      <p className="text-sm font-medium">{t("addTitle")}</p>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="flex flex-col gap-1.5">
-          <Label>
-            {t("nameLabel")}
-            <RequiredMark />
-          </Label>
-          <Input value={form.name} onChange={(e) => set("name", e.target.value)} placeholder={t("namePlaceholder")} aria-invalid={!!fieldErrors.name} />
-          {err("name") && <p className="text-xs text-destructive">{err("name")}</p>}
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label>
-            {t("platformLabel")}
-            <RequiredMark />
-          </Label>
-          <Select items={platItems} value={form.platform} onValueChange={(v) => v && set("platform", v)}>
-            <SelectTrigger className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {STREAM_PLATFORMS.map((p) => (
-                <SelectItem key={p} value={p}>
-                  {platItems[p]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {err("platform") && <p className="text-xs text-destructive">{err("platform")}</p>}
-        </div>
-        <TypeField value={form.type} onChange={(v) => set("type", v)} items={typItems} error={err("type")} />
-        <div className="flex flex-col gap-1.5">
-          <Label>
-            {t("urlLabel")}
-            <RequiredMark />
-          </Label>
-          <Input value={form.url} onChange={(e) => set("url", e.target.value)} placeholder={t("urlPlaceholder")} aria-invalid={!!fieldErrors.url} />
-          {err("url") && <p className="text-xs text-destructive">{err("url")}</p>}
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label>
-            {t("languageLabel")}
-            <RequiredMark />
-          </Label>
-          <Select items={langItems} value={form.languageCode} onValueChange={(v) => v && set("languageCode", v)}>
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder={t("languagePlaceholder")} />
-            </SelectTrigger>
-            <SelectContent>
-              {languages.map((l) => (
-                <SelectItem key={l.code} value={l.code}>
-                  {l.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {err("languageCode") && <p className="text-xs text-destructive">{err("languageCode")}</p>}
-        </div>
-        <div className="flex items-end">
-          <Button variant="outline" disabled={isPending} onClick={handleAdd} className="w-full">
-            {t("addSubmit")}
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function AddLinkForm({
-  organizationId,
-  channels,
-  languages,
-  onAdded,
-}: {
-  organizationId: number;
-  channels: OrganizationStreamChannelRow[];
-  languages: NewsLanguageOption[];
-  onAdded: () => void;
-}) {
-  const game = useGame();
-  const t = useTranslations("dashboard.streams");
-  const [isPending, startTransition] = useTransition();
-  const [channelId, setChannelId] = useState<string | null>(channels[0] ? String(channels[0].id) : null);
-  const [tournament, setTournament] = useState<EntityOption | null>(null);
-  const [matchOptions, setMatchOptions] = useState<CreditMatchOption[]>([]);
-  const [selectedMatchIds, setSelectedMatchIds] = useState<Set<number>>(new Set());
-  const [matchFilter, setMatchFilter] = useState("");
-  const [loadingMatches, setLoadingMatches] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const platItems = platformItems(t);
-  const channelLabel = (c: OrganizationStreamChannelRow) =>
-    `${c.name} (${platItems[c.platform] ?? c.platform} - ${languages.find((l) => l.code === c.languageCode)?.name ?? c.languageCode})`;
-  const channelItems = Object.fromEntries(channels.map((c) => [String(c.id), channelLabel(c)]));
-
-  useEffect(() => {
-    setSelectedMatchIds(new Set());
-    setMatchFilter("");
-    if (!tournament) {
-      setMatchOptions([]);
-      return;
-    }
-    let cancelled = false;
-    setLoadingMatches(true);
-    getMatchOptionsForStreamLink(game, organizationId, tournament.id).then((rows) => {
-      if (cancelled) return;
-      setMatchOptions(rows);
-      setLoadingMatches(false);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [game, organizationId, tournament]);
-
-  const visibleMatches = matchOptions.filter((m) => m.label.toLowerCase().includes(matchFilter.toLowerCase()));
-
-  function toggleMatch(id: number) {
-    setSelectedMatchIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }
-
-  function handleLink() {
-    setError(null);
-    if (channelId === null || !tournament || selectedMatchIds.size === 0) return;
-    startTransition(async () => {
-      const result = await linkStreamChannelToMatches(game, organizationId, Number(channelId), tournament.id, [...selectedMatchIds]);
-      if (!result.ok) {
-        setError(t(`error.${result.error}` as "error.channelNotFound"));
-        return;
-      }
-      setSelectedMatchIds(new Set());
-      toast.success(t("linkManySuccess", { linked: result.linked, alreadyLinked: result.alreadyLinked }));
-      onAdded();
-    });
-  }
-
-  return (
-    <div className="flex flex-col gap-3">
-      <p className="text-sm font-medium">{t("linksTitle")}</p>
-      <p className="text-sm text-muted-foreground">{t("linksHint")}</p>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="flex flex-col gap-1.5">
-          <Label>
-            {t("channelLabel")}
-            <RequiredMark />
-          </Label>
-          <Select items={channelItems} value={channelId} onValueChange={(v) => v && setChannelId(v)} disabled={channels.length === 0}>
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder={t("channelPlaceholder")} />
-            </SelectTrigger>
-            <SelectContent>
-              {channels.map((c) => (
-                <SelectItem key={c.id} value={String(c.id)}>
-                  {channelLabel(c)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label>
-            {t("tournamentLabel")}
-            <RequiredMark />
-          </Label>
-          <EntitySinglePicker
-            value={tournament}
-            onChange={setTournament}
-            search={(q) => searchTournamentsForStreamLink(game, organizationId, q).then((rows) => rows.map((r) => ({ id: r.id, label: r.name })))}
-            placeholder={t("tournamentPlaceholder")}
-            searchPlaceholder={t("tournamentSearchPlaceholder")}
-            noResultsLabel={t("tournamentNoResults")}
-            clearLabel={t("clear")}
-          />
-        </div>
-      </div>
-
-      {tournament && (
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <Label>
-              {t("matchLabel")}
-              <RequiredMark />
-            </Label>
-            <div className="flex items-center gap-3">
-              <span className="text-xs text-muted-foreground">{t("matchSelectedCount", { count: selectedMatchIds.size })}</span>
-              <button
-                type="button"
-                onClick={() => setSelectedMatchIds(new Set(visibleMatches.map((m) => m.id)))}
-                className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {t("matchSelectAll")}
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedMatchIds(new Set())}
-                className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {t("matchClearSelection")}
-              </button>
-            </div>
-          </div>
-          <Input value={matchFilter} onChange={(e) => setMatchFilter(e.target.value)} placeholder={t("matchSearchPlaceholder")} />
-          <div className="max-h-64 overflow-y-auto rounded-lg border">
-            {loadingMatches && <p className="p-3 text-sm text-muted-foreground">{t("matchLoading")}</p>}
-            {!loadingMatches && visibleMatches.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t("matchPlaceholder")}</p>}
-            {!loadingMatches &&
-              visibleMatches.map((m) => (
-                <label key={m.id} className="flex cursor-pointer items-center gap-2 border-b px-3 py-2 text-sm last:border-0 hover:bg-accent/40">
-                  <Checkbox checked={selectedMatchIds.has(m.id)} onCheckedChange={() => toggleMatch(m.id)} />
-                  <span className="truncate">{m.label}</span>
-                </label>
-              ))}
-          </div>
-        </div>
-      )}
-
-      <div>
-        <Button variant="outline" disabled={isPending || channels.length === 0 || !tournament || selectedMatchIds.size === 0} onClick={handleLink}>
-          {t("linkSubmit")}
-        </Button>
-      </div>
-      {error && <p className="text-sm text-destructive">{error}</p>}
-    </div>
-  );
-}
-
+/** Stream channels of the organization and the matches they are linked to, dashboard v2 tables with dialogs for every create, edit and link. */
 export function OrgStreamsPanel({
   organizationId,
-  initialChannels,
-  initialLinks,
+  title,
+  hint,
+  channels,
+  links,
   languages,
-  canView,
   canEdit,
   canDelete,
   canLink,
 }: {
   organizationId: number;
-  initialChannels: OrganizationStreamChannelRow[];
-  initialLinks: OrganizationStreamLink[];
+  title: string;
+  hint: string;
+  channels: OrganizationStreamChannelRow[];
+  links: OrganizationStreamLink[];
   languages: NewsLanguageOption[];
-  canView: boolean;
   canEdit: boolean;
   canDelete: boolean;
   canLink: boolean;
 }) {
   const game = useGame();
   const t = useTranslations("dashboard.streams");
-  const [channels, setChannels] = useState(initialChannels);
-  const [links, setLinks] = useState(initialLinks);
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const canManageChannel = canEdit || canDelete;
-  const linksFilter = useMatchTimeFilter(links, (l) => l.scheduledAt, "upcoming");
+  const [editing, setEditing] = useState<OrganizationStreamChannelRow | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [deleting, setDeleting] = useState<OrganizationStreamChannelRow | null>(null);
   const [unlinking, setUnlinking] = useState<OrganizationStreamLink | null>(null);
+  const [timeFilter, setTimeFilter] = useState<TimeFilter>("upcoming");
+
+  const languageName = (code: string) => languages.find((l) => l.code === code)?.name ?? code;
+  const canManageChannel = canEdit || canDelete;
+
+  const linkRows = useMemo(() => {
+    if (timeFilter === "all") return links;
+    const nowIso = new Date().toISOString();
+    // A match without a known date is never hidden.
+    return links.filter((l) => l.scheduledAt === null || l.scheduledAt >= nowIso);
+  }, [links, timeFilter]);
+
+  function confirmDelete() {
+    if (!deleting) return;
+    const target = deleting;
+    startTransition(async () => {
+      const result = await deleteStreamChannel(game, organizationId, target.id);
+      setDeleting(null);
+      if (!result.ok) {
+        toast.error(t("deleteError"));
+        return;
+      }
+      router.refresh();
+      toast.success(t("deleteSuccess"));
+    });
+  }
 
   function confirmUnlink() {
     if (!unlinking) return;
-    const link = unlinking;
-    setUnlinking(null);
+    const target = unlinking;
     startTransition(async () => {
-      const result = await unlinkStreamChannelFromMatch(game, organizationId, link.channelId, link.matchId);
+      const result = await unlinkStreamChannelFromMatch(game, organizationId, target.channelId, target.matchId);
+      setUnlinking(null);
       if (!result.ok) {
         toast.error(t("unlinkError"));
         return;
       }
-      setLinks((prev) => prev.filter((l) => !(l.channelId === link.channelId && l.matchId === link.matchId)));
+      router.refresh();
       toast.success(t("unlinkSuccess"));
     });
   }
 
-  if (!canView) return <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{t("readOnlyHint")}</p>;
+  const channelColumns = useMemo<ColumnDef<OrganizationStreamChannelRow>[]>(
+    () => [
+      {
+        accessorKey: "name",
+        header: ({ column }) => <SortHeader column={column}>{t("nameLabel")}</SortHeader>,
+        cell: ({ row }) => <span className="font-medium">{row.original.name}</span>,
+      },
+      {
+        id: "platform",
+        accessorFn: (c) => t(`platform.${c.platform}` as "platform.twitch"),
+        header: ({ column }) => <SortHeader column={column}>{t("platformLabel")}</SortHeader>,
+        cell: ({ row }) => <Badge variant="outline">{t(`platform.${row.original.platform}` as "platform.twitch")}</Badge>,
+      },
+      {
+        id: "type",
+        accessorFn: (c) => t(`type.${c.type}` as "type.official"),
+        header: ({ column }) => <SortHeader column={column}>{t("typeLabel")}</SortHeader>,
+        cell: ({ row }) => <span className="text-muted-foreground">{t(`type.${row.original.type}` as "type.official")}</span>,
+      },
+      {
+        id: "language",
+        accessorFn: (c) => languageName(c.languageCode),
+        header: ({ column }) => <SortHeader column={column}>{t("languageLabel")}</SortHeader>,
+        cell: ({ row }) => <span className="text-muted-foreground">{languageName(row.original.languageCode)}</span>,
+      },
+      {
+        accessorKey: "url",
+        header: t("urlLabel"),
+        enableSorting: false,
+        cell: ({ row }) => (
+          <a
+            href={row.original.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block max-w-64 truncate text-muted-foreground hover:text-foreground hover:underline"
+          >
+            {row.original.url}
+          </a>
+        ),
+      },
+      {
+        id: "status",
+        accessorFn: (c) => (c.isActive ? "0" : "1"),
+        header: ({ column }) => <SortHeader column={column}>{t("statusLabel")}</SortHeader>,
+        cell: ({ row }) => (
+          <Badge variant={row.original.isActive ? "success" : "secondary"}>{row.original.isActive ? t("statusActive") : t("statusInactive")}</Badge>
+        ),
+      },
+      ...(canManageChannel
+        ? [
+            {
+              id: "actions",
+              header: "",
+              enableSorting: false,
+              cell: ({ row }) => (
+                <div className="flex justify-end gap-2">
+                  {canEdit && (
+                    <Button variant="outline" size="sm" onClick={() => setEditing(row.original)}>
+                      <PencilIcon />
+                      {t("editButton")}
+                    </Button>
+                  )}
+                  {canDelete && (
+                    <Button
+                      variant="outline"
+                      size="icon-sm"
+                      aria-label={t("deleteButton")}
+                      onClick={() => setDeleting(row.original)}
+                      className="text-destructive hover:text-destructive"
+                    >
+                      <Trash2Icon />
+                    </Button>
+                  )}
+                </div>
+              ),
+            } satisfies ColumnDef<OrganizationStreamChannelRow>,
+          ]
+        : []),
+    ],
+    // languageName only depends on the languages list.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [t, canEdit, canDelete, canManageChannel, languages],
+  );
+
+  const linkColumns = useMemo<ColumnDef<OrganizationStreamLink>[]>(
+    () => [
+      {
+        accessorKey: "channelName",
+        header: ({ column }) => <SortHeader column={column}>{t("channelLabel")}</SortHeader>,
+        cell: ({ row }) => <Badge variant="outline">{row.original.channelName}</Badge>,
+      },
+      {
+        accessorKey: "matchLabel",
+        header: ({ column }) => <SortHeader column={column}>{t("matchLabel")}</SortHeader>,
+        cell: ({ row }) => <span className="font-medium">{row.original.matchLabel}</span>,
+      },
+      {
+        accessorKey: "tournamentName",
+        header: ({ column }) => <SortHeader column={column}>{t("tournamentLabel")}</SortHeader>,
+        cell: ({ row }) => <span className="text-muted-foreground">{row.original.tournamentName}</span>,
+      },
+      {
+        id: "scheduledAt",
+        accessorFn: (l) => l.scheduledAt ?? "",
+        header: ({ column }) => <SortHeader column={column}>{t("dateLabel")}</SortHeader>,
+        cell: ({ row }) => (
+          <span className="text-muted-foreground">{row.original.scheduledAt ? new Date(row.original.scheduledAt).toLocaleString() : "-"}</span>
+        ),
+      },
+      {
+        id: "actions",
+        header: "",
+        enableSorting: false,
+        cell: ({ row }) => (
+          <div className="flex justify-end">
+            <Button variant="outline" size="sm" onClick={() => setUnlinking(row.original)} className="text-destructive hover:text-destructive">
+              <UnlinkIcon />
+              {t("unlinkButton")}
+            </Button>
+          </div>
+        ),
+      },
+    ],
+    [t],
+  );
 
   return (
-    <div className="flex flex-col gap-4">
-      {!canManageChannel && <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{t("readOnlyHint")}</p>}
+    <div className="flex flex-col gap-8">
+      <h1 className="flex items-center gap-2 text-2xl font-semibold">
+        {title}
+        <AdminInfoHint>{hint}</AdminInfoHint>
+      </h1>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("channelsTitle")}</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-          {canEdit && <AddChannelForm organizationId={organizationId} languages={languages} onAdded={() => window.location.reload()} />}
-          {channels.length === 0 && <p className="text-sm text-muted-foreground">{t("empty")}</p>}
-          <div className="flex flex-col gap-3">
-            {channels.map((c) => (
-              <ChannelRow
-                key={c.id}
-                organizationId={organizationId}
-                canEdit={canEdit}
-                canDelete={canDelete}
-                channel={c}
-                languages={languages}
-                onSaved={(updated) => setChannels((prev) => prev.map((ch) => (ch.id === updated.id ? updated : ch)))}
-                onDeleted={(id) => setChannels((prev) => prev.filter((ch) => ch.id !== id))}
-              />
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-
-      {canLink && (
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("linksTitle")}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <AddLinkForm organizationId={organizationId} channels={channels} languages={languages} onAdded={() => window.location.reload()} />
-            <div className="flex flex-col gap-4 border-t pt-4">
-              {links.length === 0 && <p className="text-sm text-muted-foreground">{t("linkEmpty")}</p>}
-              {links.length > 0 && (
-                <MatchTimeFilterBar
-                  showAll={linksFilter.showAll}
-                  onShowAllChange={linksFilter.setShowAll}
-                  defaultFilterLabel={t("filterUpcoming")}
-                  allLabel={t("filterAll")}
-                  page={linksFilter.page}
-                  totalPages={linksFilter.totalPages}
-                  onPageChange={linksFilter.setPage}
-                  previousLabel={t("previous")}
-                  nextLabel={t("next")}
-                  pageOfLabel={t("pageOf", { page: linksFilter.page, total: linksFilter.totalPages })}
-                />
-              )}
-              {links.length > 0 && linksFilter.pageItems.length === 0 && <p className="text-sm text-muted-foreground">{t("linkFilterEmpty")}</p>}
-              {linksFilter.pageItems.length > 0 && (
-                <div className="flex flex-col gap-2">
-                  {linksFilter.pageItems.map((l) => (
-                    <div key={`${l.channelId}-${l.matchId}`} className="flex items-center justify-between gap-2 rounded-lg border p-2.5">
-                      <div className="flex min-w-0 flex-col gap-0.5">
-                        <div className="flex items-center gap-1.5">
-                          <Badge variant="outline">{l.channelName}</Badge>
-                          <span className="truncate text-sm font-medium">{l.matchLabel}</span>
-                        </div>
-                        <span className="text-xs text-muted-foreground">{l.tournamentName}</span>
-                      </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        disabled={isPending}
-                        onClick={() => setUnlinking(l)}
-                        className="shrink-0 text-destructive hover:text-destructive"
-                      >
-                        {t("unlinkButton")}
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
+      {!canManageChannel && !canLink && (
+        <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{t("readOnlyHint")}</p>
       )}
 
-      <ConfirmDialog
+      {canLink && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-lg font-semibold">{t("linksTitle")}</h2>
+          <OrgStreamLinkForm organizationId={organizationId} channels={channels} languages={languages} />
+
+          <DataTable
+            columns={linkColumns}
+            data={linkRows}
+            getRowId={(row) => `${row.channelId}-${row.matchId}`}
+            empty={links.length === 0 ? t("linkEmpty") : t("linkFilterEmpty")}
+            initialSorting={[{ id: "scheduledAt", desc: false }]}
+            toolbar={(table) => (
+              <div className="flex flex-wrap items-center gap-3">
+                <Input
+                  value={(table.getState().globalFilter as string) ?? ""}
+                  onChange={(e) => table.setGlobalFilter(e.target.value)}
+                  placeholder={t("linkSearchPlaceholder")}
+                  aria-label={t("linkSearchPlaceholder")}
+                  className="max-w-64"
+                />
+                <Segmented
+                  label={t("linksTitle")}
+                  value={timeFilter}
+                  onValueChange={setTimeFilter}
+                  className="ml-auto"
+                  options={[
+                    { value: "upcoming", label: t("filterUpcoming") },
+                    { value: "all", label: t("filterAll") },
+                  ]}
+                />
+              </div>
+            )}
+          />
+        </section>
+      )}
+
+      <section className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold">{t("channelsTitle")}</h2>
+          {canEdit && (
+            <Button onClick={() => setCreating(true)}>
+              <PlusIcon />
+              {t("addTitle")}
+            </Button>
+          )}
+        </div>
+
+        <DataTable
+          columns={channelColumns}
+          data={channels}
+          getRowId={(row) => String(row.id)}
+          empty={t("empty")}
+          initialSorting={[{ id: "name", desc: false }]}
+          toolbar={(table) => (
+            <Input
+              value={(table.getState().globalFilter as string) ?? ""}
+              onChange={(e) => table.setGlobalFilter(e.target.value)}
+              placeholder={t("channelSearchPlaceholder")}
+              aria-label={t("channelSearchPlaceholder")}
+              className="max-w-64"
+            />
+          )}
+        />
+      </section>
+
+      <OrgStreamChannelDialog
+        organizationId={organizationId}
+        channel={editing}
+        languages={languages}
+        open={editing !== null}
+        onOpenChange={(open) => !open && setEditing(null)}
+      />
+      <OrgStreamChannelDialog organizationId={organizationId} channel={null} languages={languages} open={creating} onOpenChange={setCreating} />
+
+      <AdminConfirmDialog
+        open={deleting !== null}
+        onOpenChange={(open) => !open && setDeleting(null)}
+        title={t("deleteButton")}
+        description={deleting ? t("deleteConfirm", { name: deleting.name }) : undefined}
+        confirmLabel={t("deleteButton")}
+        cancelLabel={t("cancel")}
+        onConfirm={confirmDelete}
+        pending={isPending}
+        destructive
+      />
+      <AdminConfirmDialog
         open={unlinking !== null}
-        onOpenChange={(next) => {
-          if (!next) setUnlinking(null);
-        }}
+        onOpenChange={(open) => !open && setUnlinking(null)}
         title={t("unlinkButton")}
         description={t("unlinkConfirm")}
         confirmLabel={t("unlinkButton")}
         cancelLabel={t("cancel")}
         onConfirm={confirmUnlink}
-        isPending={isPending}
+        pending={isPending}
+        destructive
       />
     </div>
   );

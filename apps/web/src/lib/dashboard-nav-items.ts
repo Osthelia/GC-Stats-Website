@@ -23,7 +23,6 @@ import {
   Radio,
   Film,
   ScrollText,
-  Swords,
   Webhook,
   Bot,
 } from "lucide-react";
@@ -40,8 +39,6 @@ export type DashboardNavItem = {
   permission?: string;
   /** Hidden for an organization linked to a team (no public profile, its staff comes from the team, no production credits). */
   hiddenForTeamLinked?: boolean;
-  /** Only exists for games with a veto system (Valorant), hidden while browsing another game. */
-  vetoOnly?: boolean;
 };
 
 // Mirrors admin-nav-items.ts's shape (top item + collapsible groups, shared
@@ -79,7 +76,6 @@ export const DASHBOARD_ORG_NAV_GROUPS: { key: string; labelKey: string; items: D
     items: [
       { href: (id) => `/dashboard/${id}/streams`, labelKey: "streams", icon: Radio, permission: ORGANIZATION_PERMISSIONS.streamsView },
       { href: (id) => `/dashboard/${id}/vods`, labelKey: "vods", icon: Film, permission: ORGANIZATION_PERMISSIONS.vodsLink },
-      { href: (id) => `/dashboard/${id}/veto`, labelKey: "veto", icon: Swords, permission: ORGANIZATION_PERMISSIONS.vetoManage, vetoOnly: true },
     ],
   },
   {

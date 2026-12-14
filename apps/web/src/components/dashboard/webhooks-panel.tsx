@@ -10,22 +10,25 @@
 
 "use client";
 
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Check, Copy, Eye, Pencil, Plus, RefreshCw, RotateCw, Send, Trash2, Webhook, X } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FormField } from "@/components/admin/form-field";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Switch } from "@osthelia/dashboard-ui/components/switch";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { TeamPicker } from "@/components/admin/team-picker";
 import { FormattedDate } from "@/components/formatted-date";
 import {
@@ -75,10 +78,10 @@ const EMPTY_FORM: FormState = {
   filterOfficial: "all",
 };
 
-const DELIVERY_STATUS_CLASS: Record<string, string> = {
-  success: "bg-emerald-500/15 text-emerald-500",
-  pending: "bg-amber-500/15 text-amber-500",
-  failed: "bg-destructive/15 text-destructive",
+const DELIVERY_STATUS_VARIANT: Record<string, "success" | "warning" | "destructive"> = {
+  success: "success",
+  pending: "warning",
+  failed: "destructive",
 };
 
 function SecretBox({ secret }: { secret: string }) {
@@ -91,9 +94,9 @@ function SecretBox({ secret }: { secret: string }) {
   }
   return (
     <div className="flex items-center gap-2">
-      <code className="min-w-0 flex-1 overflow-x-auto rounded-md border bg-muted px-3 py-2 font-mono text-xs">{secret}</code>
-      <Button type="button" variant="outline" size="icon" onClick={handleCopy} aria-label={t("copySecret")}>
-        {copied ? <Check className="text-emerald-500" /> : <Copy />}
+      <code className="min-w-0 flex-1 overflow-x-auto rounded-lg border bg-muted px-3 py-2 font-mono text-xs">{secret}</code>
+      <Button type="button" variant="outline" size="icon-sm" onClick={handleCopy} aria-label={t("copySecret")}>
+        {copied ? <Check className="text-success" /> : <Copy />}
       </Button>
     </div>
   );
@@ -138,11 +141,8 @@ function EndpointDialog({
   const err = (field: keyof WebhookFieldErrors) => (fieldErrors[field] ? t(`error.${field}.${fieldErrors[field]}`, { ...WEBHOOK_LIMITS }) : undefined);
 
   const discord = form.kind === "discord";
-  const kindItems = Object.fromEntries(WEBHOOK_KINDS.map((v) => [v, t(`kind.${v}`)]));
-  const officialItems = Object.fromEntries(WEBHOOK_OFFICIAL_FILTERS.map((v) => [v, t(`official.${v}`)]));
 
-  function handleSubmit(event: React.FormEvent) {
-    event.preventDefault();
+  function handleSubmit() {
     setFieldErrors({});
     setFormError(null);
     startTransition(async () => {
@@ -173,169 +173,150 @@ function EndpointDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <DialogHeader>
-            <DialogTitle>{editing ? t("editTitle") : t("addTitle")}</DialogTitle>
-            <DialogDescription>{t("dialogDescription")}</DialogDescription>
-          </DialogHeader>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={editing ? t("editTitle") : t("addTitle")}
+      description={t("dialogDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+      size="lg"
+    >
+      <AdminField label={t("kind.label")} htmlFor="wh-kind" required error={err("kind")} hint={t(`kind.hint.${form.kind}`)}>
+        <AdminSelectField
+          id="wh-kind"
+          options={WEBHOOK_KINDS.map((v) => ({ value: v, label: t(`kind.${v}`) }))}
+          value={form.kind}
+          disabled={!!editing}
+          onValueChange={(v) => v && set("kind", v as WebhookKind)}
+        />
+      </AdminField>
 
-          <FormField label={t("kind.label")} htmlFor="wh-kind" required error={err("kind")} hint={t(`kind.hint.${form.kind}`)}>
-            <Select items={kindItems} value={form.kind} disabled={!!editing} onValueChange={(v) => v && set("kind", v as WebhookKind)}>
-              <SelectTrigger id="wh-kind" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {WEBHOOK_KINDS.map((v) => (
-                  <SelectItem key={v} value={v}>
-                    {kindItems[v]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
+      <AdminField label={t("url")} htmlFor="wh-url" required error={err("url")} hint={discord ? t("urlHintDiscord") : t("urlHint")}>
+        <Input
+          id="wh-url"
+          value={form.url}
+          onChange={(e) => set("url", e.target.value)}
+          placeholder={discord ? "https://discord.com/api/webhooks/..." : "https://example.com/webhooks/gcs"}
+          maxLength={WEBHOOK_LIMITS.urlMaxLength}
+          aria-invalid={!!fieldErrors.url}
+        />
+      </AdminField>
 
-          <FormField label={t("url")} htmlFor="wh-url" required error={err("url")} hint={discord ? t("urlHintDiscord") : t("urlHint")}>
-            <Input
-              id="wh-url"
-              value={form.url}
-              onChange={(e) => set("url", e.target.value)}
-              placeholder={discord ? "https://discord.com/api/webhooks/..." : "https://example.com/webhooks/gcs"}
-              maxLength={WEBHOOK_LIMITS.urlMaxLength}
-              aria-invalid={!!fieldErrors.url}
-            />
-          </FormField>
+      <AdminField label={t("descriptionLabel")} htmlFor="wh-description" error={err("description")}>
+        <Input
+          id="wh-description"
+          value={form.description}
+          onChange={(e) => set("description", e.target.value)}
+          maxLength={WEBHOOK_LIMITS.descriptionMaxLength}
+          aria-invalid={!!fieldErrors.description}
+        />
+      </AdminField>
 
-          <FormField label={t("descriptionLabel")} htmlFor="wh-description" error={err("description")}>
-            <Input
-              id="wh-description"
-              value={form.description}
-              onChange={(e) => set("description", e.target.value)}
-              maxLength={WEBHOOK_LIMITS.descriptionMaxLength}
-              aria-invalid={!!fieldErrors.description}
-            />
-          </FormField>
-
-          {!discord && (
-            <FormField label={t("events")} htmlFor="wh-events" required error={err("events")}>
-              <div id="wh-events" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {WEBHOOK_EVENTS.map((event) => (
-                  <label
-                    key={event}
-                    className="flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors hover:bg-muted active:bg-muted/70"
-                  >
-                    <Checkbox checked={form.events.includes(event)} onCheckedChange={() => set("events", toggle(form.events, event))} />
-                    <span className="flex flex-col">
-                      <span className="font-medium">{t(`event.${event}`)}</span>
-                      <span className="font-mono text-[11px] text-muted-foreground">{event}</span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </FormField>
-          )}
-
-          <div className="flex flex-col gap-3 rounded-lg border p-3">
-            <div>
-              <p className="text-sm font-medium">{t("filtersTitle")}</p>
-              <p className="text-xs text-muted-foreground">{t("filtersHint")}</p>
-            </div>
-
-            {!discord && (
-              <>
-                <FormField label={t("official.label")} htmlFor="wh-official" error={err("filterOfficial")}>
-                  <Select items={officialItems} value={form.filterOfficial} onValueChange={(v) => v && set("filterOfficial", v as WebhookOfficialFilter)}>
-                    <SelectTrigger id="wh-official" className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {WEBHOOK_OFFICIAL_FILTERS.map((v) => (
-                        <SelectItem key={v} value={v}>
-                          {officialItems[v]}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </FormField>
-
-                <FormField label={t("regions")} htmlFor="wh-regions" error={err("filterRegions")} hint={t("regionsHint")}>
-                  <div id="wh-regions" className="flex flex-wrap gap-1.5">
-                    {regions.map((region) => {
-                      const on = form.filterRegions.includes(region);
-                      return (
-                        <button
-                          key={region}
-                          type="button"
-                          aria-pressed={on}
-                          onClick={() => set("filterRegions", toggle(form.filterRegions, region))}
-                          className={`rounded-full border px-2.5 py-1 text-xs transition-all active:scale-95 ${on ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted"}`}
-                        >
-                          {region}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </FormField>
-              </>
-            )}
-
-            <FormField label={t("teams")} htmlFor="wh-teams" error={err("filterTeamIds")} hint={t("teamsHint")}>
-              <div className="flex flex-col gap-2">
-                {form.filterTeams.length < WEBHOOK_LIMITS.filterTeams && (
-                  <TeamPicker
-                    id="wh-teams"
-                    value={null}
-                    onChange={(team) => team && !form.filterTeams.some((x) => x.id === team.id) && set("filterTeams", [...form.filterTeams, team])}
-                    placeholder={t("teamsPlaceholder")}
-                    searchPlaceholder={t("teamsSearch")}
-                    noResultsLabel={t("teamsNoResults")}
-                    search={searchWebhookTeams}
-                  />
-                )}
-                {form.filterTeams.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {form.filterTeams.map((team) => (
-                      <Badge key={team.id} variant="secondary" className="gap-1 pr-1">
-                        {team.name}
-                        <button
-                          type="button"
-                          onClick={() =>
-                            set(
-                              "filterTeams",
-                              form.filterTeams.filter((x) => x.id !== team.id),
-                            )
-                          }
-                          aria-label={t("removeTeam", { name: team.name })}
-                          className="rounded-sm p-0.5 transition-colors hover:bg-background/60 active:bg-background"
-                        >
-                          <X className="size-3" />
-                        </button>
-                      </Badge>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </FormField>
+      {!discord && (
+        <AdminField label={t("events")} htmlFor="wh-events" required error={err("events")}>
+          <div id="wh-events" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {WEBHOOK_EVENTS.map((event) => (
+              <label
+                key={event}
+                className="flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors hover:bg-muted active:bg-muted/70"
+              >
+                <Checkbox checked={form.events.includes(event)} onCheckedChange={() => set("events", toggle(form.events, event))} />
+                <span className="flex flex-col">
+                  <span className="font-medium">{t(`event.${event}`)}</span>
+                  <span className="font-mono text-[11px] text-muted-foreground">{event}</span>
+                </span>
+              </label>
+            ))}
           </div>
+        </AdminField>
+      )}
 
-          {formError && (
-            <p role="alert" className="text-sm text-destructive">
-              {formError}
-            </p>
-          )}
+      <div className="flex flex-col gap-3 rounded-xl border p-3">
+        <p className="flex items-center gap-1.5 text-sm font-medium">
+          {t("filtersTitle")}
+          <AdminInfoHint>{t("filtersHint")}</AdminInfoHint>
+        </p>
 
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-              {t("cancel")}
-            </Button>
-            <Button type="submit" disabled={isPending}>
-              {isPending ? t("saving") : t("save")}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+        {!discord && (
+          <>
+            <AdminField label={t("official.label")} htmlFor="wh-official" error={err("filterOfficial")}>
+              <AdminSelectField
+                id="wh-official"
+                options={WEBHOOK_OFFICIAL_FILTERS.map((v) => ({ value: v, label: t(`official.${v}`) }))}
+                value={form.filterOfficial}
+                onValueChange={(v) => v && set("filterOfficial", v as WebhookOfficialFilter)}
+              />
+            </AdminField>
+
+            <AdminField label={t("regions")} htmlFor="wh-regions" error={err("filterRegions")} hint={t("regionsHint")}>
+              <div id="wh-regions" className="flex flex-wrap gap-1.5">
+                {regions.map((region) => {
+                  const on = form.filterRegions.includes(region);
+                  return (
+                    <button
+                      key={region}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => set("filterRegions", toggle(form.filterRegions, region))}
+                      className={`rounded-full border px-2.5 py-1 text-xs transition-all active:scale-95 ${on ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted"}`}
+                    >
+                      {region}
+                    </button>
+                  );
+                })}
+              </div>
+            </AdminField>
+          </>
+        )}
+
+        <AdminField label={t("teams")} htmlFor="wh-teams" error={err("filterTeamIds")} hint={t("teamsHint")}>
+          <div className="flex flex-col gap-2">
+            {form.filterTeams.length < WEBHOOK_LIMITS.filterTeams && (
+              <TeamPicker
+                id="wh-teams"
+                value={null}
+                onChange={(team) => team && !form.filterTeams.some((x) => x.id === team.id) && set("filterTeams", [...form.filterTeams, team])}
+                placeholder={t("teamsPlaceholder")}
+                searchPlaceholder={t("teamsSearch")}
+                noResultsLabel={t("teamsNoResults")}
+                search={searchWebhookTeams}
+              />
+            )}
+            {form.filterTeams.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {form.filterTeams.map((team) => (
+                  <Badge key={team.id} variant="secondary" className="gap-1 pr-1">
+                    {team.name}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        set(
+                          "filterTeams",
+                          form.filterTeams.filter((x) => x.id !== team.id),
+                        )
+                      }
+                      aria-label={t("removeTeam", { name: team.name })}
+                      className="rounded-sm p-0.5 transition-colors hover:bg-background/60 active:bg-background"
+                    >
+                      <X className="size-3" />
+                    </button>
+                  </Badge>
+                ))}
+              </div>
+            )}
+          </div>
+        </AdminField>
+      </div>
+
+      {formError && (
+        <p role="alert" className="text-sm text-destructive">
+          {formError}
+        </p>
+      )}
+    </AdminFormDialog>
   );
 }
 
@@ -412,35 +393,114 @@ export function WebhooksPanel({
     } else if (result) toast.error(t("error.notFound"));
   }
 
+  const deliveryColumns = useMemo<ColumnDef<WebhookDeliveryView>[]>(
+    () => [
+      {
+        id: "createdAt",
+        accessorFn: (d) => new Date(d.createdAt).getTime(),
+        header: ({ column }) => <SortHeader column={column}>{t("columnDate")}</SortHeader>,
+        cell: ({ row }) => (
+          <span className="text-xs whitespace-nowrap">
+            <FormattedDate date={row.original.createdAt} mode="datetime" />
+          </span>
+        ),
+      },
+      {
+        accessorKey: "eventType",
+        header: ({ column }) => <SortHeader column={column}>{t("columnEvent")}</SortHeader>,
+        cell: ({ row }) => (
+          <span className="font-mono text-xs">
+            {row.original.eventType}
+            {row.original.entityId != null && <span className="text-muted-foreground"> #{row.original.entityId}</span>}
+          </span>
+        ),
+      },
+      {
+        id: "endpoint",
+        accessorFn: (d) => endpointUrl.get(d.endpointId) ?? "",
+        header: ({ column }) => <SortHeader column={column}>{t("columnEndpoint")}</SortHeader>,
+        cell: ({ row }) => (
+          <span className="block max-w-[220px] truncate font-mono text-xs text-muted-foreground">{endpointUrl.get(row.original.endpointId) ?? "-"}</span>
+        ),
+      },
+      {
+        accessorKey: "status",
+        header: ({ column }) => <SortHeader column={column}>{t("columnStatus")}</SortHeader>,
+        cell: ({ row }) => {
+          const d = row.original;
+          return (
+            <span className="flex items-center gap-1.5">
+              <Badge variant={DELIVERY_STATUS_VARIANT[d.status] ?? "secondary"}>{t(`status.${d.status}`)}</Badge>
+              {(d.lastStatusCode != null || d.lastError) && d.status !== "success" && (
+                <span className="text-xs text-muted-foreground">{d.lastError ?? d.lastStatusCode}</span>
+              )}
+            </span>
+          );
+        },
+      },
+      {
+        accessorKey: "attempts",
+        header: ({ column }) => <SortHeader column={column}>{t("columnAttempts")}</SortHeader>,
+        cell: ({ row }) => <span className="text-xs tabular-nums">{row.original.attempts}</span>,
+      },
+      {
+        id: "actions",
+        header: "",
+        enableSorting: false,
+        cell: ({ row }) => {
+          const d = row.original;
+          if (d.status === "pending") return null;
+          return (
+            <div className="flex justify-end">
+              <Button
+                variant="ghost"
+                size="xs"
+                onClick={async () => reportSend(await run(`redeliver-${d.id}`, () => redeliverWebhook(scope, d.id)))}
+                disabled={busy === `redeliver-${d.id}`}
+              >
+                {busy === `redeliver-${d.id}` ? <Spinner /> : <RotateCw />}
+                {t("redeliver")}
+              </Button>
+            </div>
+          );
+        },
+      },
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run and reportSend only close over stable setters and the router
+    [t, busy, scope, endpoints],
+  );
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Webhook className="size-4" />
-          {t("title")}
-        </CardTitle>
-        <CardDescription>{t("description")}</CardDescription>
-        <CardAction className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => router.refresh()} aria-label={t("refresh")}>
-            <RefreshCw />
-          </Button>
-          <Button size="sm" onClick={() => setDialog({ editing: null })} disabled={!keyActive || endpoints.length >= WEBHOOK_LIMITS.endpointsPerKey}>
-            <Plus />
-            {t("add")}
-          </Button>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-6">
-        {!keyActive && (
-          <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-600 dark:text-amber-400">{t("keyInactive")}</p>
-        )}
+    <>
+      <AdminSectionCard
+        title={
+          <span className="flex items-center gap-2">
+            <Webhook className="size-4" />
+            {t("title")}
+            <AdminInfoHint>{t("description")}</AdminInfoHint>
+          </span>
+        }
+        actions={
+          <>
+            <Button variant="outline" size="icon-sm" onClick={() => router.refresh()} aria-label={t("refresh")}>
+              <RefreshCw />
+            </Button>
+            <Button size="sm" onClick={() => setDialog({ editing: null })} disabled={!keyActive || endpoints.length >= WEBHOOK_LIMITS.endpointsPerKey}>
+              <Plus />
+              {t("add")}
+            </Button>
+          </>
+        }
+        contentClassName="flex flex-col gap-6"
+      >
+        {!keyActive && <p className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning">{t("keyInactive")}</p>}
 
         {endpoints.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("empty")}</p>
         ) : (
           <div className="flex flex-col gap-3">
             {endpoints.map((endpoint) => (
-              <div key={endpoint.id} className="flex flex-col gap-3 rounded-lg border p-4">
+              <div key={endpoint.id} className="flex flex-col gap-3 rounded-xl border p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-2">
@@ -451,6 +511,7 @@ export function WebhooksPanel({
                     {endpoint.disabledReason === "failing" && !endpoint.isActive && <p className="mt-1 text-xs text-destructive">{t("disabledFailing")}</p>}
                   </div>
                   <div className="flex items-center gap-2">
+                    {busy === `toggle-${endpoint.id}` && <Spinner />}
                     <span className="text-xs text-muted-foreground">{endpoint.isActive ? t("active") : t("inactive")}</span>
                     <Switch
                       checked={endpoint.isActive}
@@ -495,7 +556,7 @@ export function WebhooksPanel({
                     onClick={async () => reportSend(await run(`test-${endpoint.id}`, () => sendWebhookTest(scope, endpoint.id)))}
                     disabled={busy === `test-${endpoint.id}`}
                   >
-                    <Send />
+                    {busy === `test-${endpoint.id}` ? <Spinner /> : <Send />}
                     {busy === `test-${endpoint.id}` ? t("testing") : t("test")}
                   </Button>
                   <Button variant="outline" size="sm" onClick={() => setDialog({ editing: endpoint })}>
@@ -505,11 +566,11 @@ export function WebhooksPanel({
                   {endpoint.kind !== "discord" && (
                     <>
                       <Button variant="outline" size="sm" onClick={() => handleReveal(endpoint)} disabled={busy === `reveal-${endpoint.id}`}>
-                        <Eye />
+                        {busy === `reveal-${endpoint.id}` ? <Spinner /> : <Eye />}
                         {t("showSecret")}
                       </Button>
                       <Button variant="outline" size="sm" onClick={() => handleRotate(endpoint)} disabled={busy === `rotate-${endpoint.id}`}>
-                        <RotateCw />
+                        {busy === `rotate-${endpoint.id}` ? <Spinner /> : <RotateCw />}
                         {t("rotateSecret")}
                       </Button>
                     </>
@@ -523,63 +584,11 @@ export function WebhooksPanel({
             ))}
           </div>
         )}
+      </AdminSectionCard>
 
-        <div className="flex flex-col gap-2">
-          <h3 className="text-sm font-medium">{t("deliveriesTitle")}</h3>
-          {deliveries.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t("deliveriesEmpty")}</p>
-          ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t("columnDate")}</TableHead>
-                  <TableHead>{t("columnEvent")}</TableHead>
-                  <TableHead>{t("columnEndpoint")}</TableHead>
-                  <TableHead>{t("columnStatus")}</TableHead>
-                  <TableHead>{t("columnAttempts")}</TableHead>
-                  <TableHead className="text-right" />
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {deliveries.map((d) => (
-                  <TableRow key={d.id}>
-                    <TableCell className="text-xs whitespace-nowrap">
-                      <FormattedDate date={d.createdAt} mode="datetime" />
-                    </TableCell>
-                    <TableCell className="font-mono text-xs">
-                      {d.eventType}
-                      {d.entityId != null && <span className="text-muted-foreground"> #{d.entityId}</span>}
-                    </TableCell>
-                    <TableCell className="max-w-[220px] truncate font-mono text-xs text-muted-foreground">{endpointUrl.get(d.endpointId) ?? "-"}</TableCell>
-                    <TableCell>
-                      <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${DELIVERY_STATUS_CLASS[d.status] ?? ""}`}>
-                        {t(`status.${d.status}`)}
-                      </span>
-                      {(d.lastStatusCode != null || d.lastError) && d.status !== "success" && (
-                        <span className="ml-1.5 text-xs text-muted-foreground">{d.lastError ?? d.lastStatusCode}</span>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-xs tabular-nums">{d.attempts}</TableCell>
-                    <TableCell className="text-right">
-                      {d.status !== "pending" && (
-                        <Button
-                          variant="ghost"
-                          size="xs"
-                          onClick={async () => reportSend(await run(`redeliver-${d.id}`, () => redeliverWebhook(scope, d.id)))}
-                          disabled={busy === `redeliver-${d.id}`}
-                        >
-                          <RotateCw />
-                          {t("redeliver")}
-                        </Button>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
-        </div>
-      </CardContent>
+      <AdminSectionCard title={t("deliveriesTitle")} flush>
+        <DataTable columns={deliveryColumns} data={deliveries} getRowId={(d) => String(d.id)} empty={t("deliveriesEmpty")} />
+      </AdminSectionCard>
 
       {dialog && (
         <EndpointDialog
@@ -606,7 +615,7 @@ export function WebhooksPanel({
         </DialogContent>
       </Dialog>
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
         title={t("deleteTitle")}
@@ -614,9 +623,9 @@ export function WebhooksPanel({
         confirmLabel={t("delete")}
         cancelLabel={t("cancel")}
         onConfirm={handleDelete}
-        isPending={busy?.startsWith("delete-") ?? false}
+        pending={busy?.startsWith("delete-") ?? false}
         destructive
       />
-    </Card>
+    </>
   );
 }

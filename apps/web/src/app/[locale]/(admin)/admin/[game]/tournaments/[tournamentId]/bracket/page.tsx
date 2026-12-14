@@ -10,7 +10,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { getAdminTournament } from "@/lib/admin-tournaments";
 import { getAdminTournamentStages } from "@/lib/tournament-bracket-data";
 import { requireAdminPermission } from "@/lib/rbac";
@@ -58,16 +59,15 @@ export default async function AdminTournamentBracketViewerPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <Link href={`/admin/tournaments/${id}`} className="text-sm text-muted-foreground hover:text-foreground">
-          {t("backToTournament")}
-        </Link>
-        <h1 className="mt-1 text-2xl font-semibold">{tournament.name}</h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
+      <PageHeader
+        variant="plain"
+        back={<AdminBackLink href={`/admin/tournaments/${id}`} label={t("backToTournament")} />}
+        title={tournament.name}
+        subtitle={t("subtitle")}
+      />
 
       {stages.length === 0 ? (
-        <p className="rounded-xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">{tOverview("noStages")}</p>
+        <p className="rounded-2xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">{tOverview("noStages")}</p>
       ) : (
         <BracketViewerPanel tournamentId={id} stages={stages} activeStageId={activeStageId} />
       )}

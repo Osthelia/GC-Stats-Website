@@ -37,10 +37,10 @@ export default async function DashboardOrganizationMembersPage({ params }: { par
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
       <OrgMembersPanel
         organizationId={id}
-        initialMembers={members}
+        title={t("title")}
+        members={members}
         canManage={hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.membersManage)}
         canCreatePerson={hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.peopleCreate)}
         canLinkUser={hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.peopleLinkUser)}

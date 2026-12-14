@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - dashboard-news-data
  *
  * Query helpers for the dashboard news list, scoped to either an
@@ -11,10 +11,11 @@
 
 import { and, asc, desc, eq, isNull, inArray } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { newsAuthors, newsLanguages, users, gameTables } from "@gc-stats/db";
+import { newsAuthors, users, gameTables } from "@gc-stats/db";
 import { newsImageUrl } from "@gc-stats/storage";
 import { slugify } from "@/lib/entity-id";
 import type { GameSlug } from "@gc-stats/db/game";
+import { auth } from "@/auth";
 
 function isScheduled(status: string, publishedAt: Date | null): boolean {
   return status === "published" && !!publishedAt && publishedAt.getTime() > Date.now();
@@ -164,13 +165,17 @@ export type DashboardNewsMessage = {
   body: string;
   createdAt: Date;
   authorName: string | null;
+  /** Written by the viewer, shown on their side of the thread. */
+  isMine: boolean;
 };
 
 export async function listDashboardNewsMessages(game: GameSlug, newsId: number): Promise<DashboardNewsMessage[]> {
   const { newsMessages } = gameTables(game);
+  const viewerId = (await auth())?.user?.id ?? null;
   const rows = await db
     .select({
       id: newsMessages.id,
+      userId: newsMessages.userId,
       type: newsMessages.type,
       body: newsMessages.body,
       createdAt: newsMessages.createdAt,
@@ -182,7 +187,14 @@ export async function listDashboardNewsMessages(game: GameSlug, newsId: number):
     .where(eq(newsMessages.newsId, newsId))
     .orderBy(asc(newsMessages.createdAt));
 
-  return rows.map((r) => ({ id: r.id, type: r.type, body: r.body, createdAt: r.createdAt, authorName: r.name || r.username || null }));
+  return rows.map((r) => ({
+    id: r.id,
+    type: r.type,
+    body: r.body,
+    createdAt: r.createdAt,
+    authorName: r.name || r.username || null,
+    isMine: viewerId !== null && r.userId === viewerId,
+  }));
 }
 
 /** Read-only lookup (no auto-provisioning) — used for the personal article list, where a brand-new author with no articles yet should just see an empty list rather than getting a profile row created by merely visiting it. */
@@ -211,13 +223,4 @@ export async function getOrCreateAuthorProfileId(userId: string, fallbackName: s
   const [created] = await db.insert(newsAuthors).values({ userId, name: fallbackName, slug }).returning({ id: newsAuthors.id });
   if (!created) throw new Error("Insert returned no row");
   return created.id;
-}
-
-export async function isNewsLanguageActive(code: string): Promise<boolean> {
-  const [row] = await db
-    .select({ code: newsLanguages.code })
-    .from(newsLanguages)
-    .where(and(eq(newsLanguages.code, code), eq(newsLanguages.isActive, true)))
-    .limit(1);
-  return !!row;
 }

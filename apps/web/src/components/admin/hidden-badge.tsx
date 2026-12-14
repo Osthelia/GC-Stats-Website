@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - hidden-badge
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -7,13 +7,9 @@
  */
 
 import type { ReactNode } from "react";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 
-/** "Hidden from public" marker on a history entry (team name / logo), same amber accent as the moderation "hidden" status. */
+/** "Hidden from public" marker on a history entry (team name / logo). */
 export function HiddenBadge({ children }: { children: ReactNode }) {
-  return (
-    <Badge variant="outline" className="border-amber-400/20 bg-amber-400/10 text-amber-300">
-      {children}
-    </Badge>
-  );
+  return <Badge variant="warning">{children}</Badge>;
 }

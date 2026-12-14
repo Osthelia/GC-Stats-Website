@@ -13,7 +13,11 @@ import { PERMISSIONS } from "@gc-stats/db";
 import { getGlobalAccess, requireAdminAccess } from "@/lib/rbac";
 import { getAdminChangeRequestCounts } from "@/lib/admin-change-requests";
 import type { AppLocale } from "@/i18n/routing";
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import { SidebarProvider, SidebarInset } from "@osthelia/dashboard-ui/components/sidebar";
+import { ThemeProvider } from "@osthelia/dashboard-ui/components/theme-provider";
+import { themeInitScript } from "@osthelia/dashboard-ui/lib/theme";
+import { densityInitScript } from "@osthelia/dashboard-ui/lib/density";
+import { AdminSettingsProvider } from "@/components/admin/admin-settings-provider";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { AdminHeader } from "@/components/admin/admin-header";
 import { countPendingDiscordImages } from "@/lib/admin-discord-image-reviews";
@@ -53,29 +57,50 @@ export default async function AdminLayout({ children, params }: { children: Reac
     for (const [game, hasPending] of pending) byGame[game] = { "/admin/change-requests": hasPending };
     return byGame;
   });
+  // Roster watch only exists for Valorant, its dot lives in that game's group.
+  const pendingRosterWatch = (async () => {
+    const valorant = gameAccess.find((entry) => entry.game === "valorant");
+    const canSee = valorant && (valorant.isSuperAdmin || valorant.permissions.includes(PERMISSIONS.rosterWatchView));
+    if (!canSee) return false;
+    const counts = await getRosterWatchTabCounts();
+    return counts.roster + counts.unsure > 0;
+  })();
   const [gameAlerts, discordImages, reports, rosterWatch, moderation] = await Promise.all([
     pendingChangeRequests,
     can(PERMISSIONS.moderationView) ? countPendingDiscordImages().then((count) => count > 0) : false,
     can(PERMISSIONS.reportsView) ? getAdminReportCounts().then((counts) => counts.pending > 0) : false,
-    can(PERMISSIONS.rosterWatchView) ? getRosterWatchTabCounts().then((counts) => counts.roster + counts.unsure > 0) : false,
+    pendingRosterWatch,
     can(PERMISSIONS.moderationView) ? getAdminModerationSuspectCounts().then((counts) => counts.pending > 0) : false,
   ]);
+  gameAlerts.valorant["/admin/roster-watch"] = rosterWatch;
   const alerts = {
     "/admin/discord-images": discordImages,
     "/admin/reports": reports,
-    "/admin/roster-watch": rosterWatch,
     "/admin/moderation": moderation,
   };
 
   return (
     <NextIntlClientProvider>
-      <SidebarProvider>
-        <AdminSidebar permissions={[...access.permissions]} isSuperAdmin={access.isSuperAdmin} games={gameAccess} alerts={alerts} gameAlerts={gameAlerts} />
-        <SidebarInset>
-          <AdminHeader />
-          <div className="flex-1 p-6">{children}</div>
-        </SidebarInset>
-      </SidebarProvider>
+      <ThemeProvider>
+        <AdminSettingsProvider>
+          <script dangerouslySetInnerHTML={{ __html: themeInitScript + densityInitScript }} />
+          <div className="ui-root min-h-svh bg-background text-foreground">
+            <SidebarProvider>
+              <AdminSidebar
+                permissions={[...access.permissions]}
+                isSuperAdmin={access.isSuperAdmin}
+                games={gameAccess}
+                alerts={alerts}
+                gameAlerts={gameAlerts}
+              />
+              <SidebarInset className="bg-transparent">
+                <AdminHeader />
+                <div className="flex flex-1 flex-col gap-6 p-4 pt-2 md:p-6 md:pt-2">{children}</div>
+              </SidebarInset>
+            </SidebarProvider>
+          </div>
+        </AdminSettingsProvider>
+      </ThemeProvider>
     </NextIntlClientProvider>
   );
 }

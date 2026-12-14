@@ -697,6 +697,16 @@
   },
   "aboutPage": {
     "title": "Acerca de GC-Stats",
+    "sections": {
+      "why": {
+        "title": "¿Por qué?",
+        "content": "GC Stats nació de una frustración. Cuando VLR decidió dejar de cubrir la fase de grupos de las Cash Cups, me pareció triste y decepcionante. Expresé mi incomprensión en su Discord, buscando una explicación, y no obtuve ninguna. En su lugar, añadieron un comentario, ya eliminado, diciendo que de todos modos no lo hacíamos por las estadísticas.\n\nEstaba frustrada. Estaba enfadada. Y me dije: \"Fuck it, voy a crear mi propia versión de VLR.\" Así nació un proyecto que me llevaría dos meses de desarrollo e incontables noches sin dormir.\n\nMientras preparaba el proyecto, descubrí lo mal documentado que estaba realmente Game Changers. VLR y Liquipedia solían tener información desactualizada, incompleta o directamente contradictoria. Empecé a hacerme preguntas difíciles: ¿cómo reunir todos estos datos sin errores? ¿Cómo recuperar años de lagunas y fallos? ¿Es siquiera posible preservar los datos anteriores a 2025?\n\nSinceramente, todavía no tengo todas las respuestas. Pero voy a darlo todo para encontrarlas, por mi cuenta y, espero, con ayuda por el camino.\n\nLos datos serán públicos. El proyecto crecerá con la comunidad, moldeado por sus ideas y sus comentarios. Y, sobre todo, ningún torneo quedará fuera. Sin importar el tamaño ni el nivel, todos los torneos oficiales estarán cubiertos, y también todos los torneos que la comunidad me haga llegar.\n\nVLR solía ser mi orgullo, un currículum donde podía mostrar mi historia, mis equipos, mis mejores momentos. Algún día, espero postularme a algún sitio y compartir mi perfil de GC Stats en su lugar, con aún más orgullo."
+      },
+      "branding": {
+        "title": "Imagen de marca",
+        "content": "La imagen de GC-Stats claramente no es la mejor: tomamos la decisión de no usar IA para nuestros recursos gráficos, logos ni ningún otro contenido.\n\nComo no somos diseñadores gráficos, claramente no es lo más bonito, pero es suficiente.\n\nNuestros recursos: https://kdrive.infomaniak.com/app/share/3832823/4009e578-332e-4231-88a2-a5069bee2cfb"
+      }
+    },
     "team": {
       "title": "El equipo"
     },
@@ -1978,9 +1988,29 @@
   },
   "admin": {
     "timezone": {
-      "label": "Zona horaria de administración",
-      "hint": "Todas las fechas de la administración se muestran y editan en esta zona horaria.",
       "changed": "Zona horaria de administración establecida en {timezone}."
+    },
+    "header": {
+      "theme": "Tema",
+      "themeLight": "Claro",
+      "themeDark": "Oscuro",
+      "themeSystem": "Sistema",
+      "administration": "Administración",
+      "settings": "Ajustes",
+      "settingsOpen": "Abrir ajustes",
+      "settingsLead": "Se aplican solo a este navegador.",
+      "language": "Idioma",
+      "timezone": "Zona horaria",
+      "timezoneNow": "Hora actual",
+      "density": "Visualización",
+      "sidebarDensity": "Barra lateral",
+      "densityNormal": "Normal",
+      "densityCompact": "Compacta",
+      "densityNormalHint": "Espaciado cómodo, fácil de leer.",
+      "densityCompactHint": "Espaciado reducido, más filas en pantalla.",
+      "selectPlaceholder": "Elegir",
+      "selectSearch": "Buscar...",
+      "selectEmpty": "Sin resultados."
     },
     "nav": {
       "dashboard": "Panel de control",
@@ -1994,9 +2024,7 @@
       "apiKeys": "Claves de API",
       "emotes": "Emotes",
       "pointTypes": "Tipos de puntos",
-      "newsLanguages": "Idiomas de las noticias",
       "changeRequests": "Solicitudes de cambio",
-      "finance": "Finanzas",
       "about": "Acerca de / Proyectos",
       "backToSite": "Volver al sitio",
       "pendingChangeRequests": "Solicitudes de cambio pendientes",
@@ -2048,13 +2076,14 @@
         "empty": "Ningún cambio reciente.",
         "deletedSubject": "Jugador eliminado"
       },
+      "previousPage": "Página anterior",
+      "nextPage": "Página siguiente",
       "causerSystem": "Sistema"
     },
     "users": {
       "title": "Usuarios",
       "subtitle": "Gestiona las cuentas y la asignación de roles.",
       "searchPlaceholder": "Buscar por nombre de usuario o correo…",
-      "searchSubmit": "Buscar",
       "columnUser": "Usuario",
       "columnEmail": "Correo",
       "columnRoles": "Roles",
@@ -2155,7 +2184,6 @@
       "title": "Organizaciones",
       "subtitle": "Gestiona las organizaciones (TO, producción, medios) y sus accesos.",
       "searchPlaceholder": "Nombre, slug o ID…",
-      "searchSubmit": "Buscar",
       "columnName": "Organización",
       "columnCountry": "País",
       "columnTags": "Tags",
@@ -2261,8 +2289,7 @@
           "staff": "Staff",
           "people": "Personas",
           "apiKeys": "Claves de API",
-          "logs": "Registros",
-          "veto": "Veto de mapas"
+          "logs": "Registros"
         },
         "accessPermissionNames": {
           "organization_profile_edit": "Editar el perfil (nombre, redes sociales, tags)",
@@ -2287,14 +2314,12 @@
           "organization_people_link_user": "Vincular una persona a una cuenta de usuario",
           "organization_people_edit_profile": "Editar el perfil de una persona (información básica y avanzada)",
           "organization_api_keys_manage": "Gestionar las claves de API de la organización",
-          "organization_logs_view": "Ver los registros de la organización",
-          "organization_veto_manage": "Gestionar el veto de mapas en directo de los torneos organizados"
+          "organization_logs_view": "Ver los registros de la organización"
         },
         "accessError": {
           "notFound": "Organización no encontrada."
         },
-        "memberPast": "Antiguo miembro",
-        "memberHistoryTitle": "Historial",
+        "memberPast": "Anterior",
         "memberAddFromLabel": "Desde",
         "memberAddUntilLabel": "Hasta",
         "memberDelete": "Eliminar",
@@ -2307,7 +2332,6 @@
         "memberAddPersonNoResults": "Sin resultados.",
         "memberAddRole": "Rol",
         "memberAddSubmit": "Añadir",
-        "memberAddSubmitting": "Añadiendo…",
         "role": {
           "owner": "Propietario",
           "president": "Presidente",
@@ -2358,9 +2382,39 @@
           "lastOwner": "La organización siempre debe tener al menos un propietario.",
           "ownerOnly": "Solo un propietario puede conceder o modificar el rol de propietario.",
           "userNotFound": "Cuenta no encontrada.",
-          "alreadyHasAccess": "Esta cuenta ya tiene acceso a esta organización."
+          "alreadyHasAccess": "Esta cuenta ya tiene acceso a esta organización.",
+          "openConflict": "Ya existe una entrada en curso con este rol."
         },
-        "fieldGames": "Juegos"
+        "fieldGames": "Juegos",
+        "viewPublic": "Ver página pública",
+        "currentMembers": "{count, plural, one {# miembro actual} other {# miembros actuales}}",
+        "saveError": "Algunos campos no son válidos.",
+        "accessSaveSuccess": "Permisos actualizados.",
+        "memberAddSuccess": "Miembro añadido.",
+        "memberEditSuccess": "Miembro actualizado.",
+        "memberDeleteSuccess": "Miembro eliminado.",
+        "memberDeleteError": "Este miembro ya no existe.",
+        "memberAddDescription": "Añade una persona al roster público de esta organización.",
+        "memberEditTitle": "Editar {handle}",
+        "memberEditDescription": "Cambia el rol y las fechas de este miembro.",
+        "memberColumnMember": "Miembro",
+        "memberColumnStatus": "Estado",
+        "memberCurrent": "Actual",
+        "memberEdit": "Editar",
+        "memberSearchPlaceholder": "Buscar un miembro…",
+        "memberFilterLabel": "Estado del miembro",
+        "memberFilterAll": "Todos ({count})",
+        "memberFilterCurrent": "Actuales ({count})",
+        "memberFilterPast": "Anteriores ({count})",
+        "accessColumnAccount": "Cuenta",
+        "accessEdit": "Editar roles",
+        "accessSearchPlaceholder": "Buscar una cuenta…",
+        "accessAddDescription": "Da a una cuenta acceso al dashboard de esta organización.",
+        "accessEditTitle": "Roles de {name}",
+        "accessEditDescription": "Cambia los roles de dashboard de esta cuenta.",
+        "memberConflictTitle": "¿Cerrar la entrada en curso?",
+        "memberConflictDescription": "{handle} ya tiene una entrada en curso como {role}. Al guardar se cierra en la fecha de inicio de esta.",
+        "memberConflictConfirm": "Cerrar y guardar"
       },
       "filterKindLabel": "Tipo de organización",
       "filterKindAll": "Todas las organizaciones",
@@ -2372,7 +2426,6 @@
       "subtitle": "Gestiona los perfiles y los rosters de los equipos.",
       "searchPlaceholder": "Nombre, ID o ID de VLR…",
       "searchPlaceholderLol": "Nombre o ID…",
-      "searchSubmit": "Buscar",
       "activeWithinLabel": "Actividad reciente",
       "activeWithinAny": "En cualquier momento",
       "activeWithin60": "Activo en los últimos 60 días",
@@ -2414,7 +2467,6 @@
         "sectionSocials": "Redes sociales",
         "sectionTags": "Tags de fans",
         "sectionRoster": "Roster",
-        "rosterHistoryTitle": "Historial",
         "sectionNameHistory": "Historial de nombres",
         "sectionLogo": "Logo",
         "fieldName": "Nombre",
@@ -2437,8 +2489,6 @@
         "tagsEmpty": "Sin tags.",
         "tagsRemove": "Quitar",
         "nameHistoryEmpty": "Ningún cambio de nombre registrado.",
-        "nameHistoryPeriod": "{since} → {until}",
-        "nameHistoryOngoing": "{since} → hoy",
         "nameHistoryHidden": "Oculto",
         "nameHistoryShow": "Mostrar",
         "nameHistoryHide": "Ocultar",
@@ -2499,7 +2549,31 @@
         "rosterDeleteError": {
           "notFound": "Esta entrada del roster ya no existe."
         },
-        "rosterEmpty": "Ningún miembro activo.",
+        "rosterEmpty": "No hay entradas en el roster.",
+        "saveError": "Algunos campos no son válidos.",
+        "statusActive": "Activo",
+        "statusInactive": "Inactivo",
+        "currentMembers": "{count, plural, =0 {Ningún miembro actual} one {# miembro actual} other {# miembros actuales}}",
+        "rosterColumnMember": "Miembro",
+        "rosterColumnLanes": "Líneas",
+        "rosterColumnStatus": "Estado",
+        "rosterCurrent": "Actual",
+        "rosterEdit": "Editar",
+        "rosterEditTitle": "Editar {handle}",
+        "rosterEditDescription": "Cambia el rol, las fechas y las fuentes de esta entrada del roster.",
+        "rosterAddDescription": "Elige una persona y define su rol y las fechas de su paso por este equipo.",
+        "rosterAddSuccess": "Miembro añadido al roster.",
+        "rosterEditSuccess": "Entrada del roster actualizada.",
+        "rosterDeleteSuccess": "Entrada del roster eliminada.",
+        "rosterSearchPlaceholder": "Buscar un miembro…",
+        "rosterFilterLabel": "Filtro del roster",
+        "rosterFilterAll": "Todos ({count})",
+        "rosterFilterCurrent": "Actuales ({count})",
+        "rosterFilterPast": "Historial ({count})",
+        "nameHistoryAddDescription": "Registra un nombre que usó el equipo, con el periodo correspondiente.",
+        "nameHistoryAddSuccess": "Nombre añadido al historial.",
+        "nameHistoryDeleteSuccess": "Nombre eliminado del historial.",
+        "nameHistoryToday": "Hoy",
         "rosterAddTitle": "Añadir un miembro",
         "rosterAddPersonLabel": "Persona",
         "rosterAddPersonPlaceholder": "Seleccionar…",
@@ -2543,7 +2617,9 @@
         "organizationNoResults": "Ninguna organización encontrada",
         "organizationClear": "Quitar",
         "organizationHint": "Una organización vinculada pierde su página pública: sus miembros aparecen como el staff de este equipo y gestiona desde el panel los streams de los partidos de este equipo.",
-        "discordHint": "ID de usuario de Discord (Modo desarrollador, clic derecho en el perfil, Copiar ID de usuario) o enlace de invitación de servidor."
+        "discordHint": "ID de usuario de Discord (Modo desarrollador, clic derecho en el perfil, Copiar ID de usuario) o enlace de invitación de servidor.",
+        "rosterAddUntilLabel": "Salida el",
+        "rosterInactiveSince": "Inactivo desde el {date}"
       },
       "merge": {
         "title": "Fusionar el equipo",
@@ -2585,7 +2661,6 @@
       "subtitle": "Gestiona los perfiles y la pertenencia a equipos.",
       "searchPlaceholder": "Alias, ID o ID de VLR…",
       "searchPlaceholderLol": "Alias, ID o Riot ID…",
-      "searchSubmit": "Buscar",
       "activeWithinLabel": "Actividad reciente",
       "activeWithinAny": "En cualquier momento",
       "activeWithin60": "Activo en los últimos 60 días",
@@ -2667,7 +2742,6 @@
         "aliasesAdd": "Añadir",
         "aliasesEmpty": "Sin alias.",
         "aliasesRemove": "Quitar",
-        "sectionIdentifiers": "Identificadores",
         "fieldValId": "Riot ID",
         "fieldEsportsPuuids": "PUUID de esports",
         "esportsPuuidsHint": "Un jugador puede tener varias cuentas de esports. Las cuentas encontradas al obtener los mapas se añaden aquí.",
@@ -2703,7 +2777,6 @@
         "save": "Guardar",
         "saveSuccess": "Perfil actualizado.",
         "historyEmpty": "Sin historial.",
-        "historyPastTitle": "Historial",
         "historyPast": "Antiguo equipo",
         "historyInactiveSinceLabel": "Inactivo desde",
         "historyAddTitle": "Añadir un equipo",
@@ -2772,21 +2845,47 @@
         "riotAccountErrorHeldByOther": "Esta cuenta de Riot ya pertenece a {handle}.",
         "riotAccountErrorAlreadyOnPlayer": "Este jugador ya tiene esta cuenta de Riot.",
         "riotAccountErrorGeneric": "No se pudo modificar la cuenta de Riot.",
-        "sectionGames": "Juegos",
-        "gamesHint": "Una persona, un perfil por juego. El nombre, el país, los pronombres, la bio, los alias, las redes, la foto y la cuenta vinculada se comparten, el resto pertenece a cada juego.",
         "sharedHint": "El nombre, el país, los pronombres, la bio, los alias, las redes y la foto se comparten con los otros juegos de esta persona.",
-        "gameCurrent": "Juego actual",
-        "gameHasProfile": "Tiene perfil",
         "gameNoProfile": "Aún sin perfil",
-        "gameOpen": "Abrir",
         "gameAddButton": "Añadir a {game}",
-        "gameAdding": "Añadiendo...",
         "gameAddSuccess": "Añadido a {game}.",
         "gameAddError": {
           "invalidGame": "Este juego no existe.",
           "notFound": "Este jugador ya no existe.",
           "alreadyThere": "Este jugador ya tiene un perfil en este juego."
-        }
+        },
+        "saveError": "Algunos valores no son válidos, revisa los campos marcados.",
+        "statusActive": "Activo",
+        "statusInactive": "Inactivo",
+        "sectionGameData": "Datos de {game}",
+        "gameDataHint": "Propios de este juego. Los otros juegos de la persona conservan los suyos.",
+        "historyColumnTeam": "Equipo",
+        "historyColumnLanes": "Líneas",
+        "historyColumnStatus": "Estado",
+        "historyCurrent": "Actual",
+        "historyEdit": "Editar",
+        "historyEditTitle": "Editar el paso por {team}",
+        "historyEditDescription": "Rol, fechas y fuentes de este paso.",
+        "historyAddDescription": "Añade un paso de este jugador por un equipo.",
+        "historyAddSuccess": "Equipo añadido al historial.",
+        "historyEditSuccess": "Paso actualizado.",
+        "historyDeleteSuccess": "Paso eliminado.",
+        "historySearchPlaceholder": "Buscar un equipo…",
+        "historyFilterLabel": "Filtrar el historial de equipos",
+        "historyFilterAll": "Todos ({count})",
+        "historyFilterCurrent": "Actuales ({count})",
+        "historyFilterPast": "Pasados ({count})",
+        "linkedAccountLinked": "Cuenta vinculada.",
+        "linkedAccountUnlinked": "Cuenta desvinculada.",
+        "gameAddConfirmTitle": "¿Crear el perfil de {game}?",
+        "gameAddConfirmDescription": "{handle} tendrá un perfil de {game}. El nombre, el país, la foto y los demás datos compartidos se reutilizan, el resto empieza vacío.",
+        "gameAddConfirmSubmit": "Crear el perfil",
+        "deleteChooseDescription": "{handle} tiene un perfil en varios juegos. Elige los perfiles que eliminar, no se puede deshacer.",
+        "deleteChooseLabel": "Perfiles que eliminar",
+        "deleteChooseGame": "Perfil de {game}",
+        "deleteGameError": "{game}: {reason}",
+        "historyAddUntilLabel": "Salida el",
+        "historyInactiveSince": "Inactivo desde el {date}"
       },
       "merge": {
         "title": "Fusionar el jugador",
@@ -2862,106 +2961,9 @@
         "notFound": "Riot no tiene datos para esta solicitud: la cuenta o la partida no existe o no está en esta región."
       }
     },
-    "finance": {
-      "title": "Finanzas",
-      "subtitle": "Libro de cuentas de la página pública /finance.",
-      "searchPlaceholder": "Buscar por concepto…",
-      "searchSubmit": "Buscar",
-      "typeLabel": "Tipo",
-      "typeAny": "Cualquier tipo",
-      "typeIncome": "Ingreso",
-      "typeExpense": "Gasto",
-      "statIncome": "Ingresos totales",
-      "statExpense": "Gastos totales",
-      "statNet": "Neto",
-      "columnDate": "Fecha",
-      "columnLabel": "Concepto",
-      "columnCategory": "Categoría",
-      "columnAmount": "Importe",
-      "noResults": "No se ha encontrado ninguna entrada.",
-      "editButton": "Editar",
-      "deleteButton": "Eliminar",
-      "confirmTitle": "Confirmar la eliminación",
-      "deleteConfirm": "¿Eliminar definitivamente \"{label}\"? Esta acción no se puede deshacer.",
-      "deleteSuccess": "Entrada eliminada.",
-      "cancel": "Cancelar",
-      "save": "Guardar",
-      "saving": "Guardando…",
-      "fieldDate": "Fecha",
-      "fieldType": "Tipo",
-      "fieldLabel": "Concepto",
-      "fieldCategory": "Categoría",
-      "fieldCustomCategory": "Categoría personalizada",
-      "fieldAmount": "Importe",
-      "fieldCurrency": "Moneda",
-      "fieldAmountEur": "Importe (EUR)",
-      "fieldAmountUsd": "Importe (USD)",
-      "fieldDescription": "Descripción",
-      "fieldSourceUrl": "URL de la fuente",
-      "fieldSourceUrlHint": "Opcional: enlace al recibo, a la factura o a la página de la donación.",
-      "category": {
-        "Donation": "Donación",
-        "Advertising": "Publicidad",
-        "Infrastructure": "Infraestructura",
-        "Software & Licenses": "Software y licencias",
-        "Other": "Otros"
-      },
-      "create": {
-        "button": "Añadir una entrada",
-        "title": "Añadir una entrada financiera",
-        "description": "Introduce un único importe y una moneda, se guardan tanto en USD como en EUR, convertidos con el tipo de cambio EUR/USD en tiempo real.",
-        "success": "Entrada creada.",
-        "staleRate": "El tipo de cambio EUR/USD en tiempo real no estaba disponible, esta entrada se ha convertido con un tipo 1:1. Revisa y corrige el importe."
-      },
-      "edit": {
-        "title": "Editar la entrada financiera",
-        "description": "Los dos importes guardados (EUR y USD) se pueden editar directamente aquí.",
-        "updateSuccess": "Entrada actualizada."
-      },
-      "error": {
-        "invalid": "Valor no válido.",
-        "required": "Este campo es obligatorio.",
-        "tooShort": "Demasiado corto.",
-        "tooLong": "Demasiado largo.",
-        "notFound": "Entrada no encontrada."
-      }
-    },
     "about": {
       "title": "Acerca de / Proyectos",
       "subtitle": "Bloques de contenido y proyectos destacados de la página pública /about.",
-      "sections": {
-        "heading": "Secciones",
-        "empty": "Aún no hay secciones.",
-        "noContent": "Sin contenido.",
-        "createButton": "Añadir una sección",
-        "editButton": "Editar",
-        "deleteButton": "Eliminar",
-        "deleteConfirm": "¿Eliminar definitivamente la sección \"{key}\"? Esta acción no se puede deshacer.",
-        "deleteSuccess": "Sección eliminada.",
-        "createTitle": "Añadir una sección",
-        "createDescription": "La clave identifica esta sección en la página pública y no se puede cambiar después.",
-        "editTitle": "Editar la sección - {key}",
-        "editDescription": "Título y contenido, en los dos idiomas.",
-        "saveSuccess": "Sección guardada.",
-        "cancel": "Cancelar",
-        "save": "Guardar",
-        "saving": "Guardando…",
-        "fieldKey": "Clave",
-        "fieldKeyHint": "Solo letras minúsculas, cifras y guiones (p. ej. \"mission\").",
-        "fieldTitleFr": "Título (FR)",
-        "fieldTitleEn": "Título (EN)",
-        "fieldContentFr": "Contenido (FR)",
-        "fieldContentEn": "Contenido (EN)",
-        "fieldOrder": "Orden de visualización",
-        "error": {
-          "required": "Este campo es obligatorio.",
-          "tooLong": "Demasiado largo.",
-          "invalid": "Valor no válido.",
-          "invalidKey": "Solo letras minúsculas, cifras y guiones.",
-          "keyTaken": "Ya existe una sección con esta clave.",
-          "notFound": "Sección no encontrada."
-        }
-      },
       "projects": {
         "heading": "Proyectos",
         "empty": "Aún no hay proyectos.",
@@ -3040,7 +3042,6 @@
           "colRoles": "Roles",
           "colCategory": "Categoría",
           "colVisible": "Visibilidad",
-          "colActions": "Acciones",
           "editButton": "Editar",
           "editDescription": "Categoría, rol mostrado y visibilidad en la página pública Acerca de.",
           "saveSuccess": "Ajustes del miembro guardados.",
@@ -3069,7 +3070,6 @@
       "title": "Claves de API",
       "subtitle": "Todas las claves de API emitidas para cualquier usuario u organización. La creación y la gestión del ciclo de vida de todas las claves, personales o de organización, se hacen solo aquí.",
       "searchPlaceholder": "Nombre del cliente, nombre de usuario, ID…",
-      "searchSubmit": "Buscar",
       "heading": "Claves de API",
       "columnUser": "Propietario",
       "columnClientName": "Cliente",
@@ -3241,7 +3241,6 @@
       "title": "Emotes",
       "subtitle": "Emotes utilizables en el foro y en las reacciones.",
       "searchPlaceholder": "Nombre del emote…",
-      "searchSubmit": "Buscar",
       "heading": "Emotes",
       "columnName": "Nombre",
       "columnSource": "Origen",
@@ -3250,7 +3249,6 @@
       "statusInactive": "Inactivo",
       "statusLabel": "Estado",
       "statusAny": "Cualquier estado",
-      "resultsCount": "{count} emotes",
       "empty": "No hay emotes.",
       "createButton": "Añadir un emote",
       "editButton": "Editar",
@@ -3298,7 +3296,6 @@
       "title": "Tipos de puntos",
       "subtitle": "Sistemas de puntos con nombre a los que se pueden vincular los torneos, cada uno con su propio periodo de validez.",
       "searchPlaceholder": "Nombre o etiqueta…",
-      "searchSubmit": "Buscar",
       "heading": "Tipos de puntos",
       "columnName": "Nombre",
       "columnStartDate": "Fecha de inicio",
@@ -3336,7 +3333,6 @@
       },
       "logo": {
         "sectionLogo": "Logo",
-        "logoNoneYet": "Aún no hay logo.",
         "logoHistoryEmpty": "No hay historial de logos.",
         "logoHistoryHidden": "Oculto",
         "logoUploadButton": "Subir un logo",
@@ -3431,52 +3427,10 @@
         }
       }
     },
-    "newsLanguages": {
-      "title": "Idiomas de las noticias",
-      "subtitle": "Idiomas seleccionables para una noticia, en el panel de control y en el sitio público.",
-      "searchPlaceholder": "Código o nombre…",
-      "searchSubmit": "Buscar",
-      "heading": "Idiomas",
-      "columnCode": "Código",
-      "columnName": "Nombre",
-      "columnSortOrder": "Orden",
-      "columnStatus": "Estado",
-      "statusActive": "Activo",
-      "statusInactive": "Inactivo",
-      "empty": "No hay idiomas.",
-      "createButton": "Añadir un idioma",
-      "editButton": "Editar",
-      "deleteButton": "Eliminar",
-      "createTitle": "Añadir un idioma",
-      "editTitle": "Editar el idioma",
-      "dialogDescription": "Un idioma inactivo ya no aparece en el selector de idioma de un artículo nuevo ni en el filtro público, pero los artículos ya escritos en él se siguen mostrando.",
-      "fieldCode": "Código",
-      "fieldCodeHint": "P. ej. \"en\", \"fr\", \"zh_Hans\". Queda fijado una vez creado.",
-      "fieldName": "Nombre mostrado",
-      "fieldSortOrder": "Orden de visualización",
-      "fieldIsActive": "Activo",
-      "cancel": "Cancelar",
-      "save": "Guardar",
-      "saving": "Guardando…",
-      "createSuccess": "Idioma creado.",
-      "updateSuccess": "Idioma actualizado.",
-      "deleteSuccess": "Idioma eliminado.",
-      "deleteConfirm": "¿Eliminar definitivamente el idioma \"{name}\"?",
-      "confirmTitle": "Confirmar la eliminación",
-      "error": {
-        "required": "Este campo es obligatorio.",
-        "tooLong": "Demasiado largo.",
-        "invalid": "Código no válido (p. ej. \"en\", \"zh_Hans\").",
-        "duplicate": "Este código ya existe.",
-        "notFound": "Idioma no encontrado.",
-        "inUse": "No se puede eliminar: al menos un artículo sigue usando este idioma."
-      }
-    },
     "changeRequests": {
       "title": "Solicitudes de cambio",
       "subtitle": "Propuestas de modificación enviadas mediante \"Sugerir una modificación\" en las páginas públicas de equipos y jugadores.",
       "searchPlaceholder": "Sujeto o nombre de usuario del solicitante…",
-      "searchSubmit": "Buscar",
       "statusLabel": "Estado",
       "statusAny": "Cualquier estado",
       "statusPending": "Pendiente",
@@ -3562,7 +3516,16 @@
           "deletedAccount": "Cuenta eliminada",
           "replyPlaceholder": "Responder al solicitante…",
           "send": "Enviar",
-          "error": "Algo ha salido mal."
+          "error": "Algo ha salido mal.",
+          "requesterTag": "Solicitante",
+          "closed": "Esta solicitud está resuelta, la discusión está cerrada.",
+          "errors": {
+            "bodyRequired": "Escribe primero un mensaje.",
+            "bodyTooLong": "El mensaje es demasiado largo (2000 caracteres como máximo).",
+            "notFound": "Esta solicitud de cambio ya no existe.",
+            "notAuthorized": "No tienes permiso para publicar aquí.",
+            "resolved": "Esta solicitud está resuelta, la discusión está cerrada."
+          }
         },
         "requesterNoPlayer": "Ninguna cuenta de player vinculada al solicitante.",
         "requesterPlayerMatch": "Cuenta de player vinculada: {handle}, es el perfil editado.",
@@ -3570,14 +3533,24 @@
         "requesterTeamMatch": "Cuenta de player vinculada: {handle}, en el roster del equipo editado.",
         "requesterTeamOther": "Cuenta de player vinculada: {handle}, no está en el roster del equipo editado.",
         "joinSource": "Fuente de la llegada",
-        "leftSource": "Fuente de la salida"
+        "leftSource": "Fuente de la salida",
+        "itemsHeading": "Cambios propuestos",
+        "networks": {
+          "linked": "Cuenta vinculada a este perfil",
+          "linkedOther": "Perfil vinculado a otra cuenta ({username})",
+          "notLinked": "Cuenta no vinculada a este perfil",
+          "account": "Redes de la cuenta (inicio de sesión)",
+          "profile": "Redes del perfil",
+          "match": "Coincide",
+          "noAccountNetworks": "Ninguna red conectada a la cuenta.",
+          "noProfileNetworks": "Ninguna red en el perfil."
+        }
       }
     },
     "roles": {
       "title": "Roles y permisos",
       "subtitle": "Roles globales y lo que conceden. Solo para super admins.",
       "searchPlaceholder": "Buscar un rol…",
-      "searchSubmit": "Buscar",
       "noResults": "No se ha encontrado ningún rol.",
       "columnName": "Rol",
       "columnMembers": "Miembros",
@@ -3588,7 +3561,7 @@
       "allPermissions": "Todos los permisos",
       "protectedBadge": "Protegido",
       "protectedRoleHint": "Super Admin siempre tiene todos los permisos: no se puede editar.",
-      "backToList": "← Volver a los roles",
+      "backToList": "Volver a los roles",
       "fieldName": "Nombre",
       "save": "Guardar",
       "saveSuccess": "Guardado.",
@@ -3603,12 +3576,10 @@
         "users": "Usuarios",
         "teams": "Equipos",
         "players": "Jugadores",
-        "finance": "Finanzas",
         "about": "Acerca de / Proyectos",
         "apiKeys": "Claves de API",
         "emotes": "Emotes",
         "pointTypes": "Tipos de puntos",
-        "newsLanguages": "Idiomas de las noticias",
         "organizations": "Organizaciones",
         "changeRequests": "Solicitudes de cambio",
         "tournaments": "Torneos",
@@ -3638,8 +3609,6 @@
         "players_edit": "Editar los jugadores (perfil, historial de equipos, cuenta vinculada)",
         "players_delete": "Eliminar jugadores",
         "players_merge": "Fusionar jugadores",
-        "finance_view": "Ver el libro de cuentas",
-        "finance_manage": "Gestionar el libro de cuentas (crear, editar, eliminar)",
         "about_view": "Ver el contenido de la página Acerca de",
         "about_manage": "Gestionar el contenido de la página Acerca de (secciones, proyectos)",
         "api_keys_view": "Ver las claves de API",
@@ -3648,8 +3617,6 @@
         "emotes_manage": "Gestionar los emotes (crear, editar, eliminar)",
         "point_types_view": "Ver los tipos de puntos",
         "point_types_manage": "Gestionar los tipos de puntos (crear, editar, eliminar)",
-        "news_languages_view": "Ver los idiomas de las noticias",
-        "news_languages_manage": "Gestionar los idiomas de las noticias (crear, editar, eliminar)",
         "organizations_view": "Ver las organizaciones",
         "organizations_edit": "Editar las organizaciones (perfil, logo, tags)",
         "organizations_manage_access": "Gestionar el acceso de las organizaciones (permisos máximos, miembros, propietario)",
@@ -3715,13 +3682,13 @@
       "valuePlaceholder": "Valor…",
       "addAnother": "Añadir otro filtro",
       "apply": "Aplicar",
-      "clear": "Borrar"
+      "clear": "Borrar",
+      "remove": "Quitar el filtro"
     },
     "tournaments": {
       "title": "Torneos",
       "subtitle": "Crea y gestiona los torneos, sus fases, brackets y participantes.",
       "searchPlaceholder": "Nombre del torneo…",
-      "searchSubmit": "Buscar",
       "activeFilterLabel": "Actividad",
       "activeFilterAny": "Todos los torneos",
       "activeFilterActive": "Activos",
@@ -3743,7 +3710,7 @@
       "viewButton": "Ver",
       "editButton": "Editar",
       "deleteButton": "Eliminar",
-      "backToList": "← Volver a los torneos",
+      "backToList": "Volver a los torneos",
       "createTitle": "Crear un torneo",
       "createDescription": "Un torneo agrupa las fases, los brackets y los participantes que le pertenecen.",
       "editTitle": "Editar el torneo",
@@ -3825,7 +3792,6 @@
         "quickAddCreatePlaceholder": "O crea un nuevo equipo y añádelo…",
         "quickAddCreateButton": "Crear y añadir",
         "quickAddSuccess": "Equipo añadido.",
-        "columnSeed": "Seed",
         "columnName": "Nombre",
         "columnType": "Tipo",
         "editButton": "Editar",
@@ -3906,6 +3872,7 @@
         "fieldEndDate": "Fecha de fin",
         "fieldLiquipedia": "Enlace de Liquipedia",
         "cancel": "Cancelar",
+        "confirm": "Confirmar",
         "save": "Guardar",
         "saving": "Guardando…",
         "addSuccess": "Fase añadida.",
@@ -4127,7 +4094,7 @@
       "bracketPage": {
         "title": "Gestión del bracket",
         "subtitle": "Las fases, los contenedores y el editor visual del torneo.",
-        "backToTournament": "← Volver al torneo"
+        "backToTournament": "Volver al torneo"
       },
       "qualifications": {
         "heading": "Reglas de clasificación",
@@ -4223,7 +4190,7 @@
       "operations": {
         "title": "Operaciones",
         "subtitle": "Acciones masivas sobre los partidos de este torneo.",
-        "backToTournament": "← Volver al torneo",
+        "backToTournament": "Volver al torneo",
         "patchSectionTitle": "Actualización masiva del parche",
         "patchSectionHint": "Aplica una versión de parche a varios partidos a la vez, con filtro opcional por contenedor y rango de fechas.",
         "fieldPatch": "Parche",
@@ -4288,8 +4255,8 @@
       "editor": {
         "title": "Editor de bracket",
         "subtitle": "Genera un bracket a partir de una plantilla y ajústalo libremente: conecta arrastrando a los ganadores/perdedores con los partidos siguientes.",
-        "backToTournament": "← Volver al torneo",
-        "legacyImportLink": "Importar partidos antiguos →",
+        "backToTournament": "Volver al torneo",
+        "legacyImportLink": "Importar partidos antiguos",
         "startedNotice": "Esta fase ha empezado: los partidos jugados o en directo están bloqueados, lo demás (partidos, enlaces) se puede cambiar sin perder resultados.",
         "swissContainersNotice": "Los grupos suizos de esta fase ({names}) se gestionan desde la página del torneo, no en este editor: una ronda suiza se genera dinámicamente tras cada resultado, no hay un grafo fijo que dibujar.",
         "templateFormat": "Formato",
@@ -4409,6 +4376,8 @@
       },
       "matches": {
         "listHeading": "Partidos",
+        "searchPlaceholder": "Buscar un partido",
+        "statusFilterAny": "Todos los estados",
         "listEmpty": "No hay partidos.",
         "columnContainer": "Contenedor",
         "columnRound": "Ronda",
@@ -4427,14 +4396,12 @@
         "deleteButton": "Eliminar",
         "tbdLabel": "Por determinar",
         "editTitle": "Editar el partido",
-        "backToBracket": "← Volver al bracket",
+        "backToBracket": "Volver al bracket",
         "publicPageButton": "Ver la página pública",
-        "backToMatch": "← {entrantA} vs {entrantB}",
+        "backToMatch": "{entrantA} vs {entrantB}",
         "vetoNavButton": "Veto",
         "roundLabel": "Ronda {round}",
         "vsLabel": "VS",
-        "infoHeading": "Información",
-        "infoContainer": "Contenedor",
         "deleteConfirm": "¿Eliminar definitivamente este partido?",
         "deleteSuccess": "Partido eliminado.",
         "deleteError": {
@@ -4609,7 +4576,9 @@
             "banHasNoSide": "Un ban no tiene lado ni equipo que elija el lado.",
             "invalidSide": "Lado no válido.",
             "bo1DeciderSameTeam": "En BO1, el decider se atribuye al mismo equipo que elige su lado."
-          }
+          },
+          "columnSide": "Lado",
+          "columnSidePickedBy": "Lado elegido por"
         },
         "gameSearch": {
           "title": "Buscar la partida",
@@ -5283,7 +5252,7 @@
         "title": "Nuevo partido fuera de cobertura",
         "description": "Partido de un equipo GC en un torneo mixto no cubierto. El torneo, el equipo rival y los perfiles fantasma solo son visibles en la página del partido.",
         "fieldTournament": "Torneo",
-        "fieldTournamentHint": "Si un torneo fuera de cobertura ya tiene este nombre, el partido se añade a él.",
+        "fieldTournamentHint": "Elige un torneo sin cobertura, o crea uno con su nombre.",
         "fieldStage": "Fase",
         "fieldStagePlaceholder": "Playoffs",
         "fieldScheduledAt": "Fecha y hora",
@@ -5291,13 +5260,6 @@
         "fieldGcTeam": "Equipo GC",
         "fieldOpponent": "Equipo rival",
         "teamPickPlaceholder": "Elegir un equipo",
-        "opponentPickPlaceholder": "Equipo fantasma existente",
-        "opponentNewPlaceholder": "O nombre de un nuevo equipo",
-        "gcPlayers": "Roster del equipo GC",
-        "opponentPlayers": "Roster rival",
-        "playerPickPlaceholder": "Jugador {n}",
-        "newHandlePlaceholder": "Nick de un nuevo perfil fantasma",
-        "or": "o",
         "clear": "Quitar",
         "searchPlaceholder": "Buscar...",
         "noResults": "Sin resultados",
@@ -5311,9 +5273,16 @@
           "invalid": "Valor no válido.",
           "notFound": "No encontrado.",
           "notGhost": "Este perfil no es un perfil fantasma.",
-          "ghostTeam": "Elige un equipo cubierto, no un equipo fantasma.",
-          "duplicate": "Este jugador ya está seleccionado."
-        }
+          "ghostTeam": "Elige un equipo cubierto, no un equipo fantasma."
+        },
+        "tournamentPlaceholder": "Elige un torneo sin cobertura",
+        "tournamentCustom": "Nuevo torneo",
+        "tournamentCustomPlaceholder": "Nombre del nuevo torneo",
+        "tournamentBackToList": "Volver a la lista",
+        "opponentPlaceholder": "Elige un equipo sin cobertura",
+        "opponentCustom": "Nuevo equipo",
+        "opponentCustomPlaceholder": "Nombre del nuevo equipo",
+        "opponentBackToList": "Volver a la lista"
       },
       "logo": {
         "sectionLogo": "Logo",
@@ -5413,13 +5382,14 @@
           "fetch": "No se pudo leer Leaguepedia. Inténtalo más tarde."
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "activateAction": "Activar",
+      "deactivateAction": "Desactivar"
     },
     "reports": {
       "title": "Denuncias",
       "subtitle": "Denuncias de usuarios contra otra cuenta, un mensaje del foro o una reacción.",
       "searchPlaceholder": "Motivo o categoría...",
-      "searchSubmit": "Buscar",
       "statusLabel": "Estado",
       "statusAny": "Cualquier estado",
       "status": {
@@ -5450,7 +5420,6 @@
       "resolveConfirm": "Marcar como resuelta",
       "dismissConfirm": "Descartar la denuncia",
       "cancel": "Cancelar",
-      "saving": "Guardando...",
       "resolveSuccess": "Denuncia marcada como resuelta.",
       "dismissSuccess": "Denuncia descartada.",
       "reviewedBy": "Revisada por {username}",
@@ -5473,7 +5442,6 @@
       "title": "Moderación automática",
       "subtitle": "Mensajes del foro señalados automáticamente por contener un término sospechoso.",
       "searchPlaceholder": "Término detectado o mensaje...",
-      "searchSubmit": "Buscar",
       "statusLabel": "Estado",
       "statusAny": "Cualquier estado",
       "status": {
@@ -5486,7 +5454,6 @@
       "columnMatch": "Término detectado",
       "columnSnippet": "Mensaje",
       "columnStatus": "Estado",
-      "columnActions": "Acciones",
       "empty": "No hay mensajes señalados.",
       "unknownUser": "Cuenta eliminada",
       "actionButton": "Actuar",
@@ -5567,6 +5534,8 @@
         },
         "editor": "Editada por",
         "history": {
+          "columnDecision": "Decisión",
+          "columnDate": "Fecha",
           "title": "Historial",
           "subtitle": "Todas las decisiones tomadas sobre las imágenes de alerta, conservadas incluso después de restablecer la imagen.",
           "empty": "Aún no hay decisiones.",
@@ -5587,7 +5556,6 @@
       "title": "Mensajes del foro",
       "subtitle": "Modera todos los mensajes publicados en los hilos del foro de torneos, partidos y noticias.",
       "searchPlaceholder": "Contenido del mensaje o autor...",
-      "searchSubmit": "Buscar",
       "statusLabel": "Estado",
       "statusAny": "Cualquier estado",
       "status": {
@@ -5625,13 +5593,13 @@
       "statDeleted": "Eliminados",
       "error": {
         "notFound": "Este mensaje ya no existe."
-      }
+      },
+      "cancel": "Cancelar"
     },
     "sanctions": {
       "title": "Sanciones",
       "subtitle": "Notas, advertencias, silenciamientos, suspensiones y baneos aplicados a cuentas o equipos.",
       "searchPlaceholder": "Motivo o nombre de usuario...",
-      "searchSubmit": "Buscar",
       "statusLabel": "Estado",
       "statusAny": "Cualquier estado",
       "status": {
@@ -5654,7 +5622,6 @@
       "columnStartsAt": "Inicio",
       "columnEndsAt": "Fin",
       "columnStatus": "Estado",
-      "columnActions": "Acciones",
       "empty": "No hay sanciones.",
       "unknownTarget": "Objetivo eliminado",
       "targetUser": "Usuario",
@@ -5699,7 +5666,6 @@
       "title": "Registro de actividad",
       "subtitle": "Todas las creaciones, modificaciones y eliminaciones registradas en el panel de administración.",
       "searchPlaceholder": "Descripción...",
-      "searchSubmit": "Buscar",
       "logNameLabel": "Registro",
       "logNameAny": "Cualquier registro",
       "eventLabel": "Evento",
@@ -5746,119 +5712,6 @@
       "hasLeft": "Ha dejado el equipo",
       "untilLabel": "Salida el",
       "unknownHint": "Fecha de fin desconocida, déjalo vacío si no la sabes."
-    },
-    "vetoManagement": {
-      "title": "Veto de mapas en directo",
-      "subtitle": "Los equipos vetan sus mapas desde un enlace privado, y el resultado rellena el partido en directo.",
-      "openPage": "Veto de mapas en directo",
-      "backToTournament": "Volver a {name}",
-      "enableTitle": "Activación",
-      "enableDescription": "Una vez activado, cada equipo del torneo recibe un enlace de veto privado, y el organizador puede gestionar el veto desde su dashboard.",
-      "enabled": "Activado",
-      "disabled": "Desactivado",
-      "enableButton": "Activar el veto",
-      "disableButton": "Desactivar el veto",
-      "enabledSuccess": "Veto en directo activado.",
-      "disabledSuccess": "Veto en directo desactivado.",
-      "settingsTitle": "Ajustes",
-      "settingsDescription": "Reglas aplicadas a todos los partidos del torneo.",
-      "firstMoverLabel": "Quién empieza el veto",
-      "mode": {
-        "coin_toss": "Decide el coin toss",
-        "coin_toss_winner": "Decide el ganador del coin toss",
-        "advantage": "Decide el equipo con ventaja",
-        "predefined": "Predefinido"
-      },
-      "modeHint": {
-        "coin_toss": "Un coin toss elige el equipo que banea primero.",
-        "coin_toss_winner": "Un coin toss elige un ganador, que decide qué equipo banea primero.",
-        "advantage": "Un equipo configurado con ventaja decide qué equipo banea primero.",
-        "predefined": "El equipo del slot elegido (equipo A o B del partido) banea siempre primero."
-      },
-      "advantageLabel": "Equipo con ventaja",
-      "advantageNone": "Elegir un equipo",
-      "slotLabel": "Equipo que empieza",
-      "slotA": "Equipo A",
-      "slotB": "Equipo B",
-      "timeoutLabel": "Tiempo por acción (segundos)",
-      "timeoutHint": "Un equipo que se queda sin tiempo recibe un mapa o un lado al azar. Entre 10 y 600.",
-      "poolLabel": "Map pool",
-      "poolCount": "{count} seleccionados, hacen falta 7.",
-      "patchLabel": "O usar los mapas de un parche",
-      "patchHint": "Se usa cuando no hay ningún mapa seleccionado arriba, por ejemplo 11.07. Se usan los mapas jugados en este parche.",
-      "saveButton": "Guardar",
-      "saving": "Guardando...",
-      "saveSuccess": "Ajustes guardados.",
-      "saveFailed": "Algunos campos no son válidos.",
-      "linksTitle": "Enlaces de los equipos",
-      "linksDescription": "Cada equipo tiene un enlace privado único durante todo el torneo. Cualquier persona con el enlace puede vetar por el equipo, sin cuenta.",
-      "noEntrants": "Aún no hay equipos en este torneo.",
-      "noLink": "Aún sin enlace",
-      "generate": "Generar",
-      "copyLink": "Copiar enlace",
-      "copied": "Copiado",
-      "copyFailed": "No se pudo copiar el enlace.",
-      "regenerate": "Regenerar",
-      "regenerated": "Nuevo enlace generado, el anterior ya no funciona.",
-      "regenerateTitle": "¿Regenerar este enlace?",
-      "regenerateDescription": "El enlace actual de {team} deja de funcionar al instante. Envía el nuevo enlace al equipo.",
-      "cancel": "Cancelar",
-      "matchesTitle": "Partidos",
-      "matchesDescription": "Ajusta el map pool de un partido o reinicia un veto empezado.",
-      "noMatches": "Ningún partido próximo.",
-      "teamsUnknown": "Equipos aún no conocidos",
-      "editPool": "Map pool",
-      "matchPoolHint": "Mapas solo para este partido. Sin selección, se usa el pool del torneo.",
-      "useTournamentPool": "Usar el pool del torneo",
-      "poolSaved": "Map pool guardado.",
-      "reset": "Reiniciar",
-      "resetTitle": "¿Reiniciar este veto?",
-      "resetDescription": "Se borran todos los bans, picks y lados ya elegidos y los equipos deben volver a declararse listos.",
-      "resetDone": "Veto reiniciado.",
-      "status": {
-        "waiting": "En espera",
-        "choosing": "Eligiendo quién empieza",
-        "running": "En curso",
-        "done": "Terminado"
-      },
-      "error": {
-        "notFound": "No encontrado.",
-        "firstMoverMode": {
-          "invalid": "Elige una opción válida."
-        },
-        "advantageEntrantId": {
-          "required": "Elige el equipo con ventaja.",
-          "invalid": "Este equipo no está en el torneo."
-        },
-        "predefinedSlot": {
-          "invalid": "Elige el equipo A o B."
-        },
-        "actionTimeoutSeconds": {
-          "required": "Introduce un tiempo.",
-          "notInteger": "Introduce un número entero de segundos.",
-          "outOfRange": "Introduce entre 10 y 600 segundos."
-        },
-        "mapPool": {
-          "required": "Selecciona 7 mapas, o indica un parche.",
-          "invalidMap": "Uno de los mapas no es válido.",
-          "duplicateMap": "Un mapa está seleccionado dos veces.",
-          "poolSize": "Selecciona exactamente 7 mapas.",
-          "vetoRunning": "Hay un veto en curso, esperad a que termine o reiniciadlo antes de cambiar el pool."
-        },
-        "mapPoolPatch": {
-          "invalidPatch": "Introduce un parche como 11.07.",
-          "patchUnknown": "Este parche no da un pool de 7 mapas, selecciónalos a mano."
-        },
-        "matchPool": {
-          "notFound": "Partido no encontrado.",
-          "invalidMap": "Uno de los mapas no es válido.",
-          "duplicateMap": "Un mapa está seleccionado dos veces.",
-          "poolSize": "Selecciona exactamente 7 mapas, o ninguno para usar el pool del torneo.",
-          "vetoStarted": "El veto ya empezó, reinícialo primero."
-        }
-      },
-      "copyOverlay": "Enlace del overlay",
-      "overlayCopied": "Enlace del overlay copiado, añádelo como fuente de navegador."
     },
     "personPicker": {
       "notInGame": "Aún no está en {game}"
@@ -6026,6 +5879,8 @@
       "subtitle": "Claves creadas por los usuarios desde su configuración. Límite de {rate} solicitudes por segundo por cuenta.",
       "searchPlaceholder": "Buscar por nombre, descripción o usuario",
       "statusFilter": "Estado",
+      "statusAll": "Todos",
+      "columnCreated": "Creada",
       "status": {
         "active": "Activa",
         "suspended": "Suspendida",
@@ -6215,7 +6070,6 @@
         }
       },
       "searchPlaceholder": "Buscar un tweet o un equipo",
-      "searchSubmit": "Buscar",
       "statusLabel": "Estado",
       "columnTeam": "Equipo",
       "columnTweet": "Tweet",
@@ -6420,7 +6274,6 @@
       "allAuthors": "Todos los autores",
       "authorAdminSpace": "Autores",
       "logs": "Registros",
-      "veto": "Veto de mapas",
       "webhooks": "Webhooks",
       "discordSpace": "Bot de Discord",
       "discordServers": "Mis servidores"
@@ -6535,7 +6388,13 @@
       "removeButton": "Revocar",
       "removeConfirm": "¿Revocar el acceso de {name} al panel de control de esta organización?",
       "removeSuccess": "Acceso revocado.",
-      "saveSuccess": "Rol actualizado."
+      "saveSuccess": "Rol actualizado.",
+      "hint": "Cuentas que pueden abrir el panel de esta organización y los roles que tienen.",
+      "searchPlaceholder": "Buscar una cuenta",
+      "editButton": "Editar",
+      "editTitle": "Editar el acceso de {name}",
+      "editDescription": "Cambia los roles que esta cuenta tiene en el panel.",
+      "addDescription": "Elige una cuenta y los roles que tendrá en el panel de esta organización."
     },
     "members": {
       "title": "Miembros",
@@ -6622,6 +6481,15 @@
       "discordIdHint": "ID de usuario de Discord (Modo desarrollador, clic derecho en el perfil, Copiar ID de usuario) o enlace de invitación de servidor."
     },
     "credits": {
+      "editButton": "Editar",
+      "editTitle": "Editar el crédito de {handle}",
+      "editDescription": "Cambia el rol o el título mostrado.",
+      "columnTarget": "Acreditado en",
+      "searchPlaceholder": "Buscar un crédito…",
+      "filterAllTournaments": "Todos los torneos",
+      "filterAllPeople": "Todas las personas",
+      "filterAllRoles": "Todos los roles",
+      "noMatch": "Ningún crédito coincide con estos filtros.",
       "title": "Créditos de producción",
       "hint": "Quién ha casteado, producido u organizado un torneo o un partido para esta organización. Se muestra en la página del torneo o del partido correspondiente.",
       "readOnlyHint": "No tienes permiso para gestionar los créditos de producción de esta organización.",
@@ -6638,7 +6506,6 @@
       "titleOverrideLabel": "Título mostrado",
       "titleOverridePlaceholder": "p. ej. Analista invitado",
       "addSubmit": "Añadir ({count})",
-      "addSubmitting": "Añadiendo…",
       "addSuccess": "{created, plural, =0 {Ningún crédito añadido.} one {# crédito añadido.} other {# créditos añadidos.}}",
       "save": "Guardar",
       "saving": "Guardando…",
@@ -6749,30 +6616,17 @@
       "deleteError": "No se ha podido eliminar este canal.",
       "unlinkError": "No se ha podido desvincular este partido.",
       "linksTitle": "Partidos vinculados",
-      "linksHint": "Asocia un canal al partido que ha retransmitido, se muestra en la página del partido.",
       "channelLabel": "Canal",
       "channelPlaceholder": "Selecciona un canal…",
       "tournamentLabel": "Torneo",
-      "tournamentPlaceholder": "Seleccionar…",
-      "tournamentSearchPlaceholder": "Buscar un torneo…",
-      "tournamentNoResults": "Sin resultados.",
-      "clear": "Borrar",
       "matchLabel": "Partido",
-      "matchPlaceholder": "No hay partidos en este torneo.",
-      "matchSearchPlaceholder": "Filtrar partidos…",
-      "matchSelectedCount": "{count, plural, =0 {Ningún partido seleccionado} one {1 partido seleccionado} other {# partidos seleccionados}}",
-      "matchSelectAll": "Seleccionar todo",
-      "matchClearSelection": "Borrar",
-      "matchLoading": "Cargando…",
       "linkSubmit": "Vincular",
       "linkManySuccess": "{linked, plural, =0 {Ningún partido nuevo vinculado} one {1 partido vinculado} other {# partidos vinculados}}{alreadyLinked, plural, =0 {} other { ({alreadyLinked} ya vinculados)}}.",
       "linkEmpty": "Aún no hay ningún partido vinculado.",
       "linkFilterEmpty": "Ningún próximo partido vinculado.",
       "filterUpcoming": "Próximos",
       "filterAll": "Todos",
-      "previous": "Anterior",
       "next": "Siguiente",
-      "pageOf": "Página {page} de {total}",
       "unlinkButton": "Desvincular",
       "unlinkConfirm": "¿Desvincular este canal de este partido?",
       "unlinkSuccess": "Partido desvinculado.",
@@ -6788,15 +6642,30 @@
         "matchNotInTournament": "Este partido no pertenece al torneo seleccionado.",
         "alreadyLinked": "Este canal ya está vinculado a este partido.",
         "invalidType": "Tipo no válido.",
-        "matchNotInTeams": "Este partido no involucra a ningún equipo de tu organización."
+        "matchNotInTeams": "Este partido no involucra a ningún equipo de tu organización.",
+        "matchesRequired": "Selecciona al menos un partido."
       },
-      "teamScopeHint": "Tu organización gestiona {teams}: solo puedes vincular tus streams a los partidos de este equipo."
+      "teamScopeHint": "Tu organización gestiona {teams}: solo puedes vincular tus streams a los partidos de este equipo.",
+      "editTitle": "Editar {name}",
+      "editButton": "Editar",
+      "statusLabel": "Estado",
+      "statusActive": "Activo",
+      "statusInactive": "Inactivo",
+      "channelSearchPlaceholder": "Buscar un canal…",
+      "linkSearchPlaceholder": "Buscar un partido vinculado…",
+      "linkSubmitCount": "Vincular ({count})",
+      "matchesLabel": "Partidos",
+      "dateLabel": "Fecha"
     },
     "vods": {
       "title": "VODs",
       "subtitle": "Repeticiones en vídeo vinculadas a los partidos de esta organización, mostradas en la página del partido.",
       "readOnlyHint": "No tienes permiso para gestionar los VODs de esta organización.",
       "empty": "No hay VODs.",
+      "editTitle": "Editar VOD",
+      "editButton": "Editar",
+      "searchPlaceholder": "Buscar un VOD…",
+      "dateLabel": "Fecha",
       "addTitle": "Añadir un VOD",
       "tournamentLabel": "Torneo",
       "tournamentPlaceholder": "Seleccionar…",
@@ -6855,7 +6724,6 @@
       "title": "Claves de API",
       "subtitle": "Claves de API emitidas para esta organización.",
       "readOnlyHint": "No tienes permiso para gestionar las claves de API de esta organización.",
-      "heading": "Claves de API",
       "columnClientName": "Cliente",
       "columnKey": "Clave",
       "columnRateLimit": "Límite de peticiones",
@@ -6865,6 +6733,7 @@
       "statusActive": "Activa",
       "statusInactive": "Inactiva",
       "empty": "No hay claves de API.",
+      "searchPlaceholder": "Buscar una clave",
       "overviewActiveKeys": "Claves activas",
       "overviewRequests": "Peticiones este mes",
       "overviewAvgResponse": "Tiempo de respuesta medio",
@@ -6944,9 +6813,8 @@
       "roleCreated": "Rol creado.",
       "roleRenamed": "Rol renombrado.",
       "roleDeleted": "Rol eliminado.",
-      "memberRoleLinksTitle": "Asignación automática según el rol de miembro",
-      "memberRoleLinksHint": "Opcional: cuando alguien con una cuenta vinculada obtiene uno de estos roles de roster, se le asigna automáticamente el rol de panel de control correspondiente. No afecta a quien ya tiene acceso al panel de control aquí.",
-      "memberRoleLinkNone": "(No vinculado)",
+      "memberRoleLinksTitle": "Asignación automática según el rol de plantilla",
+      "memberRoleLinksHint": "Cuando una persona con una cuenta vinculada recibe uno de estos roles de plantilla, obtiene automáticamente este rol del dashboard. No afecta a quien ya tiene acceso aquí. Un rol de plantilla mostrado con otro rol entre paréntesis se moverá aquí.",
       "memberRoleLinkSaved": "Vínculo actualizado.",
       "error": {
         "required": "Este campo es obligatorio.",
@@ -6955,7 +6823,11 @@
         "roleNameTaken": "Ya hay un rol con este nombre en esta organización.",
         "notFound": "Rol no encontrado.",
         "roleInUse": "Este rol sigue asignado al menos a una cuenta, quítaselo primero."
-      }
+      },
+      "permissionsTitle": "Permisos",
+      "memberRoleLinksEmpty": "Ningún rol de plantilla vinculado.",
+      "memberRoleLinkRemove": "Desvincular este rol de plantilla",
+      "memberRoleLinkAdd": "Añadir un rol de plantilla"
     },
     "news": {
       "title": "Noticias",
@@ -7108,7 +6980,18 @@
           "linkCancel": "Cancelar",
           "image": "Insertar una imagen",
           "imageDisabled": "Guarda primero el borrador para insertar imágenes",
-          "code": "Bloque de código"
+          "code": "Bloque de código",
+          "toolbar": "Formato",
+          "rule": "Separador",
+          "unlink": "Quitar enlace",
+          "undo": "Deshacer",
+          "redo": "Rehacer",
+          "textStyle": "Estilo de texto",
+          "paragraph": "Texto normal",
+          "h1": "Título 1",
+          "h4": "Título 4",
+          "textSize": "Tamaño del texto",
+          "defaultSize": "Predeterminado"
         },
         "error": {
           "required": "Este campo es obligatorio.",
@@ -7172,12 +7055,10 @@
       "title": "Registros de la organización",
       "subtitle": "Cada cambio hecho en nombre de esta organización.",
       "searchPlaceholder": "Descripción...",
-      "searchSubmit": "Buscar",
       "subjectLabel": "Sujeto",
       "subjectAny": "Todos los sujetos",
       "eventLabel": "Evento",
       "eventAny": "Todos los eventos",
-      "loading": "Cargando",
       "event": {
         "created": "Creación",
         "updated": "Modificación",
@@ -7205,15 +7086,7 @@
       "columnCreatedAt": "Fecha",
       "empty": "No hay actividad registrada.",
       "systemCauser": "Sistema",
-      "total": "{count, plural, one {# entrada} other {# entradas}}",
-      "previous": "Página anterior",
       "next": "Página siguiente"
-    },
-    "veto": {
-      "title": "Veto de mapas",
-      "subtitle": "Configura el veto en directo de los torneos que organiza tu organización.",
-      "readOnlyHint": "No tienes permiso para gestionar el veto de mapas.",
-      "noTournaments": "Ningún torneo de tu organización tiene el veto de mapas activado. Un admin de GC Stats lo activa por ti."
     },
     "webhooks": {
       "title": "Webhooks",
@@ -7807,6 +7680,29 @@
           "sendFailed": "No se pudo enviar la prueba, comprueba que el bot puede escribir en este canal."
         }
       }
+    },
+    "targetPicker": {
+      "breadcrumb": "Torneos y partidos",
+      "levelTournaments": "Torneos",
+      "level": {
+        "tournament": "Torneo",
+        "match": "Partido"
+      },
+      "tournamentSearchPlaceholder": "Buscar un torneo…",
+      "matchSearchPlaceholder": "Buscar un partido…",
+      "tournamentEmpty": "No se encontraron torneos.",
+      "matchEmpty": "No hay partidos en este torneo.",
+      "loading": "Cargando…",
+      "selectAll": "Seleccionar todo",
+      "deselectAll": "Deseleccionar todo",
+      "clearSelection": "Borrar todo",
+      "selectedInside": "{count} dentro",
+      "openLevel": "Abrir {name}",
+      "openMatches": "Partidos",
+      "goBack": "Volver",
+      "summaryTitle": "Selección ({count})",
+      "summaryEmpty": "Nada seleccionado todavía.",
+      "removeTarget": "Quitar {name}"
     }
   },
   "globalSearch": {
@@ -8663,69 +8559,6 @@
     "points": "Clasificado vía puntos {label}",
     "pointsUnknown": "Clasificado vía puntos",
     "iconLabel": "Origen de la clasificación"
-  },
-  "veto": {
-    "title": "Veto de mapas",
-    "invalidLinkTitle": "Enlace de veto no válido",
-    "invalidLinkHint": "Este enlace no es válido o el veto no está activado en este torneo. Pide un nuevo enlace a los organizadores.",
-    "noMatch": "No hay ningún partido para vetar por ahora. Esta página se actualiza sola cuando tu próximo partido esté listo.",
-    "you": "Tú",
-    "opponent": "Rival",
-    "ready": "Listo",
-    "bestOf": "BO{count}",
-    "poolError": "El map pool de este partido aún no está completo. Pide a los organizadores que lo definan.",
-    "waitingTitle": "¿Listos para vetar?",
-    "waitingHint": "El veto empieza cuando los dos equipos están listos.",
-    "readyButton": "Estamos listos",
-    "cancelReady": "Aún no estamos listos",
-    "chooseFirstTitle": "¿Quién empieza el veto?",
-    "chooseFirstHint": "Eliges qué equipo banea primero.",
-    "weStart": "Empezamos nosotros",
-    "opponentStarts": "Empieza {team}",
-    "waitingChoice": "{team} está eligiendo quién empieza el veto.",
-    "yourTurn": {
-      "ban": "Tu turno: banea un mapa",
-      "pick": "Tu turno: elige un mapa",
-      "side": "Tu turno: elige tu lado"
-    },
-    "stepWaiting": {
-      "ban": "El rival está eligiendo un mapa para banear.",
-      "pick": "El rival está eligiendo un mapa para jugar.",
-      "side": "El rival está eligiendo un lado."
-    },
-    "theirTurn": "{team} está jugando",
-    "attack": "Ataque",
-    "defense": "Defensa",
-    "toBeDecided": "Por decidir",
-    "stepLabel": {
-      "ban": "Ban",
-      "pick": "Pick",
-      "side": "Lado",
-      "decider": "Decider"
-    },
-    "vetoDone": "El veto ha terminado. ¡Suerte en la partida!",
-    "gameFinishedHint": "Cuando termine vuestra partida, usad este botón para avisar al staff de GC Stats. Esto no avisa al organizador del torneo.",
-    "gameFinishedButton": "La partida ha terminado",
-    "staffNotified": "El staff de GC Stats ha sido avisado (no el organizador del torneo).",
-    "previousMatch": "Partido anterior",
-    "nextMatch": "Siguiente partido",
-    "error": {
-      "unknown": "Algo ha fallado, inténtalo de nuevo.",
-      "network": "Problema de conexión, inténtalo de nuevo.",
-      "notFound": "Este partido no está disponible.",
-      "notAllowed": "No participas en este partido.",
-      "wrongPhase": "Esta acción no está disponible ahora.",
-      "notYourTurn": "No es tu turno.",
-      "wrongStep": "No es la acción esperada.",
-      "mapUnavailable": "Este mapa no está disponible.",
-      "invalidSide": "Lado no válido.",
-      "noStep": "El veto ya ha terminado.",
-      "poolInvalid": "El map pool de este partido no está completo.",
-      "alreadyNotified": "El staff ya ha sido avisado.",
-      "matchCompleted": "Este partido ya ha terminado.",
-      "rateLimited": "Demasiadas peticiones, ve más despacio.",
-      "invalidRequest": "Petición no válida."
-    }
   },
   "game": {
     "switcherLabel": "Juego",

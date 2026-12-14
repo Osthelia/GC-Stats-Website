@@ -11,9 +11,11 @@
 import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { ChangeRequestStatusBadge } from "@/components/admin/change-request-status-badge";
 import { ChangeRequestItemCard } from "@/components/admin/change-request-item-card";
 import { AdminChangeRequestMessageThread } from "@/components/admin/change-request-message-thread";
@@ -80,40 +82,49 @@ export function ChangeRequestDetailPanel({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-4">
-          <ChangeRequestStatusBadge status={status} />
-          {canManage && pendingCount > 1 && (
-            <div className="flex gap-2">
-              <Button size="sm" disabled={isPending} onClick={() => setBulkAction("approve")}>
-                {t("approveAll")}
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={isPending}
-                onClick={() => setBulkAction("reject")}
-                className="text-destructive hover:text-destructive"
-              >
-                {t("rejectAll")}
-              </Button>
-            </div>
-          )}
-        </div>
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+      <AdminSectionCard
+        title={t("itemsHeading")}
+        contentClassName="flex flex-col gap-3"
+        actions={
+          <>
+            <ChangeRequestStatusBadge status={status} />
+            {canManage && pendingCount > 1 && (
+              <>
+                <Button size="sm" disabled={isPending} onClick={() => setBulkAction("approve")}>
+                  {isPending && <Spinner />}
+                  {t("approveAll")}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={isPending}
+                  onClick={() => setBulkAction("reject")}
+                  className="text-destructive hover:text-destructive"
+                >
+                  {isPending && <Spinner />}
+                  {t("rejectAll")}
+                </Button>
+              </>
+            )}
+          </>
+        }
+      >
+        {items.map((item) => (
+          <ChangeRequestItemCard key={item.id} item={item} canManage={canManage} onResolved={handleResolved} />
+        ))}
+      </AdminSectionCard>
 
-        <div className="flex flex-col gap-2">
-          {items.map((item) => (
-            <ChangeRequestItemCard key={item.id} item={item} canManage={canManage} onResolved={handleResolved} />
-          ))}
-        </div>
+      <div className="lg:sticky lg:top-4">
+        <AdminChangeRequestMessageThread
+          changeRequestId={detail.id}
+          requesterUserId={detail.requesterUserId}
+          messages={messages}
+          canPost={canManage && status === "pending"}
+        />
       </div>
 
-      <div className="border-t pt-4 lg:sticky lg:top-4 lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
-        <AdminChangeRequestMessageThread changeRequestId={detail.id} messages={messages} canPost={canManage && detail.status === "pending"} />
-      </div>
-
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={bulkAction !== null}
         onOpenChange={(open) => {
           if (!open) {
@@ -129,11 +140,11 @@ export function ChangeRequestDetailPanel({
           if (bulkAction) bulkResolve(bulkAction);
           setBulkAction(null);
         }}
-        isPending={isPending}
+        pending={isPending}
         destructive={bulkAction === "reject"}
       >
         <Textarea value={bulkNote} onChange={(e) => setBulkNote(e.target.value)} placeholder={t("notePlaceholder")} className="min-h-16" />
-      </ConfirmDialog>
+      </AdminConfirmDialog>
     </div>
   );
 }

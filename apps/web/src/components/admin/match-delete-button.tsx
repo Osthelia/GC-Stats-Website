@@ -8,25 +8,29 @@
 
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { Trash2Icon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { deleteMatch } from "@/actions/admin-matches";
 import { useGame } from "@/lib/use-game";
 
 export function MatchDeleteButton({ matchId, tournamentId }: { matchId: number; tournamentId: number }) {
   const game = useGame();
   const t = useTranslations("admin.tournaments.matches");
+  const tMaps = useTranslations("admin.tournaments.matches.maps");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   function handleDelete() {
-    if (!window.confirm(t("deleteConfirm"))) return;
     startTransition(async () => {
       const result = await deleteMatch(game, matchId);
       if (!result.ok) {
+        setConfirmOpen(false);
         toast.error(t(`deleteError.${result.error}`));
         return;
       }
@@ -36,8 +40,22 @@ export function MatchDeleteButton({ matchId, tournamentId }: { matchId: number; 
   }
 
   return (
-    <Button variant="outline" disabled={isPending} onClick={handleDelete} className="text-destructive hover:text-destructive">
-      {t("deleteButton")}
-    </Button>
+    <>
+      <Button variant="outline" disabled={isPending} onClick={() => setConfirmOpen(true)} className="text-destructive hover:text-destructive">
+        <Trash2Icon />
+        {t("deleteButton")}
+      </Button>
+      <AdminConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={t("deleteButton")}
+        description={t("deleteConfirm")}
+        confirmLabel={t("deleteButton")}
+        cancelLabel={tMaps("cancel")}
+        onConfirm={handleDelete}
+        pending={isPending}
+        destructive
+      />
+    </>
   );
 }

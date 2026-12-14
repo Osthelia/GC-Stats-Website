@@ -6,8 +6,19 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { PageLoading } from "@/components/site/page-loading";
+import { Skeleton } from "@osthelia/dashboard-ui/components/skeleton";
 
+// Shown instantly on navigation between an organization's dashboard pages while the server renders.
 export default function Loading() {
-  return <PageLoading />;
+  return (
+    <div className="flex flex-col gap-6">
+      <Skeleton className="h-12 w-72" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Skeleton className="h-28 rounded-2xl" />
+        <Skeleton className="h-28 rounded-2xl" />
+        <Skeleton className="h-28 rounded-2xl" />
+      </div>
+      <Skeleton className="h-20 w-full rounded-2xl" />
+    </div>
+  );
 }

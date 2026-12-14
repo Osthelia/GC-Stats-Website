@@ -10,13 +10,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { getAdminTeam, getAdminTeamRoster } from "@/lib/admin-teams";
 import { getMergeableTeamTournaments, getMergeableTeamNews } from "@/lib/admin-team-merge";
 import { getEntityLogos } from "@/lib/admin-logos";
 import { parseEntityId } from "@/lib/entity-id";
 import { requireAdminPermission } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { TeamMergeForm } from "@/components/admin/team-merge-form";
 import { gameFromParams } from "@/lib/game";
 
@@ -46,12 +47,7 @@ export default async function AdminTeamMergePage({ params }: { params: Promise<{
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <Link href={`/admin/teams/${team.id}`} className="text-sm text-muted-foreground hover:text-foreground">
-          {t("backToTeam")}
-        </Link>
-        <h1 className="mt-1 text-2xl font-semibold">{t("title")}</h1>
-      </div>
+      <PageHeader variant="plain" back={<AdminBackLink href={`/admin/teams/${team.id}`} label={t("backToTeam")} />} title={t("title")} subtitle={team.name} />
 
       <TeamMergeForm teamId={team.id} teamName={team.name} rosterItems={roster} tournamentItems={tournamentItems} newsItems={newsItems} logoItems={logoItems} />
     </div>

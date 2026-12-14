@@ -17,7 +17,8 @@ import { CheckIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { useGame } from "@/lib/use-game";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
 import { dismissFetchSuggestion } from "@/actions/admin-game-search";
 import type { FetchCandidate } from "@/lib/auto-fetch/candidates";
 import type { CheckResult } from "@/lib/auto-fetch/checks";
@@ -65,9 +66,9 @@ export function MapFetchSuggestions({
   }
 
   return (
-    <div role="alert" className="flex flex-col gap-3 rounded-lg border-2 border-amber-500/60 bg-amber-500/10 p-3">
+    <div role="alert" className="flex flex-col gap-3 rounded-xl border border-warning/40 bg-warning/10 p-3">
       <div className="flex items-start gap-2">
-        <TriangleAlertIcon className="mt-0.5 size-5 shrink-0 text-amber-500" />
+        <TriangleAlertIcon className="mt-0.5 size-5 shrink-0 text-warning" />
         <div>
           <p className="text-sm font-semibold">{t("title")}</p>
           <p className="text-xs text-muted-foreground">{t("description")}</p>
@@ -76,14 +77,14 @@ export function MapFetchSuggestions({
       {candidates.map((candidate) => (
         <div
           key={candidate.apiMatchId}
-          className={cn("flex flex-col gap-2 rounded-md border bg-background p-3", selected === candidate.apiMatchId && "border-primary")}
+          className={cn("flex flex-col gap-2 rounded-xl border border-border/60 bg-card p-3", selected === candidate.apiMatchId && "border-primary")}
         >
           <p className="font-mono text-xs break-all">{candidate.apiMatchId}</p>
           <ul className="flex flex-col gap-1 text-sm">
             {candidate.checks.map((check) => (
               <li key={check.id} className={cn("flex items-center gap-2", !check.passed && "font-semibold text-destructive")}>
                 {check.passed ? (
-                  <CheckIcon className="size-4 shrink-0 text-emerald-500" aria-label={t("passed")} />
+                  <CheckIcon className="size-4 shrink-0 text-success" aria-label={t("passed")} />
                 ) : (
                   <XIcon className="size-4 shrink-0" aria-label={t("failed")} />
                 )}
@@ -95,6 +96,7 @@ export function MapFetchSuggestions({
           {canManage && (
             <div className="flex justify-end gap-2">
               <Button variant="outline" size="sm" disabled={isPending} onClick={() => dismiss(candidate.apiMatchId)}>
+                {isPending && dismissing === candidate.apiMatchId && <Spinner />}
                 {isPending && dismissing === candidate.apiMatchId ? t("dismissing") : t("dismiss")}
               </Button>
               <Button size="sm" disabled={selected === candidate.apiMatchId} onClick={() => onSelect(candidate.apiMatchId)}>

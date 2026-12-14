@@ -11,7 +11,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getUserNewsArticles } from "@/lib/news-page-data";
 import { getUserProfileByUsername, getUserProfileStats } from "@/lib/user-profile-data";
-import { listActiveNewsLanguages, resolveNewsLanguages } from "@/lib/news-languages";
+import { listPublishedNewsLanguages, resolveNewsLanguages } from "@/lib/news-languages";
 import { UserProfileHeader } from "@/components/user/user-profile-header";
 import { NewsLanguageFilter } from "@/components/news/news-language-filter";
 import { NewsArticleCard } from "@/components/news/news-article-card";
@@ -48,7 +48,7 @@ export default async function UserNewsPage({
   const user = await getUserProfileByUsername(username);
   if (!user) notFound();
 
-  const languageOptions = await listActiveNewsLanguages();
+  const languageOptions = await listPublishedNewsLanguages(game);
   const languages = sp.languages ? sp.languages.split(",").filter(Boolean) : await resolveNewsLanguages(locale as AppLocale);
 
   const [{ items: articles, total, perPage }, stats, t, tNews] = await Promise.all([

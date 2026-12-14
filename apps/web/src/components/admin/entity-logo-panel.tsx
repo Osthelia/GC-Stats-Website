@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - entity-logo-panel
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -8,28 +8,29 @@
 
 "use client";
 
-import { useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useMemo, useState, useTransition } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { ImageOff } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { HiddenBadge } from "@/components/admin/hidden-badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ImageOffIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
 import { ImageUploadField } from "@/components/forms/image-upload-field";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { FormField } from "@/components/admin/form-field";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
+import { HiddenBadge } from "@/components/admin/hidden-badge";
 import { uploadEntityLogo, updateEntityLogo, deleteEntityLogo, type UploadLogoFieldErrors, type UpdateLogoFieldErrors } from "@/actions/admin-logos";
 import type { AdminLogoEntry, LogoEntityType } from "@/lib/admin-logos";
+import { cn } from "@/lib/utils";
+import { formatCalendarDate } from "@/lib/calendar-date";
 import { useGame } from "@/lib/use-game";
+import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
 
 const NO_THEME = "none";
 
-/** Set right before a reload when an edit replaced the image bytes at the same URL — read once so that one image doesn't serve a stale cached copy (see s3.ts's 1h cache-control) right after being edited. */
+/** Set right before a reload when an edit replaced the image bytes at the same URL, read once so that one image doesn't serve a stale cached copy (see s3.ts's 1h cache-control) right after being edited. */
 function readAndClearCacheBust(logoId: string): number | null {
   try {
     const key = `gcs_logo_bust_${logoId}`;
@@ -42,35 +43,44 @@ function readAndClearCacheBust(logoId: string): number | null {
   }
 }
 
-/** Every logo needs a fallback (CLAUDE.md) — falls back to a neutral tile if `src` is missing or fails to load. */
-function LogoImage({ src, alt, className, logoId }: { src: string | null; alt: string; className: string; logoId: string }) {
+/** Every logo needs a fallback (CLAUDE.md): a neutral tile when `src` is missing or fails to load. */
+function LogoImage({ src, alt, className, logoId }: { src: string | null; alt: string; className?: string; logoId: string }) {
   const [failed, setFailed] = useState(false);
   const [bust] = useState(() => (logoId ? readAndClearCacheBust(logoId) : null));
 
   if (!src || failed) {
     return (
-      <div className={`flex shrink-0 items-center justify-center rounded-md border bg-muted text-muted-foreground ${className}`}>
-        <ImageOff className="size-4" />
+      <div className={cn("flex size-10 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-muted text-muted-foreground", className)}>
+        <ImageOffIcon className="size-4" aria-hidden="true" />
       </div>
     );
   }
 
   const finalSrc = bust ? `${src}${src.includes("?") ? "&" : "?"}v=${bust}` : src;
 
-  return <img src={finalSrc} alt={alt} className={`shrink-0 rounded-md border object-contain ${className}`} onError={() => setFailed(true)} />;
+  return (
+    <img
+      src={finalSrc}
+      alt={alt}
+      className={cn("size-10 shrink-0 rounded-lg border border-border/60 bg-muted/40 object-contain", className)}
+      onError={() => setFailed(true)}
+    />
+  );
 }
 
 function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-/** Shared by team, player, organization and tournament edit pages — same `logos` table + upload flow for both entity types, only the i18n namespace differs. */
+type LogoForm = { file: File | null; theme: string; from: string; until: string };
+
+/** Shared by team, player, organization and tournament edit pages: same `logos` table and upload flow for every entity type, only the i18n namespace differs. */
 export function EntityLogoPanel({
   namespace,
   entityType,
   entityId,
   displayName,
-  entries: initialEntries,
+  entries,
   canEdit,
 }: {
   namespace: "admin.teams.edit" | "admin.players.edit" | "admin.organizations.edit" | "admin.tournaments.logo" | "admin.pointTypes.logo";
@@ -82,303 +92,227 @@ export function EntityLogoPanel({
 }) {
   const game = useGame();
   const t = useTranslations(namespace);
-  const [entries, setEntries] = useState(initialEntries);
+  const locale = useLocale();
   const [isPending, startTransition] = useTransition();
-  const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState(NO_THEME);
-  const [from, setFrom] = useState(todayIso);
-  const [until, setUntil] = useState("");
-  const [fieldErrors, setFieldErrors] = useState<UploadLogoFieldErrors>({});
-  const [file, setFile] = useState<File | null>(null);
-
+  const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<AdminLogoEntry | null>(null);
-  const [editTheme, setEditTheme] = useState(NO_THEME);
-  const [editFrom, setEditFrom] = useState("");
-  const [editUntil, setEditUntil] = useState("");
-  const [editFieldErrors, setEditFieldErrors] = useState<UpdateLogoFieldErrors>({});
-  const [editFile, setEditFile] = useState<File | null>(null);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<AdminLogoEntry | null>(null);
+  const [form, setForm] = useState<LogoForm>({ file: null, theme: NO_THEME, from: todayIso(), until: "" });
+  const [fieldErrors, setFieldErrors] = useState<UploadLogoFieldErrors & UpdateLogoFieldErrors>({});
 
-  const initials = displayName.trim().slice(0, 2).toUpperCase() || "?";
-  const current = entries.find((e) => e.isOngoing && e.isVisible && !e.theme) ?? entries.find((e) => e.isOngoing && e.isVisible) ?? null;
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }), [locale]);
+  const formatDate = (value: string | null) => formatCalendarDate(dateFormat, value, "?");
 
-  function resetForm() {
-    setTheme(NO_THEME);
-    setFrom(todayIso());
-    setUntil("");
+  const set = <K extends keyof LogoForm>(key: K, value: LogoForm[K]) => setForm((prev) => ({ ...prev, [key]: value }));
+
+  function openCreate() {
+    setForm({ file: null, theme: NO_THEME, from: todayIso(), until: "" });
     setFieldErrors({});
-    setFile(null);
+    setCreating(true);
   }
 
-  function handleUpload() {
+  function openEdit(entry: AdminLogoEntry) {
+    setForm({ file: null, theme: entry.theme ?? NO_THEME, from: entry.since ?? todayIso(), until: entry.until ?? "" });
     setFieldErrors({});
+    setEditing(entry);
+  }
 
+  function buildFormData() {
     const formData = new FormData();
-    if (file) formData.set("file", file);
-    formData.set("theme", theme === NO_THEME ? "" : theme);
-    formData.set("from", from);
-    formData.set("until", until);
+    if (form.file) formData.set("file", form.file);
+    formData.set("theme", form.theme === NO_THEME ? "" : form.theme);
+    formData.set("from", form.from);
+    formData.set("until", form.until);
+    return formData;
+  }
+
+  function handleSubmit() {
+    setFieldErrors({});
+    const formData = buildFormData();
+    const target = editing;
 
     startTransition(async () => {
-      const result = await uploadEntityLogo(game, entityType, entityId, formData);
+      const result = target ? await updateEntityLogo(game, entityType, target.id, formData) : await uploadEntityLogo(game, entityType, entityId, formData);
       if (!result.ok) {
         setFieldErrors(result.fieldErrors);
         return;
       }
-      setOpen(false);
-      resetForm();
-      toast.success(t("logoUploadSuccess"));
-      window.location.reload();
-    });
-  }
-
-  function openEdit(entry: AdminLogoEntry) {
-    setEditing(entry);
-    setEditTheme(entry.theme ?? NO_THEME);
-    setEditFrom(entry.since ?? todayIso());
-    setEditUntil(entry.until ?? "");
-    setEditFieldErrors({});
-    setEditFile(null);
-  }
-
-  function handleUpdate() {
-    if (!editing) return;
-    setEditFieldErrors({});
-
-    const formData = new FormData();
-    if (editFile) formData.set("file", editFile);
-    formData.set("theme", editTheme === NO_THEME ? "" : editTheme);
-    formData.set("from", editFrom);
-    formData.set("until", editUntil);
-
-    startTransition(async () => {
-      const result = await updateEntityLogo(game, entityType, editing.id, formData);
-      if (!result.ok) {
-        setEditFieldErrors(result.fieldErrors);
-        return;
-      }
-      if (editFile) {
-        // Same URL, new bytes — bust the cache for this one image right after reload (see s3.ts's cache-control).
+      if (target && form.file) {
+        // Same URL, new bytes: bust the cache for this one image right after reload (see s3.ts's cache-control).
         try {
-          sessionStorage.setItem(`gcs_logo_bust_${editing.id}`, String(Date.now()));
+          sessionStorage.setItem(`gcs_logo_bust_${target.id}`, String(Date.now()));
         } catch {
-          // sessionStorage unavailable (private mode, etc.) — worst case the image just looks stale until the cache expires.
+          // sessionStorage unavailable (private mode, etc.): worst case the image just looks stale until the cache expires.
         }
       }
-      setEditing(null);
-      toast.success(t("logoEditSuccess"));
+      toast.success(target ? t("logoEditSuccess") : t("logoUploadSuccess"));
       window.location.reload();
     });
   }
 
-  function handleDelete(id: string) {
+  function handleDelete() {
+    if (!deleting) return;
+    const target = deleting;
     startTransition(async () => {
-      const result = await deleteEntityLogo(game, entityType, id);
+      const result = await deleteEntityLogo(game, entityType, target.id);
+      setDeleting(null);
       if (!result.ok) {
-        setConfirmDeleteId(null);
         toast.error(t(`logoDeleteError.${result.error}` as "logoDeleteError.notFound"));
         return;
       }
-      setEntries((prev) => prev.filter((e) => e.id !== id));
-      setConfirmDeleteId(null);
       toast.success(t("logoDeleteSuccess"));
+      window.location.reload();
     });
   }
 
-  const err = (field: keyof UploadLogoFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
-  const editErr = (field: keyof UpdateLogoFieldErrors) => (editFieldErrors[field] ? t(`error.${editFieldErrors[field]}`) : undefined);
+  const err = (field: keyof (UploadLogoFieldErrors & UpdateLogoFieldErrors)) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
+
+  const columns = useMemo<ColumnDef<AdminLogoEntry>[]>(
+    () => [
+      {
+        id: "logo",
+        header: t("sectionLogo"),
+        enableSorting: false,
+        cell: ({ row }) => (
+          <span className="flex items-center gap-2">
+            <LogoImage src={row.original.thumbnailUrl} alt={displayName} logoId={row.original.id} />
+            {!row.original.isVisible && <HiddenBadge>{t("logoHistoryHidden")}</HiddenBadge>}
+          </span>
+        ),
+      },
+      {
+        id: "since",
+        accessorFn: (entry) => entry.since ?? "",
+        header: ({ column }) => <SortHeader column={column}>{t("logoUploadFromLabel")}</SortHeader>,
+        cell: ({ row }) => <span className="text-muted-foreground">{formatDate(row.original.since)}</span>,
+      },
+      {
+        id: "until",
+        accessorFn: (entry) => (entry.isOngoing ? "9999-12-31" : (entry.until ?? "")),
+        header: ({ column }) => <SortHeader column={column}>{t("logoUploadUntilLabel")}</SortHeader>,
+        cell: ({ row }) => <span className="text-muted-foreground">{row.original.isOngoing ? "-" : formatDate(row.original.until)}</span>,
+      },
+      {
+        id: "theme",
+        accessorFn: (entry) => entry.theme ?? "",
+        header: t("logoUploadThemeLabel"),
+        enableSorting: false,
+        cell: ({ row }) =>
+          row.original.theme ? (
+            <Badge variant={row.original.theme === "dark" ? "info" : "warning"}>
+              {row.original.theme === "dark" ? t("logoUploadThemeDark") : t("logoUploadThemeLight")}
+            </Badge>
+          ) : (
+            <span className="text-muted-foreground">-</span>
+          ),
+      },
+      {
+        id: "actions",
+        header: "",
+        enableSorting: false,
+        cell: ({ row }) =>
+          canEdit ? (
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" size="sm" onClick={() => openEdit(row.original)}>
+                <PencilIcon />
+                {t("logoEditButton")}
+              </Button>
+              <Button
+                variant="outline"
+                size="icon-sm"
+                aria-label={t("logoDeleteButton")}
+                title={t("logoDeleteButton")}
+                onClick={() => setDeleting(row.original)}
+                className="text-destructive hover:text-destructive"
+              >
+                <Trash2Icon />
+              </Button>
+            </div>
+          ) : null,
+      },
+    ],
+    // formatDate and openEdit only depend on the locale and on state set by the dialogs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [canEdit, displayName, locale, t],
+  );
+
+  const open = creating || editing !== null;
+  const close = () => {
+    setCreating(false);
+    setEditing(null);
+  };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("sectionLogo")}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="flex items-center gap-3">
-          {current ? (
-            <LogoImage src={current.thumbnailUrl} alt={displayName} className="size-14" logoId={current.id} />
-          ) : (
-            <Avatar className="size-14">
-              <AvatarFallback className="text-lg">{initials}</AvatarFallback>
-            </Avatar>
-          )}
-          {!current && <p className="text-xs text-muted-foreground">{t("logoNoneYet")}</p>}
-        </div>
-
+    <section className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold">{t("sectionLogo")}</h2>
         {canEdit && (
-          <Button variant="outline" size="sm" className="self-start" onClick={() => setOpen(true)}>
+          <Button onClick={openCreate}>
+            <PlusIcon />
             {t("logoUploadButton")}
           </Button>
         )}
+      </div>
 
-        {entries.length > 0 && (
-          <div className="flex flex-col gap-2">
-            {entries.map((entry) => (
-              <div key={entry.id} className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs text-muted-foreground">
-                <div className="flex items-center gap-2">
-                  <LogoImage src={entry.thumbnailUrl} alt={displayName} className="size-8" logoId={entry.id} />
-                  <span>
-                    {entry.since ?? "?"} → {entry.isOngoing ? "–" : (entry.until ?? "?")}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  {entry.theme && (
-                    <Badge
-                      variant="outline"
-                      className={
-                        entry.theme === "dark" ? "border-violet-400/20 bg-violet-400/10 text-violet-300" : "border-amber-400/20 bg-amber-400/10 text-amber-300"
-                      }
-                    >
-                      {entry.theme}
-                    </Badge>
-                  )}
-                  {!entry.isVisible && <HiddenBadge>{t("logoHistoryHidden")}</HiddenBadge>}
-                  {canEdit && (
-                    <>
-                      <Button variant="ghost" size="sm" disabled={isPending} onClick={() => openEdit(entry)}>
-                        {t("logoEditButton")}
-                      </Button>
-                      <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setConfirmDeleteId(entry.id)}>
-                        {t("logoDeleteButton")}
-                      </Button>
-                    </>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-        {entries.length === 0 && <p className="text-xs text-muted-foreground">{t("logoHistoryEmpty")}</p>}
-      </CardContent>
+      <DataTable columns={columns} data={entries} getRowId={(row) => row.id} empty={t("logoHistoryEmpty")} initialSorting={[{ id: "since", desc: true }]} />
 
-      <Dialog
+      <AdminFormDialog
         open={open}
-        onOpenChange={(next) => {
-          setOpen(next);
-          if (!next) resetForm();
-        }}
+        onOpenChange={(next) => !next && close()}
+        title={editing ? t("logoEditDialogTitle") : t("logoUploadDialogTitle")}
+        description={editing ? t("logoEditDialogDescription") : t("logoUploadDialogDescription")}
+        submitLabel={isPending ? t("logoUploadSubmitting") : editing ? t("logoEditSubmit") : t("logoUploadSubmit")}
+        cancelLabel={t("logoUploadCancel")}
+        onSubmit={handleSubmit}
+        pending={isPending}
       >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("logoUploadDialogTitle")}</DialogTitle>
-            <DialogDescription>{t("logoUploadDialogDescription")}</DialogDescription>
-          </DialogHeader>
+        <AdminField label={editing ? t("logoEditFileLabel") : t("logoUploadFileLabel")} htmlFor="logo-form-file" required={!editing}>
+          <ImageUploadField
+            id="logo-form-file"
+            preset="logo"
+            file={form.file}
+            onChange={(file) => set("file", file)}
+            error={err("file")}
+            disabled={isPending}
+          />
+        </AdminField>
 
-          <div className="flex flex-col gap-4 py-2">
-            <FormField label={t("logoUploadFileLabel")} htmlFor="logo-upload-file" required>
-              <ImageUploadField id="logo-upload-file" preset="logo" file={file} onChange={setFile} error={err("file")} disabled={isPending} />
-            </FormField>
+        <AdminField label={t("logoUploadThemeLabel")} htmlFor="logo-form-theme" error={err("theme")}>
+          <AdminSelectField
+            id="logo-form-theme"
+            searchable={false}
+            invalid={!!fieldErrors.theme}
+            value={form.theme}
+            options={[
+              { value: NO_THEME, label: t("logoUploadThemeNone") },
+              { value: "light", label: t("logoUploadThemeLight") },
+              { value: "dark", label: t("logoUploadThemeDark") },
+            ]}
+            onValueChange={(next) => set("theme", next)}
+          />
+        </AdminField>
 
-            <FormField label={t("logoUploadThemeLabel")} htmlFor="logo-upload-theme" error={err("theme")}>
-              <Select
-                items={{ [NO_THEME]: t("logoUploadThemeNone"), light: t("logoUploadThemeLight"), dark: t("logoUploadThemeDark") }}
-                value={theme}
-                onValueChange={(v) => setTheme(v ?? NO_THEME)}
-              >
-                <SelectTrigger id="logo-upload-theme" aria-invalid={!!fieldErrors.theme} className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_THEME}>{t("logoUploadThemeNone")}</SelectItem>
-                  <SelectItem value="light">{t("logoUploadThemeLight")}</SelectItem>
-                  <SelectItem value="dark">{t("logoUploadThemeDark")}</SelectItem>
-                </SelectContent>
-              </Select>
-            </FormField>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <AdminField label={t("logoUploadFromLabel")} htmlFor="logo-form-from" required error={err("from")}>
+            <DateInput id="logo-form-from" value={form.from} onChange={(v) => set("from", v)} aria-invalid={!!fieldErrors.from} />
+          </AdminField>
+          <AdminField label={t("logoUploadUntilLabel")} htmlFor="logo-form-until" hint={t("logoUploadUntilHint")} error={err("until")}>
+            <DateInput id="logo-form-until" value={form.until} onChange={(v) => set("until", v)} aria-invalid={!!fieldErrors.until} />
+          </AdminField>
+        </div>
+      </AdminFormDialog>
 
-            <div className="grid grid-cols-2 gap-3">
-              <FormField label={t("logoUploadFromLabel")} htmlFor="logo-upload-from" required error={err("from")}>
-                <Input id="logo-upload-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} aria-invalid={!!fieldErrors.from} />
-              </FormField>
-              <FormField label={t("logoUploadUntilLabel")} htmlFor="logo-upload-until" hint={t("logoUploadUntilHint")} error={err("until")}>
-                <Input id="logo-upload-until" type="date" value={until} onChange={(e) => setUntil(e.target.value)} aria-invalid={!!fieldErrors.until} />
-              </FormField>
-            </div>
-          </div>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
-              {t("logoUploadCancel")}
-            </Button>
-            <Button onClick={handleUpload} disabled={isPending}>
-              {isPending ? t("logoUploadSubmitting") : t("logoUploadSubmit")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog
-        open={editing !== null}
-        onOpenChange={(next) => {
-          if (!next) setEditing(null);
-        }}
-      >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("logoEditDialogTitle")}</DialogTitle>
-            <DialogDescription>{t("logoEditDialogDescription")}</DialogDescription>
-          </DialogHeader>
-
-          <div className="flex flex-col gap-4 py-2">
-            <FormField label={t("logoEditFileLabel")} htmlFor="logo-edit-file">
-              <ImageUploadField id="logo-edit-file" preset="logo" file={editFile} onChange={setEditFile} error={editErr("file")} disabled={isPending} />
-            </FormField>
-
-            <FormField label={t("logoUploadThemeLabel")} htmlFor="logo-edit-theme" error={editErr("theme")}>
-              <Select
-                items={{ [NO_THEME]: t("logoUploadThemeNone"), light: t("logoUploadThemeLight"), dark: t("logoUploadThemeDark") }}
-                value={editTheme}
-                onValueChange={(v) => setEditTheme(v ?? NO_THEME)}
-              >
-                <SelectTrigger id="logo-edit-theme" aria-invalid={!!editFieldErrors.theme} className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_THEME}>{t("logoUploadThemeNone")}</SelectItem>
-                  <SelectItem value="light">{t("logoUploadThemeLight")}</SelectItem>
-                  <SelectItem value="dark">{t("logoUploadThemeDark")}</SelectItem>
-                </SelectContent>
-              </Select>
-            </FormField>
-
-            <div className="grid grid-cols-2 gap-3">
-              <FormField label={t("logoUploadFromLabel")} htmlFor="logo-edit-from" required error={editErr("from")}>
-                <Input id="logo-edit-from" type="date" value={editFrom} onChange={(e) => setEditFrom(e.target.value)} aria-invalid={!!editFieldErrors.from} />
-              </FormField>
-              <FormField label={t("logoUploadUntilLabel")} htmlFor="logo-edit-until" hint={t("logoUploadUntilHint")} error={editErr("until")}>
-                <Input
-                  id="logo-edit-until"
-                  type="date"
-                  value={editUntil}
-                  onChange={(e) => setEditUntil(e.target.value)}
-                  aria-invalid={!!editFieldErrors.until}
-                />
-              </FormField>
-            </div>
-          </div>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setEditing(null)} disabled={isPending}>
-              {t("logoUploadCancel")}
-            </Button>
-            <Button onClick={handleUpdate} disabled={isPending}>
-              {isPending ? t("logoUploadSubmitting") : t("logoEditSubmit")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <ConfirmDialog
-        open={confirmDeleteId !== null}
-        onOpenChange={(open) => !open && setConfirmDeleteId(null)}
+      <AdminConfirmDialog
+        open={deleting !== null}
+        onOpenChange={(next) => !next && setDeleting(null)}
         title={t("confirmTitle")}
         description={t("logoDeleteConfirm")}
         confirmLabel={t("logoDeleteButton")}
         cancelLabel={t("cancel")}
-        onConfirm={() => confirmDeleteId !== null && handleDelete(confirmDeleteId)}
-        isPending={isPending}
+        onConfirm={handleDelete}
+        pending={isPending}
         destructive
       />
-    </Card>
+    </section>
   );
 }

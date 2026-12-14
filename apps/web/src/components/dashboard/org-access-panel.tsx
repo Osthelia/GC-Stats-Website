@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - org-access-panel
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -8,164 +8,33 @@
 
 "use client";
 
-import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { UserPicker } from "@/components/admin/user-picker";
-import { RequiredMark } from "@/components/admin/required-mark";
-import { RoleChecklist, type RoleChecklistSelection } from "@/components/admin/role-checklist";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import {
-  addDashboardOrganizationAccess,
-  updateDashboardOrganizationAccessRoles,
-  removeDashboardOrganizationAccess,
-  searchUsersForOrganization,
-  type AddAccessFieldErrors,
-  type AccessEntryFieldErrors,
-} from "@/actions/dashboard-organizations";
+import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { useRouter } from "@/i18n/navigation";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
+import { OrgAccessDialog, type DashboardAccessGrant } from "@/components/dashboard/org-access-dialog";
+import { removeDashboardOrganizationAccess } from "@/actions/dashboard-organizations";
 import type { OrganizationRoleSummary } from "@/lib/organization-roles-data";
-import type { OrganizationAccessGrant } from "@/lib/organization-access-data";
-/** Email is admin-only (see /admin/organizations), never sent to this dashboard component. */
-type DashboardAccessGrant = Omit<OrganizationAccessGrant, "email">;
 
-function AccessRow({
-  organizationId,
-  canManage,
-  canGrantOwner,
-  roles,
-  grant,
-  onSaved,
-  onDeleted,
-}: {
-  organizationId: number;
-  canManage: boolean;
-  canGrantOwner: boolean;
-  roles: OrganizationRoleSummary[];
-  grant: DashboardAccessGrant;
-  onSaved: (updated: DashboardAccessGrant) => void;
-  onDeleted: (accessId: number) => void;
-}) {
-  const t = useTranslations("admin.organizations.edit");
-  const tAccess = useTranslations("dashboard.access");
-  const [isPending, startTransition] = useTransition();
-  const [selection, setSelection] = useState<RoleChecklistSelection>({ isOwner: grant.isOwner, roleIds: grant.roleIds });
-  const [fieldErrors, setFieldErrors] = useState<AccessEntryFieldErrors>({});
-  const [removeConfirmOpen, setRemoveConfirmOpen] = useState(false);
-
-  // A non-owner can't touch an owner's grant at all (server-enforced too, see assertCanModifyGrant), falls back to a read-only row for that one card instead of failing on save.
-  const canModifyThisGrant = canManage && (grant.isOwner ? canGrantOwner : true);
-  const err = (field: keyof AccessEntryFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}` as "error.invalid") : undefined);
-
-  function handleSave() {
-    setFieldErrors({});
-    startTransition(async () => {
-      const result = await updateDashboardOrganizationAccessRoles(organizationId, grant.accessId, selection);
-      if (!result.ok) {
-        setFieldErrors(result.fieldErrors);
-        return;
-      }
-      const roleNames = selection.isOwner ? [] : roles.filter((r) => selection.roleIds.includes(r.id)).map((r) => r.name);
-      onSaved({ ...grant, isOwner: selection.isOwner, roleIds: selection.isOwner ? [] : selection.roleIds, roleNames });
-      toast.success(tAccess("saveSuccess"));
-    });
-  }
-
-  function confirmDelete() {
-    setRemoveConfirmOpen(false);
-    startTransition(async () => {
-      const result = await removeDashboardOrganizationAccess(organizationId, grant.accessId);
-      if (!result.ok) {
-        toast.error(t(`error.${result.error}` as "error.notFound"));
-        return;
-      }
-      onDeleted(grant.accessId);
-      toast.success(tAccess("removeSuccess"));
-    });
-  }
-
-  const label = grant.username ?? grant.userId;
-  const initial = label.trim().charAt(0).toUpperCase() || "?";
-
-  return (
-    <div className="flex flex-col overflow-hidden rounded-lg border">
-      <div className={`h-1 w-full shrink-0 ${grant.isOwner ? "bg-amber-400" : "bg-sky-400"}`} />
-      <div className="flex flex-1 flex-col gap-3 p-3">
-        <div className="flex items-center gap-2.5">
-          {grant.image ? (
-            <img src={grant.image} alt="" className="size-9 shrink-0 rounded-lg object-cover" />
-          ) : (
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-black text-primary">{initial}</div>
-          )}
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <span className="truncate font-medium">{grant.username ?? tAccess("noUsername")}</span>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <Label className="text-[11px] text-muted-foreground">
-            {tAccess("roleColumn")}
-            <RequiredMark />
-          </Label>
-          <RoleChecklist
-            roles={roles}
-            ownerLabel={t("role.owner")}
-            showOwnerOption={canGrantOwner || grant.isOwner}
-            selection={selection}
-            onChange={setSelection}
-            disabled={!canModifyThisGrant}
-          />
-          {err("role") && (
-            <p role="alert" className="text-xs text-destructive">
-              {err("role")}
-            </p>
-          )}
-        </div>
-
-        {canModifyThisGrant && (
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" disabled={isPending} onClick={handleSave} className="flex-1">
-              {t("save")}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={isPending}
-              onClick={() => setRemoveConfirmOpen(true)}
-              className="text-destructive hover:text-destructive"
-            >
-              {tAccess("removeButton")}
-            </Button>
-          </div>
-        )}
-
-        <ConfirmDialog
-          open={removeConfirmOpen}
-          onOpenChange={setRemoveConfirmOpen}
-          title={tAccess("removeButton")}
-          description={tAccess("removeConfirm", { name: grant.username ?? grant.userId })}
-          confirmLabel={tAccess("removeButton")}
-          cancelLabel={t("cancel")}
-          onConfirm={confirmDelete}
-          isPending={isPending}
-        />
-      </div>
-    </div>
-  );
-}
-
+/** Accounts that can open this organization's dashboard, with their roles, one table. */
 export function OrgAccessPanel({
   organizationId,
-  initialGrants,
+  title,
+  grants,
   roles,
   canManage,
   canGrantOwner,
 }: {
   organizationId: number;
-  initialGrants: DashboardAccessGrant[];
+  title: string;
+  grants: DashboardAccessGrant[];
   roles: OrganizationRoleSummary[];
   canManage: boolean;
   canGrantOwner: boolean;
@@ -173,114 +42,158 @@ export function OrgAccessPanel({
   const t = useTranslations("admin.organizations.edit");
   const tAccess = useTranslations("dashboard.access");
   const router = useRouter();
-  const [grants, setGrants] = useState(initialGrants);
   const [isPending, startTransition] = useTransition();
-  const [user, setUser] = useState<{ id: string; username: string | null } | null>(null);
-  // Defaults to no roles selected rather than "Owner": granting ownership should be a deliberate pick, not whatever the checklist happens to open on.
-  const [selection, setSelection] = useState<RoleChecklistSelection>({ isOwner: false, roleIds: [] });
-  const [fieldErrors, setFieldErrors] = useState<AddAccessFieldErrors>({});
+  const [creating, setCreating] = useState(false);
+  const [editing, setEditing] = useState<DashboardAccessGrant | null>(null);
+  const [removing, setRemoving] = useState<DashboardAccessGrant | null>(null);
 
-  function handleAdd() {
-    setFieldErrors({});
+  // A non-owner can't touch an owner's grant at all (server enforced too, see assertCanModifyGrant), so those rows show no actions.
+  const canModify = (grant: DashboardAccessGrant) => canManage && (grant.isOwner ? canGrantOwner : true);
+
+  function handleRemove() {
+    if (!removing) return;
+    const target = removing;
     startTransition(async () => {
-      const result = await addDashboardOrganizationAccess(organizationId, user?.id ?? null, selection);
+      const result = await removeDashboardOrganizationAccess(organizationId, target.accessId);
+      setRemoving(null);
       if (!result.ok) {
-        setFieldErrors(result.fieldErrors);
+        toast.error(t(`error.${result.error}` as "error.notFound"));
         return;
       }
-      setUser(null);
-      setSelection({ isOwner: false, roleIds: [] });
-      toast.success(tAccess("addSuccess"));
       router.refresh();
+      toast.success(tAccess("removeSuccess"));
     });
   }
 
-  function handleSaved(updated: DashboardAccessGrant) {
-    setGrants((prev) => prev.map((g) => (g.accessId === updated.accessId ? updated : g)));
-  }
-
-  function handleDeleted(accessId: number) {
-    setGrants((prev) => prev.filter((g) => g.accessId !== accessId));
-  }
-
-  const err = (field: keyof AddAccessFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}` as "error.invalid") : undefined);
-
-  return (
-    <div className="flex flex-col gap-4">
-      {!canManage && <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{tAccess("readOnlyHint")}</p>}
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{tAccess("title")}</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-          {canManage && (
-            <div className="flex flex-col gap-3 border-b pb-4">
-              <p className="text-sm font-medium">{tAccess("addTitle")}</p>
-              {roles.length === 0 && !canGrantOwner ? (
-                <p className="text-sm text-muted-foreground">{tAccess("noRolesYet")}</p>
+  const columns = useMemo<ColumnDef<DashboardAccessGrant>[]>(
+    () => [
+      {
+        id: "user",
+        accessorFn: (grant) => grant.username ?? "",
+        header: ({ column }) => <SortHeader column={column}>{tAccess("addUserLabel")}</SortHeader>,
+        cell: ({ row }) => {
+          const grant = row.original;
+          const initial = (grant.username ?? "?").trim().charAt(0).toUpperCase() || "?";
+          return (
+            <span className="flex items-center gap-2.5 font-medium">
+              {grant.image ? (
+                <img src={grant.image} alt="" className="size-7 shrink-0 rounded-lg object-cover" />
               ) : (
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  <div className="flex flex-col gap-1.5">
-                    <Label>
-                      {tAccess("addUserLabel")}
-                      <RequiredMark />
-                    </Label>
-                    <UserPicker
-                      value={user}
-                      onChange={setUser}
-                      placeholder={tAccess("addUserPlaceholder")}
-                      searchPlaceholder={tAccess("addUserSearchPlaceholder")}
-                      noResultsLabel={tAccess("addUserNoResults")}
-                      search={(q) => searchUsersForOrganization(organizationId, q)}
-                    />
-                    {err("user") && (
-                      <p role="alert" className="text-xs text-destructive">
-                        {err("user")}
-                      </p>
-                    )}
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <Label>
-                      {tAccess("roleColumn")}
-                      <RequiredMark />
-                    </Label>
-                    <RoleChecklist roles={roles} ownerLabel={t("role.owner")} showOwnerOption={canGrantOwner} selection={selection} onChange={setSelection} />
-                    {err("role") && (
-                      <p role="alert" className="text-xs text-destructive">
-                        {err("role")}
-                      </p>
-                    )}
-                  </div>
-                  <div className="flex items-end">
-                    <Button variant="outline" disabled={isPending} onClick={handleAdd} className="w-full">
-                      {tAccess("addSubmit")}
-                    </Button>
-                  </div>
-                </div>
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xs font-black text-primary">{initial}</span>
               )}
-            </div>
-          )}
-          {grants.length === 0 && <p className="text-sm text-muted-foreground">{tAccess("empty")}</p>}
-
-          {grants.length > 0 && (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {grants.map((g) => (
-                <AccessRow
-                  key={g.accessId}
-                  organizationId={organizationId}
-                  canManage={canManage}
-                  canGrantOwner={canGrantOwner}
-                  roles={roles}
-                  grant={g}
-                  onSaved={handleSaved}
-                  onDeleted={handleDeleted}
-                />
+              {grant.username ?? <span className="text-muted-foreground">{tAccess("noUsername")}</span>}
+            </span>
+          );
+        },
+      },
+      {
+        id: "roles",
+        // Owners first, then by role names.
+        accessorFn: (grant) => (grant.isOwner ? "" : grant.roleNames.join(", ")),
+        header: ({ column }) => <SortHeader column={column}>{tAccess("roleColumn")}</SortHeader>,
+        cell: ({ row }) => {
+          const grant = row.original;
+          if (grant.isOwner) return <Badge variant="outline">{t("role.owner")}</Badge>;
+          if (grant.roleNames.length === 0) return <span className="text-muted-foreground">-</span>;
+          return (
+            <div className="flex flex-wrap gap-1.5">
+              {grant.roleNames.map((name) => (
+                <Badge key={name} variant="secondary">
+                  {name}
+                </Badge>
               ))}
             </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
+          );
+        },
+      },
+      ...(canManage
+        ? [
+            {
+              id: "actions",
+              header: "",
+              enableSorting: false,
+              cell: ({ row }) =>
+                canModify(row.original) ? (
+                  <div className="flex justify-end gap-2">
+                    <Button variant="outline" size="sm" onClick={() => setEditing(row.original)}>
+                      <PencilIcon />
+                      {tAccess("editButton")}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon-sm"
+                      aria-label={tAccess("removeButton")}
+                      onClick={() => setRemoving(row.original)}
+                      className="text-destructive hover:text-destructive"
+                    >
+                      <Trash2Icon />
+                    </Button>
+                  </div>
+                ) : null,
+            } satisfies ColumnDef<DashboardAccessGrant>,
+          ]
+        : []),
+    ],
+    // canModify only depends on canManage and canGrantOwner.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [canManage, canGrantOwner, t, tAccess],
+  );
+
+  return (
+    <section className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="flex items-center gap-2 text-2xl font-semibold">
+          {title}
+          <AdminInfoHint>{tAccess("hint")}</AdminInfoHint>
+        </h1>
+        {canManage && (
+          <Button onClick={() => setCreating(true)}>
+            <PlusIcon />
+            {tAccess("addTitle")}
+          </Button>
+        )}
+      </div>
+
+      {!canManage && <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{tAccess("readOnlyHint")}</p>}
+
+      <DataTable
+        columns={columns}
+        data={grants}
+        getRowId={(row) => String(row.accessId)}
+        empty={tAccess("empty")}
+        initialSorting={[{ id: "roles", desc: false }]}
+        toolbar={(table) => (
+          <Input
+            value={(table.getState().globalFilter as string) ?? ""}
+            onChange={(e) => table.setGlobalFilter(e.target.value)}
+            placeholder={tAccess("searchPlaceholder")}
+            aria-label={tAccess("searchPlaceholder")}
+            className="max-w-64"
+          />
+        )}
+      />
+
+      <OrgAccessDialog organizationId={organizationId} grant={null} open={creating} onOpenChange={setCreating} roles={roles} canGrantOwner={canGrantOwner} />
+      <OrgAccessDialog
+        organizationId={organizationId}
+        grant={editing}
+        open={editing !== null}
+        onOpenChange={(open) => !open && setEditing(null)}
+        roles={roles}
+        canGrantOwner={canGrantOwner}
+      />
+
+      <AdminConfirmDialog
+        open={removing !== null}
+        onOpenChange={(open) => !open && setRemoving(null)}
+        title={tAccess("removeButton")}
+        description={removing ? tAccess("removeConfirm", { name: removing.username ?? tAccess("noUsername") }) : undefined}
+        confirmLabel={tAccess("removeButton")}
+        cancelLabel={t("cancel")}
+        onConfirm={handleRemove}
+        pending={isPending}
+        destructive
+      />
+    </section>
   );
 }

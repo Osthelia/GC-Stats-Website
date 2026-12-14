@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - admin-column-filter-bar
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -12,10 +12,11 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { FilterIcon, PlusIcon, XIcon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
+import { cn } from "@/lib/utils";
 
 export type AdminFilterColumn = { value: string; label: string };
 export type AdminActiveFilter = { field: string; value: string };
@@ -76,21 +77,15 @@ export function AdminColumnFilterBar({ columns, activeFilters, ...mode }: AdminC
     setOpen(false);
   }
 
-  const columnItems = Object.fromEntries(columns.map((c) => [c.value, c.label]));
+  const active = activeFilters.length > 0;
 
   return (
     <>
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        onClick={openDialog}
-        className={activeFilters.length > 0 ? "border-amber-400/40 bg-amber-400/10 text-amber-400 hover:bg-amber-400/15 hover:text-amber-400" : undefined}
-      >
-        <FilterIcon className="size-3.5" />
+      <Button type="button" variant="outline" onClick={openDialog} className={cn(active && "border-primary/40 bg-primary/10 text-primary hover:bg-primary/15")}>
+        <FilterIcon />
         {t("button")}
-        {activeFilters.length > 0 && (
-          <span className="ml-0.5 flex size-4 items-center justify-center rounded-full bg-amber-400 text-[10px] font-bold text-black">
+        {active && (
+          <span className="flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
             {activeFilters.length}
           </span>
         )}
@@ -100,23 +95,20 @@ export function AdminColumnFilterBar({ columns, activeFilters, ...mode }: AdminC
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t("title")}</DialogTitle>
+            <DialogDescription className="sr-only">{t("title")}</DialogDescription>
           </DialogHeader>
 
           <div className="flex max-h-[50vh] flex-col gap-2 overflow-y-auto py-1">
             {rows.map((row) => (
               <div key={row.key} className="flex items-center gap-2">
-                <Select items={columnItems} value={row.field} onValueChange={(v) => v && updateRow(row.key, { field: v })}>
-                  <SelectTrigger aria-label={t("columnLabel")} className="w-36 shrink-0">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {columns.map((c) => (
-                      <SelectItem key={c.value} value={c.value}>
-                        {c.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <AdminSelectField
+                  searchable={false}
+                  aria-label={t("columnLabel")}
+                  className="w-40 shrink-0"
+                  value={row.field}
+                  options={columns}
+                  onValueChange={(v) => v && updateRow(row.key, { field: v })}
+                />
                 <Input
                   value={row.value}
                   onChange={(e) => updateRow(row.key, { value: e.target.value })}
@@ -126,8 +118,14 @@ export function AdminColumnFilterBar({ columns, activeFilters, ...mode }: AdminC
                   className="flex-1"
                 />
                 {rows.length > 1 && (
-                  <Button type="button" variant="ghost" size="icon-sm" onClick={() => setRows((prev) => prev.filter((r) => r.key !== row.key))}>
-                    <XIcon className="size-4" />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={t("remove")}
+                    onClick={() => setRows((prev) => prev.filter((r) => r.key !== row.key))}
+                  >
+                    <XIcon />
                   </Button>
                 )}
               </div>
@@ -137,11 +135,10 @@ export function AdminColumnFilterBar({ columns, activeFilters, ...mode }: AdminC
           <Button
             type="button"
             variant="outline"
-            size="sm"
             className="w-full border-dashed"
             onClick={() => setRows((prev) => [...prev, { key: nextRowKey++, field: columns[0]?.value ?? "", value: "" }])}
           >
-            <PlusIcon className="size-3.5" />
+            <PlusIcon />
             {t("addAnother")}
           </Button>
 

@@ -8,16 +8,16 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowLeftIcon, ChevronRightIcon, Loader2Icon, XIcon } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
-import { RequiredMark } from "@/components/admin/required-mark";
+import { ArrowLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
 import { searchTournamentsForCredit, getMatchOptionsForCredit, getMapOptionsForCredit } from "@/actions/dashboard-production-credits";
 import type { ProductionCreditScope } from "@/lib/production-credit-validation";
+import { cn } from "@/lib/utils";
 import { useGame } from "@/lib/use-game";
 import { GAME_INFO } from "@gc-stats/db/game";
 
@@ -43,7 +43,7 @@ type Row = { id: number; label: string };
 const keyOf = (scope: ProductionCreditScope, id: number) => `${scope}:${id}`;
 
 /**
- * File tree like browser: each level lists checkable rows, the chevron opens a
+ * Dashboard v2 file tree like browser: each level lists checkable rows, the chevron opens a
  * row to list its children. Navigating never changes the selection, which is
  * kept (and summarised) across every level.
  */
@@ -51,12 +51,12 @@ export function ProductionTargetPicker({
   organizationId,
   value,
   onChange,
-  error,
+  invalid,
 }: {
   organizationId: number;
   value: SelectedTarget[];
   onChange: (next: SelectedTarget[]) => void;
-  error?: string;
+  invalid?: boolean;
 }) {
   const game = useGame();
   const t = useTranslations("dashboard.credits");
@@ -68,7 +68,7 @@ export function ProductionTargetPicker({
   const level: ProductionCreditScope = path.length === 0 ? "tournament" : path.length === 1 ? "match" : "map";
   const tournament = path[0];
   const match = path[1];
-  const selectedKeys = new Set(value.map((v) => keyOf(v.scope, v.id)));
+  const selectedKeys = useMemo(() => new Set(value.map((v) => keyOf(v.scope, v.id))), [value]);
 
   useEffect(() => {
     let cancelled = false;
@@ -82,11 +82,16 @@ export function ProductionTargetPicker({
           : level === "match"
             ? getMatchOptionsForCredit(game, organizationId, tournament!.id)
             : getMapOptionsForCredit(game, organizationId, match!.id);
-      request.then((result) => {
-        if (cancelled) return;
-        setRows(result);
-        setLoading(false);
-      });
+      request
+        .then((result) => {
+          if (!cancelled) setRows(result);
+        })
+        .catch(() => {
+          if (!cancelled) setRows([]);
+        })
+        .finally(() => {
+          if (!cancelled) setLoading(false);
+        });
     }, delay);
     return () => {
       cancelled = true;
@@ -123,7 +128,7 @@ export function ProductionTargetPicker({
   function toggleAllVisible() {
     if (allVisibleSelected) {
       const visibleKeys = new Set(visibleRows.map((r) => keyOf(level, r.id)));
-      onChange(value.filter((v) => !visibleKeys.has(keyOf(v.scope, v.id))));
+      onChange(value.filter((v) => !(v.scope === level && visibleKeys.has(keyOf(v.scope, v.id)))));
       return;
     }
     onChange([...value, ...visibleRows.filter((r) => !selectedKeys.has(keyOf(level, r.id))).map(toTarget)]);
@@ -142,32 +147,24 @@ export function ProductionTargetPicker({
 
   return (
     <div className="flex flex-col gap-3">
-      <Label>
-        {t("targetsLabel")}
-        <RequiredMark />
-      </Label>
-
-      <div className={cn("flex flex-col gap-2 rounded-lg border p-2", error && "border-destructive")}>
+      <div className={cn("flex flex-col gap-2 rounded-xl border bg-card p-2", invalid && "border-destructive")}>
         <nav aria-label={t("targetsLabel")} className="flex flex-wrap items-center gap-1 text-sm">
-          <button
-            type="button"
-            onClick={() => goTo(0)}
-            disabled={path.length === 0}
-            className="rounded-md px-1.5 py-0.5 font-medium transition-colors hover:bg-accent active:scale-95 disabled:pointer-events-none disabled:text-foreground"
-          >
+          <Button type="button" variant="ghost" size="sm" onClick={() => goTo(0)} disabled={path.length === 0} className="disabled:opacity-100">
             {t("levelTournaments")}
-          </button>
+          </Button>
           {path.map((crumb, index) => (
             <span key={`${crumb.scope}:${crumb.id}`} className="flex min-w-0 items-center gap-1">
               <ChevronRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="sm"
                 onClick={() => goTo(index + 1)}
                 disabled={index === path.length - 1}
-                className="max-w-56 truncate rounded-md px-1.5 py-0.5 font-medium transition-colors hover:bg-accent active:scale-95 disabled:pointer-events-none"
+                className="max-w-56 truncate disabled:opacity-100"
               >
                 {crumb.label}
-              </button>
+              </Button>
             </span>
           ))}
         </nav>
@@ -175,22 +172,18 @@ export function ProductionTargetPicker({
         <div className="flex items-center gap-2">
           <Input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={searchPlaceholder} aria-label={searchPlaceholder} />
           {visibleRows.length > 0 && (
-            <button
-              type="button"
-              onClick={toggleAllVisible}
-              className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground active:scale-95"
-            >
+            <Button type="button" variant="outline" size="sm" onClick={toggleAllVisible} className="shrink-0">
               {allVisibleSelected ? t("deselectAll") : t("selectAll")}
-            </button>
+            </Button>
           )}
         </div>
 
-        <div className="max-h-72 overflow-y-auto rounded-md border">
+        <div className="max-h-72 overflow-y-auto rounded-lg border">
           {path.length > 0 && (
             <button
               type="button"
               onClick={() => goTo(path.length - 1)}
-              className="flex w-full items-center gap-2 border-b bg-muted/40 px-3 py-2 text-left text-sm font-semibold transition-colors hover:bg-accent active:bg-accent/70"
+              className="flex w-full items-center gap-2 border-b bg-muted/40 px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-accent active:bg-accent/70"
             >
               <ArrowLeftIcon className="size-4" />
               {t("goBack")}
@@ -198,7 +191,7 @@ export function ProductionTargetPicker({
           )}
           {loading && (
             <div className="flex items-center justify-center gap-2 p-4 text-sm text-muted-foreground">
-              <Loader2Icon className="size-4 animate-spin" />
+              <Spinner />
               {t("loading")}
             </div>
           )}
@@ -223,10 +216,10 @@ export function ProductionTargetPicker({
                       type="button"
                       onClick={() => open(row)}
                       aria-label={t("openLevel", { name: row.label })}
-                      className="flex shrink-0 items-center gap-1.5 self-stretch border-l bg-muted/40 px-4 text-sm font-semibold transition-colors hover:bg-accent active:bg-accent/70"
+                      className="flex shrink-0 items-center gap-1.5 self-stretch border-l bg-muted/40 px-4 text-sm font-medium transition-colors hover:bg-accent active:bg-accent/70"
                     >
                       {level === "tournament" ? t("openMatches") : t(unitKeys.open)}
-                      <ChevronRightIcon className="size-5" />
+                      <ChevronRightIcon className="size-4" />
                     </button>
                   )}
                 </div>
@@ -234,12 +227,6 @@ export function ProductionTargetPicker({
             })}
         </div>
       </div>
-
-      {error && (
-        <p role="alert" className="text-xs text-destructive">
-          {error}
-        </p>
-      )}
 
       <TargetSummary value={value} onChange={onChange} />
     </div>
@@ -252,17 +239,13 @@ function TargetSummary({ value, onChange }: { value: SelectedTarget[]; onChange:
   const mapLevelKey = PICKER_UNIT_KEYS[GAME_INFO[game].seriesUnit].level;
 
   return (
-    <div className="flex flex-col gap-1.5 rounded-lg border border-dashed bg-muted/30 p-2.5">
+    <div className="flex flex-col gap-1.5 rounded-xl border border-dashed bg-muted/30 p-2.5">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium">{t("summaryTitle", { count: value.length })}</p>
         {value.length > 0 && (
-          <button
-            type="button"
-            onClick={() => onChange([])}
-            className="rounded-md px-1.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground active:scale-95"
-          >
+          <Button type="button" variant="ghost" size="xs" onClick={() => onChange([])}>
             {t("clearSelection")}
-          </button>
+          </Button>
         )}
       </div>
       {value.length === 0 && <p className="text-sm text-muted-foreground">{t("summaryEmpty")}</p>}

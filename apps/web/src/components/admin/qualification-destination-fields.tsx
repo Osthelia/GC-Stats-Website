@@ -11,10 +11,9 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Loader2Icon } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Input } from "@osthelia/dashboard-ui/components/input";
 import { FormField } from "@/components/admin/form-field";
-import { SearchablePicker } from "@/components/admin/searchable-picker";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { TournamentPicker } from "@/components/admin/tournament-picker";
 import { listQualificationDestinationContainers, type QualificationRuleFieldErrors } from "@/actions/admin-bracket-qualifications";
 import type { AdminContainerOption } from "@/lib/admin-tournament-detail";
@@ -35,7 +34,6 @@ export function QualificationDestinationFields({
   const game = useGame();
   const t = useTranslations("admin.tournaments.qualifications");
   const err = (field: keyof QualificationRuleFieldErrors) => (errors[field] ? t(`error.${errors[field]}` as "error.required") : undefined);
-  const destinationKindItems = { container: t("destinationKindContainer"), placement: t("destinationKindPlacement") };
   const [containers, setContainers] = useState<AdminContainerOption[]>([]);
   const [loading, setLoading] = useState(false);
   const tournamentId = value.destinationTournament?.id ?? null;
@@ -60,19 +58,16 @@ export function QualificationDestinationFields({
   return (
     <>
       <FormField label={t("fieldDestinationKind")} htmlFor={`${idPrefix}-destination-kind`} required>
-        <Select
-          items={destinationKindItems}
+        <AdminSelectField
+          id={`${idPrefix}-destination-kind`}
+          searchable={false}
           value={value.destinationKind}
+          options={[
+            { value: "container", label: t("destinationKindContainer") },
+            { value: "placement", label: t("destinationKindPlacement") },
+          ]}
           onValueChange={(v) => v && onChange({ destinationKind: v as QualificationDestinationState["destinationKind"] })}
-        >
-          <SelectTrigger id={`${idPrefix}-destination-kind`} className="w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="container">{t("destinationKindContainer")}</SelectItem>
-            <SelectItem value="placement">{t("destinationKindPlacement")}</SelectItem>
-          </SelectContent>
-        </Select>
+        />
       </FormField>
 
       {value.destinationKind === "container" ? (
@@ -95,15 +90,16 @@ export function QualificationDestinationFields({
                 {t("loadingContainers")}
               </div>
             ) : (
-              <SearchablePicker
+              <AdminSelectField
                 id={`${idPrefix}-destination-container`}
-                value={value.destinationContainerId !== null ? String(value.destinationContainerId) : null}
-                options={containers.map((c) => ({ id: String(c.id), label: `${c.stageName}, ${c.name}` }))}
-                onChange={(id) => onChange({ destinationContainerId: id ? Number(id) : null })}
-                placeholder={value.destinationTournament ? t("fieldDestinationContainerPlaceholder") : t("fieldDestinationContainerNeedsTournament")}
-                noneLabel={t("fieldDestinationContainerPlaceholder")}
-                searchPlaceholder={t("fieldDestinationContainerSearch")}
-                noResultsLabel={t("noResultsLabel")}
+                value={value.destinationContainerId !== null ? String(value.destinationContainerId) : ""}
+                options={containers.map((c) => ({ value: String(c.id), label: `${c.stageName}, ${c.name}` }))}
+                onValueChange={(id) => onChange({ destinationContainerId: id ? Number(id) : null })}
+                labels={{
+                  placeholder: value.destinationTournament ? t("fieldDestinationContainerPlaceholder") : t("fieldDestinationContainerNeedsTournament"),
+                  search: t("fieldDestinationContainerSearch"),
+                  empty: t("noResultsLabel"),
+                }}
                 disabled={!value.destinationTournament}
                 invalid={!!errors.destinationContainerId}
               />

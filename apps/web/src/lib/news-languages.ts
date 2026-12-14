@@ -1,8 +1,8 @@
 ﻿/**
  * GC-Stats - news-languages
  *
- * Active news languages (editable from /admin) and a viewer's effective
- * language preference outside of /news itself, resolved from the mirrored
+ * News language options (published articles on the public site, site locales
+ * in the dashboard) and a viewer's effective language preference outside of /news itself, resolved from the mirrored
  * cookie or the locale + English default.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -10,48 +10,61 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { asc, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { unstable_cache } from "next/cache";
 import { getLocale } from "next-intl/server";
 import { db } from "@gc-stats/db/client";
-import { newsLanguages } from "@gc-stats/db";
+import { gameTables } from "@gc-stats/db";
+import { GAMES, type GameSlug } from "@gc-stats/db/game";
 import { NEWS_LANGUAGES_COOKIE, parseNewsLanguagesCookie } from "@/lib/news-languages-cookie";
 import { defaultNewsLanguages } from "@/lib/news-languages-default";
 import { NEWS_LANGUAGES_TAG } from "@/lib/cache-tags";
-import type { AppLocale } from "@/i18n/routing";
+import { isSiteLocale, localeDisplay, routing, type AppLocale } from "@/i18n/routing";
 
 export { defaultNewsLanguages } from "@/lib/news-languages-default";
 
 export type NewsLanguageOption = { code: string; name: string };
 
-/** Active languages, in display order (editable from /admin), read by both the dashboard article language picker and the public news language filter, never a hardcoded list. */
-const listStoredActiveNewsLanguages = unstable_cache(
-  async (): Promise<NewsLanguageOption[]> =>
-    db
-      .select({ code: newsLanguages.code, name: newsLanguages.name })
-      .from(newsLanguages)
-      .where(eq(newsLanguages.isActive, true))
-      .orderBy(asc(newsLanguages.sortOrder), asc(newsLanguages.code)),
-  ["news-languages-active"],
+/** Languages with at least one published article, for one game. */
+const listStoredPublishedLanguages = unstable_cache(
+  async (game: GameSlug): Promise<string[]> => {
+    const { news } = gameTables(game);
+    const rows = await db.selectDistinct({ lang: news.lang }).from(news).where(eq(news.status, "published"));
+    return rows.map((r) => r.lang.trim());
+  },
+  ["news-languages-published"],
   { revalidate: 3600, tags: [NEWS_LANGUAGES_TAG] },
 );
 
-// Language name in the viewer's locale, keeping the stored name for codes Intl doesn't know (e.g. "inter").
-function localizeLanguageName(code: string, storedName: string, locale: string): string {
+// Language name in the viewer's locale, falling back to the locale's own name, then to the raw code.
+function localizeLanguageName(code: string, locale: string): string {
+  const fallback = isSiteLocale(code) ? localeDisplay[code].name : code;
   try {
-    // Stored codes use underscores (zh_Hans), Intl only accepts BCP 47 hyphens.
+    // Older codes use underscores, Intl only accepts BCP 47 hyphens.
     const name = new Intl.DisplayNames([locale], { type: "language" }).of(code.replace("_", "-"));
-    if (!name || name === code) return storedName;
+    if (!name || name === code) return fallback;
     return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
   } catch {
-    return storedName;
+    return fallback;
   }
 }
 
-export async function listActiveNewsLanguages(): Promise<NewsLanguageOption[]> {
-  const [languages, locale] = await Promise.all([listStoredActiveNewsLanguages(), getLocale()]);
-  return languages.map((l) => ({ code: l.code, name: localizeLanguageName(l.code, l.name, locale) }));
+async function toOptions(codes: readonly string[]): Promise<NewsLanguageOption[]> {
+  const locale = await getLocale();
+  return codes.map((code) => ({ code, name: localizeLanguageName(code, locale) }));
+}
+
+/** Dashboard pickers (articles, streams, VODs): every language of the site. */
+export function listSiteLanguages(): Promise<NewsLanguageOption[]> {
+  return toOptions(routing.locales);
+}
+
+/** Public filters: only languages with published articles, for one game or (header preference) all of them. Site locales come first, in their usual order. */
+export async function listPublishedNewsLanguages(game?: GameSlug): Promise<NewsLanguageOption[]> {
+  const codes = new Set((await Promise.all((game ? [game] : GAMES).map((g) => listStoredPublishedLanguages(g)))).flat());
+  const known = routing.locales.filter((locale) => codes.has(locale));
+  return toOptions([...known, ...[...codes].filter((code) => !isSiteLocale(code)).sort()]);
 }
 
 /**

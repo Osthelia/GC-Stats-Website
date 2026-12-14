@@ -9,19 +9,21 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Link } from "@/i18n/navigation";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { Link, useRouter } from "@/i18n/navigation";
+import { Avatar, AvatarFallback, AvatarImage } from "@osthelia/dashboard-ui/components/avatar";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { AdminTableCard } from "@/components/admin/admin-table-card";
+import type { AdminListFilterDef } from "@/components/admin/admin-list-toolbar";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
 import { RoleNameBadge } from "@/components/admin/role-name-badge";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminSortableTh } from "@/components/admin/admin-sortable-th";
+import { AdminSortHead } from "@/components/admin/admin-sort-head";
+import { FormattedDate } from "@/components/formatted-date";
 import { updateUserGlobalRoles } from "@/actions/admin-users";
 import type { AdminUserRole, AdminUserRow, SortDirection } from "@/lib/admin-users";
-import { useDisplayTimezone } from "@/lib/site-settings";
 
 export function UsersTable({
   users,
@@ -29,70 +31,62 @@ export function UsersTable({
   canManageRoles,
   canViewConnections,
   sortable,
+  pagination,
+  search,
 }: {
   users: AdminUserRow[];
   globalRoles: AdminUserRole[];
-  /** Role assignment is super-admin-only (see actions/admin-users.ts::updateUserGlobalRoles) — hide the entry point otherwise. */
+  /** Role assignment is super admin only (see actions/admin-users.ts::updateUserGlobalRoles). */
   canManageRoles: boolean;
-  /** users.view-connections — hides the email column. */
+  /** users.view-connections, hides the email column. */
   canViewConnections: boolean;
   sortable: { pathname: string; sort: string; direction: SortDirection; query: Record<string, string> };
+  pagination: { page: number; totalPages: number; total: number };
+  /** Search bar in the table header, omitted to hide it. */
+  search?: { placeholder: string; value: string; filters?: AdminListFilterDef[] };
 }) {
   const t = useTranslations("admin.users");
-  const locale = useLocale();
   const [editing, setEditing] = useState<AdminUserRow | null>(null);
 
-  const timeZone = useDisplayTimezone();
-  const formatDate = (d: Date | null) => (d ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone }).format(new Date(d)) : t("never"));
+  const head = (col: string, label: string) => (
+    <AdminSortHead
+      pathname={sortable.pathname}
+      col={col}
+      label={label}
+      currentSort={sortable.sort}
+      currentDirection={sortable.direction}
+      query={sortable.query}
+    />
+  );
 
   return (
     <>
-      <div className="overflow-x-auto rounded-md border">
+      <AdminTableCard
+        search={
+          search && {
+            searchPlaceholder: search.placeholder,
+            searchValue: search.value,
+            filters: search.filters,
+            query: { sort: sortable.sort, direction: sortable.direction },
+          }
+        }
+        pager={{ pathname: sortable.pathname, ...pagination, query: sortable.query }}
+      >
         <Table>
           <TableHeader>
-            <TableRow>
-              <AdminSortableTh
-                pathname={sortable.pathname}
-                col="username"
-                label={t("columnUser")}
-                currentSort={sortable.sort}
-                currentDirection={sortable.direction}
-                query={sortable.query}
-              />
-              {canViewConnections && (
-                <AdminSortableTh
-                  pathname={sortable.pathname}
-                  col="email"
-                  label={t("columnEmail")}
-                  currentSort={sortable.sort}
-                  currentDirection={sortable.direction}
-                  query={sortable.query}
-                />
-              )}
+            <TableRow className="bg-muted/40 hover:bg-muted/40">
+              {head("username", t("columnUser"))}
+              {canViewConnections && head("email", t("columnEmail"))}
               <TableHead>{t("columnRoles")}</TableHead>
-              <AdminSortableTh
-                pathname={sortable.pathname}
-                col="createdAt"
-                label={t("columnJoined")}
-                currentSort={sortable.sort}
-                currentDirection={sortable.direction}
-                query={sortable.query}
-              />
-              <AdminSortableTh
-                pathname={sortable.pathname}
-                col="lastLoginAt"
-                label={t("columnLastLogin")}
-                currentSort={sortable.sort}
-                currentDirection={sortable.direction}
-                query={sortable.query}
-              />
+              {head("createdAt", t("columnJoined"))}
+              {head("lastLoginAt", t("columnLastLogin"))}
               <TableHead className="text-right" />
             </TableRow>
           </TableHeader>
           <TableBody>
             {users.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={canViewConnections ? 6 : 5} className="py-8 text-center text-sm text-muted-foreground">
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={canViewConnections ? 6 : 5} className="h-24 text-center text-muted-foreground">
                   {t("noResults")}
                 </TableCell>
               </TableRow>
@@ -101,7 +95,7 @@ export function UsersTable({
               <TableRow key={user.id}>
                 <TableCell>
                   <Link href={`/admin/users/${user.id}`} className="flex w-fit items-center gap-2.5 hover:underline">
-                    <Avatar className="h-7 w-7">
+                    <Avatar className="size-7">
                       <AvatarImage src={user.image ?? undefined} alt="" />
                       <AvatarFallback>{(user.username ?? "?").charAt(0).toUpperCase()}</AvatarFallback>
                     </Avatar>
@@ -120,12 +114,16 @@ export function UsersTable({
                     </div>
                   )}
                 </TableCell>
-                <TableCell className="text-muted-foreground">{formatDate(user.createdAt)}</TableCell>
-                <TableCell className="text-muted-foreground">{formatDate(user.lastLoginAt)}</TableCell>
+                <TableCell className="text-sm text-muted-foreground">
+                  <FormattedDate date={user.createdAt} dateOptions={{ dateStyle: "medium" }} />
+                </TableCell>
+                <TableCell className="text-sm text-muted-foreground">
+                  {user.lastLoginAt ? <FormattedDate date={user.lastLoginAt} dateOptions={{ dateStyle: "medium" }} /> : t("never")}
+                </TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
-                    <Button variant="outline" size="sm" render={<Link href={`/admin/users/${user.id}`} />}>
-                      {t("view")}
+                    <Button variant="outline" size="sm" asChild>
+                      <Link href={`/admin/users/${user.id}`}>{t("view")}</Link>
                     </Button>
                     {canManageRoles && (
                       <Button variant="outline" size="sm" onClick={() => setEditing(user)}>
@@ -138,7 +136,7 @@ export function UsersTable({
             ))}
           </TableBody>
         </Table>
-      </div>
+      </AdminTableCard>
 
       <EditRolesDialog key={editing?.id ?? "none"} user={editing} globalRoles={globalRoles} onClose={() => setEditing(null)} />
     </>
@@ -147,6 +145,7 @@ export function UsersTable({
 
 function EditRolesDialog({ user, globalRoles, onClose }: { user: AdminUserRow | null; globalRoles: AdminUserRole[]; onClose: () => void }) {
   const t = useTranslations("admin.users");
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [selected, setSelected] = useState<Set<number>>(() => new Set(user?.roles.map((r) => r.id)));
   const [error, setError] = useState<string | null>(null);
@@ -169,13 +168,14 @@ function EditRolesDialog({ user, globalRoles, onClose }: { user: AdminUserRow | 
         setError(result.error);
         return;
       }
+      router.refresh();
       toast.success(t("saveSuccess"));
       onClose();
     });
   }
 
   return (
-    <Dialog open={user !== null} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={user !== null} onOpenChange={(open) => !open && !isPending && onClose()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{user ? t("editRolesTitle", { username: user.username ?? user.email ?? "" }) : ""}</DialogTitle>
@@ -184,7 +184,7 @@ function EditRolesDialog({ user, globalRoles, onClose }: { user: AdminUserRow | 
 
         <div className="flex flex-col gap-3 py-2">
           {globalRoles.map((role) => (
-            <label key={role.id} className="flex items-center gap-2.5 text-sm">
+            <label key={role.id} className="flex cursor-pointer items-center gap-2.5 text-sm">
               <Checkbox checked={selected.has(role.id)} onCheckedChange={() => toggle(role.id)} />
               {role.name}
             </label>

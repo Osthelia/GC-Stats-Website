@@ -8,7 +8,7 @@
 
 import { getTranslations } from "next-intl/server";
 import { getPublicNewsIndex } from "@/lib/news-page-data";
-import { listActiveNewsLanguages, resolveNewsLanguages } from "@/lib/news-languages";
+import { listPublishedNewsLanguages, resolveNewsLanguages } from "@/lib/news-languages";
 import { NewsLanguageFilter } from "@/components/news/news-language-filter";
 import { NewsArticleCard } from "@/components/news/news-article-card";
 import { ListPagination } from "@/components/filters/list-pagination";
@@ -30,7 +30,7 @@ export default async function NewsIndexPage({
   const sp = await searchParams;
   const t = await getTranslations("newsPage");
 
-  const languageOptions = await listActiveNewsLanguages();
+  const languageOptions = await listPublishedNewsLanguages(game);
   const languages = sp.languages ? sp.languages.split(",").filter(Boolean) : await resolveNewsLanguages(locale as AppLocale);
   const page = Math.max(1, Number(sp.page) || 1);
 

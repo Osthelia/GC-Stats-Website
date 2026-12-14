@@ -697,6 +697,16 @@
   },
   "aboutPage": {
     "title": "GC Statsについて",
+    "sections": {
+      "why": {
+        "title": "なぜ？",
+        "content": "GC Statsは、ひとつのフラストレーションから始まりました。VLRがCash Cupsのグループステージの掲載をやめると決めたとき、私はそれを悲しく、残念に思いました。説明を求めて彼らのDiscordで疑問を伝えましたが、何の説明もありませんでした。それどころか、「どうせ私たちは統計のためにやっているわけではない」という趣旨のコメントが追加され、そのコメントは後に削除されました。\n\n私は悔しくて、腹が立ちました。そして自分に言い聞かせたのです。「Fuck it、自分版のVLRを作ってやる」と。こうして、2か月の開発期間と数えきれないほどの眠れない夜を費やすことになるプロジェクトが生まれました。\n\nプロジェクトの準備を進める中で、Game Changersがいかにきちんと記録されていないかを思い知りました。VLRやLiquipediaには、古い情報、不完全な情報、あるいは明らかに矛盾する情報がしばしば載っていました。私は自分に難しい問いを投げかけるようになりました。どうすればこれらのデータをすべて、誤りなく集められるのか？何年分もの欠落や誤りをどう取り戻すのか？そもそも2025年以前のデータを残すことは可能なのか？\n\n正直に言うと、まだすべての答えは持っていません。それでも、答えを見つけるために全力を尽くします。自分の力で、そして願わくは、途中で誰かの助けを借りながら。\n\nデータは公開します。プロジェクトはコミュニティとともに成長し、皆さんのアイデアやフィードバックによって形作られていきます。そして何より、どの大会も取りこぼしません。規模やティアに関係なく、すべての公式大会を掲載し、コミュニティから寄せられた大会もすべて掲載します。\n\nVLRはかつて私の誇りであり、自分の経歴やチーム、最高の瞬間を見せられる履歴書のような存在でした。いつか、どこかに応募するときには、代わりにGC Statsのプロフィールを、もっと大きな誇りを持って共有できたらと願っています。"
+      },
+      "branding": {
+        "title": "ブランディング",
+        "content": "GC-Statsのビジュアルは、正直なところ最高とは言えません。私たちは、アセット、ロゴ、その他あらゆるコンテンツにAIを使用しないと決めました。\n\nグラフィックデザイナーではないので、決して一番きれいとは言えませんが、これで十分です。\n\nアセット：https://kdrive.infomaniak.com/app/share/3832823/4009e578-332e-4231-88a2-a5069bee2cfb"
+      }
+    },
     "team": {
       "title": "チーム"
     },
@@ -1974,9 +1984,29 @@
   },
   "admin": {
     "timezone": {
-      "label": "管理画面のタイムゾーン",
-      "hint": "管理画面のすべての日時はこのタイムゾーンで表示・編集されます。",
       "changed": "管理画面のタイムゾーンを {timezone} に設定しました。"
+    },
+    "header": {
+      "theme": "テーマ",
+      "themeLight": "ライト",
+      "themeDark": "ダーク",
+      "themeSystem": "システム",
+      "administration": "管理",
+      "settings": "設定",
+      "settingsOpen": "設定を開く",
+      "settingsLead": "このブラウザにのみ適用されます。",
+      "language": "言語",
+      "timezone": "タイムゾーン",
+      "timezoneNow": "現在時刻",
+      "density": "表示",
+      "sidebarDensity": "サイドバー",
+      "densityNormal": "標準",
+      "densityCompact": "コンパクト",
+      "densityNormalHint": "ゆったりした間隔で読みやすい表示です。",
+      "densityCompactHint": "間隔を詰めて、画面に表示する行数を増やします。",
+      "selectPlaceholder": "選択",
+      "selectSearch": "検索...",
+      "selectEmpty": "結果がありません。"
     },
     "nav": {
       "dashboard": "ダッシュボード",
@@ -1990,9 +2020,7 @@
       "apiKeys": "APIキー",
       "emotes": "絵文字",
       "pointTypes": "ポイントタイプ",
-      "newsLanguages": "ニュース言語",
       "changeRequests": "変更リクエスト",
-      "finance": "財務",
       "about": "概要 / プロジェクト",
       "backToSite": "サイトに戻る",
       "pendingChangeRequests": "保留中の変更リクエスト",
@@ -2044,13 +2072,14 @@
         "empty": "最近の変更はありません。",
         "deletedSubject": "削除された選手"
       },
+      "previousPage": "前のページ",
+      "nextPage": "次のページ",
       "causerSystem": "システム"
     },
     "users": {
       "title": "ユーザー",
       "subtitle": "アカウントとロール割り当てを管理します。",
       "searchPlaceholder": "ユーザー名またはメールアドレスで検索…",
-      "searchSubmit": "検索",
       "columnUser": "ユーザー",
       "columnEmail": "メールアドレス",
       "columnRoles": "ロール",
@@ -2151,7 +2180,6 @@
       "title": "組織",
       "subtitle": "組織（TO、制作、メディア）とそのアクセス権を管理します。",
       "searchPlaceholder": "名前、スラッグまたはID…",
-      "searchSubmit": "検索",
       "columnName": "組織",
       "columnCountry": "国",
       "columnTags": "タグ",
@@ -2257,8 +2285,7 @@
           "staff": "スタッフ",
           "people": "人物",
           "apiKeys": "APIキー",
-          "logs": "ログ",
-          "veto": "マップ拒否"
+          "logs": "ログ"
         },
         "accessPermissionNames": {
           "organization_profile_edit": "プロフィールを編集（名前、ソーシャル、タグ）",
@@ -2283,14 +2310,12 @@
           "organization_people_link_user": "人物をユーザーアカウントにリンク",
           "organization_people_edit_profile": "人物のプロフィールを編集（基本情報と詳細情報）",
           "organization_api_keys_manage": "組織のAPIキーを管理",
-          "organization_logs_view": "組織のログを表示",
-          "organization_veto_manage": "主催大会のライブマップ拒否を管理"
+          "organization_logs_view": "組織のログを表示"
         },
         "accessError": {
           "notFound": "組織が見つかりません。"
         },
         "memberPast": "元メンバー",
-        "memberHistoryTitle": "履歴",
         "memberAddFromLabel": "開始日",
         "memberAddUntilLabel": "終了日",
         "memberDelete": "削除",
@@ -2303,7 +2328,6 @@
         "memberAddPersonNoResults": "結果がありません。",
         "memberAddRole": "ロール",
         "memberAddSubmit": "追加",
-        "memberAddSubmitting": "追加中…",
         "role": {
           "owner": "オーナー",
           "president": "会長",
@@ -2354,9 +2378,39 @@
           "lastOwner": "組織には常に少なくとも1人のオーナーが必要です。",
           "ownerOnly": "オーナーロールの付与または編集はオーナーのみ行えます。",
           "userNotFound": "アカウントが見つかりません。",
-          "alreadyHasAccess": "このアカウントはすでにこの組織へのアクセス権を持っています。"
+          "alreadyHasAccess": "このアカウントはすでにこの組織へのアクセス権を持っています。",
+          "openConflict": "この役割の継続中の項目はすでに存在します。"
         },
-        "fieldGames": "ゲーム"
+        "fieldGames": "ゲーム",
+        "viewPublic": "公開ページを見る",
+        "currentMembers": "{count, plural, other {現在のメンバー#人}}",
+        "saveError": "一部の項目が無効です。",
+        "accessSaveSuccess": "権限を更新しました。",
+        "memberAddSuccess": "メンバーを追加しました。",
+        "memberEditSuccess": "メンバーを更新しました。",
+        "memberDeleteSuccess": "メンバーを削除しました。",
+        "memberDeleteError": "このメンバーは存在しません。",
+        "memberAddDescription": "この組織の公開ロスターに人物を追加します。",
+        "memberEditTitle": "{handle}を編集",
+        "memberEditDescription": "このメンバーの役割と日付を変更します。",
+        "memberColumnMember": "メンバー",
+        "memberColumnStatus": "ステータス",
+        "memberCurrent": "現在の値",
+        "memberEdit": "編集",
+        "memberSearchPlaceholder": "メンバーを検索…",
+        "memberFilterLabel": "メンバーの状態",
+        "memberFilterAll": "すべて ({count})",
+        "memberFilterCurrent": "現在 ({count})",
+        "memberFilterPast": "過去 ({count})",
+        "accessColumnAccount": "アカウント",
+        "accessEdit": "ロールを編集",
+        "accessSearchPlaceholder": "アカウントを検索…",
+        "accessAddDescription": "アカウントにこの組織のダッシュボードへのアクセス権を付与します。",
+        "accessEditTitle": "{name}の役割",
+        "accessEditDescription": "このアカウントのダッシュボードの役割を変更します。",
+        "memberConflictTitle": "継続中の項目を終了しますか？",
+        "memberConflictDescription": "{handle}には{role}として継続中の項目があります。保存すると、この項目の開始日で終了します。",
+        "memberConflictConfirm": "終了して保存"
       },
       "filterKindLabel": "組織の種類",
       "filterKindAll": "すべての組織",
@@ -2368,7 +2422,6 @@
       "subtitle": "チームプロフィールとロースターを管理します。",
       "searchPlaceholder": "名前、IDまたはVLR ID…",
       "searchPlaceholderLol": "名前またはID…",
-      "searchSubmit": "検索",
       "activeWithinLabel": "最近の活動",
       "activeWithinAny": "いつでも",
       "activeWithin60": "60日以内に活動",
@@ -2410,7 +2463,6 @@
         "sectionSocials": "ソーシャルリンク",
         "sectionTags": "ファンタグ",
         "sectionRoster": "ロースター",
-        "rosterHistoryTitle": "履歴",
         "sectionNameHistory": "名前の履歴",
         "sectionLogo": "ロゴ",
         "fieldName": "名前",
@@ -2433,8 +2485,6 @@
         "tagsEmpty": "タグがありません。",
         "tagsRemove": "削除",
         "nameHistoryEmpty": "記録された名前の変更はありません。",
-        "nameHistoryPeriod": "{since} → {until}",
-        "nameHistoryOngoing": "{since} → 現在",
         "nameHistoryHidden": "非表示",
         "nameHistoryShow": "表示",
         "nameHistoryHide": "非表示にする",
@@ -2496,6 +2546,30 @@
           "notFound": "このロースター項目はすでに存在しません。"
         },
         "rosterEmpty": "アクティブなメンバーがいません。",
+        "saveError": "一部の項目が無効です。",
+        "statusActive": "有効",
+        "statusInactive": "活動休止中",
+        "currentMembers": "{count, plural, =0 {現在のメンバーはいません} other {現在のメンバー#人}}",
+        "rosterColumnMember": "メンバー",
+        "rosterColumnLanes": "レーン",
+        "rosterColumnStatus": "ステータス",
+        "rosterCurrent": "現在の値",
+        "rosterEdit": "編集",
+        "rosterEditTitle": "{handle}を編集",
+        "rosterEditDescription": "このロスター項目の役割、日付、情報源を変更します。",
+        "rosterAddDescription": "人物を選び、このチームでの役割と在籍期間を設定してください。",
+        "rosterAddSuccess": "ロスターにメンバーを追加しました。",
+        "rosterEditSuccess": "ロスター項目を更新しました。",
+        "rosterDeleteSuccess": "ロスター項目を削除しました。",
+        "rosterSearchPlaceholder": "メンバーを検索…",
+        "rosterFilterLabel": "ロスターの絞り込み",
+        "rosterFilterAll": "すべて ({count})",
+        "rosterFilterCurrent": "現在 ({count})",
+        "rosterFilterPast": "履歴 ({count})",
+        "nameHistoryAddDescription": "このチームが以前使用していた名前を、使用期間とともに記録します。",
+        "nameHistoryAddSuccess": "履歴に名前を追加しました。",
+        "nameHistoryDeleteSuccess": "履歴から名前を削除しました。",
+        "nameHistoryToday": "今日",
         "rosterAddTitle": "メンバーを追加",
         "rosterAddPersonLabel": "人物",
         "rosterAddPersonPlaceholder": "選択…",
@@ -2539,7 +2613,9 @@
         "organizationNoResults": "組織が見つかりません",
         "organizationClear": "解除",
         "organizationHint": "リンクされた組織は公開ページがなくなり、そのメンバーはこのチームのスタッフとして表示されます。組織はダッシュボードからこのチームの試合の配信を管理できます。",
-        "discordHint": "Discord ユーザー ID(開発者モード、プロフィールを右クリック、ユーザー ID をコピー)またはサーバー招待リンク。"
+        "discordHint": "Discord ユーザー ID(開発者モード、プロフィールを右クリック、ユーザー ID をコピー)またはサーバー招待リンク。",
+        "rosterAddUntilLabel": "脱退日",
+        "rosterInactiveSince": "{date} から非アクティブ"
       },
       "merge": {
         "title": "チームを統合",
@@ -2581,7 +2657,6 @@
       "subtitle": "プロフィールとチーム所属を管理します。",
       "searchPlaceholder": "ハンドル、IDまたはVLR ID…",
       "searchPlaceholderLol": "ハンドル、IDまたはRiot ID…",
-      "searchSubmit": "検索",
       "activeWithinLabel": "最近の活動",
       "activeWithinAny": "いつでも",
       "activeWithin60": "60日以内に活動",
@@ -2663,7 +2738,6 @@
         "aliasesAdd": "追加",
         "aliasesEmpty": "別名がありません。",
         "aliasesRemove": "削除",
-        "sectionIdentifiers": "識別子",
         "fieldValId": "Riot ID",
         "fieldEsportsPuuids": "eスポーツ PUUID",
         "esportsPuuidsHint": "プレイヤーは複数のeスポーツアカウントを持つことができます。マップの取得時に見つかったアカウントはここに追加されます。",
@@ -2699,7 +2773,6 @@
         "save": "保存",
         "saveSuccess": "プロフィールを更新しました。",
         "historyEmpty": "履歴がありません。",
-        "historyPastTitle": "履歴",
         "historyPast": "過去のチーム",
         "historyInactiveSinceLabel": "非アクティブ開始日",
         "historyAddTitle": "チームを追加",
@@ -2768,21 +2841,47 @@
         "riotAccountErrorHeldByOther": "この Riot アカウントは既に {handle} のものです。",
         "riotAccountErrorAlreadyOnPlayer": "この選手は既にこの Riot アカウントを持っています。",
         "riotAccountErrorGeneric": "Riot アカウントを変更できませんでした。",
-        "sectionGames": "ゲーム",
-        "gamesHint": "1人につきゲームごとに1つのプロフィール。名前、国、代名詞、自己紹介、別名、SNS、写真、連携アカウントは共通で、それ以外はゲームごとに管理されます。",
         "sharedHint": "名前、国、代名詞、自己紹介、別名、SNS、写真は、この人物の他のゲームと共通です。",
-        "gameCurrent": "現在のゲーム",
-        "gameHasProfile": "プロフィールあり",
         "gameNoProfile": "プロフィールなし",
-        "gameOpen": "開く",
         "gameAddButton": "{game}に追加",
-        "gameAdding": "追加中...",
         "gameAddSuccess": "{game}に追加しました。",
         "gameAddError": {
           "invalidGame": "このゲームは存在しません。",
           "notFound": "このプレイヤーは存在しません。",
           "alreadyThere": "このプレイヤーはすでにこのゲームのプロフィールを持っています。"
-        }
+        },
+        "saveError": "無効な値があります。強調表示された項目を確認してください。",
+        "statusActive": "有効",
+        "statusInactive": "活動休止中",
+        "sectionGameData": "{game}のデータ",
+        "gameDataHint": "このゲーム専用です。この人物の他のゲームはそれぞれのデータを保持します。",
+        "historyColumnTeam": "チーム",
+        "historyColumnLanes": "レーン",
+        "historyColumnStatus": "ステータス",
+        "historyCurrent": "現在の値",
+        "historyEdit": "編集",
+        "historyEditTitle": "{team}の在籍期間を編集",
+        "historyEditDescription": "この在籍期間の役割、日付、情報源。",
+        "historyAddDescription": "この選手のチーム在籍期間を追加します。",
+        "historyAddSuccess": "履歴にチームを追加しました。",
+        "historyEditSuccess": "在籍期間を更新しました。",
+        "historyDeleteSuccess": "在籍期間を削除しました。",
+        "historySearchPlaceholder": "チームを検索…",
+        "historyFilterLabel": "チーム履歴を絞り込む",
+        "historyFilterAll": "すべて ({count})",
+        "historyFilterCurrent": "現在 ({count})",
+        "historyFilterPast": "過去 ({count})",
+        "linkedAccountLinked": "アカウントを連携しました。",
+        "linkedAccountUnlinked": "アカウントの連携を解除しました。",
+        "gameAddConfirmTitle": "{game}のプロフィールを作成しますか？",
+        "gameAddConfirmDescription": "{handle}に{game}のプロフィールが作成されます。名前、国、写真などの共通データは引き継がれ、その他は空の状態で始まります。",
+        "gameAddConfirmSubmit": "プロフィールを作成",
+        "deleteChooseDescription": "{handle}は複数のゲームにプロフィールがあります。削除するプロフィールを選んでください。この操作は取り消せません。",
+        "deleteChooseLabel": "削除するプロフィール",
+        "deleteChooseGame": "{game}のプロフィール",
+        "deleteGameError": "{game}: {reason}",
+        "historyAddUntilLabel": "脱退日",
+        "historyInactiveSince": "{date} から非アクティブ"
       },
       "merge": {
         "title": "選手を統合",
@@ -2858,106 +2957,9 @@
         "notFound": "Riot にこのリクエストのデータがありません。アカウントまたは試合が存在しないか、このリージョンにありません。"
       }
     },
-    "finance": {
-      "title": "財務",
-      "subtitle": "公開の /finance ページの裏にある台帳です。",
-      "searchPlaceholder": "ラベルで検索…",
-      "searchSubmit": "検索",
-      "typeLabel": "種別",
-      "typeAny": "すべての種別",
-      "typeIncome": "収入",
-      "typeExpense": "支出",
-      "statIncome": "収入合計",
-      "statExpense": "支出合計",
-      "statNet": "純額",
-      "columnDate": "日付",
-      "columnLabel": "ラベル",
-      "columnCategory": "カテゴリー",
-      "columnAmount": "金額",
-      "noResults": "該当する項目がありません。",
-      "editButton": "編集",
-      "deleteButton": "削除",
-      "confirmTitle": "削除の確認",
-      "deleteConfirm": "「{label}」を完全に削除しますか？この操作は取り消せません。",
-      "deleteSuccess": "項目を削除しました。",
-      "cancel": "キャンセル",
-      "save": "保存",
-      "saving": "保存中…",
-      "fieldDate": "日付",
-      "fieldType": "種別",
-      "fieldLabel": "ラベル",
-      "fieldCategory": "カテゴリー",
-      "fieldCustomCategory": "カスタムカテゴリー",
-      "fieldAmount": "金額",
-      "fieldCurrency": "通貨",
-      "fieldAmountEur": "金額（EUR）",
-      "fieldAmountUsd": "金額（USD）",
-      "fieldDescription": "説明",
-      "fieldSourceUrl": "参照元URL",
-      "fieldSourceUrlHint": "任意で、領収書や請求書、寄付ページへのリンクを入力してください。",
-      "category": {
-        "Donation": "寄付",
-        "Advertising": "広告",
-        "Infrastructure": "インフラ",
-        "Software & Licenses": "ソフトウェアとライセンス",
-        "Other": "その他"
-      },
-      "create": {
-        "button": "項目を追加",
-        "title": "財務項目を追加",
-        "description": "単一の金額と通貨を入力すると、USDとEURの両方が保存され、リアルタイムのEUR/USDレートで換算されます。",
-        "success": "項目を作成しました。",
-        "staleRate": "リアルタイムのEUR/USDレートを取得できなかったため、この項目は1対1のレートで換算されました。金額を確認し、必要に応じて修正してください。"
-      },
-      "edit": {
-        "title": "財務項目を編集",
-        "description": "保存されている両方の金額（EURとUSD）をここで直接編集できます。",
-        "updateSuccess": "項目を更新しました。"
-      },
-      "error": {
-        "invalid": "値が無効です。",
-        "required": "この項目は必須です。",
-        "tooShort": "短すぎます。",
-        "tooLong": "長すぎます。",
-        "notFound": "項目が見つかりません。"
-      }
-    },
     "about": {
       "title": "About / プロジェクト",
       "subtitle": "公開の /about ページに表示されるコンテンツブロックと紹介プロジェクトです。",
-      "sections": {
-        "heading": "セクション",
-        "empty": "セクションがまだありません。",
-        "noContent": "内容がありません。",
-        "createButton": "セクションを追加",
-        "editButton": "編集",
-        "deleteButton": "削除",
-        "deleteConfirm": "セクション「{key}」を完全に削除しますか？この操作は取り消せません。",
-        "deleteSuccess": "セクションを削除しました。",
-        "createTitle": "セクションを追加",
-        "createDescription": "このキーは公開ページ上でセクションを識別するもので、後から変更できません。",
-        "editTitle": "セクションの編集（{key}）",
-        "editDescription": "タイトルと内容を、両方の言語で設定します。",
-        "saveSuccess": "セクションを保存しました。",
-        "cancel": "キャンセル",
-        "save": "保存",
-        "saving": "保存中…",
-        "fieldKey": "キー",
-        "fieldKeyHint": "半角小文字、数字、ハイフンのみ使用できます（例：「mission」）。",
-        "fieldTitleFr": "タイトル（FR）",
-        "fieldTitleEn": "タイトル（EN）",
-        "fieldContentFr": "内容（FR）",
-        "fieldContentEn": "内容（EN）",
-        "fieldOrder": "表示順",
-        "error": {
-          "required": "この項目は必須です。",
-          "tooLong": "長すぎます。",
-          "invalid": "値が無効です。",
-          "invalidKey": "半角小文字、数字、ハイフンのみ使用できます。",
-          "keyTaken": "このキーを持つセクションはすでに存在します。",
-          "notFound": "セクションが見つかりません。"
-        }
-      },
       "projects": {
         "heading": "プロジェクト",
         "empty": "プロジェクトがまだありません。",
@@ -3036,7 +3038,6 @@
           "colRoles": "ロール",
           "colCategory": "カテゴリー",
           "colVisible": "表示設定",
-          "colActions": "操作",
           "editButton": "編集",
           "editDescription": "公開のAboutページにおけるカテゴリー、表示ロール、表示設定です。",
           "saveSuccess": "メンバー設定を保存しました。",
@@ -3065,7 +3066,6 @@
       "title": "APIキー",
       "subtitle": "すべてのユーザーおよび組織に発行されたAPIキーです。作成とライフサイクル管理は、個人用・組織用を問わずすべてここでのみ行います。",
       "searchPlaceholder": "クライアント名、ユーザー名、ID…",
-      "searchSubmit": "検索",
       "heading": "APIキー",
       "columnUser": "所有者",
       "columnClientName": "クライアント",
@@ -3237,7 +3237,6 @@
       "title": "絵文字",
       "subtitle": "フォーラムやリアクションで使用できる絵文字です。",
       "searchPlaceholder": "絵文字名…",
-      "searchSubmit": "検索",
       "heading": "絵文字",
       "columnName": "名前",
       "columnSource": "ソース",
@@ -3246,7 +3245,6 @@
       "statusInactive": "無効",
       "statusLabel": "状態",
       "statusAny": "すべての状態",
-      "resultsCount": "{count}件の絵文字",
       "empty": "絵文字がありません。",
       "createButton": "絵文字を追加",
       "editButton": "編集",
@@ -3294,7 +3292,6 @@
       "title": "ポイント種別",
       "subtitle": "大会が紐付けられる、それぞれ独自の有効期間を持つポイント制度の名称です。",
       "searchPlaceholder": "名前またはラベル…",
-      "searchSubmit": "検索",
       "heading": "ポイント種別",
       "columnName": "名前",
       "columnStartDate": "開始日",
@@ -3332,7 +3329,6 @@
       },
       "logo": {
         "sectionLogo": "ロゴ",
-        "logoNoneYet": "まだロゴがありません。",
         "logoHistoryEmpty": "ロゴ履歴はありません。",
         "logoHistoryHidden": "非表示",
         "logoUploadButton": "ロゴをアップロード",
@@ -3427,52 +3423,10 @@
         }
       }
     },
-    "newsLanguages": {
-      "title": "ニュース言語",
-      "subtitle": "ダッシュボードおよび公開サイトで、ニュース記事に選択できる言語です。",
-      "searchPlaceholder": "コードまたは名前…",
-      "searchSubmit": "検索",
-      "heading": "言語",
-      "columnCode": "コード",
-      "columnName": "名前",
-      "columnSortOrder": "順序",
-      "columnStatus": "状態",
-      "statusActive": "有効",
-      "statusInactive": "無効",
-      "empty": "言語がありません。",
-      "createButton": "言語を追加",
-      "editButton": "編集",
-      "deleteButton": "削除",
-      "createTitle": "言語を追加",
-      "editTitle": "言語を編集",
-      "dialogDescription": "無効にした言語は、新規記事の言語選択や公開側のフィルターには表示されなくなりますが、すでにその言語で書かれた記事は引き続き表示されます。",
-      "fieldCode": "コード",
-      "fieldCodeHint": "例：「en」「fr」「zh_Hans」。作成後は固定されます。",
-      "fieldName": "表示名",
-      "fieldSortOrder": "表示順",
-      "fieldIsActive": "有効",
-      "cancel": "キャンセル",
-      "save": "保存",
-      "saving": "保存中…",
-      "createSuccess": "言語を作成しました。",
-      "updateSuccess": "言語を更新しました。",
-      "deleteSuccess": "言語を削除しました。",
-      "deleteConfirm": "言語「{name}」を完全に削除しますか？",
-      "confirmTitle": "削除の確認",
-      "error": {
-        "required": "この項目は必須です。",
-        "tooLong": "長すぎます。",
-        "invalid": "コードが無効です（例：「en」「zh_Hans」）。",
-        "duplicate": "このコードはすでに存在します。",
-        "notFound": "言語が見つかりません。",
-        "inUse": "削除できません。この言語を使用している記事が少なくとも1件あります。"
-      }
-    },
     "changeRequests": {
       "title": "変更リクエスト",
       "subtitle": "公開のチーム/選手ページの「編集を提案」から送信された編集提案です。",
       "searchPlaceholder": "件名またはリクエスト送信者のユーザー名…",
-      "searchSubmit": "検索",
       "statusLabel": "状態",
       "statusAny": "すべての状態",
       "statusPending": "保留中",
@@ -3558,7 +3512,16 @@
           "deletedAccount": "削除されたアカウント",
           "replyPlaceholder": "リクエスト送信者に返信…",
           "send": "送信",
-          "error": "エラーが発生しました。"
+          "error": "エラーが発生しました。",
+          "requesterTag": "リクエスト送信者",
+          "closed": "このリクエストは解決済みのため、ディスカッションは終了しています。",
+          "errors": {
+            "bodyRequired": "先にメッセージを入力してください。",
+            "bodyTooLong": "メッセージが長すぎます（最大2000文字）。",
+            "notFound": "この変更リクエストはすでに存在しません。",
+            "notAuthorized": "ここに投稿する権限がありません。",
+            "resolved": "このリクエストは解決済みのため、ディスカッションは終了しています。"
+          }
         },
         "requesterNoPlayer": "申請者に紐付けられたプレイヤーアカウントはありません。",
         "requesterPlayerMatch": "紐付けられたプレイヤーアカウント: {handle}、編集対象のプロフィールです。",
@@ -3566,14 +3529,24 @@
         "requesterTeamMatch": "紐付けられたプレイヤーアカウント: {handle}、編集対象チームのロースターにいます。",
         "requesterTeamOther": "紐付けられたプレイヤーアカウント: {handle}、編集対象チームのロースターにいません。",
         "joinSource": "加入のソース",
-        "leftSource": "退団のソース"
+        "leftSource": "退団のソース",
+        "itemsHeading": "提案された変更",
+        "networks": {
+          "linked": "このプロフィールに連携されたアカウント",
+          "linkedOther": "プロフィールは別のアカウントに連携されています ({username})",
+          "notLinked": "アカウントはこのプロフィールに連携されていません",
+          "account": "アカウントのネットワーク（ログイン）",
+          "profile": "プロフィールのネットワーク",
+          "match": "一致",
+          "noAccountNetworks": "アカウントに接続されたネットワークはありません。",
+          "noProfileNetworks": "プロフィールにネットワークはありません。"
+        }
       }
     },
     "roles": {
       "title": "ロールと権限",
       "subtitle": "グローバルロールとその権限です。Super Admin専用です。",
       "searchPlaceholder": "ロールを検索…",
-      "searchSubmit": "検索",
       "noResults": "該当するロールが見つかりません。",
       "columnName": "ロール",
       "columnMembers": "メンバー",
@@ -3584,7 +3557,7 @@
       "allPermissions": "すべての権限",
       "protectedBadge": "保護対象",
       "protectedRoleHint": "Super Adminは常にすべての権限を持ち、編集できません。",
-      "backToList": "← ロール一覧に戻る",
+      "backToList": "ロール一覧に戻る",
       "fieldName": "名前",
       "save": "保存",
       "saveSuccess": "保存しました。",
@@ -3599,12 +3572,10 @@
         "users": "ユーザー",
         "teams": "チーム",
         "players": "選手",
-        "finance": "財務",
         "about": "About / プロジェクト",
         "apiKeys": "APIキー",
         "emotes": "絵文字",
         "pointTypes": "ポイント種別",
-        "newsLanguages": "ニュース言語",
         "organizations": "組織",
         "changeRequests": "変更リクエスト",
         "tournaments": "大会",
@@ -3634,8 +3605,6 @@
         "players_edit": "選手の編集（プロフィール、チーム履歴、連携アカウント）",
         "players_delete": "選手の削除",
         "players_merge": "選手の統合",
-        "finance_view": "財務台帳の閲覧",
-        "finance_manage": "財務台帳の管理（作成、編集、削除）",
         "about_view": "Aboutページのコンテンツの閲覧",
         "about_manage": "Aboutページのコンテンツの管理（セクション、プロジェクト）",
         "api_keys_view": "APIキーの閲覧",
@@ -3644,8 +3613,6 @@
         "emotes_manage": "絵文字の管理（作成、編集、削除）",
         "point_types_view": "ポイント種別の閲覧",
         "point_types_manage": "ポイント種別の管理（作成、編集、削除）",
-        "news_languages_view": "ニュース言語の閲覧",
-        "news_languages_manage": "ニュース言語の管理（作成、編集、削除）",
         "organizations_view": "組織の閲覧",
         "organizations_edit": "組織の編集（プロフィール、ロゴ、タグ）",
         "organizations_manage_access": "組織アクセスの管理（最大権限、メンバー、オーナー）",
@@ -3711,13 +3678,13 @@
       "valuePlaceholder": "値…",
       "addAnother": "フィルターを追加",
       "apply": "適用",
-      "clear": "クリア"
+      "clear": "クリア",
+      "remove": "フィルターを削除"
     },
     "tournaments": {
       "title": "トーナメント",
       "subtitle": "トーナメントとそのステージ、ブラケット、出場チームを作成、管理します。",
       "searchPlaceholder": "トーナメント名…",
-      "searchSubmit": "検索",
       "heading": "トーナメント",
       "statTotal": "トーナメント総数",
       "columnName": "名前",
@@ -3815,7 +3782,6 @@
         "quickAddCreatePlaceholder": "または新しいチームを作成して追加…",
         "quickAddCreateButton": "作成して追加",
         "quickAddSuccess": "チームを追加しました。",
-        "columnSeed": "シード",
         "columnName": "名前",
         "columnType": "種別",
         "editButton": "編集",
@@ -3896,6 +3862,7 @@
         "fieldEndDate": "終了日",
         "fieldLiquipedia": "Liquipediaリンク",
         "cancel": "キャンセル",
+        "confirm": "確認",
         "save": "保存",
         "saving": "保存中…",
         "addSuccess": "ステージを追加しました。",
@@ -4117,7 +4084,7 @@
       "bracketPage": {
         "title": "ブラケット管理",
         "subtitle": "トーナメントのステージ、コンテナ、ビジュアルエディター。",
-        "backToTournament": "← トーナメントに戻る"
+        "backToTournament": "トーナメントに戻る"
       },
       "qualifications": {
         "heading": "通過ルール",
@@ -4213,7 +4180,7 @@
       "operations": {
         "title": "オペレーション",
         "subtitle": "このトーナメントの試合に対する一括操作。",
-        "backToTournament": "← トーナメントに戻る",
+        "backToTournament": "トーナメントに戻る",
         "patchSectionTitle": "パッチ一括更新",
         "patchSectionHint": "複数の試合に一度にパッチバージョンを適用します。コンテナや日付範囲での絞り込みも可能です。",
         "fieldPatch": "パッチ",
@@ -4278,8 +4245,8 @@
       "editor": {
         "title": "ブラケットエディター",
         "subtitle": "テンプレートからブラケットを生成し、自由に調整できます。勝者/敗者を次の試合にドラッグで接続します。",
-        "backToTournament": "← トーナメントに戻る",
-        "legacyImportLink": "レガシー試合をインポート →",
+        "backToTournament": "トーナメントに戻る",
+        "legacyImportLink": "レガシー試合をインポート",
         "startedNotice": "編集のロックを解除しました：終了済みとライブ中の試合は固定され、それ以外は結果を失わずに変更できます。",
         "swissContainersNotice": "このステージのスイスグループ（{names}）はこのエディターではなく、トーナメントページから管理されます。スイスラウンドは各結果の後に動的に生成されるため、固定のグラフはありません。",
         "templateFormat": "フォーマット",
@@ -4399,6 +4366,8 @@
       },
       "matches": {
         "listHeading": "試合",
+        "searchPlaceholder": "試合を検索",
+        "statusFilterAny": "すべてのステータス",
         "listEmpty": "試合がありません。",
         "columnContainer": "コンテナ",
         "columnRound": "ラウンド",
@@ -4417,14 +4386,12 @@
         "deleteButton": "削除",
         "tbdLabel": "TBD",
         "editTitle": "試合を編集",
-        "backToBracket": "← ブラケットに戻る",
+        "backToBracket": "ブラケットに戻る",
         "publicPageButton": "公開ページを表示",
-        "backToMatch": "← {entrantA} vs {entrantB}",
+        "backToMatch": "{entrantA} vs {entrantB}",
         "vetoNavButton": "ヴィート",
         "roundLabel": "ラウンド{round}",
         "vsLabel": "VS",
-        "infoHeading": "情報",
-        "infoContainer": "コンテナ",
         "deleteConfirm": "この試合を完全に削除しますか。",
         "deleteSuccess": "試合を削除しました。",
         "deleteError": {
@@ -4599,7 +4566,9 @@
             "banHasNoSide": "バンにはサイドまたはサイド選択者がありません。",
             "invalidSide": "無効なサイドです。",
             "bo1DeciderSameTeam": "BO1では、デサイダーは同じチームに割り当てられ、そのチームがサイドを選択します。"
-          }
+          },
+          "columnSide": "サイド",
+          "columnSidePickedBy": "サイド選択者"
         },
         "gameSearch": {
           "title": "試合を検索",
@@ -5281,13 +5250,6 @@
         "fieldGcTeam": "GCチーム",
         "fieldOpponent": "対戦チーム",
         "teamPickPlaceholder": "チームを選択",
-        "opponentPickPlaceholder": "既存のゴーストチーム",
-        "opponentNewPlaceholder": "または新しいチーム名",
-        "gcPlayers": "GCチームのロスター",
-        "opponentPlayers": "対戦相手のロスター",
-        "playerPickPlaceholder": "選手 {n}",
-        "newHandlePlaceholder": "新しいゴーストプロフィールの名前",
-        "or": "または",
         "clear": "削除",
         "searchPlaceholder": "検索...",
         "noResults": "結果なし",
@@ -5301,9 +5263,16 @@
           "invalid": "無効な値です。",
           "notFound": "見つかりません。",
           "notGhost": "このプロフィールはゴーストプロフィールではありません。",
-          "ghostTeam": "ゴーストチームではなく、対象のチームを選んでください。",
-          "duplicate": "この選手はすでに選択されています。"
-        }
+          "ghostTeam": "ゴーストチームではなく、対象のチームを選んでください。"
+        },
+        "tournamentPlaceholder": "未掲載の大会を選択",
+        "tournamentCustom": "新しい大会",
+        "tournamentCustomPlaceholder": "新しい大会の名前",
+        "tournamentBackToList": "一覧に戻る",
+        "opponentPlaceholder": "未掲載のチームを選択",
+        "opponentCustom": "新しいチーム",
+        "opponentCustomPlaceholder": "新しいチームの名前",
+        "opponentBackToList": "一覧に戻る"
       },
       "logo": {
         "sectionLogo": "ロゴ",
@@ -5408,6 +5377,8 @@
         }
       },
       "leaguepediaButton": "Leaguepedia",
+      "activateAction": "有効化",
+      "deactivateAction": "無効化",
       "fieldPointTypeSearch": "ポイント種別を検索",
       "fieldPointTypeNoResults": "ポイント種別が見つかりません"
     },
@@ -5415,7 +5386,6 @@
       "title": "通報",
       "subtitle": "他のアカウント、フォーラムメッセージ、リアクションに対して提出されたユーザー通報です。",
       "searchPlaceholder": "理由またはカテゴリー...",
-      "searchSubmit": "検索",
       "statusLabel": "ステータス",
       "statusAny": "すべてのステータス",
       "status": {
@@ -5446,7 +5416,6 @@
       "resolveConfirm": "解決済みにする",
       "dismissConfirm": "通報を却下する",
       "cancel": "キャンセル",
-      "saving": "保存中...",
       "resolveSuccess": "通報を解決済みにしました。",
       "dismissSuccess": "通報を却下しました。",
       "reviewedBy": "{username} が確認済み",
@@ -5469,7 +5438,6 @@
       "title": "自動モデレーション",
       "subtitle": "不審な単語を含むとして自動的にフラグ付けされたフォーラムメッセージです。",
       "searchPlaceholder": "一致した単語またはメッセージ...",
-      "searchSubmit": "検索",
       "statusLabel": "ステータス",
       "statusAny": "すべてのステータス",
       "status": {
@@ -5482,7 +5450,6 @@
       "columnMatch": "一致した単語",
       "columnSnippet": "メッセージ",
       "columnStatus": "ステータス",
-      "columnActions": "操作",
       "empty": "フラグ付けされたメッセージがありません。",
       "unknownUser": "削除されたアカウント",
       "actionButton": "対応する",
@@ -5563,6 +5530,8 @@
         },
         "editor": "編集者",
         "history": {
+          "columnDecision": "判定",
+          "columnDate": "日付",
           "title": "履歴",
           "subtitle": "アラート画像に対して下されたすべての判断です。画像がリセットされても保持されます。",
           "empty": "まだ判断はありません。",
@@ -5583,7 +5552,6 @@
       "title": "フォーラムメッセージ",
       "subtitle": "トーナメント、試合、ニュースの各フォーラムスレッドに投稿されたすべてのメッセージをモデレートします。",
       "searchPlaceholder": "メッセージ内容または投稿者...",
-      "searchSubmit": "検索",
       "statusLabel": "ステータス",
       "statusAny": "すべてのステータス",
       "status": {
@@ -5621,13 +5589,13 @@
       "statDeleted": "削除済み",
       "error": {
         "notFound": "このメッセージはすでに存在しません。"
-      }
+      },
+      "cancel": "キャンセル"
     },
     "sanctions": {
       "title": "制裁",
       "subtitle": "アカウントまたはチームに発行された注意、警告、ミュート、停止、BANの一覧です。",
       "searchPlaceholder": "理由またはユーザー名...",
-      "searchSubmit": "検索",
       "statusLabel": "ステータス",
       "statusAny": "すべてのステータス",
       "status": {
@@ -5650,7 +5618,6 @@
       "columnStartsAt": "開始日時",
       "columnEndsAt": "終了日時",
       "columnStatus": "ステータス",
-      "columnActions": "操作",
       "empty": "制裁がありません。",
       "unknownTarget": "削除された対象",
       "targetUser": "ユーザー",
@@ -5695,7 +5662,6 @@
       "title": "アクティビティログ",
       "subtitle": "管理パネル全体で記録された作成、更新、削除のすべての履歴です。",
       "searchPlaceholder": "説明...",
-      "searchSubmit": "検索",
       "logNameLabel": "ログ",
       "logNameAny": "すべてのログ",
       "eventLabel": "イベント",
@@ -5742,119 +5708,6 @@
       "hasLeft": "チームを離脱済み",
       "untilLabel": "脱退日",
       "unknownHint": "終了日は不明です。わからない場合は空欄のままにしてください。"
-    },
-    "vetoManagement": {
-      "title": "ライブマップ拒否",
-      "subtitle": "チームは専用リンクからマップを拒否し、結果は進行に合わせて試合に反映されます。",
-      "openPage": "ライブマップ拒否",
-      "backToTournament": "{name}に戻る",
-      "enableTitle": "有効化",
-      "enableDescription": "有効にすると、大会の全チームに専用の拒否リンクが発行され、主催者はダッシュボードから拒否を管理できます。",
-      "enabled": "有効",
-      "disabled": "無効",
-      "enableButton": "拒否を有効にする",
-      "disableButton": "拒否を無効にする",
-      "enabledSuccess": "ライブ拒否を有効にしました。",
-      "disabledSuccess": "ライブ拒否を無効にしました。",
-      "settingsTitle": "設定",
-      "settingsDescription": "大会の全試合に適用されるルールです。",
-      "firstMoverLabel": "拒否を開始するチーム",
-      "mode": {
-        "coin_toss": "コイントスで決定",
-        "coin_toss_winner": "コイントスの勝者が決定",
-        "advantage": "アドバンテージチームが決定",
-        "predefined": "事前指定"
-      },
-      "modeHint": {
-        "coin_toss": "コイントスで最初にバンするチームを決めます。",
-        "coin_toss_winner": "コイントスで勝者を決め、勝者が最初にバンするチームを選びます。",
-        "advantage": "アドバンテージを設定したチームが、最初にバンするチームを選びます。",
-        "predefined": "選択した枠(試合のチームAまたはB)のチームが常に最初にバンします。"
-      },
-      "advantageLabel": "アドバンテージのあるチーム",
-      "advantageNone": "チームを選択",
-      "slotLabel": "開始するチーム",
-      "slotA": "チームA",
-      "slotB": "チームB",
-      "timeoutLabel": "1回の操作の制限時間(秒)",
-      "timeoutHint": "時間切れになったチームには、ランダムなマップまたはサイドが割り当てられます。10〜600の間で指定してください。",
-      "poolLabel": "マッププール",
-      "poolCount": "{count}件選択中、7件必要です。",
-      "patchLabel": "またはパッチのマップを使用",
-      "patchHint": "上でマップを選択していない場合に使用されます(例: 11.07)。このパッチでプレイされたマップが使われます。",
-      "saveButton": "保存",
-      "saving": "保存中...",
-      "saveSuccess": "設定を保存しました。",
-      "saveFailed": "無効な項目があります。",
-      "linksTitle": "チームリンク",
-      "linksDescription": "各チームには大会全体で使える専用リンクが1つあります。リンクを知っていれば誰でもアカウントなしでチームの拒否を行えます。",
-      "noEntrants": "この大会にはまだチームがありません。",
-      "noLink": "リンクなし",
-      "generate": "生成",
-      "copyLink": "リンクをコピー",
-      "copied": "コピーしました",
-      "copyFailed": "リンクをコピーできませんでした。",
-      "regenerate": "再生成",
-      "regenerated": "新しいリンクを生成しました。古いリンクは使えなくなります。",
-      "regenerateTitle": "このリンクを再生成しますか?",
-      "regenerateDescription": "{team}の現在のリンクはすぐに使えなくなります。新しいリンクをチームに送ってください。",
-      "cancel": "キャンセル",
-      "matchesTitle": "試合",
-      "matchesDescription": "試合のマッププールを調整したり、開始済みの拒否をリセットしたりできます。",
-      "noMatches": "予定されている試合はありません。",
-      "teamsUnknown": "チームは未確定です",
-      "editPool": "マッププール",
-      "matchPoolHint": "この試合のみのマップです。未選択の場合は大会のプールが使われます。",
-      "useTournamentPool": "大会のプールを使用",
-      "poolSaved": "マッププールを保存しました。",
-      "reset": "リセット",
-      "resetTitle": "この拒否をリセットしますか?",
-      "resetDescription": "選択済みのバン、ピック、サイドはすべて消去され、チームは再度準備完了にする必要があります。",
-      "resetDone": "拒否をリセットしました。",
-      "status": {
-        "waiting": "待機中",
-        "choosing": "開始チームを選択中",
-        "running": "進行中",
-        "done": "完了"
-      },
-      "error": {
-        "notFound": "見つかりません。",
-        "firstMoverMode": {
-          "invalid": "有効な選択肢を選んでください。"
-        },
-        "advantageEntrantId": {
-          "required": "アドバンテージのあるチームを選択してください。",
-          "invalid": "このチームは大会に参加していません。"
-        },
-        "predefinedSlot": {
-          "invalid": "チームAまたはBを選択してください。"
-        },
-        "actionTimeoutSeconds": {
-          "required": "時間を入力してください。",
-          "notInteger": "秒数は整数で入力してください。",
-          "outOfRange": "10〜600秒の間で入力してください。"
-        },
-        "mapPool": {
-          "required": "マップを7つ選択するか、パッチを指定してください。",
-          "invalidMap": "無効なマップが含まれています。",
-          "duplicateMap": "同じマップが2回選択されています。",
-          "poolSize": "ちょうど7つのマップを選択してください。",
-          "vetoRunning": "拒否が進行中です。プールを変更する前に、終了を待つかリセットしてください。"
-        },
-        "mapPoolPatch": {
-          "invalidPatch": "11.07のような形式でパッチを入力してください。",
-          "patchUnknown": "このパッチでは7つのマップのプールを取得できません。手動で選択してください。"
-        },
-        "matchPool": {
-          "notFound": "試合が見つかりません。",
-          "invalidMap": "無効なマップが含まれています。",
-          "duplicateMap": "同じマップが2回選択されています。",
-          "poolSize": "ちょうど7つのマップを選択してください。大会のプールを使う場合は何も選択しないでください。",
-          "vetoStarted": "拒否はすでに開始されています。先にリセットしてください。"
-        }
-      },
-      "copyOverlay": "オーバーレイリンク",
-      "overlayCopied": "オーバーレイリンクをコピーしました。ブラウザソースとして追加してください。"
     },
     "personPicker": {
       "notInGame": "{game}にはまだありません"
@@ -6022,6 +5875,8 @@
       "subtitle": "ユーザーが設定から作成したキーです。アカウントごとに毎秒{rate}リクエストの制限があります。",
       "searchPlaceholder": "名前、説明、ユーザーで検索",
       "statusFilter": "ステータス",
+      "statusAll": "すべて",
+      "columnCreated": "作成日",
       "status": {
         "active": "有効",
         "suspended": "停止中",
@@ -6211,7 +6066,6 @@
         }
       },
       "searchPlaceholder": "ツイートまたはチームを検索",
-      "searchSubmit": "検索",
       "statusLabel": "ステータス",
       "columnTeam": "チーム",
       "columnTweet": "ツイート",
@@ -6416,7 +6270,6 @@
       "allAuthors": "すべての著者",
       "authorAdminSpace": "著者",
       "logs": "ログ",
-      "veto": "マップ拒否",
       "webhooks": "Webhook",
       "discordSpace": "Discord ボット",
       "discordServers": "マイサーバー"
@@ -6531,7 +6384,13 @@
       "removeButton": "取り消し",
       "removeConfirm": "{name}のこの組織へのダッシュボードアクセスを取り消しますか？",
       "removeSuccess": "アクセスを取り消しました。",
-      "saveSuccess": "ロールを更新しました。"
+      "saveSuccess": "ロールを更新しました。",
+      "hint": "この組織のダッシュボードを開けるアカウントと、その役割です。",
+      "searchPlaceholder": "アカウントを検索",
+      "editButton": "編集",
+      "editTitle": "{name}のアクセス権を編集",
+      "editDescription": "このアカウントがダッシュボードで持つ役割を変更します。",
+      "addDescription": "アカウントと、この組織のダッシュボードで持つ役割を選んでください。"
     },
     "members": {
       "title": "メンバー",
@@ -6618,6 +6477,15 @@
       "discordIdHint": "Discord ユーザー ID(開発者モード、プロフィールを右クリック、ユーザー ID をコピー)またはサーバー招待リンク。"
     },
     "credits": {
+      "editButton": "編集",
+      "editTitle": "{handle}のクレジットを編集",
+      "editDescription": "役割または表示タイトルを変更します。",
+      "columnTarget": "クレジット対象",
+      "searchPlaceholder": "クレジットを検索…",
+      "filterAllTournaments": "すべての大会",
+      "filterAllPeople": "すべての人",
+      "filterAllRoles": "すべての役割",
+      "noMatch": "条件に一致するクレジットはありません。",
       "title": "制作クレジット",
       "hint": "この組織のためにトーナメントや試合のキャスティング、制作、運営を担当した人物です。該当するトーナメントまたは試合ページに表示されます。",
       "readOnlyHint": "この組織の制作クレジットを管理する権限がありません。",
@@ -6634,7 +6502,6 @@
       "titleOverrideLabel": "表示タイトル",
       "titleOverridePlaceholder": "例: ゲスト解説者",
       "addSubmit": "追加 ({count})",
-      "addSubmitting": "追加中…",
       "addSuccess": "{created, plural, =0 {クレジットは追加されませんでした。} other {#件のクレジットを追加しました。}}",
       "save": "保存",
       "saving": "保存中…",
@@ -6745,30 +6612,17 @@
       "deleteError": "このチャンネルを削除できませんでした。",
       "unlinkError": "この試合のリンクを解除できませんでした。",
       "linksTitle": "紐づいた試合",
-      "linksHint": "チャンネルを配信した試合に紐づけると、その試合ページに表示されます。",
       "channelLabel": "チャンネル",
       "channelPlaceholder": "チャンネルを選択…",
       "tournamentLabel": "トーナメント",
-      "tournamentPlaceholder": "選択…",
-      "tournamentSearchPlaceholder": "トーナメントを検索…",
-      "tournamentNoResults": "結果がありません。",
-      "clear": "クリア",
       "matchLabel": "試合",
-      "matchPlaceholder": "このトーナメントには試合がありません。",
-      "matchSearchPlaceholder": "試合を絞り込む…",
-      "matchSelectedCount": "{count, plural, =0 {試合が選択されていません} other {#件の試合を選択中}}",
-      "matchSelectAll": "すべて選択",
-      "matchClearSelection": "クリア",
-      "matchLoading": "読み込み中…",
       "linkSubmit": "紐づける",
       "linkManySuccess": "{linked, plural, =0 {新しく紐づけられた試合はありません} other {#件の試合を紐づけました}}{alreadyLinked, plural, =0 {} other {（すでに{alreadyLinked}件が紐づけ済み）}}。",
       "linkEmpty": "まだ紐づいた試合がありません。",
       "linkFilterEmpty": "紐づいた今後の試合はありません。",
       "filterUpcoming": "今後の試合",
       "filterAll": "すべて",
-      "previous": "前へ",
       "next": "次へ",
-      "pageOf": "{page} / {total}ページ",
       "unlinkButton": "紐づけ解除",
       "unlinkConfirm": "この試合からこのチャンネルの紐づけを解除しますか？",
       "unlinkSuccess": "試合の紐づけを解除しました。",
@@ -6784,15 +6638,30 @@
         "matchNotInTournament": "この試合は選択したトーナメントに属していません。",
         "alreadyLinked": "このチャンネルはすでにこの試合に紐づけられています。",
         "invalidType": "無効な種類です。",
-        "matchNotInTeams": "この試合には組織のチームが含まれていません。"
+        "matchNotInTeams": "この試合には組織のチームが含まれていません。",
+        "matchesRequired": "少なくとも1試合を選択してください。"
       },
-      "teamScopeHint": "あなたの組織は {teams} を管理しています。配信はこのチームの試合にのみリンクできます。"
+      "teamScopeHint": "あなたの組織は {teams} を管理しています。配信はこのチームの試合にのみリンクできます。",
+      "editTitle": "{name}を編集",
+      "editButton": "編集",
+      "statusLabel": "ステータス",
+      "statusActive": "有効",
+      "statusInactive": "活動休止中",
+      "channelSearchPlaceholder": "チャンネルを検索…",
+      "linkSearchPlaceholder": "リンクされた試合を検索…",
+      "linkSubmitCount": "リンクする ({count})",
+      "matchesLabel": "試合",
+      "dateLabel": "日付"
     },
     "vods": {
       "title": "VOD",
       "subtitle": "この組織の試合に紐づいたリプレイ動画で、試合ページに表示されます。",
       "readOnlyHint": "この組織のVODを管理する権限がありません。",
       "empty": "VODがありません。",
+      "editTitle": "VODを編集",
+      "editButton": "編集",
+      "searchPlaceholder": "VODを検索…",
+      "dateLabel": "日付",
       "addTitle": "VODを追加",
       "tournamentLabel": "トーナメント",
       "tournamentPlaceholder": "選択…",
@@ -6851,7 +6720,6 @@
       "title": "APIキー",
       "subtitle": "この組織向けに発行されたAPIキーです。",
       "readOnlyHint": "この組織のAPIキーを管理する権限がありません。",
-      "heading": "APIキー",
       "columnClientName": "クライアント",
       "columnKey": "キー",
       "columnRateLimit": "レート制限",
@@ -6861,6 +6729,7 @@
       "statusActive": "有効",
       "statusInactive": "無効",
       "empty": "APIキーがありません。",
+      "searchPlaceholder": "キーを検索",
       "overviewActiveKeys": "有効なキー",
       "overviewRequests": "今月のリクエスト数",
       "overviewAvgResponse": "平均応答時間",
@@ -6942,7 +6811,6 @@
       "roleDeleted": "ロールを削除しました。",
       "memberRoleLinksTitle": "メンバーロールでの自動付与",
       "memberRoleLinksHint": "任意設定: 連携アカウントを持つ人がこれらのロスターロールのいずれかを得た際、対応するダッシュボードロールを自動的に付与します。すでにここでダッシュボードアクセス権を持つ人には影響しません。",
-      "memberRoleLinkNone": "（未連携）",
       "memberRoleLinkSaved": "連携を更新しました。",
       "error": {
         "required": "この項目は必須です。",
@@ -6951,7 +6819,11 @@
         "roleNameTaken": "この組織にはすでにこの名前のロールがあります。",
         "notFound": "ロールが見つかりません。",
         "roleInUse": "このロールは少なくとも1つのアカウントに割り当てられています。先にそちらから削除してください。"
-      }
+      },
+      "permissionsTitle": "権限",
+      "memberRoleLinksEmpty": "リンクされたロスターの役割はありません。",
+      "memberRoleLinkRemove": "このロスターの役割のリンクを解除",
+      "memberRoleLinkAdd": "ロスターの役割を追加"
     },
     "news": {
       "title": "ニュース",
@@ -7104,7 +6976,18 @@
           "linkCancel": "キャンセル",
           "image": "画像を挿入",
           "imageDisabled": "画像を挿入するには、先に下書きを保存してください",
-          "code": "コードブロック"
+          "code": "コードブロック",
+          "toolbar": "書式",
+          "rule": "区切り線",
+          "unlink": "リンクを削除",
+          "undo": "元に戻す",
+          "redo": "やり直す",
+          "textStyle": "テキストスタイル",
+          "paragraph": "標準テキスト",
+          "h1": "見出し1",
+          "h4": "見出し4",
+          "textSize": "文字サイズ",
+          "defaultSize": "デフォルト"
         },
         "error": {
           "required": "この項目は必須です。",
@@ -7168,12 +7051,10 @@
       "title": "組織のログ",
       "subtitle": "この組織の名義で行われたすべての変更です。",
       "searchPlaceholder": "説明...",
-      "searchSubmit": "検索",
       "subjectLabel": "対象",
       "subjectAny": "すべての対象",
       "eventLabel": "イベント",
       "eventAny": "すべてのイベント",
-      "loading": "読み込み中",
       "event": {
         "created": "作成",
         "updated": "更新",
@@ -7201,15 +7082,7 @@
       "columnCreatedAt": "日付",
       "empty": "記録された操作はありません。",
       "systemCauser": "システム",
-      "total": "{count, plural, other {#件}}",
-      "previous": "前のページ",
       "next": "次のページ"
-    },
-    "veto": {
-      "title": "マップ拒否",
-      "subtitle": "組織が主催する大会のライブ拒否を設定します。",
-      "readOnlyHint": "マップ拒否を管理する権限がありません。",
-      "noTournaments": "マップ拒否が有効な大会が組織にありません。GC Statsの管理者が有効にします。"
     },
     "webhooks": {
       "title": "Webhook",
@@ -7803,6 +7676,29 @@
           "sendFailed": "テストを送信できませんでした。ボットがこのチャンネルに書き込めるか確認してください。"
         }
       }
+    },
+    "targetPicker": {
+      "breadcrumb": "大会と試合",
+      "levelTournaments": "大会",
+      "level": {
+        "tournament": "トーナメント",
+        "match": "試合"
+      },
+      "tournamentSearchPlaceholder": "大会を検索…",
+      "matchSearchPlaceholder": "試合を検索…",
+      "tournamentEmpty": "大会が見つかりません。",
+      "matchEmpty": "この大会には試合がありません。",
+      "loading": "読み込み中…",
+      "selectAll": "すべて選択",
+      "deselectAll": "すべて選択解除",
+      "clearSelection": "すべてクリア",
+      "selectedInside": "{count}件選択中",
+      "openLevel": "{name}を開く",
+      "openMatches": "試合",
+      "goBack": "戻る",
+      "summaryTitle": "選択中 ({count})",
+      "summaryEmpty": "まだ何も選択されていません。",
+      "removeTarget": "{name}を外す"
     }
   },
   "globalSearch": {
@@ -8659,69 +8555,6 @@
     "points": "{label} ポイントで出場",
     "pointsUnknown": "ポイントで出場",
     "iconLabel": "出場経路"
-  },
-  "veto": {
-    "title": "マップ拒否",
-    "invalidLinkTitle": "無効な拒否リンク",
-    "invalidLinkHint": "このリンクは無効か、この大会で拒否が有効になっていません。主催者に新しいリンクを依頼してください。",
-    "noMatch": "現在、拒否を行う試合はありません。次の試合の準備ができると、このページは自動的に更新されます。",
-    "you": "あなた",
-    "opponent": "対戦相手",
-    "ready": "準備完了",
-    "bestOf": "BO{count}",
-    "poolError": "この試合のマッププールはまだ完成していません。主催者に設定を依頼してください。",
-    "waitingTitle": "拒否の準備はできましたか?",
-    "waitingHint": "両チームの準備が整うと拒否が始まります。",
-    "readyButton": "準備完了",
-    "cancelReady": "まだ準備できていない",
-    "chooseFirstTitle": "どちらが拒否を始めますか?",
-    "chooseFirstHint": "最初にバンするチームを選んでください。",
-    "weStart": "自チームが始める",
-    "opponentStarts": "{team}が始める",
-    "waitingChoice": "{team}が開始チームを選んでいます。",
-    "yourTurn": {
-      "ban": "あなたの番です。マップをバンしてください",
-      "pick": "あなたの番です。マップをピックしてください",
-      "side": "あなたの番です。サイドを選んでください"
-    },
-    "stepWaiting": {
-      "ban": "相手がバンするマップを選んでいます。",
-      "pick": "相手がピックするマップを選んでいます。",
-      "side": "相手がサイドを選んでいます。"
-    },
-    "theirTurn": "{team}の番です",
-    "attack": "アタック",
-    "defense": "ディフェンス",
-    "toBeDecided": "未定",
-    "stepLabel": {
-      "ban": "バン",
-      "pick": "ピック",
-      "side": "サイド",
-      "decider": "デシダー"
-    },
-    "vetoDone": "拒否は終了しました。試合頑張ってください!",
-    "gameFinishedHint": "試合が終わったら、このボタンを押してGC Statsスタッフに通知してください。大会主催者には通知されません。",
-    "gameFinishedButton": "試合が終了しました",
-    "staffNotified": "GC Statsスタッフに通知しました(大会主催者には通知されていません)。",
-    "previousMatch": "前の試合",
-    "nextMatch": "次の試合",
-    "error": {
-      "unknown": "問題が発生しました。もう一度お試しください。",
-      "network": "接続に問題があります。もう一度お試しください。",
-      "notFound": "この試合は利用できません。",
-      "notAllowed": "あなたはこの試合の参加者ではありません。",
-      "wrongPhase": "この操作は現在利用できません。",
-      "notYourTurn": "あなたの番ではありません。",
-      "wrongStep": "これは想定された操作ではありません。",
-      "mapUnavailable": "このマップは利用できません。",
-      "invalidSide": "無効なサイドです。",
-      "noStep": "拒否はすでに終了しています。",
-      "poolInvalid": "この試合のマッププールは完成していません。",
-      "alreadyNotified": "スタッフにはすでに通知済みです。",
-      "matchCompleted": "この試合はすでに終了しています。",
-      "rateLimited": "リクエストが多すぎます。少し待ってください。",
-      "invalidRequest": "無効なリクエストです。"
-    }
   },
   "game": {
     "switcherLabel": "ゲーム",

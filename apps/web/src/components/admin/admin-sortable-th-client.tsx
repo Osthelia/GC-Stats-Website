@@ -9,7 +9,7 @@
 "use client";
 
 import { ChevronUp, ChevronDown } from "lucide-react";
-import { TableHead } from "@/components/ui/table";
+import { TableHead } from "@osthelia/dashboard-ui/components/table";
 import { cn } from "@/lib/utils";
 
 /**

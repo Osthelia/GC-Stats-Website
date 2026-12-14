@@ -694,6 +694,20 @@
       "when": 1797261985702,
       "tag": "0098_resource_drop_manual_french",
       "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1797261986702,
+      "tag": "0099_drop_about_sections",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1797261987702,
+      "tag": "0100_drop_veto_and_news_languages",
+      "breakpoints": true
     }
   ]
 }

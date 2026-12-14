@@ -10,8 +10,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Link } from "@/i18n/navigation";
+import { Avatar, AvatarFallback, AvatarImage } from "@osthelia/dashboard-ui/components/avatar";
+import { CalendarPlusIcon, ExternalLinkIcon, LogInIcon } from "lucide-react";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { PageHeader, PageHeaderMeta } from "@osthelia/dashboard-ui/components/page-header";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
+import { RoleNameBadge } from "@/components/admin/role-name-badge";
 import { ApiKeysPanel } from "@/components/admin/api-keys-panel";
 import { GAMES } from "@gc-stats/db/game";
 import { UserRolesPanel } from "@/components/admin/user-roles-panel";
@@ -22,7 +26,6 @@ import { UserSanctionsPanel } from "@/components/admin/user-sanctions-panel";
 import { UserReportsPanel } from "@/components/admin/user-reports-panel";
 import { UserOrganizationsPanel } from "@/components/admin/user-organizations-panel";
 import { ForumMessagesPanel } from "@/components/admin/forum-messages-panel";
-import { AdminPagination } from "@/components/admin/admin-pagination";
 import {
   getAdminUserProfile,
   getAdminUserAuthMethods,
@@ -93,42 +96,54 @@ export default async function AdminUserDetailPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <Link href="/admin/users" className="text-sm text-muted-foreground hover:text-foreground">
-          {t("backToList")}
-        </Link>
-        <div className="mt-1 flex items-center gap-3">
-          <Avatar className="h-10 w-10">
+      <PageHeader
+        back={<AdminBackLink href="/admin/users" label={t("backToList")} />}
+        media={
+          <Avatar className="size-16">
             <AvatarImage src={profile.image ?? undefined} alt="" />
-            <AvatarFallback>{(profile.username ?? "?").charAt(0).toUpperCase()}</AvatarFallback>
+            <AvatarFallback className="text-xl">{(profile.username ?? "?").charAt(0).toUpperCase()}</AvatarFallback>
           </Avatar>
-          <div>
-            <h1 className="text-2xl font-semibold">{profile.username ?? t("noUsername")}</h1>
-            {canViewConnections && <p className="text-sm text-muted-foreground">{profile.email ?? "—"}</p>}
-          </div>
-        </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          {t.rich("joinedOn", { date: () => <FormattedDate date={profile.createdAt} dateOptions={{ dateStyle: "medium" }} /> })} ·{" "}
-          {profile.lastLoginAt
-            ? t.rich("lastLoginOn", { date: () => <FormattedDate date={profile.lastLoginAt} dateOptions={{ dateStyle: "medium" }} /> })
-            : t("neverLoggedIn")}
-        </p>
-        {profile.bio && (
-          <p className="mt-2 max-w-2xl text-sm whitespace-pre-line text-muted-foreground">
-            <span className="mr-1 font-medium text-foreground">{t("account.bio")}:</span>
-            {profile.bio}
-          </p>
-        )}
-        {Object.keys(profile.socials).length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
-            {Object.entries(profile.socials).map(([key, url]) => (
-              <a key={key} href={url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground hover:underline">
-                {key}
-              </a>
-            ))}
-          </div>
-        )}
-      </div>
+        }
+        badges={profile.roles.map((role) => (
+          <RoleNameBadge key={role.id} name={role.name} isSuperAdmin={role.isSuperAdmin} />
+        ))}
+        title={profile.username ?? t("noUsername")}
+        subtitle={canViewConnections ? (profile.email ?? "-") : undefined}
+        meta={
+          <>
+            <PageHeaderMeta icon={<CalendarPlusIcon aria-hidden="true" />}>
+              {t.rich("joinedOn", { date: () => <FormattedDate date={profile.createdAt} dateOptions={{ dateStyle: "medium" }} /> })}
+            </PageHeaderMeta>
+            <PageHeaderMeta icon={<LogInIcon aria-hidden="true" />}>
+              {profile.lastLoginAt
+                ? t.rich("lastLoginOn", { date: () => <FormattedDate date={profile.lastLoginAt} dateOptions={{ dateStyle: "medium" }} /> })
+                : t("neverLoggedIn")}
+            </PageHeaderMeta>
+          </>
+        }
+        description={
+          profile.bio ? (
+            <>
+              <span className="mb-1 block text-xs font-semibold tracking-wide text-foreground/70 uppercase">{t("account.bio")}</span>
+              {profile.bio}
+            </>
+          ) : undefined
+        }
+        footer={
+          Object.keys(profile.socials).length > 0 ? (
+            <div className="flex flex-wrap gap-2">
+              {Object.entries(profile.socials).map(([key, url]) => (
+                <Button key={key} variant="outline" size="sm" asChild>
+                  <a href={url} target="_blank" rel="noopener noreferrer">
+                    <ExternalLinkIcon />
+                    <span className="capitalize">{key}</span>
+                  </a>
+                </Button>
+              ))}
+            </div>
+          ) : undefined
+        }
+      />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-6">
@@ -169,14 +184,7 @@ export default async function AdminUserDetailPage({
             canManage={canManageForum}
             canSanction={canIssueSanction}
             sortable={{ pathname: `/admin/users/${profile.id}`, sort: "createdAt", direction: "desc", query: {} }}
-          />
-          <AdminPagination
-            pathname={`/admin/users/${profile.id}`}
-            page={messagesPage}
-            totalPages={messagesTotalPages}
-            total={forumMessages.total}
-            query={{}}
-            label={`${forumMessages.total}`}
+            pagination={{ page: messagesPage, totalPages: messagesTotalPages, total: forumMessages.total }}
           />
         </div>
       )}

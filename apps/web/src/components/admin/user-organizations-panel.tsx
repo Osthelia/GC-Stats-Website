@@ -8,8 +8,8 @@
 
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import type { AdminUserOrganizationRow } from "@/lib/admin-user-detail";
 
 export async function UserOrganizationsPanel({ organizations }: { organizations: AdminUserOrganizationRow[] }) {
@@ -24,12 +24,12 @@ export async function UserOrganizationsPanel({ organizations }: { organizations:
         {organizations.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("empty")}</p>
         ) : (
-          <div className="flex flex-col gap-2">
+          <div className="-mx-2 flex flex-col gap-0.5">
             {organizations.map((org) => (
               <Link
                 key={org.id}
                 href={`/admin/organizations/${org.id}`}
-                className="flex items-center justify-between gap-3 border-b py-2 text-sm last:border-0 hover:bg-muted/50"
+                className="flex items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px"
               >
                 <span className="truncate font-medium">{org.name}</span>
                 <div className="flex shrink-0 items-center gap-1.5">

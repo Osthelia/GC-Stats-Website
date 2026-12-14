@@ -25,14 +25,6 @@ export const financeEntries = pgTable("finance_entries", {
   sourceUrl: text("source_url"),
 });
 
-export const aboutSections = pgTable("about_sections", {
-  id: bigserial("id", { mode: "number" }).primaryKey(),
-  key: text("key").notNull().unique(),
-  title: jsonb("title").notNull(), // i18n {"fr": "...", "en": "..."}
-  content: jsonb("content").notNull(),
-  order: integer("order").notNull().default(0),
-});
-
 export const aboutProjects = pgTable("about_projects", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
   name: text("name").notNull(),

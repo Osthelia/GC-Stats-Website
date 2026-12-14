@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - tournament-stages-panel
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -14,11 +14,11 @@ import { ExternalLinkIcon } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter, Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { StageDialog } from "@/components/admin/stage-dialog";
 import { StagePickemDialog } from "@/components/admin/stage-pickem-dialog";
 import { buildTree, resolveStatuses, subtreeOf, type TreeNode, type TreeRow } from "@osthelia/bracket-engine";
@@ -33,7 +33,7 @@ import { deleteStage, toggleStageActive } from "@/actions/admin-stages";
 import { deleteContainer } from "@/actions/admin-containers";
 import { DragHandle, DropSlot, StructureDnd, useStructureDnd } from "@/components/admin/structure-dnd";
 import { resetContainer } from "@/actions/admin-bracket-editor";
-import { stageContainerStatusBadgeClass, tournamentActiveBadgeClass } from "@/lib/status-colors";
+import { stageContainerStatusBadgeVariant } from "@/lib/status-colors";
 import { usesStageScope } from "@/lib/bracket/config-types";
 import type { AdminStageRow, AdminContainerRow, AdminEntrantRow } from "@/lib/admin-tournament-detail";
 import { useGame } from "@/lib/use-game";
@@ -75,6 +75,7 @@ function ContainerRow({
   const [editingParticipants, setEditingParticipants] = useState(false);
   const [editingContainer, setEditingContainer] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [confirmingReset, setConfirmingReset] = useState(false);
   const [forceDelete, setForceDelete] = useState(false);
   const dnd = useStructureDnd();
 
@@ -106,9 +107,9 @@ function ContainerRow({
   }
 
   function handleReset() {
-    if (!window.confirm(t("resetContainerConfirm", { name: container.name }))) return;
     startTransition(async () => {
       const result = await resetContainer(game, container.id, stage.id);
+      setConfirmingReset(false);
       if (!result.ok) {
         toast.error(t(`error.${result.error}`));
         return;
@@ -129,7 +130,9 @@ function ContainerRow({
           <span className="text-xs text-muted-foreground">
             {t(container.containerType === "bracket" ? "containerTypeBracket" : "containerTypeGroup")}
             {" · "}
-            <Badge className={cn("align-middle", stageContainerStatusBadgeClass(container.status))}>{t(`containerStatus.${container.status}`)}</Badge>
+            <Badge variant={stageContainerStatusBadgeVariant(container.status)} className="align-middle">
+              {t(`containerStatus.${container.status}`)}
+            </Badge>
             {" · "}
             {t("matchCount", { count: container.matchCount })}
           </span>
@@ -138,8 +141,8 @@ function ContainerRow({
 
       <div className="flex items-center gap-2">
         {!isGroup && (
-          <Button variant="outline" size="sm" render={<Link href={`/admin/tournaments/${tournamentId}/stages/${stage.id}/editor`} />}>
-            {t("openEditorButton")}
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/admin/tournaments/${tournamentId}/stages/${stage.id}/editor`}>{t("openEditorButton")}</Link>
           </Button>
         )}
         {isGroup && (
@@ -164,7 +167,7 @@ function ContainerRow({
           {t("editContainerButton")}
         </Button>
         {container.matchCount > 0 && (
-          <Button variant="outline" size="sm" disabled={isPending} onClick={handleReset}>
+          <Button variant="outline" size="sm" disabled={isPending} onClick={() => setConfirmingReset(true)}>
             {t("resetContainerButton")}
           </Button>
         )}
@@ -195,7 +198,18 @@ function ContainerRow({
       )}
       {isGroup && <BulkGroupMatchesDialog stageId={stage.id} container={container} entrants={entrants} open={bulkAdding} onOpenChange={setBulkAdding} />}
       <ContainerDialog stageId={stage.id} container={container} sets={sets} open={editingContainer} onOpenChange={setEditingContainer} />
-      <ConfirmDialog
+      <AdminConfirmDialog
+        open={confirmingReset}
+        onOpenChange={setConfirmingReset}
+        title={t("resetContainerButton")}
+        description={t("resetContainerConfirm", { name: container.name })}
+        confirmLabel={t("resetContainerButton")}
+        cancelLabel={t("cancel")}
+        onConfirm={handleReset}
+        pending={isPending}
+        destructive
+      />
+      <AdminConfirmDialog
         open={confirmingDelete}
         onOpenChange={setConfirmingDelete}
         title={t("deleteContainerTitle")}
@@ -203,7 +217,8 @@ function ContainerRow({
         confirmLabel={t("deleteContainerButton")}
         cancelLabel={t("cancel")}
         onConfirm={handleDelete}
-        isPending={isPending}
+        pending={isPending}
+        destructive
       >
         {container.playedMatchCount > 0 && (
           <div className="flex flex-col gap-2 rounded-md border border-destructive/40 bg-destructive/5 p-3">
@@ -214,7 +229,7 @@ function ContainerRow({
             </label>
           </div>
         )}
-      </ConfirmDialog>
+      </AdminConfirmDialog>
     </div>
   );
 }
@@ -316,16 +331,20 @@ export function TournamentStagesPanel({
   const [pickemStage, setPickemStage] = useState<AdminStageRow | null>(null);
   const [addingContainerToStage, setAddingContainerToStage] = useState<number | null>(null);
   const [addingSetToStage, setAddingSetToStage] = useState<number | null>(null);
+  const [deletingStage, setDeletingStage] = useState<AdminStageRow | null>(null);
+  const [togglingStage, setTogglingStage] = useState<AdminStageRow | null>(null);
   const [isPending, startTransition] = useTransition();
 
   // Sets a container of the stage can be put in, labelled with the sets above them
   const setOptionsOf = (stage: AdminStageRow): SetOption[] =>
     stage.containers.filter((c) => c.containerType === "set").map((c) => ({ id: c.id, label: [c.setPath, c.name].filter(Boolean).join(" - ") }));
 
-  function handleDeleteStage(stage: AdminStageRow) {
-    if (!window.confirm(t("deleteConfirm", { name: stage.name }))) return;
+  function handleDeleteStage() {
+    if (!deletingStage) return;
+    const stage = deletingStage;
     startTransition(async () => {
       const result = await deleteStage(game, stage.id, tournamentId);
+      setDeletingStage(null);
       if (!result.ok) {
         toast.error(t(`error.${result.error}`));
         return;
@@ -335,10 +354,12 @@ export function TournamentStagesPanel({
     });
   }
 
-  function handleToggleActive(stage: AdminStageRow) {
-    if (!window.confirm(stage.active ? t("deactivateConfirm") : t("activateConfirm"))) return;
+  function handleToggleActive() {
+    if (!togglingStage) return;
+    const stage = togglingStage;
     startTransition(async () => {
       const result = await toggleStageActive(game, stage.id);
+      setTogglingStage(null);
       if (!result.ok) return;
       router.refresh();
       toast.success(result.active ? t("activateSuccess") : t("deactivateSuccess"));
@@ -346,80 +367,75 @@ export function TournamentStagesPanel({
   }
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-semibold">{t("heading")}</h2>
         {canManage && <Button onClick={() => setAddingStage(true)}>{t("addButton")}</Button>}
       </div>
 
-      {stages.length === 0 && <p className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">{t("empty")}</p>}
+      {stages.length === 0 && <p className="rounded-2xl border border-dashed p-6 text-center text-sm text-muted-foreground">{t("empty")}</p>}
 
-      <div className="flex flex-col gap-4">
-        {stages.map((stage) => (
-          <Card key={stage.id}>
-            <CardHeader className="flex-row items-center justify-between space-y-0">
-              <CardTitle className="flex items-center gap-2 text-base">
-                {stage.name}
-                <Badge className={stageContainerStatusBadgeClass(stage.status)}>{t(`stageStatus.${stage.status}`)}</Badge>
-                {stage.liquipediaLink && (
-                  <a
-                    href={stage.liquipediaLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={t("fieldLiquipedia")}
-                    className="text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <ExternalLinkIcon className="size-3.5" />
-                  </a>
-                )}
-                {canManage ? (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className={cn("h-6 px-2 text-xs hover:opacity-80", tournamentActiveBadgeClass(stage.active))}
-                    disabled={isPending}
-                    onClick={() => handleToggleActive(stage)}
-                  >
-                    {t(stage.active ? "activateButton" : "deactivateButton")}
-                  </Button>
-                ) : (
-                  <Badge className={tournamentActiveBadgeClass(stage.active)}>{t(stage.active ? "activateButton" : "deactivateButton")}</Badge>
-                )}
-              </CardTitle>
-              {canManage && (
-                <div className="flex gap-2">
-                  <Button variant="outline" size="sm" onClick={() => setAddingSetToStage(stage.id)}>
-                    {t("addSetButton")}
-                  </Button>
-                  <Button variant="outline" size="sm" onClick={() => setAddingContainerToStage(stage.id)}>
-                    {t("addContainerButton")}
-                  </Button>
-                  <Button variant="outline" size="sm" onClick={() => setPickemStage(stage)}>
-                    {t(stage.pickemEnabled ? "pickem.buttonEnabled" : "pickem.buttonDisabled")}
-                  </Button>
-                  <Button variant="outline" size="sm" onClick={() => setEditingStage(stage)}>
-                    {t("editButton")}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={isPending}
-                    onClick={() => handleDeleteStage(stage)}
-                    className="text-destructive hover:text-destructive"
-                  >
-                    {t("deleteButton")}
-                  </Button>
-                </div>
+      {stages.map((stage) => (
+        <AdminSectionCard
+          key={stage.id}
+          title={
+            <span className="flex flex-wrap items-center gap-2">
+              {stage.name}
+              <Badge variant={stageContainerStatusBadgeVariant(stage.status)}>{t(`stageStatus.${stage.status}`)}</Badge>
+              {stage.liquipediaLink && (
+                <a
+                  href={stage.liquipediaLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={t("fieldLiquipedia")}
+                  className="text-muted-foreground transition-colors hover:text-foreground active:translate-y-px"
+                >
+                  <ExternalLinkIcon className="size-3.5" />
+                </a>
               )}
-            </CardHeader>
-            <CardContent className="flex flex-col gap-2">
-              {stage.containers.length === 0 && <p className="text-sm text-muted-foreground">{t("noContainers")}</p>}
-              <StageContainers stage={stage} tournamentId={tournamentId} entrants={entrants} sets={setOptionsOf(stage)} canManage={canManage} />
-              {canManage && stage.containers.length > 1 && <p className="text-xs text-muted-foreground">{t("dndHint")}</p>}
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+              {canManage ? (
+                <Button variant="outline" size="xs" disabled={isPending} onClick={() => setTogglingStage(stage)}>
+                  {t(stage.active ? "activateButton" : "deactivateButton")}
+                </Button>
+              ) : (
+                <Badge variant={stage.active ? "success" : "secondary"}>{t(stage.active ? "activateButton" : "deactivateButton")}</Badge>
+              )}
+            </span>
+          }
+          actions={
+            canManage ? (
+              <div className="flex flex-wrap justify-end gap-2">
+                <Button variant="outline" size="sm" onClick={() => setAddingSetToStage(stage.id)}>
+                  {t("addSetButton")}
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => setAddingContainerToStage(stage.id)}>
+                  {t("addContainerButton")}
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => setPickemStage(stage)}>
+                  {t(stage.pickemEnabled ? "pickem.buttonEnabled" : "pickem.buttonDisabled")}
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => setEditingStage(stage)}>
+                  {t("editButton")}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={isPending}
+                  onClick={() => setDeletingStage(stage)}
+                  className="text-destructive hover:text-destructive"
+                >
+                  {t("deleteButton")}
+                </Button>
+              </div>
+            ) : undefined
+          }
+          contentClassName="flex flex-col gap-2"
+        >
+          {stage.containers.length === 0 && <p className="text-sm text-muted-foreground">{t("noContainers")}</p>}
+          <StageContainers stage={stage} tournamentId={tournamentId} entrants={entrants} sets={setOptionsOf(stage)} canManage={canManage} />
+          {canManage && stage.containers.length > 1 && <p className="text-xs text-muted-foreground">{t("dndHint")}</p>}
+        </AdminSectionCard>
+      ))}
 
       <StageDialog tournamentId={tournamentId} stage={null} nextSequenceOrder={stages.length + 1} open={addingStage} onOpenChange={setAddingStage} />
       <StageDialog
@@ -446,6 +462,27 @@ export function TournamentStagesPanel({
           onOpenChange={(open) => !open && setAddingSetToStage(null)}
         />
       )}
+      <AdminConfirmDialog
+        open={deletingStage !== null}
+        onOpenChange={(open) => !open && setDeletingStage(null)}
+        title={t("deleteButton")}
+        description={deletingStage ? t("deleteConfirm", { name: deletingStage.name }) : undefined}
+        confirmLabel={t("deleteButton")}
+        cancelLabel={t("cancel")}
+        onConfirm={handleDeleteStage}
+        pending={isPending}
+        destructive
+      />
+      <AdminConfirmDialog
+        open={togglingStage !== null}
+        onOpenChange={(open) => !open && setTogglingStage(null)}
+        title={togglingStage?.name ?? ""}
+        description={togglingStage ? t(togglingStage.active ? "deactivateConfirm" : "activateConfirm") : undefined}
+        confirmLabel={t("confirm")}
+        cancelLabel={t("cancel")}
+        onConfirm={handleToggleActive}
+        pending={isPending}
+      />
     </div>
   );
 }

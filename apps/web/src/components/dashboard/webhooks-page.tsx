@@ -11,8 +11,9 @@
 
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card, CardContent } from "@osthelia/dashboard-ui/components/card";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { WebhooksPanel } from "@/components/dashboard/webhooks-panel";
 import { WebhookKeySelect } from "@/components/dashboard/webhook-key-select";
 import { listRecentWebhookDeliveries, listWebhookEndpoints, listWebhookRegions } from "@/lib/webhooks/endpoints";
@@ -44,20 +45,19 @@ export async function DashboardWebhooksPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-2xl font-semibold">{t("pageTitle")}</h1>
-          <p className="text-sm text-muted-foreground">{t("pageSubtitle")}</p>
-        </div>
-        {selected && <WebhookKeySelect keys={partnerKeys} selectedId={selected.id} basePath={basePath} label={t("keySwitcher")} />}
-      </div>
+      <PageHeader
+        variant="plain"
+        title={t("pageTitle")}
+        subtitle={t("pageSubtitle")}
+        actions={selected && <WebhookKeySelect keys={partnerKeys} selectedId={selected.id} basePath={basePath} label={t("keySwitcher")} />}
+      />
 
       {!selected ? (
         <Card>
           <CardContent className="flex flex-col items-start gap-3">
             <p className="text-sm text-muted-foreground">{t("noPartnerKey")}</p>
-            <Button variant="outline" size="sm" render={<Link href="/developers-doc" />}>
-              {t("requestPartnerKey")}
+            <Button variant="outline" size="sm" asChild>
+              <Link href="/developers-doc">{t("requestPartnerKey")}</Link>
             </Button>
           </CardContent>
         </Card>

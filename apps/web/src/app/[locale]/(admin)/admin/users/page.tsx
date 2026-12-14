@@ -9,10 +9,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
 import { listAdminUsers, listGlobalRoles, USERS_PAGE_SIZE, type AdminUserSort, type SortDirection } from "@/lib/admin-users";
 import { UsersTable } from "@/components/admin/users-table";
-import { AdminPagination } from "@/components/admin/admin-pagination";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
 
@@ -46,23 +44,9 @@ export default async function AdminUsersPage({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
-
-      <AdminSearchSortBar
-        searchPlaceholder={t("searchPlaceholder")}
-        searchSubmitLabel={t("searchSubmit")}
-        searchValue={search}
-        sort={sort}
-        direction={direction}
-        activeWithinValue=""
-        activeWithinLabel=""
-        activeWithinOptions={[]}
-        statusValue=""
-        statusLabel=""
-        statusOptions={[]}
-      />
 
       <UsersTable
         users={rows}
@@ -70,9 +54,9 @@ export default async function AdminUsersPage({
         canManageRoles={access.isSuperAdmin}
         canViewConnections={hasAccess(access, PERMISSIONS.usersViewConnections)}
         sortable={{ pathname: "/admin/users", sort, direction, query: { q: search, sort, direction } }}
+        pagination={{ page, totalPages, total }}
+        search={{ placeholder: t("searchPlaceholder"), value: search }}
       />
-
-      <AdminPagination pathname="/admin/users" page={page} totalPages={totalPages} total={total} query={{ q: search, sort, direction }} label={`${total}`} />
     </div>
   );
 }

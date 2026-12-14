@@ -13,8 +13,27 @@ import { ImageOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Small square logo/photo with a fallback tile, shared by any admin list widget showing a team/player thumbnail. */
-export function AdminEntityLogo({ src, alt, sizeClassName = "size-6" }: { src: string | null; alt: string; sizeClassName?: string }) {
+export function AdminEntityLogo({
+  src,
+  alt,
+  sizeClassName = "size-6",
+  initial,
+}: {
+  src: string | null;
+  alt: string;
+  sizeClassName?: string;
+  /** Name the fallback tile takes its letter from (a player without photo), instead of the generic icon. */
+  initial?: string;
+}) {
   const [failed, setFailed] = useState(false);
+
+  if ((!src || failed) && initial) {
+    return (
+      <div className={cn("flex shrink-0 items-center justify-center rounded-xl border bg-muted font-black text-muted-foreground", sizeClassName)}>
+        {initial.trim().charAt(0).toUpperCase() || "?"}
+      </div>
+    );
+  }
 
   if (!src || failed) {
     return (

@@ -12,9 +12,8 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { assignEntrantsToContainer } from "@/actions/admin-containers";
 import type { AdminEntrantRow } from "@/lib/admin-tournament-detail";
 import { cn } from "@/lib/utils";
@@ -70,41 +69,38 @@ export function AssignEntrantsDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("assignEntrantsTitle")}</DialogTitle>
-          <DialogDescription>{t("assignEntrantsDescription")}</DialogDescription>
-        </DialogHeader>
-
-        <div className="flex max-h-80 flex-col gap-1 overflow-y-auto py-2">
-          {entrants.length === 0 && <p className="text-sm text-muted-foreground">{t("assignEntrantsEmpty")}</p>}
-          {entrants.map((entrant) => {
-            const otherGroup = assignedElsewhere[entrant.id];
-            const locked = alreadyAssignedIds.includes(entrant.id) || otherGroup !== undefined;
-            return (
-              <label
-                key={entrant.id}
-                className={cn("flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent", otherGroup !== undefined && "opacity-50")}
-              >
-                <Checkbox checked={selected.has(entrant.id)} disabled={locked} onCheckedChange={() => toggle(entrant.id)} />
-                <span className="flex-1 truncate">{entrant.displayName}</span>
-                {otherGroup !== undefined && <span className="text-xs text-muted-foreground">{t("assignEntrantsInGroup", { name: otherGroup })}</span>}
-                <span className="text-xs text-muted-foreground">{entrant.seed !== null ? `#${entrant.seed}` : ""}</span>
-              </label>
-            );
-          })}
-        </div>
-
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSubmit} disabled={isPending}>
-            {isPending ? t("saving") : t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("assignEntrantsTitle")}
+      description={t("assignEntrantsDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+    >
+      <div className="flex max-h-80 flex-col gap-1 overflow-y-auto">
+        {entrants.length === 0 && <p className="text-sm text-muted-foreground">{t("assignEntrantsEmpty")}</p>}
+        {entrants.map((entrant) => {
+          const otherGroup = assignedElsewhere[entrant.id];
+          const locked = alreadyAssignedIds.includes(entrant.id) || otherGroup !== undefined;
+          return (
+            <label
+              key={entrant.id}
+              className={cn(
+                "flex shrink-0 items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-accent",
+                !locked && "cursor-pointer active:bg-accent/70",
+                otherGroup !== undefined && "opacity-50",
+              )}
+            >
+              <Checkbox checked={selected.has(entrant.id)} disabled={locked} onCheckedChange={() => toggle(entrant.id)} />
+              <span className="flex-1 truncate">{entrant.displayName}</span>
+              {otherGroup !== undefined && <span className="text-xs text-muted-foreground">{t("assignEntrantsInGroup", { name: otherGroup })}</span>}
+              <span className="text-xs text-muted-foreground">{entrant.seed !== null ? `#${entrant.seed}` : ""}</span>
+            </label>
+          );
+        })}
+      </div>
+    </AdminFormDialog>
   );
 }

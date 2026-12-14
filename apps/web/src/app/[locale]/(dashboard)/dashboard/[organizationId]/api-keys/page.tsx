@@ -18,8 +18,9 @@ import { parseEntityId } from "@/lib/entity-id";
 import type { AppLocale } from "@/i18n/routing";
 import { ApiKeysPanel } from "@/components/dashboard/api-keys-panel";
 import { regenerateOrganizationApiKey } from "@/actions/dashboard-api-keys";
-import { DashboardStatCard } from "@/components/dashboard/dashboard-stat-card";
-import { DashboardInfoBar } from "@/components/dashboard/dashboard-info-bar";
+import { StatCard } from "@osthelia/dashboard-ui/components/card";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -41,10 +42,7 @@ export default async function DashboardOrganizationApiKeysPage({ params }: { par
     if (!organization) notFound();
     return (
       <div className="flex flex-col gap-6">
-        <div>
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-        </div>
+        <PageHeader variant="plain" title={t("title")} subtitle={t("subtitle")} />
         <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{t("readOnlyHint")}</p>
       </div>
     );
@@ -55,24 +53,28 @@ export default async function DashboardOrganizationApiKeysPage({ params }: { par
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
+      <PageHeader
+        variant="plain"
+        title={
+          <span className="flex items-center gap-2">
+            {t("title")}
+            <AdminInfoHint>{t("createHint")}</AdminInfoHint>
+          </span>
+        }
+        subtitle={t("subtitle")}
+      />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <DashboardStatCard label={t("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} color="sky" />
-        <DashboardStatCard label={t("overviewRequests")} value={overview.requestsThisMonth} icon={Send} color="violet" />
-        <DashboardStatCard label={t("overviewAvgResponse")} value={t("msValue", { value: overview.avgResponseMs })} icon={Timer} color="amber" />
-        <DashboardStatCard
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard label={t("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} tone="info" />
+        <StatCard label={t("overviewRequests")} value={overview.requestsThisMonth} icon={Send} tone="primary" />
+        <StatCard label={t("overviewAvgResponse")} value={t("msValue", { value: overview.avgResponseMs })} icon={Timer} tone="warning" />
+        <StatCard
           label={t("overviewErrorRate")}
           value={`${overview.errorRatePercent}%`}
           icon={AlertTriangle}
-          color={overview.errorRatePercent > 0 ? "destructive" : "emerald"}
+          tone={overview.errorRatePercent > 0 ? "destructive" : "success"}
         />
       </div>
-
-      <DashboardInfoBar>{t("createHint")}</DashboardInfoBar>
 
       <ApiKeysPanel keys={keys} canManage={canManage} statsBasePath={`/dashboard/${id}/api-keys`} onRegenerate={regenerateOrganizationApiKey.bind(null, id)} />
     </div>

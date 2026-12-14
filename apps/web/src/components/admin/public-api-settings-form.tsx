@@ -13,10 +13,12 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { KeyRound, ListIcon } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { FormField } from "@/components/admin/form-field";
+import { Button, buttonVariants } from "@osthelia/dashboard-ui/components/button";
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
 import { SwitchRow } from "@/components/admin/switch-row";
 import { updatePublicApiSettings, type PublicApiSettingsFieldErrors } from "@/actions/admin-settings";
 import { PUBLIC_API_LIMIT_BOUNDS, type PublicApiConfig } from "@/lib/public-api/config-shared";
@@ -77,6 +79,7 @@ export function PublicApiSettingsForm({ initialConfig, canManage }: { initialCon
           <CardTitle className="flex items-center gap-2">
             <KeyRound className="size-4" />
             {t("publicApi.title")}
+            <AdminInfoHint>{t("publicApi.propagationHint")}</AdminInfoHint>
           </CardTitle>
           <CardDescription>{t("publicApi.description")}</CardDescription>
           <CardAction>
@@ -98,7 +101,7 @@ export function PublicApiSettingsForm({ initialConfig, canManage }: { initialCon
             error={err("enabled")}
           />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormField
+            <AdminField
               label={t("publicApi.ratePerSecond")}
               htmlFor="papi-rate"
               required
@@ -116,8 +119,8 @@ export function PublicApiSettingsForm({ initialConfig, canManage }: { initialCon
                 disabled={disabled}
                 aria-invalid={!!fieldErrors.ratePerSecond}
               />
-            </FormField>
-            <FormField
+            </AdminField>
+            <AdminField
               label={t("publicApi.maxKeysPerUser")}
               htmlFor="papi-max-keys"
               required
@@ -135,14 +138,14 @@ export function PublicApiSettingsForm({ initialConfig, canManage }: { initialCon
                 disabled={disabled}
                 aria-invalid={!!fieldErrors.maxKeysPerUser}
               />
-            </FormField>
+            </AdminField>
           </div>
-          <p className="text-xs text-muted-foreground">{t("publicApi.propagationHint")}</p>
         </CardContent>
 
         {canManage && (
           <CardFooter className="justify-end border-t py-3">
             <Button type="submit" disabled={isPending}>
+              {isPending && <Spinner />}
               {isPending ? t("saving") : t("save")}
             </Button>
           </CardFooter>

@@ -8,41 +8,46 @@
 
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useRouter } from "@/i18n/navigation";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@osthelia/dashboard-ui/components/alert-dialog";
 import { ActiveStatusBadge } from "@/components/admin/active-status-badge";
 import { adminDisableTwoFactor, adminRevokeUserSessions } from "@/actions/admin-user-detail";
 import type { AdminUserAuthMethods } from "@/lib/admin-user-detail";
 
 export function UserAuthMethodsPanel({ userId, methods, canManage }: { userId: string; methods: AdminUserAuthMethods; canManage: boolean }) {
   const t = useTranslations("admin.users.authMethods");
+  const router = useRouter();
+  const tUsers = useTranslations("admin.users");
   const [isPending, startTransition] = useTransition();
+  const [confirming, setConfirming] = useState<"twoFactor" | "sessions" | null>(null);
 
-  function handleDisableTwoFactor() {
-    if (!window.confirm(t("disableTwoFactorConfirm"))) return;
+  function handleConfirm() {
+    const action = confirming;
+    if (!action) return;
     startTransition(async () => {
-      const result = await adminDisableTwoFactor(userId);
+      const result = action === "twoFactor" ? await adminDisableTwoFactor(userId) : await adminRevokeUserSessions(userId);
+      setConfirming(null);
       if (!result.ok) {
         toast.error(t(`error.${result.error}`));
         return;
       }
-      toast.success(t("disableTwoFactorSuccess"));
-    });
-  }
-
-  function handleRevokeSessions() {
-    if (!window.confirm(t("revokeSessionsConfirm"))) return;
-    startTransition(async () => {
-      const result = await adminRevokeUserSessions(userId);
-      if (!result.ok) {
-        toast.error(t(`error.${result.error}`));
-        return;
-      }
-      toast.success(t("revokeSessionsSuccess"));
+      router.refresh();
+      toast.success(t(action === "twoFactor" ? "disableTwoFactorSuccess" : "revokeSessionsSuccess"));
     });
   }
 
@@ -62,7 +67,7 @@ export function UserAuthMethodsPanel({ userId, methods, canManage }: { userId: s
           <div className="flex items-center gap-2">
             <ActiveStatusBadge active={methods.twoFactorEnabled} activeLabel={t("enabled")} inactiveLabel={t("disabled")} />
             {canManage && methods.twoFactorEnabled && (
-              <Button variant="outline" size="sm" disabled={isPending} onClick={handleDisableTwoFactor}>
+              <Button variant="outline" size="sm" disabled={isPending} onClick={() => setConfirming("twoFactor")}>
                 {t("disableTwoFactorButton")}
               </Button>
             )}
@@ -94,13 +99,34 @@ export function UserAuthMethodsPanel({ userId, methods, canManage }: { userId: s
           <div className="flex items-center gap-2">
             <span>{methods.activeSessionCount}</span>
             {canManage && methods.activeSessionCount > 0 && (
-              <Button variant="outline" size="sm" disabled={isPending} onClick={handleRevokeSessions}>
+              <Button variant="outline" size="sm" disabled={isPending} onClick={() => setConfirming("sessions")}>
                 {t("revokeSessionsButton")}
               </Button>
             )}
           </div>
         </div>
       </CardContent>
+
+      <AlertDialog open={confirming !== null} onOpenChange={(open) => !open && !isPending && setConfirming(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{confirming === "twoFactor" ? t("disableTwoFactorButton") : t("revokeSessionsButton")}</AlertDialogTitle>
+            <AlertDialogDescription>{confirming === "twoFactor" ? t("disableTwoFactorConfirm") : t("revokeSessionsConfirm")}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isPending}>{tUsers("cancel")}</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={isPending}
+              onClick={(e) => {
+                e.preventDefault();
+                handleConfirm();
+              }}
+            >
+              {confirming === "twoFactor" ? t("disableTwoFactorButton") : t("revokeSessionsButton")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }

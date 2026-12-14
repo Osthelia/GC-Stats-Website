@@ -12,10 +12,11 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { updateMapPlayerStats, type MapPlayerStatInput, type MapPlayerStatFieldErrors } from "@/actions/admin-matches";
 import { VALORANT_AGENTS } from "@/lib/valorant-agents";
 import type { AdminRosterMember, AdminMapPlayerStatRow, AdminPreviousLineupPlayer } from "@/lib/admin-matches";
@@ -109,7 +110,8 @@ function TeamScoreboardTable({
   for (const row of rows) {
     if (row.handle && !(row.personId in rosterItems)) rosterItems[row.personId] = row.handle;
   }
-  const agentItems: Record<string, string> = Object.fromEntries(VALORANT_AGENTS.map((a) => [a, a]));
+  const rosterOptions = Object.entries(rosterItems).map(([value, label]) => ({ value, label }));
+  const agentOptions = VALORANT_AGENTS.map((a) => ({ value: a, label: a }));
 
   function updateRow(key: string, patch: Partial<ScoreboardRow>) {
     onChange(rows.map((r) => (r.key === key ? { ...r, ...patch } : r)));
@@ -140,21 +142,19 @@ function TeamScoreboardTable({
         {rows.map((row, index) => {
           const prefix = `${side}-${index}`;
           return (
-            <div key={row.key} className="flex flex-wrap items-end gap-2 rounded-md border p-2">
-              <div className="flex w-40 flex-col gap-1">
+            <div key={row.key} className="flex flex-wrap items-end gap-2 rounded-xl border border-border/60 bg-muted/20 p-2">
+              <div className="flex w-44 flex-col gap-1">
                 <span className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t("columnPlayer")}</span>
-                <Select items={rosterItems} value={row.personId} onValueChange={(v) => v && updateRow(row.key, { personId: v })}>
-                  <SelectTrigger className="w-full" disabled={!canManage} aria-invalid={!!fieldErrors[`${prefix}-personId`]}>
-                    <SelectValue placeholder={t("selectPlayerPlaceholder")} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {roster.map((p) => (
-                      <SelectItem key={p.id} value={String(p.id)}>
-                        {p.handle}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <AdminSelectField
+                  aria-label={t("columnPlayer")}
+                  className="w-full"
+                  value={row.personId}
+                  options={rosterOptions}
+                  onValueChange={(v) => updateRow(row.key, { personId: v })}
+                  disabled={!canManage}
+                  invalid={!!fieldErrors[`${prefix}-personId`]}
+                  labels={{ placeholder: t("selectPlayerPlaceholder") }}
+                />
                 {fieldErr(`${prefix}-personId`) && (
                   <p role="alert" className="text-xs text-destructive">
                     {fieldErr(`${prefix}-personId`)}
@@ -162,20 +162,17 @@ function TeamScoreboardTable({
                 )}
               </div>
 
-              <div className="flex w-28 flex-col gap-1">
+              <div className="flex w-36 flex-col gap-1">
                 <span className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t("columnAgent")}</span>
-                <Select items={agentItems} value={row.agentName} onValueChange={(v) => v && updateRow(row.key, { agentName: v })}>
-                  <SelectTrigger className="w-full" disabled={!canManage} aria-invalid={!!fieldErrors[`${prefix}-agentName`]}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {VALORANT_AGENTS.map((a) => (
-                      <SelectItem key={a} value={a}>
-                        {a}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <AdminSelectField
+                  aria-label={t("columnAgent")}
+                  className="w-full"
+                  value={row.agentName}
+                  options={agentOptions}
+                  onValueChange={(v) => updateRow(row.key, { agentName: v })}
+                  disabled={!canManage}
+                  invalid={!!fieldErrors[`${prefix}-agentName`]}
+                />
                 {fieldErr(`${prefix}-agentName`) && (
                   <p role="alert" className="text-xs text-destructive">
                     {fieldErr(`${prefix}-agentName`)}
@@ -272,12 +269,13 @@ export function MapScoreboardForm({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-sm tracking-wide text-muted-foreground uppercase">{t("manualScoreboardHeading")}</CardTitle>
-        <CardDescription>{t("manualScoreboardDescription")}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-6">
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        handleSave();
+      }}
+    >
+      <AdminSectionCard title={t("manualScoreboardHeading")} description={t("manualScoreboardDescription")} contentClassName="flex flex-col gap-6">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <TeamScoreboardTable
             teamName={entrantAName}
@@ -300,11 +298,12 @@ export function MapScoreboardForm({
         </div>
 
         {canManage && (
-          <Button className="self-start" disabled={isPending} onClick={handleSave}>
+          <Button type="submit" className="self-start" disabled={isPending}>
+            {isPending && <Spinner />}
             {isPending ? t("saving") : t("saveScoreboard")}
           </Button>
         )}
-      </CardContent>
-    </Card>
+      </AdminSectionCard>
+    </form>
   );
 }

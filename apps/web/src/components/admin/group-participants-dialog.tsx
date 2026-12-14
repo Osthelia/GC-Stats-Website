@@ -12,9 +12,8 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { setContainerParticipants } from "@/actions/admin-containers";
 import type { AdminContainerRow, AdminEntrantRow } from "@/lib/admin-tournament-detail";
 import { useGame } from "@/lib/use-game";
@@ -70,41 +69,34 @@ export function GroupParticipantsDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("participantsTitle", { name: container.name })}</DialogTitle>
-          <DialogDescription>{t("participantsDescription")}</DialogDescription>
-        </DialogHeader>
-
-        <div className="flex max-h-[60vh] flex-col gap-1 overflow-y-auto py-2">
-          {entrants.length === 0 && <p className="text-sm text-muted-foreground">{t("participantsEmpty")}</p>}
-          {entrants.map((e) => (
-            <label
-              key={e.id}
-              className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted active:bg-muted/70"
-            >
-              <Checkbox checked={selected.has(e.id)} onCheckedChange={(checked) => toggle(e.id, checked === true)} />
-              {e.displayName}
-            </label>
-          ))}
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
-        </div>
-
-        <DialogFooter>
-          <span className="mr-auto self-center text-xs text-muted-foreground">{t("participantsCount", { count: selected.size })}</span>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSubmit} disabled={isPending}>
-            {isPending ? t("saving") : t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("participantsTitle", { name: container.name })}
+      description={t("participantsDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+      footerExtra={<span className="text-xs text-muted-foreground">{t("participantsCount", { count: selected.size })}</span>}
+    >
+      <div className="flex max-h-[60vh] flex-col gap-1 overflow-y-auto">
+        {entrants.length === 0 && <p className="text-sm text-muted-foreground">{t("participantsEmpty")}</p>}
+        {entrants.map((e) => (
+          <label
+            key={e.id}
+            className="flex shrink-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted active:bg-muted/70"
+          >
+            <Checkbox checked={selected.has(e.id)} onCheckedChange={(checked) => toggle(e.id, checked === true)} />
+            {e.displayName}
+          </label>
+        ))}
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+      </div>
+    </AdminFormDialog>
   );
 }

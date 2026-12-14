@@ -20,7 +20,9 @@ export const PUBLIC_GAME_SEGMENTS = ["team", "player", "tournaments", "match", "
 const PUBLIC_RE = new RegExp(String.raw`^/(${PUBLIC_GAME_SEGMENTS.join("|")})${END}`);
 const USER_NEWS_RE = new RegExp(String.raw`^/user/([^/?#]+)/news${END}`);
 // Admin content sections, under /admin/{game}/...
-const ADMIN_RE = new RegExp(String.raw`^/admin/(teams|players|tournaments|organizations|change-requests|point-types|resources)${END}`);
+const ADMIN_RE = new RegExp(
+  String.raw`^/admin/(teams|players|tournaments|organizations|change-requests|point-types|resources|roster-watch|team-requests)${END}`,
+);
 // The admin dashboard itself, /admin/{game} (its pagination and tab links keep their query).
 const ADMIN_DASHBOARD_RE = /^\/admin(?=[?#]|$)/;
 // Dashboard sections that depend on the game, under /dashboard/{organizationId}/{game}/...

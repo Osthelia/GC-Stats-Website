@@ -11,9 +11,9 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
 import { RoleNameBadge } from "@/components/admin/role-name-badge";
 import { updateUserGlobalRoles } from "@/actions/admin-users";
 import type { AdminUserRole } from "@/lib/admin-users";

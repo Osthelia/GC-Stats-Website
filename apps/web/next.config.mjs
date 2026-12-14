@@ -18,7 +18,7 @@ const nextConfig = {
   // @gc-stats/db and @gc-stats/storage ship raw .ts source (no build step) —
   // Next.js otherwise skips transpiling anything resolved from
   // node_modules/workspace symlinks.
-  transpilePackages: ["@gc-stats/db", "@gc-stats/storage"],
+  transpilePackages: ["@gc-stats/db", "@gc-stats/storage", "@osthelia/dashboard-ui"],
   // sharp ships native (.node) bindings — must stay a real require() on the
   // server, not get pulled into a webpack/turbopack bundle.
   serverExternalPackages: ["sharp", "satori"],

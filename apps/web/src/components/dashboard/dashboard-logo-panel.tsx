@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - dashboard-logo-panel
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -12,16 +12,18 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Trash2Icon, UploadIcon } from "lucide-react";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import { ImageUploadField } from "@/components/forms/image-upload-field";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FormField } from "@/components/admin/form-field";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { uploadDashboardOrganizationLogo, deleteDashboardOrganizationLogo } from "@/actions/dashboard-organizations";
 import type { AdminLogoEntry } from "@/lib/admin-logos";
+
 const NO_THEME = "__none__";
 
 /**
@@ -101,70 +103,50 @@ export function DashboardLogoPanel({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("logoTitle")}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="flex flex-wrap gap-5">
-          <div className="flex items-center gap-3">
-            <OrgLogoTile name={displayName} logoUrl={light?.thumbnailUrl ?? null} className="size-14 rounded-lg border bg-white text-lg" />
-            <div className="flex flex-col gap-1">
-              <span className="text-xs font-medium text-muted-foreground">{t("logoLightLabel")}</span>
-              {canEdit && lightEntry && (
+    <AdminSectionCard title={t("logoTitle")} contentClassName="flex flex-col gap-4">
+      <div className="flex flex-wrap gap-6">
+        {[
+          { key: "light", label: t("logoLightLabel"), shown: light, own: lightEntry, tile: "bg-white" },
+          { key: "dark", label: t("logoDarkLabel"), shown: dark, own: darkEntry, tile: "bg-neutral-900" },
+        ].map(({ key, label, shown, own, tile }) => (
+          <div key={key} className="flex items-center gap-3">
+            <OrgLogoTile name={displayName} logoUrl={shown?.thumbnailUrl ?? null} className={`size-14 rounded-xl border border-border/60 text-lg ${tile}`} />
+            <div className="flex flex-col items-start gap-1">
+              <span className="text-xs font-medium text-muted-foreground">{label}</span>
+              {canEdit && own && (
                 <Button
                   variant="ghost"
-                  size="sm"
+                  size="xs"
                   disabled={isPending}
-                  onClick={() => setRemoveConfirm(lightEntry)}
-                  className="h-auto justify-start p-0 text-xs text-destructive hover:text-destructive"
+                  onClick={() => setRemoveConfirm(own)}
+                  className="text-destructive hover:text-destructive"
                 >
+                  <Trash2Icon />
                   {t("logoDeleteButton")}
                 </Button>
               )}
             </div>
           </div>
-          <div className="flex items-center gap-3">
-            <OrgLogoTile name={displayName} logoUrl={dark?.thumbnailUrl ?? null} className="size-14 rounded-lg border bg-neutral-900 text-lg" />
-            <div className="flex flex-col gap-1">
-              <span className="text-xs font-medium text-muted-foreground">{t("logoDarkLabel")}</span>
-              {canEdit && darkEntry && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={isPending}
-                  onClick={() => setRemoveConfirm(darkEntry)}
-                  className="h-auto justify-start p-0 text-xs text-destructive hover:text-destructive"
-                >
-                  {t("logoDeleteButton")}
-                </Button>
-              )}
-            </div>
-          </div>
-        </div>
-        {!hasAny && <p className="text-xs text-muted-foreground">{t("logoNoneYet")}</p>}
+        ))}
+      </div>
+      {!hasAny && <p className="text-sm text-muted-foreground">{t("logoNoneYet")}</p>}
 
-        {canEdit && (
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
-              {hasAny ? t("logoReplaceButton") : t("logoUploadButton")}
+      {canEdit && (
+        <div className="flex items-center gap-2">
+          <Button variant="outline" onClick={() => setOpen(true)}>
+            <UploadIcon />
+            {hasAny ? t("logoReplaceButton") : t("logoUploadButton")}
+          </Button>
+          {neutral && !lightEntry && !darkEntry && (
+            <Button variant="ghost" disabled={isPending} onClick={() => setRemoveConfirm(neutral)} className="text-destructive hover:text-destructive">
+              <Trash2Icon />
+              {t("logoDeleteButton")}
             </Button>
-            {neutral && !lightEntry && !darkEntry && (
-              <Button
-                variant="ghost"
-                size="sm"
-                disabled={isPending}
-                onClick={() => setRemoveConfirm(neutral)}
-                className="text-destructive hover:text-destructive"
-              >
-                {t("logoDeleteButton")}
-              </Button>
-            )}
-          </div>
-        )}
-      </CardContent>
+          )}
+        </div>
+      )}
 
-      <Dialog
+      <AdminFormDialog
         open={open}
         onOpenChange={(next) => {
           setOpen(next);
@@ -174,64 +156,50 @@ export function DashboardLogoPanel({
             setFile(null);
           }
         }}
+        title={t("logoUploadDialogTitle")}
+        description={t("logoUploadDialogDescription")}
+        submitLabel={isPending ? t("logoUploadSubmitting") : t("logoUploadSubmit")}
+        cancelLabel={t("logoUploadCancel")}
+        onSubmit={handleUpload}
+        pending={isPending}
       >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("logoUploadDialogTitle")}</DialogTitle>
-            <DialogDescription>{t("logoUploadDialogDescription")}</DialogDescription>
-          </DialogHeader>
+        <AdminField label={t("logoUploadFileLabel")} htmlFor="dashboard-logo-file" required>
+          <ImageUploadField
+            id="dashboard-logo-file"
+            preset="logo"
+            file={file}
+            onChange={setFile}
+            error={error ? t(`error.${error}` as "error.required") : undefined}
+            disabled={isPending}
+          />
+        </AdminField>
 
-          <FormField label={t("logoUploadFileLabel")} htmlFor="dashboard-logo-file" required>
-            <ImageUploadField
-              id="dashboard-logo-file"
-              preset="logo"
-              file={file}
-              onChange={setFile}
-              error={error ? t(`error.${error}` as "error.required") : undefined}
-              disabled={isPending}
-            />
-          </FormField>
+        <AdminField label={t("logoUploadThemeLabel")} htmlFor="dashboard-logo-theme">
+          <AdminSelectField
+            id="dashboard-logo-theme"
+            searchable={false}
+            value={theme}
+            options={[
+              { value: NO_THEME, label: t("logoUploadThemeNone") },
+              { value: "light", label: t("logoUploadThemeLight") },
+              { value: "dark", label: t("logoUploadThemeDark") },
+            ]}
+            onValueChange={setTheme}
+          />
+        </AdminField>
+      </AdminFormDialog>
 
-          <FormField label={t("logoUploadThemeLabel")} htmlFor="dashboard-logo-theme">
-            <Select
-              items={{ [NO_THEME]: t("logoUploadThemeNone"), light: t("logoUploadThemeLight"), dark: t("logoUploadThemeDark") }}
-              value={theme}
-              onValueChange={(v) => v && setTheme(v)}
-            >
-              <SelectTrigger id="dashboard-logo-theme" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={NO_THEME}>{t("logoUploadThemeNone")}</SelectItem>
-                <SelectItem value="light">{t("logoUploadThemeLight")}</SelectItem>
-                <SelectItem value="dark">{t("logoUploadThemeDark")}</SelectItem>
-              </SelectContent>
-            </Select>
-          </FormField>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
-              {t("logoUploadCancel")}
-            </Button>
-            <Button onClick={handleUpload} disabled={isPending}>
-              {isPending ? t("logoUploadSubmitting") : t("logoUploadSubmit")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={removeConfirm !== null}
-        onOpenChange={(next) => {
-          if (!next) setRemoveConfirm(null);
-        }}
+        onOpenChange={(next) => !next && setRemoveConfirm(null)}
         title={t("logoDeleteButton")}
         description={t("logoDeleteConfirm")}
         confirmLabel={t("logoDeleteButton")}
         cancelLabel={t("logoUploadCancel")}
         onConfirm={confirmRemove}
-        isPending={isPending}
+        pending={isPending}
+        destructive
       />
-    </Card>
+    </AdminSectionCard>
   );
 }

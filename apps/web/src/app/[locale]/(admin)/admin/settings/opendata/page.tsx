@@ -8,12 +8,12 @@
 
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Activity, AlertTriangle, ArrowLeft, Ban, CheckCircle2, Clock, Database, Download, Gauge, Hourglass, ShieldAlert, Users, Zap } from "lucide-react";
+import { Activity, AlertTriangle, Ban, CheckCircle2, Clock, Database, Download, Gauge, Hourglass, ShieldAlert, Users, Zap } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
 import { Link } from "@/i18n/navigation";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminStatCard } from "@/components/admin/admin-stat-card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, StatCard } from "@osthelia/dashboard-ui/components/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { AdminRefreshButton } from "@/components/admin/admin-refresh-button";
 import { FormattedDate } from "@/components/formatted-date";
 import { OpenDataPressureChart, OpenDataRequestsChart } from "@/components/admin/opendata-monitoring-charts";
@@ -68,26 +68,20 @@ export default async function AdminOpenDataMonitoringPage({
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <Link
-            href="/admin/settings"
-            className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground active:opacity-70"
-          >
-            <ArrowLeft className="size-3.5" />
-            {t("backToSettings")}
-          </Link>
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <AdminBackLink href="/admin/settings" label={t("backToSettings")} />
+          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         <div className="flex items-center gap-2">
-          <nav className="flex rounded-lg border p-0.5" aria-label={t("rangeLabel")}>
+          <nav className="flex rounded-xl bg-muted p-1" aria-label={t("rangeLabel")}>
             {MONITORING_RANGES.map((r) => (
               <Link
                 key={r}
                 href={{ pathname: "/admin/settings/opendata", query: { range: r } }}
                 aria-current={r === range ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-2.5 py-1 text-xs font-medium transition-colors active:scale-95",
-                  r === range ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  "rounded-lg px-2.5 py-1 text-xs font-medium transition-all active:translate-y-px",
+                  r === range ? "bg-card text-foreground shadow-xs" : "text-muted-foreground hover:bg-card/60 hover:text-foreground",
                 )}
               >
                 {t(`range.${r}`)}
@@ -121,34 +115,29 @@ export default async function AdminOpenDataMonitoringPage({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-6">
-        <AdminStatCard label={t("stats.requests")} value={summary.requests.toLocaleString(locale)} icon={Activity} color="sky" />
-        <AdminStatCard label={t("stats.clients")} value={summary.clients.toLocaleString(locale)} icon={Users} color="violet" />
-        <AdminStatCard label={t("stats.exports")} value={summary.exports.toLocaleString(locale)} icon={Download} color="muted" />
-        <AdminStatCard label={t("stats.cacheHitRate")} value={percent(summary.cacheHitRate)} icon={Zap} color="emerald" />
-        <AdminStatCard label={t("stats.p95")} value={`${summary.p95Ms} ms`} icon={Clock} color={summary.p95Ms >= 3000 ? "orange" : "muted"} />
-        <AdminStatCard label={t("stats.avgQueue")} value={`${summary.avgQueueMs} ms`} icon={Hourglass} color="muted" />
-        <AdminStatCard
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-6">
+        <StatCard label={t("stats.requests")} value={summary.requests.toLocaleString(locale)} icon={Activity} tone="info" />
+        <StatCard label={t("stats.clients")} value={summary.clients.toLocaleString(locale)} icon={Users} tone="info" />
+        <StatCard label={t("stats.exports")} value={summary.exports.toLocaleString(locale)} icon={Download} />
+        <StatCard label={t("stats.cacheHitRate")} value={percent(summary.cacheHitRate)} icon={Zap} tone="success" />
+        <StatCard label={t("stats.p95")} value={`${summary.p95Ms} ms`} icon={Clock} tone={summary.p95Ms >= 3000 ? "warning" : undefined} />
+        <StatCard label={t("stats.avgQueue")} value={`${summary.avgQueueMs} ms`} icon={Hourglass} />
+        <StatCard
           label={t("stats.rateLimited")}
           value={summary.rateLimited.toLocaleString(locale)}
           icon={Ban}
-          color={summary.rateLimited > 0 ? "amber" : "muted"}
+          tone={summary.rateLimited > 0 ? "warning" : undefined}
         />
-        <AdminStatCard
-          label={t("stats.shed")}
-          value={summary.shed.toLocaleString(locale)}
-          icon={ShieldAlert}
-          color={summary.shed > 0 ? "destructive" : "muted"}
-        />
-        <AdminStatCard
+        <StatCard label={t("stats.shed")} value={summary.shed.toLocaleString(locale)} icon={ShieldAlert} tone={summary.shed > 0 ? "destructive" : undefined} />
+        <StatCard
           label={t("stats.errors")}
           value={summary.errors.toLocaleString(locale)}
           icon={AlertTriangle}
-          color={summary.errors > 0 ? "destructive" : "muted"}
+          tone={summary.errors > 0 ? "destructive" : undefined}
         />
-        <AdminStatCard label={t("stats.authRequired")} value={summary.authRequired.toLocaleString(locale)} icon={Users} color="muted" />
-        <AdminStatCard label={t("stats.rowsServed")} value={summary.rowsServed.toLocaleString(locale)} icon={Database} color="muted" />
-        <AdminStatCard label={t("stats.elevatedShare")} value={percent(elevatedShare)} icon={Gauge} color={elevatedShare > 0 ? "amber" : "muted"} />
+        <StatCard label={t("stats.authRequired")} value={summary.authRequired.toLocaleString(locale)} icon={Users} />
+        <StatCard label={t("stats.rowsServed")} value={summary.rowsServed.toLocaleString(locale)} icon={Database} />
+        <StatCard label={t("stats.elevatedShare")} value={percent(elevatedShare)} icon={Gauge} tone={elevatedShare > 0 ? "warning" : undefined} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">

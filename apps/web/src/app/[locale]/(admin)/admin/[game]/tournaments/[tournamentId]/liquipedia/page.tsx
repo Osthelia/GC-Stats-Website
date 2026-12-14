@@ -10,13 +10,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
+import { ExternalLinkIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { getAdminTournament } from "@/lib/admin-tournaments";
 import { getTournamentLiquipediaStages, getTournamentLiquipediaPeople, getTournamentLiquipediaBrackets } from "@/lib/admin-liquipedia";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
 import { TournamentLiquipediaSections } from "@/components/admin/tournament-liquipedia-sections";
-import { AdminPublicLinkButton } from "@/components/admin/admin-public-link-button";
 import { slugify } from "@/lib/entity-id";
 import { gameFromParams } from "@/lib/game";
 
@@ -49,16 +52,20 @@ export default async function AdminTournamentLiquipediaPage({ params }: { params
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <div className="flex items-center justify-between gap-4">
-          <Link href={`/admin/tournaments/${id}`} className="text-sm text-muted-foreground hover:text-foreground">
-            {t("backToTournament")}
-          </Link>
-          <AdminPublicLinkButton href={`/tournaments/${id}/${slugify(tournament.name)}/liquipedia`} label={t("publicWikicodeButton")} />
-        </div>
-        <h1 className="mt-1 text-2xl font-semibold">{tournament.name}</h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
+      <PageHeader
+        variant="plain"
+        back={<AdminBackLink href={`/admin/tournaments/${id}`} label={t("backToTournament")} />}
+        title={tournament.name}
+        subtitle={t("subtitle")}
+        actions={
+          <Button variant="outline" asChild>
+            <Link href={`/tournaments/${id}/${slugify(tournament.name)}/liquipedia`} target="_blank" rel="noopener">
+              <ExternalLinkIcon />
+              {t("publicWikicodeButton")}
+            </Link>
+          </Button>
+        }
+      />
 
       <TournamentLiquipediaSections
         tournamentId={id}

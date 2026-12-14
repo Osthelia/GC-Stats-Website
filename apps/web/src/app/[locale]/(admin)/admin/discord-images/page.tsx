@@ -9,7 +9,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { AdminPagination } from "@/components/admin/admin-pagination";
+import { AdminListPager } from "@/components/admin/admin-list-pager";
+import { Card } from "@osthelia/dashboard-ui/components/card";
 import { DiscordImageHistoryPanel } from "@/components/admin/discord-image-history-panel";
 import { DiscordImageReviewsPanel } from "@/components/admin/discord-image-reviews-panel";
 import {
@@ -47,36 +48,34 @@ export default async function AdminDiscordImagesPage({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
       <DiscordImageReviewsPanel rows={rows} canManage={hasAccess(access, PERMISSIONS.moderationManage)} />
 
-      <AdminPagination
-        pathname="/admin/discord-images"
-        page={page}
-        totalPages={totalPages}
-        total={total}
-        query={{ historyPage: String(historyPage) }}
-        label={`${total}`}
-      />
+      {totalPages > 1 && (
+        <Card className="py-0">
+          <AdminListPager pathname="/admin/discord-images" page={page} totalPages={totalPages} total={total} query={{ historyPage: String(historyPage) }} />
+        </Card>
+      )}
 
       <div>
-        <h2 className="text-lg font-semibold">{t("history.title")}</h2>
+        <h2 className="text-lg font-semibold tracking-tight">{t("history.title")}</h2>
         <p className="text-sm text-muted-foreground">{t("history.subtitle")}</p>
       </div>
 
-      <DiscordImageHistoryPanel rows={history.rows} locale={locale} />
-
-      <AdminPagination
-        pathname="/admin/discord-images"
-        page={historyPage}
-        totalPages={Math.max(1, Math.ceil(history.total / DISCORD_IMAGE_HISTORY_PAGE_SIZE))}
-        total={history.total}
-        query={{ page: String(page) }}
-        label={`${history.total}`}
-        pageParam="historyPage"
+      <DiscordImageHistoryPanel
+        rows={history.rows}
+        locale={locale}
+        pager={{
+          pathname: "/admin/discord-images",
+          page: historyPage,
+          totalPages: Math.max(1, Math.ceil(history.total / DISCORD_IMAGE_HISTORY_PAGE_SIZE)),
+          total: history.total,
+          query: { page: String(page) },
+          pageParam: "historyPage",
+        }}
       />
     </div>
   );

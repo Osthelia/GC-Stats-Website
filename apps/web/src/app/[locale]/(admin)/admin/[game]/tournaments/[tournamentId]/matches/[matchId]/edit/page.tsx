@@ -10,12 +10,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { getAdminMatch } from "@/lib/admin-matches";
 import { listTournamentEntrants } from "@/lib/admin-tournament-detail";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
-import { MatchVsBanner } from "@/components/admin/match-vs-banner";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { MatchForm } from "@/components/admin/match-details-panel";
 import { MatchWikicodeImport } from "@/components/admin/match-wikicode-import";
 import { gameFromParams } from "@/lib/game";
@@ -52,13 +52,16 @@ export default async function AdminMatchEditPage({ params }: { params: Promise<{
 
   return (
     <div className="flex flex-col gap-6">
-      <Link href={`/admin/tournaments/${tournId}/matches/${id}`} className="text-sm text-muted-foreground hover:text-foreground">
-        {t("backToMatch", { entrantA: entrantAName, entrantB: entrantBName })}
-      </Link>
+      <PageHeader
+        variant="plain"
+        back={
+          <AdminBackLink href={`/admin/tournaments/${tournId}/matches/${id}`} label={t("backToMatch", { entrantA: entrantAName, entrantB: entrantBName })} />
+        }
+        title={t("editTitle")}
+        subtitle={`${entrantAName} ${t("vsLabel")} ${entrantBName}`}
+      />
 
-      <MatchVsBanner entrantAName={entrantAName} entrantBName={entrantBName} />
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start">
         <div className="lg:col-span-2">
           <MatchForm match={match} entrants={entrants} canManage={canManage} />
         </div>

@@ -40,6 +40,7 @@ import {
   type AddMemberResult,
   type MemberEntryResult,
   type MembershipActionResult,
+  findOpenMemberConflicts,
 } from "@/lib/organization-membership-service";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -250,14 +251,34 @@ export async function addOrganizationMember(
   role: string,
   from: string,
   until: string,
+  confirmClose = false,
 ): Promise<AddMemberResult> {
   const { userId } = await requireActorPermission(PERMISSIONS.organizationsManageAccess, game);
-  return addOrganizationMemberEntry(game, organizationId, personId, role, from, until, userId);
+  return addOrganizationMemberEntry(game, organizationId, personId, role, from, until, userId, confirmClose);
 }
 
-export async function updateOrganizationMember(game: GameSlug, membershipId: number, role: string, from: string, until: string): Promise<MemberEntryResult> {
+export async function updateOrganizationMember(
+  game: GameSlug,
+  membershipId: number,
+  role: string,
+  from: string,
+  until: string,
+  confirmClose = false,
+): Promise<MemberEntryResult> {
   const { userId } = await requireActorPermission(PERMISSIONS.organizationsManageAccess, game);
-  return updateOrganizationMemberEntry(game, membershipId, role, from, until, userId);
+  return updateOrganizationMemberEntry(game, membershipId, role, from, until, userId, undefined, confirmClose);
+}
+
+/** Whether a new ongoing entry of this role would close another open one (the form asks before saving). */
+export async function hasOpenOrganizationMemberConflict(
+  game: GameSlug,
+  organizationId: number,
+  personId: number,
+  role: string,
+  excludeMembershipId?: number,
+): Promise<boolean> {
+  await requireActorPermission(PERMISSIONS.organizationsManageAccess, game);
+  return (await findOpenMemberConflicts(game, db, organizationId, personId, role, excludeMembershipId)).length > 0;
 }
 
 export async function deleteOrganizationMembership(game: GameSlug, membershipId: number): Promise<MembershipActionResult> {

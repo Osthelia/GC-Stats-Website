@@ -10,9 +10,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Clock, CheckCircle2, XCircle } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
-import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
-import { AdminPagination } from "@/components/admin/admin-pagination";
-import { AdminStatCard } from "@/components/admin/admin-stat-card";
+import { AdminStatLink } from "@/components/admin/admin-stat-link";
 import { ChangeRequestsPanel } from "@/components/admin/change-requests-panel";
 import {
   listAdminChangeRequests,
@@ -75,66 +73,64 @@ export default async function AdminChangeRequestsPage({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <AdminStatCard label={t("statusPending")} value={counts.pending} icon={Clock} color="amber" href={cardHref("pending")} active={status === "pending"} />
-        <AdminStatCard
+        <AdminStatLink label={t("statusPending")} value={counts.pending} icon={Clock} tone="warning" href={cardHref("pending")} active={status === "pending"} />
+        <AdminStatLink
           label={t("statusApproved")}
           value={counts.approved}
           icon={CheckCircle2}
-          color="emerald"
+          tone="success"
           href={cardHref("approved")}
           active={status === "approved"}
         />
-        <AdminStatCard
+        <AdminStatLink
           label={t("statusRejected")}
           value={counts.rejected}
           icon={XCircle}
-          color="destructive"
+          tone="destructive"
           href={cardHref("rejected")}
           active={status === "rejected"}
         />
       </div>
 
-      <AdminSearchSortBar
-        searchPlaceholder={t("searchPlaceholder")}
-        searchSubmitLabel={t("searchSubmit")}
-        searchValue={q}
-        sort={sort}
-        direction={direction}
-        activeWithinValue=""
-        activeWithinLabel=""
-        activeWithinOptions={[]}
-        statusValue={statusParam}
-        statusLabel={t("statusLabel")}
-        statusOptions={[
-          { value: STATUS_ALL, label: t("statusAny") },
-          { value: "pending", label: t("statusPending") },
-          { value: "approved", label: t("statusApproved") },
-          { value: "rejected", label: t("statusRejected") },
-          { value: "partial", label: t("statusPartial") },
-          { value: "withdrawn", label: t("statusWithdrawn") },
-        ]}
-        extraFilters={[
-          {
-            key: "origin",
-            value: origin,
-            label: t("originLabel"),
-            options: [
-              { value: "", label: t("originAny") },
-              { value: "user", label: t("originUser") },
-              { value: "system", label: t("originSystem") },
-            ],
-          },
-        ]}
+      <ChangeRequestsPanel
+        rows={rows}
+        sortable={{ pathname: "/admin/change-requests", sort, direction, query }}
+        pagination={{ page, totalPages, total }}
+        search={{
+          placeholder: t("searchPlaceholder"),
+          value: q,
+          filters: [
+            {
+              key: "status",
+              value: statusParam,
+              label: t("statusLabel"),
+              options: [
+                { value: STATUS_ALL, label: t("statusAny") },
+                { value: "pending", label: t("statusPending") },
+                { value: "approved", label: t("statusApproved") },
+                { value: "rejected", label: t("statusRejected") },
+                { value: "partial", label: t("statusPartial") },
+                { value: "withdrawn", label: t("statusWithdrawn") },
+              ],
+            },
+            {
+              key: "origin",
+              value: origin,
+              label: t("originLabel"),
+              options: [
+                { value: "", label: t("originAny") },
+                { value: "user", label: t("originUser") },
+                { value: "system", label: t("originSystem") },
+              ],
+            },
+          ],
+        }}
       />
-
-      <ChangeRequestsPanel rows={rows} sortable={{ pathname: "/admin/change-requests", sort, direction, query }} />
-
-      <AdminPagination pathname="/admin/change-requests" page={page} totalPages={totalPages} total={total} query={query} label={`${total}`} />
     </div>
   );
 }

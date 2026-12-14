@@ -40,7 +40,7 @@ import {
 import { daterange, jsonbValue } from "./custom-types";
 import { users } from "./auth";
 import { organizations, sharedPeople } from "./people";
-import { newsAuthors, newsLanguages } from "./content";
+import { newsAuthors } from "./content";
 import { containerTypeEnum, matchStatusEnum, slotEnum, matchResultEnum, seedSourceEnum, entryStatusEnum, stageStatusEnum } from "./bracket";
 import { pickemScoringModeEnum, pickemRewardKindEnum, pickemGroupPickModeEnum } from "./pickem";
 import { type GameSlug } from "../game";
@@ -293,8 +293,6 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       pointTypeId: bigint("point_type_id", { mode: "number" }).references(() => pointTypes.id, { onDelete: "set null" }),
       // Organization shown as the tournament's organizer.
       organizerOrganizationId: bigint("organizer_organization_id", { mode: "number" }).references(() => organizations.id, { onDelete: "set null" }),
-      // Enabled by a site admin, then managed by the organizer from the dashboard.
-      vetoEnabled: boolean("veto_enabled").notNull().default(false),
       createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     },
     (t) => [
@@ -395,8 +393,6 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       qualificationSourcePointTypeId: bigint("qualification_source_point_type_id", { mode: "number" }).references(() => pointTypes.id, {
         onDelete: "set null",
       }),
-      // Secret of the team's public veto link, valid for the whole tournament.
-      vetoToken: text("veto_token").unique(),
       // Disqualified from the whole tournament: hidden from its tables, team lists and pick'em, never counted as an
       // opponent in a Buchholz. Its matches stay, and a win against it still counts as a win.
       disqualified: boolean("disqualified").notNull().default(false),
@@ -588,10 +584,7 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       // org with the 'media'/'production' tag doubles as an outlet, no separate
       // publisher entity needed.
       organizationId: bigint("organization_id", { mode: "number" }).references(() => organizations.id, { onDelete: "set null" }),
-      lang: varchar("lang", { length: 10 })
-        .notNull()
-        .default("en")
-        .references(() => newsLanguages.code),
+      lang: varchar("lang", { length: 10 }).notNull().default("en"),
       title: text("title").notNull(),
       slug: text("slug").notNull().unique(),
       excerpt: text("excerpt"),
@@ -1016,9 +1009,9 @@ export const ratingModels = pgTable(
   (t) => [index("rating_models_is_active_idx").on(t.isActive)],
 );
 
-// Valorant only: maps, raw/aggregated stats from the Riot relay, and the veto system.
+// Valorant only: maps, raw/aggregated stats from the Riot relay, and match vetos.
 export function defineValorantTables(g: GameTables) {
-  const { matches, entrants, tournaments } = g;
+  const { matches, entrants } = g;
 
   // --- Maps (one per bracket-engine match, best-of-N) -----------------------
   const maps = pgTable(
@@ -1260,40 +1253,6 @@ export function defineValorantTables(g: GameTables) {
     (t) => [index("val_match_vetos_match_id_idx").on(t.matchId)],
   );
 
-  // Who vetoes first: 'coin_toss' (the toss picks the team), 'coin_toss_winner' (the
-  // toss winner picks the team), 'advantage' (the advantaged entrant picks), 'predefined' (slot a or b).
-  const tournamentVetoSettings = pgTable("val_tournament_veto_settings", {
-    tournamentId: bigint("tournament_id", { mode: "number" })
-      .primaryKey()
-      .references(() => tournaments.id, { onDelete: "cascade" }),
-    firstMoverMode: text("first_mover_mode").notNull().default("coin_toss"),
-    advantageEntrantId: bigint("advantage_entrant_id", { mode: "number" }).references(() => entrants.id, { onDelete: "set null" }),
-    predefinedSlot: char("predefined_slot", { length: 1 }).notNull().default("a"), // 'a' | 'b'
-    actionTimeoutSeconds: integer("action_timeout_seconds").notNull().default(60),
-    // Default pool of every match: explicit maps, or the maps played on `mapPoolPatch` when the list is empty.
-    mapPool: text("map_pool").array().notNull().default([]),
-    mapPoolPatch: text("map_pool_patch"),
-  });
-
-  // Live state of one match's veto. The decisions themselves land in match_vetos as they are taken.
-  const matchVetoSessions = pgTable("val_match_veto_sessions", {
-    matchId: bigint("match_id", { mode: "number" })
-      .primaryKey()
-      .references(() => matches.id, { onDelete: "cascade" }),
-    status: text("status").notNull().default("waiting"), // 'waiting' | 'running' | 'done'
-    readyA: boolean("ready_a").notNull().default(false),
-    readyB: boolean("ready_b").notNull().default(false),
-    coinTossWinnerId: bigint("coin_toss_winner_id", { mode: "number" }).references(() => entrants.id),
-    firstEntrantId: bigint("first_entrant_id", { mode: "number" }).references(() => entrants.id),
-    // Override of the tournament pool for this match, empty = tournament pool.
-    mapPool: text("map_pool").array().notNull().default([]),
-    stepStartedAt: timestamp("step_started_at", { withTimezone: true }),
-    staffNotifiedAt: timestamp("staff_notified_at", { withTimezone: true }),
-    // Bumped on every change, the clients poll on it.
-    version: integer("version").notNull().default(0),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
-  });
-
   // Accounts of the esports Riot client. A player has several, their PUUID can change over time.
   const personEsportsAccounts = pgTable(
     "val_person_esports_accounts",
@@ -1352,8 +1311,6 @@ export function defineValorantTables(g: GameTables) {
     mapPlayerStats,
     mapTeamRoundSummary,
     matchVetos,
-    tournamentVetoSettings,
-    matchVetoSessions,
     personEsportsAccounts,
     riotMatchlistEntries,
   };
@@ -1753,8 +1710,6 @@ export const valMapRoundPlayerLoadoutsRaw = valorantOnly.mapRoundPlayerLoadoutsR
 export const valMapPlayerStats = valorantOnly.mapPlayerStats;
 export const valMapTeamRoundSummary = valorantOnly.mapTeamRoundSummary;
 export const valMatchVetos = valorantOnly.matchVetos;
-export const valTournamentVetoSettings = valorantOnly.tournamentVetoSettings;
-export const valMatchVetoSessions = valorantOnly.matchVetoSessions;
 export const valPersonEsportsAccounts = valorantOnly.personEsportsAccounts;
 export const valMapFetchCandidates = valorantOnly.mapFetchCandidates;
 export const valRiotMatchlistEntries = valorantOnly.riotMatchlistEntries;
@@ -1828,7 +1783,7 @@ export class GameFeatureUnavailableError extends Error {
 }
 
 /**
- * Valorant only tables (maps, stats, veto). For another game the tables can be destructured but
+ * Valorant only tables (maps, stats, match vetos). For another game the tables can be destructured but
  * any use of one (a column, a query) throws, so code that skips its maps part for those games
  * keeps working and code that forgets to never reads Valorant rows by mistake.
  */

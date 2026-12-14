@@ -12,8 +12,8 @@ import { useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@osthelia/dashboard-ui/components/card";
 import { ActiveStatusBadge } from "@/components/admin/active-status-badge";
 import { setUserAuthorAccess } from "@/actions/admin-user-detail";
 

@@ -11,15 +11,17 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
 import { gameHasMaps, gameHasSeriesGames } from "@gc-stats/db/game";
+import { CalendarDaysIcon, ExternalLinkIcon, LayersIcon, TagIcon, SwordsIcon, PencilIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { PageHeader, PageHeaderMeta } from "@osthelia/dashboard-ui/components/page-header";
 import { getAdminMatch, listLeagueMatchGames, listMatchMaps } from "@/lib/admin-matches";
 import { listTournamentEntrants } from "@/lib/admin-tournament-detail";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
-import { MatchVsBanner } from "@/components/admin/match-vs-banner";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
+import { MatchScoreTile } from "@/components/admin/match-score-tile";
 import { MatchDeleteButton } from "@/components/admin/match-delete-button";
 import { MatchMapsPanel } from "@/components/admin/match-maps-panel";
 import { MatchGamesPanel, type MatchGameView } from "@/components/admin/match-games-panel";
@@ -28,8 +30,7 @@ import { findMatchEntrants } from "@/lib/lol-import/fetch-league-game";
 import { rankLeaguepediaGames } from "@/lib/lol-import/series-entrants";
 import { isLolRelayAvailable } from "@/lib/lol-relay-client";
 import type { LeagueGameEntrant } from "@/components/admin/league-game-dialog";
-import { AdminPublicLinkButton } from "@/components/admin/admin-public-link-button";
-import { matchStatusBadgeClass } from "@/lib/status-colors";
+import { matchStatusBadgeVariant } from "@/lib/status-colors";
 import { FormattedDate } from "@/components/formatted-date";
 import { gameFromParams } from "@/lib/game";
 
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: match ? match.containerName : t("editTitle") };
 }
 
-// Read-only overview (score, info table, maps preview) that links out to
+// Read-only overview (score, header info, maps preview) that links out to
 // the dedicated edit/veto/maps pages, rather than being the edit form itself.
 export default async function AdminMatchShowPage({ params }: { params: Promise<{ locale: string; tournamentId: string; matchId: string; game: string }> }) {
   const game = await gameFromParams(params);
@@ -84,83 +85,75 @@ export default async function AdminMatchShowPage({ params }: { params: Promise<{
     .filter((entrantId): entrantId is number => entrantId !== null)
     .map((entrantId) => ({ id: entrantId, name: entrants.find((e) => e.id === entrantId)?.displayName ?? t("entrantNone") }));
 
-  const infoRows: { label: string; value: React.ReactNode }[] = [
-    { label: t("fieldStatus"), value: <Badge className={matchStatusBadgeClass(match.status)}>{t(`status.${match.status}`)}</Badge> },
-    { label: t("fieldScheduledAt"), value: match.scheduledAt ? <FormattedDate date={match.scheduledAt} mode="datetime" /> : "–" },
-    { label: t("fieldBestOf"), value: `BO${match.bestOf}` },
-    { label: t("fieldPatch"), value: match.patch ?? "–" },
-    { label: t("infoContainer"), value: `${match.stageName} · ${match.containerName}` },
-    { label: t("fieldLabel"), value: match.label ?? "–" },
-  ];
+  const base = `/admin/tournaments/${tournId}/matches/${id}`;
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between gap-4">
-        <Link
-          href={`/admin/tournaments/${tournId}/bracket${match.stageId ? `?stage=${match.stageId}` : ""}`}
-          className="text-sm text-muted-foreground hover:text-foreground"
-        >
-          {t("backToBracket")}
-        </Link>
-        <AdminPublicLinkButton href={`/match/${id}`} label={t("publicPageButton")} />
-      </div>
-
-      <MatchVsBanner
-        entrantAName={entrantAName}
-        entrantBName={entrantBName}
-        score={{ a: match.scoreA ?? 0, b: match.scoreB ?? 0, entrantAId: match.entrantAId, entrantBId: match.entrantBId }}
+      <PageHeader
+        back={<AdminBackLink href={`/admin/tournaments/${tournId}/bracket${match.stageId ? `?stage=${match.stageId}` : ""}`} label={t("backToBracket")} />}
+        media={<MatchScoreTile a={match.scoreA ?? 0} b={match.scoreB ?? 0} entrantAId={match.entrantAId} entrantBId={match.entrantBId} />}
+        badges={
+          <>
+            <Badge variant={matchStatusBadgeVariant(match.status)}>{t(`status.${match.status}`)}</Badge>
+            <Badge variant="outline">BO{match.bestOf}</Badge>
+          </>
+        }
+        title={`${entrantAName} ${t("vsLabel")} ${entrantBName}`}
+        meta={
+          <>
+            <PageHeaderMeta icon={<LayersIcon aria-hidden="true" />}>
+              {match.stageName} · {match.containerName}
+            </PageHeaderMeta>
+            {match.scheduledAt && (
+              <PageHeaderMeta icon={<CalendarDaysIcon aria-hidden="true" />}>
+                <FormattedDate date={match.scheduledAt} mode="datetime" />
+              </PageHeaderMeta>
+            )}
+            {match.patch && <PageHeaderMeta icon={<TagIcon aria-hidden="true" />}>{`${t("fieldPatch")} ${match.patch}`}</PageHeaderMeta>}
+            {match.label && <PageHeaderMeta>{match.label}</PageHeaderMeta>}
+          </>
+        }
+        actions={
+          <>
+            <Button variant="outline" asChild>
+              <Link href={`/match/${id}`} target="_blank" rel="noopener">
+                <ExternalLinkIcon />
+                {t("publicPageButton")}
+              </Link>
+            </Button>
+            {!gameHasSeriesGames(game) && (
+              <Button variant="outline" asChild>
+                <Link href={`${base}/veto`}>
+                  <SwordsIcon />
+                  {t("vetoNavButton")}
+                </Link>
+              </Button>
+            )}
+            <Button variant="outline" asChild>
+              <Link href={`${base}/edit`}>
+                <PencilIcon />
+                {t("editButton")}
+              </Link>
+            </Button>
+            {canManage && <MatchDeleteButton matchId={id} tournamentId={tournId} />}
+          </>
+        }
       />
 
-      {/* Info left, maps right (lg:col-span-7/5). */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <Card>
-            <CardHeader className="flex-row items-center justify-between space-y-0">
-              <CardTitle className="text-sm tracking-wide text-muted-foreground uppercase">{t("infoHeading")}</CardTitle>
-              <div className="flex gap-2">
-                {!gameHasSeriesGames(game) && (
-                  <Button variant="outline" render={<Link href={`/admin/tournaments/${tournId}/matches/${id}/veto`} />}>
-                    {t("vetoNavButton")}
-                  </Button>
-                )}
-                <Button variant="outline" render={<Link href={`/admin/tournaments/${tournId}/matches/${id}/edit`} />}>
-                  {t("editButton")}
-                </Button>
-                {canManage && <MatchDeleteButton matchId={id} tournamentId={tournId} />}
-              </div>
-            </CardHeader>
-            <CardContent>
-              <table className="w-full text-sm">
-                <tbody>
-                  {infoRows.map((row) => (
-                    <tr key={row.label} className="border-b last:border-0">
-                      <td className="w-40 py-2.5 pr-4 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{row.label}</td>
-                      <td className="py-2.5 font-medium">{row.value}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Preview cards only, linking to the dedicated .../maps/{mapId} page for full editing/Fetch/Renew/Merge. */}
-        <div className="lg:col-span-5">
-          {gameHasMaps(game) && <MatchMapsPanel tournamentId={tournId} matchId={id} maps={mapRows} canManage={canManage} />}
-          {gameHasSeriesGames(game) && leaguepediaLink && (
-            <MatchGamesPanel
-              tournamentId={tournId}
-              matchId={id}
-              games={games}
-              entrants={matchEntrants}
-              leaguepediaGames={leaguepediaGames}
-              leaguepediaLink={leaguepediaLink}
-              relayAvailable={relayAvailable}
-              canManage={canManage}
-            />
-          )}
-        </div>
-      </div>
+      {/* Preview cards only, linking to the dedicated .../maps/{mapId} page for full editing/Fetch/Renew/Merge. */}
+      {gameHasMaps(game) && <MatchMapsPanel tournamentId={tournId} matchId={id} maps={mapRows} canManage={canManage} />}
+      {gameHasSeriesGames(game) && leaguepediaLink && (
+        <MatchGamesPanel
+          tournamentId={tournId}
+          matchId={id}
+          games={games}
+          entrants={matchEntrants}
+          leaguepediaGames={leaguepediaGames}
+          leaguepediaLink={leaguepediaLink}
+          relayAvailable={relayAvailable}
+          canManage={canManage}
+        />
+      )}
     </div>
   );
 }

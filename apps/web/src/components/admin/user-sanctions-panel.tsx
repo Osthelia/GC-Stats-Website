@@ -11,8 +11,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import { SanctionTypeBadge } from "@/components/admin/sanction-type-badge";
 import { SanctionStatusBadge } from "@/components/admin/sanction-status-badge";
 import { SanctionDialog } from "@/components/admin/sanction-dialog";
@@ -20,7 +20,7 @@ import type { AdminUserSanctionRow } from "@/lib/admin-user-detail";
 import { FormattedDate } from "@/components/formatted-date";
 import { GAME_INFO } from "@gc-stats/db/game";
 
-/** Mirrors V1's admin user detail "sanctions" card, plus the "Issue sanction" button V1 has next to the user's name. */
+/** Sanctions of the user, with the button to issue a new one. */
 export function UserSanctionsPanel({
   userId,
   username,
@@ -49,12 +49,12 @@ export function UserSanctionsPanel({
         {sanctions.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("empty")}</p>
         ) : (
-          <div className="flex flex-col gap-2">
+          <div className="-mx-2 flex flex-col gap-0.5">
             {sanctions.map((s) => (
               <Link
                 key={s.id}
                 href="/admin/sanctions"
-                className="flex items-center justify-between gap-3 border-b py-2 text-sm last:border-0 hover:bg-muted/50"
+                className="flex items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px"
               >
                 <div className="flex min-w-0 items-center gap-2">
                   <SanctionTypeBadge type={s.type} />

@@ -57,6 +57,7 @@ import {
 import {
   addOrganizationMemberEntry,
   updateOrganizationMemberEntry,
+  findOpenMemberConflicts,
   deleteOrganizationMembershipEntry,
   type AddMemberResult,
   type MemberEntryResult,
@@ -180,9 +181,22 @@ export async function addDashboardOrganizationMember(
   role: string,
   from: string,
   until: string,
+  confirmClose = false,
 ): Promise<AddMemberResult> {
   const { userId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.membersManage);
-  return addOrganizationMemberEntry(game, organizationId, personId, role, from, until, userId);
+  return addOrganizationMemberEntry(game, organizationId, personId, role, from, until, userId, confirmClose);
+}
+
+/** Whether a new ongoing entry of this role would close another open one (the form asks before saving). */
+export async function hasOpenDashboardOrganizationMemberConflict(
+  game: GameSlug,
+  organizationId: number,
+  personId: number,
+  role: string,
+  excludeMembershipId?: number,
+): Promise<boolean> {
+  await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.membersManage);
+  return (await findOpenMemberConflicts(game, db, organizationId, personId, role, excludeMembershipId)).length > 0;
 }
 
 export type CreatePersonField = "handle" | "countryCode";
@@ -507,9 +521,10 @@ export async function updateDashboardOrganizationMember(
   role: string,
   from: string,
   until: string,
+  confirmClose = false,
 ): Promise<MemberEntryResult> {
   const { userId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.membersManage);
-  return updateOrganizationMemberEntry(game, membershipId, role, from, until, userId, organizationId);
+  return updateOrganizationMemberEntry(game, membershipId, role, from, until, userId, organizationId, confirmClose);
 }
 
 export async function deleteDashboardOrganizationMembership(game: GameSlug, organizationId: number, membershipId: number): Promise<MembershipActionResult> {

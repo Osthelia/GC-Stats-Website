@@ -76,9 +76,9 @@ type SiteSettingsContextValue = SiteSettings & {
   setNewsLanguages: (languages: string[] | null) => void;
 };
 
-// Matches "/admin" and "/<locale>/admin", not a public path like "/user/admin".
+// Matches "/admin", "/dashboard" and their "/<locale>/..." forms (both run on the dashboard-ui shell), not a public path like "/user/admin".
 function isAdminPath(pathname: string | null): boolean {
-  return pathname ? /^(\/[a-z]{2})?\/admin(\/|$)/.test(pathname) : false;
+  return pathname ? /^(\/[a-z]{2})?\/(admin|dashboard)(\/|$)/.test(pathname) : false;
 }
 
 const SiteSettingsContext = createContext<SiteSettingsContextValue | null>(null);

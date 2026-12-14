@@ -1,6 +1,8 @@
 /**
  * GC-Stats - entrant-select
  *
+ * Entrant picker of a tournament that can be searched by typing, null meaning TBD.
+ *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
@@ -9,10 +11,11 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { SearchablePicker } from "@/components/admin/searchable-picker";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import type { AdminEntrantRow } from "@/lib/admin-tournament-detail";
 
-/** Entrant picker of a tournament that can be searched by typing, null meaning TBD. */
+const NONE = "";
+
 export function EntrantSelect({
   id,
   value,
@@ -33,19 +36,18 @@ export function EntrantSelect({
 }) {
   const t = useTranslations("admin.tournaments.stages");
   const tEntrants = useTranslations("admin.tournaments.entrants");
+  const none = noneLabel ?? t("addMatchEntrantTbd");
 
   return (
-    <SearchablePicker
+    <AdminSelectField
       id={id}
-      value={value === null ? null : String(value)}
-      options={entrants.map((e) => ({ id: String(e.id), label: e.displayName }))}
-      onChange={(entrantId) => onChange(entrantId === null ? null : Number(entrantId))}
-      placeholder={noneLabel ?? t("addMatchEntrantTbd")}
-      noneLabel={noneLabel ?? t("addMatchEntrantTbd")}
-      searchPlaceholder={tEntrants("fieldTeamSearchPlaceholder")}
-      noResultsLabel={tEntrants("fieldTeamNoResults")}
+      value={value === null ? NONE : String(value)}
+      options={[{ value: NONE, label: none }, ...entrants.map((e) => ({ value: String(e.id), label: e.displayName }))]}
+      onValueChange={(next) => onChange(next === NONE ? null : Number(next))}
+      labels={{ placeholder: none, search: tEntrants("fieldTeamSearchPlaceholder"), empty: tEntrants("fieldTeamNoResults") }}
       invalid={invalid}
       disabled={disabled}
+      className="w-full"
     />
   );
 }

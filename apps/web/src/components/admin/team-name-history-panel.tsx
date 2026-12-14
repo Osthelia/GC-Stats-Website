@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - team-name-history-panel
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -8,32 +8,49 @@
 
 "use client";
 
-import { useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect, useMemo, useState, useTransition } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { EyeIcon, EyeOffIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { HiddenBadge } from "@/components/admin/hidden-badge";
-import { RequiredMark } from "@/components/admin/required-mark";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { addTeamNameHistoryEntry, deleteTeamNameHistoryEntry, toggleTeamNameHistoryVisibility, type NameHistoryFieldErrors } from "@/actions/admin-teams";
 import type { AdminTeamNameHistoryEntry } from "@/lib/admin-teams";
+import { formatCalendarDate } from "@/lib/calendar-date";
 import { useGame } from "@/lib/use-game";
+import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
 
-export function TeamNameHistoryPanel({ teamId, initialEntries }: { teamId: number; initialEntries: AdminTeamNameHistoryEntry[] }) {
+/** Past names of a team: a table, a modal to add one. */
+export function TeamNameHistoryPanel({ teamId, entries, canEdit }: { teamId: number; entries: AdminTeamNameHistoryEntry[]; canEdit: boolean }) {
   const game = useGame();
   const t = useTranslations("admin.teams.edit");
+  const locale = useLocale();
   const router = useRouter();
-  const [entries, setEntries] = useState(initialEntries);
   const [isPending, startTransition] = useTransition();
+  const [creating, setCreating] = useState(false);
+  const [deleting, setDeleting] = useState<AdminTeamNameHistoryEntry | null>(null);
   const [name, setName] = useState("");
   const [from, setFrom] = useState("");
   const [until, setUntil] = useState("");
   const [fieldErrors, setFieldErrors] = useState<NameHistoryFieldErrors>({});
-  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (creating) {
+      setName("");
+      setFrom("");
+      setUntil("");
+      setFieldErrors({});
+    }
+  }, [creating]);
+
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }), [locale]);
+  const formatDate = (value: string | null) => formatCalendarDate(dateFormat, value, "-");
 
   function handleAdd() {
     setFieldErrors({});
@@ -43,139 +60,154 @@ export function TeamNameHistoryPanel({ teamId, initialEntries }: { teamId: numbe
         setFieldErrors(result.fieldErrors);
         return;
       }
-      setName("");
-      setFrom("");
-      setUntil("");
-      toast.success(t("nameHistoryAddSubmit"));
+      setCreating(false);
+      router.refresh();
+      toast.success(t("nameHistoryAddSuccess"));
+    });
+  }
+
+  function handleToggle(entry: AdminTeamNameHistoryEntry) {
+    startTransition(async () => {
+      const result = await toggleTeamNameHistoryVisibility(game, entry.id, !entry.isVisible);
+      if (!result.ok) {
+        toast.error(t(`nameHistoryError.${result.error}` as "nameHistoryError.notFound"));
+        return;
+      }
       router.refresh();
     });
   }
 
-  function handleDelete(id: number) {
+  function handleDelete() {
+    if (!deleting) return;
+    const target = deleting;
     startTransition(async () => {
-      const result = await deleteTeamNameHistoryEntry(game, id);
-      if (!result.ok) {
-        setConfirmDeleteId(null);
-        toast.error(t(`nameHistoryError.${result.error}` as "nameHistoryError.notFound"));
-        return;
-      }
-      setEntries((prev) => prev.filter((e) => e.id !== id));
-      setConfirmDeleteId(null);
-    });
-  }
-
-  function handleToggleVisibility(id: number, current: boolean) {
-    startTransition(async () => {
-      const result = await toggleTeamNameHistoryVisibility(game, id, !current);
+      const result = await deleteTeamNameHistoryEntry(game, target.id);
+      setDeleting(null);
       if (!result.ok) {
         toast.error(t(`nameHistoryError.${result.error}` as "nameHistoryError.notFound"));
         return;
       }
-      setEntries((prev) => prev.map((e) => (e.id === id ? { ...e, isVisible: !current } : e)));
+      router.refresh();
+      toast.success(t("nameHistoryDeleteSuccess"));
     });
   }
 
   const err = (field: keyof NameHistoryFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
 
+  const columns = useMemo<ColumnDef<AdminTeamNameHistoryEntry>[]>(
+    () => [
+      {
+        accessorKey: "name",
+        header: ({ column }) => <SortHeader column={column}>{t("nameHistoryFieldName")}</SortHeader>,
+        cell: ({ row }) => (
+          <span className="flex items-center gap-2 font-medium">
+            {row.original.name}
+            {!row.original.isVisible && <HiddenBadge>{t("nameHistoryHidden")}</HiddenBadge>}
+          </span>
+        ),
+      },
+      {
+        id: "since",
+        accessorFn: (entry) => entry.since ?? "",
+        header: ({ column }) => <SortHeader column={column}>{t("nameHistoryFieldFrom")}</SortHeader>,
+        cell: ({ row }) => <span className="text-muted-foreground">{formatDate(row.original.since)}</span>,
+      },
+      {
+        id: "until",
+        accessorFn: (entry) => entry.until ?? "9999-12-31",
+        header: ({ column }) => <SortHeader column={column}>{t("nameHistoryFieldUntil")}</SortHeader>,
+        cell: ({ row }) => <span className="text-muted-foreground">{row.original.until ? formatDate(row.original.until) : t("nameHistoryToday")}</span>,
+      },
+      {
+        id: "actions",
+        header: "",
+        enableSorting: false,
+        cell: ({ row }) =>
+          canEdit ? (
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="outline"
+                size="icon-sm"
+                disabled={isPending}
+                aria-label={row.original.isVisible ? t("nameHistoryHide") : t("nameHistoryShow")}
+                title={row.original.isVisible ? t("nameHistoryHide") : t("nameHistoryShow")}
+                onClick={() => handleToggle(row.original)}
+              >
+                {row.original.isVisible ? <EyeOffIcon /> : <EyeIcon />}
+              </Button>
+              <Button
+                variant="outline"
+                size="icon-sm"
+                aria-label={t("nameHistoryDelete")}
+                title={t("nameHistoryDelete")}
+                onClick={() => setDeleting(row.original)}
+                className="text-destructive hover:text-destructive"
+              >
+                <Trash2Icon />
+              </Button>
+            </div>
+          ) : null,
+      },
+    ],
+    // handleToggle and formatDate only depend on state refreshed with the table.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [canEdit, isPending, locale, t],
+  );
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("sectionNameHistory")}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="flex flex-col gap-3 border-b pb-4">
-          <p className="text-sm font-medium">{t("nameHistoryAddTitle")}</p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end">
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="name-history-name">
-                {t("nameHistoryFieldName")}
-                <RequiredMark />
-              </Label>
-              <Input id="name-history-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!fieldErrors.name} />
-              {err("name") && (
-                <p role="alert" className="text-xs text-destructive">
-                  {err("name")}
-                </p>
-              )}
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="name-history-from">
-                {t("nameHistoryFieldFrom")}
-                <RequiredMark />
-              </Label>
-              <Input
-                id="name-history-from"
-                type="date"
-                value={from}
-                onChange={(e) => setFrom(e.target.value)}
-                className="w-40"
-                aria-invalid={!!fieldErrors.from}
-              />
-              {err("from") && (
-                <p role="alert" className="text-xs text-destructive">
-                  {err("from")}
-                </p>
-              )}
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="name-history-until">{t("nameHistoryFieldUntil")}</Label>
-              <Input
-                id="name-history-until"
-                type="date"
-                value={until}
-                onChange={(e) => setUntil(e.target.value)}
-                className="w-40"
-                aria-invalid={!!fieldErrors.until}
-              />
-              {err("until") && (
-                <p role="alert" className="text-xs text-destructive">
-                  {err("until")}
-                </p>
-              )}
-            </div>
-            <Button variant="outline" disabled={isPending} onClick={handleAdd}>
-              {t("nameHistoryAddSubmit")}
-            </Button>
-          </div>
-        </div>
-        {entries.length === 0 && <p className="text-sm text-muted-foreground">{t("nameHistoryEmpty")}</p>}
+    <section className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold">{t("sectionNameHistory")}</h2>
+        {canEdit && (
+          <Button onClick={() => setCreating(true)}>
+            <PlusIcon />
+            {t("nameHistoryAddTitle")}
+          </Button>
+        )}
+      </div>
 
-        <div className="flex flex-col gap-2">
-          {entries.map((entry) => (
-            <div key={entry.id} className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-medium">{entry.name}</span>
-                <span className="text-xs text-muted-foreground">
-                  {entry.until
-                    ? t("nameHistoryPeriod", { since: entry.since ?? "?", until: entry.until })
-                    : t("nameHistoryOngoing", { since: entry.since ?? "?" })}
-                </span>
-                {!entry.isVisible && <HiddenBadge>{t("nameHistoryHidden")}</HiddenBadge>}
-              </div>
-              <div className="flex shrink-0 items-center gap-1">
-                <Button variant="ghost" size="sm" disabled={isPending} onClick={() => handleToggleVisibility(entry.id, entry.isVisible)}>
-                  {entry.isVisible ? t("nameHistoryHide") : t("nameHistoryShow")}
-                </Button>
-                <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setConfirmDeleteId(entry.id)}>
-                  {t("nameHistoryDelete")}
-                </Button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </CardContent>
+      <DataTable
+        columns={columns}
+        data={entries}
+        getRowId={(row) => String(row.id)}
+        empty={t("nameHistoryEmpty")}
+        initialSorting={[{ id: "since", desc: true }]}
+      />
 
-      <ConfirmDialog
-        open={confirmDeleteId !== null}
-        onOpenChange={(open) => !open && setConfirmDeleteId(null)}
-        title={t("confirmTitle")}
+      <AdminFormDialog
+        open={creating}
+        onOpenChange={setCreating}
+        title={t("nameHistoryAddTitle")}
+        description={t("nameHistoryAddDescription")}
+        submitLabel={t("nameHistoryAddSubmit")}
+        cancelLabel={t("cancel")}
+        onSubmit={handleAdd}
+        pending={isPending}
+      >
+        <AdminField label={t("nameHistoryFieldName")} htmlFor="name-history-name" required error={err("name")}>
+          <Input id="name-history-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!fieldErrors.name} />
+        </AdminField>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <AdminField label={t("nameHistoryFieldFrom")} htmlFor="name-history-from" required error={err("from")}>
+            <DateInput id="name-history-from" value={from} onChange={(v) => setFrom(v)} aria-invalid={!!fieldErrors.from} />
+          </AdminField>
+          <AdminField label={t("nameHistoryFieldUntil")} htmlFor="name-history-until" error={err("until")}>
+            <DateInput id="name-history-until" value={until} onChange={(v) => setUntil(v)} aria-invalid={!!fieldErrors.until} />
+          </AdminField>
+        </div>
+      </AdminFormDialog>
+
+      <AdminConfirmDialog
+        open={deleting !== null}
+        onOpenChange={(open) => !open && setDeleting(null)}
+        title={t("nameHistoryDelete")}
         description={t("nameHistoryDeleteConfirm")}
         confirmLabel={t("nameHistoryDelete")}
         cancelLabel={t("cancel")}
-        onConfirm={() => confirmDeleteId !== null && handleDelete(confirmDeleteId)}
-        isPending={isPending}
+        onConfirm={handleDelete}
+        pending={isPending}
         destructive
       />
-    </Card>
+    </section>
   );
 }

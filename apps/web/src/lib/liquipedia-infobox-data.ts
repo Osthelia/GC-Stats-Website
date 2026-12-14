@@ -32,15 +32,19 @@ export async function getTournamentInfoboxWikicode(game: GameSlug, tournamentId:
     .where(eq(tournaments.id, tournamentId));
   if (!row) return null;
 
-  // The map pool lives in the veto settings, which only games with maps have.
+  // Map pool: the maps actually played in the tournament, only games with maps have any.
   let maps: string[] = [];
   if (gameHasMaps(game)) {
-    const { tournamentVetoSettings } = valorantTablesOf(game);
-    const [settings] = await db
-      .select({ mapPool: tournamentVetoSettings.mapPool })
-      .from(tournamentVetoSettings)
-      .where(eq(tournamentVetoSettings.tournamentId, tournamentId));
-    maps = settings?.mapPool ?? [];
+    const { matches } = gameTables(game);
+    const { maps: playedMaps } = valorantTablesOf(game);
+    const rows = await db
+      .selectDistinct({ name: playedMaps.mapName })
+      .from(playedMaps)
+      .innerJoin(matches, eq(matches.id, playedMaps.matchId))
+      .innerJoin(entrants, eq(entrants.id, matches.entrantAId))
+      .where(and(eq(entrants.tournamentId, tournamentId), isNotNull(playedMaps.mapName)))
+      .orderBy(playedMaps.mapName);
+    maps = rows.flatMap((r) => r.name ?? []);
   }
 
   const teams = await db

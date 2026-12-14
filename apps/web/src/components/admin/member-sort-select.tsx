@@ -9,8 +9,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@osthelia/dashboard-ui/components/label";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 
 export const MEMBER_SORT_KEYS = ["name", "role", "joined", "left"] as const;
 export type MemberSortKey = (typeof MEMBER_SORT_KEYS)[number];
@@ -35,23 +35,18 @@ export function sortMembers<T extends SortableMember>(members: T[], key: MemberS
 
 export function MemberSortSelect({ value, onChange }: { value: MemberSortKey; onChange: (value: MemberSortKey) => void }) {
   const t = useTranslations("admin.memberSort");
-  const items = Object.fromEntries(MEMBER_SORT_KEYS.map((k) => [k, t(k)]));
 
   return (
     <div className="flex items-center gap-2">
       <Label className="text-xs text-muted-foreground">{t("label")}</Label>
-      <Select items={items} value={value} onValueChange={(v) => v && onChange(v as MemberSortKey)}>
-        <SelectTrigger aria-label={t("label")} className="w-44">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {MEMBER_SORT_KEYS.map((k) => (
-            <SelectItem key={k} value={k}>
-              {items[k]}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <AdminSelectField
+        aria-label={t("label")}
+        searchable={false}
+        className="w-44"
+        value={value}
+        options={MEMBER_SORT_KEYS.map((k) => ({ value: k, label: t(k) }))}
+        onValueChange={(next) => onChange(next as MemberSortKey)}
+      />
     </div>
   );
 }

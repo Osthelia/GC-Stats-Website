@@ -9,7 +9,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { requireAuthorAccess } from "@/lib/dashboard-rbac";
-import { listActiveNewsLanguages } from "@/lib/news-languages";
+import { listSiteLanguages } from "@/lib/news-languages";
 import type { AppLocale } from "@/i18n/routing";
 import { NewsEditorForm } from "@/components/dashboard/news/news-editor-form";
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function DashboardAuthorNewNewsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   await requireAuthorAccess(locale as AppLocale);
-  const languages = await listActiveNewsLanguages();
+  const languages = await listSiteLanguages();
 
   return (
     <NewsEditorForm

@@ -7,21 +7,16 @@
  */
 
 import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import type { ModerationSuspectStatus } from "@/lib/admin-moderation-suspects";
 
-const STYLES: Record<ModerationSuspectStatus, string> = {
-  pending: "bg-amber-400/10 text-amber-300 border-amber-400/20",
-  actioned: "bg-destructive/10 text-destructive border-destructive/20",
-  dismissed: "bg-muted text-muted-foreground border-border",
+const VARIANTS: Record<ModerationSuspectStatus, "warning" | "destructive" | "secondary"> = {
+  pending: "warning",
+  actioned: "destructive",
+  dismissed: "secondary",
 };
 
 export function ModerationSuspectStatusBadge({ status }: { status: ModerationSuspectStatus }) {
   const t = useTranslations("admin.moderation");
-  return (
-    <Badge variant="outline" className={cn(STYLES[status])}>
-      {t(`status.${status}`)}
-    </Badge>
-  );
+  return <Badge variant={VARIANTS[status]}>{t(`status.${status}`)}</Badge>;
 }

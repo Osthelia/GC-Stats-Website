@@ -16,14 +16,16 @@ import { toast } from "sonner";
 import { BellRing, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { localeDisplay, routing, type AppLocale } from "@/i18n/routing";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
-import { FormField } from "@/components/admin/form-field";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Switch } from "@osthelia/dashboard-ui/components/switch";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { DiscordColorField } from "@/components/dashboard/discord-color-field";
 import { TeamPicker } from "@/components/admin/team-picker";
 import { searchWebhookTeams } from "@/actions/webhooks";
@@ -97,13 +99,12 @@ function SubscriptionDialog({
   const err = (field: keyof DiscordSubscriptionFieldErrors) =>
     fieldErrors[field] ? t(`error.${field}.${fieldErrors[field]}`, { ...DISCORD_BOT_LIMITS }) : undefined;
 
-  const channelItems = Object.fromEntries(channels.map((c) => [c.id, `#${c.name}`]));
-  const eventItems = Object.fromEntries(DISCORD_BOT_EVENTS.map((e) => [e, t(`event.${e}`)]));
-  const officialItems = Object.fromEntries(DISCORD_BOT_OFFICIAL_FILTERS.map((v) => [v, t(`official.${v}`)]));
-  const localeItems = Object.fromEntries(routing.locales.map((l) => [l, `${localeDisplay[l as AppLocale].flag} ${localeDisplay[l as AppLocale].name}`]));
+  const channelOptions = channels.map((c) => ({ value: c.id, label: `#${c.name}` }));
+  const eventOptions = DISCORD_BOT_EVENTS.map((e) => ({ value: e, label: t(`event.${e}`) }));
+  const officialOptions = DISCORD_BOT_OFFICIAL_FILTERS.map((v) => ({ value: v, label: t(`official.${v}`) }));
+  const localeOptions = routing.locales.map((l) => ({ value: l, label: `${localeDisplay[l as AppLocale].flag} ${localeDisplay[l as AppLocale].name}` }));
 
-  function handleSubmit(event: React.FormEvent) {
-    event.preventDefault();
+  function handleSubmit() {
     setFieldErrors({});
     setFormError(null);
     startTransition(async () => {
@@ -133,168 +134,129 @@ function SubscriptionDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <DialogHeader>
-            <DialogTitle>{editing ? t("editTitle") : t("addTitle")}</DialogTitle>
-            <DialogDescription>{t("dialogDescription")}</DialogDescription>
-          </DialogHeader>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={editing ? t("editTitle") : t("addTitle")}
+      description={t("dialogDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+      size="lg"
+    >
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AdminField label={t("eventLabel")} htmlFor="dc-event" required error={err("event")}>
+          <AdminSelectField id="dc-event" options={eventOptions} value={form.event} onValueChange={(v) => v && set("event", v as DiscordBotEvent)} />
+        </AdminField>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormField label={t("eventLabel")} htmlFor="dc-event" required error={err("event")}>
-              <Select items={eventItems} value={form.event} onValueChange={(v) => v && set("event", v as DiscordBotEvent)}>
-                <SelectTrigger id="dc-event" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {DISCORD_BOT_EVENTS.map((e) => (
-                    <SelectItem key={e} value={e}>
-                      {eventItems[e]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
-
-            <FormField label={t("channelLabel")} htmlFor="dc-channel" required error={err("channelId")}>
-              <Select items={channelItems} value={form.channelId || null} onValueChange={(v) => v && set("channelId", v)}>
-                <SelectTrigger id="dc-channel" className="w-full" aria-invalid={!!fieldErrors.channelId}>
-                  <SelectValue placeholder={t("channelPlaceholder")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {channels.map((c) => (
-                    <SelectItem key={c.id} value={c.id}>
-                      {channelItems[c.id]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
-          </div>
-
-          <FormField label={t("localeLabel")} htmlFor="dc-locale" required error={err("locale")} hint={t("localeHint")}>
-            <Select items={localeItems} value={form.locale} onValueChange={(v) => v && set("locale", v)}>
-              <SelectTrigger id="dc-locale" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {routing.locales.map((l) => (
-                  <SelectItem key={l} value={l}>
-                    {localeItems[l]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
-
-          <DiscordColorField
-            id="dc-color"
-            label={t("alertColorLabel")}
-            value={form.color}
-            fallback={DISCORD_BOT_DEFAULT_COLORS[form.event === "match_live" ? "live" : form.event === "map_finished" ? "map" : "finished"]}
-            resetLabel={t("theme.reset")}
-            error={err("color")}
-            hint={t("alertColorHint")}
-            onChange={(value) => set("color", value)}
+        <AdminField label={t("channelLabel")} htmlFor="dc-channel" required error={err("channelId")}>
+          <AdminSelectField
+            id="dc-channel"
+            options={channelOptions}
+            value={form.channelId}
+            invalid={!!fieldErrors.channelId}
+            labels={{ placeholder: t("channelPlaceholder") }}
+            searchable
+            onValueChange={(v) => v && set("channelId", v)}
           />
+        </AdminField>
+      </div>
 
-          <div className="flex flex-col gap-3 rounded-lg border p-3">
-            <div>
-              <p className="text-sm font-medium">{t("filtersTitle")}</p>
-              <p className="text-xs text-muted-foreground">{t("filtersHint")}</p>
-            </div>
+      <AdminField label={t("localeLabel")} htmlFor="dc-locale" required error={err("locale")} hint={t("localeHint")}>
+        <AdminSelectField id="dc-locale" options={localeOptions} value={form.locale} onValueChange={(v) => v && set("locale", v)} />
+      </AdminField>
 
-            <FormField label={t("official.label")} htmlFor="dc-official" required error={err("filterOfficial")}>
-              <Select items={officialItems} value={form.filterOfficial} onValueChange={(v) => v && set("filterOfficial", v as DiscordBotOfficialFilter)}>
-                <SelectTrigger id="dc-official" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {DISCORD_BOT_OFFICIAL_FILTERS.map((v) => (
-                    <SelectItem key={v} value={v}>
-                      {officialItems[v]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
+      <DiscordColorField
+        id="dc-color"
+        label={t("alertColorLabel")}
+        value={form.color}
+        fallback={DISCORD_BOT_DEFAULT_COLORS[form.event === "match_live" ? "live" : form.event === "map_finished" ? "map" : "finished"]}
+        resetLabel={t("theme.reset")}
+        error={err("color")}
+        hint={t("alertColorHint")}
+        onChange={(value) => set("color", value)}
+      />
 
-            <FormField label={t("regions")} htmlFor="dc-regions" error={err("filterRegions")} hint={t("regionsHint")}>
-              <div id="dc-regions" className="flex flex-wrap gap-1.5">
-                {regions.map((region) => {
-                  const on = form.filterRegions.includes(region);
-                  return (
-                    <button
-                      key={region}
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => set("filterRegions", toggle(form.filterRegions, region))}
-                      className={`rounded-full border px-2.5 py-1 text-xs transition-all active:scale-95 ${on ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted"}`}
-                    >
-                      {region}
-                    </button>
-                  );
-                })}
-              </div>
-            </FormField>
+      <div className="flex flex-col gap-3 rounded-xl border p-3">
+        <p className="flex items-center gap-2 text-sm font-medium">
+          {t("filtersTitle")}
+          <AdminInfoHint>{t("filtersHint")}</AdminInfoHint>
+        </p>
 
-            <FormField label={t("teams")} htmlFor="dc-teams" error={err("filterTeamIds")} hint={t("teamsHint")}>
-              <div className="flex flex-col gap-2">
-                {form.filterTeams.length < DISCORD_BOT_LIMITS.filterTeams && (
-                  <TeamPicker
-                    id="dc-teams"
-                    value={null}
-                    onChange={(team) => team && !form.filterTeams.some((x) => x.id === team.id) && set("filterTeams", [...form.filterTeams, team])}
-                    placeholder={t("teamsPlaceholder")}
-                    searchPlaceholder={t("teamsSearch")}
-                    noResultsLabel={t("teamsNoResults")}
-                    search={searchWebhookTeams}
-                  />
-                )}
-                {form.filterTeams.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {form.filterTeams.map((team) => (
-                      <Badge key={team.id} variant="secondary" className="gap-1 pr-1">
-                        {team.name}
-                        <button
-                          type="button"
-                          onClick={() =>
-                            set(
-                              "filterTeams",
-                              form.filterTeams.filter((x) => x.id !== team.id),
-                            )
-                          }
-                          aria-label={t("removeTeam", { name: team.name })}
-                          className="rounded-sm p-0.5 transition-colors hover:bg-background/60 active:bg-background"
-                        >
-                          <X className="size-3" />
-                        </button>
-                      </Badge>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </FormField>
+        <AdminField label={t("official.label")} htmlFor="dc-official" required error={err("filterOfficial")}>
+          <AdminSelectField
+            id="dc-official"
+            options={officialOptions}
+            value={form.filterOfficial}
+            onValueChange={(v) => v && set("filterOfficial", v as DiscordBotOfficialFilter)}
+          />
+        </AdminField>
+
+        <AdminField label={t("regions")} htmlFor="dc-regions" error={err("filterRegions")} hint={t("regionsHint")}>
+          <div id="dc-regions" className="flex flex-wrap gap-1.5">
+            {regions.map((region) => {
+              const on = form.filterRegions.includes(region);
+              return (
+                <button
+                  key={region}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => set("filterRegions", toggle(form.filterRegions, region))}
+                  className={`rounded-full border px-2.5 py-1 text-xs transition-all active:scale-95 ${on ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted"}`}
+                >
+                  {region}
+                </button>
+              );
+            })}
           </div>
+        </AdminField>
 
-          {formError && (
-            <p role="alert" className="text-sm text-destructive">
-              {formError}
-            </p>
-          )}
+        <AdminField label={t("teams")} htmlFor="dc-teams" error={err("filterTeamIds")} hint={t("teamsHint")}>
+          <div className="flex flex-col gap-2">
+            {form.filterTeams.length < DISCORD_BOT_LIMITS.filterTeams && (
+              <TeamPicker
+                id="dc-teams"
+                value={null}
+                onChange={(team) => team && !form.filterTeams.some((x) => x.id === team.id) && set("filterTeams", [...form.filterTeams, team])}
+                placeholder={t("teamsPlaceholder")}
+                searchPlaceholder={t("teamsSearch")}
+                noResultsLabel={t("teamsNoResults")}
+                search={searchWebhookTeams}
+              />
+            )}
+            {form.filterTeams.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {form.filterTeams.map((team) => (
+                  <Badge key={team.id} variant="secondary" className="gap-1 pr-1">
+                    {team.name}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        set(
+                          "filterTeams",
+                          form.filterTeams.filter((x) => x.id !== team.id),
+                        )
+                      }
+                      aria-label={t("removeTeam", { name: team.name })}
+                      className="rounded-sm p-0.5 transition-colors hover:bg-background/60 active:bg-background"
+                    >
+                      <X className="size-3" />
+                    </button>
+                  </Badge>
+                ))}
+              </div>
+            )}
+          </div>
+        </AdminField>
+      </div>
 
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-              {t("cancel")}
-            </Button>
-            <Button type="submit" disabled={isPending}>
-              {isPending ? t("saving") : t("save")}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+      {formError && (
+        <p role="alert" className="text-sm text-destructive">
+          {formError}
+        </p>
+      )}
+    </AdminFormDialog>
   );
 }
 
@@ -352,86 +314,79 @@ export function DiscordSubscriptionsPanel({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+    <AdminSectionCard
+      title={
+        <span className="flex items-center gap-2">
           <BellRing className="size-4" />
           {t("alertsTitle")}
-        </CardTitle>
-        <CardDescription>{t("alertsDescription")}</CardDescription>
-        <CardAction>
-          <Button
-            size="sm"
-            onClick={() => setDialog({ editing: null })}
-            disabled={!channels || subscriptions.length >= DISCORD_BOT_LIMITS.subscriptionsPerGuild}
-          >
-            <Plus />
-            {t("add")}
-          </Button>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        {!channels && (
-          <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-600 dark:text-amber-400">
-            {t("channelsUnavailable")}
-          </p>
-        )}
+          <AdminInfoHint>{t("alertsDescription")}</AdminInfoHint>
+        </span>
+      }
+      actions={
+        <Button size="sm" onClick={() => setDialog({ editing: null })} disabled={!channels || subscriptions.length >= DISCORD_BOT_LIMITS.subscriptionsPerGuild}>
+          <Plus />
+          {t("add")}
+        </Button>
+      }
+      contentClassName="flex flex-col gap-4"
+    >
+      {!channels && <p className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning">{t("channelsUnavailable")}</p>}
 
-        {subscriptions.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t("empty")}</p>
-        ) : (
-          <div className="flex flex-col gap-3">
-            {subscriptions.map((subscription) => (
-              <div key={subscription.id} className="flex flex-col gap-3 rounded-lg border p-4">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium">{t(`event.${subscription.event}`)}</p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {channelName(subscription.channelId) ? `#${channelName(subscription.channelId)}` : t("channelMissing")}
-                    </p>
-                    {subscription.disabledReason && !subscription.isActive && <p className="mt-1 text-xs text-destructive">{t("disabledLostChannel")}</p>}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground">{subscription.isActive ? t("active") : t("inactive")}</span>
-                    <Switch
-                      checked={subscription.isActive}
-                      onCheckedChange={() => handleToggle(subscription)}
-                      disabled={busy === `toggle-${subscription.id}`}
-                      aria-label={t("toggle")}
-                    />
-                  </div>
+      {subscriptions.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{t("empty")}</p>
+      ) : (
+        <div className="flex flex-col gap-3">
+          {subscriptions.map((subscription) => (
+            <div key={subscription.id} className="flex flex-col gap-3 rounded-xl border p-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium">{t(`event.${subscription.event}`)}</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {channelName(subscription.channelId) ? `#${channelName(subscription.channelId)}` : t("channelMissing")}
+                  </p>
+                  {subscription.disabledReason && !subscription.isActive && <p className="mt-1 text-xs text-destructive">{t("disabledLostChannel")}</p>}
                 </div>
-
-                <dl className="grid grid-cols-1 gap-1 text-xs text-muted-foreground sm:grid-cols-3">
-                  <div>
-                    <dt className="inline font-medium text-foreground">{t("official.label")}: </dt>
-                    <dd className="inline">{t(`official.${subscription.filterOfficial}`)}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline font-medium text-foreground">{t("regions")}: </dt>
-                    <dd className="inline">{subscription.filterRegions.length ? subscription.filterRegions.join(", ") : t("any")}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline font-medium text-foreground">{t("teams")}: </dt>
-                    <dd className="inline">{subscription.filterTeams.length ? subscription.filterTeams.map((team) => team.name).join(", ") : t("any")}</dd>
-                  </div>
-                </dl>
-
-                <div className="flex flex-wrap gap-2">
-                  <Button variant="outline" size="sm" onClick={() => setDialog({ editing: subscription })} disabled={!channels}>
-                    <Pencil />
-                    {t("edit")}
-                  </Button>
-                  <Button variant="outline" size="sm" onClick={() => setDeleting(subscription)} disabled={busy === `delete-${subscription.id}`}>
-                    <Trash2 />
-                    {t("delete")}
-                  </Button>
+                <div className="flex items-center gap-2">
+                  {busy === `toggle-${subscription.id}` && <Spinner />}
+                  <span className="text-xs text-muted-foreground">{subscription.isActive ? t("active") : t("inactive")}</span>
+                  <Switch
+                    checked={subscription.isActive}
+                    onCheckedChange={() => handleToggle(subscription)}
+                    disabled={busy === `toggle-${subscription.id}`}
+                    aria-label={t("toggle")}
+                  />
                 </div>
               </div>
-            ))}
-          </div>
-        )}
-      </CardContent>
+
+              <dl className="grid grid-cols-1 gap-1 text-xs text-muted-foreground sm:grid-cols-3">
+                <div>
+                  <dt className="inline font-medium text-foreground">{t("official.label")}: </dt>
+                  <dd className="inline">{t(`official.${subscription.filterOfficial}`)}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-medium text-foreground">{t("regions")}: </dt>
+                  <dd className="inline">{subscription.filterRegions.length ? subscription.filterRegions.join(", ") : t("any")}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-medium text-foreground">{t("teams")}: </dt>
+                  <dd className="inline">{subscription.filterTeams.length ? subscription.filterTeams.map((team) => team.name).join(", ") : t("any")}</dd>
+                </div>
+              </dl>
+
+              <div className="flex flex-wrap gap-2">
+                <Button variant="outline" size="sm" onClick={() => setDialog({ editing: subscription })} disabled={!channels}>
+                  <Pencil />
+                  {t("edit")}
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => setDeleting(subscription)} disabled={busy === `delete-${subscription.id}`}>
+                  {busy === `delete-${subscription.id}` ? <Spinner /> : <Trash2 />}
+                  {t("delete")}
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       {dialog && channels && (
         <SubscriptionDialog
@@ -446,7 +401,7 @@ export function DiscordSubscriptionsPanel({
         />
       )}
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
         title={t("deleteTitle")}
@@ -454,9 +409,9 @@ export function DiscordSubscriptionsPanel({
         confirmLabel={t("delete")}
         cancelLabel={t("cancel")}
         onConfirm={handleDelete}
-        isPending={busy?.startsWith("delete-") ?? false}
+        pending={busy?.startsWith("delete-") ?? false}
         destructive
       />
-    </Card>
+    </AdminSectionCard>
   );
 }

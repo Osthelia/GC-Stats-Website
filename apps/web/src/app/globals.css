@@ -4,6 +4,8 @@
 @import "./themes/dark.css";
 @import "./themes/light.css";
 @import "./accents/pride.css";
+@import "@osthelia/dashboard-ui/styles.css";
+@import "./themes/admin.css";
 
 @custom-variant dark (&:is(.dark *));
 /* Public site's own theme (see lib/site-settings.tsx, distinct from the .dark
@@ -162,6 +164,12 @@
 .news-content > :first-child {
   margin-top: 0;
 }
+.news-content h1 {
+  @apply mt-6 mb-2 text-2xl font-bold;
+}
+.news-content h4 {
+  @apply mt-4 mb-1 font-bold;
+}
 .news-content h2 {
   @apply mt-6 mb-2 text-lg font-bold;
 }
@@ -186,6 +194,9 @@
 }
 .news-content a {
   @apply text-primary underline underline-offset-2;
+}
+.news-content hr {
+  @apply my-6 border-border;
 }
 .news-content img {
   @apply my-3 max-w-full rounded-lg;

@@ -139,7 +139,7 @@ export function BracketViewerCanvas({ tournamentId, containers, tbdLabel }: { to
   if (nodes.length === 0) return null;
 
   return (
-    <div className="gcs-flow-canvas overflow-hidden rounded-md border" style={{ height }}>
+    <div className="gcs-flow-canvas overflow-hidden rounded-xl border" style={{ height }}>
       <style>{CONTROLS_DARK_STYLE}</style>
       <ReactFlowProvider>
         <ReactFlow

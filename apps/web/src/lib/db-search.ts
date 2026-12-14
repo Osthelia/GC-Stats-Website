@@ -56,6 +56,11 @@ export function foldedArrayIlike(column: AnyPgColumn, pattern: string) {
   return sql`EXISTS (SELECT 1 FROM unnest(${column}) AS kw WHERE translate(lower(kw), ${ACCENT_SRC}, ${ACCENT_DST}) LIKE ${`%${escapeLikePattern(pattern)}%`})`;
 }
 
+/** `foldedIlike` over the values of a jsonb object column (e.g. socials): true when any value matches. */
+export function foldedJsonValuesIlike(column: AnyPgColumn, pattern: string) {
+  return sql`EXISTS (SELECT 1 FROM jsonb_each_text(${column}) AS kv WHERE translate(lower(kv.value), ${ACCENT_SRC}, ${ACCENT_DST}) LIKE ${`%${escapeLikePattern(pattern)}%`})`;
+}
+
 /** `specialCharFoldedIlike` over a text[] column: true when any element matches. */
 export function specialCharFoldedArrayIlike(column: AnyPgColumn, pattern: string) {
   return sql`EXISTS (SELECT 1 FROM unnest(${column}) AS kw WHERE regexp_replace(translate(lower(kw), ${ACCENT_SRC}, ${ACCENT_DST}), '[^a-z0-9]', '', 'g') LIKE ${`%${escapeLikePattern(pattern)}%`})`;

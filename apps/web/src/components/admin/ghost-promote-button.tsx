@@ -11,9 +11,10 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { GlobeIcon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { promoteGhostPlayer, promoteGhostTeam } from "@/actions/admin-ghost-matches";
 import { useGame } from "@/lib/use-game";
 
@@ -40,10 +41,11 @@ export function GhostPromoteButton({ kind, id, name }: { kind: "team" | "player"
 
   return (
     <>
-      <Button variant="outline" size="sm" disabled={isPending} onClick={() => setConfirmOpen(true)}>
+      <Button variant="outline" disabled={isPending} onClick={() => setConfirmOpen(true)}>
+        <GlobeIcon />
         {t("promote")}
       </Button>
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={t("promoteTitle")}
@@ -51,7 +53,7 @@ export function GhostPromoteButton({ kind, id, name }: { kind: "team" | "player"
         confirmLabel={t("promote")}
         cancelLabel={t("cancel")}
         onConfirm={handlePromote}
-        isPending={isPending}
+        pending={isPending}
       />
     </>
   );

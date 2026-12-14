@@ -15,7 +15,7 @@ import { users, gameTables, leagueTablesOf, valorantTablesOf, lolPersonAccounts 
 import { listEsportsPuuids } from "@/lib/val-esports-accounts";
 import { rangeLower, rangeUpper } from "@/lib/daterange";
 import { typoVariants } from "@/lib/search-typo";
-import { foldedIlike, qualifiedColumn } from "@/lib/db-search";
+import { foldedIlike, foldedJsonValuesIlike, qualifiedColumn } from "@/lib/db-search";
 import { gameHasLanes, gameHasMaps, gameHasSeriesGames, gameHasVlr, type GameSlug } from "@gc-stats/db/game";
 import { resolveEntryLanes, splitEntryLanes, type EntryLanes } from "@/lib/roster-lanes";
 import { displayRosterRole } from "@/lib/roster-roles";
@@ -104,7 +104,7 @@ export async function listAdminPlayers(
   if (q) {
     const numeric = /^\d+$/.test(q);
     const variants = typoVariants(q.toLowerCase());
-    const clauses = variants.map((v) => foldedIlike(people.handle, v));
+    const clauses = variants.flatMap((v) => [foldedIlike(people.handle, v), foldedJsonValuesIlike(people.socials, v)]);
     if (numeric) {
       const n = Number(q);
       clauses.push(eq(people.id, n), ...(gameHasVlr(game) ? [eq(people.vlrId, n)] : []));

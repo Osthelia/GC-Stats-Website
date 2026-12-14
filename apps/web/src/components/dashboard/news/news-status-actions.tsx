@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - news-status-actions
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -13,12 +13,14 @@ import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { ExternalLinkIcon } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { NewsStatusBadge } from "@/components/dashboard/news/news-status-badge";
 import { FormattedDate } from "@/components/formatted-date";
 import { DateTimeInput } from "@/components/ui/datetime-input";
 import { useDisplayTimezone } from "@/lib/site-settings";
@@ -66,6 +68,7 @@ export function NewsStatusActions({
   const [scheduleValue, setScheduleValue] = useState<string | null>(null);
   const [changesDialogOpen, setChangesDialogOpen] = useState(false);
   const [changesNote, setChangesNote] = useState("");
+  const [changesError, setChangesError] = useState<string | null>(null);
   const [confirmArchive, setConfirmArchive] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmUnpublish, setConfirmUnpublish] = useState(false);
@@ -100,10 +103,12 @@ export function NewsStatusActions({
 
   function handleRequestChanges() {
     if (organizationId === null) return;
+    setChangesError(null);
     startTransition(async () => {
       const result = await requestDashboardNewsChanges(game, organizationId, article.id, changesNote);
       if (!result.ok) {
-        toast.error(t(`review.error.${result.error}`));
+        if (result.error === "empty") setChangesError(t("review.error.empty"));
+        else toast.error(t(`review.error.${result.error}`));
         return;
       }
       setChangesDialogOpen(false);
@@ -121,7 +126,7 @@ export function NewsStatusActions({
         return;
       }
       toast.success(scheduleValue ? t("scheduleSuccess") : t("publishSuccess"));
-      setScheduleValue("");
+      setScheduleValue(null);
       router.refresh();
     });
   }
@@ -199,18 +204,15 @@ export function NewsStatusActions({
     });
   }
 
-  const statusLabel = article.isScheduled ? t("status.scheduled") : t(`status.${article.status}`);
-  const statusVariant = article.status === "published" && !article.isScheduled ? "default" : article.status === "archived" ? "secondary" : "outline";
-
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
-        <Badge variant={statusVariant} className="w-fit">
-          {statusLabel}
-        </Badge>
-        <Button variant="outline" size="sm" render={<Link href={`/news/${article.slug}`} target="_blank" rel="noopener noreferrer" />}>
-          <ExternalLinkIcon className="size-4" />
-          {t("viewPublicButton")}
+        <NewsStatusBadge status={article.status} isScheduled={article.isScheduled} />
+        <Button variant="outline" size="sm" asChild>
+          <Link href={`/news/${article.slug}`} target="_blank" rel="noopener noreferrer">
+            <ExternalLinkIcon />
+            {t("viewPublicButton")}
+          </Link>
         </Button>
       </div>
 
@@ -221,6 +223,7 @@ export function NewsStatusActions({
       )}
 
       <div className="flex flex-col gap-2">
+        {isPending && <Spinner className="self-center text-muted-foreground" />}
         {/* Org-scoped PR-style review flow */}
         {isOrgScoped && canEdit && (article.status === "draft" || article.status === "changes_requested") && (
           <Button size="sm" disabled={isPending} onClick={handleSubmitForReview}>
@@ -243,7 +246,7 @@ export function NewsStatusActions({
 
         {/* Publish (both scopes): org scope only once approved, and never once already published */}
         {canPublish && article.status !== "published" && (!isOrgScoped || article.status === "approved") && (
-          <div className="flex flex-col gap-2 rounded-lg border p-2.5">
+          <div className="flex flex-col gap-2 rounded-xl border p-2.5">
             <Button size="sm" disabled={isPending} onClick={handlePublish}>
               {t("publishButton")}
             </Button>
@@ -298,25 +301,33 @@ export function NewsStatusActions({
         </div>
       )}
 
-      <Dialog open={changesDialogOpen} onOpenChange={(next) => !isPending && setChangesDialogOpen(next)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("review.requestChangesButton")}</DialogTitle>
-            <DialogDescription>{t("review.requestChangesHint")}</DialogDescription>
-          </DialogHeader>
-          <Textarea rows={4} value={changesNote} onChange={(e) => setChangesNote(e.target.value)} placeholder={t("review.requestChangesPlaceholder")} />
-          <DialogFooter>
-            <Button variant="outline" disabled={isPending} onClick={() => setChangesDialogOpen(false)}>
-              {t("review.cancel")}
-            </Button>
-            <Button disabled={isPending || !changesNote.trim()} onClick={handleRequestChanges}>
-              {t("review.requestChangesButton")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <AdminFormDialog
+        open={changesDialogOpen}
+        onOpenChange={(next) => {
+          setChangesDialogOpen(next);
+          if (!next) setChangesError(null);
+        }}
+        title={t("review.requestChangesButton")}
+        description={t("review.requestChangesHint")}
+        submitLabel={t("review.requestChangesButton")}
+        cancelLabel={t("review.cancel")}
+        onSubmit={handleRequestChanges}
+        pending={isPending}
+        submitDisabled={!changesNote.trim()}
+      >
+        <AdminField label={t("review.requestChangesButton")} htmlFor="news-changes-note" required error={changesError}>
+          <Textarea
+            id="news-changes-note"
+            rows={4}
+            value={changesNote}
+            onChange={(e) => setChangesNote(e.target.value)}
+            placeholder={t("review.requestChangesPlaceholder")}
+            aria-invalid={!!changesError}
+          />
+        </AdminField>
+      </AdminFormDialog>
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={confirmUnpublish}
         onOpenChange={setConfirmUnpublish}
         title={t("confirmTitle")}
@@ -324,11 +335,11 @@ export function NewsStatusActions({
         confirmLabel={t("unpublishButton")}
         cancelLabel={t("cancel")}
         onConfirm={handleUnpublish}
-        isPending={isPending}
+        pending={isPending}
         destructive={false}
       />
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={confirmArchive}
         onOpenChange={setConfirmArchive}
         title={t("confirmTitle")}
@@ -336,11 +347,11 @@ export function NewsStatusActions({
         confirmLabel={t("archiveButton")}
         cancelLabel={t("cancel")}
         onConfirm={handleArchive}
-        isPending={isPending}
+        pending={isPending}
         destructive={false}
       />
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={confirmDelete}
         onOpenChange={setConfirmDelete}
         title={t("confirmTitle")}
@@ -348,7 +359,7 @@ export function NewsStatusActions({
         confirmLabel={t("deleteButton")}
         cancelLabel={t("cancel")}
         onConfirm={handleDelete}
-        isPending={isPending}
+        pending={isPending}
         destructive
       />
     </div>

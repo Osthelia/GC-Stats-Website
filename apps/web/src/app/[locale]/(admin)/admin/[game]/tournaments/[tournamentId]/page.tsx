@@ -9,16 +9,25 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Swords } from "lucide-react";
+import { CalendarDaysIcon, CoinsIcon, ExternalLinkIcon, MapPinIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { buttonVariants } from "@/components/ui/button";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { PageHeader, PageHeaderLogo, PageHeaderMeta } from "@osthelia/dashboard-ui/components/page-header";
 import { PERMISSIONS } from "@gc-stats/db";
 import { getAdminTournament, listPointTypeOptions } from "@/lib/admin-tournaments";
 import { listTournamentEntrants, listTournamentStages } from "@/lib/admin-tournament-detail";
 import { getEntityLogos } from "@/lib/admin-logos";
+import { defaultTournamentLogo } from "@/lib/default-logos";
+import { formatTournamentDates } from "@/lib/tournament-dates";
+import { slugify } from "@/lib/entity-id";
+import { tournamentStatusBadgeVariant } from "@/lib/status-colors";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
-import { TournamentDetailHeader } from "@/components/admin/tournament-detail-header";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
+import { ActiveStatusBadge } from "@/components/admin/active-status-badge";
+import { GhostBadge } from "@/components/admin/ghost-badge";
+import { TournamentHeaderActions } from "@/components/admin/tournament-header-actions";
 import { TournamentEntrantsPanel } from "@/components/admin/tournament-entrants-panel";
 import { TournamentStagesOverview } from "@/components/admin/tournament-stages-overview";
 import { EntityLogoPanel } from "@/components/admin/entity-logo-panel";
@@ -48,13 +57,77 @@ export default async function AdminTournamentDetailPage({ params }: { params: Pr
   ]);
   if (!tournament) notFound();
   const canManage = hasAccess(access, PERMISSIONS.tournamentsManage);
-  const tVeto = await getTranslations({ locale, namespace: "admin.vetoManagement" });
+  const t = await getTranslations({ locale, namespace: "admin.tournaments" });
+
+  const tDates = await getTranslations({ locale, namespace: "tournamentDates" });
+  const dates = formatTournamentDates(locale, tournament.startDate, tournament.endDate, {
+    unknownLabel: tDates("unknown"),
+    dayFormat: { day: "2-digit", month: "short", year: "numeric" },
+  });
+  const base = `/admin/tournaments/${id}`;
 
   return (
     <div className="flex flex-col gap-6">
-      <TournamentDetailHeader tournament={tournament} pointTypeOptions={pointTypeOptions} canManage={canManage} />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
+      <PageHeader
+        back={<AdminBackLink href="/admin/tournaments" label={t("backToList")} />}
+        media={<PageHeaderLogo src={tournament.logoUrl} fallback={defaultTournamentLogo(game)} alt={tournament.name} />}
+        badges={
+          <>
+            {tournament.category && <Badge variant="secondary">{tournament.category}</Badge>}
+            {tournament.region && <Badge variant="outline">{tournament.region}</Badge>}
+            <Badge variant={tournamentStatusBadgeVariant(tournament.status)}>{t(`status.${tournament.status}`)}</Badge>
+            <ActiveStatusBadge active={tournament.active} activeLabel={t("activateButton")} inactiveLabel={t("deactivateButton")} />
+            {tournament.isGhost && <GhostBadge />}
+          </>
+        }
+        title={tournament.name}
+        meta={
+          <>
+            <PageHeaderMeta icon={<CalendarDaysIcon aria-hidden="true" />}>{dates}</PageHeaderMeta>
+            {tournament.location && <PageHeaderMeta icon={<MapPinIcon aria-hidden="true" />}>{tournament.location}</PageHeaderMeta>}
+            {tournament.prizePool && (
+              <PageHeaderMeta icon={<CoinsIcon aria-hidden="true" />} className="text-warning">
+                {tournament.prizePool}
+              </PageHeaderMeta>
+            )}
+          </>
+        }
+        description={tournament.description ?? undefined}
+        footer={
+          <div className="flex flex-wrap items-center gap-2">
+            <TournamentHeaderActions tournament={tournament} pointTypeOptions={pointTypeOptions} canManage={canManage}>
+              {!tournament.isGhost && (
+                <Button variant="outline" asChild>
+                  <Link href={`/tournaments/${tournament.id}/${slugify(tournament.name)}`} target="_blank" rel="noopener">
+                    <ExternalLinkIcon />
+                    {t("publicPageButton")}
+                  </Link>
+                </Button>
+              )}
+              <Button variant="outline" asChild>
+                <Link href={`${base}/bracket`}>{t("bracketViewButton")}</Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link href={`${base}/bracket-editor`}>{t("bracketManagementButton")}</Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link href={`${base}/operations`}>{t("operationsButton")}</Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link href={`${base}/liquipedia`}>{t("liquipediaButton")}</Link>
+              </Button>
+              {game === "lol" && (
+                <Button variant="outline" asChild>
+                  <Link href={`${base}/leaguepedia`}>{t("leaguepediaButton")}</Link>
+                </Button>
+              )}
+            </TournamentHeaderActions>
+          </div>
+        }
+      />
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
           <TournamentStagesOverview tournamentId={id} stages={stages} />
           <EntityLogoPanel
             namespace="admin.tournaments.logo"
@@ -65,11 +138,7 @@ export default async function AdminTournamentDetailPage({ params }: { params: Pr
             canEdit={canManage}
           />
         </div>
-        <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
-          <Link href={`/admin/tournaments/${id}/veto`} className={buttonVariants({ variant: "outline" })}>
-            <Swords />
-            {tVeto("openPage")}
-          </Link>
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
           <TournamentEntrantsPanel tournamentId={id} entrants={entrants} pointTypeOptions={pointTypeOptions} canManage={canManage} />
         </div>
       </div>

@@ -12,13 +12,14 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
-import { UserPicker } from "@/components/admin/user-picker";
-import { OrganizationPicker } from "@/components/admin/organization-picker";
-import { createApiKey, updateApiKeyMeta, type ApiKeyFieldErrors, type ApiKeyOwner } from "@/actions/admin-api-keys";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Segmented } from "@osthelia/dashboard-ui/components/segmented";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminRemoteSelect } from "@/components/admin/admin-remote-select";
+import { searchUsersForLink } from "@/actions/admin-players";
+import { createApiKey, searchOrganizationsForApiKey, updateApiKeyMeta, type ApiKeyFieldErrors, type ApiKeyOwner } from "@/actions/admin-api-keys";
 import type { AdminApiKeyRow } from "@/lib/admin-api-keys";
 
 type FormState = { clientName: string; rateLimit: string };
@@ -135,40 +136,49 @@ export function ApiKeyDialog({
 
         <div className="flex flex-col gap-4 py-2">
           {!apiKey && !ownerFixed && (
-            <FormField label={t("fieldOwner")} htmlFor="ak-owner-type" required error={ownerError ? t("error.ownerRequired") : undefined}>
+            <AdminField label={t("fieldOwner")} htmlFor="ak-owner" required error={ownerError ? t("error.ownerRequired") : undefined}>
               <div className="flex flex-col gap-2">
-                <div className="flex gap-2">
-                  <Button type="button" size="sm" variant={ownerType === "user" ? "default" : "outline"} onClick={() => setOwnerType("user")}>
-                    {t("ownerUser")}
-                  </Button>
-                  <Button type="button" size="sm" variant={ownerType === "organization" ? "default" : "outline"} onClick={() => setOwnerType("organization")}>
-                    {t("ownerOrganization")}
-                  </Button>
-                </div>
+                <Segmented
+                  label={t("fieldOwner")}
+                  value={ownerType}
+                  onValueChange={setOwnerType}
+                  options={[
+                    { value: "user", label: t("ownerUser") },
+                    { value: "organization", label: t("ownerOrganization") },
+                  ]}
+                />
                 {ownerType === "user" ? (
-                  <UserPicker
-                    value={ownerUser}
-                    onChange={setOwnerUser}
+                  <AdminRemoteSelect
+                    id="ak-owner"
+                    invalid={ownerError}
+                    value={ownerUser ? { value: ownerUser.id, label: ownerUser.username ?? ownerUser.id } : null}
+                    onChange={(option) => setOwnerUser(option ? { id: option.value, username: option.label } : null)}
+                    search={async (query) =>
+                      (await searchUsersForLink(query)).map((u) => ({ value: u.id, label: u.username ?? u.id, description: u.email ?? undefined }))
+                    }
                     placeholder={t("ownerUserPlaceholder")}
                     searchPlaceholder={t("ownerUserSearchPlaceholder")}
-                    noResultsLabel={t("ownerNoResults")}
+                    emptyLabel={t("ownerNoResults")}
                   />
                 ) : (
-                  <OrganizationPicker
-                    value={ownerOrg}
-                    onChange={setOwnerOrg}
+                  <AdminRemoteSelect
+                    id="ak-owner"
+                    invalid={ownerError}
+                    value={ownerOrg ? { value: String(ownerOrg.id), label: ownerOrg.name } : null}
+                    onChange={(option) => setOwnerOrg(option ? { id: Number(option.value), name: option.label } : null)}
+                    search={async (query) => (await searchOrganizationsForApiKey(query)).map((o) => ({ value: String(o.id), label: o.name }))}
                     placeholder={t("ownerOrganizationPlaceholder")}
                     searchPlaceholder={t("ownerOrganizationSearchPlaceholder")}
-                    noResultsLabel={t("ownerNoResults")}
+                    emptyLabel={t("ownerNoResults")}
                   />
                 )}
               </div>
-            </FormField>
+            </AdminField>
           )}
-          <FormField label={t("fieldClientName")} htmlFor="ak-client-name" required error={err("clientName")}>
+          <AdminField label={t("fieldClientName")} htmlFor="ak-client-name" required error={err("clientName")}>
             <Input id="ak-client-name" value={form.clientName} onChange={(e) => set("clientName", e.target.value)} aria-invalid={!!fieldErrors.clientName} />
-          </FormField>
-          <FormField label={t("fieldRateLimit")} htmlFor="ak-rate-limit" error={err("rateLimit")} hint={t("fieldRateLimitHint")}>
+          </AdminField>
+          <AdminField label={t("fieldRateLimit")} htmlFor="ak-rate-limit" error={err("rateLimit")} hint={t("fieldRateLimitHint")}>
             <Input
               id="ak-rate-limit"
               type="number"
@@ -177,7 +187,7 @@ export function ApiKeyDialog({
               onChange={(e) => set("rateLimit", e.target.value)}
               aria-invalid={!!fieldErrors.rateLimit}
             />
-          </FormField>
+          </AdminField>
         </div>
 
         <DialogFooter>

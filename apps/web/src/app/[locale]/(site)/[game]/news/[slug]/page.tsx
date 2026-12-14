@@ -13,7 +13,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getPublicNewsArticle } from "@/lib/news-page-data";
-import { listActiveNewsLanguages } from "@/lib/news-languages";
+import { listPublishedNewsLanguages } from "@/lib/news-languages";
 import { sanitizeNewsContent } from "@/lib/news-content-sanitize";
 import { findOrCreateThreadFor } from "@/lib/forum-threads";
 import { FormattedDate } from "@/components/formatted-date";
@@ -43,7 +43,7 @@ export default async function NewsArticlePage({
   const game = await gameFromParams(params);
   const { slug } = await params;
   const sp = await searchParams;
-  const [article, languageOptions] = await Promise.all([getPublicNewsArticle(game, slug), listActiveNewsLanguages()]);
+  const [article, languageOptions] = await Promise.all([getPublicNewsArticle(game, slug), listPublishedNewsLanguages(game)]);
   if (!article) notFound();
   const languageName = languageOptions.find((l) => l.code === article.lang)?.name ?? article.lang;
 

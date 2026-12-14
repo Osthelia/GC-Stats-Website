@@ -1,8 +1,7 @@
 ﻿/**
  * GC-Stats - admin-about
  *
- * Admin server actions managing the public "About" page content: sections
- * and projects, each with FR/EN text fields.
+ * Admin server actions managing the public "About" page projects, each with FR/EN text fields.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -13,7 +12,7 @@
 
 import { eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { aboutSections, aboutProjects, PERMISSIONS } from "@gc-stats/db";
+import { aboutProjects, PERMISSIONS } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
 import { ABOUT_PROJECT_TYPES } from "@/lib/admin-about";
 import { isValidUrl } from "@/lib/admin-validation";
@@ -23,75 +22,6 @@ async function requireAboutActor(): Promise<void> {
   // server action is reachable as its own POST endpoint regardless of which
   // page rendered the form that calls it.
   await requireActorPermission(PERMISSIONS.aboutManage);
-}
-
-const KEY_RE = /^[a-z0-9][a-z0-9-]{0,49}$/;
-
-export type SectionField = "key" | "titleFr" | "titleEn" | "contentFr" | "contentEn" | "order";
-export type SectionFieldErrors = Partial<Record<SectionField, string>>;
-export type SectionResult = { ok: true } | { ok: false; fieldErrors: SectionFieldErrors };
-
-export type SaveAboutSectionInput = {
-  key: string;
-  isNew: boolean;
-  titleFr: string;
-  titleEn: string;
-  contentFr: string;
-  contentEn: string;
-  order: string;
-};
-
-export async function saveAboutSection(input: SaveAboutSectionInput): Promise<SectionResult> {
-  await requireAboutActor();
-
-  const fieldErrors: SectionFieldErrors = {};
-
-  const key = input.key.trim();
-  if (!KEY_RE.test(key)) fieldErrors.key = "invalidKey";
-
-  const titleFr = input.titleFr.trim();
-  const titleEn = input.titleEn.trim();
-  if (!titleFr) fieldErrors.titleFr = "required";
-  if (!titleEn) fieldErrors.titleEn = "required";
-  if (titleFr.length > 255) fieldErrors.titleFr = "tooLong";
-  if (titleEn.length > 255) fieldErrors.titleEn = "tooLong";
-
-  const contentFr = input.contentFr.trim();
-  const contentEn = input.contentEn.trim();
-  if (contentFr.length > 5000) fieldErrors.contentFr = "tooLong";
-  if (contentEn.length > 5000) fieldErrors.contentEn = "tooLong";
-
-  const orderNum = input.order.trim() === "" ? 0 : Number(input.order);
-  if (!Number.isInteger(orderNum) || orderNum < 0) fieldErrors.order = "invalid";
-
-  if (input.isNew) {
-    const [existing] = await db.select({ id: aboutSections.id }).from(aboutSections).where(eq(aboutSections.key, key)).limit(1);
-    if (existing) fieldErrors.key = "keyTaken";
-  }
-
-  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
-
-  const title = { fr: titleFr, en: titleEn };
-  const content = { fr: contentFr, en: contentEn };
-
-  await db
-    .insert(aboutSections)
-    .values({ key, title, content, order: orderNum })
-    .onConflictDoUpdate({ target: aboutSections.key, set: { title, content, order: orderNum } });
-
-  return { ok: true };
-}
-
-export type DeleteSectionResult = { ok: true } | { ok: false; error: "notFound" };
-
-export async function deleteAboutSection(id: number): Promise<DeleteSectionResult> {
-  await requireAboutActor();
-
-  const [existing] = await db.select({ id: aboutSections.id }).from(aboutSections).where(eq(aboutSections.id, id)).limit(1);
-  if (!existing) return { ok: false, error: "notFound" };
-
-  await db.delete(aboutSections).where(eq(aboutSections.id, id));
-  return { ok: true };
 }
 
 export type ProjectField = "name" | "type" | "descriptionFr" | "descriptionEn" | "url" | "logoUrl" | "order";

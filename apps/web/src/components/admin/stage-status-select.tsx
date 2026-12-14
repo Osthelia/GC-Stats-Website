@@ -9,7 +9,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { STAGE_STATUSES, type StageStatus } from "@/lib/stage-status";
 
 /** Status picker for both stages and containers. */
@@ -25,20 +25,15 @@ export function StageStatusSelect({
   invalid?: boolean;
 }) {
   const t = useTranslations("admin.tournaments.stages");
-  const items = Object.fromEntries(STAGE_STATUSES.map((s) => [s, t(`stageStatus.${s}`)]));
 
   return (
-    <Select items={items} value={value} onValueChange={(v) => v && onChange(v as StageStatus)}>
-      <SelectTrigger id={id} className="w-full" aria-invalid={invalid}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {STAGE_STATUSES.map((s) => (
-          <SelectItem key={s} value={s}>
-            {items[s]}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    <AdminSelectField
+      id={id}
+      searchable={false}
+      value={value}
+      options={STAGE_STATUSES.map((s) => ({ value: s, label: t(`stageStatus.${s}`) }))}
+      onValueChange={(v) => v && onChange(v as StageStatus)}
+      invalid={invalid}
+    />
   );
 }

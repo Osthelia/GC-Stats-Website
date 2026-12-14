@@ -16,9 +16,9 @@ import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { LiquipediaMappingTable, type RowState } from "@/components/admin/liquipedia-mapping-table";
 import { saveLiquipediaBracketTemplates, type LiquipediaBracketRowError } from "@/actions/admin-liquipedia";
 import { parseBracketEntries, validateBracketTemplate, type BracketEntry } from "@/lib/liquipedia-bracket-wikicode";
@@ -152,72 +152,70 @@ export function TournamentLiquipediaBracketsPanel({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-      <Card className="lg:col-span-1">
-        <CardHeader>
-          <CardTitle className="text-base">{t("brackets.wikicodeTitle")}</CardTitle>
-          <CardDescription>{t("brackets.wikicodeDescription")}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          <Textarea
-            rows={10}
-            value={wikicode}
-            onChange={(e) => setWikicode(e.target.value)}
-            placeholder={t("brackets.wikicodePlaceholder")}
-            className="font-mono text-xs"
-          />
-          <div className="flex flex-wrap items-center gap-3">
-            <Button variant="outline" onClick={handleAnalyze} disabled={wikicode.trim() === ""}>
-              {t("brackets.analyzeButton")}
+      <AdminSectionCard
+        className="lg:col-span-1"
+        title={t("brackets.wikicodeTitle")}
+        description={t("brackets.wikicodeDescription")}
+        contentClassName="flex flex-col gap-3"
+      >
+        <Textarea
+          rows={10}
+          value={wikicode}
+          onChange={(e) => setWikicode(e.target.value)}
+          placeholder={t("brackets.wikicodePlaceholder")}
+          className="font-mono text-xs"
+        />
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="outline" onClick={handleAnalyze} disabled={wikicode.trim() === ""}>
+            {t("brackets.analyzeButton")}
+          </Button>
+          {entries !== null && (
+            <span className={cn("text-xs", entries.length === 0 ? "text-destructive" : "text-muted-foreground")}>
+              {entries.length === 0 ? t("brackets.noneFound") : t("brackets.foundCount", { count: entries.length })}
+            </span>
+          )}
+        </div>
+      </AdminSectionCard>
+
+      <AdminSectionCard
+        className="lg:col-span-2"
+        title={t("brackets.tableTitle", { missing: missingCount, total: brackets.length })}
+        description={t("toggleHint")}
+        contentClassName="flex flex-col gap-3"
+      >
+        <LiquipediaMappingTable
+          items={brackets.map((bracket) => ({
+            id: bracket.id,
+            label: bracket.label ? `${bracket.stageName}, ${bracket.label}` : bracket.stageName,
+            sublabel: bracket.containerNames.join(", "),
+            currentName: bracket.template,
+          }))}
+          rows={rows}
+          rowErrors={rowErrors}
+          suggestions={suggestions}
+          canManage={canManage}
+          labelColumn={t("brackets.columnBracket")}
+          nameColumn={t("brackets.columnTemplate")}
+          namePlaceholder={t("brackets.templatePlaceholder")}
+          errorText={(error) => t(`brackets.error.${error.error}`)}
+          onToggle={toggleRow}
+          onEditName={editName}
+        />
+
+        {formError && (
+          <p role="alert" className="text-xs text-destructive">
+            {formError}
+          </p>
+        )}
+        {canManage && (
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-muted-foreground">{t("checkedCount", { count: checkedCount })}</span>
+            <Button onClick={handleSave} disabled={isPending || checkedCount === 0}>
+              {isPending ? t("saving") : t("saveButton")}
             </Button>
-            {entries !== null && (
-              <span className={cn("text-xs", entries.length === 0 ? "text-destructive" : "text-muted-foreground")}>
-                {entries.length === 0 ? t("brackets.noneFound") : t("brackets.foundCount", { count: entries.length })}
-              </span>
-            )}
           </div>
-        </CardContent>
-      </Card>
-
-      <Card className="lg:col-span-2">
-        <CardHeader>
-          <CardTitle className="text-base">{t("brackets.tableTitle", { missing: missingCount, total: brackets.length })}</CardTitle>
-          <CardDescription>{t("toggleHint")}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          <LiquipediaMappingTable
-            items={brackets.map((bracket) => ({
-              id: bracket.id,
-              label: bracket.label ? `${bracket.stageName}, ${bracket.label}` : bracket.stageName,
-              sublabel: bracket.containerNames.join(", "),
-              currentName: bracket.template,
-            }))}
-            rows={rows}
-            rowErrors={rowErrors}
-            suggestions={suggestions}
-            canManage={canManage}
-            labelColumn={t("brackets.columnBracket")}
-            nameColumn={t("brackets.columnTemplate")}
-            namePlaceholder={t("brackets.templatePlaceholder")}
-            errorText={(error) => t(`brackets.error.${error.error}`)}
-            onToggle={toggleRow}
-            onEditName={editName}
-          />
-
-          {formError && (
-            <p role="alert" className="text-xs text-destructive">
-              {formError}
-            </p>
-          )}
-          {canManage && (
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs text-muted-foreground">{t("checkedCount", { count: checkedCount })}</span>
-              <Button onClick={handleSave} disabled={isPending || checkedCount === 0}>
-                {isPending ? t("saving") : t("saveButton")}
-              </Button>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+        )}
+      </AdminSectionCard>
     </div>
   );
 }

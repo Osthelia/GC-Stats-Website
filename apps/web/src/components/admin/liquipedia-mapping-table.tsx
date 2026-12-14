@@ -15,8 +15,8 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CheckIcon, XIcon } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { RequiredMark } from "@/components/admin/required-mark";
 import type { MatchConfidence } from "@/lib/liquipedia-team-match";
 import { cn } from "@/lib/utils";
@@ -26,13 +26,13 @@ export type RowState = { name: string; checked: boolean; confidence: RowConfiden
 export type MappingItem = { id: number; label: string; badge?: string; sublabel?: string; currentName: string | null };
 export type MappingRowError = { error: string; teamName?: string };
 
-const CONFIDENCE_CLASS: Record<RowConfidence, string> = {
-  exact: "bg-emerald-500/15 text-emerald-400",
-  confident: "bg-sky-500/15 text-sky-400",
-  possible: "bg-amber-500/15 text-amber-400",
-  manual: "bg-violet-500/15 text-violet-400",
-  linked: "bg-muted text-muted-foreground",
-  none: "bg-muted text-muted-foreground",
+const CONFIDENCE_VARIANT: Record<RowConfidence, "success" | "info" | "warning" | "default" | "secondary"> = {
+  exact: "success",
+  confident: "info",
+  possible: "warning",
+  manual: "default",
+  linked: "secondary",
+  none: "secondary",
 };
 
 export function LiquipediaMappingTable({
@@ -64,7 +64,7 @@ export function LiquipediaMappingTable({
   const t = useTranslations("admin.tournaments.liquipedia");
 
   return (
-    <div className="overflow-x-auto rounded-md border">
+    <div className="overflow-x-auto rounded-xl border">
       <table className="w-full text-sm">
         <thead className="bg-muted/40 text-left text-xs text-muted-foreground">
           <tr>
@@ -89,14 +89,14 @@ export function LiquipediaMappingTable({
                 className={cn(
                   "border-t transition-colors select-none active:brightness-125",
                   canManage && "cursor-pointer",
-                  row.checked ? "bg-emerald-500/10 hover:bg-emerald-500/15" : "bg-red-500/10 hover:bg-red-500/15",
+                  row.checked ? "bg-success/10 hover:bg-success/15" : "bg-destructive/10 hover:bg-destructive/15",
                 )}
               >
                 <td className="px-3 py-2 align-top">
                   <span
                     className={cn(
                       "mt-1.5 flex size-4 items-center justify-center rounded border",
-                      row.checked ? "border-emerald-500 bg-emerald-500 text-white" : "border-red-500/70 text-red-400",
+                      row.checked ? "border-success bg-success text-white" : "border-destructive/70 text-destructive",
                     )}
                     aria-label={row.checked ? t("rowChecked") : t("rowUnchecked")}
                   >
@@ -106,7 +106,11 @@ export function LiquipediaMappingTable({
                 <td className="px-3 py-2 align-top">
                   <div className="mt-1 flex items-center gap-2 font-medium">
                     {item.label}
-                    {item.badge && <Badge className="bg-muted text-[10px] text-muted-foreground uppercase">{item.badge}</Badge>}
+                    {item.badge && (
+                      <Badge variant="secondary" className="text-[10px] uppercase">
+                        {item.badge}
+                      </Badge>
+                    )}
                   </div>
                   {item.sublabel && <div className="text-xs text-muted-foreground">{item.sublabel}</div>}
                   {item.currentName && row.confidence === "linked" && row.name !== item.currentName && (
@@ -129,7 +133,7 @@ export function LiquipediaMappingTable({
                   )}
                 </td>
                 <td className="px-3 py-2 align-top">
-                  <Badge className={cn("mt-1", CONFIDENCE_CLASS[row.confidence])}>
+                  <Badge variant={CONFIDENCE_VARIANT[row.confidence]} className="mt-1">
                     {t(`confidence.${row.confidence}`)}
                     {row.score !== null && row.confidence !== "exact" ? ` ${row.score}%` : row.confidence === "exact" ? " 100%" : ""}
                   </Badge>

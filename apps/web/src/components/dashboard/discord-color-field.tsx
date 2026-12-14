@@ -11,8 +11,8 @@
 "use client";
 
 import { RotateCcw } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { AdminField } from "@/components/admin/admin-field";
 
 export function DiscordColorField({
   id,
@@ -35,14 +35,14 @@ export function DiscordColorField({
   onChange: (value: string | null) => void;
 }) {
   return (
-    <FormField label={label} htmlFor={id} error={error} hint={hint}>
+    <AdminField label={label} htmlFor={id} error={error} hint={hint}>
       <div className="flex items-center gap-2">
         <input
           id={id}
           type="color"
           value={value ?? fallback}
           onChange={(event) => onChange(event.target.value)}
-          className="h-9 w-14 cursor-pointer rounded-md border bg-transparent p-1 transition-opacity active:opacity-70"
+          className="h-10 w-14 cursor-pointer rounded-xl border border-input bg-card p-1 transition-opacity active:opacity-70"
         />
         <span className="font-mono text-xs text-muted-foreground">{value ?? fallback}</span>
         {value && (
@@ -52,6 +52,6 @@ export function DiscordColorField({
           </Button>
         )}
       </div>
-    </FormField>
+    </AdminField>
   );
 }

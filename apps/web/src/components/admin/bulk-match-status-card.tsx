@@ -12,23 +12,23 @@ import { useMemo, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FormField } from "@/components/admin/form-field";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { AdminField } from "@/components/admin/admin-field";
 import { AdminSortableThClient } from "@/components/admin/admin-sortable-th-client";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { matchStatusBadgeClass } from "@/lib/status-colors";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { matchStatusBadgeVariant } from "@/lib/status-colors";
 import { bulkSetMatchStatus, type MatchStatus } from "@/actions/admin-tournament-operations";
 import type { AdminContainerOption } from "@/lib/admin-tournament-detail";
 import type { AdminMatchListRow } from "@/lib/admin-matches";
 import { useDisplayTimezone } from "@/lib/site-settings";
 import { zonedInputToIso } from "@/lib/datetime-local";
 import { useGame } from "@/lib/use-game";
+import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
 
 const ALL = "all";
 const STATUSES: MatchStatus[] = ["pending", "live", "completed"];
@@ -165,157 +165,114 @@ export function BulkMatchStatusCard({
   const statusLabel = (s: MatchStatus) => t(`status.${s}`);
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("statusSectionTitle")}</CardTitle>
-        <CardDescription>{t("statusSectionHint")}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          <FormField label={t("fieldStage")} htmlFor="op-status-stage">
-            <Select
-              items={{ [ALL]: t("fieldStageAll"), ...Object.fromEntries(stageNames.map((s) => [s, s])) }}
-              value={stageFilter}
-              onValueChange={(v) => v && handleStageChange(v)}
-            >
-              <SelectTrigger id="op-status-stage" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL}>{t("fieldStageAll")}</SelectItem>
-                {stageNames.map((s) => (
-                  <SelectItem key={s} value={s}>
-                    {s}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
-          <FormField label={t("fieldContainerScope")} htmlFor="op-status-container">
-            <Select
-              items={{ [ALL]: t("fieldContainerScopeAll"), ...Object.fromEntries(containerChoices.map((c) => [String(c.id), `${c.stageName} · ${c.name}`])) }}
-              value={containerFilter}
-              onValueChange={(v) => v && setContainerFilter(v)}
-            >
-              <SelectTrigger id="op-status-container" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL}>{t("fieldContainerScopeAll")}</SelectItem>
-                {containerChoices.map((c) => (
-                  <SelectItem key={c.id} value={String(c.id)}>
-                    {c.stageName} · {c.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
-          <FormField label={t("fieldCurrentStatus")} htmlFor="op-status-current">
-            <Select
-              items={{ [ALL]: t("fieldCurrentStatusAll"), ...Object.fromEntries(STATUSES.map((s) => [s, statusLabel(s)])) }}
-              value={statusFilter}
-              onValueChange={(v) => v && setStatusFilter(v)}
-            >
-              <SelectTrigger id="op-status-current" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL}>{t("fieldCurrentStatusAll")}</SelectItem>
-                {STATUSES.map((s) => (
-                  <SelectItem key={s} value={s}>
-                    {statusLabel(s)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
-          <FormField label={t("fieldDateFrom")} htmlFor="op-status-date-from">
-            <Input id="op-status-date-from" type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} />
-          </FormField>
-          <FormField label={t("fieldDateTo")} htmlFor="op-status-date-to">
-            <Input id="op-status-date-to" type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
-          </FormField>
-        </div>
+    <AdminSectionCard title={t("statusSectionTitle")} description={t("statusSectionHint")} contentClassName="flex flex-col gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <AdminField label={t("fieldStage")} htmlFor="op-status-stage">
+          <AdminSelectField
+            id="op-status-stage"
+            searchable={false}
+            value={stageFilter}
+            options={[{ value: ALL, label: t("fieldStageAll") }, ...stageNames.map((s) => ({ value: s, label: s }))]}
+            onValueChange={(v) => handleStageChange(v)}
+          />
+        </AdminField>
+        <AdminField label={t("fieldContainerScope")} htmlFor="op-status-container">
+          <AdminSelectField
+            id="op-status-container"
+            value={containerFilter}
+            options={[
+              { value: ALL, label: t("fieldContainerScopeAll") },
+              ...containerChoices.map((c) => ({ value: String(c.id), label: `${c.stageName} · ${c.name}` })),
+            ]}
+            onValueChange={(v) => setContainerFilter(v)}
+          />
+        </AdminField>
+        <AdminField label={t("fieldCurrentStatus")} htmlFor="op-status-current">
+          <AdminSelectField
+            id="op-status-current"
+            searchable={false}
+            value={statusFilter}
+            options={[{ value: ALL, label: t("fieldCurrentStatusAll") }, ...STATUSES.map((s) => ({ value: s, label: statusLabel(s) }))]}
+            onValueChange={(v) => setStatusFilter(v)}
+          />
+        </AdminField>
+        <AdminField label={t("fieldDateFrom")} htmlFor="op-status-date-from">
+          <DateInput id="op-status-date-from" value={dateFrom} onChange={(v) => setDateFrom(v)} />
+        </AdminField>
+        <AdminField label={t("fieldDateTo")} htmlFor="op-status-date-to">
+          <DateInput id="op-status-date-to" value={dateTo} onChange={(v) => setDateTo(v)} />
+        </AdminField>
+      </div>
 
-        <div className="max-h-[480px] overflow-auto rounded-md border">
-          <Table>
-            <TableHeader>
+      <div className="max-h-[480px] overflow-auto rounded-md border">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-10">
+                <Checkbox checked={allVisibleSelected} disabled={rows.length === 0} onCheckedChange={toggleAllVisible} aria-label={t("selectAllVisible")} />
+              </TableHead>
+              <AdminSortableThClient col="phase" label={t("columnPhase")} sort={sort} direction={direction} onSort={handleSort} />
+              <AdminSortableThClient col="round" label={t("columnRound")} sort={sort} direction={direction} onSort={handleSort} />
+              <TableHead>{t("columnMatch")}</TableHead>
+              <AdminSortableThClient col="status" label={t("columnStatus")} sort={sort} direction={direction} onSort={handleSort} />
+              <AdminSortableThClient col="scheduledAt" label={t("columnScheduledAt")} sort={sort} direction={direction} onSort={handleSort} />
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.length === 0 && (
               <TableRow>
-                <TableHead className="w-10">
-                  <Checkbox checked={allVisibleSelected} disabled={rows.length === 0} onCheckedChange={toggleAllVisible} aria-label={t("selectAllVisible")} />
-                </TableHead>
-                <AdminSortableThClient col="phase" label={t("columnPhase")} sort={sort} direction={direction} onSort={handleSort} />
-                <AdminSortableThClient col="round" label={t("columnRound")} sort={sort} direction={direction} onSort={handleSort} />
-                <TableHead>{t("columnMatch")}</TableHead>
-                <AdminSortableThClient col="status" label={t("columnStatus")} sort={sort} direction={direction} onSort={handleSort} />
-                <AdminSortableThClient col="scheduledAt" label={t("columnScheduledAt")} sort={sort} direction={direction} onSort={handleSort} />
+                <TableCell colSpan={6} className="py-8 text-center text-sm text-muted-foreground">
+                  {t("statusListEmpty")}
+                </TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.length === 0 && (
-                <TableRow>
-                  <TableCell colSpan={6} className="py-8 text-center text-sm text-muted-foreground">
-                    {t("statusListEmpty")}
-                  </TableCell>
-                </TableRow>
-              )}
-              {rows.map((m) => (
-                <TableRow key={m.id} data-state={selected.has(m.id) ? "selected" : undefined} className="cursor-pointer" onClick={() => toggle(m.id)}>
-                  <TableCell onClick={(e) => e.stopPropagation()}>
-                    <Checkbox checked={selected.has(m.id)} onCheckedChange={() => toggle(m.id)} />
-                  </TableCell>
-                  <TableCell className="text-sm text-muted-foreground">
-                    {m.stageName} · {m.containerName}
-                  </TableCell>
-                  <TableCell className="text-sm text-muted-foreground">{m.round}</TableCell>
-                  <TableCell className="font-medium">
-                    {m.entrantAName ?? t("tbdLabel")} <span className="text-muted-foreground">vs</span> {m.entrantBName ?? t("tbdLabel")}
-                  </TableCell>
-                  <TableCell>
-                    <Badge className={matchStatusBadgeClass(m.status)}>{statusLabel(m.status)}</Badge>
-                  </TableCell>
-                  <TableCell className="text-sm text-muted-foreground">{m.scheduledAt ? dateFormat.format(new Date(m.scheduledAt)) : "–"}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+            )}
+            {rows.map((m) => (
+              <TableRow key={m.id} data-state={selected.has(m.id) ? "selected" : undefined} className="cursor-pointer" onClick={() => toggle(m.id)}>
+                <TableCell onClick={(e) => e.stopPropagation()}>
+                  <Checkbox checked={selected.has(m.id)} onCheckedChange={() => toggle(m.id)} />
+                </TableCell>
+                <TableCell className="text-sm text-muted-foreground">
+                  {m.stageName} · {m.containerName}
+                </TableCell>
+                <TableCell className="text-sm text-muted-foreground">{m.round}</TableCell>
+                <TableCell className="font-medium">
+                  {m.entrantAName ?? t("tbdLabel")} <span className="text-muted-foreground">vs</span> {m.entrantBName ?? t("tbdLabel")}
+                </TableCell>
+                <TableCell>
+                  <Badge variant={matchStatusBadgeVariant(m.status)}>{statusLabel(m.status)}</Badge>
+                </TableCell>
+                <TableCell className="text-sm text-muted-foreground">{m.scheduledAt ? dateFormat.format(new Date(m.scheduledAt)) : "–"}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
 
-        <div className="flex flex-wrap items-end gap-3">
-          <p className="text-sm text-muted-foreground">{t("statusSelectedCount", { selected: visibleSelected.length, total: rows.length })}</p>
-          <FormField label={t("fieldTargetStatus")} htmlFor="op-status-target" className="ml-auto w-48">
-            <Select
-              items={Object.fromEntries(STATUSES.map((s) => [s, statusLabel(s)]))}
-              value={targetStatus}
-              onValueChange={(v) => v && setTargetStatus(v as MatchStatus)}
-            >
-              <SelectTrigger id="op-status-target" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {STATUSES.map((s) => (
-                  <SelectItem key={s} value={s}>
-                    {statusLabel(s)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
-          <Button onClick={() => setConfirmOpen(true)} disabled={isPending || visibleSelected.length === 0}>
-            {isPending ? t("statusSubmitting") : t("statusSubmitButton")}
-          </Button>
-        </div>
+      <div className="flex flex-wrap items-end gap-3">
+        <p className="text-sm text-muted-foreground">{t("statusSelectedCount", { selected: visibleSelected.length, total: rows.length })}</p>
+        <AdminField label={t("fieldTargetStatus")} htmlFor="op-status-target" className="ml-auto w-48">
+          <AdminSelectField
+            id="op-status-target"
+            searchable={false}
+            value={targetStatus}
+            options={STATUSES.map((s) => ({ value: s, label: statusLabel(s) }))}
+            onValueChange={(v) => setTargetStatus(v as MatchStatus)}
+          />
+        </AdminField>
+        <Button onClick={() => setConfirmOpen(true)} disabled={isPending || visibleSelected.length === 0}>
+          {isPending ? t("statusSubmitting") : t("statusSubmitButton")}
+        </Button>
+      </div>
 
-        <ConfirmDialog
-          open={confirmOpen}
-          onOpenChange={setConfirmOpen}
-          title={t("statusSectionTitle")}
-          description={t("statusConfirm", { count: visibleSelected.length, status: statusLabel(targetStatus) })}
-          confirmLabel={t("statusSubmitButton")}
-          cancelLabel={t("cancel")}
-          onConfirm={handleApply}
-        />
-      </CardContent>
-    </Card>
+      <AdminConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={t("statusSectionTitle")}
+        description={t("statusConfirm", { count: visibleSelected.length, status: statusLabel(targetStatus) })}
+        confirmLabel={t("statusSubmitButton")}
+        cancelLabel={t("cancel")}
+        onConfirm={handleApply}
+      />
+    </AdminSectionCard>
   );
 }

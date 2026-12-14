@@ -8,6 +8,8 @@
 
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
 import { BracketViewerCanvas } from "@/components/admin/bracket-viewer/bracket-viewer-canvas";
 import { BracketViewerBracketGroups } from "@/components/admin/bracket-viewer/bracket-viewer-bracket-groups";
 import { BracketViewerGroupMatches } from "@/components/admin/bracket-viewer/bracket-viewer-group-matches";
@@ -74,8 +76,8 @@ export async function BracketViewerPanel({
                   href={{ pathname: `/admin/tournaments/${tournamentId}/${pagePath}`, query: { stage: stage.id } }}
                   className={
                     on
-                      ? "rounded-lg bg-primary px-3 py-1.5 text-[13px] font-bold text-primary-foreground"
-                      : "rounded-lg border bg-muted px-3 py-1.5 text-[13px] font-semibold text-muted-foreground hover:text-foreground"
+                      ? "rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground"
+                      : "rounded-lg bg-muted px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground active:translate-y-px"
                   }
                 >
                   {stage.name}
@@ -88,27 +90,26 @@ export async function BracketViewerPanel({
         )}
 
         {showEditorLink && (
-          <Link
-            href={`/admin/tournaments/${tournamentId}/stages/${activeStage.id}/editor`}
-            className="text-xs text-muted-foreground hover:text-foreground hover:underline"
-          >
-            {tViewer("openInEditor")}
-          </Link>
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/admin/tournaments/${tournamentId}/stages/${activeStage.id}/editor`}>{tViewer("openInEditor")}</Link>
+          </Button>
         )}
       </div>
 
       {activeStage.containers.length === 0 && (
-        <p className="rounded-xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">{t("noContainers")}</p>
+        <p className="rounded-2xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">{t("noContainers")}</p>
       )}
 
       {graphContainers.length > 0 && (
-        <div className="flex flex-col gap-3 rounded-xl border p-4">
-          {bracketGroups.length > 1 ? (
-            <BracketViewerBracketGroups tournamentId={tournamentId} groups={bracketGroups} tbdLabel={t("tbd")} />
-          ) : (
-            <BracketViewerCanvas tournamentId={tournamentId} containers={graphContainers} tbdLabel={t("tbd")} />
-          )}
-        </div>
+        <Card className="gap-3 py-4">
+          <CardContent className="px-4">
+            {bracketGroups.length > 1 ? (
+              <BracketViewerBracketGroups tournamentId={tournamentId} groups={bracketGroups} tbdLabel={t("tbd")} />
+            ) : (
+              <BracketViewerCanvas tournamentId={tournamentId} containers={graphContainers} tbdLabel={t("tbd")} />
+            )}
+          </CardContent>
+        </Card>
       )}
 
       {groupContainers.length > 0 && <BracketViewerGroupMatches tournamentId={tournamentId} containers={groupContainers} />}
@@ -116,10 +117,14 @@ export async function BracketViewerPanel({
       {emptyContainers.length > 0 && (
         <div className="flex flex-col gap-4">
           {emptyContainers.map((container) => (
-            <div key={container.id} className="rounded-xl border p-4">
-              <h2 className="text-[13.5px] font-bold tracking-tight">{container.name}</h2>
-              <p className="mt-3 rounded-lg border border-dashed px-3 py-6 text-center text-xs text-muted-foreground">{t("containerNotStarted")}</p>
-            </div>
+            <Card key={container.id} className="gap-3 py-4">
+              <CardHeader className="px-4">
+                <CardTitle>{container.name}</CardTitle>
+              </CardHeader>
+              <CardContent className="px-4">
+                <p className="rounded-lg border border-dashed px-3 py-6 text-center text-sm text-muted-foreground">{t("containerNotStarted")}</p>
+              </CardContent>
+            </Card>
           ))}
         </div>
       )}

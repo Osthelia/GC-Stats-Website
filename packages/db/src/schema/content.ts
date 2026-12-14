@@ -1,7 +1,7 @@
 /**
  * GC-Stats — content module
  *
- * News (authors, languages, articles, messages, relations, images), forum
+ * News (authors, articles, messages, relations, images), forum
  * (threads, messages, moderation suspects, user reports), emotes and
  * reactions, sanctions, change requests (with items, messages, Discord
  * notices), and the Data Explorer API keys/usage/error log tables.
@@ -26,17 +26,6 @@ export const newsAuthors = pgTable("news_authors", {
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
   bio: text("bio"),
-});
-
-// Reference list of selectable article languages, editable from /admin (like
-// point types/emotes) rather than hardcoded — a `code` is a natural key
-// (ISO-ish, e.g. 'en'/'zh_Hans', mirrors V1's lang/*.php directories) so it
-// doubles as the FK target for news.lang without a surrogate id.
-export const newsLanguages = pgTable("news_languages", {
-  code: varchar("code", { length: 10 }).primaryKey(),
-  name: text("name").notNull(),
-  sortOrder: integer("sort_order").notNull().default(0),
-  isActive: boolean("is_active").notNull().default(true),
 });
 
 // --- Forum -----------------------------------------------------------------

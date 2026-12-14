@@ -13,8 +13,17 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { BarChart3, Ban, PauseCircle, PlayCircle, ShieldCheck, Trash2 } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@osthelia/dashboard-ui/components/alert-dialog";
 import { deletePublicApiKey, setPublicApiKeySuspended, setUserApiAccessBlocked, type AdminPublicApiKeyResult } from "@/actions/admin-public-api-keys";
 import type { AdminPublicApiKeyRow } from "@/lib/admin-public-api-keys";
 
@@ -52,9 +61,11 @@ export function PublicApiKeyActions({ apiKey, canManage, showStats = true }: { a
   return (
     <div className="flex flex-wrap gap-2">
       {showStats && (
-        <Button variant="outline" size="sm" render={<Link href={`/admin/api-keys/${apiKey.id}`} />}>
-          <BarChart3 />
-          {t("statsAndEdit")}
+        <Button variant="outline" size="sm" asChild>
+          <Link href={`/admin/api-keys/${apiKey.id}`}>
+            <BarChart3 />
+            {t("statsAndEdit")}
+          </Link>
         </Button>
       )}
       {canManage && (
@@ -89,17 +100,29 @@ export function PublicApiKeyActions({ apiKey, canManage, showStats = true }: { a
         </>
       )}
 
-      <ConfirmDialog
-        open={confirming !== null}
-        onOpenChange={(open) => !open && setConfirming(null)}
-        title={confirming ? t(`confirm.${confirming}.title`) : ""}
-        description={confirming ? t(`confirm.${confirming}.description`, { name: apiKey.clientName, owner: apiKey.username ?? apiKey.email ?? "-" }) : ""}
-        confirmLabel={confirming ? t(confirming) : ""}
-        cancelLabel={t("cancel")}
-        onConfirm={() => confirming && run(confirming)}
-        isPending={isPending}
-        destructive={confirming === "block" || confirming === "delete" || confirming === "suspend"}
-      />
+      <AlertDialog open={confirming !== null} onOpenChange={(open) => !open && !isPending && setConfirming(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{confirming ? t(`confirm.${confirming}.title`) : ""}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {confirming ? t(`confirm.${confirming}.description`, { name: apiKey.clientName, owner: apiKey.username ?? apiKey.email ?? "-" }) : ""}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isPending}>{t("cancel")}</AlertDialogCancel>
+            <AlertDialogAction
+              variant={confirming === "block" || confirming === "delete" || confirming === "suspend" ? "destructive" : "default"}
+              disabled={isPending}
+              onClick={(e) => {
+                e.preventDefault();
+                if (confirming) run(confirming);
+              }}
+            >
+              {confirming ? t(confirming) : ""}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

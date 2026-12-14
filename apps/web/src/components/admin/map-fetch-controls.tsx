@@ -12,15 +12,16 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import { GameSearchDialog } from "@/components/admin/game-search-dialog";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { cn } from "@/lib/utils";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { PersonPicker } from "@/components/admin/person-picker";
 import { searchPeopleForMapFetch } from "@/actions/admin-ghost-matches";
 import {
@@ -142,6 +143,7 @@ function MissingPuuidsDialog({
             {t("cancel")}
           </Button>
           <Button disabled={pending || !allResolved} onClick={() => onResolve(Object.fromEntries(players.map((p) => [p.puuid, selections[p.puuid]!.id])))}>
+            {pending && <Spinner />}
             {pending ? t("fetching") : t("resolveAndRetry")}
           </Button>
         </DialogFooter>
@@ -174,7 +176,10 @@ function TeamColorAmbiguousDialog({
         </DialogHeader>
         <div className="grid grid-cols-1 gap-6 py-4 sm:grid-cols-2">
           {rosters.map((roster) => (
-            <div key={roster.color} className={cn("flex flex-col gap-4 rounded-lg border p-5", roster.color === suggested && "border-primary bg-primary/5")}>
+            <div
+              key={roster.color}
+              className={cn("flex flex-col gap-4 rounded-xl border border-border/60 p-5", roster.color === suggested && "border-primary bg-primary/5")}
+            >
               <div className="flex items-center justify-between gap-3">
                 <span className="flex items-center gap-2 text-base font-semibold">
                   {roster.color}
@@ -268,8 +273,6 @@ function MergeSegmentsDialog({
     });
   }
 
-  const regionItems: Record<string, string> = Object.fromEntries(RIOT_RELAY_REGIONS.map((r) => [r, r.toUpperCase()]));
-
   return (
     <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
       <DialogContent>
@@ -279,34 +282,30 @@ function MergeSegmentsDialog({
         </DialogHeader>
 
         <div className="flex flex-col gap-4 py-2">
-          <FormField label={t("mergeRegion")} htmlFor="merge-region" required>
-            <Select items={regionItems} value={region} onValueChange={(v) => v && setRegion(v as RiotRelayRegion)}>
-              <SelectTrigger id="merge-region" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {RIOT_RELAY_REGIONS.map((r) => (
-                  <SelectItem key={r} value={r}>
-                    {r.toUpperCase()}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
+          <AdminField label={t("mergeRegion")} htmlFor="merge-region" required>
+            <AdminSelectField
+              id="merge-region"
+              searchable={false}
+              className="w-full"
+              value={region}
+              options={RIOT_RELAY_REGIONS.map((r) => ({ value: r, label: r.toUpperCase() }))}
+              onValueChange={(v) => setRegion(v as RiotRelayRegion)}
+            />
+          </AdminField>
 
           <div className="flex flex-col gap-3">
             {segments.map((segment, index) => (
-              <div key={index} className="flex flex-col gap-2 rounded-lg border p-3">
+              <div key={index} className="flex flex-col gap-2 rounded-xl border border-border/60 p-3">
                 <div className="grid grid-cols-[1fr_6rem_6rem_auto] items-end gap-2">
-                  <FormField label={t("mergeSegmentMatchId")} htmlFor={`merge-matchid-${index}`} required>
+                  <AdminField label={t("mergeSegmentMatchId")} htmlFor={`merge-matchid-${index}`} required>
                     <Input
                       id={`merge-matchid-${index}`}
                       className="font-mono text-xs"
                       value={segment.matchId}
                       onChange={(e) => updateSegment(index, { matchId: e.target.value })}
                     />
-                  </FormField>
-                  <FormField label={t("mergeSegmentStartRound")} htmlFor={`merge-start-${index}`} required>
+                  </AdminField>
+                  <AdminField label={t("mergeSegmentStartRound")} htmlFor={`merge-start-${index}`} required>
                     <Input
                       id={`merge-start-${index}`}
                       type="number"
@@ -314,8 +313,8 @@ function MergeSegmentsDialog({
                       value={segment.startRound}
                       onChange={(e) => updateSegment(index, { startRound: e.target.value })}
                     />
-                  </FormField>
-                  <FormField label={t("mergeSegmentEndRound")} htmlFor={`merge-end-${index}`} required>
+                  </AdminField>
+                  <AdminField label={t("mergeSegmentEndRound")} htmlFor={`merge-end-${index}`} required>
                     <Input
                       id={`merge-end-${index}`}
                       type="number"
@@ -324,7 +323,7 @@ function MergeSegmentsDialog({
                       value={segment.toLastRound ? "" : segment.endRound}
                       onChange={(e) => updateSegment(index, { endRound: e.target.value })}
                     />
-                  </FormField>
+                  </AdminField>
                   <Button
                     type="button"
                     variant="outline"
@@ -374,6 +373,7 @@ function MergeSegmentsDialog({
             {t("cancel")}
           </Button>
           <Button onClick={handleSubmit} disabled={isPending}>
+            {isPending && <Spinner />}
             {isPending ? t("saving") : t("mergeButton")}
           </Button>
         </DialogFooter>
@@ -461,9 +461,11 @@ export function MapFetchControls({
   return (
     <div className="flex flex-wrap items-center justify-end gap-1.5">
       <Button variant="outline" size="sm" disabled={!apiMatchId || fetchPending} onClick={() => runFetch()}>
+        {fetchPending && <Spinner />}
         {fetchPending ? t("fetching") : t("fetchButton")}
       </Button>
       <Button variant="outline" size="sm" disabled={!apiMatchId || renewPending} onClick={handleRenew}>
+        {renewPending && <Spinner />}
         {renewPending ? t("renewing") : t("renewButton")}
       </Button>
       <Button variant="outline" size="sm" onClick={() => setSearchOpen(true)}>

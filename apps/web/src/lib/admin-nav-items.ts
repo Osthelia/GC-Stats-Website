@@ -18,7 +18,6 @@ import {
   Shield,
   User,
   KeyRound,
-  Landmark,
   Info,
   KeySquare,
   Smile,
@@ -26,7 +25,6 @@ import {
   Building2,
   FileEdit,
   Swords,
-  Languages,
   Flag,
   ShieldAlert,
   Radar,
@@ -39,6 +37,7 @@ import {
   Library,
 } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
+import type { GameSlug } from "@gc-stats/db/game";
 
 export type AdminNavItem = {
   href: string;
@@ -49,6 +48,8 @@ export type AdminNavItem = {
   permission?: string;
   /** Item hidden unless the viewer is a super admin (role/permission management — see packages/db/src/permissions.ts). */
   superAdminOnly?: boolean;
+  /** Game sections only: the games that have this section, omitted means every game. */
+  games?: GameSlug[];
 };
 
 // Shared between the sidebar (admin-sidebar.tsx, which also needs icons/
@@ -67,17 +68,11 @@ export const ADMIN_GAME_ITEMS: AdminNavItem[] = [
   { href: "/admin/resources", labelKey: "resources", icon: Library, exact: false, permission: PERMISSIONS.resourcesView },
   { href: "/admin/point-types", labelKey: "pointTypes", icon: Trophy, exact: false, permission: PERMISSIONS.pointTypesView },
   { href: "/admin/change-requests", labelKey: "changeRequests", icon: FileEdit, exact: false, permission: PERMISSIONS.changeRequestsView },
+  { href: "/admin/roster-watch", labelKey: "rosterWatch", icon: Radar, exact: false, permission: PERMISSIONS.rosterWatchView, games: ["valorant"] },
+  { href: "/admin/team-requests", labelKey: "teamRequests", icon: Send, exact: false, permission: PERMISSIONS.teamRequestsView, games: ["valorant"] },
 ];
 
 export const ADMIN_NAV_GROUPS: { key: string; labelKey: string; items: AdminNavItem[] }[] = [
-  {
-    key: "content",
-    labelKey: "groupContent",
-    items: [
-      { href: "/admin/roster-watch", labelKey: "rosterWatch", icon: Radar, exact: false, permission: PERMISSIONS.rosterWatchView },
-      { href: "/admin/team-requests", labelKey: "teamRequests", icon: Send, exact: false, permission: PERMISSIONS.teamRequestsView },
-    ],
-  },
   {
     key: "moderation",
     labelKey: "groupModeration",
@@ -98,8 +93,6 @@ export const ADMIN_NAV_GROUPS: { key: string; labelKey: string; items: AdminNavI
       { href: "/admin/api-keys", labelKey: "apiKeys", icon: KeySquare, exact: false, permission: PERMISSIONS.apiKeysView },
       { href: "/admin/oauth-clients", labelKey: "oauthClients", icon: Plug, exact: false, permission: PERMISSIONS.oauthClientsView },
       { href: "/admin/emotes", labelKey: "emotes", icon: Smile, exact: false, permission: PERMISSIONS.emotesView },
-      { href: "/admin/news-languages", labelKey: "newsLanguages", icon: Languages, exact: false, permission: PERMISSIONS.newsLanguagesView },
-      { href: "/admin/finance", labelKey: "finance", icon: Landmark, exact: false, permission: PERMISSIONS.financeView },
       { href: "/admin/about", labelKey: "about", icon: Info, exact: false, permission: PERMISSIONS.aboutView },
       { href: "/admin/activity-log", labelKey: "activityLog", icon: History, exact: false, permission: PERMISSIONS.activityLogView },
       { href: "/admin/settings", labelKey: "settings", icon: Settings, exact: false, permission: PERMISSIONS.settingsView },

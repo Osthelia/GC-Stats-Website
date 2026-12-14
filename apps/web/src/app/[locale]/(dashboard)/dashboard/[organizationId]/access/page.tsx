@@ -39,10 +39,10 @@ export default async function DashboardOrganizationAccessPage({ params }: { para
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
       <OrgAccessPanel
         organizationId={id}
-        initialGrants={safeGrants}
+        title={t("title")}
+        grants={safeGrants}
         roles={roles}
         canManage={hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.membersManage)}
         canGrantOwner={membership.isOwner}

@@ -16,7 +16,7 @@ import { hasAccess, listAdminGames, requireAdminAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
 import { AdminGameSwitcher } from "@/components/admin/admin-game-switcher";
 import { publicGames } from "@/lib/public-games";
-import { AdminStatCard } from "@/components/admin/admin-stat-card";
+import { StatCard } from "@osthelia/dashboard-ui/components/card";
 import { DashboardTournamentsWidget } from "@/components/admin/dashboard-tournaments-widget";
 import { DashboardMatchesWidget } from "@/components/admin/dashboard-matches-widget";
 import { DashboardModificationsWidget } from "@/components/admin/dashboard-modifications-widget";
@@ -69,17 +69,17 @@ export default async function AdminDashboardPage({
   ]);
 
   const cards = [
-    { href: "/admin/tournaments", label: t("tournaments"), value: counts.tournaments, icon: Trophy, color: "amber" as const, visible: showTournaments },
-    { href: "/admin/teams", label: t("teams"), value: counts.teams, icon: Shield, color: "violet" as const, visible: showTeams },
-    { href: "/admin/players", label: t("players"), value: counts.players, icon: User, color: "sky" as const, visible: showPlayers },
-    { href: "/admin/tournaments", label: t("matches"), value: counts.matches, icon: Gamepad2, color: "orange" as const, visible: showTournaments },
+    { href: "/admin/tournaments", label: t("tournaments"), value: counts.tournaments, icon: Trophy, tone: "primary" as const, visible: showTournaments },
+    { href: "/admin/teams", label: t("teams"), value: counts.teams, icon: Shield, tone: "info" as const, visible: showTeams },
+    { href: "/admin/players", label: t("players"), value: counts.players, icon: User, tone: "success" as const, visible: showPlayers },
+    { href: "/admin/tournaments", label: t("matches"), value: counts.matches, icon: Gamepad2, tone: "warning" as const, visible: showTournaments },
   ].filter((card) => card.visible);
 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         <AdminGameSwitcher games={adminGames} publicGames={publicGames()} />
@@ -90,9 +90,9 @@ export default async function AdminDashboardPage({
           <Link
             key={`${card.label}-${i}`}
             href={card.href}
-            className="block rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="block rounded-2xl transition-all outline-none hover:-translate-y-0.5 hover:shadow-soft-lg focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-0 active:scale-[0.99]"
           >
-            <AdminStatCard label={card.label} value={card.value} icon={card.icon} color={card.color} />
+            <StatCard label={card.label} value={card.value} icon={card.icon} tone={card.tone} />
           </Link>
         ))}
       </div>
