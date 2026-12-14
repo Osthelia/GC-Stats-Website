@@ -1786,9 +1786,9 @@
     "legal": "法律声明",
     "terms": "使用条款",
     "privacy": "隐私政策",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "Discord 机器人"
+    "productDiscordBot": "Discord 机器人",
+    "productResources": "资源"
   },
   "forum": {
     "overview": {
@@ -1996,7 +1996,8 @@
       "settings": "配置",
       "discordImages": "Discord 机器人图片",
       "rosterWatch": "名单监控",
-      "teamRequests": "团队请求"
+      "teamRequests": "团队请求",
+      "resources": "资源"
     },
     "dashboard": {
       "title": "控制台",
@@ -3600,7 +3601,8 @@
         "oauthClients": "OAuth 客户端",
         "settings": "配置",
         "rosterWatch": "名单监控",
-        "teamRequests": "团队请求"
+        "teamRequests": "团队请求",
+        "resources": "资源"
       },
       "permissionNames": {
         "admin_access": "访问管理面板",
@@ -3654,7 +3656,9 @@
         "roster_watch_view": "查看名单监控",
         "roster_watch_manage": "审核名单监控推文并管理已关注账号",
         "team_requests_view": "查看团队请求",
-        "team_requests_manage": "准备并跟进发送给团队的信息请求"
+        "team_requests_manage": "准备并跟进发送给团队的信息请求",
+        "resources_view": "查看资源",
+        "resources_manage": "管理资源"
       },
       "create": {
         "button": "新建角色",
@@ -6303,6 +6307,68 @@
         "emailInvalid": "邮箱地址无效。",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "资源",
+      "subtitle": "公开资源页面的分类和链接。",
+      "createCategory": "新建分类",
+      "editCategory": "编辑分类",
+      "createLink": "新建链接",
+      "editLink": "编辑链接",
+      "editButton": "编辑",
+      "deleteButton": "删除",
+      "deleteSuccess": "已删除。",
+      "deleteCategoryConfirm": "删除分类“{name}”及其所有链接？",
+      "deleteLinkConfirm": "删除链接“{name}”？",
+      "empty": "暂无分类。",
+      "emptyCategory": "该分类下没有链接。",
+      "languages": "{count}/{total} 种语言",
+      "dialogDescription": "其他语言会在保存后自动翻译。",
+      "fieldTitleEn": "标题（英语）",
+      "fieldDescriptionEn": "描述（英语）",
+      "fieldCategory": "分类",
+      "fieldUrl": "链接",
+      "fieldImageUrl": "图片网址",
+      "fieldUpload": "上传图片",
+      "fieldOrder": "排序",
+      "uploadButton": "上传",
+      "uploadSuccess": "图片已上传。",
+      "save": "保存",
+      "saving": "保存中...",
+      "cancel": "取消",
+      "saveSuccess": "已保存。",
+      "error": {
+        "required": "此项为必填。",
+        "tooLong": "内容过长。",
+        "invalid": "无效的值。",
+        "notFound": "未找到。",
+        "tooLarge": "图片过大。",
+        "invalidImage": "无法读取图片。",
+        "braces": "大括号必须成对括住名称。"
+      },
+      "fieldIcon": "图标",
+      "iconHint": "链接显示图片或图标，选择其一会移除另一个。",
+      "iconGroupSocial": "社交网络",
+      "iconGroupStandard": "标准图标",
+      "icon": {
+        "website": "网站",
+        "link": "链接",
+        "book": "规则手册",
+        "file": "文档",
+        "form": "表单",
+        "calendar": "日历",
+        "trophy": "奖杯",
+        "users": "社区",
+        "shield": "战队",
+        "gamepad": "游戏",
+        "video": "视频",
+        "megaphone": "公告",
+        "chat": "聊天",
+        "mail": "电子邮件",
+        "info": "信息",
+        "help": "帮助"
+      },
+      "keepHint": "用大括号括住名称即可不翻译，例如 {example}。始终保留：{names}。"
     }
   },
   "dashboard": {
@@ -8945,5 +9011,10 @@
     "breakdownOpen": "查看 {team} 的积分明细",
     "breakdownPlacement": "最终结果",
     "breakdownMatchWins": "比赛胜利:{count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "资源",
+    "subtitle": "{game} Game Changers 赛场的实用链接：Discord 服务器、规则手册等。",
+    "empty": "暂无资源。"
   }
 }

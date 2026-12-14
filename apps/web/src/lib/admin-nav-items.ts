@@ -36,6 +36,7 @@ import {
   History,
   Plug,
   Settings,
+  Library,
 } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
 
@@ -63,6 +64,7 @@ export const ADMIN_GAME_ITEMS: AdminNavItem[] = [
   { href: "/admin/organizations", labelKey: "organizations", icon: Building2, exact: false, permission: PERMISSIONS.organizationsView },
   { href: "/admin/teams", labelKey: "teams", icon: Shield, exact: false, permission: PERMISSIONS.teamsView },
   { href: "/admin/players", labelKey: "players", icon: User, exact: false, permission: PERMISSIONS.playersView },
+  { href: "/admin/resources", labelKey: "resources", icon: Library, exact: false, permission: PERMISSIONS.resourcesView },
   { href: "/admin/point-types", labelKey: "pointTypes", icon: Trophy, exact: false, permission: PERMISSIONS.pointTypesView },
   { href: "/admin/change-requests", labelKey: "changeRequests", icon: FileEdit, exact: false, permission: PERMISSIONS.changeRequestsView },
 ];

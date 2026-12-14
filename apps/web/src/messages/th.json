@@ -1789,9 +1789,9 @@
     "legal": "ข้อมูลทางกฎหมาย",
     "terms": "ข้อกำหนดการใช้งาน",
     "privacy": "ความเป็นส่วนตัว",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "บอท Discord"
+    "productDiscordBot": "บอท Discord",
+    "productResources": "แหล่งข้อมูล"
   },
   "forum": {
     "overview": {
@@ -1999,7 +1999,8 @@
       "settings": "การตั้งค่า",
       "discordImages": "รูปภาพของบอท Discord",
       "rosterWatch": "ติดตามรายชื่อผู้เล่น",
-      "teamRequests": "คำขอถึงทีม"
+      "teamRequests": "คำขอถึงทีม",
+      "resources": "แหล่งข้อมูล"
     },
     "dashboard": {
       "title": "แดชบอร์ด",
@@ -3603,7 +3604,8 @@
         "oauthClients": "ไคลเอนต์ OAuth",
         "settings": "การตั้งค่า",
         "rosterWatch": "ติดตามรายชื่อผู้เล่น",
-        "teamRequests": "คำขอถึงทีม"
+        "teamRequests": "คำขอถึงทีม",
+        "resources": "แหล่งข้อมูล"
       },
       "permissionNames": {
         "admin_access": "เข้าถึงแผงผู้ดูแล",
@@ -3657,7 +3659,9 @@
         "roster_watch_view": "ดูการติดตามรายชื่อผู้เล่น",
         "roster_watch_manage": "ตรวจสอบทวีตของการติดตามรายชื่อผู้เล่นและจัดการบัญชีที่ติดตาม",
         "team_requests_view": "ดูคำขอถึงทีม",
-        "team_requests_manage": "เตรียมและติดตามคำขอข้อมูลที่ส่งถึงทีม"
+        "team_requests_manage": "เตรียมและติดตามคำขอข้อมูลที่ส่งถึงทีม",
+        "resources_view": "ดูแหล่งข้อมูล",
+        "resources_manage": "จัดการแหล่งข้อมูล"
       },
       "create": {
         "button": "บทบาทใหม่",
@@ -6306,6 +6310,68 @@
         "emailInvalid": "ที่อยู่อีเมลไม่ถูกต้อง",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "แหล่งข้อมูล",
+      "subtitle": "หมวดหมู่และลิงก์ของหน้าแหล่งข้อมูลสาธารณะ",
+      "createCategory": "หมวดหมู่ใหม่",
+      "editCategory": "แก้ไขหมวดหมู่",
+      "createLink": "ลิงก์ใหม่",
+      "editLink": "แก้ไขลิงก์",
+      "editButton": "แก้ไข",
+      "deleteButton": "ลบ",
+      "deleteSuccess": "ลบแล้ว",
+      "deleteCategoryConfirm": "ลบหมวดหมู่ \"{name}\" และลิงก์ทั้งหมดหรือไม่",
+      "deleteLinkConfirm": "ลบลิงก์ \"{name}\" หรือไม่",
+      "empty": "ยังไม่มีหมวดหมู่",
+      "emptyCategory": "ไม่มีลิงก์ในหมวดหมู่นี้",
+      "languages": "{count}/{total} ภาษา",
+      "dialogDescription": "ภาษาอื่นจะถูกแปลโดยอัตโนมัติหลังบันทึก",
+      "fieldTitleEn": "ชื่อ (ภาษาอังกฤษ)",
+      "fieldDescriptionEn": "คำอธิบาย (ภาษาอังกฤษ)",
+      "fieldCategory": "หมวดหมู่",
+      "fieldUrl": "ลิงก์",
+      "fieldImageUrl": "URL รูปภาพ",
+      "fieldUpload": "อัปโหลดรูปภาพ",
+      "fieldOrder": "ลำดับ",
+      "uploadButton": "อัปโหลด",
+      "uploadSuccess": "อัปโหลดรูปภาพแล้ว",
+      "save": "บันทึก",
+      "saving": "กำลังบันทึก...",
+      "cancel": "ยกเลิก",
+      "saveSuccess": "บันทึกแล้ว",
+      "error": {
+        "required": "จำเป็นต้องกรอกช่องนี้",
+        "tooLong": "ยาวเกินไป",
+        "invalid": "ค่าไม่ถูกต้อง",
+        "notFound": "ไม่พบ",
+        "tooLarge": "รูปภาพมีขนาดใหญ่เกินไป",
+        "invalidImage": "ไม่สามารถอ่านรูปภาพได้",
+        "braces": "วงเล็บปีกกาต้องเป็นคู่ครอบชื่อ"
+      },
+      "fieldIcon": "ไอคอน",
+      "iconHint": "ลิงก์จะแสดงรูปภาพหรือไอคอน เมื่อเลือกอย่างหนึ่งอีกอย่างจะถูกนำออก",
+      "iconGroupSocial": "โซเชียลมีเดีย",
+      "iconGroupStandard": "ไอคอนมาตรฐาน",
+      "icon": {
+        "website": "เว็บไซต์",
+        "link": "ลิงก์",
+        "book": "กฎการแข่งขัน",
+        "file": "เอกสาร",
+        "form": "แบบฟอร์ม",
+        "calendar": "ปฏิทิน",
+        "trophy": "ถ้วยรางวัล",
+        "users": "ชุมชน",
+        "shield": "ทีม",
+        "gamepad": "เกม",
+        "video": "วิดีโอ",
+        "megaphone": "ประกาศ",
+        "chat": "แชต",
+        "mail": "อีเมล",
+        "info": "ข้อมูล",
+        "help": "ช่วยเหลือ"
+      },
+      "keepHint": "ใส่ชื่อไว้ในวงเล็บปีกกาเพื่อไม่ให้ถูกแปล เช่น {example} ชื่อที่คงไว้เสมอ: {names}"
     }
   },
   "dashboard": {
@@ -8948,5 +9014,10 @@
     "breakdownOpen": "ดูรายละเอียดแต้มของ {team}",
     "breakdownPlacement": "ผลสุดท้าย",
     "breakdownMatchWins": "ชนะแมตช์: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "แหล่งข้อมูล",
+    "subtitle": "ลิงก์ที่มีประโยชน์ของวงการ Game Changers {game}: เซิร์ฟเวอร์ Discord กฎการแข่งขัน และอื่น ๆ",
+    "empty": "ยังไม่มีแหล่งข้อมูล"
   }
 }

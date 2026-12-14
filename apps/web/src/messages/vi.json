@@ -1801,9 +1801,9 @@
     "legal": "Thông tin pháp lý",
     "terms": "Điều khoản sử dụng",
     "privacy": "Quyền riêng tư",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "Bot Discord"
+    "productDiscordBot": "Bot Discord",
+    "productResources": "Tài nguyên"
   },
   "forum": {
     "overview": {
@@ -2011,7 +2011,8 @@
       "settings": "Cấu hình",
       "discordImages": "Hình ảnh của bot Discord",
       "rosterWatch": "Theo dõi roster",
-      "teamRequests": "Yêu cầu gửi đội"
+      "teamRequests": "Yêu cầu gửi đội",
+      "resources": "Tài nguyên"
     },
     "dashboard": {
       "title": "Bảng điều khiển",
@@ -3615,7 +3616,8 @@
         "oauthClients": "Ứng dụng OAuth",
         "settings": "Cấu hình",
         "rosterWatch": "Theo dõi roster",
-        "teamRequests": "Yêu cầu gửi đội"
+        "teamRequests": "Yêu cầu gửi đội",
+        "resources": "Tài nguyên"
       },
       "permissionNames": {
         "admin_access": "Truy cập bảng quản trị",
@@ -3669,7 +3671,9 @@
         "roster_watch_view": "Xem theo dõi roster",
         "roster_watch_manage": "Xem xét tweet theo dõi roster và quản lý các tài khoản đang theo dõi",
         "team_requests_view": "Xem các yêu cầu gửi đội",
-        "team_requests_manage": "Chuẩn bị và theo dõi các yêu cầu thông tin gửi cho các đội"
+        "team_requests_manage": "Chuẩn bị và theo dõi các yêu cầu thông tin gửi cho các đội",
+        "resources_view": "Xem tài nguyên",
+        "resources_manage": "Quản lý tài nguyên"
       },
       "create": {
         "button": "Vai trò mới",
@@ -6318,6 +6322,68 @@
         "emailInvalid": "Địa chỉ email không hợp lệ.",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "Tài nguyên",
+      "subtitle": "Danh mục và liên kết của trang tài nguyên công khai.",
+      "createCategory": "Danh mục mới",
+      "editCategory": "Sửa danh mục",
+      "createLink": "Liên kết mới",
+      "editLink": "Sửa liên kết",
+      "editButton": "Sửa",
+      "deleteButton": "Xóa",
+      "deleteSuccess": "Đã xóa.",
+      "deleteCategoryConfirm": "Xóa danh mục \"{name}\" và tất cả liên kết trong đó?",
+      "deleteLinkConfirm": "Xóa liên kết \"{name}\"?",
+      "empty": "Chưa có danh mục nào.",
+      "emptyCategory": "Không có liên kết trong danh mục này.",
+      "languages": "{count}/{total} ngôn ngữ",
+      "dialogDescription": "Các ngôn ngữ khác được dịch tự động sau khi lưu.",
+      "fieldTitleEn": "Tiêu đề (tiếng Anh)",
+      "fieldDescriptionEn": "Mô tả (tiếng Anh)",
+      "fieldCategory": "Danh mục",
+      "fieldUrl": "Liên kết",
+      "fieldImageUrl": "URL hình ảnh",
+      "fieldUpload": "Tải ảnh lên",
+      "fieldOrder": "Thứ tự",
+      "uploadButton": "Tải lên",
+      "uploadSuccess": "Đã tải ảnh lên.",
+      "save": "Lưu",
+      "saving": "Đang lưu...",
+      "cancel": "Hủy",
+      "saveSuccess": "Đã lưu.",
+      "error": {
+        "required": "Trường này là bắt buộc.",
+        "tooLong": "Quá dài.",
+        "invalid": "Giá trị không hợp lệ.",
+        "notFound": "Không tìm thấy.",
+        "tooLarge": "Ảnh quá lớn.",
+        "invalidImage": "Không thể đọc ảnh.",
+        "braces": "Ngoặc nhọn phải đi thành cặp quanh một tên."
+      },
+      "fieldIcon": "Biểu tượng",
+      "iconHint": "Liên kết hiển thị ảnh hoặc biểu tượng, chọn cái này sẽ bỏ cái kia.",
+      "iconGroupSocial": "Mạng xã hội",
+      "iconGroupStandard": "Biểu tượng tiêu chuẩn",
+      "icon": {
+        "website": "Trang web",
+        "link": "Liên kết",
+        "book": "Luật thi đấu",
+        "file": "Tài liệu",
+        "form": "Biểu mẫu",
+        "calendar": "Lịch",
+        "trophy": "Cúp",
+        "users": "Cộng đồng",
+        "shield": "Đội",
+        "gamepad": "Trò chơi",
+        "video": "Video",
+        "megaphone": "Thông báo",
+        "chat": "Trò chuyện",
+        "mail": "Email",
+        "info": "Thông tin",
+        "help": "Trợ giúp"
+      },
+      "keepHint": "Đặt tên trong ngoặc nhọn để không bị dịch, ví dụ {example}. Luôn giữ nguyên: {names}."
     }
   },
   "dashboard": {
@@ -8960,5 +9026,10 @@
     "breakdownOpen": "Xem chi tiết điểm của {team}",
     "breakdownPlacement": "Kết quả cuối cùng",
     "breakdownMatchWins": "Trận thắng: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "Tài nguyên",
+    "subtitle": "Các liên kết hữu ích của cộng đồng Game Changers {game}: máy chủ Discord, luật thi đấu và hơn thế nữa.",
+    "empty": "Chưa có tài nguyên nào."
   }
 }

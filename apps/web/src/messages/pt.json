@@ -1804,9 +1804,9 @@
     "legal": "Informações legais",
     "terms": "Termos de uso",
     "privacy": "Privacidade",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "Bot do Discord"
+    "productDiscordBot": "Bot do Discord",
+    "productResources": "Recursos"
   },
   "forum": {
     "overview": {
@@ -2014,7 +2014,8 @@
       "settings": "Configuração",
       "discordImages": "Imagens do bot Discord",
       "rosterWatch": "Vigilância de rosters",
-      "teamRequests": "Pedidos às equipas"
+      "teamRequests": "Pedidos às equipas",
+      "resources": "Recursos"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -3618,7 +3619,8 @@
         "oauthClients": "Clientes OAuth",
         "settings": "Configuração",
         "rosterWatch": "Vigilância de rosters",
-        "teamRequests": "Pedidos às equipas"
+        "teamRequests": "Pedidos às equipas",
+        "resources": "Recursos"
       },
       "permissionNames": {
         "admin_access": "Acessar o painel admin",
@@ -3672,7 +3674,9 @@
         "roster_watch_view": "Ver a vigilância de rosters",
         "roster_watch_manage": "Revisar os tweets da vigilância de rosters e gerir as contas seguidas",
         "team_requests_view": "Ver os pedidos às equipas",
-        "team_requests_manage": "Preparar e acompanhar os pedidos de informação enviados às equipas"
+        "team_requests_manage": "Preparar e acompanhar os pedidos de informação enviados às equipas",
+        "resources_view": "Ver recursos",
+        "resources_manage": "Gerenciar recursos"
       },
       "create": {
         "button": "Novo cargo",
@@ -6321,6 +6325,68 @@
         "emailInvalid": "O endereço de email não é válido.",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "Recursos",
+      "subtitle": "Categorias e links da página pública de recursos.",
+      "createCategory": "Nova categoria",
+      "editCategory": "Editar categoria",
+      "createLink": "Novo link",
+      "editLink": "Editar link",
+      "editButton": "Editar",
+      "deleteButton": "Excluir",
+      "deleteSuccess": "Excluído.",
+      "deleteCategoryConfirm": "Excluir a categoria \"{name}\" e todos os seus links?",
+      "deleteLinkConfirm": "Excluir o link \"{name}\"?",
+      "empty": "Ainda não há categorias.",
+      "emptyCategory": "Nenhum link nesta categoria.",
+      "languages": "{count}/{total} idiomas",
+      "dialogDescription": "Os outros idiomas são traduzidos automaticamente após salvar.",
+      "fieldTitleEn": "Título (inglês)",
+      "fieldDescriptionEn": "Descrição (inglês)",
+      "fieldCategory": "Categoria",
+      "fieldUrl": "Link",
+      "fieldImageUrl": "URL da imagem",
+      "fieldUpload": "Enviar uma imagem",
+      "fieldOrder": "Ordem",
+      "uploadButton": "Enviar",
+      "uploadSuccess": "Imagem enviada.",
+      "save": "Salvar",
+      "saving": "Salvando...",
+      "cancel": "Cancelar",
+      "saveSuccess": "Salvo.",
+      "error": {
+        "required": "Este campo é obrigatório.",
+        "tooLong": "Muito longo.",
+        "invalid": "Valor inválido.",
+        "notFound": "Não encontrado.",
+        "tooLarge": "A imagem é muito grande.",
+        "invalidImage": "Não foi possível ler a imagem.",
+        "braces": "As chaves devem estar em pares ao redor de um nome."
+      },
+      "fieldIcon": "Ícone",
+      "iconHint": "Um link mostra uma imagem ou um ícone, escolher um remove o outro.",
+      "iconGroupSocial": "Redes sociais",
+      "iconGroupStandard": "Ícones padrão",
+      "icon": {
+        "website": "Site",
+        "link": "Link",
+        "book": "Regulamento",
+        "file": "Documento",
+        "form": "Formulário",
+        "calendar": "Calendário",
+        "trophy": "Troféu",
+        "users": "Comunidade",
+        "shield": "Equipe",
+        "gamepad": "Jogo",
+        "video": "Vídeo",
+        "megaphone": "Anúncio",
+        "chat": "Chat",
+        "mail": "E-mail",
+        "info": "Informação",
+        "help": "Ajuda"
+      },
+      "keepHint": "Coloque um nome entre chaves para não ser traduzido, por exemplo {example}. Sempre mantidos: {names}."
     }
   },
   "dashboard": {
@@ -8963,5 +9029,10 @@
     "breakdownOpen": "Ver o detalhe dos pontos de {team}",
     "breakdownPlacement": "Resultado final",
     "breakdownMatchWins": "Vitórias de partida: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "Recursos",
+    "subtitle": "Links úteis da cena Game Changers de {game}: servidores do Discord, regulamentos e mais.",
+    "empty": "Ainda não há recursos."
   }
 }

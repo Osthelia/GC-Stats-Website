@@ -1793,9 +1793,9 @@
     "legal": "법적 고지",
     "terms": "이용 약관",
     "privacy": "개인정보처리방침",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "디스코드 봇"
+    "productDiscordBot": "디스코드 봇",
+    "productResources": "자료"
   },
   "forum": {
     "overview": {
@@ -2003,7 +2003,8 @@
       "settings": "설정",
       "discordImages": "Discord 봇 이미지",
       "rosterWatch": "로스터 감시",
-      "teamRequests": "팀 요청"
+      "teamRequests": "팀 요청",
+      "resources": "자료"
     },
     "dashboard": {
       "title": "대시보드",
@@ -3607,7 +3608,8 @@
         "oauthClients": "OAuth 클라이언트",
         "settings": "설정",
         "rosterWatch": "로스터 감시",
-        "teamRequests": "팀 요청"
+        "teamRequests": "팀 요청",
+        "resources": "자료"
       },
       "permissionNames": {
         "admin_access": "관리자 패널 접근",
@@ -3661,7 +3663,9 @@
         "roster_watch_view": "로스터 감시 보기",
         "roster_watch_manage": "로스터 감시 트윗을 검토하고 팔로우 중인 계정을 관리",
         "team_requests_view": "팀 요청 보기",
-        "team_requests_manage": "팀에 보내는 정보 요청을 준비하고 추적"
+        "team_requests_manage": "팀에 보내는 정보 요청을 준비하고 추적",
+        "resources_view": "자료 보기",
+        "resources_manage": "자료 관리"
       },
       "create": {
         "button": "새 역할",
@@ -6310,6 +6314,68 @@
         "emailInvalid": "이메일 주소가 올바르지 않습니다.",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "자료",
+      "subtitle": "공개 자료 페이지의 카테고리와 링크입니다.",
+      "createCategory": "새 카테고리",
+      "editCategory": "카테고리 수정",
+      "createLink": "새 링크",
+      "editLink": "링크 수정",
+      "editButton": "수정",
+      "deleteButton": "삭제",
+      "deleteSuccess": "삭제되었습니다.",
+      "deleteCategoryConfirm": "\"{name}\" 카테고리와 모든 링크를 삭제할까요?",
+      "deleteLinkConfirm": "\"{name}\" 링크를 삭제할까요?",
+      "empty": "아직 카테고리가 없습니다.",
+      "emptyCategory": "이 카테고리에는 링크가 없습니다.",
+      "languages": "{count}/{total}개 언어",
+      "dialogDescription": "다른 언어는 저장 후 자동으로 번역됩니다.",
+      "fieldTitleEn": "제목 (영어)",
+      "fieldDescriptionEn": "설명 (영어)",
+      "fieldCategory": "카테고리",
+      "fieldUrl": "링크",
+      "fieldImageUrl": "이미지 URL",
+      "fieldUpload": "이미지 업로드",
+      "fieldOrder": "순서",
+      "uploadButton": "업로드",
+      "uploadSuccess": "이미지가 업로드되었습니다.",
+      "save": "저장",
+      "saving": "저장 중...",
+      "cancel": "취소",
+      "saveSuccess": "저장되었습니다.",
+      "error": {
+        "required": "필수 항목입니다.",
+        "tooLong": "너무 깁니다.",
+        "invalid": "잘못된 값입니다.",
+        "notFound": "찾을 수 없습니다.",
+        "tooLarge": "이미지가 너무 큽니다.",
+        "invalidImage": "이미지를 읽을 수 없습니다.",
+        "braces": "중괄호는 이름을 감싸는 쌍으로 입력해야 합니다."
+      },
+      "fieldIcon": "아이콘",
+      "iconHint": "링크에는 이미지나 아이콘 중 하나가 표시되며, 하나를 고르면 다른 하나는 제거됩니다.",
+      "iconGroupSocial": "소셜 네트워크",
+      "iconGroupStandard": "기본 아이콘",
+      "icon": {
+        "website": "웹사이트",
+        "link": "링크",
+        "book": "규정집",
+        "file": "문서",
+        "form": "양식",
+        "calendar": "캘린더",
+        "trophy": "트로피",
+        "users": "커뮤니티",
+        "shield": "팀",
+        "gamepad": "게임",
+        "video": "동영상",
+        "megaphone": "공지",
+        "chat": "채팅",
+        "mail": "이메일",
+        "info": "정보",
+        "help": "도움말"
+      },
+      "keepHint": "번역하지 않을 이름은 중괄호로 감싸세요. 예: {example}. 항상 유지되는 이름: {names}."
     }
   },
   "dashboard": {
@@ -8952,5 +9018,10 @@
     "breakdownOpen": "{team}의 포인트 내역 보기",
     "breakdownPlacement": "최종 결과",
     "breakdownMatchWins": "경기 승리: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "자료",
+    "subtitle": "{game} Game Changers 씬의 유용한 링크: Discord 서버, 규정집 등.",
+    "empty": "아직 자료가 없습니다."
   }
 }

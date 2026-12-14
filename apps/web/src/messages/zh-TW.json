@@ -1793,9 +1793,9 @@
     "legal": "法律宣告",
     "terms": "使用條款",
     "privacy": "隱私政策",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "Discord 機器人"
+    "productDiscordBot": "Discord 機器人",
+    "productResources": "資源"
   },
   "forum": {
     "overview": {
@@ -2003,7 +2003,8 @@
       "settings": "設定",
       "discordImages": "Discord 機器人圖片",
       "rosterWatch": "名單監控",
-      "teamRequests": "戰隊請求"
+      "teamRequests": "戰隊請求",
+      "resources": "資源"
     },
     "dashboard": {
       "title": "控制台",
@@ -3607,7 +3608,8 @@
         "oauthClients": "OAuth 客戶端",
         "settings": "設定",
         "rosterWatch": "名單監控",
-        "teamRequests": "戰隊請求"
+        "teamRequests": "戰隊請求",
+        "resources": "資源"
       },
       "permissionNames": {
         "admin_access": "訪問管理面板",
@@ -3661,7 +3663,9 @@
         "roster_watch_view": "查看名單監控",
         "roster_watch_manage": "審核名單監控推文並管理已追蹤帳號",
         "team_requests_view": "查看戰隊請求",
-        "team_requests_manage": "準備並追蹤發送給戰隊的資訊請求"
+        "team_requests_manage": "準備並追蹤發送給戰隊的資訊請求",
+        "resources_view": "檢視資源",
+        "resources_manage": "管理資源"
       },
       "create": {
         "button": "新建角色",
@@ -6310,6 +6314,68 @@
         "emailInvalid": "電子郵件地址無效。",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "資源",
+      "subtitle": "公開資源頁面的分類與連結。",
+      "createCategory": "新增分類",
+      "editCategory": "編輯分類",
+      "createLink": "新增連結",
+      "editLink": "編輯連結",
+      "editButton": "編輯",
+      "deleteButton": "刪除",
+      "deleteSuccess": "已刪除。",
+      "deleteCategoryConfirm": "刪除分類「{name}」及其所有連結？",
+      "deleteLinkConfirm": "刪除連結「{name}」？",
+      "empty": "目前沒有分類。",
+      "emptyCategory": "此分類中沒有連結。",
+      "languages": "{count}/{total} 種語言",
+      "dialogDescription": "其他語言會在儲存後自動翻譯。",
+      "fieldTitleEn": "標題（英文）",
+      "fieldDescriptionEn": "說明（英文）",
+      "fieldCategory": "分類",
+      "fieldUrl": "連結",
+      "fieldImageUrl": "圖片網址",
+      "fieldUpload": "上傳圖片",
+      "fieldOrder": "排序",
+      "uploadButton": "上傳",
+      "uploadSuccess": "圖片已上傳。",
+      "save": "儲存",
+      "saving": "儲存中...",
+      "cancel": "取消",
+      "saveSuccess": "已儲存。",
+      "error": {
+        "required": "此欄位為必填。",
+        "tooLong": "內容過長。",
+        "invalid": "無效的值。",
+        "notFound": "找不到。",
+        "tooLarge": "圖片過大。",
+        "invalidImage": "無法讀取圖片。",
+        "braces": "大括號必須成對括住名稱。"
+      },
+      "fieldIcon": "圖示",
+      "iconHint": "連結會顯示圖片或圖示，選擇其一會移除另一個。",
+      "iconGroupSocial": "社群網路",
+      "iconGroupStandard": "標準圖示",
+      "icon": {
+        "website": "網站",
+        "link": "連結",
+        "book": "規則手冊",
+        "file": "文件",
+        "form": "表單",
+        "calendar": "行事曆",
+        "trophy": "獎盃",
+        "users": "社群",
+        "shield": "戰隊",
+        "gamepad": "遊戲",
+        "video": "影片",
+        "megaphone": "公告",
+        "chat": "聊天",
+        "mail": "電子郵件",
+        "info": "資訊",
+        "help": "說明"
+      },
+      "keepHint": "用大括號括住名稱即可不翻譯，例如 {example}。一律保留：{names}。"
     }
   },
   "dashboard": {
@@ -8952,5 +9018,10 @@
     "breakdownOpen": "查看 {team} 的積分明細",
     "breakdownPlacement": "最終結果",
     "breakdownMatchWins": "比賽勝利:{count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "資源",
+    "subtitle": "{game} Game Changers 賽場的實用連結：Discord 伺服器、規則手冊等。",
+    "empty": "目前沒有資源。"
   }
 }

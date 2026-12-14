@@ -1801,9 +1801,9 @@
     "legal": "法的表示",
     "terms": "利用規約",
     "privacy": "プライバシー",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "Discordボット"
+    "productDiscordBot": "Discordボット",
+    "productResources": "リソース"
   },
   "forum": {
     "overview": {
@@ -2011,7 +2011,8 @@
       "settings": "設定",
       "discordImages": "Discord ボットの画像",
       "rosterWatch": "ロスター監視",
-      "teamRequests": "チームへのリクエスト"
+      "teamRequests": "チームへのリクエスト",
+      "resources": "リソース"
     },
     "dashboard": {
       "title": "ダッシュボード",
@@ -3615,7 +3616,8 @@
         "oauthClients": "OAuthクライアント",
         "settings": "設定",
         "rosterWatch": "ロスター監視",
-        "teamRequests": "チームへのリクエスト"
+        "teamRequests": "チームへのリクエスト",
+        "resources": "リソース"
       },
       "permissionNames": {
         "admin_access": "管理パネルへのアクセス",
@@ -3669,7 +3671,9 @@
         "roster_watch_view": "ロスター監視を表示",
         "roster_watch_manage": "ロスター監視のツイートを確認し、フォロー中のアカウントを管理",
         "team_requests_view": "チームへのリクエストを表示",
-        "team_requests_manage": "チームに送る情報リクエストの準備と進行管理"
+        "team_requests_manage": "チームに送る情報リクエストの準備と進行管理",
+        "resources_view": "リソースを表示",
+        "resources_manage": "リソースを管理"
       },
       "create": {
         "button": "新規ロール",
@@ -6318,6 +6322,68 @@
         "emailInvalid": "メールアドレスが正しくありません。",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "リソース",
+      "subtitle": "公開リソースページのカテゴリーとリンク。",
+      "createCategory": "新しいカテゴリー",
+      "editCategory": "カテゴリーを編集",
+      "createLink": "新しいリンク",
+      "editLink": "リンクを編集",
+      "editButton": "編集",
+      "deleteButton": "削除",
+      "deleteSuccess": "削除しました。",
+      "deleteCategoryConfirm": "カテゴリー「{name}」とそのすべてのリンクを削除しますか？",
+      "deleteLinkConfirm": "リンク「{name}」を削除しますか？",
+      "empty": "カテゴリーはまだありません。",
+      "emptyCategory": "このカテゴリーにはリンクがありません。",
+      "languages": "{count}/{total}言語",
+      "dialogDescription": "他の言語は保存後に自動で翻訳されます。",
+      "fieldTitleEn": "タイトル（英語）",
+      "fieldDescriptionEn": "説明（英語）",
+      "fieldCategory": "カテゴリー",
+      "fieldUrl": "リンク",
+      "fieldImageUrl": "画像のURL",
+      "fieldUpload": "画像をアップロード",
+      "fieldOrder": "並び順",
+      "uploadButton": "アップロード",
+      "uploadSuccess": "画像をアップロードしました。",
+      "save": "保存",
+      "saving": "保存中...",
+      "cancel": "キャンセル",
+      "saveSuccess": "保存しました。",
+      "error": {
+        "required": "この項目は必須です。",
+        "tooLong": "長すぎます。",
+        "invalid": "無効な値です。",
+        "notFound": "見つかりません。",
+        "tooLarge": "画像が大きすぎます。",
+        "invalidImage": "画像を読み込めませんでした。",
+        "braces": "波括弧は名前を囲むように対で使ってください。"
+      },
+      "fieldIcon": "アイコン",
+      "iconHint": "リンクには画像かアイコンのどちらかが表示され、一方を選ぶともう一方は外れます。",
+      "iconGroupSocial": "SNS",
+      "iconGroupStandard": "標準アイコン",
+      "icon": {
+        "website": "ウェブサイト",
+        "link": "リンク",
+        "book": "ルールブック",
+        "file": "ドキュメント",
+        "form": "フォーム",
+        "calendar": "カレンダー",
+        "trophy": "トロフィー",
+        "users": "コミュニティ",
+        "shield": "チーム",
+        "gamepad": "ゲーム",
+        "video": "動画",
+        "megaphone": "お知らせ",
+        "chat": "チャット",
+        "mail": "メール",
+        "info": "情報",
+        "help": "ヘルプ"
+      },
+      "keepHint": "翻訳したくない名前は波括弧で囲んでください（例：{example}）。常に翻訳されない名前：{names}。"
     }
   },
   "dashboard": {
@@ -8960,5 +9026,10 @@
     "breakdownOpen": "{team}のポイント内訳を表示",
     "breakdownPlacement": "最終結果",
     "breakdownMatchWins": "試合勝利: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "リソース",
+    "subtitle": "{game}のGame Changersシーンの便利なリンク集：Discordサーバー、ルールブックなど。",
+    "empty": "リソースはまだありません。"
   }
 }

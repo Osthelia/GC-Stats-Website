@@ -1801,9 +1801,9 @@
     "legal": "Legal notice",
     "terms": "Terms of use",
     "privacy": "Privacy",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "Discord bot"
+    "productDiscordBot": "Discord bot",
+    "productResources": "Resources"
   },
   "forum": {
     "overview": {
@@ -2011,7 +2011,8 @@
       "settings": "Configuration",
       "discordImages": "Discord bot images",
       "rosterWatch": "Roster watch",
-      "teamRequests": "Team requests"
+      "teamRequests": "Team requests",
+      "resources": "Resources"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -3615,7 +3616,8 @@
         "oauthClients": "OAuth clients",
         "settings": "Configuration",
         "rosterWatch": "Roster watch",
-        "teamRequests": "Team requests"
+        "teamRequests": "Team requests",
+        "resources": "Resources"
       },
       "permissionNames": {
         "admin_access": "Access the admin panel",
@@ -3669,7 +3671,9 @@
         "roster_watch_view": "View the roster watch",
         "roster_watch_manage": "Review roster watch tweets and manage the followed accounts",
         "team_requests_view": "View team requests",
-        "team_requests_manage": "Prepare and track the information requests sent to teams"
+        "team_requests_manage": "Prepare and track the information requests sent to teams",
+        "resources_view": "View resources",
+        "resources_manage": "Manage resources"
       },
       "create": {
         "button": "New role",
@@ -6318,6 +6322,68 @@
         "emailInvalid": "The email address is not valid.",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "Resources",
+      "subtitle": "Categories and links of the public resources page.",
+      "createCategory": "New category",
+      "editCategory": "Edit category",
+      "createLink": "New link",
+      "editLink": "Edit link",
+      "editButton": "Edit",
+      "deleteButton": "Delete",
+      "deleteSuccess": "Deleted.",
+      "deleteCategoryConfirm": "Delete the category \"{name}\" and all its links?",
+      "deleteLinkConfirm": "Delete the link \"{name}\"?",
+      "empty": "No categories yet.",
+      "emptyCategory": "No links in this category.",
+      "languages": "{count}/{total} languages",
+      "dialogDescription": "The other languages are translated automatically after saving.",
+      "fieldTitleEn": "Title (English)",
+      "fieldDescriptionEn": "Description (English)",
+      "fieldCategory": "Category",
+      "fieldUrl": "Link",
+      "fieldImageUrl": "Image URL",
+      "fieldUpload": "Upload an image",
+      "fieldOrder": "Order",
+      "uploadButton": "Upload",
+      "uploadSuccess": "Image uploaded.",
+      "save": "Save",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "saveSuccess": "Saved.",
+      "error": {
+        "required": "This field is required.",
+        "tooLong": "Too long.",
+        "invalid": "Invalid value.",
+        "notFound": "Not found.",
+        "tooLarge": "The image is too large.",
+        "invalidImage": "The image could not be read.",
+        "braces": "Braces must be in pairs around a name."
+      },
+      "fieldIcon": "Icon",
+      "iconHint": "A link shows an image or an icon, picking one removes the other.",
+      "iconGroupSocial": "Social networks",
+      "iconGroupStandard": "Standard icons",
+      "icon": {
+        "website": "Website",
+        "link": "Link",
+        "book": "Rulebook",
+        "file": "Document",
+        "form": "Form",
+        "calendar": "Calendar",
+        "trophy": "Trophy",
+        "users": "Community",
+        "shield": "Team",
+        "gamepad": "Game",
+        "video": "Video",
+        "megaphone": "Announcement",
+        "chat": "Chat",
+        "mail": "Email",
+        "info": "Information",
+        "help": "Help"
+      },
+      "keepHint": "Put a name between braces so it is not translated, for example {example}. Always kept: {names}."
     }
   },
   "dashboard": {
@@ -8960,5 +9026,10 @@
     "breakdownOpen": "Show the points breakdown of {team}",
     "breakdownPlacement": "Final result",
     "breakdownMatchWins": "Match wins: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "Resources",
+    "subtitle": "Useful links of the {game} Game Changers scene: Discord servers, rulebooks and more.",
+    "empty": "No resources yet."
   }
 }

@@ -1797,9 +1797,9 @@
     "legal": "الإشعارات القانونية",
     "terms": "شروط الاستخدام",
     "privacy": "الخصوصية",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "بوت ديسكورد"
+    "productDiscordBot": "بوت ديسكورد",
+    "productResources": "الموارد"
   },
   "forum": {
     "overview": {
@@ -2007,7 +2007,8 @@
       "settings": "الإعدادات",
       "discordImages": "صور بوت Discord",
       "rosterWatch": "مراقبة التشكيلات",
-      "teamRequests": "طلبات الفرق"
+      "teamRequests": "طلبات الفرق",
+      "resources": "الموارد"
     },
     "dashboard": {
       "title": "لوحة التحكم",
@@ -3611,7 +3612,8 @@
         "oauthClients": "عملاء OAuth",
         "settings": "الإعدادات",
         "rosterWatch": "مراقبة التشكيلات",
-        "teamRequests": "طلبات الفرق"
+        "teamRequests": "طلبات الفرق",
+        "resources": "الموارد"
       },
       "permissionNames": {
         "admin_access": "الوصول إلى لوحة الإدارة",
@@ -3665,7 +3667,9 @@
         "roster_watch_view": "عرض مراقبة التشكيلات",
         "roster_watch_manage": "مراجعة تغريدات مراقبة التشكيلات وإدارة الحسابات المتابَعة",
         "team_requests_view": "عرض طلبات الفرق",
-        "team_requests_manage": "إعداد ومتابعة طلبات المعلومات المرسلة إلى الفرق"
+        "team_requests_manage": "إعداد ومتابعة طلبات المعلومات المرسلة إلى الفرق",
+        "resources_view": "عرض الموارد",
+        "resources_manage": "إدارة الموارد"
       },
       "create": {
         "button": "دور جديد",
@@ -6314,6 +6318,68 @@
         "emailInvalid": "عنوان البريد الإلكتروني غير صالح.",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "الموارد",
+      "subtitle": "فئات وروابط صفحة الموارد العامة.",
+      "createCategory": "فئة جديدة",
+      "editCategory": "تعديل الفئة",
+      "createLink": "رابط جديد",
+      "editLink": "تعديل الرابط",
+      "editButton": "تعديل",
+      "deleteButton": "حذف",
+      "deleteSuccess": "تم الحذف.",
+      "deleteCategoryConfirm": "هل تريد حذف الفئة \"{name}\" وجميع روابطها؟",
+      "deleteLinkConfirm": "هل تريد حذف الرابط \"{name}\"؟",
+      "empty": "لا توجد فئات بعد.",
+      "emptyCategory": "لا توجد روابط في هذه الفئة.",
+      "languages": "{count}/{total} لغة",
+      "dialogDescription": "تُترجم اللغات الأخرى تلقائيًا بعد الحفظ.",
+      "fieldTitleEn": "العنوان (بالإنجليزية)",
+      "fieldDescriptionEn": "الوصف (بالإنجليزية)",
+      "fieldCategory": "الفئة",
+      "fieldUrl": "الرابط",
+      "fieldImageUrl": "رابط الصورة",
+      "fieldUpload": "رفع صورة",
+      "fieldOrder": "الترتيب",
+      "uploadButton": "رفع",
+      "uploadSuccess": "تم رفع الصورة.",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ...",
+      "cancel": "إلغاء",
+      "saveSuccess": "تم الحفظ.",
+      "error": {
+        "required": "هذا الحقل مطلوب.",
+        "tooLong": "طويل جدًا.",
+        "invalid": "قيمة غير صالحة.",
+        "notFound": "غير موجود.",
+        "tooLarge": "الصورة كبيرة جدًا.",
+        "invalidImage": "تعذرت قراءة الصورة.",
+        "braces": "يجب أن تأتي الأقواس المعقوفة في أزواج حول الاسم."
+      },
+      "fieldIcon": "أيقونة",
+      "iconHint": "يعرض الرابط صورة أو أيقونة، واختيار إحداهما يزيل الأخرى.",
+      "iconGroupSocial": "الشبكات الاجتماعية",
+      "iconGroupStandard": "أيقونات قياسية",
+      "icon": {
+        "website": "موقع إلكتروني",
+        "link": "رابط",
+        "book": "كتاب القواعد",
+        "file": "مستند",
+        "form": "نموذج",
+        "calendar": "تقويم",
+        "trophy": "كأس",
+        "users": "المجتمع",
+        "shield": "فريق",
+        "gamepad": "لعبة",
+        "video": "فيديو",
+        "megaphone": "إعلان",
+        "chat": "محادثة",
+        "mail": "بريد إلكتروني",
+        "info": "معلومات",
+        "help": "مساعدة"
+      },
+      "keepHint": "ضع الاسم بين قوسين معقوفين حتى لا يُترجم، مثل {example}. تبقى دائمًا دون ترجمة: {names}."
     }
   },
   "dashboard": {
@@ -8956,5 +9022,10 @@
     "breakdownOpen": "عرض تفاصيل نقاط {team}",
     "breakdownPlacement": "النتيجة النهائية",
     "breakdownMatchWins": "الفوز في المباريات: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "الموارد",
+    "subtitle": "روابط مفيدة لمشهد Game Changers في {game}: خوادم Discord وكتب القواعد والمزيد.",
+    "empty": "لا توجد موارد بعد."
   }
 }

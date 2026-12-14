@@ -1801,9 +1801,9 @@
     "legal": "Yasal uyarı",
     "terms": "Kullanım koşulları",
     "privacy": "Gizlilik",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "Discord botu"
+    "productDiscordBot": "Discord botu",
+    "productResources": "Kaynaklar"
   },
   "forum": {
     "overview": {
@@ -2011,7 +2011,8 @@
       "settings": "Yapılandırma",
       "discordImages": "Discord botu görselleri",
       "rosterWatch": "Roster takibi",
-      "teamRequests": "Takım talepleri"
+      "teamRequests": "Takım talepleri",
+      "resources": "Kaynaklar"
     },
     "dashboard": {
       "title": "Panel",
@@ -3615,7 +3616,8 @@
         "oauthClients": "OAuth istemcileri",
         "settings": "Yapılandırma",
         "rosterWatch": "Roster takibi",
-        "teamRequests": "Takım talepleri"
+        "teamRequests": "Takım talepleri",
+        "resources": "Kaynaklar"
       },
       "permissionNames": {
         "admin_access": "Yönetim paneline erişim",
@@ -3669,7 +3671,9 @@
         "roster_watch_view": "Roster takibini görüntüle",
         "roster_watch_manage": "Roster takibi tweetlerini incele ve takip edilen hesapları yönet",
         "team_requests_view": "Takım taleplerini görüntüle",
-        "team_requests_manage": "Takımlara gönderilen bilgi taleplerini hazırla ve takip et"
+        "team_requests_manage": "Takımlara gönderilen bilgi taleplerini hazırla ve takip et",
+        "resources_view": "Kaynakları görüntüle",
+        "resources_manage": "Kaynakları yönet"
       },
       "create": {
         "button": "Yeni rol",
@@ -6318,6 +6322,68 @@
         "emailInvalid": "Email adresi geçerli değil.",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "Kaynaklar",
+      "subtitle": "Herkese açık kaynaklar sayfasının kategorileri ve bağlantıları.",
+      "createCategory": "Yeni kategori",
+      "editCategory": "Kategoriyi düzenle",
+      "createLink": "Yeni bağlantı",
+      "editLink": "Bağlantıyı düzenle",
+      "editButton": "Düzenle",
+      "deleteButton": "Sil",
+      "deleteSuccess": "Silindi.",
+      "deleteCategoryConfirm": "\"{name}\" kategorisi ve tüm bağlantıları silinsin mi?",
+      "deleteLinkConfirm": "\"{name}\" bağlantısı silinsin mi?",
+      "empty": "Henüz kategori yok.",
+      "emptyCategory": "Bu kategoride bağlantı yok.",
+      "languages": "{count}/{total} dil",
+      "dialogDescription": "Diğer diller kaydettikten sonra otomatik olarak çevrilir.",
+      "fieldTitleEn": "Başlık (İngilizce)",
+      "fieldDescriptionEn": "Açıklama (İngilizce)",
+      "fieldCategory": "Kategori",
+      "fieldUrl": "Bağlantı",
+      "fieldImageUrl": "Görsel URL'si",
+      "fieldUpload": "Görsel yükle",
+      "fieldOrder": "Sıra",
+      "uploadButton": "Yükle",
+      "uploadSuccess": "Görsel yüklendi.",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor...",
+      "cancel": "İptal",
+      "saveSuccess": "Kaydedildi.",
+      "error": {
+        "required": "Bu alan zorunludur.",
+        "tooLong": "Çok uzun.",
+        "invalid": "Geçersiz değer.",
+        "notFound": "Bulunamadı.",
+        "tooLarge": "Görsel çok büyük.",
+        "invalidImage": "Görsel okunamadı.",
+        "braces": "Süslü parantezler bir adın etrafında çift olmalıdır."
+      },
+      "fieldIcon": "Simge",
+      "iconHint": "Bir bağlantı görsel veya simge gösterir, birini seçmek diğerini kaldırır.",
+      "iconGroupSocial": "Sosyal ağlar",
+      "iconGroupStandard": "Standart simgeler",
+      "icon": {
+        "website": "Web sitesi",
+        "link": "Bağlantı",
+        "book": "Kural kitabı",
+        "file": "Belge",
+        "form": "Form",
+        "calendar": "Takvim",
+        "trophy": "Kupa",
+        "users": "Topluluk",
+        "shield": "Takım",
+        "gamepad": "Oyun",
+        "video": "Video",
+        "megaphone": "Duyuru",
+        "chat": "Sohbet",
+        "mail": "E-posta",
+        "info": "Bilgi",
+        "help": "Yardım"
+      },
+      "keepHint": "Çevrilmemesi için bir adı süslü parantez içine alın, örneğin {example}. Her zaman korunanlar: {names}."
     }
   },
   "dashboard": {
@@ -8960,5 +9026,10 @@
     "breakdownOpen": "{team} takımının puan dökümünü göster",
     "breakdownPlacement": "Final sonucu",
     "breakdownMatchWins": "Maç galibiyetleri: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "Kaynaklar",
+    "subtitle": "{game} Game Changers sahnesinin faydalı bağlantıları: Discord sunucuları, kural kitapları ve daha fazlası.",
+    "empty": "Henüz kaynak yok."
   }
 }

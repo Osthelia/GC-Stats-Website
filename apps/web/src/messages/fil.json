@@ -1805,9 +1805,9 @@
     "legal": "Legal na paunawa",
     "terms": "Mga tuntunin ng paggamit",
     "privacy": "Privacy",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "Discord bot"
+    "productDiscordBot": "Discord bot",
+    "productResources": "Mga Resource"
   },
   "forum": {
     "overview": {
@@ -2015,7 +2015,8 @@
       "settings": "Configuration",
       "discordImages": "Mga larawan ng Discord bot",
       "rosterWatch": "Roster watch",
-      "teamRequests": "Mga request sa team"
+      "teamRequests": "Mga request sa team",
+      "resources": "Mga Resource"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -3619,7 +3620,8 @@
         "oauthClients": "Mga OAuth client",
         "settings": "Configuration",
         "rosterWatch": "Roster watch",
-        "teamRequests": "Mga request sa team"
+        "teamRequests": "Mga request sa team",
+        "resources": "Mga Resource"
       },
       "permissionNames": {
         "admin_access": "I-access ang admin panel",
@@ -3673,7 +3675,9 @@
         "roster_watch_view": "Tingnan ang roster watch",
         "roster_watch_manage": "Suriin ang mga tweet ng roster watch at pamahalaan ang mga sinusundan na account",
         "team_requests_view": "Tingnan ang mga request sa team",
-        "team_requests_manage": "Ihanda at subaybayan ang mga request ng impormasyon na ipinapadala sa mga team"
+        "team_requests_manage": "Ihanda at subaybayan ang mga request ng impormasyon na ipinapadala sa mga team",
+        "resources_view": "Tingnan ang mga resource",
+        "resources_manage": "Pamahalaan ang mga resource"
       },
       "create": {
         "button": "Bagong tungkulin",
@@ -6322,6 +6326,68 @@
         "emailInvalid": "Hindi valid ang email address.",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "Mga Resource",
+      "subtitle": "Mga kategorya at link ng pampublikong pahina ng mga resource.",
+      "createCategory": "Bagong kategorya",
+      "editCategory": "I-edit ang kategorya",
+      "createLink": "Bagong link",
+      "editLink": "I-edit ang link",
+      "editButton": "I-edit",
+      "deleteButton": "Burahin",
+      "deleteSuccess": "Nabura na.",
+      "deleteCategoryConfirm": "Burahin ang kategoryang \"{name}\" at lahat ng link nito?",
+      "deleteLinkConfirm": "Burahin ang link na \"{name}\"?",
+      "empty": "Wala pang kategorya.",
+      "emptyCategory": "Walang link sa kategoryang ito.",
+      "languages": "{count}/{total} wika",
+      "dialogDescription": "Awtomatikong isinasalin ang ibang wika pagkatapos i-save.",
+      "fieldTitleEn": "Pamagat (Ingles)",
+      "fieldDescriptionEn": "Paglalarawan (Ingles)",
+      "fieldCategory": "Kategorya",
+      "fieldUrl": "Link",
+      "fieldImageUrl": "URL ng larawan",
+      "fieldUpload": "Mag-upload ng larawan",
+      "fieldOrder": "Pagkakasunod",
+      "uploadButton": "I-upload",
+      "uploadSuccess": "Na-upload ang larawan.",
+      "save": "I-save",
+      "saving": "Sine-save...",
+      "cancel": "Kanselahin",
+      "saveSuccess": "Na-save na.",
+      "error": {
+        "required": "Kinakailangan ang field na ito.",
+        "tooLong": "Masyadong mahaba.",
+        "invalid": "Hindi wastong halaga.",
+        "notFound": "Hindi nahanap.",
+        "tooLarge": "Masyadong malaki ang larawan.",
+        "invalidImage": "Hindi mabasa ang larawan.",
+        "braces": "Dapat magkapares ang braces sa paligid ng pangalan."
+      },
+      "fieldIcon": "Icon",
+      "iconHint": "Larawan o icon ang ipinapakita ng link, ang pagpili ng isa ay nag-aalis sa isa pa.",
+      "iconGroupSocial": "Mga social network",
+      "iconGroupStandard": "Mga karaniwang icon",
+      "icon": {
+        "website": "Website",
+        "link": "Link",
+        "book": "Rulebook",
+        "file": "Dokumento",
+        "form": "Form",
+        "calendar": "Kalendaryo",
+        "trophy": "Tropeo",
+        "users": "Komunidad",
+        "shield": "Koponan",
+        "gamepad": "Laro",
+        "video": "Video",
+        "megaphone": "Anunsyo",
+        "chat": "Chat",
+        "mail": "Email",
+        "info": "Impormasyon",
+        "help": "Tulong"
+      },
+      "keepHint": "Ilagay ang pangalan sa loob ng braces para hindi isalin, halimbawa {example}. Laging pinananatili: {names}."
     }
   },
   "dashboard": {
@@ -8964,5 +9030,10 @@
     "breakdownOpen": "Tingnan ang detalye ng puntos ng {team}",
     "breakdownPlacement": "Pinal na resulta",
     "breakdownMatchWins": "Mga panalo sa laban: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "Mga Resource",
+    "subtitle": "Mga kapaki-pakinabang na link ng {game} Game Changers scene: mga Discord server, rulebook at iba pa.",
+    "empty": "Wala pang resource."
   }
 }

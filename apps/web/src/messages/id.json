@@ -1808,9 +1808,9 @@
     "legal": "Informasi hukum",
     "terms": "Ketentuan penggunaan",
     "privacy": "Privasi",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "Bot Discord"
+    "productDiscordBot": "Bot Discord",
+    "productResources": "Sumber daya"
   },
   "forum": {
     "overview": {
@@ -2018,7 +2018,8 @@
       "settings": "Konfigurasi",
       "discordImages": "Gambar bot Discord",
       "rosterWatch": "Pantauan roster",
-      "teamRequests": "Permintaan tim"
+      "teamRequests": "Permintaan tim",
+      "resources": "Sumber daya"
     },
     "dashboard": {
       "title": "Dasbor",
@@ -3622,7 +3623,8 @@
         "oauthClients": "Klien OAuth",
         "settings": "Konfigurasi",
         "rosterWatch": "Pantauan roster",
-        "teamRequests": "Permintaan tim"
+        "teamRequests": "Permintaan tim",
+        "resources": "Sumber daya"
       },
       "permissionNames": {
         "admin_access": "Mengakses panel admin",
@@ -3676,7 +3678,9 @@
         "roster_watch_view": "Lihat pantauan roster",
         "roster_watch_manage": "Tinjau tweet pantauan roster dan kelola akun yang diikuti",
         "team_requests_view": "Lihat permintaan tim",
-        "team_requests_manage": "Siapkan dan lacak permintaan informasi yang dikirim ke tim"
+        "team_requests_manage": "Siapkan dan lacak permintaan informasi yang dikirim ke tim",
+        "resources_view": "Lihat sumber daya",
+        "resources_manage": "Kelola sumber daya"
       },
       "create": {
         "button": "Peran baru",
@@ -6325,6 +6329,68 @@
         "emailInvalid": "Alamat email tidak valid.",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "Sumber daya",
+      "subtitle": "Kategori dan tautan halaman sumber daya publik.",
+      "createCategory": "Kategori baru",
+      "editCategory": "Ubah kategori",
+      "createLink": "Tautan baru",
+      "editLink": "Ubah tautan",
+      "editButton": "Ubah",
+      "deleteButton": "Hapus",
+      "deleteSuccess": "Dihapus.",
+      "deleteCategoryConfirm": "Hapus kategori \"{name}\" beserta semua tautannya?",
+      "deleteLinkConfirm": "Hapus tautan \"{name}\"?",
+      "empty": "Belum ada kategori.",
+      "emptyCategory": "Tidak ada tautan di kategori ini.",
+      "languages": "{count}/{total} bahasa",
+      "dialogDescription": "Bahasa lainnya diterjemahkan otomatis setelah disimpan.",
+      "fieldTitleEn": "Judul (Inggris)",
+      "fieldDescriptionEn": "Deskripsi (Inggris)",
+      "fieldCategory": "Kategori",
+      "fieldUrl": "Tautan",
+      "fieldImageUrl": "URL gambar",
+      "fieldUpload": "Unggah gambar",
+      "fieldOrder": "Urutan",
+      "uploadButton": "Unggah",
+      "uploadSuccess": "Gambar diunggah.",
+      "save": "Simpan",
+      "saving": "Menyimpan...",
+      "cancel": "Batal",
+      "saveSuccess": "Disimpan.",
+      "error": {
+        "required": "Kolom ini wajib diisi.",
+        "tooLong": "Terlalu panjang.",
+        "invalid": "Nilai tidak valid.",
+        "notFound": "Tidak ditemukan.",
+        "tooLarge": "Gambar terlalu besar.",
+        "invalidImage": "Gambar tidak dapat dibaca.",
+        "braces": "Kurung kurawal harus berpasangan mengapit nama."
+      },
+      "fieldIcon": "Ikon",
+      "iconHint": "Tautan menampilkan gambar atau ikon, memilih salah satu menghapus yang lain.",
+      "iconGroupSocial": "Jejaring sosial",
+      "iconGroupStandard": "Ikon standar",
+      "icon": {
+        "website": "Situs web",
+        "link": "Tautan",
+        "book": "Buku aturan",
+        "file": "Dokumen",
+        "form": "Formulir",
+        "calendar": "Kalender",
+        "trophy": "Trofi",
+        "users": "Komunitas",
+        "shield": "Tim",
+        "gamepad": "Gim",
+        "video": "Video",
+        "megaphone": "Pengumuman",
+        "chat": "Obrolan",
+        "mail": "Email",
+        "info": "Informasi",
+        "help": "Bantuan"
+      },
+      "keepHint": "Apit nama dengan kurung kurawal agar tidak diterjemahkan, misalnya {example}. Selalu dipertahankan: {names}."
     }
   },
   "dashboard": {
@@ -8967,5 +9033,10 @@
     "breakdownOpen": "Lihat rincian poin {team}",
     "breakdownPlacement": "Hasil akhir",
     "breakdownMatchWins": "Kemenangan pertandingan: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "Sumber daya",
+    "subtitle": "Tautan berguna untuk skena Game Changers {game}: server Discord, buku aturan, dan lainnya.",
+    "empty": "Belum ada sumber daya."
   }
 }

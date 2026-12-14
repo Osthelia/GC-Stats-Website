@@ -46,6 +46,7 @@ export function SiteFooter() {
         { label: t("productOpenData"), href: "/opendata" },
         { label: t("productForum"), href: "/forum" },
         { label: t("productDiscordBot"), href: "/discord-bot" },
+        { label: t("productResources"), href: "/resources" },
       ],
     },
     {
@@ -55,7 +56,6 @@ export function SiteFooter() {
         { label: t("contributeAddTournament"), href: "/help/add_tournament" },
         { label: t("contributeBecomePublisher"), href: "/become-publisher" },
         { label: t("contributeWidgets"), href: "/widget" },
-        { label: t("contributeLiquipedia"), href: "/liquipedia" },
       ],
     },
     {

@@ -47,6 +47,9 @@ import { type GameSlug } from "../game";
 
 type GamePrefix = "val" | "lol";
 
+/** Machine translations of the English source, per locale. */
+export type ResourceTranslations = Record<string, { title?: string; description?: string }>;
+
 // Riot (Valorant) and VLR ids, only the Valorant profile has them.
 function valPersonColumns() {
   return {
@@ -918,7 +921,38 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
     (t) => [unique(`${p}_pickem_rewards_user_stage_kind_unique`).on(t.userId, t.stageId, t.kind)],
   );
 
+  // Public /{game}/resources page: links grouped by category.
+  const resourceCategories = pgTable(`${p}_resource_categories` as `${P}_resource_categories`, {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    titleEn: text("title_en").notNull(),
+    translations: jsonb("translations").$type<ResourceTranslations>().notNull().default({}),
+    order: integer("order").notNull().default(0),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  });
+
+  const resourceLinks = pgTable(
+    `${p}_resource_links` as `${P}_resource_links`,
+    {
+      id: bigserial("id", { mode: "number" }).primaryKey(),
+      categoryId: bigint("category_id", { mode: "number" })
+        .notNull()
+        .references(() => resourceCategories.id, { onDelete: "cascade" }),
+      titleEn: text("title_en").notNull(),
+      descriptionEn: text("description_en"),
+      translations: jsonb("translations").$type<ResourceTranslations>().notNull().default({}),
+      url: text("url").notNull(),
+      imageUrl: text("image_url"),
+      // Predefined icon key, used when there is no image.
+      icon: text("icon"),
+      order: integer("order").notNull().default(0),
+      updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    },
+    (t) => [index(`${p}_resource_links_category_id_idx`).on(t.categoryId)],
+  );
+
   return {
+    resourceCategories,
+    resourceLinks,
     teams,
     liquipediaTeamNames,
     teamNameHistory,
@@ -1674,6 +1708,8 @@ export const valRosterMemberships = val.rosterMemberships;
 export const valOrganizationMemberships = val.organizationMemberships;
 export const valProductionCredits = val.productionCredits;
 export const valPointTypes = val.pointTypes;
+export const valResourceCategories = val.resourceCategories;
+export const valResourceLinks = val.resourceLinks;
 export const valTournaments = val.tournaments;
 export const valTournamentComponents = val.tournamentComponents;
 export const valStages = val.stages;
@@ -1732,6 +1768,8 @@ export const lolRosterMemberships = lol.rosterMemberships;
 export const lolOrganizationMemberships = lol.organizationMemberships;
 export const lolProductionCredits = lol.productionCredits;
 export const lolPointTypes = lol.pointTypes;
+export const lolResourceCategories = lol.resourceCategories;
+export const lolResourceLinks = lol.resourceLinks;
 export const lolTournaments = lol.tournaments;
 export const lolTournamentComponents = lol.tournamentComponents;
 export const lolStages = lol.stages;
