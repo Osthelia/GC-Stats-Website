@@ -100,7 +100,8 @@ const OTHER_URL = /https?:\/\/\S+/gi;
 const HANDLE = /(?<![A-Za-z0-9_.])@([A-Za-z0-9_]{1,15})(?![A-Za-z0-9_])/g;
 // No space before the "#", so a hashtag after a word is not read as a Riot ID.
 const RIOT_ID = /^(.*[^\s#])#([\p{L}\p{N}]{3,5})(?![\p{L}\p{N}_])/u;
-const PROSE_WORDS = /(?<!\p{L})(our|the|welcome|nouveau|nouvelle|introducing|roster|lineup|team|with|new|please|proud|announce|nous|notre|voici|bienvenue)(?!\p{L})/iu;
+const PROSE_WORDS =
+  /(?<!\p{L})(our|the|welcome|nouveau|nouvelle|introducing|roster|lineup|team|with|new|please|proud|announce|nous|notre|voici|bienvenue)(?!\p{L})/iu;
 const MAX_NAME_WORDS = 4;
 
 function wordKey(text: string): string {

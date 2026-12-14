@@ -12,7 +12,13 @@ import { Bot, Check, ChevronsUpDown, Newspaper, KeySquare, UsersRound } from "lu
 import { useTranslations } from "next-intl";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@osthelia/dashboard-ui/components/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@osthelia/dashboard-ui/components/dropdown-menu";
 import { Link, usePathname } from "@/i18n/navigation";
 import { DASHBOARD_AUTHOR_ADMIN_HREF, DASHBOARD_DISCORD_HREF, isDashboardPathIn, stripDashboardGame } from "@/lib/dashboard-nav-items";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";

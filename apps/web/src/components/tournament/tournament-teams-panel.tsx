@@ -127,10 +127,7 @@ export function TournamentTeamsPanel({
             const showList = rosterShown && hasRoster;
             const nameClass = "min-w-0 text-[14px] font-bold tracking-tight [overflow-wrap:anywhere] text-neutral-100";
             const name = p.teamId ? (
-              <Link
-                href={`/team/${p.teamId}/${slugify(p.displayName)}`}
-                className={`${nameClass} transition-colors hover:text-[#e4ae22] active:opacity-60`}
-              >
+              <Link href={`/team/${p.teamId}/${slugify(p.displayName)}`} className={`${nameClass} transition-colors hover:text-[#e4ae22] active:opacity-60`}>
                 {p.displayName}
               </Link>
             ) : (

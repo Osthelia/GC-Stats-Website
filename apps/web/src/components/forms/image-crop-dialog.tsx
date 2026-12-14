@@ -68,14 +68,7 @@ export function ImageCropDialog({
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label={t("zoomOut")}
-            title={t("zoomOut")}
-            className={iconButton}
-            disabled={exporting}
-            onClick={zoomOut}
-          >
+          <button type="button" aria-label={t("zoomOut")} title={t("zoomOut")} className={iconButton} disabled={exporting} onClick={zoomOut}>
             <ZoomOut className="size-4" />
           </button>
           <Slider
@@ -88,14 +81,7 @@ export function ImageCropDialog({
             onValueChange={(v) => slider.onChange(v as number)}
             disabled={exporting || !loaded}
           />
-          <button
-            type="button"
-            aria-label={t("zoomIn")}
-            title={t("zoomIn")}
-            className={iconButton}
-            disabled={exporting}
-            onClick={zoomIn}
-          >
+          <button type="button" aria-label={t("zoomIn")} title={t("zoomIn")} className={iconButton} disabled={exporting} onClick={zoomIn}>
             <ZoomIn className="size-4" />
           </button>
         </div>
