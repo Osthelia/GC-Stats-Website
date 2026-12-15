@@ -39,7 +39,7 @@ export default async function DiscordBotPage({ params }: { params: Promise<{ loc
       : "/settings/account";
 
   return (
-    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-5 px-6 py-9 pb-[72px]">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-6 px-6 py-9 pb-[72px]">
       <LegalPageHeader title={t("title")} />
       <LegalIntro>{t("intro")}</LegalIntro>
 
@@ -64,7 +64,7 @@ export default async function DiscordBotPage({ params }: { params: Promise<{ loc
         </Link>
       </div>
 
-      <div className="gap-5 pt-6 xl:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
+      <div className="space-y-6">
         <SectionCard icon={icons.layers} title={t("features.title")}>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {FEATURES.map((key) => (

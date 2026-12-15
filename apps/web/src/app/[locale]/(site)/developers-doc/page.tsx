@@ -19,10 +19,10 @@ export default function DevelopersDocPage() {
     { name: "Osthelia/GC-Stats-Documentation", url: "https://github.com/Osthelia/GC-Stats-Documentation" },
   ];
   return (
-    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-5 px-6 py-9 pb-[72px]">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-6 px-6 py-9 pb-[72px]">
       <LegalPageHeader title={t("title")} />
       <LegalIntro>{t("intro")}</LegalIntro>
-      <div className="gap-5 pt-6 xl:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
+      <div className="space-y-6">
         <SectionCard icon={icons.code} title={t("publicKey.title")}>
           <SectionText>{t("publicKey.body")}</SectionText>
           <SectionList items={[t("publicKey.step1"), t("publicKey.step2"), t("publicKey.step3")]} />

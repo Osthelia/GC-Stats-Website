@@ -13,32 +13,43 @@ import { staticTitleMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = staticTitleMetadata("transparency.title");
 
+function ProviderIcon({ children, size = "md" }: { children: React.ReactNode; size?: "md" | "lg" }) {
+  return (
+    <span
+      className={`flex flex-none items-center justify-center rounded-lg border border-[#e4ae22]/30 bg-[#e4ae22]/10 text-[#e4ae22] ${size === "lg" ? "h-10 w-10" : "h-9 w-9"}`}
+    >
+      {children}
+    </span>
+  );
+}
+
 function ProviderCard({ icon, name, role, body }: { icon: React.ReactNode; name: string; role: string; body: string }) {
   return (
-    <div className="rounded-xl bg-black/25 p-4">
-      <div className="mb-2 flex items-center gap-2.5">
-        <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] text-[#e4ae22]">
-          {icon}
-        </span>
+    <div className="rounded-xl bg-black/20 p-5">
+      <div className="mb-3 flex items-center gap-3">
+        <ProviderIcon>{icon}</ProviderIcon>
         <div>
           <p className="text-sm font-semibold text-neutral-50">{name}</p>
-          <p className="text-[11px] font-medium text-neutral-500">{role}</p>
+          <p className="text-xs text-neutral-500">{role}</p>
         </div>
       </div>
-      <p className="text-[13px] leading-relaxed text-neutral-400">{body}</p>
+      <p className="text-sm leading-relaxed text-neutral-400">{body}</p>
     </div>
   );
 }
+
+const INFOMANIAK_SERVICES = ["cloud", "publicCloud", "database", "mail", "domain"] as const;
+const INFOMANIAK_QUOTE = ["p1", "p2", "p3", "p4"] as const;
 
 export default function TransparencyPage() {
   const t = useTranslations("transparency");
 
   return (
-    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-5 px-6 py-9 pb-[72px]">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-6 px-6 py-9 pb-[72px]">
       <LegalPageHeader title={t("title")} lastUpdated={t("subtitle")} />
       <LegalIntro>{t("intro")}</LegalIntro>
 
-      <div className="gap-5 pt-6 xl:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
+      <div className="space-y-6">
         <SectionCard icon={icons.database} title={t("data.title")}>
           <SectionText>{t("data.body")}</SectionText>
           <Link
@@ -57,51 +68,36 @@ export default function TransparencyPage() {
             <ProviderCard icon={icons.shield} name={t("hosting.exoscale.name")} role={t("hosting.exoscale.role")} body={t("hosting.exoscale.body")} />
           </div>
 
-          <div className="space-y-4 rounded-xl border border-[#e4ae22]/25 bg-black/25 p-5">
+          <div className="space-y-5 rounded-xl bg-black/20 p-5 sm:p-6">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] text-[#e4ae22]">
-                {icons.database}
-              </span>
+              <ProviderIcon size="lg">{icons.database}</ProviderIcon>
               <div>
                 <p className="text-sm font-semibold text-neutral-50">{t("hosting.infomaniak.name")}</p>
-                <p className="text-[11px] font-medium text-neutral-500">{t("hosting.infomaniak.role")}</p>
+                <p className="text-xs text-neutral-500">{t("hosting.infomaniak.role")}</p>
               </div>
             </div>
-            <p className="text-[13px] leading-relaxed text-neutral-400">{t("hosting.infomaniak.intro")}</p>
+            <p className="max-w-4xl text-sm leading-relaxed text-neutral-400">{t("hosting.infomaniak.intro")}</p>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <div className="rounded-lg bg-[var(--gcs-surface-2)] p-3">
-                <p className="mb-1 text-xs font-semibold text-neutral-300">{t("hosting.infomaniak.cloud.title")}</p>
-                <p className="text-[12px] leading-relaxed text-neutral-500">{t("hosting.infomaniak.cloud.body")}</p>
-              </div>
-              <div className="rounded-lg bg-[var(--gcs-surface-2)] p-3">
-                <p className="mb-1 text-xs font-semibold text-neutral-300">{t("hosting.infomaniak.publicCloud.title")}</p>
-                <p className="text-[12px] leading-relaxed text-neutral-500">{t("hosting.infomaniak.publicCloud.body")}</p>
-              </div>
-              <div className="rounded-lg bg-[var(--gcs-surface-2)] p-3">
-                <p className="mb-1 text-xs font-semibold text-neutral-300">{t("hosting.infomaniak.database.title")}</p>
-                <p className="text-[12px] leading-relaxed text-neutral-500">{t("hosting.infomaniak.database.body")}</p>
-              </div>
-              <div className="rounded-lg bg-[var(--gcs-surface-2)] p-3">
-                <p className="mb-1 text-xs font-semibold text-neutral-300">{t("hosting.infomaniak.mail.title")}</p>
-                <p className="text-[12px] leading-relaxed text-neutral-500">{t("hosting.infomaniak.mail.body")}</p>
-              </div>
-              <div className="rounded-lg bg-[var(--gcs-surface-2)] p-3">
-                <p className="mb-1 text-xs font-semibold text-neutral-300">{t("hosting.infomaniak.domain.title")}</p>
-                <p className="text-[12px] leading-relaxed text-neutral-500">{t("hosting.infomaniak.domain.body")}</p>
-              </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {INFOMANIAK_SERVICES.map((key) => (
+                <div key={key} className="rounded-lg border border-neutral-700/70 p-4">
+                  <p className="mb-1.5 text-sm font-semibold text-neutral-50">{t(`hosting.infomaniak.${key}.title`)}</p>
+                  <p className="text-[13px] leading-relaxed text-neutral-400">{t(`hosting.infomaniak.${key}.body`)}</p>
+                </div>
+              ))}
             </div>
 
-            <div className="space-y-3 border-t border-white/5 pt-4">
+            <div className="space-y-3 border-t border-neutral-700 pt-5">
               <div className="flex items-center gap-2 text-[#e4ae22]">
                 {icons.heart}
-                <span className="text-xs font-semibold uppercase tracking-wide text-neutral-500">{t("hosting.infomaniak.quote.cite")}</span>
+                <span className="text-xs font-semibold uppercase tracking-wide text-neutral-400">{t("hosting.infomaniak.quote.cite")}</span>
               </div>
-              <blockquote className="space-y-2.5 border-l-2 border-[#e4ae22]/40 pl-4">
-                <p className="text-[13px] italic leading-relaxed text-neutral-400">{t("hosting.infomaniak.quote.p1")}</p>
-                <p className="text-[13px] italic leading-relaxed text-neutral-400">{t("hosting.infomaniak.quote.p2")}</p>
-                <p className="text-[13px] italic leading-relaxed text-neutral-400">{t("hosting.infomaniak.quote.p3")}</p>
-                <p className="text-[13px] italic leading-relaxed text-neutral-400">{t("hosting.infomaniak.quote.p4")}</p>
+              <blockquote className="space-y-2.5 border-l-2 border-[#e4ae22]/50 pl-4">
+                {INFOMANIAK_QUOTE.map((key) => (
+                  <p key={key} className="text-sm italic leading-relaxed text-neutral-400">
+                    {t(`hosting.infomaniak.quote.${key}`)}
+                  </p>
+                ))}
               </blockquote>
             </div>
           </div>

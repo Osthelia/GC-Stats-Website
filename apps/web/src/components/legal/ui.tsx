@@ -10,50 +10,54 @@ import type { ReactNode } from "react";
 
 export function LegalPageHeader({ title, lastUpdated }: { title: string; lastUpdated?: string }) {
   return (
-    <div className="flex flex-col items-center gap-3 text-center">
+    <header className="flex flex-col gap-3 pb-2 sm:flex-row sm:items-center sm:justify-between">
       <h1 className="text-3xl font-bold tracking-tight text-neutral-50 sm:text-4xl">{title}</h1>
       {lastUpdated && (
-        <span className="rounded-full border border-neutral-800 bg-[var(--gcs-surface)] px-3 py-1 text-xs font-medium text-neutral-500">{lastUpdated}</span>
+        <span className="w-fit rounded-full border border-neutral-700 bg-[var(--gcs-surface)] px-3 py-1 text-xs font-medium text-neutral-400">{lastUpdated}</span>
       )}
-    </div>
+    </header>
   );
 }
 
 export function LegalIntro({ children }: { children: ReactNode }) {
-  return <p className="mx-auto max-w-xl text-center text-[15px] leading-relaxed text-neutral-400">{children}</p>;
+  return (
+    <div className="rounded-2xl border border-neutral-700 bg-[var(--gcs-surface-2)] px-6 py-5 sm:px-10">
+      <p className="max-w-4xl text-[15px] leading-relaxed text-neutral-300">{children}</p>
+    </div>
+  );
 }
 
-/** Small rounded icon tile — same shape language as team/tournament badges on the home page. */
 function SectionIcon({ children }: { children: ReactNode }) {
   return (
-    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] text-[#e4ae22]">
+    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl border border-[#e4ae22]/30 bg-[#e4ae22]/10 text-[#e4ae22]">
       {children}
     </span>
   );
 }
 
-export function SectionCard({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+/** Section card: icon + title on the left, content on the right (stacked on mobile). */
+export function SectionCard({ icon, title, children }: { icon?: ReactNode; title: string; children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-6 sm:p-7">
-      <div className="mb-4 flex items-center gap-3">
-        <SectionIcon>{icon}</SectionIcon>
-        <h2 className="text-base font-semibold tracking-tight text-neutral-50">{title}</h2>
+    <section className="grid gap-5 rounded-2xl border border-neutral-700 bg-[var(--gcs-surface)] p-6 transition-colors hover:border-neutral-600 sm:p-8 lg:grid-cols-[280px_1fr] lg:gap-10">
+      <div className="flex items-start gap-3.5">
+        {icon && <SectionIcon>{icon}</SectionIcon>}
+        <h2 className="pt-2 text-lg font-semibold leading-tight tracking-tight text-neutral-50">{title}</h2>
       </div>
-      <div className="space-y-4">{children}</div>
-    </div>
+      <div className="min-w-0 space-y-4">{children}</div>
+    </section>
   );
 }
 
 export function SectionText({ children }: { children: ReactNode }) {
-  return <p className="text-sm leading-relaxed text-neutral-400">{children}</p>;
+  return <p className="max-w-4xl text-sm leading-7 text-neutral-400">{children}</p>;
 }
 
 export function SectionList({ items }: { items: ReactNode[] }) {
   return (
     <ul className="space-y-2">
       {items.map((item, i) => (
-        <li key={i} className="flex items-start gap-2.5 text-sm leading-relaxed text-neutral-400">
-          <span className="mt-2 h-1 w-1 flex-none rounded-full bg-[#e4ae22]" />
+        <li key={i} className="flex items-start gap-3 rounded-lg bg-black/20 px-4 py-2.5 text-sm leading-relaxed text-neutral-300">
+          <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#e4ae22]" />
           {item}
         </li>
       ))}
@@ -63,16 +67,20 @@ export function SectionList({ items }: { items: ReactNode[] }) {
 
 export function Callout({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-xl border-l-2 border-[#e4ae22] bg-black/25 px-4 py-3">
-      <p className="text-[13px] leading-relaxed text-neutral-400">{children}</p>
+    <div className="flex items-start gap-3 rounded-xl border border-[#e4ae22]/30 bg-[#e4ae22]/[0.06] px-4 py-3">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e4ae22" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 flex-none">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6M12 7.5h.01" />
+      </svg>
+      <p className="text-[13px] leading-relaxed text-neutral-300">{children}</p>
     </div>
   );
 }
 
 export function SmallCard({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-6">
-      <h3 className="mb-2.5 text-sm font-semibold tracking-tight text-neutral-50">{title}</h3>
+    <div className="rounded-xl border border-neutral-700 bg-[var(--gcs-surface-2)] p-5">
+      <h3 className="mb-2 text-sm font-semibold tracking-tight text-neutral-50">{title}</h3>
       <div className="text-sm leading-relaxed text-neutral-400">{children}</div>
     </div>
   );
@@ -80,21 +88,11 @@ export function SmallCard({ title, children }: { title: string; children: ReactN
 
 export function InfoBar({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-start gap-4 rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-5">
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#e4ae22"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="mt-0.5 flex-none"
-      >
+    <div className="flex items-start gap-4 rounded-2xl border border-neutral-700 bg-[var(--gcs-surface-2)] p-5 sm:px-8">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e4ae22" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 flex-none">
         <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
-      <p className="text-xs leading-relaxed text-neutral-500">{children}</p>
+      <p className="text-xs leading-relaxed text-neutral-400">{children}</p>
     </div>
   );
 }
@@ -220,9 +218,9 @@ export function ChannelCard({ icon, title, value, href }: { icon: ReactNode; tit
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className="group flex items-center gap-4 rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-5 transition-colors hover:border-[#e4ae22]/60"
+      className="group flex items-center gap-4 rounded-xl border border-neutral-700 bg-[var(--gcs-surface-2)] p-4 transition-all hover:border-[#e4ae22]/60 hover:bg-[#e4ae22]/[0.04] active:scale-[0.98]"
     >
-      <span className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] text-[#e4ae22] transition-transform group-hover:scale-110">
+      <span className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-neutral-700 bg-black/20 text-[#e4ae22] transition-transform group-hover:scale-110">
         {icon}
       </span>
       <div className="min-w-0">
