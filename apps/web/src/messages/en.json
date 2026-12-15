@@ -1835,11 +1835,10 @@
   },
   "footer": {
     "tagline": "Every official Game Changers competition, in one place.",
-    "product": "Product",
-    "productAllMatches": "All matches",
+    "product": "Explore",
     "productTournaments": "Tournaments",
     "productForum": "Forum",
-    "contribute": "Contribute",
+    "contribute": "Community",
     "contributeEditPage": "Edit a page",
     "contributeAddTournament": "Add a tournament",
     "contributeBecomePublisher": "Become a publisher",

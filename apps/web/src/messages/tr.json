@@ -1835,11 +1835,10 @@
   },
   "footer": {
     "tagline": "Tüm resmi Game Changers yarışmaları, tek bir yerde.",
-    "product": "Ürün",
-    "productAllMatches": "Tüm maçlar",
+    "product": "Keşfet",
     "productTournaments": "Turnuvalar",
     "productForum": "Forum",
-    "contribute": "Katkıda bulun",
+    "contribute": "Topluluk",
     "contributeEditPage": "Bir sayfayı düzenle",
     "contributeAddTournament": "Turnuva ekle",
     "contributeBecomePublisher": "Yayıncı ol",

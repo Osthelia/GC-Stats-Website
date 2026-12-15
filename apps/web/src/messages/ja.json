@@ -1835,11 +1835,10 @@
   },
   "footer": {
     "tagline": "すべての公式Game Changers大会を、ここに集約。",
-    "product": "プロダクト",
-    "productAllMatches": "すべての試合",
+    "product": "探索",
     "productTournaments": "トーナメント",
     "productForum": "フォーラム",
-    "contribute": "貢献する",
+    "contribute": "コミュニティ",
     "contributeEditPage": "ページを編集",
     "contributeAddTournament": "トーナメントを追加",
     "contributeBecomePublisher": "パブリッシャーになる",

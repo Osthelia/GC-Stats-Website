@@ -1835,11 +1835,10 @@
   },
   "footer": {
     "tagline": "모든 공식 Game Changers 대회를 한곳에서 만나보세요.",
-    "product": "제품",
-    "productAllMatches": "모든 경기",
+    "product": "둘러보기",
     "productTournaments": "대회",
     "productForum": "포럼",
-    "contribute": "참여하기",
+    "contribute": "커뮤니티",
     "contributeEditPage": "페이지 수정하기",
     "contributeAddTournament": "대회 추가하기",
     "contributeBecomePublisher": "퍼블리셔 되기",

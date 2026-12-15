@@ -41,22 +41,21 @@ export function SiteFooter() {
     {
       title: t("product"),
       links: [
-        { label: t("productAllMatches"), href: "/match" },
         { label: t("productTournaments"), href: "/tournaments" },
-        { label: t("productOpenData"), href: "/opendata" },
         { label: t("productDataExplorer"), href: "/data-explorer" },
-        { label: t("productForum"), href: "/forum" },
-        { label: t("productDiscordBot"), href: "/discord-bot" },
+        { label: t("productOpenData"), href: "/opendata" },
         { label: t("productResources"), href: "/resources" },
+        { label: t("contributeWidgets"), href: "/widget" },
       ],
     },
     {
       title: t("contribute"),
       links: [
+        { label: t("productForum"), href: "/forum" },
+        { label: t("productDiscordBot"), href: "/discord-bot" },
         { label: t("contributeEditPage"), href: "/help/edit_page" },
         { label: t("contributeAddTournament"), href: "/help/add_tournament" },
         { label: t("contributeBecomePublisher"), href: "/become-publisher" },
-        { label: t("contributeWidgets"), href: "/widget" },
       ],
     },
     {

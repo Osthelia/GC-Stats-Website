@@ -1835,11 +1835,10 @@
   },
   "footer": {
     "tagline": "汇聚所有官方 Game Changers 赛事。",
-    "product": "产品",
-    "productAllMatches": "所有比赛",
+    "product": "探索",
     "productTournaments": "赛事",
     "productForum": "论坛",
-    "contribute": "参与贡献",
+    "contribute": "社区",
     "contributeEditPage": "编辑页面",
     "contributeAddTournament": "添加赛事",
     "contributeBecomePublisher": "成为发布者",

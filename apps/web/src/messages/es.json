@@ -1835,11 +1835,10 @@
   },
   "footer": {
     "tagline": "Todas las competiciones oficiales de Game Changers, en un solo lugar.",
-    "product": "Producto",
-    "productAllMatches": "Todos los partidos",
+    "product": "Explorar",
     "productTournaments": "Torneos",
     "productForum": "Foro",
-    "contribute": "Contribuir",
+    "contribute": "Comunidad",
     "contributeEditPage": "Editar una página",
     "contributeAddTournament": "Añadir un torneo",
     "contributeBecomePublisher": "Conviértete en editor",
