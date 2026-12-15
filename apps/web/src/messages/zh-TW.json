@@ -4266,6 +4266,8 @@
             "seed": "種子"
           }
         },
+        "fieldTiebreakerReset": "對仍然平手的隊伍重新開始決勝規則",
+        "fieldTiebreakerResetHint": "當某條決勝規則分出部分平手隊伍後，仍然平手的隊伍將從第一條決勝規則重新開始，而不是繼續使用下一條。",
         "fieldSharedRanks": "仍然平手的戰隊共享排名",
         "fieldSharedRanksHint": "決勝規則無法區分的戰隊在積分榜上獲得相同排名（1、2、2、4）。它們仍按種子順序排列，晉級規則和預測仍按該順序計算。",
         "fieldByeWeight": "布赫霍爾茲中輪空的權重",

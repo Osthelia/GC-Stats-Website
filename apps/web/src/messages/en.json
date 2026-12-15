@@ -4268,6 +4268,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "Restart the tiebreakers for teams still tied",
+        "fieldTiebreakerResetHint": "When a tiebreaker separates some of the tied teams, the teams still tied start again from the first tiebreaker instead of moving on to the next one.",
         "fieldSharedRanks": "Teams still tied share their rank",
         "fieldSharedRanksHint": "Teams the tiebreakers can't separate get the same rank on the table (1, 2, 2, 4). They are still listed in seed order, and qualification rules and pick'em still go by that order.",
         "fieldByeWeight": "Bye weight in Buchholz",

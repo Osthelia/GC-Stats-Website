@@ -4262,6 +4262,8 @@
             "seed": "种子"
           }
         },
+        "fieldTiebreakerReset": "对仍然持平的队伍重新开始决胜规则",
+        "fieldTiebreakerResetHint": "当某条决胜规则分出部分持平队伍后，仍然持平的队伍将从第一条决胜规则重新开始，而不是继续使用下一条。",
         "fieldSharedRanks": "仍然打平的战队共享排名",
         "fieldSharedRanksHint": "决胜规则无法区分的战队在积分榜上获得相同排名（1、2、2、4）。它们仍按种子顺序排列，晋级规则和竞猜仍按该顺序计算。",
         "fieldByeWeight": "布赫霍尔茨中轮空的权重",

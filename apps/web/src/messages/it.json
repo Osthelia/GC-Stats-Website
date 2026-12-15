@@ -4266,6 +4266,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "Riavvia gli spareggi per le squadre ancora a pari merito",
+        "fieldTiebreakerResetHint": "Quando uno spareggio separa alcune delle squadre a pari merito, quelle ancora a pari merito ripartono dal primo spareggio invece di passare al successivo.",
         "fieldSharedRanks": "Le squadre ancora a pari merito condividono la posizione",
         "fieldSharedRanksHint": "Le squadre che i criteri di spareggio non separano ricevono la stessa posizione in classifica (1, 2, 2, 4). Restano elencate in ordine di seed, e le regole di qualificazione e il pick'em seguono ancora quell'ordine.",
         "fieldByeWeight": "Peso di un bye nel Buchholz",

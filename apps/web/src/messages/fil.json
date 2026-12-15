@@ -4266,6 +4266,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "I-restart ang mga tiebreaker para sa mga team na tabla pa rin",
+        "fieldTiebreakerResetHint": "Kapag may tiebreaker na naghihiwalay sa ilan sa mga team na tabla, ang mga team na tabla pa rin ay magsisimulang muli sa unang tiebreaker sa halip na lumipat sa susunod.",
         "fieldSharedRanks": "Ang mga team na tabla pa rin ay magkapareho ng ranggo",
         "fieldSharedRanksHint": "Ang mga team na hindi mapaghiwalay ng tiebreakers ay pareho ng ranggo sa table (1, 2, 2, 4). Nakalista pa rin sila ayon sa seed, at iyon pa rin ang sinusunod ng qualification rules at pick'em.",
         "fieldByeWeight": "Bigat ng bye sa Buchholz",

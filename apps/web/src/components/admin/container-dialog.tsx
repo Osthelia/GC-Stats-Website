@@ -56,6 +56,7 @@ type FormState = {
   stageScope: boolean;
   tiebreakers: string[];
   sharedRanks: boolean;
+  tiebreakerReset: boolean;
   byeWeight: string;
   pointsOn: boolean;
   points: Record<PointsField, string>;
@@ -80,6 +81,7 @@ function emptyState(game: GameSlug, parentId: number | null = null): FormState {
     stageScope: false,
     tiebreakers: defaultTiebreakers(game),
     sharedRanks: false,
+    tiebreakerReset: true,
     byeWeight: "1",
     pointsOn: false,
     points: pointsState(EMPTY_POINTS),
@@ -106,6 +108,7 @@ function stateFromContainer(game: GameSlug, container: AdminContainerRow): FormS
   const allowed: readonly string[] = allowedTiebreakers(game, config.type);
   base.tiebreakers = config.tiebreakers.filter((tiebreaker) => allowed.includes(tiebreaker));
   base.sharedRanks = config.sharedRanks;
+  base.tiebreakerReset = config.tiebreakerReset;
   base.pointsOn = config.pointsConfig !== null;
   base.points = pointsState(config.pointsConfig ?? EMPTY_POINTS);
   return base;
@@ -171,6 +174,7 @@ export function ContainerDialog({
             maxRounds: form.groupFormat === "swiss" ? Number(form.maxRounds) : null,
             tiebreakers: form.tiebreakers,
             sharedRanks: form.sharedRanks,
+            tiebreakerReset: form.tiebreakerReset,
             // An empty value is sent as null so the server can say it is invalid
             ...(showByeWeight ? { byeWeight: form.byeWeight.trim() === "" ? null : Number(form.byeWeight) } : {}),
             pointsConfig,
@@ -329,6 +333,18 @@ export function ContainerDialog({
               </p>
             )}
             <div className="mt-1 flex items-center gap-1.5">
+              <label className="flex w-fit cursor-pointer items-center gap-2 text-sm">
+                <Checkbox checked={form.tiebreakerReset} onCheckedChange={(checked) => set("tiebreakerReset", checked === true)} />
+                {t("fieldTiebreakerReset")}
+              </label>
+              <AdminInfoHint>{t("fieldTiebreakerResetHint")}</AdminInfoHint>
+            </div>
+            {fieldErrors.tiebreakerReset && (
+              <p role="alert" className="text-sm text-destructive">
+                {err("tiebreakerReset")}
+              </p>
+            )}
+            <div className="flex items-center gap-1.5">
               <label className="flex w-fit cursor-pointer items-center gap-2 text-sm">
                 <Checkbox checked={form.sharedRanks} onCheckedChange={(checked) => set("sharedRanks", checked === true)} />
                 {t("fieldSharedRanks")}

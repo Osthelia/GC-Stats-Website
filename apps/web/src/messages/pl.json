@@ -4262,6 +4262,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "Zacznij tiebreakery od nowa dla drużyn nadal remisujących",
+        "fieldTiebreakerResetHint": "Gdy tiebreaker rozdziela część remisujących drużyn, drużyny nadal remisujące zaczynają ponownie od pierwszego tiebreakera zamiast przechodzić do następnego.",
         "fieldSharedRanks": "Drużyny wciąż remisujące dzielą miejsce",
         "fieldSharedRanksHint": "Drużyny, których nie rozdzielą kryteria rozstrzygające, dostają w tabeli to samo miejsce (1, 2, 2, 4). Nadal są wymienione w kolejności rozstawienia, a zasady kwalifikacji i pick'em nadal opierają się na tej kolejności.",
         "fieldByeWeight": "Waga wolnego losu w Buchholzu",

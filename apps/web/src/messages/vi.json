@@ -4266,6 +4266,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "Bắt đầu lại tiêu chí phụ cho các đội còn bằng nhau",
+        "fieldTiebreakerResetHint": "Khi một tiêu chí phụ phân định được một số đội bằng nhau, các đội vẫn còn bằng nhau sẽ bắt đầu lại từ tiêu chí phụ đầu tiên thay vì chuyển sang tiêu chí tiếp theo.",
         "fieldSharedRanks": "Các đội vẫn hòa nhau dùng chung thứ hạng",
         "fieldSharedRanksHint": "Các đội mà tiêu chí phụ không tách được sẽ có cùng thứ hạng trên bảng (1, 2, 2, 4). Họ vẫn được xếp theo thứ tự hạt giống, và luật đi tiếp cùng pick'em vẫn dựa trên thứ tự đó.",
         "fieldByeWeight": "Trọng số bye trong Buchholz",

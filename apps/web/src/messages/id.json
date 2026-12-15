@@ -4266,6 +4266,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "Mulai ulang tiebreaker untuk tim yang masih seri",
+        "fieldTiebreakerResetHint": "Ketika sebuah tiebreaker memisahkan sebagian tim yang seri, tim yang masih seri akan mulai lagi dari tiebreaker pertama, bukan lanjut ke tiebreaker berikutnya.",
         "fieldSharedRanks": "Tim yang masih seri berbagi peringkat",
         "fieldSharedRanksHint": "Tim yang tidak bisa dipisahkan oleh tiebreaker mendapat peringkat yang sama di tabel (1, 2, 2, 4). Mereka tetap diurutkan menurut seed, dan aturan kualifikasi serta pick'em tetap memakai urutan itu.",
         "fieldByeWeight": "Bobot bye dalam Buchholz",

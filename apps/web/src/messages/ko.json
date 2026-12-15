@@ -4262,6 +4262,8 @@
             "seed": "시드"
           }
         },
+        "fieldTiebreakerReset": "여전히 동률인 팀에 타이브레이커를 처음부터 다시 적용",
+        "fieldTiebreakerResetHint": "타이브레이커로 동률 팀 중 일부가 가려지면, 여전히 동률인 팀은 다음 타이브레이커로 넘어가지 않고 첫 번째 타이브레이커부터 다시 적용합니다.",
         "fieldSharedRanks": "여전히 동률인 팀은 순위를 공유",
         "fieldSharedRanksHint": "타이브레이커로 가를 수 없는 팀은 순위표에서 같은 순위를 받습니다(1, 2, 2, 4). 목록은 계속 시드 순서이며, 진출 규칙과 픽엠은 계속 그 순서를 따릅니다.",
         "fieldByeWeight": "Buchholz의 부전승 가중치",

@@ -4262,6 +4262,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "Tiebreaker für weiterhin gleichstehende Teams neu starten",
+        "fieldTiebreakerResetHint": "Trennt ein Tiebreaker einige der gleichstehenden Teams, beginnen die weiterhin gleichstehenden Teams wieder beim ersten Tiebreaker, statt zum nächsten überzugehen.",
         "fieldSharedRanks": "Weiterhin gleichstehende Teams teilen sich den Rang",
         "fieldSharedRanksHint": "Teams, die die Tiebreaker nicht trennen können, bekommen in der Tabelle denselben Rang (1, 2, 2, 4). Sie werden weiter nach Seed aufgelistet, und Qualifikationsregeln sowie Pick'em richten sich weiter nach dieser Reihenfolge.",
         "fieldByeWeight": "Gewicht eines Freiloses im Buchholz",

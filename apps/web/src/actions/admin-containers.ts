@@ -38,6 +38,7 @@ export type ContainerField =
   | "maxRounds"
   | "matchScope"
   | "tiebreakers"
+  | "tiebreakerReset"
   | "byeWeight"
   | "riotClient"
   | `points.${PointsField}`;
@@ -65,6 +66,8 @@ export type ContainerInput =
       pointsConfig: PointsInput;
       // Teams still tied after the tiebreakers share their rank on the table.
       sharedRanks?: boolean;
+      // The tiebreaker order restarts from the first one for the teams still tied. Missing means on.
+      tiebreakerReset?: boolean;
       // Swiss only, sent when a Buchholz tiebreaker is used: a bye's worth as an opponent's score, 0 to 1. Missing means 1.
       byeWeight?: number | null;
     };
@@ -96,6 +99,7 @@ function validateContainer(game: GameSlug, input: ContainerInput): ContainerFiel
     if (!Array.isArray(tiebreakers) || tiebreakers.some((tb) => !allowed.includes(tb)) || new Set(tiebreakers).size !== tiebreakers.length) {
       fieldErrors.tiebreakers = "tiebreakersInvalid";
     }
+    if (input.tiebreakerReset !== undefined && typeof input.tiebreakerReset !== "boolean") fieldErrors.tiebreakerReset = "invalid";
     if (input.pointsConfig !== null) {
       for (const field of POINTS_FIELDS) {
         const value: unknown = input.pointsConfig?.[field] ?? null;
@@ -113,7 +117,10 @@ function buildConfig(input: ContainerInput): Record<string, unknown> {
   const { tiebreakers } = input;
   const pointsConfig = input.pointsConfig && Object.fromEntries(POINTS_FIELDS.map((f) => [f, input.pointsConfig![f]]));
   const sharedRanks = input.sharedRanks === true;
-  if (input.groupFormat === "round_robin") return { type: "round_robin", matchScope: input.matchScope ?? "container", tiebreakers, pointsConfig, sharedRanks };
+  const tiebreakerReset = input.tiebreakerReset !== false;
+  if (input.groupFormat === "round_robin") {
+    return { type: "round_robin", matchScope: input.matchScope ?? "container", tiebreakers, pointsConfig, sharedRanks, tiebreakerReset };
+  }
   return {
     type: "swiss",
     matchScope: "container",
@@ -125,6 +132,7 @@ function buildConfig(input: ContainerInput): Record<string, unknown> {
     tiebreakers,
     pointsConfig,
     sharedRanks,
+    tiebreakerReset,
     byeWeight: input.byeWeight ?? 1,
   };
 }

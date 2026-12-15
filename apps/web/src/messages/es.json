@@ -4268,6 +4268,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "Reiniciar los desempates para los equipos aún empatados",
+        "fieldTiebreakerResetHint": "Cuando un desempate separa a algunos de los equipos empatados, los que siguen empatados vuelven a empezar desde el primer desempate en lugar de pasar al siguiente.",
         "fieldSharedRanks": "Los equipos aún empatados comparten puesto",
         "fieldSharedRanksHint": "Los equipos que los desempates no logran separar reciben el mismo puesto en la tabla (1, 2, 2, 4). Siguen listados por orden de seed, y las reglas de clasificación y el pick'em siguen usando ese orden.",
         "fieldByeWeight": "Peso de un bye en el Buchholz",

@@ -4262,6 +4262,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "Eşit kalan takımlar için eşitlik bozucuları yeniden başlat",
+        "fieldTiebreakerResetHint": "Bir eşitlik bozucu eşit takımların bir kısmını ayırdığında, hâlâ eşit olan takımlar bir sonrakine geçmek yerine ilk eşitlik bozucudan yeniden başlar.",
         "fieldSharedRanks": "Hâlâ eşit olan takımlar sırayı paylaşır",
         "fieldSharedRanksHint": "Eşitlik bozma kurallarının ayıramadığı takımlar tabloda aynı sırayı alır (1, 2, 2, 4). Yine seed sırasına göre listelenirler; eleme kuralları ve pick'em yine bu sırayı kullanır.",
         "fieldByeWeight": "Buchholz'da bay ağırlığı",
