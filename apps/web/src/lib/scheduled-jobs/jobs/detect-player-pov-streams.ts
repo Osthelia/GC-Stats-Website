@@ -207,9 +207,7 @@ async function candidatesForEntrants(game: GameSlug, entrantIds: number[]): Prom
   ]);
 
   const personIds = [...new Set([...lockedMembers, ...currentMembers].map((m) => m.personId))];
-  const personRows = personIds.length
-    ? await db.select({ id: people.id, socials: people.socials }).from(people).where(inArray(people.id, personIds))
-    : [];
+  const personRows = personIds.length ? await db.select({ id: people.id, socials: people.socials }).from(people).where(inArray(people.id, personIds)) : [];
   const twitchOf = (socials: unknown) => (socials as Record<string, unknown> | null)?.twitch;
 
   return buildPovCandidates({
