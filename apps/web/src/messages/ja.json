@@ -1225,15 +1225,26 @@
           },
           "security": {
             "label": "セキュリティ",
-            "items": ["二要素認証（シークレットとリカバリーコード、暗号化）", "パスキー（公開鍵のみ保存）"]
+            "items": [
+              "二要素認証（シークレットとリカバリーコード、暗号化）",
+              "パスキー（公開鍵のみ保存）"
+            ]
           },
           "linked": {
             "label": "連携アカウント",
-            "items": ["Discord、Twitch、Twitter/XのID", "そのプラットフォームでの名前とアバター", "ログイン用トークン（ログインにのみ使用）"]
+            "items": [
+              "Discord、Twitch、Twitter/XのID",
+              "そのプラットフォームでの名前とアバター",
+              "ログイン用トークン（ログインにのみ使用）"
+            ]
           },
           "developers": {
             "label": "開発者",
-            "items": ["APIキー", "OAuthアプリケーションと許可した権限", "API呼び出し履歴"]
+            "items": [
+              "APIキー",
+              "OAuthアプリケーションと許可した権限",
+              "API呼び出し履歴"
+            ]
           }
         },
         "source": "登録時と設定画面であなたが入力したもの。連携アカウントは、連携時にプラットフォームから送られます。",
@@ -1245,7 +1256,11 @@
         "groups": {
           "loginLog": {
             "label": "ログイン履歴",
-            "items": ["ログイン、ログイン失敗、セキュリティの変更", "日付", "IPアドレス"]
+            "items": [
+              "ログイン、ログイン失敗、セキュリティの変更",
+              "日付",
+              "IPアドレス"
+            ]
           },
           "accessLogs": {
             "label": "アクセスログ",
@@ -1268,11 +1283,18 @@
         "groups": {
           "requests": {
             "label": "あなたのリクエスト",
-            "items": ["編集提案とチームとのやり取り", "あなたが送った通報"]
+            "items": [
+              "編集提案とチームとのやり取り",
+              "あなたが送った通報"
+            ]
           },
           "moderation": {
             "label": "モデレーション",
-            "items": ["警告と処分、およびその理由", "自動フィルターが検出したメッセージ", "モデレーション操作の履歴"]
+            "items": [
+              "警告と処分、およびその理由",
+              "自動フィルターが検出したメッセージ",
+              "モデレーション操作の履歴"
+            ]
           }
         },
         "source": "あなたのリクエストと通報、そしてモデレーションチームの判断。",
@@ -1284,15 +1306,28 @@
         "groups": {
           "identity": {
             "label": "身元情報",
-            "items": ["プレイヤー名と過去の名前", "氏名", "国", "代名詞", "生年月日", "自己紹介とSNS"]
+            "items": [
+              "プレイヤー名と過去の名前",
+              "氏名",
+              "国",
+              "代名詞",
+              "生年月日",
+              "自己紹介とSNS"
+            ]
           },
           "career": {
             "label": "経歴",
-            "items": ["チームと役割", "出場した大会と試合", "組織と制作クレジット"]
+            "items": [
+              "チームと役割",
+              "出場した大会と試合",
+              "組織と制作クレジット"
+            ]
           },
           "hidden": {
             "label": "表示されません",
-            "items": ["Riotアカウント。試合の統計を正しいプロフィールに紐付けるためにのみ使用"]
+            "items": [
+              "Riotアカウント。試合の統計を正しいプロフィールに紐付けるためにのみ使用"
+            ]
           }
         },
         "source": "本人またはその所属組織、公開情報（Liquipedia、公式発表）をもとにした私たちのチーム、またはチームが承認したコミュニティからの提案。RiotアカウントはRiot Gamesの公式APIまたはLeaguepediaから取得するか、私たちのチームが入力します。",
@@ -1304,7 +1339,13 @@
         "groups": {
           "stats": {
             "label": "プレイしたVALORANTの試合ごと",
-            "items": ["使用エージェント", "キル、デス、アシスト", "ダメージ", "エコノミーと装備", "マップ上の位置"]
+            "items": [
+              "使用エージェント",
+              "キル、デス、アシスト",
+              "ダメージ",
+              "エコノミーと装備",
+              "マップ上の位置"
+            ]
           },
           "league": {
             "label": "プレイしたLeague of Legendsのゲームごと",
@@ -1327,7 +1368,11 @@
         "groups": {
           "content": {
             "label": "投稿したもの",
-            "items": ["フォーラムのメッセージ", "リアクション", "Pick'emの予想とグループ"]
+            "items": [
+              "フォーラムのメッセージ",
+              "リアクション",
+              "Pick'emの予想とグループ"
+            ]
           }
         },
         "source": "あなた。",
@@ -1813,7 +1858,8 @@
     "privacy": "プライバシー",
     "productOpenData": "OpenData",
     "productDiscordBot": "Discordボット",
-    "productResources": "リソース"
+    "productResources": "リソース",
+    "productDataExplorer": "Data Explorer"
   },
   "forum": {
     "overview": {
@@ -1983,6 +2029,27 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "今月の Infomaniak 利用額",
+      "title": "Data Explorer",
+      "subtitle": "今月の利用状況と最新のエラーです。アクセスは各ユーザーのページで許可します。",
+      "enabledUsers": "アクセス権のあるユーザー",
+      "platformRequests": "利用枠内の質問",
+      "personalRequests": "自分のキーでの質問",
+      "errorsLastWeek": "過去7日間のエラー",
+      "tabUsers": "ユーザー",
+      "tabErrors": "エラー",
+      "searchUsers": "ユーザー名を検索",
+      "searchErrors": "参照番号またはユーザー名を検索",
+      "columnUser": "ユーザー",
+      "columnAccess": "アクセス",
+      "columnDate": "日付",
+      "columnError": "エラー",
+      "accessGranted": "許可済み",
+      "accessRemoved": "削除済み",
+      "payload": "リクエスト",
+      "empty": "表示する内容はありません。"
+    },
     "timezone": {
       "changed": "管理画面のタイムゾーンを {timezone} に設定しました。"
     },
@@ -2009,6 +2076,7 @@
       "selectEmpty": "結果がありません。"
     },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "ダッシュボード",
       "groupContent": "コンテンツ",
       "organizations": "組織",
@@ -2077,6 +2145,19 @@
       "causerSystem": "システム"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "質問機能とクエリビルダーの早期アクセスです。プラットフォームの月間予算は、アクセス権を持つ全員で分け合います。",
+        "statusGranted": "アクセス許可済み",
+        "statusNotGranted": "アクセス権なし",
+        "grantButton": "アクセスを許可",
+        "revokeButton": "アクセスを削除",
+        "grantSuccess": "アクセスを許可しました。",
+        "revokeSuccess": "アクセスを削除しました。",
+        "error": {
+          "notFound": "このユーザーはもう存在しません。"
+        }
+      },
       "title": "ユーザー",
       "subtitle": "アカウントとロール割り当てを管理します。",
       "searchPlaceholder": "ユーザー名またはメールアドレスで検索…",
@@ -2419,7 +2500,22 @@
       "filterKindLabel": "組織の種類",
       "filterKindAll": "すべての組織",
       "filterKindStandalone": "通常の組織",
-      "filterKindTeam": "チームの組織"
+      "filterKindTeam": "チームの組織",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "この組織にアクセスを付与",
+        "quota": "月あたりの付帯質問数",
+        "quotaHint": "プラットフォームの予算から割り当てます。0の場合、組織は自分のキーのみ使用できます。",
+        "save": "保存",
+        "saved": "Data Explorer のアクセスを保存しました。",
+        "errors": {
+          "notFound": "この組織は存在しません。",
+          "required": "質問数を入力してください。",
+          "invalid": "0から1000000の整数を入力してください。",
+          "budget": "プラットフォームの予算の残りは{available}件です。",
+          "failed": "アクセスを保存できませんでした。"
+        }
+      }
     },
     "teams": {
       "title": "チーム",
@@ -6406,7 +6502,8 @@
       "logs": "ログ",
       "webhooks": "Webhook",
       "discordSpace": "Discord ボット",
-      "discordServers": "マイサーバー"
+      "discordServers": "マイサーバー",
+      "dataExplorer": "Data Explorer"
     },
     "switcher": {
       "selectOrganization": "組織を選択",
@@ -7833,6 +7930,94 @@
       "summaryTitle": "選択中 ({count})",
       "summaryEmpty": "まだ何も選択されていません。",
       "removeTarget": "{name}を外す"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "組織として質問できる人と、その件数を管理します。",
+      "quotaUsed": "今月使用した付帯質問",
+      "keyUsed": "今月の組織キーでの質問",
+      "linkedKeys": "連携済みキー",
+      "keysTitle": "組織のキー",
+      "keysHint": "許可されたメンバーは質問に使うキーとして選べます。各キーは暗号化して保存され、再表示されません。",
+      "usageTitle": "今月の利用状況",
+      "usageEmpty": "今月はまだ質問がありません。",
+      "usageRow": "付帯 {platform} 件、組織キー {orgKey} 件",
+      "rulesTitle": "アクセスと割り当て",
+      "rulesHint": "デフォルトは全メンバーに適用されます。ロールのルールはデフォルトより優先され、メンバー個別のルールは両方より優先されます。複数のロールがある場合は最も多いものが適用されます。オーナーは常にアクセスできます。",
+      "rulesEmpty": "ルールはまだありません。アクセスできるのはオーナーのみです。",
+      "addTitle": "ルールを追加",
+      "editTitle": "{name} のルールを編集",
+      "save": "保存",
+      "saved": "ルールを保存しました。",
+      "cancel": "キャンセル",
+      "edit": "編集",
+      "remove": "削除",
+      "removed": "ルールを削除しました。",
+      "removeTitle": "このルールを削除しますか？",
+      "removeText": "{name} はこのルールで許可された利用ができなくなります。",
+      "columnTarget": "対象",
+      "targetType": "適用先",
+      "targetDefault": "デフォルト（全メンバー）",
+      "targetRole": "ロール",
+      "targetUser": "メンバー",
+      "userPlaceholder": "メンバーを選択",
+      "userSearch": "メンバーを検索",
+      "userNoResults": "メンバーが見つかりません",
+      "limits": "上限",
+      "limitsHint": "すべての上限を満たす必要があります。上限がない場合は組織の割り当てのみが適用されます。割合は月の付帯質問に対する比率です。",
+      "unlimited": "上限なし",
+      "value": "値",
+      "unit": "単位",
+      "period": "期間",
+      "addLimit": "上限を追加",
+      "removeLimit": "この上限を削除",
+      "units": {
+        "requests": "質問数",
+        "percent": "割り当ての%"
+      },
+      "periods": {
+        "day": "1日あたり",
+        "week": "1週間あたり",
+        "month": "1か月あたり",
+        "year": "1年あたり"
+      },
+      "summary": {
+        "requests": "{value}件、{period}",
+        "percent": "割り当ての{value}%、{period}"
+      },
+      "errors": {
+        "required": "ロールかメンバーを選択してください。",
+        "notMember": "このアカウントは組織にアクセスできません。",
+        "role": "このロールは組織に存在しません。",
+        "duplicate": "この対象のルールはすでにあります。",
+        "notFound": "このルールは存在しません。",
+        "notEnabled": "Data Explorer は組織に公開されていません。",
+        "failed": "ルールを保存できませんでした。"
+      },
+      "limitErrors": {
+        "invalid": "この上限は無効です。",
+        "value": "1以上の整数を入力してください。",
+        "percent": "割合は100を超えられません。",
+        "percentPeriod": "割合は月単位のみです。",
+        "duplicate": "この期間の上限はすでに設定されています。",
+        "tooMany": "上限が多すぎます。"
+      },
+      "blocks": {
+        "label": "メンバーにこのキーの使用を禁止",
+        "forbid": "禁止",
+        "empty": "許可されたすべてのメンバーが使用できます。",
+        "allow": "{name}を再び許可",
+        "forbidden": "このメンバーのキー使用を禁止しました。",
+        "allowed": "メンバーを再び許可しました。",
+        "errors": {
+          "required": "メンバーを選んでください。",
+          "notMember": "このアカウントは組織にアクセスできません。",
+          "duplicate": "このメンバーはすでにこのキーの使用を禁止されています。",
+          "notFound": "このキーまたは制限は存在しません。",
+          "notEnabled": "Data Explorerは組織に公開されていません。",
+          "failed": "変更を保存できませんでした。"
+        }
+      }
     }
   },
   "globalSearch": {
@@ -9090,6 +9275,466 @@
     "third": "3位",
     "single": "{rank}位",
     "range": "{from}-{to}位"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "クエリビルダー",
+    "builderSubtitle": "Game Changersの試合データから、独自の表やグラフを作成できます。",
+    "access": {
+      "login": "ログイン",
+      "signedOut": {
+        "title": "ログインして続行",
+        "text": "Data Explorerは早期アクセス中で、アカウントが必要です。"
+      },
+      "notEnabled": {
+        "title": "早期アクセス",
+        "text": "Data Explorerはまだあなたのアカウントでは利用できません。"
+      },
+      "sanctioned": {
+        "title": "アクセス停止中",
+        "text": "アカウントに有効な制裁があるため、クエリを実行できません。"
+      }
+    },
+    "views": {
+      "player_stats": "選手スタッツ",
+      "map_results": "マップ結果",
+      "match_results": "試合結果",
+      "team_rounds": "チームのラウンド",
+      "player_rounds": "選手のラウンド",
+      "kills": "キル",
+      "damage": "ダメージ",
+      "vetos": "マップVETO"
+    },
+    "form": {
+      "view": "データ",
+      "measures": "指標",
+      "dimensions": "グループ化",
+      "granularity": "日付の粒度",
+      "filters": "フィルター",
+      "scopeHelp": "選手、チーム、大会のいずれか（等しい）、または最長1年の期間で絞り込んでください。",
+      "addFilter": "フィルターを追加",
+      "removeFilter": "このフィルターを削除",
+      "value": "値",
+      "chooseValue": "値を選択",
+      "from": "開始日",
+      "to": "終了日",
+      "sortBy": "並び替え",
+      "sortDefault": "最初の指標",
+      "descending": "降順",
+      "ascending": "昇順",
+      "limit": "行数の上限",
+      "run": "クエリを実行",
+      "running": "実行中...",
+      "searchField": "項目を検索",
+      "addSort": "並び替えを追加",
+      "removeSort": "この並び替えを削除"
+    },
+    "pickers": {
+      "player": "選手を選択",
+      "team": "チームを選択",
+      "tournament": "大会を選択",
+      "search": "検索...",
+      "noResults": "結果はありません"
+    },
+    "operators": {
+      "equals": "等しい",
+      "notEquals": "等しくない",
+      "contains": "含む",
+      "notContains": "含まない",
+      "gt": "より大きい",
+      "gte": "以上",
+      "lt": "より小さい",
+      "lte": "以下",
+      "set": "値がある",
+      "notSet": "空である",
+      "inDateRange": "期間内"
+    },
+    "granularity": {
+      "day": "日",
+      "week": "週",
+      "month": "月",
+      "year": "年"
+    },
+    "boolean": {
+      "true": "はい",
+      "false": "いいえ"
+    },
+    "results": {
+      "loading": "クエリを実行しています...",
+      "empty": "このクエリに一致するデータはありません。",
+      "rowCount": "{count, plural, other {#行}}",
+      "truncated": "最初の{count}行を表示しています。残りを表示するには、行数の上限を上げるかフィルターを追加してください。",
+      "chartTitle": "{measure}（最初の{count}行）"
+    },
+    "errors": {
+      "keyExhausted": "キーのクレジットが残っていないか、予算の上限に達しました。プロバイダーでチャージするか、別のキーを選んでください。",
+      "orgKeyExhausted": "組織のキーのクレジットが残っていないか、予算の上限に達しました。オーナーに知らせるか、別のキーを選んでください。",
+      "platformBudget": "含まれる質問は利用できません。GC Stats の月間予算に達しました。ご自身のキーを選んでください。",
+      "signedOut": "セッションが終了しました。もう一度ログインしてください。",
+      "notEnabled": "Data Explorerはあなたのアカウントでは利用できません。",
+      "sanctioned": "アカウントに有効な制裁があるため、クエリを実行できません。",
+      "rateLimited": "クエリが多すぎます。数分待ってからもう一度お試しください。",
+      "unavailable": "Data Explorerは一時的に利用できません。",
+      "failed": "このクエリを実行できませんでした。",
+      "reference": "参照番号：{id}",
+      "fields": {
+        "required": "指標かグループ化を少なくとも1つ選択してください。",
+        "invalid": "この値は無効です。",
+        "unknownMember": "この項目はこのデータでは使用できません。",
+        "tooMany": "選択した値が多すぎます。",
+        "operator": "この条件はこの項目には適用できません。",
+        "valueRequired": "値を入力してください。",
+        "valueTooLong": "この値は長すぎます。",
+        "number": "数値を入力してください。",
+        "date": "有効な日付を入力してください。",
+        "dateOrder": "開始日は終了日より前である必要があります。",
+        "limit": "1から{max}までの整数を入力してください。",
+        "scope": "クエリを絞り込んでください。選手、チーム、大会のいずれか（等しい）、または最長1年の期間で絞り込んでください。",
+        "duplicate": "各項目は一度だけ並び替えできます。"
+      },
+      "quota": "今月の含まれる質問は残っていません。自分のキーを選ぶか、キーを連携してください。",
+      "busy": "AIサービスが混み合っています。1分後にもう一度お試しください。",
+      "keyRejected": "プロバイダーがあなたのキーを拒否しました。",
+      "model": "質問を処理できませんでした。もう一度お試しください。",
+      "unanswerable": "この質問には利用可能なデータでは回答できません。言い換えるか、クエリビルダーをご利用ください。",
+      "unknownName": "“{name}”に一致するものはありません。つづりを確認してください。",
+      "question": {
+        "required": "質問を入力してください。",
+        "tooLong": "{max}文字以内で入力してください。"
+      },
+      "orgKeyRejected": "組織のプロバイダーがキーを拒否しました。オーナーに確認を依頼してください。",
+      "orgQuota": "この方法で使える組織の質問は残っていません。別のキーまたはアカウントを選んでください。",
+      "payer": "このアカウントは使用できなくなりました。ページを再読み込みしてください。",
+      "keyUnavailable": "このキーは使用できなくなりました。別のキーを選んでください。"
+    },
+    "members": {
+      "tournament_id": "大会",
+      "team_id": "チーム",
+      "player_id": "選手",
+      "opponent_id": "対戦相手",
+      "tournament_name": "大会名",
+      "tournament_region": "地域",
+      "tournament_category": "カテゴリー",
+      "stage_name": "ステージ",
+      "played_at": "日付",
+      "patch": "パッチ",
+      "map_name": "マップ",
+      "player_handle": "選手名",
+      "player_country_code": "国",
+      "team_name": "チーム名",
+      "opponent_name": "対戦相手名",
+      "agent_name": "エージェント",
+      "is_forfeit": "不戦勝",
+      "best_of": "Best of",
+      "maps_played": "プレイしたマップ数",
+      "maps_won": "勝利マップ数",
+      "map_win_rate": "マップ勝率 (%)",
+      "matches_played": "試合数",
+      "matches_won": "勝利試合数",
+      "match_win_rate": "試合勝率 (%)",
+      "rounds_played": "プレイしたラウンド数",
+      "total_kills": "合計キル",
+      "avg_kills": "マップごとのキル",
+      "max_kills": "最多キル",
+      "total_deaths": "合計デス",
+      "avg_deaths": "マップごとのデス",
+      "total_assists": "合計アシスト",
+      "avg_assists": "マップごとのアシスト",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "最高ACS",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "ヘッドショット率 (%)",
+      "rating": "レーティング",
+      "total_first_kills": "合計ファーストキル",
+      "avg_first_kills": "マップごとのファーストキル",
+      "total_first_deaths": "合計ファーストデス",
+      "avg_first_deaths": "マップごとのファーストデス",
+      "total_trade_kills": "トレードキル",
+      "total_traded_deaths": "トレードされたデス",
+      "total_clutches_won": "クラッチ成功数",
+      "total_clutches_played": "クラッチ機会数",
+      "clutch_win_rate": "クラッチ成功率 (%)",
+      "total_multikills_2k": "2Kラウンド",
+      "total_multikills_3k": "3Kラウンド",
+      "total_multikills_4k": "4Kラウンド",
+      "total_aces": "エース",
+      "total_maps_won": "合計勝利マップ数",
+      "total_maps_lost": "合計敗北マップ数",
+      "total_rounds_won": "取得ラウンド",
+      "total_rounds_lost": "失ったラウンド",
+      "attack_round_win_rate": "アタックラウンド勝率 (%)",
+      "defense_round_win_rate": "ディフェンスラウンド勝率 (%)",
+      "rounds": "ラウンド数",
+      "rounds_won": "獲得ラウンド",
+      "round_win_rate": "ラウンド勝率",
+      "total_damage": "総ダメージ",
+      "avg_damage": "平均ダメージ",
+      "total_headshots": "ヘッドショット数",
+      "total_bodyshots": "胴体ヒット数",
+      "total_legshots": "脚ヒット数",
+      "headshot_rate": "ヘッドショット率",
+      "map_number": "マップ番号",
+      "victim_agent": "被キル側エージェント",
+      "damage": "ダメージ",
+      "headshots": "ラウンド内ヘッドショット",
+      "bodyshots": "ラウンド内胴体ヒット",
+      "legshots": "ラウンド内脚ヒット",
+      "round_number": "ラウンド番号",
+      "side": "サイド",
+      "round_won": "ラウンド勝利",
+      "is_pistol": "ピストルラウンド",
+      "buy_type": "購入タイプ",
+      "opponent_buy_type": "相手の購入タイプ",
+      "opening_kill_rate": "ファーストキル比率",
+      "trade_kill_rate": "トレードキル比率",
+      "traded_rate": "トレードされた比率",
+      "avg_time_seconds": "平均キル時刻 (秒)",
+      "avg_distance_meters": "平均距離 (m)",
+      "max_distance_meters": "最長距離 (m)",
+      "killer_country_code": "キル選手の国",
+      "killer_agent": "キル側エージェント",
+      "victim_country_code": "被キル選手の国",
+      "weapon": "武器",
+      "damage_type": "ダメージ種別",
+      "is_secondary_fire": "サブ射撃",
+      "assist_count": "キルへのアシスト数",
+      "time_seconds": "ラウンド内の時刻 (秒)",
+      "kill_order": "ラウンド内キル順",
+      "killer_kill_number": "キル選手の何キル目",
+      "is_opening": "ファーストキル",
+      "is_trade": "トレードキル",
+      "is_traded": "トレードされた",
+      "is_after_plant": "設置後",
+      "is_teamkill": "味方キル",
+      "killer_team_alive": "キル側の生存人数",
+      "victim_team_alive": "被キル側の生存人数",
+      "distance_meters": "距離 (m)",
+      "killer_loadout_weapon": "キル選手の所持武器",
+      "victim_loadout_weapon": "被キル選手の所持武器",
+      "killer_loadout_value": "キル選手の装備額",
+      "victim_loadout_value": "被キル選手の装備額",
+      "win_type": "ラウンド決着方法",
+      "is_overtime": "オーバータイム",
+      "plant_site": "設置サイト",
+      "score_before": "ラウンド前のスコア",
+      "opponent_score_before": "ラウンド前の相手スコア",
+      "score_difference_before": "ラウンド前の点差",
+      "kills_per_round": "ラウンド平均キル",
+      "damage_per_round": "ラウンド平均ダメージ",
+      "survival_rate": "生存率",
+      "kast_rate": "ラウンドKAST",
+      "total_plants": "設置回数",
+      "total_defuses": "解除回数",
+      "total_multikill_rounds": "マルチキルラウンド",
+      "total_operator_kills": "Operatorキル",
+      "avg_loadout_value": "平均装備額",
+      "avg_money_spent": "平均使用クレジット",
+      "is_planted": "スパイク設置あり",
+      "previous_round_won": "前ラウンド勝利",
+      "got_first_blood": "ファーストブラッド獲得",
+      "max_man_advantage": "最大人数有利",
+      "max_man_disadvantage": "最大人数不利",
+      "armor": "アーマー",
+      "loadout_value": "装備額",
+      "money_spent": "使用クレジット",
+      "money_remaining": "残りクレジット",
+      "combat_score": "コンバットスコア",
+      "kills": "ラウンド内キル",
+      "deaths": "ラウンド内デス",
+      "assists": "ラウンド内アシスト",
+      "damage_received": "被ダメージ",
+      "is_first_kill": "最初のキルを獲得",
+      "is_first_death": "最初にデス",
+      "trade_kills": "ラウンド内トレードキル",
+      "was_traded": "デスがトレードされた",
+      "survived": "生存",
+      "has_kast": "KAST達成",
+      "planted": "スパイクを設置",
+      "defused": "スパイクを解除",
+      "clutch_opponents": "クラッチの相手人数 (1vN)",
+      "clutch_won": "クラッチ成功",
+      "first_kill_time_seconds": "初キルの時刻 (秒)",
+      "first_kill_weapon": "初キルの武器",
+      "death_time_seconds": "デスの時刻 (秒)",
+      "death_weapon": "倒された武器",
+      "melee_kills": "ナイフキル",
+      "ability_kills": "アビリティキル",
+      "ultimate_kills": "アルティメットキル",
+      "total_fall_deaths": "落下死",
+      "total_ability1_kills": "アビリティ1キル",
+      "total_ability2_kills": "アビリティ2キル",
+      "total_grenade_kills": "グレネードキル",
+      "total_ultimate_kills": "アルティメットキル合計",
+      "plant_rate": "設置率",
+      "first_blood_rate": "ファーストブラッド率",
+      "avg_plant_time_seconds": "平均設置時刻 (秒)",
+      "avg_first_blood_time_seconds": "平均ファーストブラッド時刻 (秒)",
+      "plant_time_seconds": "設置時刻 (秒)",
+      "opponent_loadout_value": "相手の装備額",
+      "operators": "所持Operator数",
+      "opponent_operators": "相手のOperator数",
+      "first_blood_weapon": "ファーストブラッドの武器",
+      "first_blood_time_seconds": "ファーストブラッド時刻 (秒)",
+      "total_vetos": "VETO回数",
+      "total_picks": "ピック数",
+      "total_bans": "バン数",
+      "veto_type": "VETO種別",
+      "veto_order": "VETO順",
+      "picked_side": "選択サイド",
+      "side_picked_by": "サイド選択チーム",
+      "victim_id": "被キル選手",
+      "victim_handle": "被キル選手",
+      "killer_id": "キル選手",
+      "killer_handle": "キル選手",
+      "first_blood_player_id": "ファーストブラッド選手",
+      "first_blood_player_handle": "ファーストブラッド選手",
+      "first_death_player_id": "最初にデスした選手",
+      "first_death_player_handle": "最初にデスした選手",
+      "planter_id": "設置者",
+      "planter_handle": "設置者",
+      "defuser_id": "解除者",
+      "defuser_handle": "解除者",
+      "clutcher_id": "クラッチ選手",
+      "clutcher_handle": "クラッチ選手",
+      "killer_team_id": "キル側チーム",
+      "killer_team_name": "キル側チーム",
+      "victim_team_id": "被キル側チーム",
+      "victim_team_name": "被キル側チーム",
+      "operator_kills": "Operatorキル",
+      "outlaw_kills": "Outlawキル",
+      "marshal_kills": "Marshalキル",
+      "vandal_kills": "Vandalキル",
+      "phantom_kills": "Phantomキル",
+      "guardian_kills": "Guardianキル",
+      "bulldog_kills": "Bulldogキル",
+      "spectre_kills": "Spectreキル",
+      "stinger_kills": "Stingerキル",
+      "judge_kills": "Judgeキル",
+      "bucky_kills": "Buckyキル",
+      "odin_kills": "Odinキル",
+      "ares_kills": "Aresキル",
+      "sheriff_kills": "Sheriffキル",
+      "ghost_kills": "Ghostキル",
+      "frenzy_kills": "Frenzyキル",
+      "classic_kills": "Classicキル",
+      "bandit_kills": "Banditキル",
+      "warden_kills": "Wardenキル",
+      "shorty_kills": "Shortyキル",
+      "total_clutches_1v1_won": "1v1クラッチ成功",
+      "total_clutches_1v1_played": "1v1クラッチ回数",
+      "total_clutches_1v2_won": "1v2クラッチ成功",
+      "total_clutches_1v2_played": "1v2クラッチ回数",
+      "total_clutches_1v3_won": "1v3クラッチ成功",
+      "total_clutches_1v3_played": "1v3クラッチ回数",
+      "total_clutches_1v4_won": "1v4クラッチ成功",
+      "total_clutches_1v4_played": "1v4クラッチ回数",
+      "total_clutches_1v5_won": "1v5クラッチ成功",
+      "total_clutches_1v5_played": "1v5クラッチ回数"
+    },
+    "askTitle": "質問する",
+    "askSubtitle": "Game Changersのスタッツについて自分の言葉で質問すると、表とグラフが表示されます。",
+    "ask": {
+      "budgetSpent": "GC Stats の月間予算に達しました",
+      "label": "質問内容",
+      "placeholder": "2026年のEMEAでのACS上位10選手",
+      "submit": "質問する",
+      "submitting": "質問を読み取っています...",
+      "examplesTitle": "質問例",
+      "example1": "今年のEMEAでのACS上位10選手",
+      "example2": "今年のAscentでの各チームの勝率",
+      "example3": "直近90日間で最も使用されたエージェント",
+      "understoodAs": "解釈した内容",
+      "manageKeys": "キーを管理",
+      "remaining": "今月の残り質問数：{share}件中{remaining}件",
+      "orgRemaining": "{name}：あなたが使える付帯質問はあと{remaining}件です",
+      "payer": "利用枠",
+      "personal": "個人",
+      "key": "使用するキー",
+      "included": "含まれる質問",
+      "orgKeyStatus": "組織のキーに請求されます",
+      "orgKeyRemaining": "このキーで使える質問は残り{remaining}件です",
+      "ownKeyStatus": "自分のキーに請求されます"
+    },
+    "keys": {
+      "status": {
+        "rejected": "プロバイダーがキーを拒否しました",
+        "exhausted": "クレジット切れ、または予算の上限に達しました"
+      },
+      "addEmail": "メールアドレスを追加",
+      "title": "Data Explorerのキー",
+      "subtitle": "毎月の利用枠を使い切った後も質問を続けるには、ご自身のAIキーを連携してください。",
+      "help": "キーはプロバイダーで確認され、暗号化して保存されます。再び表示されることはありません。回答した質問の料金はプロバイダーから請求されます。",
+      "platformUsage": "今月使用した無料枠の質問数",
+      "personalUsage": "今月ご自身のキーで行った質問数",
+      "keyLabel": "APIキー",
+      "newKeyLabel": "新しいAPIキー",
+      "link": "キーを連携",
+      "replace": "キーを置き換える",
+      "use": "デフォルトにする",
+      "inUse": "デフォルト",
+      "remove": "削除",
+      "removeTitle": "{provider}のキーを削除しますか？",
+      "removeText": "今後、質問でこのキーは使用できなくなります。",
+      "cancel": "キャンセル",
+      "errors": {
+        "email": "キーを連携するには、アカウントにメールアドレスを追加してください。漏洩などキーに関する重要な通知に使用します。",
+        "signedOut": "セッションが終了しました。もう一度ログインしてください。",
+        "notEnabled": "Data Explorerはあなたのアカウントでは利用できません。",
+        "sanctioned": "アカウントに有効な制裁があるため、この操作はできません。",
+        "rateLimited": "試行回数が多すぎます。しばらく待ってからもう一度お試しください。",
+        "failed": "キーを保存できませんでした。",
+        "provider": "不明なプロバイダーです。",
+        "required": "APIキーを入力してください。",
+        "format": "APIキーの形式ではないようです。",
+        "rejected": "プロバイダーがこのキーを拒否しました。",
+        "noProduct": "このアカウントにはInfomaniak AI Toolsの製品がありません。",
+        "unreachable": "プロバイダーに接続できませんでした。後でもう一度お試しください。",
+        "notFound": "このキーはもう存在しません。"
+      },
+      "orgRemaining": "{name} の残り質問数",
+      "done": {
+        "save": "キーを保存しました。",
+        "activate": "このキーを使用します。",
+        "remove": "キーを削除しました。"
+      }
+    },
+    "docs": {
+      "title": "仕組み",
+      "intro": "Data Explorerは、Game Changersのスタッツに関する質問に表とグラフで回答します。現在は早期アクセス版です。",
+      "askTitle": "質問する",
+      "askText": "ご自身の言葉で、どの言語でも、{max}文字以内で質問を入力してください。知りたい選手、チーム、マップ、地域、期間を指定してください。指定がない場合は直近90日間が対象になります。",
+      "askCheck": "各結果の上にある「解釈した内容」には、使用されたデータとフィルターが表示されます。数値を参考にする前に確認し、意図と異なる場合は言い換えてください。クエリビルダーを使えば、AIを使わずにすべてを自分で指定できます。",
+      "dataTitle": "利用できるデータ",
+      "views": {
+        "player_stats": "マップごとの個人成績：キル、デス、アシスト、ACS、ADR、KAST、ヘッドショット率、レーティング、ファーストキル、クラッチ、マルチキル、エージェント。",
+        "map_results": "チームのマップ結果：勝利マップ数、勝率、ラウンド（攻撃側と防衛側）。",
+        "match_results": "チームの試合結果：勝利試合数、勝率、勝利マップ数と敗北マップ数。",
+        "team_rounds": "各ラウンドのチームの動き：サイド、購入、スコア、設置、ファーストブラッド、人数差、クラッチ、決着方法。",
+        "player_rounds": "各ラウンドの選手の動き：武器別キル、初キル、生存、ダメージ、装備、クラッチ、設置と解除、ラウンド結果。",
+        "kills": "全キル：誰が誰を、どの武器で、いつ、どの距離で倒したか、その時の生存人数とラウンドの勝敗。",
+        "damage": "各ラウンドの2選手間のダメージ（頭、胴体、脚の内訳付き）。",
+        "vetos": "マップのピック、バン、決定戦、選択サイド、その後マップと試合に勝ったか。"
+      },
+      "dataScope": "公開中で現在も有効な大会の、完了したマップと試合のみが集計されます。",
+      "limitsTitle": "制限",
+      "limitScope": "クエリには、選手、チーム、大会のいずれかの指定、または{days}日以内の期間指定が必要です。",
+      "limitRows": "結果は最大{max}行です。",
+      "limitRate": "質問：1分あたり8件、1時間あたり15件。クエリビルダー：1分あたり10件、1時間あたり30件。",
+      "limitQuota": "GC Statsが費用を負担する質問数は、毎月アクセス権を持つ全員で分け合います。クエリビルダーは数えられません。",
+      "keysTitle": "ご自身のキーを使う",
+      "keysText": "質問ごとに、含まれる質問か連携したキーを選びます。料金はプロバイダーから直接請求されます。",
+      "keysWarning": "APIキーを使うと、プロバイダーのアカウントにアクセスできます。GC Stats専用のキーを作成し、利用額の上限を設定し、他の場所では絶対に共有せず、不安がある場合は削除してください。",
+      "providers": {
+        "infomaniak": "Infomaniak ManagerでAI Toolsの製品を開き、AIスコープを持つAPIトークンを作成して、設定に貼り付けてください。",
+        "anthropic": "Anthropic ConsoleでAPIキーを開き、キーを作成して、設定に貼り付けてください。",
+        "openai": "OpenAIのプラットフォームでAPIキーを開き、キーを作成して、設定に貼り付けてください。"
+      },
+      "helpTitle": "お困りですか？",
+      "helpText": "誤った回答やエラーは、メッセージの下に表示される参照番号を添えて、Discordでお知らせください。"
+    }
   },
   "apiDocs": {
     "title": "APIリファレンス",

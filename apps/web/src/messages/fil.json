@@ -1225,15 +1225,26 @@
           },
           "security": {
             "label": "Seguridad",
-            "items": ["Two-factor authentication (secret at recovery codes, naka-encrypt)", "Mga passkey, ang public key lang ang iniingatan"]
+            "items": [
+              "Two-factor authentication (secret at recovery codes, naka-encrypt)",
+              "Mga passkey, ang public key lang ang iniingatan"
+            ]
           },
           "linked": {
             "label": "Mga naka-link na account",
-            "items": ["ID sa Discord, Twitch o Twitter/X", "Pangalan at avatar sa platform na iyon", "Mga login token, ginagamit lang para mag-sign in ka"]
+            "items": [
+              "ID sa Discord, Twitch o Twitter/X",
+              "Pangalan at avatar sa platform na iyon",
+              "Mga login token, ginagamit lang para mag-sign in ka"
+            ]
           },
           "developers": {
             "label": "Mga developer",
-            "items": ["Mga API key", "Mga OAuth application at mga pahintulot na ibinigay mo", "Kasaysayan ng mga tawag sa API"]
+            "items": [
+              "Mga API key",
+              "Mga OAuth application at mga pahintulot na ibinigay mo",
+              "Kasaysayan ng mga tawag sa API"
+            ]
           }
         },
         "source": "Ikaw, sa pag-sign up at sa iyong settings. Ang mga naka-link na account ay ipinapadala ng platform kapag ini link mo ang mga ito.",
@@ -1245,7 +1256,11 @@
         "groups": {
           "loginLog": {
             "label": "Kasaysayan ng login",
-            "items": ["Mga login, bigong login at pagbabago sa seguridad", "Petsa", "IP address"]
+            "items": [
+              "Mga login, bigong login at pagbabago sa seguridad",
+              "Petsa",
+              "IP address"
+            ]
           },
           "accessLogs": {
             "label": "Mga access log",
@@ -1268,7 +1283,10 @@
         "groups": {
           "requests": {
             "label": "Ang iyong mga request",
-            "items": ["Mga mungkahing pagbabago at ang usapan tungkol dito kasama ang team", "Mga report na ipinapadala mo"]
+            "items": [
+              "Mga mungkahing pagbabago at ang usapan tungkol dito kasama ang team",
+              "Mga report na ipinapadala mo"
+            ]
           },
           "moderation": {
             "label": "Moderation",
@@ -1288,15 +1306,28 @@
         "groups": {
           "identity": {
             "label": "Pagkakakilanlan",
-            "items": ["Handle at mga dating handle", "Pangalan at apelyido", "Bansa", "Pronouns", "Petsa ng kapanganakan", "Bio at socials"]
+            "items": [
+              "Handle at mga dating handle",
+              "Pangalan at apelyido",
+              "Bansa",
+              "Pronouns",
+              "Petsa ng kapanganakan",
+              "Bio at socials"
+            ]
           },
           "career": {
             "label": "Karera",
-            "items": ["Mga team at papel", "Mga torneo at laban na nilaro", "Mga organisasyon at production credits"]
+            "items": [
+              "Mga team at papel",
+              "Mga torneo at laban na nilaro",
+              "Mga organisasyon at production credits"
+            ]
           },
           "hidden": {
             "label": "Hindi kailanman ipinapakita",
-            "items": ["Mga Riot account, ginagamit lang para i-link ang stats ng laban sa tamang profile"]
+            "items": [
+              "Mga Riot account, ginagamit lang para i-link ang stats ng laban sa tamang profile"
+            ]
           }
         },
         "source": "Ang tao mismo o ang kanyang organisasyon, ang aming team mula sa mga pampublikong source (Liquipedia, opisyal na anunsyo), o ang komunidad sa pamamagitan ng mungkahing inaprubahan ng aming team. Galing ang mga Riot account sa opisyal na API ng Riot Games o sa Leaguepedia, o inilalagay ng aming team.",
@@ -1308,7 +1339,13 @@
         "groups": {
           "stats": {
             "label": "Para sa bawat nilarong Valorant match",
-            "items": ["Mga agent na nilaro", "Kills, deaths at assists", "Damage", "Ekonomiya at loadout", "Mga posisyon sa mapa"]
+            "items": [
+              "Mga agent na nilaro",
+              "Kills, deaths at assists",
+              "Damage",
+              "Ekonomiya at loadout",
+              "Mga posisyon sa mapa"
+            ]
           },
           "league": {
             "label": "Para sa bawat nilarong League of Legends game",
@@ -1331,7 +1368,11 @@
         "groups": {
           "content": {
             "label": "Ang ipinopost mo",
-            "items": ["Mga mensahe sa forum", "Mga reaksyon", "Mga hula at grupo sa Pick'em"]
+            "items": [
+              "Mga mensahe sa forum",
+              "Mga reaksyon",
+              "Mga hula at grupo sa Pick'em"
+            ]
           }
         },
         "source": "Ikaw.",
@@ -1817,7 +1858,8 @@
     "privacy": "Privacy",
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord bot",
-    "productResources": "Mga Resource"
+    "productResources": "Mga Resource",
+    "productDataExplorer": "Data Explorer"
   },
   "forum": {
     "overview": {
@@ -1987,6 +2029,27 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "Gastos sa Infomaniak ngayong buwan",
+      "title": "Data Explorer",
+      "subtitle": "Paggamit ngayong buwan at mga pinakabagong error. Ibinibigay ang access sa page ng isang user.",
+      "enabledUsers": "Mga user na may access",
+      "platformRequests": "Mga kasamang tanong",
+      "personalRequests": "Mga tanong gamit ang sariling key",
+      "errorsLastWeek": "Mga error sa nakaraang 7 araw",
+      "tabUsers": "Mga user",
+      "tabErrors": "Mga error",
+      "searchUsers": "Maghanap ng username",
+      "searchErrors": "Maghanap ng reference o username",
+      "columnUser": "User",
+      "columnAccess": "Access",
+      "columnDate": "Petsa",
+      "columnError": "Error",
+      "accessGranted": "Naibigay",
+      "accessRemoved": "Inalis",
+      "payload": "Request",
+      "empty": "Walang maipapakita."
+    },
     "timezone": {
       "changed": "Naitakda ang timezone ng admin sa {timezone}."
     },
@@ -2013,6 +2076,7 @@
       "selectEmpty": "Walang resulta."
     },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "Dashboard",
       "groupContent": "Content",
       "organizations": "Mga Organisasyon",
@@ -2081,6 +2145,19 @@
       "causerSystem": "Sistema"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "Early access sa mga tanong at sa tagabuo ng query. Pinaghahatian ng lahat ng mayroon nito ang buwanang badyet ng platform.",
+        "statusGranted": "May access na",
+        "statusNotGranted": "Walang access",
+        "grantButton": "Bigyan ng access",
+        "revokeButton": "Alisin ang access",
+        "grantSuccess": "Nabigyan ng access.",
+        "revokeSuccess": "Inalis ang access.",
+        "error": {
+          "notFound": "Wala na ang user na ito."
+        }
+      },
       "title": "Mga User",
       "subtitle": "Pamahalaan ang mga account at pagtatalaga ng tungkulin.",
       "searchPlaceholder": "Maghanap ayon sa username o email…",
@@ -2423,7 +2500,22 @@
       "filterKindLabel": "Uri ng organisasyon",
       "filterKindAll": "Lahat ng organisasyon",
       "filterKindStandalone": "Mga karaniwang organisasyon",
-      "filterKindTeam": "Mga organisasyon ng team"
+      "filterKindTeam": "Mga organisasyon ng team",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "Bigyan ng access ang organisasyong ito",
+        "quota": "Kasamang tanong bawat buwan",
+        "quotaHint": "Kinukuha sa badyet ng platform. Kung 0, sariling key lang ang magagamit ng organisasyon.",
+        "save": "I-save",
+        "saved": "Na-save ang access sa Data Explorer.",
+        "errors": {
+          "notFound": "Wala na ang organisasyong ito.",
+          "required": "Maglagay ng bilang ng tanong.",
+          "invalid": "Maglagay ng buong numero mula 0 hanggang 1000000.",
+          "budget": "{available} tanong na lang ang natitira sa badyet ng platform.",
+          "failed": "Hindi na-save ang access."
+        }
+      }
     },
     "teams": {
       "title": "Mga Team",
@@ -6410,7 +6502,8 @@
       "logs": "Mga Log",
       "webhooks": "Webhooks",
       "discordSpace": "Discord bot",
-      "discordServers": "Aking mga server"
+      "discordServers": "Aking mga server",
+      "dataExplorer": "Data Explorer"
     },
     "switcher": {
       "selectOrganization": "Pumili ng organisasyon",
@@ -7837,6 +7930,94 @@
       "summaryTitle": "Pinili ({count})",
       "summaryEmpty": "Wala pang napili.",
       "removeTarget": "Alisin ang {name}"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "Sino ang puwedeng magtanong sa ngalan ng iyong organisasyon, at ilan.",
+      "quotaUsed": "Nagamit na kasamang tanong ngayong buwan",
+      "keyUsed": "Mga tanong sa inyong key ngayong buwan",
+      "linkedKeys": "Mga naka-link na key",
+      "keysTitle": "Mga key ng organisasyon",
+      "keysHint": "Mapipili ito ng mga awtorisadong miyembro para sa mga tanong nila. Naka-encrypt ang bawat key at hindi na ipinapakita muli.",
+      "usageTitle": "Paggamit ngayong buwan",
+      "usageEmpty": "Walang tanong ngayong buwan.",
+      "usageRow": "{platform} kasama, {orgKey} sa inyong key",
+      "rulesTitle": "Access at quota",
+      "rulesHint": "Para sa lahat ng miyembro ang default. Pinapalitan ito ng patakaran ng mga role nila, at pinapalitan ang dalawa ng patakaran ng miyembro. Kung marami ang role, ang pinakamaluwag ang susundin. Laging may access ang mga may-ari.",
+      "rulesEmpty": "Wala pang patakaran, mga may-ari lang ang may access.",
+      "addTitle": "Magdagdag ng patakaran",
+      "editTitle": "I-edit ang patakaran ni {name}",
+      "save": "I-save",
+      "saved": "Na-save ang patakaran.",
+      "cancel": "Kanselahin",
+      "edit": "I-edit",
+      "remove": "Alisin",
+      "removed": "Inalis ang patakaran.",
+      "removeTitle": "Alisin ang patakarang ito?",
+      "removeText": "Mawawala kay {name} ang pinapayagan ng patakarang ito.",
+      "columnTarget": "Sino",
+      "targetType": "Para kanino",
+      "targetDefault": "Default (lahat ng miyembro)",
+      "targetRole": "Role",
+      "targetUser": "Miyembro",
+      "userPlaceholder": "Pumili ng miyembro",
+      "userSearch": "Maghanap ng miyembro",
+      "userNoResults": "Walang nakitang miyembro",
+      "limits": "Mga limitasyon",
+      "limitsHint": "Dapat sundin ang lahat ng limitasyon. Kung wala, quota lang ng organisasyon ang susundin. Ang porsiyento ay bahagi ng buwanang kasamang tanong.",
+      "unlimited": "Walang limitasyon",
+      "value": "Halaga",
+      "unit": "Yunit",
+      "period": "Panahon",
+      "addLimit": "Magdagdag ng limitasyon",
+      "removeLimit": "Alisin ang limitasyong ito",
+      "units": {
+        "requests": "Tanong",
+        "percent": "% ng quota"
+      },
+      "periods": {
+        "day": "Bawat araw",
+        "week": "Bawat linggo",
+        "month": "Bawat buwan",
+        "year": "Bawat taon"
+      },
+      "summary": {
+        "requests": "{value} tanong, {period}",
+        "percent": "{value}% ng quota, {period}"
+      },
+      "errors": {
+        "required": "Pumili ng role o miyembro.",
+        "notMember": "Walang access sa organisasyon ang account na ito.",
+        "role": "Wala ang role na ito sa organisasyon.",
+        "duplicate": "May patakaran na para sa pinili.",
+        "notFound": "Wala na ang patakarang ito.",
+        "notEnabled": "Hindi bukas ang Data Explorer sa iyong organisasyon.",
+        "failed": "Hindi na-save ang patakaran."
+      },
+      "limitErrors": {
+        "invalid": "Hindi wasto ang limitasyong ito.",
+        "value": "Maglagay ng buong numero na hindi bababa sa 1.",
+        "percent": "Hindi puwedeng lumampas sa 100 ang porsiyento.",
+        "percentPeriod": "Buwanan lang ang porsiyento.",
+        "duplicate": "Nakatakda na ang limitasyong ito para sa panahong ito.",
+        "tooMany": "Masyadong maraming limitasyon."
+      },
+      "blocks": {
+        "label": "Pagbawalan ang isang miyembro sa key na ito",
+        "forbid": "Pagbawalan",
+        "empty": "Magagamit ito ng lahat ng awtorisadong miyembro.",
+        "allow": "Payagan muli si {name}",
+        "forbidden": "Pinagbawalan ang miyembro sa key na ito.",
+        "allowed": "Pinayagan muli ang miyembro.",
+        "errors": {
+          "required": "Pumili ng miyembro.",
+          "notMember": "Walang access sa organisasyon ang account na ito.",
+          "duplicate": "Pinagbawalan na ang miyembrong ito sa key na ito.",
+          "notFound": "Wala na ang key o pagbabawal na ito.",
+          "notEnabled": "Hindi bukas ang Data Explorer sa organisasyon mo.",
+          "failed": "Hindi na-save ang pagbabago."
+        }
+      }
     }
   },
   "globalSearch": {
@@ -9094,6 +9275,466 @@
     "third": "Ikatlong puwesto",
     "single": "Ika-{rank} puwesto",
     "range": "Ika-{from}-{to} puwesto"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "Tagabuo ng query",
+    "builderSubtitle": "Gumawa ng sarili mong mga table at chart mula sa data ng mga laban ng Game Changers.",
+    "access": {
+      "login": "Mag-log in",
+      "signedOut": {
+        "title": "Mag-log in para magpatuloy",
+        "text": "Nasa early access ang Data Explorer at kailangan ng account."
+      },
+      "notEnabled": {
+        "title": "Early access",
+        "text": "Hindi pa bukas ang Data Explorer para sa account mo."
+      },
+      "sanctioned": {
+        "title": "Suspendido ang access",
+        "text": "May aktibong parusa sa account mo kaya hindi ka makapagpatakbo ng mga query."
+      }
+    },
+    "views": {
+      "player_stats": "Stats ng mga manlalaro",
+      "map_results": "Mga resulta ng mapa",
+      "match_results": "Mga resulta ng laban",
+      "team_rounds": "Mga round ng koponan",
+      "player_rounds": "Mga round ng manlalaro",
+      "kills": "Mga kill",
+      "damage": "Damage",
+      "vetos": "Mga veto ng mapa"
+    },
+    "form": {
+      "view": "Data",
+      "measures": "Mga sukatan",
+      "dimensions": "Igrupo ayon sa",
+      "granularity": "Detalye ng petsa",
+      "filters": "Mga filter",
+      "scopeHelp": "Mag-filter ayon sa isang manlalaro, team o torneo (katumbas ng), o ayon sa saklaw ng petsa na hindi hihigit sa isang taon.",
+      "addFilter": "Magdagdag ng filter",
+      "removeFilter": "Alisin ang filter na ito",
+      "value": "Value",
+      "chooseValue": "Pumili ng value",
+      "from": "Mula",
+      "to": "Hanggang",
+      "sortBy": "Pagsunud-sunurin ayon sa",
+      "sortDefault": "Unang sukatan",
+      "descending": "Pababa",
+      "ascending": "Pataas",
+      "limit": "Limitasyon ng row",
+      "run": "Patakbuhin ang query",
+      "running": "Pinatatakbo...",
+      "searchField": "Maghanap ng field",
+      "addSort": "Magdagdag ng pag-uuri",
+      "removeSort": "Alisin ang pag-uuri"
+    },
+    "pickers": {
+      "player": "Pumili ng manlalaro",
+      "team": "Pumili ng team",
+      "tournament": "Pumili ng torneo",
+      "search": "Maghanap...",
+      "noResults": "Walang resulta"
+    },
+    "operators": {
+      "equals": "katumbas ng",
+      "notEquals": "hindi katumbas ng",
+      "contains": "naglalaman ng",
+      "notContains": "hindi naglalaman ng",
+      "gt": "mas mataas sa",
+      "gte": "hindi bababa sa",
+      "lt": "mas mababa sa",
+      "lte": "hindi hihigit sa",
+      "set": "may value",
+      "notSet": "walang laman",
+      "inDateRange": "nasa pagitan ng"
+    },
+    "granularity": {
+      "day": "Araw",
+      "week": "Linggo",
+      "month": "Buwan",
+      "year": "Taon"
+    },
+    "boolean": {
+      "true": "Oo",
+      "false": "Hindi"
+    },
+    "results": {
+      "loading": "Pinatatakbo ang query mo...",
+      "empty": "Walang data na tumutugma sa query na ito.",
+      "rowCount": "{count, plural, one {# row} other {# na row}}",
+      "truncated": "Unang mga row ({count}). Taasan ang limitasyon ng row o magdagdag ng mga filter para makita ang iba pa.",
+      "chartTitle": "{measure} (unang mga row: {count})"
+    },
+    "errors": {
+      "keyExhausted": "Wala nang credit ang iyong key o naabot na ang budget nito. Lagyan ito sa iyong provider o pumili ng ibang key.",
+      "orgKeyExhausted": "Wala nang credit ang key ng organisasyon o naabot na ang budget nito. Sabihan ang isang owner o pumili ng ibang key.",
+      "platformBudget": "Hindi available ang mga kasamang tanong: naabot na ang buwanang budget ng GC Stats. Pumili ng isa sa iyong mga key.",
+      "signedOut": "Natapos na ang session mo. Mag-log in ulit.",
+      "notEnabled": "Hindi bukas ang Data Explorer para sa account mo.",
+      "sanctioned": "May aktibong parusa sa account mo kaya hindi ka makapagpatakbo ng mga query.",
+      "rateLimited": "Masyadong maraming query. Maghintay ng ilang minuto bago subukang muli.",
+      "unavailable": "Pansamantalang hindi available ang Data Explorer.",
+      "failed": "Hindi mapatakbo ang query na ito.",
+      "reference": "Reference: {id}",
+      "fields": {
+        "required": "Pumili ng kahit isang sukatan o isang pagpapangkat.",
+        "invalid": "Hindi valid ang value na ito.",
+        "unknownMember": "Hindi available ang field na ito para sa data na ito.",
+        "tooMany": "Masyadong maraming value ang napili.",
+        "operator": "Hindi naaangkop ang kundisyong ito sa field na ito.",
+        "valueRequired": "Maglagay ng value.",
+        "valueTooLong": "Masyadong mahaba ang value na ito.",
+        "number": "Maglagay ng numero.",
+        "date": "Maglagay ng valid na petsa.",
+        "dateOrder": "Dapat mauna ang petsa ng simula sa petsa ng pagtatapos.",
+        "limit": "Maglagay ng buong numero mula 1 hanggang {max}.",
+        "scope": "Paliitin ang query: mag-filter ayon sa isang manlalaro, team o torneo (katumbas ng), o ayon sa saklaw ng petsa na hindi hihigit sa isang taon.",
+        "duplicate": "Isang beses lang maaaring i-sort ang bawat field."
+      },
+      "quota": "Wala ka nang kasamang tanong ngayong buwan. Pumili ng isa sa mga key mo o mag-link ng isa.",
+      "busy": "Abala ang serbisyo ng AI. Subukang muli pagkalipas ng isang minuto.",
+      "keyRejected": "Tinanggihan ng provider mo ang key mo.",
+      "model": "Hindi naproseso ang tanong. Subukang muli.",
+      "unanswerable": "Hindi masasagot ang tanong na ito gamit ang available na data. Subukang baguhin ang pagkakasabi o gamitin ang tagabuo ng query.",
+      "unknownName": "Walang tumutugma sa “{name}”. Suriin ang baybay.",
+      "question": {
+        "required": "Maglagay ng tanong.",
+        "tooLong": "Gumamit ng hanggang {max} character."
+      },
+      "orgKeyRejected": "Tinanggihan ng provider ng organisasyon ang key nito. Ipasuri ito sa isang may-ari.",
+      "orgQuota": "Wala nang tanong para sa iyo ang organisasyong ito sa paraang ito. Pumili ng ibang key o account.",
+      "payer": "Hindi mo na magagamit ang account na ito. I-reload ang page.",
+      "keyUnavailable": "Hindi mo na magagamit ang key na ito. Pumili ng iba."
+    },
+    "members": {
+      "tournament_id": "Torneo",
+      "team_id": "Team",
+      "player_id": "Manlalaro",
+      "opponent_id": "Kalaban",
+      "tournament_name": "Pangalan ng torneo",
+      "tournament_region": "Rehiyon",
+      "tournament_category": "Kategorya",
+      "stage_name": "Stage",
+      "played_at": "Petsa",
+      "patch": "Patch",
+      "map_name": "Mapa",
+      "player_handle": "Pangalan ng manlalaro",
+      "player_country_code": "Bansa",
+      "team_name": "Pangalan ng team",
+      "opponent_name": "Pangalan ng kalaban",
+      "agent_name": "Agent",
+      "is_forfeit": "Forfeit",
+      "best_of": "Best of",
+      "maps_played": "Mga nalarong mapa",
+      "maps_won": "Mga naipanalong mapa",
+      "map_win_rate": "Win rate sa mapa (%)",
+      "matches_played": "Mga nalarong laban",
+      "matches_won": "Mga naipanalong laban",
+      "match_win_rate": "Win rate sa laban (%)",
+      "rounds_played": "Mga nalarong round",
+      "total_kills": "Kabuuang kills",
+      "avg_kills": "Kills bawat mapa",
+      "max_kills": "Pinakamaraming kills",
+      "total_deaths": "Kabuuang deaths",
+      "avg_deaths": "Deaths bawat mapa",
+      "total_assists": "Kabuuang assists",
+      "avg_assists": "Assists bawat mapa",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "Pinakamataas na ACS",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "Headshots (%)",
+      "rating": "Rating",
+      "total_first_kills": "Kabuuang first kills",
+      "avg_first_kills": "First kills bawat mapa",
+      "total_first_deaths": "Kabuuang first deaths",
+      "avg_first_deaths": "First deaths bawat mapa",
+      "total_trade_kills": "Trade kills",
+      "total_traded_deaths": "Mga na-trade na death",
+      "total_clutches_won": "Mga naipanalong clutch",
+      "total_clutches_played": "Mga nalarong clutch",
+      "clutch_win_rate": "Win rate sa clutch (%)",
+      "total_multikills_2k": "Mga 2K round",
+      "total_multikills_3k": "Mga 3K round",
+      "total_multikills_4k": "Mga 4K round",
+      "total_aces": "Mga Ace",
+      "total_maps_won": "Kabuuang naipanalong mapa",
+      "total_maps_lost": "Kabuuang natalong mapa",
+      "total_rounds_won": "Mga naipanalong round",
+      "total_rounds_lost": "Mga natalong round",
+      "attack_round_win_rate": "Win rate sa attack round (%)",
+      "defense_round_win_rate": "Win rate sa defense round (%)",
+      "rounds": "Mga round",
+      "rounds_won": "Mga naipanalong round",
+      "round_win_rate": "Porsyento ng panalong round",
+      "total_damage": "Kabuuang damage",
+      "avg_damage": "Karaniwang damage",
+      "total_headshots": "Mga headshot",
+      "total_bodyshots": "Mga bodyshot",
+      "total_legshots": "Mga legshot",
+      "headshot_rate": "Porsyento ng headshot",
+      "map_number": "Bilang ng mapa",
+      "victim_agent": "Agent ng biktima",
+      "damage": "Damage",
+      "headshots": "Headshot sa round",
+      "bodyshots": "Bodyshot sa round",
+      "legshots": "Legshot sa round",
+      "round_number": "Bilang ng round",
+      "side": "Panig",
+      "round_won": "Naipanalo ang round",
+      "is_pistol": "Pistol round",
+      "buy_type": "Uri ng pagbili",
+      "opponent_buy_type": "Pagbili ng kalaban",
+      "opening_kill_rate": "Porsyento ng opening kill",
+      "trade_kill_rate": "Porsyento ng trade kill",
+      "traded_rate": "Porsyento ng nagantihang kill",
+      "avg_time_seconds": "Karaniwang oras ng kill (s)",
+      "avg_distance_meters": "Karaniwang distansya (m)",
+      "max_distance_meters": "Pinakamalayong distansya (m)",
+      "killer_country_code": "Bansa ng pumatay",
+      "killer_agent": "Agent ng pumatay",
+      "victim_country_code": "Bansa ng biktima",
+      "weapon": "Armas",
+      "damage_type": "Uri ng damage",
+      "is_secondary_fire": "Secondary fire",
+      "assist_count": "Assist sa kill",
+      "time_seconds": "Oras sa round (s)",
+      "kill_order": "Pagkakasunod ng kill sa round",
+      "killer_kill_number": "Ika ilang kill ng pumatay",
+      "is_opening": "Opening kill",
+      "is_trade": "Trade kill",
+      "is_traded": "Nagantihan",
+      "is_after_plant": "Pagkatapos ng plant",
+      "is_teamkill": "Team kill",
+      "killer_team_alive": "Buhay sa koponan ng pumatay",
+      "victim_team_alive": "Buhay sa koponan ng biktima",
+      "distance_meters": "Distansya (m)",
+      "killer_loadout_weapon": "Biniling armas ng pumatay",
+      "victim_loadout_weapon": "Biniling armas ng biktima",
+      "killer_loadout_value": "Halaga ng loadout ng pumatay",
+      "victim_loadout_value": "Halaga ng loadout ng biktima",
+      "win_type": "Paraan ng pagtatapos ng round",
+      "is_overtime": "Overtime",
+      "plant_site": "Site ng plant",
+      "score_before": "Iskor bago ang round",
+      "opponent_score_before": "Iskor ng kalaban bago",
+      "score_difference_before": "Agwat ng iskor bago",
+      "kills_per_round": "Kill bawat round",
+      "damage_per_round": "Damage bawat round",
+      "survival_rate": "Porsyento ng survival",
+      "kast_rate": "KAST bawat round",
+      "total_plants": "Mga plant",
+      "total_defuses": "Mga defuse",
+      "total_multikill_rounds": "Mga multikill round",
+      "total_operator_kills": "Kill gamit Operator",
+      "avg_loadout_value": "Karaniwang halaga ng loadout",
+      "avg_money_spent": "Karaniwang nagastos na credits",
+      "is_planted": "Naitanim ang spike",
+      "previous_round_won": "Naipanalo ang naunang round",
+      "got_first_blood": "Nakuha ng koponan ang first blood",
+      "max_man_advantage": "Pinakamalaking lamang sa tao",
+      "max_man_disadvantage": "Pinakamalaking kulang sa tao",
+      "armor": "Armor",
+      "loadout_value": "Halaga ng loadout",
+      "money_spent": "Nagastos na credits",
+      "money_remaining": "Natitirang credits",
+      "combat_score": "Combat score",
+      "kills": "Kill sa round",
+      "deaths": "Death sa round",
+      "assists": "Assist sa round",
+      "damage_received": "Natanggap na damage",
+      "is_first_kill": "Nakuha ang unang kill",
+      "is_first_death": "Unang namatay",
+      "trade_kills": "Trade kill sa round",
+      "was_traded": "Nagantihan ang death",
+      "survived": "Nakaligtas",
+      "has_kast": "KAST round",
+      "planted": "Nagtanim ng spike",
+      "defused": "Nag defuse ng spike",
+      "clutch_opponents": "Kalaban sa clutch (1vN)",
+      "clutch_won": "Naipanalo ang clutch",
+      "first_kill_time_seconds": "Oras ng unang kill (s)",
+      "first_kill_weapon": "Armas ng unang kill",
+      "death_time_seconds": "Oras ng pagkamatay (s)",
+      "death_weapon": "Armas na pumatay",
+      "melee_kills": "Kill gamit kutsilyo",
+      "ability_kills": "Kill gamit ability",
+      "ultimate_kills": "Kill gamit ultimate",
+      "total_fall_deaths": "Death sa pagkahulog",
+      "total_ability1_kills": "Kill sa ability 1",
+      "total_ability2_kills": "Kill sa ability 2",
+      "total_grenade_kills": "Kill gamit granada",
+      "total_ultimate_kills": "Kabuuang ultimate kill",
+      "plant_rate": "Porsyento ng plant",
+      "first_blood_rate": "Porsyento ng first blood",
+      "avg_plant_time_seconds": "Karaniwang oras ng plant (s)",
+      "avg_first_blood_time_seconds": "Karaniwang oras ng first blood (s)",
+      "plant_time_seconds": "Oras ng plant (s)",
+      "opponent_loadout_value": "Halaga ng loadout ng kalaban",
+      "operators": "Hawak na Operator",
+      "opponent_operators": "Operator ng kalaban",
+      "first_blood_weapon": "Armas ng first blood",
+      "first_blood_time_seconds": "Oras ng first blood (s)",
+      "total_vetos": "Mga hakbang ng veto",
+      "total_picks": "Mga pick",
+      "total_bans": "Mga ban",
+      "veto_type": "Uri ng veto",
+      "veto_order": "Posisyon sa veto",
+      "picked_side": "Piniling panig",
+      "side_picked_by": "Panig na pinili ng",
+      "victim_id": "Biktima",
+      "victim_handle": "Biktima",
+      "killer_id": "Pumatay",
+      "killer_handle": "Pumatay",
+      "first_blood_player_id": "First blood ni",
+      "first_blood_player_handle": "First blood ni",
+      "first_death_player_id": "Unang namatay na player",
+      "first_death_player_handle": "Unang namatay na player",
+      "planter_id": "Nagtanim",
+      "planter_handle": "Nagtanim",
+      "defuser_id": "Nag defuse",
+      "defuser_handle": "Nag defuse",
+      "clutcher_id": "Manlalaro sa clutch",
+      "clutcher_handle": "Manlalaro sa clutch",
+      "killer_team_id": "Koponan ng pumatay",
+      "killer_team_name": "Koponan ng pumatay",
+      "victim_team_id": "Koponan ng biktima",
+      "victim_team_name": "Koponan ng biktima",
+      "operator_kills": "Kill gamit Operator",
+      "outlaw_kills": "Kill gamit Outlaw",
+      "marshal_kills": "Kill gamit Marshal",
+      "vandal_kills": "Kill gamit Vandal",
+      "phantom_kills": "Kill gamit Phantom",
+      "guardian_kills": "Kill gamit Guardian",
+      "bulldog_kills": "Kill gamit Bulldog",
+      "spectre_kills": "Kill gamit Spectre",
+      "stinger_kills": "Kill gamit Stinger",
+      "judge_kills": "Kill gamit Judge",
+      "bucky_kills": "Kill gamit Bucky",
+      "odin_kills": "Kill gamit Odin",
+      "ares_kills": "Kill gamit Ares",
+      "sheriff_kills": "Kill gamit Sheriff",
+      "ghost_kills": "Kill gamit Ghost",
+      "frenzy_kills": "Kill gamit Frenzy",
+      "classic_kills": "Kill gamit Classic",
+      "bandit_kills": "Kill gamit Bandit",
+      "warden_kills": "Kill gamit Warden",
+      "shorty_kills": "Kill gamit Shorty",
+      "total_clutches_1v1_won": "Naipanalong 1v1 clutch",
+      "total_clutches_1v1_played": "Nalarong 1v1 clutch",
+      "total_clutches_1v2_won": "Naipanalong 1v2 clutch",
+      "total_clutches_1v2_played": "Nalarong 1v2 clutch",
+      "total_clutches_1v3_won": "Naipanalong 1v3 clutch",
+      "total_clutches_1v3_played": "Nalarong 1v3 clutch",
+      "total_clutches_1v4_won": "Naipanalong 1v4 clutch",
+      "total_clutches_1v4_played": "Nalarong 1v4 clutch",
+      "total_clutches_1v5_won": "Naipanalong 1v5 clutch",
+      "total_clutches_1v5_played": "Nalarong 1v5 clutch"
+    },
+    "askTitle": "Magtanong",
+    "askSubtitle": "Magtanong tungkol sa stats ng Game Changers sa sarili mong salita at makakuha ng table at chart.",
+    "ask": {
+      "budgetSpent": "Naabot na ang buwanang budget ng GC Stats",
+      "label": "Ang tanong mo",
+      "placeholder": "Nangungunang 10 manlalaro ayon sa ACS sa EMEA noong 2026",
+      "submit": "Itanong",
+      "submitting": "Binabasa ang tanong mo...",
+      "examplesTitle": "Mga halimbawa",
+      "example1": "Nangungunang 10 manlalaro ayon sa ACS sa EMEA ngayong taon",
+      "example2": "Win rate ng bawat team sa Ascent ngayong taon",
+      "example3": "Mga pinakanilarong agent sa nakaraang 90 araw",
+      "understoodAs": "Naunawaan bilang",
+      "manageKeys": "Pamahalaan ang mga key ko",
+      "remaining": "{remaining} sa {share} tanong ang natitira ngayong buwan",
+      "orgRemaining": "{name}: {remaining} kasamang tanong ang natitira sa iyo",
+      "payer": "Ibawas sa",
+      "personal": "Personal",
+      "key": "Key na gagamitin",
+      "included": "Kasamang mga tanong",
+      "orgKeyStatus": "Sa key ng organisasyon sisingilin",
+      "orgKeyRemaining": "{remaining} tanong pa ang natitira sa iyo sa key na ito",
+      "ownKeyStatus": "Sa key mo sisingilin"
+    },
+    "keys": {
+      "status": {
+        "rejected": "Tinanggihan ng provider ang key",
+        "exhausted": "Ubos na ang credit o naabot na ang budget"
+      },
+      "addEmail": "Magdagdag ng email",
+      "title": "Mga key ng Data Explorer",
+      "subtitle": "I-link ang sarili mong AI key para makapagtanong pa rin kapag naubos na ang buwanang bahagi mo.",
+      "help": "Sinusuri ang key mo sa provider nito, iniimbak nang naka-encrypt at hindi na muling ipinapakita. Sisingilin ka ng provider para sa mga tanong na sinasagot nito.",
+      "platformUsage": "Mga kasamang tanong na nagamit ngayong buwan",
+      "personalUsage": "Mga tanong gamit ang key mo ngayong buwan",
+      "keyLabel": "API key",
+      "newKeyLabel": "Bagong API key",
+      "link": "I-link ang key",
+      "replace": "Palitan ang key",
+      "use": "Gawing default",
+      "inUse": "Default",
+      "remove": "Alisin",
+      "removeTitle": "Alisin ang {provider} key mo?",
+      "removeText": "Hindi na ito magagamit ng mga tanong.",
+      "cancel": "Kanselahin",
+      "errors": {
+        "email": "Magdagdag ng email sa iyong account para mag link ng key. Gagamitin ito para sa mga kritikal na alerto tungkol sa key, gaya ng pag leak.",
+        "signedOut": "Natapos na ang session mo. Mag-log in ulit.",
+        "notEnabled": "Hindi bukas ang Data Explorer para sa account mo.",
+        "sanctioned": "May aktibong parusa sa account mo kaya hindi ito magagawa.",
+        "rateLimited": "Masyadong maraming pagsubok. Maghintay bago subukang muli.",
+        "failed": "Hindi na-save ang key mo.",
+        "provider": "Hindi kilalang provider.",
+        "required": "Ilagay ang API key mo.",
+        "format": "Mukhang hindi ito API key.",
+        "rejected": "Tinanggihan ng provider ang key na ito.",
+        "noProduct": "Walang produktong Infomaniak AI Tools ang account na ito.",
+        "unreachable": "Hindi makontak ang provider. Subukang muli mamaya.",
+        "notFound": "Wala na ang key na ito."
+      },
+      "orgRemaining": "{name}, natitirang tanong",
+      "done": {
+        "save": "Na-save ang key.",
+        "activate": "Ginagamit na ang key.",
+        "remove": "Inalis ang key."
+      }
+    },
+    "docs": {
+      "title": "Paano ito gumagana",
+      "intro": "Sinasagot ng Data Explorer ang mga tanong tungkol sa mga stats ng Game Changers gamit ang isang talahanayan at chart. Nasa maagang access pa ito.",
+      "askTitle": "Pagtatanong",
+      "askText": "Isulat ang tanong mo sa sarili mong salita, sa kahit anong wika, hanggang {max} character. Banggitin ang mga manlalaro, team, mapa, rehiyon o panahong interesado ka. Kapag wala, ang nakaraang 90 araw ang gagamitin.",
+      "askCheck": "Sa itaas ng bawat resulta, ipinapakita ng “Naunawaan bilang” ang data at mga filter na ginamit. Suriin ang mga ito bago umasa sa mga numero, at baguhin ang tanong kung hindi ito ang ibig mong sabihin. Binibigyan ka ng Tagabuo ng query ng buong kontrol nang walang AI.",
+      "dataTitle": "Available na data",
+      "views": {
+        "player_stats": "Indibidwal na performance sa bawat mapa: kills, deaths, assists, ACS, ADR, KAST, headshot rate, rating, first kills, clutches, multikills at mga agent.",
+        "map_results": "Mga resulta ng mapa ng mga team: mga naipanalong mapa, win rate at mga round, sa attack at sa defense.",
+        "match_results": "Mga resulta ng laban ng mga team: mga naipanalong laban, win rate at mga mapang naipanalo at natalo.",
+        "team_rounds": "Ginawa ng koponan sa bawat round: panig, pagbili, iskor, plant, first blood, lamang sa tao, clutch at paano natapos.",
+        "player_rounds": "Ginawa ng bawat manlalaro sa bawat round: kill ayon sa armas, unang kill, survival, damage, gamit, clutch, plant at defuse, kasama ang resulta.",
+        "kills": "Bawat kill: sino ang pumatay kanino, anong armas, kailan, gaano kalayo, ilan ang buhay at kung naipanalo ang round.",
+        "damage": "Damage sa pagitan ng dalawang manlalaro sa bawat round, kasama ang headshot, bodyshot at legshot.",
+        "vetos": "Mga pick, ban at decider, ang piniling panig at kung naipanalo ang mapa at match."
+      },
+      "dataScope": "Tanging mga natapos na mapa at laban ng mga nailathalang tournament na aktibo pa ang binibilang.",
+      "limitsTitle": "Mga limitasyon",
+      "limitScope": "Kailangan ng query ang isang manlalaro, team o tournament, o panahong hindi lalampas sa {days} araw.",
+      "limitRows": "Hanggang {max} row ang laman ng isang resulta.",
+      "limitRate": "Mga tanong: 8 bawat minuto at 15 bawat oras. Tagabuo ng query: 10 bawat minuto at 30 bawat oras.",
+      "limitQuota": "Ang mga tanong na binabayaran ng GC Stats ay hinahati bawat buwan sa lahat ng may access. Hindi binibilang ang Tagabuo ng query.",
+      "keysTitle": "Paggamit ng sarili mong key",
+      "keysText": "Sa bawat tanong, piliin ang kasamang mga tanong o ang key na ni-link mo. Direkta kang sisingilin ng provider mo.",
+      "keysWarning": "Ang API key ay nagbibigay ng access sa account mo sa provider. Gumawa ng key para sa GC Stats lamang, magtakda ng limitasyon sa gastos, huwag itong ibahagi saanman at burahin ito kapag may duda.",
+      "providers": {
+        "infomaniak": "Sa Infomaniak Manager, buksan ang AI Tools product mo, gumawa ng API token na may AI scope at idikit ito sa settings mo.",
+        "anthropic": "Sa Anthropic Console, buksan ang API keys, gumawa ng key at idikit ito sa settings mo.",
+        "openai": "Sa platform ng OpenAI, buksan ang API keys, gumawa ng key at idikit ito sa settings mo."
+      },
+      "helpTitle": "Kailangan ng tulong?",
+      "helpText": "Sabihin sa amin sa aming Discord ang maling sagot o error, kasama ang reference na nakikita sa ilalim ng mensahe."
+    }
   },
   "apiDocs": {
     "title": "Sanggunian ng API",

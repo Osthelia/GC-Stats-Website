@@ -42,6 +42,7 @@ export type AdminUserProfile = {
   createdAt: Date;
   lastLoginAt: Date | null;
   isAuthor: boolean;
+  dataExplorerEnabled: boolean;
   roles: AdminUserRole[];
   /** Roles limited to one game. */
   gameRoles: Record<GameSlug, AdminUserRole[]>;
@@ -67,6 +68,7 @@ export async function getAdminUserProfile(userId: string): Promise<AdminUserProf
       createdAt: users.createdAt,
       lastLoginAt: users.lastLoginAt,
       isAuthor: users.isAuthor,
+      dataExplorerEnabled: users.dataExplorerEnabled,
     })
     .from(users)
     .where(eq(users.id, userId))

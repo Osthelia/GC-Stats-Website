@@ -735,7 +735,11 @@
     "riotData": {
       "title": "Riot 比賽資料",
       "text": "對於被識別為受追蹤賽事一部分的比賽，GC Stats 直接通過 Riot Games 官方 API 獲取比賽資料。League of Legends 的統計也可能來自 Leaguepedia，或由我們團隊手動輸入。這些資料包括：",
-      "items": ["參賽選手的 Riot ID（遊戲名及標籤）", "被識別為受追蹤賽事一部分的比賽歷史", "比賽內統計：記分板、表現概覽等"],
+      "items": [
+        "參賽選手的 Riot ID（遊戲名及標籤）",
+        "被識別為受追蹤賽事一部分的比賽歷史",
+        "比賽內統計：記分板、表現概覽等"
+      ],
       "optIn": "對於出現在受追蹤賽事比賽中的任何選手，我們都會記錄基本的參賽資訊（姓名、資料），因為這屬於公開的競技資料。額外的資料資訊（簡介、社群帳號、照片）只有在選手或戰隊同意後才會新增。",
       "correction": "如果您是資料中出現的選手，並希望申請更正或刪除，您可以隨時聯絡我們（詳見我們的隱私政策）。"
     },
@@ -888,7 +892,11 @@
     },
     "infoNeeded": {
       "title": "需提供的資訊",
-      "items": ["該頁面的連結（URL）或內容的精確描述。", "所有權證明或指向您官方資料的連結。", "請求的性質（完全刪除或更新）。"]
+      "items": [
+        "該頁面的連結（URL）或內容的精確描述。",
+        "所有權證明或指向您官方資料的連結。",
+        "請求的性質（完全刪除或更新）。"
+      ]
     },
     "channels": {
       "discord": "通過 Discord 聯絡",
@@ -1217,15 +1225,26 @@
           },
           "security": {
             "label": "安全",
-            "items": ["雙重驗證（金鑰與復原碼，已加密）", "通行金鑰（僅保存公鑰）"]
+            "items": [
+              "雙重驗證（金鑰與復原碼，已加密）",
+              "通行金鑰（僅保存公鑰）"
+            ]
           },
           "linked": {
             "label": "已連結帳號",
-            "items": ["Discord、Twitch 或 Twitter/X ID", "該平台上的名稱與頭像", "登入權杖（僅用於讓你登入）"]
+            "items": [
+              "Discord、Twitch 或 Twitter/X ID",
+              "該平台上的名稱與頭像",
+              "登入權杖（僅用於讓你登入）"
+            ]
           },
           "developers": {
             "label": "開發者",
-            "items": ["API 金鑰", "OAuth 應用程式與你授予的權限", "API 呼叫紀錄"]
+            "items": [
+              "API 金鑰",
+              "OAuth 應用程式與你授予的權限",
+              "API 呼叫紀錄"
+            ]
           }
         },
         "source": "你在註冊與設定中填寫的資訊。已連結帳號的資訊在你連結時由平台傳送。",
@@ -1237,7 +1256,11 @@
         "groups": {
           "loginLog": {
             "label": "登入紀錄",
-            "items": ["登入、登入失敗與安全設定變更", "日期", "IP 位址"]
+            "items": [
+              "登入、登入失敗與安全設定變更",
+              "日期",
+              "IP 位址"
+            ]
           },
           "accessLogs": {
             "label": "存取日誌",
@@ -1260,11 +1283,18 @@
         "groups": {
           "requests": {
             "label": "你的請求",
-            "items": ["修改建議以及與團隊的溝通", "你提交的檢舉"]
+            "items": [
+              "修改建議以及與團隊的溝通",
+              "你提交的檢舉"
+            ]
           },
           "moderation": {
             "label": "管理",
-            "items": ["警告與處分及其原因", "被自動過濾器偵測到的訊息", "管理操作紀錄"]
+            "items": [
+              "警告與處分及其原因",
+              "被自動過濾器偵測到的訊息",
+              "管理操作紀錄"
+            ]
           }
         },
         "source": "你的請求與檢舉，以及我們管理團隊的決定。",
@@ -1276,15 +1306,28 @@
         "groups": {
           "identity": {
             "label": "身分",
-            "items": ["遊戲 ID 與曾用 ID", "姓名", "國家", "代名詞", "出生日期", "簡介與社群帳號"]
+            "items": [
+              "遊戲 ID 與曾用 ID",
+              "姓名",
+              "國家",
+              "代名詞",
+              "出生日期",
+              "簡介與社群帳號"
+            ]
           },
           "career": {
             "label": "生涯",
-            "items": ["隊伍與職位", "參加過的賽事與比賽", "組織與製作名單"]
+            "items": [
+              "隊伍與職位",
+              "參加過的賽事與比賽",
+              "組織與製作名單"
+            ]
           },
           "hidden": {
             "label": "從不顯示",
-            "items": ["Riot 帳戶，僅用於將比賽統計連結到正確的檔案"]
+            "items": [
+              "Riot 帳戶，僅用於將比賽統計連結到正確的檔案"
+            ]
           }
         },
         "source": "本人或其所屬組織，我們團隊根據公開來源（Liquipedia、官方公告）新增，或社群提交並經我們團隊審核的建議。Riot 帳戶來自 Riot Games 官方 API 或 Leaguepedia，或由我們團隊輸入。",
@@ -1296,7 +1339,13 @@
         "groups": {
           "stats": {
             "label": "每場已進行的 VALORANT 比賽",
-            "items": ["使用的特務", "擊殺、死亡與助攻", "傷害", "經濟與裝備", "地圖上的位置"]
+            "items": [
+              "使用的特務",
+              "擊殺、死亡與助攻",
+              "傷害",
+              "經濟與裝備",
+              "地圖上的位置"
+            ]
           },
           "league": {
             "label": "每局已進行的 League of Legends 對局",
@@ -1319,7 +1368,11 @@
         "groups": {
           "content": {
             "label": "你發布的內容",
-            "items": ["論壇訊息", "表情回應", "Pick'em 預測與群組"]
+            "items": [
+              "論壇訊息",
+              "表情回應",
+              "Pick'em 預測與群組"
+            ]
           }
         },
         "source": "你。",
@@ -1805,7 +1858,8 @@
     "privacy": "隱私政策",
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord 機器人",
-    "productResources": "資源"
+    "productResources": "資源",
+    "productDataExplorer": "Data Explorer"
   },
   "forum": {
     "overview": {
@@ -1975,6 +2029,27 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "本月 Infomaniak 支出",
+      "title": "Data Explorer",
+      "subtitle": "本月使用情況和最新錯誤。存取權限在使用者頁面上授予。",
+      "enabledUsers": "擁有存取權限的使用者",
+      "platformRequests": "額度內的問題",
+      "personalRequests": "使用自有金鑰的問題",
+      "errorsLastWeek": "最近 7 天的錯誤",
+      "tabUsers": "使用者",
+      "tabErrors": "錯誤",
+      "searchUsers": "搜尋使用者名稱",
+      "searchErrors": "搜尋參考編號或使用者名稱",
+      "columnUser": "使用者",
+      "columnAccess": "存取權限",
+      "columnDate": "日期",
+      "columnError": "錯誤",
+      "accessGranted": "已授予",
+      "accessRemoved": "已移除",
+      "payload": "請求",
+      "empty": "暫無可顯示的內容。"
+    },
     "timezone": {
       "changed": "後臺時區已設定為 {timezone}。"
     },
@@ -2001,6 +2076,7 @@
       "selectEmpty": "沒有結果。"
     },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "控制台",
       "groupContent": "內容",
       "organizations": "機構",
@@ -2069,6 +2145,19 @@
       "causerSystem": "系統"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "搶先體驗提問功能和查詢建立器。平台每月預算由所有擁有權限的使用者共同分攤。",
+        "statusGranted": "已授予存取權限",
+        "statusNotGranted": "無存取權限",
+        "grantButton": "授予存取權限",
+        "revokeButton": "移除存取權限",
+        "grantSuccess": "已授予存取權限。",
+        "revokeSuccess": "已移除存取權限。",
+        "error": {
+          "notFound": "該使用者已不存在。"
+        }
+      },
       "title": "使用者",
       "subtitle": "管理帳戶及角色分配。",
       "searchPlaceholder": "按使用者名稱或電子郵件搜尋…",
@@ -2411,7 +2500,22 @@
       "filterKindLabel": "組織類型",
       "filterKindAll": "所有組織",
       "filterKindStandalone": "普通組織",
-      "filterKindTeam": "戰隊組織"
+      "filterKindTeam": "戰隊組織",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "授予此組織存取權",
+        "quota": "每月內含提問次數",
+        "quotaHint": "從平台預算中撥出。設為 0 時，組織只能使用自己的金鑰。",
+        "save": "儲存",
+        "saved": "Data Explorer 存取權已儲存。",
+        "errors": {
+          "notFound": "該組織已不存在。",
+          "required": "請輸入提問次數。",
+          "invalid": "請輸入 0 到 1000000 之間的整數。",
+          "budget": "平台預算僅剩 {available} 次提問。",
+          "failed": "無法儲存存取權。"
+        }
+      }
     },
     "teams": {
       "title": "戰隊",
@@ -6398,7 +6502,8 @@
       "logs": "日誌",
       "webhooks": "Webhook",
       "discordSpace": "Discord 機器人",
-      "discordServers": "我的伺服器"
+      "discordServers": "我的伺服器",
+      "dataExplorer": "Data Explorer"
     },
     "switcher": {
       "selectOrganization": "選擇一個機構",
@@ -7825,6 +7930,94 @@
       "summaryTitle": "已選 ({count})",
       "summaryEmpty": "尚未選擇任何內容。",
       "removeTarget": "移除 {name}"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "管理誰可以代表組織提問，以及可提問的次數。",
+      "quotaUsed": "本月已用的內含提問",
+      "keyUsed": "本月使用組織金鑰的提問",
+      "linkedKeys": "已連結金鑰",
+      "keysTitle": "組織金鑰",
+      "keysHint": "獲授權的成員可在提問時選用。每組金鑰均加密儲存，不會再次顯示。",
+      "usageTitle": "本月用量",
+      "usageEmpty": "本月尚無提問。",
+      "usageRow": "內含 {platform} 次，組織金鑰 {orgKey} 次",
+      "rulesTitle": "存取與配額",
+      "rulesHint": "預設規則適用於所有成員。角色規則會取代它，成員規則會取代兩者。擁有多個角色時，以最寬鬆者為準。擁有者永遠擁有存取權。",
+      "rulesEmpty": "尚無規則，只有擁有者可以存取。",
+      "addTitle": "新增規則",
+      "editTitle": "編輯 {name} 的規則",
+      "save": "儲存",
+      "saved": "規則已儲存。",
+      "cancel": "取消",
+      "edit": "編輯",
+      "remove": "刪除",
+      "removed": "規則已刪除。",
+      "removeTitle": "刪除此規則？",
+      "removeText": "{name} 將失去此規則授予的權限。",
+      "columnTarget": "對象",
+      "targetType": "適用於",
+      "targetDefault": "預設（所有成員）",
+      "targetRole": "角色",
+      "targetUser": "成員",
+      "userPlaceholder": "選擇成員",
+      "userSearch": "搜尋成員",
+      "userNoResults": "找不到成員",
+      "limits": "限制",
+      "limitsHint": "必須同時符合所有限制。沒有限制時僅適用組織配額。百分比指每月內含提問中的份額。",
+      "unlimited": "無限制",
+      "value": "數值",
+      "unit": "單位",
+      "period": "週期",
+      "addLimit": "新增限制",
+      "removeLimit": "刪除此限制",
+      "units": {
+        "requests": "提問次數",
+        "percent": "配額的 %"
+      },
+      "periods": {
+        "day": "每天",
+        "week": "每週",
+        "month": "每月",
+        "year": "每年"
+      },
+      "summary": {
+        "requests": "{value} 次提問，{period}",
+        "percent": "配額的 {value}%，{period}"
+      },
+      "errors": {
+        "required": "請選擇角色或成員。",
+        "notMember": "該帳戶無權存取此組織。",
+        "role": "組織中沒有此角色。",
+        "duplicate": "該對象已有規則。",
+        "notFound": "此規則已不存在。",
+        "notEnabled": "Data Explorer 尚未向你的組織開放。",
+        "failed": "無法儲存規則。"
+      },
+      "limitErrors": {
+        "invalid": "此限制無效。",
+        "value": "請輸入不小於 1 的整數。",
+        "percent": "百分比不能超過 100。",
+        "percentPeriod": "百分比只能按月設定。",
+        "duplicate": "該週期已設定此限制。",
+        "tooMany": "限制過多。"
+      },
+      "blocks": {
+        "label": "禁止成員使用此金鑰",
+        "forbid": "禁止",
+        "empty": "所有獲授權的成員皆可使用。",
+        "allow": "重新允許 {name}",
+        "forbidden": "已禁止該成員使用此金鑰。",
+        "allowed": "已重新允許該成員。",
+        "errors": {
+          "required": "請選擇成員。",
+          "notMember": "此帳戶無法存取該組織。",
+          "duplicate": "該成員已被禁止使用此金鑰。",
+          "notFound": "此金鑰或限制已不存在。",
+          "notEnabled": "您的組織未開放 Data Explorer。",
+          "failed": "無法儲存變更。"
+        }
+      }
     }
   },
   "globalSearch": {
@@ -9082,6 +9275,466 @@
     "third": "第三名",
     "single": "第{rank}名",
     "range": "第{from}-{to}名"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "查詢建立器",
+    "builderSubtitle": "用 Game Changers 比賽資料製作你自己的表格和圖表。",
+    "access": {
+      "login": "登入",
+      "signedOut": {
+        "title": "登入後繼續",
+        "text": "Data Explorer 目前為搶先體驗階段，需要帳號才能使用。"
+      },
+      "notEnabled": {
+        "title": "搶先體驗",
+        "text": "Data Explorer 尚未開放給你的帳號。"
+      },
+      "sanctioned": {
+        "title": "存取已停權",
+        "text": "你的帳號有生效中的處分，無法執行查詢。"
+      }
+    },
+    "views": {
+      "player_stats": "選手數據",
+      "map_results": "地圖結果",
+      "match_results": "比賽結果",
+      "team_rounds": "隊伍回合",
+      "player_rounds": "選手回合",
+      "kills": "擊殺",
+      "damage": "傷害",
+      "vetos": "地圖禁選"
+    },
+    "form": {
+      "view": "資料",
+      "measures": "指標",
+      "dimensions": "分組依據",
+      "granularity": "日期精確度",
+      "filters": "篩選",
+      "scopeHelp": "請依選手、戰隊或賽事（等於）篩選，或依最長一年的日期範圍篩選。",
+      "addFilter": "新增篩選條件",
+      "removeFilter": "移除此篩選條件",
+      "value": "值",
+      "chooseValue": "選擇一個值",
+      "from": "起始",
+      "to": "結束",
+      "sortBy": "排序方式",
+      "sortDefault": "第一個指標",
+      "descending": "遞減",
+      "ascending": "遞增",
+      "limit": "列數上限",
+      "run": "執行查詢",
+      "running": "執行中...",
+      "searchField": "搜尋欄位",
+      "addSort": "新增排序",
+      "removeSort": "移除此排序"
+    },
+    "pickers": {
+      "player": "選擇選手",
+      "team": "選擇戰隊",
+      "tournament": "選擇賽事",
+      "search": "搜尋...",
+      "noResults": "無結果"
+    },
+    "operators": {
+      "equals": "等於",
+      "notEquals": "不等於",
+      "contains": "包含",
+      "notContains": "不包含",
+      "gt": "大於",
+      "gte": "至少",
+      "lt": "小於",
+      "lte": "至多",
+      "set": "有值",
+      "notSet": "為空",
+      "inDateRange": "介於"
+    },
+    "granularity": {
+      "day": "日",
+      "week": "週",
+      "month": "月",
+      "year": "年"
+    },
+    "boolean": {
+      "true": "是",
+      "false": "否"
+    },
+    "results": {
+      "loading": "正在執行你的查詢...",
+      "empty": "沒有符合此查詢的資料。",
+      "rowCount": "{count, plural, other {# 列}}",
+      "truncated": "僅顯示前 {count} 列。提高列數上限或新增篩選條件即可查看其餘資料。",
+      "chartTitle": "{measure}（前 {count} 列）"
+    },
+    "errors": {
+      "keyExhausted": "您的金鑰已無額度或已達預算上限。請向供應商儲值或選擇其他金鑰。",
+      "orgKeyExhausted": "組織的金鑰已無額度或已達預算上限。請通知擁有者或選擇其他金鑰。",
+      "platformBudget": "內含提問目前無法使用：GC Stats 的每月預算已用完。請選擇您自己的金鑰。",
+      "signedOut": "你的工作階段已結束，請重新登入。",
+      "notEnabled": "Data Explorer 未開放給你的帳號。",
+      "sanctioned": "你的帳號有生效中的處分，無法執行查詢。",
+      "rateLimited": "查詢次數過多，請等待幾分鐘後再試。",
+      "unavailable": "Data Explorer 暫時無法使用。",
+      "failed": "無法執行此查詢。",
+      "reference": "參考編號：{id}",
+      "fields": {
+        "required": "請至少選擇一個指標或一個分組。",
+        "invalid": "此值無效。",
+        "unknownMember": "此欄位不適用於這份資料。",
+        "tooMany": "選取的值過多。",
+        "operator": "此條件不適用於該欄位。",
+        "valueRequired": "請輸入一個值。",
+        "valueTooLong": "此值過長。",
+        "number": "請輸入數字。",
+        "date": "請輸入有效的日期。",
+        "dateOrder": "開始日期必須早於結束日期。",
+        "limit": "請輸入 1 到 {max} 之間的整數。",
+        "scope": "請縮小查詢範圍：依選手、戰隊或賽事（等於）篩選，或依最長一年的日期範圍篩選。",
+        "duplicate": "每個欄位只能排序一次。"
+      },
+      "quota": "本月的內含提問次數已用完。請選擇您的金鑰或連結一組金鑰。",
+      "busy": "AI 服務忙碌中，請一分鐘後再試。",
+      "keyRejected": "服務供應商拒絕了你的金鑰。",
+      "model": "無法處理此問題，請再試一次。",
+      "unanswerable": "現有資料無法回答此問題。請換個說法，或使用查詢建立器。",
+      "unknownName": "沒有符合「{name}」的項目，請檢查拼寫。",
+      "question": {
+        "required": "請輸入問題。",
+        "tooLong": "最多 {max} 個字元。"
+      },
+      "orgKeyRejected": "組織的服務商拒絕了其金鑰。請讓擁有者檢查。",
+      "orgQuota": "此組織已無法以此方式提供您提問次數。請選擇其他金鑰或帳戶。",
+      "payer": "您無法再使用此帳戶。請重新整理頁面。",
+      "keyUnavailable": "您無法再使用此金鑰。請選擇其他金鑰。"
+    },
+    "members": {
+      "tournament_id": "賽事",
+      "team_id": "戰隊",
+      "player_id": "選手",
+      "opponent_id": "對手",
+      "tournament_name": "賽事名稱",
+      "tournament_region": "地區",
+      "tournament_category": "類別",
+      "stage_name": "階段",
+      "played_at": "日期",
+      "patch": "版本",
+      "map_name": "地圖",
+      "player_handle": "選手名稱",
+      "player_country_code": "國家",
+      "team_name": "戰隊名稱",
+      "opponent_name": "對手名稱",
+      "agent_name": "特工",
+      "is_forfeit": "棄權",
+      "best_of": "BO 局數",
+      "maps_played": "出場地圖數",
+      "maps_won": "獲勝地圖數",
+      "map_win_rate": "地圖勝率 (%)",
+      "matches_played": "出場比賽數",
+      "matches_won": "獲勝比賽數",
+      "match_win_rate": "比賽勝率 (%)",
+      "rounds_played": "出場回合數",
+      "total_kills": "總擊殺",
+      "avg_kills": "每張地圖擊殺",
+      "max_kills": "最高擊殺",
+      "total_deaths": "總死亡",
+      "avg_deaths": "每張地圖死亡",
+      "total_assists": "總助攻",
+      "avg_assists": "每張地圖助攻",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "最高 ACS",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "爆頭率 (%)",
+      "rating": "評分",
+      "total_first_kills": "總首殺",
+      "avg_first_kills": "每張地圖首殺",
+      "total_first_deaths": "總首死",
+      "avg_first_deaths": "每張地圖首死",
+      "total_trade_kills": "交換擊殺",
+      "total_traded_deaths": "被交換的死亡",
+      "total_clutches_won": "殘局獲勝數",
+      "total_clutches_played": "殘局次數",
+      "clutch_win_rate": "殘局勝率 (%)",
+      "total_multikills_2k": "雙殺回合",
+      "total_multikills_3k": "三殺回合",
+      "total_multikills_4k": "四殺回合",
+      "total_aces": "五殺",
+      "total_maps_won": "總獲勝地圖數",
+      "total_maps_lost": "總落敗地圖數",
+      "total_rounds_won": "獲勝回合數",
+      "total_rounds_lost": "落敗回合數",
+      "attack_round_win_rate": "進攻回合勝率 (%)",
+      "defense_round_win_rate": "防守回合勝率 (%)",
+      "rounds": "回合數",
+      "rounds_won": "勝利回合",
+      "round_win_rate": "回合勝率",
+      "total_damage": "總傷害",
+      "avg_damage": "平均傷害",
+      "total_headshots": "爆頭數",
+      "total_bodyshots": "身體命中數",
+      "total_legshots": "腿部命中數",
+      "headshot_rate": "爆頭率",
+      "map_number": "地圖序號",
+      "victim_agent": "被擊殺者特務",
+      "damage": "傷害",
+      "headshots": "回合爆頭",
+      "bodyshots": "回合身體命中",
+      "legshots": "回合腿部命中",
+      "round_number": "回合序號",
+      "side": "攻守方",
+      "round_won": "贏下回合",
+      "is_pistol": "手槍局",
+      "buy_type": "經濟類型",
+      "opponent_buy_type": "對手經濟類型",
+      "opening_kill_rate": "首殺占比",
+      "trade_kill_rate": "補槍擊殺占比",
+      "traded_rate": "被補槍占比",
+      "avg_time_seconds": "平均擊殺時間 (秒)",
+      "avg_distance_meters": "平均距離 (公尺)",
+      "max_distance_meters": "最遠距離 (公尺)",
+      "killer_country_code": "擊殺者國家",
+      "killer_agent": "擊殺者特務",
+      "victim_country_code": "被擊殺者國家",
+      "weapon": "武器",
+      "damage_type": "傷害類型",
+      "is_secondary_fire": "次要射擊",
+      "assist_count": "該擊殺助攻數",
+      "time_seconds": "回合內時間 (秒)",
+      "kill_order": "回合內擊殺順序",
+      "killer_kill_number": "擊殺者第幾殺",
+      "is_opening": "首殺",
+      "is_trade": "補槍擊殺",
+      "is_traded": "被補槍",
+      "is_after_plant": "安裝後",
+      "is_teamkill": "誤殺隊友",
+      "killer_team_alive": "擊殺方存活人數",
+      "victim_team_alive": "被擊殺方存活人數",
+      "distance_meters": "距離 (公尺)",
+      "killer_loadout_weapon": "擊殺者購買武器",
+      "victim_loadout_weapon": "被擊殺者購買武器",
+      "killer_loadout_value": "擊殺者裝備價值",
+      "victim_loadout_value": "被擊殺者裝備價值",
+      "win_type": "回合結束方式",
+      "is_overtime": "延長賽",
+      "plant_site": "安裝點位",
+      "score_before": "回合前比分",
+      "opponent_score_before": "回合前對手比分",
+      "score_difference_before": "回合前分差",
+      "kills_per_round": "每回合擊殺",
+      "damage_per_round": "每回合傷害",
+      "survival_rate": "存活率",
+      "kast_rate": "回合KAST",
+      "total_plants": "安裝次數",
+      "total_defuses": "拆除次數",
+      "total_multikill_rounds": "多殺回合",
+      "total_operator_kills": "Operator擊殺",
+      "avg_loadout_value": "平均裝備價值",
+      "avg_money_spent": "平均花費點數",
+      "is_planted": "已安裝輻能核心",
+      "previous_round_won": "上一回合勝利",
+      "got_first_blood": "隊伍拿下首殺",
+      "max_man_advantage": "最大人數優勢",
+      "max_man_disadvantage": "最大人數劣勢",
+      "armor": "護甲",
+      "loadout_value": "裝備價值",
+      "money_spent": "花費點數",
+      "money_remaining": "剩餘點數",
+      "combat_score": "戰鬥評分",
+      "kills": "回合擊殺",
+      "deaths": "回合死亡",
+      "assists": "回合助攻",
+      "damage_received": "承受傷害",
+      "is_first_kill": "拿下首殺",
+      "is_first_death": "首死",
+      "trade_kills": "回合補槍擊殺",
+      "was_traded": "陣亡被補槍",
+      "survived": "存活",
+      "has_kast": "KAST回合",
+      "planted": "親自安裝",
+      "defused": "親自拆除",
+      "clutch_opponents": "殘局對手人數 (1vN)",
+      "clutch_won": "殘局勝利",
+      "first_kill_time_seconds": "首次擊殺時間 (秒)",
+      "first_kill_weapon": "首次擊殺武器",
+      "death_time_seconds": "陣亡時間 (秒)",
+      "death_weapon": "死於武器",
+      "melee_kills": "刀殺",
+      "ability_kills": "技能擊殺",
+      "ultimate_kills": "終極技能擊殺",
+      "total_fall_deaths": "墜落死亡",
+      "total_ability1_kills": "技能1擊殺",
+      "total_ability2_kills": "技能2擊殺",
+      "total_grenade_kills": "手雷擊殺",
+      "total_ultimate_kills": "終極技能擊殺總數",
+      "plant_rate": "安裝率",
+      "first_blood_rate": "首殺率",
+      "avg_plant_time_seconds": "平均安裝時間 (秒)",
+      "avg_first_blood_time_seconds": "平均首殺時間 (秒)",
+      "plant_time_seconds": "安裝時間 (秒)",
+      "opponent_loadout_value": "對手裝備價值",
+      "operators": "持有Operator數",
+      "opponent_operators": "對手Operator數",
+      "first_blood_weapon": "首殺武器",
+      "first_blood_time_seconds": "首殺時間 (秒)",
+      "total_vetos": "禁選次數",
+      "total_picks": "選圖次數",
+      "total_bans": "禁圖次數",
+      "veto_type": "禁選類型",
+      "veto_order": "禁選順序",
+      "picked_side": "所選攻守方",
+      "side_picked_by": "選邊隊伍",
+      "victim_id": "被擊殺者",
+      "victim_handle": "被擊殺者",
+      "killer_id": "擊殺者",
+      "killer_handle": "擊殺者",
+      "first_blood_player_id": "首殺選手",
+      "first_blood_player_handle": "首殺選手",
+      "first_death_player_id": "首死選手",
+      "first_death_player_handle": "首死選手",
+      "planter_id": "安裝者",
+      "planter_handle": "安裝者",
+      "defuser_id": "拆除者",
+      "defuser_handle": "拆除者",
+      "clutcher_id": "殘局選手",
+      "clutcher_handle": "殘局選手",
+      "killer_team_id": "擊殺方隊伍",
+      "killer_team_name": "擊殺方隊伍",
+      "victim_team_id": "被擊殺方隊伍",
+      "victim_team_name": "被擊殺方隊伍",
+      "operator_kills": "Operator擊殺",
+      "outlaw_kills": "Outlaw擊殺",
+      "marshal_kills": "Marshal擊殺",
+      "vandal_kills": "Vandal擊殺",
+      "phantom_kills": "Phantom擊殺",
+      "guardian_kills": "Guardian擊殺",
+      "bulldog_kills": "Bulldog擊殺",
+      "spectre_kills": "Spectre擊殺",
+      "stinger_kills": "Stinger擊殺",
+      "judge_kills": "Judge擊殺",
+      "bucky_kills": "Bucky擊殺",
+      "odin_kills": "Odin擊殺",
+      "ares_kills": "Ares擊殺",
+      "sheriff_kills": "Sheriff擊殺",
+      "ghost_kills": "Ghost擊殺",
+      "frenzy_kills": "Frenzy擊殺",
+      "classic_kills": "Classic擊殺",
+      "bandit_kills": "Bandit擊殺",
+      "warden_kills": "Warden擊殺",
+      "shorty_kills": "Shorty擊殺",
+      "total_clutches_1v1_won": "1v1殘局勝利",
+      "total_clutches_1v1_played": "1v1殘局次數",
+      "total_clutches_1v2_won": "1v2殘局勝利",
+      "total_clutches_1v2_played": "1v2殘局次數",
+      "total_clutches_1v3_won": "1v3殘局勝利",
+      "total_clutches_1v3_played": "1v3殘局次數",
+      "total_clutches_1v4_won": "1v4殘局勝利",
+      "total_clutches_1v4_played": "1v4殘局次數",
+      "total_clutches_1v5_won": "1v5殘局勝利",
+      "total_clutches_1v5_played": "1v5殘局次數"
+    },
+    "askTitle": "提問",
+    "askSubtitle": "用你自己的話詢問 Game Changers 數據，即可取得表格和圖表。",
+    "ask": {
+      "budgetSpent": "GC Stats 每月預算已達上限",
+      "label": "你的問題",
+      "placeholder": "2026 年 EMEA 地區 ACS 排名前 10 的選手",
+      "submit": "提問",
+      "submitting": "正在讀取你的問題...",
+      "examplesTitle": "範例",
+      "example1": "今年 EMEA 地區 ACS 排名前 10 的選手",
+      "example2": "今年各戰隊在 Ascent 上的勝率",
+      "example3": "過去 90 天內最常出場的特工",
+      "understoodAs": "理解為",
+      "manageKeys": "管理我的金鑰",
+      "remaining": "本月剩餘 {remaining} 個問題（共 {share} 個）",
+      "orgRemaining": "{name}：你還可以使用 {remaining} 個內含提問",
+      "payer": "扣除來源",
+      "personal": "個人",
+      "key": "使用的金鑰",
+      "included": "內含提問次數",
+      "orgKeyStatus": "計費至組織金鑰",
+      "orgKeyRemaining": "您在此金鑰上還可提問 {remaining} 次",
+      "ownKeyStatus": "計費至您的金鑰"
+    },
+    "keys": {
+      "status": {
+        "rejected": "供應商拒絕了金鑰",
+        "exhausted": "額度用盡或已達預算上限"
+      },
+      "addEmail": "新增電子郵件",
+      "title": "Data Explorer 金鑰",
+      "subtitle": "連結你自己的 AI 金鑰，在每月額度用完後繼續提問。",
+      "help": "你的金鑰會向其服務供應商驗證，加密儲存且不會再次顯示。服務供應商會依它回答的問題向你收費。",
+      "platformUsage": "本月已使用的內含問題數",
+      "personalUsage": "本月使用你的金鑰提問數",
+      "keyLabel": "API 金鑰",
+      "newKeyLabel": "新的 API 金鑰",
+      "link": "連結金鑰",
+      "replace": "更換金鑰",
+      "use": "設為預設",
+      "inUse": "預設",
+      "remove": "移除",
+      "removeTitle": "要移除你的 {provider} 金鑰嗎？",
+      "removeText": "之後提問將無法再使用它。",
+      "cancel": "取消",
+      "errors": {
+        "email": "請先在帳號中新增電子郵件才能連結金鑰。此信箱用於金鑰的重要警示，例如金鑰外洩。",
+        "signedOut": "你的工作階段已結束，請重新登入。",
+        "notEnabled": "Data Explorer 未開放給你的帳號。",
+        "sanctioned": "你的帳號有生效中的處分，無法執行此操作。",
+        "rateLimited": "嘗試次數過多，請稍候再試。",
+        "failed": "無法儲存你的金鑰。",
+        "provider": "未知的服務供應商。",
+        "required": "請輸入你的 API 金鑰。",
+        "format": "這看起來不像 API 金鑰。",
+        "rejected": "服務供應商拒絕了此金鑰。",
+        "noProduct": "此帳號沒有 Infomaniak AI Tools 產品。",
+        "unreachable": "無法連線至服務供應商，請稍後再試。",
+        "notFound": "此金鑰已不存在。"
+      },
+      "orgRemaining": "{name} 剩餘提問",
+      "done": {
+        "save": "金鑰已儲存。",
+        "activate": "現在使用此金鑰。",
+        "remove": "金鑰已刪除。"
+      }
+    },
+    "docs": {
+      "title": "使用說明",
+      "intro": "Data Explorer 會用表格和圖表回答關於 Game Changers 數據的問題。目前處於搶先體驗階段。",
+      "askTitle": "提問",
+      "askText": "用你自己的話、任何語言寫下問題，最多 {max} 個字元。請說明你關心的選手、戰隊、地圖、地區或時間範圍。如未說明，則使用過去 90 天的資料。",
+      "askCheck": "每個結果上方的「理解為」會顯示所使用的資料和篩選條件。在依賴這些數字之前請先核對，如果與你的本意不符，請換個方式提問。查詢建立器讓你無需 AI 即可完全掌控。",
+      "dataTitle": "可用資料",
+      "views": {
+        "player_stats": "每張地圖上的個人表現：擊殺、死亡、助攻、ACS、ADR、KAST、爆頭率、評分、首殺、殘局、多殺和特工。",
+        "map_results": "戰隊的地圖結果：獲勝地圖數、勝率和回合數，分進攻方和防守方。",
+        "match_results": "戰隊的比賽結果：獲勝場次、勝率以及勝負地圖數。",
+        "team_rounds": "隊伍每回合的表現：攻守方、經濟、比分、安裝、首殺、人數優勢、殘局和結束方式。",
+        "player_rounds": "每位選手每回合的表現：各武器擊殺、首殺、存活、傷害、裝備、殘局、安裝與拆除，以及回合結果。",
+        "kills": "每一次擊殺：誰擊殺了誰、使用什麼武器、何時、距離多遠、當時存活人數以及是否贏下回合。",
+        "damage": "每回合兩名選手之間的傷害，包含頭部、身體和腿部命中。",
+        "vetos": "選圖、禁圖和決勝圖、所選攻守方，以及隊伍之後是否贏下地圖和比賽。"
+      },
+      "dataScope": "僅統計已發布且仍有效的賽事中已完成的地圖和比賽。",
+      "limitsTitle": "限制",
+      "limitScope": "查詢需要指定一名選手、一支戰隊或一項賽事，或指定最長 {days} 天的時間範圍。",
+      "limitRows": "每個結果最多包含 {max} 列。",
+      "limitRate": "提問：每分鐘 8 次，每小時 15 次。查詢建立器：每分鐘 10 次，每小時 30 次。",
+      "limitQuota": "由 GC Stats 付費的問題額度每月由所有擁有存取權限的人分配。查詢建立器不計入。",
+      "keysTitle": "使用你自己的金鑰",
+      "keysText": "每次提問可選擇內含次數或您連結的金鑰。供應商會直接向您收費。",
+      "keysWarning": "API 金鑰可存取你在服務供應商的帳號。請建立僅供 GC Stats 使用的金鑰，設定支出上限，切勿在其他地方分享，如有疑慮請刪除。",
+      "providers": {
+        "infomaniak": "在 Infomaniak Manager 中開啟你的 AI Tools 產品，建立具有 AI 權限範圍的 API 權杖，並貼到你的設定中。",
+        "anthropic": "在 Anthropic Console 中開啟 API 金鑰頁面，建立金鑰並貼到你的設定中。",
+        "openai": "在 OpenAI 平台上開啟 API 金鑰頁面，建立金鑰並貼到你的設定中。"
+      },
+      "helpTitle": "需要幫助？",
+      "helpText": "如遇錯誤回答或錯誤訊息，請在我們的 Discord 上回報，並附上訊息下方顯示的參考編號。"
+    }
   },
   "apiDocs": {
     "title": "API 參考",

@@ -49,6 +49,7 @@ export default async function DashboardLayout({ children, params }: { children: 
     permissions: [...m.permissions],
     isGlobalAdminOverride: m.isGlobalAdminOverride ?? false,
     isTeamLinked: m.isTeamLinked,
+    hasDataExplorer: m.hasDataExplorer,
     logoUrl: logoUrls.get(m.organizationId)?.light ?? null,
     darkLogoUrl: logoUrls.get(m.organizationId)?.dark ?? null,
   }));

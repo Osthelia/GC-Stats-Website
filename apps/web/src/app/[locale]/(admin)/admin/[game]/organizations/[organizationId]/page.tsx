@@ -35,6 +35,8 @@ import { OrganizationMembersPanel } from "@/components/admin/organization-member
 import { OrganizationAccessPanel } from "@/components/admin/organization-access-panel";
 import { OrganizationDashboardAccessPanel } from "@/components/admin/organization-dashboard-access-panel";
 import { EntityLogoPanel } from "@/components/admin/entity-logo-panel";
+import { OrganizationDataExplorerPanel } from "@/components/admin/organization-data-explorer-panel";
+import { getOrgExplorerSettings } from "@/lib/data-explorer/org-data";
 import { OrganizationDeleteButton } from "@/components/admin/organization-delete-button";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; organizationId: string }> }): Promise<Metadata> {
@@ -55,12 +57,13 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
   const t = await getTranslations({ locale, namespace: "admin.organizations.edit" });
   const tTags = await getTranslations({ locale, namespace: "admin.organizations.tagOptions" });
   const tGame = await getTranslations({ locale, namespace: "game" });
-  const [organization, membersPerGame, accessGrants, roles, logos] = await Promise.all([
+  const [organization, membersPerGame, accessGrants, roles, logos, explorer] = await Promise.all([
     getAdminOrganization(id),
     Promise.all(GAMES.map(async (game) => ({ game, members: await getAdminOrganizationMembers(game, id) }))),
     listOrganizationAccess(id),
     listOrganizationRoles(id),
     getEntityLogos("organization", id),
+    getOrgExplorerSettings(id),
   ]);
   if (!organization) notFound();
 
@@ -143,6 +146,13 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
       <OrganizationAccessPanel organizationId={organization.id} initialMaxPermissions={organization.maxPermissions} canManage={canManageAccess} />
 
       <OrganizationDashboardAccessPanel organizationId={organization.id} grants={accessGrants} roles={roles} canManage={canManageAccess} />
+
+      <OrganizationDataExplorerPanel
+        organizationId={organization.id}
+        initialEnabled={explorer?.enabled ?? false}
+        initialQuota={explorer?.quota ?? 0}
+        canManage={canManageAccess}
+      />
 
       {membersPerGame.map(({ game, members }) => (
         <GameScope key={game} game={game}>

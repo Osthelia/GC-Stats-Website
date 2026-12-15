@@ -47,6 +47,8 @@ export type DashboardOrgMembership = {
   isGlobalAdminOverride?: boolean;
   /** Linked to at least one team: gets LINKED_ORGANIZATION_PERMISSIONS and has no production credits section. */
   isTeamLinked: boolean;
+  /** Granted the Data Explorer by a site admin, its owners get the management page. */
+  hasDataExplorer: boolean;
 };
 
 export type DashboardAccess = {
@@ -111,6 +113,7 @@ export async function getDashboardMemberships(userId: string): Promise<Dashboard
       organizationSlug: organizations.slug,
       tags: organizations.tags,
       maxPermissions: organizations.maxPermissions,
+      hasDataExplorer: organizations.dataExplorerEnabled,
       accessId: organizationAccess.id,
       isOwner: organizationAccess.isOwner,
       isTeamLinked: orgHasTeamSql().mapWith(Boolean),
@@ -157,6 +160,7 @@ export async function getDashboardMemberships(userId: string): Promise<Dashboard
       isOwner: r.isOwner,
       permissions: r.isTeamLinked ? applyLinkedPermissions(granted) : granted,
       isTeamLinked: r.isTeamLinked,
+      hasDataExplorer: r.hasDataExplorer,
     };
   });
 }
@@ -188,6 +192,7 @@ async function getGlobalOrgAdminMemberships(userId: string): Promise<DashboardOr
       name: organizations.name,
       slug: organizations.slug,
       tags: organizations.tags,
+      hasDataExplorer: organizations.dataExplorerEnabled,
       isTeamLinked: orgHasTeamSql().mapWith(Boolean),
     })
     .from(organizations);
@@ -200,6 +205,7 @@ async function getGlobalOrgAdminMemberships(userId: string): Promise<DashboardOr
     isOwner: true,
     isGlobalAdminOverride: true,
     isTeamLinked: r.isTeamLinked,
+    hasDataExplorer: r.hasDataExplorer,
     permissions: r.isTeamLinked ? applyLinkedPermissions(ALL_ORGANIZATION_PERMISSIONS) : new Set<string>(ALL_ORGANIZATION_PERMISSIONS),
   }));
 }

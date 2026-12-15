@@ -1,0 +1,50 @@
+# See packages/db/drizzle (schema "cube").
+cubes:
+  - name: val_vetos
+    sql_table: cube.val_vetos
+    public: false
+
+    dimensions:
+      - { name: id, sql: id, type: number, primary_key: true }
+      - { name: match_id, sql: match_id, type: number }
+      - { name: tournament_id, sql: tournament_id, type: number }
+      - { name: tournament_name, sql: tournament_name, type: string }
+      - { name: tournament_region, sql: tournament_region, type: string }
+      - { name: tournament_category, sql: tournament_category, type: string }
+      - { name: stage_id, sql: stage_id, type: number }
+      - { name: stage_name, sql: stage_name, type: string }
+      - { name: played_at, sql: played_at, type: time }
+      - { name: patch, sql: patch, type: string }
+      - { name: best_of, sql: best_of, type: number }
+      - { name: map_name, sql: map_name, type: string, description: "Valorant map, e.g. Ascent" }
+      - { name: team_id, sql: team_id, type: number }
+      - { name: team_name, sql: team_name, type: string }
+      - { name: opponent_id, sql: opponent_id, type: number }
+      - { name: opponent_name, sql: opponent_name, type: string }
+      - { name: veto_type, sql: veto_type, type: string, description: "pick, ban or decider" }
+      - { name: veto_order, sql: veto_order, type: number, description: "Position in the veto, from 1" }
+      - { name: picked_side, sql: picked_side, type: string, description: "Starting side of the map: attack or defense" }
+      - { name: side_picked_by, sql: side_picked_by, type: string, description: "Team that chose the side" }
+
+    measures:
+      - name: total_vetos
+        type: count
+      - name: total_picks
+        type: count
+        filters:
+          - sql: "{CUBE}.veto_type = 'pick'"
+      - name: total_bans
+        type: count
+        filters:
+          - sql: "{CUBE}.veto_type = 'ban'"
+      - name: matches_played
+        type: count_distinct
+        sql: "{CUBE}.match_id"
+      - name: map_win_rate
+        type: avg
+        sql: "100 * {CUBE}.is_win"
+        description: "Vetoed maps that were played and won by the team, in percent (0 to 100)"
+      - name: match_win_rate
+        type: avg
+        sql: "100 * {CUBE}.is_match_win"
+        description: "In percent (0 to 100)"

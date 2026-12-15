@@ -163,6 +163,33 @@ services:
         echo "bucket ready (private): $$PRIVATE_BUCKET"
     profiles: ["dev"]
 
+  # Data Explorer semantic layer (packages/cube), started only with
+  # `docker compose --profile cube up -d cube`. Needs the migrations and
+  # packages/cube/setup-role.sql first. Never exposed publicly: the website
+  # server is its only client. Set GCS_CUBE_DB_HOST=host.docker.internal for a
+  # Postgres running on the host.
+  cube:
+    image: ${CUBE_IMAGE:-cubejs/cube:v1.8.42}
+    restart: unless-stopped
+    environment:
+      CUBEJS_DB_TYPE: postgres
+      CUBEJS_DB_HOST: ${GCS_CUBE_DB_HOST:-db}
+      CUBEJS_DB_PORT: ${GCS_CUBE_DB_PORT:-5432}
+      CUBEJS_DB_NAME: ${GCS_CUBE_DB_NAME:-${POSTGRES_DB:-gcstats_v2}}
+      CUBEJS_DB_USER: gcs_cube
+      CUBEJS_DB_PASS: ${GCS_CUBE_DB_PASSWORD:-}
+      CUBEJS_API_SECRET: ${GCS_CUBE_API_SECRET:-}
+      CUBEJS_CACHE_AND_QUEUE_DRIVER: memory
+    volumes:
+      - ./packages/cube/model:/cube/conf/model:ro
+    ports:
+      - "127.0.0.1:${GCS_CUBE_PORT:-4000}:4000"
+    networks:
+      - cf-tunnel
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    profiles: ["cube"]
+
 volumes:
   db_data:
   s3_data:

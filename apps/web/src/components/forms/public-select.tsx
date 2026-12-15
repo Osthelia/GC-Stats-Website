@@ -11,8 +11,20 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Generic styled single-choice dropdown for the public site — CLAUDE.md forbids the native `<select>` for closed lists. */
-export function PublicSelect({ value, onChange, options }: { value: string; onChange: (value: string) => void; options: { value: string; label: string }[] }) {
+export function PublicSelect({
+  value,
+  onChange,
+  options,
+  searchPlaceholder,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  options: { value: string; label: string }[];
+  /** Adds a search field above the options, for long lists. */
+  searchPlaceholder?: string;
+}) {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,7 +41,10 @@ export function PublicSelect({ value, onChange, options }: { value: string; onCh
     <div ref={rootRef} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          setSearch("");
+          setOpen((o) => !o);
+        }}
         className="flex min-w-[140px] items-center justify-between gap-2 rounded-[9px] border border-neutral-700 bg-[var(--gcs-surface-2)] px-3 py-2 text-left text-[13.5px] text-neutral-50 outline-none transition-colors focus:border-[#e4ae22]/60"
       >
         <span className="truncate">{selected?.label ?? value}</span>
@@ -40,7 +55,20 @@ export function PublicSelect({ value, onChange, options }: { value: string; onCh
 
       {open && (
         <div className="absolute z-50 mt-1.5 max-h-56 w-max min-w-full overflow-y-auto rounded-[9px] border border-neutral-700 bg-[var(--gcs-surface-2)] p-1 shadow-xl">
-          {options.map((o) => (
+          {searchPlaceholder && (
+            <input
+              autoFocus
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              // Enter would submit the surrounding form.
+              onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
+              aria-label={searchPlaceholder}
+              placeholder={searchPlaceholder}
+              className="mb-1 w-full rounded-md border border-neutral-700 bg-transparent px-2.5 py-1.5 text-[13.5px] text-neutral-50 outline-none focus:border-[#e4ae22]/60"
+            />
+          )}
+          {options.filter((o) => o.label.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())).map((o) => (
             <button
               key={o.value}
               type="button"

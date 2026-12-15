@@ -1,0 +1,9 @@
+views:
+  - name: vetos
+    description: >
+      Map vetoes, one row per pick, ban or decider: which team, which map, side chosen, and whether the team then won the map and the match.
+    cubes:
+      - join_path: val_vetos
+        includes: "*"
+        excludes:
+          - id

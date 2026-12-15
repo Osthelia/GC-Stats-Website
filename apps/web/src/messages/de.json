@@ -1232,11 +1232,19 @@
           },
           "linked": {
             "label": "Verknüpfte Konten",
-            "items": ["Discord, Twitch oder Twitter/X-ID", "Name und Avatar auf dieser Plattform", "Anmeldetoken, nur für deine Anmeldung verwendet"]
+            "items": [
+              "Discord, Twitch oder Twitter/X-ID",
+              "Name und Avatar auf dieser Plattform",
+              "Anmeldetoken, nur für deine Anmeldung verwendet"
+            ]
           },
           "developers": {
             "label": "Entwickler",
-            "items": ["API-Schlüssel", "OAuth-Anwendungen und von dir erteilte Berechtigungen", "Verlauf der API-Aufrufe"]
+            "items": [
+              "API-Schlüssel",
+              "OAuth-Anwendungen und von dir erteilte Berechtigungen",
+              "Verlauf der API-Aufrufe"
+            ]
           }
         },
         "source": "Du, bei der Registrierung und in deinen Einstellungen. Verknüpfte Konten werden von der Plattform übermittelt, wenn du sie verknüpfst.",
@@ -1248,7 +1256,11 @@
         "groups": {
           "loginLog": {
             "label": "Anmeldeverlauf",
-            "items": ["Anmeldungen, fehlgeschlagene Anmeldungen und Sicherheitsänderungen", "Datum", "IP-Adresse"]
+            "items": [
+              "Anmeldungen, fehlgeschlagene Anmeldungen und Sicherheitsänderungen",
+              "Datum",
+              "IP-Adresse"
+            ]
           },
           "accessLogs": {
             "label": "Zugriffsprotokolle",
@@ -1271,11 +1283,18 @@
         "groups": {
           "requests": {
             "label": "Deine Anfragen",
-            "items": ["Änderungsvorschläge und der Austausch mit dem Team dazu", "Meldungen, die du sendest"]
+            "items": [
+              "Änderungsvorschläge und der Austausch mit dem Team dazu",
+              "Meldungen, die du sendest"
+            ]
           },
           "moderation": {
             "label": "Moderation",
-            "items": ["Verwarnungen und Sanktionen, mit ihrem Grund", "Vom automatischen Filter erkannte Nachrichten", "Verlauf der Moderationsaktionen"]
+            "items": [
+              "Verwarnungen und Sanktionen, mit ihrem Grund",
+              "Vom automatischen Filter erkannte Nachrichten",
+              "Verlauf der Moderationsaktionen"
+            ]
           }
         },
         "source": "Deine Anfragen und Meldungen sowie die Entscheidungen unseres Moderationsteams.",
@@ -1287,15 +1306,28 @@
         "groups": {
           "identity": {
             "label": "Identität",
-            "items": ["Spielername und frühere Namen", "Vor- und Nachname", "Land", "Pronomen", "Geburtsdatum", "Biografie und soziale Netzwerke"]
+            "items": [
+              "Spielername und frühere Namen",
+              "Vor- und Nachname",
+              "Land",
+              "Pronomen",
+              "Geburtsdatum",
+              "Biografie und soziale Netzwerke"
+            ]
           },
           "career": {
             "label": "Karriere",
-            "items": ["Teams und Rollen", "Gespielte Turniere und Matches", "Organisationen und Produktionscredits"]
+            "items": [
+              "Teams und Rollen",
+              "Gespielte Turniere und Matches",
+              "Organisationen und Produktionscredits"
+            ]
           },
           "hidden": {
             "label": "Nie angezeigt",
-            "items": ["Riot-Konten, nur verwendet, um Spielstatistiken dem richtigen Profil zuzuordnen"]
+            "items": [
+              "Riot-Konten, nur verwendet, um Spielstatistiken dem richtigen Profil zuzuordnen"
+            ]
           }
         },
         "source": "Die Person selbst oder ihre Organisation, unser Team aus öffentlichen Quellen (Liquipedia, offizielle Ankündigungen) oder die Community über einen von unserem Team geprüften Vorschlag. Riot-Konten stammen aus der offiziellen Riot-Games-API oder von Leaguepedia oder werden von unserem Team eingetragen.",
@@ -1307,7 +1339,13 @@
         "groups": {
           "stats": {
             "label": "Für jedes gespielte Valorant-Match",
-            "items": ["Gespielte Agenten", "Kills, Tode und Assists", "Schaden", "Wirtschaft und Ausrüstung", "Positionen auf der Karte"]
+            "items": [
+              "Gespielte Agenten",
+              "Kills, Tode und Assists",
+              "Schaden",
+              "Wirtschaft und Ausrüstung",
+              "Positionen auf der Karte"
+            ]
           },
           "league": {
             "label": "Für jedes gespielte League-of-Legends-Spiel",
@@ -1330,7 +1368,11 @@
         "groups": {
           "content": {
             "label": "Was du veröffentlichst",
-            "items": ["Forennachrichten", "Reaktionen", "Pick'em-Tipps und Gruppen"]
+            "items": [
+              "Forennachrichten",
+              "Reaktionen",
+              "Pick'em-Tipps und Gruppen"
+            ]
           }
         },
         "source": "Du.",
@@ -1816,7 +1858,8 @@
     "privacy": "Datenschutz",
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord-Bot",
-    "productResources": "Ressourcen"
+    "productResources": "Ressourcen",
+    "productDataExplorer": "Data Explorer"
   },
   "forum": {
     "overview": {
@@ -1986,6 +2029,27 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "Infomaniak Ausgaben diesen Monat",
+      "title": "Data Explorer",
+      "subtitle": "Nutzung in diesem Monat und neueste Fehler. Der Zugriff wird auf der Seite einer Person vergeben.",
+      "enabledUsers": "Benutzer:innen mit Zugriff",
+      "platformRequests": "Enthaltene Fragen",
+      "personalRequests": "Fragen mit eigenen Schlüsseln",
+      "errorsLastWeek": "Fehler in den letzten 7 Tagen",
+      "tabUsers": "Benutzer:innen",
+      "tabErrors": "Fehler",
+      "searchUsers": "Benutzername suchen",
+      "searchErrors": "Referenz oder Benutzername suchen",
+      "columnUser": "Benutzer:in",
+      "columnAccess": "Zugriff",
+      "columnDate": "Datum",
+      "columnError": "Fehler",
+      "accessGranted": "Gewährt",
+      "accessRemoved": "Entfernt",
+      "payload": "Anfrage",
+      "empty": "Nichts anzuzeigen."
+    },
     "timezone": {
       "changed": "Admin-Zeitzone auf {timezone} gesetzt."
     },
@@ -2012,6 +2076,7 @@
       "selectEmpty": "Keine Ergebnisse."
     },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "Dashboard",
       "groupContent": "Inhalte",
       "organizations": "Organisationen",
@@ -2080,6 +2145,19 @@
       "causerSystem": "System"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "Früher Zugriff auf Fragen und den Abfrage-Editor. Das monatliche Budget der Plattform wird auf alle verteilt, die Zugriff haben.",
+        "statusGranted": "Zugriff gewährt",
+        "statusNotGranted": "Kein Zugriff",
+        "grantButton": "Zugriff gewähren",
+        "revokeButton": "Zugriff entfernen",
+        "grantSuccess": "Zugriff gewährt.",
+        "revokeSuccess": "Zugriff entfernt.",
+        "error": {
+          "notFound": "Diese:r Benutzer:in existiert nicht mehr."
+        }
+      },
       "title": "Benutzer:innen",
       "subtitle": "Konten und Rollenzuweisungen verwalten.",
       "searchPlaceholder": "Nach Benutzername oder E-Mail suchen…",
@@ -2422,7 +2500,22 @@
       "filterKindLabel": "Organisationstyp",
       "filterKindAll": "Alle Organisationen",
       "filterKindStandalone": "Klassische Organisationen",
-      "filterKindTeam": "Team-Organisationen"
+      "filterKindTeam": "Team-Organisationen",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "Dieser Organisation Zugriff gewähren",
+        "quota": "Enthaltene Fragen pro Monat",
+        "quotaHint": "Sie werden vom Budget der Plattform abgezogen. Mit 0 kann die Organisation nur eigene Schlüssel nutzen.",
+        "save": "Speichern",
+        "saved": "Zugriff auf den Data Explorer gespeichert.",
+        "errors": {
+          "notFound": "Diese Organisation existiert nicht mehr.",
+          "required": "Geben Sie eine Anzahl von Fragen ein.",
+          "invalid": "Geben Sie eine ganze Zahl zwischen 0 und 1000000 ein.",
+          "budget": "Im Budget der Plattform sind nur noch {available} Fragen verfügbar.",
+          "failed": "Der Zugriff konnte nicht gespeichert werden."
+        }
+      }
     },
     "teams": {
       "title": "Teams",
@@ -6409,7 +6502,8 @@
       "logs": "Protokolle",
       "webhooks": "Webhooks",
       "discordSpace": "Discord Bot",
-      "discordServers": "Meine Server"
+      "discordServers": "Meine Server",
+      "dataExplorer": "Data Explorer"
     },
     "switcher": {
       "selectOrganization": "Organisation auswählen",
@@ -7836,6 +7930,94 @@
       "summaryTitle": "Auswahl ({count})",
       "summaryEmpty": "Noch nichts ausgewählt.",
       "removeTarget": "{name} entfernen"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "Wer im Namen Ihrer Organisation Fragen stellen darf, und wie viele.",
+      "quotaUsed": "Diesen Monat genutzte enthaltene Fragen",
+      "keyUsed": "Fragen über Ihre Schlüssel diesen Monat",
+      "linkedKeys": "Verknüpfte Schlüssel",
+      "keysTitle": "Schlüssel der Organisation",
+      "keysHint": "Berechtigte Mitglieder können sie für ihre Fragen wählen. Jeder Schlüssel wird verschlüsselt gespeichert und nie wieder angezeigt.",
+      "usageTitle": "Nutzung diesen Monat",
+      "usageEmpty": "Diesen Monat wurde keine Frage gestellt.",
+      "usageRow": "{platform} enthalten, {orgKey} über Ihre Schlüssel",
+      "rulesTitle": "Zugriff und Kontingente",
+      "rulesHint": "Die Standardregel gilt für alle Mitglieder. Die Regeln ihrer Rollen ersetzen sie, und eine Regel für ein Mitglied ersetzt beide. Bei mehreren Rollen gilt die großzügigste. Eigentümer haben immer Zugriff.",
+      "rulesEmpty": "Noch keine Regel, nur Eigentümer haben Zugriff.",
+      "addTitle": "Regel hinzufügen",
+      "editTitle": "Regel für {name} bearbeiten",
+      "save": "Speichern",
+      "saved": "Regel gespeichert.",
+      "cancel": "Abbrechen",
+      "edit": "Bearbeiten",
+      "remove": "Entfernen",
+      "removed": "Regel entfernt.",
+      "removeTitle": "Diese Regel entfernen?",
+      "removeText": "{name} verliert, was diese Regel erlaubt.",
+      "columnTarget": "Wer",
+      "targetType": "Gilt für",
+      "targetDefault": "Standard (alle Mitglieder)",
+      "targetRole": "Rolle",
+      "targetUser": "Mitglied",
+      "userPlaceholder": "Mitglied wählen",
+      "userSearch": "Mitglied suchen",
+      "userNoResults": "Kein Mitglied gefunden",
+      "limits": "Limits",
+      "limitsHint": "Alle Limits müssen eingehalten werden. Ohne Limit gilt nur das Kontingent der Organisation. Ein Prozentsatz ist ein Anteil der monatlich enthaltenen Fragen.",
+      "unlimited": "Kein Limit",
+      "value": "Wert",
+      "unit": "Einheit",
+      "period": "Zeitraum",
+      "addLimit": "Limit hinzufügen",
+      "removeLimit": "Dieses Limit entfernen",
+      "units": {
+        "requests": "Fragen",
+        "percent": "% des Kontingents"
+      },
+      "periods": {
+        "day": "Pro Tag",
+        "week": "Pro Woche",
+        "month": "Pro Monat",
+        "year": "Pro Jahr"
+      },
+      "summary": {
+        "requests": "{value} Fragen, {period}",
+        "percent": "{value}% des Kontingents, {period}"
+      },
+      "errors": {
+        "required": "Wählen Sie eine Rolle oder ein Mitglied.",
+        "notMember": "Dieses Konto hat keinen Zugriff auf die Organisation.",
+        "role": "Diese Rolle gibt es in der Organisation nicht.",
+        "duplicate": "Für diese Auswahl gibt es bereits eine Regel.",
+        "notFound": "Diese Regel existiert nicht mehr.",
+        "notEnabled": "Der Data Explorer ist für Ihre Organisation nicht freigeschaltet.",
+        "failed": "Die Regel konnte nicht gespeichert werden."
+      },
+      "limitErrors": {
+        "invalid": "Dieses Limit ist ungültig.",
+        "value": "Geben Sie eine ganze Zahl ab 1 ein.",
+        "percent": "Ein Prozentsatz darf 100 nicht überschreiten.",
+        "percentPeriod": "Ein Prozentsatz gilt nur pro Monat.",
+        "duplicate": "Dieses Limit ist für diesen Zeitraum bereits gesetzt.",
+        "tooMany": "Zu viele Limits."
+      },
+      "blocks": {
+        "label": "Einem Mitglied diesen Schlüssel verbieten",
+        "forbid": "Verbieten",
+        "empty": "Alle berechtigten Mitglieder können ihn verwenden.",
+        "allow": "{name} wieder zulassen",
+        "forbidden": "Mitglied für diesen Schlüssel gesperrt.",
+        "allowed": "Mitglied wieder zugelassen.",
+        "errors": {
+          "required": "Wähle ein Mitglied.",
+          "notMember": "Dieses Konto hat keinen Zugriff auf die Organisation.",
+          "duplicate": "Dieses Mitglied ist für diesen Schlüssel bereits gesperrt.",
+          "notFound": "Dieser Schlüssel oder diese Sperre existiert nicht mehr.",
+          "notEnabled": "Der Data Explorer ist für deine Organisation nicht freigeschaltet.",
+          "failed": "Die Änderung konnte nicht gespeichert werden."
+        }
+      }
     }
   },
   "globalSearch": {
@@ -9093,6 +9275,466 @@
     "third": "Dritter Platz",
     "single": "{rank}. Platz",
     "range": "{from}.-{to}. Platz"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "Abfrage-Editor",
+    "builderSubtitle": "Erstelle eigene Tabellen und Diagramme aus den Matchdaten der Game Changers.",
+    "access": {
+      "login": "Anmelden",
+      "signedOut": {
+        "title": "Melde dich an, um fortzufahren",
+        "text": "Der Data Explorer befindet sich im Early Access und erfordert ein Konto."
+      },
+      "notEnabled": {
+        "title": "Early Access",
+        "text": "Der Data Explorer ist für dein Konto noch nicht freigeschaltet."
+      },
+      "sanctioned": {
+        "title": "Zugriff gesperrt",
+        "text": "Eine aktive Sanktion auf deinem Konto verhindert, dass du Abfragen ausführst."
+      }
+    },
+    "views": {
+      "player_stats": "Spielerstatistiken",
+      "map_results": "Map Ergebnisse",
+      "match_results": "Match Ergebnisse",
+      "team_rounds": "Teamrunden",
+      "player_rounds": "Spielerrunden",
+      "kills": "Kills",
+      "damage": "Schaden",
+      "vetos": "Kartenvetos"
+    },
+    "form": {
+      "view": "Daten",
+      "measures": "Kennzahlen",
+      "dimensions": "Gruppieren nach",
+      "granularity": "Datumsgenauigkeit",
+      "filters": "Filter",
+      "scopeHelp": "Filtere nach einer Person, einem Team oder einem Turnier (ist gleich) oder nach einem Zeitraum von höchstens einem Jahr.",
+      "addFilter": "Filter hinzufügen",
+      "removeFilter": "Diesen Filter entfernen",
+      "value": "Wert",
+      "chooseValue": "Wert wählen",
+      "from": "Von",
+      "to": "Bis",
+      "sortBy": "Sortieren nach",
+      "sortDefault": "Erste Kennzahl",
+      "descending": "Absteigend",
+      "ascending": "Aufsteigend",
+      "limit": "Zeilenlimit",
+      "run": "Abfrage ausführen",
+      "running": "Wird ausgeführt...",
+      "searchField": "Feld suchen",
+      "addSort": "Sortierung hinzufügen",
+      "removeSort": "Diese Sortierung entfernen"
+    },
+    "pickers": {
+      "player": "Spieler:in wählen",
+      "team": "Team wählen",
+      "tournament": "Turnier wählen",
+      "search": "Suchen...",
+      "noResults": "Keine Ergebnisse"
+    },
+    "operators": {
+      "equals": "ist gleich",
+      "notEquals": "ist ungleich",
+      "contains": "enthält",
+      "notContains": "enthält nicht",
+      "gt": "größer als",
+      "gte": "mindestens",
+      "lt": "kleiner als",
+      "lte": "höchstens",
+      "set": "hat einen Wert",
+      "notSet": "ist leer",
+      "inDateRange": "zwischen"
+    },
+    "granularity": {
+      "day": "Tag",
+      "week": "Woche",
+      "month": "Monat",
+      "year": "Jahr"
+    },
+    "boolean": {
+      "true": "Ja",
+      "false": "Nein"
+    },
+    "results": {
+      "loading": "Deine Abfrage wird ausgeführt...",
+      "empty": "Keine Daten entsprechen dieser Abfrage.",
+      "rowCount": "{count, plural, one {# Zeile} other {# Zeilen}}",
+      "truncated": "Die ersten {count} Zeilen. Erhöhe das Zeilenlimit oder füge Filter hinzu, um den Rest zu sehen.",
+      "chartTitle": "{measure} (erste {count} Zeilen)"
+    },
+    "errors": {
+      "keyExhausted": "Dein Schlüssel hat kein Guthaben mehr oder sein Budget ist erreicht. Lade ihn bei deinem Anbieter auf oder wähle einen anderen Schlüssel.",
+      "orgKeyExhausted": "Der Schlüssel der Organisation hat kein Guthaben mehr oder sein Budget ist erreicht. Informiere einen Besitzer oder wähle einen anderen Schlüssel.",
+      "platformBudget": "Die enthaltenen Fragen sind nicht verfügbar: Das Monatsbudget von GC Stats ist erreicht. Wähle einen deiner Schlüssel.",
+      "signedOut": "Deine Sitzung ist abgelaufen. Melde dich erneut an.",
+      "notEnabled": "Der Data Explorer ist für dein Konto nicht freigeschaltet.",
+      "sanctioned": "Eine aktive Sanktion auf deinem Konto verhindert, dass du Abfragen ausführst.",
+      "rateLimited": "Zu viele Abfragen. Warte ein paar Minuten, bevor du es erneut versuchst.",
+      "unavailable": "Der Data Explorer ist vorübergehend nicht verfügbar.",
+      "failed": "Diese Abfrage konnte nicht ausgeführt werden.",
+      "reference": "Referenz: {id}",
+      "fields": {
+        "required": "Wähle mindestens eine Kennzahl oder eine Gruppierung.",
+        "invalid": "Dieser Wert ist ungültig.",
+        "unknownMember": "Dieses Feld ist für diese Daten nicht verfügbar.",
+        "tooMany": "Zu viele Werte ausgewählt.",
+        "operator": "Diese Bedingung kann nicht auf dieses Feld angewendet werden.",
+        "valueRequired": "Gib einen Wert ein.",
+        "valueTooLong": "Dieser Wert ist zu lang.",
+        "number": "Gib eine Zahl ein.",
+        "date": "Gib ein gültiges Datum ein.",
+        "dateOrder": "Das Startdatum muss vor dem Enddatum liegen.",
+        "limit": "Gib eine ganze Zahl zwischen 1 und {max} ein.",
+        "scope": "Grenze die Abfrage ein: Filtere nach einer Person, einem Team oder einem Turnier (ist gleich) oder nach einem Zeitraum von höchstens einem Jahr.",
+        "duplicate": "Jedes Feld kann nur einmal sortiert werden."
+      },
+      "quota": "Du hast diesen Monat keine enthaltenen Fragen mehr. Wähle einen deiner Schlüssel oder verknüpfe einen.",
+      "busy": "Der KI Dienst ist ausgelastet. Versuche es in einer Minute erneut.",
+      "keyRejected": "Dein Anbieter hat deinen Schlüssel abgelehnt.",
+      "model": "Die Frage konnte nicht verarbeitet werden. Versuche es erneut.",
+      "unanswerable": "Diese Frage kann mit den verfügbaren Daten nicht beantwortet werden. Formuliere sie um oder nutze den Abfrage Editor.",
+      "unknownName": "Keine Treffer für “{name}”. Prüfe die Schreibweise.",
+      "question": {
+        "required": "Gib eine Frage ein.",
+        "tooLong": "Höchstens {max} Zeichen."
+      },
+      "orgKeyRejected": "Der Anbieter der Organisation hat ihren Schlüssel abgelehnt. Bitten Sie einen Eigentümer, ihn zu prüfen.",
+      "orgQuota": "Diese Organisation hat auf diesem Weg keine Fragen mehr für dich. Wähle einen anderen Schlüssel oder ein anderes Konto.",
+      "payer": "Du kannst dieses Konto nicht mehr verwenden. Lade die Seite neu.",
+      "keyUnavailable": "Du kannst diesen Schlüssel nicht mehr verwenden. Wähle einen anderen."
+    },
+    "members": {
+      "tournament_id": "Turnier",
+      "team_id": "Team",
+      "player_id": "Spieler:in",
+      "opponent_id": "Gegner",
+      "tournament_name": "Turniername",
+      "tournament_region": "Region",
+      "tournament_category": "Kategorie",
+      "stage_name": "Phase",
+      "played_at": "Datum",
+      "patch": "Patch",
+      "map_name": "Map",
+      "player_handle": "Spielername",
+      "player_country_code": "Land",
+      "team_name": "Teamname",
+      "opponent_name": "Name des Gegners",
+      "agent_name": "Agent",
+      "is_forfeit": "Forfeit",
+      "best_of": "Best of",
+      "maps_played": "Gespielte Maps",
+      "maps_won": "Gewonnene Maps",
+      "map_win_rate": "Map Siegquote (%)",
+      "matches_played": "Gespielte Matches",
+      "matches_won": "Gewonnene Matches",
+      "match_win_rate": "Match Siegquote (%)",
+      "rounds_played": "Gespielte Runden",
+      "total_kills": "Kills gesamt",
+      "avg_kills": "Kills pro Map",
+      "max_kills": "Meiste Kills",
+      "total_deaths": "Deaths gesamt",
+      "avg_deaths": "Deaths pro Map",
+      "total_assists": "Assists gesamt",
+      "avg_assists": "Assists pro Map",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "Max. ACS",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "Headshots (%)",
+      "rating": "Rating",
+      "total_first_kills": "First Kills gesamt",
+      "avg_first_kills": "First Kills pro Map",
+      "total_first_deaths": "First Deaths gesamt",
+      "avg_first_deaths": "First Deaths pro Map",
+      "total_trade_kills": "Trade Kills",
+      "total_traded_deaths": "Getradete Deaths",
+      "total_clutches_won": "Gewonnene Clutches",
+      "total_clutches_played": "Gespielte Clutches",
+      "clutch_win_rate": "Clutch Siegquote (%)",
+      "total_multikills_2k": "Runden mit 2K",
+      "total_multikills_3k": "Runden mit 3K",
+      "total_multikills_4k": "Runden mit 4K",
+      "total_aces": "Aces",
+      "total_maps_won": "Gewonnene Maps gesamt",
+      "total_maps_lost": "Verlorene Maps gesamt",
+      "total_rounds_won": "Gewonnene Runden",
+      "total_rounds_lost": "Verlorene Runden",
+      "attack_round_win_rate": "Gewinnquote Angriffsrunden (%)",
+      "defense_round_win_rate": "Gewinnquote Verteidigungsrunden (%)",
+      "rounds": "Runden",
+      "rounds_won": "Gewonnene Runden",
+      "round_win_rate": "Runden Siegquote",
+      "total_damage": "Gesamtschaden",
+      "avg_damage": "Durchschnittlicher Schaden",
+      "total_headshots": "Kopftreffer",
+      "total_bodyshots": "Körpertreffer",
+      "total_legshots": "Beintreffer",
+      "headshot_rate": "Kopftrefferquote",
+      "map_number": "Kartennummer",
+      "victim_agent": "Agent des Opfers",
+      "damage": "Schaden",
+      "headshots": "Kopftreffer in der Runde",
+      "bodyshots": "Körpertreffer in der Runde",
+      "legshots": "Beintreffer in der Runde",
+      "round_number": "Rundennummer",
+      "side": "Seite",
+      "round_won": "Runde gewonnen",
+      "is_pistol": "Pistolenrunde",
+      "buy_type": "Kaufart",
+      "opponent_buy_type": "Kaufart des Gegners",
+      "opening_kill_rate": "Anteil Eröffnungskills",
+      "trade_kill_rate": "Anteil Tradekills",
+      "traded_rate": "Anteil zurückgetradeter Kills",
+      "avg_time_seconds": "Durchschnittliche Killzeit (s)",
+      "avg_distance_meters": "Durchschnittliche Distanz (m)",
+      "max_distance_meters": "Größte Distanz (m)",
+      "killer_country_code": "Land der Schützin",
+      "killer_agent": "Agent der Schützin",
+      "victim_country_code": "Land des Opfers",
+      "weapon": "Waffe",
+      "damage_type": "Schadensart",
+      "is_secondary_fire": "Sekundärfeuer",
+      "assist_count": "Assists beim Kill",
+      "time_seconds": "Zeit in der Runde (s)",
+      "kill_order": "Kill Reihenfolge in der Runde",
+      "killer_kill_number": "Wievielter Kill der Schützin",
+      "is_opening": "Eröffnungskill",
+      "is_trade": "Tradekill",
+      "is_traded": "Zurückgetradet",
+      "is_after_plant": "Nach dem Platzieren",
+      "is_teamkill": "Teamkill",
+      "killer_team_alive": "Lebende im Team der Schützin",
+      "victim_team_alive": "Lebende im Team des Opfers",
+      "distance_meters": "Distanz (m)",
+      "killer_loadout_weapon": "Gekaufte Waffe der Schützin",
+      "victim_loadout_weapon": "Gekaufte Waffe des Opfers",
+      "killer_loadout_value": "Ausrüstungswert der Schützin",
+      "victim_loadout_value": "Ausrüstungswert des Opfers",
+      "win_type": "Art des Rundenendes",
+      "is_overtime": "Verlängerung",
+      "plant_site": "Platzierungsort",
+      "score_before": "Punktestand vor der Runde",
+      "opponent_score_before": "Punktestand des Gegners davor",
+      "score_difference_before": "Punktedifferenz davor",
+      "kills_per_round": "Kills pro Runde",
+      "damage_per_round": "Schaden pro Runde",
+      "survival_rate": "Überlebensquote",
+      "kast_rate": "KAST pro Runde",
+      "total_plants": "Platzierungen",
+      "total_defuses": "Entschärfungen",
+      "total_multikill_rounds": "Multikill Runden",
+      "total_operator_kills": "Operator Kills",
+      "avg_loadout_value": "Durchschnittlicher Ausrüstungswert",
+      "avg_money_spent": "Durchschnittlich ausgegebene Credits",
+      "is_planted": "Spike platziert",
+      "previous_round_won": "Vorherige Runde gewonnen",
+      "got_first_blood": "Team holte First Blood",
+      "max_man_advantage": "Größte Überzahl",
+      "max_man_disadvantage": "Größte Unterzahl",
+      "armor": "Rüstung",
+      "loadout_value": "Ausrüstungswert",
+      "money_spent": "Ausgegebene Credits",
+      "money_remaining": "Verbleibende Credits",
+      "combat_score": "Kampfwertung",
+      "kills": "Kills in der Runde",
+      "deaths": "Tode in der Runde",
+      "assists": "Assists in der Runde",
+      "damage_received": "Erlittener Schaden",
+      "is_first_kill": "Ersten Kill erzielt",
+      "is_first_death": "Zuerst gestorben",
+      "trade_kills": "Tradekills in der Runde",
+      "was_traded": "Tod getradet",
+      "survived": "Überlebt",
+      "has_kast": "KAST Runde",
+      "planted": "Spike selbst platziert",
+      "defused": "Spike selbst entschärft",
+      "clutch_opponents": "Clutch Gegner (1vN)",
+      "clutch_won": "Clutch gewonnen",
+      "first_kill_time_seconds": "Zeit des ersten Kills (s)",
+      "first_kill_weapon": "Waffe des ersten Kills",
+      "death_time_seconds": "Todeszeitpunkt (s)",
+      "death_weapon": "Getötet durch Waffe",
+      "melee_kills": "Messerkills",
+      "ability_kills": "Fähigkeitskills",
+      "ultimate_kills": "Ultimate Kills",
+      "total_fall_deaths": "Tode durch Sturz",
+      "total_ability1_kills": "Kills Fähigkeit 1",
+      "total_ability2_kills": "Kills Fähigkeit 2",
+      "total_grenade_kills": "Granatenkills",
+      "total_ultimate_kills": "Ultimate Kills gesamt",
+      "plant_rate": "Platzierungsquote",
+      "first_blood_rate": "First Blood Quote",
+      "avg_plant_time_seconds": "Durchschnittliche Platzierungszeit (s)",
+      "avg_first_blood_time_seconds": "Durchschnittliche First Blood Zeit (s)",
+      "plant_time_seconds": "Platzierungszeit (s)",
+      "opponent_loadout_value": "Ausrüstungswert des Gegners",
+      "operators": "Operator im Besitz",
+      "opponent_operators": "Operator des Gegners",
+      "first_blood_weapon": "First Blood Waffe",
+      "first_blood_time_seconds": "Zeit des First Blood (s)",
+      "total_vetos": "Veto Schritte",
+      "total_picks": "Picks",
+      "total_bans": "Bans",
+      "veto_type": "Veto Art",
+      "veto_order": "Position im Veto",
+      "picked_side": "Gewählte Seite",
+      "side_picked_by": "Seite gewählt von",
+      "victim_id": "Opfer",
+      "victim_handle": "Opfer",
+      "killer_id": "Schützin",
+      "killer_handle": "Schützin",
+      "first_blood_player_id": "First Blood durch",
+      "first_blood_player_handle": "First Blood durch",
+      "first_death_player_id": "Erster Tod",
+      "first_death_player_handle": "Erster Tod",
+      "planter_id": "Platziert von",
+      "planter_handle": "Platziert von",
+      "defuser_id": "Entschärft von",
+      "defuser_handle": "Entschärft von",
+      "clutcher_id": "Clutch Spielerin",
+      "clutcher_handle": "Clutch Spielerin",
+      "killer_team_id": "Team der Schützin",
+      "killer_team_name": "Team der Schützin",
+      "victim_team_id": "Team des Opfers",
+      "victim_team_name": "Team des Opfers",
+      "operator_kills": "Operator Kills",
+      "outlaw_kills": "Outlaw Kills",
+      "marshal_kills": "Marshal Kills",
+      "vandal_kills": "Vandal Kills",
+      "phantom_kills": "Phantom Kills",
+      "guardian_kills": "Guardian Kills",
+      "bulldog_kills": "Bulldog Kills",
+      "spectre_kills": "Spectre Kills",
+      "stinger_kills": "Stinger Kills",
+      "judge_kills": "Judge Kills",
+      "bucky_kills": "Bucky Kills",
+      "odin_kills": "Odin Kills",
+      "ares_kills": "Ares Kills",
+      "sheriff_kills": "Sheriff Kills",
+      "ghost_kills": "Ghost Kills",
+      "frenzy_kills": "Frenzy Kills",
+      "classic_kills": "Classic Kills",
+      "bandit_kills": "Bandit Kills",
+      "warden_kills": "Warden Kills",
+      "shorty_kills": "Shorty Kills",
+      "total_clutches_1v1_won": "Gewonnene 1v1 Clutches",
+      "total_clutches_1v1_played": "Gespielte 1v1 Clutches",
+      "total_clutches_1v2_won": "Gewonnene 1v2 Clutches",
+      "total_clutches_1v2_played": "Gespielte 1v2 Clutches",
+      "total_clutches_1v3_won": "Gewonnene 1v3 Clutches",
+      "total_clutches_1v3_played": "Gespielte 1v3 Clutches",
+      "total_clutches_1v4_won": "Gewonnene 1v4 Clutches",
+      "total_clutches_1v4_played": "Gespielte 1v4 Clutches",
+      "total_clutches_1v5_won": "Gewonnene 1v5 Clutches",
+      "total_clutches_1v5_played": "Gespielte 1v5 Clutches"
+    },
+    "askTitle": "Stelle eine Frage",
+    "askSubtitle": "Frage in deinen eigenen Worten nach Statistiken der Game Changers und erhalte eine Tabelle und ein Diagramm.",
+    "ask": {
+      "budgetSpent": "Monatsbudget von GC Stats erreicht",
+      "label": "Deine Frage",
+      "placeholder": "Top 10 Spieler:innen nach ACS in EMEA 2026",
+      "submit": "Fragen",
+      "submitting": "Deine Frage wird gelesen...",
+      "examplesTitle": "Beispiele",
+      "example1": "Top 10 Spieler:innen nach ACS in EMEA dieses Jahr",
+      "example2": "Siegquote jedes Teams auf Ascent dieses Jahr",
+      "example3": "Meistgespielte Agenten der letzten 90 Tage",
+      "understoodAs": "Verstanden als",
+      "manageKeys": "Meine Schlüssel verwalten",
+      "remaining": "Noch {remaining} von {share} Fragen in diesem Monat",
+      "orgRemaining": "{name}: Ihnen bleiben {remaining} enthaltene Fragen",
+      "payer": "Abrechnen über",
+      "personal": "Persönlich",
+      "key": "Verwendeter Schlüssel",
+      "included": "Enthaltene Fragen",
+      "orgKeyStatus": "Wird über den Schlüssel der Organisation abgerechnet",
+      "orgKeyRemaining": "Noch {remaining} Fragen für dich mit diesem Schlüssel",
+      "ownKeyStatus": "Wird über deinen Schlüssel abgerechnet"
+    },
+    "keys": {
+      "status": {
+        "rejected": "Schlüssel vom Anbieter abgelehnt",
+        "exhausted": "Guthaben aufgebraucht oder Budget erreicht"
+      },
+      "addEmail": "Mailadresse hinzufügen",
+      "title": "Schlüssel für den Data Explorer",
+      "subtitle": "Verknüpfe deinen eigenen KI Schlüssel, um weiter Fragen zu stellen, wenn dein monatliches Kontingent aufgebraucht ist.",
+      "help": "Dein Schlüssel wird beim Anbieter geprüft, verschlüsselt gespeichert und nie wieder angezeigt. Der Anbieter berechnet dir die Fragen, die damit beantwortet werden.",
+      "platformUsage": "In diesem Monat genutzte inklusive Fragen",
+      "personalUsage": "Fragen über deinen Schlüssel in diesem Monat",
+      "keyLabel": "API Schlüssel",
+      "newKeyLabel": "Neuer API Schlüssel",
+      "link": "Schlüssel verknüpfen",
+      "replace": "Schlüssel ersetzen",
+      "use": "Als Standard festlegen",
+      "inUse": "Standard",
+      "remove": "Entfernen",
+      "removeTitle": "Deinen Schlüssel für {provider} entfernen?",
+      "removeText": "Fragen können ihn dann nicht mehr verwenden.",
+      "cancel": "Abbrechen",
+      "errors": {
+        "email": "Füge deinem Konto eine Mailadresse hinzu, um einen Schlüssel zu verknüpfen. Sie dient für dringende Warnungen zum Schlüssel, zum Beispiel bei einem Leak.",
+        "signedOut": "Deine Sitzung ist abgelaufen. Melde dich erneut an.",
+        "notEnabled": "Der Data Explorer ist für dein Konto nicht freigeschaltet.",
+        "sanctioned": "Eine aktive Sanktion auf deinem Konto verhindert dies.",
+        "rateLimited": "Zu viele Versuche. Warte, bevor du es erneut versuchst.",
+        "failed": "Dein Schlüssel konnte nicht gespeichert werden.",
+        "provider": "Unbekannter Anbieter.",
+        "required": "Gib deinen API Schlüssel ein.",
+        "format": "Das sieht nicht wie ein API Schlüssel aus.",
+        "rejected": "Der Anbieter hat diesen Schlüssel abgelehnt.",
+        "noProduct": "Dieses Konto hat kein Produkt Infomaniak AI Tools.",
+        "unreachable": "Der Anbieter ist nicht erreichbar. Versuche es später erneut.",
+        "notFound": "Dieser Schlüssel existiert nicht mehr."
+      },
+      "orgRemaining": "{name}, verbleibende Fragen",
+      "done": {
+        "save": "Schlüssel gespeichert.",
+        "activate": "Schlüssel wird nun verwendet.",
+        "remove": "Schlüssel entfernt."
+      }
+    },
+    "docs": {
+      "title": "So funktioniert es",
+      "intro": "Der Data Explorer beantwortet Fragen zu den Statistiken von Game Changers mit einer Tabelle und einem Diagramm. Er befindet sich im Early Access.",
+      "askTitle": "Eine Frage stellen",
+      "askText": "Schreib deine Frage in deinen eigenen Worten, in einer beliebigen Sprache, mit höchstens {max} Zeichen. Nenne die Spieler:innen, Teams, Maps, Regionen oder den Zeitraum, die dich interessieren. Ohne diese Angaben werden die letzten 90 Tage verwendet.",
+      "askCheck": "Über jedem Ergebnis zeigt „Verstanden als“, welche Daten und Filter verwendet wurden. Prüfe sie, bevor du dich auf die Zahlen verlässt, und formuliere die Frage um, wenn sie nicht deiner Absicht entsprechen. Der Abfrage-Editor gibt dir volle Kontrolle ohne KI.",
+      "dataTitle": "Verfügbare Daten",
+      "views": {
+        "player_stats": "Individuelle Leistung auf jeder Map: Kills, Tode, Assists, ACS, ADR, KAST, Headshotquote, Rating, First Kills, Clutches, Multikills und Agenten.",
+        "map_results": "Map Ergebnisse der Teams: gewonnene Maps, Siegquote und Runden, im Angriff und in der Verteidigung.",
+        "match_results": "Match Ergebnisse der Teams: gewonnene Matches, Siegquote sowie gewonnene und verlorene Maps.",
+        "team_rounds": "Was ein Team in jeder Runde getan hat: Seite, Kauf, Punktestand, Platzierung, First Blood, Überzahl, Clutch und Rundenende.",
+        "player_rounds": "Was jede Spielerin in jeder Runde getan hat: Kills je Waffe, erster Kill, Überleben, Schaden, Ausrüstung, Clutches, Platzieren und Entschärfen, mit Rundenergebnis.",
+        "kills": "Jeder Kill: wer wen getötet hat, mit welcher Waffe, wann, aus welcher Distanz, wie viele lebten und ob die Runde gewonnen wurde.",
+        "damage": "Schaden zwischen zwei Spielerinnen je Runde, mit Kopf, Körper und Beintreffern.",
+        "vetos": "Picks, Bans und Entscheidungskarten, die gewählte Seite und ob das Team danach Karte und Match gewann."
+      },
+      "dataScope": "Gezählt werden nur abgeschlossene Maps und Matches veröffentlichter Turniere, die noch aktiv sind.",
+      "limitsTitle": "Grenzen",
+      "limitScope": "Eine Abfrage braucht eine Spielerin, ein Team oder ein Turnier, oder einen Zeitraum von höchstens {days} Tagen.",
+      "limitRows": "Ein Ergebnis enthält höchstens {max} Zeilen.",
+      "limitRate": "Fragen: 8 pro Minute und 15 pro Stunde. Abfrage-Editor: 10 pro Minute und 30 pro Stunde.",
+      "limitQuota": "Die von GC Stats bezahlten Fragen werden jeden Monat unter allen Personen mit Zugang aufgeteilt. Der Abfrage-Editor wird nicht mitgezählt.",
+      "keysTitle": "Deinen eigenen Schlüssel verwenden",
+      "keysText": "Wähle bei jeder Frage die enthaltenen Fragen oder deinen verknüpften Schlüssel. Dein Anbieter rechnet direkt mit dir ab.",
+      "keysWarning": "Ein API Schlüssel gewährt Zugriff auf dein Konto beim Anbieter. Erstelle einen Schlüssel nur für GC Stats, lege ein Ausgabenlimit fest, teile ihn nirgendwo sonst und lösche ihn im Zweifelsfall.",
+      "providers": {
+        "infomaniak": "Öffne im Infomaniak Manager dein AI Tools Produkt, erstelle ein API Token mit dem Bereich AI und füge es in deinen Einstellungen ein.",
+        "anthropic": "Öffne in der Anthropic Console die API Schlüssel, erstelle einen Schlüssel und füge ihn in deinen Einstellungen ein.",
+        "openai": "Öffne auf der Plattform von OpenAI die API Schlüssel, erstelle einen Schlüssel und füge ihn in deinen Einstellungen ein."
+      },
+      "helpTitle": "Brauchst du Hilfe?",
+      "helpText": "Melde uns eine falsche Antwort oder einen Fehler auf unserem Discord, zusammen mit der Referenz, die unter der Meldung angezeigt wird."
+    }
   },
   "apiDocs": {
     "title": "API Referenz",

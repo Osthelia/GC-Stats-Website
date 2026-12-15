@@ -1,0 +1,89 @@
+# One row per player per completed map, see packages/db/drizzle (schema "cube").
+cubes:
+  - name: val_player_map_stats
+    sql_table: cube.val_player_map_stats
+    public: false
+
+    dimensions:
+      - { name: id, sql: id, type: number, primary_key: true }
+      - { name: map_id, sql: map_id, type: number }
+      - { name: match_id, sql: match_id, type: number }
+      - { name: tournament_id, sql: tournament_id, type: number }
+      - { name: tournament_name, sql: tournament_name, type: string }
+      - { name: tournament_region, sql: tournament_region, type: string }
+      - { name: tournament_category, sql: tournament_category, type: string }
+      - { name: stage_id, sql: stage_id, type: number }
+      - { name: stage_name, sql: stage_name, type: string }
+      - { name: played_at, sql: played_at, type: time }
+      - { name: patch, sql: patch, type: string }
+      - { name: map_name, sql: map_name, type: string, description: "Valorant map, e.g. Ascent" }
+      - { name: player_id, sql: player_id, type: number }
+      - { name: player_handle, sql: player_handle, type: string, description: "In game name of the player" }
+      - { name: player_country_code, sql: player_country_code, type: string, description: "ISO 3166 alpha 3" }
+      - { name: team_id, sql: team_id, type: number }
+      - { name: team_name, sql: team_name, type: string }
+      - { name: agent_name, sql: agent_name, type: string, description: "Valorant agent, e.g. Jett" }
+
+    measures:
+      - name: maps_played
+        type: count
+      - name: map_win_rate
+        description: "Share of the player's maps that were won, in percent (0 to 100)"
+        sql: "100 * {CUBE}.is_win"
+        type: avg
+      - { name: rounds_played, sql: rounds_played, type: sum }
+      - { name: total_kills, sql: kills, type: sum }
+      - { name: avg_kills, sql: kills, type: avg, description: "Kills per map" }
+      - { name: max_kills, sql: kills, type: max, description: "Most kills on a single map" }
+      - { name: total_deaths, sql: deaths, type: sum }
+      - { name: avg_deaths, sql: deaths, type: avg, description: "Deaths per map" }
+      - { name: total_assists, sql: assists, type: sum }
+      - { name: avg_assists, sql: assists, type: avg, description: "Assists per map" }
+      - name: kd_ratio
+        description: "Total kills divided by total deaths"
+        sql: "SUM({CUBE}.kills)::float8 / NULLIF(SUM({CUBE}.deaths), 0)"
+        type: number
+      - name: kda_ratio
+        description: "Total kills plus assists divided by total deaths"
+        sql: "SUM({CUBE}.kills + {CUBE}.assists)::float8 / NULLIF(SUM({CUBE}.deaths), 0)"
+        type: number
+      - { name: avg_acs, sql: acs, type: avg, description: "Average combat score per map" }
+      - { name: max_acs, sql: acs, type: max, description: "Best combat score on a single map" }
+      - { name: avg_adr, sql: adr, type: avg, description: "Average damage per round, averaged over maps" }
+      - { name: avg_kast_percentage, sql: kast_percentage, type: avg, description: "KAST in percent (0 to 100)" }
+      - { name: avg_headshot_percentage, sql: headshot_percentage, type: avg, description: "Headshot rate in percent (0 to 100)" }
+      - name: rating
+        description: "GCS rating, weighted by rounds, rated maps only"
+        sql: "SUM({CUBE}.rating * {CUBE}.rating_rounds) / NULLIF(SUM({CUBE}.rating_rounds), 0)"
+        type: number
+      - { name: total_first_kills, sql: first_kills, type: sum }
+      - { name: avg_first_kills, sql: first_kills, type: avg, description: "First kills per map" }
+      - { name: total_first_deaths, sql: first_deaths, type: sum }
+      - { name: avg_first_deaths, sql: first_deaths, type: avg, description: "First deaths per map" }
+      - { name: total_trade_kills, sql: trade_kills, type: sum }
+      - { name: total_traded_deaths, sql: traded_deaths, type: sum }
+      - { name: total_clutches_won, sql: clutches_won, type: sum }
+      - { name: total_clutches_played, sql: clutches_played, type: sum }
+      - name: clutch_win_rate
+        description: "Clutches won over clutches played, in percent (0 to 100)"
+        sql: "100.0 * SUM({CUBE}.clutches_won) / NULLIF(SUM({CUBE}.clutches_played), 0)"
+        type: number
+      - { name: total_multikills_2k, sql: multikills_2k, type: sum }
+      - { name: total_multikills_3k, sql: multikills_3k, type: sum }
+      - { name: total_multikills_4k, sql: multikills_4k, type: sum }
+      - { name: total_aces, sql: multikills_5k, type: sum, description: "Rounds with 5 kills" }
+      - { name: total_fall_deaths, sql: fall_deaths, type: sum }
+      - { name: total_ability1_kills, sql: ability1_kills, type: sum }
+      - { name: total_ability2_kills, sql: ability2_kills, type: sum }
+      - { name: total_grenade_kills, sql: grenade_kills, type: sum }
+      - { name: total_ultimate_kills, sql: ultimate_kills, type: sum }
+      - { name: total_clutches_1v1_won, sql: clutches_1v1_won, type: sum }
+      - { name: total_clutches_1v1_played, sql: clutches_1v1_played, type: sum }
+      - { name: total_clutches_1v2_won, sql: clutches_1v2_won, type: sum }
+      - { name: total_clutches_1v2_played, sql: clutches_1v2_played, type: sum }
+      - { name: total_clutches_1v3_won, sql: clutches_1v3_won, type: sum }
+      - { name: total_clutches_1v3_played, sql: clutches_1v3_played, type: sum }
+      - { name: total_clutches_1v4_won, sql: clutches_1v4_won, type: sum }
+      - { name: total_clutches_1v4_played, sql: clutches_1v4_played, type: sum }
+      - { name: total_clutches_1v5_won, sql: clutches_1v5_won, type: sum }
+      - { name: total_clutches_1v5_played, sql: clutches_1v5_played, type: sum }

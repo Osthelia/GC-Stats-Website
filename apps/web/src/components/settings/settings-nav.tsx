@@ -7,21 +7,26 @@
  */
 
 import { getTranslations } from "next-intl/server";
-import { Bell, FilePen, Gavel, KeyRound, Link2, ShieldCheck, UserRound, type LucideIcon } from "lucide-react";
+import { Bell, Database, FilePen, Gavel, KeyRound, Link2, ShieldCheck, UserRound, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { getExplorerAccess } from "@/lib/data-explorer/access";
 import { cn } from "@/lib/utils";
 
-const TABS = ["profile", "account", "connections", "api", "notifications", "sanctions", "change-requests"] as const;
+const TABS = ["profile", "account", "connections", "api", "data-explorer", "notifications", "sanctions", "change-requests"] as const;
 
 export type SettingsTab = (typeof TABS)[number];
 
 export async function SettingsNav({ active }: { active: SettingsTab }) {
   const t = await getTranslations("accountSettings");
+  const tExplorer = await getTranslations("dataExplorer");
+  // Early access: the tab only shows to those who have it.
+  const tabs = active === "data-explorer" || (await getExplorerAccess()).ok ? TABS : TABS.filter((tab) => tab !== "data-explorer");
   const hrefs: Record<(typeof TABS)[number], string> = {
     profile: "/settings/profile",
     account: "/settings/account",
     connections: "/settings/connections",
     api: "/settings/api",
+    "data-explorer": "/settings/data-explorer",
     notifications: "/settings/notifications",
     sanctions: "/settings/sanctions",
     "change-requests": "/settings/change-requests",
@@ -31,6 +36,7 @@ export async function SettingsNav({ active }: { active: SettingsTab }) {
     account: t("navLabel"),
     connections: t("connectionsNavLabel"),
     api: t("publicApi.navLabel"),
+    "data-explorer": tExplorer("title"),
     notifications: t("notificationsNavLabel"),
     sanctions: t("sanctions.navLabel"),
     "change-requests": t("changeRequestsNavLabel"),
@@ -41,6 +47,7 @@ export async function SettingsNav({ active }: { active: SettingsTab }) {
     account: ShieldCheck,
     connections: Link2,
     api: KeyRound,
+    "data-explorer": Database,
     notifications: Bell,
     sanctions: Gavel,
     "change-requests": FilePen,
@@ -49,7 +56,7 @@ export async function SettingsNav({ active }: { active: SettingsTab }) {
   // A side column on wide screens, a scrolling row below that.
   return (
     <nav className="-mx-1 flex gap-1 overflow-x-auto px-1 lg:sticky lg:top-[90px] lg:flex-col lg:overflow-visible">
-      {TABS.map((tab) => {
+      {tabs.map((tab) => {
         const on = tab === active;
         const Icon = icons[tab];
         return (

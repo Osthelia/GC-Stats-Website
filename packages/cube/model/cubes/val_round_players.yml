@@ -1,0 +1,186 @@
+# See packages/db/drizzle (schema "cube").
+cubes:
+  - name: val_round_players
+    sql_table: cube.val_round_players
+    public: false
+
+    dimensions:
+      - { name: id, sql: id, type: number, primary_key: true }
+      - { name: map_id, sql: map_id, type: number }
+      - { name: match_id, sql: match_id, type: number }
+      - { name: tournament_id, sql: tournament_id, type: number }
+      - { name: tournament_name, sql: tournament_name, type: string }
+      - { name: tournament_region, sql: tournament_region, type: string }
+      - { name: tournament_category, sql: tournament_category, type: string }
+      - { name: stage_id, sql: stage_id, type: number }
+      - { name: stage_name, sql: stage_name, type: string }
+      - { name: played_at, sql: played_at, type: time }
+      - { name: patch, sql: patch, type: string }
+      - { name: best_of, sql: best_of, type: number }
+      - { name: map_name, sql: map_name, type: string, description: "Valorant map, e.g. Ascent" }
+      - { name: map_number, sql: map_number, type: number, description: "Position of the map in the series, from 1" }
+      - { name: player_id, sql: player_id, type: number }
+      - { name: player_handle, sql: player_handle, type: string }
+      - { name: player_country_code, sql: player_country_code, type: string }
+      - { name: team_id, sql: team_id, type: number }
+      - { name: team_name, sql: team_name, type: string }
+      - { name: opponent_id, sql: opponent_id, type: number }
+      - { name: opponent_name, sql: opponent_name, type: string }
+      - { name: agent_name, sql: agent_name, type: string, description: "Valorant agent, e.g. Jett" }
+      - { name: round_number, sql: round_number, type: number, description: "1 to 24, above for overtime" }
+      - { name: side, sql: side, type: string, description: "attack or defense" }
+      - { name: round_won, sql: round_won, type: boolean }
+      - { name: win_type, sql: win_type, type: string, description: "elimination, defuse, detonate or time" }
+      - { name: is_pistol, sql: is_pistol, type: boolean }
+      - { name: is_overtime, sql: is_overtime, type: boolean }
+      - { name: plant_site, sql: plant_site, type: string, description: "A, B or C" }
+      - { name: is_planted, sql: is_planted, type: boolean }
+      - { name: score_before, sql: score_before, type: number, description: "Rounds won by the team before this round" }
+      - { name: opponent_score_before, sql: opponent_score_before, type: number, description: "Rounds won by the opponent before this round" }
+      - { name: score_difference_before, sql: score_difference_before, type: number, description: "score_before minus opponent_score_before" }
+      - { name: previous_round_won, sql: previous_round_won, type: boolean, description: "Whether the team won the previous round" }
+      - { name: buy_type, sql: buy_type, type: string, description: "Buy of the team: pistol, eco, force or full" }
+      - { name: opponent_buy_type, sql: opponent_buy_type, type: string, description: "Buy of the opponent: pistol, eco, force or full" }
+      - { name: got_first_blood, sql: got_first_blood, type: boolean, description: "Whether the team got the first kill of the round" }
+      - { name: max_man_advantage, sql: max_man_advantage, type: number, description: "Largest number of players up reached in the round, 0 to 5" }
+      - { name: max_man_disadvantage, sql: max_man_disadvantage, type: number, description: "Largest number of players down reached in the round, 0 to 5" }
+      - { name: weapon, sql: weapon, type: string, description: "Weapon the player held in the round, e.g. Operator" }
+      - { name: armor, sql: armor, type: string }
+      - { name: loadout_value, sql: loadout_value, type: number, description: "Value of the equipment in credits" }
+      - { name: money_spent, sql: money_spent, type: number, description: "Credits spent in the round" }
+      - { name: money_remaining, sql: money_remaining, type: number }
+      - { name: combat_score, sql: combat_score, type: number }
+      - { name: kills, sql: kills, type: number, description: "Kills of the player in the round" }
+      - { name: deaths, sql: deaths, type: number, description: "1 when the player died in the round" }
+      - { name: assists, sql: assists, type: number }
+      - { name: damage, sql: damage, type: number }
+      - { name: damage_received, sql: damage_received, type: number }
+      - { name: headshots, sql: headshots, type: number }
+      - { name: bodyshots, sql: bodyshots, type: number }
+      - { name: legshots, sql: legshots, type: number }
+      - { name: is_first_kill, sql: is_first_kill, type: boolean }
+      - { name: is_first_death, sql: is_first_death, type: boolean }
+      - { name: trade_kills, sql: trade_kills, type: number }
+      - { name: was_traded, sql: was_traded, type: boolean }
+      - { name: survived, sql: survived, type: boolean }
+      - { name: has_kast, sql: has_kast, type: boolean }
+      - { name: planted, sql: planted, type: boolean }
+      - { name: defused, sql: defused, type: boolean }
+      - { name: clutch_opponents, sql: clutch_opponents, type: number, description: "Opponents alive when the player was left alone, 1 to 5, empty without a clutch" }
+      - { name: clutch_won, sql: clutch_won, type: boolean }
+      - { name: first_kill_time_seconds, sql: first_kill_time_seconds, type: number }
+      - { name: first_kill_weapon, sql: first_kill_weapon, type: string, description: "Weapon of the player's first kill of the round" }
+      - { name: death_time_seconds, sql: death_time_seconds, type: number }
+      - { name: death_weapon, sql: death_weapon, type: string, description: "Weapon that killed the player" }
+      - { name: operator_kills, sql: operator_kills, type: number, description: "Kills of the player in the round with the Operator" }
+      - { name: outlaw_kills, sql: outlaw_kills, type: number, description: "Kills of the player in the round with the Outlaw" }
+      - { name: marshal_kills, sql: marshal_kills, type: number, description: "Kills of the player in the round with the Marshal" }
+      - { name: vandal_kills, sql: vandal_kills, type: number, description: "Kills of the player in the round with the Vandal" }
+      - { name: phantom_kills, sql: phantom_kills, type: number, description: "Kills of the player in the round with the Phantom" }
+      - { name: guardian_kills, sql: guardian_kills, type: number, description: "Kills of the player in the round with the Guardian" }
+      - { name: bulldog_kills, sql: bulldog_kills, type: number, description: "Kills of the player in the round with the Bulldog" }
+      - { name: spectre_kills, sql: spectre_kills, type: number, description: "Kills of the player in the round with the Spectre" }
+      - { name: stinger_kills, sql: stinger_kills, type: number, description: "Kills of the player in the round with the Stinger" }
+      - { name: judge_kills, sql: judge_kills, type: number, description: "Kills of the player in the round with the Judge" }
+      - { name: bucky_kills, sql: bucky_kills, type: number, description: "Kills of the player in the round with the Bucky" }
+      - { name: odin_kills, sql: odin_kills, type: number, description: "Kills of the player in the round with the Odin" }
+      - { name: ares_kills, sql: ares_kills, type: number, description: "Kills of the player in the round with the Ares" }
+      - { name: sheriff_kills, sql: sheriff_kills, type: number, description: "Kills of the player in the round with the Sheriff" }
+      - { name: ghost_kills, sql: ghost_kills, type: number, description: "Kills of the player in the round with the Ghost" }
+      - { name: frenzy_kills, sql: frenzy_kills, type: number, description: "Kills of the player in the round with the Frenzy" }
+      - { name: classic_kills, sql: classic_kills, type: number, description: "Kills of the player in the round with the Classic" }
+      - { name: bandit_kills, sql: bandit_kills, type: number, description: "Kills of the player in the round with the Bandit" }
+      - { name: warden_kills, sql: warden_kills, type: number, description: "Kills of the player in the round with the Warden" }
+      - { name: shorty_kills, sql: shorty_kills, type: number, description: "Kills of the player in the round with the Shorty" }
+      - { name: melee_kills, sql: melee_kills, type: number, description: "Kills of the player in the round with the knife" }
+      - { name: ability_kills, sql: ability_kills, type: number, description: "Kills of the player in the round with an ability" }
+      - { name: ultimate_kills, sql: ultimate_kills, type: number, description: "Kills of the player in the round with an ultimate" }
+
+    measures:
+      - name: rounds
+        type: count_distinct
+        sql: "{CUBE}.team_round_id"
+        description: "Distinct team rounds matching the filters. Show it next to any round rate."
+      - name: rounds_won
+        type: count_distinct
+        sql: "{CUBE}.team_round_id"
+        description: "Matching rounds that were won"
+        filters:
+          - sql: "{CUBE}.is_win = 1"
+      - name: round_win_rate
+        type: number
+        sql: "100.0 * COUNT(DISTINCT {CUBE}.team_round_id) FILTER (WHERE {CUBE}.is_win = 1) / NULLIF(COUNT(DISTINCT {CUBE}.team_round_id), 0)"
+        description: "Matching rounds won over matching rounds, in percent (0 to 100)"
+      - name: maps_played
+        type: count_distinct
+        sql: "{CUBE}.map_id"
+      - name: total_kills
+        type: sum
+        sql: "{CUBE}.kills"
+      - name: kills_per_round
+        type: avg
+        sql: "{CUBE}.kills"
+      - name: total_deaths
+        type: sum
+        sql: "{CUBE}.deaths"
+      - name: total_assists
+        type: sum
+        sql: "{CUBE}.assists"
+      - name: kd_ratio
+        type: number
+        sql: "SUM({CUBE}.kills)::float8 / NULLIF(SUM({CUBE}.deaths), 0)"
+        description: "Total kills divided by total deaths"
+      - name: damage_per_round
+        type: avg
+        sql: "{CUBE}.damage"
+      - name: headshot_rate
+        type: number
+        sql: "100.0 * SUM({CUBE}.headshots) / NULLIF(SUM({CUBE}.headshots + {CUBE}.bodyshots + {CUBE}.legshots), 0)"
+        description: "Headshots over all hits, in percent (0 to 100)"
+      - name: survival_rate
+        type: avg
+        sql: "CASE WHEN {CUBE}.survived THEN 100.0 ELSE 0 END"
+        description: "Share of rounds survived, in percent (0 to 100)"
+      - name: kast_rate
+        type: avg
+        sql: "CASE WHEN {CUBE}.has_kast THEN 100.0 ELSE 0 END"
+        description: "KAST, in percent (0 to 100)"
+      - name: total_first_kills
+        type: sum
+        sql: "{CUBE}.is_first_kill::int"
+      - name: total_first_deaths
+        type: sum
+        sql: "{CUBE}.is_first_death::int"
+      - name: total_trade_kills
+        type: sum
+        sql: "{CUBE}.trade_kills"
+      - name: total_plants
+        type: sum
+        sql: "{CUBE}.planted::int"
+      - name: total_defuses
+        type: sum
+        sql: "{CUBE}.defused::int"
+      - name: total_clutches_played
+        type: sum
+        sql: "({CUBE}.clutch_opponents IS NOT NULL)::int"
+      - name: total_clutches_won
+        type: sum
+        sql: "COALESCE({CUBE}.clutch_won, false)::int"
+      - name: clutch_win_rate
+        type: number
+        sql: "100.0 * SUM(COALESCE({CUBE}.clutch_won, false)::int)::float8 / NULLIF(COUNT({CUBE}.clutch_opponents), 0)"
+        description: "Clutches won over clutches played, in percent (0 to 100)"
+      - name: total_multikill_rounds
+        type: sum
+        sql: "({CUBE}.kills >= 2)::int"
+        description: "Rounds with 2 kills or more"
+      - name: total_operator_kills
+        type: sum
+        sql: "{CUBE}.operator_kills"
+      - name: avg_loadout_value
+        type: avg
+        sql: "{CUBE}.loadout_value"
+        description: "Player equipment value per round"
+      - name: avg_money_spent
+        type: avg
+        sql: "{CUBE}.money_spent"

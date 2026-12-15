@@ -11,11 +11,13 @@
 
 "use server";
 
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq, ne, sum } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { organizations, PERMISSIONS, ALL_ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
 import { logActivity, diffChanges } from "@/lib/activity-log";
+import { MAX_REQUESTS } from "@/lib/data-explorer/org-rules";
+import { platformCredentials, platformMonthlyTotal } from "@/lib/data-explorer/quota";
 import {
   validateOrganizationGames,
   validateOrganizationProfileInput,
@@ -321,4 +323,56 @@ export async function updateOrganizationAccessRoles(organizationId: number, acce
 export async function removeOrganizationAccess(organizationId: number, accessId: number): Promise<AccessActionResult> {
   const actor = await requireActorPermission(PERMISSIONS.organizationsManageAccess);
   return removeOrganizationAccessEntry(organizationId, accessId, true, false, actor.userId);
+}
+
+export type UpdateOrgDataExplorerResult = { ok: true } | { ok: false; error: "notFound" | "required" | "invalid" | "budget"; available?: number };
+
+/** Grants or removes the Data Explorer of an organization, with its monthly questions on the platform key (0 means its own keys only). */
+export async function updateOrganizationDataExplorer(
+  organizationId: number,
+  input: { enabled: boolean; monthlyQuota: number | null },
+): Promise<UpdateOrgDataExplorerResult> {
+  const { userId: actorUserId } = await requireActorPermission(PERMISSIONS.organizationsManageAccess);
+
+  const [existing] = await db
+    .select({ dataExplorerEnabled: organizations.dataExplorerEnabled, dataExplorerMonthlyQuota: organizations.dataExplorerMonthlyQuota })
+    .from(organizations)
+    .where(eq(organizations.id, organizationId))
+    .limit(1);
+  if (!existing) return { ok: false, error: "notFound" };
+
+  const enabled = input?.enabled === true;
+  const quota = enabled ? input.monthlyQuota : existing.dataExplorerMonthlyQuota;
+  if (quota === null || quota === undefined) return { ok: false, error: "required" };
+  if (!Number.isInteger(quota) || quota < 0 || quota > MAX_REQUESTS) return { ok: false, error: "invalid" };
+
+  // The quotas of the organizations are taken from the platform budget, they cannot exceed it.
+  if (enabled && quota > 0 && platformCredentials()) {
+    const [others] = await db
+      .select({ value: sum(organizations.dataExplorerMonthlyQuota) })
+      .from(organizations)
+      .where(and(eq(organizations.dataExplorerEnabled, true), ne(organizations.id, organizationId)));
+    const available = Math.max(platformMonthlyTotal() - Number(others?.value ?? 0), 0);
+    if (quota > available) return { ok: false, error: "budget", available };
+  }
+
+  const values = { dataExplorerEnabled: enabled, dataExplorerMonthlyQuota: quota };
+  await db.transaction(async (tx) => {
+    await tx.update(organizations).set(values).where(eq(organizations.id, organizationId));
+    const changes = diffChanges(existing, values);
+    if (Object.keys(changes).length > 0) {
+      await logActivity(
+        {
+          subject: "organization",
+          subjectId: organizationId,
+          event: "updated",
+          description: `Updated Data Explorer access of organization #${organizationId}`,
+          actorUserId,
+          changes,
+        },
+        tx,
+      );
+    }
+  });
+  return { ok: true };
 }

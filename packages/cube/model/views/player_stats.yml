@@ -1,0 +1,13 @@
+views:
+  - name: player_stats
+    description: >
+      Individual performance of players, one row per player per map: kills,
+      deaths, assists, ACS, ADR, KAST, headshot rate, rating, first kills,
+      clutches, multikills, agents played and the player's map win rate. Use it
+      for any question about a player, or about a team's individual numbers.
+      For a team's win rate, use map_results or match_results instead.
+    cubes:
+      - join_path: val_player_map_stats
+        includes: "*"
+        excludes:
+          - id

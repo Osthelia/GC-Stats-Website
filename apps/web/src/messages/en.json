@@ -1225,15 +1225,26 @@
           },
           "security": {
             "label": "Security",
-            "items": ["Two-factor authentication (secret and recovery codes, encrypted)", "Passkeys, only the public key is kept"]
+            "items": [
+              "Two-factor authentication (secret and recovery codes, encrypted)",
+              "Passkeys, only the public key is kept"
+            ]
           },
           "linked": {
             "label": "Linked accounts",
-            "items": ["Discord, Twitch or Twitter/X ID", "Username and avatar on that platform", "Sign-in tokens, only used to sign you in"]
+            "items": [
+              "Discord, Twitch or Twitter/X ID",
+              "Username and avatar on that platform",
+              "Sign-in tokens, only used to sign you in"
+            ]
           },
           "developers": {
             "label": "Developers",
-            "items": ["API keys", "OAuth applications and the authorizations you granted", "API call history"]
+            "items": [
+              "API keys",
+              "OAuth applications and the authorizations you granted",
+              "API call history"
+            ]
           }
         },
         "source": "You, when signing up and in your settings. Linked accounts are sent by the platform when you link them.",
@@ -1245,7 +1256,11 @@
         "groups": {
           "loginLog": {
             "label": "Login history",
-            "items": ["Logins, failed logins and security changes", "Date", "IP address"]
+            "items": [
+              "Logins, failed logins and security changes",
+              "Date",
+              "IP address"
+            ]
           },
           "accessLogs": {
             "label": "Access logs",
@@ -1268,11 +1283,18 @@
         "groups": {
           "requests": {
             "label": "Your requests",
-            "items": ["Edit suggestions and their discussion with the team", "Reports you send"]
+            "items": [
+              "Edit suggestions and their discussion with the team",
+              "Reports you send"
+            ]
           },
           "moderation": {
             "label": "Moderation",
-            "items": ["Warnings and sanctions, with their reason", "Messages flagged by our automatic filter", "History of moderation actions"]
+            "items": [
+              "Warnings and sanctions, with their reason",
+              "Messages flagged by our automatic filter",
+              "History of moderation actions"
+            ]
           }
         },
         "source": "Your requests and reports, and the decisions of our moderation team.",
@@ -1284,15 +1306,28 @@
         "groups": {
           "identity": {
             "label": "Identity",
-            "items": ["Handle and former handles", "First and last name", "Country", "Pronouns", "Date of birth", "Bio and socials"]
+            "items": [
+              "Handle and former handles",
+              "First and last name",
+              "Country",
+              "Pronouns",
+              "Date of birth",
+              "Bio and socials"
+            ]
           },
           "career": {
             "label": "Career",
-            "items": ["Teams and roles", "Tournaments and matches played", "Organizations and production credits"]
+            "items": [
+              "Teams and roles",
+              "Tournaments and matches played",
+              "Organizations and production credits"
+            ]
           },
           "hidden": {
             "label": "Never shown",
-            "items": ["Riot accounts, only used to link match statistics to the right profile"]
+            "items": [
+              "Riot accounts, only used to link match statistics to the right profile"
+            ]
           }
         },
         "source": "The person themselves or their organization, our team from public sources (Liquipedia, official announcements), or the community through a suggestion approved by our team. Riot accounts come from the official Riot Games API or Leaguepedia, or are entered by our team.",
@@ -1304,7 +1339,13 @@
         "groups": {
           "stats": {
             "label": "For each Valorant match played",
-            "items": ["Agents played", "Kills, deaths and assists", "Damage", "Economy and loadout", "Positions on the map"]
+            "items": [
+              "Agents played",
+              "Kills, deaths and assists",
+              "Damage",
+              "Economy and loadout",
+              "Positions on the map"
+            ]
           },
           "league": {
             "label": "For each League of Legends game played",
@@ -1327,7 +1368,11 @@
         "groups": {
           "content": {
             "label": "What you post",
-            "items": ["Forum messages", "Reactions", "Pick'em predictions and groups"]
+            "items": [
+              "Forum messages",
+              "Reactions",
+              "Pick'em predictions and groups"
+            ]
           }
         },
         "source": "You.",
@@ -1813,7 +1858,8 @@
     "privacy": "Privacy",
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord bot",
-    "productResources": "Resources"
+    "productResources": "Resources",
+    "productDataExplorer": "Data Explorer"
   },
   "forum": {
     "overview": {
@@ -1983,6 +2029,27 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "Infomaniak spend this month",
+      "title": "Data Explorer",
+      "subtitle": "Usage this month and latest errors. Access is granted on a user's page.",
+      "enabledUsers": "Users with access",
+      "platformRequests": "Included questions",
+      "personalRequests": "Questions on own keys",
+      "errorsLastWeek": "Errors in the last 7 days",
+      "tabUsers": "Users",
+      "tabErrors": "Errors",
+      "searchUsers": "Search a username",
+      "searchErrors": "Search a reference or a username",
+      "columnUser": "User",
+      "columnAccess": "Access",
+      "columnDate": "Date",
+      "columnError": "Error",
+      "accessGranted": "Granted",
+      "accessRemoved": "Removed",
+      "payload": "Request",
+      "empty": "Nothing to show."
+    },
     "timezone": {
       "changed": "Admin timezone set to {timezone}."
     },
@@ -2009,6 +2076,7 @@
       "selectEmpty": "No result."
     },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "Dashboard",
       "groupContent": "Content",
       "organizations": "Organizations",
@@ -2077,6 +2145,19 @@
       "causerSystem": "System"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "Early access to questions and the query builder. The monthly platform budget is split between everyone who has it.",
+        "statusGranted": "Access granted",
+        "statusNotGranted": "No access",
+        "grantButton": "Grant access",
+        "revokeButton": "Remove access",
+        "grantSuccess": "Access granted.",
+        "revokeSuccess": "Access removed.",
+        "error": {
+          "notFound": "This user no longer exists."
+        }
+      },
       "title": "Users",
       "subtitle": "Manage accounts and role assignments.",
       "searchPlaceholder": "Search by username or email…",
@@ -2419,7 +2500,22 @@
       "filterKindLabel": "Organization type",
       "filterKindAll": "All organizations",
       "filterKindStandalone": "Standard organizations",
-      "filterKindTeam": "Team organizations"
+      "filterKindTeam": "Team organizations",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "Grant this organization access",
+        "quota": "Included questions per month",
+        "quotaHint": "Taken from the platform budget. With 0, the organization can only use its own keys.",
+        "save": "Save",
+        "saved": "Data Explorer access saved.",
+        "errors": {
+          "notFound": "This organization no longer exists.",
+          "required": "Enter a number of questions.",
+          "invalid": "Enter a whole number between 0 and 1000000.",
+          "budget": "Only {available} questions remain in the platform budget.",
+          "failed": "The access could not be saved."
+        }
+      }
     },
     "teams": {
       "title": "Teams",
@@ -6406,7 +6502,8 @@
       "logs": "Logs",
       "webhooks": "Webhooks",
       "discordSpace": "Discord bot",
-      "discordServers": "My servers"
+      "discordServers": "My servers",
+      "dataExplorer": "Data Explorer"
     },
     "switcher": {
       "selectOrganization": "Select an organization",
@@ -7833,6 +7930,94 @@
       "summaryTitle": "Selection ({count})",
       "summaryEmpty": "Nothing selected yet.",
       "removeTarget": "Remove {name}"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "Who can ask questions in the name of your organization, and how many.",
+      "quotaUsed": "Included questions used this month",
+      "keyUsed": "Questions on your keys this month",
+      "linkedKeys": "Linked keys",
+      "keysTitle": "Organization keys",
+      "keysHint": "Authorized members can choose them for their questions. Each key is stored encrypted and never shown again.",
+      "usageTitle": "Usage this month",
+      "usageEmpty": "No question asked this month.",
+      "usageRow": "{platform} included, {orgKey} on your keys",
+      "rulesTitle": "Access and quotas",
+      "rulesHint": "The default applies to every member. The rules of their roles replace it, and a rule on a member replaces both. With several roles, the most generous one applies. Owners always have access.",
+      "rulesEmpty": "No rule yet, only owners have access.",
+      "addTitle": "Add a rule",
+      "editTitle": "Edit the rule of {name}",
+      "save": "Save",
+      "saved": "Rule saved.",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "remove": "Remove",
+      "removed": "Rule removed.",
+      "removeTitle": "Remove this rule?",
+      "removeText": "{name} will lose what this rule allows.",
+      "columnTarget": "Who",
+      "targetType": "Applies to",
+      "targetDefault": "Default (all members)",
+      "targetRole": "Role",
+      "targetUser": "Member",
+      "userPlaceholder": "Choose a member",
+      "userSearch": "Search a member",
+      "userNoResults": "No member found",
+      "limits": "Limits",
+      "limitsHint": "Every limit must be respected. Without any limit, only the organization quota applies. A percentage is a share of the included monthly questions.",
+      "unlimited": "No limit",
+      "value": "Value",
+      "unit": "Unit",
+      "period": "Period",
+      "addLimit": "Add a limit",
+      "removeLimit": "Remove this limit",
+      "units": {
+        "requests": "Questions",
+        "percent": "% of the quota"
+      },
+      "periods": {
+        "day": "Per day",
+        "week": "Per week",
+        "month": "Per month",
+        "year": "Per year"
+      },
+      "summary": {
+        "requests": "{value} questions, {period}",
+        "percent": "{value}% of the quota, {period}"
+      },
+      "errors": {
+        "required": "Choose a role or a member.",
+        "notMember": "This account has no access to the organization.",
+        "role": "This role does not exist in the organization.",
+        "duplicate": "A rule already exists for this choice.",
+        "notFound": "This rule no longer exists.",
+        "notEnabled": "The Data Explorer is not open to your organization.",
+        "failed": "The rule could not be saved."
+      },
+      "limitErrors": {
+        "invalid": "This limit is not valid.",
+        "value": "Enter a whole number of at least 1.",
+        "percent": "A percentage cannot exceed 100.",
+        "percentPeriod": "A percentage applies per month only.",
+        "duplicate": "This limit is already set for this period.",
+        "tooMany": "Too many limits."
+      },
+      "blocks": {
+        "label": "Forbid a member from using this key",
+        "forbid": "Forbid",
+        "empty": "Every authorized member can use it.",
+        "allow": "Allow {name} again",
+        "forbidden": "Member forbidden from this key.",
+        "allowed": "Member allowed again.",
+        "errors": {
+          "required": "Choose a member.",
+          "notMember": "This account has no access to the organization.",
+          "duplicate": "This member is already forbidden from this key.",
+          "notFound": "This key or this restriction no longer exists.",
+          "notEnabled": "The Data Explorer is not open to your organization.",
+          "failed": "The change could not be saved."
+        }
+      }
     }
   },
   "globalSearch": {
@@ -9090,6 +9275,466 @@
     "third": "Third place",
     "single": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place",
     "range": "{from}-{to, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "Query builder",
+    "builderSubtitle": "Build your own tables and charts from Game Changers match data.",
+    "access": {
+      "login": "Log in",
+      "signedOut": {
+        "title": "Log in to continue",
+        "text": "The Data Explorer is in early access and needs an account."
+      },
+      "notEnabled": {
+        "title": "Early access",
+        "text": "The Data Explorer is not open to your account yet."
+      },
+      "sanctioned": {
+        "title": "Access suspended",
+        "text": "An active sanction on your account prevents you from running queries."
+      }
+    },
+    "views": {
+      "player_stats": "Player stats",
+      "map_results": "Map results",
+      "match_results": "Match results",
+      "team_rounds": "Team rounds",
+      "player_rounds": "Player rounds",
+      "kills": "Kills",
+      "damage": "Damage",
+      "vetos": "Map vetoes"
+    },
+    "form": {
+      "view": "Data",
+      "measures": "Measures",
+      "dimensions": "Group by",
+      "granularity": "Date precision",
+      "filters": "Filters",
+      "scopeHelp": "Filter on a player, a team or a tournament (equals), or on a date range of one year at most.",
+      "addFilter": "Add a filter",
+      "removeFilter": "Remove this filter",
+      "value": "Value",
+      "chooseValue": "Choose a value",
+      "from": "From",
+      "to": "To",
+      "sortBy": "Sort by",
+      "sortDefault": "First measure",
+      "descending": "Descending",
+      "ascending": "Ascending",
+      "limit": "Row limit",
+      "run": "Run query",
+      "running": "Running...",
+      "searchField": "Search a field",
+      "addSort": "Add a sort",
+      "removeSort": "Remove this sort"
+    },
+    "pickers": {
+      "player": "Choose a player",
+      "team": "Choose a team",
+      "tournament": "Choose a tournament",
+      "search": "Search...",
+      "noResults": "No results"
+    },
+    "operators": {
+      "equals": "equals",
+      "notEquals": "is not",
+      "contains": "contains",
+      "notContains": "does not contain",
+      "gt": "greater than",
+      "gte": "at least",
+      "lt": "less than",
+      "lte": "at most",
+      "set": "has a value",
+      "notSet": "is empty",
+      "inDateRange": "between"
+    },
+    "granularity": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year"
+    },
+    "boolean": {
+      "true": "Yes",
+      "false": "No"
+    },
+    "results": {
+      "loading": "Running your query...",
+      "empty": "No data matches this query.",
+      "rowCount": "{count, plural, one {# row} other {# rows}}",
+      "truncated": "First {count} rows. Raise the row limit or add filters to see the rest.",
+      "chartTitle": "{measure} (first {count} rows)"
+    },
+    "errors": {
+      "keyExhausted": "Your key has no credit left or has reached its budget. Top it up with your provider or choose another key.",
+      "orgKeyExhausted": "The organization's key has no credit left or has reached its budget. Tell an owner or choose another key.",
+      "platformBudget": "Included questions are unavailable: the monthly budget of GC Stats is reached. Choose one of your keys.",
+      "signedOut": "Your session has ended. Log in again.",
+      "notEnabled": "The Data Explorer is not open to your account.",
+      "sanctioned": "An active sanction on your account prevents you from running queries.",
+      "rateLimited": "Too many queries. Wait a few minutes before trying again.",
+      "unavailable": "The Data Explorer is temporarily unavailable.",
+      "failed": "This query could not be run.",
+      "reference": "Reference: {id}",
+      "fields": {
+        "required": "Choose at least one measure or one grouping.",
+        "invalid": "This value is not valid.",
+        "unknownMember": "This field is not available for this data.",
+        "tooMany": "Too many values selected.",
+        "operator": "This condition does not apply to this field.",
+        "valueRequired": "Enter a value.",
+        "valueTooLong": "This value is too long.",
+        "number": "Enter a number.",
+        "date": "Enter a valid date.",
+        "dateOrder": "The start date must be before the end date.",
+        "limit": "Enter a whole number between 1 and {max}.",
+        "scope": "Narrow the query: filter on a player, a team or a tournament (equals), or on a date range of one year at most.",
+        "duplicate": "Each field can be sorted only once."
+      },
+      "quota": "You have no included question left this month. Choose one of your keys or link one.",
+      "busy": "The AI service is busy. Try again in a minute.",
+      "keyRejected": "Your provider refused your key.",
+      "model": "The question could not be processed. Try again.",
+      "unanswerable": "This question cannot be answered with the available data. Try rephrasing it or use the query builder.",
+      "unknownName": "Nothing matches “{name}”. Check the spelling.",
+      "question": {
+        "required": "Enter a question.",
+        "tooLong": "Use {max} characters at most."
+      },
+      "orgKeyRejected": "The organization's provider refused its key. Ask an owner to check it.",
+      "orgQuota": "This organization has no question left for you this way. Choose another key or account.",
+      "payer": "You can no longer use this account. Reload the page.",
+      "keyUnavailable": "You can no longer use this key. Choose another one."
+    },
+    "members": {
+      "tournament_id": "Tournament",
+      "team_id": "Team",
+      "player_id": "Player",
+      "opponent_id": "Opponent",
+      "tournament_name": "Tournament name",
+      "tournament_region": "Region",
+      "tournament_category": "Category",
+      "stage_name": "Stage",
+      "played_at": "Date",
+      "patch": "Patch",
+      "map_name": "Map",
+      "player_handle": "Player name",
+      "player_country_code": "Country",
+      "team_name": "Team name",
+      "opponent_name": "Opponent name",
+      "agent_name": "Agent",
+      "is_forfeit": "Forfeit",
+      "best_of": "Best of",
+      "maps_played": "Maps played",
+      "maps_won": "Maps won",
+      "map_win_rate": "Map win rate (%)",
+      "matches_played": "Matches played",
+      "matches_won": "Matches won",
+      "match_win_rate": "Match win rate (%)",
+      "rounds_played": "Rounds played",
+      "total_kills": "Total kills",
+      "avg_kills": "Kills per map",
+      "max_kills": "Max kills",
+      "total_deaths": "Total deaths",
+      "avg_deaths": "Deaths per map",
+      "total_assists": "Total assists",
+      "avg_assists": "Assists per map",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "Max ACS",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "Headshots (%)",
+      "rating": "Rating",
+      "total_first_kills": "Total first kills",
+      "avg_first_kills": "First kills per map",
+      "total_first_deaths": "Total first deaths",
+      "avg_first_deaths": "First deaths per map",
+      "total_trade_kills": "Trade kills",
+      "total_traded_deaths": "Traded deaths",
+      "total_clutches_won": "Clutches won",
+      "total_clutches_played": "Clutches played",
+      "clutch_win_rate": "Clutch win rate (%)",
+      "total_multikills_2k": "2K rounds",
+      "total_multikills_3k": "3K rounds",
+      "total_multikills_4k": "4K rounds",
+      "total_aces": "Aces",
+      "total_maps_won": "Total maps won",
+      "total_maps_lost": "Total maps lost",
+      "total_rounds_won": "Rounds won",
+      "total_rounds_lost": "Rounds lost",
+      "attack_round_win_rate": "Attack round win rate (%)",
+      "defense_round_win_rate": "Defense round win rate (%)",
+      "rounds": "Rounds",
+      "rounds_won": "Rounds won",
+      "round_win_rate": "Round win rate",
+      "total_damage": "Total damage",
+      "avg_damage": "Average damage",
+      "total_headshots": "Headshots",
+      "total_bodyshots": "Bodyshots",
+      "total_legshots": "Legshots",
+      "headshot_rate": "Headshot rate",
+      "map_number": "Map number",
+      "victim_agent": "Victim agent",
+      "damage": "Damage",
+      "headshots": "Headshots in the round",
+      "bodyshots": "Bodyshots in the round",
+      "legshots": "Legshots in the round",
+      "round_number": "Round number",
+      "side": "Side",
+      "round_won": "Round won",
+      "is_pistol": "Pistol round",
+      "buy_type": "Buy type",
+      "opponent_buy_type": "Opponent buy type",
+      "opening_kill_rate": "Opening kill share",
+      "trade_kill_rate": "Trade kill share",
+      "traded_rate": "Traded back share",
+      "avg_time_seconds": "Average kill time (s)",
+      "avg_distance_meters": "Average distance (m)",
+      "max_distance_meters": "Longest distance (m)",
+      "killer_country_code": "Killer country",
+      "killer_agent": "Killer agent",
+      "victim_country_code": "Victim country",
+      "weapon": "Weapon",
+      "damage_type": "Damage type",
+      "is_secondary_fire": "Secondary fire",
+      "assist_count": "Assists on the kill",
+      "time_seconds": "Time in the round (s)",
+      "kill_order": "Kill order in the round",
+      "killer_kill_number": "Killer's kill number",
+      "is_opening": "Opening kill",
+      "is_trade": "Trade kill",
+      "is_traded": "Traded back",
+      "is_after_plant": "After the plant",
+      "is_teamkill": "Team kill",
+      "killer_team_alive": "Players alive, killer team",
+      "victim_team_alive": "Players alive, victim team",
+      "distance_meters": "Distance (m)",
+      "killer_loadout_weapon": "Killer's bought weapon",
+      "victim_loadout_weapon": "Victim's bought weapon",
+      "killer_loadout_value": "Killer's loadout value",
+      "victim_loadout_value": "Victim's loadout value",
+      "win_type": "Way the round ended",
+      "is_overtime": "Overtime",
+      "plant_site": "Plant site",
+      "score_before": "Score before the round",
+      "opponent_score_before": "Opponent score before",
+      "score_difference_before": "Score gap before",
+      "kills_per_round": "Kills per round",
+      "damage_per_round": "Damage per round",
+      "survival_rate": "Survival rate",
+      "kast_rate": "KAST per round",
+      "total_plants": "Plants",
+      "total_defuses": "Defuses",
+      "total_multikill_rounds": "Multikill rounds",
+      "total_operator_kills": "Operator kills",
+      "avg_loadout_value": "Average loadout value",
+      "avg_money_spent": "Average credits spent",
+      "is_planted": "Spike planted",
+      "previous_round_won": "Previous round won",
+      "got_first_blood": "Team got first blood",
+      "max_man_advantage": "Largest player advantage",
+      "max_man_disadvantage": "Largest player disadvantage",
+      "armor": "Armor",
+      "loadout_value": "Loadout value",
+      "money_spent": "Credits spent",
+      "money_remaining": "Credits left",
+      "combat_score": "Combat score",
+      "kills": "Kills in the round",
+      "deaths": "Deaths in the round",
+      "assists": "Assists in the round",
+      "damage_received": "Damage received",
+      "is_first_kill": "Got the first kill",
+      "is_first_death": "Died first",
+      "trade_kills": "Trade kills in the round",
+      "was_traded": "Death traded",
+      "survived": "Survived",
+      "has_kast": "KAST round",
+      "planted": "Planted the spike",
+      "defused": "Defused the spike",
+      "clutch_opponents": "Clutch opponents (1vN)",
+      "clutch_won": "Clutch won",
+      "first_kill_time_seconds": "Time of first kill (s)",
+      "first_kill_weapon": "Weapon of first kill",
+      "death_time_seconds": "Time of death (s)",
+      "death_weapon": "Killed by weapon",
+      "melee_kills": "Knife kills",
+      "ability_kills": "Ability kills",
+      "ultimate_kills": "Ultimate kills",
+      "total_fall_deaths": "Fall deaths",
+      "total_ability1_kills": "Ability 1 kills",
+      "total_ability2_kills": "Ability 2 kills",
+      "total_grenade_kills": "Grenade kills",
+      "total_ultimate_kills": "Total ultimate kills",
+      "plant_rate": "Plant rate",
+      "first_blood_rate": "First blood rate",
+      "avg_plant_time_seconds": "Average plant time (s)",
+      "avg_first_blood_time_seconds": "Average first blood time (s)",
+      "plant_time_seconds": "Plant time (s)",
+      "opponent_loadout_value": "Opponent loadout value",
+      "operators": "Operators held",
+      "opponent_operators": "Opponent Operators",
+      "first_blood_weapon": "First blood weapon",
+      "first_blood_time_seconds": "First blood time (s)",
+      "total_vetos": "Veto steps",
+      "total_picks": "Picks",
+      "total_bans": "Bans",
+      "veto_type": "Veto type",
+      "veto_order": "Veto position",
+      "picked_side": "Chosen side",
+      "side_picked_by": "Side chosen by",
+      "victim_id": "Victim",
+      "victim_handle": "Victim",
+      "killer_id": "Killer",
+      "killer_handle": "Killer",
+      "first_blood_player_id": "First blood by",
+      "first_blood_player_handle": "First blood by",
+      "first_death_player_id": "First death",
+      "first_death_player_handle": "First death",
+      "planter_id": "Planter",
+      "planter_handle": "Planter",
+      "defuser_id": "Defuser",
+      "defuser_handle": "Defuser",
+      "clutcher_id": "Clutch player",
+      "clutcher_handle": "Clutch player",
+      "killer_team_id": "Killer team",
+      "killer_team_name": "Killer team",
+      "victim_team_id": "Victim team",
+      "victim_team_name": "Victim team",
+      "operator_kills": "Operator kills",
+      "outlaw_kills": "Outlaw kills",
+      "marshal_kills": "Marshal kills",
+      "vandal_kills": "Vandal kills",
+      "phantom_kills": "Phantom kills",
+      "guardian_kills": "Guardian kills",
+      "bulldog_kills": "Bulldog kills",
+      "spectre_kills": "Spectre kills",
+      "stinger_kills": "Stinger kills",
+      "judge_kills": "Judge kills",
+      "bucky_kills": "Bucky kills",
+      "odin_kills": "Odin kills",
+      "ares_kills": "Ares kills",
+      "sheriff_kills": "Sheriff kills",
+      "ghost_kills": "Ghost kills",
+      "frenzy_kills": "Frenzy kills",
+      "classic_kills": "Classic kills",
+      "bandit_kills": "Bandit kills",
+      "warden_kills": "Warden kills",
+      "shorty_kills": "Shorty kills",
+      "total_clutches_1v1_won": "1v1 clutches won",
+      "total_clutches_1v1_played": "1v1 clutches played",
+      "total_clutches_1v2_won": "1v2 clutches won",
+      "total_clutches_1v2_played": "1v2 clutches played",
+      "total_clutches_1v3_won": "1v3 clutches won",
+      "total_clutches_1v3_played": "1v3 clutches played",
+      "total_clutches_1v4_won": "1v4 clutches won",
+      "total_clutches_1v4_played": "1v4 clutches played",
+      "total_clutches_1v5_won": "1v5 clutches won",
+      "total_clutches_1v5_played": "1v5 clutches played"
+    },
+    "askTitle": "Ask a question",
+    "askSubtitle": "Ask about Game Changers statistics in your own words and get a table and a chart.",
+    "ask": {
+      "budgetSpent": "Monthly budget of GC Stats reached",
+      "label": "Your question",
+      "placeholder": "Top 10 players by ACS in EMEA in 2026",
+      "submit": "Ask",
+      "submitting": "Reading your question...",
+      "examplesTitle": "Examples",
+      "example1": "Top 10 players by ACS in EMEA this year",
+      "example2": "Win rate of each team on Ascent this year",
+      "example3": "Most played agents in the last 90 days",
+      "understoodAs": "Understood as",
+      "manageKeys": "Manage my keys",
+      "remaining": "{remaining} of {share} questions left this month",
+      "orgRemaining": "{name}: {remaining} included questions left for you",
+      "payer": "Charge to",
+      "personal": "Personal",
+      "key": "Key used",
+      "included": "Included questions",
+      "orgKeyStatus": "Billed to the organization's key",
+      "orgKeyRemaining": "{remaining} questions left for you on this key",
+      "ownKeyStatus": "Billed to your key"
+    },
+    "keys": {
+      "status": {
+        "rejected": "Key rejected by the provider",
+        "exhausted": "No credit left or budget reached"
+      },
+      "addEmail": "Add an email address",
+      "title": "Data Explorer keys",
+      "subtitle": "Link your own AI key to keep asking questions once your monthly share is used up.",
+      "help": "Your key is checked with its provider, stored encrypted and never shown again. The provider bills you for the questions it answers.",
+      "platformUsage": "Included questions used this month",
+      "personalUsage": "Questions on your key this month",
+      "keyLabel": "API key",
+      "newKeyLabel": "New API key",
+      "link": "Link key",
+      "replace": "Replace key",
+      "use": "Make default",
+      "inUse": "Default",
+      "remove": "Remove",
+      "removeTitle": "Remove your {provider} key?",
+      "removeText": "Questions will no longer be able to use it.",
+      "cancel": "Cancel",
+      "errors": {
+        "email": "Add an email address to your account to link a key. It is used for critical alerts about the key, a leak for instance.",
+        "signedOut": "Your session has ended. Log in again.",
+        "notEnabled": "The Data Explorer is not open to your account.",
+        "sanctioned": "An active sanction on your account prevents this.",
+        "rateLimited": "Too many attempts. Wait before trying again.",
+        "failed": "Your key could not be saved.",
+        "provider": "Unknown provider.",
+        "required": "Enter your API key.",
+        "format": "This does not look like an API key.",
+        "rejected": "The provider refused this key.",
+        "noProduct": "This account has no Infomaniak AI Tools product.",
+        "unreachable": "The provider could not be reached. Try again later.",
+        "notFound": "This key no longer exists."
+      },
+      "orgRemaining": "{name}, questions left",
+      "done": {
+        "save": "Key saved.",
+        "activate": "Key now in use.",
+        "remove": "Key removed."
+      }
+    },
+    "docs": {
+      "title": "How it works",
+      "intro": "The Data Explorer answers questions about Game Changers statistics with a table and a chart. It is in early access.",
+      "askTitle": "Asking a question",
+      "askText": "Write your question in your own words, in any language, up to {max} characters. Name the players, teams, maps, regions or period you care about. Without any, the last 90 days are used.",
+      "askCheck": "Above each result, “Understood as” shows the data and filters that were used. Check them before relying on the numbers, and rephrase if they are not what you meant. The query builder gives you full control without AI.",
+      "dataTitle": "Available data",
+      "views": {
+        "player_stats": "Individual performance on each map: kills, deaths, assists, ACS, ADR, KAST, headshot rate, rating, first kills, clutches, multikills and agents.",
+        "map_results": "Map results of teams: maps won, win rate and rounds, on attack and on defense.",
+        "match_results": "Match results of teams: matches won, win rate and maps won and lost.",
+        "team_rounds": "What a team did in each round: side, buy, score, plant, first blood, man advantage, clutch and how the round ended.",
+        "player_rounds": "What each player did in each round: kills by weapon, first kill, survival, damage, equipment, clutches, plants and defuses, with the result of the round.",
+        "kills": "Every kill: who killed whom, with which weapon, when, from how far, players alive at that moment and whether the round was won.",
+        "damage": "Damage between two players in each round, with headshots, bodyshots and legshots.",
+        "vetos": "Map picks, bans and deciders, the side chosen and whether the team then won the map and the match."
+      },
+      "dataScope": "Only completed maps and matches of published tournaments that are still active are counted.",
+      "limitsTitle": "Limits",
+      "limitScope": "A query needs a player, a team or a tournament, or a period of {days} days at most.",
+      "limitRows": "A result holds {max} rows at most.",
+      "limitRate": "Questions: 8 per minute and 15 per hour. Query builder: 10 per minute and 30 per hour.",
+      "limitQuota": "The questions paid by GC Stats are split each month between everyone with access. The query builder is not counted.",
+      "keysTitle": "Using your own key",
+      "keysText": "Pick the included questions or the key you linked for each question. Your provider bills you directly.",
+      "keysWarning": "An API key gives access to your account at the provider. Create a key only for GC Stats, set a spending limit, never share it anywhere else and delete it if in doubt.",
+      "providers": {
+        "infomaniak": "In the Infomaniak Manager, open your AI Tools product, create an API token with the AI scope and paste it in your settings.",
+        "anthropic": "In the Anthropic Console, open API keys, create a key and paste it in your settings.",
+        "openai": "On the OpenAI platform, open API keys, create a key and paste it in your settings."
+      },
+      "helpTitle": "Need help?",
+      "helpText": "Tell us about a wrong answer or an error on our Discord, with the reference shown under the message."
+    }
   },
   "apiDocs": {
     "title": "API reference",

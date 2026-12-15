@@ -52,6 +52,7 @@ export type DashboardOrgSummary = {
   permissions: string[];
   isGlobalAdminOverride: boolean;
   isTeamLinked: boolean;
+  hasDataExplorer: boolean;
   logoUrl: string | null;
   darkLogoUrl: string | null;
 };
@@ -85,7 +86,8 @@ export function DashboardSidebar({ organizations, isAuthorAdmin = false }: { org
     !!activeOrg &&
     (!item.ownerOnly || activeOrg.isOwner) &&
     (!item.permission || activeOrg.permissions.includes(item.permission)) &&
-    !(item.hiddenForTeamLinked && activeOrg.isTeamLinked);
+    !(item.hiddenForTeamLinked && activeOrg.isTeamLinked) &&
+    (!item.requiresDataExplorer || activeOrg.hasDataExplorer);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   const visibleGroups = activeOrg

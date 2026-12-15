@@ -1,0 +1,9 @@
+views:
+  - name: damage
+    description: >
+      Damage dealt between two players, one row per attacker and victim per round, with headshots, bodyshots and legshots. Use it for who damages whom.
+    cubes:
+      - join_path: val_damages
+        includes: "*"
+        excludes:
+          - id

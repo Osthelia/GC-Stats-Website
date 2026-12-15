@@ -1225,7 +1225,10 @@
           },
           "security": {
             "label": "Seguridad",
-            "items": ["Doble autenticación (secreto y códigos de recuperación, cifrados)", "Llaves de acceso (passkeys), solo se guarda la clave pública"]
+            "items": [
+              "Doble autenticación (secreto y códigos de recuperación, cifrados)",
+              "Llaves de acceso (passkeys), solo se guarda la clave pública"
+            ]
           },
           "linked": {
             "label": "Cuentas vinculadas",
@@ -1237,7 +1240,11 @@
           },
           "developers": {
             "label": "Desarrolladores",
-            "items": ["Claves API", "Aplicaciones OAuth y autorizaciones que concediste", "Historial de llamadas a la API"]
+            "items": [
+              "Claves API",
+              "Aplicaciones OAuth y autorizaciones que concediste",
+              "Historial de llamadas a la API"
+            ]
           }
         },
         "source": "Tú, al registrarte y en tus ajustes. Las cuentas vinculadas las envía la plataforma cuando las vinculas.",
@@ -1249,7 +1256,11 @@
         "groups": {
           "loginLog": {
             "label": "Historial de inicio de sesión",
-            "items": ["Inicios de sesión, intentos fallidos y cambios de seguridad", "Fecha", "Dirección IP"]
+            "items": [
+              "Inicios de sesión, intentos fallidos y cambios de seguridad",
+              "Fecha",
+              "Dirección IP"
+            ]
           },
           "accessLogs": {
             "label": "Registros de acceso",
@@ -1272,11 +1283,18 @@
         "groups": {
           "requests": {
             "label": "Tus solicitudes",
-            "items": ["Propuestas de modificación y sus conversaciones con el equipo", "Reportes que envías"]
+            "items": [
+              "Propuestas de modificación y sus conversaciones con el equipo",
+              "Reportes que envías"
+            ]
           },
           "moderation": {
             "label": "Moderación",
-            "items": ["Advertencias y sanciones, con su motivo", "Mensajes detectados por nuestro filtro automático", "Historial de acciones de moderación"]
+            "items": [
+              "Advertencias y sanciones, con su motivo",
+              "Mensajes detectados por nuestro filtro automático",
+              "Historial de acciones de moderación"
+            ]
           }
         },
         "source": "Tus solicitudes y reportes, y las decisiones de nuestro equipo de moderación.",
@@ -1288,15 +1306,28 @@
         "groups": {
           "identity": {
             "label": "Identidad",
-            "items": ["Alias y alias anteriores", "Nombre y apellido", "País", "Pronombres", "Fecha de nacimiento", "Biografía y redes sociales"]
+            "items": [
+              "Alias y alias anteriores",
+              "Nombre y apellido",
+              "País",
+              "Pronombres",
+              "Fecha de nacimiento",
+              "Biografía y redes sociales"
+            ]
           },
           "career": {
             "label": "Carrera",
-            "items": ["Equipos y roles", "Torneos y partidos jugados", "Organizaciones y créditos de producción"]
+            "items": [
+              "Equipos y roles",
+              "Torneos y partidos jugados",
+              "Organizaciones y créditos de producción"
+            ]
           },
           "hidden": {
             "label": "Nunca se muestra",
-            "items": ["Cuentas de Riot, usadas solo para vincular las estadísticas de partida al perfil correcto"]
+            "items": [
+              "Cuentas de Riot, usadas solo para vincular las estadísticas de partida al perfil correcto"
+            ]
           }
         },
         "source": "La propia persona o su organización, nuestro equipo a partir de fuentes públicas (Liquipedia, anuncios oficiales), o la comunidad mediante una propuesta validada por nuestro equipo. Las cuentas de Riot vienen de la API oficial de Riot Games o de Leaguepedia, o las introduce nuestro equipo.",
@@ -1308,7 +1339,13 @@
         "groups": {
           "stats": {
             "label": "Por cada partido de Valorant jugado",
-            "items": ["Agentes jugados", "Asesinatos, muertes y asistencias", "Daño", "Economía y equipamiento", "Posiciones en el mapa"]
+            "items": [
+              "Agentes jugados",
+              "Asesinatos, muertes y asistencias",
+              "Daño",
+              "Economía y equipamiento",
+              "Posiciones en el mapa"
+            ]
           },
           "league": {
             "label": "Por cada partida de League of Legends jugada",
@@ -1331,7 +1368,11 @@
         "groups": {
           "content": {
             "label": "Lo que publicas",
-            "items": ["Mensajes del foro", "Reacciones", "Predicciones y grupos de Pick'em"]
+            "items": [
+              "Mensajes del foro",
+              "Reacciones",
+              "Predicciones y grupos de Pick'em"
+            ]
           }
         },
         "source": "Tú.",
@@ -1817,7 +1858,8 @@
     "privacy": "Privacidad",
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot de Discord",
-    "productResources": "Recursos"
+    "productResources": "Recursos",
+    "productDataExplorer": "Data Explorer"
   },
   "forum": {
     "overview": {
@@ -1987,6 +2029,27 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "Gasto en Infomaniak este mes",
+      "title": "Data Explorer",
+      "subtitle": "Uso de este mes y últimos errores. El acceso se concede desde la página de un usuario.",
+      "enabledUsers": "Usuarios con acceso",
+      "platformRequests": "Preguntas incluidas",
+      "personalRequests": "Preguntas con claves propias",
+      "errorsLastWeek": "Errores en los últimos 7 días",
+      "tabUsers": "Usuarios",
+      "tabErrors": "Errores",
+      "searchUsers": "Buscar un nombre de usuario",
+      "searchErrors": "Buscar una referencia o un nombre de usuario",
+      "columnUser": "Usuario",
+      "columnAccess": "Acceso",
+      "columnDate": "Fecha",
+      "columnError": "Error",
+      "accessGranted": "Concedido",
+      "accessRemoved": "Retirado",
+      "payload": "Solicitud",
+      "empty": "Nada que mostrar."
+    },
     "timezone": {
       "changed": "Zona horaria de administración establecida en {timezone}."
     },
@@ -2013,6 +2076,7 @@
       "selectEmpty": "Sin resultados."
     },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "Panel de control",
       "groupContent": "Contenido",
       "organizations": "Organizaciones",
@@ -2081,6 +2145,19 @@
       "causerSystem": "Sistema"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "Acceso anticipado a las preguntas y al constructor de consultas. El presupuesto mensual de la plataforma se reparte entre todas las personas que lo tienen.",
+        "statusGranted": "Acceso concedido",
+        "statusNotGranted": "Sin acceso",
+        "grantButton": "Conceder acceso",
+        "revokeButton": "Retirar acceso",
+        "grantSuccess": "Acceso concedido.",
+        "revokeSuccess": "Acceso retirado.",
+        "error": {
+          "notFound": "Este usuario ya no existe."
+        }
+      },
       "title": "Usuarios",
       "subtitle": "Gestiona las cuentas y la asignación de roles.",
       "searchPlaceholder": "Buscar por nombre de usuario o correo…",
@@ -2423,7 +2500,22 @@
       "filterKindLabel": "Tipo de organización",
       "filterKindAll": "Todas las organizaciones",
       "filterKindStandalone": "Organizaciones clásicas",
-      "filterKindTeam": "Organizaciones de equipo"
+      "filterKindTeam": "Organizaciones de equipo",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "Conceder acceso a esta organización",
+        "quota": "Preguntas incluidas al mes",
+        "quotaHint": "Se toman del presupuesto de la plataforma. Con 0, la organización solo puede usar sus propias claves.",
+        "save": "Guardar",
+        "saved": "Acceso a Data Explorer guardado.",
+        "errors": {
+          "notFound": "Esta organización ya no existe.",
+          "required": "Introduce un número de preguntas.",
+          "invalid": "Introduce un número entero entre 0 y 1000000.",
+          "budget": "Solo quedan {available} preguntas en el presupuesto de la plataforma.",
+          "failed": "No se pudo guardar el acceso."
+        }
+      }
     },
     "teams": {
       "title": "Equipos",
@@ -6410,7 +6502,8 @@
       "logs": "Registros",
       "webhooks": "Webhooks",
       "discordSpace": "Bot de Discord",
-      "discordServers": "Mis servidores"
+      "discordServers": "Mis servidores",
+      "dataExplorer": "Data Explorer"
     },
     "switcher": {
       "selectOrganization": "Selecciona una organización",
@@ -7837,6 +7930,94 @@
       "summaryTitle": "Selección ({count})",
       "summaryEmpty": "Nada seleccionado todavía.",
       "removeTarget": "Quitar {name}"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "Quién puede hacer preguntas en nombre de tu organización, y cuántas.",
+      "quotaUsed": "Preguntas incluidas usadas este mes",
+      "keyUsed": "Preguntas con tus claves este mes",
+      "linkedKeys": "Claves vinculadas",
+      "keysTitle": "Claves de la organización",
+      "keysHint": "Los miembros autorizados pueden elegirlas para sus preguntas. Cada clave se guarda cifrada y no se vuelve a mostrar.",
+      "usageTitle": "Uso de este mes",
+      "usageEmpty": "Ninguna pregunta este mes.",
+      "usageRow": "{platform} incluidas, {orgKey} con tus claves",
+      "rulesTitle": "Acceso y cuotas",
+      "rulesHint": "La regla por defecto se aplica a todos los miembros. Las reglas de sus roles la sustituyen, y una regla sobre un miembro sustituye a ambas. Con varios roles se aplica la más generosa. Los propietarios siempre tienen acceso.",
+      "rulesEmpty": "Sin reglas, solo los propietarios tienen acceso.",
+      "addTitle": "Añadir una regla",
+      "editTitle": "Editar la regla de {name}",
+      "save": "Guardar",
+      "saved": "Regla guardada.",
+      "cancel": "Cancelar",
+      "edit": "Editar",
+      "remove": "Eliminar",
+      "removed": "Regla eliminada.",
+      "removeTitle": "¿Eliminar esta regla?",
+      "removeText": "{name} perderá lo que permite esta regla.",
+      "columnTarget": "Quién",
+      "targetType": "Se aplica a",
+      "targetDefault": "Por defecto (todos los miembros)",
+      "targetRole": "Rol",
+      "targetUser": "Miembro",
+      "userPlaceholder": "Elegir un miembro",
+      "userSearch": "Buscar un miembro",
+      "userNoResults": "No se encontró ningún miembro",
+      "limits": "Límites",
+      "limitsHint": "Se deben respetar todos los límites. Sin límites solo se aplica la cuota de la organización. Un porcentaje es una parte de las preguntas incluidas del mes.",
+      "unlimited": "Sin límite",
+      "value": "Valor",
+      "unit": "Unidad",
+      "period": "Periodo",
+      "addLimit": "Añadir un límite",
+      "removeLimit": "Quitar este límite",
+      "units": {
+        "requests": "Preguntas",
+        "percent": "% de la cuota"
+      },
+      "periods": {
+        "day": "Por día",
+        "week": "Por semana",
+        "month": "Por mes",
+        "year": "Por año"
+      },
+      "summary": {
+        "requests": "{value} preguntas, {period}",
+        "percent": "{value}% de la cuota, {period}"
+      },
+      "errors": {
+        "required": "Elige un rol o un miembro.",
+        "notMember": "Esta cuenta no tiene acceso a la organización.",
+        "role": "Este rol no existe en la organización.",
+        "duplicate": "Ya existe una regla para esta elección.",
+        "notFound": "Esta regla ya no existe.",
+        "notEnabled": "Data Explorer no está abierto para tu organización.",
+        "failed": "No se pudo guardar la regla."
+      },
+      "limitErrors": {
+        "invalid": "Este límite no es válido.",
+        "value": "Introduce un número entero de al menos 1.",
+        "percent": "Un porcentaje no puede superar 100.",
+        "percentPeriod": "Un porcentaje solo se aplica por mes.",
+        "duplicate": "Este límite ya está definido para este periodo.",
+        "tooMany": "Demasiados límites."
+      },
+      "blocks": {
+        "label": "Prohibir esta clave a un miembro",
+        "forbid": "Prohibir",
+        "empty": "Todos los miembros autorizados pueden usarla.",
+        "allow": "Volver a autorizar a {name}",
+        "forbidden": "Clave prohibida a este miembro.",
+        "allowed": "Miembro autorizado de nuevo.",
+        "errors": {
+          "required": "Elige un miembro.",
+          "notMember": "Esta cuenta no tiene acceso a la organización.",
+          "duplicate": "Este miembro ya tiene prohibida esta clave.",
+          "notFound": "Esta clave o esta prohibición ya no existe.",
+          "notEnabled": "El Data Explorer no está abierto a tu organización.",
+          "failed": "No se pudo guardar el cambio."
+        }
+      }
     }
   },
   "globalSearch": {
@@ -9094,6 +9275,466 @@
     "third": "Tercer puesto",
     "single": "{rank}.º puesto",
     "range": "{from}.º-{to}.º puesto"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "Constructor de consultas",
+    "builderSubtitle": "Crea tus propias tablas y gráficos a partir de los datos de partidos de Game Changers.",
+    "access": {
+      "login": "Iniciar sesión",
+      "signedOut": {
+        "title": "Inicia sesión para continuar",
+        "text": "El Data Explorer está en acceso anticipado y requiere una cuenta."
+      },
+      "notEnabled": {
+        "title": "Acceso anticipado",
+        "text": "El Data Explorer aún no está disponible para tu cuenta."
+      },
+      "sanctioned": {
+        "title": "Acceso suspendido",
+        "text": "Una sanción activa en tu cuenta te impide ejecutar consultas."
+      }
+    },
+    "views": {
+      "player_stats": "Estadísticas de jugadores",
+      "map_results": "Resultados de mapas",
+      "match_results": "Resultados de partidos",
+      "team_rounds": "Rondas de equipos",
+      "player_rounds": "Rondas de jugadoras",
+      "kills": "Bajas",
+      "damage": "Daño",
+      "vetos": "Vetos de mapas"
+    },
+    "form": {
+      "view": "Datos",
+      "measures": "Medidas",
+      "dimensions": "Agrupar por",
+      "granularity": "Precisión de la fecha",
+      "filters": "Filtros",
+      "scopeHelp": "Filtra por un jugador, un equipo o un torneo (igual a), o por un intervalo de fechas de un año como máximo.",
+      "addFilter": "Añadir un filtro",
+      "removeFilter": "Quitar este filtro",
+      "value": "Valor",
+      "chooseValue": "Elige un valor",
+      "from": "Desde",
+      "to": "Hasta",
+      "sortBy": "Ordenar por",
+      "sortDefault": "Primera medida",
+      "descending": "Descendente",
+      "ascending": "Ascendente",
+      "limit": "Límite de filas",
+      "run": "Ejecutar consulta",
+      "running": "Ejecutando...",
+      "searchField": "Buscar un campo",
+      "addSort": "Añadir un orden",
+      "removeSort": "Quitar este orden"
+    },
+    "pickers": {
+      "player": "Elige un jugador",
+      "team": "Elige un equipo",
+      "tournament": "Elige un torneo",
+      "search": "Buscar...",
+      "noResults": "Sin resultados"
+    },
+    "operators": {
+      "equals": "es igual a",
+      "notEquals": "es distinto de",
+      "contains": "contiene",
+      "notContains": "no contiene",
+      "gt": "mayor que",
+      "gte": "al menos",
+      "lt": "menor que",
+      "lte": "como máximo",
+      "set": "tiene un valor",
+      "notSet": "está vacío",
+      "inDateRange": "entre"
+    },
+    "granularity": {
+      "day": "Día",
+      "week": "Semana",
+      "month": "Mes",
+      "year": "Año"
+    },
+    "boolean": {
+      "true": "Sí",
+      "false": "No"
+    },
+    "results": {
+      "loading": "Ejecutando tu consulta...",
+      "empty": "Ningún dato coincide con esta consulta.",
+      "rowCount": "{count, plural, one {# fila} other {# filas}}",
+      "truncated": "Primeras {count} filas. Aumenta el límite de filas o añade filtros para ver el resto.",
+      "chartTitle": "{measure} (primeras {count} filas)"
+    },
+    "errors": {
+      "keyExhausted": "Tu clave no tiene crédito o ha alcanzado su presupuesto máximo. Recárgala con tu proveedor o elige otra clave.",
+      "orgKeyExhausted": "La clave de la organización no tiene crédito o ha alcanzado su presupuesto máximo. Avisa a un propietario o elige otra clave.",
+      "platformBudget": "Las preguntas incluidas no están disponibles: se ha alcanzado el presupuesto mensual de GC Stats. Elige una de tus claves.",
+      "signedOut": "Tu sesión ha finalizado. Vuelve a iniciar sesión.",
+      "notEnabled": "El Data Explorer no está disponible para tu cuenta.",
+      "sanctioned": "Una sanción activa en tu cuenta te impide ejecutar consultas.",
+      "rateLimited": "Demasiadas consultas. Espera unos minutos antes de volver a intentarlo.",
+      "unavailable": "El Data Explorer no está disponible temporalmente.",
+      "failed": "No se ha podido ejecutar esta consulta.",
+      "reference": "Referencia: {id}",
+      "fields": {
+        "required": "Elige al menos una medida o una agrupación.",
+        "invalid": "Este valor no es válido.",
+        "unknownMember": "Este campo no está disponible para estos datos.",
+        "tooMany": "Demasiados valores seleccionados.",
+        "operator": "Esta condición no se aplica a este campo.",
+        "valueRequired": "Introduce un valor.",
+        "valueTooLong": "Este valor es demasiado largo.",
+        "number": "Introduce un número.",
+        "date": "Introduce una fecha válida.",
+        "dateOrder": "La fecha de inicio debe ser anterior a la fecha de fin.",
+        "limit": "Introduce un número entero entre 1 y {max}.",
+        "scope": "Acota la consulta: filtra por un jugador, un equipo o un torneo (igual a), o por un intervalo de fechas de un año como máximo.",
+        "duplicate": "Cada campo solo se puede ordenar una vez."
+      },
+      "quota": "No te quedan preguntas incluidas este mes. Elige una de tus claves o vincula una.",
+      "busy": "El servicio de IA está ocupado. Inténtalo de nuevo en un minuto.",
+      "keyRejected": "Tu proveedor ha rechazado tu clave.",
+      "model": "No se ha podido procesar la pregunta. Inténtalo de nuevo.",
+      "unanswerable": "Esta pregunta no se puede responder con los datos disponibles. Reformúlala o usa el constructor de consultas.",
+      "unknownName": "Nada coincide con “{name}”. Revisa la ortografía.",
+      "question": {
+        "required": "Introduce una pregunta.",
+        "tooLong": "Usa {max} caracteres como máximo."
+      },
+      "orgKeyRejected": "El proveedor de la organización rechazó su clave. Pide a un propietario que la revise.",
+      "orgQuota": "A esta organización no le quedan preguntas para ti de esta forma. Elige otra clave u otra cuenta.",
+      "payer": "Ya no puedes usar esta cuenta. Recarga la página.",
+      "keyUnavailable": "Ya no puedes usar esta clave. Elige otra."
+    },
+    "members": {
+      "tournament_id": "Torneo",
+      "team_id": "Equipo",
+      "player_id": "Jugador",
+      "opponent_id": "Rival",
+      "tournament_name": "Nombre del torneo",
+      "tournament_region": "Región",
+      "tournament_category": "Categoría",
+      "stage_name": "Fase",
+      "played_at": "Fecha",
+      "patch": "Parche",
+      "map_name": "Mapa",
+      "player_handle": "Nombre del jugador",
+      "player_country_code": "País",
+      "team_name": "Nombre del equipo",
+      "opponent_name": "Nombre del rival",
+      "agent_name": "Agente",
+      "is_forfeit": "Forfeit",
+      "best_of": "Al mejor de",
+      "maps_played": "Mapas jugados",
+      "maps_won": "Mapas ganados",
+      "map_win_rate": "% de victorias en mapas",
+      "matches_played": "Partidos jugados",
+      "matches_won": "Partidos ganados",
+      "match_win_rate": "% de victorias en partidos",
+      "rounds_played": "Rondas jugadas",
+      "total_kills": "Bajas totales",
+      "avg_kills": "Bajas por mapa",
+      "max_kills": "Máximo de bajas",
+      "total_deaths": "Muertes totales",
+      "avg_deaths": "Muertes por mapa",
+      "total_assists": "Asistencias totales",
+      "avg_assists": "Asistencias por mapa",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "ACS máximo",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "Headshots (%)",
+      "rating": "Rating",
+      "total_first_kills": "Primeras bajas totales",
+      "avg_first_kills": "Primeras bajas por mapa",
+      "total_first_deaths": "Primeras muertes totales",
+      "avg_first_deaths": "Primeras muertes por mapa",
+      "total_trade_kills": "Trade kills",
+      "total_traded_deaths": "Muertes intercambiadas",
+      "total_clutches_won": "Clutches ganados",
+      "total_clutches_played": "Clutches jugados",
+      "clutch_win_rate": "% de victorias en clutch",
+      "total_multikills_2k": "Rondas con 2K",
+      "total_multikills_3k": "Rondas con 3K",
+      "total_multikills_4k": "Rondas con 4K",
+      "total_aces": "Aces",
+      "total_maps_won": "Total de mapas ganados",
+      "total_maps_lost": "Total de mapas perdidos",
+      "total_rounds_won": "Rondas ganadas",
+      "total_rounds_lost": "Rondas perdidas",
+      "attack_round_win_rate": "% de rondas ganadas en ataque",
+      "defense_round_win_rate": "% de rondas ganadas en defensa",
+      "rounds": "Rondas",
+      "rounds_won": "Rondas ganadas",
+      "round_win_rate": "% de rondas ganadas",
+      "total_damage": "Daño total",
+      "avg_damage": "Daño medio",
+      "total_headshots": "Disparos a la cabeza",
+      "total_bodyshots": "Disparos al cuerpo",
+      "total_legshots": "Disparos a las piernas",
+      "headshot_rate": "% de headshots",
+      "map_number": "Número de mapa",
+      "victim_agent": "Agente de la víctima",
+      "damage": "Daño",
+      "headshots": "Cabezas en la ronda",
+      "bodyshots": "Cuerpo en la ronda",
+      "legshots": "Piernas en la ronda",
+      "round_number": "Número de ronda",
+      "side": "Bando",
+      "round_won": "Ronda ganada",
+      "is_pistol": "Ronda de pistolas",
+      "buy_type": "Tipo de compra",
+      "opponent_buy_type": "Compra rival",
+      "opening_kill_rate": "% de primeras bajas",
+      "trade_kill_rate": "% de bajas de intercambio",
+      "traded_rate": "% de bajas respondidas",
+      "avg_time_seconds": "Tiempo medio de baja (s)",
+      "avg_distance_meters": "Distancia media (m)",
+      "max_distance_meters": "Distancia máxima (m)",
+      "killer_country_code": "País de quien elimina",
+      "killer_agent": "Agente que elimina",
+      "victim_country_code": "País de la víctima",
+      "weapon": "Arma",
+      "damage_type": "Tipo de daño",
+      "is_secondary_fire": "Disparo secundario",
+      "assist_count": "Asistencias en la baja",
+      "time_seconds": "Tiempo en la ronda (s)",
+      "kill_order": "Orden de la baja en la ronda",
+      "killer_kill_number": "Número de baja de la autora",
+      "is_opening": "Primera baja",
+      "is_trade": "Baja de intercambio",
+      "is_traded": "Baja respondida",
+      "is_after_plant": "Tras la colocación",
+      "is_teamkill": "Fuego amigo",
+      "killer_team_alive": "Vivas del equipo que elimina",
+      "victim_team_alive": "Vivas del equipo víctima",
+      "distance_meters": "Distancia (m)",
+      "killer_loadout_weapon": "Arma comprada de la autora",
+      "victim_loadout_weapon": "Arma comprada de la víctima",
+      "killer_loadout_value": "Valor de equipo de la autora",
+      "victim_loadout_value": "Valor de equipo de la víctima",
+      "win_type": "Forma de ganar la ronda",
+      "is_overtime": "Prórroga",
+      "plant_site": "Zona de colocación",
+      "score_before": "Marcador antes de la ronda",
+      "opponent_score_before": "Marcador rival antes",
+      "score_difference_before": "Diferencia previa",
+      "kills_per_round": "Bajas por ronda",
+      "damage_per_round": "Daño por ronda",
+      "survival_rate": "% de supervivencia",
+      "kast_rate": "KAST por ronda",
+      "total_plants": "Colocaciones",
+      "total_defuses": "Desactivaciones",
+      "total_multikill_rounds": "Rondas con multibaja",
+      "total_operator_kills": "Bajas con Operator",
+      "avg_loadout_value": "Valor medio de equipo",
+      "avg_money_spent": "Créditos gastados de media",
+      "is_planted": "Spike colocada",
+      "previous_round_won": "Ronda anterior ganada",
+      "got_first_blood": "El equipo logró la primera baja",
+      "max_man_advantage": "Mayor superioridad numérica",
+      "max_man_disadvantage": "Mayor inferioridad numérica",
+      "armor": "Armadura",
+      "loadout_value": "Valor de equipo",
+      "money_spent": "Créditos gastados",
+      "money_remaining": "Créditos restantes",
+      "combat_score": "Puntuación de combate",
+      "kills": "Bajas en la ronda",
+      "deaths": "Muertes en la ronda",
+      "assists": "Asistencias en la ronda",
+      "damage_received": "Daño recibido",
+      "is_first_kill": "Hizo la primera baja",
+      "is_first_death": "Cayó primero",
+      "trade_kills": "Intercambios en la ronda",
+      "was_traded": "Muerte vengada",
+      "survived": "Sobrevivió",
+      "has_kast": "Ronda KAST",
+      "planted": "Colocó la spike",
+      "defused": "Desactivó la spike",
+      "clutch_opponents": "Rivales en el clutch (1vN)",
+      "clutch_won": "Clutch ganado",
+      "first_kill_time_seconds": "Tiempo de la primera baja (s)",
+      "first_kill_weapon": "Arma de la primera baja",
+      "death_time_seconds": "Tiempo de la muerte (s)",
+      "death_weapon": "Arma que la eliminó",
+      "melee_kills": "Bajas con cuchillo",
+      "ability_kills": "Bajas con habilidad",
+      "ultimate_kills": "Bajas con definitiva",
+      "total_fall_deaths": "Muertes por caída",
+      "total_ability1_kills": "Bajas con habilidad 1",
+      "total_ability2_kills": "Bajas con habilidad 2",
+      "total_grenade_kills": "Bajas con granada",
+      "total_ultimate_kills": "Total de bajas con definitiva",
+      "plant_rate": "% de colocación",
+      "first_blood_rate": "% de primera sangre",
+      "avg_plant_time_seconds": "Tiempo medio de colocación (s)",
+      "avg_first_blood_time_seconds": "Tiempo medio de primera sangre (s)",
+      "plant_time_seconds": "Tiempo de colocación (s)",
+      "opponent_loadout_value": "Valor de equipo rival",
+      "operators": "Operator en mano",
+      "opponent_operators": "Operator rivales",
+      "first_blood_weapon": "Arma de la primera sangre",
+      "first_blood_time_seconds": "Tiempo de la primera sangre (s)",
+      "total_vetos": "Pasos de veto",
+      "total_picks": "Selecciones",
+      "total_bans": "Vetos",
+      "veto_type": "Tipo de veto",
+      "veto_order": "Posición en el veto",
+      "picked_side": "Bando elegido",
+      "side_picked_by": "Bando elegido por",
+      "victim_id": "Víctima",
+      "victim_handle": "Víctima",
+      "killer_id": "Autora de la baja",
+      "killer_handle": "Autora de la baja",
+      "first_blood_player_id": "Primera sangre de",
+      "first_blood_player_handle": "Primera sangre de",
+      "first_death_player_id": "Primera en caer",
+      "first_death_player_handle": "Primera en caer",
+      "planter_id": "Quien coloca",
+      "planter_handle": "Quien coloca",
+      "defuser_id": "Quien desactiva",
+      "defuser_handle": "Quien desactiva",
+      "clutcher_id": "Jugadora en clutch",
+      "clutcher_handle": "Jugadora en clutch",
+      "killer_team_id": "Equipo que elimina",
+      "killer_team_name": "Equipo que elimina",
+      "victim_team_id": "Equipo de la víctima",
+      "victim_team_name": "Equipo de la víctima",
+      "operator_kills": "Bajas con Operator",
+      "outlaw_kills": "Bajas con Outlaw",
+      "marshal_kills": "Bajas con Marshal",
+      "vandal_kills": "Bajas con Vandal",
+      "phantom_kills": "Bajas con Phantom",
+      "guardian_kills": "Bajas con Guardian",
+      "bulldog_kills": "Bajas con Bulldog",
+      "spectre_kills": "Bajas con Spectre",
+      "stinger_kills": "Bajas con Stinger",
+      "judge_kills": "Bajas con Judge",
+      "bucky_kills": "Bajas con Bucky",
+      "odin_kills": "Bajas con Odin",
+      "ares_kills": "Bajas con Ares",
+      "sheriff_kills": "Bajas con Sheriff",
+      "ghost_kills": "Bajas con Ghost",
+      "frenzy_kills": "Bajas con Frenzy",
+      "classic_kills": "Bajas con Classic",
+      "bandit_kills": "Bajas con Bandit",
+      "warden_kills": "Bajas con Warden",
+      "shorty_kills": "Bajas con Shorty",
+      "total_clutches_1v1_won": "Clutches 1v1 ganados",
+      "total_clutches_1v1_played": "Clutches 1v1 jugados",
+      "total_clutches_1v2_won": "Clutches 1v2 ganados",
+      "total_clutches_1v2_played": "Clutches 1v2 jugados",
+      "total_clutches_1v3_won": "Clutches 1v3 ganados",
+      "total_clutches_1v3_played": "Clutches 1v3 jugados",
+      "total_clutches_1v4_won": "Clutches 1v4 ganados",
+      "total_clutches_1v4_played": "Clutches 1v4 jugados",
+      "total_clutches_1v5_won": "Clutches 1v5 ganados",
+      "total_clutches_1v5_played": "Clutches 1v5 jugados"
+    },
+    "askTitle": "Haz una pregunta",
+    "askSubtitle": "Pregunta sobre las estadísticas de Game Changers con tus propias palabras y obtén una tabla y un gráfico.",
+    "ask": {
+      "budgetSpent": "Presupuesto mensual de GC Stats alcanzado",
+      "label": "Tu pregunta",
+      "placeholder": "Top 10 de jugadoras por ACS en EMEA en 2026",
+      "submit": "Preguntar",
+      "submitting": "Leyendo tu pregunta...",
+      "examplesTitle": "Ejemplos",
+      "example1": "Top 10 de jugadoras por ACS en EMEA este año",
+      "example2": "Porcentaje de victorias de cada equipo en Ascent este año",
+      "example3": "Agentes más jugados en los últimos 90 días",
+      "understoodAs": "Entendido como",
+      "manageKeys": "Gestionar mis claves",
+      "remaining": "Te quedan {remaining} de {share} preguntas este mes",
+      "orgRemaining": "{name}: te quedan {remaining} preguntas incluidas",
+      "payer": "Cargar a",
+      "personal": "Personal",
+      "key": "Clave utilizada",
+      "included": "Preguntas incluidas",
+      "orgKeyStatus": "Se factura a la clave de la organización",
+      "orgKeyRemaining": "Te quedan {remaining} preguntas con esta clave",
+      "ownKeyStatus": "Se factura a tu clave"
+    },
+    "keys": {
+      "status": {
+        "rejected": "Clave rechazada por el proveedor",
+        "exhausted": "Sin crédito o presupuesto máximo alcanzado"
+      },
+      "addEmail": "Añadir un correo",
+      "title": "Claves del Data Explorer",
+      "subtitle": "Vincula tu propia clave de IA para seguir preguntando cuando hayas agotado tu cuota mensual.",
+      "help": "Tu clave se verifica con su proveedor, se guarda cifrada y no se vuelve a mostrar. El proveedor te factura las preguntas que responde.",
+      "platformUsage": "Preguntas incluidas usadas este mes",
+      "personalUsage": "Preguntas con tu clave este mes",
+      "keyLabel": "Clave API",
+      "newKeyLabel": "Nueva clave API",
+      "link": "Vincular clave",
+      "replace": "Reemplazar clave",
+      "use": "Usar por defecto",
+      "inUse": "Predeterminada",
+      "remove": "Eliminar",
+      "removeTitle": "¿Eliminar tu clave de {provider}?",
+      "removeText": "Las preguntas ya no podrán usarla.",
+      "cancel": "Cancelar",
+      "errors": {
+        "email": "Añade un correo a tu cuenta para vincular una clave. Se usa para alertas críticas sobre la clave, por ejemplo una filtración.",
+        "signedOut": "Tu sesión ha finalizado. Vuelve a iniciar sesión.",
+        "notEnabled": "El Data Explorer no está disponible para tu cuenta.",
+        "sanctioned": "Una sanción activa en tu cuenta lo impide.",
+        "rateLimited": "Demasiados intentos. Espera antes de volver a intentarlo.",
+        "failed": "No se ha podido guardar tu clave.",
+        "provider": "Proveedor desconocido.",
+        "required": "Introduce tu clave API.",
+        "format": "Esto no parece una clave API.",
+        "rejected": "El proveedor ha rechazado esta clave.",
+        "noProduct": "Esta cuenta no tiene ningún producto Infomaniak AI Tools.",
+        "unreachable": "No se ha podido contactar con el proveedor. Inténtalo de nuevo más tarde.",
+        "notFound": "Esta clave ya no existe."
+      },
+      "orgRemaining": "{name}, preguntas restantes",
+      "done": {
+        "save": "Clave guardada.",
+        "activate": "Clave en uso.",
+        "remove": "Clave eliminada."
+      }
+    },
+    "docs": {
+      "title": "Cómo funciona",
+      "intro": "El Data Explorer responde preguntas sobre las estadísticas de Game Changers con una tabla y un gráfico. Está en acceso anticipado.",
+      "askTitle": "Hacer una pregunta",
+      "askText": "Escribe tu pregunta con tus propias palabras, en cualquier idioma, con un máximo de {max} caracteres. Indica las jugadoras, equipos, mapas, regiones o el periodo que te interesen. Si no indicas nada, se usan los últimos 90 días.",
+      "askCheck": "Encima de cada resultado, «Entendido como» muestra los datos y filtros que se han usado. Revísalos antes de fiarte de las cifras y reformula la pregunta si no corresponden a lo que querías. El Constructor de consultas te da control total sin IA.",
+      "dataTitle": "Datos disponibles",
+      "views": {
+        "player_stats": "Rendimiento individual en cada mapa: asesinatos, muertes, asistencias, ACS, ADR, KAST, porcentaje de disparos a la cabeza, rating, primeros asesinatos, clutches, multikills y agentes.",
+        "map_results": "Resultados de mapas de los equipos: mapas ganados, porcentaje de victorias y rondas, en ataque y en defensa.",
+        "match_results": "Resultados de partidos de los equipos: partidos ganados, porcentaje de victorias y mapas ganados y perdidos.",
+        "team_rounds": "Lo que hizo un equipo en cada ronda: bando, compra, marcador, colocación, primera sangre, superioridad, clutch y cómo terminó.",
+        "player_rounds": "Lo que hizo cada jugadora en cada ronda: bajas por arma, primera baja, supervivencia, daño, equipo, clutches, colocaciones y desactivaciones, con el resultado.",
+        "kills": "Cada baja: quién eliminó a quién, con qué arma, cuándo, a qué distancia, cuántas quedaban vivas y si se ganó la ronda.",
+        "damage": "Daño entre dos jugadoras en cada ronda, con disparos a la cabeza, cuerpo y piernas.",
+        "vetos": "Selecciones, vetos y mapas decisivos, el bando elegido y si el equipo ganó después el mapa y la partida."
+      },
+      "dataScope": "Solo se cuentan los mapas y partidos finalizados de torneos publicados que siguen activos.",
+      "limitsTitle": "Límites",
+      "limitScope": "Una consulta necesita una jugadora, un equipo o un torneo, o un periodo de {days} días como máximo.",
+      "limitRows": "Un resultado contiene {max} filas como máximo.",
+      "limitRate": "Preguntas: 8 por minuto y 15 por hora. Constructor de consultas: 10 por minuto y 30 por hora.",
+      "limitQuota": "Las preguntas que paga GC Stats se reparten cada mes entre todas las personas con acceso. El Constructor de consultas no se contabiliza.",
+      "keysTitle": "Usar tu propia clave",
+      "keysText": "Elige en cada pregunta las preguntas incluidas o la clave que vinculaste. Tu proveedor te factura directamente.",
+      "keysWarning": "Una clave API da acceso a tu cuenta en el proveedor. Crea una clave solo para GC Stats, fija un límite de gasto, no la compartas en ningún otro sitio y elimínala en caso de duda.",
+      "providers": {
+        "infomaniak": "En el Infomaniak Manager, abre tu producto AI Tools, crea un token API con el alcance AI y pégalo en tus ajustes.",
+        "anthropic": "En la Anthropic Console, abre las claves API, crea una clave y pégala en tus ajustes.",
+        "openai": "En la plataforma de OpenAI, abre las claves API, crea una clave y pégala en tus ajustes."
+      },
+      "helpTitle": "¿Necesitas ayuda?",
+      "helpText": "Avísanos de una respuesta incorrecta o de un error en nuestro Discord, con la referencia que aparece debajo del mensaje."
+    }
   },
   "apiDocs": {
     "title": "Referencia de la API",

@@ -1,0 +1,43 @@
+# One row per team per completed map, see packages/db/drizzle (schema "cube").
+cubes:
+  - name: val_map_results
+    sql_table: cube.val_map_results
+    public: false
+
+    dimensions:
+      - { name: id, sql: id, type: number, primary_key: true }
+      - { name: map_id, sql: map_id, type: number }
+      - { name: match_id, sql: match_id, type: number }
+      - { name: tournament_id, sql: tournament_id, type: number }
+      - { name: tournament_name, sql: tournament_name, type: string }
+      - { name: tournament_region, sql: tournament_region, type: string }
+      - { name: tournament_category, sql: tournament_category, type: string }
+      - { name: stage_id, sql: stage_id, type: number }
+      - { name: stage_name, sql: stage_name, type: string }
+      - { name: played_at, sql: played_at, type: time }
+      - { name: patch, sql: patch, type: string }
+      - { name: map_name, sql: map_name, type: string, description: "Valorant map, e.g. Ascent" }
+      - { name: team_id, sql: team_id, type: number }
+      - { name: team_name, sql: team_name, type: string }
+      - { name: opponent_id, sql: opponent_id, type: number }
+      - { name: opponent_name, sql: opponent_name, type: string }
+      - { name: is_forfeit, sql: is_forfeit, type: boolean }
+
+    measures:
+      - name: maps_played
+        type: count
+      - { name: maps_won, sql: is_win, type: sum }
+      - name: map_win_rate
+        description: "Maps won over maps played, in percent (0 to 100)"
+        sql: "100 * {CUBE}.is_win"
+        type: avg
+      - { name: total_rounds_won, sql: rounds_won, type: sum }
+      - { name: total_rounds_lost, sql: rounds_lost, type: sum }
+      - name: attack_round_win_rate
+        description: "Attack rounds won over attack rounds played, in percent (0 to 100)"
+        sql: "100.0 * SUM({CUBE}.attack_rounds_won) / NULLIF(SUM({CUBE}.attack_rounds_played), 0)"
+        type: number
+      - name: defense_round_win_rate
+        description: "Defense rounds won over defense rounds played, in percent (0 to 100)"
+        sql: "100.0 * SUM({CUBE}.defense_rounds_won) / NULLIF(SUM({CUBE}.defense_rounds_played), 0)"
+        type: number

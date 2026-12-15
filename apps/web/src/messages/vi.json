@@ -1225,15 +1225,26 @@
           },
           "security": {
             "label": "Bảo mật",
-            "items": ["Xác thực hai yếu tố (khóa bí mật và mã khôi phục, đã mã hóa)", "Passkey, chỉ lưu khóa công khai"]
+            "items": [
+              "Xác thực hai yếu tố (khóa bí mật và mã khôi phục, đã mã hóa)",
+              "Passkey, chỉ lưu khóa công khai"
+            ]
           },
           "linked": {
             "label": "Tài khoản liên kết",
-            "items": ["ID Discord, Twitch hoặc Twitter/X", "Tên và ảnh đại diện trên nền tảng đó", "Mã đăng nhập, chỉ dùng để đăng nhập cho bạn"]
+            "items": [
+              "ID Discord, Twitch hoặc Twitter/X",
+              "Tên và ảnh đại diện trên nền tảng đó",
+              "Mã đăng nhập, chỉ dùng để đăng nhập cho bạn"
+            ]
           },
           "developers": {
             "label": "Nhà phát triển",
-            "items": ["Khóa API", "Ứng dụng OAuth và các quyền bạn đã cấp", "Lịch sử gọi API"]
+            "items": [
+              "Khóa API",
+              "Ứng dụng OAuth và các quyền bạn đã cấp",
+              "Lịch sử gọi API"
+            ]
           }
         },
         "source": "Bạn, khi đăng ký và trong phần cài đặt. Tài khoản liên kết do nền tảng gửi khi bạn liên kết.",
@@ -1245,7 +1256,11 @@
         "groups": {
           "loginLog": {
             "label": "Lịch sử đăng nhập",
-            "items": ["Đăng nhập, đăng nhập thất bại và thay đổi bảo mật", "Ngày", "Địa chỉ IP"]
+            "items": [
+              "Đăng nhập, đăng nhập thất bại và thay đổi bảo mật",
+              "Ngày",
+              "Địa chỉ IP"
+            ]
           },
           "accessLogs": {
             "label": "Nhật ký truy cập",
@@ -1268,11 +1283,18 @@
         "groups": {
           "requests": {
             "label": "Yêu cầu của bạn",
-            "items": ["Đề xuất chỉnh sửa và trao đổi với đội ngũ", "Báo cáo bạn gửi"]
+            "items": [
+              "Đề xuất chỉnh sửa và trao đổi với đội ngũ",
+              "Báo cáo bạn gửi"
+            ]
           },
           "moderation": {
             "label": "Kiểm duyệt",
-            "items": ["Cảnh cáo và hình phạt, kèm lý do", "Tin nhắn bị bộ lọc tự động phát hiện", "Lịch sử hành động kiểm duyệt"]
+            "items": [
+              "Cảnh cáo và hình phạt, kèm lý do",
+              "Tin nhắn bị bộ lọc tự động phát hiện",
+              "Lịch sử hành động kiểm duyệt"
+            ]
           }
         },
         "source": "Yêu cầu và báo cáo của bạn, cùng quyết định của đội kiểm duyệt.",
@@ -1284,15 +1306,28 @@
         "groups": {
           "identity": {
             "label": "Danh tính",
-            "items": ["Biệt danh và biệt danh cũ", "Họ và tên", "Quốc gia", "Đại từ", "Ngày sinh", "Tiểu sử và mạng xã hội"]
+            "items": [
+              "Biệt danh và biệt danh cũ",
+              "Họ và tên",
+              "Quốc gia",
+              "Đại từ",
+              "Ngày sinh",
+              "Tiểu sử và mạng xã hội"
+            ]
           },
           "career": {
             "label": "Sự nghiệp",
-            "items": ["Đội và vai trò", "Giải đấu và trận đấu đã chơi", "Tổ chức và ghi công sản xuất"]
+            "items": [
+              "Đội và vai trò",
+              "Giải đấu và trận đấu đã chơi",
+              "Tổ chức và ghi công sản xuất"
+            ]
           },
           "hidden": {
             "label": "Không bao giờ hiển thị",
-            "items": ["Tài khoản Riot, chỉ dùng để liên kết thống kê trận đấu với đúng hồ sơ"]
+            "items": [
+              "Tài khoản Riot, chỉ dùng để liên kết thống kê trận đấu với đúng hồ sơ"
+            ]
           }
         },
         "source": "Chính người đó hoặc tổ chức của họ, đội ngũ của chúng tôi từ nguồn công khai (Liquipedia, thông báo chính thức), hoặc cộng đồng qua đề xuất được đội ngũ duyệt. Tài khoản Riot lấy từ API chính thức của Riot Games hoặc Leaguepedia, hoặc do đội ngũ của chúng tôi nhập.",
@@ -1304,7 +1339,13 @@
         "groups": {
           "stats": {
             "label": "Cho mỗi trận Valorant đã chơi",
-            "items": ["Đặc vụ đã chơi", "Hạ gục, chết và hỗ trợ", "Sát thương", "Kinh tế và trang bị", "Vị trí trên bản đồ"]
+            "items": [
+              "Đặc vụ đã chơi",
+              "Hạ gục, chết và hỗ trợ",
+              "Sát thương",
+              "Kinh tế và trang bị",
+              "Vị trí trên bản đồ"
+            ]
           },
           "league": {
             "label": "Cho mỗi ván League of Legends đã chơi",
@@ -1327,7 +1368,11 @@
         "groups": {
           "content": {
             "label": "Những gì bạn đăng",
-            "items": ["Tin nhắn diễn đàn", "Biểu cảm", "Dự đoán và nhóm Pick'em"]
+            "items": [
+              "Tin nhắn diễn đàn",
+              "Biểu cảm",
+              "Dự đoán và nhóm Pick'em"
+            ]
           }
         },
         "source": "Bạn.",
@@ -1813,7 +1858,8 @@
     "privacy": "Quyền riêng tư",
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot Discord",
-    "productResources": "Tài nguyên"
+    "productResources": "Tài nguyên",
+    "productDataExplorer": "Data Explorer"
   },
   "forum": {
     "overview": {
@@ -1983,6 +2029,27 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "Chi phí Infomaniak tháng này",
+      "title": "Data Explorer",
+      "subtitle": "Mức sử dụng trong tháng này và các lỗi mới nhất. Quyền truy cập được cấp trên trang của người dùng.",
+      "enabledUsers": "Người dùng có quyền truy cập",
+      "platformRequests": "Câu hỏi được bao gồm",
+      "personalRequests": "Câu hỏi dùng khóa riêng",
+      "errorsLastWeek": "Lỗi trong 7 ngày qua",
+      "tabUsers": "Người dùng",
+      "tabErrors": "Lỗi",
+      "searchUsers": "Tìm tên người dùng",
+      "searchErrors": "Tìm mã tham chiếu hoặc tên người dùng",
+      "columnUser": "Người dùng",
+      "columnAccess": "Quyền truy cập",
+      "columnDate": "Ngày",
+      "columnError": "Lỗi",
+      "accessGranted": "Đã cấp",
+      "accessRemoved": "Đã gỡ",
+      "payload": "Yêu cầu",
+      "empty": "Không có gì để hiển thị."
+    },
     "timezone": {
       "changed": "Đã đặt múi giờ quản trị thành {timezone}."
     },
@@ -2009,6 +2076,7 @@
       "selectEmpty": "Không có kết quả."
     },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "Bảng điều khiển",
       "groupContent": "Nội dung",
       "organizations": "Tổ chức",
@@ -2077,6 +2145,19 @@
       "causerSystem": "Hệ thống"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "Truy cập sớm vào tính năng đặt câu hỏi và trình tạo truy vấn. Ngân sách hằng tháng của nền tảng được chia cho tất cả những người có quyền này.",
+        "statusGranted": "Đã cấp quyền truy cập",
+        "statusNotGranted": "Không có quyền truy cập",
+        "grantButton": "Cấp quyền truy cập",
+        "revokeButton": "Gỡ quyền truy cập",
+        "grantSuccess": "Đã cấp quyền truy cập.",
+        "revokeSuccess": "Đã gỡ quyền truy cập.",
+        "error": {
+          "notFound": "Người dùng này không còn tồn tại."
+        }
+      },
       "title": "Người dùng",
       "subtitle": "Quản lý tài khoản và việc gán vai trò.",
       "searchPlaceholder": "Tìm theo tên người dùng hoặc email…",
@@ -2419,7 +2500,22 @@
       "filterKindLabel": "Loại tổ chức",
       "filterKindAll": "Tất cả tổ chức",
       "filterKindStandalone": "Tổ chức thông thường",
-      "filterKindTeam": "Tổ chức của đội"
+      "filterKindTeam": "Tổ chức của đội",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "Cấp quyền cho tổ chức này",
+        "quota": "Số câu hỏi được bao gồm mỗi tháng",
+        "quotaHint": "Trích từ ngân sách của nền tảng. Nếu là 0, tổ chức chỉ dùng được khóa của mình.",
+        "save": "Lưu",
+        "saved": "Đã lưu quyền truy cập Data Explorer.",
+        "errors": {
+          "notFound": "Tổ chức này không còn tồn tại.",
+          "required": "Nhập số câu hỏi.",
+          "invalid": "Nhập số nguyên từ 0 đến 1000000.",
+          "budget": "Ngân sách nền tảng chỉ còn {available} câu hỏi.",
+          "failed": "Không thể lưu quyền truy cập."
+        }
+      }
     },
     "teams": {
       "title": "Đội",
@@ -6406,7 +6502,8 @@
       "logs": "Nhật ký",
       "webhooks": "Webhook",
       "discordSpace": "Bot Discord",
-      "discordServers": "Máy chủ của tôi"
+      "discordServers": "Máy chủ của tôi",
+      "dataExplorer": "Data Explorer"
     },
     "switcher": {
       "selectOrganization": "Chọn một tổ chức",
@@ -7833,6 +7930,94 @@
       "summaryTitle": "Đã chọn ({count})",
       "summaryEmpty": "Chưa chọn gì.",
       "removeTarget": "Gỡ {name}"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "Ai được đặt câu hỏi thay mặt tổ chức, và bao nhiêu câu.",
+      "quotaUsed": "Câu hỏi được bao gồm đã dùng trong tháng",
+      "keyUsed": "Câu hỏi dùng khóa của bạn trong tháng",
+      "linkedKeys": "Khóa đã liên kết",
+      "keysTitle": "Khóa của tổ chức",
+      "keysHint": "Thành viên được phép có thể chọn chúng cho câu hỏi của mình. Mỗi khóa được mã hóa và không bao giờ hiển thị lại.",
+      "usageTitle": "Mức dùng trong tháng",
+      "usageEmpty": "Chưa có câu hỏi nào trong tháng.",
+      "usageRow": "{platform} được bao gồm, {orgKey} dùng khóa của bạn",
+      "rulesTitle": "Quyền truy cập và hạn mức",
+      "rulesHint": "Quy tắc mặc định áp dụng cho mọi thành viên. Quy tắc theo vai trò thay thế nó, và quy tắc cho một thành viên thay thế cả hai. Khi có nhiều vai trò, quy tắc rộng nhất được áp dụng. Chủ sở hữu luôn có quyền.",
+      "rulesEmpty": "Chưa có quy tắc, chỉ chủ sở hữu có quyền.",
+      "addTitle": "Thêm quy tắc",
+      "editTitle": "Sửa quy tắc của {name}",
+      "save": "Lưu",
+      "saved": "Đã lưu quy tắc.",
+      "cancel": "Hủy",
+      "edit": "Sửa",
+      "remove": "Xóa",
+      "removed": "Đã xóa quy tắc.",
+      "removeTitle": "Xóa quy tắc này?",
+      "removeText": "{name} sẽ mất quyền mà quy tắc này cho phép.",
+      "columnTarget": "Ai",
+      "targetType": "Áp dụng cho",
+      "targetDefault": "Mặc định (mọi thành viên)",
+      "targetRole": "Vai trò",
+      "targetUser": "Thành viên",
+      "userPlaceholder": "Chọn thành viên",
+      "userSearch": "Tìm thành viên",
+      "userNoResults": "Không tìm thấy thành viên",
+      "limits": "Giới hạn",
+      "limitsHint": "Phải tuân thủ mọi giới hạn. Không có giới hạn thì chỉ áp dụng hạn mức của tổ chức. Phần trăm là một phần số câu hỏi hàng tháng được bao gồm.",
+      "unlimited": "Không giới hạn",
+      "value": "Giá trị",
+      "unit": "Đơn vị",
+      "period": "Chu kỳ",
+      "addLimit": "Thêm giới hạn",
+      "removeLimit": "Xóa giới hạn này",
+      "units": {
+        "requests": "Câu hỏi",
+        "percent": "% hạn mức"
+      },
+      "periods": {
+        "day": "Mỗi ngày",
+        "week": "Mỗi tuần",
+        "month": "Mỗi tháng",
+        "year": "Mỗi năm"
+      },
+      "summary": {
+        "requests": "{value} câu hỏi, {period}",
+        "percent": "{value}% hạn mức, {period}"
+      },
+      "errors": {
+        "required": "Hãy chọn vai trò hoặc thành viên.",
+        "notMember": "Tài khoản này không có quyền vào tổ chức.",
+        "role": "Vai trò này không có trong tổ chức.",
+        "duplicate": "Đã có quy tắc cho lựa chọn này.",
+        "notFound": "Quy tắc này không còn tồn tại.",
+        "notEnabled": "Data Explorer chưa mở cho tổ chức của bạn.",
+        "failed": "Không thể lưu quy tắc."
+      },
+      "limitErrors": {
+        "invalid": "Giới hạn này không hợp lệ.",
+        "value": "Nhập số nguyên từ 1 trở lên.",
+        "percent": "Phần trăm không được vượt quá 100.",
+        "percentPeriod": "Phần trăm chỉ áp dụng theo tháng.",
+        "duplicate": "Giới hạn này đã được đặt cho chu kỳ này.",
+        "tooMany": "Quá nhiều giới hạn."
+      },
+      "blocks": {
+        "label": "Cấm một thành viên dùng khóa này",
+        "forbid": "Cấm",
+        "empty": "Mọi thành viên được phép đều dùng được.",
+        "allow": "Cho phép lại {name}",
+        "forbidden": "Đã cấm thành viên dùng khóa này.",
+        "allowed": "Đã cho phép lại thành viên.",
+        "errors": {
+          "required": "Hãy chọn thành viên.",
+          "notMember": "Tài khoản này không có quyền truy cập tổ chức.",
+          "duplicate": "Thành viên này đã bị cấm dùng khóa này.",
+          "notFound": "Khóa hoặc lệnh cấm này không còn tồn tại.",
+          "notEnabled": "Data Explorer chưa mở cho tổ chức của bạn.",
+          "failed": "Không thể lưu thay đổi."
+        }
+      }
     }
   },
   "globalSearch": {
@@ -9090,6 +9275,466 @@
     "third": "Hạng ba",
     "single": "Hạng {rank}",
     "range": "Hạng {from}-{to}"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "Trình tạo truy vấn",
+    "builderSubtitle": "Tự tạo bảng và biểu đồ của bạn từ dữ liệu trận đấu Game Changers.",
+    "access": {
+      "login": "Đăng nhập",
+      "signedOut": {
+        "title": "Đăng nhập để tiếp tục",
+        "text": "Data Explorer đang ở giai đoạn truy cập sớm và yêu cầu tài khoản."
+      },
+      "notEnabled": {
+        "title": "Truy cập sớm",
+        "text": "Data Explorer chưa được mở cho tài khoản của bạn."
+      },
+      "sanctioned": {
+        "title": "Quyền truy cập bị đình chỉ",
+        "text": "Tài khoản của bạn đang chịu một hình phạt còn hiệu lực nên không thể chạy truy vấn."
+      }
+    },
+    "views": {
+      "player_stats": "Thống kê tuyển thủ",
+      "map_results": "Kết quả bản đồ",
+      "match_results": "Kết quả trận đấu",
+      "team_rounds": "Vòng đấu của đội",
+      "player_rounds": "Vòng đấu của người chơi",
+      "kills": "Pha hạ gục",
+      "damage": "Sát thương",
+      "vetos": "Cấm chọn bản đồ"
+    },
+    "form": {
+      "view": "Dữ liệu",
+      "measures": "Chỉ số",
+      "dimensions": "Nhóm theo",
+      "granularity": "Độ chi tiết của ngày",
+      "filters": "Bộ lọc",
+      "scopeHelp": "Lọc theo một tuyển thủ, một đội hoặc một giải đấu (bằng), hoặc theo khoảng thời gian tối đa một năm.",
+      "addFilter": "Thêm bộ lọc",
+      "removeFilter": "Xóa bộ lọc này",
+      "value": "Giá trị",
+      "chooseValue": "Chọn một giá trị",
+      "from": "Từ",
+      "to": "Đến",
+      "sortBy": "Sắp xếp theo",
+      "sortDefault": "Chỉ số đầu tiên",
+      "descending": "Giảm dần",
+      "ascending": "Tăng dần",
+      "limit": "Giới hạn số hàng",
+      "run": "Chạy truy vấn",
+      "running": "Đang chạy...",
+      "searchField": "Tìm trường",
+      "addSort": "Thêm sắp xếp",
+      "removeSort": "Xóa sắp xếp này"
+    },
+    "pickers": {
+      "player": "Chọn tuyển thủ",
+      "team": "Chọn đội",
+      "tournament": "Chọn giải đấu",
+      "search": "Tìm kiếm...",
+      "noResults": "Không có kết quả"
+    },
+    "operators": {
+      "equals": "bằng",
+      "notEquals": "khác",
+      "contains": "chứa",
+      "notContains": "không chứa",
+      "gt": "lớn hơn",
+      "gte": "ít nhất",
+      "lt": "nhỏ hơn",
+      "lte": "nhiều nhất",
+      "set": "có giá trị",
+      "notSet": "để trống",
+      "inDateRange": "trong khoảng"
+    },
+    "granularity": {
+      "day": "Ngày",
+      "week": "Tuần",
+      "month": "Tháng",
+      "year": "Năm"
+    },
+    "boolean": {
+      "true": "Có",
+      "false": "Không"
+    },
+    "results": {
+      "loading": "Đang chạy truy vấn của bạn...",
+      "empty": "Không có dữ liệu nào khớp với truy vấn này.",
+      "rowCount": "{count, plural, other {# hàng}}",
+      "truncated": "{count} hàng đầu tiên. Hãy tăng giới hạn số hàng hoặc thêm bộ lọc để xem phần còn lại.",
+      "chartTitle": "{measure} ({count} hàng đầu tiên)"
+    },
+    "errors": {
+      "keyExhausted": "Khóa của bạn đã hết tín dụng hoặc đã đạt ngân sách tối đa. Hãy nạp thêm ở nhà cung cấp hoặc chọn khóa khác.",
+      "orgKeyExhausted": "Khóa của tổ chức đã hết tín dụng hoặc đã đạt ngân sách tối đa. Hãy báo cho chủ sở hữu hoặc chọn khóa khác.",
+      "platformBudget": "Không dùng được câu hỏi đi kèm: đã đạt ngân sách tháng của GC Stats. Hãy chọn một khóa của bạn.",
+      "signedOut": "Phiên của bạn đã kết thúc. Hãy đăng nhập lại.",
+      "notEnabled": "Data Explorer không được mở cho tài khoản của bạn.",
+      "sanctioned": "Tài khoản của bạn đang chịu một hình phạt còn hiệu lực nên không thể chạy truy vấn.",
+      "rateLimited": "Quá nhiều truy vấn. Vui lòng đợi vài phút rồi thử lại.",
+      "unavailable": "Data Explorer tạm thời không khả dụng.",
+      "failed": "Không thể chạy truy vấn này.",
+      "reference": "Mã tham chiếu: {id}",
+      "fields": {
+        "required": "Chọn ít nhất một chỉ số hoặc một cách nhóm.",
+        "invalid": "Giá trị này không hợp lệ.",
+        "unknownMember": "Trường này không có cho dữ liệu này.",
+        "tooMany": "Đã chọn quá nhiều giá trị.",
+        "operator": "Điều kiện này không áp dụng cho trường này.",
+        "valueRequired": "Hãy nhập một giá trị.",
+        "valueTooLong": "Giá trị này quá dài.",
+        "number": "Hãy nhập một số.",
+        "date": "Hãy nhập ngày hợp lệ.",
+        "dateOrder": "Ngày bắt đầu phải trước ngày kết thúc.",
+        "limit": "Hãy nhập số nguyên từ 1 đến {max}.",
+        "scope": "Thu hẹp truy vấn: lọc theo một tuyển thủ, một đội hoặc một giải đấu (bằng), hoặc theo khoảng thời gian tối đa một năm.",
+        "duplicate": "Mỗi trường chỉ được sắp xếp một lần."
+      },
+      "quota": "Bạn đã hết câu hỏi có sẵn trong tháng này. Hãy chọn một khóa của bạn hoặc liên kết khóa.",
+      "busy": "Dịch vụ AI đang bận. Hãy thử lại sau một phút.",
+      "keyRejected": "Nhà cung cấp đã từ chối khóa của bạn.",
+      "model": "Không thể xử lý câu hỏi. Hãy thử lại.",
+      "unanswerable": "Không thể trả lời câu hỏi này bằng dữ liệu hiện có. Hãy thử diễn đạt lại hoặc dùng trình tạo truy vấn.",
+      "unknownName": "Không có gì khớp với “{name}”. Hãy kiểm tra chính tả.",
+      "question": {
+        "required": "Hãy nhập câu hỏi.",
+        "tooLong": "Dùng tối đa {max} ký tự."
+      },
+      "orgKeyRejected": "Nhà cung cấp của tổ chức đã từ chối khóa. Hãy nhờ chủ sở hữu kiểm tra.",
+      "orgQuota": "Tổ chức này không còn câu hỏi cho bạn theo cách này. Hãy chọn khóa hoặc tài khoản khác.",
+      "payer": "Bạn không còn dùng được tài khoản này. Hãy tải lại trang.",
+      "keyUnavailable": "Bạn không còn dùng được khóa này. Hãy chọn khóa khác."
+    },
+    "members": {
+      "tournament_id": "Giải đấu",
+      "team_id": "Đội",
+      "player_id": "Tuyển thủ",
+      "opponent_id": "Đối thủ",
+      "tournament_name": "Tên giải đấu",
+      "tournament_region": "Khu vực",
+      "tournament_category": "Danh mục",
+      "stage_name": "Giai đoạn",
+      "played_at": "Ngày",
+      "patch": "Phiên bản",
+      "map_name": "Bản đồ",
+      "player_handle": "Tên tuyển thủ",
+      "player_country_code": "Quốc gia",
+      "team_name": "Tên đội",
+      "opponent_name": "Tên đối thủ",
+      "agent_name": "Tướng",
+      "is_forfeit": "Xử thua",
+      "best_of": "Best of",
+      "maps_played": "Số bản đồ đã chơi",
+      "maps_won": "Số bản đồ thắng",
+      "map_win_rate": "Tỷ lệ thắng bản đồ (%)",
+      "matches_played": "Số trận đã chơi",
+      "matches_won": "Số trận thắng",
+      "match_win_rate": "Tỷ lệ thắng trận (%)",
+      "rounds_played": "Số round đã chơi",
+      "total_kills": "Tổng số kill",
+      "avg_kills": "Kill mỗi bản đồ",
+      "max_kills": "Kill cao nhất",
+      "total_deaths": "Tổng số death",
+      "avg_deaths": "Death mỗi bản đồ",
+      "total_assists": "Tổng số assist",
+      "avg_assists": "Assist mỗi bản đồ",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "ACS cao nhất",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "Headshot (%)",
+      "rating": "Rating",
+      "total_first_kills": "Tổng số first kill",
+      "avg_first_kills": "First kill mỗi bản đồ",
+      "total_first_deaths": "Tổng số first death",
+      "avg_first_deaths": "First death mỗi bản đồ",
+      "total_trade_kills": "Trade kill",
+      "total_traded_deaths": "Death được trade",
+      "total_clutches_won": "Clutch thắng",
+      "total_clutches_played": "Clutch đã chơi",
+      "clutch_win_rate": "Tỷ lệ thắng clutch (%)",
+      "total_multikills_2k": "Round 2K",
+      "total_multikills_3k": "Round 3K",
+      "total_multikills_4k": "Round 4K",
+      "total_aces": "Ace",
+      "total_maps_won": "Tổng số bản đồ thắng",
+      "total_maps_lost": "Tổng số bản đồ thua",
+      "total_rounds_won": "Round thắng",
+      "total_rounds_lost": "Round thua",
+      "attack_round_win_rate": "Tỷ lệ thắng round tấn công (%)",
+      "defense_round_win_rate": "Tỷ lệ thắng round phòng thủ (%)",
+      "rounds": "Số vòng",
+      "rounds_won": "Vòng thắng",
+      "round_win_rate": "Tỷ lệ thắng vòng",
+      "total_damage": "Tổng sát thương",
+      "avg_damage": "Sát thương trung bình",
+      "total_headshots": "Phát trúng đầu",
+      "total_bodyshots": "Phát trúng thân",
+      "total_legshots": "Phát trúng chân",
+      "headshot_rate": "Tỷ lệ trúng đầu",
+      "map_number": "Thứ tự bản đồ",
+      "victim_agent": "Đặc vụ của nạn nhân",
+      "damage": "Sát thương",
+      "headshots": "Trúng đầu trong vòng",
+      "bodyshots": "Trúng thân trong vòng",
+      "legshots": "Trúng chân trong vòng",
+      "round_number": "Số thứ tự vòng",
+      "side": "Phe",
+      "round_won": "Thắng vòng",
+      "is_pistol": "Vòng súng lục",
+      "buy_type": "Kiểu mua",
+      "opponent_buy_type": "Kiểu mua của đối thủ",
+      "opening_kill_rate": "Tỷ lệ hạ gục mở màn",
+      "trade_kill_rate": "Tỷ lệ hạ gục đổi mạng",
+      "traded_rate": "Tỷ lệ bị đổi lại",
+      "avg_time_seconds": "Thời điểm hạ gục trung bình (s)",
+      "avg_distance_meters": "Khoảng cách trung bình (m)",
+      "max_distance_meters": "Khoảng cách xa nhất (m)",
+      "killer_country_code": "Quốc gia người hạ gục",
+      "killer_agent": "Đặc vụ hạ gục",
+      "victim_country_code": "Quốc gia nạn nhân",
+      "weapon": "Vũ khí",
+      "damage_type": "Loại sát thương",
+      "is_secondary_fire": "Bắn phụ",
+      "assist_count": "Hỗ trợ trong pha hạ gục",
+      "time_seconds": "Thời điểm trong vòng (s)",
+      "kill_order": "Thứ tự hạ gục trong vòng",
+      "killer_kill_number": "Mạng thứ mấy của người hạ",
+      "is_opening": "Hạ gục mở màn",
+      "is_trade": "Hạ gục đổi mạng",
+      "is_traded": "Bị đổi lại",
+      "is_after_plant": "Sau khi đặt bom",
+      "is_teamkill": "Hạ đồng đội",
+      "killer_team_alive": "Số người sống đội hạ",
+      "victim_team_alive": "Số người sống đội bị hạ",
+      "distance_meters": "Khoảng cách (m)",
+      "killer_loadout_weapon": "Súng đã mua của người hạ",
+      "victim_loadout_weapon": "Súng đã mua của nạn nhân",
+      "killer_loadout_value": "Giá trị trang bị người hạ",
+      "victim_loadout_value": "Giá trị trang bị nạn nhân",
+      "win_type": "Cách kết thúc vòng",
+      "is_overtime": "Hiệp phụ",
+      "plant_site": "Khu vực đặt bom",
+      "score_before": "Tỷ số trước vòng",
+      "opponent_score_before": "Tỷ số đối thủ trước đó",
+      "score_difference_before": "Chênh lệch tỷ số trước đó",
+      "kills_per_round": "Hạ gục mỗi vòng",
+      "damage_per_round": "Sát thương mỗi vòng",
+      "survival_rate": "Tỷ lệ sống sót",
+      "kast_rate": "KAST theo vòng",
+      "total_plants": "Số lần đặt bom",
+      "total_defuses": "Số lần gỡ bom",
+      "total_multikill_rounds": "Vòng đa hạ gục",
+      "total_operator_kills": "Hạ gục bằng Operator",
+      "avg_loadout_value": "Giá trị trang bị trung bình",
+      "avg_money_spent": "Tín dụng tiêu trung bình",
+      "is_planted": "Đã đặt Spike",
+      "previous_round_won": "Thắng vòng trước",
+      "got_first_blood": "Đội có First Blood",
+      "max_man_advantage": "Lợi thế quân số lớn nhất",
+      "max_man_disadvantage": "Bất lợi quân số lớn nhất",
+      "armor": "Giáp",
+      "loadout_value": "Giá trị trang bị",
+      "money_spent": "Tín dụng đã tiêu",
+      "money_remaining": "Tín dụng còn lại",
+      "combat_score": "Điểm giao tranh",
+      "kills": "Hạ gục trong vòng",
+      "deaths": "Số lần chết trong vòng",
+      "assists": "Hỗ trợ trong vòng",
+      "damage_received": "Sát thương nhận",
+      "is_first_kill": "Có mạng đầu tiên",
+      "is_first_death": "Chết đầu tiên",
+      "trade_kills": "Đổi mạng trong vòng",
+      "was_traded": "Cái chết được đổi",
+      "survived": "Sống sót",
+      "has_kast": "Vòng KAST",
+      "planted": "Đã tự đặt Spike",
+      "defused": "Đã gỡ Spike",
+      "clutch_opponents": "Số đối thủ khi clutch (1vN)",
+      "clutch_won": "Thắng clutch",
+      "first_kill_time_seconds": "Thời điểm mạng đầu (s)",
+      "first_kill_weapon": "Vũ khí mạng đầu",
+      "death_time_seconds": "Thời điểm chết (s)",
+      "death_weapon": "Bị hạ bởi vũ khí",
+      "melee_kills": "Hạ gục bằng dao",
+      "ability_kills": "Hạ gục bằng kỹ năng",
+      "ultimate_kills": "Hạ gục bằng chiêu cuối",
+      "total_fall_deaths": "Chết do rơi",
+      "total_ability1_kills": "Hạ gục bằng kỹ năng 1",
+      "total_ability2_kills": "Hạ gục bằng kỹ năng 2",
+      "total_grenade_kills": "Hạ gục bằng lựu đạn",
+      "total_ultimate_kills": "Tổng hạ gục chiêu cuối",
+      "plant_rate": "Tỷ lệ đặt bom",
+      "first_blood_rate": "Tỷ lệ First Blood",
+      "avg_plant_time_seconds": "Thời điểm đặt bom trung bình (s)",
+      "avg_first_blood_time_seconds": "Thời điểm First Blood trung bình (s)",
+      "plant_time_seconds": "Thời điểm đặt bom (s)",
+      "opponent_loadout_value": "Giá trị trang bị đối thủ",
+      "operators": "Số Operator nắm giữ",
+      "opponent_operators": "Operator của đối thủ",
+      "first_blood_weapon": "Vũ khí First Blood",
+      "first_blood_time_seconds": "Thời điểm First Blood (s)",
+      "total_vetos": "Số lượt cấm chọn",
+      "total_picks": "Lượt chọn",
+      "total_bans": "Lượt cấm",
+      "veto_type": "Loại cấm chọn",
+      "veto_order": "Thứ tự cấm chọn",
+      "picked_side": "Phe được chọn",
+      "side_picked_by": "Đội chọn phe",
+      "victim_id": "Nạn nhân",
+      "victim_handle": "Nạn nhân",
+      "killer_id": "Người hạ gục",
+      "killer_handle": "Người hạ gục",
+      "first_blood_player_id": "Người lấy First Blood",
+      "first_blood_player_handle": "Người lấy First Blood",
+      "first_death_player_id": "Người chết đầu tiên",
+      "first_death_player_handle": "Người chết đầu tiên",
+      "planter_id": "Người đặt bom",
+      "planter_handle": "Người đặt bom",
+      "defuser_id": "Người gỡ bom",
+      "defuser_handle": "Người gỡ bom",
+      "clutcher_id": "Người clutch",
+      "clutcher_handle": "Người clutch",
+      "killer_team_id": "Đội hạ gục",
+      "killer_team_name": "Đội hạ gục",
+      "victim_team_id": "Đội nạn nhân",
+      "victim_team_name": "Đội nạn nhân",
+      "operator_kills": "Hạ gục bằng Operator",
+      "outlaw_kills": "Hạ gục bằng Outlaw",
+      "marshal_kills": "Hạ gục bằng Marshal",
+      "vandal_kills": "Hạ gục bằng Vandal",
+      "phantom_kills": "Hạ gục bằng Phantom",
+      "guardian_kills": "Hạ gục bằng Guardian",
+      "bulldog_kills": "Hạ gục bằng Bulldog",
+      "spectre_kills": "Hạ gục bằng Spectre",
+      "stinger_kills": "Hạ gục bằng Stinger",
+      "judge_kills": "Hạ gục bằng Judge",
+      "bucky_kills": "Hạ gục bằng Bucky",
+      "odin_kills": "Hạ gục bằng Odin",
+      "ares_kills": "Hạ gục bằng Ares",
+      "sheriff_kills": "Hạ gục bằng Sheriff",
+      "ghost_kills": "Hạ gục bằng Ghost",
+      "frenzy_kills": "Hạ gục bằng Frenzy",
+      "classic_kills": "Hạ gục bằng Classic",
+      "bandit_kills": "Hạ gục bằng Bandit",
+      "warden_kills": "Hạ gục bằng Warden",
+      "shorty_kills": "Hạ gục bằng Shorty",
+      "total_clutches_1v1_won": "Clutch 1v1 thắng",
+      "total_clutches_1v1_played": "Clutch 1v1 đã chơi",
+      "total_clutches_1v2_won": "Clutch 1v2 thắng",
+      "total_clutches_1v2_played": "Clutch 1v2 đã chơi",
+      "total_clutches_1v3_won": "Clutch 1v3 thắng",
+      "total_clutches_1v3_played": "Clutch 1v3 đã chơi",
+      "total_clutches_1v4_won": "Clutch 1v4 thắng",
+      "total_clutches_1v4_played": "Clutch 1v4 đã chơi",
+      "total_clutches_1v5_won": "Clutch 1v5 thắng",
+      "total_clutches_1v5_played": "Clutch 1v5 đã chơi"
+    },
+    "askTitle": "Đặt câu hỏi",
+    "askSubtitle": "Hỏi về thống kê Game Changers bằng lời của bạn và nhận một bảng cùng một biểu đồ.",
+    "ask": {
+      "budgetSpent": "Đã đạt ngân sách tháng của GC Stats",
+      "label": "Câu hỏi của bạn",
+      "placeholder": "10 tuyển thủ hàng đầu theo ACS tại EMEA năm 2026",
+      "submit": "Hỏi",
+      "submitting": "Đang đọc câu hỏi của bạn...",
+      "examplesTitle": "Ví dụ",
+      "example1": "10 tuyển thủ hàng đầu theo ACS tại EMEA năm nay",
+      "example2": "Tỷ lệ thắng của từng đội trên Ascent năm nay",
+      "example3": "Những tướng được chơi nhiều nhất trong 90 ngày qua",
+      "understoodAs": "Được hiểu là",
+      "manageKeys": "Quản lý khóa của tôi",
+      "remaining": "Còn {remaining} trên {share} câu hỏi trong tháng này",
+      "orgRemaining": "{name}: bạn còn {remaining} câu hỏi được bao gồm",
+      "payer": "Tính vào",
+      "personal": "Cá nhân",
+      "key": "Khóa sử dụng",
+      "included": "Câu hỏi có sẵn",
+      "orgKeyStatus": "Tính phí vào khóa của tổ chức",
+      "orgKeyRemaining": "Bạn còn {remaining} câu hỏi với khóa này",
+      "ownKeyStatus": "Tính phí vào khóa của bạn"
+    },
+    "keys": {
+      "status": {
+        "rejected": "Nhà cung cấp từ chối khóa",
+        "exhausted": "Hết tín dụng hoặc đã đạt ngân sách"
+      },
+      "addEmail": "Thêm địa chỉ email",
+      "title": "Khóa Data Explorer",
+      "subtitle": "Liên kết khóa AI của riêng bạn để tiếp tục đặt câu hỏi khi đã dùng hết phần hằng tháng.",
+      "help": "Khóa của bạn được kiểm tra với nhà cung cấp, được lưu dưới dạng mã hóa và không bao giờ hiển thị lại. Nhà cung cấp sẽ tính phí cho bạn với các câu hỏi mà khóa này trả lời.",
+      "platformUsage": "Câu hỏi đi kèm đã dùng trong tháng này",
+      "personalUsage": "Câu hỏi dùng khóa của bạn trong tháng này",
+      "keyLabel": "Khóa API",
+      "newKeyLabel": "Khóa API mới",
+      "link": "Liên kết khóa",
+      "replace": "Thay khóa",
+      "use": "Đặt làm mặc định",
+      "inUse": "Mặc định",
+      "remove": "Xóa",
+      "removeTitle": "Xóa khóa {provider} của bạn?",
+      "removeText": "Các câu hỏi sẽ không thể dùng khóa này nữa.",
+      "cancel": "Hủy",
+      "errors": {
+        "email": "Thêm địa chỉ email vào tài khoản để liên kết khóa. Địa chỉ này dùng cho cảnh báo quan trọng về khóa, ví dụ khi bị rò rỉ.",
+        "signedOut": "Phiên của bạn đã kết thúc. Hãy đăng nhập lại.",
+        "notEnabled": "Data Explorer không được mở cho tài khoản của bạn.",
+        "sanctioned": "Tài khoản của bạn đang chịu một hình phạt còn hiệu lực nên không thể thực hiện.",
+        "rateLimited": "Quá nhiều lần thử. Vui lòng đợi rồi thử lại.",
+        "failed": "Không thể lưu khóa của bạn.",
+        "provider": "Nhà cung cấp không xác định.",
+        "required": "Hãy nhập khóa API của bạn.",
+        "format": "Đây có vẻ không phải là khóa API.",
+        "rejected": "Nhà cung cấp đã từ chối khóa này.",
+        "noProduct": "Tài khoản này không có sản phẩm Infomaniak AI Tools.",
+        "unreachable": "Không thể kết nối đến nhà cung cấp. Hãy thử lại sau.",
+        "notFound": "Khóa này không còn tồn tại."
+      },
+      "orgRemaining": "{name}, số câu hỏi còn lại",
+      "done": {
+        "save": "Đã lưu khóa.",
+        "activate": "Khóa này đang được dùng.",
+        "remove": "Đã xóa khóa."
+      }
+    },
+    "docs": {
+      "title": "Cách hoạt động",
+      "intro": "Data Explorer trả lời các câu hỏi về thống kê Game Changers bằng bảng và biểu đồ. Tính năng này đang trong giai đoạn truy cập sớm.",
+      "askTitle": "Đặt câu hỏi",
+      "askText": "Viết câu hỏi bằng lời của bạn, bằng bất kỳ ngôn ngữ nào, tối đa {max} ký tự. Nêu tên tuyển thủ, đội, bản đồ, khu vực hoặc khoảng thời gian bạn quan tâm. Nếu không nêu, 90 ngày gần nhất sẽ được dùng.",
+      "askCheck": "Phía trên mỗi kết quả, mục “Được hiểu là” cho biết dữ liệu và bộ lọc đã được dùng. Hãy kiểm tra trước khi tin vào các con số và diễn đạt lại nếu đó không phải ý bạn. Trình tạo truy vấn cho bạn toàn quyền kiểm soát mà không cần AI.",
+      "dataTitle": "Dữ liệu hiện có",
+      "views": {
+        "player_stats": "Thành tích cá nhân trên từng bản đồ: hạ gục, tử vong, hỗ trợ, ACS, ADR, KAST, tỷ lệ bắn trúng đầu, rating, hạ gục đầu tiên, clutch, hạ nhiều mạng và tướng.",
+        "map_results": "Kết quả bản đồ của các đội: số bản đồ thắng, tỷ lệ thắng và số vòng, ở phe tấn công và phe phòng thủ.",
+        "match_results": "Kết quả trận đấu của các đội: số trận thắng, tỷ lệ thắng và số bản đồ thắng và thua.",
+        "team_rounds": "Đội đã làm gì trong mỗi vòng: phe, mua sắm, tỷ số, đặt bom, First Blood, lợi thế quân số, clutch và cách kết thúc.",
+        "player_rounds": "Mỗi người chơi đã làm gì trong mỗi vòng: hạ gục theo vũ khí, mạng đầu, sống sót, sát thương, trang bị, clutch, đặt và gỡ bom, kèm kết quả vòng.",
+        "kills": "Mọi pha hạ gục: ai hạ ai, bằng vũ khí gì, lúc nào, từ bao xa, số người còn sống và vòng đó có thắng không.",
+        "damage": "Sát thương giữa hai người chơi trong mỗi vòng, gồm trúng đầu, thân và chân.",
+        "vetos": "Các lượt chọn, cấm và bản đồ quyết định, phe được chọn và đội sau đó có thắng bản đồ và trận đấu không."
+      },
+      "dataScope": "Chỉ tính các bản đồ và trận đấu đã kết thúc thuộc những giải đấu đã công bố và vẫn còn hoạt động.",
+      "limitsTitle": "Giới hạn",
+      "limitScope": "Một truy vấn cần có tuyển thủ, đội hoặc giải đấu, hoặc một khoảng thời gian tối đa {days} ngày.",
+      "limitRows": "Một kết quả chứa tối đa {max} hàng.",
+      "limitRate": "Câu hỏi: 8 mỗi phút và 15 mỗi giờ. Trình tạo truy vấn: 10 mỗi phút và 30 mỗi giờ.",
+      "limitQuota": "Các câu hỏi do GC Stats chi trả được chia mỗi tháng cho tất cả những người có quyền truy cập. Trình tạo truy vấn không bị tính.",
+      "keysTitle": "Dùng khóa của riêng bạn",
+      "keysText": "Với mỗi câu hỏi, chọn câu hỏi có sẵn hoặc khóa bạn đã liên kết. Nhà cung cấp tính phí trực tiếp cho bạn.",
+      "keysWarning": "Khóa API cho phép truy cập tài khoản của bạn tại nhà cung cấp. Hãy tạo khóa chỉ dành cho GC Stats, đặt giới hạn chi tiêu, không bao giờ chia sẻ ở nơi khác và xóa khóa nếu nghi ngờ.",
+      "providers": {
+        "infomaniak": "Trong Infomaniak Manager, mở sản phẩm AI Tools của bạn, tạo token API có phạm vi AI rồi dán vào phần cài đặt.",
+        "anthropic": "Trong Anthropic Console, mở mục khóa API, tạo một khóa rồi dán vào phần cài đặt.",
+        "openai": "Trên nền tảng OpenAI, mở mục khóa API, tạo một khóa rồi dán vào phần cài đặt."
+      },
+      "helpTitle": "Cần trợ giúp?",
+      "helpText": "Hãy báo cho chúng tôi câu trả lời sai hoặc lỗi trên Discord, kèm mã tham chiếu hiển thị bên dưới thông báo."
+    }
   },
   "apiDocs": {
     "title": "Tài liệu tham chiếu API",

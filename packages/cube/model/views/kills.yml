@@ -1,0 +1,9 @@
+views:
+  - name: kills
+    description: >
+      Every kill, one row each: killer, victim, their agents, weapon, time, distance, opening and trade kills, players alive before the kill, with the state and outcome of the round for the killer's team. Use it for duels and for conditions on a single kill, e.g. the round win rate when a player kills with the Operator.
+    cubes:
+      - join_path: val_kills
+        includes: "*"
+        excludes:
+          - id

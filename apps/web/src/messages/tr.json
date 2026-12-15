@@ -1225,15 +1225,26 @@
           },
           "security": {
             "label": "Güvenlik",
-            "items": ["İki adımlı doğrulama (gizli anahtar ve kurtarma kodları, şifreli)", "Geçiş anahtarları (passkeys), yalnızca açık anahtar saklanır"]
+            "items": [
+              "İki adımlı doğrulama (gizli anahtar ve kurtarma kodları, şifreli)",
+              "Geçiş anahtarları (passkeys), yalnızca açık anahtar saklanır"
+            ]
           },
           "linked": {
             "label": "Bağlı hesaplar",
-            "items": ["Discord, Twitch veya Twitter/X kimliği", "O platformdaki ad ve avatar", "Giriş jetonları, yalnızca giriş yapmanız için kullanılır"]
+            "items": [
+              "Discord, Twitch veya Twitter/X kimliği",
+              "O platformdaki ad ve avatar",
+              "Giriş jetonları, yalnızca giriş yapmanız için kullanılır"
+            ]
           },
           "developers": {
             "label": "Geliştiriciler",
-            "items": ["API anahtarları", "OAuth uygulamaları ve verdiğiniz yetkiler", "API çağrı geçmişi"]
+            "items": [
+              "API anahtarları",
+              "OAuth uygulamaları ve verdiğiniz yetkiler",
+              "API çağrı geçmişi"
+            ]
           }
         },
         "source": "Siz, kayıt sırasında ve ayarlarınızda. Bağlı hesaplar, bağladığınızda platform tarafından iletilir.",
@@ -1245,7 +1256,11 @@
         "groups": {
           "loginLog": {
             "label": "Giriş geçmişi",
-            "items": ["Girişler, başarısız girişler ve güvenlik değişiklikleri", "Tarih", "IP adresi"]
+            "items": [
+              "Girişler, başarısız girişler ve güvenlik değişiklikleri",
+              "Tarih",
+              "IP adresi"
+            ]
           },
           "accessLogs": {
             "label": "Erişim kayıtları",
@@ -1268,11 +1283,18 @@
         "groups": {
           "requests": {
             "label": "Talepleriniz",
-            "items": ["Düzenleme önerileri ve ekiple yapılan yazışmalar", "Gönderdiğiniz şikayetler"]
+            "items": [
+              "Düzenleme önerileri ve ekiple yapılan yazışmalar",
+              "Gönderdiğiniz şikayetler"
+            ]
           },
           "moderation": {
             "label": "Moderasyon",
-            "items": ["Uyarılar ve yaptırımlar, gerekçeleriyle", "Otomatik filtremizin tespit ettiği mesajlar", "Moderasyon işlemleri geçmişi"]
+            "items": [
+              "Uyarılar ve yaptırımlar, gerekçeleriyle",
+              "Otomatik filtremizin tespit ettiği mesajlar",
+              "Moderasyon işlemleri geçmişi"
+            ]
           }
         },
         "source": "Talepleriniz ve şikayetleriniz ile moderasyon ekibimizin kararları.",
@@ -1284,15 +1306,28 @@
         "groups": {
           "identity": {
             "label": "Kimlik",
-            "items": ["Takma ad ve eski takma adlar", "Ad ve soyad", "Ülke", "Zamirler", "Doğum tarihi", "Biyografi ve sosyal medya"]
+            "items": [
+              "Takma ad ve eski takma adlar",
+              "Ad ve soyad",
+              "Ülke",
+              "Zamirler",
+              "Doğum tarihi",
+              "Biyografi ve sosyal medya"
+            ]
           },
           "career": {
             "label": "Kariyer",
-            "items": ["Takımlar ve roller", "Oynanan turnuvalar ve maçlar", "Organizasyonlar ve yapım katkıları"]
+            "items": [
+              "Takımlar ve roller",
+              "Oynanan turnuvalar ve maçlar",
+              "Organizasyonlar ve yapım katkıları"
+            ]
           },
           "hidden": {
             "label": "Asla gösterilmez",
-            "items": ["Riot hesapları, yalnızca maç istatistiklerini doğru profile bağlamak için kullanılır"]
+            "items": [
+              "Riot hesapları, yalnızca maç istatistiklerini doğru profile bağlamak için kullanılır"
+            ]
           }
         },
         "source": "Kişinin kendisi veya organizasyonu, ekibimiz herkese açık kaynaklardan (Liquipedia, resmi duyurular) ya da topluluk, ekibimizin onayladığı bir öneriyle. Riot hesapları, resmi Riot Games API'sinden veya Leaguepedia'dan gelir ya da ekibimiz tarafından girilir.",
@@ -1304,7 +1339,13 @@
         "groups": {
           "stats": {
             "label": "Oynanan her Valorant maçı için",
-            "items": ["Oynanan ajanlar", "Öldürmeler, ölümler ve asistler", "Hasar", "Ekonomi ve ekipman", "Haritadaki konumlar"]
+            "items": [
+              "Oynanan ajanlar",
+              "Öldürmeler, ölümler ve asistler",
+              "Hasar",
+              "Ekonomi ve ekipman",
+              "Haritadaki konumlar"
+            ]
           },
           "league": {
             "label": "Oynanan her League of Legends oyunu için",
@@ -1327,7 +1368,11 @@
         "groups": {
           "content": {
             "label": "Paylaştıklarınız",
-            "items": ["Forum mesajları", "Tepkiler", "Pick'em tahminleri ve grupları"]
+            "items": [
+              "Forum mesajları",
+              "Tepkiler",
+              "Pick'em tahminleri ve grupları"
+            ]
           }
         },
         "source": "Siz.",
@@ -1813,7 +1858,8 @@
     "privacy": "Gizlilik",
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord botu",
-    "productResources": "Kaynaklar"
+    "productResources": "Kaynaklar",
+    "productDataExplorer": "Data Explorer"
   },
   "forum": {
     "overview": {
@@ -1983,6 +2029,27 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "Bu ayki Infomaniak harcaması",
+      "title": "Data Explorer",
+      "subtitle": "Bu ayki kullanım ve son hatalar. Erişim, kullanıcının sayfasından verilir.",
+      "enabledUsers": "Erişimi olan kullanıcılar",
+      "platformRequests": "Dahil olan sorular",
+      "personalRequests": "Kişisel anahtarlarla sorulan sorular",
+      "errorsLastWeek": "Son 7 gündeki hatalar",
+      "tabUsers": "Kullanıcılar",
+      "tabErrors": "Hatalar",
+      "searchUsers": "Kullanıcı adı ara",
+      "searchErrors": "Referans veya kullanıcı adı ara",
+      "columnUser": "Kullanıcı",
+      "columnAccess": "Erişim",
+      "columnDate": "Tarih",
+      "columnError": "Hata",
+      "accessGranted": "Verildi",
+      "accessRemoved": "Kaldırıldı",
+      "payload": "İstek",
+      "empty": "Gösterilecek bir şey yok."
+    },
     "timezone": {
       "changed": "Yönetici saat dilimi {timezone} olarak ayarlandı."
     },
@@ -2009,6 +2076,7 @@
       "selectEmpty": "Sonuç yok."
     },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "Panel",
       "groupContent": "İçerik",
       "organizations": "Organizasyonlar",
@@ -2077,6 +2145,19 @@
       "causerSystem": "Sistem"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "Sorulara ve sorgu oluşturucuya erken erişim. Platformun aylık bütçesi, erişimi olan herkes arasında paylaşılır.",
+        "statusGranted": "Erişim verildi",
+        "statusNotGranted": "Erişim yok",
+        "grantButton": "Erişim ver",
+        "revokeButton": "Erişimi kaldır",
+        "grantSuccess": "Erişim verildi.",
+        "revokeSuccess": "Erişim kaldırıldı.",
+        "error": {
+          "notFound": "Bu kullanıcı artık mevcut değil."
+        }
+      },
       "title": "Kullanıcılar",
       "subtitle": "Hesapları ve rol atamalarını yönet.",
       "searchPlaceholder": "Kullanıcı adı veya e-posta ile ara…",
@@ -2419,7 +2500,22 @@
       "filterKindLabel": "Organizasyon türü",
       "filterKindAll": "Tüm organizasyonlar",
       "filterKindStandalone": "Standart organizasyonlar",
-      "filterKindTeam": "Takım organizasyonları"
+      "filterKindTeam": "Takım organizasyonları",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "Bu kuruluşa erişim ver",
+        "quota": "Aylık dahil soru sayısı",
+        "quotaHint": "Platform bütçesinden düşülür. 0 ise kuruluş yalnızca kendi anahtarlarını kullanabilir.",
+        "save": "Kaydet",
+        "saved": "Data Explorer erişimi kaydedildi.",
+        "errors": {
+          "notFound": "Bu kuruluş artık yok.",
+          "required": "Bir soru sayısı girin.",
+          "invalid": "0 ile 1000000 arasında bir tam sayı girin.",
+          "budget": "Platform bütçesinde yalnızca {available} soru kaldı.",
+          "failed": "Erişim kaydedilemedi."
+        }
+      }
     },
     "teams": {
       "title": "Takımlar",
@@ -6406,7 +6502,8 @@
       "logs": "Kayıtlar",
       "webhooks": "Webhook'lar",
       "discordSpace": "Discord botu",
-      "discordServers": "Sunucularım"
+      "discordServers": "Sunucularım",
+      "dataExplorer": "Data Explorer"
     },
     "switcher": {
       "selectOrganization": "Bir organizasyon seçin",
@@ -7833,6 +7930,94 @@
       "summaryTitle": "Seçim ({count})",
       "summaryEmpty": "Henüz bir şey seçilmedi.",
       "removeTarget": "{name} kaldır"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "Kuruluşunuz adına kimlerin soru sorabileceği ve kaç soru sorabileceği.",
+      "quotaUsed": "Bu ay kullanılan dahil sorular",
+      "keyUsed": "Bu ay anahtarlarınızla sorulan sorular",
+      "linkedKeys": "Bağlı anahtarlar",
+      "keysTitle": "Kuruluş anahtarları",
+      "keysHint": "Yetkili üyeler sorularında bunları seçebilir. Her anahtar şifreli saklanır ve bir daha gösterilmez.",
+      "usageTitle": "Bu ayki kullanım",
+      "usageEmpty": "Bu ay soru sorulmadı.",
+      "usageRow": "{platform} dahil, {orgKey} anahtarlarınızla",
+      "rulesTitle": "Erişim ve kotalar",
+      "rulesHint": "Varsayılan kural tüm üyeler için geçerlidir. Rollerinin kuralları onun, bir üyeye ait kural ise ikisinin yerine geçer. Birden fazla rolde en cömert olanı uygulanır. Sahiplerin erişimi her zaman vardır.",
+      "rulesEmpty": "Henüz kural yok, yalnızca sahiplerin erişimi var.",
+      "addTitle": "Kural ekle",
+      "editTitle": "{name} kuralını düzenle",
+      "save": "Kaydet",
+      "saved": "Kural kaydedildi.",
+      "cancel": "İptal",
+      "edit": "Düzenle",
+      "remove": "Kaldır",
+      "removed": "Kural kaldırıldı.",
+      "removeTitle": "Bu kural kaldırılsın mı?",
+      "removeText": "{name} bu kuralın verdiği izni kaybedecek.",
+      "columnTarget": "Kim",
+      "targetType": "Uygulanacak",
+      "targetDefault": "Varsayılan (tüm üyeler)",
+      "targetRole": "Rol",
+      "targetUser": "Üye",
+      "userPlaceholder": "Bir üye seçin",
+      "userSearch": "Üye ara",
+      "userNoResults": "Üye bulunamadı",
+      "limits": "Sınırlar",
+      "limitsHint": "Tüm sınırlara uyulmalıdır. Sınır yoksa yalnızca kuruluş kotası geçerlidir. Yüzde, aylık dahil soruların bir bölümüdür.",
+      "unlimited": "Sınırsız",
+      "value": "Değer",
+      "unit": "Birim",
+      "period": "Dönem",
+      "addLimit": "Sınır ekle",
+      "removeLimit": "Bu sınırı kaldır",
+      "units": {
+        "requests": "Soru",
+        "percent": "Kotanın %'si"
+      },
+      "periods": {
+        "day": "Günlük",
+        "week": "Haftalık",
+        "month": "Aylık",
+        "year": "Yıllık"
+      },
+      "summary": {
+        "requests": "{value} soru, {period}",
+        "percent": "Kotanın %{value} kadarı, {period}"
+      },
+      "errors": {
+        "required": "Bir rol veya üye seçin.",
+        "notMember": "Bu hesabın kuruluşa erişimi yok.",
+        "role": "Bu rol kuruluşta bulunmuyor.",
+        "duplicate": "Bu seçim için zaten bir kural var.",
+        "notFound": "Bu kural artık yok.",
+        "notEnabled": "Data Explorer kuruluşunuza açık değil.",
+        "failed": "Kural kaydedilemedi."
+      },
+      "limitErrors": {
+        "invalid": "Bu sınır geçerli değil.",
+        "value": "En az 1 olan bir tam sayı girin.",
+        "percent": "Yüzde 100'ü aşamaz.",
+        "percentPeriod": "Yüzde yalnızca aylık uygulanır.",
+        "duplicate": "Bu sınır bu dönem için zaten tanımlı.",
+        "tooMany": "Çok fazla sınır."
+      },
+      "blocks": {
+        "label": "Bir üyeye bu anahtarı yasakla",
+        "forbid": "Yasakla",
+        "empty": "Tüm yetkili üyeler kullanabilir.",
+        "allow": "{name} için tekrar izin ver",
+        "forbidden": "Üyeye bu anahtar yasaklandı.",
+        "allowed": "Üyeye tekrar izin verildi.",
+        "errors": {
+          "required": "Bir üye seçin.",
+          "notMember": "Bu hesabın kuruluşa erişimi yok.",
+          "duplicate": "Bu anahtar bu üyeye zaten yasak.",
+          "notFound": "Bu anahtar veya yasak artık yok.",
+          "notEnabled": "Data Explorer kuruluşunuza açık değil.",
+          "failed": "Değişiklik kaydedilemedi."
+        }
+      }
     }
   },
   "globalSearch": {
@@ -9090,6 +9275,466 @@
     "third": "Üçüncülük",
     "single": "{rank}. sıra",
     "range": "{from}.-{to}. sıra"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "Sorgu oluşturucu",
+    "builderSubtitle": "Game Changers maç verilerinden kendi tablolarını ve grafiklerini oluştur.",
+    "access": {
+      "login": "Giriş yap",
+      "signedOut": {
+        "title": "Devam etmek için giriş yap",
+        "text": "Data Explorer erken erişimde ve bir hesap gerektiriyor."
+      },
+      "notEnabled": {
+        "title": "Erken erişim",
+        "text": "Data Explorer henüz hesabına açık değil."
+      },
+      "sanctioned": {
+        "title": "Erişim askıya alındı",
+        "text": "Hesabındaki etkin bir yaptırım sorgu çalıştırmanı engelliyor."
+      }
+    },
+    "views": {
+      "player_stats": "Oyuncu istatistikleri",
+      "map_results": "Harita sonuçları",
+      "match_results": "Maç sonuçları",
+      "team_rounds": "Takım rauntları",
+      "player_rounds": "Oyuncu rauntları",
+      "kills": "Öldürmeler",
+      "damage": "Hasar",
+      "vetos": "Harita vetoları"
+    },
+    "form": {
+      "view": "Veri",
+      "measures": "Ölçümler",
+      "dimensions": "Gruplama ölçütü",
+      "granularity": "Tarih hassasiyeti",
+      "filters": "Filtreler",
+      "scopeHelp": "Bir oyuncuya, bir takıma veya bir turnuvaya (eşittir) ya da en fazla bir yıllık bir tarih aralığına göre filtrele.",
+      "addFilter": "Filtre ekle",
+      "removeFilter": "Bu filtreyi kaldır",
+      "value": "Değer",
+      "chooseValue": "Bir değer seç",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "sortBy": "Sırala",
+      "sortDefault": "İlk ölçüm",
+      "descending": "Azalan",
+      "ascending": "Artan",
+      "limit": "Satır sınırı",
+      "run": "Sorguyu çalıştır",
+      "running": "Çalıştırılıyor...",
+      "searchField": "Alan ara",
+      "addSort": "Sıralama ekle",
+      "removeSort": "Bu sıralamayı kaldır"
+    },
+    "pickers": {
+      "player": "Bir oyuncu seç",
+      "team": "Bir takım seç",
+      "tournament": "Bir turnuva seç",
+      "search": "Ara...",
+      "noResults": "Sonuç yok"
+    },
+    "operators": {
+      "equals": "eşittir",
+      "notEquals": "eşit değil",
+      "contains": "içerir",
+      "notContains": "içermez",
+      "gt": "büyüktür",
+      "gte": "en az",
+      "lt": "küçüktür",
+      "lte": "en fazla",
+      "set": "değeri var",
+      "notSet": "boş",
+      "inDateRange": "arasında"
+    },
+    "granularity": {
+      "day": "Gün",
+      "week": "Hafta",
+      "month": "Ay",
+      "year": "Yıl"
+    },
+    "boolean": {
+      "true": "Evet",
+      "false": "Hayır"
+    },
+    "results": {
+      "loading": "Sorgun çalıştırılıyor...",
+      "empty": "Bu sorguyla eşleşen veri yok.",
+      "rowCount": "{count, plural, one {# satır} other {# satır}}",
+      "truncated": "İlk {count} satır. Kalanını görmek için satır sınırını yükselt veya filtre ekle.",
+      "chartTitle": "{measure} (ilk {count} satır)"
+    },
+    "errors": {
+      "keyExhausted": "Anahtarınızda kredi kalmadı veya bütçe sınırına ulaşıldı. Sağlayıcınızdan yükleme yapın ya da başka bir anahtar seçin.",
+      "orgKeyExhausted": "Kuruluş anahtarında kredi kalmadı veya bütçe sınırına ulaşıldı. Bir sahibe bildirin ya da başka bir anahtar seçin.",
+      "platformBudget": "Dahil olan sorular kullanılamıyor: GC Stats aylık bütçesine ulaşıldı. Kendi anahtarlarınızdan birini seçin.",
+      "signedOut": "Oturumun sona erdi. Tekrar giriş yap.",
+      "notEnabled": "Data Explorer hesabına açık değil.",
+      "sanctioned": "Hesabındaki etkin bir yaptırım sorgu çalıştırmanı engelliyor.",
+      "rateLimited": "Çok fazla sorgu. Tekrar denemeden önce birkaç dakika bekle.",
+      "unavailable": "Data Explorer geçici olarak kullanılamıyor.",
+      "failed": "Bu sorgu çalıştırılamadı.",
+      "reference": "Referans: {id}",
+      "fields": {
+        "required": "En az bir ölçüm veya bir gruplama seç.",
+        "invalid": "Bu değer geçerli değil.",
+        "unknownMember": "Bu alan bu veriler için kullanılamıyor.",
+        "tooMany": "Çok fazla değer seçildi.",
+        "operator": "Bu koşul bu alana uygulanamaz.",
+        "valueRequired": "Bir değer gir.",
+        "valueTooLong": "Bu değer çok uzun.",
+        "number": "Bir sayı gir.",
+        "date": "Geçerli bir tarih gir.",
+        "dateOrder": "Başlangıç tarihi bitiş tarihinden önce olmalı.",
+        "limit": "1 ile {max} arasında bir tam sayı gir.",
+        "scope": "Sorguyu daralt: bir oyuncuya, bir takıma veya bir turnuvaya (eşittir) ya da en fazla bir yıllık bir tarih aralığına göre filtrele.",
+        "duplicate": "Her alan yalnızca bir kez sıralanabilir."
+      },
+      "quota": "Bu ay dahil sorunuz kalmadı. Anahtarlarınızdan birini seçin veya bir anahtar bağlayın.",
+      "busy": "Yapay zeka hizmeti meşgul. Bir dakika sonra tekrar dene.",
+      "keyRejected": "Sağlayıcın anahtarını reddetti.",
+      "model": "Soru işlenemedi. Tekrar dene.",
+      "unanswerable": "Bu soru mevcut verilerle yanıtlanamıyor. Soruyu farklı şekilde yaz veya sorgu oluşturucuyu kullan.",
+      "unknownName": "“{name}” ile eşleşen bir şey yok. Yazımı kontrol et.",
+      "question": {
+        "required": "Bir soru gir.",
+        "tooLong": "En fazla {max} karakter kullan."
+      },
+      "orgKeyRejected": "Kuruluşun sağlayıcısı anahtarı reddetti. Bir sahipten kontrol etmesini isteyin.",
+      "orgQuota": "Bu kuruluşta bu yolla sizin için soru kalmadı. Başka bir anahtar veya hesap seçin.",
+      "payer": "Bu hesabı artık kullanamazsınız. Sayfayı yenileyin.",
+      "keyUnavailable": "Bu anahtarı artık kullanamazsınız. Başka birini seçin."
+    },
+    "members": {
+      "tournament_id": "Turnuva",
+      "team_id": "Takım",
+      "player_id": "Oyuncu",
+      "opponent_id": "Rakip",
+      "tournament_name": "Turnuva adı",
+      "tournament_region": "Bölge",
+      "tournament_category": "Kategori",
+      "stage_name": "Aşama",
+      "played_at": "Tarih",
+      "patch": "Yama",
+      "map_name": "Harita",
+      "player_handle": "Oyuncu adı",
+      "player_country_code": "Ülke",
+      "team_name": "Takım adı",
+      "opponent_name": "Rakip adı",
+      "agent_name": "Ajan",
+      "is_forfeit": "Hükmen",
+      "best_of": "Best of",
+      "maps_played": "Oynanan haritalar",
+      "maps_won": "Kazanılan haritalar",
+      "map_win_rate": "Harita kazanma oranı (%)",
+      "matches_played": "Oynanan maçlar",
+      "matches_won": "Kazanılan maçlar",
+      "match_win_rate": "Maç kazanma oranı (%)",
+      "rounds_played": "Oynanan rauntlar",
+      "total_kills": "Toplam öldürme",
+      "avg_kills": "Harita başına öldürme",
+      "max_kills": "En yüksek öldürme",
+      "total_deaths": "Toplam ölüm",
+      "avg_deaths": "Harita başına ölüm",
+      "total_assists": "Toplam asist",
+      "avg_assists": "Harita başına asist",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "En yüksek ACS",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "Kafadan vuruş (%)",
+      "rating": "Rating",
+      "total_first_kills": "Toplam ilk öldürme",
+      "avg_first_kills": "Harita başına ilk öldürme",
+      "total_first_deaths": "Toplam ilk ölüm",
+      "avg_first_deaths": "Harita başına ilk ölüm",
+      "total_trade_kills": "Trade öldürmeleri",
+      "total_traded_deaths": "Trade edilen ölümler",
+      "total_clutches_won": "Kazanılan clutchlar",
+      "total_clutches_played": "Oynanan clutchlar",
+      "clutch_win_rate": "Clutch kazanma oranı (%)",
+      "total_multikills_2k": "2K rauntları",
+      "total_multikills_3k": "3K rauntları",
+      "total_multikills_4k": "4K rauntları",
+      "total_aces": "Ace sayısı",
+      "total_maps_won": "Toplam kazanılan harita",
+      "total_maps_lost": "Toplam kaybedilen harita",
+      "total_rounds_won": "Kazanılan rauntlar",
+      "total_rounds_lost": "Kaybedilen rauntlar",
+      "attack_round_win_rate": "Saldırı raundu kazanma oranı (%)",
+      "defense_round_win_rate": "Savunma raundu kazanma oranı (%)",
+      "rounds": "Raunt",
+      "rounds_won": "Kazanılan raunt",
+      "round_win_rate": "Raunt kazanma oranı",
+      "total_damage": "Toplam hasar",
+      "avg_damage": "Ortalama hasar",
+      "total_headshots": "Kafa isabeti",
+      "total_bodyshots": "Gövde isabeti",
+      "total_legshots": "Bacak isabeti",
+      "headshot_rate": "Kafadan vurma oranı",
+      "map_number": "Harita numarası",
+      "victim_agent": "Kurbanın ajanı",
+      "damage": "Hasar",
+      "headshots": "Rauntta kafa isabeti",
+      "bodyshots": "Rauntta gövde isabeti",
+      "legshots": "Rauntta bacak isabeti",
+      "round_number": "Raunt numarası",
+      "side": "Taraf",
+      "round_won": "Raunt kazanıldı",
+      "is_pistol": "Tabanca rauntu",
+      "buy_type": "Satın alma türü",
+      "opponent_buy_type": "Rakip satın alma türü",
+      "opening_kill_rate": "Açılış öldürme oranı",
+      "trade_kill_rate": "Takas öldürme oranı",
+      "traded_rate": "Takaslanan öldürme oranı",
+      "avg_time_seconds": "Ortalama öldürme zamanı (sn)",
+      "avg_distance_meters": "Ortalama mesafe (m)",
+      "max_distance_meters": "En uzun mesafe (m)",
+      "killer_country_code": "Öldürenin ülkesi",
+      "killer_agent": "Öldürenin ajanı",
+      "victim_country_code": "Kurbanın ülkesi",
+      "weapon": "Silah",
+      "damage_type": "Hasar türü",
+      "is_secondary_fire": "İkincil ateş",
+      "assist_count": "Öldürmedeki asist",
+      "time_seconds": "Raunt içi zaman (sn)",
+      "kill_order": "Raunttaki öldürme sırası",
+      "killer_kill_number": "Öldürenin kaçıncı öldürmesi",
+      "is_opening": "Açılış öldürmesi",
+      "is_trade": "Takas öldürmesi",
+      "is_traded": "Takaslandı",
+      "is_after_plant": "Kurulumdan sonra",
+      "is_teamkill": "Takım arkadaşı öldürme",
+      "killer_team_alive": "Öldüren takımda hayatta",
+      "victim_team_alive": "Kurban takımında hayatta",
+      "distance_meters": "Mesafe (m)",
+      "killer_loadout_weapon": "Öldürenin aldığı silah",
+      "victim_loadout_weapon": "Kurbanın aldığı silah",
+      "killer_loadout_value": "Öldürenin ekipman değeri",
+      "victim_loadout_value": "Kurbanın ekipman değeri",
+      "win_type": "Raunt bitiş şekli",
+      "is_overtime": "Uzatma",
+      "plant_site": "Kurulum bölgesi",
+      "score_before": "Raunt öncesi skor",
+      "opponent_score_before": "Öncesinde rakip skoru",
+      "score_difference_before": "Öncesindeki skor farkı",
+      "kills_per_round": "Raunt başına öldürme",
+      "damage_per_round": "Raunt başına hasar",
+      "survival_rate": "Hayatta kalma oranı",
+      "kast_rate": "Raunt bazlı KAST",
+      "total_plants": "Kurulum",
+      "total_defuses": "İmha",
+      "total_multikill_rounds": "Çoklu öldürmeli raunt",
+      "total_operator_kills": "Operator öldürmesi",
+      "avg_loadout_value": "Ortalama ekipman değeri",
+      "avg_money_spent": "Ortalama harcanan kredi",
+      "is_planted": "Spike kuruldu",
+      "previous_round_won": "Önceki raunt kazanıldı",
+      "got_first_blood": "İlk kanı takım aldı",
+      "max_man_advantage": "En büyük sayı üstünlüğü",
+      "max_man_disadvantage": "En büyük sayı dezavantajı",
+      "armor": "Zırh",
+      "loadout_value": "Ekipman değeri",
+      "money_spent": "Harcanan kredi",
+      "money_remaining": "Kalan kredi",
+      "combat_score": "Savaş puanı",
+      "kills": "Rauntta öldürme",
+      "deaths": "Rauntta ölüm",
+      "assists": "Rauntta asist",
+      "damage_received": "Alınan hasar",
+      "is_first_kill": "İlk öldürmeyi aldı",
+      "is_first_death": "İlk ölen",
+      "trade_kills": "Rauntta takas öldürmesi",
+      "was_traded": "Ölümü takaslandı",
+      "survived": "Hayatta kaldı",
+      "has_kast": "KAST rauntu",
+      "planted": "Spike kurdu",
+      "defused": "Spike imha etti",
+      "clutch_opponents": "Clutch rakip sayısı (1vN)",
+      "clutch_won": "Clutch kazanıldı",
+      "first_kill_time_seconds": "İlk öldürme zamanı (sn)",
+      "first_kill_weapon": "İlk öldürme silahı",
+      "death_time_seconds": "Ölüm zamanı (sn)",
+      "death_weapon": "Öldüren silah",
+      "melee_kills": "Bıçak öldürmesi",
+      "ability_kills": "Yetenek öldürmesi",
+      "ultimate_kills": "Ulti öldürmesi",
+      "total_fall_deaths": "Düşme ölümü",
+      "total_ability1_kills": "Yetenek 1 öldürmesi",
+      "total_ability2_kills": "Yetenek 2 öldürmesi",
+      "total_grenade_kills": "El bombası öldürmesi",
+      "total_ultimate_kills": "Toplam ulti öldürmesi",
+      "plant_rate": "Kurulum oranı",
+      "first_blood_rate": "İlk kan oranı",
+      "avg_plant_time_seconds": "Ortalama kurulum zamanı (sn)",
+      "avg_first_blood_time_seconds": "Ortalama ilk kan zamanı (sn)",
+      "plant_time_seconds": "Kurulum zamanı (sn)",
+      "opponent_loadout_value": "Rakip ekipman değeri",
+      "operators": "Eldeki Operator",
+      "opponent_operators": "Rakip Operator",
+      "first_blood_weapon": "İlk kan silahı",
+      "first_blood_time_seconds": "İlk kan zamanı (sn)",
+      "total_vetos": "Veto adımı",
+      "total_picks": "Seçim",
+      "total_bans": "Yasaklama",
+      "veto_type": "Veto türü",
+      "veto_order": "Veto sırası",
+      "picked_side": "Seçilen taraf",
+      "side_picked_by": "Tarafı seçen",
+      "victim_id": "Kurban",
+      "victim_handle": "Kurban",
+      "killer_id": "Öldüren",
+      "killer_handle": "Öldüren",
+      "first_blood_player_id": "İlk kanı alan",
+      "first_blood_player_handle": "İlk kanı alan",
+      "first_death_player_id": "İlk ölen oyuncu",
+      "first_death_player_handle": "İlk ölen oyuncu",
+      "planter_id": "Kuran",
+      "planter_handle": "Kuran",
+      "defuser_id": "İmha eden",
+      "defuser_handle": "İmha eden",
+      "clutcher_id": "Clutch oyuncusu",
+      "clutcher_handle": "Clutch oyuncusu",
+      "killer_team_id": "Öldüren takım",
+      "killer_team_name": "Öldüren takım",
+      "victim_team_id": "Kurbanın takımı",
+      "victim_team_name": "Kurbanın takımı",
+      "operator_kills": "Operator öldürmesi",
+      "outlaw_kills": "Outlaw öldürmesi",
+      "marshal_kills": "Marshal öldürmesi",
+      "vandal_kills": "Vandal öldürmesi",
+      "phantom_kills": "Phantom öldürmesi",
+      "guardian_kills": "Guardian öldürmesi",
+      "bulldog_kills": "Bulldog öldürmesi",
+      "spectre_kills": "Spectre öldürmesi",
+      "stinger_kills": "Stinger öldürmesi",
+      "judge_kills": "Judge öldürmesi",
+      "bucky_kills": "Bucky öldürmesi",
+      "odin_kills": "Odin öldürmesi",
+      "ares_kills": "Ares öldürmesi",
+      "sheriff_kills": "Sheriff öldürmesi",
+      "ghost_kills": "Ghost öldürmesi",
+      "frenzy_kills": "Frenzy öldürmesi",
+      "classic_kills": "Classic öldürmesi",
+      "bandit_kills": "Bandit öldürmesi",
+      "warden_kills": "Warden öldürmesi",
+      "shorty_kills": "Shorty öldürmesi",
+      "total_clutches_1v1_won": "Kazanılan 1v1 clutch",
+      "total_clutches_1v1_played": "Oynanan 1v1 clutch",
+      "total_clutches_1v2_won": "Kazanılan 1v2 clutch",
+      "total_clutches_1v2_played": "Oynanan 1v2 clutch",
+      "total_clutches_1v3_won": "Kazanılan 1v3 clutch",
+      "total_clutches_1v3_played": "Oynanan 1v3 clutch",
+      "total_clutches_1v4_won": "Kazanılan 1v4 clutch",
+      "total_clutches_1v4_played": "Oynanan 1v4 clutch",
+      "total_clutches_1v5_won": "Kazanılan 1v5 clutch",
+      "total_clutches_1v5_played": "Oynanan 1v5 clutch"
+    },
+    "askTitle": "Bir soru sor",
+    "askSubtitle": "Game Changers istatistiklerini kendi cümlelerinle sor, bir tablo ve grafik al.",
+    "ask": {
+      "budgetSpent": "GC Stats aylık bütçesine ulaşıldı",
+      "label": "Sorun",
+      "placeholder": "2026 yılında EMEA'da ACS'ye göre en iyi 10 oyuncu",
+      "submit": "Sor",
+      "submitting": "Sorun okunuyor...",
+      "examplesTitle": "Örnekler",
+      "example1": "Bu yıl EMEA'da ACS'ye göre en iyi 10 oyuncu",
+      "example2": "Bu yıl her takımın Ascent haritasındaki kazanma oranı",
+      "example3": "Son 90 günde en çok oynanan ajanlar",
+      "understoodAs": "Anlaşılan",
+      "manageKeys": "Anahtarlarımı yönet",
+      "remaining": "Bu ay {share} sorudan {remaining} tanesi kaldı",
+      "orgRemaining": "{name}: size kalan dahil soru sayısı {remaining}",
+      "payer": "Kullanılacak hesap",
+      "personal": "Kişisel",
+      "key": "Kullanılan anahtar",
+      "included": "Dahil sorular",
+      "orgKeyStatus": "Kuruluşun anahtarına faturalandırılır",
+      "orgKeyRemaining": "Bu anahtarla {remaining} sorunuz kaldı",
+      "ownKeyStatus": "Anahtarınıza faturalandırılır"
+    },
+    "keys": {
+      "status": {
+        "rejected": "Anahtar sağlayıcı tarafından reddedildi",
+        "exhausted": "Kredi bitti veya bütçeye ulaşıldı"
+      },
+      "addEmail": "Eposta adresi ekle",
+      "title": "Data Explorer anahtarları",
+      "subtitle": "Aylık hakkın dolduğunda soru sormaya devam etmek için kendi yapay zeka anahtarını bağla.",
+      "help": "Anahtarın sağlayıcısında doğrulanır, şifrelenmiş olarak saklanır ve bir daha gösterilmez. Yanıtladığı soruların ücretini sağlayıcı senden alır.",
+      "platformUsage": "Bu ay kullanılan dahil sorular",
+      "personalUsage": "Bu ay anahtarınla sorulan sorular",
+      "keyLabel": "API anahtarı",
+      "newKeyLabel": "Yeni API anahtarı",
+      "link": "Anahtarı bağla",
+      "replace": "Anahtarı değiştir",
+      "use": "Varsayılan yap",
+      "inUse": "Varsayılan",
+      "remove": "Kaldır",
+      "removeTitle": "{provider} anahtarın kaldırılsın mı?",
+      "removeText": "Sorular artık onu kullanamayacak.",
+      "cancel": "İptal",
+      "errors": {
+        "email": "Anahtar bağlamak için hesabınıza bir eposta adresi ekleyin. Anahtarla ilgili kritik uyarılar için kullanılır, örneğin bir sızıntı.",
+        "signedOut": "Oturumun sona erdi. Tekrar giriş yap.",
+        "notEnabled": "Data Explorer hesabına açık değil.",
+        "sanctioned": "Hesabındaki etkin bir yaptırım bunu engelliyor.",
+        "rateLimited": "Çok fazla deneme. Tekrar denemeden önce bekle.",
+        "failed": "Anahtarın kaydedilemedi.",
+        "provider": "Bilinmeyen sağlayıcı.",
+        "required": "API anahtarını gir.",
+        "format": "Bu bir API anahtarına benzemiyor.",
+        "rejected": "Sağlayıcı bu anahtarı reddetti.",
+        "noProduct": "Bu hesapta Infomaniak AI Tools ürünü yok.",
+        "unreachable": "Sağlayıcıya ulaşılamadı. Daha sonra tekrar dene.",
+        "notFound": "Bu anahtar artık mevcut değil."
+      },
+      "orgRemaining": "{name}, kalan sorular",
+      "done": {
+        "save": "Anahtar kaydedildi.",
+        "activate": "Anahtar artık kullanımda.",
+        "remove": "Anahtar kaldırıldı."
+      }
+    },
+    "docs": {
+      "title": "Nasıl çalışır",
+      "intro": "Data Explorer, Game Changers istatistikleriyle ilgili soruları bir tablo ve grafikle yanıtlar. Şu anda erken erişimdedir.",
+      "askTitle": "Soru sorma",
+      "askText": "Sorunu kendi kelimelerinle, istediğin dilde, en fazla {max} karakterle yaz. İlgilendiğin oyuncuları, takımları, haritaları, bölgeleri veya dönemi belirt. Hiçbiri belirtilmezse son 90 gün kullanılır.",
+      "askCheck": "Her sonucun üzerinde “Anlaşılan” bölümü, kullanılan verileri ve filtreleri gösterir. Rakamlara güvenmeden önce bunları kontrol et ve kastettiğin bu değilse soruyu yeniden ifade et. Sorgu oluşturucu, yapay zeka olmadan tam kontrol sağlar.",
+      "dataTitle": "Mevcut veriler",
+      "views": {
+        "player_stats": "Her haritadaki bireysel performans: öldürmeler, ölümler, asistler, ACS, ADR, KAST, kafadan vuruş oranı, rating, ilk öldürmeler, clutch anları, çoklu öldürmeler ve ajanlar.",
+        "map_results": "Takımların harita sonuçları: kazanılan haritalar, kazanma oranı ve rauntlar, saldırıda ve savunmada.",
+        "match_results": "Takımların maç sonuçları: kazanılan maçlar, kazanma oranı ile kazanılan ve kaybedilen haritalar.",
+        "team_rounds": "Bir takımın her rauntta yaptıkları: taraf, satın alma, skor, kurulum, ilk kan, sayı üstünlüğü, clutch ve bitiş şekli.",
+        "player_rounds": "Her oyuncunun her rauntta yaptıkları: silaha göre öldürme, ilk öldürme, hayatta kalma, hasar, ekipman, clutch, kurulum ve imha, raunt sonucuyla.",
+        "kills": "Her öldürme: kim kimi, hangi silahla, ne zaman, hangi mesafeden, o an kaç kişi hayattaydı ve raunt kazanıldı mı.",
+        "damage": "Her rauntta iki oyuncu arasındaki hasar; kafa, gövde ve bacak isabetleriyle.",
+        "vetos": "Harita seçimleri, yasakları ve belirleyici haritalar, seçilen taraf ve takımın haritayı ile maçı kazanıp kazanmadığı."
+      },
+      "dataScope": "Yalnızca yayınlanmış ve hâlâ etkin olan turnuvaların tamamlanmış haritaları ve maçları sayılır.",
+      "limitsTitle": "Sınırlar",
+      "limitScope": "Bir sorgu için bir oyuncu, takım veya turnuva ya da en fazla {days} günlük bir dönem gerekir.",
+      "limitRows": "Bir sonuç en fazla {max} satır içerir.",
+      "limitRate": "Sorular: dakikada 8 ve saatte 15. Sorgu oluşturucu: dakikada 10 ve saatte 30.",
+      "limitQuota": "GC Stats tarafından ödenen sorular her ay erişimi olan herkes arasında paylaştırılır. Sorgu oluşturucu sayılmaz.",
+      "keysTitle": "Kendi anahtarını kullanma",
+      "keysText": "Her soruda dahil soruları veya bağladığınız anahtarı seçin. Sağlayıcınız doğrudan size fatura keser.",
+      "keysWarning": "API anahtarı, sağlayıcıdaki hesabına erişim sağlar. Yalnızca GC Stats için bir anahtar oluştur, harcama sınırı belirle, başka hiçbir yerde paylaşma ve şüphe duyarsan sil.",
+      "providers": {
+        "infomaniak": "Infomaniak Manager içinde AI Tools ürününü aç, AI kapsamına sahip bir API jetonu oluştur ve ayarlarına yapıştır.",
+        "anthropic": "Anthropic Console içinde API anahtarları bölümünü aç, bir anahtar oluştur ve ayarlarına yapıştır.",
+        "openai": "OpenAI platformunda API anahtarları bölümünü aç, bir anahtar oluştur ve ayarlarına yapıştır."
+      },
+      "helpTitle": "Yardıma mı ihtiyacın var?",
+      "helpText": "Yanlış bir yanıtı veya hatayı, mesajın altında gösterilen referansla birlikte Discord sunucumuzda bize bildir."
+    }
   },
   "apiDocs": {
     "title": "API referansı",

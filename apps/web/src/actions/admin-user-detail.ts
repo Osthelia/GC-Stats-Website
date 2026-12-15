@@ -92,6 +92,25 @@ export async function adminRevokeUserSessions(userId: string): Promise<ActionRes
   return { ok: true };
 }
 
+/** Early access to the Data Explorer: the platform budget is split between the users who have it. */
+export async function setUserDataExplorerAccess(userId: string, enabled: boolean): Promise<ActionResult> {
+  const actor = await requireUsersManageActor();
+
+  const [existing] = await db.select({ id: users.id, enabled: users.dataExplorerEnabled }).from(users).where(eq(users.id, userId)).limit(1);
+  if (!existing) return { ok: false, error: "notFound" };
+
+  await db.update(users).set({ dataExplorerEnabled: enabled === true }).where(eq(users.id, userId));
+  await logAccountActivity({
+    userId,
+    actorUserId: actor.userId,
+    event: "updated",
+    description: enabled === true ? "Data Explorer access granted" : "Data Explorer access removed",
+    changes: { dataExplorerEnabled: { old: existing.enabled, new: enabled === true } },
+    properties: { section: "dataExplorerAccess" },
+  });
+  return { ok: true };
+}
+
 /** Individual "can author news" grant, independent of any organization — the other way to get it is through an organization's own organization.news.edit/publish permission (organization_access + organization_role_permissions). See schema/auth.ts's users.isAuthor comment. */
 export async function setUserAuthorAccess(userId: string, isAuthor: boolean): Promise<ActionResult> {
   const actor = await requireUsersManageActor();

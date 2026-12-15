@@ -25,6 +25,7 @@ import {
   ScrollText,
   Webhook,
   Bot,
+  ChartColumn,
 } from "lucide-react";
 import { ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 
@@ -39,6 +40,8 @@ export type DashboardNavItem = {
   permission?: string;
   /** Hidden for an organization linked to a team (no public profile, its staff comes from the team, no production credits). */
   hiddenForTeamLinked?: boolean;
+  /** Only for an organization granted the Data Explorer. */
+  requiresDataExplorer?: boolean;
 };
 
 // Mirrors admin-nav-items.ts's shape (top item + collapsible groups, shared
@@ -84,6 +87,7 @@ export const DASHBOARD_ORG_NAV_GROUPS: { key: string; labelKey: string; items: D
     items: [
       { href: (id) => `/dashboard/${id}/api-keys`, labelKey: "apiKeys", icon: KeySquare, permission: ORGANIZATION_PERMISSIONS.apiKeysManage },
       { href: (id) => `/dashboard/${id}/webhooks`, labelKey: "webhooks", icon: Webhook, permission: ORGANIZATION_PERMISSIONS.apiKeysManage },
+      { href: (id) => `/dashboard/${id}/data-explorer`, labelKey: "dataExplorer", icon: ChartColumn, ownerOnly: true, requiresDataExplorer: true },
     ],
   },
 ];

@@ -20,7 +20,7 @@ import { ApiKeysPanel } from "@/components/admin/api-keys-panel";
 import { GAMES } from "@gc-stats/db/game";
 import { UserRolesPanel } from "@/components/admin/user-roles-panel";
 import { UserAuthMethodsPanel } from "@/components/admin/user-auth-methods-panel";
-import { AuthorAccessPanel } from "@/components/admin/author-access-panel";
+import { UserAccessPanel } from "@/components/admin/user-access-panel";
 import { LinkedPlayerPanel } from "@/components/admin/linked-player-panel";
 import { UserSanctionsPanel } from "@/components/admin/user-sanctions-panel";
 import { UserReportsPanel } from "@/components/admin/user-reports-panel";
@@ -158,7 +158,8 @@ export default async function AdminUserDetailPage({
               canManage={access.isSuperAdmin}
             />
           ))}
-          <AuthorAccessPanel userId={profile.id} isAuthor={profile.isAuthor} canManage={canManageUsers} />
+          <UserAccessPanel kind="author" userId={profile.id} granted={profile.isAuthor} canManage={canManageUsers} />
+          <UserAccessPanel kind="dataExplorer" userId={profile.id} granted={profile.dataExplorerEnabled} canManage={canManageUsers} />
           {canViewPlayer && <LinkedPlayerPanel players={linkedPlayer} />}
           {canViewOrganizations && <UserOrganizationsPanel organizations={userOrganizations} />}
         </div>

@@ -735,7 +735,11 @@
     "riotData": {
       "title": "Riot 경기 데이터",
       "text": "GC Stats는 추적 대상 대회의 일부로 확인된 경기에 대해 Riot Games 공식 API에서 직접 경기 통계를 가져와요. League of Legends는 통계를 Leaguepedia에서 가져오거나, 저희 팀이 직접 입력하기도 해요. 여기에는 다음이 포함돼요.",
-      "items": ["참가 선수의 Riot ID (게임 이름 및 태그라인)", "추적 대상 대회의 일부로 확인된 경기의 전적", "경기 내 통계: 스코어보드, 퍼포먼스 요약 등"],
+      "items": [
+        "참가 선수의 Riot ID (게임 이름 및 태그라인)",
+        "추적 대상 대회의 일부로 확인된 경기의 전적",
+        "경기 내 통계: 스코어보드, 퍼포먼스 요약 등"
+      ],
       "optIn": "이는 공개된 경쟁 데이터이므로, 추적 대상 대회 경기에 등장하는 모든 선수의 기본 경기 참여 정보(이름, 통계)가 기록돼요. 추가 프로필 정보(자기소개, 소셜 링크, 사진)는 선수 또는 팀의 동의가 있을 때만 추가돼요.",
       "correction": "본 데이터에 등장하는 선수로서 정정이나 삭제를 요청하고 싶다면 언제든지 문의해 주세요 (자세한 내용은 개인정보처리방침을 참고해 주세요)."
     },
@@ -888,7 +892,11 @@
     },
     "infoNeeded": {
       "title": "제공해야 할 정보",
-      "items": ["해당 페이지의 링크(URL) 또는 콘텐츠에 대한 정확한 설명", "소유권 증명 또는 공식 프로필 링크", "요청의 성격(전체 삭제 또는 수정)"]
+      "items": [
+        "해당 페이지의 링크(URL) 또는 콘텐츠에 대한 정확한 설명",
+        "소유권 증명 또는 공식 프로필 링크",
+        "요청의 성격(전체 삭제 또는 수정)"
+      ]
     },
     "channels": {
       "discord": "Discord로 연락하기",
@@ -1217,15 +1225,26 @@
           },
           "security": {
             "label": "보안",
-            "items": ["2단계 인증(비밀 키와 복구 코드, 암호화)", "패스키(공개 키만 보관)"]
+            "items": [
+              "2단계 인증(비밀 키와 복구 코드, 암호화)",
+              "패스키(공개 키만 보관)"
+            ]
           },
           "linked": {
             "label": "연결된 계정",
-            "items": ["Discord, Twitch 또는 Twitter/X ID", "해당 플랫폼의 이름과 아바타", "로그인 토큰(로그인에만 사용)"]
+            "items": [
+              "Discord, Twitch 또는 Twitter/X ID",
+              "해당 플랫폼의 이름과 아바타",
+              "로그인 토큰(로그인에만 사용)"
+            ]
           },
           "developers": {
             "label": "개발자",
-            "items": ["API 키", "OAuth 애플리케이션과 허용한 권한", "API 호출 기록"]
+            "items": [
+              "API 키",
+              "OAuth 애플리케이션과 허용한 권한",
+              "API 호출 기록"
+            ]
           }
         },
         "source": "가입 시와 설정에서 회원님이 입력한 정보. 연결된 계정은 연결할 때 해당 플랫폼이 전달합니다.",
@@ -1237,7 +1256,11 @@
         "groups": {
           "loginLog": {
             "label": "로그인 기록",
-            "items": ["로그인, 로그인 실패, 보안 변경", "날짜", "IP 주소"]
+            "items": [
+              "로그인, 로그인 실패, 보안 변경",
+              "날짜",
+              "IP 주소"
+            ]
           },
           "accessLogs": {
             "label": "접속 로그",
@@ -1260,11 +1283,18 @@
         "groups": {
           "requests": {
             "label": "회원님의 요청",
-            "items": ["수정 제안과 팀과의 대화", "회원님이 보낸 신고"]
+            "items": [
+              "수정 제안과 팀과의 대화",
+              "회원님이 보낸 신고"
+            ]
           },
           "moderation": {
             "label": "운영 관리",
-            "items": ["경고와 제재, 그리고 그 사유", "자동 필터가 감지한 메시지", "운영 조치 기록"]
+            "items": [
+              "경고와 제재, 그리고 그 사유",
+              "자동 필터가 감지한 메시지",
+              "운영 조치 기록"
+            ]
           }
         },
         "source": "회원님의 요청과 신고, 그리고 운영팀의 결정.",
@@ -1276,15 +1306,28 @@
         "groups": {
           "identity": {
             "label": "신원",
-            "items": ["닉네임과 이전 닉네임", "이름과 성", "국가", "대명사", "생년월일", "소개와 SNS"]
+            "items": [
+              "닉네임과 이전 닉네임",
+              "이름과 성",
+              "국가",
+              "대명사",
+              "생년월일",
+              "소개와 SNS"
+            ]
           },
           "career": {
             "label": "경력",
-            "items": ["팀과 역할", "참가한 대회와 경기", "조직과 제작 크레딧"]
+            "items": [
+              "팀과 역할",
+              "참가한 대회와 경기",
+              "조직과 제작 크레딧"
+            ]
           },
           "hidden": {
             "label": "표시되지 않음",
-            "items": ["Riot 계정. 경기 통계를 올바른 프로필에 연결하는 데만 사용"]
+            "items": [
+              "Riot 계정. 경기 통계를 올바른 프로필에 연결하는 데만 사용"
+            ]
           }
         },
         "source": "본인 또는 소속 조직, 공개 자료(Liquipedia, 공식 발표)를 바탕으로 한 저희 팀, 또는 저희 팀이 승인한 커뮤니티 제안. Riot 계정은 Riot Games 공식 API나 Leaguepedia에서 가져오거나 저희 팀이 입력합니다.",
@@ -1296,7 +1339,13 @@
         "groups": {
           "stats": {
             "label": "플레이한 VALORANT 경기마다",
-            "items": ["플레이한 요원", "킬, 데스, 어시스트", "피해량", "경제와 장비", "맵 위의 위치"]
+            "items": [
+              "플레이한 요원",
+              "킬, 데스, 어시스트",
+              "피해량",
+              "경제와 장비",
+              "맵 위의 위치"
+            ]
           },
           "league": {
             "label": "플레이한 League of Legends 게임마다",
@@ -1319,7 +1368,11 @@
         "groups": {
           "content": {
             "label": "게시한 내용",
-            "items": ["포럼 메시지", "반응", "Pick'em 예측과 그룹"]
+            "items": [
+              "포럼 메시지",
+              "반응",
+              "Pick'em 예측과 그룹"
+            ]
           }
         },
         "source": "회원님.",
@@ -1805,7 +1858,8 @@
     "privacy": "개인정보처리방침",
     "productOpenData": "OpenData",
     "productDiscordBot": "디스코드 봇",
-    "productResources": "자료"
+    "productResources": "자료",
+    "productDataExplorer": "Data Explorer"
   },
   "forum": {
     "overview": {
@@ -1975,6 +2029,27 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "이번 달 Infomaniak 지출",
+      "title": "Data Explorer",
+      "subtitle": "이번 달 사용량과 최근 오류입니다. 액세스는 각 사용자의 페이지에서 허용합니다.",
+      "enabledUsers": "액세스 권한이 있는 사용자",
+      "platformRequests": "제공량 내 질문",
+      "personalRequests": "본인 키로 한 질문",
+      "errorsLastWeek": "최근 7일간의 오류",
+      "tabUsers": "사용자",
+      "tabErrors": "오류",
+      "searchUsers": "사용자명 검색",
+      "searchErrors": "참조 번호 또는 사용자명 검색",
+      "columnUser": "사용자",
+      "columnAccess": "액세스",
+      "columnDate": "날짜",
+      "columnError": "오류",
+      "accessGranted": "허용됨",
+      "accessRemoved": "제거됨",
+      "payload": "요청",
+      "empty": "표시할 항목이 없습니다."
+    },
     "timezone": {
       "changed": "관리자 시간대가 {timezone}(으)로 설정되었습니다."
     },
@@ -2001,6 +2076,7 @@
       "selectEmpty": "결과가 없습니다."
     },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "대시보드",
       "groupContent": "콘텐츠",
       "organizations": "단체",
@@ -2069,6 +2145,19 @@
       "causerSystem": "시스템"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "질문 기능과 쿼리 빌더의 얼리 액세스입니다. 플랫폼의 월간 예산은 액세스 권한이 있는 모든 사용자가 나눠 사용합니다.",
+        "statusGranted": "액세스 허용됨",
+        "statusNotGranted": "액세스 없음",
+        "grantButton": "액세스 허용",
+        "revokeButton": "액세스 제거",
+        "grantSuccess": "액세스가 허용되었습니다.",
+        "revokeSuccess": "액세스가 제거되었습니다.",
+        "error": {
+          "notFound": "이 사용자는 더 이상 존재하지 않습니다."
+        }
+      },
       "title": "사용자",
       "subtitle": "계정과 역할 배정을 관리합니다.",
       "searchPlaceholder": "사용자명 또는 이메일로 검색…",
@@ -2411,7 +2500,22 @@
       "filterKindLabel": "조직 유형",
       "filterKindAll": "모든 조직",
       "filterKindStandalone": "일반 조직",
-      "filterKindTeam": "팀 조직"
+      "filterKindTeam": "팀 조직",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "이 조직에 접근 권한 부여",
+        "quota": "월 포함 질문 수",
+        "quotaHint": "플랫폼 예산에서 차감됩니다. 0이면 조직은 자체 키만 사용할 수 있습니다.",
+        "save": "저장",
+        "saved": "Data Explorer 접근 권한을 저장했습니다.",
+        "errors": {
+          "notFound": "이 조직은 더 이상 없습니다.",
+          "required": "질문 수를 입력하세요.",
+          "invalid": "0에서 1000000 사이의 정수를 입력하세요.",
+          "budget": "플랫폼 예산에 질문 {available}개만 남았습니다.",
+          "failed": "접근 권한을 저장하지 못했습니다."
+        }
+      }
     },
     "teams": {
       "title": "팀",
@@ -6398,7 +6502,8 @@
       "logs": "로그",
       "webhooks": "Webhook",
       "discordSpace": "Discord 봇",
-      "discordServers": "내 서버"
+      "discordServers": "내 서버",
+      "dataExplorer": "Data Explorer"
     },
     "switcher": {
       "selectOrganization": "조직 선택",
@@ -7825,6 +7930,94 @@
       "summaryTitle": "선택 ({count})",
       "summaryEmpty": "아직 선택된 항목이 없습니다.",
       "removeTarget": "{name} 제거"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "조직 이름으로 질문할 수 있는 사람과 그 수를 관리합니다.",
+      "quotaUsed": "이번 달 사용한 포함 질문",
+      "keyUsed": "이번 달 조직 키 질문",
+      "linkedKeys": "연결된 키",
+      "keysTitle": "조직 키",
+      "keysHint": "권한이 있는 멤버는 질문에 이 키를 선택할 수 있습니다. 모든 키는 암호화되어 저장되며 다시 표시되지 않습니다.",
+      "usageTitle": "이번 달 사용량",
+      "usageEmpty": "이번 달에는 질문이 없습니다.",
+      "usageRow": "포함 {platform}개, 조직 키 {orgKey}개",
+      "rulesTitle": "접근 및 할당량",
+      "rulesHint": "기본 규칙은 모든 멤버에게 적용됩니다. 역할 규칙이 기본값을 대신하고, 멤버 규칙이 둘 다 대신합니다. 역할이 여러 개면 가장 넉넉한 규칙이 적용됩니다. 소유자는 항상 접근할 수 있습니다.",
+      "rulesEmpty": "규칙이 없어 소유자만 접근할 수 있습니다.",
+      "addTitle": "규칙 추가",
+      "editTitle": "{name} 규칙 편집",
+      "save": "저장",
+      "saved": "규칙을 저장했습니다.",
+      "cancel": "취소",
+      "edit": "편집",
+      "remove": "삭제",
+      "removed": "규칙을 삭제했습니다.",
+      "removeTitle": "이 규칙을 삭제할까요?",
+      "removeText": "{name}은(는) 이 규칙이 허용하는 권한을 잃습니다.",
+      "columnTarget": "대상",
+      "targetType": "적용 대상",
+      "targetDefault": "기본값 (모든 멤버)",
+      "targetRole": "역할",
+      "targetUser": "멤버",
+      "userPlaceholder": "멤버 선택",
+      "userSearch": "멤버 검색",
+      "userNoResults": "멤버를 찾을 수 없습니다",
+      "limits": "한도",
+      "limitsHint": "모든 한도를 지켜야 합니다. 한도가 없으면 조직 할당량만 적용됩니다. 비율은 월 포함 질문의 일부입니다.",
+      "unlimited": "제한 없음",
+      "value": "값",
+      "unit": "단위",
+      "period": "기간",
+      "addLimit": "한도 추가",
+      "removeLimit": "이 한도 삭제",
+      "units": {
+        "requests": "질문",
+        "percent": "할당량의 %"
+      },
+      "periods": {
+        "day": "하루",
+        "week": "일주일",
+        "month": "한 달",
+        "year": "일 년"
+      },
+      "summary": {
+        "requests": "질문 {value}개, {period}",
+        "percent": "할당량의 {value}%, {period}"
+      },
+      "errors": {
+        "required": "역할이나 멤버를 선택하세요.",
+        "notMember": "이 계정은 조직에 접근할 수 없습니다.",
+        "role": "이 역할은 조직에 없습니다.",
+        "duplicate": "이 대상의 규칙이 이미 있습니다.",
+        "notFound": "이 규칙은 더 이상 없습니다.",
+        "notEnabled": "Data Explorer가 조직에 열려 있지 않습니다.",
+        "failed": "규칙을 저장하지 못했습니다."
+      },
+      "limitErrors": {
+        "invalid": "유효하지 않은 한도입니다.",
+        "value": "1 이상의 정수를 입력하세요.",
+        "percent": "비율은 100을 넘을 수 없습니다.",
+        "percentPeriod": "비율은 월 단위만 가능합니다.",
+        "duplicate": "이 기간의 한도가 이미 설정되어 있습니다.",
+        "tooMany": "한도가 너무 많습니다."
+      },
+      "blocks": {
+        "label": "멤버의 이 키 사용 금지",
+        "forbid": "금지",
+        "empty": "권한이 있는 모든 멤버가 사용할 수 있습니다.",
+        "allow": "{name} 다시 허용",
+        "forbidden": "이 멤버의 키 사용을 금지했습니다.",
+        "allowed": "멤버를 다시 허용했습니다.",
+        "errors": {
+          "required": "멤버를 선택하세요.",
+          "notMember": "이 계정은 조직에 접근할 수 없습니다.",
+          "duplicate": "이 멤버는 이미 이 키를 사용할 수 없습니다.",
+          "notFound": "이 키 또는 제한이 더 이상 없습니다.",
+          "notEnabled": "조직에 Data Explorer가 열려 있지 않습니다.",
+          "failed": "변경 사항을 저장하지 못했습니다."
+        }
+      }
     }
   },
   "globalSearch": {
@@ -9082,6 +9275,466 @@
     "third": "3위",
     "single": "{rank}위",
     "range": "{from}-{to}위"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "쿼리 빌더",
+    "builderSubtitle": "Game Changers 경기 데이터로 나만의 표와 차트를 만들어 보세요.",
+    "access": {
+      "login": "로그인",
+      "signedOut": {
+        "title": "계속하려면 로그인하세요",
+        "text": "Data Explorer는 얼리 액세스 중이며 계정이 필요합니다."
+      },
+      "notEnabled": {
+        "title": "얼리 액세스",
+        "text": "아직 회원님의 계정에는 Data Explorer가 열려 있지 않습니다."
+      },
+      "sanctioned": {
+        "title": "이용 정지",
+        "text": "계정에 적용 중인 제재가 있어 쿼리를 실행할 수 없습니다."
+      }
+    },
+    "views": {
+      "player_stats": "선수 통계",
+      "map_results": "맵 결과",
+      "match_results": "경기 결과",
+      "team_rounds": "팀 라운드",
+      "player_rounds": "선수 라운드",
+      "kills": "킬",
+      "damage": "피해량",
+      "vetos": "맵 밴픽"
+    },
+    "form": {
+      "view": "데이터",
+      "measures": "측정 항목",
+      "dimensions": "그룹 기준",
+      "granularity": "날짜 단위",
+      "filters": "필터",
+      "scopeHelp": "선수, 팀 또는 대회(같음)로 필터링하거나, 최대 1년의 기간으로 필터링하세요.",
+      "addFilter": "필터 추가",
+      "removeFilter": "이 필터 삭제",
+      "value": "값",
+      "chooseValue": "값 선택",
+      "from": "시작일",
+      "to": "종료일",
+      "sortBy": "정렬 기준",
+      "sortDefault": "첫 번째 측정 항목",
+      "descending": "내림차순",
+      "ascending": "오름차순",
+      "limit": "행 수 제한",
+      "run": "쿼리 실행",
+      "running": "실행 중...",
+      "searchField": "항목 검색",
+      "addSort": "정렬 추가",
+      "removeSort": "이 정렬 제거"
+    },
+    "pickers": {
+      "player": "선수 선택",
+      "team": "팀 선택",
+      "tournament": "대회 선택",
+      "search": "검색...",
+      "noResults": "결과 없음"
+    },
+    "operators": {
+      "equals": "같음",
+      "notEquals": "같지 않음",
+      "contains": "포함",
+      "notContains": "포함하지 않음",
+      "gt": "초과",
+      "gte": "이상",
+      "lt": "미만",
+      "lte": "이하",
+      "set": "값 있음",
+      "notSet": "비어 있음",
+      "inDateRange": "기간"
+    },
+    "granularity": {
+      "day": "일",
+      "week": "주",
+      "month": "월",
+      "year": "연도"
+    },
+    "boolean": {
+      "true": "예",
+      "false": "아니요"
+    },
+    "results": {
+      "loading": "쿼리를 실행하는 중...",
+      "empty": "이 쿼리와 일치하는 데이터가 없습니다.",
+      "rowCount": "{count, plural, other {#개 행}}",
+      "truncated": "처음 {count}개 행입니다. 나머지를 보려면 행 수 제한을 늘리거나 필터를 추가하세요.",
+      "chartTitle": "{measure} (처음 {count}개 행)"
+    },
+    "errors": {
+      "keyExhausted": "키의 크레딧이 없거나 예산 한도에 도달했습니다. 제공업체에서 충전하거나 다른 키를 선택하세요.",
+      "orgKeyExhausted": "조직 키의 크레딧이 없거나 예산 한도에 도달했습니다. 소유자에게 알리거나 다른 키를 선택하세요.",
+      "platformBudget": "포함된 질문을 사용할 수 없습니다. GC Stats의 월 예산에 도달했습니다. 본인의 키를 선택하세요.",
+      "signedOut": "세션이 종료되었습니다. 다시 로그인하세요.",
+      "notEnabled": "회원님의 계정에는 Data Explorer가 열려 있지 않습니다.",
+      "sanctioned": "계정에 적용 중인 제재가 있어 쿼리를 실행할 수 없습니다.",
+      "rateLimited": "쿼리가 너무 많습니다. 몇 분 후에 다시 시도하세요.",
+      "unavailable": "Data Explorer를 일시적으로 사용할 수 없습니다.",
+      "failed": "이 쿼리를 실행할 수 없습니다.",
+      "reference": "참조 번호: {id}",
+      "fields": {
+        "required": "측정 항목이나 그룹 기준을 하나 이상 선택하세요.",
+        "invalid": "유효하지 않은 값입니다.",
+        "unknownMember": "이 데이터에서는 사용할 수 없는 필드입니다.",
+        "tooMany": "선택한 값이 너무 많습니다.",
+        "operator": "이 필드에는 적용할 수 없는 조건입니다.",
+        "valueRequired": "값을 입력하세요.",
+        "valueTooLong": "값이 너무 깁니다.",
+        "number": "숫자를 입력하세요.",
+        "date": "올바른 날짜를 입력하세요.",
+        "dateOrder": "시작일은 종료일보다 앞서야 합니다.",
+        "limit": "1에서 {max} 사이의 정수를 입력하세요.",
+        "scope": "쿼리 범위를 좁히세요. 선수, 팀 또는 대회(같음)로 필터링하거나, 최대 1년의 기간으로 필터링하세요.",
+        "duplicate": "각 항목은 한 번만 정렬할 수 있습니다."
+      },
+      "quota": "이번 달 포함된 질문이 남아 있지 않습니다. 내 키를 선택하거나 키를 연결하세요.",
+      "busy": "AI 서비스가 혼잡합니다. 1분 후에 다시 시도하세요.",
+      "keyRejected": "제공업체가 회원님의 키를 거부했습니다.",
+      "model": "질문을 처리할 수 없습니다. 다시 시도하세요.",
+      "unanswerable": "현재 데이터로는 이 질문에 답할 수 없습니다. 다르게 표현하거나 쿼리 빌더를 사용하세요.",
+      "unknownName": "“{name}”과(와) 일치하는 항목이 없습니다. 철자를 확인하세요.",
+      "question": {
+        "required": "질문을 입력하세요.",
+        "tooLong": "최대 {max}자까지 입력할 수 있습니다."
+      },
+      "orgKeyRejected": "조직의 공급자가 키를 거부했습니다. 소유자에게 확인을 요청하세요.",
+      "orgQuota": "이 방식으로는 조직에 남은 질문이 없습니다. 다른 키나 계정을 선택하세요.",
+      "payer": "더 이상 이 계정을 사용할 수 없습니다. 페이지를 새로고침하세요.",
+      "keyUnavailable": "더 이상 이 키를 사용할 수 없습니다. 다른 키를 선택하세요."
+    },
+    "members": {
+      "tournament_id": "대회",
+      "team_id": "팀",
+      "player_id": "선수",
+      "opponent_id": "상대",
+      "tournament_name": "대회 이름",
+      "tournament_region": "지역",
+      "tournament_category": "카테고리",
+      "stage_name": "스테이지",
+      "played_at": "날짜",
+      "patch": "패치",
+      "map_name": "맵",
+      "player_handle": "선수 이름",
+      "player_country_code": "국가",
+      "team_name": "팀 이름",
+      "opponent_name": "상대 이름",
+      "agent_name": "요원",
+      "is_forfeit": "몰수",
+      "best_of": "Best of",
+      "maps_played": "플레이한 맵",
+      "maps_won": "승리한 맵",
+      "map_win_rate": "맵 승률 (%)",
+      "matches_played": "치른 경기",
+      "matches_won": "승리한 경기",
+      "match_win_rate": "경기 승률 (%)",
+      "rounds_played": "플레이한 라운드",
+      "total_kills": "총 킬",
+      "avg_kills": "맵당 킬",
+      "max_kills": "최다 킬",
+      "total_deaths": "총 데스",
+      "avg_deaths": "맵당 데스",
+      "total_assists": "총 어시스트",
+      "avg_assists": "맵당 어시스트",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "최고 ACS",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "헤드샷 (%)",
+      "rating": "레이팅",
+      "total_first_kills": "총 퍼스트 킬",
+      "avg_first_kills": "맵당 퍼스트 킬",
+      "total_first_deaths": "총 퍼스트 데스",
+      "avg_first_deaths": "맵당 퍼스트 데스",
+      "total_trade_kills": "트레이드 킬",
+      "total_traded_deaths": "트레이드된 데스",
+      "total_clutches_won": "성공한 클러치",
+      "total_clutches_played": "클러치 시도",
+      "clutch_win_rate": "클러치 성공률 (%)",
+      "total_multikills_2k": "2K 라운드",
+      "total_multikills_3k": "3K 라운드",
+      "total_multikills_4k": "4K 라운드",
+      "total_aces": "에이스",
+      "total_maps_won": "총 승리 맵",
+      "total_maps_lost": "총 패배 맵",
+      "total_rounds_won": "승리한 라운드",
+      "total_rounds_lost": "패배한 라운드",
+      "attack_round_win_rate": "공격 라운드 승률 (%)",
+      "defense_round_win_rate": "수비 라운드 승률 (%)",
+      "rounds": "라운드",
+      "rounds_won": "승리한 라운드",
+      "round_win_rate": "라운드 승률",
+      "total_damage": "총 피해량",
+      "avg_damage": "평균 피해량",
+      "total_headshots": "헤드샷 수",
+      "total_bodyshots": "몸샷 수",
+      "total_legshots": "다리샷 수",
+      "headshot_rate": "헤드샷 비율",
+      "map_number": "맵 번호",
+      "victim_agent": "희생자 요원",
+      "damage": "피해량",
+      "headshots": "라운드 헤드샷",
+      "bodyshots": "라운드 몸샷",
+      "legshots": "라운드 다리샷",
+      "round_number": "라운드 번호",
+      "side": "진영",
+      "round_won": "라운드 승리",
+      "is_pistol": "권총 라운드",
+      "buy_type": "구매 유형",
+      "opponent_buy_type": "상대 구매 유형",
+      "opening_kill_rate": "첫 킬 비율",
+      "trade_kill_rate": "트레이드 킬 비율",
+      "traded_rate": "되갚아진 킬 비율",
+      "avg_time_seconds": "평균 킬 시간 (초)",
+      "avg_distance_meters": "평균 거리 (m)",
+      "max_distance_meters": "최장 거리 (m)",
+      "killer_country_code": "처치자 국가",
+      "killer_agent": "처치자 요원",
+      "victim_country_code": "희생자 국가",
+      "weapon": "무기",
+      "damage_type": "피해 유형",
+      "is_secondary_fire": "보조 사격",
+      "assist_count": "킬 어시스트 수",
+      "time_seconds": "라운드 내 시간 (초)",
+      "kill_order": "라운드 내 킬 순서",
+      "killer_kill_number": "처치자의 몇 번째 킬",
+      "is_opening": "첫 킬",
+      "is_trade": "트레이드 킬",
+      "is_traded": "되갚아짐",
+      "is_after_plant": "설치 후",
+      "is_teamkill": "팀 킬",
+      "killer_team_alive": "처치 팀 생존 인원",
+      "victim_team_alive": "희생 팀 생존 인원",
+      "distance_meters": "거리 (m)",
+      "killer_loadout_weapon": "처치자 구매 무기",
+      "victim_loadout_weapon": "희생자 구매 무기",
+      "killer_loadout_value": "처치자 장비 가치",
+      "victim_loadout_value": "희생자 장비 가치",
+      "win_type": "라운드 종료 방식",
+      "is_overtime": "연장전",
+      "plant_site": "설치 지점",
+      "score_before": "라운드 전 점수",
+      "opponent_score_before": "라운드 전 상대 점수",
+      "score_difference_before": "라운드 전 점수 차",
+      "kills_per_round": "라운드당 킬",
+      "damage_per_round": "라운드당 피해량",
+      "survival_rate": "생존율",
+      "kast_rate": "라운드 KAST",
+      "total_plants": "설치 횟수",
+      "total_defuses": "해체 횟수",
+      "total_multikill_rounds": "멀티킬 라운드",
+      "total_operator_kills": "Operator 킬",
+      "avg_loadout_value": "평균 장비 가치",
+      "avg_money_spent": "평균 사용 크레드",
+      "is_planted": "스파이크 설치됨",
+      "previous_round_won": "이전 라운드 승리",
+      "got_first_blood": "팀 선취점",
+      "max_man_advantage": "최대 수적 우위",
+      "max_man_disadvantage": "최대 수적 열세",
+      "armor": "방어구",
+      "loadout_value": "장비 가치",
+      "money_spent": "사용 크레드",
+      "money_remaining": "남은 크레드",
+      "combat_score": "전투 점수",
+      "kills": "라운드 킬",
+      "deaths": "라운드 데스",
+      "assists": "라운드 어시스트",
+      "damage_received": "받은 피해량",
+      "is_first_kill": "첫 킬 달성",
+      "is_first_death": "첫 번째 사망",
+      "trade_kills": "라운드 트레이드 킬",
+      "was_traded": "데스 트레이드됨",
+      "survived": "생존",
+      "has_kast": "KAST 라운드",
+      "planted": "스파이크 설치",
+      "defused": "스파이크 해체",
+      "clutch_opponents": "클러치 상대 수 (1vN)",
+      "clutch_won": "클러치 성공",
+      "first_kill_time_seconds": "첫 킬 시간 (초)",
+      "first_kill_weapon": "첫 킬 무기",
+      "death_time_seconds": "사망 시간 (초)",
+      "death_weapon": "당한 무기",
+      "melee_kills": "칼 킬",
+      "ability_kills": "스킬 킬",
+      "ultimate_kills": "궁극기 킬",
+      "total_fall_deaths": "낙사",
+      "total_ability1_kills": "스킬 1 킬",
+      "total_ability2_kills": "스킬 2 킬",
+      "total_grenade_kills": "수류탄 킬",
+      "total_ultimate_kills": "총 궁극기 킬",
+      "plant_rate": "설치율",
+      "first_blood_rate": "선취점 비율",
+      "avg_plant_time_seconds": "평균 설치 시간 (초)",
+      "avg_first_blood_time_seconds": "평균 선취점 시간 (초)",
+      "plant_time_seconds": "설치 시간 (초)",
+      "opponent_loadout_value": "상대 장비 가치",
+      "operators": "보유 Operator 수",
+      "opponent_operators": "상대 Operator 수",
+      "first_blood_weapon": "선취점 무기",
+      "first_blood_time_seconds": "선취점 시간 (초)",
+      "total_vetos": "밴픽 횟수",
+      "total_picks": "픽 횟수",
+      "total_bans": "밴 횟수",
+      "veto_type": "밴픽 유형",
+      "veto_order": "밴픽 순서",
+      "picked_side": "선택한 진영",
+      "side_picked_by": "진영 선택 팀",
+      "victim_id": "희생자",
+      "victim_handle": "희생자",
+      "killer_id": "처치자",
+      "killer_handle": "처치자",
+      "first_blood_player_id": "선취점 선수",
+      "first_blood_player_handle": "선취점 선수",
+      "first_death_player_id": "첫 사망 선수",
+      "first_death_player_handle": "첫 사망 선수",
+      "planter_id": "설치자",
+      "planter_handle": "설치자",
+      "defuser_id": "해체자",
+      "defuser_handle": "해체자",
+      "clutcher_id": "클러치 선수",
+      "clutcher_handle": "클러치 선수",
+      "killer_team_id": "처치 팀",
+      "killer_team_name": "처치 팀",
+      "victim_team_id": "희생 팀",
+      "victim_team_name": "희생 팀",
+      "operator_kills": "Operator 킬",
+      "outlaw_kills": "Outlaw 킬",
+      "marshal_kills": "Marshal 킬",
+      "vandal_kills": "Vandal 킬",
+      "phantom_kills": "Phantom 킬",
+      "guardian_kills": "Guardian 킬",
+      "bulldog_kills": "Bulldog 킬",
+      "spectre_kills": "Spectre 킬",
+      "stinger_kills": "Stinger 킬",
+      "judge_kills": "Judge 킬",
+      "bucky_kills": "Bucky 킬",
+      "odin_kills": "Odin 킬",
+      "ares_kills": "Ares 킬",
+      "sheriff_kills": "Sheriff 킬",
+      "ghost_kills": "Ghost 킬",
+      "frenzy_kills": "Frenzy 킬",
+      "classic_kills": "Classic 킬",
+      "bandit_kills": "Bandit 킬",
+      "warden_kills": "Warden 킬",
+      "shorty_kills": "Shorty 킬",
+      "total_clutches_1v1_won": "1v1 클러치 성공",
+      "total_clutches_1v1_played": "1v1 클러치 시도",
+      "total_clutches_1v2_won": "1v2 클러치 성공",
+      "total_clutches_1v2_played": "1v2 클러치 시도",
+      "total_clutches_1v3_won": "1v3 클러치 성공",
+      "total_clutches_1v3_played": "1v3 클러치 시도",
+      "total_clutches_1v4_won": "1v4 클러치 성공",
+      "total_clutches_1v4_played": "1v4 클러치 시도",
+      "total_clutches_1v5_won": "1v5 클러치 성공",
+      "total_clutches_1v5_played": "1v5 클러치 시도"
+    },
+    "askTitle": "질문하기",
+    "askSubtitle": "Game Changers 통계를 자유롭게 질문하면 표와 차트를 받을 수 있습니다.",
+    "ask": {
+      "budgetSpent": "GC Stats 월 예산 도달",
+      "label": "질문",
+      "placeholder": "2026년 EMEA ACS 상위 10명 선수",
+      "submit": "질문하기",
+      "submitting": "질문을 읽는 중...",
+      "examplesTitle": "예시",
+      "example1": "올해 EMEA ACS 상위 10명 선수",
+      "example2": "올해 Ascent에서 각 팀의 승률",
+      "example3": "최근 90일 동안 가장 많이 플레이된 요원",
+      "understoodAs": "이해한 내용",
+      "manageKeys": "내 키 관리",
+      "remaining": "이번 달 남은 질문: {share}개 중 {remaining}개",
+      "orgRemaining": "{name}: 사용 가능한 포함 질문이 {remaining}개 남았습니다",
+      "payer": "차감 대상",
+      "personal": "개인",
+      "key": "사용할 키",
+      "included": "포함된 질문",
+      "orgKeyStatus": "조직 키로 청구됩니다",
+      "orgKeyRemaining": "이 키로 남은 질문 {remaining}개",
+      "ownKeyStatus": "내 키로 청구됩니다"
+    },
+    "keys": {
+      "status": {
+        "rejected": "제공업체가 키를 거부함",
+        "exhausted": "크레딧 소진 또는 예산 한도 도달"
+      },
+      "addEmail": "이메일 주소 추가",
+      "title": "Data Explorer 키",
+      "subtitle": "월간 제공량을 모두 사용한 후에도 계속 질문하려면 본인의 AI 키를 연결하세요.",
+      "help": "키는 제공업체를 통해 확인되며, 암호화되어 저장되고 다시 표시되지 않습니다. 답변한 질문에 대한 요금은 제공업체가 청구합니다.",
+      "platformUsage": "이번 달에 사용한 기본 제공 질문",
+      "personalUsage": "이번 달 내 키로 한 질문",
+      "keyLabel": "API 키",
+      "newKeyLabel": "새 API 키",
+      "link": "키 연결",
+      "replace": "키 교체",
+      "use": "기본값으로 설정",
+      "inUse": "기본값",
+      "remove": "삭제",
+      "removeTitle": "{provider} 키를 삭제할까요?",
+      "removeText": "더 이상 질문에 이 키를 사용할 수 없습니다.",
+      "cancel": "취소",
+      "errors": {
+        "email": "키를 연결하려면 계정에 이메일 주소를 추가하세요. 유출과 같은 키 관련 긴급 알림에 사용됩니다.",
+        "signedOut": "세션이 종료되었습니다. 다시 로그인하세요.",
+        "notEnabled": "회원님의 계정에는 Data Explorer가 열려 있지 않습니다.",
+        "sanctioned": "계정에 적용 중인 제재가 있어 이 작업을 할 수 없습니다.",
+        "rateLimited": "시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.",
+        "failed": "키를 저장할 수 없습니다.",
+        "provider": "알 수 없는 제공업체입니다.",
+        "required": "API 키를 입력하세요.",
+        "format": "API 키 형식이 아닌 것 같습니다.",
+        "rejected": "제공업체가 이 키를 거부했습니다.",
+        "noProduct": "이 계정에는 Infomaniak AI Tools 제품이 없습니다.",
+        "unreachable": "제공업체에 연결할 수 없습니다. 나중에 다시 시도하세요.",
+        "notFound": "이 키는 더 이상 존재하지 않습니다."
+      },
+      "orgRemaining": "{name} 남은 질문",
+      "done": {
+        "save": "키를 저장했습니다.",
+        "activate": "이 키를 사용합니다.",
+        "remove": "키를 삭제했습니다."
+      }
+    },
+    "docs": {
+      "title": "이용 방법",
+      "intro": "Data Explorer는 Game Changers 통계에 관한 질문에 표와 차트로 답합니다. 현재 얼리 액세스 단계입니다.",
+      "askTitle": "질문하기",
+      "askText": "원하는 언어로 자유롭게 {max}자 이내의 질문을 작성하세요. 관심 있는 선수, 팀, 맵, 지역 또는 기간을 알려 주세요. 지정하지 않으면 최근 90일이 사용됩니다.",
+      "askCheck": "각 결과 위의 “이해한 내용”에는 사용된 데이터와 필터가 표시됩니다. 수치를 신뢰하기 전에 확인하고, 의도한 것과 다르면 질문을 바꿔 보세요. 쿼리 빌더를 사용하면 AI 없이 모든 것을 직접 설정할 수 있습니다.",
+      "dataTitle": "제공 데이터",
+      "views": {
+        "player_stats": "맵별 개인 성적: 킬, 데스, 어시스트, ACS, ADR, KAST, 헤드샷 비율, 레이팅, 퍼스트 킬, 클러치, 멀티킬, 요원.",
+        "map_results": "팀의 맵 결과: 승리한 맵, 승률, 라운드(공격 및 수비).",
+        "match_results": "팀의 경기 결과: 승리한 경기, 승률, 승리한 맵과 패배한 맵.",
+        "team_rounds": "라운드별 팀 기록: 진영, 구매, 점수, 설치, 선취점, 수적 우위, 클러치, 종료 방식.",
+        "player_rounds": "라운드별 선수 기록: 무기별 킬, 첫 킬, 생존, 피해량, 장비, 클러치, 설치와 해체, 라운드 결과.",
+        "kills": "모든 킬: 누가 누구를, 어떤 무기로, 언제, 얼마나 먼 거리에서, 생존 인원과 라운드 승패.",
+        "damage": "라운드별 두 선수 간 피해량(헤드, 몸, 다리 포함).",
+        "vetos": "맵 픽, 밴, 결정전, 선택한 진영과 이후 맵 및 경기 승리 여부."
+      },
+      "dataScope": "게시되어 있고 여전히 활성 상태인 대회의 완료된 맵과 경기만 집계됩니다.",
+      "limitsTitle": "제한",
+      "limitScope": "쿼리에는 선수, 팀 또는 대회를 지정하거나 최대 {days}일의 기간을 지정해야 합니다.",
+      "limitRows": "결과는 최대 {max}행입니다.",
+      "limitRate": "질문: 분당 8개, 시간당 15개. 쿼리 빌더: 분당 10개, 시간당 30개.",
+      "limitQuota": "GC Stats가 비용을 부담하는 질문은 매월 접근 권한이 있는 모든 사람에게 나누어 배정됩니다. 쿼리 빌더는 포함되지 않습니다.",
+      "keysTitle": "본인의 키 사용하기",
+      "keysText": "질문할 때마다 포함된 질문이나 연결한 키를 선택하세요. 제공업체가 직접 청구합니다.",
+      "keysWarning": "API 키는 제공업체에 있는 계정에 접근할 수 있게 해 줍니다. GC Stats 전용 키를 만들고, 지출 한도를 설정하고, 다른 곳에는 절대 공유하지 말고, 의심스러우면 삭제하세요.",
+      "providers": {
+        "infomaniak": "Infomaniak Manager에서 AI Tools 제품을 열고 AI 범위의 API 토큰을 생성한 뒤 설정에 붙여 넣으세요.",
+        "anthropic": "Anthropic Console에서 API 키 메뉴를 열고 키를 생성한 뒤 설정에 붙여 넣으세요.",
+        "openai": "OpenAI 플랫폼에서 API 키 메뉴를 열고 키를 생성한 뒤 설정에 붙여 넣으세요."
+      },
+      "helpTitle": "도움이 필요하신가요?",
+      "helpText": "잘못된 답변이나 오류는 메시지 아래에 표시된 참조 번호와 함께 Discord로 알려 주세요."
+    }
   },
   "apiDocs": {
     "title": "API 레퍼런스",

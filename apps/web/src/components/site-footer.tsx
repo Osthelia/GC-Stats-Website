@@ -44,6 +44,7 @@ export function SiteFooter() {
         { label: t("productAllMatches"), href: "/match" },
         { label: t("productTournaments"), href: "/tournaments" },
         { label: t("productOpenData"), href: "/opendata" },
+        { label: t("productDataExplorer"), href: "/data-explorer" },
         { label: t("productForum"), href: "/forum" },
         { label: t("productDiscordBot"), href: "/discord-bot" },
         { label: t("productResources"), href: "/resources" },

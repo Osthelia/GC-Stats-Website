@@ -10,7 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { pgTable, bigserial, bigint, text, jsonb, boolean, char, uuid, unique, index, smallint, date } from "drizzle-orm/pg-core";
+import { pgTable, bigserial, bigint, text, jsonb, boolean, char, uuid, unique, index, smallint, date, integer } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { tstzrange } from "./custom-types";
 import { users } from "./auth";
@@ -50,6 +50,9 @@ export const organizations = pgTable("organizations", {
   bio: text("bio"),
   liquipediaLink: text("liquipedia_link"),
   maxPermissions: jsonb("max_permissions"),
+  // Granted by a site admin. The quota counts questions per month on the platform key, 0 means the organization's own keys only.
+  dataExplorerEnabled: boolean("data_explorer_enabled").notNull().default(false),
+  dataExplorerMonthlyQuota: integer("data_explorer_monthly_quota").notNull().default(0),
 });
 
 // A custom, per-organization dashboard role — fully editable (create/rename/

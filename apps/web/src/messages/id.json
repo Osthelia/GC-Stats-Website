@@ -1225,15 +1225,26 @@
           },
           "security": {
             "label": "Keamanan",
-            "items": ["Autentikasi dua faktor (rahasia dan kode pemulihan, terenkripsi)", "Passkey, hanya kunci publik yang disimpan"]
+            "items": [
+              "Autentikasi dua faktor (rahasia dan kode pemulihan, terenkripsi)",
+              "Passkey, hanya kunci publik yang disimpan"
+            ]
           },
           "linked": {
             "label": "Akun tertaut",
-            "items": ["ID Discord, Twitch, atau Twitter/X", "Nama dan avatar di platform tersebut", "Token login, hanya digunakan untuk memasukkan Anda"]
+            "items": [
+              "ID Discord, Twitch, atau Twitter/X",
+              "Nama dan avatar di platform tersebut",
+              "Token login, hanya digunakan untuk memasukkan Anda"
+            ]
           },
           "developers": {
             "label": "Pengembang",
-            "items": ["Kunci API", "Aplikasi OAuth dan otorisasi yang Anda berikan", "Riwayat panggilan API"]
+            "items": [
+              "Kunci API",
+              "Aplikasi OAuth dan otorisasi yang Anda berikan",
+              "Riwayat panggilan API"
+            ]
           }
         },
         "source": "Anda, saat mendaftar dan di pengaturan. Akun tertaut dikirim oleh platform saat Anda menautkannya.",
@@ -1245,7 +1256,11 @@
         "groups": {
           "loginLog": {
             "label": "Riwayat login",
-            "items": ["Login, login gagal, dan perubahan keamanan", "Tanggal", "Alamat IP"]
+            "items": [
+              "Login, login gagal, dan perubahan keamanan",
+              "Tanggal",
+              "Alamat IP"
+            ]
           },
           "accessLogs": {
             "label": "Log akses",
@@ -1268,11 +1283,18 @@
         "groups": {
           "requests": {
             "label": "Permintaan Anda",
-            "items": ["Usulan perubahan dan diskusinya dengan tim", "Laporan yang Anda kirim"]
+            "items": [
+              "Usulan perubahan dan diskusinya dengan tim",
+              "Laporan yang Anda kirim"
+            ]
           },
           "moderation": {
             "label": "Moderasi",
-            "items": ["Peringatan dan sanksi, beserta alasannya", "Pesan yang terdeteksi oleh filter otomatis kami", "Riwayat tindakan moderasi"]
+            "items": [
+              "Peringatan dan sanksi, beserta alasannya",
+              "Pesan yang terdeteksi oleh filter otomatis kami",
+              "Riwayat tindakan moderasi"
+            ]
           }
         },
         "source": "Permintaan dan laporan Anda, serta keputusan tim moderasi kami.",
@@ -1295,11 +1317,17 @@
           },
           "career": {
             "label": "Karier",
-            "items": ["Tim dan peran", "Turnamen dan pertandingan yang dimainkan", "Organisasi dan kredit produksi"]
+            "items": [
+              "Tim dan peran",
+              "Turnamen dan pertandingan yang dimainkan",
+              "Organisasi dan kredit produksi"
+            ]
           },
           "hidden": {
             "label": "Tidak pernah ditampilkan",
-            "items": ["Akun Riot, hanya digunakan untuk menautkan statistik pertandingan ke profil yang tepat"]
+            "items": [
+              "Akun Riot, hanya digunakan untuk menautkan statistik pertandingan ke profil yang tepat"
+            ]
           }
         },
         "source": "Orang itu sendiri atau organisasinya, tim kami dari sumber publik (Liquipedia, pengumuman resmi), atau komunitas melalui usulan yang disetujui tim kami. Akun Riot berasal dari API resmi Riot Games atau Leaguepedia, atau dimasukkan oleh tim kami.",
@@ -1311,7 +1339,13 @@
         "groups": {
           "stats": {
             "label": "Untuk setiap pertandingan Valorant yang dimainkan",
-            "items": ["Agen yang dimainkan", "Kill, death, dan assist", "Damage", "Ekonomi dan perlengkapan", "Posisi di peta"]
+            "items": [
+              "Agen yang dimainkan",
+              "Kill, death, dan assist",
+              "Damage",
+              "Ekonomi dan perlengkapan",
+              "Posisi di peta"
+            ]
           },
           "league": {
             "label": "Untuk setiap game League of Legends yang dimainkan",
@@ -1334,7 +1368,11 @@
         "groups": {
           "content": {
             "label": "Yang Anda posting",
-            "items": ["Pesan forum", "Reaksi", "Prediksi dan grup Pick'em"]
+            "items": [
+              "Pesan forum",
+              "Reaksi",
+              "Prediksi dan grup Pick'em"
+            ]
           }
         },
         "source": "Anda.",
@@ -1820,7 +1858,8 @@
     "privacy": "Privasi",
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot Discord",
-    "productResources": "Sumber daya"
+    "productResources": "Sumber daya",
+    "productDataExplorer": "Data Explorer"
   },
   "forum": {
     "overview": {
@@ -1990,6 +2029,27 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "Pengeluaran Infomaniak bulan ini",
+      "title": "Data Explorer",
+      "subtitle": "Penggunaan bulan ini dan error terbaru. Akses diberikan di halaman pengguna.",
+      "enabledUsers": "Pengguna dengan akses",
+      "platformRequests": "Pertanyaan yang termasuk",
+      "personalRequests": "Pertanyaan dengan kunci sendiri",
+      "errorsLastWeek": "Error dalam 7 hari terakhir",
+      "tabUsers": "Pengguna",
+      "tabErrors": "Error",
+      "searchUsers": "Cari nama pengguna",
+      "searchErrors": "Cari referensi atau nama pengguna",
+      "columnUser": "Pengguna",
+      "columnAccess": "Akses",
+      "columnDate": "Tanggal",
+      "columnError": "Error",
+      "accessGranted": "Diberikan",
+      "accessRemoved": "Dicabut",
+      "payload": "Permintaan",
+      "empty": "Tidak ada yang bisa ditampilkan."
+    },
     "timezone": {
       "changed": "Zona waktu admin diatur ke {timezone}."
     },
@@ -2016,6 +2076,7 @@
       "selectEmpty": "Tidak ada hasil."
     },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "Dasbor",
       "groupContent": "Konten",
       "organizations": "Organisasi",
@@ -2084,6 +2145,19 @@
       "causerSystem": "Sistem"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "Akses awal ke pertanyaan dan pembuat kueri. Anggaran bulanan platform dibagi di antara semua yang memilikinya.",
+        "statusGranted": "Akses diberikan",
+        "statusNotGranted": "Tidak ada akses",
+        "grantButton": "Beri akses",
+        "revokeButton": "Cabut akses",
+        "grantSuccess": "Akses diberikan.",
+        "revokeSuccess": "Akses dicabut.",
+        "error": {
+          "notFound": "Pengguna ini sudah tidak ada."
+        }
+      },
       "title": "Pengguna",
       "subtitle": "Kelola akun dan penetapan peran.",
       "searchPlaceholder": "Cari berdasarkan nama pengguna atau email…",
@@ -2426,7 +2500,22 @@
       "filterKindLabel": "Jenis organisasi",
       "filterKindAll": "Semua organisasi",
       "filterKindStandalone": "Organisasi standar",
-      "filterKindTeam": "Organisasi tim"
+      "filterKindTeam": "Organisasi tim",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "Beri akses ke organisasi ini",
+        "quota": "Pertanyaan termasuk per bulan",
+        "quotaHint": "Diambil dari anggaran platform. Dengan 0, organisasi hanya bisa memakai kuncinya sendiri.",
+        "save": "Simpan",
+        "saved": "Akses Data Explorer disimpan.",
+        "errors": {
+          "notFound": "Organisasi ini sudah tidak ada.",
+          "required": "Masukkan jumlah pertanyaan.",
+          "invalid": "Masukkan bilangan bulat antara 0 dan 1000000.",
+          "budget": "Hanya tersisa {available} pertanyaan di anggaran platform.",
+          "failed": "Akses tidak dapat disimpan."
+        }
+      }
     },
     "teams": {
       "title": "Tim",
@@ -6413,7 +6502,8 @@
       "logs": "Log",
       "webhooks": "Webhook",
       "discordSpace": "Bot Discord",
-      "discordServers": "Server saya"
+      "discordServers": "Server saya",
+      "dataExplorer": "Data Explorer"
     },
     "switcher": {
       "selectOrganization": "Pilih organisasi",
@@ -7840,6 +7930,94 @@
       "summaryTitle": "Pilihan ({count})",
       "summaryEmpty": "Belum ada yang dipilih.",
       "removeTarget": "Hapus {name}"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "Siapa yang boleh bertanya atas nama organisasi Anda, dan berapa banyak.",
+      "quotaUsed": "Pertanyaan termasuk yang terpakai bulan ini",
+      "keyUsed": "Pertanyaan dengan kunci Anda bulan ini",
+      "linkedKeys": "Kunci tertaut",
+      "keysTitle": "Kunci organisasi",
+      "keysHint": "Anggota yang diizinkan dapat memilihnya untuk pertanyaan mereka. Setiap kunci disimpan terenkripsi dan tidak pernah ditampilkan lagi.",
+      "usageTitle": "Pemakaian bulan ini",
+      "usageEmpty": "Belum ada pertanyaan bulan ini.",
+      "usageRow": "{platform} termasuk, {orgKey} dengan kunci Anda",
+      "rulesTitle": "Akses dan kuota",
+      "rulesHint": "Aturan bawaan berlaku untuk semua anggota. Aturan peran mereka menggantikannya, dan aturan untuk anggota menggantikan keduanya. Jika ada beberapa peran, yang paling longgar berlaku. Pemilik selalu punya akses.",
+      "rulesEmpty": "Belum ada aturan, hanya pemilik yang punya akses.",
+      "addTitle": "Tambah aturan",
+      "editTitle": "Ubah aturan {name}",
+      "save": "Simpan",
+      "saved": "Aturan disimpan.",
+      "cancel": "Batal",
+      "edit": "Ubah",
+      "remove": "Hapus",
+      "removed": "Aturan dihapus.",
+      "removeTitle": "Hapus aturan ini?",
+      "removeText": "{name} akan kehilangan izin dari aturan ini.",
+      "columnTarget": "Siapa",
+      "targetType": "Berlaku untuk",
+      "targetDefault": "Bawaan (semua anggota)",
+      "targetRole": "Peran",
+      "targetUser": "Anggota",
+      "userPlaceholder": "Pilih anggota",
+      "userSearch": "Cari anggota",
+      "userNoResults": "Anggota tidak ditemukan",
+      "limits": "Batas",
+      "limitsHint": "Semua batas harus dipatuhi. Tanpa batas, hanya kuota organisasi yang berlaku. Persentase adalah bagian dari pertanyaan bulanan termasuk.",
+      "unlimited": "Tanpa batas",
+      "value": "Nilai",
+      "unit": "Satuan",
+      "period": "Periode",
+      "addLimit": "Tambah batas",
+      "removeLimit": "Hapus batas ini",
+      "units": {
+        "requests": "Pertanyaan",
+        "percent": "% dari kuota"
+      },
+      "periods": {
+        "day": "Per hari",
+        "week": "Per minggu",
+        "month": "Per bulan",
+        "year": "Per tahun"
+      },
+      "summary": {
+        "requests": "{value} pertanyaan, {period}",
+        "percent": "{value}% dari kuota, {period}"
+      },
+      "errors": {
+        "required": "Pilih peran atau anggota.",
+        "notMember": "Akun ini tidak punya akses ke organisasi.",
+        "role": "Peran ini tidak ada di organisasi.",
+        "duplicate": "Aturan untuk pilihan ini sudah ada.",
+        "notFound": "Aturan ini sudah tidak ada.",
+        "notEnabled": "Data Explorer belum dibuka untuk organisasi Anda.",
+        "failed": "Aturan tidak dapat disimpan."
+      },
+      "limitErrors": {
+        "invalid": "Batas ini tidak valid.",
+        "value": "Masukkan bilangan bulat minimal 1.",
+        "percent": "Persentase tidak boleh lebih dari 100.",
+        "percentPeriod": "Persentase hanya berlaku per bulan.",
+        "duplicate": "Batas ini sudah diatur untuk periode ini.",
+        "tooMany": "Terlalu banyak batas."
+      },
+      "blocks": {
+        "label": "Larang anggota memakai kunci ini",
+        "forbid": "Larang",
+        "empty": "Semua anggota yang diizinkan dapat memakainya.",
+        "allow": "Izinkan {name} lagi",
+        "forbidden": "Anggota dilarang memakai kunci ini.",
+        "allowed": "Anggota diizinkan lagi.",
+        "errors": {
+          "required": "Pilih anggota.",
+          "notMember": "Akun ini tidak memiliki akses ke organisasi.",
+          "duplicate": "Anggota ini sudah dilarang memakai kunci ini.",
+          "notFound": "Kunci atau larangan ini sudah tidak ada.",
+          "notEnabled": "Data Explorer tidak dibuka untuk organisasi Anda.",
+          "failed": "Perubahan tidak dapat disimpan."
+        }
+      }
     }
   },
   "globalSearch": {
@@ -9097,6 +9275,466 @@
     "third": "Juara ketiga",
     "single": "Peringkat {rank}",
     "range": "Peringkat {from}-{to}"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "Pembuat kueri",
+    "builderSubtitle": "Buat tabel dan grafikmu sendiri dari data pertandingan Game Changers.",
+    "access": {
+      "login": "Masuk",
+      "signedOut": {
+        "title": "Masuk untuk melanjutkan",
+        "text": "Data Explorer masih dalam akses awal dan memerlukan akun."
+      },
+      "notEnabled": {
+        "title": "Akses awal",
+        "text": "Data Explorer belum dibuka untuk akunmu."
+      },
+      "sanctioned": {
+        "title": "Akses ditangguhkan",
+        "text": "Sanksi aktif pada akunmu mencegahmu menjalankan kueri."
+      }
+    },
+    "views": {
+      "player_stats": "Statistik pemain",
+      "map_results": "Hasil peta",
+      "match_results": "Hasil pertandingan",
+      "team_rounds": "Ronde tim",
+      "player_rounds": "Ronde pemain",
+      "kills": "Kill",
+      "damage": "Damage",
+      "vetos": "Veto map"
+    },
+    "form": {
+      "view": "Data",
+      "measures": "Metrik",
+      "dimensions": "Kelompokkan berdasarkan",
+      "granularity": "Presisi tanggal",
+      "filters": "Filter",
+      "scopeHelp": "Filter berdasarkan pemain, tim, atau turnamen (sama dengan), atau rentang tanggal paling lama satu tahun.",
+      "addFilter": "Tambah filter",
+      "removeFilter": "Hapus filter ini",
+      "value": "Nilai",
+      "chooseValue": "Pilih nilai",
+      "from": "Dari",
+      "to": "Sampai",
+      "sortBy": "Urutkan berdasarkan",
+      "sortDefault": "Metrik pertama",
+      "descending": "Menurun",
+      "ascending": "Menaik",
+      "limit": "Batas baris",
+      "run": "Jalankan kueri",
+      "running": "Menjalankan...",
+      "searchField": "Cari kolom",
+      "addSort": "Tambah urutan",
+      "removeSort": "Hapus urutan ini"
+    },
+    "pickers": {
+      "player": "Pilih pemain",
+      "team": "Pilih tim",
+      "tournament": "Pilih turnamen",
+      "search": "Cari...",
+      "noResults": "Tidak ada hasil"
+    },
+    "operators": {
+      "equals": "sama dengan",
+      "notEquals": "tidak sama dengan",
+      "contains": "mengandung",
+      "notContains": "tidak mengandung",
+      "gt": "lebih dari",
+      "gte": "minimal",
+      "lt": "kurang dari",
+      "lte": "maksimal",
+      "set": "memiliki nilai",
+      "notSet": "kosong",
+      "inDateRange": "di antara"
+    },
+    "granularity": {
+      "day": "Hari",
+      "week": "Minggu",
+      "month": "Bulan",
+      "year": "Tahun"
+    },
+    "boolean": {
+      "true": "Ya",
+      "false": "Tidak"
+    },
+    "results": {
+      "loading": "Menjalankan kuerimu...",
+      "empty": "Tidak ada data yang cocok dengan kueri ini.",
+      "rowCount": "{count, plural, other {# baris}}",
+      "truncated": "{count} baris pertama. Naikkan batas baris atau tambahkan filter untuk melihat sisanya.",
+      "chartTitle": "{measure} ({count} baris pertama)"
+    },
+    "errors": {
+      "keyExhausted": "Kunci Anda kehabisan kredit atau telah mencapai batas anggarannya. Isi ulang di penyedia atau pilih kunci lain.",
+      "orgKeyExhausted": "Kunci organisasi kehabisan kredit atau telah mencapai batas anggarannya. Beri tahu pemilik atau pilih kunci lain.",
+      "platformBudget": "Pertanyaan bawaan tidak tersedia: anggaran bulanan GC Stats telah tercapai. Pilih salah satu kunci Anda.",
+      "signedOut": "Sesimu telah berakhir. Masuk lagi.",
+      "notEnabled": "Data Explorer tidak dibuka untuk akunmu.",
+      "sanctioned": "Sanksi aktif pada akunmu mencegahmu menjalankan kueri.",
+      "rateLimited": "Terlalu banyak kueri. Tunggu beberapa menit sebelum mencoba lagi.",
+      "unavailable": "Data Explorer sementara tidak tersedia.",
+      "failed": "Kueri ini tidak dapat dijalankan.",
+      "reference": "Referensi: {id}",
+      "fields": {
+        "required": "Pilih setidaknya satu metrik atau satu pengelompokan.",
+        "invalid": "Nilai ini tidak valid.",
+        "unknownMember": "Kolom ini tidak tersedia untuk data ini.",
+        "tooMany": "Terlalu banyak nilai yang dipilih.",
+        "operator": "Kondisi ini tidak berlaku untuk kolom ini.",
+        "valueRequired": "Masukkan nilai.",
+        "valueTooLong": "Nilai ini terlalu panjang.",
+        "number": "Masukkan angka.",
+        "date": "Masukkan tanggal yang valid.",
+        "dateOrder": "Tanggal mulai harus sebelum tanggal akhir.",
+        "limit": "Masukkan bilangan bulat antara 1 dan {max}.",
+        "scope": "Persempit kueri: filter berdasarkan pemain, tim, atau turnamen (sama dengan), atau rentang tanggal paling lama satu tahun.",
+        "duplicate": "Setiap kolom hanya bisa diurutkan sekali."
+      },
+      "quota": "Anda tidak memiliki pertanyaan yang disertakan lagi bulan ini. Pilih salah satu kunci Anda atau tautkan kunci.",
+      "busy": "Layanan AI sedang sibuk. Coba lagi dalam satu menit.",
+      "keyRejected": "Penyedia menolak kuncimu.",
+      "model": "Pertanyaan tidak dapat diproses. Coba lagi.",
+      "unanswerable": "Pertanyaan ini tidak dapat dijawab dengan data yang tersedia. Coba ubah susunan katanya atau gunakan pembuat kueri.",
+      "unknownName": "Tidak ada yang cocok dengan “{name}”. Periksa ejaannya.",
+      "question": {
+        "required": "Masukkan pertanyaan.",
+        "tooLong": "Gunakan maksimal {max} karakter."
+      },
+      "orgKeyRejected": "Penyedia organisasi menolak kuncinya. Minta pemilik untuk memeriksanya.",
+      "orgQuota": "Organisasi ini tidak memiliki pertanyaan tersisa untuk Anda dengan cara ini. Pilih kunci atau akun lain.",
+      "payer": "Anda tidak bisa lagi menggunakan akun ini. Muat ulang halaman.",
+      "keyUnavailable": "Anda tidak bisa lagi memakai kunci ini. Pilih yang lain."
+    },
+    "members": {
+      "tournament_id": "Turnamen",
+      "team_id": "Tim",
+      "player_id": "Pemain",
+      "opponent_id": "Lawan",
+      "tournament_name": "Nama turnamen",
+      "tournament_region": "Wilayah",
+      "tournament_category": "Kategori",
+      "stage_name": "Babak",
+      "played_at": "Tanggal",
+      "patch": "Patch",
+      "map_name": "Peta",
+      "player_handle": "Nama pemain",
+      "player_country_code": "Negara",
+      "team_name": "Nama tim",
+      "opponent_name": "Nama lawan",
+      "agent_name": "Agen",
+      "is_forfeit": "Forfeit",
+      "best_of": "Best of",
+      "maps_played": "Peta dimainkan",
+      "maps_won": "Peta dimenangkan",
+      "map_win_rate": "Win rate peta (%)",
+      "matches_played": "Pertandingan dimainkan",
+      "matches_won": "Pertandingan dimenangkan",
+      "match_win_rate": "Win rate pertandingan (%)",
+      "rounds_played": "Ronde dimainkan",
+      "total_kills": "Total kill",
+      "avg_kills": "Kill per peta",
+      "max_kills": "Kill maksimum",
+      "total_deaths": "Total death",
+      "avg_deaths": "Death per peta",
+      "total_assists": "Total assist",
+      "avg_assists": "Assist per peta",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "ACS maksimum",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "Headshot (%)",
+      "rating": "Rating",
+      "total_first_kills": "Total first kill",
+      "avg_first_kills": "First kill per peta",
+      "total_first_deaths": "Total first death",
+      "avg_first_deaths": "First death per peta",
+      "total_trade_kills": "Trade kill",
+      "total_traded_deaths": "Death yang dibalas",
+      "total_clutches_won": "Clutch dimenangkan",
+      "total_clutches_played": "Clutch dimainkan",
+      "clutch_win_rate": "Win rate clutch (%)",
+      "total_multikills_2k": "Ronde 2K",
+      "total_multikills_3k": "Ronde 3K",
+      "total_multikills_4k": "Ronde 4K",
+      "total_aces": "Ace",
+      "total_maps_won": "Total peta dimenangkan",
+      "total_maps_lost": "Total peta kalah",
+      "total_rounds_won": "Ronde dimenangkan",
+      "total_rounds_lost": "Ronde kalah",
+      "attack_round_win_rate": "Win rate ronde menyerang (%)",
+      "defense_round_win_rate": "Win rate ronde bertahan (%)",
+      "rounds": "Ronde",
+      "rounds_won": "Ronde dimenangkan",
+      "round_win_rate": "Persentase menang ronde",
+      "total_damage": "Total damage",
+      "avg_damage": "Rata rata damage",
+      "total_headshots": "Headshot",
+      "total_bodyshots": "Bodyshot",
+      "total_legshots": "Legshot",
+      "headshot_rate": "Persentase headshot",
+      "map_number": "Urutan map",
+      "victim_agent": "Agen korban",
+      "damage": "Damage",
+      "headshots": "Headshot dalam ronde",
+      "bodyshots": "Bodyshot dalam ronde",
+      "legshots": "Legshot dalam ronde",
+      "round_number": "Nomor ronde",
+      "side": "Sisi",
+      "round_won": "Ronde dimenangkan",
+      "is_pistol": "Ronde pistol",
+      "buy_type": "Jenis buy",
+      "opponent_buy_type": "Jenis buy lawan",
+      "opening_kill_rate": "Persentase opening kill",
+      "trade_kill_rate": "Persentase trade kill",
+      "traded_rate": "Persentase kill dibalas",
+      "avg_time_seconds": "Rata rata waktu kill (d)",
+      "avg_distance_meters": "Rata rata jarak (m)",
+      "max_distance_meters": "Jarak terjauh (m)",
+      "killer_country_code": "Negara pembunuh",
+      "killer_agent": "Agen pembunuh",
+      "victim_country_code": "Negara korban",
+      "weapon": "Senjata",
+      "damage_type": "Jenis damage",
+      "is_secondary_fire": "Tembakan sekunder",
+      "assist_count": "Assist pada kill",
+      "time_seconds": "Waktu dalam ronde (d)",
+      "kill_order": "Urutan kill dalam ronde",
+      "killer_kill_number": "Kill ke berapa dari pembunuh",
+      "is_opening": "Opening kill",
+      "is_trade": "Trade kill",
+      "is_traded": "Dibalas",
+      "is_after_plant": "Setelah plant",
+      "is_teamkill": "Team kill",
+      "killer_team_alive": "Pemain hidup tim pembunuh",
+      "victim_team_alive": "Pemain hidup tim korban",
+      "distance_meters": "Jarak (m)",
+      "killer_loadout_weapon": "Senjata beli pembunuh",
+      "victim_loadout_weapon": "Senjata beli korban",
+      "killer_loadout_value": "Nilai loadout pembunuh",
+      "victim_loadout_value": "Nilai loadout korban",
+      "win_type": "Cara ronde berakhir",
+      "is_overtime": "Overtime",
+      "plant_site": "Site plant",
+      "score_before": "Skor sebelum ronde",
+      "opponent_score_before": "Skor lawan sebelumnya",
+      "score_difference_before": "Selisih skor sebelumnya",
+      "kills_per_round": "Kill per ronde",
+      "damage_per_round": "Damage per ronde",
+      "survival_rate": "Persentase bertahan hidup",
+      "kast_rate": "KAST per ronde",
+      "total_plants": "Plant",
+      "total_defuses": "Defuse",
+      "total_multikill_rounds": "Ronde multikill",
+      "total_operator_kills": "Kill Operator",
+      "avg_loadout_value": "Rata rata nilai loadout",
+      "avg_money_spent": "Rata rata kredit terpakai",
+      "is_planted": "Spike terpasang",
+      "previous_round_won": "Ronde sebelumnya menang",
+      "got_first_blood": "Tim meraih first blood",
+      "max_man_advantage": "Keunggulan pemain terbesar",
+      "max_man_disadvantage": "Kekurangan pemain terbesar",
+      "armor": "Armor",
+      "loadout_value": "Nilai loadout",
+      "money_spent": "Kredit terpakai",
+      "money_remaining": "Sisa kredit",
+      "combat_score": "Skor tempur",
+      "kills": "Kill dalam ronde",
+      "deaths": "Death dalam ronde",
+      "assists": "Assist dalam ronde",
+      "damage_received": "Damage diterima",
+      "is_first_kill": "Meraih kill pertama",
+      "is_first_death": "Mati pertama",
+      "trade_kills": "Trade kill dalam ronde",
+      "was_traded": "Kematian dibalas",
+      "survived": "Bertahan hidup",
+      "has_kast": "Ronde KAST",
+      "planted": "Memasang spike",
+      "defused": "Menjinakkan spike",
+      "clutch_opponents": "Lawan saat clutch (1vN)",
+      "clutch_won": "Clutch dimenangkan",
+      "first_kill_time_seconds": "Waktu kill pertama (d)",
+      "first_kill_weapon": "Senjata kill pertama",
+      "death_time_seconds": "Waktu kematian (d)",
+      "death_weapon": "Dibunuh dengan senjata",
+      "melee_kills": "Kill pisau",
+      "ability_kills": "Kill ability",
+      "ultimate_kills": "Kill ultimate",
+      "total_fall_deaths": "Mati karena jatuh",
+      "total_ability1_kills": "Kill ability 1",
+      "total_ability2_kills": "Kill ability 2",
+      "total_grenade_kills": "Kill granat",
+      "total_ultimate_kills": "Total kill ultimate",
+      "plant_rate": "Persentase plant",
+      "first_blood_rate": "Persentase first blood",
+      "avg_plant_time_seconds": "Rata rata waktu plant (d)",
+      "avg_first_blood_time_seconds": "Rata rata waktu first blood (d)",
+      "plant_time_seconds": "Waktu plant (d)",
+      "opponent_loadout_value": "Nilai loadout lawan",
+      "operators": "Operator dipegang",
+      "opponent_operators": "Operator lawan",
+      "first_blood_weapon": "Senjata first blood",
+      "first_blood_time_seconds": "Waktu first blood (d)",
+      "total_vetos": "Langkah veto",
+      "total_picks": "Pick",
+      "total_bans": "Ban",
+      "veto_type": "Jenis veto",
+      "veto_order": "Urutan veto",
+      "picked_side": "Sisi dipilih",
+      "side_picked_by": "Sisi dipilih oleh",
+      "victim_id": "Korban",
+      "victim_handle": "Korban",
+      "killer_id": "Pembunuh",
+      "killer_handle": "Pembunuh",
+      "first_blood_player_id": "First blood oleh",
+      "first_blood_player_handle": "First blood oleh",
+      "first_death_player_id": "Kematian pertama",
+      "first_death_player_handle": "Kematian pertama",
+      "planter_id": "Pemasang",
+      "planter_handle": "Pemasang",
+      "defuser_id": "Penjinak",
+      "defuser_handle": "Penjinak",
+      "clutcher_id": "Pemain clutch",
+      "clutcher_handle": "Pemain clutch",
+      "killer_team_id": "Tim pembunuh",
+      "killer_team_name": "Tim pembunuh",
+      "victim_team_id": "Tim korban",
+      "victim_team_name": "Tim korban",
+      "operator_kills": "Kill Operator",
+      "outlaw_kills": "Kill Outlaw",
+      "marshal_kills": "Kill Marshal",
+      "vandal_kills": "Kill Vandal",
+      "phantom_kills": "Kill Phantom",
+      "guardian_kills": "Kill Guardian",
+      "bulldog_kills": "Kill Bulldog",
+      "spectre_kills": "Kill Spectre",
+      "stinger_kills": "Kill Stinger",
+      "judge_kills": "Kill Judge",
+      "bucky_kills": "Kill Bucky",
+      "odin_kills": "Kill Odin",
+      "ares_kills": "Kill Ares",
+      "sheriff_kills": "Kill Sheriff",
+      "ghost_kills": "Kill Ghost",
+      "frenzy_kills": "Kill Frenzy",
+      "classic_kills": "Kill Classic",
+      "bandit_kills": "Kill Bandit",
+      "warden_kills": "Kill Warden",
+      "shorty_kills": "Kill Shorty",
+      "total_clutches_1v1_won": "Clutch 1v1 menang",
+      "total_clutches_1v1_played": "Clutch 1v1 dimainkan",
+      "total_clutches_1v2_won": "Clutch 1v2 menang",
+      "total_clutches_1v2_played": "Clutch 1v2 dimainkan",
+      "total_clutches_1v3_won": "Clutch 1v3 menang",
+      "total_clutches_1v3_played": "Clutch 1v3 dimainkan",
+      "total_clutches_1v4_won": "Clutch 1v4 menang",
+      "total_clutches_1v4_played": "Clutch 1v4 dimainkan",
+      "total_clutches_1v5_won": "Clutch 1v5 menang",
+      "total_clutches_1v5_played": "Clutch 1v5 dimainkan"
+    },
+    "askTitle": "Ajukan pertanyaan",
+    "askSubtitle": "Tanyakan statistik Game Changers dengan kata katamu sendiri dan dapatkan tabel serta grafik.",
+    "ask": {
+      "budgetSpent": "Anggaran bulanan GC Stats tercapai",
+      "label": "Pertanyaanmu",
+      "placeholder": "10 pemain teratas berdasarkan ACS di EMEA pada 2026",
+      "submit": "Tanyakan",
+      "submitting": "Membaca pertanyaanmu...",
+      "examplesTitle": "Contoh",
+      "example1": "10 pemain teratas berdasarkan ACS di EMEA tahun ini",
+      "example2": "Win rate setiap tim di Ascent tahun ini",
+      "example3": "Agen yang paling sering dimainkan dalam 90 hari terakhir",
+      "understoodAs": "Dipahami sebagai",
+      "manageKeys": "Kelola kunciku",
+      "remaining": "Sisa {remaining} dari {share} pertanyaan bulan ini",
+      "orgRemaining": "{name}: sisa {remaining} pertanyaan termasuk untuk Anda",
+      "payer": "Bebankan ke",
+      "personal": "Pribadi",
+      "key": "Kunci yang dipakai",
+      "included": "Pertanyaan yang disertakan",
+      "orgKeyStatus": "Ditagihkan ke kunci organisasi",
+      "orgKeyRemaining": "Tersisa {remaining} pertanyaan untuk Anda pada kunci ini",
+      "ownKeyStatus": "Ditagihkan ke kunci Anda"
+    },
+    "keys": {
+      "status": {
+        "rejected": "Kunci ditolak oleh penyedia",
+        "exhausted": "Kredit habis atau anggaran tercapai"
+      },
+      "addEmail": "Tambahkan email",
+      "title": "Kunci Data Explorer",
+      "subtitle": "Tautkan kunci AI milikmu untuk terus bertanya setelah jatah bulananmu habis.",
+      "help": "Kuncimu diperiksa ke penyedianya, disimpan terenkripsi, dan tidak pernah ditampilkan lagi. Penyedia menagihmu untuk pertanyaan yang dijawabnya.",
+      "platformUsage": "Pertanyaan bawaan yang terpakai bulan ini",
+      "personalUsage": "Pertanyaan dengan kuncimu bulan ini",
+      "keyLabel": "Kunci API",
+      "newKeyLabel": "Kunci API baru",
+      "link": "Tautkan kunci",
+      "replace": "Ganti kunci",
+      "use": "Jadikan bawaan",
+      "inUse": "Bawaan",
+      "remove": "Hapus",
+      "removeTitle": "Hapus kunci {provider} milikmu?",
+      "removeText": "Pertanyaan tidak akan bisa menggunakannya lagi.",
+      "cancel": "Batal",
+      "errors": {
+        "email": "Tambahkan alamat email ke akun Anda untuk menautkan kunci. Alamat ini dipakai untuk peringatan penting tentang kunci, misalnya kebocoran.",
+        "signedOut": "Sesimu telah berakhir. Masuk lagi.",
+        "notEnabled": "Data Explorer tidak dibuka untuk akunmu.",
+        "sanctioned": "Sanksi aktif pada akunmu mencegah tindakan ini.",
+        "rateLimited": "Terlalu banyak percobaan. Tunggu sebelum mencoba lagi.",
+        "failed": "Kuncimu tidak dapat disimpan.",
+        "provider": "Penyedia tidak dikenal.",
+        "required": "Masukkan kunci API milikmu.",
+        "format": "Ini tidak tampak seperti kunci API.",
+        "rejected": "Penyedia menolak kunci ini.",
+        "noProduct": "Akun ini tidak memiliki produk Infomaniak AI Tools.",
+        "unreachable": "Penyedia tidak dapat dihubungi. Coba lagi nanti.",
+        "notFound": "Kunci ini sudah tidak ada."
+      },
+      "orgRemaining": "{name}, sisa pertanyaan",
+      "done": {
+        "save": "Kunci disimpan.",
+        "activate": "Kunci kini digunakan.",
+        "remove": "Kunci dihapus."
+      }
+    },
+    "docs": {
+      "title": "Cara kerjanya",
+      "intro": "Data Explorer menjawab pertanyaan tentang statistik Game Changers dengan tabel dan grafik. Fitur ini masih dalam akses awal.",
+      "askTitle": "Mengajukan pertanyaan",
+      "askText": "Tulis pertanyaanmu dengan bahasamu sendiri, dalam bahasa apa pun, maksimal {max} karakter. Sebutkan pemain, tim, peta, wilayah, atau periode yang ingin kamu lihat. Jika tidak disebutkan, data 90 hari terakhir yang digunakan.",
+      "askCheck": "Di atas setiap hasil, “Dipahami sebagai” menampilkan data dan filter yang digunakan. Periksa sebelum mengandalkan angkanya, dan ubah kalimat pertanyaanmu jika tidak sesuai dengan maksudmu. Pembuat kueri memberimu kendali penuh tanpa AI.",
+      "dataTitle": "Data yang tersedia",
+      "views": {
+        "player_stats": "Performa individu di setiap peta: kill, death, assist, ACS, ADR, KAST, persentase headshot, rating, first kill, clutch, multikill, dan agen.",
+        "map_results": "Hasil peta tim: peta yang dimenangkan, win rate, dan ronde, saat menyerang dan bertahan.",
+        "match_results": "Hasil pertandingan tim: pertandingan yang dimenangkan, win rate, serta peta yang menang dan kalah.",
+        "team_rounds": "Yang dilakukan tim di tiap ronde: sisi, buy, skor, plant, first blood, keunggulan pemain, clutch dan akhir ronde.",
+        "player_rounds": "Yang dilakukan tiap pemain di tiap ronde: kill per senjata, kill pertama, bertahan hidup, damage, perlengkapan, clutch, plant dan defuse, beserta hasil ronde.",
+        "kills": "Setiap kill: siapa membunuh siapa, dengan senjata apa, kapan, dari jarak berapa, jumlah pemain hidup dan apakah ronde dimenangkan.",
+        "damage": "Damage antara dua pemain di tiap ronde, dengan headshot, bodyshot dan legshot.",
+        "vetos": "Pick, ban dan decider, sisi yang dipilih serta apakah tim lalu memenangkan map dan pertandingan."
+      },
+      "dataScope": "Hanya peta dan pertandingan yang sudah selesai dari turnamen terpublikasi yang masih aktif yang dihitung.",
+      "limitsTitle": "Batasan",
+      "limitScope": "Kueri memerlukan seorang pemain, sebuah tim, atau sebuah turnamen, atau periode paling lama {days} hari.",
+      "limitRows": "Satu hasil berisi paling banyak {max} baris.",
+      "limitRate": "Pertanyaan: 8 per menit dan 15 per jam. Pembuat kueri: 10 per menit dan 30 per jam.",
+      "limitQuota": "Pertanyaan yang dibayar oleh GC Stats dibagi setiap bulan di antara semua yang memiliki akses. Pembuat kueri tidak dihitung.",
+      "keysTitle": "Menggunakan kuncimu sendiri",
+      "keysText": "Pilih pertanyaan yang disertakan atau kunci yang Anda tautkan untuk setiap pertanyaan. Penyedia menagih Anda langsung.",
+      "keysWarning": "Kunci API memberikan akses ke akunmu di penyedia. Buat kunci khusus untuk GC Stats, tetapkan batas pengeluaran, jangan pernah membagikannya di tempat lain, dan hapus jika ragu.",
+      "providers": {
+        "infomaniak": "Di Infomaniak Manager, buka produk AI Tools milikmu, buat token API dengan cakupan AI, lalu tempelkan di pengaturanmu.",
+        "anthropic": "Di Anthropic Console, buka kunci API, buat kunci, lalu tempelkan di pengaturanmu.",
+        "openai": "Di platform OpenAI, buka kunci API, buat kunci, lalu tempelkan di pengaturanmu."
+      },
+      "helpTitle": "Butuh bantuan?",
+      "helpText": "Beri tahu kami jawaban yang salah atau galat di Discord kami, sertakan referensi yang ditampilkan di bawah pesan."
+    }
   },
   "apiDocs": {
     "title": "Referensi API",
