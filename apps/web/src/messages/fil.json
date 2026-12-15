@@ -993,7 +993,7 @@
     },
     "apiReference": {
       "title": "Sanggunian ng API",
-      "body": "Dokumentado sa aming nakalaang site ng dokumentasyon ng API ang bawat route, istruktura ng request, at live na halimbawa ng response.",
+      "body": "Nakadokumento rito ang bawat ruta at anyo ng tugon, at masusubukan mo ang mga ito sa browser.",
       "badge": "Tingnan ang dokumentasyon"
     },
     "openSource": {
@@ -8658,6 +8658,7 @@
     "calendarCopied": "Nakopya ang link"
   },
   "calendar": {
+    "allGames": "Lahat ng laro",
     "monthView": "Buwan",
     "weekView": "Linggo",
     "previousMonth": "Nakaraang buwan",
@@ -8805,6 +8806,30 @@
       "map_players": {
         "name": "Mga scoreboard",
         "description": "Bawat linya ng player sa bawat natapos na mapa: agent, kills, deaths, assists, ACS, ADR, KAST, first kills, clutches at multikills."
+      },
+      "games": {
+        "name": "Mga game",
+        "description": "Lahat ng game ng bawat series: panig, kill, objective, gold, tagal at nanalo."
+      },
+      "game_players": {
+        "name": "Mga scoreboard",
+        "description": "Bawat linya ng manlalaro sa bawat natapos na game: champion, role, kill, death, assist, CS, gold, damage at vision."
+      },
+      "roster_entries": {
+        "name": "Mga roster",
+        "description": "Lahat ng entry sa roster: manlalaro, team, role, petsa ng simula at pagtatapos."
+      },
+      "organizations": {
+        "name": "Mga organisasyon",
+        "description": "Lahat ng organisasyon kasama ang gawain, bansa, inorganisang torneo, bio at social."
+      },
+      "point_types": {
+        "name": "Mga uri ng puntos",
+        "description": "Lahat ng uri ng puntos sa ranking kasama ang panahon at bilang ng torneo."
+      },
+      "points": {
+        "name": "Mga puntos",
+        "description": "Bawat linya ng ranking ng puntos: puwesto, panalo sa match at manwal na pagsasaayos ng bawat team."
       }
     },
     "usage": {
@@ -8864,7 +8889,13 @@
       "players": "Handle, pangalan, team...",
       "matches": "Torneo, stage, team...",
       "maps": "Tournament, mapa, team...",
-      "map_players": "Player, team, agent, mapa..."
+      "map_players": "Player, team, agent, mapa...",
+      "games": "Torneo, team...",
+      "game_players": "Manlalaro, team, champion...",
+      "roster_entries": "Manlalaro, team, role...",
+      "organizations": "Pangalan, gawain...",
+      "point_types": "Pangalan...",
+      "points": "Uri ng puntos, team, torneo..."
     },
     "clearSearch": "I-clear ang paghahanap",
     "filters": {
@@ -8979,7 +9010,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "Game #",
+      "duration_seconds": "Tagal (s)",
+      "blue_team_id": "ID ng asul na team",
+      "blue_team_name": "Asul na team",
+      "blue_kills": "Kill ng asul",
+      "blue_towers": "Tore ng asul",
+      "blue_dragons": "Dragon ng asul",
+      "blue_barons": "Baron ng asul",
+      "blue_gold": "Gold ng asul",
+      "red_team_id": "ID ng pulang team",
+      "red_team_name": "Pulang team",
+      "red_kills": "Kill ng pula",
+      "red_towers": "Tore ng pula",
+      "red_dragons": "Dragon ng pula",
+      "red_barons": "Baron ng pula",
+      "red_gold": "Gold ng pula",
+      "game_id": "ID ng game",
+      "champion": "Champion",
+      "role": "Role",
+      "cs": "CS",
+      "gold": "Gold",
+      "damage": "Damage",
+      "vision": "Vision",
+      "gold_diff_15": "Lamang sa gold sa 15",
+      "xp_diff_15": "Lamang sa XP sa 15",
+      "cs_diff_15": "Lamang sa CS sa 15",
+      "lanes": "Mga lane",
+      "has_left": "Umalis",
+      "inactive_since": "Hindi aktibo mula",
+      "tags": "Mga gawain",
+      "tournaments_count": "Mga torneo",
+      "point_type_id": "ID ng uri ng puntos",
+      "point_type_name": "Uri ng puntos",
+      "kind": "Klase",
+      "placement": "Puwesto",
+      "wins": "Panalo",
+      "reason": "Dahilan",
+      "awarded_at": "Iginawad noong",
+      "points": "Puntos"
     }
   },
   "leaguepediaSource": {
@@ -9024,5 +9094,27 @@
     "third": "Ikatlong puwesto",
     "single": "Ika-{rank} puwesto",
     "range": "Ika-{from}-{to} puwesto"
+  },
+  "apiDocs": {
+    "title": "Sanggunian ng API",
+    "subtitle": "Tingnan ang lahat ng endpoint at subukan sa browser gamit ang sarili mong API key.",
+    "back": "Dokumentasyon para sa developer",
+    "getKey": "Kumuha ng key",
+    "apiKey": "API key",
+    "search": "Maghanap",
+    "searchPlaceholder": "Path o buod...",
+    "showDeprecated": "Ipakita ang deprecated",
+    "noResults": "Walang tumugmang endpoint.",
+    "deprecated": "Deprecated",
+    "replacedBy": "Deprecated na, gamitin ang {path}.",
+    "send": "Ipadala",
+    "copyCurl": "Kopyahin ang cURL",
+    "copied": "Nakopya",
+    "copyFailed": "Hindi makopya.",
+    "networkError": "Error sa network, suriin ang koneksyon.",
+    "apiKeyRequired": "Ilagay ang API key para magpadala ng request.",
+    "required": "Kinakailangan ang parameter na ito.",
+    "responseShape": "Anyo ng tugon",
+    "statusCodes": "Mga status code"
   }
 }

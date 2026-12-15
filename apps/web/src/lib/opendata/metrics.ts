@@ -18,12 +18,13 @@ import { opendataRequestLog, opendataPressureSamples } from "@gc-stats/db";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { postDiscordWebhook } from "@/lib/discord-webhook";
 import { pressureSnapshot, takePressureWindow, type PressureLevel } from "./pressure";
+import type { GameSlug } from "@gc-stats/db/game";
 import type { OpenDataDataset, OpenDataRequestKind } from "./datasets-meta";
 
 export type OpenDataOutcome = "ok" | "rate_limited" | "shed" | "auth_required" | "disabled" | "bad_request" | "error";
 
 export type OpenDataRequestEntry = {
-  dataset: OpenDataDataset;
+  dataset: OpenDataDataset | `${GameSlug}:${OpenDataDataset}`;
   kind: OpenDataRequestKind;
   outcome: OpenDataOutcome;
   statusCode: number;

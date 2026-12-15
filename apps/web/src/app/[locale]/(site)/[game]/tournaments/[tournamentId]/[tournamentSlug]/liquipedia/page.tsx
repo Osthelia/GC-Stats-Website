@@ -166,7 +166,7 @@ export default async function TournamentLiquipediaPage({
   const basePath = `/tournaments/${tournament.id}/${slugify(tournament.name)}`;
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 md:px-6">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <Link href={basePath} className="text-xs text-neutral-500 transition-colors hover:text-neutral-200 active:opacity-60">
         {t("backToTournament")}
       </Link>

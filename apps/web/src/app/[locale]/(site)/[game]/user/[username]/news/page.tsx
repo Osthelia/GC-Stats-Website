@@ -76,7 +76,7 @@ export default async function UserNewsPage({
     <div>
       <UserProfileHeader user={user} activeTab="news" hasNewsTab={stats.hasNewsArticles} game={game} />
 
-      <div className="mx-auto max-w-[1100px] px-6 py-10">
+      <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
         <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">{tNews("resultsCount", { count: total })}</p>
 
         <div className="mb-4">

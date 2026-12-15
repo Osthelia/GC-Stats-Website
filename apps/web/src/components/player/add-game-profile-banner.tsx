@@ -59,7 +59,7 @@ export function AddGameProfileBanner({ personId, segment }: { personId: number; 
   }
 
   return (
-    <div className="mx-auto flex max-w-[1400px] flex-col gap-3 px-6 pt-6">
+    <div className="mx-auto flex max-w-[clamp(1500px,88vw,2400px)] flex-col gap-3 px-6 pt-6">
       {missing.map((game) => (
         <div
           key={game}

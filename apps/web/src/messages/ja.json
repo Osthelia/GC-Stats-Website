@@ -993,7 +993,7 @@
     },
     "apiReference": {
       "title": "APIリファレンス",
-      "body": "すべてのルート、リクエスト構造、そして実際のレスポンス例が、私たちの専用APIドキュメントサイトに文書化されています。",
+      "body": "すべてのルートとレスポンス構造をここで確認でき、ブラウザから試すこともできます。",
       "badge": "ドキュメントを見る"
     },
     "openSource": {
@@ -8658,6 +8658,7 @@
     "calendarCopied": "リンクをコピーしました"
   },
   "calendar": {
+    "allGames": "すべてのゲーム",
     "monthView": "月",
     "weekView": "週",
     "previousMonth": "前の月",
@@ -8822,6 +8823,30 @@
       "map_players": {
         "name": "スコアボード",
         "description": "終了した全マップの選手ごとの行：エージェント、キル、デス、アシスト、ACS、ADR、KAST、ファーストキル、クラッチ、マルチキル。"
+      },
+      "games": {
+        "name": "ゲーム",
+        "description": "全シリーズの全ゲーム：サイド、キル、オブジェクト、ゴールド、試合時間、勝者。"
+      },
+      "game_players": {
+        "name": "スコアボード",
+        "description": "終了した全ゲームの全選手データ：チャンピオン、ロール、キル、デス、アシスト、CS、ゴールド、ダメージ、視界。"
+      },
+      "roster_entries": {
+        "name": "ロスター",
+        "description": "全ロスター登録：選手、チーム、役割、開始日と終了日。"
+      },
+      "organizations": {
+        "name": "組織",
+        "description": "全組織の活動内容、国、主催大会、紹介文、SNS。"
+      },
+      "point_types": {
+        "name": "ポイントの種類",
+        "description": "全ランキングポイントの種類と対象期間、大会数。"
+      },
+      "points": {
+        "name": "ポイント",
+        "description": "ポイントランキングの全内訳：順位、マッチ勝利、手動調整。"
       }
     },
     "usage": {
@@ -8881,7 +8906,13 @@
       "players": "ハンドル、名前、チーム...",
       "matches": "大会、ステージ、チーム...",
       "maps": "大会、マップ、チーム...",
-      "map_players": "選手、チーム、エージェント、マップ..."
+      "map_players": "選手、チーム、エージェント、マップ...",
+      "games": "大会、チーム...",
+      "game_players": "選手、チーム、チャンピオン...",
+      "roster_entries": "選手、チーム、役割...",
+      "organizations": "名前、活動内容...",
+      "point_types": "名前...",
+      "points": "ポイントの種類、チーム、大会..."
     },
     "clearSearch": "検索をクリア",
     "filters": {
@@ -8996,7 +9027,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "ゲーム番号",
+      "duration_seconds": "時間（秒）",
+      "blue_team_id": "ブルーチームID",
+      "blue_team_name": "ブルーチーム",
+      "blue_kills": "ブルーのキル",
+      "blue_towers": "ブルーのタワー",
+      "blue_dragons": "ブルーのドラゴン",
+      "blue_barons": "ブルーのバロン",
+      "blue_gold": "ブルーのゴールド",
+      "red_team_id": "レッドチームID",
+      "red_team_name": "レッドチーム",
+      "red_kills": "レッドのキル",
+      "red_towers": "レッドのタワー",
+      "red_dragons": "レッドのドラゴン",
+      "red_barons": "レッドのバロン",
+      "red_gold": "レッドのゴールド",
+      "game_id": "ゲームID",
+      "champion": "チャンピオン",
+      "role": "ロール",
+      "cs": "CS",
+      "gold": "ゴールド",
+      "damage": "ダメージ",
+      "vision": "視界",
+      "gold_diff_15": "15分ゴールド差",
+      "xp_diff_15": "15分XP差",
+      "cs_diff_15": "15分CS差",
+      "lanes": "レーン",
+      "has_left": "退団済み",
+      "inactive_since": "非活動開始日",
+      "tags": "活動内容",
+      "tournaments_count": "大会数",
+      "point_type_id": "ポイント種類ID",
+      "point_type_name": "ポイントの種類",
+      "kind": "区分",
+      "placement": "順位",
+      "wins": "勝利数",
+      "reason": "理由",
+      "awarded_at": "付与日",
+      "points": "ポイント"
     }
   },
   "pointsPage": {
@@ -9020,5 +9090,27 @@
     "third": "3位",
     "single": "{rank}位",
     "range": "{from}-{to}位"
+  },
+  "apiDocs": {
+    "title": "APIリファレンス",
+    "subtitle": "すべてのエンドポイントを確認し、自分のAPIキーを使ってブラウザから試せます。",
+    "back": "開発者向けドキュメント",
+    "getKey": "キーを取得",
+    "apiKey": "APIキー",
+    "search": "検索",
+    "searchPlaceholder": "パスまたは概要...",
+    "showDeprecated": "非推奨を表示",
+    "noResults": "一致するエンドポイントはありません。",
+    "deprecated": "非推奨",
+    "replacedBy": "非推奨です。代わりに {path} を使用してください。",
+    "send": "送信",
+    "copyCurl": "cURLをコピー",
+    "copied": "コピーしました",
+    "copyFailed": "コピーできませんでした。",
+    "networkError": "ネットワークエラーです。接続を確認してください。",
+    "apiKeyRequired": "リクエストを送るにはAPIキーを入力してください。",
+    "required": "このパラメータは必須です。",
+    "responseShape": "レスポンスの構造",
+    "statusCodes": "ステータスコード"
   }
 }

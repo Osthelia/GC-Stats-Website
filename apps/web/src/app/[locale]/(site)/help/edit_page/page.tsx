@@ -25,7 +25,7 @@ export default async function HelpEditPagePage({ params }: { params: Promise<{ l
   const steps = [t("howTo.step1"), t("howTo.step2"), t("howTo.step3")];
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16 space-y-8">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px] space-y-5">
       <LegalPageHeader title={t("title")} />
       <LegalIntro>{t("intro")}</LegalIntro>
 

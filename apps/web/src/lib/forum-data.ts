@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - forum-data
  *
  * Read queries for the general forum: overview stats, paginated threads,
@@ -12,7 +12,7 @@
 
 import { cache } from "react";
 import { alias } from "drizzle-orm/pg-core";
-import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, or, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { forumMessages, forumThreads, users } from "@gc-stats/db";
 import { getReactionSummaries, type ReactionSummary } from "@/lib/reactions";
@@ -38,6 +38,10 @@ export type ForumThreadSummary = {
 };
 
 const visibleMessage = () => and(isNull(forumMessages.hiddenAt), isNull(forumMessages.deletedAt));
+
+/** General threads of a game. Those posted before the forum was split carry no game: they are Valorant's. */
+const generalThreads = (game: GameSlug) =>
+  and(eq(forumThreads.category, "general"), game === "valorant" ? or(eq(forumThreads.game, game), isNull(forumThreads.game)) : eq(forumThreads.game, game));
 
 async function attachThreadStats(
   threads: {
@@ -79,17 +83,17 @@ async function attachThreadStats(
   });
 }
 
-export async function getForumOverview(): Promise<{ totalThreads: number; totalMessages: number; latestThreads: ForumThreadSummary[] }> {
+export async function getForumOverview(game: GameSlug): Promise<{ totalThreads: number; totalMessages: number; latestThreads: ForumThreadSummary[] }> {
   const [threadCountRow, messageCountRow, latest] = await Promise.all([
     db
       .select({ count: sql<number>`count(*)::int` })
       .from(forumThreads)
-      .where(eq(forumThreads.category, "general")),
+      .where(generalThreads(game)),
     db
       .select({ count: sql<number>`count(*)::int` })
       .from(forumMessages)
       .innerJoin(forumThreads, eq(forumThreads.id, forumMessages.threadId))
-      .where(and(visibleMessage(), eq(forumThreads.category, "general"))),
+      .where(and(visibleMessage(), generalThreads(game))),
     db
       .select({
         id: forumThreads.id,
@@ -101,7 +105,7 @@ export async function getForumOverview(): Promise<{ totalThreads: number; totalM
       })
       .from(forumThreads)
       .leftJoin(users, eq(users.id, forumThreads.createdBy))
-      .where(eq(forumThreads.category, "general"))
+      .where(generalThreads(game))
       .orderBy(desc(forumThreads.lastMessageAt))
       .limit(FORUM_OVERVIEW_THREAD_COUNT),
   ]);
@@ -113,7 +117,7 @@ export async function getForumOverview(): Promise<{ totalThreads: number; totalM
   };
 }
 
-export async function getForumThreadsPage(page: number): Promise<{ threads: ForumThreadSummary[]; total: number }> {
+export async function getForumThreadsPage(game: GameSlug, page: number): Promise<{ threads: ForumThreadSummary[]; total: number }> {
   const [rows, countRows] = await Promise.all([
     db
       .select({
@@ -126,14 +130,14 @@ export async function getForumThreadsPage(page: number): Promise<{ threads: Foru
       })
       .from(forumThreads)
       .leftJoin(users, eq(users.id, forumThreads.createdBy))
-      .where(eq(forumThreads.category, "general"))
+      .where(generalThreads(game))
       .orderBy(desc(forumThreads.lastMessageAt))
       .limit(FORUM_THREADS_PAGE_SIZE)
       .offset((page - 1) * FORUM_THREADS_PAGE_SIZE),
     db
       .select({ count: sql<number>`count(*)::int` })
       .from(forumThreads)
-      .where(eq(forumThreads.category, "general")),
+      .where(generalThreads(game)),
   ]);
 
   return { threads: await attachThreadStats(rows), total: countRows[0]?.count ?? 0 };

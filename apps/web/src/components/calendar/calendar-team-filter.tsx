@@ -37,7 +37,7 @@ export function CalendarTeamFilter({ game, selectedTeam }: { game: GameSlug; sel
     const query = new URLSearchParams(searchParams.toString());
     if (team) query.set("team", String(team.id));
     else query.delete("team");
-    router.push(`/calendar${query.size ? `?${query}` : ""}`, { scroll: false });
+    router.push(`/${game}/calendar${query.size ? `?${query}` : ""}`, { scroll: false });
   }
 
   return (

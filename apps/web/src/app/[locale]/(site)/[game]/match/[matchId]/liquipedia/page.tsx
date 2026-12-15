@@ -36,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations("matchLiquipedia");
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-8 md:px-6">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <Link href={`/match/${matchId}`} className="text-xs text-neutral-500 transition-colors hover:text-neutral-200 active:opacity-60">
         {t("backToMatch")}
       </Link>

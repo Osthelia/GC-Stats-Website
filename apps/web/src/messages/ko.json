@@ -985,7 +985,7 @@
     },
     "apiReference": {
       "title": "API 레퍼런스",
-      "body": "모든 라우트, 요청 구조, 실시간 응답 예시는 저희 전용 API 문서 사이트에 정리돼 있어요.",
+      "body": "모든 경로와 응답 구조가 여기에 문서화되어 있으며 브라우저에서 시험할 수 있습니다.",
       "badge": "문서 보기"
     },
     "openSource": {
@@ -8650,6 +8650,7 @@
     "calendarCopied": "링크가 복사되었습니다"
   },
   "calendar": {
+    "allGames": "모든 게임",
     "monthView": "월",
     "weekView": "주",
     "previousMonth": "이전 달",
@@ -8814,6 +8815,30 @@
       "map_players": {
         "name": "스코어보드",
         "description": "종료된 모든 맵의 선수별 기록: 요원, 킬, 데스, 어시스트, ACS, ADR, KAST, 퍼스트 킬, 클러치, 멀티킬."
+      },
+      "games": {
+        "name": "게임",
+        "description": "모든 시리즈의 모든 게임: 진영, 킬, 오브젝트, 골드, 경기 시간, 승자."
+      },
+      "game_players": {
+        "name": "스코어보드",
+        "description": "종료된 모든 게임의 선수별 기록: 챔피언, 역할, 킬, 데스, 어시스트, CS, 골드, 피해량, 시야."
+      },
+      "roster_entries": {
+        "name": "로스터",
+        "description": "모든 로스터 항목: 선수, 팀, 역할, 시작일과 종료일."
+      },
+      "organizations": {
+        "name": "단체",
+        "description": "모든 단체의 활동, 국가, 주최 대회, 소개, 소셜."
+      },
+      "point_types": {
+        "name": "포인트 유형",
+        "description": "기간과 대회 수를 포함한 모든 랭킹 포인트 유형."
+      },
+      "points": {
+        "name": "포인트",
+        "description": "포인트 순위의 모든 항목: 순위, 매치 승리, 수동 조정."
       }
     },
     "usage": {
@@ -8873,7 +8898,13 @@
       "players": "닉네임, 이름, 팀...",
       "matches": "대회, 스테이지, 팀...",
       "maps": "대회, 맵, 팀...",
-      "map_players": "선수, 팀, 요원, 맵..."
+      "map_players": "선수, 팀, 요원, 맵...",
+      "games": "대회, 팀...",
+      "game_players": "선수, 팀, 챔피언...",
+      "roster_entries": "선수, 팀, 역할...",
+      "organizations": "이름, 활동...",
+      "point_types": "이름...",
+      "points": "포인트 유형, 팀, 대회..."
     },
     "clearSearch": "검색 지우기",
     "filters": {
@@ -8988,7 +9019,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "게임 번호",
+      "duration_seconds": "시간(초)",
+      "blue_team_id": "블루 팀 ID",
+      "blue_team_name": "블루 팀",
+      "blue_kills": "블루 킬",
+      "blue_towers": "블루 포탑",
+      "blue_dragons": "블루 드래곤",
+      "blue_barons": "블루 바론",
+      "blue_gold": "블루 골드",
+      "red_team_id": "레드 팀 ID",
+      "red_team_name": "레드 팀",
+      "red_kills": "레드 킬",
+      "red_towers": "레드 포탑",
+      "red_dragons": "레드 드래곤",
+      "red_barons": "레드 바론",
+      "red_gold": "레드 골드",
+      "game_id": "게임 ID",
+      "champion": "챔피언",
+      "role": "역할",
+      "cs": "CS",
+      "gold": "골드",
+      "damage": "피해량",
+      "vision": "시야",
+      "gold_diff_15": "15분 골드 차이",
+      "xp_diff_15": "15분 경험치 차이",
+      "cs_diff_15": "15분 CS 차이",
+      "lanes": "라인",
+      "has_left": "탈퇴",
+      "inactive_since": "비활동 시작일",
+      "tags": "활동",
+      "tournaments_count": "대회 수",
+      "point_type_id": "포인트 유형 ID",
+      "point_type_name": "포인트 유형",
+      "kind": "구분",
+      "placement": "순위",
+      "wins": "승리",
+      "reason": "사유",
+      "awarded_at": "지급일",
+      "points": "포인트"
     }
   },
   "pointsPage": {
@@ -9012,5 +9082,27 @@
     "third": "3위",
     "single": "{rank}위",
     "range": "{from}-{to}위"
+  },
+  "apiDocs": {
+    "title": "API 레퍼런스",
+    "subtitle": "모든 엔드포인트를 살펴보고 본인의 API 키로 브라우저에서 바로 시험해 보세요.",
+    "back": "개발자 문서",
+    "getKey": "키 발급",
+    "apiKey": "API 키",
+    "search": "검색",
+    "searchPlaceholder": "경로 또는 요약...",
+    "showDeprecated": "지원 중단 항목 표시",
+    "noResults": "일치하는 엔드포인트가 없습니다.",
+    "deprecated": "지원 중단",
+    "replacedBy": "지원이 중단되었습니다. {path} 을(를) 사용하세요.",
+    "send": "보내기",
+    "copyCurl": "cURL 복사",
+    "copied": "복사됨",
+    "copyFailed": "복사할 수 없습니다.",
+    "networkError": "네트워크 오류입니다. 연결을 확인하세요.",
+    "apiKeyRequired": "요청을 보내려면 API 키를 입력하세요.",
+    "required": "필수 매개변수입니다.",
+    "responseShape": "응답 구조",
+    "statusCodes": "상태 코드"
   }
 }

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - tournaments
  *
  * Query helpers for the API v2 tournament endpoints: entrants, matches, maps
@@ -13,6 +13,7 @@ import { and, asc, desc, eq, gte, ilike, inArray, lt, or, sql } from "drizzle-or
 import { alias } from "drizzle-orm/pg-core";
 import { readDb as db } from "@gc-stats/db/client";
 import { gameTables, type valorantTables, valorantTablesOf } from "@gc-stats/db";
+import { appearances } from "../../appearances";
 import { escapeLike, exclusiveUpperBound } from "../../v1/params";
 import { qualifiedColumn } from "@/lib/db-search";
 import { playerRoundsPlayedSql } from "@/lib/stats-aggregate-sql";
@@ -60,7 +61,7 @@ export type ApiTournamentEntrant = {
  */
 async function getTournamentEntrantsV2(game: GameSlug, tournamentId: number): Promise<ApiTournamentEntrant[]> {
   const { entrants, entrantMembers, people, teams } = gameTables(game);
-  const { mapPlayerStats } = valorantTablesOf(game);
+  const played = appearances(game);
   const entrantRows = await db
     .select({ id: entrants.id, teamId: entrants.teamId, displayName: entrants.displayName, seed: entrants.seed, shortName: teams.shortName })
     .from(entrants)
@@ -87,10 +88,10 @@ async function getTournamentEntrantsV2(game: GameSlug, tournamentId: number): Pr
 
   const fallbackRows = fallbackEntrantIds.length
     ? await db
-        .selectDistinct({ entrantId: mapPlayerStats.entrantId, personId: people.id, handle: people.handle })
-        .from(mapPlayerStats)
-        .innerJoin(people, eq(people.id, mapPlayerStats.personId))
-        .where(inArray(mapPlayerStats.entrantId, fallbackEntrantIds))
+        .selectDistinct({ entrantId: played.entrantId, personId: people.id, handle: people.handle })
+        .from(played)
+        .innerJoin(people, eq(people.id, played.personId))
+        .where(inArray(played.entrantId, fallbackEntrantIds))
         .orderBy(people.handle)
     : [];
 
@@ -155,7 +156,7 @@ export async function searchTournamentsByNameV2(game: GameSlug, query: string): 
   return Promise.all(rows.map((r) => buildTournamentFullResponse(game, r)));
 }
 
-async function tournamentExists(game: GameSlug, id: number): Promise<boolean> {
+export async function tournamentExists(game: GameSlug, id: number): Promise<boolean> {
   const { tournaments } = gameTables(game);
   const [row] = await db.select({ id: tournaments.id, isGhost: tournaments.isGhost }).from(tournaments).where(eq(tournaments.id, id)).limit(1);
   rejectGhost(row, "tournament");

@@ -993,7 +993,7 @@
     },
     "apiReference": {
       "title": "Tài liệu tham khảo API",
-      "body": "Mọi route, cấu trúc yêu cầu và ví dụ phản hồi trực tiếp đều được ghi chép trên trang tài liệu API riêng của chúng tôi.",
+      "body": "Mọi đường dẫn và cấu trúc phản hồi đều có tài liệu tại đây và bạn có thể chạy thử trên trình duyệt.",
       "badge": "Xem tài liệu"
     },
     "openSource": {
@@ -8654,6 +8654,7 @@
     "calendarCopied": "Đã sao chép liên kết"
   },
   "calendar": {
+    "allGames": "Tất cả trò chơi",
     "monthView": "Tháng",
     "weekView": "Tuần",
     "previousMonth": "Tháng trước",
@@ -8801,6 +8802,30 @@
       "map_players": {
         "name": "Bảng điểm",
         "description": "Mỗi dòng tuyển thủ của mỗi bản đồ đã kết thúc: đặc vụ, hạ gục, tử vong, hỗ trợ, ACS, ADR, KAST, first kill, clutch và multikill."
+      },
+      "games": {
+        "name": "Ván đấu",
+        "description": "Mọi ván của từng loạt trận: phe, hạ gục, mục tiêu, vàng, thời lượng và đội thắng."
+      },
+      "game_players": {
+        "name": "Bảng điểm",
+        "description": "Mọi dòng người chơi của từng ván đã kết thúc: tướng, vai trò, hạ gục, tử vong, hỗ trợ, CS, vàng, sát thương và tầm nhìn."
+      },
+      "roster_entries": {
+        "name": "Đội hình",
+        "description": "Mọi mục đội hình: người chơi, đội, vai trò, ngày bắt đầu và kết thúc."
+      },
+      "organizations": {
+        "name": "Tổ chức",
+        "description": "Mọi tổ chức cùng hoạt động, quốc gia, giải đấu đã tổ chức, tiểu sử và mạng xã hội."
+      },
+      "point_types": {
+        "name": "Loại điểm",
+        "description": "Mọi loại điểm xếp hạng cùng thời gian áp dụng và số giải đấu."
+      },
+      "points": {
+        "name": "Điểm",
+        "description": "Mọi dòng của bảng xếp hạng điểm: thứ hạng, trận thắng và điều chỉnh thủ công của từng đội."
       }
     },
     "usage": {
@@ -8860,7 +8885,13 @@
       "players": "Biệt danh, tên, đội...",
       "matches": "Giải đấu, vòng, đội...",
       "maps": "Giải đấu, bản đồ, đội...",
-      "map_players": "Tuyển thủ, đội, đặc vụ, bản đồ..."
+      "map_players": "Tuyển thủ, đội, đặc vụ, bản đồ...",
+      "games": "Giải đấu, đội...",
+      "game_players": "Người chơi, đội, tướng...",
+      "roster_entries": "Người chơi, đội, vai trò...",
+      "organizations": "Tên, hoạt động...",
+      "point_types": "Tên...",
+      "points": "Loại điểm, đội, giải đấu..."
     },
     "clearSearch": "Xóa tìm kiếm",
     "filters": {
@@ -8975,7 +9006,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "Ván số",
+      "duration_seconds": "Thời lượng (giây)",
+      "blue_team_id": "ID đội xanh",
+      "blue_team_name": "Đội xanh",
+      "blue_kills": "Hạ gục xanh",
+      "blue_towers": "Trụ xanh",
+      "blue_dragons": "Rồng xanh",
+      "blue_barons": "Baron xanh",
+      "blue_gold": "Vàng xanh",
+      "red_team_id": "ID đội đỏ",
+      "red_team_name": "Đội đỏ",
+      "red_kills": "Hạ gục đỏ",
+      "red_towers": "Trụ đỏ",
+      "red_dragons": "Rồng đỏ",
+      "red_barons": "Baron đỏ",
+      "red_gold": "Vàng đỏ",
+      "game_id": "ID ván",
+      "champion": "Tướng",
+      "role": "Vai trò",
+      "cs": "CS",
+      "gold": "Vàng",
+      "damage": "Sát thương",
+      "vision": "Tầm nhìn",
+      "gold_diff_15": "Chênh lệch vàng phút 15",
+      "xp_diff_15": "Chênh lệch XP phút 15",
+      "cs_diff_15": "Chênh lệch CS phút 15",
+      "lanes": "Đường",
+      "has_left": "Đã rời",
+      "inactive_since": "Không hoạt động từ",
+      "tags": "Hoạt động",
+      "tournaments_count": "Giải đấu",
+      "point_type_id": "ID loại điểm",
+      "point_type_name": "Loại điểm",
+      "kind": "Dạng",
+      "placement": "Thứ hạng",
+      "wins": "Trận thắng",
+      "reason": "Lý do",
+      "awarded_at": "Trao ngày",
+      "points": "Điểm"
     }
   },
   "leaguepediaSource": {
@@ -9020,5 +9090,27 @@
     "third": "Hạng ba",
     "single": "Hạng {rank}",
     "range": "Hạng {from}-{to}"
+  },
+  "apiDocs": {
+    "title": "Tài liệu tham chiếu API",
+    "subtitle": "Xem mọi endpoint và chạy thử ngay trên trình duyệt bằng khóa API của bạn.",
+    "back": "Tài liệu cho lập trình viên",
+    "getKey": "Lấy khóa",
+    "apiKey": "Khóa API",
+    "search": "Tìm kiếm",
+    "searchPlaceholder": "Đường dẫn hoặc mô tả...",
+    "showDeprecated": "Hiện mục đã lỗi thời",
+    "noResults": "Không có endpoint phù hợp.",
+    "deprecated": "Lỗi thời",
+    "replacedBy": "Đã lỗi thời, hãy dùng {path}.",
+    "send": "Gửi",
+    "copyCurl": "Sao chép cURL",
+    "copied": "Đã sao chép",
+    "copyFailed": "Không thể sao chép.",
+    "networkError": "Lỗi mạng, hãy kiểm tra kết nối.",
+    "apiKeyRequired": "Nhập khóa API để gửi yêu cầu.",
+    "required": "Tham số này là bắt buộc.",
+    "responseShape": "Cấu trúc phản hồi",
+    "statusCodes": "Mã trạng thái"
   }
 }

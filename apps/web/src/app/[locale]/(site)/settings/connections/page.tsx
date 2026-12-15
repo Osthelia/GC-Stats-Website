@@ -12,7 +12,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { redirect } from "@/i18n/navigation";
 import { getCurrentUserId } from "@/lib/session";
 import { listUserOAuthConsents } from "@/lib/oauth-consents";
-import { SettingsNav } from "@/components/settings/settings-nav";
+import { SettingsShell } from "@/components/settings/settings-shell";
 import { ConnectedAppsSettings } from "@/components/settings/connected-apps-settings";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -35,15 +35,8 @@ export default async function ConnectionsSettingsPage({ params }: { params: Prom
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "accountSettings" });
 
   return (
-    <div className="mx-auto max-w-[1000px] px-6 pt-16 pb-28">
-      <div className="mb-8">
-        <h1 className="mb-2 text-[28px] font-bold tracking-tight text-neutral-50">{t("connectionsTitle")}</h1>
-        <p className="text-[14.5px] text-neutral-400">{t("connectionsSubtitle")}</p>
-      </div>
-
-      <SettingsNav active="connections" />
-
+    <SettingsShell active="connections" title={t("connectionsTitle")} subtitle={t("connectionsSubtitle")}>
       <ConnectedAppsSettings apps={apps} />
-    </div>
+    </SettingsShell>
   );
 }

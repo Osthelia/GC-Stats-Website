@@ -34,9 +34,12 @@ type EventCalendarProps = {
   previousMonth: string;
   nextMonth: string;
   events: CalendarEvent[];
+  basePath: string;
+  // Switch between the calendar of one game and the calendar of every game.
+  scopes: { href: string; label: string; active: boolean }[];
 };
 
-export default function EventCalendar({ month, date, view, previousMonth, nextMonth, events }: EventCalendarProps) {
+export default function EventCalendar({ month, date, view, previousMonth, nextMonth, events, basePath, scopes }: EventCalendarProps) {
   const { theme, timezone, clock24 } = useSiteSettings();
   const router = useRouter();
   const locale = useLocale();
@@ -55,9 +58,9 @@ export default function EventCalendar({ month, date, view, previousMonth, nextMo
         query.delete("date");
         query.delete("view");
       }
-      return `/calendar?${query}`;
+      return `${basePath}?${query}`;
     },
-    [searchParams, view],
+    [searchParams, view, basePath],
   );
   const today = new Intl.DateTimeFormat("sv-SE", {
     timeZone: timezone,
@@ -117,6 +120,13 @@ export default function EventCalendar({ month, date, view, previousMonth, nextMo
           </h2>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
+          {scopes.length > 1 && (
+            <div className="mr-3 flex flex-wrap items-center gap-2">
+              {scopes.map((scope) => (
+                <FilterPill key={scope.href} href={scope.href} active={scope.active} label={scope.label} />
+              ))}
+            </div>
+          )}
           <FilterPill href={periodHref(date, "month")} active={view === "month"} label={calendarT("monthView")} />
           <FilterPill href={periodHref(date, "week")} active={view === "week"} label={calendarT("weekView")} />
         </div>

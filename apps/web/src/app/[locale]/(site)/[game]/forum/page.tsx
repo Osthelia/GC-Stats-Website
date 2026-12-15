@@ -8,6 +8,8 @@
 
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { GAME_INFO } from "@gc-stats/db/game";
+import { gameFromParams } from "@/lib/game";
 import { getForumOverview } from "@/lib/forum-data";
 import { ForumAvatar } from "@/components/forum/forum-avatar";
 import { FormattedDate } from "@/components/formatted-date";
@@ -15,13 +17,14 @@ import { staticTitleMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = staticTitleMetadata("forum.overview.title");
 
-export default async function ForumPage() {
+export default async function ForumPage({ params }: { params: Promise<{ game: string }> }) {
+  const game = await gameFromParams(params);
   const t = await getTranslations("forum.overview");
-  const { totalThreads, totalMessages, latestThreads } = await getForumOverview();
+  const { totalThreads, totalMessages, latestThreads } = await getForumOverview(game);
 
   return (
-    <div className="mx-auto max-w-[900px] px-6 py-10">
-      <h1 className="mb-1 text-2xl font-black text-neutral-50">{t("title")}</h1>
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
+      <h1 className="mb-1 text-2xl font-black text-neutral-50">{t("title")} · {GAME_INFO[game].name}</h1>
       <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">{t("stats", { threads: totalThreads, messages: totalMessages })}</p>
 
       <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center">

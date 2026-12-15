@@ -7,7 +7,7 @@
  */
 import type { ComponentType } from "react";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, FileText, ListOrdered, Map as MapIcon, Shield, Swords, Trophy, User } from "lucide-react";
+import { ArrowRight, Award, Building2, FileText, Gamepad2, Medal, Users, ListOrdered, Map as MapIcon, Shield, Swords, Trophy, User } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { LegalIntro, LegalPageHeader, SectionCard, SectionList, Callout, icons } from "@/components/legal/ui";
 import { OpenDataAccessNotice } from "@/components/opendata/opendata-access-notice";
@@ -15,7 +15,9 @@ import { OpenDataDownloadButton } from "@/components/opendata/opendata-download-
 import { staticTitleMetadata } from "@/lib/page-metadata";
 import { getOpenDataAccess } from "@/lib/opendata/access";
 import { getOpenDataCounts } from "@/lib/opendata/handler";
-import { OPENDATA_DATASETS, OPENDATA_DATASET_META, OPENDATA_MAX_FILTERS, OPENDATA_PAGE_SIZES, type OpenDataDataset } from "@/lib/opendata/datasets-meta";
+import { GAME_INFO } from "@gc-stats/db/game";
+import { gameFromParams } from "@/lib/game";
+import { openDataDatasets, openDataMeta, OPENDATA_MAX_FILTERS, OPENDATA_PAGE_SIZES, type OpenDataDataset } from "@/lib/opendata/datasets-meta";
 export const dynamic = "force-dynamic";
 export const generateMetadata = staticTitleMetadata("openData.title");
 const DATASET_ICONS: Record<OpenDataDataset, ComponentType<{ className?: string }>> = {
@@ -25,6 +27,12 @@ const DATASET_ICONS: Record<OpenDataDataset, ComponentType<{ className?: string 
   matches: Swords,
   maps: MapIcon,
   map_players: ListOrdered,
+  games: Gamepad2,
+  game_players: ListOrdered,
+  roster_entries: Users,
+  organizations: Building2,
+  point_types: Award,
+  points: Medal,
 };
 function Code({ children }: { children: string }) {
   return (
@@ -33,17 +41,19 @@ function Code({ children }: { children: string }) {
     </code>
   );
 }
-export default async function OpenDataPage() {
+export default async function OpenDataPage({ params }: { params: Promise<{ game: string }> }) {
+  const game = await gameFromParams(params);
+  const datasets = openDataDatasets(game);
   const t = await getTranslations("openData");
   const { config, blocked } = await getOpenDataAccess();
-  const counts = blocked === "disabled" ? null : await getOpenDataCounts();
+  const counts = blocked === "disabled" ? null : await getOpenDataCounts(game);
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-6 py-16">
-      <LegalPageHeader title={t("title")} />
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-6 px-6 py-9 pb-[72px]">
+      <LegalPageHeader title={`${t("title")} · ${GAME_INFO[game].name}`} />
       <LegalIntro>{t("subtitle")}</LegalIntro>
-      {blocked && <OpenDataAccessNotice reason={blocked} callbackPath="/opendata" />}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {OPENDATA_DATASETS.map((dataset) => {
+      {blocked && <OpenDataAccessNotice reason={blocked} callbackPath={`/${game}/opendata`} />}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        {datasets.map((dataset) => {
           const Icon = DATASET_ICONS[dataset];
           const count = counts?.[dataset];
           return (
@@ -59,7 +69,7 @@ export default async function OpenDataPage() {
               <div className="flex flex-1 flex-col gap-1.5">
                 <h2 className="text-lg font-semibold tracking-tight text-neutral-50">{t(`datasets.${dataset}.name`)}</h2>
                 <p className="text-sm leading-relaxed text-neutral-400">{t(`datasets.${dataset}.description`)}</p>
-                <p className="text-xs text-neutral-500">{t("columnCount", { count: OPENDATA_DATASET_META[dataset].columns.length })}</p>
+                <p className="text-xs text-neutral-500">{t("columnCount", { count: openDataMeta(game, dataset).columns.length })}</p>
               </div>
               {!blocked && (
                 <div className="flex flex-wrap gap-2">
@@ -70,7 +80,7 @@ export default async function OpenDataPage() {
                     {t("explore")}
                     <ArrowRight className="size-4" />
                   </Link>
-                  <OpenDataDownloadButton dataset={dataset} variant="secondary" />
+                  <OpenDataDownloadButton game={game} dataset={dataset} variant="secondary" />
                 </div>
               )}
             </div>
@@ -98,11 +108,11 @@ export default async function OpenDataPage() {
       </SectionCard>
       <SectionCard icon={icons.code} title={t("api.title")}>
         <p className="text-sm leading-relaxed text-neutral-400">{t("api.intro")}</p>
-        <Code>{"GET /api/opendata/{dataset}?page=1&per_page=50&sort=name&direction=asc&q=...&f.{column}=..."}</Code>
-        <Code>{"GET /api/opendata/{dataset}/export?q=...&f.{column}=..."}</Code>
+        <Code>{`GET /api/${game}/opendata/{dataset}?page=1&per_page=50&sort=name&direction=asc&q=...&f.{column}=...`}</Code>
+        <Code>{`GET /api/${game}/opendata/{dataset}/export?q=...&f.{column}=...`}</Code>
         <SectionList
           items={[
-            t("api.datasets", { list: OPENDATA_DATASETS.join(", ") }),
+            t("api.datasets", { list: datasets.join(", ") }),
             t("api.paramPerPage", { sizes: OPENDATA_PAGE_SIZES.join(", ") }),
             t("api.paramSort"),
             t("api.paramQ"),

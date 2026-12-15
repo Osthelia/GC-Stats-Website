@@ -55,7 +55,7 @@ export default async function TeamHistoryPage({
 
   return (
     <div>
-      <div className="mx-auto max-w-[1000px] px-6 py-7 pb-[70px]">
+      <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-7 pb-[70px]">
         <h1 className="mb-6 text-lg font-black tracking-tight text-neutral-50">{t("historyTitle", { team: team.name })}</h1>
 
         <div className="flex flex-col gap-8">

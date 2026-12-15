@@ -33,7 +33,7 @@ export default async function ForumThreadPage({ params, searchParams }: { params
   const page = Math.max(1, Number(sp.page) || 1);
 
   return (
-    <div className="mx-auto max-w-[900px] px-6 py-10">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <div className="mb-6">
         <h1 className="mb-1 text-2xl font-black break-words text-neutral-50">{thread.title}</h1>
         <div className="flex flex-wrap items-center gap-2 text-sm text-[var(--gcs-text-tertiary)]">

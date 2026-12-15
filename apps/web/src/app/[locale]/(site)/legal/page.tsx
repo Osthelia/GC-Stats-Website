@@ -19,10 +19,10 @@ export default function LegalNoticePage() {
   const lastUpdated = formatLastUpdated(useLocale());
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 px-6 py-16">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-5 px-6 py-9 pb-[72px]">
       <LegalPageHeader title={t("title")} lastUpdated={t("lastUpdated", { date: lastUpdated })} />
 
-      <div className="space-y-5 pt-6">
+      <div className="gap-5 pt-6 xl:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
         <SectionCard icon={icons.id} title={t("editor.title")}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>

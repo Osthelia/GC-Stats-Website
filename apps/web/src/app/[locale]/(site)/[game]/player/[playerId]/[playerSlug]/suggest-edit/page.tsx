@@ -93,7 +93,7 @@ export default async function PlayerSuggestEditPage({ params }: { params: Promis
   ];
 
   return (
-    <div className="mx-auto max-w-[1200px] px-6 pt-14 pb-28">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <div className="mb-8">
         <h1 className="mb-2 text-[28px] font-bold tracking-tight text-neutral-50">{t("title")}</h1>
         <p className="text-[14.5px] text-neutral-400">{t("subtitle")}</p>

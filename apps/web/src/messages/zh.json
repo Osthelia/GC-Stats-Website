@@ -985,7 +985,7 @@
     },
     "apiReference": {
       "title": "API 参考文档",
-      "body": "每个接口、请求结构及实时响应示例都记录在我们专属的 API 文档站点上。",
+      "body": "所有路由及其响应结构都记录在此，并可直接在浏览器中试用。",
       "badge": "查看文档"
     },
     "openSource": {
@@ -8643,6 +8643,7 @@
     "calendarCopied": "链接已复制"
   },
   "calendar": {
+    "allGames": "全部游戏",
     "monthView": "月",
     "weekView": "周",
     "previousMonth": "上个月",
@@ -8807,6 +8808,30 @@
       "map_players": {
         "name": "记分板",
         "description": "每张已结束地图的每位选手数据：特工、击杀、死亡、助攻、ACS、ADR、KAST、首杀、残局和多杀。"
+      },
+      "games": {
+        "name": "对局",
+        "description": "每个系列赛的所有对局：阵营、击杀、目标、经济、时长和胜方。"
+      },
+      "game_players": {
+        "name": "记分板",
+        "description": "每场已结束对局的每名选手数据：英雄、位置、击杀、死亡、助攻、补刀、经济、伤害和视野。"
+      },
+      "roster_entries": {
+        "name": "阵容",
+        "description": "所有阵容记录：选手、队伍、角色、开始和结束日期。"
+      },
+      "organizations": {
+        "name": "组织",
+        "description": "所有组织及其业务、国家、主办赛事、简介和社交账号。"
+      },
+      "point_types": {
+        "name": "积分类型",
+        "description": "所有排名积分类型及其周期和赛事数量。"
+      },
+      "points": {
+        "name": "积分",
+        "description": "积分排名的每一项：名次、比赛胜场和手动调整。"
       }
     },
     "usage": {
@@ -8866,7 +8891,13 @@
       "players": "ID、姓名、战队...",
       "matches": "赛事、阶段、战队...",
       "maps": "赛事、地图、战队...",
-      "map_players": "选手、战队、特工、地图..."
+      "map_players": "选手、战队、特工、地图...",
+      "games": "赛事、队伍...",
+      "game_players": "选手、队伍、英雄...",
+      "roster_entries": "选手、队伍、角色...",
+      "organizations": "名称、业务...",
+      "point_types": "名称...",
+      "points": "积分类型、队伍、赛事..."
     },
     "clearSearch": "清除搜索",
     "filters": {
@@ -8981,7 +9012,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "局次",
+      "duration_seconds": "时长（秒）",
+      "blue_team_id": "蓝方队伍ID",
+      "blue_team_name": "蓝方",
+      "blue_kills": "蓝方击杀",
+      "blue_towers": "蓝方防御塔",
+      "blue_dragons": "蓝方小龙",
+      "blue_barons": "蓝方大龙",
+      "blue_gold": "蓝方经济",
+      "red_team_id": "红方队伍ID",
+      "red_team_name": "红方",
+      "red_kills": "红方击杀",
+      "red_towers": "红方防御塔",
+      "red_dragons": "红方小龙",
+      "red_barons": "红方大龙",
+      "red_gold": "红方经济",
+      "game_id": "对局ID",
+      "champion": "英雄",
+      "role": "位置",
+      "cs": "补刀",
+      "gold": "经济",
+      "damage": "伤害",
+      "vision": "视野",
+      "gold_diff_15": "15分钟经济差",
+      "xp_diff_15": "15分钟经验差",
+      "cs_diff_15": "15分钟补刀差",
+      "lanes": "分路",
+      "has_left": "已离队",
+      "inactive_since": "停赛起始",
+      "tags": "业务",
+      "tournaments_count": "赛事数",
+      "point_type_id": "积分类型ID",
+      "point_type_name": "积分类型",
+      "kind": "类别",
+      "placement": "名次",
+      "wins": "胜场",
+      "reason": "原因",
+      "awarded_at": "发放日期",
+      "points": "积分"
     }
   },
   "pointsPage": {
@@ -9005,5 +9075,27 @@
     "third": "第三名",
     "single": "第{rank}名",
     "range": "第{from}-{to}名"
+  },
+  "apiDocs": {
+    "title": "API 参考",
+    "subtitle": "浏览所有接口，并使用你自己的 API 密钥在浏览器中直接调用。",
+    "back": "开发者文档",
+    "getKey": "获取密钥",
+    "apiKey": "API 密钥",
+    "search": "搜索",
+    "searchPlaceholder": "路径或说明...",
+    "showDeprecated": "显示已弃用",
+    "noResults": "没有匹配的接口。",
+    "deprecated": "已弃用",
+    "replacedBy": "已弃用，请改用 {path}。",
+    "send": "发送",
+    "copyCurl": "复制 cURL",
+    "copied": "已复制",
+    "copyFailed": "复制失败。",
+    "networkError": "网络错误，请检查连接。",
+    "apiKeyRequired": "请输入 API 密钥后再发送请求。",
+    "required": "此参数为必填项。",
+    "responseShape": "响应结构",
+    "statusCodes": "状态码"
   }
 }

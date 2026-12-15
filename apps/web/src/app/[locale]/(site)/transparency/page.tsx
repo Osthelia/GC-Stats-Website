@@ -34,11 +34,11 @@ export default function TransparencyPage() {
   const t = useTranslations("transparency");
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 px-6 py-16">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-5 px-6 py-9 pb-[72px]">
       <LegalPageHeader title={t("title")} lastUpdated={t("subtitle")} />
       <LegalIntro>{t("intro")}</LegalIntro>
 
-      <div className="space-y-5 pt-6">
+      <div className="gap-5 pt-6 xl:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
         <SectionCard icon={icons.database} title={t("data.title")}>
           <SectionText>{t("data.body")}</SectionText>
           <Link

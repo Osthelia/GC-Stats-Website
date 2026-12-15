@@ -82,7 +82,7 @@ export default async function AboutPage() {
   const activeProjects = projects.filter((p) => p.isActive);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-12 px-6 py-16">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-12 px-6 py-9 pb-[72px]">
       <div className="border-b border-neutral-800 pb-6 text-center">
         <h1 className="text-3xl font-black tracking-tight text-neutral-50 uppercase sm:text-4xl">{t("title")}</h1>
       </div>

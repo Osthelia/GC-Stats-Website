@@ -51,7 +51,7 @@ export async function PlayerLeagueStats({ game, personId, searchParams }: { game
 
   return (
     <div>
-      <div className="mx-auto max-w-[1400px] px-6 py-7 pb-[70px]">
+      <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-7 pb-[70px]">
         <LeagueStatsFilterBar
           basePath={`/player/${player.id}/${slugify(player.handle)}/stats`}
           filters={filters}

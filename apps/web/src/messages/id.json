@@ -993,7 +993,7 @@
     },
     "apiReference": {
       "title": "Referensi API",
-      "body": "Setiap rute, struktur permintaan, dan contoh respons langsung didokumentasikan di situs dokumentasi API khusus kami.",
+      "body": "Semua rute dan bentuk responsnya didokumentasikan di sini dan bisa dicoba dari browser.",
       "badge": "Lihat dokumentasi"
     },
     "openSource": {
@@ -8661,6 +8661,7 @@
     "calendarCopied": "Tautan tersalin"
   },
   "calendar": {
+    "allGames": "Semua game",
     "monthView": "Bulan",
     "weekView": "Minggu",
     "previousMonth": "Bulan sebelumnya",
@@ -8808,6 +8809,30 @@
       "map_players": {
         "name": "Scoreboard",
         "description": "Setiap baris pemain dari setiap map yang selesai: agent, kill, death, assist, ACS, ADR, KAST, first kill, clutch, dan multikill."
+      },
+      "games": {
+        "name": "Gim",
+        "description": "Semua gim dari setiap seri: sisi, kill, objektif, gold, durasi dan pemenang."
+      },
+      "game_players": {
+        "name": "Papan skor",
+        "description": "Setiap baris pemain dari setiap gim selesai: champion, peran, kill, mati, assist, CS, gold, damage dan visi."
+      },
+      "roster_entries": {
+        "name": "Roster",
+        "description": "Semua entri roster: pemain, tim, peran, tanggal mulai dan selesai."
+      },
+      "organizations": {
+        "name": "Organisasi",
+        "description": "Semua organisasi beserta kegiatan, negara, turnamen yang diadakan, bio dan media sosial."
+      },
+      "point_types": {
+        "name": "Jenis poin",
+        "description": "Semua jenis poin peringkat beserta periode dan jumlah turnamen."
+      },
+      "points": {
+        "name": "Poin",
+        "description": "Setiap baris peringkat poin: penempatan, kemenangan match dan penyesuaian manual tiap tim."
       }
     },
     "usage": {
@@ -8867,7 +8892,13 @@
       "players": "Nickname, nama, tim...",
       "matches": "Turnamen, fase, tim...",
       "maps": "Turnamen, map, tim...",
-      "map_players": "Pemain, tim, agent, map..."
+      "map_players": "Pemain, tim, agent, map...",
+      "games": "Turnamen, tim...",
+      "game_players": "Pemain, tim, champion...",
+      "roster_entries": "Pemain, tim, peran...",
+      "organizations": "Nama, kegiatan...",
+      "point_types": "Nama...",
+      "points": "Jenis poin, tim, turnamen..."
     },
     "clearSearch": "Hapus pencarian",
     "filters": {
@@ -8982,7 +9013,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "Gim ke",
+      "duration_seconds": "Durasi (dtk)",
+      "blue_team_id": "ID tim biru",
+      "blue_team_name": "Tim biru",
+      "blue_kills": "Kill biru",
+      "blue_towers": "Menara biru",
+      "blue_dragons": "Naga biru",
+      "blue_barons": "Baron biru",
+      "blue_gold": "Gold biru",
+      "red_team_id": "ID tim merah",
+      "red_team_name": "Tim merah",
+      "red_kills": "Kill merah",
+      "red_towers": "Menara merah",
+      "red_dragons": "Naga merah",
+      "red_barons": "Baron merah",
+      "red_gold": "Gold merah",
+      "game_id": "ID gim",
+      "champion": "Champion",
+      "role": "Peran",
+      "cs": "CS",
+      "gold": "Gold",
+      "damage": "Damage",
+      "vision": "Visi",
+      "gold_diff_15": "Selisih gold menit 15",
+      "xp_diff_15": "Selisih XP menit 15",
+      "cs_diff_15": "Selisih CS menit 15",
+      "lanes": "Lane",
+      "has_left": "Keluar",
+      "inactive_since": "Tidak aktif sejak",
+      "tags": "Kegiatan",
+      "tournaments_count": "Turnamen",
+      "point_type_id": "ID jenis poin",
+      "point_type_name": "Jenis poin",
+      "kind": "Macam",
+      "placement": "Penempatan",
+      "wins": "Kemenangan",
+      "reason": "Alasan",
+      "awarded_at": "Diberikan pada",
+      "points": "Poin"
     }
   },
   "leaguepediaSource": {
@@ -9027,5 +9097,27 @@
     "third": "Juara ketiga",
     "single": "Peringkat {rank}",
     "range": "Peringkat {from}-{to}"
+  },
+  "apiDocs": {
+    "title": "Referensi API",
+    "subtitle": "Jelajahi semua endpoint dan coba langsung dari browser dengan kunci API kamu.",
+    "back": "Dokumentasi pengembang",
+    "getKey": "Dapatkan kunci",
+    "apiKey": "Kunci API",
+    "search": "Cari",
+    "searchPlaceholder": "Path atau ringkasan...",
+    "showDeprecated": "Tampilkan yang usang",
+    "noResults": "Tidak ada endpoint yang cocok.",
+    "deprecated": "Usang",
+    "replacedBy": "Usang, gunakan {path}.",
+    "send": "Kirim",
+    "copyCurl": "Salin cURL",
+    "copied": "Disalin",
+    "copyFailed": "Gagal menyalin.",
+    "networkError": "Kesalahan jaringan, periksa koneksimu.",
+    "apiKeyRequired": "Masukkan kunci API untuk mengirim permintaan.",
+    "required": "Parameter ini wajib.",
+    "responseShape": "Bentuk respons",
+    "statusCodes": "Kode status"
   }
 }

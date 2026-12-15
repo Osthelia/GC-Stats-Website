@@ -41,7 +41,7 @@ export default async function NewsIndexPage({
   const buildHref = (nextPage: number) => `/news?languages=${languages.join(",")}${nextPage !== 1 ? `&page=${nextPage}` : ""}`;
 
   return (
-    <div className="mx-auto max-w-[1100px] px-6 py-10">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <h1 className="mb-1 text-2xl font-black text-neutral-50">{t("title")}</h1>
       <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">{t("resultsCount", { count: total })}</p>
 

@@ -9,6 +9,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { auth } from "@/auth";
+import { gameFromParams } from "@/lib/game";
 import { getForumThreadsPage, FORUM_THREADS_PAGE_SIZE } from "@/lib/forum-data";
 import { ForumAvatar } from "@/components/forum/forum-avatar";
 import { FormattedDate } from "@/components/formatted-date";
@@ -17,17 +18,24 @@ import { staticTitleMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = staticTitleMetadata("forum.general.title");
 
-export default async function ForumGeneralPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+export default async function ForumGeneralPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ game: string }>;
+  searchParams: Promise<{ page?: string }>;
+}) {
+  const game = await gameFromParams(params);
   const sp = await searchParams;
   const t = await getTranslations("forum.general");
   const session = await auth();
 
   const page = Math.max(1, Number(sp.page) || 1);
-  const { threads, total } = await getForumThreadsPage(page);
+  const { threads, total } = await getForumThreadsPage(game, page);
   const totalPages = Math.max(1, Math.ceil(total / FORUM_THREADS_PAGE_SIZE));
 
   return (
-    <div className="mx-auto max-w-[900px] px-6 py-10">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <div className="mb-6 flex items-center justify-between gap-3">
         <div>
           <h1 className="mb-1 text-2xl font-black text-neutral-50">{t("title")}</h1>

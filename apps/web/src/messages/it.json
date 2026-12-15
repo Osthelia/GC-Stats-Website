@@ -993,7 +993,7 @@
     },
     "apiReference": {
       "title": "Riferimento API",
-      "body": "Ogni route, struttura delle richieste ed esempio di risposta dal vivo è documentato sul nostro sito dedicato alla documentazione dell'API.",
+      "body": "Tutte le rotte e la struttura delle risposte sono documentate qui e puoi provarle dal browser.",
       "badge": "Vedi la documentazione"
     },
     "openSource": {
@@ -8658,6 +8658,7 @@
     "calendarCopied": "Link copiato"
   },
   "calendar": {
+    "allGames": "Tutti i giochi",
     "monthView": "Mese",
     "weekView": "Settimana",
     "previousMonth": "Mese precedente",
@@ -8822,6 +8823,30 @@
       "map_players": {
         "name": "Scoreboard",
         "description": "Ogni riga giocatore di ogni mappa conclusa: agente, kill, morti, assist, ACS, ADR, KAST, first kill, clutch e multikill."
+      },
+      "games": {
+        "name": "Partite",
+        "description": "Tutte le partite di ogni serie: lati, uccisioni, obiettivi, oro, durata e vincitore."
+      },
+      "game_players": {
+        "name": "Tabellini",
+        "description": "Ogni riga giocatore di ogni partita conclusa: campione, ruolo, uccisioni, morti, assist, CS, oro, danni e visione."
+      },
+      "roster_entries": {
+        "name": "Roster",
+        "description": "Tutte le voci di roster: giocatore, squadra, ruolo, date di inizio e fine."
+      },
+      "organizations": {
+        "name": "Organizzazioni",
+        "description": "Tutte le organizzazioni con attività, paese, tornei organizzati, biografia e social."
+      },
+      "point_types": {
+        "name": "Tipi di punti",
+        "description": "Tutti i tipi di punti classifica con periodo e numero di tornei."
+      },
+      "points": {
+        "name": "Punti",
+        "description": "Ogni riga delle classifiche a punti: piazzamenti, vittorie e rettifiche manuali di ogni squadra."
       }
     },
     "usage": {
@@ -8881,7 +8906,13 @@
       "players": "Nickname, nome, squadra...",
       "matches": "Torneo, fase, squadra...",
       "maps": "Torneo, mappa, team...",
-      "map_players": "Giocatore, team, agente, mappa..."
+      "map_players": "Giocatore, team, agente, mappa...",
+      "games": "Torneo, squadra...",
+      "game_players": "Giocatore, squadra, campione...",
+      "roster_entries": "Giocatore, squadra, ruolo...",
+      "organizations": "Nome, attività...",
+      "point_types": "Nome...",
+      "points": "Tipo di punto, squadra, torneo..."
     },
     "clearSearch": "Cancella la ricerca",
     "filters": {
@@ -8996,7 +9027,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "Partita n.",
+      "duration_seconds": "Durata (s)",
+      "blue_team_id": "ID squadra blu",
+      "blue_team_name": "Squadra blu",
+      "blue_kills": "Uccisioni blu",
+      "blue_towers": "Torri blu",
+      "blue_dragons": "Draghi blu",
+      "blue_barons": "Baroni blu",
+      "blue_gold": "Oro blu",
+      "red_team_id": "ID squadra rossa",
+      "red_team_name": "Squadra rossa",
+      "red_kills": "Uccisioni rosse",
+      "red_towers": "Torri rosse",
+      "red_dragons": "Draghi rossi",
+      "red_barons": "Baroni rossi",
+      "red_gold": "Oro rosso",
+      "game_id": "ID partita",
+      "champion": "Campione",
+      "role": "Ruolo",
+      "cs": "CS",
+      "gold": "Oro",
+      "damage": "Danni",
+      "vision": "Visione",
+      "gold_diff_15": "Differenza oro a 15",
+      "xp_diff_15": "Differenza XP a 15",
+      "cs_diff_15": "Differenza CS a 15",
+      "lanes": "Corsie",
+      "has_left": "Uscito",
+      "inactive_since": "Inattivo dal",
+      "tags": "Attività",
+      "tournaments_count": "Tornei",
+      "point_type_id": "ID tipo di punto",
+      "point_type_name": "Tipo di punto",
+      "kind": "Genere",
+      "placement": "Piazzamento",
+      "wins": "Vittorie",
+      "reason": "Motivo",
+      "awarded_at": "Assegnato il",
+      "points": "Punti"
     }
   },
   "pointsPage": {
@@ -9020,5 +9090,27 @@
     "third": "Terzo posto",
     "single": "{rank}º posto",
     "range": "{from}º-{to}º posto"
+  },
+  "apiDocs": {
+    "title": "Riferimento API",
+    "subtitle": "Sfoglia tutti gli endpoint e provali dal browser con la tua chiave API.",
+    "back": "Documentazione per sviluppatori",
+    "getKey": "Ottieni una chiave",
+    "apiKey": "Chiave API",
+    "search": "Cerca",
+    "searchPlaceholder": "Percorso o riepilogo...",
+    "showDeprecated": "Mostra deprecati",
+    "noResults": "Nessun endpoint corrisponde.",
+    "deprecated": "Deprecato",
+    "replacedBy": "Deprecato, usa invece {path}.",
+    "send": "Invia",
+    "copyCurl": "Copia cURL",
+    "copied": "Copiato",
+    "copyFailed": "Impossibile copiare.",
+    "networkError": "Errore di rete, controlla la connessione.",
+    "apiKeyRequired": "Inserisci la tua chiave API per inviare una richiesta.",
+    "required": "Questo parametro è obbligatorio.",
+    "responseShape": "Struttura della risposta",
+    "statusCodes": "Codici di stato"
   }
 }

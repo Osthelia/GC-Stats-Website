@@ -48,7 +48,7 @@ export default async function MyChangeRequestDetailPage({ params }: { params: Pr
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "accountSettings.changeRequests" });
 
   return (
-    <div className="mx-auto max-w-[900px] px-6 pt-16 pb-28">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <Link href="/settings/change-requests" className="text-[13px] text-neutral-500 hover:text-neutral-200">
         {t("detail.backToList")}
       </Link>
@@ -65,10 +65,12 @@ export default async function MyChangeRequestDetailPage({ params }: { params: Pr
         <p className="mb-6 rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] p-4 text-[13.5px] leading-[1.6] text-neutral-300">{detail.reason}</p>
       )}
 
-      <ChangeRequestItemsReadonly items={detail.items} />
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_420px]">
+        <ChangeRequestItemsReadonly items={detail.items} />
 
-      <div className="mt-8 border-t border-neutral-800 pt-6">
-        <ChangeRequestMessageThread changeRequestId={detail.id} messages={messages} canPost={detail.status === "pending"} currentUserId={userId} />
+        <aside className="min-w-0 border-t border-neutral-800 pt-6 lg:border-t-0 lg:pt-0">
+          <ChangeRequestMessageThread changeRequestId={detail.id} messages={messages} canPost={detail.status === "pending"} currentUserId={userId} />
+        </aside>
       </div>
     </div>
   );

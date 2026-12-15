@@ -993,7 +993,7 @@
     },
     "apiReference": {
       "title": "API referansı",
-      "body": "Her rota, istek yapısı ve canlı yanıt örneği, kendine ait API dokümantasyon sitemizde belgelenmiştir.",
+      "body": "Tüm yollar ve yanıt yapıları burada belgelenmiştir ve tarayıcınızdan deneyebilirsiniz.",
       "badge": "Dokümantasyonu görüntüle"
     },
     "openSource": {
@@ -8658,6 +8658,7 @@
     "calendarCopied": "Bağlantı kopyalandı"
   },
   "calendar": {
+    "allGames": "Tüm oyunlar",
     "monthView": "Ay",
     "weekView": "Hafta",
     "previousMonth": "Önceki ay",
@@ -8822,6 +8823,30 @@
       "map_players": {
         "name": "Skor tabloları",
         "description": "Tamamlanan her haritanın her oyuncu satırı: ajan, kill, ölüm, asist, ACS, ADR, KAST, ilk kill, clutch ve multikill."
+      },
+      "games": {
+        "name": "Oyunlar",
+        "description": "Her serinin tüm oyunları: taraflar, skorlar, hedefler, altın, süre ve kazanan."
+      },
+      "game_players": {
+        "name": "Skor tabloları",
+        "description": "Tamamlanan her oyunun her oyuncu satırı: şampiyon, rol, öldürme, ölüm, asist, CS, altın, hasar ve görüş."
+      },
+      "roster_entries": {
+        "name": "Kadrolar",
+        "description": "Tüm kadro kayıtları: oyuncu, takım, rol, başlangıç ve bitiş tarihleri."
+      },
+      "organizations": {
+        "name": "Organizasyonlar",
+        "description": "Faaliyetleri, ülkesi, düzenlediği turnuvalar, biyografisi ve sosyal ağlarıyla tüm organizasyonlar."
+      },
+      "point_types": {
+        "name": "Puan türleri",
+        "description": "Dönemi ve turnuva sayısıyla tüm sıralama puanı türleri."
+      },
+      "points": {
+        "name": "Puanlar",
+        "description": "Puan sıralamalarının her satırı: dereceler, maç galibiyetleri ve elle yapılan düzeltmeler."
       }
     },
     "usage": {
@@ -8881,7 +8906,13 @@
       "players": "Takma ad, isim, takım...",
       "matches": "Turnuva, aşama, takım...",
       "maps": "Turnuva, harita, takım...",
-      "map_players": "Oyuncu, takım, ajan, harita..."
+      "map_players": "Oyuncu, takım, ajan, harita...",
+      "games": "Turnuva, takım...",
+      "game_players": "Oyuncu, takım, şampiyon...",
+      "roster_entries": "Oyuncu, takım, rol...",
+      "organizations": "Ad, faaliyet...",
+      "point_types": "Ad...",
+      "points": "Puan türü, takım, turnuva..."
     },
     "clearSearch": "Aramayı temizle",
     "filters": {
@@ -8996,7 +9027,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "Oyun no",
+      "duration_seconds": "Süre (sn)",
+      "blue_team_id": "Mavi takım ID",
+      "blue_team_name": "Mavi takım",
+      "blue_kills": "Mavi öldürme",
+      "blue_towers": "Mavi kule",
+      "blue_dragons": "Mavi ejder",
+      "blue_barons": "Mavi baron",
+      "blue_gold": "Mavi altın",
+      "red_team_id": "Kırmızı takım ID",
+      "red_team_name": "Kırmızı takım",
+      "red_kills": "Kırmızı öldürme",
+      "red_towers": "Kırmızı kule",
+      "red_dragons": "Kırmızı ejder",
+      "red_barons": "Kırmızı baron",
+      "red_gold": "Kırmızı altın",
+      "game_id": "Oyun ID",
+      "champion": "Şampiyon",
+      "role": "Rol",
+      "cs": "CS",
+      "gold": "Altın",
+      "damage": "Hasar",
+      "vision": "Görüş",
+      "gold_diff_15": "15. dakika altın farkı",
+      "xp_diff_15": "15. dakika XP farkı",
+      "cs_diff_15": "15. dakika CS farkı",
+      "lanes": "Koridorlar",
+      "has_left": "Ayrıldı",
+      "inactive_since": "Pasif olduğu tarih",
+      "tags": "Faaliyetler",
+      "tournaments_count": "Turnuvalar",
+      "point_type_id": "Puan türü ID",
+      "point_type_name": "Puan türü",
+      "kind": "Tür",
+      "placement": "Derece",
+      "wins": "Galibiyet",
+      "reason": "Sebep",
+      "awarded_at": "Verilme tarihi",
+      "points": "Puan"
     }
   },
   "pointsPage": {
@@ -9020,5 +9090,27 @@
     "third": "Üçüncülük",
     "single": "{rank}. sıra",
     "range": "{from}.-{to}. sıra"
+  },
+  "apiDocs": {
+    "title": "API referansı",
+    "subtitle": "Tüm uç noktaları inceleyin ve kendi API anahtarınızla tarayıcınızdan deneyin.",
+    "back": "Geliştirici belgeleri",
+    "getKey": "Anahtar al",
+    "apiKey": "API anahtarı",
+    "search": "Ara",
+    "searchPlaceholder": "Yol veya özet...",
+    "showDeprecated": "Kullanımdan kalkanları göster",
+    "noResults": "Eşleşen uç nokta yok.",
+    "deprecated": "Kullanımdan kalktı",
+    "replacedBy": "Kullanımdan kalktı, yerine {path} kullanın.",
+    "send": "Gönder",
+    "copyCurl": "cURL kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı.",
+    "networkError": "Ağ hatası, bağlantınızı kontrol edin.",
+    "apiKeyRequired": "İstek göndermek için API anahtarınızı girin.",
+    "required": "Bu parametre zorunlu.",
+    "responseShape": "Yanıt yapısı",
+    "statusCodes": "Durum kodları"
   }
 }

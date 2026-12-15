@@ -993,7 +993,7 @@
     },
     "apiReference": {
       "title": "API reference",
-      "body": "Every route, request structure and live response example is documented on our dedicated API documentation site.",
+      "body": "Every route and its response shape is documented here, and you can try each one from your browser.",
       "badge": "View documentation"
     },
     "openSource": {
@@ -8658,6 +8658,7 @@
     "calendarCopied": "Link copied"
   },
   "calendar": {
+    "allGames": "All games",
     "monthView": "Month",
     "weekView": "Week",
     "previousMonth": "Previous month",
@@ -8822,6 +8823,30 @@
       "map_players": {
         "name": "Scoreboards",
         "description": "Every player line of every completed map: agent, kills, deaths, assists, ACS, ADR, KAST, first kills, clutches and multikills."
+      },
+      "games": {
+        "name": "Games",
+        "description": "Every game of every series: sides, kills, objectives, gold, duration and winner."
+      },
+      "game_players": {
+        "name": "Scoreboards",
+        "description": "Every player line of every completed game: champion, role, kills, deaths, assists, CS, gold, damage and vision."
+      },
+      "roster_entries": {
+        "name": "Rosters",
+        "description": "Every roster entry: player, team, role, start and end dates."
+      },
+      "organizations": {
+        "name": "Organizations",
+        "description": "Every organization with its activities, country, organized tournaments, bio and socials."
+      },
+      "point_types": {
+        "name": "Point types",
+        "description": "Every ranking point type with its period and number of tournaments."
+      },
+      "points": {
+        "name": "Points",
+        "description": "Every line of the point rankings: placements, match wins and manual adjustments of each team."
       }
     },
     "usage": {
@@ -8881,7 +8906,13 @@
       "players": "Handle, name, team...",
       "matches": "Tournament, stage, team...",
       "maps": "Tournament, map, team...",
-      "map_players": "Player, team, agent, map..."
+      "map_players": "Player, team, agent, map...",
+      "games": "Tournament, team...",
+      "game_players": "Player, team, champion...",
+      "roster_entries": "Player, team, role...",
+      "organizations": "Name, activity...",
+      "point_types": "Name...",
+      "points": "Point type, team, tournament..."
     },
     "clearSearch": "Clear the search",
     "filters": {
@@ -8996,7 +9027,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "Game #",
+      "duration_seconds": "Duration (s)",
+      "blue_team_id": "Blue team ID",
+      "blue_team_name": "Blue team",
+      "blue_kills": "Blue kills",
+      "blue_towers": "Blue towers",
+      "blue_dragons": "Blue dragons",
+      "blue_barons": "Blue barons",
+      "blue_gold": "Blue gold",
+      "red_team_id": "Red team ID",
+      "red_team_name": "Red team",
+      "red_kills": "Red kills",
+      "red_towers": "Red towers",
+      "red_dragons": "Red dragons",
+      "red_barons": "Red barons",
+      "red_gold": "Red gold",
+      "game_id": "Game ID",
+      "champion": "Champion",
+      "role": "Role",
+      "cs": "CS",
+      "gold": "Gold",
+      "damage": "Damage",
+      "vision": "Vision",
+      "gold_diff_15": "Gold diff at 15",
+      "xp_diff_15": "XP diff at 15",
+      "cs_diff_15": "CS diff at 15",
+      "lanes": "Lanes",
+      "has_left": "Left",
+      "inactive_since": "Inactive since",
+      "tags": "Activities",
+      "tournaments_count": "Tournaments",
+      "point_type_id": "Point type ID",
+      "point_type_name": "Point type",
+      "kind": "Kind",
+      "placement": "Placement",
+      "wins": "Wins",
+      "reason": "Reason",
+      "awarded_at": "Awarded on",
+      "points": "Points"
     }
   },
   "pointsPage": {
@@ -9020,5 +9090,27 @@
     "third": "Third place",
     "single": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place",
     "range": "{from}-{to, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place"
+  },
+  "apiDocs": {
+    "title": "API reference",
+    "subtitle": "Browse every endpoint and try it from your browser with your own API key.",
+    "back": "Developer docs",
+    "getKey": "Get a key",
+    "apiKey": "API key",
+    "search": "Search",
+    "searchPlaceholder": "Path or summary...",
+    "showDeprecated": "Show deprecated",
+    "noResults": "No endpoint matches.",
+    "deprecated": "Deprecated",
+    "replacedBy": "Deprecated, use {path} instead.",
+    "send": "Send",
+    "copyCurl": "Copy cURL",
+    "copied": "Copied",
+    "copyFailed": "Could not copy.",
+    "networkError": "Network error, check your connection.",
+    "apiKeyRequired": "Enter your API key to send a request.",
+    "required": "This parameter is required.",
+    "responseShape": "Response shape",
+    "statusCodes": "Status codes"
   }
 }

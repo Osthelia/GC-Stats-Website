@@ -6,7 +6,7 @@
  * Valorant / League of Legends switch of the header: a dropdown with the game mark
  * and an arrow on desktop (`GameDropdown`), the two-tab toggle in the mobile menu
  * (`GameSwitcher`). Both keep the visitor on the same listing (tournaments,
- * matches, news) when there is one, else open the home of the other game, since
+ * matches, news, calendar, forum, OpenData) when there is one, else open the home of the other game, since
  * team, player and match ids do not exist across games.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -22,7 +22,7 @@ import { useGame, useRouteGame } from "@/lib/use-game";
 import type { ViewableGame } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
 
-const KEPT_LISTINGS = ["tournaments", "match", "news"];
+const KEPT_LISTINGS = ["tournaments", "match", "news", "calendar", "forum", "opendata"];
 
 // Highlight of the dropdown per game: Valorant's red and League's gold (the one of the old toggle).
 const ACCENT: Record<GameSlug, string> = { valorant: "#ff4655", lol: "#c8aa6e" };

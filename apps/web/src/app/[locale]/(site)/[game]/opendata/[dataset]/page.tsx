@@ -15,16 +15,18 @@ import { OpenDataAccessNotice } from "@/components/opendata/opendata-access-noti
 import { OpenDataExplorer, type OpenDataExplorerInitialState } from "@/components/opendata/opendata-explorer";
 import { getOpenDataAccess } from "@/lib/opendata/access";
 import { parseBrowseQuery } from "@/lib/opendata/handler";
-import { OPENDATA_DATASET_META, OPENDATA_DEFAULT_PAGE_SIZE, isOpenDataDataset } from "@/lib/opendata/datasets-meta";
+import { isGameSlug } from "@gc-stats/db/game";
+import { gameFromParams } from "@/lib/game";
+import { openDataMeta, OPENDATA_DEFAULT_PAGE_SIZE, isOpenDataDataset } from "@/lib/opendata/datasets-meta";
 import type { AppLocale } from "@/i18n/routing";
 
 export const dynamic = "force-dynamic";
 
-type Params = Promise<{ locale: string; dataset: string }>;
+type Params = Promise<{ locale: string; game: string; dataset: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { locale, dataset } = await params;
-  if (!isOpenDataDataset(dataset)) return {};
+  const { locale, game, dataset } = await params;
+  if (!isGameSlug(game) || !isOpenDataDataset(game, dataset)) return {};
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "openData" });
   return { title: `${t(`datasets.${dataset}.name`)} · ${t("title")}` };
 }
@@ -36,8 +38,9 @@ export default async function OpenDataDatasetPage({
   params: Params;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const game = await gameFromParams(params);
   const { dataset } = await params;
-  if (!isOpenDataDataset(dataset)) notFound();
+  if (!isOpenDataDataset(game, dataset)) notFound();
 
   const t = await getTranslations("openData");
   const { blocked } = await getOpenDataAccess();
@@ -46,8 +49,8 @@ export default async function OpenDataDatasetPage({
   const urlParams = new URLSearchParams(
     Object.entries(raw).flatMap(([k, v]) => (Array.isArray(v) ? v : v === undefined ? [] : [v]).map((value) => [k, value])),
   );
-  const parsed = parseBrowseQuery(dataset, urlParams);
-  const meta = OPENDATA_DATASET_META[dataset];
+  const parsed = parseBrowseQuery(game, dataset, urlParams);
+  const meta = openDataMeta(game, dataset);
   const initial: OpenDataExplorerInitialState = parsed.ok
     ? {
         sort: parsed.query.sort,
@@ -60,7 +63,7 @@ export default async function OpenDataDatasetPage({
     : { sort: meta.defaultSort, direction: meta.defaultDirection, page: 1, perPage: OPENDATA_DEFAULT_PAGE_SIZE, q: "", filters: [] };
 
   return (
-    <div className="mx-auto max-w-[clamp(1100px,88vw,2000px)] space-y-6 px-6 py-12">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-6 px-6 py-9 pb-[72px]">
       <div className="flex flex-col gap-2">
         <Link
           href="/opendata"
@@ -73,7 +76,7 @@ export default async function OpenDataDatasetPage({
         <p className="max-w-2xl text-sm leading-relaxed text-neutral-400">{t(`datasets.${dataset}.description`)}</p>
       </div>
 
-      {blocked ? <OpenDataAccessNotice reason={blocked} callbackPath={`/opendata/${dataset}`} /> : <OpenDataExplorer dataset={dataset} initial={initial} />}
+      {blocked ? <OpenDataAccessNotice reason={blocked} callbackPath={`/${game}/opendata/${dataset}`} /> : <OpenDataExplorer game={game} dataset={dataset} initial={initial} />}
     </div>
   );
 }

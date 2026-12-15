@@ -14,5 +14,6 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request, { params }: { params: Promise<{ dataset: string }> }) {
   const { dataset } = await params;
-  return handleOpenDataBrowse(request, dataset);
+  // Kept for the clients written before the other games: same as /api/valorant/opendata.
+  return handleOpenDataBrowse(request, "valorant", dataset);
 }

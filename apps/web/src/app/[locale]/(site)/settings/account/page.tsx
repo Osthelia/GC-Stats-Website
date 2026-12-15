@@ -23,7 +23,7 @@ import { PasskeysSettings } from "@/components/settings/passkeys-settings";
 import { EmailNotificationsSettings } from "@/components/settings/email-notifications-settings";
 import { DiscordNotificationsSettings } from "@/components/settings/discord-notifications-settings";
 import { AccountDangerZone } from "@/components/settings/account-danger-zone";
-import { SettingsNav } from "@/components/settings/settings-nav";
+import { SettingsShell } from "@/components/settings/settings-shell";
 import { EMAIL_CATEGORIES, type EmailCategory } from "@/lib/notification-categories";
 import { hasJoinedDiscordGuild } from "@/lib/discord-guild-membership";
 import { SettingsCard } from "@/components/settings/settings-card";
@@ -90,14 +90,7 @@ export default async function AccountSettingsPage({
   const discordPrefs = Object.fromEntries(EMAIL_CATEGORIES.map((c) => [c, storedDiscordPrefs?.[c] ?? false])) as Record<EmailCategory, boolean>;
 
   return (
-    <div className="mx-auto max-w-[1000px] px-6 pt-16 pb-28">
-      <div className="mb-8">
-        <h1 className="mb-2 text-[28px] font-bold tracking-tight text-neutral-50">{t("title")}</h1>
-        <p className="text-[14.5px] text-neutral-400">{t("subtitle")}</p>
-      </div>
-
-      <SettingsNav active="account" />
-
+    <SettingsShell active="account" title={t("title")} subtitle={t("subtitle")}>
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
         <div className="flex flex-col gap-5">
           <EmailSettings currentEmail={user?.email ?? ""} emailVerified={Boolean(user?.emailVerified)} hasPassword={hasPassword} />
@@ -133,7 +126,7 @@ export default async function AccountSettingsPage({
       <div className="mt-5">
         <AccountDangerZone hasPassword={hasPassword} />
       </div>
-    </div>
+    </SettingsShell>
   );
 }
 

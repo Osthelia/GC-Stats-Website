@@ -17,7 +17,7 @@ export default function LiquipediaTransfersPage() {
   const t = useTranslations("liquipediaTransfers");
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-6 py-16">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <Link href="/liquipedia" className="text-xs text-neutral-500 transition-colors hover:text-neutral-200 active:opacity-60">
         {t("back")}
       </Link>

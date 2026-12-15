@@ -993,7 +993,7 @@
     },
     "apiReference": {
       "title": "Dokumentacja API",
-      "body": "Każda ścieżka, struktura zapytania i przykład odpowiedzi na żywo są opisane na naszej dedykowanej stronie z dokumentacją API.",
+      "body": "Wszystkie ścieżki i struktury odpowiedzi są opisane tutaj i możesz je testować w przeglądarce.",
       "badge": "Zobacz dokumentację"
     },
     "openSource": {
@@ -8661,6 +8661,7 @@
     "calendarCopied": "Link skopiowany"
   },
   "calendar": {
+    "allGames": "Wszystkie gry",
     "monthView": "Miesiąc",
     "weekView": "Tydzień",
     "previousMonth": "Poprzedni miesiąc",
@@ -8825,6 +8826,30 @@
       "map_players": {
         "name": "Tablice wyników",
         "description": "Każdy wiersz gracza z każdej zakończonej mapy: agent, zabójstwa, śmierci, asysty, ACS, ADR, KAST, first kille, clutche i multikille."
+      },
+      "games": {
+        "name": "Gry",
+        "description": "Wszystkie gry każdej serii: strony, zabójstwa, cele, złoto, czas trwania i zwycięzca."
+      },
+      "game_players": {
+        "name": "Tabele wyników",
+        "description": "Każdy wiersz gracza z każdej zakończonej gry: bohater, rola, zabójstwa, śmierci, asysty, CS, złoto, obrażenia i wizja."
+      },
+      "roster_entries": {
+        "name": "Składy",
+        "description": "Wszystkie wpisy składów: gracz, drużyna, rola, data rozpoczęcia i zakończenia."
+      },
+      "organizations": {
+        "name": "Organizacje",
+        "description": "Wszystkie organizacje z działalnością, krajem, organizowanymi turniejami, opisem i mediami społecznościowymi."
+      },
+      "point_types": {
+        "name": "Typy punktów",
+        "description": "Wszystkie typy punktów rankingowych z okresem i liczbą turniejów."
+      },
+      "points": {
+        "name": "Punkty",
+        "description": "Każdy wiersz rankingów punktowych: miejsca, wygrane mecze i ręczne korekty każdej drużyny."
       }
     },
     "usage": {
@@ -8884,7 +8909,13 @@
       "players": "Nick, imię, drużyna...",
       "matches": "Turniej, faza, drużyna...",
       "maps": "Turniej, mapa, drużyna...",
-      "map_players": "Gracz, drużyna, agent, mapa..."
+      "map_players": "Gracz, drużyna, agent, mapa...",
+      "games": "Turniej, drużyna...",
+      "game_players": "Gracz, drużyna, bohater...",
+      "roster_entries": "Gracz, drużyna, rola...",
+      "organizations": "Nazwa, działalność...",
+      "point_types": "Nazwa...",
+      "points": "Typ punktów, drużyna, turniej..."
     },
     "clearSearch": "Wyczyść wyszukiwanie",
     "filters": {
@@ -8999,7 +9030,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "Gra nr",
+      "duration_seconds": "Czas (s)",
+      "blue_team_id": "ID niebieskiej drużyny",
+      "blue_team_name": "Niebieska drużyna",
+      "blue_kills": "Zabójstwa niebieskich",
+      "blue_towers": "Wieże niebieskich",
+      "blue_dragons": "Smoki niebieskich",
+      "blue_barons": "Barony niebieskich",
+      "blue_gold": "Złoto niebieskich",
+      "red_team_id": "ID czerwonej drużyny",
+      "red_team_name": "Czerwona drużyna",
+      "red_kills": "Zabójstwa czerwonych",
+      "red_towers": "Wieże czerwonych",
+      "red_dragons": "Smoki czerwonych",
+      "red_barons": "Barony czerwonych",
+      "red_gold": "Złoto czerwonych",
+      "game_id": "ID gry",
+      "champion": "Bohater",
+      "role": "Rola",
+      "cs": "CS",
+      "gold": "Złoto",
+      "damage": "Obrażenia",
+      "vision": "Wizja",
+      "gold_diff_15": "Różnica złota w 15",
+      "xp_diff_15": "Różnica XP w 15",
+      "cs_diff_15": "Różnica CS w 15",
+      "lanes": "Linie",
+      "has_left": "Odszedł",
+      "inactive_since": "Nieaktywny od",
+      "tags": "Działalność",
+      "tournaments_count": "Turnieje",
+      "point_type_id": "ID typu punktów",
+      "point_type_name": "Typ punktów",
+      "kind": "Rodzaj",
+      "placement": "Miejsce",
+      "wins": "Wygrane",
+      "reason": "Powód",
+      "awarded_at": "Przyznano",
+      "points": "Punkty"
     }
   },
   "pointsPage": {
@@ -9023,5 +9093,27 @@
     "third": "Trzecie miejsce",
     "single": "{rank}. miejsce",
     "range": "{from}.-{to}. miejsce"
+  },
+  "apiDocs": {
+    "title": "Dokumentacja API",
+    "subtitle": "Przeglądaj wszystkie endpointy i testuj je w przeglądarce z własnym kluczem API.",
+    "back": "Dokumentacja dla programistów",
+    "getKey": "Uzyskaj klucz",
+    "apiKey": "Klucz API",
+    "search": "Szukaj",
+    "searchPlaceholder": "Ścieżka lub opis...",
+    "showDeprecated": "Pokaż przestarzałe",
+    "noResults": "Brak pasujących endpointów.",
+    "deprecated": "Przestarzały",
+    "replacedBy": "Przestarzały, użyj {path}.",
+    "send": "Wyślij",
+    "copyCurl": "Kopiuj cURL",
+    "copied": "Skopiowano",
+    "copyFailed": "Nie udało się skopiować.",
+    "networkError": "Błąd sieci, sprawdź połączenie.",
+    "apiKeyRequired": "Wpisz klucz API, aby wysłać żądanie.",
+    "required": "Ten parametr jest wymagany.",
+    "responseShape": "Struktura odpowiedzi",
+    "statusCodes": "Kody statusu"
   }
 }

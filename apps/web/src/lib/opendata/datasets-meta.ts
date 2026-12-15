@@ -8,8 +8,31 @@
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
-export const OPENDATA_DATASETS = ["tournaments", "teams", "players", "matches", "maps", "map_players"] as const;
+
+import type { GameSlug } from "@gc-stats/db/game";
+export const OPENDATA_DATASETS = [
+  "tournaments",
+  "teams",
+  "players",
+  "matches",
+  "maps",
+  "map_players",
+  "games",
+  "game_players",
+  "roster_entries",
+  "organizations",
+  "point_types",
+  "points",
+] as const;
 export type OpenDataDataset = (typeof OPENDATA_DATASETS)[number];
+// Valorant series are made of maps, League series of games.
+const GAME_ONLY_DATASETS: Partial<Record<OpenDataDataset, GameSlug>> = { maps: "valorant", map_players: "valorant", games: "lol", game_players: "lol" };
+
+/** Datasets published for a game, in display order. */
+export function openDataDatasets(game: GameSlug): OpenDataDataset[] {
+  return OPENDATA_DATASETS.filter((dataset) => (GAME_ONLY_DATASETS[dataset] ?? game) === game);
+}
+
 export type OpenDataRequestKind = "browse" | "export";
 export type OpenDataColumnType =
   "id" | "text" | "longText" | "number" | "decimal" | "date" | "datetime" | "boolean" | "country" | "url" | "socials" | "matchStatus" | "tournamentStatus";
@@ -17,7 +40,9 @@ export type OpenDataColumnMeta = {
   key: string;
   type: OpenDataColumnType;
   /** Public page the value links to, using the id held in `linkIdKey` (or the column itself). */
-  link?: { path: "/tournaments" | "/team" | "/player" | "/match"; linkIdKey?: string };
+  link?: { path: "/tournaments" | "/team" | "/player" | "/match" | "/organization"; linkIdKey?: string };
+  /** Only published for this game, every game when unset. */
+  game?: GameSlug;
   /** Shown by default in the explorer, the others are one click away in the column picker. */
   defaultVisible: boolean;
 };
@@ -27,13 +52,14 @@ export type OpenDataDatasetMeta = {
   defaultSort: string;
   defaultDirection: "asc" | "desc";
 };
-const col = (key: string, type: OpenDataColumnType, defaultVisible = true, link?: OpenDataColumnMeta["link"]): OpenDataColumnMeta => ({
+const col = (key: string, type: OpenDataColumnType, defaultVisible = true, link?: OpenDataColumnMeta["link"], game?: GameSlug): OpenDataColumnMeta => ({
   key,
   type,
   defaultVisible,
   link,
+  game,
 });
-export const OPENDATA_DATASET_META: Record<OpenDataDataset, OpenDataDatasetMeta> = {
+const OPENDATA_DATASET_META: Record<OpenDataDataset, OpenDataDatasetMeta> = {
   tournaments: {
     key: "tournaments",
     defaultSort: "start_date",
@@ -69,7 +95,7 @@ export const OPENDATA_DATASET_META: Record<OpenDataDataset, OpenDataDatasetMeta>
       col("players_count", "number"),
       col("matches_count", "number"),
       col("bio", "longText", false),
-      col("vlr_id", "number", false),
+      col("vlr_id", "number", false, undefined, "valorant"),
       col("liquipedia_link", "url", false),
       col("socials", "socials", false),
     ],
@@ -90,7 +116,7 @@ export const OPENDATA_DATASET_META: Record<OpenDataDataset, OpenDataDatasetMeta>
       col("current_team_name", "text", true, { path: "/team", linkIdKey: "current_team_id" }),
       col("current_role", "text"),
       col("bio", "longText", false),
-      col("vlr_id", "number", false),
+      col("vlr_id", "number", false, undefined, "valorant"),
       col("liquipedia_link", "url", false),
       col("socials", "socials", false),
     ],
@@ -184,7 +210,136 @@ export const OPENDATA_DATASET_META: Record<OpenDataDataset, OpenDataDatasetMeta>
       col("traded_deaths", "number", false),
     ],
   },
+  games: {
+    key: "games",
+    defaultSort: "started_at",
+    defaultDirection: "desc",
+    columns: [
+      col("id", "id"),
+      col("match_id", "id", true, { path: "/match" }),
+      col("started_at", "datetime"),
+      col("tournament_id", "id", false, { path: "/tournaments" }),
+      col("tournament_name", "text", true, { path: "/tournaments", linkIdKey: "tournament_id" }),
+      col("game_order", "number"),
+      col("duration_seconds", "number"),
+      col("is_completed", "boolean"),
+      col("blue_team_id", "id", false, { path: "/team" }),
+      col("blue_team_name", "text", true, { path: "/team", linkIdKey: "blue_team_id" }),
+      col("blue_kills", "number"),
+      col("blue_towers", "number", false),
+      col("blue_dragons", "number", false),
+      col("blue_barons", "number", false),
+      col("blue_gold", "number", false),
+      col("red_team_id", "id", false, { path: "/team" }),
+      col("red_team_name", "text", true, { path: "/team", linkIdKey: "red_team_id" }),
+      col("red_kills", "number"),
+      col("red_towers", "number", false),
+      col("red_dragons", "number", false),
+      col("red_barons", "number", false),
+      col("red_gold", "number", false),
+      col("winner_team_id", "id", false, { path: "/team" }),
+      col("is_forfeit", "boolean", false),
+      col("patch", "text", false),
+    ],
+  },
+  game_players: {
+    key: "game_players",
+    defaultSort: "started_at",
+    defaultDirection: "desc",
+    columns: [
+      col("id", "id", false),
+      col("game_id", "id", false),
+      col("match_id", "id", false, { path: "/match" }),
+      col("started_at", "datetime", false),
+      col("tournament_id", "id", false, { path: "/tournaments" }),
+      col("tournament_name", "text", true, { path: "/tournaments", linkIdKey: "tournament_id" }),
+      col("player_id", "id", false, { path: "/player" }),
+      col("player_handle", "text", true, { path: "/player", linkIdKey: "player_id" }),
+      col("team_id", "id", false, { path: "/team" }),
+      col("team_name", "text", true, { path: "/team", linkIdKey: "team_id" }),
+      col("champion", "text"),
+      col("role", "text"),
+      col("kills", "number"),
+      col("deaths", "number"),
+      col("assists", "number"),
+      col("cs", "number"),
+      col("gold", "number"),
+      col("damage", "number"),
+      col("vision", "number"),
+      col("gold_diff_15", "number", false),
+      col("xp_diff_15", "number", false),
+      col("cs_diff_15", "number", false),
+    ],
+  },
+  roster_entries: {
+    key: "roster_entries",
+    defaultSort: "start_date",
+    defaultDirection: "desc",
+    columns: [
+      col("id", "id", false),
+      col("player_id", "id", false, { path: "/player" }),
+      col("player_handle", "text", true, { path: "/player", linkIdKey: "player_id" }),
+      col("team_id", "id", false, { path: "/team" }),
+      col("team_name", "text", true, { path: "/team", linkIdKey: "team_id" }),
+      col("role", "text"),
+      col("lanes", "text", true, undefined, "lol"),
+      col("start_date", "date"),
+      col("end_date", "date"),
+      col("has_left", "boolean"),
+      col("inactive_since", "date", false),
+    ],
+  },
+  organizations: {
+    key: "organizations",
+    defaultSort: "name",
+    defaultDirection: "asc",
+    columns: [
+      col("id", "id", true, { path: "/organization" }),
+      col("name", "text", true, { path: "/organization", linkIdKey: "id" }),
+      col("tags", "text"),
+      col("country_code", "country"),
+      col("secondary_country_code", "country", false),
+      col("tournaments_count", "number"),
+      col("bio", "longText", false),
+      col("liquipedia_link", "url", false),
+      col("socials", "socials", false),
+    ],
+  },
+  point_types: {
+    key: "point_types",
+    defaultSort: "start_date",
+    defaultDirection: "desc",
+    columns: [col("id", "id"), col("name", "text"), col("start_date", "date"), col("end_date", "date"), col("tournaments_count", "number")],
+  },
+  points: {
+    key: "points",
+    defaultSort: "points",
+    defaultDirection: "desc",
+    columns: [
+      col("id", "id", false),
+      col("point_type_id", "id", false),
+      col("point_type_name", "text"),
+      col("team_id", "id", false, { path: "/team" }),
+      col("team_name", "text", true, { path: "/team", linkIdKey: "team_id" }),
+      col("kind", "text"),
+      col("tournament_id", "id", false, { path: "/tournaments" }),
+      col("tournament_name", "text", true, { path: "/tournaments", linkIdKey: "tournament_id" }),
+      col("stage_name", "text", false),
+      col("placement", "number", false),
+      col("wins", "number", false),
+      col("category", "text", false),
+      col("reason", "longText", false),
+      col("awarded_at", "date", false),
+      col("points", "number"),
+    ],
+  },
 };
+
+/** Columns of a dataset as published for a game. */
+export function openDataMeta(game: GameSlug, dataset: OpenDataDataset): OpenDataDatasetMeta {
+  const meta = OPENDATA_DATASET_META[dataset];
+  return { ...meta, columns: meta.columns.filter((column) => (column.game ?? game) === game) };
+}
 export const OPENDATA_PAGE_SIZES = [25, 50, 100] as const;
 export const OPENDATA_DEFAULT_PAGE_SIZE = 50;
 export const OPENDATA_MAX_QUERY_LENGTH = 100;
@@ -203,12 +358,14 @@ export function isIntegerColumnType(type: OpenDataColumnType): boolean {
   return type === "id" || type === "number";
 }
 /** `date` is YYYY-MM-DD, a filtered export says so in its name. */
-export function openDataExportFileName(dataset: OpenDataDataset, filtered: boolean, date: string): string {
-  return `gcstats-${dataset}${filtered ? "-filtered" : ""}-${date}.json`;
+export function openDataExportFileName(game: GameSlug, dataset: OpenDataDataset, filtered: boolean, date: string): string {
+  return `gcstats-${game}-${dataset}${filtered ? "-filtered" : ""}-${date}.json`;
 }
-export function isOpenDataDataset(value: string): value is OpenDataDataset {
-  return (OPENDATA_DATASETS as readonly string[]).includes(value);
+
+export function isOpenDataDataset(game: GameSlug, value: string): value is OpenDataDataset {
+  return (openDataDatasets(game) as string[]).includes(value);
 }
+
 export type OpenDataRow = Record<string, unknown>;
 export type OpenDataPageResponse = {
   dataset: OpenDataDataset;

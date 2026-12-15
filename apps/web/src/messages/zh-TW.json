@@ -985,7 +985,7 @@
     },
     "apiReference": {
       "title": "API 參考文件",
-      "body": "每個介面、請求結構及即時響應示例都記錄在我們專屬的 API 文件站點上。",
+      "body": "所有路由及其回應結構都記錄於此，並可直接在瀏覽器中試用。",
       "badge": "檢視文件"
     },
     "openSource": {
@@ -8646,6 +8646,7 @@
     "calendarCopied": "連結已複製"
   },
   "calendar": {
+    "allGames": "所有遊戲",
     "monthView": "月",
     "weekView": "周",
     "previousMonth": "上個月",
@@ -8793,6 +8794,30 @@
       "map_players": {
         "name": "記分板",
         "description": "每張已結束地圖的每位選手數據：特務、擊殺、死亡、助攻、ACS、ADR、KAST、首殺、殘局與多殺。"
+      },
+      "games": {
+        "name": "對局",
+        "description": "每個系列賽的所有對局：陣營、擊殺、目標、經濟、時長和勝方。"
+      },
+      "game_players": {
+        "name": "記分板",
+        "description": "每場已結束對局的每名選手數據：英雄、位置、擊殺、死亡、助攻、補兵、經濟、傷害和視野。"
+      },
+      "roster_entries": {
+        "name": "陣容",
+        "description": "所有陣容紀錄：選手、隊伍、角色、開始和結束日期。"
+      },
+      "organizations": {
+        "name": "組織",
+        "description": "所有組織及其業務、國家、主辦賽事、簡介和社群帳號。"
+      },
+      "point_types": {
+        "name": "積分類型",
+        "description": "所有排名積分類型及其期間和賽事數量。"
+      },
+      "points": {
+        "name": "積分",
+        "description": "積分排名的每一項：名次、比賽勝場和手動調整。"
       }
     },
     "usage": {
@@ -8852,7 +8877,13 @@
       "players": "選手 ID、姓名、隊伍...",
       "matches": "賽事、階段、隊伍...",
       "maps": "賽事、地圖、戰隊...",
-      "map_players": "選手、戰隊、特務、地圖..."
+      "map_players": "選手、戰隊、特務、地圖...",
+      "games": "賽事、隊伍...",
+      "game_players": "選手、隊伍、英雄...",
+      "roster_entries": "選手、隊伍、角色...",
+      "organizations": "名稱、業務...",
+      "point_types": "名稱...",
+      "points": "積分類型、隊伍、賽事..."
     },
     "clearSearch": "清除搜尋",
     "filters": {
@@ -8967,7 +8998,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "局次",
+      "duration_seconds": "時長（秒）",
+      "blue_team_id": "藍方隊伍ID",
+      "blue_team_name": "藍方",
+      "blue_kills": "藍方擊殺",
+      "blue_towers": "藍方防禦塔",
+      "blue_dragons": "藍方小龍",
+      "blue_barons": "藍方巴龍",
+      "blue_gold": "藍方經濟",
+      "red_team_id": "紅方隊伍ID",
+      "red_team_name": "紅方",
+      "red_kills": "紅方擊殺",
+      "red_towers": "紅方防禦塔",
+      "red_dragons": "紅方小龍",
+      "red_barons": "紅方巴龍",
+      "red_gold": "紅方經濟",
+      "game_id": "對局ID",
+      "champion": "英雄",
+      "role": "位置",
+      "cs": "補兵",
+      "gold": "經濟",
+      "damage": "傷害",
+      "vision": "視野",
+      "gold_diff_15": "15分鐘經濟差",
+      "xp_diff_15": "15分鐘經驗差",
+      "cs_diff_15": "15分鐘補兵差",
+      "lanes": "分路",
+      "has_left": "已離隊",
+      "inactive_since": "停賽起始",
+      "tags": "業務",
+      "tournaments_count": "賽事數",
+      "point_type_id": "積分類型ID",
+      "point_type_name": "積分類型",
+      "kind": "類別",
+      "placement": "名次",
+      "wins": "勝場",
+      "reason": "原因",
+      "awarded_at": "發放日期",
+      "points": "積分"
     }
   },
   "leaguepediaSource": {
@@ -9012,5 +9082,27 @@
     "third": "第三名",
     "single": "第{rank}名",
     "range": "第{from}-{to}名"
+  },
+  "apiDocs": {
+    "title": "API 參考",
+    "subtitle": "瀏覽所有端點，並使用你自己的 API 金鑰直接在瀏覽器中呼叫。",
+    "back": "開發者文件",
+    "getKey": "取得金鑰",
+    "apiKey": "API 金鑰",
+    "search": "搜尋",
+    "searchPlaceholder": "路徑或說明...",
+    "showDeprecated": "顯示已棄用",
+    "noResults": "沒有符合的端點。",
+    "deprecated": "已棄用",
+    "replacedBy": "已棄用，請改用 {path}。",
+    "send": "傳送",
+    "copyCurl": "複製 cURL",
+    "copied": "已複製",
+    "copyFailed": "無法複製。",
+    "networkError": "網路錯誤，請檢查連線。",
+    "apiKeyRequired": "請輸入 API 金鑰後再傳送請求。",
+    "required": "此參數為必填。",
+    "responseShape": "回應結構",
+    "statusCodes": "狀態碼"
   }
 }

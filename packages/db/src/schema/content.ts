@@ -34,7 +34,7 @@ export const forumThreads = pgTable(
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
     category: text("category").notNull(), // 'tournament' | 'match' | 'news' | 'general'
-    // Game of the linked tournament, match or news; null for general threads.
+    // Game of the thread. Null for the general threads posted before the forum was split per game (Valorant's).
     game: text("game"),
     subjectType: text("subject_type"),
     subjectId: bigint("subject_id", { mode: "number" }),

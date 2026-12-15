@@ -7,11 +7,15 @@
  */
 
 import { getTranslations } from "next-intl/server";
+import { Bell, FilePen, Gavel, KeyRound, Link2, ShieldCheck, UserRound, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 
 const TABS = ["profile", "account", "connections", "api", "notifications", "sanctions", "change-requests"] as const;
 
-export async function SettingsNav({ active }: { active: (typeof TABS)[number] }) {
+export type SettingsTab = (typeof TABS)[number];
+
+export async function SettingsNav({ active }: { active: SettingsTab }) {
   const t = await getTranslations("accountSettings");
   const hrefs: Record<(typeof TABS)[number], string> = {
     profile: "/settings/profile",
@@ -32,22 +36,39 @@ export async function SettingsNav({ active }: { active: (typeof TABS)[number] })
     "change-requests": t("changeRequestsNavLabel"),
   };
 
+  const icons: Record<(typeof TABS)[number], LucideIcon> = {
+    profile: UserRound,
+    account: ShieldCheck,
+    connections: Link2,
+    api: KeyRound,
+    notifications: Bell,
+    sanctions: Gavel,
+    "change-requests": FilePen,
+  };
+
+  // A side column on wide screens, a scrolling row below that.
   return (
-    <div className="mb-8 flex gap-1 overflow-x-auto border-b border-neutral-800">
+    <nav className="-mx-1 flex gap-1 overflow-x-auto px-1 lg:sticky lg:top-[90px] lg:flex-col lg:overflow-visible">
       {TABS.map((tab) => {
         const on = tab === active;
+        const Icon = icons[tab];
         return (
           <Link
             key={tab}
             href={hrefs[tab]}
-            className="relative shrink-0 px-3.5 pb-3 text-[14px] font-semibold whitespace-nowrap transition-colors active:opacity-70"
-            style={{ color: on ? "var(--gcs-text)" : "var(--gcs-text-secondary)" }}
+            aria-current={on ? "page" : undefined}
+            className={cn(
+              "flex shrink-0 items-center gap-2.5 rounded-[10px] border px-3 py-2.5 text-[14px] font-semibold whitespace-nowrap transition-all active:scale-[0.98]",
+              on
+                ? "border-neutral-800 bg-[var(--gcs-surface-2)] text-[var(--gcs-text)]"
+                : "border-transparent text-[var(--gcs-text-secondary)] hover:bg-[var(--gcs-hover)] hover:text-[var(--gcs-text)]",
+            )}
           >
+            <Icon className={cn("size-4 flex-none", on && "text-[#e4ae22]")} />
             {labels[tab]}
-            {on && <span className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#e4ae22]" />}
           </Link>
         );
       })}
-    </div>
+    </nav>
   );
 }

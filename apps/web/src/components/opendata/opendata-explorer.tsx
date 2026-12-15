@@ -22,7 +22,7 @@ import { OpenDataCell } from "@/components/opendata/opendata-cell";
 import { OpenDataColumnPicker } from "@/components/opendata/opendata-column-picker";
 import { OpenDataDownloadButton } from "@/components/opendata/opendata-download-button";
 import {
-  OPENDATA_DATASET_META,
+  openDataMeta,
   OPENDATA_FILTER_PREFIX,
   OPENDATA_LIST_VALUES,
   OPENDATA_MAX_FILTERS,
@@ -34,6 +34,7 @@ import {
   type OpenDataRow,
   isIntegerColumnType,
 } from "@/lib/opendata/datasets-meta";
+import type { GameSlug } from "@gc-stats/db/game";
 import { cn } from "@/lib/utils";
 
 const SEARCH_DEBOUNCE_MS = 400;
@@ -43,18 +44,18 @@ type ExplorerError = { code: OpenDataErrorCode | "network"; retryAfter: number |
 
 export type OpenDataExplorerInitialState = { sort: string; direction: "asc" | "desc"; page: number; perPage: number; q: string; filters: ColumnFilter[] };
 
-function visibilityStorageKey(dataset: OpenDataDataset): string {
-  return `gcs-opendata-columns:${dataset}`;
+function visibilityStorageKey(game: GameSlug, dataset: OpenDataDataset): string {
+  return `gcs-opendata-columns:${game}:${dataset}`;
 }
 
-function defaultVisibility(dataset: OpenDataDataset): VisibilityState {
-  return Object.fromEntries(OPENDATA_DATASET_META[dataset].columns.map((c) => [c.key, c.defaultVisible]));
+function defaultVisibility(game: GameSlug, dataset: OpenDataDataset): VisibilityState {
+  return Object.fromEntries(openDataMeta(game, dataset).columns.map((c) => [c.key, c.defaultVisible]));
 }
 
-export function OpenDataExplorer({ dataset, initial }: { dataset: OpenDataDataset; initial: OpenDataExplorerInitialState }) {
+export function OpenDataExplorer({ game, dataset, initial }: { game: GameSlug; dataset: OpenDataDataset; initial: OpenDataExplorerInitialState }) {
   const t = useTranslations("openData");
   const locale = useLocale();
-  const meta = OPENDATA_DATASET_META[dataset];
+  const meta = useMemo(() => openDataMeta(game, dataset), [game, dataset]);
 
   const [sorting, setSorting] = useState<SortingState>([{ id: initial.sort, desc: initial.direction === "desc" }]);
   const [page, setPage] = useState(initial.page);
@@ -63,7 +64,7 @@ export function OpenDataExplorer({ dataset, initial }: { dataset: OpenDataDatase
   const [q, setQ] = useState(initial.q);
   const [filters, setFilters] = useState<ColumnFilter[]>(initial.filters);
   const [filterModalOpen, setFilterModalOpen] = useState(false);
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(() => defaultVisibility(dataset));
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(() => defaultVisibility(game, dataset));
   const [response, setResponse] = useState<OpenDataPageResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<ExplorerError | null>(null);
@@ -76,23 +77,23 @@ export function OpenDataExplorer({ dataset, initial }: { dataset: OpenDataDatase
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem(visibilityStorageKey(dataset));
-      if (stored) setColumnVisibility({ ...defaultVisibility(dataset), ...(JSON.parse(stored) as VisibilityState) });
+      const stored = localStorage.getItem(visibilityStorageKey(game, dataset));
+      if (stored) setColumnVisibility({ ...defaultVisibility(game, dataset), ...(JSON.parse(stored) as VisibilityState) });
     } catch {
       // Storage unavailable: defaults stay.
     }
-  }, [dataset]);
+  }, [game, dataset]);
 
   const updateVisibility = useCallback(
     (next: VisibilityState) => {
       setColumnVisibility(next);
       try {
-        localStorage.setItem(visibilityStorageKey(dataset), JSON.stringify(next));
+        localStorage.setItem(visibilityStorageKey(game, dataset), JSON.stringify(next));
       } catch {
         // Storage unavailable: the choice lasts for this visit only.
       }
     },
-    [dataset],
+    [game, dataset],
   );
 
   useEffect(() => {
@@ -127,7 +128,7 @@ export function OpenDataExplorer({ dataset, initial }: { dataset: OpenDataDatase
     setLoading(true);
     setError(null);
 
-    fetch(`/api/opendata/${dataset}?${params.toString()}`, { signal: controller.signal })
+    fetch(`/api/${game}/opendata/${dataset}?${params.toString()}`, { signal: controller.signal })
       .then(async (res) => {
         if (!res.ok) {
           const body = (await res.json().catch(() => ({}))) as { error?: OpenDataErrorCode };
@@ -147,7 +148,7 @@ export function OpenDataExplorer({ dataset, initial }: { dataset: OpenDataDatase
       });
 
     return () => controller.abort();
-  }, [dataset, page, perPage, sort, direction, selection, reloadKey]);
+  }, [game, dataset, page, perPage, sort, direction, selection, reloadKey]);
 
   useEffect(() => {
     if (!error?.retryAfter) return;
@@ -162,9 +163,9 @@ export function OpenDataExplorer({ dataset, initial }: { dataset: OpenDataDatase
         id: column.key,
         accessorFn: (row) => row[column.key],
         header: t(`columns.${column.key}` as never),
-        cell: ({ row }) => <OpenDataCell column={column} row={row.original} />,
+        cell: ({ row }) => <OpenDataCell game={game} column={column} row={row.original} />,
       })),
-    [meta, t],
+    [game, meta, t],
   );
 
   const filterColumns = useMemo<ColumnFilterColumn[]>(
@@ -251,9 +252,9 @@ export function OpenDataExplorer({ dataset, initial }: { dataset: OpenDataDatase
             isVisible={(key) => columnVisibility[key] !== false}
             onToggle={(key) => updateVisibility({ ...columnVisibility, [key]: columnVisibility[key] === false })}
             onShowAll={() => updateVisibility(Object.fromEntries(meta.columns.map((c) => [c.key, true])))}
-            onReset={() => updateVisibility(defaultVisibility(dataset))}
+            onReset={() => updateVisibility(defaultVisibility(game, dataset))}
           />
-          <OpenDataDownloadButton dataset={dataset} variant="secondary" selection={selection} />
+          <OpenDataDownloadButton game={game} dataset={dataset} variant="secondary" selection={selection} />
         </div>
       </div>
 

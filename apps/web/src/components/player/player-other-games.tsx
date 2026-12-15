@@ -18,7 +18,7 @@ export async function PlayerOtherGames({ games, segment }: { games: GameSlug[]; 
   const t = await getTranslations("playerPage");
 
   return (
-    <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-2 px-6 pt-4 text-[13px] text-neutral-400">
+    <div className="mx-auto flex max-w-[clamp(1500px,88vw,2400px)] flex-wrap items-center gap-2 px-6 pt-4 text-[13px] text-neutral-400">
       {games.map((game) => (
         <Link
           key={game}

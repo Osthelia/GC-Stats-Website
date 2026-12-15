@@ -22,7 +22,7 @@ export default async function CreateForumThreadPage() {
   const [status, pickerEmotes] = await Promise.all([getForumPostStatus(session?.user?.id), getActiveEmotesForPicker()]);
 
   return (
-    <div className="mx-auto max-w-[720px] px-6 py-10">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <h1 className="mb-6 text-2xl font-black text-neutral-50">{t("title")}</h1>
       <ForumPostGate status={status}>
         <CreateThreadForm pickerEmotes={pickerEmotes} />
