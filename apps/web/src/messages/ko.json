@@ -1789,7 +1789,6 @@
     "streams": "스트림",
     "vods": "VOD",
     "povs": "POV",
-    "povOf": "{name}의 POV",
     "allMaps": "모든 맵",
     "vs": "vs",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "이 필터에 해당하는 대회가 없어요.",
     "previous": "이전",
     "next": "다음",
-    "pageOf": "{total}페이지 중 {page}페이지"
+    "pageOf": "{total}페이지 중 {page}페이지",
+    "filterStatusLabel": "상태",
+    "filterAllStatuses": "모든 상태",
+    "statusLive": "라이브",
+    "statusUpcoming": "예정",
+    "statusFinished": "종료",
+    "filterCategorySearch": "카테고리 검색",
+    "filterCategoryNoResult": "카테고리를 찾을 수 없습니다",
+    "sortOption": {
+      "newest": "최신순",
+      "oldest": "오래된순",
+      "nameAsc": "이름 A부터 Z",
+      "nameDesc": "이름 Z부터 A"
+    },
+    "resetFilters": "필터 초기화",
+    "removeFilter": "{name} 필터 제거",
+    "sectionLive": "진행 중",
+    "sectionUpcoming": "예정",
+    "sectionFinished": "종료",
+    "seeAllUpcoming": "예정된 대회 모두 보기",
+    "teamsCount": "{count, plural, other {#팀}}"
   },
   "newsPage": {
     "title": "뉴스",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "이 필터에 해당하는 경기가 없어 최근 경기를 대신 보여드려요.",
     "previous": "이전",
     "next": "다음",
-    "pageOf": "{total}페이지 중 {page}페이지"
+    "pageOf": "{total}페이지 중 {page}페이지",
+    "filterCategorySearch": "카테고리 검색",
+    "filterCategoryNoResult": "카테고리를 찾을 수 없습니다",
+    "resetFilters": "필터 초기화",
+    "removeFilter": "{name} 필터 제거",
+    "sortOption": {
+      "newest": "최신순",
+      "oldest": "오래된순",
+      "tournamentAsc": "대회 A부터 Z",
+      "tournamentDesc": "대회 Z부터 A"
+    }
   },
   "helpAddTournament": {
     "title": "대회 추가하기",
@@ -8829,7 +8858,13 @@
     "copyError": "이미지를 복사하지 못했습니다. 대신 다운로드해 주세요.",
     "exporting": "생성 중",
     "exportError": "이미지를 생성하지 못했습니다. 다시 시도해 주세요.",
-    "descriptionGames": "PNG 이미지 (너비 {width} px), 공유할 준비가 되었습니다. 모든 게임 또는 한 게임을 선택하세요."
+    "descriptionGames": "PNG 이미지 (너비 {width} px), 공유할 준비가 되었습니다. 모든 게임 또는 한 게임을 선택하세요.",
+    "design": "디자인",
+    "designClassic": "클래식",
+    "designBigPicture": "Big picture",
+    "win": "승리",
+    "loss": "패배",
+    "firstKills": "첫 킬"
   },
   "share": {
     "button": "공유",

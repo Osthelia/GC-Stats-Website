@@ -1789,7 +1789,6 @@
     "streams": "Streams",
     "vods": "VODs",
     "povs": "POVs",
-    "povOf": "POV de {name}",
     "allMaps": "Toutes les maps",
     "vs": "vs",
     "mvp": "MVP",
@@ -4439,6 +4438,18 @@
         "bulkCreateSubmitting": "Création…",
         "bulkCreateSuccess": "{count, plural, one {# match créé} other {# matchs créés}}",
         "noContainers": "Aucun container disponible. Créez d'abord un stage et un container depuis la gestion de bracket.",
+        "dateSectionTitle": "Changement de date en masse",
+        "dateSectionHint": "Applique la même date et heure à tous les matchs d'un round, ou à tous les matchs actuellement planifiés un jour donné. Limitable à un container.",
+        "fieldDateScope": "Sélectionner les matchs par",
+        "dateScopeRound": "Round",
+        "dateScopeCurrentDate": "Date actuelle",
+        "dateRoundPlaceholder": "Choisir un round",
+        "roundOption": "Round {round}",
+        "fieldCurrentDate": "Date actuelle",
+        "fieldNewDate": "Nouvelle date et heure",
+        "dateSubmitButton": "Changer la date",
+        "dateNoMatches": "Aucun match ne correspond à cette sélection.",
+        "dateSuccess": "{count, plural, one {# match mis à jour} other {# matchs mis à jour}}",
         "statusSectionTitle": "Changement de statut en masse",
         "statusSectionHint": "Filtrez et triez les matchs du tournoi, sélectionnez-les, puis appliquez un nouveau statut. Statut uniquement : aucune propagation dans le bracket. « Terminé » n'est appliqué qu'aux matchs qui ont déjà un vainqueur.",
         "fieldStage": "Phase",
@@ -8069,7 +8080,27 @@
     "noResults": "Aucun tournoi ne correspond à ces filtres.",
     "previous": "Précédent",
     "next": "Suivant",
-    "pageOf": "Page {page} sur {total}"
+    "pageOf": "Page {page} sur {total}",
+    "filterStatusLabel": "Statut",
+    "filterAllStatuses": "Tous les statuts",
+    "statusLive": "En cours",
+    "statusUpcoming": "À venir",
+    "statusFinished": "Terminé",
+    "filterCategorySearch": "Rechercher une catégorie",
+    "filterCategoryNoResult": "Aucune catégorie trouvée",
+    "sortOption": {
+      "newest": "Plus récents d'abord",
+      "oldest": "Plus anciens d'abord",
+      "nameAsc": "Nom de A à Z",
+      "nameDesc": "Nom de Z à A"
+    },
+    "resetFilters": "Réinitialiser les filtres",
+    "removeFilter": "Retirer le filtre {name}",
+    "sectionLive": "En cours",
+    "sectionUpcoming": "À venir",
+    "sectionFinished": "Terminés",
+    "seeAllUpcoming": "Voir tous les tournois à venir",
+    "teamsCount": "{count, plural, one {# équipe} other {# équipes}}"
   },
   "newsPage": {
     "title": "News",
@@ -8115,7 +8146,17 @@
     "fallbackNotice": "Aucun match ne correspond à ces filtres, affichage des matchs les plus récents à la place.",
     "previous": "Précédent",
     "next": "Suivant",
-    "pageOf": "Page {page} sur {total}"
+    "pageOf": "Page {page} sur {total}",
+    "filterCategorySearch": "Rechercher une catégorie",
+    "filterCategoryNoResult": "Aucune catégorie trouvée",
+    "resetFilters": "Réinitialiser les filtres",
+    "removeFilter": "Retirer le filtre {name}",
+    "sortOption": {
+      "newest": "Plus récents d'abord",
+      "oldest": "Plus anciens d'abord",
+      "tournamentAsc": "Tournoi de A à Z",
+      "tournamentDesc": "Tournoi de Z à A"
+    }
   },
   "helpAddTournament": {
     "title": "Ajouter un Tournoi",
@@ -8829,7 +8870,13 @@
     "copyError": "L'image n'a pas pu être copiée. Télécharge-la à la place.",
     "exporting": "Génération en cours",
     "exportError": "L'image n'a pas pu être générée. Réessaie.",
-    "descriptionGames": "Image PNG de {width} px de large, prête à partager. Choisissez toutes les parties ou une seule."
+    "descriptionGames": "Image PNG de {width} px de large, prête à partager. Choisissez toutes les parties ou une seule.",
+    "design": "Design",
+    "designClassic": "Classique",
+    "designBigPicture": "Big picture",
+    "win": "Victoire",
+    "loss": "Défaite",
+    "firstKills": "First kills"
   },
   "share": {
     "button": "Partager",

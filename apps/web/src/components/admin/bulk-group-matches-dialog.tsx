@@ -10,7 +10,7 @@
 
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { PlusIcon, Trash2Icon } from "lucide-react";
 import { toast } from "sonner";
@@ -23,12 +23,11 @@ import { AdminField } from "@/components/admin/admin-field";
 import { EntrantSelect } from "@/components/admin/entrant-select";
 import { addGroupMatches, type AddGroupMatchFieldErrors, type AddGroupMatchesResult } from "@/actions/admin-bracket-editor";
 import type { AdminContainerRow, AdminEntrantRow } from "@/lib/admin-tournament-detail";
+import { groupMatchEntrants, matchesPerRound } from "@/lib/group-match-entrants";
 import { useGame } from "@/lib/use-game";
 
 type Row = { key: number; entrantAId: number | null; entrantBId: number | null };
 type RowErrors = Extract<AddGroupMatchesResult, { ok: false }>["rowErrors"];
-
-const INITIAL_ROWS = 4;
 
 function blankRows(from: number, count: number): Row[] {
   return Array.from({ length: count }, (_, i) => ({ key: from + i, entrantAId: null, entrantBId: null }));
@@ -37,7 +36,7 @@ function blankRows(from: number, count: number): Row[] {
 export function BulkGroupMatchesDialog({
   stageId,
   container,
-  entrants,
+  entrants: allEntrants,
   open,
   onOpenChange,
 }: {
@@ -48,6 +47,9 @@ export function BulkGroupMatchesDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   const game = useGame();
+  const entrants = groupMatchEntrants(container, allEntrants);
+  // One match per pair of teams of the group, so a full round is prefilled.
+  const initialRows = matchesPerRound(entrants.length);
   const t = useTranslations("admin.tournaments.stages");
   const tMatches = useTranslations("admin.tournaments.matches");
   const router = useRouter();
@@ -61,14 +63,20 @@ export function BulkGroupMatchesDialog({
   const [rows, setRows] = useState<Row[]>([]);
   const [nextKey, setNextKey] = useState(0);
 
+  // Reset only when the dialog opens, never while it is open (entrants may refresh underneath).
+  const initialRowsRef = useRef(initialRows);
+  useEffect(() => {
+    initialRowsRef.current = initialRows;
+  }, [initialRows]);
   useEffect(() => {
     if (open) {
+      const initialRows = initialRowsRef.current;
       setRound("1");
       setBestOf("1");
       setPatch("");
       setScheduledAt(null);
-      setRows(blankRows(0, INITIAL_ROWS));
-      setNextKey(INITIAL_ROWS);
+      setRows(blankRows(0, initialRows));
+      setNextKey(initialRows);
       setFieldErrors({});
       setRowErrors({});
     }

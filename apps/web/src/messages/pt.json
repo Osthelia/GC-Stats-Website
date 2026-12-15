@@ -1789,7 +1789,6 @@
     "streams": "Streams",
     "vods": "VODs",
     "povs": "POVs",
-    "povOf": "POV de {name}",
     "allMaps": "Todos os mapas",
     "vs": "vs",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "Nenhum torneio corresponde a estes filtros.",
     "previous": "Anterior",
     "next": "Próxima",
-    "pageOf": "Página {page} de {total}"
+    "pageOf": "Página {page} de {total}",
+    "filterStatusLabel": "Estado",
+    "filterAllStatuses": "Todos os estados",
+    "statusLive": "Ao vivo",
+    "statusUpcoming": "Em breve",
+    "statusFinished": "Terminado",
+    "filterCategorySearch": "Pesquisar uma categoria",
+    "filterCategoryNoResult": "Nenhuma categoria encontrada",
+    "sortOption": {
+      "newest": "Mais recentes primeiro",
+      "oldest": "Mais antigos primeiro",
+      "nameAsc": "Nome de A a Z",
+      "nameDesc": "Nome de Z a A"
+    },
+    "resetFilters": "Repor filtros",
+    "removeFilter": "Remover o filtro {name}",
+    "sectionLive": "Ao vivo",
+    "sectionUpcoming": "Em breve",
+    "sectionFinished": "Terminados",
+    "seeAllUpcoming": "Ver todos os próximos",
+    "teamsCount": "{count, plural, one {# equipa} other {# equipas}}"
   },
   "newsPage": {
     "title": "Notícias",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "Nenhuma partida corresponde a estes filtros, exibindo as partidas mais recentes.",
     "previous": "Anterior",
     "next": "Próxima",
-    "pageOf": "Página {page} de {total}"
+    "pageOf": "Página {page} de {total}",
+    "filterCategorySearch": "Pesquisar uma categoria",
+    "filterCategoryNoResult": "Nenhuma categoria encontrada",
+    "resetFilters": "Repor filtros",
+    "removeFilter": "Remover o filtro {name}",
+    "sortOption": {
+      "newest": "Mais recentes primeiro",
+      "oldest": "Mais antigos primeiro",
+      "tournamentAsc": "Torneio de A a Z",
+      "tournamentDesc": "Torneio de Z a A"
+    }
   },
   "helpAddTournament": {
     "title": "Adicionar um Torneio",
@@ -8829,7 +8858,13 @@
     "copyError": "Não foi possível copiar a imagem. Baixe-a em vez disso.",
     "exporting": "Gerando",
     "exportError": "Não foi possível gerar a imagem. Tente novamente.",
-    "descriptionGames": "Imagem PNG com {width} px de largura, pronta para compartilhar. Escolha todas as partidas ou uma só."
+    "descriptionGames": "Imagem PNG com {width} px de largura, pronta para compartilhar. Escolha todas as partidas ou uma só.",
+    "design": "Design",
+    "designClassic": "Clássico",
+    "designBigPicture": "Big picture",
+    "win": "Vitória",
+    "loss": "Derrota",
+    "firstKills": "Primeiros abates"
   },
   "share": {
     "button": "Compartilhar",

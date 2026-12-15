@@ -1789,7 +1789,6 @@
     "streams": "直播",
     "vods": "錄影回放",
     "povs": "第一視角",
-    "povOf": "{name} 的第一視角",
     "allMaps": "所有地圖",
     "vs": "對",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "沒有符合這些篩選條件的賽事。",
     "previous": "上一頁",
     "next": "下一頁",
-    "pageOf": "第 {page} 頁，共 {total} 頁"
+    "pageOf": "第 {page} 頁，共 {total} 頁",
+    "filterStatusLabel": "狀態",
+    "filterAllStatuses": "所有狀態",
+    "statusLive": "進行中",
+    "statusUpcoming": "即將開始",
+    "statusFinished": "已結束",
+    "filterCategorySearch": "搜尋類別",
+    "filterCategoryNoResult": "找不到類別",
+    "sortOption": {
+      "newest": "最新優先",
+      "oldest": "最舊優先",
+      "nameAsc": "名稱 A 到 Z",
+      "nameDesc": "名稱 Z 到 A"
+    },
+    "resetFilters": "重設篩選",
+    "removeFilter": "移除篩選 {name}",
+    "sectionLive": "正在進行",
+    "sectionUpcoming": "即將開始",
+    "sectionFinished": "已結束",
+    "seeAllUpcoming": "查看全部即將開始",
+    "teamsCount": "{count, plural, other {# 支隊伍}}"
   },
   "newsPage": {
     "title": "資訊",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "沒有符合這些篩選條件的比賽，以下展示最近的比賽。",
     "previous": "上一頁",
     "next": "下一頁",
-    "pageOf": "第 {page} 頁，共 {total} 頁"
+    "pageOf": "第 {page} 頁，共 {total} 頁",
+    "filterCategorySearch": "搜尋類別",
+    "filterCategoryNoResult": "找不到類別",
+    "resetFilters": "重設篩選",
+    "removeFilter": "移除篩選 {name}",
+    "sortOption": {
+      "newest": "最新優先",
+      "oldest": "最舊優先",
+      "tournamentAsc": "賽事 A 到 Z",
+      "tournamentDesc": "賽事 Z 到 A"
+    }
   },
   "helpAddTournament": {
     "title": "新增賽事",
@@ -8825,7 +8854,13 @@
     "copyError": "無法複製圖片，請改為下載。",
     "exporting": "生成中",
     "exportError": "無法生成圖片，請重試。",
-    "descriptionGames": "寬度 {width} px 的 PNG 圖片，可直接分享。可選擇所有對局或單一對局。"
+    "descriptionGames": "寬度 {width} px 的 PNG 圖片，可直接分享。可選擇所有對局或單一對局。",
+    "design": "設計",
+    "designClassic": "經典",
+    "designBigPicture": "Big picture",
+    "win": "勝利",
+    "loss": "失敗",
+    "firstKills": "首殺"
   },
   "share": {
     "button": "分享",

@@ -1789,7 +1789,6 @@
     "streams": "Streams",
     "vods": "VODs",
     "povs": "POVs",
-    "povOf": "POV de {name}",
     "allMaps": "Todos los mapas",
     "vs": "vs",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "Ningún torneo coincide con estos filtros.",
     "previous": "Anterior",
     "next": "Siguiente",
-    "pageOf": "Página {page} de {total}"
+    "pageOf": "Página {page} de {total}",
+    "filterStatusLabel": "Estado",
+    "filterAllStatuses": "Todos los estados",
+    "statusLive": "En directo",
+    "statusUpcoming": "Próximo",
+    "statusFinished": "Finalizado",
+    "filterCategorySearch": "Buscar una categoría",
+    "filterCategoryNoResult": "No se encontró ninguna categoría",
+    "sortOption": {
+      "newest": "Más recientes primero",
+      "oldest": "Más antiguos primero",
+      "nameAsc": "Nombre de A a Z",
+      "nameDesc": "Nombre de Z a A"
+    },
+    "resetFilters": "Restablecer filtros",
+    "removeFilter": "Quitar el filtro {name}",
+    "sectionLive": "En directo",
+    "sectionUpcoming": "Próximos",
+    "sectionFinished": "Finalizados",
+    "seeAllUpcoming": "Ver todos los próximos",
+    "teamsCount": "{count, plural, one {# equipo} other {# equipos}}"
   },
   "newsPage": {
     "title": "Noticias",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "Ningún partido coincide con estos filtros, se muestran en su lugar los partidos más recientes.",
     "previous": "Anterior",
     "next": "Siguiente",
-    "pageOf": "Página {page} de {total}"
+    "pageOf": "Página {page} de {total}",
+    "filterCategorySearch": "Buscar una categoría",
+    "filterCategoryNoResult": "No se encontró ninguna categoría",
+    "resetFilters": "Restablecer filtros",
+    "removeFilter": "Quitar el filtro {name}",
+    "sortOption": {
+      "newest": "Más recientes primero",
+      "oldest": "Más antiguos primero",
+      "tournamentAsc": "Torneo de A a Z",
+      "tournamentDesc": "Torneo de Z a A"
+    }
   },
   "helpAddTournament": {
     "title": "Añadir un torneo",
@@ -8829,7 +8858,13 @@
     "copyError": "No se pudo copiar la imagen. Descárgala en su lugar.",
     "exporting": "Generando",
     "exportError": "No se pudo generar la imagen. Inténtalo de nuevo.",
-    "descriptionGames": "Imagen PNG de {width} px de ancho, lista para compartir. Elige todas las partidas o una sola."
+    "descriptionGames": "Imagen PNG de {width} px de ancho, lista para compartir. Elige todas las partidas o una sola.",
+    "design": "Diseño",
+    "designClassic": "Clásico",
+    "designBigPicture": "Big picture",
+    "win": "Victoria",
+    "loss": "Derrota",
+    "firstKills": "Primeras bajas"
   },
   "share": {
     "button": "Compartir",

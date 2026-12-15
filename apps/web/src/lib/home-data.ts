@@ -9,7 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { desc, eq, asc, and, gte, lt, inArray } from "drizzle-orm";
+import { desc, eq, asc, and, gte, lt, ne, inArray, isNotNull } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { unstable_cache } from "next/cache";
 import { db } from "@gc-stats/db/client";
@@ -95,6 +95,8 @@ type HomeMatchRowPage = { rows: HomeMatchRow[]; nextOffset: number; hasMore: boo
 // upcoming schedule), never the full match history.
 const HOME_WINDOW_DAYS_PAST = 30;
 const HOME_WINDOW_DAYS_FUTURE = 2;
+// Safety cap on live matches of the first page (stale "live" statuses must not grow the feed without bound).
+const HOME_LIVE_MATCH_CAP = 50;
 const HOME_MATCH_PAGE_SIZE = 50;
 const HOME_MATCHES_REVALIDATE_SECONDS = 60;
 
@@ -152,28 +154,37 @@ async function fetchHomeMatchRows(game: GameSlug, mode: "first" | "past" | "futu
       .innerJoin(entrantA(game), eq(entrantA(game).id, matches.entrantAId))
       .innerJoin(entrantB(game), eq(entrantB(game).id, matches.entrantBId));
 
+  // Live matches are always on the first page, whatever their start date, and never counted in the past/future pages.
+  const notLive = ne(matches.status, "live");
   // One extra row per side tells whether another page exists.
-  const [futureFetched, pastFetched] = await Promise.all([
+  const [liveFetched, futureFetched, pastFetched] = await Promise.all([
+    firstPage
+      ? baseQuery()
+          .where(and(eq(matches.status, "live"), isNotNull(matches.scheduledAt), visibleTournament(game)))
+          .orderBy(desc(matches.scheduledAt), matches.id)
+          .limit(HOME_LIVE_MATCH_CAP)
+      : [],
     mode === "past"
       ? []
       : baseQuery()
-          .where(and(gte(matches.scheduledAt, now), visibleTournament(game)))
+          .where(and(gte(matches.scheduledAt, now), notLive, visibleTournament(game)))
           .orderBy(asc(matches.scheduledAt), matches.id)
           .limit(limit + 1)
           .offset(futureOffset),
     mode === "future"
       ? []
       : baseQuery()
-          .where(and(gte(matches.scheduledAt, windowStart), lt(matches.scheduledAt, now), visibleTournament(game)))
+          .where(and(gte(matches.scheduledAt, windowStart), lt(matches.scheduledAt, now), notLive, visibleTournament(game)))
           .orderBy(desc(matches.scheduledAt), matches.id)
           .limit(limit + 1)
           .offset(pastOffset),
   ]);
   const futureInWindow = firstPage ? futureFetched.filter((m) => m.scheduledAt && m.scheduledAt <= windowEnd) : futureFetched;
-  const futureRows = futureInWindow.slice(0, limit);
+  // On the first page the upcoming side takes at most half, so a busy schedule can never push every past result off.
+  const futureRows = futureInWindow.slice(0, firstPage ? Math.ceil(limit / 2) : limit);
   const pastLimit = limit - futureRows.length;
   const pastRows = pastFetched.slice(0, pastLimit);
-  const all = [...pastRows, ...futureRows];
+  const all = [...liveFetched, ...pastRows, ...futureRows];
 
   const teamIds = all.flatMap((m) => [m.aTeamId, m.bTeamId]).filter((id): id is number => id !== null);
   const resolver = await buildTeamDisplayResolver(game, teamIds);

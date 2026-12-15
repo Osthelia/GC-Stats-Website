@@ -10,7 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, sql, type SQL } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
@@ -71,22 +71,74 @@ const getTournamentFacets = unstable_cache(
     return {
       regions: regionRows.map((r) => r.region!).sort(),
       categories: categoryRows.map((r) => r.category!).sort(),
-      years: yearRows.map((r) => r.year).sort((a, b) => b - a),
+      years: yearRows
+        .map((r) => r.year)
+        .filter((y) => y != null)
+        .sort((a, b) => b - a),
     };
   },
   ["tournament-facets"],
   { tags: [TOURNAMENT_FACETS_TAG], revalidate: 3600 },
 );
 
-// Mirrors V1's public TournamentController::index() exactly: only active
-// tournaments are listed, region/category are exact matches, year filters on
-// the calendar year of start_date, sort is date (start_date) or name, 12/page.
+export type TournamentListStatus = "live" | "upcoming" | "finished";
+export const TOURNAMENT_LIST_STATUSES: TournamentListStatus[] = ["live", "upcoming", "finished"];
+
+// Upcoming tournaments highlighted above the full list on the unfiltered first page.
+const UPCOMING_PREVIEW_SIZE = 6;
+// Every live tournament is listed; this only bounds a pathological number of stale "live" statuses.
+const LIVE_SAFETY_CAP = 200;
+
+// Anything that is neither live nor upcoming counts as finished, so unexpected status values never vanish from the list.
+function statusCondition(game: GameSlug, status: TournamentListStatus) {
+  const { tournaments } = gameTables(game);
+  return status === "finished" ? sql`(${tournaments.status} IS NULL OR ${tournaments.status} NOT IN ('live', 'upcoming'))` : eq(tournaments.status, status);
+}
+
+async function selectTournamentRows(game: GameSlug, where: SQL | undefined, orderBy: SQL[], limit: number, offset = 0): Promise<TournamentListRow[]> {
+  const { tournaments } = gameTables(game);
+  const rows = await db
+    .select({
+      id: tournaments.id,
+      name: tournaments.name,
+      region: tournaments.region,
+      category: tournaments.category,
+      prizePool: tournaments.prizePool,
+      location: tournaments.location,
+      startDate: tournaments.startDate,
+      endDate: tournaments.endDate,
+      status: tournaments.status,
+      teamsCount: teamsCountSql(game),
+    })
+    .from(tournaments)
+    .where(where)
+    .orderBy(...orderBy)
+    .limit(limit)
+    .offset(offset);
+
+  const logosByTournamentId = await getCurrentLogoUrlsThemed(
+    "tournament",
+    rows.map((r) => r.id),
+    game,
+  );
+  return rows.map((r) => ({
+    ...r,
+    teamsCount: Number(r.teamsCount),
+    logoUrl: logosByTournamentId.get(r.id)?.dark ?? null,
+    logoUrlLight: logosByTournamentId.get(r.id)?.light ?? null,
+  }));
+}
+
+// Mirrors V1's public TournamentController::index(): only active tournaments
+// are listed, region/category are exact matches, year filters on the calendar
+// year of start_date, sort is date (start_date) or name. `status` is a V2 addition.
 export async function listPublicTournaments(
   game: GameSlug,
   opts: {
     region: string;
     category: string;
     year: string;
+    status: TournamentListStatus | "";
     sort: TournamentListSort;
     direction: SortDirection;
     page: number;
@@ -99,30 +151,14 @@ export async function listPublicTournaments(
   if (opts.year && /^\d{4}$/.test(opts.year)) {
     conditions.push(sql`EXTRACT(YEAR FROM ${tournaments.startDate}) = ${Number(opts.year)}`);
   }
+  if (opts.status) conditions.push(statusCondition(game, opts.status));
   const where = and(...conditions);
 
   const orderCol = opts.sort === "name" ? tournaments.name : tournaments.startDate;
   const orderFn = opts.direction === "asc" ? asc : desc;
 
   const [rows, totalRow, facets] = await Promise.all([
-    db
-      .select({
-        id: tournaments.id,
-        name: tournaments.name,
-        region: tournaments.region,
-        category: tournaments.category,
-        prizePool: tournaments.prizePool,
-        location: tournaments.location,
-        startDate: tournaments.startDate,
-        endDate: tournaments.endDate,
-        status: tournaments.status,
-        teamsCount: teamsCountSql(game),
-      })
-      .from(tournaments)
-      .where(where)
-      .orderBy(orderFn(orderCol))
-      .limit(PAGE_SIZE)
-      .offset((opts.page - 1) * PAGE_SIZE),
+    selectTournamentRows(game, where, [orderFn(orderCol), asc(tournaments.id)], PAGE_SIZE, (opts.page - 1) * PAGE_SIZE),
     db
       .select({ count: sql<number>`count(*)` })
       .from(tournaments)
@@ -130,17 +166,30 @@ export async function listPublicTournaments(
     getTournamentFacets(game),
   ]);
 
-  const logosByTournamentId = await getCurrentLogoUrlsThemed(
-    "tournament",
-    rows.map((r) => r.id),
-    game,
-  );
-
   return {
-    rows: rows.map((r) => ({ ...r, logoUrl: logosByTournamentId.get(r.id)?.dark ?? null, logoUrlLight: logosByTournamentId.get(r.id)?.light ?? null })),
+    rows,
     total: Number(totalRow[0]?.count ?? 0),
     ...facets,
   };
+}
+
+/** Live tournaments (all) and the next upcoming ones, highlighted above the list on the unfiltered first page. */
+export async function listFeaturedTournaments(game: GameSlug): Promise<{ live: TournamentListRow[]; upcoming: TournamentListRow[]; upcomingTotal: number }> {
+  const { tournaments } = gameTables(game);
+  const base = [eq(tournaments.active, true), visibleTournament(game)];
+  const liveWhere = and(...base, statusCondition(game, "live"));
+  const upcomingWhere = and(...base, statusCondition(game, "upcoming"));
+
+  const [live, upcoming, upcomingTotalRow] = await Promise.all([
+    selectTournamentRows(game, liveWhere, [desc(tournaments.startDate), asc(tournaments.id)], LIVE_SAFETY_CAP),
+    // Soonest first, tournaments without a date last.
+    selectTournamentRows(game, upcomingWhere, [sql`${tournaments.startDate} ASC NULLS LAST`, asc(tournaments.id)], UPCOMING_PREVIEW_SIZE),
+    db
+      .select({ count: sql<number>`count(*)` })
+      .from(tournaments)
+      .where(upcomingWhere),
+  ]);
+  return { live, upcoming, upcomingTotal: Number(upcomingTotalRow[0]?.count ?? 0) };
 }
 
 export const TOURNAMENTS_PAGE_SIZE = PAGE_SIZE;

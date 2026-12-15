@@ -1789,7 +1789,6 @@
     "streams": "Stream",
     "vods": "VOD",
     "povs": "POV",
-    "povOf": "POV của {name}",
     "allMaps": "Tất cả bản đồ",
     "vs": "vs",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "Không có giải đấu nào khớp với các bộ lọc này.",
     "previous": "Trước",
     "next": "Sau",
-    "pageOf": "Trang {page} trên {total}"
+    "pageOf": "Trang {page} trên {total}",
+    "filterStatusLabel": "Trạng thái",
+    "filterAllStatuses": "Tất cả trạng thái",
+    "statusLive": "Trực tiếp",
+    "statusUpcoming": "Sắp diễn ra",
+    "statusFinished": "Đã kết thúc",
+    "filterCategorySearch": "Tìm danh mục",
+    "filterCategoryNoResult": "Không tìm thấy danh mục",
+    "sortOption": {
+      "newest": "Mới nhất trước",
+      "oldest": "Cũ nhất trước",
+      "nameAsc": "Tên từ A đến Z",
+      "nameDesc": "Tên từ Z đến A"
+    },
+    "resetFilters": "Đặt lại bộ lọc",
+    "removeFilter": "Xóa bộ lọc {name}",
+    "sectionLive": "Đang diễn ra",
+    "sectionUpcoming": "Sắp diễn ra",
+    "sectionFinished": "Đã kết thúc",
+    "seeAllUpcoming": "Xem tất cả sắp diễn ra",
+    "teamsCount": "{count, plural, other {# đội}}"
   },
   "newsPage": {
     "title": "Tin tức",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "Không có trận đấu nào khớp với các bộ lọc này, hiển thị các trận đấu gần đây nhất thay thế.",
     "previous": "Trước",
     "next": "Sau",
-    "pageOf": "Trang {page} trên {total}"
+    "pageOf": "Trang {page} trên {total}",
+    "filterCategorySearch": "Tìm danh mục",
+    "filterCategoryNoResult": "Không tìm thấy danh mục",
+    "resetFilters": "Đặt lại bộ lọc",
+    "removeFilter": "Xóa bộ lọc {name}",
+    "sortOption": {
+      "newest": "Mới nhất trước",
+      "oldest": "Cũ nhất trước",
+      "tournamentAsc": "Giải đấu từ A đến Z",
+      "tournamentDesc": "Giải đấu từ Z đến A"
+    }
   },
   "helpAddTournament": {
     "title": "Thêm một giải đấu",
@@ -8825,7 +8854,13 @@
     "copyError": "Không thể sao chép hình ảnh. Hãy tải xuống thay thế.",
     "exporting": "Đang tạo",
     "exportError": "Không thể tạo hình ảnh. Hãy thử lại.",
-    "descriptionGames": "Ảnh PNG rộng {width} px, sẵn sàng để chia sẻ. Chọn tất cả các ván hoặc chỉ một ván."
+    "descriptionGames": "Ảnh PNG rộng {width} px, sẵn sàng để chia sẻ. Chọn tất cả các ván hoặc chỉ một ván.",
+    "design": "Thiết kế",
+    "designClassic": "Cổ điển",
+    "designBigPicture": "Big picture",
+    "win": "Thắng",
+    "loss": "Thua",
+    "firstKills": "Hạ gục đầu tiên"
   },
   "share": {
     "button": "Chia sẻ",

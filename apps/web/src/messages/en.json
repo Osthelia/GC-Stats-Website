@@ -1789,7 +1789,6 @@
     "streams": "Streams",
     "vods": "VODs",
     "povs": "POVs",
-    "povOf": "{name}'s POV",
     "allMaps": "All Maps",
     "vs": "vs",
     "mvp": "MVP",
@@ -4439,6 +4438,18 @@
         "bulkCreateSubmitting": "Creating…",
         "bulkCreateSuccess": "{count, plural, one {# match created} other {# matches created}}",
         "noContainers": "No containers available yet. Create a stage and a container from bracket management first.",
+        "dateSectionTitle": "Bulk date change",
+        "dateSectionHint": "Sets the same date and time on every match of a round, or on every match currently scheduled on a given day. Optionally limited to one container.",
+        "fieldDateScope": "Select matches by",
+        "dateScopeRound": "Round",
+        "dateScopeCurrentDate": "Current date",
+        "dateRoundPlaceholder": "Choose a round",
+        "roundOption": "Round {round}",
+        "fieldCurrentDate": "Current date",
+        "fieldNewDate": "New date and time",
+        "dateSubmitButton": "Change date",
+        "dateNoMatches": "No match matches this selection.",
+        "dateSuccess": "{count, plural, one {# match updated} other {# matches updated}}",
         "statusSectionTitle": "Bulk status change",
         "statusSectionHint": "Filter and sort the tournament's matches, select some, then apply a new status. Status only: no bracket propagation. \"Completed\" is only applied to matches that already have a winner.",
         "fieldStage": "Stage",
@@ -8069,7 +8080,27 @@
     "noResults": "No tournament matches these filters.",
     "previous": "Previous",
     "next": "Next",
-    "pageOf": "Page {page} of {total}"
+    "pageOf": "Page {page} of {total}",
+    "filterStatusLabel": "Status",
+    "filterAllStatuses": "All statuses",
+    "statusLive": "Live",
+    "statusUpcoming": "Upcoming",
+    "statusFinished": "Finished",
+    "filterCategorySearch": "Search a category",
+    "filterCategoryNoResult": "No category found",
+    "sortOption": {
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "nameAsc": "Name A to Z",
+      "nameDesc": "Name Z to A"
+    },
+    "resetFilters": "Reset filters",
+    "removeFilter": "Remove filter {name}",
+    "sectionLive": "Live now",
+    "sectionUpcoming": "Upcoming",
+    "sectionFinished": "Finished",
+    "seeAllUpcoming": "See all upcoming",
+    "teamsCount": "{count, plural, one {# team} other {# teams}}"
   },
   "newsPage": {
     "title": "News",
@@ -8115,7 +8146,17 @@
     "fallbackNotice": "No match matches these filters, showing the most recent matches instead.",
     "previous": "Previous",
     "next": "Next",
-    "pageOf": "Page {page} of {total}"
+    "pageOf": "Page {page} of {total}",
+    "filterCategorySearch": "Search a category",
+    "filterCategoryNoResult": "No category found",
+    "resetFilters": "Reset filters",
+    "removeFilter": "Remove filter {name}",
+    "sortOption": {
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "tournamentAsc": "Tournament A to Z",
+      "tournamentDesc": "Tournament Z to A"
+    }
   },
   "helpAddTournament": {
     "title": "Add a Tournament",
@@ -8829,7 +8870,13 @@
     "copyError": "The image could not be copied. Download it instead.",
     "exporting": "Generating",
     "exportError": "The image could not be generated. Try again.",
-    "descriptionGames": "PNG image {width} px wide, ready to share. Choose all games or a single game."
+    "descriptionGames": "PNG image {width} px wide, ready to share. Choose all games or a single game.",
+    "design": "Design",
+    "designClassic": "Classic",
+    "designBigPicture": "Big picture",
+    "win": "Win",
+    "loss": "Loss",
+    "firstKills": "First kills"
   },
   "share": {
     "button": "Share",

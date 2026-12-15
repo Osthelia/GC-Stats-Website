@@ -1789,7 +1789,6 @@
     "streams": "البث",
     "vods": "التسجيلات (VOD)",
     "povs": "POV",
-    "povOf": "POV الخاص بـ {name}",
     "allMaps": "كل الخرائط",
     "vs": "ضد",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "لا توجد بطولة تطابق هذه الفلاتر.",
     "previous": "السابق",
     "next": "التالي",
-    "pageOf": "الصفحة {page} من {total}"
+    "pageOf": "الصفحة {page} من {total}",
+    "filterStatusLabel": "الحالة",
+    "filterAllStatuses": "كل الحالات",
+    "statusLive": "مباشر",
+    "statusUpcoming": "قادم",
+    "statusFinished": "انتهى",
+    "filterCategorySearch": "ابحث عن فئة",
+    "filterCategoryNoResult": "لم يتم العثور على فئة",
+    "sortOption": {
+      "newest": "الأحدث أولاً",
+      "oldest": "الأقدم أولاً",
+      "nameAsc": "الاسم من A إلى Z",
+      "nameDesc": "الاسم من Z إلى A"
+    },
+    "resetFilters": "إعادة ضبط الفلاتر",
+    "removeFilter": "إزالة الفلتر {name}",
+    "sectionLive": "مباشر الآن",
+    "sectionUpcoming": "القادمة",
+    "sectionFinished": "المنتهية",
+    "seeAllUpcoming": "عرض كل القادمة",
+    "teamsCount": "{count, plural, one {# فريق} two {# فريقان} few {# فرق} many {# فريقًا} other {# فريق}}"
   },
   "newsPage": {
     "title": "الأخبار",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "لا توجد مباراة تطابق هذه الفلاتر، نعرض أحدث المباريات بدلًا من ذلك.",
     "previous": "السابق",
     "next": "التالي",
-    "pageOf": "الصفحة {page} من {total}"
+    "pageOf": "الصفحة {page} من {total}",
+    "filterCategorySearch": "ابحث عن فئة",
+    "filterCategoryNoResult": "لم يتم العثور على فئة",
+    "resetFilters": "إعادة ضبط الفلاتر",
+    "removeFilter": "إزالة الفلتر {name}",
+    "sortOption": {
+      "newest": "الأحدث أولاً",
+      "oldest": "الأقدم أولاً",
+      "tournamentAsc": "البطولة من A إلى Z",
+      "tournamentDesc": "البطولة من Z إلى A"
+    }
   },
   "helpAddTournament": {
     "title": "إضافة بطولة",
@@ -8829,7 +8858,13 @@
     "copyError": "تعذر نسخ الصورة. نزّلها بدلاً من ذلك.",
     "exporting": "جارٍ الإنشاء",
     "exportError": "تعذر إنشاء الصورة. حاول مرة أخرى.",
-    "descriptionGames": "صورة PNG بعرض {width} بكسل، جاهزة للمشاركة. اختر كل المباريات أو مباراة واحدة."
+    "descriptionGames": "صورة PNG بعرض {width} بكسل، جاهزة للمشاركة. اختر كل المباريات أو مباراة واحدة.",
+    "design": "التصميم",
+    "designClassic": "كلاسيكي",
+    "designBigPicture": "Big picture",
+    "win": "فوز",
+    "loss": "خسارة",
+    "firstKills": "القتلات الأولى"
   },
   "share": {
     "button": "مشاركة",

@@ -1789,7 +1789,6 @@
     "streams": "Mga Stream",
     "vods": "Mga VOD",
     "povs": "Mga POV",
-    "povOf": "POV ni {name}",
     "allMaps": "Lahat ng Mapa",
     "vs": "vs",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "Walang torneong tumutugma sa mga filter na ito.",
     "previous": "Nakaraan",
     "next": "Susunod",
-    "pageOf": "Pahina {page} ng {total}"
+    "pageOf": "Pahina {page} ng {total}",
+    "filterStatusLabel": "Status",
+    "filterAllStatuses": "Lahat ng status",
+    "statusLive": "Live",
+    "statusUpcoming": "Paparating",
+    "statusFinished": "Tapos na",
+    "filterCategorySearch": "Maghanap ng kategorya",
+    "filterCategoryNoResult": "Walang nakitang kategorya",
+    "sortOption": {
+      "newest": "Pinakabago muna",
+      "oldest": "Pinakaluma muna",
+      "nameAsc": "Pangalan A hanggang Z",
+      "nameDesc": "Pangalan Z hanggang A"
+    },
+    "resetFilters": "I-reset ang mga filter",
+    "removeFilter": "Alisin ang filter na {name}",
+    "sectionLive": "Live ngayon",
+    "sectionUpcoming": "Paparating",
+    "sectionFinished": "Tapos na",
+    "seeAllUpcoming": "Tingnan lahat ng paparating",
+    "teamsCount": "{count, plural, one {# koponan} other {# koponan}}"
   },
   "newsPage": {
     "title": "Balita",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "Walang laban na tumutugma sa mga filter na ito, ipinapakita na lang ang mga pinakabagong laban.",
     "previous": "Nakaraan",
     "next": "Susunod",
-    "pageOf": "Pahina {page} ng {total}"
+    "pageOf": "Pahina {page} ng {total}",
+    "filterCategorySearch": "Maghanap ng kategorya",
+    "filterCategoryNoResult": "Walang nakitang kategorya",
+    "resetFilters": "I-reset ang mga filter",
+    "removeFilter": "Alisin ang filter na {name}",
+    "sortOption": {
+      "newest": "Pinakabago muna",
+      "oldest": "Pinakaluma muna",
+      "tournamentAsc": "Torneo A hanggang Z",
+      "tournamentDesc": "Torneo Z hanggang A"
+    }
   },
   "helpAddTournament": {
     "title": "Magdagdag ng Torneo",
@@ -8825,7 +8854,13 @@
     "copyError": "Hindi makopya ang larawan. I-download na lang ito.",
     "exporting": "Binubuo",
     "exportError": "Hindi mabuo ang larawan. Subukan muli.",
-    "descriptionGames": "PNG image na {width} px ang lapad, handa nang ibahagi. Piliin ang lahat ng laro o isang laro lang."
+    "descriptionGames": "PNG image na {width} px ang lapad, handa nang ibahagi. Piliin ang lahat ng laro o isang laro lang.",
+    "design": "Disenyo",
+    "designClassic": "Klasiko",
+    "designBigPicture": "Big picture",
+    "win": "Panalo",
+    "loss": "Talo",
+    "firstKills": "First kills"
   },
   "share": {
     "button": "Ibahagi",

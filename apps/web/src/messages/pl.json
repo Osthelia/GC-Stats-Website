@@ -1789,7 +1789,6 @@
     "streams": "Streamy",
     "vods": "VOD",
     "povs": "POV",
-    "povOf": "POV: {name}",
     "allMaps": "Wszystkie mapy",
     "vs": "vs",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "Żaden turniej nie pasuje do tych filtrów.",
     "previous": "Poprzednia",
     "next": "Następna",
-    "pageOf": "Strona {page} z {total}"
+    "pageOf": "Strona {page} z {total}",
+    "filterStatusLabel": "Status",
+    "filterAllStatuses": "Wszystkie statusy",
+    "statusLive": "Na żywo",
+    "statusUpcoming": "Nadchodzący",
+    "statusFinished": "Zakończony",
+    "filterCategorySearch": "Szukaj kategorii",
+    "filterCategoryNoResult": "Nie znaleziono kategorii",
+    "sortOption": {
+      "newest": "Najnowsze najpierw",
+      "oldest": "Najstarsze najpierw",
+      "nameAsc": "Nazwa od A do Z",
+      "nameDesc": "Nazwa od Z do A"
+    },
+    "resetFilters": "Resetuj filtry",
+    "removeFilter": "Usuń filtr {name}",
+    "sectionLive": "Na żywo",
+    "sectionUpcoming": "Nadchodzące",
+    "sectionFinished": "Zakończone",
+    "seeAllUpcoming": "Zobacz wszystkie nadchodzące",
+    "teamsCount": "{count, plural, one {# drużyna} few {# drużyny} many {# drużyn} other {# drużyny}}"
   },
   "newsPage": {
     "title": "Aktualności",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "Żaden mecz nie pasuje do tych filtrów, zamiast tego pokazujemy najnowsze mecze.",
     "previous": "Poprzednia",
     "next": "Następna",
-    "pageOf": "Strona {page} z {total}"
+    "pageOf": "Strona {page} z {total}",
+    "filterCategorySearch": "Szukaj kategorii",
+    "filterCategoryNoResult": "Nie znaleziono kategorii",
+    "resetFilters": "Resetuj filtry",
+    "removeFilter": "Usuń filtr {name}",
+    "sortOption": {
+      "newest": "Najnowsze najpierw",
+      "oldest": "Najstarsze najpierw",
+      "tournamentAsc": "Turniej od A do Z",
+      "tournamentDesc": "Turniej od Z do A"
+    }
   },
   "helpAddTournament": {
     "title": "Dodaj turniej",
@@ -8829,7 +8858,13 @@
     "copyError": "Nie udało się skopiować obrazu. Pobierz go zamiast tego.",
     "exporting": "Generowanie",
     "exportError": "Nie udało się wygenerować obrazu. Spróbuj ponownie.",
-    "descriptionGames": "Obraz PNG o szerokości {width} px, gotowy do udostępnienia. Wybierz wszystkie gry lub jedną grę."
+    "descriptionGames": "Obraz PNG o szerokości {width} px, gotowy do udostępnienia. Wybierz wszystkie gry lub jedną grę.",
+    "design": "Wygląd",
+    "designClassic": "Klasyczny",
+    "designBigPicture": "Big picture",
+    "win": "Wygrana",
+    "loss": "Przegrana",
+    "firstKills": "Pierwsze zabójstwa"
   },
   "share": {
     "button": "Udostępnij",

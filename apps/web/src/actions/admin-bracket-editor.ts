@@ -282,7 +282,7 @@ async function insertGroupMatches(
   game: GameSlug,
   input: Omit<AddGroupMatchInput, "entrantAId" | "entrantBId"> & { matches: GroupMatchSlots[] },
 ): Promise<AddGroupMatchesResult> {
-  const { stages, stageContainers, matches, entrants } = gameTables(game);
+  const { stages, stageContainers, matches, entrants, groupEntries } = gameTables(game);
   const fail = (
     fieldErrors: AddGroupMatchFieldErrors,
     rowErrors: Record<number, Pick<AddGroupMatchFieldErrors, "entrantAId" | "entrantBId">> = {},
@@ -324,7 +324,10 @@ async function insertGroupMatches(
   if (input.matches.length > 500) fieldErrors.container = "tooManyMatches";
 
   const tournamentEntrants = await db.select({ id: entrants.id }).from(entrants).where(eq(entrants.tournamentId, row.tournamentId));
-  const validIds = new Set(tournamentEntrants.map((e) => e.id));
+  // Once the group has teams assigned, only those can play in it (same rule as the picker of the dialog).
+  const groupTeams = await db.select({ id: groupEntries.entrantId }).from(groupEntries).where(eq(groupEntries.containerId, input.containerId));
+  const groupIds = new Set(groupTeams.map((e) => e.id));
+  const validIds = new Set(tournamentEntrants.map((e) => e.id).filter((id) => groupIds.size === 0 || groupIds.has(id)));
   const records =
     isSwiss && !fieldErrors.round ? await recordsBeforeRound(game, input.containerId, round) : new Map<number, { wins: number; losses: number }>();
 
@@ -336,7 +339,8 @@ async function insertGroupMatches(
     if (m.entrantBId !== null && !validIds.has(m.entrantBId)) errs.entrantBId = "entrantNotFound";
     if (!errs.entrantBId && m.entrantAId !== null && m.entrantAId === m.entrantBId) errs.entrantBId = "sameEntrant";
 
-    let label: string | null = null;
+    // Every match of a group is named "Round X" (Swiss adds the record below).
+    let label: string | null = fieldErrors.round ? null : `Round ${round}`;
     if (isSwiss && !fieldErrors.round) {
       const known = [m.entrantAId, m.entrantBId].filter((id): id is number => id !== null).map((id) => records.get(id) ?? { wins: 0, losses: 0 });
       const [first, second] = known;

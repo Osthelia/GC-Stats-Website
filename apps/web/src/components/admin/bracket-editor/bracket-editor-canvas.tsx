@@ -425,6 +425,10 @@ function BracketEditorCanvasInner({
           position: { x: (round - 1) * LAYOUT_OPTS.columnWidth, y: laneBaseY },
           draggable: false,
           selectable: false,
+          // ReactFlow sets `pointer-events: none` on nodes that are neither
+          // draggable, selectable nor clickable, which made the date field
+          // and the apply button of the header unclickable.
+          style: { pointerEvents: "all" },
           // Fixed, known size — these nodes are rebuilt into a fresh object
           // every time this memo runs, which (per @xyflow/system's
           // adoptUserNodes) resets `measured` to undefined on each such

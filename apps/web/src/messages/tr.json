@@ -1789,7 +1789,6 @@
     "streams": "Yayınlar",
     "vods": "VOD'lar",
     "povs": "POV'lar",
-    "povOf": "{name} POV",
     "allMaps": "Tüm Haritalar",
     "vs": "vs",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "Bu filtrelere uyan turnuva yok.",
     "previous": "Önceki",
     "next": "Sonraki",
-    "pageOf": "Sayfa {page} / {total}"
+    "pageOf": "Sayfa {page} / {total}",
+    "filterStatusLabel": "Durum",
+    "filterAllStatuses": "Tüm durumlar",
+    "statusLive": "Canlı",
+    "statusUpcoming": "Yaklaşan",
+    "statusFinished": "Bitti",
+    "filterCategorySearch": "Kategori ara",
+    "filterCategoryNoResult": "Kategori bulunamadı",
+    "sortOption": {
+      "newest": "Önce en yeni",
+      "oldest": "Önce en eski",
+      "nameAsc": "Ad A'dan Z'ye",
+      "nameDesc": "Ad Z'den A'ya"
+    },
+    "resetFilters": "Filtreleri sıfırla",
+    "removeFilter": "{name} filtresini kaldır",
+    "sectionLive": "Şu an canlı",
+    "sectionUpcoming": "Yaklaşan",
+    "sectionFinished": "Biten",
+    "seeAllUpcoming": "Yaklaşanların hepsini gör",
+    "teamsCount": "{count, plural, one {# takım} other {# takım}}"
   },
   "newsPage": {
     "title": "Haberler",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "Bu filtrelere uyan maç yok, bunun yerine en son maçlar gösteriliyor.",
     "previous": "Önceki",
     "next": "Sonraki",
-    "pageOf": "Sayfa {page} / {total}"
+    "pageOf": "Sayfa {page} / {total}",
+    "filterCategorySearch": "Kategori ara",
+    "filterCategoryNoResult": "Kategori bulunamadı",
+    "resetFilters": "Filtreleri sıfırla",
+    "removeFilter": "{name} filtresini kaldır",
+    "sortOption": {
+      "newest": "Önce en yeni",
+      "oldest": "Önce en eski",
+      "tournamentAsc": "Turnuva A'dan Z'ye",
+      "tournamentDesc": "Turnuva Z'den A'ya"
+    }
   },
   "helpAddTournament": {
     "title": "Turnuva Ekle",
@@ -8829,7 +8858,13 @@
     "copyError": "Görsel kopyalanamadı. Bunun yerine indir.",
     "exporting": "Oluşturuluyor",
     "exportError": "Görsel oluşturulamadı. Tekrar dene.",
-    "descriptionGames": "Genişliği {width} px olan PNG görsel, paylaşıma hazır. Tüm oyunları veya tek bir oyunu seçin."
+    "descriptionGames": "Genişliği {width} px olan PNG görsel, paylaşıma hazır. Tüm oyunları veya tek bir oyunu seçin.",
+    "design": "Tasarım",
+    "designClassic": "Klasik",
+    "designBigPicture": "Big picture",
+    "win": "Galibiyet",
+    "loss": "Mağlubiyet",
+    "firstKills": "İlk leşler"
   },
   "share": {
     "button": "Paylaş",

@@ -177,14 +177,20 @@ export async function hashExternalImage(url: string): Promise<string | null> {
   return data ? sha256Hex(data) : null;
 }
 
-/** File of a site asset (`/valorant/...`) in the public folder, null for any other address. */
+/** Folders of the public directory the bot reads site assets from (game art and default logos). */
+const SITE_ASSET_FOLDERS = ["valorant", "logos"];
+
+/** File of a site asset (`/valorant/...`, `/logos/...`) in the public folder, null for any other address. */
 async function readSiteAsset(url: string): Promise<Buffer | null> {
-  const prefix = `${GCS_SITE_URL}/valorant/`;
-  if (!url.startsWith(prefix)) return null;
-  const root = path.join(process.cwd(), "public", "valorant");
-  const file = path.resolve(root, decodeURIComponent(url.slice(prefix.length)));
-  if (!file.startsWith(root + path.sep)) return null;
-  return readFile(file).catch(() => null);
+  for (const folder of SITE_ASSET_FOLDERS) {
+    const prefix = `${GCS_SITE_URL}/${folder}/`;
+    if (!url.startsWith(prefix)) continue;
+    const root = path.join(process.cwd(), "public", folder);
+    const file = path.resolve(root, decodeURIComponent(url.slice(prefix.length)));
+    if (!file.startsWith(root + path.sep)) return null;
+    return readFile(file).catch(() => null);
+  }
+  return null;
 }
 
 /** Image as a data URI Satori can embed (it cannot read webp), null when unreachable. */

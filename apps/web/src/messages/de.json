@@ -1789,7 +1789,6 @@
     "streams": "Streams",
     "vods": "VODs",
     "povs": "POVs",
-    "povOf": "POV von {name}",
     "allMaps": "Alle Karten",
     "vs": "gegen",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "Kein Turnier entspricht diesen Filtern.",
     "previous": "Zurück",
     "next": "Weiter",
-    "pageOf": "Seite {page} von {total}"
+    "pageOf": "Seite {page} von {total}",
+    "filterStatusLabel": "Status",
+    "filterAllStatuses": "Alle Status",
+    "statusLive": "Live",
+    "statusUpcoming": "Demnächst",
+    "statusFinished": "Beendet",
+    "filterCategorySearch": "Kategorie suchen",
+    "filterCategoryNoResult": "Keine Kategorie gefunden",
+    "sortOption": {
+      "newest": "Neueste zuerst",
+      "oldest": "Älteste zuerst",
+      "nameAsc": "Name A bis Z",
+      "nameDesc": "Name Z bis A"
+    },
+    "resetFilters": "Filter zurücksetzen",
+    "removeFilter": "Filter {name} entfernen",
+    "sectionLive": "Jetzt live",
+    "sectionUpcoming": "Demnächst",
+    "sectionFinished": "Beendet",
+    "seeAllUpcoming": "Alle kommenden anzeigen",
+    "teamsCount": "{count, plural, one {# Team} other {# Teams}}"
   },
   "newsPage": {
     "title": "News",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "Kein Match entspricht diesen Filtern, stattdessen werden die neuesten Matches angezeigt.",
     "previous": "Zurück",
     "next": "Weiter",
-    "pageOf": "Seite {page} von {total}"
+    "pageOf": "Seite {page} von {total}",
+    "filterCategorySearch": "Kategorie suchen",
+    "filterCategoryNoResult": "Keine Kategorie gefunden",
+    "resetFilters": "Filter zurücksetzen",
+    "removeFilter": "Filter {name} entfernen",
+    "sortOption": {
+      "newest": "Neueste zuerst",
+      "oldest": "Älteste zuerst",
+      "tournamentAsc": "Turnier A bis Z",
+      "tournamentDesc": "Turnier Z bis A"
+    }
   },
   "helpAddTournament": {
     "title": "Ein Turnier hinzufügen",
@@ -8829,7 +8858,13 @@
     "copyError": "Das Bild konnte nicht kopiert werden. Lade es stattdessen herunter.",
     "exporting": "Wird erstellt",
     "exportError": "Das Bild konnte nicht erstellt werden. Versuche es erneut.",
-    "descriptionGames": "PNG-Bild, {width} px breit, bereit zum Teilen. Wähle alle Spiele oder ein einzelnes Spiel."
+    "descriptionGames": "PNG-Bild, {width} px breit, bereit zum Teilen. Wähle alle Spiele oder ein einzelnes Spiel.",
+    "design": "Design",
+    "designClassic": "Klassisch",
+    "designBigPicture": "Big picture",
+    "win": "Sieg",
+    "loss": "Niederlage",
+    "firstKills": "First Kills"
   },
   "share": {
     "button": "Teilen",

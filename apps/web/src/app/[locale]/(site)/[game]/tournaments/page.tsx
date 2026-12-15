@@ -7,20 +7,33 @@
  */
 
 import { getLocale, getTranslations } from "next-intl/server";
-import { listPublicTournaments, TOURNAMENTS_PAGE_SIZE, type TournamentListSort, type SortDirection } from "@/lib/tournament-list-data";
-import { normalizeRegion, REGIONS } from "@/lib/tournament-regions";
-import { RED, tint } from "@/lib/theme-colors";
-import { slugify } from "@/lib/entity-id";
+import {
+  listFeaturedTournaments,
+  listPublicTournaments,
+  TOURNAMENT_LIST_STATUSES,
+  TOURNAMENTS_PAGE_SIZE,
+  type SortDirection,
+  type TournamentListRow,
+  type TournamentListSort,
+  type TournamentListStatus,
+} from "@/lib/tournament-list-data";
 import { Link } from "@/i18n/navigation";
-import { FilterPill, SortPill } from "@/components/filters/filter-pill";
-import { FilterBar, FilterBarRow } from "@/components/filters/filter-bar";
+import { ListFilterDropdown } from "@/components/filters/list-filter-dropdown";
+import { FilterBarMobileToggle } from "@/components/filters/filter-bar-mobile-toggle";
 import { ListPagination } from "@/components/filters/list-pagination";
-import { TournamentBadge } from "@/components/tournament/tournament-badge";
+import { TournamentCard } from "@/components/tournament/tournament-card";
 import { staticTitleMetadata } from "@/lib/page-metadata";
 import { gameFromParams } from "@/lib/game";
-import { formatTournamentDates } from "@/lib/tournament-dates";
 
 export const generateMetadata = staticTitleMetadata("tournamentsPage.title");
+
+type SortOption = "newest" | "oldest" | "nameAsc" | "nameDesc";
+const SORT_OPTIONS: Record<SortOption, { sort: TournamentListSort; direction: SortDirection }> = {
+  newest: { sort: "date", direction: "desc" },
+  oldest: { sort: "date", direction: "asc" },
+  nameAsc: { sort: "name", direction: "asc" },
+  nameDesc: { sort: "name", direction: "desc" },
+};
 
 export default async function TournamentsPage({
   searchParams,
@@ -37,6 +50,8 @@ export default async function TournamentsPage({
   const region = raw(params.region);
   const category = raw(params.category);
   const year = raw(params.year);
+  const statusParam = raw(params.status);
+  const status: TournamentListStatus | "" = TOURNAMENT_LIST_STATUSES.find((s) => s === statusParam) ?? "";
   const sortParam = raw(params.sort);
   const sort: TournamentListSort = sortParam === "name" ? "name" : "date";
   const directionParam = raw(params.direction);
@@ -44,14 +59,18 @@ export default async function TournamentsPage({
   const direction: SortDirection = directionParam === "asc" || directionParam === "desc" ? directionParam : defaultDirection;
   const page = Math.max(1, Number(raw(params.page)) || 1);
 
-  const { rows, total, regions, categories, years } = await listPublicTournaments(game, {
-    region,
-    category,
-    year,
-    sort,
-    direction,
-    page,
-  });
+  const sortOption =
+    (Object.keys(SORT_OPTIONS) as SortOption[]).find((k) => SORT_OPTIONS[k].sort === sort && SORT_OPTIONS[k].direction === direction) ?? "newest";
+
+  // Without any filter and with the default sort, live and upcoming tournaments get their own sections
+  // and the list below only holds finished ones.
+  const sectioned = !region && !category && !year && !status && sortOption === "newest";
+  const showFeatured = sectioned && page === 1;
+
+  const [{ rows, total, regions, categories, years }, featured] = await Promise.all([
+    listPublicTournaments(game, { region, category, year, status: sectioned ? "finished" : status, sort, direction, page }),
+    showFeatured ? listFeaturedTournaments(game) : Promise.resolve(null),
+  ]);
   const totalPages = Math.max(1, Math.ceil(total / TOURNAMENTS_PAGE_SIZE));
 
   const buildHref = (
@@ -59,6 +78,7 @@ export default async function TournamentsPage({
       region: string;
       category: string;
       year: string;
+      status: string;
       sort: string;
       direction: string;
       page: number;
@@ -68,6 +88,7 @@ export default async function TournamentsPage({
       region: overrides.region !== undefined ? overrides.region : region,
       category: overrides.category !== undefined ? overrides.category : category,
       year: overrides.year !== undefined ? overrides.year : year,
+      status: overrides.status !== undefined ? overrides.status : status,
       sort: overrides.sort !== undefined ? overrides.sort : sort,
       direction: overrides.direction !== undefined ? overrides.direction : direction,
       page: overrides.page !== undefined ? overrides.page : page,
@@ -76,6 +97,7 @@ export default async function TournamentsPage({
     if (next.region) qs.set("region", next.region);
     if (next.category) qs.set("category", next.category);
     if (next.year) qs.set("year", next.year);
+    if (next.status) qs.set("status", next.status);
     if (next.sort !== "date") qs.set("sort", next.sort);
     if (next.direction !== (next.sort === "name" ? "asc" : "desc")) qs.set("direction", next.direction);
     if (next.page !== 1) qs.set("page", String(next.page));
@@ -83,133 +105,157 @@ export default async function TournamentsPage({
     return `/tournaments${s ? `?${s}` : ""}`;
   };
 
-  const nextDirectionFor = (targetSort: TournamentListSort) =>
-    sort !== targetSort ? (targetSort === "name" ? "asc" : "desc") : direction === "asc" ? "desc" : "asc";
+  const statusLabel = (s: TournamentListStatus) => t(s === "live" ? "statusLive" : s === "upcoming" ? "statusUpcoming" : "statusFinished");
+  const sortLabel = (k: SortOption) => t(`sortOption.${k}`);
+
+  const activeChips: { key: string; label: string; href: string }[] = [
+    ...(status ? [{ key: "status", label: statusLabel(status), href: buildHref({ status: "", page: 1 }) }] : []),
+    ...(region ? [{ key: "region", label: region, href: buildHref({ region: "", page: 1 }) }] : []),
+    ...(category ? [{ key: "category", label: category, href: buildHref({ category: "", page: 1 }) }] : []),
+    ...(year ? [{ key: "year", label: year, href: buildHref({ year: "", page: 1 }) }] : []),
+  ];
+
+  const cardLabels = (tour: TournamentListRow) => ({
+    live: t("live"),
+    upcoming: t("statusUpcoming"),
+    teams: t("teamsCount", { count: tour.teamsCount }),
+    unknownDates: tDates("unknown"),
+  });
+  const renderGrid = (list: TournamentListRow[]) => (
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      {list.map((tour) => (
+        <TournamentCard key={tour.id} tournament={tour} game={game} locale={locale} labels={cardLabels(tour)} />
+      ))}
+    </div>
+  );
+  const sectionTitle = (title: string, count?: number, action?: { href: string; label: string }) => (
+    <div className="mb-3 flex items-baseline justify-between gap-3">
+      <h2 className="text-sm font-black tracking-wide text-neutral-50 uppercase">
+        {title}
+        {count != null && <span className="ml-2 font-mono text-xs font-semibold text-[var(--gcs-text-tertiary)]">{count}</span>}
+      </h2>
+      {action && (
+        <Link href={action.href} className="text-xs font-semibold text-[#e4ae22] transition-opacity hover:opacity-80 active:opacity-60">
+          {action.label}
+        </Link>
+      )}
+    </div>
+  );
+
+  const hasFeatured = featured != null && (featured.live.length > 0 || featured.upcoming.length > 0);
+  const resultsTotal = sectioned ? total + (featured ? featured.live.length + featured.upcomingTotal : 0) : total;
 
   return (
     <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <h1 className="mb-1 text-2xl font-black text-neutral-50">{t("title")}</h1>
-      <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">{t("resultsCount", { count: total })}</p>
+      {!sectioned || showFeatured ? (
+        <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">{t("resultsCount", { count: resultsTotal })}</p>
+      ) : (
+        <div className="mb-6" />
+      )}
 
-      <div className="mb-4 flex items-center justify-end gap-1.5">
-        <span className="text-xs font-semibold text-[var(--gcs-text-tertiary)]">{t("sortLabel")}</span>
-        <SortPill
-          href={buildHref({
-            sort: "date",
-            direction: nextDirectionFor("date"),
-            page: 1,
-          })}
-          active={sort === "date"}
-          label={t("sortDate")}
-        />
-        <SortPill
-          href={buildHref({
-            sort: "name",
-            direction: nextDirectionFor("name"),
-            page: 1,
-          })}
-          active={sort === "name"}
-          label={t("sortName")}
-        />
-      </div>
+      <FilterBarMobileToggle label={t("filtersToggle")} activeCount={activeChips.length}>
+        <div className="flex flex-wrap items-end gap-3">
+          <ListFilterDropdown
+            label={t("filterStatusLabel")}
+            defaultLabel={t("filterAllStatuses")}
+            defaultHref={buildHref({ status: "", page: 1 })}
+            activeLabel={status ? statusLabel(status) : null}
+            options={TOURNAMENT_LIST_STATUSES.map((s) => ({ value: s, label: statusLabel(s), href: buildHref({ status: s, page: 1 }) }))}
+          />
+          <ListFilterDropdown
+            label={t("filterRegionLabel")}
+            defaultLabel={t("filterAllRegions")}
+            defaultHref={buildHref({ region: "", page: 1 })}
+            activeLabel={region || null}
+            options={regions.map((r) => ({ value: r, label: r, href: buildHref({ region: r, page: 1 }) }))}
+          />
+          <ListFilterDropdown
+            label={t("filterCategoryLabel")}
+            defaultLabel={t("filterAllCategories")}
+            defaultHref={buildHref({ category: "", page: 1 })}
+            activeLabel={category || null}
+            options={categories.map((c) => ({ value: c, label: c, href: buildHref({ category: c, page: 1 }) }))}
+            search={{ placeholder: t("filterCategorySearch"), noResult: t("filterCategoryNoResult") }}
+          />
+          <ListFilterDropdown
+            label={t("filterYearLabel")}
+            defaultLabel={t("filterAllYears")}
+            defaultHref={buildHref({ year: "", page: 1 })}
+            activeLabel={year || null}
+            options={years.map((y) => ({ value: String(y), label: String(y), href: buildHref({ year: String(y), page: 1 }) }))}
+          />
+          <div className="sm:ml-auto">
+            <ListFilterDropdown
+              label={t("sortLabel")}
+              defaultLabel={sortLabel("newest")}
+              defaultHref={buildHref({ sort: "date", direction: "desc", page: 1 })}
+              activeLabel={sortOption === "newest" ? null : sortLabel(sortOption)}
+              options={(["oldest", "nameAsc", "nameDesc"] as SortOption[]).map((k) => ({
+                value: k,
+                label: sortLabel(k),
+                href: buildHref({ sort: SORT_OPTIONS[k].sort, direction: SORT_OPTIONS[k].direction, page: 1 }),
+              }))}
+            />
+          </div>
+        </div>
+      </FilterBarMobileToggle>
 
-      <FilterBar
-        mobileToggle={{
-          label: t("filtersToggle"),
-          activeCount: [region, category, year].filter(Boolean).length,
-        }}
-      >
-        <FilterBarRow label={t("filterRegionLabel")}>
-          <FilterPill href={buildHref({ region: "", page: 1 })} active={!region} label={t("filterAllRegions")} />
-          {regions.map((r) => (
-            <FilterPill key={r} href={buildHref({ region: r, page: 1 })} active={region === r} label={r} />
+      {activeChips.length > 0 && (
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          {activeChips.map((chip) => (
+            <Link
+              key={chip.key}
+              href={chip.href}
+              aria-label={t("removeFilter", { name: chip.label })}
+              className="flex items-center gap-1.5 rounded-full border border-[#e4ae22]/40 bg-[#e4ae22]/10 px-3 py-1 text-xs font-semibold text-[#e4ae22] transition-colors hover:bg-[#e4ae22]/20 active:scale-95"
+            >
+              {chip.label}
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </Link>
           ))}
-        </FilterBarRow>
+          <Link
+            href="/tournaments"
+            className="rounded-full px-3 py-1 text-xs font-semibold text-[var(--gcs-text-tertiary)] transition-colors hover:text-neutral-50 active:scale-95"
+          >
+            {t("resetFilters")}
+          </Link>
+        </div>
+      )}
 
-        <FilterBarRow label={t("filterCategoryLabel")}>
-          <FilterPill href={buildHref({ category: "", page: 1 })} active={!category} label={t("filterAllCategories")} />
-          {categories.map((c) => (
-            <FilterPill key={c} href={buildHref({ category: c, page: 1 })} active={category === c} label={c} />
-          ))}
-        </FilterBarRow>
+      {hasFeatured && (
+        <div className="mb-10 flex flex-col gap-8">
+          {featured.live.length > 0 && (
+            <section>
+              {sectionTitle(t("sectionLive"), featured.live.length)}
+              {renderGrid(featured.live)}
+            </section>
+          )}
+          {featured.upcoming.length > 0 && (
+            <section>
+              {sectionTitle(
+                t("sectionUpcoming"),
+                featured.upcomingTotal,
+                featured.upcomingTotal > featured.upcoming.length
+                  ? { href: buildHref({ status: "upcoming", page: 1 }), label: t("seeAllUpcoming") }
+                  : undefined,
+              )}
+              {renderGrid(featured.upcoming)}
+            </section>
+          )}
+        </div>
+      )}
 
-        <FilterBarRow label={t("filterYearLabel")}>
-          <FilterPill href={buildHref({ year: "", page: 1 })} active={!year} label={t("filterAllYears")} />
-          {years.map((y) => (
-            <FilterPill key={y} href={buildHref({ year: String(y), page: 1 })} active={year === String(y)} label={String(y)} />
-          ))}
-        </FilterBarRow>
-      </FilterBar>
+      {sectioned && sectionTitle(t("sectionFinished"), total)}
 
       {rows.length === 0 ? (
         <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">
           {t("noResults")}
         </p>
       ) : (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {rows.map((tour) => {
-            const regionMeta = REGIONS[normalizeRegion(tour.region)];
-            const href = `/tournaments/${tour.id}/${slugify(tour.name)}`;
-            return (
-              <Link
-                key={tour.id}
-                href={href}
-                className="flex flex-col gap-3 rounded-xl border border-neutral-800/70 bg-[var(--gcs-surface-3)] p-4 transition-all hover:border-neutral-700 hover:bg-[var(--gcs-hover)] active:scale-[0.99]"
-                style={{ borderLeft: `3px solid ${regionMeta.color}` }}
-              >
-                <div className="flex items-start gap-3">
-                  <TournamentBadge name={tour.name} logoUrl={tour.logoUrl} logoUrlLight={tour.logoUrlLight} size={40} bare game={game} />
-                  <div className="min-w-0 flex-1">
-                    <h2 className="line-clamp-2 text-[15px] leading-snug font-bold tracking-tight break-words text-neutral-50">{tour.name}</h2>
-                    <div className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-neutral-500">
-                      <span className="font-medium" style={{ color: regionMeta.color }}>
-                        {regionMeta.label}
-                      </span>
-                      {tour.category && (
-                        <>
-                          <span className="h-[3px] w-[3px] flex-none rounded-full bg-neutral-700" />
-                          <span className="truncate">{tour.category}</span>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                  {tour.status === "live" && (
-                    <span className="flex flex-none items-center gap-1.5 self-start rounded-md px-1.5 py-0.5" style={{ background: tint(RED, 0.16) }}>
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ background: RED }} />
-                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ background: RED }} />
-                      </span>
-                      <span className="text-[10px] font-black tracking-wide" style={{ color: RED }}>
-                        {t("live")}
-                      </span>
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center justify-between gap-3 border-t border-neutral-800/70 pt-3">
-                  <span className="font-mono text-[11px] text-neutral-500">
-                    {formatTournamentDates(locale, tour.startDate, tour.endDate, {
-                      unknownLabel: tDates("unknown"),
-                      dayFormat: { day: "numeric", month: "short" },
-                      separator: " - ",
-                    })}
-                  </span>
-                  <div className="flex flex-none items-center gap-3 text-[11.5px] text-neutral-400">
-                    <span className="flex items-center gap-1">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-none">
-                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-                        <circle cx="9" cy="7" r="4" />
-                        <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
-                      </svg>
-                      {tour.teamsCount}
-                    </span>
-                    {tour.prizePool && <span className="truncate font-semibold text-neutral-300">{tour.prizePool}</span>}
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        renderGrid(rows)
       )}
 
       <ListPagination

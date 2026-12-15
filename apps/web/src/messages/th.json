@@ -1789,7 +1789,6 @@
     "streams": "สตรีม",
     "vods": "VOD",
     "povs": "POV",
-    "povOf": "POV ของ {name}",
     "allMaps": "ทุกแมพ",
     "vs": "vs",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "ไม่มีทัวร์นาเมนต์ที่ตรงกับตัวกรองเหล่านี้",
     "previous": "ก่อนหน้า",
     "next": "ถัดไป",
-    "pageOf": "หน้า {page} จาก {total}"
+    "pageOf": "หน้า {page} จาก {total}",
+    "filterStatusLabel": "สถานะ",
+    "filterAllStatuses": "ทุกสถานะ",
+    "statusLive": "สด",
+    "statusUpcoming": "เร็วๆ นี้",
+    "statusFinished": "จบแล้ว",
+    "filterCategorySearch": "ค้นหาหมวดหมู่",
+    "filterCategoryNoResult": "ไม่พบหมวดหมู่",
+    "sortOption": {
+      "newest": "ใหม่สุดก่อน",
+      "oldest": "เก่าสุดก่อน",
+      "nameAsc": "ชื่อ A ถึง Z",
+      "nameDesc": "ชื่อ Z ถึง A"
+    },
+    "resetFilters": "รีเซ็ตตัวกรอง",
+    "removeFilter": "ลบตัวกรอง {name}",
+    "sectionLive": "กำลังแข่งขัน",
+    "sectionUpcoming": "เร็วๆ นี้",
+    "sectionFinished": "จบแล้ว",
+    "seeAllUpcoming": "ดูทั้งหมดที่กำลังจะมาถึง",
+    "teamsCount": "{count, plural, other {# ทีม}}"
   },
   "newsPage": {
     "title": "ข่าว",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "ไม่มีแมตช์ที่ตรงกับตัวกรองเหล่านี้ จึงแสดงแมตช์ล่าสุดแทน",
     "previous": "ก่อนหน้า",
     "next": "ถัดไป",
-    "pageOf": "หน้า {page} จาก {total}"
+    "pageOf": "หน้า {page} จาก {total}",
+    "filterCategorySearch": "ค้นหาหมวดหมู่",
+    "filterCategoryNoResult": "ไม่พบหมวดหมู่",
+    "resetFilters": "รีเซ็ตตัวกรอง",
+    "removeFilter": "ลบตัวกรอง {name}",
+    "sortOption": {
+      "newest": "ใหม่สุดก่อน",
+      "oldest": "เก่าสุดก่อน",
+      "tournamentAsc": "ทัวร์นาเมนต์ A ถึง Z",
+      "tournamentDesc": "ทัวร์นาเมนต์ Z ถึง A"
+    }
   },
   "helpAddTournament": {
     "title": "เพิ่มทัวร์นาเมนต์",
@@ -8829,7 +8858,13 @@
     "copyError": "ไม่สามารถคัดลอกรูปภาพได้ ลองดาวน์โหลดแทน",
     "exporting": "กำลังสร้าง",
     "exportError": "ไม่สามารถสร้างรูปภาพได้ ลองอีกครั้ง",
-    "descriptionGames": "ภาพ PNG กว้าง {width} px พร้อมแชร์ เลือกทุกเกมหรือเกมเดียว"
+    "descriptionGames": "ภาพ PNG กว้าง {width} px พร้อมแชร์ เลือกทุกเกมหรือเกมเดียว",
+    "design": "ดีไซน์",
+    "designClassic": "คลาสสิก",
+    "designBigPicture": "Big picture",
+    "win": "ชนะ",
+    "loss": "แพ้",
+    "firstKills": "เฟิร์สต์คิล"
   },
   "share": {
     "button": "แชร์",

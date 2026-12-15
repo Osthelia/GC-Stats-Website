@@ -51,6 +51,7 @@ export type PosterData = {
   /** LoL series */
   games?: LeagueMatchGame[];
   averages?: SeriesAverage[];
+  tournamentLogoUrl?: string | null;
 };
 
 /** Storage bucket logos go through the same origin relay so the capture can read their pixels. */
@@ -509,7 +510,7 @@ function PosterLeagueBody({
   );
 }
 
-function PosterFooter({ url }: { url: string }) {
+export function PosterFooter({ url }: { url: string }) {
   const [logoFailed, setLogoFailed] = useState(false);
   return (
     <footer className="flex flex-none items-center justify-between px-4 font-mono text-[22px] font-bold tracking-[0.2em] uppercase" style={{ color: MUTED }}>

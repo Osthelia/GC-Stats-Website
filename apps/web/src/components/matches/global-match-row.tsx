@@ -20,11 +20,9 @@ import { FormattedDate } from "@/components/formatted-date";
  * the winner's name/score is emphasized directly instead of a colored
  * win/loss badge.
  *
- * Team block is logo-above-name, centered both ways and symmetric around the
- * score (poster-style) — first attempt had name+logo side by side in a row,
- * which meant a wrapping/long name on one side threw off vertical alignment
- * against the other side. Stacking removes that: each team block always
- * centers on its own axis regardless of name length.
+ * Compact layout: a thin meta line, then one row with each team's name and
+ * logo mirrored around the score. Names truncate, so a long name never
+ * changes the row height.
  */
 export function GlobalMatchRow({ match: m, vsLabel }: { match: HomeMatch; vsLabel: string }) {
   const live = m.status === "live";
@@ -36,10 +34,10 @@ export function GlobalMatchRow({ match: m, vsLabel }: { match: HomeMatch; vsLabe
   return (
     <Link
       href={`/match/${m.id}`}
-      className="group flex flex-col gap-4 rounded-2xl border border-neutral-800/70 bg-[var(--gcs-surface-3)] px-5 py-4 transition-all hover:border-neutral-700 hover:bg-[var(--gcs-hover)]"
+      className="group flex flex-col gap-2 rounded-xl border border-neutral-800/70 bg-[var(--gcs-surface-3)] px-4 py-2.5 transition-all hover:border-neutral-700 hover:bg-[var(--gcs-hover)]"
       style={{ borderLeft: `3px solid ${region.color}` }}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800/70 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800/70 pb-2">
         <div className="flex min-w-0 items-center gap-2">
           <span className="h-2 w-2 flex-none rounded-full" style={{ background: region.color }} />
           <span className="text-xs font-semibold" style={{ color: region.color }}>
@@ -76,22 +74,22 @@ export function GlobalMatchRow({ match: m, vsLabel }: { match: HomeMatch; vsLabe
         )}
       </div>
 
-      <div className="flex items-center justify-center gap-6 sm:gap-10">
-        <div className="flex w-32 flex-none flex-col items-center gap-2 text-center sm:w-48">
-          <TeamBadge tag={m.aTag} logoUrl={m.aLogoUrl} logoUrlLight={m.aLogoUrlLight} size={44} />
+      <div className="flex items-center justify-center gap-4 sm:gap-6">
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2.5">
           <span
-            className="w-full truncate text-[15px] tracking-tight"
+            className="min-w-0 truncate text-right text-[15px] tracking-tight"
             style={{ fontWeight: winA ? 700 : 500, color: winA ? GOLD : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)" }}
           >
             {m.aName}
           </span>
+          <TeamBadge tag={m.aTag} logoUrl={m.aLogoUrl} logoUrlLight={m.aLogoUrlLight} size={32} />
         </div>
 
-        <div className="flex flex-none items-center gap-2.5 font-mono text-2xl font-black tabular-nums">
+        <div className="flex flex-none items-center gap-2 font-mono text-xl font-black tabular-nums">
           {done || live ? (
             <>
               <span style={{ color: winA ? GOLD : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)" }}>{m.aScore}</span>
-              <span className="text-base font-medium text-neutral-700">–</span>
+              <span className="text-sm font-medium text-neutral-700">–</span>
               <span style={{ color: winB ? GOLD : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)" }}>{m.bScore}</span>
             </>
           ) : (
@@ -99,10 +97,10 @@ export function GlobalMatchRow({ match: m, vsLabel }: { match: HomeMatch; vsLabe
           )}
         </div>
 
-        <div className="flex w-32 flex-none flex-col items-center gap-2 text-center sm:w-48">
-          <TeamBadge tag={m.bTag} logoUrl={m.bLogoUrl} logoUrlLight={m.bLogoUrlLight} size={44} />
+        <div className="flex min-w-0 flex-1 items-center justify-start gap-2.5">
+          <TeamBadge tag={m.bTag} logoUrl={m.bLogoUrl} logoUrlLight={m.bLogoUrlLight} size={32} />
           <span
-            className="w-full truncate text-[15px] tracking-tight"
+            className="min-w-0 truncate text-[15px] tracking-tight"
             style={{ fontWeight: winB ? 700 : 500, color: winB ? GOLD : done ? "var(--gcs-text-tertiary)" : "var(--gcs-text)" }}
           >
             {m.bName}

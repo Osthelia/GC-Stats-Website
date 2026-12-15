@@ -10,6 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+import { DEFAULT_TEAM_LOGO_DARK } from "@/lib/default-logos";
 import { agentIconUrl } from "@/lib/valorant-agents";
 import { mapSplashHdUrl, mapSplashUrl } from "@/lib/valorant-maps";
 import { MAP_KEYS, VETO_KEYS } from "./template";
@@ -97,8 +98,9 @@ export function buildAlertImages(kind: AlertKind, match: AlertMatch, map: AlertM
   const mvp = mvpOf(kind, match, map);
   const agent = mvp?.agentName ? withBase(baseUrl, agentIconUrl(mvp.agentName)) : null;
   return {
-    teamA: match.logoA,
-    teamB: match.logoB,
+    // Same placeholder as the site when a team has no logo (Discord is dark, so the dark variant).
+    teamA: match.logoA ?? withBase(baseUrl, DEFAULT_TEAM_LOGO_DARK),
+    teamB: match.logoB ?? withBase(baseUrl, DEFAULT_TEAM_LOGO_DARK),
     // Player picture, the agent icon when the player has none.
     mvp: mvp?.imageUrl ?? agent,
     mvpAgent: agent,

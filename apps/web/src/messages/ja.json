@@ -1789,7 +1789,6 @@
     "streams": "配信",
     "vods": "VOD",
     "povs": "POV",
-    "povOf": "{name}のPOV",
     "allMaps": "すべてのマップ",
     "vs": "vs",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "この条件に一致する大会はありません。",
     "previous": "前へ",
     "next": "次へ",
-    "pageOf": "{total}ページ中{page}ページ目"
+    "pageOf": "{total}ページ中{page}ページ目",
+    "filterStatusLabel": "ステータス",
+    "filterAllStatuses": "すべてのステータス",
+    "statusLive": "ライブ",
+    "statusUpcoming": "開催予定",
+    "statusFinished": "終了",
+    "filterCategorySearch": "カテゴリを検索",
+    "filterCategoryNoResult": "カテゴリが見つかりません",
+    "sortOption": {
+      "newest": "新しい順",
+      "oldest": "古い順",
+      "nameAsc": "名前 A から Z",
+      "nameDesc": "名前 Z から A"
+    },
+    "resetFilters": "フィルターをリセット",
+    "removeFilter": "フィルター {name} を削除",
+    "sectionLive": "開催中",
+    "sectionUpcoming": "開催予定",
+    "sectionFinished": "終了",
+    "seeAllUpcoming": "開催予定をすべて見る",
+    "teamsCount": "{count, plural, other {# チーム}}"
   },
   "newsPage": {
     "title": "ニュース",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "この条件に一致する試合はありません。代わりに最新の試合を表示しています。",
     "previous": "前へ",
     "next": "次へ",
-    "pageOf": "{total}ページ中{page}ページ目"
+    "pageOf": "{total}ページ中{page}ページ目",
+    "filterCategorySearch": "カテゴリを検索",
+    "filterCategoryNoResult": "カテゴリが見つかりません",
+    "resetFilters": "フィルターをリセット",
+    "removeFilter": "フィルター {name} を削除",
+    "sortOption": {
+      "newest": "新しい順",
+      "oldest": "古い順",
+      "tournamentAsc": "大会名 A から Z",
+      "tournamentDesc": "大会名 Z から A"
+    }
   },
   "helpAddTournament": {
     "title": "大会を追加する",
@@ -8829,7 +8858,13 @@
     "copyError": "画像をコピーできませんでした。代わりにダウンロードしてください。",
     "exporting": "生成中",
     "exportError": "画像を生成できませんでした。もう一度お試しください。",
-    "descriptionGames": "PNG画像（幅 {width} px）、共有の準備完了。全ゲームまたは1ゲームを選択してください。"
+    "descriptionGames": "PNG画像（幅 {width} px）、共有の準備完了。全ゲームまたは1ゲームを選択してください。",
+    "design": "デザイン",
+    "designClassic": "クラシック",
+    "designBigPicture": "Big picture",
+    "win": "勝利",
+    "loss": "敗北",
+    "firstKills": "ファーストキル"
   },
   "share": {
     "button": "共有",

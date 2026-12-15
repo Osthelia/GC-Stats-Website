@@ -1789,7 +1789,6 @@
     "streams": "Siaran",
     "vods": "VOD",
     "povs": "POV",
-    "povOf": "POV {name}",
     "allMaps": "Semua Peta",
     "vs": "vs",
     "mvp": "MVP",
@@ -8069,7 +8068,27 @@
     "noResults": "Tidak ada turnamen yang cocok dengan filter ini.",
     "previous": "Sebelumnya",
     "next": "Berikutnya",
-    "pageOf": "Halaman {page} dari {total}"
+    "pageOf": "Halaman {page} dari {total}",
+    "filterStatusLabel": "Status",
+    "filterAllStatuses": "Semua status",
+    "statusLive": "Langsung",
+    "statusUpcoming": "Akan datang",
+    "statusFinished": "Selesai",
+    "filterCategorySearch": "Cari kategori",
+    "filterCategoryNoResult": "Kategori tidak ditemukan",
+    "sortOption": {
+      "newest": "Terbaru dulu",
+      "oldest": "Terlama dulu",
+      "nameAsc": "Nama A sampai Z",
+      "nameDesc": "Nama Z sampai A"
+    },
+    "resetFilters": "Atur ulang filter",
+    "removeFilter": "Hapus filter {name}",
+    "sectionLive": "Sedang berlangsung",
+    "sectionUpcoming": "Akan datang",
+    "sectionFinished": "Selesai",
+    "seeAllUpcoming": "Lihat semua yang akan datang",
+    "teamsCount": "{count, plural, other {# tim}}"
   },
   "newsPage": {
     "title": "Berita",
@@ -8115,7 +8134,17 @@
     "fallbackNotice": "Tidak ada pertandingan yang cocok dengan filter ini, menampilkan pertandingan terbaru sebagai gantinya.",
     "previous": "Sebelumnya",
     "next": "Berikutnya",
-    "pageOf": "Halaman {page} dari {total}"
+    "pageOf": "Halaman {page} dari {total}",
+    "filterCategorySearch": "Cari kategori",
+    "filterCategoryNoResult": "Kategori tidak ditemukan",
+    "resetFilters": "Atur ulang filter",
+    "removeFilter": "Hapus filter {name}",
+    "sortOption": {
+      "newest": "Terbaru dulu",
+      "oldest": "Terlama dulu",
+      "tournamentAsc": "Turnamen A sampai Z",
+      "tournamentDesc": "Turnamen Z sampai A"
+    }
   },
   "helpAddTournament": {
     "title": "Tambah Turnamen",
@@ -8825,7 +8854,13 @@
     "copyError": "Gambar tidak dapat disalin. Unduh saja.",
     "exporting": "Membuat",
     "exportError": "Gambar tidak dapat dibuat. Coba lagi.",
-    "descriptionGames": "Gambar PNG selebar {width} px, siap dibagikan. Pilih semua game atau satu game saja."
+    "descriptionGames": "Gambar PNG selebar {width} px, siap dibagikan. Pilih semua game atau satu game saja.",
+    "design": "Desain",
+    "designClassic": "Klasik",
+    "designBigPicture": "Big picture",
+    "win": "Menang",
+    "loss": "Kalah",
+    "firstKills": "First kill"
   },
   "share": {
     "button": "Bagikan",
