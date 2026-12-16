@@ -5940,7 +5940,8 @@
       "unknownHint": "结束日期未知，不知道时请留空。"
     },
     "personPicker": {
-      "notInGame": "尚未加入 {game}"
+      "notInGame": "尚未加入 {game}",
+      "puuidLinked": "已关联 PUUID ({clients})"
     },
     "rosterSource": {
       "placeholder": "公告链接",

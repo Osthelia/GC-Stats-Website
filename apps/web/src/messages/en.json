@@ -5952,7 +5952,8 @@
       "unknownHint": "End date unknown, leave empty if you don't know it."
     },
     "personPicker": {
-      "notInGame": "Not in {game} yet"
+      "notInGame": "Not in {game} yet",
+      "puuidLinked": "PUUID linked ({clients})"
     },
     "rosterSource": {
       "placeholder": "Announcement link",

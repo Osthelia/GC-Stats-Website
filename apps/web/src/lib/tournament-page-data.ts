@@ -357,15 +357,13 @@ export async function getTournamentMatches(
     .leftJoin(entrantB(game), eq(entrantB(game).id, matches.entrantBId))
     .leftJoin(teamB(game), eq(teamB(game).id, entrantB(game).teamId))
     .where(and(...conditions))
-    // Overview panel (`liveFirst`): live first, then latest. Matches tab: default is the closest to now (past or future), "oldest" is the farthest.
+    // Overview panel (`liveFirst`): live first, then latest. Matches tab: newest date first by default, "oldest" reverses it, undated matches last.
     .orderBy(
       ...(opts.liveFirst
         ? [sql`case when ${matches.status} = 'live' then 0 else 1 end`, desc(matches.scheduledAt)]
         : [
             ...(opts.filters?.status === "upcoming" ? [sql`case when ${matches.status} = 'live' then 0 else 1 end`] : []),
-            opts.filters?.sort === "oldest"
-              ? sql`abs(extract(epoch from (${matches.scheduledAt} - now()))) desc nulls last`
-              : sql`abs(extract(epoch from (${matches.scheduledAt} - now()))) asc nulls last`,
+            opts.filters?.sort === "oldest" ? sql`${matches.scheduledAt} asc nulls last` : sql`${matches.scheduledAt} desc nulls last`,
           ]),
       opts.filters?.sort === "oldest" ? asc(matches.id) : desc(matches.id),
     );

@@ -19,7 +19,7 @@ import { scoreMatch } from "@/lib/search";
 import { ghostScopeClause, type GhostScope } from "@/lib/ghost-visibility";
 import type { GameSlug } from "@gc-stats/db/game";
 
-export type PersonPickerResult = { id: number; handle: string; countryCode: string | null; secondaryCountryCode: string | null; inGame?: boolean };
+export type PersonPickerResult = { id: number; handle: string; countryCode: string | null; secondaryCountryCode: string | null; inGame?: boolean; puuidClients?: ("public" | "esports")[] };
 
 /** Where a search looks: the people of the game, or every person (the ones outside the game are flagged `inGame: false`). */
 export type PersonSearchScope = "game" | "all";

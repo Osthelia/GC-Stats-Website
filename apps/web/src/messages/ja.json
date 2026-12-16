@@ -5940,7 +5940,8 @@
       "unknownHint": "終了日は不明です。わからない場合は空欄のままにしてください。"
     },
     "personPicker": {
-      "notInGame": "{game}にはまだありません"
+      "notInGame": "{game}にはまだありません",
+      "puuidLinked": "PUUID紐付け済み ({clients})"
     },
     "rosterSource": {
       "placeholder": "発表のリンク",

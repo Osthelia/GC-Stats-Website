@@ -74,7 +74,13 @@ export function PersonPicker({
         return rows.map((r) => ({
           value: String(r.id),
           label: r.handle,
-          description: r.inGame === false ? `#${r.id} · ${t("notInGame", { game: GAME_INFO[game].shortName })}` : `#${r.id}`,
+          description: [
+            `#${r.id}`,
+            r.inGame === false && t("notInGame", { game: GAME_INFO[game].shortName }),
+            !!r.puuidClients?.length && t("puuidLinked", { clients: r.puuidClients.join(", ") }),
+          ]
+            .filter(Boolean)
+            .join(" · "),
           keywords: [String(r.id)],
           icon: <CountryFlag code={r.countryCode} secondaryCode={r.secondaryCountryCode} className="h-3 w-4" />,
         }));

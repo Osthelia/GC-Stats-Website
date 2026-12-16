@@ -5940,7 +5940,8 @@
       "unknownHint": "ไม่ทราบวันที่สิ้นสุด ปล่อยว่างไว้หากไม่ทราบ"
     },
     "personPicker": {
-      "notInGame": "ยังไม่อยู่ใน {game}"
+      "notInGame": "ยังไม่อยู่ใน {game}",
+      "puuidLinked": "เชื่อมโยง PUUID แล้ว ({clients})"
     },
     "rosterSource": {
       "placeholder": "ลิงก์ประกาศ",

@@ -5940,7 +5940,8 @@
       "unknownHint": "Chưa rõ ngày kết thúc, để trống nếu bạn không biết."
     },
     "personPicker": {
-      "notInGame": "Chưa có trong {game}"
+      "notInGame": "Chưa có trong {game}",
+      "puuidLinked": "Đã liên kết PUUID ({clients})"
     },
     "rosterSource": {
       "placeholder": "Liên kết thông báo",

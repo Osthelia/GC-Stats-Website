@@ -5940,7 +5940,8 @@
       "unknownHint": "تاريخ الانتهاء غير معروف، اتركه فارغًا إذا كنت لا تعرفه."
     },
     "personPicker": {
-      "notInGame": "ليس في {game} بعد"
+      "notInGame": "ليس في {game} بعد",
+      "puuidLinked": "PUUID مرتبط ({clients})"
     },
     "rosterSource": {
       "placeholder": "رابط الإعلان",

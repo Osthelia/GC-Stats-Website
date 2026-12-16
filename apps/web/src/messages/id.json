@@ -5940,7 +5940,8 @@
       "unknownHint": "Tanggal berakhir tidak diketahui, biarkan kosong jika Anda tidak tahu."
     },
     "personPicker": {
-      "notInGame": "Belum ada di {game}"
+      "notInGame": "Belum ada di {game}",
+      "puuidLinked": "PUUID tertaut ({clients})"
     },
     "rosterSource": {
       "placeholder": "Tautan pengumuman",

@@ -5940,7 +5940,8 @@
       "unknownHint": "Hindi alam ang petsa ng pagtatapos, iwanang walang laman kung hindi mo alam."
     },
     "personPicker": {
-      "notInGame": "Wala pa sa {game}"
+      "notInGame": "Wala pa sa {game}",
+      "puuidLinked": "May naka-link na PUUID ({clients})"
     },
     "rosterSource": {
       "placeholder": "Link ng anunsyo",

@@ -11,9 +11,9 @@
 
 "use server";
 
-import { and, asc, eq, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { PERMISSIONS, gameTables, valorantTablesOf } from "@gc-stats/db";
+import { PERMISSIONS, gameTables, valorantTablesOf, valPersonEsportsAccounts } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
 import { logActivity } from "@/lib/activity-log";
 import { searchPeopleQuery, type PersonPickerResult } from "@/lib/person-search";
@@ -48,7 +48,7 @@ export async function listGhostTeams(game: GameSlug): Promise<{ id: number; name
 
 /** Riot puuid mapping on a map fetch: ghost people are only offered on a ghost tournament's match. */
 export async function searchPeopleForMapFetch(game: GameSlug, mapId: number, query: string): Promise<PersonPickerResult[]> {
-  const { tournaments, stages, stageContainers, matches } = gameTables(game);
+  const { tournaments, stages, stageContainers, matches, people } = gameTables(game);
   const { maps } = valorantTablesOf(game);
   await requireTournamentsActor(game);
   const [row] = await db
@@ -60,7 +60,21 @@ export async function searchPeopleForMapFetch(game: GameSlug, mapId: number, que
     .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
     .where(eq(maps.id, mapId))
     .limit(1);
-  return searchPeopleQuery(game, query, undefined, undefined, row?.isGhost ? "include" : "exclude");
+  const results = await searchPeopleQuery(game, query, undefined, undefined, row?.isGhost ? "include" : "exclude");
+  if (results.length === 0) return results;
+
+  // Flags the people already holding a puuid, so the admin sees it before linking another one.
+  const ids = results.map((r) => r.id);
+  const [liveRows, esportsRows] = await Promise.all([
+    db.select({ id: people.id, puuid: people.valId }).from(people).where(inArray(people.id, ids)),
+    db.select({ id: valPersonEsportsAccounts.personId }).from(valPersonEsportsAccounts).where(inArray(valPersonEsportsAccounts.personId, ids)),
+  ]);
+  const live = new Set(liveRows.filter((r) => r.puuid).map((r) => r.id));
+  const esports = new Set(esportsRows.map((r) => r.id));
+  return results.map((r) => ({
+    ...r,
+    puuidClients: [...(live.has(r.id) ? (["public"] as const) : []), ...(esports.has(r.id) ? (["esports"] as const) : [])],
+  }));
 }
 
 /** Names of the uncovered tournaments, to pick one for a new match. */

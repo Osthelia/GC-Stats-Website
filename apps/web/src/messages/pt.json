@@ -5940,7 +5940,8 @@
       "unknownHint": "Data de fim desconhecida, deixe vazio se não souber."
     },
     "personPicker": {
-      "notInGame": "Ainda não está em {game}"
+      "notInGame": "Ainda não está em {game}",
+      "puuidLinked": "PUUID vinculado ({clients})"
     },
     "rosterSource": {
       "placeholder": "Link do anúncio",

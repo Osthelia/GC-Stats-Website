@@ -5940,7 +5940,8 @@
       "unknownHint": "Bitiş tarihi bilinmiyor, bilmiyorsan boş bırak."
     },
     "personPicker": {
-      "notInGame": "Henüz {game} içinde değil"
+      "notInGame": "Henüz {game} içinde değil",
+      "puuidLinked": "PUUID bağlı ({clients})"
     },
     "rosterSource": {
       "placeholder": "Duyuru bağlantısı",
