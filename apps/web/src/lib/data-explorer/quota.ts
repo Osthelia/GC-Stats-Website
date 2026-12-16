@@ -30,6 +30,8 @@ export type Claim = {
   credentials: ModelCredentials;
   /** Set when an organization pays. */
   organization?: { id: number; counter: OrgCounter; day: string };
+  /** The month charged when no organization pays, kept so that a refund hits the same row. */
+  period?: { year: number; month: number };
 };
 
 export function platformCredentials(): ModelCredentials | null {
@@ -60,8 +62,7 @@ const orgColumn = { platform: "platformRequestsCount", orgKey: "orgKeyRequestsCo
 const monthRows = (userId: string, { year, month }: ReturnType<typeof currentMonth>) =>
   and(eq(dataExplorerUsages.userId, userId), eq(dataExplorerUsages.year, year), eq(dataExplorerUsages.month, month));
 
-async function add(tx: Tx, userId: string, source: keyof typeof column): Promise<void> {
-  const period = currentMonth();
+async function add(tx: Tx, userId: string, source: keyof typeof column, period: ReturnType<typeof currentMonth>): Promise<void> {
   const key = column[source];
   const [row] = await tx.select({ id: dataExplorerUsages.id }).from(dataExplorerUsages).where(monthRows(userId, period)).limit(1);
   if (row) await tx.update(dataExplorerUsages).set({ [key]: sql`${dataExplorerUsages[key]} + 1` }).where(eq(dataExplorerUsages.id, row.id));
@@ -177,11 +178,15 @@ export async function claimQuestion(userId: string, payer: ExplorerPayer, choice
   }
   if (!key && (await isBudgetSpent())) return "budget";
   return db.transaction(async (tx) => {
-    // One claim at a time: the budgets are shared and the volume is low.
-    await tx.execute(sql`select pg_advisory_xact_lock(hashtext('data-explorer-quota'))`);
+    // The platform budget is shared, so its claims go one at a time. A key only depends on its own payer's usage.
+    const lock = key ? `data-explorer-quota:${payer}:${userId}` : "data-explorer-quota";
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${lock}))`);
     const claim = org ? await orgClaim(tx, userId, org, key) : await personalClaim(tx, userId, key);
     if (claim?.organization) await addToOrg(tx, userId, claim.organization);
-    else if (claim) await add(tx, userId, claim.source === "personal" ? "personal" : "platform");
+    else if (claim) {
+      claim.period = currentMonth();
+      await add(tx, userId, claim.source === "personal" ? "personal" : "platform", claim.period);
+    }
     return claim;
   });
 }
@@ -201,7 +206,7 @@ export async function refundQuestion(userId: string, claim: Claim): Promise<void
   await db
     .update(dataExplorerUsages)
     .set({ [key]: sql`greatest(${dataExplorerUsages[key]} - 1, 0)` })
-    .where(monthRows(userId, currentMonth()));
+    .where(monthRows(userId, claim.period ?? currentMonth()));
 }
 
 /** What one organization still offers to one member. `keyRemaining` is null when unlimited. */

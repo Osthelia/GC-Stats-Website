@@ -27,7 +27,7 @@ function toSafeImageSrc(src: string | null | undefined): string | null {
   }
 }
 
-/** Every logo needs a fallback (CLAUDE.md): the org's own initial when a name is known, a generic building icon otherwise (e.g. no organization selected yet in the header switcher). Shared by OrgSwitcher and the /dashboard org picker. */
+/** Every logo needs a fallback: the org's own initial when a name is known, a generic building icon otherwise (e.g. no organization selected yet in the header switcher). Shared by OrgSwitcher and the /dashboard org picker. */
 export function OrgLogoTile({
   name,
   logoUrl,

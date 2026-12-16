@@ -10,7 +10,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Generic styled single-choice dropdown for the public site — CLAUDE.md forbids the native `<select>` for closed lists. */
+/** Generic styled single-choice dropdown for the public site (never the native `<select>` for closed lists). */
 export function PublicSelect({
   value,
   onChange,

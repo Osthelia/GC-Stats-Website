@@ -75,7 +75,7 @@ function SideRow({
  * BracketMatchNode (same fixed geometry, same handle layout) but the whole
  * card is a link into the admin match page, and it uses admin (shadcn)
  * tokens instead of the public site's CSS variables. Kept as a separate
- * component per CLAUDE.md's admin/public split (see bracket-viewer-canvas.tsx).
+ * component per the admin/public split (see bracket-viewer-canvas.tsx).
  */
 export function BracketViewerMatchNode({ data }: NodeProps & { data: BracketViewerMatchNodeData }) {
   const live = data.status === "live";

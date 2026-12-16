@@ -14,7 +14,7 @@ import { countryList, countryName, countryFlagClass } from "@/lib/countries";
 import type { AppLocale } from "@/i18n/routing";
 
 /**
- * Public-site custom country picker — CLAUDE.md forbids the native
+ * Public-site custom country picker, the native
  * `<select>` for closed choices. Kept separate from
  * components/admin/country-select.tsx per the admin/public component split
  * (different visual language), but reuses the same country data source.

@@ -20,7 +20,7 @@ import type { PublicStage } from "@/lib/tournament-bracket-data";
 /**
  * Admin equivalent of the public site's TournamentOverview, for
  * `/admin/tournaments/{id}/bracket` — same stage-tab + bracket-canvas
- * structure. Kept separate from the public component per CLAUDE.md's
+ * structure. Kept separate from the public component per the
  * admin/public split.
  *
  * Group containers (Swiss, round-robin) never render in the bracket canvas

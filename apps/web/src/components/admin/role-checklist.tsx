@@ -18,7 +18,7 @@ export type RoleChecklistSelection = { isOwner: boolean; roleIds: number[] };
  * grant can hold several roles at once, permissions = union). Generic UI
  * primitive, shared by admin's OrganizationDashboardAccessPanel and
  * /dashboard's OrgAccessPanel (same exception as PersonPicker/CountrySelect
- * — CLAUDE.md only forbids sharing business components between admin and
+ * — the rule is to avoid sharing business components between admin and
  * dashboard, not neutral pickers/inputs like this one).
  */
 export function RoleChecklist({

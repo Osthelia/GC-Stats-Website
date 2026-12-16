@@ -70,7 +70,11 @@ export async function askQuestion(input: unknown, payer: unknown, key: unknown):
       answer = await callModel(claim.credentials, buildSystemPrompt(schema, new Date().toISOString().slice(0, 10)), question);
       await remember("ok");
     } catch (error) {
-      if (!(error instanceof ModelError)) throw error;
+      if (!(error instanceof ModelError)) {
+        // Anything else (prompt building, network failure) means no answer was given: the question is given back.
+        await refundQuestion(access.userId, claim).catch((refundError) => console.warn("[data-explorer] refund failed: %o", refundError));
+        throw error;
+      }
       if (!error.reached) await refundQuestion(access.userId, claim);
       const requestId = await fail(error, { provider: claim.credentials.provider });
       if (claim.source === "platform") {

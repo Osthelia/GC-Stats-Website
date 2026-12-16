@@ -12,7 +12,7 @@ import { FilterBarMobileToggle } from "@/components/filters/filter-bar-mobile-to
 /**
  * Shared card wrapper for a page's filter controls (tournaments/matches
  * listings) — groups the filter rows visually instead of leaving pills
- * floating loose in the page, per CLAUDE.md reusable-components rule.
+ * floating loose in the page.
  */
 export function FilterBar({ children, mobileToggle }: { children: ReactNode; mobileToggle?: { label: string; activeCount: number } }) {
   if (mobileToggle) {

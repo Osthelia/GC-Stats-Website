@@ -37,7 +37,7 @@ export type ForumThreadSummary = {
   messageCount: number;
 };
 
-const visibleMessage = () => and(isNull(forumMessages.hiddenAt), isNull(forumMessages.deletedAt));
+export const visibleMessage = () => and(isNull(forumMessages.hiddenAt), isNull(forumMessages.deletedAt));
 
 /** General threads of a game. Those posted before the forum was split carry no game: they are Valorant's. */
 const generalThreads = (game: GameSlug) =>

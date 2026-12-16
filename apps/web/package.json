@@ -40,7 +40,7 @@
     "@gc-stats/map-stats-engine": "*",
     "@gc-stats/storage": "*",
     "@osthelia/bracket-engine": "*",
-    "@osthelia/dashboard-ui": "*",
+    "@osthelia/dashboard-ui": "^1.0.0",
     "@sentry/nextjs": "^11.20.0",
     "@simplewebauthn/browser": "^9.0.1",
     "@simplewebauthn/server": "^9.0.2",

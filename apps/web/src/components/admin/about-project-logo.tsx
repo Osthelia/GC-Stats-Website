@@ -11,7 +11,7 @@
 import { ImageOff } from "lucide-react";
 import { useImageWithRetry } from "@/lib/use-image-with-retry";
 
-/** Every logo needs a fallback (CLAUDE.md) — falls back to a neutral icon tile if `src` is missing or fails to load. */
+/** Every logo needs a fallback — falls back to a neutral icon tile if `src` is missing or fails to load. */
 export function AboutProjectLogo({ src, alt }: { src: string | null; alt: string }) {
   const { imgRef, attemptSrc, failed, handleError } = useImageWithRetry(src);
 

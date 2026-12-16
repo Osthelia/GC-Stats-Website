@@ -31,7 +31,7 @@ const EDGE_TYPES = { bracketViewerElbow: BracketViewerElbowEdge };
  * file's shared-use docstring, so both draw the exact same shape) but every
  * match node links into the admin match page instead of being purely
  * decorative. Kept as a separate component from the public canvas per
- * CLAUDE.md's admin/public split, even though the geometry is identical.
+ * the admin/public split, even though the geometry is identical.
  *
  * Same cross-lane-hidden-until-hover behavior as the public canvas (see
  * that file's docstring) — only same-lane links show by default, hovering a

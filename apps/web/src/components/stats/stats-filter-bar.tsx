@@ -23,7 +23,7 @@ export type StatsFilterState = {
  * Server-rendered filter bar for a stats table page — period pills + single-select
  * agent/map dropdowns (`ListFilterDropdown`, the site's one list-filter pattern,
  * reused instead of building a multi-select checklist like V1's) + a native date
- * range (CLAUDE.md's datetime exception to "no native controls").
+ * range (the datetime exception to "no native controls").
  */
 export function StatsFilterBar({
   basePath,

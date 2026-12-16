@@ -34,7 +34,7 @@ function overallStatus(items: AdminChangeRequestItem[]): ChangeRequestStatus {
 
 /**
  * Client-driven review UI — each item resolves independently (no full page
- * reload per accept/reject, per CLAUDE.md/SUIVI.MD's explicit ask for this
+ * reload per accept/reject, per SUIVI.MD's explicit ask for this
  * page), with local state tracking status so the header badge and the
  * bulk-action buttons stay in sync without a router.refresh().
  */

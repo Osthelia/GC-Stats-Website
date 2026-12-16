@@ -24,7 +24,7 @@ const PODIUM_ACCENT: Record<number, { badge: string; row: string }> = {
  * A stage's resolved final placements (place / points / cash prize),
  * sourced from `stage_qualifications` rules the bracket editor determined —
  * design ported from V1's `leaderboard.blade.php` (podium-accented top 3,
- * plain list for the rest), minus the "—" placeholder CLAUDE.md forbids.
+ * plain list for the rest), minus the "—" placeholder.
  */
 export async function TournamentFinalStandings({ rows, pointsHref = null }: { rows: PublicFinalStandingRow[]; pointsHref?: string | null }) {
   if (rows.length === 0) return null;

@@ -16,7 +16,7 @@ export function hasCountryFlag(code: string | null | undefined): boolean {
 /**
  * flag-icons sprite(s) for a country — public-site counterpart of
  * components/admin/country-flag.tsx, kept separate per the admin/public
- * component split (CLAUDE.md). Dual nationality renders as two flags side
+ * component split. Dual nationality renders as two flags side
  * by side (a diagonal single-swatch fusion was tried first but read as a
  * rendering glitch, not a flag). No country (or a code that doesn't resolve
  * to a real flag, e.g. "international") renders nothing — no globe

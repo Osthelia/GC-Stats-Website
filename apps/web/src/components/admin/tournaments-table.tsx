@@ -32,7 +32,7 @@ import { formatTournamentDates } from "@/lib/tournament-dates";
 import type { AdminTournamentRow, SortDirection } from "@/lib/admin-tournaments";
 import { useGame } from "@/lib/use-game";
 
-/** Every logo needs a fallback (CLAUDE.md): the default tournament icon of the game, never a broken image. */
+/** Every logo needs a fallback: the default tournament icon of the game, never a broken image. */
 function TournamentLogo({ src, name }: { src: string | null; name: string }) {
   const game = useGame();
   const [failed, setFailed] = useState(false);

@@ -16,6 +16,8 @@ import { SidebarProvider, SidebarInset } from "@osthelia/dashboard-ui/components
 import { ThemeProvider } from "@osthelia/dashboard-ui/components/theme-provider";
 import { themeInitScript } from "@osthelia/dashboard-ui/lib/theme";
 import { densityInitScript } from "@osthelia/dashboard-ui/lib/density";
+import { UiLabelsProvider } from "@osthelia/dashboard-ui/components/ui-labels-provider";
+import { uiLabels } from "@osthelia/dashboard-ui/lib/labels";
 import { AdminSettingsProvider } from "@/components/admin/admin-settings-provider";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
@@ -64,29 +66,31 @@ export default async function DashboardLayout({ children, params }: { children: 
 
   return (
     <NextIntlClientProvider>
-      <ThemeProvider>
-        <AdminSettingsProvider>
-          <script dangerouslySetInnerHTML={{ __html: themeInitScript + densityInitScript }} />
-          <div className="ui-root min-h-svh bg-background text-foreground">
-            <SidebarProvider>
-              <DashboardRefreshOnFocus />
-              <DashboardSidebar organizations={organizations} isAuthorAdmin={access.isAuthorAdmin} />
-              <SidebarInset className="bg-transparent">
-                <DashboardHeader
-                  organizations={switcherOrganizations}
-                  isAuthor={access.isAuthor}
-                  hasApiKey={access.hasApiKey}
-                  hasDiscord={access.hasDiscord}
-                  isAuthorAdmin={access.isAuthorAdmin}
-                  isAdmin={isAdmin}
-                  games={publicGames()}
-                />
-                <div className="flex flex-1 flex-col gap-6 p-4 pt-2 md:p-6 md:pt-2">{children}</div>
-              </SidebarInset>
-            </SidebarProvider>
-          </div>
-        </AdminSettingsProvider>
-      </ThemeProvider>
+      <UiLabelsProvider labels={uiLabels[locale as AppLocale]}>
+        <ThemeProvider>
+          <AdminSettingsProvider>
+            <script dangerouslySetInnerHTML={{ __html: themeInitScript + densityInitScript }} />
+            <div className="dui-root min-h-svh bg-background text-foreground">
+              <SidebarProvider>
+                <DashboardRefreshOnFocus />
+                <DashboardSidebar organizations={organizations} isAuthorAdmin={access.isAuthorAdmin} />
+                <SidebarInset className="bg-transparent">
+                  <DashboardHeader
+                    organizations={switcherOrganizations}
+                    isAuthor={access.isAuthor}
+                    hasApiKey={access.hasApiKey}
+                    hasDiscord={access.hasDiscord}
+                    isAuthorAdmin={access.isAuthorAdmin}
+                    isAdmin={isAdmin}
+                    games={publicGames()}
+                  />
+                  <div className="flex flex-1 flex-col gap-6 p-4 pt-2 md:p-6 md:pt-2">{children}</div>
+                </SidebarInset>
+              </SidebarProvider>
+            </div>
+          </AdminSettingsProvider>
+        </ThemeProvider>
+      </UiLabelsProvider>
     </NextIntlClientProvider>
   );
 }

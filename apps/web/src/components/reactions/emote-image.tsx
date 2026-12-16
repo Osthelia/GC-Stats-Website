@@ -10,7 +10,7 @@
 
 import { useImageWithRetry } from "@/lib/use-image-with-retry";
 
-/** Every image needs a fallback (CLAUDE.md) — falls back to the emote's initial if the image is missing or fails to load. */
+/** Every image needs a fallback — falls back to the emote's initial if the image is missing or fails to load. */
 export function EmoteImage({ src, alt, className }: { src: string; alt: string; className: string }) {
   const { imgRef, attemptSrc, failed, handleError } = useImageWithRetry(src);
   if (failed) {

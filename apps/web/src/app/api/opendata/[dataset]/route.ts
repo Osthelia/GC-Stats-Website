@@ -9,11 +9,14 @@
  */
 
 import { handleOpenDataBrowse } from "@/lib/opendata/handler";
+import { publicGameGate } from "@/lib/api/game-gate";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request, { params }: { params: Promise<{ dataset: string }> }) {
   const { dataset } = await params;
   // Kept for the clients written before the other games: same as /api/valorant/opendata.
+  const hidden = publicGameGate("valorant");
+  if (hidden) return hidden;
   return handleOpenDataBrowse(request, "valorant", dataset);
 }

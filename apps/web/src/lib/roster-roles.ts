@@ -62,7 +62,7 @@ export function displayRosterRole(game: GameSlug, role: string): string {
 // member always reads as the neutral "inactive" group regardless of role,
 // same as V1. Colors are plain Tailwind palette entries (not the public
 // site's --brand-yellow etc.) since admin uses the shadcn design system,
-// not the public site's — see CLAUDE.md's admin/site component split.
+// not the public site's — see the admin/site component split.
 export type RosterRoleGroup = "igl" | "player" | "sub" | "manager" | "staff" | "inactive";
 
 const ROLE_GROUPS: Record<string, RosterRoleGroup> = {

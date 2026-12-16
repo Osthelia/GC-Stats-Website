@@ -50,7 +50,7 @@ function readAndClearCacheBust(logoId: string): number | null {
   }
 }
 
-/** Every logo needs a fallback (CLAUDE.md): a neutral tile when `src` is missing or fails to load. */
+/** Every logo needs a fallback: a neutral tile when `src` is missing or fails to load. */
 function LogoImage({ src, alt, className, logoId }: { src: string | null; alt: string; className?: string; logoId: string }) {
   const [failed, setFailed] = useState(false);
   const [bust] = useState(() => (logoId ? readAndClearCacheBust(logoId) : null));
