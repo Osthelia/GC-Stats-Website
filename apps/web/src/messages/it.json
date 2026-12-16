@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "Tutti i tornei",
     "matchesFilterOpponentLabel": "Avversario",
     "matchesFilterOpponentDefault": "Tutti gli avversari",
+    "matchesFilterOpponentSearch": "Cerca un avversario",
+    "matchesFilterOpponentNoResult": "Nessun avversario trovato",
     "matchesFilterResultLabel": "Risultato",
     "matchesFilterResultDefault": "Tutti i risultati",
     "matchesFilterResultWin": "Vittoria",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "Alias",
     "tabOverview": "Panoramica",
     "tabMatches": "Match",
     "tabTeamsHistory": "Storico dei team",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "Tutti i tornei",
     "matchesFilterOpponentLabel": "Avversario",
     "matchesFilterOpponentDefault": "Tutti gli avversari",
+    "matchesFilterOpponentSearch": "Cerca un avversario",
+    "matchesFilterOpponentNoResult": "Nessun avversario trovato",
     "matchesFilterResultLabel": "Risultato",
     "matchesFilterResultDefault": "Tutti i risultati",
     "matchesFilterResultWin": "Vittoria",

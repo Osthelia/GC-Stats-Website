@@ -29,6 +29,8 @@ export function MatchFiltersBar({
     tournamentDefault: string;
     opponentLabel: string;
     opponentDefault: string;
+    opponentSearch: string;
+    opponentNoResult: string;
     resultLabel: string;
     resultDefault: string;
     resultWin: string;
@@ -83,6 +85,7 @@ export function MatchFiltersBar({
           defaultHref={buildHref({ opponent: "" })}
           activeLabel={activeOpponent}
           options={opponentOptions}
+          search={{ placeholder: labels.opponentSearch, noResult: labels.opponentNoResult }}
         />
       )}
       <ListFilterDropdown

@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "Todos os torneios",
     "matchesFilterOpponentLabel": "Adversário",
     "matchesFilterOpponentDefault": "Todos os adversários",
+    "matchesFilterOpponentSearch": "Pesquisar um adversário",
+    "matchesFilterOpponentNoResult": "Nenhum adversário encontrado",
     "matchesFilterResultLabel": "Resultado",
     "matchesFilterResultDefault": "Todos os resultados",
     "matchesFilterResultWin": "Vitória",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "Apelidos",
     "tabOverview": "Visão geral",
     "tabMatches": "Partidas",
     "tabTeamsHistory": "Histórico de times",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "Todos os torneios",
     "matchesFilterOpponentLabel": "Adversário",
     "matchesFilterOpponentDefault": "Todos os adversários",
+    "matchesFilterOpponentSearch": "Pesquisar um adversário",
+    "matchesFilterOpponentNoResult": "Nenhum adversário encontrado",
     "matchesFilterResultLabel": "Resultado",
     "matchesFilterResultDefault": "Todos os resultados",
     "matchesFilterResultWin": "Vitória",

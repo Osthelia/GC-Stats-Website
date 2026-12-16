@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "كل البطولات",
     "matchesFilterOpponentLabel": "الخصم",
     "matchesFilterOpponentDefault": "كل الخصوم",
+    "matchesFilterOpponentSearch": "ابحث عن خصم",
+    "matchesFilterOpponentNoResult": "لم يتم العثور على خصم",
     "matchesFilterResultLabel": "النتيجة",
     "matchesFilterResultDefault": "كل النتائج",
     "matchesFilterResultWin": "فوز",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "الأسماء المستعارة",
     "tabOverview": "نظرة عامة",
     "tabMatches": "المباريات",
     "tabTeamsHistory": "سجل الفرق",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "كل البطولات",
     "matchesFilterOpponentLabel": "الخصم",
     "matchesFilterOpponentDefault": "كل الخصوم",
+    "matchesFilterOpponentSearch": "ابحث عن خصم",
+    "matchesFilterOpponentNoResult": "لم يتم العثور على خصم",
     "matchesFilterResultLabel": "النتيجة",
     "matchesFilterResultDefault": "كل النتائج",
     "matchesFilterResultWin": "فوز",

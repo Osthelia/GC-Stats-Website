@@ -169,6 +169,11 @@ export async function PlayerHeader({
               {(player.firstName || player.lastName) && (
                 <p className="text-[15px] font-medium text-neutral-400">{[player.firstName, player.lastName].filter(Boolean).join(" ")}</p>
               )}
+              {player.aliases.length > 0 && (
+                <p className="text-[13px] font-medium text-neutral-500">
+                  <span className="font-mono text-[10px] tracking-[0.12em] uppercase">{t("aliases")}</span> {player.aliases.join(", ")}
+                </p>
+              )}
             </div>
 
             {player.bio && <p className="max-w-[1100px] text-[14.5px] leading-relaxed text-neutral-400">{player.bio}</p>}

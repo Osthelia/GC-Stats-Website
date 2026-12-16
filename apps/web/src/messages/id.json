@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "Semua turnamen",
     "matchesFilterOpponentLabel": "Lawan",
     "matchesFilterOpponentDefault": "Semua lawan",
+    "matchesFilterOpponentSearch": "Cari lawan",
+    "matchesFilterOpponentNoResult": "Lawan tidak ditemukan",
     "matchesFilterResultLabel": "Hasil",
     "matchesFilterResultDefault": "Semua hasil",
     "matchesFilterResultWin": "Menang",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "Alias",
     "tabOverview": "Ikhtisar",
     "tabMatches": "Pertandingan",
     "tabTeamsHistory": "Riwayat tim",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "Semua turnamen",
     "matchesFilterOpponentLabel": "Lawan",
     "matchesFilterOpponentDefault": "Semua lawan",
+    "matchesFilterOpponentSearch": "Cari lawan",
+    "matchesFilterOpponentNoResult": "Lawan tidak ditemukan",
     "matchesFilterResultLabel": "Hasil",
     "matchesFilterResultDefault": "Semua hasil",
     "matchesFilterResultWin": "Menang",

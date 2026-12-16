@@ -35,6 +35,7 @@ export type PlayerPageInfo = {
   handle: string;
   firstName: string | null;
   lastName: string | null;
+  aliases: string[];
   countryCode: string | null;
   secondaryCountryCode: string | null;
   pronouns: number | null;
@@ -57,6 +58,7 @@ export const getPlayerPageInfo = cache(async (game: GameSlug, id: number): Promi
         handle: people.handle,
         firstName: people.firstName,
         lastName: people.lastName,
+        aliases: people.aliases,
         countryCode: people.countryCode,
         secondaryCountryCode: people.secondaryCountryCode,
         pronouns: people.pronouns,
@@ -79,6 +81,7 @@ export const getPlayerPageInfo = cache(async (game: GameSlug, id: number): Promi
     handle: row.handle,
     firstName: row.firstName,
     lastName: row.lastName,
+    aliases: Array.isArray(row.aliases) ? (row.aliases as string[]) : [],
     countryCode: row.countryCode,
     secondaryCountryCode: row.secondaryCountryCode,
     pronouns: row.pronouns,

@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "Todos los torneos",
     "matchesFilterOpponentLabel": "Rival",
     "matchesFilterOpponentDefault": "Todos los rivales",
+    "matchesFilterOpponentSearch": "Buscar un rival",
+    "matchesFilterOpponentNoResult": "Ningún rival encontrado",
     "matchesFilterResultLabel": "Resultado",
     "matchesFilterResultDefault": "Todos los resultados",
     "matchesFilterResultWin": "Victoria",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "Alias",
     "tabOverview": "Resumen",
     "tabMatches": "Partidos",
     "tabTeamsHistory": "Historial de equipos",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "Todos los torneos",
     "matchesFilterOpponentLabel": "Rival",
     "matchesFilterOpponentDefault": "Todos los rivales",
+    "matchesFilterOpponentSearch": "Buscar un rival",
+    "matchesFilterOpponentNoResult": "Ningún rival encontrado",
     "matchesFilterResultLabel": "Resultado",
     "matchesFilterResultDefault": "Todos los resultados",
     "matchesFilterResultWin": "Victoria",

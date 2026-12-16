@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "Lahat ng torneo",
     "matchesFilterOpponentLabel": "Kalaban",
     "matchesFilterOpponentDefault": "Lahat ng kalaban",
+    "matchesFilterOpponentSearch": "Maghanap ng kalaban",
+    "matchesFilterOpponentNoResult": "Walang nahanap na kalaban",
     "matchesFilterResultLabel": "Resulta",
     "matchesFilterResultDefault": "Lahat ng resulta",
     "matchesFilterResultWin": "Panalo",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "Mga alias",
     "tabOverview": "Pangkalahatang-ideya",
     "tabMatches": "Mga Laban",
     "tabTeamsHistory": "Kasaysayan ng mga team",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "Lahat ng torneo",
     "matchesFilterOpponentLabel": "Kalaban",
     "matchesFilterOpponentDefault": "Lahat ng kalaban",
+    "matchesFilterOpponentSearch": "Maghanap ng kalaban",
+    "matchesFilterOpponentNoResult": "Walang nahanap na kalaban",
     "matchesFilterResultLabel": "Resulta",
     "matchesFilterResultDefault": "Lahat ng resulta",
     "matchesFilterResultWin": "Panalo",

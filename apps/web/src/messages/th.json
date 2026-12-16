@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "ทุกทัวร์นาเมนต์",
     "matchesFilterOpponentLabel": "คู่แข่ง",
     "matchesFilterOpponentDefault": "คู่แข่งทั้งหมด",
+    "matchesFilterOpponentSearch": "ค้นหาคู่แข่ง",
+    "matchesFilterOpponentNoResult": "ไม่พบคู่แข่ง",
     "matchesFilterResultLabel": "ผลการแข่งขัน",
     "matchesFilterResultDefault": "ผลทั้งหมด",
     "matchesFilterResultWin": "ชนะ",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "นามแฝง",
     "tabOverview": "ภาพรวม",
     "tabMatches": "แมตช์",
     "tabTeamsHistory": "ประวัติทีม",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "ทุกทัวร์นาเมนต์",
     "matchesFilterOpponentLabel": "คู่แข่ง",
     "matchesFilterOpponentDefault": "คู่แข่งทั้งหมด",
+    "matchesFilterOpponentSearch": "ค้นหาคู่แข่ง",
+    "matchesFilterOpponentNoResult": "ไม่พบคู่แข่ง",
     "matchesFilterResultLabel": "ผลการแข่งขัน",
     "matchesFilterResultDefault": "ผลทั้งหมด",
     "matchesFilterResultWin": "ชนะ",

@@ -8,6 +8,11 @@ describe("formatScore", () => {
     expect(formatScore(13, 9)).toBe("13 - 9");
     expect(formatScore(null, null)).toBe("0 - 0");
   });
+
+  it("shows a forfeit as FF and an empty slot as BYE", () => {
+    expect(formatScore(2, -1)).toBe("2 - FF");
+    expect(formatScore(0, -1, false, true)).toBe("0 - BYE");
+  });
 });
 
 describe("buildAlertFields", () => {

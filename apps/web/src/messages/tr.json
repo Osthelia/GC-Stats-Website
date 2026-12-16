@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "Tüm turnuvalar",
     "matchesFilterOpponentLabel": "Rakip",
     "matchesFilterOpponentDefault": "Tüm rakipler",
+    "matchesFilterOpponentSearch": "Rakip ara",
+    "matchesFilterOpponentNoResult": "Rakip bulunamadı",
     "matchesFilterResultLabel": "Sonuç",
     "matchesFilterResultDefault": "Tüm sonuçlar",
     "matchesFilterResultWin": "Galibiyet",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "Takma adlar",
     "tabOverview": "Genel bakış",
     "tabMatches": "Maçlar",
     "tabTeamsHistory": "Takım geçmişi",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "Tüm turnuvalar",
     "matchesFilterOpponentLabel": "Rakip",
     "matchesFilterOpponentDefault": "Tüm rakipler",
+    "matchesFilterOpponentSearch": "Rakip ara",
+    "matchesFilterOpponentNoResult": "Rakip bulunamadı",
     "matchesFilterResultLabel": "Sonuç",
     "matchesFilterResultDefault": "Tüm sonuçlar",
     "matchesFilterResultWin": "Galibiyet",

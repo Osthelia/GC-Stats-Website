@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "모든 대회",
     "matchesFilterOpponentLabel": "상대",
     "matchesFilterOpponentDefault": "모든 상대",
+    "matchesFilterOpponentSearch": "상대 검색",
+    "matchesFilterOpponentNoResult": "상대를 찾을 수 없습니다",
     "matchesFilterResultLabel": "결과",
     "matchesFilterResultDefault": "모든 결과",
     "matchesFilterResultWin": "승리",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "별칭",
     "tabOverview": "개요",
     "tabMatches": "경기",
     "tabTeamsHistory": "팀 이력",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "모든 대회",
     "matchesFilterOpponentLabel": "상대",
     "matchesFilterOpponentDefault": "모든 상대",
+    "matchesFilterOpponentSearch": "상대 검색",
+    "matchesFilterOpponentNoResult": "상대를 찾을 수 없습니다",
     "matchesFilterResultLabel": "결과",
     "matchesFilterResultDefault": "모든 결과",
     "matchesFilterResultWin": "승리",

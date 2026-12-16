@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "所有赛事",
     "matchesFilterOpponentLabel": "对手",
     "matchesFilterOpponentDefault": "所有对手",
+    "matchesFilterOpponentSearch": "搜索对手",
+    "matchesFilterOpponentNoResult": "未找到对手",
     "matchesFilterResultLabel": "结果",
     "matchesFilterResultDefault": "所有结果",
     "matchesFilterResultWin": "胜",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "别名",
     "tabOverview": "概览",
     "tabMatches": "比赛",
     "tabTeamsHistory": "战队历史",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "所有赛事",
     "matchesFilterOpponentLabel": "对手",
     "matchesFilterOpponentDefault": "所有对手",
+    "matchesFilterOpponentSearch": "搜索对手",
+    "matchesFilterOpponentNoResult": "未找到对手",
     "matchesFilterResultLabel": "结果",
     "matchesFilterResultDefault": "所有结果",
     "matchesFilterResultWin": "胜",

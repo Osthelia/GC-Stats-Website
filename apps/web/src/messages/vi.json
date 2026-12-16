@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "Tất cả giải đấu",
     "matchesFilterOpponentLabel": "Đối thủ",
     "matchesFilterOpponentDefault": "Tất cả đối thủ",
+    "matchesFilterOpponentSearch": "Tìm một đối thủ",
+    "matchesFilterOpponentNoResult": "Không tìm thấy đối thủ",
     "matchesFilterResultLabel": "Kết quả",
     "matchesFilterResultDefault": "Tất cả kết quả",
     "matchesFilterResultWin": "Thắng",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "Biệt danh",
     "tabOverview": "Tổng quan",
     "tabMatches": "Trận đấu",
     "tabTeamsHistory": "Lịch sử đội",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "Tất cả giải đấu",
     "matchesFilterOpponentLabel": "Đối thủ",
     "matchesFilterOpponentDefault": "Tất cả đối thủ",
+    "matchesFilterOpponentSearch": "Tìm một đối thủ",
+    "matchesFilterOpponentNoResult": "Không tìm thấy đối thủ",
     "matchesFilterResultLabel": "Kết quả",
     "matchesFilterResultDefault": "Tất cả kết quả",
     "matchesFilterResultWin": "Thắng",

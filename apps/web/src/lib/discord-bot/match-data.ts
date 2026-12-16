@@ -215,6 +215,8 @@ export async function loadMatchContexts(onlyMatchId?: number): Promise<MatchCont
         shortB: b?.shortName ?? b?.name ?? "TBD",
         scoreA: r.scoreA,
         scoreB: r.scoreB,
+        byeA: r.entrantAId === null,
+        byeB: r.entrantBId === null,
         bestOf: r.bestOf,
         tournamentName: r.tournamentName,
         stageName: r.stageName,

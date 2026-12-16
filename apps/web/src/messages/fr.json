@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "Tous les tournois",
     "matchesFilterOpponentLabel": "Adversaire",
     "matchesFilterOpponentDefault": "Tous les adversaires",
+    "matchesFilterOpponentSearch": "Rechercher un adversaire",
+    "matchesFilterOpponentNoResult": "Aucun adversaire trouvé",
     "matchesFilterResultLabel": "Résultat",
     "matchesFilterResultDefault": "Tous les résultats",
     "matchesFilterResultWin": "Victoire",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "Alias",
     "tabOverview": "Aperçu",
     "tabMatches": "Matchs",
     "tabTeamsHistory": "Historique équipes",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "Tous les tournois",
     "matchesFilterOpponentLabel": "Adversaire",
     "matchesFilterOpponentDefault": "Tous les adversaires",
+    "matchesFilterOpponentSearch": "Rechercher un adversaire",
+    "matchesFilterOpponentNoResult": "Aucun adversaire trouvé",
     "matchesFilterResultLabel": "Résultat",
     "matchesFilterResultDefault": "Tous les résultats",
     "matchesFilterResultWin": "Victoire",

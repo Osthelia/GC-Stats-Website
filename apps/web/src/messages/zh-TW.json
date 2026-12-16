@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "所有賽事",
     "matchesFilterOpponentLabel": "對手",
     "matchesFilterOpponentDefault": "所有對手",
+    "matchesFilterOpponentSearch": "搜尋對手",
+    "matchesFilterOpponentNoResult": "未找到對手",
     "matchesFilterResultLabel": "結果",
     "matchesFilterResultDefault": "所有結果",
     "matchesFilterResultWin": "勝",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "別名",
     "tabOverview": "概覽",
     "tabMatches": "比賽",
     "tabTeamsHistory": "戰隊歷史",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "所有賽事",
     "matchesFilterOpponentLabel": "對手",
     "matchesFilterOpponentDefault": "所有對手",
+    "matchesFilterOpponentSearch": "搜尋對手",
+    "matchesFilterOpponentNoResult": "未找到對手",
     "matchesFilterResultLabel": "結果",
     "matchesFilterResultDefault": "所有結果",
     "matchesFilterResultWin": "勝",

@@ -1452,6 +1452,8 @@
     "matchesFilterTournamentDefault": "すべてのトーナメント",
     "matchesFilterOpponentLabel": "対戦相手",
     "matchesFilterOpponentDefault": "すべての対戦相手",
+    "matchesFilterOpponentSearch": "対戦相手を検索",
+    "matchesFilterOpponentNoResult": "対戦相手が見つかりません",
     "matchesFilterResultLabel": "結果",
     "matchesFilterResultDefault": "すべての結果",
     "matchesFilterResultWin": "勝利",
@@ -1532,6 +1534,7 @@
     }
   },
   "playerPage": {
+    "aliases": "別名",
     "tabOverview": "概要",
     "tabMatches": "試合",
     "tabTeamsHistory": "所属チーム履歴",
@@ -1560,6 +1563,8 @@
     "matchesFilterTournamentDefault": "すべてのトーナメント",
     "matchesFilterOpponentLabel": "対戦相手",
     "matchesFilterOpponentDefault": "すべての対戦相手",
+    "matchesFilterOpponentSearch": "対戦相手を検索",
+    "matchesFilterOpponentNoResult": "対戦相手が見つかりません",
     "matchesFilterResultLabel": "結果",
     "matchesFilterResultDefault": "すべての結果",
     "matchesFilterResultWin": "勝利",
