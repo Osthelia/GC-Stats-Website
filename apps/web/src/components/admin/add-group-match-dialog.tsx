@@ -20,12 +20,13 @@ import { AdminField } from "@/components/admin/admin-field";
 import { EntrantSelect } from "@/components/admin/entrant-select";
 import { addGroupMatch, type AddGroupMatchFieldErrors } from "@/actions/admin-bracket-editor";
 import type { AdminContainerRow, AdminEntrantRow } from "@/lib/admin-tournament-detail";
+import { groupMatchEntrants } from "@/lib/group-match-entrants";
 import { useGame } from "@/lib/use-game";
 
 export function AddGroupMatchDialog({
   stageId,
   container,
-  entrants,
+  entrants: allEntrants,
   open,
   onOpenChange,
 }: {
@@ -36,6 +37,7 @@ export function AddGroupMatchDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   const game = useGame();
+  const groupEntrants = groupMatchEntrants(container, allEntrants);
   const t = useTranslations("admin.tournaments.stages");
   const tMatches = useTranslations("admin.tournaments.matches");
   const router = useRouter();
@@ -112,10 +114,10 @@ export function AddGroupMatchDialog({
         <DateTimeInput id="gm-scheduled-at" value={scheduledAt} onChange={setScheduledAt} aria-invalid={!!fieldErrors.scheduledAt} />
       </AdminField>
       <AdminField label={t("fieldMatchEntrantA")} htmlFor="gm-entrant-a" error={err("entrantAId")}>
-        <EntrantSelect id="gm-entrant-a" value={entrantAId} entrants={entrants} onChange={setEntrantAId} invalid={!!fieldErrors.entrantAId} />
+        <EntrantSelect id="gm-entrant-a" value={entrantAId} entrants={groupEntrants} onChange={setEntrantAId} invalid={!!fieldErrors.entrantAId} />
       </AdminField>
       <AdminField label={t("fieldMatchEntrantB")} htmlFor="gm-entrant-b" error={err("entrantBId")}>
-        <EntrantSelect id="gm-entrant-b" value={entrantBId} entrants={entrants} onChange={setEntrantBId} invalid={!!fieldErrors.entrantBId} />
+        <EntrantSelect id="gm-entrant-b" value={entrantBId} entrants={groupEntrants} onChange={setEntrantBId} invalid={!!fieldErrors.entrantBId} />
       </AdminField>
       {recordMismatch && <p className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning">{t("recordMismatchForceHint")}</p>}
     </AdminFormDialog>

@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "别名",
+    "age": "{age, plural, other {#岁}}",
+    "bornOn": "出生日期：{date}",
+    "happyBirthday": "生日快乐！",
     "tabOverview": "概览",
     "tabMatches": "比赛",
     "tabTeamsHistory": "战队历史",
@@ -2869,6 +2872,7 @@
         "fieldCountryPlaceholder": "搜索国家…",
         "fieldCountryClear": "（无）",
         "fieldPronouns": "代词",
+        "fieldBirthDate": "出生日期",
         "fieldPronounsNone": "（未指定）",
         "pronounFeminine": "她",
         "pronounMasculine": "他",
@@ -2907,6 +2911,8 @@
         "error": {
           "puuidInvalid": "{puuid} 不是有效的 PUUID（不含空格，最多 255 个字符）。",
           "puuidTaken": "{puuid} 已属于 {handle}。",
+          "birthDateFuture": "出生日期不能是将来的日期。",
+          "birthDateTooOld": "出生日期不能早于1900年。",
           "required": "此字段为必填项。",
           "tooLong": "此字段过长。",
           "invalid": "值无效。",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "条目已处理。",
         "actionError": "出现了错误。",
         "field": {
+          "birthDate": "出生日期",
           "roster": "战队变更（自动检测）",
           "membership_add": "新增名单记录",
           "membership_edit": "修改名单记录",
@@ -4476,7 +4483,19 @@
           "invalidStatus": "状态无效。",
           "noMatches": "未选择任何比赛。",
           "matchNotFound": "部分比赛在本赛事中不存在。"
-        }
+        },
+        "dateSectionTitle": "批量修改日期",
+        "dateSectionHint": "为某一轮次的所有比赛，或当前安排在某一天的所有比赛设置相同的日期和时间。可选择仅限某个容器。",
+        "fieldDateScope": "比赛筛选方式",
+        "dateScopeRound": "轮次",
+        "dateScopeCurrentDate": "当前日期",
+        "dateRoundPlaceholder": "选择轮次",
+        "roundOption": "第 {round} 轮",
+        "fieldCurrentDate": "当前日期",
+        "fieldNewDate": "新的日期和时间",
+        "dateSubmitButton": "修改日期",
+        "dateNoMatches": "没有符合该条件的比赛。",
+        "dateSuccess": "{count, plural, other {已更新 # 场比赛}}"
       },
       "editor": {
         "title": "对阵表编辑器",
@@ -8069,7 +8088,6 @@
     "filterAllCategories": "所有类别",
     "filterAllYears": "所有年份",
     "sortLabel": "排序方式",
-    "sortDate": "日期",
     "sortName": "名称",
     "live": "直播中",
     "noResults": "没有符合这些筛选条件的赛事。",
@@ -8135,8 +8153,6 @@
     "filterDateFrom": "开始日期",
     "filterDateTo": "结束日期",
     "sortLabel": "排序方式",
-    "sortDate": "日期",
-    "sortTournament": "赛事",
     "noResults": "没有符合这些筛选条件的比赛。",
     "fallbackNotice": "没有符合这些筛选条件的比赛，以下展示最近的比赛。",
     "previous": "上一页",
@@ -8224,7 +8240,8 @@
         "2": "他们"
       },
       "reason": "您为什么建议进行此项修改？",
-      "liquipediaSourced": "来自 Liquipedia"
+      "liquipediaSourced": "来自 Liquipedia",
+      "birthDate": "出生日期"
     },
     "addTag": "添加",
     "countryPlaceholder": "搜索国家…",
@@ -8388,7 +8405,10 @@
       "userLinkOtherPerson": "你的账户已绑定到另一位选手。如果两份资料是同一个人，请联系工作人员合并。",
       "sourceTooLong": "此链接过长（最多 500 个字符）。",
       "invalidSource": "此选项在此处不可用。",
-      "leftSourceRequiresLeft": "离队来源要求成员已标记为离队。"
+      "leftSourceRequiresLeft": "离队来源要求成员已标记为离队。",
+      "birthDateFuture": "出生日期不能是将来的日期。",
+      "birthDateTooOld": "出生日期不能早于1900年。",
+      "invalidDate": "日期无效。"
     },
     "discordIdHint": "Discord 用户 ID(开发者模式,右键点击个人资料,复制用户 ID)或服务器邀请链接。",
     "useLinkedDiscord": "使用我已关联的 Discord 账号"

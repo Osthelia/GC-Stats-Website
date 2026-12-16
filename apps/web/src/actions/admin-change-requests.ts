@@ -36,7 +36,7 @@ export type ResolveItemResult = { ok: true; status: ItemStatus; applyError: stri
 
 const TEAM_COLUMNS = ["name", "shortName", "countryCode", "secondaryCountryCode", "bio", "liquipediaLink", "liquipediaSourced", "isActive", "tags"] as const;
 // A person is a shared identity plus one profile per game, each part has its own table.
-const PERSON_IDENTITY_COLUMNS = ["handle", "firstName", "lastName", "countryCode", "secondaryCountryCode", "bio", "aliases", "pronouns"] as const;
+const PERSON_IDENTITY_COLUMNS = ["handle", "firstName", "lastName", "countryCode", "secondaryCountryCode", "bio", "aliases", "pronouns", "birthDate"] as const;
 const PERSON_PROFILE_COLUMNS = ["liquipediaLink", "liquipediaSourced", "isActive"] as const;
 
 /**

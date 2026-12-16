@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "別名",
+    "age": "{age, plural, other {#歳}}",
+    "bornOn": "生年月日：{date}",
+    "happyBirthday": "お誕生日おめでとう！",
     "tabOverview": "概要",
     "tabMatches": "試合",
     "tabTeamsHistory": "所属チーム履歴",
@@ -2869,6 +2872,7 @@
         "fieldCountryPlaceholder": "国を検索…",
         "fieldCountryClear": "（なし）",
         "fieldPronouns": "代名詞",
+        "fieldBirthDate": "生年月日",
         "fieldPronounsNone": "（未指定）",
         "pronounFeminine": "彼女",
         "pronounMasculine": "彼",
@@ -2907,6 +2911,8 @@
         "error": {
           "puuidInvalid": "{puuid} は有効なPUUIDではありません（空白なし、255文字以内）。",
           "puuidTaken": "{puuid} はすでに {handle} のものです。",
+          "birthDateFuture": "生年月日に未来の日付は指定できません。",
+          "birthDateTooOld": "生年月日に1900年より前の日付は指定できません。",
           "required": "この項目は必須です。",
           "tooLong": "この項目は長すぎます。",
           "invalid": "無効な値です。",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "項目を処理しました。",
         "actionError": "エラーが発生しました。",
         "field": {
+          "birthDate": "生年月日",
           "roster": "チーム変更（自動検出）",
           "membership_add": "ロスター追加",
           "membership_edit": "ロスター項目の編集",
@@ -4476,7 +4483,19 @@
           "invalidStatus": "無効なステータスです。",
           "noMatches": "試合が選択されていません。",
           "matchNotFound": "この大会に存在しない試合が含まれています。"
-        }
+        },
+        "dateSectionTitle": "日付の一括変更",
+        "dateSectionHint": "ラウンド内のすべての試合、または現在指定した日に予定されているすべての試合に、同じ日時を設定します。コンテナを1つに絞ることもできます。",
+        "fieldDateScope": "試合の選択方法",
+        "dateScopeRound": "ラウンド",
+        "dateScopeCurrentDate": "現在の日付",
+        "dateRoundPlaceholder": "ラウンドを選択",
+        "roundOption": "ラウンド{round}",
+        "fieldCurrentDate": "現在の日付",
+        "fieldNewDate": "新しい日時",
+        "dateSubmitButton": "日付を変更",
+        "dateNoMatches": "この条件に一致する試合はありません。",
+        "dateSuccess": "{count, plural, other {#試合を更新しました}}"
       },
       "editor": {
         "title": "ブラケットエディター",
@@ -8069,7 +8088,6 @@
     "filterAllCategories": "すべてのカテゴリー",
     "filterAllYears": "すべての年",
     "sortLabel": "並び替え",
-    "sortDate": "日付",
     "sortName": "名前",
     "live": "ライブ",
     "noResults": "この条件に一致する大会はありません。",
@@ -8135,8 +8153,6 @@
     "filterDateFrom": "開始日",
     "filterDateTo": "終了日",
     "sortLabel": "並び替え",
-    "sortDate": "日付",
-    "sortTournament": "大会",
     "noResults": "この条件に一致する試合はありません。",
     "fallbackNotice": "この条件に一致する試合はありません。代わりに最新の試合を表示しています。",
     "previous": "前へ",
@@ -8224,7 +8240,8 @@
         "2": "they/them"
       },
       "reason": "この変更を提案する理由は何ですか？",
-      "liquipediaSourced": "Liquipediaから取得"
+      "liquipediaSourced": "Liquipediaから取得",
+      "birthDate": "生年月日"
     },
     "addTag": "追加",
     "countryPlaceholder": "国を検索…",
@@ -8388,7 +8405,10 @@
       "userLinkOtherPerson": "あなたのアカウントはすでに別のプレイヤーに連携されています。2つのプロフィールが同一人物の場合は、スタッフに統合を依頼してください。",
       "sourceTooLong": "このリンクは長すぎます（最大 500 文字）。",
       "invalidSource": "この選択肢はここでは使えません。",
-      "leftSourceRequiresLeft": "退団のソースには、メンバーを退団済みにする必要があります。"
+      "leftSourceRequiresLeft": "退団のソースには、メンバーを退団済みにする必要があります。",
+      "birthDateFuture": "生年月日に未来の日付は指定できません。",
+      "birthDateTooOld": "生年月日に1900年より前の日付は指定できません。",
+      "invalidDate": "無効な日付です。"
     },
     "discordIdHint": "Discord ユーザー ID(開発者モード、プロフィールを右クリック、ユーザー ID をコピー)またはサーバー招待リンク。",
     "useLinkedDiscord": "連携済みの Discord アカウントを使用"

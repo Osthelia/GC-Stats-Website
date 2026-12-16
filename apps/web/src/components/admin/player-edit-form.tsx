@@ -12,6 +12,7 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@osthelia/dashboard-ui/components/button";
+import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
 import { Switch } from "@osthelia/dashboard-ui/components/switch";
@@ -24,6 +25,7 @@ import { TagsInput } from "@/components/admin/tags-input";
 import { GameMark } from "@/components/game-switch-tabs";
 import { updatePlayerProfile, type PlayerProfileFieldErrors } from "@/actions/admin-players";
 import type { AdminPlayerProfile } from "@/lib/admin-players";
+import { MIN_BIRTH_DATE } from "@/lib/birthday";
 import { PERSON_SOCIAL_KEYS } from "@/lib/person-social-keys";
 import { useGame } from "@/lib/use-game";
 import { GAME_INFO, gameHasVlr } from "@gc-stats/db/game";
@@ -55,6 +57,7 @@ export function PlayerEditForm({
   const [countryCode, setCountryCode] = useState(player.countryCode ?? "");
   const [secondaryCountryCode, setSecondaryCountryCode] = useState(player.secondaryCountryCode ?? "");
   const [pronouns, setPronouns] = useState(player.pronouns !== null ? String(player.pronouns) : "");
+  const [birthDate, setBirthDate] = useState(player.birthDate ?? "");
   const [bio, setBio] = useState(player.bio ?? "");
   const [vlrId, setVlrId] = useState(player.vlrId ? String(player.vlrId) : "");
   const [valId, setValId] = useState(player.valId ?? "");
@@ -74,6 +77,7 @@ export function PlayerEditForm({
         countryCode,
         secondaryCountryCode,
         pronouns,
+        birthDate,
         bio,
         vlrId,
         valId,
@@ -159,6 +163,10 @@ export function PlayerEditForm({
                 options={pronounOptions}
                 onValueChange={(next) => setPronouns(next && next !== "none" ? next : "")}
               />
+            </AdminField>
+
+            <AdminField label={t("fieldBirthDate")} htmlFor="player-birth-date" error={err("birthDate")}>
+              <DateInput id="player-birth-date" value={birthDate} onChange={setBirthDate} min={MIN_BIRTH_DATE} aria-invalid={!!errors.birthDate} />
             </AdminField>
 
             <AdminField label={t("fieldBio")} htmlFor="player-bio" error={err("bio")}>

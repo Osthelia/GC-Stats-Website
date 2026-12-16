@@ -6,7 +6,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { gameHasStats, type GameSlug } from "@gc-stats/db/game";
 import { Link } from "@/i18n/navigation";
 import { GOLD, tint } from "@/lib/theme-colors";
@@ -14,6 +14,8 @@ import type { PlayerPageInfo, PlayerAchievement, PlayerTabAvailability } from "@
 import type { LeagueRole } from "@gc-stats/lol-stats-engine";
 import { LaneIcons } from "@/components/match/lol-icon";
 import { CountryBadge, hasCountryFlag } from "@/components/team/country-badge";
+import { PlayerAge } from "@/components/player/player-age";
+import { BirthdayCelebration } from "@/components/player/birthday-celebration";
 import { AchievementsList } from "@/components/site/achievements-list";
 import { abbreviateTournamentName } from "@/lib/home-data";
 import { slugify } from "@/lib/entity-id";
@@ -55,7 +57,11 @@ export async function PlayerHeader({
   /** Lanes of the current roster entries (League), empty otherwise. */
   lanes: LeagueRole[];
 }) {
-  const [t, tNav, isAdmin] = await Promise.all([getTranslations("playerPage"), getTranslations("nav"), isViewerAdmin()]);
+  const [t, tNav, isAdmin, locale] = await Promise.all([getTranslations("playerPage"), getTranslations("nav"), isViewerAdmin(), getLocale()]);
+
+  const birthDateLabel = player.birthDate
+    ? t("bornOn", { date: new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${player.birthDate}T00:00:00Z`)) })
+    : null;
 
   const links: {
     key: string;
@@ -132,25 +138,28 @@ export async function PlayerHeader({
             row with no bio/socials must still leave the same gap before the
             tabs, otherwise the tab bar rides up flush against the avatar. */}
         <div className="flex flex-wrap items-start gap-6 pb-7">
-          <div
-            className="flex h-[118px] w-[118px] flex-none items-center justify-center overflow-hidden rounded-2xl border border-neutral-800"
-            style={{
-              background: "var(--gcs-surface-2)",
-              boxShadow: "0 16px 36px rgba(0,0,0,0.5)",
-            }}
-          >
-            {player.logoUrl || player.logoUrlLight ? (
-              <ThemedLogoImage
-                dark={player.logoUrl ?? player.logoUrlLight!}
-                light={player.logoUrlLight ?? player.logoUrl!}
-                alt={player.handle}
-                width={118}
-                height={118}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <span className="text-[40px] font-black text-neutral-600">{player.handle.charAt(0).toUpperCase()}</span>
-            )}
+          <div className="relative flex-none">
+            <div
+              className="flex h-[118px] w-[118px] flex-none items-center justify-center overflow-hidden rounded-2xl border border-neutral-800"
+              style={{
+                background: "var(--gcs-surface-2)",
+                boxShadow: "0 16px 36px rgba(0,0,0,0.5)",
+              }}
+            >
+              {player.logoUrl || player.logoUrlLight ? (
+                <ThemedLogoImage
+                  dark={player.logoUrl ?? player.logoUrlLight!}
+                  light={player.logoUrlLight ?? player.logoUrl!}
+                  alt={player.handle}
+                  width={118}
+                  height={118}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <span className="text-[40px] font-black text-neutral-600">{player.handle.charAt(0).toUpperCase()}</span>
+              )}
+            </div>
+            {player.birthDate && <BirthdayCelebration birthDate={player.birthDate} />}
           </div>
 
           <div className="flex min-w-[300px] flex-1 flex-col gap-3">
@@ -158,6 +167,7 @@ export async function PlayerHeader({
               {(hasCountryFlag(player.countryCode) || hasCountryFlag(player.secondaryCountryCode)) && (
                 <CountryBadge code={player.countryCode} secondaryCode={player.secondaryCountryCode} size={26} />
               )}
+              {player.birthDate && birthDateLabel && <PlayerAge birthDate={player.birthDate} birthDateLabel={birthDateLabel} />}
             </div>
 
             <div className="flex flex-col gap-1">

@@ -39,6 +39,7 @@ export type PlayerPageInfo = {
   countryCode: string | null;
   secondaryCountryCode: string | null;
   pronouns: number | null;
+  birthDate: string | null;
   bio: string | null;
   socials: Record<string, string>;
   liquipediaLink: string | null;
@@ -62,6 +63,7 @@ export const getPlayerPageInfo = cache(async (game: GameSlug, id: number): Promi
         countryCode: people.countryCode,
         secondaryCountryCode: people.secondaryCountryCode,
         pronouns: people.pronouns,
+        birthDate: people.birthDate,
         bio: people.bio,
         socials: people.socials,
         liquipediaLink: people.liquipediaLink,
@@ -85,6 +87,7 @@ export const getPlayerPageInfo = cache(async (game: GameSlug, id: number): Promi
     countryCode: row.countryCode,
     secondaryCountryCode: row.secondaryCountryCode,
     pronouns: row.pronouns,
+    birthDate: row.birthDate,
     bio: row.bio,
     socials: (row.socials as Record<string, string>) ?? {},
     liquipediaLink: row.liquipediaLink,

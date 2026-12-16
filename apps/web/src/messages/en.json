@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "Aliases",
+    "age": "{age, plural, one {# year old} other {# years old}}",
+    "bornOn": "Born on {date}",
+    "happyBirthday": "Happy birthday!",
     "tabOverview": "Overview",
     "tabMatches": "Matches",
     "tabTeamsHistory": "Teams history",
@@ -2869,6 +2872,7 @@
         "fieldCountryPlaceholder": "Search a country…",
         "fieldCountryClear": "(None)",
         "fieldPronouns": "Pronouns",
+        "fieldBirthDate": "Date of birth",
         "fieldPronounsNone": "(Not specified)",
         "pronounFeminine": "She/her",
         "pronounMasculine": "He/him",
@@ -2907,6 +2911,8 @@
         "error": {
           "puuidInvalid": "{puuid} is not a valid PUUID (no spaces, 255 characters at most).",
           "puuidTaken": "{puuid} already belongs to {handle}.",
+          "birthDateFuture": "The date of birth cannot be in the future.",
+          "birthDateTooOld": "The date of birth cannot be before 1900.",
           "required": "This field is required.",
           "tooLong": "This field is too long.",
           "invalid": "Invalid value.",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "Item resolved.",
         "actionError": "Something went wrong.",
         "field": {
+          "birthDate": "Date of birth",
           "roster": "Team change (auto-detected)",
           "membership_add": "Roster addition",
           "membership_edit": "Roster entry edit",
@@ -8081,7 +8088,6 @@
     "filterAllCategories": "All categories",
     "filterAllYears": "All years",
     "sortLabel": "Sort by",
-    "sortDate": "Date",
     "sortName": "Name",
     "live": "Live",
     "noResults": "No tournament matches these filters.",
@@ -8147,8 +8153,6 @@
     "filterDateFrom": "Start date",
     "filterDateTo": "End date",
     "sortLabel": "Sort by",
-    "sortDate": "Date",
-    "sortTournament": "Tournament",
     "noResults": "No match matches these filters.",
     "fallbackNotice": "No match matches these filters, showing the most recent matches instead.",
     "previous": "Previous",
@@ -8236,7 +8240,8 @@
         "2": "They/them"
       },
       "reason": "Why are you suggesting this change?",
-      "liquipediaSourced": "Taken from Liquipedia"
+      "liquipediaSourced": "Taken from Liquipedia",
+      "birthDate": "Date of birth"
     },
     "addTag": "Add",
     "countryPlaceholder": "Search a country…",
@@ -8400,7 +8405,10 @@
       "userLinkOtherPerson": "Your account is already linked to another player. If both profiles are the same person, ask staff to merge them.",
       "sourceTooLong": "This link is too long (500 characters max).",
       "invalidSource": "This option isn't available here.",
-      "leftSourceRequiresLeft": "A departure source needs the member to be marked as having left."
+      "leftSourceRequiresLeft": "A departure source needs the member to be marked as having left.",
+      "birthDateFuture": "The date of birth cannot be in the future.",
+      "birthDateTooOld": "The date of birth cannot be before 1900.",
+      "invalidDate": "Invalid date."
     },
     "discordIdHint": "Discord user ID (Developer mode, right click on the profile, Copy User ID) or a server invite link.",
     "useLinkedDiscord": "Use my linked Discord account"

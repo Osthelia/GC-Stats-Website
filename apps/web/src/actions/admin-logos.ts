@@ -87,8 +87,8 @@ export type LogoConflict = { since: string | null; until: string | null };
 
 /**
  * Where a period fits in the history of an entity+theme, checked before anything is stored or written:
- * `toClose` lists the current logos an ongoing period takes over from, `conflict` is the first entry it
- * would still overlap (the `logos_no_overlap` constraint would reject the write).
+ * `toClose` lists the current logos an ongoing period takes over from, `toReplace` the ongoing logos starting
+ * the same day (only with `replaceSameStart`), `conflict` is the first entry it would still overlap (the `logos_no_overlap` constraint would reject the write).
  */
 async function planLogoPeriod(
   game: GameSlug,
@@ -97,15 +97,20 @@ async function planLogoPeriod(
   theme: string | null,
   from: string,
   until: string,
-  excludeId?: string,
-): Promise<{ toClose: { id: string; period: string }[]; conflict: LogoConflict | null }> {
+  { excludeId, replaceSameStart = false }: { excludeId?: string; replaceSameStart?: boolean } = {},
+): Promise<{ toClose: { id: string; period: string }[]; toReplace: { id: string }[]; conflict: LogoConflict | null }> {
   const takesOver =
     !until && from
       ? sql<boolean>`${logos.period} @> CURRENT_TIMESTAMP AND (lower_inf(${logos.period}) OR lower(${logos.period}) < ${utcDayBound(from)}::timestamptz)`
       : sql<boolean>`false`;
 
+  const replaces =
+    replaceSameStart && !until && from
+      ? sql<boolean>`upper_inf(${logos.period}) AND lower(${logos.period}) IS NOT DISTINCT FROM ${utcDayBound(from)}::timestamptz`
+      : sql<boolean>`false`;
+
   const overlapping = await db
-    .select({ id: logos.id, period: logos.period, takesOver })
+    .select({ id: logos.id, period: logos.period, takesOver, replaces })
     .from(logos)
     .where(
       and(
@@ -118,9 +123,10 @@ async function planLogoPeriod(
       ),
     );
 
-  const blocking = overlapping.find((row) => !row.takesOver);
+  const blocking = overlapping.find((row) => !row.takesOver && !row.replaces);
   return {
     toClose: overlapping.filter((row) => row.takesOver),
+    toReplace: overlapping.filter((row) => row.replaces),
     conflict: blocking ? { since: rangeLower(blocking.period)?.slice(0, 10) ?? null, until: rangeUpper(blocking.period)?.slice(0, 10) ?? null } : null,
   };
 }
@@ -134,8 +140,9 @@ export type UploadLogoResult = { ok: true } | { ok: false; fieldErrors: UploadLo
  * (acceptWithHistory): stores a fresh full+thumbnail WebP pair under a new
  * uuid, then either opens a new "current" period (closing whatever was
  * previously open for the same entity+theme) or inserts a dated historical
- * entry when `until` is given. An empty `from` means "since forever". A
- * period overlapping another entry is refused.
+ * entry when `until` is given. An empty `from` means "since forever". An
+ * ongoing upload starting the same day as the current logo replaces it, any
+ * other overlap is refused.
  */
 export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityType, entityId: number, formData: FormData): Promise<UploadLogoResult> {
   const { userId: actorUserId } = await requireActorPermission(permissionFor(entityType), game);
@@ -166,7 +173,7 @@ export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityTyp
   // still exists before doing any real work (upload, DB write).
   if (!(await entityExists(game, entityType, entityId))) return { ok: false, fieldErrors: { file: "notFound" } };
 
-  const plan = await planLogoPeriod(game, entityType, entityId, theme, from, until);
+  const plan = await planLogoPeriod(game, entityType, entityId, theme, from, until, { replaceSameStart: true });
   if (plan.conflict) return { ok: false, fieldErrors: { from: "overlap" }, conflict: plan.conflict };
 
   const buffer = Buffer.from(await (file as File).arrayBuffer());
@@ -188,6 +195,11 @@ export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityTyp
           .where(eq(logos.id, row.id));
       }
 
+      for (const row of plan.toReplace) {
+        await tx.delete(logos).where(eq(logos.id, row.id));
+        await logLogoChange(tx, game, entityType, entityId, actorUserId, "Deleted", row.id);
+      }
+
       await tx.insert(logos).values({ id: stored.id, entityType, entityId, game: logoGameOf(entityType, game), period, theme, isVisible: true });
       await logLogoChange(tx, game, entityType, entityId, actorUserId, "Added", stored.id);
     });
@@ -197,6 +209,9 @@ export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityTyp
     console.error("[logos] database write failed (%s #%d)", entityType, entityId, error);
     return { ok: false, fieldErrors: { file: "saveFailed" } };
   }
+
+  // Only once the rows are gone for good, a rolled back write keeps its files.
+  for (const row of plan.toReplace) await deleteLogoFiles(entityType, row.id).catch(() => {});
 
   return { ok: true };
 }
@@ -245,7 +260,7 @@ export async function updateEntityLogo(game: GameSlug, entityType: LogoEntityTyp
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
-  const plan = await planLogoPeriod(game, entityType, existing.entityId, theme, from, until, logoId);
+  const plan = await planLogoPeriod(game, entityType, existing.entityId, theme, from, until, { excludeId: logoId });
   if (plan.conflict) return { ok: false, fieldErrors: { from: "overlap" }, conflict: plan.conflict };
 
   let buffer: Buffer | null = null;

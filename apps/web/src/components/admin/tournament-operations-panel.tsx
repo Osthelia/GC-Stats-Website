@@ -8,9 +8,10 @@
 
 "use client";
 
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { useRouter } from "@/i18n/navigation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { DateTimeInput } from "@/components/admin/admin-datetime-input";
@@ -18,7 +19,15 @@ import { useDisplayTimezone } from "@/lib/site-settings";
 import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { AdminField } from "@/components/admin/admin-field";
-import { bulkPatchMatches, bulkCreateMatches, type BulkPatchFieldErrors, type BulkCreateFieldErrors } from "@/actions/admin-tournament-operations";
+import {
+  bulkPatchMatches,
+  bulkCreateMatches,
+  bulkSetMatchDates,
+  type BulkPatchFieldErrors,
+  type BulkCreateFieldErrors,
+  type BulkDateFieldErrors,
+  type BulkDateScope,
+} from "@/actions/admin-tournament-operations";
 import { BulkMatchStatusCard } from "@/components/admin/bulk-match-status-card";
 import { MatchScoreBackfillCard } from "@/components/admin/match-score-backfill-card";
 import type { AdminContainerOption } from "@/lib/admin-tournament-detail";
@@ -48,6 +57,7 @@ export function TournamentOperationsPanel({
         <PatchCard tournamentId={tournamentId} containers={containers} />
         <BulkCreateCard tournamentId={tournamentId} containers={containers} />
       </div>
+      <BulkDateCard tournamentId={tournamentId} containers={containers} matches={matches} />
       <BulkMatchStatusCard tournamentId={tournamentId} containers={containers} matches={matches} />
       {gameHasMaps(game) && <MatchScoreBackfillCard tournamentId={tournamentId} />}
       {containers.length === 0 && <p className="text-sm text-muted-foreground">{t("noContainers")}</p>}
@@ -121,6 +131,111 @@ function PatchCard({ tournamentId, containers }: { tournamentId: number; contain
       <div>
         <Button onClick={handleSubmit} disabled={isPending}>
           {isPending ? t("patchSubmitting") : t("patchSubmitButton")}
+        </Button>
+      </div>
+    </AdminSectionCard>
+  );
+}
+
+function BulkDateCard({ tournamentId, containers, matches }: { tournamentId: number; containers: AdminContainerOption[]; matches: AdminMatchListRow[] }) {
+  const game = useGame();
+  const t = useTranslations("admin.tournaments.operations");
+  const router = useRouter();
+  const timeZone = useDisplayTimezone();
+  const [isPending, startTransition] = useTransition();
+  const [fieldErrors, setFieldErrors] = useState<BulkDateFieldErrors>({});
+  const [containerId, setContainerId] = useState<string>(ALL_CONTAINERS);
+  const [scope, setScope] = useState<BulkDateScope>("round");
+  const [round, setRound] = useState("");
+  const [currentDate, setCurrentDate] = useState("");
+  const [scheduledAt, setScheduledAt] = useState<string | null>(null);
+
+  const err = (field: keyof BulkDateFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
+
+  // Rounds that actually exist in the selected container (or in the whole tournament).
+  const rounds = useMemo(
+    () =>
+      [...new Set(matches.filter((m) => containerId === ALL_CONTAINERS || String(m.containerId) === containerId).map((m) => m.round))].sort((a, b) => a - b),
+    [matches, containerId],
+  );
+
+  function handleContainerChange(value: string) {
+    setContainerId(value);
+    setRound("");
+  }
+
+  function handleSubmit() {
+    setFieldErrors({});
+    startTransition(async () => {
+      const result = await bulkSetMatchDates(game, tournamentId, {
+        containerId: containerId === ALL_CONTAINERS ? null : Number(containerId),
+        scope,
+        round,
+        currentDate,
+        scheduledAt: scheduledAt ?? "",
+        timeZone,
+      });
+      if (!result.ok) {
+        setFieldErrors(result.fieldErrors);
+        return;
+      }
+      if (result.count === 0) {
+        toast.error(t("dateNoMatches"));
+        return;
+      }
+      toast.success(t("dateSuccess", { count: result.count }));
+      router.refresh();
+    });
+  }
+
+  return (
+    <AdminSectionCard title={t("dateSectionTitle")} description={t("dateSectionHint")} contentClassName="flex flex-col gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <AdminField label={t("fieldContainerScope")} htmlFor="op-date-container" error={err("containerId")}>
+          <AdminSelectField
+            id="op-date-container"
+            value={containerId}
+            options={[
+              { value: ALL_CONTAINERS, label: t("fieldContainerScopeAll") },
+              ...containers.map((c) => ({ value: String(c.id), label: `${c.stageName} · ${c.name}` })),
+            ]}
+            onValueChange={handleContainerChange}
+          />
+        </AdminField>
+        <AdminField label={t("fieldDateScope")} htmlFor="op-date-scope" required error={err("scope")}>
+          <AdminSelectField
+            id="op-date-scope"
+            searchable={false}
+            value={scope}
+            options={[
+              { value: "round", label: t("dateScopeRound") },
+              { value: "currentDate", label: t("dateScopeCurrentDate") },
+            ]}
+            onValueChange={(v) => setScope(v as BulkDateScope)}
+          />
+        </AdminField>
+        {scope === "round" ? (
+          <AdminField label={t("columnRound")} htmlFor="op-date-round" required error={err("round")}>
+            <AdminSelectField
+              id="op-date-round"
+              value={round}
+              options={rounds.map((r) => ({ value: String(r), label: t("roundOption", { round: r }) }))}
+              onValueChange={(v) => setRound(v)}
+              labels={{ placeholder: t("dateRoundPlaceholder") }}
+            />
+          </AdminField>
+        ) : (
+          <AdminField label={t("fieldCurrentDate")} htmlFor="op-date-current" required error={err("currentDate")}>
+            <DateInput id="op-date-current" value={currentDate} onChange={(v) => setCurrentDate(v)} aria-invalid={!!fieldErrors.currentDate} />
+          </AdminField>
+        )}
+      </div>
+      <AdminField label={t("fieldNewDate")} htmlFor="op-date-new" required error={err("scheduledAt")}>
+        <DateTimeInput id="op-date-new" value={scheduledAt} onChange={setScheduledAt} aria-invalid={!!fieldErrors.scheduledAt} />
+      </AdminField>
+      <div>
+        <Button onClick={handleSubmit} disabled={isPending || containers.length === 0}>
+          {isPending ? t("patchSubmitting") : t("dateSubmitButton")}
         </Button>
       </div>
     </AdminSectionCard>

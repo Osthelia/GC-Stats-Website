@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "Mga alias",
+    "age": "{age, plural, other {# taong gulang}}",
+    "bornOn": "Ipinanganak noong {date}",
+    "happyBirthday": "Maligayang kaarawan!",
     "tabOverview": "Pangkalahatang-ideya",
     "tabMatches": "Mga Laban",
     "tabTeamsHistory": "Kasaysayan ng mga team",
@@ -2927,6 +2930,7 @@
         "fieldCountryPlaceholder": "Maghanap ng bansa…",
         "fieldCountryClear": "(Wala)",
         "fieldPronouns": "Mga panghalip",
+        "fieldBirthDate": "Petsa ng kapanganakan",
         "fieldPronounsNone": "(Hindi tinukoy)",
         "pronounFeminine": "She/her",
         "pronounMasculine": "He/him",
@@ -2965,6 +2969,8 @@
         "error": {
           "puuidInvalid": "Hindi wastong PUUID ang {puuid} (walang puwang, hanggang 255 karakter).",
           "puuidTaken": "Pagmamay-ari na ni {handle} ang {puuid}.",
+          "birthDateFuture": "Hindi maaaring nasa hinaharap ang petsa ng kapanganakan.",
+          "birthDateTooOld": "Hindi maaaring mas maaga sa 1900 ang petsa ng kapanganakan.",
           "required": "Kinakailangan ang field na ito.",
           "tooLong": "Masyadong mahaba ang field na ito.",
           "invalid": "Hindi wastong value.",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "Nalutas ang item.",
         "actionError": "May nangyaring mali.",
         "field": {
+          "birthDate": "Petsa ng kapanganakan",
           "roster": "Pagbabago sa team (awtomatikong natukoy)",
           "membership_add": "Pagdagdag sa roster",
           "membership_edit": "Pag-edit ng entry sa roster",
@@ -4480,7 +4487,19 @@
           "invalidStatus": "Hindi wastong katayuan.",
           "noMatches": "Walang napiling laban.",
           "matchNotFound": "Hindi mahanap sa torneong ito ang isa sa mga laban."
-        }
+        },
+        "dateSectionTitle": "Maramihang pagpapalit ng petsa",
+        "dateSectionHint": "Itinatakda ang parehong petsa at oras sa lahat ng laban ng isang round, o sa lahat ng laban na kasalukuyang naka iskedyul sa isang araw. Maaaring limitahan sa isang container.",
+        "fieldDateScope": "Piliin ang mga laban ayon sa",
+        "dateScopeRound": "Round",
+        "dateScopeCurrentDate": "Kasalukuyang petsa",
+        "dateRoundPlaceholder": "Pumili ng round",
+        "roundOption": "Round {round}",
+        "fieldCurrentDate": "Kasalukuyang petsa",
+        "fieldNewDate": "Bagong petsa at oras",
+        "dateSubmitButton": "Palitan ang petsa",
+        "dateNoMatches": "Walang laban na tumutugma sa pinili.",
+        "dateSuccess": "{count, plural, one {# laban ang na-update} other {# laban ang na-update}}"
       },
       "editor": {
         "title": "Bracket editor",
@@ -8069,7 +8088,6 @@
     "filterAllCategories": "Lahat ng kategorya",
     "filterAllYears": "Lahat ng taon",
     "sortLabel": "Pagsunud-sunurin ayon sa",
-    "sortDate": "Petsa",
     "sortName": "Pangalan",
     "live": "Live",
     "noResults": "Walang torneong tumutugma sa mga filter na ito.",
@@ -8135,8 +8153,6 @@
     "filterDateFrom": "Petsa ng simula",
     "filterDateTo": "Petsa ng pagtatapos",
     "sortLabel": "Pagsunud-sunurin ayon sa",
-    "sortDate": "Petsa",
-    "sortTournament": "Torneo",
     "noResults": "Walang laban na tumutugma sa mga filter na ito.",
     "fallbackNotice": "Walang laban na tumutugma sa mga filter na ito, ipinapakita na lang ang mga pinakabagong laban.",
     "previous": "Nakaraan",
@@ -8224,7 +8240,8 @@
         "2": "They/them"
       },
       "reason": "Bakit mo iminumungkahi ang pagbabagong ito?",
-      "liquipediaSourced": "Kinuha mula sa Liquipedia"
+      "liquipediaSourced": "Kinuha mula sa Liquipedia",
+      "birthDate": "Petsa ng kapanganakan"
     },
     "addTag": "Idagdag",
     "countryPlaceholder": "Maghanap ng bansa…",
@@ -8388,7 +8405,10 @@
       "userLinkOtherPerson": "Naka-link na ang iyong account sa ibang player. Kung iisang tao ang dalawang profile, hilingin sa staff na i-merge ang mga ito.",
       "sourceTooLong": "Masyadong mahaba ang link na ito (hanggang 500 character).",
       "invalidSource": "Hindi available dito ang opsyong ito.",
-      "leftSourceRequiresLeft": "Kailangang markahan ang miyembro bilang umalis na para magkaroon ng pinagmulan ng pag-alis."
+      "leftSourceRequiresLeft": "Kailangang markahan ang miyembro bilang umalis na para magkaroon ng pinagmulan ng pag-alis.",
+      "birthDateFuture": "Hindi maaaring nasa hinaharap ang petsa ng kapanganakan.",
+      "birthDateTooOld": "Hindi maaaring mas maaga sa 1900 ang petsa ng kapanganakan.",
+      "invalidDate": "Hindi wastong petsa."
     },
     "discordIdHint": "Discord user ID (Developer mode, right click sa profile, Copy User ID) o link ng imbitasyon sa server.",
     "useLinkedDiscord": "Gamitin ang aking naka-link na Discord account"

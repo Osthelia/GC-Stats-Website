@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "Aliasse",
+    "age": "{age, plural, one {# Jahr alt} other {# Jahre alt}}",
+    "bornOn": "Geboren am {date}",
+    "happyBirthday": "Alles Gute zum Geburtstag!",
     "tabOverview": "Übersicht",
     "tabMatches": "Spiele",
     "tabTeamsHistory": "Teamverlauf",
@@ -2869,6 +2872,7 @@
         "fieldCountryPlaceholder": "Land suchen…",
         "fieldCountryClear": "(Keine)",
         "fieldPronouns": "Pronomen",
+        "fieldBirthDate": "Geburtsdatum",
         "fieldPronounsNone": "(Nicht angegeben)",
         "pronounFeminine": "Sie/ihr",
         "pronounMasculine": "Er/ihm",
@@ -2907,6 +2911,8 @@
         "error": {
           "puuidInvalid": "{puuid} ist keine gültige PUUID (keine Leerzeichen, höchstens 255 Zeichen).",
           "puuidTaken": "{puuid} gehört bereits zu {handle}.",
+          "birthDateFuture": "Das Geburtsdatum darf nicht in der Zukunft liegen.",
+          "birthDateTooOld": "Das Geburtsdatum darf nicht vor 1900 liegen.",
           "required": "Dieses Feld ist erforderlich.",
           "tooLong": "Dieses Feld ist zu lang.",
           "invalid": "Ungültiger Wert.",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "Element bearbeitet.",
         "actionError": "Etwas ist schiefgelaufen.",
         "field": {
+          "birthDate": "Geburtsdatum",
           "roster": "Teamänderung (automatisch erkannt)",
           "membership_add": "Roster Hinzufügung",
           "membership_edit": "Roster Eintrag Bearbeitung",
@@ -4476,7 +4483,19 @@
           "invalidStatus": "Ungültiger Status.",
           "noMatches": "Kein Match ausgewählt.",
           "matchNotFound": "Eines der Matches wurde in diesem Turnier nicht gefunden."
-        }
+        },
+        "dateSectionTitle": "Datum gesammelt ändern",
+        "dateSectionHint": "Setzt dasselbe Datum und dieselbe Uhrzeit für alle Matches einer Runde oder für alle Matches, die derzeit an einem bestimmten Tag angesetzt sind. Optional auf einen Container beschränkt.",
+        "fieldDateScope": "Matches auswählen nach",
+        "dateScopeRound": "Runde",
+        "dateScopeCurrentDate": "Aktuelles Datum",
+        "dateRoundPlaceholder": "Runde auswählen",
+        "roundOption": "Runde {round}",
+        "fieldCurrentDate": "Aktuelles Datum",
+        "fieldNewDate": "Neues Datum und Uhrzeit",
+        "dateSubmitButton": "Datum ändern",
+        "dateNoMatches": "Kein Match entspricht dieser Auswahl.",
+        "dateSuccess": "{count, plural, one {# Match aktualisiert} other {# Matches aktualisiert}}"
       },
       "editor": {
         "title": "Bracket Editor",
@@ -8069,7 +8088,6 @@
     "filterAllCategories": "Alle Kategorien",
     "filterAllYears": "Alle Jahre",
     "sortLabel": "Sortieren nach",
-    "sortDate": "Datum",
     "sortName": "Name",
     "live": "Live",
     "noResults": "Kein Turnier entspricht diesen Filtern.",
@@ -8135,8 +8153,6 @@
     "filterDateFrom": "Startdatum",
     "filterDateTo": "Enddatum",
     "sortLabel": "Sortieren nach",
-    "sortDate": "Datum",
-    "sortTournament": "Turnier",
     "noResults": "Kein Match entspricht diesen Filtern.",
     "fallbackNotice": "Kein Match entspricht diesen Filtern, stattdessen werden die neuesten Matches angezeigt.",
     "previous": "Zurück",
@@ -8224,7 +8240,8 @@
         "2": "They/them"
       },
       "reason": "Warum schlagen Sie diese Änderung vor?",
-      "liquipediaSourced": "Von Liquipedia übernommen"
+      "liquipediaSourced": "Von Liquipedia übernommen",
+      "birthDate": "Geburtsdatum"
     },
     "addTag": "Hinzufügen",
     "countryPlaceholder": "Land suchen…",
@@ -8388,7 +8405,10 @@
       "userLinkOtherPerson": "Dein Konto ist bereits mit einem anderen Spieler verknüpft. Falls beide Profile dieselbe Person sind, bitte das Team, sie zusammenzuführen.",
       "sourceTooLong": "Dieser Link ist zu lang (maximal 500 Zeichen).",
       "invalidSource": "Diese Option ist hier nicht verfügbar.",
-      "leftSourceRequiresLeft": "Eine Quelle des Abgangs setzt voraus, dass das Mitglied als ausgetreten markiert ist."
+      "leftSourceRequiresLeft": "Eine Quelle des Abgangs setzt voraus, dass das Mitglied als ausgetreten markiert ist.",
+      "birthDateFuture": "Das Geburtsdatum darf nicht in der Zukunft liegen.",
+      "birthDateTooOld": "Das Geburtsdatum darf nicht vor 1900 liegen.",
+      "invalidDate": "Ungültiges Datum."
     },
     "discordIdHint": "Discord Benutzer ID (Entwicklermodus, Rechtsklick auf das Profil, Benutzer ID kopieren) oder Server Einladungslink.",
     "useLinkedDiscord": "Mein verknüpftes Discord Konto verwenden"

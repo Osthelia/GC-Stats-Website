@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "Pseudonimy",
+    "age": "{age, plural, one {# rok} few {# lata} many {# lat} other {# roku}}",
+    "bornOn": "Data urodzenia: {date}",
+    "happyBirthday": "Wszystkiego najlepszego!",
     "tabOverview": "Przegląd",
     "tabMatches": "Mecze",
     "tabTeamsHistory": "Historia drużyn",
@@ -2869,6 +2872,7 @@
         "fieldCountryPlaceholder": "Szukaj kraju…",
         "fieldCountryClear": "(Brak)",
         "fieldPronouns": "Zaimki",
+        "fieldBirthDate": "Data urodzenia",
         "fieldPronounsNone": "(Nie podano)",
         "pronounFeminine": "Ona/jej",
         "pronounMasculine": "On/jego",
@@ -2907,6 +2911,8 @@
         "error": {
           "puuidInvalid": "{puuid} nie jest prawidłowym PUUID (bez spacji, maksymalnie 255 znaków).",
           "puuidTaken": "{puuid} należy już do {handle}.",
+          "birthDateFuture": "Data urodzenia nie może być z przyszłości.",
+          "birthDateTooOld": "Data urodzenia nie może być wcześniejsza niż 1900 rok.",
           "required": "To pole jest wymagane.",
           "tooLong": "To pole jest za długie.",
           "invalid": "Nieprawidłowa wartość.",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "Pozycja rozpatrzona.",
         "actionError": "Coś poszło nie tak.",
         "field": {
+          "birthDate": "Data urodzenia",
           "roster": "Zmiana drużyny (wykryta automatycznie)",
           "membership_add": "Dodanie do składu",
           "membership_edit": "Edycja wpisu w składzie",
@@ -4476,7 +4483,19 @@
           "invalidStatus": "Nieprawidłowy status.",
           "noMatches": "Nie zaznaczono żadnego meczu.",
           "matchNotFound": "Jednego z meczów nie znaleziono w tym turnieju."
-        }
+        },
+        "dateSectionTitle": "Zbiorcza zmiana daty",
+        "dateSectionHint": "Ustawia tę samą datę i godzinę dla wszystkich meczów w rundzie lub dla wszystkich meczów zaplanowanych obecnie na dany dzień. Opcjonalnie można ograniczyć do jednego kontenera.",
+        "fieldDateScope": "Wybierz mecze według",
+        "dateScopeRound": "Runda",
+        "dateScopeCurrentDate": "Obecna data",
+        "dateRoundPlaceholder": "Wybierz rundę",
+        "roundOption": "Runda {round}",
+        "fieldCurrentDate": "Obecna data",
+        "fieldNewDate": "Nowa data i godzina",
+        "dateSubmitButton": "Zmień datę",
+        "dateNoMatches": "Żaden mecz nie pasuje do tego wyboru.",
+        "dateSuccess": "{count, plural, one {Zaktualizowano # mecz} few {Zaktualizowano # mecze} many {Zaktualizowano # meczów} other {Zaktualizowano # meczu}}"
       },
       "editor": {
         "title": "Edytor drabinki",
@@ -8069,7 +8088,6 @@
     "filterAllCategories": "Wszystkie kategorie",
     "filterAllYears": "Wszystkie lata",
     "sortLabel": "Sortuj według",
-    "sortDate": "Data",
     "sortName": "Nazwa",
     "live": "Na żywo",
     "noResults": "Żaden turniej nie pasuje do tych filtrów.",
@@ -8135,8 +8153,6 @@
     "filterDateFrom": "Data początkowa",
     "filterDateTo": "Data końcowa",
     "sortLabel": "Sortuj według",
-    "sortDate": "Data",
-    "sortTournament": "Turniej",
     "noResults": "Żaden mecz nie pasuje do tych filtrów.",
     "fallbackNotice": "Żaden mecz nie pasuje do tych filtrów, zamiast tego pokazujemy najnowsze mecze.",
     "previous": "Poprzednia",
@@ -8224,7 +8240,8 @@
         "2": "Oni/ich"
       },
       "reason": "Dlaczego proponujesz tę zmianę?",
-      "liquipediaSourced": "Pobrano z Liquipedii"
+      "liquipediaSourced": "Pobrano z Liquipedii",
+      "birthDate": "Data urodzenia"
     },
     "addTag": "Dodaj",
     "countryPlaceholder": "Szukaj kraju…",
@@ -8388,7 +8405,10 @@
       "userLinkOtherPerson": "Twoje konto jest już powiązane z innym graczem. Jeśli oba profile to ta sama osoba, poproś zespół o ich połączenie.",
       "sourceTooLong": "Ten link jest za długi (maksymalnie 500 znaków).",
       "invalidSource": "Ta opcja nie jest tutaj dostępna.",
-      "leftSourceRequiresLeft": "Źródło odejścia wymaga oznaczenia członka jako odchodzącego."
+      "leftSourceRequiresLeft": "Źródło odejścia wymaga oznaczenia członka jako odchodzącego.",
+      "birthDateFuture": "Data urodzenia nie może być z przyszłości.",
+      "birthDateTooOld": "Data urodzenia nie może być wcześniejsza niż 1900 rok.",
+      "invalidDate": "Nieprawidłowa data."
     },
     "discordIdHint": "Identyfikator użytkownika Discord (Tryb dewelopera, prawy klik na profilu, Kopiuj ID użytkownika) lub link z zaproszeniem na serwer.",
     "useLinkedDiscord": "Użyj mojego połączonego konta Discord"

@@ -15,7 +15,7 @@
 
 import { ROSTER_ROLES } from "@/lib/roster-roles";
 
-export type ChangeRequestFieldType = "text" | "textarea" | "url" | "discordId" | "country" | "boolean" | "tags" | "select";
+export type ChangeRequestFieldType = "text" | "textarea" | "url" | "date" | "discordId" | "country" | "boolean" | "tags" | "select";
 
 export type ChangeRequestFieldDef = {
   /** Dot path into the entity object, e.g. "socials.twitter". */
@@ -71,6 +71,7 @@ export const PERSON_CHANGE_REQUEST_FIELDS: ChangeRequestFieldDef[] = [
   { key: "countryCode", labelKey: "countryCode", type: "country", maxLength: 3 },
   { key: "secondaryCountryCode", labelKey: "secondaryCountryCode", type: "country", maxLength: 3 },
   { key: "pronouns", labelKey: "pronouns", type: "select", options: PRONOUN_OPTIONS, maxLength: 1 },
+  { key: "birthDate", labelKey: "birthDate", type: "date", maxLength: 10 },
   { key: "bio", labelKey: "bio", type: "textarea", maxLength: 1000 },
   { key: "liquipediaLink", labelKey: "liquipediaLink", type: "url", maxLength: 300 },
   { key: "isActive", labelKey: "isActive", type: "boolean", maxLength: 0 },

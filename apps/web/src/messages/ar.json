@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "الأسماء المستعارة",
+    "age": "{age, plural, zero {# سنة} one {سنة واحدة} two {سنتان} few {# سنوات} many {# سنة} other {# سنة}}",
+    "bornOn": "تاريخ الميلاد: {date}",
+    "happyBirthday": "عيد ميلاد سعيد!",
     "tabOverview": "نظرة عامة",
     "tabMatches": "المباريات",
     "tabTeamsHistory": "سجل الفرق",
@@ -2869,6 +2872,7 @@
         "fieldCountryPlaceholder": "ابحث عن بلد…",
         "fieldCountryClear": "(لا شيء)",
         "fieldPronouns": "الضمائر",
+        "fieldBirthDate": "تاريخ الميلاد",
         "fieldPronounsNone": "(غير محدد)",
         "pronounFeminine": "هي",
         "pronounMasculine": "هو",
@@ -2907,6 +2911,8 @@
         "error": {
           "puuidInvalid": "{puuid} ليس معرف PUUID صالحا (بدون مسافات، 255 حرفا كحد أقصى).",
           "puuidTaken": "{puuid} مرتبط بالفعل بـ {handle}.",
+          "birthDateFuture": "لا يمكن أن يكون تاريخ الميلاد في المستقبل.",
+          "birthDateTooOld": "لا يمكن أن يكون تاريخ الميلاد قبل عام 1900.",
           "required": "هذا الحقل مطلوب.",
           "tooLong": "هذا الحقل طويل جدًا.",
           "invalid": "قيمة غير صالحة.",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "تمت معالجة العنصر.",
         "actionError": "حدث خطأ ما.",
         "field": {
+          "birthDate": "تاريخ الميلاد",
           "roster": "تغيير الفريق (مكتشف تلقائيًا)",
           "membership_add": "إضافة إلى التشكيلة",
           "membership_edit": "تعديل إدخال في التشكيلة",
@@ -4476,7 +4483,19 @@
           "invalidStatus": "حالة غير صالحة.",
           "noMatches": "لم يتم تحديد أي مباراة.",
           "matchNotFound": "تعذر العثور على إحدى المباريات في هذه البطولة."
-        }
+        },
+        "dateSectionTitle": "تغيير التاريخ دفعة واحدة",
+        "dateSectionHint": "يعيّن التاريخ والوقت نفسيهما لجميع مباريات جولة، أو لجميع المباريات المجدولة حالياً في يوم معين. يمكن حصره اختيارياً في حاوية واحدة.",
+        "fieldDateScope": "تحديد المباريات حسب",
+        "dateScopeRound": "الجولة",
+        "dateScopeCurrentDate": "التاريخ الحالي",
+        "dateRoundPlaceholder": "اختر جولة",
+        "roundOption": "الجولة {round}",
+        "fieldCurrentDate": "التاريخ الحالي",
+        "fieldNewDate": "التاريخ والوقت الجديدان",
+        "dateSubmitButton": "تغيير التاريخ",
+        "dateNoMatches": "لا توجد مباراة تطابق هذا التحديد.",
+        "dateSuccess": "{count, plural, zero {لم يتم تحديث أي مباراة} one {تم تحديث مباراة واحدة} two {تم تحديث مباراتين} few {تم تحديث # مباريات} many {تم تحديث # مباراة} other {تم تحديث # مباراة}}"
       },
       "editor": {
         "title": "محرر الشجرة",
@@ -8069,7 +8088,6 @@
     "filterAllCategories": "كل الفئات",
     "filterAllYears": "كل السنوات",
     "sortLabel": "الترتيب حسب",
-    "sortDate": "التاريخ",
     "sortName": "الاسم",
     "live": "مباشر",
     "noResults": "لا توجد بطولة تطابق هذه الفلاتر.",
@@ -8135,8 +8153,6 @@
     "filterDateFrom": "تاريخ البدء",
     "filterDateTo": "تاريخ الانتهاء",
     "sortLabel": "الترتيب حسب",
-    "sortDate": "التاريخ",
-    "sortTournament": "البطولة",
     "noResults": "لا توجد مباراة تطابق هذه الفلاتر.",
     "fallbackNotice": "لا توجد مباراة تطابق هذه الفلاتر، نعرض أحدث المباريات بدلًا من ذلك.",
     "previous": "السابق",
@@ -8224,7 +8240,8 @@
         "2": "هم"
       },
       "reason": "لماذا تقترح هذا التغيير؟",
-      "liquipediaSourced": "مأخوذ من Liquipedia"
+      "liquipediaSourced": "مأخوذ من Liquipedia",
+      "birthDate": "تاريخ الميلاد"
     },
     "addTag": "إضافة",
     "countryPlaceholder": "ابحث عن بلد…",
@@ -8388,7 +8405,10 @@
       "userLinkOtherPerson": "حسابك مرتبط بالفعل بلاعب آخر. إذا كان الملفان لنفس الشخص، اطلب من الفريق دمجهما.",
       "sourceTooLong": "هذا الرابط طويل جداً (الحد الأقصى 500 حرف).",
       "invalidSource": "هذا الخيار غير متاح هنا.",
-      "leftSourceRequiresLeft": "يتطلب مصدر المغادرة تعليم العضو كمغادر."
+      "leftSourceRequiresLeft": "يتطلب مصدر المغادرة تعليم العضو كمغادر.",
+      "birthDateFuture": "لا يمكن أن يكون تاريخ الميلاد في المستقبل.",
+      "birthDateTooOld": "لا يمكن أن يكون تاريخ الميلاد قبل عام 1900.",
+      "invalidDate": "تاريخ غير صالح."
     },
     "discordIdHint": "معرّف مستخدم Discord (وضع المطور، نقر بزر الماوس الأيمن على الملف الشخصي، نسخ معرّف المستخدم) أو رابط دعوة خادم.",
     "useLinkedDiscord": "استخدام حساب Discord المرتبط بي"

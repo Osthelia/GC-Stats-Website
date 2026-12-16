@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "別名",
+    "age": "{age, plural, other {#歲}}",
+    "bornOn": "出生日期：{date}",
+    "happyBirthday": "生日快樂！",
     "tabOverview": "概覽",
     "tabMatches": "比賽",
     "tabTeamsHistory": "戰隊歷史",
@@ -2927,6 +2930,7 @@
         "fieldCountryPlaceholder": "搜尋國家…",
         "fieldCountryClear": "（無）",
         "fieldPronouns": "代詞",
+        "fieldBirthDate": "出生日期",
         "fieldPronounsNone": "（未指定）",
         "pronounFeminine": "她",
         "pronounMasculine": "他",
@@ -2965,6 +2969,8 @@
         "error": {
           "puuidInvalid": "{puuid} 不是有效的 PUUID（不含空格，最多 255 個字元）。",
           "puuidTaken": "{puuid} 已屬於 {handle}。",
+          "birthDateFuture": "出生日期不可為未來的日期。",
+          "birthDateTooOld": "出生日期不可早於1900年。",
           "required": "此欄位為必填項。",
           "tooLong": "此欄位過長。",
           "invalid": "值無效。",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "條目已處理。",
         "actionError": "出現了錯誤。",
         "field": {
+          "birthDate": "出生日期",
           "roster": "戰隊變更（自動檢測）",
           "membership_add": "新增名單記錄",
           "membership_edit": "修改名單記錄",
@@ -4480,7 +4487,19 @@
           "invalidStatus": "狀態無效。",
           "noMatches": "未選擇任何比賽。",
           "matchNotFound": "部分比賽在本賽事中不存在。"
-        }
+        },
+        "dateSectionTitle": "批次修改日期",
+        "dateSectionHint": "為某一輪次的所有比賽，或目前排定在某一天的所有比賽設定相同的日期和時間。可選擇僅限某個容器。",
+        "fieldDateScope": "比賽篩選方式",
+        "dateScopeRound": "輪次",
+        "dateScopeCurrentDate": "目前日期",
+        "dateRoundPlaceholder": "選擇輪次",
+        "roundOption": "第 {round} 輪",
+        "fieldCurrentDate": "目前日期",
+        "fieldNewDate": "新的日期和時間",
+        "dateSubmitButton": "修改日期",
+        "dateNoMatches": "沒有符合此條件的比賽。",
+        "dateSuccess": "{count, plural, other {已更新 # 場比賽}}"
       },
       "editor": {
         "title": "對陣表編輯器",
@@ -8069,7 +8088,6 @@
     "filterAllCategories": "所有類別",
     "filterAllYears": "所有年份",
     "sortLabel": "排序方式",
-    "sortDate": "日期",
     "sortName": "名稱",
     "live": "直播中",
     "noResults": "沒有符合這些篩選條件的賽事。",
@@ -8135,8 +8153,6 @@
     "filterDateFrom": "開始日期",
     "filterDateTo": "結束日期",
     "sortLabel": "排序方式",
-    "sortDate": "日期",
-    "sortTournament": "賽事",
     "noResults": "沒有符合這些篩選條件的比賽。",
     "fallbackNotice": "沒有符合這些篩選條件的比賽，以下展示最近的比賽。",
     "previous": "上一頁",
@@ -8224,7 +8240,8 @@
         "2": "他們"
       },
       "reason": "您為什麼建議進行此項修改？",
-      "liquipediaSourced": "來自 Liquipedia"
+      "liquipediaSourced": "來自 Liquipedia",
+      "birthDate": "出生日期"
     },
     "addTag": "新增",
     "countryPlaceholder": "搜尋國家…",
@@ -8388,7 +8405,10 @@
       "userLinkOtherPerson": "你的帳號已連結到另一位選手。如果兩份檔案是同一人，請聯絡工作人員將它們合併。",
       "sourceTooLong": "此連結過長（最多 500 個字元）。",
       "invalidSource": "此選項在此處不可用。",
-      "leftSourceRequiresLeft": "離隊來源要求成員已標記為離隊。"
+      "leftSourceRequiresLeft": "離隊來源要求成員已標記為離隊。",
+      "birthDateFuture": "出生日期不可為未來的日期。",
+      "birthDateTooOld": "出生日期不可早於1900年。",
+      "invalidDate": "日期無效。"
     },
     "discordIdHint": "Discord 使用者 ID(開發者模式,右鍵點選個人資料,複製使用者 ID)或伺服器邀請連結。",
     "useLinkedDiscord": "使用我已關聯的 Discord 帳號"

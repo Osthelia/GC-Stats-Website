@@ -56,7 +56,7 @@ export default async function PlayerSuggestEditPage({ params }: { params: Promis
     getTranslations({ locale: locale as AppLocale, namespace: "suggestEdit" }),
     getEntityLogos("person", id),
     getPlayerTeamHistory(game, id),
-    db.select({ pronouns: people.pronouns, aliases: people.aliases, isActive: people.isActive }).from(people).where(eq(people.id, id)).limit(1),
+    db.select({ pronouns: people.pronouns, birthDate: people.birthDate, aliases: people.aliases, isActive: people.isActive }).from(people).where(eq(people.id, id)).limit(1),
     getUserLinkStatus(game, userId, id),
     getLinkedDiscordId(userId),
   ]);

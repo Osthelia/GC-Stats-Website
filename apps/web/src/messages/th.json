@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "นามแฝง",
+    "age": "{age, plural, other {อายุ # ปี}}",
+    "bornOn": "เกิดวันที่ {date}",
+    "happyBirthday": "สุขสันต์วันเกิด!",
     "tabOverview": "ภาพรวม",
     "tabMatches": "แมตช์",
     "tabTeamsHistory": "ประวัติทีม",
@@ -2869,6 +2872,7 @@
         "fieldCountryPlaceholder": "ค้นหาประเทศ…",
         "fieldCountryClear": "(ไม่มี)",
         "fieldPronouns": "สรรพนาม",
+        "fieldBirthDate": "วันเกิด",
         "fieldPronounsNone": "(ไม่ระบุ)",
         "pronounFeminine": "เธอ (She/her)",
         "pronounMasculine": "เขา (He/him)",
@@ -2907,6 +2911,8 @@
         "error": {
           "puuidInvalid": "{puuid} ไม่ใช่ PUUID ที่ถูกต้อง (ห้ามมีช่องว่าง ไม่เกิน 255 ตัวอักษร)",
           "puuidTaken": "{puuid} เป็นของ {handle} อยู่แล้ว",
+          "birthDateFuture": "วันเกิดต้องไม่เป็นวันในอนาคต",
+          "birthDateTooOld": "วันเกิดต้องไม่ก่อนปี ค.ศ. 1900",
           "required": "จำเป็นต้องกรอกช่องนี้",
           "tooLong": "ช่องนี้ยาวเกินไป",
           "invalid": "ค่าไม่ถูกต้อง",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "ดำเนินการรายการแล้ว",
         "actionError": "เกิดข้อผิดพลาด",
         "field": {
+          "birthDate": "วันเกิด",
           "roster": "เปลี่ยนทีม (ตรวจพบอัตโนมัติ)",
           "membership_add": "เพิ่มเข้าโรสเตอร์",
           "membership_edit": "แก้ไขรายการในโรสเตอร์",
@@ -4476,7 +4483,19 @@
           "invalidStatus": "สถานะไม่ถูกต้อง",
           "noMatches": "ยังไม่ได้เลือกแมตช์",
           "matchNotFound": "ไม่พบบางแมตช์ในทัวร์นาเมนต์นี้"
-        }
+        },
+        "dateSectionTitle": "เปลี่ยนวันที่แบบกลุ่ม",
+        "dateSectionHint": "กำหนดวันและเวลาเดียวกันให้กับทุกแมตช์ในรอบ หรือทุกแมตช์ที่กำหนดไว้ในวันใดวันหนึ่ง สามารถจำกัดเฉพาะคอนเทนเนอร์เดียวได้",
+        "fieldDateScope": "เลือกแมตช์ตาม",
+        "dateScopeRound": "รอบ",
+        "dateScopeCurrentDate": "วันที่ปัจจุบัน",
+        "dateRoundPlaceholder": "เลือกรอบ",
+        "roundOption": "รอบ {round}",
+        "fieldCurrentDate": "วันที่ปัจจุบัน",
+        "fieldNewDate": "วันและเวลาใหม่",
+        "dateSubmitButton": "เปลี่ยนวันที่",
+        "dateNoMatches": "ไม่มีแมตช์ที่ตรงกับการเลือกนี้",
+        "dateSuccess": "{count, plural, other {อัปเดตแล้ว # แมตช์}}"
       },
       "editor": {
         "title": "ตัวแก้ไขสายการแข่งขัน",
@@ -8069,7 +8088,6 @@
     "filterAllCategories": "ทุกหมวดหมู่",
     "filterAllYears": "ทุกปี",
     "sortLabel": "เรียงตาม",
-    "sortDate": "วันที่",
     "sortName": "ชื่อ",
     "live": "ถ่ายทอดสด",
     "noResults": "ไม่มีทัวร์นาเมนต์ที่ตรงกับตัวกรองเหล่านี้",
@@ -8135,8 +8153,6 @@
     "filterDateFrom": "วันเริ่มต้น",
     "filterDateTo": "วันสิ้นสุด",
     "sortLabel": "เรียงตาม",
-    "sortDate": "วันที่",
-    "sortTournament": "ทัวร์นาเมนต์",
     "noResults": "ไม่มีแมตช์ที่ตรงกับตัวกรองเหล่านี้",
     "fallbackNotice": "ไม่มีแมตช์ที่ตรงกับตัวกรองเหล่านี้ จึงแสดงแมตช์ล่าสุดแทน",
     "previous": "ก่อนหน้า",
@@ -8224,7 +8240,8 @@
         "2": "พวกเขา (They/them)"
       },
       "reason": "ทำไมคุณจึงเสนอการเปลี่ยนแปลงนี้?",
-      "liquipediaSourced": "นำมาจาก Liquipedia"
+      "liquipediaSourced": "นำมาจาก Liquipedia",
+      "birthDate": "วันเกิด"
     },
     "addTag": "เพิ่ม",
     "countryPlaceholder": "ค้นหาประเทศ…",
@@ -8388,7 +8405,10 @@
       "userLinkOtherPerson": "บัญชีของคุณเชื่อมโยงกับผู้เล่นอื่นแล้ว หากทั้งสองโปรไฟล์เป็นคนเดียวกัน โปรดขอให้ทีมงานรวมโปรไฟล์",
       "sourceTooLong": "ลิงก์นี้ยาวเกินไป (สูงสุด 500 ตัวอักษร)",
       "invalidSource": "ตัวเลือกนี้ใช้ไม่ได้ที่นี่",
-      "leftSourceRequiresLeft": "แหล่งที่มาของการออกต้องทำเครื่องหมายว่าสมาชิกออกแล้ว"
+      "leftSourceRequiresLeft": "แหล่งที่มาของการออกต้องทำเครื่องหมายว่าสมาชิกออกแล้ว",
+      "birthDateFuture": "วันเกิดต้องไม่เป็นวันในอนาคต",
+      "birthDateTooOld": "วันเกิดต้องไม่ก่อนปี ค.ศ. 1900",
+      "invalidDate": "วันที่ไม่ถูกต้อง"
     },
     "discordIdHint": "Discord User ID (โหมดนักพัฒนา, คลิกขวาที่โปรไฟล์, คัดลอก User ID) หรือลิงก์เชิญเซิร์ฟเวอร์",
     "useLinkedDiscord": "ใช้บัญชี Discord ที่เชื่อมต่อไว้"

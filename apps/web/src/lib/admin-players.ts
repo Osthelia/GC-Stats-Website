@@ -187,6 +187,7 @@ export type AdminPlayerProfile = {
   countryCode: string | null;
   secondaryCountryCode: string | null;
   pronouns: number | null;
+  birthDate: string | null;
   bio: string | null;
   vlrId: number | null;
   valId: string | null;
@@ -220,6 +221,7 @@ export async function getAdminPlayer(game: GameSlug, id: number): Promise<AdminP
     countryCode: row.person.countryCode,
     secondaryCountryCode: row.person.secondaryCountryCode,
     pronouns: row.person.pronouns,
+    birthDate: row.person.birthDate,
     bio: row.person.bio,
     vlrId: row.person.vlrId,
     valId: row.person.valId,

@@ -53,6 +53,7 @@ export async function buildAccountExport(userId: string) {
         firstName: people.firstName,
         lastName: people.lastName,
         countryCode: people.countryCode,
+        birthDate: people.birthDate,
         bio: people.bio,
       })
       .from(people)

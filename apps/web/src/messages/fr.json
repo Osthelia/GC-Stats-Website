@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "Alias",
+    "age": "{age, plural, one {# an} other {# ans}}",
+    "bornOn": "Date de naissance : {date}",
+    "happyBirthday": "Joyeux anniversaire !",
     "tabOverview": "Aperçu",
     "tabMatches": "Matchs",
     "tabTeamsHistory": "Historique équipes",
@@ -2869,6 +2872,7 @@
         "fieldCountryPlaceholder": "Rechercher un pays…",
         "fieldCountryClear": "(Aucun)",
         "fieldPronouns": "Pronoms",
+        "fieldBirthDate": "Date de naissance",
         "fieldPronounsNone": "(Non précisé)",
         "pronounFeminine": "Elle",
         "pronounMasculine": "Il",
@@ -2907,6 +2911,8 @@
         "error": {
           "puuidInvalid": "{puuid} n'est pas un PUUID valide (sans espace, 255 caractères maximum).",
           "puuidTaken": "{puuid} appartient déjà à {handle}.",
+          "birthDateFuture": "La date de naissance ne peut pas être dans le futur.",
+          "birthDateTooOld": "La date de naissance ne peut pas être antérieure à 1900.",
           "required": "Ce champ est requis.",
           "tooLong": "Ce champ est trop long.",
           "invalid": "Valeur invalide.",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "Élément traité.",
         "actionError": "Une erreur est survenue.",
         "field": {
+          "birthDate": "Date de naissance",
           "roster": "Changement d'équipe (détection auto)",
           "membership_add": "Ajout au roster",
           "membership_edit": "Modification d'une entrée de roster",
@@ -8081,7 +8088,6 @@
     "filterAllCategories": "Toutes les catégories",
     "filterAllYears": "Toutes les années",
     "sortLabel": "Trier par",
-    "sortDate": "Date",
     "sortName": "Nom",
     "live": "En direct",
     "noResults": "Aucun tournoi ne correspond à ces filtres.",
@@ -8147,8 +8153,6 @@
     "filterDateFrom": "Date de début",
     "filterDateTo": "Date de fin",
     "sortLabel": "Trier par",
-    "sortDate": "Date",
-    "sortTournament": "Tournoi",
     "noResults": "Aucun match ne correspond à ces filtres.",
     "fallbackNotice": "Aucun match ne correspond à ces filtres, affichage des matchs les plus récents à la place.",
     "previous": "Précédent",
@@ -8236,7 +8240,8 @@
         "2": "Iel"
       },
       "reason": "Pourquoi suggérez-vous ce changement ?",
-      "liquipediaSourced": "Repris de Liquipedia"
+      "liquipediaSourced": "Repris de Liquipedia",
+      "birthDate": "Date de naissance"
     },
     "addTag": "Ajouter",
     "countryPlaceholder": "Rechercher un pays…",
@@ -8400,7 +8405,10 @@
       "userLinkOtherPerson": "Votre compte est déjà lié à un autre joueur. Si les deux profils sont la même personne, demandez au staff de les fusionner.",
       "sourceTooLong": "Ce lien est trop long (500 caractères maximum).",
       "invalidSource": "Cette option n'est pas disponible ici.",
-      "leftSourceRequiresLeft": "Une source de départ nécessite que le membre soit marqué comme parti."
+      "leftSourceRequiresLeft": "Une source de départ nécessite que le membre soit marqué comme parti.",
+      "birthDateFuture": "La date de naissance ne peut pas être dans le futur.",
+      "birthDateTooOld": "La date de naissance ne peut pas être antérieure à 1900.",
+      "invalidDate": "Date invalide."
     },
     "discordIdHint": "ID utilisateur Discord (Mode développeur, clic droit sur le profil, Copier l'identifiant) ou lien d'invitation de serveur.",
     "useLinkedDiscord": "Utiliser mon compte Discord lié"

@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "Takma adlar",
+    "age": "{age, plural, other {# yaşında}}",
+    "bornOn": "Doğum tarihi: {date}",
+    "happyBirthday": "Doğum günün kutlu olsun!",
     "tabOverview": "Genel bakış",
     "tabMatches": "Maçlar",
     "tabTeamsHistory": "Takım geçmişi",
@@ -2869,6 +2872,7 @@
         "fieldCountryPlaceholder": "Bir ülke ara…",
         "fieldCountryClear": "(Yok)",
         "fieldPronouns": "Zamirler",
+        "fieldBirthDate": "Doğum tarihi",
         "fieldPronounsNone": "(Belirtilmedi)",
         "pronounFeminine": "O (kadın)",
         "pronounMasculine": "O (erkek)",
@@ -2907,6 +2911,8 @@
         "error": {
           "puuidInvalid": "{puuid} geçerli bir PUUID değil (boşluk olmadan, en fazla 255 karakter).",
           "puuidTaken": "{puuid} zaten {handle} adlı oyuncuya ait.",
+          "birthDateFuture": "Doğum tarihi gelecekte olamaz.",
+          "birthDateTooOld": "Doğum tarihi 1900 yılından önce olamaz.",
           "required": "Bu alan zorunludur.",
           "tooLong": "Bu alan çok uzun.",
           "invalid": "Geçersiz değer.",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "Öğe çözümlendi.",
         "actionError": "Bir şeyler ters gitti.",
         "field": {
+          "birthDate": "Doğum tarihi",
           "roster": "Takım değişikliği (otomatik tespit)",
           "membership_add": "Kadro eklemesi",
           "membership_edit": "Kadro kaydı düzenlemesi",
@@ -4476,7 +4483,19 @@
           "invalidStatus": "Geçersiz durum.",
           "noMatches": "Hiç maç seçilmedi.",
           "matchNotFound": "Maçlardan biri bu turnuvada bulunamadı."
-        }
+        },
+        "dateSectionTitle": "Toplu tarih değişikliği",
+        "dateSectionHint": "Bir turdaki tüm maçlara veya şu anda belirli bir güne planlanmış tüm maçlara aynı tarih ve saati uygular. İsteğe bağlı olarak tek bir konteynerle sınırlandırılabilir.",
+        "fieldDateScope": "Maçları şuna göre seç",
+        "dateScopeRound": "Tur",
+        "dateScopeCurrentDate": "Mevcut tarih",
+        "dateRoundPlaceholder": "Bir tur seçin",
+        "roundOption": "Tur {round}",
+        "fieldCurrentDate": "Mevcut tarih",
+        "fieldNewDate": "Yeni tarih ve saat",
+        "dateSubmitButton": "Tarihi değiştir",
+        "dateNoMatches": "Bu seçime uyan maç yok.",
+        "dateSuccess": "{count, plural, one {# maç güncellendi} other {# maç güncellendi}}"
       },
       "editor": {
         "title": "Braket editörü",
@@ -8069,7 +8088,6 @@
     "filterAllCategories": "Tüm kategoriler",
     "filterAllYears": "Tüm yıllar",
     "sortLabel": "Sırala",
-    "sortDate": "Tarih",
     "sortName": "İsim",
     "live": "Canlı",
     "noResults": "Bu filtrelere uyan turnuva yok.",
@@ -8135,8 +8153,6 @@
     "filterDateFrom": "Başlangıç tarihi",
     "filterDateTo": "Bitiş tarihi",
     "sortLabel": "Sırala",
-    "sortDate": "Tarih",
-    "sortTournament": "Turnuva",
     "noResults": "Bu filtrelere uyan maç yok.",
     "fallbackNotice": "Bu filtrelere uyan maç yok, bunun yerine en son maçlar gösteriliyor.",
     "previous": "Önceki",
@@ -8224,7 +8240,8 @@
         "2": "Onlar"
       },
       "reason": "Bu değişikliği neden öneriyorsunuz?",
-      "liquipediaSourced": "Liquipedia'dan alındı"
+      "liquipediaSourced": "Liquipedia'dan alındı",
+      "birthDate": "Doğum tarihi"
     },
     "addTag": "Ekle",
     "countryPlaceholder": "Bir ülke ara…",
@@ -8388,7 +8405,10 @@
       "userLinkOtherPerson": "Hesabın zaten başka bir oyuncuya bağlı. İki profil aynı kişiyse ekipten birleştirmesini iste.",
       "sourceTooLong": "Bu bağlantı çok uzun (en fazla 500 karakter).",
       "invalidSource": "Bu seçenek burada kullanılamaz.",
-      "leftSourceRequiresLeft": "Ayrılış kaynağı için üyenin ayrıldı olarak işaretlenmesi gerekir."
+      "leftSourceRequiresLeft": "Ayrılış kaynağı için üyenin ayrıldı olarak işaretlenmesi gerekir.",
+      "birthDateFuture": "Doğum tarihi gelecekte olamaz.",
+      "birthDateTooOld": "Doğum tarihi 1900 yılından önce olamaz.",
+      "invalidDate": "Geçersiz tarih."
     },
     "discordIdHint": "Discord kullanıcı kimliği (Geliştirici modu, profile sağ tık, Kullanıcı Kimliğini Kopyala) veya sunucu davet bağlantısı.",
     "useLinkedDiscord": "Bağlı Discord hesabımı kullan"

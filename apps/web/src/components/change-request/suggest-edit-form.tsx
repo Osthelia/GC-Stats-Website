@@ -82,7 +82,7 @@ export function SuggestEditForm({
   const t = useTranslations("suggestEdit");
   const fields = fieldsForSubject(subjectType);
   const textLikeFields = fields.filter(
-    (f) => f.type === "text" || f.type === "textarea" || f.type === "url" || f.type === "discordId" || f.type === "country" || f.type === "select",
+    (f) => f.type === "text" || f.type === "textarea" || f.type === "url" || f.type === "date" || f.type === "discordId" || f.type === "country" || f.type === "select",
   );
   const booleanFields = fields.filter((f) => f.type === "boolean");
   const tagsFields = fields.filter((f) => f.type === "tags");
@@ -288,7 +288,7 @@ export function SuggestEditForm({
         {label}
         <input
           id={`field-${def.key}`}
-          type={def.type === "url" ? "url" : "text"}
+          type={def.type === "url" || def.type === "date" ? def.type : "text"}
           value={values[def.key] ?? ""}
           onChange={(e) => setValue(def.key, e.target.value)}
           aria-invalid={!!error}

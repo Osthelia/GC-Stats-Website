@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "Alias",
+    "age": "{age, plural, other {# tahun}}",
+    "bornOn": "Tanggal lahir: {date}",
+    "happyBirthday": "Selamat ulang tahun!",
     "tabOverview": "Ikhtisar",
     "tabMatches": "Pertandingan",
     "tabTeamsHistory": "Riwayat tim",
@@ -2927,6 +2930,7 @@
         "fieldCountryPlaceholder": "Cari negara…",
         "fieldCountryClear": "(Tidak ada)",
         "fieldPronouns": "Kata ganti",
+        "fieldBirthDate": "Tanggal lahir",
         "fieldPronounsNone": "(Tidak ditentukan)",
         "pronounFeminine": "She/her",
         "pronounMasculine": "He/him",
@@ -2965,6 +2969,8 @@
         "error": {
           "puuidInvalid": "{puuid} bukan PUUID yang valid (tanpa spasi, maksimal 255 karakter).",
           "puuidTaken": "{puuid} sudah dimiliki oleh {handle}.",
+          "birthDateFuture": "Tanggal lahir tidak boleh di masa depan.",
+          "birthDateTooOld": "Tanggal lahir tidak boleh sebelum tahun 1900.",
           "required": "Kolom ini wajib diisi.",
           "tooLong": "Kolom ini terlalu panjang.",
           "invalid": "Nilai tidak valid.",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "Item diselesaikan.",
         "actionError": "Terjadi kesalahan.",
         "field": {
+          "birthDate": "Tanggal lahir",
           "roster": "Perubahan tim (terdeteksi otomatis)",
           "membership_add": "Penambahan roster",
           "membership_edit": "Suntingan entri roster",
@@ -4480,7 +4487,19 @@
           "invalidStatus": "Status tidak valid.",
           "noMatches": "Tidak ada pertandingan dipilih.",
           "matchNotFound": "Salah satu pertandingan tidak ditemukan di turnamen ini."
-        }
+        },
+        "dateSectionTitle": "Ubah tanggal massal",
+        "dateSectionHint": "Menetapkan tanggal dan waktu yang sama untuk semua pertandingan dalam satu ronde, atau semua pertandingan yang saat ini dijadwalkan pada hari tertentu. Dapat dibatasi pada satu kontainer.",
+        "fieldDateScope": "Pilih pertandingan berdasarkan",
+        "dateScopeRound": "Ronde",
+        "dateScopeCurrentDate": "Tanggal saat ini",
+        "dateRoundPlaceholder": "Pilih ronde",
+        "roundOption": "Ronde {round}",
+        "fieldCurrentDate": "Tanggal saat ini",
+        "fieldNewDate": "Tanggal dan waktu baru",
+        "dateSubmitButton": "Ubah tanggal",
+        "dateNoMatches": "Tidak ada pertandingan yang cocok dengan pilihan ini.",
+        "dateSuccess": "{count, plural, other {# pertandingan diperbarui}}"
       },
       "editor": {
         "title": "Editor bracket",
@@ -8069,7 +8088,6 @@
     "filterAllCategories": "Semua kategori",
     "filterAllYears": "Semua tahun",
     "sortLabel": "Urutkan berdasarkan",
-    "sortDate": "Tanggal",
     "sortName": "Nama",
     "live": "Langsung",
     "noResults": "Tidak ada turnamen yang cocok dengan filter ini.",
@@ -8135,8 +8153,6 @@
     "filterDateFrom": "Tanggal mulai",
     "filterDateTo": "Tanggal selesai",
     "sortLabel": "Urutkan berdasarkan",
-    "sortDate": "Tanggal",
-    "sortTournament": "Turnamen",
     "noResults": "Tidak ada pertandingan yang cocok dengan filter ini.",
     "fallbackNotice": "Tidak ada pertandingan yang cocok dengan filter ini, menampilkan pertandingan terbaru sebagai gantinya.",
     "previous": "Sebelumnya",
@@ -8224,7 +8240,8 @@
         "2": "They/them"
       },
       "reason": "Mengapa Anda mengusulkan perubahan ini?",
-      "liquipediaSourced": "Diambil dari Liquipedia"
+      "liquipediaSourced": "Diambil dari Liquipedia",
+      "birthDate": "Tanggal lahir"
     },
     "addTag": "Tambah",
     "countryPlaceholder": "Cari negara…",
@@ -8388,7 +8405,10 @@
       "userLinkOtherPerson": "Akun Anda sudah tertaut ke pemain lain. Jika kedua profil adalah orang yang sama, minta staf untuk menggabungkannya.",
       "sourceTooLong": "Tautan ini terlalu panjang (maksimal 500 karakter).",
       "invalidSource": "Opsi ini tidak tersedia di sini.",
-      "leftSourceRequiresLeft": "Sumber kepergian mengharuskan anggota ditandai sudah keluar."
+      "leftSourceRequiresLeft": "Sumber kepergian mengharuskan anggota ditandai sudah keluar.",
+      "birthDateFuture": "Tanggal lahir tidak boleh di masa depan.",
+      "birthDateTooOld": "Tanggal lahir tidak boleh sebelum tahun 1900.",
+      "invalidDate": "Tanggal tidak valid."
     },
     "discordIdHint": "ID pengguna Discord (mode Developer, klik kanan pada profil, Salin ID Pengguna) atau tautan undangan server.",
     "useLinkedDiscord": "Gunakan akun Discord saya yang tertaut"

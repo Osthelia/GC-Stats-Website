@@ -1535,6 +1535,9 @@
   },
   "playerPage": {
     "aliases": "Biệt danh",
+    "age": "{age, plural, other {# tuổi}}",
+    "bornOn": "Ngày sinh: {date}",
+    "happyBirthday": "Chúc mừng sinh nhật!",
     "tabOverview": "Tổng quan",
     "tabMatches": "Trận đấu",
     "tabTeamsHistory": "Lịch sử đội",
@@ -2927,6 +2930,7 @@
         "fieldCountryPlaceholder": "Tìm một quốc gia…",
         "fieldCountryClear": "(Không có)",
         "fieldPronouns": "Đại từ nhân xưng",
+        "fieldBirthDate": "Ngày sinh",
         "fieldPronounsNone": "(Không chỉ định)",
         "pronounFeminine": "She/her",
         "pronounMasculine": "He/him",
@@ -2965,6 +2969,8 @@
         "error": {
           "puuidInvalid": "{puuid} không phải PUUID hợp lệ (không có khoảng trắng, tối đa 255 ký tự).",
           "puuidTaken": "{puuid} đã thuộc về {handle}.",
+          "birthDateFuture": "Ngày sinh không được ở tương lai.",
+          "birthDateTooOld": "Ngày sinh không được trước năm 1900.",
           "required": "Trường này là bắt buộc.",
           "tooLong": "Trường này quá dài.",
           "invalid": "Giá trị không hợp lệ.",
@@ -3610,6 +3616,7 @@
         "actionSuccess": "Đã xử lý mục.",
         "actionError": "Đã xảy ra lỗi.",
         "field": {
+          "birthDate": "Ngày sinh",
           "roster": "Thay đổi đội (phát hiện tự động)",
           "membership_add": "Thêm vào đội hình",
           "membership_edit": "Sửa mục đội hình",
@@ -4480,7 +4487,19 @@
           "invalidStatus": "Trạng thái không hợp lệ.",
           "noMatches": "Chưa chọn trận đấu nào.",
           "matchNotFound": "Không tìm thấy một trong các trận đấu trong giải đấu này."
-        }
+        },
+        "dateSectionTitle": "Đổi ngày hàng loạt",
+        "dateSectionHint": "Đặt cùng một ngày giờ cho tất cả trận đấu trong một vòng, hoặc tất cả trận đấu hiện được xếp lịch vào một ngày nhất định. Có thể giới hạn trong một vùng chứa.",
+        "fieldDateScope": "Chọn trận đấu theo",
+        "dateScopeRound": "Vòng",
+        "dateScopeCurrentDate": "Ngày hiện tại",
+        "dateRoundPlaceholder": "Chọn một vòng",
+        "roundOption": "Vòng {round}",
+        "fieldCurrentDate": "Ngày hiện tại",
+        "fieldNewDate": "Ngày giờ mới",
+        "dateSubmitButton": "Đổi ngày",
+        "dateNoMatches": "Không có trận đấu nào khớp với lựa chọn này.",
+        "dateSuccess": "{count, plural, other {Đã cập nhật # trận đấu}}"
       },
       "editor": {
         "title": "Trình chỉnh sửa nhánh đấu",
@@ -8069,7 +8088,6 @@
     "filterAllCategories": "Tất cả danh mục",
     "filterAllYears": "Tất cả các năm",
     "sortLabel": "Sắp xếp theo",
-    "sortDate": "Ngày",
     "sortName": "Tên",
     "live": "Trực tiếp",
     "noResults": "Không có giải đấu nào khớp với các bộ lọc này.",
@@ -8135,8 +8153,6 @@
     "filterDateFrom": "Ngày bắt đầu",
     "filterDateTo": "Ngày kết thúc",
     "sortLabel": "Sắp xếp theo",
-    "sortDate": "Ngày",
-    "sortTournament": "Giải đấu",
     "noResults": "Không có trận đấu nào khớp với các bộ lọc này.",
     "fallbackNotice": "Không có trận đấu nào khớp với các bộ lọc này, hiển thị các trận đấu gần đây nhất thay thế.",
     "previous": "Trước",
@@ -8224,7 +8240,8 @@
         "2": "They/them"
       },
       "reason": "Tại sao bạn đề xuất thay đổi này?",
-      "liquipediaSourced": "Lấy từ Liquipedia"
+      "liquipediaSourced": "Lấy từ Liquipedia",
+      "birthDate": "Ngày sinh"
     },
     "addTag": "Thêm",
     "countryPlaceholder": "Tìm một quốc gia…",
@@ -8388,7 +8405,10 @@
       "userLinkOtherPerson": "Tài khoản của bạn đã được liên kết với một tuyển thủ khác. Nếu hai hồ sơ là cùng một người, hãy nhờ ban quản trị gộp chúng lại.",
       "sourceTooLong": "Liên kết này quá dài (tối đa 500 ký tự).",
       "invalidSource": "Tùy chọn này không khả dụng ở đây.",
-      "leftSourceRequiresLeft": "Nguồn rời đi yêu cầu thành viên phải được đánh dấu là đã rời."
+      "leftSourceRequiresLeft": "Nguồn rời đi yêu cầu thành viên phải được đánh dấu là đã rời.",
+      "birthDateFuture": "Ngày sinh không được ở tương lai.",
+      "birthDateTooOld": "Ngày sinh không được trước năm 1900.",
+      "invalidDate": "Ngày không hợp lệ."
     },
     "discordIdHint": "ID người dùng Discord (chế độ Developer, nhấp chuột phải vào hồ sơ, Copy User ID) hoặc liên kết mời máy chủ.",
     "useLinkedDiscord": "Dùng tài khoản Discord đã liên kết của tôi"
