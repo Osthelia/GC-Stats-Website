@@ -9819,5 +9819,9 @@
     "required": "Ten parametr jest wymagany.",
     "responseShape": "Struktura odpowiedzi",
     "statusCodes": "Kody statusu"
+  },
+  "rosterAnnouncement": {
+    "join": "Ogłoszenie o dołączeniu",
+    "left": "Ogłoszenie o odejściu"
   }
 }

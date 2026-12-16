@@ -11,6 +11,7 @@ import { Link } from "@/i18n/navigation";
 import type { TeamFormerMember } from "@/lib/team-page-data";
 import { displayMonthYear } from "@/lib/daterange";
 import { slugify } from "@/lib/entity-id";
+import { RosterAnnouncementLinks } from "@/components/site/roster-announcement-links";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 import { LaneIcons } from "@/components/match/lol-icon";
 
@@ -40,11 +41,13 @@ export async function TeamFormerMembers({
   segment,
   limit = FORMER_MEMBERS_PREVIEW,
   linkHref,
+  showAnnouncements = false,
 }: {
   members: TeamFormerMember[];
   segment: string;
   limit?: number | null;
   linkHref?: string | null;
+  showAnnouncements?: boolean;
 }) {
   const t = await getTranslations("teamPage");
   const shown = limit == null ? members : members.slice(0, limit);
@@ -67,38 +70,43 @@ export async function TeamFormerMembers({
       ) : (
         <div className="overflow-hidden rounded-xl border border-neutral-800">
           {shown.map((m) => (
-            <Link
+            <div
               key={`${m.personId}-${m.role}-${m.since}`}
-              href={`/player/${m.personId}/${slugify(m.handle)}`}
-              className="grid grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-2.5 border-b border-neutral-900 bg-[var(--gcs-surface-2)] p-2.5 transition-colors last:border-b-0 hover:bg-[var(--gcs-hover)]"
+              className="border-b border-neutral-900 bg-[var(--gcs-surface-2)] transition-colors last:border-b-0 hover:bg-[var(--gcs-hover)]"
             >
-              <span className="flex h-[30px] w-[30px] flex-none items-center justify-center overflow-hidden rounded-lg bg-white/[0.06] text-[13px] font-black text-neutral-400">
-                {m.photoUrl || m.photoUrlLight ? (
-                  <ThemedLogoImage
-                    dark={m.photoUrl ?? m.photoUrlLight!}
-                    light={m.photoUrlLight ?? m.photoUrl!}
-                    alt={m.handle}
-                    width={30}
-                    height={30}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  m.handle.charAt(0).toUpperCase()
-                )}
-              </span>
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="flex items-center gap-1.5 truncate text-[13.5px] font-semibold text-neutral-100">
-                  {m.handle}
-                  <LaneIcons lanes={m.lanes} size={14} />
+              <Link
+                href={`/player/${m.personId}/${slugify(m.handle)}`}
+                className="grid grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-2.5 p-2.5 active:opacity-70"
+              >
+                <span className="flex h-[30px] w-[30px] flex-none items-center justify-center overflow-hidden rounded-lg bg-white/[0.06] text-[13px] font-black text-neutral-400">
+                  {m.photoUrl || m.photoUrlLight ? (
+                    <ThemedLogoImage
+                      dark={m.photoUrl ?? m.photoUrlLight!}
+                      light={m.photoUrlLight ?? m.photoUrl!}
+                      alt={m.handle}
+                      width={30}
+                      height={30}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    m.handle.charAt(0).toUpperCase()
+                  )}
                 </span>
-                <span className="font-mono text-[9.5px] tracking-widest uppercase" style={{ color: mutedRoleColor(m.role) }}>
-                  {t.has(`role.${m.role}` as "role.player") ? t(`role.${m.role}` as "role.player", { pronouns: m.pronouns ?? 2 }) : m.role}
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="flex items-center gap-1.5 truncate text-[13.5px] font-semibold text-neutral-100">
+                    {m.handle}
+                    <LaneIcons lanes={m.lanes} size={14} />
+                  </span>
+                  <span className="font-mono text-[9.5px] tracking-widest uppercase" style={{ color: mutedRoleColor(m.role) }}>
+                    {t.has(`role.${m.role}` as "role.player") ? t(`role.${m.role}` as "role.player", { pronouns: m.pronouns ?? 2 }) : m.role}
+                  </span>
                 </span>
-              </span>
-              <span className="font-mono text-[10.5px] text-neutral-600">
-                {displayMonthYear(m.since, t("unknownDate"))} – {displayMonthYear(m.until, t("unknownDate"))}
-              </span>
-            </Link>
+                <span className="font-mono text-[10.5px] text-neutral-600">
+                  {displayMonthYear(m.since, t("unknownDate"))} – {displayMonthYear(m.until, t("unknownDate"))}
+                </span>
+              </Link>
+              {showAnnouncements && <RosterAnnouncementLinks joinSource={m.joinSource} leftSource={m.leftSource} className="pr-2.5 pb-2.5 pl-[50px]" />}
+            </div>
           ))}
         </div>
       )}

@@ -12,6 +12,7 @@ import type { PlayerTeamHistoryEntry } from "@/lib/player-page-data";
 import { TeamBadge } from "@/components/home/team-badge";
 import { displayMonthYear } from "@/lib/daterange";
 import { slugify } from "@/lib/entity-id";
+import { RosterAnnouncementLinks } from "@/components/site/roster-announcement-links";
 import { LaneIcons } from "@/components/match/lol-icon";
 
 // Same muted role coloring as `TeamFormerMembers` — former teams should
@@ -38,6 +39,7 @@ export async function PlayerFormerTeams({
   segment,
   limit = MAX_SHOWN,
   linkHref,
+  showAnnouncements = false,
   pronouns,
 }: {
   teams: PlayerTeamHistoryEntry[];
@@ -45,6 +47,7 @@ export async function PlayerFormerTeams({
   segment: string;
   limit?: number | null;
   linkHref?: string | null;
+  showAnnouncements?: boolean;
 }) {
   const t = await getTranslations("playerPage");
   const tRoles = await getTranslations("teamPage.role");
@@ -68,25 +71,30 @@ export async function PlayerFormerTeams({
       ) : (
         <div className="overflow-hidden rounded-xl border border-neutral-800">
           {shown.map((team) => (
-            <Link
+            <div
               key={`${team.teamId}-${team.role}-${team.since}`}
-              href={`/team/${team.teamId}/${slugify(team.teamName)}`}
-              className="grid grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-2.5 border-b border-neutral-900 bg-[var(--gcs-surface-2)] p-2.5 transition-colors last:border-b-0 hover:bg-[var(--gcs-hover)]"
+              className="border-b border-neutral-900 bg-[var(--gcs-surface-2)] transition-colors last:border-b-0 hover:bg-[var(--gcs-hover)]"
             >
-              <TeamBadge tag={team.teamShortName ?? team.teamName} logoUrl={team.teamLogoUrl} logoUrlLight={team.teamLogoUrlLight} size={30} />
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="truncate text-[13.5px] font-semibold text-neutral-100">{team.teamName}</span>
-                <span className="flex items-center gap-1.5">
-                  <span className="font-mono text-[9.5px] tracking-widest uppercase" style={{ color: mutedRoleColor(team.role) }}>
-                    {tRoles.has(team.role) ? tRoles(team.role, { pronouns: pronouns ?? 2 }) : team.role}
+              <Link
+                href={`/team/${team.teamId}/${slugify(team.teamName)}`}
+                className="grid grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-2.5 p-2.5 active:opacity-70"
+              >
+                <TeamBadge tag={team.teamShortName ?? team.teamName} logoUrl={team.teamLogoUrl} logoUrlLight={team.teamLogoUrlLight} size={30} />
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="truncate text-[13.5px] font-semibold text-neutral-100">{team.teamName}</span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="font-mono text-[9.5px] tracking-widest uppercase" style={{ color: mutedRoleColor(team.role) }}>
+                      {tRoles.has(team.role) ? tRoles(team.role, { pronouns: pronouns ?? 2 }) : team.role}
+                    </span>
+                    <LaneIcons lanes={team.lanes} size={12} />
                   </span>
-                  <LaneIcons lanes={team.lanes} size={12} />
                 </span>
-              </span>
-              <span className="font-mono text-[10.5px] text-neutral-600">
-                {displayMonthYear(team.since, t("unknownDate"))} – {displayMonthYear(team.until, t("unknownDate"))}
-              </span>
-            </Link>
+                <span className="font-mono text-[10.5px] text-neutral-600">
+                  {displayMonthYear(team.since, t("unknownDate"))} – {displayMonthYear(team.until, t("unknownDate"))}
+                </span>
+              </Link>
+              {showAnnouncements && <RosterAnnouncementLinks joinSource={team.joinSource} leftSource={team.leftSource} className="pr-2.5 pb-2.5 pl-[50px]" />}
+            </div>
           ))}
         </div>
       )}

@@ -9819,5 +9819,9 @@
     "required": "هذا المعامل مطلوب.",
     "responseShape": "بنية الاستجابة",
     "statusCodes": "رموز الحالة"
+  },
+  "rosterAnnouncement": {
+    "join": "إعلان الانضمام",
+    "left": "إعلان المغادرة"
   }
 }

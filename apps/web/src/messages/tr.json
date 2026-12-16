@@ -9819,5 +9819,9 @@
     "required": "Bu parametre zorunlu.",
     "responseShape": "Yanıt yapısı",
     "statusCodes": "Durum kodları"
+  },
+  "rosterAnnouncement": {
+    "join": "Katılım duyurusu",
+    "left": "Ayrılık duyurusu"
   }
 }

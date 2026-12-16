@@ -9819,5 +9819,9 @@
     "required": "Parameter ini wajib.",
     "responseShape": "Bentuk respons",
     "statusCodes": "Kode status"
+  },
+  "rosterAnnouncement": {
+    "join": "Pengumuman bergabung",
+    "left": "Pengumuman keluar"
   }
 }

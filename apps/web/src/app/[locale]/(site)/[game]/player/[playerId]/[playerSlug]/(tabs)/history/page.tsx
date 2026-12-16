@@ -55,10 +55,10 @@ export default async function PlayerHistoryPage({
         <h1 className="mb-6 text-lg font-black tracking-tight text-neutral-50">{t("historyTitle", { player: player.handle })}</h1>
 
         <div className="flex flex-col gap-8">
-          <PlayerCurrentTeam teams={teamHistory.current} pronouns={player.pronouns} />
+          <PlayerCurrentTeam teams={teamHistory.current} pronouns={player.pronouns} showAnnouncements />
 
           <div>
-            <PlayerFormerTeams teams={pageFormers} pronouns={player.pronouns} segment={basePath} limit={null} linkHref={null} />
+            <PlayerFormerTeams teams={pageFormers} pronouns={player.pronouns} segment={basePath} limit={null} linkHref={null} showAnnouncements />
             <ListPagination
               page={page}
               totalPages={totalPages}

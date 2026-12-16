@@ -9819,5 +9819,9 @@
     "required": "Questo parametro è obbligatorio.",
     "responseShape": "Struttura della risposta",
     "statusCodes": "Codici di stato"
+  },
+  "rosterAnnouncement": {
+    "join": "Annuncio di arrivo",
+    "left": "Annuncio di addio"
   }
 }

@@ -116,7 +116,7 @@ export async function TeamHeader({
         </Link>
       </HeaderUtilityBar>
 
-      <div className="relative mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 pt-9">
+      <div className="relative mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 pt-14 sm:pt-9">
         {/* Fixed bottom padding on the row itself (not a child's margin) — a
             row with no bio/socials must still leave the same gap before the
             tabs, otherwise the tab bar rides up flush against the logo. */}
@@ -193,7 +193,7 @@ export async function TeamHeader({
             </div>
           </div>
 
-          <div className="flex w-full flex-none flex-col gap-2 sm:w-[300px]">
+          <div className="flex w-full flex-none flex-col gap-2 sm:mt-5 sm:w-[300px]">
             <div className="flex items-baseline gap-2">
               <span className="font-mono text-[10px] tracking-[0.12em] text-neutral-500 uppercase">{t("achievements")}</span>
               {achievements.items.length > 0 && (

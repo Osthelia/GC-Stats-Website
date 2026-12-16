@@ -9819,5 +9819,9 @@
     "required": "필수 매개변수입니다.",
     "responseShape": "응답 구조",
     "statusCodes": "상태 코드"
+  },
+  "rosterAnnouncement": {
+    "join": "합류 발표",
+    "left": "탈퇴 발표"
   }
 }

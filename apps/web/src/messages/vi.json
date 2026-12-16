@@ -9819,5 +9819,9 @@
     "required": "Tham số này là bắt buộc.",
     "responseShape": "Cấu trúc phản hồi",
     "statusCodes": "Mã trạng thái"
+  },
+  "rosterAnnouncement": {
+    "join": "Thông báo gia nhập",
+    "left": "Thông báo rời đội"
   }
 }

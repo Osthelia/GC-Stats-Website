@@ -9819,5 +9819,9 @@
     "required": "Kinakailangan ang parameter na ito.",
     "responseShape": "Anyo ng tugon",
     "statusCodes": "Mga status code"
+  },
+  "rosterAnnouncement": {
+    "join": "Anunsyo ng pagsali",
+    "left": "Anunsyo ng pag-alis"
   }
 }

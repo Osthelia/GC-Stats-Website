@@ -9819,5 +9819,9 @@
     "required": "此參數為必填。",
     "responseShape": "回應結構",
     "statusCodes": "狀態碼"
+  },
+  "rosterAnnouncement": {
+    "join": "加入公告",
+    "left": "離隊公告"
   }
 }

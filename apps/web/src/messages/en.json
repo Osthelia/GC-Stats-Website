@@ -9819,5 +9819,9 @@
     "required": "This parameter is required.",
     "responseShape": "Response shape",
     "statusCodes": "Status codes"
+  },
+  "rosterAnnouncement": {
+    "join": "Arrival announcement",
+    "left": "Departure announcement"
   }
 }

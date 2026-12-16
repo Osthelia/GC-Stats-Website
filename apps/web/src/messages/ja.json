@@ -9819,5 +9819,9 @@
     "required": "このパラメータは必須です。",
     "responseShape": "レスポンスの構造",
     "statusCodes": "ステータスコード"
+  },
+  "rosterAnnouncement": {
+    "join": "加入の発表",
+    "left": "脱退の発表"
   }
 }
