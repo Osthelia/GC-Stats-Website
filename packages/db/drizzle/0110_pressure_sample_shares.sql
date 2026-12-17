@@ -1,0 +1,2 @@
+ALTER TABLE "opendata_pressure_samples" ADD COLUMN "raised_share" real DEFAULT 0 NOT NULL;--> statement-breakpoint
+ALTER TABLE "opendata_pressure_samples" ADD COLUMN "active_share" real DEFAULT 0 NOT NULL;

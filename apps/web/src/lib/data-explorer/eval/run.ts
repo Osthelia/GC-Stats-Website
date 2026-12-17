@@ -4,6 +4,7 @@
  * Asks every question to each model and reports accuracy, latency and tokens.
  * Costs real money. Needs Cube running:
  * npx tsx --env-file=.env.local src/lib/data-explorer/eval/run.ts <provider:model>...
+ * Providers: infomaniak (platform key) and anthropic (CLAUDE_KEY).
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -49,11 +50,23 @@ function mistakes(query: ExplorerQuery | null, expected: Expected): string[] {
   for (const group of expected.measures) if (!group.some((m) => query.measures.includes(m))) found.push(`no measure ${group[0]}`);
   for (const d of expected.dimensions ?? []) if (!query.dimensions.includes(d)) found.push(`no dimension ${d}`);
   for (const [member, text] of expected.filters ?? []) {
-    if (!query.filters.some((f) => f.member === member && f.values.some((v) => v.toLowerCase().includes(text.toLowerCase())))) found.push(`no filter ${member} ${text}`);
+    // "_handle" stands for any handle: the field depends on the view.
+    const matches = (name: string) => (member.startsWith("_") ? name.endsWith(member) : name === member);
+    if (!query.filters.some((f) => matches(f.member) && f.values.some((v) => v.toLowerCase().includes(text.toLowerCase())))) found.push(`no filter ${member} ${text}`);
   }
+  // A named player, team or tournament with no period asked covers all time.
+  const members = (expected.filters ?? []).map(([member]) => member);
+  const named = members.some((m) => /(_handle|^team_name|^opponent_name|^tournament_name)$/.test(m));
+  if (named && !members.includes("played_at") && query.filters.some((f) => f.member === "played_at")) found.push("unwanted period");
   if (expected.order && query.order[0]?.direction !== expected.order) found.push("order");
   if (expected.limit && query.limit !== expected.limit) found.push("limit");
   return found;
+}
+
+function credentialsFor(provider: ModelProvider): ModelCredentials {
+  const apiKey = { infomaniak: process.env.GCS_INFOMANIAK_API_KEY, anthropic: process.env.CLAUDE_KEY, openai: undefined }[provider];
+  if (!apiKey) throw new Error(`No key to evaluate the provider "${provider}"`);
+  return { provider, apiKey, productId: process.env.GCS_INFOMANIAK_PRODUCT_ID };
 }
 
 async function main() {
@@ -65,8 +78,7 @@ async function main() {
     const separator = target.indexOf(":");
     const provider = target.slice(0, separator) as ModelProvider;
     const model = target.slice(separator + 1);
-    const credentials: ModelCredentials = { provider, apiKey: process.env.GCS_INFOMANIAK_API_KEY!, productId: process.env.GCS_INFOMANIAK_PRODUCT_ID };
-    if (provider !== "infomaniak") throw new Error("Only the platform provider is evaluated here");
+    const credentials = credentialsFor(provider);
 
     const queue = [...EVAL_QUESTIONS];
     const results: { question: string; mistakes: string[]; ms: number; inputTokens: number; outputTokens: number; answer?: unknown }[] = [];

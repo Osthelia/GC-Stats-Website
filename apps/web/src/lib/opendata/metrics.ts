@@ -135,8 +135,8 @@ async function maybeAlert(level: PressureLevel, maxLagMs: number, shed: number, 
     [
       `:warning: **OpenData under pressure** (${level}) on \`${instance}\``,
       `Event loop lag p99: ${maxLagMs} ms, OpenData requests last minute: ${requests}, shed: ${shed}`,
-      `The site keeps priority: OpenData is throttled until load goes back down.`,
-      siteUrl ? `${siteUrl}/en/admin/settings/opendata` : "",
+      `The site keeps priority: OpenData is slowed down until load goes back down.`,
+      siteUrl ? `${siteUrl}/en/admin/opendata` : "",
     ]
       .filter(Boolean)
       .join("\n"),
@@ -145,7 +145,7 @@ async function maybeAlert(level: PressureLevel, maxLagMs: number, shed: number, 
 
 async function takeSample(instance: string): Promise<void> {
   const s = state();
-  const { maxLagMs, worstLevel } = takePressureWindow();
+  const { maxLagMs, worstLevel, raisedShare, activeShare } = takePressureWindow();
   const snapshot = pressureSnapshot();
   const requests = s.minuteRequests;
   const shed = s.minuteShed;
@@ -161,12 +161,15 @@ async function takeSample(instance: string): Promise<void> {
       dbPoolWaiting: snapshot.dbPool.waiting,
       inFlight: snapshot.inFlight,
       queued: snapshot.queued,
+      raisedShare,
+      activeShare,
     });
   } catch (error) {
     console.error("[opendata] pressure sample write failed", error);
   }
 
-  await maybeAlert(worstLevel, maxLagMs, shed, requests, instance);
+  // A load our queries had no part in is not an OpenData alert.
+  await maybeAlert(activeShare > 0 ? worstLevel : "normal", maxLagMs, shed, requests, instance);
 }
 
 /** Started once per server process from instrumentation.ts. */

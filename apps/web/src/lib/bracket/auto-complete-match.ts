@@ -60,7 +60,9 @@ export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: nu
   const winnerId = winsA >= majority ? match.entrantAId : winsB >= majority ? match.entrantBId : null;
 
   // Valorant only: a closed unplayed map is completed without any score; it reopens if the series is no longer decided.
-  if (gameHasMaps(game)) {
+  // Only applied once the match is known to be resolved or reopened, never to one left as is.
+  const syncUnscoredMaps = async () => {
+    if (!gameHasMaps(game)) return;
     const { maps } = valorantTablesOf(game);
     const isUnscored = (map: (typeof mapResults)[number]) => map.roundsA === null && map.roundsB === null;
     const toToggle = mapResults.filter((map) => isUnscored(map) && map.isCompleted === (winnerId === null));
@@ -75,11 +77,12 @@ export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: nu
           ),
         );
     }
-  }
+  };
 
   if (match.status === "completed") {
     if (match.isForfeit || match.winnerId === null || mapResults.length === 0) return;
     if (winnerId === match.winnerId) {
+      await syncUnscoredMaps();
       if (match.scoreA !== scoreA || match.scoreB !== scoreB) await db.update(matches).set({ scoreA, scoreB }).where(eq(matches.id, matchId));
       return;
     }
@@ -92,6 +95,8 @@ export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: nu
     }
     if (!(await reopenMatchResult(game, matchId))) return "resultLocked";
   }
+
+  await syncUnscoredMaps();
 
   if (winnerId !== null) {
     await resolveMatch(game, { matchId, winnerId, scoreA, scoreB });

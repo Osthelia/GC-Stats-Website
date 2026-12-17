@@ -1,48 +1,86 @@
 /**
  * GC-Stats - data-explorer access
  *
- * Who can run Data Explorer queries: a signed in user with the early access
- * flag or allowed by an organization, and no active global suspension or ban.
- * Checked by the page and again by every query.
+ * Who can run Data Explorer queries, according to the access mode chosen in
+ * /admin, and without an active global suspension or ban. Checked by the page
+ * and again by every query. Server only.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+import { cache } from "react";
 import { and, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { sanctions, users } from "@gc-stats/db";
+import { apiKeys, organizationAccess, PERMISSIONS, sanctions, users } from "@gc-stats/db";
+import { getGlobalAccess, hasAccess } from "@/lib/rbac";
 import { getCurrentUserId } from "@/lib/session";
+import { accessDenial, explorerTier, type AccessDenial } from "./access-rules";
+import { getExplorerConfig } from "./config";
+import type { ExplorerTier } from "./config-shared";
 import { getExplorerOrgs } from "./org-access";
 
-export type ExplorerAccess = { ok: true; userId: string } | { ok: false; reason: "signedOut" | "notEnabled" | "sanctioned" };
+export type ExplorerAccess = { ok: true; userId: string | null; tier: ExplorerTier } | { ok: false; reason: AccessDenial | "sanctioned" };
 
-export async function getExplorerAccess(): Promise<ExplorerAccess> {
-  const userId = await getCurrentUserId();
-  if (!userId) return { ok: false, reason: "signedOut" };
-
-  const now = new Date();
-  // Uncached pool: a removed access or a new ban applies to the very next query.
-  const [[user], [sanction]] = await Promise.all([
-    db.select({ enabled: users.dataExplorerEnabled }).from(users).where(eq(users.id, userId)).limit(1),
-    db
-      .select({ id: sanctions.id })
-      .from(sanctions)
-      .where(
-        and(
-          eq(sanctions.userId, userId),
-          isNull(sanctions.teamId),
-          isNull(sanctions.revokedAt),
-          inArray(sanctions.type, ["suspension", "ban"]),
-          sql`${sanctions.startsAt} <= ${now}`,
-          or(isNull(sanctions.endsAt), gt(sanctions.endsAt, now)),
-        ),
-      )
-      .limit(1),
-  ]);
-
-  if (sanction) return { ok: false, reason: "sanctioned" };
-  if (!user?.enabled && (await getExplorerOrgs(userId)).length === 0) return { ok: false, reason: "notEnabled" };
-  return { ok: true, userId };
+/** An active partner key, their own or one of an organization they have access to. */
+async function isApiPartner(userId: string): Promise<boolean> {
+  const theirOrgs = db.select({ id: organizationAccess.organizationId }).from(organizationAccess).where(eq(organizationAccess.userId, userId));
+  const [key] = await db
+    .select({ id: apiKeys.id })
+    .from(apiKeys)
+    .where(
+      and(
+        eq(apiKeys.kind, "partner"),
+        eq(apiKeys.isActive, true),
+        isNull(apiKeys.suspendedAt),
+        or(eq(apiKeys.userId, userId), inArray(apiKeys.organizationId, theirOrgs)),
+      ),
+    )
+    .limit(1);
+  return key !== undefined;
 }
+
+async function isSanctioned(userId: string): Promise<boolean> {
+  const now = new Date();
+  const [sanction] = await db
+    .select({ id: sanctions.id })
+    .from(sanctions)
+    .where(
+      and(
+        eq(sanctions.userId, userId),
+        isNull(sanctions.teamId),
+        isNull(sanctions.revokedAt),
+        inArray(sanctions.type, ["suspension", "ban"]),
+        sql`${sanctions.startsAt} <= ${now}`,
+        or(isNull(sanctions.endsAt), gt(sanctions.endsAt, now)),
+      ),
+    )
+    .limit(1);
+  return sanction !== undefined;
+}
+
+// Uncached pool: a removed access or a new ban applies to the very next query.
+export const getExplorerAccess = cache(async (): Promise<ExplorerAccess> => {
+  const [userId, { accessMode }] = await Promise.all([getCurrentUserId(), getExplorerConfig()]);
+
+  let tier: ExplorerTier = "anonymous";
+  if (userId) {
+    const [sanctioned, rights, [user], orgs, partner] = await Promise.all([
+      isSanctioned(userId),
+      getGlobalAccess(userId),
+      db.select({ enabled: users.dataExplorerEnabled }).from(users).where(eq(users.id, userId)).limit(1),
+      getExplorerOrgs(userId),
+      isApiPartner(userId),
+    ]);
+    if (sanctioned) return { ok: false, reason: "sanctioned" };
+    tier = explorerTier({
+      signedIn: true,
+      staff: hasAccess(rights, PERMISSIONS.apiKeysManage),
+      invited: Boolean(user?.enabled) || orgs.length > 0 || partner,
+    });
+  }
+
+  const reason = accessDenial(accessMode, tier);
+  return reason ? { ok: false, reason } : { ok: true, userId, tier };
+});

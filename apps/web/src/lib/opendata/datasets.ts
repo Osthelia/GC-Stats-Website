@@ -26,6 +26,8 @@ import {
 } from "./datasets-meta";
 const BROWSE_TIMEOUT_MS = 8_000;
 const EXPORT_TIMEOUT_MS = 30_000;
+const LIGHT_EXPORT_CHUNK = 2_000;
+const LIGHT_EXPORT_PAUSE_MS = 250;
 const isoDate = (expr: SQL) => sql`to_char(${expr}, 'YYYY-MM-DD')`;
 const isoDateTime = (expr: SQL) => sql`to_char(${expr} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')`;
 // Each base query exposes exactly the columns of `openDataMeta`, under the same names. A query is only built for a
@@ -429,32 +431,67 @@ export type OpenDataPageQuery = {
   q: string;
   filters: OpenDataFilter[];
 };
-export async function queryOpenDataPage(query: OpenDataPageQuery): Promise<{ rows: OpenDataRow[]; total: number }> {
+/**
+ * `light` is for a loaded site: the total is counted apart, so that the costly columns are only computed for the rows of
+ * the page instead of every match of the selection.
+ */
+export async function queryOpenDataPage(query: OpenDataPageQuery, light = false): Promise<{ rows: OpenDataRow[]; total: number }> {
   const { game, dataset, sort, direction, page, perPage, q, filters } = query;
   const where = sql.join([searchClause(dataset, q), ...filterClauses(game, dataset, filters)], sql` and `);
   const order = sql`${sortExpression(game, dataset, sort)} ${direction === "asc" ? sql`asc` : sql`desc`} nulls last, d.id asc`;
-  const rows = await runWithTimeout<OpenDataRow & { __total: number }>(
-    sql`select d.*, count(*) over ()::int as __total
+  const rows = await runWithTimeout<OpenDataRow & { __total?: number }>(
+    sql`select d.*${light ? sql`` : sql`, count(*) over ()::int as __total`}
       from (${baseQuery(game, dataset)}) d
       where ${where}
       order by ${order}
       limit ${perPage} offset ${(page - 1) * perPage}`,
     BROWSE_TIMEOUT_MS,
   );
-  if (rows.length === 0 && page > 1) {
+  if (light || (rows.length === 0 && page > 1)) {
     const [countRow] = await runWithTimeout<{ total: number }>(
       sql`select count(*)::int as total from (${baseQuery(game, dataset)}) d where ${where}`,
       BROWSE_TIMEOUT_MS,
     );
-    return { rows: [], total: countRow?.total ?? 0 };
+    return { rows: rows.map(({ __total: _total, ...row }) => row), total: countRow?.total ?? 0 };
   }
   const total = rows[0]?.__total ?? 0;
   return { rows: rows.map(({ __total: _total, ...row }) => row), total };
 }
-export async function queryOpenDataExport(game: GameSlug, dataset: OpenDataDataset, q: string, filters: OpenDataFilter[]): Promise<OpenDataRow[]> {
+
+/** Runs one query of an export in a gate slot. `followUp` marks every part after the first. */
+export type ExportGate = <T>(run: (light: boolean) => Promise<T>, followUp: boolean) => Promise<T>;
+
+/** `light` is for a loaded site: the rows come in short queries with a pause between them, instead of one long one. */
+export async function queryOpenDataExport(
+  game: GameSlug,
+  dataset: OpenDataDataset,
+  q: string,
+  filters: OpenDataFilter[],
+  gate: ExportGate,
+): Promise<OpenDataRow[]> {
   const where = sql.join([searchClause(dataset, q), ...filterClauses(game, dataset, filters)], sql` and `);
-  return runWithTimeout<OpenDataRow>(sql`select d.* from (${baseQuery(game, dataset)}) d where ${where} order by d.id asc`, EXPORT_TIMEOUT_MS);
+  const select = (after: SQL) => sql`select d.* from (${baseQuery(game, dataset)}) d where ${where} ${after}`;
+  const chunkAfter = (id: number) =>
+    runWithTimeout<OpenDataRow>(select(sql`and d.id > ${id} order by d.id asc limit ${LIGHT_EXPORT_CHUNK}`), EXPORT_TIMEOUT_MS);
+
+  const first = await gate(
+    async (light) => ({ light, rows: light ? await chunkAfter(0) : await runWithTimeout<OpenDataRow>(select(sql`order by d.id asc`), EXPORT_TIMEOUT_MS) }),
+    false,
+  );
+  const { rows } = first;
+  if (!first.light) return rows;
+
+  // The slot is given back between chunks, so that a long export does not hold up every other query.
+  let chunk = rows;
+  while (chunk.length === LIGHT_EXPORT_CHUNK) {
+    const last = chunk[chunk.length - 1]!.id as number;
+    await new Promise((resolve) => setTimeout(resolve, LIGHT_EXPORT_PAUSE_MS));
+    chunk = await gate(() => chunkAfter(last), true);
+    rows.push(...chunk);
+  }
+  return rows;
 }
+
 export async function queryOpenDataCounts(game: GameSlug): Promise<Partial<Record<OpenDataDataset, number>>> {
   const counts = openDataDatasets(game).map((dataset) => sql`(select count(*)::int from (${baseQuery(game, dataset)}) d) as ${sql.identifier(dataset)}`);
   const [row] = await runWithTimeout<Partial<Record<OpenDataDataset, number>>>(sql`select ${sql.join(counts, sql`, `)}`, BROWSE_TIMEOUT_MS);

@@ -2054,7 +2054,66 @@
       "accessGranted": "Accordé",
       "accessRemoved": "Retiré",
       "payload": "Requête",
-      "empty": "Rien à afficher."
+      "empty": "Rien à afficher.",
+      "tabMonitoring": "Monitoring",
+      "tabSettings": "Réglages",
+      "monitoring": {
+        "requests": "Requêtes",
+        "clients": "Clients",
+        "queryTime": "Temps de requête total",
+        "p95": "Temps de requête au 95e centile",
+        "avgQueue": "Attente moyenne",
+        "limited": "Limitées",
+        "shed": "Refusées (charge du site)",
+        "errors": "Erreurs",
+        "requestsChart": "Requêtes",
+        "loadChart": "Charge du site",
+        "loadChartHint": "Latence de la boucle d’événements (alerte dès {elevated} ms, critique dès {critical} ms), requêtes du site en attente d’une connexion à la base, requêtes non prioritaires en cours (OpenData et Data Explorer).",
+        "consumers": "Principaux clients",
+        "consumersHint": "Classés par temps de requête. Les visiteurs sans compte sont regroupés par une empreinte de leur adresse IP.",
+        "noRequests": "Aucune requête sur cette période.",
+        "columnClient": "Client",
+        "columnTier": "Niveau",
+        "visitor": "Visiteur {hash}"
+      },
+      "settings": {
+        "accessTitle": "Accès",
+        "accessMode": "Qui peut utiliser le Data Explorer",
+        "accessModeHint": "Le staff qui gère l’API a toujours accès. Les changements s’appliquent sous 15 secondes.",
+        "modes": {
+          "public": "Ouvert à tous",
+          "signedIn": "Ouvert aux connectés",
+          "invite": "Sur invitation (comptes et organisations autorisés, partenaires API)",
+          "closed": "Fermé (staff uniquement)"
+        },
+        "tiers": {
+          "anonymous": "Visiteurs sans compte",
+          "user": "Comptes connectés",
+          "api": "Comptes invités et partenaires API",
+          "staff": "Staff"
+        },
+        "fields": {
+          "perMinute": "Requêtes par minute",
+          "perHour": "Requêtes par heure",
+          "secondsPerHour": "Secondes de requête par heure",
+          "quota": "Questions incluses par mois"
+        },
+        "hints": {
+          "perMinute": "Requêtes du constructeur et questions confondues.",
+          "perHour": "Requêtes du constructeur et questions confondues.",
+          "secondsPerHour": "Temps total passé en base par les requêtes, pour que les plus lourdes ne puissent pas être répétées sans fin.",
+          "quota": "Questions payées par GC Stats, par personne. 0 ne laisse que les clés personnelles et les clés ou quotas d’organisation."
+        },
+        "save": "Enregistrer",
+        "saved": "Réglages enregistrés.",
+        "saveError": "Certaines valeurs ne sont pas valides.",
+        "saveFailed": "Les réglages n’ont pas pu être enregistrés.",
+        "errors": {
+          "required": "Ce champ est requis.",
+          "invalid": "Cette valeur n’est pas valide.",
+          "outOfRange": "Saisissez une valeur entre {min} et {max}."
+        }
+      }
     },
     "timezone": {
       "changed": "Fuseau horaire admin défini sur {timezone}."
@@ -2092,6 +2151,7 @@
       "users": "Utilisateurs",
       "roles": "Rôles & permissions",
       "apiKeys": "Clés API",
+      "apiSettings": "Paramètres de l'API",
       "emotes": "Emotes",
       "pointTypes": "Types de points",
       "changeRequests": "Demandes de modification",
@@ -2110,11 +2170,11 @@
       "sanctions": "Sanctions",
       "activityLog": "Journal d'activité",
       "oauthClients": "Clients OAuth",
-      "settings": "Configuration",
       "discordImages": "Images du bot Discord",
       "rosterWatch": "Veille roster",
       "teamRequests": "Demandes aux teams",
-      "resources": "Ressources"
+      "resources": "Ressources",
+      "opendata": "OpenData"
     },
     "dashboard": {
       "title": "Tableau de bord",
@@ -2153,7 +2213,7 @@
     "users": {
       "dataExplorer": {
         "heading": "Data Explorer",
-        "hint": "Accès anticipé aux questions et au constructeur de requêtes. Le budget mensuel de la plateforme est partagé entre toutes les personnes qui l'ont.",
+        "hint": "Invite ce compte : accès quand le Data Explorer est sur invitation, avec les limites et les questions incluses des comptes invités.",
         "statusGranted": "Accès accordé",
         "statusNotGranted": "Aucun accès",
         "grantButton": "Donner l'accès",
@@ -3250,7 +3310,8 @@
       },
       "tabs": {
         "partner": "Clés partenaires",
-        "public": "Clés publiques"
+        "public": "Clés publiques",
+        "settings": "Réglages"
       }
     },
     "apiKeyStats": {
@@ -5987,8 +6048,6 @@
       }
     },
     "settings": {
-      "title": "Configuration",
-      "subtitle": "Réglages globaux du site.",
       "save": "Enregistrer",
       "saving": "Enregistrement...",
       "saveSuccess": "Réglages enregistrés",
@@ -6003,7 +6062,6 @@
         "title": "Portail OpenData",
         "description": "Jeux de données publics (tournois, équipes, joueurs, matchs) consultables et téléchargeables en JSON.",
         "publicPortal": "Portail public",
-        "monitoring": "Monitoring",
         "enabled": "Portail activé",
         "enabledHint": "Désactivé, le portail et son API répondent que le service est indisponible.",
         "requireAccount": "Compte obligatoire",
@@ -6028,9 +6086,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "Monitoring OpenData",
+      "title": "OpenData",
       "subtitle": "Utilisation du portail OpenData et son impact sur la charge du site.",
-      "backToSettings": "Configuration",
       "rangeLabel": "Période",
       "range": {
         "1h": "1 heure",
@@ -6041,17 +6098,17 @@
       "verdict": {
         "healthy": "Le portail ne pèse pas sur le site",
         "strained": "Le portail devient exigeant",
-        "overloaded": "Le portail a dû être ralenti pour protéger le site"
+        "overloaded": "Le portail a pesé sur le site"
       },
       "verdictHint": {
-        "healthy": "Aucune pression de charge, aucune requête refusée.",
+        "healthy": "Aucune charge liée au portail, aucune requête refusée.",
         "strained": "Surveillez la tendance : baissez les limites ou exigez un compte si ça continue de monter.",
-        "overloaded": "Des requêtes ont été refusées pendant que le site était chargé. Envisagez de baisser les limites ou d'exiger un compte."
+        "overloaded": "Le site a atteint une charge critique pendant ces requêtes, ou la file a débordé. Envisagez de baisser les limites ou d’exiger un compte."
       },
       "reasons": {
         "shed": "{shed} requêtes refusées pour garder le site réactif",
-        "critical": "Le site a atteint un niveau de charge critique",
-        "elevated": "Le site a été sous charge élevée {share} du temps",
+        "critical": "Le site a atteint une charge critique pendant que des requêtes non prioritaires tournaient",
+        "elevated": "Le site a été sous charge {share} du temps pendant que des requêtes non prioritaires tournaient",
         "rateLimited": "Beaucoup de requêtes ont atteint la limite",
         "slow": "Réponses lentes (95e centile à {p95} ms)"
       },
@@ -6070,14 +6127,15 @@
         "errors": "Erreurs",
         "authRequired": "Refusées (sans compte)",
         "rowsServed": "Lignes servies",
-        "elevatedShare": "Temps sous charge"
+        "elevatedShare": "Temps sous charge",
+        "activeShare": "Dont avec nos requêtes"
       },
       "requestsChart": "Requêtes",
       "requestsChartHint": "Servies, limitées, refusées à cause de la charge du site, et erreurs.",
       "pressureChart": "Charge du site",
-      "pressureChartHint": "Latence de la boucle d'événements (alerte dès {elevated} ms, critique dès {critical} ms), requêtes du site en attente d'une connexion à la base, requêtes OpenData en cours.",
+      "pressureChartHint": "Latence durable de la boucle d’événements (alerte dès {elevated} ms, critique dès {critical} ms), requêtes du site en attente d’une connexion à la base, requêtes non prioritaires en cours.",
       "instances": "Serveurs",
-      "instancesHint": "Dernier relevé de chaque serveur. OpenData exécute {normal} requêtes à la fois par serveur, {elevated} sous charge, aucune en charge critique.",
+      "instancesHint": "Dernier relevé de chaque serveur. Les requêtes non prioritaires s’exécutent {normal} à la fois par serveur, {elevated} sous charge, chacune retardée et allégée.",
       "instancesEmpty": "Aucun relevé récent.",
       "columns": {
         "instance": "Serveur",
@@ -6122,7 +6180,7 @@
         "errors": "Erreurs",
         "lag": "Latence (ms)",
         "poolWaiting": "Requêtes en attente",
-        "inFlight": "OpenData en cours"
+        "inFlight": "Requêtes non prioritaires en cours"
       }
     },
     "publicApiKeys": {
@@ -9346,15 +9404,19 @@
       "login": "Se connecter",
       "signedOut": {
         "title": "Connectez-vous pour continuer",
-        "text": "Le Data Explorer est en accès anticipé et nécessite un compte."
+        "text": "Cette partie du Data Explorer nécessite un compte."
       },
       "notEnabled": {
-        "title": "Accès anticipé",
-        "text": "Le Data Explorer n'est pas encore ouvert à votre compte."
+        "title": "Sur invitation",
+        "text": "Le Data Explorer est ouvert aux comptes et organisations invités ainsi qu’aux partenaires API."
       },
       "sanctioned": {
         "title": "Accès suspendu",
         "text": "Une sanction active sur votre compte vous empêche de lancer des requêtes."
+      },
+      "closed": {
+        "title": "Fermé",
+        "text": "Le Data Explorer est fermé pour le moment."
       }
     },
     "views": {
@@ -9467,7 +9529,11 @@
       "orgKeyRejected": "Le fournisseur de l'organisation a refusé sa clé. Demandez à un propriétaire de la vérifier.",
       "orgQuota": "Cette organisation n'a plus de question pour vous de cette façon. Choisissez une autre clé ou un autre compte.",
       "payer": "Vous ne pouvez plus utiliser ce compte. Rechargez la page.",
-      "keyUnavailable": "Vous ne pouvez plus utiliser cette clé. Choisissez-en une autre."
+      "keyUnavailable": "Vous ne pouvez plus utiliser cette clé. Choisissez-en une autre.",
+      "closed": "Le Data Explorer est fermé pour le moment.",
+      "concurrent": "Vous avez déjà une requête en cours. Attendez qu’elle se termine.",
+      "durationLimited": "Vos requêtes ont utilisé tout leur temps d’exécution pour cette heure. Réessayez plus tard ou restreignez vos requêtes.",
+      "overloaded": "Trop de requêtes patientent alors que le site est chargé. Réessayez dans une minute."
     },
     "members": {
       "tournament_id": "Tournoi",
@@ -9739,6 +9805,7 @@
       "inUse": "Par défaut",
       "remove": "Supprimer",
       "removeTitle": "Supprimer votre clé {provider} ?",
+      "replaceTitle": "Remplacer votre clé {provider}",
       "removeText": "Les questions ne pourront plus l'utiliser.",
       "cancel": "Annuler",
       "errors": {
@@ -9754,7 +9821,8 @@
         "rejected": "Le fournisseur a refusé cette clé.",
         "noProduct": "Ce compte n'a pas de produit Infomaniak AI Tools.",
         "unreachable": "Le fournisseur est injoignable. Réessayez plus tard.",
-        "notFound": "Cette clé n'existe plus."
+        "notFound": "Cette clé n'existe plus.",
+        "closed": "Le Data Explorer est fermé pour le moment."
       },
       "orgRemaining": "{name}, questions restantes",
       "done": {
@@ -9765,7 +9833,7 @@
     },
     "docs": {
       "title": "Comment ça marche",
-      "intro": "Le Data Explorer répond aux questions sur les statistiques Game Changers avec un tableau et un graphique. Il est en accès anticipé.",
+      "intro": "Le Data Explorer répond aux questions sur les statistiques Game Changers avec un tableau et un graphique.",
       "askTitle": "Poser une question",
       "askText": "Écrivez votre question avec vos mots, dans la langue de votre choix, en {max} caractères au maximum. Nommez les joueuses, équipes, cartes, régions ou la période qui vous intéressent. Sans cela, les 90 derniers jours sont utilisés.",
       "askCheck": "Au dessus de chaque résultat, « Compris comme » indique les données et les filtres utilisés. Vérifiez les avant de vous fier aux chiffres, et reformulez s'ils ne correspondent pas. Le constructeur de requêtes vous laisse tout contrôler, sans IA.",
@@ -9784,8 +9852,8 @@
       "limitsTitle": "Limites",
       "limitScope": "Une requête doit porter sur une joueuse, une équipe ou un tournoi, ou sur une période de {days} jours au maximum.",
       "limitRows": "Un résultat contient {max} lignes au maximum.",
-      "limitRate": "Questions : 8 par minute et 15 par heure. Constructeur de requêtes : 10 par minute et 30 par heure.",
-      "limitQuota": "Les questions payées par GC Stats sont partagées chaque mois entre toutes les personnes ayant accès. Le constructeur de requêtes n'est pas compté.",
+      "limitRate": "Une seule requête à la fois, avec un nombre de requêtes et un temps d’exécution total par heure qui dépendent de votre compte. Les requêtes patientent quand le site est chargé.",
+      "limitQuota": "Les questions payées par GC Stats sont comptées par mois, avec un volume qui dépend de votre compte. Le constructeur de requêtes n’est pas compté.",
       "keysTitle": "Utiliser votre propre clé",
       "keysText": "Choisissez à chaque question les questions incluses ou la clé que vous avez liée. Votre fournisseur vous facture directement.",
       "keysWarning": "Une clé API donne accès à votre compte chez le fournisseur. Créez une clé réservée à GC Stats, fixez une limite de dépenses, ne la partagez nulle part ailleurs et supprimez la au moindre doute.",

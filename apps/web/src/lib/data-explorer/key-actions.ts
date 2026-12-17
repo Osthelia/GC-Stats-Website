@@ -11,20 +11,26 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getCurrentUserId } from "@/lib/session";
 import { getExplorerAccess } from "./access";
 import { activateKey, checkSubmittedKey, deleteKey, isModelProvider, saveKey } from "./keys";
 
 export type KeyActionError =
-  | "signedOut" | "notEnabled" | "sanctioned" | "rateLimited" | "failed"
+  | "signedOut" | "notEnabled" | "sanctioned" | "closed" | "rateLimited" | "failed"
   | "provider" | "email" | "required" | "format" | "rejected" | "noProduct" | "unreachable" | "notFound";
 export type KeyActionResult = { ok: true } | { ok: false; error: KeyActionError };
 
 async function run(provider: unknown, action: (userId: string, provider: "infomaniak" | "anthropic" | "openai") => Promise<KeyActionResult>): Promise<KeyActionResult> {
   const access = await getExplorerAccess();
   if (!access.ok) return { ok: false, error: access.reason };
+  return runAs(access.userId, provider, action);
+}
+
+async function runAs(userId: string | null, provider: unknown, action: (userId: string, provider: "infomaniak" | "anthropic" | "openai") => Promise<KeyActionResult>): Promise<KeyActionResult> {
+  if (!userId) return { ok: false, error: "signedOut" };
   if (!isModelProvider(provider)) return { ok: false, error: "provider" };
   try {
-    const result = await action(access.userId, provider);
+    const result = await action(userId, provider);
     if (result.ok) revalidatePath("/[locale]/(site)/settings/data-explorer", "page");
     return result;
   } catch (error) {
@@ -46,8 +52,9 @@ export async function activateModelKey(provider: unknown): Promise<KeyActionResu
   return run(provider, async (userId, name) => ((await activateKey({ userId }, name)) ? { ok: true } : { ok: false, error: "notFound" }));
 }
 
+/** Open to any signed in owner, even when the Data Explorer is closed to them: they can always take their secret back. */
 export async function removeModelKey(provider: unknown): Promise<KeyActionResult> {
-  return run(provider, async (userId, name) => {
+  return runAs(await getCurrentUserId(), provider, async (userId, name) => {
     await deleteKey({ userId }, name);
     return { ok: true };
   });

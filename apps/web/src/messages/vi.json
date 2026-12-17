@@ -2054,7 +2054,66 @@
       "accessGranted": "Đã cấp",
       "accessRemoved": "Đã gỡ",
       "payload": "Yêu cầu",
-      "empty": "Không có gì để hiển thị."
+      "empty": "Không có gì để hiển thị.",
+      "tabMonitoring": "Giám sát",
+      "tabSettings": "Cài đặt",
+      "monitoring": {
+        "requests": "Yêu cầu",
+        "clients": "Máy khách",
+        "queryTime": "Tổng thời gian truy vấn",
+        "p95": "Thời gian truy vấn ở bách phân vị 95",
+        "avgQueue": "Thời gian chờ trung bình",
+        "limited": "Bị giới hạn",
+        "shed": "Bị từ chối (tải trang web)",
+        "errors": "Lỗi",
+        "requestsChart": "Yêu cầu",
+        "loadChart": "Tải trang web",
+        "loadChartHint": "Độ trễ vòng lặp sự kiện (cảnh báo từ {elevated} ms, nghiêm trọng từ {critical} ms), truy vấn của trang web đang chờ kết nối cơ sở dữ liệu, truy vấn ưu tiên thấp đang chạy (OpenData và Data Explorer).",
+        "consumers": "Máy khách hàng đầu",
+        "consumersHint": "Xếp hạng theo thời gian truy vấn. Khách không có tài khoản được gộp theo mã băm của địa chỉ IP.",
+        "noRequests": "Không có yêu cầu trong khoảng thời gian này.",
+        "columnClient": "Máy khách",
+        "columnTier": "Cấp độ",
+        "visitor": "Khách {hash}"
+      },
+      "settings": {
+        "accessTitle": "Quyền truy cập",
+        "accessMode": "Ai được dùng Data Explorer",
+        "accessModeHint": "Nhân viên quản lý API luôn có quyền truy cập. Thay đổi được áp dụng trong vòng 15 giây.",
+        "modes": {
+          "public": "Mở cho mọi người",
+          "signedIn": "Tài khoản đã đăng nhập",
+          "invite": "Chỉ dành cho người được mời (tài khoản và tổ chức được cấp quyền, đối tác API)",
+          "closed": "Đã đóng (chỉ nhân viên)"
+        },
+        "tiers": {
+          "anonymous": "Khách không có tài khoản",
+          "user": "Tài khoản đã đăng nhập",
+          "api": "Tài khoản được mời và đối tác API",
+          "staff": "Nhân viên"
+        },
+        "fields": {
+          "perMinute": "Số yêu cầu mỗi phút",
+          "perHour": "Số yêu cầu mỗi giờ",
+          "secondsPerHour": "Số giây truy vấn mỗi giờ",
+          "quota": "Số câu hỏi đi kèm mỗi tháng"
+        },
+        "hints": {
+          "perMinute": "Tính chung truy vấn từ trình tạo và câu hỏi.",
+          "perHour": "Tính chung truy vấn từ trình tạo và câu hỏi.",
+          "secondsPerHour": "Tổng thời gian truy vấn trên cơ sở dữ liệu, để các truy vấn nặng không thể lặp lại vô tận.",
+          "quota": "Số câu hỏi do GC Stats chi trả cho mỗi người. Giá trị 0 chỉ còn khóa cá nhân và khóa hoặc hạn mức của tổ chức."
+        },
+        "save": "Lưu",
+        "saved": "Đã lưu cài đặt.",
+        "saveError": "Một số giá trị không hợp lệ.",
+        "saveFailed": "Không thể lưu cài đặt.",
+        "errors": {
+          "required": "Trường này là bắt buộc.",
+          "invalid": "Giá trị này không hợp lệ.",
+          "outOfRange": "Nhập giá trị từ {min} đến {max}."
+        }
+      }
     },
     "timezone": {
       "changed": "Đã đặt múi giờ quản trị thành {timezone}."
@@ -2092,6 +2151,7 @@
       "users": "Người dùng",
       "roles": "Vai trò & quyền hạn",
       "apiKeys": "Khóa API",
+      "apiSettings": "Cài đặt API",
       "emotes": "Emote",
       "pointTypes": "Loại điểm",
       "changeRequests": "Yêu cầu thay đổi",
@@ -2110,11 +2170,11 @@
       "sanctions": "Hình phạt",
       "activityLog": "Nhật ký hoạt động",
       "oauthClients": "Ứng dụng OAuth",
-      "settings": "Cấu hình",
       "discordImages": "Hình ảnh của bot Discord",
       "rosterWatch": "Theo dõi roster",
       "teamRequests": "Yêu cầu gửi đội",
-      "resources": "Tài nguyên"
+      "resources": "Tài nguyên",
+      "opendata": "OpenData"
     },
     "dashboard": {
       "title": "Bảng điều khiển",
@@ -2153,7 +2213,7 @@
     "users": {
       "dataExplorer": {
         "heading": "Data Explorer",
-        "hint": "Truy cập sớm vào tính năng đặt câu hỏi và trình tạo truy vấn. Ngân sách hằng tháng của nền tảng được chia cho tất cả những người có quyền này.",
+        "hint": "Mời tài khoản này: được truy cập khi Data Explorer chỉ dành cho người được mời, với giới hạn và số câu hỏi đi kèm của tài khoản được mời.",
         "statusGranted": "Đã cấp quyền truy cập",
         "statusNotGranted": "Không có quyền truy cập",
         "grantButton": "Cấp quyền truy cập",
@@ -3250,7 +3310,8 @@
       },
       "tabs": {
         "partner": "Khóa đối tác",
-        "public": "Khóa công khai"
+        "public": "Khóa công khai",
+        "settings": "Cài đặt"
       }
     },
     "apiKeyStats": {
@@ -5987,8 +6048,6 @@
       }
     },
     "settings": {
-      "title": "Cấu hình",
-      "subtitle": "Cài đặt chung của trang.",
       "save": "Lưu",
       "saving": "Đang lưu...",
       "saveSuccess": "Đã lưu cài đặt",
@@ -6003,7 +6062,6 @@
         "title": "Cổng OpenData",
         "description": "Bộ dữ liệu công khai (giải đấu, đội, tuyển thủ, trận đấu) để duyệt và tải xuống dạng JSON.",
         "publicPortal": "Cổng công khai",
-        "monitoring": "Giám sát",
         "enabled": "Bật cổng",
         "enabledHint": "Khi tắt, cổng và API của nó trả lời rằng dịch vụ không khả dụng.",
         "requireAccount": "Bắt buộc tài khoản",
@@ -6028,9 +6086,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "Giám sát OpenData",
+      "title": "OpenData",
       "subtitle": "Mức sử dụng cổng OpenData và ảnh hưởng đến tải của trang.",
-      "backToSettings": "Cấu hình",
       "rangeLabel": "Khoảng thời gian",
       "range": {
         "1h": "1 giờ",
@@ -6041,17 +6098,17 @@
       "verdict": {
         "healthy": "Cổng không gây tải cho trang",
         "strained": "Cổng đang trở nên nặng",
-        "overloaded": "Cổng đã bị làm chậm để bảo vệ trang"
+        "overloaded": "Cổng đã gây tải cho trang"
       },
       "verdictHint": {
-        "healthy": "Không có áp lực tải, không yêu cầu nào bị từ chối.",
+        "healthy": "Không có tải liên quan đến cổng, không yêu cầu nào bị từ chối.",
         "strained": "Theo dõi xu hướng: giảm giới hạn hoặc bắt buộc tài khoản nếu tiếp tục tăng.",
-        "overloaded": "Một số yêu cầu bị từ chối khi trang đang chịu tải. Hãy cân nhắc giảm giới hạn hoặc bắt buộc tài khoản."
+        "overloaded": "Trang đã đạt mức tải nghiêm trọng khi các truy vấn này chạy, hoặc hàng đợi bị tràn. Hãy cân nhắc giảm giới hạn hoặc bắt buộc tài khoản."
       },
       "reasons": {
         "shed": "{shed} yêu cầu bị từ chối để trang luôn phản hồi nhanh",
-        "critical": "Trang đã đạt mức tải nghiêm trọng",
-        "elevated": "Trang chịu tải cao trong {share} thời gian",
+        "critical": "Trang đã đạt mức tải nghiêm trọng khi các truy vấn ưu tiên thấp đang chạy",
+        "elevated": "Trang chịu tải trong {share} thời gian khi các truy vấn ưu tiên thấp đang chạy",
         "rateLimited": "Nhiều yêu cầu chạm giới hạn",
         "slow": "Phản hồi chậm (phân vị 95 ở {p95} ms)"
       },
@@ -6070,14 +6127,15 @@
         "errors": "Lỗi",
         "authRequired": "Bị từ chối (không tài khoản)",
         "rowsServed": "Số dòng trả về",
-        "elevatedShare": "Thời gian chịu tải"
+        "elevatedShare": "Thời gian chịu tải",
+        "activeShare": "Trong đó có truy vấn của chúng ta"
       },
       "requestsChart": "Yêu cầu",
       "requestsChartHint": "Đã phục vụ, bị giới hạn, bị từ chối do tải của trang, và lỗi.",
       "pressureChart": "Tải của trang",
-      "pressureChartHint": "Độ trễ vòng lặp sự kiện (cảnh báo từ {elevated} ms, nghiêm trọng từ {critical} ms), truy vấn của trang chờ kết nối cơ sở dữ liệu, truy vấn OpenData đang chạy.",
+      "pressureChartHint": "Độ trễ kéo dài của vòng lặp sự kiện (cảnh báo từ {elevated} ms, nghiêm trọng từ {critical} ms), truy vấn của trang web đang chờ kết nối cơ sở dữ liệu, truy vấn ưu tiên thấp đang chạy.",
       "instances": "Máy chủ",
-      "instancesHint": "Mẫu gần nhất của mỗi máy chủ. OpenData chạy {normal} truy vấn cùng lúc mỗi máy chủ, {elevated} khi chịu tải, không truy vấn nào khi tải nghiêm trọng.",
+      "instancesHint": "Mẫu gần nhất của mỗi máy chủ. Truy vấn ưu tiên thấp chạy {normal} truy vấn cùng lúc trên mỗi máy chủ, {elevated} khi chịu tải, mỗi truy vấn đều được làm trễ và giảm nhẹ.",
       "instancesEmpty": "Không có mẫu gần đây.",
       "columns": {
         "instance": "Máy chủ",
@@ -6122,7 +6180,7 @@
         "errors": "Lỗi",
         "lag": "Độ trễ (ms)",
         "poolWaiting": "Truy vấn đang chờ",
-        "inFlight": "OpenData đang chạy"
+        "inFlight": "Truy vấn ưu tiên thấp đang chạy"
       }
     },
     "publicApiKeys": {
@@ -9346,15 +9404,19 @@
       "login": "Đăng nhập",
       "signedOut": {
         "title": "Đăng nhập để tiếp tục",
-        "text": "Data Explorer đang ở giai đoạn truy cập sớm và yêu cầu tài khoản."
+        "text": "Phần này của Data Explorer yêu cầu tài khoản."
       },
       "notEnabled": {
-        "title": "Truy cập sớm",
-        "text": "Data Explorer chưa được mở cho tài khoản của bạn."
+        "title": "Chỉ dành cho người được mời",
+        "text": "Data Explorer mở cho các tài khoản và tổ chức được mời cùng các đối tác API."
       },
       "sanctioned": {
         "title": "Quyền truy cập bị đình chỉ",
         "text": "Tài khoản của bạn đang chịu một hình phạt còn hiệu lực nên không thể chạy truy vấn."
+      },
+      "closed": {
+        "title": "Đã đóng",
+        "text": "Data Explorer hiện đang đóng."
       }
     },
     "views": {
@@ -9467,7 +9529,11 @@
       "orgKeyRejected": "Nhà cung cấp của tổ chức đã từ chối khóa. Hãy nhờ chủ sở hữu kiểm tra.",
       "orgQuota": "Tổ chức này không còn câu hỏi cho bạn theo cách này. Hãy chọn khóa hoặc tài khoản khác.",
       "payer": "Bạn không còn dùng được tài khoản này. Hãy tải lại trang.",
-      "keyUnavailable": "Bạn không còn dùng được khóa này. Hãy chọn khóa khác."
+      "keyUnavailable": "Bạn không còn dùng được khóa này. Hãy chọn khóa khác.",
+      "closed": "Data Explorer hiện đang đóng.",
+      "concurrent": "Bạn đang có một truy vấn chạy. Hãy chờ truy vấn đó hoàn tất.",
+      "durationLimited": "Các truy vấn của bạn đã dùng hết thời gian thực thi trong giờ này. Hãy thử lại sau hoặc thu hẹp truy vấn.",
+      "overloaded": "Có quá nhiều truy vấn đang chờ trong khi trang web quá tải. Hãy thử lại sau một phút."
     },
     "members": {
       "tournament_id": "Giải đấu",
@@ -9739,6 +9805,7 @@
       "inUse": "Mặc định",
       "remove": "Xóa",
       "removeTitle": "Xóa khóa {provider} của bạn?",
+      "replaceTitle": "Thay thế khóa {provider} của bạn",
       "removeText": "Các câu hỏi sẽ không thể dùng khóa này nữa.",
       "cancel": "Hủy",
       "errors": {
@@ -9754,7 +9821,8 @@
         "rejected": "Nhà cung cấp đã từ chối khóa này.",
         "noProduct": "Tài khoản này không có sản phẩm Infomaniak AI Tools.",
         "unreachable": "Không thể kết nối đến nhà cung cấp. Hãy thử lại sau.",
-        "notFound": "Khóa này không còn tồn tại."
+        "notFound": "Khóa này không còn tồn tại.",
+        "closed": "Data Explorer hiện đang đóng."
       },
       "orgRemaining": "{name}, số câu hỏi còn lại",
       "done": {
@@ -9765,7 +9833,7 @@
     },
     "docs": {
       "title": "Cách hoạt động",
-      "intro": "Data Explorer trả lời các câu hỏi về thống kê Game Changers bằng bảng và biểu đồ. Tính năng này đang trong giai đoạn truy cập sớm.",
+      "intro": "Data Explorer trả lời các câu hỏi về thống kê Game Changers bằng bảng và biểu đồ.",
       "askTitle": "Đặt câu hỏi",
       "askText": "Viết câu hỏi bằng lời của bạn, bằng bất kỳ ngôn ngữ nào, tối đa {max} ký tự. Nêu tên tuyển thủ, đội, bản đồ, khu vực hoặc khoảng thời gian bạn quan tâm. Nếu không nêu, 90 ngày gần nhất sẽ được dùng.",
       "askCheck": "Phía trên mỗi kết quả, mục “Được hiểu là” cho biết dữ liệu và bộ lọc đã được dùng. Hãy kiểm tra trước khi tin vào các con số và diễn đạt lại nếu đó không phải ý bạn. Trình tạo truy vấn cho bạn toàn quyền kiểm soát mà không cần AI.",
@@ -9784,8 +9852,8 @@
       "limitsTitle": "Giới hạn",
       "limitScope": "Một truy vấn cần có tuyển thủ, đội hoặc giải đấu, hoặc một khoảng thời gian tối đa {days} ngày.",
       "limitRows": "Một kết quả chứa tối đa {max} hàng.",
-      "limitRate": "Câu hỏi: 8 mỗi phút và 15 mỗi giờ. Trình tạo truy vấn: 10 mỗi phút và 30 mỗi giờ.",
-      "limitQuota": "Các câu hỏi do GC Stats chi trả được chia mỗi tháng cho tất cả những người có quyền truy cập. Trình tạo truy vấn không bị tính.",
+      "limitRate": "Mỗi lần chỉ chạy một truy vấn, số truy vấn và tổng thời gian thực thi mỗi giờ tùy thuộc vào tài khoản của bạn. Truy vấn sẽ phải chờ khi trang web quá tải.",
+      "limitQuota": "Các câu hỏi do GC Stats chi trả được tính theo tháng, với số lượng tùy thuộc vào tài khoản của bạn. Trình tạo truy vấn không bị tính.",
       "keysTitle": "Dùng khóa của riêng bạn",
       "keysText": "Với mỗi câu hỏi, chọn câu hỏi có sẵn hoặc khóa bạn đã liên kết. Nhà cung cấp tính phí trực tiếp cho bạn.",
       "keysWarning": "Khóa API cho phép truy cập tài khoản của bạn tại nhà cung cấp. Hãy tạo khóa chỉ dành cho GC Stats, đặt giới hạn chi tiêu, không bao giờ chia sẻ ở nơi khác và xóa khóa nếu nghi ngờ.",

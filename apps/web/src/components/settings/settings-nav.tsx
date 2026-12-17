@@ -10,6 +10,8 @@ import { getTranslations } from "next-intl/server";
 import { Bell, Database, FilePen, Gavel, KeyRound, Link2, ShieldCheck, UserRound, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getExplorerAccess } from "@/lib/data-explorer/access";
+import { listKeys } from "@/lib/data-explorer/keys";
+import { getCurrentUserId } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
 const TABS = ["profile", "account", "connections", "api", "data-explorer", "notifications", "sanctions", "change-requests"] as const;
@@ -19,8 +21,13 @@ export type SettingsTab = (typeof TABS)[number];
 export async function SettingsNav({ active }: { active: SettingsTab }) {
   const t = await getTranslations("accountSettings");
   const tExplorer = await getTranslations("dataExplorer");
-  // Early access: the tab only shows to those who have it.
-  const tabs = active === "data-explorer" || (await getExplorerAccess()).ok ? TABS : TABS.filter((tab) => tab !== "data-explorer");
+  // Early access: the tab only shows to those who have it, or who still have a key stored there to remove.
+  const showExplorer = async () => {
+    if ((await getExplorerAccess()).ok) return true;
+    const userId = await getCurrentUserId();
+    return userId !== null && (await listKeys({ userId })).length > 0;
+  };
+  const tabs = active === "data-explorer" || (await showExplorer()) ? TABS : TABS.filter((tab) => tab !== "data-explorer");
   const hrefs: Record<(typeof TABS)[number], string> = {
     profile: "/settings/profile",
     account: "/settings/account",

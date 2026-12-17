@@ -15,6 +15,8 @@ import { Link } from "@/i18n/navigation";
 import { AccessNotice } from "@/components/data-explorer/access-notice";
 import { ExplorerAsk, type PayerOption } from "@/components/data-explorer/ask";
 import { getExplorerAccess } from "@/lib/data-explorer/access";
+import { getExplorerConfig } from "@/lib/data-explorer/config";
+import { quotaTier } from "@/lib/data-explorer/config-shared";
 import { listKeys, type OwnKey } from "@/lib/data-explorer/keys";
 import { getQuotaStatus } from "@/lib/data-explorer/quota";
 import { MODEL_PROVIDER_NAMES } from "@/lib/data-explorer/types";
@@ -34,7 +36,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function DataExplorerPage() {
   const t = await getTranslations("dataExplorer");
   const access = await getExplorerAccess();
-  const [quota, keys] = access.ok ? await Promise.all([getQuotaStatus(access.userId), listKeys({ userId: access.userId })]) : [null, []];
+  // Questions need an account, the builder may not.
+  const userId = access.ok ? access.userId : null;
+  const included = access.ok ? quotaTier(access.tier) : null;
+  const [quota, keys] =
+    userId && included ? await Promise.all([getQuotaStatus(userId, (await getExplorerConfig()).quotas[included]), listKeys({ userId })]) : [null, []];
 
   // The preferred key comes right after the included questions.
   const keyOptions = (list: OwnKey[], status: string, available: boolean): PayerOption["keys"] =>
@@ -90,8 +96,16 @@ export default async function DataExplorerPage() {
         <p className="max-w-2xl text-sm leading-relaxed text-neutral-400">{t("askSubtitle")}</p>
       </div>
 
-      {!access.ok ? (
-        <AccessNotice reason={access.reason} callbackUrl="/data-explorer" />
+      {!access.ok || !userId ? (
+        <>
+          <AccessNotice reason={access.ok ? "signedOut" : access.reason} callbackUrl="/data-explorer" />
+          {access.ok && (
+            <Link href="/data-explorer/builder" className={SIDE_LINK}>
+              <SlidersHorizontal className="size-3.5" />
+              {t("builderTitle")}
+            </Link>
+          )}
+        </>
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-3">

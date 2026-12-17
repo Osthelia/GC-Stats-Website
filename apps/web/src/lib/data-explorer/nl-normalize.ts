@@ -15,8 +15,8 @@ export const DEFAULT_PERIOD_DAYS = 90;
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
-/** "player_stats.total_kills" and "total_kills" are the same member. */
-const bare = (value: unknown) => (typeof value === "string" ? value.slice(value.lastIndexOf(".") + 1) : "");
+/** "player_stats.total_kills" and "total_kills" are the same member. Some models also copy the type mark of the prompt ("best_of#"). */
+const bare = (value: unknown) => (typeof value === "string" ? value.slice(value.lastIndexOf(".") + 1).replace(/[#?@]+$/, "") : "");
 
 /** Null when the model said it cannot answer, or returned nothing usable. */
 export function normalizeModelQuery(input: unknown, schema: ExplorerSchema, now: Date = new Date()): ExplorerQuery | null {
@@ -54,8 +54,14 @@ export function normalizeModelQuery(input: unknown, schema: ExplorerSchema, now:
   if (measures.includes("round_win_rate") && isMeasure("rounds") && !measures.includes("rounds")) measures.push("rounds");
 
   // One sort or a list, the first ones matter most.
+  const sorts = (Array.isArray(input.order) ? input.order : [input.order]).filter(isRecord);
+
+  // A step (month, week) with a sort by date is a grouping by date the model forgot to list.
+  const hasStep = (GRANULARITIES as readonly unknown[]).includes(input.granularity);
+  if (hasStep && isDimension("played_at") && !dimensions.includes("played_at") && sorts.some((raw) => bare(raw.member) === "played_at")) dimensions.push("played_at");
+
   const order: ExplorerQuery["order"] = [];
-  for (const raw of (Array.isArray(input.order) ? input.order : [input.order]).filter(isRecord)) {
+  for (const raw of sorts) {
     const member = bare(raw.member);
     if (isMeasure(member) && !measures.includes(member)) measures.push(member);
     const sortable = measures.includes(member) || dimensions.includes(member) || dimensions.some((d) => SUB_FIELDS[d]?.includes(member));

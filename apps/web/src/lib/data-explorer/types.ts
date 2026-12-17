@@ -162,7 +162,7 @@ export type QueryError = { field: string; code: QueryErrorCode };
 export type ExplorerColumn = { key: string; member: string; type: MemberType; kind: "measure" | "dimension" };
 export type ExplorerRow = Record<string, string | number | boolean | null>;
 
-export type ExplorerFailure = "signedOut" | "notEnabled" | "sanctioned" | "rateLimited" | "unavailable" | "failed";
+export type ExplorerFailure = "signedOut" | "notEnabled" | "sanctioned" | "closed" | "concurrent" | "rateLimited" | "durationLimited" | "overloaded" | "unavailable" | "failed";
 export type QuestionFailure = ExplorerFailure | "quota" | "orgQuota" | "payer" | "keyUnavailable" | "busy" | "keyRejected" | "orgKeyRejected" | "keyExhausted" | "orgKeyExhausted" | "platformBudget" | "model" | "unanswerable" | "unknownName";
 
 /** Who a question is charged to: the user, or one of their organizations by id. */

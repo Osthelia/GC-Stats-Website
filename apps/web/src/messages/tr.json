@@ -2054,7 +2054,66 @@
       "accessGranted": "Verildi",
       "accessRemoved": "Kaldırıldı",
       "payload": "İstek",
-      "empty": "Gösterilecek bir şey yok."
+      "empty": "Gösterilecek bir şey yok.",
+      "tabMonitoring": "İzleme",
+      "tabSettings": "Ayarlar",
+      "monitoring": {
+        "requests": "İstekler",
+        "clients": "İstemciler",
+        "queryTime": "Toplam sorgu süresi",
+        "p95": "95. yüzdelik sorgu süresi",
+        "avgQueue": "Ortalama bekleme",
+        "limited": "Sınırlanan",
+        "shed": "Reddedilen (site yükü)",
+        "errors": "Hatalar",
+        "requestsChart": "İstekler",
+        "loadChart": "Site yükü",
+        "loadChartHint": "Olay döngüsü gecikmesi ({elevated} ms değerinden itibaren uyarı, {critical} ms değerinden itibaren kritik), veritabanı bağlantısı bekleyen site sorguları, çalışan düşük öncelikli sorgular (OpenData ve Data Explorer).",
+        "consumers": "En çok kullanan istemciler",
+        "consumersHint": "Sorgu süresine göre sıralanır. Hesabı olmayan ziyaretçiler, IP adreslerinin özetine göre gruplanır.",
+        "noRequests": "Bu dönemde istek yok.",
+        "columnClient": "İstemci",
+        "columnTier": "Düzey",
+        "visitor": "Ziyaretçi {hash}"
+      },
+      "settings": {
+        "accessTitle": "Erişim",
+        "accessMode": "Data Explorer'ı kimler kullanabilir",
+        "accessModeHint": "API'yi yöneten ekip üyelerinin her zaman erişimi vardır. Değişiklikler 15 saniye içinde uygulanır.",
+        "modes": {
+          "public": "Herkese açık",
+          "signedIn": "Giriş yapmış hesaplar",
+          "invite": "Yalnızca davetle (erişim verilen hesaplar ve kuruluşlar, API ortakları)",
+          "closed": "Kapalı (yalnızca ekip)"
+        },
+        "tiers": {
+          "anonymous": "Hesabı olmayan ziyaretçiler",
+          "user": "Giriş yapmış hesaplar",
+          "api": "Davetli hesaplar ve API ortakları",
+          "staff": "Ekip"
+        },
+        "fields": {
+          "perMinute": "Dakikadaki istek sayısı",
+          "perHour": "Saatteki istek sayısı",
+          "secondsPerHour": "Saatlik sorgu saniyesi",
+          "quota": "Aylık dahil olan soru sayısı"
+        },
+        "hints": {
+          "perMinute": "Oluşturucu sorguları ve sorular birlikte sayılır.",
+          "perHour": "Oluşturucu sorguları ve sorular birlikte sayılır.",
+          "secondsPerHour": "Ağır sorguların durmadan tekrarlanamaması için sorguların toplam veritabanı süresi.",
+          "quota": "GC Stats tarafından ödenen, kişi başına soru sayısı. 0 değeri yalnızca kişisel anahtarları ve kuruluş anahtarlarını veya kotalarını bırakır."
+        },
+        "save": "Kaydet",
+        "saved": "Ayarlar kaydedildi.",
+        "saveError": "Bazı değerler geçerli değil.",
+        "saveFailed": "Ayarlar kaydedilemedi.",
+        "errors": {
+          "required": "Bu alan zorunludur.",
+          "invalid": "Bu değer geçerli değil.",
+          "outOfRange": "{min} ile {max} arasında bir değer gir."
+        }
+      }
     },
     "timezone": {
       "changed": "Yönetici saat dilimi {timezone} olarak ayarlandı."
@@ -2092,6 +2151,7 @@
       "users": "Kullanıcılar",
       "roles": "Roller ve izinler",
       "apiKeys": "API anahtarları",
+      "apiSettings": "API ayarları",
       "emotes": "Emoteler",
       "pointTypes": "Puan türleri",
       "changeRequests": "Değişiklik talepleri",
@@ -2110,11 +2170,11 @@
       "sanctions": "Yaptırımlar",
       "activityLog": "Etkinlik günlüğü",
       "oauthClients": "OAuth istemcileri",
-      "settings": "Yapılandırma",
       "discordImages": "Discord botu görselleri",
       "rosterWatch": "Roster takibi",
       "teamRequests": "Takım talepleri",
-      "resources": "Kaynaklar"
+      "resources": "Kaynaklar",
+      "opendata": "OpenData"
     },
     "dashboard": {
       "title": "Panel",
@@ -2153,7 +2213,7 @@
     "users": {
       "dataExplorer": {
         "heading": "Data Explorer",
-        "hint": "Sorulara ve sorgu oluşturucuya erken erişim. Platformun aylık bütçesi, erişimi olan herkes arasında paylaşılır.",
+        "hint": "Bu hesabı davet eder: Data Explorer yalnızca davetle açıkken, davetli hesapların sınırları ve dahil olan sorularıyla erişim sağlar.",
         "statusGranted": "Erişim verildi",
         "statusNotGranted": "Erişim yok",
         "grantButton": "Erişim ver",
@@ -3250,7 +3310,8 @@
       },
       "tabs": {
         "partner": "İş ortağı anahtarları",
-        "public": "Genel anahtarlar"
+        "public": "Genel anahtarlar",
+        "settings": "Ayarlar"
       }
     },
     "apiKeyStats": {
@@ -5987,8 +6048,6 @@
       }
     },
     "settings": {
-      "title": "Yapılandırma",
-      "subtitle": "Sitenin genel ayarları.",
       "save": "Kaydet",
       "saving": "Kaydediliyor...",
       "saveSuccess": "Ayarlar kaydedildi",
@@ -6003,7 +6062,6 @@
         "title": "OpenData portalı",
         "description": "Göz atılabilen ve JSON olarak indirilebilen herkese açık veri setleri (turnuvalar, takımlar, oyuncular, maçlar).",
         "publicPortal": "Herkese açık portal",
-        "monitoring": "İzleme",
         "enabled": "Portal etkin",
         "enabledHint": "Kapalıyken portal ve API'si hizmetin kullanılamadığını yanıtlar.",
         "requireAccount": "Hesap zorunlu",
@@ -6028,9 +6086,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "OpenData izleme",
+      "title": "OpenData",
       "subtitle": "OpenData portalının kullanımı ve site yüküne etkisi.",
-      "backToSettings": "Yapılandırma",
       "rangeLabel": "Dönem",
       "range": {
         "1h": "1 saat",
@@ -6041,17 +6098,17 @@
       "verdict": {
         "healthy": "Portal siteye yük bindirmiyor",
         "strained": "Portal zorlayıcı olmaya başlıyor",
-        "overloaded": "Siteyi korumak için portal yavaşlatıldı"
+        "overloaded": "Portal siteye yük bindirdi"
       },
       "verdictHint": {
-        "healthy": "Yük baskısı yok, reddedilen istek yok.",
+        "healthy": "Portaldan kaynaklanan yük yok, reddedilen istek yok.",
         "strained": "Eğilimi izleyin: artmaya devam ederse limitleri düşürün veya hesap zorunlu kılın.",
-        "overloaded": "Site yük altındayken istekler reddedildi. Limitleri düşürmeyi veya hesap zorunlu kılmayı düşünün."
+        "overloaded": "Bu sorgular çalışırken site kritik bir yüke ulaştı veya kuyruk taştı. Limitleri düşürmeyi veya hesap zorunlu kılmayı düşünün."
       },
       "reasons": {
         "shed": "Sitenin hızlı kalması için {shed} istek reddedildi",
-        "critical": "Site kritik bir yük seviyesine ulaştı",
-        "elevated": "Site zamanın {share} kadarında yüksek yük altındaydı",
+        "critical": "Düşük öncelikli sorgular çalışırken site kritik bir yük seviyesine ulaştı",
+        "elevated": "Düşük öncelikli sorgular çalışırken site zamanın {share} kadarında yük altındaydı",
         "rateLimited": "Birçok istek limite takıldı",
         "slow": "Yavaş yanıtlar (95. yüzdelik {p95} ms)"
       },
@@ -6070,14 +6127,15 @@
         "errors": "Hatalar",
         "authRequired": "Reddedilen (hesapsız)",
         "rowsServed": "Sunulan satırlar",
-        "elevatedShare": "Yük altındaki süre"
+        "elevatedShare": "Yük altındaki süre",
+        "activeShare": "Bunun sorgularımızla geçen kısmı"
       },
       "requestsChart": "İstekler",
       "requestsChartHint": "Sunulan, sınırlanan, site yükü nedeniyle reddedilen istekler ve hatalar.",
       "pressureChart": "Site yükü",
-      "pressureChartHint": "Olay döngüsü gecikmesi ({elevated} ms üzeri uyarı, {critical} ms üzeri kritik), veritabanı bağlantısı bekleyen site sorguları, çalışan OpenData sorguları.",
+      "pressureChartHint": "Süregelen olay döngüsü gecikmesi ({elevated} ms değerinden itibaren uyarı, {critical} ms değerinden itibaren kritik), veritabanı bağlantısı bekleyen site sorguları, çalışan düşük öncelikli sorgular.",
       "instances": "Sunucular",
-      "instancesHint": "Her sunucunun son ölçümü. OpenData sunucu başına aynı anda {normal} sorgu çalıştırır, yük altında {elevated}, kritik yükte hiç.",
+      "instancesHint": "Her sunucunun son ölçümü. Düşük öncelikli sorgular sunucu başına aynı anda {normal}, yük altında {elevated} tane çalışır; her biri geciktirilir ve hafifletilir.",
       "instancesEmpty": "Yakın tarihli ölçüm yok.",
       "columns": {
         "instance": "Sunucu",
@@ -6122,7 +6180,7 @@
         "errors": "Hatalar",
         "lag": "Gecikme (ms)",
         "poolWaiting": "Bekleyen sorgular",
-        "inFlight": "Çalışan OpenData"
+        "inFlight": "Çalışan düşük öncelikli sorgular"
       }
     },
     "publicApiKeys": {
@@ -9346,15 +9404,19 @@
       "login": "Giriş yap",
       "signedOut": {
         "title": "Devam etmek için giriş yap",
-        "text": "Data Explorer erken erişimde ve bir hesap gerektiriyor."
+        "text": "Data Explorer'ın bu bölümü için bir hesap gerekiyor."
       },
       "notEnabled": {
-        "title": "Erken erişim",
-        "text": "Data Explorer henüz hesabına açık değil."
+        "title": "Yalnızca davetle",
+        "text": "Data Explorer, davet edilen hesaplara ve kuruluşlara ve API ortaklarına açık."
       },
       "sanctioned": {
         "title": "Erişim askıya alındı",
         "text": "Hesabındaki etkin bir yaptırım sorgu çalıştırmanı engelliyor."
+      },
+      "closed": {
+        "title": "Kapalı",
+        "text": "Data Explorer şimdilik kapalı."
       }
     },
     "views": {
@@ -9467,7 +9529,11 @@
       "orgKeyRejected": "Kuruluşun sağlayıcısı anahtarı reddetti. Bir sahipten kontrol etmesini isteyin.",
       "orgQuota": "Bu kuruluşta bu yolla sizin için soru kalmadı. Başka bir anahtar veya hesap seçin.",
       "payer": "Bu hesabı artık kullanamazsınız. Sayfayı yenileyin.",
-      "keyUnavailable": "Bu anahtarı artık kullanamazsınız. Başka birini seçin."
+      "keyUnavailable": "Bu anahtarı artık kullanamazsınız. Başka birini seçin.",
+      "closed": "Data Explorer şimdilik kapalı.",
+      "concurrent": "Zaten çalışan bir sorgun var. Bitmesini bekle.",
+      "durationLimited": "Sorguların bu saatlik çalışma süresinin tamamını kullandı. Daha sonra tekrar dene veya sorgularını daralt.",
+      "overloaded": "Site yoğunken çok fazla sorgu bekliyor. Bir dakika sonra tekrar dene."
     },
     "members": {
       "tournament_id": "Turnuva",
@@ -9739,6 +9805,7 @@
       "inUse": "Varsayılan",
       "remove": "Kaldır",
       "removeTitle": "{provider} anahtarın kaldırılsın mı?",
+      "replaceTitle": "{provider} anahtarını değiştir",
       "removeText": "Sorular artık onu kullanamayacak.",
       "cancel": "İptal",
       "errors": {
@@ -9754,7 +9821,8 @@
         "rejected": "Sağlayıcı bu anahtarı reddetti.",
         "noProduct": "Bu hesapta Infomaniak AI Tools ürünü yok.",
         "unreachable": "Sağlayıcıya ulaşılamadı. Daha sonra tekrar dene.",
-        "notFound": "Bu anahtar artık mevcut değil."
+        "notFound": "Bu anahtar artık mevcut değil.",
+        "closed": "Data Explorer şimdilik kapalı."
       },
       "orgRemaining": "{name}, kalan sorular",
       "done": {
@@ -9765,7 +9833,7 @@
     },
     "docs": {
       "title": "Nasıl çalışır",
-      "intro": "Data Explorer, Game Changers istatistikleriyle ilgili soruları bir tablo ve grafikle yanıtlar. Şu anda erken erişimdedir.",
+      "intro": "Data Explorer, Game Changers istatistikleriyle ilgili soruları bir tablo ve grafikle yanıtlar.",
       "askTitle": "Soru sorma",
       "askText": "Sorunu kendi kelimelerinle, istediğin dilde, en fazla {max} karakterle yaz. İlgilendiğin oyuncuları, takımları, haritaları, bölgeleri veya dönemi belirt. Hiçbiri belirtilmezse son 90 gün kullanılır.",
       "askCheck": "Her sonucun üzerinde “Anlaşılan” bölümü, kullanılan verileri ve filtreleri gösterir. Rakamlara güvenmeden önce bunları kontrol et ve kastettiğin bu değilse soruyu yeniden ifade et. Sorgu oluşturucu, yapay zeka olmadan tam kontrol sağlar.",
@@ -9784,8 +9852,8 @@
       "limitsTitle": "Sınırlar",
       "limitScope": "Bir sorgu için bir oyuncu, takım veya turnuva ya da en fazla {days} günlük bir dönem gerekir.",
       "limitRows": "Bir sonuç en fazla {max} satır içerir.",
-      "limitRate": "Sorular: dakikada 8 ve saatte 15. Sorgu oluşturucu: dakikada 10 ve saatte 30.",
-      "limitQuota": "GC Stats tarafından ödenen sorular her ay erişimi olan herkes arasında paylaştırılır. Sorgu oluşturucu sayılmaz.",
+      "limitRate": "Aynı anda tek bir sorgu çalışır; saatlik sorgu sayısı ve toplam çalışma süresi hesabına bağlıdır. Site yoğunken sorgular bekler.",
+      "limitQuota": "GC Stats tarafından ödenen sorular aylık olarak sayılır ve miktarı hesabına bağlıdır. Sorgu oluşturucu sayılmaz.",
       "keysTitle": "Kendi anahtarını kullanma",
       "keysText": "Her soruda dahil soruları veya bağladığınız anahtarı seçin. Sağlayıcınız doğrudan size fatura keser.",
       "keysWarning": "API anahtarı, sağlayıcıdaki hesabına erişim sağlar. Yalnızca GC Stats için bir anahtar oluştur, harcama sınırı belirle, başka hiçbir yerde paylaşma ve şüphe duyarsan sil.",

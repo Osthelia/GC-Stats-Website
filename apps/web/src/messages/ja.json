@@ -2054,7 +2054,66 @@
       "accessGranted": "許可済み",
       "accessRemoved": "削除済み",
       "payload": "リクエスト",
-      "empty": "表示する内容はありません。"
+      "empty": "表示する内容はありません。",
+      "tabMonitoring": "モニタリング",
+      "tabSettings": "設定",
+      "monitoring": {
+        "requests": "リクエスト",
+        "clients": "クライアント",
+        "queryTime": "合計クエリ時間",
+        "p95": "クエリ時間の95パーセンタイル",
+        "avgQueue": "平均待ち時間",
+        "limited": "制限",
+        "shed": "拒否（サイト負荷）",
+        "errors": "エラー",
+        "requestsChart": "リクエスト",
+        "loadChart": "サイト負荷",
+        "loadChartHint": "イベントループの遅延（{elevated} msから警告、{critical} msから重大）、データベース接続を待っているサイトのクエリ、実行中の低優先度クエリ（OpenDataとData Explorer）。",
+        "consumers": "上位クライアント",
+        "consumersHint": "クエリ時間の順に表示します。アカウントのない訪問者は、IPアドレスのハッシュごとにまとめられます。",
+        "noRequests": "この期間のリクエストはありません。",
+        "columnClient": "クライアント",
+        "columnTier": "レベル",
+        "visitor": "訪問者 {hash}"
+      },
+      "settings": {
+        "accessTitle": "アクセス",
+        "accessMode": "Data Explorerを利用できるユーザー",
+        "accessModeHint": "APIを管理するスタッフは常にアクセスできます。変更は15秒以内に反映されます。",
+        "modes": {
+          "public": "全員に公開",
+          "signedIn": "ログイン済みアカウント",
+          "invite": "招待制（許可されたアカウントと組織、APIパートナー）",
+          "closed": "停止（スタッフのみ）"
+        },
+        "tiers": {
+          "anonymous": "アカウントのない訪問者",
+          "user": "ログイン済みアカウント",
+          "api": "招待アカウントとAPIパートナー",
+          "staff": "スタッフ"
+        },
+        "fields": {
+          "perMinute": "1分あたりのリクエスト数",
+          "perHour": "1時間あたりのリクエスト数",
+          "secondsPerHour": "1時間あたりのクエリ秒数",
+          "quota": "1か月あたりの利用枠内の質問数"
+        },
+        "hints": {
+          "perMinute": "ビルダーのクエリと質問の合計です。",
+          "perHour": "ビルダーのクエリと質問の合計です。",
+          "secondsPerHour": "クエリがデータベースで使う合計時間です。重いクエリが際限なく繰り返されないようにします。",
+          "quota": "GC Statsが費用を負担する1人あたりの質問数です。0にすると、個人のキーと組織のキーまたは割り当てのみ利用できます。"
+        },
+        "save": "保存",
+        "saved": "設定を保存しました。",
+        "saveError": "一部の値が正しくありません。",
+        "saveFailed": "設定を保存できませんでした。",
+        "errors": {
+          "required": "この項目は必須です。",
+          "invalid": "この値は正しくありません。",
+          "outOfRange": "{min}から{max}の間の値を入力してください。"
+        }
+      }
     },
     "timezone": {
       "changed": "管理画面のタイムゾーンを {timezone} に設定しました。"
@@ -2092,6 +2151,7 @@
       "users": "ユーザー",
       "roles": "ロールと権限",
       "apiKeys": "APIキー",
+      "apiSettings": "API設定",
       "emotes": "絵文字",
       "pointTypes": "ポイントタイプ",
       "changeRequests": "変更リクエスト",
@@ -2110,11 +2170,11 @@
       "sanctions": "制裁",
       "activityLog": "アクティビティログ",
       "oauthClients": "OAuthクライアント",
-      "settings": "設定",
       "discordImages": "Discord ボットの画像",
       "rosterWatch": "ロスター監視",
       "teamRequests": "チームへのリクエスト",
-      "resources": "リソース"
+      "resources": "リソース",
+      "opendata": "OpenData"
     },
     "dashboard": {
       "title": "ダッシュボード",
@@ -2153,7 +2213,7 @@
     "users": {
       "dataExplorer": {
         "heading": "Data Explorer",
-        "hint": "質問機能とクエリビルダーの早期アクセスです。プラットフォームの月間予算は、アクセス権を持つ全員で分け合います。",
+        "hint": "このアカウントを招待します。Data Explorerが招待制の場合も利用でき、招待アカウントの上限と利用枠内の質問が適用されます。",
         "statusGranted": "アクセス許可済み",
         "statusNotGranted": "アクセス権なし",
         "grantButton": "アクセスを許可",
@@ -3250,7 +3310,8 @@
       },
       "tabs": {
         "partner": "パートナーキー",
-        "public": "公開キー"
+        "public": "公開キー",
+        "settings": "設定"
       }
     },
     "apiKeyStats": {
@@ -5987,8 +6048,6 @@
       }
     },
     "settings": {
-      "title": "設定",
-      "subtitle": "サイト全体の設定。",
       "save": "保存",
       "saving": "保存中...",
       "saveSuccess": "設定を保存しました",
@@ -6003,7 +6062,6 @@
         "title": "OpenData ポータル",
         "description": "閲覧と JSON ダウンロードができる公開データセット（大会、チーム、選手、試合）。",
         "publicPortal": "公開ポータル",
-        "monitoring": "モニタリング",
         "enabled": "ポータルを有効化",
         "enabledHint": "無効にすると、ポータルと API はサービス停止中と応答します。",
         "requireAccount": "アカウント必須",
@@ -6028,9 +6086,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "OpenData モニタリング",
+      "title": "OpenData",
       "subtitle": "OpenData ポータルの利用状況とサイト負荷への影響。",
-      "backToSettings": "設定",
       "rangeLabel": "期間",
       "range": {
         "1h": "1 時間",
@@ -6041,17 +6098,17 @@
       "verdict": {
         "healthy": "ポータルはサイトに負荷をかけていません",
         "strained": "ポータルの負荷が高まっています",
-        "overloaded": "サイトを守るためポータルを減速しました"
+        "overloaded": "ポータルがサイトに負荷をかけました"
       },
       "verdictHint": {
-        "healthy": "負荷の圧迫なし、拒否されたリクエストなし。",
+        "healthy": "ポータルに起因する負荷はなく、拒否されたリクエストもありません。",
         "strained": "推移に注意してください。増え続ける場合は上限を下げるか、アカウント必須にしてください。",
-        "overloaded": "サイトの負荷が高い間、リクエストが拒否されました。上限を下げるか、アカウント必須にすることを検討してください。"
+        "overloaded": "これらのクエリの実行中にサイトが危険な負荷に達したか、待ち行列があふれました。上限を下げるか、アカウント必須にすることを検討してください。"
       },
       "reasons": {
         "shed": "サイトの応答性を保つため {shed} 件のリクエストを拒否",
-        "critical": "サイトが危険な負荷レベルに達しました",
-        "elevated": "時間の {share} でサイトが高負荷でした",
+        "critical": "低優先度クエリの実行中にサイトが危険な負荷レベルに達しました",
+        "elevated": "低優先度クエリの実行中、サイトは時間の {share} で高負荷でした",
         "rateLimited": "多くのリクエストが上限に達しました",
         "slow": "応答が遅い（95 パーセンタイル {p95} ms）"
       },
@@ -6070,14 +6127,15 @@
         "errors": "エラー",
         "authRequired": "拒否（アカウントなし）",
         "rowsServed": "提供行数",
-        "elevatedShare": "高負荷の時間"
+        "elevatedShare": "高負荷の時間",
+        "activeShare": "うち当方のクエリ実行中"
       },
       "requestsChart": "リクエスト",
       "requestsChartHint": "提供、制限、サイト負荷による拒否、エラー。",
       "pressureChart": "サイト負荷",
-      "pressureChartHint": "イベントループの遅延（{elevated} ms で警告、{critical} ms で危険）、データベース接続を待つサイトのクエリ、実行中の OpenData クエリ。",
+      "pressureChartHint": "持続的なイベントループの遅延（{elevated} msから警告、{critical} msから危険）、データベース接続を待っているサイトのクエリ、実行中の低優先度クエリ。",
       "instances": "サーバー",
-      "instancesHint": "各サーバーの最新サンプル。OpenData はサーバーごとに同時 {normal} クエリ、高負荷時は {elevated}、危険な負荷では実行しません。",
+      "instancesHint": "各サーバーの最新サンプルです。低優先度クエリはサーバーごとに同時に {normal} 件、高負荷時は {elevated} 件実行され、それぞれ遅延と軽量化が適用されます。",
       "instancesEmpty": "最近のサンプルはありません。",
       "columns": {
         "instance": "サーバー",
@@ -6122,7 +6180,7 @@
         "errors": "エラー",
         "lag": "遅延 (ms)",
         "poolWaiting": "待機中のクエリ",
-        "inFlight": "実行中の OpenData"
+        "inFlight": "実行中の低優先度クエリ"
       }
     },
     "publicApiKeys": {
@@ -9346,15 +9404,19 @@
       "login": "ログイン",
       "signedOut": {
         "title": "ログインして続行",
-        "text": "Data Explorerは早期アクセス中で、アカウントが必要です。"
+        "text": "Data Explorerのこの部分を利用するにはアカウントが必要です。"
       },
       "notEnabled": {
-        "title": "早期アクセス",
-        "text": "Data Explorerはまだあなたのアカウントでは利用できません。"
+        "title": "招待制",
+        "text": "Data Explorerは、招待されたアカウントと組織、およびAPIパートナーが利用できます。"
       },
       "sanctioned": {
         "title": "アクセス停止中",
         "text": "アカウントに有効な制裁があるため、クエリを実行できません。"
+      },
+      "closed": {
+        "title": "停止中",
+        "text": "Data Explorerは現在停止しています。"
       }
     },
     "views": {
@@ -9467,7 +9529,11 @@
       "orgKeyRejected": "組織のプロバイダーがキーを拒否しました。オーナーに確認を依頼してください。",
       "orgQuota": "この方法で使える組織の質問は残っていません。別のキーまたはアカウントを選んでください。",
       "payer": "このアカウントは使用できなくなりました。ページを再読み込みしてください。",
-      "keyUnavailable": "このキーは使用できなくなりました。別のキーを選んでください。"
+      "keyUnavailable": "このキーは使用できなくなりました。別のキーを選んでください。",
+      "closed": "Data Explorerは現在停止しています。",
+      "concurrent": "すでに実行中のクエリがあります。完了するまでお待ちください。",
+      "durationLimited": "この1時間分の実行時間をクエリで使い切りました。しばらくしてから再試行するか、クエリを絞り込んでください。",
+      "overloaded": "サイトが混雑しており、待機中のクエリが多すぎます。1分後にもう一度お試しください。"
     },
     "members": {
       "tournament_id": "大会",
@@ -9739,6 +9805,7 @@
       "inUse": "デフォルト",
       "remove": "削除",
       "removeTitle": "{provider}のキーを削除しますか？",
+      "replaceTitle": "{provider}のキーを置き換える",
       "removeText": "今後、質問でこのキーは使用できなくなります。",
       "cancel": "キャンセル",
       "errors": {
@@ -9754,7 +9821,8 @@
         "rejected": "プロバイダーがこのキーを拒否しました。",
         "noProduct": "このアカウントにはInfomaniak AI Toolsの製品がありません。",
         "unreachable": "プロバイダーに接続できませんでした。後でもう一度お試しください。",
-        "notFound": "このキーはもう存在しません。"
+        "notFound": "このキーはもう存在しません。",
+        "closed": "Data Explorerは現在停止しています。"
       },
       "orgRemaining": "{name} の残り質問数",
       "done": {
@@ -9765,7 +9833,7 @@
     },
     "docs": {
       "title": "仕組み",
-      "intro": "Data Explorerは、Game Changersのスタッツに関する質問に表とグラフで回答します。現在は早期アクセス版です。",
+      "intro": "Data Explorerは、Game Changersのスタッツに関する質問に表とグラフで回答します。",
       "askTitle": "質問する",
       "askText": "ご自身の言葉で、どの言語でも、{max}文字以内で質問を入力してください。知りたい選手、チーム、マップ、地域、期間を指定してください。指定がない場合は直近90日間が対象になります。",
       "askCheck": "各結果の上にある「解釈した内容」には、使用されたデータとフィルターが表示されます。数値を参考にする前に確認し、意図と異なる場合は言い換えてください。クエリビルダーを使えば、AIを使わずにすべてを自分で指定できます。",
@@ -9784,8 +9852,8 @@
       "limitsTitle": "制限",
       "limitScope": "クエリには、選手、チーム、大会のいずれかの指定、または{days}日以内の期間指定が必要です。",
       "limitRows": "結果は最大{max}行です。",
-      "limitRate": "質問：1分あたり8件、1時間あたり15件。クエリビルダー：1分あたり10件、1時間あたり30件。",
-      "limitQuota": "GC Statsが費用を負担する質問数は、毎月アクセス権を持つ全員で分け合います。クエリビルダーは数えられません。",
+      "limitRate": "クエリは一度に1件ずつです。1時間あたりのクエリ数と合計実行時間はアカウントによって異なります。サイトが混雑しているときはクエリが待機します。",
+      "limitQuota": "GC Statsが費用を負担する質問は月ごとに数えられ、件数はアカウントによって異なります。クエリビルダーは数えられません。",
       "keysTitle": "ご自身のキーを使う",
       "keysText": "質問ごとに、含まれる質問か連携したキーを選びます。料金はプロバイダーから直接請求されます。",
       "keysWarning": "APIキーを使うと、プロバイダーのアカウントにアクセスできます。GC Stats専用のキーを作成し、利用額の上限を設定し、他の場所では絶対に共有せず、不安がある場合は削除してください。",

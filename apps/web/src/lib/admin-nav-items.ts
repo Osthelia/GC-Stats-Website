@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - admin-nav-items
  *
  * Single source of truth for the /admin navigation: sections, permission
@@ -33,8 +33,8 @@ import {
   Ban,
   History,
   Plug,
-  Settings,
-  Library, DatabaseZap
+  FileJson,
+  Library, DatabaseZap, Settings
 } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -46,6 +46,10 @@ export type AdminNavItem = {
   exact: boolean;
   /** Item hidden unless the viewer has this permission — omitted means "always visible to anyone with admin.access". */
   permission?: string;
+  /** A second permission that shows the item as well. */
+  orPermission?: string;
+  /** Item hidden from those who have this permission, super admins included: they reach the page through another item. */
+  hiddenWith?: string;
   /** Item hidden unless the viewer is a super admin (role/permission management — see packages/db/src/permissions.ts). */
   superAdminOnly?: boolean;
   /** Game sections only: the games that have this section, omitted means every game. */
@@ -90,13 +94,15 @@ export const ADMIN_NAV_GROUPS: { key: string; labelKey: string; items: AdminNavI
     items: [
       { href: "/admin/users", labelKey: "users", icon: Users, exact: false, permission: PERMISSIONS.usersView },
       { href: "/admin/roles", labelKey: "roles", icon: KeyRound, exact: false, superAdminOnly: true },
-      { href: "/admin/data-explorer", labelKey: "dataExplorer", icon: DatabaseZap, exact: false, permission: PERMISSIONS.usersView },
+      { href: "/admin/data-explorer", labelKey: "dataExplorer", icon: DatabaseZap, exact: false, permission: PERMISSIONS.usersView, orPermission: PERMISSIONS.apiKeysManage },
+      { href: "/admin/opendata", labelKey: "opendata", icon: FileJson, exact: false, permission: PERMISSIONS.settingsView },
       { href: "/admin/api-keys", labelKey: "apiKeys", icon: KeySquare, exact: false, permission: PERMISSIONS.apiKeysView },
+      // The settings are a tab of the API key pages, this entry is for those who may not open those.
+      { href: "/admin/api-keys/settings", labelKey: "apiSettings", icon: Settings, exact: false, permission: PERMISSIONS.settingsView, hiddenWith: PERMISSIONS.apiKeysView },
       { href: "/admin/oauth-clients", labelKey: "oauthClients", icon: Plug, exact: false, permission: PERMISSIONS.oauthClientsView },
       { href: "/admin/emotes", labelKey: "emotes", icon: Smile, exact: false, permission: PERMISSIONS.emotesView },
       { href: "/admin/about", labelKey: "about", icon: Info, exact: false, permission: PERMISSIONS.aboutView },
       { href: "/admin/activity-log", labelKey: "activityLog", icon: History, exact: false, permission: PERMISSIONS.activityLogView },
-      { href: "/admin/settings", labelKey: "settings", icon: Settings, exact: false, permission: PERMISSIONS.settingsView },
     ],
   },
 ];

@@ -14,7 +14,7 @@ import { db } from "@gc-stats/db/client";
 import { dataExplorerErrorLogs } from "@gc-stats/db";
 import { CubeError } from "./cube";
 
-export async function logExplorerError(source: string, userId: string, payload: unknown, error: unknown): Promise<string> {
+export async function logExplorerError(source: string, userId: string | null, payload: unknown, error: unknown): Promise<string> {
   const requestId = randomUUID();
   try {
     await db.insert(dataExplorerErrorLogs).values({

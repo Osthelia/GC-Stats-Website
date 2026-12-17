@@ -55,6 +55,22 @@ describe("normalizeModelQuery", () => {
     expect(query).toMatchObject({ measures: ["total_kills"], dimensions: ["player_handle"] });
   });
 
+  it("drops the type marks of the prompt from member names", () => {
+    const filters = [{ member: "player_handle?", operator: "equals", values: ["cabbit"] }];
+    const query = normalizeModelQuery({ ...base, dimensions: ["player_handle#"], filters }, schema, now);
+    expect(query).toMatchObject({ dimensions: ["player_handle"], filters: [{ member: "player_handle" }] });
+  });
+
+  it("groups by date when a step and a sort by date are asked", () => {
+    const order = [{ member: "played_at", direction: "asc" }];
+    const query = normalizeModelQuery({ ...base, granularity: "week", order }, schema, now);
+    expect(query).toMatchObject({ dimensions: ["player_handle", "played_at"], granularity: "week", order });
+  });
+
+  it("does not group by date for a step alone", () => {
+    expect(normalizeModelQuery({ ...base, granularity: "month" }, schema, now)?.dimensions).toEqual(["player_handle"]);
+  });
+
   it("selects the measure the rows are ordered by", () => {
     const query = normalizeModelQuery({ ...base, order: { member: "avg_acs", direction: "desc" }, limit: 10 }, schema, now);
     expect(query).toMatchObject({ measures: ["total_kills", "avg_acs"], order: [{ member: "avg_acs", direction: "desc" }], limit: 10 });

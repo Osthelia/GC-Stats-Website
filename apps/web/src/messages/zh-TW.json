@@ -2054,7 +2054,66 @@
       "accessGranted": "已授予",
       "accessRemoved": "已移除",
       "payload": "請求",
-      "empty": "暫無可顯示的內容。"
+      "empty": "暫無可顯示的內容。",
+      "tabMonitoring": "監控",
+      "tabSettings": "設定",
+      "monitoring": {
+        "requests": "請求",
+        "clients": "用戶端",
+        "queryTime": "總查詢時間",
+        "p95": "查詢時間第 95 百分位數",
+        "avgQueue": "平均等待時間",
+        "limited": "已限流",
+        "shed": "已拒絕（網站負載）",
+        "errors": "錯誤",
+        "requestsChart": "請求",
+        "loadChart": "網站負載",
+        "loadChartHint": "事件迴圈延遲（{elevated} ms 起警告，{critical} ms 起嚴重）、等待資料庫連線的網站查詢、執行中的低優先級查詢（OpenData 和 Data Explorer）。",
+        "consumers": "主要用戶端",
+        "consumersHint": "依查詢時間排序。沒有帳號的訪客依其 IP 位址的雜湊值分組。",
+        "noRequests": "此期間沒有請求。",
+        "columnClient": "用戶端",
+        "columnTier": "等級",
+        "visitor": "訪客 {hash}"
+      },
+      "settings": {
+        "accessTitle": "存取權限",
+        "accessMode": "誰可以使用 Data Explorer",
+        "accessModeHint": "管理 API 的工作人員一律可以存取。變更會在 15 秒內生效。",
+        "modes": {
+          "public": "開放給所有人",
+          "signedIn": "已登入帳號",
+          "invite": "僅限受邀者（已授權的帳號和組織、API 合作夥伴）",
+          "closed": "已關閉（僅限工作人員）"
+        },
+        "tiers": {
+          "anonymous": "沒有帳號的訪客",
+          "user": "已登入帳號",
+          "api": "受邀帳號和 API 合作夥伴",
+          "staff": "工作人員"
+        },
+        "fields": {
+          "perMinute": "每分鐘請求數",
+          "perHour": "每小時請求數",
+          "secondsPerHour": "每小時查詢秒數",
+          "quota": "每月內含問題數"
+        },
+        "hints": {
+          "perMinute": "查詢建立器的查詢和提問合併計算。",
+          "perHour": "查詢建立器的查詢和提問合併計算。",
+          "secondsPerHour": "查詢佔用資料庫的總時間，避免耗時的查詢被無限重複執行。",
+          "quota": "每人由 GC Stats 付費的問題數。設為 0 時僅能使用個人金鑰以及組織的金鑰或配額。"
+        },
+        "save": "儲存",
+        "saved": "設定已儲存。",
+        "saveError": "部分數值無效。",
+        "saveFailed": "無法儲存設定。",
+        "errors": {
+          "required": "此欄位為必填。",
+          "invalid": "此數值無效。",
+          "outOfRange": "請輸入介於 {min} 和 {max} 之間的數值。"
+        }
+      }
     },
     "timezone": {
       "changed": "後臺時區已設定為 {timezone}。"
@@ -2092,6 +2151,7 @@
       "users": "使用者",
       "roles": "角色與許可權",
       "apiKeys": "API 金鑰",
+      "apiSettings": "API 設定",
       "emotes": "表情",
       "pointTypes": "積分類型",
       "changeRequests": "修改請求",
@@ -2110,11 +2170,11 @@
       "sanctions": "處罰記錄",
       "activityLog": "活動日誌",
       "oauthClients": "OAuth 客戶端",
-      "settings": "設定",
       "discordImages": "Discord 機器人圖片",
       "rosterWatch": "名單監控",
       "teamRequests": "戰隊請求",
-      "resources": "資源"
+      "resources": "資源",
+      "opendata": "OpenData"
     },
     "dashboard": {
       "title": "控制台",
@@ -2153,7 +2213,7 @@
     "users": {
       "dataExplorer": {
         "heading": "Data Explorer",
-        "hint": "搶先體驗提問功能和查詢建立器。平台每月預算由所有擁有權限的使用者共同分攤。",
+        "hint": "邀請此帳號：在 Data Explorer 僅限受邀者時可存取，並適用受邀帳號的限制和內含問題額度。",
         "statusGranted": "已授予存取權限",
         "statusNotGranted": "無存取權限",
         "grantButton": "授予存取權限",
@@ -3250,7 +3310,8 @@
       },
       "tabs": {
         "partner": "合作夥伴金鑰",
-        "public": "公開金鑰"
+        "public": "公開金鑰",
+        "settings": "設定"
       }
     },
     "apiKeyStats": {
@@ -5987,8 +6048,6 @@
       }
     },
     "settings": {
-      "title": "設定",
-      "subtitle": "全站設定。",
       "save": "儲存",
       "saving": "儲存中...",
       "saveSuccess": "設定已儲存",
@@ -6003,7 +6062,6 @@
         "title": "OpenData 入口網站",
         "description": "可瀏覽並以 JSON 下載的公開資料集（賽事、隊伍、選手、比賽）。",
         "publicPortal": "公開入口網站",
-        "monitoring": "監控",
         "enabled": "啟用入口網站",
         "enabledHint": "關閉後，入口網站及其 API 會回覆服務無法使用。",
         "requireAccount": "需要帳號",
@@ -6028,9 +6086,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "OpenData 監控",
+      "title": "OpenData",
       "subtitle": "OpenData 入口網站的使用情況及其對網站負載的影響。",
-      "backToSettings": "設定",
       "rangeLabel": "期間",
       "range": {
         "1h": "1 小時",
@@ -6041,17 +6098,17 @@
       "verdict": {
         "healthy": "入口網站沒有對網站造成壓力",
         "strained": "入口網站的負載正在升高",
-        "overloaded": "為保護網站，入口網站已被降速"
+        "overloaded": "入口網站對網站造成了壓力"
       },
       "verdictHint": {
-        "healthy": "沒有負載壓力，沒有被拒絕的請求。",
+        "healthy": "沒有與入口網站相關的負載，沒有被拒絕的請求。",
         "strained": "請留意趨勢：若持續上升，請降低限額或要求帳號。",
-        "overloaded": "網站高負載期間有請求被拒絕。請考慮降低限額或要求帳號。"
+        "overloaded": "這些查詢執行期間網站達到了嚴重負載，或佇列已溢出。請考慮降低限額或要求帳號。"
       },
       "reasons": {
         "shed": "為維持網站流暢，拒絕了 {shed} 個請求",
-        "critical": "網站達到了嚴重負載等級",
-        "elevated": "網站有 {share} 的時間處於高負載",
+        "critical": "低優先級查詢執行期間，網站達到了嚴重負載等級",
+        "elevated": "低優先級查詢執行期間，網站有 {share} 的時間處於高負載",
         "rateLimited": "大量請求觸及限額",
         "slow": "回應緩慢（第 95 百分位為 {p95} ms）"
       },
@@ -6070,14 +6127,15 @@
         "errors": "錯誤",
         "authRequired": "已拒絕（無帳號）",
         "rowsServed": "回傳列數",
-        "elevatedShare": "高負載時間"
+        "elevatedShare": "高負載時間",
+        "activeShare": "其中伴隨我方查詢"
       },
       "requestsChart": "請求",
       "requestsChartHint": "已回傳、已限流、因網站負載被拒絕的請求以及錯誤。",
       "pressureChart": "網站負載",
-      "pressureChartHint": "事件迴圈延遲（{elevated} ms 起警告，{critical} ms 起嚴重），等待資料庫連線的網站查詢，執行中的 OpenData 查詢。",
+      "pressureChartHint": "持續的事件迴圈延遲（{elevated} ms 起警告，{critical} ms 起嚴重）、等待資料庫連線的網站查詢、執行中的低優先級查詢。",
       "instances": "伺服器",
-      "instancesHint": "每台伺服器的最新取樣。OpenData 每台伺服器同時執行 {normal} 個查詢，高負載時 {elevated} 個，嚴重負載時不執行。",
+      "instancesHint": "每台伺服器的最新取樣。低優先級查詢在每台伺服器同時執行 {normal} 個，高負載時 {elevated} 個，每個查詢都會延後並減輕負擔。",
       "instancesEmpty": "沒有最近的取樣。",
       "columns": {
         "instance": "伺服器",
@@ -6122,7 +6180,7 @@
         "errors": "錯誤",
         "lag": "延遲 (ms)",
         "poolWaiting": "等待中的查詢",
-        "inFlight": "執行中的 OpenData"
+        "inFlight": "執行中的低優先級查詢"
       }
     },
     "publicApiKeys": {
@@ -9346,15 +9404,19 @@
       "login": "登入",
       "signedOut": {
         "title": "登入後繼續",
-        "text": "Data Explorer 目前為搶先體驗階段，需要帳號才能使用。"
+        "text": "Data Explorer 的這個部分需要帳號才能使用。"
       },
       "notEnabled": {
-        "title": "搶先體驗",
-        "text": "Data Explorer 尚未開放給你的帳號。"
+        "title": "僅限受邀者",
+        "text": "Data Explorer 開放給受邀的帳號和組織以及 API 合作夥伴。"
       },
       "sanctioned": {
         "title": "存取已停權",
         "text": "你的帳號有生效中的處分，無法執行查詢。"
+      },
+      "closed": {
+        "title": "已關閉",
+        "text": "Data Explorer 目前暫時關閉。"
       }
     },
     "views": {
@@ -9467,7 +9529,11 @@
       "orgKeyRejected": "組織的服務商拒絕了其金鑰。請讓擁有者檢查。",
       "orgQuota": "此組織已無法以此方式提供您提問次數。請選擇其他金鑰或帳戶。",
       "payer": "您無法再使用此帳戶。請重新整理頁面。",
-      "keyUnavailable": "您無法再使用此金鑰。請選擇其他金鑰。"
+      "keyUnavailable": "您無法再使用此金鑰。請選擇其他金鑰。",
+      "closed": "Data Explorer 目前暫時關閉。",
+      "concurrent": "你已有一個查詢正在執行。請等待它完成。",
+      "durationLimited": "你的查詢已用完本小時的全部執行時間。請稍後再試，或縮小查詢範圍。",
+      "overloaded": "網站繁忙，等待中的查詢過多。請一分鐘後再試。"
     },
     "members": {
       "tournament_id": "賽事",
@@ -9739,6 +9805,7 @@
       "inUse": "預設",
       "remove": "移除",
       "removeTitle": "要移除你的 {provider} 金鑰嗎？",
+      "replaceTitle": "取代你的 {provider} 金鑰",
       "removeText": "之後提問將無法再使用它。",
       "cancel": "取消",
       "errors": {
@@ -9754,7 +9821,8 @@
         "rejected": "服務供應商拒絕了此金鑰。",
         "noProduct": "此帳號沒有 Infomaniak AI Tools 產品。",
         "unreachable": "無法連線至服務供應商，請稍後再試。",
-        "notFound": "此金鑰已不存在。"
+        "notFound": "此金鑰已不存在。",
+        "closed": "Data Explorer 目前暫時關閉。"
       },
       "orgRemaining": "{name} 剩餘提問",
       "done": {
@@ -9765,7 +9833,7 @@
     },
     "docs": {
       "title": "使用說明",
-      "intro": "Data Explorer 會用表格和圖表回答關於 Game Changers 數據的問題。目前處於搶先體驗階段。",
+      "intro": "Data Explorer 會用表格和圖表回答關於 Game Changers 數據的問題。",
       "askTitle": "提問",
       "askText": "用你自己的話、任何語言寫下問題，最多 {max} 個字元。請說明你關心的選手、戰隊、地圖、地區或時間範圍。如未說明，則使用過去 90 天的資料。",
       "askCheck": "每個結果上方的「理解為」會顯示所使用的資料和篩選條件。在依賴這些數字之前請先核對，如果與你的本意不符，請換個方式提問。查詢建立器讓你無需 AI 即可完全掌控。",
@@ -9784,8 +9852,8 @@
       "limitsTitle": "限制",
       "limitScope": "查詢需要指定一名選手、一支戰隊或一項賽事，或指定最長 {days} 天的時間範圍。",
       "limitRows": "每個結果最多包含 {max} 列。",
-      "limitRate": "提問：每分鐘 8 次，每小時 15 次。查詢建立器：每分鐘 10 次，每小時 30 次。",
-      "limitQuota": "由 GC Stats 付費的問題額度每月由所有擁有存取權限的人分配。查詢建立器不計入。",
+      "limitRate": "一次只能執行一個查詢，每小時的查詢次數和總執行時間依你的帳號而定。網站繁忙時查詢需要等待。",
+      "limitQuota": "由 GC Stats 付費的問題按月計算，額度依你的帳號而定。查詢建立器不計入。",
       "keysTitle": "使用你自己的金鑰",
       "keysText": "每次提問可選擇內含次數或您連結的金鑰。供應商會直接向您收費。",
       "keysWarning": "API 金鑰可存取你在服務供應商的帳號。請建立僅供 GC Stats 使用的金鑰，設定支出上限，切勿在其他地方分享，如有疑慮請刪除。",

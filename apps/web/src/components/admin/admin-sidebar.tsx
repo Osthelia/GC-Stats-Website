@@ -84,8 +84,11 @@ export function AdminSidebar({
   const isActive = (item: NavItem, href = item.href) =>
     item.href === "/admin" ? isDashboard : item.exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
-  const canSeeWith = (granted: string[], superAdmin: boolean) => (item: NavItem) =>
-    superAdmin || (!item.superAdminOnly && (!item.permission || granted.includes(item.permission)));
+  const canSeeWith = (granted: string[], superAdmin: boolean) => (item: NavItem) => {
+    if (superAdmin) return !item.hiddenWith;
+    if (item.superAdminOnly || (item.hiddenWith && granted.includes(item.hiddenWith))) return false;
+    return !item.permission || granted.includes(item.permission) || (item.orPermission !== undefined && granted.includes(item.orPermission));
+  };
   const canSee = canSeeWith(permissions, isSuperAdmin);
 
   // Per game, the items the viewer may open there; a game without any (or without admin access) gets no group.

@@ -2054,7 +2054,66 @@
       "accessGranted": "Diberikan",
       "accessRemoved": "Dicabut",
       "payload": "Permintaan",
-      "empty": "Tidak ada yang bisa ditampilkan."
+      "empty": "Tidak ada yang bisa ditampilkan.",
+      "tabMonitoring": "Pemantauan",
+      "tabSettings": "Pengaturan",
+      "monitoring": {
+        "requests": "Permintaan",
+        "clients": "Klien",
+        "queryTime": "Total waktu kueri",
+        "p95": "Waktu kueri persentil ke-95",
+        "avgQueue": "Rata-rata waktu tunggu",
+        "limited": "Dibatasi",
+        "shed": "Ditolak (beban situs)",
+        "errors": "Galat",
+        "requestsChart": "Permintaan",
+        "loadChart": "Beban situs",
+        "loadChartHint": "Keterlambatan event loop (peringatan mulai {elevated} ms, kritis mulai {critical} ms), kueri situs yang menunggu koneksi database, kueri prioritas rendah yang berjalan (OpenData dan Data Explorer).",
+        "consumers": "Klien teratas",
+        "consumersHint": "Diurutkan berdasarkan waktu kueri. Pengunjung tanpa akun dikelompokkan berdasarkan hash alamat IP mereka.",
+        "noRequests": "Tidak ada permintaan pada periode ini.",
+        "columnClient": "Klien",
+        "columnTier": "Tingkat",
+        "visitor": "Pengunjung {hash}"
+      },
+      "settings": {
+        "accessTitle": "Akses",
+        "accessMode": "Siapa yang dapat menggunakan Data Explorer",
+        "accessModeHint": "Staf yang mengelola API selalu memiliki akses. Perubahan berlaku dalam 15 detik.",
+        "modes": {
+          "public": "Terbuka untuk semua",
+          "signedIn": "Akun yang sudah masuk",
+          "invite": "Khusus undangan (akun dan organisasi yang diberi akses, mitra API)",
+          "closed": "Ditutup (khusus staf)"
+        },
+        "tiers": {
+          "anonymous": "Pengunjung tanpa akun",
+          "user": "Akun yang sudah masuk",
+          "api": "Akun undangan dan mitra API",
+          "staff": "Staf"
+        },
+        "fields": {
+          "perMinute": "Permintaan per menit",
+          "perHour": "Permintaan per jam",
+          "secondsPerHour": "Detik kueri per jam",
+          "quota": "Pertanyaan yang termasuk per bulan"
+        },
+        "hints": {
+          "perMinute": "Gabungan kueri pembuat dan pertanyaan.",
+          "perHour": "Gabungan kueri pembuat dan pertanyaan.",
+          "secondsPerHour": "Total waktu database yang dipakai kueri, agar kueri berat tidak bisa diulang tanpa henti.",
+          "quota": "Pertanyaan yang dibayar oleh GC Stats, per orang. Nilai 0 hanya menyisakan kunci pribadi serta kunci atau kuota organisasi."
+        },
+        "save": "Simpan",
+        "saved": "Pengaturan disimpan.",
+        "saveError": "Beberapa nilai tidak valid.",
+        "saveFailed": "Pengaturan tidak dapat disimpan.",
+        "errors": {
+          "required": "Kolom ini wajib diisi.",
+          "invalid": "Nilai ini tidak valid.",
+          "outOfRange": "Masukkan nilai antara {min} dan {max}."
+        }
+      }
     },
     "timezone": {
       "changed": "Zona waktu admin diatur ke {timezone}."
@@ -2092,6 +2151,7 @@
       "users": "Pengguna",
       "roles": "Peran dan izin",
       "apiKeys": "Kunci API",
+      "apiSettings": "Pengaturan API",
       "emotes": "Emote",
       "pointTypes": "Jenis poin",
       "changeRequests": "Permintaan perubahan",
@@ -2110,11 +2170,11 @@
       "sanctions": "Sanksi",
       "activityLog": "Log aktivitas",
       "oauthClients": "Klien OAuth",
-      "settings": "Konfigurasi",
       "discordImages": "Gambar bot Discord",
       "rosterWatch": "Pantauan roster",
       "teamRequests": "Permintaan tim",
-      "resources": "Sumber daya"
+      "resources": "Sumber daya",
+      "opendata": "OpenData"
     },
     "dashboard": {
       "title": "Dasbor",
@@ -2153,7 +2213,7 @@
     "users": {
       "dataExplorer": {
         "heading": "Data Explorer",
-        "hint": "Akses awal ke pertanyaan dan pembuat kueri. Anggaran bulanan platform dibagi di antara semua yang memilikinya.",
+        "hint": "Mengundang akun ini: akses saat Data Explorer khusus undangan, dengan batas dan pertanyaan yang termasuk untuk akun undangan.",
         "statusGranted": "Akses diberikan",
         "statusNotGranted": "Tidak ada akses",
         "grantButton": "Beri akses",
@@ -3250,7 +3310,8 @@
       },
       "tabs": {
         "partner": "Kunci mitra",
-        "public": "Kunci publik"
+        "public": "Kunci publik",
+        "settings": "Pengaturan"
       }
     },
     "apiKeyStats": {
@@ -5987,8 +6048,6 @@
       }
     },
     "settings": {
-      "title": "Konfigurasi",
-      "subtitle": "Pengaturan global situs.",
       "save": "Simpan",
       "saving": "Menyimpan...",
       "saveSuccess": "Pengaturan disimpan",
@@ -6003,7 +6062,6 @@
         "title": "Portal OpenData",
         "description": "Dataset publik (turnamen, tim, pemain, pertandingan) yang bisa dijelajahi dan diunduh dalam JSON.",
         "publicPortal": "Portal publik",
-        "monitoring": "Pemantauan",
         "enabled": "Portal aktif",
         "enabledHint": "Jika nonaktif, portal dan API-nya menjawab bahwa layanan tidak tersedia.",
         "requireAccount": "Wajib akun",
@@ -6028,9 +6086,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "Pemantauan OpenData",
+      "title": "OpenData",
       "subtitle": "Penggunaan portal OpenData dan dampaknya pada beban situs.",
-      "backToSettings": "Konfigurasi",
       "rangeLabel": "Periode",
       "range": {
         "1h": "1 jam",
@@ -6041,17 +6098,17 @@
       "verdict": {
         "healthy": "Portal tidak membebani situs",
         "strained": "Portal mulai menuntut",
-        "overloaded": "Portal harus diperlambat untuk melindungi situs"
+        "overloaded": "Portal telah membebani situs"
       },
       "verdictHint": {
-        "healthy": "Tidak ada tekanan beban, tidak ada permintaan yang ditolak.",
+        "healthy": "Tidak ada beban terkait portal, tidak ada permintaan yang ditolak.",
         "strained": "Pantau trennya: turunkan batas atau wajibkan akun jika terus naik.",
-        "overloaded": "Permintaan ditolak saat situs sedang terbebani. Pertimbangkan menurunkan batas atau mewajibkan akun."
+        "overloaded": "Situs mencapai beban kritis saat kueri ini berjalan, atau antrean meluap. Pertimbangkan menurunkan batas atau mewajibkan akun."
       },
       "reasons": {
         "shed": "{shed} permintaan ditolak agar situs tetap responsif",
-        "critical": "Situs mencapai tingkat beban kritis",
-        "elevated": "Situs berada di bawah beban tinggi selama {share} waktu",
+        "critical": "Situs mencapai tingkat beban kritis saat kueri prioritas rendah berjalan",
+        "elevated": "Situs terbebani selama {share} waktu saat kueri prioritas rendah berjalan",
         "rateLimited": "Banyak permintaan mencapai batas",
         "slow": "Respons lambat (persentil ke-95 pada {p95} ms)"
       },
@@ -6070,14 +6127,15 @@
         "errors": "Galat",
         "authRequired": "Ditolak (tanpa akun)",
         "rowsServed": "Baris disajikan",
-        "elevatedShare": "Waktu di bawah beban"
+        "elevatedShare": "Waktu di bawah beban",
+        "activeShare": "Di antaranya dengan kueri kami"
       },
       "requestsChart": "Permintaan",
       "requestsChartHint": "Disajikan, dibatasi, ditolak karena beban situs, dan galat.",
       "pressureChart": "Beban situs",
-      "pressureChartHint": "Keterlambatan event loop (peringatan mulai {elevated} ms, kritis mulai {critical} ms), kueri situs yang menunggu koneksi basis data, kueri OpenData yang berjalan.",
+      "pressureChartHint": "Keterlambatan event loop yang berkelanjutan (peringatan mulai {elevated} ms, kritis mulai {critical} ms), kueri situs yang menunggu koneksi database, kueri prioritas rendah yang berjalan.",
       "instances": "Server",
-      "instancesHint": "Sampel terakhir setiap server. OpenData menjalankan {normal} kueri sekaligus per server, {elevated} saat terbebani, tidak ada saat beban kritis.",
+      "instancesHint": "Sampel terakhir setiap server. Kueri prioritas rendah berjalan {normal} sekaligus per server, {elevated} saat terbebani, masing-masing ditunda dan diperingan.",
       "instancesEmpty": "Tidak ada sampel terbaru.",
       "columns": {
         "instance": "Server",
@@ -6122,7 +6180,7 @@
         "errors": "Galat",
         "lag": "Keterlambatan (ms)",
         "poolWaiting": "Kueri menunggu",
-        "inFlight": "OpenData berjalan"
+        "inFlight": "Kueri prioritas rendah berjalan"
       }
     },
     "publicApiKeys": {
@@ -9346,15 +9404,19 @@
       "login": "Masuk",
       "signedOut": {
         "title": "Masuk untuk melanjutkan",
-        "text": "Data Explorer masih dalam akses awal dan memerlukan akun."
+        "text": "Bagian Data Explorer ini memerlukan akun."
       },
       "notEnabled": {
-        "title": "Akses awal",
-        "text": "Data Explorer belum dibuka untuk akunmu."
+        "title": "Khusus undangan",
+        "text": "Data Explorer terbuka untuk akun dan organisasi yang diundang serta mitra API."
       },
       "sanctioned": {
         "title": "Akses ditangguhkan",
         "text": "Sanksi aktif pada akunmu mencegahmu menjalankan kueri."
+      },
+      "closed": {
+        "title": "Ditutup",
+        "text": "Data Explorer ditutup untuk saat ini."
       }
     },
     "views": {
@@ -9467,7 +9529,11 @@
       "orgKeyRejected": "Penyedia organisasi menolak kuncinya. Minta pemilik untuk memeriksanya.",
       "orgQuota": "Organisasi ini tidak memiliki pertanyaan tersisa untuk Anda dengan cara ini. Pilih kunci atau akun lain.",
       "payer": "Anda tidak bisa lagi menggunakan akun ini. Muat ulang halaman.",
-      "keyUnavailable": "Anda tidak bisa lagi memakai kunci ini. Pilih yang lain."
+      "keyUnavailable": "Anda tidak bisa lagi memakai kunci ini. Pilih yang lain.",
+      "closed": "Data Explorer ditutup untuk saat ini.",
+      "concurrent": "Kamu sudah menjalankan satu kueri. Tunggu hingga selesai.",
+      "durationLimited": "Kuerimu sudah memakai seluruh waktu eksekusi untuk jam ini. Coba lagi nanti atau persempit kuerimu.",
+      "overloaded": "Terlalu banyak kueri menunggu saat situs sedang sibuk. Coba lagi dalam satu menit."
     },
     "members": {
       "tournament_id": "Turnamen",
@@ -9739,6 +9805,7 @@
       "inUse": "Bawaan",
       "remove": "Hapus",
       "removeTitle": "Hapus kunci {provider} milikmu?",
+      "replaceTitle": "Ganti kunci {provider} milikmu",
       "removeText": "Pertanyaan tidak akan bisa menggunakannya lagi.",
       "cancel": "Batal",
       "errors": {
@@ -9754,7 +9821,8 @@
         "rejected": "Penyedia menolak kunci ini.",
         "noProduct": "Akun ini tidak memiliki produk Infomaniak AI Tools.",
         "unreachable": "Penyedia tidak dapat dihubungi. Coba lagi nanti.",
-        "notFound": "Kunci ini sudah tidak ada."
+        "notFound": "Kunci ini sudah tidak ada.",
+        "closed": "Data Explorer ditutup untuk saat ini."
       },
       "orgRemaining": "{name}, sisa pertanyaan",
       "done": {
@@ -9765,7 +9833,7 @@
     },
     "docs": {
       "title": "Cara kerjanya",
-      "intro": "Data Explorer menjawab pertanyaan tentang statistik Game Changers dengan tabel dan grafik. Fitur ini masih dalam akses awal.",
+      "intro": "Data Explorer menjawab pertanyaan tentang statistik Game Changers dengan tabel dan grafik.",
       "askTitle": "Mengajukan pertanyaan",
       "askText": "Tulis pertanyaanmu dengan bahasamu sendiri, dalam bahasa apa pun, maksimal {max} karakter. Sebutkan pemain, tim, peta, wilayah, atau periode yang ingin kamu lihat. Jika tidak disebutkan, data 90 hari terakhir yang digunakan.",
       "askCheck": "Di atas setiap hasil, “Dipahami sebagai” menampilkan data dan filter yang digunakan. Periksa sebelum mengandalkan angkanya, dan ubah kalimat pertanyaanmu jika tidak sesuai dengan maksudmu. Pembuat kueri memberimu kendali penuh tanpa AI.",
@@ -9784,8 +9852,8 @@
       "limitsTitle": "Batasan",
       "limitScope": "Kueri memerlukan seorang pemain, sebuah tim, atau sebuah turnamen, atau periode paling lama {days} hari.",
       "limitRows": "Satu hasil berisi paling banyak {max} baris.",
-      "limitRate": "Pertanyaan: 8 per menit dan 15 per jam. Pembuat kueri: 10 per menit dan 30 per jam.",
-      "limitQuota": "Pertanyaan yang dibayar oleh GC Stats dibagi setiap bulan di antara semua yang memiliki akses. Pembuat kueri tidak dihitung.",
+      "limitRate": "Satu kueri dalam satu waktu, dengan jumlah kueri dan total waktu eksekusi per jam yang bergantung pada akunmu. Kueri menunggu saat situs sedang sibuk.",
+      "limitQuota": "Pertanyaan yang dibayar oleh GC Stats dihitung per bulan, dengan jumlah yang bergantung pada akunmu. Pembuat kueri tidak dihitung.",
       "keysTitle": "Menggunakan kuncimu sendiri",
       "keysText": "Pilih pertanyaan yang disertakan atau kunci yang Anda tautkan untuk setiap pertanyaan. Penyedia menagih Anda langsung.",
       "keysWarning": "Kunci API memberikan akses ke akunmu di penyedia. Buat kunci khusus untuk GC Stats, tetapkan batas pengeluaran, jangan pernah membagikannya di tempat lain, dan hapus jika ragu.",

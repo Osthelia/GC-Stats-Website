@@ -9,7 +9,7 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Activity, Database, ExternalLinkIcon } from "lucide-react";
+import { Database, ExternalLinkIcon } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Button, buttonVariants } from "@osthelia/dashboard-ui/components/button";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
@@ -80,10 +80,6 @@ export function OpenDataSettingsForm({ initialConfig, canManage }: { initialConf
             <Link href="/opendata" target="_blank" rel="noopener" className={buttonVariants({ size: "sm", variant: "outline" })}>
               <ExternalLinkIcon />
               {t("opendata.publicPortal")}
-            </Link>
-            <Link href="/admin/settings/opendata" className={buttonVariants({ size: "sm" })}>
-              <Activity />
-              {t("opendata.monitoring")}
             </Link>
           </CardAction>
         </CardHeader>

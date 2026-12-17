@@ -1,7 +1,7 @@
 /**
  * GC-Stats - opendata monitoring
  *
- * Read side of /admin/settings/opendata: usage totals, request and load
+ * Read side of /admin/opendata: usage totals, request and load
  * timelines, per dataset breakdown, top consumers, and a verdict telling
  * whether the portal is getting too demanding for the site.
  *
@@ -89,9 +89,10 @@ export type MonitoringData = {
   datasets: DatasetUsage[];
   consumers: ConsumerUsage[];
   instances: InstanceStatus[];
-  samplesTotal: number;
-  samplesElevated: number;
-  samplesCritical: number;
+  /** Share of the range the site was under load, whatever the cause. */
+  raisedShare: number;
+  /** Part of the range under load while low priority queries were running. */
+  activeShare: number;
   verdict: MonitoringVerdict;
   thresholds: typeof PRESSURE_THRESHOLDS;
 };
@@ -109,11 +110,51 @@ function bucketStarts(range: MonitoringRange, since: number): number[] {
 
 const RANK_LEVEL: PressureLevel[] = ["normal", "elevated", "critical"];
 
+const bucketSql = (range: MonitoringRange, column: string) => {
+  const { bucketMs } = RANGE_CONFIG[range];
+  return sql.raw(`(floor(extract(epoch from ${column}) * 1000 / ${bucketMs}) * ${bucketMs})::bigint`);
+};
+
+function queryPressureBuckets(range: MonitoringRange, since: string) {
+  return db.execute(sql`
+      select ${bucketSql(range, "sampled_at")} as at,
+        max(event_loop_lag_ms)::int as lag_ms,
+        max(db_pool_waiting)::int as pool_waiting,
+        max(in_flight)::int as in_flight,
+        max(case pressure when 'critical' then 2 when 'elevated' then 1 else 0 end)::int as level_rank
+      from opendata_pressure_samples
+      where sampled_at >= ${since}
+      group by 1`);
+}
+
+function toPressureTimeline(rows: Record<string, unknown>[], starts: number[]): PressureBucket[] {
+  const byBucket = new Map(rows.map((r) => [num(r.at), r]));
+  return starts.map((at) => {
+    const r = byBucket.get(at);
+    return {
+      at: new Date(at).toISOString(),
+      lagMs: num(r?.lag_ms),
+      poolWaiting: num(r?.pool_waiting),
+      inFlight: num(r?.in_flight),
+      level: RANK_LEVEL[num(r?.level_rank)] ?? "normal",
+    };
+  });
+}
+
+/** Where a monitoring range starts and the buckets it covers, shared with the Data Explorer monitoring. */
+export function monitoringWindow(range: MonitoringRange) {
+  const sinceMs = Date.now() - RANGE_CONFIG[range].intervalMs;
+  return { since: new Date(sinceMs).toISOString(), starts: bucketStarts(range, sinceMs), bucket: (column: string) => bucketSql(range, column) };
+}
+
+/** Site load over the range: the low priority gate is common to OpenData and the Data Explorer. */
+export async function getPressureTimeline(range: MonitoringRange): Promise<PressureBucket[]> {
+  const { since, starts } = monitoringWindow(range);
+  return toPressureTimeline((await queryPressureBuckets(range, since)).rows, starts);
+}
+
 export async function getOpenDataMonitoring(range: MonitoringRange): Promise<MonitoringData> {
-  const { intervalMs, bucketMs } = RANGE_CONFIG[range];
-  const sinceMs = Date.now() - intervalMs;
-  const since = new Date(sinceMs).toISOString();
-  const bucket = (column: string) => sql.raw(`(floor(extract(epoch from ${column}) * 1000 / ${bucketMs}) * ${bucketMs})::bigint`);
+  const { since, starts, bucket } = monitoringWindow(range);
 
   const [summaryRes, timelineRes, pressureRes, datasetsRes, consumersRes, instancesRes, samplesRes] = await Promise.all([
     db.execute(sql`
@@ -141,15 +182,7 @@ export async function getOpenDataMonitoring(range: MonitoringRange): Promise<Mon
       from opendata_request_log
       where created_at >= ${since}
       group by 1`),
-    db.execute(sql`
-      select ${bucket("sampled_at")} as at,
-        max(event_loop_lag_ms)::int as lag_ms,
-        max(db_pool_waiting)::int as pool_waiting,
-        max(in_flight)::int as in_flight,
-        max(case pressure when 'critical' then 2 when 'elevated' then 1 else 0 end)::int as level_rank
-      from opendata_pressure_samples
-      where sampled_at >= ${since}
-      group by 1`),
+    queryPressureBuckets(range, since),
     db.execute(sql`
       select dataset, kind,
         count(*)::int as requests,
@@ -183,9 +216,9 @@ export async function getOpenDataMonitoring(range: MonitoringRange): Promise<Mon
       where sampled_at >= now() - interval '3 minutes'
       order by instance, sampled_at desc`),
     db.execute(sql`
-      select count(*)::int as total,
-        count(*) filter (where pressure = 'elevated')::int as elevated,
-        count(*) filter (where pressure = 'critical')::int as critical
+      select coalesce(avg(raised_share), 0)::float as raised_share,
+        coalesce(avg(active_share), 0)::float as active_share,
+        count(*) filter (where pressure = 'critical' and active_share > 0)::int as critical
       from opendata_pressure_samples
       where sampled_at >= ${since}`),
   ]);
@@ -207,23 +240,12 @@ export async function getOpenDataMonitoring(range: MonitoringRange): Promise<Mon
   };
 
   const timelineByBucket = new Map(timelineRes.rows.map((r) => [num(r.at), r]));
-  const pressureByBucket = new Map(pressureRes.rows.map((r) => [num(r.at), r]));
-  const starts = bucketStarts(range, sinceMs);
 
   const requestTimeline: RequestBucket[] = starts.map((at) => {
     const r = timelineByBucket.get(at);
     return { at: new Date(at).toISOString(), served: num(r?.served), rateLimited: num(r?.rate_limited), shed: num(r?.shed), errors: num(r?.errors) };
   });
-  const pressureTimeline: PressureBucket[] = starts.map((at) => {
-    const r = pressureByBucket.get(at);
-    return {
-      at: new Date(at).toISOString(),
-      lagMs: num(r?.lag_ms),
-      poolWaiting: num(r?.pool_waiting),
-      inFlight: num(r?.in_flight),
-      level: RANK_LEVEL[num(r?.level_rank)] ?? "normal",
-    };
-  });
+  const pressureTimeline = toPressureTimeline(pressureRes.rows, starts);
 
   const datasets: DatasetUsage[] = datasetsRes.rows.map((r) => ({
     dataset: r.dataset as OpenDataDataset,
@@ -258,9 +280,8 @@ export async function getOpenDataMonitoring(range: MonitoringRange): Promise<Mon
   }));
 
   const samples = samplesRes.rows[0] ?? {};
-  const samplesTotal = num(samples.total);
-  const samplesElevated = num(samples.elevated);
-  const samplesCritical = num(samples.critical);
+  const raisedShare = num(samples.raised_share);
+  const activeShare = num(samples.active_share);
 
   return {
     range,
@@ -270,16 +291,15 @@ export async function getOpenDataMonitoring(range: MonitoringRange): Promise<Mon
     datasets,
     consumers,
     instances,
-    samplesTotal,
-    samplesElevated,
-    samplesCritical,
-    verdict: computeVerdict(summary, samplesTotal, samplesElevated, samplesCritical),
+    raisedShare,
+    activeShare,
+    verdict: computeVerdict(summary, activeShare, num(samples.critical)),
     thresholds: PRESSURE_THRESHOLDS,
   };
 }
 
 /** Reasons are i18n keys under admin.opendataMonitoring.reasons. */
-function computeVerdict(summary: MonitoringSummary, samplesTotal: number, samplesElevated: number, samplesCritical: number): MonitoringVerdict {
+function computeVerdict(summary: MonitoringSummary, activeShare: number, criticalSamples: number): MonitoringVerdict {
   const reasons: string[] = [];
   let level: MonitoringVerdict["level"] = "healthy";
   const raise = (to: MonitoringVerdict["level"]) => {
@@ -290,12 +310,12 @@ function computeVerdict(summary: MonitoringSummary, samplesTotal: number, sample
     raise("overloaded");
     reasons.push("shed");
   }
-  if (samplesCritical > 0) {
+  if (criticalSamples > 0) {
     raise("overloaded");
     reasons.push("critical");
   }
-  const raisedShare = samplesTotal > 0 ? (samplesElevated + samplesCritical) / samplesTotal : 0;
-  if (raisedShare >= STRAINED_ELEVATED_SHARE) {
+  // Only the load that coincides with our queries: the site being busy on its own is not the portal's doing.
+  if (activeShare >= STRAINED_ELEVATED_SHARE) {
     raise("strained");
     reasons.push("elevated");
   }

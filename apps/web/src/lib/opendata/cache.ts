@@ -11,6 +11,9 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+// How long past its TTL an entry may still be served while the site is under load.
+const STALE_MS = 10 * 60_000;
+
 type Entry<T> = { value: T; expiresAt: number; bytes: number };
 
 export class OpenDataCache<T> {
@@ -24,21 +27,15 @@ export class OpenDataCache<T> {
     private readonly sizeOf: (value: T) => number,
   ) {}
 
-  has(key: string): boolean {
-    const entry = this.entries.get(key);
-    return (!!entry && entry.expiresAt > Date.now()) || this.loading.has(key);
-  }
-
   /** `hit` is true when no query ran for this call (cached value, or joined an ongoing load). */
-  async getOrLoad(key: string, ttlMs: number, loader: () => Promise<T>): Promise<{ value: T; hit: boolean }> {
+  async getOrLoad(key: string, ttlMs: number, loader: () => Promise<T>, staleOk = false): Promise<{ value: T; hit: boolean }> {
     const entry = this.entries.get(key);
-    if (entry && entry.expiresAt > Date.now()) {
+    if (entry && entry.expiresAt + (staleOk ? STALE_MS : 0) > Date.now()) {
       // Map keeps insertion order: re-inserting marks the entry as recently used.
       this.entries.delete(key);
       this.entries.set(key, entry);
       return { value: entry.value, hit: true };
     }
-    if (entry) this.remove(key);
 
     const pending = this.loading.get(key);
     if (pending) return { value: await pending, hit: true };
@@ -47,6 +44,7 @@ export class OpenDataCache<T> {
     this.loading.set(key, promise);
     try {
       const value = await promise;
+      this.remove(key);
       this.store(key, value, ttlMs);
       return { value, hit: false };
     } finally {

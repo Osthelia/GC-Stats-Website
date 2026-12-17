@@ -2054,7 +2054,66 @@
       "accessGranted": "Gewährt",
       "accessRemoved": "Entfernt",
       "payload": "Anfrage",
-      "empty": "Nichts anzuzeigen."
+      "empty": "Nichts anzuzeigen.",
+      "tabMonitoring": "Monitoring",
+      "tabSettings": "Einstellungen",
+      "monitoring": {
+        "requests": "Anfragen",
+        "clients": "Clients",
+        "queryTime": "Gesamte Abfragezeit",
+        "p95": "Abfragezeit im 95. Perzentil",
+        "avgQueue": "Durchschnittliche Wartezeit",
+        "limited": "Limitiert",
+        "shed": "Abgelehnt (Auslastung der Website)",
+        "errors": "Fehler",
+        "requestsChart": "Anfragen",
+        "loadChart": "Auslastung der Website",
+        "loadChartHint": "Verzögerung der Event Loop (Warnung ab {elevated} ms, kritisch ab {critical} ms), Abfragen der Website, die auf eine Datenbankverbindung warten, laufende Abfragen mit niedriger Priorität (OpenData und Data Explorer).",
+        "consumers": "Top Clients",
+        "consumersHint": "Nach Abfragezeit sortiert. Besucher ohne Konto werden anhand eines Hashs ihrer IP-Adresse gruppiert.",
+        "noRequests": "Keine Anfrage in diesem Zeitraum.",
+        "columnClient": "Client",
+        "columnTier": "Stufe",
+        "visitor": "Besucher {hash}"
+      },
+      "settings": {
+        "accessTitle": "Zugriff",
+        "accessMode": "Wer den Data Explorer nutzen kann",
+        "accessModeHint": "Teammitglieder, die die API verwalten, haben immer Zugriff. Änderungen greifen innerhalb von 15 Sekunden.",
+        "modes": {
+          "public": "Für alle offen",
+          "signedIn": "Angemeldete Konten",
+          "invite": "Nur mit Einladung (freigeschaltete Konten und Organisationen, API Partner)",
+          "closed": "Geschlossen (nur Team)"
+        },
+        "tiers": {
+          "anonymous": "Besucher ohne Konto",
+          "user": "Angemeldete Konten",
+          "api": "Eingeladene Konten und API Partner",
+          "staff": "Team"
+        },
+        "fields": {
+          "perMinute": "Anfragen pro Minute",
+          "perHour": "Anfragen pro Stunde",
+          "secondsPerHour": "Abfragesekunden pro Stunde",
+          "quota": "Enthaltene Fragen pro Monat"
+        },
+        "hints": {
+          "perMinute": "Abfragen aus dem Editor und Fragen zusammen.",
+          "perHour": "Abfragen aus dem Editor und Fragen zusammen.",
+          "secondsPerHour": "Gesamte Datenbankzeit der Abfragen, damit aufwendige Abfragen nicht endlos wiederholt werden können.",
+          "quota": "Von GC Stats bezahlte Fragen pro Person. Bei 0 bleiben nur persönliche Schlüssel sowie Schlüssel oder Kontingente von Organisationen."
+        },
+        "save": "Speichern",
+        "saved": "Einstellungen gespeichert.",
+        "saveError": "Einige Werte sind ungültig.",
+        "saveFailed": "Die Einstellungen konnten nicht gespeichert werden.",
+        "errors": {
+          "required": "Dieses Feld ist erforderlich.",
+          "invalid": "Dieser Wert ist ungültig.",
+          "outOfRange": "Gib einen Wert zwischen {min} und {max} ein."
+        }
+      }
     },
     "timezone": {
       "changed": "Admin-Zeitzone auf {timezone} gesetzt."
@@ -2092,6 +2151,7 @@
       "users": "Benutzer:innen",
       "roles": "Rollen & Berechtigungen",
       "apiKeys": "API-Schlüssel",
+      "apiSettings": "API Einstellungen",
       "emotes": "Emotes",
       "pointTypes": "Punktetypen",
       "changeRequests": "Änderungsanträge",
@@ -2110,11 +2170,11 @@
       "sanctions": "Sanktionen",
       "activityLog": "Aktivitätsprotokoll",
       "oauthClients": "OAuth-Clients",
-      "settings": "Konfiguration",
       "discordImages": "Discord Bot Bilder",
       "rosterWatch": "Roster Watch",
       "teamRequests": "Team Anfragen",
-      "resources": "Ressourcen"
+      "resources": "Ressourcen",
+      "opendata": "OpenData"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -2153,7 +2213,7 @@
     "users": {
       "dataExplorer": {
         "heading": "Data Explorer",
-        "hint": "Früher Zugriff auf Fragen und den Abfrage-Editor. Das monatliche Budget der Plattform wird auf alle verteilt, die Zugriff haben.",
+        "hint": "Lädt dieses Konto ein: Zugriff, wenn der Data Explorer nur mit Einladung nutzbar ist, mit den Limits und enthaltenen Fragen eingeladener Konten.",
         "statusGranted": "Zugriff gewährt",
         "statusNotGranted": "Kein Zugriff",
         "grantButton": "Zugriff gewähren",
@@ -3250,7 +3310,8 @@
       },
       "tabs": {
         "partner": "Partnerschlüssel",
-        "public": "Öffentliche Schlüssel"
+        "public": "Öffentliche Schlüssel",
+        "settings": "Einstellungen"
       }
     },
     "apiKeyStats": {
@@ -5987,8 +6048,6 @@
       }
     },
     "settings": {
-      "title": "Konfiguration",
-      "subtitle": "Globale Einstellungen der Website.",
       "save": "Speichern",
       "saving": "Speichern...",
       "saveSuccess": "Einstellungen gespeichert",
@@ -6003,7 +6062,6 @@
         "title": "OpenData Portal",
         "description": "Öffentliche Datensätze (Turniere, Teams, Spieler, Matches), durchsuchbar und als JSON herunterladbar.",
         "publicPortal": "Öffentliches Portal",
-        "monitoring": "Monitoring",
         "enabled": "Portal aktiviert",
         "enabledHint": "Deaktiviert antworten das Portal und seine API, dass der Dienst nicht verfügbar ist.",
         "requireAccount": "Konto erforderlich",
@@ -6028,9 +6086,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "OpenData Monitoring",
+      "title": "OpenData",
       "subtitle": "Nutzung des OpenData Portals und ihr Einfluss auf die Last der Website.",
-      "backToSettings": "Konfiguration",
       "rangeLabel": "Zeitraum",
       "range": {
         "1h": "1 Stunde",
@@ -6041,17 +6098,17 @@
       "verdict": {
         "healthy": "Das Portal belastet die Website nicht",
         "strained": "Das Portal wird anspruchsvoll",
-        "overloaded": "Das Portal musste gebremst werden, um die Website zu schützen"
+        "overloaded": "Das Portal hat die Website belastet"
       },
       "verdictHint": {
-        "healthy": "Kein Lastdruck, keine Anfrage abgelehnt.",
-        "strained": "Beobachte den Trend: senke die Limits oder verlange ein Konto, wenn es weiter steigt.",
-        "overloaded": "Anfragen wurden abgelehnt, während die Website ausgelastet war. Senke die Limits oder verlange ein Konto."
+        "healthy": "Keine Last durch das Portal, keine Anfrage abgelehnt.",
+        "strained": "Beobachte den Trend: Senke die Limits oder verlange ein Konto, wenn er weiter steigt.",
+        "overloaded": "Die Website hat während dieser Abfragen eine kritische Last erreicht, oder die Warteschlange ist übergelaufen. Ziehe in Betracht, die Limits zu senken oder ein Konto zu verlangen."
       },
       "reasons": {
         "shed": "{shed} Anfragen abgelehnt, damit die Website reaktionsschnell bleibt",
-        "critical": "Die Website hat eine kritische Last erreicht",
-        "elevated": "Die Website war {share} der Zeit unter erhöhter Last",
+        "critical": "Die Website hat eine kritische Last erreicht, während Abfragen mit niedriger Priorität liefen",
+        "elevated": "Die Website war {share} der Zeit unter Last, während Abfragen mit niedriger Priorität liefen",
         "rateLimited": "Viele Anfragen haben das Limit erreicht",
         "slow": "Langsame Antworten (95. Perzentil bei {p95} ms)"
       },
@@ -6070,14 +6127,15 @@
         "errors": "Fehler",
         "authRequired": "Abgelehnt (ohne Konto)",
         "rowsServed": "Gelieferte Zeilen",
-        "elevatedShare": "Zeit unter Last"
+        "elevatedShare": "Zeit unter Last",
+        "activeShare": "Davon mit unseren Abfragen"
       },
       "requestsChart": "Anfragen",
       "requestsChartHint": "Geliefert, limitiert, wegen Last abgelehnt, und Fehler.",
       "pressureChart": "Last der Website",
-      "pressureChartHint": "Event Loop Verzögerung (Warnung ab {elevated} ms, kritisch ab {critical} ms), Website Abfragen, die auf eine Datenbankverbindung warten, laufende OpenData Abfragen.",
+      "pressureChartHint": "Anhaltende Verzögerung der Event Loop (Warnung ab {elevated} ms, kritisch ab {critical} ms), Abfragen der Website, die auf eine Datenbankverbindung warten, laufende Abfragen mit niedriger Priorität.",
       "instances": "Server",
-      "instancesHint": "Letzte Messung jedes Servers. OpenData führt {normal} Abfragen gleichzeitig pro Server aus, {elevated} unter Last, keine bei kritischer Last.",
+      "instancesHint": "Letzte Messung jedes Servers. Abfragen mit niedriger Priorität laufen pro Server zu {normal} gleichzeitig, unter Last zu {elevated}, jede verzögert und verschlankt.",
       "instancesEmpty": "Keine aktuelle Messung.",
       "columns": {
         "instance": "Server",
@@ -6122,7 +6180,7 @@
         "errors": "Fehler",
         "lag": "Verzögerung (ms)",
         "poolWaiting": "Wartende Abfragen",
-        "inFlight": "OpenData laufend"
+        "inFlight": "Laufende Abfragen mit niedriger Priorität"
       }
     },
     "publicApiKeys": {
@@ -9346,15 +9404,19 @@
       "login": "Anmelden",
       "signedOut": {
         "title": "Melde dich an, um fortzufahren",
-        "text": "Der Data Explorer befindet sich im Early Access und erfordert ein Konto."
+        "text": "Dieser Teil des Data Explorer erfordert ein Konto."
       },
       "notEnabled": {
-        "title": "Early Access",
-        "text": "Der Data Explorer ist für dein Konto noch nicht freigeschaltet."
+        "title": "Nur mit Einladung",
+        "text": "Der Data Explorer steht eingeladenen Konten und Organisationen sowie API Partnern offen."
       },
       "sanctioned": {
         "title": "Zugriff gesperrt",
         "text": "Eine aktive Sanktion auf deinem Konto verhindert, dass du Abfragen ausführst."
+      },
+      "closed": {
+        "title": "Geschlossen",
+        "text": "Der Data Explorer ist vorerst geschlossen."
       }
     },
     "views": {
@@ -9467,7 +9529,11 @@
       "orgKeyRejected": "Der Anbieter der Organisation hat ihren Schlüssel abgelehnt. Bitten Sie einen Eigentümer, ihn zu prüfen.",
       "orgQuota": "Diese Organisation hat auf diesem Weg keine Fragen mehr für dich. Wähle einen anderen Schlüssel oder ein anderes Konto.",
       "payer": "Du kannst dieses Konto nicht mehr verwenden. Lade die Seite neu.",
-      "keyUnavailable": "Du kannst diesen Schlüssel nicht mehr verwenden. Wähle einen anderen."
+      "keyUnavailable": "Du kannst diesen Schlüssel nicht mehr verwenden. Wähle einen anderen.",
+      "closed": "Der Data Explorer ist vorerst geschlossen.",
+      "concurrent": "Du hast bereits eine laufende Abfrage. Warte, bis sie abgeschlossen ist.",
+      "durationLimited": "Deine Abfragen haben ihre gesamte Ausführungszeit für diese Stunde aufgebraucht. Versuche es später erneut oder grenze deine Abfragen ein.",
+      "overloaded": "Zu viele Abfragen warten, während die Website ausgelastet ist. Versuche es in einer Minute erneut."
     },
     "members": {
       "tournament_id": "Turnier",
@@ -9739,6 +9805,7 @@
       "inUse": "Standard",
       "remove": "Entfernen",
       "removeTitle": "Deinen Schlüssel für {provider} entfernen?",
+      "replaceTitle": "Deinen Schlüssel für {provider} ersetzen",
       "removeText": "Fragen können ihn dann nicht mehr verwenden.",
       "cancel": "Abbrechen",
       "errors": {
@@ -9754,7 +9821,8 @@
         "rejected": "Der Anbieter hat diesen Schlüssel abgelehnt.",
         "noProduct": "Dieses Konto hat kein Produkt Infomaniak AI Tools.",
         "unreachable": "Der Anbieter ist nicht erreichbar. Versuche es später erneut.",
-        "notFound": "Dieser Schlüssel existiert nicht mehr."
+        "notFound": "Dieser Schlüssel existiert nicht mehr.",
+        "closed": "Der Data Explorer ist vorerst geschlossen."
       },
       "orgRemaining": "{name}, verbleibende Fragen",
       "done": {
@@ -9765,7 +9833,7 @@
     },
     "docs": {
       "title": "So funktioniert es",
-      "intro": "Der Data Explorer beantwortet Fragen zu den Statistiken von Game Changers mit einer Tabelle und einem Diagramm. Er befindet sich im Early Access.",
+      "intro": "Der Data Explorer beantwortet Fragen zu den Statistiken von Game Changers mit einer Tabelle und einem Diagramm.",
       "askTitle": "Eine Frage stellen",
       "askText": "Schreib deine Frage in deinen eigenen Worten, in einer beliebigen Sprache, mit höchstens {max} Zeichen. Nenne die Spieler:innen, Teams, Maps, Regionen oder den Zeitraum, die dich interessieren. Ohne diese Angaben werden die letzten 90 Tage verwendet.",
       "askCheck": "Über jedem Ergebnis zeigt „Verstanden als“, welche Daten und Filter verwendet wurden. Prüfe sie, bevor du dich auf die Zahlen verlässt, und formuliere die Frage um, wenn sie nicht deiner Absicht entsprechen. Der Abfrage-Editor gibt dir volle Kontrolle ohne KI.",
@@ -9784,8 +9852,8 @@
       "limitsTitle": "Grenzen",
       "limitScope": "Eine Abfrage braucht eine Spielerin, ein Team oder ein Turnier, oder einen Zeitraum von höchstens {days} Tagen.",
       "limitRows": "Ein Ergebnis enthält höchstens {max} Zeilen.",
-      "limitRate": "Fragen: 8 pro Minute und 15 pro Stunde. Abfrage-Editor: 10 pro Minute und 30 pro Stunde.",
-      "limitQuota": "Die von GC Stats bezahlten Fragen werden jeden Monat unter allen Personen mit Zugang aufgeteilt. Der Abfrage-Editor wird nicht mitgezählt.",
+      "limitRate": "Immer nur eine Abfrage gleichzeitig, mit einer Anzahl von Abfragen und einer gesamten Ausführungszeit pro Stunde, die von deinem Konto abhängen. Abfragen warten, wenn die Website ausgelastet ist.",
+      "limitQuota": "Die von GC Stats bezahlten Fragen werden pro Monat gezählt, mit einer Menge, die von deinem Konto abhängt. Der Abfrage-Editor wird nicht mitgezählt.",
       "keysTitle": "Deinen eigenen Schlüssel verwenden",
       "keysText": "Wähle bei jeder Frage die enthaltenen Fragen oder deinen verknüpften Schlüssel. Dein Anbieter rechnet direkt mit dir ab.",
       "keysWarning": "Ein API Schlüssel gewährt Zugriff auf dein Konto beim Anbieter. Erstelle einen Schlüssel nur für GC Stats, lege ein Ausgabenlimit fest, teile ihn nirgendwo sonst und lösche ihn im Zweifelsfall.",

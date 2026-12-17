@@ -18,8 +18,11 @@ import { ModelKeys } from "@/components/data-explorer/model-keys";
 import { SettingsShell } from "@/components/settings/settings-shell";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { getExplorerAccess } from "@/lib/data-explorer/access";
+import { getExplorerConfig } from "@/lib/data-explorer/config";
+import { quotaTier } from "@/lib/data-explorer/config-shared";
 import { hasAccountEmail, listKeys } from "@/lib/data-explorer/keys";
 import { getQuotaStatus } from "@/lib/data-explorer/quota";
+import { getCurrentUserId } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
@@ -34,14 +37,21 @@ export default async function DataExplorerSettingsPage({ params }: { params: Pro
   setRequestLocale(locale as AppLocale);
 
   const access = await getExplorerAccess();
-  if (!access.ok && access.reason === "signedOut") {
+  // Keys belong to an account, even when the Data Explorer is public.
+  if (access.ok ? !access.userId : access.reason === "signedOut") {
     redirect({ href: "/login", locale: locale as AppLocale });
     return null;
   }
 
-  const [keys, quota, hasEmail] = access.ok
-    ? await Promise.all([listKeys({ userId: access.userId }), getQuotaStatus(access.userId), hasAccountEmail(access.userId)])
-    : [[], null, true];
+  const userId = access.ok ? access.userId : null;
+  const included = access.ok ? quotaTier(access.tier) : null;
+  const [keys, quota, hasEmail] =
+    userId && included
+      ? await Promise.all([listKeys({ userId }), getQuotaStatus(userId, (await getExplorerConfig()).quotas[included]), hasAccountEmail(userId)])
+      : [[], null, true];
+  // Someone the Data Explorer is closed to can still remove the keys they stored.
+  const ownerId = access.ok ? null : await getCurrentUserId();
+  const storedKeys = ownerId ? await listKeys({ userId: ownerId }) : [];
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "dataExplorer.keys" });
 
   return (
@@ -63,7 +73,10 @@ export default async function DataExplorerSettingsPage({ params }: { params: Pro
       subtitle={t("subtitle")}
     >
       {!access.ok ? (
-        <AccessNotice reason={access.reason} callbackUrl="/settings/data-explorer" />
+        <div className="space-y-6">
+          <AccessNotice reason={access.reason} callbackUrl="/settings/data-explorer" />
+          {storedKeys.length > 0 && <ModelKeys keys={storedKeys} removeOnly />}
+        </div>
       ) : (
         <div className="space-y-6">
           {quota && (

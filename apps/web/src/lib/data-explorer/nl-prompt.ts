@@ -146,7 +146,7 @@ Rules:
 - Restrict to a player, team or tournament with "equals" on its name field (player_handle, team_name, opponent_name, tournament_name, killer_handle, victim_handle, first_blood_player_handle, planter_handle, clutcher_handle...), name as written. Never invent ids.
 - tournament_region: EMEA, North America, LATAM, Brazil, SEA, Pacific, Americas, International, Oceania, Korea, China. player_country_code: ISO alpha-3 (FRA).
 - Map, agent and weapon names in English (Ascent, Jett, Vandal, Operator, Sheriff, Phantom, Classic...). side: attack|defense. buy_type: pistol|eco|force|full. win_type: elimination|defuse|detonate|time. plant_site: A|B|C. Booleans: "true".
-- Date filter: {"member":"played_at","operator":"inDateRange","values":["YYYY-MM-DD","YYYY-MM-DD"]}, 366 days at most. No player, team, tournament or period named: last 90 days.
+- Date filter: {"member":"played_at","operator":"inDateRange","values":["YYYY-MM-DD","YYYY-MM-DD"]}, 366 days at most. Only for a period the question states. No period stated: no date filter, never make one up.
 - "Best" or "top": order desc on the matching measure. Ranking by a ratio or average: also filter maps_played gte 5, or rounds gte 20 for round rates.
 - Group by what the question compares (player_handle, team_name, map_name...). Several named players or teams: one "equals" with all names, grouped by that name. A vs B: team_name equals A, opponent_name equals B.
 - Order: up to ${MAX_ORDER} sorts, applied in turn. Besides the columns, sort on a sub field of a grouping: player_country_code for player_handle, tournament_region and tournament_category for tournament_name.

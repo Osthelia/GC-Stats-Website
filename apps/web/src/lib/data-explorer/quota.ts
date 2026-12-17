@@ -2,8 +2,8 @@
  * GC-Stats - data-explorer quota
  *
  * The platform budget, counted in questions per calendar month (UTC):
- * organizations get a fixed part of it, the rest is split evenly between the
- * users with early access. The user picks who a question is charged to (one of
+ * organizations get a fixed part of it, and each user a number of questions set
+ * per tier in /admin, within what is left. The user picks who a question is charged to (one of
  * their organizations or themselves) and what answers it (the included questions
  * or one of that payer's keys). Nothing ever falls back on something else.
  * Server only.
@@ -13,9 +13,9 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, count, eq, gte, sql, sum } from "drizzle-orm";
+import { and, eq, gte, sql, sum } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { dataExplorerOrgUsages, dataExplorerUsages, organizations, users } from "@gc-stats/db";
+import { dataExplorerOrgUsages, dataExplorerUsages, organizations } from "@gc-stats/db";
 import { getKey, listUsableOrgKeys, type OwnKey } from "./keys";
 import type { ModelCredentials } from "./nl-providers";
 import { isPlatformBudgetSpent } from "./platform-spend";
@@ -51,8 +51,6 @@ export function platformMonthlyTotal(): number {
   return Number.isInteger(total) && total > 0 ? total : 0;
 }
 
-export const platformShare = (total: number, enabledUsers: number) => (enabledUsers > 0 ? Math.floor(Math.max(total, 0) / enabledUsers) : 0);
-
 const currentMonth = (now = new Date()) => ({ year: now.getUTCFullYear(), month: now.getUTCMonth() + 1 });
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -65,7 +63,11 @@ const monthRows = (userId: string, { year, month }: ReturnType<typeof currentMon
 async function add(tx: Tx, userId: string, source: keyof typeof column, period: ReturnType<typeof currentMonth>): Promise<void> {
   const key = column[source];
   const [row] = await tx.select({ id: dataExplorerUsages.id }).from(dataExplorerUsages).where(monthRows(userId, period)).limit(1);
-  if (row) await tx.update(dataExplorerUsages).set({ [key]: sql`${dataExplorerUsages[key]} + 1` }).where(eq(dataExplorerUsages.id, row.id));
+  if (row)
+    await tx
+      .update(dataExplorerUsages)
+      .set({ [key]: sql`${dataExplorerUsages[key]} + 1` })
+      .where(eq(dataExplorerUsages.id, row.id));
   else await tx.insert(dataExplorerUsages).values({ userId, ...period, [key]: 1 });
 }
 
@@ -94,14 +96,17 @@ async function platformSpent(tx: Tx | typeof db): Promise<number> {
   return Number(byUsers?.used ?? 0) + Number(byOrgs?.used ?? 0);
 }
 
-/** The user's own share of the platform budget, organizations apart. */
-async function personalUsage(tx: Tx | typeof db, userId: string) {
+/** The user's own questions of the month. Users together never take what is reserved for organizations. */
+async function personalUsage(tx: Tx | typeof db, userId: string, share: number) {
+  const { year, month } = currentMonth();
   const [mine] = await tx
     .select({ used: sum(dataExplorerUsages.platformRequestsCount), own: sum(dataExplorerUsages.personalRequestsCount) })
     .from(dataExplorerUsages)
-    .where(monthRows(userId, currentMonth()));
-  const [user] = await tx.select({ enabled: users.dataExplorerEnabled }).from(users).where(eq(users.id, userId)).limit(1);
-  const [enabled] = await tx.select({ value: count() }).from(users).where(eq(users.dataExplorerEnabled, true));
+    .where(monthRows(userId, { year, month }));
+  const [everyone] = await tx
+    .select({ used: sum(dataExplorerUsages.platformRequestsCount) })
+    .from(dataExplorerUsages)
+    .where(and(eq(dataExplorerUsages.year, year), eq(dataExplorerUsages.month, month)));
   const [reserved] = await tx
     .select({ value: sum(organizations.dataExplorerMonthlyQuota) })
     .from(organizations)
@@ -111,7 +116,8 @@ async function personalUsage(tx: Tx | typeof db, userId: string) {
     total,
     used: Number(mine?.used ?? 0),
     personalUsed: Number(mine?.own ?? 0),
-    share: user?.enabled ? platformShare(total - Number(reserved?.value ?? 0), enabled?.value ?? 0) : 0,
+    share: total > 0 ? share : 0,
+    usersLeft: Math.max(total - Number(reserved?.value ?? 0) - Number(everyone?.used ?? 0), 0),
   };
 }
 
@@ -149,12 +155,12 @@ async function orgClaim(tx: Tx, userId: string, org: ExplorerOrg, key: ModelCred
   return { source: "platform", credentials: platform, organization: { id: org.organizationId, counter: "platform", day } };
 }
 
-/** The user's share of the platform budget, or one of their keys. */
-async function personalClaim(tx: Tx, userId: string, key: ModelCredentials | null): Promise<Claim | null> {
+/** The user's included questions, or one of their keys. */
+async function personalClaim(tx: Tx, userId: string, key: ModelCredentials | null, share: number): Promise<Claim | null> {
   if (key) return { source: "personal", credentials: key };
   const platform = platformCredentials();
-  const personal = await personalUsage(tx, userId);
-  if (!platform || personal.used >= personal.share || (await platformSpent(tx)) >= personal.total) return null;
+  const personal = await personalUsage(tx, userId, share);
+  if (!platform || personal.used >= personal.share || personal.usersLeft <= 0 || (await platformSpent(tx)) >= personal.total) return null;
   return { source: "platform", credentials: platform };
 }
 
@@ -164,7 +170,12 @@ async function personalClaim(tx: Tx, userId: string, key: ModelCredentials | nul
  * "keyUnavailable" when the key is gone or the member was forbidden to use it, "budget" when the
  * included questions cost as much as the platform accepts this month.
  */
-export async function claimQuestion(userId: string, payer: ExplorerPayer, choice: ExplorerKeyChoice): Promise<Claim | "forbidden" | "keyUnavailable" | "budget" | null> {
+export async function claimQuestion(
+  userId: string,
+  payer: ExplorerPayer,
+  choice: ExplorerKeyChoice,
+  share: number,
+): Promise<Claim | "forbidden" | "keyUnavailable" | "budget" | null> {
   let org: ExplorerOrg | null = null;
   if (payer !== "personal") {
     org = (await getExplorerOrgs(userId)).find((o) => o.organizationId === payer) ?? null;
@@ -181,7 +192,7 @@ export async function claimQuestion(userId: string, payer: ExplorerPayer, choice
     // The platform budget is shared, so its claims go one at a time. A key only depends on its own payer's usage.
     const lock = key ? `data-explorer-quota:${payer}:${userId}` : "data-explorer-quota";
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${lock}))`);
-    const claim = org ? await orgClaim(tx, userId, org, key) : await personalClaim(tx, userId, key);
+    const claim = org ? await orgClaim(tx, userId, org, key) : await personalClaim(tx, userId, key, share);
     if (claim?.organization) await addToOrg(tx, userId, claim.organization);
     else if (claim) {
       claim.period = currentMonth();
@@ -213,8 +224,12 @@ export async function refundQuestion(userId: string, claim: Claim): Promise<void
 export type OrgQuotaStatus = { organizationId: number; name: string; platformRemaining: number; keys: OwnKey[]; keyRemaining: number | null };
 export type QuotaStatus = { used: number; share: number; personalUsed: number; budgetSpent: boolean; organizations: OrgQuotaStatus[] };
 
-export async function getQuotaStatus(userId: string): Promise<QuotaStatus> {
-  const [{ used, share, personalUsed }, memberships, budgetSpent] = await Promise.all([personalUsage(db, userId), getExplorerOrgs(userId), isBudgetSpent()]);
+export async function getQuotaStatus(userId: string, monthlyQuota: number): Promise<QuotaStatus> {
+  const [{ used, share, personalUsed }, memberships, budgetSpent] = await Promise.all([
+    personalUsage(db, userId, monthlyQuota),
+    getExplorerOrgs(userId),
+    isBudgetSpent(),
+  ]);
   const orgs = await Promise.all(
     memberships.map(async (org) => {
       const [usage, keys] = await Promise.all([orgUsage(db, userId, org.organizationId), listUsableOrgKeys(org.organizationId, userId)]);

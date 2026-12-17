@@ -10,7 +10,23 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { pgTable, bigserial, bigint, text, char, boolean, integer, smallint, numeric, date, timestamp, jsonb, primaryKey, index } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  bigserial,
+  bigint,
+  text,
+  char,
+  boolean,
+  integer,
+  smallint,
+  numeric,
+  date,
+  timestamp,
+  jsonb,
+  primaryKey,
+  index,
+  real,
+} from "drizzle-orm/pg-core";
 import { users } from "./auth";
 
 export const financeEntries = pgTable("finance_entries", {
@@ -133,6 +149,31 @@ export const opendataPressureSamples = pgTable(
     dbPoolWaiting: smallint("db_pool_waiting").notNull(),
     inFlight: smallint("in_flight").notNull(),
     queued: smallint("queued").notNull(),
+    // Share of the minute under load, and the part of it during which low priority queries were running.
+    raisedShare: real("raised_share").notNull().default(0),
+    activeShare: real("active_share").notNull().default(0),
   },
   (t) => [index("opendata_pressure_samples_sampled_at_idx").on(t.sampledAt)],
+);
+
+// One row per Data Explorer query or question (see lib/data-explorer/guard.ts).
+export const dataExplorerRequestLog = pgTable(
+  "data_explorer_request_log",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    kind: text("kind").notNull(), // 'builder' | 'question'
+    outcome: text("outcome").notNull(), // 'ok' | 'rate_limited' | 'duration_limited' | 'concurrent' | 'shed' | 'rejected' | 'error'
+    tier: text("tier").notNull(), // 'anonymous' | 'user' | 'api' | 'staff'
+    durationMs: integer("duration_ms").notNull(),
+    // Time spent on the database query alone, what the duration limit counts.
+    queryMs: integer("query_ms").notNull().default(0),
+    queueMs: integer("queue_ms").notNull().default(0),
+    rowCount: integer("row_count").notNull().default(0),
+    userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
+    // Keyed hash of the client IP, never the address itself.
+    clientHash: char("client_hash", { length: 16 }).notNull(),
+    pressure: text("pressure").notNull(), // 'normal' | 'elevated' | 'critical'
+  },
+  (t) => [index("data_explorer_request_log_created_at_idx").on(t.createdAt)],
 );

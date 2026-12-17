@@ -1,7 +1,7 @@
 /**
  * GC-Stats - public-api config
  *
- * Public API settings stored in `site_config` (edited from /admin/settings),
+ * Public API settings stored in `site_config` (edited from /admin/api-keys/settings),
  * read through a short per process cache like the OpenData settings.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website

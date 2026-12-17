@@ -1,7 +1,7 @@
 /**
  * GC-Stats - page
  *
- * Data Explorer query builder, for early access users.
+ * Data Explorer query builder, open according to the access mode.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0

@@ -1,6 +1,8 @@
 /**
  * GC-Stats - page
  *
+ * OpenData portal: its impact on the site load and its settings.
+ *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
@@ -13,12 +15,13 @@ import { PERMISSIONS } from "@gc-stats/db";
 import { Link } from "@/i18n/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, StatCard } from "@osthelia/dashboard-ui/components/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
-import { AdminBackLink } from "@/components/admin/admin-back-link";
+import { AdminLinkTabs } from "@/components/admin/admin-link-tabs";
+import { OpenDataSettingsForm } from "@/components/admin/opendata-settings-form";
 import { AdminRefreshButton } from "@/components/admin/admin-refresh-button";
 import { FormattedDate } from "@/components/formatted-date";
 import { OpenDataPressureChart, OpenDataRequestsChart } from "@/components/admin/opendata-monitoring-charts";
-import { requireAdminPermission } from "@/lib/rbac";
-import { getOpenDataConfig } from "@/lib/opendata/config";
+import { hasAccess, requireAdminPermission } from "@/lib/rbac";
+import { getOpenDataConfig, readOpenDataConfig } from "@/lib/opendata/config";
 import { MONITORING_RANGES, getOpenDataMonitoring, type MonitoringRange } from "@/lib/opendata/monitoring";
 import { MAX_CONCURRENT, type PressureLevel } from "@/lib/opendata/pressure";
 import { cn } from "@/lib/utils";
@@ -49,12 +52,40 @@ export default async function AdminOpenDataMonitoringPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ range?: string }>;
+  searchParams: Promise<{ tab?: string; range?: string }>;
 }) {
   const { locale } = await params;
   const sp = await searchParams;
-  await requireAdminPermission(locale as AppLocale, PERMISSIONS.settingsView);
+  const access = await requireAdminPermission(locale as AppLocale, PERMISSIONS.settingsView);
   const t = await getTranslations({ locale, namespace: "admin.opendataMonitoring" });
+  const tTabs = await getTranslations({ locale, namespace: "admin.dataExplorer" });
+
+  const tab = sp.tab === "settings" ? "settings" : "monitoring";
+  const header = (
+    <>
+      <div className="flex flex-col gap-1">
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
+      </div>
+      <AdminLinkTabs
+        label={t("title")}
+        tabs={[
+          { key: "monitoring", href: "/admin/opendata", label: tTabs("tabMonitoring"), active: tab === "monitoring" },
+          { key: "settings", href: { pathname: "/admin/opendata", query: { tab: "settings" } }, label: tTabs("tabSettings"), active: tab === "settings" },
+        ]}
+      />
+    </>
+  );
+
+  if (tab === "settings") {
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        {/* Uncached: the form must show what is stored. */}
+        <OpenDataSettingsForm initialConfig={await readOpenDataConfig()} canManage={hasAccess(access, PERMISSIONS.settingsManage)} />
+      </div>
+    );
+  }
 
   const range: MonitoringRange = (MONITORING_RANGES as readonly string[]).includes(sp.range ?? "") ? (sp.range as MonitoringRange) : "24h";
   const [data, config] = await Promise.all([getOpenDataMonitoring(range), getOpenDataConfig()]);
@@ -62,22 +93,17 @@ export default async function AdminOpenDataMonitoringPage({
   const verdictStyle = VERDICT_STYLE[verdict.level];
   const VerdictIcon = verdictStyle.icon;
   const percent = (value: number) => `${Math.round(value * 100)}%`;
-  const elevatedShare = data.samplesTotal > 0 ? (data.samplesElevated + data.samplesCritical) / data.samplesTotal : 0;
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <AdminBackLink href="/admin/settings" label={t("backToSettings")} />
-          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-        </div>
+      {header}
+      <div className="flex justify-end">
         <div className="flex items-center gap-2">
           <nav className="flex rounded-xl bg-muted p-1" aria-label={t("rangeLabel")}>
             {MONITORING_RANGES.map((r) => (
               <Link
                 key={r}
-                href={{ pathname: "/admin/settings/opendata", query: { range: r } }}
+                href={{ pathname: "/admin/opendata", query: { range: r } }}
                 aria-current={r === range ? "page" : undefined}
                 className={cn(
                   "rounded-lg px-2.5 py-1 text-xs font-medium transition-all active:translate-y-px",
@@ -100,7 +126,7 @@ export default async function AdminOpenDataMonitoringPage({
           {verdict.reasons.length > 0 && (
             <ul className="mt-1 list-inside list-disc text-sm">
               {verdict.reasons.map((reason) => (
-                <li key={reason}>{t(`reasons.${reason}`, { shed: summary.shed, share: percent(elevatedShare), p95: summary.p95Ms })}</li>
+                <li key={reason}>{t(`reasons.${reason}`, { shed: summary.shed, share: percent(data.activeShare), p95: summary.p95Ms })}</li>
               ))}
             </ul>
           )}
@@ -137,7 +163,8 @@ export default async function AdminOpenDataMonitoringPage({
         />
         <StatCard label={t("stats.authRequired")} value={summary.authRequired.toLocaleString(locale)} icon={Users} />
         <StatCard label={t("stats.rowsServed")} value={summary.rowsServed.toLocaleString(locale)} icon={Database} />
-        <StatCard label={t("stats.elevatedShare")} value={percent(elevatedShare)} icon={Gauge} tone={elevatedShare > 0 ? "warning" : undefined} />
+        <StatCard label={t("stats.elevatedShare")} value={percent(data.raisedShare)} icon={Gauge} />
+        <StatCard label={t("stats.activeShare")} value={percent(data.activeShare)} icon={Gauge} tone={data.activeShare > 0 ? "warning" : undefined} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">

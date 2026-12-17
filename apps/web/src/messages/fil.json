@@ -2054,7 +2054,66 @@
       "accessGranted": "Naibigay",
       "accessRemoved": "Inalis",
       "payload": "Request",
-      "empty": "Walang maipapakita."
+      "empty": "Walang maipapakita.",
+      "tabMonitoring": "Monitoring",
+      "tabSettings": "Mga setting",
+      "monitoring": {
+        "requests": "Mga request",
+        "clients": "Mga client",
+        "queryTime": "Kabuuang oras ng query",
+        "p95": "Oras ng query sa 95th percentile",
+        "avgQueue": "Karaniwang paghihintay",
+        "limited": "Na-limit",
+        "shed": "Tinanggihan (load ng site)",
+        "errors": "Mga error",
+        "requestsChart": "Mga request",
+        "loadChart": "Load ng site",
+        "loadChartHint": "Delay ng event loop (babala mula {elevated} ms, kritikal mula {critical} ms), mga query ng site na naghihintay ng koneksyon sa database, mga tumatakbong query na mababa ang priyoridad (OpenData at Data Explorer).",
+        "consumers": "Mga nangungunang client",
+        "consumersHint": "Nakaayos ayon sa oras ng query. Ang mga bisitang walang account ay pinagsasama ayon sa hash ng kanilang IP address.",
+        "noRequests": "Walang request sa panahong ito.",
+        "columnClient": "Client",
+        "columnTier": "Antas",
+        "visitor": "Bisita {hash}"
+      },
+      "settings": {
+        "accessTitle": "Access",
+        "accessMode": "Sino ang puwedeng gumamit ng Data Explorer",
+        "accessModeHint": "Laging may access ang staff na namamahala ng API. Umiiral ang mga pagbabago sa loob ng 15 segundo.",
+        "modes": {
+          "public": "Bukas sa lahat",
+          "signedIn": "Mga naka-log in na account",
+          "invite": "Sa imbitasyon lang (mga account at organisasyong binigyan ng access, mga API partner)",
+          "closed": "Sarado (staff lang)"
+        },
+        "tiers": {
+          "anonymous": "Mga bisitang walang account",
+          "user": "Mga naka-log in na account",
+          "api": "Mga inimbitahang account at API partner",
+          "staff": "Staff"
+        },
+        "fields": {
+          "perMinute": "Mga request bawat minuto",
+          "perHour": "Mga request bawat oras",
+          "secondsPerHour": "Segundo ng query bawat oras",
+          "quota": "Mga kasamang tanong bawat buwan"
+        },
+        "hints": {
+          "perMinute": "Pinagsamang mga query sa tagabuo at mga tanong.",
+          "perHour": "Pinagsamang mga query sa tagabuo at mga tanong.",
+          "secondsPerHour": "Kabuuang oras ng mga query sa database, para hindi maulit nang walang katapusan ang mabibigat.",
+          "quota": "Mga tanong na binabayaran ng GC Stats, bawat tao. Kapag 0, personal na key at mga key o quota ng organisasyon na lang ang magagamit."
+        },
+        "save": "I-save",
+        "saved": "Na-save ang mga setting.",
+        "saveError": "May ilang value na hindi valid.",
+        "saveFailed": "Hindi na-save ang mga setting.",
+        "errors": {
+          "required": "Kinakailangan ang field na ito.",
+          "invalid": "Hindi valid ang value na ito.",
+          "outOfRange": "Maglagay ng value sa pagitan ng {min} at {max}."
+        }
+      }
     },
     "timezone": {
       "changed": "Naitakda ang timezone ng admin sa {timezone}."
@@ -2092,6 +2151,7 @@
       "users": "Mga User",
       "roles": "Mga tungkulin at pahintulot",
       "apiKeys": "Mga API key",
+      "apiSettings": "Mga setting ng API",
       "emotes": "Mga Emote",
       "pointTypes": "Mga uri ng puntos",
       "changeRequests": "Mga kahilingan sa pagbabago",
@@ -2110,11 +2170,11 @@
       "sanctions": "Mga Parusa",
       "activityLog": "Activity log",
       "oauthClients": "Mga OAuth client",
-      "settings": "Configuration",
       "discordImages": "Mga larawan ng Discord bot",
       "rosterWatch": "Roster watch",
       "teamRequests": "Mga request sa team",
-      "resources": "Mga Resource"
+      "resources": "Mga Resource",
+      "opendata": "OpenData"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -2153,7 +2213,7 @@
     "users": {
       "dataExplorer": {
         "heading": "Data Explorer",
-        "hint": "Early access sa mga tanong at sa tagabuo ng query. Pinaghahatian ng lahat ng mayroon nito ang buwanang badyet ng platform.",
+        "hint": "Iniimbitahan ang account na ito: may access kapag sa imbitasyon lang ang Data Explorer, kasama ang mga limit at mga kasamang tanong ng mga inimbitahang account.",
         "statusGranted": "May access na",
         "statusNotGranted": "Walang access",
         "grantButton": "Bigyan ng access",
@@ -3250,7 +3310,8 @@
       },
       "tabs": {
         "partner": "Mga partner key",
-        "public": "Mga public key"
+        "public": "Mga public key",
+        "settings": "Mga setting"
       }
     },
     "apiKeyStats": {
@@ -5987,8 +6048,6 @@
       }
     },
     "settings": {
-      "title": "Configuration",
-      "subtitle": "Mga pangkalahatang setting ng site.",
       "save": "I-save",
       "saving": "Sine-save...",
       "saveSuccess": "Na-save ang mga setting",
@@ -6003,7 +6062,6 @@
         "title": "OpenData portal",
         "description": "Mga pampublikong dataset (torneo, team, player, laban) na puwedeng i-browse at i-download bilang JSON.",
         "publicPortal": "Pampublikong portal",
-        "monitoring": "Monitoring",
         "enabled": "Naka-on ang portal",
         "enabledHint": "Kapag naka-off, sasagot ang portal at ang API nito na hindi available ang serbisyo.",
         "requireAccount": "Kailangan ng account",
@@ -6028,9 +6086,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "OpenData monitoring",
+      "title": "OpenData",
       "subtitle": "Paggamit ng OpenData portal at ang epekto nito sa load ng site.",
-      "backToSettings": "Configuration",
       "rangeLabel": "Panahon",
       "range": {
         "1h": "1 oras",
@@ -6041,17 +6098,17 @@
       "verdict": {
         "healthy": "Hindi nagpapabigat ang portal sa site",
         "strained": "Nagiging mabigat ang portal",
-        "overloaded": "Kinailangang pabagalin ang portal para protektahan ang site"
+        "overloaded": "Nakabigat ang portal sa site"
       },
       "verdictHint": {
-        "healthy": "Walang pressure sa load, walang tinanggihang request.",
+        "healthy": "Walang load na dulot ng portal, walang tinanggihang request.",
         "strained": "Bantayan ang trend: babaan ang mga limit o hingin ang account kung patuloy itong tumataas.",
-        "overloaded": "May mga request na tinanggihan habang mabigat ang load ng site. Pag-isipang babaan ang mga limit o hingin ang account."
+        "overloaded": "Umabot ang site sa kritikal na load habang tumatakbo ang mga query na ito, o umapaw ang pila. Pag-isipang babaan ang mga limit o hingin ang account."
       },
       "reasons": {
         "shed": "{shed} request ang tinanggihan para manatiling mabilis ang site",
-        "critical": "Umabot ang site sa kritikal na antas ng load",
-        "elevated": "Mataas ang load ng site sa {share} ng oras",
+        "critical": "Umabot ang site sa kritikal na antas ng load habang tumatakbo ang mga query na mababa ang priyoridad",
+        "elevated": "May load ang site sa {share} ng oras habang tumatakbo ang mga query na mababa ang priyoridad",
         "rateLimited": "Maraming request ang umabot sa limit",
         "slow": "Mabagal na sagot (95th percentile sa {p95} ms)"
       },
@@ -6070,14 +6127,15 @@
         "errors": "Mga error",
         "authRequired": "Tinanggihan (walang account)",
         "rowsServed": "Mga row na naibigay",
-        "elevatedShare": "Oras na mabigat ang load"
+        "elevatedShare": "Oras na mabigat ang load",
+        "activeShare": "Kung saan kasabay ng mga query namin"
       },
       "requestsChart": "Mga request",
       "requestsChartHint": "Naibigay, na-limit, tinanggihan dahil sa load ng site, at mga error.",
       "pressureChart": "Load ng site",
-      "pressureChartHint": "Delay ng event loop (babala mula {elevated} ms, kritikal mula {critical} ms), mga query ng site na naghihintay ng koneksyon sa database, mga tumatakbong OpenData query.",
+      "pressureChartHint": "Tuluy-tuloy na delay ng event loop (babala mula {elevated} ms, kritikal mula {critical} ms), mga query ng site na naghihintay ng koneksyon sa database, mga tumatakbong query na mababa ang priyoridad.",
       "instances": "Mga server",
-      "instancesHint": "Pinakahuling sample ng bawat server. Nagpapatakbo ang OpenData ng {normal} query nang sabay bawat server, {elevated} kapag mabigat, wala kapag kritikal.",
+      "instancesHint": "Pinakahuling sample ng bawat server. Ang mga query na mababa ang priyoridad ay tumatakbo nang {normal} sabay bawat server, {elevated} kapag may load, at bawat isa ay inaantala at pinagagaan.",
       "instancesEmpty": "Walang bagong sample.",
       "columns": {
         "instance": "Server",
@@ -6122,7 +6180,7 @@
         "errors": "Mga error",
         "lag": "Delay (ms)",
         "poolWaiting": "Naghihintay na query",
-        "inFlight": "Tumatakbong OpenData"
+        "inFlight": "Tumatakbong query na mababa ang priyoridad"
       }
     },
     "publicApiKeys": {
@@ -9346,15 +9404,19 @@
       "login": "Mag-log in",
       "signedOut": {
         "title": "Mag-log in para magpatuloy",
-        "text": "Nasa early access ang Data Explorer at kailangan ng account."
+        "text": "Kailangan ng account para sa bahaging ito ng Data Explorer."
       },
       "notEnabled": {
-        "title": "Early access",
-        "text": "Hindi pa bukas ang Data Explorer para sa account mo."
+        "title": "Sa imbitasyon lang",
+        "text": "Bukas ang Data Explorer sa mga inimbitahang account at organisasyon at sa mga API partner."
       },
       "sanctioned": {
         "title": "Suspendido ang access",
         "text": "May aktibong parusa sa account mo kaya hindi ka makapagpatakbo ng mga query."
+      },
+      "closed": {
+        "title": "Sarado",
+        "text": "Sarado muna ang Data Explorer sa ngayon."
       }
     },
     "views": {
@@ -9467,7 +9529,11 @@
       "orgKeyRejected": "Tinanggihan ng provider ng organisasyon ang key nito. Ipasuri ito sa isang may-ari.",
       "orgQuota": "Wala nang tanong para sa iyo ang organisasyong ito sa paraang ito. Pumili ng ibang key o account.",
       "payer": "Hindi mo na magagamit ang account na ito. I-reload ang page.",
-      "keyUnavailable": "Hindi mo na magagamit ang key na ito. Pumili ng iba."
+      "keyUnavailable": "Hindi mo na magagamit ang key na ito. Pumili ng iba.",
+      "closed": "Sarado muna ang Data Explorer sa ngayon.",
+      "concurrent": "May tumatakbo ka nang query. Hintayin itong matapos.",
+      "durationLimited": "Naubos na ng mga query mo ang buong oras ng pagtakbo para sa oras na ito. Subukan ulit mamaya o paliitin ang saklaw ng mga query mo.",
+      "overloaded": "Masyadong maraming query ang naghihintay habang abala ang site. Subukan ulit pagkalipas ng isang minuto."
     },
     "members": {
       "tournament_id": "Torneo",
@@ -9739,6 +9805,7 @@
       "inUse": "Default",
       "remove": "Alisin",
       "removeTitle": "Alisin ang {provider} key mo?",
+      "replaceTitle": "Palitan ang {provider} key mo",
       "removeText": "Hindi na ito magagamit ng mga tanong.",
       "cancel": "Kanselahin",
       "errors": {
@@ -9754,7 +9821,8 @@
         "rejected": "Tinanggihan ng provider ang key na ito.",
         "noProduct": "Walang produktong Infomaniak AI Tools ang account na ito.",
         "unreachable": "Hindi makontak ang provider. Subukang muli mamaya.",
-        "notFound": "Wala na ang key na ito."
+        "notFound": "Wala na ang key na ito.",
+        "closed": "Sarado muna ang Data Explorer sa ngayon."
       },
       "orgRemaining": "{name}, natitirang tanong",
       "done": {
@@ -9765,7 +9833,7 @@
     },
     "docs": {
       "title": "Paano ito gumagana",
-      "intro": "Sinasagot ng Data Explorer ang mga tanong tungkol sa mga stats ng Game Changers gamit ang isang talahanayan at chart. Nasa maagang access pa ito.",
+      "intro": "Sinasagot ng Data Explorer ang mga tanong tungkol sa mga stats ng Game Changers gamit ang isang talahanayan at chart.",
       "askTitle": "Pagtatanong",
       "askText": "Isulat ang tanong mo sa sarili mong salita, sa kahit anong wika, hanggang {max} character. Banggitin ang mga manlalaro, team, mapa, rehiyon o panahong interesado ka. Kapag wala, ang nakaraang 90 araw ang gagamitin.",
       "askCheck": "Sa itaas ng bawat resulta, ipinapakita ng “Naunawaan bilang” ang data at mga filter na ginamit. Suriin ang mga ito bago umasa sa mga numero, at baguhin ang tanong kung hindi ito ang ibig mong sabihin. Binibigyan ka ng Tagabuo ng query ng buong kontrol nang walang AI.",
@@ -9784,8 +9852,8 @@
       "limitsTitle": "Mga limitasyon",
       "limitScope": "Kailangan ng query ang isang manlalaro, team o tournament, o panahong hindi lalampas sa {days} araw.",
       "limitRows": "Hanggang {max} row ang laman ng isang resulta.",
-      "limitRate": "Mga tanong: 8 bawat minuto at 15 bawat oras. Tagabuo ng query: 10 bawat minuto at 30 bawat oras.",
-      "limitQuota": "Ang mga tanong na binabayaran ng GC Stats ay hinahati bawat buwan sa lahat ng may access. Hindi binibilang ang Tagabuo ng query.",
+      "limitRate": "Isang query lang sa bawat pagkakataon, na may bilang ng mga query at kabuuang oras ng pagtakbo bawat oras na nakadepende sa account mo. Naghihintay ang mga query kapag abala ang site.",
+      "limitQuota": "Ang mga tanong na binabayaran ng GC Stats ay binibilang bawat buwan, na may dami na nakadepende sa account mo. Hindi binibilang ang Tagabuo ng query.",
       "keysTitle": "Paggamit ng sarili mong key",
       "keysText": "Sa bawat tanong, piliin ang kasamang mga tanong o ang key na ni-link mo. Direkta kang sisingilin ng provider mo.",
       "keysWarning": "Ang API key ay nagbibigay ng access sa account mo sa provider. Gumawa ng key para sa GC Stats lamang, magtakda ng limitasyon sa gastos, huwag itong ibahagi saanman at burahin ito kapag may duda.",

@@ -1,7 +1,7 @@
 /**
  * GC-Stats - admin-settings
  *
- * Admin server actions of /admin/settings: site wide configuration, the
+ * Admin server actions of /admin/opendata and /admin/api-keys/settings, the
  * OpenData portal settings for now.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website

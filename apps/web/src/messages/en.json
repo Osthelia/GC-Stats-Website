@@ -2054,7 +2054,66 @@
       "accessGranted": "Granted",
       "accessRemoved": "Removed",
       "payload": "Request",
-      "empty": "Nothing to show."
+      "empty": "Nothing to show.",
+      "tabMonitoring": "Monitoring",
+      "tabSettings": "Settings",
+      "monitoring": {
+        "requests": "Requests",
+        "clients": "Clients",
+        "queryTime": "Total query time",
+        "p95": "95th percentile query time",
+        "avgQueue": "Average wait",
+        "limited": "Limited",
+        "shed": "Refused (site load)",
+        "errors": "Errors",
+        "requestsChart": "Requests",
+        "loadChart": "Site load",
+        "loadChartHint": "Event loop lag (warning from {elevated} ms, critical from {critical} ms), site queries waiting for a database connection, low priority queries running (OpenData and Data Explorer).",
+        "consumers": "Top clients",
+        "consumersHint": "Ranked by query time. Visitors without an account are grouped by a hash of their IP address.",
+        "noRequests": "No request over this period.",
+        "columnClient": "Client",
+        "columnTier": "Level",
+        "visitor": "Visitor {hash}"
+      },
+      "settings": {
+        "accessTitle": "Access",
+        "accessMode": "Who can use the Data Explorer",
+        "accessModeHint": "Staff who manage the API always have access. Changes apply within 15 seconds.",
+        "modes": {
+          "public": "Open to everyone",
+          "signedIn": "Signed in accounts",
+          "invite": "Invitation only (granted accounts and organizations, API partners)",
+          "closed": "Closed (staff only)"
+        },
+        "tiers": {
+          "anonymous": "Visitors without an account",
+          "user": "Signed in accounts",
+          "api": "Invited accounts and API partners",
+          "staff": "Staff"
+        },
+        "fields": {
+          "perMinute": "Requests per minute",
+          "perHour": "Requests per hour",
+          "secondsPerHour": "Query seconds per hour",
+          "quota": "Included questions per month"
+        },
+        "hints": {
+          "perMinute": "Builder queries and questions together.",
+          "perHour": "Builder queries and questions together.",
+          "secondsPerHour": "Total database time of the queries, so that heavy ones cannot be repeated endlessly.",
+          "quota": "Questions paid by GC Stats, per person. 0 leaves only personal and organization keys or quotas."
+        },
+        "save": "Save",
+        "saved": "Settings saved.",
+        "saveError": "Some values are not valid.",
+        "saveFailed": "The settings could not be saved.",
+        "errors": {
+          "required": "This field is required.",
+          "invalid": "This value is not valid.",
+          "outOfRange": "Enter a value between {min} and {max}."
+        }
+      }
     },
     "timezone": {
       "changed": "Admin timezone set to {timezone}."
@@ -2092,6 +2151,7 @@
       "users": "Users",
       "roles": "Roles & permissions",
       "apiKeys": "API keys",
+      "apiSettings": "API settings",
       "emotes": "Emotes",
       "pointTypes": "Point types",
       "changeRequests": "Change requests",
@@ -2110,11 +2170,11 @@
       "sanctions": "Sanctions",
       "activityLog": "Activity log",
       "oauthClients": "OAuth clients",
-      "settings": "Configuration",
       "discordImages": "Discord bot images",
       "rosterWatch": "Roster watch",
       "teamRequests": "Team requests",
-      "resources": "Resources"
+      "resources": "Resources",
+      "opendata": "OpenData"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -2153,7 +2213,7 @@
     "users": {
       "dataExplorer": {
         "heading": "Data Explorer",
-        "hint": "Early access to questions and the query builder. The monthly platform budget is split between everyone who has it.",
+        "hint": "Invites this account: access when the Data Explorer is invitation only, with the limits and included questions of invited accounts.",
         "statusGranted": "Access granted",
         "statusNotGranted": "No access",
         "grantButton": "Grant access",
@@ -3250,7 +3310,8 @@
       },
       "tabs": {
         "partner": "Partner keys",
-        "public": "Public keys"
+        "public": "Public keys",
+        "settings": "Settings"
       }
     },
     "apiKeyStats": {
@@ -5987,8 +6048,6 @@
       }
     },
     "settings": {
-      "title": "Configuration",
-      "subtitle": "Site wide settings.",
       "save": "Save",
       "saving": "Saving...",
       "saveSuccess": "Settings saved",
@@ -6003,7 +6062,6 @@
         "title": "OpenData portal",
         "description": "Public datasets (tournaments, teams, players, matches) browsable and downloadable as JSON.",
         "publicPortal": "Public portal",
-        "monitoring": "Monitoring",
         "enabled": "Portal enabled",
         "enabledHint": "When off, the portal and its API answer that the service is unavailable.",
         "requireAccount": "Account required",
@@ -6028,9 +6086,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "OpenData monitoring",
+      "title": "OpenData",
       "subtitle": "Usage of the OpenData portal and its impact on the site load.",
-      "backToSettings": "Configuration",
       "rangeLabel": "Period",
       "range": {
         "1h": "1 hour",
@@ -6041,17 +6098,17 @@
       "verdict": {
         "healthy": "The portal is not weighing on the site",
         "strained": "The portal is getting demanding",
-        "overloaded": "The portal had to be slowed down to protect the site"
+        "overloaded": "The portal weighed on the site"
       },
       "verdictHint": {
-        "healthy": "No load pressure, no request turned away.",
+        "healthy": "No load tied to the portal, no request turned away.",
         "strained": "Watch the trend: lower the limits or require an account if it keeps rising.",
-        "overloaded": "Requests were refused while the site was under load. Consider lowering the limits or requiring an account."
+        "overloaded": "The site reached a critical load while these queries ran, or the queue overflowed. Consider lowering the limits or requiring an account."
       },
       "reasons": {
         "shed": "{shed} requests refused to keep the site responsive",
-        "critical": "The site reached a critical load level",
-        "elevated": "The site was under elevated load {share} of the time",
+        "critical": "The site reached a critical load level while low priority queries were running",
+        "elevated": "The site was under load {share} of the time while low priority queries were running",
         "rateLimited": "Many requests hit the rate limit",
         "slow": "Slow answers (95th percentile at {p95} ms)"
       },
@@ -6070,14 +6127,15 @@
         "errors": "Errors",
         "authRequired": "Refused (no account)",
         "rowsServed": "Rows served",
-        "elevatedShare": "Time under load"
+        "elevatedShare": "Time under load",
+        "activeShare": "Of which with our queries"
       },
       "requestsChart": "Requests",
       "requestsChartHint": "Served, rate limited, refused because of the site load, and errors.",
       "pressureChart": "Site load",
-      "pressureChartHint": "Event loop lag (warning from {elevated} ms, critical from {critical} ms), site queries waiting for a database connection, OpenData queries running.",
+      "pressureChartHint": "Lasting event loop lag (warning from {elevated} ms, critical from {critical} ms), site queries waiting for a database connection, low priority queries running.",
       "instances": "Servers",
-      "instancesHint": "Latest sample of each server. OpenData runs {normal} queries at once per server, {elevated} under load, none at critical load.",
+      "instancesHint": "Latest sample of each server. Low priority queries run {normal} at once per server, {elevated} under load, each one delayed and made lighter.",
       "instancesEmpty": "No recent sample.",
       "columns": {
         "instance": "Server",
@@ -6122,7 +6180,7 @@
         "errors": "Errors",
         "lag": "Lag (ms)",
         "poolWaiting": "Waiting queries",
-        "inFlight": "OpenData running"
+        "inFlight": "Low priority queries running"
       }
     },
     "publicApiKeys": {
@@ -9346,15 +9404,19 @@
       "login": "Log in",
       "signedOut": {
         "title": "Log in to continue",
-        "text": "The Data Explorer is in early access and needs an account."
+        "text": "This part of the Data Explorer needs an account."
       },
       "notEnabled": {
-        "title": "Early access",
-        "text": "The Data Explorer is not open to your account yet."
+        "title": "Invitation only",
+        "text": "The Data Explorer is open to invited accounts and organizations and to API partners."
       },
       "sanctioned": {
         "title": "Access suspended",
         "text": "An active sanction on your account prevents you from running queries."
+      },
+      "closed": {
+        "title": "Closed",
+        "text": "The Data Explorer is closed for now."
       }
     },
     "views": {
@@ -9467,7 +9529,11 @@
       "orgKeyRejected": "The organization's provider refused its key. Ask an owner to check it.",
       "orgQuota": "This organization has no question left for you this way. Choose another key or account.",
       "payer": "You can no longer use this account. Reload the page.",
-      "keyUnavailable": "You can no longer use this key. Choose another one."
+      "keyUnavailable": "You can no longer use this key. Choose another one.",
+      "closed": "The Data Explorer is closed for now.",
+      "concurrent": "You already have a query running. Wait for it to finish.",
+      "durationLimited": "Your queries used all their execution time for this hour. Try again later or narrow your queries.",
+      "overloaded": "Too many queries are waiting while the site is busy. Try again in a minute."
     },
     "members": {
       "tournament_id": "Tournament",
@@ -9739,6 +9805,7 @@
       "inUse": "Default",
       "remove": "Remove",
       "removeTitle": "Remove your {provider} key?",
+      "replaceTitle": "Replace your {provider} key",
       "removeText": "Questions will no longer be able to use it.",
       "cancel": "Cancel",
       "errors": {
@@ -9754,7 +9821,8 @@
         "rejected": "The provider refused this key.",
         "noProduct": "This account has no Infomaniak AI Tools product.",
         "unreachable": "The provider could not be reached. Try again later.",
-        "notFound": "This key no longer exists."
+        "notFound": "This key no longer exists.",
+        "closed": "The Data Explorer is closed for now."
       },
       "orgRemaining": "{name}, questions left",
       "done": {
@@ -9765,7 +9833,7 @@
     },
     "docs": {
       "title": "How it works",
-      "intro": "The Data Explorer answers questions about Game Changers statistics with a table and a chart. It is in early access.",
+      "intro": "The Data Explorer answers questions about Game Changers statistics with a table and a chart.",
       "askTitle": "Asking a question",
       "askText": "Write your question in your own words, in any language, up to {max} characters. Name the players, teams, maps, regions or period you care about. Without any, the last 90 days are used.",
       "askCheck": "Above each result, “Understood as” shows the data and filters that were used. Check them before relying on the numbers, and rephrase if they are not what you meant. The query builder gives you full control without AI.",
@@ -9784,8 +9852,8 @@
       "limitsTitle": "Limits",
       "limitScope": "A query needs a player, a team or a tournament, or a period of {days} days at most.",
       "limitRows": "A result holds {max} rows at most.",
-      "limitRate": "Questions: 8 per minute and 15 per hour. Query builder: 10 per minute and 30 per hour.",
-      "limitQuota": "The questions paid by GC Stats are split each month between everyone with access. The query builder is not counted.",
+      "limitRate": "One query at a time, with a number of queries and a total execution time per hour that depend on your account. Queries wait when the site is busy.",
+      "limitQuota": "The questions paid by GC Stats are counted per month, with an amount that depends on your account. The query builder is not counted.",
       "keysTitle": "Using your own key",
       "keysText": "Pick the included questions or the key you linked for each question. Your provider bills you directly.",
       "keysWarning": "An API key gives access to your account at the provider. Create a key only for GC Stats, set a spending limit, never share it anywhere else and delete it if in doubt.",

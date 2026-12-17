@@ -2054,7 +2054,66 @@
       "accessGranted": "已授予",
       "accessRemoved": "已移除",
       "payload": "请求",
-      "empty": "暂无可显示的内容。"
+      "empty": "暂无可显示的内容。",
+      "tabMonitoring": "监控",
+      "tabSettings": "设置",
+      "monitoring": {
+        "requests": "请求",
+        "clients": "客户端",
+        "queryTime": "总查询时间",
+        "p95": "查询时间第 95 百分位数",
+        "avgQueue": "平均等待时间",
+        "limited": "已限流",
+        "shed": "已拒绝（网站负载）",
+        "errors": "错误",
+        "requestsChart": "请求",
+        "loadChart": "网站负载",
+        "loadChartHint": "事件循环延迟（{elevated} ms 起警告，{critical} ms 起严重）、等待数据库连接的网站查询、运行中的低优先级查询（OpenData 和 Data Explorer）。",
+        "consumers": "主要客户端",
+        "consumersHint": "按查询时间排序。没有账号的访客按其 IP 地址的哈希值分组。",
+        "noRequests": "此时间段内没有请求。",
+        "columnClient": "客户端",
+        "columnTier": "级别",
+        "visitor": "访客 {hash}"
+      },
+      "settings": {
+        "accessTitle": "访问权限",
+        "accessMode": "谁可以使用 Data Explorer",
+        "accessModeHint": "管理 API 的工作人员始终可以访问。更改会在 15 秒内生效。",
+        "modes": {
+          "public": "向所有人开放",
+          "signedIn": "已登录账号",
+          "invite": "仅限受邀者（已授权的账号和组织、API 合作伙伴）",
+          "closed": "已关闭（仅限工作人员）"
+        },
+        "tiers": {
+          "anonymous": "没有账号的访客",
+          "user": "已登录账号",
+          "api": "受邀账号和 API 合作伙伴",
+          "staff": "工作人员"
+        },
+        "fields": {
+          "perMinute": "每分钟请求数",
+          "perHour": "每小时请求数",
+          "secondsPerHour": "每小时查询秒数",
+          "quota": "每月内含问题数"
+        },
+        "hints": {
+          "perMinute": "查询构建器的查询和提问合并计算。",
+          "perHour": "查询构建器的查询和提问合并计算。",
+          "secondsPerHour": "查询占用数据库的总时间，避免耗时的查询被无限重复执行。",
+          "quota": "每人由 GC Stats 付费的问题数。设为 0 时仅能使用个人密钥以及组织的密钥或配额。"
+        },
+        "save": "保存",
+        "saved": "设置已保存。",
+        "saveError": "部分数值无效。",
+        "saveFailed": "无法保存设置。",
+        "errors": {
+          "required": "此字段为必填项。",
+          "invalid": "此数值无效。",
+          "outOfRange": "请输入介于 {min} 和 {max} 之间的数值。"
+        }
+      }
     },
     "timezone": {
       "changed": "后台时区已设置为 {timezone}。"
@@ -2092,6 +2151,7 @@
       "users": "用户",
       "roles": "角色与权限",
       "apiKeys": "API 密钥",
+      "apiSettings": "API 设置",
       "emotes": "表情",
       "pointTypes": "积分类型",
       "changeRequests": "修改请求",
@@ -2110,11 +2170,11 @@
       "sanctions": "处罚记录",
       "activityLog": "活动日志",
       "oauthClients": "OAuth 客户端",
-      "settings": "配置",
       "discordImages": "Discord 机器人图片",
       "rosterWatch": "名单监控",
       "teamRequests": "团队请求",
-      "resources": "资源"
+      "resources": "资源",
+      "opendata": "OpenData"
     },
     "dashboard": {
       "title": "控制台",
@@ -2153,7 +2213,7 @@
     "users": {
       "dataExplorer": {
         "heading": "Data Explorer",
-        "hint": "抢先体验提问功能和查询构建器。平台每月预算由所有拥有权限的用户共同分摊。",
+        "hint": "邀请此账号：在 Data Explorer 仅限受邀者时可访问，并适用受邀账号的限制和内含问题额度。",
         "statusGranted": "已授予访问权限",
         "statusNotGranted": "无访问权限",
         "grantButton": "授予访问权限",
@@ -3250,7 +3310,8 @@
       },
       "tabs": {
         "partner": "合作伙伴密钥",
-        "public": "公开密钥"
+        "public": "公开密钥",
+        "settings": "设置"
       }
     },
     "apiKeyStats": {
@@ -5987,8 +6048,6 @@
       }
     },
     "settings": {
-      "title": "配置",
-      "subtitle": "全站设置。",
       "save": "保存",
       "saving": "保存中...",
       "saveSuccess": "设置已保存",
@@ -6003,7 +6062,6 @@
         "title": "OpenData 门户",
         "description": "可浏览并以 JSON 下载的公开数据集（赛事、战队、选手、比赛）。",
         "publicPortal": "公开门户",
-        "monitoring": "监控",
         "enabled": "启用门户",
         "enabledHint": "关闭后，门户及其 API 会回复服务不可用。",
         "requireAccount": "需要账号",
@@ -6028,9 +6086,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "OpenData 监控",
+      "title": "OpenData",
       "subtitle": "OpenData 门户的使用情况及其对网站负载的影响。",
-      "backToSettings": "配置",
       "rangeLabel": "时间段",
       "range": {
         "1h": "1 小时",
@@ -6041,17 +6098,17 @@
       "verdict": {
         "healthy": "门户没有给网站带来压力",
         "strained": "门户的负载正在变高",
-        "overloaded": "为保护网站，门户已被降速"
+        "overloaded": "门户给网站带来了压力"
       },
       "verdictHint": {
-        "healthy": "没有负载压力，没有被拒绝的请求。",
+        "healthy": "没有与门户相关的负载，没有被拒绝的请求。",
         "strained": "请关注趋势：如果持续上升，请降低限额或要求账号。",
-        "overloaded": "网站高负载期间有请求被拒绝。请考虑降低限额或要求账号。"
+        "overloaded": "这些查询运行期间网站达到了严重负载，或队列已溢出。请考虑降低限额或要求账号。"
       },
       "reasons": {
         "shed": "为保持网站流畅，拒绝了 {shed} 个请求",
-        "critical": "网站达到了严重负载水平",
-        "elevated": "网站有 {share} 的时间处于高负载",
+        "critical": "低优先级查询运行期间，网站达到了严重负载水平",
+        "elevated": "低优先级查询运行期间，网站有 {share} 的时间处于高负载",
         "rateLimited": "大量请求触及限额",
         "slow": "响应缓慢（第 95 百分位为 {p95} ms）"
       },
@@ -6070,14 +6127,15 @@
         "errors": "错误",
         "authRequired": "已拒绝（无账号）",
         "rowsServed": "返回行数",
-        "elevatedShare": "高负载时间"
+        "elevatedShare": "高负载时间",
+        "activeShare": "其中伴随我方查询"
       },
       "requestsChart": "请求",
       "requestsChartHint": "已返回、已限流、因网站负载被拒绝的请求以及错误。",
       "pressureChart": "网站负载",
-      "pressureChartHint": "事件循环延迟（{elevated} ms 起警告，{critical} ms 起严重），等待数据库连接的网站查询，正在运行的 OpenData 查询。",
+      "pressureChartHint": "持续的事件循环延迟（{elevated} ms 起警告，{critical} ms 起严重）、等待数据库连接的网站查询、运行中的低优先级查询。",
       "instances": "服务器",
-      "instancesHint": "每台服务器的最新采样。OpenData 每台服务器同时运行 {normal} 个查询，高负载时 {elevated} 个，严重负载时不运行。",
+      "instancesHint": "每台服务器的最新采样。低优先级查询在每台服务器上同时运行 {normal} 个，高负载时 {elevated} 个，每个查询都会延后并减轻负担。",
       "instancesEmpty": "没有最近的采样。",
       "columns": {
         "instance": "服务器",
@@ -6122,7 +6180,7 @@
         "errors": "错误",
         "lag": "延迟 (ms)",
         "poolWaiting": "等待中的查询",
-        "inFlight": "运行中的 OpenData"
+        "inFlight": "运行中的低优先级查询"
       }
     },
     "publicApiKeys": {
@@ -9346,15 +9404,19 @@
       "login": "登录",
       "signedOut": {
         "title": "登录后继续",
-        "text": "Data Explorer 目前处于抢先体验阶段，需要账号才能使用。"
+        "text": "Data Explorer 的这一部分需要账号才能使用。"
       },
       "notEnabled": {
-        "title": "抢先体验",
-        "text": "Data Explorer 尚未向你的账号开放。"
+        "title": "仅限受邀者",
+        "text": "Data Explorer 向受邀的账号和组织以及 API 合作伙伴开放。"
       },
       "sanctioned": {
         "title": "访问已暂停",
         "text": "你的账号存在生效中的处罚，无法运行查询。"
+      },
+      "closed": {
+        "title": "已关闭",
+        "text": "Data Explorer 目前暂时关闭。"
       }
     },
     "views": {
@@ -9467,7 +9529,11 @@
       "orgKeyRejected": "组织的服务商拒绝了其密钥。请让所有者检查。",
       "orgQuota": "此组织已无法以这种方式为您提供提问次数。请选择其他密钥或账户。",
       "payer": "您无法再使用此账户。请刷新页面。",
-      "keyUnavailable": "您无法再使用此密钥。请选择其他密钥。"
+      "keyUnavailable": "您无法再使用此密钥。请选择其他密钥。",
+      "closed": "Data Explorer 目前暂时关闭。",
+      "concurrent": "你已有一个查询正在运行。请等待它完成。",
+      "durationLimited": "你的查询已用完本小时的全部执行时间。请稍后重试，或缩小查询范围。",
+      "overloaded": "网站繁忙，等待中的查询过多。请一分钟后重试。"
     },
     "members": {
       "tournament_id": "赛事",
@@ -9739,6 +9805,7 @@
       "inUse": "默认",
       "remove": "移除",
       "removeTitle": "移除你的 {provider} 密钥？",
+      "replaceTitle": "替换你的 {provider} 密钥",
       "removeText": "之后提问将无法再使用它。",
       "cancel": "取消",
       "errors": {
@@ -9754,7 +9821,8 @@
         "rejected": "服务商拒绝了此密钥。",
         "noProduct": "此账号没有 Infomaniak AI Tools 产品。",
         "unreachable": "无法连接服务商，请稍后再试。",
-        "notFound": "此密钥已不存在。"
+        "notFound": "此密钥已不存在。",
+        "closed": "Data Explorer 目前暂时关闭。"
       },
       "orgRemaining": "{name} 剩余提问",
       "done": {
@@ -9765,7 +9833,7 @@
     },
     "docs": {
       "title": "使用说明",
-      "intro": "Data Explorer 会用表格和图表回答关于 Game Changers 数据的问题。目前处于抢先体验阶段。",
+      "intro": "Data Explorer 会用表格和图表回答关于 Game Changers 数据的问题。",
       "askTitle": "提问",
       "askText": "用你自己的话、任意语言写下问题，最多 {max} 个字符。请说明你关心的选手、战队、地图、赛区或时间段。如未说明，则使用过去 90 天的数据。",
       "askCheck": "每个结果上方的“理解为”会显示所使用的数据和筛选条件。在依赖这些数字之前请先核对，如果与你的本意不符，请换一种问法。查询构建器让你无需 AI 即可完全掌控。",
@@ -9784,8 +9852,8 @@
       "limitsTitle": "限制",
       "limitScope": "查询需要指定一名选手、一支战队或一项赛事，或指定最长 {days} 天的时间段。",
       "limitRows": "每个结果最多包含 {max} 行。",
-      "limitRate": "提问：每分钟 8 次，每小时 15 次。查询构建器：每分钟 10 次，每小时 30 次。",
-      "limitQuota": "由 GC Stats 付费的问题额度每月在所有拥有访问权限的人之间分配。查询构建器不计入。",
+      "limitRate": "一次只能运行一个查询，每小时的查询次数和总执行时间取决于你的账号。网站繁忙时查询需要等待。",
+      "limitQuota": "由 GC Stats 付费的问题按月计算，额度取决于你的账号。查询构建器不计入。",
       "keysTitle": "使用你自己的密钥",
       "keysText": "每次提问可选择内含次数或您关联的密钥。服务商会直接向您收费。",
       "keysWarning": "API 密钥可访问你在服务商处的账号。请创建仅供 GC Stats 使用的密钥，设置消费上限，切勿在其他地方分享，如有疑虑请删除。",

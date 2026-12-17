@@ -55,7 +55,7 @@ export const EVAL_QUESTIONS: EvalQuestion[] = [
   ask("Taux de victoire de FOKUS Sakura par carte", { view: "map_results", measures: mapRate, dimensions: ["map_name"], filters: [["team_name", "FOKUS"]] }),
   ask("ACS moyen de Théa par agent", { view: "player_stats", measures: acs, dimensions: ["agent_name"], filters: [["player_handle", "Th"]] }),
   ask("Combien de matchs Mushoku a gagnés en 2026 ?", { view: "match_results", measures: [["matches_won"]], filters: [["team_name", "Mushoku"], ["played_at", "2026"]] }),
-  ask("Évolution mensuelle du KAST de mali en 2026", { view: "player_stats", measures: [["avg_kast_percentage"]], dimensions: ["played_at"], filters: [["player_handle", "mali"]] }),
+  ask("Évolution mensuelle du KAST de mali en 2026", { view: "player_stats", measures: [["avg_kast_percentage"]], dimensions: ["played_at"], filters: [["player_handle", "mali"], ["played_at", "2026"]] }),
   ask("Les meilleures équipes sur Bind au Brésil", { view: "map_results", measures: mapRate, dimensions: ["team_name"], filters: [["map_name", "Bind"], ["tournament_region", "Brazil"]], order: "desc" }),
   ask("Qui meurt le plus en premier sur les 90 derniers jours ?", { view: "player_stats", measures: [["total_first_deaths", "avg_first_deaths"]], dimensions: ["player_handle"], order: "desc" }),
   ask("Compare l'ADR de cabbit et Addi", { view: "player_stats", measures: [["avg_adr"]], dimensions: ["player_handle"], filters: [["player_handle", "cabbit"], ["player_handle", "Addi"]] }),
