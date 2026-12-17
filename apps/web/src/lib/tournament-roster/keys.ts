@@ -8,11 +8,17 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { stripAccents } from "@/lib/search-typo";
+// Frozen list: these keys are stored, so they must not follow the wider folding of the search.
+const ACCENTS: Record<string, string> = Object.fromEntries(
+  ["a:àâäáãå", "e:èêëé", "i:ìîïí", "o:òôöóõø", "u:ùûüú", "y:ýÿ", "c:ç", "n:ñ", "ss:ß"].flatMap((group) => {
+    const [plain, letters] = group.split(":") as [string, string];
+    return [...letters].map((letter) => [letter, plain]);
+  }),
+);
 
 /** Case, accents, spaces and punctuation don't change which team is meant. */
 export function teamNameKey(name: string): string {
-  return stripAccents(name.toLowerCase()).replace(/[^\p{L}\p{N}]/gu, "");
+  return name.toLowerCase().replace(/[àâäáãåèêëéìîïíòôöóõøùûüúýÿçñß]/g, (c) => ACCENTS[c] ?? c).replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 export function teamHandleKey(handle: string): string {

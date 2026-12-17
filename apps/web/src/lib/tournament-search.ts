@@ -13,8 +13,8 @@
 import { and, eq, inArray, or } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
-import { typoVariants } from "@/lib/search-typo";
-import { foldedIlike, foldedArrayIlike } from "@/lib/db-search";
+import { searchTermWords } from "@/lib/search-typo";
+import { specialCharFoldedIlike, specialCharFoldedArrayIlike, matchAllWords } from "@/lib/db-search";
 import { visibleTournament } from "@/lib/ghost-visibility";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -35,9 +35,11 @@ export async function searchTournamentsQuery(game: GameSlug, query: string, opts
   }
 
   const numeric = /^\d+$/.test(q);
-  const variants = typoVariants(q.toLowerCase());
-  const clauses = variants.flatMap((v) => [foldedIlike(tournaments.name, v), foldedArrayIlike(tournaments.keywords, v)]);
+  const words = matchAllWords(searchTermWords(q), (v) => [specialCharFoldedIlike(tournaments.name, v), specialCharFoldedArrayIlike(tournaments.keywords, v)]);
+  const clauses = words ? [words] : [];
   if (numeric) clauses.push(eq(tournaments.id, Number(q)));
+
+  if (clauses.length === 0) return [];
 
   return db
     .select({ id: tournaments.id, name: tournaments.name })

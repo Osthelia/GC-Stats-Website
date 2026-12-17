@@ -46,7 +46,7 @@ export async function resolveNames(filters: ExplorerFilter[]): Promise<NameResol
     const ids: string[] = [];
     const titles: string[] = [];
     for (const value of filter.values) {
-      const results = (await searchGlobal("valorant", value, { perTypeLimit: 10, candidateLimit: 30 }))[target.type];
+      const results = (await searchGlobal("valorant", value, { perTypeLimit: 10, candidateLimit: 30, fuzzy: false }))[target.type];
       const match = results.find((r) => r.title.toLowerCase() === value.trim().toLowerCase()) ?? results[0];
       if (!match) return { ok: false, name: value };
       ids.push(String(match.id));

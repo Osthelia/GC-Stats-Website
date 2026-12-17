@@ -13,45 +13,21 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-const ACCENTS: Record<string, string> = {
-  à: "a",
-  â: "a",
-  ä: "a",
-  á: "a",
-  ã: "a",
-  å: "a",
-  è: "e",
-  ê: "e",
-  ë: "e",
-  é: "e",
-  ì: "i",
-  î: "i",
-  ï: "i",
-  í: "i",
-  ò: "o",
-  ô: "o",
-  ö: "o",
-  ó: "o",
-  õ: "o",
-  ø: "o",
-  ù: "u",
-  û: "u",
-  ü: "u",
-  ú: "u",
-  ý: "y",
-  ÿ: "y",
-  ç: "c",
-  ñ: "n",
-  ß: "ss",
-};
+// Letters Unicode does not split into a base letter and an accent.
+const SPECIAL_LETTERS: Record<string, string> = { ł: "l", Ł: "L", đ: "d", Đ: "D", ø: "o", Ø: "O", ð: "d", ı: "i", æ: "ae", Æ: "AE", œ: "oe", Œ: "OE", ß: "ss", þ: "th" };
 
+/** Same folding as `foldSql` (lib/db-search.ts). Recomposed at the end, so Hangul or kana stay as typed. */
 export function stripAccents(value: string): string {
-  return value.replace(/[àâäáãåèêëéìîïíòôöóõøùûüúýÿçñß]/g, (c) => ACCENTS[c] ?? c);
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFC")
+    .replace(/[łŁđĐøØðıæÆœŒßþ]/g, (c) => SPECIAL_LETTERS[c] ?? c);
 }
 
-/** Drops everything but letters/digits — lets "remake" find "Re//make" or "G2 Gozen" find "g2gozen". Search-matching only, never used for display. */
+/** Drops everything but letters/digits (any script), so "remake" finds "Re//make" and "g2gozen" finds "G2 Gozen". Search matching only, never used for display. */
 export function stripSpecialChars(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 const DOUBLE_LETTERS = ["tt", "ll", "ss", "rr", "nn", "pp"];
@@ -75,4 +51,13 @@ export function typoVariants(term: string): string[] {
   }
 
   return [...variants];
+}
+
+/** The words of a search, each with its typo variants, folded the way the database columns are. A match needs every word. */
+export function searchTermWords(query: string): string[][] {
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .map((word) => [...new Set(typoVariants(word).map(stripSpecialChars))].filter((v) => v.length > 0))
+    .filter((variants) => variants.length > 0);
 }

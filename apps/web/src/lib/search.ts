@@ -6,18 +6,18 @@
  * memory), same score formula (exact prefix, exact substring, length
  * proximity, popularity), same active-tournaments-only
  * filter. Adds on top of V1: special-char folding (so "remake" also matches
- * "Re//make") and an `organization` result type, matched on name and slug.
+ * "Re//make"), words matched in any order, a trigram fallback for typos, and an `organization` result type, matched on name and slug.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
-import { and, desc, eq, or, sql } from "drizzle-orm";
+import { and, desc, eq, sql, type SQL } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { organizations, gameTables } from "@gc-stats/db";
 import { organizationHasNoTeam } from "@/lib/organization-team-link";
-import { typoVariants, stripAccents, stripSpecialChars } from "@/lib/search-typo";
-import { specialCharFoldedIlike, specialCharFoldedArrayIlike, specialCharExactRank, specialCharPrefixRank } from "@/lib/db-search";
+import { searchTermWords, stripAccents, stripSpecialChars } from "@/lib/search-typo";
+import { specialCharFoldedIlike, specialCharFoldedArrayIlike, specialCharExactRank, specialCharPrefixRank, matchAllWords, fuzzyMatch, fuzzySimilarity } from "@/lib/db-search";
 import { getEntityLogosBatch, themedLogoUrls } from "@/lib/admin-logos";
 import { slugify } from "@/lib/entity-id";
 import { defaultTeamLogos, defaultTournamentLogo } from "@/lib/default-logos";
@@ -48,6 +48,8 @@ export type SearchResults = Record<SearchResultType, SearchResultItem[]>;
 
 const MIN_TERM_LENGTH = 2;
 const MAX_TERM_LENGTH = 100;
+// Shorter terms share too few trigrams to tell a typo from another name.
+const MIN_FUZZY_LENGTH = 4;
 const EMPTY_RESULTS: SearchResults = { team: [], player: [], tournament: [], organization: [] };
 const POPULARITY_CAP = 50;
 // Above the max score (~1575), so an inactive entity always ranks below every active one.
@@ -92,7 +94,20 @@ export function scoreMatch(name: string, term: string, termLen: number, populari
   return (folded.startsWith(term) ? 1000 : 0) + (folded.includes(term) ? 75 : 0) + Math.max(0, 100 - diff * 10) + Math.min(popularity, POPULARITY_CAP);
 }
 
-export async function searchGlobal(game: GameSlug, rawTerm: string, opts: { perTypeLimit?: number; candidateLimit?: number } = {}): Promise<SearchResults> {
+/** Rows of the exact search, or of the typo tolerant one when it finds nothing. */
+async function withFuzzyFallback<T>(exact: PromiseLike<T[]>, fuzzy: (() => PromiseLike<T[]>) | null): Promise<T[]> {
+  const rows = await exact;
+  if (rows.length > 0 || !fuzzy) return rows;
+  try {
+    return await fuzzy();
+  } catch (error) {
+    // pg_trgm missing (migration not applied yet) must not break the search.
+    console.error("[search] fuzzy fallback failed: %s", String((error as Error).cause ?? error));
+    return rows;
+  }
+}
+
+export async function searchGlobal(game: GameSlug, rawTerm: string, opts: { perTypeLimit?: number; candidateLimit?: number; fuzzy?: boolean } = {}): Promise<SearchResults> {
   const { teams, people, tournaments } = gameTables(game);
   // Defaults mirror V1's SearchService::search(perTypeLimit: 5, candidateLimit: 15)
   // — the header dropdown's defaults; the /search page passes SearchController's
@@ -103,19 +118,17 @@ export async function searchGlobal(game: GameSlug, rawTerm: string, opts: { perT
   const term = rawTerm.trim().toLowerCase().slice(0, MAX_TERM_LENGTH);
   if (term.length < MIN_TERM_LENGTH) return EMPTY_RESULTS;
 
-  // typoVariants() itself only strips accents/known typo substitutions — it
-  // still expects punctuation to match literally. Strip special chars from
-  // every variant too so the DB query (specialCharFoldedIlike, which folds
-  // the column the same way) actually finds "Re//make" for "remake".
-  const variants = [...new Set(typoVariants(term).map(stripSpecialChars))].filter((v) => v.length > 0);
-  // A term made entirely of punctuation (e.g. "//") strips to nothing — bail
-  // rather than let an empty LIKE pattern ("%%") match every row.
-  if (variants.length === 0) return EMPTY_RESULTS;
-  const base = variants[0]!;
+  // Words and columns are folded the same way, so "remake" finds "Re//make".
+  const words = searchTermWords(term);
+  // A term made only of punctuation (e.g. "//") has no word, and would otherwise match every row.
+  if (words.length === 0) return EMPTY_RESULTS;
+  // The whole term, compacted, for ranking, scoring and the typo fallback.
+  const base = stripSpecialChars(stripAccents(term));
   const termLen = base.length;
+  const fuzzy = (opts.fuzzy ?? true) && termLen >= MIN_FUZZY_LENGTH;
   const lastPlayedAt = lastPlayedAtSql(game);
 
-  const [teamRows, playerRows, tournamentRows, organizationRows] = await Promise.all([
+  const teamQuery = (where: SQL | undefined, ...order: SQL[]) =>
     db
       .select({
         id: teams.id,
@@ -126,9 +139,10 @@ export async function searchGlobal(game: GameSlug, rawTerm: string, opts: { perT
         isActive: teams.isActive,
       })
       .from(teams)
-      .where(and(visibleTeam(game), or(...variants.flatMap((v) => [specialCharFoldedIlike(teams.name, v), specialCharFoldedIlike(teams.shortName, v)]))))
-      .orderBy(desc(teams.isActive), specialCharPrefixRank(teams.name, base))
-      .limit(candidateLimit),
+      .where(and(visibleTeam(game), where))
+      .orderBy(desc(teams.isActive), ...order)
+      .limit(candidateLimit);
+  const playerQuery = (where: SQL | undefined, ...order: SQL[]) =>
     db
       .select({
         id: people.id,
@@ -139,28 +153,18 @@ export async function searchGlobal(game: GameSlug, rawTerm: string, opts: { perT
         lastPlayedAt,
       })
       .from(people)
-      .where(and(visiblePerson(game), or(...variants.map((v) => specialCharFoldedIlike(people.handle, v)))))
-      // Exact handles come before recency, so the limit never drops them.
-      .orderBy(
-        desc(people.isActive),
-        specialCharExactRank(people.handle, base),
-        specialCharPrefixRank(people.handle, base),
-        sql`${lastPlayedAt} desc nulls last`,
-      )
-      .limit(candidateLimit),
+      .where(and(visiblePerson(game), where))
+      .orderBy(desc(people.isActive), ...order)
+      .limit(candidateLimit);
+  const tournamentQuery = (where: SQL | undefined, ...order: SQL[]) =>
     db
       .select({ id: tournaments.id, name: tournaments.name, region: tournaments.region })
       .from(tournaments)
       // V1 only ever searches active tournaments (Tournament::where('active', true)).
-      .where(
-        and(
-          eq(tournaments.active, true),
-          visibleTournament(game),
-          or(...variants.flatMap((v) => [specialCharFoldedIlike(tournaments.name, v), specialCharFoldedArrayIlike(tournaments.keywords, v)])),
-        ),
-      )
-      .orderBy(specialCharPrefixRank(tournaments.name, base))
-      .limit(candidateLimit),
+      .where(and(eq(tournaments.active, true), visibleTournament(game), where))
+      .orderBy(...order)
+      .limit(candidateLimit);
+  const organizationQuery = (where: SQL | undefined, ...order: SQL[]) =>
     db
       .select({
         id: organizations.id,
@@ -170,18 +174,44 @@ export async function searchGlobal(game: GameSlug, rawTerm: string, opts: { perT
         secondaryCountryCode: organizations.secondaryCountryCode,
       })
       .from(organizations)
-      .where(
-        and(
-          // The slug is always already special-char-free (see packages/db/src/schema/people.ts)
-          // — matching it directly catches cases where it diverges from a naive
-          // fold of the name, on top of the folded name match.
-          or(...variants.flatMap((v) => [specialCharFoldedIlike(organizations.name, v), specialCharFoldedIlike(organizations.slug, v)])),
-          // A team-linked organization has no public page.
-          organizationHasNoTeam(game),
-        ),
-      )
-      .orderBy(specialCharPrefixRank(organizations.name, base))
-      .limit(candidateLimit),
+      // A team-linked organization has no public page.
+      .where(and(where, organizationHasNoTeam(game)))
+      .orderBy(...order)
+      .limit(candidateLimit);
+
+  const [teamRows, playerRows, tournamentRows, organizationRows] = await Promise.all([
+    withFuzzyFallback(
+      teamQuery(
+        matchAllWords(words, (v) => [specialCharFoldedIlike(teams.name, v), specialCharFoldedIlike(teams.shortName, v)]),
+        specialCharPrefixRank(teams.name, base),
+      ),
+      fuzzy ? () => teamQuery(fuzzyMatch(teams.name, base), desc(fuzzySimilarity(teams.name, base))) : null,
+    ),
+    withFuzzyFallback(
+      // Exact handles come before recency, so the limit never drops them.
+      playerQuery(
+        matchAllWords(words, (v) => [specialCharFoldedIlike(people.handle, v)]),
+        specialCharExactRank(people.handle, base),
+        specialCharPrefixRank(people.handle, base),
+        sql`${lastPlayedAt} desc nulls last`,
+      ),
+      fuzzy ? () => playerQuery(fuzzyMatch(people.handle, base), desc(fuzzySimilarity(people.handle, base))) : null,
+    ),
+    withFuzzyFallback(
+      tournamentQuery(
+        matchAllWords(words, (v) => [specialCharFoldedIlike(tournaments.name, v), specialCharFoldedArrayIlike(tournaments.keywords, v)]),
+        specialCharPrefixRank(tournaments.name, base),
+      ),
+      fuzzy ? () => tournamentQuery(fuzzyMatch(tournaments.name, base), desc(fuzzySimilarity(tournaments.name, base))) : null,
+    ),
+    withFuzzyFallback(
+      organizationQuery(
+        // The slug can diverge from a fold of the name, so it is matched too.
+        matchAllWords(words, (v) => [specialCharFoldedIlike(organizations.name, v), specialCharFoldedIlike(organizations.slug, v)]),
+        specialCharPrefixRank(organizations.name, base),
+      ),
+      fuzzy ? () => organizationQuery(fuzzyMatch(organizations.name, base), desc(fuzzySimilarity(organizations.name, base))) : null,
+    ),
   ]);
 
   const [teamLogos, personLogos, tournamentLogos, organizationLogos] = await Promise.all([

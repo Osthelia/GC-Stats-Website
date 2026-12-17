@@ -13,8 +13,8 @@ import { and, eq, inArray, ne, or, sql, type SQL } from "drizzle-orm";
 import type { PgColumn } from "drizzle-orm/pg-core";
 import { db } from "@gc-stats/db/client";
 import { gameTables, sharedPeople } from "@gc-stats/db";
-import { typoVariants, stripSpecialChars } from "@/lib/search-typo";
-import { specialCharFoldedIlike, specialCharPrefixRank } from "@/lib/db-search";
+import { searchTermWords, stripAccents, stripSpecialChars } from "@/lib/search-typo";
+import { specialCharFoldedIlike, specialCharPrefixRank, matchAllWords } from "@/lib/db-search";
 import { scoreMatch } from "@/lib/search";
 import { ghostScopeClause, type GhostScope } from "@/lib/ghost-visibility";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -92,15 +92,15 @@ export async function searchPeopleQuery(
   if (!q) return run(baseClauses.length ? and(...baseClauses) : undefined, handleColumn, 8);
 
   const numeric = /^\d+$/.test(q);
-  const variants = [...new Set(typoVariants(q.toLowerCase()).map(stripSpecialChars))].filter((v) => v.length > 0);
-  const clauses = variants.map((v) => specialCharFoldedIlike(handleColumn, v));
+  const words = matchAllWords(searchTermWords(q), (v) => [specialCharFoldedIlike(handleColumn, v)]);
+  const clauses = words ? [words] : [];
   if (numeric) {
     const n = Number(q);
     clauses.push(eq(idColumn, n));
     if (vlrColumn) clauses.push(eq(vlrColumn, n));
   }
   if (clauses.length === 0) return [];
-  const base = variants[0] ?? q.toLowerCase();
+  const base = stripSpecialChars(stripAccents(q.toLowerCase()));
 
   // Same matching and scoring as the public search, over a wider candidate pool re-ranked in memory.
   const rows = await run(and(or(...clauses), ...baseClauses), specialCharPrefixRank(handleColumn, base), 30);

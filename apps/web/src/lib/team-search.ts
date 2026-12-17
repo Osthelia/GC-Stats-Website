@@ -13,8 +13,8 @@
 import { and, eq, ne, or } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
-import { typoVariants } from "@/lib/search-typo";
-import { foldedIlike } from "@/lib/db-search";
+import { searchTermWords } from "@/lib/search-typo";
+import { specialCharFoldedIlike, matchAllWords } from "@/lib/db-search";
 import { ghostScopeClause, type GhostScope } from "@/lib/ghost-visibility";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -41,12 +41,14 @@ export async function searchTeamsQuery(game: GameSlug, query: string, excludeId?
   }
 
   const numeric = /^\d+$/.test(q);
-  const variants = typoVariants(q.toLowerCase());
-  const clauses = variants.flatMap((v) => [foldedIlike(teams.name, v), foldedIlike(teams.shortName, v)]);
+  const words = matchAllWords(searchTermWords(q), (v) => [specialCharFoldedIlike(teams.name, v), specialCharFoldedIlike(teams.shortName, v)]);
+  const clauses = words ? [words] : [];
   if (numeric) {
     const n = Number(q);
     clauses.push(eq(teams.id, n), eq(teams.vlrId, n));
   }
+
+  if (clauses.length === 0) return [];
 
   return db
     .select({ id: teams.id, name: teams.name, countryCode: teams.countryCode })
