@@ -9822,14 +9822,33 @@
         "noProduct": "Dieses Konto hat kein Produkt Infomaniak AI Tools.",
         "unreachable": "Der Anbieter ist nicht erreichbar. Versuche es später erneut.",
         "notFound": "Dieser Schlüssel existiert nicht mehr.",
-        "closed": "Der Data Explorer ist vorerst geschlossen."
+        "closed": "Der Data Explorer ist vorerst geschlossen.",
+        "urlRequired": "Gib die Basis URL ein.",
+        "urlTooLong": "Diese URL ist zu lang.",
+        "urlInvalid": "Gib eine gültige URL ohne Parameter ein.",
+        "urlNotHttps": "Die URL muss mit https:// beginnen.",
+        "urlCredentials": "Die URL darf weder Benutzernamen noch Passwort enthalten.",
+        "urlPrivate": "Diese Adresse ist nicht öffentlich.",
+        "modelRequired": "Gib einen Modellnamen ein.",
+        "modelFormat": "Ein Modellname darf keine Leerzeichen oder Akzentzeichen enthalten.",
+        "modelRefused": "Der Testaufruf ist fehlgeschlagen. Prüfe die URL, den Modellnamen und ob das Modell Tool Aufrufe unterstützt."
       },
       "orgRemaining": "{name}, verbleibende Fragen",
       "done": {
         "save": "Schlüssel gespeichert.",
         "activate": "Schlüssel wird nun verwendet.",
         "remove": "Schlüssel entfernt."
-      }
+      },
+      "customName": "Benutzerdefiniert (OpenAI kompatibel)",
+      "urlLabel": "Basis URL",
+      "urlHelp": "Die Adresse vor /chat/completions. Sie muss öffentlich sein und HTTPS verwenden: Ein Server auf deinem eigenen Computer ist nicht erreichbar. Beim Speichern wird ein kurzer Testaufruf gesendet, den dein Anbieter berechnet.",
+      "modelLabel": "Modell",
+      "loadModels": "Modelle laden",
+      "pickModel": "Modell wählen",
+      "searchModel": "Modell suchen",
+      "typeModel": "Modellnamen eingeben",
+      "backToList": "Zurück zur Liste",
+      "noModels": "Kein Modell gefunden."
     },
     "docs": {
       "title": "So funktioniert es",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "Öffne im Infomaniak Manager dein AI Tools Produkt, erstelle ein API Token mit dem Bereich AI und füge es in deinen Einstellungen ein.",
         "anthropic": "Öffne in der Anthropic Console die API Schlüssel, erstelle einen Schlüssel und füge ihn in deinen Einstellungen ein.",
-        "openai": "Öffne auf der Plattform von OpenAI die API Schlüssel, erstelle einen Schlüssel und füge ihn in deinen Einstellungen ein."
+        "openai": "Öffne auf der Plattform von OpenAI die API Schlüssel, erstelle einen Schlüssel und füge ihn in deinen Einstellungen ein.",
+        "custom": "Gib die Basis URL eines mit der OpenAI API kompatiblen Dienstes, deinen Schlüssel und ein Modell mit Tool Aufrufen ein."
       },
       "helpTitle": "Brauchst du Hilfe?",
       "helpText": "Melde uns eine falsche Antwort oder einen Fehler auf unserem Discord, zusammen mit der Referenz, die unter der Meldung angezeigt wird."

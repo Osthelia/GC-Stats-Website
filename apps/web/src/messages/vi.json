@@ -9822,14 +9822,33 @@
         "noProduct": "Tài khoản này không có sản phẩm Infomaniak AI Tools.",
         "unreachable": "Không thể kết nối đến nhà cung cấp. Hãy thử lại sau.",
         "notFound": "Khóa này không còn tồn tại.",
-        "closed": "Data Explorer hiện đang đóng."
+        "closed": "Data Explorer hiện đang đóng.",
+        "urlRequired": "Nhập URL gốc.",
+        "urlTooLong": "URL này quá dài.",
+        "urlInvalid": "Nhập URL hợp lệ, không có tham số.",
+        "urlNotHttps": "URL phải bắt đầu bằng https://.",
+        "urlCredentials": "URL không được chứa tên người dùng hoặc mật khẩu.",
+        "urlPrivate": "Địa chỉ này không công khai.",
+        "modelRequired": "Nhập tên mô hình.",
+        "modelFormat": "Tên mô hình không được có khoảng trắng hoặc chữ có dấu.",
+        "modelRefused": "Lệnh gọi thử thất bại. Kiểm tra URL, tên mô hình và khả năng gọi công cụ của mô hình."
       },
       "orgRemaining": "{name}, số câu hỏi còn lại",
       "done": {
         "save": "Đã lưu khóa.",
         "activate": "Khóa này đang được dùng.",
         "remove": "Đã xóa khóa."
-      }
+      },
+      "customName": "Tùy chỉnh (tương thích OpenAI)",
+      "urlLabel": "URL gốc",
+      "urlHelp": "Địa chỉ đứng trước /chat/completions. Phải công khai và dùng HTTPS: không thể truy cập máy chủ trên máy tính của bạn. Khi lưu, một lệnh gọi thử ngắn được gửi đi và nhà cung cấp sẽ tính phí.",
+      "modelLabel": "Mô hình",
+      "loadModels": "Tải danh sách mô hình",
+      "pickModel": "Chọn mô hình",
+      "searchModel": "Tìm mô hình",
+      "typeModel": "Nhập tên mô hình",
+      "backToList": "Quay lại danh sách",
+      "noModels": "Không tìm thấy mô hình."
     },
     "docs": {
       "title": "Cách hoạt động",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "Trong Infomaniak Manager, mở sản phẩm AI Tools của bạn, tạo token API có phạm vi AI rồi dán vào phần cài đặt.",
         "anthropic": "Trong Anthropic Console, mở mục khóa API, tạo một khóa rồi dán vào phần cài đặt.",
-        "openai": "Trên nền tảng OpenAI, mở mục khóa API, tạo một khóa rồi dán vào phần cài đặt."
+        "openai": "Trên nền tảng OpenAI, mở mục khóa API, tạo một khóa rồi dán vào phần cài đặt.",
+        "custom": "Nhập URL gốc của dịch vụ tương thích với API OpenAI, khóa của bạn và một mô hình hỗ trợ gọi công cụ."
       },
       "helpTitle": "Cần trợ giúp?",
       "helpText": "Hãy báo cho chúng tôi câu trả lời sai hoặc lỗi trên Discord, kèm mã tham chiếu hiển thị bên dưới thông báo."

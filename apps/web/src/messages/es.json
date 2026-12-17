@@ -9822,14 +9822,33 @@
         "noProduct": "Esta cuenta no tiene ningún producto Infomaniak AI Tools.",
         "unreachable": "No se ha podido contactar con el proveedor. Inténtalo de nuevo más tarde.",
         "notFound": "Esta clave ya no existe.",
-        "closed": "El Data Explorer está cerrado por ahora."
+        "closed": "El Data Explorer está cerrado por ahora.",
+        "urlRequired": "Introduce la URL base.",
+        "urlTooLong": "Esta URL es demasiado larga.",
+        "urlInvalid": "Introduce una URL válida, sin parámetros.",
+        "urlNotHttps": "La URL debe empezar por https://.",
+        "urlCredentials": "La URL no debe contener usuario ni contraseña.",
+        "urlPrivate": "Esta dirección no es pública.",
+        "modelRequired": "Introduce un nombre de modelo.",
+        "modelFormat": "Un nombre de modelo no puede tener espacios ni caracteres acentuados.",
+        "modelRefused": "La llamada de prueba falló. Comprueba la URL, el nombre del modelo y que el modelo admita llamadas a herramientas."
       },
       "orgRemaining": "{name}, preguntas restantes",
       "done": {
         "save": "Clave guardada.",
         "activate": "Clave en uso.",
         "remove": "Clave eliminada."
-      }
+      },
+      "customName": "Personalizado (compatible con OpenAI)",
+      "urlLabel": "URL base",
+      "urlHelp": "La dirección anterior a /chat/completions. Debe ser pública y usar HTTPS: no se puede acceder a un servidor en tu propio ordenador. Al guardar se envía una breve llamada de prueba que factura tu proveedor.",
+      "modelLabel": "Modelo",
+      "loadModels": "Cargar modelos",
+      "pickModel": "Elegir un modelo",
+      "searchModel": "Buscar un modelo",
+      "typeModel": "Escribir un nombre de modelo",
+      "backToList": "Volver a la lista",
+      "noModels": "No se encontró ningún modelo."
     },
     "docs": {
       "title": "Cómo funciona",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "En el Infomaniak Manager, abre tu producto AI Tools, crea un token API con el alcance AI y pégalo en tus ajustes.",
         "anthropic": "En la Anthropic Console, abre las claves API, crea una clave y pégala en tus ajustes.",
-        "openai": "En la plataforma de OpenAI, abre las claves API, crea una clave y pégala en tus ajustes."
+        "openai": "En la plataforma de OpenAI, abre las claves API, crea una clave y pégala en tus ajustes.",
+        "custom": "Introduce la URL base de un servicio compatible con la API de OpenAI, tu clave y un modelo que admita llamadas a herramientas."
       },
       "helpTitle": "¿Necesitas ayuda?",
       "helpText": "Avísanos de una respuesta incorrecta o de un error en nuestro Discord, con la referencia que aparece debajo del mensaje."

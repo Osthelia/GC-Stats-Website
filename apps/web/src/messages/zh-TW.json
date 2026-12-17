@@ -9822,14 +9822,33 @@
         "noProduct": "此帳號沒有 Infomaniak AI Tools 產品。",
         "unreachable": "無法連線至服務供應商，請稍後再試。",
         "notFound": "此金鑰已不存在。",
-        "closed": "Data Explorer 目前暫時關閉。"
+        "closed": "Data Explorer 目前暫時關閉。",
+        "urlRequired": "請輸入基礎 URL。",
+        "urlTooLong": "此 URL 過長。",
+        "urlInvalid": "請輸入不含參數的有效 URL。",
+        "urlNotHttps": "URL 必須以 https:// 開頭。",
+        "urlCredentials": "URL 不能包含使用者名稱或密碼。",
+        "urlPrivate": "此位址不是公開位址。",
+        "modelRequired": "請輸入模型名稱。",
+        "modelFormat": "模型名稱不能包含空格或帶重音的字元。",
+        "modelRefused": "測試呼叫失敗。請檢查 URL、模型名稱以及該模型是否支援工具呼叫。"
       },
       "orgRemaining": "{name} 剩餘提問",
       "done": {
         "save": "金鑰已儲存。",
         "activate": "現在使用此金鑰。",
         "remove": "金鑰已刪除。"
-      }
+      },
+      "customName": "自訂（相容 OpenAI）",
+      "urlLabel": "基礎 URL",
+      "urlHelp": "/chat/completions 之前的位址。必須是公開位址並使用 HTTPS：無法存取你自己電腦上的伺服器。儲存時會送出一次簡短的測試呼叫，費用由你的服務商收取。",
+      "modelLabel": "模型",
+      "loadModels": "載入模型",
+      "pickModel": "選擇模型",
+      "searchModel": "搜尋模型",
+      "typeModel": "輸入模型名稱",
+      "backToList": "返回清單",
+      "noModels": "找不到模型。"
     },
     "docs": {
       "title": "使用說明",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "在 Infomaniak Manager 中開啟你的 AI Tools 產品，建立具有 AI 權限範圍的 API 權杖，並貼到你的設定中。",
         "anthropic": "在 Anthropic Console 中開啟 API 金鑰頁面，建立金鑰並貼到你的設定中。",
-        "openai": "在 OpenAI 平台上開啟 API 金鑰頁面，建立金鑰並貼到你的設定中。"
+        "openai": "在 OpenAI 平台上開啟 API 金鑰頁面，建立金鑰並貼到你的設定中。",
+        "custom": "輸入相容 OpenAI API 的服務的基礎 URL、你的金鑰和支援工具呼叫的模型。"
       },
       "helpTitle": "需要幫助？",
       "helpText": "如遇錯誤回答或錯誤訊息，請在我們的 Discord 上回報，並附上訊息下方顯示的參考編號。"

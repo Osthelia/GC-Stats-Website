@@ -9822,14 +9822,33 @@
         "noProduct": "このアカウントにはInfomaniak AI Toolsの製品がありません。",
         "unreachable": "プロバイダーに接続できませんでした。後でもう一度お試しください。",
         "notFound": "このキーはもう存在しません。",
-        "closed": "Data Explorerは現在停止しています。"
+        "closed": "Data Explorerは現在停止しています。",
+        "urlRequired": "ベース URL を入力してください。",
+        "urlTooLong": "この URL は長すぎます。",
+        "urlInvalid": "パラメーターのない有効な URL を入力してください。",
+        "urlNotHttps": "URL は https:// で始める必要があります。",
+        "urlCredentials": "URL にユーザー名やパスワードを含めないでください。",
+        "urlPrivate": "このアドレスは公開されていません。",
+        "modelRequired": "モデル名を入力してください。",
+        "modelFormat": "モデル名に空白やアクセント付き文字は使えません。",
+        "modelRefused": "テスト呼び出しに失敗しました。URL、モデル名、モデルがツール呼び出しに対応していることを確認してください。"
       },
       "orgRemaining": "{name} の残り質問数",
       "done": {
         "save": "キーを保存しました。",
         "activate": "このキーを使用します。",
         "remove": "キーを削除しました。"
-      }
+      },
+      "customName": "カスタム（OpenAI 互換）",
+      "urlLabel": "ベース URL",
+      "urlHelp": "/chat/completions より前のアドレスです。公開されていて HTTPS を使う必要があります。自分のパソコン上のサーバーには接続できません。保存時に短いテスト呼び出しを送信し、その料金はプロバイダーから請求されます。",
+      "modelLabel": "モデル",
+      "loadModels": "モデルを読み込む",
+      "pickModel": "モデルを選択",
+      "searchModel": "モデルを検索",
+      "typeModel": "モデル名を入力",
+      "backToList": "一覧に戻る",
+      "noModels": "モデルが見つかりません。"
     },
     "docs": {
       "title": "仕組み",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "Infomaniak ManagerでAI Toolsの製品を開き、AIスコープを持つAPIトークンを作成して、設定に貼り付けてください。",
         "anthropic": "Anthropic ConsoleでAPIキーを開き、キーを作成して、設定に貼り付けてください。",
-        "openai": "OpenAIのプラットフォームでAPIキーを開き、キーを作成して、設定に貼り付けてください。"
+        "openai": "OpenAIのプラットフォームでAPIキーを開き、キーを作成して、設定に貼り付けてください。",
+        "custom": "OpenAI API 互換サービスのベース URL、キー、ツール呼び出しに対応したモデルを入力してください。"
       },
       "helpTitle": "お困りですか？",
       "helpText": "誤った回答やエラーは、メッセージの下に表示される参照番号を添えて、Discordでお知らせください。"

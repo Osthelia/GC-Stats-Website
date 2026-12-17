@@ -14,19 +14,33 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { dataExplorerApiKeys, dataExplorerOrgKeyBlocks, users } from "@gc-stats/db";
 import { decrypt, encrypt } from "@/lib/encryption";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { checkModelKey, MODEL_PROVIDERS, type ModelCredentials, type ModelProvider } from "./nl-providers";
+import { parseBaseUrl, parseModelName } from "./custom-endpoint";
+import { checkEndpoint, checkModelKey, listEndpointModels, MODEL_PROVIDERS, type ModelCredentials, type ModelProvider } from "./nl-providers";
+import type { EndpointError, ModelEndpoint } from "./types";
 
 const SALT = "gc-stats:data-explorer-key:v1";
 
 const MIN_KEY_LENGTH = 20;
+// Self hosted servers often use short tokens.
+const MIN_CUSTOM_KEY_LENGTH = 8;
 const MAX_KEY_LENGTH = 500;
 
 /** As seen the last time the provider was asked something with the key. */
 export type KeyStatus = "ok" | "rejected" | "exhausted";
-export type OwnKey = { provider: ModelProvider; active: boolean; linkedAt: string; status: KeyStatus };
+/** `endpoint` is only given to the owner of a custom key, never to the members of an organization. */
+export type OwnKey = { provider: ModelProvider; active: boolean; linkedAt: string; status: KeyStatus; endpoint?: ModelEndpoint };
 export type KeyOwner = { userId: string } | { organizationId: number };
+function readStored(keyEncrypted: string): Omit<ModelCredentials, "provider"> | null {
+  try {
+    return JSON.parse(decrypt(keyEncrypted, SALT)) as Omit<ModelCredentials, "provider">;
+  } catch {
+    // Unreadable after a change of AUTH_SECRET: it has to be linked again.
+    return null;
+  }
+}
+
 const keyStatus = (value: string | null): KeyStatus => (value === "rejected" || value === "exhausted" ? value : "ok");
-export type KeyCheckError = "email" | "required" | "format" | "rateLimited" | "rejected" | "noProduct" | "unreachable";
+export type KeyCheckError = "email" | "required" | "format" | "rateLimited" | "rejected" | "noProduct" | "unreachable" | EndpointError;
 
 const ownedBy = (owner: KeyOwner) =>
   "userId" in owner ? eq(dataExplorerApiKeys.userId, owner.userId) : eq(dataExplorerApiKeys.organizationId, owner.organizationId);
@@ -36,29 +50,66 @@ export async function hasAccountEmail(userId: string): Promise<boolean> {
   return Boolean(user?.email);
 }
 
-/** A submitted key, checked for shape and accepted by its provider. */
+function parseKey(key: unknown, minLength: number): { ok: true; apiKey: string } | { ok: false; error: "required" | "format" } {
+  const apiKey = typeof key === "string" ? key.trim() : "";
+  if (!apiKey) return { ok: false, error: "required" };
+  // Printable ASCII without spaces: anything else cannot travel in a header.
+  if (apiKey.length < minLength || apiKey.length > MAX_KEY_LENGTH || !/^[\x21-\x7e]+$/.test(apiKey)) return { ok: false, error: "format" };
+  return { ok: true, apiKey };
+}
+
+/** A submitted key, checked for shape and accepted by its provider. `endpoint` is only read for a custom one. */
 export async function checkSubmittedKey(
   userId: string,
   provider: ModelProvider,
   key: unknown,
+  endpoint?: unknown,
 ): Promise<{ ok: true; credentials: ModelCredentials } | { ok: false; error: KeyCheckError }> {
   // Critical alerts about the key (a leak for instance) are sent to this address.
   if (!(await hasAccountEmail(userId))) return { ok: false, error: "email" };
-  const apiKey = typeof key === "string" ? key.trim() : "";
-  if (!apiKey) return { ok: false, error: "required" };
-  // Printable ASCII without spaces: anything else cannot travel in a header.
-  if (apiKey.length < MIN_KEY_LENGTH || apiKey.length > MAX_KEY_LENGTH || !/^[\x21-\x7e]+$/.test(apiKey)) return { ok: false, error: "format" };
+  const submitted = (typeof endpoint === "object" && endpoint !== null ? endpoint : {}) as { baseUrl?: unknown; model?: unknown };
+  const base = provider === "custom" ? parseBaseUrl(submitted.baseUrl) : null;
+  if (base && !base.ok) return base;
+  const parsed = parseKey(key, provider === "custom" ? MIN_CUSTOM_KEY_LENGTH : MIN_KEY_LENGTH);
+  if (!parsed.ok) return parsed;
+  const model = provider === "custom" ? parseModelName(submitted.model) : null;
+  if (model && !model.ok) return model;
   if (!(await checkRateLimit(`data-explorer:key:${userId}`, 60 * 60_000, 10))) return { ok: false, error: "rateLimited" };
+
+  const { apiKey } = parsed;
+  if (provider === "custom") {
+    const credentials: ModelCredentials = { provider, apiKey, baseUrl: base!.baseUrl, model: model!.model };
+    const check = await checkEndpoint(credentials);
+    return check.ok ? { ok: true, credentials } : { ok: false, error: check.reason };
+  }
   const check = await checkModelKey(provider, apiKey);
   if (!check.ok) return { ok: false, error: check.reason };
   return { ok: true, credentials: { provider, apiKey, productId: check.productId } };
+}
+
+export type ModelListResult = { ok: true; models: string[] } | { ok: false; error: KeyCheckError };
+
+/** The model choices offered while a custom endpoint is being linked. Nothing is stored. */
+export async function listSubmittedModels(userId: string, baseUrl: unknown, key: unknown): Promise<ModelListResult> {
+  const base = parseBaseUrl(baseUrl);
+  if (!base.ok) return base;
+  const parsed = parseKey(key, MIN_CUSTOM_KEY_LENGTH);
+  if (!parsed.ok) return parsed;
+  if (!(await checkRateLimit(`data-explorer:models:${userId}`, 60 * 60_000, 20))) return { ok: false, error: "rateLimited" };
+  const list = await listEndpointModels(base.baseUrl, parsed.apiKey);
+  return list.ok ? list : { ok: false, error: list.reason };
 }
 
 export const isModelProvider = (value: unknown): value is ModelProvider => (MODEL_PROVIDERS as readonly unknown[]).includes(value);
 
 export async function listKeys(owner: KeyOwner): Promise<OwnKey[]> {
   const rows = await db.select().from(dataExplorerApiKeys).where(ownedBy(owner));
-  return rows.flatMap((row) => (isModelProvider(row.provider) ? [{ provider: row.provider, active: row.isActive, linkedAt: row.linkedAt.toISOString(), status: keyStatus(row.lastValidationStatus) }] : []));
+  return rows.flatMap((row) => {
+    if (!isModelProvider(row.provider)) return [];
+    const stored = row.provider === "custom" ? readStored(row.keyEncrypted) : null;
+    const endpoint = stored?.baseUrl && stored.model ? { baseUrl: stored.baseUrl, model: stored.model } : undefined;
+    return [{ provider: row.provider, active: row.isActive, linkedAt: row.linkedAt.toISOString(), status: keyStatus(row.lastValidationStatus), endpoint }];
+  });
 }
 
 /** The organization's keys this member was not forbidden to use. */
@@ -111,8 +162,9 @@ export async function unblockOrgKey(organizationId: number, provider: ModelProvi
 
 /** Stores a key already accepted by its provider. The first key linked becomes the preferred one. */
 export async function saveKey(owner: KeyOwner, credentials: ModelCredentials): Promise<void> {
-  // Infomaniak needs the account's product id on every call: it travels inside the encrypted value.
-  const keyEncrypted = encrypt(JSON.stringify({ apiKey: credentials.apiKey, productId: credentials.productId }), SALT);
+  // What a call needs besides the key (Infomaniak product id, custom endpoint) travels inside the encrypted value.
+  const { apiKey, productId, baseUrl, model } = credentials;
+  const keyEncrypted = encrypt(JSON.stringify({ apiKey, productId, baseUrl, model }), SALT);
   const checked = { keyEncrypted, lastValidatedAt: new Date(), lastValidationStatus: "ok" };
   await db.transaction(async (tx) => {
     const [active] = await tx
@@ -161,11 +213,6 @@ export async function getKey(owner: KeyOwner, provider: ModelProvider): Promise<
     .where(and(ownedBy(owner), eq(dataExplorerApiKeys.provider, provider)))
     .limit(1);
   if (!row) return null;
-  try {
-    const stored = JSON.parse(decrypt(row.keyEncrypted, SALT)) as { apiKey: string; productId?: string };
-    return { provider, apiKey: stored.apiKey, productId: stored.productId };
-  } catch {
-    // Unreadable after a change of AUTH_SECRET: it has to be linked again.
-    return null;
-  }
+  const stored = readStored(row.keyEncrypted);
+  return stored && { provider, ...stored };
 }

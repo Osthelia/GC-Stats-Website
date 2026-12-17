@@ -48,7 +48,7 @@ export default async function DataExplorerPage() {
       .sort((a, b) => Number(b.active) - Number(a.active))
       .map((k) => ({
         value: k.provider,
-        label: MODEL_PROVIDER_NAMES.find((p) => p.id === k.provider)?.name ?? k.provider,
+        label: k.provider === "custom" ? t("keys.customName") : (MODEL_PROVIDER_NAMES.find((p) => p.id === k.provider)?.name ?? k.provider),
         // Still selectable: it works again once topped up.
         status: k.status === "ok" ? status : t(`keys.status.${k.status}`),
         available,

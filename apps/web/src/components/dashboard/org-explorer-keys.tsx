@@ -14,12 +14,14 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { XIcon } from "lucide-react";
+import { InfoIcon, XIcon } from "lucide-react";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Combobox } from "@osthelia/dashboard-ui/components/combobox";
 import { Card, CardContent, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { AdminField } from "@/components/admin/admin-field";
 import { UserPicker } from "@/components/admin/user-picker";
@@ -30,6 +32,7 @@ import {
   activateOrgKey,
   allowOrgKey,
   forbidOrgKey,
+  listOrgCustomModels,
   removeOrgKey,
   saveOrgKey,
   searchOrgExplorerMembers,
@@ -38,7 +41,7 @@ import {
   type OrgKeyError,
   type OrgKeyResult,
 } from "@/lib/data-explorer/org-actions";
-import { MODEL_PROVIDER_NAMES } from "@/lib/data-explorer/types";
+import { keyErrorField, MODEL_PROVIDER_NAMES } from "@/lib/data-explorer/types";
 
 type Kind = "save" | "activate" | "remove";
 
@@ -142,7 +145,25 @@ function ProviderCard({
   const [error, setError] = useState<OrgKeyError | null>(null);
   const [busy, setBusy] = useState<Kind | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const [baseUrl, setBaseUrl] = useState(linked?.endpoint?.baseUrl ?? "");
+  const [model, setModel] = useState(linked?.endpoint?.model ?? "");
+  const [models, setModels] = useState<string[] | null>(null);
+  const [loadingModels, startLoading] = useTransition();
   const [pending, startTransition] = useTransition();
+  const custom = id === "custom";
+  const fieldError = (field: ReturnType<typeof keyErrorField>) => (error && keyErrorField(error) === field ? t(`errors.${error}`) : null);
+
+  function loadModels() {
+    startLoading(async () => {
+      try {
+        const response = await listOrgCustomModels(organizationId, baseUrl, key);
+        setModels(response.ok ? response.models : null);
+        setError(response.ok ? null : response.error);
+      } catch {
+        setError("failed");
+      }
+    });
+  }
 
   function run(kind: Kind, action: () => Promise<OrgKeyResult>) {
     setBusy(kind);
@@ -164,6 +185,8 @@ function ProviderCard({
 
   const spinner = (kind: Kind) => (pending && busy === kind ? <Spinner /> : null);
   const inputId = `org-explorer-key-${id}`;
+  // A saved model, or one typed by hand, stays selectable without a loaded list.
+  const modelOptions = (models ?? (model ? [model] : [])).map((value) => ({ value, label: value }));
 
   return (
     <Card className="gap-4">
@@ -174,6 +197,11 @@ function ProviderCard({
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
+        {linked?.endpoint && (
+          <p className="text-sm break-all text-muted-foreground">
+            {linked.endpoint.model} · {linked.endpoint.baseUrl}
+          </p>
+        )}
         {linked && linked.status !== "ok" && (
           <Badge variant="destructive" className="self-start whitespace-normal">
             {t(`status.${linked.status}`)}
@@ -183,24 +211,88 @@ function ProviderCard({
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            run("save", () => saveOrgKey(organizationId, id, key));
+            run("save", () => saveOrgKey(organizationId, id, key, custom ? { baseUrl, model } : undefined));
           }}
           className="flex flex-col gap-3"
         >
-          <AdminField label={t(linked ? "newKeyLabel" : "keyLabel")} htmlFor={inputId} required error={error ? t(`errors.${error}`) : null}>
+          {custom && (
+            <div className="flex items-start gap-2">
+              <div className="flex-1">
+                <AdminField label={t("urlLabel")} htmlFor={`${inputId}-url`} required error={fieldError("url")}>
+                  <Input
+                    id={`${inputId}-url`}
+                    type="url"
+                    value={baseUrl}
+                    placeholder="https://api.example.com/v1"
+                    autoComplete="off"
+                    spellCheck={false}
+                    aria-invalid={!!fieldError("url")}
+                    onChange={(event) => {
+                      setBaseUrl(event.target.value);
+                      setModels(null);
+                      setError(null);
+                    }}
+                  />
+                </AdminField>
+              </div>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger type="button" aria-label={t("urlHelp")} className="text-muted-foreground transition-colors hover:text-foreground active:scale-90">
+                    <InfoIcon className="size-4" />
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-xs">{t("urlHelp")}</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </div>
+          )}
+          <AdminField label={t(linked ? "newKeyLabel" : "keyLabel")} htmlFor={inputId} required error={fieldError("key")}>
             <Input
               id={inputId}
               type="password"
               value={key}
               autoComplete="off"
               spellCheck={false}
-              aria-invalid={!!error}
+              aria-invalid={!!fieldError("key")}
               onChange={(event) => {
                 setKey(event.target.value);
+                setModels(null);
                 setError(null);
               }}
             />
           </AdminField>
+          {custom && (
+            <>
+              <AdminField label={t("modelLabel")} htmlFor={`${inputId}-model`} required error={fieldError("model")}>
+                <Combobox
+                  id={`${inputId}-model`}
+                  options={modelOptions}
+                  value={model}
+                  onValueChange={(next) => {
+                    setModel(next);
+                    setError(null);
+                  }}
+                  labels={{
+                    placeholder: t("pickModel"),
+                    search: t("searchModel"),
+                    empty: t("noModels"),
+                    custom: t("typeModel"),
+                    customPlaceholder: t("modelLabel"),
+                    backToList: t("backToList"),
+                    idle: "",
+                    loading: "",
+                    openLink: "",
+                  }}
+                  searchable
+                  allowCustom
+                  invalid={!!fieldError("model")}
+                />
+              </AdminField>
+              <Button type="button" variant="outline" size="sm" className="self-start" disabled={pending || loadingModels} onClick={loadModels}>
+                {loadingModels && <Spinner />}
+                {t("loadModels")}
+              </Button>
+            </>
+          )}
           <div className="flex flex-wrap gap-2">
             <Button type="submit" size="sm" disabled={pending}>
               {spinner("save")}
@@ -238,10 +330,11 @@ function ProviderCard({
 }
 
 export function OrgExplorerKeys({ organizationId, keys, blocks }: { organizationId: number; keys: OwnKey[]; blocks: OrgKeyBlock[] }) {
+  const t = useTranslations("dataExplorer.keys");
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {MODEL_PROVIDER_NAMES.map(({ id, name }) => (
-        <ProviderCard key={id} organizationId={organizationId} id={id} name={name} linked={keys.find((k) => k.provider === id)} blocks={blocks.filter((b) => b.provider === id)} />
+        <ProviderCard key={id} organizationId={organizationId} id={id} name={id === "custom" ? t("customName") : name} linked={keys.find((k) => k.provider === id)} blocks={blocks.filter((b) => b.provider === id)} />
       ))}
     </div>
   );

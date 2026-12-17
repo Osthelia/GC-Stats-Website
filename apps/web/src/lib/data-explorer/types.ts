@@ -17,7 +17,18 @@ export const MODEL_PROVIDER_NAMES: { id: ModelProvider; name: string }[] = [
   { id: "infomaniak", name: "Infomaniak" },
   { id: "anthropic", name: "Anthropic" },
   { id: "openai", name: "OpenAI" },
+  // Shown translated (dataExplorer.keys.customName): it is not a brand.
+  { id: "custom", name: "Custom" },
 ];
+
+/** A custom OpenAI compatible endpoint. */
+export type ModelEndpoint = { baseUrl: string; model: string };
+export type EndpointError =
+  | "urlRequired" | "urlTooLong" | "urlInvalid" | "urlNotHttps" | "urlCredentials" | "urlPrivate"
+  | "modelRequired" | "modelFormat" | "modelRefused";
+
+/** The field of the key form an error belongs to. */
+export const keyErrorField = (error: string) => (error.startsWith("url") ? "url" : error.startsWith("model") ? "model" : "key");
 
 export const EXPLORER_VIEWS = ["player_stats", "map_results", "match_results", "team_rounds", "player_rounds", "kills", "damage", "vetos"] as const;
 export type ExplorerViewName = (typeof EXPLORER_VIEWS)[number];
@@ -169,7 +180,7 @@ export type QuestionFailure = ExplorerFailure | "quota" | "orgQuota" | "payer" |
 export type ExplorerPayer = number | "personal";
 
 /** What answers it for that payer: the questions included by GC Stats, or one of the payer's own keys. */
-export type ExplorerKeyChoice = "included" | "infomaniak" | "anthropic" | "openai";
+export type ExplorerKeyChoice = "included" | "infomaniak" | "anthropic" | "openai" | "custom";
 
 /** How a question was understood, shown with its result. */
 export type Interpretation = { view: ExplorerViewName; filters: ExplorerFilter[] };

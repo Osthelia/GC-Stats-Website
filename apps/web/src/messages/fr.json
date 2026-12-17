@@ -9822,14 +9822,33 @@
         "noProduct": "Ce compte n'a pas de produit Infomaniak AI Tools.",
         "unreachable": "Le fournisseur est injoignable. Réessayez plus tard.",
         "notFound": "Cette clé n'existe plus.",
-        "closed": "Le Data Explorer est fermé pour le moment."
+        "closed": "Le Data Explorer est fermé pour le moment.",
+        "urlRequired": "Saisissez l’URL de base.",
+        "urlTooLong": "Cette URL est trop longue.",
+        "urlInvalid": "Saisissez une URL valide, sans paramètres.",
+        "urlNotHttps": "L’URL doit commencer par https://.",
+        "urlCredentials": "L’URL ne doit contenir ni identifiant ni mot de passe.",
+        "urlPrivate": "Cette adresse n’est pas publique.",
+        "modelRequired": "Saisissez un nom de modèle.",
+        "modelFormat": "Un nom de modèle ne contient ni espaces ni caractères accentués.",
+        "modelRefused": "L’appel de test a échoué. Vérifiez l’URL, le nom du modèle et que le modèle gère les appels d’outils."
       },
       "orgRemaining": "{name}, questions restantes",
       "done": {
         "save": "Clé enregistrée.",
         "activate": "Clé désormais utilisée.",
         "remove": "Clé supprimée."
-      }
+      },
+      "customName": "Personnalisé (compatible OpenAI)",
+      "urlLabel": "URL de base",
+      "urlHelp": "L’adresse qui précède /chat/completions. Elle doit être publique et en HTTPS : un serveur sur votre propre ordinateur est inaccessible. L’enregistrement envoie un court appel de test facturé par votre fournisseur.",
+      "modelLabel": "Modèle",
+      "loadModels": "Charger les modèles",
+      "pickModel": "Choisir un modèle",
+      "searchModel": "Rechercher un modèle",
+      "typeModel": "Saisir un nom de modèle",
+      "backToList": "Retour à la liste",
+      "noModels": "Aucun modèle trouvé."
     },
     "docs": {
       "title": "Comment ça marche",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "Dans le Manager Infomaniak, ouvrez votre produit AI Tools, créez un token API avec la portée AI et collez le dans vos réglages.",
         "anthropic": "Dans la Console Anthropic, ouvrez les clés API, créez une clé et collez la dans vos réglages.",
-        "openai": "Sur la plateforme OpenAI, ouvrez les clés API, créez une clé et collez la dans vos réglages."
+        "openai": "Sur la plateforme OpenAI, ouvrez les clés API, créez une clé et collez la dans vos réglages.",
+        "custom": "Saisissez l’URL de base d’un service compatible avec l’API OpenAI, votre clé et un modèle qui gère les appels d’outils."
       },
       "helpTitle": "Besoin d'aide ?",
       "helpText": "Signalez nous une mauvaise réponse ou une erreur sur notre Discord, avec la référence affichée sous le message."

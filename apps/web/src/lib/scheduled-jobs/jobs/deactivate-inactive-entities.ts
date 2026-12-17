@@ -2,8 +2,10 @@
  * GC-Stats - deactivate-inactive-entities
  *
  * Scheduled job: flags players and teams as inactive once their last
- * completed match is older than a year. A person must also have no team or
- * organization entry and no production credit within that year.
+ * completed match is older than a year. A person must also have no staff
+ * role on a team, no organization entry and no production credit within that
+ * year. A player roster entry only protects someone who never played a match.
+ * Reactivation happens in the database when a match completes (migration 0112).
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -72,6 +74,7 @@ async function deactivateInactiveEntitiesForGame(game: GameSlug): Promise<string
         sql`not exists (
           select 1 from ${gameTables(game).rosterMemberships} rm
           where rm.person_id = ${personProfiles.personId} and rm.period && daterange(${cutoffDate}::date, null)
+            and (rm.role not in ('player', 'player-igl', 'sub') or not exists (${personMatches}))
         )`,
         sql`not exists (
           select 1 from ${gameTables(game).organizationMemberships} om

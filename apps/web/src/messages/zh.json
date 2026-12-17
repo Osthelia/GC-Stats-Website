@@ -9822,14 +9822,33 @@
         "noProduct": "此账号没有 Infomaniak AI Tools 产品。",
         "unreachable": "无法连接服务商，请稍后再试。",
         "notFound": "此密钥已不存在。",
-        "closed": "Data Explorer 目前暂时关闭。"
+        "closed": "Data Explorer 目前暂时关闭。",
+        "urlRequired": "请输入基础 URL。",
+        "urlTooLong": "此 URL 过长。",
+        "urlInvalid": "请输入不带参数的有效 URL。",
+        "urlNotHttps": "URL 必须以 https:// 开头。",
+        "urlCredentials": "URL 不能包含用户名或密码。",
+        "urlPrivate": "此地址不是公开地址。",
+        "modelRequired": "请输入模型名称。",
+        "modelFormat": "模型名称不能包含空格或带重音的字符。",
+        "modelRefused": "测试调用失败。请检查 URL、模型名称以及该模型是否支持工具调用。"
       },
       "orgRemaining": "{name} 剩余提问",
       "done": {
         "save": "密钥已保存。",
         "activate": "现在使用此密钥。",
         "remove": "密钥已删除。"
-      }
+      },
+      "customName": "自定义（兼容 OpenAI）",
+      "urlLabel": "基础 URL",
+      "urlHelp": "/chat/completions 之前的地址。必须是公开地址并使用 HTTPS：无法访问你自己电脑上的服务器。保存时会发送一次简短的测试调用，费用由你的服务商收取。",
+      "modelLabel": "模型",
+      "loadModels": "加载模型",
+      "pickModel": "选择模型",
+      "searchModel": "搜索模型",
+      "typeModel": "输入模型名称",
+      "backToList": "返回列表",
+      "noModels": "未找到模型。"
     },
     "docs": {
       "title": "使用说明",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "在 Infomaniak Manager 中打开你的 AI Tools 产品，创建一个具有 AI 权限范围的 API 令牌，并粘贴到你的设置中。",
         "anthropic": "在 Anthropic Console 中打开 API 密钥页面，创建密钥并粘贴到你的设置中。",
-        "openai": "在 OpenAI 平台上打开 API 密钥页面，创建密钥并粘贴到你的设置中。"
+        "openai": "在 OpenAI 平台上打开 API 密钥页面，创建密钥并粘贴到你的设置中。",
+        "custom": "输入兼容 OpenAI API 的服务的基础 URL、你的密钥和支持工具调用的模型。"
       },
       "helpTitle": "需要帮助？",
       "helpText": "如遇错误回答或报错，请在我们的 Discord 上反馈，并附上消息下方显示的参考编号。"

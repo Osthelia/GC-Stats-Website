@@ -90,6 +90,10 @@ export default async function DataExplorerHelpPage() {
               <dd>{t(`docs.providers.${id}`)}</dd>
             </div>
           ))}
+          <div>
+            <dt className="font-semibold text-neutral-200">{t("keys.customName")}</dt>
+            <dd>{t("docs.providers.custom")}</dd>
+          </div>
         </dl>
         <Link
           href="/settings/data-explorer"

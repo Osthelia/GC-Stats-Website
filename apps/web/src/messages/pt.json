@@ -9822,14 +9822,33 @@
         "noProduct": "Esta conta não tem um produto Infomaniak AI Tools.",
         "unreachable": "Não foi possível acessar o provedor. Tente novamente mais tarde.",
         "notFound": "Esta chave não existe mais.",
-        "closed": "O Data Explorer está fechado por enquanto."
+        "closed": "O Data Explorer está fechado por enquanto.",
+        "urlRequired": "Introduza o URL base.",
+        "urlTooLong": "Este URL é demasiado longo.",
+        "urlInvalid": "Introduza um URL válido, sem parâmetros.",
+        "urlNotHttps": "O URL deve começar por https://.",
+        "urlCredentials": "O URL não deve conter utilizador nem palavra passe.",
+        "urlPrivate": "Este endereço não é público.",
+        "modelRequired": "Introduza o nome de um modelo.",
+        "modelFormat": "O nome de um modelo não pode ter espaços nem letras acentuadas.",
+        "modelRefused": "A chamada de teste falhou. Verifique o URL, o nome do modelo e se o modelo suporta chamadas de ferramentas."
       },
       "orgRemaining": "{name}, perguntas restantes",
       "done": {
         "save": "Chave salva.",
         "activate": "Chave em uso.",
         "remove": "Chave removida."
-      }
+      },
+      "customName": "Personalizado (compatível com OpenAI)",
+      "urlLabel": "URL base",
+      "urlHelp": "O endereço antes de /chat/completions. Deve ser público e usar HTTPS: um servidor no seu próprio computador não é acessível. Ao guardar é enviada uma breve chamada de teste cobrada pelo seu fornecedor.",
+      "modelLabel": "Modelo",
+      "loadModels": "Carregar modelos",
+      "pickModel": "Escolher um modelo",
+      "searchModel": "Procurar um modelo",
+      "typeModel": "Escrever o nome de um modelo",
+      "backToList": "Voltar à lista",
+      "noModels": "Nenhum modelo encontrado."
     },
     "docs": {
       "title": "Como funciona",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "No Infomaniak Manager, abra seu produto AI Tools, crie um token de API com o escopo AI e cole nas suas configurações.",
         "anthropic": "No Anthropic Console, abra as chaves de API, crie uma chave e cole nas suas configurações.",
-        "openai": "Na plataforma da OpenAI, abra as chaves de API, crie uma chave e cole nas suas configurações."
+        "openai": "Na plataforma da OpenAI, abra as chaves de API, crie uma chave e cole nas suas configurações.",
+        "custom": "Introduza o URL base de um serviço compatível com a API da OpenAI, a sua chave e um modelo que suporte chamadas de ferramentas."
       },
       "helpTitle": "Precisa de ajuda?",
       "helpText": "Avise sobre uma resposta errada ou um erro no nosso Discord, com a referência exibida abaixo da mensagem."

@@ -9822,14 +9822,33 @@
         "noProduct": "Akun ini tidak memiliki produk Infomaniak AI Tools.",
         "unreachable": "Penyedia tidak dapat dihubungi. Coba lagi nanti.",
         "notFound": "Kunci ini sudah tidak ada.",
-        "closed": "Data Explorer ditutup untuk saat ini."
+        "closed": "Data Explorer ditutup untuk saat ini.",
+        "urlRequired": "Masukkan URL dasar.",
+        "urlTooLong": "URL ini terlalu panjang.",
+        "urlInvalid": "Masukkan URL yang valid tanpa parameter.",
+        "urlNotHttps": "URL harus diawali https://.",
+        "urlCredentials": "URL tidak boleh berisi nama pengguna atau kata sandi.",
+        "urlPrivate": "Alamat ini tidak publik.",
+        "modelRequired": "Masukkan nama model.",
+        "modelFormat": "Nama model tidak boleh berisi spasi atau huruf beraksen.",
+        "modelRefused": "Panggilan uji gagal. Periksa URL, nama model, dan dukungan pemanggilan alat pada model."
       },
       "orgRemaining": "{name}, sisa pertanyaan",
       "done": {
         "save": "Kunci disimpan.",
         "activate": "Kunci kini digunakan.",
         "remove": "Kunci dihapus."
-      }
+      },
+      "customName": "Kustom (kompatibel dengan OpenAI)",
+      "urlLabel": "URL dasar",
+      "urlHelp": "Alamat sebelum /chat/completions. Harus publik dan memakai HTTPS: server di komputer Anda sendiri tidak dapat dijangkau. Saat disimpan, panggilan uji singkat dikirim dan ditagih oleh penyedia Anda.",
+      "modelLabel": "Model",
+      "loadModels": "Muat model",
+      "pickModel": "Pilih model",
+      "searchModel": "Cari model",
+      "typeModel": "Ketik nama model",
+      "backToList": "Kembali ke daftar",
+      "noModels": "Tidak ada model."
     },
     "docs": {
       "title": "Cara kerjanya",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "Di Infomaniak Manager, buka produk AI Tools milikmu, buat token API dengan cakupan AI, lalu tempelkan di pengaturanmu.",
         "anthropic": "Di Anthropic Console, buka kunci API, buat kunci, lalu tempelkan di pengaturanmu.",
-        "openai": "Di platform OpenAI, buka kunci API, buat kunci, lalu tempelkan di pengaturanmu."
+        "openai": "Di platform OpenAI, buka kunci API, buat kunci, lalu tempelkan di pengaturanmu.",
+        "custom": "Masukkan URL dasar layanan yang kompatibel dengan API OpenAI, kunci Anda, dan model yang mendukung pemanggilan alat."
       },
       "helpTitle": "Butuh bantuan?",
       "helpText": "Beri tahu kami jawaban yang salah atau galat di Discord kami, sertakan referensi yang ditampilkan di bawah pesan."

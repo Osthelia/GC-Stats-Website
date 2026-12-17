@@ -9822,14 +9822,33 @@
         "noProduct": "To konto nie ma produktu Infomaniak AI Tools.",
         "unreachable": "Nie udało się połączyć z dostawcą. Spróbuj ponownie później.",
         "notFound": "Ten klucz już nie istnieje.",
-        "closed": "Data Explorer jest na razie zamknięty."
+        "closed": "Data Explorer jest na razie zamknięty.",
+        "urlRequired": "Podaj bazowy adres URL.",
+        "urlTooLong": "Ten adres URL jest za długi.",
+        "urlInvalid": "Podaj poprawny adres URL bez parametrów.",
+        "urlNotHttps": "Adres URL musi zaczynać się od https://.",
+        "urlCredentials": "Adres URL nie może zawierać nazwy użytkownika ani hasła.",
+        "urlPrivate": "Ten adres nie jest publiczny.",
+        "modelRequired": "Podaj nazwę modelu.",
+        "modelFormat": "Nazwa modelu nie może zawierać spacji ani liter ze znakami diakrytycznymi.",
+        "modelRefused": "Wywołanie testowe nie powiodło się. Sprawdź adres URL, nazwę modelu i obsługę wywołań narzędzi."
       },
       "orgRemaining": "{name}, pozostałe pytania",
       "done": {
         "save": "Klucz zapisany.",
         "activate": "Klucz jest teraz używany.",
         "remove": "Klucz usunięty."
-      }
+      },
+      "customName": "Własny (zgodny z OpenAI)",
+      "urlLabel": "Bazowy adres URL",
+      "urlHelp": "Adres przed /chat/completions. Musi być publiczny i używać HTTPS: serwer na Twoim komputerze jest nieosiągalny. Zapisanie wysyła krótkie wywołanie testowe, za które płacisz dostawcy.",
+      "modelLabel": "Model",
+      "loadModels": "Wczytaj modele",
+      "pickModel": "Wybierz model",
+      "searchModel": "Szukaj modelu",
+      "typeModel": "Wpisz nazwę modelu",
+      "backToList": "Wróć do listy",
+      "noModels": "Nie znaleziono modelu."
     },
     "docs": {
       "title": "Jak to działa",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "W Infomaniak Manager otwórz swój produkt AI Tools, utwórz token API z zakresem AI i wklej go w ustawieniach.",
         "anthropic": "W Anthropic Console otwórz klucze API, utwórz klucz i wklej go w ustawieniach.",
-        "openai": "Na platformie OpenAI otwórz klucze API, utwórz klucz i wklej go w ustawieniach."
+        "openai": "Na platformie OpenAI otwórz klucze API, utwórz klucz i wklej go w ustawieniach.",
+        "custom": "Podaj bazowy adres URL usługi zgodnej z API OpenAI, swój klucz i model obsługujący wywołania narzędzi."
       },
       "helpTitle": "Potrzebujesz pomocy?",
       "helpText": "Zgłoś nam błędną odpowiedź lub błąd na naszym Discordzie, podając numer referencyjny widoczny pod komunikatem."

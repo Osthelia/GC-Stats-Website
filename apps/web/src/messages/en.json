@@ -9822,14 +9822,33 @@
         "noProduct": "This account has no Infomaniak AI Tools product.",
         "unreachable": "The provider could not be reached. Try again later.",
         "notFound": "This key no longer exists.",
-        "closed": "The Data Explorer is closed for now."
+        "closed": "The Data Explorer is closed for now.",
+        "urlRequired": "Enter the base URL.",
+        "urlTooLong": "This URL is too long.",
+        "urlInvalid": "Enter a valid URL, without parameters.",
+        "urlNotHttps": "The URL must start with https://.",
+        "urlCredentials": "The URL must not contain a username or a password.",
+        "urlPrivate": "This address is not public.",
+        "modelRequired": "Enter a model name.",
+        "modelFormat": "A model name cannot contain spaces or accented characters.",
+        "modelRefused": "The test call failed. Check the URL, the model name and that the model supports tool calls."
       },
       "orgRemaining": "{name}, questions left",
       "done": {
         "save": "Key saved.",
         "activate": "Key now in use.",
         "remove": "Key removed."
-      }
+      },
+      "customName": "Custom (OpenAI compatible)",
+      "urlLabel": "Base URL",
+      "urlHelp": "The address before /chat/completions. It must be public and use HTTPS: a server on your own computer cannot be reached. Saving sends a short test call billed by your provider.",
+      "modelLabel": "Model",
+      "loadModels": "Load models",
+      "pickModel": "Choose a model",
+      "searchModel": "Search a model",
+      "typeModel": "Type a model name",
+      "backToList": "Back to the list",
+      "noModels": "No model found."
     },
     "docs": {
       "title": "How it works",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "In the Infomaniak Manager, open your AI Tools product, create an API token with the AI scope and paste it in your settings.",
         "anthropic": "In the Anthropic Console, open API keys, create a key and paste it in your settings.",
-        "openai": "On the OpenAI platform, open API keys, create a key and paste it in your settings."
+        "openai": "On the OpenAI platform, open API keys, create a key and paste it in your settings.",
+        "custom": "Enter the base URL of a service compatible with the OpenAI API, your key and a model that supports tool calls."
       },
       "helpTitle": "Need help?",
       "helpText": "Tell us about a wrong answer or an error on our Discord, with the reference shown under the message."

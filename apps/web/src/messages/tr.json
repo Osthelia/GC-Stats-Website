@@ -9822,14 +9822,33 @@
         "noProduct": "Bu hesapta Infomaniak AI Tools ürünü yok.",
         "unreachable": "Sağlayıcıya ulaşılamadı. Daha sonra tekrar dene.",
         "notFound": "Bu anahtar artık mevcut değil.",
-        "closed": "Data Explorer şimdilik kapalı."
+        "closed": "Data Explorer şimdilik kapalı.",
+        "urlRequired": "Temel URL’yi girin.",
+        "urlTooLong": "Bu URL çok uzun.",
+        "urlInvalid": "Parametresiz geçerli bir URL girin.",
+        "urlNotHttps": "URL https:// ile başlamalı.",
+        "urlCredentials": "URL kullanıcı adı veya parola içermemeli.",
+        "urlPrivate": "Bu adres herkese açık değil.",
+        "modelRequired": "Bir model adı girin.",
+        "modelFormat": "Model adında boşluk veya aksanlı harf olamaz.",
+        "modelRefused": "Test çağrısı başarısız. URL’yi, model adını ve modelin araç çağrılarını desteklediğini kontrol edin."
       },
       "orgRemaining": "{name}, kalan sorular",
       "done": {
         "save": "Anahtar kaydedildi.",
         "activate": "Anahtar artık kullanımda.",
         "remove": "Anahtar kaldırıldı."
-      }
+      },
+      "customName": "Özel (OpenAI uyumlu)",
+      "urlLabel": "Temel URL",
+      "urlHelp": "/chat/completions öncesindeki adres. Herkese açık olmalı ve HTTPS kullanmalı: kendi bilgisayarınızdaki bir sunucuya erişilemez. Kaydederken sağlayıcınızın ücretlendirdiği kısa bir test çağrısı gönderilir.",
+      "modelLabel": "Model",
+      "loadModels": "Modelleri yükle",
+      "pickModel": "Model seç",
+      "searchModel": "Model ara",
+      "typeModel": "Model adı yaz",
+      "backToList": "Listeye dön",
+      "noModels": "Model bulunamadı."
     },
     "docs": {
       "title": "Nasıl çalışır",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "Infomaniak Manager içinde AI Tools ürününü aç, AI kapsamına sahip bir API jetonu oluştur ve ayarlarına yapıştır.",
         "anthropic": "Anthropic Console içinde API anahtarları bölümünü aç, bir anahtar oluştur ve ayarlarına yapıştır.",
-        "openai": "OpenAI platformunda API anahtarları bölümünü aç, bir anahtar oluştur ve ayarlarına yapıştır."
+        "openai": "OpenAI platformunda API anahtarları bölümünü aç, bir anahtar oluştur ve ayarlarına yapıştır.",
+        "custom": "OpenAI API uyumlu bir hizmetin temel URL’sini, anahtarınızı ve araç çağrılarını destekleyen bir model girin."
       },
       "helpTitle": "Yardıma mı ihtiyacın var?",
       "helpText": "Yanlış bir yanıtı veya hatayı, mesajın altında gösterilen referansla birlikte Discord sunucumuzda bize bildir."

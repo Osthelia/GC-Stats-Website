@@ -19,7 +19,7 @@ import { logActivity } from "@/lib/activity-log";
 import { requireDashboardOrgOwnerActor } from "@/lib/dashboard-rbac";
 import { foldedIlike } from "@/lib/db-search";
 import type { UserPickerResult } from "@/lib/user-search";
-import { activateKey, blockOrgKey, checkSubmittedKey, deleteKey, isModelProvider, saveKey, unblockOrgKey, type KeyCheckError } from "./keys";
+import { activateKey, blockOrgKey, checkSubmittedKey, deleteKey, isModelProvider, listSubmittedModels, saveKey, unblockOrgKey, type KeyCheckError, type ModelListResult } from "./keys";
 import type { ModelProvider } from "./nl-providers";
 import { parseLimits, type LimitErrors } from "./org-rules";
 
@@ -61,14 +61,25 @@ async function keyAction(
   }
 }
 
-export async function saveOrgKey(organizationId: number, provider: unknown, key: unknown): Promise<OrgKeyResult> {
+export async function saveOrgKey(organizationId: number, provider: unknown, key: unknown, endpoint?: unknown): Promise<OrgKeyResult> {
   return keyAction(organizationId, provider, async (userId, name) => {
-    const checked = await checkSubmittedKey(userId, name, key);
+    const checked = await checkSubmittedKey(userId, name, key, endpoint);
     if (!checked.ok) return checked;
     await saveKey({ organizationId }, checked.credentials);
     await log(organizationId, userId, `Linked a Data Explorer ${name} key to organization #${organizationId}`);
     return { ok: true };
   });
+}
+
+export async function listOrgCustomModels(organizationId: number, baseUrl: unknown, key: unknown): Promise<ModelListResult | { ok: false; error: OrgKeyError }> {
+  const { userId, enabled } = await requireManager(organizationId);
+  if (!enabled) return { ok: false, error: "notEnabled" };
+  try {
+    return await listSubmittedModels(userId, baseUrl, key);
+  } catch (error) {
+    console.error("[data-explorer] organization model list failed: %o", error);
+    return { ok: false, error: "failed" };
+  }
 }
 
 export async function activateOrgKey(organizationId: number, provider: unknown): Promise<OrgKeyResult> {

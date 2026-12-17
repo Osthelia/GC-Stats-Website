@@ -9822,14 +9822,33 @@
         "noProduct": "Walang produktong Infomaniak AI Tools ang account na ito.",
         "unreachable": "Hindi makontak ang provider. Subukang muli mamaya.",
         "notFound": "Wala na ang key na ito.",
-        "closed": "Sarado muna ang Data Explorer sa ngayon."
+        "closed": "Sarado muna ang Data Explorer sa ngayon.",
+        "urlRequired": "Ilagay ang base URL.",
+        "urlTooLong": "Masyadong mahaba ang URL na ito.",
+        "urlInvalid": "Maglagay ng wastong URL na walang parameter.",
+        "urlNotHttps": "Dapat magsimula ang URL sa https://.",
+        "urlCredentials": "Hindi dapat maglaman ang URL ng username o password.",
+        "urlPrivate": "Hindi pampubliko ang address na ito.",
+        "modelRequired": "Maglagay ng pangalan ng modelo.",
+        "modelFormat": "Hindi maaaring may espasyo o titik na may tuldik ang pangalan ng modelo.",
+        "modelRefused": "Nabigo ang test call. Suriin ang URL, pangalan ng modelo at kung sinusuportahan ng modelo ang tool calls."
       },
       "orgRemaining": "{name}, natitirang tanong",
       "done": {
         "save": "Na-save ang key.",
         "activate": "Ginagamit na ang key.",
         "remove": "Inalis ang key."
-      }
+      },
+      "customName": "Custom (compatible sa OpenAI)",
+      "urlLabel": "Base URL",
+      "urlHelp": "Ang address bago ang /chat/completions. Dapat itong pampubliko at gumagamit ng HTTPS: hindi maaabot ang server sa sarili mong computer. Sa pag save, magpapadala ng maikling test call na sisingilin ng iyong provider.",
+      "modelLabel": "Modelo",
+      "loadModels": "I load ang mga modelo",
+      "pickModel": "Pumili ng modelo",
+      "searchModel": "Maghanap ng modelo",
+      "typeModel": "I type ang pangalan ng modelo",
+      "backToList": "Bumalik sa listahan",
+      "noModels": "Walang nahanap na modelo."
     },
     "docs": {
       "title": "Paano ito gumagana",
@@ -9860,7 +9879,8 @@
       "providers": {
         "infomaniak": "Sa Infomaniak Manager, buksan ang AI Tools product mo, gumawa ng API token na may AI scope at idikit ito sa settings mo.",
         "anthropic": "Sa Anthropic Console, buksan ang API keys, gumawa ng key at idikit ito sa settings mo.",
-        "openai": "Sa platform ng OpenAI, buksan ang API keys, gumawa ng key at idikit ito sa settings mo."
+        "openai": "Sa platform ng OpenAI, buksan ang API keys, gumawa ng key at idikit ito sa settings mo.",
+        "custom": "Ilagay ang base URL ng serbisyong compatible sa OpenAI API, ang iyong key at modelong may suporta sa tool calls."
       },
       "helpTitle": "Kailangan ng tulong?",
       "helpText": "Sabihin sa amin sa aming Discord ang maling sagot o error, kasama ang reference na nakikita sa ilalim ng mensahe."

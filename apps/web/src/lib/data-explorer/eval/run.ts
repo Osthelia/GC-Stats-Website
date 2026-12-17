@@ -64,7 +64,7 @@ function mistakes(query: ExplorerQuery | null, expected: Expected): string[] {
 }
 
 function credentialsFor(provider: ModelProvider): ModelCredentials {
-  const apiKey = { infomaniak: process.env.GCS_INFOMANIAK_API_KEY, anthropic: process.env.CLAUDE_KEY, openai: undefined }[provider];
+  const apiKey = { infomaniak: process.env.GCS_INFOMANIAK_API_KEY, anthropic: process.env.CLAUDE_KEY, openai: undefined, custom: undefined }[provider];
   if (!apiKey) throw new Error(`No key to evaluate the provider "${provider}"`);
   return { provider, apiKey, productId: process.env.GCS_INFOMANIAK_PRODUCT_ID };
 }

@@ -13,20 +13,21 @@
 import { revalidatePath } from "next/cache";
 import { getCurrentUserId } from "@/lib/session";
 import { getExplorerAccess } from "./access";
-import { activateKey, checkSubmittedKey, deleteKey, isModelProvider, saveKey } from "./keys";
+import { activateKey, checkSubmittedKey, deleteKey, isModelProvider, listSubmittedModels, saveKey, type KeyCheckError, type ModelListResult } from "./keys";
+import type { ModelProvider } from "./nl-providers";
 
 export type KeyActionError =
-  | "signedOut" | "notEnabled" | "sanctioned" | "closed" | "rateLimited" | "failed"
-  | "provider" | "email" | "required" | "format" | "rejected" | "noProduct" | "unreachable" | "notFound";
+  | "signedOut" | "notEnabled" | "sanctioned" | "closed" | "failed" | "provider" | "notFound"
+  | KeyCheckError;
 export type KeyActionResult = { ok: true } | { ok: false; error: KeyActionError };
 
-async function run(provider: unknown, action: (userId: string, provider: "infomaniak" | "anthropic" | "openai") => Promise<KeyActionResult>): Promise<KeyActionResult> {
+async function run(provider: unknown, action: (userId: string, provider: ModelProvider) => Promise<KeyActionResult>): Promise<KeyActionResult> {
   const access = await getExplorerAccess();
   if (!access.ok) return { ok: false, error: access.reason };
   return runAs(access.userId, provider, action);
 }
 
-async function runAs(userId: string | null, provider: unknown, action: (userId: string, provider: "infomaniak" | "anthropic" | "openai") => Promise<KeyActionResult>): Promise<KeyActionResult> {
+async function runAs(userId: string | null, provider: unknown, action: (userId: string, provider: ModelProvider) => Promise<KeyActionResult>): Promise<KeyActionResult> {
   if (!userId) return { ok: false, error: "signedOut" };
   if (!isModelProvider(provider)) return { ok: false, error: "provider" };
   try {
@@ -39,13 +40,25 @@ async function runAs(userId: string | null, provider: unknown, action: (userId: 
   }
 }
 
-export async function saveModelKey(provider: unknown, key: unknown): Promise<KeyActionResult> {
+export async function saveModelKey(provider: unknown, key: unknown, endpoint?: unknown): Promise<KeyActionResult> {
   return run(provider, async (userId, name) => {
-    const checked = await checkSubmittedKey(userId, name, key);
+    const checked = await checkSubmittedKey(userId, name, key, endpoint);
     if (!checked.ok) return checked;
     await saveKey({ userId }, checked.credentials);
     return { ok: true };
   });
+}
+
+export async function listCustomModels(baseUrl: unknown, key: unknown): Promise<ModelListResult | { ok: false; error: KeyActionError }> {
+  const access = await getExplorerAccess();
+  if (!access.ok) return { ok: false, error: access.reason };
+  if (!access.userId) return { ok: false, error: "signedOut" };
+  try {
+    return await listSubmittedModels(access.userId, baseUrl, key);
+  } catch (error) {
+    console.error("[data-explorer] model list failed: %o", error);
+    return { ok: false, error: "failed" };
+  }
 }
 
 export async function activateModelKey(provider: unknown): Promise<KeyActionResult> {
