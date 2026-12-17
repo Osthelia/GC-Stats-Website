@@ -21,7 +21,20 @@ describe("periodStart", () => {
 
 describe("remainingFor", () => {
   it("applies every limit of a rule", () => {
-    expect(remainingFor([[{ unit: "requests", period: "day", value: 10 }, { unit: "requests", period: "week", value: 8 }]], "platform", usage, 100, now)).toBe(2);
+    expect(
+      remainingFor(
+        [
+          [
+            { unit: "requests", period: "day", value: 10 },
+            { unit: "requests", period: "week", value: 8 },
+          ],
+        ],
+        "platform",
+        usage,
+        100,
+        now,
+      ),
+    ).toBe(2);
   });
   it("keeps the most generous rule", () => {
     const rules = [[{ unit: "requests" as const, period: "day" as const, value: 3 }], [{ unit: "requests" as const, period: "day" as const, value: 7 }]];
@@ -62,7 +75,12 @@ describe("matchingRules", () => {
 
 describe("parseLimits", () => {
   it("accepts limits of different periods", () => {
-    expect(parseLimits([{ unit: "requests", period: "day", value: 5 }, { unit: "percent", period: "month", value: 20 }]).ok).toBe(true);
+    expect(
+      parseLimits([
+        { unit: "requests", period: "day", value: 5 },
+        { unit: "percent", period: "month", value: 20 },
+      ]).ok,
+    ).toBe(true);
   });
   it("points at the faulty limit", () => {
     const result = parseLimits([

@@ -14,7 +14,22 @@
  */
 
 // Letters Unicode does not split into a base letter and an accent.
-const SPECIAL_LETTERS: Record<string, string> = { ł: "l", Ł: "L", đ: "d", Đ: "D", ø: "o", Ø: "O", ð: "d", ı: "i", æ: "ae", Æ: "AE", œ: "oe", Œ: "OE", ß: "ss", þ: "th" };
+const SPECIAL_LETTERS: Record<string, string> = {
+  ł: "l",
+  Ł: "L",
+  đ: "d",
+  Đ: "D",
+  ø: "o",
+  Ø: "O",
+  ð: "d",
+  ı: "i",
+  æ: "ae",
+  Æ: "AE",
+  œ: "oe",
+  Œ: "OE",
+  ß: "ss",
+  þ: "th",
+};
 
 /** Same folding as `foldSql` (lib/db-search.ts). Recomposed at the end, so Hangul or kana stay as typed. */
 export function stripAccents(value: string): string {

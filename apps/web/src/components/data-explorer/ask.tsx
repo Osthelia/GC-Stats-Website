@@ -33,7 +33,8 @@ function Understood({ interpretation }: { interpretation: Interpretation }) {
       <span className="rounded-full border border-[#e4ae22]/40 px-3 py-1 text-neutral-100">{t(`views.${interpretation.view}`)}</span>
       {interpretation.filters.map((filter, index) => (
         <span key={index} className="rounded-full border border-neutral-700 px-3 py-1 text-neutral-300">
-          {memberLabel(filter.member)} <span className="text-neutral-500">{t(`operators.${filter.operator}`)}</span> {filter.values.join(filter.operator === "inDateRange" ? " - " : ", ")}
+          {memberLabel(filter.member)} <span className="text-neutral-500">{t(`operators.${filter.operator}`)}</span>{" "}
+          {filter.values.join(filter.operator === "inDateRange" ? " - " : ", ")}
         </span>
       ))}
     </div>
@@ -44,7 +45,19 @@ export type KeyOption = { value: ExplorerKeyChoice; label: string; status: strin
 /** Who a question can be charged to, with what can answer it for them, preferred first. */
 export type PayerOption = { value: ExplorerPayer; label: string; keys: KeyOption[] };
 
-function Choice({ label, items, value, disabled, onChange }: { label: string; items: Record<string, string>; value: string; disabled: boolean; onChange: (value: string) => void }) {
+function Choice({
+  label,
+  items,
+  value,
+  disabled,
+  onChange,
+}: {
+  label: string;
+  items: Record<string, string>;
+  value: string;
+  disabled: boolean;
+  onChange: (value: string) => void;
+}) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className="text-[12px] font-semibold tracking-wide text-neutral-500 uppercase">

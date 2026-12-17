@@ -123,7 +123,11 @@ export function validateQuery(input: unknown, schema: ExplorerSchema): Validated
   const order: ExplorerQuery["order"] = [];
   if (input.order !== null && input.order !== undefined) {
     // Sortable: the columns, and the sub fields of the groupings.
-    const sortable = new Set([...measures, ...dimensions, ...dimensions.flatMap((name) => (SUB_FIELDS[name] ?? []).filter((sub) => view.dimensions.some((d) => d.name === sub)))]);
+    const sortable = new Set([
+      ...measures,
+      ...dimensions,
+      ...dimensions.flatMap((name) => (SUB_FIELDS[name] ?? []).filter((sub) => view.dimensions.some((d) => d.name === sub))),
+    ]);
     if (!Array.isArray(input.order)) errors.push({ field: "order", code: "invalid" });
     else if (input.order.length > MAX_ORDER) errors.push({ field: "order", code: "tooMany" });
     else {

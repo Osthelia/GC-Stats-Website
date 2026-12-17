@@ -115,11 +115,18 @@ export async function listKeys(owner: KeyOwner): Promise<OwnKey[]> {
 /** The organization's keys this member was not forbidden to use. */
 export async function listUsableOrgKeys(organizationId: number, userId: string): Promise<OwnKey[]> {
   const rows = await db
-    .select({ provider: dataExplorerApiKeys.provider, active: dataExplorerApiKeys.isActive, linkedAt: dataExplorerApiKeys.linkedAt, status: dataExplorerApiKeys.lastValidationStatus })
+    .select({
+      provider: dataExplorerApiKeys.provider,
+      active: dataExplorerApiKeys.isActive,
+      linkedAt: dataExplorerApiKeys.linkedAt,
+      status: dataExplorerApiKeys.lastValidationStatus,
+    })
     .from(dataExplorerApiKeys)
     .leftJoin(dataExplorerOrgKeyBlocks, and(eq(dataExplorerOrgKeyBlocks.keyId, dataExplorerApiKeys.id), eq(dataExplorerOrgKeyBlocks.userId, userId)))
     .where(and(ownedBy({ organizationId }), isNull(dataExplorerOrgKeyBlocks.id)));
-  return rows.flatMap((row) => (isModelProvider(row.provider) ? [{ provider: row.provider, active: row.active, linkedAt: row.linkedAt.toISOString(), status: keyStatus(row.status) }] : []));
+  return rows.flatMap((row) =>
+    isModelProvider(row.provider) ? [{ provider: row.provider, active: row.active, linkedAt: row.linkedAt.toISOString(), status: keyStatus(row.status) }] : [],
+  );
 }
 
 export type OrgKeyBlock = { provider: string; userId: string; username: string | null };
@@ -186,7 +193,11 @@ export async function saveKey(owner: KeyOwner, credentials: ModelCredentials): P
 export async function activateKey(owner: KeyOwner, provider: ModelProvider): Promise<boolean> {
   return db.transaction(async (tx) => {
     const mine = ownedBy(owner);
-    const [key] = await tx.select({ id: dataExplorerApiKeys.id }).from(dataExplorerApiKeys).where(and(mine, eq(dataExplorerApiKeys.provider, provider))).limit(1);
+    const [key] = await tx
+      .select({ id: dataExplorerApiKeys.id })
+      .from(dataExplorerApiKeys)
+      .where(and(mine, eq(dataExplorerApiKeys.provider, provider)))
+      .limit(1);
     if (!key) return false;
     await tx.update(dataExplorerApiKeys).set({ isActive: false }).where(mine);
     await tx.update(dataExplorerApiKeys).set({ isActive: true }).where(eq(dataExplorerApiKeys.id, key.id));

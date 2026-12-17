@@ -15,7 +15,19 @@ import { GAMES, type GameSlug } from "@gc-stats/db/game";
 const END = String.raw`(?=[/?#]|$)`;
 
 // Public pages that exist once per game, under /{game}/...
-export const PUBLIC_GAME_SEGMENTS = ["team", "player", "tournaments", "match", "news", "organization", "points", "search", "widget", "resources", "opendata"] as const;
+export const PUBLIC_GAME_SEGMENTS = [
+  "team",
+  "player",
+  "tournaments",
+  "match",
+  "news",
+  "organization",
+  "points",
+  "search",
+  "widget",
+  "resources",
+  "opendata",
+] as const;
 
 const PUBLIC_RE = new RegExp(String.raw`^/(${PUBLIC_GAME_SEGMENTS.join("|")})${END}`);
 // The forum home and its general threads are per game, its rules and thread pages (global ids) are not.

@@ -1232,19 +1232,11 @@
           },
           "linked": {
             "label": "Połączone konta",
-            "items": [
-              "Identyfikator Discord, Twitch lub Twitter/X",
-              "Nazwa i awatar na tej platformie",
-              "Tokeny logowania, używane tylko do logowania"
-            ]
+            "items": ["Identyfikator Discord, Twitch lub Twitter/X", "Nazwa i awatar na tej platformie", "Tokeny logowania, używane tylko do logowania"]
           },
           "developers": {
             "label": "Deweloperzy",
-            "items": [
-              "Klucze API",
-              "Aplikacje OAuth i przyznane przez Ciebie uprawnienia",
-              "Historia wywołań API"
-            ]
+            "items": ["Klucze API", "Aplikacje OAuth i przyznane przez Ciebie uprawnienia", "Historia wywołań API"]
           }
         },
         "source": "Ty, przy rejestracji i w ustawieniach. Połączone konta przekazuje platforma, gdy je łączysz.",
@@ -1256,11 +1248,7 @@
         "groups": {
           "loginLog": {
             "label": "Historia logowania",
-            "items": [
-              "Logowania, nieudane logowania i zmiany bezpieczeństwa",
-              "Data",
-              "Adres IP"
-            ]
+            "items": ["Logowania, nieudane logowania i zmiany bezpieczeństwa", "Data", "Adres IP"]
           },
           "accessLogs": {
             "label": "Logi dostępu",
@@ -1283,18 +1271,11 @@
         "groups": {
           "requests": {
             "label": "Twoje zgłoszenia",
-            "items": [
-              "Propozycje zmian i rozmowy o nich z zespołem",
-              "Zgłoszenia, które wysyłasz"
-            ]
+            "items": ["Propozycje zmian i rozmowy o nich z zespołem", "Zgłoszenia, które wysyłasz"]
           },
           "moderation": {
             "label": "Moderacja",
-            "items": [
-              "Ostrzeżenia i sankcje, wraz z powodem",
-              "Wiadomości wykryte przez nasz automatyczny filtr",
-              "Historia działań moderacyjnych"
-            ]
+            "items": ["Ostrzeżenia i sankcje, wraz z powodem", "Wiadomości wykryte przez nasz automatyczny filtr", "Historia działań moderacyjnych"]
           }
         },
         "source": "Twoje propozycje i zgłoszenia oraz decyzje naszego zespołu moderacji.",
@@ -1306,28 +1287,15 @@
         "groups": {
           "identity": {
             "label": "Tożsamość",
-            "items": [
-              "Pseudonim i dawne pseudonimy",
-              "Imię i nazwisko",
-              "Kraj",
-              "Zaimki",
-              "Data urodzenia",
-              "Biografia i media społecznościowe"
-            ]
+            "items": ["Pseudonim i dawne pseudonimy", "Imię i nazwisko", "Kraj", "Zaimki", "Data urodzenia", "Biografia i media społecznościowe"]
           },
           "career": {
             "label": "Kariera",
-            "items": [
-              "Drużyny i role",
-              "Rozegrane turnieje i mecze",
-              "Organizacje i napisy produkcyjne"
-            ]
+            "items": ["Drużyny i role", "Rozegrane turnieje i mecze", "Organizacje i napisy produkcyjne"]
           },
           "hidden": {
             "label": "Nigdy nie wyświetlane",
-            "items": [
-              "Konta Riot, używane wyłącznie do powiązania statystyk meczów z właściwym profilem"
-            ]
+            "items": ["Konta Riot, używane wyłącznie do powiązania statystyk meczów z właściwym profilem"]
           }
         },
         "source": "Sama osoba lub jej organizacja, nasz zespół na podstawie źródeł publicznych (Liquipedia, oficjalne ogłoszenia) lub społeczność przez propozycję zatwierdzoną przez nasz zespół. Konta Riot pochodzą z oficjalnego API Riot Games lub z Leaguepedii albo są wpisywane przez nasz zespół.",
@@ -1339,13 +1307,7 @@
         "groups": {
           "stats": {
             "label": "Za każdy rozegrany mecz Valorant",
-            "items": [
-              "Rozegrani agenci",
-              "Zabójstwa, śmierci i asysty",
-              "Obrażenia",
-              "Ekonomia i wyposażenie",
-              "Pozycje na mapie"
-            ]
+            "items": ["Rozegrani agenci", "Zabójstwa, śmierci i asysty", "Obrażenia", "Ekonomia i wyposażenie", "Pozycje na mapie"]
           },
           "league": {
             "label": "Za każdą rozegraną grę League of Legends",
@@ -1368,11 +1330,7 @@
         "groups": {
           "content": {
             "label": "Co publikujesz",
-            "items": [
-              "Wiadomości na forum",
-              "Reakcje",
-              "Typy i grupy Pick'em"
-            ]
+            "items": ["Wiadomości na forum", "Reakcje", "Typy i grupy Pick'em"]
           }
         },
         "source": "Ty.",
@@ -1865,7 +1823,8 @@
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot Discord",
     "productResources": "Zasoby",
-    "productDataExplorer": "Data Explorer"
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Bot Twitch"
   },
   "forum": {
     "overview": {
@@ -6586,7 +6545,9 @@
       "webhooks": "Webhooki",
       "discordSpace": "Bot Discord",
       "discordServers": "Moje serwery",
-      "dataExplorer": "Data Explorer"
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Bot Twitch",
+      "twitchChannel": "Mój kanał"
     },
     "switcher": {
       "selectOrganization": "Wybierz organizację",
@@ -6594,7 +6555,8 @@
       "apiKeySpace": "Przestrzeń kluczy API",
       "adminAccess": "Admin",
       "authorAdminSpace": "Autorzy",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "picker": {
       "title": "Twoje organizacje",
@@ -6608,7 +6570,8 @@
       "noResults": "Nie znaleziono organizacji.",
       "adminBadge": "Admin",
       "authorAdminSpace": "Autorzy",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "authors": {
       "title": "Autorzy",
@@ -8100,6 +8063,138 @@
           "notEnabled": "Data Explorer nie jest otwarty dla twojej organizacji.",
           "failed": "Nie udało się zapisać zmiany."
         }
+      }
+    },
+    "twitch": {
+      "title": "Bot Twitch",
+      "subtitle": "Skonfiguruj komendy bota GC Stats na swoim czacie.",
+      "save": "Zapisz",
+      "saved": "Zapisano.",
+      "cancel": "Anuluj",
+      "edit": "Edytuj",
+      "delete": "Usuń",
+      "add": {
+        "title": "Dodaj bota do swojego kanału",
+        "body": "Twitch poprosi Cię o zezwolenie botowi GC Stats na czytanie i pisanie na Twoim czacie.",
+        "button": "Dodaj przez Twitch"
+      },
+      "outcome": {
+        "added": "Bot dołączył do Twojego czatu.",
+        "botAuthorized": "Konto bota zostało autoryzowane.",
+        "denied": "Odmówiono autoryzacji, bot nie został dodany.",
+        "failed": "Połączenie z Twitch nie powiodło się. Spróbuj ponownie.",
+        "wrongAccount": "Zaloguj się na Twitch na oczekiwane konto i spróbuj ponownie.",
+        "subscribeFailed": "Twój kanał został zapisany, ale bot nie mógł dołączyć do czatu. Połącz go ponownie za chwilę.",
+        "unavailable": "Bot Twitch nie jest jeszcze dostępny."
+      },
+      "status": {
+        "active": "Aktywny",
+        "paused": "Wstrzymany",
+        "notListening": "Brak połączenia z czatem",
+        "revoked": "Dostęp cofnięty na Twitch",
+        "modHint": "Wskazówka: nadaj botowi rolę moderatora kanału, aby limity czatu go nie spowalniały.",
+        "reconnect": "Połącz ponownie",
+        "remove": "Usuń bota",
+        "removeTitle": "Usunąć bota?",
+        "removeDescription": "Bot opuści Twój czat. Twoje ustawienia i własne komendy zostaną usunięte.",
+        "removed": "Bot został usunięty.",
+        "pending": "Oczekiwanie na potwierdzenie z Twitcha"
+      },
+      "settings": {
+        "title": "Ustawienia",
+        "enabled": "Bot odpowiada na czacie",
+        "game": "Gra",
+        "team": "Drużyna",
+        "teamHint": "Zostaw puste, aby użyć drużyny, do której należy twój kanał Twitch, lub drużyny gracza powiązanego z twoim kontem.",
+        "teamPlaceholder": "Automatyczne wykrywanie",
+        "teamSearch": "Szukaj drużyny",
+        "teamNoResults": "Nie znaleziono drużyny.",
+        "prefix": "Prefiks",
+        "prefixHint": "Do 3 znaków przed nazwą komendy, bez spacji. Nie może zaczynać się od / ani od kropki.",
+        "cooldown": "Czas odnowienia (sekundy)",
+        "cooldownHint": "Minimalny czas między dwiema odpowiedziami na tę samą komendę, od 0 do 300.",
+        "language": "Język bota",
+        "timezone": "Strefa czasowa",
+        "teamClear": "Usuń drużynę",
+        "detected": "Wykryta drużyna: {team}",
+        "notDetected": "Nie znaleziono drużyny na podstawie twoich kont. Wybierz ją z listy.",
+        "teamUnavailable": "Drużyna niedostępna"
+      },
+      "command": {
+        "title": "Komendy",
+        "dialogDescription": "Pozostaw tekst pusty, aby zachować domyślny.",
+        "team": {
+          "title": "Skład drużyny"
+        },
+        "match": {
+          "title": "Mecze na żywo i nadchodzące"
+        },
+        "results": {
+          "title": "Ostatnie wyniki"
+        },
+        "enabled": "Komenda włączona",
+        "disabled": "Wyłączona",
+        "name": "Nazwa komendy",
+        "count": "Liczba meczów",
+        "includeStaff": "Uwzględnij staff",
+        "preview": "Podgląd",
+        "text": {
+          "message": "Wiadomość",
+          "item": "Każdy wpis",
+          "liveItem": "Mecz na żywo",
+          "empty": "Gdy nie ma nic do pokazania"
+        }
+      },
+      "custom": {
+        "title": "Własne komendy",
+        "add": "Dodaj komendę",
+        "addTitle": "Nowa komenda",
+        "editTitle": "Edytuj komendę",
+        "response": "Odpowiedź",
+        "empty": "Nie ma jeszcze własnych komend.",
+        "deleteTitle": "Usunąć tę komendę?",
+        "deleteDescription": "Bot przestanie na nią odpowiadać.",
+        "deleted": "Komenda usunięta."
+      },
+      "error": {
+        "validation": "Sprawdź zaznaczone pola.",
+        "notFound": "Ten element już nie istnieje. Odśwież stronę.",
+        "rateLimited": "Zbyt wiele żądań. Poczekaj chwilę.",
+        "limit": "Kanał może mieć maksymalnie {max} własnych komend.",
+        "network": "Żądanie nie powiodło się. Spróbuj ponownie."
+      },
+      "fieldError": {
+        "required": "To pole jest wymagane.",
+        "tooLong": "Ten tekst jest zbyt długi.",
+        "invalid": "Nieprawidłowa wartość.",
+        "taken": "Inna komenda używa już tej nazwy.",
+        "range": "Wartość poza zakresem.",
+        "unknownVariable": "Nieznana zmienna: {variable}"
+      },
+      "variables": {
+        "insert": "Wstaw zmienną",
+        "hint": "Kliknij zmienną, aby wstawić ją do tekstu w miejscu kursora.",
+        "general": "Ogólne",
+        "nextmatch": "Następne mecze",
+        "lastmatch": "Ostatnie mecze",
+        "name": {
+          "user": "Widz",
+          "channel": "Kanał",
+          "team": "Drużyna",
+          "list": "Lista wpisów",
+          "player": "Gracz",
+          "role": "Rola",
+          "opponent": "Przeciwnik",
+          "opponenttag": "Tag przeciwnika",
+          "date": "Data",
+          "event": "Wydarzenie",
+          "stage": "Etap",
+          "format": "Format",
+          "score": "Wynik",
+          "result": "Rezultat",
+          "shortresult": "Krótki rezultat"
+        },
+        "tooLong": "Tekst jest zbyt długi, aby wstawić tę zmienną."
       }
     }
   },
@@ -9911,5 +10006,55 @@
   "rosterAnnouncement": {
     "join": "Ogłoszenie o dołączeniu",
     "left": "Ogłoszenie o odejściu"
+  },
+  "twitchBot": {
+    "title": "Bot Twitch",
+    "intro": "Pozwól swojemu czatowi pytać GC Stats o Twoją drużynę: jej skład, najbliższe mecze i ostatnie wyniki.",
+    "signIn": "Zaloguj się przez Twitch",
+    "addBot": "Dodaj bota",
+    "linkTwitch": "Połącz moje konto Twitch",
+    "features": {
+      "title": "Komendy",
+      "team": {
+        "title": "!team",
+        "body": "Aktualna drużyna i jej członkowie."
+      },
+      "match": {
+        "title": "!match",
+        "body": "Mecz na żywo lub najbliższe mecze."
+      },
+      "results": {
+        "title": "!results",
+        "body": "Ostatnie mecze i ich wyniki."
+      },
+      "custom": {
+        "title": "Twoje komendy",
+        "body": "Zmieniaj prefiks, nazwy i teksty oraz twórz własne komendy."
+      }
+    },
+    "chat": {
+      "noTeam": "{channel} nie ma obecnie drużyny.",
+      "result": {
+        "win": "W",
+        "loss": "P",
+        "draw": "R"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team} nie ma jeszcze składu."
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "NA ŻYWO: {team} {score} {opponent} ({event})",
+        "empty": "Brak zaplanowanych meczów dla {team}."
+      },
+      "results": {
+        "message": "Ostatnie mecze {team}: {list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "Brak jeszcze wyników dla {team}."
+      }
+    }
   }
 }

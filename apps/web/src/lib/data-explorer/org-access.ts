@@ -35,18 +35,29 @@ export async function getExplorerOrgs(userId: string): Promise<ExplorerOrg[]> {
     db
       .select({ accessId: organizationAccessRoles.accessId, roleId: organizationAccessRoles.roleId })
       .from(organizationAccessRoles)
-      .where(inArray(organizationAccessRoles.accessId, rows.map((r) => r.accessId))),
+      .where(
+        inArray(
+          organizationAccessRoles.accessId,
+          rows.map((r) => r.accessId),
+        ),
+      ),
     db
       .select()
       .from(dataExplorerOrgGrants)
-      .where(inArray(dataExplorerOrgGrants.organizationId, rows.map((r) => r.organizationId))),
+      .where(
+        inArray(
+          dataExplorerOrgGrants.organizationId,
+          rows.map((r) => r.organizationId),
+        ),
+      ),
   ]);
 
   return rows.flatMap((row) => {
-    const rules = matchingRules(
-      grants.filter((g) => g.organizationId === row.organizationId) as OrgGrant[],
-      { userId, isOwner: row.isOwner, roleIds: roles.filter((r) => r.accessId === row.accessId).map((r) => r.roleId) },
-    );
+    const rules = matchingRules(grants.filter((g) => g.organizationId === row.organizationId) as OrgGrant[], {
+      userId,
+      isOwner: row.isOwner,
+      roleIds: roles.filter((r) => r.accessId === row.accessId).map((r) => r.roleId),
+    });
     return rules.length > 0 ? [{ organizationId: row.organizationId, name: row.name, quota: row.quota, rules }] : [];
   });
 }

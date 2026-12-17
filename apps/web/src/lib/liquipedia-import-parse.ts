@@ -105,7 +105,9 @@ const MONTHS = ["january", "february", "march", "april", "may", "june", "july", 
 
 /** `birth_date` as `YYYY-MM-DD`, "April 5, 2001" or "5 April 2001". Partial dates give null. */
 function birthDateOf(value: string | undefined): string | null {
-  const cleaned = clean(value).replace(/<ref[\s\S]*$/i, "").trim();
+  const cleaned = clean(value)
+    .replace(/<ref[\s\S]*$/i, "")
+    .trim();
   let parts: [string, number, string] | null = null;
   let match: RegExpExecArray | null;
   if ((match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(cleaned))) parts = [match[1]!, Number(match[2]), match[3]!];

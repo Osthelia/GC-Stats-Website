@@ -47,7 +47,9 @@ describe("normalizeModelQuery", () => {
 
   it("reads a set filter with values as an equals filter", () => {
     const filters = [{ member: "player_handle", operator: "set", values: ["cabbit", "Addi"] }];
-    expect(normalizeModelQuery({ ...base, filters }, schema, now)?.filters).toEqual([{ member: "player_handle", operator: "equals", values: ["cabbit", "Addi"] }]);
+    expect(normalizeModelQuery({ ...base, filters }, schema, now)?.filters).toEqual([
+      { member: "player_handle", operator: "equals", values: ["cabbit", "Addi"] },
+    ]);
   });
 
   it("moves members to their own list and drops hidden ids", () => {
@@ -80,19 +82,33 @@ describe("normalizeModelQuery", () => {
 describe("order of the model", () => {
   it("keeps a list of sorts, a sub field of a grouping and drops what cannot be sorted", () => {
     const withCountry: ExplorerSchema = [{ ...schema[0]!, dimensions: [...schema[0]!.dimensions, { name: "player_country_code", type: "string" }] }];
-    const order = [{ member: "player_country_code", direction: "asc" }, { member: "avg_acs", direction: "desc" }, { member: "nothing", direction: "asc" }, { member: "avg_acs", direction: "asc" }];
+    const order = [
+      { member: "player_country_code", direction: "asc" },
+      { member: "avg_acs", direction: "desc" },
+      { member: "nothing", direction: "asc" },
+      { member: "avg_acs", direction: "asc" },
+    ];
     const query = normalizeModelQuery({ ...base, order }, withCountry, now);
-    expect(query?.order).toEqual([{ member: "player_country_code", direction: "asc" }, { member: "avg_acs", direction: "desc" }]);
+    expect(query?.order).toEqual([
+      { member: "player_country_code", direction: "asc" },
+      { member: "avg_acs", direction: "desc" },
+    ]);
   });
 
   it("sorts on the first measure when nothing valid is asked", () => {
-    expect(normalizeModelQuery({ ...base, order: [{ member: "nothing", direction: "asc" }] }, schema, now)?.order).toEqual([{ member: "total_kills", direction: "desc" }]);
+    expect(normalizeModelQuery({ ...base, order: [{ member: "nothing", direction: "asc" }] }, schema, now)?.order).toEqual([
+      { member: "total_kills", direction: "desc" },
+    ]);
   });
 });
 
 describe("buildSystemPrompt", () => {
   it("lists a field shared by two views once", () => {
-    const view = (name: "player_stats" | "map_results") => ({ name, measures: [{ name: "maps_played", type: "number" as const }], dimensions: [{ name: "map_name", type: "string" as const }] });
+    const view = (name: "player_stats" | "map_results") => ({
+      name,
+      measures: [{ name: "maps_played", type: "number" as const }],
+      dimensions: [{ name: "map_name", type: "string" as const }],
+    });
     const prompt = buildSystemPrompt([view("player_stats"), view("map_results")], "2026-12-14");
     expect(prompt.split("## All views")[1]!.match(/map_name/g)).toHaveLength(1);
     expect(prompt).toContain("## All views");

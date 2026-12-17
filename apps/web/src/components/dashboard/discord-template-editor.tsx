@@ -62,6 +62,7 @@ import {
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { VariablePickerDialog } from "@/components/dashboard/variable-picker-dialog";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@osthelia/dashboard-ui/components/select";
 import { Skeleton } from "@osthelia/dashboard-ui/components/skeleton";
@@ -246,14 +247,6 @@ function SimpleSelect<T extends string>({
   );
 }
 
-function Chip({ active, onClick, children, mono }: { active: boolean; onClick: () => void; children: React.ReactNode; mono?: boolean }) {
-  return (
-    <Button type="button" size="xs" variant={active ? "default" : "outline"} onClick={onClick} aria-pressed={active} className={mono ? "font-mono" : undefined}>
-      {children}
-    </Button>
-  );
-}
-
 function GroupedSelect<T extends string>({
   id,
   label,
@@ -431,7 +424,6 @@ export function DiscordTemplateEditor({
   );
   const [issues, setIssues] = useState<string[]>([]);
   const [preset, setPreset] = useState<TemplatePreset | null>(null);
-  const [variableGroup, setVariableGroup] = useState("match");
   const [variablesOpen, setVariablesOpen] = useState(false);
   const [preview, setPreview] = useState<{
     state: "idle" | "loading" | "ready" | "error";
@@ -849,7 +841,6 @@ export function DiscordTemplateEditor({
   };
   const categoryOf = (group: string) => (numbered.maps.includes(group) ? "maps" : numbered.vetos.includes(group) ? "vetos" : group);
   const categories = [...new Set(TEMPLATE_VARIABLE_GROUPS.map((g) => categoryOf(g.group)))];
-  const category = categoryOf(variableGroup);
   const categoryLabel = (c: string) => t(`variableGroup.${c}`);
   // Full name of a variable, numbered ones (map3.score, veto2.team) share one label with the number filled in.
   const variableLabel = (key: string) => {
@@ -861,8 +852,15 @@ export function DiscordTemplateEditor({
     return t(`variableName.${key.replace(".", "_")}`);
   };
   const conditionKeyLabels = Object.fromEntries(TEMPLATE_CONDITION_KEYS.map((k) => [k, variableLabel(k)]));
-  // The name of a map is listed once (`map1`), `map1.name` stays valid in saved templates.
-  const pickerKeys = (TEMPLATE_VARIABLE_GROUPS.find((g) => g.group === variableGroup)?.keys ?? []).filter((k) => !/^map\d\.name$/.test(k));
+  const variableCategories = categories.map((c) => ({
+    key: c,
+    label: categoryLabel(c),
+    sections: TEMPLATE_VARIABLE_GROUPS.filter((g) => categoryOf(g.group) === c).map((g) => ({
+      key: g.group,
+      // The name of a map is listed once (`map1`), `map1.name` stays valid in saved templates.
+      options: g.keys.filter((k) => !/^map\d\.name$/.test(k)).map((k) => ({ key: k, label: variableLabel(k) })),
+    })),
+  }));
   const layerName = (layer: TemplateLayer) =>
     layer.type === "text" ? layer.text.trim().slice(0, 28) || t("field.custom") : layer.type === "image" ? sourceLabel(layer.source) : t("shape");
   const LayerIcon = (layer: TemplateLayer) => (layer.type === "text" ? Type : layer.type === "image" ? ImageIcon : Shapes);
@@ -1897,60 +1895,14 @@ export function DiscordTemplateEditor({
             </div>
           </DialogContent>
         </Dialog>
-        <Dialog open={variablesOpen} onOpenChange={setVariablesOpen}>
-          <DialogContent className="flex h-[70vh] flex-col gap-3 sm:max-w-3xl">
-            <DialogHeader>
-              <DialogTitle>{t("insertVariable")}</DialogTitle>
-              <DialogDescription>{t("insertVariableHint")}</DialogDescription>
-            </DialogHeader>
-            <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
-              <div className="flex gap-1 overflow-x-auto sm:flex-col sm:overflow-y-auto">
-                {categories.map((c) => (
-                  <Button
-                    key={c}
-                    type="button"
-                    onClick={() => setVariableGroup(c === "maps" ? "map1" : c === "vetos" ? "veto1" : c)}
-                    aria-pressed={c === category}
-                    size="sm"
-                    variant={c === category ? "default" : "ghost"}
-                    className="shrink-0 justify-start"
-                  >
-                    {categoryLabel(c)}
-                  </Button>
-                ))}
-              </div>
-              <div className="flex min-h-0 flex-col gap-2">
-                {(category === "maps" || category === "vetos") && (
-                  <div className="flex flex-wrap gap-1">
-                    {numbered[category].map((g, i) => (
-                      <Chip key={g} active={g === variableGroup} onClick={() => setVariableGroup(g)}>
-                        {i + 1}
-                      </Chip>
-                    ))}
-                  </div>
-                )}
-                <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto rounded-md border p-1">
-                  {pickerKeys.map((key) => (
-                    <Button
-                      key={key}
-                      type="button"
-                      onClick={() => {
-                        if (selected) insertVariable(selected, key);
-                        setVariablesOpen(false);
-                      }}
-                      variant="ghost"
-                      size="sm"
-                      className="shrink-0 justify-between gap-3"
-                    >
-                      <span>{variableLabel(key)}</span>
-                      <span className="shrink-0 font-mono text-xs text-muted-foreground">{`{${key}}`}</span>
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </DialogContent>
-        </Dialog>
+        <VariablePickerDialog
+          open={variablesOpen}
+          onOpenChange={setVariablesOpen}
+          title={t("insertVariable")}
+          description={t("insertVariableHint")}
+          categories={variableCategories}
+          onPick={(key) => selected && insertVariable(selected, key)}
+        />
       </DialogContent>
     </Dialog>
   );

@@ -53,6 +53,7 @@ export function SiteFooter() {
       links: [
         { label: t("productForum"), href: "/forum" },
         { label: t("productDiscordBot"), href: "/discord-bot" },
+        { label: t("productTwitchBot"), href: "/twitch-bot" },
         { label: t("contributeEditPage"), href: "/help/edit_page" },
         { label: t("contributeAddTournament"), href: "/help/add_tournament" },
         { label: t("contributeBecomePublisher"), href: "/become-publisher" },

@@ -237,7 +237,11 @@ function ProviderCard({
               </div>
               <TooltipProvider>
                 <Tooltip>
-                  <TooltipTrigger type="button" aria-label={t("urlHelp")} className="text-muted-foreground transition-colors hover:text-foreground active:scale-90">
+                  <TooltipTrigger
+                    type="button"
+                    aria-label={t("urlHelp")}
+                    className="text-muted-foreground transition-colors hover:text-foreground active:scale-90"
+                  >
                     <InfoIcon className="size-4" />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs">{t("urlHelp")}</TooltipContent>
@@ -334,7 +338,14 @@ export function OrgExplorerKeys({ organizationId, keys, blocks }: { organization
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {MODEL_PROVIDER_NAMES.map(({ id, name }) => (
-        <ProviderCard key={id} organizationId={organizationId} id={id} name={id === "custom" ? t("customName") : name} linked={keys.find((k) => k.provider === id)} blocks={blocks.filter((b) => b.provider === id)} />
+        <ProviderCard
+          key={id}
+          organizationId={organizationId}
+          id={id}
+          name={id === "custom" ? t("customName") : name}
+          linked={keys.find((k) => k.provider === id)}
+          blocks={blocks.filter((b) => b.provider === id)}
+        />
       ))}
     </div>
   );

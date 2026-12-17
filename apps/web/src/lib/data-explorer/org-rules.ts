@@ -66,10 +66,10 @@ export function usageSince(now = new Date()): string {
 
 export function usedIn(usage: UsageDay[], period: LimitPeriod, now = new Date()): { platform: number; orgKey: number } {
   const since = periodStart(period, now);
-  return usage.reduce(
-    (total, row) => (row.day >= since ? { platform: total.platform + row.platform, orgKey: total.orgKey + row.orgKey } : total),
-    { platform: 0, orgKey: 0 },
-  );
+  return usage.reduce((total, row) => (row.day >= since ? { platform: total.platform + row.platform, orgKey: total.orgKey + row.orgKey } : total), {
+    platform: 0,
+    orgKey: 0,
+  });
 }
 
 /** Questions left under one set of limits, null when nothing bounds them. */
@@ -79,8 +79,7 @@ function left(limits: ExplorerLimit[], source: "platform" | "orgKey", usage: Usa
     // A percentage protects the platform quota, the organization's own keys are not concerned.
     if (limit.unit === "percent" && source === "orgKey") continue;
     const used = usedIn(usage, limit.period, now);
-    const value =
-      limit.unit === "percent" ? Math.floor((orgQuota * limit.value) / 100) - used.platform : limit.value - used.platform - used.orgKey;
+    const value = limit.unit === "percent" ? Math.floor((orgQuota * limit.value) / 100) - used.platform : limit.value - used.platform - used.orgKey;
     remaining = remaining === null ? Math.max(value, 0) : Math.min(remaining, Math.max(value, 0));
   }
   return remaining;
@@ -91,13 +90,7 @@ function left(limits: ExplorerLimit[], source: "platform" | "orgKey", usage: Usa
  * limits per rule matching them: the most generous applies. No rule, no access.
  * Null means unlimited.
  */
-export function remainingFor(
-  rules: ExplorerLimit[][],
-  source: "platform" | "orgKey",
-  usage: UsageDay[],
-  orgQuota: number,
-  now = new Date(),
-): number | null {
+export function remainingFor(rules: ExplorerLimit[][], source: "platform" | "orgKey", usage: UsageDay[], orgQuota: number, now = new Date()): number | null {
   let best = 0;
   for (const limits of rules) {
     const remaining = left(limits, source, usage, orgQuota, now);

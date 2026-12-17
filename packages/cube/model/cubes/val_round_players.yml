@@ -66,7 +66,12 @@ cubes:
       - { name: has_kast, sql: has_kast, type: boolean }
       - { name: planted, sql: planted, type: boolean }
       - { name: defused, sql: defused, type: boolean }
-      - { name: clutch_opponents, sql: clutch_opponents, type: number, description: "Opponents alive when the player was left alone, 1 to 5, empty without a clutch" }
+      - {
+          name: clutch_opponents,
+          sql: clutch_opponents,
+          type: number,
+          description: "Opponents alive when the player was left alone, 1 to 5, empty without a clutch",
+        }
       - { name: clutch_won, sql: clutch_won, type: boolean }
       - { name: first_kill_time_seconds, sql: first_kill_time_seconds, type: number }
       - { name: first_kill_weapon, sql: first_kill_weapon, type: string, description: "Weapon of the player's first kill of the round" }

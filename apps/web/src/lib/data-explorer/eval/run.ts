@@ -52,7 +52,8 @@ function mistakes(query: ExplorerQuery | null, expected: Expected): string[] {
   for (const [member, text] of expected.filters ?? []) {
     // "_handle" stands for any handle: the field depends on the view.
     const matches = (name: string) => (member.startsWith("_") ? name.endsWith(member) : name === member);
-    if (!query.filters.some((f) => matches(f.member) && f.values.some((v) => v.toLowerCase().includes(text.toLowerCase())))) found.push(`no filter ${member} ${text}`);
+    if (!query.filters.some((f) => matches(f.member) && f.values.some((v) => v.toLowerCase().includes(text.toLowerCase()))))
+      found.push(`no filter ${member} ${text}`);
   }
   // A named player, team or tournament with no period asked covers all time.
   const members = (expected.filters ?? []).map(([member]) => member);
@@ -96,9 +97,22 @@ async function main() {
               else invalid = validated.errors.map((e) => `invalid ${e.field} ${e.code}`);
             }
             const found = [...invalid, ...mistakes(query, item.expected)];
-            results.push({ question: item.question, mistakes: found, ms, inputTokens: answer.inputTokens, outputTokens: answer.outputTokens, answer: found.length ? answer.input : undefined });
+            results.push({
+              question: item.question,
+              mistakes: found,
+              ms,
+              inputTokens: answer.inputTokens,
+              outputTokens: answer.outputTokens,
+              answer: found.length ? answer.input : undefined,
+            });
           } catch (error) {
-            results.push({ question: item.question, mistakes: [`call: ${(error as Error).message.slice(0, 200)}`], ms: Date.now() - started, inputTokens: 0, outputTokens: 0 });
+            results.push({
+              question: item.question,
+              mistakes: [`call: ${(error as Error).message.slice(0, 200)}`],
+              ms: Date.now() - started,
+              inputTokens: 0,
+              outputTokens: 0,
+            });
           }
         }
       }),

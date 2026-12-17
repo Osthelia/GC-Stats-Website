@@ -1225,26 +1225,15 @@
           },
           "security": {
             "label": "セキュリティ",
-            "items": [
-              "二要素認証（シークレットとリカバリーコード、暗号化）",
-              "パスキー（公開鍵のみ保存）"
-            ]
+            "items": ["二要素認証（シークレットとリカバリーコード、暗号化）", "パスキー（公開鍵のみ保存）"]
           },
           "linked": {
             "label": "連携アカウント",
-            "items": [
-              "Discord、Twitch、Twitter/XのID",
-              "そのプラットフォームでの名前とアバター",
-              "ログイン用トークン（ログインにのみ使用）"
-            ]
+            "items": ["Discord、Twitch、Twitter/XのID", "そのプラットフォームでの名前とアバター", "ログイン用トークン（ログインにのみ使用）"]
           },
           "developers": {
             "label": "開発者",
-            "items": [
-              "APIキー",
-              "OAuthアプリケーションと許可した権限",
-              "API呼び出し履歴"
-            ]
+            "items": ["APIキー", "OAuthアプリケーションと許可した権限", "API呼び出し履歴"]
           }
         },
         "source": "登録時と設定画面であなたが入力したもの。連携アカウントは、連携時にプラットフォームから送られます。",
@@ -1256,11 +1245,7 @@
         "groups": {
           "loginLog": {
             "label": "ログイン履歴",
-            "items": [
-              "ログイン、ログイン失敗、セキュリティの変更",
-              "日付",
-              "IPアドレス"
-            ]
+            "items": ["ログイン、ログイン失敗、セキュリティの変更", "日付", "IPアドレス"]
           },
           "accessLogs": {
             "label": "アクセスログ",
@@ -1283,18 +1268,11 @@
         "groups": {
           "requests": {
             "label": "あなたのリクエスト",
-            "items": [
-              "編集提案とチームとのやり取り",
-              "あなたが送った通報"
-            ]
+            "items": ["編集提案とチームとのやり取り", "あなたが送った通報"]
           },
           "moderation": {
             "label": "モデレーション",
-            "items": [
-              "警告と処分、およびその理由",
-              "自動フィルターが検出したメッセージ",
-              "モデレーション操作の履歴"
-            ]
+            "items": ["警告と処分、およびその理由", "自動フィルターが検出したメッセージ", "モデレーション操作の履歴"]
           }
         },
         "source": "あなたのリクエストと通報、そしてモデレーションチームの判断。",
@@ -1306,28 +1284,15 @@
         "groups": {
           "identity": {
             "label": "身元情報",
-            "items": [
-              "プレイヤー名と過去の名前",
-              "氏名",
-              "国",
-              "代名詞",
-              "生年月日",
-              "自己紹介とSNS"
-            ]
+            "items": ["プレイヤー名と過去の名前", "氏名", "国", "代名詞", "生年月日", "自己紹介とSNS"]
           },
           "career": {
             "label": "経歴",
-            "items": [
-              "チームと役割",
-              "出場した大会と試合",
-              "組織と制作クレジット"
-            ]
+            "items": ["チームと役割", "出場した大会と試合", "組織と制作クレジット"]
           },
           "hidden": {
             "label": "表示されません",
-            "items": [
-              "Riotアカウント。試合の統計を正しいプロフィールに紐付けるためにのみ使用"
-            ]
+            "items": ["Riotアカウント。試合の統計を正しいプロフィールに紐付けるためにのみ使用"]
           }
         },
         "source": "本人またはその所属組織、公開情報（Liquipedia、公式発表）をもとにした私たちのチーム、またはチームが承認したコミュニティからの提案。RiotアカウントはRiot Gamesの公式APIまたはLeaguepediaから取得するか、私たちのチームが入力します。",
@@ -1339,13 +1304,7 @@
         "groups": {
           "stats": {
             "label": "プレイしたVALORANTの試合ごと",
-            "items": [
-              "使用エージェント",
-              "キル、デス、アシスト",
-              "ダメージ",
-              "エコノミーと装備",
-              "マップ上の位置"
-            ]
+            "items": ["使用エージェント", "キル、デス、アシスト", "ダメージ", "エコノミーと装備", "マップ上の位置"]
           },
           "league": {
             "label": "プレイしたLeague of Legendsのゲームごと",
@@ -1368,11 +1327,7 @@
         "groups": {
           "content": {
             "label": "投稿したもの",
-            "items": [
-              "フォーラムのメッセージ",
-              "リアクション",
-              "Pick'emの予想とグループ"
-            ]
+            "items": ["フォーラムのメッセージ", "リアクション", "Pick'emの予想とグループ"]
           }
         },
         "source": "あなた。",
@@ -1865,7 +1820,8 @@
     "productOpenData": "OpenData",
     "productDiscordBot": "Discordボット",
     "productResources": "リソース",
-    "productDataExplorer": "Data Explorer"
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Twitchボット"
   },
   "forum": {
     "overview": {
@@ -6586,7 +6542,9 @@
       "webhooks": "Webhook",
       "discordSpace": "Discord ボット",
       "discordServers": "マイサーバー",
-      "dataExplorer": "Data Explorer"
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Twitchボット",
+      "twitchChannel": "マイチャンネル"
     },
     "switcher": {
       "selectOrganization": "組織を選択",
@@ -6594,7 +6552,8 @@
       "apiKeySpace": "APIキースペース",
       "adminAccess": "管理者",
       "authorAdminSpace": "著者",
-      "discordSpace": "Discord ボット"
+      "discordSpace": "Discord ボット",
+      "twitchSpace": "Twitchボット"
     },
     "picker": {
       "title": "あなたの組織",
@@ -6608,7 +6567,8 @@
       "noResults": "組織が見つかりません。",
       "adminBadge": "管理者",
       "authorAdminSpace": "著者",
-      "discordSpace": "Discord ボット"
+      "discordSpace": "Discord ボット",
+      "twitchSpace": "Twitchボット"
     },
     "authors": {
       "title": "著者",
@@ -8100,6 +8060,138 @@
           "notEnabled": "Data Explorerは組織に公開されていません。",
           "failed": "変更を保存できませんでした。"
         }
+      }
+    },
+    "twitch": {
+      "title": "Twitchボット",
+      "subtitle": "チャットで使うGC Statsボットのコマンドを設定します。",
+      "save": "保存",
+      "saved": "保存しました。",
+      "cancel": "キャンセル",
+      "edit": "編集",
+      "delete": "削除",
+      "add": {
+        "title": "チャンネルにボットを追加",
+        "body": "GC Statsボットがあなたのチャットを読み書きできるよう、Twitchから許可を求められます。",
+        "button": "Twitchで追加"
+      },
+      "outcome": {
+        "added": "ボットがチャットに参加しました。",
+        "botAuthorized": "ボットアカウントが認証されました。",
+        "denied": "認証が拒否されたため、ボットは追加されませんでした。",
+        "failed": "Twitchとの接続に失敗しました。もう一度お試しください。",
+        "wrongAccount": "指定のアカウントでTwitchにログインしてから、もう一度お試しください。",
+        "subscribeFailed": "チャンネルは保存されましたが、ボットがチャットに参加できませんでした。しばらくしてから再接続してください。",
+        "unavailable": "Twitchボットはまだ利用できません。"
+      },
+      "status": {
+        "active": "稼働中",
+        "paused": "一時停止中",
+        "notListening": "チャット未接続",
+        "revoked": "Twitchでアクセスが取り消されました",
+        "modHint": "ヒント：チャットの制限で遅くならないように、ボットをチャンネルのモデレーターにしてください。",
+        "reconnect": "再接続",
+        "remove": "ボットを削除",
+        "removeTitle": "ボットを削除しますか？",
+        "removeDescription": "ボットはチャットから退出します。設定とカスタムコマンドは削除されます。",
+        "removed": "ボットを削除しました。",
+        "pending": "Twitchの確認を待っています"
+      },
+      "settings": {
+        "title": "設定",
+        "enabled": "ボットがチャットで応答する",
+        "game": "ゲーム",
+        "team": "チーム",
+        "teamHint": "空欄の場合は、あなたのTwitchチャンネルを所有するチーム、またはアカウントに紐づく選手のチームを使います。",
+        "teamPlaceholder": "自動検出",
+        "teamSearch": "チームを検索",
+        "teamNoResults": "チームが見つかりません。",
+        "prefix": "接頭辞",
+        "prefixHint": "コマンド名の前に付ける最大3文字で、空白は使えません。/ やドットで始めることはできません。",
+        "cooldown": "クールダウン（秒）",
+        "cooldownHint": "同じコマンドに再び応答するまでの最短時間です（0から300まで）。",
+        "language": "ボットの言語",
+        "timezone": "タイムゾーン",
+        "teamClear": "チームを解除",
+        "detected": "検出されたチーム：{team}",
+        "notDetected": "アカウントからチームが見つかりませんでした。一覧から選んでください。",
+        "teamUnavailable": "利用できないチーム"
+      },
+      "command": {
+        "title": "コマンド",
+        "dialogDescription": "テキストを空欄にすると、デフォルトのままになります。",
+        "team": {
+          "title": "チームのロースター"
+        },
+        "match": {
+          "title": "ライブ中と今後の試合"
+        },
+        "results": {
+          "title": "最新の結果"
+        },
+        "enabled": "コマンドを有効にする",
+        "disabled": "無効",
+        "name": "コマンド名",
+        "count": "試合数",
+        "includeStaff": "スタッフを含める",
+        "preview": "プレビュー",
+        "text": {
+          "message": "メッセージ",
+          "item": "各項目",
+          "liveItem": "ライブ中の試合",
+          "empty": "表示する内容がない場合"
+        }
+      },
+      "custom": {
+        "title": "カスタムコマンド",
+        "add": "コマンドを追加",
+        "addTitle": "新しいコマンド",
+        "editTitle": "コマンドを編集",
+        "response": "返答",
+        "empty": "カスタムコマンドはまだありません。",
+        "deleteTitle": "このコマンドを削除しますか？",
+        "deleteDescription": "ボットはこのコマンドに応答しなくなります。",
+        "deleted": "コマンドを削除しました。"
+      },
+      "error": {
+        "validation": "強調表示された項目を確認してください。",
+        "notFound": "この項目は存在しません。ページを再読み込みしてください。",
+        "rateLimited": "リクエストが多すぎます。しばらくお待ちください。",
+        "limit": "カスタムコマンドは1チャンネルにつき{max}件までです。",
+        "network": "リクエストに失敗しました。もう一度お試しください。"
+      },
+      "fieldError": {
+        "required": "この項目は必須です。",
+        "tooLong": "テキストが長すぎます。",
+        "invalid": "無効な値です。",
+        "taken": "この名前は別のコマンドで使われています。",
+        "range": "値が範囲外です。",
+        "unknownVariable": "不明な変数：{variable}"
+      },
+      "variables": {
+        "insert": "変数を挿入",
+        "hint": "変数をクリックすると、カーソル位置のテキストに挿入されます。",
+        "general": "全般",
+        "nextmatch": "次の試合",
+        "lastmatch": "過去の試合",
+        "name": {
+          "user": "視聴者",
+          "channel": "チャンネル",
+          "team": "チーム",
+          "list": "項目リスト",
+          "player": "選手",
+          "role": "ロール",
+          "opponent": "対戦相手",
+          "opponenttag": "対戦相手のタグ",
+          "date": "日付",
+          "event": "イベント",
+          "stage": "ステージ",
+          "format": "形式",
+          "score": "スコア",
+          "result": "結果",
+          "shortresult": "結果（略称）"
+        },
+        "tooLong": "テキストが長すぎるため、この変数を挿入できません。"
       }
     }
   },
@@ -9911,5 +10003,55 @@
   "rosterAnnouncement": {
     "join": "加入の発表",
     "left": "脱退の発表"
+  },
+  "twitchBot": {
+    "title": "Twitchボット",
+    "intro": "チャットの視聴者が、あなたのチームのロースター、次の試合、最新の結果をGC Statsに聞けるようになります。",
+    "signIn": "Twitchでログイン",
+    "addBot": "ボットを追加",
+    "linkTwitch": "Twitchアカウントを連携",
+    "features": {
+      "title": "コマンド",
+      "team": {
+        "title": "!team",
+        "body": "現在のチームとそのメンバー。"
+      },
+      "match": {
+        "title": "!match",
+        "body": "ライブ中の試合、または次の試合。"
+      },
+      "results": {
+        "title": "!results",
+        "body": "最新の試合とそのスコア。"
+      },
+      "custom": {
+        "title": "独自のコマンド",
+        "body": "接頭辞、コマンド名、テキストを変更し、独自のコマンドを作成できます。"
+      }
+    },
+    "chat": {
+      "noTeam": "{channel}は現在どのチームにも所属していません。",
+      "result": {
+        "win": "勝",
+        "loss": "敗",
+        "draw": "分"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team}のロースターはまだありません。"
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "ライブ：{team} {score} {opponent}（{event}）",
+        "empty": "{team}の予定されている試合はありません。"
+      },
+      "results": {
+        "message": "{team}の最新の試合：{list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "{team}の結果はまだありません。"
+      }
+    }
   }
 }

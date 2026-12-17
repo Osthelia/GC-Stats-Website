@@ -114,7 +114,10 @@ export function ExplorerBuilder({ schema }: { schema: ExplorerSchema }) {
   const filterMembers: ExplorerMember[] = [...view.dimensions.filter((d) => isFilterable(d.name)), ...view.measures];
   const selected = [...dimensions, ...measures];
   // The columns, and the sub fields of the groupings (the nationality of a player).
-  const sortable = [...selected, ...dimensions.flatMap((name) => (SUB_FIELDS[name] ?? []).filter((sub) => view.dimensions.some((d) => d.name === sub) && !selected.includes(sub)))];
+  const sortable = [
+    ...selected,
+    ...dimensions.flatMap((name) => (SUB_FIELDS[name] ?? []).filter((sub) => view.dimensions.some((d) => d.name === sub) && !selected.includes(sub))),
+  ];
   const hasDate = dimensions.some((n) => view.dimensions.find((d) => d.name === n)?.type === "time");
 
   function changeView(name: ExplorerViewName) {

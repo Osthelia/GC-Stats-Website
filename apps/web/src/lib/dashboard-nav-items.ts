@@ -26,6 +26,7 @@ import {
   Webhook,
   Bot,
   ChartColumn,
+  MessageSquare,
 } from "lucide-react";
 import { ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 
@@ -132,6 +133,12 @@ export const DASHBOARD_DISCORD_NAV_ITEMS: { href: string; labelKey: string; icon
   { href: DASHBOARD_DISCORD_HREF, labelKey: "discordServers", icon: Bot },
 ];
 
+/** The Twitch bot space (/dashboard/twitch), gated by a linked Twitch account. */
+export const DASHBOARD_TWITCH_HREF = "/dashboard/twitch";
+export const DASHBOARD_TWITCH_NAV_ITEMS: { href: string; labelKey: string; icon: ComponentType<{ className?: string }>; exact?: boolean }[] = [
+  { href: DASHBOARD_TWITCH_HREF, labelKey: "twitchChannel", icon: MessageSquare },
+];
+
 /** Resolves any /dashboard/{id}/*, /dashboard/author/* or /dashboard/api-keys/* pathname to its nav item's labelKey, mirroring matchAdminNavItem — used by dashboard-header.tsx to name the current page. */
 export function matchDashboardNavItemLabel(pathname: string): string {
   if (pathname === DASHBOARD_HOME_HREF) return "overview";
@@ -142,6 +149,7 @@ export function matchDashboardNavItemLabel(pathname: string): string {
     return authorItem?.labelKey ?? "myArticles";
   }
   if (isDashboardPathIn(pathname, DASHBOARD_DISCORD_HREF)) return "discordServers";
+  if (isDashboardPathIn(pathname, DASHBOARD_TWITCH_HREF)) return "twitchChannel";
   if (isDashboardPathIn(pathname, "/dashboard/api-keys/webhooks")) return "webhooks";
   if (isDashboardPathIn(pathname, "/dashboard/api-keys")) return "myApiKeys";
   const suffix = pathname.replace(/^\/dashboard\/\d+/, "");

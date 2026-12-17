@@ -119,7 +119,12 @@ export default async function AdminDataExplorerPage({
           ...(canViewUsers
             ? [
                 { key: "users", href: "/admin/data-explorer" as const, label: t("tabUsers"), active: tab === "users" },
-                { key: "errors", href: { pathname: "/admin/data-explorer" as const, query: { tab: "errors" } }, label: t("tabErrors"), active: tab === "errors" },
+                {
+                  key: "errors",
+                  href: { pathname: "/admin/data-explorer" as const, query: { tab: "errors" } },
+                  label: t("tabErrors"),
+                  active: tab === "errors",
+                },
               ]
             : []),
           ...(canManage

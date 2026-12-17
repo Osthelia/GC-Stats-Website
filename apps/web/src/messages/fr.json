@@ -1225,10 +1225,7 @@
           },
           "security": {
             "label": "Sécurité",
-            "items": [
-              "Double authentification (secret et codes de récupération, chiffrés)",
-              "Clés d'accès (passkeys), seule la clé publique est gardée"
-            ]
+            "items": ["Double authentification (secret et codes de récupération, chiffrés)", "Clés d'accès (passkeys), seule la clé publique est gardée"]
           },
           "linked": {
             "label": "Comptes liés",
@@ -1240,11 +1237,7 @@
           },
           "developers": {
             "label": "Développeurs",
-            "items": [
-              "Clés API",
-              "Applications OAuth et autorisations que vous avez accordées",
-              "Historique des appels à l'API"
-            ]
+            "items": ["Clés API", "Applications OAuth et autorisations que vous avez accordées", "Historique des appels à l'API"]
           }
         },
         "source": "Vous, à l'inscription et dans vos paramètres. Les comptes liés sont transmis par la plateforme quand vous les liez.",
@@ -1256,11 +1249,7 @@
         "groups": {
           "loginLog": {
             "label": "Historique de connexion",
-            "items": [
-              "Connexions, échecs de connexion et changements de sécurité",
-              "Date",
-              "Adresse IP"
-            ]
+            "items": ["Connexions, échecs de connexion et changements de sécurité", "Date", "Adresse IP"]
           },
           "accessLogs": {
             "label": "Journaux d'accès",
@@ -1283,18 +1272,11 @@
         "groups": {
           "requests": {
             "label": "Vos demandes",
-            "items": [
-              "Propositions de modification et leurs échanges avec l'équipe",
-              "Signalements que vous envoyez"
-            ]
+            "items": ["Propositions de modification et leurs échanges avec l'équipe", "Signalements que vous envoyez"]
           },
           "moderation": {
             "label": "Modération",
-            "items": [
-              "Avertissements et sanctions, avec leur motif",
-              "Messages repérés par notre filtre automatique",
-              "Historique des actions de modération"
-            ]
+            "items": ["Avertissements et sanctions, avec leur motif", "Messages repérés par notre filtre automatique", "Historique des actions de modération"]
           }
         },
         "source": "Vos demandes et signalements, et les décisions de notre équipe de modération.",
@@ -1306,28 +1288,15 @@
         "groups": {
           "identity": {
             "label": "Identité",
-            "items": [
-              "Pseudo et anciens pseudos",
-              "Prénom et nom",
-              "Pays",
-              "Pronoms",
-              "Date de naissance",
-              "Biographie et réseaux sociaux"
-            ]
+            "items": ["Pseudo et anciens pseudos", "Prénom et nom", "Pays", "Pronoms", "Date de naissance", "Biographie et réseaux sociaux"]
           },
           "career": {
             "label": "Carrière",
-            "items": [
-              "Équipes et rôles",
-              "Tournois et matchs joués",
-              "Organisations et crédits de production"
-            ]
+            "items": ["Équipes et rôles", "Tournois et matchs joués", "Organisations et crédits de production"]
           },
           "hidden": {
             "label": "Jamais affiché",
-            "items": [
-              "Comptes Riot, uniquement utilisés pour relier les statistiques de match au bon profil"
-            ]
+            "items": ["Comptes Riot, uniquement utilisés pour relier les statistiques de match au bon profil"]
           }
         },
         "source": "La personne elle-même ou son organisation, notre équipe à partir de sources publiques (Liquipedia, annonces officielles), ou la communauté via une proposition validée par notre équipe. Les comptes Riot viennent de l'API officielle de Riot Games ou de Leaguepedia, ou sont saisis par notre équipe.",
@@ -1339,13 +1308,7 @@
         "groups": {
           "stats": {
             "label": "Pour chaque match Valorant joué",
-            "items": [
-              "Agents joués",
-              "Éliminations, morts et assistances",
-              "Dégâts",
-              "Économie et équipement",
-              "Positions sur la carte"
-            ]
+            "items": ["Agents joués", "Éliminations, morts et assistances", "Dégâts", "Économie et équipement", "Positions sur la carte"]
           },
           "league": {
             "label": "Pour chaque partie de League of Legends jouée",
@@ -1368,11 +1331,7 @@
         "groups": {
           "content": {
             "label": "Ce que vous publiez",
-            "items": [
-              "Messages du forum",
-              "Réactions",
-              "Pronostics et groupes Pick'em"
-            ]
+            "items": ["Messages du forum", "Réactions", "Pronostics et groupes Pick'em"]
           }
         },
         "source": "Vous.",
@@ -1865,7 +1824,8 @@
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot Discord",
     "productResources": "Ressources",
-    "productDataExplorer": "Data Explorer"
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Bot Twitch"
   },
   "forum": {
     "overview": {
@@ -6586,7 +6546,9 @@
       "webhooks": "Webhooks",
       "discordSpace": "Bot Discord",
       "discordServers": "Mes serveurs",
-      "dataExplorer": "Data Explorer"
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Bot Twitch",
+      "twitchChannel": "Ma chaîne"
     },
     "switcher": {
       "selectOrganization": "Choisir une organisation",
@@ -6594,7 +6556,8 @@
       "apiKeySpace": "Espace clés API",
       "adminAccess": "Admin",
       "authorAdminSpace": "Auteurs",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "picker": {
       "title": "Vos organisations",
@@ -6608,7 +6571,8 @@
       "noResults": "Aucune organisation trouvée.",
       "adminBadge": "Admin",
       "authorAdminSpace": "Auteurs",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "authors": {
       "title": "Auteurs",
@@ -8100,6 +8064,138 @@
           "notEnabled": "Le Data Explorer n'est pas ouvert à votre organisation.",
           "failed": "La modification n'a pas pu être enregistrée."
         }
+      }
+    },
+    "twitch": {
+      "title": "Bot Twitch",
+      "subtitle": "Configurez les commandes du bot GC Stats dans votre chat.",
+      "save": "Enregistrer",
+      "saved": "Enregistré.",
+      "cancel": "Annuler",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "add": {
+        "title": "Ajouter le bot à votre chaîne",
+        "body": "Twitch vous demandera d'autoriser le bot GC Stats à lire et écrire dans votre chat.",
+        "button": "Ajouter avec Twitch"
+      },
+      "outcome": {
+        "added": "Le bot a rejoint votre chat.",
+        "botAuthorized": "Le compte du bot est autorisé.",
+        "denied": "L'autorisation a été refusée, le bot n'a pas été ajouté.",
+        "failed": "La connexion avec Twitch a échoué. Réessayez.",
+        "wrongAccount": "Connectez-vous à Twitch avec le compte attendu, puis réessayez.",
+        "subscribeFailed": "Votre chaîne est enregistrée mais le bot n'a pas pu rejoindre le chat. Reconnectez-le dans un instant.",
+        "unavailable": "Le bot Twitch n'est pas encore disponible."
+      },
+      "status": {
+        "active": "Actif",
+        "paused": "En pause",
+        "notListening": "Non connecté au chat",
+        "revoked": "Accès révoqué sur Twitch",
+        "modHint": "Astuce : passez le bot modérateur de votre chaîne pour qu'il ne soit pas freiné par les limites du chat.",
+        "reconnect": "Reconnecter",
+        "remove": "Retirer le bot",
+        "removeTitle": "Retirer le bot ?",
+        "removeDescription": "Le bot quitte votre chat. Vos réglages et commandes personnalisées sont supprimés.",
+        "removed": "Le bot a été retiré.",
+        "pending": "En attente de confirmation de Twitch"
+      },
+      "settings": {
+        "title": "Réglages",
+        "enabled": "Le bot répond dans le chat",
+        "game": "Jeu",
+        "team": "Équipe",
+        "teamHint": "Laissez vide pour utiliser l'équipe à qui appartient votre chaîne Twitch, ou celle du joueur relié à votre compte.",
+        "teamPlaceholder": "Détection automatique",
+        "teamSearch": "Rechercher une équipe",
+        "teamNoResults": "Aucune équipe trouvée.",
+        "prefix": "Préfixe",
+        "prefixHint": "Jusqu'à 3 caractères avant le nom d'une commande, sans espace. Il ne peut pas commencer par / ou un point.",
+        "cooldown": "Délai entre réponses (secondes)",
+        "cooldownHint": "Temps minimum entre deux réponses à la même commande, de 0 à 300.",
+        "language": "Langue du bot",
+        "timezone": "Fuseau horaire",
+        "teamClear": "Retirer l'équipe",
+        "detected": "Équipe détectée : {team}",
+        "notDetected": "Aucune équipe trouvée à partir de vos comptes. Choisissez-en une dans la liste.",
+        "teamUnavailable": "Équipe indisponible"
+      },
+      "command": {
+        "title": "Commandes",
+        "dialogDescription": "Laissez un texte vide pour garder celui par défaut.",
+        "team": {
+          "title": "Effectif de l'équipe"
+        },
+        "match": {
+          "title": "Matchs en direct et à venir"
+        },
+        "results": {
+          "title": "Derniers résultats"
+        },
+        "enabled": "Commande activée",
+        "disabled": "Désactivée",
+        "name": "Nom de la commande",
+        "count": "Nombre de matchs",
+        "includeStaff": "Inclure le staff",
+        "preview": "Aperçu",
+        "text": {
+          "message": "Message",
+          "item": "Chaque élément",
+          "liveItem": "Match en direct",
+          "empty": "Quand il n'y a rien à afficher"
+        }
+      },
+      "custom": {
+        "title": "Commandes personnalisées",
+        "add": "Ajouter une commande",
+        "addTitle": "Nouvelle commande",
+        "editTitle": "Modifier la commande",
+        "response": "Réponse",
+        "empty": "Aucune commande personnalisée pour le moment.",
+        "deleteTitle": "Supprimer cette commande ?",
+        "deleteDescription": "Le bot arrêtera d'y répondre.",
+        "deleted": "Commande supprimée."
+      },
+      "error": {
+        "validation": "Vérifiez les champs signalés.",
+        "notFound": "Cet élément n'existe plus. Rechargez la page.",
+        "rateLimited": "Trop de requêtes. Patientez un instant.",
+        "limit": "Une chaîne est limitée à {max} commandes personnalisées.",
+        "network": "La requête a échoué. Réessayez."
+      },
+      "fieldError": {
+        "required": "Ce champ est obligatoire.",
+        "tooLong": "Ce texte est trop long.",
+        "invalid": "Valeur invalide.",
+        "taken": "Une autre commande utilise déjà ce nom.",
+        "range": "Valeur hors limites.",
+        "unknownVariable": "Variable inconnue : {variable}"
+      },
+      "variables": {
+        "insert": "Insérer une variable",
+        "hint": "Cliquez sur une variable pour l'insérer dans le texte à l'endroit du curseur.",
+        "general": "Général",
+        "nextmatch": "Prochains matchs",
+        "lastmatch": "Derniers matchs",
+        "name": {
+          "user": "Viewer",
+          "channel": "Chaîne",
+          "team": "Équipe",
+          "list": "Liste des éléments",
+          "player": "Joueur",
+          "role": "Rôle",
+          "opponent": "Adversaire",
+          "opponenttag": "Tag de l'adversaire",
+          "date": "Date",
+          "event": "Événement",
+          "stage": "Phase",
+          "format": "Format",
+          "score": "Score",
+          "result": "Résultat",
+          "shortresult": "Résultat court"
+        },
+        "tooLong": "Le texte est trop long pour insérer cette variable."
       }
     }
   },
@@ -9911,5 +10007,55 @@
   "rosterAnnouncement": {
     "join": "Annonce d'arrivée",
     "left": "Annonce de départ"
+  },
+  "twitchBot": {
+    "title": "Bot Twitch",
+    "intro": "Laissez votre chat interroger GC Stats sur votre équipe : son effectif, ses prochains matchs et ses derniers résultats.",
+    "signIn": "Se connecter avec Twitch",
+    "addBot": "Ajouter le bot",
+    "linkTwitch": "Lier mon compte Twitch",
+    "features": {
+      "title": "Commandes",
+      "team": {
+        "title": "!team",
+        "body": "L'équipe actuelle et ses membres."
+      },
+      "match": {
+        "title": "!match",
+        "body": "Le match en direct ou les prochains."
+      },
+      "results": {
+        "title": "!results",
+        "body": "Les derniers matchs et leurs scores."
+      },
+      "custom": {
+        "title": "Vos commandes",
+        "body": "Changez le préfixe, les noms et les textes, et écrivez vos propres commandes."
+      }
+    },
+    "chat": {
+      "noTeam": "{channel} n'a aucune équipe pour le moment.",
+      "result": {
+        "win": "V",
+        "loss": "D",
+        "draw": "N"
+      },
+      "team": {
+        "message": "{team} : {list}",
+        "item": "{player}",
+        "empty": "{team} n'a pas encore d'effectif."
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "EN DIRECT : {team} {score} {opponent} ({event})",
+        "empty": "Aucun match prévu pour {team}."
+      },
+      "results": {
+        "message": "Derniers matchs de {team} : {list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "Aucun résultat pour {team} pour le moment."
+      }
+    }
   }
 }

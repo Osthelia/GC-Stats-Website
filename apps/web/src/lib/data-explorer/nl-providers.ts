@@ -75,7 +75,8 @@ async function post(url: string, headers: Record<string, string>, body: object, 
     throw new ModelError(`Model request failed: ${error instanceof Error ? error.message : String(error)}`, null, timedOut);
   }
   const text = await response.text().catch(() => "");
-  if (!response.ok) throw new ModelError(`Model responded ${response.status}: ${text.slice(0, 500)}`, response.status, false, isExhausted(response.status, text));
+  if (!response.ok)
+    throw new ModelError(`Model responded ${response.status}: ${text.slice(0, 500)}`, response.status, false, isExhausted(response.status, text));
   try {
     return JSON.parse(text) as Record<string, unknown>;
   } catch {
@@ -171,7 +172,11 @@ const isPrivateRefusal = (error: unknown) => error instanceof Error && error.mes
 /** The models a custom endpoint says it serves. Costs nothing. */
 export async function listEndpointModels(baseUrl: string, apiKey: string): Promise<ModelList> {
   try {
-    const response = await guardedFetch(`${baseUrl}/models`, { method: "GET", headers: { authorization: `Bearer ${apiKey}` }, timeoutMs: KEY_CHECK_TIMEOUT_MS });
+    const response = await guardedFetch(`${baseUrl}/models`, {
+      method: "GET",
+      headers: { authorization: `Bearer ${apiKey}` },
+      timeoutMs: KEY_CHECK_TIMEOUT_MS,
+    });
     if (response.status === 401 || response.status === 403) return { ok: false, reason: "rejected" };
     if (!response.ok) return { ok: false, reason: "unreachable" };
     const payload = (await response.json()) as { data?: { id?: unknown }[] };
@@ -202,7 +207,9 @@ export async function checkEndpoint(credentials: ModelCredentials): Promise<Endp
 
 /** Lists models (Infomaniak: AI products) with the key. Costs nothing. */
 export async function checkModelKey(provider: HostedProvider, apiKey: string): Promise<KeyCheck> {
-  const url = { infomaniak: "https://api.infomaniak.com/1/ai", anthropic: "https://api.anthropic.com/v1/models", openai: "https://api.openai.com/v1/models" }[provider];
+  const url = { infomaniak: "https://api.infomaniak.com/1/ai", anthropic: "https://api.anthropic.com/v1/models", openai: "https://api.openai.com/v1/models" }[
+    provider
+  ];
   const headers: Record<string, string> =
     provider === "anthropic" ? { "x-api-key": apiKey, "anthropic-version": "2023-06-01" } : { authorization: `Bearer ${apiKey}` };
   try {

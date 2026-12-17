@@ -24,7 +24,9 @@ export default async function ForumPage({ params }: { params: Promise<{ game: st
 
   return (
     <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
-      <h1 className="mb-1 text-2xl font-black text-neutral-50">{t("title")} · {GAME_INFO[game].name}</h1>
+      <h1 className="mb-1 text-2xl font-black text-neutral-50">
+        {t("title")} · {GAME_INFO[game].name}
+      </h1>
       <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">{t("stats", { threads: totalThreads, messages: totalMessages })}</p>
 
       <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center">

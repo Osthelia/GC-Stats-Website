@@ -30,6 +30,7 @@ import { getSession } from "@/lib/session";
 import { redirect } from "@/i18n/navigation";
 import { getGlobalAccess, hasAccess } from "@/lib/rbac";
 import { getLinkedDiscordId } from "@/lib/discord-guild-membership";
+import { getLinkedTwitchId } from "@/lib/twitch-bot/channels";
 import type { AppLocale } from "@/i18n/routing";
 import { GAMES } from "@gc-stats/db/game";
 
@@ -62,6 +63,8 @@ export type DashboardAccess = {
   isAuthorAdmin: boolean;
   /** Linked Discord account, the grant of the Discord bot space (/dashboard/discord): the servers they manage come from it. */
   hasDiscord: boolean;
+  /** Linked Twitch account, the grant of the Twitch bot space (/dashboard/twitch) for its own channel. */
+  hasTwitch: boolean;
 };
 
 /** Adds the permissions every team-linked organization gets and strips those it can never hold (news). */
@@ -219,14 +222,15 @@ async function getCombinedDashboardMemberships(userId: string): Promise<Dashboar
 
 /** Cheap "should the nav show the dashboard link" check — same grants as requireDashboardAccess (organization_access, isAuthor, a personal API key, or the global admin override), no permission detail needed. */
 export async function hasDashboardAccess(userId: string): Promise<boolean> {
-  const [memberships, isAuthor, hasApiKey, isGlobalOrgAdmin, discordId] = await Promise.all([
+  const [memberships, isAuthor, hasApiKey, isGlobalOrgAdmin, discordId, twitchId] = await Promise.all([
     getDashboardMemberships(userId),
     getIsAuthor(userId),
     getHasPersonalApiKey(userId),
     hasGlobalOrgOverride(userId),
     getLinkedDiscordId(userId),
+    getLinkedTwitchId(userId),
   ]);
-  return memberships.length > 0 || isAuthor || hasApiKey || isGlobalOrgAdmin || !!discordId;
+  return memberships.length > 0 || isAuthor || hasApiKey || isGlobalOrgAdmin || !!discordId || !!twitchId;
 }
 
 /** Redirects to /login (no session) or / (logged in, but no organization_access, isAuthor grant, personal API key, or global admin override) — use at the top of the /dashboard layout. `memberships` already includes the global admin override entries (see getCombinedDashboardMemberships), so every caller reading it — picker, sidebar, org switcher, per-org access checks — sees every organization for such an admin without extra plumbing. */
@@ -235,17 +239,19 @@ export async function requireDashboardAccess(locale: AppLocale): Promise<Dashboa
   const userId = session?.user?.id;
   if (!userId) redirect({ href: "/login", locale });
 
-  const [memberships, isAuthor, hasApiKey, isAuthorAdmin, discordId] = await Promise.all([
+  const [memberships, isAuthor, hasApiKey, isAuthorAdmin, discordId, twitchId] = await Promise.all([
     getCombinedDashboardMemberships(userId as string),
     getIsAuthor(userId as string),
     getHasPersonalApiKey(userId as string),
     hasGlobalOrgOverride(userId as string),
     getLinkedDiscordId(userId as string),
+    getLinkedTwitchId(userId as string),
   ]);
   const hasDiscord = !!discordId;
-  if (memberships.length === 0 && !isAuthor && !hasApiKey && !isAuthorAdmin && !hasDiscord) redirect({ href: "/", locale });
+  const hasTwitch = !!twitchId;
+  if (memberships.length === 0 && !isAuthor && !hasApiKey && !isAuthorAdmin && !hasDiscord && !hasTwitch) redirect({ href: "/", locale });
 
-  return { userId: userId as string, memberships, isAuthor, hasApiKey, isAuthorAdmin, hasDiscord };
+  return { userId: userId as string, memberships, isAuthor, hasApiKey, isAuthorAdmin, hasDiscord, hasTwitch };
 }
 
 /** /dashboard/discord/* pages, the Discord bot space, gated strictly by a linked Discord account (not by any organization membership). Mirrors requireApiKeyAccess. */
@@ -400,4 +406,15 @@ export async function requireDashboardOrgOwnerActor(organizationId: number): Pro
   const result = await requireDashboardOrgActor(organizationId);
   if (!result.membership.isOwner) throw new Error("Not authorized");
   return result;
+}
+
+/** /dashboard/twitch, the Twitch bot space: gated by a linked Twitch account, which is also the channel managed. */
+export async function requireTwitchAccess(locale: AppLocale): Promise<{ userId: string; twitchId: string }> {
+  const session = await getSession();
+  const userId = session?.user?.id;
+  if (!userId) redirect({ href: "/login", locale });
+
+  const twitchId = await getLinkedTwitchId(userId as string);
+  if (!twitchId) redirect({ href: "/dashboard", locale });
+  return { userId: userId as string, twitchId: twitchId as string };
 }

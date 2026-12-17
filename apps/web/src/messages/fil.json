@@ -1225,26 +1225,15 @@
           },
           "security": {
             "label": "Seguridad",
-            "items": [
-              "Two-factor authentication (secret at recovery codes, naka-encrypt)",
-              "Mga passkey, ang public key lang ang iniingatan"
-            ]
+            "items": ["Two-factor authentication (secret at recovery codes, naka-encrypt)", "Mga passkey, ang public key lang ang iniingatan"]
           },
           "linked": {
             "label": "Mga naka-link na account",
-            "items": [
-              "ID sa Discord, Twitch o Twitter/X",
-              "Pangalan at avatar sa platform na iyon",
-              "Mga login token, ginagamit lang para mag-sign in ka"
-            ]
+            "items": ["ID sa Discord, Twitch o Twitter/X", "Pangalan at avatar sa platform na iyon", "Mga login token, ginagamit lang para mag-sign in ka"]
           },
           "developers": {
             "label": "Mga developer",
-            "items": [
-              "Mga API key",
-              "Mga OAuth application at mga pahintulot na ibinigay mo",
-              "Kasaysayan ng mga tawag sa API"
-            ]
+            "items": ["Mga API key", "Mga OAuth application at mga pahintulot na ibinigay mo", "Kasaysayan ng mga tawag sa API"]
           }
         },
         "source": "Ikaw, sa pag-sign up at sa iyong settings. Ang mga naka-link na account ay ipinapadala ng platform kapag ini link mo ang mga ito.",
@@ -1256,11 +1245,7 @@
         "groups": {
           "loginLog": {
             "label": "Kasaysayan ng login",
-            "items": [
-              "Mga login, bigong login at pagbabago sa seguridad",
-              "Petsa",
-              "IP address"
-            ]
+            "items": ["Mga login, bigong login at pagbabago sa seguridad", "Petsa", "IP address"]
           },
           "accessLogs": {
             "label": "Mga access log",
@@ -1283,10 +1268,7 @@
         "groups": {
           "requests": {
             "label": "Ang iyong mga request",
-            "items": [
-              "Mga mungkahing pagbabago at ang usapan tungkol dito kasama ang team",
-              "Mga report na ipinapadala mo"
-            ]
+            "items": ["Mga mungkahing pagbabago at ang usapan tungkol dito kasama ang team", "Mga report na ipinapadala mo"]
           },
           "moderation": {
             "label": "Moderation",
@@ -1306,28 +1288,15 @@
         "groups": {
           "identity": {
             "label": "Pagkakakilanlan",
-            "items": [
-              "Handle at mga dating handle",
-              "Pangalan at apelyido",
-              "Bansa",
-              "Pronouns",
-              "Petsa ng kapanganakan",
-              "Bio at socials"
-            ]
+            "items": ["Handle at mga dating handle", "Pangalan at apelyido", "Bansa", "Pronouns", "Petsa ng kapanganakan", "Bio at socials"]
           },
           "career": {
             "label": "Karera",
-            "items": [
-              "Mga team at papel",
-              "Mga torneo at laban na nilaro",
-              "Mga organisasyon at production credits"
-            ]
+            "items": ["Mga team at papel", "Mga torneo at laban na nilaro", "Mga organisasyon at production credits"]
           },
           "hidden": {
             "label": "Hindi kailanman ipinapakita",
-            "items": [
-              "Mga Riot account, ginagamit lang para i-link ang stats ng laban sa tamang profile"
-            ]
+            "items": ["Mga Riot account, ginagamit lang para i-link ang stats ng laban sa tamang profile"]
           }
         },
         "source": "Ang tao mismo o ang kanyang organisasyon, ang aming team mula sa mga pampublikong source (Liquipedia, opisyal na anunsyo), o ang komunidad sa pamamagitan ng mungkahing inaprubahan ng aming team. Galing ang mga Riot account sa opisyal na API ng Riot Games o sa Leaguepedia, o inilalagay ng aming team.",
@@ -1339,13 +1308,7 @@
         "groups": {
           "stats": {
             "label": "Para sa bawat nilarong Valorant match",
-            "items": [
-              "Mga agent na nilaro",
-              "Kills, deaths at assists",
-              "Damage",
-              "Ekonomiya at loadout",
-              "Mga posisyon sa mapa"
-            ]
+            "items": ["Mga agent na nilaro", "Kills, deaths at assists", "Damage", "Ekonomiya at loadout", "Mga posisyon sa mapa"]
           },
           "league": {
             "label": "Para sa bawat nilarong League of Legends game",
@@ -1368,11 +1331,7 @@
         "groups": {
           "content": {
             "label": "Ang ipinopost mo",
-            "items": [
-              "Mga mensahe sa forum",
-              "Mga reaksyon",
-              "Mga hula at grupo sa Pick'em"
-            ]
+            "items": ["Mga mensahe sa forum", "Mga reaksyon", "Mga hula at grupo sa Pick'em"]
           }
         },
         "source": "Ikaw.",
@@ -1865,7 +1824,8 @@
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord bot",
     "productResources": "Mga Resource",
-    "productDataExplorer": "Data Explorer"
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Twitch bot"
   },
   "forum": {
     "overview": {
@@ -6586,7 +6546,9 @@
       "webhooks": "Webhooks",
       "discordSpace": "Discord bot",
       "discordServers": "Aking mga server",
-      "dataExplorer": "Data Explorer"
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Twitch bot",
+      "twitchChannel": "Aking channel"
     },
     "switcher": {
       "selectOrganization": "Pumili ng organisasyon",
@@ -6594,7 +6556,8 @@
       "apiKeySpace": "Espasyo ng API key",
       "adminAccess": "Admin",
       "authorAdminSpace": "Mga May Akda",
-      "discordSpace": "Discord bot"
+      "discordSpace": "Discord bot",
+      "twitchSpace": "Twitch bot"
     },
     "picker": {
       "title": "Iyong mga organisasyon",
@@ -6608,7 +6571,8 @@
       "noResults": "Walang nahanap na organisasyon.",
       "adminBadge": "Admin",
       "authorAdminSpace": "Mga May Akda",
-      "discordSpace": "Discord bot"
+      "discordSpace": "Discord bot",
+      "twitchSpace": "Twitch bot"
     },
     "authors": {
       "title": "Mga May Akda",
@@ -8100,6 +8064,138 @@
           "notEnabled": "Hindi bukas ang Data Explorer sa organisasyon mo.",
           "failed": "Hindi na-save ang pagbabago."
         }
+      }
+    },
+    "twitch": {
+      "title": "Twitch bot",
+      "subtitle": "I-set up ang mga command ng GC Stats bot sa iyong chat.",
+      "save": "I-save",
+      "saved": "Na-save.",
+      "cancel": "Kanselahin",
+      "edit": "I-edit",
+      "delete": "Burahin",
+      "add": {
+        "title": "Idagdag ang bot sa iyong channel",
+        "body": "Hihilingin ng Twitch na payagan mo ang GC Stats bot na magbasa at magsulat sa iyong chat.",
+        "button": "Idagdag gamit ang Twitch"
+      },
+      "outcome": {
+        "added": "Sumali na ang bot sa iyong chat.",
+        "botAuthorized": "Awtorisado na ang account ng bot.",
+        "denied": "Tinanggihan ang awtorisasyon, hindi naidagdag ang bot.",
+        "failed": "Nabigo ang koneksyon sa Twitch. Subukan muli.",
+        "wrongAccount": "Mag sign in sa Twitch gamit ang inaasahang account, pagkatapos ay subukan muli.",
+        "subscribeFailed": "Na-save ang iyong channel pero hindi nakasali ang bot sa chat. Ikonekta ito muli maya maya.",
+        "unavailable": "Hindi pa available ang Twitch bot."
+      },
+      "status": {
+        "active": "Aktibo",
+        "paused": "Naka-pause",
+        "notListening": "Hindi nakakonekta sa chat",
+        "revoked": "Binawi ang access sa Twitch",
+        "modHint": "Tip: gawing moderator ng iyong channel ang bot para hindi ito bumagal dahil sa mga limitasyon ng chat.",
+        "reconnect": "Ikonekta muli",
+        "remove": "Alisin ang bot",
+        "removeTitle": "Alisin ang bot?",
+        "removeDescription": "Aalis ang bot sa iyong chat. Buburahin ang iyong mga setting at custom command.",
+        "removed": "Naalis na ang bot.",
+        "pending": "Naghihintay ng kumpirmasyon mula sa Twitch"
+      },
+      "settings": {
+        "title": "Mga setting",
+        "enabled": "Sumasagot ang bot sa chat",
+        "game": "Laro",
+        "team": "Team",
+        "teamHint": "Iwanang blangko para gamitin ang team na may-ari ng Twitch channel mo, o ang team ng player na naka-link sa account mo.",
+        "teamPlaceholder": "Awtomatikong pagtukoy",
+        "teamSearch": "Maghanap ng team",
+        "teamNoResults": "Walang nahanap na team.",
+        "prefix": "Prefix",
+        "prefixHint": "Hanggang 3 character bago ang pangalan ng command, walang espasyo. Hindi ito maaaring magsimula sa / o tuldok.",
+        "cooldown": "Cooldown (segundo)",
+        "cooldownHint": "Pinakamaikling oras sa pagitan ng dalawang sagot sa parehong command, mula 0 hanggang 300.",
+        "language": "Wika ng bot",
+        "timezone": "Timezone",
+        "teamClear": "Alisin ang team",
+        "detected": "Natukoy na team: {team}",
+        "notDetected": "Walang nahanap na team mula sa mga account mo. Pumili ng isa sa listahan.",
+        "teamUnavailable": "Hindi available ang team"
+      },
+      "command": {
+        "title": "Mga command",
+        "dialogDescription": "Iwang blangko ang text para manatili ang default.",
+        "team": {
+          "title": "Roster ng team"
+        },
+        "match": {
+          "title": "Mga live at paparating na laban"
+        },
+        "results": {
+          "title": "Mga pinakabagong resulta"
+        },
+        "enabled": "Naka-enable ang command",
+        "disabled": "Naka-disable",
+        "name": "Pangalan ng command",
+        "count": "Bilang ng mga laban",
+        "includeStaff": "Isama ang staff",
+        "preview": "Preview",
+        "text": {
+          "message": "Mensahe",
+          "item": "Bawat entry",
+          "liveItem": "Live na laban",
+          "empty": "Kapag walang maipapakita"
+        }
+      },
+      "custom": {
+        "title": "Mga custom command",
+        "add": "Magdagdag ng command",
+        "addTitle": "Bagong command",
+        "editTitle": "I-edit ang command",
+        "response": "Sagot",
+        "empty": "Wala pang custom command.",
+        "deleteTitle": "Burahin ang command na ito?",
+        "deleteDescription": "Titigil na ang bot sa pagsagot dito.",
+        "deleted": "Nabura ang command."
+      },
+      "error": {
+        "validation": "Suriin ang mga naka-highlight na field.",
+        "notFound": "Wala na ang item na ito. I-reload ang page.",
+        "rateLimited": "Masyadong maraming request. Maghintay sandali.",
+        "limit": "Limitado sa {max} custom command ang isang channel.",
+        "network": "Nabigo ang request. Subukan muli."
+      },
+      "fieldError": {
+        "required": "Kinakailangan ang field na ito.",
+        "tooLong": "Masyadong mahaba ang text na ito.",
+        "invalid": "Hindi wastong value.",
+        "taken": "May ibang command nang gumagamit ng pangalang ito.",
+        "range": "Wala sa saklaw ang value.",
+        "unknownVariable": "Hindi kilalang variable: {variable}"
+      },
+      "variables": {
+        "insert": "Maglagay ng variable",
+        "hint": "I-click ang isang variable para ipasok ito sa teksto, sa posisyon ng cursor.",
+        "general": "Pangkalahatan",
+        "nextmatch": "Mga susunod na laban",
+        "lastmatch": "Mga huling laban",
+        "name": {
+          "user": "Manonood",
+          "channel": "Channel",
+          "team": "Team",
+          "list": "Listahan ng mga entry",
+          "player": "Manlalaro",
+          "role": "Role",
+          "opponent": "Kalaban",
+          "opponenttag": "Tag ng kalaban",
+          "date": "Petsa",
+          "event": "Event",
+          "stage": "Stage",
+          "format": "Format",
+          "score": "Score",
+          "result": "Resulta",
+          "shortresult": "Maikling resulta"
+        },
+        "tooLong": "Masyadong mahaba ang teksto para maipasok ang variable na ito."
       }
     }
   },
@@ -9911,5 +10007,55 @@
   "rosterAnnouncement": {
     "join": "Anunsyo ng pagsali",
     "left": "Anunsyo ng pag-alis"
+  },
+  "twitchBot": {
+    "title": "Twitch bot",
+    "intro": "Hayaang magtanong ang iyong chat sa GC Stats tungkol sa iyong team: ang roster, mga susunod na laban at pinakabagong resulta nito.",
+    "signIn": "Mag sign in gamit ang Twitch",
+    "addBot": "Idagdag ang bot",
+    "linkTwitch": "I-link ang aking Twitch account",
+    "features": {
+      "title": "Mga command",
+      "team": {
+        "title": "!team",
+        "body": "Ang kasalukuyang team at mga miyembro nito."
+      },
+      "match": {
+        "title": "!match",
+        "body": "Ang live na laban o ang mga susunod."
+      },
+      "results": {
+        "title": "!results",
+        "body": "Ang mga pinakabagong laban at ang mga score nito."
+      },
+      "custom": {
+        "title": "Iyong mga command",
+        "body": "Palitan ang prefix, mga pangalan at mga text, at gumawa ng sarili mong mga command."
+      }
+    },
+    "chat": {
+      "noTeam": "Walang team si {channel} sa ngayon.",
+      "result": {
+        "win": "P",
+        "loss": "T",
+        "draw": "TB"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "Wala pang roster ang {team}."
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "LIVE: {team} {score} {opponent} ({event})",
+        "empty": "Walang nakaiskedyul na laban para sa {team}."
+      },
+      "results": {
+        "message": "Mga pinakabagong laban ng {team}: {list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "Wala pang resulta para sa {team}."
+      }
+    }
   }
 }

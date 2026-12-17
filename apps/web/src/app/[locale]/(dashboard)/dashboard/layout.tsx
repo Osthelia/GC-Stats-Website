@@ -80,6 +80,7 @@ export default async function DashboardLayout({ children, params }: { children: 
                     isAuthor={access.isAuthor}
                     hasApiKey={access.hasApiKey}
                     hasDiscord={access.hasDiscord}
+                    hasTwitch={access.hasTwitch}
                     isAuthorAdmin={access.isAuthorAdmin}
                     isAdmin={isAdmin}
                     games={publicGames()}

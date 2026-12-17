@@ -62,9 +62,7 @@ function ResultChart({ rows, columns, format }: { rows: ExplorerRow[]; columns: 
   return (
     <div className="space-y-3 rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold text-neutral-50">
-          {t("chartTitle", { measure: memberLabel(measure.member), count: data.length })}
-        </h2>
+        <h2 className="text-sm font-semibold text-neutral-50">{t("chartTitle", { measure: memberLabel(measure.member), count: data.length })}</h2>
         {measures.length > 1 && (
           <PublicSelect value={measure.member} onChange={setPicked} options={measures.map((m) => ({ value: m.member, label: memberLabel(m.member) }))} />
         )}
@@ -76,10 +74,19 @@ function ResultChart({ rows, columns, format }: { rows: ExplorerRow[]; columns: 
             <CartesianGrid stroke="#262626" horizontal={false} />
             <XAxis type="number" tick={AXIS_TICK} tickLine={false} axisLine={false} />
             {/* Keyed by row: two rows can share a label. */}
-            <YAxis type="category" dataKey="id" width={150} tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "#404040" }} interval={0} tickFormatter={(id: number) => {
-              const text = data[id]?.label ?? "";
-              return text.length > 22 ? `${text.slice(0, 21)}…` : text;
-            }} />
+            <YAxis
+              type="category"
+              dataKey="id"
+              width={150}
+              tick={AXIS_TICK}
+              tickLine={false}
+              axisLine={{ stroke: "#404040" }}
+              interval={0}
+              tickFormatter={(id: number) => {
+                const text = data[id]?.label ?? "";
+                return text.length > 22 ? `${text.slice(0, 21)}…` : text;
+              }}
+            />
             <Tooltip
               cursor={{ fill: "#ffffff", opacity: 0.04 }}
               content={({ active, payload }) => {
@@ -108,7 +115,10 @@ export function ExplorerResults({ result, pending }: { result: ExplorerResult | 
 
   if (pending) {
     return (
-      <div role="status" className="flex items-center justify-center gap-3 rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] px-6 py-16 text-sm text-neutral-400">
+      <div
+        role="status"
+        className="flex items-center justify-center gap-3 rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] px-6 py-16 text-sm text-neutral-400"
+      >
         <Loader2 className="size-5 animate-spin text-[#e4ae22]" />
         {t("results.loading")}
       </div>
@@ -126,7 +136,9 @@ export function ExplorerResults({ result, pending }: { result: ExplorerResult | 
 
   const { rows, columns, truncated } = result;
   if (rows.length === 0) {
-    return <p className="rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] px-6 py-12 text-center text-sm text-neutral-400">{t("results.empty")}</p>;
+    return (
+      <p className="rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] px-6 py-12 text-center text-sm text-neutral-400">{t("results.empty")}</p>
+    );
   }
 
   return (
@@ -153,7 +165,10 @@ export function ExplorerResults({ result, pending }: { result: ExplorerResult | 
               {rows.map((row, index) => (
                 <tr key={index} className="border-t border-neutral-800 transition-colors hover:bg-white/[0.03]">
                   {columns.map((column) => (
-                    <td key={column.key} className={`px-4 py-2 whitespace-nowrap text-neutral-200 ${column.kind === "measure" ? "text-end tabular-nums" : "text-start"}`}>
+                    <td
+                      key={column.key}
+                      className={`px-4 py-2 whitespace-nowrap text-neutral-200 ${column.kind === "measure" ? "text-end tabular-nums" : "text-start"}`}
+                    >
                       {format(column, row)}
                     </td>
                   ))}

@@ -74,7 +74,11 @@ const describe = (member: ExplorerMember, isDimension: boolean) =>
   member.name + (isDimension ? MARK[member.type] : "") + (member.description ? ` (${shorten(member.description)})` : "");
 
 /** The first sentence of a view says what it is, the rules say when to use it. */
-const summary = (description: string | undefined) => description?.trim().replace(/\s+/g, " ").split(/(?<=\.) /)[0];
+const summary = (description: string | undefined) =>
+  description
+    ?.trim()
+    .replace(/\s+/g, " ")
+    .split(/(?<=\.) /)[0];
 
 /** `operator_kills`, `melee_kills`: one number per weapon, folded into a single entry. */
 const WEAPON_KILLS = /^(?!total_|trade_)([a-z]+)_kills$/;
@@ -89,7 +93,8 @@ function fold(members: ExplorerMember[], isDimension: boolean): string[] {
   const foldClutches = clutches.length >= 4;
   const folded = new Set([...(foldWeapons ? weapons : []), ...(foldClutches ? clutches : [])].map((m) => m.name));
   const entries = members.filter((m) => !folded.has(m.name)).map((m) => describe(m, isDimension));
-  if (foldWeapons) entries.push(`<weapon>_kills# for weapon in ${weapons.map((m) => m.name.replace(WEAPON_KILLS, "$1")).join(", ")} (kills in the round with that weapon)`);
+  if (foldWeapons)
+    entries.push(`<weapon>_kills# for weapon in ${weapons.map((m) => m.name.replace(WEAPON_KILLS, "$1")).join(", ")} (kills in the round with that weapon)`);
   if (foldClutches) entries.push("total_clutches_1v<1 to 5>_<won|played>");
   return entries;
 }
@@ -121,16 +126,33 @@ function catalogue(views: ExplorerView[]): string {
   }
 
   const section = (title: string, description: string | undefined, entries: Entry[]) => {
-    const dimensions = fold(entries.filter((e) => e.isDimension).map((e) => e.member), true);
-    const measures = fold(entries.filter((e) => !e.isDimension).map((e) => e.member), false);
-    return [`## ${title}`, description, dimensions.length ? `Dimensions: ${dimensions.join("; ")}` : "", measures.length ? `Measures: ${measures.join("; ")}` : ""]
+    const dimensions = fold(
+      entries.filter((e) => e.isDimension).map((e) => e.member),
+      true,
+    );
+    const measures = fold(
+      entries.filter((e) => !e.isDimension).map((e) => e.member),
+      false,
+    );
+    return [
+      `## ${title}`,
+      description,
+      dimensions.length ? `Dimensions: ${dimensions.join("; ")}` : "",
+      measures.length ? `Measures: ${measures.join("; ")}` : "",
+    ]
       .filter(Boolean)
       .join("\n");
   };
 
   return [
     ...[...groups].map(([names, entries]) => section(names.split(", ").length === views.length ? "All views" : `Shared by ${names}`, undefined, entries)),
-    ...views.map((view) => section(view.name, summary(view.description), entriesOf(view).filter((entry) => !isShared(entry)))),
+    ...views.map((view) =>
+      section(
+        view.name,
+        summary(view.description),
+        entriesOf(view).filter((entry) => !isShared(entry)),
+      ),
+    ),
   ].join("\n\n");
 }
 

@@ -28,7 +28,13 @@ export function parseBaseUrl(value: unknown): { ok: true; baseUrl: string } | { 
   if (!checked.ok) return { ok: false, error: URL_ERRORS[checked.error] };
   const url = new URL(checked.url);
   if (url.search || url.hash) return { ok: false, error: "urlInvalid" };
-  return { ok: true, baseUrl: url.toString().replace(/\/+$/, "").replace(/\/(chat\/completions|models)$/, "") };
+  return {
+    ok: true,
+    baseUrl: url
+      .toString()
+      .replace(/\/+$/, "")
+      .replace(/\/(chat\/completions|models)$/, ""),
+  };
 }
 
 export function parseModelName(value: unknown): { ok: true; model: string } | { ok: false; error: EndpointError } {

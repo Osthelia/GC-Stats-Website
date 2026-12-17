@@ -18,7 +18,10 @@ const ACCENTS: Record<string, string> = Object.fromEntries(
 
 /** Case, accents, spaces and punctuation don't change which team is meant. */
 export function teamNameKey(name: string): string {
-  return name.toLowerCase().replace(/[àâäáãåèêëéìîïíòôöóõøùûüúýÿçñß]/g, (c) => ACCENTS[c] ?? c).replace(/[^\p{L}\p{N}]/gu, "");
+  return name
+    .toLowerCase()
+    .replace(/[àâäáãåèêëéìîïíòôöóõøùûüúýÿçñß]/g, (c) => ACCENTS[c] ?? c)
+    .replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 export function teamHandleKey(handle: string): string {

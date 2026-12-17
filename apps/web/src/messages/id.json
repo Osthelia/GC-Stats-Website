@@ -1225,26 +1225,15 @@
           },
           "security": {
             "label": "Keamanan",
-            "items": [
-              "Autentikasi dua faktor (rahasia dan kode pemulihan, terenkripsi)",
-              "Passkey, hanya kunci publik yang disimpan"
-            ]
+            "items": ["Autentikasi dua faktor (rahasia dan kode pemulihan, terenkripsi)", "Passkey, hanya kunci publik yang disimpan"]
           },
           "linked": {
             "label": "Akun tertaut",
-            "items": [
-              "ID Discord, Twitch, atau Twitter/X",
-              "Nama dan avatar di platform tersebut",
-              "Token login, hanya digunakan untuk memasukkan Anda"
-            ]
+            "items": ["ID Discord, Twitch, atau Twitter/X", "Nama dan avatar di platform tersebut", "Token login, hanya digunakan untuk memasukkan Anda"]
           },
           "developers": {
             "label": "Pengembang",
-            "items": [
-              "Kunci API",
-              "Aplikasi OAuth dan otorisasi yang Anda berikan",
-              "Riwayat panggilan API"
-            ]
+            "items": ["Kunci API", "Aplikasi OAuth dan otorisasi yang Anda berikan", "Riwayat panggilan API"]
           }
         },
         "source": "Anda, saat mendaftar dan di pengaturan. Akun tertaut dikirim oleh platform saat Anda menautkannya.",
@@ -1256,11 +1245,7 @@
         "groups": {
           "loginLog": {
             "label": "Riwayat login",
-            "items": [
-              "Login, login gagal, dan perubahan keamanan",
-              "Tanggal",
-              "Alamat IP"
-            ]
+            "items": ["Login, login gagal, dan perubahan keamanan", "Tanggal", "Alamat IP"]
           },
           "accessLogs": {
             "label": "Log akses",
@@ -1283,18 +1268,11 @@
         "groups": {
           "requests": {
             "label": "Permintaan Anda",
-            "items": [
-              "Usulan perubahan dan diskusinya dengan tim",
-              "Laporan yang Anda kirim"
-            ]
+            "items": ["Usulan perubahan dan diskusinya dengan tim", "Laporan yang Anda kirim"]
           },
           "moderation": {
             "label": "Moderasi",
-            "items": [
-              "Peringatan dan sanksi, beserta alasannya",
-              "Pesan yang terdeteksi oleh filter otomatis kami",
-              "Riwayat tindakan moderasi"
-            ]
+            "items": ["Peringatan dan sanksi, beserta alasannya", "Pesan yang terdeteksi oleh filter otomatis kami", "Riwayat tindakan moderasi"]
           }
         },
         "source": "Permintaan dan laporan Anda, serta keputusan tim moderasi kami.",
@@ -1317,17 +1295,11 @@
           },
           "career": {
             "label": "Karier",
-            "items": [
-              "Tim dan peran",
-              "Turnamen dan pertandingan yang dimainkan",
-              "Organisasi dan kredit produksi"
-            ]
+            "items": ["Tim dan peran", "Turnamen dan pertandingan yang dimainkan", "Organisasi dan kredit produksi"]
           },
           "hidden": {
             "label": "Tidak pernah ditampilkan",
-            "items": [
-              "Akun Riot, hanya digunakan untuk menautkan statistik pertandingan ke profil yang tepat"
-            ]
+            "items": ["Akun Riot, hanya digunakan untuk menautkan statistik pertandingan ke profil yang tepat"]
           }
         },
         "source": "Orang itu sendiri atau organisasinya, tim kami dari sumber publik (Liquipedia, pengumuman resmi), atau komunitas melalui usulan yang disetujui tim kami. Akun Riot berasal dari API resmi Riot Games atau Leaguepedia, atau dimasukkan oleh tim kami.",
@@ -1339,13 +1311,7 @@
         "groups": {
           "stats": {
             "label": "Untuk setiap pertandingan Valorant yang dimainkan",
-            "items": [
-              "Agen yang dimainkan",
-              "Kill, death, dan assist",
-              "Damage",
-              "Ekonomi dan perlengkapan",
-              "Posisi di peta"
-            ]
+            "items": ["Agen yang dimainkan", "Kill, death, dan assist", "Damage", "Ekonomi dan perlengkapan", "Posisi di peta"]
           },
           "league": {
             "label": "Untuk setiap game League of Legends yang dimainkan",
@@ -1368,11 +1334,7 @@
         "groups": {
           "content": {
             "label": "Yang Anda posting",
-            "items": [
-              "Pesan forum",
-              "Reaksi",
-              "Prediksi dan grup Pick'em"
-            ]
+            "items": ["Pesan forum", "Reaksi", "Prediksi dan grup Pick'em"]
           }
         },
         "source": "Anda.",
@@ -1865,7 +1827,8 @@
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot Discord",
     "productResources": "Sumber daya",
-    "productDataExplorer": "Data Explorer"
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Bot Twitch"
   },
   "forum": {
     "overview": {
@@ -6586,7 +6549,9 @@
       "webhooks": "Webhook",
       "discordSpace": "Bot Discord",
       "discordServers": "Server saya",
-      "dataExplorer": "Data Explorer"
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Bot Twitch",
+      "twitchChannel": "Saluran saya"
     },
     "switcher": {
       "selectOrganization": "Pilih organisasi",
@@ -6594,7 +6559,8 @@
       "apiKeySpace": "Ruang kunci API",
       "adminAccess": "Admin",
       "authorAdminSpace": "Penulis",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "picker": {
       "title": "Organisasi Anda",
@@ -6608,7 +6574,8 @@
       "noResults": "Organisasi tidak ditemukan.",
       "adminBadge": "Admin",
       "authorAdminSpace": "Penulis",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "authors": {
       "title": "Penulis",
@@ -8100,6 +8067,138 @@
           "notEnabled": "Data Explorer tidak dibuka untuk organisasi Anda.",
           "failed": "Perubahan tidak dapat disimpan."
         }
+      }
+    },
+    "twitch": {
+      "title": "Bot Twitch",
+      "subtitle": "Atur perintah bot GC Stats di chat Anda.",
+      "save": "Simpan",
+      "saved": "Tersimpan.",
+      "cancel": "Batal",
+      "edit": "Sunting",
+      "delete": "Hapus",
+      "add": {
+        "title": "Tambahkan bot ke saluran Anda",
+        "body": "Twitch akan meminta Anda mengizinkan bot GC Stats membaca dan menulis di chat Anda.",
+        "button": "Tambahkan dengan Twitch"
+      },
+      "outcome": {
+        "added": "Bot telah bergabung ke chat Anda.",
+        "botAuthorized": "Akun bot sudah diotorisasi.",
+        "denied": "Otorisasi ditolak, bot tidak ditambahkan.",
+        "failed": "Koneksi dengan Twitch gagal. Coba lagi.",
+        "wrongAccount": "Masuk ke Twitch dengan akun yang diminta, lalu coba lagi.",
+        "subscribeFailed": "Saluran Anda tersimpan tetapi bot tidak dapat bergabung ke chat. Hubungkan kembali sebentar lagi.",
+        "unavailable": "Bot Twitch belum tersedia."
+      },
+      "status": {
+        "active": "Aktif",
+        "paused": "Dijeda",
+        "notListening": "Tidak terhubung ke chat",
+        "revoked": "Akses dicabut di Twitch",
+        "modHint": "Tips: jadikan bot sebagai moderator saluran Anda agar tidak diperlambat oleh batasan chat.",
+        "reconnect": "Hubungkan kembali",
+        "remove": "Hapus bot",
+        "removeTitle": "Hapus bot?",
+        "removeDescription": "Bot akan keluar dari chat Anda. Pengaturan dan perintah kustom Anda dihapus.",
+        "removed": "Bot telah dihapus.",
+        "pending": "Menunggu konfirmasi Twitch"
+      },
+      "settings": {
+        "title": "Pengaturan",
+        "enabled": "Bot menjawab di chat",
+        "game": "Gim",
+        "team": "Tim",
+        "teamHint": "Kosongkan untuk memakai tim pemilik channel Twitch kamu, atau tim pemain yang tertaut dengan akun kamu.",
+        "teamPlaceholder": "Deteksi otomatis",
+        "teamSearch": "Cari tim",
+        "teamNoResults": "Tim tidak ditemukan.",
+        "prefix": "Awalan",
+        "prefixHint": "Maksimal 3 karakter sebelum nama perintah, tanpa spasi. Tidak boleh diawali / atau titik.",
+        "cooldown": "Jeda (detik)",
+        "cooldownHint": "Waktu minimum antara dua jawaban untuk perintah yang sama, dari 0 hingga 300.",
+        "language": "Bahasa bot",
+        "timezone": "Zona waktu",
+        "teamClear": "Hapus tim",
+        "detected": "Tim terdeteksi: {team}",
+        "notDetected": "Tidak ada tim yang ditemukan dari akun kamu. Pilih satu dari daftar.",
+        "teamUnavailable": "Tim tidak tersedia"
+      },
+      "command": {
+        "title": "Perintah",
+        "dialogDescription": "Biarkan teks kosong untuk memakai teks bawaan.",
+        "team": {
+          "title": "Roster tim"
+        },
+        "match": {
+          "title": "Pertandingan langsung dan mendatang"
+        },
+        "results": {
+          "title": "Hasil terbaru"
+        },
+        "enabled": "Perintah aktif",
+        "disabled": "Nonaktif",
+        "name": "Nama perintah",
+        "count": "Jumlah pertandingan",
+        "includeStaff": "Sertakan staf",
+        "preview": "Pratinjau",
+        "text": {
+          "message": "Pesan",
+          "item": "Setiap entri",
+          "liveItem": "Pertandingan langsung",
+          "empty": "Saat tidak ada yang bisa ditampilkan"
+        }
+      },
+      "custom": {
+        "title": "Perintah kustom",
+        "add": "Tambah perintah",
+        "addTitle": "Perintah baru",
+        "editTitle": "Sunting perintah",
+        "response": "Jawaban",
+        "empty": "Belum ada perintah kustom.",
+        "deleteTitle": "Hapus perintah ini?",
+        "deleteDescription": "Bot akan berhenti menjawabnya.",
+        "deleted": "Perintah dihapus."
+      },
+      "error": {
+        "validation": "Periksa kolom yang ditandai.",
+        "notFound": "Item ini sudah tidak ada. Muat ulang halaman.",
+        "rateLimited": "Terlalu banyak permintaan. Tunggu sebentar.",
+        "limit": "Satu saluran dibatasi {max} perintah kustom.",
+        "network": "Permintaan gagal. Coba lagi."
+      },
+      "fieldError": {
+        "required": "Kolom ini wajib diisi.",
+        "tooLong": "Teks ini terlalu panjang.",
+        "invalid": "Nilai tidak valid.",
+        "taken": "Perintah lain sudah memakai nama ini.",
+        "range": "Nilai di luar rentang.",
+        "unknownVariable": "Variabel tidak dikenal: {variable}"
+      },
+      "variables": {
+        "insert": "Sisipkan variabel",
+        "hint": "Klik variabel untuk menyisipkannya ke dalam teks, di posisi kursor.",
+        "general": "Umum",
+        "nextmatch": "Pertandingan berikutnya",
+        "lastmatch": "Pertandingan terakhir",
+        "name": {
+          "user": "Penonton",
+          "channel": "Saluran",
+          "team": "Tim",
+          "list": "Daftar entri",
+          "player": "Pemain",
+          "role": "Peran",
+          "opponent": "Lawan",
+          "opponenttag": "Tag lawan",
+          "date": "Tanggal",
+          "event": "Acara",
+          "stage": "Babak",
+          "format": "Format",
+          "score": "Skor",
+          "result": "Hasil",
+          "shortresult": "Hasil singkat"
+        },
+        "tooLong": "Teks terlalu panjang untuk menyisipkan variabel ini."
       }
     }
   },
@@ -9911,5 +10010,55 @@
   "rosterAnnouncement": {
     "join": "Pengumuman bergabung",
     "left": "Pengumuman keluar"
+  },
+  "twitchBot": {
+    "title": "Bot Twitch",
+    "intro": "Biarkan chat Anda bertanya kepada GC Stats tentang tim Anda: rosternya, pertandingan berikutnya, dan hasil terbarunya.",
+    "signIn": "Masuk dengan Twitch",
+    "addBot": "Tambahkan bot",
+    "linkTwitch": "Tautkan akun Twitch saya",
+    "features": {
+      "title": "Perintah",
+      "team": {
+        "title": "!team",
+        "body": "Tim saat ini beserta anggotanya."
+      },
+      "match": {
+        "title": "!match",
+        "body": "Pertandingan langsung atau yang berikutnya."
+      },
+      "results": {
+        "title": "!results",
+        "body": "Pertandingan terbaru beserta skornya."
+      },
+      "custom": {
+        "title": "Perintah Anda",
+        "body": "Ubah awalan, nama, dan teks, serta buat perintah Anda sendiri."
+      }
+    },
+    "chat": {
+      "noTeam": "{channel} saat ini tidak punya tim.",
+      "result": {
+        "win": "M",
+        "loss": "K",
+        "draw": "S"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team} belum memiliki roster."
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "LANGSUNG: {team} {score} {opponent} ({event})",
+        "empty": "Tidak ada pertandingan terjadwal untuk {team}."
+      },
+      "results": {
+        "message": "Pertandingan terbaru {team}: {list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "Belum ada hasil untuk {team}."
+      }
+    }
   }
 }

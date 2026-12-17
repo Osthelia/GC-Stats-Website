@@ -76,7 +76,11 @@ export default async function OpenDataDatasetPage({
         <p className="max-w-2xl text-sm leading-relaxed text-neutral-400">{t(`datasets.${dataset}.description`)}</p>
       </div>
 
-      {blocked ? <OpenDataAccessNotice reason={blocked} callbackPath={`/${game}/opendata/${dataset}`} /> : <OpenDataExplorer game={game} dataset={dataset} initial={initial} />}
+      {blocked ? (
+        <OpenDataAccessNotice reason={blocked} callbackPath={`/${game}/opendata/${dataset}`} />
+      ) : (
+        <OpenDataExplorer game={game} dataset={dataset} initial={initial} />
+      )}
     </div>
   );
 }

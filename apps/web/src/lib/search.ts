@@ -17,7 +17,15 @@ import { db } from "@gc-stats/db/client";
 import { organizations, gameTables } from "@gc-stats/db";
 import { organizationHasNoTeam } from "@/lib/organization-team-link";
 import { searchTermWords, stripAccents, stripSpecialChars } from "@/lib/search-typo";
-import { specialCharFoldedIlike, specialCharFoldedArrayIlike, specialCharExactRank, specialCharPrefixRank, matchAllWords, fuzzyMatch, fuzzySimilarity } from "@/lib/db-search";
+import {
+  specialCharFoldedIlike,
+  specialCharFoldedArrayIlike,
+  specialCharExactRank,
+  specialCharPrefixRank,
+  matchAllWords,
+  fuzzyMatch,
+  fuzzySimilarity,
+} from "@/lib/db-search";
 import { getEntityLogosBatch, themedLogoUrls } from "@/lib/admin-logos";
 import { slugify } from "@/lib/entity-id";
 import { defaultTeamLogos, defaultTournamentLogo } from "@/lib/default-logos";
@@ -107,7 +115,11 @@ async function withFuzzyFallback<T>(exact: PromiseLike<T[]>, fuzzy: (() => Promi
   }
 }
 
-export async function searchGlobal(game: GameSlug, rawTerm: string, opts: { perTypeLimit?: number; candidateLimit?: number; fuzzy?: boolean } = {}): Promise<SearchResults> {
+export async function searchGlobal(
+  game: GameSlug,
+  rawTerm: string,
+  opts: { perTypeLimit?: number; candidateLimit?: number; fuzzy?: boolean } = {},
+): Promise<SearchResults> {
   const { teams, people, tournaments } = gameTables(game);
   // Defaults mirror V1's SearchService::search(perTypeLimit: 5, candidateLimit: 15)
   // — the header dropdown's defaults; the /search page passes SearchController's

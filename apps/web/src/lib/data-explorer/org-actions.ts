@@ -19,7 +19,18 @@ import { logActivity } from "@/lib/activity-log";
 import { requireDashboardOrgOwnerActor } from "@/lib/dashboard-rbac";
 import { foldedIlike } from "@/lib/db-search";
 import type { UserPickerResult } from "@/lib/user-search";
-import { activateKey, blockOrgKey, checkSubmittedKey, deleteKey, isModelProvider, listSubmittedModels, saveKey, unblockOrgKey, type KeyCheckError, type ModelListResult } from "./keys";
+import {
+  activateKey,
+  blockOrgKey,
+  checkSubmittedKey,
+  deleteKey,
+  isModelProvider,
+  listSubmittedModels,
+  saveKey,
+  unblockOrgKey,
+  type KeyCheckError,
+  type ModelListResult,
+} from "./keys";
 import type { ModelProvider } from "./nl-providers";
 import { parseLimits, type LimitErrors } from "./org-rules";
 
@@ -71,7 +82,11 @@ export async function saveOrgKey(organizationId: number, provider: unknown, key:
   });
 }
 
-export async function listOrgCustomModels(organizationId: number, baseUrl: unknown, key: unknown): Promise<ModelListResult | { ok: false; error: OrgKeyError }> {
+export async function listOrgCustomModels(
+  organizationId: number,
+  baseUrl: unknown,
+  key: unknown,
+): Promise<ModelListResult | { ok: false; error: OrgKeyError }> {
   const { userId, enabled } = await requireManager(organizationId);
   if (!enabled) return { ok: false, error: "notEnabled" };
   try {

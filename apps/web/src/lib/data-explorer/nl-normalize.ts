@@ -9,7 +9,19 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { COMPANION_IDS, DEFAULT_LIMIT, ENTITY_FILTERS, GRANULARITIES, HIDDEN_DIMENSIONS, MAX_LIMIT, MAX_ORDER, SUB_FIELDS, type ExplorerFilter, type ExplorerQuery, type ExplorerSchema } from "./types";
+import {
+  COMPANION_IDS,
+  DEFAULT_LIMIT,
+  ENTITY_FILTERS,
+  GRANULARITIES,
+  HIDDEN_DIMENSIONS,
+  MAX_LIMIT,
+  MAX_ORDER,
+  SUB_FIELDS,
+  type ExplorerFilter,
+  type ExplorerQuery,
+  type ExplorerSchema,
+} from "./types";
 
 export const DEFAULT_PERIOD_DAYS = 90;
 
@@ -58,14 +70,16 @@ export function normalizeModelQuery(input: unknown, schema: ExplorerSchema, now:
 
   // A step (month, week) with a sort by date is a grouping by date the model forgot to list.
   const hasStep = (GRANULARITIES as readonly unknown[]).includes(input.granularity);
-  if (hasStep && isDimension("played_at") && !dimensions.includes("played_at") && sorts.some((raw) => bare(raw.member) === "played_at")) dimensions.push("played_at");
+  if (hasStep && isDimension("played_at") && !dimensions.includes("played_at") && sorts.some((raw) => bare(raw.member) === "played_at"))
+    dimensions.push("played_at");
 
   const order: ExplorerQuery["order"] = [];
   for (const raw of sorts) {
     const member = bare(raw.member);
     if (isMeasure(member) && !measures.includes(member)) measures.push(member);
     const sortable = measures.includes(member) || dimensions.includes(member) || dimensions.some((d) => SUB_FIELDS[d]?.includes(member));
-    if (sortable && !order.some((o) => o.member === member) && order.length < MAX_ORDER) order.push({ member, direction: raw.direction === "asc" ? "asc" : "desc" });
+    if (sortable && !order.some((o) => o.member === member) && order.length < MAX_ORDER)
+      order.push({ member, direction: raw.direction === "asc" ? "asc" : "desc" });
   }
   const sortBy = measures[0] ?? dimensions[0];
   if (order.length === 0 && sortBy) order.push({ member: sortBy, direction: "desc" });

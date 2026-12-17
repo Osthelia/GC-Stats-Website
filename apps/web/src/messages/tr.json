@@ -1225,26 +1225,15 @@
           },
           "security": {
             "label": "Güvenlik",
-            "items": [
-              "İki adımlı doğrulama (gizli anahtar ve kurtarma kodları, şifreli)",
-              "Geçiş anahtarları (passkeys), yalnızca açık anahtar saklanır"
-            ]
+            "items": ["İki adımlı doğrulama (gizli anahtar ve kurtarma kodları, şifreli)", "Geçiş anahtarları (passkeys), yalnızca açık anahtar saklanır"]
           },
           "linked": {
             "label": "Bağlı hesaplar",
-            "items": [
-              "Discord, Twitch veya Twitter/X kimliği",
-              "O platformdaki ad ve avatar",
-              "Giriş jetonları, yalnızca giriş yapmanız için kullanılır"
-            ]
+            "items": ["Discord, Twitch veya Twitter/X kimliği", "O platformdaki ad ve avatar", "Giriş jetonları, yalnızca giriş yapmanız için kullanılır"]
           },
           "developers": {
             "label": "Geliştiriciler",
-            "items": [
-              "API anahtarları",
-              "OAuth uygulamaları ve verdiğiniz yetkiler",
-              "API çağrı geçmişi"
-            ]
+            "items": ["API anahtarları", "OAuth uygulamaları ve verdiğiniz yetkiler", "API çağrı geçmişi"]
           }
         },
         "source": "Siz, kayıt sırasında ve ayarlarınızda. Bağlı hesaplar, bağladığınızda platform tarafından iletilir.",
@@ -1256,11 +1245,7 @@
         "groups": {
           "loginLog": {
             "label": "Giriş geçmişi",
-            "items": [
-              "Girişler, başarısız girişler ve güvenlik değişiklikleri",
-              "Tarih",
-              "IP adresi"
-            ]
+            "items": ["Girişler, başarısız girişler ve güvenlik değişiklikleri", "Tarih", "IP adresi"]
           },
           "accessLogs": {
             "label": "Erişim kayıtları",
@@ -1283,18 +1268,11 @@
         "groups": {
           "requests": {
             "label": "Talepleriniz",
-            "items": [
-              "Düzenleme önerileri ve ekiple yapılan yazışmalar",
-              "Gönderdiğiniz şikayetler"
-            ]
+            "items": ["Düzenleme önerileri ve ekiple yapılan yazışmalar", "Gönderdiğiniz şikayetler"]
           },
           "moderation": {
             "label": "Moderasyon",
-            "items": [
-              "Uyarılar ve yaptırımlar, gerekçeleriyle",
-              "Otomatik filtremizin tespit ettiği mesajlar",
-              "Moderasyon işlemleri geçmişi"
-            ]
+            "items": ["Uyarılar ve yaptırımlar, gerekçeleriyle", "Otomatik filtremizin tespit ettiği mesajlar", "Moderasyon işlemleri geçmişi"]
           }
         },
         "source": "Talepleriniz ve şikayetleriniz ile moderasyon ekibimizin kararları.",
@@ -1306,28 +1284,15 @@
         "groups": {
           "identity": {
             "label": "Kimlik",
-            "items": [
-              "Takma ad ve eski takma adlar",
-              "Ad ve soyad",
-              "Ülke",
-              "Zamirler",
-              "Doğum tarihi",
-              "Biyografi ve sosyal medya"
-            ]
+            "items": ["Takma ad ve eski takma adlar", "Ad ve soyad", "Ülke", "Zamirler", "Doğum tarihi", "Biyografi ve sosyal medya"]
           },
           "career": {
             "label": "Kariyer",
-            "items": [
-              "Takımlar ve roller",
-              "Oynanan turnuvalar ve maçlar",
-              "Organizasyonlar ve yapım katkıları"
-            ]
+            "items": ["Takımlar ve roller", "Oynanan turnuvalar ve maçlar", "Organizasyonlar ve yapım katkıları"]
           },
           "hidden": {
             "label": "Asla gösterilmez",
-            "items": [
-              "Riot hesapları, yalnızca maç istatistiklerini doğru profile bağlamak için kullanılır"
-            ]
+            "items": ["Riot hesapları, yalnızca maç istatistiklerini doğru profile bağlamak için kullanılır"]
           }
         },
         "source": "Kişinin kendisi veya organizasyonu, ekibimiz herkese açık kaynaklardan (Liquipedia, resmi duyurular) ya da topluluk, ekibimizin onayladığı bir öneriyle. Riot hesapları, resmi Riot Games API'sinden veya Leaguepedia'dan gelir ya da ekibimiz tarafından girilir.",
@@ -1339,13 +1304,7 @@
         "groups": {
           "stats": {
             "label": "Oynanan her Valorant maçı için",
-            "items": [
-              "Oynanan ajanlar",
-              "Öldürmeler, ölümler ve asistler",
-              "Hasar",
-              "Ekonomi ve ekipman",
-              "Haritadaki konumlar"
-            ]
+            "items": ["Oynanan ajanlar", "Öldürmeler, ölümler ve asistler", "Hasar", "Ekonomi ve ekipman", "Haritadaki konumlar"]
           },
           "league": {
             "label": "Oynanan her League of Legends oyunu için",
@@ -1368,11 +1327,7 @@
         "groups": {
           "content": {
             "label": "Paylaştıklarınız",
-            "items": [
-              "Forum mesajları",
-              "Tepkiler",
-              "Pick'em tahminleri ve grupları"
-            ]
+            "items": ["Forum mesajları", "Tepkiler", "Pick'em tahminleri ve grupları"]
           }
         },
         "source": "Siz.",
@@ -1865,7 +1820,8 @@
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord botu",
     "productResources": "Kaynaklar",
-    "productDataExplorer": "Data Explorer"
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Twitch botu"
   },
   "forum": {
     "overview": {
@@ -6586,7 +6542,9 @@
       "webhooks": "Webhook'lar",
       "discordSpace": "Discord botu",
       "discordServers": "Sunucularım",
-      "dataExplorer": "Data Explorer"
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Twitch botu",
+      "twitchChannel": "Kanalım"
     },
     "switcher": {
       "selectOrganization": "Bir organizasyon seçin",
@@ -6594,7 +6552,8 @@
       "apiKeySpace": "API anahtarı alanı",
       "adminAccess": "Yönetici",
       "authorAdminSpace": "Yazarlar",
-      "discordSpace": "Discord botu"
+      "discordSpace": "Discord botu",
+      "twitchSpace": "Twitch botu"
     },
     "picker": {
       "title": "Organizasyonlarınız",
@@ -6608,7 +6567,8 @@
       "noResults": "Organizasyon bulunamadı.",
       "adminBadge": "Yönetici",
       "authorAdminSpace": "Yazarlar",
-      "discordSpace": "Discord botu"
+      "discordSpace": "Discord botu",
+      "twitchSpace": "Twitch botu"
     },
     "authors": {
       "title": "Yazarlar",
@@ -8100,6 +8060,138 @@
           "notEnabled": "Data Explorer kuruluşunuza açık değil.",
           "failed": "Değişiklik kaydedilemedi."
         }
+      }
+    },
+    "twitch": {
+      "title": "Twitch botu",
+      "subtitle": "Sohbetinde GC Stats botunun komutlarını ayarla.",
+      "save": "Kaydet",
+      "saved": "Kaydedildi.",
+      "cancel": "Vazgeç",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "add": {
+        "title": "Botu kanalına ekle",
+        "body": "Twitch, GC Stats botunun sohbetinde okumasına ve yazmasına izin vermeni isteyecek.",
+        "button": "Twitch ile ekle"
+      },
+      "outcome": {
+        "added": "Bot sohbetine katıldı.",
+        "botAuthorized": "Bot hesabı yetkilendirildi.",
+        "denied": "Yetkilendirme reddedildi, bot eklenmedi.",
+        "failed": "Twitch bağlantısı başarısız oldu. Tekrar dene.",
+        "wrongAccount": "Twitch'te beklenen hesapla oturum aç, ardından tekrar dene.",
+        "subscribeFailed": "Kanalın kaydedildi ancak bot sohbete katılamadı. Birazdan yeniden bağla.",
+        "unavailable": "Twitch botu henüz kullanılamıyor."
+      },
+      "status": {
+        "active": "Aktif",
+        "paused": "Duraklatıldı",
+        "notListening": "Sohbete bağlı değil",
+        "revoked": "Twitch üzerinde erişim iptal edildi",
+        "modHint": "İpucu: sohbet sınırları yüzünden yavaşlamaması için botu kanalında moderatör yap.",
+        "reconnect": "Yeniden bağlan",
+        "remove": "Botu kaldır",
+        "removeTitle": "Bot kaldırılsın mı?",
+        "removeDescription": "Bot sohbetinden ayrılır. Ayarların ve özel komutların silinir.",
+        "removed": "Bot kaldırıldı.",
+        "pending": "Twitch onayı bekleniyor"
+      },
+      "settings": {
+        "title": "Ayarlar",
+        "enabled": "Bot sohbette yanıt versin",
+        "game": "Oyun",
+        "team": "Takım",
+        "teamHint": "Twitch kanalının sahibi olan takımı veya hesabına bağlı oyuncunun takımını kullanmak için boş bırak.",
+        "teamPlaceholder": "Otomatik algılama",
+        "teamSearch": "Takım ara",
+        "teamNoResults": "Takım bulunamadı.",
+        "prefix": "Ön ek",
+        "prefixHint": "Komut adından önce en fazla 3 karakter, boşluksuz. / veya nokta ile başlayamaz.",
+        "cooldown": "Bekleme süresi (saniye)",
+        "cooldownHint": "Aynı komuta verilen iki yanıt arasındaki en kısa süre, 0 ile 300 arası.",
+        "language": "Bot dili",
+        "timezone": "Saat dilimi",
+        "teamClear": "Takımı kaldır",
+        "detected": "Algılanan takım: {team}",
+        "notDetected": "Hesaplarından bir takım bulunamadı. Listeden birini seç.",
+        "teamUnavailable": "Takım kullanılamıyor"
+      },
+      "command": {
+        "title": "Komutlar",
+        "dialogDescription": "Varsayılan metni korumak için alanı boş bırak.",
+        "team": {
+          "title": "Takım kadrosu"
+        },
+        "match": {
+          "title": "Canlı ve yaklaşan maçlar"
+        },
+        "results": {
+          "title": "Son sonuçlar"
+        },
+        "enabled": "Komut etkin",
+        "disabled": "Devre dışı",
+        "name": "Komut adı",
+        "count": "Maç sayısı",
+        "includeStaff": "Teknik ekibi dahil et",
+        "preview": "Önizleme",
+        "text": {
+          "message": "Mesaj",
+          "item": "Her öğe",
+          "liveItem": "Canlı maç",
+          "empty": "Gösterilecek bir şey olmadığında"
+        }
+      },
+      "custom": {
+        "title": "Özel komutlar",
+        "add": "Komut ekle",
+        "addTitle": "Yeni komut",
+        "editTitle": "Komutu düzenle",
+        "response": "Yanıt",
+        "empty": "Henüz özel komut yok.",
+        "deleteTitle": "Bu komut silinsin mi?",
+        "deleteDescription": "Bot artık bu komuta yanıt vermeyecek.",
+        "deleted": "Komut silindi."
+      },
+      "error": {
+        "validation": "İşaretli alanları kontrol et.",
+        "notFound": "Bu öğe artık mevcut değil. Sayfayı yenile.",
+        "rateLimited": "Çok fazla istek. Biraz bekle.",
+        "limit": "Bir kanal en fazla {max} özel komut içerebilir.",
+        "network": "İstek başarısız oldu. Tekrar dene."
+      },
+      "fieldError": {
+        "required": "Bu alan zorunludur.",
+        "tooLong": "Bu metin çok uzun.",
+        "invalid": "Geçersiz değer.",
+        "taken": "Bu adı zaten başka bir komut kullanıyor.",
+        "range": "Değer aralık dışında.",
+        "unknownVariable": "Bilinmeyen değişken: {variable}"
+      },
+      "variables": {
+        "insert": "Değişken ekle",
+        "hint": "Bir değişkene tıklayarak onu metne, imlecin bulunduğu yere ekleyebilirsin.",
+        "general": "Genel",
+        "nextmatch": "Sıradaki maçlar",
+        "lastmatch": "Son maçlar",
+        "name": {
+          "user": "İzleyici",
+          "channel": "Kanal",
+          "team": "Takım",
+          "list": "Öğe listesi",
+          "player": "Oyuncu",
+          "role": "Rol",
+          "opponent": "Rakip",
+          "opponenttag": "Rakip etiketi",
+          "date": "Tarih",
+          "event": "Etkinlik",
+          "stage": "Aşama",
+          "format": "Format",
+          "score": "Skor",
+          "result": "Sonuç",
+          "shortresult": "Kısa sonuç"
+        },
+        "tooLong": "Metin bu değişkeni eklemek için çok uzun."
       }
     }
   },
@@ -9911,5 +10003,55 @@
   "rosterAnnouncement": {
     "join": "Katılım duyurusu",
     "left": "Ayrılık duyurusu"
+  },
+  "twitchBot": {
+    "title": "Twitch botu",
+    "intro": "Sohbetin, takımınla ilgili her şeyi GC Stats'a sorabilsin: kadrosu, sıradaki maçları ve son sonuçları.",
+    "signIn": "Twitch ile giriş yap",
+    "addBot": "Botu ekle",
+    "linkTwitch": "Twitch hesabımı bağla",
+    "features": {
+      "title": "Komutlar",
+      "team": {
+        "title": "!team",
+        "body": "Güncel takım ve üyeleri."
+      },
+      "match": {
+        "title": "!match",
+        "body": "Canlı maç veya sıradaki maçlar."
+      },
+      "results": {
+        "title": "!results",
+        "body": "Son maçlar ve skorları."
+      },
+      "custom": {
+        "title": "Kendi komutların",
+        "body": "Ön eki, adları ve metinleri değiştir, kendi komutlarını yaz."
+      }
+    },
+    "chat": {
+      "noTeam": "{channel} şu anda hiçbir takımda değil.",
+      "result": {
+        "win": "G",
+        "loss": "M",
+        "draw": "B"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team} takımının henüz kadrosu yok."
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "CANLI: {team} {score} {opponent} ({event})",
+        "empty": "{team} için planlanmış maç yok."
+      },
+      "results": {
+        "message": "{team} son maçları: {list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "{team} için henüz sonuç yok."
+      }
+    }
   }
 }

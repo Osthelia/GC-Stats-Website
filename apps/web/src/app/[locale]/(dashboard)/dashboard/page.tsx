@@ -7,7 +7,7 @@
  */
 
 import type { Metadata } from "next";
-import { Newspaper, KeySquare, UsersRound, Bot } from "lucide-react";
+import { Newspaper, KeySquare, UsersRound, Bot, MessageSquare } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { requireDashboardAccess } from "@/lib/dashboard-rbac";
@@ -42,12 +42,14 @@ export default async function DashboardHomePage({ params }: { params: Promise<{ 
   // always bouncing straight past it. The global admin override is never
   // counted here: an admin with no organization of their own but the
   // override still lands on the picker, to browse every organization.
-  const destinationCount = ownMemberships.length + (access.isAuthor ? 1 : 0) + (access.hasApiKey ? 1 : 0) + (access.hasDiscord ? 1 : 0);
+  const destinationCount =
+    ownMemberships.length + (access.isAuthor ? 1 : 0) + (access.hasApiKey ? 1 : 0) + (access.hasDiscord ? 1 : 0) + (access.hasTwitch ? 1 : 0);
   if (destinationCount === 1) {
     if (ownMemberships.length === 1) redirect({ href: `/dashboard/${ownMemberships[0]!.organizationId}`, locale: locale as AppLocale });
     if (access.isAuthor) redirect({ href: "/dashboard/author", locale: locale as AppLocale });
     if (access.hasApiKey) redirect({ href: "/dashboard/api-keys", locale: locale as AppLocale });
-    redirect({ href: "/dashboard/discord", locale: locale as AppLocale });
+    if (access.hasDiscord) redirect({ href: "/dashboard/discord", locale: locale as AppLocale });
+    redirect({ href: "/dashboard/twitch", locale: locale as AppLocale });
   }
 
   const t = await getTranslations({ locale, namespace: "dashboard.picker" });
@@ -108,6 +110,17 @@ export default async function DashboardHomePage({ params }: { params: Promise<{ 
                 <Bot />
               </IconTile>
               <span className="min-w-0 truncate font-medium">{t("discordSpace")}</span>
+            </Link>
+          )}
+          {access.hasTwitch && (
+            <Link
+              href="/dashboard/twitch"
+              className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card p-4 shadow-soft transition-all outline-none hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft-lg focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-0 active:scale-[0.99]"
+            >
+              <IconTile>
+                <MessageSquare />
+              </IconTile>
+              <span className="min-w-0 truncate font-medium">{t("twitchSpace")}</span>
             </Link>
           )}
           {ownMemberships.map((m) => (

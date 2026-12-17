@@ -18,13 +18,7 @@ import { staticTitleMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = staticTitleMetadata("forum.general.title");
 
-export default async function ForumGeneralPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ game: string }>;
-  searchParams: Promise<{ page?: string }>;
-}) {
+export default async function ForumGeneralPage({ params, searchParams }: { params: Promise<{ game: string }>; searchParams: Promise<{ page?: string }> }) {
   const game = await gameFromParams(params);
   const sp = await searchParams;
   const t = await getTranslations("forum.general");

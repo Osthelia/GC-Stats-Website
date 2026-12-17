@@ -347,8 +347,22 @@ export function OrgExplorerRules({ organizationId, grants, roles }: { organizati
 
       <DataTable columns={columns} data={grants} getRowId={(row) => String(row.id)} empty={t("rulesEmpty")} />
 
-      <RuleDialog organizationId={organizationId} grant={null} open={creating} onOpenChange={setCreating} roles={roles} hasDefault={grants.some(isDefaultGrant)} />
-      <RuleDialog organizationId={organizationId} grant={editing} open={editing !== null} onOpenChange={(open) => !open && setEditing(null)} roles={roles} hasDefault />
+      <RuleDialog
+        organizationId={organizationId}
+        grant={null}
+        open={creating}
+        onOpenChange={setCreating}
+        roles={roles}
+        hasDefault={grants.some(isDefaultGrant)}
+      />
+      <RuleDialog
+        organizationId={organizationId}
+        grant={editing}
+        open={editing !== null}
+        onOpenChange={(open) => !open && setEditing(null)}
+        roles={roles}
+        hasDefault
+      />
 
       <AdminConfirmDialog
         open={removing !== null}

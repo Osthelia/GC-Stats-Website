@@ -735,11 +735,7 @@
     "riotData": {
       "title": "Riot 比赛数据",
       "text": "对于被识别为受追踪赛事一部分的比赛，GC Stats 直接通过 Riot Games 官方 API 获取比赛数据。League of Legends 的统计也可能来自 Leaguepedia，或由我们团队手动录入。这些数据包括：",
-      "items": [
-        "参赛选手的 Riot ID（游戏名及标签）",
-        "被识别为受追踪赛事一部分的比赛历史",
-        "比赛内统计：计分板、表现概览等"
-      ],
+      "items": ["参赛选手的 Riot ID（游戏名及标签）", "被识别为受追踪赛事一部分的比赛历史", "比赛内统计：计分板、表现概览等"],
       "optIn": "对于出现在受追踪赛事比赛中的任何选手，我们都会记录基本的参赛信息（姓名、数据），因为这属于公开的竞技数据。额外的资料信息（简介、社交账号、照片）只有在选手或战队同意后才会添加。",
       "correction": "如果您是数据中出现的选手，并希望申请更正或删除，您可以随时联系我们（详见我们的隐私政策）。"
     },
@@ -892,11 +888,7 @@
     },
     "infoNeeded": {
       "title": "需提供的信息",
-      "items": [
-        "该页面的链接（URL）或内容的精确描述。",
-        "所有权证明或指向您官方资料的链接。",
-        "请求的性质（完全删除或更新）。"
-      ]
+      "items": ["该页面的链接（URL）或内容的精确描述。", "所有权证明或指向您官方资料的链接。", "请求的性质（完全删除或更新）。"]
     },
     "channels": {
       "discord": "通过 Discord 联系",
@@ -1214,37 +1206,19 @@
         "groups": {
           "profile": {
             "label": "账户",
-            "items": [
-              "电子邮箱",
-              "用户名",
-              "密码（哈希处理，从不以明文保存）",
-              "显示偏好和喜爱的战队",
-              "代词、简介和社交账号（如果你填写）",
-              "最后登录日期"
-            ]
+            "items": ["电子邮箱", "用户名", "密码（哈希处理，从不以明文保存）", "显示偏好和喜爱的战队", "代词、简介和社交账号（如果你填写）", "最后登录日期"]
           },
           "security": {
             "label": "安全",
-            "items": [
-              "双重验证（密钥和恢复码，已加密）",
-              "通行密钥（仅保存公钥）"
-            ]
+            "items": ["双重验证（密钥和恢复码，已加密）", "通行密钥（仅保存公钥）"]
           },
           "linked": {
             "label": "已关联账户",
-            "items": [
-              "Discord、Twitch 或 Twitter/X ID",
-              "该平台上的名称和头像",
-              "登录令牌（仅用于让你登录）"
-            ]
+            "items": ["Discord、Twitch 或 Twitter/X ID", "该平台上的名称和头像", "登录令牌（仅用于让你登录）"]
           },
           "developers": {
             "label": "开发者",
-            "items": [
-              "API 密钥",
-              "OAuth 应用和你授予的权限",
-              "API 调用记录"
-            ]
+            "items": ["API 密钥", "OAuth 应用和你授予的权限", "API 调用记录"]
           }
         },
         "source": "你在注册和设置中填写的信息。已关联账户的信息在你关联时由平台发送。",
@@ -1256,11 +1230,7 @@
         "groups": {
           "loginLog": {
             "label": "登录记录",
-            "items": [
-              "登录、登录失败和安全设置变更",
-              "日期",
-              "IP 地址"
-            ]
+            "items": ["登录、登录失败和安全设置变更", "日期", "IP 地址"]
           },
           "accessLogs": {
             "label": "访问日志",
@@ -1283,18 +1253,11 @@
         "groups": {
           "requests": {
             "label": "你的请求",
-            "items": [
-              "修改建议以及与团队的沟通",
-              "你提交的举报"
-            ]
+            "items": ["修改建议以及与团队的沟通", "你提交的举报"]
           },
           "moderation": {
             "label": "管理",
-            "items": [
-              "警告和处罚及其原因",
-              "被自动过滤器检测到的消息",
-              "管理操作记录"
-            ]
+            "items": ["警告和处罚及其原因", "被自动过滤器检测到的消息", "管理操作记录"]
           }
         },
         "source": "你的请求和举报，以及我们管理团队的决定。",
@@ -1306,28 +1269,15 @@
         "groups": {
           "identity": {
             "label": "身份",
-            "items": [
-              "游戏 ID 和曾用 ID",
-              "姓名",
-              "国家",
-              "代词",
-              "出生日期",
-              "简介和社交账号"
-            ]
+            "items": ["游戏 ID 和曾用 ID", "姓名", "国家", "代词", "出生日期", "简介和社交账号"]
           },
           "career": {
             "label": "生涯",
-            "items": [
-              "战队和职位",
-              "参加过的赛事和比赛",
-              "组织和制作署名"
-            ]
+            "items": ["战队和职位", "参加过的赛事和比赛", "组织和制作署名"]
           },
           "hidden": {
             "label": "从不显示",
-            "items": [
-              "Riot 账户，仅用于将比赛统计关联到正确的资料"
-            ]
+            "items": ["Riot 账户，仅用于将比赛统计关联到正确的资料"]
           }
         },
         "source": "本人或其所属组织，我们团队根据公开来源（Liquipedia、官方公告）添加，或社区提交并经我们团队审核的建议。Riot 账户来自 Riot Games 官方 API 或 Leaguepedia，或由我们团队录入。",
@@ -1339,13 +1289,7 @@
         "groups": {
           "stats": {
             "label": "每场已进行的 VALORANT 比赛",
-            "items": [
-              "使用的特工",
-              "击杀、死亡和助攻",
-              "伤害",
-              "经济和装备",
-              "地图上的位置"
-            ]
+            "items": ["使用的特工", "击杀、死亡和助攻", "伤害", "经济和装备", "地图上的位置"]
           },
           "league": {
             "label": "每局已进行的 League of Legends 对局",
@@ -1368,11 +1312,7 @@
         "groups": {
           "content": {
             "label": "你发布的内容",
-            "items": [
-              "论坛消息",
-              "表情回应",
-              "Pick'em 预测和小组"
-            ]
+            "items": ["论坛消息", "表情回应", "Pick'em 预测和小组"]
           }
         },
         "source": "你。",
@@ -1865,7 +1805,8 @@
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord 机器人",
     "productResources": "资源",
-    "productDataExplorer": "Data Explorer"
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Twitch 机器人"
   },
   "forum": {
     "overview": {
@@ -6586,7 +6527,9 @@
       "webhooks": "Webhook",
       "discordSpace": "Discord 机器人",
       "discordServers": "我的服务器",
-      "dataExplorer": "Data Explorer"
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Twitch 机器人",
+      "twitchChannel": "我的频道"
     },
     "switcher": {
       "selectOrganization": "选择一个机构",
@@ -6594,7 +6537,8 @@
       "apiKeySpace": "API 密钥空间",
       "adminAccess": "管理",
       "authorAdminSpace": "作者",
-      "discordSpace": "Discord 机器人"
+      "discordSpace": "Discord 机器人",
+      "twitchSpace": "Twitch 机器人"
     },
     "picker": {
       "title": "您的机构",
@@ -6608,7 +6552,8 @@
       "noResults": "未找到机构。",
       "adminBadge": "管理",
       "authorAdminSpace": "作者",
-      "discordSpace": "Discord 机器人"
+      "discordSpace": "Discord 机器人",
+      "twitchSpace": "Twitch 机器人"
     },
     "authors": {
       "title": "作者",
@@ -8100,6 +8045,138 @@
           "notEnabled": "您的组织未开放 Data Explorer。",
           "failed": "无法保存更改。"
         }
+      }
+    },
+    "twitch": {
+      "title": "Twitch 机器人",
+      "subtitle": "在你的聊天中设置 GC Stats 机器人的命令。",
+      "save": "保存",
+      "saved": "已保存。",
+      "cancel": "取消",
+      "edit": "编辑",
+      "delete": "删除",
+      "add": {
+        "title": "将机器人添加到你的频道",
+        "body": "Twitch 会请求你允许 GC Stats 机器人在你的聊天中读取和发送消息。",
+        "button": "通过 Twitch 添加"
+      },
+      "outcome": {
+        "added": "机器人已加入你的聊天。",
+        "botAuthorized": "机器人账户已授权。",
+        "denied": "授权被拒绝，机器人未添加。",
+        "failed": "与 Twitch 的连接失败。请重试。",
+        "wrongAccount": "请使用指定的账户登录 Twitch，然后重试。",
+        "subscribeFailed": "你的频道已保存，但机器人无法加入聊天。请稍后重新连接。",
+        "unavailable": "Twitch 机器人暂不可用。"
+      },
+      "status": {
+        "active": "运行中",
+        "paused": "已暂停",
+        "notListening": "未连接到聊天",
+        "revoked": "Twitch 上的访问权限已撤销",
+        "modHint": "提示：将机器人设为你频道的管理员，以免它受聊天限制影响而变慢。",
+        "reconnect": "重新连接",
+        "remove": "移除机器人",
+        "removeTitle": "移除机器人？",
+        "removeDescription": "机器人将离开你的聊天。你的设置和自定义命令将被删除。",
+        "removed": "机器人已移除。",
+        "pending": "等待 Twitch 确认"
+      },
+      "settings": {
+        "title": "设置",
+        "enabled": "机器人在聊天中回复",
+        "game": "游戏",
+        "team": "战队",
+        "teamHint": "留空则使用拥有你 Twitch 频道的战队，或与你账号关联的选手所在战队。",
+        "teamPlaceholder": "自动检测",
+        "teamSearch": "搜索战队",
+        "teamNoResults": "未找到战队。",
+        "prefix": "前缀",
+        "prefixHint": "命令名称前最多 3 个字符，不含空格。不能以 / 或点号开头。",
+        "cooldown": "冷却时间（秒）",
+        "cooldownHint": "同一命令两次回复之间的最短时间，范围 0 到 300。",
+        "language": "机器人语言",
+        "timezone": "时区",
+        "teamClear": "移除战队",
+        "detected": "检测到的战队：{team}",
+        "notDetected": "未能通过你的账号找到战队。请从列表中选择。",
+        "teamUnavailable": "不可用的队伍"
+      },
+      "command": {
+        "title": "命令",
+        "dialogDescription": "文本留空则保留默认内容。",
+        "team": {
+          "title": "战队名单"
+        },
+        "match": {
+          "title": "进行中和即将进行的比赛"
+        },
+        "results": {
+          "title": "最新结果"
+        },
+        "enabled": "启用命令",
+        "disabled": "已禁用",
+        "name": "命令名称",
+        "count": "比赛数量",
+        "includeStaff": "包含工作人员",
+        "preview": "预览",
+        "text": {
+          "message": "消息内容",
+          "item": "每个条目",
+          "liveItem": "进行中的比赛",
+          "empty": "没有可显示内容时"
+        }
+      },
+      "custom": {
+        "title": "自定义命令",
+        "add": "添加命令",
+        "addTitle": "新命令",
+        "editTitle": "编辑命令",
+        "response": "回复",
+        "empty": "还没有自定义命令。",
+        "deleteTitle": "删除此命令？",
+        "deleteDescription": "机器人将不再回复它。",
+        "deleted": "命令已删除。"
+      },
+      "error": {
+        "validation": "请检查标出的字段。",
+        "notFound": "此项目已不存在。请刷新页面。",
+        "rateLimited": "请求过多。请稍候。",
+        "limit": "每个频道最多 {max} 个自定义命令。",
+        "network": "请求失败。请重试。"
+      },
+      "fieldError": {
+        "required": "此字段为必填项。",
+        "tooLong": "文本过长。",
+        "invalid": "值无效。",
+        "taken": "另一个命令已使用此名称。",
+        "range": "值超出范围。",
+        "unknownVariable": "未知变量：{variable}"
+      },
+      "variables": {
+        "insert": "插入变量",
+        "hint": "点击变量即可将其插入文本中的光标位置。",
+        "general": "常规",
+        "nextmatch": "接下来的比赛",
+        "lastmatch": "最近的比赛",
+        "name": {
+          "user": "观众",
+          "channel": "频道",
+          "team": "战队",
+          "list": "条目列表",
+          "player": "选手",
+          "role": "角色",
+          "opponent": "对手",
+          "opponenttag": "对手标签",
+          "date": "日期",
+          "event": "赛事",
+          "stage": "阶段",
+          "format": "赛制",
+          "score": "比分",
+          "result": "结果",
+          "shortresult": "简短结果"
+        },
+        "tooLong": "文本过长，无法插入此变量。"
       }
     }
   },
@@ -9911,5 +9988,55 @@
   "rosterAnnouncement": {
     "join": "加入公告",
     "left": "离队公告"
+  },
+  "twitchBot": {
+    "title": "Twitch 机器人",
+    "intro": "让你的聊天观众向 GC Stats 查询你的战队：名单、接下来的比赛和最新结果。",
+    "signIn": "使用 Twitch 登录",
+    "addBot": "添加机器人",
+    "linkTwitch": "绑定我的 Twitch 账户",
+    "features": {
+      "title": "命令",
+      "team": {
+        "title": "!team",
+        "body": "当前战队及其成员。"
+      },
+      "match": {
+        "title": "!match",
+        "body": "进行中的比赛或接下来的比赛。"
+      },
+      "results": {
+        "title": "!results",
+        "body": "最新比赛及其比分。"
+      },
+      "custom": {
+        "title": "你的命令",
+        "body": "更改前缀、名称和文本，并编写你自己的命令。"
+      }
+    },
+    "chat": {
+      "noTeam": "{channel} 目前没有战队。",
+      "result": {
+        "win": "胜",
+        "loss": "负",
+        "draw": "平"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team} 还没有名单。"
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "直播中：{team} {score} {opponent}（{event}）",
+        "empty": "{team} 暂无已安排的比赛。"
+      },
+      "results": {
+        "message": "{team} 的最新比赛：{list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "{team} 暂无结果。"
+      }
+    }
   }
 }

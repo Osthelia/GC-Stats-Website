@@ -8,7 +8,7 @@
 
 "use client";
 
-import { Bot, Check, ChevronsUpDown, Newspaper, KeySquare, UsersRound } from "lucide-react";
+import { Bot, Check, ChevronsUpDown, Newspaper, KeySquare, MessageSquare, UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
@@ -20,7 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@osthelia/dashboard-ui/components/dropdown-menu";
 import { Link, usePathname } from "@/i18n/navigation";
-import { DASHBOARD_AUTHOR_ADMIN_HREF, DASHBOARD_DISCORD_HREF, isDashboardPathIn, stripDashboardGame } from "@/lib/dashboard-nav-items";
+import { DASHBOARD_AUTHOR_ADMIN_HREF, DASHBOARD_DISCORD_HREF, DASHBOARD_TWITCH_HREF, isDashboardPathIn, stripDashboardGame } from "@/lib/dashboard-nav-items";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 
 const ITEM = "cursor-pointer gap-2.5 active:brightness-95";
@@ -39,12 +39,14 @@ export function OrgSwitcher({
   isAuthor = false,
   hasApiKey = false,
   hasDiscord = false,
+  hasTwitch = false,
   isAuthorAdmin = false,
 }: {
   organizations: DashboardOrgSwitcherItem[];
   isAuthor?: boolean;
   hasApiKey?: boolean;
   hasDiscord?: boolean;
+  hasTwitch?: boolean;
   isAuthorAdmin?: boolean;
 }) {
   const t = useTranslations("dashboard.switcher");
@@ -54,11 +56,12 @@ export function OrgSwitcher({
   const isAuthorSpace = isDashboardPathIn(pathname, "/dashboard/author");
   const isApiKeySpace = isDashboardPathIn(pathname, "/dashboard/api-keys");
   const isDiscordSpace = isDashboardPathIn(pathname, DASHBOARD_DISCORD_HREF);
+  const isTwitchSpace = isDashboardPathIn(pathname, DASHBOARD_TWITCH_HREF);
   const orgMatch = /^\/dashboard\/(\d+)/.exec(pathname);
   const activeId = orgMatch ? Number(orgMatch[1]) : null;
   const active = organizations.find((o) => o.organizationId === activeId) ?? null;
 
-  if (organizations.length === 0 && !isAuthor && !hasApiKey && !hasDiscord && !isAuthorAdmin) return null;
+  if (organizations.length === 0 && !isAuthor && !hasApiKey && !hasDiscord && !hasTwitch && !isAuthorAdmin) return null;
 
   const label = isAuthorAdminSpace
     ? t("authorAdminSpace")
@@ -68,9 +71,11 @@ export function OrgSwitcher({
         ? t("apiKeySpace")
         : isDiscordSpace
           ? t("discordSpace")
-          : active
-            ? active.organizationName
-            : t("selectOrganization");
+          : isTwitchSpace
+            ? t("twitchSpace")
+            : active
+              ? active.organizationName
+              : t("selectOrganization");
 
   return (
     <DropdownMenu>
@@ -84,6 +89,8 @@ export function OrgSwitcher({
             <KeySquare className="size-5 rounded-md text-muted-foreground" />
           ) : isDiscordSpace ? (
             <Bot className="size-5 rounded-md text-muted-foreground" />
+          ) : isTwitchSpace ? (
+            <MessageSquare className="size-5 rounded-md text-muted-foreground" />
           ) : (
             <OrgLogoTile
               name={active?.organizationName ?? null}
@@ -133,7 +140,16 @@ export function OrgSwitcher({
             </Link>
           </DropdownMenuItem>
         )}
-        {(isAuthorAdmin || isAuthor || hasApiKey || hasDiscord) && organizations.length > 0 && <DropdownMenuSeparator />}
+        {hasTwitch && (
+          <DropdownMenuItem asChild className={ITEM}>
+            <Link href={DASHBOARD_TWITCH_HREF}>
+              <MessageSquare className="size-6 p-1" />
+              <span className="min-w-0 flex-1 truncate">{t("twitchSpace")}</span>
+              {isTwitchSpace && <Check className="size-3.5 text-primary" />}
+            </Link>
+          </DropdownMenuItem>
+        )}
+        {(isAuthorAdmin || isAuthor || hasApiKey || hasDiscord || hasTwitch) && organizations.length > 0 && <DropdownMenuSeparator />}
         {organizations.map((org) => (
           <DropdownMenuItem key={org.organizationId} asChild className={ITEM}>
             <Link href={`/dashboard/${org.organizationId}`}>

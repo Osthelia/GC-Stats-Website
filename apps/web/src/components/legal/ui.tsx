@@ -7,7 +7,26 @@
  */
 
 import type { ReactNode } from "react";
-import { Ban, ChartColumn, CodeXml, Cookie, Database, Gavel, Globe, Heart, IdCard, Info, KeyRound, Layers, Link2, Mail, Scale, Server, Shield, Users } from "lucide-react";
+import {
+  Ban,
+  ChartColumn,
+  CodeXml,
+  Cookie,
+  Database,
+  Gavel,
+  Globe,
+  Heart,
+  IdCard,
+  Info,
+  KeyRound,
+  Layers,
+  Link2,
+  Mail,
+  Scale,
+  Server,
+  Shield,
+  Users,
+} from "lucide-react";
 import { DiscordIcon } from "@/components/icons/brand-icons";
 
 export function LegalPageHeader({ title, lastUpdated }: { title: string; lastUpdated?: string }) {
@@ -15,7 +34,9 @@ export function LegalPageHeader({ title, lastUpdated }: { title: string; lastUpd
     <header className="flex flex-col gap-3 pb-2 sm:flex-row sm:items-center sm:justify-between">
       <h1 className="text-3xl font-bold tracking-tight text-neutral-50 sm:text-4xl">{title}</h1>
       {lastUpdated && (
-        <span className="w-fit rounded-full border border-neutral-700 bg-[var(--gcs-surface)] px-3 py-1 text-xs font-medium text-neutral-400">{lastUpdated}</span>
+        <span className="w-fit rounded-full border border-neutral-700 bg-[var(--gcs-surface)] px-3 py-1 text-xs font-medium text-neutral-400">
+          {lastUpdated}
+        </span>
       )}
     </header>
   );
@@ -70,7 +91,17 @@ export function SectionList({ items }: { items: ReactNode[] }) {
 export function Callout({ children }: { children: ReactNode }) {
   return (
     <div className="flex items-start gap-3 rounded-xl border border-[#e4ae22]/30 bg-[#e4ae22]/[0.06] px-4 py-3">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e4ae22" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 flex-none">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#e4ae22"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="mt-0.5 flex-none"
+      >
         <circle cx="12" cy="12" r="9" />
         <path d="M12 11v6M12 7.5h.01" />
       </svg>
@@ -91,7 +122,17 @@ export function SmallCard({ title, children }: { title: string; children: ReactN
 export function InfoBar({ children }: { children: ReactNode }) {
   return (
     <div className="flex items-start gap-4 rounded-2xl border border-neutral-700 bg-[var(--gcs-surface-2)] p-5 sm:px-8">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e4ae22" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 flex-none">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#e4ae22"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="mt-0.5 flex-none"
+      >
         <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
       <p className="text-xs leading-relaxed text-neutral-400">{children}</p>

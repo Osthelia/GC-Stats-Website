@@ -43,7 +43,10 @@ export default async function DataExplorerHelpPage() {
 
   return (
     <article className="mx-auto max-w-[820px] space-y-6 px-6 py-12">
-      <Link href="/data-explorer" className="inline-flex items-center gap-2 text-[12.5px] text-neutral-500 transition-colors hover:text-neutral-200 active:opacity-70">
+      <Link
+        href="/data-explorer"
+        className="inline-flex items-center gap-2 text-[12.5px] text-neutral-500 transition-colors hover:text-neutral-200 active:opacity-70"
+      >
         <ArrowLeft className="size-3.5 rtl:rotate-180" />
         {t("title")}
       </Link>

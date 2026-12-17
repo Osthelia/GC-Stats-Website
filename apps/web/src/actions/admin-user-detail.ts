@@ -99,7 +99,10 @@ export async function setUserDataExplorerAccess(userId: string, enabled: boolean
   const [existing] = await db.select({ id: users.id, enabled: users.dataExplorerEnabled }).from(users).where(eq(users.id, userId)).limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
-  await db.update(users).set({ dataExplorerEnabled: enabled === true }).where(eq(users.id, userId));
+  await db
+    .update(users)
+    .set({ dataExplorerEnabled: enabled === true })
+    .where(eq(users.id, userId));
   await logAccountActivity({
     userId,
     actorUserId: actor.userId,

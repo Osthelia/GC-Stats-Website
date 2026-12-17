@@ -11,7 +11,23 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { pgTable, bigserial, bigint, text, varchar, jsonb, boolean, integer, timestamp, uuid, unique, check, type AnyPgColumn, date, uniqueIndex } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  bigserial,
+  bigint,
+  text,
+  varchar,
+  jsonb,
+  boolean,
+  integer,
+  timestamp,
+  uuid,
+  unique,
+  check,
+  type AnyPgColumn,
+  date,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { users } from "./auth";
 import { organizationRoles, organizations } from "./people";
@@ -192,7 +208,9 @@ export const dataExplorerOrgGrants = pgTable(
   (t) => [
     unique("data_explorer_org_grants_user_unique").on(t.organizationId, t.userId),
     unique("data_explorer_org_grants_role_unique").on(t.organizationId, t.roleId),
-    uniqueIndex("data_explorer_org_grants_default_unique").on(t.organizationId).where(sql`${t.userId} IS NULL AND ${t.roleId} IS NULL`),
+    uniqueIndex("data_explorer_org_grants_default_unique")
+      .on(t.organizationId)
+      .where(sql`${t.userId} IS NULL AND ${t.roleId} IS NULL`),
     check("data_explorer_org_grants_target_check", sql`${t.userId} IS NULL OR ${t.roleId} IS NULL`),
   ],
 );

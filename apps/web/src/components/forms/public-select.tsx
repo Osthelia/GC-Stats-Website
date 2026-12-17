@@ -68,21 +68,23 @@ export function PublicSelect({
               className="mb-1 w-full rounded-md border border-neutral-700 bg-transparent px-2.5 py-1.5 text-[13.5px] text-neutral-50 outline-none focus:border-[#e4ae22]/60"
             />
           )}
-          {options.filter((o) => o.label.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())).map((o) => (
-            <button
-              key={o.value}
-              type="button"
-              onClick={() => {
-                onChange(o.value);
-                setOpen(false);
-              }}
-              className={`block w-full rounded-md px-2.5 py-1.5 text-left text-[13.5px] transition-colors hover:bg-white/5 ${
-                o.value === value ? "bg-white/5 text-neutral-50" : "text-neutral-300"
-              }`}
-            >
-              {o.label}
-            </button>
-          ))}
+          {options
+            .filter((o) => o.label.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))
+            .map((o) => (
+              <button
+                key={o.value}
+                type="button"
+                onClick={() => {
+                  onChange(o.value);
+                  setOpen(false);
+                }}
+                className={`block w-full rounded-md px-2.5 py-1.5 text-left text-[13.5px] transition-colors hover:bg-white/5 ${
+                  o.value === value ? "bg-white/5 text-neutral-50" : "text-neutral-300"
+                }`}
+              >
+                {o.label}
+              </button>
+            ))}
         </div>
       )}
     </div>

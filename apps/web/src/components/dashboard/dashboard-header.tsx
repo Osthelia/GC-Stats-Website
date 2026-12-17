@@ -23,6 +23,7 @@ export function DashboardHeader({
   isAuthor = false,
   hasApiKey = false,
   hasDiscord = false,
+  hasTwitch = false,
   isAuthorAdmin = false,
   isAdmin,
   games,
@@ -31,6 +32,7 @@ export function DashboardHeader({
   isAuthor?: boolean;
   hasApiKey?: boolean;
   hasDiscord?: boolean;
+  hasTwitch?: boolean;
   isAuthorAdmin?: boolean;
   isAdmin: boolean;
   games: readonly GameSlug[];
@@ -46,7 +48,14 @@ export function DashboardHeader({
       </div>
       <div className="ml-auto flex items-center gap-3">
         <DashboardGameSwitcher games={games} />
-        <OrgSwitcher organizations={organizations} isAuthor={isAuthor} hasApiKey={hasApiKey} hasDiscord={hasDiscord} isAuthorAdmin={isAuthorAdmin} />
+        <OrgSwitcher
+          organizations={organizations}
+          isAuthor={isAuthor}
+          hasApiKey={hasApiKey}
+          hasDiscord={hasDiscord}
+          hasTwitch={hasTwitch}
+          isAuthorAdmin={isAuthorAdmin}
+        />
         <AdminSettingsMenu />
         <AdminUserMenu isAdmin={isAdmin} isDashboard />
       </div>

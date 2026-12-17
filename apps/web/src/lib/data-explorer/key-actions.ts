@@ -16,9 +16,7 @@ import { getExplorerAccess } from "./access";
 import { activateKey, checkSubmittedKey, deleteKey, isModelProvider, listSubmittedModels, saveKey, type KeyCheckError, type ModelListResult } from "./keys";
 import type { ModelProvider } from "./nl-providers";
 
-export type KeyActionError =
-  | "signedOut" | "notEnabled" | "sanctioned" | "closed" | "failed" | "provider" | "notFound"
-  | KeyCheckError;
+export type KeyActionError = "signedOut" | "notEnabled" | "sanctioned" | "closed" | "failed" | "provider" | "notFound" | KeyCheckError;
 export type KeyActionResult = { ok: true } | { ok: false; error: KeyActionError };
 
 async function run(provider: unknown, action: (userId: string, provider: ModelProvider) => Promise<KeyActionResult>): Promise<KeyActionResult> {
@@ -27,7 +25,11 @@ async function run(provider: unknown, action: (userId: string, provider: ModelPr
   return runAs(access.userId, provider, action);
 }
 
-async function runAs(userId: string | null, provider: unknown, action: (userId: string, provider: ModelProvider) => Promise<KeyActionResult>): Promise<KeyActionResult> {
+async function runAs(
+  userId: string | null,
+  provider: unknown,
+  action: (userId: string, provider: ModelProvider) => Promise<KeyActionResult>,
+): Promise<KeyActionResult> {
   if (!userId) return { ok: false, error: "signedOut" };
   if (!isModelProvider(provider)) return { ok: false, error: "provider" };
   try {

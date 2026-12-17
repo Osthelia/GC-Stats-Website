@@ -735,11 +735,7 @@
     "riotData": {
       "title": "Riot 경기 데이터",
       "text": "GC Stats는 추적 대상 대회의 일부로 확인된 경기에 대해 Riot Games 공식 API에서 직접 경기 통계를 가져와요. League of Legends는 통계를 Leaguepedia에서 가져오거나, 저희 팀이 직접 입력하기도 해요. 여기에는 다음이 포함돼요.",
-      "items": [
-        "참가 선수의 Riot ID (게임 이름 및 태그라인)",
-        "추적 대상 대회의 일부로 확인된 경기의 전적",
-        "경기 내 통계: 스코어보드, 퍼포먼스 요약 등"
-      ],
+      "items": ["참가 선수의 Riot ID (게임 이름 및 태그라인)", "추적 대상 대회의 일부로 확인된 경기의 전적", "경기 내 통계: 스코어보드, 퍼포먼스 요약 등"],
       "optIn": "이는 공개된 경쟁 데이터이므로, 추적 대상 대회 경기에 등장하는 모든 선수의 기본 경기 참여 정보(이름, 통계)가 기록돼요. 추가 프로필 정보(자기소개, 소셜 링크, 사진)는 선수 또는 팀의 동의가 있을 때만 추가돼요.",
       "correction": "본 데이터에 등장하는 선수로서 정정이나 삭제를 요청하고 싶다면 언제든지 문의해 주세요 (자세한 내용은 개인정보처리방침을 참고해 주세요)."
     },
@@ -892,11 +888,7 @@
     },
     "infoNeeded": {
       "title": "제공해야 할 정보",
-      "items": [
-        "해당 페이지의 링크(URL) 또는 콘텐츠에 대한 정확한 설명",
-        "소유권 증명 또는 공식 프로필 링크",
-        "요청의 성격(전체 삭제 또는 수정)"
-      ]
+      "items": ["해당 페이지의 링크(URL) 또는 콘텐츠에 대한 정확한 설명", "소유권 증명 또는 공식 프로필 링크", "요청의 성격(전체 삭제 또는 수정)"]
     },
     "channels": {
       "discord": "Discord로 연락하기",
@@ -1225,26 +1217,15 @@
           },
           "security": {
             "label": "보안",
-            "items": [
-              "2단계 인증(비밀 키와 복구 코드, 암호화)",
-              "패스키(공개 키만 보관)"
-            ]
+            "items": ["2단계 인증(비밀 키와 복구 코드, 암호화)", "패스키(공개 키만 보관)"]
           },
           "linked": {
             "label": "연결된 계정",
-            "items": [
-              "Discord, Twitch 또는 Twitter/X ID",
-              "해당 플랫폼의 이름과 아바타",
-              "로그인 토큰(로그인에만 사용)"
-            ]
+            "items": ["Discord, Twitch 또는 Twitter/X ID", "해당 플랫폼의 이름과 아바타", "로그인 토큰(로그인에만 사용)"]
           },
           "developers": {
             "label": "개발자",
-            "items": [
-              "API 키",
-              "OAuth 애플리케이션과 허용한 권한",
-              "API 호출 기록"
-            ]
+            "items": ["API 키", "OAuth 애플리케이션과 허용한 권한", "API 호출 기록"]
           }
         },
         "source": "가입 시와 설정에서 회원님이 입력한 정보. 연결된 계정은 연결할 때 해당 플랫폼이 전달합니다.",
@@ -1256,11 +1237,7 @@
         "groups": {
           "loginLog": {
             "label": "로그인 기록",
-            "items": [
-              "로그인, 로그인 실패, 보안 변경",
-              "날짜",
-              "IP 주소"
-            ]
+            "items": ["로그인, 로그인 실패, 보안 변경", "날짜", "IP 주소"]
           },
           "accessLogs": {
             "label": "접속 로그",
@@ -1283,18 +1260,11 @@
         "groups": {
           "requests": {
             "label": "회원님의 요청",
-            "items": [
-              "수정 제안과 팀과의 대화",
-              "회원님이 보낸 신고"
-            ]
+            "items": ["수정 제안과 팀과의 대화", "회원님이 보낸 신고"]
           },
           "moderation": {
             "label": "운영 관리",
-            "items": [
-              "경고와 제재, 그리고 그 사유",
-              "자동 필터가 감지한 메시지",
-              "운영 조치 기록"
-            ]
+            "items": ["경고와 제재, 그리고 그 사유", "자동 필터가 감지한 메시지", "운영 조치 기록"]
           }
         },
         "source": "회원님의 요청과 신고, 그리고 운영팀의 결정.",
@@ -1306,28 +1276,15 @@
         "groups": {
           "identity": {
             "label": "신원",
-            "items": [
-              "닉네임과 이전 닉네임",
-              "이름과 성",
-              "국가",
-              "대명사",
-              "생년월일",
-              "소개와 SNS"
-            ]
+            "items": ["닉네임과 이전 닉네임", "이름과 성", "국가", "대명사", "생년월일", "소개와 SNS"]
           },
           "career": {
             "label": "경력",
-            "items": [
-              "팀과 역할",
-              "참가한 대회와 경기",
-              "조직과 제작 크레딧"
-            ]
+            "items": ["팀과 역할", "참가한 대회와 경기", "조직과 제작 크레딧"]
           },
           "hidden": {
             "label": "표시되지 않음",
-            "items": [
-              "Riot 계정. 경기 통계를 올바른 프로필에 연결하는 데만 사용"
-            ]
+            "items": ["Riot 계정. 경기 통계를 올바른 프로필에 연결하는 데만 사용"]
           }
         },
         "source": "본인 또는 소속 조직, 공개 자료(Liquipedia, 공식 발표)를 바탕으로 한 저희 팀, 또는 저희 팀이 승인한 커뮤니티 제안. Riot 계정은 Riot Games 공식 API나 Leaguepedia에서 가져오거나 저희 팀이 입력합니다.",
@@ -1339,13 +1296,7 @@
         "groups": {
           "stats": {
             "label": "플레이한 VALORANT 경기마다",
-            "items": [
-              "플레이한 요원",
-              "킬, 데스, 어시스트",
-              "피해량",
-              "경제와 장비",
-              "맵 위의 위치"
-            ]
+            "items": ["플레이한 요원", "킬, 데스, 어시스트", "피해량", "경제와 장비", "맵 위의 위치"]
           },
           "league": {
             "label": "플레이한 League of Legends 게임마다",
@@ -1368,11 +1319,7 @@
         "groups": {
           "content": {
             "label": "게시한 내용",
-            "items": [
-              "포럼 메시지",
-              "반응",
-              "Pick'em 예측과 그룹"
-            ]
+            "items": ["포럼 메시지", "반응", "Pick'em 예측과 그룹"]
           }
         },
         "source": "회원님.",
@@ -1865,7 +1812,8 @@
     "productOpenData": "OpenData",
     "productDiscordBot": "디스코드 봇",
     "productResources": "자료",
-    "productDataExplorer": "Data Explorer"
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Twitch 봇"
   },
   "forum": {
     "overview": {
@@ -6586,7 +6534,9 @@
       "webhooks": "Webhook",
       "discordSpace": "Discord 봇",
       "discordServers": "내 서버",
-      "dataExplorer": "Data Explorer"
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Twitch 봇",
+      "twitchChannel": "내 채널"
     },
     "switcher": {
       "selectOrganization": "조직 선택",
@@ -6594,7 +6544,8 @@
       "apiKeySpace": "API 키 공간",
       "adminAccess": "관리자",
       "authorAdminSpace": "작성자",
-      "discordSpace": "Discord 봇"
+      "discordSpace": "Discord 봇",
+      "twitchSpace": "Twitch 봇"
     },
     "picker": {
       "title": "내 조직",
@@ -6608,7 +6559,8 @@
       "noResults": "조직을 찾을 수 없습니다.",
       "adminBadge": "관리자",
       "authorAdminSpace": "작성자",
-      "discordSpace": "Discord 봇"
+      "discordSpace": "Discord 봇",
+      "twitchSpace": "Twitch 봇"
     },
     "authors": {
       "title": "작성자",
@@ -8100,6 +8052,138 @@
           "notEnabled": "조직에 Data Explorer가 열려 있지 않습니다.",
           "failed": "변경 사항을 저장하지 못했습니다."
         }
+      }
+    },
+    "twitch": {
+      "title": "Twitch 봇",
+      "subtitle": "채팅에서 사용할 GC Stats 봇의 명령어를 설정하세요.",
+      "save": "저장",
+      "saved": "저장되었습니다.",
+      "cancel": "취소",
+      "edit": "편집",
+      "delete": "삭제",
+      "add": {
+        "title": "채널에 봇 추가하기",
+        "body": "Twitch에서 GC Stats 봇이 채팅을 읽고 쓸 수 있도록 허용할지 묻게 됩니다.",
+        "button": "Twitch로 추가"
+      },
+      "outcome": {
+        "added": "봇이 채팅에 참여했어요.",
+        "botAuthorized": "봇 계정이 승인되었어요.",
+        "denied": "승인이 거부되어 봇이 추가되지 않았어요.",
+        "failed": "Twitch 연결에 실패했어요. 다시 시도해 주세요.",
+        "wrongAccount": "지정된 계정으로 Twitch에 로그인한 뒤 다시 시도해 주세요.",
+        "subscribeFailed": "채널은 저장되었지만 봇이 채팅에 참여하지 못했어요. 잠시 후 다시 연결해 주세요.",
+        "unavailable": "Twitch 봇은 아직 사용할 수 없어요."
+      },
+      "status": {
+        "active": "작동 중",
+        "paused": "일시 중지됨",
+        "notListening": "채팅에 연결되지 않음",
+        "revoked": "Twitch에서 접근 권한이 취소됨",
+        "modHint": "팁: 채팅 제한으로 느려지지 않도록 봇을 채널 매니저로 지정하세요.",
+        "reconnect": "다시 연결",
+        "remove": "봇 제거",
+        "removeTitle": "봇을 제거할까요?",
+        "removeDescription": "봇이 채팅에서 나갑니다. 설정과 사용자 지정 명령어가 삭제됩니다.",
+        "removed": "봇이 제거되었어요.",
+        "pending": "Twitch 확인 대기 중"
+      },
+      "settings": {
+        "title": "설정",
+        "enabled": "봇이 채팅에서 응답",
+        "game": "게임",
+        "team": "팀",
+        "teamHint": "비워 두면 내 Twitch 채널을 소유한 팀 또는 계정에 연결된 선수의 팀을 사용합니다.",
+        "teamPlaceholder": "자동 감지",
+        "teamSearch": "팀 검색",
+        "teamNoResults": "팀을 찾을 수 없어요.",
+        "prefix": "접두사",
+        "prefixHint": "명령어 이름 앞에 붙는 최대 3자이며 공백은 사용할 수 없어요. / 또는 점으로 시작할 수 없어요.",
+        "cooldown": "재사용 대기 시간(초)",
+        "cooldownHint": "같은 명령어에 다시 응답하기까지의 최소 시간이에요(0부터 300까지).",
+        "language": "봇 언어",
+        "timezone": "표준시간대",
+        "teamClear": "팀 제거",
+        "detected": "감지된 팀: {team}",
+        "notDetected": "계정에서 팀을 찾지 못했습니다. 목록에서 선택하세요.",
+        "teamUnavailable": "사용할 수 없는 팀"
+      },
+      "command": {
+        "title": "명령어",
+        "dialogDescription": "기본 문구를 유지하려면 비워 두세요.",
+        "team": {
+          "title": "팀 로스터"
+        },
+        "match": {
+          "title": "진행 중 및 예정 경기"
+        },
+        "results": {
+          "title": "최신 결과"
+        },
+        "enabled": "명령어 사용",
+        "disabled": "사용 안 함",
+        "name": "명령어 이름",
+        "count": "경기 수",
+        "includeStaff": "스태프 포함",
+        "preview": "미리보기",
+        "text": {
+          "message": "메시지",
+          "item": "각 항목",
+          "liveItem": "진행 중인 경기",
+          "empty": "표시할 내용이 없을 때"
+        }
+      },
+      "custom": {
+        "title": "사용자 지정 명령어",
+        "add": "명령어 추가",
+        "addTitle": "새 명령어",
+        "editTitle": "명령어 편집",
+        "response": "응답",
+        "empty": "아직 사용자 지정 명령어가 없어요.",
+        "deleteTitle": "이 명령어를 삭제할까요?",
+        "deleteDescription": "봇이 더 이상 이 명령어에 응답하지 않아요.",
+        "deleted": "명령어가 삭제되었어요."
+      },
+      "error": {
+        "validation": "강조 표시된 항목을 확인해 주세요.",
+        "notFound": "이 항목은 더 이상 존재하지 않아요. 페이지를 새로고침해 주세요.",
+        "rateLimited": "요청이 너무 많아요. 잠시 기다려 주세요.",
+        "limit": "채널당 사용자 지정 명령어는 {max}개까지예요.",
+        "network": "요청에 실패했어요. 다시 시도해 주세요."
+      },
+      "fieldError": {
+        "required": "필수 입력 항목이에요.",
+        "tooLong": "문구가 너무 길어요.",
+        "invalid": "값이 유효하지 않습니다.",
+        "taken": "다른 명령어가 이미 사용 중인 이름이에요.",
+        "range": "값이 허용 범위를 벗어났어요.",
+        "unknownVariable": "알 수 없는 변수: {variable}"
+      },
+      "variables": {
+        "insert": "변수 삽입",
+        "hint": "변수를 클릭하면 커서 위치의 텍스트에 삽입됩니다.",
+        "general": "일반",
+        "nextmatch": "다음 경기",
+        "lastmatch": "최근 경기",
+        "name": {
+          "user": "시청자",
+          "channel": "채널",
+          "team": "팀",
+          "list": "항목 목록",
+          "player": "선수",
+          "role": "역할",
+          "opponent": "상대 팀",
+          "opponenttag": "상대 팀 태그",
+          "date": "날짜",
+          "event": "이벤트",
+          "stage": "스테이지",
+          "format": "형식",
+          "score": "스코어",
+          "result": "결과",
+          "shortresult": "짧은 결과"
+        },
+        "tooLong": "텍스트가 너무 길어 이 변수를 삽입할 수 없습니다."
       }
     }
   },
@@ -9911,5 +9995,55 @@
   "rosterAnnouncement": {
     "join": "합류 발표",
     "left": "탈퇴 발표"
+  },
+  "twitchBot": {
+    "title": "Twitch 봇",
+    "intro": "채팅에서 GC Stats에 팀 정보를 물어볼 수 있어요: 로스터, 다음 경기, 최신 결과.",
+    "signIn": "Twitch로 로그인",
+    "addBot": "봇 추가",
+    "linkTwitch": "내 Twitch 계정 연결",
+    "features": {
+      "title": "명령어",
+      "team": {
+        "title": "!team",
+        "body": "현재 팀과 팀원."
+      },
+      "match": {
+        "title": "!match",
+        "body": "진행 중인 경기 또는 다음 경기."
+      },
+      "results": {
+        "title": "!results",
+        "body": "최근 경기와 스코어."
+      },
+      "custom": {
+        "title": "나만의 명령어",
+        "body": "접두사, 이름, 문구를 바꾸고 나만의 명령어를 만들어 보세요."
+      }
+    },
+    "chat": {
+      "noTeam": "{channel}님은 현재 소속 팀이 없습니다.",
+      "result": {
+        "win": "승",
+        "loss": "패",
+        "draw": "무"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team}의 로스터가 아직 없어요."
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "LIVE: {team} {score} {opponent} ({event})",
+        "empty": "{team}의 예정된 경기가 없어요."
+      },
+      "results": {
+        "message": "{team}의 최근 경기: {list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "{team}의 결과가 아직 없어요."
+      }
+    }
   }
 }

@@ -82,7 +82,14 @@ export function SuggestEditForm({
   const t = useTranslations("suggestEdit");
   const fields = fieldsForSubject(subjectType);
   const textLikeFields = fields.filter(
-    (f) => f.type === "text" || f.type === "textarea" || f.type === "url" || f.type === "date" || f.type === "discordId" || f.type === "country" || f.type === "select",
+    (f) =>
+      f.type === "text" ||
+      f.type === "textarea" ||
+      f.type === "url" ||
+      f.type === "date" ||
+      f.type === "discordId" ||
+      f.type === "country" ||
+      f.type === "select",
   );
   const booleanFields = fields.filter((f) => f.type === "boolean");
   const tagsFields = fields.filter((f) => f.type === "tags");

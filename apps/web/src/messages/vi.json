@@ -1225,26 +1225,15 @@
           },
           "security": {
             "label": "Bảo mật",
-            "items": [
-              "Xác thực hai yếu tố (khóa bí mật và mã khôi phục, đã mã hóa)",
-              "Passkey, chỉ lưu khóa công khai"
-            ]
+            "items": ["Xác thực hai yếu tố (khóa bí mật và mã khôi phục, đã mã hóa)", "Passkey, chỉ lưu khóa công khai"]
           },
           "linked": {
             "label": "Tài khoản liên kết",
-            "items": [
-              "ID Discord, Twitch hoặc Twitter/X",
-              "Tên và ảnh đại diện trên nền tảng đó",
-              "Mã đăng nhập, chỉ dùng để đăng nhập cho bạn"
-            ]
+            "items": ["ID Discord, Twitch hoặc Twitter/X", "Tên và ảnh đại diện trên nền tảng đó", "Mã đăng nhập, chỉ dùng để đăng nhập cho bạn"]
           },
           "developers": {
             "label": "Nhà phát triển",
-            "items": [
-              "Khóa API",
-              "Ứng dụng OAuth và các quyền bạn đã cấp",
-              "Lịch sử gọi API"
-            ]
+            "items": ["Khóa API", "Ứng dụng OAuth và các quyền bạn đã cấp", "Lịch sử gọi API"]
           }
         },
         "source": "Bạn, khi đăng ký và trong phần cài đặt. Tài khoản liên kết do nền tảng gửi khi bạn liên kết.",
@@ -1256,11 +1245,7 @@
         "groups": {
           "loginLog": {
             "label": "Lịch sử đăng nhập",
-            "items": [
-              "Đăng nhập, đăng nhập thất bại và thay đổi bảo mật",
-              "Ngày",
-              "Địa chỉ IP"
-            ]
+            "items": ["Đăng nhập, đăng nhập thất bại và thay đổi bảo mật", "Ngày", "Địa chỉ IP"]
           },
           "accessLogs": {
             "label": "Nhật ký truy cập",
@@ -1283,18 +1268,11 @@
         "groups": {
           "requests": {
             "label": "Yêu cầu của bạn",
-            "items": [
-              "Đề xuất chỉnh sửa và trao đổi với đội ngũ",
-              "Báo cáo bạn gửi"
-            ]
+            "items": ["Đề xuất chỉnh sửa và trao đổi với đội ngũ", "Báo cáo bạn gửi"]
           },
           "moderation": {
             "label": "Kiểm duyệt",
-            "items": [
-              "Cảnh cáo và hình phạt, kèm lý do",
-              "Tin nhắn bị bộ lọc tự động phát hiện",
-              "Lịch sử hành động kiểm duyệt"
-            ]
+            "items": ["Cảnh cáo và hình phạt, kèm lý do", "Tin nhắn bị bộ lọc tự động phát hiện", "Lịch sử hành động kiểm duyệt"]
           }
         },
         "source": "Yêu cầu và báo cáo của bạn, cùng quyết định của đội kiểm duyệt.",
@@ -1306,28 +1284,15 @@
         "groups": {
           "identity": {
             "label": "Danh tính",
-            "items": [
-              "Biệt danh và biệt danh cũ",
-              "Họ và tên",
-              "Quốc gia",
-              "Đại từ",
-              "Ngày sinh",
-              "Tiểu sử và mạng xã hội"
-            ]
+            "items": ["Biệt danh và biệt danh cũ", "Họ và tên", "Quốc gia", "Đại từ", "Ngày sinh", "Tiểu sử và mạng xã hội"]
           },
           "career": {
             "label": "Sự nghiệp",
-            "items": [
-              "Đội và vai trò",
-              "Giải đấu và trận đấu đã chơi",
-              "Tổ chức và ghi công sản xuất"
-            ]
+            "items": ["Đội và vai trò", "Giải đấu và trận đấu đã chơi", "Tổ chức và ghi công sản xuất"]
           },
           "hidden": {
             "label": "Không bao giờ hiển thị",
-            "items": [
-              "Tài khoản Riot, chỉ dùng để liên kết thống kê trận đấu với đúng hồ sơ"
-            ]
+            "items": ["Tài khoản Riot, chỉ dùng để liên kết thống kê trận đấu với đúng hồ sơ"]
           }
         },
         "source": "Chính người đó hoặc tổ chức của họ, đội ngũ của chúng tôi từ nguồn công khai (Liquipedia, thông báo chính thức), hoặc cộng đồng qua đề xuất được đội ngũ duyệt. Tài khoản Riot lấy từ API chính thức của Riot Games hoặc Leaguepedia, hoặc do đội ngũ của chúng tôi nhập.",
@@ -1339,13 +1304,7 @@
         "groups": {
           "stats": {
             "label": "Cho mỗi trận Valorant đã chơi",
-            "items": [
-              "Đặc vụ đã chơi",
-              "Hạ gục, chết và hỗ trợ",
-              "Sát thương",
-              "Kinh tế và trang bị",
-              "Vị trí trên bản đồ"
-            ]
+            "items": ["Đặc vụ đã chơi", "Hạ gục, chết và hỗ trợ", "Sát thương", "Kinh tế và trang bị", "Vị trí trên bản đồ"]
           },
           "league": {
             "label": "Cho mỗi ván League of Legends đã chơi",
@@ -1368,11 +1327,7 @@
         "groups": {
           "content": {
             "label": "Những gì bạn đăng",
-            "items": [
-              "Tin nhắn diễn đàn",
-              "Biểu cảm",
-              "Dự đoán và nhóm Pick'em"
-            ]
+            "items": ["Tin nhắn diễn đàn", "Biểu cảm", "Dự đoán và nhóm Pick'em"]
           }
         },
         "source": "Bạn.",
@@ -1865,7 +1820,8 @@
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot Discord",
     "productResources": "Tài nguyên",
-    "productDataExplorer": "Data Explorer"
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Bot Twitch"
   },
   "forum": {
     "overview": {
@@ -6586,7 +6542,9 @@
       "webhooks": "Webhook",
       "discordSpace": "Bot Discord",
       "discordServers": "Máy chủ của tôi",
-      "dataExplorer": "Data Explorer"
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Bot Twitch",
+      "twitchChannel": "Kênh của tôi"
     },
     "switcher": {
       "selectOrganization": "Chọn một tổ chức",
@@ -6594,7 +6552,8 @@
       "apiKeySpace": "Không gian khóa API",
       "adminAccess": "Quản trị viên",
       "authorAdminSpace": "Tác giả",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "picker": {
       "title": "Các tổ chức của bạn",
@@ -6608,7 +6567,8 @@
       "noResults": "Không tìm thấy tổ chức.",
       "adminBadge": "Quản trị viên",
       "authorAdminSpace": "Tác giả",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "authors": {
       "title": "Tác giả",
@@ -8100,6 +8060,138 @@
           "notEnabled": "Data Explorer chưa mở cho tổ chức của bạn.",
           "failed": "Không thể lưu thay đổi."
         }
+      }
+    },
+    "twitch": {
+      "title": "Bot Twitch",
+      "subtitle": "Thiết lập các lệnh của bot GC Stats trong khung chat của bạn.",
+      "save": "Lưu",
+      "saved": "Đã lưu.",
+      "cancel": "Hủy",
+      "edit": "Sửa",
+      "delete": "Xóa",
+      "add": {
+        "title": "Thêm bot vào kênh của bạn",
+        "body": "Twitch sẽ yêu cầu bạn cho phép bot GC Stats đọc và viết trong khung chat của bạn.",
+        "button": "Thêm bằng Twitch"
+      },
+      "outcome": {
+        "added": "Bot đã tham gia khung chat của bạn.",
+        "botAuthorized": "Tài khoản bot đã được cấp quyền.",
+        "denied": "Yêu cầu cấp quyền bị từ chối, bot chưa được thêm.",
+        "failed": "Kết nối với Twitch thất bại. Hãy thử lại.",
+        "wrongAccount": "Đăng nhập Twitch bằng đúng tài khoản được yêu cầu rồi thử lại.",
+        "subscribeFailed": "Kênh của bạn đã được lưu nhưng bot không thể tham gia chat. Hãy kết nối lại sau giây lát.",
+        "unavailable": "Bot Twitch hiện chưa khả dụng."
+      },
+      "status": {
+        "active": "Đang hoạt động",
+        "paused": "Đã tạm dừng",
+        "notListening": "Chưa kết nối với chat",
+        "revoked": "Quyền truy cập đã bị thu hồi trên Twitch",
+        "modHint": "Mẹo: đặt bot làm người kiểm duyệt của kênh để bot không bị chậm do giới hạn chat.",
+        "reconnect": "Kết nối lại",
+        "remove": "Gỡ bot",
+        "removeTitle": "Gỡ bot?",
+        "removeDescription": "Bot sẽ rời khung chat của bạn. Cài đặt và lệnh tùy chỉnh của bạn sẽ bị xóa.",
+        "removed": "Đã gỡ bot.",
+        "pending": "Đang chờ Twitch xác nhận"
+      },
+      "settings": {
+        "title": "Cài đặt",
+        "enabled": "Bot trả lời trong chat",
+        "game": "Trò chơi",
+        "team": "Đội",
+        "teamHint": "Để trống để dùng đội sở hữu kênh Twitch của bạn, hoặc đội của tuyển thủ liên kết với tài khoản của bạn.",
+        "teamPlaceholder": "Tự động phát hiện",
+        "teamSearch": "Tìm đội",
+        "teamNoResults": "Không tìm thấy đội nào.",
+        "prefix": "Tiền tố",
+        "prefixHint": "Tối đa 3 ký tự trước tên lệnh, không có khoảng trắng. Không được bắt đầu bằng / hoặc dấu chấm.",
+        "cooldown": "Thời gian chờ (giây)",
+        "cooldownHint": "Thời gian tối thiểu giữa hai lần trả lời cùng một lệnh, từ 0 đến 300.",
+        "language": "Ngôn ngữ của bot",
+        "timezone": "Múi giờ",
+        "teamClear": "Bỏ chọn đội",
+        "detected": "Đội được phát hiện: {team}",
+        "notDetected": "Không tìm thấy đội nào từ các tài khoản của bạn. Hãy chọn một đội trong danh sách.",
+        "teamUnavailable": "Đội không khả dụng"
+      },
+      "command": {
+        "title": "Lệnh",
+        "dialogDescription": "Để trống để giữ nội dung mặc định.",
+        "team": {
+          "title": "Đội hình của đội"
+        },
+        "match": {
+          "title": "Trận đang diễn ra và sắp tới"
+        },
+        "results": {
+          "title": "Kết quả mới nhất"
+        },
+        "enabled": "Bật lệnh",
+        "disabled": "Đã tắt",
+        "name": "Tên lệnh",
+        "count": "Số trận đấu",
+        "includeStaff": "Bao gồm ban huấn luyện",
+        "preview": "Xem trước",
+        "text": {
+          "message": "Tin nhắn",
+          "item": "Mỗi mục",
+          "liveItem": "Trận đang diễn ra",
+          "empty": "Khi không có gì để hiển thị"
+        }
+      },
+      "custom": {
+        "title": "Lệnh tùy chỉnh",
+        "add": "Thêm lệnh",
+        "addTitle": "Lệnh mới",
+        "editTitle": "Sửa lệnh",
+        "response": "Câu trả lời",
+        "empty": "Chưa có lệnh tùy chỉnh nào.",
+        "deleteTitle": "Xóa lệnh này?",
+        "deleteDescription": "Bot sẽ ngừng trả lời lệnh này.",
+        "deleted": "Đã xóa lệnh."
+      },
+      "error": {
+        "validation": "Kiểm tra các trường được đánh dấu.",
+        "notFound": "Mục này không còn tồn tại. Hãy tải lại trang.",
+        "rateLimited": "Quá nhiều yêu cầu. Vui lòng đợi một lát.",
+        "limit": "Mỗi kênh chỉ được tối đa {max} lệnh tùy chỉnh.",
+        "network": "Yêu cầu thất bại. Hãy thử lại."
+      },
+      "fieldError": {
+        "required": "Trường này là bắt buộc.",
+        "tooLong": "Nội dung này quá dài.",
+        "invalid": "Giá trị không hợp lệ.",
+        "taken": "Một lệnh khác đã dùng tên này.",
+        "range": "Giá trị nằm ngoài phạm vi.",
+        "unknownVariable": "Biến không xác định: {variable}"
+      },
+      "variables": {
+        "insert": "Chèn một biến",
+        "hint": "Nhấp vào một biến để chèn nó vào văn bản, tại vị trí con trỏ.",
+        "general": "Chung",
+        "nextmatch": "Các trận tiếp theo",
+        "lastmatch": "Các trận gần nhất",
+        "name": {
+          "user": "Người xem",
+          "channel": "Kênh",
+          "team": "Đội",
+          "list": "Danh sách mục",
+          "player": "Tuyển thủ",
+          "role": "Vai trò",
+          "opponent": "Đối thủ",
+          "opponenttag": "Tag đối thủ",
+          "date": "Ngày",
+          "event": "Sự kiện",
+          "stage": "Giai đoạn",
+          "format": "Thể thức",
+          "score": "Tỷ số",
+          "result": "Kết quả",
+          "shortresult": "Kết quả rút gọn"
+        },
+        "tooLong": "Văn bản quá dài nên không thể chèn biến này."
       }
     }
   },
@@ -9911,5 +10003,55 @@
   "rosterAnnouncement": {
     "join": "Thông báo gia nhập",
     "left": "Thông báo rời đội"
+  },
+  "twitchBot": {
+    "title": "Bot Twitch",
+    "intro": "Cho phép khung chat hỏi GC Stats về đội của bạn: đội hình, các trận tiếp theo và kết quả mới nhất.",
+    "signIn": "Đăng nhập bằng Twitch",
+    "addBot": "Thêm bot",
+    "linkTwitch": "Liên kết tài khoản Twitch của tôi",
+    "features": {
+      "title": "Lệnh",
+      "team": {
+        "title": "!team",
+        "body": "Đội hiện tại và các thành viên."
+      },
+      "match": {
+        "title": "!match",
+        "body": "Trận đang diễn ra hoặc các trận tiếp theo."
+      },
+      "results": {
+        "title": "!results",
+        "body": "Các trận gần nhất và tỷ số."
+      },
+      "custom": {
+        "title": "Lệnh của bạn",
+        "body": "Đổi tiền tố, tên và nội dung, đồng thời tự viết lệnh của riêng bạn."
+      }
+    },
+    "chat": {
+      "noTeam": "{channel} hiện không thuộc đội nào.",
+      "result": {
+        "win": "T",
+        "loss": "B",
+        "draw": "H"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team} chưa có đội hình."
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "TRỰC TIẾP: {team} {score} {opponent} ({event})",
+        "empty": "Chưa có trận nào được lên lịch cho {team}."
+      },
+      "results": {
+        "message": "Các trận mới nhất của {team}: {list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "Chưa có kết quả nào cho {team}."
+      }
+    }
   }
 }

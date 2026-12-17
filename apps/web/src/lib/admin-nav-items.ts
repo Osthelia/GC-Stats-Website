@@ -34,7 +34,9 @@ import {
   History,
   Plug,
   FileJson,
-  Library, DatabaseZap, Settings
+  Library,
+  DatabaseZap,
+  Settings,
 } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -94,11 +96,25 @@ export const ADMIN_NAV_GROUPS: { key: string; labelKey: string; items: AdminNavI
     items: [
       { href: "/admin/users", labelKey: "users", icon: Users, exact: false, permission: PERMISSIONS.usersView },
       { href: "/admin/roles", labelKey: "roles", icon: KeyRound, exact: false, superAdminOnly: true },
-      { href: "/admin/data-explorer", labelKey: "dataExplorer", icon: DatabaseZap, exact: false, permission: PERMISSIONS.usersView, orPermission: PERMISSIONS.apiKeysManage },
+      {
+        href: "/admin/data-explorer",
+        labelKey: "dataExplorer",
+        icon: DatabaseZap,
+        exact: false,
+        permission: PERMISSIONS.usersView,
+        orPermission: PERMISSIONS.apiKeysManage,
+      },
       { href: "/admin/opendata", labelKey: "opendata", icon: FileJson, exact: false, permission: PERMISSIONS.settingsView },
       { href: "/admin/api-keys", labelKey: "apiKeys", icon: KeySquare, exact: false, permission: PERMISSIONS.apiKeysView },
       // The settings are a tab of the API key pages, this entry is for those who may not open those.
-      { href: "/admin/api-keys/settings", labelKey: "apiSettings", icon: Settings, exact: false, permission: PERMISSIONS.settingsView, hiddenWith: PERMISSIONS.apiKeysView },
+      {
+        href: "/admin/api-keys/settings",
+        labelKey: "apiSettings",
+        icon: Settings,
+        exact: false,
+        permission: PERMISSIONS.settingsView,
+        hiddenWith: PERMISSIONS.apiKeysView,
+      },
       { href: "/admin/oauth-clients", labelKey: "oauthClients", icon: Plug, exact: false, permission: PERMISSIONS.oauthClientsView },
       { href: "/admin/emotes", labelKey: "emotes", icon: Smile, exact: false, permission: PERMISSIONS.emotesView },
       { href: "/admin/about", labelKey: "about", icon: Info, exact: false, permission: PERMISSIONS.aboutView },

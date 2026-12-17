@@ -18,7 +18,7 @@ const TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000; // Twitch app tokens last ~60 days
 
 let cachedToken: { value: string; expiresAt: number } | null = null;
 
-async function getAppAccessToken(): Promise<string | null> {
+export async function getAppAccessToken(): Promise<string | null> {
   if (cachedToken && cachedToken.expiresAt > Date.now()) {
     return cachedToken.value;
   }
@@ -33,7 +33,7 @@ async function getAppAccessToken(): Promise<string | null> {
     grant_type: "client_credentials",
   });
 
-  const response = await fetch("https://id.twitch.tv/oauth2/token", { method: "POST", body: params });
+  const response = await fetch("https://id.twitch.tv/oauth2/token", { method: "POST", body: params, signal: AbortSignal.timeout(10_000) });
   if (!response.ok) {
     console.warn("[twitch-client] app access token request failed with status %s", response.status);
     return null;

@@ -735,11 +735,7 @@
     "riotData": {
       "title": "Riot 比賽資料",
       "text": "對於被識別為受追蹤賽事一部分的比賽，GC Stats 直接通過 Riot Games 官方 API 獲取比賽資料。League of Legends 的統計也可能來自 Leaguepedia，或由我們團隊手動輸入。這些資料包括：",
-      "items": [
-        "參賽選手的 Riot ID（遊戲名及標籤）",
-        "被識別為受追蹤賽事一部分的比賽歷史",
-        "比賽內統計：記分板、表現概覽等"
-      ],
+      "items": ["參賽選手的 Riot ID（遊戲名及標籤）", "被識別為受追蹤賽事一部分的比賽歷史", "比賽內統計：記分板、表現概覽等"],
       "optIn": "對於出現在受追蹤賽事比賽中的任何選手，我們都會記錄基本的參賽資訊（姓名、資料），因為這屬於公開的競技資料。額外的資料資訊（簡介、社群帳號、照片）只有在選手或戰隊同意後才會新增。",
       "correction": "如果您是資料中出現的選手，並希望申請更正或刪除，您可以隨時聯絡我們（詳見我們的隱私政策）。"
     },
@@ -892,11 +888,7 @@
     },
     "infoNeeded": {
       "title": "需提供的資訊",
-      "items": [
-        "該頁面的連結（URL）或內容的精確描述。",
-        "所有權證明或指向您官方資料的連結。",
-        "請求的性質（完全刪除或更新）。"
-      ]
+      "items": ["該頁面的連結（URL）或內容的精確描述。", "所有權證明或指向您官方資料的連結。", "請求的性質（完全刪除或更新）。"]
     },
     "channels": {
       "discord": "通過 Discord 聯絡",
@@ -1225,26 +1217,15 @@
           },
           "security": {
             "label": "安全",
-            "items": [
-              "雙重驗證（金鑰與復原碼，已加密）",
-              "通行金鑰（僅保存公鑰）"
-            ]
+            "items": ["雙重驗證（金鑰與復原碼，已加密）", "通行金鑰（僅保存公鑰）"]
           },
           "linked": {
             "label": "已連結帳號",
-            "items": [
-              "Discord、Twitch 或 Twitter/X ID",
-              "該平台上的名稱與頭像",
-              "登入權杖（僅用於讓你登入）"
-            ]
+            "items": ["Discord、Twitch 或 Twitter/X ID", "該平台上的名稱與頭像", "登入權杖（僅用於讓你登入）"]
           },
           "developers": {
             "label": "開發者",
-            "items": [
-              "API 金鑰",
-              "OAuth 應用程式與你授予的權限",
-              "API 呼叫紀錄"
-            ]
+            "items": ["API 金鑰", "OAuth 應用程式與你授予的權限", "API 呼叫紀錄"]
           }
         },
         "source": "你在註冊與設定中填寫的資訊。已連結帳號的資訊在你連結時由平台傳送。",
@@ -1256,11 +1237,7 @@
         "groups": {
           "loginLog": {
             "label": "登入紀錄",
-            "items": [
-              "登入、登入失敗與安全設定變更",
-              "日期",
-              "IP 位址"
-            ]
+            "items": ["登入、登入失敗與安全設定變更", "日期", "IP 位址"]
           },
           "accessLogs": {
             "label": "存取日誌",
@@ -1283,18 +1260,11 @@
         "groups": {
           "requests": {
             "label": "你的請求",
-            "items": [
-              "修改建議以及與團隊的溝通",
-              "你提交的檢舉"
-            ]
+            "items": ["修改建議以及與團隊的溝通", "你提交的檢舉"]
           },
           "moderation": {
             "label": "管理",
-            "items": [
-              "警告與處分及其原因",
-              "被自動過濾器偵測到的訊息",
-              "管理操作紀錄"
-            ]
+            "items": ["警告與處分及其原因", "被自動過濾器偵測到的訊息", "管理操作紀錄"]
           }
         },
         "source": "你的請求與檢舉，以及我們管理團隊的決定。",
@@ -1306,28 +1276,15 @@
         "groups": {
           "identity": {
             "label": "身分",
-            "items": [
-              "遊戲 ID 與曾用 ID",
-              "姓名",
-              "國家",
-              "代名詞",
-              "出生日期",
-              "簡介與社群帳號"
-            ]
+            "items": ["遊戲 ID 與曾用 ID", "姓名", "國家", "代名詞", "出生日期", "簡介與社群帳號"]
           },
           "career": {
             "label": "生涯",
-            "items": [
-              "隊伍與職位",
-              "參加過的賽事與比賽",
-              "組織與製作名單"
-            ]
+            "items": ["隊伍與職位", "參加過的賽事與比賽", "組織與製作名單"]
           },
           "hidden": {
             "label": "從不顯示",
-            "items": [
-              "Riot 帳戶，僅用於將比賽統計連結到正確的檔案"
-            ]
+            "items": ["Riot 帳戶，僅用於將比賽統計連結到正確的檔案"]
           }
         },
         "source": "本人或其所屬組織，我們團隊根據公開來源（Liquipedia、官方公告）新增，或社群提交並經我們團隊審核的建議。Riot 帳戶來自 Riot Games 官方 API 或 Leaguepedia，或由我們團隊輸入。",
@@ -1339,13 +1296,7 @@
         "groups": {
           "stats": {
             "label": "每場已進行的 VALORANT 比賽",
-            "items": [
-              "使用的特務",
-              "擊殺、死亡與助攻",
-              "傷害",
-              "經濟與裝備",
-              "地圖上的位置"
-            ]
+            "items": ["使用的特務", "擊殺、死亡與助攻", "傷害", "經濟與裝備", "地圖上的位置"]
           },
           "league": {
             "label": "每局已進行的 League of Legends 對局",
@@ -1368,11 +1319,7 @@
         "groups": {
           "content": {
             "label": "你發布的內容",
-            "items": [
-              "論壇訊息",
-              "表情回應",
-              "Pick'em 預測與群組"
-            ]
+            "items": ["論壇訊息", "表情回應", "Pick'em 預測與群組"]
           }
         },
         "source": "你。",
@@ -1865,7 +1812,8 @@
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord 機器人",
     "productResources": "資源",
-    "productDataExplorer": "Data Explorer"
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Twitch 機器人"
   },
   "forum": {
     "overview": {
@@ -6586,7 +6534,9 @@
       "webhooks": "Webhook",
       "discordSpace": "Discord 機器人",
       "discordServers": "我的伺服器",
-      "dataExplorer": "Data Explorer"
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Twitch 機器人",
+      "twitchChannel": "我的頻道"
     },
     "switcher": {
       "selectOrganization": "選擇一個機構",
@@ -6594,7 +6544,8 @@
       "apiKeySpace": "API 金鑰空間",
       "adminAccess": "管理",
       "authorAdminSpace": "作者",
-      "discordSpace": "Discord 機器人"
+      "discordSpace": "Discord 機器人",
+      "twitchSpace": "Twitch 機器人"
     },
     "picker": {
       "title": "您的機構",
@@ -6608,7 +6559,8 @@
       "noResults": "未找到機構。",
       "adminBadge": "管理",
       "authorAdminSpace": "作者",
-      "discordSpace": "Discord 機器人"
+      "discordSpace": "Discord 機器人",
+      "twitchSpace": "Twitch 機器人"
     },
     "authors": {
       "title": "作者",
@@ -8100,6 +8052,138 @@
           "notEnabled": "您的組織未開放 Data Explorer。",
           "failed": "無法儲存變更。"
         }
+      }
+    },
+    "twitch": {
+      "title": "Twitch 機器人",
+      "subtitle": "在你的聊天室中設定 GC Stats 機器人的指令。",
+      "save": "儲存",
+      "saved": "已儲存。",
+      "cancel": "取消",
+      "edit": "編輯",
+      "delete": "刪除",
+      "add": {
+        "title": "將機器人新增到你的頻道",
+        "body": "Twitch 會請你允許 GC Stats 機器人在你的聊天室中讀取和傳送訊息。",
+        "button": "透過 Twitch 新增"
+      },
+      "outcome": {
+        "added": "機器人已加入你的聊天室。",
+        "botAuthorized": "機器人帳戶已授權。",
+        "denied": "授權遭拒，機器人未新增。",
+        "failed": "與 Twitch 的連線失敗。請再試一次。",
+        "wrongAccount": "請使用指定的帳戶登入 Twitch，然後再試一次。",
+        "subscribeFailed": "你的頻道已儲存，但機器人無法加入聊天室。請稍後重新連線。",
+        "unavailable": "Twitch 機器人尚未開放使用。"
+      },
+      "status": {
+        "active": "運作中",
+        "paused": "已暫停",
+        "notListening": "未連線至聊天室",
+        "revoked": "Twitch 上的存取權限已撤銷",
+        "modHint": "提示：將機器人設為你頻道的管理員，以免它受聊天室限制而變慢。",
+        "reconnect": "重新連線",
+        "remove": "移除機器人",
+        "removeTitle": "要移除機器人嗎？",
+        "removeDescription": "機器人將離開你的聊天室。你的設定和自訂指令將被刪除。",
+        "removed": "機器人已移除。",
+        "pending": "等待 Twitch 確認"
+      },
+      "settings": {
+        "title": "設定",
+        "enabled": "機器人在聊天室中回覆",
+        "game": "遊戲",
+        "team": "戰隊",
+        "teamHint": "留空則使用擁有你 Twitch 頻道的戰隊，或與你帳號連結的選手所屬戰隊。",
+        "teamPlaceholder": "自動偵測",
+        "teamSearch": "搜尋戰隊",
+        "teamNoResults": "找不到戰隊。",
+        "prefix": "前綴",
+        "prefixHint": "指令名稱前最多 3 個字元，不含空格。不能以 / 或句點開頭。",
+        "cooldown": "冷卻時間（秒）",
+        "cooldownHint": "同一指令兩次回覆之間的最短時間，範圍 0 到 300。",
+        "language": "機器人語言",
+        "timezone": "時區",
+        "teamClear": "移除戰隊",
+        "detected": "偵測到的戰隊：{team}",
+        "notDetected": "無法透過你的帳號找到戰隊。請從清單中選擇。",
+        "teamUnavailable": "無法使用的隊伍"
+      },
+      "command": {
+        "title": "指令",
+        "dialogDescription": "文字留空則保留預設內容。",
+        "team": {
+          "title": "戰隊名單"
+        },
+        "match": {
+          "title": "進行中與即將進行的比賽"
+        },
+        "results": {
+          "title": "最新結果"
+        },
+        "enabled": "啟用指令",
+        "disabled": "已停用",
+        "name": "指令名稱",
+        "count": "比賽數量",
+        "includeStaff": "包含工作人員",
+        "preview": "預覽",
+        "text": {
+          "message": "訊息內容",
+          "item": "每個項目",
+          "liveItem": "進行中的比賽",
+          "empty": "沒有可顯示的內容時"
+        }
+      },
+      "custom": {
+        "title": "自訂指令",
+        "add": "新增指令",
+        "addTitle": "新指令",
+        "editTitle": "編輯指令",
+        "response": "回覆",
+        "empty": "尚無自訂指令。",
+        "deleteTitle": "要刪除此指令嗎？",
+        "deleteDescription": "機器人將不再回覆它。",
+        "deleted": "指令已刪除。"
+      },
+      "error": {
+        "validation": "請檢查標示的欄位。",
+        "notFound": "此項目已不存在。請重新整理頁面。",
+        "rateLimited": "請求過多。請稍候。",
+        "limit": "每個頻道最多 {max} 個自訂指令。",
+        "network": "請求失敗。請再試一次。"
+      },
+      "fieldError": {
+        "required": "此欄位為必填項。",
+        "tooLong": "文字過長。",
+        "invalid": "值無效。",
+        "taken": "另一個指令已使用此名稱。",
+        "range": "值超出範圍。",
+        "unknownVariable": "未知變數：{variable}"
+      },
+      "variables": {
+        "insert": "插入變數",
+        "hint": "點擊變數即可將其插入文字中的游標位置。",
+        "general": "一般",
+        "nextmatch": "接下來的比賽",
+        "lastmatch": "最近的比賽",
+        "name": {
+          "user": "觀眾",
+          "channel": "頻道",
+          "team": "戰隊",
+          "list": "項目清單",
+          "player": "選手",
+          "role": "角色",
+          "opponent": "對手",
+          "opponenttag": "對手標籤",
+          "date": "日期",
+          "event": "賽事",
+          "stage": "階段",
+          "format": "賽制",
+          "score": "比分",
+          "result": "結果",
+          "shortresult": "簡短結果"
+        },
+        "tooLong": "文字過長，無法插入此變數。"
       }
     }
   },
@@ -9911,5 +9995,55 @@
   "rosterAnnouncement": {
     "join": "加入公告",
     "left": "離隊公告"
+  },
+  "twitchBot": {
+    "title": "Twitch 機器人",
+    "intro": "讓你的聊天室向 GC Stats 查詢你的戰隊：名單、接下來的比賽和最新結果。",
+    "signIn": "使用 Twitch 登入",
+    "addBot": "新增機器人",
+    "linkTwitch": "綁定我的 Twitch 帳戶",
+    "features": {
+      "title": "指令",
+      "team": {
+        "title": "!team",
+        "body": "目前的戰隊及其成員。"
+      },
+      "match": {
+        "title": "!match",
+        "body": "進行中的比賽或接下來的比賽。"
+      },
+      "results": {
+        "title": "!results",
+        "body": "最新比賽及其比分。"
+      },
+      "custom": {
+        "title": "你的指令",
+        "body": "變更前綴、名稱和文字，並撰寫你自己的指令。"
+      }
+    },
+    "chat": {
+      "noTeam": "{channel} 目前沒有戰隊。",
+      "result": {
+        "win": "勝",
+        "loss": "敗",
+        "draw": "平"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team} 尚無名單。"
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "直播中：{team} {score} {opponent}（{event}）",
+        "empty": "{team} 目前沒有排定的比賽。"
+      },
+      "results": {
+        "message": "{team} 的最新比賽：{list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "{team} 尚無結果。"
+      }
+    }
   }
 }

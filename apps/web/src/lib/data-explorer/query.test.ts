@@ -100,16 +100,36 @@ describe("sorting", () => {
 
   it("rejects a sub field of a grouping that is not selected, a repeat and too many sorts", () => {
     expect(errorsOf({ ...base, dimensions: ["played_at"], order: [{ member: "player_country_code", direction: "asc" }] })).toEqual(["order:invalid"]);
-    expect(errorsOf({ ...base, order: [{ member: "avg_acs", direction: "asc" }, { member: "avg_acs", direction: "desc" }] })).toEqual(["order:duplicate"]);
+    expect(
+      errorsOf({
+        ...base,
+        order: [
+          { member: "avg_acs", direction: "asc" },
+          { member: "avg_acs", direction: "desc" },
+        ],
+      }),
+    ).toEqual(["order:duplicate"]);
     const four = ["avg_acs", "player_handle", "player_country_code", "avg_acs"].map((member) => ({ member, direction: "asc" }));
     expect(errorsOf({ ...base, order: four })).toEqual(["order:tooMany"]);
     expect(errorsOf({ ...base, order: { member: "avg_acs", direction: "asc" } })).toEqual(["order:invalid"]);
   });
 
   it("adds the sub field as a column without splitting the groups", () => {
-    const { cubeQuery, columns } = buildCubeQuery({ ...base, order: [{ member: "player_country_code", direction: "asc" }, { member: "avg_acs", direction: "desc" }] }, schema);
+    const { cubeQuery, columns } = buildCubeQuery(
+      {
+        ...base,
+        order: [
+          { member: "player_country_code", direction: "asc" },
+          { member: "avg_acs", direction: "desc" },
+        ],
+      },
+      schema,
+    );
     expect(cubeQuery.dimensions).toEqual(["player_stats.player_handle", "player_stats.player_country_code", "player_stats.player_id"]);
-    expect(cubeQuery.order).toEqual([["player_stats.player_country_code", "asc"], ["player_stats.avg_acs", "desc"]]);
+    expect(cubeQuery.order).toEqual([
+      ["player_stats.player_country_code", "asc"],
+      ["player_stats.avg_acs", "desc"],
+    ]);
     expect(columns.map((c) => c.member)).toEqual(["player_handle", "player_country_code", "avg_acs"]);
   });
 });

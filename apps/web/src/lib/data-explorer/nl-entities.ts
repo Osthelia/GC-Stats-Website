@@ -28,9 +28,7 @@ const NAMED: Record<string, { type: SearchResultType; member: string }> = {
   victim_team_name: { type: "team", member: "victim_team_id" },
 };
 
-export type NameResolution =
-  | { ok: true; filters: ExplorerFilter[]; names: string[][] }
-  | { ok: false; name: string };
+export type NameResolution = { ok: true; filters: ExplorerFilter[]; names: string[][] } | { ok: false; name: string };
 
 /** `names` holds, for each filter, what to show the user in place of its values. */
 export async function resolveNames(filters: ExplorerFilter[]): Promise<NameResolution> {
