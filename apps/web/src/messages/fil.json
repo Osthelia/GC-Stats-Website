@@ -8162,6 +8162,7 @@
         "notFound": "Wala na ang item na ito. I-reload ang page.",
         "rateLimited": "Masyadong maraming request. Maghintay sandali.",
         "limit": "Limitado sa {max} custom command ang isang channel.",
+        "unavailable": "Hindi natanggal ang bot sa Twitch. Subukan ulit sa ilang sandali.",
         "network": "Nabigo ang request. Subukan muli."
       },
       "fieldError": {

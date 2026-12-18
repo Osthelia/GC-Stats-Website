@@ -8161,6 +8161,7 @@
         "notFound": "Ten element już nie istnieje. Odśwież stronę.",
         "rateLimited": "Zbyt wiele żądań. Poczekaj chwilę.",
         "limit": "Kanał może mieć maksymalnie {max} własnych komend.",
+        "unavailable": "Nie udało się usunąć bota z Twitcha. Spróbuj ponownie za chwilę.",
         "network": "Żądanie nie powiodło się. Spróbuj ponownie."
       },
       "fieldError": {

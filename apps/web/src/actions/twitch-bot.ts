@@ -40,7 +40,7 @@ import {
   type FieldErrors,
 } from "@/lib/twitch-bot/shared";
 
-export type TwitchActionResult = { ok: true } | { ok: false; error: "validation" | "notFound" | "rateLimited" | "limit"; fieldErrors?: FieldErrors };
+export type TwitchActionResult = { ok: true } | { ok: false; error: "validation" | "notFound" | "rateLimited" | "limit" | "unavailable"; fieldErrors?: FieldErrors };
 
 const OK = { ok: true } as const;
 const NOT_FOUND = { ok: false, error: "notFound" } as const;
@@ -185,8 +185,8 @@ export async function deleteTwitchBotCustomCommand(id: unknown): Promise<TwitchA
 export async function removeTwitchBot(): Promise<TwitchActionResult> {
   const channel = await actorChannel();
   if (!channel) return NOT_FOUND;
-  // A subscription left behind is harmless: messages of an unknown channel are ignored.
-  if (channel.subscriptionId) await unsubscribe(channel.subscriptionId);
+  // The row holds the subscription id: keep it when Twitch refuses, so the removal can be retried.
+  if (channel.subscriptionId && !(await unsubscribe(channel.subscriptionId))) return { ok: false, error: "unavailable" };
   await db.delete(twitchBotChannels).where(eq(twitchBotChannels.broadcasterId, channel.broadcasterId));
   return OK;
 }

@@ -8143,6 +8143,7 @@
         "notFound": "此项目已不存在。请刷新页面。",
         "rateLimited": "请求过多。请稍候。",
         "limit": "每个频道最多 {max} 个自定义命令。",
+        "unavailable": "无法从 Twitch 移除机器人，请稍后再试。",
         "network": "请求失败。请重试。"
       },
       "fieldError": {

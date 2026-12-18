@@ -109,7 +109,16 @@ export async function askQuestion(input: unknown, payer: unknown, key: unknown):
           return { status: "error", code: "unanswerable", requestId };
         }
 
-        const data = await tracker.query(() => runQuery(validated.query, schema));
+        let data: Awaited<ReturnType<typeof runQuery>> | null;
+        try {
+          data = await tracker.query(() => runQuery(validated.query, schema));
+        } catch (error) {
+          // Cube unreachable (no status): the user gets no answer, so the question is given back.
+          if (error instanceof CubeError && error.status === null) {
+            await refundQuestion(userId, claim).catch((refundError) => console.warn("[data-explorer] refund failed: %o", refundError));
+          }
+          throw error;
+        }
         if (!data) {
           await refundQuestion(userId, claim);
           return { status: "error", code: "overloaded" };

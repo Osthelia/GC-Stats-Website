@@ -28,6 +28,8 @@ export type ChatMessageEvent = {
 // Stays under the Twitch send limit of a bot that is not moderator.
 const CHANNEL_WINDOW_MS = 30_000;
 const CHANNEL_MAX_REPLIES = 20;
+// Twitch redelivers a message it thinks was lost.
+const DEDUPE_WINDOW_MS = 10 * 60 * 1000;
 
 export async function handleChatMessage(event: ChatMessageEvent): Promise<void> {
   const broadcasterId = event.broadcaster_user_id;
@@ -44,9 +46,8 @@ export async function handleChatMessage(event: ChatMessageEvent): Promise<void> 
   const custom = builtin ? null : (await listCustomCommands(broadcasterId)).find((c) => c.isEnabled && c.name === typed);
   if (!builtin && !custom) return;
 
-  const cooldown = channel.cooldownSeconds * 1000;
-  if (cooldown > 0 && !(await checkRateLimit(`twitch-bot:command:${broadcasterId}:${typed}`, cooldown, 1))) return;
-  if (!(await checkRateLimit(`twitch-bot:channel:${broadcasterId}`, CHANNEL_WINDOW_MS, CHANNEL_MAX_REPLIES))) return;
+  // Only commands are deduplicated, so ordinary chat never writes to the database.
+  if (!(await checkRateLimit(`twitch-bot:event:${event.message_id}`, DEDUPE_WINDOW_MS, 1))) return;
 
   const team = await getChannelTeam(channel);
   const reply = builtin
@@ -54,5 +55,11 @@ export async function handleChatMessage(event: ChatMessageEvent): Promise<void> 
     : await buildCustomReply(custom!.response, channel, team, event.chatter_user_name);
 
   const message = toChatMessage(reply);
-  if (message) await sendChatMessage(broadcasterId, message, event.message_id);
+  if (!message) return;
+
+  // Taken once the reply is ready, so a failed build does not spend the cooldown.
+  const cooldown = channel.cooldownSeconds * 1000;
+  if (cooldown > 0 && !(await checkRateLimit(`twitch-bot:command:${broadcasterId}:${typed}`, cooldown, 1))) return;
+  if (!(await checkRateLimit(`twitch-bot:channel:${broadcasterId}`, CHANNEL_WINDOW_MS, CHANNEL_MAX_REPLIES))) return;
+  await sendChatMessage(broadcasterId, message, event.message_id);
 }

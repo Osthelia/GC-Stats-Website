@@ -8158,6 +8158,7 @@
         "notFound": "This item no longer exists. Reload the page.",
         "rateLimited": "Too many requests. Wait a moment.",
         "limit": "A channel is limited to {max} custom commands.",
+        "unavailable": "The bot could not be removed from Twitch. Try again in a moment.",
         "network": "The request failed. Try again."
       },
       "fieldError": {

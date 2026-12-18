@@ -8158,6 +8158,7 @@
         "notFound": "Mục này không còn tồn tại. Hãy tải lại trang.",
         "rateLimited": "Quá nhiều yêu cầu. Vui lòng đợi một lát.",
         "limit": "Mỗi kênh chỉ được tối đa {max} lệnh tùy chỉnh.",
+        "unavailable": "Không thể gỡ bot khỏi Twitch. Hãy thử lại sau giây lát.",
         "network": "Yêu cầu thất bại. Hãy thử lại."
       },
       "fieldError": {

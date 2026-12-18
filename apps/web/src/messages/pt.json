@@ -8161,6 +8161,7 @@
         "notFound": "Este item não existe mais. Recarregue a página.",
         "rateLimited": "Muitas solicitações. Aguarde um momento.",
         "limit": "Um canal é limitado a {max} comandos personalizados.",
+        "unavailable": "Não foi possível remover o bot do Twitch. Tente novamente em instantes.",
         "network": "A solicitação falhou. Tente novamente."
       },
       "fieldError": {

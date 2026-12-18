@@ -8158,6 +8158,7 @@
         "notFound": "Bu öğe artık mevcut değil. Sayfayı yenile.",
         "rateLimited": "Çok fazla istek. Biraz bekle.",
         "limit": "Bir kanal en fazla {max} özel komut içerebilir.",
+        "unavailable": "Bot Twitch'ten kaldırılamadı. Birazdan tekrar dene.",
         "network": "İstek başarısız oldu. Tekrar dene."
       },
       "fieldError": {

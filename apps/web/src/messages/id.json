@@ -8165,6 +8165,7 @@
         "notFound": "Item ini sudah tidak ada. Muat ulang halaman.",
         "rateLimited": "Terlalu banyak permintaan. Tunggu sebentar.",
         "limit": "Satu saluran dibatasi {max} perintah kustom.",
+        "unavailable": "Bot tidak dapat dihapus dari Twitch. Coba lagi sebentar lagi.",
         "network": "Permintaan gagal. Coba lagi."
       },
       "fieldError": {

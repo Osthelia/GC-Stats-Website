@@ -8161,6 +8161,7 @@
         "notFound": "Dieser Eintrag existiert nicht mehr. Laden Sie die Seite neu.",
         "rateLimited": "Zu viele Anfragen. Warten Sie einen Moment.",
         "limit": "Ein Kanal ist auf {max} eigene Befehle begrenzt.",
+        "unavailable": "Der Bot konnte nicht von Twitch entfernt werden. Versuche es gleich noch einmal.",
         "network": "Die Anfrage ist fehlgeschlagen. Versuchen Sie es erneut."
       },
       "fieldError": {

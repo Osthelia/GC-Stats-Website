@@ -8150,6 +8150,7 @@
         "notFound": "此項目已不存在。請重新整理頁面。",
         "rateLimited": "請求過多。請稍候。",
         "limit": "每個頻道最多 {max} 個自訂指令。",
+        "unavailable": "無法從 Twitch 移除機器人，請稍後再試。",
         "network": "請求失敗。請再試一次。"
       },
       "fieldError": {

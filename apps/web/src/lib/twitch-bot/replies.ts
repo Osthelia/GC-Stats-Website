@@ -48,9 +48,25 @@ export async function getChosenTeam(game: string | null, teamId: number): Promis
   return row ? { game, id: teamId, name: row.name } : null;
 }
 
+const DETECTION_TTL_MS = 5 * 60 * 1000;
+const DETECTION_CACHE_MAX = 500;
+const detectionCache = new Map<string, { team: ChannelTeam | null; expires: number }>();
+
+/** Detection scans the social links of teams and people, so a channel is detected at most once every few minutes. */
+async function detectChannelTeamCached(channel: Pick<TwitchBotChannel, "game" | "userId" | "broadcasterLogin">): Promise<ChannelTeam | null> {
+  const key = `${channel.userId}:${channel.broadcasterLogin}:${channel.game ?? ""}`;
+  const now = Date.now();
+  const hit = detectionCache.get(key);
+  if (hit && hit.expires > now) return hit.team;
+  const team = await detectChannelTeam(channel);
+  if (detectionCache.size >= DETECTION_CACHE_MAX) detectionCache.delete(detectionCache.keys().next().value!);
+  detectionCache.set(key, { team, expires: now + DETECTION_TTL_MS });
+  return team;
+}
+
 /** Team the channel talks about: the chosen one, else the one detected from the linked accounts. */
 export async function getChannelTeam(channel: Pick<TwitchBotChannel, "game" | "teamId" | "userId" | "broadcasterLogin">): Promise<ChannelTeam | null> {
-  return channel.teamId ? getChosenTeam(channel.game, channel.teamId) : detectChannelTeam(channel);
+  return channel.teamId ? getChosenTeam(channel.game, channel.teamId) : detectChannelTeamCached(channel);
 }
 
 export function formatMatchDate(date: Date, locale: string, timeZone: string): string {

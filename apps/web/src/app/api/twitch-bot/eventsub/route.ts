@@ -15,9 +15,7 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { twitchBotChannels } from "@gc-stats/db";
 import { handleChatMessage, type ChatMessageEvent } from "@/lib/twitch-bot/handler";
 import { isValidEventSubRequest } from "@/lib/twitch-bot/signature";
-import { checkRateLimit } from "@/lib/rate-limit";
 
-const DEDUPE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_BODY_BYTES = 64 * 1024;
 
 type EventSubBody = {
@@ -67,11 +65,9 @@ export async function POST(request: Request) {
     }
   } else if (type === "notification" && body.subscription.type === "channel.chat.message" && body.event) {
     const event = body.event;
-    // Twitch redelivers a message it thinks was lost.
-    const messageId = request.headers.get("twitch-eventsub-message-id")!;
     after(async () => {
       try {
-        if (await checkRateLimit(`twitch-bot:event:${messageId}`, DEDUPE_WINDOW_MS, 1)) await handleChatMessage(event);
+        await handleChatMessage(event);
       } catch (error) {
         console.error("[twitch-bot] chat message failed for channel %s", event.broadcaster_user_id, error);
       }
