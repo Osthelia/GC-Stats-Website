@@ -26,7 +26,6 @@ import { pruneOpenDataLogs } from "./jobs/prune-opendata-logs";
 import { dispatchWebhooks } from "./jobs/dispatch-webhooks";
 import { pruneWebhookLogs } from "./jobs/prune-webhook-logs";
 import { dispatchDiscordBot } from "./jobs/dispatch-discord-bot";
-import { rosterWatch } from "./jobs/roster-watch";
 import { refreshEsportsAccounts } from "./jobs/refresh-esports-accounts";
 import { autoFetchMaps } from "./jobs/auto-fetch-maps";
 import { rebuildExplorerFacts, refreshExplorerFacts } from "./jobs/refresh-explorer-facts";
@@ -52,7 +51,6 @@ export const jobs: ScheduledJob[] = [
   { name: "dispatch-webhooks", cron: "* * * * *", run: dispatchWebhooks },
   { name: "prune-webhook-logs", cron: "0 0 * * *", run: pruneWebhookLogs },
   { name: "dispatch-discord-bot", cron: "* * * * *", run: dispatchDiscordBot },
-  { name: "roster-watch", cron: "0 6 * * *", run: rosterWatch },
   { name: "refresh-esports-accounts", cron: "0 0 * * *", run: refreshEsportsAccounts },
   { name: "auto-fetch-maps", cron: "* * * * *", run: autoFetchMaps },
   { name: "refresh-explorer-facts", cron: "*/15 * * * *", run: refreshExplorerFacts },

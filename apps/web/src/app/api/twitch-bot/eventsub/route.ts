@@ -15,6 +15,7 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { twitchBotChannels } from "@gc-stats/db";
 import { handleChatMessage, type ChatMessageEvent } from "@/lib/twitch-bot/handler";
 import { isValidEventSubRequest } from "@/lib/twitch-bot/signature";
+import { readBody } from "@/lib/read-body";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -24,28 +25,10 @@ type EventSubBody = {
   event?: ChatMessageEvent;
 };
 
-/** Body of the request, null past the limit. A chunked request announces no length, so bytes are counted. */
-async function readBody(request: Request): Promise<string | null> {
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  const reader = request.body?.getReader();
-  while (reader) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > MAX_BODY_BYTES) {
-      await reader.cancel();
-      return null;
-    }
-    chunks.push(value);
-  }
-  return new TextDecoder().decode(Buffer.concat(chunks));
-}
-
 export async function POST(request: Request) {
   const secret = process.env.GCS_TWITCH_EVENTSUB_SECRET;
   if (!secret) return new NextResponse(null, { status: 404 });
-  const raw = await readBody(request);
+  const raw = await readBody(request, MAX_BODY_BYTES);
   if (raw === null) return new NextResponse(null, { status: 413 });
   if (!isValidEventSubRequest(request.headers, raw, secret)) return new NextResponse(null, { status: 403 });
 

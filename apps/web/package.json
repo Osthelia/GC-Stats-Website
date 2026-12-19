@@ -10,7 +10,6 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "generate:openapi": "tsx scripts/generate-openapi.ts",
-    "test:roster-watch": "tsx --env-file=.env.local scripts/roster-watch-test.ts",
     "seed:roster-watch": "tsx --env-file=.env.local scripts/seed-roster-watch-accounts.ts",
     "seed:roster-signals": "tsx --env-file=.env.local scripts/seed-roster-watch-signals.ts",
     "backfill:patch": "tsx --env-file=.env.local scripts/backfill-match-patch.ts",

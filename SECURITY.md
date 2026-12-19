@@ -8,7 +8,7 @@ Only the latest version of each repository is actively maintained and eligible f
 |----------------------------|-----------|
 | Osthelia-Website           | ✅ Latest  |
 | Osthelia-DiscordBot        | ✅ Latest  |
-| DiscordNotificationsWorker | ✅ Latest  |
+| Osthelia-Hub               | ✅ Latest  |
 | GC-Stats-Website           | ✅ Latest  |
 | GC-Stats-Documentation     | ✅ Latest  |
 | RiotRelay                  | ✅ Latest  |

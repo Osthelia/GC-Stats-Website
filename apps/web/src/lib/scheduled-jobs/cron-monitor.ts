@@ -26,7 +26,6 @@ export const cronMonitors: Record<string, CronMonitor> = {
   "* * * * *": { slug: "gcs-cron-every-minute", checkinMargin: 2, maxRuntime: 2, failureIssueThreshold: 3 },
   "*/15 * * * *": { slug: "gcs-cron-every-15-minutes", checkinMargin: 5, maxRuntime: 5, failureIssueThreshold: 2 },
   "0 0 * * *": { slug: "gcs-cron-daily", checkinMargin: 10, maxRuntime: 10, failureIssueThreshold: 1 },
-  "0 6 * * *": { slug: "gcs-cron-daily-roster-watch", checkinMargin: 10, maxRuntime: 15, failureIssueThreshold: 1 },
   "5 0 1 * *": { slug: "gcs-cron-monthly-reset", checkinMargin: 10, maxRuntime: 10, failureIssueThreshold: 1 },
   "10 0 1 * *": { slug: "gcs-cron-monthly-deactivate", checkinMargin: 10, maxRuntime: 10, failureIssueThreshold: 1 },
 };
