@@ -26,8 +26,10 @@ const SOCIAL_DOMAINS: Record<(typeof USER_SOCIAL_KEYS)[number], string[]> = {
   discord: ["discord.gg", "discord.com"],
 };
 
-// Mirrors people.pronouns (smallint) — "" means unset (users.pronouns is nullable).
-export const PRONOUN_OPTIONS = [0, 1, 2] as const;
+// users.pronouns is free text (a copy of the Osthelia account's pronouns), "" means unset. These are the choices the
+// form offers; anything else already stored stays valid up to the same length Osthelia ID accepts.
+export const PRONOUN_OPTIONS = ["she/her", "he/him", "they/them"] as const;
+export const MAX_PRONOUNS_LENGTH = 64;
 
 const USERNAME_RE = /^[a-zA-Z0-9_-]{3,32}$/;
 
@@ -41,7 +43,7 @@ export type UserProfileFieldErrors = Partial<Record<string, string>>;
 export type UserProfileInput = {
   name: string;
   username: string;
-  pronouns: string; // "" | "0" | "1" | "2"
+  pronouns: string; // "" for unset
   bio: string;
   fanTeams: Record<GameSlug, { teamId: number | null; teamTag: string }>;
   socials: Partial<Record<(typeof USER_SOCIAL_KEYS)[number], string>>;
@@ -51,7 +53,7 @@ export type ValidatedUserProfile = {
   fieldErrors: UserProfileFieldErrors;
   name: string;
   username: string;
-  pronouns: number | null;
+  pronouns: string | null;
   bio: string;
   socials: Record<string, string>;
 };
@@ -87,12 +89,8 @@ export function validateUserProfileInput(input: UserProfileInput): ValidatedUser
   if (!username) fieldErrors.username = "required";
   else if (!USERNAME_RE.test(username)) fieldErrors.username = "invalid";
 
-  let pronouns: number | null = null;
-  if (input.pronouns) {
-    const n = Number(input.pronouns);
-    if (!(PRONOUN_OPTIONS as readonly number[]).includes(n)) fieldErrors.pronouns = "invalid";
-    else pronouns = n;
-  }
+  const pronouns = input.pronouns.trim() || null;
+  if (pronouns !== null && (pronouns.length > MAX_PRONOUNS_LENGTH || pronouns.includes("\0"))) fieldErrors.pronouns = "invalid";
 
   const bio = input.bio.trim();
   if (bio.length > 2000) fieldErrors.bio = "tooLong";

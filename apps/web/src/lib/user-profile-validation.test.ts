@@ -26,9 +26,11 @@ describe("validateUserProfileInput", () => {
     expect(validateUserProfileInput({ ...valid, username }).fieldErrors.username).toBeDefined();
   });
 
-  it("validates the pronouns", () => {
-    expect(validateUserProfileInput({ ...valid, pronouns: "2" }).pronouns).toBe(2);
-    expect(validateUserProfileInput({ ...valid, pronouns: "9" }).fieldErrors.pronouns).toBe("invalid");
+  it("keeps the pronouns as free text", () => {
+    expect(validateUserProfileInput({ ...valid, pronouns: " they/them " }).pronouns).toBe("they/them");
+    expect(validateUserProfileInput({ ...valid, pronouns: "xe/xem" }).pronouns).toBe("xe/xem");
+    expect(validateUserProfileInput({ ...valid, pronouns: "  " }).pronouns).toBeNull();
+    expect(validateUserProfileInput({ ...valid, pronouns: "a".repeat(65) }).fieldErrors.pronouns).toBe("invalid");
   });
 
   it("caps the bio and refuses links in it", () => {

@@ -25,7 +25,7 @@ export type UserProfileInfo = {
   name: string | null;
   username: string;
   image: string | null;
-  pronouns: number | null;
+  pronouns: string | null;
   bio: string | null;
   socials: Record<string, string>;
   isAuthor: boolean;

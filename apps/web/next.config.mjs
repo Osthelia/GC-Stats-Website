@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import createNextIntlPlugin from "next-intl/plugin";
+import { withOsthelia } from "@osthelia/auth/next";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -71,4 +72,9 @@ const nextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+// Forwards /o-id/* to Osthelia ID. Rewrites are read when the site is built, so the variable has to be set for `next build` too.
+// Without it the site builds without the /o-id rewrite.
+const internalUrl = process.env.OSTHELIA_ID_INTERNAL_URL;
+const config = withNextIntl(nextConfig);
+
+export default internalUrl ? withOsthelia(config, { internalUrl }) : config;

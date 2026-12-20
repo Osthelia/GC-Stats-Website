@@ -57,7 +57,7 @@ export type MyFanTeam = { team: MyProfileTeam | null; teamTag: string };
 export type MyProfile = {
   name: string;
   username: string;
-  pronouns: string; // "" | "0" | "1" | "2"
+  pronouns: string; // "" for unset
   bio: string;
   socials: Record<string, string>;
   image: string | null;
@@ -102,7 +102,7 @@ export async function getMyProfile(): Promise<MyProfile> {
   return {
     name: row.name ?? "",
     username: row.username ?? "",
-    pronouns: row.pronouns === null ? "" : String(row.pronouns),
+    pronouns: row.pronouns ?? "",
     bio: row.bio ?? "",
     socials: (row.socials as Record<string, string>) ?? {},
     image: row.image,

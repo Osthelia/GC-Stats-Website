@@ -35,7 +35,8 @@ export const users = pgTable("users", {
   image: text("image"),
   passwordHash: text("password_hash"),
   preferences: jsonb("preferences").notNull().default({}),
-  pronouns: smallint("pronouns").default(2),
+  // Free text, part of the read-only profile copy written by the Osthelia ID webhook (empty = null).
+  pronouns: text("pronouns"),
   bio: text("bio"),
   socials: jsonb("socials").notNull().default({}),
   teamTag: text("team_tag"),

@@ -2,7 +2,8 @@
  * GC-Stats - Proxy utilities
  *
  * i18n routing middleware (Next.js 16 renamed the "middleware" file
- * convention to "proxy"), matches all routes except API, internal Next.js
+ * convention to "proxy"), matches all routes except API, Osthelia ID's
+ * /o-id paths (rewritten to it by next.config.mjs), internal Next.js
  * assets, and files with an extension. Also completes game-less URLs of
  * per-game pages: an entity ("/team/3") goes to the default game, the other
  * pages ("/search") to the game the visitor browsed last. Remembers the game
@@ -53,5 +54,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next|.*\\..*).*)"],
+  matcher: ["/((?!api|o-id(?:/|$)|_next|.*\\..*).*)"],
 };

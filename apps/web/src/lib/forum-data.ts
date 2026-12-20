@@ -145,7 +145,7 @@ export type ForumThreadDetail = {
   category: string;
   authorId: string | null;
   authorUsername: string | null;
-  authorPronouns: number | null;
+  authorPronouns: string | null;
   authorFanTeam: UserFanTeam | null;
 };
 
@@ -174,7 +174,7 @@ export type ForumMessageView = {
   authorId: string | null;
   authorUsername: string | null;
   authorImage: string | null;
-  authorPronouns: number | null;
+  authorPronouns: string | null;
   authorFanTeam: UserFanTeam | null;
   body: string;
   createdAt: string;

@@ -39,6 +39,7 @@
     "@gc-stats/lol-stats-engine": "*",
     "@gc-stats/map-stats-engine": "*",
     "@gc-stats/storage": "*",
+    "@osthelia/auth": "file:/home/clara/programming/projects/osthelia-id/packages/auth",
     "@osthelia/bracket-engine": "*",
     "@sentry/nextjs": "^11.20.0",
     "@simplewebauthn/browser": "^9.0.1",
