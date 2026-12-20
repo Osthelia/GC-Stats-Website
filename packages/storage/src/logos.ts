@@ -24,6 +24,7 @@ export const LOGO_FOLDERS = {
   tournament: "tournaments",
   "news-author": "news-authors",
   organization: "organizations",
+  "point-type": "point-types",
 } as const;
 
 export type LogoEntityType = keyof typeof LOGO_FOLDERS;

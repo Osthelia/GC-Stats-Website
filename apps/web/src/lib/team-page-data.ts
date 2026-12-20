@@ -292,7 +292,7 @@ export type TeamAchievement = {
   category: string | null;
   placement: number;
   placementLabel: string | null;
-  endDate: string;
+  endDate: string | null;
 };
 
 export async function getTeamAchievements(game: GameSlug, teamId: number): Promise<{ items: TeamAchievement[]; titles: number; podiums: number }> {

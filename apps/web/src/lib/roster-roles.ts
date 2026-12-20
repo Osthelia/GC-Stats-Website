@@ -19,6 +19,9 @@ import { gameHasIgl, type GameSlug } from "@gc-stats/db/game";
 
 export const ROSTER_ROLES = ["player", "player-igl", "sub", "coach", "assistant coach", "performance coach", "analyst", "manager"] as const;
 
+/** The entrant roles that play: coaches and staff never count as having played. */
+export const ENTRANT_PLAYER_ROLES: string[] = ["player", "player-igl", "sub", "stand_in"];
+
 /** Only players and subs have lanes, a coach or analyst entry does not. */
 export const ROLES_WITH_LANES = ["player", "sub"] as const;
 

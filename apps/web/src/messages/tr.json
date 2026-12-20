@@ -8,11 +8,9 @@
     "tournaments": "Turnuvalar",
     "calendar": "Takvim",
     "news": "Haberler",
-    "forum": "Forum",
     "about": "Hakkımızda",
     "search": "Ara",
     "login": "Giriş yap",
-    "signIn": "Giriş yap",
     "register": "Kayıt ol",
     "myProfile": "Profilim",
     "myAccount": "Hesabım",
@@ -101,11 +99,6 @@
       "error": {
         "invalid": "Lütfen geçerli bir e-posta adresi gir.",
         "tooManyAttempts": "Çok fazla deneme yapıldı. Lütfen bir süre bekleyip tekrar dene."
-      },
-      "email": {
-        "subject": "GC-Stats şifreni sıfırla",
-        "body": "Yeni bir şifre seçmek için aşağıdaki düğmeye tıkla. Bu bağlantı 1 saat içinde sona erer.",
-        "cta": "Şifreyi sıfırla"
       }
     },
     "resetPassword": {
@@ -255,7 +248,6 @@
       "notLinked": "Bağlı değil",
       "connect": "Bağla",
       "unlink": "Bağlantıyı kaldır",
-      "unlinkSuccess": "Hesap bağlantısı kaldırıldı.",
       "linkedSuccess": "{provider} bağlandı.",
       "error": {
         "lastAuthMethod": "Bu senin tek giriş yöntemin: bağlantıyı kaldırmadan önce başka bir yöntem ekle (bir şifre veya geçiş anahtarı).",
@@ -653,6 +645,9 @@
     "ongoing": "Devam ediyor",
     "upcomingGroup": "Yaklaşan"
   },
+  "tournamentDates": {
+    "unknown": "BİLİNMİYOR"
+  },
   "formattedDate": {
     "unknown": "Bilinmeyen tarih"
   },
@@ -672,10 +667,6 @@
     "searchNewsLanguages": "Dillerde ara",
     "noNewsLanguageFound": "Dil bulunamadı.",
     "newsLanguagesCount": "{count, plural, other {# dil}}"
-  },
-  "comingSoon": {
-    "title": "Sayfa yapım aşamasında",
-    "body": "Bu sayfa, şu anda geliştirilmekte olan GC-Stats V2'nin bir parçasıdır."
   },
   "errors": {
     "backHome": "Ana sayfaya dön",
@@ -702,11 +693,6 @@
       "code": "401",
       "title": "Giriş gerekli",
       "body": "Bu sayfaya erişmek için giriş yapmanız gerekiyor."
-    },
-    "global": {
-      "title": "Bir şeyler ters gitti",
-      "body": "Beklenmeyen bir hata oluştu. Lütfen sayfayı yeniden yükleyin.",
-      "reload": "Sayfayı yenile"
     }
   },
   "aboutPage": {
@@ -1116,8 +1102,7 @@
     "actionDecider": "Decider",
     "sideAttack": "Saldırı",
     "sideDefense": "Savunma",
-    "openMatch": "Maçı aç",
-    "imageRemoved": "Bu uyarının görseli GC Stats moderasyonu tarafından kaldırıldı."
+    "openMatch": "Maçı aç"
   },
   "supportUs": {
     "title": "Bize destek olun",
@@ -1353,7 +1338,6 @@
     "ledgerTitle": "Defter",
     "empty": "Henüz kayıt eklenmedi.",
     "income": "Gelir",
-    "expense": "Gider",
     "jsonFeedNote": "Bu defter, bu kayıtları yeniden kullanan diğer GC Stats projeleri için JSON olarak da mevcuttur, adres:",
     "category": {
       "Donation": "Bağış",
@@ -1405,10 +1389,6 @@
     "history": "Geçmiş →",
     "noFormers": "Kayıtlı eski üye yok.",
     "historyTitle": "{team} - Oyuncu geçmişi",
-    "historyCurrent": "Güncel kadro",
-    "historyFormer": "Eski üyeler",
-    "historyNoCurrent": "Henüz kadro üyesi yok.",
-    "historyNoFormer": "Kayıtlı eski üye yok.",
     "historyPrevious": "Önceki",
     "historyNext": "Sonraki",
     "historyPageOf": "Sayfa {page} / {total}",
@@ -1531,7 +1511,6 @@
     "matchesFilterResultLoss": "Mağlubiyet",
     "matchesFilterResultDraw": "Beraberlik",
     "tabStats": "İstatistikler",
-    "statsTitle": "{player} - İstatistikler",
     "statsIdentityColumn": "Ajan",
     "statsColumnsButton": "Sütunlar",
     "statsModeAvg": "Ortalama",
@@ -1589,10 +1568,6 @@
       "tradedDeaths": "Trade'lenen ölüm"
     },
     "historyTitle": "{player} - Takım geçmişi",
-    "historyCurrent": "Güncel takımlar",
-    "historyFormer": "Eski takımlar",
-    "historyNoCurrent": "Güncel takım yok.",
-    "historyNoFormer": "Kayıtlı eski takım yok.",
     "historyPrevious": "Önceki",
     "historyNext": "Sonraki",
     "historyPageOf": "Sayfa {page} / {total}",
@@ -1719,7 +1694,6 @@
   },
   "matchPage": {
     "statusLive": "Canlı",
-    "statusCompleted": "Tamamlandı",
     "statusUpcoming": "Yaklaşan",
     "bestOf": "{n} maçlık seri",
     "unknownDate": "Tarih henüz açıklanmadı",
@@ -1732,11 +1706,7 @@
     "noMaps": "Bu maç için henüz harita kaydı yok.",
     "notPlayedYet": "Henüz oynanmadı",
     "notPlayed": "Oynanmadı",
-    "noScoreboard": "Skor tablosu mevcut değil.",
     "colAgent": "Ajan",
-    "colKills": "K",
-    "colDeaths": "D",
-    "colAssists": "A",
     "colRating": "R",
     "colAcs": "ACS",
     "colAdr": "ADR",
@@ -1768,10 +1738,8 @@
     "allMaps": "Tüm Haritalar",
     "vs": "vs",
     "mvp": "MVP",
-    "statsCaption": "{team} istatistikleri",
     "noVeto": "Veto verisi yok",
     "roundHistory": "Round geçmişi",
-    "unknownTournament": "Bilinmeyen turnuva",
     "teamTbd": "Belirlenecek",
     "teamBye": "BYE",
     "discussion": "Tartışma",
@@ -1784,7 +1752,6 @@
     "duration": "Süre",
     "forfeit": "Teslim",
     "towers": "Kuleler",
-    "inhibitors": "İnhibitörler",
     "dragons": "Ejderhalar",
     "barons": "Baronlar",
     "heralds": "Heraldlar",
@@ -1793,7 +1760,6 @@
     "ban": "Ban",
     "pick": "Pick",
     "unplacedPicks": "Yerleştirilmemiş pickler",
-    "colChampion": "Şampiyon",
     "allGames": "Tüm oyunlar",
     "draft": "Draft"
   },
@@ -1807,10 +1773,10 @@
       "body": "Derneklere özel bir platform üzerinden derneğe bağış.",
       "fee": "Ücretsiz"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "Tek seferlik veya aylık bağış, taahhüt yok.",
-      "fee": "Ücretsiz"
+      "fee": "2,90 % + 0,35 €"
     }
   },
   "footer": {
@@ -1835,13 +1801,9 @@
     "legal": "Yasal uyarı",
     "terms": "Kullanım koşulları",
     "privacy": "Gizlilik",
-    "data": "Veri",
-    "transparency": "Şeffaflık",
-    "finance": "Finans",
-    "developers": "Geliştiriciler",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "Discord botu"
+    "productDiscordBot": "Discord botu",
+    "productResources": "Kaynaklar"
   },
   "forum": {
     "overview": {
@@ -2049,12 +2011,12 @@
       "settings": "Yapılandırma",
       "discordImages": "Discord botu görselleri",
       "rosterWatch": "Roster takibi",
-      "teamRequests": "Takım talepleri"
+      "teamRequests": "Takım talepleri",
+      "resources": "Kaynaklar"
     },
     "dashboard": {
       "title": "Panel",
       "subtitle": "Platformun genel görünümü.",
-      "users": "Kullanıcılar",
       "teams": "Takımlar",
       "tournaments": "Turnuvalar",
       "players": "Oyuncular",
@@ -2153,9 +2115,7 @@
         }
       },
       "account": {
-        "heading": "Hesap",
-        "bio": "Biyografi",
-        "socials": "Sosyal medya bağlantıları"
+        "bio": "Biyografi"
       },
       "linkedPlayer": {
         "title": "Oyuncu",
@@ -2181,7 +2141,6 @@
         "title": "Organizasyonlar",
         "empty": "Organizasyon erişimi yok.",
         "owner": "Sahip",
-        "role": "Rol",
         "noRole": "Rol yok"
       },
       "messagesPanel": {
@@ -2521,14 +2480,11 @@
         },
         "cancel": "İptal",
         "confirmTitle": "Silmeyi onayla",
-        "rosterSince": "{date} tarihinden beri",
         "rosterOngoing": "{since} → bugün",
         "rosterPeriod": "{since} → {until}",
         "rosterPast": "Eski üye",
-        "rosterInactiveSince": "{date} tarihinden beri inaktif",
         "rosterInactiveSinceLabel": "Bu tarihten beri inaktif",
         "rosterAddFromLabel": "Katılım tarihi",
-        "rosterAddUntilLabel": "Ayrılış tarihi",
         "rosterDelete": "Sil",
         "rosterDeleteConfirm": "{handle} kadrodan kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
         "conflictTitle": "Diğer takımlar kapatılsın mı?",
@@ -2539,9 +2495,6 @@
         "rosterDeleteError": {
           "notFound": "Bu kadro kaydı artık mevcut değil."
         },
-        "rosterMarkInactive": "İnaktif olarak işaretle",
-        "rosterMarkActive": "Aktif olarak işaretle",
-        "rosterRemove": "Kaldır",
         "rosterEmpty": "Aktif üye yok.",
         "rosterAddTitle": "Üye ekle",
         "rosterAddPersonLabel": "Kişi",
@@ -2722,7 +2675,6 @@
         "linkedAccountNone": "Bağlı hesap yok.",
         "linkedAccountUnlink": "Bağlantıyı kaldır",
         "linkedAccountUnlinkConfirm": "{username} hesabının bu oyuncuyla bağlantısı kaldırılsın mı?",
-        "linkedAccountPickLabel": "Bir hesap bağla",
         "linkedAccountPlaceholder": "Seçin…",
         "linkedAccountSearchPlaceholder": "Kullanıcı adı veya e-posta ara…",
         "linkedAccountNoResults": "Sonuç yok.",
@@ -2744,16 +2696,11 @@
         "fieldLiquipedia": "Liquipedia bağlantısı",
         "fieldActive": "Aktif oyuncu",
         "fieldTeam": "Mevcut takım",
-        "fieldTeamNone": "(Yok)",
         "save": "Kaydet",
         "saveSuccess": "Profil güncellendi.",
-        "historyRole": "{role} - {team}",
-        "historySince": "{date} tarihinden beri",
-        "historyUntil": "{date} tarihine kadar",
         "historyEmpty": "Geçmiş yok.",
         "historyPastTitle": "Geçmiş",
         "historyPast": "Eski takım",
-        "historyInactiveSince": "{date} tarihinden beri inaktif",
         "historyInactiveSinceLabel": "Bu tarihten beri inaktif",
         "historyAddTitle": "Takım ekle",
         "historyAddTeamLabel": "Takım",
@@ -2762,7 +2709,6 @@
         "historyAddTeamNoResults": "Sonuç yok.",
         "historyAddRole": "Rol",
         "historyAddFromLabel": "Katılım tarihi",
-        "historyAddUntilLabel": "Ayrılış tarihi",
         "historyAddSubmit": "Ekle",
         "historyDelete": "Sil",
         "historyDeleteConfirm": "{team} takımındaki bu dönem kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
@@ -3209,7 +3155,6 @@
       "msValue": "{value} ms",
       "chartHeading": "Günlük istekler",
       "chartEmpty": "Son 30 günde istek yok.",
-      "chartSummary": "Son 30 günde {requests, plural, =0 {istek yok} one {1 istek} other {# istek}} ve {errors, plural, =0 {hata yok} one {1 hata} other {# hata}}.",
       "endpointsHeading": "Uç noktalar",
       "endpointsEmpty": "Son 30 günde istek yok.",
       "columnEndpoint": "Uç nokta",
@@ -3352,7 +3297,6 @@
       "searchSubmit": "Ara",
       "heading": "Puan türleri",
       "columnName": "İsim",
-      "columnLabel": "Etiket",
       "columnStartDate": "Başlangıç tarihi",
       "columnEndDate": "Bitiş tarihi",
       "columnStatus": "Durum",
@@ -3368,8 +3312,7 @@
       "editTitle": "Puan türünü düzenle",
       "editDescription": "Bir turnuva, geçerlilik süresi içindeyken bu puan türüne bağlanabilir.",
       "fieldName": "İsim",
-      "fieldNameHint": "Dahili tanımlayıcı, örn. \"Cash Cup Points\" (aynı puan sisteminin yıllık satırlarında tekrar kullanılır).",
-      "fieldLabel": "Etiket",
+      "fieldNameHint": "Herkese açık gösterilir, örn. \"Cash Cup Points\" (aynı puan sistemi için her yıl yeniden kullanılır).",
       "fieldStartDate": "Başlangıç tarihi",
       "fieldEndDate": "Bitiş tarihi",
       "cancel": "İptal",
@@ -3386,6 +3329,102 @@
         "beforeStart": "Bitiş tarihi, başlangıç tarihiyle aynı veya sonrasında olmalıdır.",
         "overlapping": "Bu isimde başka bir puan türü zaten bu tarih aralığını kapsıyor.",
         "notFound": "Puan türü bulunamadı."
+      },
+      "logo": {
+        "sectionLogo": "Logo",
+        "logoNoneYet": "Henüz logo yok.",
+        "logoHistoryEmpty": "Logo geçmişi yok.",
+        "logoHistoryHidden": "Gizli",
+        "logoUploadButton": "Logo yükle",
+        "logoUploadDialogTitle": "Logo yükle",
+        "logoUploadDialogDescription": "WebP olarak saklanır (tam boy + 200×200 küçük resim). Mevcut logo yapmak için \"Bitiş\" alanını boş bırakın.",
+        "logoUploadFileLabel": "Görsel",
+        "logoUploadThemeLabel": "Tema",
+        "logoUploadThemeNone": "(Nötr tema)",
+        "logoUploadThemeLight": "Açık",
+        "logoUploadThemeDark": "Koyu",
+        "logoUploadFromLabel": "Başlangıç",
+        "logoUploadUntilLabel": "Bitiş",
+        "logoUploadUntilHint": "Mevcut logo için boş bırakın.",
+        "logoUploadCancel": "İptal",
+        "logoUploadSubmit": "Yükle",
+        "logoUploadSubmitting": "Yükleniyor…",
+        "logoUploadSuccess": "Logo yüklendi.",
+        "logoEditButton": "Düzenle",
+        "logoEditDialogTitle": "Logoyu düzenle",
+        "logoEditDialogDescription": "Temayı/tarihleri değiştirin veya görseli değiştirin (isteğe bağlı): URL aynı kalır.",
+        "logoEditFileLabel": "Görseli değiştir (isteğe bağlı)",
+        "logoEditSubmit": "Kaydet",
+        "logoEditSuccess": "Logo güncellendi.",
+        "logoDeleteButton": "Sil",
+        "logoDeleteConfirm": "Bu logo kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+        "logoDeleteSuccess": "Logo silindi.",
+        "logoDeleteError": {
+          "notFound": "Bu logo artık mevcut değil."
+        },
+        "cancel": "İptal",
+        "confirmTitle": "Silmeyi onayla",
+        "error": {
+          "required": "Bu alan zorunludur.",
+          "invalid": "Geçersiz değer.",
+          "invalidDate": "Geçersiz tarih.",
+          "beforeStart": "Başlangıç tarihinden sonra olmalıdır.",
+          "tooLarge": "Görsel çok büyük (maksimum 10 MB).",
+          "invalidImage": "Bu dosya geçerli bir görsel değil.",
+          "processingFailed": "Bu görsel işlenemedi. Başka bir dosya deneyin veya PNG ya da JPEG olarak yeniden dışa aktarın.",
+          "storageFailed": "Görsel depolamaya kaydedilemedi. Birazdan tekrar deneyin.",
+          "saveFailed": "Logo kaydedilemedi. Birazdan tekrar deneyin.",
+          "empty": "Lütfen bir görsel seçin.",
+          "notFound": "Bu logo artık mevcut değil."
+        }
+      },
+      "adjustmentsButton": "Düzenlemeler",
+      "adjustments": {
+        "title": "Manuel puanlar: {name}",
+        "description": "Bir takıma puan ekleyin veya puan çıkarın. Kategori, puanların göründüğü sıralama sütunudur ve neden herkese açık olarak gösterilir.",
+        "columnTeam": "Takım",
+        "columnCategory": "Kategori",
+        "columnPoints": "Puan",
+        "columnReason": "Neden",
+        "columnDate": "Tarih",
+        "loading": "Yükleniyor…",
+        "empty": "Henüz manuel puan yok.",
+        "editButton": "Düzenle",
+        "deleteButton": "Sil",
+        "createTitle": "Manuel puan ekle",
+        "editTitle": "Manuel puanları düzenle",
+        "fieldTeam": "Takım",
+        "fieldTeamPlaceholder": "Bir takım seçin",
+        "fieldTeamSearchPlaceholder": "Takım ara…",
+        "fieldTeamNoResults": "Takım bulunamadı.",
+        "fieldType": "Tür",
+        "typeAdd": "Ekleme",
+        "typeRemove": "Çıkarma",
+        "fieldPoints": "Puan",
+        "fieldCategory": "Kategori",
+        "fieldCategoryHint": "Serbest metin. Aynı kategorideki puanlar herkese açık sıralamada tek bir sütunda toplanır.",
+        "fieldDate": "Tarih",
+        "fieldReason": "Neden",
+        "fieldReasonHint": "Puanların üzerine gelindiğinde veya takımın dökümünde herkese açık olarak gösterilir.",
+        "add": "Ekle",
+        "save": "Kaydet",
+        "saving": "Kaydediliyor…",
+        "cancelEdit": "Düzenlemeyi iptal et",
+        "close": "Kapat",
+        "createSuccess": "Manuel puanlar eklendi.",
+        "updateSuccess": "Manuel puanlar güncellendi.",
+        "deleteSuccess": "Manuel puanlar silindi.",
+        "deleteConfirm": "{team} takımının bu manuel puanları silinsin mi?",
+        "error": {
+          "required": "Bu alan zorunludur.",
+          "invalid": "Geçersiz tarih.",
+          "tooLong": "Çok uzun.",
+          "notInteger": "Tam sayı olmalıdır.",
+          "zero": "Sıfır olamaz.",
+          "tooLarge": "Çok büyük.",
+          "teamNotFound": "Takım bulunamadı.",
+          "notFound": "Manuel puanlar bulunamadı."
+        }
       }
     },
     "newsLanguages": {
@@ -3577,7 +3616,8 @@
         "oauthClients": "OAuth istemcileri",
         "settings": "Yapılandırma",
         "rosterWatch": "Roster takibi",
-        "teamRequests": "Takım talepleri"
+        "teamRequests": "Takım talepleri",
+        "resources": "Kaynaklar"
       },
       "permissionNames": {
         "admin_access": "Yönetim paneline erişim",
@@ -3631,7 +3671,9 @@
         "roster_watch_view": "Roster takibini görüntüle",
         "roster_watch_manage": "Roster takibi tweetlerini incele ve takip edilen hesapları yönet",
         "team_requests_view": "Takım taleplerini görüntüle",
-        "team_requests_manage": "Takımlara gönderilen bilgi taleplerini hazırla ve takip et"
+        "team_requests_manage": "Takımlara gönderilen bilgi taleplerini hazırla ve takip et",
+        "resources_view": "Kaynakları görüntüle",
+        "resources_manage": "Kaynakları yönet"
       },
       "create": {
         "button": "Yeni rol",
@@ -3759,6 +3801,7 @@
         "tooMany": "Çok fazla anahtar kelime (en fazla 20).",
         "invalid": "Geçersiz değer.",
         "beforeStart": "Bitiş tarihi, başlangıç tarihiyle aynı veya sonrasında olmalıdır.",
+        "requiredWithEndDate": "Bitiş tarihinden önce bir başlangıç tarihi belirleyin.",
         "notFound": "Turnuva bulunamadı.",
         "hasPlayedMatches": "Silinemez: bu turnuvada zaten oynanmış maçlar var. Önce aşamalarını/braketlerini kaldırın."
       },
@@ -3798,6 +3841,9 @@
         "addSuccess": "Katılımcı eklendi.",
         "updateSuccess": "Katılımcı güncellendi.",
         "removeSuccess": "Katılımcı kaldırıldı.",
+        "disqualifiedBadge": "Diskalifiye",
+        "disqualifiedHint": "Turnuvanın tablolarında, takım listelerinde ve pick'em'de gizlenir. Maçları kalır ve rakipleri için sayılır.",
+        "fieldDisqualified": "Turnuvadan diskalifiye",
         "error": {
           "required": "Bu alan zorunludur.",
           "tooLong": "Çok uzun.",
@@ -3938,8 +3984,6 @@
         "assignEntrantsEmpty": "Bu turnuvada katılımcı yok.",
         "assignEntrantsInGroup": "{name} grubunda",
         "assignEntrantsSuccess": "Katılımcılar güncellendi.",
-        "startSwissButton": "1. turu başlat",
-        "startSwissSuccess": "1. tur oluşturuldu.",
         "addMatchButton": "Maç ekle",
         "addMatchTitle": "{name} içine maç ekle",
         "addMatchDescription": "Maç, grup başlamış olsa bile seçilen tura eklenir. Takımlar TBD kalabilir ve daha sonra maç sayfasından atanabilir.",
@@ -4032,16 +4076,22 @@
           "options": {
             "points": "Puan",
             "buchholz": "Buchholz",
+            "buchholz_median": "Medyan Buchholz",
             "map_diff": "Harita farkı",
             "game_diff": "Oyun farkı",
             "round_diff": "Raunt farkı",
             "head_to_head": "İkili averaj",
+            "head_to_head_points": "İkili averaj puanı",
             "h2h_map_diff": "İkili maçlarda harita farkı (2 takım)",
             "h2h_game_diff": "İkili maçlarda oyun farkı (2 takım)",
             "h2h_round_diff": "İkili maçlarda round farkı (2 takım)",
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Hâlâ eşit olan takımlar sırayı paylaşır",
+        "fieldSharedRanksHint": "Eşitlik bozma kurallarının ayıramadığı takımlar tabloda aynı sırayı alır (1, 2, 2, 4). Yine seed sırasına göre listelenirler; eleme kuralları ve pick'em yine bu sırayı kullanır.",
+        "fieldByeWeight": "Buchholz'da bay ağırlığı",
+        "fieldByeWeightHint": "Bir bay ya da diskalifiye edilmiş bir takıma karşı alınan galibiyetin, bir takımın rakip olarak Buchholz ve Medyan-Buchholz puanındaki değeri, 0 ile 1 arası (1 = tam galibiyet, 0,5 = yarım galibiyet). Tabloda yine tam galibiyet sayılır.",
         "pointsConfig": {
           "title": "Puan",
           "hint": "Kazanılan veya kaybedilen her maç, harita ve raunt takıma puan kazandırır. Rauntlar yalnızca skoru girilmiş haritalarda sayılır. Etkinleştirildiğinde puanlar, takımları maç karnesinden ve eşitlik bozuculardan önce sıralar.",
@@ -4060,7 +4110,9 @@
         "fieldMatchScope": "Takımlar diğer grupların takımlarıyla da oynar (bu ayara sahip diğer grupların maçları sayılır)",
         "fieldMatchScopeHint": "Yalnızca bu gruba atanan takımlar listelenir ve tamamlanmış maçları, bu aşamada bu ayara da sahip her grupta sayılır. Bu ayarı olmayan gruplardaki maçlar sayılmaz. Takımları kaydettikten sonra atayın. Yalnızca round robin.",
         "matchScopeNoTeams": "Bu gruba henüz takım atanmadı, bu yüzden tablosu boş. Önce takım atayın.",
-        "matchScopeSwitchWarning": "Aşama kapsamına geçmek yalnızca atanan takımları listeler. Bu grupta oynayıp atanmamış takımlar, siz atayana kadar tablodan kaybolur."
+        "matchScopeSwitchWarning": "Aşama kapsamına geçmek yalnızca atanan takımları listeler. Bu grupta oynayıp atanmamış takımlar, siz atayana kadar tablodan kaybolur.",
+        "fieldMatchWinPoints": "Maç galibiyeti başına puan",
+        "fieldMatchWinPointsHint": "Bir takımın bu aşamada kazandığı her maç için aldığı puan, turnuvanın puan türüne sayılır. Puan yoksa 0 girin."
       },
       "bracketPage": {
         "title": "Braket yönetimi",
@@ -4086,6 +4138,7 @@
         "sourceMatchLoser": "{label} mağlubu ({container}, {stage})",
         "matchLabelFallback": "tur {round}",
         "destinationContainer": "{container} ({stage}, {tournament}) aşamasına ilerler",
+        "destinationTournament": "{tournament} turnuvasına yükselir",
         "destinationPlacement": "Sıralama {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Bir grup veya maç sonucu seçin",
@@ -4368,7 +4421,6 @@
         "publicPageButton": "Genel sayfayı görüntüle",
         "backToMatch": "← {entrantA} vs {entrantB}",
         "vetoNavButton": "Veto",
-        "mapsNavButton": "Haritalar",
         "roundLabel": "Tur {round}",
         "vsLabel": "VS",
         "infoHeading": "Bilgi",
@@ -4406,19 +4458,13 @@
           "entrantNotFound": "Katılımcı bulunamadı.",
           "entrantNotInGroup": "Bu takım bu gruba atanmamış."
         },
-        "resultHeading": "Sonuç",
-        "finalScore": "Final skoru: {scoreA} - {scoreB}",
-        "wasForfeit": "hükmen galibiyet",
         "resultNeedsBothEntrants": "Bir sonuç bildirilmeden önce iki takım da ayarlanmalıdır.",
         "fieldScoreA": "Takım A skoru",
         "fieldScoreB": "Takım B skoru",
-        "scoreForfeitHint": "-1 = diğer takım için hükmen galibiyet (ayrı bir onay kutusu yok).",
+        "scoreForfeitHint": "-1 = diğer takım için hükmen galibiyet (ayrı bir onay kutusu yok). İki tarafta da -1 = çifte hükmen mağlubiyet, iki takım için de yenilgi (yalnızca grup maçları).",
         "fieldWinner": "Galip",
         "entrantALabel": "Takım A",
         "entrantBLabel": "Takım B",
-        "fieldIsForfeit": "Hükmen galibiyet",
-        "resultSubmitButton": "Sonucu kaydet",
-        "resultSaveSuccess": "Sonuç kaydedildi.",
         "resultError": {
           "required": "Bu alan zorunludur.",
           "invalid": "Geçersiz değer.",
@@ -4428,7 +4474,9 @@
           "mustBeAMatchParticipant": "Galip, bu maçtaki iki takımdan biri olmalıdır.",
           "mustBeANonNegativeInteger": "Skor negatif olmayan bir tam sayı olmalıdır.",
           "mustDetermineAWinner": "Skorlar berabere olamaz, bir maçın galibi olmalıdır.",
-          "bothCannotForfeit": "İki takım aynı anda hükmen mağlup olamaz."
+          "bothCannotForfeit": "İki takım aynı anda yalnızca bir grup maçında hükmen mağlup olabilir.",
+          "byeNeedsForfeitScore": "BYE için boş taraf -1 skoruna sahip olmalıdır.",
+          "doubleForfeitHasNextMatch": "Bu maç kazananını veya kaybedenini başka bir maça gönderiyor, bu yüzden iki takım birden hükmen mağlup olamaz."
         },
         "wikicode": {
           "title": "Wikicode'dan içe aktar",
@@ -4524,8 +4572,6 @@
           "columnTeam": "Takım",
           "columnMap": "Harita",
           "columnType": "Tür",
-          "columnSide": "Taraf",
-          "columnSidePickedBy": "Tarafı seçen",
           "mapLabel": "Harita",
           "teamNone": "Yok",
           "mapNone": "Yok",
@@ -5361,7 +5407,9 @@
           "fetch": "Leaguepedia okunamadı. Daha sonra tekrar deneyin."
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "Puan türü ara",
+      "fieldPointTypeNoResults": "Puan türü bulunamadı"
     },
     "reports": {
       "title": "Bildirimler",
@@ -6274,6 +6322,68 @@
         "emailInvalid": "Email adresi geçerli değil.",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "Kaynaklar",
+      "subtitle": "Herkese açık kaynaklar sayfasının kategorileri ve bağlantıları.",
+      "createCategory": "Yeni kategori",
+      "editCategory": "Kategoriyi düzenle",
+      "createLink": "Yeni bağlantı",
+      "editLink": "Bağlantıyı düzenle",
+      "editButton": "Düzenle",
+      "deleteButton": "Sil",
+      "deleteSuccess": "Silindi.",
+      "deleteCategoryConfirm": "\"{name}\" kategorisi ve tüm bağlantıları silinsin mi?",
+      "deleteLinkConfirm": "\"{name}\" bağlantısı silinsin mi?",
+      "empty": "Henüz kategori yok.",
+      "emptyCategory": "Bu kategoride bağlantı yok.",
+      "languages": "{count}/{total} dil",
+      "dialogDescription": "Diğer diller kaydettikten sonra otomatik olarak çevrilir.",
+      "fieldTitleEn": "Başlık (İngilizce)",
+      "fieldDescriptionEn": "Açıklama (İngilizce)",
+      "fieldCategory": "Kategori",
+      "fieldUrl": "Bağlantı",
+      "fieldImageUrl": "Görsel URL'si",
+      "fieldUpload": "Görsel yükle",
+      "fieldOrder": "Sıra",
+      "uploadButton": "Yükle",
+      "uploadSuccess": "Görsel yüklendi.",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor...",
+      "cancel": "İptal",
+      "saveSuccess": "Kaydedildi.",
+      "error": {
+        "required": "Bu alan zorunludur.",
+        "tooLong": "Çok uzun.",
+        "invalid": "Geçersiz değer.",
+        "notFound": "Bulunamadı.",
+        "tooLarge": "Görsel çok büyük.",
+        "invalidImage": "Görsel okunamadı.",
+        "braces": "Süslü parantezler bir adın etrafında çift olmalıdır."
+      },
+      "fieldIcon": "Simge",
+      "iconHint": "Bir bağlantı görsel veya simge gösterir, birini seçmek diğerini kaldırır.",
+      "iconGroupSocial": "Sosyal ağlar",
+      "iconGroupStandard": "Standart simgeler",
+      "icon": {
+        "website": "Web sitesi",
+        "link": "Bağlantı",
+        "book": "Kural kitabı",
+        "file": "Belge",
+        "form": "Form",
+        "calendar": "Takvim",
+        "trophy": "Kupa",
+        "users": "Topluluk",
+        "shield": "Takım",
+        "gamepad": "Oyun",
+        "video": "Video",
+        "megaphone": "Duyuru",
+        "chat": "Sohbet",
+        "mail": "E-posta",
+        "info": "Bilgi",
+        "help": "Yardım"
+      },
+      "keepHint": "Çevrilmemesi için bir adı süslü parantez içine alın, örneğin {example}. Her zaman korunanlar: {names}."
     }
   },
   "dashboard": {
@@ -6846,7 +6956,6 @@
     "news": {
       "title": "Haberler",
       "subtitle": "Bu organizasyon altında yayınlanan yazılar.",
-      "authorSubtitle": "Ayrı ayrı yayınlanan yazılarınız.",
       "readOnlyHint": "Bu organizasyonun yazılarını yönetme izniniz yok.",
       "empty": "Henüz yazı yok.",
       "noResults": "Bu filtrelere uyan yazı yok.",
@@ -6941,7 +7050,6 @@
       "editor": {
         "createTitle": "Yeni yazı",
         "editTitle": "Yazıyı düzenle",
-        "sectionContent": "İçerik",
         "sectionCover": "Kapak görseli",
         "sectionRelations": "İlgili öğeler",
         "sectionStatus": "Durum",
@@ -7028,6 +7136,7 @@
     },
     "author": {
       "title": "Yazar profili",
+      "subtitle": "Yazar profiliniz için bir fotoğraf seçin.",
       "fieldName": "Görünen ad",
       "fieldSlug": "Kısa yol",
       "fieldBio": "Biyografi",
@@ -7399,8 +7508,6 @@
         "presetNone": "Metin mesajı, görsel yok",
         "presetChoose": "Şablon",
         "presetSaved": "Şablon kaydedildi",
-        "presetLabel": "Başlangıç tasarımı",
-        "presetHint": "Görselde gösterilecek bilgileri seçin. Sonrasında her şey düzenlenebilir.",
         "preset": {
           "score": "Yalnızca skor",
           "maps": "Skor ve haritalar",
@@ -7409,11 +7516,6 @@
           "full": "Tam"
         },
         "footer": "Alt bilgi",
-        "footerHint": "Görselin altına maç bağlantılı GC Stats bandını ekler.",
-        "footerSaved": "Alt bilgi güncellendi",
-        "toggle": "Bu uyarı türü için görsel kullan",
-        "enabled": "Görsel uyarı etkin",
-        "disabled": "Metin mesajına geri dön",
         "addBackground": "Arka plan ekle",
         "changeBackground": "Arka planı değiştir",
         "removeBackground": "Arka planı kaldır",
@@ -7722,7 +7824,6 @@
     "clear": "Temizle",
     "title": "Ara",
     "placeholder": "Takım, oyuncu, turnuva, organizasyon ara…",
-    "submit": "Ara",
     "resultsFor": "\"{query}\" için sonuçlar",
     "resultsCount": "{count, plural, one {# sonuç} other {# sonuç}}",
     "filterAll": "Tümü",
@@ -7776,8 +7877,7 @@
       "previewNotice": "Önizleme: bu haber henüz yayınlanmadı. Bu sayfayı yalnızca yönetme yetkisi olanlar görebilir."
     },
     "author": {
-      "noArticles": "Henüz haber yok.",
-      "articlesByUser": "{name} tarafından yazılan haberler"
+      "noArticles": "Henüz haber yok."
     }
   },
   "matchesPage": {
@@ -7889,7 +7989,6 @@
       "current": "Mevcut",
       "history": "Geçmiş",
       "none": "Yok",
-      "choose": "Bir görsel seçin…",
       "remove": "Kaldır",
       "undoRemove": "Geri al",
       "addNew": "Yeni bir logo ekle",
@@ -7936,10 +8035,6 @@
         "ruleFace": "Yüz net görünür ve ortalanmış olmalı.",
         "rulePose": "Profesyonel duruş.",
         "ruleJersey": "Mümkünse resmi formayla.",
-        "technicalTitle": "Görsel gereksinimleri",
-        "ruleFormat": "Biçim: JPG, PNG veya WebP.",
-        "ruleWeight": "Maksimum boyut: {max} MB.",
-        "ruleSize": "Minimum boyut: en kısa kenarda {min} px, kare bir fotoğraf idealdir.",
         "confirm": "Bu fotoğrafı kullan"
       }
     },
@@ -8004,7 +8099,6 @@
       "title": "Hesabın",
       "checkbox": "Bu benim: hesabımı {name} ile bağla",
       "hint": "Ekip, bu profili hesabına bağlamadan önce gerçekten sana ait olduğunu kontrol edecek.",
-      "replaces": "Hesabın şu anda {previous} ile bağlı: onaylandığında bu bağlantı değiştirilecek.",
       "state": {
         "linkedToYou": "Bu profil zaten hesabına bağlı.",
         "linkedToOther": "Bu profil zaten başka bir hesaba bağlı. Bir hata olduğunu düşünüyorsan ekiple iletişime geç.",
@@ -8084,9 +8178,6 @@
     "statusFinished": "Tamamlandı",
     "containerTypeBracket": "Bracket",
     "containerTypeGroup": "Grup",
-    "containerStatusPending": "Bekliyor",
-    "containerStatusActive": "Devam ediyor",
-    "containerStatusCompleted": "Tamamlandı",
     "matchCount": "{count, plural, one {# maç} other {# maç}}",
     "recentMatches": "Son maçlar",
     "seeAll": "Tümünü gör →",
@@ -8246,7 +8337,8 @@
     "mapsPickRatesShowLess": "Daha az göster",
     "factOrganizer": "Organizatör",
     "vs": "vs",
-    "standingsGames": "Oyunlar"
+    "standingsGames": "Oyunlar",
+    "points": "Puanlar"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8384,8 +8476,6 @@
     "configure": "Yapılandır",
     "close": "Kapat",
     "noPreview": "Henüz önizleme yok",
-    "heatmapCanvasLabel": "{map} üzerinde pozisyon ısı haritası",
-    "previewTitle": "Isı haritası önizlemesi",
     "available": {
       "headToHead": {
         "name": "Karşılaştırma",
@@ -8926,5 +9016,20 @@
       "multikills_4k": "4K",
       "multikills_5k": "5K"
     }
+  },
+  "pointsPage": {
+    "eyebrow": "Puanlar",
+    "empty": "Henüz hiçbir takım puan kazanmadı.",
+    "colRank": "Sıra",
+    "colTeam": "Takım",
+    "colTotal": "Toplam",
+    "breakdownOpen": "{team} takımının puan dökümünü göster",
+    "breakdownPlacement": "Final sonucu",
+    "breakdownMatchWins": "Maç galibiyetleri: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "Kaynaklar",
+    "subtitle": "{game} Game Changers sahnesinin faydalı bağlantıları: Discord sunucuları, kural kitapları ve daha fazlası.",
+    "empty": "Henüz kaynak yok."
   }
 }

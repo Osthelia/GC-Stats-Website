@@ -220,7 +220,7 @@ export async function PlayerHeader({
                   label: abbreviateTournamentName(a.tournamentName),
                   placement: a.placement,
                   category: a.category,
-                  year: a.endDate.slice(0, 4),
+                  year: a.endDate?.slice(0, 4) ?? null,
                   subtitle: a.teamName,
                 }))}
               />

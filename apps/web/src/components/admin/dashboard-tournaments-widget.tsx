@@ -61,7 +61,7 @@ export async function DashboardTournamentsWidget({
                   <span className="truncate text-xs font-bold">{tournament.name}</span>
                   <span className="flex shrink-0 items-center gap-1.5">
                     <span className={cn("size-1.5 rounded-full", tournament.active ? "bg-emerald-500" : "bg-destructive")} />
-                    <span className="text-[10px] text-muted-foreground">{tournament.startDate}</span>
+                    <span className="text-[10px] text-muted-foreground">{tournament.startDate ?? "-"}</span>
                   </span>
                 </div>
                 <div className="mt-2 flex items-center justify-between">

@@ -129,9 +129,9 @@ async function resolveSourceTournaments(game: GameSlug, memberships: MonthMember
   for (const m of needing) {
     const own = played.filter((p) => p.personId === m.personId && p.teamId === m.teamId);
     if (m.joinSource === ROSTER_SOURCE_TEXTS.startedTournament)
-      m.joinTournament = page(own.find((p) => !m.since || p.startDate >= m.since)?.liquipediaLink ?? null);
+      m.joinTournament = page(own.find((p) => !m.since || (p.startDate !== null && p.startDate >= m.since))?.liquipediaLink ?? null);
     if (m.leftSource === ROSTER_SOURCE_TEXTS.stoppedTournament)
-      m.leftTournament = page(own.filter((p) => !m.until || p.startDate < m.until).at(-1)?.liquipediaLink ?? null);
+      m.leftTournament = page(own.filter((p) => !m.until || (p.startDate !== null && p.startDate < m.until)).at(-1)?.liquipediaLink ?? null);
   }
 }
 

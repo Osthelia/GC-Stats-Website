@@ -30,7 +30,7 @@ export type AdminQualificationSource =
     };
 
 export type AdminQualificationDestination =
-  | { kind: "container"; containerId: number; containerName: string; stageName: string; tournamentId: number; tournamentName: string }
+  | { kind: "container"; containerId: number | null; containerName: string | null; stageName: string | null; tournamentId: number; tournamentName: string }
   | { kind: "placement"; placement: number; placementLabel: string; points: number | null; cashPrizeAmount: string | null; cashPrizeCurrency: string | null };
 
 export type AdminQualificationResolvedResult = { entrantId: number; entrantName: string; rank: number | null };
@@ -72,7 +72,8 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
   const entrantNameById = new Map(entrantRows.map((e) => [e.id, e.displayName]));
 
   const destContainerIds = [...new Set(rules.map((r) => r.destinationContainerId).filter((id): id is number => id !== null))];
-  const [destRows, resultRows] = await Promise.all([
+  const destTournamentIds = [...new Set(rules.map((r) => r.destinationTournamentId).filter((id): id is number => id !== null))];
+  const [destRows, destTournamentRows, resultRows] = await Promise.all([
     destContainerIds.length
       ? db
           .select({
@@ -87,6 +88,9 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
           .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
           .where(inArray(stageContainers.id, destContainerIds))
       : [],
+    destTournamentIds.length
+      ? db.select({ id: tournaments.id, name: tournaments.name }).from(tournaments).where(inArray(tournaments.id, destTournamentIds))
+      : [],
     db
       .select()
       .from(qualificationResults)
@@ -98,6 +102,7 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
       ),
   ]);
   const destById = new Map(destRows.map((d) => [d.id, d]));
+  const destTournamentById = new Map(destTournamentRows.map((t) => [t.id, t]));
 
   const otherEntrantIds = [...new Set(resultRows.map((r) => r.entrantId).filter((id) => !entrantNameById.has(id)))];
   if (otherEntrantIds.length) {
@@ -141,15 +146,28 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
     let destination: AdminQualificationDestination;
     if (rule.destinationType === "container") {
       const dest = rule.destinationContainerId !== null ? destById.get(rule.destinationContainerId) : undefined;
-      if (!dest) continue;
-      destination = {
-        kind: "container",
-        containerId: dest.id,
-        containerName: dest.name,
-        stageName: dest.stageName,
-        tournamentId: dest.tournamentId,
-        tournamentName: dest.tournamentName,
-      };
+      if (dest) {
+        destination = {
+          kind: "container",
+          containerId: dest.id,
+          containerName: dest.name,
+          stageName: dest.stageName,
+          tournamentId: dest.tournamentId,
+          tournamentName: dest.tournamentName,
+        };
+      } else {
+        // No destination container: only the tournament is known.
+        const tournament = rule.destinationTournamentId !== null ? destTournamentById.get(rule.destinationTournamentId) : undefined;
+        if (!tournament) continue;
+        destination = {
+          kind: "container",
+          containerId: null,
+          containerName: null,
+          stageName: null,
+          tournamentId: tournament.id,
+          tournamentName: tournament.name,
+        };
+      }
     } else {
       if (rule.placement === null || rule.placementLabel === null) continue;
       destination = {

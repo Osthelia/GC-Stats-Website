@@ -32,8 +32,8 @@ export type TournamentHeaderInfo = {
   logoUrlLight: string | null;
   region: string | null;
   category: string | null;
-  startDate: string;
-  endDate: string;
+  startDate: string | null;
+  endDate: string | null;
   status: string;
   location: string | null;
   prizePool: string | null;
@@ -42,11 +42,12 @@ export type TournamentHeaderInfo = {
   socials: Record<string, string>;
   playerPovPhrase: string | null;
   organizer: { id: number; name: string; slug: string; logoUrl: string | null; logoUrlLight: string | null } | null;
+  pointType: { id: number; name: string } | null;
 };
 
 /** Deduplicated per request (page, header and metadata can all ask for it). */
 export const getPublicTournamentHeader = cache(async (game: GameSlug, id: number): Promise<TournamentHeaderInfo | null> => {
-  const { tournaments } = gameTables(game);
+  const { tournaments, pointTypes } = gameTables(game);
   const [[row], logosByTournamentId] = await Promise.all([
     db
       .select({
@@ -64,13 +65,16 @@ export const getPublicTournamentHeader = cache(async (game: GameSlug, id: number
         socials: tournaments.socials,
         playerPovPhrase: tournaments.playerPovPhrase,
         organizerOrganizationId: tournaments.organizerOrganizationId,
+        pointTypeId: pointTypes.id,
+        pointTypeName: pointTypes.name,
       })
       .from(tournaments)
+      .leftJoin(pointTypes, eq(pointTypes.id, tournaments.pointTypeId))
       .where(and(eq(tournaments.id, id), visibleTournament(game))),
     getCurrentLogoUrlsThemed("tournament", [id], game),
   ]);
   if (!row) return null;
-  const { organizerOrganizationId, ...tournamentRow } = row;
+  const { organizerOrganizationId, pointTypeId, pointTypeName, ...tournamentRow } = row;
   let organizer: TournamentHeaderInfo["organizer"] = null;
   if (organizerOrganizationId != null) {
     const [[org], orgLogos] = await Promise.all([
@@ -85,6 +89,7 @@ export const getPublicTournamentHeader = cache(async (game: GameSlug, id: number
   return {
     ...tournamentRow,
     organizer,
+    pointType: pointTypeId !== null && pointTypeName !== null ? { id: pointTypeId, name: pointTypeName } : null,
     socials: (row.socials as Record<string, string>) ?? {},
     logoUrl: logosByTournamentId.get(id)?.dark ?? null,
     logoUrlLight: logosByTournamentId.get(id)?.light ?? null,
@@ -292,8 +297,8 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
               sourceMatchId: r.sourceMatchId,
               outcome: r.outcome,
               entrantName: qualifiedIsA ? m.entrantAName : qualifiedIsB ? m.entrantBName : null,
-              label: `${r.destinationTournamentName} · ${r.destinationContainerName}`,
-              url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}?stage=${r.destinationStageId}`,
+              label: r.destinationContainerName ? `${r.destinationTournamentName} · ${r.destinationContainerName}` : r.destinationTournamentName,
+              url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}${r.destinationStageId !== null ? `?stage=${r.destinationStageId}` : ""}`,
             };
           });
           graph = { matches: resolvedMatches, edges: containerEdges, qualifiers };
@@ -325,8 +330,8 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
           qualificationRules = advancementRules.map((r) => ({
             rankFrom: r.rankFrom,
             rankTo: r.rankTo,
-            label: `${r.destinationTournamentName} · ${r.destinationContainerName}`,
-            url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}?stage=${r.destinationStageId}`,
+            label: r.destinationContainerName ? `${r.destinationTournamentName} · ${r.destinationContainerName}` : r.destinationTournamentName,
+            url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}${r.destinationStageId !== null ? `?stage=${r.destinationStageId}` : ""}`,
           }));
         }
 

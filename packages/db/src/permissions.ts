@@ -38,6 +38,8 @@ export const PERMISSIONS = {
   financeManage: "finance.manage",
   aboutView: "about.view",
   aboutManage: "about.manage",
+  resourcesView: "resources.view",
+  resourcesManage: "resources.manage",
   apiKeysView: "api-keys.view",
   apiKeysManage: "api-keys.manage",
   emotesView: "emotes.view",
@@ -86,6 +88,7 @@ export const PERMISSION_GROUPS: { key: string; permissions: PermissionName[] }[]
   },
   { key: "finance", permissions: [PERMISSIONS.financeView, PERMISSIONS.financeManage] },
   { key: "about", permissions: [PERMISSIONS.aboutView, PERMISSIONS.aboutManage] },
+  { key: "resources", permissions: [PERMISSIONS.resourcesView, PERMISSIONS.resourcesManage] },
   { key: "apiKeys", permissions: [PERMISSIONS.apiKeysView, PERMISSIONS.apiKeysManage] },
   { key: "emotes", permissions: [PERMISSIONS.emotesView, PERMISSIONS.emotesManage] },
   { key: "pointTypes", permissions: [PERMISSIONS.pointTypesView, PERMISSIONS.pointTypesManage] },
@@ -117,7 +120,7 @@ export const ALL_PERMISSIONS: PermissionName[] = PERMISSION_GROUPS.flatMap((g) =
 
 /**
  * Permissions over content that exists once per game (teams, players, tournaments, change
- * requests, point types). A role assigned to a single game grants only these, for that game;
+ * requests, point types, resources). A role assigned to a single game grants only these, for that game;
  * every other permission needs the role to be assigned for all games.
  */
 export const GAME_PERMISSIONS: readonly PermissionName[] = [
@@ -137,4 +140,6 @@ export const GAME_PERMISSIONS: readonly PermissionName[] = [
   PERMISSIONS.changeRequestsManage,
   PERMISSIONS.tournamentsView,
   PERMISSIONS.tournamentsManage,
+  PERMISSIONS.resourcesView,
+  PERMISSIONS.resourcesManage,
 ];

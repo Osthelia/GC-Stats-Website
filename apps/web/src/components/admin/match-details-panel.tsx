@@ -20,7 +20,14 @@ import { EntrantSelect } from "@/components/admin/entrant-select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { FormField } from "@/components/admin/form-field";
-import { updateMatchDetails, reportMatchResult, saveMatchLiveScore, type MatchDetailsFieldErrors, type ReportResultFieldErrors } from "@/actions/admin-matches";
+import {
+  updateMatchDetails,
+  reportMatchResult,
+  reportDoubleForfeit,
+  saveMatchLiveScore,
+  type MatchDetailsFieldErrors,
+  type ReportResultFieldErrors,
+} from "@/actions/admin-matches";
 import { matchStatusBadgeClass } from "@/lib/status-colors";
 import type { AdminMatchDetail } from "@/lib/admin-matches";
 import { useGame } from "@/lib/use-game";
@@ -65,7 +72,10 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
   const [scoreB, setScoreB] = useState(match.scoreB !== null ? String(match.scoreB) : "");
 
   const bothEntrantsSet = entrantAId !== ENTRANT_NONE && entrantBId !== ENTRANT_NONE;
-  const scoresDisabled = locked || !canManage || !bothEntrantsSet;
+  // BYE: exactly one team set, the empty side gets -1 and the present team wins.
+  const noEntrantSet = entrantAId === ENTRANT_NONE && entrantBId === ENTRANT_NONE;
+  const isBye = !bothEntrantsSet && !noEntrantSet;
+  const scoresDisabled = locked || !canManage || noEntrantSet;
 
   const detailsErr = (field: keyof MatchDetailsFieldErrors) => (detailsErrors[field] ? t(`detailsError.${detailsErrors[field]}`) : undefined);
   const resultErr = (field: keyof ReportResultFieldErrors) => (resultErrors[field] ? t(`resultError.${resultErrors[field]}`) : undefined);
@@ -90,7 +100,7 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
 
       const scoreAFilled = scoreA.trim() !== "";
       const scoreBFilled = scoreB.trim() !== "";
-      if (!locked && bothEntrantsSet && (scoreAFilled || scoreBFilled)) {
+      if (!locked && !noEntrantSet && (scoreAFilled || scoreBFilled)) {
         if (!scoreAFilled || !scoreBFilled) {
           setResultErrors({ score: "invalid" });
           return;
@@ -103,9 +113,40 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
         }
         // -1 is the forfeit sentinel (no boolean field, mirrors V1's
         // Matchs/GameMap score columns) — whichever side has it lost by
-        // forfeit, the other side wins regardless of its own score.
+        // forfeit, the other side wins regardless of its own score. -1 on
+        // both sides is a double forfeit: a loss for both, group matches only.
+        if (isBye) {
+          // The empty side must carry -1, the present team wins.
+          const emptyScore = entrantAId === ENTRANT_NONE ? a : b;
+          if (emptyScore !== -1) {
+            setResultErrors({ score: "byeNeedsForfeitScore" });
+            return;
+          }
+          const byeResult = await reportMatchResult(game, match.id, {
+            winnerId: Number(entrantAId === ENTRANT_NONE ? entrantBId : entrantAId),
+            scoreA,
+            scoreB,
+          });
+          if (!byeResult.ok) {
+            setResultErrors(byeResult.fieldErrors);
+            return;
+          }
+          router.refresh();
+          toast.success(t("detailsSaveSuccess"));
+          return;
+        }
         if (a === -1 && b === -1) {
-          setResultErrors({ score: "bothCannotForfeit" });
+          if (!match.inGroup) {
+            setResultErrors({ score: "bothCannotForfeit" });
+            return;
+          }
+          const forfeitResult = await reportDoubleForfeit(game, match.id);
+          if (!forfeitResult.ok) {
+            setResultErrors(forfeitResult.fieldErrors);
+            return;
+          }
+          router.refresh();
+          toast.success(t("detailsSaveSuccess"));
           return;
         }
         // Only a decided series is reported as a result (completes the match
@@ -200,12 +241,7 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
             </Select>
           </FormField>
 
-          <FormField
-            label={t("fieldScoreA")}
-            htmlFor="m-score-a"
-            error={resultErr("score")}
-            hint={!bothEntrantsSet ? t("resultNeedsBothEntrants") : t("scoreForfeitHint")}
-          >
+          <FormField label={t("fieldScoreA")} htmlFor="m-score-a" error={resultErr("score")}>
             <Input
               id="m-score-a"
               type="number"
@@ -227,6 +263,7 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
               aria-invalid={!!resultErrors.score}
             />
           </FormField>
+          <p className="-mt-2 text-xs text-muted-foreground md:col-span-2">{noEntrantSet ? t("resultNeedsBothEntrants") : t("scoreForfeitHint")}</p>
 
           <div className="md:col-span-2">
             <FormField label={t("fieldScheduledAt")} htmlFor="m-scheduled-at" error={detailsErr("scheduledAt")}>

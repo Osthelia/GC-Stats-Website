@@ -34,6 +34,7 @@ const GAME_STATIC_PATHS: Array<{ path: string; priority: number; changeFrequency
   { path: "", priority: 1, changeFrequency: "daily" },
   { path: "/tournaments", priority: 0.8, changeFrequency: "weekly" },
   { path: "/news", priority: 0.6, changeFrequency: "daily" },
+  { path: "/resources", priority: 0.5, changeFrequency: "weekly" },
 ];
 
 const STATIC_PATHS: Array<{ path: string; priority: number; changeFrequency: ChangeFrequency }> = [

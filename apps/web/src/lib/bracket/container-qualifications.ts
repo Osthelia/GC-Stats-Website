@@ -10,7 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { gameTables } from "@gc-stats/db";
 import type { Tx } from "./repository";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -18,8 +18,9 @@ import type { GameSlug } from "@gc-stats/db/game";
 export type ContainerAdvancementRule = {
   rankFrom: number;
   rankTo: number;
-  destinationContainerName: string;
-  destinationStageId: number;
+  /** Null when the rule only targets a tournament (phase not decided yet). */
+  destinationContainerName: string | null;
+  destinationStageId: number | null;
   destinationTournamentId: number;
   destinationTournamentName: string;
 };
@@ -42,7 +43,24 @@ export async function getContainerAdvancementRules(game: GameSlug, tx: Tx, conta
 
   const results: ContainerAdvancementRule[] = [];
   for (const rule of rules) {
-    if (rule.rankFrom === null || rule.rankTo === null || rule.destinationContainerId === null) continue;
+    if (rule.rankFrom === null || rule.rankTo === null) continue;
+    if (rule.destinationContainerId === null) {
+      if (rule.destinationTournamentId === null) continue;
+      const [tournament] = await tx
+        .select({ id: tournaments.id, name: tournaments.name })
+        .from(tournaments)
+        .where(eq(tournaments.id, rule.destinationTournamentId));
+      if (!tournament) continue;
+      results.push({
+        rankFrom: rule.rankFrom,
+        rankTo: rule.rankTo,
+        destinationContainerName: null,
+        destinationStageId: null,
+        destinationTournamentId: tournament.id,
+        destinationTournamentName: tournament.name,
+      });
+      continue;
+    }
     const [dest] = await tx
       .select({ containerName: stageContainers.name, stageId: stages.id, tournamentId: tournaments.id, tournamentName: tournaments.name })
       .from(stageContainers)
@@ -65,8 +83,8 @@ export async function getContainerAdvancementRules(game: GameSlug, tx: Tx, conta
 export type MatchAdvancementRule = {
   sourceMatchId: number;
   outcome: "winner" | "loser";
-  destinationContainerName: string;
-  destinationStageId: number;
+  destinationContainerName: string | null;
+  destinationStageId: number | null;
   destinationTournamentId: number;
   destinationTournamentName: string;
 };
@@ -90,9 +108,9 @@ export async function getMatchAdvancementRules(game: GameSlug, tx: Tx, matchIds:
       destinationTournamentName: tournaments.name,
     })
     .from(stageQualifications)
-    .innerJoin(stageContainers, eq(stageContainers.id, stageQualifications.destinationContainerId))
-    .innerJoin(stages, eq(stages.id, stageContainers.stageId))
-    .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
+    .leftJoin(stageContainers, eq(stageContainers.id, stageQualifications.destinationContainerId))
+    .leftJoin(stages, eq(stages.id, stageContainers.stageId))
+    .innerJoin(tournaments, eq(tournaments.id, sql`coalesce(${stages.tournamentId}, ${stageQualifications.destinationTournamentId})`))
     .where(and(inArray(stageQualifications.sourceMatchId, matchIds), eq(stageQualifications.destinationType, "container")))
     .orderBy(asc(stageQualifications.id));
   return rows.filter((r): r is MatchAdvancementRule => r.sourceMatchId !== null && (r.outcome === "winner" || r.outcome === "loser"));

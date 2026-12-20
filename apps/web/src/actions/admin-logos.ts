@@ -33,6 +33,7 @@ function permissionFor(entityType: LogoEntityType): string {
   if (entityType === "team") return PERMISSIONS.teamsEdit;
   if (entityType === "organization") return PERMISSIONS.organizationsEdit;
   if (entityType === "tournament") return PERMISSIONS.tournamentsManage;
+  if (entityType === "point-type") return PERMISSIONS.pointTypesManage;
   return PERMISSIONS.playersEdit;
 }
 
@@ -72,10 +73,11 @@ async function logLogoChange(
 }
 
 async function entityExists(game: GameSlug, entityType: LogoEntityType, entityId: number): Promise<boolean> {
-  const { people, teams, tournaments } = gameTables(game);
+  const { people, teams, tournaments, pointTypes } = gameTables(game);
   if (entityType === "team") return (await db.select({ id: teams.id }).from(teams).where(eq(teams.id, entityId)).limit(1)).length > 0;
   if (entityType === "organization")
     return (await db.select({ id: organizations.id }).from(organizations).where(eq(organizations.id, entityId)).limit(1)).length > 0;
+  if (entityType === "point-type") return (await db.select({ id: pointTypes.id }).from(pointTypes).where(eq(pointTypes.id, entityId)).limit(1)).length > 0;
   if (entityType === "tournament") return (await db.select({ id: tournaments.id }).from(tournaments).where(eq(tournaments.id, entityId)).limit(1)).length > 0;
   return (await db.select({ id: people.id }).from(people).where(eq(people.id, entityId)).limit(1)).length > 0;
 }

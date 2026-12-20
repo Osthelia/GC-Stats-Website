@@ -22,7 +22,8 @@ export type AchievementListItem = {
   label: string;
   placement: number;
   category: string | null;
-  year: string;
+  /** Null when the tournament dates are unknown. */
+  year: string | null;
   subtitle?: string;
 };
 
@@ -96,7 +97,7 @@ function AchievementCard({ item }: { item: AchievementListItem }) {
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate text-[13px] font-bold text-neutral-100">{item.label}</span>
-        <span className="truncate font-mono text-[10px] text-neutral-500">{item.subtitle ? `${item.subtitle} · ${item.year}` : item.year}</span>
+        <span className="truncate font-mono text-[10px] text-neutral-500">{[item.subtitle, item.year].filter(Boolean).join(" · ")}</span>
       </div>
     </Link>
   );

@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_PICKEM_SCORING, bracketMatchMaxPoints, defaultPickemScoring, scoreBracketMatchPick, scoreGroupMatchPick, scoreStandingPick } from "./scoring";
+import {
+  DEFAULT_PICKEM_SCORING,
+  bracketMatchMaxPoints,
+  defaultPickemScoring,
+  isCorrectGroupMatchPick,
+  scoreBracketMatchPick,
+  scoreGroupMatchPick,
+  scoreStandingPick,
+} from "./scoring";
 
 const base = { predictedWinnerId: 1, predictedOpponentId: 2, round: 1, actualEntrantAId: 1, actualEntrantBId: 2, actualWinnerId: 1 };
 
@@ -65,5 +73,11 @@ describe("scoreGroupMatchPick", () => {
     expect(scoreGroupMatchPick(1, 1, DEFAULT_PICKEM_SCORING)).toBe(3);
     expect(scoreGroupMatchPick(1, 2, DEFAULT_PICKEM_SCORING)).toBe(0);
     expect(scoreGroupMatchPick(1, null, DEFAULT_PICKEM_SCORING)).toBe(0);
+  });
+
+  it("counts a pick on either team of a double forfeit as right", () => {
+    expect(scoreGroupMatchPick(1, null, DEFAULT_PICKEM_SCORING, true)).toBe(3);
+    expect(scoreGroupMatchPick(2, null, DEFAULT_PICKEM_SCORING, true)).toBe(3);
+    expect(isCorrectGroupMatchPick(2, null, true)).toBe(true);
   });
 });

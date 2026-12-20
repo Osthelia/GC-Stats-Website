@@ -11,10 +11,12 @@
 
 "use server";
 
-import { and, eq, gte, lte, ne } from "drizzle-orm";
+import { and, asc, desc, eq, gte, isNull, lte, ne } from "drizzle-orm";
+import { deleteLogoFiles } from "@gc-stats/storage";
 import { adminDb as db } from "@gc-stats/db/client";
-import { PERMISSIONS, gameTables } from "@gc-stats/db";
+import { PERMISSIONS, gameTables, logos } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
+import { logoGameClause } from "@/lib/admin-logos";
 import type { GameSlug } from "@gc-stats/db/game";
 
 async function requirePointTypesActor(game: GameSlug): Promise<void> {
@@ -24,13 +26,12 @@ async function requirePointTypesActor(game: GameSlug): Promise<void> {
   await requireActorPermission(PERMISSIONS.pointTypesManage, game);
 }
 
-export type PointTypeField = "name" | "label" | "startDate" | "endDate";
+export type PointTypeField = "name" | "startDate" | "endDate";
 export type PointTypeFieldErrors = Partial<Record<PointTypeField, string>>;
 export type PointTypeResult = { ok: true; id: number } | { ok: false; fieldErrors: PointTypeFieldErrors };
 
 export type PointTypeInput = {
   name: string;
-  label: string;
   startDate: string;
   endDate: string;
 };
@@ -46,10 +47,6 @@ async function validatePointType(game: GameSlug, input: PointTypeInput, excludeI
   const name = input.name.trim();
   if (!name) fieldErrors.name = "required";
   else if (name.length > 100) fieldErrors.name = "tooLong";
-
-  const label = input.label.trim();
-  if (!label) fieldErrors.label = "required";
-  else if (label.length > 50) fieldErrors.label = "tooLong";
 
   if (!input.startDate) fieldErrors.startDate = "required";
   else if (!isValidDate(input.startDate)) fieldErrors.startDate = "invalid";
@@ -88,7 +85,7 @@ export async function createPointType(game: GameSlug, input: PointTypeInput): Pr
 
   const [created] = await db
     .insert(pointTypes)
-    .values({ name: input.name.trim(), label: input.label.trim(), startDate: input.startDate, endDate: input.endDate })
+    .values({ name: input.name.trim(), startDate: input.startDate, endDate: input.endDate })
     .returning({ id: pointTypes.id });
   if (!created) throw new Error("Insert returned no row");
 
@@ -105,10 +102,7 @@ export async function updatePointType(game: GameSlug, id: number, input: PointTy
   const fieldErrors = await validatePointType(game, input, id);
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
-  await db
-    .update(pointTypes)
-    .set({ name: input.name.trim(), label: input.label.trim(), startDate: input.startDate, endDate: input.endDate })
-    .where(eq(pointTypes.id, id));
+  await db.update(pointTypes).set({ name: input.name.trim(), startDate: input.startDate, endDate: input.endDate }).where(eq(pointTypes.id, id));
 
   return { ok: true, id };
 }
@@ -122,6 +116,145 @@ export async function deletePointType(game: GameSlug, id: number): Promise<Delet
   const [existing] = await db.select({ id: pointTypes.id }).from(pointTypes).where(eq(pointTypes.id, id)).limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
-  await db.delete(pointTypes).where(eq(pointTypes.id, id));
+  const logoRows = await db
+    .select({ id: logos.id })
+    .from(logos)
+    .where(and(eq(logos.entityType, "point-type"), eq(logos.entityId, id), logoGameClause("point-type", game)));
+  await db.transaction(async (tx) => {
+    if (logoRows.length > 0) await tx.delete(logos).where(and(eq(logos.entityType, "point-type"), eq(logos.entityId, id), logoGameClause("point-type", game)));
+    await tx.delete(pointTypes).where(eq(pointTypes.id, id));
+  });
+  await Promise.all(logoRows.map((l) => deleteLogoFiles("point-type", l.id).catch(() => {})));
   return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Manual adjustments: a signed amount added to (or removed from) a team, with a public reason, a date and a free
+// text category naming the ranking column it is shown in.
+// ---------------------------------------------------------------------------
+
+export type PointAdjustmentField = "teamId" | "points" | "reason" | "category" | "awardedAt";
+export type PointAdjustmentFieldErrors = Partial<Record<PointAdjustmentField, string>>;
+export type PointAdjustmentResult = { ok: true } | { ok: false; fieldErrors: PointAdjustmentFieldErrors };
+
+export type PointAdjustmentInput = {
+  teamId: number | null;
+  /** Signed: positive adds points, negative removes them. */
+  points: number | null;
+  reason: string;
+  category: string;
+  awardedAt: string;
+};
+
+export type PointAdjustmentRow = {
+  id: number;
+  teamId: number;
+  teamName: string;
+  points: number;
+  reason: string;
+  category: string;
+  awardedAt: string;
+};
+
+async function validatePointAdjustment(game: GameSlug, input: PointAdjustmentInput): Promise<PointAdjustmentFieldErrors> {
+  const { teams } = gameTables(game);
+  const fieldErrors: PointAdjustmentFieldErrors = {};
+
+  if (input.teamId === null || !Number.isInteger(input.teamId)) fieldErrors.teamId = "required";
+  else {
+    const [team] = await db.select({ id: teams.id }).from(teams).where(eq(teams.id, input.teamId)).limit(1);
+    if (!team) fieldErrors.teamId = "teamNotFound";
+  }
+
+  if (input.points === null || typeof input.points !== "number" || Number.isNaN(input.points)) fieldErrors.points = "required";
+  else if (!Number.isInteger(input.points)) fieldErrors.points = "notInteger";
+  else if (input.points === 0) fieldErrors.points = "zero";
+  else if (Math.abs(input.points) > 1_000_000) fieldErrors.points = "tooLarge";
+
+  const reason = input.reason.trim();
+  if (!reason) fieldErrors.reason = "required";
+  else if (reason.length > 300) fieldErrors.reason = "tooLong";
+
+  const category = input.category.trim();
+  if (!category) fieldErrors.category = "required";
+  else if (category.length > 50) fieldErrors.category = "tooLong";
+
+  if (!input.awardedAt) fieldErrors.awardedAt = "required";
+  else if (!isValidDate(input.awardedAt)) fieldErrors.awardedAt = "invalid";
+
+  return fieldErrors;
+}
+
+export async function listPointAdjustments(game: GameSlug, pointTypeId: number): Promise<PointAdjustmentRow[]> {
+  const { pointEntries, teams } = gameTables(game);
+  await requireActorPermission(PERMISSIONS.pointTypesView, game);
+
+  const rows = await db
+    .select({
+      id: pointEntries.id,
+      teamId: pointEntries.teamId,
+      teamName: teams.name,
+      points: pointEntries.amount,
+      reason: pointEntries.reason,
+      category: pointEntries.category,
+      awardedAt: pointEntries.awardedAt,
+    })
+    .from(pointEntries)
+    .innerJoin(teams, eq(teams.id, pointEntries.teamId))
+    .where(and(eq(pointEntries.pointTypeId, pointTypeId), isNull(pointEntries.qualificationResultId)))
+    .orderBy(desc(pointEntries.awardedAt), asc(pointEntries.id));
+  return rows.map((r) => ({ ...r, reason: r.reason ?? "" }));
+}
+
+export async function createPointAdjustment(game: GameSlug, pointTypeId: number, input: PointAdjustmentInput): Promise<PointAdjustmentResult> {
+  const { pointTypes, pointEntries } = gameTables(game);
+  await requirePointTypesActor(game);
+
+  const [pointType] = await db.select({ id: pointTypes.id }).from(pointTypes).where(eq(pointTypes.id, pointTypeId)).limit(1);
+  if (!pointType) throw new Error("Point type not found");
+
+  const fieldErrors = await validatePointAdjustment(game, input);
+  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+
+  await db.insert(pointEntries).values({
+    teamId: input.teamId!,
+    pointTypeId,
+    amount: input.points!,
+    reason: input.reason.trim(),
+    category: input.category.trim(),
+    awardedAt: input.awardedAt,
+  });
+  return { ok: true };
+}
+
+export async function updatePointAdjustment(game: GameSlug, id: number, input: PointAdjustmentInput): Promise<PointAdjustmentResult> {
+  const { pointEntries } = gameTables(game);
+  await requirePointTypesActor(game);
+
+  const [existing] = await db
+    .select({ id: pointEntries.id })
+    .from(pointEntries)
+    .where(and(eq(pointEntries.id, id), isNull(pointEntries.qualificationResultId)))
+    .limit(1);
+  if (!existing) return { ok: false, fieldErrors: { reason: "notFound" } };
+
+  const fieldErrors = await validatePointAdjustment(game, input);
+  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+
+  await db
+    .update(pointEntries)
+    .set({ teamId: input.teamId!, amount: input.points!, reason: input.reason.trim(), category: input.category.trim(), awardedAt: input.awardedAt })
+    .where(eq(pointEntries.id, id));
+  return { ok: true };
+}
+
+export async function deletePointAdjustment(game: GameSlug, id: number): Promise<DeletePointTypeResult> {
+  const { pointEntries } = gameTables(game);
+  await requirePointTypesActor(game);
+
+  const deleted = await db
+    .delete(pointEntries)
+    .where(and(eq(pointEntries.id, id), isNull(pointEntries.qualificationResultId)))
+    .returning({ id: pointEntries.id });
+  return deleted.length > 0 ? { ok: true } : { ok: false, error: "notFound" };
 }

@@ -30,8 +30,8 @@ export type TournamentListRow = {
   category: string | null;
   prizePool: string | null;
   location: string | null;
-  startDate: string;
-  endDate: string;
+  startDate: string | null;
+  endDate: string | null;
   status: string;
   teamsCount: number;
   logoUrl: string | null;
@@ -46,7 +46,7 @@ function teamsCountSql(game: GameSlug) {
   const { tournaments, entrants } = gameTables(game);
   return sql<number>`(
   SELECT COUNT(*) FROM ${entrants} e
-  WHERE e.tournament_id = ${qualifiedColumn(tournaments, "id")} AND e.kind = 'team'
+  WHERE e.tournament_id = ${qualifiedColumn(tournaments, "id")} AND e.kind = 'team' AND NOT e.disqualified
 )`;
 }
 

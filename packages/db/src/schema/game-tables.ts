@@ -47,6 +47,9 @@ import { type GameSlug } from "../game";
 
 type GamePrefix = "val" | "lol";
 
+/** Machine translations of the English source, per locale. */
+export type ResourceTranslations = Record<string, { title?: string; description?: string }>;
+
 // Riot (Valorant) and VLR ids, only the Valorant profile has them.
 function valPersonColumns() {
   return {
@@ -258,7 +261,6 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
   const pointTypes = pgTable(`${p}_point_types` as `${P}_point_types`, {
     id: bigserial("id", { mode: "number" }).primaryKey(),
     name: text("name").notNull(),
-    label: text("label").notNull(),
     startDate: date("start_date").notNull(),
     endDate: date("end_date").notNull(),
   });
@@ -272,8 +274,9 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       category: text("category"),
       prizePool: text("prize_pool"),
       location: text("location"),
-      startDate: date("start_date").notNull(),
-      endDate: date("end_date").notNull(),
+      // Both null = date unknown. Only an end date alone is not allowed; a start date alone shows its month.
+      startDate: date("start_date"),
+      endDate: date("end_date"),
       status: text("status").notNull().default("upcoming"), // 'upcoming' | 'live' | 'finished'
       description: text("description"),
       // Extra search terms (abbreviations, former names) matched by the searches.
@@ -332,6 +335,8 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       // admin editing.
       active: boolean("active").notNull().default(true),
       liquipediaLink: text("liquipedia_link"),
+      // Points the tournament's point type awards a team for each match it wins in this stage (0 = none).
+      matchWinPoints: integer("match_win_points").notNull().default(0),
     },
     (t) => [index(`${p}_stages_tournament_id_idx`).on(t.tournamentId)],
   );
@@ -392,6 +397,9 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       }),
       // Secret of the team's public veto link, valid for the whole tournament.
       vetoToken: text("veto_token").unique(),
+      // Disqualified from the whole tournament: hidden from its tables, team lists and pick'em, never counted as an
+      // opponent in a Buchholz. Its matches stay, and a win against it still counts as a win.
+      disqualified: boolean("disqualified").notNull().default(false),
       createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     },
     (t) => [index(`${p}_entrants_tournament_id_idx`).on(t.tournamentId), index(`${p}_entrants_team_id_idx`).on(t.teamId)],
@@ -524,6 +532,9 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       sourceMatchId: bigint("source_match_id", { mode: "number" }).references(() => matches.id, { onDelete: "cascade" }),
       outcome: matchResultEnum("outcome"),
       destinationType: text("destination_type").notNull(), // 'container' | 'placement'
+      // Tournament a 'container' rule advances into. Always set for such a rule, even without a destination container (the
+      // phase is not decided yet); then it is the only link to the tournament.
+      destinationTournamentId: bigint("destination_tournament_id", { mode: "number" }).references(() => tournaments.id, { onDelete: "cascade" }),
       destinationContainerId: bigint("destination_container_id", { mode: "number" }).references(() => stageContainers.id, { onDelete: "cascade" }), // may be in ANOTHER tournament
       placement: integer("placement"),
       placementLabel: text("placement_label"),
@@ -562,7 +573,10 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       .references(() => pointTypes.id, { onDelete: "cascade" }),
     amount: integer("amount").notNull(), // signed ledger entry, SUM not counter
     qualificationResultId: bigint("qualification_result_id", { mode: "number" }).references(() => qualificationResults.id, { onDelete: "cascade" }),
+    // Manual adjustment: the reason is shown publicly, the category (free text) names the ranking column it lands in.
     reason: text("reason"),
+    category: text("category").notNull().default(""),
+    awardedAt: date("awarded_at").notNull().defaultNow(),
   });
 
   const news = pgTable(
@@ -907,7 +921,38 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
     (t) => [unique(`${p}_pickem_rewards_user_stage_kind_unique`).on(t.userId, t.stageId, t.kind)],
   );
 
+  // Public /{game}/resources page: links grouped by category.
+  const resourceCategories = pgTable(`${p}_resource_categories` as `${P}_resource_categories`, {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    titleEn: text("title_en").notNull(),
+    translations: jsonb("translations").$type<ResourceTranslations>().notNull().default({}),
+    order: integer("order").notNull().default(0),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  });
+
+  const resourceLinks = pgTable(
+    `${p}_resource_links` as `${P}_resource_links`,
+    {
+      id: bigserial("id", { mode: "number" }).primaryKey(),
+      categoryId: bigint("category_id", { mode: "number" })
+        .notNull()
+        .references(() => resourceCategories.id, { onDelete: "cascade" }),
+      titleEn: text("title_en").notNull(),
+      descriptionEn: text("description_en"),
+      translations: jsonb("translations").$type<ResourceTranslations>().notNull().default({}),
+      url: text("url").notNull(),
+      imageUrl: text("image_url"),
+      // Predefined icon key, used when there is no image.
+      icon: text("icon"),
+      order: integer("order").notNull().default(0),
+      updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    },
+    (t) => [index(`${p}_resource_links_category_id_idx`).on(t.categoryId)],
+  );
+
   return {
+    resourceCategories,
+    resourceLinks,
     teams,
     liquipediaTeamNames,
     teamNameHistory,
@@ -1090,7 +1135,7 @@ export function defineValorantTables(g: GameTables) {
         .references(() => mapRoundsRaw.id, { onDelete: "cascade" }),
       mapId: bigint("map_id", { mode: "number" })
         .notNull()
-        .references(() => maps.id), // denormalized for indexed heatmap filtering
+        .references(() => maps.id, { onDelete: "cascade" }), // denormalized for indexed heatmap filtering
       eventType: text("event_type").notNull(), // 'kill' | 'plant' | 'defuse'
       mapRoundKillId: bigint("map_round_kill_id", { mode: "number" }).references(() => mapRoundKillsRaw.id, { onDelete: "set null" }),
       personId: bigint("person_id", { mode: "number" })
@@ -1663,6 +1708,8 @@ export const valRosterMemberships = val.rosterMemberships;
 export const valOrganizationMemberships = val.organizationMemberships;
 export const valProductionCredits = val.productionCredits;
 export const valPointTypes = val.pointTypes;
+export const valResourceCategories = val.resourceCategories;
+export const valResourceLinks = val.resourceLinks;
 export const valTournaments = val.tournaments;
 export const valTournamentComponents = val.tournamentComponents;
 export const valStages = val.stages;
@@ -1721,6 +1768,8 @@ export const lolRosterMemberships = lol.rosterMemberships;
 export const lolOrganizationMemberships = lol.organizationMemberships;
 export const lolProductionCredits = lol.productionCredits;
 export const lolPointTypes = lol.pointTypes;
+export const lolResourceCategories = lol.resourceCategories;
+export const lolResourceLinks = lol.resourceLinks;
 export const lolTournaments = lol.tournaments;
 export const lolTournamentComponents = lol.tournamentComponents;
 export const lolStages = lol.stages;

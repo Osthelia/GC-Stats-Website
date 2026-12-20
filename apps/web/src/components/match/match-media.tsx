@@ -47,7 +47,7 @@ function filterStreamsByLocale(streams: MatchStream[], locale: string): MatchStr
 export async function MatchMedia({
   streams: allStreams,
   vods,
-  povs,
+  povs: allPovs,
   isCompleted,
   game,
 }: {
@@ -59,6 +59,8 @@ export async function MatchMedia({
 }) {
   const [t, locale] = await Promise.all([getTranslations("matchPage"), getLocale()]);
   const streams = filterStreamsByLocale(allStreams, locale);
+  // A POV is a live channel, it has nothing to show once the match is over.
+  const povs = isCompleted ? [] : allPovs;
   const primaryCount = isCompleted ? vods.length : streams.length;
   if (primaryCount === 0 && povs.length === 0) return null;
 
@@ -104,7 +106,14 @@ export async function MatchMedia({
             {povs.map((p) => (
               <a key={p.id} href={p.url} target="_blank" rel="noreferrer noopener" className={linkClassName}>
                 <TwitchIcon className="h-3.5 w-3.5 flex-none text-neutral-400" />
-                {p.title ?? (p.handle ? t("povOf", { name: p.handle }) : p.twitchLogin)}
+                {p.handle && p.title ? (
+                  <>
+                    <span className="font-black text-white">{p.handle}</span>
+                    <span className="text-neutral-400">{p.title}</span>
+                  </>
+                ) : (
+                  (p.title ?? (p.handle ? t("povOf", { name: p.handle }) : p.twitchLogin))
+                )}
               </a>
             ))}
           </div>

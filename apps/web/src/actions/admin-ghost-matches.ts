@@ -219,7 +219,10 @@ export async function createGhostMatch(game: GameSlug, input: GhostMatchInput): 
     if (tournament) {
       await tx
         .update(tournaments)
-        .set({ startDate: day < tournament.startDate ? day : tournament.startDate, endDate: day > tournament.endDate ? day : tournament.endDate })
+        .set({
+          startDate: tournament.startDate && tournament.startDate < day ? tournament.startDate : day,
+          endDate: tournament.endDate && tournament.endDate > day ? tournament.endDate : day,
+        })
         .where(eq(tournaments.id, tournament.id));
     } else {
       [tournament] = await tx

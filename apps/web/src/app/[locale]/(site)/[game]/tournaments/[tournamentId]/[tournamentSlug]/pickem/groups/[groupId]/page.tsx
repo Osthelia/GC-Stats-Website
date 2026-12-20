@@ -48,6 +48,7 @@ export default async function PickemGroupDetailPage({
 
   const basePath = `${tournament.id}/${slugify(tournament.name)}`;
   const t = await getTranslations("pickemPage.groups");
+  const tPickem = await getTranslations("pickemPage");
 
   const session = await auth();
   const userId = session?.user?.id ?? null;
@@ -115,7 +116,7 @@ export default async function PickemGroupDetailPage({
         )}
 
         <div className="flex flex-col gap-2">
-          <h2 className="text-lg font-semibold">{t("overallLeaderboardTitle")}</h2>
+          <h2 className="text-lg font-semibold">{tPickem("overallLeaderboardTitle")}</h2>
           <PickemLeaderboardTable entries={overallLeaderboard} currentUserId={userId} />
         </div>
 

@@ -41,7 +41,8 @@ export async function resolveContainerRankQualifications(game: GameSlug, tx: Tx,
     const from = rule.rankFrom ?? 1;
     const to = rule.rankTo ?? from;
     for (let rank = from; rank <= to; rank++) {
-      const entry = standings.find((s) => s.rank === rank);
+      // By place in the table: a shared rank still has one team per place, listed in seed order.
+      const entry = standings.find((s) => s.position === rank);
       if (!entry) continue;
       const entrantId = Number(entry.id);
 

@@ -73,7 +73,7 @@ export function EntityLogoPanel({
   entries: initialEntries,
   canEdit,
 }: {
-  namespace: "admin.teams.edit" | "admin.players.edit" | "admin.organizations.edit" | "admin.tournaments.logo";
+  namespace: "admin.teams.edit" | "admin.players.edit" | "admin.organizations.edit" | "admin.tournaments.logo" | "admin.pointTypes.logo";
   entityType: LogoEntityType;
   entityId: number;
   displayName: string;

@@ -8,11 +8,9 @@
     "tournaments": "Mga Torneo",
     "news": "Balita",
     "calendar": "Kalendaryo",
-    "forum": "Forum",
     "about": "Tungkol",
     "search": "Maghanap",
     "login": "Mag-login",
-    "signIn": "Mag-sign in",
     "register": "Magrehistro",
     "myProfile": "Aking profile",
     "myAccount": "Aking account",
@@ -101,11 +99,6 @@
       "error": {
         "invalid": "Maglagay ng wastong email address.",
         "tooManyAttempts": "Masyadong maraming pagsubok. Maghintay sandali at subukan muli."
-      },
-      "email": {
-        "subject": "I-reset ang iyong GC-Stats password",
-        "body": "I-click ang button sa ibaba para pumili ng bagong password. Mag-e-expire ang link na ito sa loob ng 1 oras.",
-        "cta": "I-reset ang password"
       }
     },
     "resetPassword": {
@@ -255,7 +248,6 @@
       "notLinked": "Hindi naka-link",
       "connect": "Ikonekta",
       "unlink": "I-unlink",
-      "unlinkSuccess": "Na-unlink ang account.",
       "linkedSuccess": "Nakakonekta na ang {provider}.",
       "error": {
         "lastAuthMethod": "Ito lang ang iyong paraan ng pag-sign in: magdagdag muna ng isa pa (password o passkey) bago ito i-unlink.",
@@ -653,6 +645,9 @@
     "ongoing": "Kasalukuyan",
     "upcomingGroup": "Paparating"
   },
+  "tournamentDates": {
+    "unknown": "HINDI ALAM"
+  },
   "formattedDate": {
     "unknown": "Hindi alam na petsa"
   },
@@ -672,10 +667,6 @@
     "searchNewsLanguages": "Maghanap ng mga wika",
     "noNewsLanguageFound": "Walang nahanap na wika.",
     "newsLanguagesCount": "{count, plural, one {# wika} other {# wika}}"
-  },
-  "comingSoon": {
-    "title": "Ginagawa pa ang pahina",
-    "body": "Bahagi ang pahinang ito ng GC-Stats V2, na kasalukuyang binubuo."
   },
   "errors": {
     "backHome": "Bumalik sa home",
@@ -702,11 +693,6 @@
       "code": "401",
       "title": "Kailangang mag-sign in",
       "body": "Kailangan mong naka-sign in para ma-access ang pahinang ito."
-    },
-    "global": {
-      "title": "May nangyaring mali",
-      "body": "May hindi inaasahang error. I-reload ang pahina.",
-      "reload": "I-reload ang pahina"
     }
   },
   "aboutPage": {
@@ -1116,8 +1102,7 @@
     "actionDecider": "Decider",
     "sideAttack": "Atake",
     "sideDefense": "Depensa",
-    "openMatch": "Buksan ang laban",
-    "imageRemoved": "Ang larawan ng alert na ito ay inalis ng moderation ng GC Stats."
+    "openMatch": "Buksan ang laban"
   },
   "supportUs": {
     "title": "Suportahan kami",
@@ -1357,7 +1342,6 @@
     "ledgerTitle": "Ledger",
     "empty": "Wala pang naitalang entry.",
     "income": "Kita",
-    "expense": "Gastos",
     "jsonFeedNote": "Available din ang ledger na ito bilang JSON, para sa iba pang proyekto ng GC Stats na gumagamit muli ng mga entry na ito, sa",
     "category": {
       "Donation": "Donasyon",
@@ -1409,10 +1393,6 @@
     "history": "Kasaysayan →",
     "noFormers": "Walang naitalang dating miyembro.",
     "historyTitle": "{team} - Kasaysayan ng mga manlalaro",
-    "historyCurrent": "Kasalukuyang roster",
-    "historyFormer": "Mga dating miyembro",
-    "historyNoCurrent": "Wala pang miyembro ng roster.",
-    "historyNoFormer": "Walang naitalang dating miyembro.",
     "historyPrevious": "Nakaraan",
     "historyNext": "Susunod",
     "historyPageOf": "Pahina {page} ng {total}",
@@ -1535,7 +1515,6 @@
     "matchesFilterResultLoss": "Talo",
     "matchesFilterResultDraw": "Tabla",
     "tabStats": "Estadistika",
-    "statsTitle": "{player} - Estadistika",
     "statsIdentityColumn": "Agent",
     "statsColumnsButton": "Mga column",
     "statsModeAvg": "Average",
@@ -1593,10 +1572,6 @@
       "tradedDeaths": "Traded deaths"
     },
     "historyTitle": "{player} - Kasaysayan ng mga team",
-    "historyCurrent": "Mga kasalukuyang team",
-    "historyFormer": "Mga dating team",
-    "historyNoCurrent": "Walang kasalukuyang team.",
-    "historyNoFormer": "Walang naitalang dating team.",
     "historyPrevious": "Nakaraan",
     "historyNext": "Susunod",
     "historyPageOf": "Pahina {page} ng {total}",
@@ -1723,7 +1698,6 @@
   },
   "matchPage": {
     "statusLive": "Live",
-    "statusCompleted": "Tapos na",
     "statusUpcoming": "Paparating",
     "bestOf": "Best of {n}",
     "unknownDate": "Iaanunsyo pa ang petsa",
@@ -1736,11 +1710,7 @@
     "noMaps": "Wala pang naitalang mapa para sa laban na ito.",
     "notPlayedYet": "Hindi pa nilalaro",
     "notPlayed": "Hindi nilaro",
-    "noScoreboard": "Walang available na scoreboard.",
     "colAgent": "Agent",
-    "colKills": "K",
-    "colDeaths": "D",
-    "colAssists": "A",
     "colRating": "R",
     "colAcs": "ACS",
     "colAdr": "ADR",
@@ -1772,10 +1742,8 @@
     "allMaps": "Lahat ng Mapa",
     "vs": "vs",
     "mvp": "MVP",
-    "statsCaption": "Estadistika ng {team}",
     "noVeto": "Walang data ng veto",
     "roundHistory": "Kasaysayan ng round",
-    "unknownTournament": "Hindi kilalang torneo",
     "teamTbd": "TBD",
     "teamBye": "BYE",
     "discussion": "Talakayan",
@@ -1788,7 +1756,6 @@
     "duration": "Tagal",
     "forfeit": "Forfeit",
     "towers": "Towers",
-    "inhibitors": "Inhibitors",
     "dragons": "Dragons",
     "barons": "Barons",
     "heralds": "Rift Heralds",
@@ -1797,7 +1764,6 @@
     "ban": "Ban",
     "pick": "Pick",
     "unplacedPicks": "Mga pick na hindi pa nailalagay",
-    "colChampion": "Champion",
     "allGames": "Lahat ng laro",
     "draft": "Draft"
   },
@@ -1811,10 +1777,10 @@
       "body": "Donasyon sa asosasyon gamit ang platform na para sa mga asosasyon.",
       "fee": "Walang bayad"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "Minsanan o buwanang donasyon, walang obligasyon.",
-      "fee": "Walang bayad"
+      "fee": "2.90% + €0.35"
     }
   },
   "footer": {
@@ -1839,13 +1805,9 @@
     "legal": "Legal na paunawa",
     "terms": "Mga tuntunin ng paggamit",
     "privacy": "Privacy",
-    "data": "Data",
-    "transparency": "Transparency",
-    "finance": "Pananalapi",
-    "developers": "Mga Developer",
-    "contributeLiquipedia": "Liquipedia",
     "productOpenData": "OpenData",
-    "productDiscordBot": "Discord bot"
+    "productDiscordBot": "Discord bot",
+    "productResources": "Mga Resource"
   },
   "forum": {
     "overview": {
@@ -2053,12 +2015,12 @@
       "settings": "Configuration",
       "discordImages": "Mga larawan ng Discord bot",
       "rosterWatch": "Roster watch",
-      "teamRequests": "Mga request sa team"
+      "teamRequests": "Mga request sa team",
+      "resources": "Mga Resource"
     },
     "dashboard": {
       "title": "Dashboard",
       "subtitle": "Pangkalahatang-ideya ng platform.",
-      "users": "Mga User",
       "teams": "Mga Team",
       "tournaments": "Mga Torneo",
       "players": "Mga Manlalaro",
@@ -2157,9 +2119,7 @@
         }
       },
       "account": {
-        "heading": "Account",
-        "bio": "Bio",
-        "socials": "Mga social link"
+        "bio": "Bio"
       },
       "linkedPlayer": {
         "title": "Manlalaro",
@@ -2185,7 +2145,6 @@
         "title": "Mga Organisasyon",
         "empty": "Walang access sa organisasyon.",
         "owner": "May-ari",
-        "role": "Tungkulin",
         "noRole": "Walang tungkulin"
       },
       "messagesPanel": {
@@ -2525,14 +2484,11 @@
         },
         "cancel": "Kanselahin",
         "confirmTitle": "Kumpirmahin ang pagbura",
-        "rosterSince": "Mula {date}",
         "rosterOngoing": "{since} → ngayon",
         "rosterPeriod": "{since} → {until}",
         "rosterPast": "Dating miyembro",
-        "rosterInactiveSince": "Hindi aktibo mula {date}",
         "rosterInactiveSinceLabel": "Hindi aktibo mula",
         "rosterAddFromLabel": "Sumali noong",
-        "rosterAddUntilLabel": "Umalis noong",
         "rosterDelete": "Burahin",
         "rosterDeleteConfirm": "Permanenteng burahin si {handle} sa roster? Hindi na ito maibabalik.",
         "conflictTitle": "Isara ang iba pang team?",
@@ -2543,9 +2499,6 @@
         "rosterDeleteError": {
           "notFound": "Wala na ang entry ng roster na ito."
         },
-        "rosterMarkInactive": "Markahang hindi aktibo",
-        "rosterMarkActive": "Markahang aktibo",
-        "rosterRemove": "Alisin",
         "rosterEmpty": "Walang aktibong miyembro.",
         "rosterAddTitle": "Magdagdag ng miyembro",
         "rosterAddPersonLabel": "Tao",
@@ -2760,7 +2713,6 @@
         "linkedAccountNone": "Walang naka-link na account.",
         "linkedAccountUnlink": "I-unlink",
         "linkedAccountUnlinkConfirm": "I-unlink ang account na {username} sa manlalarong ito?",
-        "linkedAccountPickLabel": "Mag-link ng account",
         "linkedAccountPlaceholder": "Pumili…",
         "linkedAccountSearchPlaceholder": "Maghanap ng handle o email…",
         "linkedAccountNoResults": "Walang resulta.",
@@ -2782,16 +2734,11 @@
         "fieldLiquipedia": "Link sa Liquipedia",
         "fieldActive": "Aktibong manlalaro",
         "fieldTeam": "Kasalukuyang team",
-        "fieldTeamNone": "(Wala)",
         "save": "I-save",
         "saveSuccess": "Na-update ang profile.",
-        "historyRole": "{role} - {team}",
-        "historySince": "mula {date}",
-        "historyUntil": "hanggang {date}",
         "historyEmpty": "Walang kasaysayan.",
         "historyPastTitle": "Kasaysayan",
         "historyPast": "Dating team",
-        "historyInactiveSince": "Hindi aktibo mula {date}",
         "historyInactiveSinceLabel": "Hindi aktibo mula",
         "historyAddTitle": "Magdagdag ng team",
         "historyAddTeamLabel": "Team",
@@ -2800,7 +2747,6 @@
         "historyAddTeamNoResults": "Walang resulta.",
         "historyAddRole": "Tungkulin",
         "historyAddFromLabel": "Sumali noong",
-        "historyAddUntilLabel": "Umalis noong",
         "historyAddSubmit": "Idagdag",
         "historyDelete": "Burahin",
         "historyDeleteConfirm": "Permanenteng burahin ang panahong ito sa {team}? Hindi na ito maibabalik.",
@@ -3213,7 +3159,6 @@
       "msValue": "{value} ms",
       "chartHeading": "Mga request bawat araw",
       "chartEmpty": "Walang request sa nakalipas na 30 araw.",
-      "chartSummary": "{requests, plural, =0 {Walang request} one {1 request} other {# request}} at {errors, plural, =0 {walang error} one {1 error} other {# error}} sa nakalipas na 30 araw.",
       "endpointsHeading": "Mga Endpoint",
       "endpointsEmpty": "Walang request sa nakalipas na 30 araw.",
       "columnEndpoint": "Endpoint",
@@ -3356,7 +3301,6 @@
       "searchSubmit": "Maghanap",
       "heading": "Mga uri ng puntos",
       "columnName": "Pangalan",
-      "columnLabel": "Label",
       "columnStartDate": "Petsa ng simula",
       "columnEndDate": "Petsa ng pagtatapos",
       "columnStatus": "Katayuan",
@@ -3372,8 +3316,7 @@
       "editTitle": "I-edit ang uri ng puntos",
       "editDescription": "Maaaring itali ang isang torneo sa uri ng puntos na ito habang nasa loob ito ng panahon ng bisa.",
       "fieldName": "Pangalan",
-      "fieldNameHint": "Panloob na identifier, hal. \"Cash Cup Points\" (ginagamit muli sa mga taunang hanay ng parehong sistema ng puntos).",
-      "fieldLabel": "Label",
+      "fieldNameHint": "Pampublikong ipinapakita, hal. \"Cash Cup Points\" (ginagamit muli taon-taon para sa parehong sistema ng puntos).",
       "fieldStartDate": "Petsa ng simula",
       "fieldEndDate": "Petsa ng pagtatapos",
       "cancel": "Kanselahin",
@@ -3390,6 +3333,102 @@
         "beforeStart": "Dapat ay kapareho o pagkatapos ng petsa ng simula ang petsa ng pagtatapos.",
         "overlapping": "Sakop na ng isa pang uri ng puntos na may ganitong pangalan ang saklaw ng petsang ito.",
         "notFound": "Hindi nahanap ang uri ng puntos."
+      },
+      "logo": {
+        "sectionLogo": "Logo",
+        "logoNoneYet": "Wala pang logo.",
+        "logoHistoryEmpty": "Walang kasaysayan ng logo.",
+        "logoHistoryHidden": "Nakatago",
+        "logoUploadButton": "Mag-upload ng logo",
+        "logoUploadDialogTitle": "Mag-upload ng logo",
+        "logoUploadDialogDescription": "Iniimbak bilang WebP (buong laki + 200×200 thumbnail). Iwanang walang laman ang \"Hanggang\" para gawin itong kasalukuyang logo.",
+        "logoUploadFileLabel": "Larawan",
+        "logoUploadThemeLabel": "Tema",
+        "logoUploadThemeNone": "(Neutral na tema)",
+        "logoUploadThemeLight": "Maliwanag",
+        "logoUploadThemeDark": "Madilim",
+        "logoUploadFromLabel": "Mula",
+        "logoUploadUntilLabel": "Hanggang",
+        "logoUploadUntilHint": "Iwanang walang laman para sa kasalukuyang logo.",
+        "logoUploadCancel": "Kanselahin",
+        "logoUploadSubmit": "I-upload",
+        "logoUploadSubmitting": "Ina-upload…",
+        "logoUploadSuccess": "Na-upload ang logo.",
+        "logoEditButton": "I-edit",
+        "logoEditDialogTitle": "I-edit ang logo",
+        "logoEditDialogDescription": "Baguhin ang tema/mga petsa, o palitan ang larawan (opsyonal): nananatiling pareho ang URL.",
+        "logoEditFileLabel": "Palitan ang larawan (opsyonal)",
+        "logoEditSubmit": "I-save",
+        "logoEditSuccess": "Na-update ang logo.",
+        "logoDeleteButton": "Burahin",
+        "logoDeleteConfirm": "Permanenteng burahin ang logo na ito? Hindi na ito maibabalik.",
+        "logoDeleteSuccess": "Nabura na ang logo.",
+        "logoDeleteError": {
+          "notFound": "Wala na ang logo na ito."
+        },
+        "cancel": "Kanselahin",
+        "confirmTitle": "Kumpirmahin ang pagbura",
+        "error": {
+          "required": "Kinakailangan ang field na ito.",
+          "invalid": "Hindi wastong value.",
+          "invalidDate": "Hindi wastong petsa.",
+          "beforeStart": "Dapat ay pagkatapos ng petsa ng simula.",
+          "tooLarge": "Masyadong malaki ang larawan (hanggang 10 MB).",
+          "invalidImage": "Hindi wastong larawan ang file na ito.",
+          "processingFailed": "Hindi mapoproseso ang larawang ito. Subukan ang ibang file o i-export muli bilang PNG o JPEG.",
+          "storageFailed": "Hindi ma-save sa storage ang larawan. Subukan muli sa ilang sandali.",
+          "saveFailed": "Hindi ma-save ang logo. Subukan muli sa ilang sandali.",
+          "empty": "Pumili ng larawan.",
+          "notFound": "Wala na ang logo na ito."
+        }
+      },
+      "adjustmentsButton": "Mga adjustment",
+      "adjustments": {
+        "title": "Mano-manong puntos: {name}",
+        "description": "Magdagdag o magbawas ng puntos sa isang koponan. Ang kategorya ang column ng ranking kung saan lalabas ang mga puntos, at ipinapakita sa publiko ang dahilan.",
+        "columnTeam": "Koponan",
+        "columnCategory": "Kategorya",
+        "columnPoints": "Puntos",
+        "columnReason": "Dahilan",
+        "columnDate": "Petsa",
+        "loading": "Naglo-load…",
+        "empty": "Wala pang mano-manong puntos.",
+        "editButton": "I-edit",
+        "deleteButton": "Burahin",
+        "createTitle": "Magdagdag ng mano-manong puntos",
+        "editTitle": "I-edit ang mano-manong puntos",
+        "fieldTeam": "Koponan",
+        "fieldTeamPlaceholder": "Pumili ng koponan",
+        "fieldTeamSearchPlaceholder": "Maghanap ng koponan…",
+        "fieldTeamNoResults": "Walang nahanap na koponan.",
+        "fieldType": "Uri",
+        "typeAdd": "Dagdag",
+        "typeRemove": "Bawas",
+        "fieldPoints": "Puntos",
+        "fieldCategory": "Kategorya",
+        "fieldCategoryHint": "Malayang teksto. Ang mga puntos na may parehong kategorya ay pinagsasama sa iisang column ng pampublikong ranking.",
+        "fieldDate": "Petsa",
+        "fieldReason": "Dahilan",
+        "fieldReasonHint": "Ipinapakita sa publiko kapag itinutok ang cursor sa puntos o sa detalye ng koponan.",
+        "add": "Idagdag",
+        "save": "I-save",
+        "saving": "Sine-save…",
+        "cancelEdit": "Kanselahin ang pag-edit",
+        "close": "Isara",
+        "createSuccess": "Naidagdag ang mano-manong puntos.",
+        "updateSuccess": "Na-update ang mano-manong puntos.",
+        "deleteSuccess": "Nabura ang mano-manong puntos.",
+        "deleteConfirm": "Burahin ang mga mano-manong puntos na ito ng {team}?",
+        "error": {
+          "required": "Kinakailangan ang field na ito.",
+          "invalid": "Di-wastong petsa.",
+          "tooLong": "Masyadong mahaba.",
+          "notInteger": "Dapat ay buong numero.",
+          "zero": "Hindi maaaring zero.",
+          "tooLarge": "Masyadong malaki.",
+          "teamNotFound": "Hindi nahanap ang koponan.",
+          "notFound": "Hindi nahanap ang mano-manong puntos."
+        }
       }
     },
     "newsLanguages": {
@@ -3581,7 +3620,8 @@
         "oauthClients": "Mga OAuth client",
         "settings": "Configuration",
         "rosterWatch": "Roster watch",
-        "teamRequests": "Mga request sa team"
+        "teamRequests": "Mga request sa team",
+        "resources": "Mga Resource"
       },
       "permissionNames": {
         "admin_access": "I-access ang admin panel",
@@ -3635,7 +3675,9 @@
         "roster_watch_view": "Tingnan ang roster watch",
         "roster_watch_manage": "Suriin ang mga tweet ng roster watch at pamahalaan ang mga sinusundan na account",
         "team_requests_view": "Tingnan ang mga request sa team",
-        "team_requests_manage": "Ihanda at subaybayan ang mga request ng impormasyon na ipinapadala sa mga team"
+        "team_requests_manage": "Ihanda at subaybayan ang mga request ng impormasyon na ipinapadala sa mga team",
+        "resources_view": "Tingnan ang mga resource",
+        "resources_manage": "Pamahalaan ang mga resource"
       },
       "create": {
         "button": "Bagong tungkulin",
@@ -3767,6 +3809,7 @@
         "tooMany": "Masyadong maraming keyword (hanggang 20).",
         "invalid": "Hindi wastong value.",
         "beforeStart": "Dapat ay kapareho o pagkatapos ng petsa ng simula ang petsa ng pagtatapos.",
+        "requiredWithEndDate": "Magtakda ng petsa ng simula bago ang petsa ng pagtatapos.",
         "notFound": "Hindi nahanap ang torneo.",
         "hasPlayedMatches": "Hindi mabubura: may mga laban na ang torneong ito na nalaro na. Alisin muna ang mga stage/bracket nito."
       },
@@ -3806,6 +3849,9 @@
         "addSuccess": "Naidagdag ang entrant.",
         "updateSuccess": "Na-update ang entrant.",
         "removeSuccess": "Naalis ang entrant.",
+        "disqualifiedBadge": "Disqualified",
+        "disqualifiedHint": "Nakatago sa mga table, listahan ng koponan at pick'em ng torneo. Nananatili ang mga laban nito at binibilang para sa mga kalaban.",
+        "fieldDisqualified": "Disqualified sa torneo",
         "error": {
           "required": "Kinakailangan ang field na ito.",
           "tooLong": "Masyadong mahaba.",
@@ -3946,8 +3992,6 @@
         "assignEntrantsEmpty": "Walang entrant sa torneong ito.",
         "assignEntrantsInGroup": "Sa {name}",
         "assignEntrantsSuccess": "Na-update ang mga entrant.",
-        "startSwissButton": "Simulan ang round 1",
-        "startSwissSuccess": "Nabuo ang round 1.",
         "addMatchButton": "Magdagdag ng laban",
         "addMatchTitle": "Magdagdag ng laban sa {name}",
         "addMatchDescription": "Idinadagdag ang laban sa napiling round, kahit nagsimula na ang group. Maaaring manatiling TBD ang mga team at itakda sa huli mula sa pahina ng laban.",
@@ -4040,16 +4084,22 @@
           "options": {
             "points": "Puntos",
             "buchholz": "Buchholz",
+            "buchholz_median": "Median Buchholz",
             "map_diff": "Diperensya ng map",
             "game_diff": "Diperensya ng laro",
             "round_diff": "Diperensya ng round",
             "head_to_head": "Head to head",
+            "head_to_head_points": "Puntos sa head to head",
             "h2h_map_diff": "Agwat ng mapa sa harapang laban (2 koponan)",
             "h2h_game_diff": "Agwat ng laro sa harapang laban (2 koponan)",
             "h2h_round_diff": "Agwat ng round sa harapang laban (2 koponan)",
             "seed": "Seed"
           }
         },
+        "fieldSharedRanks": "Ang mga team na tabla pa rin ay magkapareho ng ranggo",
+        "fieldSharedRanksHint": "Ang mga team na hindi mapaghiwalay ng tiebreakers ay pareho ng ranggo sa table (1, 2, 2, 4). Nakalista pa rin sila ayon sa seed, at iyon pa rin ang sinusunod ng qualification rules at pick'em.",
+        "fieldByeWeight": "Bigat ng bye sa Buchholz",
+        "fieldByeWeightHint": "Ang halaga ng isang bye, o ng panalo laban sa na-disqualify na team, sa score ng isang team bilang kalaban sa Buchholz at Median-Buchholz, mula 0 hanggang 1 (1 = buong panalo, 0.5 = kalahating panalo). Sa table, buong panalo pa rin ito.",
         "pointsConfig": {
           "title": "Puntos",
           "hint": "Bawat match, map at round na naipanalo o natalo ay nagbibigay ng puntos sa team. Binibilang lang ang mga round sa mga map na may naitalang score. Kapag naka-on, inaayos ng puntos ang mga team bago ang rekord ng laban at mga tiebreaker.",
@@ -4068,7 +4118,9 @@
         "fieldMatchScope": "Naglalaro rin ang mga team laban sa mga team ng ibang group (bilangin ang mga laban ng ibang group na may ganitong setting)",
         "fieldMatchScopeHint": "Ang mga team lang na naka-pin sa group na ito ang ililista, at mabibilang ang mga natapos nilang laban sa bawat group ng stage na ito na may ganitong setting din. Hindi binibilang ang mga laban sa mga group na wala nito. I-pin ang mga team pagkatapos mag-save. Para lang sa round robin.",
         "matchScopeNoTeams": "Wala pang naka-pin na team sa group na ito, kaya walang laman ang table nito. Mag-assign muna ng mga team dito.",
-        "matchScopeSwitchWarning": "Kapag lumipat sa stage scope, ang mga naka-pin na team lang ang ililista. Ang mga team na naglaro sa group na ito pero hindi naka-pin ay mawawala sa table nito hanggang i-pin mo sila."
+        "matchScopeSwitchWarning": "Kapag lumipat sa stage scope, ang mga naka-pin na team lang ang ililista. Ang mga team na naglaro sa group na ito pero hindi naka-pin ay mawawala sa table nito hanggang i-pin mo sila.",
+        "fieldMatchWinPoints": "Puntos bawat panalo sa laban",
+        "fieldMatchWinPointsHint": "Puntos na nakukuha ng koponan sa bawat laban na napanalunan sa stage na ito, binibilang sa uri ng puntos ng torneo. Maglagay ng 0 kung wala."
       },
       "bracketPage": {
         "title": "Pamamahala ng bracket",
@@ -4094,6 +4146,7 @@
         "sourceMatchLoser": "Natalo sa {label} ({container}, {stage})",
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Uusad sa {container} ({stage}, {tournament})",
+        "destinationTournament": "Aabante sa {tournament}",
         "destinationPlacement": "Placement {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Pumili ng grupo o resulta ng laban",
@@ -4376,7 +4429,6 @@
         "publicPageButton": "Tingnan ang pampublikong pahina",
         "backToMatch": "← {entrantA} vs {entrantB}",
         "vetoNavButton": "Veto",
-        "mapsNavButton": "Mga Mapa",
         "roundLabel": "Round {round}",
         "vsLabel": "VS",
         "infoHeading": "Impormasyon",
@@ -4414,19 +4466,13 @@
           "entrantNotFound": "Hindi nahanap ang entrant.",
           "entrantNotInGroup": "Hindi nakatalaga sa group na ito ang team na ito."
         },
-        "resultHeading": "Resulta",
-        "finalScore": "Pinal na iskor: {scoreA} - {scoreB}",
-        "wasForfeit": "panalo sa pamamagitan ng forfeit",
         "resultNeedsBothEntrants": "Dapat nakatakda ang parehong team bago makapag-ulat ng resulta.",
         "fieldScoreA": "Iskor ng Team A",
         "fieldScoreB": "Iskor ng Team B",
-        "scoreForfeitHint": "-1 = panalo sa pamamagitan ng forfeit para sa kabilang team (walang hiwalay na checkbox).",
+        "scoreForfeitHint": "-1 = panalo sa pamamagitan ng forfeit para sa kabilang team (walang hiwalay na checkbox). -1 sa magkabilang panig = double forfeit, talo ang dalawang team (mga laban sa grupo lang).",
         "fieldWinner": "Nanalo",
         "entrantALabel": "Team A",
         "entrantBLabel": "Team B",
-        "fieldIsForfeit": "Panalo sa pamamagitan ng forfeit",
-        "resultSubmitButton": "I-save ang resulta",
-        "resultSaveSuccess": "Na-save ang resulta.",
         "resultError": {
           "required": "Kinakailangan ang field na ito.",
           "invalid": "Hindi wastong value.",
@@ -4436,7 +4482,9 @@
           "mustBeAMatchParticipant": "Ang nanalo ay dapat isa sa dalawang team sa laban na ito.",
           "mustBeANonNegativeInteger": "Dapat hindi negatibong integer ang iskor.",
           "mustDetermineAWinner": "Hindi maaaring tabla ang iskor, dapat may nanalo ang isang laban.",
-          "bothCannotForfeit": "Hindi maaaring mag-forfeit ang dalawang team nang sabay."
+          "bothCannotForfeit": "Sa laban sa grupo lang puwedeng mag-forfeit ang dalawang team nang sabay.",
+          "byeNeedsForfeitScore": "Para sa BYE, dapat -1 ang score ng walang lamang panig.",
+          "doubleForfeitHasNextMatch": "Ipinapadala ng laban na ito ang nanalo o natalo sa ibang laban, kaya hindi puwedeng mag-forfeit ang dalawang team."
         },
         "wikicode": {
           "title": "Mag-import mula sa wikicode",
@@ -4532,8 +4580,6 @@
           "columnTeam": "Team",
           "columnMap": "Mapa",
           "columnType": "Uri",
-          "columnSide": "Panig",
-          "columnSidePickedBy": "Panig na pinili ni",
           "mapLabel": "Mapa",
           "teamNone": "Wala",
           "mapNone": "Wala",
@@ -5365,7 +5411,9 @@
           "fetch": "Hindi mabasa ang Leaguepedia. Subukan muli mamaya."
         }
       },
-      "leaguepediaButton": "Leaguepedia"
+      "leaguepediaButton": "Leaguepedia",
+      "fieldPointTypeSearch": "Maghanap ng uri ng puntos",
+      "fieldPointTypeNoResults": "Walang nahanap na uri ng puntos"
     },
     "reports": {
       "title": "Mga Ulat",
@@ -6278,6 +6326,68 @@
         "emailInvalid": "Hindi valid ang email address.",
         "discordInvalid": "The Discord contact must be a Discord user ID or an invite link."
       }
+    },
+    "resources": {
+      "title": "Mga Resource",
+      "subtitle": "Mga kategorya at link ng pampublikong pahina ng mga resource.",
+      "createCategory": "Bagong kategorya",
+      "editCategory": "I-edit ang kategorya",
+      "createLink": "Bagong link",
+      "editLink": "I-edit ang link",
+      "editButton": "I-edit",
+      "deleteButton": "Burahin",
+      "deleteSuccess": "Nabura na.",
+      "deleteCategoryConfirm": "Burahin ang kategoryang \"{name}\" at lahat ng link nito?",
+      "deleteLinkConfirm": "Burahin ang link na \"{name}\"?",
+      "empty": "Wala pang kategorya.",
+      "emptyCategory": "Walang link sa kategoryang ito.",
+      "languages": "{count}/{total} wika",
+      "dialogDescription": "Awtomatikong isinasalin ang ibang wika pagkatapos i-save.",
+      "fieldTitleEn": "Pamagat (Ingles)",
+      "fieldDescriptionEn": "Paglalarawan (Ingles)",
+      "fieldCategory": "Kategorya",
+      "fieldUrl": "Link",
+      "fieldImageUrl": "URL ng larawan",
+      "fieldUpload": "Mag-upload ng larawan",
+      "fieldOrder": "Pagkakasunod",
+      "uploadButton": "I-upload",
+      "uploadSuccess": "Na-upload ang larawan.",
+      "save": "I-save",
+      "saving": "Sine-save...",
+      "cancel": "Kanselahin",
+      "saveSuccess": "Na-save na.",
+      "error": {
+        "required": "Kinakailangan ang field na ito.",
+        "tooLong": "Masyadong mahaba.",
+        "invalid": "Hindi wastong halaga.",
+        "notFound": "Hindi nahanap.",
+        "tooLarge": "Masyadong malaki ang larawan.",
+        "invalidImage": "Hindi mabasa ang larawan.",
+        "braces": "Dapat magkapares ang braces sa paligid ng pangalan."
+      },
+      "fieldIcon": "Icon",
+      "iconHint": "Larawan o icon ang ipinapakita ng link, ang pagpili ng isa ay nag-aalis sa isa pa.",
+      "iconGroupSocial": "Mga social network",
+      "iconGroupStandard": "Mga karaniwang icon",
+      "icon": {
+        "website": "Website",
+        "link": "Link",
+        "book": "Rulebook",
+        "file": "Dokumento",
+        "form": "Form",
+        "calendar": "Kalendaryo",
+        "trophy": "Tropeo",
+        "users": "Komunidad",
+        "shield": "Koponan",
+        "gamepad": "Laro",
+        "video": "Video",
+        "megaphone": "Anunsyo",
+        "chat": "Chat",
+        "mail": "Email",
+        "info": "Impormasyon",
+        "help": "Tulong"
+      },
+      "keepHint": "Ilagay ang pangalan sa loob ng braces para hindi isalin, halimbawa {example}. Laging pinananatili: {names}."
     }
   },
   "dashboard": {
@@ -6850,7 +6960,6 @@
     "news": {
       "title": "Balita",
       "subtitle": "Mga artikulong nailathala sa ilalim ng organisasyong ito.",
-      "authorSubtitle": "Ang iyong mga artikulo, nailathala nang indibidwal.",
       "readOnlyHint": "Wala kang pahintulot na pamahalaan ang mga artikulo ng organisasyong ito.",
       "empty": "Wala pang artikulo.",
       "noResults": "Walang artikulong tumutugma sa mga filter na ito.",
@@ -6945,7 +7054,6 @@
       "editor": {
         "createTitle": "Bagong artikulo",
         "editTitle": "I-edit ang artikulo",
-        "sectionContent": "Content",
         "sectionCover": "Cover na larawan",
         "sectionRelations": "Mga kaugnay na item",
         "sectionStatus": "Katayuan",
@@ -7032,6 +7140,7 @@
     },
     "author": {
       "title": "Profile ng may akda",
+      "subtitle": "Pumili ng larawan para sa iyong author profile.",
       "fieldName": "Ipinapakitang pangalan",
       "fieldSlug": "Slug",
       "fieldBio": "Bio",
@@ -7403,8 +7512,6 @@
         "presetNone": "Mensaheng teksto, walang larawan",
         "presetChoose": "Template",
         "presetSaved": "Na-save ang template",
-        "presetLabel": "Panimulang disenyo",
-        "presetHint": "Piliin ang impormasyong ipapakita ng larawan. Mae-edit pa rin ang lahat pagkatapos.",
         "preset": {
           "score": "Score lang",
           "maps": "Score at mga mapa",
@@ -7413,11 +7520,6 @@
           "full": "Kumpleto"
         },
         "footer": "Footer",
-        "footerHint": "Nagdaragdag ng GC Stats band na may link ng match sa ilalim ng larawan.",
-        "footerSaved": "Na-update ang footer",
-        "toggle": "Gumamit ng larawan para sa uri ng alertong ito",
-        "enabled": "Naka-enable ang alertong larawan",
-        "disabled": "Balik sa text message",
         "addBackground": "Magdagdag ng background",
         "changeBackground": "Palitan ang background",
         "removeBackground": "Alisin ang background",
@@ -7726,7 +7828,6 @@
     "clear": "Alisin",
     "title": "Maghanap",
     "placeholder": "Maghanap ng mga team, manlalaro, torneo, organisasyon…",
-    "submit": "Maghanap",
     "resultsFor": "Mga resulta para sa \"{query}\"",
     "resultsCount": "{count, plural, one {# resulta} other {# resulta}}",
     "filterAll": "Lahat",
@@ -7780,8 +7881,7 @@
       "previewNotice": "Preview: hindi pa nailalathala ang artikulong ito. Ang mga taong may kakayahang pamahalaan ito lamang ang makakakita sa pahinang ito."
     },
     "author": {
-      "noArticles": "Wala pang artikulo.",
-      "articlesByUser": "Mga artikulo ni {name}"
+      "noArticles": "Wala pang artikulo."
     }
   },
   "matchesPage": {
@@ -7893,7 +7993,6 @@
       "current": "Kasalukuyan",
       "history": "Kasaysayan",
       "none": "Wala",
-      "choose": "Pumili ng larawan…",
       "remove": "Alisin",
       "undoRemove": "I-undo",
       "addNew": "Magdagdag ng bagong logo",
@@ -7940,10 +8039,6 @@
         "ruleFace": "Malinaw na nakikita at nasa gitna ang mukha.",
         "rulePose": "Propesyonal na pose.",
         "ruleJersey": "Nakasuot ng opisyal na jersey kung maaari.",
-        "technicalTitle": "Mga kinakailangan sa larawan",
-        "ruleFormat": "Format: JPG, PNG o WebP.",
-        "ruleWeight": "Pinakamataas na bigat: {max} MB.",
-        "ruleSize": "Pinakamababang laki: {min} px sa pinakamaikling gilid, pinakamainam ang parisukat na larawan.",
         "confirm": "Gamitin ang larawang ito"
       }
     },
@@ -8008,7 +8103,6 @@
       "title": "Iyong account",
       "checkbox": "Ako ito: i-link ang aking account sa {name}",
       "hint": "Titiyakin ng staff na talagang iyo ang profile na ito bago ito i-link sa iyong account.",
-      "replaces": "Kasalukuyang naka-link ang iyong account sa {previous}: papalitan ang link na iyon kapag naaprubahan.",
       "state": {
         "linkedToYou": "Naka-link na ang profile na ito sa iyong account.",
         "linkedToOther": "Naka-link na ang profile na ito sa ibang account. Makipag-ugnayan sa staff kung sa tingin mo ay pagkakamali ito.",
@@ -8088,9 +8182,6 @@
     "statusFinished": "Tapos na",
     "containerTypeBracket": "Bracket",
     "containerTypeGroup": "Group",
-    "containerStatusPending": "Nakabinbin",
-    "containerStatusActive": "Isinasagawa",
-    "containerStatusCompleted": "Tapos na",
     "matchCount": "{count, plural, one {# laban} other {# laban}}",
     "recentMatches": "Mga kamakailang laban",
     "seeAll": "Tingnan lahat →",
@@ -8250,7 +8341,8 @@
     "mapsPickRatesShowLess": "Magpakita ng kaunti",
     "factOrganizer": "Organizer",
     "vs": "vs",
-    "standingsGames": "Mga laro"
+    "standingsGames": "Mga laro",
+    "points": "Puntos"
   },
   "pickemPage": {
     "heading": "Pick'em",
@@ -8388,8 +8480,6 @@
     "configure": "I-configure",
     "close": "Isara",
     "noPreview": "Wala pang available na preview",
-    "heatmapCanvasLabel": "Heatmap ng posisyon sa {map}",
-    "previewTitle": "Preview ng heatmap",
     "available": {
       "headToHead": {
         "name": "Face to Face",
@@ -8930,5 +9020,20 @@
     "lol": "League of Legends",
     "notPublicBadge": "Hindi pa pampubliko",
     "previewBanner": "Hindi pa pampubliko ang {game}. Admin lang ang nakakakita ng page na ito."
+  },
+  "pointsPage": {
+    "eyebrow": "Puntos",
+    "empty": "Wala pang koponang nakakuha ng puntos.",
+    "colRank": "Ranggo",
+    "colTeam": "Koponan",
+    "colTotal": "Kabuuan",
+    "breakdownOpen": "Tingnan ang detalye ng puntos ng {team}",
+    "breakdownPlacement": "Pinal na resulta",
+    "breakdownMatchWins": "Mga panalo sa laban: {count} × {points}"
+  },
+  "resourcesPage": {
+    "title": "Mga Resource",
+    "subtitle": "Mga kapaki-pakinabang na link ng {game} Game Changers scene: mga Discord server, rulebook at iba pa.",
+    "empty": "Wala pang resource."
   }
 }

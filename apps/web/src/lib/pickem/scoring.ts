@@ -89,7 +89,12 @@ export function scoreStandingPick(predictedRank: number, actualRank: number | nu
   return predictedRank === actualRank ? config.standingRankPoints : 0;
 }
 
-/** Points for one Swiss/round robin match pick, right winner only. */
-export function scoreGroupMatchPick(predictedWinnerId: number, actualWinnerId: number | null, config: PhaseScoringConfig): number {
-  return actualWinnerId !== null && actualWinnerId === predictedWinnerId ? config.groupMatchPoints : 0;
+/** Whether a group match pick is right: the right winner, or any pick on a double forfeit (both teams lost, so neither pick can be wrong). */
+export function isCorrectGroupMatchPick(predictedWinnerId: number, actualWinnerId: number | null, doubleForfeit = false): boolean {
+  return doubleForfeit || (actualWinnerId !== null && actualWinnerId === predictedWinnerId);
+}
+
+/** Points for one Swiss/round robin match pick: the right winner, or either team on a double forfeit. */
+export function scoreGroupMatchPick(predictedWinnerId: number, actualWinnerId: number | null, config: PhaseScoringConfig, doubleForfeit = false): number {
+  return isCorrectGroupMatchPick(predictedWinnerId, actualWinnerId, doubleForfeit) ? config.groupMatchPoints : 0;
 }

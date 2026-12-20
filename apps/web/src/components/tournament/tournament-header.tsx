@@ -8,17 +8,20 @@
 
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { slugify } from "@/lib/entity-id";
 import { GOLD, tint } from "@/lib/theme-colors";
 import { REGIONS, normalizeRegion } from "@/lib/tournament-regions";
 import { defaultTournamentLogo } from "@/lib/default-logos";
 import { getPublicTournamentStageLinks, type TournamentHeaderInfo } from "@/lib/tournament-bracket-data";
 import { OrgBadge } from "@/components/organization/org-badge";
 import { LiquipediaLinkPill } from "@/components/tournament/liquipedia-link-pill";
+import { PointsLinkPill } from "@/components/tournament/points-link-pill";
 import { DiscordIcon, TwitchIcon, XIcon, InstagramIcon, YoutubeIcon, TiktokIcon, WebsiteIcon, SOCIAL_BRAND_COLORS } from "@/components/icons/brand-icons";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 import { HeaderUtilityBar } from "@/components/site/header-utility-bar";
 import { AdminPanelLink } from "@/components/site/admin-panel-link";
 import { ShareMenuButton } from "@/components/site/share-menu-button";
+import { formatTournamentDates } from "@/lib/tournament-dates";
 import { isViewerAdmin } from "@/lib/rbac";
 import { EntityTabBar } from "@/components/site/entity-tab-bar";
 import { gameHasMaps, gameHasSeriesGames, gameHasStats, type GameSlug } from "@gc-stats/db/game";
@@ -32,18 +35,6 @@ const SOCIAL_ICONS: Record<string, (props: { className?: string }) => React.Reac
   tiktok: TiktokIcon,
   discord: DiscordIcon,
 };
-
-// tournaments.start_date/end_date are calendar dates, not instants (no time
-// component) — <FormattedDate> is timezone-aware and would risk shifting
-// the displayed day, same reasoning already applied to finance-ledger.tsx
-// and point-types-panel.tsx. Format directly, no `timeZone` option.
-function formatCalendarDate(locale: string, value: string): string {
-  return new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(`${value.slice(0, 10)}T00:00:00`));
-}
 
 function CalendarIcon({ className }: { className?: string }) {
   return (
@@ -87,8 +78,9 @@ export async function TournamentHeader({
   basePath: string;
   activeTab: (typeof TABS)[number];
 }) {
-  const [t, tNav, tShare, locale, isAdmin, stageLinks] = await Promise.all([
+  const [t, tDates, tNav, tShare, locale, isAdmin, stageLinks] = await Promise.all([
     getTranslations("tournamentPage"),
+    getTranslations("tournamentDates"),
     getTranslations("nav"),
     getTranslations("share"),
     getLocale(),
@@ -126,7 +118,10 @@ export async function TournamentHeader({
       key: "dates",
       icon: CalendarIcon,
       label: t("factDates"),
-      value: `${formatCalendarDate(locale, tournament.startDate)} → ${formatCalendarDate(locale, tournament.endDate)}`,
+      value: formatTournamentDates(locale, tournament.startDate, tournament.endDate, {
+        unknownLabel: tDates("unknown"),
+        dayFormat: { day: "numeric", month: "short", year: "numeric" },
+      }),
     },
   ];
   if (tournament.location)
@@ -245,9 +240,12 @@ export async function TournamentHeader({
 
             {tournament.description && <p className="max-w-[680px] text-[16px] leading-relaxed text-neutral-400">{tournament.description}</p>}
 
-            {(tournament.liquipediaLink || stageLinks.length > 0 || socialLinks.length > 0) && (
+            {(tournament.liquipediaLink || tournament.pointType || stageLinks.length > 0 || socialLinks.length > 0) && (
               <div className="flex flex-wrap gap-2 pb-1 pt-1">
                 {tournament.liquipediaLink && <LiquipediaLinkPill href={tournament.liquipediaLink} label={t("liquipedia")} />}
+                {tournament.pointType && (
+                  <PointsLinkPill href={`/points/${tournament.pointType.id}/${slugify(tournament.pointType.name)}`} label={t("points")} />
+                )}
                 {stageLinks.map((s) => (
                   <LiquipediaLinkPill key={s.name} href={s.liquipediaLink} label={s.name} />
                 ))}

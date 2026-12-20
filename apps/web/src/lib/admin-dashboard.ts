@@ -22,7 +22,7 @@ export type DashboardTournamentRow = {
   id: number;
   name: string;
   region: string | null;
-  startDate: string;
+  startDate: string | null;
   active: boolean;
 };
 

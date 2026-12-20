@@ -1,5 +1,5 @@
 {
-  "id": "78a854c1-327a-4539-a480-075357703891",
+  "id": "499f13d2-a1ab-4ab0-8032-373b5451214f",
   "prevId": "48052ed4-ee5e-480e-8ebe-f0df3b4e8200",
   "version": "7",
   "dialect": "postgresql",
@@ -831,9 +831,10 @@
         },
         "pronouns": {
           "name": "pronouns",
-          "type": "text",
+          "type": "smallint",
           "primaryKey": false,
-          "notNull": false
+          "notNull": false,
+          "default": 2
         },
         "bio": {
           "name": "bio",
@@ -2347,6 +2348,13 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
+        },
+        "disqualified": {
+          "name": "disqualified",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
         },
         "created_at": {
           "name": "created_at",
@@ -8065,6 +8073,13 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
+        },
+        "disqualified": {
+          "name": "disqualified",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
         },
         "created_at": {
           "name": "created_at",

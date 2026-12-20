@@ -52,8 +52,8 @@ export type AdminTournamentRow = {
   logoUrl: string | null;
   region: string | null;
   category: string | null;
-  startDate: string;
-  endDate: string;
+  startDate: string | null;
+  endDate: string | null;
   status: string;
   active: boolean;
   isGhost: boolean;
@@ -180,7 +180,7 @@ export const getAdminTournament = cache(async (game: GameSlug, id: number): Prom
   };
 });
 
-export async function listPointTypeOptions(game: GameSlug): Promise<{ id: number; name: string; label: string }[]> {
+export async function listPointTypeOptions(game: GameSlug): Promise<{ id: number; name: string }[]> {
   const { pointTypes } = gameTables(game);
-  return db.select({ id: pointTypes.id, name: pointTypes.name, label: pointTypes.label }).from(pointTypes).orderBy(asc(pointTypes.name));
+  return db.select({ id: pointTypes.id, name: pointTypes.name }).from(pointTypes).orderBy(asc(pointTypes.name));
 }

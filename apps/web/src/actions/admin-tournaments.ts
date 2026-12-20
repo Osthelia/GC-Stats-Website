@@ -106,13 +106,12 @@ async function validateTournament(game: GameSlug, input: TournamentInput): Promi
   if (!name) fieldErrors.name = "required";
   else if (name.length > 255) fieldErrors.name = "tooLong";
 
-  if (!input.startDate) fieldErrors.startDate = "required";
-  else if (!isValidDate(input.startDate)) fieldErrors.startDate = "invalid";
+  // Both dates empty means the dates are unknown. A start date alone is fine, an end date alone is not.
+  if (input.startDate && !isValidDate(input.startDate)) fieldErrors.startDate = "invalid";
+  if (input.endDate && !isValidDate(input.endDate)) fieldErrors.endDate = "invalid";
+  if (input.endDate && !input.startDate && !fieldErrors.endDate) fieldErrors.startDate = "requiredWithEndDate";
 
-  if (!input.endDate) fieldErrors.endDate = "required";
-  else if (!isValidDate(input.endDate)) fieldErrors.endDate = "invalid";
-
-  if (!fieldErrors.startDate && !fieldErrors.endDate && input.endDate < input.startDate) {
+  if (input.startDate && input.endDate && !fieldErrors.startDate && !fieldErrors.endDate && input.endDate < input.startDate) {
     fieldErrors.endDate = "beforeStart";
   }
 
@@ -169,8 +168,8 @@ function coreColumns(input: TournamentInput) {
     name: input.name.trim(),
     region: input.region.trim() || null,
     category: input.category.trim() || null,
-    startDate: input.startDate,
-    endDate: input.endDate,
+    startDate: input.startDate || null,
+    endDate: input.endDate || null,
     status: input.status,
     active: input.active,
     isOfficial: input.isOfficial,

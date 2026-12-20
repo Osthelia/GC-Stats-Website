@@ -26,7 +26,7 @@ export function QualificationSourceLabel({
   const t = useTranslations("qualificationSource");
 
   if (source.type === "invite") return <>{t("invite")}</>;
-  if (source.type === "points") return <>{source.pointTypeLabel ? t("points", { label: source.pointTypeLabel }) : t("pointsUnknown")}</>;
+  if (source.type === "points") return <>{source.pointTypeName ? t("points", { label: source.pointTypeName }) : t("pointsUnknown")}</>;
   if (!source.tournamentId || !source.tournamentName) return <>{t("tournament")}</>;
 
   const href = `/tournaments/${source.tournamentId}/${slugify(source.tournamentName)}`;
