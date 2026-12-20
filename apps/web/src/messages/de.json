@@ -784,7 +784,7 @@
     "intro": "Diese Richtlinie informiert Sie darüber, wie wir Daten auf dieser Website verarbeiten, mit besonderem Augenmerk auf Transparenz und den Schutz der Privatsphäre.",
     "analytics": {
       "title": "Navigation und Statistiken",
-      "text": "Wir messen die Besucherzahlen der Website ausschließlich anhand unserer Serverprotokolle, ohne Tracker in Ihrem Browser, ohne Tracking-Cookies und ohne Fingerprinting. Um den Datenverkehr zu verfolgen und die Website vor Bots und Missbrauch zu schützen, protokollieren unsere Server jede Anfrage (IP-Adresse, aufgerufene Seite, Browser, Datum) 14 Tage lang, zusammen mit dem Land und dem Netzbetreiber, die aus der IP-Adresse abgeleitet werden. Die aus diesen Protokollen gewonnenen Gesamtzahlen (Anfragen je Website und Land) enthalten keine IP-Adresse. Wenn Sie ein Konto haben, wird die IP-Adresse jeder Anmeldung außerdem 90 Tage lang im Sicherheitsprotokoll Ihres Kontos gespeichert."
+      "text": "Wir messen die Besucherzahlen der Website ausschließlich auf unseren Servern, ohne Tracker in Ihrem Browser und ohne Tracking-Cookies. Um Besuche zu zählen, verwandeln unsere Server IP-Adresse und Browser in einen verschlüsselten Fingerabdruck, der sich täglich ändert und nach 3 Tagen gelöscht wird. Nur Gesamtzahlen werden gespeichert und an Osthelia übermittelt, wobei Menschen und Bots getrennt gezählt werden. Um den Datenverkehr zu verfolgen und die Website vor Bots und Missbrauch zu schützen, protokollieren unsere Server jede Anfrage (IP-Adresse, aufgerufene Seite, Browser, Datum) 14 Tage lang, zusammen mit dem Land und dem Netzbetreiber, die aus der IP-Adresse abgeleitet werden. Die aus diesen Protokollen gewonnenen Gesamtzahlen (Anfragen je Website und Land) enthalten keine IP-Adresse. Wenn Sie ein Konto haben, wird die IP-Adresse jeder Anmeldung außerdem 90 Tage lang im Sicherheitsprotokoll Ihres Kontos gespeichert."
     },
     "publicData": {
       "title": "Öffentliche Daten",
@@ -1781,7 +1781,19 @@
     "pick": "Pick",
     "unplacedPicks": "Picks noch nicht zugeordnet",
     "allGames": "Alle Spiele",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Livedaten",
+      "source": "Quelle: GRID",
+      "delayed": "Daten verzögert",
+      "loading": "Livedaten werden geladen",
+      "unavailable": "Live-Daten sind derzeit nicht verfügbar",
+      "notStarted": "Das erste Spiel hat noch nicht begonnen",
+      "game": "Spiel {n}",
+      "kills": "Kills",
+      "deaths": "Tode",
+      "assists": "Assists"
+    }
   },
   "donate": {
     "button": "Spenden",
@@ -3906,6 +3918,7 @@
           "tournamentNotFound": "Turnier nicht gefunden.",
           "entrantNotFound": "Teilnehmer nicht gefunden.",
           "createForbidden": "Du kannst keine Spieler:innen erstellen, wähle eine vorhandene Person.",
+          "createTeamForbidden": "Du kannst keine Teams erstellen, wähle ein vorhandenes Team.",
           "accountHeld": "Dieser Account gehört bereits zu einer Person, wähle diese aus.",
           "textRequired": "Füge zuerst einen Text ein.",
           "textTooLong": "Der Text ist zu lang.",
@@ -5340,6 +5353,22 @@
           "trinket": "Schmuckstück",
           "empty": "Leer",
           "search": "Suchen…"
+        },
+        "liveData": {
+          "heading": "Livedaten (GRID)",
+          "fieldSeriesId": "GRID Serien ID",
+          "hint": "Der Livedaten Bereich erscheint auf der Matchseite, solange das Match läuft.",
+          "notConfigured": "Der GRID API Schlüssel ist auf diesem Server nicht konfiguriert, es werden keine Livedaten abgerufen.",
+          "save": "Speichern",
+          "unlink": "Trennen",
+          "saved": "GRID Serie verknüpft",
+          "unlinked": "GRID Serie getrennt",
+          "error": {
+            "required": "Gib eine GRID Serien ID ein.",
+            "invalid": "Die Serien ID darf nur Ziffern enthalten.",
+            "alreadyLinked": "Diese Serie ist bereits mit einem anderen Match verknüpft.",
+            "matchNotFound": "Dieses Match existiert nicht mehr."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",

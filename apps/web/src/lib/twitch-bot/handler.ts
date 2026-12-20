@@ -9,7 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit, isRateLimitSpent } from "@/lib/rate-limit";
 import { sendChatMessage, getBotUserId } from "./api";
 import { getChannel, listCustomCommands } from "./channels";
 import { buildBuiltinReply, buildCustomReply, getChannelTeam } from "./replies";
@@ -46,6 +46,13 @@ export async function handleChatMessage(event: ChatMessageEvent): Promise<void> 
   const custom = builtin ? null : (await listCustomCommands(broadcasterId)).find((c) => c.isEnabled && c.name === typed);
   if (!builtin && !custom) return;
 
+  // Checked before anything is built, so a spammed command costs no query for its reply.
+  const cooldown = channel.cooldownSeconds * 1000;
+  const commandKey = `twitch-bot:command:${broadcasterId}:${typed}`;
+  const channelKey = `twitch-bot:channel:${broadcasterId}`;
+  if (cooldown > 0 && (await isRateLimitSpent(commandKey, cooldown, 1))) return;
+  if (await isRateLimitSpent(channelKey, CHANNEL_WINDOW_MS, CHANNEL_MAX_REPLIES)) return;
+
   // Only commands are deduplicated, so ordinary chat never writes to the database.
   if (!(await checkRateLimit(`twitch-bot:event:${event.message_id}`, DEDUPE_WINDOW_MS, 1))) return;
 
@@ -58,8 +65,7 @@ export async function handleChatMessage(event: ChatMessageEvent): Promise<void> 
   if (!message) return;
 
   // Taken once the reply is ready, so a failed build does not spend the cooldown.
-  const cooldown = channel.cooldownSeconds * 1000;
-  if (cooldown > 0 && !(await checkRateLimit(`twitch-bot:command:${broadcasterId}:${typed}`, cooldown, 1))) return;
-  if (!(await checkRateLimit(`twitch-bot:channel:${broadcasterId}`, CHANNEL_WINDOW_MS, CHANNEL_MAX_REPLIES))) return;
+  if (cooldown > 0 && !(await checkRateLimit(commandKey, cooldown, 1))) return;
+  if (!(await checkRateLimit(channelKey, CHANNEL_WINDOW_MS, CHANNEL_MAX_REPLIES))) return;
   await sendChatMessage(broadcasterId, message, event.message_id);
 }

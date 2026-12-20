@@ -784,7 +784,7 @@
     "intro": "Esta política explica como tratamos os dados neste site, com foco em transparência e respeito à privacidade.",
     "analytics": {
       "title": "Navegação e Estatísticas",
-      "text": "Medimos a audiência do site apenas a partir dos registros dos nossos servidores, sem rastreador no seu navegador, sem cookie de rastreamento e sem impressão digital (fingerprinting). Para acompanhar o tráfego e proteger o site contra bots e abusos, nossos servidores registram cada requisição (endereço IP, página solicitada, navegador, data) por 14 dias, junto com o país e a operadora de rede deduzidos do endereço IP. Os números globais obtidos desses registros (quantidade de requisições por site e por país) não contêm nenhum endereço IP. Se você tiver uma conta, o endereço IP de cada login também é mantido por 90 dias no registro de segurança da sua conta."
+      "text": "Medimos a audiência do site apenas a partir dos nossos servidores, sem rastreador no seu navegador e sem cookie de rastreamento. Para contar as visitas, nossos servidores transformam o endereço IP e o navegador em uma impressão criptografada que muda todos os dias e é apagada após 3 dias. Apenas os totais são mantidos e enviados à Osthelia, com pessoas e bots contados separadamente. Para acompanhar o tráfego e proteger o site contra bots e abusos, nossos servidores registram cada requisição (endereço IP, página solicitada, navegador, data) por 14 dias, junto com o país e a operadora de rede deduzidos do endereço IP. Os números globais obtidos desses registros (quantidade de requisições por site e por país) não contêm nenhum endereço IP. Se você tiver uma conta, o endereço IP de cada login também é mantido por 90 dias no registro de segurança da sua conta."
     },
     "publicData": {
       "title": "Dados Públicos",
@@ -1781,7 +1781,19 @@
     "pick": "Pick",
     "unplacedPicks": "Picks não posicionados",
     "allGames": "Todas as partidas",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Dados ao vivo",
+      "source": "Fonte: GRID",
+      "delayed": "Dados atrasados",
+      "loading": "Carregando dados ao vivo",
+      "unavailable": "Os dados em direto não estão disponíveis de momento",
+      "notStarted": "A primeira partida ainda não começou",
+      "game": "Partida {n}",
+      "kills": "Abates",
+      "deaths": "Mortes",
+      "assists": "Assistências"
+    }
   },
   "donate": {
     "button": "Fazer uma doação",
@@ -3906,6 +3918,7 @@
           "tournamentNotFound": "Torneio não encontrado.",
           "entrantNotFound": "Participante não encontrado.",
           "createForbidden": "Você não pode criar jogadoras, escolha uma existente.",
+          "createTeamForbidden": "Você não pode criar equipes, escolha uma existente.",
           "accountHeld": "Esta conta já pertence a uma jogadora, escolha essa jogadora.",
           "textRequired": "Cole um texto primeiro.",
           "textTooLong": "O texto é longo demais.",
@@ -5340,6 +5353,22 @@
           "trinket": "Berloque",
           "empty": "Vazio",
           "search": "Procurar…"
+        },
+        "liveData": {
+          "heading": "Dados ao vivo (GRID)",
+          "fieldSeriesId": "ID da série GRID",
+          "hint": "O painel de dados ao vivo aparece na página do confronto enquanto ele está em andamento.",
+          "notConfigured": "A chave de API da GRID não está configurada neste servidor, nenhum dado ao vivo será obtido.",
+          "save": "Salvar",
+          "unlink": "Desvincular",
+          "saved": "Série GRID vinculada",
+          "unlinked": "Série GRID desvinculada",
+          "error": {
+            "required": "Informe um ID de série GRID.",
+            "invalid": "O ID da série deve conter apenas números.",
+            "alreadyLinked": "Esta série já está vinculada a outro confronto.",
+            "matchNotFound": "Este confronto não existe mais."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",

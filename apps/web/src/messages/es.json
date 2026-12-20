@@ -784,7 +784,7 @@
     "intro": "Esta política te informa sobre cómo tratamos los datos en este sitio, con especial atención a la transparencia y al respeto de la privacidad.",
     "analytics": {
       "title": "Navegación y estadísticas",
-      "text": "Medimos la audiencia del sitio únicamente a partir de los registros de nuestros servidores, sin rastreador en su navegador, sin cookies de seguimiento ni huella digital (fingerprinting). Para seguir el tráfico y proteger el sitio contra bots y abusos, nuestros servidores registran cada solicitud (dirección IP, página solicitada, navegador, fecha) durante 14 días, junto con el país y el operador de red deducidos de la dirección IP. Las cifras globales obtenidas de estos registros (número de solicitudes por sitio y por país) no contienen ninguna dirección IP. Si tiene una cuenta, la dirección IP de cada inicio de sesión también se guarda durante 90 días en el registro de seguridad de su cuenta."
+      "text": "Medimos la audiencia del sitio únicamente desde nuestros servidores, sin rastreador en su navegador ni cookies de seguimiento. Para contar las visitas, nuestros servidores convierten la dirección IP y el navegador en una huella cifrada que cambia cada día y se borra a los 3 días. Solo se conservan los totales, que se envían a Osthelia, separando a las personas de los bots. Para seguir el tráfico y proteger el sitio contra bots y abusos, nuestros servidores registran cada solicitud (dirección IP, página solicitada, navegador, fecha) durante 14 días, junto con el país y el operador de red deducidos de la dirección IP. Las cifras globales obtenidas de estos registros (número de solicitudes por sitio y por país) no contienen ninguna dirección IP. Si tiene una cuenta, la dirección IP de cada inicio de sesión también se guarda durante 90 días en el registro de seguridad de su cuenta."
     },
     "publicData": {
       "title": "Datos públicos",
@@ -1782,7 +1782,19 @@
     "pick": "Pick",
     "unplacedPicks": "Picks sin colocar",
     "allGames": "Todas las partidas",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Datos en directo",
+      "source": "Fuente: GRID",
+      "delayed": "Datos con retraso",
+      "loading": "Cargando datos en directo",
+      "unavailable": "Los datos en directo no están disponibles por ahora",
+      "notStarted": "La primera partida aún no ha empezado",
+      "game": "Partida {n}",
+      "kills": "Bajas",
+      "deaths": "Muertes",
+      "assists": "Asistencias"
+    }
   },
   "donate": {
     "button": "Donar",
@@ -3907,6 +3919,7 @@
           "tournamentNotFound": "Torneo no encontrado.",
           "entrantNotFound": "Participante no encontrado.",
           "createForbidden": "No puedes crear jugadores, elige uno existente.",
+          "createTeamForbidden": "No puedes crear equipos, elige uno existente.",
           "accountHeld": "Esta cuenta ya pertenece a un jugador, elígelo.",
           "textRequired": "Primero pega un texto.",
           "textTooLong": "El texto es demasiado largo.",
@@ -5347,6 +5360,22 @@
           "trinket": "Abalorio",
           "empty": "Vacío",
           "search": "Buscar…"
+        },
+        "liveData": {
+          "heading": "Datos en directo (GRID)",
+          "fieldSeriesId": "ID de serie de GRID",
+          "hint": "El panel de datos en directo aparece en la página del partido mientras está en curso.",
+          "notConfigured": "La clave de API de GRID no está configurada en este servidor, no se obtendrán datos en directo.",
+          "save": "Guardar",
+          "unlink": "Desvincular",
+          "saved": "Serie de GRID vinculada",
+          "unlinked": "Serie de GRID desvinculada",
+          "error": {
+            "required": "Introduce un ID de serie de GRID.",
+            "invalid": "El ID de serie solo puede contener cifras.",
+            "alreadyLinked": "Esta serie ya está vinculada a otro partido.",
+            "matchNotFound": "Este partido ya no existe."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",

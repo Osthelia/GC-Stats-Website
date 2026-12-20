@@ -780,7 +780,7 @@
     "intro": "本政策向您說明我們如何處理本站的資料，重點在於透明度與對隱私的尊重。",
     "analytics": {
       "title": "訪問與統計資料",
-      "text": "我們僅根據伺服器日誌統計網站流量，不在您的瀏覽器中使用追蹤器、追蹤 Cookie 或裝置指紋辨識。為了掌握流量並保護網站免受機器人與濫用行為侵害，我們的伺服器會記錄每個請求（IP 位址、請求的頁面、瀏覽器、日期），以及由 IP 位址推斷的國家與網路業者，保存 14 天。由這些日誌得出的彙總數據（依網站與國家統計的請求數）不含任何 IP 位址。如果您有帳戶，每次登入的 IP 位址也會在帳戶安全日誌中保存 90 天。"
+      "text": "我們僅在自己的伺服器上統計網站流量，不在您的瀏覽器中使用追蹤器或追蹤 Cookie。為了統計造訪次數，伺服器會將 IP 位址與瀏覽器轉換為每天更換的加密指紋，並在 3 天後刪除。我們只保留總數並傳送給 Osthelia，真人與機器人分開統計。為了掌握流量並保護網站免受機器人與濫用行為侵害，我們的伺服器會記錄每個請求（IP 位址、請求的頁面、瀏覽器、日期），以及由 IP 位址推斷的國家與網路業者，保存 14 天。由這些日誌得出的彙總數據（依網站與國家統計的請求數）不含任何 IP 位址。如果您有帳戶，每次登入的 IP 位址也會在帳戶安全日誌中保存 90 天。"
     },
     "publicData": {
       "title": "公開資料",
@@ -1770,7 +1770,19 @@
     "pick": "選用",
     "unplacedPicks": "尚未安排位置的選用",
     "allGames": "所有對局",
-    "draft": "禁選"
+    "draft": "禁選",
+    "liveData": {
+      "title": "即時數據",
+      "source": "來源：GRID",
+      "delayed": "數據延遲",
+      "loading": "正在載入即時數據",
+      "unavailable": "即時資料暫時無法使用",
+      "notStarted": "第一局尚未開始",
+      "game": "第 {n} 局",
+      "kills": "擊殺",
+      "deaths": "死亡",
+      "assists": "助攻"
+    }
   },
   "donate": {
     "button": "捐款",
@@ -3895,6 +3907,7 @@
           "tournamentNotFound": "未找到該賽事。",
           "entrantNotFound": "未找到該參賽方。",
           "createForbidden": "你無權建立選手，請選擇現有選手。",
+          "createTeamForbidden": "你無權建立戰隊，請選擇現有戰隊。",
           "accountHeld": "該帳號已屬於某位選手，請選擇該選手。",
           "textRequired": "請先貼上文字。",
           "textTooLong": "文字過長。",
@@ -5333,6 +5346,22 @@
           "trinket": "飾品",
           "empty": "無",
           "search": "搜尋…"
+        },
+        "liveData": {
+          "heading": "即時數據 (GRID)",
+          "fieldSeriesId": "GRID 系列賽 ID",
+          "hint": "比賽進行期間，比賽頁面會顯示即時數據面板。",
+          "notConfigured": "此伺服器未設定 GRID API 金鑰，不會取得即時數據。",
+          "save": "儲存",
+          "unlink": "取消連結",
+          "saved": "已連結 GRID 系列賽",
+          "unlinked": "已取消連結 GRID 系列賽",
+          "error": {
+            "required": "請輸入 GRID 系列賽 ID。",
+            "invalid": "系列賽 ID 只能包含數字。",
+            "alreadyLinked": "此系列賽已連結到另一場比賽。",
+            "matchNotFound": "此比賽已不存在。"
+          }
         }
       },
       "liquipediaButton": "Liquipedia",

@@ -784,7 +784,7 @@
     "intro": "Chính sách này cho bạn biết cách chúng tôi xử lý dữ liệu trên trang web này, với trọng tâm là sự minh bạch và tôn trọng quyền riêng tư.",
     "analytics": {
       "title": "Điều hướng & thống kê",
-      "text": "Chúng tôi chỉ đo lượng truy cập trang web từ nhật ký máy chủ, không có trình theo dõi trong trình duyệt của bạn, không có cookie theo dõi và không lấy dấu vân tay thiết bị. Để theo dõi lưu lượng và bảo vệ trang web khỏi bot cùng hành vi lạm dụng, máy chủ của chúng tôi ghi lại mọi yêu cầu (địa chỉ IP, trang được yêu cầu, trình duyệt, ngày) trong 14 ngày, kèm quốc gia và nhà mạng suy ra từ địa chỉ IP. Các số liệu tổng hợp từ nhật ký này (số yêu cầu theo trang web và quốc gia) không chứa địa chỉ IP nào. Nếu bạn có tài khoản, địa chỉ IP của mỗi lần đăng nhập cũng được lưu 90 ngày trong nhật ký bảo mật của tài khoản."
+      "text": "Chúng tôi chỉ đo lượng truy cập trang web từ máy chủ của mình, không có trình theo dõi trong trình duyệt và không có cookie theo dõi. Để đếm lượt truy cập, máy chủ chuyển địa chỉ IP và trình duyệt thành một dấu vân tay được mã hóa, thay đổi mỗi ngày và bị xóa sau 3 ngày. Chỉ số tổng được lưu và gửi đến Osthelia, người và bot được đếm riêng. Để theo dõi lưu lượng và bảo vệ trang web khỏi bot cùng hành vi lạm dụng, máy chủ của chúng tôi ghi lại mọi yêu cầu (địa chỉ IP, trang được yêu cầu, trình duyệt, ngày) trong 14 ngày, kèm quốc gia và nhà mạng suy ra từ địa chỉ IP. Các số liệu tổng hợp từ nhật ký này (số yêu cầu theo trang web và quốc gia) không chứa địa chỉ IP nào. Nếu bạn có tài khoản, địa chỉ IP của mỗi lần đăng nhập cũng được lưu 90 ngày trong nhật ký bảo mật của tài khoản."
     },
     "publicData": {
       "title": "Dữ liệu công khai",
@@ -1778,7 +1778,19 @@
     "pick": "Chọn",
     "unplacedPicks": "Lượt chọn chưa được xếp vị trí",
     "allGames": "Tất cả các ván",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Dữ liệu trực tiếp",
+      "source": "Nguồn: GRID",
+      "delayed": "Dữ liệu bị trễ",
+      "loading": "Đang tải dữ liệu trực tiếp",
+      "unavailable": "Dữ liệu trực tiếp hiện không khả dụng",
+      "notStarted": "Ván đầu tiên chưa bắt đầu",
+      "game": "Ván {n}",
+      "kills": "Hạ gục",
+      "deaths": "Số lần chết",
+      "assists": "Hỗ trợ"
+    }
   },
   "donate": {
     "button": "Quyên góp",
@@ -3903,6 +3915,7 @@
           "tournamentNotFound": "Không tìm thấy giải đấu.",
           "entrantNotFound": "Không tìm thấy đội tham gia.",
           "createForbidden": "Bạn không thể tạo tuyển thủ, hãy chọn một người có sẵn.",
+          "createTeamForbidden": "Bạn không thể tạo đội, hãy chọn một đội có sẵn.",
           "accountHeld": "Tài khoản này đã thuộc về một tuyển thủ, hãy chọn người đó.",
           "textRequired": "Hãy dán văn bản trước.",
           "textTooLong": "Văn bản quá dài.",
@@ -5341,6 +5354,22 @@
           "trinket": "Phụ kiện",
           "empty": "Trống",
           "search": "Tìm…"
+        },
+        "liveData": {
+          "heading": "Dữ liệu trực tiếp (GRID)",
+          "fieldSeriesId": "ID chuỗi trận GRID",
+          "hint": "Bảng dữ liệu trực tiếp hiển thị trên trang trận đấu khi trận đang diễn ra.",
+          "notConfigured": "Khóa API GRID chưa được cấu hình trên máy chủ này, sẽ không lấy được dữ liệu trực tiếp.",
+          "save": "Lưu",
+          "unlink": "Hủy liên kết",
+          "saved": "Đã liên kết chuỗi trận GRID",
+          "unlinked": "Đã hủy liên kết chuỗi trận GRID",
+          "error": {
+            "required": "Nhập ID chuỗi trận GRID.",
+            "invalid": "ID chuỗi trận chỉ được chứa chữ số.",
+            "alreadyLinked": "Chuỗi trận này đã được liên kết với trận khác.",
+            "matchNotFound": "Trận đấu này không còn tồn tại."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",

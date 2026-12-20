@@ -784,7 +784,7 @@
     "intro": "This policy informs you about how we handle data on this site, with a focus on transparency and respect for privacy.",
     "analytics": {
       "title": "Navigation & Statistics",
-      "text": "We measure the site's audience from our server logs only, with no tracker in your browser, no tracking cookie and no fingerprinting. To follow traffic and protect the site against bots and abuse, our servers log every request (IP address, requested page, browser, date) for 14 days, together with the country and network operator deduced from the IP address. The overall figures drawn from these logs (number of requests per site and per country) contain no IP address. If you have an account, the IP address of each login is also kept for 90 days in your account's security log."
+      "text": "We measure the site's audience from our servers only, with no tracker in your browser and no tracking cookie. To count visits, our servers turn the IP address and browser into an encrypted fingerprint that changes every day and is erased after 3 days. Only totals are kept and sent to Osthelia, with people and bots counted apart. To follow traffic and protect the site against bots and abuse, our servers log every request (IP address, requested page, browser, date) for 14 days, together with the country and network operator deduced from the IP address. The overall figures drawn from these logs (number of requests per site and per country) contain no IP address. If you have an account, the IP address of each login is also kept for 90 days in your account's security log."
     },
     "publicData": {
       "title": "Public Data",
@@ -1778,7 +1778,19 @@
     "pick": "Pick",
     "unplacedPicks": "Picks not placed yet",
     "allGames": "All games",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Live data",
+      "source": "Source: GRID",
+      "delayed": "Data delayed",
+      "loading": "Loading live data",
+      "unavailable": "Live data is unavailable for now",
+      "notStarted": "The first game has not started yet",
+      "game": "Game {n}",
+      "kills": "Kills",
+      "deaths": "Deaths",
+      "assists": "Assists"
+    }
   },
   "donate": {
     "button": "Donate",
@@ -3903,6 +3915,7 @@
           "tournamentNotFound": "Tournament not found.",
           "entrantNotFound": "Entrant not found.",
           "createForbidden": "You can't create players, pick an existing one.",
+          "createTeamForbidden": "You can't create teams, pick an existing one.",
           "accountHeld": "This account already belongs to a player, pick them.",
           "textRequired": "Paste some text first.",
           "textTooLong": "The text is too long.",
@@ -5343,6 +5356,22 @@
           "trinket": "Trinket",
           "empty": "Empty",
           "search": "Search…"
+        },
+        "liveData": {
+          "heading": "Live data (GRID)",
+          "fieldSeriesId": "GRID series ID",
+          "hint": "The live data panel shows on the match page while the match is live.",
+          "notConfigured": "The GRID API key is not configured on this server, no live data will be fetched.",
+          "save": "Save",
+          "unlink": "Unlink",
+          "saved": "GRID series linked",
+          "unlinked": "GRID series unlinked",
+          "error": {
+            "required": "Enter a GRID series ID.",
+            "invalid": "The series ID must contain digits only.",
+            "alreadyLinked": "This series is already linked to another match.",
+            "matchNotFound": "This match no longer exists."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",

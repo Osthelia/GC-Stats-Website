@@ -14,18 +14,22 @@
  */
 
 import createMiddleware from "next-intl/middleware";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { DEFAULT_GAME, isGameSlug } from "@gc-stats/db/game";
 import { routing } from "./i18n/routing";
 import { isLegacyEntityPath, withGame } from "./lib/game-href";
 import { fallbackPublicGame, isGamePublic } from "./lib/public-games";
+import { recordVisit } from "./lib/visit-count";
 
 const GAME_COOKIE = "gcs-game";
 const GAME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 const intlMiddleware = createMiddleware(routing);
 
-export default function proxy(request: NextRequest) {
+export default function proxy(request: NextRequest, event: NextFetchEvent) {
+  // Runs after the response, a visit never slows a page down.
+  if (request.method === "GET") event.waitUntil(recordVisit(request.headers));
+
   const { pathname, search } = request.nextUrl;
   const parts = pathname.split("/").filter(Boolean);
   const locale = parts[0] && (routing.locales as readonly string[]).includes(parts[0]) ? parts[0] : null;

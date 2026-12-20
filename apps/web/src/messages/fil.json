@@ -784,7 +784,7 @@
     "intro": "Ipinapaliwanag ng patakarang ito kung paano namin hinahawakan ang data sa site na ito, na may pokus sa transparency at paggalang sa privacy.",
     "analytics": {
       "title": "Nabigasyon at Estadistika",
-      "text": "Sinusukat namin ang dami ng bumibisita sa site mula lamang sa mga log ng aming server, walang tracker sa iyong browser, walang tracking cookie, at walang fingerprinting. Para masubaybayan ang traffic at maprotektahan ang site laban sa mga bot at pang-aabuso, itinatala ng aming mga server ang bawat request (IP address, hiniling na pahina, browser, petsa) sa loob ng 14 na araw, kasama ang bansa at network operator na hinuha mula sa IP address. Walang IP address ang mga kabuuang bilang na kinukuha mula sa mga log na ito (bilang ng request bawat site at bawat bansa). Kung mayroon kang account, itinatago rin nang 90 araw ang IP address ng bawat pag-login sa security log ng iyong account."
+      "text": "Sinusukat namin ang dami ng bumibisita sa site mula lamang sa aming mga server, walang tracker sa iyong browser at walang tracking cookie. Para mabilang ang mga bisita, ginagawa ng aming mga server ang IP address at browser na isang naka-encrypt na fingerprint na nagbabago araw-araw at binubura pagkalipas ng 3 araw. Mga kabuuang bilang lamang ang itinatago at ipinapadala sa Osthelia, magkahiwalay ang tao at bot. Para masubaybayan ang traffic at maprotektahan ang site laban sa mga bot at pang-aabuso, itinatala ng aming mga server ang bawat request (IP address, hiniling na pahina, browser, petsa) sa loob ng 14 na araw, kasama ang bansa at network operator na hinuha mula sa IP address. Walang IP address ang mga kabuuang bilang na kinukuha mula sa mga log na ito (bilang ng request bawat site at bawat bansa). Kung mayroon kang account, itinatago rin nang 90 araw ang IP address ng bawat pag-login sa security log ng iyong account."
     },
     "publicData": {
       "title": "Pampublikong Data",
@@ -1782,7 +1782,19 @@
     "pick": "Pick",
     "unplacedPicks": "Mga pick na hindi pa nailalagay",
     "allGames": "Lahat ng laro",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Live na datos",
+      "source": "Pinagmulan: GRID",
+      "delayed": "Naantala ang datos",
+      "loading": "Nilo-load ang live na datos",
+      "unavailable": "Hindi available ang live data sa ngayon",
+      "notStarted": "Hindi pa nagsisimula ang unang laro",
+      "game": "Laro {n}",
+      "kills": "Mga kill",
+      "deaths": "Mga kamatayan",
+      "assists": "Mga assist"
+    }
   },
   "donate": {
     "button": "Mag-donate",
@@ -3907,6 +3919,7 @@
           "tournamentNotFound": "Hindi nahanap ang tournament.",
           "entrantNotFound": "Hindi nahanap ang entrant.",
           "createForbidden": "Hindi ka maaaring gumawa ng player, pumili ng umiiral na.",
+          "createTeamForbidden": "Hindi ka maaaring gumawa ng team, pumili ng umiiral na.",
           "accountHeld": "Pag-aari na ng isang player ang account na ito, piliin siya.",
           "textRequired": "Mag-paste muna ng text.",
           "textTooLong": "Masyadong mahaba ang text.",
@@ -5345,6 +5358,22 @@
           "trinket": "Trinket",
           "empty": "Wala",
           "search": "Maghanap…"
+        },
+        "liveData": {
+          "heading": "Live na datos (GRID)",
+          "fieldSeriesId": "GRID series ID",
+          "hint": "Lumalabas ang panel ng live na datos sa pahina ng laban habang nagaganap ito.",
+          "notConfigured": "Hindi naka-configure ang GRID API key sa server na ito, walang kukuning live na datos.",
+          "save": "I-save",
+          "unlink": "I-unlink",
+          "saved": "Na-link ang GRID series",
+          "unlinked": "Na-unlink ang GRID series",
+          "error": {
+            "required": "Maglagay ng GRID series ID.",
+            "invalid": "Mga numero lang ang dapat laman ng series ID.",
+            "alreadyLinked": "Naka-link na ang series na ito sa ibang laban.",
+            "matchNotFound": "Wala na ang laban na ito."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",

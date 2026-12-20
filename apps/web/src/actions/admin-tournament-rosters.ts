@@ -100,6 +100,7 @@ export type RosterError =
   | "teamExists"
   | "tournamentNotFound"
   | "createForbidden"
+  | "createTeamForbidden"
   | "accountHeld";
 
 /** Errors are keyed `block.{i}`, `block.{i}.team` or `block.{i}.member.{j}.{role|person|handle|twitter}`. */
@@ -168,14 +169,18 @@ async function isAccountHeld(game: GameSlug, member: RosterMemberInput): Promise
   return false;
 }
 
-/** Two new members sharing an account or an X handle are one person, created once. */
-function newPersonKey(member: RosterMemberInput): string | null {
+/**
+ * Two new members sharing an account or an X handle are one person, created once. Without
+ * either, the same handle in the same team block is one person too.
+ */
+function newPersonKey(member: RosterMemberInput, blockIndex: number): string {
   const account = member.accounts.live ?? member.accounts.esports;
   if (account) return `account:${account}`;
-  return member.twitter ? `x:${member.twitter.toLowerCase()}` : null;
+  if (member.twitter) return `x:${member.twitter.toLowerCase()}`;
+  return `name:${blockIndex}:${member.handle.trim().toLowerCase()}`;
 }
 
-async function validateBlocks(game: GameSlug, tournamentId: number, blocks: RosterBlockInput[], canCreatePeople: boolean) {
+async function validateBlocks(game: GameSlug, tournamentId: number, blocks: RosterBlockInput[], canCreatePeople: boolean, canCreateTeams: boolean) {
   const { entrants, teams } = gameTables(game);
   const errors: Record<string, RosterError> = {};
   const roles: readonly string[] = entrantRolesFor(game);
@@ -215,7 +220,8 @@ async function validateBlocks(game: GameSlug, tournamentId: number, blocks: Rost
       }
     } else {
       const name = block.newTeamName.trim();
-      if (!name) errors[`block.${i}.team`] = "required";
+      if (!canCreateTeams) errors[`block.${i}.team`] = "createTeamForbidden";
+      else if (!name) errors[`block.${i}.team`] = "required";
       else if (name.length > 255) errors[`block.${i}.team`] = "tooLong";
       else if (teamNameKey(name) && takenNames.has(teamNameKey(name))) errors[`block.${i}.team`] = "teamExists";
       else target = `new:${teamNameKey(name) || name}`;
@@ -245,7 +251,7 @@ async function validateBlocks(game: GameSlug, tournamentId: number, blocks: Rost
         else if (puuids.length && (await isAccountHeld(game, member))) errors[`${path}.person`] = "accountHeld";
       }
 
-      const identity = member.personId !== null ? `id:${member.personId}` : (newPersonKey(member) ?? `name:${member.handle.trim().toLowerCase()}`);
+      const identity = member.personId !== null ? `id:${member.personId}` : newPersonKey(member, i);
       if (seen.has(`${identity}:${member.role}`)) errors[`${path}.person`] = "duplicate";
       seen.add(`${identity}:${member.role}`);
     }
@@ -266,16 +272,17 @@ export async function saveTournamentRosters(game: GameSlug, tournamentId: number
   if (Object.keys(shapeErrors).length > 0) return { ok: false, errors: shapeErrors };
 
   const canCreatePeople = hasAccess(access, PERMISSIONS.playersCreate);
-  const { errors, entrantById, entrantByTeam, teamById } = await validateBlocks(game, tournamentId, blocks, canCreatePeople);
+  const canCreateTeams = hasAccess(access, PERMISSIONS.teamsCreate);
+  const { errors, entrantById, entrantByTeam, teamById } = await validateBlocks(game, tournamentId, blocks, canCreatePeople, canCreateTeams);
   if (Object.keys(errors).length > 0) return { ok: false, errors };
 
   let players = 0;
   await db.transaction(async (tx) => {
     const created = new Map<string, number>();
 
-    async function createMember(member: RosterMemberInput): Promise<number> {
-      const key = newPersonKey(member);
-      const already = key ? created.get(key) : undefined;
+    async function createMember(member: RosterMemberInput, blockIndex: number): Promise<number> {
+      const key = newPersonKey(member, blockIndex);
+      const already = created.get(key);
       if (already !== undefined) return already;
 
       const handle = member.handle.trim();
@@ -304,11 +311,11 @@ export async function saveTournamentRosters(game: GameSlug, tournamentId: number
         },
         tx,
       );
-      if (key) created.set(key, personId);
+      created.set(key, personId);
       return personId;
     }
 
-    for (const block of blocks) {
+    for (const [blockIndex, block] of blocks.entries()) {
       let entrant = block.entrantId !== null ? entrantById.get(block.entrantId) : block.teamId !== null ? entrantByTeam.get(block.teamId) : undefined;
 
       if (!entrant) {
@@ -358,7 +365,7 @@ export async function saveTournamentRosters(game: GameSlug, tournamentId: number
         for (const member of block.members) {
           rows.push({
             entrantId: entrant.id,
-            personId: member.personId ?? (await createMember(member)),
+            personId: member.personId ?? (await createMember(member, blockIndex)),
             role: member.role,
             isStarter: isStarterRole(member.role),
           });

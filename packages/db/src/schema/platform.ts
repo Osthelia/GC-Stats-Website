@@ -106,6 +106,18 @@ export const pageViews = pgTable(
   (t) => [primaryKey({ columns: [t.uri, t.viewedAt] }), index("page_views_viewed_at_idx").on(t.viewedAt)],
 );
 
+// One row per visitor and day, only kept until the day is counted (see lib/visit-count.ts).
+export const visitHashes = pgTable(
+  "visit_hashes",
+  {
+    day: date("day").notNull(),
+    // Keyed hash of the day, address and browser, neither can be read back.
+    hash: text("hash").notNull(),
+    bot: boolean("bot").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.hash] })],
+);
+
 // Site wide settings edited from /admin/settings, one JSON document per key.
 export const siteConfig = pgTable("site_config", {
   key: text("key").primaryKey(),

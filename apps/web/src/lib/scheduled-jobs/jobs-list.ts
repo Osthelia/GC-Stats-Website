@@ -30,6 +30,7 @@ import { refreshEsportsAccounts } from "./jobs/refresh-esports-accounts";
 import { autoFetchMaps } from "./jobs/auto-fetch-maps";
 import { rebuildExplorerFacts, refreshExplorerFacts } from "./jobs/refresh-explorer-facts";
 import { isNoopSummary } from "./for-each-game";
+import { sendVisitCounts } from "./jobs/send-visit-counts";
 import { startCronCheckIn } from "./cron-monitor";
 import * as Sentry from "@sentry/nextjs";
 export type ScheduledJob = { name: string; cron: string; run: () => Promise<string> };
@@ -48,6 +49,7 @@ export const jobs: ScheduledJob[] = [
   { name: "flush-change-request-discord-notices", cron: "* * * * *", run: flushChangeRequestDiscordNotices },
   { name: "deactivate-inactive-entities", cron: "10 0 1 * *", run: deactivateInactiveEntities },
   { name: "prune-opendata-logs", cron: "0 0 * * *", run: pruneOpenDataLogs },
+  { name: "send-visit-counts", cron: "0 0 * * *", run: () => sendVisitCounts() },
   { name: "dispatch-webhooks", cron: "* * * * *", run: dispatchWebhooks },
   { name: "prune-webhook-logs", cron: "0 0 * * *", run: pruneWebhookLogs },
   { name: "dispatch-discord-bot", cron: "* * * * *", run: dispatchDiscordBot },

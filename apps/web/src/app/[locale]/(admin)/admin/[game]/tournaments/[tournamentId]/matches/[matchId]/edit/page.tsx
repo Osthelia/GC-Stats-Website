@@ -19,6 +19,9 @@ import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { MatchForm } from "@/components/admin/match-details-panel";
 import { MatchWikicodeImport } from "@/components/admin/match-wikicode-import";
 import { gameFromParams } from "@/lib/game";
+import { MatchLiveDataCard } from "@/components/admin/match-live-data-card";
+import { isGridConfigured } from "@/lib/grid/client";
+import { getMatchGridSeriesId } from "@/lib/grid/live-data";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; matchId: string; game: string }> }): Promise<Metadata> {
   const game = await gameFromParams(params);
@@ -46,6 +49,7 @@ export default async function AdminMatchEditPage({ params }: { params: Promise<{
   ]);
   if (!match || match.tournamentId !== tournId) notFound();
   const canManage = hasAccess(access, PERMISSIONS.tournamentsManage);
+  const gridSeriesId = await getMatchGridSeriesId(game, id);
 
   const entrantAName = entrants.find((e) => e.id === match.entrantAId)?.displayName ?? t("entrantNone");
   const entrantBName = entrants.find((e) => e.id === match.entrantBId)?.displayName ?? t("entrantNone");
@@ -62,8 +66,9 @@ export default async function AdminMatchEditPage({ params }: { params: Promise<{
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start">
-        <div className="lg:col-span-2">
+        <div className="flex flex-col gap-6 lg:col-span-2">
           <MatchForm key={`${match.status}:${match.scoreA}:${match.scoreB}`} match={match} entrants={entrants} canManage={canManage} />
+          <MatchLiveDataCard key={gridSeriesId} matchId={id} seriesId={gridSeriesId} configured={isGridConfigured()} canManage={canManage} />
         </div>
         <MatchWikicodeImport tournamentId={tournId} matchId={id} canManage={canManage} />
       </div>

@@ -235,6 +235,8 @@ export async function deleteAccount(currentPassword: string): Promise<ActionResu
     return { ok: false, error: "reauthRequired" };
   }
 
+  // Before the delete: the channel rows cascade away with the ids needed to unsubscribe.
+  await disconnectUserChannels(userId);
   await db.delete(users).where(eq(users.id, userId));
   await logAccountActivity({ userId, event: "deleted", description: "Account deleted by its owner", properties: { section: "account" } });
   return { ok: true };

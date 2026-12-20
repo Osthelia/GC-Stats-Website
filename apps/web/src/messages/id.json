@@ -784,7 +784,7 @@
     "intro": "Kebijakan ini menjelaskan bagaimana kami menangani data di situs ini, dengan fokus pada transparansi dan penghormatan terhadap privasi.",
     "analytics": {
       "title": "Navigasi dan Statistik",
-      "text": "Kami mengukur jumlah pengunjung situs hanya dari log server kami, tanpa pelacak di browser Anda, tanpa cookie pelacakan, dan tanpa fingerprinting. Untuk memantau lalu lintas serta melindungi situs dari bot dan penyalahgunaan, server kami mencatat setiap permintaan (alamat IP, halaman yang diminta, browser, tanggal) selama 14 hari, beserta negara dan operator jaringan yang disimpulkan dari alamat IP. Angka keseluruhan dari log tersebut (jumlah permintaan per situs dan per negara) tidak memuat alamat IP. Jika Anda memiliki akun, alamat IP setiap login juga disimpan selama 90 hari di log keamanan akun Anda."
+      "text": "Kami mengukur jumlah pengunjung situs hanya dari server kami, tanpa pelacak di browser Anda dan tanpa cookie pelacakan. Untuk menghitung kunjungan, server kami mengubah alamat IP dan browser menjadi sidik terenkripsi yang berganti setiap hari dan dihapus setelah 3 hari. Hanya jumlah total yang disimpan dan dikirim ke Osthelia, dengan orang dan bot dihitung terpisah. Untuk memantau lalu lintas serta melindungi situs dari bot dan penyalahgunaan, server kami mencatat setiap permintaan (alamat IP, halaman yang diminta, browser, tanggal) selama 14 hari, beserta negara dan operator jaringan yang disimpulkan dari alamat IP. Angka keseluruhan dari log tersebut (jumlah permintaan per situs dan per negara) tidak memuat alamat IP. Jika Anda memiliki akun, alamat IP setiap login juga disimpan selama 90 hari di log keamanan akun Anda."
     },
     "publicData": {
       "title": "Data Publik",
@@ -1785,7 +1785,19 @@
     "pick": "Pick",
     "unplacedPicks": "Pick yang belum ditempatkan",
     "allGames": "Semua game",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Data langsung",
+      "source": "Sumber: GRID",
+      "delayed": "Data tertunda",
+      "loading": "Memuat data langsung",
+      "unavailable": "Data langsung belum tersedia saat ini",
+      "notStarted": "Gim pertama belum dimulai",
+      "game": "Gim {n}",
+      "kills": "Kill",
+      "deaths": "Kematian",
+      "assists": "Asis"
+    }
   },
   "donate": {
     "button": "Berdonasi",
@@ -3910,6 +3922,7 @@
           "tournamentNotFound": "Turnamen tidak ditemukan.",
           "entrantNotFound": "Peserta tidak ditemukan.",
           "createForbidden": "Anda tidak dapat membuat pemain, pilih yang sudah ada.",
+          "createTeamForbidden": "Anda tidak dapat membuat tim, pilih yang sudah ada.",
           "accountHeld": "Akun ini sudah dimiliki seorang pemain, pilih pemain tersebut.",
           "textRequired": "Tempel teks terlebih dahulu.",
           "textTooLong": "Teks terlalu panjang.",
@@ -5348,6 +5361,22 @@
           "trinket": "Trinket",
           "empty": "Kosong",
           "search": "Cari…"
+        },
+        "liveData": {
+          "heading": "Data langsung (GRID)",
+          "fieldSeriesId": "ID seri GRID",
+          "hint": "Panel data langsung muncul di halaman pertandingan selama pertandingan berlangsung.",
+          "notConfigured": "Kunci API GRID belum dikonfigurasi di server ini, data langsung tidak akan diambil.",
+          "save": "Simpan",
+          "unlink": "Lepas tautan",
+          "saved": "Seri GRID ditautkan",
+          "unlinked": "Tautan seri GRID dilepas",
+          "error": {
+            "required": "Masukkan ID seri GRID.",
+            "invalid": "ID seri hanya boleh berisi angka.",
+            "alreadyLinked": "Seri ini sudah ditautkan ke pertandingan lain.",
+            "matchNotFound": "Pertandingan ini sudah tidak ada."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",

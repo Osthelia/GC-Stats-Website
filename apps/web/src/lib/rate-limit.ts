@@ -10,9 +10,14 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { checkRateLimitDb } from "@/lib/rate-limit-db";
+import { checkRateLimitDb, isRateLimitSpentDb } from "@/lib/rate-limit-db";
 
 /** Returns true when the call is allowed. `cost` lets heavier calls consume more of the window, at most all of it. */
 export async function checkRateLimit(key: string, windowMs: number, max: number, cost = 1, client?: Parameters<typeof checkRateLimitDb>[4]): Promise<boolean> {
   return checkRateLimitDb(key, windowMs, max, Math.min(cost, Math.max(max, 1)), client);
+}
+
+/** True when a call would be refused, without consuming anything. */
+export async function isRateLimitSpent(key: string, windowMs: number, max: number): Promise<boolean> {
+  return isRateLimitSpentDb(key, windowMs, max);
 }

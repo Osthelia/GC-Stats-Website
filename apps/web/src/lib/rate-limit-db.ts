@@ -43,3 +43,13 @@ export async function checkRateLimitDb(key: string, windowMs: number, max: numbe
 
   return (rows[0]?.count ?? 0) <= max;
 }
+
+/** True when the current window has no room left. Reads only, nothing is consumed. */
+export async function isRateLimitSpentDb(key: string, windowMs: number, max: number): Promise<boolean> {
+  const [row] = await db
+    .select({ count: rateLimitCounters.count })
+    .from(rateLimitCounters)
+    .where(sql`${rateLimitCounters.key} = ${key} and ${rateLimitCounters.windowStart} > now() - (${windowMs}::text || ' milliseconds')::interval`)
+    .limit(1);
+  return (row?.count ?? 0) >= max;
+}

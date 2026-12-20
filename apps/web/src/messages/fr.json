@@ -784,7 +784,7 @@
     "intro": "La présente politique vous informe sur la manière dont nous traitons les données sur ce site, dans un souci de transparence et de respect de la vie privée.",
     "analytics": {
       "title": "Navigation & Statistiques",
-      "text": "Nous mesurons l'audience du site uniquement à partir des journaux de nos serveurs, sans traceur dans votre navigateur, sans cookie de suivi ni empreinte numérique (fingerprinting). Pour suivre le trafic et protéger le site contre les bots et les abus, nos serveurs enregistrent chaque requête (adresse IP, page demandée, navigateur, date) pendant 14 jours, avec le pays et l'opérateur réseau déduits de l'adresse IP. Les chiffres globaux tirés de ces journaux (nombre de requêtes par site et par pays) ne contiennent aucune adresse IP. Si vous avez un compte, l'adresse IP de chaque connexion est aussi gardée 90 jours dans le journal de sécurité de votre compte."
+      "text": "Nous mesurons l'audience du site uniquement depuis nos serveurs, sans traceur dans votre navigateur ni cookie de suivi. Pour compter les visites, nos serveurs transforment l'adresse IP et le navigateur en une empreinte chiffrée qui change chaque jour, effacée au bout de 3 jours. Seuls des totaux sont conservés et transmis à Osthelia, en séparant les personnes des robots. Pour suivre le trafic et protéger le site contre les bots et les abus, nos serveurs enregistrent chaque requête (adresse IP, page demandée, navigateur, date) pendant 14 jours, avec le pays et l'opérateur réseau déduits de l'adresse IP. Les chiffres globaux tirés de ces journaux (nombre de requêtes par site et par pays) ne contiennent aucune adresse IP. Si vous avez un compte, l'adresse IP de chaque connexion est aussi gardée 90 jours dans le journal de sécurité de votre compte."
     },
     "publicData": {
       "title": "Données publiques",
@@ -1782,7 +1782,19 @@
     "pick": "Pick",
     "unplacedPicks": "Picks non placés",
     "allGames": "Toutes les parties",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Données en direct",
+      "source": "Source : GRID",
+      "delayed": "Données en retard",
+      "loading": "Chargement des données en direct",
+      "unavailable": "Les données en direct sont indisponibles pour le moment",
+      "notStarted": "La première partie n'a pas encore commencé",
+      "game": "Partie {n}",
+      "kills": "Éliminations",
+      "deaths": "Morts",
+      "assists": "Assistances"
+    }
   },
   "donate": {
     "button": "Faire un don",
@@ -3907,6 +3919,7 @@
           "tournamentNotFound": "Tournoi introuvable.",
           "entrantNotFound": "Participant introuvable.",
           "createForbidden": "Vous ne pouvez pas créer de joueur, choisissez-en un existant.",
+          "createTeamForbidden": "Vous ne pouvez pas créer d'équipe, choisissez-en une existante.",
           "accountHeld": "Ce compte appartient déjà à un joueur, choisissez-le.",
           "textRequired": "Collez d’abord un texte.",
           "textTooLong": "Le texte est trop long.",
@@ -5347,6 +5360,22 @@
           "trinket": "Babiole",
           "empty": "Vide",
           "search": "Rechercher…"
+        },
+        "liveData": {
+          "heading": "Données en direct (GRID)",
+          "fieldSeriesId": "ID de série GRID",
+          "hint": "Le panneau des données en direct s'affiche sur la page du match tant qu'il est en cours.",
+          "notConfigured": "La clé d'API GRID n'est pas configurée sur ce serveur, aucune donnée en direct ne sera récupérée.",
+          "save": "Enregistrer",
+          "unlink": "Dissocier",
+          "saved": "Série GRID associée",
+          "unlinked": "Série GRID dissociée",
+          "error": {
+            "required": "Saisissez un ID de série GRID.",
+            "invalid": "L'ID de série ne doit contenir que des chiffres.",
+            "alreadyLinked": "Cette série est déjà associée à un autre match.",
+            "matchNotFound": "Ce match n'existe plus."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",

@@ -784,7 +784,7 @@
     "intro": "Bu politika, şeffaflığa ve gizliliğe saygıya odaklanarak, bu sitede verileri nasıl işlediğimiz hakkında sizi bilgilendirir.",
     "analytics": {
       "title": "Gezinme ve İstatistikler",
-      "text": "Sitenin ziyaretçi sayısını yalnızca sunucu kayıtlarımızdan ölçüyoruz; tarayıcınızda izleyici, takip çerezi veya parmak izi (fingerprinting) yoktur. Trafiği izlemek ve siteyi botlara ve kötüye kullanıma karşı korumak için sunucularımız her isteği (IP adresi, istenen sayfa, tarayıcı, tarih), IP adresinden çıkarılan ülke ve ağ operatörüyle birlikte 14 gün boyunca kaydeder. Bu kayıtlardan elde edilen genel rakamlar (site ve ülke başına istek sayısı) hiçbir IP adresi içermez. Hesabınız varsa her girişin IP adresi ayrıca hesabınızın güvenlik kaydında 90 gün saklanır."
+      "text": "Sitenin ziyaretçi sayısını yalnızca sunucularımızdan ölçüyoruz; tarayıcınızda izleyici veya takip çerezi yoktur. Ziyaretleri saymak için sunucularımız IP adresini ve tarayıcıyı her gün değişen ve 3 gün sonra silinen şifreli bir parmak izine dönüştürür. Yalnızca toplamlar saklanır ve Osthelia'ya gönderilir; insanlar ve botlar ayrı sayılır. Trafiği izlemek ve siteyi botlara ve kötüye kullanıma karşı korumak için sunucularımız her isteği (IP adresi, istenen sayfa, tarayıcı, tarih), IP adresinden çıkarılan ülke ve ağ operatörüyle birlikte 14 gün boyunca kaydeder. Bu kayıtlardan elde edilen genel rakamlar (site ve ülke başına istek sayısı) hiçbir IP adresi içermez. Hesabınız varsa her girişin IP adresi ayrıca hesabınızın güvenlik kaydında 90 gün saklanır."
     },
     "publicData": {
       "title": "Herkese Açık Veriler",
@@ -1778,7 +1778,19 @@
     "pick": "Pick",
     "unplacedPicks": "Yerleştirilmemiş pickler",
     "allGames": "Tüm oyunlar",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Canlı veriler",
+      "source": "Kaynak: GRID",
+      "delayed": "Veriler gecikmeli",
+      "loading": "Canlı veriler yükleniyor",
+      "unavailable": "Canlı veriler şu anda kullanılamıyor",
+      "notStarted": "İlk oyun henüz başlamadı",
+      "game": "Oyun {n}",
+      "kills": "Öldürme",
+      "deaths": "Ölüm",
+      "assists": "Asist"
+    }
   },
   "donate": {
     "button": "Bağış yap",
@@ -3903,6 +3915,7 @@
           "tournamentNotFound": "Turnuva bulunamadı.",
           "entrantNotFound": "Katılımcı bulunamadı.",
           "createForbidden": "Oyuncu oluşturamazsınız, mevcut birini seçin.",
+          "createTeamForbidden": "Takım oluşturamazsınız, mevcut birini seçin.",
           "accountHeld": "Bu hesap zaten bir oyuncuya ait, o oyuncuyu seçin.",
           "textRequired": "Önce bir metin yapıştırın.",
           "textTooLong": "Metin çok uzun.",
@@ -5337,6 +5350,22 @@
           "trinket": "Muska",
           "empty": "Boş",
           "search": "Ara…"
+        },
+        "liveData": {
+          "heading": "Canlı veriler (GRID)",
+          "fieldSeriesId": "GRID seri kimliği",
+          "hint": "Canlı veri paneli, maç sürerken maç sayfasında görünür.",
+          "notConfigured": "Bu sunucuda GRID API anahtarı yapılandırılmamış, canlı veri alınmayacak.",
+          "save": "Kaydet",
+          "unlink": "Bağlantıyı kaldır",
+          "saved": "GRID serisi bağlandı",
+          "unlinked": "GRID serisinin bağlantısı kaldırıldı",
+          "error": {
+            "required": "Bir GRID seri kimliği girin.",
+            "invalid": "Seri kimliği yalnızca rakam içermelidir.",
+            "alreadyLinked": "Bu seri zaten başka bir maça bağlı.",
+            "matchNotFound": "Bu maç artık mevcut değil."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",

@@ -503,6 +503,18 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
     ],
   );
 
+  // Live data of a match from GRID: the series it is linked to, and the last state read from GRID.
+  // The snapshot is shared by every replica, so visitors never query GRID themselves (see apps/web lib/grid).
+  const matchLiveData = pgTable(`${p}_match_live_data` as `${P}_match_live_data`, {
+    matchId: bigint("match_id", { mode: "number" })
+      .primaryKey()
+      .references(() => matches.id, { onDelete: "cascade" }),
+    gridSeriesId: text("grid_series_id").notNull(),
+    snapshot: jsonb("snapshot"), // null until GRID answered once
+    attemptedAt: timestamp("attempted_at", { withTimezone: true }), // last request to GRID, success or not
+    fetchedAt: timestamp("fetched_at", { withTimezone: true }), // last successful one, age of the snapshot
+  }, (t) => [uniqueIndex(`${p}_match_live_data_series_unique`).on(t.gridSeriesId)]);
+
   const matchSeeds = pgTable(
     `${p}_match_seeds` as `${P}_match_seeds`,
     {
@@ -985,6 +997,7 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
     groupEntries,
     containerStandingsRules,
     matches,
+    matchLiveData,
     matchSeeds,
     bracketEdges,
     stageQualifications,
@@ -1697,6 +1710,7 @@ export const valTeamExternalLinks = val.teamExternalLinks;
 export const valGroupEntries = val.groupEntries;
 export const valContainerStandingsRules = val.containerStandingsRules;
 export const valMatches = val.matches;
+export const valMatchLiveData = val.matchLiveData;
 export const valMatchSeeds = val.matchSeeds;
 export const valBracketEdges = val.bracketEdges;
 export const valStageQualifications = val.stageQualifications;
@@ -1756,6 +1770,7 @@ export const lolTeamExternalLinks = lol.teamExternalLinks;
 export const lolGroupEntries = lol.groupEntries;
 export const lolContainerStandingsRules = lol.containerStandingsRules;
 export const lolMatches = lol.matches;
+export const lolMatchLiveData = lol.matchLiveData;
 export const lolMatchSeeds = lol.matchSeeds;
 export const lolBracketEdges = lol.bracketEdges;
 export const lolStageQualifications = lol.stageQualifications;
