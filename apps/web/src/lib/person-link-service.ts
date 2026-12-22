@@ -63,7 +63,7 @@ export async function linkUserToPersonEntry(game: GameSlug, personId: number, us
     .from(organizationMemberships)
     .where(and(eq(organizationMemberships.personId, personId), sql`${organizationMemberships.period} @> CURRENT_DATE`));
   for (const m of currentMemberships) {
-    await autoGrantAccessForMemberRole(game, db, m.organizationId, personId, m.role);
+    await autoGrantAccessForMemberRole(game, m.organizationId, personId, m.role);
   }
 
   return { ok: true };

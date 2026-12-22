@@ -2212,7 +2212,11 @@
         "submit": "إنشاء",
         "cancel": "إلغاء",
         "success": "تم إنشاء {name}.",
-        "manage": "إدارة"
+        "manage": "إدارة",
+        "fieldOwner": "المالك",
+        "ownerDefault": "أنت (افتراضي)",
+        "ownerSearch": "ابحث عن حساب…",
+        "ownerNoResults": "لم يتم العثور على أي حساب."
       },
       "edit": {
         "backToList": "→ العودة إلى المنظمات",

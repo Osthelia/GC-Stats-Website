@@ -10,10 +10,17 @@
  */
 
 import { ostheliaServer } from "@/lib/osthelia";
+import { clearDeletedOrganization, syncOrganizationCopy } from "@/lib/osthelia-organizations";
 import { updateProfileCopy } from "@/lib/osthelia-profile";
 
 export const dynamic = "force-dynamic";
 
 export const POST = ostheliaServer.webhookHandler({
   onUserUpdated: ({ user }) => updateProfileCopy(user),
+  onOrganizationCreated: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationUpdated: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationDeleted: ({ organization_id }) => clearDeletedOrganization(organization_id),
+  onOrganizationMemberAdded: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationMemberRemoved: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationMemberRoleChanged: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
 });

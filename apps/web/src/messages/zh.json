@@ -2201,7 +2201,11 @@
         "submit": "创建",
         "cancel": "取消",
         "success": "{name} 已创建。",
-        "manage": "管理"
+        "manage": "管理",
+        "fieldOwner": "所有者",
+        "ownerDefault": "你（默认）",
+        "ownerSearch": "搜索账号…",
+        "ownerNoResults": "未找到账号。"
       },
       "edit": {
         "backToList": "← 返回机构列表",

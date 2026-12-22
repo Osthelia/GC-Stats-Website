@@ -2219,7 +2219,11 @@
         "submit": "Utwórz",
         "cancel": "Anuluj",
         "success": "Utworzono {name}.",
-        "manage": "Zarządzaj"
+        "manage": "Zarządzaj",
+        "fieldOwner": "Właściciel",
+        "ownerDefault": "Ty (domyślnie)",
+        "ownerSearch": "Szukaj konta…",
+        "ownerNoResults": "Nie znaleziono konta."
       },
       "edit": {
         "backToList": "← Wróć do organizacji",

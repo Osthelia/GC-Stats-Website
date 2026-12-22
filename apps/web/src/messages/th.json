@@ -2204,7 +2204,11 @@
         "submit": "สร้าง",
         "cancel": "ยกเลิก",
         "success": "สร้าง {name} แล้ว",
-        "manage": "จัดการ"
+        "manage": "จัดการ",
+        "fieldOwner": "เจ้าของ",
+        "ownerDefault": "คุณ (ค่าเริ่มต้น)",
+        "ownerSearch": "ค้นหาบัญชี…",
+        "ownerNoResults": "ไม่พบบัญชี"
       },
       "edit": {
         "backToList": "← กลับไปที่รายชื่อองค์กร",

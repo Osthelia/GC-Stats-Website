@@ -2216,7 +2216,11 @@
         "submit": "Crea",
         "cancel": "Annulla",
         "success": "{name} creata.",
-        "manage": "Gestisci"
+        "manage": "Gestisci",
+        "fieldOwner": "Proprietario",
+        "ownerDefault": "Tu (predefinito)",
+        "ownerSearch": "Cerca un account…",
+        "ownerNoResults": "Nessun account trovato."
       },
       "edit": {
         "backToList": "← Torna alle organizzazioni",

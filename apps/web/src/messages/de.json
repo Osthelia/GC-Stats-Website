@@ -2219,7 +2219,11 @@
         "submit": "Erstellen",
         "cancel": "Abbrechen",
         "success": "{name} erstellt.",
-        "manage": "Verwalten"
+        "manage": "Verwalten",
+        "fieldOwner": "Inhaber",
+        "ownerDefault": "Du (Standard)",
+        "ownerSearch": "Konto suchen…",
+        "ownerNoResults": "Kein Konto gefunden."
       },
       "edit": {
         "backToList": "← Zurück zu den Organisationen",

@@ -2220,7 +2220,11 @@
         "submit": "Gumawa",
         "cancel": "Kanselahin",
         "success": "Nagawa na ang {name}.",
-        "manage": "Pamahalaan"
+        "manage": "Pamahalaan",
+        "fieldOwner": "May-ari",
+        "ownerDefault": "Ikaw (default)",
+        "ownerSearch": "Maghanap ng account…",
+        "ownerNoResults": "Walang nahanap na account."
       },
       "edit": {
         "backToList": "← Bumalik sa mga organisasyon",

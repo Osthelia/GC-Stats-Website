@@ -178,6 +178,8 @@ export async function searchGlobal(game: GameSlug, rawTerm: string, opts: { perT
           or(...variants.flatMap((v) => [specialCharFoldedIlike(organizations.name, v), specialCharFoldedIlike(organizations.slug, v)])),
           // A team-linked organization has no public page.
           organizationHasNoTeam(game),
+          // A dormant organization (made on another Osthelia site, no games yet) isn't searchable.
+          sql`cardinality(${organizations.games}) > 0`,
         ),
       )
       .orderBy(specialCharPrefixRank(organizations.name, base))

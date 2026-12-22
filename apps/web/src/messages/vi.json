@@ -2216,7 +2216,11 @@
         "submit": "Tạo",
         "cancel": "Hủy",
         "success": "Đã tạo {name}.",
-        "manage": "Quản lý"
+        "manage": "Quản lý",
+        "fieldOwner": "Chủ sở hữu",
+        "ownerDefault": "Bạn (mặc định)",
+        "ownerSearch": "Tìm tài khoản…",
+        "ownerNoResults": "Không tìm thấy tài khoản."
       },
       "edit": {
         "backToList": "← Quay lại tổ chức",

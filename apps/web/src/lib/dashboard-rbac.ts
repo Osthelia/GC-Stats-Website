@@ -111,7 +111,6 @@ export async function getDashboardMemberships(userId: string): Promise<Dashboard
       organizationSlug: organizations.slug,
       tags: organizations.tags,
       maxPermissions: organizations.maxPermissions,
-      accessId: organizationAccess.id,
       isOwner: organizationAccess.isOwner,
       isTeamLinked: orgHasTeamSql().mapWith(Boolean),
     })
@@ -121,12 +120,11 @@ export async function getDashboardMemberships(userId: string): Promise<Dashboard
 
   if (rows.length === 0) return [];
 
-  const accessIds = rows.map((r) => r.accessId);
   const roleRows = await db
-    .select({ accessId: organizationAccessRoles.accessId, roleId: organizationAccessRoles.roleId, roleName: organizationRoles.name })
+    .select({ organizationId: organizationAccessRoles.organizationId, roleId: organizationAccessRoles.roleId, roleName: organizationRoles.name })
     .from(organizationAccessRoles)
     .innerJoin(organizationRoles, eq(organizationRoles.id, organizationAccessRoles.roleId))
-    .where(inArray(organizationAccessRoles.accessId, accessIds));
+    .where(eq(organizationAccessRoles.userId, userId));
 
   const roleIds = [...new Set(roleRows.map((r) => r.roleId))];
   const permRows =
@@ -139,7 +137,7 @@ export async function getDashboardMemberships(userId: string): Promise<Dashboard
 
   return rows.map((r) => {
     const ceiling = new Set<string>(ceilingOf(r.maxPermissions));
-    const myRoles = roleRows.filter((rr) => rr.accessId === r.accessId);
+    const myRoles = roleRows.filter((rr) => rr.organizationId === r.organizationId);
     const granted = r.isOwner
       ? ceiling
       : new Set(
