@@ -1,8 +1,8 @@
 /**
  * GC-Stats - data-explorer guarded-fetch
  *
- * The request made to an address chosen by a user (custom model endpoint):
- * https only, private addresses refused at connection time, no redirect
+ * The request made to an address chosen by a user (custom model endpoint,
+ * external template picture): https only, private addresses refused at connection time, no redirect
  * followed and a capped response. Server only.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -16,9 +16,9 @@ import { guardedLookup, validateWebhookUrl } from "@/lib/webhooks/url-guard";
 // Some providers list hundreds of models.
 const MAX_RESPONSE_BYTES = 4 * 1024 * 1024;
 
-export type GuardedRequest = { method: "GET" | "POST"; headers: Record<string, string>; body?: string; timeoutMs: number };
+export type GuardedRequest = { method: "GET" | "POST"; headers: Record<string, string>; body?: string; timeoutMs: number; maxBytes?: number };
 
-export function guardedFetch(url: string, { method, headers, body, timeoutMs }: GuardedRequest): Promise<Response> {
+export function guardedFetch(url: string, { method, headers, body, timeoutMs, maxBytes = MAX_RESPONSE_BYTES }: GuardedRequest): Promise<Response> {
   return new Promise((resolve, reject) => {
     // Checked again here: a literal IP address never goes through the lookup.
     const checked = validateWebhookUrl(url);
@@ -45,7 +45,7 @@ export function guardedFetch(url: string, { method, headers, body, timeoutMs }: 
         let received = 0;
         response.on("data", (chunk: Buffer) => {
           received += chunk.length;
-          if (received > MAX_RESPONSE_BYTES) return void request.destroy(new Error("response too large"));
+          if (received > maxBytes) return void request.destroy(new Error("response too large"));
           chunks.push(chunk);
         });
         response.on("error", fail);
@@ -53,7 +53,7 @@ export function guardedFetch(url: string, { method, headers, body, timeoutMs }: 
           clearTimeout(deadline);
           const status = response.statusCode ?? 502;
           try {
-            resolve(new Response([204, 205, 304].includes(status) ? null : Buffer.concat(chunks).toString("utf8"), { status }));
+            resolve(new Response([204, 205, 304].includes(status) ? null : new Uint8Array(Buffer.concat(chunks)), { status }));
           } catch (error) {
             reject(error);
           }

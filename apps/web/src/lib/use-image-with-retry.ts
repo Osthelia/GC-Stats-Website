@@ -22,8 +22,9 @@ function sanitizeImageSrc(src: string | null): string | null {
 
   try {
     const parsed = new URL(trimmed, "https://local.invalid");
-    if (parsed.protocol === "http:" || parsed.protocol === "https:") return trimmed;
-    return null;
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+    // HTML meta characters are percent encoded, the address stays the same.
+    return trimmed.replace(/[<>"']/g, (c) => `%${c.charCodeAt(0).toString(16)}`);
   } catch {
     return null;
   }

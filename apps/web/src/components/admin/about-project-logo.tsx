@@ -15,7 +15,7 @@ import { useImageWithRetry } from "@/lib/use-image-with-retry";
 export function AboutProjectLogo({ src, alt }: { src: string | null; alt: string }) {
   const { imgRef, attemptSrc, failed, handleError } = useImageWithRetry(src);
 
-  if (!src || failed) {
+  if (!attemptSrc || failed) {
     return (
       <div className="flex size-10 shrink-0 items-center justify-center rounded-md border bg-muted text-muted-foreground">
         <ImageOff className="size-4" />
@@ -23,5 +23,5 @@ export function AboutProjectLogo({ src, alt }: { src: string | null; alt: string
     );
   }
 
-  return <img ref={imgRef} src={attemptSrc ?? src} alt={alt} className="size-10 shrink-0 rounded-md border object-contain" onError={handleError} />;
+  return <img ref={imgRef} src={attemptSrc} alt={alt} className="size-10 shrink-0 rounded-md border object-contain" onError={handleError} />;
 }
