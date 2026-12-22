@@ -11,9 +11,12 @@
 
 import { ostheliaServer } from "@/lib/osthelia";
 import { updateProfileCopy } from "@/lib/osthelia-profile";
+import { deleteSiteUser, revokeSiteSessions } from "@/lib/osthelia-account";
 
 export const dynamic = "force-dynamic";
 
 export const POST = ostheliaServer.webhookHandler({
   onUserUpdated: ({ user }) => updateProfileCopy(user),
+  onUserDeleted: ({ user_id }) => deleteSiteUser(user_id),
+  onSessionsRevoked: ({ user_id }) => revokeSiteSessions(user_id),
 });

@@ -11,7 +11,7 @@ import { notFound } from "next/navigation";
 import type { GameSlug } from "@gc-stats/db/game";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { parseEntityId, slugify } from "@/lib/entity-id";
 import { getPublicTournamentHeader, pickDefaultStage } from "@/lib/tournament-bracket-data";
 import { getPickemEnabledStages, getStagePickemStatus, getPickFormData, getStageScoringScopes } from "@/lib/pickem/pickem-data";
@@ -85,7 +85,7 @@ async function PickemContent({
   requestedStageId: number | null;
 }) {
   const t = await getTranslations("pickemPage");
-  const [stages, session] = await Promise.all([getPickemEnabledStages(game, tournamentId), auth()]);
+  const [stages, session] = await Promise.all([getPickemEnabledStages(game, tournamentId), getSession()]);
   const activeStage = stages.find((s) => s.id === requestedStageId) ?? pickDefaultStage(stages) ?? null;
   const userId = session?.user?.id ?? null;
 

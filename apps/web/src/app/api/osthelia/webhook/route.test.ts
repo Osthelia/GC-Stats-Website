@@ -7,6 +7,8 @@ vi.hoisted(() => {
   process.env.OSTHELIA_ID_WEBHOOK_SECRET = `whsec_${Buffer.from("test-signing-key-for-the-webhook").toString("base64")}`;
 });
 vi.mock("@/lib/osthelia-profile", () => ({ updateProfileCopy }));
+const account = vi.hoisted(() => ({ deleteSiteUser: vi.fn(), revokeSiteSessions: vi.fn() }));
+vi.mock("@/lib/osthelia-account", () => account);
 
 import { POST } from "./route";
 
@@ -44,7 +46,11 @@ async function delivery(event: unknown, overrides: { id?: string; signWith?: str
   });
 }
 
-beforeEach(() => updateProfileCopy.mockReset());
+beforeEach(() => {
+  updateProfileCopy.mockReset();
+  account.deleteSiteUser.mockReset();
+  account.revokeSiteSessions.mockReset();
+});
 
 describe("POST /api/osthelia/webhook", () => {
   it("updates the profile copy on user.updated", async () => {
@@ -53,10 +59,24 @@ describe("POST /api/osthelia/webhook", () => {
     expect(updateProfileCopy).toHaveBeenCalledWith(user);
   });
 
-  it("acknowledges events it doesn't handle without touching the copy", async () => {
+  it("deletes the site's user on user.deleted", async () => {
+    const response = await POST(await delivery({ type: "user.deleted", data: { user_id: user.id } }));
+    expect(response.status).toBe(200);
+    expect(account.deleteSiteUser).toHaveBeenCalledWith(user.id);
+  });
+
+  it("ends the site's own sessions and tokens on sessions.revoked", async () => {
     const response = await POST(await delivery({ type: "sessions.revoked", data: { user_id: user.id } }));
     expect(response.status).toBe(200);
+    expect(account.revokeSiteSessions).toHaveBeenCalledWith(user.id);
+  });
+
+  it("acknowledges events it doesn't handle without touching the copy", async () => {
+    const response = await POST(await delivery({ type: "account.linked", data: { user, account: { provider: "discord" } } }));
+    expect(response.status).toBe(200);
     expect(updateProfileCopy).not.toHaveBeenCalled();
+    expect(account.deleteSiteUser).not.toHaveBeenCalled();
+    expect(account.revokeSiteSessions).not.toHaveBeenCalled();
   });
 
   it("refuses a delivery signed with another secret", async () => {

@@ -9,7 +9,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { parseEntityId, slugify } from "@/lib/entity-id";
 import { getPublicTournamentHeader } from "@/lib/tournament-bracket-data";
 import { getMyGroupsForTournament } from "@/lib/pickem/pickem-data";
@@ -39,7 +39,7 @@ export default async function TournamentPickemGroupsPage({ params }: { params: P
   const basePath = `${tournament.id}/${slugify(tournament.name)}`;
   const t = await getTranslations("pickemPage.groups");
 
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id ?? null;
   const groups = userId ? await getMyGroupsForTournament(game, userId, id) : [];
 

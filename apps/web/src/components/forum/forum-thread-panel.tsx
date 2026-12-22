@@ -7,7 +7,7 @@
  */
 
 import { getTranslations } from "next-intl/server";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { getForumMessagesPage, FORUM_MESSAGES_PAGE_SIZE } from "@/lib/forum-data";
 import { getForumPostStatus } from "@/lib/forum-guards";
 import { getActiveEmotesForPicker } from "@/lib/reactions";
@@ -36,7 +36,7 @@ export async function ForumThreadPanel({
   game?: GameSlug;
 }) {
   const t = await getTranslations("forum.thread");
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id ?? null;
 
   const [{ messages, total }, pickerEmotes, status] = await Promise.all([

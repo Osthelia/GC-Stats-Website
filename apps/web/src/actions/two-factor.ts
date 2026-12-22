@@ -16,7 +16,7 @@ import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { users } from "@gc-stats/db";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { encrypt, decrypt } from "@/lib/encryption";
 import { revokeOAuthTokens } from "@/lib/oauth/revoke-tokens";
 import { createSessionReissueToken } from "@/lib/session-reissue";
@@ -24,7 +24,7 @@ import { logAccountActivity } from "@/lib/account-activity-log";
 import { buildOtpauthUri, generateQrCodeDataUrl, generateRecoveryCodes, generateSecret, verifyTotpToken } from "@/lib/two-factor";
 
 async function requireUserId(): Promise<string> {
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) throw new Error("Not authenticated");
   return userId;

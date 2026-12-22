@@ -13,7 +13,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { notifications } from "@gc-stats/db";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { markRead, APP_BASE_URL } from "@/lib/notify";
 
 // Single entry point used by the bell, the list page and the email link —
@@ -27,7 +27,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ loca
   const { locale, id } = await params;
   const fallback = new URL(`/${locale}/settings/notifications`, APP_BASE_URL);
 
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   const notificationId = Number(id);
   if (!userId || !Number.isInteger(notificationId)) {

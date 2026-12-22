@@ -12,7 +12,7 @@
  */
 
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { getSession, hasSessionCookie } from "@/lib/session";
 import { getClientIp } from "@/lib/client-ip";
 import { openDataDb } from "@gc-stats/db/client";
 import { INTEGER_FILTER_PATTERN } from "@/lib/column-filter";
@@ -155,10 +155,6 @@ function errorResponse(code: OpenDataErrorCode, status: number, extra: Record<st
   return NextResponse.json({ error: code, ...extra }, { status, headers: { "Cache-Control": "no-store", ...headers } });
 }
 
-function hasSessionCookie(request: Request): boolean {
-  return (request.headers.get("cookie") ?? "").includes("authjs.session-token");
-}
-
 type HandlerResult = { body: string; rowCount: number; cacheHit: boolean; headers?: Record<string, string> };
 
 /**
@@ -216,9 +212,9 @@ async function withOpenData(
     return errorResponse("busy", 503, {}, { "Retry-After": String(SHED_RETRY_AFTER_S) });
   }
 
-  // auth() reads the user on the main pool: optional sessions are only resolved under normal load.
-  if (config.requireAccount || (pressure === "normal" && hasSessionCookie(request))) {
-    userId = (await auth())?.user?.id ?? null;
+  // getSession() reads the user on the main pool: optional sessions are only resolved under normal load.
+  if (config.requireAccount || (pressure === "normal" && hasSessionCookie(request.headers.get("cookie")))) {
+    userId = (await getSession())?.user?.id ?? null;
   }
   if (config.requireAccount && !userId) {
     log(dataset, "auth_required", 401);

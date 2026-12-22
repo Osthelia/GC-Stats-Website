@@ -7,7 +7,7 @@
  */
 
 import { getTranslations } from "next-intl/server";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { getForumPostStatus } from "@/lib/forum-guards";
 import { getActiveEmotesForPicker } from "@/lib/reactions";
 import { ForumPostGate } from "@/components/forum/forum-post-gate";
@@ -18,7 +18,7 @@ export const generateMetadata = staticTitleMetadata("forum.create.title");
 
 export default async function CreateForumThreadPage() {
   const t = await getTranslations("forum.create");
-  const session = await auth();
+  const session = await getSession();
   const [status, pickerEmotes] = await Promise.all([getForumPostStatus(session?.user?.id), getActiveEmotesForPicker()]);
 
   return (

@@ -32,8 +32,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   // /api/auth/session resolves after hydration.
   // SessionProvider only reads its `session` prop on mount, so the key forces a
   // remount (re-seeding it) when login/logout changes the user after a refresh.
+  // Never refetched: /api/auth/session only knows Auth.js sessions.
   return (
-    <SessionProvider key={userId ?? "anonymous"} session={session}>
+    <SessionProvider key={userId ?? "anonymous"} session={session} refetchOnWindowFocus={false}>
       {/* Pages without a game (legal, about...) stay on the game the visitor browsed last. */}
       <PreferredGameScope game={preferredGame} viewableGames={games.map((entry) => entry.game)}>
         <SiteHeader isAdmin={isAdmin} isDashboard={isDashboard} newsLanguageOptions={newsLanguageOptions} games={games} />

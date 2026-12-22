@@ -15,7 +15,7 @@ import crypto from "node:crypto";
 import { and, eq } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { saveStagePicks, saveGroupMatchPick, type SavePicksInput } from "@/lib/pickem/pickem-data";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -23,7 +23,7 @@ import type { GameSlug } from "@gc-stats/db/game";
 export type ActionResult<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
 async function requireUserId(): Promise<string> {
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) throw new Error("Not authenticated");
   return userId;
