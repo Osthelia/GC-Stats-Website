@@ -11,10 +11,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { redirect } from "@/i18n/navigation";
 import { getCurrentUserId } from "@/lib/session";
-import { getMyProfile } from "@/actions/user-profile";
 import { publicGames } from "@/lib/public-games";
 import { SettingsNav } from "@/components/settings/settings-nav";
-import { ProfileSettingsForm } from "@/components/settings/profile-settings-form";
+import { ProfileSettings } from "@/components/osthelia/profile-settings";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -32,7 +31,6 @@ export default async function ProfileSettingsPage({ params }: { params: Promise<
     return null;
   }
 
-  const profile = await getMyProfile();
   const t = await getTranslations("accountSettings");
 
   return (
@@ -44,7 +42,7 @@ export default async function ProfileSettingsPage({ params }: { params: Promise<
 
       <SettingsNav active="profile" />
 
-      <ProfileSettingsForm profile={profile} games={publicGames()} />
+      <ProfileSettings games={publicGames()} />
     </div>
   );
 }

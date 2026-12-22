@@ -130,6 +130,27 @@
         "body": "Nhấp vào nút bên dưới để xác nhận đây là địa chỉ email của bạn. Liên kết này hết hạn sau 24 giờ.",
         "cta": "Xác minh email"
       }
+    },
+    "errors": {
+      "emailNotVerified": "Hãy xác nhận địa chỉ email của bạn trước. Chúng tôi có thể gửi lại liên kết.",
+      "passwordTooLong": "Mật khẩu này quá dài.",
+      "sessionExpired": "Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại.",
+      "passkeyCancelled": "Yêu cầu khóa truy cập đã bị hủy hoặc hết thời gian.",
+      "passkeyFailed": "Không thể xác minh khóa truy cập. Vui lòng thử lại.",
+      "passkeyExists": "Khóa truy cập này đã được đăng ký.",
+      "providerUnavailable": "Phương thức đăng nhập này hiện không khả dụng.",
+      "passwordAlreadySet": "Tài khoản này đã có mật khẩu.",
+      "notFound": "Chúng tôi không tìm thấy nội dung bạn cần.",
+      "notAllowed": "Bạn không được phép thực hiện thao tác này.",
+      "blocked": "Yêu cầu này đã bị chặn để bảo vệ bạn. Vui lòng thử lại từ trang web.",
+      "network": "Không thể kết nối tới máy chủ. Hãy kiểm tra kết nối và thử lại."
+    },
+    "passkeyHint": "Không tìm thấy khóa truy cập? Các khóa truy cập từ trước khi chuyển sang tài khoản Osthelia đã được đặt lại. Hãy đăng nhập bằng mật khẩu hoặc tài khoản Discord, Twitch hay X đã liên kết, rồi thêm khóa truy cập mới trong phần cài đặt. Nếu trước đây bạn chỉ dùng khóa truy cập, hãy dùng \"Quên mật khẩu?\" để đặt mật khẩu qua email.",
+    "passkeyNotice": {
+      "title": "Khóa truy cập của bạn đã được đặt lại",
+      "body": "GC-Stats hiện dùng tài khoản Osthelia. Các khóa truy cập cũ đã được đặt lại, hãy thêm khóa mới: khóa này dùng được trên mọi trang Osthelia.",
+      "add": "Thêm khóa truy cập",
+      "notNow": "Để sau"
     }
   },
   "accountSettings": {
@@ -174,7 +195,9 @@
         "invalidTeam": "Không tìm thấy đội này.",
         "invalidTeamTag": "Hãy chọn một tag trong danh sách riêng của đội này.",
         "noLinks": "Không được phép chèn liên kết trong tiểu sử của bạn."
-      }
+      },
+      "pictureLabel": "Ảnh đại diện",
+      "pictureNone": "Không có ảnh"
     },
     "password": {
       "heading": "Mật khẩu",
@@ -195,7 +218,8 @@
         "currentInvalid": "Mật khẩu hiện tại không đúng.",
         "reauthRequired": "Vì lý do bảo mật, hãy đăng xuất rồi đăng nhập lại, sau đó thử lại trong vòng 10 phút.",
         "lastAuthMethod": "Đây là cách đăng nhập duy nhất của bạn: hãy thêm một cách khác (tài khoản liên kết hoặc passkey) trước khi xóa mật khẩu."
-      }
+      },
+      "changeOnlyDescription": "Đổi mật khẩu của bạn."
     },
     "email": {
       "heading": "Địa chỉ email",
@@ -522,6 +546,14 @@
       },
       "blocked": "Quyền truy cập API của bạn đã bị chặn, bạn không thể tạo khóa API nữa.",
       "contactDiscord": "Liên hệ với chúng tôi trên Discord"
+    },
+    "sessions": {
+      "heading": "Phiên đăng nhập",
+      "description": "Nơi bạn đang đăng nhập vào tài khoản Osthelia.",
+      "current": "Thiết bị này",
+      "revoke": "Đăng xuất",
+      "revokeAll": "Đăng xuất ở mọi nơi",
+      "lastActive": "Hoạt động gần nhất {date}"
     }
   },
   "notifications": {

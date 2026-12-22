@@ -76,21 +76,10 @@ async function loadFanTeam(game: GameSlug, teamId: number | null, teamTag: strin
   return { team: { id: row.id, name: row.name, countryCode: row.countryCode, tags: (row.tags as string[] | null) ?? [] }, teamTag };
 }
 
-export async function getMyProfile(): Promise<MyProfile> {
+/** The fan team of each game; one of a game visitors can't see yet is kept but not shown. */
+export async function getMyFanTeams(): Promise<Record<GameSlug, MyFanTeam>> {
   const userId = await requireUserId();
-
-  const [row, fanIds] = await Promise.all([
-    db
-      .select({ name: users.name, username: users.username, pronouns: users.pronouns, bio: users.bio, socials: users.socials, image: users.image })
-      .from(users)
-      .where(eq(users.id, userId))
-      .limit(1)
-      .then((r) => r[0]),
-    getUserFanTeamIds(userId),
-  ]);
-  if (!row) throw new Error("User not found");
-
-  // The fan team of a game visitors can't see yet is kept but not shown.
+  const fanIds = await getUserFanTeamIds(userId);
   const loaded = await Promise.all(
     GAMES.map((game) => (isGamePublic(game) ? loadFanTeam(game, fanIds[game].teamId, fanIds[game].teamTag) : { team: null, teamTag: "" })),
   );
@@ -98,6 +87,22 @@ export async function getMyProfile(): Promise<MyProfile> {
   GAMES.forEach((game, index) => {
     fanTeams[game] = loaded[index]!;
   });
+  return fanTeams;
+}
+
+export async function getMyProfile(): Promise<MyProfile> {
+  const userId = await requireUserId();
+
+  const [row, fanTeams] = await Promise.all([
+    db
+      .select({ name: users.name, username: users.username, pronouns: users.pronouns, bio: users.bio, socials: users.socials, image: users.image })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1)
+      .then((r) => r[0]),
+    getMyFanTeams(),
+  ]);
+  if (!row) throw new Error("User not found");
 
   return {
     name: row.name ?? "",
@@ -118,20 +123,16 @@ export async function getTeamFanTags(game: GameSlug, teamId: number): Promise<st
   return (team?.tags as string[] | null) ?? [];
 }
 
-export type UpdateProfileResult = { ok: true; username: string } | { ok: false; fieldErrors: UserProfileFieldErrors };
-
-export async function updateMyProfile(input: UserProfileInput): Promise<UpdateProfileResult> {
-  const userId = await requireUserId();
-
-  const { fieldErrors, name, username, pronouns, bio, socials } = validateUserProfileInput(input);
-
-  // Fan team pick, per game: the team must exist in that game, and a chosen tag must be one of
-  // that team's own tags (mirrors V1's ProfileSettingsController::updateFanTeam).
+/**
+ * Fan team pick, per game: the team must exist in that game, and a chosen tag must be one of that team's own tags
+ * (mirrors V1's ProfileSettingsController::updateFanTeam). Problems are added to `fieldErrors`.
+ */
+async function resolveFanTeamPicks(fanTeams: UserProfileInput["fanTeams"], fieldErrors: UserProfileFieldErrors) {
   const picks = {} as Record<GameSlug, { teamId: number | null; teamTag: string | null }>;
   const shown = publicGames();
   for (const game of shown) {
     const { teams } = gameTables(game);
-    const pick = input.fanTeams[game] ?? { teamId: null, teamTag: "" };
+    const pick = fanTeams[game] ?? { teamId: null, teamTag: "" };
     picks[game] = { teamId: null, teamTag: null };
     if (pick.teamId === null) continue;
     const [team] = await db
@@ -149,6 +150,18 @@ export async function updateMyProfile(input: UserProfileInput): Promise<UpdatePr
     if (((team.tags as string[] | null) ?? []).includes(trimmedTag)) picks[game].teamTag = trimmedTag;
     else fieldErrors[`teamTag.${game}`] = "invalidTeamTag";
   }
+  return picks;
+}
+
+export type UpdateProfileResult = { ok: true; username: string } | { ok: false; fieldErrors: UserProfileFieldErrors };
+
+export async function updateMyProfile(input: UserProfileInput): Promise<UpdateProfileResult> {
+  const userId = await requireUserId();
+
+  const { fieldErrors, name, username, pronouns, bio, socials } = validateUserProfileInput(input);
+
+  const picks = await resolveFanTeamPicks(input.fanTeams, fieldErrors);
+  const shown = publicGames();
 
   if (!fieldErrors.username) {
     const [collision] = await db
@@ -211,4 +224,54 @@ export async function updateMyProfile(input: UserProfileInput): Promise<UpdatePr
   });
 
   return { ok: true, username };
+}
+
+export type UpdateFanTeamsResult = { ok: true } | { ok: false; fieldErrors: UserProfileFieldErrors };
+
+/** Saves the fan teams alone: the rest of the profile belongs to the Osthelia account. */
+export async function updateMyFanTeams(fanTeams: UserProfileInput["fanTeams"]): Promise<UpdateFanTeamsResult> {
+  const userId = await requireUserId();
+
+  const fieldErrors: UserProfileFieldErrors = {};
+  const picks = await resolveFanTeamPicks(fanTeams, fieldErrors);
+  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+
+  const currentFan = await getUserFanTeamIds(userId);
+  const shown = publicGames();
+  const before: Record<string, unknown> = {};
+  const after: Record<string, unknown> = {};
+  for (const game of shown) {
+    before[`${game}TeamId`] = currentFan[game].teamId;
+    before[`${game}TeamTag`] = currentFan[game].teamTag || null;
+    after[`${game}TeamId`] = picks[game].teamId;
+    after[`${game}TeamTag`] = picks[game].teamTag;
+  }
+
+  await db.transaction(async (tx) => {
+    for (const game of shown) {
+      const columns = FAN_TEAM_COLUMNS[game];
+      await tx.execute(
+        sql`update users set ${sql.identifier(columns.team)} = ${picks[game].teamId}, ${sql.identifier(columns.tag)} = ${picks[game].teamTag} where id = ${userId}`,
+      );
+    }
+
+    const changes = diffChanges(before, after);
+    if (Object.keys(changes).length > 0) {
+      await logActivity(
+        {
+          subject: "user",
+          subjectId: userId,
+          logName: "moderation",
+          event: "updated",
+          description: `Updated fan teams of user ${userId}`,
+          actorUserId: userId,
+          changes,
+          properties: { section: "profile" },
+        },
+        tx,
+      );
+    }
+  });
+
+  return { ok: true };
 }

@@ -130,6 +130,27 @@
         "body": "Bunun e-posta adresin olduğunu onaylamak için aşağıdaki düğmeye tıkla. Bu bağlantı 24 saat içinde sona erer.",
         "cta": "E-postayı doğrula"
       }
+    },
+    "errors": {
+      "emailNotVerified": "Önce e-posta adresinizi doğrulayın. Bağlantıyı yeniden gönderebiliriz.",
+      "passwordTooLong": "Bu parola çok uzun.",
+      "sessionExpired": "Oturumunuzun süresi doldu. Lütfen yeniden giriş yapın.",
+      "passkeyCancelled": "Geçiş anahtarı isteği iptal edildi veya zaman aşımına uğradı.",
+      "passkeyFailed": "Geçiş anahtarı doğrulanamadı. Lütfen tekrar deneyin.",
+      "passkeyExists": "Bu geçiş anahtarı zaten kayıtlı.",
+      "providerUnavailable": "Bu giriş yöntemi şu anda kullanılamıyor.",
+      "passwordAlreadySet": "Bu hesabın zaten bir parolası var.",
+      "notFound": "Aradığınızı bulamadık.",
+      "notAllowed": "Bunu yapmaya izniniz yok.",
+      "blocked": "Bu istek güvenliğiniz için engellendi. Lütfen siteden tekrar deneyin.",
+      "network": "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin."
+    },
+    "passkeyHint": "Geçiş anahtarı bulunamadı mı? Osthelia hesaplarına geçişten önceki geçiş anahtarları sıfırlandı. Parolanızla veya bağlı bir Discord, Twitch ya da X hesabıyla giriş yapın, ardından ayarlarınızdan yeni bir geçiş anahtarı ekleyin. Yalnızca geçiş anahtarı kullandıysanız, e-postayla parola belirlemek için \"Parolanızı mı unuttunuz?\" seçeneğini kullanın.",
+    "passkeyNotice": {
+      "title": "Geçiş anahtarlarınız sıfırlandı",
+      "body": "GC-Stats artık bir Osthelia hesabı kullanıyor. Önceki geçiş anahtarları sıfırlandı; yenisini ekleyin, tüm Osthelia sitelerinde çalışır.",
+      "add": "Geçiş anahtarı ekle",
+      "notNow": "Şimdi değil"
     }
   },
   "accountSettings": {
@@ -174,7 +195,9 @@
         "invalidTeam": "Bu takım bulunamadı.",
         "invalidTeamTag": "Bu takımın kendi listesinden bir etiket seç.",
         "noLinks": "Biyografinde bağlantılara izin verilmiyor."
-      }
+      },
+      "pictureLabel": "Profil resmi",
+      "pictureNone": "Resim yok"
     },
     "password": {
       "heading": "Şifre",
@@ -195,7 +218,8 @@
         "currentInvalid": "Mevcut şifre yanlış.",
         "reauthRequired": "Güvenliğin için oturumu kapatıp tekrar aç, ardından 10 dakika içinde yeniden dene.",
         "lastAuthMethod": "Bu senin tek giriş yöntemin: şifreni kaldırmadan önce başka bir yöntem ekle (bağlı bir hesap veya geçiş anahtarı)."
-      }
+      },
+      "changeOnlyDescription": "Parolanızı değiştirin."
     },
     "email": {
       "heading": "E-posta adresi",
@@ -522,6 +546,14 @@
       },
       "blocked": "API erişiminiz engellendi, artık API anahtarı oluşturamazsınız.",
       "contactDiscord": "Discord üzerinden bize ulaşın"
+    },
+    "sessions": {
+      "heading": "Oturumlar",
+      "description": "Osthelia hesabınızda oturum açtığınız yerler.",
+      "current": "Bu cihaz",
+      "revoke": "Çıkış yap",
+      "revokeAll": "Her yerden çıkış yap",
+      "lastActive": "Son etkinlik {date}"
     }
   },
   "notifications": {

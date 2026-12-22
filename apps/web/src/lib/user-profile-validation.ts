@@ -78,7 +78,7 @@ function isValidSocialUrl(key: string, value: string): boolean {
  * tag is given, it must be one of that team's own tags — mirrors V1's
  * ProfileSettingsController::updateFanTeam).
  */
-export function validateUserProfileInput(input: UserProfileInput): ValidatedUserProfile {
+export function validateUserProfileInput(input: Omit<UserProfileInput, "fanTeams">): ValidatedUserProfile {
   const fieldErrors: UserProfileFieldErrors = {};
 
   const name = input.name.trim();

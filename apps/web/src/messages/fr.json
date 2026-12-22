@@ -130,6 +130,27 @@
         "body": "Cliquez sur le bouton pour confirmer qu'il s'agit bien de votre adresse email. Ce lien expire dans 24 heures.",
         "cta": "Vérifier l'email"
       }
+    },
+    "errors": {
+      "emailNotVerified": "Confirmez d'abord votre adresse e-mail. Nous pouvons renvoyer le lien.",
+      "passwordTooLong": "Ce mot de passe est trop long.",
+      "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+      "passkeyCancelled": "La demande de clé d'accès a été annulée ou a expiré.",
+      "passkeyFailed": "La clé d'accès n'a pas pu être vérifiée. Veuillez réessayer.",
+      "passkeyExists": "Cette clé d'accès est déjà enregistrée.",
+      "providerUnavailable": "Ce mode de connexion n'est pas disponible pour le moment.",
+      "passwordAlreadySet": "Ce compte a déjà un mot de passe.",
+      "notFound": "Nous n'avons pas trouvé ce que vous cherchiez.",
+      "notAllowed": "Vous n'êtes pas autorisé à faire cela.",
+      "blocked": "Cette requête a été bloquée pour votre sécurité. Veuillez réessayer depuis le site.",
+      "network": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez."
+    },
+    "passkeyHint": "Aucune clé d'accès trouvée ? Les clés d'accès d'avant le passage aux comptes Osthelia ont été réinitialisées. Connectez-vous avec votre mot de passe ou un compte Discord, Twitch ou X lié, puis ajoutez une nouvelle clé d'accès dans vos paramètres. Si vous n'utilisiez qu'une clé d'accès, utilisez « Mot de passe oublié ? » pour définir un mot de passe par e-mail.",
+    "passkeyNotice": {
+      "title": "Vos clés d'accès ont été réinitialisées",
+      "body": "GC-Stats utilise désormais un compte Osthelia. Les anciennes clés d'accès ont été réinitialisées : ajoutez-en une nouvelle, elle fonctionnera sur tous les sites Osthelia.",
+      "add": "Ajouter une clé d'accès",
+      "notNow": "Plus tard"
     }
   },
   "accountSettings": {
@@ -174,7 +195,9 @@
         "invalidTeam": "Cette équipe est introuvable.",
         "invalidTeamTag": "Choisissez un tag dans la liste propre à cette équipe.",
         "noLinks": "Les liens ne sont pas autorisés dans votre bio."
-      }
+      },
+      "pictureLabel": "Photo de profil",
+      "pictureNone": "Aucune photo"
     },
     "password": {
       "heading": "Mot de passe",
@@ -195,7 +218,8 @@
         "currentInvalid": "Le mot de passe actuel est incorrect.",
         "reauthRequired": "Par sécurité, déconnectez-vous puis reconnectez-vous, et réessayez dans les 10 minutes.",
         "lastAuthMethod": "C'est votre seul moyen de connexion : ajoutez-en un autre (un compte lié ou une clé d'accès) avant de supprimer votre mot de passe."
-      }
+      },
+      "changeOnlyDescription": "Modifiez votre mot de passe."
     },
     "email": {
       "heading": "Adresse email",
@@ -522,6 +546,14 @@
       },
       "blocked": "Votre accès à l'API a été bloqué, vous ne pouvez plus créer de clé API.",
       "contactDiscord": "Nous contacter sur Discord"
+    },
+    "sessions": {
+      "heading": "Sessions",
+      "description": "Les appareils où vous êtes connecté à votre compte Osthelia.",
+      "current": "Cet appareil",
+      "revoke": "Déconnecter",
+      "revokeAll": "Se déconnecter partout",
+      "lastActive": "Dernière activité {date}"
     }
   },
   "notifications": {
