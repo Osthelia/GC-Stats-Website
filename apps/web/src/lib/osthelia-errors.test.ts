@@ -8,14 +8,15 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ErrorCode } from "@osthelia/auth/client";
 import { describe, expect, it } from "vitest";
+import { routing } from "@/i18n/routing";
 import { OSTHELIA_ERROR_KEYS, ostheliaErrorKey } from "./osthelia-errors";
 
 const dir = join(__dirname, "../messages");
-const locales = readdirSync(dir).filter((file) => file.endsWith(".json"));
+const locales = routing.locales.map((locale) => `${locale}.json`);
 
 const has = (messages: unknown, key: string) => {
   const value = key.split(".").reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], messages);
