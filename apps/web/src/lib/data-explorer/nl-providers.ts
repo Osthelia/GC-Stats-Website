@@ -61,8 +61,7 @@ const EXHAUSTED = /insufficient_quota|billing_hard_limit|billing_error|credit ba
 
 const isExhausted = (status: number, body: string) => status === 402 || ([400, 403, 429].includes(status) && EXHAUSTED.test(body));
 
-/** `guarded` for an address chosen by a user. */
-async function post(url: string, headers: Record<string, string>, body: object, guarded = false): Promise<Record<string, unknown>> {
+async function post(url: string, headers: Record<string, string>, body: object): Promise<Record<string, unknown>> {
   let response: Response;
   try {
     const request = { method: "POST" as const, headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(body) };
@@ -136,7 +135,6 @@ async function callOpenAiCompatible(credentials: ModelCredentials, model: string
           ? { max_tokens: MAX_OUTPUT_TOKENS, temperature: 0 }
           : { max_completion_tokens: MAX_OUTPUT_TOKENS, reasoning_effort: "none" }),
     },
-    custom,
   )) as {
     choices?: { message?: { tool_calls?: { function?: { arguments?: unknown } }[] } }[];
     usage?: { prompt_tokens?: number; completion_tokens?: number };

@@ -6,7 +6,7 @@ vi.mock("./guarded-fetch", () => ({ guardedFetch: vi.fn() }));
 
 // The provider is faked: no model is ever called.
 async function failure(status: number, body: object): Promise<ModelError> {
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status })));
+  vi.mocked(guardedFetch).mockResolvedValue(new Response(JSON.stringify(body), { status }));
   const error = await callModel({ provider: "openai", apiKey: "key" }, "system", "question").catch((e: unknown) => e);
   expect(error).toBeInstanceOf(ModelError);
   return error as ModelError;
