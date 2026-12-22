@@ -12,10 +12,7 @@
 import { REVIEW_NOTE_MAX_LENGTH, X_HANDLE_RE, type SignalStatus, type Stage, type Verdict } from "./constants";
 
 export type ReviewInput =
-  | { action: "team_edited" }
-  | { action: "ignored" }
-  | { action: "marked_not_roster" }
-  | { action: "reported_missed"; reviewNote: string };
+  { action: "team_edited" } | { action: "ignored" } | { action: "marked_not_roster" } | { action: "reported_missed"; reviewNote: string };
 
 export type ReviewableSignal = { stage: Stage; verdict: Verdict | null; status: SignalStatus };
 

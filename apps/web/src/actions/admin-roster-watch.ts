@@ -23,8 +23,7 @@ import { SIGNAL_STATUSES, type SignalStatus, type Stage, type Verdict } from "@/
 
 const { entrants, groupEntries, matches, stageContainers, stages, teams, tournaments } = valorantTables;
 
-export type ReviewSignalResult =
-  { ok: true; status: SignalStatus; teamId: number } | { ok: false; error: ReviewError | "notFound"; field?: "reviewNote" };
+export type ReviewSignalResult = { ok: true; status: SignalStatus; teamId: number } | { ok: false; error: ReviewError | "notFound"; field?: "reviewNote" };
 
 /** `revising` is the decision being replaced, when the reviewer went back to a tweet they already handled. */
 export async function reviewRosterSignal(signalId: number, input: ReviewInput, revising: SignalStatus | null = null): Promise<ReviewSignalResult> {

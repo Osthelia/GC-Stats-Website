@@ -142,9 +142,15 @@ function TeamTable({ team, showAgents }: { team: LiveGameTeam; showAgents: boole
         <thead>
           <tr className="font-mono text-[10px] text-neutral-500 uppercase">
             <th className="px-3 py-2 text-left">{team.name}</th>
-            <th className="px-2 py-2 text-right" title={t("kills")}>K</th>
-            <th className="px-2 py-2 text-right" title={t("deaths")}>D</th>
-            <th className="px-3 py-2 text-right" title={t("assists")}>A</th>
+            <th className="px-2 py-2 text-right" title={t("kills")}>
+              K
+            </th>
+            <th className="px-2 py-2 text-right" title={t("deaths")}>
+              D
+            </th>
+            <th className="px-3 py-2 text-right" title={t("assists")}>
+              A
+            </th>
           </tr>
         </thead>
         <tbody>

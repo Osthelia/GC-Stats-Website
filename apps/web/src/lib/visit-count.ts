@@ -35,7 +35,9 @@ function config() {
 
 export function toVisitHash(headers: Headers, day: string, key: string) {
   const agent = headers.get("user-agent") ?? "";
-  const hash = createHmac("sha256", key).update(`${day}\n${getClientIp(headers)}\n${agent}`).digest("hex");
+  const hash = createHmac("sha256", key)
+    .update(`${day}\n${getClientIp(headers)}\n${agent}`)
+    .digest("hex");
   return { day, hash, bot: !agent || isbot(agent) };
 }
 

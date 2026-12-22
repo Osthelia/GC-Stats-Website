@@ -14,7 +14,10 @@ import { z } from "zod";
 const MIN_REFRESH_SECONDS = 6;
 
 const name = z.object({ name: z.string().nullish() }).nullish();
-const int = z.number().nullish().transform((value) => Math.trunc(value ?? 0));
+const int = z
+  .number()
+  .nullish()
+  .transform((value) => Math.trunc(value ?? 0));
 const list = <T extends z.ZodTypeAny>(item: T) =>
   z
     .array(item)
@@ -79,7 +82,11 @@ export function parseSeriesState(raw: unknown): LiveSeries | null {
   };
 }
 
-const teamKey = (value: string) => value.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+const teamKey = (value: string) =>
+  value
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, "");
 
 /**
  * The series with its teams in the order of the match header (team A first). GRID and the site each have their own team ids, so

@@ -78,4 +78,3 @@ describe("hubSignalSchema", () => {
     expect(hubSignalSchema.safeParse({ kind: "other", tweet, result: classified }).success).toBe(false);
   });
 });
-

@@ -40,7 +40,8 @@ import {
   type FieldErrors,
 } from "@/lib/twitch-bot/shared";
 
-export type TwitchActionResult = { ok: true } | { ok: false; error: "validation" | "notFound" | "rateLimited" | "limit" | "unavailable"; fieldErrors?: FieldErrors };
+export type TwitchActionResult =
+  { ok: true } | { ok: false; error: "validation" | "notFound" | "rateLimited" | "limit" | "unavailable"; fieldErrors?: FieldErrors };
 
 const OK = { ok: true } as const;
 const NOT_FOUND = { ok: false, error: "notFound" } as const;

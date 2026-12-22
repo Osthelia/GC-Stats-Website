@@ -50,7 +50,14 @@ export async function setMatchGridSeries(game: GameSlug, matchId: number, input:
         // The stored state belongs to the previous series.
         .onConflictDoUpdate({ target: matchLiveData.matchId, set: { gridSeriesId: seriesId, snapshot: null, attemptedAt: null, fetchedAt: null } });
       await logActivity(
-        { game, subject: "match", subjectId: matchId, event: "updated", description: `Linked match #${matchId} to GRID series ${seriesId}`, actorUserId: userId },
+        {
+          game,
+          subject: "match",
+          subjectId: matchId,
+          event: "updated",
+          description: `Linked match #${matchId} to GRID series ${seriesId}`,
+          actorUserId: userId,
+        },
         tx,
       );
     });

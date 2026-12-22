@@ -505,15 +505,19 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
 
   // Live data of a match from GRID: the series it is linked to, and the last state read from GRID.
   // The snapshot is shared by every replica, so visitors never query GRID themselves (see apps/web lib/grid).
-  const matchLiveData = pgTable(`${p}_match_live_data` as `${P}_match_live_data`, {
-    matchId: bigint("match_id", { mode: "number" })
-      .primaryKey()
-      .references(() => matches.id, { onDelete: "cascade" }),
-    gridSeriesId: text("grid_series_id").notNull(),
-    snapshot: jsonb("snapshot"), // null until GRID answered once
-    attemptedAt: timestamp("attempted_at", { withTimezone: true }), // last request to GRID, success or not
-    fetchedAt: timestamp("fetched_at", { withTimezone: true }), // last successful one, age of the snapshot
-  }, (t) => [uniqueIndex(`${p}_match_live_data_series_unique`).on(t.gridSeriesId)]);
+  const matchLiveData = pgTable(
+    `${p}_match_live_data` as `${P}_match_live_data`,
+    {
+      matchId: bigint("match_id", { mode: "number" })
+        .primaryKey()
+        .references(() => matches.id, { onDelete: "cascade" }),
+      gridSeriesId: text("grid_series_id").notNull(),
+      snapshot: jsonb("snapshot"), // null until GRID answered once
+      attemptedAt: timestamp("attempted_at", { withTimezone: true }), // last request to GRID, success or not
+      fetchedAt: timestamp("fetched_at", { withTimezone: true }), // last successful one, age of the snapshot
+    },
+    (t) => [uniqueIndex(`${p}_match_live_data_series_unique`).on(t.gridSeriesId)],
+  );
 
   const matchSeeds = pgTable(
     `${p}_match_seeds` as `${P}_match_seeds`,

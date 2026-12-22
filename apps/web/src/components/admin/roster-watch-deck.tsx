@@ -163,7 +163,9 @@ export function RosterWatchDeck({ rows, canManage }: { rows: RosterWatchRow[]; c
             </div>
           </div>
           <div className="flex shrink-0 flex-col items-end gap-1">
-            {row.verdict && <Badge variant={row.verdict === "roster" ? "success" : "warning"}>{t(`confidence.${row.verdict === "roster" ? "sure" : "unsure"}`)}</Badge>}
+            {row.verdict && (
+              <Badge variant={row.verdict === "roster" ? "success" : "warning"}>{t(`confidence.${row.verdict === "roster" ? "sure" : "unsure"}`)}</Badge>
+            )}
             {decision && <Badge variant="secondary">{t(`reviewed.${decision}`)}</Badge>}
             <span className="text-xs text-muted-foreground">{t("deck.remaining", { count: queue.length })}</span>
           </div>

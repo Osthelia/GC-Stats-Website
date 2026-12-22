@@ -21,7 +21,10 @@ export const PLAYER_ACTIVITY_DAYS = 90;
 
 /** The X handle of the profile link of a person, lower case, `null` when there is none (see {@link extractProfileHandle}). */
 const PLAYER_HANDLE_RAW = sql`substring(lower(btrim(p.socials->>'twitter')) from ${PLAYER_HANDLE_PATTERN})`;
-const PLAYER_HANDLE = sql`case when ${PLAYER_HANDLE_RAW} in (${sql.join([...RESERVED_X_ROUTES].map((route) => sql`${route}`), sql`, `)}) then null else ${PLAYER_HANDLE_RAW} end`;
+const PLAYER_HANDLE = sql`case when ${PLAYER_HANDLE_RAW} in (${sql.join(
+  [...RESERVED_X_ROUTES].map((route) => sql`${route}`),
+  sql`, `,
+)}) then null else ${PLAYER_HANDLE_RAW} end`;
 
 /**
  * Players the Hub has to watch: active in the game, with an X link on their profile, and a match played

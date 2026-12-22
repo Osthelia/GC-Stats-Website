@@ -24,7 +24,16 @@ const raw = {
       started: true,
       finished: true,
       map: null,
-      teams: [{ name: "Beta Team", side: "attacker", won: true, score: 13, kills: 90, players: [{ name: "p", kills: 20, deaths: 10, killAssistsGiven: 4, character: { name: "jett" } }] }],
+      teams: [
+        {
+          name: "Beta Team",
+          side: "attacker",
+          won: true,
+          score: 13,
+          kills: 90,
+          players: [{ name: "p", kills: 20, deaths: 10, killAssistsGiven: 4, character: { name: "jett" } }],
+        },
+      ],
     },
   ],
 };

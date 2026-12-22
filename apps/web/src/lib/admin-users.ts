@@ -30,7 +30,6 @@ export type AdminUserRow = {
   roles: AdminUserRole[];
 };
 
-
 export const USERS_PAGE_SIZE = 30;
 
 // Roles are fetched in a second pass keyed on this page's user ids — the role join

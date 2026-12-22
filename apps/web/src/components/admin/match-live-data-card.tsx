@@ -64,14 +64,7 @@ export function MatchLiveDataCard({
       <AdminSectionCard title={t("heading")} contentClassName="flex flex-col gap-4">
         {!configured && <p className="rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">{t("notConfigured")}</p>}
         <AdminField label={t("fieldSeriesId")} htmlFor="m-grid-series" required hint={t("hint")} error={error ? t(`error.${error}`) : undefined}>
-          <Input
-            id="m-grid-series"
-            inputMode="numeric"
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            disabled={!canManage}
-            aria-invalid={!!error}
-          />
+          <Input id="m-grid-series" inputMode="numeric" value={value} onChange={(e) => setValue(e.target.value)} disabled={!canManage} aria-invalid={!!error} />
         </AdminField>
         {canManage && (
           <div className="flex flex-wrap gap-2">
