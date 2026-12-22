@@ -72,11 +72,23 @@ export const RESOURCE_ICON_COMPONENTS: Record<ResourceIconKey, React.ComponentTy
   help: CircleHelp,
 };
 
+function getSafeImageSrc(value: string | null | undefined): string | null {
+  if (!value) return null;
+
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 export function ResourceImage({ src, icon, className }: { src: string | null; icon?: string | null; className?: string }) {
   const { imgRef, attemptSrc, failed, handleError } = useImageWithRetry(src);
   const box = cn("size-12 shrink-0 rounded-lg border", className);
+  const safeSrc = getSafeImageSrc(attemptSrc ?? src);
 
-  if (!src || failed) {
+  if (!safeSrc || failed) {
     const key = icon && isResourceIcon(icon) ? icon : null;
     const Icon = key ? RESOURCE_ICON_COMPONENTS[key] : Link2;
     return (
@@ -88,5 +100,5 @@ export function ResourceImage({ src, icon, className }: { src: string | null; ic
     );
   }
 
-  return <img ref={imgRef} src={attemptSrc ?? src} alt="" className={cn(box, "object-contain")} onError={handleError} />;
+  return <img ref={imgRef} src={safeSrc} alt="" className={cn(box, "object-contain")} onError={handleError} />;
 }
