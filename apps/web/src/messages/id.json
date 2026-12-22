@@ -2214,7 +2214,11 @@
         "submit": "Buat",
         "cancel": "Batal",
         "success": "{name} dibuat.",
-        "manage": "Kelola"
+        "manage": "Kelola",
+        "fieldOwner": "Pemilik",
+        "ownerDefault": "Anda (bawaan)",
+        "ownerSearch": "Cari akun…",
+        "ownerNoResults": "Akun tidak ditemukan."
       },
       "edit": {
         "backToList": "← Kembali ke organisasi",

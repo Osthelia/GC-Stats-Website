@@ -2199,7 +2199,11 @@
         "submit": "생성",
         "cancel": "취소",
         "success": "{name}이(가) 생성되었습니다.",
-        "manage": "관리"
+        "manage": "관리",
+        "fieldOwner": "소유자",
+        "ownerDefault": "나 (기본값)",
+        "ownerSearch": "계정 검색…",
+        "ownerNoResults": "계정을 찾을 수 없습니다."
       },
       "edit": {
         "backToList": "← 단체 목록으로",

@@ -19,6 +19,7 @@ import { type GameSlug } from "@gc-stats/db/game";
 import { GameChips } from "@/components/admin/game-chips";
 import { useGame } from "@/lib/use-game";
 import { FormField } from "@/components/admin/form-field";
+import { UserPicker } from "@/components/admin/user-picker";
 import { createOrganization, type CreateOrganizationFieldErrors } from "@/actions/admin-organizations";
 
 export function CreateOrganizationDialog() {
@@ -30,17 +31,20 @@ export function CreateOrganizationDialog() {
   const currentGame = useGame();
   const [name, setName] = useState("");
   const [games, setGames] = useState<GameSlug[]>([currentGame]);
+  // Empty means the creator becomes the owner.
+  const [owner, setOwner] = useState<{ id: string; username: string | null } | null>(null);
 
   function reset() {
     setName("");
     setGames([currentGame]);
+    setOwner(null);
     setFieldErrors({});
   }
 
   function handleSubmit() {
     setFieldErrors({});
     startTransition(async () => {
-      const result = await createOrganization({ name, games });
+      const result = await createOrganization({ name, games, ownerUserId: owner?.id ?? null });
       if (!result.ok) {
         setFieldErrors(result.fieldErrors);
         return;
@@ -78,6 +82,15 @@ export function CreateOrganizationDialog() {
             </FormField>
             <FormField label={t("edit.fieldGames")} htmlFor="create-organization-games" required error={err("games")}>
               <GameChips id="create-organization-games" value={games} onChange={setGames} invalid={!!fieldErrors.games} />
+            </FormField>
+            <FormField label={t("create.fieldOwner")} htmlFor="create-organization-owner" error={err("owner")}>
+              <UserPicker
+                value={owner}
+                onChange={setOwner}
+                placeholder={t("create.ownerDefault")}
+                searchPlaceholder={t("create.ownerSearch")}
+                noResultsLabel={t("create.ownerNoResults")}
+              />
             </FormField>
           </div>
 

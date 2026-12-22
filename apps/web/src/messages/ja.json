@@ -2207,7 +2207,11 @@
         "submit": "作成",
         "cancel": "キャンセル",
         "success": "{name} を作成しました。",
-        "manage": "管理"
+        "manage": "管理",
+        "fieldOwner": "オーナー",
+        "ownerDefault": "自分（デフォルト）",
+        "ownerSearch": "アカウントを検索…",
+        "ownerNoResults": "アカウントが見つかりません。"
       },
       "edit": {
         "backToList": "← 組織一覧に戻る",

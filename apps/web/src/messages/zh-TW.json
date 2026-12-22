@@ -2199,7 +2199,11 @@
         "submit": "建立",
         "cancel": "取消",
         "success": "{name} 已建立。",
-        "manage": "管理"
+        "manage": "管理",
+        "fieldOwner": "擁有者",
+        "ownerDefault": "你（預設）",
+        "ownerSearch": "搜尋帳號…",
+        "ownerNoResults": "找不到帳號。"
       },
       "edit": {
         "backToList": "← 返回機構列表",

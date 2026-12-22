@@ -1,14 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { Profile } from "@osthelia/auth/server";
+import type { Organization, Profile } from "@osthelia/auth/server";
 
 const secret = `whsec_${Buffer.from("test-signing-key-for-the-webhook").toString("base64")}`;
 const updateProfileCopy = vi.hoisted(() => vi.fn());
 vi.hoisted(() => {
   process.env.OSTHELIA_ID_WEBHOOK_SECRET = `whsec_${Buffer.from("test-signing-key-for-the-webhook").toString("base64")}`;
 });
+const syncOrganizationCopy = vi.hoisted(() => vi.fn());
+const clearDeletedOrganization = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/osthelia-profile", () => ({ updateProfileCopy }));
 const account = vi.hoisted(() => ({ deleteSiteUser: vi.fn(), revokeSiteSessions: vi.fn() }));
 vi.mock("@/lib/osthelia-account", () => account);
+vi.mock("@/lib/osthelia-organizations", () => ({ syncOrganizationCopy, clearDeletedOrganization }));
 
 import { POST } from "./route";
 
@@ -46,8 +49,22 @@ async function delivery(event: unknown, overrides: { id?: string; signWith?: str
   });
 }
 
+const organization: Organization = {
+  id: "42",
+  slug: "acme",
+  name: "Acme",
+  logo: null,
+  bio: null,
+  socials: [],
+  country_code: null,
+  secondary_country_code: null,
+  members: [{ user_id: user.id, role: "owner" }],
+};
+
 beforeEach(() => {
   updateProfileCopy.mockReset();
+  syncOrganizationCopy.mockReset();
+  clearDeletedOrganization.mockReset();
   account.deleteSiteUser.mockReset();
   account.revokeSiteSessions.mockReset();
 });
@@ -104,5 +121,31 @@ describe("POST /api/osthelia/webhook", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     const response = await POST(await delivery({ type: "user.updated", data: { user } }));
     expect(response.status).toBe(500);
+  });
+
+  it.each([
+    ["organization.created", { organization }],
+    ["organization.updated", { organization }],
+    ["organization.member.added", { organization, user_id: user.id }],
+    ["organization.member.removed", { organization, user_id: user.id }],
+    ["organization.member.role_changed", { organization, user_id: user.id }],
+  ])("refreshes the organization copy on %s, with when it happened", async (type, data) => {
+    const occurredAt = "2026-12-22T10:00:00.123Z";
+    const response = await POST(await delivery({ type, occurred_at: occurredAt, data }));
+    expect(response.status).toBe(200);
+    expect(syncOrganizationCopy).toHaveBeenCalledWith(organization, occurredAt);
+  });
+
+  it("applies an organization snapshot that doesn't say when it happened", async () => {
+    const response = await POST(await delivery({ type: "organization.updated", data: { organization } }));
+    expect(response.status).toBe(200);
+    expect(syncOrganizationCopy).toHaveBeenCalledWith(organization, undefined);
+  });
+
+  it("clears the organization's dashboard access on organization.deleted", async () => {
+    const response = await POST(await delivery({ type: "organization.deleted", data: { organization_id: "42" } }));
+    expect(response.status).toBe(200);
+    expect(clearDeletedOrganization).toHaveBeenCalledWith("42");
+    expect(syncOrganizationCopy).not.toHaveBeenCalled();
   });
 });

@@ -10,6 +10,7 @@
  */
 
 import { ostheliaServer } from "@/lib/osthelia";
+import { clearDeletedOrganization, syncOrganizationCopy } from "@/lib/osthelia-organizations";
 import { updateProfileCopy } from "@/lib/osthelia-profile";
 import { deleteSiteUser, revokeSiteSessions } from "@/lib/osthelia-account";
 
@@ -19,4 +20,10 @@ export const POST = ostheliaServer.webhookHandler({
   onUserUpdated: ({ user }) => updateProfileCopy(user),
   onUserDeleted: ({ user_id }) => deleteSiteUser(user_id),
   onSessionsRevoked: ({ user_id }) => revokeSiteSessions(user_id),
+  onOrganizationCreated: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationUpdated: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationDeleted: ({ organization_id }) => clearDeletedOrganization(organization_id),
+  onOrganizationMemberAdded: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationMemberRemoved: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationMemberRoleChanged: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
 });

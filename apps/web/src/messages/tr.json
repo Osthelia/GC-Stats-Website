@@ -2207,7 +2207,11 @@
         "submit": "Oluştur",
         "cancel": "İptal",
         "success": "{name} oluşturuldu.",
-        "manage": "Yönet"
+        "manage": "Yönet",
+        "fieldOwner": "Sahip",
+        "ownerDefault": "Sen (varsayılan)",
+        "ownerSearch": "Hesap ara…",
+        "ownerNoResults": "Hesap bulunamadı."
       },
       "edit": {
         "backToList": "← Organizasyonlara dön",

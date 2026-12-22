@@ -2211,7 +2211,11 @@
         "submit": "Crear",
         "cancel": "Cancelar",
         "success": "{name} creada.",
-        "manage": "Gestionar"
+        "manage": "Gestionar",
+        "fieldOwner": "Propietario",
+        "ownerDefault": "Tú (por defecto)",
+        "ownerSearch": "Buscar una cuenta…",
+        "ownerNoResults": "No se encontró ninguna cuenta."
       },
       "edit": {
         "backToList": "← Volver a las organizaciones",

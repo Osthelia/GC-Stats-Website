@@ -2207,7 +2207,11 @@
         "submit": "Create",
         "cancel": "Cancel",
         "success": "{name} created.",
-        "manage": "Manage"
+        "manage": "Manage",
+        "fieldOwner": "Owner",
+        "ownerDefault": "You (default)",
+        "ownerSearch": "Search for an account…",
+        "ownerNoResults": "No account found."
       },
       "edit": {
         "backToList": "← Back to organizations",

@@ -3,8 +3,8 @@
  *
  * Shared safety invariants for organization_access, enforced identically
  * whether the caller is /admin or /dashboard: owner-only grants, protecting
- * an existing owner's access, role ids scoped to the organization, and
- * keeping at least one owner so an org never locks itself out.
+ * an existing owner's access, and role ids scoped to the organization.
+ * Osthelia ID keeps every organization with at least one owner.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -13,7 +13,7 @@
 
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
-import { organizationAccess, organizationRoles } from "@gc-stats/db";
+import { organizationRoles } from "@gc-stats/db";
 
 // Shared safety invariants for organization_access, enforced identically
 // whether the caller is /admin (actions/admin-organizations.ts) or
@@ -49,13 +49,4 @@ export async function assertRolesGrantable(organizationId: number, selection: Ac
 export function assertCanModifyGrant(existingIsOwner: boolean, actorIsOwner: boolean): string | null {
   if (existingIsOwner && !actorIsOwner) return "ownerOnly";
   return null;
-}
-
-/** Org must always keep at least one owner — this is the only thing standing between an org and permanently locking itself out of /dashboard. */
-export async function isLastOwnerAccess(organizationId: number, accessId: number): Promise<boolean> {
-  const owners = await db
-    .select({ id: organizationAccess.id })
-    .from(organizationAccess)
-    .where(and(eq(organizationAccess.organizationId, organizationId), eq(organizationAccess.isOwner, true)));
-  return owners.length === 1 && owners[0]?.id === accessId;
 }

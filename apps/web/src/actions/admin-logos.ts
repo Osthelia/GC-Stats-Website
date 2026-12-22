@@ -22,6 +22,7 @@ import { closeRange, isRangeOrderInvalid, openRangeFrom } from "@/lib/daterange"
 import { logoGameClause, logoGameOf, type LogoEntityType } from "@/lib/admin-logos";
 import { logActivity, type ActivityLogClient, type ActivitySubject } from "@/lib/activity-log";
 import type { GameSlug } from "@gc-stats/db/game";
+import { sendOrganizationLogo } from "@/lib/osthelia-organizations";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const THEMES = ["light", "dark"] as const;
@@ -165,6 +166,7 @@ export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityTyp
     console.error("[logos] database write failed (%s #%d)", entityType, entityId, error);
     return { ok: false, fieldErrors: { file: "saveFailed" } };
   }
+  if (entityType === "organization") await sendOrganizationLogo(entityId);
 
   return { ok: true };
 }
@@ -256,6 +258,7 @@ export async function updateEntityLogo(game: GameSlug, entityType: LogoEntityTyp
     await tx.update(logos).set({ theme, period }).where(eq(logos.id, logoId));
     await logLogoChange(tx, game, entityType, existing.entityId, actorUserId, "Updated", logoId);
   });
+  if (entityType === "organization") await sendOrganizationLogo(existing.entityId);
 
   return { ok: true };
 }
@@ -277,6 +280,7 @@ export async function deleteEntityLogo(game: GameSlug, entityType: LogoEntityTyp
     await logLogoChange(tx, game, entityType, row.entityId, actorUserId, "Deleted", logoId);
   });
   await deleteLogoFiles(entityType, logoId).catch(() => {});
+  if (entityType === "organization") await sendOrganizationLogo(row.entityId);
 
   return { ok: true };
 }

@@ -701,6 +701,20 @@
       "when": 1797769531950,
       "tag": "0099_users_pronouns_text",
       "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1797930820246,
+      "tag": "0100_osthelia_organizations",
+      "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1797930839675,
+      "tag": "0101_passkey_reset_notice",
+      "breakpoints": true
     }
   ]
 }
