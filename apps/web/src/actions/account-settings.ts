@@ -16,7 +16,7 @@ import bcrypt from "bcryptjs";
 import { and, eq } from "drizzle-orm";
 import { getLocale, getTranslations } from "next-intl/server";
 import { adminDb as db } from "@gc-stats/db/client";
-import { users, accounts, authenticators } from "@gc-stats/db";
+import { users, accounts, authenticators, newsAuthors } from "@gc-stats/db";
 import { auth } from "@/auth";
 import { countAuthMethods } from "@/lib/account-security";
 import { createVerificationToken, consumeVerificationToken } from "@/lib/verification-tokens";
@@ -237,6 +237,8 @@ export async function deleteAccount(currentPassword: string): Promise<ActionResu
 
   // Before the delete: the channel rows cascade away with the ids needed to unsubscribe.
   await disconnectUserChannels(userId);
+  // The byline and its articles stay, but the foreign key would block the delete.
+  await db.update(newsAuthors).set({ userId: null }).where(eq(newsAuthors.userId, userId));
   await db.delete(users).where(eq(users.id, userId));
   await logAccountActivity({ userId, event: "deleted", description: "Account deleted by its owner", properties: { section: "account" } });
   return { ok: true };

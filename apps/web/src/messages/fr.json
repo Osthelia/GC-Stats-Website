@@ -3657,6 +3657,7 @@
           "invalidRole": "Ce rôle n'est plus valide.",
           "invalidLane": "Une lane n'est pas valide.",
           "logoNotFound": "Cette entrée de logo n'existe plus.",
+          "logoOverlap": "Cette période chevauche un autre logo de l'historique.",
           "alreadyLinked": "Ce joueur est déjà lié à un autre compte.",
           "unknownField": "Champ non pris en charge.",
           "unknown": "Erreur inconnue.",
@@ -5085,7 +5086,8 @@
             "mergeInvalidRoundRange": "Le premier round de chaque segment doit précéder son dernier round.",
             "mergeMapNotFound": "Cette map n'existe plus."
           },
-          "resultLocked": "Résultat conservé : des matchs suivants ont déjà commencé, le vainqueur et le score de ce match n'ont pas été modifiés."
+          "resultLocked": "Résultat conservé : des matchs suivants ont déjà commencé, le vainqueur et le score de ce match n'ont pas été modifiés.",
+          "resultKept": "Résultat conservé : il n'y a plus assez de maps jouées pour confirmer le score enregistré. Vérifiez le résultat de ce match."
         },
         "draft": {
           "metaTitle": "Draft",
@@ -5302,7 +5304,8 @@
             "riotTournamentRealm": "Cette partie a été jouée sur le royaume du tournoi, elle ne peut donc pas être récupérée depuis l'API de Riot."
           },
           "lineupButton": "Composition",
-          "resultLocked": "Résultat conservé : des matchs suivants ont déjà commencé, le vainqueur et le score de ce match n'ont pas été modifiés."
+          "resultLocked": "Résultat conservé : des matchs suivants ont déjà commencé, le vainqueur et le score de ce match n'ont pas été modifiés.",
+          "resultKept": "Résultat conservé : il n'y a plus assez de maps jouées pour confirmer le score enregistré. Vérifiez le résultat de ce match."
         },
         "liquipediaImportButton": "Import de match Liquipedia",
         "lineup": {

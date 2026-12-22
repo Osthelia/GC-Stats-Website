@@ -13,15 +13,17 @@
 
 "use server";
 
-import { and, eq, isNull, ne, sql } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { logos, organizations, PERMISSIONS, gameTables } from "@gc-stats/db";
 import { tryStoreLogoPair, tryReplaceLogoFiles, deleteLogoFiles, validateImageBuffer, MAX_IMAGE_BYTES } from "@gc-stats/storage";
 import { requireActorPermission } from "@/lib/rbac";
-import { closeRange, isRangeOrderInvalid, rangeLower, rangeUpper, utcDayBound, utcDayPeriod } from "@/lib/daterange";
-import { logoGameClause, logoGameOf, type LogoEntityType } from "@/lib/admin-logos";
+import { closeRange, isRangeOrderInvalid, utcDayBound, utcDayPeriod } from "@/lib/daterange";
+import { logoGameClause, logoGameOf, planLogoPeriod, type LogoConflict, type LogoEntityType } from "@/lib/admin-logos";
 import { logActivity, type ActivityLogClient, type ActivitySubject } from "@/lib/activity-log";
 import type { GameSlug } from "@gc-stats/db/game";
+
+export type { LogoConflict };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const THEMES = ["light", "dark"] as const;
@@ -80,55 +82,6 @@ async function entityExists(game: GameSlug, entityType: LogoEntityType, entityId
   if (entityType === "point-type") return (await db.select({ id: pointTypes.id }).from(pointTypes).where(eq(pointTypes.id, entityId)).limit(1)).length > 0;
   if (entityType === "tournament") return (await db.select({ id: tournaments.id }).from(tournaments).where(eq(tournaments.id, entityId)).limit(1)).length > 0;
   return (await db.select({ id: people.id }).from(people).where(eq(people.id, entityId)).limit(1)).length > 0;
-}
-
-/** Dates of the entry a new period collides with, null for an unbounded side. */
-export type LogoConflict = { since: string | null; until: string | null };
-
-/**
- * Where a period fits in the history of an entity+theme, checked before anything is stored or written:
- * `toClose` lists the current logos an ongoing period takes over from, `toReplace` the ongoing logos starting
- * the same day (only with `replaceSameStart`), `conflict` is the first entry it would still overlap (the `logos_no_overlap` constraint would reject the write).
- */
-async function planLogoPeriod(
-  game: GameSlug,
-  entityType: LogoEntityType,
-  entityId: number,
-  theme: string | null,
-  from: string,
-  until: string,
-  { excludeId, replaceSameStart = false }: { excludeId?: string; replaceSameStart?: boolean } = {},
-): Promise<{ toClose: { id: string; period: string }[]; toReplace: { id: string }[]; conflict: LogoConflict | null }> {
-  const takesOver =
-    !until && from
-      ? sql<boolean>`${logos.period} @> CURRENT_TIMESTAMP AND (lower_inf(${logos.period}) OR lower(${logos.period}) < ${utcDayBound(from)}::timestamptz)`
-      : sql<boolean>`false`;
-
-  const replaces =
-    replaceSameStart && !until && from
-      ? sql<boolean>`upper_inf(${logos.period}) AND lower(${logos.period}) IS NOT DISTINCT FROM ${utcDayBound(from)}::timestamptz`
-      : sql<boolean>`false`;
-
-  const overlapping = await db
-    .select({ id: logos.id, period: logos.period, takesOver, replaces })
-    .from(logos)
-    .where(
-      and(
-        eq(logos.entityType, entityType),
-        logoGameClause(entityType, game),
-        eq(logos.entityId, entityId),
-        theme ? eq(logos.theme, theme) : isNull(logos.theme),
-        excludeId ? ne(logos.id, excludeId) : undefined,
-        sql`${logos.period} && ${utcDayPeriod(from, until)}::tstzrange`,
-      ),
-    );
-
-  const blocking = overlapping.find((row) => !row.takesOver && !row.replaces);
-  return {
-    toClose: overlapping.filter((row) => row.takesOver),
-    toReplace: overlapping.filter((row) => row.replaces),
-    conflict: blocking ? { since: rangeLower(blocking.period)?.slice(0, 10) ?? null, until: rangeUpper(blocking.period)?.slice(0, 10) ?? null } : null,
-  };
 }
 
 export type UploadLogoField = "file" | "theme" | "from" | "until";

@@ -13,8 +13,8 @@
 
 "use server";
 
-import { logoGameClause, logoGameOf } from "@/lib/admin-logos";
-import { and, eq, ne, isNull, sql } from "drizzle-orm";
+import { logoGameOf, planLogoPeriod } from "@/lib/admin-logos";
+import { and, eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { logos, sharedPeople, PERMISSIONS, gameTables } from "@gc-stats/db";
 import { deleteLogoFiles } from "@gc-stats/storage";
@@ -295,33 +295,23 @@ async function applyChangeRequestItem(
   if (field === "logo") {
     const v = newValue as { logoId: string; theme: string | null; since: string; until: string | null };
     const period = utcDayPeriod(v.since, v.until);
-    // Without a start date there is nothing to close the current logo at.
-    const isOngoing = !v.until && !!v.since;
+    // Same rules as an upload from the logo manager.
+    const plan = await planLogoPeriod(game, subjectType, subjectId, v.theme, v.since, v.until ?? "", { replaceSameStart: true });
+    if (plan.conflict) throw new Error("logoOverlap");
     await db.transaction(async (tx) => {
-      if (isOngoing) {
-        const openElsewhere = await tx
-          .select({ id: logos.id, period: logos.period })
-          .from(logos)
-          .where(
-            and(
-              eq(logos.entityType, subjectType),
-              logoGameClause(subjectType, game),
-              eq(logos.entityId, subjectId),
-              v.theme ? eq(logos.theme, v.theme) : isNull(logos.theme),
-              sql`${logos.period} @> CURRENT_TIMESTAMP`,
-            ),
-          );
-        for (const row of openElsewhere) {
-          await tx
-            .update(logos)
-            .set({ period: closeRange(row.period, utcDayBound(v.since)) })
-            .where(eq(logos.id, row.id));
-        }
+      for (const row of plan.toClose) {
+        await tx
+          .update(logos)
+          .set({ period: closeRange(row.period, utcDayBound(v.since)) })
+          .where(eq(logos.id, row.id));
       }
+      for (const row of plan.toReplace) await tx.delete(logos).where(eq(logos.id, row.id));
       await tx
         .insert(logos)
         .values({ id: v.logoId, entityType: subjectType, entityId: subjectId, game: logoGameOf(subjectType, game), period, theme: v.theme, isVisible: true });
     });
+    // Only once the rows are gone for good, a rolled back write keeps its files.
+    for (const row of plan.toReplace) await deleteLogoFiles(subjectType, row.id).catch(() => {});
     return;
   }
   if (field === "logo_edit") {
@@ -333,29 +323,14 @@ async function applyChangeRequestItem(
       .limit(1);
     if (!existing) throw new Error("logoNotFound");
     const period = utcDayPeriod(v.since, v.until);
-    // Without a start date there is nothing to close the current logo at.
-    const isOngoing = !v.until && !!v.since;
+    const plan = await planLogoPeriod(game, subjectType, existing.entityId, v.theme, v.since, v.until ?? "", { excludeId: v.logoId });
+    if (plan.conflict) throw new Error("logoOverlap");
     await db.transaction(async (tx) => {
-      if (isOngoing) {
-        const openElsewhere = await tx
-          .select({ id: logos.id, period: logos.period })
-          .from(logos)
-          .where(
-            and(
-              eq(logos.entityType, subjectType),
-              logoGameClause(subjectType, game),
-              eq(logos.entityId, existing.entityId),
-              v.theme ? eq(logos.theme, v.theme) : isNull(logos.theme),
-              ne(logos.id, v.logoId),
-              sql`${logos.period} @> CURRENT_TIMESTAMP`,
-            ),
-          );
-        for (const row of openElsewhere) {
-          await tx
-            .update(logos)
-            .set({ period: closeRange(row.period, utcDayBound(v.since)) })
-            .where(eq(logos.id, row.id));
-        }
+      for (const row of plan.toClose) {
+        await tx
+          .update(logos)
+          .set({ period: closeRange(row.period, utcDayBound(v.since)) })
+          .where(eq(logos.id, row.id));
       }
       await tx.update(logos).set({ theme: v.theme, period }).where(eq(logos.id, v.logoId));
     });

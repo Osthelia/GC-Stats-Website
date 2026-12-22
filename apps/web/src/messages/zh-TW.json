@@ -3657,6 +3657,7 @@
           "invalidRole": "該角色已不再有效。",
           "invalidLane": "有一條分路無效。",
           "logoNotFound": "該商標記錄已不存在。",
+          "logoOverlap": "此期間與歷史紀錄中的另一個標誌重疊。",
           "alreadyLinked": "該選手已綁定至另一個帳戶。",
           "unknownField": "不受支援的欄位。",
           "unknown": "未知錯誤。",
@@ -5083,7 +5084,8 @@
             "mergeInvalidRoundRange": "每個分段的起始回合必須早於其結束回合。",
             "mergeMapNotFound": "該地圖已不存在。"
           },
-          "resultLocked": "結果已保留：後續比賽已經開始，因此本場比賽的勝方和比分未變更。"
+          "resultLocked": "結果已保留：後續比賽已經開始，因此本場比賽的勝方和比分未變更。",
+          "resultKept": "結果已保留：已進行的地圖數量不足以確認記錄的比分。請檢查本場比賽的結果。"
         },
         "liquipediaImportButton": "Liquipedia 比賽匯入",
         "draft": {
@@ -5301,7 +5303,8 @@
             "riotTournamentRealm": "此對局是在錦標賽伺服器（tournament realm）上進行的，因此無法從 Riot API 取得。"
           },
           "lineupButton": "出賽陣容",
-          "resultLocked": "結果已保留：後續比賽已經開始，因此本場比賽的勝方和比分未變更。"
+          "resultLocked": "結果已保留：後續比賽已經開始，因此本場比賽的勝方和比分未變更。",
+          "resultKept": "結果已保留：已進行的地圖數量不足以確認記錄的比分。請檢查本場比賽的結果。"
         },
         "lineup": {
           "metaTitle": "出賽陣容",

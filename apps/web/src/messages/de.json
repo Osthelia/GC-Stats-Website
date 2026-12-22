@@ -3657,6 +3657,7 @@
           "invalidRole": "Die Rolle ist nicht mehr gültig.",
           "invalidLane": "Eine Lane ist ungültig.",
           "logoNotFound": "Der Logo Eintrag existiert nicht mehr.",
+          "logoOverlap": "Dieser Zeitraum überschneidet sich mit einem anderen Logo im Verlauf.",
           "alreadyLinked": "Diese:r Spieler:in ist bereits mit einem anderen Konto verknüpft.",
           "unknownField": "Nicht unterstütztes Feld.",
           "unknown": "Unbekannter Fehler.",
@@ -5079,7 +5080,8 @@
             "mergeInvalidRoundRange": "Die erste Runde jedes Segments muss vor der letzten Runde liegen.",
             "mergeMapNotFound": "Diese Map existiert nicht mehr."
           },
-          "resultLocked": "Ergebnis beibehalten: Spätere Matches haben bereits begonnen, daher wurden Sieger und Ergebnis dieses Matches nicht geändert."
+          "resultLocked": "Ergebnis beibehalten: Spätere Matches haben bereits begonnen, daher wurden Sieger und Ergebnis dieses Matches nicht geändert.",
+          "resultKept": "Ergebnis beibehalten: Es gibt nicht mehr genug gespielte Maps, um den erfassten Spielstand zu bestätigen. Prüfe das Ergebnis dieses Matches."
         },
         "draft": {
           "metaTitle": "Draft",
@@ -5296,7 +5298,8 @@
             "riotTournamentRealm": "Dieses Spiel wurde im Turnier-Realm gespielt und kann nicht über die Riot-API abgerufen werden."
           },
           "lineupButton": "Aufstellung",
-          "resultLocked": "Ergebnis beibehalten: Spätere Matches haben bereits begonnen, daher wurden Sieger und Ergebnis dieses Matches nicht geändert."
+          "resultLocked": "Ergebnis beibehalten: Spätere Matches haben bereits begonnen, daher wurden Sieger und Ergebnis dieses Matches nicht geändert.",
+          "resultKept": "Ergebnis beibehalten: Es gibt nicht mehr genug gespielte Maps, um den erfassten Spielstand zu bestätigen. Prüfe das Ergebnis dieses Matches."
         },
         "liquipediaImportButton": "Liquipedia Match Import",
         "lineup": {

@@ -3657,6 +3657,7 @@
           "invalidRole": "Vai trò không còn hợp lệ.",
           "invalidLane": "Có một đường không hợp lệ.",
           "logoNotFound": "Mục logo không còn tồn tại.",
+          "logoOverlap": "Khoảng thời gian này trùng với một logo khác trong lịch sử.",
           "alreadyLinked": "Tuyển thủ này đã được liên kết với một tài khoản khác.",
           "unknownField": "Trường không được hỗ trợ.",
           "unknown": "Lỗi không xác định.",
@@ -5083,7 +5084,8 @@
             "mergeInvalidRoundRange": "Round đầu của mỗi đoạn phải trước round cuối của nó.",
             "mergeMapNotFound": "Bản đồ này không còn tồn tại."
           },
-          "resultLocked": "Kết quả được giữ nguyên: các trận tiếp theo đã bắt đầu nên đội thắng và tỷ số của trận này không thay đổi."
+          "resultLocked": "Kết quả được giữ nguyên: các trận tiếp theo đã bắt đầu nên đội thắng và tỷ số của trận này không thay đổi.",
+          "resultKept": "Đã giữ nguyên kết quả: không còn đủ bản đồ đã đấu để xác nhận tỷ số đã ghi. Hãy kiểm tra kết quả trận đấu này."
         },
         "liquipediaImportButton": "Nhập trận đấu từ Liquipedia",
         "draft": {
@@ -5301,7 +5303,8 @@
             "riotTournamentRealm": "Ván này được chơi trên tournament realm nên không thể lấy từ Riot API."
           },
           "lineupButton": "Đội hình ra sân",
-          "resultLocked": "Kết quả được giữ nguyên: các trận tiếp theo đã bắt đầu nên đội thắng và tỷ số của trận này không thay đổi."
+          "resultLocked": "Kết quả được giữ nguyên: các trận tiếp theo đã bắt đầu nên đội thắng và tỷ số của trận này không thay đổi.",
+          "resultKept": "Đã giữ nguyên kết quả: không còn đủ bản đồ đã đấu để xác nhận tỷ số đã ghi. Hãy kiểm tra kết quả trận đấu này."
         },
         "lineup": {
           "metaTitle": "Đội hình ra sân",

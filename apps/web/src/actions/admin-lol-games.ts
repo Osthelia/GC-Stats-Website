@@ -25,7 +25,7 @@ import { draftProblem, draftStep, stepSide, type DraftEntry, type DraftProblem, 
 import { hasAccess, requireActorPermission } from "@/lib/rbac";
 import { matchTag } from "@/lib/cache-tags";
 import { getAdminMatch, type AdminMatchDetail } from "@/lib/admin-matches";
-import { maybeAutoCompleteMatchFromMaps } from "@/lib/bracket/auto-complete-match";
+import { maybeAutoCompleteMatchFromMaps, type MatchSyncWarning } from "@/lib/bracket/auto-complete-match";
 import { diffChanges, logActivity } from "@/lib/activity-log";
 import { ensurePatchCatalog, fetchChampionNamesForPatch, getBuildOptions } from "@/lib/data-dragon-client";
 import {
@@ -72,7 +72,7 @@ export type LeagueGameInput = {
 };
 export type LeagueGameResult =
   { ok: true; id: number; resultLocked?: boolean } | { ok: false; error: "notFound" } | { ok: false; fieldErrors: LeagueGameFieldErrors };
-export type DeleteLeagueGameResult = { ok: true; resultLocked?: boolean } | { ok: false; error: "notFound" };
+export type DeleteLeagueGameResult = { ok: true; resultLocked?: boolean; resultKept?: boolean } | { ok: false; error: "notFound" };
 
 const RIOT_MATCH_ID_RE = /^[A-Z0-9]+_\d+$/;
 
@@ -93,12 +93,12 @@ function entrantOfSide(side: LeagueSide, blueEntrantId: number, entrantAId: numb
 }
 
 /** Keeps the match score in line with its games after a manual change; never fails the save itself. */
-async function syncMatchScoreFromGames(game: GameSlug, matchId: number): Promise<boolean> {
+async function syncMatchScoreFromGames(game: GameSlug, matchId: number): Promise<MatchSyncWarning | undefined> {
   try {
-    return (await maybeAutoCompleteMatchFromMaps(game, matchId)) === "resultLocked";
+    return await maybeAutoCompleteMatchFromMaps(game, matchId);
   } catch (err) {
     console.warn("[admin-lol-games] match score sync failed for match #%s: %s", matchId, err instanceof Error ? err.message : String(err));
-    return false;
+    return undefined;
   }
 }
 
@@ -197,7 +197,7 @@ export async function addLeagueGame(game: GameSlug, tournamentId: number, matchI
     );
     return row;
   });
-  const resultLocked = await syncMatchScoreFromGames(game, matchId);
+  const resultLocked = (await syncMatchScoreFromGames(game, matchId)) === "resultLocked";
   updateTag(matchTag(game, matchId));
   after(() => ensurePatchCatalog(match.patch));
 
@@ -247,7 +247,7 @@ export async function updateLeagueGame(
       );
     }
   });
-  const resultLocked = await syncMatchScoreFromGames(game, matchId);
+  const resultLocked = (await syncMatchScoreFromGames(game, matchId)) === "resultLocked";
   updateTag(matchTag(game, matchId));
   after(() => ensurePatchCatalog(match.patch));
 
@@ -413,10 +413,10 @@ export async function deleteLeagueGame(game: GameSlug, tournamentId: number, mat
       tx,
     );
   });
-  const resultLocked = await syncMatchScoreFromGames(game, matchId);
+  const warning = await syncMatchScoreFromGames(game, matchId);
   updateTag(matchTag(game, matchId));
 
-  return { ok: true, resultLocked };
+  return { ok: true, resultLocked: warning === "resultLocked", resultKept: warning === "resultKept" };
 }
 
 // --- Liquipedia wikicode import --------------------------------------------

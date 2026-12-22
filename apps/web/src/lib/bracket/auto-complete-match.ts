@@ -20,6 +20,8 @@ import { listMatchMapResults } from "./repository";
 import { reopenMatchResult } from "./reopen-match-result";
 import { gameHasMaps, type GameSlug } from "@gc-stats/db/game";
 
+export type MatchSyncWarning = "resultLocked" | "resultKept";
+
 /**
  * Recomputes the series score from its completed maps. An undecided match
  * gets the running score; once decided, the result goes through the same
@@ -30,14 +32,15 @@ import { gameHasMaps, type GameSlug } from "@gc-stats/db/game";
  * An already completed match follows its corrected maps too. A new winner, or
  * a series no longer decided, first takes back the old propagation, which is
  * only possible while nothing fed by the result has started: otherwise the
- * match is left as is and "resultLocked" is returned. Forfeits are never
- * touched.
+ * match is left as is and "resultLocked" is returned. "resultKept" means the
+ * remaining maps are too few to contradict the recorded result, which the
+ * caller reports after a map removal. Forfeits are never touched.
  *
  * Always called AFTER the map data transaction has committed, never nested
  * inside it — `resolveMatch` opens its own transaction on a separate
  * connection, which would not see uncommitted writes from an outer one.
  */
-export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: number): Promise<"resultLocked" | undefined> {
+export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: number): Promise<MatchSyncWarning | undefined> {
   const { matches } = gameTables(game);
   const [match] = await db.select().from(matches).where(eq(matches.id, matchId)).limit(1);
   if (!match) return;
@@ -89,7 +92,7 @@ export async function maybeAutoCompleteMatchFromMaps(game: GameSlug, matchId: nu
     if (winnerId === null) {
       // Maps of older matches may be partly filled in: only a full series can contradict the recorded result.
       const recordedMaps = match.bestOf === 1 ? 1 : (match.scoreA ?? Infinity) + (match.scoreB ?? Infinity);
-      if (playedMaps.length < recordedMaps) return;
+      if (playedMaps.length < recordedMaps) return "resultKept";
     } else if (winnerId === match.entrantAId ? winsA <= winsB : winsB <= winsA) {
       return;
     }

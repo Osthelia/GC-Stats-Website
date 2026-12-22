@@ -3657,6 +3657,7 @@
           "invalidRole": "Rola nie jest już prawidłowa.",
           "invalidLane": "Jedna z linii jest nieprawidłowa.",
           "logoNotFound": "Wpis logo już nie istnieje.",
+          "logoOverlap": "Ten okres nakłada się na inne logo w historii.",
           "alreadyLinked": "Ta zawodniczka jest już powiązana z innym kontem.",
           "unknownField": "Nieobsługiwane pole.",
           "unknown": "Nieznany błąd.",
@@ -5079,7 +5080,8 @@
             "mergeInvalidRoundRange": "Pierwsza runda każdego segmentu musi być przed ostatnią.",
             "mergeMapNotFound": "Ta mapa już nie istnieje."
           },
-          "resultLocked": "Wynik zachowany: kolejne mecze już się rozpoczęły, więc zwycięzca i wynik tego meczu nie zostały zmienione."
+          "resultLocked": "Wynik zachowany: kolejne mecze już się rozpoczęły, więc zwycięzca i wynik tego meczu nie zostały zmienione.",
+          "resultKept": "Wynik zachowany: nie ma już wystarczającej liczby rozegranych map, aby potwierdzić zapisany rezultat. Sprawdź wynik tego meczu."
         },
         "draft": {
           "metaTitle": "Draft",
@@ -5296,7 +5298,8 @@
             "riotTournamentRealm": "Ta gra odbyła się w realmie turniejowym, więc nie można jej pobrać z API Riot."
           },
           "lineupButton": "Ustawienie",
-          "resultLocked": "Wynik zachowany: kolejne mecze już się rozpoczęły, więc zwycięzca i wynik tego meczu nie zostały zmienione."
+          "resultLocked": "Wynik zachowany: kolejne mecze już się rozpoczęły, więc zwycięzca i wynik tego meczu nie zostały zmienione.",
+          "resultKept": "Wynik zachowany: nie ma już wystarczającej liczby rozegranych map, aby potwierdzić zapisany rezultat. Sprawdź wynik tego meczu."
         },
         "liquipediaImportButton": "Import meczu z Liquipedii",
         "lineup": {

@@ -17,6 +17,7 @@ import { updateTag } from "next/cache";
 import { after } from "next/server";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
+import { MAX_NUMBER } from "@/lib/admin-validation";
 import { requireActorPermission } from "@/lib/rbac";
 import { matchTag } from "@/lib/cache-tags";
 import { isValidTimezone, parseIsoInstant, zonedInputToIso } from "@/lib/datetime-local";
@@ -225,7 +226,7 @@ export async function bulkSetMatchDates(game: GameSlug, tournamentId: number, in
   if (input.scope === "round") {
     const round = Number(input.round);
     if (!input.round) fieldErrors.round = "required";
-    else if (!Number.isInteger(round) || round < 1) fieldErrors.round = "invalid";
+    else if (!Number.isInteger(round) || round < 1 || round > MAX_NUMBER) fieldErrors.round = "invalid";
     else conditions.push(eq(matches.round, round));
   } else if (input.scope === "currentDate") {
     if (!input.currentDate) fieldErrors.currentDate = "required";

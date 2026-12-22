@@ -3657,6 +3657,7 @@
           "invalidRole": "Il ruolo non è più valido.",
           "invalidLane": "Una lane non è valida.",
           "logoNotFound": "La voce del logo non esiste più.",
+          "logoOverlap": "Questo periodo si sovrappone a un altro logo dello storico.",
           "alreadyLinked": "Questa giocatrice è già collegata a un altro account.",
           "unknownField": "Campo non supportato.",
           "unknown": "Errore sconosciuto.",
@@ -5083,7 +5084,8 @@
             "mergeInvalidRoundRange": "Il primo round di ogni segmento deve precedere l'ultimo.",
             "mergeMapNotFound": "Questa mappa non esiste più."
           },
-          "resultLocked": "Risultato mantenuto: le partite successive sono già iniziate, quindi il vincitore e il punteggio di questa partita non sono stati modificati."
+          "resultLocked": "Risultato mantenuto: le partite successive sono già iniziate, quindi il vincitore e il punteggio di questa partita non sono stati modificati.",
+          "resultKept": "Risultato mantenuto: non ci sono più abbastanza mappe giocate per confermare il punteggio registrato. Controlla il risultato di questa partita."
         },
         "draft": {
           "metaTitle": "Draft",
@@ -5300,7 +5302,8 @@
             "riotTournamentRealm": "Questa partita è stata giocata nel realm del torneo, quindi non può essere recuperata dall'API di Riot."
           },
           "lineupButton": "Formazione",
-          "resultLocked": "Risultato mantenuto: le partite successive sono già iniziate, quindi il vincitore e il punteggio di questa partita non sono stati modificati."
+          "resultLocked": "Risultato mantenuto: le partite successive sono già iniziate, quindi il vincitore e il punteggio di questa partita non sono stati modificati.",
+          "resultKept": "Risultato mantenuto: non ci sono più abbastanza mappe giocate per confermare il punteggio registrato. Controlla il risultato di questa partita."
         },
         "liquipediaImportButton": "Importa partita da Liquipedia",
         "lineup": {

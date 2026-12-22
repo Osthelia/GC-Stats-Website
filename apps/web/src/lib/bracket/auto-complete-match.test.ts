@@ -43,7 +43,7 @@ beforeEach(() => {
 describe("maybeAutoCompleteMatchFromMaps", () => {
   it("leaves the unscored maps of a partly filled in match completed", async () => {
     mocks.maps = [won(1, "a"), unscored(2)];
-    await maybeAutoCompleteMatchFromMaps("valorant", 1);
+    expect(await maybeAutoCompleteMatchFromMaps("valorant", 1)).toBe("resultKept");
     expect(mocks.updates).toEqual([]);
     expect(mocks.reopen).not.toHaveBeenCalled();
   });

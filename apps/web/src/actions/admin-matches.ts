@@ -21,7 +21,7 @@ import { requireActorPermission } from "@/lib/rbac";
 import { matchTag } from "@/lib/cache-tags";
 import { usesStageScope } from "@/lib/bracket/config-types";
 import { resolveMatch, resolveDoubleForfeit, MatchResolutionValidationError } from "@/lib/bracket/match-resolution-service";
-import { maybeAutoCompleteMatchFromMaps } from "@/lib/bracket/auto-complete-match";
+import { maybeAutoCompleteMatchFromMaps, type MatchSyncWarning } from "@/lib/bracket/auto-complete-match";
 import { syncGroupRecordsFromMatches } from "@/lib/bracket/group-progression";
 import { MAP_OPTIONS, MAP_UNKNOWN, VALORANT_MAP_POOL } from "@/lib/valorant-maps";
 import { VALORANT_AGENTS } from "@/lib/valorant-agents";
@@ -462,12 +462,12 @@ async function validateMapInput(input: MapInput, currentMapId: number | null): P
 }
 
 /** Keeps the match score in line with its maps after a manual map change; never fails the map save itself. */
-async function syncMatchScoreFromMaps(game: GameSlug, matchId: number): Promise<boolean> {
+async function syncMatchScoreFromMaps(game: GameSlug, matchId: number): Promise<MatchSyncWarning | undefined> {
   try {
-    return (await maybeAutoCompleteMatchFromMaps(game, matchId)) === "resultLocked";
+    return await maybeAutoCompleteMatchFromMaps(game, matchId);
   } catch (err) {
     console.warn("[admin-matches] match score sync failed for match #%s: %s", matchId, err instanceof Error ? err.message : String(err));
-    return false;
+    return undefined;
   }
 }
 
@@ -525,7 +525,7 @@ export async function addMap(game: GameSlug, matchId: number, input: MapInput): 
     );
     return row;
   });
-  const resultLocked = await syncMatchScoreFromMaps(game, matchId);
+  const resultLocked = (await syncMatchScoreFromMaps(game, matchId)) === "resultLocked";
   updateTag(matchTag(game, matchId));
 
   return { ok: true, id: created.id, resultLocked };
@@ -565,13 +565,13 @@ export async function updateMap(game: GameSlug, mapId: number, input: MapInput):
       });
     }
   });
-  const resultLocked = await syncMatchScoreFromMaps(game, existing.matchId);
+  const resultLocked = (await syncMatchScoreFromMaps(game, existing.matchId)) === "resultLocked";
   updateTag(matchTag(game, existing.matchId));
 
   return { ok: true, id: mapId, resultLocked };
 }
 
-export type DeleteMapResult = { ok: true; resultLocked?: boolean } | { ok: false; error: "notFound" };
+export type DeleteMapResult = { ok: true; resultLocked?: boolean; resultKept?: boolean } | { ok: false; error: "notFound" };
 
 export async function deleteMap(game: GameSlug, mapId: number): Promise<DeleteMapResult> {
   const { maps } = valorantTablesOf(game);
@@ -603,12 +603,12 @@ export async function deleteMap(game: GameSlug, mapId: number): Promise<DeleteMa
       tx,
     );
   });
-  const resultLocked = await syncMatchScoreFromMaps(game, existing.matchId);
+  const warning = await syncMatchScoreFromMaps(game, existing.matchId);
   updateTag(matchTag(game, existing.matchId));
-  return { ok: true, resultLocked };
+  return { ok: true, resultLocked: warning === "resultLocked", resultKept: warning === "resultKept" };
 }
 
-export type ResetMapResult = { ok: true; resultLocked?: boolean } | { ok: false; error: "notFound" };
+export type ResetMapResult = { ok: true; resultLocked?: boolean; resultKept?: boolean } | { ok: false; error: "notFound" };
 
 /** V1's "Reset map" (admin.matches.maps.reset) — wipes stats/rounds/score but keeps apiMatchId/mapName so a Fetch can be retried. */
 export async function resetMap(game: GameSlug, mapId: number): Promise<ResetMapResult> {
@@ -632,10 +632,10 @@ export async function resetMap(game: GameSlug, mapId: number): Promise<ResetMapR
       properties: { section: "reset" },
     });
   });
-  const resultLocked = await syncMatchScoreFromMaps(game, existing.matchId);
+  const warning = await syncMatchScoreFromMaps(game, existing.matchId);
   updateTag(matchTag(game, existing.matchId));
 
-  return { ok: true, resultLocked };
+  return { ok: true, resultLocked: warning === "resultLocked", resultKept: warning === "resultKept" };
 }
 
 // --- Manual scoreboard (no Riot match id available, e.g. old LAN games) ----

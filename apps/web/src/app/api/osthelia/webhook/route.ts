@@ -11,7 +11,7 @@
 
 import { eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { users } from "@gc-stats/db";
+import { newsAuthors, users } from "@gc-stats/db";
 import { logAccountActivity } from "@/lib/account-activity-log";
 import { ostheliaServer } from "@/lib/osthelia";
 import { syncOstheliaRoles } from "@/lib/osthelia-roles";
@@ -30,6 +30,8 @@ export const POST = ostheliaServer.webhookHandler({
   onUserDeleted: async ({ user_id }) => {
     // Before the delete: the channel rows cascade away with the ids needed to unsubscribe.
     await disconnectUserChannels(user_id);
+    // The byline and its articles stay, but the foreign key would block the delete.
+    await db.update(newsAuthors).set({ userId: null }).where(eq(newsAuthors.userId, user_id));
     await db.delete(users).where(eq(users.id, user_id));
     await logAccountActivity({ userId: user_id, event: "deleted", description: "Account deleted on Osthelia", properties: { section: "account" } });
   },

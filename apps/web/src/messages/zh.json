@@ -3657,6 +3657,7 @@
           "invalidRole": "该角色已不再有效。",
           "invalidLane": "有一条分路无效。",
           "logoNotFound": "该商标记录已不存在。",
+          "logoOverlap": "该时间段与历史记录中的另一个标志重叠。",
           "alreadyLinked": "该选手已绑定至另一个账户。",
           "unknownField": "不受支持的字段。",
           "unknown": "未知错误。",
@@ -5079,7 +5080,8 @@
             "mergeInvalidRoundRange": "每个分段的起始回合必须早于其结束回合。",
             "mergeMapNotFound": "该地图已不存在。"
           },
-          "resultLocked": "结果已保留：后续比赛已经开始，因此本场比赛的胜方和比分未更改。"
+          "resultLocked": "结果已保留：后续比赛已经开始，因此本场比赛的胜方和比分未更改。",
+          "resultKept": "结果已保留：已进行的地图数量不足以确认记录的比分。请检查本场比赛的结果。"
         },
         "draft": {
           "metaTitle": "选角",
@@ -5296,7 +5298,8 @@
             "riotTournamentRealm": "该对局在赛事服务器进行，无法从 Riot API 获取。"
           },
           "lineupButton": "出场阵容",
-          "resultLocked": "结果已保留：后续比赛已经开始，因此本场比赛的胜方和比分未更改。"
+          "resultLocked": "结果已保留：后续比赛已经开始，因此本场比赛的胜方和比分未更改。",
+          "resultKept": "结果已保留：已进行的地图数量不足以确认记录的比分。请检查本场比赛的结果。"
         },
         "liquipediaImportButton": "Liquipedia 比赛导入",
         "lineup": {

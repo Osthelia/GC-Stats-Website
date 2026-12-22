@@ -3657,6 +3657,7 @@
           "invalidRole": "Hindi na wasto ang tungkulin.",
           "invalidLane": "May lane na hindi wasto.",
           "logoNotFound": "Wala na ang entry ng logo.",
+          "logoOverlap": "Nagsasapawan ang panahong ito sa isa pang logo sa kasaysayan.",
           "alreadyLinked": "Naka-link na ang manlalarong ito sa ibang account.",
           "unknownField": "Hindi suportadong field.",
           "unknown": "Hindi kilalang error.",
@@ -5083,7 +5084,8 @@
             "mergeInvalidRoundRange": "Dapat nauuna ang unang round ng bawat segment sa huling round nito.",
             "mergeMapNotFound": "Wala na ang mapang ito."
           },
-          "resultLocked": "Napanatili ang resulta: nagsimula na ang mga susunod na laban, kaya hindi binago ang nanalo at iskor ng laban na ito."
+          "resultLocked": "Napanatili ang resulta: nagsimula na ang mga susunod na laban, kaya hindi binago ang nanalo at iskor ng laban na ito.",
+          "resultKept": "Pinanatili ang resulta: kulang na ang mga nalarong mapa para makumpirma ang naitalang score. Suriin ang resulta ng match na ito."
         },
         "liquipediaImportButton": "Liquipedia Match Import",
         "draft": {
@@ -5301,7 +5303,8 @@
             "riotTournamentRealm": "Nilaro ang larong ito sa tournament realm, kaya hindi ito makukuha sa Riot API."
           },
           "lineupButton": "Lineup",
-          "resultLocked": "Napanatili ang resulta: nagsimula na ang mga susunod na laban, kaya hindi binago ang nanalo at iskor ng laban na ito."
+          "resultLocked": "Napanatili ang resulta: nagsimula na ang mga susunod na laban, kaya hindi binago ang nanalo at iskor ng laban na ito.",
+          "resultKept": "Pinanatili ang resulta: kulang na ang mga nalarong mapa para makumpirma ang naitalang score. Suriin ang resulta ng match na ito."
         },
         "lineup": {
           "metaTitle": "Lineup",

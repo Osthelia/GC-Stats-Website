@@ -3657,6 +3657,7 @@
           "invalidRole": "The role is no longer valid.",
           "invalidLane": "A lane is not valid.",
           "logoNotFound": "The logo entry no longer exists.",
+          "logoOverlap": "This period overlaps another logo of the history.",
           "alreadyLinked": "This player is already linked to another account.",
           "unknownField": "Unsupported field.",
           "unknown": "Unknown error.",
@@ -5085,7 +5086,8 @@
             "mergeInvalidRoundRange": "Each segment's first round must be before its last round.",
             "mergeMapNotFound": "This map no longer exists."
           },
-          "resultLocked": "Result kept: later matches have already started, so the winner and score of this match were not changed."
+          "resultLocked": "Result kept: later matches have already started, so the winner and score of this match were not changed.",
+          "resultKept": "Result kept: there are no longer enough played maps to confirm the recorded score. Check the result of this match."
         },
         "draft": {
           "metaTitle": "Draft",
@@ -5302,7 +5304,8 @@
             "riotTournamentRealm": "This game was played on the tournament realm, so it can't be fetched from the Riot API."
           },
           "lineupButton": "Lineup",
-          "resultLocked": "Result kept: later matches have already started, so the winner and score of this match were not changed."
+          "resultLocked": "Result kept: later matches have already started, so the winner and score of this match were not changed.",
+          "resultKept": "Result kept: there are no longer enough played maps to confirm the recorded score. Check the result of this match."
         },
         "liquipediaImportButton": "Liquipedia Match Import",
         "lineup": {

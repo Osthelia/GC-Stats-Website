@@ -3657,6 +3657,7 @@
           "invalidRole": "El rol ya no es válido.",
           "invalidLane": "Una línea no es válida.",
           "logoNotFound": "La entrada del logo ya no existe.",
+          "logoOverlap": "Este periodo se solapa con otro logotipo del historial.",
           "alreadyLinked": "Este jugador ya está vinculado a otra cuenta.",
           "unknownField": "Campo no compatible.",
           "unknown": "Error desconocido.",
@@ -5085,7 +5086,8 @@
             "mergeInvalidRoundRange": "La primera ronda de cada segmento debe ser anterior a su última ronda.",
             "mergeMapNotFound": "Este mapa ya no existe."
           },
-          "resultLocked": "Resultado conservado: los partidos siguientes ya han comenzado, así que el ganador y el marcador de este partido no se han modificado."
+          "resultLocked": "Resultado conservado: los partidos siguientes ya han comenzado, así que el ganador y el marcador de este partido no se han modificado.",
+          "resultKept": "Resultado conservado: ya no hay suficientes mapas jugados para confirmar el marcador registrado. Comprueba el resultado de este partido."
         },
         "draft": {
           "metaTitle": "Selección",
@@ -5302,7 +5304,8 @@
             "riotTournamentRealm": "Esta partida se jugó en el reino de torneos, así que no se puede obtener de la API de Riot."
           },
           "lineupButton": "Alineación",
-          "resultLocked": "Resultado conservado: los partidos siguientes ya han comenzado, así que el ganador y el marcador de este partido no se han modificado."
+          "resultLocked": "Resultado conservado: los partidos siguientes ya han comenzado, así que el ganador y el marcador de este partido no se han modificado.",
+          "resultKept": "Resultado conservado: ya no hay suficientes mapas jugados para confirmar el marcador registrado. Comprueba el resultado de este partido."
         },
         "liquipediaImportButton": "Importar partido de Liquipedia",
         "lineup": {

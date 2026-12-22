@@ -3657,6 +3657,7 @@
           "invalidRole": "Peran tidak lagi valid.",
           "invalidLane": "Salah satu lane tidak valid.",
           "logoNotFound": "Entri logo sudah tidak ada.",
+          "logoOverlap": "Periode ini tumpang tindih dengan logo lain dalam riwayat.",
           "alreadyLinked": "Pemain ini sudah tertaut ke akun lain.",
           "unknownField": "Kolom tidak didukung.",
           "unknown": "Kesalahan tidak diketahui.",
@@ -5083,7 +5084,8 @@
             "mergeInvalidRoundRange": "Ronde pertama setiap segmen harus sebelum ronde terakhirnya.",
             "mergeMapNotFound": "Peta ini sudah tidak ada."
           },
-          "resultLocked": "Hasil dipertahankan: pertandingan berikutnya sudah dimulai, jadi pemenang dan skor pertandingan ini tidak diubah."
+          "resultLocked": "Hasil dipertahankan: pertandingan berikutnya sudah dimulai, jadi pemenang dan skor pertandingan ini tidak diubah.",
+          "resultKept": "Hasil dipertahankan: jumlah map yang dimainkan tidak lagi cukup untuk mengonfirmasi skor yang tercatat. Periksa hasil pertandingan ini."
         },
         "liquipediaImportButton": "Impor Pertandingan Liquipedia",
         "draft": {
@@ -5301,7 +5303,8 @@
             "riotTournamentRealm": "Game ini dimainkan di tournament realm, jadi tidak dapat diambil dari Riot API."
           },
           "lineupButton": "Lineup",
-          "resultLocked": "Hasil dipertahankan: pertandingan berikutnya sudah dimulai, jadi pemenang dan skor pertandingan ini tidak diubah."
+          "resultLocked": "Hasil dipertahankan: pertandingan berikutnya sudah dimulai, jadi pemenang dan skor pertandingan ini tidak diubah.",
+          "resultKept": "Hasil dipertahankan: jumlah map yang dimainkan tidak lagi cukup untuk mengonfirmasi skor yang tercatat. Periksa hasil pertandingan ini."
         },
         "lineup": {
           "metaTitle": "Lineup",

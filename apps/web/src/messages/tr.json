@@ -3657,6 +3657,7 @@
           "invalidRole": "Rol artık geçerli değil.",
           "invalidLane": "Koridorlardan biri geçerli değil.",
           "logoNotFound": "Logo kaydı artık mevcut değil.",
+          "logoOverlap": "Bu dönem geçmişteki başka bir logoyla çakışıyor.",
           "alreadyLinked": "Bu oyuncu zaten başka bir hesaba bağlı.",
           "unknownField": "Desteklenmeyen alan.",
           "unknown": "Bilinmeyen hata.",
@@ -5079,7 +5080,8 @@
             "mergeInvalidRoundRange": "Her segmentin ilk round'u son round'undan önce olmalıdır.",
             "mergeMapNotFound": "Bu harita artık mevcut değil."
           },
-          "resultLocked": "Sonuç korundu: sonraki maçlar çoktan başladığı için bu maçın kazananı ve skoru değiştirilmedi."
+          "resultLocked": "Sonuç korundu: sonraki maçlar çoktan başladığı için bu maçın kazananı ve skoru değiştirilmedi.",
+          "resultKept": "Sonuç korundu: kayıtlı skoru doğrulayacak kadar oynanmış harita kalmadı. Bu maçın sonucunu kontrol edin."
         },
         "draft": {
           "metaTitle": "Draft",
@@ -5296,7 +5298,8 @@
             "riotTournamentRealm": "Bu maç turnuva realm'inde oynandı, bu yüzden Riot API'sinden alınamaz."
           },
           "lineupButton": "Kadro dizilişi",
-          "resultLocked": "Sonuç korundu: sonraki maçlar çoktan başladığı için bu maçın kazananı ve skoru değiştirilmedi."
+          "resultLocked": "Sonuç korundu: sonraki maçlar çoktan başladığı için bu maçın kazananı ve skoru değiştirilmedi.",
+          "resultKept": "Sonuç korundu: kayıtlı skoru doğrulayacak kadar oynanmış harita kalmadı. Bu maçın sonucunu kontrol edin."
         },
         "liquipediaImportButton": "Liquipedia maç içe aktarma",
         "lineup": {
