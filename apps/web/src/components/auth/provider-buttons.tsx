@@ -15,13 +15,15 @@ import { DiscordIcon, TwitchIcon, XIcon } from "@/components/icons/brand-icons";
 
 type Provider = "discord" | "twitch" | "twitter";
 
-export function ProviderButtons({ callbackUrl }: { callbackUrl?: string }) {
+/** `onSelect` replaces the Auth.js sign-in, for the pages that sign in through Osthelia ID. */
+export function ProviderButtons({ callbackUrl, onSelect }: { callbackUrl?: string; onSelect?: (provider: Provider) => unknown }) {
   const t = useTranslations("auth");
   const [pendingProvider, setPendingProvider] = useState<Provider | null>(null);
 
   function handleSignIn(provider: Provider) {
     setPendingProvider(provider);
-    signIn(provider, { callbackUrl: callbackUrl ?? "/" });
+    if (onSelect) void Promise.resolve(onSelect(provider)).finally(() => setPendingProvider(null));
+    else signIn(provider, { callbackUrl: callbackUrl ?? "/" });
   }
 
   const disabled = pendingProvider !== null;

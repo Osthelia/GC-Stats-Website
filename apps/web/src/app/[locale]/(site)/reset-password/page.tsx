@@ -9,7 +9,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
-import { ResetPasswordForm } from "@/components/auth/reset-password-form";
+import { ResetPasswordForm } from "@/components/osthelia/reset-password-form";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -17,16 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("title") };
 }
 
-export default async function ResetPasswordPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<{ email?: string; token?: string }>;
-}) {
+export default async function ResetPasswordPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ token?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale as AppLocale);
-  const { email, token } = await searchParams;
+  const { token } = await searchParams;
 
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "auth.resetPassword" });
 
@@ -35,7 +29,7 @@ export default async function ResetPasswordPage({
       <div className="mb-8 max-w-[420px] text-center">
         <h1 className="mb-2 text-[30px] font-bold tracking-tight text-neutral-50">{t("title")}</h1>
       </div>
-      <ResetPasswordForm email={email ?? null} token={token ?? null} />
+      <ResetPasswordForm token={token ?? null} />
     </div>
   );
 }

@@ -9,12 +9,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
-import { useSession, signOut } from "next-auth/react";
-import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { useSession } from "next-auth/react";
+import { createOstheliaClient } from "@osthelia/auth/client";
+import { Link, useRouter } from "@/i18n/navigation";
 
 export function HeaderAuthStatus({ isAdmin = false, isDashboard = false, compact = false }: { isAdmin?: boolean; isDashboard?: boolean; compact?: boolean }) {
   const t = useTranslations("nav");
+  const locale = useLocale();
+  const router = useRouter();
   const { data: session, status } = useSession();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -36,6 +39,15 @@ export function HeaderAuthStatus({ isAdmin = false, isDashboard = false, compact
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
+
+  // Ends the session at Osthelia ID, on this site only, then goes home.
+  async function handleLogout() {
+    setOpen(false);
+    const { error } = await createOstheliaClient({ locale }).signOut();
+    if (error) return;
+    router.push("/");
+    router.refresh();
+  }
 
   if (status === "loading") {
     return <div aria-hidden="true" className="h-[38px] w-[38px] flex-none animate-pulse rounded-full bg-[var(--gcs-surface)]" />;
@@ -124,7 +136,7 @@ export function HeaderAuthStatus({ isAdmin = false, isDashboard = false, compact
             <button
               type="button"
               role="menuitem"
-              onClick={() => signOut({ callbackUrl: "/" })}
+              onClick={() => void handleLogout()}
               className="flex w-full items-center rounded-[7px] px-2.5 py-2.5 text-left text-sm text-neutral-100 transition-colors hover:bg-white/6"
             >
               {t("logout")}

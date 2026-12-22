@@ -137,6 +137,27 @@
         "body": "I-click ang button sa ibaba para kumpirmahing sa iyo ang email address na ito. Mag-e-expire ang link na ito sa loob ng 24 na oras.",
         "cta": "I-verify ang email"
       }
+    },
+    "errors": {
+      "emailNotVerified": "Kumpirmahin muna ang iyong email address. Maaari naming ipadala muli ang link.",
+      "passwordTooLong": "Masyadong mahaba ang password na iyon.",
+      "sessionExpired": "Nag-expire na ang iyong session. Mag-log in muli.",
+      "passkeyCancelled": "Nakansela o nag-time out ang kahilingan ng passkey.",
+      "passkeyFailed": "Hindi ma-verify ang passkey. Subukan muli.",
+      "passkeyExists": "Nakarehistro na ang passkey na ito.",
+      "providerUnavailable": "Hindi available ngayon ang paraan ng pag-sign in na ito.",
+      "passwordAlreadySet": "May password na ang account na ito.",
+      "notFound": "Hindi namin mahanap ang hinahanap mo.",
+      "notAllowed": "Hindi ka pinapayagang gawin iyon.",
+      "blocked": "Na-block ang kahilingang ito para sa iyong seguridad. Subukan muli mula sa site.",
+      "network": "Hindi maabot ang server. Suriin ang iyong koneksyon at subukan muli."
+    },
+    "passkeyHint": "Walang nakitang passkey? Na-reset ang mga passkey bago ang paglipat sa mga Osthelia account. Mag-log in gamit ang iyong password o naka-link na Discord, Twitch o X account, saka magdagdag ng bagong passkey sa iyong settings. Kung passkey lang ang gamit mo, gamitin ang \"Nakalimutan ang password?\" para magtakda ng password sa pamamagitan ng email.",
+    "passkeyNotice": {
+      "title": "Na-reset ang iyong mga passkey",
+      "body": "Gumagamit na ngayon ang GC-Stats ng Osthelia account. Na-reset ang mga dating passkey, kaya magdagdag ng bago: gumagana ito sa lahat ng Osthelia site.",
+      "add": "Magdagdag ng passkey",
+      "notNow": "Hindi muna"
     }
   },
   "accountSettings": {
@@ -181,7 +202,9 @@
         "invalidTeam": "Hindi mahanap ang team na ito.",
         "invalidTeamTag": "Pumili ng tag mula sa sariling listahan ng team na ito.",
         "noLinks": "Hindi pinapayagan ang mga link sa iyong bio."
-      }
+      },
+      "pictureLabel": "Larawan sa profile",
+      "pictureNone": "Walang larawan"
     },
     "password": {
       "heading": "Password",
@@ -202,7 +225,8 @@
         "currentInvalid": "Mali ang kasalukuyang password.",
         "reauthRequired": "Para sa iyong seguridad, mag-sign out at mag-sign in muli, pagkatapos ay subukan ulit sa loob ng 10 minuto.",
         "lastAuthMethod": "Ito lang ang iyong paraan ng pag-sign in: magdagdag muna ng isa pa (naka-link na account o passkey) bago alisin ang iyong password."
-      }
+      },
+      "changeOnlyDescription": "Palitan ang iyong password."
     },
     "email": {
       "heading": "Email address",
@@ -530,6 +554,14 @@
       },
       "blocked": "Na-block ang access mo sa API, hindi ka na makakagawa ng mga API key.",
       "contactDiscord": "Makipag-ugnayan sa amin sa Discord"
+    },
+    "sessions": {
+      "heading": "Mga session",
+      "description": "Kung saan ka naka-sign in sa iyong Osthelia account.",
+      "current": "Ang device na ito",
+      "revoke": "Mag-log out",
+      "revokeAll": "Mag-log out sa lahat ng dako",
+      "lastActive": "Huling aktibo {date}"
     }
   },
   "notifications": {

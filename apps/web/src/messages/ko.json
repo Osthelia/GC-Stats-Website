@@ -137,6 +137,27 @@
         "body": "아래 버튼을 클릭해 본인의 이메일 주소임을 확인해 주세요. 이 링크는 24시간 후 만료돼요.",
         "cta": "이메일 인증"
       }
+    },
+    "errors": {
+      "emailNotVerified": "먼저 이메일 주소를 인증해 주세요. 링크를 다시 보내 드릴 수 있습니다.",
+      "passwordTooLong": "비밀번호가 너무 깁니다.",
+      "sessionExpired": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+      "passkeyCancelled": "패스키 요청이 취소되었거나 시간이 초과되었습니다.",
+      "passkeyFailed": "패스키를 확인할 수 없습니다. 다시 시도해 주세요.",
+      "passkeyExists": "이 패스키는 이미 등록되어 있습니다.",
+      "providerUnavailable": "이 로그인 방법은 현재 사용할 수 없습니다.",
+      "passwordAlreadySet": "이 계정에는 이미 비밀번호가 있습니다.",
+      "notFound": "찾으시는 항목을 찾을 수 없습니다.",
+      "notAllowed": "이 작업을 수행할 권한이 없습니다.",
+      "blocked": "보안을 위해 이 요청이 차단되었습니다. 사이트에서 다시 시도해 주세요.",
+      "network": "서버에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도해 주세요."
+    },
+    "passkeyHint": "패스키를 찾을 수 없나요? Osthelia 계정으로 옮기기 전의 패스키는 초기화되었습니다. 비밀번호 또는 연결된 Discord, Twitch, X 계정으로 로그인한 뒤 설정에서 새 패스키를 추가하세요. 패스키만 사용하셨다면 \"비밀번호를 잊으셨나요?\"로 이메일을 통해 비밀번호를 설정하세요.",
+    "passkeyNotice": {
+      "title": "패스키가 초기화되었습니다",
+      "body": "GC-Stats가 이제 Osthelia 계정을 사용합니다. 이전 패스키는 초기화되었으니 새로 추가해 주세요. 모든 Osthelia 사이트에서 사용할 수 있습니다.",
+      "add": "패스키 추가",
+      "notNow": "나중에"
     }
   },
   "accountSettings": {
@@ -181,7 +202,9 @@
         "invalidTeam": "이 팀을 찾을 수 없어요.",
         "invalidTeamTag": "이 팀의 목록에서 태그를 선택해 주세요.",
         "noLinks": "소개에는 링크를 사용할 수 없어요."
-      }
+      },
+      "pictureLabel": "프로필 사진",
+      "pictureNone": "사진 없음"
     },
     "password": {
       "heading": "비밀번호",
@@ -202,7 +225,8 @@
         "currentInvalid": "현재 비밀번호가 올바르지 않아요.",
         "reauthRequired": "보안을 위해 로그아웃 후 다시 로그인하고, 10분 이내에 다시 시도해 주세요.",
         "lastAuthMethod": "이것이 유일한 로그인 방법이에요. 비밀번호를 제거하기 전에 다른 방법(연결된 계정 또는 패스키)을 추가해 주세요."
-      }
+      },
+      "changeOnlyDescription": "비밀번호를 변경합니다."
     },
     "email": {
       "heading": "이메일 주소",
@@ -530,6 +554,14 @@
       },
       "blocked": "API 접근이 차단되어 더 이상 API 키를 생성할 수 없습니다.",
       "contactDiscord": "Discord로 문의하기"
+    },
+    "sessions": {
+      "heading": "세션",
+      "description": "Osthelia 계정에 로그인되어 있는 곳입니다.",
+      "current": "이 기기",
+      "revoke": "로그아웃",
+      "revokeAll": "모든 곳에서 로그아웃",
+      "lastActive": "마지막 활동 {date}"
     }
   },
   "notifications": {
