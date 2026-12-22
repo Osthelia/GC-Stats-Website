@@ -269,7 +269,7 @@ export function parseRosterText(text: string, mode: RosterTextMode): ParsedRoste
       continue;
     }
     const line = raw.replace(EMOJI, " ").replace(BULLET, "").replace(/\s+/g, " ").trim();
-    if (!line || /^(#\S+\s*)+$/.test(line)) continue;
+    if (!line || /^(#[^\s#]+\s*)+$/.test(line)) continue;
 
     if (previous && /^\(.+\)$/.test(line)) {
       const { rest, role } = extractRole(line);
