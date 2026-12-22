@@ -66,9 +66,10 @@ async function post(url: string, headers: Record<string, string>, body: object, 
   let response: Response;
   try {
     const request = { method: "POST" as const, headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(body) };
+    const target = new URL(url).toString();
     response = guarded
-      ? await guardedFetch(url, { ...request, timeoutMs: CALL_TIMEOUT_MS })
-      : await fetch(url, { ...request, cache: "no-store", signal: AbortSignal.timeout(CALL_TIMEOUT_MS) });
+      ? await guardedFetch(target, { ...request, timeoutMs: CALL_TIMEOUT_MS })
+      : await fetch(target, { ...request, cache: "no-store", signal: AbortSignal.timeout(CALL_TIMEOUT_MS) });
   } catch (error) {
     // A timeout may still be billed, a refused connection is not.
     const timedOut = error instanceof Error && error.name === "TimeoutError";
