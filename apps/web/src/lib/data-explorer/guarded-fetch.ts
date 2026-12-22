@@ -24,13 +24,22 @@ export function guardedFetch(url: string, { method, headers, body, timeoutMs }: 
     const checked = validateWebhookUrl(url);
     if (!checked.ok) return reject(new Error(`Refused address: ${checked.error}`));
 
+    const parsed = new URL(checked.url);
+
     const fail = (error: Error) => {
       clearTimeout(deadline);
       reject(error);
     };
     const request = https.request(
-      checked.url,
-      { method, lookup: guardedLookup, headers: { ...headers, ...(body === undefined ? {} : { "content-length": String(Buffer.byteLength(body)) }) } },
+      {
+        protocol: "https:",
+        hostname: parsed.hostname,
+        port: parsed.port || undefined,
+        path: `${parsed.pathname}${parsed.search}`,
+        method,
+        lookup: guardedLookup,
+        headers: { ...headers, ...(body === undefined ? {} : { "content-length": String(Buffer.byteLength(body)) }) },
+      },
       (response) => {
         const chunks: Buffer[] = [];
         let received = 0;
