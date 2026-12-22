@@ -8,7 +8,7 @@
 
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { parseEntityId, slugify } from "@/lib/entity-id";
 import { getPublicTournamentHeader } from "@/lib/tournament-bracket-data";
 import { getGroupDetail, getPickemEnabledStages, computeStageLeaderboard, getStageScoringConfig } from "@/lib/pickem/pickem-data";
@@ -49,7 +49,7 @@ export default async function PickemGroupDetailPage({
   const basePath = `${tournament.id}/${slugify(tournament.name)}`;
   const t = await getTranslations("pickemPage.groups");
 
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id ?? null;
   const isMember = userId !== null && group.members.some((m) => m.userId === userId);
   if (!isMember) notFound();

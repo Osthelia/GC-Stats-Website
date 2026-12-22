@@ -10,7 +10,7 @@ import { getTranslations } from "next-intl/server";
 import { eq } from "drizzle-orm";
 import { adminDb } from "@gc-stats/db/client";
 import { users } from "@gc-stats/db";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { Link } from "@/i18n/navigation";
 import { FormattedDate } from "@/components/formatted-date";
 import { AcceptRulesButton } from "@/components/forum/accept-rules-button";
@@ -22,7 +22,7 @@ const RULE_KEYS = ["respect", "harassment", "spam", "content", "enforcement", "a
 
 export default async function ForumRulesPage() {
   const t = await getTranslations("forum.rules");
-  const session = await auth();
+  const session = await getSession();
 
   const acceptedAt = session?.user?.id
     ? ((await adminDb.select({ forumRulesAcceptedAt: users.forumRulesAcceptedAt }).from(users).where(eq(users.id, session.user.id)).limit(1))[0]

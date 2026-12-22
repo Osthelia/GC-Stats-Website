@@ -17,7 +17,7 @@ import { and, eq } from "drizzle-orm";
 import { getLocale, getTranslations } from "next-intl/server";
 import { adminDb as db } from "@gc-stats/db/client";
 import { users, accounts, authenticators } from "@gc-stats/db";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { countAuthMethods } from "@/lib/account-security";
 import { createVerificationToken, consumeVerificationToken } from "@/lib/verification-tokens";
 import { sendEmail } from "@/lib/email/client";
@@ -37,7 +37,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMAIL_CHANGE_TOKEN_TTL_MS = 60 * 60_000;
 
 async function requireUserId(): Promise<string> {
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) throw new Error("Not authenticated");
   return userId;
@@ -49,9 +49,11 @@ const RECENT_AUTH_MS = 10 * 60_000;
  * Accounts with no password have nothing to re-check before a sensitive
  * change, so they need a fresh sign in instead: otherwise a stolen cookie
  * alone could add a password, move the email or delete the account.
+ * Sessions now come from Osthelia ID and carry no `authAt`, so this always
+ * asks for a new sign in.
  */
 async function isRecentlyAuthenticated(): Promise<boolean> {
-  const session = await auth();
+  const session = await getSession();
   return typeof session?.authAt === "number" && Date.now() - session.authAt < RECENT_AUTH_MS;
 }
 

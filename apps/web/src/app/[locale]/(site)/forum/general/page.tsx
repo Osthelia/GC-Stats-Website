@@ -8,7 +8,7 @@
 
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { getForumThreadsPage, FORUM_THREADS_PAGE_SIZE } from "@/lib/forum-data";
 import { ForumAvatar } from "@/components/forum/forum-avatar";
 import { FormattedDate } from "@/components/formatted-date";
@@ -20,7 +20,7 @@ export const generateMetadata = staticTitleMetadata("forum.general.title");
 export default async function ForumGeneralPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const sp = await searchParams;
   const t = await getTranslations("forum.general");
-  const session = await auth();
+  const session = await getSession();
 
   const page = Math.max(1, Number(sp.page) || 1);
   const { threads, total } = await getForumThreadsPage(page);

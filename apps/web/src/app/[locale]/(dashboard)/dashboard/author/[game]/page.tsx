@@ -8,7 +8,7 @@
 
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { requireAuthorAccess } from "@/lib/dashboard-rbac";
 import { listDashboardNewsArticles, findMyAuthorId } from "@/lib/dashboard-news-data";
 import type { AppLocale } from "@/i18n/routing";
@@ -26,7 +26,7 @@ export default async function DashboardAuthorNewsPage({ params }: { params: Prom
   const { locale } = await params;
   const { userId } = await requireAuthorAccess(locale as AppLocale);
 
-  const [authorId, session] = await Promise.all([findMyAuthorId(userId), auth()]);
+  const [authorId, session] = await Promise.all([findMyAuthorId(userId), getSession()]);
   const articles = authorId !== null ? await listDashboardNewsArticles(game, { authorId }) : [];
   const username = session?.user?.username;
 

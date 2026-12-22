@@ -16,7 +16,7 @@ import { and, eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
 import { tryStoreLogoPair, validateImageBuffer, MAX_IMAGE_BYTES, deleteLogoFiles } from "@gc-stats/storage";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { INTERNATIONAL_CODE } from "@/lib/countries";
 import { rangeIsOpen, rangeLower, rangeUpper } from "@/lib/daterange";
 import { normalizeRosterSource, validateRosterSource } from "@/lib/roster-source";
@@ -87,7 +87,7 @@ export async function submitChangeRequest(
   formData: FormData,
 ): Promise<SubmitChangeRequestResult> {
   const { teams, people, rosterMemberships, teamNameHistory, changeRequests, changeRequestItems } = gameTables(game);
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) return { ok: false, fieldErrors: {}, formError: "unauthenticated" };
 
@@ -455,7 +455,7 @@ export type ChangeRequestMessageActionResult = { ok: true } | { ok: false; error
 const MESSAGE_MAX_LENGTH = 2000;
 
 async function requireUserId(): Promise<string> {
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) throw new Error("Not authenticated");
   return userId;
