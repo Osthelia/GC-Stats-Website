@@ -14,7 +14,10 @@
     "seed:roster-watch": "tsx --env-file=.env.local scripts/seed-roster-watch-accounts.ts",
     "seed:roster-signals": "tsx --env-file=.env.local scripts/seed-roster-watch-signals.ts",
     "backfill:patch": "tsx --env-file=.env.local scripts/backfill-match-patch.ts",
-    "ratings:recompute": "tsx --env-file=.env.local scripts/recompute-ratings.ts"
+    "ratings:recompute": "tsx --env-file=.env.local scripts/recompute-ratings.ts",
+    "osthelia:export": "tsx scripts/osthelia-migration.ts export",
+    "osthelia:import": "tsx scripts/osthelia-migration.ts import",
+    "osthelia:verify": "tsx scripts/osthelia-migration.ts verify"
   },
   "dependencies": {
     "@auth/drizzle-adapter": "^1.11.3",
@@ -91,6 +94,7 @@
     "@types/qrcode": "^1.5.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "better-auth": "1.7.30",
     "shadcn": "^4.21.1",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
