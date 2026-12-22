@@ -13,7 +13,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import satori from "satori";
 import sharp from "sharp";
-import { discordBackgroundUrl } from "@gc-stats/storage";
+import { discordBackgroundUrl, getObject } from "@gc-stats/storage";
 import { guardedFetch } from "../data-explorer/guarded-fetch";
 import { loadRenderFonts } from "./fonts";
 import { GCS_SITE_URL } from "./shared";
@@ -53,25 +53,6 @@ type Node = { type: string; props: { style?: Record<string, unknown>; children?:
 type Resize = { width: number; height: number; fit: "cover" | "contain" };
 type Box = { x: number; y: number; width: number; height: number; opacity: number; rotation: number };
 
-/** Body of a fetch response, null when it is larger than the asset limit. */
-async function readLimited(response: Response): Promise<Buffer | null> {
-  if (Number(response.headers.get("content-length")) > ASSET_MAX_BYTES || !response.body) return null;
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  const reader = response.body.getReader();
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > ASSET_MAX_BYTES) {
-      await reader.cancel();
-      return null;
-    }
-    chunks.push(value);
-  }
-  return Buffer.concat(chunks);
-}
-
 /** Downloads a user supplied image: https only, no redirect, private addresses refused. Null when refused or unreachable. */
 async function fetchExternalImage(url: string): Promise<Buffer | null> {
   try {
@@ -95,8 +76,9 @@ export async function hashExternalImage(url: string): Promise<string | null> {
 /** Folders of the public directory the bot reads site assets from (game art and default logos). */
 const SITE_ASSET_FOLDERS = ["valorant", "logos"];
 
-/** File of a site asset (`/valorant/...`, `/logos/...`) in the public folder, null for any other address. */
+/** File of a site asset (`/valorant/...`, `/logos/...`, `/favicon.svg`) in the public folder, null for any other address. */
 async function readSiteAsset(url: string): Promise<Buffer | null> {
+  if (url === `${GCS_SITE_URL}/favicon.svg`) return readFile(path.join(process.cwd(), "public", "favicon.svg")).catch(() => null);
   for (const folder of SITE_ASSET_FOLDERS) {
     const prefix = `${GCS_SITE_URL}/${folder}/`;
     if (!url.startsWith(prefix)) continue;
@@ -108,15 +90,13 @@ async function readSiteAsset(url: string): Promise<Buffer | null> {
   return null;
 }
 
-/** Picture of the site or of the storage bucket. Any other address goes through the guarded download. */
-async function fetchSiteImage(url: string): Promise<Buffer | null> {
-  for (const base of [GCS_SITE_URL, process.env.S3_PUBLIC_URL?.replace(/\/+$/, "")]) {
-    if (!base || !url.startsWith(`${base}/`)) continue;
-    // The host comes from the configuration, only the path from the address.
-    const response = await fetch(`${base}/${url.slice(base.length + 1)}`, { signal: AbortSignal.timeout(ASSET_TIMEOUT_MS) });
-    return response.ok ? readLimited(response) : null;
-  }
-  return fetchExternalImage(url);
+/** Picture of the storage bucket, read by its key. Any other address goes through the guarded download. */
+async function readStoredImage(url: string): Promise<Buffer | null> {
+  const base = process.env.S3_PUBLIC_URL?.replace(/\/+$/, "");
+  if (!base || !url.startsWith(`${base}/`)) return fetchExternalImage(url);
+  const key = decodeURIComponent(url.slice(base.length + 1).split("?")[0] ?? "");
+  const data = await getObject(key);
+  return data && data.byteLength <= ASSET_MAX_BYTES ? Buffer.from(data) : null;
 }
 
 /** Image as a data URI Satori can embed (it cannot read webp), null when unreachable. */
@@ -128,8 +108,8 @@ async function toDataUri(url: string, resize?: Resize, external = false, pins?: 
       // The picture must be the one the template was saved with.
       if (input && pins && pins[url] !== sha256Hex(input)) return null;
     } else {
-      // Site assets come from disk, the server does not need to reach itself over HTTP.
-      input = (await readSiteAsset(url)) ?? (await fetchSiteImage(url));
+      // Site and bucket pictures are read directly, without an HTTP request to the address.
+      input = (await readSiteAsset(url)) ?? (await readStoredImage(url));
     }
     if (!input) return null;
     let pipeline = sharp(input);
