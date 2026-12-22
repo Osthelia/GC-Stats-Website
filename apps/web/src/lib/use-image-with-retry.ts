@@ -15,6 +15,20 @@
 
 import { useEffect, useRef, useState } from "react";
 
+function sanitizeImageSrc(src: string | null): string | null {
+  if (!src) return null;
+  const trimmed = src.trim();
+  if (!trimmed) return null;
+
+  try {
+    const parsed = new URL(trimmed, "https://local.invalid");
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") return trimmed;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 function withCacheBust(src: string): string {
   return `${src}${src.includes("?") ? "&" : "?"}retry=${Date.now()}`;
 }
@@ -30,21 +44,22 @@ function withCacheBust(src: string): string {
  * busted URL before falling back.
  */
 export function useImageWithRetry(src: string | null) {
-  const [attemptSrc, setAttemptSrc] = useState(src);
+  const safeSrc = sanitizeImageSrc(src);
+  const [attemptSrc, setAttemptSrc] = useState(safeSrc);
   const [failed, setFailed] = useState(false);
   const retriedRef = useRef(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    setAttemptSrc(src);
+    setAttemptSrc(safeSrc);
     setFailed(false);
     retriedRef.current = false;
-  }, [src]);
+  }, [safeSrc]);
 
   function handleError() {
-    if (!retriedRef.current && src) {
+    if (!retriedRef.current && safeSrc) {
       retriedRef.current = true;
-      setAttemptSrc(withCacheBust(src));
+      setAttemptSrc(withCacheBust(safeSrc));
       return;
     }
     setFailed(true);
