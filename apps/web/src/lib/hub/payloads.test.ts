@@ -9,7 +9,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { signalColumns, signalSchema } from "./payloads";
+import { hubSignalSchema, playerSignalColumns, signalColumns, signalSchema } from "./payloads";
 
 const tweet = {
   id: "1541815603606036480",
@@ -56,3 +56,26 @@ describe("signalSchema", () => {
       expect(signalSchema.safeParse(body).success).toBe(false);
   });
 });
+
+describe("hubSignalSchema", () => {
+  const lft = { ...classified, verdict: "relevant", topic: "lft" };
+
+  it("takes a signal without kind for a team, as before the players", () => {
+    const parsed = hubSignalSchema.parse({ tweet, result: classified });
+    expect(parsed.kind).toBe("team");
+  });
+
+  it("keeps the verdicts of the Hub for a player", () => {
+    const parsed = hubSignalSchema.parse({ kind: "player", tweet: { ...tweet, handle: "Ana_VAL" }, result: lft });
+    expect(parsed.kind).toBe("player");
+    if (parsed.kind !== "player") return;
+    expect(playerSignalColumns(parsed)).toMatchObject({ verdict: "relevant", topic: "lft", xHandle: "ana_val", stage: "classified" });
+  });
+
+  it("does not mix the topics of teams and players", () => {
+    expect(hubSignalSchema.safeParse({ kind: "player", tweet, result: { ...classified, topic: "roster_bench" } }).success).toBe(false);
+    expect(hubSignalSchema.safeParse({ kind: "team", tweet, result: lft }).success).toBe(false);
+    expect(hubSignalSchema.safeParse({ kind: "other", tweet, result: classified }).success).toBe(false);
+  });
+});
+

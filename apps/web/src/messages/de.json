@@ -532,6 +532,15 @@
     "discordSourceLabel": "Ursprüngliche Nachricht",
     "discordReplyLabel": "Antwort",
     "discordReactionLabel": "Reaktion",
+    "discordIssuedLabel": "Ausgestellt",
+    "discordProfileButton": "Profil ansehen",
+    "discordChangeRequestButton": "Änderungsantrag ansehen",
+    "discordReportedLabel": "Gemeldeter Inhalt",
+    "discordReportedMessage": "Forumsbeitrag von {author}",
+    "discordReportedUser": "Benutzer {username}",
+    "discordReportedUnavailable": "Dieser Inhalt ist nicht mehr verfügbar.",
+    "discordReportedOpen": "Inhalt ansehen",
+    "discordMoreItems": "+{count} weitere Einträge, siehe Änderungsantrag",
     "markAllRead": "Alle als gelesen markieren",
     "markingAllRead": "Wird als gelesen markiert…",
     "empty": "Noch keine Benachrichtigungen.",
@@ -1232,11 +1241,19 @@
           },
           "linked": {
             "label": "Verknüpfte Konten",
-            "items": ["Discord, Twitch oder Twitter/X-ID", "Name und Avatar auf dieser Plattform", "Anmeldetoken, nur für deine Anmeldung verwendet"]
+            "items": [
+              "Discord, Twitch oder Twitter/X-ID",
+              "Name und Avatar auf dieser Plattform",
+              "Anmeldetoken, nur für deine Anmeldung verwendet"
+            ]
           },
           "developers": {
             "label": "Entwickler",
-            "items": ["API-Schlüssel", "OAuth-Anwendungen und von dir erteilte Berechtigungen", "Verlauf der API-Aufrufe"]
+            "items": [
+              "API-Schlüssel",
+              "OAuth-Anwendungen und von dir erteilte Berechtigungen",
+              "Verlauf der API-Aufrufe"
+            ]
           }
         },
         "source": "Du, bei der Registrierung und in deinen Einstellungen. Verknüpfte Konten werden von der Plattform übermittelt, wenn du sie verknüpfst.",
@@ -1248,7 +1265,11 @@
         "groups": {
           "loginLog": {
             "label": "Anmeldeverlauf",
-            "items": ["Anmeldungen, fehlgeschlagene Anmeldungen und Sicherheitsänderungen", "Datum", "IP-Adresse"]
+            "items": [
+              "Anmeldungen, fehlgeschlagene Anmeldungen und Sicherheitsänderungen",
+              "Datum",
+              "IP-Adresse"
+            ]
           },
           "accessLogs": {
             "label": "Zugriffsprotokolle",
@@ -1271,11 +1292,18 @@
         "groups": {
           "requests": {
             "label": "Deine Anfragen",
-            "items": ["Änderungsvorschläge und der Austausch mit dem Team dazu", "Meldungen, die du sendest"]
+            "items": [
+              "Änderungsvorschläge und der Austausch mit dem Team dazu",
+              "Meldungen, die du sendest"
+            ]
           },
           "moderation": {
             "label": "Moderation",
-            "items": ["Verwarnungen und Sanktionen, mit ihrem Grund", "Vom automatischen Filter erkannte Nachrichten", "Verlauf der Moderationsaktionen"]
+            "items": [
+              "Verwarnungen und Sanktionen, mit ihrem Grund",
+              "Vom automatischen Filter erkannte Nachrichten",
+              "Verlauf der Moderationsaktionen"
+            ]
           }
         },
         "source": "Deine Anfragen und Meldungen sowie die Entscheidungen unseres Moderationsteams.",
@@ -1287,15 +1315,28 @@
         "groups": {
           "identity": {
             "label": "Identität",
-            "items": ["Spielername und frühere Namen", "Vor- und Nachname", "Land", "Pronomen", "Geburtsdatum", "Biografie und soziale Netzwerke"]
+            "items": [
+              "Spielername und frühere Namen",
+              "Vor- und Nachname",
+              "Land",
+              "Pronomen",
+              "Geburtsdatum",
+              "Biografie und soziale Netzwerke"
+            ]
           },
           "career": {
             "label": "Karriere",
-            "items": ["Teams und Rollen", "Gespielte Turniere und Matches", "Organisationen und Produktionscredits"]
+            "items": [
+              "Teams und Rollen",
+              "Gespielte Turniere und Matches",
+              "Organisationen und Produktionscredits"
+            ]
           },
           "hidden": {
             "label": "Nie angezeigt",
-            "items": ["Riot-Konten, nur verwendet, um Spielstatistiken dem richtigen Profil zuzuordnen"]
+            "items": [
+              "Riot-Konten, nur verwendet, um Spielstatistiken dem richtigen Profil zuzuordnen"
+            ]
           }
         },
         "source": "Die Person selbst oder ihre Organisation, unser Team aus öffentlichen Quellen (Liquipedia, offizielle Ankündigungen) oder die Community über einen von unserem Team geprüften Vorschlag. Riot-Konten stammen aus der offiziellen Riot-Games-API oder von Leaguepedia oder werden von unserem Team eingetragen.",
@@ -1307,7 +1348,13 @@
         "groups": {
           "stats": {
             "label": "Für jedes gespielte Valorant-Match",
-            "items": ["Gespielte Agenten", "Kills, Tode und Assists", "Schaden", "Wirtschaft und Ausrüstung", "Positionen auf der Karte"]
+            "items": [
+              "Gespielte Agenten",
+              "Kills, Tode und Assists",
+              "Schaden",
+              "Wirtschaft und Ausrüstung",
+              "Positionen auf der Karte"
+            ]
           },
           "league": {
             "label": "Für jedes gespielte League-of-Legends-Spiel",
@@ -1330,7 +1377,11 @@
         "groups": {
           "content": {
             "label": "Was du veröffentlichst",
-            "items": ["Forennachrichten", "Reaktionen", "Pick'em-Tipps und Gruppen"]
+            "items": [
+              "Forennachrichten",
+              "Reaktionen",
+              "Pick'em-Tipps und Gruppen"
+            ]
           }
         },
         "source": "Du.",
@@ -2207,12 +2258,7 @@
       "never": "Nie",
       "noResults": "Keine Benutzer:innen gefunden.",
       "view": "Ansehen",
-      "editRoles": "Rollen bearbeiten",
-      "editRolesTitle": "Rollen bearbeiten, {username}",
-      "editRolesDescription": "Nur globale Rollen. Team oder organisationsbezogene Rollen werden an anderer Stelle verwaltet.",
-      "save": "Speichern",
       "cancel": "Abbrechen",
-      "saveSuccess": "Rollen aktualisiert.",
       "backToList": "← Zurück zu den Benutzer:innen",
       "noUsername": "Kein Benutzername",
       "joinedOn": "Beigetreten am <date></date>",
@@ -2223,30 +2269,6 @@
         "roleNotFound": "Eine der ausgewählten Rollen existiert nicht mehr.",
         "selfDemote": "Sie können sich Ihren eigenen Admin Zugriff nicht selbst entziehen.",
         "gameNotFound": "Dieses Spiel existiert nicht."
-      },
-      "authMethods": {
-        "heading": "Authentifizierung",
-        "password": "Passwort",
-        "set": "Festgelegt",
-        "notSet": "Nicht festgelegt",
-        "twoFactor": "Zwei Faktor Authentifizierung",
-        "enabled": "Aktiviert",
-        "disabled": "Deaktiviert",
-        "disableTwoFactorButton": "Deaktivieren",
-        "disableTwoFactorConfirm": "Die Zwei Faktor Authentifizierung für diese:n Benutzer:in deaktivieren? Dies sollte nur bei bestätigten Aussperrungen ohne anderen Zugangsweg erfolgen.",
-        "disableTwoFactorSuccess": "Zwei Faktor Authentifizierung deaktiviert.",
-        "passkeys": "Passkeys",
-        "passkeyCount": "{count, plural, =0 {Keine} one {# Passkey} other {# Passkeys}}",
-        "oauthAccounts": "Verknüpfte Konten",
-        "none": "Keine",
-        "activeSessions": "Aktive Sitzungen",
-        "revokeSessionsButton": "Überall abmelden",
-        "revokeSessionsConfirm": "Diese:n Benutzer:in aus jeder aktiven Sitzung abmelden?",
-        "revokeSessionsSuccess": "Sitzungen widerrufen.",
-        "error": {
-          "notFound": "Benutzer:in nicht gefunden.",
-          "protectedTarget": "Nur ein Super Admin kann dies bei einem Admin Konto tun."
-        }
       },
       "author": {
         "heading": "News Autor:innen Zugriff",
@@ -2292,7 +2314,8 @@
       },
       "messagesPanel": {
         "title": "Forumsbeiträge"
-      }
+      },
+      "rolesManagedOnOsthelia": "Rollen werden auf Osthelia verwaltet."
     },
     "organizations": {
       "title": "Organisationen",
@@ -3806,14 +3829,6 @@
         "submit": "Erstellen",
         "success": "Rolle erstellt."
       },
-      "memberAddPlaceholder": "Benutzer:in auswählen…",
-      "memberAddSearchPlaceholder": "Nach Benutzername oder E-Mail suchen…",
-      "memberAddNoResults": "Keine Ergebnisse.",
-      "memberAddSubmit": "Hinzufügen",
-      "memberAdded": "Mitglied hinzugefügt.",
-      "memberRemove": "Entfernen",
-      "memberRemoveConfirm": "{username} aus dieser Rolle entfernen?",
-      "memberRemoved": "Mitglied entfernt.",
       "membersEmpty": "Keine Mitglieder.",
       "error": {
         "nameRequired": "Dieses Feld ist erforderlich.",
@@ -3824,7 +3839,8 @@
         "protectedRole": "Die Rolle Super Admin kann nicht bearbeitet oder gelöscht werden: sie hat immer jede Berechtigung.",
         "userNotFound": "Benutzer:in nicht gefunden.",
         "selfDemote": "Sie können sich Ihren eigenen Admin Zugriff nicht selbst entziehen."
-      }
+      },
+      "managedOnOsthelia": "Mitglieder werden auf Osthelia über die Gruppe {group} verwaltet."
     },
     "filters": {
       "button": "Filtern",
@@ -6242,8 +6258,7 @@
       "subtitle": "Tweets der Team Accounts, von einer KI sortiert, damit Roster Änderungen von einem Menschen geprüft werden können.",
       "empty": "Hier gibt es nichts zu prüfen.",
       "tabs": {
-        "roster": "Roster",
-        "unsure": "Zu prüfen",
+        "pending": "Zu prüfen",
         "done": "Geprüft"
       },
       "filters": {
@@ -6278,6 +6293,10 @@
         "not_roster": "Kein Roster",
         "unsure": "Unsicher"
       },
+      "confidence": {
+        "sure": "Sicher",
+        "unsure": "Unsicher"
+      },
       "card": {
         "openTweet": "Tweet öffnen",
         "noText": "Kein Text",
@@ -6298,11 +6317,7 @@
         "allSeen": "Du hast alle Tweets dieser Seite durchgesehen.",
         "restart": "Von vorn beginnen",
         "showOriginal": "Original anzeigen",
-        "showTranslation": "Englische Übersetzung anzeigen",
-        "explanation": "Erklärung",
-        "explanationPlaceholder": "Warum geht es nicht um den Roster?",
-        "confirm": "Bestätigen",
-        "pickTopic": "Worum geht es?"
+        "showTranslation": "Englische Übersetzung anzeigen"
       },
       "reviewed": {
         "team_edited": "Team bearbeitet",
@@ -6313,7 +6328,6 @@
       "error": {
         "notFound": "Dieser Tweet existiert nicht mehr.",
         "invalidState": "Dieser Tweet kann diese Aktion nicht ausführen, er wurde eventuell schon geprüft.",
-        "invalidTopic": "Wähle ein gültiges Thema.",
         "noteTooLong": "Die Notiz ist zu lang (maximal 1000 Zeichen)."
       },
       "accounts": {

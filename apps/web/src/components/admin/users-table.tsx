@@ -8,36 +8,26 @@
 
 "use client";
 
-import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@osthelia/dashboard-ui/components/avatar";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { AdminTableCard } from "@/components/admin/admin-table-card";
 import type { AdminListFilterDef } from "@/components/admin/admin-list-toolbar";
-import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
 import { RoleNameBadge } from "@/components/admin/role-name-badge";
 import { AdminSortHead } from "@/components/admin/admin-sort-head";
 import { FormattedDate } from "@/components/formatted-date";
-import { updateUserGlobalRoles } from "@/actions/admin-users";
-import type { AdminUserRole, AdminUserRow, SortDirection } from "@/lib/admin-users";
+import type { AdminUserRow, SortDirection } from "@/lib/admin-users";
 
 export function UsersTable({
   users,
-  globalRoles,
-  canManageRoles,
   canViewConnections,
   sortable,
   pagination,
   search,
 }: {
   users: AdminUserRow[];
-  globalRoles: AdminUserRole[];
-  /** Role assignment is super admin only (see actions/admin-users.ts::updateUserGlobalRoles). */
-  canManageRoles: boolean;
   /** users.view-connections, hides the email column. */
   canViewConnections: boolean;
   sortable: { pathname: string; sort: string; direction: SortDirection; query: Record<string, string> };
@@ -46,7 +36,6 @@ export function UsersTable({
   search?: { placeholder: string; value: string; filters?: AdminListFilterDef[] };
 }) {
   const t = useTranslations("admin.users");
-  const [editing, setEditing] = useState<AdminUserRow | null>(null);
 
   const head = (col: string, label: string) => (
     <AdminSortHead
@@ -125,11 +114,6 @@ export function UsersTable({
                     <Button variant="outline" size="sm" asChild>
                       <Link href={`/admin/users/${user.id}`}>{t("view")}</Link>
                     </Button>
-                    {canManageRoles && (
-                      <Button variant="outline" size="sm" onClick={() => setEditing(user)}>
-                        {t("editRoles")}
-                      </Button>
-                    )}
                   </div>
                 </TableCell>
               </TableRow>
@@ -137,75 +121,6 @@ export function UsersTable({
           </TableBody>
         </Table>
       </AdminTableCard>
-
-      <EditRolesDialog key={editing?.id ?? "none"} user={editing} globalRoles={globalRoles} onClose={() => setEditing(null)} />
     </>
-  );
-}
-
-function EditRolesDialog({ user, globalRoles, onClose }: { user: AdminUserRow | null; globalRoles: AdminUserRole[]; onClose: () => void }) {
-  const t = useTranslations("admin.users");
-  const router = useRouter();
-  const [isPending, startTransition] = useTransition();
-  const [selected, setSelected] = useState<Set<number>>(() => new Set(user?.roles.map((r) => r.id)));
-  const [error, setError] = useState<string | null>(null);
-
-  function toggle(roleId: number) {
-    setSelected((prev) => {
-      const next = new Set(prev);
-      if (next.has(roleId)) next.delete(roleId);
-      else next.add(roleId);
-      return next;
-    });
-  }
-
-  function handleSave() {
-    if (!user) return;
-    setError(null);
-    startTransition(async () => {
-      const result = await updateUserGlobalRoles(user.id, [...selected]);
-      if (!result.ok) {
-        setError(result.error);
-        return;
-      }
-      router.refresh();
-      toast.success(t("saveSuccess"));
-      onClose();
-    });
-  }
-
-  return (
-    <Dialog open={user !== null} onOpenChange={(open) => !open && !isPending && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{user ? t("editRolesTitle", { username: user.username ?? user.email ?? "" }) : ""}</DialogTitle>
-          <DialogDescription>{t("editRolesDescription")}</DialogDescription>
-        </DialogHeader>
-
-        <div className="flex flex-col gap-3 py-2">
-          {globalRoles.map((role) => (
-            <label key={role.id} className="flex cursor-pointer items-center gap-2.5 text-sm">
-              <Checkbox checked={selected.has(role.id)} onCheckedChange={() => toggle(role.id)} />
-              {role.name}
-            </label>
-          ))}
-        </div>
-
-        {error && (
-          <p role="alert" className="text-sm text-destructive">
-            {t(`error.${error}`)}
-          </p>
-        )}
-
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSave} disabled={isPending}>
-            {t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
   );
 }

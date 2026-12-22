@@ -532,6 +532,15 @@
     "discordSourceLabel": "Pesan asli",
     "discordReplyLabel": "Balasan",
     "discordReactionLabel": "Reaksi",
+    "discordIssuedLabel": "Dikeluarkan",
+    "discordProfileButton": "Lihat profil",
+    "discordChangeRequestButton": "Lihat permintaan perubahan",
+    "discordReportedLabel": "Konten yang dilaporkan",
+    "discordReportedMessage": "Pesan forum dari {author}",
+    "discordReportedUser": "Pengguna {username}",
+    "discordReportedUnavailable": "Konten ini sudah tidak tersedia.",
+    "discordReportedOpen": "Lihat konten",
+    "discordMoreItems": "+{count} item lagi, lihat permintaan perubahan",
     "markAllRead": "Tandai semua sudah dibaca",
     "markingAllRead": "Menandai sudah dibaca…",
     "empty": "Belum ada notifikasi.",
@@ -1225,15 +1234,26 @@
           },
           "security": {
             "label": "Keamanan",
-            "items": ["Autentikasi dua faktor (rahasia dan kode pemulihan, terenkripsi)", "Passkey, hanya kunci publik yang disimpan"]
+            "items": [
+              "Autentikasi dua faktor (rahasia dan kode pemulihan, terenkripsi)",
+              "Passkey, hanya kunci publik yang disimpan"
+            ]
           },
           "linked": {
             "label": "Akun tertaut",
-            "items": ["ID Discord, Twitch, atau Twitter/X", "Nama dan avatar di platform tersebut", "Token login, hanya digunakan untuk memasukkan Anda"]
+            "items": [
+              "ID Discord, Twitch, atau Twitter/X",
+              "Nama dan avatar di platform tersebut",
+              "Token login, hanya digunakan untuk memasukkan Anda"
+            ]
           },
           "developers": {
             "label": "Pengembang",
-            "items": ["Kunci API", "Aplikasi OAuth dan otorisasi yang Anda berikan", "Riwayat panggilan API"]
+            "items": [
+              "Kunci API",
+              "Aplikasi OAuth dan otorisasi yang Anda berikan",
+              "Riwayat panggilan API"
+            ]
           }
         },
         "source": "Anda, saat mendaftar dan di pengaturan. Akun tertaut dikirim oleh platform saat Anda menautkannya.",
@@ -1245,7 +1265,11 @@
         "groups": {
           "loginLog": {
             "label": "Riwayat login",
-            "items": ["Login, login gagal, dan perubahan keamanan", "Tanggal", "Alamat IP"]
+            "items": [
+              "Login, login gagal, dan perubahan keamanan",
+              "Tanggal",
+              "Alamat IP"
+            ]
           },
           "accessLogs": {
             "label": "Log akses",
@@ -1268,11 +1292,18 @@
         "groups": {
           "requests": {
             "label": "Permintaan Anda",
-            "items": ["Usulan perubahan dan diskusinya dengan tim", "Laporan yang Anda kirim"]
+            "items": [
+              "Usulan perubahan dan diskusinya dengan tim",
+              "Laporan yang Anda kirim"
+            ]
           },
           "moderation": {
             "label": "Moderasi",
-            "items": ["Peringatan dan sanksi, beserta alasannya", "Pesan yang terdeteksi oleh filter otomatis kami", "Riwayat tindakan moderasi"]
+            "items": [
+              "Peringatan dan sanksi, beserta alasannya",
+              "Pesan yang terdeteksi oleh filter otomatis kami",
+              "Riwayat tindakan moderasi"
+            ]
           }
         },
         "source": "Permintaan dan laporan Anda, serta keputusan tim moderasi kami.",
@@ -1295,11 +1326,17 @@
           },
           "career": {
             "label": "Karier",
-            "items": ["Tim dan peran", "Turnamen dan pertandingan yang dimainkan", "Organisasi dan kredit produksi"]
+            "items": [
+              "Tim dan peran",
+              "Turnamen dan pertandingan yang dimainkan",
+              "Organisasi dan kredit produksi"
+            ]
           },
           "hidden": {
             "label": "Tidak pernah ditampilkan",
-            "items": ["Akun Riot, hanya digunakan untuk menautkan statistik pertandingan ke profil yang tepat"]
+            "items": [
+              "Akun Riot, hanya digunakan untuk menautkan statistik pertandingan ke profil yang tepat"
+            ]
           }
         },
         "source": "Orang itu sendiri atau organisasinya, tim kami dari sumber publik (Liquipedia, pengumuman resmi), atau komunitas melalui usulan yang disetujui tim kami. Akun Riot berasal dari API resmi Riot Games atau Leaguepedia, atau dimasukkan oleh tim kami.",
@@ -1311,7 +1348,13 @@
         "groups": {
           "stats": {
             "label": "Untuk setiap pertandingan Valorant yang dimainkan",
-            "items": ["Agen yang dimainkan", "Kill, death, dan assist", "Damage", "Ekonomi dan perlengkapan", "Posisi di peta"]
+            "items": [
+              "Agen yang dimainkan",
+              "Kill, death, dan assist",
+              "Damage",
+              "Ekonomi dan perlengkapan",
+              "Posisi di peta"
+            ]
           },
           "league": {
             "label": "Untuk setiap game League of Legends yang dimainkan",
@@ -1334,7 +1377,11 @@
         "groups": {
           "content": {
             "label": "Yang Anda posting",
-            "items": ["Pesan forum", "Reaksi", "Prediksi dan grup Pick'em"]
+            "items": [
+              "Pesan forum",
+              "Reaksi",
+              "Prediksi dan grup Pick'em"
+            ]
           }
         },
         "source": "Anda.",
@@ -2211,12 +2258,7 @@
       "never": "Tidak pernah",
       "noResults": "Pengguna tidak ditemukan.",
       "view": "Lihat",
-      "editRoles": "Sunting peran",
-      "editRolesTitle": "Sunting peran: {username}",
-      "editRolesDescription": "Hanya peran global. Peran yang dibatasi pada tim/penerbit dikelola di tempat lain.",
-      "save": "Simpan",
       "cancel": "Batal",
-      "saveSuccess": "Peran diperbarui.",
       "backToList": "← Kembali ke pengguna",
       "noUsername": "Tanpa nama pengguna",
       "joinedOn": "Bergabung <date></date>",
@@ -2227,30 +2269,6 @@
         "roleNotFound": "Salah satu peran yang dipilih sudah tidak ada.",
         "selfDemote": "Anda tidak dapat mencabut akses admin Anda sendiri.",
         "gameNotFound": "Game ini tidak ada."
-      },
-      "authMethods": {
-        "heading": "Autentikasi",
-        "password": "Kata sandi",
-        "set": "Sudah diatur",
-        "notSet": "Belum diatur",
-        "twoFactor": "Autentikasi dua faktor",
-        "enabled": "Aktif",
-        "disabled": "Nonaktif",
-        "disableTwoFactorButton": "Nonaktifkan",
-        "disableTwoFactorConfirm": "Nonaktifkan autentikasi dua faktor untuk pengguna ini? Lakukan hanya untuk kasus terkunci yang sudah dikonfirmasi di luar jalur resmi.",
-        "disableTwoFactorSuccess": "Autentikasi dua faktor dinonaktifkan.",
-        "passkeys": "Passkey",
-        "passkeyCount": "{count, plural, =0 {Tidak ada} other {# passkey}}",
-        "oauthAccounts": "Akun tertaut",
-        "none": "Tidak ada",
-        "activeSessions": "Sesi aktif",
-        "revokeSessionsButton": "Keluarkan dari mana saja",
-        "revokeSessionsConfirm": "Keluarkan pengguna ini dari setiap sesi aktif?",
-        "revokeSessionsSuccess": "Sesi dicabut.",
-        "error": {
-          "notFound": "Pengguna tidak ditemukan.",
-          "protectedTarget": "Hanya super admin yang dapat melakukan ini pada akun admin."
-        }
       },
       "author": {
         "heading": "Akses penulis berita",
@@ -2296,7 +2314,8 @@
       },
       "messagesPanel": {
         "title": "Pesan forum"
-      }
+      },
+      "rolesManagedOnOsthelia": "Peran dikelola di Osthelia."
     },
     "organizations": {
       "title": "Organisasi",
@@ -3810,14 +3829,6 @@
         "submit": "Buat",
         "success": "Peran dibuat."
       },
-      "memberAddPlaceholder": "Pilih pengguna…",
-      "memberAddSearchPlaceholder": "Cari berdasarkan nama pengguna atau email…",
-      "memberAddNoResults": "Tidak ada hasil.",
-      "memberAddSubmit": "Tambah",
-      "memberAdded": "Anggota ditambahkan.",
-      "memberRemove": "Keluarkan",
-      "memberRemoveConfirm": "Keluarkan {username} dari peran ini?",
-      "memberRemoved": "Anggota dikeluarkan.",
       "membersEmpty": "Tidak ada anggota.",
       "error": {
         "nameRequired": "Kolom ini wajib diisi.",
@@ -3828,7 +3839,8 @@
         "protectedRole": "Peran Super Admin tidak dapat disunting atau dihapus: ia selalu memiliki semua izin.",
         "userNotFound": "Pengguna tidak ditemukan.",
         "selfDemote": "Anda tidak dapat mencabut akses admin Anda sendiri."
-      }
+      },
+      "managedOnOsthelia": "Anggota dikelola di Osthelia, melalui grup {group}."
     },
     "filters": {
       "button": "Filter",
@@ -6246,8 +6258,7 @@
       "subtitle": "Tweet akun tim, disortir oleh AI agar perubahan roster bisa ditinjau manusia.",
       "empty": "Tidak ada yang perlu ditinjau di sini.",
       "tabs": {
-        "roster": "Roster",
-        "unsure": "Perlu dicek",
+        "pending": "Perlu ditinjau",
         "done": "Sudah ditinjau"
       },
       "filters": {
@@ -6282,6 +6293,10 @@
         "not_roster": "Bukan roster",
         "unsure": "Belum pasti"
       },
+      "confidence": {
+        "sure": "Pasti",
+        "unsure": "Belum pasti"
+      },
       "card": {
         "openTweet": "Buka tweet",
         "noText": "Tanpa teks",
@@ -6302,11 +6317,7 @@
         "allSeen": "Kamu sudah melihat semua tweet di halaman ini.",
         "restart": "Mulai ulang",
         "showOriginal": "Tampilkan aslinya",
-        "showTranslation": "Tampilkan terjemahan bahasa Inggris",
-        "explanation": "Penjelasan",
-        "explanationPlaceholder": "Kenapa ini tidak soal roster?",
-        "confirm": "Konfirmasi",
-        "pickTopic": "Ini tentang apa?"
+        "showTranslation": "Tampilkan terjemahan bahasa Inggris"
       },
       "reviewed": {
         "team_edited": "Tim diedit",
@@ -6317,7 +6328,6 @@
       "error": {
         "notFound": "Tweet ini sudah tidak ada.",
         "invalidState": "Tweet ini tidak bisa menerima aksi ini, mungkin sudah ditinjau.",
-        "invalidTopic": "Pilih topik yang valid.",
         "noteTooLong": "Catatan terlalu panjang (maksimal 1000 karakter)."
       },
       "accounts": {

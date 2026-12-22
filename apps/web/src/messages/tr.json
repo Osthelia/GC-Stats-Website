@@ -532,6 +532,15 @@
     "discordSourceLabel": "Orijinal mesaj",
     "discordReplyLabel": "Yanıt",
     "discordReactionLabel": "Tepki",
+    "discordIssuedLabel": "Verildi",
+    "discordProfileButton": "Profili gör",
+    "discordChangeRequestButton": "Değişiklik talebini gör",
+    "discordReportedLabel": "Bildirilen içerik",
+    "discordReportedMessage": "{author} kullanıcısının forum mesajı",
+    "discordReportedUser": "Kullanıcı {username}",
+    "discordReportedUnavailable": "Bu içerik artık mevcut değil.",
+    "discordReportedOpen": "İçeriği gör",
+    "discordMoreItems": "+{count} öğe daha, değişiklik talebine bakın",
     "markAllRead": "Tümünü okundu işaretle",
     "markingAllRead": "Okundu işaretleniyor…",
     "empty": "Henüz bildirim yok.",
@@ -1225,15 +1234,26 @@
           },
           "security": {
             "label": "Güvenlik",
-            "items": ["İki adımlı doğrulama (gizli anahtar ve kurtarma kodları, şifreli)", "Geçiş anahtarları (passkeys), yalnızca açık anahtar saklanır"]
+            "items": [
+              "İki adımlı doğrulama (gizli anahtar ve kurtarma kodları, şifreli)",
+              "Geçiş anahtarları (passkeys), yalnızca açık anahtar saklanır"
+            ]
           },
           "linked": {
             "label": "Bağlı hesaplar",
-            "items": ["Discord, Twitch veya Twitter/X kimliği", "O platformdaki ad ve avatar", "Giriş jetonları, yalnızca giriş yapmanız için kullanılır"]
+            "items": [
+              "Discord, Twitch veya Twitter/X kimliği",
+              "O platformdaki ad ve avatar",
+              "Giriş jetonları, yalnızca giriş yapmanız için kullanılır"
+            ]
           },
           "developers": {
             "label": "Geliştiriciler",
-            "items": ["API anahtarları", "OAuth uygulamaları ve verdiğiniz yetkiler", "API çağrı geçmişi"]
+            "items": [
+              "API anahtarları",
+              "OAuth uygulamaları ve verdiğiniz yetkiler",
+              "API çağrı geçmişi"
+            ]
           }
         },
         "source": "Siz, kayıt sırasında ve ayarlarınızda. Bağlı hesaplar, bağladığınızda platform tarafından iletilir.",
@@ -1245,7 +1265,11 @@
         "groups": {
           "loginLog": {
             "label": "Giriş geçmişi",
-            "items": ["Girişler, başarısız girişler ve güvenlik değişiklikleri", "Tarih", "IP adresi"]
+            "items": [
+              "Girişler, başarısız girişler ve güvenlik değişiklikleri",
+              "Tarih",
+              "IP adresi"
+            ]
           },
           "accessLogs": {
             "label": "Erişim kayıtları",
@@ -1268,11 +1292,18 @@
         "groups": {
           "requests": {
             "label": "Talepleriniz",
-            "items": ["Düzenleme önerileri ve ekiple yapılan yazışmalar", "Gönderdiğiniz şikayetler"]
+            "items": [
+              "Düzenleme önerileri ve ekiple yapılan yazışmalar",
+              "Gönderdiğiniz şikayetler"
+            ]
           },
           "moderation": {
             "label": "Moderasyon",
-            "items": ["Uyarılar ve yaptırımlar, gerekçeleriyle", "Otomatik filtremizin tespit ettiği mesajlar", "Moderasyon işlemleri geçmişi"]
+            "items": [
+              "Uyarılar ve yaptırımlar, gerekçeleriyle",
+              "Otomatik filtremizin tespit ettiği mesajlar",
+              "Moderasyon işlemleri geçmişi"
+            ]
           }
         },
         "source": "Talepleriniz ve şikayetleriniz ile moderasyon ekibimizin kararları.",
@@ -1284,15 +1315,28 @@
         "groups": {
           "identity": {
             "label": "Kimlik",
-            "items": ["Takma ad ve eski takma adlar", "Ad ve soyad", "Ülke", "Zamirler", "Doğum tarihi", "Biyografi ve sosyal medya"]
+            "items": [
+              "Takma ad ve eski takma adlar",
+              "Ad ve soyad",
+              "Ülke",
+              "Zamirler",
+              "Doğum tarihi",
+              "Biyografi ve sosyal medya"
+            ]
           },
           "career": {
             "label": "Kariyer",
-            "items": ["Takımlar ve roller", "Oynanan turnuvalar ve maçlar", "Organizasyonlar ve yapım katkıları"]
+            "items": [
+              "Takımlar ve roller",
+              "Oynanan turnuvalar ve maçlar",
+              "Organizasyonlar ve yapım katkıları"
+            ]
           },
           "hidden": {
             "label": "Asla gösterilmez",
-            "items": ["Riot hesapları, yalnızca maç istatistiklerini doğru profile bağlamak için kullanılır"]
+            "items": [
+              "Riot hesapları, yalnızca maç istatistiklerini doğru profile bağlamak için kullanılır"
+            ]
           }
         },
         "source": "Kişinin kendisi veya organizasyonu, ekibimiz herkese açık kaynaklardan (Liquipedia, resmi duyurular) ya da topluluk, ekibimizin onayladığı bir öneriyle. Riot hesapları, resmi Riot Games API'sinden veya Leaguepedia'dan gelir ya da ekibimiz tarafından girilir.",
@@ -1304,7 +1348,13 @@
         "groups": {
           "stats": {
             "label": "Oynanan her Valorant maçı için",
-            "items": ["Oynanan ajanlar", "Öldürmeler, ölümler ve asistler", "Hasar", "Ekonomi ve ekipman", "Haritadaki konumlar"]
+            "items": [
+              "Oynanan ajanlar",
+              "Öldürmeler, ölümler ve asistler",
+              "Hasar",
+              "Ekonomi ve ekipman",
+              "Haritadaki konumlar"
+            ]
           },
           "league": {
             "label": "Oynanan her League of Legends oyunu için",
@@ -1327,7 +1377,11 @@
         "groups": {
           "content": {
             "label": "Paylaştıklarınız",
-            "items": ["Forum mesajları", "Tepkiler", "Pick'em tahminleri ve grupları"]
+            "items": [
+              "Forum mesajları",
+              "Tepkiler",
+              "Pick'em tahminleri ve grupları"
+            ]
           }
         },
         "source": "Siz.",
@@ -2204,12 +2258,7 @@
       "never": "Hiç",
       "noResults": "Kullanıcı bulunamadı.",
       "view": "Görüntüle",
-      "editRoles": "Rolleri düzenle",
-      "editRolesTitle": "Rolleri düzenle: {username}",
-      "editRolesDescription": "Yalnızca genel roller. Takım/yayıncı kapsamlı roller başka yerde yönetilir.",
-      "save": "Kaydet",
       "cancel": "İptal",
-      "saveSuccess": "Roller güncellendi.",
       "backToList": "← Kullanıcılara dön",
       "noUsername": "Kullanıcı adı yok",
       "joinedOn": "Katılım <date></date>",
@@ -2220,30 +2269,6 @@
         "roleNotFound": "Seçilen rollerden biri artık mevcut değil.",
         "selfDemote": "Kendi yönetici erişiminizi kaldıramazsınız.",
         "gameNotFound": "Bu oyun mevcut değil."
-      },
-      "authMethods": {
-        "heading": "Kimlik doğrulama",
-        "password": "Şifre",
-        "set": "Ayarlandı",
-        "notSet": "Ayarlanmadı",
-        "twoFactor": "İki faktörlü kimlik doğrulama",
-        "enabled": "Etkin",
-        "disabled": "Devre dışı",
-        "disableTwoFactorButton": "Devre dışı bırak",
-        "disableTwoFactorConfirm": "Bu kullanıcının iki faktörlü kimlik doğrulamasını devre dışı bırak? Bunu yalnızca doğrulanmış, bağlantı dışı kilitlenme durumlarında yap.",
-        "disableTwoFactorSuccess": "İki faktörlü kimlik doğrulama devre dışı bırakıldı.",
-        "passkeys": "Geçiş anahtarları",
-        "passkeyCount": "{count, plural, =0 {Yok} other {# geçiş anahtarı}}",
-        "oauthAccounts": "Bağlı hesaplar",
-        "none": "Yok",
-        "activeSessions": "Aktif oturumlar",
-        "revokeSessionsButton": "Her yerden çıkış yap",
-        "revokeSessionsConfirm": "Bu kullanıcıyı tüm aktif oturumlardan çıkış yaptır?",
-        "revokeSessionsSuccess": "Oturumlar iptal edildi.",
-        "error": {
-          "notFound": "Kullanıcı bulunamadı.",
-          "protectedTarget": "Bunu bir yönetici hesabında yalnızca bir süper yönetici yapabilir."
-        }
       },
       "author": {
         "heading": "Haber yazarı erişimi",
@@ -2289,7 +2314,8 @@
       },
       "messagesPanel": {
         "title": "Forum mesajları"
-      }
+      },
+      "rolesManagedOnOsthelia": "Roller Osthelia üzerinde yönetilir."
     },
     "organizations": {
       "title": "Organizasyonlar",
@@ -3803,14 +3829,6 @@
         "submit": "Oluştur",
         "success": "Rol oluşturuldu."
       },
-      "memberAddPlaceholder": "Bir kullanıcı seç…",
-      "memberAddSearchPlaceholder": "Kullanıcı adı veya e postaya göre ara…",
-      "memberAddNoResults": "Sonuç yok.",
-      "memberAddSubmit": "Ekle",
-      "memberAdded": "Üye eklendi.",
-      "memberRemove": "Kaldır",
-      "memberRemoveConfirm": "{username} bu rolden kaldırılsın mı?",
-      "memberRemoved": "Üye kaldırıldı.",
       "membersEmpty": "Üye yok.",
       "error": {
         "nameRequired": "Bu alan zorunludur.",
@@ -3821,7 +3839,8 @@
         "protectedRole": "Süper Yönetici rolü düzenlenemez veya silinemez, her zaman tüm izinlere sahiptir.",
         "userNotFound": "Kullanıcı bulunamadı.",
         "selfDemote": "Kendi yönetici erişiminizi kaldıramazsınız."
-      }
+      },
+      "managedOnOsthelia": "Üyeler Osthelia üzerinde {group} grubuyla yönetilir."
     },
     "filters": {
       "button": "Filtrele",
@@ -6239,8 +6258,7 @@
       "subtitle": "Takım hesaplarının tweetleri, roster değişiklikleri bir insan tarafından incelenebilsin diye bir yapay zeka ile sınıflandırılır.",
       "empty": "Burada incelenecek bir şey yok.",
       "tabs": {
-        "roster": "Roster",
-        "unsure": "Kontrol edilecek",
+        "pending": "İncelenecek",
         "done": "İncelendi"
       },
       "filters": {
@@ -6275,6 +6293,10 @@
         "not_roster": "Roster değil",
         "unsure": "Emin değil"
       },
+      "confidence": {
+        "sure": "Emin",
+        "unsure": "Emin değil"
+      },
       "card": {
         "openTweet": "Tweeti aç",
         "noText": "Metin yok",
@@ -6295,11 +6317,7 @@
         "allSeen": "Bu sayfadaki tüm tweetleri inceledin.",
         "restart": "Baştan başla",
         "showOriginal": "Orijinali göster",
-        "showTranslation": "İngilizce çeviriyi göster",
-        "explanation": "Açıklama",
-        "explanationPlaceholder": "Neden roster ile ilgili değil?",
-        "confirm": "Onayla",
-        "pickTopic": "Ne hakkında?"
+        "showTranslation": "İngilizce çeviriyi göster"
       },
       "reviewed": {
         "team_edited": "Takım düzenlendi",
@@ -6310,7 +6328,6 @@
       "error": {
         "notFound": "Bu tweet artık mevcut değil.",
         "invalidState": "Bu tweet bu işlemi kabul etmiyor, zaten incelenmiş olabilir.",
-        "invalidTopic": "Geçerli bir konu seç.",
         "noteTooLong": "Not çok uzun (en fazla 1000 karakter)."
       },
       "accounts": {

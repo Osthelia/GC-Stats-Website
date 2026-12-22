@@ -9,7 +9,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { CheckCircle2, HelpCircle, UserPlus } from "lucide-react";
+import { CheckCircle2, UserPlus } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
 import { AdminStatLink } from "@/components/admin/admin-stat-link";
 import { AdminTableCard } from "@/components/admin/admin-table-card";
@@ -55,7 +55,7 @@ export default async function AdminRosterWatchPage({
   const t = await getTranslations({ locale, namespace: "admin.rosterWatch" });
 
   const q = (sp.q ?? "").trim().slice(0, 100);
-  const tab: RosterWatchTab = (ROSTER_WATCH_TABS as readonly string[]).includes(sp.status ?? "") ? (sp.status as RosterWatchTab) : "roster";
+  const tab: RosterWatchTab = (ROSTER_WATCH_TABS as readonly string[]).includes(sp.status ?? "") ? (sp.status as RosterWatchTab) : "pending";
   const sort: RosterWatchSort = (ROSTER_WATCH_SORTS as readonly string[]).includes(sp.sort ?? "") ? (sp.sort as RosterWatchSort) : "tweetedAt";
   const direction: SortDirection = sp.direction === "asc" ? "asc" : "desc";
   const period = (ROSTER_WATCH_PERIODS as readonly string[]).includes(sp.period ?? "") ? (sp.period as (typeof ROSTER_WATCH_PERIODS)[number]) : "";
@@ -98,9 +98,8 @@ export default async function AdminRosterWatchPage({
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <AdminStatLink label={t("tabs.roster")} value={counts.roster} icon={UserPlus} tone="warning" href={cardHref("roster")} active={tab === "roster"} />
-        <AdminStatLink label={t("tabs.unsure")} value={counts.unsure} icon={HelpCircle} tone="info" href={cardHref("unsure")} active={tab === "unsure"} />
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <AdminStatLink label={t("tabs.pending")} value={counts.pending} icon={UserPlus} tone="warning" href={cardHref("pending")} active={tab === "pending"} />
         <AdminStatLink label={t("tabs.done")} value={counts.done} icon={CheckCircle2} tone="success" href={cardHref("done")} active={tab === "done"} />
       </div>
 

@@ -12,7 +12,7 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { PERMISSION_GROUPS } from "@gc-stats/db";
+import { GAME_PERMISSIONS, PERMISSION_GAMES, PERMISSION_GROUPS, gamePermission } from "@gc-stats/db";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
 import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
@@ -26,6 +26,7 @@ function permissionKey(name: string): string {
 
 export function RolePermissionsForm({ roleId, isSuperAdmin, initialPermissions }: { roleId: number; isSuperAdmin: boolean; initialPermissions: string[] }) {
   const t = useTranslations("admin.roles");
+  const tGame = useTranslations("game");
   const router = useRouter();
   const [selected, setSelected] = useState<Set<string>>(() => new Set(initialPermissions));
   const [isPending, startTransition] = useTransition();
@@ -51,18 +52,29 @@ export function RolePermissionsForm({ roleId, isSuperAdmin, initialPermissions }
     });
   }
 
+  const box = (name: string, label: string) => (
+    <label key={name} className="flex cursor-pointer items-center gap-2.5 text-sm">
+      <Checkbox checked={isSuperAdmin || selected.has(name)} disabled={isSuperAdmin} onCheckedChange={() => toggle(name)} />
+      {label}
+    </label>
+  );
+
   return (
     <AdminSectionCard title={t("sectionPermissions")} description={isSuperAdmin ? t("protectedRoleHint") : undefined} contentClassName="flex flex-col gap-5">
       {PERMISSION_GROUPS.map((group) => (
         <div key={group.key} className="flex flex-col gap-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t(`permissionGroups.${group.key}`)}</h3>
           <div className="flex flex-col gap-1.5">
-            {group.permissions.map((name) => (
-              <label key={name} className="flex cursor-pointer items-center gap-2.5 text-sm">
-                <Checkbox checked={isSuperAdmin || selected.has(name)} disabled={isSuperAdmin} onCheckedChange={() => toggle(name)} />
-                {t(`permissionNames.${permissionKey(name)}`)}
-              </label>
-            ))}
+            {group.permissions.map((name) => {
+              const label = t(`permissionNames.${permissionKey(name)}`);
+              if (!GAME_PERMISSIONS.includes(name)) return box(name, label);
+              return (
+                <div key={name} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+                  <span>{label}</span>
+                  <div className="flex gap-4">{PERMISSION_GAMES.map((game) => box(gamePermission(name, game), tGame(game)))}</div>
+                </div>
+              );
+            })}
           </div>
         </div>
       ))}

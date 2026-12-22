@@ -820,6 +820,20 @@
       "when": 1797731484477,
       "tag": "0116_visit_hashes",
       "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1797813074089,
+      "tag": "0117_x_player_signals",
+      "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1797977840290,
+      "tag": "0118_osthelia_roles",
+      "breakpoints": true
     }
   ]
 }

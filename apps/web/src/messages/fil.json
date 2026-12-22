@@ -532,6 +532,15 @@
     "discordSourceLabel": "Orihinal na mensahe",
     "discordReplyLabel": "Sagot",
     "discordReactionLabel": "Reaksyon",
+    "discordIssuedLabel": "Ibinigay",
+    "discordProfileButton": "Tingnan ang profile",
+    "discordChangeRequestButton": "Tingnan ang kahilingan sa pagbabago",
+    "discordReportedLabel": "Iniulat na nilalaman",
+    "discordReportedMessage": "Mensahe sa forum ni {author}",
+    "discordReportedUser": "User na {username}",
+    "discordReportedUnavailable": "Hindi na available ang nilalamang ito.",
+    "discordReportedOpen": "Tingnan ang nilalaman",
+    "discordMoreItems": "+{count} pang item, tingnan ang kahilingan sa pagbabago",
     "markAllRead": "Markahan lahat bilang nabasa",
     "markingAllRead": "Minamarkahan bilang nabasa…",
     "empty": "Wala pang notification.",
@@ -1225,15 +1234,26 @@
           },
           "security": {
             "label": "Seguridad",
-            "items": ["Two-factor authentication (secret at recovery codes, naka-encrypt)", "Mga passkey, ang public key lang ang iniingatan"]
+            "items": [
+              "Two-factor authentication (secret at recovery codes, naka-encrypt)",
+              "Mga passkey, ang public key lang ang iniingatan"
+            ]
           },
           "linked": {
             "label": "Mga naka-link na account",
-            "items": ["ID sa Discord, Twitch o Twitter/X", "Pangalan at avatar sa platform na iyon", "Mga login token, ginagamit lang para mag-sign in ka"]
+            "items": [
+              "ID sa Discord, Twitch o Twitter/X",
+              "Pangalan at avatar sa platform na iyon",
+              "Mga login token, ginagamit lang para mag-sign in ka"
+            ]
           },
           "developers": {
             "label": "Mga developer",
-            "items": ["Mga API key", "Mga OAuth application at mga pahintulot na ibinigay mo", "Kasaysayan ng mga tawag sa API"]
+            "items": [
+              "Mga API key",
+              "Mga OAuth application at mga pahintulot na ibinigay mo",
+              "Kasaysayan ng mga tawag sa API"
+            ]
           }
         },
         "source": "Ikaw, sa pag-sign up at sa iyong settings. Ang mga naka-link na account ay ipinapadala ng platform kapag ini link mo ang mga ito.",
@@ -1245,7 +1265,11 @@
         "groups": {
           "loginLog": {
             "label": "Kasaysayan ng login",
-            "items": ["Mga login, bigong login at pagbabago sa seguridad", "Petsa", "IP address"]
+            "items": [
+              "Mga login, bigong login at pagbabago sa seguridad",
+              "Petsa",
+              "IP address"
+            ]
           },
           "accessLogs": {
             "label": "Mga access log",
@@ -1268,7 +1292,10 @@
         "groups": {
           "requests": {
             "label": "Ang iyong mga request",
-            "items": ["Mga mungkahing pagbabago at ang usapan tungkol dito kasama ang team", "Mga report na ipinapadala mo"]
+            "items": [
+              "Mga mungkahing pagbabago at ang usapan tungkol dito kasama ang team",
+              "Mga report na ipinapadala mo"
+            ]
           },
           "moderation": {
             "label": "Moderation",
@@ -1288,15 +1315,28 @@
         "groups": {
           "identity": {
             "label": "Pagkakakilanlan",
-            "items": ["Handle at mga dating handle", "Pangalan at apelyido", "Bansa", "Pronouns", "Petsa ng kapanganakan", "Bio at socials"]
+            "items": [
+              "Handle at mga dating handle",
+              "Pangalan at apelyido",
+              "Bansa",
+              "Pronouns",
+              "Petsa ng kapanganakan",
+              "Bio at socials"
+            ]
           },
           "career": {
             "label": "Karera",
-            "items": ["Mga team at papel", "Mga torneo at laban na nilaro", "Mga organisasyon at production credits"]
+            "items": [
+              "Mga team at papel",
+              "Mga torneo at laban na nilaro",
+              "Mga organisasyon at production credits"
+            ]
           },
           "hidden": {
             "label": "Hindi kailanman ipinapakita",
-            "items": ["Mga Riot account, ginagamit lang para i-link ang stats ng laban sa tamang profile"]
+            "items": [
+              "Mga Riot account, ginagamit lang para i-link ang stats ng laban sa tamang profile"
+            ]
           }
         },
         "source": "Ang tao mismo o ang kanyang organisasyon, ang aming team mula sa mga pampublikong source (Liquipedia, opisyal na anunsyo), o ang komunidad sa pamamagitan ng mungkahing inaprubahan ng aming team. Galing ang mga Riot account sa opisyal na API ng Riot Games o sa Leaguepedia, o inilalagay ng aming team.",
@@ -1308,7 +1348,13 @@
         "groups": {
           "stats": {
             "label": "Para sa bawat nilarong Valorant match",
-            "items": ["Mga agent na nilaro", "Kills, deaths at assists", "Damage", "Ekonomiya at loadout", "Mga posisyon sa mapa"]
+            "items": [
+              "Mga agent na nilaro",
+              "Kills, deaths at assists",
+              "Damage",
+              "Ekonomiya at loadout",
+              "Mga posisyon sa mapa"
+            ]
           },
           "league": {
             "label": "Para sa bawat nilarong League of Legends game",
@@ -1331,7 +1377,11 @@
         "groups": {
           "content": {
             "label": "Ang ipinopost mo",
-            "items": ["Mga mensahe sa forum", "Mga reaksyon", "Mga hula at grupo sa Pick'em"]
+            "items": [
+              "Mga mensahe sa forum",
+              "Mga reaksyon",
+              "Mga hula at grupo sa Pick'em"
+            ]
           }
         },
         "source": "Ikaw.",
@@ -2208,12 +2258,7 @@
       "never": "Hindi pa",
       "noResults": "Walang nahanap na user.",
       "view": "Tingnan",
-      "editRoles": "I-edit ang mga tungkulin",
-      "editRolesTitle": "I-edit ang mga tungkulin - {username}",
-      "editRolesDescription": "Mga global na tungkulin lamang. Ang mga tungkuling sakop ng team/publisher ay pinamamahalaan sa ibang lugar.",
-      "save": "I-save",
       "cancel": "Kanselahin",
-      "saveSuccess": "Na-update ang mga tungkulin.",
       "backToList": "← Bumalik sa mga user",
       "noUsername": "Walang username",
       "joinedOn": "Sumali noong <date></date>",
@@ -2224,30 +2269,6 @@
         "roleNotFound": "Wala na ang isa sa mga napiling tungkulin.",
         "selfDemote": "Hindi mo maaaring alisin ang sarili mong admin access.",
         "gameNotFound": "Hindi umiiral ang larong ito."
-      },
-      "authMethods": {
-        "heading": "Authentication",
-        "password": "Password",
-        "set": "Nakatakda",
-        "notSet": "Hindi nakatakda",
-        "twoFactor": "Two-factor authentication",
-        "enabled": "Naka-enable",
-        "disabled": "Naka-disable",
-        "disableTwoFactorButton": "I-disable",
-        "disableTwoFactorConfirm": "I-disable ang two-factor authentication para sa user na ito? Gawin lamang ito sa mga kumpirmado at out-of-band na kaso ng lockout.",
-        "disableTwoFactorSuccess": "Na-disable ang two-factor authentication.",
-        "passkeys": "Mga passkey",
-        "passkeyCount": "{count, plural, =0 {Wala} one {# passkey} other {# passkey}}",
-        "oauthAccounts": "Mga naka-link na account",
-        "none": "Wala",
-        "activeSessions": "Mga aktibong session",
-        "revokeSessionsButton": "Mag-sign out saanman",
-        "revokeSessionsConfirm": "I-sign out ang user na ito sa bawat aktibong session?",
-        "revokeSessionsSuccess": "Binawi ang mga session.",
-        "error": {
-          "notFound": "Hindi nahanap ang user.",
-          "protectedTarget": "Super admin lamang ang makakagawa nito sa isang admin account."
-        }
       },
       "author": {
         "heading": "Access bilang may akda ng balita",
@@ -2293,7 +2314,8 @@
       },
       "messagesPanel": {
         "title": "Mga mensahe sa forum"
-      }
+      },
+      "rolesManagedOnOsthelia": "Pinamamahalaan ang mga role sa Osthelia."
     },
     "organizations": {
       "title": "Mga Organisasyon",
@@ -3807,14 +3829,6 @@
         "submit": "Gumawa",
         "success": "Nagawa na ang tungkulin."
       },
-      "memberAddPlaceholder": "Pumili ng user…",
-      "memberAddSearchPlaceholder": "Maghanap ayon sa username o email…",
-      "memberAddNoResults": "Walang resulta.",
-      "memberAddSubmit": "Idagdag",
-      "memberAdded": "Naidagdag ang miyembro.",
-      "memberRemove": "Alisin",
-      "memberRemoveConfirm": "Alisin si {username} sa tungkuling ito?",
-      "memberRemoved": "Naalis ang miyembro.",
       "membersEmpty": "Walang miyembro.",
       "error": {
         "nameRequired": "Kinakailangan ang field na ito.",
@@ -3825,7 +3839,8 @@
         "protectedRole": "Hindi maaaring i-edit o burahin ang tungkuling Super Admin: laging may bawat pahintulot ito.",
         "userNotFound": "Hindi nahanap ang user.",
         "selfDemote": "Hindi mo maaaring alisin ang sarili mong admin access."
-      }
+      },
+      "managedOnOsthelia": "Pinamamahalaan ang mga miyembro sa Osthelia, sa pamamagitan ng grupong {group}."
     },
     "filters": {
       "button": "Filter",
@@ -6243,8 +6258,7 @@
       "subtitle": "Mga tweet ng mga account ng team, inayos ng AI para masuri ng tao ang mga pagbabago sa roster.",
       "empty": "Walang susuriin dito.",
       "tabs": {
-        "roster": "Roster",
-        "unsure": "Titingnan",
+        "pending": "Susuriin",
         "done": "Nasuri na"
       },
       "filters": {
@@ -6279,6 +6293,10 @@
         "not_roster": "Hindi roster",
         "unsure": "Hindi sigurado"
       },
+      "confidence": {
+        "sure": "Sigurado",
+        "unsure": "Hindi sigurado"
+      },
       "card": {
         "openTweet": "Buksan ang tweet",
         "noText": "Walang teksto",
@@ -6299,11 +6317,7 @@
         "allSeen": "Nakita mo na ang lahat ng tweet sa page na ito.",
         "restart": "Magsimulang muli",
         "showOriginal": "Ipakita ang orihinal",
-        "showTranslation": "Ipakita ang English na salin",
-        "explanation": "Paliwanag",
-        "explanationPlaceholder": "Bakit hindi ito tungkol sa roster?",
-        "confirm": "Kumpirmahin",
-        "pickTopic": "Tungkol saan ito?"
+        "showTranslation": "Ipakita ang English na salin"
       },
       "reviewed": {
         "team_edited": "Nabago ang team",
@@ -6314,7 +6328,6 @@
       "error": {
         "notFound": "Wala na ang tweet na ito.",
         "invalidState": "Hindi magagawa ang aksyong ito sa tweet na ito, maaaring nasuri na ito.",
-        "invalidTopic": "Pumili ng wastong paksa.",
         "noteTooLong": "Masyadong mahaba ang tala (hanggang 1000 character)."
       },
       "accounts": {

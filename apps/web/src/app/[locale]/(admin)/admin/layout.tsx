@@ -66,7 +66,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
     const canSee = valorant && (valorant.isSuperAdmin || valorant.permissions.includes(PERMISSIONS.rosterWatchView));
     if (!canSee) return false;
     const counts = await getRosterWatchTabCounts();
-    return counts.roster + counts.unsure > 0;
+    return counts.pending > 0;
   })();
   const [gameAlerts, discordImages, reports, rosterWatch, moderation, isDashboard] = await Promise.all([
     pendingChangeRequests,

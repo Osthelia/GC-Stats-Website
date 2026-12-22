@@ -36,7 +36,16 @@ export async function queueRosterWebhooks(signal: ValidatedRosterSignal): Promis
     .innerJoin(apiKeys, and(eq(apiKeys.id, webhookEndpoints.apiKeyId), eq(apiKeys.isActive, true), eq(apiKeys.kind, "partner")))
     .where(and(eq(webhookEndpoints.isActive, true), sql`${ROSTER_WEBHOOK_EVENT} = any(${webhookEndpoints.events})`));
 
-  const matching = endpoints.filter((endpoint) => endpoint.filterTeamIds.length === 0 || endpoint.filterTeamIds.includes(signal.teamId));
+  // A revised review can validate a signal a second time, each endpoint only gets it once.
+  const queued = await db
+    .select({ endpointId: webhookDeliveries.endpointId })
+    .from(webhookDeliveries)
+    .where(and(eq(webhookDeliveries.eventType, ROSTER_WEBHOOK_EVENT), eq(webhookDeliveries.entityId, signal.id)));
+  const alreadyQueued = new Set(queued.map((delivery) => delivery.endpointId));
+
+  const matching = endpoints.filter(
+    (endpoint) => !alreadyQueued.has(endpoint.id) && (endpoint.filterTeamIds.length === 0 || endpoint.filterTeamIds.includes(signal.teamId)),
+  );
   if (matching.length === 0) return 0;
 
   const payload = {
@@ -59,4 +68,16 @@ export async function queueRosterWebhooks(signal: ValidatedRosterSignal): Promis
     .insert(webhookDeliveries)
     .values(matching.map((endpoint) => ({ endpointId: endpoint.id, eventType: ROSTER_WEBHOOK_EVENT, entityId: signal.id, payload })));
   return matching.length;
+}
+
+/**
+ * Drops the deliveries of a signal that are still waiting to be sent, used when the reviewer takes back a
+ * validation. Deliveries already sent cannot be recalled. Returns the number of deliveries removed.
+ */
+export async function cancelPendingRosterWebhooks(signalId: number): Promise<number> {
+  const removed = await db
+    .delete(webhookDeliveries)
+    .where(and(eq(webhookDeliveries.eventType, ROSTER_WEBHOOK_EVENT), eq(webhookDeliveries.entityId, signalId), eq(webhookDeliveries.status, "pending")))
+    .returning({ id: webhookDeliveries.id });
+  return removed.length;
 }

@@ -17,9 +17,7 @@ import { PageHeader, PageHeaderMeta } from "@osthelia/dashboard-ui/components/pa
 import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { RoleNameBadge } from "@/components/admin/role-name-badge";
 import { ApiKeysPanel } from "@/components/admin/api-keys-panel";
-import { GAMES } from "@gc-stats/db/game";
 import { UserRolesPanel } from "@/components/admin/user-roles-panel";
-import { UserAuthMethodsPanel } from "@/components/admin/user-auth-methods-panel";
 import { UserAccessPanel } from "@/components/admin/user-access-panel";
 import { LinkedPlayerPanel } from "@/components/admin/linked-player-panel";
 import { UserSanctionsPanel } from "@/components/admin/user-sanctions-panel";
@@ -28,7 +26,6 @@ import { UserOrganizationsPanel } from "@/components/admin/user-organizations-pa
 import { ForumMessagesPanel } from "@/components/admin/forum-messages-panel";
 import {
   getAdminUserProfile,
-  getAdminUserAuthMethods,
   getAdminUserLinkedPlayers,
   getAdminUserOrganizations,
   listUserSanctions,
@@ -36,7 +33,6 @@ import {
   listUserReportsSubmitted,
 } from "@/lib/admin-user-detail";
 import { listUserApiKeys } from "@/lib/admin-api-keys";
-import { listGlobalRoles } from "@/lib/admin-users";
 import { listAdminForumMessages } from "@/lib/admin-forum-messages";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
@@ -76,10 +72,8 @@ export default async function AdminUserDetailPage({
   const canViewForum = hasAccess(access, PERMISSIONS.forumView);
   const canManageForum = hasAccess(access, PERMISSIONS.forumManage);
 
-  const [authMethods, apiKeys, globalRoles, linkedPlayer, userOrganizations, sanctions, reportsReceived, reportsSubmitted, forumMessages] = await Promise.all([
-    canViewConnections ? getAdminUserAuthMethods(userId) : Promise.resolve(null),
+  const [apiKeys, linkedPlayer, userOrganizations, sanctions, reportsReceived, reportsSubmitted, forumMessages] = await Promise.all([
     canViewApiKeys ? listUserApiKeys(userId) : Promise.resolve([]),
-    listGlobalRoles(),
     canViewPlayer ? getAdminUserLinkedPlayers(userId) : Promise.resolve([]),
     canViewOrganizations ? getAdminUserOrganizations(userId) : Promise.resolve([]),
     canViewSanctions ? listUserSanctions(userId) : Promise.resolve([]),
@@ -147,24 +141,13 @@ export default async function AdminUserDetailPage({
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-6">
-          <UserRolesPanel userId={profile.id} currentRoles={profile.roles} allRoles={globalRoles} canManage={access.isSuperAdmin} />
-          {GAMES.map((roleGame) => (
-            <UserRolesPanel
-              key={roleGame}
-              userId={profile.id}
-              game={roleGame}
-              currentRoles={profile.gameRoles[roleGame]}
-              allRoles={globalRoles}
-              canManage={access.isSuperAdmin}
-            />
-          ))}
+          <UserRolesPanel roles={profile.roles} />
           <UserAccessPanel kind="author" userId={profile.id} granted={profile.isAuthor} canManage={canManageUsers} />
           <UserAccessPanel kind="dataExplorer" userId={profile.id} granted={profile.dataExplorerEnabled} canManage={canManageUsers} />
           {canViewPlayer && <LinkedPlayerPanel players={linkedPlayer} />}
           {canViewOrganizations && <UserOrganizationsPanel organizations={userOrganizations} />}
         </div>
         <div className="flex flex-col gap-6">
-          {canViewConnections && <UserAuthMethodsPanel userId={profile.id} methods={authMethods!} canManage={canManageUsers} />}
           {canViewSanctions && <UserSanctionsPanel userId={profile.id} username={profile.username} sanctions={sanctions} canIssue={canIssueSanction} />}
         </div>
       </div>

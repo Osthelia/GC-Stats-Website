@@ -532,6 +532,15 @@
     "discordSourceLabel": "Original message",
     "discordReplyLabel": "Reply",
     "discordReactionLabel": "Reaction",
+    "discordIssuedLabel": "Issued",
+    "discordProfileButton": "View profile",
+    "discordChangeRequestButton": "View change request",
+    "discordReportedLabel": "Reported content",
+    "discordReportedMessage": "Forum message by {author}",
+    "discordReportedUser": "User {username}",
+    "discordReportedUnavailable": "This content is no longer available.",
+    "discordReportedOpen": "View the content",
+    "discordMoreItems": "+{count} more items, see the change request",
     "markAllRead": "Mark all as read",
     "markingAllRead": "Marking as read…",
     "empty": "No notifications yet.",
@@ -1225,15 +1234,26 @@
           },
           "security": {
             "label": "Security",
-            "items": ["Two-factor authentication (secret and recovery codes, encrypted)", "Passkeys, only the public key is kept"]
+            "items": [
+              "Two-factor authentication (secret and recovery codes, encrypted)",
+              "Passkeys, only the public key is kept"
+            ]
           },
           "linked": {
             "label": "Linked accounts",
-            "items": ["Discord, Twitch or Twitter/X ID", "Username and avatar on that platform", "Sign-in tokens, only used to sign you in"]
+            "items": [
+              "Discord, Twitch or Twitter/X ID",
+              "Username and avatar on that platform",
+              "Sign-in tokens, only used to sign you in"
+            ]
           },
           "developers": {
             "label": "Developers",
-            "items": ["API keys", "OAuth applications and the authorizations you granted", "API call history"]
+            "items": [
+              "API keys",
+              "OAuth applications and the authorizations you granted",
+              "API call history"
+            ]
           }
         },
         "source": "You, when signing up and in your settings. Linked accounts are sent by the platform when you link them.",
@@ -1245,7 +1265,11 @@
         "groups": {
           "loginLog": {
             "label": "Login history",
-            "items": ["Logins, failed logins and security changes", "Date", "IP address"]
+            "items": [
+              "Logins, failed logins and security changes",
+              "Date",
+              "IP address"
+            ]
           },
           "accessLogs": {
             "label": "Access logs",
@@ -1268,11 +1292,18 @@
         "groups": {
           "requests": {
             "label": "Your requests",
-            "items": ["Edit suggestions and their discussion with the team", "Reports you send"]
+            "items": [
+              "Edit suggestions and their discussion with the team",
+              "Reports you send"
+            ]
           },
           "moderation": {
             "label": "Moderation",
-            "items": ["Warnings and sanctions, with their reason", "Messages flagged by our automatic filter", "History of moderation actions"]
+            "items": [
+              "Warnings and sanctions, with their reason",
+              "Messages flagged by our automatic filter",
+              "History of moderation actions"
+            ]
           }
         },
         "source": "Your requests and reports, and the decisions of our moderation team.",
@@ -1284,15 +1315,28 @@
         "groups": {
           "identity": {
             "label": "Identity",
-            "items": ["Handle and former handles", "First and last name", "Country", "Pronouns", "Date of birth", "Bio and socials"]
+            "items": [
+              "Handle and former handles",
+              "First and last name",
+              "Country",
+              "Pronouns",
+              "Date of birth",
+              "Bio and socials"
+            ]
           },
           "career": {
             "label": "Career",
-            "items": ["Teams and roles", "Tournaments and matches played", "Organizations and production credits"]
+            "items": [
+              "Teams and roles",
+              "Tournaments and matches played",
+              "Organizations and production credits"
+            ]
           },
           "hidden": {
             "label": "Never shown",
-            "items": ["Riot accounts, only used to link match statistics to the right profile"]
+            "items": [
+              "Riot accounts, only used to link match statistics to the right profile"
+            ]
           }
         },
         "source": "The person themselves or their organization, our team from public sources (Liquipedia, official announcements), or the community through a suggestion approved by our team. Riot accounts come from the official Riot Games API or Leaguepedia, or are entered by our team.",
@@ -1304,7 +1348,13 @@
         "groups": {
           "stats": {
             "label": "For each Valorant match played",
-            "items": ["Agents played", "Kills, deaths and assists", "Damage", "Economy and loadout", "Positions on the map"]
+            "items": [
+              "Agents played",
+              "Kills, deaths and assists",
+              "Damage",
+              "Economy and loadout",
+              "Positions on the map"
+            ]
           },
           "league": {
             "label": "For each League of Legends game played",
@@ -1327,7 +1377,11 @@
         "groups": {
           "content": {
             "label": "What you post",
-            "items": ["Forum messages", "Reactions", "Pick'em predictions and groups"]
+            "items": [
+              "Forum messages",
+              "Reactions",
+              "Pick'em predictions and groups"
+            ]
           }
         },
         "source": "You.",
@@ -2204,12 +2258,7 @@
       "never": "Never",
       "noResults": "No users found.",
       "view": "View",
-      "editRoles": "Edit roles",
-      "editRolesTitle": "Edit roles - {username}",
-      "editRolesDescription": "Global roles only. Team/publisher-scoped roles are managed elsewhere.",
-      "save": "Save",
       "cancel": "Cancel",
-      "saveSuccess": "Roles updated.",
       "backToList": "← Back to users",
       "noUsername": "No username",
       "joinedOn": "Joined <date></date>",
@@ -2220,30 +2269,6 @@
         "roleNotFound": "One of the selected roles no longer exists.",
         "selfDemote": "You cannot remove your own admin access.",
         "gameNotFound": "This game does not exist."
-      },
-      "authMethods": {
-        "heading": "Authentication",
-        "password": "Password",
-        "set": "Set",
-        "notSet": "Not set",
-        "twoFactor": "Two-factor authentication",
-        "enabled": "Enabled",
-        "disabled": "Disabled",
-        "disableTwoFactorButton": "Disable",
-        "disableTwoFactorConfirm": "Disable two-factor authentication for this user? Only do this for confirmed, out-of-band lockout cases.",
-        "disableTwoFactorSuccess": "Two-factor authentication disabled.",
-        "passkeys": "Passkeys",
-        "passkeyCount": "{count, plural, =0 {None} one {# passkey} other {# passkeys}}",
-        "oauthAccounts": "Linked accounts",
-        "none": "None",
-        "activeSessions": "Active sessions",
-        "revokeSessionsButton": "Sign out everywhere",
-        "revokeSessionsConfirm": "Sign this user out of every active session?",
-        "revokeSessionsSuccess": "Sessions revoked.",
-        "error": {
-          "notFound": "User not found.",
-          "protectedTarget": "Only a super admin can do this on an admin account."
-        }
       },
       "author": {
         "heading": "News author access",
@@ -2289,7 +2314,8 @@
       },
       "messagesPanel": {
         "title": "Forum messages"
-      }
+      },
+      "rolesManagedOnOsthelia": "Roles are managed on Osthelia."
     },
     "organizations": {
       "title": "Organizations",
@@ -3803,14 +3829,6 @@
         "submit": "Create",
         "success": "Role created."
       },
-      "memberAddPlaceholder": "Select a user…",
-      "memberAddSearchPlaceholder": "Search by username or email…",
-      "memberAddNoResults": "No results.",
-      "memberAddSubmit": "Add",
-      "memberAdded": "Member added.",
-      "memberRemove": "Remove",
-      "memberRemoveConfirm": "Remove {username} from this role?",
-      "memberRemoved": "Member removed.",
       "membersEmpty": "No members.",
       "error": {
         "nameRequired": "This field is required.",
@@ -3821,7 +3839,8 @@
         "protectedRole": "The Super Admin role can't be edited or deleted: it always has every permission.",
         "userNotFound": "User not found.",
         "selfDemote": "You cannot remove your own admin access."
-      }
+      },
+      "managedOnOsthelia": "Members are managed on Osthelia, through the group {group}."
     },
     "filters": {
       "button": "Filter",
@@ -6239,8 +6258,7 @@
       "subtitle": "Tweets of the team accounts, sorted by an AI so roster changes can be reviewed by a human.",
       "empty": "Nothing to review here.",
       "tabs": {
-        "roster": "Roster",
-        "unsure": "To check",
+        "pending": "To review",
         "done": "Reviewed"
       },
       "filters": {
@@ -6275,6 +6293,10 @@
         "not_roster": "Not roster",
         "unsure": "Unsure"
       },
+      "confidence": {
+        "sure": "Sure",
+        "unsure": "Unsure"
+      },
       "card": {
         "openTweet": "Open the tweet",
         "noText": "No text",
@@ -6295,11 +6317,7 @@
         "allSeen": "You went through every tweet of this page.",
         "restart": "Start over",
         "showOriginal": "Show the original",
-        "showTranslation": "Show the English translation",
-        "explanation": "Explanation",
-        "explanationPlaceholder": "Why is it not about the roster?",
-        "confirm": "Confirm",
-        "pickTopic": "What is it about?"
+        "showTranslation": "Show the English translation"
       },
       "reviewed": {
         "team_edited": "Team edited",
@@ -6310,7 +6328,6 @@
       "error": {
         "notFound": "This tweet no longer exists.",
         "invalidState": "This tweet cannot take this action, it may already be reviewed.",
-        "invalidTopic": "Pick a valid topic.",
         "noteTooLong": "The note is too long (1000 characters max)."
       },
       "accounts": {

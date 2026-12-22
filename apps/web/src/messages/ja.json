@@ -532,6 +532,15 @@
     "discordSourceLabel": "元のメッセージ",
     "discordReplyLabel": "返信",
     "discordReactionLabel": "リアクション",
+    "discordIssuedLabel": "発行日時",
+    "discordProfileButton": "プロフィールを見る",
+    "discordChangeRequestButton": "変更リクエストを見る",
+    "discordReportedLabel": "報告されたコンテンツ",
+    "discordReportedMessage": "{author} のフォーラム投稿",
+    "discordReportedUser": "ユーザー {username}",
+    "discordReportedUnavailable": "このコンテンツは利用できなくなりました。",
+    "discordReportedOpen": "コンテンツを見る",
+    "discordMoreItems": "ほか {count} 件、変更リクエストを参照",
     "markAllRead": "すべて既読にする",
     "markingAllRead": "既読にしています…",
     "empty": "まだ通知はありません。",
@@ -1225,15 +1234,26 @@
           },
           "security": {
             "label": "セキュリティ",
-            "items": ["二要素認証（シークレットとリカバリーコード、暗号化）", "パスキー（公開鍵のみ保存）"]
+            "items": [
+              "二要素認証（シークレットとリカバリーコード、暗号化）",
+              "パスキー（公開鍵のみ保存）"
+            ]
           },
           "linked": {
             "label": "連携アカウント",
-            "items": ["Discord、Twitch、Twitter/XのID", "そのプラットフォームでの名前とアバター", "ログイン用トークン（ログインにのみ使用）"]
+            "items": [
+              "Discord、Twitch、Twitter/XのID",
+              "そのプラットフォームでの名前とアバター",
+              "ログイン用トークン（ログインにのみ使用）"
+            ]
           },
           "developers": {
             "label": "開発者",
-            "items": ["APIキー", "OAuthアプリケーションと許可した権限", "API呼び出し履歴"]
+            "items": [
+              "APIキー",
+              "OAuthアプリケーションと許可した権限",
+              "API呼び出し履歴"
+            ]
           }
         },
         "source": "登録時と設定画面であなたが入力したもの。連携アカウントは、連携時にプラットフォームから送られます。",
@@ -1245,7 +1265,11 @@
         "groups": {
           "loginLog": {
             "label": "ログイン履歴",
-            "items": ["ログイン、ログイン失敗、セキュリティの変更", "日付", "IPアドレス"]
+            "items": [
+              "ログイン、ログイン失敗、セキュリティの変更",
+              "日付",
+              "IPアドレス"
+            ]
           },
           "accessLogs": {
             "label": "アクセスログ",
@@ -1268,11 +1292,18 @@
         "groups": {
           "requests": {
             "label": "あなたのリクエスト",
-            "items": ["編集提案とチームとのやり取り", "あなたが送った通報"]
+            "items": [
+              "編集提案とチームとのやり取り",
+              "あなたが送った通報"
+            ]
           },
           "moderation": {
             "label": "モデレーション",
-            "items": ["警告と処分、およびその理由", "自動フィルターが検出したメッセージ", "モデレーション操作の履歴"]
+            "items": [
+              "警告と処分、およびその理由",
+              "自動フィルターが検出したメッセージ",
+              "モデレーション操作の履歴"
+            ]
           }
         },
         "source": "あなたのリクエストと通報、そしてモデレーションチームの判断。",
@@ -1284,15 +1315,28 @@
         "groups": {
           "identity": {
             "label": "身元情報",
-            "items": ["プレイヤー名と過去の名前", "氏名", "国", "代名詞", "生年月日", "自己紹介とSNS"]
+            "items": [
+              "プレイヤー名と過去の名前",
+              "氏名",
+              "国",
+              "代名詞",
+              "生年月日",
+              "自己紹介とSNS"
+            ]
           },
           "career": {
             "label": "経歴",
-            "items": ["チームと役割", "出場した大会と試合", "組織と制作クレジット"]
+            "items": [
+              "チームと役割",
+              "出場した大会と試合",
+              "組織と制作クレジット"
+            ]
           },
           "hidden": {
             "label": "表示されません",
-            "items": ["Riotアカウント。試合の統計を正しいプロフィールに紐付けるためにのみ使用"]
+            "items": [
+              "Riotアカウント。試合の統計を正しいプロフィールに紐付けるためにのみ使用"
+            ]
           }
         },
         "source": "本人またはその所属組織、公開情報（Liquipedia、公式発表）をもとにした私たちのチーム、またはチームが承認したコミュニティからの提案。RiotアカウントはRiot Gamesの公式APIまたはLeaguepediaから取得するか、私たちのチームが入力します。",
@@ -1304,7 +1348,13 @@
         "groups": {
           "stats": {
             "label": "プレイしたVALORANTの試合ごと",
-            "items": ["使用エージェント", "キル、デス、アシスト", "ダメージ", "エコノミーと装備", "マップ上の位置"]
+            "items": [
+              "使用エージェント",
+              "キル、デス、アシスト",
+              "ダメージ",
+              "エコノミーと装備",
+              "マップ上の位置"
+            ]
           },
           "league": {
             "label": "プレイしたLeague of Legendsのゲームごと",
@@ -1327,7 +1377,11 @@
         "groups": {
           "content": {
             "label": "投稿したもの",
-            "items": ["フォーラムのメッセージ", "リアクション", "Pick'emの予想とグループ"]
+            "items": [
+              "フォーラムのメッセージ",
+              "リアクション",
+              "Pick'emの予想とグループ"
+            ]
           }
         },
         "source": "あなた。",
@@ -2204,12 +2258,7 @@
       "never": "なし",
       "noResults": "ユーザーが見つかりません。",
       "view": "表示",
-      "editRoles": "ロールを編集",
-      "editRolesTitle": "ロールを編集 {username}",
-      "editRolesDescription": "グローバルロールのみです。チーム/パブリッシャー範囲のロールは別の場所で管理されます。",
-      "save": "保存",
       "cancel": "キャンセル",
-      "saveSuccess": "ロールを更新しました。",
       "backToList": "← ユーザー一覧に戻る",
       "noUsername": "ユーザー名なし",
       "joinedOn": "登録日 <date></date>",
@@ -2220,30 +2269,6 @@
         "roleNotFound": "選択されたロールのいずれかが存在しません。",
         "selfDemote": "自分自身の管理者権限を削除することはできません。",
         "gameNotFound": "このゲームは存在しません。"
-      },
-      "authMethods": {
-        "heading": "認証",
-        "password": "パスワード",
-        "set": "設定済み",
-        "notSet": "未設定",
-        "twoFactor": "二段階認証",
-        "enabled": "有効",
-        "disabled": "無効",
-        "disableTwoFactorButton": "無効にする",
-        "disableTwoFactorConfirm": "このユーザーの二段階認証を無効にしますか。確認済みでロックアウトが発生している場合のみ行ってください。",
-        "disableTwoFactorSuccess": "二段階認証を無効にしました。",
-        "passkeys": "パスキー",
-        "passkeyCount": "{count, plural, =0 {なし} other {# 件のパスキー}}",
-        "oauthAccounts": "連携アカウント",
-        "none": "なし",
-        "activeSessions": "アクティブなセッション",
-        "revokeSessionsButton": "すべてのセッションからサインアウト",
-        "revokeSessionsConfirm": "このユーザーのすべてのアクティブセッションからサインアウトしますか。",
-        "revokeSessionsSuccess": "セッションを無効にしました。",
-        "error": {
-          "notFound": "ユーザーが見つかりません。",
-          "protectedTarget": "管理者アカウントに対してこの操作を行えるのはスーパー管理者のみです。"
-        }
       },
       "author": {
         "heading": "ニュース投稿者権限",
@@ -2289,7 +2314,8 @@
       },
       "messagesPanel": {
         "title": "フォーラムメッセージ"
-      }
+      },
+      "rolesManagedOnOsthelia": "ロールはOstheliaで管理します。"
     },
     "organizations": {
       "title": "組織",
@@ -3803,14 +3829,6 @@
         "submit": "作成",
         "success": "ロールを作成しました。"
       },
-      "memberAddPlaceholder": "ユーザーを選択…",
-      "memberAddSearchPlaceholder": "ユーザー名またはメールアドレスで検索…",
-      "memberAddNoResults": "該当する結果がありません。",
-      "memberAddSubmit": "追加",
-      "memberAdded": "メンバーを追加しました。",
-      "memberRemove": "削除",
-      "memberRemoveConfirm": "{username}をこのロールから削除しますか？",
-      "memberRemoved": "メンバーを削除しました。",
       "membersEmpty": "メンバーがいません。",
       "error": {
         "nameRequired": "この項目は必須です。",
@@ -3821,7 +3839,8 @@
         "protectedRole": "Super Adminロールは編集も削除もできません。常にすべての権限を持ちます。",
         "userNotFound": "ユーザーが見つかりません。",
         "selfDemote": "自分自身の管理者権限を削除することはできません。"
-      }
+      },
+      "managedOnOsthelia": "メンバーはOsthelia上のグループ {group} で管理します。"
     },
     "filters": {
       "button": "フィルター",
@@ -6239,8 +6258,7 @@
       "subtitle": "チームアカウントのツイートをAIが分類し、ロスター変更を人が確認できるようにします。",
       "empty": "確認するものはありません。",
       "tabs": {
-        "roster": "ロスター",
-        "unsure": "要確認",
+        "pending": "未確認",
         "done": "確認済み"
       },
       "filters": {
@@ -6275,6 +6293,10 @@
         "not_roster": "ロスター外",
         "unsure": "不明"
       },
+      "confidence": {
+        "sure": "確実",
+        "unsure": "不確実"
+      },
       "card": {
         "openTweet": "ツイートを開く",
         "noText": "テキストなし",
@@ -6295,11 +6317,7 @@
         "allSeen": "このページのツイートをすべて確認しました。",
         "restart": "最初からやり直す",
         "showOriginal": "原文を表示",
-        "showTranslation": "英語訳を表示",
-        "explanation": "説明",
-        "explanationPlaceholder": "なぜロスターに関係ないのですか？",
-        "confirm": "確定",
-        "pickTopic": "何についてですか？"
+        "showTranslation": "英語訳を表示"
       },
       "reviewed": {
         "team_edited": "チームを編集済み",
@@ -6310,7 +6328,6 @@
       "error": {
         "notFound": "このツイートはもう存在しません。",
         "invalidState": "このツイートにはこの操作を実行できません。すでに確認済みの可能性があります。",
-        "invalidTopic": "有効なトピックを選択してください。",
         "noteTooLong": "メモが長すぎます（最大1000文字）。"
       },
       "accounts": {

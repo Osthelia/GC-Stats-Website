@@ -47,8 +47,24 @@ export interface DiscordEmbed {
   fields?: DiscordEmbedField[];
 }
 
+export interface DiscordThumbnail {
+  url: string;
+  description?: string;
+  spoiler?: boolean;
+  size?: "large-responsive" | "large" | "medium-responsive" | "medium" | "small";
+}
+
+export interface DiscordCollapsibleItem {
+  label: string;
+  description?: string;
+  expanded?: boolean;
+  blocks: DiscordContainerBlock[];
+}
+
 export type DiscordContainerBlock =
   | { kind: "text"; content: string }
+  | { kind: "section"; texts: string[]; accessory: { thumbnail: DiscordThumbnail } | DiscordButton }
+  | { kind: "collapsible"; items: DiscordCollapsibleItem[] }
   | { kind: "images"; urls: string[] }
   | { kind: "separator"; large?: boolean; divider?: boolean }
   | { kind: "buttons"; buttons: DiscordButton[] };

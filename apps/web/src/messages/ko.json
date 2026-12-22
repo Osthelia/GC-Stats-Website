@@ -532,6 +532,15 @@
     "discordSourceLabel": "원본 메시지",
     "discordReplyLabel": "답장",
     "discordReactionLabel": "반응",
+    "discordIssuedLabel": "발급 시각",
+    "discordProfileButton": "프로필 보기",
+    "discordChangeRequestButton": "변경 요청 보기",
+    "discordReportedLabel": "신고된 콘텐츠",
+    "discordReportedMessage": "{author}님의 포럼 메시지",
+    "discordReportedUser": "사용자 {username}",
+    "discordReportedUnavailable": "이 콘텐츠는 더 이상 사용할 수 없습니다.",
+    "discordReportedOpen": "콘텐츠 보기",
+    "discordMoreItems": "항목 {count}개 더 있음, 변경 요청에서 확인",
     "markAllRead": "모두 읽음으로 표시",
     "markingAllRead": "읽음으로 표시하는 중…",
     "empty": "아직 알림이 없어요.",
@@ -735,7 +744,11 @@
     "riotData": {
       "title": "Riot 경기 데이터",
       "text": "GC Stats는 추적 대상 대회의 일부로 확인된 경기에 대해 Riot Games 공식 API에서 직접 경기 통계를 가져와요. League of Legends는 통계를 Leaguepedia에서 가져오거나, 저희 팀이 직접 입력하기도 해요. 여기에는 다음이 포함돼요.",
-      "items": ["참가 선수의 Riot ID (게임 이름 및 태그라인)", "추적 대상 대회의 일부로 확인된 경기의 전적", "경기 내 통계: 스코어보드, 퍼포먼스 요약 등"],
+      "items": [
+        "참가 선수의 Riot ID (게임 이름 및 태그라인)",
+        "추적 대상 대회의 일부로 확인된 경기의 전적",
+        "경기 내 통계: 스코어보드, 퍼포먼스 요약 등"
+      ],
       "optIn": "이는 공개된 경쟁 데이터이므로, 추적 대상 대회 경기에 등장하는 모든 선수의 기본 경기 참여 정보(이름, 통계)가 기록돼요. 추가 프로필 정보(자기소개, 소셜 링크, 사진)는 선수 또는 팀의 동의가 있을 때만 추가돼요.",
       "correction": "본 데이터에 등장하는 선수로서 정정이나 삭제를 요청하고 싶다면 언제든지 문의해 주세요 (자세한 내용은 개인정보처리방침을 참고해 주세요)."
     },
@@ -888,7 +901,11 @@
     },
     "infoNeeded": {
       "title": "제공해야 할 정보",
-      "items": ["해당 페이지의 링크(URL) 또는 콘텐츠에 대한 정확한 설명", "소유권 증명 또는 공식 프로필 링크", "요청의 성격(전체 삭제 또는 수정)"]
+      "items": [
+        "해당 페이지의 링크(URL) 또는 콘텐츠에 대한 정확한 설명",
+        "소유권 증명 또는 공식 프로필 링크",
+        "요청의 성격(전체 삭제 또는 수정)"
+      ]
     },
     "channels": {
       "discord": "Discord로 연락하기",
@@ -1217,15 +1234,26 @@
           },
           "security": {
             "label": "보안",
-            "items": ["2단계 인증(비밀 키와 복구 코드, 암호화)", "패스키(공개 키만 보관)"]
+            "items": [
+              "2단계 인증(비밀 키와 복구 코드, 암호화)",
+              "패스키(공개 키만 보관)"
+            ]
           },
           "linked": {
             "label": "연결된 계정",
-            "items": ["Discord, Twitch 또는 Twitter/X ID", "해당 플랫폼의 이름과 아바타", "로그인 토큰(로그인에만 사용)"]
+            "items": [
+              "Discord, Twitch 또는 Twitter/X ID",
+              "해당 플랫폼의 이름과 아바타",
+              "로그인 토큰(로그인에만 사용)"
+            ]
           },
           "developers": {
             "label": "개발자",
-            "items": ["API 키", "OAuth 애플리케이션과 허용한 권한", "API 호출 기록"]
+            "items": [
+              "API 키",
+              "OAuth 애플리케이션과 허용한 권한",
+              "API 호출 기록"
+            ]
           }
         },
         "source": "가입 시와 설정에서 회원님이 입력한 정보. 연결된 계정은 연결할 때 해당 플랫폼이 전달합니다.",
@@ -1237,7 +1265,11 @@
         "groups": {
           "loginLog": {
             "label": "로그인 기록",
-            "items": ["로그인, 로그인 실패, 보안 변경", "날짜", "IP 주소"]
+            "items": [
+              "로그인, 로그인 실패, 보안 변경",
+              "날짜",
+              "IP 주소"
+            ]
           },
           "accessLogs": {
             "label": "접속 로그",
@@ -1260,11 +1292,18 @@
         "groups": {
           "requests": {
             "label": "회원님의 요청",
-            "items": ["수정 제안과 팀과의 대화", "회원님이 보낸 신고"]
+            "items": [
+              "수정 제안과 팀과의 대화",
+              "회원님이 보낸 신고"
+            ]
           },
           "moderation": {
             "label": "운영 관리",
-            "items": ["경고와 제재, 그리고 그 사유", "자동 필터가 감지한 메시지", "운영 조치 기록"]
+            "items": [
+              "경고와 제재, 그리고 그 사유",
+              "자동 필터가 감지한 메시지",
+              "운영 조치 기록"
+            ]
           }
         },
         "source": "회원님의 요청과 신고, 그리고 운영팀의 결정.",
@@ -1276,15 +1315,28 @@
         "groups": {
           "identity": {
             "label": "신원",
-            "items": ["닉네임과 이전 닉네임", "이름과 성", "국가", "대명사", "생년월일", "소개와 SNS"]
+            "items": [
+              "닉네임과 이전 닉네임",
+              "이름과 성",
+              "국가",
+              "대명사",
+              "생년월일",
+              "소개와 SNS"
+            ]
           },
           "career": {
             "label": "경력",
-            "items": ["팀과 역할", "참가한 대회와 경기", "조직과 제작 크레딧"]
+            "items": [
+              "팀과 역할",
+              "참가한 대회와 경기",
+              "조직과 제작 크레딧"
+            ]
           },
           "hidden": {
             "label": "표시되지 않음",
-            "items": ["Riot 계정. 경기 통계를 올바른 프로필에 연결하는 데만 사용"]
+            "items": [
+              "Riot 계정. 경기 통계를 올바른 프로필에 연결하는 데만 사용"
+            ]
           }
         },
         "source": "본인 또는 소속 조직, 공개 자료(Liquipedia, 공식 발표)를 바탕으로 한 저희 팀, 또는 저희 팀이 승인한 커뮤니티 제안. Riot 계정은 Riot Games 공식 API나 Leaguepedia에서 가져오거나 저희 팀이 입력합니다.",
@@ -1296,7 +1348,13 @@
         "groups": {
           "stats": {
             "label": "플레이한 VALORANT 경기마다",
-            "items": ["플레이한 요원", "킬, 데스, 어시스트", "피해량", "경제와 장비", "맵 위의 위치"]
+            "items": [
+              "플레이한 요원",
+              "킬, 데스, 어시스트",
+              "피해량",
+              "경제와 장비",
+              "맵 위의 위치"
+            ]
           },
           "league": {
             "label": "플레이한 League of Legends 게임마다",
@@ -1319,7 +1377,11 @@
         "groups": {
           "content": {
             "label": "게시한 내용",
-            "items": ["포럼 메시지", "반응", "Pick'em 예측과 그룹"]
+            "items": [
+              "포럼 메시지",
+              "반응",
+              "Pick'em 예측과 그룹"
+            ]
           }
         },
         "source": "회원님.",
@@ -2196,12 +2258,7 @@
       "never": "없음",
       "noResults": "사용자를 찾을 수 없습니다.",
       "view": "보기",
-      "editRoles": "역할 편집",
-      "editRolesTitle": "역할 편집 ({username})",
-      "editRolesDescription": "전역 역할만 해당됩니다. 팀/퍼블리셔 범위의 역할은 다른 곳에서 관리됩니다.",
-      "save": "저장",
       "cancel": "취소",
-      "saveSuccess": "역할이 업데이트되었습니다.",
       "backToList": "← 사용자 목록으로",
       "noUsername": "사용자명 없음",
       "joinedOn": "<date></date> 가입",
@@ -2212,30 +2269,6 @@
         "roleNotFound": "선택한 역할 중 하나가 더 이상 존재하지 않습니다.",
         "selfDemote": "자신의 관리자 권한은 제거할 수 없습니다.",
         "gameNotFound": "존재하지 않는 게임입니다."
-      },
-      "authMethods": {
-        "heading": "인증",
-        "password": "비밀번호",
-        "set": "설정됨",
-        "notSet": "설정 안 됨",
-        "twoFactor": "2단계 인증",
-        "enabled": "사용 중",
-        "disabled": "사용 안 함",
-        "disableTwoFactorButton": "비활성화",
-        "disableTwoFactorConfirm": "이 사용자의 2단계 인증을 비활성화하시겠습니까? 확인된, 대역 외 잠금 상황에서만 사용하세요.",
-        "disableTwoFactorSuccess": "2단계 인증이 비활성화되었습니다.",
-        "passkeys": "패스키",
-        "passkeyCount": "{count, plural, =0 {없음} other {패스키 #개}}",
-        "oauthAccounts": "연결된 계정",
-        "none": "없음",
-        "activeSessions": "활성 세션",
-        "revokeSessionsButton": "모든 기기에서 로그아웃",
-        "revokeSessionsConfirm": "이 사용자를 모든 활성 세션에서 로그아웃시키시겠습니까?",
-        "revokeSessionsSuccess": "세션이 해제되었습니다.",
-        "error": {
-          "notFound": "사용자를 찾을 수 없습니다.",
-          "protectedTarget": "관리자 계정에 대해서는 슈퍼 관리자만 이 작업을 수행할 수 있습니다."
-        }
       },
       "author": {
         "heading": "뉴스 작성자 권한",
@@ -2281,7 +2314,8 @@
       },
       "messagesPanel": {
         "title": "포럼 메시지"
-      }
+      },
+      "rolesManagedOnOsthelia": "역할은 Osthelia에서 관리합니다."
     },
     "organizations": {
       "title": "단체",
@@ -3795,14 +3829,6 @@
         "submit": "생성",
         "success": "역할이 생성되었습니다."
       },
-      "memberAddPlaceholder": "사용자 선택…",
-      "memberAddSearchPlaceholder": "사용자명 또는 이메일로 검색…",
-      "memberAddNoResults": "결과가 없습니다.",
-      "memberAddSubmit": "추가",
-      "memberAdded": "멤버가 추가되었습니다.",
-      "memberRemove": "제거",
-      "memberRemoveConfirm": "{username}님을 이 역할에서 제거하시겠습니까?",
-      "memberRemoved": "멤버가 제거되었습니다.",
       "membersEmpty": "멤버가 없습니다.",
       "error": {
         "nameRequired": "필수 입력 항목입니다.",
@@ -3813,7 +3839,8 @@
         "protectedRole": "슈퍼 관리자 역할은 수정하거나 삭제할 수 없습니다. 항상 모든 권한을 가집니다.",
         "userNotFound": "사용자를 찾을 수 없습니다.",
         "selfDemote": "자신의 관리자 권한은 제거할 수 없습니다."
-      }
+      },
+      "managedOnOsthelia": "구성원은 Osthelia의 {group} 그룹에서 관리합니다."
     },
     "filters": {
       "button": "필터",
@@ -6231,8 +6258,7 @@
       "subtitle": "팀 계정의 트윗을 AI가 분류하여 사람이 로스터 변경을 검토할 수 있습니다.",
       "empty": "검토할 항목이 없습니다.",
       "tabs": {
-        "roster": "로스터",
-        "unsure": "확인 필요",
+        "pending": "검토 대기",
         "done": "검토 완료"
       },
       "filters": {
@@ -6267,6 +6293,10 @@
         "not_roster": "로스터 아님",
         "unsure": "불확실"
       },
+      "confidence": {
+        "sure": "확실",
+        "unsure": "불확실"
+      },
       "card": {
         "openTweet": "트윗 열기",
         "noText": "텍스트 없음",
@@ -6287,11 +6317,7 @@
         "allSeen": "이 페이지의 모든 트윗을 확인했습니다.",
         "restart": "처음부터 다시",
         "showOriginal": "원문 보기",
-        "showTranslation": "영어 번역 보기",
-        "explanation": "설명",
-        "explanationPlaceholder": "로스터와 관련이 없는 이유는?",
-        "confirm": "확인",
-        "pickTopic": "무엇에 관한 내용인가요?"
+        "showTranslation": "영어 번역 보기"
       },
       "reviewed": {
         "team_edited": "팀 편집됨",
@@ -6302,7 +6328,6 @@
       "error": {
         "notFound": "이 트윗은 더 이상 존재하지 않습니다.",
         "invalidState": "이 트윗에는 이 작업을 할 수 없습니다. 이미 검토되었을 수 있습니다.",
-        "invalidTopic": "올바른 주제를 선택하세요.",
         "noteTooLong": "메모가 너무 깁니다 (최대 1000자)."
       },
       "accounts": {

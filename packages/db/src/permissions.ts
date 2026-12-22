@@ -110,14 +110,15 @@ export const PERMISSION_GROUPS: { key: string; permissions: PermissionName[] }[]
   { key: "settings", permissions: [PERMISSIONS.settingsView, PERMISSIONS.settingsManage] },
 ];
 
-export const ALL_PERMISSIONS: PermissionName[] = PERMISSION_GROUPS.flatMap((g) => g.permissions);
+/** Same list as GAMES in game.ts. Not imported: the migration image only has this file. */
+export const PERMISSION_GAMES = ["valorant", "lol"] as const;
 
 /**
- * Permissions over content that exists once per game (teams, players, tournaments, change
- * requests, point types, resources). A role assigned to a single game grants only these, for that game;
- * every other permission needs the role to be assigned for all games.
+ * Permissions over things that exist once per game. A role never holds the base
+ * name: it holds one permission per game (`teams.create.valorant`, `teams.create.lol`).
  */
 export const GAME_PERMISSIONS: readonly PermissionName[] = [
+  PERMISSIONS.adminAccess,
   PERMISSIONS.teamsView,
   PERMISSIONS.teamsCreate,
   PERMISSIONS.teamsEdit,
@@ -137,3 +138,12 @@ export const GAME_PERMISSIONS: readonly PermissionName[] = [
   PERMISSIONS.resourcesView,
   PERMISSIONS.resourcesManage,
 ];
+
+export function gamePermission(name: PermissionName, game: (typeof PERMISSION_GAMES)[number]): string {
+  return `${name}.${game}`;
+}
+
+/** Every name a role can hold. */
+export const ALL_PERMISSIONS: string[] = PERMISSION_GROUPS.flatMap((group) => group.permissions).flatMap((name) =>
+  GAME_PERMISSIONS.includes(name) ? PERMISSION_GAMES.map((game) => gamePermission(name, game)) : [name],
+);

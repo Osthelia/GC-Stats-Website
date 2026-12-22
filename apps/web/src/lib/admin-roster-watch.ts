@@ -9,7 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, asc, count, desc, eq, gte, ilike, ne, or, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, ilike, inArray, ne, or, type SQL } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { users, xMonitoredAccounts, xRosterSignals, type XSignalMedia, valorantTables } from "@gc-stats/db";
 import { getCurrentLogoUrls } from "@/lib/admin-logos";
@@ -19,7 +19,7 @@ const { teams } = valorantTables;
 
 export const ROSTER_WATCH_PAGE_SIZE = 20;
 
-export const ROSTER_WATCH_TABS = ["roster", "unsure", "done"] as const;
+export const ROSTER_WATCH_TABS = ["pending", "done"] as const;
 export type RosterWatchTab = (typeof ROSTER_WATCH_TABS)[number];
 
 export const ROSTER_WATCH_SORTS = ["tweetedAt", "team"] as const;
@@ -62,10 +62,8 @@ export type RosterWatchRow = {
 
 function tabCondition(tab: RosterWatchTab): SQL | undefined {
   switch (tab) {
-    case "roster":
-      return and(eq(xRosterSignals.verdict, "roster"), eq(xRosterSignals.status, "pending"));
-    case "unsure":
-      return and(eq(xRosterSignals.verdict, "unsure"), eq(xRosterSignals.status, "pending"));
+    case "pending":
+      return and(inArray(xRosterSignals.verdict, ["roster", "unsure"]), eq(xRosterSignals.status, "pending"));
     case "done":
       return ne(xRosterSignals.status, "pending");
   }
@@ -138,12 +136,11 @@ export async function listRosterWatchSignals(filters: RosterWatchFilters): Promi
 }
 
 export async function getRosterWatchTabCounts(): Promise<Record<RosterWatchTab, number>> {
-  const [[rosterRow], [unsureRow], [doneRow]] = await Promise.all([
-    db.select({ n: count() }).from(xRosterSignals).where(tabCondition("roster")),
-    db.select({ n: count() }).from(xRosterSignals).where(tabCondition("unsure")),
+  const [[pendingRow], [doneRow]] = await Promise.all([
+    db.select({ n: count() }).from(xRosterSignals).where(tabCondition("pending")),
     db.select({ n: count() }).from(xRosterSignals).where(tabCondition("done")),
   ]);
-  return { roster: rosterRow?.n ?? 0, unsure: unsureRow?.n ?? 0, done: doneRow?.n ?? 0 };
+  return { pending: pendingRow?.n ?? 0, done: doneRow?.n ?? 0 };
 }
 
 export type MonitoredAccountRow = {

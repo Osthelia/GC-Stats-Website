@@ -532,6 +532,15 @@
     "discordSourceLabel": "原始訊息",
     "discordReplyLabel": "回覆",
     "discordReactionLabel": "反應",
+    "discordIssuedLabel": "發出時間",
+    "discordProfileButton": "查看個人檔案",
+    "discordChangeRequestButton": "查看修改請求",
+    "discordReportedLabel": "被檢舉的內容",
+    "discordReportedMessage": "{author} 的論壇訊息",
+    "discordReportedUser": "使用者 {username}",
+    "discordReportedUnavailable": "此內容已無法使用。",
+    "discordReportedOpen": "查看內容",
+    "discordMoreItems": "另有 {count} 項，請查看修改請求",
     "markAllRead": "全部標記為已讀",
     "markingAllRead": "正在標記為已讀…",
     "empty": "暫無通知。",
@@ -735,7 +744,11 @@
     "riotData": {
       "title": "Riot 比賽資料",
       "text": "對於被識別為受追蹤賽事一部分的比賽，GC Stats 直接通過 Riot Games 官方 API 獲取比賽資料。League of Legends 的統計也可能來自 Leaguepedia，或由我們團隊手動輸入。這些資料包括：",
-      "items": ["參賽選手的 Riot ID（遊戲名及標籤）", "被識別為受追蹤賽事一部分的比賽歷史", "比賽內統計：記分板、表現概覽等"],
+      "items": [
+        "參賽選手的 Riot ID（遊戲名及標籤）",
+        "被識別為受追蹤賽事一部分的比賽歷史",
+        "比賽內統計：記分板、表現概覽等"
+      ],
       "optIn": "對於出現在受追蹤賽事比賽中的任何選手，我們都會記錄基本的參賽資訊（姓名、資料），因為這屬於公開的競技資料。額外的資料資訊（簡介、社群帳號、照片）只有在選手或戰隊同意後才會新增。",
       "correction": "如果您是資料中出現的選手，並希望申請更正或刪除，您可以隨時聯絡我們（詳見我們的隱私政策）。"
     },
@@ -888,7 +901,11 @@
     },
     "infoNeeded": {
       "title": "需提供的資訊",
-      "items": ["該頁面的連結（URL）或內容的精確描述。", "所有權證明或指向您官方資料的連結。", "請求的性質（完全刪除或更新）。"]
+      "items": [
+        "該頁面的連結（URL）或內容的精確描述。",
+        "所有權證明或指向您官方資料的連結。",
+        "請求的性質（完全刪除或更新）。"
+      ]
     },
     "channels": {
       "discord": "通過 Discord 聯絡",
@@ -1217,15 +1234,26 @@
           },
           "security": {
             "label": "安全",
-            "items": ["雙重驗證（金鑰與復原碼，已加密）", "通行金鑰（僅保存公鑰）"]
+            "items": [
+              "雙重驗證（金鑰與復原碼，已加密）",
+              "通行金鑰（僅保存公鑰）"
+            ]
           },
           "linked": {
             "label": "已連結帳號",
-            "items": ["Discord、Twitch 或 Twitter/X ID", "該平台上的名稱與頭像", "登入權杖（僅用於讓你登入）"]
+            "items": [
+              "Discord、Twitch 或 Twitter/X ID",
+              "該平台上的名稱與頭像",
+              "登入權杖（僅用於讓你登入）"
+            ]
           },
           "developers": {
             "label": "開發者",
-            "items": ["API 金鑰", "OAuth 應用程式與你授予的權限", "API 呼叫紀錄"]
+            "items": [
+              "API 金鑰",
+              "OAuth 應用程式與你授予的權限",
+              "API 呼叫紀錄"
+            ]
           }
         },
         "source": "你在註冊與設定中填寫的資訊。已連結帳號的資訊在你連結時由平台傳送。",
@@ -1237,7 +1265,11 @@
         "groups": {
           "loginLog": {
             "label": "登入紀錄",
-            "items": ["登入、登入失敗與安全設定變更", "日期", "IP 位址"]
+            "items": [
+              "登入、登入失敗與安全設定變更",
+              "日期",
+              "IP 位址"
+            ]
           },
           "accessLogs": {
             "label": "存取日誌",
@@ -1260,11 +1292,18 @@
         "groups": {
           "requests": {
             "label": "你的請求",
-            "items": ["修改建議以及與團隊的溝通", "你提交的檢舉"]
+            "items": [
+              "修改建議以及與團隊的溝通",
+              "你提交的檢舉"
+            ]
           },
           "moderation": {
             "label": "管理",
-            "items": ["警告與處分及其原因", "被自動過濾器偵測到的訊息", "管理操作紀錄"]
+            "items": [
+              "警告與處分及其原因",
+              "被自動過濾器偵測到的訊息",
+              "管理操作紀錄"
+            ]
           }
         },
         "source": "你的請求與檢舉，以及我們管理團隊的決定。",
@@ -1276,15 +1315,28 @@
         "groups": {
           "identity": {
             "label": "身分",
-            "items": ["遊戲 ID 與曾用 ID", "姓名", "國家", "代名詞", "出生日期", "簡介與社群帳號"]
+            "items": [
+              "遊戲 ID 與曾用 ID",
+              "姓名",
+              "國家",
+              "代名詞",
+              "出生日期",
+              "簡介與社群帳號"
+            ]
           },
           "career": {
             "label": "生涯",
-            "items": ["隊伍與職位", "參加過的賽事與比賽", "組織與製作名單"]
+            "items": [
+              "隊伍與職位",
+              "參加過的賽事與比賽",
+              "組織與製作名單"
+            ]
           },
           "hidden": {
             "label": "從不顯示",
-            "items": ["Riot 帳戶，僅用於將比賽統計連結到正確的檔案"]
+            "items": [
+              "Riot 帳戶，僅用於將比賽統計連結到正確的檔案"
+            ]
           }
         },
         "source": "本人或其所屬組織，我們團隊根據公開來源（Liquipedia、官方公告）新增，或社群提交並經我們團隊審核的建議。Riot 帳戶來自 Riot Games 官方 API 或 Leaguepedia，或由我們團隊輸入。",
@@ -1296,7 +1348,13 @@
         "groups": {
           "stats": {
             "label": "每場已進行的 VALORANT 比賽",
-            "items": ["使用的特務", "擊殺、死亡與助攻", "傷害", "經濟與裝備", "地圖上的位置"]
+            "items": [
+              "使用的特務",
+              "擊殺、死亡與助攻",
+              "傷害",
+              "經濟與裝備",
+              "地圖上的位置"
+            ]
           },
           "league": {
             "label": "每局已進行的 League of Legends 對局",
@@ -1319,7 +1377,11 @@
         "groups": {
           "content": {
             "label": "你發布的內容",
-            "items": ["論壇訊息", "表情回應", "Pick'em 預測與群組"]
+            "items": [
+              "論壇訊息",
+              "表情回應",
+              "Pick'em 預測與群組"
+            ]
           }
         },
         "source": "你。",
@@ -2196,12 +2258,7 @@
       "never": "從未",
       "noResults": "未找到使用者。",
       "view": "檢視",
-      "editRoles": "編輯角色",
-      "editRolesTitle": "編輯角色，{username}",
-      "editRolesDescription": "僅限全域性角色，戰隊/發布者範圍的角色請在其他位置管理。",
-      "save": "儲存",
       "cancel": "取消",
-      "saveSuccess": "角色已更新。",
       "backToList": "← 返回使用者列表",
       "noUsername": "無使用者名稱",
       "joinedOn": "註冊於 <date></date>",
@@ -2212,30 +2269,6 @@
         "roleNotFound": "其中一個所選角色已不存在。",
         "selfDemote": "您不能移除自己的管理員許可權。",
         "gameNotFound": "此遊戲不存在。"
-      },
-      "authMethods": {
-        "heading": "身份驗證",
-        "password": "密碼",
-        "set": "已設定",
-        "notSet": "未設定",
-        "twoFactor": "雙重身份驗證",
-        "enabled": "已啟用",
-        "disabled": "已停用",
-        "disableTwoFactorButton": "停用",
-        "disableTwoFactorConfirm": "確定要為該使用者停用雙重身份驗證嗎？僅在已確認的、無法通過常規方式解決的鎖定情況下執行此操作。",
-        "disableTwoFactorSuccess": "雙重身份驗證已停用。",
-        "passkeys": "通行金鑰",
-        "passkeyCount": "{count, plural, =0 {無} other {# 個通行金鑰}}",
-        "oauthAccounts": "已綁定帳戶",
-        "none": "無",
-        "activeSessions": "活躍會話",
-        "revokeSessionsButton": "在所有裝置退出登入",
-        "revokeSessionsConfirm": "確定要讓該使用者退出所有活躍會話嗎？",
-        "revokeSessionsSuccess": "會話已撤銷。",
-        "error": {
-          "notFound": "未找到該使用者。",
-          "protectedTarget": "只有超級管理員才能對管理員帳戶執行此操作。"
-        }
       },
       "author": {
         "heading": "資訊作者許可權",
@@ -2281,7 +2314,8 @@
       },
       "messagesPanel": {
         "title": "論壇訊息"
-      }
+      },
+      "rolesManagedOnOsthelia": "角色在 Osthelia 上管理。"
     },
     "organizations": {
       "title": "機構",
@@ -3795,14 +3829,6 @@
         "submit": "建立",
         "success": "角色已建立。"
       },
-      "memberAddPlaceholder": "選擇一個使用者…",
-      "memberAddSearchPlaceholder": "按使用者名稱或電子郵件搜尋…",
-      "memberAddNoResults": "無結果。",
-      "memberAddSubmit": "新增",
-      "memberAdded": "成員已新增。",
-      "memberRemove": "移除",
-      "memberRemoveConfirm": "確定要將 {username} 從此角色中移除嗎？",
-      "memberRemoved": "成員已移除。",
       "membersEmpty": "暫無成員。",
       "error": {
         "nameRequired": "此欄位為必填項。",
@@ -3813,7 +3839,8 @@
         "protectedRole": "超級管理員角色無法編輯或刪除，它始終擁有全部許可權。",
         "userNotFound": "未找到該使用者。",
         "selfDemote": "您不能移除自己的管理員許可權。"
-      }
+      },
+      "managedOnOsthelia": "成員在 Osthelia 上透過群組 {group} 管理。"
     },
     "filters": {
       "button": "篩選",
@@ -6231,8 +6258,7 @@
       "subtitle": "戰隊帳號的推文由 AI 分類，以便人工審核名單異動。",
       "empty": "這裡沒有需要審核的內容。",
       "tabs": {
-        "roster": "名單",
-        "unsure": "待確認",
+        "pending": "待審核",
         "done": "已審核"
       },
       "filters": {
@@ -6267,6 +6293,10 @@
         "not_roster": "非名單",
         "unsure": "不確定"
       },
+      "confidence": {
+        "sure": "確定",
+        "unsure": "不確定"
+      },
       "card": {
         "openTweet": "開啟推文",
         "noText": "無文字",
@@ -6287,11 +6317,7 @@
         "allSeen": "你已看完本頁所有推文。",
         "restart": "重新開始",
         "showOriginal": "顯示原文",
-        "showTranslation": "顯示英文翻譯",
-        "explanation": "說明",
-        "explanationPlaceholder": "為什麼與陣容無關？",
-        "confirm": "確認",
-        "pickTopic": "內容是關於什麼？"
+        "showTranslation": "顯示英文翻譯"
       },
       "reviewed": {
         "team_edited": "戰隊已編輯",
@@ -6302,7 +6328,6 @@
       "error": {
         "notFound": "這則推文已不存在。",
         "invalidState": "這則推文無法執行此操作，可能已被審核。",
-        "invalidTopic": "請選擇有效的主題。",
         "noteTooLong": "備註太長（最多 1000 個字元）。"
       },
       "accounts": {

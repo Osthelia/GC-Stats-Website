@@ -532,6 +532,15 @@
     "discordSourceLabel": "Message d'origine",
     "discordReplyLabel": "Réponse",
     "discordReactionLabel": "Réaction",
+    "discordIssuedLabel": "Émise",
+    "discordProfileButton": "Voir le profil",
+    "discordChangeRequestButton": "Voir la demande de modification",
+    "discordReportedLabel": "Contenu signalé",
+    "discordReportedMessage": "Message du forum de {author}",
+    "discordReportedUser": "Utilisateur {username}",
+    "discordReportedUnavailable": "Ce contenu n'est plus disponible.",
+    "discordReportedOpen": "Voir le contenu",
+    "discordMoreItems": "+{count} autres éléments, voir la demande de modification",
     "markAllRead": "Tout marquer comme lu",
     "markingAllRead": "Marquage en cours…",
     "empty": "Aucune notification pour le moment.",
@@ -1225,7 +1234,10 @@
           },
           "security": {
             "label": "Sécurité",
-            "items": ["Double authentification (secret et codes de récupération, chiffrés)", "Clés d'accès (passkeys), seule la clé publique est gardée"]
+            "items": [
+              "Double authentification (secret et codes de récupération, chiffrés)",
+              "Clés d'accès (passkeys), seule la clé publique est gardée"
+            ]
           },
           "linked": {
             "label": "Comptes liés",
@@ -1237,7 +1249,11 @@
           },
           "developers": {
             "label": "Développeurs",
-            "items": ["Clés API", "Applications OAuth et autorisations que vous avez accordées", "Historique des appels à l'API"]
+            "items": [
+              "Clés API",
+              "Applications OAuth et autorisations que vous avez accordées",
+              "Historique des appels à l'API"
+            ]
           }
         },
         "source": "Vous, à l'inscription et dans vos paramètres. Les comptes liés sont transmis par la plateforme quand vous les liez.",
@@ -1249,7 +1265,11 @@
         "groups": {
           "loginLog": {
             "label": "Historique de connexion",
-            "items": ["Connexions, échecs de connexion et changements de sécurité", "Date", "Adresse IP"]
+            "items": [
+              "Connexions, échecs de connexion et changements de sécurité",
+              "Date",
+              "Adresse IP"
+            ]
           },
           "accessLogs": {
             "label": "Journaux d'accès",
@@ -1272,11 +1292,18 @@
         "groups": {
           "requests": {
             "label": "Vos demandes",
-            "items": ["Propositions de modification et leurs échanges avec l'équipe", "Signalements que vous envoyez"]
+            "items": [
+              "Propositions de modification et leurs échanges avec l'équipe",
+              "Signalements que vous envoyez"
+            ]
           },
           "moderation": {
             "label": "Modération",
-            "items": ["Avertissements et sanctions, avec leur motif", "Messages repérés par notre filtre automatique", "Historique des actions de modération"]
+            "items": [
+              "Avertissements et sanctions, avec leur motif",
+              "Messages repérés par notre filtre automatique",
+              "Historique des actions de modération"
+            ]
           }
         },
         "source": "Vos demandes et signalements, et les décisions de notre équipe de modération.",
@@ -1288,15 +1315,28 @@
         "groups": {
           "identity": {
             "label": "Identité",
-            "items": ["Pseudo et anciens pseudos", "Prénom et nom", "Pays", "Pronoms", "Date de naissance", "Biographie et réseaux sociaux"]
+            "items": [
+              "Pseudo et anciens pseudos",
+              "Prénom et nom",
+              "Pays",
+              "Pronoms",
+              "Date de naissance",
+              "Biographie et réseaux sociaux"
+            ]
           },
           "career": {
             "label": "Carrière",
-            "items": ["Équipes et rôles", "Tournois et matchs joués", "Organisations et crédits de production"]
+            "items": [
+              "Équipes et rôles",
+              "Tournois et matchs joués",
+              "Organisations et crédits de production"
+            ]
           },
           "hidden": {
             "label": "Jamais affiché",
-            "items": ["Comptes Riot, uniquement utilisés pour relier les statistiques de match au bon profil"]
+            "items": [
+              "Comptes Riot, uniquement utilisés pour relier les statistiques de match au bon profil"
+            ]
           }
         },
         "source": "La personne elle-même ou son organisation, notre équipe à partir de sources publiques (Liquipedia, annonces officielles), ou la communauté via une proposition validée par notre équipe. Les comptes Riot viennent de l'API officielle de Riot Games ou de Leaguepedia, ou sont saisis par notre équipe.",
@@ -1308,7 +1348,13 @@
         "groups": {
           "stats": {
             "label": "Pour chaque match Valorant joué",
-            "items": ["Agents joués", "Éliminations, morts et assistances", "Dégâts", "Économie et équipement", "Positions sur la carte"]
+            "items": [
+              "Agents joués",
+              "Éliminations, morts et assistances",
+              "Dégâts",
+              "Économie et équipement",
+              "Positions sur la carte"
+            ]
           },
           "league": {
             "label": "Pour chaque partie de League of Legends jouée",
@@ -1331,7 +1377,11 @@
         "groups": {
           "content": {
             "label": "Ce que vous publiez",
-            "items": ["Messages du forum", "Réactions", "Pronostics et groupes Pick'em"]
+            "items": [
+              "Messages du forum",
+              "Réactions",
+              "Pronostics et groupes Pick'em"
+            ]
           }
         },
         "source": "Vous.",
@@ -2208,12 +2258,7 @@
       "never": "Jamais",
       "noResults": "Aucun utilisateur trouvé.",
       "view": "Voir",
-      "editRoles": "Modifier les rôles",
-      "editRolesTitle": "Modifier les rôles - {username}",
-      "editRolesDescription": "Rôles globaux uniquement. Les rôles liés à une équipe/organisation se gèrent ailleurs.",
-      "save": "Enregistrer",
       "cancel": "Annuler",
-      "saveSuccess": "Rôles mis à jour.",
       "backToList": "← Retour aux utilisateurs",
       "noUsername": "Sans pseudo",
       "joinedOn": "Inscrit le <date></date>",
@@ -2224,30 +2269,6 @@
         "roleNotFound": "Un des rôles sélectionnés n'existe plus.",
         "selfDemote": "Vous ne pouvez pas retirer votre propre accès admin.",
         "gameNotFound": "Ce jeu n'existe pas."
-      },
-      "authMethods": {
-        "heading": "Authentification",
-        "password": "Mot de passe",
-        "set": "Défini",
-        "notSet": "Non défini",
-        "twoFactor": "Double authentification",
-        "enabled": "Activée",
-        "disabled": "Désactivée",
-        "disableTwoFactorButton": "Désactiver",
-        "disableTwoFactorConfirm": "Désactiver la double authentification de cet utilisateur ? À réserver aux cas de perte d'accès confirmés hors ligne.",
-        "disableTwoFactorSuccess": "Double authentification désactivée.",
-        "passkeys": "Passkeys",
-        "passkeyCount": "{count, plural, =0 {Aucune} one {# passkey} other {# passkeys}}",
-        "oauthAccounts": "Comptes liés",
-        "none": "Aucun",
-        "activeSessions": "Sessions actives",
-        "revokeSessionsButton": "Déconnecter partout",
-        "revokeSessionsConfirm": "Déconnecter cet utilisateur de toutes ses sessions actives ?",
-        "revokeSessionsSuccess": "Sessions révoquées.",
-        "error": {
-          "notFound": "Utilisateur introuvable.",
-          "protectedTarget": "Seul un super admin peut faire cela sur un compte admin."
-        }
       },
       "author": {
         "heading": "Accès auteur·rice news",
@@ -2293,7 +2314,8 @@
       },
       "messagesPanel": {
         "title": "Messages du forum"
-      }
+      },
+      "rolesManagedOnOsthelia": "Les rôles se gèrent sur Osthelia."
     },
     "organizations": {
       "title": "Organisations",
@@ -3807,14 +3829,6 @@
         "submit": "Créer",
         "success": "Rôle créé."
       },
-      "memberAddPlaceholder": "Sélectionner un utilisateur…",
-      "memberAddSearchPlaceholder": "Rechercher par nom d'utilisateur ou email…",
-      "memberAddNoResults": "Aucun résultat.",
-      "memberAddSubmit": "Ajouter",
-      "memberAdded": "Membre ajouté.",
-      "memberRemove": "Retirer",
-      "memberRemoveConfirm": "Retirer {username} de ce rôle ?",
-      "memberRemoved": "Membre retiré.",
       "membersEmpty": "Aucun membre.",
       "error": {
         "nameRequired": "Ce champ est requis.",
@@ -3825,7 +3839,8 @@
         "protectedRole": "Le rôle Super Admin ne peut pas être modifié ou supprimé : il a toujours toutes les permissions.",
         "userNotFound": "Utilisateur introuvable.",
         "selfDemote": "Vous ne pouvez pas retirer votre propre accès admin."
-      }
+      },
+      "managedOnOsthelia": "Les membres se gèrent sur Osthelia, avec le groupe {group}."
     },
     "filters": {
       "button": "Filtrer",
@@ -6243,8 +6258,7 @@
       "subtitle": "Tweets des comptes des équipes, triés par une IA pour que les changements de roster soient vérifiés par un humain.",
       "empty": "Rien à traiter ici.",
       "tabs": {
-        "roster": "Roster",
-        "unsure": "À vérifier",
+        "pending": "À traiter",
         "done": "Traités"
       },
       "filters": {
@@ -6279,6 +6293,10 @@
         "not_roster": "Pas du roster",
         "unsure": "Incertain"
       },
+      "confidence": {
+        "sure": "Sûr",
+        "unsure": "Incertain"
+      },
       "card": {
         "openTweet": "Ouvrir le tweet",
         "noText": "Aucun texte",
@@ -6299,11 +6317,7 @@
         "allSeen": "Tu as parcouru tous les tweets de cette page.",
         "restart": "Recommencer",
         "showOriginal": "Voir l'original",
-        "showTranslation": "Voir la traduction anglaise",
-        "explanation": "Explication",
-        "explanationPlaceholder": "Pourquoi ce n'est pas du roster ?",
-        "confirm": "Confirmer",
-        "pickTopic": "De quoi s'agit-il ?"
+        "showTranslation": "Voir la traduction anglaise"
       },
       "reviewed": {
         "team_edited": "Équipe éditée",
@@ -6314,7 +6328,6 @@
       "error": {
         "notFound": "Ce tweet n'existe plus.",
         "invalidState": "Ce tweet ne peut pas recevoir cette action, il a peut-être déjà été traité.",
-        "invalidTopic": "Choisis un sujet valide.",
         "noteTooLong": "La note est trop longue (1000 caractères max)."
       },
       "accounts": {

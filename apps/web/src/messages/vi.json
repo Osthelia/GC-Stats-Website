@@ -532,6 +532,15 @@
     "discordSourceLabel": "Tin nhắn gốc",
     "discordReplyLabel": "Phản hồi",
     "discordReactionLabel": "Biểu cảm",
+    "discordIssuedLabel": "Đã ban hành",
+    "discordProfileButton": "Xem hồ sơ",
+    "discordChangeRequestButton": "Xem yêu cầu thay đổi",
+    "discordReportedLabel": "Nội dung bị báo cáo",
+    "discordReportedMessage": "Tin nhắn diễn đàn của {author}",
+    "discordReportedUser": "Người dùng {username}",
+    "discordReportedUnavailable": "Nội dung này không còn khả dụng.",
+    "discordReportedOpen": "Xem nội dung",
+    "discordMoreItems": "+{count} mục nữa, xem yêu cầu thay đổi",
     "markAllRead": "Đánh dấu tất cả là đã đọc",
     "markingAllRead": "Đang đánh dấu là đã đọc…",
     "empty": "Chưa có thông báo nào.",
@@ -1225,15 +1234,26 @@
           },
           "security": {
             "label": "Bảo mật",
-            "items": ["Xác thực hai yếu tố (khóa bí mật và mã khôi phục, đã mã hóa)", "Passkey, chỉ lưu khóa công khai"]
+            "items": [
+              "Xác thực hai yếu tố (khóa bí mật và mã khôi phục, đã mã hóa)",
+              "Passkey, chỉ lưu khóa công khai"
+            ]
           },
           "linked": {
             "label": "Tài khoản liên kết",
-            "items": ["ID Discord, Twitch hoặc Twitter/X", "Tên và ảnh đại diện trên nền tảng đó", "Mã đăng nhập, chỉ dùng để đăng nhập cho bạn"]
+            "items": [
+              "ID Discord, Twitch hoặc Twitter/X",
+              "Tên và ảnh đại diện trên nền tảng đó",
+              "Mã đăng nhập, chỉ dùng để đăng nhập cho bạn"
+            ]
           },
           "developers": {
             "label": "Nhà phát triển",
-            "items": ["Khóa API", "Ứng dụng OAuth và các quyền bạn đã cấp", "Lịch sử gọi API"]
+            "items": [
+              "Khóa API",
+              "Ứng dụng OAuth và các quyền bạn đã cấp",
+              "Lịch sử gọi API"
+            ]
           }
         },
         "source": "Bạn, khi đăng ký và trong phần cài đặt. Tài khoản liên kết do nền tảng gửi khi bạn liên kết.",
@@ -1245,7 +1265,11 @@
         "groups": {
           "loginLog": {
             "label": "Lịch sử đăng nhập",
-            "items": ["Đăng nhập, đăng nhập thất bại và thay đổi bảo mật", "Ngày", "Địa chỉ IP"]
+            "items": [
+              "Đăng nhập, đăng nhập thất bại và thay đổi bảo mật",
+              "Ngày",
+              "Địa chỉ IP"
+            ]
           },
           "accessLogs": {
             "label": "Nhật ký truy cập",
@@ -1268,11 +1292,18 @@
         "groups": {
           "requests": {
             "label": "Yêu cầu của bạn",
-            "items": ["Đề xuất chỉnh sửa và trao đổi với đội ngũ", "Báo cáo bạn gửi"]
+            "items": [
+              "Đề xuất chỉnh sửa và trao đổi với đội ngũ",
+              "Báo cáo bạn gửi"
+            ]
           },
           "moderation": {
             "label": "Kiểm duyệt",
-            "items": ["Cảnh cáo và hình phạt, kèm lý do", "Tin nhắn bị bộ lọc tự động phát hiện", "Lịch sử hành động kiểm duyệt"]
+            "items": [
+              "Cảnh cáo và hình phạt, kèm lý do",
+              "Tin nhắn bị bộ lọc tự động phát hiện",
+              "Lịch sử hành động kiểm duyệt"
+            ]
           }
         },
         "source": "Yêu cầu và báo cáo của bạn, cùng quyết định của đội kiểm duyệt.",
@@ -1284,15 +1315,28 @@
         "groups": {
           "identity": {
             "label": "Danh tính",
-            "items": ["Biệt danh và biệt danh cũ", "Họ và tên", "Quốc gia", "Đại từ", "Ngày sinh", "Tiểu sử và mạng xã hội"]
+            "items": [
+              "Biệt danh và biệt danh cũ",
+              "Họ và tên",
+              "Quốc gia",
+              "Đại từ",
+              "Ngày sinh",
+              "Tiểu sử và mạng xã hội"
+            ]
           },
           "career": {
             "label": "Sự nghiệp",
-            "items": ["Đội và vai trò", "Giải đấu và trận đấu đã chơi", "Tổ chức và ghi công sản xuất"]
+            "items": [
+              "Đội và vai trò",
+              "Giải đấu và trận đấu đã chơi",
+              "Tổ chức và ghi công sản xuất"
+            ]
           },
           "hidden": {
             "label": "Không bao giờ hiển thị",
-            "items": ["Tài khoản Riot, chỉ dùng để liên kết thống kê trận đấu với đúng hồ sơ"]
+            "items": [
+              "Tài khoản Riot, chỉ dùng để liên kết thống kê trận đấu với đúng hồ sơ"
+            ]
           }
         },
         "source": "Chính người đó hoặc tổ chức của họ, đội ngũ của chúng tôi từ nguồn công khai (Liquipedia, thông báo chính thức), hoặc cộng đồng qua đề xuất được đội ngũ duyệt. Tài khoản Riot lấy từ API chính thức của Riot Games hoặc Leaguepedia, hoặc do đội ngũ của chúng tôi nhập.",
@@ -1304,7 +1348,13 @@
         "groups": {
           "stats": {
             "label": "Cho mỗi trận Valorant đã chơi",
-            "items": ["Đặc vụ đã chơi", "Hạ gục, chết và hỗ trợ", "Sát thương", "Kinh tế và trang bị", "Vị trí trên bản đồ"]
+            "items": [
+              "Đặc vụ đã chơi",
+              "Hạ gục, chết và hỗ trợ",
+              "Sát thương",
+              "Kinh tế và trang bị",
+              "Vị trí trên bản đồ"
+            ]
           },
           "league": {
             "label": "Cho mỗi ván League of Legends đã chơi",
@@ -1327,7 +1377,11 @@
         "groups": {
           "content": {
             "label": "Những gì bạn đăng",
-            "items": ["Tin nhắn diễn đàn", "Biểu cảm", "Dự đoán và nhóm Pick'em"]
+            "items": [
+              "Tin nhắn diễn đàn",
+              "Biểu cảm",
+              "Dự đoán và nhóm Pick'em"
+            ]
           }
         },
         "source": "Bạn.",
@@ -2204,12 +2258,7 @@
       "never": "Chưa bao giờ",
       "noResults": "Không tìm thấy người dùng.",
       "view": "Xem",
-      "editRoles": "Sửa vai trò",
-      "editRolesTitle": "Sửa vai trò - {username}",
-      "editRolesDescription": "Chỉ các vai trò toàn cục. Các vai trò theo phạm vi đội/nhà xuất bản được quản lý ở nơi khác.",
-      "save": "Lưu",
       "cancel": "Hủy",
-      "saveSuccess": "Đã cập nhật vai trò.",
       "backToList": "← Quay lại người dùng",
       "noUsername": "Không có tên người dùng",
       "joinedOn": "Tham gia vào <date></date>",
@@ -2220,30 +2269,6 @@
         "roleNotFound": "Một trong các vai trò đã chọn không còn tồn tại.",
         "selfDemote": "Bạn không thể gỡ quyền quản trị của chính mình.",
         "gameNotFound": "Game này không tồn tại."
-      },
-      "authMethods": {
-        "heading": "Xác thực",
-        "password": "Mật khẩu",
-        "set": "Đã đặt",
-        "notSet": "Chưa đặt",
-        "twoFactor": "Xác thực hai yếu tố",
-        "enabled": "Đã bật",
-        "disabled": "Đã tắt",
-        "disableTwoFactorButton": "Tắt",
-        "disableTwoFactorConfirm": "Tắt xác thực hai yếu tố cho người dùng này? Chỉ làm vậy trong các trường hợp bị khóa tài khoản đã được xác nhận qua kênh khác.",
-        "disableTwoFactorSuccess": "Đã tắt xác thực hai yếu tố.",
-        "passkeys": "Passkey",
-        "passkeyCount": "{count, plural, =0 {Không có} other {# passkey}}",
-        "oauthAccounts": "Tài khoản đã liên kết",
-        "none": "Không có",
-        "activeSessions": "Phiên đang hoạt động",
-        "revokeSessionsButton": "Đăng xuất mọi nơi",
-        "revokeSessionsConfirm": "Đăng xuất người dùng này khỏi mọi phiên đang hoạt động?",
-        "revokeSessionsSuccess": "Đã thu hồi các phiên.",
-        "error": {
-          "notFound": "Không tìm thấy người dùng.",
-          "protectedTarget": "Chỉ super admin mới có thể thực hiện thao tác này trên tài khoản quản trị viên."
-        }
       },
       "author": {
         "heading": "Quyền tác giả tin tức",
@@ -2289,7 +2314,8 @@
       },
       "messagesPanel": {
         "title": "Tin nhắn diễn đàn"
-      }
+      },
+      "rolesManagedOnOsthelia": "Vai trò được quản lý trên Osthelia."
     },
     "organizations": {
       "title": "Tổ chức",
@@ -3803,14 +3829,6 @@
         "submit": "Tạo",
         "success": "Đã tạo vai trò."
       },
-      "memberAddPlaceholder": "Chọn một người dùng…",
-      "memberAddSearchPlaceholder": "Tìm theo tên người dùng hoặc email…",
-      "memberAddNoResults": "Không có kết quả.",
-      "memberAddSubmit": "Thêm",
-      "memberAdded": "Đã thêm thành viên.",
-      "memberRemove": "Gỡ bỏ",
-      "memberRemoveConfirm": "Gỡ {username} khỏi vai trò này?",
-      "memberRemoved": "Đã gỡ thành viên.",
       "membersEmpty": "Chưa có thành viên.",
       "error": {
         "nameRequired": "Trường này là bắt buộc.",
@@ -3821,7 +3839,8 @@
         "protectedRole": "Không thể sửa hoặc xóa vai trò Super Admin: nó luôn có mọi quyền hạn.",
         "userNotFound": "Không tìm thấy người dùng.",
         "selfDemote": "Bạn không thể gỡ quyền quản trị của chính mình."
-      }
+      },
+      "managedOnOsthelia": "Thành viên được quản lý trên Osthelia, qua nhóm {group}."
     },
     "filters": {
       "button": "Lọc",
@@ -6239,8 +6258,7 @@
       "subtitle": "Tweet của các tài khoản đội, được AI phân loại để con người xem xét các thay đổi roster.",
       "empty": "Không có gì cần xem xét ở đây.",
       "tabs": {
-        "roster": "Roster",
-        "unsure": "Cần kiểm tra",
+        "pending": "Cần xem xét",
         "done": "Đã xem xét"
       },
       "filters": {
@@ -6275,6 +6293,10 @@
         "not_roster": "Không phải roster",
         "unsure": "Chưa chắc"
       },
+      "confidence": {
+        "sure": "Chắc chắn",
+        "unsure": "Chưa chắc"
+      },
       "card": {
         "openTweet": "Mở tweet",
         "noText": "Không có văn bản",
@@ -6295,11 +6317,7 @@
         "allSeen": "Bạn đã xem hết các tweet của trang này.",
         "restart": "Bắt đầu lại",
         "showOriginal": "Hiện bản gốc",
-        "showTranslation": "Hiện bản dịch tiếng Anh",
-        "explanation": "Giải thích",
-        "explanationPlaceholder": "Vì sao không liên quan đến đội hình?",
-        "confirm": "Xác nhận",
-        "pickTopic": "Nội dung nói về gì?"
+        "showTranslation": "Hiện bản dịch tiếng Anh"
       },
       "reviewed": {
         "team_edited": "Đã sửa đội",
@@ -6310,7 +6328,6 @@
       "error": {
         "notFound": "Tweet này không còn tồn tại.",
         "invalidState": "Tweet này không thể thực hiện thao tác này, có thể đã được xem xét.",
-        "invalidTopic": "Chọn một chủ đề hợp lệ.",
         "noteTooLong": "Ghi chú quá dài (tối đa 1000 ký tự)."
       },
       "accounts": {

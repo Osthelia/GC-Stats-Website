@@ -532,6 +532,15 @@
     "discordSourceLabel": "原始消息",
     "discordReplyLabel": "回复",
     "discordReactionLabel": "反应",
+    "discordIssuedLabel": "签发时间",
+    "discordProfileButton": "查看个人资料",
+    "discordChangeRequestButton": "查看修改请求",
+    "discordReportedLabel": "被举报的内容",
+    "discordReportedMessage": "{author} 的论坛消息",
+    "discordReportedUser": "用户 {username}",
+    "discordReportedUnavailable": "该内容已不可用。",
+    "discordReportedOpen": "查看内容",
+    "discordMoreItems": "另有 {count} 项，请查看修改请求",
     "markAllRead": "全部标记为已读",
     "markingAllRead": "正在标记为已读…",
     "empty": "暂无通知。",
@@ -735,7 +744,11 @@
     "riotData": {
       "title": "Riot 比赛数据",
       "text": "对于被识别为受追踪赛事一部分的比赛，GC Stats 直接通过 Riot Games 官方 API 获取比赛数据。League of Legends 的统计也可能来自 Leaguepedia，或由我们团队手动录入。这些数据包括：",
-      "items": ["参赛选手的 Riot ID（游戏名及标签）", "被识别为受追踪赛事一部分的比赛历史", "比赛内统计：计分板、表现概览等"],
+      "items": [
+        "参赛选手的 Riot ID（游戏名及标签）",
+        "被识别为受追踪赛事一部分的比赛历史",
+        "比赛内统计：计分板、表现概览等"
+      ],
       "optIn": "对于出现在受追踪赛事比赛中的任何选手，我们都会记录基本的参赛信息（姓名、数据），因为这属于公开的竞技数据。额外的资料信息（简介、社交账号、照片）只有在选手或战队同意后才会添加。",
       "correction": "如果您是数据中出现的选手，并希望申请更正或删除，您可以随时联系我们（详见我们的隐私政策）。"
     },
@@ -888,7 +901,11 @@
     },
     "infoNeeded": {
       "title": "需提供的信息",
-      "items": ["该页面的链接（URL）或内容的精确描述。", "所有权证明或指向您官方资料的链接。", "请求的性质（完全删除或更新）。"]
+      "items": [
+        "该页面的链接（URL）或内容的精确描述。",
+        "所有权证明或指向您官方资料的链接。",
+        "请求的性质（完全删除或更新）。"
+      ]
     },
     "channels": {
       "discord": "通过 Discord 联系",
@@ -1206,19 +1223,37 @@
         "groups": {
           "profile": {
             "label": "账户",
-            "items": ["电子邮箱", "用户名", "密码（哈希处理，从不以明文保存）", "显示偏好和喜爱的战队", "代词、简介和社交账号（如果你填写）", "最后登录日期"]
+            "items": [
+              "电子邮箱",
+              "用户名",
+              "密码（哈希处理，从不以明文保存）",
+              "显示偏好和喜爱的战队",
+              "代词、简介和社交账号（如果你填写）",
+              "最后登录日期"
+            ]
           },
           "security": {
             "label": "安全",
-            "items": ["双重验证（密钥和恢复码，已加密）", "通行密钥（仅保存公钥）"]
+            "items": [
+              "双重验证（密钥和恢复码，已加密）",
+              "通行密钥（仅保存公钥）"
+            ]
           },
           "linked": {
             "label": "已关联账户",
-            "items": ["Discord、Twitch 或 Twitter/X ID", "该平台上的名称和头像", "登录令牌（仅用于让你登录）"]
+            "items": [
+              "Discord、Twitch 或 Twitter/X ID",
+              "该平台上的名称和头像",
+              "登录令牌（仅用于让你登录）"
+            ]
           },
           "developers": {
             "label": "开发者",
-            "items": ["API 密钥", "OAuth 应用和你授予的权限", "API 调用记录"]
+            "items": [
+              "API 密钥",
+              "OAuth 应用和你授予的权限",
+              "API 调用记录"
+            ]
           }
         },
         "source": "你在注册和设置中填写的信息。已关联账户的信息在你关联时由平台发送。",
@@ -1230,7 +1265,11 @@
         "groups": {
           "loginLog": {
             "label": "登录记录",
-            "items": ["登录、登录失败和安全设置变更", "日期", "IP 地址"]
+            "items": [
+              "登录、登录失败和安全设置变更",
+              "日期",
+              "IP 地址"
+            ]
           },
           "accessLogs": {
             "label": "访问日志",
@@ -1253,11 +1292,18 @@
         "groups": {
           "requests": {
             "label": "你的请求",
-            "items": ["修改建议以及与团队的沟通", "你提交的举报"]
+            "items": [
+              "修改建议以及与团队的沟通",
+              "你提交的举报"
+            ]
           },
           "moderation": {
             "label": "管理",
-            "items": ["警告和处罚及其原因", "被自动过滤器检测到的消息", "管理操作记录"]
+            "items": [
+              "警告和处罚及其原因",
+              "被自动过滤器检测到的消息",
+              "管理操作记录"
+            ]
           }
         },
         "source": "你的请求和举报，以及我们管理团队的决定。",
@@ -1269,15 +1315,28 @@
         "groups": {
           "identity": {
             "label": "身份",
-            "items": ["游戏 ID 和曾用 ID", "姓名", "国家", "代词", "出生日期", "简介和社交账号"]
+            "items": [
+              "游戏 ID 和曾用 ID",
+              "姓名",
+              "国家",
+              "代词",
+              "出生日期",
+              "简介和社交账号"
+            ]
           },
           "career": {
             "label": "生涯",
-            "items": ["战队和职位", "参加过的赛事和比赛", "组织和制作署名"]
+            "items": [
+              "战队和职位",
+              "参加过的赛事和比赛",
+              "组织和制作署名"
+            ]
           },
           "hidden": {
             "label": "从不显示",
-            "items": ["Riot 账户，仅用于将比赛统计关联到正确的资料"]
+            "items": [
+              "Riot 账户，仅用于将比赛统计关联到正确的资料"
+            ]
           }
         },
         "source": "本人或其所属组织，我们团队根据公开来源（Liquipedia、官方公告）添加，或社区提交并经我们团队审核的建议。Riot 账户来自 Riot Games 官方 API 或 Leaguepedia，或由我们团队录入。",
@@ -1289,7 +1348,13 @@
         "groups": {
           "stats": {
             "label": "每场已进行的 VALORANT 比赛",
-            "items": ["使用的特工", "击杀、死亡和助攻", "伤害", "经济和装备", "地图上的位置"]
+            "items": [
+              "使用的特工",
+              "击杀、死亡和助攻",
+              "伤害",
+              "经济和装备",
+              "地图上的位置"
+            ]
           },
           "league": {
             "label": "每局已进行的 League of Legends 对局",
@@ -1312,7 +1377,11 @@
         "groups": {
           "content": {
             "label": "你发布的内容",
-            "items": ["论坛消息", "表情回应", "Pick'em 预测和小组"]
+            "items": [
+              "论坛消息",
+              "表情回应",
+              "Pick'em 预测和小组"
+            ]
           }
         },
         "source": "你。",
@@ -2189,12 +2258,7 @@
       "never": "从未",
       "noResults": "未找到用户。",
       "view": "查看",
-      "editRoles": "编辑角色",
-      "editRolesTitle": "编辑角色，{username}",
-      "editRolesDescription": "仅限全局角色，战队/发布者范围的角色请在其他位置管理。",
-      "save": "保存",
       "cancel": "取消",
-      "saveSuccess": "角色已更新。",
       "backToList": "← 返回用户列表",
       "noUsername": "无用户名",
       "joinedOn": "注册于 <date></date>",
@@ -2205,30 +2269,6 @@
         "roleNotFound": "其中一个所选角色已不存在。",
         "selfDemote": "您不能移除自己的管理员权限。",
         "gameNotFound": "该游戏不存在。"
-      },
-      "authMethods": {
-        "heading": "身份验证",
-        "password": "密码",
-        "set": "已设置",
-        "notSet": "未设置",
-        "twoFactor": "双重身份验证",
-        "enabled": "已启用",
-        "disabled": "已禁用",
-        "disableTwoFactorButton": "禁用",
-        "disableTwoFactorConfirm": "确定要为该用户禁用双重身份验证吗？仅在已确认的、无法通过常规方式解决的锁定情况下执行此操作。",
-        "disableTwoFactorSuccess": "双重身份验证已禁用。",
-        "passkeys": "通行密钥",
-        "passkeyCount": "{count, plural, =0 {无} other {# 个通行密钥}}",
-        "oauthAccounts": "已绑定账户",
-        "none": "无",
-        "activeSessions": "活跃会话",
-        "revokeSessionsButton": "在所有设备退出登录",
-        "revokeSessionsConfirm": "确定要让该用户退出所有活跃会话吗？",
-        "revokeSessionsSuccess": "会话已撤销。",
-        "error": {
-          "notFound": "未找到该用户。",
-          "protectedTarget": "只有超级管理员才能对管理员账户执行此操作。"
-        }
       },
       "author": {
         "heading": "资讯作者权限",
@@ -2274,7 +2314,8 @@
       },
       "messagesPanel": {
         "title": "论坛消息"
-      }
+      },
+      "rolesManagedOnOsthelia": "角色在 Osthelia 上管理。"
     },
     "organizations": {
       "title": "机构",
@@ -3788,14 +3829,6 @@
         "submit": "创建",
         "success": "角色已创建。"
       },
-      "memberAddPlaceholder": "选择一个用户…",
-      "memberAddSearchPlaceholder": "按用户名或邮箱搜索…",
-      "memberAddNoResults": "无结果。",
-      "memberAddSubmit": "添加",
-      "memberAdded": "成员已添加。",
-      "memberRemove": "移除",
-      "memberRemoveConfirm": "确定要将 {username} 从此角色中移除吗？",
-      "memberRemoved": "成员已移除。",
       "membersEmpty": "暂无成员。",
       "error": {
         "nameRequired": "此字段为必填项。",
@@ -3806,7 +3839,8 @@
         "protectedRole": "超级管理员角色无法编辑或删除，它始终拥有全部权限。",
         "userNotFound": "未找到该用户。",
         "selfDemote": "您不能移除自己的管理员权限。"
-      }
+      },
+      "managedOnOsthelia": "成员在 Osthelia 上通过群组 {group} 管理。"
     },
     "filters": {
       "button": "筛选",
@@ -6224,8 +6258,7 @@
       "subtitle": "战队账号的推文由 AI 分类，以便人工审核名单变动。",
       "empty": "这里没有需要审核的内容。",
       "tabs": {
-        "roster": "名单",
-        "unsure": "待确认",
+        "pending": "待审核",
         "done": "已审核"
       },
       "filters": {
@@ -6260,6 +6293,10 @@
         "not_roster": "非名单",
         "unsure": "不确定"
       },
+      "confidence": {
+        "sure": "确定",
+        "unsure": "不确定"
+      },
       "card": {
         "openTweet": "打开推文",
         "noText": "无文字",
@@ -6280,11 +6317,7 @@
         "allSeen": "你已看完本页所有推文。",
         "restart": "重新开始",
         "showOriginal": "显示原文",
-        "showTranslation": "显示英文翻译",
-        "explanation": "说明",
-        "explanationPlaceholder": "为什么与阵容无关？",
-        "confirm": "确认",
-        "pickTopic": "内容是关于什么的？"
+        "showTranslation": "显示英文翻译"
       },
       "reviewed": {
         "team_edited": "战队已编辑",
@@ -6295,7 +6328,6 @@
       "error": {
         "notFound": "该推文已不存在。",
         "invalidState": "该推文无法执行此操作，可能已被审核。",
-        "invalidTopic": "请选择有效的主题。",
         "noteTooLong": "备注太长（最多 1000 个字符）。"
       },
       "accounts": {

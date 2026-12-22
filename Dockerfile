@@ -6,6 +6,7 @@
 #   runtime  -> base image of the final stages, with the pending Debian security fixes
 #   deps     -> installs the full workspace tree (incl. devDependencies)
 #   builder  -> runs `next build` (output: "standalone", see next.config.mjs)
+#   cube-model -> Data Explorer model (packages/cube/model) only
 #   migrator -> drizzle-orm + pg only, applies packages/db/drizzle and syncs the permissions (no drizzle-kit)
 #   runner   -> slim runtime image, only the traced standalone server
 
@@ -20,6 +21,7 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 FROM base AS deps
 COPY package.json package-lock.json ./
+COPY vendor vendor
 COPY apps/web/package.json apps/web/package.json
 COPY packages/db/package.json packages/db/package.json
 COPY packages/storage/package.json packages/storage/package.json
@@ -38,6 +40,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # with it points at that host everywhere it runs. Empty = assets served by the app itself.
 ARG ASSET_PREFIX=
 ENV ASSET_PREFIX=${ASSET_PREFIX}
+# In-cluster URL of Osthelia ID, baked into the /o-id rewrite.
+ARG OSTHELIA_ID_INTERNAL_URL=
+ENV OSTHELIA_ID_INTERNAL_URL=${OSTHELIA_ID_INTERNAL_URL}
 RUN npm run build --workspace=apps/web
 
 # Migration image (Argo CD PreSync Job, and `docker compose run migrate`): drizzle-orm and pg only, installed from
@@ -60,6 +65,11 @@ COPY --chown=node:node packages/db/drizzle ./drizzle
 COPY --chown=node:node packages/db/src/permissions.ts ./permissions.ts
 USER node
 CMD ["node", "migrate.mjs"]
+
+# Data Explorer model of this commit, copied into the shared Cube instance by an initContainer: it follows the migrations
+# (views of the "cube" schema). Built with `--target cube-model`.
+FROM busybox:1.37 AS cube-model
+COPY packages/cube/model /model
 
 FROM runtime AS runner
 WORKDIR /app

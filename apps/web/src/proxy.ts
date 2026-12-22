@@ -27,6 +27,14 @@ const GAME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const intlMiddleware = createMiddleware(routing);
 
 export default function proxy(request: NextRequest, event: NextFetchEvent) {
+  // Forwarded to Osthelia ID by next.config: no locale, no visit. It requires the client's address, which only
+  // development, without an ingress, lacks.
+  if (request.nextUrl.pathname.startsWith("/o-id/")) {
+    const headers = new Headers(request.headers);
+    if (process.env.NODE_ENV === "development" && !headers.has("x-forwarded-for")) headers.set("x-forwarded-for", "127.0.0.1");
+    return NextResponse.next({ request: { headers } });
+  }
+
   // Runs after the response, a visit never slows a page down.
   if (request.method === "GET") event.waitUntil(recordVisit(request.headers));
 
@@ -57,5 +65,5 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|.*\\..*).*)", "/o-id/:path*"],
 };

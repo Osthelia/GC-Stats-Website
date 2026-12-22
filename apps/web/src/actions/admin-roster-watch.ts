@@ -18,15 +18,16 @@ import { searchTournamentsQuery, type TournamentPickerResult } from "@/lib/tourn
 import { requireActorPermission } from "@/lib/rbac";
 import { logActivity } from "@/lib/activity-log";
 import { normalizeXHandle, planReview, type ReviewError, type ReviewInput } from "@/lib/roster-watch/review";
-import { queueRosterWebhooks } from "@/lib/webhooks/roster";
-import type { SignalStatus, Stage, Verdict } from "@/lib/roster-watch/constants";
+import { cancelPendingRosterWebhooks, queueRosterWebhooks } from "@/lib/webhooks/roster";
+import { SIGNAL_STATUSES, type SignalStatus, type Stage, type Verdict } from "@/lib/roster-watch/constants";
 
 const { entrants, groupEntries, matches, stageContainers, stages, teams, tournaments } = valorantTables;
 
 export type ReviewSignalResult =
-  { ok: true; status: SignalStatus; teamId: number } | { ok: false; error: ReviewError | "notFound"; field?: "reviewTopic" | "reviewNote" };
+  { ok: true; status: SignalStatus; teamId: number } | { ok: false; error: ReviewError | "notFound"; field?: "reviewNote" };
 
-export async function reviewRosterSignal(signalId: number, input: ReviewInput): Promise<ReviewSignalResult> {
+/** `revising` is the decision being replaced, when the reviewer went back to a tweet they already handled. */
+export async function reviewRosterSignal(signalId: number, input: ReviewInput, revising: SignalStatus | null = null): Promise<ReviewSignalResult> {
   const access = await requireActorPermission(PERMISSIONS.rosterWatchManage);
 
   if (!Number.isInteger(signalId) || signalId <= 0) return { ok: false, error: "notFound" };
@@ -37,20 +38,26 @@ export async function reviewRosterSignal(signalId: number, input: ReviewInput): 
       stage: xRosterSignals.stage,
       verdict: xRosterSignals.verdict,
       status: xRosterSignals.status,
+      reviewedBy: xRosterSignals.reviewedBy,
     })
     .from(xRosterSignals)
     .where(eq(xRosterSignals.id, signalId))
     .limit(1);
   if (!signal) return { ok: false, error: "notFound" };
 
-  const plan = planReview({ stage: signal.stage as Stage, verdict: signal.verdict as Verdict | null, status: signal.status as SignalStatus }, input);
+  // Only the reviewer's own decision can be revised.
+  if (revising !== null && (!SIGNAL_STATUSES.includes(revising) || signal.status !== revising || signal.reviewedBy !== access.userId))
+    return { ok: false, error: "invalidState" };
+
+  const status = revising !== null ? "pending" : (signal.status as SignalStatus);
+  const plan = planReview({ stage: signal.stage as Stage, verdict: signal.verdict as Verdict | null, status }, input);
   if (!plan.ok) return plan;
 
   // The status guard makes a double click or a concurrent review a no-op.
   const updated = await db
     .update(xRosterSignals)
     .set({ ...plan.patch, reviewedBy: access.userId, reviewedAt: new Date(), updatedAt: new Date() })
-    .where(and(eq(xRosterSignals.id, signalId), eq(xRosterSignals.status, "pending")))
+    .where(and(eq(xRosterSignals.id, signalId), eq(xRosterSignals.status, revising ?? "pending")))
     .returning({ id: xRosterSignals.id });
   if (updated.length === 0) return { ok: false, error: "invalidState" };
 
@@ -65,8 +72,18 @@ export async function reviewRosterSignal(signalId: number, input: ReviewInput): 
   });
 
   if (plan.patch.status === "team_edited") await queueValidatedSignal(signalId);
+  else if (revising === "team_edited") await cancelValidatedSignal(signalId);
 
   return { ok: true, status: plan.patch.status, teamId: signal.teamId };
+}
+
+/** The review is already saved, a webhook problem must not fail it. */
+async function cancelValidatedSignal(signalId: number): Promise<void> {
+  try {
+    await cancelPendingRosterWebhooks(signalId);
+  } catch (error) {
+    console.error("[roster-watch] webhook cancellation failed (signal #%d)", signalId, error);
+  }
 }
 
 /** The review is already saved, a webhook problem must not fail it. */
