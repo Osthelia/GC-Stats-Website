@@ -2158,7 +2158,8 @@
       "rosterWatch": "Pantauan roster",
       "teamRequests": "Permintaan tim",
       "resources": "Sumber daya",
-      "opendata": "OpenData"
+      "opendata": "OpenData",
+      "coverage": "Liputan"
     },
     "dashboard": {
       "title": "Dasbor",
@@ -3730,7 +3731,8 @@
         "settings": "Konfigurasi",
         "rosterWatch": "Pantauan roster",
         "teamRequests": "Permintaan tim",
-        "resources": "Sumber daya"
+        "resources": "Sumber daya",
+        "coverage": "Liputan"
       },
       "permissionNames": {
         "admin_access": "Mengakses panel admin",
@@ -3782,7 +3784,9 @@
         "team_requests_view": "Lihat permintaan tim",
         "team_requests_manage": "Siapkan dan lacak permintaan informasi yang dikirim ke tim",
         "resources_view": "Lihat sumber daya",
-        "resources_manage": "Kelola sumber daya"
+        "resources_manage": "Kelola sumber daya",
+        "coverage_view": "Melihat turnamen yang diikuti",
+        "coverage_manage": "Mengelola turnamen yang diikuti"
       },
       "create": {
         "button": "Peran baru",
@@ -6539,6 +6543,134 @@
         "help": "Bantuan"
       },
       "keepHint": "Apit nama dengan kurung kurawal agar tidak diterjemahkan, misalnya {example}. Selalu dipertahankan: {names}."
+    },
+    "coverage": {
+      "title": "Liputan",
+      "subtitle": "Ikuti turnamen dari situs lain dengan Open Coverage dan impor datanya setelah ditinjau.",
+      "originHint": "Administrator situs turnamen harus menyetujui GC Stats dengan alamat ini: {origin}",
+      "cancel": "Batal",
+      "sites": {
+        "title": "Situs turnamen",
+        "add": "Tambah situs",
+        "submit": "Tambah",
+        "empty": "Belum ada situs turnamen.",
+        "name": "Nama",
+        "origin": "Alamat",
+        "originHint": "Origin situs tanpa path, misalnya https://example.org",
+        "license": "Lisensi data",
+        "enabled": "Aktif",
+        "remove": "Hapus",
+        "removeTitle": "Hapus {name}?",
+        "removeDescription": "Turnamen yang diikuti dan pencocokannya dihapus. Data yang sudah diimpor tetap ada.",
+        "added": "Situs ditambahkan.",
+        "removed": "Situs dihapus.",
+        "enabledToast": "Situs diaktifkan.",
+        "disabledToast": "Situs dinonaktifkan."
+      },
+      "links": {
+        "title": "Turnamen yang diikuti",
+        "follow": "Ikuti turnamen",
+        "submit": "Ikuti",
+        "empty": "Belum ada turnamen yang diikuti.",
+        "noSite": "Tambahkan dan aktifkan situs turnamen terlebih dahulu.",
+        "tournament": "Turnamen",
+        "site": "Situs",
+        "local": "Turnamen GC Stats",
+        "synced": "Terakhir dibaca",
+        "state": "Status",
+        "url": "Alamat halaman turnamen",
+        "urlHint": "Halaman publik turnamen di situs yang dipilih.",
+        "followed": "Turnamen diikuti."
+      },
+      "state": {
+        "pending": "Perubahan untuk ditinjau",
+        "upToDate": "Terbaru",
+        "revoked": "Diputus oleh situs",
+        "error": "Gagal membaca",
+        "waiting": "Menunggu"
+      },
+      "detail": {
+        "refresh": "Baca lagi",
+        "refreshed": "Data dibaca ulang.",
+        "forget": "Berhenti mengikuti",
+        "forgetTitle": "Berhenti mengikuti turnamen ini?",
+        "forgetDescription": "Peristiwanya kini diabaikan. Data yang sudah diimpor tetap ada.",
+        "forgotten": "Turnamen tidak lagi diikuti.",
+        "license": "Lisensi data: {license}",
+        "lastApplied": "Terakhir diterapkan: {date}",
+        "never": "Belum pernah diterapkan",
+        "noData": "Belum ada yang dibaca dari situs.",
+        "tournament": "Turnamen",
+        "target": "Tujuan",
+        "targetHint": "Pilih ke mana data disimpan. Pilihan dipertahankan setelah penerapan pertama.",
+        "tournamentExisting": "Turnamen yang ada",
+        "tournamentCreate": "Buat turnamen",
+        "chooseTournament": "Pilih turnamen",
+        "teams": "Tim ({count})",
+        "sourceName": "Di situs",
+        "action": "Tindakan",
+        "local": "Di GC Stats",
+        "chooseMode": "Pilih",
+        "mode": {
+          "map": "Gunakan yang ada",
+          "create": "Buat"
+        },
+        "chooseTeam": "Pilih tim",
+        "search": "Cari",
+        "noResults": "Tidak ada hasil.",
+        "change": "Ubah",
+        "mapped": "Tersimpan",
+        "suggested": "Disarankan",
+        "createUnmatched": "Buat yang belum cocok",
+        "summary": "Terapkan",
+        "counts": "Tahap: {stages}, pertandingan: {matches}, selesai: {completed}, gim: {games}",
+        "corrections": "Koreksi dari penyelenggara",
+        "removals": "Pemain yang tidak lagi terdaftar di situs",
+        "importBracket": "Impor bagan, jadwal, dan hasil",
+        "importBracketHint": "Hapus centang untuk mengimpor tim dan roster turnamennya saja. Turnamen dengan bagan yang dibuat di sini tidak bisa menerima bagan dari situs.",
+        "removeMissing": "Keluarkan pemain ini dari roster turnamen",
+        "removeMissingHint": "Hanya roster turnamen ini yang berubah, riwayat roster tim tidak pernah berubah.",
+        "apply": "Terapkan",
+        "confirmTitle": "Terapkan data ini?",
+        "confirmDescription": "Data dari situs menggantikan impor sebelumnya, termasuk perubahan manual pada pertandingan yang diimpor.",
+        "applied": "Data diterapkan.",
+        "playersHint": "Pemain tidak dipilih di sini. Saat peta diambil, tiap pemain ditautkan ke profil dengan PUUID Riot miliknya, atau dibuat dengan namanya di situs, lalu ditambahkan ke roster turnamen."
+      },
+      "correction": {
+        "score_error": "Kesalahan skor",
+        "ruling": "Keputusan wasit",
+        "forfeit": "Menang WO",
+        "disqualification": "Diskualifikasi",
+        "games_error": "Kesalahan data gim",
+        "reset": "Hasil dihapus",
+        "other": "Lainnya"
+      },
+      "error": {
+        "notConfigured": "Liputan belum dikonfigurasi: atur kunci tanda tangan dan sajikan situs lewat https.",
+        "invalidOrigin": "Masukkan origin https, seperti https://example.org",
+        "duplicate": "Entri ini sudah digunakan.",
+        "unreachable": "Situs tidak dapat dihubungi atau jawabannya tidak valid.",
+        "notASite": "Alamat ini tidak menjelaskan situs turnamen.",
+        "notFound": "Tidak ditemukan.",
+        "siteDisabled": "Situs ini dinonaktifkan.",
+        "platform_not_approved": "Situs belum menyetujui GC Stats.",
+        "link_revoked": "Situs memutus tautan ini.",
+        "tournament_not_found": "Situs tidak memiliki turnamen publik di alamat ini.",
+        "link_not_found": "Situs tidak lagi mengenali tautan ini.",
+        "invalid_signature": "Situs menolak tanda tangan.",
+        "rate_limited": "Terlalu banyak panggilan ke situs, coba lagi nanti.",
+        "maintenance": "Situs sedang dalam pemeliharaan, coba lagi nanti.",
+        "wrongGame": "Hanya turnamen VALORANT yang bisa diikuti.",
+        "failed": "Permintaan gagal.",
+        "required": "Bidang ini wajib diisi.",
+        "invalid": "Nilai ini tidak valid.",
+        "tooLong": "Nilai ini terlalu panjang.",
+        "forbidden": "Anda tidak memiliki izin untuk membuatnya.",
+        "revoked": "Tautan ini terputus.",
+        "outdated": "Data berubah sejak halaman dimuat. Muat ulang lalu periksa kembali.",
+        "tournamentHasBracket": "Turnamen ini sudah memiliki bagan yang dibuat di GC Stats. Hapus centang impor bagan atau pilih turnamen lain.",
+        "invalidBracket": "Bagan yang dikirim situs tidak konsisten."
+      }
     }
   },
   "dashboard": {

@@ -2151,7 +2151,8 @@
       "rosterWatch": "Roster takibi",
       "teamRequests": "Takım talepleri",
       "resources": "Kaynaklar",
-      "opendata": "OpenData"
+      "opendata": "OpenData",
+      "coverage": "Yayın takibi"
     },
     "dashboard": {
       "title": "Panel",
@@ -3723,7 +3724,8 @@
         "settings": "Yapılandırma",
         "rosterWatch": "Roster takibi",
         "teamRequests": "Takım talepleri",
-        "resources": "Kaynaklar"
+        "resources": "Kaynaklar",
+        "coverage": "Yayın takibi"
       },
       "permissionNames": {
         "admin_access": "Yönetim paneline erişim",
@@ -3775,7 +3777,9 @@
         "team_requests_view": "Takım taleplerini görüntüle",
         "team_requests_manage": "Takımlara gönderilen bilgi taleplerini hazırla ve takip et",
         "resources_view": "Kaynakları görüntüle",
-        "resources_manage": "Kaynakları yönet"
+        "resources_manage": "Kaynakları yönet",
+        "coverage_view": "Takip edilen turnuvaları görüntüleme",
+        "coverage_manage": "Takip edilen turnuvaları yönetme"
       },
       "create": {
         "button": "Yeni rol",
@@ -6532,6 +6536,134 @@
         "help": "Yardım"
       },
       "keepHint": "Çevrilmemesi için bir adı süslü parantez içine alın, örneğin {example}. Her zaman korunanlar: {names}."
+    },
+    "coverage": {
+      "title": "Yayın takibi",
+      "subtitle": "Open Coverage ile diğer sitelerin turnuvalarını takip edin ve verileri inceledikten sonra içe aktarın.",
+      "originHint": "Turnuva sitesinin bir yöneticisi GC Stats sitesini bu adresle onaylamalı: {origin}",
+      "cancel": "İptal",
+      "sites": {
+        "title": "Turnuva siteleri",
+        "add": "Site ekle",
+        "submit": "Ekle",
+        "empty": "Henüz turnuva sitesi yok.",
+        "name": "Ad",
+        "origin": "Adres",
+        "originHint": "Sitenin yol içermeyen kök adresi, örneğin https://example.org",
+        "license": "Veri lisansı",
+        "enabled": "Etkin",
+        "remove": "Kaldır",
+        "removeTitle": "{name} kaldırılsın mı?",
+        "removeDescription": "Takip edilen turnuvaları ve eşleştirmeleri kaldırılır. İçe aktarılan veriler kalır.",
+        "added": "Site eklendi.",
+        "removed": "Site kaldırıldı.",
+        "enabledToast": "Site etkinleştirildi.",
+        "disabledToast": "Site devre dışı bırakıldı."
+      },
+      "links": {
+        "title": "Takip edilen turnuvalar",
+        "follow": "Turnuva takip et",
+        "submit": "Takip et",
+        "empty": "Henüz takip edilen turnuva yok.",
+        "noSite": "Önce bir turnuva sitesi ekleyip etkinleştirin.",
+        "tournament": "Turnuva",
+        "site": "Site",
+        "local": "GC Stats turnuvası",
+        "synced": "Son okuma",
+        "state": "Durum",
+        "url": "Turnuva sayfasının adresi",
+        "urlHint": "Seçilen sitedeki herkese açık turnuva sayfası.",
+        "followed": "Turnuva takip ediliyor."
+      },
+      "state": {
+        "pending": "İncelenecek değişiklikler",
+        "upToDate": "Güncel",
+        "revoked": "Site tarafından kesildi",
+        "error": "Okuma başarısız",
+        "waiting": "Bekliyor"
+      },
+      "detail": {
+        "refresh": "Yeniden oku",
+        "refreshed": "Veriler yeniden okundu.",
+        "forget": "Takibi bırak",
+        "forgetTitle": "Bu turnuvanın takibi bırakılsın mı?",
+        "forgetDescription": "Bundan sonra olayları yok sayılır. İçe aktarılan veriler kalır.",
+        "forgotten": "Turnuva artık takip edilmiyor.",
+        "license": "Veri lisansı: {license}",
+        "lastApplied": "Son uygulama: {date}",
+        "never": "Hiç uygulanmadı",
+        "noData": "Siteden henüz bir şey okunmadı.",
+        "tournament": "Turnuva",
+        "target": "Hedef",
+        "targetHint": "Verilerin nereye gideceğini seçin. Seçim ilk uygulamadan sonra korunur.",
+        "tournamentExisting": "Mevcut turnuva",
+        "tournamentCreate": "Turnuva oluştur",
+        "chooseTournament": "Turnuva seç",
+        "teams": "Takımlar ({count})",
+        "sourceName": "Sitede",
+        "action": "İşlem",
+        "local": "GC Stats üzerinde",
+        "chooseMode": "Seçin",
+        "mode": {
+          "map": "Mevcut olanı kullan",
+          "create": "Oluştur"
+        },
+        "chooseTeam": "Takım seç",
+        "search": "Ara",
+        "noResults": "Sonuç yok.",
+        "change": "Değiştir",
+        "mapped": "Kayıtlı",
+        "suggested": "Öneri",
+        "createUnmatched": "Eşleşmeyenleri oluştur",
+        "summary": "Uygula",
+        "counts": "Aşamalar: {stages}, maçlar: {matches}, tamamlanan: {completed}, oyunlar: {games}",
+        "corrections": "Organizatörün yaptığı düzeltmeler",
+        "removals": "Sitenin artık listelemediği oyuncular",
+        "importBracket": "Eşleşme ağacını, takvimi ve sonuçları içe aktar",
+        "importBracketHint": "Yalnızca takımları ve turnuva kadrolarını içe aktarmak için işareti kaldırın. Burada oluşturulmuş ağacı olan bir turnuva sitenin ağacını alamaz.",
+        "removeMissing": "Bu oyuncuları turnuva kadrolarından çıkar",
+        "removeMissingHint": "Yalnızca bu turnuvanın kadrosu değişir, takımların kadro geçmişi asla değişmez.",
+        "apply": "Uygula",
+        "confirmTitle": "Bu veriler uygulansın mı?",
+        "confirmDescription": "Sitenin verileri, içe aktarılan maçlardaki elle yapılan değişiklikler dahil önceki içe aktarımın yerini alır.",
+        "applied": "Veriler uygulandı.",
+        "playersHint": "Oyuncular burada seçilmez. Bir harita alındığında her biri Riot PUUID değerini taşıyan profile bağlanır veya sitedeki adıyla oluşturulur, ardından turnuva kadrosuna eklenir."
+      },
+      "correction": {
+        "score_error": "Skor hatası",
+        "ruling": "Hakem kararı",
+        "forfeit": "Hükmen",
+        "disqualification": "Diskalifiye",
+        "games_error": "Oyun verisi hatası",
+        "reset": "Sonuç kaldırıldı",
+        "other": "Diğer"
+      },
+      "error": {
+        "notConfigured": "Yayın takibi yapılandırılmadı: imzalama anahtarını ayarlayın ve siteyi https ile sunun.",
+        "invalidOrigin": "https://example.org gibi bir https kök adresi girin",
+        "duplicate": "Bu kayıt zaten kullanılıyor.",
+        "unreachable": "Siteye ulaşılamadı veya yanıtı geçersiz.",
+        "notASite": "Bu adres bir turnuva sitesini tanımlamıyor.",
+        "notFound": "Bulunamadı.",
+        "siteDisabled": "Bu site devre dışı.",
+        "platform_not_approved": "Site henüz GC Stats sitesini onaylamadı.",
+        "link_revoked": "Site bu bağlantıyı kesti.",
+        "tournament_not_found": "Sitede bu adreste herkese açık turnuva yok.",
+        "link_not_found": "Site artık bu bağlantıyı tanımıyor.",
+        "invalid_signature": "Site imzayı reddetti.",
+        "rate_limited": "Siteye çok fazla istek gönderildi, sonra tekrar deneyin.",
+        "maintenance": "Site bakımda, sonra tekrar deneyin.",
+        "wrongGame": "Yalnızca VALORANT turnuvaları takip edilebilir.",
+        "failed": "İstek başarısız oldu.",
+        "required": "Bu alan zorunludur.",
+        "invalid": "Bu değer geçerli değil.",
+        "tooLong": "Bu değer çok uzun.",
+        "forbidden": "Bunu oluşturma izniniz yok.",
+        "revoked": "Bu bağlantı kesik.",
+        "outdated": "Sayfa yüklendikten sonra veriler değişti. Yenileyip tekrar kontrol edin.",
+        "tournamentHasBracket": "Bu turnuvanın GC Stats üzerinde oluşturulmuş bir eşleşme ağacı var. Ağaç aktarımının işaretini kaldırın veya başka turnuva seçin.",
+        "invalidBracket": "Sitenin gönderdiği eşleşme ağacı tutarlı değil."
+      }
     }
   },
   "dashboard": {

@@ -28,6 +28,7 @@ import { pruneWebhookLogs } from "./jobs/prune-webhook-logs";
 import { dispatchDiscordBot } from "./jobs/dispatch-discord-bot";
 import { refreshEsportsAccounts } from "./jobs/refresh-esports-accounts";
 import { autoFetchMaps } from "./jobs/auto-fetch-maps";
+import { syncOpenCoverage } from "./jobs/sync-open-coverage";
 import { rebuildExplorerFacts, refreshExplorerFacts } from "./jobs/refresh-explorer-facts";
 import { isNoopSummary } from "./for-each-game";
 import { sendVisitCounts } from "./jobs/send-visit-counts";
@@ -55,6 +56,7 @@ export const jobs: ScheduledJob[] = [
   { name: "dispatch-discord-bot", cron: "* * * * *", run: dispatchDiscordBot },
   { name: "refresh-esports-accounts", cron: "0 0 * * *", run: refreshEsportsAccounts },
   { name: "auto-fetch-maps", cron: "* * * * *", run: autoFetchMaps },
+  { name: "sync-open-coverage", cron: "* * * * *", run: syncOpenCoverage },
   { name: "refresh-explorer-facts", cron: "*/15 * * * *", run: refreshExplorerFacts },
   { name: "rebuild-explorer-facts", cron: "0 0 * * *", run: rebuildExplorerFacts },
 ];

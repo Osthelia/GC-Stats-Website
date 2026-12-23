@@ -848,6 +848,13 @@
       "when": 1797992174835,
       "tag": "0120_data_explorer_roster_points",
       "breakpoints": true
+    },
+    {
+      "idx": 121,
+      "version": "7",
+      "when": 1798001200068,
+      "tag": "0121_open_coverage",
+      "breakpoints": true
     }
   ]
 }

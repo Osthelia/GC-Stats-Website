@@ -2155,7 +2155,8 @@
       "rosterWatch": "Roster watch",
       "teamRequests": "Mga request sa team",
       "resources": "Mga Resource",
-      "opendata": "OpenData"
+      "opendata": "OpenData",
+      "coverage": "Coverage"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -3727,7 +3728,8 @@
         "settings": "Configuration",
         "rosterWatch": "Roster watch",
         "teamRequests": "Mga request sa team",
-        "resources": "Mga Resource"
+        "resources": "Mga Resource",
+        "coverage": "Coverage"
       },
       "permissionNames": {
         "admin_access": "I-access ang admin panel",
@@ -3779,7 +3781,9 @@
         "team_requests_view": "Tingnan ang mga request sa team",
         "team_requests_manage": "Ihanda at subaybayan ang mga request ng impormasyon na ipinapadala sa mga team",
         "resources_view": "Tingnan ang mga resource",
-        "resources_manage": "Pamahalaan ang mga resource"
+        "resources_manage": "Pamahalaan ang mga resource",
+        "coverage_view": "Tingnan ang mga sinusundang torneo",
+        "coverage_manage": "Pamahalaan ang mga sinusundang torneo"
       },
       "create": {
         "button": "Bagong tungkulin",
@@ -6536,6 +6540,134 @@
         "help": "Tulong"
       },
       "keepHint": "Ilagay ang pangalan sa loob ng braces para hindi isalin, halimbawa {example}. Laging pinananatili: {names}."
+    },
+    "coverage": {
+      "title": "Coverage",
+      "subtitle": "Sundan ang mga torneo ng ibang site gamit ang Open Coverage at i-import ang data matapos suriin.",
+      "originHint": "Dapat aprubahan ng administrator ng site ng torneo ang GC Stats gamit ang address na ito: {origin}",
+      "cancel": "Kanselahin",
+      "sites": {
+        "title": "Mga site ng torneo",
+        "add": "Magdagdag ng site",
+        "submit": "Idagdag",
+        "empty": "Wala pang site ng torneo.",
+        "name": "Pangalan",
+        "origin": "Address",
+        "originHint": "Origin ng site na walang path, halimbawa https://example.org",
+        "license": "Lisensya ng data",
+        "enabled": "Aktibo",
+        "remove": "Alisin",
+        "removeTitle": "Alisin ang {name}?",
+        "removeDescription": "Aalisin ang mga sinusundang torneo at pagtutugma nito. Mananatili ang na-import na data.",
+        "added": "Naidagdag ang site.",
+        "removed": "Naalis ang site.",
+        "enabledToast": "Na-enable ang site.",
+        "disabledToast": "Na-disable ang site."
+      },
+      "links": {
+        "title": "Mga sinusundang torneo",
+        "follow": "Sundan ang torneo",
+        "submit": "Sundan",
+        "empty": "Wala pang sinusundang torneo.",
+        "noSite": "Magdagdag at mag-enable muna ng site ng torneo.",
+        "tournament": "Torneo",
+        "site": "Site",
+        "local": "Torneo sa GC Stats",
+        "synced": "Huling basa",
+        "state": "Kalagayan",
+        "url": "Address ng pahina ng torneo",
+        "urlHint": "Pampublikong pahina ng torneo sa napiling site.",
+        "followed": "Sinusundan na ang torneo."
+      },
+      "state": {
+        "pending": "May babaguhing susuriin",
+        "upToDate": "Napapanahon",
+        "revoked": "Pinutol ng site",
+        "error": "Nabigo ang pagbasa",
+        "waiting": "Naghihintay"
+      },
+      "detail": {
+        "refresh": "Basahin muli",
+        "refreshed": "Nabasa muli ang data.",
+        "forget": "Ihinto ang pagsunod",
+        "forgetTitle": "Ihinto ang pagsunod sa torneong ito?",
+        "forgetDescription": "Babalewalain na ang mga event nito. Mananatili ang na-import na data.",
+        "forgotten": "Hindi na sinusundan ang torneo.",
+        "license": "Lisensya ng data: {license}",
+        "lastApplied": "Huling inilapat: {date}",
+        "never": "Hindi pa nailapat",
+        "noData": "Wala pang nababasa mula sa site.",
+        "tournament": "Torneo",
+        "target": "Patutunguhan",
+        "targetHint": "Piliin kung saan mapupunta ang data. Mananatili ang pinili matapos ang unang paglalapat.",
+        "tournamentExisting": "Umiiral na torneo",
+        "tournamentCreate": "Gumawa ng torneo",
+        "chooseTournament": "Pumili ng torneo",
+        "teams": "Mga koponan ({count})",
+        "sourceName": "Sa site",
+        "action": "Aksyon",
+        "local": "Sa GC Stats",
+        "chooseMode": "Pumili",
+        "mode": {
+          "map": "Gamitin ang umiiral",
+          "create": "Gumawa"
+        },
+        "chooseTeam": "Pumili ng koponan",
+        "search": "Maghanap",
+        "noResults": "Walang resulta.",
+        "change": "Baguhin",
+        "mapped": "Naka-save",
+        "suggested": "Mungkahi",
+        "createUnmatched": "Gawin ang mga walang katugma",
+        "summary": "Ilapat",
+        "counts": "Mga stage: {stages}, laban: {matches}, tapos: {completed}, laro: {games}",
+        "corrections": "Mga pagwawasto ng organizer",
+        "removals": "Mga manlalarong hindi na nakalista sa site",
+        "importBracket": "I-import ang bracket, iskedyul at resulta",
+        "importBracketHint": "Alisin ang check para mga koponan at roster ng torneo lang ang i-import. Ang torneong may bracket na ginawa rito ay hindi makatatanggap ng bracket ng site.",
+        "removeMissing": "Alisin ang mga manlalarong ito sa mga roster ng torneo",
+        "removeMissingHint": "Roster lang ng torneong ito ang nagbabago, hindi kailanman ang kasaysayan ng roster ng koponan.",
+        "apply": "Ilapat",
+        "confirmTitle": "Ilapat ang data na ito?",
+        "confirmDescription": "Papalitan ng data ng site ang naunang na-import, kasama ang mga manu-manong pagbabago sa na-import na laban.",
+        "applied": "Nailapat ang data.",
+        "playersHint": "Hindi pinipili rito ang mga manlalaro. Kapag kinuha ang mapa, iuugnay ang bawat isa sa profile na may Riot PUUID niya, o gagawin gamit ang pangalan niya sa site, saka idadagdag sa roster ng torneo."
+      },
+      "correction": {
+        "score_error": "Mali sa iskor",
+        "ruling": "Desisyon ng referee",
+        "forfeit": "Forfeit",
+        "disqualification": "Diskwalipikasyon",
+        "games_error": "Mali sa data ng laro",
+        "reset": "Inalis ang resulta",
+        "other": "Iba pa"
+      },
+      "error": {
+        "notConfigured": "Hindi naka-configure ang coverage: itakda ang signing key at ihatid ang site gamit ang https.",
+        "invalidOrigin": "Maglagay ng https origin, gaya ng https://example.org",
+        "duplicate": "Ginagamit na ang entry na ito.",
+        "unreachable": "Hindi maabot ang site o hindi wasto ang sagot nito.",
+        "notASite": "Hindi naglalarawan ng site ng torneo ang address na ito.",
+        "notFound": "Hindi nahanap.",
+        "siteDisabled": "Naka-disable ang site na ito.",
+        "platform_not_approved": "Hindi pa inaaprubahan ng site ang GC Stats.",
+        "link_revoked": "Pinutol ng site ang link na ito.",
+        "tournament_not_found": "Walang pampublikong torneo ang site sa address na ito.",
+        "link_not_found": "Hindi na kilala ng site ang link na ito.",
+        "invalid_signature": "Tinanggihan ng site ang lagda.",
+        "rate_limited": "Sobrang daming tawag sa site, subukan muli mamaya.",
+        "maintenance": "May maintenance ang site, subukan muli mamaya.",
+        "wrongGame": "Mga torneo lang ng VALORANT ang masusundan.",
+        "failed": "Nabigo ang kahilingan.",
+        "required": "Kinakailangan ang field na ito.",
+        "invalid": "Hindi wasto ang halagang ito.",
+        "tooLong": "Masyadong mahaba ang halagang ito.",
+        "forbidden": "Wala kang pahintulot na gawin ito.",
+        "revoked": "Putol ang link na ito.",
+        "outdated": "Nagbago ang data mula nang i-load ang pahina. I-reload at suriin muli.",
+        "tournamentHasBracket": "May bracket na ang torneong ito na ginawa sa GC Stats. Alisin ang check sa pag-import ng bracket o pumili ng ibang torneo.",
+        "invalidBracket": "Hindi magkakatugma ang bracket na ipinadala ng site."
+      }
     }
   },
   "dashboard": {

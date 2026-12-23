@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isLegacyEntityPath, withGame } from "./game-href";
+import { ADMIN_GAME_ITEMS } from "@/lib/admin-nav-items";
 
 describe("isLegacyEntityPath", () => {
   it.each([
@@ -42,6 +43,10 @@ describe("isLegacyEntityPath", () => {
 });
 
 describe("withGame", () => {
+  it.each(ADMIN_GAME_ITEMS.map((item) => item.href))("puts the game in the admin section %s", (href) => {
+    expect(withGame(href, "valorant")).toBe(href.replace("/admin/", "/admin/valorant/"));
+  });
+
   it.each([
     ["/forum", "/lol/forum"],
     ["/forum?tab=latest", "/lol/forum?tab=latest"],

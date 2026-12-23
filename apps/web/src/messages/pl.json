@@ -2154,7 +2154,8 @@
       "rosterWatch": "Obserwacja rosterów",
       "teamRequests": "Prośby do zespołów",
       "resources": "Zasoby",
-      "opendata": "OpenData"
+      "opendata": "OpenData",
+      "coverage": "Relacje"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -3726,7 +3727,8 @@
         "settings": "Konfiguracja",
         "rosterWatch": "Obserwacja rosterów",
         "teamRequests": "Prośby do zespołów",
-        "resources": "Zasoby"
+        "resources": "Zasoby",
+        "coverage": "Relacje"
       },
       "permissionNames": {
         "admin_access": "Dostęp do panelu admina",
@@ -3778,7 +3780,9 @@
         "team_requests_view": "Wyświetlanie próśb do zespołów",
         "team_requests_manage": "Przygotowywanie i śledzenie próśb o informacje wysyłanych do zespołów",
         "resources_view": "Przeglądanie zasobów",
-        "resources_manage": "Zarządzanie zasobami"
+        "resources_manage": "Zarządzanie zasobami",
+        "coverage_view": "Przeglądanie śledzonych turniejów",
+        "coverage_manage": "Zarządzanie śledzonymi turniejami"
       },
       "create": {
         "button": "Nowa rola",
@@ -6535,6 +6539,134 @@
         "help": "Pomoc"
       },
       "keepHint": "Umieść nazwę w nawiasach klamrowych, aby nie była tłumaczona, na przykład {example}. Zawsze zachowywane: {names}."
+    },
+    "coverage": {
+      "title": "Relacje",
+      "subtitle": "Śledź turnieje z innych stron przez Open Coverage i importuj ich dane po sprawdzeniu.",
+      "originHint": "Administrator strony turniejowej musi zatwierdzić GC Stats z tym adresem: {origin}",
+      "cancel": "Anuluj",
+      "sites": {
+        "title": "Strony turniejowe",
+        "add": "Dodaj stronę",
+        "submit": "Dodaj",
+        "empty": "Brak stron turniejowych.",
+        "name": "Nazwa",
+        "origin": "Adres",
+        "originHint": "Origin strony bez ścieżki, na przykład https://example.org",
+        "license": "Licencja danych",
+        "enabled": "Aktywna",
+        "remove": "Usuń",
+        "removeTitle": "Usunąć {name}?",
+        "removeDescription": "Śledzone turnieje i powiązania zostaną usunięte. Zaimportowane dane pozostaną.",
+        "added": "Dodano stronę.",
+        "removed": "Usunięto stronę.",
+        "enabledToast": "Włączono stronę.",
+        "disabledToast": "Wyłączono stronę."
+      },
+      "links": {
+        "title": "Śledzone turnieje",
+        "follow": "Śledź turniej",
+        "submit": "Śledź",
+        "empty": "Brak śledzonych turniejów.",
+        "noSite": "Najpierw dodaj i włącz stronę turniejową.",
+        "tournament": "Turniej",
+        "site": "Strona",
+        "local": "Turniej w GC Stats",
+        "synced": "Ostatni odczyt",
+        "state": "Stan",
+        "url": "Adres strony turnieju",
+        "urlHint": "Publiczna strona turnieju w wybranym serwisie.",
+        "followed": "Turniej jest śledzony."
+      },
+      "state": {
+        "pending": "Zmiany do sprawdzenia",
+        "upToDate": "Aktualne",
+        "revoked": "Odłączone przez stronę",
+        "error": "Błąd odczytu",
+        "waiting": "Oczekuje"
+      },
+      "detail": {
+        "refresh": "Odczytaj ponownie",
+        "refreshed": "Dane odczytane ponownie.",
+        "forget": "Przestań śledzić",
+        "forgetTitle": "Przestać śledzić ten turniej?",
+        "forgetDescription": "Jego zdarzenia będą odtąd ignorowane. Zaimportowane dane pozostaną.",
+        "forgotten": "Turniej nie jest już śledzony.",
+        "license": "Licencja danych: {license}",
+        "lastApplied": "Ostatnio zastosowano: {date}",
+        "never": "Nigdy nie zastosowano",
+        "noData": "Nic jeszcze nie odczytano ze strony.",
+        "tournament": "Turniej",
+        "target": "Cel",
+        "targetHint": "Wybierz, gdzie trafią dane. Wybór zostaje po pierwszym zastosowaniu.",
+        "tournamentExisting": "Istniejący turniej",
+        "tournamentCreate": "Utwórz turniej",
+        "chooseTournament": "Wybierz turniej",
+        "teams": "Drużyny ({count})",
+        "sourceName": "Na stronie",
+        "action": "Akcja",
+        "local": "W GC Stats",
+        "chooseMode": "Wybierz",
+        "mode": {
+          "map": "Użyj istniejącego",
+          "create": "Utwórz"
+        },
+        "chooseTeam": "Wybierz drużynę",
+        "search": "Szukaj",
+        "noResults": "Brak wyników.",
+        "change": "Zmień",
+        "mapped": "Zapisane",
+        "suggested": "Sugestia",
+        "createUnmatched": "Utwórz niedopasowane",
+        "summary": "Zastosuj",
+        "counts": "Etapy: {stages}, mecze: {matches}, zakończone: {completed}, gry: {games}",
+        "corrections": "Korekty organizatora",
+        "removals": "Gracze, których strona już nie wymienia",
+        "importBracket": "Importuj drabinkę, terminarz i wyniki",
+        "importBracketHint": "Odznacz, aby zaimportować tylko drużyny i ich składy turniejowe. Turniej z drabinką utworzoną tutaj nie może przyjąć drabinki ze strony.",
+        "removeMissing": "Usuń tych graczy ze składów turniejowych",
+        "removeMissingHint": "Zmienia się tylko skład tego turnieju, nigdy historia składów drużyn.",
+        "apply": "Zastosuj",
+        "confirmTitle": "Zastosować te dane?",
+        "confirmDescription": "Dane ze strony zastąpią to, co zaimportowano wcześniej, także ręczne zmiany w zaimportowanych meczach.",
+        "applied": "Dane zastosowane.",
+        "playersHint": "Graczy nie wybiera się tutaj. Po pobraniu mapy każdy jest łączony z profilem o jego PUUID Riot albo tworzony z nazwą ze strony, a potem dodawany do składu turniejowego."
+      },
+      "correction": {
+        "score_error": "Błąd wyniku",
+        "ruling": "Decyzja sędziego",
+        "forfeit": "Walkower",
+        "disqualification": "Dyskwalifikacja",
+        "games_error": "Błąd danych gier",
+        "reset": "Wynik usunięty",
+        "other": "Inne"
+      },
+      "error": {
+        "notConfigured": "Relacje nie są skonfigurowane: ustaw klucz podpisu i udostępnij stronę przez https.",
+        "invalidOrigin": "Podaj origin https, na przykład https://example.org",
+        "duplicate": "Ta pozycja jest już użyta.",
+        "unreachable": "Nie można połączyć się ze stroną lub jej odpowiedź jest nieprawidłowa.",
+        "notASite": "Ten adres nie opisuje strony turniejowej.",
+        "notFound": "Nie znaleziono.",
+        "siteDisabled": "Ta strona jest wyłączona.",
+        "platform_not_approved": "Strona nie zatwierdziła jeszcze GC Stats.",
+        "link_revoked": "Strona odłączyła to połączenie.",
+        "tournament_not_found": "Strona nie ma publicznego turnieju pod tym adresem.",
+        "link_not_found": "Strona nie zna już tego połączenia.",
+        "invalid_signature": "Strona odrzuciła podpis.",
+        "rate_limited": "Zbyt wiele zapytań do strony, spróbuj później.",
+        "maintenance": "Strona jest w konserwacji, spróbuj później.",
+        "wrongGame": "Można śledzić tylko turnieje VALORANT.",
+        "failed": "Żądanie nie powiodło się.",
+        "required": "To pole jest wymagane.",
+        "invalid": "Ta wartość jest nieprawidłowa.",
+        "tooLong": "Ta wartość jest za długa.",
+        "forbidden": "Nie masz uprawnień do utworzenia tego.",
+        "revoked": "To połączenie jest odłączone.",
+        "outdated": "Dane zmieniły się od załadowania strony. Odśwież ją i sprawdź ponownie.",
+        "tournamentHasBracket": "Ten turniej ma już drabinkę utworzoną w GC Stats. Odznacz import drabinki lub wybierz inny turniej.",
+        "invalidBracket": "Drabinka wysłana przez stronę jest niespójna."
+      }
     }
   },
   "dashboard": {

@@ -2143,7 +2143,8 @@
       "rosterWatch": "로스터 감시",
       "teamRequests": "팀 요청",
       "resources": "자료",
-      "opendata": "OpenData"
+      "opendata": "OpenData",
+      "coverage": "커버리지"
     },
     "dashboard": {
       "title": "대시보드",
@@ -3715,7 +3716,8 @@
         "settings": "설정",
         "rosterWatch": "로스터 감시",
         "teamRequests": "팀 요청",
-        "resources": "자료"
+        "resources": "자료",
+        "coverage": "커버리지"
       },
       "permissionNames": {
         "admin_access": "관리자 패널 접근",
@@ -3767,7 +3769,9 @@
         "team_requests_view": "팀 요청 보기",
         "team_requests_manage": "팀에 보내는 정보 요청을 준비하고 추적",
         "resources_view": "자료 보기",
-        "resources_manage": "자료 관리"
+        "resources_manage": "자료 관리",
+        "coverage_view": "팔로우한 대회 보기",
+        "coverage_manage": "팔로우한 대회 관리"
       },
       "create": {
         "button": "새 역할",
@@ -6524,6 +6528,134 @@
         "help": "도움말"
       },
       "keepHint": "번역하지 않을 이름은 중괄호로 감싸세요. 예: {example}. 항상 유지되는 이름: {names}."
+    },
+    "coverage": {
+      "title": "커버리지",
+      "subtitle": "Open Coverage로 다른 사이트의 대회를 팔로우하고 검토 후 데이터를 가져옵니다.",
+      "originHint": "대회 사이트 관리자가 이 주소로 GC Stats를 승인해야 합니다: {origin}",
+      "cancel": "취소",
+      "sites": {
+        "title": "대회 사이트",
+        "add": "사이트 추가",
+        "submit": "추가",
+        "empty": "아직 대회 사이트가 없습니다.",
+        "name": "이름",
+        "origin": "주소",
+        "originHint": "경로를 제외한 사이트 오리진, 예: https://example.org",
+        "license": "데이터 라이선스",
+        "enabled": "사용",
+        "remove": "삭제",
+        "removeTitle": "{name}을(를) 삭제할까요?",
+        "removeDescription": "팔로우한 대회와 연결 정보가 삭제됩니다. 가져온 데이터는 유지됩니다.",
+        "added": "사이트를 추가했습니다.",
+        "removed": "사이트를 삭제했습니다.",
+        "enabledToast": "사이트를 사용 설정했습니다.",
+        "disabledToast": "사이트를 사용 중지했습니다."
+      },
+      "links": {
+        "title": "팔로우한 대회",
+        "follow": "대회 팔로우",
+        "submit": "팔로우",
+        "empty": "아직 팔로우한 대회가 없습니다.",
+        "noSite": "먼저 대회 사이트를 추가하고 사용 설정하세요.",
+        "tournament": "대회",
+        "site": "사이트",
+        "local": "GC Stats 대회",
+        "synced": "마지막 읽기",
+        "state": "상태",
+        "url": "대회 페이지 주소",
+        "urlHint": "선택한 사이트의 대회 공개 페이지입니다.",
+        "followed": "대회를 팔로우했습니다."
+      },
+      "state": {
+        "pending": "검토할 변경 사항",
+        "upToDate": "최신 상태",
+        "revoked": "사이트에서 연결 해제",
+        "error": "읽기 실패",
+        "waiting": "대기 중"
+      },
+      "detail": {
+        "refresh": "다시 읽기",
+        "refreshed": "데이터를 다시 읽었습니다.",
+        "forget": "팔로우 중지",
+        "forgetTitle": "이 대회의 팔로우를 중지할까요?",
+        "forgetDescription": "이제부터 이 대회의 이벤트는 무시됩니다. 가져온 데이터는 유지됩니다.",
+        "forgotten": "대회 팔로우를 중지했습니다.",
+        "license": "데이터 라이선스: {license}",
+        "lastApplied": "마지막 적용: {date}",
+        "never": "적용한 적 없음",
+        "noData": "아직 사이트에서 읽은 내용이 없습니다.",
+        "tournament": "대회",
+        "target": "대상",
+        "targetHint": "데이터를 넣을 곳을 선택하세요. 첫 적용 후에는 고정됩니다.",
+        "tournamentExisting": "기존 대회",
+        "tournamentCreate": "대회 만들기",
+        "chooseTournament": "대회 선택",
+        "teams": "팀 ({count})",
+        "sourceName": "사이트",
+        "action": "작업",
+        "local": "GC Stats",
+        "chooseMode": "선택",
+        "mode": {
+          "map": "기존 항목 사용",
+          "create": "만들기"
+        },
+        "chooseTeam": "팀 선택",
+        "search": "검색",
+        "noResults": "결과가 없습니다.",
+        "change": "변경",
+        "mapped": "저장됨",
+        "suggested": "추천",
+        "createUnmatched": "연결되지 않은 항목 만들기",
+        "summary": "적용",
+        "counts": "스테이지: {stages}, 경기: {matches}, 종료: {completed}, 게임: {games}",
+        "corrections": "주최 측 정정 사항",
+        "removals": "사이트 목록에서 빠진 선수",
+        "importBracket": "대진표, 일정, 결과 가져오기",
+        "importBracketHint": "팀과 대회 로스터만 가져오려면 선택을 해제하세요. 여기에서 만든 대진표가 있는 대회에는 사이트의 대진표를 넣을 수 없습니다.",
+        "removeMissing": "이 선수들을 대회 로스터에서 제거",
+        "removeMissingHint": "이 대회의 로스터만 바뀌며 팀 로스터 이력은 바뀌지 않습니다.",
+        "apply": "적용",
+        "confirmTitle": "이 데이터를 적용할까요?",
+        "confirmDescription": "사이트 데이터가 이전에 가져온 내용을 대체하며, 가져온 경기에 직접 수정한 내용도 포함됩니다.",
+        "applied": "데이터를 적용했습니다.",
+        "playersHint": "선수는 여기에서 선택하지 않습니다. 맵을 가져올 때 각 선수는 해당 Riot PUUID 프로필에 연결되거나 사이트의 이름으로 생성된 뒤 대회 로스터에 추가됩니다."
+      },
+      "correction": {
+        "score_error": "점수 오류",
+        "ruling": "심판 판정",
+        "forfeit": "몰수",
+        "disqualification": "실격",
+        "games_error": "게임 데이터 오류",
+        "reset": "결과 삭제",
+        "other": "기타"
+      },
+      "error": {
+        "notConfigured": "커버리지가 설정되지 않았습니다. 서명 키를 설정하고 https로 사이트를 제공하세요.",
+        "invalidOrigin": "https://example.org 같은 https 오리진을 입력하세요",
+        "duplicate": "이미 사용 중인 항목입니다.",
+        "unreachable": "사이트에 연결할 수 없거나 응답이 올바르지 않습니다.",
+        "notASite": "이 주소는 대회 사이트가 아닙니다.",
+        "notFound": "찾을 수 없습니다.",
+        "siteDisabled": "이 사이트는 사용 중지되었습니다.",
+        "platform_not_approved": "사이트가 아직 GC Stats를 승인하지 않았습니다.",
+        "link_revoked": "사이트에서 이 연결을 해제했습니다.",
+        "tournament_not_found": "이 주소에 공개된 대회가 없습니다.",
+        "link_not_found": "사이트가 더 이상 이 연결을 알지 못합니다.",
+        "invalid_signature": "사이트가 서명을 거부했습니다.",
+        "rate_limited": "사이트 호출이 너무 많습니다. 나중에 다시 시도하세요.",
+        "maintenance": "사이트가 점검 중입니다. 나중에 다시 시도하세요.",
+        "wrongGame": "VALORANT 대회만 팔로우할 수 있습니다.",
+        "failed": "요청에 실패했습니다.",
+        "required": "필수 항목입니다.",
+        "invalid": "올바르지 않은 값입니다.",
+        "tooLong": "값이 너무 깁니다.",
+        "forbidden": "이 항목을 만들 권한이 없습니다.",
+        "revoked": "이 연결은 해제되었습니다.",
+        "outdated": "페이지를 연 뒤 데이터가 바뀌었습니다. 새로고침하고 다시 확인하세요.",
+        "tournamentHasBracket": "이 대회에는 GC Stats에서 만든 대진표가 있습니다. 대진표 가져오기를 해제하거나 다른 대회를 선택하세요.",
+        "invalidBracket": "사이트가 보낸 대진표가 일관되지 않습니다."
+      }
     }
   },
   "dashboard": {

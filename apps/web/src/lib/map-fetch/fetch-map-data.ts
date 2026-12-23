@@ -24,6 +24,7 @@ import { storeMapData } from "./store-map-data";
 import { decideTeamAColor } from "./team-side";
 import { loadSideSources } from "./team-side-sources";
 import { findSetOfContainer, rememberSetRiotClient } from "./set-riot-client";
+import { linkCoveragePlayers } from "@/lib/open-coverage/identity";
 import { recordSeenEsportsAccounts } from "@/lib/val-esports-accounts";
 import type { FetchMapResult } from "./types";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -84,6 +85,15 @@ export async function fetchMapData(game: GameSlug, mapId: number, options: Fetch
   if (manualMapping.size > 0) {
     const persistResult = await persistPuuidMapping(game, manualMapping, riotClient);
     if (!persistResult.ok) return { ok: false, error: persistResult.error };
+  }
+
+  // A followed tournament names its players, they are linked or created before anyone is asked
+  if (game === "valorant") {
+    try {
+      await linkCoveragePlayers(row.mapId, playerRefs, riotClient);
+    } catch (err) {
+      console.warn("[map-fetch] coverage players of map #%s failed: %s", row.mapId, err instanceof Error ? err.message : String(err));
+    }
   }
 
   const known = await findPersonIdsByPuuids(

@@ -2151,7 +2151,8 @@
       "rosterWatch": "ロスター監視",
       "teamRequests": "チームへのリクエスト",
       "resources": "リソース",
-      "opendata": "OpenData"
+      "opendata": "OpenData",
+      "coverage": "カバレッジ"
     },
     "dashboard": {
       "title": "ダッシュボード",
@@ -3723,7 +3724,8 @@
         "settings": "設定",
         "rosterWatch": "ロスター監視",
         "teamRequests": "チームへのリクエスト",
-        "resources": "リソース"
+        "resources": "リソース",
+        "coverage": "カバレッジ"
       },
       "permissionNames": {
         "admin_access": "管理パネルへのアクセス",
@@ -3775,7 +3777,9 @@
         "team_requests_view": "チームへのリクエストを表示",
         "team_requests_manage": "チームに送る情報リクエストの準備と進行管理",
         "resources_view": "リソースを表示",
-        "resources_manage": "リソースを管理"
+        "resources_manage": "リソースを管理",
+        "coverage_view": "フォロー中の大会を閲覧",
+        "coverage_manage": "フォロー中の大会を管理"
       },
       "create": {
         "button": "新規ロール",
@@ -6532,6 +6536,134 @@
         "help": "ヘルプ"
       },
       "keepHint": "翻訳したくない名前は波括弧で囲んでください（例：{example}）。常に翻訳されない名前：{names}。"
+    },
+    "coverage": {
+      "title": "カバレッジ",
+      "subtitle": "Open Coverage で他サイトの大会をフォローし、確認後にデータを取り込みます。",
+      "originHint": "大会サイトの管理者が次のアドレスで GC Stats を承認する必要があります: {origin}",
+      "cancel": "キャンセル",
+      "sites": {
+        "title": "大会サイト",
+        "add": "サイトを追加",
+        "submit": "追加",
+        "empty": "大会サイトはまだありません。",
+        "name": "名前",
+        "origin": "アドレス",
+        "originHint": "パスを含まないサイトのオリジン（例: https://example.org）",
+        "license": "データライセンス",
+        "enabled": "有効",
+        "remove": "削除",
+        "removeTitle": "{name} を削除しますか？",
+        "removeDescription": "フォロー中の大会と対応付けは削除されます。取り込み済みのデータは残ります。",
+        "added": "サイトを追加しました。",
+        "removed": "サイトを削除しました。",
+        "enabledToast": "サイトを有効にしました。",
+        "disabledToast": "サイトを無効にしました。"
+      },
+      "links": {
+        "title": "フォロー中の大会",
+        "follow": "大会をフォロー",
+        "submit": "フォロー",
+        "empty": "フォロー中の大会はまだありません。",
+        "noSite": "先に大会サイトを追加して有効にしてください。",
+        "tournament": "大会",
+        "site": "サイト",
+        "local": "GC Stats の大会",
+        "synced": "最終読み込み",
+        "state": "状態",
+        "url": "大会ページのアドレス",
+        "urlHint": "選択したサイトの大会の公開ページ。",
+        "followed": "大会をフォローしました。"
+      },
+      "state": {
+        "pending": "確認待ちの変更",
+        "upToDate": "最新",
+        "revoked": "サイト側で切断",
+        "error": "読み込み失敗",
+        "waiting": "待機中"
+      },
+      "detail": {
+        "refresh": "再読み込み",
+        "refreshed": "データを再読み込みしました。",
+        "forget": "フォローをやめる",
+        "forgetTitle": "この大会のフォローをやめますか？",
+        "forgetDescription": "以後この大会のイベントは無視されます。取り込み済みのデータは残ります。",
+        "forgotten": "大会のフォローを解除しました。",
+        "license": "データライセンス: {license}",
+        "lastApplied": "最終適用: {date}",
+        "never": "未適用",
+        "noData": "サイトからまだ何も読み込んでいません。",
+        "tournament": "大会",
+        "target": "取り込み先",
+        "targetHint": "データの取り込み先を選んでください。最初の適用後は固定されます。",
+        "tournamentExisting": "既存の大会",
+        "tournamentCreate": "大会を作成",
+        "chooseTournament": "大会を選択",
+        "teams": "チーム（{count}）",
+        "sourceName": "サイト上",
+        "action": "操作",
+        "local": "GC Stats 上",
+        "chooseMode": "選択",
+        "mode": {
+          "map": "既存を使う",
+          "create": "作成"
+        },
+        "chooseTeam": "チームを選択",
+        "search": "検索",
+        "noResults": "結果がありません。",
+        "change": "変更",
+        "mapped": "保存済み",
+        "suggested": "候補",
+        "createUnmatched": "未対応のものを作成",
+        "summary": "適用",
+        "counts": "ステージ: {stages}、試合: {matches}、終了: {completed}、ゲーム: {games}",
+        "corrections": "主催者による訂正",
+        "removals": "サイトの一覧から外れた選手",
+        "importBracket": "ブラケット、日程、結果を取り込む",
+        "importBracketHint": "チームと大会ロスターのみを取り込む場合はチェックを外してください。ここで作成したブラケットがある大会には、サイトのブラケットを取り込めません。",
+        "removeMissing": "これらの選手を大会ロスターから外す",
+        "removeMissingHint": "変更されるのはこの大会のロスターのみで、チームのロスター履歴は変わりません。",
+        "apply": "適用",
+        "confirmTitle": "このデータを適用しますか？",
+        "confirmDescription": "サイトのデータが以前の取り込み内容を置き換えます。取り込んだ試合への手動変更も含まれます。",
+        "applied": "データを適用しました。",
+        "playersHint": "選手はここでは選びません。マップ取得時に、各選手は Riot PUUID を持つプロフィールに紐付けられるか、サイト上の名前で作成され、大会ロスターに追加されます。"
+      },
+      "correction": {
+        "score_error": "スコアの誤り",
+        "ruling": "審判の裁定",
+        "forfeit": "不戦勝",
+        "disqualification": "失格",
+        "games_error": "ゲームデータの誤り",
+        "reset": "結果の取り消し",
+        "other": "その他"
+      },
+      "error": {
+        "notConfigured": "カバレッジが未設定です。署名鍵を設定し、サイトを https で配信してください。",
+        "invalidOrigin": "https://example.org のような https オリジンを入力してください",
+        "duplicate": "この項目はすでに使われています。",
+        "unreachable": "サイトに接続できないか、応答が不正です。",
+        "notASite": "このアドレスは大会サイトではありません。",
+        "notFound": "見つかりません。",
+        "siteDisabled": "このサイトは無効です。",
+        "platform_not_approved": "サイトはまだ GC Stats を承認していません。",
+        "link_revoked": "サイトがこのリンクを切断しました。",
+        "tournament_not_found": "このアドレスに公開されている大会はありません。",
+        "link_not_found": "サイトはこのリンクを認識していません。",
+        "invalid_signature": "サイトが署名を拒否しました。",
+        "rate_limited": "サイトへの呼び出しが多すぎます。後でもう一度お試しください。",
+        "maintenance": "サイトはメンテナンス中です。後でもう一度お試しください。",
+        "wrongGame": "フォローできるのは VALORANT の大会のみです。",
+        "failed": "リクエストに失敗しました。",
+        "required": "この項目は必須です。",
+        "invalid": "この値は無効です。",
+        "tooLong": "この値は長すぎます。",
+        "forbidden": "これを作成する権限がありません。",
+        "revoked": "このリンクは切断されています。",
+        "outdated": "ページの読み込み後にデータが変わりました。再読み込みして確認してください。",
+        "tournamentHasBracket": "この大会には GC Stats で作成したブラケットがあります。ブラケットの取り込みを外すか、別の大会を選んでください。",
+        "invalidBracket": "サイトから送られたブラケットに矛盾があります。"
+      }
     }
   },
   "dashboard": {

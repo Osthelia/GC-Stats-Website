@@ -37,6 +37,7 @@ import {
   Library,
   DatabaseZap,
   Settings,
+  RadioTower,
 } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -76,6 +77,7 @@ export const ADMIN_GAME_ITEMS: AdminNavItem[] = [
   { href: "/admin/change-requests", labelKey: "changeRequests", icon: FileEdit, exact: false, permission: PERMISSIONS.changeRequestsView },
   { href: "/admin/roster-watch", labelKey: "rosterWatch", icon: Radar, exact: false, permission: PERMISSIONS.rosterWatchView, games: ["valorant"] },
   { href: "/admin/team-requests", labelKey: "teamRequests", icon: Send, exact: false, permission: PERMISSIONS.teamRequestsView, games: ["valorant"] },
+  { href: "/admin/coverage", labelKey: "coverage", icon: RadioTower, exact: false, permission: PERMISSIONS.coverageView, games: ["valorant"] },
 ];
 
 export const ADMIN_NAV_GROUPS: { key: string; labelKey: string; items: AdminNavItem[] }[] = [

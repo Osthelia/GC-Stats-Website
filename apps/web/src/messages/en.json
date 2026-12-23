@@ -2151,7 +2151,8 @@
       "rosterWatch": "Roster watch",
       "teamRequests": "Team requests",
       "resources": "Resources",
-      "opendata": "OpenData"
+      "opendata": "OpenData",
+      "coverage": "Coverage"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -3723,7 +3724,8 @@
         "settings": "Configuration",
         "rosterWatch": "Roster watch",
         "teamRequests": "Team requests",
-        "resources": "Resources"
+        "resources": "Resources",
+        "coverage": "Coverage"
       },
       "permissionNames": {
         "admin_access": "Access the admin panel",
@@ -3775,7 +3777,9 @@
         "team_requests_view": "View team requests",
         "team_requests_manage": "Prepare and track the information requests sent to teams",
         "resources_view": "View resources",
-        "resources_manage": "Manage resources"
+        "resources_manage": "Manage resources",
+        "coverage_view": "View followed tournaments",
+        "coverage_manage": "Manage followed tournaments"
       },
       "create": {
         "button": "New role",
@@ -6532,6 +6536,134 @@
         "help": "Help"
       },
       "keepHint": "Put a name between braces so it is not translated, for example {example}. Always kept: {names}."
+    },
+    "coverage": {
+      "title": "Coverage",
+      "subtitle": "Follow tournaments of other sites with Open Coverage and import their data after review.",
+      "originHint": "An administrator of the tournament site must approve GC Stats with this address: {origin}",
+      "cancel": "Cancel",
+      "sites": {
+        "title": "Tournament sites",
+        "add": "Add a site",
+        "submit": "Add",
+        "empty": "No tournament site yet.",
+        "name": "Name",
+        "origin": "Address",
+        "originHint": "Origin of the site, without any path, for example https://example.org",
+        "license": "Data license",
+        "enabled": "Enabled",
+        "remove": "Remove",
+        "removeTitle": "Remove {name}?",
+        "removeDescription": "Its followed tournaments and matchings are removed. Imported data stays.",
+        "added": "Site added.",
+        "removed": "Site removed.",
+        "enabledToast": "Site enabled.",
+        "disabledToast": "Site disabled."
+      },
+      "links": {
+        "title": "Followed tournaments",
+        "follow": "Follow a tournament",
+        "submit": "Follow",
+        "empty": "No followed tournament yet.",
+        "noSite": "Add and enable a tournament site first.",
+        "tournament": "Tournament",
+        "site": "Site",
+        "local": "GC Stats tournament",
+        "synced": "Last read",
+        "state": "State",
+        "url": "Tournament page address",
+        "urlHint": "Public page of the tournament on the chosen site.",
+        "followed": "Tournament followed."
+      },
+      "state": {
+        "pending": "Changes to review",
+        "upToDate": "Up to date",
+        "revoked": "Cut by the site",
+        "error": "Read failed",
+        "waiting": "Waiting"
+      },
+      "detail": {
+        "refresh": "Read again",
+        "refreshed": "Data read again.",
+        "forget": "Stop following",
+        "forgetTitle": "Stop following this tournament?",
+        "forgetDescription": "Its events are ignored from now on. Imported data stays.",
+        "forgotten": "Tournament no longer followed.",
+        "license": "Data license: {license}",
+        "lastApplied": "Last applied {date}",
+        "never": "Never applied",
+        "noData": "Nothing has been read from the site yet.",
+        "tournament": "Tournament",
+        "target": "Destination",
+        "targetHint": "Choose where the data goes. The choice is kept after the first apply.",
+        "tournamentExisting": "Existing tournament",
+        "tournamentCreate": "Create a tournament",
+        "chooseTournament": "Choose a tournament",
+        "teams": "Teams ({count})",
+        "sourceName": "On the site",
+        "action": "Action",
+        "local": "On GC Stats",
+        "chooseMode": "Choose",
+        "mode": {
+          "map": "Use existing",
+          "create": "Create"
+        },
+        "chooseTeam": "Choose a team",
+        "search": "Search",
+        "noResults": "No result.",
+        "change": "Change",
+        "mapped": "Saved",
+        "suggested": "Suggested",
+        "createUnmatched": "Create the unmatched ones",
+        "summary": "Apply",
+        "counts": "Stages: {stages}, matches: {matches}, completed: {completed}, games: {games}",
+        "corrections": "Corrections made by the organizer",
+        "removals": "Players no longer listed by the site",
+        "importBracket": "Import the bracket, schedule and results",
+        "importBracketHint": "Untick to import only the teams and their tournament rosters. A tournament with a bracket built here cannot receive the one of the site.",
+        "removeMissing": "Remove these players from the tournament rosters",
+        "removeMissingHint": "Only the roster of this tournament changes, never the team roster history.",
+        "apply": "Apply",
+        "confirmTitle": "Apply this data?",
+        "confirmDescription": "The data of the site replaces what was imported before, including manual changes on the imported matches.",
+        "applied": "Data applied.",
+        "playersHint": "Players are not chosen here. When a map is fetched, each one is linked to the profile holding their Riot PUUID, or created with their name on the site, then added to the tournament roster."
+      },
+      "correction": {
+        "score_error": "Score error",
+        "ruling": "Referee decision",
+        "forfeit": "Forfeit",
+        "disqualification": "Disqualification",
+        "games_error": "Game data error",
+        "reset": "Result removed",
+        "other": "Other"
+      },
+      "error": {
+        "notConfigured": "Coverage is not configured: set the signing key and serve the site over https.",
+        "invalidOrigin": "Enter an https origin, such as https://example.org",
+        "duplicate": "This entry is already used.",
+        "unreachable": "The site could not be reached or its answer is not valid.",
+        "notASite": "This address does not describe a tournament site.",
+        "notFound": "Not found.",
+        "siteDisabled": "This site is disabled.",
+        "platform_not_approved": "The site has not approved GC Stats yet.",
+        "link_revoked": "The site cut this link.",
+        "tournament_not_found": "The site has no public tournament at this address.",
+        "link_not_found": "The site does not know this link anymore.",
+        "invalid_signature": "The site refused the signature.",
+        "rate_limited": "Too many calls to the site, try again later.",
+        "maintenance": "The site is under maintenance, try again later.",
+        "wrongGame": "Only VALORANT tournaments can be followed.",
+        "failed": "The request failed.",
+        "required": "This field is required.",
+        "invalid": "This value is not valid.",
+        "tooLong": "This value is too long.",
+        "forbidden": "You do not have the permission to create this.",
+        "revoked": "This link is cut.",
+        "outdated": "The data changed since this page was loaded. Reload it and check again.",
+        "tournamentHasBracket": "This tournament already has a bracket built on GC Stats. Untick the bracket import or choose another tournament.",
+        "invalidBracket": "The bracket sent by the site is not consistent."
+      }
     }
   },
   "dashboard": {

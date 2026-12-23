@@ -2143,7 +2143,8 @@
       "rosterWatch": "名單監控",
       "teamRequests": "戰隊請求",
       "resources": "資源",
-      "opendata": "OpenData"
+      "opendata": "OpenData",
+      "coverage": "賽事覆蓋"
     },
     "dashboard": {
       "title": "控制台",
@@ -3715,7 +3716,8 @@
         "settings": "設定",
         "rosterWatch": "名單監控",
         "teamRequests": "戰隊請求",
-        "resources": "資源"
+        "resources": "資源",
+        "coverage": "賽事覆蓋"
       },
       "permissionNames": {
         "admin_access": "訪問管理面板",
@@ -3767,7 +3769,9 @@
         "team_requests_view": "查看戰隊請求",
         "team_requests_manage": "準備並追蹤發送給戰隊的資訊請求",
         "resources_view": "檢視資源",
-        "resources_manage": "管理資源"
+        "resources_manage": "管理資源",
+        "coverage_view": "檢視追蹤中的賽事",
+        "coverage_manage": "管理追蹤中的賽事"
       },
       "create": {
         "button": "新建角色",
@@ -6524,6 +6528,134 @@
         "help": "說明"
       },
       "keepHint": "用大括號括住名稱即可不翻譯，例如 {example}。一律保留：{names}。"
+    },
+    "coverage": {
+      "title": "賽事覆蓋",
+      "subtitle": "透過 Open Coverage 追蹤其他網站的賽事，審核後匯入資料。",
+      "originHint": "賽事網站的管理員需要以此位址核准 GC Stats：{origin}",
+      "cancel": "取消",
+      "sites": {
+        "title": "賽事網站",
+        "add": "新增網站",
+        "submit": "新增",
+        "empty": "目前沒有賽事網站。",
+        "name": "名稱",
+        "origin": "位址",
+        "originHint": "網站的來源位址，不含路徑，例如 https://example.org",
+        "license": "資料授權",
+        "enabled": "已啟用",
+        "remove": "移除",
+        "removeTitle": "移除 {name}？",
+        "removeDescription": "將刪除其追蹤的賽事與對應關係，已匯入的資料會保留。",
+        "added": "已新增網站。",
+        "removed": "已移除網站。",
+        "enabledToast": "已啟用網站。",
+        "disabledToast": "已停用網站。"
+      },
+      "links": {
+        "title": "追蹤中的賽事",
+        "follow": "追蹤賽事",
+        "submit": "追蹤",
+        "empty": "目前沒有追蹤中的賽事。",
+        "noSite": "請先新增並啟用一個賽事網站。",
+        "tournament": "賽事",
+        "site": "網站",
+        "local": "GC Stats 賽事",
+        "synced": "上次讀取",
+        "state": "狀態",
+        "url": "賽事頁面位址",
+        "urlHint": "所選網站上該賽事的公開頁面。",
+        "followed": "已追蹤賽事。"
+      },
+      "state": {
+        "pending": "有待審核的變更",
+        "upToDate": "已是最新",
+        "revoked": "已被網站中斷",
+        "error": "讀取失敗",
+        "waiting": "等待中"
+      },
+      "detail": {
+        "refresh": "重新讀取",
+        "refreshed": "資料已重新讀取。",
+        "forget": "取消追蹤",
+        "forgetTitle": "取消追蹤此賽事？",
+        "forgetDescription": "之後將忽略其事件，已匯入的資料會保留。",
+        "forgotten": "已取消追蹤賽事。",
+        "license": "資料授權：{license}",
+        "lastApplied": "上次套用：{date}",
+        "never": "從未套用",
+        "noData": "尚未從網站讀取任何內容。",
+        "tournament": "賽事",
+        "target": "匯入目標",
+        "targetHint": "選擇資料匯入位置。首次套用後將固定。",
+        "tournamentExisting": "現有賽事",
+        "tournamentCreate": "建立賽事",
+        "chooseTournament": "選擇賽事",
+        "teams": "戰隊（{count}）",
+        "sourceName": "網站上",
+        "action": "操作",
+        "local": "GC Stats 上",
+        "chooseMode": "選擇",
+        "mode": {
+          "map": "使用現有",
+          "create": "建立"
+        },
+        "chooseTeam": "選擇戰隊",
+        "search": "搜尋",
+        "noResults": "沒有結果。",
+        "change": "變更",
+        "mapped": "已儲存",
+        "suggested": "建議",
+        "createUnmatched": "建立未對應項目",
+        "summary": "套用",
+        "counts": "階段：{stages}，比賽：{matches}，已結束：{completed}，對局：{games}",
+        "corrections": "主辦單位的更正",
+        "removals": "網站已不再列出的選手",
+        "importBracket": "匯入對戰表、賽程與結果",
+        "importBracketHint": "取消勾選則只匯入戰隊及其賽事名單。已在此建立對戰表的賽事無法接收網站的對戰表。",
+        "removeMissing": "從賽事名單中移除這些選手",
+        "removeMissingHint": "只修改本賽事名單，絕不修改戰隊陣容歷史。",
+        "apply": "套用",
+        "confirmTitle": "套用這些資料？",
+        "confirmDescription": "網站資料將取代先前匯入的內容，包括對已匯入比賽的手動修改。",
+        "applied": "資料已套用。",
+        "playersHint": "選手不在此處選擇。取得地圖資料時，每位選手會連結到擁有其 Riot PUUID 的檔案，或以網站上的名稱建立，然後加入賽事名單。"
+      },
+      "correction": {
+        "score_error": "比分錯誤",
+        "ruling": "裁判判決",
+        "forfeit": "棄權",
+        "disqualification": "取消資格",
+        "games_error": "對局資料錯誤",
+        "reset": "結果已撤銷",
+        "other": "其他"
+      },
+      "error": {
+        "notConfigured": "尚未設定賽事覆蓋：請設定簽章金鑰並以 https 提供網站。",
+        "invalidOrigin": "請輸入 https 來源位址，例如 https://example.org",
+        "duplicate": "此項目已被使用。",
+        "unreachable": "無法連線至網站或其回應無效。",
+        "notASite": "此位址不是賽事網站。",
+        "notFound": "找不到。",
+        "siteDisabled": "此網站已停用。",
+        "platform_not_approved": "網站尚未核准 GC Stats。",
+        "link_revoked": "網站已中斷此連結。",
+        "tournament_not_found": "此位址沒有公開賽事。",
+        "link_not_found": "網站已無法辨識此連結。",
+        "invalid_signature": "網站拒絕了簽章。",
+        "rate_limited": "對網站的請求過多，請稍後再試。",
+        "maintenance": "網站維護中，請稍後再試。",
+        "wrongGame": "只能追蹤 VALORANT 賽事。",
+        "failed": "請求失敗。",
+        "required": "此欄位為必填。",
+        "invalid": "此值無效。",
+        "tooLong": "此值過長。",
+        "forbidden": "你沒有建立此項目的權限。",
+        "revoked": "此連結已中斷。",
+        "outdated": "頁面載入後資料已變更，請重新整理後再檢查。",
+        "tournamentHasBracket": "此賽事已有在 GC Stats 建立的對戰表。請取消匯入對戰表或選擇其他賽事。",
+        "invalidBracket": "網站傳送的對戰表不一致。"
+      }
     }
   },
   "dashboard": {

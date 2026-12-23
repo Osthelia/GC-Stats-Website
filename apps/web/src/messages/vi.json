@@ -2151,7 +2151,8 @@
       "rosterWatch": "Theo dõi roster",
       "teamRequests": "Yêu cầu gửi đội",
       "resources": "Tài nguyên",
-      "opendata": "OpenData"
+      "opendata": "OpenData",
+      "coverage": "Tường thuật"
     },
     "dashboard": {
       "title": "Bảng điều khiển",
@@ -3723,7 +3724,8 @@
         "settings": "Cấu hình",
         "rosterWatch": "Theo dõi roster",
         "teamRequests": "Yêu cầu gửi đội",
-        "resources": "Tài nguyên"
+        "resources": "Tài nguyên",
+        "coverage": "Tường thuật"
       },
       "permissionNames": {
         "admin_access": "Truy cập bảng quản trị",
@@ -3775,7 +3777,9 @@
         "team_requests_view": "Xem các yêu cầu gửi đội",
         "team_requests_manage": "Chuẩn bị và theo dõi các yêu cầu thông tin gửi cho các đội",
         "resources_view": "Xem tài nguyên",
-        "resources_manage": "Quản lý tài nguyên"
+        "resources_manage": "Quản lý tài nguyên",
+        "coverage_view": "Xem giải đang theo dõi",
+        "coverage_manage": "Quản lý giải đang theo dõi"
       },
       "create": {
         "button": "Vai trò mới",
@@ -6532,6 +6536,134 @@
         "help": "Trợ giúp"
       },
       "keepHint": "Đặt tên trong ngoặc nhọn để không bị dịch, ví dụ {example}. Luôn giữ nguyên: {names}."
+    },
+    "coverage": {
+      "title": "Tường thuật",
+      "subtitle": "Theo dõi giải đấu của các trang khác qua Open Coverage và nhập dữ liệu sau khi xem xét.",
+      "originHint": "Quản trị viên của trang giải đấu phải phê duyệt GC Stats bằng địa chỉ này: {origin}",
+      "cancel": "Hủy",
+      "sites": {
+        "title": "Trang giải đấu",
+        "add": "Thêm trang",
+        "submit": "Thêm",
+        "empty": "Chưa có trang giải đấu nào.",
+        "name": "Tên",
+        "origin": "Địa chỉ",
+        "originHint": "Origin của trang, không kèm đường dẫn, ví dụ https://example.org",
+        "license": "Giấy phép dữ liệu",
+        "enabled": "Đang bật",
+        "remove": "Gỡ",
+        "removeTitle": "Gỡ {name}?",
+        "removeDescription": "Các giải đang theo dõi và liên kết đối chiếu sẽ bị xóa. Dữ liệu đã nhập vẫn giữ.",
+        "added": "Đã thêm trang.",
+        "removed": "Đã gỡ trang.",
+        "enabledToast": "Đã bật trang.",
+        "disabledToast": "Đã tắt trang."
+      },
+      "links": {
+        "title": "Giải đang theo dõi",
+        "follow": "Theo dõi giải đấu",
+        "submit": "Theo dõi",
+        "empty": "Chưa theo dõi giải nào.",
+        "noSite": "Hãy thêm và bật một trang giải đấu trước.",
+        "tournament": "Giải đấu",
+        "site": "Trang",
+        "local": "Giải trên GC Stats",
+        "synced": "Lần đọc cuối",
+        "state": "Trạng thái",
+        "url": "Địa chỉ trang giải đấu",
+        "urlHint": "Trang công khai của giải trên trang đã chọn.",
+        "followed": "Đã theo dõi giải đấu."
+      },
+      "state": {
+        "pending": "Có thay đổi cần xem",
+        "upToDate": "Đã cập nhật",
+        "revoked": "Bị trang ngắt",
+        "error": "Đọc thất bại",
+        "waiting": "Đang chờ"
+      },
+      "detail": {
+        "refresh": "Đọc lại",
+        "refreshed": "Đã đọc lại dữ liệu.",
+        "forget": "Ngừng theo dõi",
+        "forgetTitle": "Ngừng theo dõi giải này?",
+        "forgetDescription": "Từ nay các sự kiện của giải sẽ bị bỏ qua. Dữ liệu đã nhập vẫn giữ.",
+        "forgotten": "Đã ngừng theo dõi giải.",
+        "license": "Giấy phép dữ liệu: {license}",
+        "lastApplied": "Áp dụng lần cuối: {date}",
+        "never": "Chưa từng áp dụng",
+        "noData": "Chưa đọc được gì từ trang.",
+        "tournament": "Giải đấu",
+        "target": "Đích đến",
+        "targetHint": "Chọn nơi nhận dữ liệu. Lựa chọn được giữ sau lần áp dụng đầu tiên.",
+        "tournamentExisting": "Giải có sẵn",
+        "tournamentCreate": "Tạo giải đấu",
+        "chooseTournament": "Chọn giải đấu",
+        "teams": "Đội ({count})",
+        "sourceName": "Trên trang",
+        "action": "Thao tác",
+        "local": "Trên GC Stats",
+        "chooseMode": "Chọn",
+        "mode": {
+          "map": "Dùng mục có sẵn",
+          "create": "Tạo mới"
+        },
+        "chooseTeam": "Chọn đội",
+        "search": "Tìm kiếm",
+        "noResults": "Không có kết quả.",
+        "change": "Thay đổi",
+        "mapped": "Đã lưu",
+        "suggested": "Gợi ý",
+        "createUnmatched": "Tạo các mục chưa khớp",
+        "summary": "Áp dụng",
+        "counts": "Vòng: {stages}, trận: {matches}, đã xong: {completed}, ván: {games}",
+        "corrections": "Chỉnh sửa của ban tổ chức",
+        "removals": "Người chơi không còn được trang liệt kê",
+        "importBracket": "Nhập nhánh đấu, lịch và kết quả",
+        "importBracketHint": "Bỏ chọn để chỉ nhập đội và đội hình giải. Giải có nhánh đấu tạo tại đây không thể nhận nhánh đấu của trang.",
+        "removeMissing": "Xóa những người chơi này khỏi đội hình giải",
+        "removeMissingHint": "Chỉ đội hình của giải này thay đổi, lịch sử đội hình của đội không bao giờ đổi.",
+        "apply": "Áp dụng",
+        "confirmTitle": "Áp dụng dữ liệu này?",
+        "confirmDescription": "Dữ liệu của trang sẽ thay thế dữ liệu đã nhập trước đó, kể cả các sửa đổi thủ công trên trận đã nhập.",
+        "applied": "Đã áp dụng dữ liệu.",
+        "playersHint": "Không chọn người chơi ở đây. Khi lấy dữ liệu bản đồ, mỗi người được liên kết với hồ sơ có Riot PUUID của họ, hoặc được tạo theo tên trên trang, rồi thêm vào đội hình giải."
+      },
+      "correction": {
+        "score_error": "Sai tỷ số",
+        "ruling": "Quyết định của trọng tài",
+        "forfeit": "Bỏ cuộc",
+        "disqualification": "Truất quyền thi đấu",
+        "games_error": "Lỗi dữ liệu ván",
+        "reset": "Đã gỡ kết quả",
+        "other": "Khác"
+      },
+      "error": {
+        "notConfigured": "Tính năng chưa được cấu hình: hãy đặt khóa ký và phục vụ trang qua https.",
+        "invalidOrigin": "Nhập origin https, chẳng hạn https://example.org",
+        "duplicate": "Mục này đã được dùng.",
+        "unreachable": "Không thể kết nối trang hoặc phản hồi không hợp lệ.",
+        "notASite": "Địa chỉ này không mô tả một trang giải đấu.",
+        "notFound": "Không tìm thấy.",
+        "siteDisabled": "Trang này đang tắt.",
+        "platform_not_approved": "Trang chưa phê duyệt GC Stats.",
+        "link_revoked": "Trang đã ngắt liên kết này.",
+        "tournament_not_found": "Trang không có giải công khai ở địa chỉ này.",
+        "link_not_found": "Trang không còn nhận ra liên kết này.",
+        "invalid_signature": "Trang đã từ chối chữ ký.",
+        "rate_limited": "Gọi đến trang quá nhiều, hãy thử lại sau.",
+        "maintenance": "Trang đang bảo trì, hãy thử lại sau.",
+        "wrongGame": "Chỉ theo dõi được giải VALORANT.",
+        "failed": "Yêu cầu thất bại.",
+        "required": "Trường này là bắt buộc.",
+        "invalid": "Giá trị này không hợp lệ.",
+        "tooLong": "Giá trị này quá dài.",
+        "forbidden": "Bạn không có quyền tạo mục này.",
+        "revoked": "Liên kết này đã bị ngắt.",
+        "outdated": "Dữ liệu đã thay đổi kể từ khi tải trang. Hãy tải lại và kiểm tra.",
+        "tournamentHasBracket": "Giải này đã có nhánh đấu tạo trên GC Stats. Bỏ chọn nhập nhánh đấu hoặc chọn giải khác.",
+        "invalidBracket": "Nhánh đấu do trang gửi không nhất quán."
+      }
     }
   },
   "dashboard": {

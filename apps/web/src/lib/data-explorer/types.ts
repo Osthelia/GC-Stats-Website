@@ -29,7 +29,18 @@ export type EndpointError =
 /** The field of the key form an error belongs to. */
 export const keyErrorField = (error: string) => (error.startsWith("url") ? "url" : error.startsWith("model") ? "model" : "key");
 
-export const EXPLORER_VIEWS = ["player_stats", "map_results", "match_results", "team_rounds", "player_rounds", "kills", "damage", "vetos", "rosters", "points"] as const;
+export const EXPLORER_VIEWS = [
+  "player_stats",
+  "map_results",
+  "match_results",
+  "team_rounds",
+  "player_rounds",
+  "kills",
+  "damage",
+  "vetos",
+  "rosters",
+  "points",
+] as const;
 export type ExplorerViewName = (typeof EXPLORER_VIEWS)[number];
 
 /** Small views: a query on them needs neither a named entity nor a period. */
