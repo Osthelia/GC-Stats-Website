@@ -1,5 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { normalizeXHandle, planReview, type ReviewableSignal } from "./review";
+import { extractProfileHandle, normalizeXHandle, planReview, type ReviewableSignal } from "./review";
+
+describe("extractProfileHandle", () => {
+  it("reads the handle whatever the case of the link", () => {
+    expect(extractProfileHandle("https://Twitter.com/Ana_VAL")).toBe("ana_val");
+    expect(extractProfileHandle("HTTPS://X.COM/@Ana")).toBe("ana");
+    expect(extractProfileHandle("  https://www.x.com/ana/status/1  ")).toBe("ana");
+    expect(extractProfileHandle("https://x.com/ana?lang=fr")).toBe("ana");
+  });
+
+  it("rejects reserved routes", () => {
+    expect(extractProfileHandle("https://x.com/intent/user?screen_name=ana")).toBeNull();
+    expect(extractProfileHandle("https://x.com/home")).toBeNull();
+  });
+
+  it("never cuts a long name or follows a lookalike host", () => {
+    expect(extractProfileHandle("https://x.com/averyveryverylonghandle")).toBeNull();
+    expect(extractProfileHandle("https://notx.com/ana")).toBeNull();
+    expect(extractProfileHandle("https://example.com/?u=x.com/ana")).toBeNull();
+    expect(extractProfileHandle("")).toBeNull();
+  });
+});
 
 const signal = (overrides: Partial<ReviewableSignal>): ReviewableSignal => ({ stage: "classified", verdict: "roster", status: "pending", ...overrides });
 
@@ -13,36 +34,14 @@ describe("planReview", () => {
     expect(planReview(signal({ status: "ignored" }), { action: "ignored" })).toEqual({ ok: false, error: "invalidState" });
   });
 
-  it("requires a valid topic for not roster, the note is optional", () => {
-    const unsure = signal({ verdict: "unsure" });
-    expect(planReview(unsure, { action: "marked_not_roster", reviewTopic: "sponsor", reviewNote: "   " })).toMatchObject({
-      ok: true,
-      patch: { reviewNote: null },
-    });
-    expect(planReview(unsure, { action: "marked_not_roster", reviewTopic: "not_enough_info" })).toMatchObject({
-      ok: true,
-      patch: { reviewTopic: "not_enough_info", reviewNote: null },
-    });
-    expect(planReview(unsure, { action: "marked_not_roster", reviewTopic: "roster_join", reviewNote: "x" })).toEqual({
-      ok: false,
-      error: "invalidTopic",
-      field: "reviewTopic",
-    });
-    expect(planReview(unsure, { action: "marked_not_roster", reviewTopic: "sponsor", reviewNote: " promo code " })).toMatchObject({
-      ok: true,
-      patch: { status: "marked_not_roster", reviewTopic: "sponsor", reviewNote: "promo code" },
-    });
-  });
-
-  it("allows not roster on roster and unsure tweets only", () => {
-    expect(planReview(signal({ verdict: "roster" }), { action: "marked_not_roster", reviewTopic: "sponsor", reviewNote: "x" })).toMatchObject({
-      ok: true,
-      patch: { status: "marked_not_roster" },
-    });
-    expect(planReview(signal({ verdict: "not_roster" }), { action: "marked_not_roster", reviewTopic: "sponsor", reviewNote: "x" })).toEqual({
-      ok: false,
-      error: "invalidState",
-    });
+  it("marks roster and unsure tweets as not roster without a reason", () => {
+    for (const verdict of ["roster", "unsure"] as const) {
+      expect(planReview(signal({ verdict }), { action: "marked_not_roster" })).toEqual({
+        ok: true,
+        patch: { status: "marked_not_roster", reviewTopic: null, reviewNote: null },
+      });
+    }
+    expect(planReview(signal({ verdict: "not_roster" }), { action: "marked_not_roster" })).toEqual({ ok: false, error: "invalidState" });
   });
 
   it("reports a missed roster from the audit, note optional", () => {
@@ -55,7 +54,7 @@ describe("planReview", () => {
   });
 
   it("rejects an oversized note", () => {
-    expect(planReview(signal({ verdict: "unsure" }), { action: "marked_not_roster", reviewTopic: "other", reviewNote: "x".repeat(1001) })).toMatchObject({
+    expect(planReview(signal({ verdict: "not_roster" }), { action: "reported_missed", reviewNote: "x".repeat(1001) })).toMatchObject({
       ok: false,
       error: "noteTooLong",
     });

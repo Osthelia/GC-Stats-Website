@@ -20,7 +20,7 @@ import { DiscordNotificationsSettings } from "@/components/settings/discord-noti
 import { OstheliaAccountSettings } from "@/components/osthelia/account-settings";
 import { PasskeyResetNoticeBanner } from "@/components/osthelia/passkey-reset-notice-banner";
 import { passkeyNoticeApplies } from "@/lib/passkey-reset-notice";
-import { SettingsNav } from "@/components/settings/settings-nav";
+import { SettingsShell } from "@/components/settings/settings-shell";
 import { EMAIL_CATEGORIES, type EmailCategory } from "@/lib/notification-categories";
 import { hasJoinedDiscordGuild } from "@/lib/discord-guild-membership";
 import { SettingsCard } from "@/components/settings/settings-card";
@@ -63,14 +63,7 @@ export default async function AccountSettingsPage({
   const discordPrefs = Object.fromEntries(EMAIL_CATEGORIES.map((c) => [c, storedDiscordPrefs?.[c] ?? false])) as Record<EmailCategory, boolean>;
 
   return (
-    <div className="mx-auto max-w-[1000px] px-6 pt-16 pb-28">
-      <div className="mb-8">
-        <h1 className="mb-2 text-[28px] font-bold tracking-tight text-neutral-50">{t("title")}</h1>
-        <p className="text-[14.5px] text-neutral-400">{t("subtitle")}</p>
-      </div>
-
-      <SettingsNav active="account" />
-
+    <SettingsShell active="account" title={t("title")} subtitle={t("subtitle")}>
       <PasskeyResetNoticeBanner applies={passkeyNoticeApplies(user?.preferences)} />
 
       <OstheliaAccountSettings linked={linked} linkError={linkError}>
@@ -80,7 +73,7 @@ export default async function AccountSettingsPage({
           <DiscordNotificationsSection userId={userId} discordId={discordId} initialPrefs={discordPrefs} />
         </Suspense>
       </OstheliaAccountSettings>
-    </div>
+    </SettingsShell>
   );
 }
 

@@ -9,9 +9,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { AdminField } from "@/components/admin/admin-field";
+import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
 
 type RosterLeftFieldsProps = {
   idPrefix: string;
@@ -27,28 +27,20 @@ export function RosterLeftFields({ idPrefix, hasLeft, until, onChange, error, di
   const t = useTranslations("admin.rosterLeft");
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <label className="flex items-center gap-2 text-sm">
+    <div className="flex flex-col gap-3">
+      <label className="flex w-fit cursor-pointer items-center gap-2.5 text-sm">
         <Checkbox checked={hasLeft} disabled={disabled} onCheckedChange={(checked) => onChange(checked === true, checked === true ? until : "")} />
         {t("hasLeft")}
       </label>
-      <Label htmlFor={`${idPrefix}-until`} className="text-[11px] text-muted-foreground">
-        {t("untilLabel")}
-      </Label>
-      <Input
-        id={`${idPrefix}-until`}
-        type="date"
-        value={until}
-        disabled={disabled || !hasLeft}
-        onChange={(e) => onChange(e.target.value !== "" || hasLeft, e.target.value)}
-        aria-invalid={!!error}
-      />
-      {hasLeft && !until && <p className="text-xs text-muted-foreground">{t("unknownHint")}</p>}
-      {error && (
-        <p role="alert" className="text-xs text-destructive">
-          {error}
-        </p>
-      )}
+      <AdminField label={t("untilLabel")} htmlFor={`${idPrefix}-until`} error={error} hint={hasLeft && !until ? t("unknownHint") : undefined}>
+        <DateInput
+          id={`${idPrefix}-until`}
+          value={until}
+          disabled={disabled || !hasLeft}
+          onChange={(v) => onChange(v !== "" || hasLeft, v)}
+          aria-invalid={!!error}
+        />
+      </AdminField>
     </div>
   );
 }

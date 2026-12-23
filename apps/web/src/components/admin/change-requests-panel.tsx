@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - change-requests-panel
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -8,54 +8,67 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminSortableTh } from "@/components/admin/admin-sortable-th";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { AdminTableCard } from "@/components/admin/admin-table-card";
+import type { AdminListFilterDef } from "@/components/admin/admin-list-toolbar";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { AdminSortHead } from "@/components/admin/admin-sort-head";
 import { ChangeRequestStatusBadge } from "@/components/admin/change-request-status-badge";
 import type { AdminChangeRequestRow, SortDirection } from "@/lib/admin-change-requests";
 import { FormattedDate } from "@/components/formatted-date";
 
-/** Server component — the list itself is read-only (approving/rejecting happens on the detail page), so no client state needed here. */
+/** Server component: the list is read only (approving or rejecting happens on the detail page). */
 export function ChangeRequestsPanel({
   rows,
   sortable,
+  pagination,
+  search,
 }: {
   rows: AdminChangeRequestRow[];
   sortable: { pathname: string; sort: string; direction: SortDirection; query: Record<string, string> };
+  pagination: { page: number; totalPages: number; total: number };
+  /** Search bar in the table header, omitted to hide it. */
+  search?: { placeholder: string; value: string; filters?: AdminListFilterDef[] };
 }) {
   const t = useTranslations("admin.changeRequests");
+  const head = (col: string, label: string) => (
+    <AdminSortHead
+      pathname={sortable.pathname}
+      col={col}
+      label={label}
+      currentSort={sortable.sort}
+      currentDirection={sortable.direction}
+      query={sortable.query}
+    />
+  );
 
   return (
-    <div className="overflow-x-auto rounded-md border">
+    <AdminTableCard
+      search={
+        search && {
+          searchPlaceholder: search.placeholder,
+          searchValue: search.value,
+          filters: search.filters,
+          query: { sort: sortable.sort, direction: sortable.direction },
+        }
+      }
+      pager={{ pathname: sortable.pathname, ...pagination, query: sortable.query }}
+    >
       <Table>
         <TableHeader>
-          <TableRow>
+          <TableRow className="bg-muted/40 hover:bg-muted/40">
             <TableHead>{t("columnSubject")}</TableHead>
             <TableHead>{t("columnRequester")}</TableHead>
             <TableHead>{t("columnItems")}</TableHead>
-            <AdminSortableTh
-              pathname={sortable.pathname}
-              col="status"
-              label={t("columnStatus")}
-              currentSort={sortable.sort}
-              currentDirection={sortable.direction}
-              query={sortable.query}
-            />
-            <AdminSortableTh
-              pathname={sortable.pathname}
-              col="createdAt"
-              label={t("columnCreatedAt")}
-              currentSort={sortable.sort}
-              currentDirection={sortable.direction}
-              query={sortable.query}
-            />
+            {head("status", t("columnStatus"))}
+            {head("createdAt", t("columnCreatedAt"))}
             <TableHead className="text-right" />
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
-            <TableRow>
-              <TableCell colSpan={6} className="py-8 text-center text-sm text-muted-foreground">
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">
                 {t("empty")}
               </TableCell>
             </TableRow>
@@ -64,7 +77,12 @@ export function ChangeRequestsPanel({
             <TableRow key={row.id}>
               <TableCell>
                 <div className="flex flex-col">
-                  <span className="font-medium">{row.subjectLabel ?? t("unknownSubject", { id: row.subjectId })}</span>
+                  <Link
+                    href={`/admin/change-requests/${row.id}`}
+                    className="font-medium underline-offset-4 hover:underline focus-visible:underline active:opacity-70"
+                  >
+                    {row.subjectLabel ?? t("unknownSubject", { id: row.subjectId })}
+                  </Link>
                   <span className="text-xs text-muted-foreground">{row.subjectType === "team" ? t("subjectTeam") : t("subjectPerson")}</span>
                 </div>
               </TableCell>
@@ -79,14 +97,14 @@ export function ChangeRequestsPanel({
                 <FormattedDate date={row.createdAt} />
               </TableCell>
               <TableCell className="text-right">
-                <Button variant="outline" size="sm" render={<Link href={`/admin/change-requests/${row.id}`} />}>
-                  {t("viewButton")}
+                <Button variant="outline" size="sm" asChild>
+                  <Link href={`/admin/change-requests/${row.id}`}>{t("viewButton")}</Link>
                 </Button>
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-    </div>
+    </AdminTableCard>
   );
 }

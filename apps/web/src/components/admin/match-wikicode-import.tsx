@@ -12,11 +12,12 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Loader2Icon } from "lucide-react";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { LiquipediaImportFetchResults } from "@/components/admin/liquipedia-import-fetch-results";
 import { importMatchWikicode, type ImportMapFetch } from "@/actions/admin-matches";
 import { importLeagueMatchWikicode } from "@/actions/admin-lol-games";
@@ -42,6 +43,7 @@ export function MatchWikicodeImport({ tournamentId, matchId, canManage }: { tour
   const [isPending, startTransition] = useTransition();
   const [wikicode, setWikicode] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [conflicts, setConflicts] = useState<LiquipediaImportConflict[] | null>(null);
   const [resolutions, setResolutions] = useState<LiquipediaLinkResolutions>({});
   const [fetches, setFetches] = useState<ImportMapFetch[] | null>(null);
@@ -80,95 +82,94 @@ export function MatchWikicodeImport({ tournamentId, matchId, canManage }: { tour
   }
 
   function handleImport() {
-    if (!window.confirm(copy("importConfirm"))) return;
+    setConfirmOpen(false);
     runImport({});
   }
 
   const allResolved = conflicts?.every((c) => resolutions[String(c.slot) as "1" | "2"]) ?? false;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">{t("title")}</CardTitle>
-        <CardDescription>
-          {copy("description")} {copy("liquipediaHint")}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        <Textarea
-          rows={6}
-          placeholder={copy("placeholder")}
-          value={wikicode}
-          onChange={(e) => setWikicode(e.target.value)}
-          className="font-mono text-xs"
-          aria-invalid={!!error}
-        />
-        {error && (
-          <p role="alert" className="text-xs text-destructive">
-            {error}
-          </p>
-        )}
-        <div className="flex items-center gap-3">
-          <Button variant="outline" onClick={handleImport} disabled={isPending || wikicode.trim() === ""}>
-            {isPending ? t("importing") : t("importButton")}
-          </Button>
-          {isPending && <Loader2Icon className="size-4 animate-spin text-muted-foreground" />}
-        </div>
-        {fetches && <LiquipediaImportFetchResults tournamentId={tournamentId} matchId={matchId} fetches={fetches} />}
-        {leagueResult && <LeagueWikicodeImportResults result={leagueResult} />}
-      </CardContent>
+    <AdminSectionCard title={t("title")} description={`${copy("description")} ${copy("liquipediaHint")}`} contentClassName="flex flex-col gap-3">
+      <Textarea
+        rows={6}
+        placeholder={copy("placeholder")}
+        value={wikicode}
+        onChange={(e) => setWikicode(e.target.value)}
+        className="font-mono text-xs"
+        aria-invalid={!!error}
+      />
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
+      <div>
+        <Button variant="outline" onClick={() => setConfirmOpen(true)} disabled={isPending || wikicode.trim() === ""}>
+          {isPending && <Spinner />}
+          {isPending ? t("importing") : t("importButton")}
+        </Button>
+      </div>
+      {fetches && <LiquipediaImportFetchResults tournamentId={tournamentId} matchId={matchId} fetches={fetches} />}
+      {leagueResult && <LeagueWikicodeImportResults result={leagueResult} />}
 
-      <Dialog open={conflicts !== null} onOpenChange={(open) => !open && !isPending && setConflicts(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("conflict.title")}</DialogTitle>
-            <DialogDescription>{t("conflict.description")}</DialogDescription>
-          </DialogHeader>
-          <div className="flex flex-col gap-4">
-            {conflicts?.map((conflict) => {
-              const key = String(conflict.slot) as "1" | "2";
-              const choice = resolutions[key];
-              const option = (value: LiquipediaConflictResolution, label: string) => (
-                <button
-                  type="button"
-                  onClick={() => setResolutions((current) => ({ ...current, [key]: value }))}
-                  aria-pressed={choice === value}
-                  className={cn(
-                    "flex-1 rounded-md border px-3 py-2 text-left text-xs transition-colors active:scale-[0.98]",
-                    choice === value ? "border-primary bg-primary/10 text-foreground" : "border-input text-muted-foreground hover:bg-muted",
-                  )}
-                >
-                  {label}
-                </button>
-              );
-              return (
-                <div key={conflict.slot} className="flex flex-col gap-2 rounded-md border p-3">
-                  <p className="font-medium">{conflict.teamName}</p>
-                  <ul className="list-disc pl-4 text-xs text-muted-foreground">
-                    <li>{t("conflict.importSays", { name: conflict.importName })}</li>
-                    {conflict.currentNameForTeam && <li>{t("conflict.teamLinkedTo", { name: conflict.currentNameForTeam })}</li>}
-                    {conflict.currentTeamForName && (
-                      <li>{t("conflict.nameLinkedTo", { name: conflict.importName, team: conflict.currentTeamForName.teamName })}</li>
-                    )}
-                  </ul>
-                  <div className="flex flex-col gap-2 sm:flex-row">
-                    {option("keep", t("conflict.keep"))}
-                    {option("import", t("conflict.useImport", { name: conflict.importName, team: conflict.teamName }))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setConflicts(null)} disabled={isPending}>
-              {t("conflict.cancel")}
-            </Button>
-            <Button onClick={() => runImport(resolutions)} disabled={isPending || !allResolved}>
-              {isPending ? t("importing") : t("conflict.confirm")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </Card>
+      <AdminConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={t("importButton")}
+        description={copy("importConfirm")}
+        confirmLabel={t("importButton")}
+        cancelLabel={t("conflict.cancel")}
+        onConfirm={handleImport}
+        pending={isPending}
+      />
+
+      <AdminFormDialog
+        open={conflicts !== null}
+        onOpenChange={(open) => !open && setConflicts(null)}
+        title={t("conflict.title")}
+        description={t("conflict.description")}
+        submitLabel={isPending ? t("importing") : t("conflict.confirm")}
+        cancelLabel={t("conflict.cancel")}
+        onSubmit={() => runImport(resolutions)}
+        pending={isPending}
+        submitDisabled={!allResolved}
+      >
+        {conflicts?.map((conflict) => {
+          const key = String(conflict.slot) as "1" | "2";
+          const choice = resolutions[key];
+          const option = (value: LiquipediaConflictResolution, label: string) => (
+            <button
+              type="button"
+              onClick={() => setResolutions((current) => ({ ...current, [key]: value }))}
+              aria-pressed={choice === value}
+              className={cn(
+                "flex-1 rounded-xl border px-3 py-2 text-left text-xs transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px",
+                choice === value
+                  ? "border-primary bg-primary/10 text-foreground"
+                  : "border-input text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+              )}
+            >
+              {label}
+            </button>
+          );
+          return (
+            <div key={conflict.slot} className="flex flex-col gap-2 rounded-xl border border-border/60 p-3">
+              <p className="font-medium">{conflict.teamName}</p>
+              <ul className="list-disc pl-4 text-xs text-muted-foreground">
+                <li>{t("conflict.importSays", { name: conflict.importName })}</li>
+                {conflict.currentNameForTeam && <li>{t("conflict.teamLinkedTo", { name: conflict.currentNameForTeam })}</li>}
+                {conflict.currentTeamForName && (
+                  <li>{t("conflict.nameLinkedTo", { name: conflict.importName, team: conflict.currentTeamForName.teamName })}</li>
+                )}
+              </ul>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                {option("keep", t("conflict.keep"))}
+                {option("import", t("conflict.useImport", { name: conflict.importName, team: conflict.teamName }))}
+              </div>
+            </div>
+          );
+        })}
+      </AdminFormDialog>
+    </AdminSectionCard>
   );
 }

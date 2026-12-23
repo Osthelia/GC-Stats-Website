@@ -16,8 +16,8 @@ import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { SearchablePicker } from "@/components/admin/searchable-picker";
 import { saveLeagueGameDraft, type LeagueDraftError } from "@/actions/admin-lol-games";
 import type { LeagueDraftView } from "@/lib/admin-matches";
@@ -96,8 +96,11 @@ export function LeagueGameDraftEditor({
     return t("error.duplicateChampion", { championName: problem.championName });
   }
 
-  const entrantItems = Object.fromEntries(entrants.map((e) => [String(e.id), e.name]));
-  const firstPickItems: Record<string, string> = { blue: entrantName("blue"), red: entrantName("red") };
+  const entrantOptions = entrants.map((e) => ({ value: String(e.id), label: e.name }));
+  const firstPickOptions = [
+    { value: "blue", label: entrantName("blue") },
+    { value: "red", label: entrantName("red") },
+  ];
 
   return (
     <div className="flex flex-col gap-6">
@@ -105,18 +108,14 @@ export function LeagueGameDraftEditor({
         <div className="flex flex-col gap-2">
           <div className="text-lg font-semibold">{t("blueSide")}</div>
           {canEditBlue ? (
-            <Select items={entrantItems} value={String(blueEntrantId)} onValueChange={(value) => setBlueEntrantId(Number(value))}>
-              <SelectTrigger className="w-full" aria-label={t("blueSide")}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {entrants.map((e) => (
-                  <SelectItem key={e.id} value={String(e.id)}>
-                    {e.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <AdminSelectField
+              aria-label={t("blueSide")}
+              searchable={false}
+              className="w-full"
+              value={String(blueEntrantId)}
+              options={entrantOptions}
+              onValueChange={(value) => setBlueEntrantId(Number(value))}
+            />
           ) : (
             <div className="text-md">
               {entrantName("blue")} <span className="text-sm text-muted-foreground">{draft.imported ? t("blueLockedHint") : ""}</span>
@@ -127,15 +126,14 @@ export function LeagueGameDraftEditor({
         <div className="flex flex-col gap-2">
           <div className="text-lg font-semibold">{t("firstPick")}</div>
           {canEditFirstPick ? (
-            <Select items={firstPickItems} value={firstPick} onValueChange={(value) => setFirstPick(value as LeagueSide)}>
-              <SelectTrigger className="w-full" aria-label={t("firstPick")}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="blue">{entrantName("blue")}</SelectItem>
-                <SelectItem value="red">{entrantName("red")}</SelectItem>
-              </SelectContent>
-            </Select>
+            <AdminSelectField
+              aria-label={t("firstPick")}
+              searchable={false}
+              className="w-full"
+              value={firstPick}
+              options={firstPickOptions}
+              onValueChange={(value) => setFirstPick(value as LeagueSide)}
+            />
           ) : (
             <div className="text-md">
               {entrantName(firstPick)} <span className="text-sm text-muted-foreground">{draft.firstPickLocked ? t("firstPickLockedHint") : ""}</span>

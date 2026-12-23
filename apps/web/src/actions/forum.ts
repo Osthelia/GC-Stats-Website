@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - forum
  *
  * Public-facing server actions for the forum: thread/message creation,
@@ -25,7 +25,8 @@ import { notify } from "@/lib/notify";
 import { typoVariants } from "@/lib/search-typo";
 import { foldedIlike } from "@/lib/db-search";
 import { excerpt } from "@/lib/text-excerpt";
-import type { GameSlug } from "@gc-stats/db/game";
+import { isGameSlug, type GameSlug } from "@gc-stats/db/game";
+import { canViewGame } from "@/lib/rbac";
 
 const TITLE_MAX_LENGTH = 150;
 const BODY_MAX_LENGTH = 5000;
@@ -90,6 +91,7 @@ export async function acceptForumRules(): Promise<ForumActionResult> {
 
 export async function createGeneralThread(game: GameSlug, input: { title: string; body: string }): Promise<ForumActionResult<{ threadId: number }>> {
   const userId = await requireUserId();
+  if (!isGameSlug(game) || !(await canViewGame(game))) return { ok: false, error: "notFound" };
 
   const guardError = await assertCanPostToForum(userId);
   if (guardError) return { ok: false, error: guardError };
@@ -106,7 +108,7 @@ export async function createGeneralThread(game: GameSlug, input: { title: string
   const { threadId, messageId } = await db.transaction(async (tx) => {
     const [thread] = await tx
       .insert(forumThreads)
-      .values({ category: "general", title, createdBy: userId, lastMessageAt: now })
+      .values({ category: "general", game, title, createdBy: userId, lastMessageAt: now })
       .returning({ id: forumThreads.id });
     const [message] = await tx.insert(forumMessages).values({ threadId: thread!.id, userId, body, createdAt: now }).returning({ id: forumMessages.id });
     return { threadId: thread!.id, messageId: message!.id };

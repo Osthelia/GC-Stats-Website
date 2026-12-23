@@ -80,6 +80,23 @@ export async function autoGrantAccessForMemberRole(game: GameSlug, organizationI
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** Open entries of the same (person, organization, role) triple: they can not stay open next to a new ongoing one. */
+export async function findOpenMemberConflicts(game: GameSlug, tx: Db, organizationId: number, personId: number, role: string, excludeMembershipId?: number) {
+  const { organizationMemberships } = gameTables(game);
+  return tx
+    .select({ id: organizationMemberships.id, period: organizationMemberships.period })
+    .from(organizationMemberships)
+    .where(
+      and(
+        eq(organizationMemberships.personId, personId),
+        eq(organizationMemberships.organizationId, organizationId),
+        eq(organizationMemberships.role, role),
+        sql`${organizationMemberships.period} @> CURRENT_DATE`,
+        excludeMembershipId === undefined ? undefined : ne(organizationMemberships.id, excludeMembershipId),
+      ),
+    );
+}
+
 export type AddMemberField = "person" | "role" | "from" | "until";
 export type AddMemberFieldErrors = Partial<Record<AddMemberField, string>>;
 export type AddMemberResult = { ok: true } | { ok: false; fieldErrors: AddMemberFieldErrors };
@@ -134,6 +151,8 @@ export async function addOrganizationMemberEntry(
   from: string,
   until: string,
   actorUserId: string,
+  /** The caller confirmed that the open entry of the same role gets closed. Without it, an open entry makes the save fail. */
+  confirmClose = false,
 ): Promise<AddMemberResult> {
   const { organizationMemberships } = gameTables(game);
   const fieldErrors: AddMemberFieldErrors = { ...validateEntryFields(role, from, until) };
@@ -149,24 +168,18 @@ export async function addOrganizationMemberEntry(
   const period = until ? `[${from},${until})` : openRangeFrom(from);
   const isOngoing = !until;
 
+  if (isOngoing && !confirmClose && (await findOpenMemberConflicts(game, db, organizationId, personId as number, role)).length > 0) {
+    return { ok: false, fieldErrors: { role: "openConflict" } };
+  }
+
   await db.transaction(async (tx) => {
     await ensureGameProfile(tx, game, personId as number);
     // A person can't hold the same role on the same organization twice at
     // once (mirrors the EXCLUDE USING gist(person_id, organization_id, role,
-    // period) constraint) — close whatever else is open for this (person,
-    // org, role) triple before opening a new ongoing one.
+    // period) constraint): the caller confirmed closing whatever else is open
+    // for this (person, org, role) triple before opening a new ongoing one.
     if (isOngoing) {
-      const openElsewhere = await tx
-        .select({ id: organizationMemberships.id, period: organizationMemberships.period })
-        .from(organizationMemberships)
-        .where(
-          and(
-            eq(organizationMemberships.personId, personId as number),
-            eq(organizationMemberships.organizationId, organizationId),
-            eq(organizationMemberships.role, role),
-            sql`${organizationMemberships.period} @> CURRENT_DATE`,
-          ),
-        );
+      const openElsewhere = await findOpenMemberConflicts(game, tx, organizationId, personId as number, role);
       for (const row of openElsewhere) {
         await tx
           .update(organizationMemberships)
@@ -192,6 +205,8 @@ export async function updateOrganizationMemberEntry(
   until: string,
   actorUserId: string,
   expectedOrganizationId?: number,
+  /** The caller confirmed that the open entry of the same role gets closed. Without it, an open entry makes the save fail. */
+  confirmClose = false,
 ): Promise<MemberEntryResult> {
   const { organizationMemberships } = gameTables(game);
   const fieldErrors: MemberEntryFieldErrors = validateEntryFields(role, from, until);
@@ -205,20 +220,13 @@ export async function updateOrganizationMemberEntry(
   const period = until ? `[${from},${until})` : openRangeFrom(from);
   const isOngoing = !until;
 
+  if (isOngoing && !confirmClose && (await findOpenMemberConflicts(game, db, membership.organizationId, membership.personId, role, membershipId)).length > 0) {
+    return { ok: false, fieldErrors: { role: "openConflict" } };
+  }
+
   await db.transaction(async (tx) => {
     if (isOngoing) {
-      const openElsewhere = await tx
-        .select({ id: organizationMemberships.id, period: organizationMemberships.period })
-        .from(organizationMemberships)
-        .where(
-          and(
-            eq(organizationMemberships.personId, membership.personId),
-            eq(organizationMemberships.organizationId, membership.organizationId),
-            eq(organizationMemberships.role, role),
-            sql`${organizationMemberships.period} @> CURRENT_DATE`,
-            ne(organizationMemberships.id, membershipId),
-          ),
-        );
+      const openElsewhere = await findOpenMemberConflicts(game, tx, membership.organizationId, membership.personId, role, membershipId);
       for (const row of openElsewhere) {
         await tx
           .update(organizationMemberships)

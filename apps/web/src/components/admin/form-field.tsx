@@ -9,7 +9,7 @@
 "use client";
 
 import { InfoIcon } from "lucide-react";
-import { Label } from "@/components/ui/label";
+import { Label } from "@osthelia/dashboard-ui/components/label";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { RequiredMark } from "@/components/admin/required-mark";
 import { cn } from "@/lib/utils";

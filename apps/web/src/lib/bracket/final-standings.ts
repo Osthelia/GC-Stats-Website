@@ -20,7 +20,7 @@ export type StageFinalStandingRow = {
   entrantId: number | null;
   rank: number | null;
   placement: number | null;
-  placementLabel: string;
+  placementTo: number | null;
   points: number | null;
   cashPrizeAmount: string | null;
   cashPrizeCurrency: string | null;
@@ -70,19 +70,19 @@ export async function getStageFinalStandings(game: GameSlug, tx: Tx, stageId: nu
     entrantId,
     rank,
     placement: rule.placement,
-    placementLabel: rule.placementLabel!,
+    placementTo: rule.placementTo,
     points: rule.points,
     cashPrizeAmount: rule.cashPrizeAmount,
     cashPrizeCurrency: rule.cashPrizeCurrency,
   });
   for (const result of results) {
     const rule = ruleById.get(result.qualificationId);
-    if (!rule || rule.placement === null || rule.placementLabel === null) continue;
+    if (!rule || rule.placement === null) continue;
     resolvedRuleIds.add(rule.id);
     rows.push(toRow(rule, result.entrantId, result.rank));
   }
   for (const rule of rules) {
-    if (rule.placement === null || rule.placementLabel === null || resolvedRuleIds.has(rule.id)) continue;
+    if (rule.placement === null || resolvedRuleIds.has(rule.id)) continue;
     rows.push(toRow(rule, null, null));
   }
 

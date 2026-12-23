@@ -13,13 +13,13 @@
 
 "use server";
 
-import { logoGameClause, logoGameOf } from "@/lib/admin-logos";
-import { and, eq, ne, isNull, sql } from "drizzle-orm";
+import { logoGameOf, planLogoPeriod } from "@/lib/admin-logos";
+import { and, eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { logos, sharedPeople, PERMISSIONS, gameTables } from "@gc-stats/db";
 import { deleteLogoFiles } from "@gc-stats/storage";
 import { requireActorPermission } from "@/lib/rbac";
-import { openRangeFrom, closeRange } from "@/lib/daterange";
+import { openRangeFrom, closeRange, utcDayBound, utcDayPeriod } from "@/lib/daterange";
 import { closeOpenMemberships } from "@/lib/roster-close";
 import { ROSTER_SOURCE_TEXTS, normalizeRosterSource, validateRosterSource } from "@/lib/roster-source";
 import { isRosterRoleOf, roleHasLanes } from "@/lib/roster-roles";
@@ -36,7 +36,7 @@ export type ResolveItemResult = { ok: true; status: ItemStatus; applyError: stri
 
 const TEAM_COLUMNS = ["name", "shortName", "countryCode", "secondaryCountryCode", "bio", "liquipediaLink", "liquipediaSourced", "isActive", "tags"] as const;
 // A person is a shared identity plus one profile per game, each part has its own table.
-const PERSON_IDENTITY_COLUMNS = ["handle", "firstName", "lastName", "countryCode", "secondaryCountryCode", "bio", "aliases", "pronouns"] as const;
+const PERSON_IDENTITY_COLUMNS = ["handle", "firstName", "lastName", "countryCode", "secondaryCountryCode", "bio", "aliases", "pronouns", "birthDate"] as const;
 const PERSON_PROFILE_COLUMNS = ["liquipediaLink", "liquipediaSourced", "isActive"] as const;
 
 /**
@@ -294,33 +294,24 @@ async function applyChangeRequestItem(
   // --- Logo history -----------------------------------------------------
   if (field === "logo") {
     const v = newValue as { logoId: string; theme: string | null; since: string; until: string | null };
-    const period = v.until ? `[${v.since},${v.until})` : openRangeFrom(v.since);
-    const isOngoing = !v.until;
+    const period = utcDayPeriod(v.since, v.until);
+    // Same rules as an upload from the logo manager.
+    const plan = await planLogoPeriod(game, subjectType, subjectId, v.theme, v.since, v.until ?? "", { replaceSameStart: true });
+    if (plan.conflict) throw new Error("logoOverlap");
     await db.transaction(async (tx) => {
-      if (isOngoing) {
-        const openElsewhere = await tx
-          .select({ id: logos.id, period: logos.period })
-          .from(logos)
-          .where(
-            and(
-              eq(logos.entityType, subjectType),
-              logoGameClause(subjectType, game),
-              eq(logos.entityId, subjectId),
-              v.theme ? eq(logos.theme, v.theme) : isNull(logos.theme),
-              sql`${logos.period} @> CURRENT_TIMESTAMP`,
-            ),
-          );
-        for (const row of openElsewhere) {
-          await tx
-            .update(logos)
-            .set({ period: closeRange(row.period, v.since) })
-            .where(eq(logos.id, row.id));
-        }
+      for (const row of plan.toClose) {
+        await tx
+          .update(logos)
+          .set({ period: closeRange(row.period, utcDayBound(v.since)) })
+          .where(eq(logos.id, row.id));
       }
+      for (const row of plan.toReplace) await tx.delete(logos).where(eq(logos.id, row.id));
       await tx
         .insert(logos)
         .values({ id: v.logoId, entityType: subjectType, entityId: subjectId, game: logoGameOf(subjectType, game), period, theme: v.theme, isVisible: true });
     });
+    // Only once the rows are gone for good, a rolled back write keeps its files.
+    for (const row of plan.toReplace) await deleteLogoFiles(subjectType, row.id).catch(() => {});
     return;
   }
   if (field === "logo_edit") {
@@ -331,29 +322,15 @@ async function applyChangeRequestItem(
       .where(and(eq(logos.id, v.logoId), eq(logos.entityType, subjectType)))
       .limit(1);
     if (!existing) throw new Error("logoNotFound");
-    const period = v.until ? `[${v.since},${v.until})` : openRangeFrom(v.since);
-    const isOngoing = !v.until;
+    const period = utcDayPeriod(v.since, v.until);
+    const plan = await planLogoPeriod(game, subjectType, existing.entityId, v.theme, v.since, v.until ?? "", { excludeId: v.logoId });
+    if (plan.conflict) throw new Error("logoOverlap");
     await db.transaction(async (tx) => {
-      if (isOngoing) {
-        const openElsewhere = await tx
-          .select({ id: logos.id, period: logos.period })
-          .from(logos)
-          .where(
-            and(
-              eq(logos.entityType, subjectType),
-              logoGameClause(subjectType, game),
-              eq(logos.entityId, existing.entityId),
-              v.theme ? eq(logos.theme, v.theme) : isNull(logos.theme),
-              ne(logos.id, v.logoId),
-              sql`${logos.period} @> CURRENT_TIMESTAMP`,
-            ),
-          );
-        for (const row of openElsewhere) {
-          await tx
-            .update(logos)
-            .set({ period: closeRange(row.period, v.since) })
-            .where(eq(logos.id, row.id));
-        }
+      for (const row of plan.toClose) {
+        await tx
+          .update(logos)
+          .set({ period: closeRange(row.period, utcDayBound(v.since)) })
+          .where(eq(logos.id, row.id));
       }
       await tx.update(logos).set({ theme: v.theme, period }).where(eq(logos.id, v.logoId));
     });

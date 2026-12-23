@@ -10,6 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+import { MAX_NUMBER } from "@/lib/admin-validation";
 import { eq, inArray } from "drizzle-orm";
 // adminDb: these reads must see writes made moments earlier.
 import { adminDb as db } from "@gc-stats/db/client";
@@ -71,7 +72,14 @@ export async function resolveMatch(game: GameSlug, input: ResolveMatchInput): Pr
   if (input.winnerId !== match.entrantAId && input.winnerId !== match.entrantBId) {
     throw new MatchResolutionValidationError({ winnerId: "mustBeAMatchParticipant" });
   }
-  if (!Number.isInteger(input.scoreA) || !Number.isInteger(input.scoreB) || input.scoreA < -1 || input.scoreB < -1) {
+  if (
+    !Number.isInteger(input.scoreA) ||
+    !Number.isInteger(input.scoreB) ||
+    input.scoreA < -1 ||
+    input.scoreB < -1 ||
+    input.scoreA > MAX_NUMBER ||
+    input.scoreB > MAX_NUMBER
+  ) {
     throw new MatchResolutionValidationError({ score: "mustBeANonNegativeInteger" });
   }
   if (input.scoreA === -1 && input.scoreB === -1) {

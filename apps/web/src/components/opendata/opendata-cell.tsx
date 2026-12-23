@@ -11,6 +11,7 @@ import { Link } from "@/i18n/navigation";
 import { withGame } from "@/lib/game-href";
 import { CountryBadge } from "@/components/team/country-badge";
 import { FormattedDate } from "@/components/formatted-date";
+import type { GameSlug } from "@gc-stats/db/game";
 import type { OpenDataColumnMeta, OpenDataRow } from "@/lib/opendata/datasets-meta";
 const EMPTY = <span className="text-neutral-600">-</span>;
 const STATUS_STYLE: Record<string, string> = {
@@ -27,16 +28,16 @@ function Pill({ className, children }: { className: string; children: React.Reac
   return <span className={`inline-flex rounded-md px-1.5 py-0.5 text-[11.5px] font-semibold ${className}`}>{children}</span>;
 }
 /** Renders one value of the explorer according to its column type. */
-export function OpenDataCell({ column, row }: { column: OpenDataColumnMeta; row: OpenDataRow }) {
+export function OpenDataCell({ game, column, row }: { game: GameSlug; column: OpenDataColumnMeta; row: OpenDataRow }) {
   const t = useTranslations("openData");
   const value = row[column.key];
   if (value === null || value === undefined || value === "") return EMPTY;
   const linkId = column.link ? row[column.link.linkIdKey ?? column.key] : null;
   const wrapLink = (content: React.ReactNode) =>
     column.link && linkId != null ? (
-      // The datasets are Valorant's, so the links name the game rather than taking the viewer's.
+      // The link names the game of the dataset rather than taking the viewer's.
       <Link
-        href={withGame(`${column.link.path}/${linkId}`, "valorant")}
+        href={withGame(`${column.link.path}/${linkId}`, game)}
         className="text-neutral-100 underline-offset-4 transition-colors hover:text-[#e4ae22] hover:underline active:opacity-70"
       >
         {content}

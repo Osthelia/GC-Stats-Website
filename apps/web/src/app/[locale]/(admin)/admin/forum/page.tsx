@@ -10,9 +10,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { MessageSquare, EyeOff, Trash2 } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
-import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
-import { AdminPagination } from "@/components/admin/admin-pagination";
-import { AdminStatCard } from "@/components/admin/admin-stat-card";
+import { StatCard } from "@osthelia/dashboard-ui/components/card";
 import { ForumMessagesPanel } from "@/components/admin/forum-messages-panel";
 import {
   listAdminForumMessages,
@@ -60,43 +58,40 @@ export default async function AdminForumPage({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <AdminStatCard label={t("statVisible")} value={counts.visible} icon={MessageSquare} color="emerald" />
-        <AdminStatCard label={t("statHidden")} value={counts.hidden} icon={EyeOff} color="amber" />
-        <AdminStatCard label={t("statDeleted")} value={counts.deleted} icon={Trash2} color="destructive" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard label={t("statVisible")} value={counts.visible} icon={MessageSquare} tone="success" />
+        <StatCard label={t("statHidden")} value={counts.hidden} icon={EyeOff} tone="warning" />
+        <StatCard label={t("statDeleted")} value={counts.deleted} icon={Trash2} tone="destructive" />
       </div>
-
-      <AdminSearchSortBar
-        searchPlaceholder={t("searchPlaceholder")}
-        searchSubmitLabel={t("searchSubmit")}
-        searchValue={q}
-        sort={sort}
-        direction={direction}
-        activeWithinValue=""
-        activeWithinLabel=""
-        activeWithinOptions={[]}
-        statusValue={status}
-        statusLabel={t("statusLabel")}
-        statusOptions={[
-          { value: "", label: t("statusAny") },
-          { value: "visible", label: t("status.visible") },
-          { value: "hidden", label: t("status.hidden") },
-          { value: "deleted", label: t("status.deleted") },
-        ]}
-      />
 
       <ForumMessagesPanel
         rows={rows}
         canManage={canManage}
         canSanction={canSanction}
-        sortable={{ pathname: "/admin/forum", sort, direction, query: { q, status, sort, direction } }}
+        sortable={{ pathname: "/admin/forum", sort, direction, query: { q, status } }}
+        pagination={{ page, totalPages, total }}
+        search={{
+          placeholder: t("searchPlaceholder"),
+          value: q,
+          filters: [
+            {
+              key: "status",
+              value: status,
+              label: t("statusLabel"),
+              options: [
+                { value: "", label: t("statusAny") },
+                { value: "visible", label: t("status.visible") },
+                { value: "hidden", label: t("status.hidden") },
+                { value: "deleted", label: t("status.deleted") },
+              ],
+            },
+          ],
+        }}
       />
-
-      <AdminPagination pathname="/admin/forum" page={page} totalPages={totalPages} total={total} query={{ q, status, sort, direction }} label={`${total}`} />
     </div>
   );
 }

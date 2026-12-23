@@ -19,10 +19,10 @@ export default function DevelopersDocPage() {
     { name: "Osthelia/GC-Stats-Documentation", url: "https://github.com/Osthelia/GC-Stats-Documentation" },
   ];
   return (
-    <div className="mx-auto max-w-5xl space-y-5 px-6 py-16">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-6 px-6 py-9 pb-[72px]">
       <LegalPageHeader title={t("title")} />
       <LegalIntro>{t("intro")}</LegalIntro>
-      <div className="space-y-5 pt-6">
+      <div className="space-y-6">
         <SectionCard icon={icons.code} title={t("publicKey.title")}>
           <SectionText>{t("publicKey.body")}</SectionText>
           <SectionList items={[t("publicKey.step1"), t("publicKey.step2"), t("publicKey.step3")]} />
@@ -69,14 +69,12 @@ export default function DevelopersDocPage() {
         <SectionCard icon={icons.code} title={t("apiReference.title")}>
           <div className="flex items-start justify-between gap-4">
             <SectionText>{t("apiReference.body")}</SectionText>
-            <a
-              href="https://docs.gc-stats.app/api/overview"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/developers-doc/api"
               className="inline-flex shrink-0 items-center rounded-lg bg-[#e4ae22] px-4 py-2 text-[13px] font-semibold text-[#0e0e0e] transition hover:bg-[#c9981d] active:scale-95"
             >
               {t("apiReference.badge")}
-            </a>
+            </Link>
           </div>
         </SectionCard>
         <SectionCard icon={icons.github} title={t("openSource.title")}>

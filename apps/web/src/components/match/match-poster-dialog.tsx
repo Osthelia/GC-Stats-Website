@@ -16,13 +16,16 @@ import { toBlob } from "html-to-image";
 import { CheckIcon, CopyIcon, DownloadIcon, Loader2Icon, RotateCcwIcon } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { MatchPoster, POSTER_WIDTH, type PosterData } from "@/components/match/match-poster";
+import { MatchPoster, PosterFooter, POSTER_WIDTH, type PosterData } from "@/components/match/match-poster";
+import { MatchPosterOsthelia, OSTHELIA_CANVAS, OSTHELIA_POSTER_WIDTH } from "@/components/match/match-poster-osthelia";
 import { slugify } from "@/lib/entity-id";
 import { useGame } from "@/lib/use-game";
 
 const PILL_BASE = "rounded-full px-5 py-2 text-[11px] font-black tracking-widest uppercase transition-all duration-200 active:scale-95";
 const PILL_ACTIVE = "bg-[#e4ae22] text-black shadow-[0_0_18px_rgba(228,174,34,0.35)]";
 const PILL_IDLE = "bg-white/5 text-neutral-400 hover:-translate-y-0.5 hover:bg-white/10 hover:text-neutral-200 active:translate-y-0";
+
+type PosterDesign = "classic" | "bigPicture";
 
 type LoadState = { status: "loading" } | { status: "error" } | { status: "ready"; data: PosterData };
 
@@ -38,6 +41,7 @@ export function MatchPosterDialog({ matchId, open, onOpenChange }: { matchId: nu
   const [scale, setScale] = useState(0);
   const [posterHeight, setPosterHeight] = useState(0);
   const [watermark, setWatermark] = useState(false);
+  const [design, setDesign] = useState<PosterDesign>("classic");
   const [attempt, setAttempt] = useState(0);
   const posterRef = useRef<HTMLDivElement>(null);
 
@@ -57,14 +61,22 @@ export function MatchPosterDialog({ matchId, open, onOpenChange }: { matchId: nu
     return () => controller.abort();
   }, [open, matchId, attempt, game]);
 
-  // The poster is a fixed width canvas (POSTER_WIDTH), scaled down to fit the dialog for the preview only.
-  const frameCallback = useCallback((node: HTMLDivElement | null) => {
-    if (!node) return;
-    const observer = new ResizeObserver(() => setScale(node.clientWidth / POSTER_WIDTH));
-    observer.observe(node);
-    setScale(node.clientWidth / POSTER_WIDTH);
-    return () => observer.disconnect();
-  }, []);
+  // The Osthelia design is the end of map scoreboard of Osthelia Widgets, Valorant only (a LoL series has no such board).
+  const hasDesigns = state.status === "ready" && !state.data.games;
+  const activeDesign: PosterDesign = hasDesigns ? design : "classic";
+  const posterWidth = activeDesign === "bigPicture" ? OSTHELIA_POSTER_WIDTH : POSTER_WIDTH;
+
+  // The poster is a fixed width canvas, scaled down to fit the dialog for the preview only.
+  const frameCallback = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (!node) return;
+      const observer = new ResizeObserver(() => setScale(node.clientWidth / posterWidth));
+      observer.observe(node);
+      setScale(node.clientWidth / posterWidth);
+      return () => observer.disconnect();
+    },
+    [posterWidth],
+  );
 
   // The poster height follows its content (map or not, player count), so the frame tracks it.
   const ready = state.status === "ready" && scale > 0;
@@ -77,7 +89,7 @@ export function MatchPosterDialog({ matchId, open, onOpenChange }: { matchId: nu
     return () => observer.disconnect();
   }, [ready]);
 
-  const render = () => toBlob(posterRef.current!, { width: POSTER_WIDTH, height: posterHeight, pixelRatio: 1, cacheBust: false, includeQueryParams: true });
+  const render = () => toBlob(posterRef.current!, { width: posterWidth, height: posterHeight, pixelRatio: 1, cacheBust: false, includeQueryParams: true });
 
   const download = async () => {
     if (!posterRef.current || state.status !== "ready") return;
@@ -89,7 +101,7 @@ export function MatchPosterDialog({ matchId, open, onOpenChange }: { matchId: nu
       const { match } = state.data;
       const mapName = mapId != null ? choices.find((c) => c.id === mapId)?.label : null;
       const link = document.createElement("a");
-      link.download = `${["gcs", slugify(match.a.displayName), "vs", slugify(match.b.displayName), mapName ? slugify(mapName) : null].filter(Boolean).join("-")}.png`;
+      link.download = `${["gcs", slugify(match.a.displayName), "vs", slugify(match.b.displayName), mapName ? slugify(mapName) : null, activeDesign === "bigPicture" ? "big-picture" : null].filter(Boolean).join("-")}.png`;
       link.href = URL.createObjectURL(blob);
       link.click();
       URL.revokeObjectURL(link.href);
@@ -133,6 +145,7 @@ export function MatchPosterDialog({ matchId, open, onOpenChange }: { matchId: nu
         : state.data.maps
             .filter((m) => m.isCompleted && m.teamAScore != null && m.teamBScore != null && !(m.teamAScore === -1 && m.teamBScore === -1))
             .map((m) => ({ id: m.id, label: m.mapName }));
+  const selectedMap = state.status === "ready" && mapId != null ? (state.data.maps.find((m) => m.id === mapId) ?? null) : null;
   const url = typeof window === "undefined" ? "" : `${window.location.host}/${game}/match/${matchId}`;
 
   return (
@@ -140,8 +153,25 @@ export function MatchPosterDialog({ matchId, open, onOpenChange }: { matchId: nu
       <DialogContent className="sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle>{t("title")}</DialogTitle>
-          <DialogDescription>{t(state.status === "ready" && state.data.games ? "descriptionGames" : "description", { width: POSTER_WIDTH })}</DialogDescription>
+          <DialogDescription>{t(state.status === "ready" && state.data.games ? "descriptionGames" : "description", { width: posterWidth })}</DialogDescription>
         </DialogHeader>
+
+        {hasDesigns && (
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label={t("design")}>
+            {(["classic", "bigPicture"] as const).map((d) => (
+              <button
+                key={d}
+                type="button"
+                role="tab"
+                aria-selected={design === d}
+                onClick={() => setDesign(d)}
+                className={`${PILL_BASE} ${design === d ? PILL_ACTIVE : PILL_IDLE}`}
+              >
+                {t(d === "classic" ? "designClassic" : "designBigPicture")}
+              </button>
+            ))}
+          </div>
+        )}
 
         {choices.length > 0 && (
           <div className="flex flex-wrap gap-2" role="tablist" aria-label={tMatch("maps")}>
@@ -179,9 +209,32 @@ export function MatchPosterDialog({ matchId, open, onOpenChange }: { matchId: nu
           }}
         >
           {state.status === "ready" && scale > 0 && (
-            <div style={{ width: POSTER_WIDTH, transform: `scale(${scale})`, transformOrigin: "top left" }}>
-              <div ref={posterRef} style={{ width: POSTER_WIDTH }}>
-                <MatchPoster data={state.data} mapId={mapId} url={url} watermark={watermark} />
+            <div style={{ width: posterWidth, transform: `scale(${scale})`, transformOrigin: "top left" }}>
+              <div ref={posterRef} style={{ width: posterWidth }}>
+                {activeDesign === "bigPicture" ? (
+                  <>
+                    <MatchPosterOsthelia
+                      a={state.data.match.a}
+                      b={state.data.match.b}
+                      scoreA={selectedMap ? selectedMap.teamAScore : state.data.match.scoreA}
+                      scoreB={selectedMap ? selectedMap.teamBScore : state.data.match.scoreB}
+                      playersA={selectedMap ? selectedMap.playersA : state.data.aggregated.playersA}
+                      playersB={selectedMap ? selectedMap.playersB : state.data.aggregated.playersB}
+                      mapName={selectedMap?.mapName ?? null}
+                      playedMapNames={state.data.maps
+                        .filter((m) => m.isCompleted && m.teamAScore != null && m.teamBScore != null && !(m.teamAScore === -1 && m.teamBScore === -1))
+                        .map((m) => m.mapName)}
+                      tournamentLogoUrl={state.data.tournamentLogoUrl ?? null}
+                    />
+                    {watermark && (
+                      <div className="px-4 py-3" data-site-theme="dark" style={{ background: OSTHELIA_CANVAS }}>
+                        <PosterFooter url={url} />
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <MatchPoster data={state.data} mapId={mapId} url={url} watermark={watermark} />
+                )}
               </div>
             </div>
           )}

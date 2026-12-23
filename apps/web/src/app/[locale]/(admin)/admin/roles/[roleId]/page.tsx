@@ -9,7 +9,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Link, redirect } from "@/i18n/navigation";
+import { redirect } from "@/i18n/navigation";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { getGlobalRoleDetail } from "@/lib/admin-roles";
 import { requireAdminAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
@@ -41,20 +44,17 @@ export default async function AdminRolePage({ params }: { params: Promise<{ loca
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <Link href="/admin/roles" className="text-sm text-muted-foreground hover:text-foreground">
-            {t("backToList")}
-          </Link>
-          <h1 className="mt-1 text-2xl font-semibold">{role.name}</h1>
-        </div>
-        {!role.isSuperAdmin && <RoleDeleteButton roleId={role.id} roleName={role.name} />}
-      </div>
+      <PageHeader
+        back={<AdminBackLink href="/admin/roles" label={t("backToList")} />}
+        badges={role.isSuperAdmin ? <Badge>{t("protectedBadge")}</Badge> : undefined}
+        title={role.name}
+        actions={role.isSuperAdmin ? undefined : <RoleDeleteButton roleId={role.id} roleName={role.name} />}
+      />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-6">
           <RoleRenameForm roleId={role.id} initialName={role.name} />
-          <RoleMembersPanel roleId={role.id} initialMembers={role.members} />
+          <RoleMembersPanel group={`gc-stats:${role.groupSlug}`} members={role.members} />
         </div>
         <RolePermissionsForm roleId={role.id} isSuperAdmin={role.isSuperAdmin} initialPermissions={role.permissionNames} />
       </div>

@@ -13,6 +13,7 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { placementLabel } from "@/lib/placement";
 import { ChevronRightIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { slugify } from "@/lib/entity-id";
@@ -58,6 +59,7 @@ function TournamentName({ tournament, className }: { tournament: PointsTableTour
 
 export function PointsRankingTable({ tournaments, categories, rows }: { tournaments: PointsTableTournament[]; categories: string[]; rows: PointsTableRow[] }) {
   const t = useTranslations("pointsPage");
+  const tPlacement = useTranslations("placement");
   const locale = useLocale();
   const [selected, setSelected] = useState<PointsTableRow | null>(null);
   const numberFmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 0, signDisplay: "exceptZero" });
@@ -195,7 +197,7 @@ export function PointsRankingTable({ tournaments, categories, rows }: { tourname
                           <div key={index} className="flex items-center gap-3 rounded-lg border border-neutral-800 bg-white/[0.03] px-3 py-2">
                             <div className="flex min-w-0 flex-1 flex-col">
                               <span className="truncate text-[12px] font-semibold text-neutral-100">
-                                {entry.kind === "placement" ? entry.label : entry.stageName}
+                                {entry.kind === "placement" ? placementLabel(tPlacement, entry.placement, entry.placementTo) : entry.stageName}
                               </span>
                               <span className="truncate font-mono text-[10px] text-neutral-500">
                                 {entry.kind === "placement"

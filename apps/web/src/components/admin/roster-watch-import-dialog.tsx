@@ -11,12 +11,12 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Download, Loader2 } from "lucide-react";
+import { Download } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { TournamentPicker } from "@/components/admin/tournament-picker";
 import { importTournamentAccounts, listTournamentStagesForRosterWatch, searchTournamentsForRosterWatch } from "@/actions/admin-roster-watch";
 
@@ -74,60 +74,49 @@ export function RosterWatchImportDialog() {
     });
   }
 
-  const stageItems = { [ALL_STAGES]: t("allStages"), ...Object.fromEntries(stageOptions.map((stage) => [String(stage.id), stage.name])) };
+  const stageChoices = [{ value: ALL_STAGES, label: t("allStages") }, ...stageOptions.map((stage) => ({ value: String(stage.id), label: stage.name }))];
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && setOpen(next)}>
-      <DialogTrigger render={<Button variant="outline" />}>
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
         <Download />
         {t("button")}
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("title")}</DialogTitle>
-          <DialogDescription>{t("description")}</DialogDescription>
-        </DialogHeader>
+      </Button>
+      <AdminFormDialog
+        open={open}
+        onOpenChange={setOpen}
+        title={t("title")}
+        description={t("description")}
+        submitLabel={isPending ? t("importing") : t("submit")}
+        cancelLabel={t("cancel")}
+        onSubmit={handleImport}
+        pending={isPending}
+        submitDisabled={!tournament || loadingStages}
+      >
+        <AdminField label={t("tournament")} htmlFor="rw-import-tournament" required error={errors.tournament}>
+          <TournamentPicker
+            id="rw-import-tournament"
+            value={tournament}
+            onChange={handleTournamentChange}
+            placeholder={t("tournamentPlaceholder")}
+            searchPlaceholder={t("tournamentSearch")}
+            noResultsLabel={t("tournamentNoResults")}
+            search={searchTournamentsForRosterWatch}
+          />
+        </AdminField>
 
-        <div className="flex flex-col gap-4 py-2">
-          <FormField label={t("tournament")} htmlFor="rw-import-tournament" required error={errors.tournament}>
-            <TournamentPicker
-              id="rw-import-tournament"
-              value={tournament}
-              onChange={handleTournamentChange}
-              placeholder={t("tournamentPlaceholder")}
-              searchPlaceholder={t("tournamentSearch")}
-              noResultsLabel={t("tournamentNoResults")}
-              search={searchTournamentsForRosterWatch}
-            />
-          </FormField>
-
-          <FormField label={t("stage")} htmlFor="rw-import-stage" required error={errors.stage}>
-            <Select items={stageItems} value={stageId} onValueChange={(v) => setStageId(v ?? ALL_STAGES)} disabled={!tournament || loadingStages}>
-              <SelectTrigger id="rw-import-stage" className="w-full" aria-invalid={!!errors.stage}>
-                {loadingStages ? <Loader2 className="size-4 animate-spin text-muted-foreground" /> : <SelectValue />}
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL_STAGES}>{t("allStages")}</SelectItem>
-                {stageOptions.map((stage) => (
-                  <SelectItem key={stage.id} value={String(stage.id)}>
-                    {stage.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
-        </div>
-
-        <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleImport} disabled={isPending || !tournament || loadingStages}>
-            {isPending ? <Loader2 className="animate-spin" /> : <Download />}
-            {isPending ? t("importing") : t("submit")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        <AdminField label={t("stage")} htmlFor="rw-import-stage" required error={errors.stage}>
+          <AdminSelectField
+            id="rw-import-stage"
+            invalid={!!errors.stage}
+            value={stageId}
+            options={stageChoices}
+            loading={loadingStages}
+            disabled={!tournament || loadingStages}
+            onValueChange={(value) => setStageId(value || ALL_STAGES)}
+          />
+        </AdminField>
+      </AdminFormDialog>
+    </>
   );
 }

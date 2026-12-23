@@ -12,6 +12,7 @@ import type { PlayerTeamHistoryEntry } from "@/lib/player-page-data";
 import { TeamBadge } from "@/components/home/team-badge";
 import { displayMonthYear } from "@/lib/daterange";
 import { slugify } from "@/lib/entity-id";
+import { RosterAnnouncementLinks } from "@/components/site/roster-announcement-links";
 import { LaneIcons } from "@/components/match/lol-icon";
 
 // Same role-group accent colors as `TeamRoster` (mirrors V1's RosterRole),
@@ -24,7 +25,15 @@ function roleAccent(role: string): { badgeBg: string; badgeText: string } {
   return { badgeBg: "rgba(192,132,252,0.12)", badgeText: "#d8b4fe" };
 }
 
-export async function PlayerCurrentTeam({ teams, pronouns }: { teams: PlayerTeamHistoryEntry[]; pronouns?: number | null }) {
+export async function PlayerCurrentTeam({
+  teams,
+  pronouns,
+  showAnnouncements = false,
+}: {
+  teams: PlayerTeamHistoryEntry[];
+  pronouns?: number | null;
+  showAnnouncements?: boolean;
+}) {
   const t = await getTranslations("playerPage");
   const tRoles = await getTranslations("teamPage.role");
 
@@ -39,31 +48,33 @@ export async function PlayerCurrentTeam({ teams, pronouns }: { teams: PlayerTeam
           {teams.map((team) => {
             const accent = roleAccent(team.role);
             return (
-              <Link
+              <div
                 key={`${team.teamId}-${team.role}`}
-                href={`/team/${team.teamId}/${slugify(team.teamName)}`}
-                className="flex items-center gap-3 rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] p-3 transition-colors hover:border-neutral-700"
+                className="rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] transition-colors hover:border-neutral-700"
               >
-                <TeamBadge tag={team.teamShortName ?? team.teamName} logoUrl={team.teamLogoUrl} logoUrlLight={team.teamLogoUrlLight} size={40} />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold tracking-tight text-[var(--gcs-text)]">{team.teamName}</p>
-                  <div className="mt-1 flex min-w-0 items-center gap-2">
-                    <span
-                      className="flex-none rounded-sm px-1.5 py-0.5 font-mono text-[8px] font-black tracking-widest uppercase"
-                      style={{
-                        background: accent.badgeBg,
-                        color: accent.badgeText,
-                      }}
-                    >
-                      {tRoles.has(team.role) ? tRoles(team.role, { pronouns: pronouns ?? 2 }) : team.role}
-                    </span>
-                    <LaneIcons lanes={team.lanes} size={14} />
-                    <span className="truncate font-mono text-[9px] font-bold tracking-widest text-neutral-500 uppercase">
-                      {displayMonthYear(team.since, t("unknownDate"))}
-                    </span>
+                <Link href={`/team/${team.teamId}/${slugify(team.teamName)}`} className="flex items-center gap-3 p-3 active:opacity-70">
+                  <TeamBadge tag={team.teamShortName ?? team.teamName} logoUrl={team.teamLogoUrl} logoUrlLight={team.teamLogoUrlLight} size={40} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-bold tracking-tight text-[var(--gcs-text)]">{team.teamName}</p>
+                    <div className="mt-1 flex min-w-0 items-center gap-2">
+                      <span
+                        className="flex-none rounded-sm px-1.5 py-0.5 font-mono text-[8px] font-black tracking-widest uppercase"
+                        style={{
+                          background: accent.badgeBg,
+                          color: accent.badgeText,
+                        }}
+                      >
+                        {tRoles.has(team.role) ? tRoles(team.role, { pronouns: pronouns ?? 2 }) : team.role}
+                      </span>
+                      <LaneIcons lanes={team.lanes} size={14} />
+                      <span className="truncate font-mono text-[9px] font-bold tracking-widest text-neutral-500 uppercase">
+                        {displayMonthYear(team.since, t("unknownDate"))}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </Link>
+                </Link>
+                {showAnnouncements && <RosterAnnouncementLinks joinSource={team.joinSource} leftSource={null} className="pr-3 pb-3 pl-16" />}
+              </div>
             );
           })}
         </div>

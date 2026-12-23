@@ -7,21 +7,16 @@
  */
 
 import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import type { ReportStatus } from "@/lib/admin-reports";
 
-const STYLES: Record<ReportStatus, string> = {
-  pending: "bg-amber-400/10 text-amber-300 border-amber-400/20",
-  resolved: "bg-emerald-400/10 text-emerald-300 border-emerald-400/20",
-  dismissed: "bg-muted text-muted-foreground border-border",
+const VARIANTS: Record<ReportStatus, "warning" | "success" | "secondary"> = {
+  pending: "warning",
+  resolved: "success",
+  dismissed: "secondary",
 };
 
 export function ReportStatusBadge({ status }: { status: ReportStatus }) {
   const t = useTranslations("admin.reports");
-  return (
-    <Badge variant="outline" className={cn(STYLES[status])}>
-      {t(`status.${status}`)}
-    </Badge>
-  );
+  return <Badge variant={VARIANTS[status]}>{t(`status.${status}`)}</Badge>;
 }

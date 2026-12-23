@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - report-review-dialog
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -13,11 +13,11 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { ShieldAlert } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { SanctionDialog } from "@/components/admin/sanction-dialog";
 import { resolveReport, type ReportFieldErrors } from "@/actions/admin-reports";
 import { hideForumMessage } from "@/actions/admin-forum";
@@ -83,55 +83,41 @@ export function ReportReviewDialog({
 
   return (
     <>
-      <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{action === "resolved" ? t("resolveTitle") : t("dismissTitle")}</DialogTitle>
-            <DialogDescription>{report?.reason}</DialogDescription>
-          </DialogHeader>
+      <AdminFormDialog
+        open={open}
+        onOpenChange={onOpenChange}
+        title={action === "resolved" ? t("resolveTitle") : t("dismissTitle")}
+        description={report?.reason}
+        submitLabel={action === "resolved" ? t("resolveConfirm") : t("dismissConfirm")}
+        cancelLabel={t("cancel")}
+        onSubmit={handleSubmit}
+        pending={isPending}
+      >
+        <AdminField label={t("noteLabel")} htmlFor="report-note" required error={err}>
+          <Textarea
+            id="report-note"
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder={t("notePlaceholder")}
+            aria-invalid={!!fieldErrors.note}
+            rows={4}
+          />
+        </AdminField>
 
-          <div className="flex flex-col gap-4 py-2">
-            <FormField label={t("noteLabel")} htmlFor="report-note" required error={err}>
-              <Textarea
-                id="report-note"
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder={t("notePlaceholder")}
-                aria-invalid={!!fieldErrors.note}
-                rows={4}
-              />
-            </FormField>
+        {action === "resolved" && report?.reportedMessageId != null && (
+          <label className="flex items-center gap-2 text-sm">
+            <Checkbox checked={hideMessage} onCheckedChange={(checked) => setHideMessage(checked === true)} />
+            {t("hideMessageLabel")}
+          </label>
+        )}
 
-            {action === "resolved" && report?.reportedMessageId != null && (
-              <label className="flex items-center gap-2 text-sm">
-                <Checkbox checked={hideMessage} onCheckedChange={(checked) => setHideMessage(checked === true)} />
-                {t("hideMessageLabel")}
-              </label>
-            )}
-
-            {action === "resolved" && (
-              <Button type="button" variant="outline" size="sm" className="w-fit" onClick={() => setSanctioning(true)} disabled={isPending}>
-                <ShieldAlert className="size-4" />
-                {t("sanctionButton")}
-              </Button>
-            )}
-          </div>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-              {t("cancel")}
-            </Button>
-            <Button
-              onClick={handleSubmit}
-              disabled={isPending}
-              className={action === "resolved" ? "bg-emerald-600 hover:bg-emerald-700" : undefined}
-              variant={action === "dismissed" ? "outline" : "default"}
-            >
-              {isPending ? t("saving") : action === "resolved" ? t("resolveConfirm") : t("dismissConfirm")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        {action === "resolved" && (
+          <Button type="button" variant="outline" size="sm" className="w-fit" onClick={() => setSanctioning(true)} disabled={isPending}>
+            <ShieldAlert />
+            {t("sanctionButton")}
+          </Button>
+        )}
+      </AdminFormDialog>
 
       <SanctionDialog
         open={sanctioning}

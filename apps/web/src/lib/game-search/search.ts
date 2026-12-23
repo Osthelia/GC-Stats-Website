@@ -27,6 +27,7 @@ import { listEsportsPuuids } from "@/lib/val-esports-accounts";
 import { readAccountGames, readStoredGames } from "@/lib/matchlist-store";
 import { historyReach, orderGames, orderSuggestions, PLAYING_ROLES, type HistoryReach } from "./suggestions";
 import { searchTargets, type SearchTarget } from "./clients";
+import { ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 
 export type GameSearchError =
   | { kind: "mapNotFound" }
@@ -90,7 +91,7 @@ async function suggestTeam(game: GameSlug, mapId: number, entrantId: number, sch
     db
       .select({ personId: entrantMembers.personId, role: entrantMembers.role, isStarter: entrantMembers.isStarter })
       .from(entrantMembers)
-      .where(eq(entrantMembers.entrantId, entrantId)),
+      .where(and(eq(entrantMembers.entrantId, entrantId), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES))),
   ]);
   let roster = members;
   if (roster.length === 0 && entrant.teamId !== null) {

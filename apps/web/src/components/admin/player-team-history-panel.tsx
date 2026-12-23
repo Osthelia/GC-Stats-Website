@@ -8,500 +8,234 @@
 
 "use client";
 
-import { useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useMemo, useState, useTransition } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { TeamPicker } from "@/components/admin/team-picker";
+import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { useRouter } from "@/i18n/navigation";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Segmented } from "@osthelia/dashboard-ui/components/segmented";
+import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { CountryFlag } from "@/components/admin/country-flag";
-import { RequiredMark } from "@/components/admin/required-mark";
-import { RosterLeftFields } from "@/components/admin/roster-left-fields";
-import { RosterSourceField } from "@/components/admin/roster-source-field";
-import {
-  addPlayerTeamHistoryEntry,
-  updatePlayerTeamHistoryEntry,
-  type AddTeamHistoryFieldErrors,
-  type TeamHistoryEntryFieldErrors,
-} from "@/actions/admin-players";
+import { PlayerTeamHistoryDialog } from "@/components/admin/player-team-history-dialog";
+import { LaneIcons } from "@/components/match/lol-icon";
+import { Link } from "@/i18n/navigation";
 import { deleteRosterMembership } from "@/actions/admin-teams";
-import { useRosterConflicts } from "@/components/admin/roster-conflict-dialog";
-import { ROSTER_ROLES, rosterRoleStyles, rosterRolesFor, roleHasLanes } from "@/lib/roster-roles";
-import { LanePicker } from "@/components/admin/lane-picker";
+import { ROSTER_ROLES, rosterRoleStyles } from "@/lib/roster-roles";
 import { gameHasLanes } from "@gc-stats/db/game";
-import type { LeagueRole } from "@gc-stats/lol-stats-engine";
 import { cn } from "@/lib/utils";
 import type { AdminPlayerTeamHistoryEntry } from "@/lib/admin-players";
+import { formatCalendarDate } from "@/lib/calendar-date";
 import { useGame } from "@/lib/use-game";
-import { useRouter } from "@/i18n/navigation";
 
-function today() {
-  return new Date().toISOString().slice(0, 10);
-}
+type StatusFilter = "all" | "current" | "past";
 
-const roleItemsFor = (t: ReturnType<typeof useTranslations>) => Object.fromEntries(ROSTER_ROLES.map((r) => [r, t(`role.${r}` as "role.player")]));
-
-/**
- * One team-history card, editable in place — player-side mirror of
- * admin/team-roster-panel.tsx's RosterRow (see that file for the V1
- * roster-entry-card rationale: role/joined/left/inactive as real inputs on
- * every card, current or past).
- */
-function TeamHistoryCard({
-  entry,
+/** Team history of a player: current and past stints in one table, added and edited from a modal. */
+export function PlayerTeamHistoryPanel({
   playerId,
   playerHandle,
+  entries,
   canEdit,
-  onSaved,
-  onDeleted,
 }: {
-  entry: AdminPlayerTeamHistoryEntry;
   playerId: number;
   playerHandle: string;
+  entries: AdminPlayerTeamHistoryEntry[];
   canEdit: boolean;
-  onSaved: (updated: AdminPlayerTeamHistoryEntry) => void;
-  onDeleted: (membershipId: number) => void;
 }) {
   const game = useGame();
   const t = useTranslations("admin.players.edit");
+  const locale = useLocale();
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [role, setRole] = useState<(typeof ROSTER_ROLES)[number]>(entry.role as (typeof ROSTER_ROLES)[number]);
-  const [from, setFrom] = useState(entry.since ?? today());
-  const [until, setUntil] = useState(entry.until ?? "");
-  const [hasLeft, setHasLeft] = useState(entry.hasLeft);
-  const [inactiveSince, setInactiveSince] = useState(entry.inactiveSince ?? "");
-  const [joinSource, setJoinSource] = useState(entry.joinSource ?? "");
-  const [leftSource, setLeftSource] = useState(entry.leftSource ?? "");
-  const [lanes, setLanes] = useState<LeagueRole[]>(entry.lanes);
-  const [fieldErrors, setFieldErrors] = useState<TeamHistoryEntryFieldErrors>({});
-  const [confirmOpen, setConfirmOpen] = useState(false);
-  const { resolveConflicts, dialog: conflictDialog } = useRosterConflicts();
+  const [editing, setEditing] = useState<AdminPlayerTeamHistoryEntry | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [deleting, setDeleting] = useState<AdminPlayerTeamHistoryEntry | null>(null);
+  const [status, setStatus] = useState<StatusFilter>("all");
 
-  const roleItems = roleItemsFor(t);
-  const err = (field: keyof TeamHistoryEntryFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}` as "error.invalid") : undefined);
+  // Calendar dates (no time, no timezone), so no timezone aware <FormattedDate>.
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }), [locale]);
+  const formatDate = (value: string | null) => formatCalendarDate(dateFormat, value, "-");
 
-  async function handleSave() {
-    setFieldErrors({});
-    const closeIds = hasLeft ? [] : await resolveConflicts(playerId, playerHandle, entry.teamId, entry.membershipId);
-    if (!closeIds) return;
-    startTransition(async () => {
-      const result = await updatePlayerTeamHistoryEntry(
-        game,
-        entry.membershipId,
-        role,
-        from,
-        until,
-        hasLeft,
-        inactiveSince,
-        joinSource,
-        hasLeft ? leftSource : "",
-        closeIds,
-        lanes,
-      );
-      if (!result.ok) {
-        setFieldErrors(result.fieldErrors);
-        return;
-      }
-      onSaved({
-        ...entry,
-        role,
-        since: from,
-        until: until || null,
-        hasLeft,
-        isCurrent: !hasLeft,
-        inactiveSince: inactiveSince || null,
-        joinSource: joinSource.trim() || null,
-        leftSource: hasLeft ? leftSource.trim() || null : null,
-        lanes: roleHasLanes(role) ? lanes : [],
-      });
-      toast.success(t("historyAddSubmit"));
-    });
-  }
+  const counts = useMemo(() => ({ current: entries.filter((e) => e.isCurrent).length, past: entries.filter((e) => !e.isCurrent).length }), [entries]);
+  const rows = useMemo(() => (status === "all" ? entries : entries.filter((e) => (status === "current") === e.isCurrent)), [entries, status]);
 
   function handleDelete() {
-    setConfirmOpen(false);
+    if (!deleting) return;
+    const target = deleting;
     startTransition(async () => {
-      const result = await deleteRosterMembership(game, entry.membershipId);
+      const result = await deleteRosterMembership(game, target.membershipId);
+      setDeleting(null);
       if (!result.ok) {
         toast.error(t("historyDeleteError"));
         return;
       }
-      onDeleted(entry.membershipId);
-      toast.success(t("historyDelete"));
+      router.refresh();
+      toast.success(t("historyDeleteSuccess"));
     });
   }
 
-  const styles = rosterRoleStyles(role, !!inactiveSince);
-  const initial = entry.teamName.trim().charAt(0).toUpperCase() || "?";
+  const columns = useMemo<ColumnDef<AdminPlayerTeamHistoryEntry>[]>(
+    () => [
+      {
+        accessorKey: "teamName",
+        header: ({ column }) => <SortHeader column={column}>{t("historyColumnTeam")}</SortHeader>,
+        cell: ({ row }) => (
+          <Link href={`/admin/teams/${row.original.teamId}`} className="flex w-fit items-center gap-2 font-medium hover:underline">
+            <CountryFlag code={row.original.teamCountryCode} secondaryCode={row.original.teamSecondaryCountryCode} className="size-3.5 shrink-0" />
+            {row.original.teamName}
+          </Link>
+        ),
+      },
+      {
+        id: "role",
+        accessorFn: (entry) => ROSTER_ROLES.indexOf(entry.role as (typeof ROSTER_ROLES)[number]),
+        header: ({ column }) => <SortHeader column={column}>{t("historyAddRole")}</SortHeader>,
+        cell: ({ row }) => {
+          const styles = rosterRoleStyles(row.original.role, !!row.original.inactiveSince);
+          return (
+            <Badge variant="outline" className={cn("border-transparent", styles.badgeBg, styles.badgeText)}>
+              {t(`role.${row.original.role}` as "role.player")}
+            </Badge>
+          );
+        },
+      },
+      ...(gameHasLanes(game)
+        ? [
+            {
+              id: "lanes",
+              header: t("historyColumnLanes"),
+              enableSorting: false,
+              cell: ({ row }) => {
+                const lanes = row.original.lanes.length > 0 ? row.original.lanes : row.original.gameLanes;
+                return lanes.length > 0 ? (
+                  <LaneIcons lanes={lanes} size={18} className={row.original.lanes.length === 0 ? "opacity-50" : ""} />
+                ) : (
+                  <span className="text-muted-foreground">-</span>
+                );
+              },
+            } satisfies ColumnDef<AdminPlayerTeamHistoryEntry>,
+          ]
+        : []),
+      {
+        id: "since",
+        accessorFn: (entry) => entry.since ?? "",
+        header: ({ column }) => <SortHeader column={column}>{t("historyAddFromLabel")}</SortHeader>,
+        cell: ({ row }) => <span className="text-muted-foreground">{formatDate(row.original.since)}</span>,
+      },
+      {
+        id: "until",
+        accessorFn: (entry) => entry.until ?? "9999-12-31",
+        header: ({ column }) => <SortHeader column={column}>{t("historyAddUntilLabel")}</SortHeader>,
+        cell: ({ row }) => <span className="text-muted-foreground">{row.original.until ? formatDate(row.original.until) : "-"}</span>,
+      },
+      {
+        id: "status",
+        accessorFn: (entry) => (entry.isCurrent ? "0" : "1"),
+        header: ({ column }) => <SortHeader column={column}>{t("historyColumnStatus")}</SortHeader>,
+        cell: ({ row }) => (
+          <div className="flex flex-wrap gap-1">
+            <Badge variant={row.original.isCurrent ? "success" : "secondary"}>{row.original.isCurrent ? t("historyCurrent") : t("historyPast")}</Badge>
+            {row.original.inactiveSince && <Badge variant="warning">{t("historyInactiveSince", { date: formatDate(row.original.inactiveSince) })}</Badge>}
+          </div>
+        ),
+      },
+      {
+        id: "actions",
+        header: "",
+        enableSorting: false,
+        cell: ({ row }) =>
+          canEdit ? (
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" size="sm" onClick={() => setEditing(row.original)}>
+                <PencilIcon />
+                {t("historyEdit")}
+              </Button>
+              <Button
+                variant="outline"
+                size="icon-sm"
+                aria-label={t("historyDelete")}
+                onClick={() => setDeleting(row.original)}
+                className="text-destructive hover:text-destructive"
+              >
+                <Trash2Icon />
+              </Button>
+            </div>
+          ) : null,
+      },
+    ],
+    // formatDate only changes with the locale.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [canEdit, game, locale, t],
+  );
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border">
-      <div className={cn("h-1 w-full shrink-0", styles.bar)} />
-      <div className="flex flex-1 flex-col gap-3 p-3">
-        <div className="flex items-center gap-2.5">
-          <div className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-black", styles.badgeBg, styles.badgeText)}>
-            {initial}
-          </div>
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <div className="flex min-w-0 items-center gap-1.5 truncate font-medium">
-              <CountryFlag code={entry.teamCountryCode} secondaryCode={entry.teamSecondaryCountryCode} className="size-3.5 shrink-0" />
-              <span className="truncate">{entry.teamName}</span>
-            </div>
-            {!entry.isCurrent && (
-              <Badge variant="outline" className="w-fit">
-                {t("historyPast")}
-              </Badge>
-            )}
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-col gap-1">
-            <Label className="text-[11px] text-muted-foreground">
-              {t("historyAddRole")}
-              <RequiredMark />
-            </Label>
-            <Select items={roleItems} value={role} onValueChange={(v) => v && setRole(v as (typeof ROSTER_ROLES)[number])} disabled={!canEdit}>
-              <SelectTrigger aria-label={t("historyAddRole")} aria-invalid={!!fieldErrors.role} className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {rosterRolesFor(game).map((r) => (
-                  <SelectItem key={r} value={r}>
-                    {roleItems[r]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            {err("role") && (
-              <p role="alert" className="text-xs text-destructive">
-                {err("role")}
-              </p>
-            )}
-          </div>
-          {gameHasLanes(game) && roleHasLanes(role) && (
-            <LanePicker lanes={lanes} onChange={setLanes} gameLanes={entry.gameLanes} invalid={!!fieldErrors.lanes} disabled={!canEdit} />
-          )}
-          <div className="grid grid-cols-2 gap-2">
-            <div className="flex flex-col gap-1">
-              <Label className="text-[11px] text-muted-foreground">
-                {t("historyAddFromLabel")}
-                <RequiredMark />
-              </Label>
-              <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} aria-invalid={!!fieldErrors.from} disabled={!canEdit} />
-              {err("from") && (
-                <p role="alert" className="text-xs text-destructive">
-                  {err("from")}
-                </p>
-              )}
-            </div>
-            <RosterLeftFields
-              idPrefix={`history-row-${entry.membershipId}`}
-              hasLeft={hasLeft}
-              until={until}
-              onChange={(left, date) => {
-                setHasLeft(left);
-                setUntil(date);
-              }}
-              error={err("until")}
-              disabled={!canEdit}
-            />
-          </div>
-          <div className="flex flex-col gap-1">
-            <Label className="text-[11px] text-muted-foreground">{t("historyInactiveSinceLabel")}</Label>
-            <Input
-              type="date"
-              value={inactiveSince}
-              onChange={(e) => setInactiveSince(e.target.value)}
-              aria-invalid={!!fieldErrors.inactiveSince}
-              disabled={!canEdit}
-            />
-            {err("inactiveSince") && (
-              <p role="alert" className="text-xs text-destructive">
-                {err("inactiveSince")}
-              </p>
-            )}
-          </div>
-          <RosterSourceField
-            id={`history-row-${entry.membershipId}-join-source`}
-            kind="join"
-            value={joinSource}
-            onChange={setJoinSource}
-            error={fieldErrors.joinSource}
-            disabled={!canEdit}
-          />
-          {hasLeft && (
-            <RosterSourceField
-              id={`history-row-${entry.membershipId}-left-source`}
-              kind="left"
-              value={leftSource}
-              onChange={setLeftSource}
-              error={fieldErrors.leftSource}
-              disabled={!canEdit}
-            />
-          )}
-        </div>
-
+    <section className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold">{t("sectionHistory")}</h2>
         {canEdit && (
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" disabled={isPending} onClick={handleSave} className="flex-1">
-              {t("save")}
-            </Button>
-            <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setConfirmOpen(true)} className="text-destructive hover:text-destructive">
-              {t("historyDelete")}
-            </Button>
-          </div>
+          <Button onClick={() => setCreating(true)}>
+            <PlusIcon />
+            {t("historyAddTitle")}
+          </Button>
         )}
       </div>
 
-      <ConfirmDialog
-        open={confirmOpen}
-        onOpenChange={setConfirmOpen}
-        title={t("confirmTitle")}
-        description={t("historyDeleteConfirm", { team: entry.teamName })}
+      <DataTable
+        columns={columns}
+        data={rows}
+        getRowId={(row) => String(row.membershipId)}
+        empty={t("historyEmpty")}
+        initialSorting={[
+          { id: "status", desc: false },
+          { id: "since", desc: true },
+        ]}
+        toolbar={(table) => (
+          <div className="flex flex-wrap items-center gap-3">
+            <Input
+              value={(table.getState().globalFilter as string) ?? ""}
+              onChange={(e) => table.setGlobalFilter(e.target.value)}
+              placeholder={t("historySearchPlaceholder")}
+              aria-label={t("historySearchPlaceholder")}
+              className="max-w-64"
+            />
+            <Segmented
+              label={t("historyFilterLabel")}
+              value={status}
+              onValueChange={setStatus}
+              className="ml-auto"
+              options={[
+                { value: "all", label: t("historyFilterAll", { count: entries.length }) },
+                { value: "current", label: t("historyFilterCurrent", { count: counts.current }) },
+                { value: "past", label: t("historyFilterPast", { count: counts.past }) },
+              ]}
+            />
+          </div>
+        )}
+      />
+
+      <PlayerTeamHistoryDialog
+        playerId={playerId}
+        playerHandle={playerHandle}
+        entry={editing}
+        open={editing !== null}
+        onOpenChange={(open) => !open && setEditing(null)}
+      />
+      <PlayerTeamHistoryDialog playerId={playerId} playerHandle={playerHandle} entry={null} open={creating} onOpenChange={setCreating} />
+
+      <AdminConfirmDialog
+        open={deleting !== null}
+        onOpenChange={(open) => !open && setDeleting(null)}
+        title={t("historyDelete")}
+        description={deleting ? t("historyDeleteConfirm", { team: deleting.teamName }) : undefined}
         confirmLabel={t("historyDelete")}
         cancelLabel={t("cancel")}
         onConfirm={handleDelete}
-        isPending={isPending}
+        pending={isPending}
+        destructive
       />
-      {conflictDialog}
-    </div>
-  );
-}
-
-export function PlayerTeamHistoryPanel({
-  playerId,
-  playerHandle,
-  initialEntries,
-  canEdit,
-}: {
-  playerId: number;
-  playerHandle: string;
-  initialEntries: AdminPlayerTeamHistoryEntry[];
-  canEdit: boolean;
-}) {
-  const game = useGame();
-  const t = useTranslations("admin.players.edit");
-  const router = useRouter();
-  const [entries, setEntries] = useState(initialEntries);
-
-  const [loadedEntries, setLoadedEntries] = useState(initialEntries);
-  if (initialEntries !== loadedEntries) {
-    setLoadedEntries(initialEntries);
-    setEntries(initialEntries);
-  }
-  const [isPending, startTransition] = useTransition();
-  const [team, setTeam] = useState<{ id: number; name: string } | null>(null);
-  const [role, setRole] = useState<(typeof ROSTER_ROLES)[number]>("player");
-  const [from, setFrom] = useState(today());
-  const [until, setUntil] = useState("");
-  const [hasLeft, setHasLeft] = useState(false);
-  const [inactiveSince, setInactiveSince] = useState("");
-  const [joinSource, setJoinSource] = useState("");
-  const [leftSource, setLeftSource] = useState("");
-  const [lanes, setLanes] = useState<LeagueRole[]>([]);
-  const [fieldErrors, setFieldErrors] = useState<AddTeamHistoryFieldErrors>({});
-  const { resolveConflicts, dialog: conflictDialog } = useRosterConflicts();
-
-  const roleItems = roleItemsFor(t);
-
-  async function handleAdd() {
-    setFieldErrors({});
-    const closeIds = team && !hasLeft ? await resolveConflicts(playerId, playerHandle, team.id) : [];
-    if (!closeIds) return;
-    startTransition(async () => {
-      const result = await addPlayerTeamHistoryEntry(
-        game,
-        playerId,
-        team?.id ?? null,
-        role,
-        from,
-        until,
-        hasLeft,
-        inactiveSince || null,
-        joinSource,
-        hasLeft ? leftSource : "",
-        closeIds,
-        lanes,
-      );
-      if (!result.ok) {
-        setFieldErrors(result.fieldErrors);
-        return;
-      }
-      setTeam(null);
-      setFrom(today());
-      setUntil("");
-      setHasLeft(false);
-      setInactiveSince("");
-      setJoinSource("");
-      setLeftSource("");
-      setLanes([]);
-      toast.success(t("historyAddSubmit"));
-      // Not a reload: that would throw away unsaved changes in the other forms of the page (the profile above).
-      // The refresh also picks up memberships closed through the conflict dialog.
-      router.refresh();
-    });
-  }
-
-  function handleEntrySaved(updated: AdminPlayerTeamHistoryEntry) {
-    setEntries((prev) => prev.map((e) => (e.membershipId === updated.membershipId ? updated : e)));
-  }
-
-  function handleEntryDeleted(membershipId: number) {
-    setEntries((prev) => prev.filter((e) => e.membershipId !== membershipId));
-  }
-
-  const err = (field: keyof AddTeamHistoryFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}` as "error.invalid") : undefined);
-
-  const byRecent = (a: AdminPlayerTeamHistoryEntry, b: AdminPlayerTeamHistoryEntry) => (b.since ?? "").localeCompare(a.since ?? "");
-  const current = entries.filter((e) => e.isCurrent).sort(byRecent);
-  const past = entries.filter((e) => !e.isCurrent).sort(byRecent);
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("sectionHistory")}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        {canEdit && (
-          <div className="flex flex-col gap-3 border-b pb-4">
-            <p className="text-sm font-medium">{t("historyAddTitle")}</p>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="flex flex-col gap-1.5">
-                <Label>
-                  {t("historyAddTeamLabel")}
-                  <RequiredMark />
-                </Label>
-                <TeamPicker
-                  value={team}
-                  onChange={setTeam}
-                  placeholder={t("historyAddTeamPlaceholder")}
-                  searchPlaceholder={t("historyAddTeamSearchPlaceholder")}
-                  noResultsLabel={t("historyAddTeamNoResults")}
-                />
-                {err("team") && (
-                  <p role="alert" className="text-xs text-destructive">
-                    {err("team")}
-                  </p>
-                )}
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <Label>
-                  {t("historyAddRole")}
-                  <RequiredMark />
-                </Label>
-                <Select items={roleItems} value={role} onValueChange={(v) => v && setRole(v as (typeof ROSTER_ROLES)[number])}>
-                  <SelectTrigger aria-label={t("historyAddRole")} className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {rosterRolesFor(game).map((r) => (
-                      <SelectItem key={r} value={r}>
-                        {roleItems[r]}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {err("role") && (
-                  <p role="alert" className="text-xs text-destructive">
-                    {err("role")}
-                  </p>
-                )}
-              </div>
-              {gameHasLanes(game) && roleHasLanes(role) && <LanePicker lanes={lanes} onChange={setLanes} invalid={!!fieldErrors.lanes} />}
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="history-inactive-since">{t("historyInactiveSinceLabel")}</Label>
-                <Input
-                  id="history-inactive-since"
-                  type="date"
-                  value={inactiveSince}
-                  onChange={(e) => setInactiveSince(e.target.value)}
-                  aria-invalid={!!fieldErrors.inactiveSince}
-                />
-                {err("inactiveSince") && (
-                  <p role="alert" className="text-xs text-destructive">
-                    {err("inactiveSince")}
-                  </p>
-                )}
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="history-from">
-                  {t("historyAddFromLabel")}
-                  <RequiredMark />
-                </Label>
-                <Input id="history-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} aria-invalid={!!fieldErrors.from} />
-                {err("from") && (
-                  <p role="alert" className="text-xs text-destructive">
-                    {err("from")}
-                  </p>
-                )}
-              </div>
-              <RosterLeftFields
-                idPrefix="history"
-                hasLeft={hasLeft}
-                until={until}
-                onChange={(left, date) => {
-                  setHasLeft(left);
-                  setUntil(date);
-                }}
-                error={err("until")}
-              />
-              <RosterSourceField id="history-source-join" kind="join" value={joinSource} onChange={setJoinSource} error={fieldErrors.joinSource} />
-              {hasLeft && <RosterSourceField id="history-source-left" kind="left" value={leftSource} onChange={setLeftSource} error={fieldErrors.leftSource} />}
-              <div className="flex items-end">
-                <Button variant="outline" disabled={isPending} onClick={handleAdd} className="w-full">
-                  {t("historyAddSubmit")}
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-        {entries.length === 0 && <p className="text-sm text-muted-foreground">{t("historyEmpty")}</p>}
-
-        {/* Current and history share one container (this Card) — same card
-            format for both, just a title splitting the two groups, mirroring
-            V1's roster-panel.blade.php. */}
-        {current.length > 0 && (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {current.map((entry) => (
-              <TeamHistoryCard
-                key={entry.membershipId}
-                entry={entry}
-                playerId={playerId}
-                playerHandle={playerHandle}
-                canEdit={canEdit}
-                onSaved={handleEntrySaved}
-                onDeleted={handleEntryDeleted}
-              />
-            ))}
-          </div>
-        )}
-
-        {past.length > 0 && (
-          <div className="flex flex-col gap-3">
-            <p className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">{t("historyPastTitle")}</p>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-              {past.map((entry) => (
-                <TeamHistoryCard
-                  key={entry.membershipId}
-                  entry={entry}
-                  playerId={playerId}
-                  playerHandle={playerHandle}
-                  canEdit={canEdit}
-                  onSaved={handleEntrySaved}
-                  onDeleted={handleEntryDeleted}
-                />
-              ))}
-            </div>
-          </div>
-        )}
-      </CardContent>
-      {conflictDialog}
-    </Card>
+    </section>
   );
 }

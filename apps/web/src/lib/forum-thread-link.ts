@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - forum-thread-link
  *
  * Resolves the public URL of a forum thread for use in notification links. A
@@ -10,10 +10,11 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
-import { forumThreads, gameTables } from "@gc-stats/db";
+import { forumMessages, forumThreads, gameTables } from "@gc-stats/db";
 import { isGameSlug } from "@gc-stats/db/game";
+import { FORUM_MESSAGES_PAGE_SIZE, visibleMessage } from "@/lib/forum-data";
 
 /**
  * Public URL for a thread, for notification links. A "general" thread has
@@ -29,19 +30,35 @@ export async function resolveForumThreadLink(threadId: number, messageId: number
     .where(eq(forumThreads.id, threadId))
     .limit(1);
 
-  const anchor = `#message-${messageId}`;
   if (!thread) return "/forum";
-  const game = thread.game;
-  if (!isGameSlug(game)) return `/forum/threads/${threadId}${anchor}`;
 
-  if (thread.subjectType === "match" && thread.subjectId) return `/${game}/match/${thread.subjectId}${anchor}`;
-  if (thread.subjectType === "tournament" && thread.subjectId) return `/${game}/tournaments/${thread.subjectId}/discussion${anchor}`;
+  // Messages are paginated oldest first: without the page number, the anchor is missing past page 1.
+  const [before] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(forumMessages)
+    .where(
+      and(
+        eq(forumMessages.threadId, threadId),
+        visibleMessage(),
+        sql`${forumMessages.createdAt} < (select created_at from ${forumMessages} where id = ${messageId})`,
+      ),
+    );
+  const page = Math.floor((before?.count ?? 0) / FORUM_MESSAGES_PAGE_SIZE) + 1;
+  const anchor = `#message-${messageId}`;
+  // Embedded discussions and the standalone thread page use different query parameters.
+  const embedded = `${page > 1 ? `?discussionPage=${page}` : ""}${anchor}`;
+  const standalone = `/forum/threads/${threadId}${page > 1 ? `?page=${page}` : ""}${anchor}`;
+  const game = thread.game;
+  if (!isGameSlug(game)) return standalone;
+
+  if (thread.subjectType === "match" && thread.subjectId) return `/${game}/match/${thread.subjectId}${embedded}`;
+  if (thread.subjectType === "tournament" && thread.subjectId) return `/${game}/tournaments/${thread.subjectId}/discussion${embedded}`;
 
   if (thread.subjectType === "news" && thread.subjectId) {
     const { news } = gameTables(game);
     const [article] = await db.select({ slug: news.slug }).from(news).where(eq(news.id, thread.subjectId)).limit(1);
-    if (article) return `/${game}/news/${article.slug}${anchor}`;
+    if (article) return `/${game}/news/${article.slug}${embedded}`;
   }
 
-  return `/forum/threads/${threadId}${anchor}`;
+  return standalone;
 }

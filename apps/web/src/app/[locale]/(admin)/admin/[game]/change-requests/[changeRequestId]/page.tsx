@@ -10,7 +10,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
+import { CalendarIcon, UserIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { PageHeader, PageHeaderMeta } from "@osthelia/dashboard-ui/components/page-header";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
+import { ChangeRequestNetworks } from "@/components/admin/change-request-networks";
 import { getAdminChangeRequestDetail } from "@/lib/admin-change-requests";
 import { listChangeRequestMessages } from "@/lib/change-request-messages";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
@@ -43,37 +48,46 @@ export default async function AdminChangeRequestDetailPage({ params }: { params:
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <Link href="/admin/change-requests" className="text-sm text-muted-foreground hover:text-foreground">
-          {t("detail.backToList")}
-        </Link>
-        <h1 className="mt-1 text-2xl font-semibold">
-          <Link href={subjectHref} className="hover:underline">
-            {detail.subjectLabel ?? t("unknownSubject", { id: detail.subjectId })}
-          </Link>
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {detail.requestedByUsername ? t("detail.requestedBy", { username: detail.requestedByUsername }) : t("detail.requestedByUnknown")}
-          {" · "}
-          <FormattedDate date={detail.createdAt} mode="datetime" />
-        </p>
-        {detail.requestedByUsername && (
-          <p className={`mt-1 text-sm ${detail.requesterPlayer?.matchesSubject ? "text-emerald-400" : "text-muted-foreground"}`}>
-            {!detail.requesterPlayer
-              ? t("detail.requesterNoPlayer")
-              : t(
-                  `detail.${detail.subjectType === "team" ? "requesterTeam" : "requesterPlayer"}${detail.requesterPlayer.matchesSubject ? "Match" : "Other"}` as "detail.requesterPlayerMatch",
-                  {
-                    handle: detail.requesterPlayer.handle,
-                  },
-                )}
-          </p>
-        )}
-        <p className="mt-2 text-sm">
-          <span className="text-muted-foreground">{t("detail.reason")}: </span>
-          {detail.reason || <span className="text-muted-foreground">{t("detail.noReason")}</span>}
-        </p>
-      </div>
+      <PageHeader
+        back={<AdminBackLink href="/admin/change-requests" label={t("detail.backToList")} />}
+        badges={<Badge variant="secondary">{detail.subjectType === "team" ? t("subjectTeam") : t("subjectPerson")}</Badge>}
+        title={
+          detail.subjectLabel ? (
+            <Link href={subjectHref} className="underline-offset-4 hover:underline focus-visible:underline active:opacity-70">
+              {detail.subjectLabel}
+            </Link>
+          ) : (
+            t("unknownSubject", { id: detail.subjectId })
+          )
+        }
+        meta={
+          <>
+            <PageHeaderMeta icon={<UserIcon aria-hidden="true" />}>
+              {detail.requestedByUsername ? t("detail.requestedBy", { username: detail.requestedByUsername }) : t("detail.requestedByUnknown")}
+            </PageHeaderMeta>
+            <PageHeaderMeta icon={<CalendarIcon aria-hidden="true" />}>
+              <FormattedDate date={detail.createdAt} mode="datetime" />
+            </PageHeaderMeta>
+            {detail.requestedByUsername && (
+              <PageHeaderMeta className={detail.requesterPlayer?.matchesSubject ? "text-emerald-500" : undefined}>
+                {!detail.requesterPlayer
+                  ? t("detail.requesterNoPlayer")
+                  : t(
+                      `detail.${detail.subjectType === "team" ? "requesterTeam" : "requesterPlayer"}${detail.requesterPlayer.matchesSubject ? "Match" : "Other"}` as "detail.requesterPlayerMatch",
+                      { handle: detail.requesterPlayer.handle },
+                    )}
+              </PageHeaderMeta>
+            )}
+          </>
+        }
+        description={
+          <>
+            <span className="font-medium text-foreground">{t("detail.reason")}: </span>
+            {detail.reason || t("detail.noReason")}
+          </>
+        }
+        footer={<ChangeRequestNetworks detail={detail} />}
+      />
 
       <ChangeRequestDetailPanel detail={detail} canManage={canManage} messages={messages} />
     </div>

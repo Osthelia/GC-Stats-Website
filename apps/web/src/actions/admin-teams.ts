@@ -11,6 +11,7 @@
 
 "use server";
 
+import { summarizeNames } from "@/lib/summarize-names";
 import { and, eq, ne } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { organizations, teamPrivateContacts, PERMISSIONS, gameTables } from "@gc-stats/db";
@@ -522,7 +523,7 @@ export async function createTeam(game: GameSlug, input: CreateTeamInput): Promis
   return { ok: true, id: created.id };
 }
 
-export type DeleteTeamResult = { ok: true } | { ok: false; error: "notFound" | "inUse" };
+export type DeleteTeamResult = { ok: true } | { ok: false; error: "notFound" | "inUse" } | { ok: false; error: "inTournaments"; tournaments: string };
 
 /**
  * Hard-deletes a team. Roster memberships/name history cascade (onDelete:
@@ -538,6 +539,15 @@ export async function deleteTeam(game: GameSlug, teamId: number): Promise<Delete
 
   const [existing] = await db.select({ id: teams.id, name: teams.name }).from(teams).where(eq(teams.id, teamId)).limit(1);
   if (!existing) return { ok: false, error: "notFound" };
+
+  const { entrants, tournaments } = gameTables(game);
+  const registered = await db
+    .selectDistinct({ name: tournaments.name })
+    .from(entrants)
+    .innerJoin(tournaments, eq(tournaments.id, entrants.tournamentId))
+    .where(eq(entrants.teamId, teamId))
+    .orderBy(tournaments.name);
+  if (registered.length > 0) return { ok: false, error: "inTournaments", tournaments: summarizeNames(registered.map((r) => r.name)) };
 
   try {
     await db.transaction(async (tx) => {

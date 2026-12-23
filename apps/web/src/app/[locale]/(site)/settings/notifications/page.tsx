@@ -13,7 +13,7 @@ import { redirect } from "@/i18n/navigation";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUserId } from "@/lib/session";
 import { listNotifications } from "@/lib/notify";
-import { SettingsNav } from "@/components/settings/settings-nav";
+import { SettingsShell } from "@/components/settings/settings-shell";
 import { NotificationListActions } from "@/components/settings/notification-list-actions";
 import { FormattedDate } from "@/components/formatted-date";
 import { ListPagination } from "@/components/filters/list-pagination";
@@ -48,14 +48,7 @@ export default async function NotificationsSettingsPage({
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "notifications" });
 
   return (
-    <div className="mx-auto max-w-[1000px] px-6 pt-16 pb-28">
-      <div className="mb-8">
-        <h1 className="mb-2 text-[28px] font-bold tracking-tight text-neutral-50">{t("title")}</h1>
-        <p className="text-[14.5px] text-neutral-400">{t("subtitle")}</p>
-      </div>
-
-      <SettingsNav active="notifications" />
-
+    <SettingsShell active="notifications" title={t("title")} subtitle={t("subtitle")}>
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="flex gap-1 rounded-[10px] border border-neutral-800 bg-[var(--gcs-surface-2)] p-[3px]">
           <Link
@@ -110,6 +103,6 @@ export default async function NotificationsSettingsPage({
         nextLabel={t("next")}
         pageOfLabel={t("pageOf", { page, total: totalPages })}
       />
-    </div>
+    </SettingsShell>
   );
 }

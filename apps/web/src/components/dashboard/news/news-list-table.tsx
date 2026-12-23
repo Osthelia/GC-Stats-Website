@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - news-list-table
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -10,13 +10,17 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ExternalLinkIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon, ExternalLinkIcon, PlusIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card } from "@osthelia/dashboard-ui/components/card";
+import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
+import { NewsStatusBadge } from "@/components/dashboard/news/news-status-badge";
+import { cn } from "@/lib/utils";
 import { FormattedDate } from "@/components/formatted-date";
 import type { DashboardNewsListRow } from "@/lib/dashboard-news-data";
 
@@ -49,6 +53,7 @@ export function NewsListTable({
   canEdit = true,
   showAuthorProfileLink = false,
   publicHref,
+  showHeader = true,
 }: {
   articles: DashboardNewsListRow[];
   listHref: string;
@@ -59,6 +64,8 @@ export function NewsListTable({
   showAuthorProfileLink?: boolean;
   /** Public news listing this dashboard manages (organization or author profile), if the caller resolved one. */
   publicHref?: string;
+  /** false when the page already has its own header (author profile). */
+  showHeader?: boolean;
 }) {
   const t = useTranslations("dashboard.news");
   const tStatus = useTranslations("dashboard.news.status");
@@ -108,85 +115,99 @@ export function NewsListTable({
   });
 
   function Th({ label, sortKey }: { label: string; sortKey: SortKey }) {
+    const active = sort === sortKey;
+    const Icon = !active ? ArrowUpDownIcon : direction === "asc" ? ArrowUpIcon : ArrowDownIcon;
     return (
-      <TableHead>
-        <button type="button" onClick={() => toggleSort(sortKey)} className="flex items-center gap-1 font-medium hover:text-foreground">
+      <TableHead aria-sort={active ? (direction === "asc" ? "ascending" : "descending") : undefined}>
+        <button
+          type="button"
+          onClick={() => toggleSort(sortKey)}
+          className={cn(
+            "-mx-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 font-semibold tracking-wide uppercase transition-colors outline-none select-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px",
+            active && "text-foreground",
+          )}
+        >
           {label}
-          {sort === sortKey && <span className="text-[10px]">{direction === "asc" ? "▲" : "▼"}</span>}
+          <Icon className={cn("size-3.5", !active && "text-muted-foreground")} aria-hidden="true" />
         </button>
       </TableHead>
     );
   }
 
+  const actions = (
+    <>
+      {publicHref && (
+        <Button variant="outline" asChild>
+          <Link href={publicHref} target="_blank" rel="noopener noreferrer">
+            <ExternalLinkIcon />
+            {t("publicPageButton")}
+          </Link>
+        </Button>
+      )}
+      {showAuthorProfileLink && (
+        <Button variant="outline" asChild>
+          <Link href="/dashboard/author/profile">{t("authorProfileLink")}</Link>
+        </Button>
+      )}
+      {canCreate && (
+        <Button asChild>
+          <Link href={`${listHref}/new`}>
+            <PlusIcon />
+            {t("createButton")}
+          </Link>
+        </Button>
+      )}
+    </>
+  );
+
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">{t("title")}</h2>
-        <div className="flex items-center gap-2">
-          {publicHref && (
-            <Button variant="outline" render={<Link href={publicHref} target="_blank" rel="noopener noreferrer" />}>
-              <ExternalLinkIcon className="size-4" />
-              {t("publicPageButton")}
-            </Button>
-          )}
-          {showAuthorProfileLink && (
-            <Button variant="outline" render={<Link href="/dashboard/author/profile" />}>
-              {t("authorProfileLink")}
-            </Button>
-          )}
-          {canCreate && <Button render={<Link href={`${listHref}/new`} />}>{t("createButton")}</Button>}
+    <div className="flex flex-col gap-4">
+      {showHeader ? (
+        <PageHeader variant="plain" title={t("title")} actions={actions} />
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold">{t("title")}</h2>
+          <div className="flex flex-wrap gap-2">{actions}</div>
         </div>
-      </div>
+      )}
 
-      <div className="flex flex-wrap items-center gap-2">
-        <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("searchPlaceholder")} className="w-full sm:w-56" />
-        <Select
-          items={{ [ALL]: t("filterStatusAll"), ...Object.fromEntries(STATUS_FILTERS.map((s) => [s, tStatus(s)])) }}
-          value={statusFilter}
-          onValueChange={(v) => v && setStatusFilter(v)}
-        >
-          <SelectTrigger className="w-full sm:w-44">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL}>{t("filterStatusAll")}</SelectItem>
-            {STATUS_FILTERS.map((s) => (
-              <SelectItem key={s} value={s}>
-                {tStatus(s)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Select
-          items={{ [ALL]: t("filterLangAll"), ...Object.fromEntries(langOptions.map((l) => [l, l.toUpperCase()])) }}
-          value={langFilter}
-          onValueChange={(v) => v && setLangFilter(v)}
-        >
-          <SelectTrigger className="w-full sm:w-36">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL}>{t("filterLangAll")}</SelectItem>
-            {langOptions.map((l) => (
-              <SelectItem key={l} value={l} className="uppercase">
-                {l}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} aria-label={t("filterDateFrom")} className="w-full sm:w-auto" />
-        <Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} aria-label={t("filterDateTo")} className="w-full sm:w-auto" />
-        {hasActiveFilters && (
-          <Button variant="ghost" size="sm" onClick={clearFilters}>
-            {t("filterClear")}
-          </Button>
-        )}
-      </div>
+      <Card className="gap-0 overflow-hidden py-0">
+        <div className="flex flex-wrap items-center gap-2 border-b px-4 py-3">
+          <Input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
+            className="w-full sm:w-56"
+          />
+          <AdminSelectField
+            aria-label={t("columnStatus")}
+            searchable={false}
+            className="w-full sm:w-48"
+            value={statusFilter}
+            options={[{ value: ALL, label: t("filterStatusAll") }, ...STATUS_FILTERS.map((s) => ({ value: s, label: tStatus(s) }))]}
+            onValueChange={setStatusFilter}
+          />
+          <AdminSelectField
+            aria-label={t("columnLang")}
+            searchable={false}
+            className="w-full sm:w-40"
+            value={langFilter}
+            options={[{ value: ALL, label: t("filterLangAll") }, ...langOptions.map((l) => ({ value: l, label: l.toUpperCase() }))]}
+            onValueChange={setLangFilter}
+          />
+          <DateInput value={dateFrom} onChange={setDateFrom} aria-label={t("filterDateFrom")} className="w-full sm:w-auto" />
+          <DateInput value={dateTo} onChange={setDateTo} aria-label={t("filterDateTo")} className="w-full sm:w-auto" />
+          {hasActiveFilters && (
+            <Button variant="ghost" size="sm" onClick={clearFilters}>
+              {t("filterClear")}
+            </Button>
+          )}
+        </div>
 
-      <div className="overflow-x-auto rounded-md border">
         <Table>
           <TableHeader>
-            <TableRow>
+            <TableRow className="bg-muted/40 hover:bg-muted/40">
               <Th label={t("columnTitle")} sortKey="title" />
               <Th label={t("columnStatus")} sortKey="status" />
               <Th label={t("columnLang")} sortKey="lang" />
@@ -196,8 +217,8 @@ export function NewsListTable({
           </TableHeader>
           <TableBody>
             {sorted.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={5} className="py-8 text-center text-sm text-muted-foreground">
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={5} className="h-24 text-center text-muted-foreground">
                   {articles.length === 0 ? t("empty") : t("noResults")}
                 </TableCell>
               </TableRow>
@@ -206,27 +227,27 @@ export function NewsListTable({
               <TableRow key={article.id}>
                 <TableCell className="font-medium">{article.title}</TableCell>
                 <TableCell>
-                  <Badge variant={article.status === "published" && !article.isScheduled ? "default" : article.status === "archived" ? "secondary" : "outline"}>
-                    {article.isScheduled ? t("status.scheduled") : t(`status.${article.status}`)}
-                  </Badge>
+                  <NewsStatusBadge status={article.status} isScheduled={article.isScheduled} />
                 </TableCell>
                 <TableCell className="font-mono text-xs uppercase">{article.lang}</TableCell>
-                <TableCell>
+                <TableCell className="text-sm text-muted-foreground">
                   <FormattedDate date={article.updatedAt} mode="date" />
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex items-center justify-end gap-2">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      title={t("viewPublicButton")}
-                      render={<Link href={`/news/${article.slug}`} target="_blank" rel="noopener noreferrer" />}
-                    >
-                      <ExternalLinkIcon className="size-4" />
-                      <span className="sr-only">{t("viewPublicButton")}</span>
+                    <Button variant="ghost" size="icon-sm" asChild>
+                      <Link
+                        href={`/news/${article.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("viewPublicButton")}
+                        title={t("viewPublicButton")}
+                      >
+                        <ExternalLinkIcon />
+                      </Link>
                     </Button>
-                    <Button variant="outline" size="sm" render={<Link href={`${listHref}/${article.id}`} />}>
-                      {canEdit ? t("editButton") : t("reviewButton")}
+                    <Button variant="outline" size="sm" asChild>
+                      <Link href={`${listHref}/${article.id}`}>{canEdit ? t("editButton") : t("reviewButton")}</Link>
                     </Button>
                   </div>
                 </TableCell>
@@ -234,7 +255,7 @@ export function NewsListTable({
             ))}
           </TableBody>
         </Table>
-      </div>
+      </Card>
     </div>
   );
 }

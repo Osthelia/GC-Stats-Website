@@ -23,6 +23,7 @@ import { AdminPanelLink } from "@/components/site/admin-panel-link";
 import { ShareMenuButton } from "@/components/site/share-menu-button";
 import { formatTournamentDates } from "@/lib/tournament-dates";
 import { isViewerAdmin } from "@/lib/rbac";
+import { hasTournamentProductions } from "@/lib/production-credits-data";
 import { EntityTabBar } from "@/components/site/entity-tab-bar";
 import { gameHasMaps, gameHasSeriesGames, gameHasStats, type GameSlug } from "@gc-stats/db/game";
 
@@ -78,7 +79,7 @@ export async function TournamentHeader({
   basePath: string;
   activeTab: (typeof TABS)[number];
 }) {
-  const [t, tDates, tNav, tShare, locale, isAdmin, stageLinks] = await Promise.all([
+  const [t, tDates, tNav, tShare, locale, isAdmin, stageLinks, hasProductions] = await Promise.all([
     getTranslations("tournamentPage"),
     getTranslations("tournamentDates"),
     getTranslations("nav"),
@@ -86,6 +87,7 @@ export async function TournamentHeader({
     getLocale(),
     isViewerAdmin(),
     getPublicTournamentStageLinks(game, tournament.id),
+    hasTournamentProductions(game, tournament.id),
   ]);
   const regionMeta = REGIONS[normalizeRegion(tournament.region)];
 
@@ -311,7 +313,12 @@ export async function TournamentHeader({
 
         <EntityTabBar
           tabs={TABS.filter(
-            (tab) => (tab !== "maps" || gameHasMaps(game)) && (tab !== "champions" || gameHasSeriesGames(game)) && (tab !== "stats" || gameHasStats(game)),
+            (tab) =>
+              (tab !== "maps" || gameHasMaps(game)) &&
+              (tab !== "champions" || gameHasSeriesGames(game)) &&
+              (tab !== "stats" || gameHasStats(game)) &&
+              // Kept while on the page itself, the cached flag can lag behind a new credit.
+              (tab !== "production" || hasProductions || activeTab === "production"),
           ).map((tab) => ({
             key: tab,
             href: tabHrefs[tab],

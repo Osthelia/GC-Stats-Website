@@ -1,0 +1,12 @@
+views:
+  - name: match_results
+    description: >
+      Match (series) outcomes seen from each team, one row per team per match:
+      matches won, match win rate and maps won and lost, by opponent,
+      tournament, best of or patch. Draws are not counted. Every match appears
+      once for each team.
+    cubes:
+      - join_path: val_match_results
+        includes: "*"
+        excludes:
+          - id

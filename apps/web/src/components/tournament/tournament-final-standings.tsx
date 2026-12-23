@@ -12,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { GOLD } from "@/lib/theme-colors";
 import { TeamBadge } from "@/components/home/team-badge";
 import type { PublicFinalStandingRow } from "@/lib/tournament-bracket-data";
+import { placementLabel } from "@/lib/placement";
 
 const PODIUM_ACCENT: Record<number, { badge: string; row: string }> = {
   1: { badge: "bg-yellow-400/15 text-yellow-300", row: "from-yellow-400/[0.08] border-yellow-400/25" },
@@ -23,12 +24,13 @@ const PODIUM_ACCENT: Record<number, { badge: string; row: string }> = {
  * A stage's resolved final placements (place / points / cash prize),
  * sourced from `stage_qualifications` rules the bracket editor determined —
  * design ported from V1's `leaderboard.blade.php` (podium-accented top 3,
- * plain list for the rest), minus the "—" placeholder CLAUDE.md forbids.
+ * plain list for the rest), minus the "—" placeholder.
  */
 export async function TournamentFinalStandings({ rows, pointsHref = null }: { rows: PublicFinalStandingRow[]; pointsHref?: string | null }) {
   if (rows.length === 0) return null;
 
   const t = await getTranslations("tournamentPage");
+  const tPlacement = await getTranslations("placement");
   const locale = await getLocale();
   const top3 = rows.filter((r) => r.placement <= 3);
   const rest = rows.filter((r) => r.placement > 3);
@@ -81,7 +83,7 @@ export async function TournamentFinalStandings({ rows, pointsHref = null }: { ro
               {row.displayName ?? t("tbd")}
             </span>
           )}
-          <span className="block text-[10px] font-medium text-neutral-500">{row.placementLabel}</span>
+          <span className="block text-[10px] font-medium text-neutral-500">{placementLabel(tPlacement, row.placement, row.placementTo)}</span>
         </div>
 
         <div className="flex flex-none items-center gap-3 md:gap-6">

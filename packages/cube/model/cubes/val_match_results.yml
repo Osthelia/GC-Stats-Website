@@ -1,0 +1,34 @@
+# One row per team per completed match, draws excluded, see packages/db/drizzle (schema "cube").
+cubes:
+  - name: val_match_results
+    sql_table: cube.val_match_results
+    public: false
+
+    dimensions:
+      - { name: id, sql: id, type: number, primary_key: true }
+      - { name: match_id, sql: match_id, type: number }
+      - { name: tournament_id, sql: tournament_id, type: number }
+      - { name: tournament_name, sql: tournament_name, type: string }
+      - { name: tournament_region, sql: tournament_region, type: string }
+      - { name: tournament_category, sql: tournament_category, type: string }
+      - { name: stage_id, sql: stage_id, type: number }
+      - { name: stage_name, sql: stage_name, type: string }
+      - { name: played_at, sql: played_at, type: time }
+      - { name: patch, sql: patch, type: string }
+      - { name: best_of, sql: best_of, type: number }
+      - { name: team_id, sql: team_id, type: number }
+      - { name: team_name, sql: team_name, type: string }
+      - { name: opponent_id, sql: opponent_id, type: number }
+      - { name: opponent_name, sql: opponent_name, type: string }
+      - { name: is_forfeit, sql: is_forfeit, type: boolean }
+
+    measures:
+      - name: matches_played
+        type: count
+      - { name: matches_won, sql: is_win, type: sum }
+      - name: match_win_rate
+        description: "Matches won over matches played, in percent (0 to 100)"
+        sql: "100 * {CUBE}.is_win"
+        type: avg
+      - { name: total_maps_won, sql: maps_won, type: sum }
+      - { name: total_maps_lost, sql: maps_lost, type: sum }

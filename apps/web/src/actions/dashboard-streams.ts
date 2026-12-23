@@ -13,7 +13,8 @@
 
 import { and, eq, inArray } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { newsLanguages, ORGANIZATION_PERMISSIONS, gameTables } from "@gc-stats/db";
+import { ORGANIZATION_PERMISSIONS, gameTables } from "@gc-stats/db";
+import { isSiteLocale } from "@/i18n/routing";
 import { requireDashboardOrgActorPermission } from "@/lib/dashboard-rbac";
 import { isValidUrl } from "@/lib/admin-validation";
 import { STREAM_PLATFORMS, STREAM_CHANNEL_TYPES } from "@/lib/stream-platforms";
@@ -24,15 +25,6 @@ import { getMatchTournamentId, getTournamentMatchOptionsForCredit, type CreditMa
 import type { GameSlug } from "@gc-stats/db/game";
 
 export type { CreditMatchOption } from "@/lib/production-credits-data";
-
-async function isActiveLanguage(code: string): Promise<boolean> {
-  const [row] = await db
-    .select({ code: newsLanguages.code })
-    .from(newsLanguages)
-    .where(and(eq(newsLanguages.code, code), eq(newsLanguages.isActive, true)))
-    .limit(1);
-  return !!row;
-}
 
 export type StreamChannelField = "name" | "platform" | "type" | "url" | "languageCode";
 export type StreamChannelFieldErrors = Partial<Record<StreamChannelField, string>>;
@@ -53,7 +45,7 @@ async function validateChannelInput(input: StreamChannelInput): Promise<{ fieldE
   else if (!isValidUrl(input.url.trim())) fieldErrors.url = "invalidUrl";
 
   if (!input.languageCode) fieldErrors.languageCode = "required";
-  else if (!(await isActiveLanguage(input.languageCode))) fieldErrors.languageCode = "invalidLanguage";
+  else if (!isSiteLocale(input.languageCode)) fieldErrors.languageCode = "invalidLanguage";
 
   return { fieldErrors, name };
 }

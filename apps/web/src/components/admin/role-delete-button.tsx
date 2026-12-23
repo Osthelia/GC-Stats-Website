@@ -8,11 +8,12 @@
 
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { deleteRole } from "@/actions/admin-roles";
 
 export function RoleDeleteButton({ roleId, roleName }: { roleId: number; roleName: string }) {
@@ -20,11 +21,13 @@ export function RoleDeleteButton({ roleId, roleName }: { roleId: number; roleNam
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
+  const [confirming, setConfirming] = useState(false);
+
   function handleDelete() {
-    if (!window.confirm(t("deleteConfirm", { name: roleName }))) return;
     startTransition(async () => {
       const result = await deleteRole(roleId);
       if (!result.ok) {
+        setConfirming(false);
         toast.error(t(`error.${result.error}`));
         return;
       }
@@ -34,8 +37,21 @@ export function RoleDeleteButton({ roleId, roleName }: { roleId: number; roleNam
   }
 
   return (
-    <Button variant="outline" size="sm" disabled={isPending} onClick={handleDelete} className="text-destructive hover:text-destructive">
-      {t("delete")}
-    </Button>
+    <>
+      <Button variant="outline" size="sm" disabled={isPending} onClick={() => setConfirming(true)} className="text-destructive hover:text-destructive">
+        {t("delete")}
+      </Button>
+      <AdminConfirmDialog
+        open={confirming}
+        onOpenChange={setConfirming}
+        title={t("delete")}
+        description={t("deleteConfirm", { name: roleName })}
+        confirmLabel={t("delete")}
+        cancelLabel={t("create.cancel")}
+        onConfirm={handleDelete}
+        pending={isPending}
+        destructive
+      />
+    </>
   );
 }

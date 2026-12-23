@@ -30,11 +30,11 @@ export default async function ForumRulesPage() {
     : null;
 
   return (
-    <div className="mx-auto max-w-[720px] px-6 py-10">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <h1 className="mb-1 text-2xl font-black text-neutral-50">{t("title")}</h1>
       <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">{t("intro")}</p>
 
-      <div className="mb-8 flex flex-col gap-4">
+      <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
         {RULE_KEYS.map((key) => (
           <div key={key} className="rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] p-5">
             <h2 className="mb-1.5 text-[15px] font-bold text-neutral-50">{t(`items.${key}.title`)}</h2>

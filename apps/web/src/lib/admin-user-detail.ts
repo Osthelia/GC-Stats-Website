@@ -9,15 +9,12 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, count, desc, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import {
   users,
   roles,
   userRoles,
-  accounts,
-  authenticators,
-  sessions,
   sanctions,
   userReports,
   organizationAccess,
@@ -42,17 +39,8 @@ export type AdminUserProfile = {
   createdAt: Date;
   lastLoginAt: Date | null;
   isAuthor: boolean;
+  dataExplorerEnabled: boolean;
   roles: AdminUserRole[];
-  /** Roles limited to one game. */
-  gameRoles: Record<GameSlug, AdminUserRole[]>;
-};
-
-export type AdminUserAuthMethods = {
-  hasPassword: boolean;
-  twoFactorEnabled: boolean;
-  oauthAccounts: { provider: string; providerUsername: string | null }[];
-  passkeyCount: number;
-  activeSessionCount: number;
 };
 
 export async function getAdminUserProfile(userId: string): Promise<AdminUserProfile | null> {
@@ -67,6 +55,7 @@ export async function getAdminUserProfile(userId: string): Promise<AdminUserProf
       createdAt: users.createdAt,
       lastLoginAt: users.lastLoginAt,
       isAuthor: users.isAuthor,
+      dataExplorerEnabled: users.dataExplorerEnabled,
     })
     .from(users)
     .where(eq(users.id, userId))
@@ -77,19 +66,9 @@ export async function getAdminUserProfile(userId: string): Promise<AdminUserProf
     .select({ id: roles.id, name: roles.name, isSuperAdmin: roles.isSuperAdmin })
     .from(userRoles)
     .innerJoin(roles, eq(roles.id, userRoles.roleId))
-    .where(and(eq(userRoles.userId, userId), eq(roles.scopeType, "global"), isNull(userRoles.scopeId), isNull(userRoles.game)));
+    .where(and(eq(userRoles.userId, userId), eq(roles.scopeType, "global"), isNull(userRoles.scopeId)));
 
-  // Roles limited to one game (content permissions of that game).
-  const gameRoleRows = await db
-    .select({ id: roles.id, name: roles.name, isSuperAdmin: roles.isSuperAdmin, game: userRoles.game })
-    .from(userRoles)
-    .innerJoin(roles, eq(roles.id, userRoles.roleId))
-    .where(and(eq(userRoles.userId, userId), eq(roles.scopeType, "global"), isNull(userRoles.scopeId), isNotNull(userRoles.game)));
-  const gameRoles = Object.fromEntries(
-    GAMES.map((game) => [game, gameRoleRows.filter((r) => r.game === game).map(({ id, name, isSuperAdmin }) => ({ id, name, isSuperAdmin }))]),
-  ) as Record<GameSlug, typeof roleRows>;
-
-  return { ...row, socials: (row.socials as Record<string, string>) ?? {}, roles: roleRows, gameRoles };
+  return { ...row, socials: (row.socials as Record<string, string>) ?? {}, roles: roleRows };
 }
 
 export type AdminUserLinkedPlayer = {
@@ -207,21 +186,4 @@ export async function listUserReportsSubmitted(userId: string, limit = 15): Prom
     .orderBy(desc(userReports.id))
     .limit(limit);
   return rows as AdminUserReportSubmittedRow[];
-}
-
-export async function getAdminUserAuthMethods(userId: string): Promise<AdminUserAuthMethods> {
-  const [[user], oauthRows, passkeyCountRows, activeSessionCountRows] = await Promise.all([
-    db.select({ passwordHash: users.passwordHash, twoFactorConfirmedAt: users.twoFactorConfirmedAt }).from(users).where(eq(users.id, userId)).limit(1),
-    db.select({ provider: accounts.provider, providerUsername: accounts.providerUsername }).from(accounts).where(eq(accounts.userId, userId)),
-    db.select({ passkeyCount: count() }).from(authenticators).where(eq(authenticators.userId, userId)),
-    db.select({ activeSessionCount: count() }).from(sessions).where(eq(sessions.userId, userId)),
-  ]);
-
-  return {
-    hasPassword: !!user?.passwordHash,
-    twoFactorEnabled: !!user?.twoFactorConfirmedAt,
-    oauthAccounts: oauthRows,
-    passkeyCount: Number(passkeyCountRows[0]?.passkeyCount ?? 0),
-    activeSessionCount: Number(activeSessionCountRows[0]?.activeSessionCount ?? 0),
-  };
 }

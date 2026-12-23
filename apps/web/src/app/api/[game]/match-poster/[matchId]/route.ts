@@ -15,6 +15,7 @@ import { getMatchLeagueGames } from "@/lib/match-league-games";
 import { gameFromParams } from "@/lib/game";
 import { viewableGameGate } from "@/lib/api/game-gate";
 import { gameHasSeriesGames } from "@gc-stats/db/game";
+import { getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ matchId: string; game: string }> }) {
   const game = await gameFromParams(params);
@@ -26,9 +27,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ mat
   const match = await getMatchHeader(game, matchId);
   if (!match) return NextResponse.json({ error: "Match not found" }, { status: 404 });
 
+  const tournamentLogoUrl = (await getCurrentLogoUrlsThemed("tournament", [match.tournamentId], game)).get(match.tournamentId)?.dark ?? null;
+
   if (gameHasSeriesGames(game)) {
     const { games, averages } = await getMatchLeagueGames(matchId, match.patch, { entrantAId: match.a.entrantId, entrantBId: match.b.entrantId });
-    return NextResponse.json({ match, maps: [], aggregated: { playersA: [], playersB: [] }, roundsByMapId: {}, games, averages });
+    return NextResponse.json({ match, maps: [], aggregated: { playersA: [], playersB: [] }, roundsByMapId: {}, games, averages, tournamentLogoUrl });
   }
 
   const [maps, { roundsByMapId }] =
@@ -40,5 +43,5 @@ export async function GET(_request: Request, { params }: { params: Promise<{ mat
         ]);
   const aggregated = aggregateMatchStats(maps, match.a.entrantId, match.b.entrantId);
 
-  return NextResponse.json({ match, maps, aggregated, roundsByMapId });
+  return NextResponse.json({ match, maps, aggregated, roundsByMapId, tournamentLogoUrl });
 }

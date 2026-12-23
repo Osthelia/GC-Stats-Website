@@ -44,7 +44,7 @@ export default async function MySanctionDetailPage({ params }: { params: Promise
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "accountSettings.sanctions" });
 
   return (
-    <div className="mx-auto max-w-[700px] px-6 pt-16 pb-28">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <Link href="/settings/sanctions" className="text-[13px] text-neutral-500 hover:text-neutral-200">
         {t("detail.backToList")}
       </Link>

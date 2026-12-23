@@ -11,18 +11,19 @@
 import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { PlusIcon } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { Label } from "@osthelia/dashboard-ui/components/label";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { MapPicker } from "@/components/admin/map-picker";
 import { addMap, type MapInput, type MapFieldErrors } from "@/actions/admin-matches";
 import { MAP_OPTIONS, mapSplashUrl } from "@/lib/valorant-maps";
-import { mapCompletedBadgeClass } from "@/lib/status-colors";
 import type { AdminMapRow } from "@/lib/admin-matches";
 import { useGame } from "@/lib/use-game";
 
@@ -30,23 +31,22 @@ function emptyInput(order: number): MapInput {
   return { mapName: MAP_OPTIONS[0], order: String(order), teamAScore: "", teamBScore: "", isCompleted: false, note: "", apiMatchId: "" };
 }
 
-/** Map preview card linking to the dedicated `.../maps/{mapId}` admin page — V1's admin/matches/show.blade.php map cards use the map's splash art as a background, not the tactical minimap (that one's reserved for heatmaps, cf. lib/valorant-minimaps.ts). */
+/** Map preview card linking to the dedicated `.../maps/{mapId}` admin page. It uses the map's splash art as a background, not the tactical minimap (reserved for heatmaps, cf. lib/valorant-minimaps.ts). */
 function MapCard({ map, tournamentId, matchId, t }: { map: AdminMapRow; tournamentId: number; matchId: number; t: ReturnType<typeof useTranslations> }) {
   const art = mapSplashUrl(map.mapName);
   const scoreLabel =
     map.teamAScore !== null && map.teamBScore !== null
       ? `${map.teamAScore === -1 ? "FF" : map.teamAScore} - ${map.teamBScore === -1 ? "FF" : map.teamBScore}`
-      : "–";
+      : "-";
 
   return (
     <Link
       href={`/admin/tournaments/${tournamentId}/matches/${matchId}/maps/${map.id}`}
-      className="relative flex min-h-16 items-center overflow-hidden rounded-lg border p-3 transition-colors hover:border-primary/50"
+      className="relative flex min-h-20 items-center overflow-hidden rounded-xl border border-border/60 p-3 transition-colors outline-none hover:border-primary/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px"
     >
       <div className="absolute inset-0 bg-muted" />
       {art && (
         <>
-          {}
           <img src={art} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
         </>
@@ -59,7 +59,7 @@ function MapCard({ map, tournamentId, matchId, t }: { map: AdminMapRow; tourname
         </div>
         <div className="mt-1 flex items-center gap-2">
           <span className="font-mono text-xs text-white/80">{scoreLabel}</span>
-          <Badge className={mapCompletedBadgeClass(map.isCompleted)}>{map.isCompleted ? t("mapFinished") : t("mapNotFinished")}</Badge>
+          <Badge variant={map.isCompleted ? "secondary" : "success"}>{map.isCompleted ? t("mapFinished") : t("mapNotFinished")}</Badge>
         </div>
       </div>
     </Link>
@@ -108,96 +108,83 @@ function AddMapDialog({
       onOpenChange(false);
       router.refresh();
       toast.success(t("mapAddSuccess"));
+      if (result.resultLocked) toast.warning(t("resultLocked"));
     });
   }
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("createTitle")}</DialogTitle>
-          <DialogDescription>{t("description")}</DialogDescription>
-        </DialogHeader>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("createTitle")}
+      description={t("description")}
+      submitLabel={t("addMapButton")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleAdd}
+      pending={isPending}
+    >
+      <div className="grid grid-cols-2 gap-4">
+        <AdminField label={t("columnOrder")} htmlFor="map-order" required error={fieldErr("order")}>
+          <Input id="map-order" type="number" min={1} value={value.order} onChange={(e) => set({ order: e.target.value })} aria-invalid={!!fieldErrors.order} />
+        </AdminField>
+        <AdminField label={t("columnMap")} htmlFor="map-name" required error={fieldErr("mapName")}>
+          <MapPicker
+            id="map-name"
+            value={value.mapName}
+            onChange={(m) => set({ mapName: m })}
+            excludedMaps={existingMapNames}
+            allowClear={false}
+            placeholder={t("mapNone")}
+            unknownLabel={t("mapUnknown")}
+            searchPlaceholder={t("mapSearchPlaceholder")}
+            noResultsLabel={t("mapNoResults")}
+            invalid={!!fieldErrors.mapName}
+          />
+        </AdminField>
+      </div>
 
-        <div className="flex flex-col gap-4 py-2">
-          <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("columnOrder")} htmlFor="map-order" required error={fieldErr("order")}>
-              <Input
-                id="map-order"
-                type="number"
-                min={1}
-                value={value.order}
-                onChange={(e) => set({ order: e.target.value })}
-                aria-invalid={!!fieldErrors.order}
-              />
-            </FormField>
-            <FormField label={t("columnMap")} htmlFor="map-name" required error={fieldErr("mapName")}>
-              <MapPicker
-                value={value.mapName}
-                onChange={(m) => set({ mapName: m })}
-                excludedMaps={existingMapNames}
-                allowClear={false}
-                placeholder={t("mapNone")}
-                unknownLabel={t("mapUnknown")}
-                searchPlaceholder={t("mapSearchPlaceholder")}
-                noResultsLabel={t("mapNoResults")}
-              />
-            </FormField>
-          </div>
+      <div className="grid grid-cols-2 gap-4">
+        <AdminField label={t("columnScoreA")} htmlFor="map-score-a" hint={t("scoreForfeitHint")} error={fieldErr("teamAScore")}>
+          <Input
+            id="map-score-a"
+            type="number"
+            min={-1}
+            value={value.teamAScore}
+            onChange={(e) => set({ teamAScore: e.target.value })}
+            aria-invalid={!!fieldErrors.teamAScore}
+          />
+        </AdminField>
+        <AdminField label={t("columnScoreB")} htmlFor="map-score-b" error={fieldErr("teamBScore")}>
+          <Input
+            id="map-score-b"
+            type="number"
+            min={-1}
+            value={value.teamBScore}
+            onChange={(e) => set({ teamBScore: e.target.value })}
+            aria-invalid={!!fieldErrors.teamBScore}
+          />
+        </AdminField>
+      </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("columnScoreA")} htmlFor="map-score-a" hint={t("scoreForfeitHint")} error={fieldErr("teamAScore")}>
-              <Input
-                id="map-score-a"
-                type="number"
-                min={-1}
-                value={value.teamAScore}
-                onChange={(e) => set({ teamAScore: e.target.value })}
-                aria-invalid={!!fieldErrors.teamAScore}
-              />
-            </FormField>
-            <FormField label={t("columnScoreB")} htmlFor="map-score-b" error={fieldErr("teamBScore")}>
-              <Input
-                id="map-score-b"
-                type="number"
-                min={-1}
-                value={value.teamBScore}
-                onChange={(e) => set({ teamBScore: e.target.value })}
-                aria-invalid={!!fieldErrors.teamBScore}
-              />
-            </FormField>
-          </div>
+      <AdminField label={t("columnNote")} htmlFor="map-note" error={fieldErr("note")}>
+        <Input id="map-note" maxLength={500} value={value.note} onChange={(e) => set({ note: e.target.value })} aria-invalid={!!fieldErrors.note} />
+      </AdminField>
 
-          <FormField label={t("columnNote")} htmlFor="map-note" error={fieldErr("note")}>
-            <Input id="map-note" maxLength={500} value={value.note} onChange={(e) => set({ note: e.target.value })} aria-invalid={!!fieldErrors.note} />
-          </FormField>
+      <AdminField label={t("columnApiMatchId")} htmlFor="map-api-match-id" hint={t("apiMatchIdHint")} error={fieldErr("apiMatchId")}>
+        <Input
+          id="map-api-match-id"
+          className="font-mono text-xs"
+          value={value.apiMatchId}
+          onChange={(e) => set({ apiMatchId: e.target.value })}
+          aria-invalid={!!fieldErrors.apiMatchId}
+        />
+      </AdminField>
 
-          <FormField label={t("columnApiMatchId")} htmlFor="map-api-match-id" hint={t("apiMatchIdHint")} error={fieldErr("apiMatchId")}>
-            <Input
-              id="map-api-match-id"
-              className="font-mono text-xs"
-              value={value.apiMatchId}
-              onChange={(e) => set({ apiMatchId: e.target.value })}
-              aria-invalid={!!fieldErrors.apiMatchId}
-            />
-          </FormField>
-
-          <label className="flex items-center gap-2 text-sm">
-            <Checkbox checked={value.isCompleted} onCheckedChange={(c) => set({ isCompleted: c === true })} />
-            {t("columnCompleted")}
-          </label>
-        </div>
-
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleAdd} disabled={isPending}>
-            {isPending ? t("saving") : t("addMapButton")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      <div className="flex items-center gap-2">
+        <Checkbox id="map-completed" checked={value.isCompleted} onCheckedChange={(c) => set({ isCompleted: c === true })} />
+        <Label htmlFor="map-completed">{t("columnCompleted")}</Label>
+      </div>
+    </AdminFormDialog>
   );
 }
 
@@ -206,25 +193,27 @@ export function MatchMapsPanel({ tournamentId, matchId, maps, canManage }: { tou
   const [creating, setCreating] = useState(false);
 
   return (
-    <Card>
-      <CardHeader className="flex-row items-center justify-between space-y-0">
-        <div>
-          <CardTitle className="text-base">{t("heading")}</CardTitle>
-          <CardDescription>{t("description")}</CardDescription>
+    <AdminSectionCard
+      title={t("heading")}
+      description={t("description")}
+      actions={
+        canManage && (
+          <Button onClick={() => setCreating(true)}>
+            <PlusIcon />
+            {t("createButton")}
+          </Button>
+        )
+      }
+    >
+      {maps.length === 0 ? (
+        <p className="py-6 text-center text-sm text-muted-foreground">{t("empty")}</p>
+      ) : (
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {maps.map((map) => (
+            <MapCard key={map.id} map={map} tournamentId={tournamentId} matchId={matchId} t={t} />
+          ))}
         </div>
-        {canManage && <Button onClick={() => setCreating(true)}>{t("createButton")}</Button>}
-      </CardHeader>
-      <CardContent>
-        {maps.length === 0 ? (
-          <p className="py-6 text-center text-sm text-muted-foreground">{t("empty")}</p>
-        ) : (
-          <div className="flex flex-col gap-2">
-            {maps.map((map) => (
-              <MapCard key={map.id} map={map} tournamentId={tournamentId} matchId={matchId} t={t} />
-            ))}
-          </div>
-        )}
-      </CardContent>
+      )}
 
       <AddMapDialog
         matchId={matchId}
@@ -233,6 +222,6 @@ export function MatchMapsPanel({ tournamentId, matchId, maps, canManage }: { tou
         open={creating}
         onOpenChange={setCreating}
       />
-    </Card>
+    </AdminSectionCard>
   );
 }

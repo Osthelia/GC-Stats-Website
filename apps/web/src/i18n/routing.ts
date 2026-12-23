@@ -17,6 +17,10 @@ export const routing = defineRouting({
 
 export type AppLocale = (typeof routing.locales)[number];
 
+export function isSiteLocale(code: string): code is AppLocale {
+  return (routing.locales as readonly string[]).includes(code);
+}
+
 export const localeDisplay: Record<AppLocale, { flag: string; name: string; code: string }> = {
   fr: { flag: "🇫🇷", name: "Français", code: "FR" },
   en: { flag: "🇬🇧", name: "English", code: "EN" },

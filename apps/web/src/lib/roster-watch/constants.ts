@@ -28,20 +28,25 @@ export const NON_ROSTER_TOPICS = [
 export const TOPICS = [...ROSTER_TOPICS, "tryouts", ...NON_ROSTER_TOPICS, "other"] as const;
 export type Topic = (typeof TOPICS)[number];
 
-/** Topics an admin can pick when a tweet is not about the roster, "not_enough_info" is for tweets too vague to be sorted. */
-export const REVIEW_TOPICS = [
-  "not_enough_info",
-  "wrong_game",
+/** Topics of the tweets of a player: looking for a team, looking for players, joining or leaving a team. */
+export const PLAYER_TOPICS = [
+  "lft",
+  "lfp",
+  "roster_join",
+  "roster_leave",
+  "tryouts",
+  "other",
   "match_promo",
   "match_result",
   "highlight",
-  "sponsor",
-  "merch",
-  "giveaway",
+  "stream",
   "content",
-  "other",
+  "community",
+  "sponsor",
+  "noise",
+  "wrong_game",
 ] as const;
-export type ReviewTopic = (typeof REVIEW_TOPICS)[number];
+export type PlayerTopic = (typeof PLAYER_TOPICS)[number];
 
 export const STAGES = ["excluded", "classified", "error"] as const;
 export type Stage = (typeof STAGES)[number];

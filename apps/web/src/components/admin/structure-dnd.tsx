@@ -25,11 +25,12 @@ import {
   type DragEndEvent,
   type DragStartEvent,
 } from "@dnd-kit/core";
-import { GripVerticalIcon, Loader2Icon } from "lucide-react";
+import { GripVerticalIcon } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
 import { moveContainerToSet } from "@/actions/admin-containers";
 
 export interface DndNode {
@@ -143,7 +144,7 @@ export function StructureDnd({ stageId, nodes, enabled, children }: { stageId: n
       >
         <div className={cn("relative transition-opacity", pending && "opacity-60")} aria-busy={pending}>
           {children}
-          {pending && <Loader2Icon className="absolute top-2 right-2 size-4 animate-spin text-muted-foreground" />}
+          {pending && <Spinner className="absolute top-2 right-2 text-muted-foreground" />}
         </div>
         <DragOverlay dropAnimation={null}>
           {activeId !== null && (

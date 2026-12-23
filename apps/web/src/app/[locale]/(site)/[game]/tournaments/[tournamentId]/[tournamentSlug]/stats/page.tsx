@@ -6,6 +6,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { gameHasSeriesGames, gameHasStats } from "@gc-stats/db/game";
 import { getTranslations } from "next-intl/server";
@@ -21,6 +22,8 @@ import {
   getLeagueStatsPlayerMeta,
 } from "@/lib/tournament-page-data";
 import { getPeopleHandles } from "@/lib/team-page-data";
+import { PageLoading } from "@/components/site/page-loading";
+import { SectionErrorBoundary } from "@/components/site/section-error-boundary";
 import { TournamentHeader } from "@/components/tournament/tournament-header";
 import { TournamentStatsTable, type TournamentStatsPlayer } from "@/components/tournament/tournament-stats-table";
 import { StatsFilterBar } from "@/components/stats/stats-filter-bar";
@@ -67,6 +70,33 @@ export default async function TournamentStatsPage({
 
   const basePath = `${tournament.id}/${slugify(tournament.name)}`;
 
+  return (
+    <div>
+      <TournamentHeader game={game} tournament={tournament} basePath={basePath} activeTab="stats" />
+
+      <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-7 pb-[70px]">
+        {/* Bad data in the stats must not take the tournament header and tabs down with it. */}
+        <SectionErrorBoundary>
+          <Suspense fallback={<PageLoading />}>
+            <TournamentStatsContent game={game} tournamentId={id} basePath={basePath} searchParams={searchParams} />
+          </Suspense>
+        </SectionErrorBoundary>
+      </div>
+    </div>
+  );
+}
+
+async function TournamentStatsContent({
+  game,
+  tournamentId: id,
+  basePath,
+  searchParams,
+}: {
+  game: GameSlug;
+  tournamentId: number;
+  basePath: string;
+  searchParams: Promise<StatsSearchParams>;
+}) {
   const sp = await searchParams;
   const league = gameHasSeriesGames(game);
   // The two games filter by different things, so each is parsed its own way.
@@ -124,54 +154,50 @@ export default async function TournamentStatsPage({
   };
 
   return (
-    <div>
-      <TournamentHeader game={game} tournament={tournament} basePath={basePath} activeTab="stats" />
+    <>
+      {stats.columnSet === "lol" ? (
+        <LeagueStatsFilterBar
+          basePath={`/tournaments/${basePath}/stats`}
+          filters={leagueFilters}
+          patch={{ label: t("statsFilterPatch"), defaultLabel: t("statsFilterPatchAll"), options: stats.patches.map((p) => ({ value: p, label: p })) }}
+          role={{ label: t(set.labels.mapFilter), defaultLabel: t(set.labels.mapFilterAll), options: mapOptions }}
+          champion={{
+            label: t(set.labels.agentFilter),
+            defaultLabel: t(set.labels.agentFilterAll),
+            options: agentOptions,
+            search: { placeholder: t("statsFilterChampionSearch"), noResult: t("statsFilterChampionNoResult") },
+          }}
+        />
+      ) : (
+        <StatsFilterBar
+          basePath={`/tournaments/${basePath}/stats`}
+          filters={{ ...filters, groupBy }}
+          agentOptions={agentOptions}
+          mapOptions={mapOptions}
+          groupByOptions={STATS_GROUP_BY_VALUES.map((v) => ({ value: v, label: t(`statsGroupBy.${v}`) }))}
+          labels={{
+            groupByLabel: t("statsGroupByLabel"),
+            periodLabel: t("statsFilterPeriod"),
+            allTime: t("statsFilterAllTime"),
+            last30: t("statsFilterLast30"),
+            last60: t("statsFilterLast60"),
+            agentLabel: t(set.labels.agentFilter),
+            agentDefault: t(set.labels.agentFilterAll),
+            mapLabel: t(set.labels.mapFilter),
+            mapDefault: t(set.labels.mapFilterAll),
+            startDate: t("statsFilterStartDate"),
+            endDate: t("statsFilterEndDate"),
+            submit: t("statsFilterSubmit"),
+          }}
+        />
+      )}
 
-      <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-7 pb-[70px]">
-        {stats.columnSet === "lol" ? (
-          <LeagueStatsFilterBar
-            basePath={`/tournaments/${basePath}/stats`}
-            filters={leagueFilters}
-            patch={{ label: t("statsFilterPatch"), defaultLabel: t("statsFilterPatchAll"), options: stats.patches.map((p) => ({ value: p, label: p })) }}
-            role={{ label: t(set.labels.mapFilter), defaultLabel: t(set.labels.mapFilterAll), options: mapOptions }}
-            champion={{
-              label: t(set.labels.agentFilter),
-              defaultLabel: t(set.labels.agentFilterAll),
-              options: agentOptions,
-              search: { placeholder: t("statsFilterChampionSearch"), noResult: t("statsFilterChampionNoResult") },
-            }}
-          />
-        ) : (
-          <StatsFilterBar
-            basePath={`/tournaments/${basePath}/stats`}
-            filters={{ ...filters, groupBy }}
-            agentOptions={agentOptions}
-            mapOptions={mapOptions}
-            groupByOptions={STATS_GROUP_BY_VALUES.map((v) => ({ value: v, label: t(`statsGroupBy.${v}`) }))}
-            labels={{
-              groupByLabel: t("statsGroupByLabel"),
-              periodLabel: t("statsFilterPeriod"),
-              allTime: t("statsFilterAllTime"),
-              last30: t("statsFilterLast30"),
-              last60: t("statsFilterLast60"),
-              agentLabel: t(set.labels.agentFilter),
-              agentDefault: t(set.labels.agentFilterAll),
-              mapLabel: t(set.labels.mapFilter),
-              mapDefault: t(set.labels.mapFilterAll),
-              startDate: t("statsFilterStartDate"),
-              endDate: t("statsFilterEndDate"),
-              submit: t("statsFilterSubmit"),
-            }}
-          />
-        )}
-
-        {stats.columnSet === "lol" ? (
-          <TournamentStatsTable {...tableProps} groupBy="none" columnSet="lol" rows={stats.rows} />
-        ) : (
-          <TournamentStatsTable {...tableProps} groupBy={groupBy} columnSet="valorant" rows={stats.rows} />
-        )}
-      </div>
-    </div>
+      {stats.columnSet === "lol" ? (
+        <TournamentStatsTable {...tableProps} groupBy="none" columnSet="lol" rows={stats.rows} />
+      ) : (
+        <TournamentStatsTable {...tableProps} groupBy={groupBy} columnSet="valorant" rows={stats.rows} />
+      )}
+    </>
   );
 }
 

@@ -1,0 +1,110 @@
+# See packages/db/drizzle (schema "cube").
+cubes:
+  - name: val_rounds
+    sql_table: cube.val_rounds
+    public: false
+
+    dimensions:
+      - { name: id, sql: id, type: number, primary_key: true }
+      - { name: map_id, sql: map_id, type: number }
+      - { name: match_id, sql: match_id, type: number }
+      - { name: tournament_id, sql: tournament_id, type: number }
+      - { name: tournament_name, sql: tournament_name, type: string }
+      - { name: tournament_region, sql: tournament_region, type: string }
+      - { name: tournament_category, sql: tournament_category, type: string }
+      - { name: stage_id, sql: stage_id, type: number }
+      - { name: stage_name, sql: stage_name, type: string }
+      - { name: played_at, sql: played_at, type: time }
+      - { name: patch, sql: patch, type: string }
+      - { name: best_of, sql: best_of, type: number }
+      - { name: map_name, sql: map_name, type: string, description: "Valorant map, e.g. Ascent" }
+      - { name: map_number, sql: map_number, type: number, description: "Position of the map in the series, from 1" }
+      - { name: team_id, sql: team_id, type: number }
+      - { name: team_name, sql: team_name, type: string }
+      - { name: opponent_id, sql: opponent_id, type: number }
+      - { name: opponent_name, sql: opponent_name, type: string }
+      - { name: round_number, sql: round_number, type: number, description: "1 to 24, above for overtime" }
+      - { name: side, sql: side, type: string, description: "attack or defense" }
+      - { name: round_won, sql: round_won, type: boolean }
+      - { name: win_type, sql: win_type, type: string, description: "elimination, defuse, detonate or time" }
+      - { name: is_pistol, sql: is_pistol, type: boolean }
+      - { name: is_overtime, sql: is_overtime, type: boolean }
+      - { name: plant_site, sql: plant_site, type: string, description: "A, B or C" }
+      - { name: is_planted, sql: is_planted, type: boolean }
+      - { name: score_before, sql: score_before, type: number, description: "Rounds won by the team before this round" }
+      - { name: opponent_score_before, sql: opponent_score_before, type: number, description: "Rounds won by the opponent before this round" }
+      - { name: score_difference_before, sql: score_difference_before, type: number, description: "score_before minus opponent_score_before" }
+      - { name: previous_round_won, sql: previous_round_won, type: boolean, description: "Whether the team won the previous round" }
+      - { name: buy_type, sql: buy_type, type: string, description: "Buy of the team: pistol, eco, force or full" }
+      - { name: opponent_buy_type, sql: opponent_buy_type, type: string, description: "Buy of the opponent: pistol, eco, force or full" }
+      - { name: got_first_blood, sql: got_first_blood, type: boolean, description: "Whether the team got the first kill of the round" }
+      - { name: max_man_advantage, sql: max_man_advantage, type: number, description: "Largest number of players up reached in the round, 0 to 5" }
+      - { name: max_man_disadvantage, sql: max_man_disadvantage, type: number, description: "Largest number of players down reached in the round, 0 to 5" }
+      - { name: plant_time_seconds, sql: plant_time_seconds, type: number }
+      - { name: loadout_value, sql: loadout_value, type: number, description: "Value of the equipment in credits" }
+      - { name: opponent_loadout_value, sql: opponent_loadout_value, type: number }
+      - { name: money_spent, sql: money_spent, type: number, description: "Credits spent in the round" }
+      - { name: operators, sql: operators, type: number, description: "Operators held by the team" }
+      - { name: opponent_operators, sql: opponent_operators, type: number }
+      - { name: kills, sql: kills, type: number, description: "Kills of the team in the round" }
+      - { name: deaths, sql: deaths, type: number, description: "Deaths of the team in the round" }
+      - { name: first_blood_player_id, sql: first_blood_player_id, type: number }
+      - { name: first_blood_player_handle, sql: first_blood_player_handle, type: string }
+      - { name: first_death_player_id, sql: first_death_player_id, type: number }
+      - { name: first_death_player_handle, sql: first_death_player_handle, type: string }
+      - { name: first_blood_weapon, sql: first_blood_weapon, type: string, description: "Weapon of the first kill of the round" }
+      - { name: first_blood_time_seconds, sql: first_blood_time_seconds, type: number }
+      - { name: planter_id, sql: planter_id, type: number }
+      - { name: planter_handle, sql: planter_handle, type: string }
+      - { name: defuser_id, sql: defuser_id, type: number }
+      - { name: defuser_handle, sql: defuser_handle, type: string }
+      - { name: clutcher_id, sql: clutcher_id, type: number }
+      - { name: clutcher_handle, sql: clutcher_handle, type: string }
+      - { name: clutch_opponents, sql: clutch_opponents, type: number, description: "Opponents alive when the clutcher was left alone, 1 to 5" }
+
+    measures:
+      - name: rounds
+        type: count_distinct
+        sql: "{CUBE}.team_round_id"
+        description: "Distinct team rounds matching the filters. Show it next to any round rate."
+      - name: rounds_won
+        type: count_distinct
+        sql: "{CUBE}.team_round_id"
+        description: "Matching rounds that were won"
+        filters:
+          - sql: "{CUBE}.is_win = 1"
+      - name: round_win_rate
+        type: number
+        sql: "100.0 * COUNT(DISTINCT {CUBE}.team_round_id) FILTER (WHERE {CUBE}.is_win = 1) / NULLIF(COUNT(DISTINCT {CUBE}.team_round_id), 0)"
+        description: "Matching rounds won over matching rounds, in percent (0 to 100)"
+      - name: maps_played
+        type: count_distinct
+        sql: "{CUBE}.map_id"
+      - name: plant_rate
+        type: avg
+        sql: "CASE WHEN {CUBE}.is_planted THEN 100.0 ELSE 0 END"
+        description: "Share of rounds with a plant, in percent (0 to 100)"
+      - name: first_blood_rate
+        type: avg
+        sql: "CASE WHEN {CUBE}.got_first_blood THEN 100.0 ELSE 0 END"
+        description: "Share of rounds where the team got the first kill, in percent (0 to 100)"
+      - name: avg_loadout_value
+        type: avg
+        sql: "{CUBE}.loadout_value"
+        description: "Team equipment value per round"
+      - name: avg_money_spent
+        type: avg
+        sql: "{CUBE}.money_spent"
+        description: "Team credits spent per round"
+      - name: avg_plant_time_seconds
+        type: avg
+        sql: "{CUBE}.plant_time_seconds"
+      - name: avg_first_blood_time_seconds
+        type: avg
+        sql: "{CUBE}.first_blood_time_seconds"
+      - name: total_kills
+        type: sum
+        sql: "{CUBE}.kills"
+      - name: total_deaths
+        type: sum
+        sql: "{CUBE}.deaths"

@@ -12,12 +12,10 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { EntrantChecklist } from "@/components/admin/entrant-checklist";
 import { assignEntrantsToContainer } from "@/actions/admin-containers";
 import type { AdminEntrantRow } from "@/lib/admin-tournament-detail";
-import { cn } from "@/lib/utils";
 import { useGame } from "@/lib/use-game";
 
 export function AssignEntrantsDialog({
@@ -46,11 +44,11 @@ export function AssignEntrantsDialog({
     if (open) setSelected(new Set(alreadyAssignedIds));
   }, [open, alreadyAssignedIds]);
 
-  function toggle(id: number) {
+  function toggle(id: number, checked: boolean) {
     setSelected((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+      if (checked) next.add(id);
+      else next.delete(id);
       return next;
     });
   }
@@ -70,41 +68,26 @@ export function AssignEntrantsDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("assignEntrantsTitle")}</DialogTitle>
-          <DialogDescription>{t("assignEntrantsDescription")}</DialogDescription>
-        </DialogHeader>
-
-        <div className="flex max-h-80 flex-col gap-1 overflow-y-auto py-2">
-          {entrants.length === 0 && <p className="text-sm text-muted-foreground">{t("assignEntrantsEmpty")}</p>}
-          {entrants.map((entrant) => {
-            const otherGroup = assignedElsewhere[entrant.id];
-            const locked = alreadyAssignedIds.includes(entrant.id) || otherGroup !== undefined;
-            return (
-              <label
-                key={entrant.id}
-                className={cn("flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent", otherGroup !== undefined && "opacity-50")}
-              >
-                <Checkbox checked={selected.has(entrant.id)} disabled={locked} onCheckedChange={() => toggle(entrant.id)} />
-                <span className="flex-1 truncate">{entrant.displayName}</span>
-                {otherGroup !== undefined && <span className="text-xs text-muted-foreground">{t("assignEntrantsInGroup", { name: otherGroup })}</span>}
-                <span className="text-xs text-muted-foreground">{entrant.seed !== null ? `#${entrant.seed}` : ""}</span>
-              </label>
-            );
-          })}
-        </div>
-
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSubmit} disabled={isPending}>
-            {isPending ? t("saving") : t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("assignEntrantsTitle")}
+      description={t("assignEntrantsDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+    >
+      <EntrantChecklist
+        entrants={entrants}
+        selected={selected}
+        onToggle={toggle}
+        savedIds={alreadyAssignedIds}
+        assignedElsewhere={assignedElsewhere}
+        emptyLabel={t("assignEntrantsEmpty")}
+        lockSaved
+        showSeed
+      />
+    </AdminFormDialog>
   );
 }

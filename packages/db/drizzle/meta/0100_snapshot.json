@@ -1,6 +1,6 @@
 {
-  "id": "94ecd98d-774d-49c4-a6c6-36f7e1f77587",
-  "prevId": "a9f15acc-888e-4642-a9d2-7e8fda2d7aec",
+  "id": "931ec405-119d-4e2a-989b-d07862b842ef",
+  "prevId": "01e0a691-8128-4b41-a0a1-8846ec84172c",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -831,9 +831,10 @@
         },
         "pronouns": {
           "name": "pronouns",
-          "type": "text",
+          "type": "smallint",
           "primaryKey": false,
-          "notNull": false
+          "notNull": false,
+          "default": 2
         },
         "bio": {
           "name": "bio",
@@ -1155,15 +1156,9 @@
           "primaryKey": true,
           "notNull": true
         },
-        "organization_id": {
-          "name": "organization_id",
+        "access_id": {
+          "name": "access_id",
           "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "user_id": {
-          "name": "user_id",
-          "type": "text",
           "primaryKey": false,
           "notNull": true
         },
@@ -1176,6 +1171,19 @@
       },
       "indexes": {},
       "foreignKeys": {
+        "organization_access_roles_access_id_organization_access_id_fk": {
+          "name": "organization_access_roles_access_id_organization_access_id_fk",
+          "tableFrom": "organization_access_roles",
+          "tableTo": "organization_access",
+          "columnsFrom": [
+            "access_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
         "organization_access_roles_role_id_organization_roles_id_fk": {
           "name": "organization_access_roles_role_id_organization_roles_id_fk",
           "tableFrom": "organization_access_roles",
@@ -1188,21 +1196,6 @@
           ],
           "onDelete": "cascade",
           "onUpdate": "no action"
-        },
-        "organization_access_roles_member_fk": {
-          "name": "organization_access_roles_member_fk",
-          "tableFrom": "organization_access_roles",
-          "tableTo": "organization_access",
-          "columnsFrom": [
-            "user_id",
-            "organization_id"
-          ],
-          "columnsTo": [
-            "user_id",
-            "organization_id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1211,8 +1204,7 @@
           "name": "organization_access_roles_unique",
           "nullsNotDistinct": false,
           "columns": [
-            "organization_id",
-            "user_id",
+            "access_id",
             "role_id"
           ]
         }
@@ -1472,12 +1464,6 @@
         "max_permissions": {
           "name": "max_permissions",
           "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "osthelia_synced_at": {
-          "name": "osthelia_synced_at",
-          "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
         }
@@ -2357,12 +2343,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "veto_token": {
-          "name": "veto_token",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "disqualified": {
           "name": "disqualified",
           "type": "boolean",
@@ -2478,15 +2458,7 @@
         }
       },
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "lol_entrants_veto_token_unique": {
-          "name": "lol_entrants_veto_token_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "veto_token"
-          ]
-        }
-      },
+      "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
@@ -4658,19 +4630,6 @@
             "id"
           ],
           "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "lol_news_lang_news_languages_code_fk": {
-          "name": "lol_news_lang_news_languages_code_fk",
-          "tableFrom": "lol_news",
-          "tableTo": "news_languages",
-          "columnsFrom": [
-            "lang"
-          ],
-          "columnsTo": [
-            "code"
-          ],
-          "onDelete": "no action",
           "onUpdate": "no action"
         },
         "lol_news_submitted_by_users_id_fk": {
@@ -7368,13 +7327,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "veto_enabled": {
-          "name": "veto_enabled",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -8268,12 +8220,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "veto_token": {
-          "name": "veto_token",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "disqualified": {
           "name": "disqualified",
           "type": "boolean",
@@ -8389,15 +8335,7 @@
         }
       },
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "val_entrants_veto_token_unique": {
-          "name": "val_entrants_veto_token_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "veto_token"
-          ]
-        }
-      },
+      "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
@@ -10361,131 +10299,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.val_match_veto_sessions": {
-      "name": "val_match_veto_sessions",
-      "schema": "",
-      "columns": {
-        "match_id": {
-          "name": "match_id",
-          "type": "bigint",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'waiting'"
-        },
-        "ready_a": {
-          "name": "ready_a",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "ready_b": {
-          "name": "ready_b",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "coin_toss_winner_id": {
-          "name": "coin_toss_winner_id",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "first_entrant_id": {
-          "name": "first_entrant_id",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "map_pool": {
-          "name": "map_pool",
-          "type": "text[]",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'{}'"
-        },
-        "step_started_at": {
-          "name": "step_started_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "staff_notified_at": {
-          "name": "staff_notified_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version": {
-          "name": "version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "val_match_veto_sessions_match_id_val_matches_id_fk": {
-          "name": "val_match_veto_sessions_match_id_val_matches_id_fk",
-          "tableFrom": "val_match_veto_sessions",
-          "tableTo": "val_matches",
-          "columnsFrom": [
-            "match_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "val_match_veto_sessions_coin_toss_winner_id_val_entrants_id_fk": {
-          "name": "val_match_veto_sessions_coin_toss_winner_id_val_entrants_id_fk",
-          "tableFrom": "val_match_veto_sessions",
-          "tableTo": "val_entrants",
-          "columnsFrom": [
-            "coin_toss_winner_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        },
-        "val_match_veto_sessions_first_entrant_id_val_entrants_id_fk": {
-          "name": "val_match_veto_sessions_first_entrant_id_val_entrants_id_fk",
-          "tableFrom": "val_match_veto_sessions",
-          "tableTo": "val_entrants",
-          "columnsFrom": [
-            "first_entrant_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.val_match_vetos": {
       "name": "val_match_vetos",
       "schema": "",
@@ -10988,19 +10801,6 @@
             "id"
           ],
           "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "val_news_lang_news_languages_code_fk": {
-          "name": "val_news_lang_news_languages_code_fk",
-          "tableFrom": "val_news",
-          "tableTo": "news_languages",
-          "columnsFrom": [
-            "lang"
-          ],
-          "columnsTo": [
-            "code"
-          ],
-          "onDelete": "no action",
           "onUpdate": "no action"
         },
         "val_news_submitted_by_users_id_fk": {
@@ -13580,92 +13380,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.val_tournament_veto_settings": {
-      "name": "val_tournament_veto_settings",
-      "schema": "",
-      "columns": {
-        "tournament_id": {
-          "name": "tournament_id",
-          "type": "bigint",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "first_mover_mode": {
-          "name": "first_mover_mode",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'coin_toss'"
-        },
-        "advantage_entrant_id": {
-          "name": "advantage_entrant_id",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "predefined_slot": {
-          "name": "predefined_slot",
-          "type": "char(1)",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'a'"
-        },
-        "action_timeout_seconds": {
-          "name": "action_timeout_seconds",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 60
-        },
-        "map_pool": {
-          "name": "map_pool",
-          "type": "text[]",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'{}'"
-        },
-        "map_pool_patch": {
-          "name": "map_pool_patch",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "val_tournament_veto_settings_tournament_id_val_tournaments_id_fk": {
-          "name": "val_tournament_veto_settings_tournament_id_val_tournaments_id_fk",
-          "tableFrom": "val_tournament_veto_settings",
-          "tableTo": "val_tournaments",
-          "columnsFrom": [
-            "tournament_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "val_tournament_veto_settings_advantage_entrant_id_val_entrants_id_fk": {
-          "name": "val_tournament_veto_settings_advantage_entrant_id_val_entrants_id_fk",
-          "tableFrom": "val_tournament_veto_settings",
-          "tableTo": "val_entrants",
-          "columnsFrom": [
-            "advantage_entrant_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.val_tournaments": {
       "name": "val_tournaments",
       "schema": "",
@@ -13789,13 +13503,6 @@
           "type": "bigint",
           "primaryKey": false,
           "notNull": false
-        },
-        "veto_enabled": {
-          "name": "veto_enabled",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
         },
         "created_at": {
           "name": "created_at",
@@ -14648,45 +14355,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.news_languages": {
-      "name": "news_languages",
-      "schema": "",
-      "columns": {
-        "code": {
-          "name": "code",
-          "type": "varchar(10)",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "sort_order": {
-          "name": "sort_order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "is_active": {
-          "name": "is_active",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.reactions": {
       "name": "reactions",
       "schema": "",
@@ -15292,58 +14960,6 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.about_sections": {
-      "name": "about_sections",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "bigserial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "key": {
-          "name": "key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "title": {
-          "name": "title",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "content": {
-          "name": "content",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "order": {
-          "name": "order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "about_sections_key_unique": {
-          "name": "about_sections_key_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "key"
-          ]
-        }
-      },
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false

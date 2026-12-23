@@ -5,13 +5,18 @@ const mocks = vi.hoisted(() => ({
   headers: vi.fn(),
   getSession: vi.fn(),
   ensureSiteUser: vi.fn(),
-  upsertGcStatsUser: vi.fn(),
+  mirrorOstheliaUser: vi.fn(),
+  existingRows: [] as { id: string }[],
 }));
 vi.mock("next/headers", () => ({ headers: mocks.headers }));
 vi.mock("@/lib/osthelia", () => ({ ostheliaServer: { getSession: mocks.getSession, ensureSiteUser: mocks.ensureSiteUser } }));
-vi.mock("@/lib/osthelia-profile", () => ({ upsertGcStatsUser: mocks.upsertGcStatsUser }));
+vi.mock("@/lib/osthelia-user-mirror", () => ({ mirrorOstheliaUser: mocks.mirrorOstheliaUser }));
+vi.mock("@gc-stats/db/client", () => {
+  const query = { from: () => query, where: () => query, limit: async () => mocks.existingRows };
+  return { adminDb: { select: () => query } };
+});
 
-import { getCurrentUserId, getSession, hasSessionCookie } from "./session";
+import { ensureUserRow, getCurrentUserId, getSession, hasSessionCookie } from "./session";
 
 const user: Profile = {
   id: "7d2b3f0e-0000-4000-8000-000000000001",
@@ -51,7 +56,7 @@ describe("getSession", () => {
 
     await getSession();
 
-    expect(mocks.ensureSiteUser).toHaveBeenCalledWith(ostheliaSession, mocks.upsertGcStatsUser);
+    expect(mocks.ensureSiteUser).toHaveBeenCalledWith(ostheliaSession, ensureUserRow);
   });
 
   it("is signed out when Osthelia ID has no session", async () => {
@@ -60,6 +65,19 @@ describe("getSession", () => {
     expect(await getSession()).toBeNull();
     expect(await getCurrentUserId()).toBeNull();
     expect(mocks.ensureSiteUser).not.toHaveBeenCalled();
+  });
+});
+
+describe("ensureUserRow", () => {
+  it("copies the account on a first visit only", async () => {
+    mocks.existingRows = [];
+    await ensureUserRow(user);
+    expect(mocks.mirrorOstheliaUser).toHaveBeenCalledWith(user);
+
+    vi.clearAllMocks();
+    mocks.existingRows = [{ id: user.id }];
+    await ensureUserRow(user);
+    expect(mocks.mirrorOstheliaUser).not.toHaveBeenCalled();
   });
 });
 

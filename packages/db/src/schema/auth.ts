@@ -35,8 +35,7 @@ export const users = pgTable("users", {
   image: text("image"),
   passwordHash: text("password_hash"),
   preferences: jsonb("preferences").notNull().default({}),
-  // Free text, part of the read-only profile copy written by the Osthelia ID webhook (empty = null).
-  pronouns: text("pronouns"),
+  pronouns: smallint("pronouns").default(2),
   bio: text("bio"),
   socials: jsonb("socials").notNull().default({}),
   teamTag: text("team_tag"),
@@ -142,6 +141,8 @@ export const roles = pgTable("roles", {
   name: text("name").notNull(),
   scopeType: text("scope_type").notNull().default("global"), // 'global' | 'team' | 'publisher'
   isSuperAdmin: boolean("is_super_admin").notNull().default(false),
+  // The Osthelia ID group whose members hold the role, without the "gc-stats:" prefix. Global roles only.
+  groupSlug: text("group_slug").unique(),
 });
 export const permissions = pgTable("permissions", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
@@ -177,10 +178,8 @@ export const userRoles = pgTable(
       .notNull()
       .references(() => roles.id, { onDelete: "cascade" }),
     scopeId: bigint("scope_id", { mode: "number" }), // team_id or publisher_id per roles.scopeType; null when scopeType='global'
-    // Game this assignment is limited to (game content permissions only); null = every game.
-    game: text("game"),
   },
-  (t) => [unique("user_roles_user_role_scope_unique").on(t.userId, t.roleId, t.scopeId, t.game).nullsNotDistinct()],
+  (t) => [unique("user_roles_user_role_scope_unique").on(t.userId, t.roleId, t.scopeId).nullsNotDistinct()],
 );
 
 // Owner is exactly one of userId (a personal key, /admin/api-keys) or

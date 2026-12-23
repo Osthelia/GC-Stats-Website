@@ -12,7 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { parseEntityId } from "@/lib/entity-id";
 import { redirectIfOrganizationLinked } from "@/lib/organization-team-link";
 import { getOrganizationPageInfo, getOrganizationMembers, getOrganizationNewsPage } from "@/lib/organization-page-data";
-import { listActiveNewsLanguages, resolveNewsLanguages } from "@/lib/news-languages";
+import { listPublishedNewsLanguages, resolveNewsLanguages } from "@/lib/news-languages";
 import { OrganizationHeader } from "@/components/organization/organization-header";
 import { NewsLanguageFilter } from "@/components/news/news-language-filter";
 import { NewsArticleCard } from "@/components/news/news-article-card";
@@ -50,7 +50,7 @@ export default async function OrganizationNewsPage({
   const dateFrom = sp.dateFrom ?? "";
   const dateTo = sp.dateTo ?? "";
 
-  const languageOptions = await listActiveNewsLanguages();
+  const languageOptions = await listPublishedNewsLanguages(game);
   const languages = sp.languages ? sp.languages.split(",").filter(Boolean) : await resolveNewsLanguages(locale as AppLocale);
 
   const [{ items: articles, total, perPage }, members, t, tNews] = await Promise.all([
@@ -83,7 +83,7 @@ export default async function OrganizationNewsPage({
         memberCount={members.current.length}
       />
 
-      <div className="mx-auto max-w-[1100px] px-6 py-10">
+      <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
         <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">{tNews("resultsCount", { count: total })}</p>
 
         <div className="mb-4">

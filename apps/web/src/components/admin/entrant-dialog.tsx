@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - entrant-dialog
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -12,11 +12,10 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { SwitchRow } from "@/components/admin/switch-row";
 import { TeamPicker } from "@/components/admin/team-picker";
 import { TournamentPicker } from "@/components/admin/tournament-picker";
@@ -126,130 +125,102 @@ export function EntrantDialog({
 
   const err = (field: keyof EntrantFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
 
+  const kindOptions = [
+    { value: "team", label: t("kindTeam") },
+    { value: "placeholder", label: t("kindPlaceholder") },
+  ];
+
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{entrant ? t("editTitle") : t("addTitle")}</DialogTitle>
-          <DialogDescription>{entrant ? t("editDescription") : t("addDescription")}</DialogDescription>
-        </DialogHeader>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={entrant ? t("editTitle") : t("addTitle")}
+      description={entrant ? t("editDescription") : t("addDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+    >
+      <AdminField label={t("fieldKind")} htmlFor="en-kind" required error={err("kind")}>
+        <AdminSelectField
+          id="en-kind"
+          searchable={false}
+          value={form.kind}
+          options={kindOptions}
+          onValueChange={(v) => v && set("kind", v as "team" | "placeholder")}
+        />
+      </AdminField>
 
-        <div className="flex flex-col gap-4 py-2">
-          <FormField label={t("fieldKind")} htmlFor="en-kind" required error={err("kind")}>
-            <Select
-              items={{ team: t("kindTeam"), placeholder: t("kindPlaceholder") }}
-              value={form.kind}
-              onValueChange={(v) => set("kind", v as "team" | "placeholder")}
-            >
-              <SelectTrigger id="en-kind" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="team">{t("kindTeam")}</SelectItem>
-                <SelectItem value="placeholder">{t("kindPlaceholder")}</SelectItem>
-              </SelectContent>
-            </Select>
-          </FormField>
+      {form.kind === "team" ? (
+        <AdminField label={t("fieldTeam")} htmlFor="en-team" required error={err("teamId")}>
+          <TeamPicker
+            id="en-team"
+            invalid={!!fieldErrors.teamId}
+            value={form.team}
+            onChange={(team) => set("team", team)}
+            placeholder={t("fieldTeamPlaceholder")}
+            searchPlaceholder={t("fieldTeamSearchPlaceholder")}
+            noResultsLabel={t("fieldTeamNoResults")}
+          />
+        </AdminField>
+      ) : (
+        <AdminField label={t("fieldDisplayName")} htmlFor="en-display-name" required error={err("displayName")}>
+          <Input id="en-display-name" value={form.displayName} onChange={(e) => set("displayName", e.target.value)} aria-invalid={!!fieldErrors.displayName} />
+        </AdminField>
+      )}
 
-          {form.kind === "team" ? (
-            <FormField label={t("fieldTeam")} htmlFor="en-team" required error={err("teamId")}>
-              <TeamPicker
-                value={form.team}
-                onChange={(team) => set("team", team)}
-                placeholder={t("fieldTeamPlaceholder")}
-                searchPlaceholder={t("fieldTeamSearchPlaceholder")}
-                noResultsLabel={t("fieldTeamNoResults")}
-              />
-            </FormField>
-          ) : (
-            <FormField label={t("fieldDisplayName")} htmlFor="en-display-name" required error={err("displayName")}>
-              <Input
-                id="en-display-name"
-                value={form.displayName}
-                onChange={(e) => set("displayName", e.target.value)}
-                aria-invalid={!!fieldErrors.displayName}
-              />
-            </FormField>
-          )}
+      <AdminField label={t("fieldSeed")} htmlFor="en-seed" error={err("seed")} hint={t("fieldSeedHint")}>
+        <Input id="en-seed" type="number" min={1} value={form.seed} onChange={(e) => set("seed", e.target.value)} aria-invalid={!!fieldErrors.seed} />
+      </AdminField>
 
-          <FormField label={t("fieldSeed")} htmlFor="en-seed" error={err("seed")} hint={t("fieldSeedHint")}>
-            <Input id="en-seed" type="number" min={1} value={form.seed} onChange={(e) => set("seed", e.target.value)} aria-invalid={!!fieldErrors.seed} />
-          </FormField>
+      <AdminField label={t("fieldQualification")} htmlFor="en-qualification" required error={err("qualificationMode")} hint={t("fieldQualificationHint")}>
+        <AdminSelectField
+          id="en-qualification"
+          searchable={false}
+          invalid={!!fieldErrors.qualificationMode}
+          value={form.qualificationMode}
+          options={QUALIFICATION_MODES.map((m) => ({ value: m, label: t(`qualificationMode.${m}`) }))}
+          onValueChange={(v) => v && set("qualificationMode", v as QualificationMode)}
+        />
+      </AdminField>
 
-          <FormField label={t("fieldQualification")} htmlFor="en-qualification" required error={err("qualificationMode")} hint={t("fieldQualificationHint")}>
-            <Select
-              items={Object.fromEntries(QUALIFICATION_MODES.map((m) => [m, t(`qualificationMode.${m}`)]))}
-              value={form.qualificationMode}
-              onValueChange={(v) => set("qualificationMode", v as QualificationMode)}
-            >
-              <SelectTrigger id="en-qualification" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {QUALIFICATION_MODES.map((m) => (
-                  <SelectItem key={m} value={m}>
-                    {t(`qualificationMode.${m}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
+      {form.qualificationMode === "tournament" && (
+        <AdminField label={t("fieldQualificationTournament")} htmlFor="en-qualification-tournament" required error={err("qualificationTournamentId")}>
+          <TournamentPicker
+            id="en-qualification-tournament"
+            invalid={!!fieldErrors.qualificationTournamentId}
+            value={form.qualificationTournament}
+            onChange={(tournament) => set("qualificationTournament", tournament)}
+            placeholder={t("fieldQualificationTournamentPlaceholder")}
+            searchPlaceholder={t("fieldQualificationTournamentSearch")}
+            noResultsLabel={t("fieldQualificationTournamentNoResults")}
+          />
+        </AdminField>
+      )}
 
-          {form.qualificationMode === "tournament" && (
-            <FormField label={t("fieldQualificationTournament")} htmlFor="en-qualification-tournament" required error={err("qualificationTournamentId")}>
-              <TournamentPicker
-                id="en-qualification-tournament"
-                value={form.qualificationTournament}
-                onChange={(tournament) => set("qualificationTournament", tournament)}
-                placeholder={t("fieldQualificationTournamentPlaceholder")}
-                searchPlaceholder={t("fieldQualificationTournamentSearch")}
-                noResultsLabel={t("fieldQualificationTournamentNoResults")}
-              />
-            </FormField>
-          )}
+      {form.qualificationMode === "points" && (
+        <AdminField label={t("fieldQualificationPointType")} htmlFor="en-qualification-point-type" required error={err("qualificationPointTypeId")}>
+          <AdminSelectField
+            id="en-qualification-point-type"
+            invalid={!!fieldErrors.qualificationPointTypeId}
+            value={form.qualificationPointTypeId}
+            options={pointTypeOptions.map((p) => ({ value: String(p.id), label: p.name }))}
+            onValueChange={(v) => set("qualificationPointTypeId", v ?? "")}
+            labels={{ placeholder: t("fieldQualificationPointTypePlaceholder") }}
+          />
+        </AdminField>
+      )}
 
-          {form.qualificationMode === "points" && (
-            <FormField label={t("fieldQualificationPointType")} htmlFor="en-qualification-point-type" required error={err("qualificationPointTypeId")}>
-              <Select
-                items={Object.fromEntries(pointTypeOptions.map((p) => [String(p.id), p.name]))}
-                value={form.qualificationPointTypeId}
-                onValueChange={(v) => set("qualificationPointTypeId", v ?? "")}
-              >
-                <SelectTrigger id="en-qualification-point-type" className="w-full" aria-invalid={!!fieldErrors.qualificationPointTypeId}>
-                  <SelectValue placeholder={t("fieldQualificationPointTypePlaceholder")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {pointTypeOptions.map((p) => (
-                    <SelectItem key={p.id} value={String(p.id)}>
-                      {p.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
-          )}
-
-          {entrant && (
-            <SwitchRow
-              id="en-disqualified"
-              label={t("fieldDisqualified")}
-              description={t("disqualifiedHint")}
-              checked={form.disqualified}
-              onChange={(v) => set("disqualified", v)}
-              disabled={isPending}
-            />
-          )}
-        </div>
-
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSubmit} disabled={isPending}>
-            {isPending ? t("saving") : t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      {entrant && (
+        <SwitchRow
+          id="en-disqualified"
+          label={t("fieldDisqualified")}
+          description={t("disqualifiedHint")}
+          checked={form.disqualified}
+          onChange={(v) => set("disqualified", v)}
+          disabled={isPending}
+        />
+      )}
+    </AdminFormDialog>
   );
 }

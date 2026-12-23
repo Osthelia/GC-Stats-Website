@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { getAdminPlayer, getAdminPlayerTeamHistory } from "@/lib/admin-players";
 import { countPersonAccounts } from "@/lib/lol-accounts";
 import { countEsportsAccounts } from "@/lib/val-esports-accounts";
@@ -21,6 +21,7 @@ import { getEntityLogos } from "@/lib/admin-logos";
 import { parseEntityId } from "@/lib/entity-id";
 import { requireAdminPermission } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { PlayerMergeForm } from "@/components/admin/player-merge-form";
 import { getPersonSummary } from "@/lib/admin-player-duplicates";
 import { gameFromParams } from "@/lib/game";
@@ -64,12 +65,12 @@ export default async function AdminPlayerMergePage({
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <Link href={`/admin/players/${player.id}`} className="text-sm text-muted-foreground hover:text-foreground">
-          {t("backToPlayer")}
-        </Link>
-        <h1 className="mt-1 text-2xl font-semibold">{t("title")}</h1>
-      </div>
+      <PageHeader
+        variant="plain"
+        back={<AdminBackLink href={`/admin/players/${player.id}`} label={t("backToPlayer")} />}
+        title={t("title")}
+        subtitle={player.handle}
+      />
 
       <PlayerMergeForm
         playerId={player.id}

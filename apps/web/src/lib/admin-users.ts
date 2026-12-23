@@ -30,16 +30,6 @@ export type AdminUserRow = {
   roles: AdminUserRole[];
 };
 
-/** All global-scope roles, for the role picker — team/publisher-scoped roles aren't editable from /admin/users. */
-export async function listGlobalRoles(): Promise<AdminUserRole[]> {
-  const rows = await db
-    .select({ id: roles.id, name: roles.name, isSuperAdmin: roles.isSuperAdmin })
-    .from(roles)
-    .where(eq(roles.scopeType, "global"))
-    .orderBy(roles.name);
-  return rows;
-}
-
 export const USERS_PAGE_SIZE = 30;
 
 // Roles are fetched in a second pass keyed on this page's user ids — the role join
@@ -84,7 +74,7 @@ export async function listAdminUsers(opts: {
       .select({ userId: userRoles.userId, roleId: roles.id, roleName: roles.name, roleIsSuperAdmin: roles.isSuperAdmin })
       .from(userRoles)
       .innerJoin(roles, and(eq(roles.id, userRoles.roleId), eq(roles.scopeType, "global")))
-      .where(and(inArray(userRoles.userId, [...byUser.keys()]), isNull(userRoles.scopeId), isNull(userRoles.game)))
+      .where(and(inArray(userRoles.userId, [...byUser.keys()]), isNull(userRoles.scopeId)))
       .orderBy(asc(roles.name));
 
     for (const row of roleRows) {
@@ -100,6 +90,6 @@ export async function getUserGlobalRoleIds(userId: string): Promise<number[]> {
     .select({ roleId: userRoles.roleId })
     .from(userRoles)
     .innerJoin(roles, eq(roles.id, userRoles.roleId))
-    .where(and(eq(userRoles.userId, userId), eq(roles.scopeType, "global"), isNull(userRoles.scopeId), isNull(userRoles.game)));
+    .where(and(eq(userRoles.userId, userId), eq(roles.scopeType, "global"), isNull(userRoles.scopeId)));
   return rows.map((r) => r.roleId);
 }

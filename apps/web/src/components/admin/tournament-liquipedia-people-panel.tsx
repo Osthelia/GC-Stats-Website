@@ -17,10 +17,10 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { CheckIcon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { LiquipediaMappingTable, type RowState } from "@/components/admin/liquipedia-mapping-table";
 import { saveLiquipediaPersonNames, searchLiquipediaPeople, type LiquipediaPersonRowError } from "@/actions/admin-liquipedia";
 import { PersonPicker } from "@/components/admin/person-picker";
@@ -177,122 +177,122 @@ export function TournamentLiquipediaPeoplePanel({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-      <Card className="lg:col-span-1">
-        <CardHeader>
-          <CardTitle className="text-base">{t("wikicodeTitle")}</CardTitle>
-          <CardDescription>{t("people.wikicodeDescription")}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          <Textarea
-            rows={10}
-            value={wikicode}
-            onChange={(e) => setWikicode(e.target.value)}
-            placeholder={t("people.wikicodePlaceholder")}
-            className="font-mono text-xs"
-          />
-          <div className="flex flex-wrap items-center gap-3">
-            <Button variant="outline" onClick={handleAnalyze} disabled={wikicode.trim() === ""}>
-              {t("analyzeButton")}
-            </Button>
-            {parsedEntries !== null && (
-              <span className={cn("text-xs", parsedEntries.length === 0 ? "text-destructive" : "text-muted-foreground")}>
-                {parsedEntries.length === 0 ? t("people.noNamesFound") : t("parsedCount", { count: parsedEntries.length })}
-              </span>
-            )}
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card className="lg:col-span-2">
-        <CardHeader>
-          <CardTitle className="text-base">{t("people.tableTitle", { missing: missingCount, total: people.length })}</CardTitle>
-          <CardDescription>{t("toggleHint")}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          <button
-            type="button"
-            onClick={() => setShowLinked((v) => !v)}
-            className="flex w-fit items-center gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground active:opacity-60"
-          >
-            <span
-              className={cn(
-                "flex size-4 items-center justify-center rounded border",
-                showLinked ? "border-primary bg-primary text-primary-foreground" : "border-input",
-              )}
-            >
-              {showLinked && <CheckIcon className="size-3" />}
+      <AdminSectionCard
+        className="lg:col-span-1"
+        title={t("wikicodeTitle")}
+        description={t("people.wikicodeDescription")}
+        contentClassName="flex flex-col gap-3"
+      >
+        <Textarea
+          rows={10}
+          value={wikicode}
+          onChange={(e) => setWikicode(e.target.value)}
+          placeholder={t("people.wikicodePlaceholder")}
+          className="font-mono text-xs"
+        />
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="outline" onClick={handleAnalyze} disabled={wikicode.trim() === ""}>
+            {t("analyzeButton")}
+          </Button>
+          {parsedEntries !== null && (
+            <span className={cn("text-xs", parsedEntries.length === 0 ? "text-destructive" : "text-muted-foreground")}>
+              {parsedEntries.length === 0 ? t("people.noNamesFound") : t("parsedCount", { count: parsedEntries.length })}
             </span>
-            {t("people.showLinked")}
-          </button>
-
-          {missingCount === 0 && !showLinked ? (
-            <p className="rounded-md border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-400">{t("people.allLinked")}</p>
-          ) : (
-            <LiquipediaMappingTable
-              items={[
-                ...visiblePeople.map((person) => ({
-                  id: person.personId,
-                  label: person.handle,
-                  badge: t(`people.kind.${person.kind}`),
-                  sublabel: person.teamName,
-                  currentName: person.liquipediaName,
-                })),
-                ...extraPeople.map((person) => ({ id: person.personId, label: person.handle, currentName: null })),
-              ]}
-              rows={rows}
-              rowErrors={rowErrors}
-              suggestions={availableNames}
-              canManage={canManage}
-              labelColumn={t("people.columnPerson")}
-              errorText={(error) =>
-                error.error === "nameTaken" ? t(`people.error.${error.error}`, { owner: error.teamName ?? "" }) : t(`error.${error.error}`)
-              }
-              onToggle={toggleRow}
-              onEditName={editName}
-            />
           )}
+        </div>
+      </AdminSectionCard>
 
-          {unmatchedEntries.length > 0 && (
-            <div className="flex flex-col gap-2 rounded-md border p-3">
-              <div>
-                <p className="text-sm font-medium">{t("people.unmatched.title", { count: unmatchedEntries.length })}</p>
-                <p className="text-xs text-muted-foreground">{t("people.unmatched.description")}</p>
-              </div>
-              {unmatchedEntries.map((entry) => (
-                <div key={entry.name} className="grid grid-cols-1 items-center gap-2 sm:grid-cols-2">
-                  <div className="flex min-w-0 items-center gap-2 text-sm">
-                    <span className="truncate font-medium">{entry.name}</span>
-                    {entry.isStaff && <Badge className="bg-muted text-[10px] text-muted-foreground uppercase">{t("people.kind.staff")}</Badge>}
-                    {entry.team && <span className="truncate text-xs text-muted-foreground">{entry.team}</span>}
-                  </div>
-                  <PersonPicker
-                    value={null}
-                    onChange={(person) => pickPerson(entry, person)}
-                    placeholder={t("people.unmatched.pick")}
-                    searchPlaceholder={t("people.unmatched.search")}
-                    noResultsLabel={t("people.unmatched.noResults")}
-                    search={(query) => searchLiquipediaPeople(game, query, entry.team)}
-                  />
+      <AdminSectionCard
+        className="lg:col-span-2"
+        title={t("people.tableTitle", { missing: missingCount, total: people.length })}
+        description={t("toggleHint")}
+        contentClassName="flex flex-col gap-3"
+      >
+        <button
+          type="button"
+          onClick={() => setShowLinked((v) => !v)}
+          className="flex w-fit items-center gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground active:opacity-60"
+        >
+          <span
+            className={cn(
+              "flex size-4 items-center justify-center rounded border",
+              showLinked ? "border-primary bg-primary text-primary-foreground" : "border-input",
+            )}
+          >
+            {showLinked && <CheckIcon className="size-3" />}
+          </span>
+          {t("people.showLinked")}
+        </button>
+
+        {missingCount === 0 && !showLinked ? (
+          <p className="rounded-xl border border-success/30 bg-success/10 p-3 text-sm text-success">{t("people.allLinked")}</p>
+        ) : (
+          <LiquipediaMappingTable
+            items={[
+              ...visiblePeople.map((person) => ({
+                id: person.personId,
+                label: person.handle,
+                badge: t(`people.kind.${person.kind}`),
+                sublabel: person.teamName,
+                currentName: person.liquipediaName,
+              })),
+              ...extraPeople.map((person) => ({ id: person.personId, label: person.handle, currentName: null })),
+            ]}
+            rows={rows}
+            rowErrors={rowErrors}
+            suggestions={availableNames}
+            canManage={canManage}
+            labelColumn={t("people.columnPerson")}
+            errorText={(error) => (error.error === "nameTaken" ? t(`people.error.${error.error}`, { owner: error.teamName ?? "" }) : t(`error.${error.error}`))}
+            onToggle={toggleRow}
+            onEditName={editName}
+          />
+        )}
+
+        {unmatchedEntries.length > 0 && (
+          <div className="flex flex-col gap-2 rounded-md border p-3">
+            <div>
+              <p className="text-sm font-medium">{t("people.unmatched.title", { count: unmatchedEntries.length })}</p>
+              <p className="text-xs text-muted-foreground">{t("people.unmatched.description")}</p>
+            </div>
+            {unmatchedEntries.map((entry) => (
+              <div key={entry.name} className="grid grid-cols-1 items-center gap-2 sm:grid-cols-2">
+                <div className="flex min-w-0 items-center gap-2 text-sm">
+                  <span className="truncate font-medium">{entry.name}</span>
+                  {entry.isStaff && (
+                    <Badge variant="secondary" className="text-[10px] uppercase">
+                      {t("people.kind.staff")}
+                    </Badge>
+                  )}
+                  {entry.team && <span className="truncate text-xs text-muted-foreground">{entry.team}</span>}
                 </div>
-              ))}
-            </div>
-          )}
+                <PersonPicker
+                  value={null}
+                  onChange={(person) => pickPerson(entry, person)}
+                  placeholder={t("people.unmatched.pick")}
+                  searchPlaceholder={t("people.unmatched.search")}
+                  noResultsLabel={t("people.unmatched.noResults")}
+                  search={(query) => searchLiquipediaPeople(game, query, entry.team)}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
-          {formError && (
-            <p role="alert" className="text-xs text-destructive">
-              {formError}
-            </p>
-          )}
-          {canManage && (
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs text-muted-foreground">{t("checkedCount", { count: checkedCount })}</span>
-              <Button onClick={handleSave} disabled={isPending || checkedCount === 0}>
-                {isPending ? t("saving") : t("saveButton")}
-              </Button>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+        {formError && (
+          <p role="alert" className="text-xs text-destructive">
+            {formError}
+          </p>
+        )}
+        {canManage && (
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-muted-foreground">{t("checkedCount", { count: checkedCount })}</span>
+            <Button onClick={handleSave} disabled={isPending || checkedCount === 0}>
+              {isPending ? t("saving") : t("saveButton")}
+            </Button>
+          </div>
+        )}
+      </AdminSectionCard>
     </div>
   );
 }

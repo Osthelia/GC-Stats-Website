@@ -7,21 +7,16 @@
  */
 
 import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import type { ForumMessageStatus } from "@/lib/admin-forum-messages";
 
-const STYLES: Record<ForumMessageStatus, string> = {
-  visible: "bg-emerald-400/10 text-emerald-300 border-emerald-400/20",
-  hidden: "bg-amber-400/10 text-amber-300 border-amber-400/20",
-  deleted: "bg-destructive/10 text-destructive border-destructive/20",
+const VARIANTS: Record<ForumMessageStatus, "success" | "warning" | "destructive"> = {
+  visible: "success",
+  hidden: "warning",
+  deleted: "destructive",
 };
 
 export function ForumMessageStatusBadge({ status }: { status: ForumMessageStatus }) {
   const t = useTranslations("admin.forum");
-  return (
-    <Badge variant="outline" className={cn(STYLES[status])}>
-      {t(`status.${status}`)}
-    </Badge>
-  );
+  return <Badge variant={VARIANTS[status]}>{t(`status.${status}`)}</Badge>;
 }

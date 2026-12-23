@@ -74,6 +74,8 @@ export default async function PlayerMatchesPage({
             tournamentDefault: t("matchesFilterTournamentDefault"),
             opponentLabel: t("matchesFilterOpponentLabel"),
             opponentDefault: t("matchesFilterOpponentDefault"),
+            opponentSearch: t("matchesFilterOpponentSearch"),
+            opponentNoResult: t("matchesFilterOpponentNoResult"),
             resultLabel: t("matchesFilterResultLabel"),
             resultDefault: t("matchesFilterResultDefault"),
             resultWin: t("matchesFilterResultWin"),

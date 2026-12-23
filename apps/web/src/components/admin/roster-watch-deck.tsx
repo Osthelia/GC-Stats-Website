@@ -14,23 +14,25 @@
 import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { ArrowLeft, Check, ChevronsRight, ExternalLink, EyeOff, ImageOff, Languages, Loader2, Pencil, Play, RotateCcw, XCircle } from "lucide-react";
+import { ArrowLeft, Check, ChevronsRight, ExternalLink, EyeOff, ImageOff, Languages, Pencil, Play, RotateCcw, XCircle } from "lucide-react";
 import { getPathname, useRouter } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card } from "@osthelia/dashboard-ui/components/card";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
 import { AdminEntityLogo } from "@/components/admin/admin-entity-logo";
 import { FormattedDate } from "@/components/formatted-date";
 import { reviewRosterSignal } from "@/actions/admin-roster-watch";
-import { REVIEW_NOTE_MAX_LENGTH, REVIEW_TOPICS } from "@/lib/roster-watch/constants";
+import type { SignalStatus } from "@/lib/roster-watch/constants";
 import { cn } from "@/lib/utils";
 import type { RosterWatchRow } from "@/lib/admin-roster-watch";
 import type { AppLocale } from "@/i18n/routing";
 import type { ReviewInput } from "@/lib/roster-watch/review";
 
-const BIG_BUTTON =
-  "h-14 flex-1 gap-2 border border-neutral-700 bg-black px-4 text-base text-white transition-transform hover:bg-neutral-900 active:scale-95 active:bg-neutral-800";
+type SeenCard = { row: RosterWatchRow; decision: SignalStatus | null };
+
+// Big touch friendly actions of the deck, the V2 outline button made taller.
+const BIG_BUTTON = "h-14 flex-1 gap-2 px-4 text-base active:scale-95";
 
 function MediaBlock({ media, label }: { media: RosterWatchRow["media"][number]; label: string }) {
   const [failed, setFailed] = useState(false);
@@ -63,43 +65,54 @@ export function RosterWatchDeck({ rows, canManage }: { rows: RosterWatchRow[]; c
   const locale = useLocale() as AppLocale;
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [skipped, setSkipped] = useState<Set<number>>(new Set());
+  // Cards already seen, with the decision taken (null when skipped), so the reviewer can walk back.
+  const [history, setHistory] = useState<SeenCard[]>([]);
+  // Index in the history while walking back, null on the live queue.
+  const [cursor, setCursor] = useState<number | null>(null);
   const [showOriginal, setShowOriginal] = useState(false);
-  const [pickingTopic, setPickingTopic] = useState(false);
-  const [reviewTopic, setReviewTopic] = useState<string | null>(null);
-  const [note, setNote] = useState("");
-  const [noteError, setNoteError] = useState<string | null>(null);
   const [busyAction, setBusyAction] = useState<string | null>(null);
 
-  const row = rows.find((candidate) => !skipped.has(candidate.id));
-  const remaining = rows.filter((candidate) => !skipped.has(candidate.id)).length;
+  const seen = new Set(history.map((card) => card.row.id));
+  const queue = rows.filter((candidate) => !seen.has(candidate.id));
+  const revisited = cursor === null ? undefined : history[cursor];
+  const row = revisited?.row ?? queue[0];
+  const decision = revisited?.decision ?? null;
 
-  function resetCard() {
-    setPickingTopic(false);
-    setReviewTopic(null);
+  function previous() {
+    setCursor((cursor ?? history.length) - 1);
     setShowOriginal(false);
-    setNote("");
-    setNoteError(null);
   }
 
-  function next() {
+  /** Records the decision on the current card and moves to the following one. */
+  function advance(taken: SignalStatus | null) {
     if (!row) return;
-    setSkipped((previous) => new Set(previous).add(row.id));
-    resetCard();
+    const card = { row, decision: taken };
+    if (cursor === null) setHistory([...history, card]);
+    else {
+      setHistory(history.map((entry, index) => (index === cursor ? card : entry)));
+      setCursor(cursor + 1 < history.length ? cursor + 1 : null);
+    }
+    setShowOriginal(false);
   }
 
-  function submit(actionKey: string, input: ReviewInput) {
+  function restart() {
+    setHistory([]);
+    setCursor(null);
+  }
+
+  function submit(status: SignalStatus, input: ReviewInput) {
     if (!row) return;
-    setBusyAction(actionKey);
+    // Same decision as before, nothing to save.
+    if (status === decision) return advance(status);
+    setBusyAction(status);
     startTransition(async () => {
-      const result = await reviewRosterSignal(row.id, input);
+      const result = await reviewRosterSignal(row.id, input, decision);
       setBusyAction(null);
       if (!result.ok) {
-        if (result.field === "reviewNote") setNoteError(t(`error.${result.error}`));
-        else toast.error(t(`error.${result.error}`));
+        toast.error(t(`error.${result.error}`));
         return;
       }
-      resetCard();
+      advance(result.status);
       toast.success(t(`reviewed.${result.status}`));
       router.refresh();
     });
@@ -109,17 +122,27 @@ export function RosterWatchDeck({ rows, canManage }: { rows: RosterWatchRow[]; c
     if (row) window.open(getPathname({ href: `/admin/teams/${row.teamId}`, locale }), "_blank", "noopener");
   }
 
+  const backButton = (
+    <Button variant="outline" disabled={isPending || (cursor ?? history.length) === 0} className={BIG_BUTTON} onClick={previous}>
+      <ArrowLeft />
+      {t("deck.back")}
+    </Button>
+  );
+
   if (!row) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-lg border py-16 text-center">
-        <p className="text-sm text-muted-foreground">{t(skipped.size > 0 ? "deck.allSeen" : "empty")}</p>
-        {skipped.size > 0 && (
-          <Button className={cn(BIG_BUTTON, "flex-none px-6")} onClick={() => setSkipped(new Set())}>
-            <RotateCcw />
-            {t("deck.restart")}
-          </Button>
+      <Card className="items-center gap-4 py-16 text-center">
+        <p className="text-sm text-muted-foreground">{t(history.length > 0 ? "deck.allSeen" : "empty")}</p>
+        {history.length > 0 && (
+          <div className="flex flex-wrap justify-center gap-2">
+            <div className="flex">{backButton}</div>
+            <Button variant="outline" className={cn(BIG_BUTTON, "flex-none px-6")} onClick={restart}>
+              <RotateCcw />
+              {t("deck.restart")}
+            </Button>
+          </div>
         )}
-      </div>
+      </Card>
     );
   }
 
@@ -128,7 +151,7 @@ export function RosterWatchDeck({ rows, canManage }: { rows: RosterWatchRow[]; c
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 rounded-xl border bg-card p-4 sm:p-6">
+      <Card className="mx-auto w-full max-w-2xl gap-4 p-4 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <AdminEntityLogo src={row.teamLogoUrl} alt={row.teamName} sizeClassName="size-10" />
@@ -139,7 +162,13 @@ export function RosterWatchDeck({ rows, canManage }: { rows: RosterWatchRow[]; c
               </p>
             </div>
           </div>
-          <span className="shrink-0 text-xs text-muted-foreground">{t("deck.remaining", { count: remaining })}</span>
+          <div className="flex shrink-0 flex-col items-end gap-1">
+            {row.verdict && (
+              <Badge variant={row.verdict === "roster" ? "success" : "warning"}>{t(`confidence.${row.verdict === "roster" ? "sure" : "unsure"}`)}</Badge>
+            )}
+            {decision && <Badge variant="secondary">{t(`reviewed.${decision}`)}</Badge>}
+            <span className="text-xs text-muted-foreground">{t("deck.remaining", { count: queue.length })}</span>
+          </div>
         </div>
 
         <p className="whitespace-pre-wrap break-words text-lg leading-relaxed">{shownText || t("card.noText")}</p>
@@ -164,7 +193,7 @@ export function RosterWatchDeck({ rows, canManage }: { rows: RosterWatchRow[]; c
         )}
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {row.topic && <Badge variant="outline">{t(`topic.${row.topic}`)}</Badge>}
+          {row.topic && <Badge variant="secondary">{t(`topic.${row.topic}`)}</Badge>}
           {row.players.length > 0 && (
             <span className="text-xs text-muted-foreground">
               {t("card.players")} {row.players.join(", ")}
@@ -182,84 +211,42 @@ export function RosterWatchDeck({ rows, canManage }: { rows: RosterWatchRow[]; c
           <ExternalLink className="size-3.5" />
           {t("card.openTweet")}
         </a>
-      </div>
+      </Card>
 
       <div className="sticky bottom-0 z-10 -mx-1 border-t bg-background/95 px-1 py-3 backdrop-blur">
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-3">
-          {pickingTopic && !reviewTopic ? (
-            <>
-              <p className="text-sm font-medium">{t("deck.pickTopic")}</p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {REVIEW_TOPICS.map((topic) => (
-                  <Button key={topic} className={cn(BIG_BUTTON, "flex-none")} onClick={() => setReviewTopic(topic)}>
-                    {t(`topic.${topic}`)}
-                  </Button>
-                ))}
-              </div>
-              <Button className={cn(BIG_BUTTON, "flex-none")} onClick={() => setPickingTopic(false)}>
-                <ArrowLeft />
-                {t("deck.back")}
-              </Button>
-            </>
-          ) : pickingTopic && reviewTopic ? (
-            <>
-              <p className="text-sm font-medium">{t(`topic.${reviewTopic}`)}</p>
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="roster-watch-note">{t("deck.explanation")}</Label>
-                <Textarea
-                  id="roster-watch-note"
-                  value={note}
-                  rows={3}
-                  maxLength={REVIEW_NOTE_MAX_LENGTH}
-                  placeholder={t("deck.explanationPlaceholder")}
-                  aria-invalid={!!noteError}
-                  onChange={(event) => setNote(event.target.value)}
-                />
-                {noteError && <p className="text-xs text-destructive">{noteError}</p>}
-              </div>
-              <div className="flex gap-2">
-                <Button disabled={isPending} className={BIG_BUTTON} onClick={() => setReviewTopic(null)}>
-                  <ArrowLeft />
-                  {t("deck.back")}
+          <div className="flex flex-wrap gap-2">
+            {backButton}
+            <Button variant="outline" disabled={isPending} className={BIG_BUTTON} onClick={() => advance(decision)}>
+              <ChevronsRight />
+              {t("deck.next")}
+            </Button>
+            {canManage && (
+              <>
+                <Button variant="outline" disabled={isPending} className={BIG_BUTTON} onClick={editTeam}>
+                  <Pencil />
+                  {t("actions.editTeam")}
+                </Button>
+                <Button disabled={isPending} className={BIG_BUTTON} onClick={() => submit("team_edited", { action: "team_edited" })}>
+                  {busyAction === "team_edited" ? <Spinner /> : <Check />}
+                  {t("actions.done")}
+                </Button>
+                <Button variant="outline" disabled={isPending} className={BIG_BUTTON} onClick={() => submit("ignored", { action: "ignored" })}>
+                  {busyAction === "ignored" ? <Spinner /> : <EyeOff />}
+                  {t("actions.ignore")}
                 </Button>
                 <Button
+                  variant="outline"
                   disabled={isPending}
                   className={BIG_BUTTON}
-                  onClick={() => submit("confirm", { action: "marked_not_roster", reviewTopic, reviewNote: note })}
+                  onClick={() => submit("marked_not_roster", { action: "marked_not_roster" })}
                 >
-                  {busyAction === "confirm" ? <Loader2 className="animate-spin" /> : <Check />}
-                  {t("deck.confirm")}
+                  {busyAction === "marked_not_roster" ? <Spinner /> : <XCircle />}
+                  {t("actions.notRoster")}
                 </Button>
-              </div>
-            </>
-          ) : (
-            <div className="flex flex-wrap gap-2">
-              <Button disabled={isPending} className={BIG_BUTTON} onClick={next}>
-                <ChevronsRight />
-                {t("deck.next")}
-              </Button>
-              {canManage && (
-                <>
-                  <Button disabled={isPending} className={BIG_BUTTON} onClick={editTeam}>
-                    <Pencil />
-                    {t("actions.editTeam")}
-                  </Button>
-                  <Button disabled={isPending} className={BIG_BUTTON} onClick={() => submit("done", { action: "team_edited" })}>
-                    {busyAction === "done" ? <Loader2 className="animate-spin" /> : <Check />}
-                    {t("actions.done")}
-                  </Button>
-                  <Button disabled={isPending} className={BIG_BUTTON} onClick={() => submit("ignore", { action: "ignored" })}>
-                    {busyAction === "ignore" ? <Loader2 className="animate-spin" /> : <EyeOff />}
-                    {t("actions.ignore")}
-                  </Button>
-                  <Button disabled={isPending} className={BIG_BUTTON} onClick={() => setPickingTopic(true)}>
-                    <XCircle />
-                    {t("actions.notRoster")}
-                  </Button>
-                </>
-              )}
-            </div>
-          )}
+              </>
+            )}
+          </div>
         </div>
       </div>
     </div>

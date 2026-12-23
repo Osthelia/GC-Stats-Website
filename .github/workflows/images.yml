@@ -1,6 +1,7 @@
 name: Images
 
-# Two images from the same Dockerfile: `gc-stats-web` (runner) and `gc-stats-web-migrate` (migrator: drizzle-orm and pg only, the Job that
+# Images from the same Dockerfile: `gc-stats-web` (runner), `gc-stats-cube-model` (Data Explorer model) and
+# `gc-stats-web-migrate` (migrator: drizzle-orm and pg only, the Job that
 # applies the Drizzle migrations as an Argo CD PreSync hook). Tag = commit SHA, the cluster picks the image from it.
 #
 # - push on main: CI, build, scan, push, then staging is bumped in the GitOps repository. Production is promoted by hand
@@ -46,7 +47,7 @@ jobs:
       fail-fast: false
       # `matrix` is not available in a job-level `if`: the CDN variant is left out of pull requests (previews) here instead.
       matrix:
-        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"image":"gc-stats-web","target":"runner"},{"image":"gc-stats-web-migrate","target":"migrator"}]' || '[{"image":"gc-stats-web","target":"runner"},{"image":"gc-stats-web-migrate","target":"migrator"},{"image":"gc-stats-web-cdn","target":"runner","assetPrefix":"https://static.gc-stats.app"}]') }}
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"image":"gc-stats-web","target":"runner"},{"image":"gc-stats-web-migrate","target":"migrator"}]' || '[{"image":"gc-stats-web","target":"runner"},{"image":"gc-stats-web-migrate","target":"migrator"},{"image":"gc-stats-web-cdn","target":"runner","assetPrefix":"https://static.gc-stats.app"},{"image":"gc-stats-cube-model","target":"cube-model"}]') }}
     env:
       IMAGE: ghcr.io/osthelia/${{ matrix.image }}
       TAG: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -55,9 +56,9 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
 
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -65,7 +66,7 @@ jobs:
 
       # Built and loaded first, scanned, only then pushed: a vulnerable image never reaches the registry.
       - name: Build image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           target: ${{ matrix.target }}
@@ -108,14 +109,14 @@ jobs:
           ref: main
           ssh-key: ${{ secrets.GITOPS_DEPLOY_KEY }}
 
-      # Both tags in one commit: the PreSync migration Job and the Deployment must move together.
+      # All tags in one commit: the PreSync migration Job, the Deployment and the Cube model must move together.
       - name: Set tags
         env:
           TAG: ${{ github.sha }}
           FILE: apps/staging/kustomization.yaml
         run: |
           set -euo pipefail
-          for IMAGE in gc-stats-web gc-stats-web-migrate; do
+          for IMAGE in gc-stats-web gc-stats-web-migrate gc-stats-cube-model; do
             grep -qE "name: ghcr\.io/osthelia/${IMAGE}," "$FILE" \
               || { echo "::error::${IMAGE} not found in ${FILE}"; exit 1; }
             sed -i -E "s#(name: ghcr\.io/osthelia/${IMAGE},[[:space:]]*newTag:)[^}]*#\1 \"${TAG}\" #" "$FILE"

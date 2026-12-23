@@ -564,6 +564,15 @@
     "discordSourceLabel": "الرسالة الأصلية",
     "discordReplyLabel": "رد",
     "discordReactionLabel": "تفاعل",
+    "discordIssuedLabel": "تاريخ الإصدار",
+    "discordProfileButton": "عرض الملف الشخصي",
+    "discordChangeRequestButton": "عرض طلب التعديل",
+    "discordReportedLabel": "المحتوى المبلّغ عنه",
+    "discordReportedMessage": "رسالة المنتدى من {author}",
+    "discordReportedUser": "المستخدم {username}",
+    "discordReportedUnavailable": "هذا المحتوى لم يعد متاحًا.",
+    "discordReportedOpen": "عرض المحتوى",
+    "discordMoreItems": "و{count} عناصر أخرى، راجع طلب التعديل",
     "markAllRead": "تعليم الكل كمقروء",
     "markingAllRead": "جارٍ التعليم كمقروء…",
     "empty": "لا توجد إشعارات بعد.",
@@ -729,6 +738,16 @@
   },
   "aboutPage": {
     "title": "عن GC-Stats",
+    "sections": {
+      "why": {
+        "title": "لماذا؟",
+        "content": "وُلد GC Stats من رحم الإحباط. عندما قرر VLR التوقف عن تغطية دور المجموعات في بطولات Cash Cups، وجدت ذلك محزنًا ومخيبًا للآمال. عبّرت عن استغرابي على خادم Discord الخاص بهم بحثًا عن تفسير، لكنني لم أحصل على أي تفسير. بل أُضيف تعليق، حُذف لاحقًا، يقول إننا لا نفعل ذلك من أجل الإحصائيات على أي حال.\n\nكنت محبطة. كنت غاضبة. وقلت لنفسي: \"Fuck it، سأصنع نسختي الخاصة من VLR.\" وهكذا وُلد مشروع استغرق شهرين من التطوير وليالي لا تُحصى بلا نوم.\n\nأثناء التحضير للمشروع، اكتشفت إلى أي مدى كانت بطولات Game Changers سيئة التوثيق فعلًا. فقد اعتاد VLR وLiquipedia على عرض معلومات قديمة أو ناقصة أو حتى متناقضة تمامًا. بدأت أطرح على نفسي أسئلة صعبة: كيف يمكن جمع كل هذه البيانات دون أخطاء؟ كيف يمكن تدارك سنوات من الثغرات والأخطاء؟ هل من الممكن أصلًا الحفاظ على بيانات ما قبل 2025؟\n\nبصراحة، لا أملك كل الإجابات بعد. لكنني سأبذل كل ما في وسعي للعثور عليها، بمفردي، وآمل أن أجد من يساعدني على طول الطريق.\n\nستكون البيانات متاحة للجميع. وسينمو المشروع مع المجتمع، متشكّلًا بأفكاره وملاحظاته. وقبل كل شيء، لن تُستثنى أي بطولة. مهما كان حجمها، ومهما كان مستواها، ستتم تغطية جميع البطولات الرسمية، وكذلك كل بطولة يشاركها المجتمع معي.\n\nكان VLR مصدر فخري، سيرة ذاتية أعرض فيها مسيرتي وفرقي وأفضل لحظاتي. وآمل يومًا ما أن أتقدم لوظيفة ما وأشارك ملفي على GC Stats بدلًا منه، بفخر أكبر."
+      },
+      "branding": {
+        "title": "الهوية البصرية",
+        "content": "من الواضح أن صورة GC-Stats ليست الأفضل: لقد اتخذنا قرارًا بعدم استخدام الذكاء الاصطناعي في موادنا أو شعاراتنا أو أي محتوى آخر.\n\nولأننا لسنا مصممين جرافيك، فهي بالتأكيد ليست الأجمل، لكنها كافية.\n\nموادنا: https://kdrive.infomaniak.com/app/share/3832823/4009e578-332e-4231-88a2-a5069bee2cfb"
+      }
+    },
     "team": {
       "title": "الفريق"
     },
@@ -806,7 +825,7 @@
     "intro": "توضح هذه السياسة كيفية تعاملنا مع البيانات على هذا الموقع، مع التركيز على الشفافية واحترام الخصوصية.",
     "analytics": {
       "title": "التصفح والإحصائيات",
-      "text": "نقيس عدد زوار الموقع من سجلات خوادمنا فقط، دون أدوات تتبع في متصفحك ودون ملفات تعريف ارتباط للتتبع ودون بصمة رقمية. لمتابعة حركة الزيارات وحماية الموقع من الروبوتات وإساءة الاستخدام، تسجل خوادمنا كل طلب (عنوان IP والصفحة المطلوبة والمتصفح والتاريخ) لمدة 14 يوماً، مع البلد ومشغل الشبكة المستنتجين من عنوان IP. الأرقام الإجمالية المستخرجة من هذه السجلات (عدد الطلبات حسب الموقع والبلد) لا تحتوي على أي عنوان IP. إذا كان لديك حساب، يُحفظ أيضاً عنوان IP لكل تسجيل دخول لمدة 90 يوماً في سجل أمان حسابك."
+      "text": "نقيس عدد زوار الموقع من خوادمنا فقط، دون أدوات تتبع في متصفحك ودون ملفات تعريف ارتباط للتتبع. لعدّ الزيارات، تحوّل خوادمنا عنوان IP والمتصفح إلى بصمة مشفرة تتغير كل يوم وتُمحى بعد 3 أيام. لا نحتفظ إلا بالمجاميع ونرسلها إلى Osthelia، مع فصل الأشخاص عن الروبوتات. لمتابعة حركة الزيارات وحماية الموقع من الروبوتات وإساءة الاستخدام، تسجل خوادمنا كل طلب (عنوان IP والصفحة المطلوبة والمتصفح والتاريخ) لمدة 14 يوماً، مع البلد ومشغل الشبكة المستنتجين من عنوان IP. الأرقام الإجمالية المستخرجة من هذه السجلات (عدد الطلبات حسب الموقع والبلد) لا تحتوي على أي عنوان IP. إذا كان لديك حساب، يُحفظ أيضاً عنوان IP لكل تسجيل دخول لمدة 90 يوماً في سجل أمان حسابك."
     },
     "publicData": {
       "title": "البيانات العامة",
@@ -1011,7 +1030,7 @@
     },
     "apiReference": {
       "title": "مرجع الواجهة البرمجية",
-      "body": "كل مسار وبنية طلب ومثال استجابة حي موثّق على موقعنا المخصص لتوثيق الواجهة البرمجية.",
+      "body": "كل المسارات وبنية استجاباتها موثقة هنا، ويمكنك تجربتها من متصفحك.",
       "badge": "عرض التوثيق"
     },
     "openSource": {
@@ -1425,6 +1444,8 @@
     "matchesFilterTournamentDefault": "كل البطولات",
     "matchesFilterOpponentLabel": "الخصم",
     "matchesFilterOpponentDefault": "كل الخصوم",
+    "matchesFilterOpponentSearch": "ابحث عن خصم",
+    "matchesFilterOpponentNoResult": "لم يتم العثور على خصم",
     "matchesFilterResultLabel": "النتيجة",
     "matchesFilterResultDefault": "كل النتائج",
     "matchesFilterResultWin": "فوز",
@@ -1505,6 +1526,10 @@
     }
   },
   "playerPage": {
+    "aliases": "الأسماء المستعارة",
+    "age": "{age, plural, zero {# سنة} one {سنة واحدة} two {سنتان} few {# سنوات} many {# سنة} other {# سنة}}",
+    "bornOn": "تاريخ الميلاد: {date}",
+    "happyBirthday": "عيد ميلاد سعيد!",
     "tabOverview": "نظرة عامة",
     "tabMatches": "المباريات",
     "tabTeamsHistory": "سجل الفرق",
@@ -1533,6 +1558,8 @@
     "matchesFilterTournamentDefault": "كل البطولات",
     "matchesFilterOpponentLabel": "الخصم",
     "matchesFilterOpponentDefault": "كل الخصوم",
+    "matchesFilterOpponentSearch": "ابحث عن خصم",
+    "matchesFilterOpponentNoResult": "لم يتم العثور على خصم",
     "matchesFilterResultLabel": "النتيجة",
     "matchesFilterResultDefault": "كل النتائج",
     "matchesFilterResultWin": "فوز",
@@ -1762,7 +1789,6 @@
     "streams": "البث",
     "vods": "التسجيلات (VOD)",
     "povs": "POV",
-    "povOf": "POV الخاص بـ {name}",
     "allMaps": "كل الخرائط",
     "vs": "ضد",
     "mvp": "MVP",
@@ -1789,7 +1815,19 @@
     "pick": "اختيار",
     "unplacedPicks": "اختيارات لم تُوضع بعد",
     "allGames": "كل المباريات",
-    "draft": "المسودة"
+    "draft": "المسودة",
+    "liveData": {
+      "title": "البيانات المباشرة",
+      "source": "المصدر: GRID",
+      "delayed": "البيانات متأخرة",
+      "loading": "جارٍ تحميل البيانات المباشرة",
+      "unavailable": "البيانات المباشرة غير متاحة حاليًا",
+      "notStarted": "لم تبدأ اللعبة الأولى بعد",
+      "game": "اللعبة {n}",
+      "kills": "الإقصاءات",
+      "deaths": "مرات الموت",
+      "assists": "المساعدات"
+    }
   },
   "donate": {
     "button": "تبرّع",
@@ -1809,11 +1847,10 @@
   },
   "footer": {
     "tagline": "كل مسابقات Game Changers الرسمية في مكان واحد.",
-    "product": "المنتج",
-    "productAllMatches": "كل المباريات",
+    "product": "استكشف",
     "productTournaments": "البطولات",
     "productForum": "المنتدى",
-    "contribute": "ساهم",
+    "contribute": "المجتمع",
     "contributeEditPage": "تعديل صفحة",
     "contributeAddTournament": "إضافة بطولة",
     "contributeBecomePublisher": "كن ناشرًا",
@@ -1831,7 +1868,9 @@
     "privacy": "الخصوصية",
     "productOpenData": "OpenData",
     "productDiscordBot": "بوت ديسكورد",
-    "productResources": "الموارد"
+    "productResources": "الموارد",
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "بوت Twitch"
   },
   "forum": {
     "overview": {
@@ -2001,12 +2040,113 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "إنفاق Infomaniak هذا الشهر",
+      "title": "Data Explorer",
+      "subtitle": "الاستخدام هذا الشهر وأحدث الأخطاء. يُمنح الوصول من صفحة المستخدم.",
+      "enabledUsers": "المستخدمون الذين لديهم وصول",
+      "platformRequests": "الأسئلة المشمولة",
+      "personalRequests": "الأسئلة بالمفاتيح الخاصة",
+      "errorsLastWeek": "الأخطاء في آخر 7 أيام",
+      "tabUsers": "المستخدمون",
+      "tabErrors": "الأخطاء",
+      "searchUsers": "ابحث عن اسم مستخدم",
+      "searchErrors": "ابحث عن مرجع أو اسم مستخدم",
+      "columnUser": "المستخدم",
+      "columnAccess": "الوصول",
+      "columnDate": "التاريخ",
+      "columnError": "الخطأ",
+      "accessGranted": "ممنوح",
+      "accessRemoved": "مُزال",
+      "payload": "الطلب",
+      "empty": "لا يوجد شيء لعرضه.",
+      "tabMonitoring": "المراقبة",
+      "tabSettings": "الإعدادات",
+      "monitoring": {
+        "requests": "الطلبات",
+        "clients": "العملاء",
+        "queryTime": "إجمالي وقت الاستعلامات",
+        "p95": "وقت الاستعلام عند المئين 95",
+        "avgQueue": "متوسط الانتظار",
+        "limited": "المحدودة",
+        "shed": "المرفوضة (حمل الموقع)",
+        "errors": "الأخطاء",
+        "requestsChart": "الطلبات",
+        "loadChart": "حمل الموقع",
+        "loadChartHint": "تأخر حلقة الأحداث (تحذير بدءًا من {elevated} مللي ثانية، وحرج بدءًا من {critical} مللي ثانية)، واستعلامات الموقع المنتظرة لاتصال بقاعدة البيانات، والاستعلامات منخفضة الأولوية قيد التنفيذ (OpenData وData Explorer).",
+        "consumers": "أبرز العملاء",
+        "consumersHint": "مرتبون حسب وقت الاستعلام. يُجمَّع الزوار الذين ليس لديهم حساب حسب بصمة عنوان IP الخاص بهم.",
+        "noRequests": "لا توجد طلبات في هذه الفترة.",
+        "columnClient": "العميل",
+        "columnTier": "المستوى",
+        "visitor": "زائر {hash}"
+      },
+      "settings": {
+        "accessTitle": "الوصول",
+        "accessMode": "من يمكنه استخدام Data Explorer",
+        "accessModeHint": "يملك أعضاء الفريق الذين يديرون API الوصول دائمًا. تُطبَّق التغييرات خلال 15 ثانية.",
+        "modes": {
+          "public": "مفتوح للجميع",
+          "signedIn": "الحسابات المسجّل دخولها",
+          "invite": "بدعوة فقط (الحسابات والمنظمات الممنوحة حق الوصول، وشركاء API)",
+          "closed": "مغلق (الفريق فقط)"
+        },
+        "tiers": {
+          "anonymous": "الزوار بدون حساب",
+          "user": "الحسابات المسجّل دخولها",
+          "api": "الحسابات المدعوة وشركاء API",
+          "staff": "الفريق"
+        },
+        "fields": {
+          "perMinute": "الطلبات في الدقيقة",
+          "perHour": "الطلبات في الساعة",
+          "secondsPerHour": "ثواني الاستعلام في الساعة",
+          "quota": "الأسئلة المشمولة شهريًا"
+        },
+        "hints": {
+          "perMinute": "استعلامات المنشئ والأسئلة معًا.",
+          "perHour": "استعلامات المنشئ والأسئلة معًا.",
+          "secondsPerHour": "إجمالي الوقت الذي تقضيه الاستعلامات في قاعدة البيانات، حتى لا يمكن تكرار الثقيلة منها بلا نهاية.",
+          "quota": "الأسئلة التي تدفع GC Stats تكلفتها، لكل شخص. القيمة 0 تُبقي فقط المفاتيح الشخصية ومفاتيح المنظمات أو حصصها."
+        },
+        "save": "حفظ",
+        "saved": "تم حفظ الإعدادات.",
+        "saveError": "بعض القيم غير صالحة.",
+        "saveFailed": "تعذّر حفظ الإعدادات.",
+        "errors": {
+          "required": "هذا الحقل مطلوب.",
+          "invalid": "هذه القيمة غير صالحة.",
+          "outOfRange": "أدخل قيمة بين {min} و{max}."
+        }
+      }
+    },
     "timezone": {
-      "label": "المنطقة الزمنية للإدارة",
-      "hint": "تُعرض جميع التواريخ في لوحة الإدارة وتُعدَّل بهذه المنطقة الزمنية.",
       "changed": "تم تعيين المنطقة الزمنية للإدارة إلى {timezone}."
     },
+    "header": {
+      "theme": "المظهر",
+      "themeLight": "فاتح",
+      "themeDark": "داكن",
+      "themeSystem": "النظام",
+      "administration": "الإدارة",
+      "settings": "الإعدادات",
+      "settingsOpen": "فتح الإعدادات",
+      "settingsLead": "تُطبَّق على هذا المتصفح فقط.",
+      "language": "اللغة",
+      "timezone": "المنطقة الزمنية",
+      "timezoneNow": "الوقت الحالي",
+      "density": "العرض",
+      "sidebarDensity": "الشريط الجانبي",
+      "densityNormal": "عادي",
+      "densityCompact": "مضغوط",
+      "densityNormalHint": "تباعد مريح وسهل القراءة.",
+      "densityCompactHint": "تباعد أقل وصفوف أكثر على الشاشة.",
+      "selectPlaceholder": "اختر",
+      "selectSearch": "بحث...",
+      "selectEmpty": "لا توجد نتائج."
+    },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "لوحة التحكم",
       "groupContent": "المحتوى",
       "organizations": "المنظمات",
@@ -2016,11 +2156,10 @@
       "users": "المستخدمون",
       "roles": "الأدوار والصلاحيات",
       "apiKeys": "مفاتيح API",
+      "apiSettings": "إعدادات API",
       "emotes": "الرموز التعبيرية",
       "pointTypes": "أنواع النقاط",
-      "newsLanguages": "لغات الأخبار",
       "changeRequests": "طلبات التعديل",
-      "finance": "الشؤون المالية",
       "about": "من نحن / المشاريع",
       "backToSite": "العودة إلى الموقع",
       "pendingChangeRequests": "طلبات التغيير المعلقة",
@@ -2036,11 +2175,12 @@
       "sanctions": "العقوبات",
       "activityLog": "سجل النشاط",
       "oauthClients": "عملاء OAuth",
-      "settings": "الإعدادات",
       "discordImages": "صور بوت Discord",
       "rosterWatch": "مراقبة التشكيلات",
       "teamRequests": "طلبات الفرق",
-      "resources": "الموارد"
+      "resources": "الموارد",
+      "opendata": "OpenData",
+      "coverage": "التغطية"
     },
     "dashboard": {
       "title": "لوحة التحكم",
@@ -2072,13 +2212,27 @@
         "empty": "لا توجد تعديلات حديثة.",
         "deletedSubject": "لاعبة محذوفة"
       },
+      "previousPage": "الصفحة السابقة",
+      "nextPage": "الصفحة التالية",
       "causerSystem": "النظام"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "دعوة هذا الحساب: الوصول عندما تكون أداة Data Explorer بدعوة فقط، مع حدود الحسابات المدعوة والأسئلة المشمولة لها.",
+        "statusGranted": "تم منح الوصول",
+        "statusNotGranted": "لا يوجد وصول",
+        "grantButton": "منح الوصول",
+        "revokeButton": "إزالة الوصول",
+        "grantSuccess": "تم منح الوصول.",
+        "revokeSuccess": "تمت إزالة الوصول.",
+        "error": {
+          "notFound": "هذا المستخدم لم يعد موجودًا."
+        }
+      },
       "title": "المستخدمون",
       "subtitle": "إدارة الحسابات وإسناد الأدوار.",
       "searchPlaceholder": "ابحث باسم المستخدم أو البريد الإلكتروني…",
-      "searchSubmit": "بحث",
       "columnUser": "المستخدم",
       "columnEmail": "البريد الإلكتروني",
       "columnRoles": "الأدوار",
@@ -2088,12 +2242,7 @@
       "never": "أبدًا",
       "noResults": "لم يتم العثور على مستخدمين.",
       "view": "عرض",
-      "editRoles": "تعديل الأدوار",
-      "editRolesTitle": "تعديل الأدوار - {username}",
-      "editRolesDescription": "الأدوار العامة فقط. تُدار الأدوار الخاصة بفريق أو ناشر في مكان آخر.",
-      "save": "حفظ",
       "cancel": "إلغاء",
-      "saveSuccess": "تم تحديث الأدوار.",
       "backToList": "→ العودة إلى المستخدمين",
       "noUsername": "بدون اسم مستخدم",
       "joinedOn": "انضم في <date></date>",
@@ -2104,30 +2253,6 @@
         "roleNotFound": "أحد الأدوار المحددة لم يعد موجودًا.",
         "selfDemote": "لا يمكنك إزالة صلاحية الإدارة الخاصة بك.",
         "gameNotFound": "هذه اللعبة غير موجودة."
-      },
-      "authMethods": {
-        "heading": "المصادقة",
-        "password": "كلمة المرور",
-        "set": "معيّنة",
-        "notSet": "غير معيّنة",
-        "twoFactor": "المصادقة الثنائية",
-        "enabled": "مفعّلة",
-        "disabled": "معطّلة",
-        "disableTwoFactorButton": "تعطيل",
-        "disableTwoFactorConfirm": "هل تريد تعطيل المصادقة الثنائية لهذا المستخدم؟ لا تفعل ذلك إلا في حالات قفل مؤكدة عبر قناة أخرى.",
-        "disableTwoFactorSuccess": "تم تعطيل المصادقة الثنائية.",
-        "passkeys": "مفاتيح المرور",
-        "passkeyCount": "{count, plural, =0 {لا شيء} zero {لا شيء} one {مفتاح مرور واحد} two {مفتاحا مرور} few {# مفاتيح مرور} many {# مفتاح مرور} other {# مفتاح مرور}}",
-        "oauthAccounts": "الحسابات المرتبطة",
-        "none": "لا شيء",
-        "activeSessions": "الجلسات النشطة",
-        "revokeSessionsButton": "تسجيل الخروج من كل مكان",
-        "revokeSessionsConfirm": "هل تريد تسجيل خروج هذا المستخدم من كل الجلسات النشطة؟",
-        "revokeSessionsSuccess": "تم إلغاء الجلسات.",
-        "error": {
-          "notFound": "المستخدم غير موجود.",
-          "protectedTarget": "لا يمكن القيام بذلك على حساب مسؤول إلا من قِبل مسؤول أعلى."
-        }
       },
       "author": {
         "heading": "صلاحية كاتب الأخبار",
@@ -2173,13 +2298,13 @@
       },
       "messagesPanel": {
         "title": "رسائل المنتدى"
-      }
+      },
+      "rolesManagedOnOsthelia": "تتم إدارة الأدوار على Osthelia."
     },
     "organizations": {
       "title": "المنظمات",
       "subtitle": "إدارة المنظمات (منظمو البطولات، الإنتاج، الإعلام) وصلاحيات وصولها.",
       "searchPlaceholder": "الاسم أو المعرّف النصي أو ID…",
-      "searchSubmit": "بحث",
       "columnName": "المنظمة",
       "columnCountry": "البلد",
       "columnTags": "الوسوم",
@@ -2289,8 +2414,7 @@
           "staff": "الطاقم",
           "people": "الأشخاص",
           "apiKeys": "مفاتيح API",
-          "logs": "السجلات",
-          "veto": "حظر الخرائط"
+          "logs": "السجلات"
         },
         "accessPermissionNames": {
           "organization_profile_edit": "تعديل الملف (الاسم، الشبكات الاجتماعية، الوسوم)",
@@ -2315,14 +2439,12 @@
           "organization_people_link_user": "ربط شخص بحساب مستخدم",
           "organization_people_edit_profile": "تعديل ملف شخص (المعلومات الأساسية والمتقدمة)",
           "organization_api_keys_manage": "إدارة مفاتيح API الخاصة بالمنظمة",
-          "organization_logs_view": "عرض سجلات المنظمة",
-          "organization_veto_manage": "إدارة حظر الخرائط المباشر للبطولات المنظمة"
+          "organization_logs_view": "عرض سجلات المنظمة"
         },
         "accessError": {
           "notFound": "المنظمة غير موجودة."
         },
         "memberPast": "عضو سابق",
-        "memberHistoryTitle": "السجل",
         "memberAddFromLabel": "من",
         "memberAddUntilLabel": "حتى",
         "memberDelete": "حذف",
@@ -2335,7 +2457,6 @@
         "memberAddPersonNoResults": "لا نتائج.",
         "memberAddRole": "الدور",
         "memberAddSubmit": "إضافة",
-        "memberAddSubmitting": "جارٍ الإضافة…",
         "role": {
           "owner": "المالك",
           "president": "الرئيس",
@@ -2386,21 +2507,69 @@
           "lastOwner": "يجب أن يكون للمنظمة مالك واحد على الأقل دائمًا.",
           "ownerOnly": "المالك وحده يمكنه منح دور المالك أو تعديله.",
           "userNotFound": "الحساب غير موجود.",
-          "alreadyHasAccess": "هذا الحساب لديه وصول إلى هذه المنظمة بالفعل."
+          "alreadyHasAccess": "هذا الحساب لديه وصول إلى هذه المنظمة بالفعل.",
+          "openConflict": "يوجد بالفعل سجل جارٍ بهذا الدور.",
+          "overlap": "يوجد شعار آخر بهذا المظهر يغطي هذه الفترة بالفعل (البداية: {since}، النهاية: {until})."
         },
-        "fieldGames": "الألعاب"
+        "fieldGames": "الألعاب",
+        "viewPublic": "عرض الصفحة العامة",
+        "currentMembers": "{count, plural, zero {# عضو حالي} one {عضو حالي واحد} two {عضوان حاليان} few {# أعضاء حاليين} many {# عضوًا حاليًا} other {# عضو حالي}}",
+        "saveError": "بعض الحقول غير صالحة.",
+        "accessSaveSuccess": "تم تحديث الصلاحيات.",
+        "memberAddSuccess": "تمت إضافة العضو.",
+        "memberEditSuccess": "تم تحديث العضو.",
+        "memberDeleteSuccess": "تمت إزالة العضو.",
+        "memberDeleteError": "هذا العضو لم يعد موجودًا.",
+        "memberAddDescription": "يضيف شخصًا إلى التشكيلة العلنية لهذه المنظمة.",
+        "memberEditTitle": "تعديل {handle}",
+        "memberEditDescription": "غيّر دور هذا العضو وتواريخه.",
+        "memberColumnMember": "العضو",
+        "memberColumnStatus": "الصفة",
+        "memberCurrent": "الحالي",
+        "memberEdit": "تعديل",
+        "memberSearchPlaceholder": "ابحث عن عضو…",
+        "memberFilterLabel": "حالة العضو",
+        "memberFilterAll": "الكل ({count})",
+        "memberFilterCurrent": "الحاليون ({count})",
+        "memberFilterPast": "السابقون ({count})",
+        "accessColumnAccount": "الحساب",
+        "accessEdit": "تعديل الأدوار",
+        "accessSearchPlaceholder": "ابحث عن حساب…",
+        "accessAddDescription": "يمنح حسابًا صلاحية الوصول إلى لوحة تحكم هذه المنظمة.",
+        "accessEditTitle": "أدوار {name}",
+        "accessEditDescription": "غيّر أدوار لوحة التحكم لهذا الحساب.",
+        "memberConflictTitle": "هل تريد إغلاق السجل الجاري؟",
+        "memberConflictDescription": "لدى {handle} سجل جارٍ بدور {role}. عند الحفظ سيُغلق في تاريخ بداية هذا السجل.",
+        "memberConflictConfirm": "إغلاق وحفظ",
+        "logoUploadFromHint": "اتركه فارغًا للدلالة على منذ البداية.",
+        "logoSinceAlways": "منذ البداية",
+        "logoUntilOngoing": "مستمر"
       },
       "filterKindLabel": "نوع المؤسسة",
       "filterKindAll": "كل المؤسسات",
       "filterKindStandalone": "مؤسسات عادية",
-      "filterKindTeam": "مؤسسات الفرق"
+      "filterKindTeam": "مؤسسات الفرق",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "منح هذه المنظمة حق الوصول",
+        "quota": "الأسئلة المشمولة شهريا",
+        "quotaHint": "تُقتطع من ميزانية المنصة. عند 0 لا يمكن للمنظمة استخدام سوى مفاتيحها.",
+        "save": "حفظ",
+        "saved": "تم حفظ الوصول إلى Data Explorer.",
+        "errors": {
+          "notFound": "لم تعد هذه المنظمة موجودة.",
+          "required": "أدخل عدد الأسئلة.",
+          "invalid": "أدخل عددا صحيحا بين 0 و1000000.",
+          "budget": "لم يتبق في ميزانية المنصة سوى {available} سؤال.",
+          "failed": "تعذر حفظ الوصول."
+        }
+      }
     },
     "teams": {
       "title": "الفرق",
       "subtitle": "إدارة ملفات الفرق وتشكيلاتها.",
       "searchPlaceholder": "الاسم أو ID أو معرّف VLR…",
       "searchPlaceholderLol": "الاسم أو ID…",
-      "searchSubmit": "بحث",
       "activeWithinLabel": "النشاط الأخير",
       "activeWithinAny": "أي وقت",
       "activeWithin60": "نشط خلال 60 يومًا",
@@ -2436,13 +2605,13 @@
         "deleteSuccess": "تم حذف الفريق.",
         "deleteError": {
           "notFound": "الفريق غير موجود.",
-          "inUse": "لا يزال لهذا الفريق مباريات مسجّلة أو سجل بطولات، ولا يمكن حذفه."
+          "inUse": "لا يزال لهذا الفريق مباريات مسجّلة أو سجل بطولات، ولا يمكن حذفه.",
+          "inTournaments": "هذا الفريق مسجّل في: {tournaments}. أزله منها أو ادمجه في فريق آخر أولاً."
         },
         "sectionProfile": "الملف",
         "sectionSocials": "روابط الشبكات الاجتماعية",
         "sectionTags": "وسوم المشجعين",
         "sectionRoster": "التشكيلة",
-        "rosterHistoryTitle": "السجل",
         "sectionNameHistory": "سجل الأسماء",
         "sectionLogo": "الشعار",
         "fieldName": "الاسم",
@@ -2465,8 +2634,6 @@
         "tagsEmpty": "لا وسوم.",
         "tagsRemove": "إزالة",
         "nameHistoryEmpty": "لا يوجد تغيير اسم مسجّل.",
-        "nameHistoryPeriod": "{since} ← {until}",
-        "nameHistoryOngoing": "{since} ← اليوم",
         "nameHistoryHidden": "مخفي",
         "nameHistoryShow": "إظهار",
         "nameHistoryHide": "إخفاء",
@@ -2528,6 +2695,30 @@
           "notFound": "هذا الإدخال في التشكيلة لم يعد موجودًا."
         },
         "rosterEmpty": "لا أعضاء نشطين.",
+        "saveError": "بعض الحقول غير صالحة.",
+        "statusActive": "سارية",
+        "statusInactive": "غير نشط",
+        "currentMembers": "{count, plural, =0 {لا يوجد أعضاء حاليون} one {عضو حالي واحد} two {عضوان حاليان} few {# أعضاء حاليين} many {# عضوًا حاليًا} other {# عضو حالي}}",
+        "rosterColumnMember": "العضو",
+        "rosterColumnLanes": "المسارات",
+        "rosterColumnStatus": "الصفة",
+        "rosterCurrent": "الحالي",
+        "rosterEdit": "تعديل",
+        "rosterEditTitle": "تعديل {handle}",
+        "rosterEditDescription": "غيّر الدور والتواريخ والمصادر لسجل التشكيلة هذا.",
+        "rosterAddDescription": "اختر شخصًا، ثم حدد دوره وتواريخ وجوده في هذا الفريق.",
+        "rosterAddSuccess": "تمت إضافة العضو إلى التشكيلة.",
+        "rosterEditSuccess": "تم تحديث سجل التشكيلة.",
+        "rosterDeleteSuccess": "تم حذف سجل التشكيلة.",
+        "rosterSearchPlaceholder": "ابحث عن عضو…",
+        "rosterFilterLabel": "تصفية التشكيلة",
+        "rosterFilterAll": "الكل ({count})",
+        "rosterFilterCurrent": "الحاليون ({count})",
+        "rosterFilterPast": "السجل ({count})",
+        "nameHistoryAddDescription": "سجّل اسمًا استخدمه هذا الفريق سابقًا مع فترة استخدامه.",
+        "nameHistoryAddSuccess": "تمت إضافة الاسم إلى السجل.",
+        "nameHistoryDeleteSuccess": "تم حذف الاسم من السجل.",
+        "nameHistoryToday": "اليوم",
         "rosterAddTitle": "إضافة عضو",
         "rosterAddPersonLabel": "الشخص",
         "rosterAddPersonPlaceholder": "اختر…",
@@ -2563,7 +2754,8 @@
           "empty": "يرجى اختيار صورة.",
           "requiresLeft": "حدد « غادر الفريق » لإدخال تاريخ المغادرة.",
           "invalidDiscordId": "أدخل معرّف مستخدم Discord صالحًا (من 17 إلى 20 رقمًا) أو دعوة خادم (discord.gg/...).",
-          "invalidEmail": "أدخل عنوان بريد إلكتروني صالحًا."
+          "invalidEmail": "أدخل عنوان بريد إلكتروني صالحًا.",
+          "overlap": "يوجد شعار آخر بهذا المظهر يغطي هذه الفترة بالفعل (البداية: {since}، النهاية: {until})."
         },
         "fieldOrganization": "المؤسسة",
         "organizationPlaceholder": "اختر مؤسسة",
@@ -2571,7 +2763,12 @@
         "organizationNoResults": "لم يتم العثور على مؤسسة",
         "organizationClear": "إزالة",
         "organizationHint": "تفقد المؤسسة المرتبطة صفحتها العامة: يظهر أعضاؤها كطاقم لهذا الفريق، وتدير من لوحة التحكم بثوث مباريات هذا الفريق.",
-        "discordHint": "معرّف مستخدم Discord (وضع المطور، نقر بزر الماوس الأيمن على الملف الشخصي، نسخ معرّف المستخدم) أو رابط دعوة خادم."
+        "discordHint": "معرّف مستخدم Discord (وضع المطور، نقر بزر الماوس الأيمن على الملف الشخصي، نسخ معرّف المستخدم) أو رابط دعوة خادم.",
+        "rosterAddUntilLabel": "تاريخ المغادرة",
+        "rosterInactiveSince": "غير نشطة منذ {date}",
+        "logoUploadFromHint": "اتركه فارغًا للدلالة على منذ البداية.",
+        "logoSinceAlways": "منذ البداية",
+        "logoUntilOngoing": "مستمر"
       },
       "merge": {
         "title": "دمج الفريق",
@@ -2613,7 +2810,6 @@
       "subtitle": "إدارة الملفات والانتماء إلى الفرق.",
       "searchPlaceholder": "الاسم المستعار أو ID أو معرّف VLR…",
       "searchPlaceholderLol": "الاسم المستعار أو ID أو Riot ID…",
-      "searchSubmit": "بحث",
       "activeWithinLabel": "النشاط الأخير",
       "activeWithinAny": "أي وقت",
       "activeWithin60": "نشطة خلال 60 يومًا",
@@ -2695,7 +2891,6 @@
         "aliasesAdd": "إضافة",
         "aliasesEmpty": "لا أسماء بديلة.",
         "aliasesRemove": "إزالة",
-        "sectionIdentifiers": "المعرّفات",
         "fieldValId": "Riot ID",
         "fieldEsportsPuuids": "معرفات PUUID للرياضات الإلكترونية",
         "esportsPuuidsHint": "يمكن للاعب أن يمتلك عدة حسابات للرياضات الإلكترونية. تضاف هنا الحسابات التي يتم العثور عليها أثناء جلب الخرائط.",
@@ -2719,6 +2914,7 @@
         "fieldCountryPlaceholder": "ابحث عن بلد…",
         "fieldCountryClear": "(لا شيء)",
         "fieldPronouns": "الضمائر",
+        "fieldBirthDate": "تاريخ الميلاد",
         "fieldPronounsNone": "(غير محدد)",
         "pronounFeminine": "هي",
         "pronounMasculine": "هو",
@@ -2731,7 +2927,6 @@
         "save": "حفظ",
         "saveSuccess": "تم تحديث الملف.",
         "historyEmpty": "لا يوجد سجل.",
-        "historyPastTitle": "السجل",
         "historyPast": "فريق سابق",
         "historyInactiveSinceLabel": "غير نشطة منذ",
         "historyAddTitle": "إضافة فريق",
@@ -2758,6 +2953,8 @@
         "error": {
           "puuidInvalid": "{puuid} ليس معرف PUUID صالحا (بدون مسافات، 255 حرفا كحد أقصى).",
           "puuidTaken": "{puuid} مرتبط بالفعل بـ {handle}.",
+          "birthDateFuture": "لا يمكن أن يكون تاريخ الميلاد في المستقبل.",
+          "birthDateTooOld": "لا يمكن أن يكون تاريخ الميلاد قبل عام 1900.",
           "required": "هذا الحقل مطلوب.",
           "tooLong": "هذا الحقل طويل جدًا.",
           "invalid": "قيمة غير صالحة.",
@@ -2777,7 +2974,8 @@
           "saveFailed": "تعذر حفظ الشعار. حاول مرة أخرى بعد قليل.",
           "empty": "يرجى اختيار صورة.",
           "invalidDiscordId": "أدخل معرّف مستخدم Discord صالحًا (من 17 إلى 20 رقمًا) أو دعوة خادم (discord.gg/...).",
-          "requiresLeft": "حدد « غادر الفريق » لإدخال تاريخ المغادرة."
+          "requiresLeft": "حدد « غادر الفريق » لإدخال تاريخ المغادرة.",
+          "overlap": "يوجد شعار آخر بهذا المظهر يغطي هذه الفترة بالفعل (البداية: {since}، النهاية: {until})."
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "معرّف مستخدم Discord (وضع المطور، نقر بزر الماوس الأيمن على الملف الشخصي، نسخ معرّف المستخدم) أو رابط دعوة خادم.",
@@ -2800,21 +2998,50 @@
         "riotAccountErrorHeldByOther": "حساب Riot هذا ينتمي بالفعل إلى {handle}.",
         "riotAccountErrorAlreadyOnPlayer": "لدى هذا اللاعب حساب Riot هذا بالفعل.",
         "riotAccountErrorGeneric": "تعذّر تغيير حساب Riot.",
-        "sectionGames": "الألعاب",
-        "gamesHint": "شخص واحد وملف واحد لكل لعبة. الاسم والبلد والضمائر والنبذة والأسماء المستعارة والحسابات الاجتماعية والصورة والحساب المرتبط مشتركة، والباقي يخص كل لعبة.",
         "sharedHint": "الاسم والبلد والضمائر والنبذة والأسماء المستعارة والحسابات الاجتماعية والصورة مشتركة مع الألعاب الأخرى لهذا الشخص.",
-        "gameCurrent": "اللعبة الحالية",
-        "gameHasProfile": "لديه ملف",
         "gameNoProfile": "لا يوجد ملف بعد",
-        "gameOpen": "فتح",
         "gameAddButton": "إضافة إلى {game}",
-        "gameAdding": "جارٍ الإضافة...",
         "gameAddSuccess": "تمت الإضافة إلى {game}.",
         "gameAddError": {
           "invalidGame": "هذه اللعبة غير موجودة.",
           "notFound": "هذا اللاعب لم يعد موجوداً.",
           "alreadyThere": "لدى هذا اللاعب ملف في هذه اللعبة بالفعل."
-        }
+        },
+        "saveError": "بعض القيم غير صالحة، تحقق من الحقول المحددة.",
+        "statusActive": "سارية",
+        "statusInactive": "غير نشط",
+        "sectionGameData": "بيانات {game}",
+        "gameDataHint": "خاصة بهذه اللعبة. تحتفظ ألعاب هذا الشخص الأخرى ببياناتها.",
+        "historyColumnTeam": "فريق",
+        "historyColumnLanes": "المسارات",
+        "historyColumnStatus": "الصفة",
+        "historyCurrent": "الحالي",
+        "historyEdit": "تعديل",
+        "historyEditTitle": "تعديل الفترة مع {team}",
+        "historyEditDescription": "الدور والتواريخ والمصادر لهذه الفترة.",
+        "historyAddDescription": "أضف فترة لهذا اللاعب في أحد الفرق.",
+        "historyAddSuccess": "تمت إضافة الفريق إلى السجل.",
+        "historyEditSuccess": "تم تحديث الفترة.",
+        "historyDeleteSuccess": "تم حذف الفترة.",
+        "historySearchPlaceholder": "ابحث عن فريق…",
+        "historyFilterLabel": "تصفية سجل الفرق",
+        "historyFilterAll": "الكل ({count})",
+        "historyFilterCurrent": "الحاليون ({count})",
+        "historyFilterPast": "السابقون ({count})",
+        "linkedAccountLinked": "تم ربط الحساب.",
+        "linkedAccountUnlinked": "تم إلغاء ربط الحساب.",
+        "gameAddConfirmTitle": "هل تريد إنشاء ملف {game}؟",
+        "gameAddConfirmDescription": "سيحصل {handle} على ملف {game}. يُعاد استخدام الاسم والبلد والصورة والبيانات المشتركة الأخرى، ويبدأ الباقي فارغًا.",
+        "gameAddConfirmSubmit": "إنشاء الملف",
+        "deleteChooseDescription": "لدى {handle} ملفات في عدة ألعاب. اختر الملفات المراد حذفها، لا يمكن التراجع عن ذلك.",
+        "deleteChooseLabel": "الملفات المراد حذفها",
+        "deleteChooseGame": "ملف {game}",
+        "deleteGameError": "{game}: {reason}",
+        "historyAddUntilLabel": "تاريخ المغادرة",
+        "historyInactiveSince": "غير نشطة منذ {date}",
+        "logoUploadFromHint": "اتركه فارغًا للدلالة على منذ البداية.",
+        "logoSinceAlways": "منذ البداية",
+        "logoUntilOngoing": "مستمر"
       },
       "merge": {
         "title": "دمج اللاعبة",
@@ -2890,106 +3117,9 @@
         "notFound": "لا تملك Riot بيانات لهذا الطلب: الحساب أو المباراة غير موجود أو ليس في هذه المنطقة."
       }
     },
-    "finance": {
-      "title": "الشؤون المالية",
-      "subtitle": "السجل الذي تستند إليه صفحة /finance العامة.",
-      "searchPlaceholder": "ابحث بالوصف…",
-      "searchSubmit": "بحث",
-      "typeLabel": "النوع",
-      "typeAny": "أي نوع",
-      "typeIncome": "دخل",
-      "typeExpense": "مصروف",
-      "statIncome": "إجمالي الدخل",
-      "statExpense": "إجمالي المصروفات",
-      "statNet": "الصافي",
-      "columnDate": "التاريخ",
-      "columnLabel": "الوصف",
-      "columnCategory": "الفئة",
-      "columnAmount": "المبلغ",
-      "noResults": "لم يتم العثور على قيود.",
-      "editButton": "تعديل",
-      "deleteButton": "حذف",
-      "confirmTitle": "تأكيد الحذف",
-      "deleteConfirm": "هل تريد حذف \"{label}\" نهائيًا؟ لا يمكن التراجع عن ذلك.",
-      "deleteSuccess": "تم حذف القيد.",
-      "cancel": "إلغاء",
-      "save": "حفظ",
-      "saving": "جارٍ الحفظ…",
-      "fieldDate": "التاريخ",
-      "fieldType": "النوع",
-      "fieldLabel": "الوصف",
-      "fieldCategory": "الفئة",
-      "fieldCustomCategory": "فئة مخصصة",
-      "fieldAmount": "المبلغ",
-      "fieldCurrency": "العملة",
-      "fieldAmountEur": "المبلغ (EUR)",
-      "fieldAmountUsd": "المبلغ (USD)",
-      "fieldDescription": "التفاصيل",
-      "fieldSourceUrl": "رابط المصدر",
-      "fieldSourceUrlHint": "رابط الإيصال أو الفاتورة أو صفحة التبرع.",
-      "category": {
-        "Donation": "تبرع",
-        "Advertising": "إعلانات",
-        "Infrastructure": "البنية التحتية",
-        "Software & Licenses": "البرمجيات والتراخيص",
-        "Other": "أخرى"
-      },
-      "create": {
-        "button": "إضافة قيد",
-        "title": "إضافة قيد مالي",
-        "description": "أدخل مبلغًا واحدًا وعملة، ويُخزَّن المبلغ بالدولار واليورو معًا بعد تحويله بسعر EUR/USD الحالي.",
-        "success": "تم إنشاء القيد.",
-        "staleRate": "لم يكن سعر EUR/USD الحالي متاحًا، فتم تحويل هذا القيد بسعر 1:1. يرجى التحقق من المبلغ وتصحيحه."
-      },
-      "edit": {
-        "title": "تعديل القيد المالي",
-        "description": "يمكن تعديل المبلغين المخزّنين (EUR وUSD) مباشرةً هنا.",
-        "updateSuccess": "تم تحديث القيد."
-      },
-      "error": {
-        "invalid": "قيمة غير صالحة.",
-        "required": "هذا الحقل مطلوب.",
-        "tooShort": "قصير جدًا.",
-        "tooLong": "طويل جدًا.",
-        "notFound": "القيد غير موجود."
-      }
-    },
     "about": {
       "title": "من نحن / المشاريع",
       "subtitle": "كتل المحتوى والمشاريع المعروضة على صفحة /about العامة.",
-      "sections": {
-        "heading": "الأقسام",
-        "empty": "لا توجد أقسام بعد.",
-        "noContent": "لا محتوى.",
-        "createButton": "إضافة قسم",
-        "editButton": "تعديل",
-        "deleteButton": "حذف",
-        "deleteConfirm": "هل تريد حذف القسم \"{key}\" نهائيًا؟ لا يمكن التراجع عن ذلك.",
-        "deleteSuccess": "تم حذف القسم.",
-        "createTitle": "إضافة قسم",
-        "createDescription": "يحدد المفتاح هذا القسم في الصفحة العامة ولا يمكن تغييره لاحقًا.",
-        "editTitle": "تعديل القسم - {key}",
-        "editDescription": "العنوان والمحتوى باللغتين.",
-        "saveSuccess": "تم حفظ القسم.",
-        "cancel": "إلغاء",
-        "save": "حفظ",
-        "saving": "جارٍ الحفظ…",
-        "fieldKey": "المفتاح",
-        "fieldKeyHint": "أحرف لاتينية صغيرة وأرقام وشرطات فقط (مثل \"mission\").",
-        "fieldTitleFr": "العنوان (FR)",
-        "fieldTitleEn": "العنوان (EN)",
-        "fieldContentFr": "المحتوى (FR)",
-        "fieldContentEn": "المحتوى (EN)",
-        "fieldOrder": "ترتيب العرض",
-        "error": {
-          "required": "هذا الحقل مطلوب.",
-          "tooLong": "طويل جدًا.",
-          "invalid": "قيمة غير صالحة.",
-          "invalidKey": "أحرف لاتينية صغيرة وأرقام وشرطات فقط.",
-          "keyTaken": "يوجد قسم بهذا المفتاح بالفعل.",
-          "notFound": "القسم غير موجود."
-        }
-      },
       "projects": {
         "heading": "المشاريع",
         "empty": "لا توجد مشاريع بعد.",
@@ -3068,7 +3198,6 @@
           "colRoles": "الأدوار",
           "colCategory": "الفئة",
           "colVisible": "الظهور",
-          "colActions": "الإجراءات",
           "editButton": "تعديل",
           "editDescription": "الفئة والدور المعروض والظهور على صفحة من نحن العامة.",
           "saveSuccess": "تم حفظ إعدادات العضو.",
@@ -3097,7 +3226,6 @@
       "title": "مفاتيح API",
       "subtitle": "كل مفاتيح API الصادرة لأي مستخدم أو منظمة. يتم إنشاء كل مفتاح، شخصيًا كان أو تابعًا لمنظمة، وإدارة دورة حياته هنا فقط.",
       "searchPlaceholder": "اسم العميل أو اسم المستخدم أو ID…",
-      "searchSubmit": "بحث",
       "heading": "مفاتيح API",
       "columnUser": "المالك",
       "columnClientName": "العميل",
@@ -3164,7 +3292,8 @@
       },
       "tabs": {
         "partner": "مفاتيح الشركاء",
-        "public": "المفاتيح العامة"
+        "public": "المفاتيح العامة",
+        "settings": "الإعدادات"
       }
     },
     "apiKeyStats": {
@@ -3269,7 +3398,6 @@
       "title": "الرموز التعبيرية",
       "subtitle": "الرموز التعبيرية المتاحة في المنتدى والتفاعلات.",
       "searchPlaceholder": "اسم الرمز التعبيري…",
-      "searchSubmit": "بحث",
       "heading": "الرموز التعبيرية",
       "columnName": "الاسم",
       "columnSource": "المصدر",
@@ -3278,7 +3406,6 @@
       "statusInactive": "غير نشط",
       "statusLabel": "الحالة",
       "statusAny": "أي حالة",
-      "resultsCount": "الرموز التعبيرية: {count}",
       "empty": "لا توجد رموز تعبيرية.",
       "createButton": "إضافة رمز تعبيري",
       "editButton": "تعديل",
@@ -3326,7 +3453,6 @@
       "title": "أنواع النقاط",
       "subtitle": "أنظمة نقاط مسمّاة يمكن ربط البطولات بها، لكل منها فترة صلاحية خاصة.",
       "searchPlaceholder": "الاسم أو التسمية…",
-      "searchSubmit": "بحث",
       "heading": "أنواع النقاط",
       "columnName": "الاسم",
       "columnStartDate": "تاريخ البدء",
@@ -3364,7 +3490,6 @@
       },
       "logo": {
         "sectionLogo": "الشعار",
-        "logoNoneYet": "لا يوجد شعار بعد.",
         "logoHistoryEmpty": "لا يوجد سجل للشعارات.",
         "logoHistoryHidden": "مخفي",
         "logoUploadButton": "رفع شعار",
@@ -3407,8 +3532,12 @@
           "storageFailed": "تعذر حفظ الصورة في التخزين. حاول مرة أخرى بعد قليل.",
           "saveFailed": "تعذر حفظ الشعار. حاول مرة أخرى بعد قليل.",
           "empty": "يرجى اختيار صورة.",
-          "notFound": "هذا الشعار لم يعد موجودًا."
-        }
+          "notFound": "هذا الشعار لم يعد موجودًا.",
+          "overlap": "يوجد شعار آخر بهذا المظهر يغطي هذه الفترة بالفعل (البداية: {since}، النهاية: {until})."
+        },
+        "logoUploadFromHint": "اتركه فارغًا للدلالة على منذ البداية.",
+        "logoSinceAlways": "منذ البداية",
+        "logoUntilOngoing": "مستمر"
       },
       "adjustmentsButton": "التعديلات",
       "adjustments": {
@@ -3459,52 +3588,10 @@
         }
       }
     },
-    "newsLanguages": {
-      "title": "لغات الأخبار",
-      "subtitle": "اللغات القابلة للاختيار لمقال إخباري، في لوحة التحكم وعلى الموقع العام.",
-      "searchPlaceholder": "الرمز أو الاسم…",
-      "searchSubmit": "بحث",
-      "heading": "اللغات",
-      "columnCode": "الرمز",
-      "columnName": "الاسم",
-      "columnSortOrder": "الترتيب",
-      "columnStatus": "الحالة",
-      "statusActive": "نشطة",
-      "statusInactive": "غير نشطة",
-      "empty": "لا توجد لغات.",
-      "createButton": "إضافة لغة",
-      "editButton": "تعديل",
-      "deleteButton": "حذف",
-      "createTitle": "إضافة لغة",
-      "editTitle": "تعديل اللغة",
-      "dialogDescription": "لم تعد اللغة غير النشطة تظهر في منتقي لغة المقال الجديد ولا في الفلتر العام، لكن المقالات المكتوبة بها تبقى معروضة.",
-      "fieldCode": "الرمز",
-      "fieldCodeHint": "مثل \"en\" و\"fr\" و\"zh_Hans\". ثابت بعد الإنشاء.",
-      "fieldName": "الاسم المعروض",
-      "fieldSortOrder": "ترتيب العرض",
-      "fieldIsActive": "نشطة",
-      "cancel": "إلغاء",
-      "save": "حفظ",
-      "saving": "جارٍ الحفظ…",
-      "createSuccess": "تم إنشاء اللغة.",
-      "updateSuccess": "تم تحديث اللغة.",
-      "deleteSuccess": "تم حذف اللغة.",
-      "deleteConfirm": "هل تريد حذف اللغة \"{name}\" نهائيًا؟",
-      "confirmTitle": "تأكيد الحذف",
-      "error": {
-        "required": "هذا الحقل مطلوب.",
-        "tooLong": "طويل جدًا.",
-        "invalid": "رمز غير صالح (مثل \"en\" و\"zh_Hans\").",
-        "duplicate": "هذا الرمز موجود بالفعل.",
-        "notFound": "اللغة غير موجودة.",
-        "inUse": "لا يمكن الحذف: لا يزال مقال واحد على الأقل يستخدم هذه اللغة."
-      }
-    },
     "changeRequests": {
       "title": "طلبات التعديل",
       "subtitle": "مقترحات التعديل المرسلة عبر \"اقتراح تعديل\" على صفحات الفرق واللاعبات العامة.",
       "searchPlaceholder": "الموضوع أو اسم مستخدم صاحب الطلب…",
-      "searchSubmit": "بحث",
       "statusLabel": "الحالة",
       "statusAny": "أي حالة",
       "statusPending": "قيد الانتظار",
@@ -3558,6 +3645,7 @@
           "invalidRole": "الدور لم يعد صالحًا.",
           "invalidLane": "أحد المسارات غير صالح.",
           "logoNotFound": "إدخال الشعار لم يعد موجودًا.",
+          "logoOverlap": "تتداخل هذه الفترة مع شعار آخر في السجل.",
           "alreadyLinked": "هذه اللاعبة مرتبطة بالفعل بحساب آخر.",
           "unknownField": "حقل غير مدعوم.",
           "unknown": "خطأ غير معروف.",
@@ -3572,6 +3660,7 @@
         "actionSuccess": "تمت معالجة العنصر.",
         "actionError": "حدث خطأ ما.",
         "field": {
+          "birthDate": "تاريخ الميلاد",
           "roster": "تغيير الفريق (مكتشف تلقائيًا)",
           "membership_add": "إضافة إلى التشكيلة",
           "membership_edit": "تعديل إدخال في التشكيلة",
@@ -3590,7 +3679,16 @@
           "deletedAccount": "حساب محذوف",
           "replyPlaceholder": "رد على صاحب الطلب…",
           "send": "إرسال",
-          "error": "حدث خطأ ما."
+          "error": "حدث خطأ ما.",
+          "requesterTag": "صاحب الطلب",
+          "closed": "تمت معالجة هذا الطلب، والنقاش مغلق.",
+          "errors": {
+            "bodyRequired": "اكتب رسالة أولًا.",
+            "bodyTooLong": "الرسالة طويلة جدًا (2000 حرف كحد أقصى).",
+            "notFound": "طلب التعديل هذا لم يعد موجودًا.",
+            "notAuthorized": "لا يُسمح لك بالنشر هنا.",
+            "resolved": "تمت معالجة هذا الطلب، والنقاش مغلق."
+          }
         },
         "requesterNoPlayer": "لا يوجد حساب لاعب مرتبط بمقدّم الطلب.",
         "requesterPlayerMatch": "حساب اللاعب المرتبط: {handle}، وهو الملف المعدَّل.",
@@ -3598,14 +3696,25 @@
         "requesterTeamMatch": "حساب اللاعب المرتبط: {handle}، ضمن تشكيلة الفريق المعدَّل.",
         "requesterTeamOther": "حساب اللاعب المرتبط: {handle}، ليس ضمن تشكيلة الفريق المعدَّل.",
         "joinSource": "مصدر الانضمام",
-        "leftSource": "مصدر المغادرة"
+        "leftSource": "مصدر المغادرة",
+        "itemsHeading": "التغييرات المقترحة",
+        "networks": {
+          "linked": "الحساب المرتبط بهذا الملف",
+          "linkedOther": "الملف مرتبط بحساب آخر ({username})",
+          "notLinked": "الحساب غير مرتبط بهذا الملف",
+          "account": "شبكات الحساب (تسجيل الدخول)",
+          "profile": "شبكات الملف",
+          "match": "متطابق",
+          "noAccountNetworks": "لا توجد شبكة متصلة بالحساب.",
+          "noProfileNetworks": "لا توجد شبكة في الملف."
+        },
+        "alreadyResolved": "تمت معالجة هذا الطلب من قبل. حدّث الصفحة."
       }
     },
     "roles": {
       "title": "الأدوار والصلاحيات",
       "subtitle": "الأدوار العامة وما تمنحه. للمسؤول الأعلى فقط.",
       "searchPlaceholder": "ابحث عن دور…",
-      "searchSubmit": "بحث",
       "noResults": "لم يتم العثور على أدوار.",
       "columnName": "الدور",
       "columnMembers": "الأعضاء",
@@ -3616,7 +3725,7 @@
       "allPermissions": "كل الصلاحيات",
       "protectedBadge": "محمي",
       "protectedRoleHint": "يملك Super Admin دائمًا كل الصلاحيات: لا يمكن تعديل ذلك.",
-      "backToList": "→ العودة إلى الأدوار",
+      "backToList": "العودة إلى الأدوار",
       "fieldName": "الاسم",
       "save": "حفظ",
       "saveSuccess": "تم الحفظ.",
@@ -3631,12 +3740,10 @@
         "users": "المستخدمون",
         "teams": "الفرق",
         "players": "اللاعبات",
-        "finance": "الشؤون المالية",
         "about": "من نحن / المشاريع",
         "apiKeys": "مفاتيح API",
         "emotes": "الرموز التعبيرية",
         "pointTypes": "أنواع النقاط",
-        "newsLanguages": "لغات الأخبار",
         "organizations": "المنظمات",
         "changeRequests": "طلبات التعديل",
         "tournaments": "البطولات",
@@ -3649,7 +3756,8 @@
         "settings": "الإعدادات",
         "rosterWatch": "مراقبة التشكيلات",
         "teamRequests": "طلبات الفرق",
-        "resources": "الموارد"
+        "resources": "الموارد",
+        "coverage": "التغطية"
       },
       "permissionNames": {
         "admin_access": "الوصول إلى لوحة الإدارة",
@@ -3666,8 +3774,6 @@
         "players_edit": "تعديل اللاعبات (الملف، سجل الفرق، الحساب المرتبط)",
         "players_delete": "حذف اللاعبات",
         "players_merge": "دمج اللاعبات",
-        "finance_view": "عرض السجل المالي",
-        "finance_manage": "إدارة السجل المالي (إنشاء، تعديل، حذف)",
         "about_view": "عرض محتوى صفحة من نحن",
         "about_manage": "إدارة محتوى صفحة من نحن (الأقسام، المشاريع)",
         "api_keys_view": "عرض مفاتيح API",
@@ -3676,8 +3782,6 @@
         "emotes_manage": "إدارة الرموز التعبيرية (إنشاء، تعديل، حذف)",
         "point_types_view": "عرض أنواع النقاط",
         "point_types_manage": "إدارة أنواع النقاط (إنشاء، تعديل، حذف)",
-        "news_languages_view": "عرض لغات الأخبار",
-        "news_languages_manage": "إدارة لغات الأخبار (إنشاء، تعديل، حذف)",
         "organizations_view": "عرض المنظمات",
         "organizations_edit": "تعديل المنظمات (الملف، الشعار، الوسوم)",
         "organizations_manage_access": "إدارة وصول المنظمات (الحد الأقصى للصلاحيات، الأعضاء، المالك)",
@@ -3705,7 +3809,9 @@
         "team_requests_view": "عرض طلبات الفرق",
         "team_requests_manage": "إعداد ومتابعة طلبات المعلومات المرسلة إلى الفرق",
         "resources_view": "عرض الموارد",
-        "resources_manage": "إدارة الموارد"
+        "resources_manage": "إدارة الموارد",
+        "coverage_view": "عرض البطولات المتابعة",
+        "coverage_manage": "إدارة البطولات المتابعة"
       },
       "create": {
         "button": "دور جديد",
@@ -3715,14 +3821,6 @@
         "submit": "إنشاء",
         "success": "تم إنشاء الدور."
       },
-      "memberAddPlaceholder": "اختر مستخدمًا…",
-      "memberAddSearchPlaceholder": "ابحث باسم المستخدم أو البريد الإلكتروني…",
-      "memberAddNoResults": "لا نتائج.",
-      "memberAddSubmit": "إضافة",
-      "memberAdded": "تمت إضافة العضو.",
-      "memberRemove": "إزالة",
-      "memberRemoveConfirm": "هل تريد إزالة {username} من هذا الدور؟",
-      "memberRemoved": "تمت إزالة العضو.",
       "membersEmpty": "لا أعضاء.",
       "error": {
         "nameRequired": "هذا الحقل مطلوب.",
@@ -3733,7 +3831,8 @@
         "protectedRole": "لا يمكن تعديل دور Super Admin أو حذفه: فهو يملك دائمًا كل الصلاحيات.",
         "userNotFound": "المستخدم غير موجود.",
         "selfDemote": "لا يمكنك إزالة صلاحية الإدارة الخاصة بك."
-      }
+      },
+      "managedOnOsthelia": "تتم إدارة الأعضاء على Osthelia، عبر المجموعة {group}."
     },
     "filters": {
       "button": "فلترة",
@@ -3743,13 +3842,126 @@
       "valuePlaceholder": "القيمة…",
       "addAnother": "إضافة فلتر آخر",
       "apply": "تطبيق",
-      "clear": "مسح"
+      "clear": "مسح",
+      "remove": "إزالة التصفية"
     },
     "tournaments": {
+      "grid": {
+        "heading": "بيانات GRID المباشرة",
+        "fieldId": "معرّف بطولة GRID",
+        "hint": "تُربط المباريات بسلاسل GRID تلقائيًا حسب الفرق ومواعيد البدء. يمكن أيضًا ربط مباراة أو فك ربطها يدويًا من صفحة تعديلها.",
+        "notConfigured": "مفتاح API الخاص بـ GRID غير مُعدّ على هذا الخادم.",
+        "save": "حفظ واكتشاف",
+        "remove": "إزالة",
+        "saved": "{count, plural, =0 {لم تُربط مباريات جديدة} one {تم ربط مباراة واحدة} two {تم ربط مباراتين} few {تم ربط # مباريات} many {تم ربط # مباراة} other {تم ربط # مباراة}}",
+        "removed": "تمت إزالة بطولة GRID",
+        "linkedCount": "المباريات المرتبطة: {linked} من {total}",
+        "notLinked": "غير مرتبطة",
+        "versus": "ضد",
+        "error": {
+          "required": "أدخل معرّف بطولة GRID.",
+          "invalid": "يجب أن يحتوي معرّف البطولة على أرقام فقط.",
+          "notConfigured": "مفتاح API الخاص بـ GRID غير مُعدّ على هذا الخادم.",
+          "notFound": "لا توجد في GRID بطولة بهذا المعرّف، أو أن المفتاح لا يتيح الوصول إليها.",
+          "unavailable": "تعذر الاتصال بـ GRID، حاول لاحقًا.",
+          "tournamentMissing": "لم تعد هذه البطولة موجودة."
+        }
+      },
+      "rosters": {
+        "title": "تشكيلات البطولة",
+        "back": "العودة إلى {name}",
+        "importHeading": "استيراد من نص",
+        "modeLabel": "يحتوي النص على",
+        "mode": {
+          "single": "تشكيلة واحدة",
+          "multi": "عدة تشكيلات",
+          "teams": "قائمة فرق"
+        },
+        "targetLabel": "المشارك",
+        "targetNone": "غير مسجّل بعد",
+        "targetHint": "المشارك الذي سيحصل على التشكيلة. أبقِ «غير مسجّل بعد» لاختيار الفريق في الشاشة التالية.",
+        "textLabel": "النص الملصق",
+        "textHint": {
+          "single": "تغريدة أو صفحة أو قائمة. تتم قراءة: حسابات @ ومعرّفات Riot ID (name#tag) والأسماء والأدوار مثل (C) مدرب، (AC) مدرب مساعد، (M) مدير، IGL، SUB.",
+          "multi": "كتلة لكل فريق، يفصل بينها سطر فارغ. السطر الأول من الكتلة هو اسم الفريق، ويمكن أن يليه حسابه على X.",
+          "teams": "فريق واحد في كل سطر. يتم تسجيل الفرق دون المساس بأي تشكيلة."
+        },
+        "analyse": "قراءة النص",
+        "analysing": "جارٍ البحث عن الحسابات…",
+        "entrantsHeading": "المشاركون",
+        "noEntrants": "لا يوجد مشاركون مسجّلون.",
+        "noRoster": "لم تُدخل أي تشكيلة",
+        "edit": "تعديل",
+        "reviewHeading": "تحقّق قبل الحفظ",
+        "relayWarning": "تعذّر البحث عن بعض حسابات Riot، تحقّق من اللاعبات المطابَقات بالاسم.",
+        "ignoredLines": "{count, plural, zero {لم يتم تجاهل أي سطر} one {تم تجاهل سطر واحد} two {تم تجاهل سطرين} few {تم تجاهل # أسطر} many {تم تجاهل # سطرًا} other {تم تجاهل # سطر}}",
+        "team": "الفريق",
+        "newTeamName": "اسم الفريق الجديد",
+        "teamPlaceholder": "اختر فريقًا…",
+        "search": "بحث…",
+        "noTeam": "لم يتم العثور على أي فريق.",
+        "createTeam": "إنشاء الفريق",
+        "readAs": "مكتوب هكذا: «{name}»",
+        "discard": "استبعاد",
+        "teamOnly": "يتم تسجيل الفريق، وتبقى تشكيلته كما هي.",
+        "replaces": "{count, plural, zero {لا يستبدل الحفظ أي عضو.} one {سيستبدل الحفظ العضو المُدخل مسبقًا.} two {سيستبدل الحفظ العضوين المُدخلين مسبقًا.} few {سيستبدل الحفظ # أعضاء مُدخلين مسبقًا.} many {سيستبدل الحفظ # عضوًا مُدخلًا مسبقًا.} other {سيستبدل الحفظ # عضو مُدخل مسبقًا.}}",
+        "via": {
+          "account": "حساب Riot",
+          "twitter": "حساب X",
+          "name": "الاسم فقط"
+        },
+        "newPerson": "لاعبة جديدة",
+        "toPick": "بانتظار الاختيار",
+        "include": "تضمين",
+        "handle": "اسم اللاعبة",
+        "playerPlaceholder": "اختر لاعبة…",
+        "noPlayer": "لم يتم العثور على أي لاعبة.",
+        "roleLabel": "الدور",
+        "pickExisting": "اختيار موجود",
+        "createPerson": "إنشاء جديد",
+        "removeMember": "إزالة",
+        "addMember": "إضافة عضو",
+        "save": "حفظ",
+        "saving": "جارٍ الحفظ…",
+        "cancel": "إلغاء",
+        "saved": "تم حفظ {teams, plural, zero {# فريق} one {فريق واحد} two {فريقين} few {# فرق} many {# فريقًا} other {# فريق}} و{players, plural, zero {# عضو} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}.",
+        "role": {
+          "player": "لاعبة",
+          "player-igl": "لاعبة (IGL)",
+          "sub": "احتياطية",
+          "stand_in": "Stand in",
+          "coach": "مدرب",
+          "assistant coach": "مدرب مساعد",
+          "performance coach": "مدرب الأداء",
+          "analyst": "محلل",
+          "manager": "مدير"
+        },
+        "error": {
+          "required": "هذا الحقل مطلوب.",
+          "invalid": "قيمة غير صالحة.",
+          "tooLong": "طويل جدًا.",
+          "tooMany": "عدد الفرق أو الأعضاء كبير جدًا دفعة واحدة.",
+          "notFound": "غير موجود، أعد تحميل الصفحة.",
+          "duplicate": "هذا الشخص مدرج مرتين بالدور نفسه.",
+          "duplicateTeam": "يظهر هذا الفريق مرتين.",
+          "tournamentNotFound": "البطولة غير موجودة.",
+          "entrantNotFound": "المشارك غير موجود.",
+          "createForbidden": "لا يمكنك إنشاء لاعبات، اختر لاعبة موجودة.",
+          "createTeamForbidden": "لا يمكنك إنشاء فرق، اختر فريقًا موجودًا.",
+          "accountHeld": "هذا الحساب يخص لاعبة بالفعل، اخترها.",
+          "textRequired": "الصق نصًا أولًا.",
+          "textTooLong": "النص طويل جدًا.",
+          "modeInvalid": "قيمة غير صالحة.",
+          "nothingFound": "لم يتم العثور على أي لاعبة أو فريق في هذا النص.",
+          "checkFields": "تحقّق من الحقول المميّزة.",
+          "unexpected": "حدث خطأ ما، حاول مرة أخرى.",
+          "teamExists": "يوجد فريق بهذا الاسم بالفعل، اختره."
+        },
+        "ambiguousTeam": "عدة فرق تطابق هذا الاسم، اختر أحدها."
+      },
       "title": "البطولات",
       "subtitle": "إنشاء البطولات وإدارتها، مع مراحلها وشجراتها والمشاركين فيها.",
       "searchPlaceholder": "اسم البطولة…",
-      "searchSubmit": "بحث",
       "heading": "البطولات",
       "statTotal": "إجمالي البطولات",
       "columnName": "الاسم",
@@ -3838,6 +4050,7 @@
         "hasPlayedMatches": "لا يمكن الحذف: تحتوي هذه البطولة على مباريات لُعبت بالفعل. احذف مراحلها وشجراتها أولًا."
       },
       "entrants": {
+        "rostersButton": "التشكيلات",
         "heading": "المشاركون",
         "empty": "لا يوجد مشاركون مسجّلون.",
         "quickAddHeading": "إضافة سريعة",
@@ -3847,7 +4060,6 @@
         "quickAddCreatePlaceholder": "أو أنشئ فريقًا جديدًا وأضفه…",
         "quickAddCreateButton": "إنشاء وإضافة",
         "quickAddSuccess": "تمت إضافة الفريق.",
-        "columnSeed": "التصنيف",
         "columnName": "الاسم",
         "columnType": "النوع",
         "editButton": "تعديل",
@@ -3887,7 +4099,8 @@
           "alreadyRegistered": "هذا الفريق مسجّل بالفعل في هذه البطولة.",
           "teamNotFound": "الفريق غير موجود.",
           "sameTournament": "لا يمكن أن يكون المصدر هذه البطولة.",
-          "pointTypeNotFound": "لم يتم العثور على نوع النقاط."
+          "pointTypeNotFound": "لم يتم العثور على نوع النقاط.",
+          "inMatches": "تعذرت الإزالة: هذا المشارك ما زال مستخدماً في المباريات {matches}."
         },
         "columnQualification": "التأهل",
         "originAuto": "تلقائي",
@@ -3928,6 +4141,7 @@
         "fieldEndDate": "تاريخ الانتهاء",
         "fieldLiquipedia": "رابط Liquipedia",
         "cancel": "إلغاء",
+        "confirm": "تأكيد",
         "save": "حفظ",
         "saving": "جارٍ الحفظ…",
         "addSuccess": "تمت إضافة المرحلة.",
@@ -4096,7 +4310,8 @@
           "cannotMove": "لا يمكن نقل هذه الحاوية أكثر.",
           "parentInvalid": "لا يمكن استخدام هذه المجموعة هنا.",
           "tiebreakersInvalid": "استخدم كل معيار مرة واحدة فقط من القائمة المقترحة.",
-          "pointsValue": "أدخل عدداً صحيحاً بين -1000 و1000."
+          "pointsValue": "أدخل عدداً صحيحاً بين -1000 و1000.",
+          "stageHasPlayedMatchesForceHint": "تحتوي هذه المرحلة على مباريات ملعوبة. حدّد خيار الحذف القسري لحذفها رغم ذلك."
         },
         "tiebreakerOrder": {
           "title": "معايير كسر التعادل",
@@ -4120,6 +4335,8 @@
             "seed": "التصنيف"
           }
         },
+        "fieldTiebreakerReset": "إعادة معايير كسر التعادل للفرق التي ما زالت متعادلة",
+        "fieldTiebreakerResetHint": "عندما يفصل أحد معايير كسر التعادل بين بعض الفرق المتعادلة، تبدأ الفرق التي ما زالت متعادلة من جديد من المعيار الأول بدلاً من الانتقال إلى المعيار التالي.",
         "fieldSharedRanks": "الفرق التي ما زالت متعادلة تتشارك المركز",
         "fieldSharedRanksHint": "الفرق التي لا تفصل بينها معايير كسر التعادل تحصل على المركز نفسه في الجدول (1، 2، 2، 4). تبقى مرتبة حسب التصنيف، وتظل قواعد التأهل والتوقعات تعتمد على هذا الترتيب.",
         "fieldByeWeight": "وزن الإعفاء في بوخهولز",
@@ -4144,12 +4361,15 @@
         "matchScopeNoTeams": "لم تُعيَّن أي فرق لهذه المجموعة بعد، لذا جدولها فارغ. عيّن لها فرقًا أولًا.",
         "matchScopeSwitchWarning": "التبديل إلى نطاق المرحلة يعرض الفرق المعيّنة فقط. الفرق التي لعبت في هذه المجموعة ولم تُعيَّن ستختفي من جدولها حتى تعيّنها.",
         "fieldMatchWinPoints": "النقاط لكل فوز في مباراة",
-        "fieldMatchWinPointsHint": "النقاط التي يحصل عليها الفريق عن كل مباراة يفوز بها في هذه المرحلة، وتُحتسب ضمن نوع نقاط البطولة. استخدم 0 لعدم منح نقاط."
+        "fieldMatchWinPointsHint": "النقاط التي يحصل عليها الفريق عن كل مباراة يفوز بها في هذه المرحلة، وتُحتسب ضمن نوع نقاط البطولة. استخدم 0 لعدم منح نقاط.",
+        "entrantSearchPlaceholder": "ابحث عن فريق",
+        "entrantUnassignedOnly": "غير المعينة فقط",
+        "entrantNoResults": "لم يتم العثور على أي فريق."
       },
       "bracketPage": {
         "title": "إدارة الشجرة",
         "subtitle": "مراحل البطولة وحاوياتها والمحرر المرئي.",
-        "backToTournament": "→ العودة إلى البطولة"
+        "backToTournament": "العودة إلى البطولة"
       },
       "qualifications": {
         "heading": "قواعد التأهل",
@@ -4171,7 +4391,6 @@
         "matchLabelFallback": "الجولة {round}",
         "destinationContainer": "يتأهل إلى {container} ({stage}، {tournament})",
         "destinationTournament": "ينتقل إلى {tournament}",
-        "destinationPlacement": "المركز {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "اختر مجموعة أو نتيجة مباراة",
           "sourceSearch": "ابحث عن مجموعة أو مباراة",
@@ -4188,9 +4407,7 @@
         "destinationKindPlacement": "مركز نهائي",
         "fieldDestinationContainer": "الحاوية الوجهة",
         "fieldDestinationContainerPlaceholder": "ابحث عن بطولة أو مرحلة أو حاوية",
-        "fieldPlacement": "المركز",
-        "fieldPlacementLabel": "تسمية المركز",
-        "fieldPlacementLabelPlaceholder": "مثل البطل، الوصيف، 3-4",
+        "fieldPlacement": "من المركز",
         "fieldPoints": "النقاط",
         "fieldCashPrizeAmount": "قيمة الجائزة المالية",
         "fieldCashPrizeCurrency": "العملة",
@@ -4213,7 +4430,8 @@
           "selfQualification": "لا يمكن لقاعدة أن تعيد مصدرها إلى نفسه.",
           "tooLong": "طويل جدًا.",
           "notInTournament": "هذه الحاوية لا تنتمي إلى البطولة المختارة.",
-          "formInvalid": "بعض الحقول تحتاج إلى تصحيح، لم يتم حفظ أي شيء."
+          "formInvalid": "بعض الحقول تحتاج إلى تصحيح، لم يتم حفظ أي شيء.",
+          "mustBeAfterPlacement": "يجب أن يكون أكبر من أو يساوي المركز الأول."
         },
         "matchOption": "{label}: {a} ضد {b} ({container}، {stage})",
         "formTitleCreate": "قاعدة جديدة",
@@ -4224,7 +4442,29 @@
         "fieldDestinationTournamentSearch": "اسم البطولة أو معرفها",
         "fieldDestinationContainerNeedsTournament": "اختر بطولة أولاً",
         "fieldDestinationContainerSearch": "ابحث عن مرحلة أو حاوية",
-        "loadingContainers": "جارٍ تحميل المراحل…"
+        "loadingContainers": "جارٍ تحميل المراحل…",
+        "automatic": {
+          "button": "إنشاء تلقائي",
+          "title": "إنشاء تلقائي",
+          "modeLeaderboard": "الترتيب من الأقواس",
+          "modeGroups": "إنشاء جماعي للمجموعات",
+          "loading": "جارٍ تحميل البطولة…",
+          "noBrackets": "لا يوجد قوس معروف لإكماله. يتم التعرف على أقواس الإقصاء الفردي والمزدوج والثلاثي التي لا تحتوي على قواعد.",
+          "noGroups": "لا تحتوي هذه البطولة على أي مجموعة.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "الفائز في {match}",
+          "loser": "الخاسر في {match}",
+          "selectAll": "تحديد الكل",
+          "clearAll": "إلغاء التحديد",
+          "groupsField": "المجموعات المصدر",
+          "setHeading": "{stage}، {set}",
+          "create": "إنشاء القواعد",
+          "creating": "جارٍ الإنشاء…",
+          "success": "{count, plural, one {تم إنشاء قاعدة واحدة.} two {تم إنشاء قاعدتين.} few {تم إنشاء # قواعد.} other {تم إنشاء # قاعدة.}}",
+          "loadError": "تعذر تحميل البيانات."
+        },
+        "fieldPlacementTo": "إلى المركز",
+        "placementToHint": "آخر مركز في ترتيب مشترك، مثل 6 لـ 5-6. اتركه فارغًا لمركز واحد."
       },
       "finalStandings": {
         "heading": "الترتيب النهائي",
@@ -4245,7 +4485,7 @@
       "operations": {
         "title": "العمليات",
         "subtitle": "إجراءات جماعية على مباريات هذه البطولة.",
-        "backToTournament": "→ العودة إلى البطولة",
+        "backToTournament": "العودة إلى البطولة",
         "patchSectionTitle": "تحديث جماعي لإصدار التحديث",
         "patchSectionHint": "يطبّق إصدار تحديث على عدة مباريات دفعة واحدة، مع إمكانية الفلترة حسب الحاوية ونطاق التواريخ.",
         "fieldPatch": "التحديث",
@@ -4305,7 +4545,19 @@
           "invalidStatus": "حالة غير صالحة.",
           "noMatches": "لم يتم تحديد أي مباراة.",
           "matchNotFound": "تعذر العثور على إحدى المباريات في هذه البطولة."
-        }
+        },
+        "dateSectionTitle": "تغيير التاريخ دفعة واحدة",
+        "dateSectionHint": "يعيّن التاريخ والوقت نفسيهما لجميع مباريات جولة، أو لجميع المباريات المجدولة حالياً في يوم معين. يمكن حصره اختيارياً في حاوية واحدة.",
+        "fieldDateScope": "تحديد المباريات حسب",
+        "dateScopeRound": "الجولة",
+        "dateScopeCurrentDate": "التاريخ الحالي",
+        "dateRoundPlaceholder": "اختر جولة",
+        "roundOption": "الجولة {round}",
+        "fieldCurrentDate": "التاريخ الحالي",
+        "fieldNewDate": "التاريخ والوقت الجديدان",
+        "dateSubmitButton": "تغيير التاريخ",
+        "dateNoMatches": "لا توجد مباراة تطابق هذا التحديد.",
+        "dateSuccess": "{count, plural, zero {لم يتم تحديث أي مباراة} one {تم تحديث مباراة واحدة} two {تم تحديث مباراتين} few {تم تحديث # مباريات} many {تم تحديث # مباراة} other {تم تحديث # مباراة}}"
       },
       "editor": {
         "title": "محرر الشجرة",
@@ -4383,7 +4635,7 @@
       "legacyImport": {
         "title": "استيراد شجرة V1",
         "subtitle": "ضع المباريات المنقولة مسبقًا في بنية شجرة حقيقية دون المساس بنتائجها أو خرائطها أو إحصائياتها. يمكنك أيضًا إضافة مباريات وتعديل البنية بحرية، كما في بطولة عادية.",
-        "backToEditor": "→ العودة إلى المحرر",
+        "backToEditor": "العودة إلى المحرر",
         "generateButton": "إنشاء",
         "generating": "جارٍ الإنشاء…",
         "generateConfirm": "هل تريد إنشاء بنية فارغة جديدة لهذه المرحلة؟ تبدأ كل خانة دون إسناد، جاهزة لاستقبال مباراة من القائمة.",
@@ -4431,6 +4683,8 @@
       },
       "matches": {
         "listHeading": "المباريات",
+        "searchPlaceholder": "ابحث عن مباراة",
+        "statusFilterAny": "كل الحالات",
         "listEmpty": "لا توجد مباريات.",
         "columnContainer": "الحاوية",
         "columnRound": "الجولة",
@@ -4449,19 +4703,17 @@
         "deleteButton": "حذف",
         "tbdLabel": "TBD",
         "editTitle": "تعديل المباراة",
-        "backToBracket": "→ العودة إلى الشجرة",
+        "backToBracket": "العودة إلى الشجرة",
         "publicPageButton": "عرض الصفحة العامة",
-        "backToMatch": "→ {entrantA} ضد {entrantB}",
+        "backToMatch": "{entrantA} ضد {entrantB}",
         "vetoNavButton": "الفيتو",
         "roundLabel": "الجولة {round}",
         "vsLabel": "ضد",
-        "infoHeading": "المعلومات",
-        "infoContainer": "الحاوية",
         "deleteConfirm": "هل تريد حذف هذه المباراة نهائيًا؟",
         "deleteSuccess": "تم حذف المباراة.",
         "deleteError": {
           "notFound": "المباراة غير موجودة.",
-          "completedLocked": "لا يمكن حذف مباراة منتهية."
+          "completedLocked": "لا يمكن حذف مباراة منتهية. غيّر حالتها واحفظ، ثم احذفها."
         },
         "status": {
           "pending": "قادمة",
@@ -4631,7 +4883,9 @@
             "banHasNoSide": "لا يملك الـ Ban جانبًا ولا فريقًا يختار الجانب.",
             "invalidSide": "جانب غير صالح.",
             "bo1DeciderSameTeam": "في BO1، يُنسب الـ Decider إلى الفريق نفسه الذي يختار جانبه."
-          }
+          },
+          "columnSide": "الجانب",
+          "columnSidePickedBy": "اختار الجانب"
         },
         "gameSearch": {
           "title": "البحث عن اللعبة",
@@ -4837,7 +5091,9 @@
             "mergeInvalidMatchId": "أحد معرّفات مباريات Riot غير صالح.",
             "mergeInvalidRoundRange": "يجب أن تسبق الجولة الأولى لكل مقطع جولته الأخيرة.",
             "mergeMapNotFound": "هذه الخريطة لم تعد موجودة."
-          }
+          },
+          "resultLocked": "تم الاحتفاظ بالنتيجة: بدأت المباريات التالية بالفعل، لذلك لم يتم تغيير الفائز ونتيجة هذه المباراة.",
+          "resultKept": "تم الإبقاء على النتيجة: لم يعد عدد الخرائط الملعوبة كافيًا لتأكيد النتيجة المسجلة. تحقق من نتيجة هذه المباراة."
         },
         "draft": {
           "metaTitle": "التشكيلة",
@@ -5053,7 +5309,9 @@
             "riotSuccess": "تم حفظ المباراة من Riot",
             "riotTournamentRealm": "لُعبت هذه المباراة على خادم البطولات، لذا لا يمكن جلبها من واجهة Riot البرمجية."
           },
-          "lineupButton": "التشكيلة الأساسية"
+          "lineupButton": "التشكيلة الأساسية",
+          "resultLocked": "تم الاحتفاظ بالنتيجة: بدأت المباريات التالية بالفعل، لذلك لم يتم تغيير الفائز ونتيجة هذه المباراة.",
+          "resultKept": "تم الإبقاء على النتيجة: لم يعد عدد الخرائط الملعوبة كافيًا لتأكيد النتيجة المسجلة. تحقق من نتيجة هذه المباراة."
         },
         "liquipediaImportButton": "استيراد مباراة من Liquipedia",
         "lineup": {
@@ -5126,6 +5384,22 @@
           "trinket": "التميمة",
           "empty": "فارغ",
           "search": "بحث…"
+        },
+        "liveData": {
+          "heading": "البيانات المباشرة (GRID)",
+          "fieldSeriesId": "معرّف سلسلة GRID",
+          "hint": "تظهر لوحة البيانات المباشرة في صفحة المباراة أثناء سيرها.",
+          "notConfigured": "مفتاح واجهة GRID البرمجية غير مهيأ على هذا الخادم، لن يتم جلب أي بيانات مباشرة.",
+          "save": "حفظ",
+          "unlink": "إلغاء الربط",
+          "saved": "تم ربط سلسلة GRID",
+          "unlinked": "تم إلغاء ربط سلسلة GRID",
+          "error": {
+            "required": "أدخل معرّف سلسلة GRID.",
+            "invalid": "يجب أن يحتوي معرّف السلسلة على أرقام فقط.",
+            "alreadyLinked": "هذه السلسلة مرتبطة بمباراة أخرى.",
+            "matchNotFound": "لم تعد هذه المباراة موجودة."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",
@@ -5313,13 +5587,6 @@
         "fieldGcTeam": "فريق GC",
         "fieldOpponent": "الفريق المنافس",
         "teamPickPlaceholder": "اختر فريقًا",
-        "opponentPickPlaceholder": "فريق شبحي موجود",
-        "opponentNewPlaceholder": "أو اسم فريق جديد",
-        "gcPlayers": "تشكيلة فريق GC",
-        "opponentPlayers": "تشكيلة المنافس",
-        "playerPickPlaceholder": "اللاعب {n}",
-        "newHandlePlaceholder": "اسم ملف شبحي جديد",
-        "or": "أو",
         "clear": "إزالة",
         "searchPlaceholder": "بحث...",
         "noResults": "لا نتائج",
@@ -5333,9 +5600,16 @@
           "invalid": "قيمة غير صالحة.",
           "notFound": "غير موجود.",
           "notGhost": "هذا الملف ليس ملفًا شبحيًا.",
-          "ghostTeam": "اختر فريقًا مغطى، وليس فريقًا شبحيًا.",
-          "duplicate": "هذا اللاعب محدد بالفعل."
-        }
+          "ghostTeam": "اختر فريقًا مغطى، وليس فريقًا شبحيًا."
+        },
+        "tournamentPlaceholder": "اختر بطولة غير مغطاة",
+        "tournamentCustom": "بطولة جديدة",
+        "tournamentCustomPlaceholder": "اسم البطولة الجديدة",
+        "tournamentBackToList": "العودة إلى القائمة",
+        "opponentPlaceholder": "اختر فريقًا غير مغطى",
+        "opponentCustom": "فريق جديد",
+        "opponentCustomPlaceholder": "اسم الفريق الجديد",
+        "opponentBackToList": "العودة إلى القائمة"
       },
       "logo": {
         "sectionLogo": "الشعار",
@@ -5382,8 +5656,12 @@
           "storageFailed": "تعذر حفظ الصورة في التخزين. حاول مرة أخرى بعد قليل.",
           "saveFailed": "تعذر حفظ الشعار. حاول مرة أخرى بعد قليل.",
           "empty": "يرجى اختيار صورة.",
-          "notFound": "البطولة غير موجودة."
-        }
+          "notFound": "البطولة غير موجودة.",
+          "overlap": "يوجد شعار آخر بهذا المظهر يغطي هذه الفترة بالفعل (البداية: {since}، النهاية: {until})."
+        },
+        "logoUploadFromHint": "اتركه فارغًا للدلالة على منذ البداية.",
+        "logoSinceAlways": "منذ البداية",
+        "logoUntilOngoing": "مستمر"
       },
       "fieldOrganizer": "المنظم",
       "organizerPlaceholder": "اختر منظمة",
@@ -5440,6 +5718,8 @@
         }
       },
       "leaguepediaButton": "Leaguepedia",
+      "activateAction": "تفعيل",
+      "deactivateAction": "تعطيل",
       "fieldPointTypeSearch": "ابحث عن نوع نقاط",
       "fieldPointTypeNoResults": "لم يتم العثور على نوع نقاط"
     },
@@ -5447,7 +5727,6 @@
       "title": "البلاغات",
       "subtitle": "بلاغات المستخدمين ضد حساب آخر أو رسالة في المنتدى أو تفاعل.",
       "searchPlaceholder": "السبب أو الفئة...",
-      "searchSubmit": "بحث",
       "statusLabel": "الحالة",
       "statusAny": "أي حالة",
       "status": {
@@ -5478,7 +5757,6 @@
       "resolveConfirm": "تعليم كمعالَج",
       "dismissConfirm": "رفض البلاغ",
       "cancel": "إلغاء",
-      "saving": "جارٍ الحفظ...",
       "resolveSuccess": "تم تعليم البلاغ كمعالَج.",
       "dismissSuccess": "تم رفض البلاغ.",
       "reviewedBy": "راجعه {username}",
@@ -5501,7 +5779,6 @@
       "title": "الإشراف التلقائي",
       "subtitle": "رسائل المنتدى التي عُلّمت تلقائيًا لاحتوائها على كلمة مشبوهة.",
       "searchPlaceholder": "الكلمة المكتشفة أو الرسالة...",
-      "searchSubmit": "بحث",
       "statusLabel": "الحالة",
       "statusAny": "أي حالة",
       "status": {
@@ -5514,7 +5791,6 @@
       "columnMatch": "الكلمة المكتشفة",
       "columnSnippet": "الرسالة",
       "columnStatus": "الحالة",
-      "columnActions": "الإجراءات",
       "empty": "لا توجد رسائل معلّمة.",
       "unknownUser": "حساب محذوف",
       "actionButton": "اتخاذ إجراء",
@@ -5595,6 +5871,8 @@
         },
         "editor": "عدّلها",
         "history": {
+          "columnDecision": "القرار",
+          "columnDate": "التاريخ",
           "title": "السجل",
           "subtitle": "جميع القرارات المتخذة بشأن صور التنبيه، وتبقى محفوظة حتى بعد إعادة تعيين الصورة.",
           "empty": "لا توجد قرارات بعد.",
@@ -5615,7 +5893,6 @@
       "title": "رسائل المنتدى",
       "subtitle": "الإشراف على كل رسالة منشورة في مواضيع المنتدى الخاصة بالبطولات والمباريات والأخبار.",
       "searchPlaceholder": "محتوى الرسالة أو الكاتب...",
-      "searchSubmit": "بحث",
       "statusLabel": "الحالة",
       "statusAny": "أي حالة",
       "status": {
@@ -5653,13 +5930,13 @@
       "statDeleted": "محذوفة",
       "error": {
         "notFound": "هذه الرسالة لم تعد موجودة."
-      }
+      },
+      "cancel": "إلغاء"
     },
     "sanctions": {
       "title": "العقوبات",
       "subtitle": "الملاحظات والتحذيرات وعمليات الكتم والإيقاف والحظر الصادرة بحق الحسابات أو الفرق.",
       "searchPlaceholder": "السبب أو اسم المستخدم...",
-      "searchSubmit": "بحث",
       "statusLabel": "الحالة",
       "statusAny": "أي حالة",
       "status": {
@@ -5682,7 +5959,6 @@
       "columnStartsAt": "البداية",
       "columnEndsAt": "النهاية",
       "columnStatus": "الحالة",
-      "columnActions": "الإجراءات",
       "empty": "لا عقوبات.",
       "unknownTarget": "هدف محذوف",
       "targetUser": "مستخدم",
@@ -5727,7 +6003,6 @@
       "title": "سجل النشاط",
       "subtitle": "كل عملية إنشاء وتعديل وحذف متتبَّعة في لوحة الإدارة.",
       "searchPlaceholder": "الوصف...",
-      "searchSubmit": "بحث",
       "logNameLabel": "السجل",
       "logNameAny": "أي سجل",
       "eventLabel": "الحدث",
@@ -5763,133 +6038,14 @@
         "notFound": "الملف الشبحي غير موجود."
       }
     },
-    "memberSort": {
-      "label": "ترتيب حسب",
-      "name": "الاسم",
-      "role": "الدور",
-      "joined": "تاريخ الانضمام",
-      "left": "تاريخ المغادرة"
-    },
     "rosterLeft": {
       "hasLeft": "غادر الفريق",
       "untilLabel": "تاريخ المغادرة",
       "unknownHint": "تاريخ الانتهاء غير معروف، اتركه فارغًا إذا كنت لا تعرفه."
     },
-    "vetoManagement": {
-      "title": "حظر الخرائط المباشر",
-      "subtitle": "تحظر الفرق خرائطها عبر رابط خاص، وتُملأ نتيجة الحظر في المباراة لحظة بلحظة.",
-      "openPage": "حظر الخرائط المباشر",
-      "backToTournament": "العودة إلى {name}",
-      "enableTitle": "التفعيل",
-      "enableDescription": "بعد التفعيل، يحصل كل فريق في البطولة على رابط حظر خاص، ويستطيع المنظم إدارة الحظر من لوحة التحكم.",
-      "enabled": "مفعّل",
-      "disabled": "معطّل",
-      "enableButton": "تفعيل الحظر",
-      "disableButton": "تعطيل الحظر",
-      "enabledSuccess": "تم تفعيل الحظر المباشر.",
-      "disabledSuccess": "تم تعطيل الحظر المباشر.",
-      "settingsTitle": "الإعدادات",
-      "settingsDescription": "قواعد تُطبَّق على كل مباريات البطولة.",
-      "firstMoverLabel": "من يبدأ الحظر",
-      "mode": {
-        "coin_toss": "رمي العملة يحسم",
-        "coin_toss_winner": "الفائز برمي العملة يقرر",
-        "advantage": "الفريق صاحب الأفضلية يقرر",
-        "predefined": "محدد مسبقًا"
-      },
-      "modeHint": {
-        "coin_toss": "رمي العملة يحدد الفريق الذي يحظر أولًا.",
-        "coin_toss_winner": "رمي العملة يحدد فائزًا، ويختار هو أي فريق يحظر أولًا.",
-        "advantage": "الفريق الذي مُنح الأفضلية يختار أي فريق يحظر أولًا.",
-        "predefined": "فريق الخانة المختارة (الفريق A أو B في المباراة) يحظر أولًا دائمًا."
-      },
-      "advantageLabel": "الفريق صاحب الأفضلية",
-      "advantageNone": "اختر فريقًا",
-      "slotLabel": "الفريق البادئ",
-      "slotA": "الفريق A",
-      "slotB": "الفريق B",
-      "timeoutLabel": "الوقت لكل إجراء (بالثواني)",
-      "timeoutHint": "الفريق الذي ينتهي وقته يحصل على خريطة أو جانب عشوائي. بين 10 و600.",
-      "poolLabel": "مجموعة الخرائط",
-      "poolCount": "تم اختيار {count}، المطلوب 7.",
-      "patchLabel": "أو استخدم خرائط تحديث معين",
-      "patchHint": "يُستخدم عند عدم اختيار أي خريطة أعلاه، مثل 11.07. تُستخدم الخرائط التي لُعبت في هذا التحديث.",
-      "saveButton": "حفظ",
-      "saving": "جارٍ الحفظ...",
-      "saveSuccess": "تم حفظ الإعدادات.",
-      "saveFailed": "بعض الحقول غير صالحة.",
-      "linksTitle": "روابط الفرق",
-      "linksDescription": "لكل فريق رابط خاص واحد طوال البطولة. يستطيع أي شخص يملك الرابط الحظر باسم الفريق دون الحاجة إلى حساب.",
-      "noEntrants": "لا يوجد أي فريق في هذه البطولة بعد.",
-      "noLink": "لا يوجد رابط بعد",
-      "generate": "إنشاء",
-      "copyLink": "نسخ الرابط",
-      "copied": "تم النسخ",
-      "copyFailed": "تعذر نسخ الرابط.",
-      "regenerate": "إعادة الإنشاء",
-      "regenerated": "تم إنشاء رابط جديد، ولم يعد القديم يعمل.",
-      "regenerateTitle": "إعادة إنشاء هذا الرابط؟",
-      "regenerateDescription": "سيتوقف رابط {team} الحالي عن العمل فورًا. أرسل الرابط الجديد إلى الفريق.",
-      "cancel": "إلغاء",
-      "matchesTitle": "المباريات",
-      "matchesDescription": "عدّل مجموعة خرائط مباراة أو أعد ضبط حظر بدأ بالفعل.",
-      "noMatches": "لا توجد مباراة قادمة.",
-      "teamsUnknown": "الفرق غير معروفة بعد",
-      "editPool": "مجموعة الخرائط",
-      "matchPoolHint": "خرائط لهذه المباراة فقط. بدون اختيار، تُستخدم مجموعة البطولة.",
-      "useTournamentPool": "استخدام مجموعة البطولة",
-      "poolSaved": "تم حفظ مجموعة الخرائط.",
-      "reset": "إعادة ضبط",
-      "resetTitle": "إعادة ضبط هذا الحظر؟",
-      "resetDescription": "سيتم مسح كل حظر واختيار وجانب تم تحديده، وعلى الفرق أن تكون جاهزة من جديد.",
-      "resetDone": "تمت إعادة ضبط الحظر.",
-      "status": {
-        "waiting": "في الانتظار",
-        "choosing": "اختيار من يبدأ",
-        "running": "قيد التنفيذ",
-        "done": "منتهٍ"
-      },
-      "error": {
-        "notFound": "غير موجود.",
-        "firstMoverMode": {
-          "invalid": "اختر خيارًا صالحًا."
-        },
-        "advantageEntrantId": {
-          "required": "اختر الفريق صاحب الأفضلية.",
-          "invalid": "هذا الفريق ليس في البطولة."
-        },
-        "predefinedSlot": {
-          "invalid": "اختر الفريق A أو B."
-        },
-        "actionTimeoutSeconds": {
-          "required": "أدخل مدة.",
-          "notInteger": "أدخل عددًا صحيحًا من الثواني.",
-          "outOfRange": "أدخل قيمة بين 10 و600 ثانية."
-        },
-        "mapPool": {
-          "required": "اختر 7 خرائط، أو حدد تحديثًا.",
-          "invalidMap": "إحدى الخرائط غير صالحة.",
-          "duplicateMap": "تم اختيار خريطة مرتين.",
-          "poolSize": "اختر 7 خرائط بالضبط.",
-          "vetoRunning": "هناك حظر قيد التنفيذ، انتظر انتهاءه أو أعد ضبطه قبل تغيير المجموعة."
-        },
-        "mapPoolPatch": {
-          "invalidPatch": "أدخل تحديثًا مثل 11.07.",
-          "patchUnknown": "هذا التحديث لا يعطي مجموعة من 7 خرائط، اختر الخرائط يدويًا."
-        },
-        "matchPool": {
-          "notFound": "المباراة غير موجودة.",
-          "invalidMap": "إحدى الخرائط غير صالحة.",
-          "duplicateMap": "تم اختيار خريطة مرتين.",
-          "poolSize": "اختر 7 خرائط بالضبط، أو لا تختر أي خريطة لاستخدام مجموعة البطولة.",
-          "vetoStarted": "بدأ الحظر بالفعل، أعد ضبطه أولًا."
-        }
-      },
-      "copyOverlay": "رابط العرض",
-      "overlayCopied": "تم نسخ رابط العرض، أضفه كمصدر متصفح."
-    },
     "personPicker": {
-      "notInGame": "ليس في {game} بعد"
+      "notInGame": "ليس في {game} بعد",
+      "puuidLinked": "PUUID مرتبط ({clients})"
     },
     "rosterSource": {
       "placeholder": "رابط الإعلان",
@@ -5911,8 +6067,6 @@
       }
     },
     "settings": {
-      "title": "الإعدادات",
-      "subtitle": "الإعدادات العامة للموقع.",
       "save": "حفظ",
       "saving": "جارٍ الحفظ...",
       "saveSuccess": "تم حفظ الإعدادات",
@@ -5927,7 +6081,6 @@
         "title": "بوابة OpenData",
         "description": "مجموعات بيانات عامة (البطولات، الفرق، اللاعبون، المباريات) يمكن تصفحها وتنزيلها بصيغة JSON.",
         "publicPortal": "البوابة العامة",
-        "monitoring": "المراقبة",
         "enabled": "تفعيل البوابة",
         "enabledHint": "عند الإيقاف، تجيب البوابة وواجهتها البرمجية بأن الخدمة غير متاحة.",
         "requireAccount": "الحساب مطلوب",
@@ -5952,9 +6105,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "مراقبة OpenData",
+      "title": "OpenData",
       "subtitle": "استخدام بوابة OpenData وتأثيرها على حمل الموقع.",
-      "backToSettings": "الإعدادات",
       "rangeLabel": "الفترة",
       "range": {
         "1h": "ساعة",
@@ -5965,17 +6117,17 @@
       "verdict": {
         "healthy": "البوابة لا تثقل الموقع",
         "strained": "البوابة أصبحت مرهقة",
-        "overloaded": "تم إبطاء البوابة لحماية الموقع"
+        "overloaded": "أثقلت البوابة على الموقع"
       },
       "verdictHint": {
-        "healthy": "لا ضغط على الحمل، ولا طلبات مرفوضة.",
-        "strained": "راقب الاتجاه: خفّض الحدود أو اطلب حسابًا إذا استمر في الارتفاع.",
-        "overloaded": "رُفضت طلبات أثناء ضغط الحمل على الموقع. فكّر في خفض الحدود أو طلب حساب."
+        "healthy": "لا حمل مرتبط بالبوابة، ولا طلبات مرفوضة.",
+        "strained": "راقب الاتجاه: خفّض الحدود أو اشترط حسابًا إذا استمر في الارتفاع.",
+        "overloaded": "بلغ الموقع حملًا حرجًا أثناء تنفيذ هذه الاستعلامات، أو امتلأت قائمة الانتظار وفاضت. فكّر في خفض الحدود أو اشتراط حساب."
       },
       "reasons": {
         "shed": "رُفض {shed} طلبًا للحفاظ على استجابة الموقع",
-        "critical": "بلغ الموقع مستوى حمل حرجًا",
-        "elevated": "كان الموقع تحت حمل مرتفع {share} من الوقت",
+        "critical": "بلغ الموقع مستوى حمل حرجًا أثناء تنفيذ استعلامات منخفضة الأولوية",
+        "elevated": "كان الموقع تحت الحمل {share} من الوقت أثناء تنفيذ استعلامات منخفضة الأولوية",
         "rateLimited": "بلغت طلبات كثيرة الحد المسموح",
         "slow": "استجابات بطيئة (المئين 95 عند {p95} مللي ثانية)"
       },
@@ -5994,14 +6146,15 @@
         "errors": "الأخطاء",
         "authRequired": "مرفوضة (دون حساب)",
         "rowsServed": "الصفوف المقدمة",
-        "elevatedShare": "الوقت تحت الحمل"
+        "elevatedShare": "الوقت تحت الحمل",
+        "activeShare": "منها مع استعلاماتنا"
       },
       "requestsChart": "الطلبات",
       "requestsChartHint": "المقدمة، والمحدودة، والمرفوضة بسبب حمل الموقع، والأخطاء.",
       "pressureChart": "حمل الموقع",
-      "pressureChartHint": "تأخر حلقة الأحداث (تحذير من {elevated} مللي ثانية، حرج من {critical} مللي ثانية)، استعلامات الموقع المنتظرة لاتصال بقاعدة البيانات، استعلامات OpenData الجارية.",
+      "pressureChartHint": "تأخر حلقة الأحداث المستمر (تحذير بدءًا من {elevated} مللي ثانية، وحرج بدءًا من {critical} مللي ثانية)، واستعلامات الموقع المنتظرة لاتصال بقاعدة البيانات، والاستعلامات منخفضة الأولوية قيد التنفيذ.",
       "instances": "الخوادم",
-      "instancesHint": "آخر عيّنة لكل خادم. تشغّل OpenData عدد {normal} استعلامات في وقت واحد لكل خادم، و{elevated} تحت الحمل، ولا شيء عند الحمل الحرج.",
+      "instancesHint": "آخر عيّنة لكل خادم. تُنفَّذ الاستعلامات منخفضة الأولوية بعدد {normal} في وقت واحد لكل خادم، و{elevated} تحت الحمل، مع تأخير كل منها وتخفيفه.",
       "instancesEmpty": "لا توجد عيّنة حديثة.",
       "columns": {
         "instance": "الخادم",
@@ -6046,7 +6199,7 @@
         "errors": "أخطاء",
         "lag": "التأخر (مللي ثانية)",
         "poolWaiting": "استعلامات منتظرة",
-        "inFlight": "OpenData جارية"
+        "inFlight": "استعلامات منخفضة الأولوية قيد التنفيذ"
       }
     },
     "publicApiKeys": {
@@ -6054,6 +6207,8 @@
       "subtitle": "مفاتيح أنشأها المستخدمون من إعداداتهم. الحد {rate} طلب في الثانية لكل حساب.",
       "searchPlaceholder": "البحث بالاسم أو الوصف أو المستخدم",
       "statusFilter": "الحالة",
+      "statusAll": "الكل",
+      "columnCreated": "تاريخ الإنشاء",
       "status": {
         "active": "نشط",
         "suspended": "معلّق",
@@ -6118,8 +6273,7 @@
       "subtitle": "تغريدات حسابات الفرق، مصنفة بواسطة الذكاء الاصطناعي ليراجع شخص تغييرات التشكيلة.",
       "empty": "لا شيء للمراجعة هنا.",
       "tabs": {
-        "roster": "التشكيلة",
-        "unsure": "للتحقق",
+        "pending": "للمراجعة",
         "done": "تمت مراجعتها"
       },
       "filters": {
@@ -6154,6 +6308,10 @@
         "not_roster": "ليست تشكيلة",
         "unsure": "غير متأكد"
       },
+      "confidence": {
+        "sure": "مؤكد",
+        "unsure": "غير مؤكد"
+      },
       "card": {
         "openTweet": "فتح التغريدة",
         "noText": "بدون نص",
@@ -6174,11 +6332,7 @@
         "allSeen": "لقد راجعت كل التغريدات في هذه الصفحة.",
         "restart": "ابدأ من جديد",
         "showOriginal": "عرض النص الأصلي",
-        "showTranslation": "عرض الترجمة الإنجليزية",
-        "explanation": "الشرح",
-        "explanationPlaceholder": "لماذا لا يتعلق بالتشكيلة؟",
-        "confirm": "تأكيد",
-        "pickTopic": "عن ماذا يتحدث؟"
+        "showTranslation": "عرض الترجمة الإنجليزية"
       },
       "reviewed": {
         "team_edited": "تم تعديل الفريق",
@@ -6189,7 +6343,6 @@
       "error": {
         "notFound": "هذه التغريدة لم تعد موجودة.",
         "invalidState": "لا يمكن تنفيذ هذا الإجراء على هذه التغريدة، ربما تمت مراجعتها بالفعل.",
-        "invalidTopic": "اختر موضوعاً صالحاً.",
         "noteTooLong": "الملاحظة طويلة جداً (1000 حرف كحد أقصى)."
       },
       "accounts": {
@@ -6243,7 +6396,6 @@
         }
       },
       "searchPlaceholder": "ابحث عن تغريدة أو فريق",
-      "searchSubmit": "بحث",
       "statusLabel": "الحالة",
       "columnTeam": "الفريق",
       "columnTweet": "التغريدة",
@@ -6416,6 +6568,134 @@
         "help": "مساعدة"
       },
       "keepHint": "ضع الاسم بين قوسين معقوفين حتى لا يُترجم، مثل {example}. تبقى دائمًا دون ترجمة: {names}."
+    },
+    "coverage": {
+      "title": "التغطية",
+      "subtitle": "تابع بطولات المواقع الأخرى عبر Open Coverage واستورد بياناتها بعد مراجعتها.",
+      "originHint": "يجب أن يوافق مشرف موقع البطولات على GC Stats بهذا العنوان: {origin}",
+      "cancel": "إلغاء",
+      "sites": {
+        "title": "مواقع البطولات",
+        "add": "إضافة موقع",
+        "submit": "إضافة",
+        "empty": "لا توجد مواقع بطولات بعد.",
+        "name": "الاسم",
+        "origin": "العنوان",
+        "originHint": "أصل الموقع دون مسار، مثل https://example.org",
+        "license": "رخصة البيانات",
+        "enabled": "مفعّل",
+        "remove": "إزالة",
+        "removeTitle": "إزالة {name}؟",
+        "removeDescription": "ستُزال البطولات المتابعة والمطابقات الخاصة به. تبقى البيانات المستوردة.",
+        "added": "تمت إضافة الموقع.",
+        "removed": "تمت إزالة الموقع.",
+        "enabledToast": "تم تفعيل الموقع.",
+        "disabledToast": "تم تعطيل الموقع."
+      },
+      "links": {
+        "title": "البطولات المتابعة",
+        "follow": "متابعة بطولة",
+        "submit": "متابعة",
+        "empty": "لا توجد بطولات متابعة بعد.",
+        "noSite": "أضف موقع بطولات وفعّله أولاً.",
+        "tournament": "البطولة",
+        "site": "الموقع",
+        "local": "البطولة في GC Stats",
+        "synced": "آخر قراءة",
+        "state": "الحالة",
+        "url": "عنوان صفحة البطولة",
+        "urlHint": "الصفحة العامة للبطولة في الموقع المختار.",
+        "followed": "تمت متابعة البطولة."
+      },
+      "state": {
+        "pending": "تغييرات للمراجعة",
+        "upToDate": "محدّثة",
+        "revoked": "قطعها الموقع",
+        "error": "فشلت القراءة",
+        "waiting": "قيد الانتظار"
+      },
+      "detail": {
+        "refresh": "إعادة القراءة",
+        "refreshed": "تمت إعادة قراءة البيانات.",
+        "forget": "إيقاف المتابعة",
+        "forgetTitle": "إيقاف متابعة هذه البطولة؟",
+        "forgetDescription": "ستُتجاهل أحداثها من الآن. تبقى البيانات المستوردة.",
+        "forgotten": "لم تعد البطولة متابعة.",
+        "license": "رخصة البيانات: {license}",
+        "lastApplied": "آخر تطبيق: {date}",
+        "never": "لم تُطبّق قط",
+        "noData": "لم تتم قراءة أي شيء من الموقع بعد.",
+        "tournament": "البطولة",
+        "target": "الوجهة",
+        "targetHint": "اختر أين تذهب البيانات. يبقى الاختيار بعد التطبيق الأول.",
+        "tournamentExisting": "بطولة موجودة",
+        "tournamentCreate": "إنشاء بطولة",
+        "chooseTournament": "اختر بطولة",
+        "teams": "الفرق ({count})",
+        "sourceName": "في الموقع",
+        "action": "الإجراء",
+        "local": "في GC Stats",
+        "chooseMode": "اختر",
+        "mode": {
+          "map": "استخدام الموجود",
+          "create": "إنشاء"
+        },
+        "chooseTeam": "اختر فريقاً",
+        "search": "بحث",
+        "noResults": "لا توجد نتائج.",
+        "change": "تغيير",
+        "mapped": "محفوظ",
+        "suggested": "مقترح",
+        "createUnmatched": "إنشاء غير المطابقين",
+        "summary": "تطبيق",
+        "counts": "المراحل: {stages}، المباريات: {matches}، المنتهية: {completed}، الجولات: {games}",
+        "corrections": "تصحيحات المنظم",
+        "removals": "لاعبون لم يعد الموقع يدرجهم",
+        "importBracket": "استيراد مخطط الإقصاء والجدول والنتائج",
+        "importBracketHint": "ألغِ التحديد لاستيراد الفرق وتشكيلاتها في البطولة فقط. البطولة التي أُنشئ مخططها هنا لا يمكنها استقبال مخطط الموقع.",
+        "removeMissing": "إزالة هؤلاء اللاعبين من تشكيلات البطولة",
+        "removeMissingHint": "تتغير تشكيلة هذه البطولة فقط، ولا يتغير سجل تشكيلات الفرق أبداً.",
+        "apply": "تطبيق",
+        "confirmTitle": "تطبيق هذه البيانات؟",
+        "confirmDescription": "تحل بيانات الموقع محل ما استُورد سابقاً، بما في ذلك التعديلات اليدوية على المباريات المستوردة.",
+        "applied": "تم تطبيق البيانات.",
+        "playersHint": "لا يُختار اللاعبون هنا. عند جلب خريطة، يُربط كل لاعب بالملف الذي يحمل معرّف Riot PUUID الخاص به، أو يُنشأ باسمه في الموقع، ثم يُضاف إلى تشكيلة البطولة."
+      },
+      "correction": {
+        "score_error": "خطأ في النتيجة",
+        "ruling": "قرار تحكيمي",
+        "forfeit": "انسحاب",
+        "disqualification": "إقصاء",
+        "games_error": "خطأ في بيانات الجولات",
+        "reset": "أُلغيت النتيجة",
+        "other": "أخرى"
+      },
+      "error": {
+        "notConfigured": "التغطية غير مهيأة: اضبط مفتاح التوقيع وقدّم الموقع عبر https.",
+        "invalidOrigin": "أدخل أصلاً يستخدم https مثل https://example.org",
+        "duplicate": "هذا العنصر مستخدم بالفعل.",
+        "unreachable": "تعذر الوصول إلى الموقع أو أن رده غير صالح.",
+        "notASite": "هذا العنوان لا يصف موقع بطولات.",
+        "notFound": "غير موجود.",
+        "siteDisabled": "هذا الموقع معطل.",
+        "platform_not_approved": "لم يوافق الموقع على GC Stats بعد.",
+        "link_revoked": "قطع الموقع هذا الرابط.",
+        "tournament_not_found": "لا يملك الموقع بطولة عامة على هذا العنوان.",
+        "link_not_found": "لم يعد الموقع يعرف هذا الرابط.",
+        "invalid_signature": "رفض الموقع التوقيع.",
+        "rate_limited": "طلبات كثيرة إلى الموقع، حاول لاحقاً.",
+        "maintenance": "الموقع تحت الصيانة، حاول لاحقاً.",
+        "wrongGame": "يمكن متابعة بطولات VALORANT فقط.",
+        "failed": "فشل الطلب.",
+        "required": "هذا الحقل مطلوب.",
+        "invalid": "هذه القيمة غير صالحة.",
+        "tooLong": "هذه القيمة طويلة جداً.",
+        "forbidden": "ليست لديك صلاحية إنشاء هذا.",
+        "revoked": "هذا الرابط مقطوع.",
+        "outdated": "تغيرت البيانات منذ تحميل الصفحة. أعد تحميلها وتحقق مجدداً.",
+        "tournamentHasBracket": "لهذه البطولة مخطط أُنشئ في GC Stats. ألغِ استيراد المخطط أو اختر بطولة أخرى.",
+        "invalidBracket": "مخطط الإقصاء الذي أرسله الموقع غير متسق."
+      }
     }
   },
   "dashboard": {
@@ -6448,10 +6728,12 @@
       "allAuthors": "كل الكتّاب",
       "authorAdminSpace": "الكتّاب",
       "logs": "السجلات",
-      "veto": "حظر الخرائط",
       "webhooks": "Webhooks",
       "discordSpace": "بوت Discord",
-      "discordServers": "خوادمي"
+      "discordServers": "خوادمي",
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "بوت Twitch",
+      "twitchChannel": "قناتي"
     },
     "switcher": {
       "selectOrganization": "اختر منظمة",
@@ -6459,7 +6741,8 @@
       "apiKeySpace": "مساحة مفاتيح API",
       "adminAccess": "الإدارة",
       "authorAdminSpace": "الكتّاب",
-      "discordSpace": "بوت Discord"
+      "discordSpace": "بوت Discord",
+      "twitchSpace": "بوت Twitch"
     },
     "picker": {
       "title": "منظماتك",
@@ -6473,7 +6756,8 @@
       "noResults": "لم يتم العثور على منظمات.",
       "adminBadge": "مسؤول",
       "authorAdminSpace": "الكتّاب",
-      "discordSpace": "بوت Discord"
+      "discordSpace": "بوت Discord",
+      "twitchSpace": "بوت Twitch"
     },
     "authors": {
       "title": "الكتّاب",
@@ -6563,7 +6847,13 @@
       "removeButton": "سحب",
       "removeConfirm": "هل تريد سحب وصول {name} إلى لوحة تحكم هذه المنظمة؟",
       "removeSuccess": "تم سحب الوصول.",
-      "saveSuccess": "تم تحديث الدور."
+      "saveSuccess": "تم تحديث الدور.",
+      "hint": "الحسابات التي يمكنها فتح لوحة تحكم هذه المنظمة وأدوارها.",
+      "searchPlaceholder": "ابحث عن حساب",
+      "editButton": "تعديل",
+      "editTitle": "تعديل صلاحيات {name}",
+      "editDescription": "غيّر الأدوار التي يملكها هذا الحساب في لوحة التحكم.",
+      "addDescription": "اختر حسابًا والأدوار التي سيملكها في لوحة تحكم هذه المنظمة."
     },
     "members": {
       "title": "الأعضاء",
@@ -6650,6 +6940,15 @@
       "discordIdHint": "معرّف مستخدم Discord (وضع المطور، نقر بزر الماوس الأيمن على الملف الشخصي، نسخ معرّف المستخدم) أو رابط دعوة خادم."
     },
     "credits": {
+      "editButton": "تعديل",
+      "editTitle": "تعديل اعتماد {handle}",
+      "editDescription": "غيّر الدور أو اللقب المعروض.",
+      "columnTarget": "معتمد في",
+      "searchPlaceholder": "ابحث عن اعتماد…",
+      "filterAllTournaments": "كل البطولات",
+      "filterAllPeople": "كل الأشخاص",
+      "filterAllRoles": "كل الأدوار",
+      "noMatch": "لا يوجد اعتماد يطابق عوامل التصفية هذه.",
       "title": "اعتمادات الإنتاج",
       "hint": "من علّق على بطولة أو مباراة أو أنتجها أو نظّمها لصالح هذه المنظمة. يظهر على صفحة البطولة أو المباراة المعنية.",
       "readOnlyHint": "ليست لديك صلاحية إدارة اعتمادات الإنتاج لهذه المنظمة.",
@@ -6666,7 +6965,6 @@
       "titleOverrideLabel": "اللقب المعروض",
       "titleOverridePlaceholder": "مثل محلل ضيف",
       "addSubmit": "إضافة ({count})",
-      "addSubmitting": "جارٍ الإضافة…",
       "addSuccess": "{created, plural, =0 {لم تتم إضافة أي إشارة.} one {تمت إضافة إشارة واحدة.} two {تمت إضافة إشارتين.} few {تمت إضافة # إشارات.} many {تمت إضافة # إشارة.} other {تمت إضافة # إشارة.}}",
       "save": "حفظ",
       "saving": "جارٍ الحفظ…",
@@ -6777,30 +7075,17 @@
       "deleteError": "تعذّر حذف هذه القناة.",
       "unlinkError": "تعذّر إلغاء ربط هذه المباراة.",
       "linksTitle": "المباريات المرتبطة",
-      "linksHint": "اربط قناة بالمباراة التي بثّتها، ويظهر ذلك على صفحة المباراة.",
       "channelLabel": "القناة",
       "channelPlaceholder": "اختر قناة…",
       "tournamentLabel": "البطولة",
-      "tournamentPlaceholder": "اختر…",
-      "tournamentSearchPlaceholder": "ابحث عن بطولة…",
-      "tournamentNoResults": "لا نتائج.",
-      "clear": "مسح",
       "matchLabel": "المباراة",
-      "matchPlaceholder": "لا توجد مباريات لهذه البطولة.",
-      "matchSearchPlaceholder": "فلترة المباريات…",
-      "matchSelectedCount": "{count, plural, =0 {لم تُحدد أي مباراة} zero {لم تُحدد أي مباراة} one {مباراة واحدة محددة} two {مباراتان محددتان} few {# مباريات محددة} many {# مباراة محددة} other {# مباراة محددة}}",
-      "matchSelectAll": "تحديد الكل",
-      "matchClearSelection": "مسح",
-      "matchLoading": "جارٍ التحميل…",
       "linkSubmit": "ربط",
       "linkManySuccess": "{linked, plural, =0 {لم تُربط أي مباراة جديدة} zero {لم تُربط أي مباراة جديدة} one {تم ربط مباراة واحدة} two {تم ربط مباراتين} few {تم ربط # مباريات} many {تم ربط # مباراة} other {تم ربط # مباراة}}{alreadyLinked, plural, =0 {} other { (مرتبطة مسبقًا: {alreadyLinked})}}.",
       "linkEmpty": "لا توجد مباراة مرتبطة بعد.",
       "linkFilterEmpty": "لا توجد مباراة قادمة مرتبطة.",
       "filterUpcoming": "القادمة",
       "filterAll": "الكل",
-      "previous": "السابق",
       "next": "التالي",
-      "pageOf": "الصفحة {page} من {total}",
       "unlinkButton": "إلغاء الربط",
       "unlinkConfirm": "هل تريد إلغاء ربط هذه القناة بهذه المباراة؟",
       "unlinkSuccess": "تم إلغاء ربط المباراة.",
@@ -6816,15 +7101,30 @@
         "matchNotInTournament": "هذه المباراة لا تنتمي إلى البطولة المحددة.",
         "alreadyLinked": "هذه القناة مرتبطة بالفعل بهذه المباراة.",
         "invalidType": "نوع غير صالح.",
-        "matchNotInTeams": "هذه المباراة لا تشمل أي فريق من مؤسستك."
+        "matchNotInTeams": "هذه المباراة لا تشمل أي فريق من مؤسستك.",
+        "matchesRequired": "اختر مباراة واحدة على الأقل."
       },
-      "teamScopeHint": "مؤسستك تدير {teams}: يمكنك ربط بثوثك بمباريات هذا الفريق فقط."
+      "teamScopeHint": "مؤسستك تدير {teams}: يمكنك ربط بثوثك بمباريات هذا الفريق فقط.",
+      "editTitle": "تعديل {name}",
+      "editButton": "تعديل",
+      "statusLabel": "الصفة",
+      "statusActive": "سارية",
+      "statusInactive": "غير نشط",
+      "channelSearchPlaceholder": "ابحث عن قناة…",
+      "linkSearchPlaceholder": "ابحث عن مباراة مرتبطة…",
+      "linkSubmitCount": "ربط ({count})",
+      "matchesLabel": "المباريات",
+      "dateLabel": "التاريخ"
     },
     "vods": {
       "title": "التسجيلات",
       "subtitle": "تسجيلات الفيديو المرتبطة بمباريات هذه المنظمة، وتظهر على صفحة المباراة.",
       "readOnlyHint": "ليست لديك صلاحية إدارة تسجيلات هذه المنظمة.",
       "empty": "لا توجد تسجيلات.",
+      "editTitle": "تعديل الفيديو المسجل",
+      "editButton": "تعديل",
+      "searchPlaceholder": "ابحث عن فيديو مسجل…",
+      "dateLabel": "التاريخ",
       "addTitle": "إضافة تسجيل",
       "tournamentLabel": "البطولة",
       "tournamentPlaceholder": "اختر…",
@@ -6883,7 +7183,6 @@
       "title": "مفاتيح API",
       "subtitle": "مفاتيح API الصادرة لهذه المنظمة.",
       "readOnlyHint": "ليست لديك صلاحية إدارة مفاتيح API لهذه المنظمة.",
-      "heading": "مفاتيح API",
       "columnClientName": "العميل",
       "columnKey": "المفتاح",
       "columnRateLimit": "حد الطلبات",
@@ -6893,6 +7192,7 @@
       "statusActive": "نشط",
       "statusInactive": "غير نشط",
       "empty": "لا توجد مفاتيح API.",
+      "searchPlaceholder": "ابحث عن المفاتيح",
       "overviewActiveKeys": "المفاتيح النشطة",
       "overviewRequests": "الطلبات هذا الشهر",
       "overviewAvgResponse": "متوسط زمن الاستجابة",
@@ -6974,7 +7274,6 @@
       "roleDeleted": "تم حذف الدور.",
       "memberRoleLinksTitle": "المنح التلقائي حسب دور العضو",
       "memberRoleLinksHint": "عندما يحصل شخص لديه حساب مرتبط على أحد أدوار التشكيلة هذه، يُمنح تلقائيًا دور لوحة التحكم المقابل. لا يؤثر ذلك في من لديه وصول إلى لوحة التحكم هنا بالفعل.",
-      "memberRoleLinkNone": "(غير مرتبط)",
       "memberRoleLinkSaved": "تم تحديث الربط.",
       "error": {
         "required": "هذا الحقل مطلوب.",
@@ -6983,7 +7282,11 @@
         "roleNameTaken": "يوجد دور بهذا الاسم في هذه المنظمة بالفعل.",
         "notFound": "الدور غير موجود.",
         "roleInUse": "لا يزال هذا الدور مُسندًا إلى حساب واحد على الأقل، أزله من هناك أولًا."
-      }
+      },
+      "permissionsTitle": "الصلاحيات",
+      "memberRoleLinksEmpty": "لا يوجد دور تشكيلة مرتبط.",
+      "memberRoleLinkRemove": "إلغاء ربط دور التشكيلة هذا",
+      "memberRoleLinkAdd": "إضافة دور تشكيلة"
     },
     "news": {
       "title": "الأخبار",
@@ -7136,7 +7439,18 @@
           "linkCancel": "إلغاء",
           "image": "إدراج صورة",
           "imageDisabled": "احفظ المسودة أولًا لإدراج الصور",
-          "code": "كتلة شيفرة"
+          "code": "كتلة شيفرة",
+          "toolbar": "التنسيق",
+          "rule": "فاصل",
+          "unlink": "إزالة الرابط",
+          "undo": "تراجع",
+          "redo": "إعادة",
+          "textStyle": "نمط النص",
+          "paragraph": "نص عادي",
+          "h1": "العنوان 1",
+          "h4": "العنوان 4",
+          "textSize": "حجم النص",
+          "defaultSize": "افتراضي"
         },
         "error": {
           "required": "هذا الحقل مطلوب.",
@@ -7200,12 +7514,10 @@
       "title": "سجلات المنظمة",
       "subtitle": "كل تغيير تم باسم هذه المنظمة.",
       "searchPlaceholder": "الوصف...",
-      "searchSubmit": "بحث",
       "subjectLabel": "الموضوع",
       "subjectAny": "كل المواضيع",
       "eventLabel": "الحدث",
       "eventAny": "كل الأحداث",
-      "loading": "جارٍ التحميل",
       "event": {
         "created": "إنشاء",
         "updated": "تحديث",
@@ -7233,15 +7545,7 @@
       "columnCreatedAt": "التاريخ",
       "empty": "لا يوجد نشاط مسجل.",
       "systemCauser": "النظام",
-      "total": "{count, plural, one {# إدخال} other {# إدخالات}}",
-      "previous": "الصفحة السابقة",
       "next": "الصفحة التالية"
-    },
-    "veto": {
-      "title": "حظر الخرائط",
-      "subtitle": "أعدّ الحظر المباشر للبطولات التي تنظمها مؤسستك.",
-      "readOnlyHint": "ليست لديك صلاحية إدارة حظر الخرائط.",
-      "noTournaments": "لا توجد بطولة في مؤسستك مفعّل فيها حظر الخرائط. يقوم مشرف GC Stats بتفعيله لك."
     },
     "webhooks": {
       "title": "Webhooks",
@@ -7835,6 +8139,250 @@
           "sendFailed": "تعذر إرسال الاختبار، تحقق من أن البوت يستطيع الكتابة في هذه القناة."
         }
       }
+    },
+    "targetPicker": {
+      "breadcrumb": "البطولات والمباريات",
+      "levelTournaments": "البطولات",
+      "level": {
+        "tournament": "البطولة",
+        "match": "المباراة"
+      },
+      "tournamentSearchPlaceholder": "ابحث عن بطولة…",
+      "matchSearchPlaceholder": "ابحث عن مباراة…",
+      "tournamentEmpty": "لم يتم العثور على بطولات.",
+      "matchEmpty": "لا توجد مباريات في هذه البطولة.",
+      "loading": "جارٍ التحميل…",
+      "selectAll": "تحديد الكل",
+      "deselectAll": "إلغاء تحديد الكل",
+      "clearSelection": "مسح الكل",
+      "selectedInside": "{count} بداخله",
+      "openLevel": "فتح {name}",
+      "openMatches": "المباريات",
+      "goBack": "رجوع",
+      "summaryTitle": "التحديد ({count})",
+      "summaryEmpty": "لم يتم تحديد أي شيء بعد.",
+      "removeTarget": "إزالة {name}"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "من يمكنه طرح الأسئلة باسم منظمتك، وكم عددها.",
+      "quotaUsed": "الأسئلة المشمولة المستخدمة هذا الشهر",
+      "keyUsed": "الأسئلة على مفاتيحكم هذا الشهر",
+      "linkedKeys": "المفاتيح المرتبطة",
+      "keysTitle": "مفاتيح المنظمة",
+      "keysHint": "يمكن للأعضاء المصرح لهم اختيارها لأسئلتهم. يُخزَّن كل مفتاح مشفرًا ولا يُعرض مجددًا.",
+      "usageTitle": "الاستخدام هذا الشهر",
+      "usageEmpty": "لم يُطرح أي سؤال هذا الشهر.",
+      "usageRow": "{platform} مشمولة، {orgKey} على مفاتيحكم",
+      "rulesTitle": "الوصول والحصص",
+      "rulesHint": "تنطبق القاعدة الافتراضية على كل الأعضاء. تحل قواعد أدوارهم محلها، وتحل قاعدة العضو محل الاثنين. عند تعدد الأدوار تُطبق الأكثر سخاء. للمالكين وصول دائم.",
+      "rulesEmpty": "لا توجد قواعد بعد، الوصول للمالكين فقط.",
+      "addTitle": "إضافة قاعدة",
+      "editTitle": "تعديل قاعدة {name}",
+      "save": "حفظ",
+      "saved": "تم حفظ القاعدة.",
+      "cancel": "إلغاء",
+      "edit": "تعديل",
+      "remove": "إزالة",
+      "removed": "تمت إزالة القاعدة.",
+      "removeTitle": "إزالة هذه القاعدة؟",
+      "removeText": "سيفقد {name} ما تسمح به هذه القاعدة.",
+      "columnTarget": "من",
+      "targetType": "تنطبق على",
+      "targetDefault": "الافتراضي (كل الأعضاء)",
+      "targetRole": "دور",
+      "targetUser": "عضو",
+      "userPlaceholder": "اختر عضوا",
+      "userSearch": "ابحث عن عضو",
+      "userNoResults": "لم يُعثر على عضو",
+      "limits": "الحدود",
+      "limitsHint": "يجب احترام كل الحدود. بدون حدود تُطبق حصة المنظمة فقط. النسبة المئوية جزء من الأسئلة المشمولة شهريا.",
+      "unlimited": "بلا حد",
+      "value": "القيمة",
+      "unit": "الوحدة",
+      "period": "الفترة",
+      "addLimit": "إضافة حد",
+      "removeLimit": "إزالة هذا الحد",
+      "units": {
+        "requests": "أسئلة",
+        "percent": "% من الحصة"
+      },
+      "periods": {
+        "day": "يوميا",
+        "week": "أسبوعيا",
+        "month": "شهريا",
+        "year": "سنويا"
+      },
+      "summary": {
+        "requests": "{value} سؤال، {period}",
+        "percent": "{value}% من الحصة، {period}"
+      },
+      "errors": {
+        "required": "اختر دورا أو عضوا.",
+        "notMember": "لا يملك هذا الحساب وصولا إلى المنظمة.",
+        "role": "هذا الدور غير موجود في المنظمة.",
+        "duplicate": "توجد قاعدة بالفعل لهذا الاختيار.",
+        "notFound": "لم تعد هذه القاعدة موجودة.",
+        "notEnabled": "Data Explorer غير متاح لمنظمتك.",
+        "failed": "تعذر حفظ القاعدة."
+      },
+      "limitErrors": {
+        "invalid": "هذا الحد غير صالح.",
+        "value": "أدخل عددا صحيحا لا يقل عن 1.",
+        "percent": "لا يمكن أن تتجاوز النسبة 100.",
+        "percentPeriod": "تُطبق النسبة شهريا فقط.",
+        "duplicate": "هذا الحد محدد بالفعل لهذه الفترة.",
+        "tooMany": "عدد الحدود كبير جدا."
+      },
+      "blocks": {
+        "label": "منع عضو من استخدام هذا المفتاح",
+        "forbid": "منع",
+        "empty": "يمكن لجميع الأعضاء المصرح لهم استخدامه.",
+        "allow": "السماح لـ {name} مجددًا",
+        "forbidden": "تم منع العضو من هذا المفتاح.",
+        "allowed": "تم السماح للعضو مجددًا.",
+        "errors": {
+          "required": "اختر عضوًا.",
+          "notMember": "هذا الحساب لا يملك صلاحية الوصول إلى المؤسسة.",
+          "duplicate": "هذا العضو ممنوع بالفعل من هذا المفتاح.",
+          "notFound": "هذا المفتاح أو هذا المنع لم يعد موجودًا.",
+          "notEnabled": "مستكشف البيانات غير متاح لمؤسستك.",
+          "failed": "تعذر حفظ التغيير."
+        }
+      }
+    },
+    "twitch": {
+      "title": "بوت Twitch",
+      "subtitle": "اضبط أوامر بوت GC Stats في دردشتك.",
+      "save": "حفظ",
+      "saved": "تم الحفظ.",
+      "cancel": "إلغاء",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "add": {
+        "title": "أضف البوت إلى قناتك",
+        "body": "سيطلب منك Twitch السماح لبوت GC Stats بالقراءة والكتابة في دردشتك.",
+        "button": "الإضافة عبر Twitch"
+      },
+      "outcome": {
+        "added": "انضم البوت إلى دردشتك.",
+        "botAuthorized": "تم تفويض حساب البوت.",
+        "denied": "تم رفض التفويض، ولم تتم إضافة البوت.",
+        "failed": "فشل الاتصال بـ Twitch. حاول مجددًا.",
+        "wrongAccount": "سجّل الدخول إلى Twitch بالحساب المطلوب ثم حاول مجددًا.",
+        "subscribeFailed": "تم حفظ قناتك لكن البوت لم يتمكن من الانضمام إلى الدردشة. أعد ربطه بعد لحظات.",
+        "unavailable": "بوت Twitch غير متاح بعد."
+      },
+      "status": {
+        "active": "نشط",
+        "paused": "متوقف مؤقتًا",
+        "notListening": "غير متصل بالدردشة",
+        "revoked": "أُلغي الوصول على Twitch",
+        "modHint": "نصيحة: اجعل البوت مشرفًا في قناتك حتى لا تبطئه قيود الدردشة.",
+        "reconnect": "إعادة الربط",
+        "remove": "إزالة البوت",
+        "removeTitle": "إزالة البوت؟",
+        "removeDescription": "سيغادر البوت دردشتك. ستُحذف إعداداتك وأوامرك المخصصة.",
+        "removed": "تمت إزالة البوت.",
+        "pending": "في انتظار تأكيد Twitch"
+      },
+      "settings": {
+        "title": "الإعدادات",
+        "enabled": "البوت يرد في الدردشة",
+        "game": "اللعبة",
+        "team": "الفريق",
+        "teamHint": "اتركه فارغًا لاستخدام الفريق صاحب قناتك على Twitch، أو فريق اللاعب المرتبط بحسابك.",
+        "teamPlaceholder": "اكتشاف تلقائي",
+        "teamSearch": "ابحث عن فريق",
+        "teamNoResults": "لم يتم العثور على أي فريق.",
+        "prefix": "البادئة",
+        "prefixHint": "حتى 3 أحرف قبل اسم الأمر، بدون مسافات. لا يمكن أن تبدأ بـ / أو بنقطة.",
+        "cooldown": "فترة الانتظار (بالثواني)",
+        "cooldownHint": "أقل مدة بين ردّين على الأمر نفسه، من 0 إلى 300.",
+        "language": "لغة البوت",
+        "timezone": "المنطقة الزمنية",
+        "teamClear": "إزالة الفريق",
+        "detected": "الفريق المكتشف: {team}",
+        "notDetected": "لم يتم العثور على فريق من حساباتك. اختر فريقًا من القائمة.",
+        "teamUnavailable": "فريق غير متاح"
+      },
+      "command": {
+        "title": "الأوامر",
+        "dialogDescription": "اترك النص فارغًا للإبقاء على النص الافتراضي.",
+        "team": {
+          "title": "تشكيلة الفريق"
+        },
+        "match": {
+          "title": "المباريات المباشرة والقادمة"
+        },
+        "results": {
+          "title": "أحدث النتائج"
+        },
+        "enabled": "الأمر مفعّل",
+        "disabled": "معطّل",
+        "name": "اسم الأمر",
+        "count": "عدد المباريات",
+        "includeStaff": "تضمين الطاقم",
+        "preview": "معاينة",
+        "text": {
+          "message": "الرسالة",
+          "item": "كل عنصر",
+          "liveItem": "المباراة المباشرة",
+          "empty": "عندما لا يوجد ما يُعرض"
+        }
+      },
+      "custom": {
+        "title": "الأوامر المخصصة",
+        "add": "إضافة أمر",
+        "addTitle": "أمر جديد",
+        "editTitle": "تعديل الأمر",
+        "response": "الرد",
+        "empty": "لا توجد أوامر مخصصة بعد.",
+        "deleteTitle": "حذف هذا الأمر؟",
+        "deleteDescription": "سيتوقف البوت عن الرد عليه.",
+        "deleted": "تم حذف الأمر."
+      },
+      "error": {
+        "validation": "تحقق من الحقول المحددة.",
+        "notFound": "هذا العنصر لم يعد موجودًا. أعد تحميل الصفحة.",
+        "rateLimited": "طلبات كثيرة جدًا. انتظر لحظة.",
+        "limit": "القناة محدودة بـ {max} من الأوامر المخصصة.",
+        "unavailable": "تعذر إزالة البوت من Twitch. حاول مرة أخرى بعد قليل.",
+        "network": "فشل الطلب. حاول مجددًا."
+      },
+      "fieldError": {
+        "required": "هذا الحقل مطلوب.",
+        "tooLong": "هذا النص طويل جدًا.",
+        "invalid": "قيمة غير صالحة.",
+        "taken": "هناك أمر آخر يستخدم هذا الاسم.",
+        "range": "القيمة خارج النطاق.",
+        "unknownVariable": "متغير غير معروف: {variable}"
+      },
+      "variables": {
+        "insert": "إدراج متغير",
+        "hint": "انقر على متغير لإدراجه في النص عند موضع المؤشر.",
+        "general": "عام",
+        "nextmatch": "المباريات القادمة",
+        "lastmatch": "المباريات الأخيرة",
+        "name": {
+          "user": "المشاهد",
+          "channel": "القناة",
+          "team": "الفريق",
+          "list": "قائمة العناصر",
+          "player": "اللاعب",
+          "role": "الدور",
+          "opponent": "الخصم",
+          "opponenttag": "وسم الخصم",
+          "date": "التاريخ",
+          "event": "الحدث",
+          "stage": "المرحلة",
+          "format": "الصيغة",
+          "score": "النتيجة",
+          "result": "الحصيلة",
+          "shortresult": "الحصيلة المختصرة"
+        },
+        "tooLong": "النص أطول من أن يُدرج فيه هذا المتغير."
+      }
     }
   },
   "globalSearch": {
@@ -7880,13 +8428,32 @@
     "filterAllCategories": "كل الفئات",
     "filterAllYears": "كل السنوات",
     "sortLabel": "الترتيب حسب",
-    "sortDate": "التاريخ",
     "sortName": "الاسم",
     "live": "مباشر",
     "noResults": "لا توجد بطولة تطابق هذه الفلاتر.",
     "previous": "السابق",
     "next": "التالي",
-    "pageOf": "الصفحة {page} من {total}"
+    "pageOf": "الصفحة {page} من {total}",
+    "filterStatusLabel": "الحالة",
+    "filterAllStatuses": "كل الحالات",
+    "statusLive": "مباشر",
+    "statusUpcoming": "قادم",
+    "statusFinished": "انتهى",
+    "filterCategorySearch": "ابحث عن فئة",
+    "filterCategoryNoResult": "لم يتم العثور على فئة",
+    "sortOption": {
+      "newest": "الأحدث أولاً",
+      "oldest": "الأقدم أولاً",
+      "nameAsc": "الاسم من A إلى Z",
+      "nameDesc": "الاسم من Z إلى A"
+    },
+    "resetFilters": "إعادة ضبط الفلاتر",
+    "removeFilter": "إزالة الفلتر {name}",
+    "sectionLive": "مباشر الآن",
+    "sectionUpcoming": "القادمة",
+    "sectionFinished": "المنتهية",
+    "seeAllUpcoming": "عرض كل القادمة",
+    "teamsCount": "{count, plural, one {# فريق} two {# فريقان} few {# فرق} many {# فريقًا} other {# فريق}}"
   },
   "newsPage": {
     "title": "الأخبار",
@@ -7926,13 +8493,21 @@
     "filterDateFrom": "تاريخ البدء",
     "filterDateTo": "تاريخ الانتهاء",
     "sortLabel": "الترتيب حسب",
-    "sortDate": "التاريخ",
-    "sortTournament": "البطولة",
     "noResults": "لا توجد مباراة تطابق هذه الفلاتر.",
     "fallbackNotice": "لا توجد مباراة تطابق هذه الفلاتر، نعرض أحدث المباريات بدلًا من ذلك.",
     "previous": "السابق",
     "next": "التالي",
-    "pageOf": "الصفحة {page} من {total}"
+    "pageOf": "الصفحة {page} من {total}",
+    "filterCategorySearch": "ابحث عن فئة",
+    "filterCategoryNoResult": "لم يتم العثور على فئة",
+    "resetFilters": "إعادة ضبط الفلاتر",
+    "removeFilter": "إزالة الفلتر {name}",
+    "sortOption": {
+      "newest": "الأحدث أولاً",
+      "oldest": "الأقدم أولاً",
+      "tournamentAsc": "البطولة من A إلى Z",
+      "tournamentDesc": "البطولة من Z إلى A"
+    }
   },
   "helpAddTournament": {
     "title": "إضافة بطولة",
@@ -8005,7 +8580,8 @@
         "2": "هم"
       },
       "reason": "لماذا تقترح هذا التغيير؟",
-      "liquipediaSourced": "مأخوذ من Liquipedia"
+      "liquipediaSourced": "مأخوذ من Liquipedia",
+      "birthDate": "تاريخ الميلاد"
     },
     "addTag": "إضافة",
     "countryPlaceholder": "ابحث عن بلد…",
@@ -8169,12 +8745,30 @@
       "userLinkOtherPerson": "حسابك مرتبط بالفعل بلاعب آخر. إذا كان الملفان لنفس الشخص، اطلب من الفريق دمجهما.",
       "sourceTooLong": "هذا الرابط طويل جداً (الحد الأقصى 500 حرف).",
       "invalidSource": "هذا الخيار غير متاح هنا.",
-      "leftSourceRequiresLeft": "يتطلب مصدر المغادرة تعليم العضو كمغادر."
+      "leftSourceRequiresLeft": "يتطلب مصدر المغادرة تعليم العضو كمغادر.",
+      "birthDateFuture": "لا يمكن أن يكون تاريخ الميلاد في المستقبل.",
+      "birthDateTooOld": "لا يمكن أن يكون تاريخ الميلاد قبل عام 1900.",
+      "invalidDate": "تاريخ غير صالح."
     },
     "discordIdHint": "معرّف مستخدم Discord (وضع المطور، نقر بزر الماوس الأيمن على الملف الشخصي، نسخ معرّف المستخدم) أو رابط دعوة خادم.",
     "useLinkedDiscord": "استخدام حساب Discord المرتبط بي"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "اللاعبات",
+      "coaching": "الطاقم التدريبي",
+      "management": "الإدارة"
+    },
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "احتياطية",
+      "stand_in": "Stand in",
+      "coach": "مدرب",
+      "assistant coach": "مدرب مساعد",
+      "performance coach": "مدرب الأداء",
+      "analyst": "محلل",
+      "manager": "مدير"
+    },
     "tabOverview": "نظرة عامة",
     "statusLive": "مباشر",
     "noStages": "لم تُعدّ أي مرحلة لهذه البطولة بعد.",
@@ -8631,7 +9225,13 @@
     "copyError": "تعذر نسخ الصورة. نزّلها بدلاً من ذلك.",
     "exporting": "جارٍ الإنشاء",
     "exportError": "تعذر إنشاء الصورة. حاول مرة أخرى.",
-    "descriptionGames": "صورة PNG بعرض {width} بكسل، جاهزة للمشاركة. اختر كل المباريات أو مباراة واحدة."
+    "descriptionGames": "صورة PNG بعرض {width} بكسل، جاهزة للمشاركة. اختر كل المباريات أو مباراة واحدة.",
+    "design": "التصميم",
+    "designClassic": "كلاسيكي",
+    "designBigPicture": "Big picture",
+    "win": "فوز",
+    "loss": "خسارة",
+    "firstKills": "القتلات الأولى"
   },
   "share": {
     "button": "مشاركة",
@@ -8645,6 +9245,7 @@
     "calendarCopied": "تم نسخ الرابط"
   },
   "calendar": {
+    "allGames": "كل الألعاب",
     "monthView": "الشهر",
     "weekView": "الأسبوع",
     "previousMonth": "الشهر السابق",
@@ -8691,69 +9292,6 @@
     "points": "تأهل عبر نقاط {label}",
     "pointsUnknown": "تأهل عبر النقاط",
     "iconLabel": "مصدر التأهل"
-  },
-  "veto": {
-    "title": "حظر الخرائط",
-    "invalidLinkTitle": "رابط حظر غير صالح",
-    "invalidLinkHint": "هذا الرابط غير صالح أو أن الحظر غير مفعّل لهذه البطولة. اطلب رابطًا جديدًا من المنظمين.",
-    "noMatch": "لا توجد مباراة للحظر حاليًا. تتحدث هذه الصفحة تلقائيًا عندما تصبح مباراتك التالية جاهزة.",
-    "you": "أنت",
-    "opponent": "الخصم",
-    "ready": "جاهز",
-    "bestOf": "BO{count}",
-    "poolError": "مجموعة خرائط هذه المباراة غير مكتملة بعد. اطلب من المنظمين تحديدها.",
-    "waitingTitle": "هل أنتم جاهزون للحظر؟",
-    "waitingHint": "يبدأ الحظر عندما يكون الفريقان جاهزين.",
-    "readyButton": "نحن جاهزون",
-    "cancelReady": "لسنا جاهزين بعد",
-    "chooseFirstTitle": "من يبدأ الحظر؟",
-    "chooseFirstHint": "أنت تختار أي فريق يحظر أولًا.",
-    "weStart": "نحن نبدأ",
-    "opponentStarts": "{team} يبدأ",
-    "waitingChoice": "{team} يختار من يبدأ الحظر.",
-    "yourTurn": {
-      "ban": "دورك: احظر خريطة",
-      "pick": "دورك: اختر خريطة",
-      "side": "دورك: اختر جانبك"
-    },
-    "stepWaiting": {
-      "ban": "الخصم يختار خريطة للحظر.",
-      "pick": "الخصم يختار خريطة للعب.",
-      "side": "الخصم يختار جانبًا."
-    },
-    "theirTurn": "الدور على {team}",
-    "attack": "هجوم",
-    "defense": "دفاع",
-    "toBeDecided": "سيُحدد لاحقًا",
-    "stepLabel": {
-      "ban": "حظر",
-      "pick": "اختيار",
-      "side": "جانب",
-      "decider": "الحاسمة"
-    },
-    "vetoDone": "انتهى الحظر. بالتوفيق في مباراتكم!",
-    "gameFinishedHint": "عند انتهاء مباراتكم، اضغط هذا الزر لإشعار فريق GC Stats. هذا لا يُشعر منظم البطولة.",
-    "gameFinishedButton": "المباراة انتهت",
-    "staffNotified": "تم إشعار فريق GC Stats (وليس منظم البطولة).",
-    "previousMatch": "المباراة السابقة",
-    "nextMatch": "المباراة التالية",
-    "error": {
-      "unknown": "حدث خطأ ما، حاول مرة أخرى.",
-      "network": "مشكلة في الاتصال، حاول مرة أخرى.",
-      "notFound": "هذه المباراة غير متاحة.",
-      "notAllowed": "أنت لست جزءًا من هذه المباراة.",
-      "wrongPhase": "هذا الإجراء غير متاح الآن.",
-      "notYourTurn": "ليس دورك.",
-      "wrongStep": "هذا ليس الإجراء المتوقع.",
-      "mapUnavailable": "هذه الخريطة غير متاحة.",
-      "invalidSide": "جانب غير صالح.",
-      "noStep": "انتهى الحظر بالفعل.",
-      "poolInvalid": "مجموعة خرائط هذه المباراة غير مكتملة.",
-      "alreadyNotified": "تم إشعار الفريق بالفعل.",
-      "matchCompleted": "هذه المباراة انتهت بالفعل.",
-      "rateLimited": "طلبات كثيرة جدًا، تمهّل.",
-      "invalidRequest": "طلب غير صالح."
-    }
   },
   "game": {
     "switcherLabel": "اللعبة",
@@ -8872,6 +9410,30 @@
       "map_players": {
         "name": "لوحات النتائج",
         "description": "كل سطر لاعب في كل خريطة منتهية: العميل والقتلات والوفيات والمساعدات وACS وADR وKAST والقتلات الأولى والكلتش والقتلات المتعددة."
+      },
+      "games": {
+        "name": "الجولات",
+        "description": "كل جولات كل سلسلة: الجانبان، عمليات القتل، الأهداف، الذهب، المدة والفائز."
+      },
+      "game_players": {
+        "name": "لوحات النتائج",
+        "description": "كل سطر لاعب في كل جولة منتهية: البطل، الدور، القتل، الموت، المساعدات، CS، الذهب، الضرر والرؤية."
+      },
+      "roster_entries": {
+        "name": "التشكيلات",
+        "description": "كل سجلات التشكيلات: اللاعب، الفريق، الدور، تاريخ البداية والنهاية."
+      },
+      "organizations": {
+        "name": "المنظمات",
+        "description": "كل المنظمات مع أنشطتها وبلدها والبطولات التي نظمتها ونبذتها وحساباتها."
+      },
+      "point_types": {
+        "name": "أنواع النقاط",
+        "description": "كل أنواع نقاط الترتيب مع فترتها وعدد البطولات."
+      },
+      "points": {
+        "name": "النقاط",
+        "description": "كل سطر من ترتيب النقاط: المراكز، الانتصارات والتعديلات اليدوية لكل فريق."
       }
     },
     "usage": {
@@ -8931,7 +9493,13 @@
       "players": "اللقب، الاسم، الفريق...",
       "matches": "البطولة، المرحلة، الفريق...",
       "maps": "بطولة، خريطة، فريق...",
-      "map_players": "لاعب، فريق، عميل، خريطة..."
+      "map_players": "لاعب، فريق، عميل، خريطة...",
+      "games": "بطولة، فريق...",
+      "game_players": "لاعب، فريق، بطل...",
+      "roster_entries": "لاعب، فريق، دور...",
+      "organizations": "الاسم، النشاط...",
+      "point_types": "الاسم...",
+      "points": "نوع النقاط، فريق، بطولة..."
     },
     "clearSearch": "مسح البحث",
     "filters": {
@@ -9046,7 +9614,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "رقم الجولة",
+      "duration_seconds": "المدة (ث)",
+      "blue_team_id": "معرف الفريق الأزرق",
+      "blue_team_name": "الفريق الأزرق",
+      "blue_kills": "قتل الأزرق",
+      "blue_towers": "أبراج الأزرق",
+      "blue_dragons": "تنانين الأزرق",
+      "blue_barons": "بارونات الأزرق",
+      "blue_gold": "ذهب الأزرق",
+      "red_team_id": "معرف الفريق الأحمر",
+      "red_team_name": "الفريق الأحمر",
+      "red_kills": "قتل الأحمر",
+      "red_towers": "أبراج الأحمر",
+      "red_dragons": "تنانين الأحمر",
+      "red_barons": "بارونات الأحمر",
+      "red_gold": "ذهب الأحمر",
+      "game_id": "معرف الجولة",
+      "champion": "البطل",
+      "role": "الدور",
+      "cs": "CS",
+      "gold": "الذهب",
+      "damage": "الضرر",
+      "vision": "الرؤية",
+      "gold_diff_15": "فارق الذهب عند 15",
+      "xp_diff_15": "فارق الخبرة عند 15",
+      "cs_diff_15": "فارق CS عند 15",
+      "lanes": "المسارات",
+      "has_left": "غادر",
+      "inactive_since": "غير نشط منذ",
+      "tags": "الأنشطة",
+      "tournaments_count": "البطولات",
+      "point_type_id": "معرف نوع النقاط",
+      "point_type_name": "نوع النقاط",
+      "kind": "الصنف",
+      "placement": "المركز",
+      "wins": "الانتصارات",
+      "reason": "السبب",
+      "awarded_at": "تاريخ المنح",
+      "points": "النقاط"
     }
   },
   "pointsPage": {
@@ -9063,5 +9670,603 @@
     "title": "الموارد",
     "subtitle": "روابط مفيدة لمشهد Game Changers في {game}: خوادم Discord وكتب القواعد والمزيد.",
     "empty": "لا توجد موارد بعد."
+  },
+  "placement": {
+    "first": "المركز الأول",
+    "second": "المركز الثاني",
+    "third": "المركز الثالث",
+    "single": "المركز {rank}",
+    "range": "المركز {from}-{to}"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "منشئ الاستعلامات",
+    "builderSubtitle": "أنشئ جداولك ومخططاتك الخاصة من بيانات مباريات Game Changers.",
+    "access": {
+      "login": "تسجيل الدخول",
+      "signedOut": {
+        "title": "سجّل الدخول للمتابعة",
+        "text": "يتطلب هذا الجزء من Data Explorer حسابًا."
+      },
+      "notEnabled": {
+        "title": "بدعوة فقط",
+        "text": "أداة Data Explorer متاحة للحسابات والمنظمات المدعوة ولشركاء API."
+      },
+      "sanctioned": {
+        "title": "تم تعليق الوصول",
+        "text": "توجد عقوبة سارية على حسابك تمنعك من تشغيل الاستعلامات."
+      },
+      "closed": {
+        "title": "مغلق",
+        "text": "أداة Data Explorer مغلقة حاليًا."
+      }
+    },
+    "views": {
+      "player_stats": "إحصائيات اللاعبات",
+      "map_results": "نتائج الخرائط",
+      "match_results": "نتائج المباريات",
+      "team_rounds": "جولات الفرق",
+      "player_rounds": "جولات اللاعبين",
+      "kills": "القتلات",
+      "damage": "الضرر",
+      "vetos": "استبعاد الخرائط",
+      "rosters": "التشكيلات",
+      "points": "نقاط الترتيب"
+    },
+    "form": {
+      "view": "البيانات",
+      "measures": "المقاييس",
+      "dimensions": "التجميع حسب",
+      "granularity": "دقة التاريخ",
+      "filters": "عوامل التصفية",
+      "scopeHelp": "قم بالتصفية حسب لاعبة أو فريق أو بطولة (يساوي)، أو حسب نطاق تاريخ لا يتجاوز سنة واحدة.",
+      "addFilter": "إضافة عامل تصفية",
+      "removeFilter": "إزالة عامل التصفية هذا",
+      "value": "القيمة",
+      "chooseValue": "اختر قيمة",
+      "from": "من",
+      "to": "إلى",
+      "sortBy": "الترتيب حسب",
+      "sortDefault": "المقياس الأول",
+      "descending": "تنازلي",
+      "ascending": "تصاعدي",
+      "limit": "حد الصفوف",
+      "run": "تشغيل الاستعلام",
+      "running": "جارٍ التشغيل...",
+      "searchField": "ابحث عن حقل",
+      "addSort": "إضافة ترتيب",
+      "removeSort": "إزالة هذا الترتيب"
+    },
+    "pickers": {
+      "player": "اختر لاعبة",
+      "team": "اختر فريقًا",
+      "tournament": "اختر بطولة",
+      "search": "بحث...",
+      "noResults": "لا نتائج"
+    },
+    "operators": {
+      "equals": "يساوي",
+      "notEquals": "لا يساوي",
+      "contains": "يحتوي على",
+      "notContains": "لا يحتوي على",
+      "gt": "أكبر من",
+      "gte": "على الأقل",
+      "lt": "أصغر من",
+      "lte": "على الأكثر",
+      "set": "له قيمة",
+      "notSet": "فارغ",
+      "inDateRange": "بين"
+    },
+    "granularity": {
+      "day": "يوم",
+      "week": "أسبوع",
+      "month": "شهر",
+      "year": "سنة"
+    },
+    "boolean": {
+      "true": "نعم",
+      "false": "لا"
+    },
+    "results": {
+      "loading": "جارٍ تشغيل استعلامك...",
+      "empty": "لا توجد بيانات تطابق هذا الاستعلام.",
+      "rowCount": "{count, plural, zero {# صف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}}",
+      "truncated": "أول الصفوف ({count}). ارفع حد الصفوف أو أضف عوامل تصفية لرؤية الباقي.",
+      "chartTitle": "{measure} (أول الصفوف: {count})"
+    },
+    "errors": {
+      "keyExhausted": "لم يعد في مفتاحك رصيد أو بلغ ميزانيته القصوى. أعد شحنه لدى المزود أو اختر مفتاحًا آخر.",
+      "orgKeyExhausted": "لم يعد في مفتاح المنظمة رصيد أو بلغ ميزانيته القصوى. أبلغ أحد المالكين أو اختر مفتاحًا آخر.",
+      "platformBudget": "الأسئلة المضمنة غير متاحة: تم بلوغ الميزانية الشهرية لـ GC Stats. اختر أحد مفاتيحك.",
+      "signedOut": "انتهت جلستك. سجّل الدخول مرة أخرى.",
+      "notEnabled": "أداة Data Explorer غير متاحة لحسابك.",
+      "sanctioned": "توجد عقوبة سارية على حسابك تمنعك من تشغيل الاستعلامات.",
+      "rateLimited": "استعلامات كثيرة جدًا. انتظر بضع دقائق قبل المحاولة مرة أخرى.",
+      "unavailable": "أداة Data Explorer غير متاحة مؤقتًا.",
+      "failed": "تعذر تشغيل هذا الاستعلام.",
+      "reference": "المرجع: {id}",
+      "fields": {
+        "required": "اختر مقياسًا واحدًا أو تجميعًا واحدًا على الأقل.",
+        "invalid": "هذه القيمة غير صالحة.",
+        "unknownMember": "هذا الحقل غير متاح لهذه البيانات.",
+        "tooMany": "تم تحديد عدد كبير جدًا من القيم.",
+        "operator": "هذا الشرط لا ينطبق على هذا الحقل.",
+        "valueRequired": "أدخل قيمة.",
+        "valueTooLong": "هذه القيمة طويلة جدًا.",
+        "number": "أدخل رقمًا.",
+        "date": "أدخل تاريخًا صالحًا.",
+        "dateOrder": "يجب أن يكون تاريخ البدء قبل تاريخ الانتهاء.",
+        "limit": "أدخل عددًا صحيحًا بين 1 و{max}.",
+        "scope": "ضيّق نطاق الاستعلام: قم بالتصفية حسب لاعبة أو فريق أو بطولة (يساوي)، أو حسب نطاق تاريخ لا يتجاوز سنة واحدة.",
+        "duplicate": "يمكن ترتيب كل حقل مرة واحدة فقط."
+      },
+      "quota": "لم تتبق لك أسئلة مشمولة هذا الشهر. اختر أحد مفاتيحك أو اربط مفتاحًا.",
+      "busy": "خدمة الذكاء الاصطناعي مشغولة. حاول مرة أخرى بعد دقيقة.",
+      "keyRejected": "رفض مزودك مفتاحك.",
+      "model": "تعذرت معالجة السؤال. حاول مرة أخرى.",
+      "unanswerable": "لا يمكن الإجابة عن هذا السؤال بالبيانات المتاحة. حاول إعادة صياغته أو استخدم منشئ الاستعلامات.",
+      "unknownName": "لا يوجد ما يطابق “{name}”. تحقق من الإملاء.",
+      "question": {
+        "required": "أدخل سؤالًا.",
+        "tooLong": "استخدم {max} حرفًا على الأكثر."
+      },
+      "orgKeyRejected": "رفض مزود المنظمة مفتاحها. اطلب من أحد المالكين التحقق منه.",
+      "orgQuota": "لم تتبق لك أسئلة لدى هذه المؤسسة بهذه الطريقة. اختر مفتاحًا أو حسابًا آخر.",
+      "payer": "لم يعد بإمكانك استخدام هذا الحساب. أعد تحميل الصفحة.",
+      "keyUnavailable": "لم يعد بإمكانك استخدام هذا المفتاح. اختر مفتاحًا آخر.",
+      "closed": "أداة Data Explorer مغلقة حاليًا.",
+      "concurrent": "لديك استعلام قيد التنفيذ بالفعل. انتظر حتى ينتهي.",
+      "durationLimited": "استهلكت استعلاماتك كل وقت التنفيذ المتاح لهذه الساعة. أعد المحاولة لاحقًا أو ضيّق نطاق استعلاماتك.",
+      "overloaded": "توجد استعلامات كثيرة في الانتظار بينما الموقع مزدحم. أعد المحاولة بعد دقيقة."
+    },
+    "members": {
+      "tournament_id": "البطولة",
+      "team_id": "الفريق",
+      "player_id": "اللاعبة",
+      "opponent_id": "الخصم",
+      "tournament_name": "اسم البطولة",
+      "tournament_region": "المنطقة",
+      "tournament_category": "الفئة",
+      "stage_name": "المرحلة",
+      "played_at": "التاريخ",
+      "patch": "التحديث",
+      "map_name": "الخريطة",
+      "player_handle": "اسم اللاعبة",
+      "player_country_code": "البلد",
+      "team_name": "اسم الفريق",
+      "opponent_name": "اسم الخصم",
+      "agent_name": "العميل",
+      "is_forfeit": "انسحاب",
+      "best_of": "أفضل من",
+      "maps_played": "الخرائط الملعوبة",
+      "maps_won": "الخرائط المكسوبة",
+      "map_win_rate": "نسبة الفوز بالخرائط (%)",
+      "matches_played": "المباريات الملعوبة",
+      "matches_won": "المباريات المكسوبة",
+      "match_win_rate": "نسبة الفوز بالمباريات (%)",
+      "rounds_played": "الجولات الملعوبة",
+      "total_kills": "إجمالي القتلات",
+      "avg_kills": "القتلات لكل خريطة",
+      "max_kills": "أقصى عدد قتلات",
+      "total_deaths": "إجمالي الوفيات",
+      "avg_deaths": "الوفيات لكل خريطة",
+      "total_assists": "إجمالي المساعدات",
+      "avg_assists": "المساعدات لكل خريطة",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "أقصى ACS",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "إصابات الرأس (%)",
+      "rating": "التقييم",
+      "total_first_kills": "إجمالي القتلات الأولى",
+      "avg_first_kills": "القتلات الأولى لكل خريطة",
+      "total_first_deaths": "إجمالي الوفيات الأولى",
+      "avg_first_deaths": "الوفيات الأولى لكل خريطة",
+      "total_trade_kills": "قتلات التبادل",
+      "total_traded_deaths": "الوفيات المتبادلة",
+      "total_clutches_won": "مواقف clutch المكسوبة",
+      "total_clutches_played": "مواقف clutch الملعوبة",
+      "clutch_win_rate": "نسبة الفوز في clutch (%)",
+      "total_multikills_2k": "جولات 2K",
+      "total_multikills_3k": "جولات 3K",
+      "total_multikills_4k": "جولات 4K",
+      "total_aces": "Aces",
+      "total_maps_won": "إجمالي الخرائط المكسوبة",
+      "total_maps_lost": "إجمالي الخرائط الخاسرة",
+      "total_rounds_won": "الجولات المكسوبة",
+      "total_rounds_lost": "الجولات الخاسرة",
+      "attack_round_win_rate": "نسبة الفوز بجولات الهجوم (%)",
+      "defense_round_win_rate": "نسبة الفوز بجولات الدفاع (%)",
+      "rounds": "الجولات",
+      "rounds_won": "الجولات المربوحة",
+      "round_win_rate": "نسبة الفوز بالجولات",
+      "total_damage": "إجمالي الضرر",
+      "avg_damage": "متوسط الضرر",
+      "total_headshots": "إصابات الرأس",
+      "total_bodyshots": "إصابات الجسم",
+      "total_legshots": "إصابات الأرجل",
+      "headshot_rate": "نسبة إصابات الرأس",
+      "map_number": "رقم الخريطة",
+      "victim_agent": "عميل الضحية",
+      "damage": "الضرر",
+      "headshots": "إصابات الرأس في الجولة",
+      "bodyshots": "إصابات الجسم في الجولة",
+      "legshots": "إصابات الأرجل في الجولة",
+      "round_number": "رقم الجولة",
+      "side": "الطرف",
+      "round_won": "الفوز بالجولة",
+      "is_pistol": "جولة المسدسات",
+      "buy_type": "نوع الشراء",
+      "opponent_buy_type": "نوع شراء الخصم",
+      "opening_kill_rate": "نسبة القتلات الافتتاحية",
+      "trade_kill_rate": "نسبة قتلات الثأر",
+      "traded_rate": "نسبة القتلات المردودة",
+      "avg_time_seconds": "متوسط وقت القتل (ث)",
+      "avg_distance_meters": "متوسط المسافة (م)",
+      "max_distance_meters": "أطول مسافة (م)",
+      "killer_country_code": "بلد القاتل",
+      "killer_agent": "عميل القاتل",
+      "victim_country_code": "بلد الضحية",
+      "weapon": "السلاح",
+      "damage_type": "نوع الضرر",
+      "is_secondary_fire": "إطلاق ثانوي",
+      "assist_count": "المساعدات على القتلة",
+      "time_seconds": "الوقت في الجولة (ث)",
+      "kill_order": "ترتيب القتلة في الجولة",
+      "killer_kill_number": "رقم قتلة القاتل",
+      "is_opening": "القتلة الافتتاحية",
+      "is_trade": "قتلة ثأرية",
+      "is_traded": "رد القتلة",
+      "is_after_plant": "بعد زرع القنبلة",
+      "is_teamkill": "قتل زميل",
+      "killer_team_alive": "الأحياء في فريق القاتل",
+      "victim_team_alive": "الأحياء في فريق الضحية",
+      "distance_meters": "المسافة (م)",
+      "killer_loadout_weapon": "سلاح القاتل المشترى",
+      "victim_loadout_weapon": "سلاح الضحية المشترى",
+      "killer_loadout_value": "قيمة عتاد القاتل",
+      "victim_loadout_value": "قيمة عتاد الضحية",
+      "win_type": "طريقة إنهاء الجولة",
+      "is_overtime": "الوقت الإضافي",
+      "plant_site": "موقع الزرع",
+      "score_before": "النتيجة قبل الجولة",
+      "opponent_score_before": "نتيجة الخصم قبل الجولة",
+      "score_difference_before": "فارق النتيجة قبل الجولة",
+      "kills_per_round": "القتلات لكل جولة",
+      "damage_per_round": "الضرر لكل جولة",
+      "survival_rate": "نسبة النجاة",
+      "kast_rate": "KAST لكل جولة",
+      "total_plants": "مرات الزرع",
+      "total_defuses": "مرات التفكيك",
+      "total_multikill_rounds": "جولات القتل المتعدد",
+      "total_operator_kills": "قتلات Operator",
+      "avg_loadout_value": "متوسط قيمة العتاد",
+      "avg_money_spent": "متوسط الأرصدة المنفقة",
+      "is_planted": "تم زرع القنبلة",
+      "previous_round_won": "الفوز بالجولة السابقة",
+      "got_first_blood": "الفريق حقق أول قتلة",
+      "max_man_advantage": "أكبر تفوق عددي",
+      "max_man_disadvantage": "أكبر نقص عددي",
+      "armor": "الدرع",
+      "loadout_value": "قيمة العتاد",
+      "money_spent": "الأرصدة المنفقة",
+      "money_remaining": "الأرصدة المتبقية",
+      "combat_score": "نقاط القتال",
+      "kills": "القتلات في الجولة",
+      "deaths": "الوفيات في الجولة",
+      "assists": "المساعدات في الجولة",
+      "damage_received": "الضرر المتلقى",
+      "is_first_kill": "حقق أول قتلة",
+      "is_first_death": "أول من مات",
+      "trade_kills": "قتلات الثأر في الجولة",
+      "was_traded": "تم الثأر للموت",
+      "survived": "نجا",
+      "has_kast": "جولة KAST",
+      "planted": "زرع القنبلة",
+      "defused": "فكك القنبلة",
+      "clutch_opponents": "خصوم الكلتش (1vN)",
+      "clutch_won": "الفوز بالكلتش",
+      "first_kill_time_seconds": "وقت أول قتلة (ث)",
+      "first_kill_weapon": "سلاح أول قتلة",
+      "death_time_seconds": "وقت الموت (ث)",
+      "death_weapon": "قتل بسلاح",
+      "melee_kills": "قتلات السكين",
+      "ability_kills": "قتلات القدرات",
+      "ultimate_kills": "قتلات القدرة الخارقة",
+      "total_fall_deaths": "الوفيات بالسقوط",
+      "total_ability1_kills": "قتلات القدرة 1",
+      "total_ability2_kills": "قتلات القدرة 2",
+      "total_grenade_kills": "قتلات القنابل",
+      "total_ultimate_kills": "إجمالي قتلات القدرة الخارقة",
+      "plant_rate": "نسبة الزرع",
+      "first_blood_rate": "نسبة أول قتلة",
+      "avg_plant_time_seconds": "متوسط وقت الزرع (ث)",
+      "avg_first_blood_time_seconds": "متوسط وقت أول قتلة (ث)",
+      "plant_time_seconds": "وقت الزرع (ث)",
+      "opponent_loadout_value": "قيمة عتاد الخصم",
+      "operators": "عدد Operator",
+      "opponent_operators": "Operator لدى الخصم",
+      "first_blood_weapon": "سلاح أول قتلة",
+      "first_blood_time_seconds": "وقت أول قتلة (ث)",
+      "total_vetos": "خطوات الاستبعاد",
+      "total_picks": "الاختيارات",
+      "total_bans": "الاستبعادات",
+      "veto_type": "نوع الاستبعاد",
+      "veto_order": "ترتيب الاستبعاد",
+      "picked_side": "الطرف المختار",
+      "side_picked_by": "اختار الطرف",
+      "victim_id": "الضحية",
+      "victim_handle": "الضحية",
+      "killer_id": "القاتل",
+      "killer_handle": "القاتل",
+      "first_blood_player_id": "صاحب أول قتلة",
+      "first_blood_player_handle": "صاحب أول قتلة",
+      "first_death_player_id": "أول من مات في الفريق",
+      "first_death_player_handle": "أول من مات في الفريق",
+      "planter_id": "زارع القنبلة",
+      "planter_handle": "زارع القنبلة",
+      "defuser_id": "مفكك القنبلة",
+      "defuser_handle": "مفكك القنبلة",
+      "clutcher_id": "لاعب الكلتش",
+      "clutcher_handle": "لاعب الكلتش",
+      "killer_team_id": "فريق القاتل",
+      "killer_team_name": "فريق القاتل",
+      "victim_team_id": "فريق الضحية",
+      "victim_team_name": "فريق الضحية",
+      "operator_kills": "قتلات Operator",
+      "outlaw_kills": "قتلات Outlaw",
+      "marshal_kills": "قتلات Marshal",
+      "vandal_kills": "قتلات Vandal",
+      "phantom_kills": "قتلات Phantom",
+      "guardian_kills": "قتلات Guardian",
+      "bulldog_kills": "قتلات Bulldog",
+      "spectre_kills": "قتلات Spectre",
+      "stinger_kills": "قتلات Stinger",
+      "judge_kills": "قتلات Judge",
+      "bucky_kills": "قتلات Bucky",
+      "odin_kills": "قتلات Odin",
+      "ares_kills": "قتلات Ares",
+      "sheriff_kills": "قتلات Sheriff",
+      "ghost_kills": "قتلات Ghost",
+      "frenzy_kills": "قتلات Frenzy",
+      "classic_kills": "قتلات Classic",
+      "bandit_kills": "قتلات Bandit",
+      "warden_kills": "قتلات Warden",
+      "shorty_kills": "قتلات Shorty",
+      "total_clutches_1v1_won": "كلتش 1v1 المربوحة",
+      "total_clutches_1v1_played": "كلتش 1v1 الملعوبة",
+      "total_clutches_1v2_won": "كلتش 1v2 المربوحة",
+      "total_clutches_1v2_played": "كلتش 1v2 الملعوبة",
+      "total_clutches_1v3_won": "كلتش 1v3 المربوحة",
+      "total_clutches_1v3_played": "كلتش 1v3 الملعوبة",
+      "total_clutches_1v4_won": "كلتش 1v4 المربوحة",
+      "total_clutches_1v4_played": "كلتش 1v4 الملعوبة",
+      "total_clutches_1v5_won": "كلتش 1v5 المربوحة",
+      "total_clutches_1v5_played": "كلتش 1v5 الملعوبة",
+      "role": "الدور",
+      "joined_at": "تاريخ الانضمام",
+      "left_at": "تاريخ المغادرة",
+      "is_current": "عضو حالي",
+      "is_inactive": "غير نشط",
+      "days_in_team": "الأيام في الفريق",
+      "total_players": "الأشخاص",
+      "total_stints": "الفترات",
+      "avg_days_in_team": "متوسط الأيام في الفريق",
+      "max_days_in_team": "أطول مدة في الفريق (بالأيام)",
+      "ranking_name": "الترتيب",
+      "point_source": "مصدر النقاط",
+      "ranking_category": "فئة التعديل",
+      "adjustment_reason": "سبب التعديل",
+      "placement": "المركز",
+      "awarded_at": "تاريخ المنح",
+      "total_points": "النقاط",
+      "total_placement_points": "نقاط المراكز",
+      "total_match_points": "نقاط الانتصارات",
+      "total_adjustment_points": "نقاط التعديل",
+      "best_placement": "أفضل مركز"
+    },
+    "askTitle": "اطرح سؤالًا",
+    "askSubtitle": "اسأل عن إحصائيات Game Changers بكلماتك الخاصة واحصل على جدول ومخطط.",
+    "ask": {
+      "budgetSpent": "تم بلوغ الميزانية الشهرية لـ GC Stats",
+      "label": "سؤالك",
+      "placeholder": "أفضل 10 لاعبات حسب ACS في EMEA في 2026",
+      "submit": "اسأل",
+      "submitting": "جارٍ قراءة سؤالك...",
+      "examplesTitle": "أمثلة",
+      "example1": "أفضل 10 لاعبات حسب ACS في EMEA هذا العام",
+      "example2": "نسبة فوز كل فريق على خريطة Ascent هذا العام",
+      "example3": "العملاء الأكثر لعبًا خلال آخر 90 يومًا",
+      "understoodAs": "فُهم على أنه",
+      "manageKeys": "إدارة مفاتيحي",
+      "remaining": "الأسئلة المتبقية هذا الشهر: {remaining} من {share}",
+      "orgRemaining": "{name}: تبقى لك {remaining} من الأسئلة المشمولة",
+      "payer": "احتساب على",
+      "personal": "شخصي",
+      "key": "المفتاح المستخدم",
+      "included": "الأسئلة المشمولة",
+      "orgKeyStatus": "تُحتسب على مفتاح المؤسسة",
+      "orgKeyRemaining": "بقي لك {remaining} سؤالًا على هذا المفتاح",
+      "ownKeyStatus": "تُحتسب على مفتاحك"
+    },
+    "keys": {
+      "status": {
+        "rejected": "رفض المزود المفتاح",
+        "exhausted": "نفد الرصيد أو تم بلوغ الميزانية القصوى"
+      },
+      "addEmail": "إضافة بريد إلكتروني",
+      "title": "مفاتيح Data Explorer",
+      "subtitle": "اربط مفتاح الذكاء الاصطناعي الخاص بك لمواصلة طرح الأسئلة بعد نفاد حصتك الشهرية.",
+      "help": "يتم التحقق من مفتاحك لدى مزوده، ويُخزَّن مشفرًا ولا يُعرض مرة أخرى. يحاسبك المزود على الأسئلة التي يجيب عنها.",
+      "platformUsage": "الأسئلة المشمولة المستخدمة هذا الشهر",
+      "personalUsage": "الأسئلة على مفتاحك هذا الشهر",
+      "keyLabel": "مفتاح API",
+      "newKeyLabel": "مفتاح API جديد",
+      "link": "ربط المفتاح",
+      "replace": "استبدال المفتاح",
+      "use": "تعيين كافتراضي",
+      "inUse": "الافتراضي",
+      "remove": "إزالة",
+      "removeTitle": "إزالة مفتاح {provider} الخاص بك؟",
+      "replaceTitle": "استبدال مفتاح {provider} الخاص بك",
+      "removeText": "لن تتمكن الأسئلة من استخدامه بعد الآن.",
+      "cancel": "إلغاء",
+      "errors": {
+        "email": "أضف بريدًا إلكترونيًا إلى حسابك لربط مفتاح. يُستخدم للتنبيهات الحرجة المتعلقة بالمفتاح، مثل تسربه.",
+        "signedOut": "انتهت جلستك. سجّل الدخول مرة أخرى.",
+        "notEnabled": "أداة Data Explorer غير متاحة لحسابك.",
+        "sanctioned": "توجد عقوبة سارية على حسابك تمنع ذلك.",
+        "rateLimited": "محاولات كثيرة جدًا. انتظر قبل المحاولة مرة أخرى.",
+        "failed": "تعذر حفظ مفتاحك.",
+        "provider": "مزود غير معروف.",
+        "required": "أدخل مفتاح API الخاص بك.",
+        "format": "لا يبدو هذا مفتاح API.",
+        "rejected": "رفض المزود هذا المفتاح.",
+        "noProduct": "لا يحتوي هذا الحساب على منتج Infomaniak AI Tools.",
+        "unreachable": "تعذر الوصول إلى المزود. حاول مرة أخرى لاحقًا.",
+        "notFound": "لم يعد هذا المفتاح موجودًا.",
+        "closed": "أداة Data Explorer مغلقة حاليًا.",
+        "urlRequired": "أدخل عنوان URL الأساسي.",
+        "urlTooLong": "عنوان URL هذا طويل جدًا.",
+        "urlInvalid": "أدخل عنوان URL صالحًا بدون معلمات.",
+        "urlNotHttps": "يجب أن يبدأ العنوان بـ https://.",
+        "urlCredentials": "يجب ألا يحتوي العنوان على اسم مستخدم أو كلمة مرور.",
+        "urlPrivate": "هذا العنوان ليس عامًا.",
+        "modelRequired": "أدخل اسم النموذج.",
+        "modelFormat": "لا يمكن أن يحتوي اسم النموذج على مسافات أو أحرف منبورة.",
+        "modelRefused": "فشل طلب الاختبار. تحقق من العنوان واسم النموذج وأن النموذج يدعم استدعاء الأدوات."
+      },
+      "orgRemaining": "{name}، الأسئلة المتبقية",
+      "done": {
+        "save": "تم حفظ المفتاح.",
+        "activate": "أصبح المفتاح قيد الاستخدام.",
+        "remove": "تمت إزالة المفتاح."
+      },
+      "customName": "مخصص (متوافق مع OpenAI)",
+      "urlLabel": "عنوان URL الأساسي",
+      "urlHelp": "العنوان الذي يسبق /chat/completions. يجب أن يكون عامًا ويستخدم HTTPS: لا يمكن الوصول إلى خادم على حاسوبك. يؤدي الحفظ إلى إرسال طلب اختبار قصير يحتسبه مزودك.",
+      "modelLabel": "النموذج",
+      "loadModels": "تحميل النماذج",
+      "pickModel": "اختر نموذجًا",
+      "searchModel": "ابحث عن نموذج",
+      "typeModel": "اكتب اسم نموذج",
+      "backToList": "العودة إلى القائمة",
+      "noModels": "لم يُعثر على أي نموذج."
+    },
+    "docs": {
+      "title": "كيف تعمل الأداة",
+      "intro": "يجيب Data Explorer عن الأسئلة المتعلقة بإحصائيات Game Changers بجدول ورسم بياني.",
+      "askTitle": "طرح سؤال",
+      "askText": "اكتب سؤالك بكلماتك الخاصة، بأي لغة، بما لا يتجاوز {max} حرفًا. اذكر اللاعبات أو الفرق أو الخرائط أو المناطق أو الفترة التي تهمك. إذا لم تذكر أيًا منها، تُستخدم آخر 90 يومًا.",
+      "askCheck": "فوق كل نتيجة، يعرض «فُهم على أنه» البيانات وعوامل التصفية التي استُخدمت. تحقق منها قبل الاعتماد على الأرقام، وأعد صياغة سؤالك إذا لم تكن ما قصدته. يمنحك منشئ الاستعلامات تحكمًا كاملًا دون ذكاء اصطناعي.",
+      "dataTitle": "البيانات المتاحة",
+      "views": {
+        "player_stats": "الأداء الفردي في كل خريطة: عمليات القتل والوفيات والمساعدات وACS وADR وKAST ونسبة إصابات الرأس والتقييم وعمليات القتل الأولى ومواقف الكلتش وعمليات القتل المتعددة والعملاء.",
+        "map_results": "نتائج الفرق في الخرائط: الخرائط المكسوبة ونسبة الفوز والجولات، في الهجوم وفي الدفاع.",
+        "match_results": "نتائج الفرق في المباريات: المباريات المكسوبة ونسبة الفوز والخرائط المكسوبة والخاسرة.",
+        "team_rounds": "ما فعله الفريق في كل جولة: الطرف والشراء والنتيجة والزرع وأول قتلة والتفوق العددي والكلتش وطريقة انتهاء الجولة.",
+        "player_rounds": "ما فعله كل لاعب في كل جولة: القتلات حسب السلاح وأول قتلة والنجاة والضرر والعتاد والكلتش والزرع والتفكيك مع نتيجة الجولة.",
+        "kills": "كل قتلة: من قتل من وبأي سلاح ومتى ومن أي مسافة وعدد الأحياء حينها وهل فاز الفريق بالجولة.",
+        "damage": "الضرر بين لاعبين في كل جولة مع إصابات الرأس والجسم والأرجل.",
+        "vetos": "اختيارات الخرائط واستبعادها والخريطة الحاسمة والطرف المختار وهل فاز الفريق بعدها بالخريطة والمباراة.",
+        "rosters": "لاعبات وطاقم كل فريق: الدور وتاريخا الانضمام والمغادرة والأعضاء الحاليون أو السابقون ومدة البقاء في الفريق.",
+        "points": "نقاط ترتيب الفرق: المراكز وانتصارات المباريات والتعديلات اليدوية."
+      },
+      "dataScope": "لا تُحتسب إلا الخرائط والمباريات المكتملة من البطولات المنشورة التي لا تزال نشطة.",
+      "limitsTitle": "الحدود",
+      "limitScope": "يحتاج الاستعلام إلى لاعبة أو فريق أو بطولة، أو إلى فترة لا تتجاوز {days} يومًا.",
+      "limitRows": "تحتوي النتيجة على {max} صفًا كحد أقصى.",
+      "limitRate": "استعلام واحد في كل مرة، مع عدد من الاستعلامات ووقت تنفيذ إجمالي في الساعة يعتمدان على حسابك. تنتظر الاستعلامات عندما يكون الموقع مزدحمًا.",
+      "limitQuota": "تُحتسب الأسئلة التي تدفع GC Stats تكلفتها شهريًا، بعدد يعتمد على حسابك. ولا يُحتسب منشئ الاستعلامات.",
+      "keysTitle": "استخدام مفتاحك الخاص",
+      "keysText": "اختر لكل سؤال الأسئلة المشمولة أو المفتاح الذي ربطته. يحاسبك المزوّد مباشرة.",
+      "keysWarning": "يمنح مفتاح API حق الوصول إلى حسابك لدى المزود. أنشئ مفتاحًا مخصصًا لـ GC Stats فقط، وحدد سقفًا للإنفاق، ولا تشاركه في أي مكان آخر، واحذفه عند الشك.",
+      "providers": {
+        "infomaniak": "في Infomaniak Manager، افتح منتج AI Tools الخاص بك، وأنشئ رمز API بنطاق AI ثم الصقه في إعداداتك.",
+        "anthropic": "في Anthropic Console، افتح قسم مفاتيح API، وأنشئ مفتاحًا ثم الصقه في إعداداتك.",
+        "openai": "على منصة OpenAI، افتح قسم مفاتيح API، وأنشئ مفتاحًا ثم الصقه في إعداداتك.",
+        "custom": "أدخل عنوان URL الأساسي لخدمة متوافقة مع واجهة OpenAI ومفتاحك ونموذجًا يدعم استدعاء الأدوات."
+      },
+      "helpTitle": "تحتاج إلى مساعدة؟",
+      "helpText": "أبلغنا عن أي إجابة خاطئة أو خطأ على خادم Discord الخاص بنا، مع المرجع الظاهر أسفل الرسالة."
+    }
+  },
+  "apiDocs": {
+    "title": "مرجع API",
+    "subtitle": "تصفح كل نقاط النهاية وجرّبها من متصفحك بمفتاح API الخاص بك.",
+    "back": "وثائق المطورين",
+    "getKey": "احصل على مفتاح",
+    "apiKey": "مفتاح API",
+    "search": "بحث",
+    "searchPlaceholder": "المسار أو الملخص...",
+    "showDeprecated": "إظهار المهملة",
+    "noResults": "لا توجد نقطة نهاية مطابقة.",
+    "deprecated": "مهمل",
+    "replacedBy": "مهمل، استخدم {path} بدلاً منه.",
+    "send": "إرسال",
+    "copyCurl": "نسخ cURL",
+    "copied": "تم النسخ",
+    "copyFailed": "تعذر النسخ.",
+    "networkError": "خطأ في الشبكة، تحقق من اتصالك.",
+    "apiKeyRequired": "أدخل مفتاح API لإرسال طلب.",
+    "required": "هذا المعامل مطلوب.",
+    "responseShape": "بنية الاستجابة",
+    "statusCodes": "رموز الحالة"
+  },
+  "rosterAnnouncement": {
+    "join": "إعلان الانضمام",
+    "left": "إعلان المغادرة"
+  },
+  "twitchBot": {
+    "title": "بوت Twitch",
+    "intro": "دع دردشتك تسأل GC Stats عن فريقك: تشكيلته ومبارياته القادمة وأحدث نتائجه.",
+    "signIn": "تسجيل الدخول عبر Twitch",
+    "addBot": "إضافة البوت",
+    "linkTwitch": "ربط حسابي على Twitch",
+    "features": {
+      "title": "الأوامر",
+      "team": {
+        "title": "!team",
+        "body": "الفريق الحالي وأعضاؤه."
+      },
+      "match": {
+        "title": "!match",
+        "body": "المباراة المباشرة أو المباريات القادمة."
+      },
+      "results": {
+        "title": "!results",
+        "body": "أحدث المباريات ونتائجها."
+      },
+      "custom": {
+        "title": "أوامرك",
+        "body": "غيّر البادئة والأسماء والنصوص، واكتب أوامرك الخاصة."
+      }
+    },
+    "chat": {
+      "noTeam": "ليس لدى {channel} أي فريق حاليًا.",
+      "result": {
+        "win": "ف",
+        "loss": "خ",
+        "draw": "ت"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "لا توجد تشكيلة لـ {team} بعد."
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "مباشر: {team} {score} {opponent} ({event})",
+        "empty": "لا توجد مباراة مجدولة لـ {team}."
+      },
+      "results": {
+        "message": "أحدث مباريات {team}: {list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "لا توجد نتائج لـ {team} بعد."
+      }
+    }
   }
 }

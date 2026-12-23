@@ -10,9 +10,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ShieldCheck, Clock, Undo2 } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
-import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
-import { AdminPagination } from "@/components/admin/admin-pagination";
-import { AdminStatCard } from "@/components/admin/admin-stat-card";
+import { StatCard } from "@osthelia/dashboard-ui/components/card";
 import { SanctionsPanel } from "@/components/admin/sanctions-panel";
 import {
   listAdminSanctions,
@@ -41,7 +39,7 @@ export default async function AdminSanctionsPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ q?: string; sort?: string; direction?: string; status?: string; activeWithin?: string; page?: string }>;
+  searchParams: Promise<{ q?: string; sort?: string; direction?: string; status?: string; type?: string; page?: string }>;
 }) {
   const { locale } = await params;
   const sp = await searchParams;
@@ -52,58 +50,56 @@ export default async function AdminSanctionsPage({
   const sort = (SORT_VALUES as string[]).includes(sp.sort ?? "") ? (sp.sort as SanctionSort) : "startsAt";
   const direction: SortDirection = sp.direction === "asc" ? "asc" : "desc";
   const status = (STATUS_VALUES as string[]).includes(sp.status ?? "") ? (sp.status as SanctionStatus) : "";
-  const type = (SANCTION_TYPES as readonly string[]).includes(sp.activeWithin ?? "") ? (sp.activeWithin as SanctionType) : "";
+  const type = (SANCTION_TYPES as readonly string[]).includes(sp.type ?? "") ? (sp.type as SanctionType) : "";
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
 
   const [{ rows, total }, counts] = await Promise.all([listAdminSanctions({ q, status, type, sort, direction, page }), getAdminSanctionCounts()]);
   const totalPages = Math.max(1, Math.ceil(total / SANCTIONS_PAGE_SIZE));
   const canManage = hasAccess(access, PERMISSIONS.sanctionsManage);
 
+  const query = { q, status, type };
+
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <AdminStatCard label={t("statActive")} value={counts.active} icon={ShieldCheck} color="destructive" />
-        <AdminStatCard label={t("statExpired")} value={counts.expired} icon={Clock} color="muted" />
-        <AdminStatCard label={t("statRevoked")} value={counts.revoked} icon={Undo2} color="sky" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard label={t("statActive")} value={counts.active} icon={ShieldCheck} tone="destructive" />
+        <StatCard label={t("statExpired")} value={counts.expired} icon={Clock} />
+        <StatCard label={t("statRevoked")} value={counts.revoked} icon={Undo2} tone="info" />
       </div>
-
-      <AdminSearchSortBar
-        searchPlaceholder={t("searchPlaceholder")}
-        searchSubmitLabel={t("searchSubmit")}
-        searchValue={q}
-        sort={sort}
-        direction={direction}
-        activeWithinValue={type}
-        activeWithinLabel={t("typeLabel")}
-        activeWithinOptions={[{ value: "", label: t("typeAny") }, ...SANCTION_TYPES.map((v) => ({ value: v, label: t(`type.${v}`) }))]}
-        statusValue={status}
-        statusLabel={t("statusLabel")}
-        statusOptions={[
-          { value: "", label: t("statusAny") },
-          { value: "active", label: t("status.active") },
-          { value: "expired", label: t("status.expired") },
-          { value: "revoked", label: t("status.revoked") },
-        ]}
-      />
 
       <SanctionsPanel
         rows={rows}
         canManage={canManage}
-        sortable={{ pathname: "/admin/sanctions", sort, direction, query: { q, status, activeWithin: type, sort, direction } }}
-      />
-
-      <AdminPagination
-        pathname="/admin/sanctions"
-        page={page}
-        totalPages={totalPages}
-        total={total}
-        query={{ q, status, activeWithin: type, sort, direction }}
-        label={`${total}`}
+        sortable={{ pathname: "/admin/sanctions", sort, direction, query }}
+        pagination={{ page, totalPages, total }}
+        search={{
+          placeholder: t("searchPlaceholder"),
+          value: q,
+          filters: [
+            {
+              key: "type",
+              value: type,
+              label: t("typeLabel"),
+              options: [{ value: "", label: t("typeAny") }, ...SANCTION_TYPES.map((v) => ({ value: v, label: t(`type.${v}`) }))],
+            },
+            {
+              key: "status",
+              value: status,
+              label: t("statusLabel"),
+              options: [
+                { value: "", label: t("statusAny") },
+                { value: "active", label: t("status.active") },
+                { value: "expired", label: t("status.expired") },
+                { value: "revoked", label: t("status.revoked") },
+              ],
+            },
+          ],
+        }}
       />
     </div>
   );

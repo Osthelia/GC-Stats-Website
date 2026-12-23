@@ -9,7 +9,8 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { Card, CardContent, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
+import { Segmented } from "@osthelia/dashboard-ui/components/segmented";
 import { BracketViewerMatchList } from "@/components/admin/bracket-viewer/bracket-viewer-match-list";
 import type { PublicStageContainer } from "@/lib/tournament-bracket-data";
 
@@ -27,28 +28,23 @@ export function BracketViewerGroupMatches({ tournamentId, containers }: { tourna
   const active = containers.find((c) => c.id === activeId) ?? containers[0]!;
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border p-4">
-      {containers.length > 1 ? (
-        <div className="flex flex-wrap gap-1.5">
-          {containers.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setActiveId(c.id)}
-              className={cn(
-                "rounded-md px-3 py-1.5 text-xs font-semibold transition-colors active:scale-[0.97]",
-                c.id === activeId ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/70",
-              )}
-            >
-              {c.name}
-            </button>
-          ))}
-        </div>
-      ) : (
-        <h2 className="text-[13.5px] font-bold tracking-tight">{active.name}</h2>
-      )}
-
-      <BracketViewerMatchList tournamentId={tournamentId} matches={active.matches ?? []} />
-    </div>
+    <Card className="gap-3 py-4">
+      <CardHeader className="px-4">
+        {containers.length > 1 ? (
+          <Segmented
+            label={containers.map((c) => c.name).join(", ")}
+            className="w-fit max-w-full overflow-x-auto"
+            value={String(active.id)}
+            options={containers.map((c) => ({ value: String(c.id), label: c.name }))}
+            onValueChange={(v) => setActiveId(Number(v))}
+          />
+        ) : (
+          <CardTitle>{active.name}</CardTitle>
+        )}
+      </CardHeader>
+      <CardContent className="px-4">
+        <BracketViewerMatchList tournamentId={tournamentId} matches={active.matches ?? []} />
+      </CardContent>
+    </Card>
   );
 }

@@ -10,11 +10,9 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Trophy, Radio, Clock, CheckCircle2 } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
-import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
-import { AdminPagination } from "@/components/admin/admin-pagination";
-import { AdminStatCard } from "@/components/admin/admin-stat-card";
-import { AdminColumnFilterBar, type AdminActiveFilter } from "@/components/admin/admin-column-filter-bar";
-import { TournamentsPanel } from "@/components/admin/tournaments-panel";
+import { StatCard } from "@osthelia/dashboard-ui/components/card";
+import type { AdminActiveFilter } from "@/components/admin/admin-column-filter-bar";
+import { TournamentsTable } from "@/components/admin/tournaments-table";
 import {
   listAdminTournaments,
   listPointTypeOptions,
@@ -71,34 +69,33 @@ export default async function AdminTournamentsPage({
 
   const filterColumns = TOURNAMENT_FILTER_FIELDS.map((field) => ({ value: field, label: t(`columnFilter.${field}`) }));
 
+  const query = { q, active, ...filterQuery };
+
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <AdminStatCard label={t("statTotal")} value={counts.total} icon={Trophy} color="amber" />
-        <AdminStatCard label={t("status.live")} value={counts.live} icon={Radio} color="destructive" />
-        <AdminStatCard label={t("status.upcoming")} value={counts.upcoming} icon={Clock} color="emerald" />
-        <AdminStatCard label={t("status.finished")} value={counts.finished} icon={CheckCircle2} color="muted" />
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <StatCard label={t("statTotal")} value={counts.total} icon={Trophy} tone="warning" />
+        <StatCard label={t("status.live")} value={counts.live} icon={Radio} tone="destructive" />
+        <StatCard label={t("status.upcoming")} value={counts.upcoming} icon={Clock} tone="success" />
+        <StatCard label={t("status.finished")} value={counts.finished} icon={CheckCircle2} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <AdminSearchSortBar
-          searchPlaceholder={t("searchPlaceholder")}
-          searchSubmitLabel={t("searchSubmit")}
-          searchValue={q}
-          sort={sort}
-          direction={direction}
-          activeWithinValue=""
-          activeWithinLabel=""
-          activeWithinOptions={[]}
-          statusValue=""
-          statusLabel=""
-          statusOptions={[]}
-          extraFilters={[
+      <TournamentsTable
+        tournaments={tournaments}
+        canManage={canManage}
+        pointTypeOptions={pointTypeOptions}
+        sortable={{ pathname: "/admin/tournaments", sort, direction, query }}
+        pagination={{ page, totalPages, total }}
+        columnFilters={{ columns: filterColumns, active: filters, baseQuery: { q, active } }}
+        search={{
+          placeholder: t("searchPlaceholder"),
+          value: q,
+          filters: [
             {
               key: "active",
               value: active,
@@ -109,25 +106,8 @@ export default async function AdminTournamentsPage({
                 { value: "inactive", label: t("activeFilterInactive") },
               ],
             },
-          ]}
-        />
-        <AdminColumnFilterBar columns={filterColumns} activeFilters={filters} pathname="/admin/tournaments" baseQuery={{ q, sort, direction, active }} />
-      </div>
-
-      <TournamentsPanel
-        tournaments={tournaments}
-        canManage={canManage}
-        pointTypeOptions={pointTypeOptions}
-        sortable={{ pathname: "/admin/tournaments", sort, direction, query: { q, sort, direction, active, ...filterQuery } }}
-      />
-
-      <AdminPagination
-        pathname="/admin/tournaments"
-        page={page}
-        totalPages={totalPages}
-        total={total}
-        query={{ q, sort, direction, active, ...filterQuery }}
-        label={`${total}`}
+          ],
+        }}
       />
     </div>
   );

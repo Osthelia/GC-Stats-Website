@@ -11,7 +11,7 @@
 import { useTransition } from "react";
 import { RefreshCw } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import { cn } from "@/lib/utils";
 
 /** Re-renders the current server page (live stats), spinning while the new data loads. */

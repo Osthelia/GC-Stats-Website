@@ -6,7 +6,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { cn } from "@/lib/utils";
 import type { LeagueSide } from "@gc-stats/lol-stats-engine";
 

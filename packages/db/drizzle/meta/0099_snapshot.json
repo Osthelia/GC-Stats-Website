@@ -1,5 +1,5 @@
 {
-  "id": "a9f15acc-888e-4642-a9d2-7e8fda2d7aec",
+  "id": "01e0a691-8128-4b41-a0a1-8846ec84172c",
   "prevId": "3aec5317-c490-4f92-9098-759318b65175",
   "version": "7",
   "dialect": "postgresql",
@@ -831,9 +831,10 @@
         },
         "pronouns": {
           "name": "pronouns",
-          "type": "text",
+          "type": "smallint",
           "primaryKey": false,
-          "notNull": false
+          "notNull": false,
+          "default": 2
         },
         "bio": {
           "name": "bio",
@@ -15277,58 +15278,6 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.about_sections": {
-      "name": "about_sections",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "bigserial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "key": {
-          "name": "key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "title": {
-          "name": "title",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "content": {
-          "name": "content",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "order": {
-          "name": "order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "about_sections_key_unique": {
-          "name": "about_sections_key_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "key"
-          ]
-        }
-      },
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false

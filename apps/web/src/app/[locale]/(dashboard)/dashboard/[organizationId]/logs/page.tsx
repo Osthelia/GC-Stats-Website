@@ -16,6 +16,7 @@ import { listOrganizationActivityLog, getOrganizationActivityLogFilterOptions, O
 import { parseEntityId } from "@/lib/entity-id";
 import type { AppLocale } from "@/i18n/routing";
 import { OrgActivityLogPanel } from "@/components/dashboard/org-activity-log-panel";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; organizationId: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -51,15 +52,10 @@ export default async function DashboardOrganizationLogsPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
+      <PageHeader variant="plain" title={t("title")} subtitle={t("subtitle")} />
       <OrgActivityLogPanel
         rows={rows}
-        total={total}
-        page={page}
-        totalPages={totalPages}
+        pagination={{ pathname: `/dashboard/${id}/logs`, page, totalPages, total, query: { q, subject, event } }}
         q={q}
         subject={subject}
         event={event}

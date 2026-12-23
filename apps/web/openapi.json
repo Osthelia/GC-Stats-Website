@@ -1177,10 +1177,16 @@
             ]
           },
           "start_date": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "end_date": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "status": {
             "type": "string"
@@ -2993,7 +2999,10 @@
             ]
           },
           "end_date": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -4448,7 +4457,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v2/players/by-name/{name}"
       }
     },
     "/valorant/v1/players/{id}": {
@@ -4527,7 +4538,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v2/players/{id}"
       }
     },
     "/valorant/v1/players/{id}/teams": {
@@ -4802,7 +4815,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v2/players/{id}/stats"
       }
     },
     "/valorant/v1/players/{id}/agents": {
@@ -5107,7 +5122,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v2/teams/by-name/{name}"
       }
     },
     "/valorant/v1/teams/{id}": {
@@ -5186,7 +5203,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v2/teams/{id}"
       }
     },
     "/valorant/v1/teams/{id}/players": {
@@ -5568,7 +5587,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v2/teams/{id}/maps"
       }
     },
     "/valorant/v1/teams/{id}/weapons": {
@@ -5982,7 +6003,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v3/teams/{id}/matches"
       }
     },
     "/valorant/v1/tournaments/by-name/{name}": {
@@ -6053,7 +6076,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v2/tournaments/by-name/{name}"
       }
     },
     "/valorant/v1/tournaments/{id}": {
@@ -6132,7 +6157,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v2/tournaments/{id}"
       }
     },
     "/valorant/v1/tournaments/{id}/logos": {
@@ -6280,7 +6307,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v3/matches/{id}"
       }
     },
     "/valorant/v2/matches/{id}": {
@@ -6359,7 +6388,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v3/matches/{id}"
       }
     },
     "/valorant/v3/matches/{id}": {
@@ -8347,7 +8378,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v3/teams/{id}/matches"
       }
     },
     "/valorant/v2/teams/by-name/{name}/matches": {
@@ -8529,7 +8562,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v3/teams/by-name/{name}/matches"
       }
     },
     "/valorant/v2/teams/{id}/maps": {
@@ -9139,7 +9174,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v3/players/{id}/matches"
       }
     },
     "/valorant/v2/players/by-name/{name}/matches": {
@@ -9321,7 +9358,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v3/players/by-name/{name}/matches"
       }
     },
     "/valorant/v2/players/{id}/staff-tournaments": {
@@ -10095,7 +10134,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v3/tournaments/{id}/matches"
       }
     },
     "/valorant/v2/tournaments/by-name/{name}/matches": {
@@ -10266,7 +10307,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v3/tournaments/by-name/{name}/matches"
       }
     },
     "/valorant/v2/tournaments/{id}/maps": {
@@ -11507,7 +11550,9 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true,
+        "x-replaced-by": "/valorant/v3/matches"
       }
     },
     "/valorant/v2/teams": {
@@ -11974,6 +12019,4399 @@
           },
           "401": {
             "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/players": {
+      "get": {
+        "summary": "List players",
+        "tags": [
+          "Players"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Prefix match on the player's handle."
+            },
+            "required": false,
+            "description": "Prefix match on the player's handle.",
+            "name": "handle",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Alpha 3 country code (e.g. \"FRA\")."
+            },
+            "required": false,
+            "description": "Alpha 3 country code (e.g. \"FRA\").",
+            "name": "country_code",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "required": false,
+            "name": "is_active",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "description": "Sort by handle, defaults to \"asc\"."
+            },
+            "required": false,
+            "description": "Sort by handle, defaults to \"asc\".",
+            "name": "direction",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated player listing, sorted by handle.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedPlayers"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/players/{id}": {
+      "get": {
+        "summary": "Get a player's full profile",
+        "description": "Ratelimit cost: 10 per call (bundles achievements, roster, last matches and press in one response).",
+        "tags": [
+          "Players"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "123",
+              "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\")."
+            },
+            "required": true,
+            "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\").",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The player plus their Liquipedia link, claimed flag, themed photo, achievements, last 20 matches, current and past teams (name and logos at the time, plus current name), last 10 tournaments (placement, W/L) and last 10 press articles.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerFullResponseV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/players/by-name/{name}": {
+      "get": {
+        "summary": "Search players by handle, full profile",
+        "description": "Ratelimit cost: 10 per call (bundles achievements, roster, last matches and press in one response).",
+        "tags": [
+          "Players"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "sentinels",
+              "description": "Case insensitive prefix match."
+            },
+            "required": true,
+            "description": "Case insensitive prefix match.",
+            "name": "name",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Players whose handle starts with the given string, each with their full V2 profile.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlayerFullResponseV2"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/players/{id}/matches": {
+      "get": {
+        "summary": "Get a player's match history",
+        "tags": [
+          "Players"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "123",
+              "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\")."
+            },
+            "required": true,
+            "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\").",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-01-01",
+              "description": "Inclusive lower bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive lower bound (YYYY-MM-DD).",
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-12-31",
+              "description": "Inclusive upper bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive upper bound (YYYY-MM-DD).",
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament.",
+            "name": "tournament_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to matches against this team id."
+            },
+            "required": false,
+            "description": "Restricts to matches against this team id.",
+            "name": "opponent_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "live",
+                "completed"
+              ]
+            },
+            "required": false,
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament stage."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament stage.",
+            "name": "phase_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Restricts to a single round label (e.g. \"Grand Final\")."
+            },
+            "required": false,
+            "description": "Restricts to a single round label (e.g. \"Grand Final\").",
+            "name": "round_name",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Same as the V2 endpoint, with a full phase object (id, name, type, status, order, dates) instead of phase_id on each match. The phase_id filter is unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedMatchesV3"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/players/by-name/{name}/matches": {
+      "get": {
+        "summary": "Get a player's match history, resolved by name",
+        "tags": [
+          "Players"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "sentinels",
+              "description": "Case insensitive prefix match."
+            },
+            "required": true,
+            "description": "Case insensitive prefix match.",
+            "name": "name",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-01-01",
+              "description": "Inclusive lower bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive lower bound (YYYY-MM-DD).",
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-12-31",
+              "description": "Inclusive upper bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive upper bound (YYYY-MM-DD).",
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament.",
+            "name": "tournament_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to matches against this team id."
+            },
+            "required": false,
+            "description": "Restricts to matches against this team id.",
+            "name": "opponent_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "live",
+                "completed"
+              ]
+            },
+            "required": false,
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament stage."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament stage.",
+            "name": "phase_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Restricts to a single round label (e.g. \"Grand Final\")."
+            },
+            "required": false,
+            "description": "Restricts to a single round label (e.g. \"Grand Final\").",
+            "name": "round_name",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Same as the V2 endpoint, with a full phase object (id, name, type, status, order, dates) instead of phase_id on each match. The phase_id filter is unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedMatchesV3"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/players/{id}/staff-tournaments": {
+      "get": {
+        "summary": "Get the tournaments a player followed as team staff",
+        "tags": [
+          "Players"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "123",
+              "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\")."
+            },
+            "required": true,
+            "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\").",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tournaments played by a team while this person held a staff role on it (coach, analyst, manager, etc.), most recent first. W/L is the team's, on decided matches.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedStaffTournaments"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/players/by-name/{name}/staff-tournaments": {
+      "get": {
+        "summary": "Get the tournaments a player followed as team staff, resolved by name",
+        "tags": [
+          "Players"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "sentinels",
+              "description": "Case insensitive prefix match."
+            },
+            "required": true,
+            "description": "Case insensitive prefix match.",
+            "name": "name",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Same as /valorant/v2/players/{id}/staff-tournaments, for the first player whose handle starts with the given string.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedStaffTournaments"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/teams": {
+      "get": {
+        "summary": "List teams",
+        "tags": [
+          "Teams"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Prefix match on the team's name or short name."
+            },
+            "required": false,
+            "description": "Prefix match on the team's name or short name.",
+            "name": "name",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Alpha 3 country code (e.g. \"FRA\")."
+            },
+            "required": false,
+            "description": "Alpha 3 country code (e.g. \"FRA\").",
+            "name": "country_code",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "required": false,
+            "name": "is_active",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "description": "Sort by name, defaults to \"asc\"."
+            },
+            "required": false,
+            "description": "Sort by name, defaults to \"asc\".",
+            "name": "direction",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated team listing, sorted by name.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedTeams"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/teams/{id}": {
+      "get": {
+        "summary": "Get a team's full profile",
+        "description": "Ratelimit cost: 10 per call (bundles achievements, roster, last matches and press in one response).",
+        "tags": [
+          "Teams"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "123",
+              "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\")."
+            },
+            "required": true,
+            "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\").",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The team plus its Liquipedia link, themed logos, achievements, last 20 matches, current roster, last 10 tournaments (placement, W/L) and last 10 press articles.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamFullResponseV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/teams/by-name/{name}": {
+      "get": {
+        "summary": "Search teams by name, full profile",
+        "description": "Ratelimit cost: 10 per call (bundles achievements, roster, last matches and press in one response).",
+        "tags": [
+          "Teams"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "sentinels",
+              "description": "Case insensitive prefix match."
+            },
+            "required": true,
+            "description": "Case insensitive prefix match.",
+            "name": "name",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Teams whose name or short name starts with the given string, each with its full V2 profile.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TeamFullResponseV2"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/teams/{id}/matches": {
+      "get": {
+        "summary": "Get a team's match history",
+        "tags": [
+          "Teams"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "123",
+              "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\")."
+            },
+            "required": true,
+            "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\").",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-01-01",
+              "description": "Inclusive lower bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive lower bound (YYYY-MM-DD).",
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-12-31",
+              "description": "Inclusive upper bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive upper bound (YYYY-MM-DD).",
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament.",
+            "name": "tournament_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to matches against this team id."
+            },
+            "required": false,
+            "description": "Restricts to matches against this team id.",
+            "name": "opponent_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "live",
+                "completed"
+              ]
+            },
+            "required": false,
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament stage."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament stage.",
+            "name": "phase_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Restricts to a single round label (e.g. \"Grand Final\")."
+            },
+            "required": false,
+            "description": "Restricts to a single round label (e.g. \"Grand Final\").",
+            "name": "round_name",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Same as the V2 endpoint, with a full phase object (id, name, type, status, order, dates) instead of phase_id on each match. The phase_id filter is unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedMatchesV3"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/teams/by-name/{name}/matches": {
+      "get": {
+        "summary": "Get a team's match history, resolved by name",
+        "tags": [
+          "Teams"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "sentinels",
+              "description": "Case insensitive prefix match."
+            },
+            "required": true,
+            "description": "Case insensitive prefix match.",
+            "name": "name",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-01-01",
+              "description": "Inclusive lower bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive lower bound (YYYY-MM-DD).",
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-12-31",
+              "description": "Inclusive upper bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive upper bound (YYYY-MM-DD).",
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament.",
+            "name": "tournament_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to matches against this team id."
+            },
+            "required": false,
+            "description": "Restricts to matches against this team id.",
+            "name": "opponent_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "live",
+                "completed"
+              ]
+            },
+            "required": false,
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament stage."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament stage.",
+            "name": "phase_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Restricts to a single round label (e.g. \"Grand Final\")."
+            },
+            "required": false,
+            "description": "Restricts to a single round label (e.g. \"Grand Final\").",
+            "name": "round_name",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Same as the V2 endpoint, with a full phase object (id, name, type, status, order, dates) instead of phase_id on each match. The phase_id filter is unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedMatchesV3"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/tournaments": {
+      "get": {
+        "summary": "List tournaments",
+        "tags": [
+          "Tournaments"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "region",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "category",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Calendar year of the tournament's start date."
+            },
+            "required": false,
+            "description": "Calendar year of the tournament's start date.",
+            "name": "year",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Left unset returns both active and inactive tournaments."
+            },
+            "required": false,
+            "description": "Left unset returns both active and inactive tournaments.",
+            "name": "active",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "date",
+                "name"
+              ],
+              "description": "Defaults to \"date\" (start_date)."
+            },
+            "required": false,
+            "description": "Defaults to \"date\" (start_date).",
+            "name": "sort",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "description": "Defaults to \"desc\" for date, \"asc\" for name."
+            },
+            "required": false,
+            "description": "Defaults to \"desc\" for date, \"asc\" for name.",
+            "name": "direction",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated tournament listing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedTournaments"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/tournaments/{id}": {
+      "get": {
+        "summary": "Get a tournament's full profile",
+        "tags": [
+          "Tournaments"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "123",
+              "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\")."
+            },
+            "required": true,
+            "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\").",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The tournament plus its Liquipedia link, themed logos, stages (each with its own Liquipedia link) and entrants with their locked roster.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentFullResponseV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/tournaments/by-name/{name}": {
+      "get": {
+        "summary": "Search tournaments by name, full profile",
+        "tags": [
+          "Tournaments"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "sentinels",
+              "description": "Case insensitive prefix match."
+            },
+            "required": true,
+            "description": "Case insensitive prefix match.",
+            "name": "name",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tournaments whose name starts with the given string, each with its full V2 profile.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TournamentFullResponseV2"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/tournaments/{id}/matches": {
+      "get": {
+        "summary": "Get a tournament's match history",
+        "tags": [
+          "Tournaments"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "123",
+              "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\")."
+            },
+            "required": true,
+            "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\").",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-01-01",
+              "description": "Inclusive lower bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive lower bound (YYYY-MM-DD).",
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-12-31",
+              "description": "Inclusive upper bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive upper bound (YYYY-MM-DD).",
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single team's entrant(s)."
+            },
+            "required": false,
+            "description": "Restricts to a single team's entrant(s).",
+            "name": "team_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Restricts to a single round label (e.g. \"Grand Final\")."
+            },
+            "required": false,
+            "description": "Restricts to a single round label (e.g. \"Grand Final\").",
+            "name": "round_name",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament stage."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament stage.",
+            "name": "phase_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "live",
+                "completed"
+              ]
+            },
+            "required": false,
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Same as the V2 endpoint, with a full phase object (id, name, type, status, order, dates) instead of phase_id on each match. The phase_id filter is unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedMatchesV3"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/tournaments/by-name/{name}/matches": {
+      "get": {
+        "summary": "Get a tournament's match history, resolved by name",
+        "tags": [
+          "Tournaments"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "sentinels",
+              "description": "Case insensitive prefix match."
+            },
+            "required": true,
+            "description": "Case insensitive prefix match.",
+            "name": "name",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-01-01",
+              "description": "Inclusive lower bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive lower bound (YYYY-MM-DD).",
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-12-31",
+              "description": "Inclusive upper bound (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive upper bound (YYYY-MM-DD).",
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single team's entrant(s)."
+            },
+            "required": false,
+            "description": "Restricts to a single team's entrant(s).",
+            "name": "team_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Restricts to a single round label (e.g. \"Grand Final\")."
+            },
+            "required": false,
+            "description": "Restricts to a single round label (e.g. \"Grand Final\").",
+            "name": "round_name",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament stage."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament stage.",
+            "name": "phase_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "live",
+                "completed"
+              ]
+            },
+            "required": false,
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Same as the V2 endpoint, with a full phase object (id, name, type, status, order, dates) instead of phase_id on each match. The phase_id filter is unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedMatchesV3"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/tournaments/{id}/groups": {
+      "get": {
+        "summary": "Get a tournament's swiss and round robin groups",
+        "tags": [
+          "Tournaments"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "123",
+              "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\")."
+            },
+            "required": true,
+            "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\").",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to the groups of a single tournament phase."
+            },
+            "required": false,
+            "description": "Restricts to the groups of a single tournament phase.",
+            "name": "phase_id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Every swiss and round robin group of the tournament, with its ranked standings (matches, maps and rounds won and lost, differences, buchholz, points) and its matches grouped by round in play order.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentGroups"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/tournaments/by-name/{name}/groups": {
+      "get": {
+        "summary": "Get a tournament's swiss and round robin groups, resolved by name",
+        "tags": [
+          "Tournaments"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "sentinels",
+              "description": "Case insensitive prefix match."
+            },
+            "required": true,
+            "description": "Case insensitive prefix match.",
+            "name": "name",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to the groups of a single tournament phase."
+            },
+            "required": false,
+            "description": "Restricts to the groups of a single tournament phase.",
+            "name": "phase_id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Same as /valorant/v3/tournaments/{id}/groups, for the first tournament whose name starts with the given string.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentGroups"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/matches": {
+      "get": {
+        "summary": "List matches",
+        "tags": [
+          "Matches"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-01-01",
+              "description": "Inclusive lower bound on the match date (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive lower bound on the match date (YYYY-MM-DD).",
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-12-31",
+              "description": "Inclusive upper bound on the match date (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive upper bound on the match date (YYYY-MM-DD).",
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to matches where this team played, either side."
+            },
+            "required": false,
+            "description": "Restricts to matches where this team played, either side.",
+            "name": "team_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament.",
+            "name": "tournament_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single stage."
+            },
+            "required": false,
+            "description": "Restricts to a single stage.",
+            "name": "phase_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Restricts to a single round label (e.g. \"Grand Final\")."
+            },
+            "required": false,
+            "description": "Restricts to a single round label (e.g. \"Grand Final\").",
+            "name": "round_name",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "live",
+                "completed"
+              ]
+            },
+            "required": false,
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Same as the V2 endpoint, with a full phase object (id, name, type, status, order, dates) instead of phase_id on each match. The phase_id filter is unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedMatchesV3"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/organization/{id}": {
+      "get": {
+        "summary": "Get an organization's full profile",
+        "description": "Ratelimit cost: 10 per call (bundles achievements, roster, last matches and press in one response).",
+        "tags": [
+          "Organizations"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "123",
+              "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\")."
+            },
+            "required": true,
+            "description": "Positive integer id, passed as a URL path segment (e.g. \"/teams/123\").",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The organization plus its themed logos, members (current/former), stream channels, last 10 VODs and last 10 press articles.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationFullResponseV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/organization/by-name/{name}": {
+      "get": {
+        "summary": "Search organizations by name, full profile",
+        "description": "Ratelimit cost: 10 per call (bundles achievements, roster, last matches and press in one response).",
+        "tags": [
+          "Organizations"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "sentinels",
+              "description": "Case insensitive prefix match."
+            },
+            "required": true,
+            "description": "Case insensitive prefix match.",
+            "name": "name",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Organizations whose name starts with the given string, each with its full V2 profile.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrganizationFullResponseV2"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/news": {
+      "get": {
+        "summary": "List published news articles",
+        "tags": [
+          "News"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-01-01",
+              "description": "Inclusive lower bound on the publish date (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive lower bound on the publish date (YYYY-MM-DD).",
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-12-31",
+              "description": "Inclusive upper bound on the publish date (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive upper bound on the publish date (YYYY-MM-DD).",
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Restricts to a single article language (e.g. \"en\")."
+            },
+            "required": false,
+            "description": "Restricts to a single article language (e.g. \"en\").",
+            "name": "lang",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to articles published by this organization."
+            },
+            "required": false,
+            "description": "Restricts to articles published by this organization.",
+            "name": "organization_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to articles about this team."
+            },
+            "required": false,
+            "description": "Restricts to articles about this team.",
+            "name": "team_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to articles about this player."
+            },
+            "required": false,
+            "description": "Restricts to articles about this player.",
+            "name": "person_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to articles about this tournament."
+            },
+            "required": false,
+            "description": "Restricts to articles about this tournament.",
+            "name": "tournament_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated published news listing, most recent first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedNews"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/vods": {
+      "get": {
+        "summary": "List VODs",
+        "tags": [
+          "VODs"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-01-01",
+              "description": "Inclusive lower bound on the match date (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive lower bound on the match date (YYYY-MM-DD).",
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-12-31",
+              "description": "Inclusive upper bound on the match date (YYYY-MM-DD)."
+            },
+            "required": false,
+            "description": "Inclusive upper bound on the match date (YYYY-MM-DD).",
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single tournament."
+            },
+            "required": false,
+            "description": "Restricts to a single tournament.",
+            "name": "tournament_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to VODs of matches where this team played, either side."
+            },
+            "required": false,
+            "description": "Restricts to VODs of matches where this team played, either side.",
+            "name": "team_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to VODs published by this organization."
+            },
+            "required": false,
+            "description": "Restricts to VODs published by this organization.",
+            "name": "organization_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "description": "Restricts to a single match."
+            },
+            "required": false,
+            "description": "Restricts to a single match.",
+            "name": "match_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Restricts to a single VOD language (e.g. \"en\")."
+            },
+            "required": false,
+            "description": "Restricts to a single VOD language (e.g. \"en\").",
+            "name": "language_code",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "1",
+              "description": "1 indexed, defaults to 1."
+            },
+            "required": false,
+            "description": "1 indexed, defaults to 1.",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "20",
+              "description": "Defaults to 20, capped at 50."
+            },
+            "required": false,
+            "description": "Defaults to 20, capped at 50.",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated VOD listing, most recent match first, each with its match and publishing organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedVods"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/search": {
+      "get": {
+        "summary": "Search teams, players, tournaments and organizations",
+        "tags": [
+          "Search"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "example": "liquid",
+              "description": "Search term, at least 2 characters."
+            },
+            "required": true,
+            "description": "Search term, at least 2 characters.",
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$",
+              "example": "5",
+              "description": "Max results per entity type, defaults to 5, capped at 20."
+            },
+            "required": false,
+            "description": "Max results per entity type, defaults to 5, capped at 20.",
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Up to `limit` best matching results per entity type, same ranking as the site's search.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResults"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/matches/{id}": {
+      "get": {
+        "summary": "Get a match with its games",
+        "tags": [
+          "Matches"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "example": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The match, every game of the series with draft and scoreboard.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "tournament_id": {
+                      "type": "number"
+                    },
+                    "scheduled_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "best_of": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "patch": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "round_name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "team_a": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "team": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "number"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name"
+                          ]
+                        },
+                        "score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "team",
+                        "score"
+                      ]
+                    },
+                    "team_b": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "team": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "number"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name"
+                          ]
+                        },
+                        "score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "team",
+                        "score"
+                      ]
+                    },
+                    "games": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "order": {
+                            "type": "number"
+                          },
+                          "is_completed": {
+                            "type": "boolean"
+                          },
+                          "is_forfeit": {
+                            "type": "boolean"
+                          },
+                          "duration_seconds": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "winner_team_id": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "teams": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "team_id": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "side": {
+                                  "type": "string",
+                                  "enum": [
+                                    "blue",
+                                    "red"
+                                  ]
+                                },
+                                "kills": {
+                                  "type": "number"
+                                },
+                                "gold": {
+                                  "type": "number"
+                                },
+                                "towers": {
+                                  "type": "number"
+                                },
+                                "inhibitors": {
+                                  "type": "number"
+                                },
+                                "dragons": {
+                                  "type": "number"
+                                },
+                                "dragon_types": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "barons": {
+                                  "type": "number"
+                                },
+                                "heralds": {
+                                  "type": "number"
+                                },
+                                "grubs": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "team_id",
+                                "side",
+                                "kills",
+                                "gold",
+                                "towers",
+                                "inhibitors",
+                                "dragons",
+                                "dragon_types",
+                                "barons",
+                                "heralds",
+                                "grubs"
+                              ]
+                            }
+                          },
+                          "draft": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "step": {
+                                  "type": "number"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "ban",
+                                    "pick"
+                                  ]
+                                },
+                                "side": {
+                                  "type": "string",
+                                  "enum": [
+                                    "blue",
+                                    "red"
+                                  ]
+                                },
+                                "champion_name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "step",
+                                "type",
+                                "side",
+                                "champion_name"
+                              ]
+                            }
+                          },
+                          "players": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "person_id": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "handle": {
+                                  "type": "string"
+                                },
+                                "team_id": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "champion_name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "role": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "has_stats": {
+                                  "type": "boolean"
+                                },
+                                "kills": {
+                                  "type": "number"
+                                },
+                                "deaths": {
+                                  "type": "number"
+                                },
+                                "assists": {
+                                  "type": "number"
+                                },
+                                "kill_participation": {
+                                  "type": "number"
+                                },
+                                "cs_per_minute": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "gold_per_minute": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "summoner_spells": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "keystone": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "secondary_tree": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "person_id",
+                                "handle",
+                                "team_id",
+                                "champion_name",
+                                "role",
+                                "has_stats",
+                                "kills",
+                                "deaths",
+                                "assists",
+                                "kill_participation",
+                                "cs_per_minute",
+                                "gold_per_minute",
+                                "items",
+                                "summoner_spells",
+                                "keystone",
+                                "secondary_tree"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "order",
+                          "is_completed",
+                          "is_forfeit",
+                          "duration_seconds",
+                          "winner_team_id",
+                          "teams",
+                          "draft",
+                          "players"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "tournament_id",
+                    "scheduled_at",
+                    "status",
+                    "best_of",
+                    "patch",
+                    "round_name",
+                    "team_a",
+                    "team_b",
+                    "games"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/players/{id}/stats": {
+      "get": {
+        "summary": "Get a player's stats per champion",
+        "tags": [
+          "Players"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "example": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "2026-01-01"
+            },
+            "required": false,
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "2026-12-31"
+            },
+            "required": false,
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "Ahri"
+            },
+            "required": false,
+            "name": "champion",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "top",
+                "jungle",
+                "mid",
+                "adc",
+                "support"
+              ]
+            },
+            "required": false,
+            "name": "role",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "patch",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "required": false,
+            "name": "tournament_id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One entry per champion played.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "champion_name": {
+                        "type": "string"
+                      },
+                      "games_played": {
+                        "type": "number"
+                      },
+                      "games_with_stats": {
+                        "type": "number"
+                      },
+                      "wins": {
+                        "type": "number"
+                      },
+                      "kills": {
+                        "type": "number"
+                      },
+                      "deaths": {
+                        "type": "number"
+                      },
+                      "assists": {
+                        "type": "number"
+                      },
+                      "kda": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "kill_participation": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cs_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "gold_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "damage_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "vision_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "gold_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "xp_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cs_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "champion_name",
+                      "games_played",
+                      "games_with_stats",
+                      "wins",
+                      "kills",
+                      "deaths",
+                      "assists",
+                      "kda",
+                      "kill_participation",
+                      "cs_per_minute",
+                      "gold_per_minute",
+                      "damage_per_minute",
+                      "vision_per_minute",
+                      "gold_diff_15",
+                      "xp_diff_15",
+                      "cs_diff_15"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/players/by-name/{name}/stats": {
+      "get": {
+        "summary": "Get a player's stats per champion, by handle",
+        "tags": [
+          "Players"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "Name"
+            },
+            "required": true,
+            "name": "name",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "2026-01-01"
+            },
+            "required": false,
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "2026-12-31"
+            },
+            "required": false,
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "Ahri"
+            },
+            "required": false,
+            "name": "champion",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "top",
+                "jungle",
+                "mid",
+                "adc",
+                "support"
+              ]
+            },
+            "required": false,
+            "name": "role",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "patch",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "required": false,
+            "name": "tournament_id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One entry per champion played.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "champion_name": {
+                        "type": "string"
+                      },
+                      "games_played": {
+                        "type": "number"
+                      },
+                      "games_with_stats": {
+                        "type": "number"
+                      },
+                      "wins": {
+                        "type": "number"
+                      },
+                      "kills": {
+                        "type": "number"
+                      },
+                      "deaths": {
+                        "type": "number"
+                      },
+                      "assists": {
+                        "type": "number"
+                      },
+                      "kda": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "kill_participation": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cs_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "gold_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "damage_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "vision_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "gold_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "xp_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cs_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "champion_name",
+                      "games_played",
+                      "games_with_stats",
+                      "wins",
+                      "kills",
+                      "deaths",
+                      "assists",
+                      "kda",
+                      "kill_participation",
+                      "cs_per_minute",
+                      "gold_per_minute",
+                      "damage_per_minute",
+                      "vision_per_minute",
+                      "gold_diff_15",
+                      "xp_diff_15",
+                      "cs_diff_15"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/tournaments/{id}/stats": {
+      "get": {
+        "summary": "Get a tournament's player stats",
+        "tags": [
+          "Tournaments"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "example": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "2026-01-01"
+            },
+            "required": false,
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "2026-12-31"
+            },
+            "required": false,
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "Ahri"
+            },
+            "required": false,
+            "name": "champion",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "top",
+                "jungle",
+                "mid",
+                "adc",
+                "support"
+              ]
+            },
+            "required": false,
+            "name": "role",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "patch",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One entry per player.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "person_id": {
+                        "type": "number"
+                      },
+                      "handle": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "games_played": {
+                        "type": "number"
+                      },
+                      "games_with_stats": {
+                        "type": "number"
+                      },
+                      "wins": {
+                        "type": "number"
+                      },
+                      "kills": {
+                        "type": "number"
+                      },
+                      "deaths": {
+                        "type": "number"
+                      },
+                      "assists": {
+                        "type": "number"
+                      },
+                      "kda": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "kill_participation": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cs_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "gold_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "damage_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "vision_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "gold_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "xp_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cs_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "person_id",
+                      "handle",
+                      "games_played",
+                      "games_with_stats",
+                      "wins",
+                      "kills",
+                      "deaths",
+                      "assists",
+                      "kda",
+                      "kill_participation",
+                      "cs_per_minute",
+                      "gold_per_minute",
+                      "damage_per_minute",
+                      "vision_per_minute",
+                      "gold_diff_15",
+                      "xp_diff_15",
+                      "cs_diff_15"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lol/v1/tournaments/by-name/{name}/stats": {
+      "get": {
+        "summary": "Get a tournament's player stats, by name",
+        "tags": [
+          "Tournaments"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "Name"
+            },
+            "required": true,
+            "name": "name",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "2026-01-01"
+            },
+            "required": false,
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "2026-12-31"
+            },
+            "required": false,
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "Ahri"
+            },
+            "required": false,
+            "name": "champion",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "top",
+                "jungle",
+                "mid",
+                "adc",
+                "support"
+              ]
+            },
+            "required": false,
+            "name": "role",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "patch",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One entry per player.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "person_id": {
+                        "type": "number"
+                      },
+                      "handle": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "games_played": {
+                        "type": "number"
+                      },
+                      "games_with_stats": {
+                        "type": "number"
+                      },
+                      "wins": {
+                        "type": "number"
+                      },
+                      "kills": {
+                        "type": "number"
+                      },
+                      "deaths": {
+                        "type": "number"
+                      },
+                      "assists": {
+                        "type": "number"
+                      },
+                      "kda": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "kill_participation": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cs_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "gold_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "damage_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "vision_per_minute": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "gold_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "xp_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cs_diff_15": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "person_id",
+                      "handle",
+                      "games_played",
+                      "games_with_stats",
+                      "wins",
+                      "kills",
+                      "deaths",
+                      "assists",
+                      "kda",
+                      "kill_participation",
+                      "cs_per_minute",
+                      "gold_per_minute",
+                      "damage_per_minute",
+                      "vision_per_minute",
+                      "gold_diff_15",
+                      "xp_diff_15",
+                      "cs_diff_15"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A path or query parameter failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid x-api-key header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource matches the given id.",
             "content": {
               "application/json": {
                 "schema": {

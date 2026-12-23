@@ -17,10 +17,10 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { CheckIcon, ExternalLinkIcon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { Tabs, TabsList, TabsTrigger } from "@osthelia/dashboard-ui/components/tabs";
 import { LiquipediaMappingTable, type RowState } from "@/components/admin/liquipedia-mapping-table";
 import { saveLiquipediaTeamNames, type LiquipediaRowError } from "@/actions/admin-liquipedia";
 import { parseParticipantNames, suggestTeamMatches } from "@/lib/liquipedia-team-match";
@@ -49,17 +49,17 @@ export function TournamentLiquipediaPanel({ tournamentId, stages, canManage }: {
 
   return (
     <div className="flex flex-col gap-4">
-      <Tabs value={stageId} onValueChange={(value) => setStageId(Number(value))}>
+      <Tabs value={String(stageId)} onValueChange={(value) => setStageId(Number(value))}>
         <TabsList className="h-auto flex-wrap">
           {stages.map((s) => {
             const linked = s.teams.filter((team) => team.liquipediaName).length;
             return (
-              <TabsTrigger key={s.id} value={s.id} className="gap-2">
+              <TabsTrigger key={s.id} value={String(s.id)} className="gap-2">
                 {s.name}
                 <span
                   className={cn(
                     "rounded px-1.5 text-[10px] tabular-nums",
-                    linked === s.teams.length ? "bg-emerald-500/15 text-emerald-400" : "bg-amber-500/15 text-amber-400",
+                    linked === s.teams.length ? "bg-success/15 text-success" : "bg-warning/15 text-warning",
                   )}
                 >
                   {linked}/{s.teams.length}
@@ -185,96 +185,89 @@ function StagePanel({ tournamentId, stage, canManage }: { tournamentId: number; 
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-      <Card className="lg:col-span-1">
-        <CardHeader>
-          <CardTitle className="text-base">{t("wikicodeTitle")}</CardTitle>
-          <CardDescription>{t("wikicodeDescription")}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          {stage.liquipediaLink && (
-            <a
-              href={stage.liquipediaLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-sky-400 transition-opacity hover:underline active:opacity-60"
-            >
-              <ExternalLinkIcon className="size-3.5" />
-              {t("stageLink")}
-            </a>
-          )}
-          <Textarea
-            rows={10}
-            value={wikicode}
-            onChange={(e) => setWikicode(e.target.value)}
-            placeholder={t("wikicodePlaceholder")}
-            className="font-mono text-xs"
-          />
-          <div className="flex flex-wrap items-center gap-3">
-            <Button variant="outline" onClick={handleAnalyze} disabled={wikicode.trim() === ""}>
-              {t("analyzeButton")}
-            </Button>
-            {parsedNames !== null && (
-              <span className={cn("text-xs", parsedNames.length === 0 ? "text-destructive" : "text-muted-foreground")}>
-                {parsedNames.length === 0 ? t("noNamesFound") : t("parsedCount", { count: parsedNames.length })}
-              </span>
-            )}
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card className="lg:col-span-2">
-        <CardHeader>
-          <CardTitle className="text-base">{t("tableTitle", { missing: missingCount, total: stage.teams.length })}</CardTitle>
-          <CardDescription>{t("toggleHint")}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          <button
-            type="button"
-            onClick={() => setShowLinked((v) => !v)}
-            className="flex w-fit items-center gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground active:opacity-60"
+      <AdminSectionCard className="lg:col-span-1" title={t("wikicodeTitle")} description={t("wikicodeDescription")} contentClassName="flex flex-col gap-3">
+        {stage.liquipediaLink && (
+          <a
+            href={stage.liquipediaLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm text-sky-400 transition-opacity hover:underline active:opacity-60"
           >
-            <span
-              className={cn(
-                "flex size-4 items-center justify-center rounded border",
-                showLinked ? "border-primary bg-primary text-primary-foreground" : "border-input",
-              )}
-            >
-              {showLinked && <CheckIcon className="size-3" />}
+            <ExternalLinkIcon className="size-3.5" />
+            {t("stageLink")}
+          </a>
+        )}
+        <Textarea
+          rows={10}
+          value={wikicode}
+          onChange={(e) => setWikicode(e.target.value)}
+          placeholder={t("wikicodePlaceholder")}
+          className="font-mono text-xs"
+        />
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="outline" onClick={handleAnalyze} disabled={wikicode.trim() === ""}>
+            {t("analyzeButton")}
+          </Button>
+          {parsedNames !== null && (
+            <span className={cn("text-xs", parsedNames.length === 0 ? "text-destructive" : "text-muted-foreground")}>
+              {parsedNames.length === 0 ? t("noNamesFound") : t("parsedCount", { count: parsedNames.length })}
             </span>
-            {t("showLinked")}
-          </button>
+          )}
+        </div>
+      </AdminSectionCard>
 
-          {missingCount === 0 && !showLinked ? (
-            <p className="rounded-md border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-400">{t("allLinked")}</p>
-          ) : (
-            <LiquipediaMappingTable
-              items={visibleTeams.map((team) => ({ id: team.teamId, label: team.displayName, currentName: team.liquipediaName }))}
-              rows={rows}
-              rowErrors={rowErrors}
-              suggestions={availableNames}
-              canManage={canManage}
-              labelColumn={t("columnTeam")}
-              errorText={(error) => t(`error.${error.error}`, { team: error.teamName ?? "" })}
-              onToggle={toggleRow}
-              onEditName={editName}
-            />
-          )}
+      <AdminSectionCard
+        className="lg:col-span-2"
+        title={t("tableTitle", { missing: missingCount, total: stage.teams.length })}
+        description={t("toggleHint")}
+        contentClassName="flex flex-col gap-3"
+      >
+        <button
+          type="button"
+          onClick={() => setShowLinked((v) => !v)}
+          className="flex w-fit items-center gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground active:opacity-60"
+        >
+          <span
+            className={cn(
+              "flex size-4 items-center justify-center rounded border",
+              showLinked ? "border-primary bg-primary text-primary-foreground" : "border-input",
+            )}
+          >
+            {showLinked && <CheckIcon className="size-3" />}
+          </span>
+          {t("showLinked")}
+        </button>
 
-          {formError && (
-            <p role="alert" className="text-xs text-destructive">
-              {formError}
-            </p>
-          )}
-          {canManage && (
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs text-muted-foreground">{t("checkedCount", { count: checkedCount })}</span>
-              <Button onClick={handleSave} disabled={isPending || checkedCount === 0}>
-                {isPending ? t("saving") : t("saveButton")}
-              </Button>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+        {missingCount === 0 && !showLinked ? (
+          <p className="rounded-xl border border-success/30 bg-success/10 p-3 text-sm text-success">{t("allLinked")}</p>
+        ) : (
+          <LiquipediaMappingTable
+            items={visibleTeams.map((team) => ({ id: team.teamId, label: team.displayName, currentName: team.liquipediaName }))}
+            rows={rows}
+            rowErrors={rowErrors}
+            suggestions={availableNames}
+            canManage={canManage}
+            labelColumn={t("columnTeam")}
+            errorText={(error) => t(`error.${error.error}`, { team: error.teamName ?? "" })}
+            onToggle={toggleRow}
+            onEditName={editName}
+          />
+        )}
+
+        {formError && (
+          <p role="alert" className="text-xs text-destructive">
+            {formError}
+          </p>
+        )}
+        {canManage && (
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-muted-foreground">{t("checkedCount", { count: checkedCount })}</span>
+            <Button onClick={handleSave} disabled={isPending || checkedCount === 0}>
+              {isPending ? t("saving") : t("saveButton")}
+            </Button>
+          </div>
+        )}
+      </AdminSectionCard>
     </div>
   );
 }

@@ -60,7 +60,7 @@ export function LogoChangeSection({
   const isPerson = subjectType === "person";
 
   const [edits, setEdits] = useState<Record<string, EditState>>(() =>
-    Object.fromEntries(logos.map((l) => [l.id, { theme: l.theme ?? NO_THEME, since: l.since ?? today(), until: l.until ?? "", deleted: false }])),
+    Object.fromEntries(logos.map((l) => [l.id, { theme: l.theme ?? NO_THEME, since: l.since ?? "", until: l.until ?? "", deleted: false }])),
   );
 
   const current = logos.find((l) => l.isOngoing && l.isVisible) ?? null;
@@ -91,7 +91,7 @@ export function LogoChangeSection({
         ops.push({ type: "delete", logoId: entry.id });
         continue;
       }
-      const changed = (edit.theme || null) !== entry.theme || edit.since !== (entry.since ?? today()) || (edit.until || null) !== entry.until;
+      const changed = (edit.theme || null) !== entry.theme || edit.since !== (entry.since ?? "") || (edit.until || null) !== entry.until;
       if (changed) ops.push({ type: "edit", logoId: entry.id, theme: edit.theme || null, since: edit.since, until: edit.until || null });
     }
     onOperationsChange(ops);
@@ -187,7 +187,7 @@ export function LogoChangeSection({
       ) : (
         <div className="flex flex-col gap-2 border-t border-neutral-800 pt-4">
           <span className="text-[13px] font-medium text-neutral-300">{t("addNew")}</span>
-          <ImageUploadField id="logo-change-file" preset="logo" variant="public" file={newFile} onChange={(file) => handleFile(file)} />
+          <ImageUploadField id="logo-change-file" preset="logo" file={newFile} onChange={(file) => handleFile(file)} />
           <div className="flex flex-wrap items-center gap-2">
             <PublicSelect
               value={newTheme}

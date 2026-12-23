@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - teams
  *
  * Query helpers for the API v2 team endpoints: listing, profile, roster,
@@ -9,6 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+import { englishPlacementLabel } from "@/lib/placement-en";
 import { and, asc, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { readDb as db } from "@gc-stats/db/client";
 import { organizations, gameTables, type valorantTables } from "@gc-stats/db";
@@ -45,7 +46,7 @@ async function getTeamAchievementsV2(game: GameSlug, teamId: number): Promise<Ap
   const rows = await db
     .select({
       placement: stageQualifications.placement,
-      placementLabel: stageQualifications.placementLabel,
+      placementTo: stageQualifications.placementTo,
       tournamentId: tournaments.id,
       tournamentName: tournaments.name,
       endDate: tournaments.endDate,
@@ -66,7 +67,7 @@ async function getTeamAchievementsV2(game: GameSlug, teamId: number): Promise<Ap
       tournament_id: r.tournamentId,
       tournament_name: r.tournamentName,
       placement: r.placement,
-      placement_label: r.placementLabel,
+      placement_label: englishPlacementLabel(r.placement, r.placementTo ?? r.placement),
       end_date: r.endDate,
     }));
 

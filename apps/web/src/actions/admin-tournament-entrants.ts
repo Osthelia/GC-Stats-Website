@@ -11,15 +11,17 @@
 
 "use server";
 
-import { and, eq, ne } from "drizzle-orm";
+import { MAX_NUMBER } from "@/lib/admin-validation";
+import { and, eq, ne, or } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { PERMISSIONS, gameTables } from "@gc-stats/db";
+import { PERMISSIONS, gameTables, leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
 import { logActivity, diffChanges, type ActivityChanges, type ActivityLogClient } from "@/lib/activity-log";
 import { searchTournamentsQuery, type TournamentPickerResult } from "@/lib/tournament-search";
 import { QUALIFICATION_MODES, type QualificationMode } from "@/lib/entrant-qualification-source";
 import { recomputeTournamentBuchholz } from "@/lib/bracket/group-progression";
-import type { GameSlug } from "@gc-stats/db/game";
+import { gameHasSeriesGames, type GameSlug } from "@gc-stats/db/game";
+import { summarizeNames } from "@/lib/summarize-names";
 
 async function requireTournamentsActor(game: GameSlug): Promise<string> {
   const access = await requireActorPermission(PERMISSIONS.tournamentsManage, game);
@@ -119,7 +121,7 @@ async function validateEntrant(game: GameSlug, tournamentId: number, input: Entr
   else if (displayName.length > 255) fieldErrors.displayName = "tooLong";
 
   if (input.seed !== null) {
-    if (!Number.isInteger(input.seed) || input.seed < 1) fieldErrors.seed = "invalid";
+    if (!Number.isInteger(input.seed) || input.seed < 1 || input.seed > MAX_NUMBER) fieldErrors.seed = "invalid";
     else {
       const conditions = [eq(entrants.tournamentId, tournamentId), eq(entrants.seed, input.seed)];
       if (excludeId !== undefined) conditions.push(ne(entrants.id, excludeId));
@@ -301,7 +303,39 @@ export async function quickCreateTeamEntrant(game: GameSlug, tournamentId: numbe
   return { ok: true, id: created.id };
 }
 
-export type RemoveEntrantResult = { ok: true } | { ok: false; error: "notFound" | "inUse" };
+export type RemoveEntrantResult = { ok: true } | { ok: false; error: "notFound" | "inUse" } | { ok: false; error: "inMatches"; matches: string };
+
+/** The matches that still name the entrant, in their slots or in the data recorded under them. */
+async function findEntrantMatchIds(game: GameSlug, entrantId: number): Promise<number[]> {
+  const { matches } = gameTables(game);
+  const slots = db
+    .select({ id: matches.id })
+    .from(matches)
+    .where(or(eq(matches.entrantAId, entrantId), eq(matches.entrantBId, entrantId), eq(matches.winnerId, entrantId)));
+  const queries: PromiseLike<{ id: number }[]>[] = [slots];
+  if (gameHasSeriesGames(game)) {
+    const { games, gamePlayerStats } = leagueTablesOf(game);
+    queries.push(
+      db.select({ id: games.matchId }).from(games).where(eq(games.winnerEntrantId, entrantId)),
+      db
+        .select({ id: games.matchId })
+        .from(gamePlayerStats)
+        .innerJoin(games, eq(games.id, gamePlayerStats.gameId))
+        .where(eq(gamePlayerStats.entrantId, entrantId)),
+    );
+  } else {
+    const { maps, matchVetos, mapPlayerStats } = valorantTablesOf(game);
+    queries.push(
+      db
+        .select({ id: matchVetos.matchId })
+        .from(matchVetos)
+        .where(or(eq(matchVetos.entrantId, entrantId), eq(matchVetos.sidePickedByEntrantId, entrantId))),
+      db.select({ id: maps.matchId }).from(mapPlayerStats).innerJoin(maps, eq(maps.id, mapPlayerStats.mapId)).where(eq(mapPlayerStats.entrantId, entrantId)),
+    );
+  }
+  const rows = (await Promise.all(queries)).flat();
+  return [...new Set(rows.map((r) => r.id))].sort((a, b) => a - b);
+}
 
 export async function removeEntrant(game: GameSlug, id: number, tournamentId: number): Promise<RemoveEntrantResult> {
   const { entrants } = gameTables(game);
@@ -313,6 +347,9 @@ export async function removeEntrant(game: GameSlug, id: number, tournamentId: nu
     .where(and(eq(entrants.id, id), eq(entrants.tournamentId, tournamentId)))
     .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
+
+  const matchIds = await findEntrantMatchIds(game, id);
+  if (matchIds.length > 0) return { ok: false, error: "inMatches", matches: summarizeNames(matchIds.map((matchId) => `#${matchId}`)) };
 
   try {
     await db.transaction(async (tx) => {

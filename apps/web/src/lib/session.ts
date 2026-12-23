@@ -12,10 +12,22 @@
 
 import { cache } from "react";
 import { headers } from "next/headers";
+import { eq } from "drizzle-orm";
 import type { Session } from "next-auth";
-import { SESSION_COOKIE } from "@osthelia/auth/server";
+import { SESSION_COOKIE, type Profile } from "@osthelia/auth/server";
+import { adminDb as db } from "@gc-stats/db/client";
+import { users } from "@gc-stats/db";
 import { ostheliaServer } from "@/lib/osthelia";
-import { upsertGcStatsUser } from "@/lib/osthelia-profile";
+import { mirrorOstheliaUser } from "@/lib/osthelia-user-mirror";
+
+/**
+ * The webhook keeps the site's copy of an account current. Only a user without a row yet (a first visit) is copied
+ * here, so that the row exists before anything reads it.
+ */
+export async function ensureUserRow(profile: Profile): Promise<void> {
+  const [row] = await db.select({ id: users.id }).from(users).where(eq(users.id, profile.id)).limit(1);
+  if (!row) await mirrorOstheliaUser(profile);
+}
 
 /**
  * Once per request: the site layout and the page both need it, and each read
@@ -25,7 +37,7 @@ export const getSession = cache(async (): Promise<Session | null> => {
   const session = await ostheliaServer.getSession(await headers());
   if (!session) return null;
   // The site's own row (foreign keys, site columns) exists before anything reads it.
-  await ostheliaServer.ensureSiteUser(session, upsertGcStatsUser);
+  await ostheliaServer.ensureSiteUser(session, ensureUserRow);
   const { user } = session;
   return {
     user: { id: user.id, name: user.name, email: user.email, image: user.picture, username: user.username },

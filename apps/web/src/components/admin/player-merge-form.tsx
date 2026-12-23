@@ -11,11 +11,13 @@
 import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Loader2Icon } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { PersonPicker } from "@/components/admin/person-picker";
 import { MergeCategorySection, type MergeCategoryItem } from "@/components/admin/merge-category-section";
 import { useRouter } from "@/i18n/navigation";
@@ -247,140 +249,126 @@ export function PlayerMergeForm({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("title")}</CardTitle>
-        <CardDescription>{t("description", { name: playerHandle })}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-6">
-        <div className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium">{t("selectTarget")}</span>
-          <div className="max-w-sm">
-            <PersonPicker
-              value={target}
-              onChange={setTarget}
-              placeholder={t("targetPlaceholder")}
-              searchPlaceholder={t("targetSearchPlaceholder")}
-              noResultsLabel={t("targetSearchEmpty")}
-              search={(query) => searchPlayerMergeTargets(game, playerId, query)}
-            />
+    <AdminSectionCard title={t("title")} description={t("description", { name: playerHandle })} contentClassName="flex flex-col gap-6">
+      <AdminField label={t("selectTarget")} htmlFor="merge-target" required className="max-w-sm">
+        <PersonPicker
+          id="merge-target"
+          value={target}
+          onChange={setTarget}
+          placeholder={t("targetPlaceholder")}
+          searchPlaceholder={t("targetSearchPlaceholder")}
+          noResultsLabel={t("targetSearchEmpty")}
+          search={(query) => searchPlayerMergeTargets(game, playerId, query)}
+        />
+      </AdminField>
+
+      <div className="flex flex-col gap-4">
+        <MergeCategorySection
+          title={t("categories.teamHistory")}
+          items={teamHistoryOptions}
+          selected={teamHistory}
+          onToggle={makeToggle(teamHistory, setTeamHistory)}
+          onToggleAll={makeToggleAll(teamHistoryOptions, setTeamHistory)}
+        />
+        <MergeCategorySection
+          title={t("categories.organizations")}
+          items={organizationOptions}
+          selected={organizations}
+          onToggle={makeToggle(organizations, setOrganizations)}
+          onToggleAll={makeToggleAll(organizationOptions, setOrganizations)}
+        />
+        <MergeCategorySection
+          title={t("categories.production")}
+          items={productionOptions}
+          selected={production}
+          onToggle={makeToggle(production, setProduction)}
+          onToggleAll={makeToggleAll(productionOptions, setProduction)}
+        />
+        <MergeCategorySection
+          title={t("categories.matchStats")}
+          hint={t("matchStatsHint")}
+          items={matchStatOptions}
+          selected={matchStats}
+          onToggle={makeToggle(matchStats, setMatchStats)}
+          onToggleAll={makeToggleAll(matchStatOptions, setMatchStats)}
+        />
+        <MergeCategorySection
+          title={t("categories.gameStats")}
+          hint={t("gameStatsHint")}
+          items={gameStatOptions}
+          selected={gameStats}
+          onToggle={makeToggle(gameStats, setGameStats)}
+          onToggleAll={makeToggleAll(gameStatOptions, setGameStats)}
+        />
+        <MergeCategorySection
+          title={t("categories.news")}
+          items={newsOptions}
+          selected={news}
+          onToggle={makeToggle(news, setNews)}
+          onToggleAll={makeToggleAll(newsOptions, setNews)}
+        />
+        <MergeCategorySection
+          title={t("categories.logos")}
+          items={logoOptions}
+          selected={logosSel}
+          onToggle={makeToggle(logosSel, setLogosSel)}
+          onToggleAll={makeToggleAll(logoOptions, setLogosSel)}
+        />
+
+        {riotAccountCount > 0 && (
+          <div className="border-t border-border/60 pt-4">
+            <label className="flex cursor-pointer items-center gap-2">
+              <Checkbox checked={riotAccounts} onCheckedChange={(checked) => setRiotAccounts(checked === true)} />
+              <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                {t("categories.riotAccounts", { count: riotAccountCount })}
+              </span>
+              <AdminInfoHint>{t("riotAccountsHint")}</AdminInfoHint>
+            </label>
           </div>
-        </div>
+        )}
 
-        <div className="flex flex-col gap-4">
-          <MergeCategorySection
-            title={t("categories.teamHistory")}
-            items={teamHistoryOptions}
-            selected={teamHistory}
-            onToggle={makeToggle(teamHistory, setTeamHistory)}
-            onToggleAll={makeToggleAll(teamHistoryOptions, setTeamHistory)}
-          />
-          <MergeCategorySection
-            title={t("categories.organizations")}
-            items={organizationOptions}
-            selected={organizations}
-            onToggle={makeToggle(organizations, setOrganizations)}
-            onToggleAll={makeToggleAll(organizationOptions, setOrganizations)}
-          />
-          <MergeCategorySection
-            title={t("categories.production")}
-            items={productionOptions}
-            selected={production}
-            onToggle={makeToggle(production, setProduction)}
-            onToggleAll={makeToggleAll(productionOptions, setProduction)}
-          />
-          <MergeCategorySection
-            title={t("categories.matchStats")}
-            hint={t("matchStatsHint")}
-            items={matchStatOptions}
-            selected={matchStats}
-            onToggle={makeToggle(matchStats, setMatchStats)}
-            onToggleAll={makeToggleAll(matchStatOptions, setMatchStats)}
-          />
-          <MergeCategorySection
-            title={t("categories.gameStats")}
-            hint={t("gameStatsHint")}
-            items={gameStatOptions}
-            selected={gameStats}
-            onToggle={makeToggle(gameStats, setGameStats)}
-            onToggleAll={makeToggleAll(gameStatOptions, setGameStats)}
-          />
-          <MergeCategorySection
-            title={t("categories.news")}
-            items={newsOptions}
-            selected={news}
-            onToggle={makeToggle(news, setNews)}
-            onToggleAll={makeToggleAll(newsOptions, setNews)}
-          />
-          <MergeCategorySection
-            title={t("categories.logos")}
-            items={logoOptions}
-            selected={logosSel}
-            onToggle={makeToggle(logosSel, setLogosSel)}
-            onToggleAll={makeToggleAll(logoOptions, setLogosSel)}
-          />
+        {hasLinkedAccount && (
+          <div className="border-t border-border/60 pt-4">
+            <label className="flex cursor-pointer items-center gap-2">
+              <Checkbox checked={linkedAccount} onCheckedChange={(checked) => setLinkedAccount(checked === true)} />
+              <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("categories.linkedAccount")}</span>
+              <AdminInfoHint>{t("linkedAccountHint")}</AdminInfoHint>
+            </label>
+          </div>
+        )}
+      </div>
 
-          {riotAccountCount > 0 && (
-            <div className="border-t pt-4">
-              <label className="flex cursor-pointer items-center gap-2">
-                <Checkbox checked={riotAccounts} onCheckedChange={(checked) => setRiotAccounts(checked === true)} />
-                <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                  {t("categories.riotAccounts", { count: riotAccountCount })}
-                </span>
-              </label>
-              <p className="mt-1 text-xs text-muted-foreground">{t("riotAccountsHint")}</p>
-            </div>
-          )}
+      {teamHistoryOptions.length +
+        organizationOptions.length +
+        productionOptions.length +
+        newsOptions.length +
+        logoOptions.length +
+        matchStatOptions.length +
+        gameStatOptions.length ===
+        0 &&
+        !hasLinkedAccount &&
+        riotAccountCount === 0 && <p className="text-sm text-muted-foreground">{t("nothingToMove")}</p>}
 
-          {hasLinkedAccount && (
-            <div className="border-t pt-4">
-              <label className="flex cursor-pointer items-center gap-2">
-                <Checkbox checked={linkedAccount} onCheckedChange={(checked) => setLinkedAccount(checked === true)} />
-                <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("categories.linkedAccount")}</span>
-              </label>
-              <p className="mt-1 text-xs text-muted-foreground">{t("linkedAccountHint")}</p>
-            </div>
-          )}
-        </div>
+      <div className="border-t border-border/60 pt-4">
+        <label className="flex cursor-pointer items-center gap-2">
+          <Checkbox checked={removeSource} onCheckedChange={(checked) => setRemoveSource(checked === true)} />
+          <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("removeSource", { game: GAME_INFO[game].name })}</span>
+          <AdminInfoHint>{t("removeSourceHint", { name: playerHandle })}</AdminInfoHint>
+        </label>
+      </div>
 
-        {teamHistoryOptions.length +
-          organizationOptions.length +
-          productionOptions.length +
-          newsOptions.length +
-          logoOptions.length +
-          matchStatOptions.length +
-          gameStatOptions.length ===
-          0 &&
-          !hasLinkedAccount &&
-          riotAccountCount === 0 && <p className="text-sm text-muted-foreground">{t("nothingToMove")}</p>}
-
-        <div className="border-t pt-4">
-          <label className="flex cursor-pointer items-center gap-2">
-            <Checkbox checked={removeSource} onCheckedChange={(checked) => setRemoveSource(checked === true)} />
-            <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("removeSource", { game: GAME_INFO[game].name })}</span>
-          </label>
-          <p className="mt-1 text-xs text-muted-foreground">{t("removeSourceHint", { name: playerHandle })}</p>
-        </div>
-
-        <div className="flex items-center gap-3 border-t pt-4">
-          <Button onClick={handleSubmit} disabled={!target || isPending || !canSubmit}>
-            {isPending ? (
-              <>
-                <Loader2Icon className="size-3.5 animate-spin" />
-                {t("submitting")}
-              </>
-            ) : (
-              t("submit")
-            )}
-          </Button>
-          <span className="text-xs text-muted-foreground">
-            {target ? t("itemsSelected", { count: totalSelected, target: target.handle }) : t("noTargetSelected")}
-          </span>
-        </div>
-      </CardContent>
+      <div className="flex flex-wrap items-center gap-3 border-t border-border/60 pt-4">
+        <Button onClick={handleSubmit} disabled={!target || isPending || !canSubmit}>
+          {isPending && <Spinner />}
+          {isPending ? t("submitting") : t("submit")}
+        </Button>
+        <span className="text-sm text-muted-foreground">
+          {target ? t("itemsSelected", { count: totalSelected, target: target.handle }) : t("noTargetSelected")}
+        </span>
+      </div>
 
       {target && (
-        <ConfirmDialog
+        <AdminConfirmDialog
           open={confirmOpen}
           onOpenChange={setConfirmOpen}
           title={t("confirmTitle")}
@@ -388,9 +376,9 @@ export function PlayerMergeForm({
           confirmLabel={t("submit")}
           cancelLabel={t("cancel")}
           onConfirm={runMerge}
-          isPending={isPending}
+          pending={isPending}
         />
       )}
-    </Card>
+    </AdminSectionCard>
   );
 }

@@ -11,7 +11,7 @@ vi.mock("@gc-stats/db/client", () => ({
 
 import { canViewGame, getGlobalAccess, hasAccess, isGamePreview } from "./rbac";
 
-const adminRow = (assignedGame: string | null) => ({ isSuperAdmin: false, permissionName: "admin.access", assignedGame });
+const adminRows = (...games: string[]) => games.map((game) => ({ isSuperAdmin: false, permissionName: `admin.access.${game}` }));
 
 beforeEach(() => {
   vi.unstubAllEnvs();
@@ -39,37 +39,31 @@ describe("canViewGame", () => {
 
   it("shows a hidden game to an admin of that game", async () => {
     getSession.mockResolvedValue({ user: { id: "u2" } });
-    rows.mockResolvedValue([adminRow("lol")]);
+    rows.mockResolvedValue(adminRows("lol"));
     expect(await canViewGame("lol")).toBe(true);
   });
 
   it("shows a hidden game to a global admin", async () => {
     getSession.mockResolvedValue({ user: { id: "u3" } });
-    rows.mockResolvedValue([adminRow(null)]);
+    rows.mockResolvedValue(adminRows("valorant", "lol"));
     expect(await canViewGame("lol")).toBe(true);
   });
 
   it("shows a hidden game to a super admin", async () => {
     getSession.mockResolvedValue({ user: { id: "u4" } });
-    rows.mockResolvedValue([{ isSuperAdmin: true, permissionName: null, assignedGame: null }]);
+    rows.mockResolvedValue([{ isSuperAdmin: true, permissionName: null }]);
     expect(await canViewGame("lol")).toBe(true);
   });
 
   it("hides a hidden game from a Valorant-only admin", async () => {
     getSession.mockResolvedValue({ user: { id: "u7" } });
-    rows.mockResolvedValue([adminRow("valorant")]);
-    expect(await canViewGame("lol")).toBe(false);
-  });
-
-  it("hides a hidden game from a Valorant-only super admin", async () => {
-    getSession.mockResolvedValue({ user: { id: "u8" } });
-    rows.mockResolvedValue([{ isSuperAdmin: true, permissionName: null, assignedGame: "valorant" }]);
+    rows.mockResolvedValue(adminRows("valorant"));
     expect(await canViewGame("lol")).toBe(false);
   });
 
   it("hides a hidden game from a role with other permissions only", async () => {
     getSession.mockResolvedValue({ user: { id: "u6" } });
-    rows.mockResolvedValue([{ isSuperAdmin: false, permissionName: "tournaments.manage", assignedGame: null }]);
+    rows.mockResolvedValue([{ isSuperAdmin: false, permissionName: "tournaments.manage" }]);
     expect(await canViewGame("lol")).toBe(false);
   });
 });
@@ -81,23 +75,29 @@ describe("isGamePreview", () => {
 
   it("is true for a hidden game an admin may open", async () => {
     getSession.mockResolvedValue({ user: { id: "u5" } });
-    rows.mockResolvedValue([adminRow("lol")]);
+    rows.mockResolvedValue(adminRows("lol"));
     expect(await isGamePreview("lol")).toBe(true);
   });
 });
 
-describe("getGlobalAccess with a super admin role limited to a game", () => {
-  beforeEach(() => rows.mockResolvedValue([{ isSuperAdmin: true, permissionName: null, assignedGame: "lol" }]));
+describe("getGlobalAccess with per game permissions", () => {
+  const row = (permissionName: string) => ({ isSuperAdmin: false, permissionName });
 
-  it("grants the content permissions of that game only", async () => {
-    const access = await getGlobalAccess("u9", "lol");
-    expect(access.isSuperAdmin).toBe(false);
-    expect(hasAccess(access, "tournaments.manage")).toBe(true);
-    expect(hasAccess(access, "users.manage")).toBe(false);
+  it("grants a permission for the games it is held for", async () => {
+    rows.mockResolvedValue([row("admin.access.lol"), row("teams.create.lol"), row("users.view")]);
+    const lol = await getGlobalAccess("u9", "lol");
+    expect(hasAccess(lol, "teams.create")).toBe(true);
+    expect(hasAccess(lol, "users.view")).toBe(true);
+    const valorant = await getGlobalAccess("u10", "valorant");
+    expect(hasAccess(valorant, "teams.create")).toBe(false);
+    expect(hasAccess(valorant, "admin.access")).toBe(true);
+    expect(valorant.isGameAdmin).toBe(false);
   });
 
-  it("grants nothing but the admin panel in another game", async () => {
-    const access = await getGlobalAccess("u10", "valorant");
-    expect([...access.permissions]).toEqual(["admin.access"]);
+  it("needs every game without one", async () => {
+    rows.mockResolvedValue([row("teams.create.lol")]);
+    expect(hasAccess(await getGlobalAccess("u11"), "teams.create")).toBe(false);
+    rows.mockResolvedValue([row("teams.create.lol"), row("teams.create.valorant")]);
+    expect(hasAccess(await getGlobalAccess("u12"), "teams.create")).toBe(true);
   });
 });

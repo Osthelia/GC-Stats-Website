@@ -1,8 +1,8 @@
 /**
  * GC-Stats - match-veto-maps
  *
- * Rebuilds a match's played maps from its veto, shared by the admin veto
- * form and the live veto.
+ * Rebuilds a match's played maps from its veto, used by the admin veto
+ * form.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0

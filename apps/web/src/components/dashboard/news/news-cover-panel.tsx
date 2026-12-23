@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - news-cover-panel
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -12,13 +12,15 @@ import { useState, useTransition } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Loader2Icon, StarIcon, Trash2Icon, UploadIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { ImageConstraints } from "@/components/forms/image-upload-field";
-import { useImagePicker } from "@/components/forms/use-image-picker";
+import { StarIcon, Trash2Icon, UploadIcon } from "lucide-react";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { AdminImageRequirementsHint, useAdminImagePicker } from "@/components/admin/admin-image-upload";
 import { cn } from "@/lib/utils";
-import { formatLabel } from "@/lib/image-upload";
 import { uploadDashboardNewsImage, setDashboardNewsCover, deleteDashboardNewsImage } from "@/actions/dashboard-news";
 import { useGame } from "@/lib/use-game";
 
@@ -41,7 +43,6 @@ export function NewsCoverPanel({
 }) {
   const game = useGame();
   const t = useTranslations("dashboard.news.editor");
-  const tImage = useTranslations("imageUpload");
   const [isPending, startTransition] = useTransition();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -60,7 +61,7 @@ export function NewsCoverPanel({
     });
   }
 
-  const picker = useImagePicker({ preset: "cover", onPick: handleUpload });
+  const picker = useAdminImagePicker({ preset: "cover", onPick: handleUpload });
 
   function handleSetCover(imageId: string, url: string) {
     setBusyId(imageId);
@@ -91,48 +92,57 @@ export function NewsCoverPanel({
   }
 
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-xs text-muted-foreground">{t("coverUploadHint")}</p>
-
+    <AdminSectionCard
+      title={
+        <span className="flex items-center gap-1.5">
+          {t("sectionCover")}
+          <AdminInfoHint>{t("coverUploadHint")}</AdminInfoHint>
+        </span>
+      }
+      contentClassName="flex flex-col gap-3"
+    >
       {images.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("coverNoneYet")}</p>
       ) : (
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {images.map((img) => {
             const isCover = img.url === coverUrl;
             const busy = busyId === img.id;
             return (
-              <div key={img.id} className={cn("group relative overflow-hidden rounded-lg border", isCover && "border-primary ring-2 ring-primary/30")}>
+              <div key={img.id} className={cn("group relative overflow-hidden rounded-xl border", isCover && "border-primary ring-2 ring-primary/30")}>
                 <div className="relative aspect-video w-full bg-muted">
                   <Image src={img.url} alt="" fill sizes="200px" className="object-cover" unoptimized />
                 </div>
                 {isCover && (
-                  <span className="absolute top-1 left-1 flex items-center gap-1 rounded bg-primary px-1.5 py-0.5 text-[10px] font-medium text-primary-foreground">
-                    <StarIcon className="size-2.5 fill-current" />
+                  <Badge className="absolute top-1 left-1 bg-primary text-primary-foreground">
+                    <StarIcon className="fill-current" />
                     {t("coverIsCoverBadge")}
-                  </span>
+                  </Badge>
                 )}
-                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 bg-black/60 p-1 opacity-0 transition-opacity group-hover:opacity-100">
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 bg-black/60 p-1 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
                   {!isCover && (
-                    <button
-                      type="button"
+                    <Button
+                      variant="secondary"
+                      size="icon-sm"
+                      aria-label={t("coverSetAsCoverButton")}
                       title={t("coverSetAsCoverButton")}
                       disabled={busy}
                       onClick={() => handleSetCover(img.id, img.url)}
-                      className="flex size-6 items-center justify-center rounded text-white hover:bg-white/20 disabled:opacity-50"
                     >
-                      {busy ? <Loader2Icon className="size-3.5 animate-spin" /> : <StarIcon className="size-3.5" />}
-                    </button>
+                      {busy ? <Spinner /> : <StarIcon />}
+                    </Button>
                   )}
-                  <button
-                    type="button"
+                  <Button
+                    variant="destructive"
+                    size="icon-sm"
+                    aria-label={t("coverDeleteButton")}
                     title={t("coverDeleteButton")}
                     disabled={busy}
                     onClick={() => setConfirmDeleteId(img.id)}
-                    className="ml-auto flex size-6 items-center justify-center rounded text-white hover:bg-white/20 disabled:opacity-50"
+                    className="ml-auto"
                   >
-                    <Trash2Icon className="size-3.5" />
-                  </button>
+                    <Trash2Icon />
+                  </Button>
                 </div>
               </div>
             );
@@ -141,18 +151,20 @@ export function NewsCoverPanel({
       )}
 
       {picker.element}
-      <Button type="button" variant="outline" size="sm" disabled={isPending || picker.checking} onClick={picker.openFilePicker} className="w-fit">
-        {isPending || picker.checking ? <Loader2Icon className="size-3.5 animate-spin" /> : <UploadIcon className="size-3.5" />}
-        {t("coverUploadButton")}
-      </Button>
-      {picker.error && (
+      <div className="flex items-center gap-2">
+        <Button type="button" variant="outline" size="sm" disabled={isPending || picker.checking} onClick={picker.openFilePicker} className="w-fit">
+          {isPending || picker.checking ? <Spinner /> : <UploadIcon />}
+          {t("coverUploadButton")}
+        </Button>
+        <AdminImageRequirementsHint preset="cover" />
+      </div>
+      {picker.errorText && (
         <p role="alert" className="text-xs text-destructive">
-          {tImage(`error.${picker.error}`, { max: picker.preset.maxMb, min: picker.preset.minSide, formats: picker.preset.accept.map(formatLabel).join(", ") })}
+          {picker.errorText}
         </p>
       )}
-      <ImageConstraints preset="cover" />
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={confirmDeleteId !== null}
         onOpenChange={(open) => !open && setConfirmDeleteId(null)}
         title={t("coverDeleteTitle")}
@@ -160,9 +172,9 @@ export function NewsCoverPanel({
         confirmLabel={t("coverDeleteButton")}
         cancelLabel={t("coverDeleteCancel")}
         onConfirm={() => confirmDeleteId !== null && handleDelete(confirmDeleteId)}
-        isPending={isPending}
+        pending={isPending}
         destructive
       />
-    </div>
+    </AdminSectionCard>
   );
 }

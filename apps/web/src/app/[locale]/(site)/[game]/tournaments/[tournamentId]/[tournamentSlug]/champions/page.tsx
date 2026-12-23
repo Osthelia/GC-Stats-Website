@@ -64,7 +64,7 @@ export default async function TournamentChampionsPage({
     <div>
       <TournamentHeader game={game} tournament={tournament} basePath={basePath} activeTab="champions" />
 
-      <div className="mx-auto max-w-[1400px] px-6 py-7 pb-[70px]">
+      <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-7 pb-[70px]">
         <LeagueStatsFilterBar
           basePath={`/tournaments/${basePath}/champions`}
           filters={filters}

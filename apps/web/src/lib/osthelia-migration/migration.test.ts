@@ -143,7 +143,7 @@ describe.skipIf(!sourceUrl || !targetUrl)("GC-Stats to Osthelia ID migration", (
       email: "alice@example.test",
       username: "alice_gc",
       display_username: "Alice_GC",
-      pronouns: "she/her",
+      pronouns: "She/her",
       email_ever_verified: true,
       two_factor_enabled: true,
     });

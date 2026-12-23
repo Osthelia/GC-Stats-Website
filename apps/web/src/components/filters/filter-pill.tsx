@@ -11,7 +11,7 @@ import { Link } from "@/i18n/navigation";
 /**
  * Shared pill filter/sort control for public list pages (search results,
  * tournaments, and any future teams/players list) — one implementation
- * instead of a slightly-different one per page, per CLAUDE.md.
+ * instead of a slightly-different one per page.
  */
 export function FilterPill({ href, active, label, count }: { href: string; active: boolean; label: string; count?: number }) {
   return (

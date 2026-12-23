@@ -14,12 +14,18 @@
 import { useCallback, useEffect, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Loader2Icon } from "lucide-react";
+import { PencilIcon, Trash2Icon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { DataTable, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
+import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Segmented } from "@osthelia/dashboard-ui/components/segmented";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminField } from "@/components/admin/admin-field";
 import { TeamPicker } from "@/components/admin/team-picker";
 import {
   createPointAdjustment,
@@ -31,7 +37,7 @@ import {
 } from "@/actions/admin-point-types";
 import type { AdminPointTypeRow } from "@/lib/admin-point-types";
 import { useGame } from "@/lib/use-game";
-import { cn } from "@/lib/utils";
+import { formatCalendarDate } from "@/lib/calendar-date";
 
 type Mode = "add" | "remove";
 type FormState = { team: { id: number; name: string } | null; mode: Mode; amount: string; reason: string; category: string; awardedAt: string };
@@ -64,12 +70,14 @@ export function PointAdjustmentsDialog({
 }) {
   const game = useGame();
   const t = useTranslations("admin.pointTypes.adjustments");
+  const tPointTypes = useTranslations("admin.pointTypes");
   const locale = useLocale();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [rows, setRows] = useState<PointAdjustmentRow[] | null>(null);
   const [form, setForm] = useState<FormState>(emptyState());
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState<PointAdjustmentRow | null>(null);
   const [fieldErrors, setFieldErrors] = useState<PointAdjustmentFieldErrors>({});
   const pointTypeId = pointType?.id ?? null;
 
@@ -83,6 +91,7 @@ export function PointAdjustmentsDialog({
     setRows(null);
     setForm(emptyState());
     setEditingId(null);
+    setDeleting(null);
     setFieldErrors({});
     void reload();
   }, [open, reload]);
@@ -113,210 +122,205 @@ export function PointAdjustmentsDialog({
     });
   }
 
-  function handleDelete(row: PointAdjustmentRow) {
-    if (!window.confirm(t("deleteConfirm", { team: row.teamName }))) return;
+  function resetForm() {
+    setEditingId(null);
+    setForm(emptyState());
+    setFieldErrors({});
+  }
+
+  function handleDelete() {
+    if (!deleting) return;
+    const row = deleting;
     startTransition(async () => {
       const result = await deletePointAdjustment(game, row.id);
+      setDeleting(null);
       if (!result.ok) toast.error(t("error.notFound"));
       else toast.success(t("deleteSuccess"));
-      if (editingId === row.id) {
-        setEditingId(null);
-        setForm(emptyState());
-      }
+      if (editingId === row.id) resetForm();
       await reload();
       router.refresh();
     });
   }
 
+  const columns: ColumnDef<PointAdjustmentRow>[] = [
+    { id: "team", header: t("columnTeam"), enableSorting: false, cell: ({ row }) => <span className="font-medium">{row.original.teamName}</span> },
+    { id: "category", header: t("columnCategory"), enableSorting: false, cell: ({ row }) => row.original.category },
+    {
+      id: "points",
+      header: t("columnPoints"),
+      enableSorting: false,
+      cell: ({ row }) => (
+        <Badge variant={row.original.points < 0 ? "destructive" : "success"} className="tabular-nums">
+          {row.original.points > 0 ? `+${row.original.points}` : row.original.points}
+        </Badge>
+      ),
+    },
+    {
+      id: "reason",
+      header: t("columnReason"),
+      enableSorting: false,
+      cell: ({ row }) => <span className="block max-w-56 break-words whitespace-normal">{row.original.reason}</span>,
+    },
+    { id: "date", header: t("columnDate"), enableSorting: false, cell: ({ row }) => formatCalendarDate(dateFormat, row.original.awardedAt) },
+    {
+      id: "actions",
+      header: "",
+      enableSorting: false,
+      cell: ({ row }) =>
+        canManage ? (
+          <div className="flex justify-end gap-2">
+            <Button
+              variant={editingId === row.original.id ? "secondary" : "outline"}
+              size="icon-sm"
+              disabled={isPending}
+              aria-label={t("editButton")}
+              title={t("editButton")}
+              onClick={() => {
+                setEditingId(row.original.id);
+                setForm(stateFromRow(row.original));
+                setFieldErrors({});
+              }}
+            >
+              <PencilIcon />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon-sm"
+              disabled={isPending}
+              aria-label={t("deleteButton")}
+              title={t("deleteButton")}
+              onClick={() => setDeleting(row.original)}
+              className="text-destructive hover:text-destructive"
+            >
+              <Trash2Icon />
+            </Button>
+          </div>
+        ) : null,
+    },
+  ];
+
   return (
     <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent className="sm:max-w-3xl">
+      <DialogContent className="max-h-[90vh] grid-cols-[minmax(0,1fr)] overflow-y-auto sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle>{t("title", { name: pointType?.name ?? "" })}</DialogTitle>
           <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex max-h-[70vh] flex-col gap-5 overflow-y-auto py-2 pr-1">
-          <div className="overflow-x-auto rounded-md border">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b text-xs text-muted-foreground">
-                  <th className="px-3 py-2 font-medium">{t("columnTeam")}</th>
-                  <th className="px-3 py-2 font-medium">{t("columnCategory")}</th>
-                  <th className="px-3 py-2 font-medium">{t("columnPoints")}</th>
-                  <th className="px-3 py-2 font-medium">{t("columnReason")}</th>
-                  <th className="px-3 py-2 font-medium">{t("columnDate")}</th>
-                  <th className="px-3 py-2" />
-                </tr>
-              </thead>
-              <tbody>
-                {rows === null && (
-                  <tr>
-                    <td colSpan={6} className="py-6 text-center text-muted-foreground">
-                      <Loader2Icon className="mx-auto size-4 animate-spin" aria-label={t("loading")} />
-                    </td>
-                  </tr>
-                )}
-                {rows !== null && rows.length === 0 && (
-                  <tr>
-                    <td colSpan={6} className="py-6 text-center text-muted-foreground">
-                      {t("empty")}
-                    </td>
-                  </tr>
-                )}
-                {rows?.map((row) => (
-                  <tr key={row.id} className={cn("border-b last:border-0", editingId === row.id && "bg-muted/50")}>
-                    <td className="px-3 py-2 font-medium">{row.teamName}</td>
-                    <td className="px-3 py-2">{row.category}</td>
-                    <td className={cn("px-3 py-2 font-semibold tabular-nums", row.points < 0 ? "text-destructive" : "text-emerald-400")}>
-                      {row.points > 0 ? `+${row.points}` : row.points}
-                    </td>
-                    <td className="max-w-[16rem] px-3 py-2 break-words">{row.reason}</td>
-                    <td className="px-3 py-2 whitespace-nowrap">{dateFormat.format(new Date(`${row.awardedAt.slice(0, 10)}T00:00:00`))}</td>
-                    <td className="px-3 py-2 text-right">
-                      {canManage && (
-                        <div className="flex justify-end gap-2">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            disabled={isPending}
-                            onClick={() => {
-                              setEditingId(row.id);
-                              setForm(stateFromRow(row));
-                              setFieldErrors({});
-                            }}
-                          >
-                            {t("editButton")}
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            disabled={isPending}
-                            onClick={() => handleDelete(row)}
-                            className="text-destructive hover:text-destructive"
-                          >
-                            {t("deleteButton")}
-                          </Button>
-                        </div>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        {rows === null && (
+          <span role="status" className="sr-only">
+            {t("loading")}
+          </span>
+        )}
+        <DataTable columns={columns} data={rows ?? []} getRowId={(row) => String(row.id)} loading={rows === null} empty={t("empty")} />
 
-          {canManage && (
-            <div className="flex flex-col gap-4 rounded-md border p-4">
-              <h3 className="text-sm font-semibold">{editingId !== null ? t("editTitle") : t("createTitle")}</h3>
+        {canManage && (
+          <form
+            className="flex flex-col gap-4 rounded-xl border bg-card p-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSubmit();
+            }}
+          >
+            <h3 className="text-sm font-semibold">{editingId !== null ? t("editTitle") : t("createTitle")}</h3>
 
-              <FormField label={t("fieldTeam")} htmlFor="pa-team" required error={err("teamId")}>
-                <TeamPicker
-                  id="pa-team"
-                  value={form.team}
-                  onChange={(team) => set("team", team)}
-                  placeholder={t("fieldTeamPlaceholder")}
-                  searchPlaceholder={t("fieldTeamSearchPlaceholder")}
-                  noResultsLabel={t("fieldTeamNoResults")}
+            <AdminField label={t("fieldTeam")} htmlFor="pa-team" required error={err("teamId")}>
+              <TeamPicker
+                id="pa-team"
+                invalid={!!fieldErrors.teamId}
+                value={form.team}
+                onChange={(team) => set("team", team)}
+                placeholder={t("fieldTeamPlaceholder")}
+                searchPlaceholder={t("fieldTeamSearchPlaceholder")}
+                noResultsLabel={t("fieldTeamNoResults")}
+              />
+            </AdminField>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <AdminField label={t("fieldType")} htmlFor="pa-mode" required>
+                <Segmented<Mode>
+                  label={t("fieldType")}
+                  value={form.mode}
+                  onValueChange={(mode) => set("mode", mode)}
+                  options={[
+                    { value: "add", label: t("typeAdd") },
+                    { value: "remove", label: t("typeRemove") },
+                  ]}
                 />
-              </FormField>
+              </AdminField>
+              <AdminField label={t("fieldPoints")} htmlFor="pa-points" required error={err("points")}>
+                <Input
+                  id="pa-points"
+                  type="number"
+                  min={1}
+                  step={1}
+                  value={form.amount}
+                  onChange={(e) => set("amount", e.target.value)}
+                  aria-invalid={!!fieldErrors.points}
+                />
+              </AdminField>
+            </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <FormField label={t("fieldType")} htmlFor="pa-mode" required>
-                  <div id="pa-mode" role="group" className="grid grid-cols-2 gap-1 rounded-md border p-1">
-                    {(["add", "remove"] as const).map((mode) => (
-                      <button
-                        key={mode}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <AdminField label={t("fieldCategory")} htmlFor="pa-category" required error={err("category")} hint={t("fieldCategoryHint")}>
+                <Input id="pa-category" value={form.category} onChange={(e) => set("category", e.target.value)} aria-invalid={!!fieldErrors.category} />
+                {categories.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {categories.map((category) => (
+                      <Button
+                        key={category}
                         type="button"
-                        aria-pressed={form.mode === mode}
-                        onClick={() => set("mode", mode)}
-                        className={cn(
-                          "cursor-pointer rounded px-3 py-1.5 text-sm font-medium transition-all active:scale-95",
-                          form.mode === mode
-                            ? mode === "add"
-                              ? "bg-emerald-400/15 text-emerald-300"
-                              : "bg-destructive/15 text-destructive"
-                            : "text-muted-foreground hover:bg-muted",
-                        )}
+                        variant={form.category === category ? "secondary" : "outline"}
+                        size="sm"
+                        onClick={() => set("category", category)}
+                        className="h-7 rounded-full px-3 text-xs"
                       >
-                        {t(mode === "add" ? "typeAdd" : "typeRemove")}
-                      </button>
+                        {category}
+                      </Button>
                     ))}
                   </div>
-                </FormField>
-                <FormField label={t("fieldPoints")} htmlFor="pa-points" required error={err("points")}>
-                  <Input
-                    id="pa-points"
-                    type="number"
-                    min={1}
-                    step={1}
-                    value={form.amount}
-                    onChange={(e) => set("amount", e.target.value)}
-                    aria-invalid={!!fieldErrors.points}
-                  />
-                </FormField>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <FormField label={t("fieldCategory")} htmlFor="pa-category" required error={err("category")} hint={t("fieldCategoryHint")}>
-                  <Input id="pa-category" value={form.category} onChange={(e) => set("category", e.target.value)} aria-invalid={!!fieldErrors.category} />
-                  {categories.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {categories.map((category) => (
-                        <button
-                          key={category}
-                          type="button"
-                          onClick={() => set("category", category)}
-                          className="cursor-pointer rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground transition-all hover:text-foreground active:scale-95"
-                        >
-                          {category}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </FormField>
-                <FormField label={t("fieldDate")} htmlFor="pa-date" required error={err("awardedAt")}>
-                  <Input
-                    id="pa-date"
-                    type="date"
-                    value={form.awardedAt}
-                    onChange={(e) => set("awardedAt", e.target.value)}
-                    aria-invalid={!!fieldErrors.awardedAt}
-                  />
-                </FormField>
-              </div>
-
-              <FormField label={t("fieldReason")} htmlFor="pa-reason" required error={err("reason")} hint={t("fieldReasonHint")}>
-                <Input id="pa-reason" value={form.reason} onChange={(e) => set("reason", e.target.value)} aria-invalid={!!fieldErrors.reason} />
-              </FormField>
-
-              <div className="flex justify-end gap-2">
-                {editingId !== null && (
-                  <Button
-                    variant="outline"
-                    disabled={isPending}
-                    onClick={() => {
-                      setEditingId(null);
-                      setForm(emptyState());
-                      setFieldErrors({});
-                    }}
-                  >
-                    {t("cancelEdit")}
-                  </Button>
                 )}
-                <Button onClick={handleSubmit} disabled={isPending}>
-                  {isPending ? t("saving") : editingId !== null ? t("save") : t("add")}
-                </Button>
-              </div>
+              </AdminField>
+              <AdminField label={t("fieldDate")} htmlFor="pa-date" required error={err("awardedAt")}>
+                <DateInput id="pa-date" value={form.awardedAt} onChange={(v) => set("awardedAt", v)} aria-invalid={!!fieldErrors.awardedAt} />
+              </AdminField>
             </div>
-          )}
-        </div>
+
+            <AdminField label={t("fieldReason")} htmlFor="pa-reason" required error={err("reason")} hint={t("fieldReasonHint")}>
+              <Input id="pa-reason" value={form.reason} onChange={(e) => set("reason", e.target.value)} aria-invalid={!!fieldErrors.reason} />
+            </AdminField>
+
+            <div className="flex justify-end gap-2">
+              {editingId !== null && (
+                <Button type="button" variant="outline" disabled={isPending} onClick={resetForm}>
+                  {t("cancelEdit")}
+                </Button>
+              )}
+              <Button type="submit" disabled={isPending}>
+                {isPending && <Spinner />}
+                {isPending ? t("saving") : editingId !== null ? t("save") : t("add")}
+              </Button>
+            </div>
+          </form>
+        )}
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
             {t("close")}
           </Button>
         </DialogFooter>
+
+        <AdminConfirmDialog
+          open={deleting !== null}
+          onOpenChange={(next) => !next && setDeleting(null)}
+          title={t("deleteButton")}
+          description={deleting ? t("deleteConfirm", { team: deleting.teamName }) : undefined}
+          confirmLabel={t("deleteButton")}
+          cancelLabel={tPointTypes("cancel")}
+          onConfirm={handleDelete}
+          pending={isPending}
+          destructive
+        />
       </DialogContent>
     </Dialog>
   );

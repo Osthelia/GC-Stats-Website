@@ -15,13 +15,13 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Link, useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { PlusIcon } from "lucide-react";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { LeagueGameDialog, type LeagueGameEntrant, type LeaguepediaLinkView } from "@/components/admin/league-game-dialog";
 import { deleteLeagueGame } from "@/actions/admin-lol-games";
-import { mapCompletedBadgeClass } from "@/lib/status-colors";
 import type { AdminLeagueGameRow } from "@/lib/admin-matches";
 import type { LeaguepediaGameOption } from "@/lib/admin-leaguepedia";
 import { useGame } from "@/lib/use-game";
@@ -48,21 +48,21 @@ function GameRow({
   t: PanelTranslations;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg border p-3">
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-border/60 p-3">
       <div className="min-w-0">
         <div className="text-sm font-semibold">{t("gameLabel", { order: game.order })}</div>
         <div className="text-xs text-muted-foreground">{game.winnerName ? t("winnerLabel", { name: game.winnerName }) : t("noWinner")}</div>
-        {game.draftImportDiffers && <div className="text-xs font-semibold text-amber-500">{t("draftDiffers")}</div>}
+        {game.draftImportDiffers && <div className="text-xs font-semibold text-warning">{t("draftDiffers")}</div>}
       </div>
       <div className="flex shrink-0 items-center gap-2">
         {game.isForfeit && <span className="text-xs font-semibold text-destructive">{t("forfeit")}</span>}
-        <Badge className={mapCompletedBadgeClass(game.isCompleted)}>{game.isCompleted ? t("finished") : t("notFinished")}</Badge>
-        <Button variant="outline" size="sm" render={<Link href={draftHref} />}>
-          {t("draftButton")}
+        <Badge variant={game.isCompleted ? "secondary" : "success"}>{game.isCompleted ? t("finished") : t("notFinished")}</Badge>
+        <Button variant="outline" size="sm" asChild>
+          <Link href={draftHref}>{t("draftButton")}</Link>
         </Button>
         {game.source === null && (
-          <Button variant="outline" size="sm" render={<Link href={lineupHref} />}>
-            {t("lineupButton")}
+          <Button variant="outline" size="sm" asChild>
+            <Link href={lineupHref}>{t("lineupButton")}</Link>
           </Button>
         )}
         {canManage && (
@@ -119,38 +119,42 @@ export function MatchGamesPanel({
       setDeleting(null);
       router.refresh();
       toast.success(t("deleteSuccess"));
+      if (result.resultLocked) toast.warning(t("resultLocked"));
+      if (result.resultKept) toast.warning(t("resultKept"));
     });
   }
 
   return (
-    <Card>
-      <CardHeader className="flex-row items-center justify-between space-y-0">
-        <div>
-          <CardTitle className="text-base">{t("heading")}</CardTitle>
-          <CardDescription>{t("description")}</CardDescription>
+    <AdminSectionCard
+      title={t("heading")}
+      description={t("description")}
+      actions={
+        canManage && (
+          <Button onClick={() => setCreating(true)}>
+            <PlusIcon />
+            {t("createButton")}
+          </Button>
+        )
+      }
+    >
+      {games.length === 0 ? (
+        <p className="py-6 text-center text-sm text-muted-foreground">{t("empty")}</p>
+      ) : (
+        <div className="flex flex-col gap-2">
+          {games.map((g) => (
+            <GameRow
+              key={g.id}
+              game={g}
+              canManage={canManage}
+              draftHref={`/admin/tournaments/${tournamentId}/matches/${matchId}/games/${g.id}/draft`}
+              lineupHref={`/admin/tournaments/${tournamentId}/matches/${matchId}/games/${g.id}/lineup`}
+              onEdit={() => setEditing(g)}
+              onDelete={() => setDeleting(g)}
+              t={t}
+            />
+          ))}
         </div>
-        {canManage && <Button onClick={() => setCreating(true)}>{t("createButton")}</Button>}
-      </CardHeader>
-      <CardContent>
-        {games.length === 0 ? (
-          <p className="py-6 text-center text-sm text-muted-foreground">{t("empty")}</p>
-        ) : (
-          <div className="flex flex-col gap-2">
-            {games.map((g) => (
-              <GameRow
-                key={g.id}
-                game={g}
-                canManage={canManage}
-                draftHref={`/admin/tournaments/${tournamentId}/matches/${matchId}/games/${g.id}/draft`}
-                lineupHref={`/admin/tournaments/${tournamentId}/matches/${matchId}/games/${g.id}/lineup`}
-                onEdit={() => setEditing(g)}
-                onDelete={() => setDeleting(g)}
-                t={t}
-              />
-            ))}
-          </div>
-        )}
-      </CardContent>
+      )}
 
       <LeagueGameDialog
         tournamentId={tournamentId}
@@ -170,7 +174,7 @@ export function MatchGamesPanel({
         }}
       />
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={deleting !== null}
         onOpenChange={(open) => !open && setDeleting(null)}
         title={t("deleteTitle")}
@@ -178,8 +182,9 @@ export function MatchGamesPanel({
         confirmLabel={t("deleteButton")}
         cancelLabel={t("cancel")}
         onConfirm={handleDelete}
-        isPending={isPending}
+        pending={isPending}
+        destructive
       />
-    </Card>
+    </AdminSectionCard>
   );
 }

@@ -32,7 +32,7 @@ export async function MapArtBanner({
   const art = mapSplashUrl(mapName);
 
   return (
-    <div className="relative overflow-hidden rounded-xl border">
+    <div className="relative overflow-hidden rounded-2xl border border-border/60 shadow-soft">
       <div className="absolute inset-0 bg-muted" />
       {art && (
         <>

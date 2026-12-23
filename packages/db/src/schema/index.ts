@@ -23,3 +23,5 @@ export * from "./webhooks";
 export * from "./discord-bot";
 export * from "./roster-watch";
 export * from "./team-requests";
+export * from "./twitch-bot";
+export * from "./open-coverage";

@@ -16,6 +16,7 @@ import { and, eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
 import { tryStoreLogoPair, validateImageBuffer, MAX_IMAGE_BYTES, deleteLogoFiles } from "@gc-stats/storage";
+import { birthDateError } from "@/lib/birthday";
 import { getSession } from "@/lib/session";
 import { INTERNATIONAL_CODE } from "@/lib/countries";
 import { rangeIsOpen, rangeLower, rangeUpper } from "@/lib/daterange";
@@ -174,6 +175,14 @@ export async function submitChangeRequest(
     if (trimmed.length > 0 && def.type === "country" && trimmed !== INTERNATIONAL_CODE && !COUNTRY_RE.test(trimmed)) {
       fieldErrors[def.key] = "invalidCountry";
       continue;
+    }
+
+    if (trimmed.length > 0 && def.type === "date") {
+      const issue = birthDateError(trimmed);
+      if (issue) {
+        fieldErrors[def.key] = issue;
+        continue;
+      }
     }
 
     const oldValue = readFieldValue(currentRow, def.key);
@@ -349,7 +358,7 @@ export async function submitChangeRequest(
       if (op.type === "delete") {
         logoHistoryItems.push({ field: "logo_delete", oldValue: { logoId: op.logoId }, newValue: null });
       } else {
-        if (!DATE_RE.test(op.since)) return { ok: false, fieldErrors: {}, formError: "invalidLogo" };
+        if (op.since && !DATE_RE.test(op.since)) return { ok: false, fieldErrors: {}, formError: "invalidLogo" };
         if (op.until && !DATE_RE.test(op.until)) return { ok: false, fieldErrors: {}, formError: "invalidLogo" };
         logoHistoryItems.push({
           field: "logo_edit",

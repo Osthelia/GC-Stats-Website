@@ -11,11 +11,12 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { PlusIcon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { CountrySelect } from "@/components/admin/country-select";
 import { TeamPicker } from "@/components/admin/team-picker";
 import { createPlayer, type CreatePlayerFieldErrors } from "@/actions/admin-players";
@@ -64,69 +65,55 @@ export function CreatePlayerDialog() {
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>{t("create.button")}</Button>
-      <Dialog
+      <Button onClick={() => setOpen(true)}>
+        <PlusIcon />
+        {t("create.button")}
+      </Button>
+      <AdminFormDialog
         open={open}
         onOpenChange={(next) => {
           setOpen(next);
           if (!next) reset();
         }}
+        title={t("create.title")}
+        description={t("create.description")}
+        submitLabel={t("create.submit")}
+        cancelLabel={t("create.cancel")}
+        onSubmit={handleSubmit}
+        pending={isPending}
       >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("create.title")}</DialogTitle>
-            <DialogDescription>{t("create.description")}</DialogDescription>
-          </DialogHeader>
+        <AdminField label={t("edit.fieldHandle")} htmlFor="create-player-handle" required error={err("handle")}>
+          <Input id="create-player-handle" value={handle} onChange={(e) => setHandle(e.target.value)} aria-invalid={!!fieldErrors.handle} />
+        </AdminField>
 
-          <div className="flex flex-col gap-4 py-2">
-            <FormField label={t("edit.fieldHandle")} htmlFor="create-player-handle" required error={err("handle")}>
-              <Input id="create-player-handle" value={handle} onChange={(e) => setHandle(e.target.value)} aria-invalid={!!fieldErrors.handle} />
-            </FormField>
+        <AdminField label={t("edit.fieldCountry")} htmlFor="create-player-country" error={err("countryCode")}>
+          <CountrySelect
+            id="create-player-country"
+            value={countryCode}
+            onChange={setCountryCode}
+            placeholder={t("edit.fieldCountryPlaceholder")}
+            clearLabel={t("edit.fieldCountryClear")}
+            invalid={!!fieldErrors.countryCode}
+          />
+        </AdminField>
 
-            <FormField label={t("edit.fieldCountry")} htmlFor="create-player-country" error={err("countryCode")}>
-              <CountrySelect
-                id="create-player-country"
-                value={countryCode}
-                onChange={setCountryCode}
-                placeholder={t("edit.fieldCountryPlaceholder")}
-                clearLabel={t("edit.fieldCountryClear")}
-                invalid={!!fieldErrors.countryCode}
-              />
-            </FormField>
+        {gameHasVlr(game) && (
+          <AdminField label={t("edit.fieldVlrId")} htmlFor="create-player-vlr-id" error={err("vlrId")}>
+            <Input id="create-player-vlr-id" inputMode="numeric" value={vlrId} onChange={(e) => setVlrId(e.target.value)} aria-invalid={!!fieldErrors.vlrId} />
+          </AdminField>
+        )}
 
-            {gameHasVlr(game) && (
-              <FormField label={t("edit.fieldVlrId")} htmlFor="create-player-vlr-id" error={err("vlrId")}>
-                <Input
-                  id="create-player-vlr-id"
-                  inputMode="numeric"
-                  value={vlrId}
-                  onChange={(e) => setVlrId(e.target.value)}
-                  aria-invalid={!!fieldErrors.vlrId}
-                />
-              </FormField>
-            )}
-
-            <FormField label={t("edit.fieldTeam")} htmlFor="create-player-team" error={err("teamId")}>
-              <TeamPicker
-                value={team}
-                onChange={setTeam}
-                placeholder={t("edit.historyAddTeamPlaceholder")}
-                searchPlaceholder={t("create.teamSearchPlaceholder")}
-                noResultsLabel={t("create.teamNoResults")}
-              />
-            </FormField>
-          </div>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
-              {t("create.cancel")}
-            </Button>
-            <Button onClick={handleSubmit} disabled={isPending}>
-              {t("create.submit")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        <AdminField label={t("edit.fieldTeam")} htmlFor="create-player-team" error={err("teamId")}>
+          <TeamPicker
+            id="create-player-team"
+            value={team}
+            onChange={setTeam}
+            placeholder={t("edit.historyAddTeamPlaceholder")}
+            searchPlaceholder={t("create.teamSearchPlaceholder")}
+            noResultsLabel={t("create.teamNoResults")}
+          />
+        </AdminField>
+      </AdminFormDialog>
     </>
   );
 }

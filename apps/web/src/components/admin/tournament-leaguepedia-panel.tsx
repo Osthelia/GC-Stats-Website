@@ -14,12 +14,12 @@
 import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Loader2Icon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { saveLeaguepediaBasePage, refreshLeaguepediaGameList, type LeaguepediaLinkResult } from "@/actions/admin-leaguepedia";
 import { isGameListOnCooldown } from "@/lib/leaguepedia-game-list-cooldown";
 
@@ -53,14 +53,9 @@ export function TournamentLeaguepediaPanel({ tournamentId, status, canManage }: 
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("title")}</CardTitle>
-        <CardDescription>{t("description")}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="leaguepedia-base-page">{t("basePageLabel")}</Label>
+    <AdminSectionCard title={t("title")} description={t("description")}>
+      <div className="flex flex-col gap-4">
+        <AdminField label={t("basePageLabel")} htmlFor="leaguepedia-base-page" hint={t("basePageHint")}>
           <Input
             id="leaguepedia-base-page"
             value={basePage}
@@ -68,14 +63,14 @@ export function TournamentLeaguepediaPanel({ tournamentId, status, canManage }: 
             placeholder={t("basePagePlaceholder")}
             disabled={!canManage || isPending}
           />
-          <p className="text-xs text-muted-foreground">{t("basePageHint")}</p>
-        </div>
+        </AdminField>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button
             onClick={() => run(startSaving, () => saveLeaguepediaBasePage(tournamentId, basePage))}
             disabled={!canManage || isPending || basePage.trim() === ""}
           >
+            {isSaving && <Spinner />}
             {isSaving ? t("saving") : t("save")}
           </Button>
           <Button
@@ -83,7 +78,7 @@ export function TournamentLeaguepediaPanel({ tournamentId, status, canManage }: 
             onClick={() => run(startRefreshing, () => refreshLeaguepediaGameList(tournamentId))}
             disabled={!canManage || isPending || !status.overviewPage || isGameListOnCooldown(status.gamesFetchedAt)}
           >
-            {isRefreshing ? <Loader2Icon className="animate-spin" /> : null}
+            {isRefreshing ? <Spinner /> : null}
             {t("refresh")}
           </Button>
         </div>
@@ -93,7 +88,7 @@ export function TournamentLeaguepediaPanel({ tournamentId, status, canManage }: 
             ? t("lastFetched", { date: new Date(status.gamesFetchedAt).toLocaleString(locale), count: status.gameCount })
             : t("neverFetched")}
         </p>
-      </CardContent>
-    </Card>
+      </div>
+    </AdminSectionCard>
   );
 }

@@ -12,9 +12,10 @@ import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { saveMatchVeto, type VetoRowInput } from "@/actions/admin-matches";
 import { MapPicker } from "@/components/admin/map-picker";
 import type { AdminMatchDetail, AdminVetoRow } from "@/lib/admin-matches";
@@ -31,7 +32,7 @@ function emptyRow(): RowState {
   return { entrantId: NONE, mapName: NONE, type: "none", side: "none", sidePickedBy: NONE };
 }
 
-// V1's VETO_DEFAULTS_BY_FORMAT (Website/app/Http/Controllers/Admin/MatchController.php) — only applied when no veto rows exist yet.
+// Default veto sequence of each format, only applied when no veto rows exist yet.
 function defaultTypesForBestOf(bestOf: number): ActionType[] {
   if (bestOf <= 1) return ["ban", "ban", "ban", "ban", "ban", "ban", "decider"];
   if (bestOf === 3) return ["ban", "ban", "pick", "pick", "ban", "ban", "decider"];
@@ -145,151 +146,125 @@ export function MatchVetoPanel({
     });
   }
 
-  const typeItems: Record<string, string> = { none: t("typeNone"), ban: t("typeBan"), pick: t("typePick"), decider: t("typeDecider") };
-  const sideItems: Record<string, string> = { none: t("sideNone"), atk: t("sideAtk"), def: t("sideDef") };
-  const entrantItems: Record<string, string> = { [NONE]: t("teamNone"), ...Object.fromEntries(entrantOptions.map((e) => [String(e.id), e.label])) };
+  const typeOptions = (["none", "ban", "pick", "decider"] as const).map((v) => ({
+    value: v,
+    label: t(`type${v === "none" ? "None" : v === "ban" ? "Ban" : v === "pick" ? "Pick" : "Decider"}`),
+  }));
+  const sideOptions = (["none", "atk", "def"] as const).map((v) => ({ value: v, label: t(`side${v === "none" ? "None" : v === "atk" ? "Atk" : "Def"}`) }));
+  const teamOptions = [{ value: NONE, label: t("teamNone") }, ...entrantOptions.map((e) => ({ value: String(e.id), label: e.label }))];
 
   if (!canEditVeto) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">{t("heading")}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">{t("needsBothEntrants")}</p>
-        </CardContent>
-      </Card>
+      <AdminSectionCard title={t("heading")}>
+        <p className="text-sm text-muted-foreground">{t("needsBothEntrants")}</p>
+      </AdminSectionCard>
     );
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">{t("heading")}</CardTitle>
-        <CardDescription>{t("description")}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        {canManage && (
-          <div className="flex flex-wrap items-end gap-2">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-muted-foreground">{t("firstTeamLabel")}</span>
-              <Select items={entrantItems} value={firstTeam} onValueChange={(v) => v && setFirstTeam(v)}>
-                <SelectTrigger className="w-48">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {entrantOptions.map((e) => (
-                    <SelectItem key={e.id} value={String(e.id)}>
-                      {e.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <Button type="button" variant="outline" size="sm" onClick={applyFirstTeam}>
-              {t("applyFirstTeamButton")}
-            </Button>
+    <AdminSectionCard title={t("heading")} description={t("description")} contentClassName="flex flex-col gap-4">
+      {canManage && (
+        <div className="flex flex-wrap items-end gap-2">
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-medium text-muted-foreground">{t("firstTeamLabel")}</span>
+            <AdminSelectField
+              aria-label={t("firstTeamLabel")}
+              searchable={false}
+              className="w-48"
+              value={firstTeam}
+              options={entrantOptions.map((e) => ({ value: String(e.id), label: e.label }))}
+              onValueChange={setFirstTeam}
+            />
           </div>
-        )}
-
-        {/* V1-style stacked veto rows (admin/matches/veto.blade.php) — one card per slot rather than a cramped table row, each grouped [label | team | map | type | side | side-picker]. */}
-        <div className="flex flex-col gap-3">
-          {rows.map((row, index) => {
-            const sideDisabled = row.type === "ban" || row.type === "none" || !canManage;
-            const bo1DeciderLocked = match.bestOf === 1 && row.type === "decider";
-            return (
-              <div key={index} className="rounded-lg border p-3">
-                <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-[80px_1fr_1fr_1fr_1fr_1fr]">
-                  <span className="pt-2.5 text-xs font-bold tracking-tight uppercase">
-                    {t("mapLabel")} {index + 1}
-                  </span>
-
-                  <Select items={entrantItems} value={row.entrantId} onValueChange={(v) => v && updateRow(index, { entrantId: v })}>
-                    <SelectTrigger className="w-full text-xs" disabled={!canManage}>
-                      <SelectValue placeholder={t("teamNone")} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value={NONE}>{t("teamNone")}</SelectItem>
-                      {entrantOptions.map((e) => (
-                        <SelectItem key={e.id} value={String(e.id)}>
-                          {e.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-
-                  <MapPicker
-                    value={row.mapName === NONE ? null : row.mapName}
-                    onChange={(m) => updateRow(index, { mapName: m })}
-                    excludedMaps={rows.filter((_, i) => i !== index).map((r) => r.mapName)}
-                    placeholder={t("mapNone")}
-                    clearLabel={t("mapNone")}
-                    unknownLabel={t("mapUnknown")}
-                    searchPlaceholder={t("mapSearchPlaceholder")}
-                    noResultsLabel={t("mapNoResults")}
-                    disabled={!canManage}
-                  />
-
-                  <Select items={typeItems} value={row.type} onValueChange={(v) => v && updateRow(index, { type: v as ActionType })}>
-                    <SelectTrigger className="w-full text-xs" disabled={!canManage}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="none">{t("typeNone")}</SelectItem>
-                      <SelectItem value="ban">{t("typeBan")}</SelectItem>
-                      <SelectItem value="pick">{t("typePick")}</SelectItem>
-                      <SelectItem value="decider">{t("typeDecider")}</SelectItem>
-                    </SelectContent>
-                  </Select>
-
-                  <Select items={sideItems} value={row.side} onValueChange={(v) => v && updateRow(index, { side: v as Side })}>
-                    <SelectTrigger className="w-full text-xs" disabled={sideDisabled}>
-                      <SelectValue placeholder={t("sideNone")} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="none">{t("sideNone")}</SelectItem>
-                      <SelectItem value="atk">{t("sideAtk")}</SelectItem>
-                      <SelectItem value="def">{t("sideDef")}</SelectItem>
-                    </SelectContent>
-                  </Select>
-
-                  <Select
-                    items={entrantItems}
-                    value={bo1DeciderLocked ? row.entrantId : row.sidePickedBy}
-                    onValueChange={(v) => v && updateRow(index, { sidePickedBy: v })}
-                  >
-                    <SelectTrigger className="w-full text-xs" disabled={sideDisabled || bo1DeciderLocked}>
-                      <SelectValue placeholder={t("teamNone")} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value={NONE}>{t("teamNone")}</SelectItem>
-                      {entrantOptions.map((e) => (
-                        <SelectItem key={e.id} value={String(e.id)}>
-                          {e.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-            );
-          })}
+          <Button type="button" variant="outline" onClick={applyFirstTeam}>
+            {t("applyFirstTeamButton")}
+          </Button>
         </div>
+      )}
 
-        {error && (
-          <p role="alert" className="text-xs text-destructive">
-            {error}
-          </p>
-        )}
+      {/* One card per veto slot, grouped [label | team | map | type | side | side picker]. */}
+      <div className="flex flex-col gap-3">
+        {rows.map((row, index) => {
+          const sideDisabled = row.type === "ban" || row.type === "none" || !canManage;
+          const bo1DeciderLocked = match.bestOf === 1 && row.type === "decider";
+          return (
+            <div key={index} className="rounded-xl border border-border/60 bg-muted/20 p-3">
+              <div className="grid grid-cols-1 items-center gap-3 md:grid-cols-[80px_1fr_1fr_1fr_1fr_1fr]">
+                <span className="text-xs font-bold tracking-tight uppercase">
+                  {t("mapLabel")} {index + 1}
+                </span>
 
-        {canManage && (
-          <div>
-            <Button onClick={handleSave} disabled={isPending}>
-              {isPending ? t("saving") : t("saveButton")}
-            </Button>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+                <AdminSelectField
+                  aria-label={t("columnTeam")}
+                  searchable={false}
+                  className="w-full"
+                  value={row.entrantId}
+                  options={teamOptions}
+                  onValueChange={(v) => updateRow(index, { entrantId: v })}
+                  disabled={!canManage}
+                />
+
+                <MapPicker
+                  value={row.mapName === NONE ? null : row.mapName}
+                  onChange={(m) => updateRow(index, { mapName: m })}
+                  excludedMaps={rows.filter((_, i) => i !== index).map((r) => r.mapName)}
+                  placeholder={t("mapNone")}
+                  clearLabel={t("mapNone")}
+                  unknownLabel={t("mapUnknown")}
+                  searchPlaceholder={t("mapSearchPlaceholder")}
+                  noResultsLabel={t("mapNoResults")}
+                  disabled={!canManage}
+                />
+
+                <AdminSelectField
+                  aria-label={t("columnType")}
+                  searchable={false}
+                  className="w-full"
+                  value={row.type}
+                  options={typeOptions}
+                  onValueChange={(v) => updateRow(index, { type: v as ActionType })}
+                  disabled={!canManage}
+                />
+
+                <AdminSelectField
+                  aria-label={t("columnSide")}
+                  searchable={false}
+                  className="w-full"
+                  value={row.side}
+                  options={sideOptions}
+                  onValueChange={(v) => updateRow(index, { side: v as Side })}
+                  disabled={sideDisabled}
+                />
+
+                <AdminSelectField
+                  aria-label={t("columnSidePickedBy")}
+                  searchable={false}
+                  className="w-full"
+                  value={bo1DeciderLocked ? row.entrantId : row.sidePickedBy}
+                  options={teamOptions}
+                  onValueChange={(v) => updateRow(index, { sidePickedBy: v })}
+                  disabled={sideDisabled || bo1DeciderLocked}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
+
+      {canManage && (
+        <div>
+          <Button onClick={handleSave} disabled={isPending}>
+            {isPending && <Spinner />}
+            {isPending ? t("saving") : t("saveButton")}
+          </Button>
+        </div>
+      )}
+    </AdminSectionCard>
   );
 }

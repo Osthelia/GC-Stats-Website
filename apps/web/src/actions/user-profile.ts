@@ -17,7 +17,13 @@ import { users, gameTables } from "@gc-stats/db";
 import { visibleTeam } from "@/lib/ghost-visibility";
 import { getCurrentUserId } from "@/lib/session";
 import { diffChanges, logActivity } from "@/lib/activity-log";
-import { validateUserProfileInput, type UserProfileInput, type UserProfileFieldErrors } from "@/lib/user-profile-validation";
+import { PRONOUN_OPTIONS, validateUserProfileInput, type UserProfileInput, type UserProfileFieldErrors } from "@/lib/user-profile-validation";
+
+// users.pronouns is the index of the label; anything else is stored as unset.
+function pronounIndex(pronouns: string | null): number | null {
+  const index = pronouns === null ? -1 : (PRONOUN_OPTIONS as readonly string[]).indexOf(pronouns);
+  return index === -1 ? null : index;
+}
 import { GAMES, isGameSlug, type GameSlug } from "@gc-stats/db/game";
 import { isGamePublic, publicGames } from "@/lib/public-games";
 import { FAN_TEAM_COLUMNS } from "@/lib/fan-team-columns";
@@ -107,7 +113,7 @@ export async function getMyProfile(): Promise<MyProfile> {
   return {
     name: row.name ?? "",
     username: row.username ?? "",
-    pronouns: row.pronouns ?? "",
+    pronouns: row.pronouns === null ? "" : (PRONOUN_OPTIONS[row.pronouns] ?? ""),
     bio: row.bio ?? "",
     socials: (row.socials as Record<string, string>) ?? {},
     image: row.image,
@@ -196,7 +202,7 @@ export async function updateMyProfile(input: UserProfileInput): Promise<UpdatePr
   await db.transaction(async (tx) => {
     await tx
       .update(users)
-      .set({ name, username, pronouns, bio: bio || null, socials })
+      .set({ name, username, pronouns: pronounIndex(pronouns), bio: bio || null, socials })
       .where(eq(users.id, userId));
     for (const game of shown) {
       const columns = FAN_TEAM_COLUMNS[game];

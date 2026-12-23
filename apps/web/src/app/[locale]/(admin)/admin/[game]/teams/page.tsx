@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats — page
  *
  * @copyright Copyright (c) 2026 Osthelia — GC-Stats-Website
@@ -9,21 +9,12 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { ActiveStatusBadge } from "@/components/admin/active-status-badge";
-import { GhostBadge } from "@/components/admin/ghost-badge";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
-import { AdminSortableTh } from "@/components/admin/admin-sortable-th";
-import { AdminPagination } from "@/components/admin/admin-pagination";
 import { listAdminTeams, TEAMS_PAGE_SIZE, type TeamSort, type ActiveWithin, type StatusFilter } from "@/lib/admin-teams";
-import { countryNames } from "@/lib/countries";
-import { CountryFlag } from "@/components/admin/country-flag";
+import { getEntityLogosBatch } from "@/lib/admin-logos";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
 import { CreateTeamDialog } from "@/components/admin/create-team-dialog";
-import { FormattedDate } from "@/components/formatted-date";
+import { TeamsTable } from "@/components/admin/teams-table";
 import { gameFromParams } from "@/lib/game";
 
 const SORT_VALUES: TeamSort[] = ["name", "country", "lastActivity"];
@@ -60,110 +51,58 @@ export default async function AdminTeamsPage({
 
   const { rows, total } = await listAdminTeams(game, { q, sort, direction, activeWithin, status, page });
   const totalPages = Math.max(1, Math.ceil(total / TEAMS_PAGE_SIZE));
-  const thQuery = { q, activeWithin, status };
+
+  // Current logo of each listed team: the ongoing visible one, theme agnostic first.
+  const logos = await getEntityLogosBatch(
+    "team",
+    rows.map((team) => team.id),
+    game,
+  );
+  const teams = rows.map((team) => {
+    const entries = logos.get(team.id) ?? [];
+    const current = entries.find((e) => e.isOngoing && e.isVisible && !e.theme) ?? entries.find((e) => e.isOngoing && e.isVisible) ?? null;
+    return { ...team, logoUrl: current?.thumbnailUrl ?? null };
+  });
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-        </div>
-        {hasAccess(access, PERMISSIONS.teamsCreate) && <CreateTeamDialog />}
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <AdminSearchSortBar
-        searchPlaceholder={t(game === "lol" ? "searchPlaceholderLol" : "searchPlaceholder")}
-        searchSubmitLabel={t("searchSubmit")}
-        searchValue={q}
-        sort={sort}
-        direction={direction}
-        activeWithinValue={activeWithin}
-        activeWithinLabel={t("activeWithinLabel")}
-        activeWithinOptions={[
-          { value: "", label: t("activeWithinAny") },
-          { value: "60d", label: t("activeWithin60") },
-          { value: "120d", label: t("activeWithin120") },
-        ]}
-        statusValue={status}
-        statusLabel={t("statusLabel")}
-        statusOptions={[
-          { value: "", label: t("statusAny") },
-          { value: "active", label: t("statusActive") },
-          { value: "inactive", label: t("statusInactive") },
-        ]}
+      <TeamsTable
+        teams={teams}
+        sortable={{ pathname: "/admin/teams", sort, direction, query: { q, activeWithin, status } }}
+        pagination={{ page, totalPages, total }}
+        actions={hasAccess(access, PERMISSIONS.teamsCreate) ? <CreateTeamDialog /> : undefined}
+        search={{
+          placeholder: t(game === "lol" ? "searchPlaceholderLol" : "searchPlaceholder"),
+          value: q,
+          filters: [
+            {
+              key: "activeWithin",
+              value: activeWithin,
+              label: t("activeWithinLabel"),
+              options: [
+                { value: "", label: t("activeWithinAny") },
+                { value: "60d", label: t("activeWithin60") },
+                { value: "120d", label: t("activeWithin120") },
+              ],
+            },
+            {
+              key: "status",
+              value: status,
+              label: t("statusLabel"),
+              options: [
+                { value: "", label: t("statusAny") },
+                { value: "active", label: t("statusActive") },
+                { value: "inactive", label: t("statusInactive") },
+              ],
+            },
+          ],
+        }}
       />
-
-      <div className="overflow-x-auto rounded-md border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <AdminSortableTh pathname="/admin/teams" col="name" label={t("columnName")} currentSort={sort} currentDirection={direction} query={thQuery} />
-              <AdminSortableTh
-                pathname="/admin/teams"
-                col="country"
-                label={t("columnCountry")}
-                currentSort={sort}
-                currentDirection={direction}
-                query={thQuery}
-              />
-              <TableHead>{t("columnRoster")}</TableHead>
-              <AdminSortableTh
-                pathname="/admin/teams"
-                col="lastActivity"
-                label={t("columnLastActivity")}
-                currentSort={sort}
-                currentDirection={direction}
-                query={thQuery}
-              />
-              <TableHead>{t("columnStatus")}</TableHead>
-              <TableHead className="text-right" />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={6} className="py-8 text-center text-sm text-muted-foreground">
-                  {t("noResults")}
-                </TableCell>
-              </TableRow>
-            )}
-            {rows.map((team) => (
-              <TableRow key={team.id}>
-                <TableCell>
-                  <div className="flex items-center gap-2">
-                    <Link href={`/admin/teams/${team.id}`} className="font-medium hover:underline">
-                      {team.name}
-                    </Link>
-                    {team.shortName && <span className="text-xs text-muted-foreground">{team.shortName}</span>}
-                    {team.isGhost && <GhostBadge />}
-                  </div>
-                </TableCell>
-                <TableCell className="text-muted-foreground">
-                  <span className="flex items-center gap-1.5">
-                    <CountryFlag code={team.countryCode} secondaryCode={team.secondaryCountryCode} className="size-3.5 shrink-0" />
-                    {countryNames(team.countryCode, team.secondaryCountryCode, locale as AppLocale) ?? "–"}
-                  </span>
-                </TableCell>
-                <TableCell className="text-muted-foreground">{t("membersCount", { count: team.rosterCount })}</TableCell>
-                <TableCell className="text-muted-foreground">
-                  {team.lastActivityAt ? <FormattedDate date={team.lastActivityAt} dateOptions={{ dateStyle: "medium" }} /> : t("never")}
-                </TableCell>
-                <TableCell>
-                  <ActiveStatusBadge active={team.isActive} activeLabel={t("statusActive")} inactiveLabel={t("statusInactive")} />
-                </TableCell>
-                <TableCell className="text-right">
-                  <Button variant="outline" size="sm" render={<Link href={`/admin/teams/${team.id}`} />}>
-                    {t("manage")}
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-
-      <AdminPagination pathname="/admin/teams" page={page} totalPages={totalPages} total={total} query={{ ...thQuery, sort, direction }} label={`${total}`} />
     </div>
   );
 }

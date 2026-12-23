@@ -10,7 +10,7 @@ import { SessionProvider } from "next-auth/react";
 import { getSession } from "@/lib/session";
 import { getGlobalAccess, hasAccess, listViewableGames, ADMIN_ACCESS_PERMISSION } from "@/lib/rbac";
 import { hasDashboardAccess } from "@/lib/dashboard-rbac";
-import { listActiveNewsLanguages } from "@/lib/news-languages";
+import { listPublishedNewsLanguages } from "@/lib/news-languages";
 import { SiteHeader } from "@/components/site-header";
 import { getPreferredGame } from "@/lib/game";
 import { PreferredGameScope } from "@/lib/use-game";
@@ -22,7 +22,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const [isAdmin, isDashboard, newsLanguageOptions, games, preferredGame] = await Promise.all([
     userId ? getGlobalAccess(userId).then((access) => hasAccess(access, ADMIN_ACCESS_PERMISSION)) : false,
     userId ? hasDashboardAccess(userId) : false,
-    listActiveNewsLanguages(),
+    listPublishedNewsLanguages(),
     listViewableGames(),
     getPreferredGame(),
   ]);

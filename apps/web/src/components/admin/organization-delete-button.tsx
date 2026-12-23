@@ -11,9 +11,10 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { Trash2Icon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { deleteOrganization } from "@/actions/admin-organizations";
 
 export function OrganizationDeleteButton({ organizationId, organizationName }: { organizationId: number; organizationName: string }) {
@@ -37,10 +38,11 @@ export function OrganizationDeleteButton({ organizationId, organizationName }: {
 
   return (
     <>
-      <Button variant="outline" size="sm" disabled={isPending} onClick={() => setConfirmOpen(true)} className="text-destructive hover:text-destructive">
+      <Button variant="outline" disabled={isPending} onClick={() => setConfirmOpen(true)} className="text-destructive hover:text-destructive">
+        <Trash2Icon />
         {t("delete")}
       </Button>
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={t("confirmTitle")}
@@ -48,7 +50,7 @@ export function OrganizationDeleteButton({ organizationId, organizationName }: {
         confirmLabel={t("delete")}
         cancelLabel={t("cancel")}
         onConfirm={handleDelete}
-        isPending={isPending}
+        pending={isPending}
         destructive
       />
     </>

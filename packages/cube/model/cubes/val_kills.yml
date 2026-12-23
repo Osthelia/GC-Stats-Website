@@ -1,0 +1,107 @@
+# See packages/db/drizzle (schema "cube").
+cubes:
+  - name: val_kills
+    sql_table: cube.val_kills
+    public: false
+
+    dimensions:
+      - { name: id, sql: id, type: number, primary_key: true }
+      - { name: map_id, sql: map_id, type: number }
+      - { name: match_id, sql: match_id, type: number }
+      - { name: tournament_id, sql: tournament_id, type: number }
+      - { name: tournament_name, sql: tournament_name, type: string }
+      - { name: tournament_region, sql: tournament_region, type: string }
+      - { name: tournament_category, sql: tournament_category, type: string }
+      - { name: stage_id, sql: stage_id, type: number }
+      - { name: stage_name, sql: stage_name, type: string }
+      - { name: played_at, sql: played_at, type: time }
+      - { name: patch, sql: patch, type: string }
+      - { name: best_of, sql: best_of, type: number }
+      - { name: map_name, sql: map_name, type: string, description: "Valorant map, e.g. Ascent" }
+      - { name: map_number, sql: map_number, type: number, description: "Position of the map in the series, from 1" }
+      - { name: killer_id, sql: killer_id, type: number }
+      - { name: killer_handle, sql: killer_handle, type: string }
+      - { name: killer_country_code, sql: killer_country_code, type: string }
+      - { name: killer_team_id, sql: killer_team_id, type: number }
+      - { name: killer_team_name, sql: killer_team_name, type: string }
+      - { name: killer_agent, sql: killer_agent, type: string }
+      - { name: victim_id, sql: victim_id, type: number }
+      - { name: victim_handle, sql: victim_handle, type: string }
+      - { name: victim_country_code, sql: victim_country_code, type: string }
+      - { name: victim_team_id, sql: victim_team_id, type: number }
+      - { name: victim_team_name, sql: victim_team_name, type: string }
+      - { name: victim_agent, sql: victim_agent, type: string }
+      - { name: weapon, sql: weapon, type: string, description: "Weapon of the kill, e.g. Vandal, Operator. Ability, Ultimate for abilities" }
+      - { name: damage_type, sql: damage_type, type: string, description: "Weapon, Ability, Bomb, Melee or Fall" }
+      - { name: is_secondary_fire, sql: is_secondary_fire, type: boolean }
+      - { name: assist_count, sql: assist_count, type: number }
+      - { name: time_seconds, sql: time_seconds, type: number, description: "Seconds since the start of the round" }
+      - { name: kill_order, sql: kill_order, type: number, description: "1 for the first kill of the round" }
+      - { name: killer_kill_number, sql: killer_kill_number, type: number, description: "1 for the killer's first kill of the round, 5 for an ace" }
+      - { name: is_opening, sql: is_opening, type: boolean }
+      - { name: is_trade, sql: is_trade, type: boolean }
+      - { name: is_traded, sql: is_traded, type: boolean }
+      - { name: is_after_plant, sql: is_after_plant, type: boolean }
+      - { name: is_teamkill, sql: is_teamkill, type: boolean }
+      - { name: killer_team_alive, sql: killer_team_alive, type: number, description: "Players alive on the killer's team just before the kill" }
+      - { name: victim_team_alive, sql: victim_team_alive, type: number, description: "Players alive on the victim's team just before the kill" }
+      - { name: distance_meters, sql: distance_meters, type: number }
+      - { name: killer_loadout_weapon, sql: killer_loadout_weapon, type: string }
+      - { name: victim_loadout_weapon, sql: victim_loadout_weapon, type: string }
+      - { name: killer_loadout_value, sql: killer_loadout_value, type: number }
+      - { name: victim_loadout_value, sql: victim_loadout_value, type: number }
+      - { name: round_number, sql: round_number, type: number, description: "1 to 24, above for overtime" }
+      - { name: side, sql: side, type: string, description: "Side of the killer: attack or defense" }
+      - { name: round_won, sql: round_won, type: boolean, description: "Whether the killer's team won the round" }
+      - { name: win_type, sql: win_type, type: string, description: "elimination, defuse, detonate or time" }
+      - { name: is_pistol, sql: is_pistol, type: boolean }
+      - { name: is_overtime, sql: is_overtime, type: boolean }
+      - { name: plant_site, sql: plant_site, type: string, description: "A, B or C" }
+      - { name: buy_type, sql: buy_type, type: string, description: "Buy of the killer's team: pistol, eco, force or full" }
+      - { name: opponent_buy_type, sql: opponent_buy_type, type: string, description: "Buy of the victim's team" }
+      - { name: score_before, sql: score_before, type: number, description: "Rounds won by the killer's team before this round" }
+      - { name: opponent_score_before, sql: opponent_score_before, type: number, description: "Rounds won by the victim's team before this round" }
+      - { name: score_difference_before, sql: score_difference_before, type: number, description: "score_before minus opponent_score_before" }
+
+    measures:
+      - name: total_kills
+        type: count
+      - name: rounds
+        type: count_distinct
+        sql: "{CUBE}.team_round_id"
+        description: "Distinct team rounds matching the filters. Show it next to any round rate."
+      - name: rounds_won
+        type: count_distinct
+        sql: "{CUBE}.team_round_id"
+        description: "Matching rounds that were won"
+        filters:
+          - sql: "{CUBE}.is_win = 1"
+      - name: round_win_rate
+        type: number
+        sql: "100.0 * COUNT(DISTINCT {CUBE}.team_round_id) FILTER (WHERE {CUBE}.is_win = 1) / NULLIF(COUNT(DISTINCT {CUBE}.team_round_id), 0)"
+        description: "Matching rounds won over matching rounds, in percent (0 to 100)"
+      - name: maps_played
+        type: count_distinct
+        sql: "{CUBE}.map_id"
+      - name: opening_kill_rate
+        type: avg
+        sql: "CASE WHEN {CUBE}.is_opening THEN 100.0 ELSE 0 END"
+        description: "Share of the kills that opened their round, in percent (0 to 100)"
+      - name: trade_kill_rate
+        type: avg
+        sql: "CASE WHEN {CUBE}.is_trade THEN 100.0 ELSE 0 END"
+        description: "Share of the kills that were trades, in percent (0 to 100)"
+      - name: traded_rate
+        type: avg
+        sql: "CASE WHEN {CUBE}.is_traded THEN 100.0 ELSE 0 END"
+        description: "Share of the kills that were traded back, in percent (0 to 100)"
+      - name: avg_time_seconds
+        type: avg
+        sql: "{CUBE}.time_seconds"
+        description: "Time of the kill since the start of the round"
+      - name: avg_distance_meters
+        type: avg
+        sql: "{CUBE}.distance_meters"
+      - name: max_distance_meters
+        type: max
+        sql: "{CUBE}.distance_meters"

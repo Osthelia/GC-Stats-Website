@@ -18,7 +18,7 @@ export default function LiquipediaPage() {
   const t = useTranslations("liquipediaHub");
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <h1 className="text-[28px] font-bold tracking-tight text-neutral-50">{t("title")}</h1>
       <p className="mt-2 text-[14.5px] text-neutral-400">{t("subtitle")}</p>
 

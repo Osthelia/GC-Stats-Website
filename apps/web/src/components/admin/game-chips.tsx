@@ -12,7 +12,7 @@
 
 import { useTranslations } from "next-intl";
 import { GAMES, type GameSlug } from "@gc-stats/db/game";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { cn } from "@/lib/utils";
 
 export function GameChips({ id, value, onChange, invalid }: { id?: string; value: GameSlug[]; onChange: (games: GameSlug[]) => void; invalid?: boolean }) {

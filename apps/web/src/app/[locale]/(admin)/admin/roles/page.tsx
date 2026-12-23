@@ -10,12 +10,11 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { Link } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
-import { AdminSortableTh } from "@/components/admin/admin-sortable-th";
-import { AdminPagination } from "@/components/admin/admin-pagination";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { AdminTableCard } from "@/components/admin/admin-table-card";
+import { AdminSortHead } from "@/components/admin/admin-sort-head";
 import { CreateRoleDialog } from "@/components/admin/create-role-dialog";
 import { listGlobalRolesWithCounts, ROLES_PAGE_SIZE, type AdminRoleSort, type SortDirection } from "@/lib/admin-roles";
 import { requireAdminAccess } from "@/lib/rbac";
@@ -52,67 +51,36 @@ export default async function AdminRolesPage({
 
   const { rows, total } = await listGlobalRolesWithCounts({ q: search, sort, direction, page });
   const totalPages = Math.max(1, Math.ceil(total / ROLES_PAGE_SIZE));
-  const sortable = { pathname: "/admin/roles", sort, direction, query: { q: search, sort, direction } };
+  const query = { q: search, sort, direction };
+  const head = (col: AdminRoleSort, label: string) => (
+    <AdminSortHead pathname="/admin/roles" col={col} label={label} currentSort={sort} currentDirection={direction} query={query} />
+  );
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-        </div>
-        <CreateRoleDialog />
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <AdminSearchSortBar
-        searchPlaceholder={t("searchPlaceholder")}
-        searchSubmitLabel={t("searchSubmit")}
-        searchValue={search}
-        sort={sort}
-        direction={direction}
-        activeWithinValue=""
-        activeWithinLabel=""
-        activeWithinOptions={[]}
-        statusValue=""
-        statusLabel=""
-        statusOptions={[]}
-      />
-
-      <div className="overflow-x-auto rounded-md border">
+      <AdminTableCard
+        search={{ searchPlaceholder: t("searchPlaceholder"), searchValue: search, query: { sort, direction } }}
+        actions={<CreateRoleDialog />}
+        pager={{ pathname: "/admin/roles", page, totalPages, total, query }}
+      >
         <Table>
           <TableHeader>
-            <TableRow>
-              <AdminSortableTh
-                pathname={sortable.pathname}
-                col="name"
-                label={t("columnName")}
-                currentSort={sortable.sort}
-                currentDirection={sortable.direction}
-                query={sortable.query}
-              />
-              <AdminSortableTh
-                pathname={sortable.pathname}
-                col="memberCount"
-                label={t("columnMembers")}
-                currentSort={sortable.sort}
-                currentDirection={sortable.direction}
-                query={sortable.query}
-              />
-              <AdminSortableTh
-                pathname={sortable.pathname}
-                col="permissionCount"
-                label={t("columnPermissions")}
-                currentSort={sortable.sort}
-                currentDirection={sortable.direction}
-                query={sortable.query}
-              />
+            <TableRow className="bg-muted/40 hover:bg-muted/40">
+              {head("name", t("columnName"))}
+              {head("memberCount", t("columnMembers"))}
+              {head("permissionCount", t("columnPermissions"))}
               <TableHead className="text-right" />
             </TableRow>
           </TableHeader>
           <TableBody>
             {rows.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={4} className="py-8 text-center text-sm text-muted-foreground">
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={4} className="h-24 text-center text-muted-foreground">
                   {t("noResults")}
                 </TableCell>
               </TableRow>
@@ -124,11 +92,7 @@ export default async function AdminRolesPage({
                     <Link href={`/admin/roles/${role.id}`} className="font-medium hover:underline">
                       {role.name}
                     </Link>
-                    {role.isSuperAdmin && (
-                      <Badge variant="outline" className="border-violet-400/20 bg-violet-400/10 text-violet-300">
-                        {t("protectedBadge")}
-                      </Badge>
-                    )}
+                    {role.isSuperAdmin && <Badge>{t("protectedBadge")}</Badge>}
                   </div>
                 </TableCell>
                 <TableCell className="text-muted-foreground">{t("membersCount", { count: role.memberCount })}</TableCell>
@@ -136,17 +100,15 @@ export default async function AdminRolesPage({
                   {role.isSuperAdmin ? t("allPermissions") : t("permissionsCount", { count: role.permissionCount })}
                 </TableCell>
                 <TableCell className="text-right">
-                  <Button variant="outline" size="sm" render={<Link href={`/admin/roles/${role.id}`} />}>
-                    {t("manage")}
+                  <Button variant="outline" size="sm" asChild>
+                    <Link href={`/admin/roles/${role.id}`}>{t("manage")}</Link>
                   </Button>
                 </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
-      </div>
-
-      <AdminPagination pathname="/admin/roles" page={page} totalPages={totalPages} total={total} query={sortable.query} label={`${total}`} />
+      </AdminTableCard>
     </div>
   );
 }

@@ -12,8 +12,9 @@ import { ArrowLeft } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { discordBackgroundUrl } from "@gc-stats/storage";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card, CardContent } from "@osthelia/dashboard-ui/components/card";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 import { DiscordCustomizationPanel } from "@/components/dashboard/discord-customization-panel";
 import { DiscordTemplatesPanel } from "@/components/dashboard/discord-templates-panel";
@@ -55,19 +56,20 @@ export default async function DashboardDiscordServerPage({ params }: { params: P
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3">
-        <Button variant="ghost" size="sm" className="w-fit" render={<Link href="/dashboard/discord" />}>
-          <ArrowLeft />
-          {t("backToServers")}
-        </Button>
-        <div className="flex items-center gap-3">
-          <OrgLogoTile name={guild.name} logoUrl={guild.iconUrl} className="size-10" />
-          <div className="flex flex-col">
-            <h1 className="text-2xl font-semibold">{guild.name}</h1>
-            <p className="text-sm text-muted-foreground">{t("serverSubtitle")}</p>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        variant="plain"
+        back={
+          <Button variant="ghost" size="sm" className="w-fit" asChild>
+            <Link href="/dashboard/discord">
+              <ArrowLeft />
+              {t("backToServers")}
+            </Link>
+          </Button>
+        }
+        media={<OrgLogoTile name={guild.name} logoUrl={guild.iconUrl} className="size-10" />}
+        title={guild.name}
+        subtitle={t("serverSubtitle")}
+      />
 
       <DiscordCustomizationPanel guildId={guild.id} settings={settings} inviteUrl={settings.bot ? getGcsBotInviteUrl(guild.id, settings.bot.userId) : null} />
 
@@ -86,8 +88,10 @@ export default async function DashboardDiscordServerPage({ params }: { params: P
           <CardContent className="flex flex-col items-start gap-3">
             <p className="text-sm text-muted-foreground">{t("botNotJoinedBody")}</p>
             {inviteUrl && (
-              <Button size="sm" render={<a href={inviteUrl} target="_blank" rel="noopener noreferrer" />}>
-                {t("addBot")}
+              <Button size="sm" asChild>
+                <a href={inviteUrl} target="_blank" rel="noopener noreferrer">
+                  {t("addBot")}
+                </a>
               </Button>
             )}
           </CardContent>

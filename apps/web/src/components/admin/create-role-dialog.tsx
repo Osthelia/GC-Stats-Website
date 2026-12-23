@@ -12,10 +12,10 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminField } from "@/components/admin/admin-field";
 import { createRole } from "@/actions/admin-roles";
 
 export function CreateRoleDialog() {
@@ -44,7 +44,7 @@ export function CreateRoleDialog() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>{t("create.button")}</Button>
-      <Dialog
+      <AdminFormDialog
         open={open}
         onOpenChange={(next) => {
           setOpen(next);
@@ -53,33 +53,19 @@ export function CreateRoleDialog() {
             setError(null);
           }
         }}
+        title={t("create.title")}
+        description={t("create.description")}
+        submitLabel={t("create.submit")}
+        cancelLabel={t("create.cancel")}
+        onSubmit={handleSubmit}
+        pending={isPending}
+        submitDisabled={!name.trim()}
+        size="sm"
       >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("create.title")}</DialogTitle>
-            <DialogDescription>{t("create.description")}</DialogDescription>
-          </DialogHeader>
-
-          <FormField label={t("fieldName")} htmlFor="create-role-name" required error={error ? t(`error.${error}`) : undefined}>
-            <Input
-              id="create-role-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              aria-invalid={!!error}
-              onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-            />
-          </FormField>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
-              {t("create.cancel")}
-            </Button>
-            <Button onClick={handleSubmit} disabled={isPending || !name.trim()}>
-              {t("create.submit")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        <AdminField label={t("fieldName")} htmlFor="create-role-name" required error={error ? t(`error.${error}`) : undefined}>
+          <Input id="create-role-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!error} />
+        </AdminField>
+      </AdminFormDialog>
     </>
   );
 }

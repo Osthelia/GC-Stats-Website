@@ -12,12 +12,11 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { saveAboutTeamMemberSettings, type MemberFieldErrors } from "@/actions/admin-about-team";
 import type { AboutTeamMemberRow, AboutTeamCategoryRow } from "@/lib/admin-about-team";
 
@@ -88,81 +87,57 @@ export function AboutTeamMemberDialog({
   }
 
   const err = (field: keyof MemberFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
-  const categoryItems = Object.fromEntries([[NO_CATEGORY, t("noCategory")], ...categories.map((c) => [String(c.id), c.label.fr || c.key])]);
+  const categoryOptions = [{ value: NO_CATEGORY, label: t("noCategory") }, ...categories.map((c) => ({ value: String(c.id), label: c.label.fr || c.key }))];
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{member ? member.name || member.username : ""}</DialogTitle>
-          <DialogDescription>{t("editDescription")}</DialogDescription>
-        </DialogHeader>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={member ? member.name || member.username : ""}
+      description={t("editDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+      submitDisabled={!member}
+    >
+      <AdminField label={t("fieldCategory")} htmlFor="atm-category">
+        <AdminSelectField
+          id="atm-category"
+          value={form.categoryId}
+          onValueChange={(value) => set("categoryId", value || NO_CATEGORY)}
+          options={categoryOptions}
+        />
+      </AdminField>
 
-        {member && (
-          <div className="flex flex-col gap-4 py-2">
-            <FormField label={t("fieldCategory")} htmlFor="atm-category">
-              <Select items={categoryItems} value={form.categoryId} onValueChange={(v) => set("categoryId", v ?? NO_CATEGORY)}>
-                <SelectTrigger id="atm-category" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_CATEGORY}>{t("noCategory")}</SelectItem>
-                  {categories.map((c) => (
-                    <SelectItem key={c.id} value={String(c.id)}>
-                      {c.label.fr || c.key}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AdminField label={t("fieldDisplayRoleFr")} htmlFor="atm-role-fr" error={err("displayRoleFr")} hint={t("fieldDisplayRoleHint")}>
+          <Input
+            id="atm-role-fr"
+            value={form.displayRoleFr}
+            onChange={(e) => set("displayRoleFr", e.target.value)}
+            aria-invalid={!!fieldErrors.displayRoleFr}
+          />
+        </AdminField>
+        <AdminField label={t("fieldDisplayRoleEn")} htmlFor="atm-role-en" error={err("displayRoleEn")}>
+          <Input
+            id="atm-role-en"
+            value={form.displayRoleEn}
+            onChange={(e) => set("displayRoleEn", e.target.value)}
+            aria-invalid={!!fieldErrors.displayRoleEn}
+          />
+        </AdminField>
+      </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <FormField label={t("fieldDisplayRoleFr")} htmlFor="atm-role-fr" error={err("displayRoleFr")} hint={t("fieldDisplayRoleHint")}>
-                <Input
-                  id="atm-role-fr"
-                  value={form.displayRoleFr}
-                  onChange={(e) => set("displayRoleFr", e.target.value)}
-                  aria-invalid={!!fieldErrors.displayRoleFr}
-                />
-              </FormField>
-              <FormField label={t("fieldDisplayRoleEn")} htmlFor="atm-role-en" error={err("displayRoleEn")}>
-                <Input
-                  id="atm-role-en"
-                  value={form.displayRoleEn}
-                  onChange={(e) => set("displayRoleEn", e.target.value)}
-                  aria-invalid={!!fieldErrors.displayRoleEn}
-                />
-              </FormField>
-            </div>
-
-            <div className="grid grid-cols-2 items-end gap-4">
-              <FormField label={t("fieldOrder")} htmlFor="atm-order" error={err("order")}>
-                <Input
-                  id="atm-order"
-                  type="number"
-                  min="0"
-                  value={form.order}
-                  onChange={(e) => set("order", e.target.value)}
-                  aria-invalid={!!fieldErrors.order}
-                />
-              </FormField>
-              <label className="flex items-center gap-2 pb-2 text-sm">
-                <Checkbox checked={form.isVisible} onCheckedChange={(checked) => set("isVisible", checked === true)} />
-                {t("fieldIsVisible")}
-              </label>
-            </div>
-          </div>
-        )}
-
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSubmit} disabled={isPending}>
-            {isPending ? t("saving") : t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
+        <AdminField label={t("fieldOrder")} htmlFor="atm-order" error={err("order")}>
+          <Input id="atm-order" type="number" min="0" value={form.order} onChange={(e) => set("order", e.target.value)} aria-invalid={!!fieldErrors.order} />
+        </AdminField>
+        <label className="flex items-center gap-2 pb-2 text-sm">
+          <Checkbox checked={form.isVisible} onCheckedChange={(checked) => set("isVisible", checked === true)} />
+          {t("fieldIsVisible")}
+        </label>
+      </div>
+    </AdminFormDialog>
   );
 }

@@ -10,6 +10,8 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+import { DEFAULT_TEAM_LOGO_DARK } from "@/lib/default-logos";
+import { formatSideScore } from "@/lib/match-score-format";
 import { agentIconUrl } from "@/lib/valorant-agents";
 import { mapSplashHdUrl, mapSplashUrl } from "@/lib/valorant-maps";
 import { MAP_KEYS, VETO_KEYS } from "./template";
@@ -42,6 +44,9 @@ export type AlertMatch = {
   shortB: string;
   scoreA: number | null;
   scoreB: number | null;
+  // Side with no entrant: its -1 score is a bye rather than a forfeit.
+  byeA?: boolean;
+  byeB?: boolean;
   bestOf: number;
   tournamentName: string;
   // Stage of the tournament the match belongs to.
@@ -62,8 +67,13 @@ export type AlertKind = "live" | "finished" | "map";
 
 export type Translate = (key: string, values?: Record<string, string | number>) => string;
 
-export function formatScore(a: number | null, b: number | null): string {
-  return `${a ?? 0} - ${b ?? 0}`;
+/** One side of a score, a stored -1 reads as FF (or BYE). */
+function sideScore(score: number | null, bye = false): string {
+  return formatSideScore(score ?? 0, bye ? null : 0);
+}
+
+export function formatScore(a: number | null, b: number | null, byeA = false, byeB = false): string {
+  return `${sideScore(a, byeA)} - ${sideScore(b, byeB)}`;
 }
 
 /** The map the alert is about: the finished one of a map alert, the one being played for a live match. */
@@ -97,8 +107,9 @@ export function buildAlertImages(kind: AlertKind, match: AlertMatch, map: AlertM
   const mvp = mvpOf(kind, match, map);
   const agent = mvp?.agentName ? withBase(baseUrl, agentIconUrl(mvp.agentName)) : null;
   return {
-    teamA: match.logoA,
-    teamB: match.logoB,
+    // Same placeholder as the site when a team has no logo (Discord is dark, so the dark variant).
+    teamA: match.logoA ?? withBase(baseUrl, DEFAULT_TEAM_LOGO_DARK),
+    teamB: match.logoB ?? withBase(baseUrl, DEFAULT_TEAM_LOGO_DARK),
     // Player picture, the agent icon when the player has none.
     mvp: mvp?.imageUrl ?? agent,
     mvpAgent: agent,
@@ -145,8 +156,8 @@ export function buildAlertFields(kind: AlertKind, match: AlertMatch, t: Translat
           [key, m?.mapName ?? ""],
           [`${key}.name`, m?.mapName ?? ""],
           [`${key}.score`, m && played ? formatScore(m.scoreA, m.scoreB) : ""],
-          [`${key}.scoreA`, m && played ? String(m.scoreA ?? 0) : ""],
-          [`${key}.scoreB`, m && played ? String(m.scoreB ?? 0) : ""],
+          [`${key}.scoreA`, m && played ? sideScore(m.scoreA) : ""],
+          [`${key}.scoreB`, m && played ? sideScore(m.scoreB) : ""],
         ];
       }),
     ),
@@ -169,15 +180,15 @@ export function buildAlertFields(kind: AlertKind, match: AlertMatch, t: Translat
     teamB: match.nameB,
     teamAShort: match.shortA,
     teamBShort: match.shortB,
-    scoreA: String(map ? (map.scoreA ?? 0) : (match.scoreA ?? 0)),
-    scoreB: String(map ? (map.scoreB ?? 0) : (match.scoreB ?? 0)),
-    score: map ? formatScore(map.scoreA, map.scoreB) : formatScore(match.scoreA, match.scoreB),
+    scoreA: map ? sideScore(map.scoreA) : sideScore(match.scoreA, match.byeA),
+    scoreB: map ? sideScore(map.scoreB) : sideScore(match.scoreB, match.byeB),
+    score: map ? formatScore(map.scoreA, map.scoreB) : formatScore(match.scoreA, match.scoreB, match.byeA, match.byeB),
     status: kind === "map" && map ? t("mapFinished", { number: map.order }) : isLive ? t("live") : t("finished"),
     bestOf: t("bestOf", { count: match.bestOf }),
     bestOfShort: `BO${match.bestOf}`,
     map: map?.mapName ?? "",
     maps: finishedMaps.map(mapLabel).join("\n"),
-    matchScore: formatScore(match.scoreA, match.scoreB),
+    matchScore: formatScore(match.scoreA, match.scoreB, match.byeA, match.byeB),
     mapsInline: finishedMaps.map(mapLabel).join("  ·  "),
     vetos: sortedVetos.map(vetoLabel).join("  ·  "),
     mvp: mvp ? t("mvp", { name: mvp.handle, acs: mvp.acs }) : "",

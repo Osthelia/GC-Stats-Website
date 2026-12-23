@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - quick-add-entrant
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -12,8 +12,8 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import { TeamPicker } from "@/components/admin/team-picker";
 import { quickAttachTeamEntrant, quickCreateTeamEntrant } from "@/actions/admin-tournament-entrants";
 import { useGame } from "@/lib/use-game";
@@ -60,8 +60,9 @@ export function QuickAddEntrant({ tournamentId }: { tournamentId: number }) {
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-md border p-3 sm:flex-row sm:items-center sm:gap-3">
-      <div className="flex-1">
+    <div className="flex flex-col gap-2 rounded-xl border bg-muted/20 p-3">
+      <span className="text-sm font-medium text-muted-foreground">{t("quickAddHeading")}</span>
+      <div className="min-w-0">
         <TeamPicker
           value={null}
           onChange={handlePick}
@@ -70,7 +71,7 @@ export function QuickAddEntrant({ tournamentId }: { tournamentId: number }) {
           noResultsLabel={t("quickAddTeamNoResults")}
         />
       </div>
-      <div className="flex flex-1 gap-2">
+      <div className="flex gap-2">
         <Input
           value={newTeamName}
           onChange={(e) => setNewTeamName(e.target.value)}

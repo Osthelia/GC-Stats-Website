@@ -13,15 +13,27 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { BarChart3 } from "lucide-react";
 import { useRouter, Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminSortableTh } from "@/components/admin/admin-sortable-th";
-import { AdminPagination } from "@/components/admin/admin-pagination";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@osthelia/dashboard-ui/components/alert-dialog";
+import { AdminSortHead } from "@/components/admin/admin-sort-head";
+import { AdminTableCard } from "@/components/admin/admin-table-card";
 import { ActiveStatusBadge } from "@/components/admin/active-status-badge";
 import { ApiKeyDialog } from "@/components/admin/api-key-dialog";
 import { RevealApiKeyDialog } from "@/components/admin/reveal-api-key-dialog";
 import { regenerateApiKey, toggleApiKeyActive, deleteApiKey } from "@/actions/admin-api-keys";
 import type { AdminApiKeyRow, SortDirection } from "@/lib/admin-api-keys";
+
+type PendingAction = { kind: "regenerate" | "toggle" | "delete"; key: AdminApiKeyRow };
 
 export function ApiKeysPanel({
   keys,
@@ -29,10 +41,11 @@ export function ApiKeysPanel({
   showUser,
   /** Fixed target user for creation, only relevant when `showUser` is false (scoped to one user's page). */
   userId,
-  /** Server-sorted column headers (global /admin/api-keys list) — omitted on the user-scoped panel, which has too few rows to need sorting. */
+  /** Server sorted column headers (global list), omitted on the user scoped panel which has too few rows to need sorting. */
   sortable,
-  /** Omitted on the user-scoped panel, same reasoning as `sortable`. */
+  /** Omitted on the user scoped panel, same reasoning as `sortable`. */
   pagination,
+  search,
 }: {
   keys: AdminApiKeyRow[];
   canManage: boolean;
@@ -40,110 +53,112 @@ export function ApiKeysPanel({
   userId?: string;
   sortable?: { pathname: string; sort: string; direction: SortDirection; query: Record<string, string> };
   pagination?: { page: number; totalPages: number; total: number };
+  /** Search bar in the table header, omitted to hide it. */
+  search?: { placeholder: string; value: string };
 }) {
   const t = useTranslations("admin.apiKeys");
   const router = useRouter();
   const [editing, setEditing] = useState<AdminApiKeyRow | null>(null);
   const [creating, setCreating] = useState(false);
   const [revealKey, setRevealKey] = useState<string | null>(null);
+  const [confirming, setConfirming] = useState<PendingAction | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  function handleRegenerate(key: AdminApiKeyRow) {
-    if (!window.confirm(t("regenerateConfirm", { name: key.clientName }))) return;
+  const head = (col: string, label: string) =>
+    sortable ? (
+      <AdminSortHead
+        pathname={sortable.pathname}
+        col={col}
+        label={label}
+        currentSort={sortable.sort}
+        currentDirection={sortable.direction}
+        query={sortable.query}
+      />
+    ) : (
+      <TableHead>{label}</TableHead>
+    );
+
+  function handleConfirm() {
+    if (!confirming) return;
+    const { kind, key } = confirming;
     startTransition(async () => {
-      const result = await regenerateApiKey(key.id);
+      if (kind === "regenerate") {
+        const result = await regenerateApiKey(key.id);
+        setConfirming(null);
+        if (!result.ok) {
+          toast.error(t("error.notFound"));
+          return;
+        }
+        setRevealKey(result.plainKey);
+        return;
+      }
+      const result = kind === "toggle" ? await toggleApiKeyActive(key.id, !key.isActive) : await deleteApiKey(key.id);
+      setConfirming(null);
       if (!result.ok) {
         toast.error(t("error.notFound"));
         return;
       }
-      setRevealKey(result.plainKey);
+      router.refresh();
+      toast.success(kind === "delete" ? t("deleteSuccess") : key.isActive ? t("deactivateSuccess") : t("activateSuccess"));
     });
   }
 
   function handleToggle(key: AdminApiKeyRow) {
-    if (key.isActive && !window.confirm(t("deactivateConfirm", { name: key.clientName }))) return;
+    // Activating is harmless, only deactivating asks for a confirmation.
+    if (key.isActive) {
+      setConfirming({ kind: "toggle", key });
+      return;
+    }
     startTransition(async () => {
-      const result = await toggleApiKeyActive(key.id, !key.isActive);
+      const result = await toggleApiKeyActive(key.id, true);
       if (!result.ok) {
         toast.error(t("error.notFound"));
         return;
       }
       router.refresh();
-      toast.success(key.isActive ? t("deactivateSuccess") : t("activateSuccess"));
+      toast.success(t("activateSuccess"));
     });
   }
 
-  function handleDelete(key: AdminApiKeyRow) {
-    if (!window.confirm(t("deleteConfirm", { name: key.clientName }))) return;
-    startTransition(async () => {
-      const result = await deleteApiKey(key.id);
-      if (!result.ok) {
-        toast.error(t("error.notFound"));
-        return;
-      }
-      router.refresh();
-      toast.success(t("deleteSuccess"));
-    });
-  }
+  const confirmCopy = confirming
+    ? {
+        regenerate: { title: t("regenerateButton"), text: t("regenerateConfirm", { name: confirming.key.clientName }) },
+        toggle: { title: t("deactivateButton"), text: t("deactivateConfirm", { name: confirming.key.clientName }) },
+        delete: { title: t("deleteButton"), text: t("deleteConfirm", { name: confirming.key.clientName }) },
+      }[confirming.kind]
+    : null;
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">{t("heading")}</h2>
-        {canManage && <Button onClick={() => setCreating(true)}>{t("createButton")}</Button>}
-      </div>
+      <h2 className="text-sm font-semibold">{t("heading")}</h2>
 
-      <div className="overflow-x-auto rounded-md border">
+      <AdminTableCard
+        actions={canManage && <Button onClick={() => setCreating(true)}>{t("createButton")}</Button>}
+        search={
+          search && {
+            searchPlaceholder: search.placeholder,
+            searchValue: search.value,
+            query: sortable ? { sort: sortable.sort, direction: sortable.direction } : {},
+          }
+        }
+        pager={pagination && sortable ? { pathname: sortable.pathname, ...pagination, query: sortable.query } : undefined}
+      >
         <Table>
           <TableHeader>
-            <TableRow>
-              {showUser &&
-                (sortable ? (
-                  <AdminSortableTh
-                    pathname={sortable.pathname}
-                    col="user"
-                    label={t("columnUser")}
-                    currentSort={sortable.sort}
-                    currentDirection={sortable.direction}
-                    query={sortable.query}
-                  />
-                ) : (
-                  <TableHead>{t("columnUser")}</TableHead>
-                ))}
-              {sortable ? (
-                <AdminSortableTh
-                  pathname={sortable.pathname}
-                  col="clientName"
-                  label={t("columnClientName")}
-                  currentSort={sortable.sort}
-                  currentDirection={sortable.direction}
-                  query={sortable.query}
-                />
-              ) : (
-                <TableHead>{t("columnClientName")}</TableHead>
-              )}
+            <TableRow className="bg-muted/40 hover:bg-muted/40">
+              {showUser && head("user", t("columnUser"))}
+              {head("clientName", t("columnClientName"))}
               <TableHead>{t("columnKey")}</TableHead>
               <TableHead>{t("columnRateLimit")}</TableHead>
               <TableHead>{t("columnRequests")}</TableHead>
-              {sortable ? (
-                <AdminSortableTh
-                  pathname={sortable.pathname}
-                  col="status"
-                  label={t("columnStatus")}
-                  currentSort={sortable.sort}
-                  currentDirection={sortable.direction}
-                  query={sortable.query}
-                />
-              ) : (
-                <TableHead>{t("columnStatus")}</TableHead>
-              )}
+              {head("status", t("columnStatus"))}
               <TableHead className="text-right" />
             </TableRow>
           </TableHeader>
           <TableBody>
             {keys.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={showUser ? 7 : 6} className="py-8 text-center text-sm text-muted-foreground">
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={showUser ? 7 : 6} className="h-24 text-center text-muted-foreground">
                   {t("empty")}
                 </TableCell>
               </TableRow>
@@ -172,16 +187,18 @@ export function ApiKeysPanel({
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
-                    <Button variant="outline" size="sm" render={<Link href={`/admin/api-keys/${key.id}`} />}>
-                      <BarChart3 className="size-4" />
-                      {t("statsButton")}
+                    <Button variant="outline" size="sm" asChild>
+                      <Link href={`/admin/api-keys/${key.id}`}>
+                        <BarChart3 />
+                        {t("statsButton")}
+                      </Link>
                     </Button>
                     {canManage && (
                       <>
                         <Button variant="outline" size="sm" disabled={isPending} onClick={() => setEditing(key)}>
                           {t("editButton")}
                         </Button>
-                        <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleRegenerate(key)}>
+                        <Button variant="outline" size="sm" disabled={isPending} onClick={() => setConfirming({ kind: "regenerate", key })}>
                           {t("regenerateButton")}
                         </Button>
                         <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleToggle(key)}>
@@ -191,7 +208,7 @@ export function ApiKeysPanel({
                           variant="outline"
                           size="sm"
                           disabled={isPending}
-                          onClick={() => handleDelete(key)}
+                          onClick={() => setConfirming({ kind: "delete", key })}
                           className="text-destructive hover:text-destructive"
                         >
                           {t("deleteButton")}
@@ -204,18 +221,28 @@ export function ApiKeysPanel({
             ))}
           </TableBody>
         </Table>
-      </div>
+      </AdminTableCard>
 
-      {pagination && sortable && (
-        <AdminPagination
-          pathname={sortable.pathname}
-          page={pagination.page}
-          totalPages={pagination.totalPages}
-          total={pagination.total}
-          query={sortable.query}
-          label={`${pagination.total}`}
-        />
-      )}
+      <AlertDialog open={confirming !== null} onOpenChange={(open) => !open && !isPending && setConfirming(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{confirmCopy?.title}</AlertDialogTitle>
+            <AlertDialogDescription>{confirmCopy?.text}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isPending}>{t("cancel")}</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={isPending}
+              onClick={(e) => {
+                e.preventDefault();
+                handleConfirm();
+              }}
+            >
+              {confirmCopy?.title}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <ApiKeyDialog apiKey={editing} open={editing !== null} onOpenChange={(open) => !open && setEditing(null)} />
       <ApiKeyDialog

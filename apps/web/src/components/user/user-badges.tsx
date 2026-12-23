@@ -11,15 +11,13 @@ import { Link } from "@/i18n/navigation";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 import type { UserFanTeam } from "@/lib/user-profile-data";
 import { slugify } from "@/lib/entity-id";
-import { pronounLabelKey } from "@/lib/user-pronouns";
 
 /** Pronoun + fan team pills, shared between the user profile header and the forum. */
-export async function UserBadges({ pronouns, fanTeam, size = "md" }: { pronouns: string | null; fanTeam: UserFanTeam | null; size?: "sm" | "md" }) {
+export async function UserBadges({ pronouns, fanTeam, size = "md" }: { pronouns: number | null; fanTeam: UserFanTeam | null; size?: "sm" | "md" }) {
   if (pronouns === null && !fanTeam) return null;
 
   const t = await getTranslations("userPage");
-  const labelKey = pronouns !== null ? pronounLabelKey(pronouns) : null;
-  const pronounLabel = labelKey ? t(`pronounsOption.${labelKey}`) : pronouns;
+  const pronounLabel = pronouns !== null ? t(`pronounsOption.${pronouns}`) : null;
   const pill = size === "sm" ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-1 text-[11px]";
   const logoSize = size === "sm" ? 12 : 14;
 

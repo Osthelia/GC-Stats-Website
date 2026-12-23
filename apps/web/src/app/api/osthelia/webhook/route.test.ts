@@ -2,14 +2,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Organization, Profile } from "@osthelia/auth/server";
 
 const secret = `whsec_${Buffer.from("test-signing-key-for-the-webhook").toString("base64")}`;
-const updateProfileCopy = vi.hoisted(() => vi.fn());
+const mirrorOstheliaUser = vi.hoisted(() => vi.fn());
 vi.hoisted(() => {
   process.env.OSTHELIA_ID_WEBHOOK_SECRET = `whsec_${Buffer.from("test-signing-key-for-the-webhook").toString("base64")}`;
 });
 const syncOrganizationCopy = vi.hoisted(() => vi.fn());
 const clearDeletedOrganization = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/osthelia-profile", () => ({ updateProfileCopy }));
-const account = vi.hoisted(() => ({ deleteSiteUser: vi.fn(), revokeSiteSessions: vi.fn() }));
+vi.mock("@/lib/osthelia-user-mirror", () => ({ mirrorOstheliaUser }));
+vi.mock("@/lib/osthelia-roles", () => ({ syncOstheliaRoles: vi.fn() }));
+vi.mock("@/lib/twitch-bot/channels", () => ({ disconnectUserChannels: vi.fn() }));
+vi.mock("@gc-stats/db/client", () => ({ adminDb: {} }));
+const account = vi.hoisted(() => ({ revokeSiteSessions: vi.fn() }));
 vi.mock("@/lib/osthelia-account", () => account);
 vi.mock("@/lib/osthelia-organizations", () => ({ syncOrganizationCopy, clearDeletedOrganization }));
 
@@ -22,7 +25,7 @@ const user: Profile = {
   name: "Alice",
   username: "alice",
   picture: null,
-  pronouns: "they/them",
+  pronouns: "They/them",
   bio: null,
   socials: [],
   linked_accounts: [],
@@ -62,24 +65,17 @@ const organization: Organization = {
 };
 
 beforeEach(() => {
-  updateProfileCopy.mockReset();
+  mirrorOstheliaUser.mockReset();
   syncOrganizationCopy.mockReset();
   clearDeletedOrganization.mockReset();
-  account.deleteSiteUser.mockReset();
   account.revokeSiteSessions.mockReset();
 });
 
 describe("POST /api/osthelia/webhook", () => {
-  it("updates the profile copy on user.updated", async () => {
+  it("updates the copy of the account on user.updated", async () => {
     const response = await POST(await delivery({ type: "user.updated", data: { user } }));
     expect(response.status).toBe(200);
-    expect(updateProfileCopy).toHaveBeenCalledWith(user);
-  });
-
-  it("deletes the site's user on user.deleted", async () => {
-    const response = await POST(await delivery({ type: "user.deleted", data: { user_id: user.id } }));
-    expect(response.status).toBe(200);
-    expect(account.deleteSiteUser).toHaveBeenCalledWith(user.id);
+    expect(mirrorOstheliaUser).toHaveBeenCalledWith(user);
   });
 
   it("ends the site's own sessions and tokens on sessions.revoked", async () => {
@@ -88,36 +84,28 @@ describe("POST /api/osthelia/webhook", () => {
     expect(account.revokeSiteSessions).toHaveBeenCalledWith(user.id);
   });
 
-  it("acknowledges events it doesn't handle without touching the copy", async () => {
-    const response = await POST(await delivery({ type: "account.linked", data: { user, account: { provider: "discord" } } }));
-    expect(response.status).toBe(200);
-    expect(updateProfileCopy).not.toHaveBeenCalled();
-    expect(account.deleteSiteUser).not.toHaveBeenCalled();
-    expect(account.revokeSiteSessions).not.toHaveBeenCalled();
-  });
-
   it("refuses a delivery signed with another secret", async () => {
     const other = `whsec_${Buffer.from("another-key").toString("base64")}`;
     const response = await POST(await delivery({ type: "user.updated", data: { user } }, { signWith: other }));
     expect(response.status).toBe(401);
-    expect(updateProfileCopy).not.toHaveBeenCalled();
+    expect(mirrorOstheliaUser).not.toHaveBeenCalled();
   });
 
   it("refuses an old delivery", async () => {
     const response = await POST(await delivery({ type: "user.updated", data: { user } }, { timestamp: Math.floor(Date.now() / 1000) - 3600 }));
     expect(response.status).toBe(400);
-    expect(updateProfileCopy).not.toHaveBeenCalled();
+    expect(mirrorOstheliaUser).not.toHaveBeenCalled();
   });
 
   it("runs a repeated delivery once", async () => {
     const id = crypto.randomUUID();
     expect((await POST(await delivery({ type: "user.updated", data: { user } }, { id }))).status).toBe(200);
     expect((await POST(await delivery({ type: "user.updated", data: { user } }, { id }))).status).toBe(200);
-    expect(updateProfileCopy).toHaveBeenCalledTimes(1);
+    expect(mirrorOstheliaUser).toHaveBeenCalledTimes(1);
   });
 
   it("answers 500 when the copy can't be written, so the delivery is retried", async () => {
-    updateProfileCopy.mockRejectedValueOnce(new Error("db down"));
+    mirrorOstheliaUser.mockRejectedValueOnce(new Error("db down"));
     vi.spyOn(console, "error").mockImplementation(() => {});
     const response = await POST(await delivery({ type: "user.updated", data: { user } }));
     expect(response.status).toBe(500);

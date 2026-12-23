@@ -23,7 +23,7 @@ import { getLinkedDiscordId, hasJoinedDiscordGuild } from "@/lib/discord-guild-m
 import { sendDiscordNotification, type DiscordButton, type DiscordContainer, type DiscordEmbed } from "@/lib/discord-notifications-client";
 import {
   buildSanctionEmbed,
-  buildReportEmbed,
+  buildReportContainer,
   buildChangeRequestDecisionContainer,
   buildForumContainer,
   isForumContainerType,
@@ -179,7 +179,7 @@ async function scheduleChangeRequestDiscordNotice(game: GameSlug, changeRequestI
     .onConflictDoUpdate({ target: changeRequestDiscordNotices.changeRequestId, set: { scheduledAt } });
 }
 
-/** Builds the type-specific Discord payload — embed for sanctions/reports, plain text for a change request reply, ready-made container for a change request decision (see sendChangeRequestDiscordDecision). */
+/** Builds the type-specific Discord payload — embed for sanctions, container for reports, plain text for a change request reply, ready-made container for a change request decision (see sendChangeRequestDiscordDecision). */
 async function buildDiscordPayload(input: NotifyInput, notificationId: number): Promise<DiscordSendPayload | null> {
   const link = openLink(notificationId);
   const t = await getTranslations({ locale: "en" });
@@ -196,8 +196,8 @@ async function buildDiscordPayload(input: NotifyInput, notificationId: number): 
     const reportId = input.data?.reportId;
     const status = input.data?.status;
     if (typeof reportId !== "number" || (status !== "resolved" && status !== "dismissed")) return null;
-    const built = await buildReportEmbed(t, reportId, status);
-    return built ? { type: "embed", embed: built.embed, button } : null;
+    const built = await buildReportContainer(t, reportId, status, link, button.label, APP_BASE_URL);
+    return built ? { type: "container", container: built.container } : null;
   }
 
   if (isForumContainerType(input.type)) {
@@ -239,7 +239,7 @@ export async function sendChangeRequestDiscordDecision(game: GameSlug, changeReq
   try {
     const t = await getTranslations({ locale: "en" });
     const link = `${APP_BASE_URL}/settings/change-requests/${game}/${changeRequestId}`;
-    const decision = await buildChangeRequestDecisionContainer(game, t, changeRequestId, link, t("notifications.discordButton"));
+    const decision = await buildChangeRequestDecisionContainer(game, t, changeRequestId, link, t("notifications.discordChangeRequestButton"), APP_BASE_URL);
     if (!decision) return false;
 
     await sendDiscordDmToRecipient(decision.recipientId, "change_request", async () => ({ type: "container", container: decision.container }));

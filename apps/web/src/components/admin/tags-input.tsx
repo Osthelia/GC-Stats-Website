@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - tags-input
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -9,10 +9,10 @@
 "use client";
 
 import { useState } from "react";
-import { XIcon } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { PlusIcon, XIcon } from "lucide-react";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 
 export function TagsInput({
   value,
@@ -22,6 +22,7 @@ export function TagsInput({
   emptyLabel,
   removeLabel,
   disabled,
+  invalid,
 }: {
   value: string[];
   onChange: (tags: string[]) => void;
@@ -30,21 +31,18 @@ export function TagsInput({
   emptyLabel: string;
   removeLabel: string;
   disabled?: boolean;
+  invalid?: boolean;
 }) {
   const [draft, setDraft] = useState("");
 
   function commit() {
     const tag = draft.trim();
-    if (!tag || value.includes(tag)) {
-      setDraft("");
-      return;
-    }
-    onChange([...value, tag]);
+    if (tag && !value.includes(tag)) onChange([...value, tag]);
     setDraft("");
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
         <Input
           value={draft}
@@ -56,15 +54,18 @@ export function TagsInput({
             }
           }}
           placeholder={placeholder}
+          aria-label={placeholder}
+          aria-invalid={invalid}
           className="max-w-xs"
           disabled={disabled}
         />
-        <Button type="button" variant="outline" size="sm" onClick={commit} disabled={disabled}>
+        <Button type="button" variant="outline" onClick={commit} disabled={disabled || draft.trim() === ""}>
+          <PlusIcon />
           {addLabel}
         </Button>
       </div>
       <div className="flex flex-wrap gap-1.5">
-        {value.length === 0 && <p className="text-xs text-muted-foreground">{emptyLabel}</p>}
+        {value.length === 0 && <p className="text-sm text-muted-foreground">{emptyLabel}</p>}
         {value.map((tag) => (
           <Badge key={tag} variant="secondary" className="gap-1 pr-1">
             {tag}
@@ -73,7 +74,7 @@ export function TagsInput({
                 type="button"
                 onClick={() => onChange(value.filter((t) => t !== tag))}
                 aria-label={`${removeLabel} ${tag}`}
-                className="rounded-full p-0.5 hover:bg-foreground/10"
+                className="grid size-4 place-items-center rounded-full transition-colors outline-none hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring active:scale-90"
               >
                 <XIcon className="size-3" />
               </button>

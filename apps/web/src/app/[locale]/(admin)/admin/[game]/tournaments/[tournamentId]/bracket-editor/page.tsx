@@ -10,7 +10,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { getAdminTournament } from "@/lib/admin-tournaments";
 import { listTournamentEntrants, listTournamentStages, listTournamentContainerOptions } from "@/lib/admin-tournament-detail";
 import { listTournamentMatches } from "@/lib/admin-matches";
@@ -20,6 +21,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { TournamentStagesPanel } from "@/components/admin/tournament-stages-panel";
 import { TournamentMatchesPanel } from "@/components/admin/tournament-matches-panel";
 import { QualificationRulesPanel } from "@/components/admin/qualification-rules-panel";
+import { viewMatchList, MATCH_LIST_FILTER_FIELDS, MATCH_LIST_SORTS, MATCH_LIST_STATUSES, type MatchListSort } from "@/lib/admin-match-list-view";
 import { gameFromParams } from "@/lib/game";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; tournamentId: string; game: string }> }): Promise<Metadata> {
@@ -31,9 +33,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: tournament ? `${t("title")} · ${tournament.name}` : t("title") };
 }
 
-export default async function AdminTournamentBracketPage({ params }: { params: Promise<{ locale: string; tournamentId: string; game: string }> }) {
+export default async function AdminTournamentBracketPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string; tournamentId: string; game: string }>;
+  searchParams: Promise<Record<string, string | undefined>>;
+}) {
   const game = await gameFromParams(params);
   const { locale, tournamentId } = await params;
+  const sp = await searchParams;
   const id = Number(tournamentId);
   if (!Number.isInteger(id)) notFound();
 
@@ -49,20 +58,38 @@ export default async function AdminTournamentBracketPage({ params }: { params: P
   ]);
   if (!tournament) notFound();
   const canManage = hasAccess(access, PERMISSIONS.tournamentsManage);
+
+  const q = (sp.q ?? "").trim();
+  const status = (MATCH_LIST_STATUSES as readonly string[]).includes(sp.status ?? "") ? (sp.status as string) : "";
+  const sort = (MATCH_LIST_SORTS as readonly string[]).includes(sp.sort ?? "") ? (sp.sort as MatchListSort) : "container";
+  const direction = sp.direction === "desc" ? "desc" : "asc";
+  const filters = MATCH_LIST_FILTER_FIELDS.map((field) => ({ field: field as string, value: (sp[`f_${field}`] ?? "").trim() })).filter((f) => f.value !== "");
+  const filterQuery = Object.fromEntries(filters.map((f) => [`f_${f.field}`, f.value]));
+  const view = viewMatchList(matches, { q, status, filters, sort, direction, page: Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1) });
   const groupContainers = containerOptions.filter((c) => c.containerType === "group");
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <Link href={`/admin/tournaments/${id}`} className="text-sm text-muted-foreground hover:text-foreground">
-          {t("backToTournament")}
-        </Link>
-        <h1 className="mt-1 text-2xl font-semibold">{tournament.name}</h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
+      <PageHeader
+        variant="plain"
+        back={<AdminBackLink href={`/admin/tournaments/${id}`} label={t("backToTournament")} />}
+        title={tournament.name}
+        subtitle={t("subtitle")}
+      />
 
       <TournamentStagesPanel tournamentId={id} stages={stages} entrants={entrants} canManage={canManage} />
-      <TournamentMatchesPanel tournamentId={id} matches={matches} canManage={canManage} />
+      <TournamentMatchesPanel
+        tournamentId={id}
+        matches={view.rows}
+        canManage={canManage}
+        pathname={`/admin/tournaments/${id}/bracket-editor`}
+        sort={sort}
+        direction={direction}
+        query={{ q, status, ...filterQuery }}
+        pagination={{ page: view.page, totalPages: view.totalPages, total: view.total }}
+        search={{ value: q, status }}
+        activeFilters={filters}
+      />
       <QualificationRulesPanel
         tournament={{ id, name: tournament.name }}
         rules={qualificationRules}

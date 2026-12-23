@@ -17,6 +17,7 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { sharedPeople, PERMISSIONS, gameTables, lolPeople, lolPersonAccounts } from "@gc-stats/db";
 import { requireActorAccess, requireActorPermission } from "@/lib/rbac";
 import { MATCH_STATS_TAG } from "@/lib/cache-tags";
+import { birthDateError } from "@/lib/birthday";
 import { isValidCountryCode } from "@/lib/countries";
 import { isRangeOrderInvalid, openRangeFrom } from "@/lib/daterange";
 import { closeOpenMemberships } from "@/lib/roster-close";
@@ -59,6 +60,7 @@ export type PlayerProfileInput = {
   countryCode: string;
   secondaryCountryCode: string;
   pronouns: string; // "0" | "1" | "2" | ""
+  birthDate: string; // "YYYY-MM-DD" | ""
   bio: string;
   vlrId: string;
   valId: string;
@@ -71,7 +73,7 @@ export type PlayerProfileInput = {
 };
 
 export type PlayerProfileField =
-  "handle" | "countryCode" | "secondaryCountryCode" | "pronouns" | "vlrId" | "valId" | "esportsPuuids" | "liquipediaLink" | "bio";
+  "handle" | "countryCode" | "secondaryCountryCode" | "pronouns" | "birthDate" | "vlrId" | "valId" | "esportsPuuids" | "liquipediaLink" | "bio";
 export type PlayerProfileFieldErrors = Partial<Record<PlayerProfileField, string>> & {
   socials?: Partial<Record<(typeof SOCIAL_KEYS)[number], string>>;
 };
@@ -114,6 +116,10 @@ export async function updatePlayerProfile(game: GameSlug, playerId: number, inpu
     if (!(PRONOUN_OPTIONS as readonly number[]).includes(n)) fieldErrors.pronouns = "invalid";
     else pronounsValue = n;
   }
+
+  const birthDate = input.birthDate.trim();
+  const birthDateIssue = birthDate ? birthDateError(birthDate) : null;
+  if (birthDateIssue) fieldErrors.birthDate = birthDateIssue;
 
   if (bio.length > 2000) fieldErrors.bio = "tooLong";
 
@@ -184,6 +190,7 @@ export async function updatePlayerProfile(game: GameSlug, playerId: number, inpu
     countryCode: countryCode || null,
     secondaryCountryCode: secondaryCountryCode || null,
     pronouns: pronounsValue,
+    birthDate: birthDate || null,
     bio: bio || null,
     socials,
   };

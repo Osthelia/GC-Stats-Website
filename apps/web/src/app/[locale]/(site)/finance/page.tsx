@@ -22,7 +22,7 @@ export default async function FinancePage() {
   const entries = await getPublicFinanceEntries();
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 px-6 py-16">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-6 px-6 py-9 pb-[72px]">
       <LegalPageHeader title={t("title")} />
       <LegalIntro>{t("intro")}</LegalIntro>
 

@@ -8,24 +8,28 @@
 
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { placementLabel } from "@/lib/placement";
 import type { PublicFinalStandingRow } from "@/lib/tournament-bracket-data";
 
 /** Admin read-only view of a stage's resolved final placements — editing the rules themselves happens on the tournament's bracket editor hub (QualificationRulesPanel), not here. */
 export async function BracketViewerFinalStandings({ tournamentId, rows }: { tournamentId: number; rows: PublicFinalStandingRow[] }) {
   if (rows.length === 0) return null;
-  const t = await getTranslations("admin.tournaments.finalStandings");
+  const [t, tPlacement] = await Promise.all([getTranslations("admin.tournaments.finalStandings"), getTranslations("placement")]);
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border p-4">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-[13.5px] font-bold tracking-tight">{t("heading")}</h2>
-        <Link href={`/admin/tournaments/${tournamentId}/bracket-editor`} className="text-xs text-muted-foreground hover:text-foreground hover:underline">
-          {t("manageRulesLink")}
-        </Link>
-      </div>
-
-      <div className="overflow-x-auto rounded-md border">
+    <AdminSectionCard
+      flush
+      title={t("heading")}
+      actions={
+        <Button variant="outline" size="sm" asChild>
+          <Link href={`/admin/tournaments/${tournamentId}/bracket-editor`}>{t("manageRulesLink")}</Link>
+        </Button>
+      }
+    >
+      <div className="overflow-x-auto">
         <Table>
           <TableHeader>
             <TableRow>
@@ -38,9 +42,7 @@ export async function BracketViewerFinalStandings({ tournamentId, rows }: { tour
           <TableBody>
             {rows.map((row) => (
               <TableRow key={row.qualificationId + ":" + (row.entrantId ?? "tbd")}>
-                <TableCell className="text-sm font-medium">
-                  {row.placement} · {row.placementLabel}
-                </TableCell>
+                <TableCell className="text-sm font-medium">{placementLabel(tPlacement, row.placement, row.placementTo)}</TableCell>
                 <TableCell className={`text-sm ${row.displayName === null ? "text-muted-foreground" : ""}`}>{row.displayName ?? t("tbd")}</TableCell>
                 <TableCell className="text-right text-sm text-muted-foreground">{row.points ?? t("noValue")}</TableCell>
                 <TableCell className="text-right text-sm text-muted-foreground">
@@ -51,6 +53,6 @@ export async function BracketViewerFinalStandings({ tournamentId, rows }: { tour
           </TableBody>
         </Table>
       </div>
-    </div>
+    </AdminSectionCard>
   );
 }

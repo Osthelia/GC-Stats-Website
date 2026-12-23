@@ -13,8 +13,15 @@
 
 import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
-import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@osthelia/dashboard-ui/components/alert-dialog";
 import { getRosterConflicts, type RosterConflict } from "@/actions/admin-teams";
 import { useGame } from "@/lib/use-game";
 
@@ -58,7 +65,7 @@ function RosterConflictDialog({ request, onAnswer }: { request: Request | null; 
         </AlertDialogHeader>
         <ul className="flex flex-col gap-1 text-sm">
           {request?.conflicts.map((c) => (
-            <li key={c.membershipId} className="rounded-md border px-3 py-2">
+            <li key={c.membershipId} className="rounded-xl border border-border/60 bg-muted/40 px-3 py-2">
               {t("conflictItem", { team: c.teamName, role: t(`role.${c.role}` as "role.player") })}
             </li>
           ))}

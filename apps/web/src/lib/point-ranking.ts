@@ -31,7 +31,7 @@ export type PointRankingTournament = { id: number; name: string; isGhost: boolea
 
 /** One line of a team's points: the result it reached, or the matches it won in a stage. */
 export type PointBreakdownEntry =
-  | { kind: "placement"; tournamentId: number; label: string; points: number }
+  | { kind: "placement"; tournamentId: number; placement: number; placementTo: number; points: number }
   | { kind: "matchWins"; tournamentId: number; stageName: string; wins: number; pointsPerWin: number; points: number }
   /** A manual addition or removal: the category is the ranking column it lands in, the reason is shown publicly. */
   | { kind: "adjustment"; category: string; reason: string; awardedAt: string; points: number };
@@ -95,7 +95,7 @@ export async function getPointRanking(game: GameSlug, pointTypeId: number): Prom
         teamId: entrants.teamId,
         tournamentId: entrants.tournamentId,
         points: stageQualifications.points,
-        placementLabel: stageQualifications.placementLabel,
+        placementTo: stageQualifications.placementTo,
         placement: stageQualifications.placement,
       })
       .from(qualificationResults)
@@ -169,7 +169,8 @@ export async function getPointRanking(game: GameSlug, pointTypeId: number): Prom
     add(r.teamId!, r.tournamentId, points, "placementPoints", {
       kind: "placement",
       tournamentId: r.tournamentId,
-      label: r.placementLabel ?? String(r.placement ?? ""),
+      placement: r.placement!,
+      placementTo: r.placementTo ?? r.placement!,
       points,
     });
   }

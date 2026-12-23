@@ -65,7 +65,7 @@ export async function listGlobalRolesWithCounts(opts: {
         permissionCount,
       })
       .from(roles)
-      .leftJoin(userRoles, and(eq(userRoles.roleId, roles.id), isNull(userRoles.scopeId), isNull(userRoles.game)))
+      .leftJoin(userRoles, and(eq(userRoles.roleId, roles.id), isNull(userRoles.scopeId)))
       .leftJoin(permCounts, eq(permCounts.roleId, roles.id))
       .where(where)
       .groupBy(roles.id, permCounts.permissionCount)
@@ -90,6 +90,8 @@ export type AdminRoleDetail = {
   id: number;
   name: string;
   isSuperAdmin: boolean;
+  /** Without the "gc-stats:" prefix. */
+  groupSlug: string | null;
   permissionNames: string[];
   members: AdminRoleMember[];
 };
@@ -111,7 +113,7 @@ export async function getGlobalRoleDetail(roleId: number): Promise<AdminRoleDeta
       .select({ id: users.id, username: users.username, email: users.email, image: users.image })
       .from(userRoles)
       .innerJoin(users, eq(users.id, userRoles.userId))
-      .where(and(eq(userRoles.roleId, roleId), isNull(userRoles.scopeId), isNull(userRoles.game)))
+      .where(and(eq(userRoles.roleId, roleId), isNull(userRoles.scopeId)))
       .orderBy(users.username),
   ]);
 
@@ -119,6 +121,7 @@ export async function getGlobalRoleDetail(roleId: number): Promise<AdminRoleDeta
     id: role.id,
     name: role.name,
     isSuperAdmin: role.isSuperAdmin,
+    groupSlug: role.groupSlug,
     permissionNames: permissionRows.map((p) => p.name),
     members: memberRows,
   };

@@ -9,12 +9,14 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Activity, Database, ExternalLinkIcon } from "lucide-react";
+import { Database, ExternalLinkIcon } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { FormField } from "@/components/admin/form-field";
+import { Button, buttonVariants } from "@osthelia/dashboard-ui/components/button";
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
 import { SwitchRow } from "@/components/admin/switch-row";
 import { updateOpenDataSettings, type OpenDataSettingsFieldErrors } from "@/actions/admin-settings";
 import { OPENDATA_LIMIT_BOUNDS, type OpenDataConfig } from "@/lib/opendata/config-shared";
@@ -71,16 +73,13 @@ export function OpenDataSettingsForm({ initialConfig, canManage }: { initialConf
           <CardTitle className="flex items-center gap-2">
             <Database className="size-4" />
             {t("opendata.title")}
+            <AdminInfoHint>{t("opendata.propagationHint")}</AdminInfoHint>
           </CardTitle>
           <CardDescription>{t("opendata.description")}</CardDescription>
           <CardAction className="flex flex-wrap gap-2">
             <Link href="/opendata" target="_blank" rel="noopener" className={buttonVariants({ size: "sm", variant: "outline" })}>
               <ExternalLinkIcon />
               {t("opendata.publicPortal")}
-            </Link>
-            <Link href="/admin/settings/opendata" className={buttonVariants({ size: "sm" })}>
-              <Activity />
-              {t("opendata.monitoring")}
             </Link>
           </CardAction>
         </CardHeader>
@@ -104,7 +103,7 @@ export function OpenDataSettingsForm({ initialConfig, canManage }: { initialConf
             error={err("requireAccount")}
           />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormField
+            <AdminField
               label={t("opendata.browsePerMinute")}
               htmlFor="od-browse"
               required
@@ -122,8 +121,8 @@ export function OpenDataSettingsForm({ initialConfig, canManage }: { initialConf
                 disabled={disabled}
                 aria-invalid={!!fieldErrors.browsePerMinute}
               />
-            </FormField>
-            <FormField
+            </AdminField>
+            <AdminField
               label={t("opendata.exportsPerHour")}
               htmlFor="od-exports"
               required
@@ -141,13 +140,13 @@ export function OpenDataSettingsForm({ initialConfig, canManage }: { initialConf
                 disabled={disabled}
                 aria-invalid={!!fieldErrors.exportsPerHour}
               />
-            </FormField>
+            </AdminField>
           </div>
-          <p className="text-xs text-muted-foreground">{t("opendata.propagationHint")}</p>
         </CardContent>
         {canManage && (
           <CardFooter className="justify-end border-t py-3">
             <Button type="submit" disabled={isPending}>
+              {isPending && <Spinner />}
               {isPending ? t("saving") : t("save")}
             </Button>
           </CardFooter>

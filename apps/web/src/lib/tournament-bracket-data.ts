@@ -139,7 +139,7 @@ export type PublicMatchQualifier = {
 export type PublicFinalStandingRow = {
   qualificationId: number;
   placement: number;
-  placementLabel: string;
+  placementTo: number;
   points: number | null;
   cashPrizeAmount: string | null;
   cashPrizeCurrency: string | null;
@@ -356,7 +356,7 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
     return {
       qualificationId: r.qualificationId,
       placement: r.placement!,
-      placementLabel: r.placementLabel,
+      placementTo: r.placementTo ?? r.placement!,
       points: r.points,
       cashPrizeAmount: r.cashPrizeAmount,
       cashPrizeCurrency: r.cashPrizeCurrency,

@@ -8,11 +8,10 @@
 
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import type { AdminUserLinkedPlayer } from "@/lib/admin-user-detail";
 
-/** Mirrors V1's admin user detail "player" card — resources/views/admin/users/show.blade.php. */
 export async function LinkedPlayerPanel({ players }: { players: AdminUserLinkedPlayer[] }) {
   const t = await getTranslations("admin.users.linkedPlayer");
   const tGame = await getTranslations("game");
@@ -32,9 +31,9 @@ export async function LinkedPlayerPanel({ players }: { players: AdminUserLinkedP
                 <span className="text-sm font-medium">
                   {player.handle} <span className="text-xs font-normal text-muted-foreground">({tGame(player.game)})</span>
                 </span>
-                <Link href={`/admin/${player.game}/players/${player.id}`} className={buttonVariants({ size: "sm", variant: "outline" })}>
-                  {t("view")}
-                </Link>
+                <Button size="sm" variant="outline" asChild>
+                  <Link href={`/admin/${player.game}/players/${player.id}`}>{t("view")}</Link>
+                </Button>
               </div>
               <p className="mb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("currentTeams")}</p>
               {player.currentTeams.length === 0 ? (
@@ -45,7 +44,7 @@ export async function LinkedPlayerPanel({ players }: { players: AdminUserLinkedP
                     <Link
                       key={team.id}
                       href={`/admin/${player.game}/teams/${team.id}`}
-                      className="rounded-md border bg-muted px-2 py-1 text-xs font-medium transition-colors hover:bg-muted/70"
+                      className="rounded-lg border bg-muted px-2 py-1 text-xs font-medium transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px"
                     >
                       {team.name}
                     </Link>

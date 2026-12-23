@@ -11,9 +11,9 @@
 "use client";
 
 import { useTransition } from "react";
-import { Loader2 } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 
 export function WebhookKeySelect({
   keys,
@@ -31,23 +31,15 @@ export function WebhookKeySelect({
 
   return (
     <div className="flex items-center gap-2">
-      {isPending && <Loader2 className="size-4 animate-spin text-muted-foreground" />}
-      <Select
-        items={Object.fromEntries(keys.map((k) => [String(k.id), k.clientName]))}
+      {isPending && <Spinner />}
+      <AdminSelectField
+        options={keys.map((k) => ({ value: String(k.id), label: k.clientName }))}
         value={String(selectedId)}
         onValueChange={(v) => v && startTransition(() => router.push(`${basePath}?key=${v}`))}
-      >
-        <SelectTrigger aria-label={label} className="w-56" disabled={isPending}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {keys.map((k) => (
-            <SelectItem key={k.id} value={String(k.id)}>
-              {k.clientName}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+        disabled={isPending}
+        aria-label={label}
+        className="w-56"
+      />
     </div>
   );
 }

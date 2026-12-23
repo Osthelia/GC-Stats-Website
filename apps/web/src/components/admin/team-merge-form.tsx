@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - team-merge-form
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -11,10 +11,11 @@
 import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Loader2Icon } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { TeamPicker } from "@/components/admin/team-picker";
 import { MergeCategorySection, type MergeCategoryItem } from "@/components/admin/merge-category-section";
 import { useRouter } from "@/i18n/navigation";
@@ -127,81 +128,67 @@ export function TeamMergeForm({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("title")}</CardTitle>
-        <CardDescription>{t("description", { name: teamName })}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-6">
-        <div className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium">{t("selectTarget")}</span>
-          <div className="max-w-sm">
-            <TeamPicker
-              value={target}
-              onChange={setTarget}
-              placeholder={t("targetPlaceholder")}
-              searchPlaceholder={t("targetSearchPlaceholder")}
-              noResultsLabel={t("targetSearchEmpty")}
-              search={(query) => searchTeamMergeTargets(game, teamId, query)}
-            />
-          </div>
-        </div>
+    <AdminSectionCard title={t("title")} description={t("description", { name: teamName })} contentClassName="flex flex-col gap-6">
+      <AdminField label={t("selectTarget")} htmlFor="merge-target" required className="max-w-sm">
+        <TeamPicker
+          id="merge-target"
+          value={target}
+          onChange={setTarget}
+          placeholder={t("targetPlaceholder")}
+          searchPlaceholder={t("targetSearchPlaceholder")}
+          noResultsLabel={t("targetSearchEmpty")}
+          search={(query) => searchTeamMergeTargets(game, teamId, query)}
+        />
+      </AdminField>
 
-        <div className="flex flex-col gap-4">
-          <MergeCategorySection
-            title={t("categories.roster")}
-            items={rosterOptions}
-            selected={roster}
-            onToggle={makeToggle(roster, setRoster)}
-            onToggleAll={makeToggleAll(rosterOptions, setRoster)}
-          />
-          <MergeCategorySection
-            title={t("categories.tournaments")}
-            hint={t("tournamentsHint")}
-            items={tournamentOptions}
-            selected={tournamentsSel}
-            onToggle={makeToggle(tournamentsSel, setTournamentsSel)}
-            onToggleAll={makeToggleAll(tournamentOptions, setTournamentsSel)}
-          />
-          <MergeCategorySection
-            title={t("categories.news")}
-            items={newsOptions}
-            selected={news}
-            onToggle={makeToggle(news, setNews)}
-            onToggleAll={makeToggleAll(newsOptions, setNews)}
-          />
-          <MergeCategorySection
-            title={t("categories.logos")}
-            items={logoOptions}
-            selected={logosSel}
-            onToggle={makeToggle(logosSel, setLogosSel)}
-            onToggleAll={makeToggleAll(logoOptions, setLogosSel)}
-          />
-        </div>
+      <div className="flex flex-col gap-4">
+        <MergeCategorySection
+          title={t("categories.roster")}
+          items={rosterOptions}
+          selected={roster}
+          onToggle={makeToggle(roster, setRoster)}
+          onToggleAll={makeToggleAll(rosterOptions, setRoster)}
+        />
+        <MergeCategorySection
+          title={t("categories.tournaments")}
+          hint={t("tournamentsHint")}
+          items={tournamentOptions}
+          selected={tournamentsSel}
+          onToggle={makeToggle(tournamentsSel, setTournamentsSel)}
+          onToggleAll={makeToggleAll(tournamentOptions, setTournamentsSel)}
+        />
+        <MergeCategorySection
+          title={t("categories.news")}
+          items={newsOptions}
+          selected={news}
+          onToggle={makeToggle(news, setNews)}
+          onToggleAll={makeToggleAll(newsOptions, setNews)}
+        />
+        <MergeCategorySection
+          title={t("categories.logos")}
+          items={logoOptions}
+          selected={logosSel}
+          onToggle={makeToggle(logosSel, setLogosSel)}
+          onToggleAll={makeToggleAll(logoOptions, setLogosSel)}
+        />
+      </div>
 
-        {rosterOptions.length + tournamentOptions.length + newsOptions.length + logoOptions.length === 0 && (
-          <p className="text-sm text-muted-foreground">{t("nothingToMove")}</p>
-        )}
+      {rosterOptions.length + tournamentOptions.length + newsOptions.length + logoOptions.length === 0 && (
+        <p className="text-sm text-muted-foreground">{t("nothingToMove")}</p>
+      )}
 
-        <div className="flex items-center gap-3 border-t pt-4">
-          <Button onClick={handleSubmit} disabled={!target || isPending || totalSelected === 0}>
-            {isPending ? (
-              <>
-                <Loader2Icon className="size-3.5 animate-spin" />
-                {t("submitting")}
-              </>
-            ) : (
-              t("submit")
-            )}
-          </Button>
-          <span className="text-xs text-muted-foreground">
-            {target ? t("itemsSelected", { count: totalSelected, target: target.name }) : t("noTargetSelected")}
-          </span>
-        </div>
-      </CardContent>
+      <div className="flex flex-wrap items-center gap-3 border-t border-border/60 pt-4">
+        <Button onClick={handleSubmit} disabled={!target || isPending || totalSelected === 0}>
+          {isPending && <Spinner />}
+          {isPending ? t("submitting") : t("submit")}
+        </Button>
+        <span className="text-sm text-muted-foreground">
+          {target ? t("itemsSelected", { count: totalSelected, target: target.name }) : t("noTargetSelected")}
+        </span>
+      </div>
 
       {target && (
-        <ConfirmDialog
+        <AdminConfirmDialog
           open={confirmOpen}
           onOpenChange={setConfirmOpen}
           title={t("confirmTitle")}
@@ -209,9 +196,9 @@ export function TeamMergeForm({
           confirmLabel={t("submit")}
           cancelLabel={t("cancel")}
           onConfirm={runMerge}
-          isPending={isPending}
+          pending={isPending}
         />
       )}
-    </Card>
+    </AdminSectionCard>
   );
 }

@@ -72,9 +72,7 @@ const nextConfig = {
   },
 };
 
-// Forwards /o-id/* to Osthelia ID. Rewrites are read when the site is built, so the variable has to be set for `next build` too.
-// Without it the site builds without the /o-id rewrite.
+// Forwards /o-id to Osthelia ID. Rewrites are fixed at build time, so the URL is needed there too.
 const internalUrl = process.env.OSTHELIA_ID_INTERNAL_URL;
-const config = withNextIntl(nextConfig);
 
-export default internalUrl ? withOsthelia(config, { internalUrl }) : config;
+export default withNextIntl(internalUrl ? withOsthelia(nextConfig, { internalUrl }) : nextConfig);

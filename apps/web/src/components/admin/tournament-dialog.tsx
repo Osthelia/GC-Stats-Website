@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - tournament-dialog
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -12,22 +12,24 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Switch } from "@osthelia/dashboard-ui/components/switch";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { TagsInput } from "@/components/admin/tags-input";
 import { OrganizationPicker } from "@/components/admin/organization-picker";
-import { SearchablePicker } from "@/components/admin/searchable-picker";
 import { createTournament, updateTournament, type TournamentFieldErrors, type TournamentInput } from "@/actions/admin-tournaments";
 import type { AdminTournamentDetailRow } from "@/lib/admin-tournaments";
 import { useGame } from "@/lib/use-game";
+import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
 
 const STATUS_VALUES = ["upcoming", "live", "finished"] as const;
 const SOCIAL_KEYS = ["twitter", "twitch", "instagram", "youtube", "tiktok", "discord", "website"] as const;
+const NONE = "none";
 
 type FormState = TournamentInput;
 
@@ -125,209 +127,190 @@ export function TournamentDialog({
 
   const err = (field: keyof TournamentFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
 
+  const statusOptions = STATUS_VALUES.map((value) => ({ value, label: t(`status.${value}`) }));
+  const pointTypeSelectOptions = [{ value: NONE, label: t("fieldPointTypeNone") }, ...pointTypeOptions.map((p) => ({ value: String(p.id), label: p.name }))];
+
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent className="sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>{tournament ? t("editTitle") : t("createTitle")}</DialogTitle>
-          <DialogDescription>{tournament ? t("editDescription") : t("createDescription")}</DialogDescription>
-        </DialogHeader>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={tournament ? t("editTitle") : t("createTitle")}
+      description={tournament ? t("editDescription") : t("createDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+      size="lg"
+    >
+      <AdminField label={t("fieldName")} htmlFor="tn-name" required error={err("name")}>
+        <Input id="tn-name" value={form.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!fieldErrors.name} />
+      </AdminField>
 
-        <div className="flex max-h-[70vh] flex-col gap-4 overflow-y-auto py-2">
-          <FormField label={t("fieldName")} htmlFor="tn-name" required error={err("name")}>
-            <Input id="tn-name" value={form.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!fieldErrors.name} />
-          </FormField>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AdminField label={t("fieldRegion")} htmlFor="tn-region" error={err("region")}>
+          <Input id="tn-region" value={form.region} onChange={(e) => set("region", e.target.value)} aria-invalid={!!fieldErrors.region} />
+        </AdminField>
+        <AdminField label={t("fieldCategory")} htmlFor="tn-category" error={err("category")}>
+          <Input id="tn-category" value={form.category} onChange={(e) => set("category", e.target.value)} aria-invalid={!!fieldErrors.category} />
+        </AdminField>
+      </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("fieldRegion")} htmlFor="tn-region">
-              <Input id="tn-region" value={form.region} onChange={(e) => set("region", e.target.value)} />
-            </FormField>
-            <FormField label={t("fieldCategory")} htmlFor="tn-category">
-              <Input id="tn-category" value={form.category} onChange={(e) => set("category", e.target.value)} />
-            </FormField>
-          </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AdminField label={t("fieldStartDate")} htmlFor="tn-start-date" error={err("startDate")}>
+          <DateInput id="tn-start-date" value={form.startDate} onChange={(v) => set("startDate", v)} aria-invalid={!!fieldErrors.startDate} />
+        </AdminField>
+        <AdminField label={t("fieldEndDate")} htmlFor="tn-end-date" error={err("endDate")}>
+          <DateInput id="tn-end-date" value={form.endDate} onChange={(v) => set("endDate", v)} aria-invalid={!!fieldErrors.endDate} />
+        </AdminField>
+      </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("fieldStartDate")} htmlFor="tn-start-date" error={err("startDate")}>
-              <Input
-                id="tn-start-date"
-                type="date"
-                value={form.startDate}
-                onChange={(e) => set("startDate", e.target.value)}
-                aria-invalid={!!fieldErrors.startDate}
-              />
-            </FormField>
-            <FormField label={t("fieldEndDate")} htmlFor="tn-end-date" error={err("endDate")}>
-              <Input id="tn-end-date" type="date" value={form.endDate} onChange={(e) => set("endDate", e.target.value)} aria-invalid={!!fieldErrors.endDate} />
-            </FormField>
-          </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AdminField label={t("fieldStatus")} htmlFor="tn-status" required error={err("status")}>
+          <AdminSelectField
+            id="tn-status"
+            searchable={false}
+            invalid={!!fieldErrors.status}
+            value={form.status}
+            options={statusOptions}
+            onValueChange={(v) => v && set("status", v)}
+          />
+        </AdminField>
 
-          <div className="flex flex-col gap-4">
-            <FormField label={t("fieldStatus")} htmlFor="tn-status" required error={err("status")}>
-              <Select
-                items={Object.fromEntries(STATUS_VALUES.map((s) => [s, t(`status.${s}`)]))}
-                value={form.status}
-                onValueChange={(v) => v && set("status", v)}
-              >
-                <SelectTrigger id="tn-status" aria-invalid={!!fieldErrors.status} className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {STATUS_VALUES.map((s) => (
-                    <SelectItem key={s} value={s}>
-                      {t(`status.${s}`)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
+        <AdminField label={t("fieldPointType")} htmlFor="tn-point-type" error={err("pointTypeId")}>
+          <AdminSelectField
+            id="tn-point-type"
+            invalid={!!fieldErrors.pointTypeId}
+            value={form.pointTypeId === null ? NONE : String(form.pointTypeId)}
+            options={pointTypeSelectOptions}
+            labels={{ search: t("fieldPointTypeSearch"), empty: t("fieldPointTypeNoResults") }}
+            onValueChange={(v) => set("pointTypeId", v === NONE ? null : Number(v))}
+          />
+        </AdminField>
+      </div>
 
-            <FormField label={t("fieldPointType")} htmlFor="tn-point-type" error={err("pointTypeId")}>
-              <SearchablePicker
-                id="tn-point-type"
-                value={form.pointTypeId === null ? null : String(form.pointTypeId)}
-                options={pointTypeOptions.map((p) => ({ id: String(p.id), label: p.name }))}
-                onChange={(id) => set("pointTypeId", id === null ? null : Number(id))}
-                placeholder={t("fieldPointTypeNone")}
-                noneLabel={t("fieldPointTypeNone")}
-                searchPlaceholder={t("fieldPointTypeSearch")}
-                noResultsLabel={t("fieldPointTypeNoResults")}
-                invalid={!!fieldErrors.pointTypeId}
-              />
-            </FormField>
-          </div>
-
-          <FormField label={t("fieldOrganizer")} htmlFor="tn-organizer" error={err("organizerOrganizationId")}>
-            <div className="flex items-center gap-2">
-              <div className="min-w-0 flex-1">
-                <OrganizationPicker
-                  value={organizer}
-                  onChange={(org) => {
-                    setOrganizer(org);
-                    set("organizerOrganizationId", org?.id ?? null);
-                  }}
-                  placeholder={t("organizerPlaceholder")}
-                  searchPlaceholder={t("organizerSearchPlaceholder")}
-                  noResultsLabel={t("organizerNoResults")}
-                />
-              </div>
-              {organizer && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    setOrganizer(null);
-                    set("organizerOrganizationId", null);
-                  }}
-                >
-                  {t("organizerClear")}
-                </Button>
-              )}
-            </div>
-          </FormField>
-
-          <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("fieldLocation")} htmlFor="tn-location" error={err("location")}>
-              <Input id="tn-location" value={form.location} onChange={(e) => set("location", e.target.value)} aria-invalid={!!fieldErrors.location} />
-            </FormField>
-            <FormField label={t("fieldPrizePool")} htmlFor="tn-prize-pool" error={err("prizePool")}>
-              <Input id="tn-prize-pool" value={form.prizePool} onChange={(e) => set("prizePool", e.target.value)} aria-invalid={!!fieldErrors.prizePool} />
-            </FormField>
-          </div>
-
-          <FormField label={t("fieldDescription")} htmlFor="tn-description" error={err("description")}>
-            <Textarea
-              id="tn-description"
-              rows={3}
-              value={form.description}
-              onChange={(e) => set("description", e.target.value)}
-              aria-invalid={!!fieldErrors.description}
+      <AdminField label={t("fieldOrganizer")} htmlFor="tn-organizer" error={err("organizerOrganizationId")}>
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <OrganizationPicker
+              id="tn-organizer"
+              invalid={!!fieldErrors.organizerOrganizationId}
+              value={organizer}
+              onChange={(org) => {
+                setOrganizer(org);
+                set("organizerOrganizationId", org?.id ?? null);
+              }}
+              placeholder={t("organizerPlaceholder")}
+              searchPlaceholder={t("organizerSearchPlaceholder")}
+              noResultsLabel={t("organizerNoResults")}
             />
-          </FormField>
-
-          <FormField label={t("fieldKeywords")} htmlFor="tn-keywords" error={err("keywords")}>
-            <p className="text-xs text-muted-foreground">{t("keywordsHint")}</p>
-            <TagsInput
-              value={form.keywords}
-              onChange={(keywords) => set("keywords", keywords)}
-              placeholder={t("keywordsPlaceholder")}
-              addLabel={t("keywordsAdd")}
-              emptyLabel={t("keywordsEmpty")}
-              removeLabel={t("keywordsRemove")}
-              disabled={isPending}
-            />
-          </FormField>
-
-          <FormField label={t("fieldLiquipedia")} htmlFor="tn-liquipedia" error={err("liquipediaLink")}>
-            <Input
-              id="tn-liquipedia"
-              type="url"
-              value={form.liquipediaLink}
-              placeholder="https://liquipedia.net/…"
-              onChange={(e) => set("liquipediaLink", e.target.value)}
-              aria-invalid={!!fieldErrors.liquipediaLink}
-            />
-          </FormField>
-
-          <FormField label={t("fieldPlayerPovPhrase")} htmlFor="tn-pov-phrase" error={err("playerPovPhrase")}>
-            <Input
-              id="tn-pov-phrase"
-              value={form.playerPovPhrase}
-              onChange={(e) => set("playerPovPhrase", e.target.value)}
-              aria-invalid={!!fieldErrors.playerPovPhrase}
-            />
-          </FormField>
-
-          <label className="flex items-center gap-2 text-sm">
-            <Checkbox checked={form.active} onCheckedChange={(checked) => set("active", checked === true)} />
-            {t("fieldActive")}
-          </label>
-
-          <div className="flex flex-col gap-1">
-            <label className="flex items-center gap-2 text-sm">
-              <Checkbox checked={form.isOfficial} onCheckedChange={(checked) => set("isOfficial", checked === true)} aria-invalid={!!fieldErrors.isOfficial} />
-              {t("fieldOfficial")}
-            </label>
-            <p className="text-xs text-muted-foreground">{t("officialHint")}</p>
-            {fieldErrors.isOfficial && (
-              <p role="alert" className="text-xs text-destructive">
-                {err("isOfficial")}
-              </p>
-            )}
           </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-sm font-medium">{t("sectionSocials")}</span>
-            <div className="grid grid-cols-2 gap-4">
-              {SOCIAL_KEYS.map((key) => (
-                <FormField
-                  key={key}
-                  label={t(`socialLabels.${key}`)}
-                  htmlFor={`tn-social-${key}`}
-                  error={fieldErrors.socials?.[key] ? t(`error.${fieldErrors.socials[key]}`) : undefined}
-                >
-                  <Input
-                    id={`tn-social-${key}`}
-                    value={form.socials[key] ?? ""}
-                    onChange={(e) => set("socials", { ...form.socials, [key]: e.target.value })}
-                    aria-invalid={!!fieldErrors.socials?.[key]}
-                  />
-                </FormField>
-              ))}
-            </div>
-          </div>
+          {organizer && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setOrganizer(null);
+                set("organizerOrganizationId", null);
+              }}
+            >
+              {t("organizerClear")}
+            </Button>
+          )}
         </div>
+      </AdminField>
 
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSubmit} disabled={isPending}>
-            {isPending ? t("saving") : t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AdminField label={t("fieldLocation")} htmlFor="tn-location" error={err("location")}>
+          <Input id="tn-location" value={form.location} onChange={(e) => set("location", e.target.value)} aria-invalid={!!fieldErrors.location} />
+        </AdminField>
+        <AdminField label={t("fieldPrizePool")} htmlFor="tn-prize-pool" error={err("prizePool")}>
+          <Input id="tn-prize-pool" value={form.prizePool} onChange={(e) => set("prizePool", e.target.value)} aria-invalid={!!fieldErrors.prizePool} />
+        </AdminField>
+      </div>
+
+      <AdminField label={t("fieldDescription")} htmlFor="tn-description" error={err("description")}>
+        <Textarea
+          id="tn-description"
+          rows={3}
+          value={form.description}
+          onChange={(e) => set("description", e.target.value)}
+          aria-invalid={!!fieldErrors.description}
+        />
+      </AdminField>
+
+      <AdminField label={t("fieldKeywords")} htmlFor="tn-keywords" error={err("keywords")} hint={t("keywordsHint")}>
+        <TagsInput
+          value={form.keywords}
+          onChange={(keywords) => set("keywords", keywords)}
+          placeholder={t("keywordsPlaceholder")}
+          addLabel={t("keywordsAdd")}
+          emptyLabel={t("keywordsEmpty")}
+          removeLabel={t("keywordsRemove")}
+          disabled={isPending}
+          invalid={!!fieldErrors.keywords}
+        />
+      </AdminField>
+
+      <AdminField label={t("fieldLiquipedia")} htmlFor="tn-liquipedia" error={err("liquipediaLink")}>
+        <Input
+          id="tn-liquipedia"
+          type="url"
+          value={form.liquipediaLink}
+          placeholder="https://liquipedia.net/…"
+          onChange={(e) => set("liquipediaLink", e.target.value)}
+          aria-invalid={!!fieldErrors.liquipediaLink}
+        />
+      </AdminField>
+
+      <AdminField label={t("fieldPlayerPovPhrase")} htmlFor="tn-pov-phrase" error={err("playerPovPhrase")}>
+        <Input
+          id="tn-pov-phrase"
+          value={form.playerPovPhrase}
+          onChange={(e) => set("playerPovPhrase", e.target.value)}
+          aria-invalid={!!fieldErrors.playerPovPhrase}
+        />
+      </AdminField>
+
+      <label className="flex w-fit cursor-pointer items-center gap-3 text-sm font-medium">
+        <Switch checked={form.active} onCheckedChange={(checked) => set("active", checked)} />
+        {t("fieldActive")}
+      </label>
+
+      <div className="flex flex-col gap-1">
+        <div className="flex items-center gap-2">
+          <label className="flex w-fit cursor-pointer items-center gap-3 text-sm font-medium">
+            <Switch checked={form.isOfficial} onCheckedChange={(checked) => set("isOfficial", checked)} aria-invalid={!!fieldErrors.isOfficial} />
+            {t("fieldOfficial")}
+          </label>
+          <AdminInfoHint>{t("officialHint")}</AdminInfoHint>
+        </div>
+        {fieldErrors.isOfficial && (
+          <p role="alert" className="text-sm text-destructive">
+            {err("isOfficial")}
+          </p>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <span className="text-sm font-medium">{t("sectionSocials")}</span>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {SOCIAL_KEYS.map((key) => (
+            <AdminField
+              key={key}
+              label={t(`socialLabels.${key}`)}
+              htmlFor={`tn-social-${key}`}
+              error={fieldErrors.socials?.[key] ? t(`error.${fieldErrors.socials[key]}`) : undefined}
+            >
+              <Input
+                id={`tn-social-${key}`}
+                value={form.socials[key] ?? ""}
+                onChange={(e) => set("socials", { ...form.socials, [key]: e.target.value })}
+                aria-invalid={!!fieldErrors.socials?.[key]}
+              />
+            </AdminField>
+          ))}
+        </div>
+      </div>
+    </AdminFormDialog>
   );
 }

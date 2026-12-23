@@ -564,6 +564,15 @@
     "discordSourceLabel": "Oryginalna wiadomość",
     "discordReplyLabel": "Odpowiedź",
     "discordReactionLabel": "Reakcja",
+    "discordIssuedLabel": "Wystawiona",
+    "discordProfileButton": "Zobacz profil",
+    "discordChangeRequestButton": "Zobacz wniosek o zmianę",
+    "discordReportedLabel": "Zgłoszona treść",
+    "discordReportedMessage": "Wiadomość na forum od {author}",
+    "discordReportedUser": "Użytkownik {username}",
+    "discordReportedUnavailable": "Ta treść nie jest już dostępna.",
+    "discordReportedOpen": "Zobacz treść",
+    "discordMoreItems": "+{count} więcej pozycji, zobacz wniosek o zmianę",
     "markAllRead": "Oznacz wszystkie jako przeczytane",
     "markingAllRead": "Oznaczanie jako przeczytane…",
     "empty": "Brak powiadomień.",
@@ -729,6 +738,16 @@
   },
   "aboutPage": {
     "title": "O GC-Stats",
+    "sections": {
+      "why": {
+        "title": "Dlaczego?",
+        "content": "GC Stats zrodziło się z frustracji. Kiedy VLR zdecydowało, że przestaje relacjonować fazy grupowe Cash Cupów, uznałam to za smutne i rozczarowujące. Wyraziłam swoje niezrozumienie na ich Discordzie, szukając wyjaśnienia, ale żadnego nie dostałam. Zamiast tego dodano komentarz, później usunięty, że i tak nie robimy tego dla statystyk.\n\nByłam sfrustrowana. Byłam wściekła. I powiedziałam sobie: \"Fuck it, robię własną wersję VLR.\" Tak narodził się projekt, który pochłonął dwa miesiące pracy i niezliczone nieprzespane noce.\n\nPrzygotowując projekt, odkryłam, jak słabo udokumentowane jest tak naprawdę Game Changers. VLR i Liquipedia często miały nieaktualne, niepełne, a nawet sprzeczne informacje. Zaczęłam zadawać sobie trudne pytania: jak zebrać wszystkie te dane bez błędów? Jak nadrobić lata zaległości i pomyłek? Czy w ogóle da się zachować dane sprzed 2025 roku?\n\nSzczerze mówiąc, nie znam jeszcze wszystkich odpowiedzi. Ale dam z siebie wszystko, żeby je znaleźć, sama i, mam nadzieję, z pomocą innych po drodze.\n\nDane będą publiczne. Projekt będzie rozwijał się razem ze społecznością, kształtowany przez jej pomysły i opinie. A przede wszystkim żaden turniej nie zostanie pominięty. Bez względu na wielkość i poziom, wszystkie oficjalne turnieje zostaną uwzględnione, podobnie jak każdy turniej, o którym da mi znać społeczność.\n\nVLR było kiedyś moją dumą, CV, w którym mogłam pokazać swoją historię, swoje drużyny i najlepsze momenty. Mam nadzieję, że pewnego dnia, aplikując gdzieś, podzielę się zamiast tego swoim profilem GC Stats, z jeszcze większą dumą."
+      },
+      "branding": {
+        "title": "Identyfikacja wizualna",
+        "content": "Wizerunek GC-Stats zdecydowanie nie jest najlepszy: postanowiliśmy nie używać AI do tworzenia naszych assetów, logo ani jakichkolwiek innych treści.\n\nNie jesteśmy grafikami, więc nie jest to najpiękniejsze, ale wystarczy.\n\nNasze assety: https://kdrive.infomaniak.com/app/share/3832823/4009e578-332e-4231-88a2-a5069bee2cfb"
+      }
+    },
     "team": {
       "title": "Zespół"
     },
@@ -806,7 +825,7 @@
     "intro": "Ta polityka informuje, jak przetwarzamy dane na tej stronie, stawiając na przejrzystość i poszanowanie prywatności.",
     "analytics": {
       "title": "Nawigacja i statystyki",
-      "text": "Oglądalność serwisu mierzymy wyłącznie na podstawie logów naszych serwerów, bez skryptów śledzących w przeglądarce, bez śledzących plików cookie i bez fingerprintingu. Aby monitorować ruch i chronić serwis przed botami i nadużyciami, nasze serwery zapisują każde żądanie (adres IP, żądana strona, przeglądarka, data) przez 14 dni, wraz z krajem i operatorem sieci ustalonymi na podstawie adresu IP. Zbiorcze dane uzyskane z tych logów (liczba żądań według serwisu i kraju) nie zawierają żadnego adresu IP. Jeśli masz konto, adres IP każdego logowania jest też przechowywany przez 90 dni w dzienniku bezpieczeństwa konta."
+      "text": "Oglądalność serwisu mierzymy wyłącznie na naszych serwerach, bez skryptów śledzących w przeglądarce i bez śledzących plików cookie. Aby liczyć odwiedziny, nasze serwery zamieniają adres IP i przeglądarkę w zaszyfrowany odcisk, który zmienia się codziennie i jest usuwany po 3 dniach. Przechowujemy i przekazujemy do Osthelia tylko sumy, licząc osobno ludzi i boty. Aby monitorować ruch i chronić serwis przed botami i nadużyciami, nasze serwery zapisują każde żądanie (adres IP, żądana strona, przeglądarka, data) przez 14 dni, wraz z krajem i operatorem sieci ustalonymi na podstawie adresu IP. Zbiorcze dane uzyskane z tych logów (liczba żądań według serwisu i kraju) nie zawierają żadnego adresu IP. Jeśli masz konto, adres IP każdego logowania jest też przechowywany przez 90 dni w dzienniku bezpieczeństwa konta."
     },
     "publicData": {
       "title": "Dane publiczne",
@@ -1015,7 +1034,7 @@
     },
     "apiReference": {
       "title": "Dokumentacja API",
-      "body": "Każda ścieżka, struktura zapytania i przykład odpowiedzi na żywo są opisane na naszej dedykowanej stronie z dokumentacją API.",
+      "body": "Wszystkie ścieżki i struktury odpowiedzi są opisane tutaj i możesz je testować w przeglądarce.",
       "badge": "Zobacz dokumentację"
     },
     "openSource": {
@@ -1432,6 +1451,8 @@
     "matchesFilterTournamentDefault": "Wszystkie turnieje",
     "matchesFilterOpponentLabel": "Przeciwnik",
     "matchesFilterOpponentDefault": "Wszyscy przeciwnicy",
+    "matchesFilterOpponentSearch": "Szukaj przeciwnika",
+    "matchesFilterOpponentNoResult": "Nie znaleziono przeciwnika",
     "matchesFilterResultLabel": "Wynik",
     "matchesFilterResultDefault": "Wszystkie wyniki",
     "matchesFilterResultWin": "Wygrana",
@@ -1512,6 +1533,10 @@
     }
   },
   "playerPage": {
+    "aliases": "Pseudonimy",
+    "age": "{age, plural, one {# rok} few {# lata} many {# lat} other {# roku}}",
+    "bornOn": "Data urodzenia: {date}",
+    "happyBirthday": "Wszystkiego najlepszego!",
     "tabOverview": "Przegląd",
     "tabMatches": "Mecze",
     "tabTeamsHistory": "Historia drużyn",
@@ -1540,6 +1565,8 @@
     "matchesFilterTournamentDefault": "Wszystkie turnieje",
     "matchesFilterOpponentLabel": "Przeciwnik",
     "matchesFilterOpponentDefault": "Wszyscy przeciwnicy",
+    "matchesFilterOpponentSearch": "Szukaj przeciwnika",
+    "matchesFilterOpponentNoResult": "Nie znaleziono przeciwnika",
     "matchesFilterResultLabel": "Wynik",
     "matchesFilterResultDefault": "Wszystkie wyniki",
     "matchesFilterResultWin": "Wygrana",
@@ -1769,7 +1796,6 @@
     "streams": "Streamy",
     "vods": "VOD",
     "povs": "POV",
-    "povOf": "POV: {name}",
     "allMaps": "Wszystkie mapy",
     "vs": "vs",
     "mvp": "MVP",
@@ -1796,7 +1822,19 @@
     "pick": "Pick",
     "unplacedPicks": "Niewystawione picki",
     "allGames": "Wszystkie gry",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Dane na żywo",
+      "source": "Źródło: GRID",
+      "delayed": "Dane opóźnione",
+      "loading": "Ładowanie danych na żywo",
+      "unavailable": "Dane na żywo są chwilowo niedostępne",
+      "notStarted": "Pierwsza gra jeszcze się nie rozpoczęła",
+      "game": "Gra {n}",
+      "kills": "Zabójstwa",
+      "deaths": "Śmierci",
+      "assists": "Asysty"
+    }
   },
   "donate": {
     "button": "Przekaż darowiznę",
@@ -1816,11 +1854,10 @@
   },
   "footer": {
     "tagline": "Wszystkie oficjalne rozgrywki Game Changers w jednym miejscu.",
-    "product": "Produkt",
-    "productAllMatches": "Wszystkie mecze",
+    "product": "Odkrywaj",
     "productTournaments": "Turnieje",
     "productForum": "Forum",
-    "contribute": "Współtwórz",
+    "contribute": "Społeczność",
     "contributeEditPage": "Edytuj stronę",
     "contributeAddTournament": "Dodaj turniej",
     "contributeBecomePublisher": "Zostań wydawcą",
@@ -1838,7 +1875,9 @@
     "privacy": "Prywatność",
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot Discord",
-    "productResources": "Zasoby"
+    "productResources": "Zasoby",
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Bot Twitch"
   },
   "forum": {
     "overview": {
@@ -2008,12 +2047,113 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "Wydatki w Infomaniak w tym miesiącu",
+      "title": "Data Explorer",
+      "subtitle": "Wykorzystanie w tym miesiącu i ostatnie błędy. Dostęp przyznaje się na stronie użytkownika.",
+      "enabledUsers": "Użytkownicy z dostępem",
+      "platformRequests": "Pytania z puli",
+      "personalRequests": "Pytania na własnych kluczach",
+      "errorsLastWeek": "Błędy z ostatnich 7 dni",
+      "tabUsers": "Użytkownicy",
+      "tabErrors": "Błędy",
+      "searchUsers": "Szukaj nazwy użytkownika",
+      "searchErrors": "Szukaj numeru referencyjnego lub nazwy użytkownika",
+      "columnUser": "Użytkownik",
+      "columnAccess": "Dostęp",
+      "columnDate": "Data",
+      "columnError": "Błąd",
+      "accessGranted": "Przyznany",
+      "accessRemoved": "Odebrany",
+      "payload": "Żądanie",
+      "empty": "Brak danych do wyświetlenia.",
+      "tabMonitoring": "Monitoring",
+      "tabSettings": "Ustawienia",
+      "monitoring": {
+        "requests": "Zapytania",
+        "clients": "Klienci",
+        "queryTime": "Łączny czas zapytań",
+        "p95": "95. percentyl czasu zapytań",
+        "avgQueue": "Średni czas oczekiwania",
+        "limited": "Ograniczone",
+        "shed": "Odrzucone (obciążenie strony)",
+        "errors": "Błędy",
+        "requestsChart": "Zapytania",
+        "loadChart": "Obciążenie strony",
+        "loadChartHint": "Opóźnienie pętli zdarzeń (ostrzeżenie od {elevated} ms, stan krytyczny od {critical} ms), zapytania strony czekające na połączenie z bazą danych, trwające zapytania o niskim priorytecie (OpenData i Data Explorer).",
+        "consumers": "Najwięksi klienci",
+        "consumersHint": "Uszeregowani według czasu zapytań. Odwiedzający bez konta są grupowani według skrótu ich adresu IP.",
+        "noRequests": "Brak zapytań w tym okresie.",
+        "columnClient": "Klient",
+        "columnTier": "Poziom",
+        "visitor": "Odwiedzający {hash}"
+      },
+      "settings": {
+        "accessTitle": "Dostęp",
+        "accessMode": "Kto może korzystać z Data Explorer",
+        "accessModeHint": "Osoby z zespołu zarządzające API zawsze mają dostęp. Zmiany zaczynają obowiązywać w ciągu 15 sekund.",
+        "modes": {
+          "public": "Otwarty dla wszystkich",
+          "signedIn": "Zalogowane konta",
+          "invite": "Tylko na zaproszenie (uprawnione konta i organizacje, partnerzy API)",
+          "closed": "Zamknięty (tylko zespół)"
+        },
+        "tiers": {
+          "anonymous": "Odwiedzający bez konta",
+          "user": "Zalogowane konta",
+          "api": "Zaproszone konta i partnerzy API",
+          "staff": "Zespół"
+        },
+        "fields": {
+          "perMinute": "Zapytania na minutę",
+          "perHour": "Zapytania na godzinę",
+          "secondsPerHour": "Sekundy zapytań na godzinę",
+          "quota": "Pytania w puli na miesiąc"
+        },
+        "hints": {
+          "perMinute": "Łącznie zapytania z kreatora i pytania.",
+          "perHour": "Łącznie zapytania z kreatora i pytania.",
+          "secondsPerHour": "Łączny czas zapytań w bazie danych, aby ciężkich zapytań nie można było powtarzać bez końca.",
+          "quota": "Pytania opłacane przez GC Stats, na osobę. Wartość 0 pozostawia tylko klucze osobiste oraz klucze lub limity organizacji."
+        },
+        "save": "Zapisz",
+        "saved": "Ustawienia zapisane.",
+        "saveError": "Niektóre wartości są nieprawidłowe.",
+        "saveFailed": "Nie udało się zapisać ustawień.",
+        "errors": {
+          "required": "To pole jest wymagane.",
+          "invalid": "Ta wartość jest nieprawidłowa.",
+          "outOfRange": "Podaj wartość od {min} do {max}."
+        }
+      }
+    },
     "timezone": {
-      "label": "Strefa czasowa panelu",
-      "hint": "Wszystkie daty w panelu są wyświetlane i edytowane w tej strefie czasowej.",
       "changed": "Strefa czasowa panelu ustawiona na {timezone}."
     },
+    "header": {
+      "theme": "Motyw",
+      "themeLight": "Jasny",
+      "themeDark": "Ciemny",
+      "themeSystem": "Systemowy",
+      "administration": "Administracja",
+      "settings": "Ustawienia",
+      "settingsOpen": "Otwórz ustawienia",
+      "settingsLead": "Dotyczą tylko tej przeglądarki.",
+      "language": "Język",
+      "timezone": "Strefa czasowa",
+      "timezoneNow": "Aktualny czas",
+      "density": "Wyświetlanie",
+      "sidebarDensity": "Panel boczny",
+      "densityNormal": "Normalny",
+      "densityCompact": "Kompaktowy",
+      "densityNormalHint": "Wygodne odstępy, łatwe do czytania.",
+      "densityCompactHint": "Mniejsze odstępy, więcej wierszy na ekranie.",
+      "selectPlaceholder": "Wybierz",
+      "selectSearch": "Szukaj...",
+      "selectEmpty": "Brak wyników."
+    },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "Dashboard",
       "groupContent": "Treści",
       "organizations": "Organizacje",
@@ -2023,11 +2163,10 @@
       "users": "Użytkownicy",
       "roles": "Role i uprawnienia",
       "apiKeys": "Klucze API",
+      "apiSettings": "Ustawienia API",
       "emotes": "Emotki",
       "pointTypes": "Rodzaje punktów",
-      "newsLanguages": "Języki aktualności",
       "changeRequests": "Prośby o zmianę",
-      "finance": "Finanse",
       "about": "O nas / Projekty",
       "backToSite": "Wróć na stronę",
       "pendingChangeRequests": "Oczekujące prośby o zmianę",
@@ -2043,11 +2182,12 @@
       "sanctions": "Sankcje",
       "activityLog": "Dziennik aktywności",
       "oauthClients": "Klienci OAuth",
-      "settings": "Konfiguracja",
       "discordImages": "Obrazy bota Discord",
       "rosterWatch": "Obserwacja rosterów",
       "teamRequests": "Prośby do zespołów",
-      "resources": "Zasoby"
+      "resources": "Zasoby",
+      "opendata": "OpenData",
+      "coverage": "Relacje"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -2079,13 +2219,27 @@
         "empty": "Brak ostatnich zmian.",
         "deletedSubject": "Usunięta zawodniczka"
       },
+      "previousPage": "Poprzednia strona",
+      "nextPage": "Następna strona",
       "causerSystem": "System"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "Zaprasza to konto: dostęp, gdy Data Explorer jest tylko na zaproszenie, z limitami i pytaniami z puli przysługującymi zaproszonym kontom.",
+        "statusGranted": "Dostęp przyznany",
+        "statusNotGranted": "Brak dostępu",
+        "grantButton": "Przyznaj dostęp",
+        "revokeButton": "Odbierz dostęp",
+        "grantSuccess": "Dostęp przyznany.",
+        "revokeSuccess": "Dostęp odebrany.",
+        "error": {
+          "notFound": "Ten użytkownik już nie istnieje."
+        }
+      },
       "title": "Użytkownicy",
       "subtitle": "Zarządzaj kontami i przypisaniem ról.",
       "searchPlaceholder": "Szukaj po nazwie użytkownika lub e-mailu…",
-      "searchSubmit": "Szukaj",
       "columnUser": "Użytkownik",
       "columnEmail": "E-mail",
       "columnRoles": "Role",
@@ -2095,12 +2249,7 @@
       "never": "Nigdy",
       "noResults": "Nie znaleziono użytkowników.",
       "view": "Zobacz",
-      "editRoles": "Edytuj role",
-      "editRolesTitle": "Edycja ról - {username}",
-      "editRolesDescription": "Tylko role globalne. Role przypisane do drużyny lub wydawcy są zarządzane gdzie indziej.",
-      "save": "Zapisz",
       "cancel": "Anuluj",
-      "saveSuccess": "Role zaktualizowane.",
       "backToList": "← Wróć do użytkowników",
       "noUsername": "Brak nazwy użytkownika",
       "joinedOn": "Dołączenie: <date></date>",
@@ -2111,30 +2260,6 @@
         "roleNotFound": "Jedna z wybranych ról już nie istnieje.",
         "selfDemote": "Nie możesz odebrać sobie dostępu administratora.",
         "gameNotFound": "Ta gra nie istnieje."
-      },
-      "authMethods": {
-        "heading": "Uwierzytelnianie",
-        "password": "Hasło",
-        "set": "Ustawione",
-        "notSet": "Nieustawione",
-        "twoFactor": "Uwierzytelnianie dwuskładnikowe",
-        "enabled": "Włączone",
-        "disabled": "Wyłączone",
-        "disableTwoFactorButton": "Wyłącz",
-        "disableTwoFactorConfirm": "Wyłączyć uwierzytelnianie dwuskładnikowe dla tego użytkownika? Rób to tylko w potwierdzonych przypadkach blokady, zweryfikowanych innym kanałem.",
-        "disableTwoFactorSuccess": "Uwierzytelnianie dwuskładnikowe wyłączone.",
-        "passkeys": "Klucze dostępu",
-        "passkeyCount": "{count, plural, =0 {Brak} one {# klucz dostępu} few {# klucze dostępu} many {# kluczy dostępu} other {# klucza dostępu}}",
-        "oauthAccounts": "Połączone konta",
-        "none": "Brak",
-        "activeSessions": "Aktywne sesje",
-        "revokeSessionsButton": "Wyloguj wszędzie",
-        "revokeSessionsConfirm": "Wylogować tego użytkownika ze wszystkich aktywnych sesji?",
-        "revokeSessionsSuccess": "Sesje unieważnione.",
-        "error": {
-          "notFound": "Nie znaleziono użytkownika.",
-          "protectedTarget": "Tylko super admin może to zrobić na koncie administratora."
-        }
       },
       "author": {
         "heading": "Dostęp autora aktualności",
@@ -2180,13 +2305,13 @@
       },
       "messagesPanel": {
         "title": "Wiadomości na forum"
-      }
+      },
+      "rolesManagedOnOsthelia": "Rolami zarządza się na Osthelia."
     },
     "organizations": {
       "title": "Organizacje",
       "subtitle": "Zarządzaj organizacjami (TO, produkcja, media) i ich dostępami.",
       "searchPlaceholder": "Nazwa, slug lub ID…",
-      "searchSubmit": "Szukaj",
       "columnName": "Organizacja",
       "columnCountry": "Kraj",
       "columnTags": "Tagi",
@@ -2296,8 +2421,7 @@
           "staff": "Personel",
           "people": "Osoby",
           "apiKeys": "Klucze API",
-          "logs": "Logi",
-          "veto": "Weto map"
+          "logs": "Logi"
         },
         "accessPermissionNames": {
           "organization_profile_edit": "Edycja profilu (nazwa, social media, tagi)",
@@ -2322,14 +2446,12 @@
           "organization_people_link_user": "Łączenie osoby z kontem użytkownika",
           "organization_people_edit_profile": "Edycja profilu osoby (informacje podstawowe i zaawansowane)",
           "organization_api_keys_manage": "Zarządzanie kluczami API organizacji",
-          "organization_logs_view": "Wyświetlanie logów organizacji",
-          "organization_veto_manage": "Zarządzanie wetem map na żywo w organizowanych turniejach"
+          "organization_logs_view": "Wyświetlanie logów organizacji"
         },
         "accessError": {
           "notFound": "Nie znaleziono organizacji."
         },
         "memberPast": "Były członek",
-        "memberHistoryTitle": "Historia",
         "memberAddFromLabel": "Od",
         "memberAddUntilLabel": "Do",
         "memberDelete": "Usuń",
@@ -2342,7 +2464,6 @@
         "memberAddPersonNoResults": "Brak wyników.",
         "memberAddRole": "Rola",
         "memberAddSubmit": "Dodaj",
-        "memberAddSubmitting": "Dodawanie…",
         "role": {
           "owner": "Właściciel",
           "president": "Prezes",
@@ -2393,21 +2514,69 @@
           "lastOwner": "Organizacja musi zawsze mieć co najmniej jednego właściciela.",
           "ownerOnly": "Tylko właściciel może nadać lub zmienić rolę właściciela.",
           "userNotFound": "Nie znaleziono konta.",
-          "alreadyHasAccess": "To konto ma już dostęp do tej organizacji."
+          "alreadyHasAccess": "To konto ma już dostęp do tej organizacji.",
+          "openConflict": "Trwający wpis z tą rolą już istnieje.",
+          "overlap": "Inne logo w tym motywie obejmuje już ten okres (początek: {since}, koniec: {until})."
         },
-        "fieldGames": "Gry"
+        "fieldGames": "Gry",
+        "viewPublic": "Zobacz stronę publiczną",
+        "currentMembers": "{count, plural, one {# obecny członek} few {# obecnych członków} many {# obecnych członków} other {# obecnych członków}}",
+        "saveError": "Niektóre pola są nieprawidłowe.",
+        "accessSaveSuccess": "Uprawnienia zaktualizowane.",
+        "memberAddSuccess": "Członek dodany.",
+        "memberEditSuccess": "Członek zaktualizowany.",
+        "memberDeleteSuccess": "Członek usunięty.",
+        "memberDeleteError": "Ten członek już nie istnieje.",
+        "memberAddDescription": "Dodaje osobę do publicznego składu tej organizacji.",
+        "memberEditTitle": "Edytuj {handle}",
+        "memberEditDescription": "Zmień rolę i daty tego członka.",
+        "memberColumnMember": "Członek",
+        "memberColumnStatus": "Status",
+        "memberCurrent": "Obecnie",
+        "memberEdit": "Edytuj",
+        "memberSearchPlaceholder": "Szukaj członka…",
+        "memberFilterLabel": "Status członka",
+        "memberFilterAll": "Wszyscy ({count})",
+        "memberFilterCurrent": "Obecni ({count})",
+        "memberFilterPast": "Byli ({count})",
+        "accessColumnAccount": "Konto",
+        "accessEdit": "Edytuj role",
+        "accessSearchPlaceholder": "Szukaj konta…",
+        "accessAddDescription": "Daje kontu dostęp do panelu tej organizacji.",
+        "accessEditTitle": "Role: {name}",
+        "accessEditDescription": "Zmień role w panelu dla tego konta.",
+        "memberConflictTitle": "Zakończyć trwający wpis?",
+        "memberConflictDescription": "{handle} ma już trwający wpis jako {role}. Zapisanie zakończy go w dniu rozpoczęcia tego wpisu.",
+        "memberConflictConfirm": "Zakończ i zapisz",
+        "logoUploadFromHint": "Pozostaw puste, aby oznaczyć od zawsze.",
+        "logoSinceAlways": "Od zawsze",
+        "logoUntilOngoing": "trwa"
       },
       "filterKindLabel": "Typ organizacji",
       "filterKindAll": "Wszystkie organizacje",
       "filterKindStandalone": "Klasyczne organizacje",
-      "filterKindTeam": "Organizacje drużyn"
+      "filterKindTeam": "Organizacje drużyn",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "Przyznaj dostęp tej organizacji",
+        "quota": "Pytania w pakiecie na miesiąc",
+        "quotaHint": "Pochodzą z budżetu platformy. Przy 0 organizacja może używać tylko własnych kluczy.",
+        "save": "Zapisz",
+        "saved": "Dostęp do Data Explorera zapisany.",
+        "errors": {
+          "notFound": "Ta organizacja już nie istnieje.",
+          "required": "Podaj liczbę pytań.",
+          "invalid": "Podaj liczbę całkowitą od 0 do 1000000.",
+          "budget": "W budżecie platformy pozostało tylko pytań: {available}.",
+          "failed": "Nie udało się zapisać dostępu."
+        }
+      }
     },
     "teams": {
       "title": "Drużyny",
       "subtitle": "Zarządzaj profilami i składami drużyn.",
       "searchPlaceholder": "Nazwa, ID lub ID VLR…",
       "searchPlaceholderLol": "Nazwa lub ID…",
-      "searchSubmit": "Szukaj",
       "activeWithinLabel": "Ostatnia aktywność",
       "activeWithinAny": "Dowolny okres",
       "activeWithin60": "Aktywne w ciągu 60 dni",
@@ -2443,13 +2612,13 @@
         "deleteSuccess": "Drużyna usunięta.",
         "deleteError": {
           "notFound": "Nie znaleziono drużyny.",
-          "inUse": "Ta drużyna ma zapisane mecze lub historię turniejów i nie może zostać usunięta."
+          "inUse": "Ta drużyna ma zapisane mecze lub historię turniejów i nie może zostać usunięta.",
+          "inTournaments": "Ta drużyna jest zapisana w: {tournaments}. Najpierw usuń ją stamtąd lub połącz z inną drużyną."
         },
         "sectionProfile": "Profil",
         "sectionSocials": "Linki do social mediów",
         "sectionTags": "Tagi fanów",
         "sectionRoster": "Skład",
-        "rosterHistoryTitle": "Historia",
         "sectionNameHistory": "Historia nazw",
         "sectionLogo": "Logo",
         "fieldName": "Nazwa",
@@ -2472,8 +2641,6 @@
         "tagsEmpty": "Brak tagów.",
         "tagsRemove": "Usuń",
         "nameHistoryEmpty": "Brak zapisanych zmian nazwy.",
-        "nameHistoryPeriod": "{since} → {until}",
-        "nameHistoryOngoing": "{since} → dziś",
         "nameHistoryHidden": "Ukryta",
         "nameHistoryShow": "Pokaż",
         "nameHistoryHide": "Ukryj",
@@ -2535,6 +2702,30 @@
           "notFound": "Ten wpis w składzie już nie istnieje."
         },
         "rosterEmpty": "Brak aktywnych członków.",
+        "saveError": "Niektóre pola są nieprawidłowe.",
+        "statusActive": "Aktywna",
+        "statusInactive": "Nieaktywna",
+        "currentMembers": "{count, plural, =0 {Brak obecnych członków} one {# obecny członek} few {# obecnych członków} many {# obecnych członków} other {# obecnych członków}}",
+        "rosterColumnMember": "Członek",
+        "rosterColumnLanes": "Linie",
+        "rosterColumnStatus": "Status",
+        "rosterCurrent": "Obecnie",
+        "rosterEdit": "Edytuj",
+        "rosterEditTitle": "Edytuj {handle}",
+        "rosterEditDescription": "Zmień rolę, daty i źródła tego wpisu w składzie.",
+        "rosterAddDescription": "Wybierz osobę, a następnie ustaw rolę i daty występów w tej drużynie.",
+        "rosterAddSuccess": "Dodano członka do składu.",
+        "rosterEditSuccess": "Zaktualizowano wpis w składzie.",
+        "rosterDeleteSuccess": "Usunięto wpis ze składu.",
+        "rosterSearchPlaceholder": "Szukaj członka…",
+        "rosterFilterLabel": "Filtr składu",
+        "rosterFilterAll": "Wszyscy ({count})",
+        "rosterFilterCurrent": "Obecni ({count})",
+        "rosterFilterPast": "Historia ({count})",
+        "nameHistoryAddDescription": "Zapisz nazwę, której drużyna używała wcześniej, wraz z okresem używania.",
+        "nameHistoryAddSuccess": "Dodano nazwę do historii.",
+        "nameHistoryDeleteSuccess": "Usunięto nazwę z historii.",
+        "nameHistoryToday": "Dzisiaj",
         "rosterAddTitle": "Dodaj członka",
         "rosterAddPersonLabel": "Osoba",
         "rosterAddPersonPlaceholder": "Wybierz…",
@@ -2570,7 +2761,8 @@
           "empty": "Wybierz obraz.",
           "requiresLeft": "Zaznacz « Opuścił zespół », aby podać datę odejścia.",
           "invalidDiscordId": "Podaj prawidłowy identyfikator użytkownika Discord (17 do 20 cyfr) lub zaproszenie na serwer (discord.gg/...).",
-          "invalidEmail": "Wpisz prawidłowy adres email."
+          "invalidEmail": "Wpisz prawidłowy adres email.",
+          "overlap": "Inne logo w tym motywie obejmuje już ten okres (początek: {since}, koniec: {until})."
         },
         "fieldOrganization": "Organizacja",
         "organizationPlaceholder": "Wybierz organizację",
@@ -2578,7 +2770,12 @@
         "organizationNoResults": "Nie znaleziono organizacji",
         "organizationClear": "Usuń",
         "organizationHint": "Powiązana organizacja traci stronę publiczną: jej członkowie pojawiają się jako staff tej drużyny, a w panelu zarządza transmisjami meczów tej drużyny.",
-        "discordHint": "Identyfikator użytkownika Discord (Tryb dewelopera, prawy klik na profilu, Kopiuj ID użytkownika) lub link z zaproszeniem na serwer."
+        "discordHint": "Identyfikator użytkownika Discord (Tryb dewelopera, prawy klik na profilu, Kopiuj ID użytkownika) lub link z zaproszeniem na serwer.",
+        "rosterAddUntilLabel": "Odejście",
+        "rosterInactiveSince": "Nieaktywna od {date}",
+        "logoUploadFromHint": "Pozostaw puste, aby oznaczyć od zawsze.",
+        "logoSinceAlways": "Od zawsze",
+        "logoUntilOngoing": "trwa"
       },
       "merge": {
         "title": "Scal drużynę",
@@ -2620,7 +2817,6 @@
       "subtitle": "Zarządzaj profilami i przynależnością do drużyn.",
       "searchPlaceholder": "Nick, ID lub ID VLR…",
       "searchPlaceholderLol": "Nick, ID lub Riot ID…",
-      "searchSubmit": "Szukaj",
       "activeWithinLabel": "Ostatnia aktywność",
       "activeWithinAny": "Dowolny okres",
       "activeWithin60": "Aktywne w ciągu 60 dni",
@@ -2702,7 +2898,6 @@
         "aliasesAdd": "Dodaj",
         "aliasesEmpty": "Brak aliasów.",
         "aliasesRemove": "Usuń",
-        "sectionIdentifiers": "Identyfikatory",
         "fieldValId": "Riot ID",
         "fieldEsportsPuuids": "Esportowe PUUID",
         "esportsPuuidsHint": "Gracz może mieć kilka kont esportowych. Konta znalezione podczas pobierania map są dodawane tutaj.",
@@ -2726,6 +2921,7 @@
         "fieldCountryPlaceholder": "Szukaj kraju…",
         "fieldCountryClear": "(Brak)",
         "fieldPronouns": "Zaimki",
+        "fieldBirthDate": "Data urodzenia",
         "fieldPronounsNone": "(Nie podano)",
         "pronounFeminine": "Ona/jej",
         "pronounMasculine": "On/jego",
@@ -2738,7 +2934,6 @@
         "save": "Zapisz",
         "saveSuccess": "Profil zaktualizowany.",
         "historyEmpty": "Brak historii.",
-        "historyPastTitle": "Historia",
         "historyPast": "Poprzednia drużyna",
         "historyInactiveSinceLabel": "Nieaktywna od",
         "historyAddTitle": "Dodaj drużynę",
@@ -2765,6 +2960,8 @@
         "error": {
           "puuidInvalid": "{puuid} nie jest prawidłowym PUUID (bez spacji, maksymalnie 255 znaków).",
           "puuidTaken": "{puuid} należy już do {handle}.",
+          "birthDateFuture": "Data urodzenia nie może być z przyszłości.",
+          "birthDateTooOld": "Data urodzenia nie może być wcześniejsza niż 1900 rok.",
           "required": "To pole jest wymagane.",
           "tooLong": "To pole jest za długie.",
           "invalid": "Nieprawidłowa wartość.",
@@ -2784,7 +2981,8 @@
           "saveFailed": "Nie udało się zapisać logo. Spróbuj ponownie za chwilę.",
           "empty": "Wybierz obraz.",
           "invalidDiscordId": "Podaj prawidłowy identyfikator użytkownika Discord (17 do 20 cyfr) lub zaproszenie na serwer (discord.gg/...).",
-          "requiresLeft": "Zaznacz « Opuścił zespół », aby podać datę odejścia."
+          "requiresLeft": "Zaznacz « Opuścił zespół », aby podać datę odejścia.",
+          "overlap": "Inne logo w tym motywie obejmuje już ten okres (początek: {since}, koniec: {until})."
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "Identyfikator użytkownika Discord (Tryb dewelopera, prawy klik na profilu, Kopiuj ID użytkownika) lub link z zaproszeniem na serwer.",
@@ -2807,21 +3005,50 @@
         "riotAccountErrorHeldByOther": "To konto Riot należy już do {handle}.",
         "riotAccountErrorAlreadyOnPlayer": "Ten zawodnik ma już to konto Riot.",
         "riotAccountErrorGeneric": "Nie udało się zmienić konta Riot.",
-        "sectionGames": "Gry",
-        "gamesHint": "Jedna osoba, jeden profil na grę. Nazwa, kraj, zaimki, bio, aliasy, media społecznościowe, zdjęcie i powiązane konto są wspólne, reszta należy do danej gry.",
         "sharedHint": "Nazwa, kraj, zaimki, bio, aliasy, media społecznościowe i zdjęcie są wspólne z innymi grami tej osoby.",
-        "gameCurrent": "Obecna gra",
-        "gameHasProfile": "Ma profil",
         "gameNoProfile": "Jeszcze bez profilu",
-        "gameOpen": "Otwórz",
         "gameAddButton": "Dodaj do {game}",
-        "gameAdding": "Dodawanie...",
         "gameAddSuccess": "Dodano do {game}.",
         "gameAddError": {
           "invalidGame": "Ta gra nie istnieje.",
           "notFound": "Ten gracz już nie istnieje.",
           "alreadyThere": "Ten gracz ma już profil w tej grze."
-        }
+        },
+        "saveError": "Niektóre wartości są nieprawidłowe, sprawdź zaznaczone pola.",
+        "statusActive": "Aktywna",
+        "statusInactive": "Nieaktywna",
+        "sectionGameData": "Dane {game}",
+        "gameDataHint": "Dotyczą tylko tej gry. Pozostałe gry tej osoby zachowują własne.",
+        "historyColumnTeam": "Drużyna",
+        "historyColumnLanes": "Linie",
+        "historyColumnStatus": "Status",
+        "historyCurrent": "Obecnie",
+        "historyEdit": "Edytuj",
+        "historyEditTitle": "Edytuj okres w {team}",
+        "historyEditDescription": "Rola, daty i źródła tego okresu.",
+        "historyAddDescription": "Dodaj okres gry tej osoby w drużynie.",
+        "historyAddSuccess": "Dodano drużynę do historii.",
+        "historyEditSuccess": "Zaktualizowano okres.",
+        "historyDeleteSuccess": "Usunięto okres.",
+        "historySearchPlaceholder": "Szukaj drużyny…",
+        "historyFilterLabel": "Filtruj historię drużyn",
+        "historyFilterAll": "Wszyscy ({count})",
+        "historyFilterCurrent": "Obecni ({count})",
+        "historyFilterPast": "Byli ({count})",
+        "linkedAccountLinked": "Połączono konto.",
+        "linkedAccountUnlinked": "Odłączono konto.",
+        "gameAddConfirmTitle": "Utworzyć profil {game}?",
+        "gameAddConfirmDescription": "{handle} otrzyma profil {game}. Nazwa, kraj, zdjęcie i pozostałe wspólne dane zostaną użyte ponownie, reszta będzie pusta.",
+        "gameAddConfirmSubmit": "Utwórz profil",
+        "deleteChooseDescription": "{handle} ma profil w kilku grach. Wybierz profile do usunięcia, tej operacji nie można cofnąć.",
+        "deleteChooseLabel": "Profile do usunięcia",
+        "deleteChooseGame": "Profil {game}",
+        "deleteGameError": "{game}: {reason}",
+        "historyAddUntilLabel": "Odejście",
+        "historyInactiveSince": "Nieaktywna od {date}",
+        "logoUploadFromHint": "Pozostaw puste, aby oznaczyć od zawsze.",
+        "logoSinceAlways": "Od zawsze",
+        "logoUntilOngoing": "trwa"
       },
       "merge": {
         "title": "Scal zawodniczkę",
@@ -2897,106 +3124,9 @@
         "notFound": "Riot nie ma danych dla tego zapytania: konto lub gra nie istnieje albo nie jest z tego regionu."
       }
     },
-    "finance": {
-      "title": "Finanse",
-      "subtitle": "Księga, na której opiera się publiczna strona /finance.",
-      "searchPlaceholder": "Szukaj po nazwie…",
-      "searchSubmit": "Szukaj",
-      "typeLabel": "Typ",
-      "typeAny": "Dowolny typ",
-      "typeIncome": "Przychód",
-      "typeExpense": "Wydatek",
-      "statIncome": "Łączne przychody",
-      "statExpense": "Łączne wydatki",
-      "statNet": "Saldo",
-      "columnDate": "Data",
-      "columnLabel": "Nazwa",
-      "columnCategory": "Kategoria",
-      "columnAmount": "Kwota",
-      "noResults": "Nie znaleziono wpisów.",
-      "editButton": "Edytuj",
-      "deleteButton": "Usuń",
-      "confirmTitle": "Potwierdź usunięcie",
-      "deleteConfirm": "Trwale usunąć \"{label}\"? Tej operacji nie można cofnąć.",
-      "deleteSuccess": "Wpis usunięty.",
-      "cancel": "Anuluj",
-      "save": "Zapisz",
-      "saving": "Zapisywanie…",
-      "fieldDate": "Data",
-      "fieldType": "Typ",
-      "fieldLabel": "Nazwa",
-      "fieldCategory": "Kategoria",
-      "fieldCustomCategory": "Własna kategoria",
-      "fieldAmount": "Kwota",
-      "fieldCurrency": "Waluta",
-      "fieldAmountEur": "Kwota (EUR)",
-      "fieldAmountUsd": "Kwota (USD)",
-      "fieldDescription": "Opis",
-      "fieldSourceUrl": "URL źródła",
-      "fieldSourceUrlHint": "Link do paragonu, faktury lub strony darowizny.",
-      "category": {
-        "Donation": "Darowizna",
-        "Advertising": "Reklama",
-        "Infrastructure": "Infrastruktura",
-        "Software & Licenses": "Oprogramowanie i licencje",
-        "Other": "Inne"
-      },
-      "create": {
-        "button": "Dodaj wpis",
-        "title": "Dodaj wpis finansowy",
-        "description": "Podaj jedną kwotę i walutę: zapisywane są zarówno USD, jak i EUR, przeliczone według bieżącego kursu EUR/USD.",
-        "success": "Wpis utworzony.",
-        "staleRate": "Bieżący kurs EUR/USD był niedostępny, ten wpis przeliczono po kursie 1:1. Sprawdź i popraw kwotę."
-      },
-      "edit": {
-        "title": "Edytuj wpis finansowy",
-        "description": "Obie zapisane kwoty (EUR i USD) można edytować bezpośrednio tutaj.",
-        "updateSuccess": "Wpis zaktualizowany."
-      },
-      "error": {
-        "invalid": "Nieprawidłowa wartość.",
-        "required": "To pole jest wymagane.",
-        "tooShort": "Za krótkie.",
-        "tooLong": "Za długie.",
-        "notFound": "Nie znaleziono wpisu."
-      }
-    },
     "about": {
       "title": "O nas / Projekty",
       "subtitle": "Bloki treści i prezentowane projekty na publicznej stronie /about.",
-      "sections": {
-        "heading": "Sekcje",
-        "empty": "Brak sekcji.",
-        "noContent": "Brak treści.",
-        "createButton": "Dodaj sekcję",
-        "editButton": "Edytuj",
-        "deleteButton": "Usuń",
-        "deleteConfirm": "Trwale usunąć sekcję \"{key}\"? Tej operacji nie można cofnąć.",
-        "deleteSuccess": "Sekcja usunięta.",
-        "createTitle": "Dodaj sekcję",
-        "createDescription": "Klucz identyfikuje tę sekcję na stronie publicznej i nie można go później zmienić.",
-        "editTitle": "Edycja sekcji - {key}",
-        "editDescription": "Tytuł i treść w obu językach.",
-        "saveSuccess": "Sekcja zapisana.",
-        "cancel": "Anuluj",
-        "save": "Zapisz",
-        "saving": "Zapisywanie…",
-        "fieldKey": "Klucz",
-        "fieldKeyHint": "Tylko małe litery, cyfry i łączniki (np. \"mission\").",
-        "fieldTitleFr": "Tytuł (FR)",
-        "fieldTitleEn": "Tytuł (EN)",
-        "fieldContentFr": "Treść (FR)",
-        "fieldContentEn": "Treść (EN)",
-        "fieldOrder": "Kolejność wyświetlania",
-        "error": {
-          "required": "To pole jest wymagane.",
-          "tooLong": "Za długie.",
-          "invalid": "Nieprawidłowa wartość.",
-          "invalidKey": "Tylko małe litery, cyfry i łączniki.",
-          "keyTaken": "Sekcja z tym kluczem już istnieje.",
-          "notFound": "Nie znaleziono sekcji."
-        }
-      },
       "projects": {
         "heading": "Projekty",
         "empty": "Brak projektów.",
@@ -3075,7 +3205,6 @@
           "colRoles": "Role",
           "colCategory": "Kategoria",
           "colVisible": "Widoczność",
-          "colActions": "Akcje",
           "editButton": "Edytuj",
           "editDescription": "Kategoria, wyświetlana rola i widoczność na publicznej stronie O nas.",
           "saveSuccess": "Ustawienia członka zapisane.",
@@ -3104,7 +3233,6 @@
       "title": "Klucze API",
       "subtitle": "Wszystkie klucze API wydane dowolnemu użytkownikowi lub organizacji. Tworzenie i zarządzanie każdym kluczem, osobistym lub organizacji, odbywa się wyłącznie tutaj.",
       "searchPlaceholder": "Nazwa klienta, nazwa użytkownika, ID…",
-      "searchSubmit": "Szukaj",
       "heading": "Klucze API",
       "columnUser": "Właściciel",
       "columnClientName": "Klient",
@@ -3171,7 +3299,8 @@
       },
       "tabs": {
         "partner": "Klucze partnerów",
-        "public": "Klucze publiczne"
+        "public": "Klucze publiczne",
+        "settings": "Ustawienia"
       }
     },
     "apiKeyStats": {
@@ -3276,7 +3405,6 @@
       "title": "Emotki",
       "subtitle": "Emotki dostępne na forum i w reakcjach.",
       "searchPlaceholder": "Nazwa emotki…",
-      "searchSubmit": "Szukaj",
       "heading": "Emotki",
       "columnName": "Nazwa",
       "columnSource": "Źródło",
@@ -3285,7 +3413,6 @@
       "statusInactive": "Nieaktywna",
       "statusLabel": "Status",
       "statusAny": "Dowolny status",
-      "resultsCount": "Emotki: {count}",
       "empty": "Brak emotek.",
       "createButton": "Dodaj emotkę",
       "editButton": "Edytuj",
@@ -3333,7 +3460,6 @@
       "title": "Rodzaje punktów",
       "subtitle": "Nazwane systemy punktowe, z którymi można powiązać turnieje, każdy z własnym okresem ważności.",
       "searchPlaceholder": "Nazwa lub etykieta…",
-      "searchSubmit": "Szukaj",
       "heading": "Rodzaje punktów",
       "columnName": "Nazwa",
       "columnStartDate": "Data początkowa",
@@ -3371,7 +3497,6 @@
       },
       "logo": {
         "sectionLogo": "Logo",
-        "logoNoneYet": "Brak logo.",
         "logoHistoryEmpty": "Brak historii logo.",
         "logoHistoryHidden": "Ukryte",
         "logoUploadButton": "Prześlij logo",
@@ -3414,8 +3539,12 @@
           "storageFailed": "Nie udało się zapisać obrazu w magazynie. Spróbuj ponownie za chwilę.",
           "saveFailed": "Nie udało się zapisać logo. Spróbuj ponownie za chwilę.",
           "empty": "Wybierz obraz.",
-          "notFound": "To logo już nie istnieje."
-        }
+          "notFound": "To logo już nie istnieje.",
+          "overlap": "Inne logo w tym motywie obejmuje już ten okres (początek: {since}, koniec: {until})."
+        },
+        "logoUploadFromHint": "Pozostaw puste, aby oznaczyć od zawsze.",
+        "logoSinceAlways": "Od zawsze",
+        "logoUntilOngoing": "trwa"
       },
       "adjustmentsButton": "Korekty",
       "adjustments": {
@@ -3466,52 +3595,10 @@
         }
       }
     },
-    "newsLanguages": {
-      "title": "Języki aktualności",
-      "subtitle": "Języki do wyboru dla artykułu, w dashboardzie i na stronie publicznej.",
-      "searchPlaceholder": "Kod lub nazwa…",
-      "searchSubmit": "Szukaj",
-      "heading": "Języki",
-      "columnCode": "Kod",
-      "columnName": "Nazwa",
-      "columnSortOrder": "Kolejność",
-      "columnStatus": "Status",
-      "statusActive": "Aktywny",
-      "statusInactive": "Nieaktywny",
-      "empty": "Brak języków.",
-      "createButton": "Dodaj język",
-      "editButton": "Edytuj",
-      "deleteButton": "Usuń",
-      "createTitle": "Dodaj język",
-      "editTitle": "Edytuj język",
-      "dialogDescription": "Nieaktywny język nie pojawia się już w wyborze języka nowego artykułu ani w filtrze publicznym, ale artykuły już w nim napisane nadal są wyświetlane.",
-      "fieldCode": "Kod",
-      "fieldCodeHint": "Np. \"en\", \"fr\", \"zh_Hans\". Nie można go zmienić po utworzeniu.",
-      "fieldName": "Wyświetlana nazwa",
-      "fieldSortOrder": "Kolejność wyświetlania",
-      "fieldIsActive": "Aktywny",
-      "cancel": "Anuluj",
-      "save": "Zapisz",
-      "saving": "Zapisywanie…",
-      "createSuccess": "Język utworzony.",
-      "updateSuccess": "Język zaktualizowany.",
-      "deleteSuccess": "Język usunięty.",
-      "deleteConfirm": "Trwale usunąć język \"{name}\"?",
-      "confirmTitle": "Potwierdź usunięcie",
-      "error": {
-        "required": "To pole jest wymagane.",
-        "tooLong": "Za długie.",
-        "invalid": "Nieprawidłowy kod (np. \"en\", \"zh_Hans\").",
-        "duplicate": "Ten kod już istnieje.",
-        "notFound": "Nie znaleziono języka.",
-        "inUse": "Nie można usunąć: co najmniej jeden artykuł nadal używa tego języka."
-      }
-    },
     "changeRequests": {
       "title": "Prośby o zmianę",
       "subtitle": "Propozycje zmian wysłane przez \"Zaproponuj zmianę\" na publicznych stronach drużyn i zawodniczek.",
       "searchPlaceholder": "Obiekt lub nazwa użytkownika zgłaszającego…",
-      "searchSubmit": "Szukaj",
       "statusLabel": "Status",
       "statusAny": "Dowolny status",
       "statusPending": "Oczekuje",
@@ -3565,6 +3652,7 @@
           "invalidRole": "Rola nie jest już prawidłowa.",
           "invalidLane": "Jedna z linii jest nieprawidłowa.",
           "logoNotFound": "Wpis logo już nie istnieje.",
+          "logoOverlap": "Ten okres nakłada się na inne logo w historii.",
           "alreadyLinked": "Ta zawodniczka jest już powiązana z innym kontem.",
           "unknownField": "Nieobsługiwane pole.",
           "unknown": "Nieznany błąd.",
@@ -3579,6 +3667,7 @@
         "actionSuccess": "Pozycja rozpatrzona.",
         "actionError": "Coś poszło nie tak.",
         "field": {
+          "birthDate": "Data urodzenia",
           "roster": "Zmiana drużyny (wykryta automatycznie)",
           "membership_add": "Dodanie do składu",
           "membership_edit": "Edycja wpisu w składzie",
@@ -3597,7 +3686,16 @@
           "deletedAccount": "Usunięte konto",
           "replyPlaceholder": "Odpowiedz zgłaszającemu…",
           "send": "Wyślij",
-          "error": "Coś poszło nie tak."
+          "error": "Coś poszło nie tak.",
+          "requesterTag": "Zgłaszający",
+          "closed": "Ta prośba została rozpatrzona, dyskusja jest zamknięta.",
+          "errors": {
+            "bodyRequired": "Najpierw napisz wiadomość.",
+            "bodyTooLong": "Wiadomość jest zbyt długa (maks. 2000 znaków).",
+            "notFound": "Ta prośba o zmianę już nie istnieje.",
+            "notAuthorized": "Nie masz uprawnień, aby tu pisać.",
+            "resolved": "Ta prośba została rozpatrzona, dyskusja jest zamknięta."
+          }
         },
         "requesterNoPlayer": "Brak konta gracza powiązanego z wnioskodawcą.",
         "requesterPlayerMatch": "Powiązane konto gracza: {handle}, to edytowany profil.",
@@ -3605,14 +3703,25 @@
         "requesterTeamMatch": "Powiązane konto gracza: {handle}, w rosterze edytowanej drużyny.",
         "requesterTeamOther": "Powiązane konto gracza: {handle}, nie ma go w rosterze edytowanej drużyny.",
         "joinSource": "Źródło przybycia",
-        "leftSource": "Źródło odejścia"
+        "leftSource": "Źródło odejścia",
+        "itemsHeading": "Proponowane zmiany",
+        "networks": {
+          "linked": "Konto połączone z tym profilem",
+          "linkedOther": "Profil połączony z innym kontem ({username})",
+          "notLinked": "Konto niepołączone z tym profilem",
+          "account": "Sieci konta (logowanie)",
+          "profile": "Sieci profilu",
+          "match": "Zgodne",
+          "noAccountNetworks": "Brak sieci połączonych z kontem.",
+          "noProfileNetworks": "Brak sieci w profilu."
+        },
+        "alreadyResolved": "Ta prośba została już obsłużona. Odśwież stronę."
       }
     },
     "roles": {
       "title": "Role i uprawnienia",
       "subtitle": "Role globalne i to, co nadają. Tylko dla super admina.",
       "searchPlaceholder": "Szukaj roli…",
-      "searchSubmit": "Szukaj",
       "noResults": "Nie znaleziono ról.",
       "columnName": "Rola",
       "columnMembers": "Członkowie",
@@ -3623,7 +3732,7 @@
       "allPermissions": "Wszystkie uprawnienia",
       "protectedBadge": "Chroniona",
       "protectedRoleHint": "Super Admin zawsze ma wszystkie uprawnienia: nie można tego edytować.",
-      "backToList": "← Wróć do ról",
+      "backToList": "Wróć do ról",
       "fieldName": "Nazwa",
       "save": "Zapisz",
       "saveSuccess": "Zapisano.",
@@ -3638,12 +3747,10 @@
         "users": "Użytkownicy",
         "teams": "Drużyny",
         "players": "Zawodniczki",
-        "finance": "Finanse",
         "about": "O nas / Projekty",
         "apiKeys": "Klucze API",
         "emotes": "Emotki",
         "pointTypes": "Rodzaje punktów",
-        "newsLanguages": "Języki aktualności",
         "organizations": "Organizacje",
         "changeRequests": "Prośby o zmianę",
         "tournaments": "Turnieje",
@@ -3656,7 +3763,8 @@
         "settings": "Konfiguracja",
         "rosterWatch": "Obserwacja rosterów",
         "teamRequests": "Prośby do zespołów",
-        "resources": "Zasoby"
+        "resources": "Zasoby",
+        "coverage": "Relacje"
       },
       "permissionNames": {
         "admin_access": "Dostęp do panelu admina",
@@ -3673,8 +3781,6 @@
         "players_edit": "Edycja zawodniczek (profil, historia drużyn, powiązane konto)",
         "players_delete": "Usuwanie zawodniczek",
         "players_merge": "Scalanie zawodniczek",
-        "finance_view": "Podgląd księgi finansowej",
-        "finance_manage": "Zarządzanie księgą finansową (tworzenie, edycja, usuwanie)",
         "about_view": "Podgląd treści strony O nas",
         "about_manage": "Zarządzanie treścią strony O nas (sekcje, projekty)",
         "api_keys_view": "Podgląd kluczy API",
@@ -3683,8 +3789,6 @@
         "emotes_manage": "Zarządzanie emotkami (tworzenie, edycja, usuwanie)",
         "point_types_view": "Podgląd rodzajów punktów",
         "point_types_manage": "Zarządzanie rodzajami punktów (tworzenie, edycja, usuwanie)",
-        "news_languages_view": "Podgląd języków aktualności",
-        "news_languages_manage": "Zarządzanie językami aktualności (tworzenie, edycja, usuwanie)",
         "organizations_view": "Podgląd organizacji",
         "organizations_edit": "Edycja organizacji (profil, logo, tagi)",
         "organizations_manage_access": "Zarządzanie dostępem organizacji (maksymalne uprawnienia, członkowie, właściciel)",
@@ -3712,7 +3816,9 @@
         "team_requests_view": "Wyświetlanie próśb do zespołów",
         "team_requests_manage": "Przygotowywanie i śledzenie próśb o informacje wysyłanych do zespołów",
         "resources_view": "Przeglądanie zasobów",
-        "resources_manage": "Zarządzanie zasobami"
+        "resources_manage": "Zarządzanie zasobami",
+        "coverage_view": "Przeglądanie śledzonych turniejów",
+        "coverage_manage": "Zarządzanie śledzonymi turniejami"
       },
       "create": {
         "button": "Nowa rola",
@@ -3722,14 +3828,6 @@
         "submit": "Utwórz",
         "success": "Rola utworzona."
       },
-      "memberAddPlaceholder": "Wybierz użytkownika…",
-      "memberAddSearchPlaceholder": "Szukaj po nazwie użytkownika lub e-mailu…",
-      "memberAddNoResults": "Brak wyników.",
-      "memberAddSubmit": "Dodaj",
-      "memberAdded": "Członek dodany.",
-      "memberRemove": "Usuń",
-      "memberRemoveConfirm": "Usunąć {username} z tej roli?",
-      "memberRemoved": "Członek usunięty.",
       "membersEmpty": "Brak członków.",
       "error": {
         "nameRequired": "To pole jest wymagane.",
@@ -3740,7 +3838,8 @@
         "protectedRole": "Roli Super Admin nie można edytować ani usunąć: zawsze ma wszystkie uprawnienia.",
         "userNotFound": "Nie znaleziono użytkownika.",
         "selfDemote": "Nie możesz odebrać sobie dostępu administratora."
-      }
+      },
+      "managedOnOsthelia": "Członkami zarządza się na Osthelia, przez grupę {group}."
     },
     "filters": {
       "button": "Filtruj",
@@ -3750,13 +3849,126 @@
       "valuePlaceholder": "Wartość…",
       "addAnother": "Dodaj kolejny filtr",
       "apply": "Zastosuj",
-      "clear": "Wyczyść"
+      "clear": "Wyczyść",
+      "remove": "Usuń filtr"
     },
     "tournaments": {
+      "grid": {
+        "heading": "Dane na żywo GRID",
+        "fieldId": "ID turnieju GRID",
+        "hint": "Mecze są automatycznie łączone z seriami GRID na podstawie drużyn i godzin rozpoczęcia. Mecz można też połączyć lub rozłączyć ręcznie na stronie edycji.",
+        "notConfigured": "Klucz API GRID nie jest skonfigurowany na tym serwerze.",
+        "save": "Zapisz i wykryj",
+        "remove": "Usuń",
+        "saved": "{count, plural, =0 {Nie połączono nowych meczów} one {Połączono # mecz} few {Połączono # mecze} many {Połączono # meczów} other {Połączono # meczu}}",
+        "removed": "Usunięto turniej GRID",
+        "linkedCount": "Połączone mecze: {linked} z {total}",
+        "notLinked": "Niepołączony",
+        "versus": "kontra",
+        "error": {
+          "required": "Podaj ID turnieju GRID.",
+          "invalid": "ID turnieju może zawierać tylko cyfry.",
+          "notConfigured": "Klucz API GRID nie jest skonfigurowany na tym serwerze.",
+          "notFound": "GRID nie ma turnieju o tym ID albo klucz nie daje do niego dostępu.",
+          "unavailable": "Nie można połączyć się z GRID, spróbuj później.",
+          "tournamentMissing": "Ten turniej już nie istnieje."
+        }
+      },
+      "rosters": {
+        "title": "Składy turnieju",
+        "back": "Wróć do: {name}",
+        "importHeading": "Importuj z tekstu",
+        "modeLabel": "Tekst zawiera",
+        "mode": {
+          "single": "Jeden skład",
+          "multi": "Kilka składów",
+          "teams": "Listę drużyn"
+        },
+        "targetLabel": "Uczestnik",
+        "targetNone": "Jeszcze niezapisany",
+        "targetHint": "Uczestnik, który otrzyma skład. Pozostaw „Jeszcze niezapisany”, aby wybrać drużynę na następnym ekranie.",
+        "textLabel": "Wklejony tekst",
+        "textHint": {
+          "single": "Tweet, strona lub lista. Odczytywane są: @konta, Riot ID (name#tag), pseudonimy oraz role, np. (C) trener, (AC) asystent trenera, (M) manager, IGL, SUB.",
+          "multi": "Jeden blok na drużynę, bloki oddzielone pustą linią. Pierwsza linia bloku to nazwa drużyny, dalej może znaleźć się jej konto X.",
+          "teams": "Jedna drużyna w wierszu. Drużyny zostaną zapisane bez zmian w składach."
+        },
+        "analyse": "Odczytaj tekst",
+        "analysing": "Wyszukiwanie kont…",
+        "entrantsHeading": "Uczestnicy",
+        "noEntrants": "Brak zapisanych uczestników.",
+        "noRoster": "Nie wprowadzono składu",
+        "edit": "Edytuj",
+        "reviewHeading": "Sprawdź przed zapisaniem",
+        "relayWarning": "Nie udało się wyszukać wszystkich kont Riot, sprawdź zawodniczki dopasowane po nazwie.",
+        "ignoredLines": "{count, plural, one {Pominięto # wiersz} few {Pominięto # wiersze} many {Pominięto # wierszy} other {Pominięto # wiersza}}",
+        "team": "Drużyna",
+        "newTeamName": "Nazwa nowej drużyny",
+        "teamPlaceholder": "Wybierz drużynę…",
+        "search": "Szukaj…",
+        "noTeam": "Nie znaleziono drużyny.",
+        "createTeam": "Utwórz drużynę",
+        "readAs": "Zapisano w tekście jako „{name}”",
+        "discard": "Odrzuć",
+        "teamOnly": "Drużyna zostanie zapisana, a jej skład pozostanie bez zmian.",
+        "replaces": "{count, plural, one {Zapisanie zastąpi # wprowadzoną już osobę.} few {Zapisanie zastąpi # wprowadzone już osoby.} many {Zapisanie zastąpi # wprowadzonych już osób.} other {Zapisanie zastąpi # wprowadzonej już osoby.}}",
+        "via": {
+          "account": "Konto Riot",
+          "twitter": "Konto X",
+          "name": "Tylko nazwa"
+        },
+        "newPerson": "Nowa zawodniczka",
+        "toPick": "Do wyboru",
+        "include": "Uwzględnij",
+        "handle": "Pseudonim zawodniczki",
+        "playerPlaceholder": "Wybierz zawodniczkę…",
+        "noPlayer": "Nie znaleziono zawodniczki.",
+        "roleLabel": "Rola",
+        "pickExisting": "Wybierz istniejącą",
+        "createPerson": "Utwórz nową",
+        "removeMember": "Usuń",
+        "addMember": "Dodaj osobę",
+        "save": "Zapisz",
+        "saving": "Zapisywanie…",
+        "cancel": "Anuluj",
+        "saved": "Zapisano {teams, plural, one {# drużynę} few {# drużyny} many {# drużyn} other {# drużyny}} i {players, plural, one {# osobę} few {# osoby} many {# osób} other {# osoby}}.",
+        "role": {
+          "player": "Zawodniczka",
+          "player-igl": "Zawodniczka (IGL)",
+          "sub": "Rezerwowa",
+          "stand_in": "Stand in",
+          "coach": "Trener",
+          "assistant coach": "Asystent trenera",
+          "performance coach": "Performance coach",
+          "analyst": "Analityk",
+          "manager": "Manager"
+        },
+        "error": {
+          "required": "To pole jest wymagane.",
+          "invalid": "Nieprawidłowa wartość.",
+          "tooLong": "Zbyt długie.",
+          "tooMany": "Zbyt wiele drużyn lub osób naraz.",
+          "notFound": "Nie znaleziono, odśwież stronę.",
+          "duplicate": "Ta osoba występuje dwa razy z tą samą rolą.",
+          "duplicateTeam": "Ta drużyna występuje dwa razy.",
+          "tournamentNotFound": "Nie znaleziono turnieju.",
+          "entrantNotFound": "Nie znaleziono uczestnika.",
+          "createForbidden": "Nie możesz tworzyć zawodniczek, wybierz istniejącą.",
+          "createTeamForbidden": "Nie możesz tworzyć drużyn, wybierz istniejącą.",
+          "accountHeld": "To konto należy już do zawodniczki, wybierz ją.",
+          "textRequired": "Najpierw wklej tekst.",
+          "textTooLong": "Tekst jest zbyt długi.",
+          "modeInvalid": "Nieprawidłowa wartość.",
+          "nothingFound": "Nie znaleziono w tym tekście żadnej zawodniczki ani drużyny.",
+          "checkFields": "Sprawdź zaznaczone pola.",
+          "unexpected": "Coś poszło nie tak, spróbuj ponownie.",
+          "teamExists": "Drużyna o tej nazwie już istnieje, wybierz ją."
+        },
+        "ambiguousTeam": "Kilka drużyn pasuje do tej nazwy, wybierz jedną."
+      },
       "title": "Turnieje",
       "subtitle": "Twórz turnieje i zarządzaj nimi, ich etapami, drabinkami i uczestnikami.",
       "searchPlaceholder": "Nazwa turnieju…",
-      "searchSubmit": "Szukaj",
       "heading": "Turnieje",
       "statTotal": "Łącznie turniejów",
       "columnName": "Nazwa",
@@ -3845,6 +4057,7 @@
         "hasPlayedMatches": "Nie można usunąć: ten turniej ma już rozegrane mecze. Najpierw usuń jego etapy/drabinki."
       },
       "entrants": {
+        "rostersButton": "Składy",
         "heading": "Uczestnicy",
         "empty": "Brak zapisanych uczestników.",
         "quickAddHeading": "Szybkie dodawanie",
@@ -3854,7 +4067,6 @@
         "quickAddCreatePlaceholder": "Lub utwórz nową drużynę i ją dodaj…",
         "quickAddCreateButton": "Utwórz i dodaj",
         "quickAddSuccess": "Drużyna dodana.",
-        "columnSeed": "Seed",
         "columnName": "Nazwa",
         "columnType": "Typ",
         "editButton": "Edytuj",
@@ -3894,7 +4106,8 @@
           "alreadyRegistered": "Ta drużyna jest już zapisana do tego turnieju.",
           "teamNotFound": "Nie znaleziono drużyny.",
           "sameTournament": "Źródłem nie może być ten turniej.",
-          "pointTypeNotFound": "Nie znaleziono typu punktów."
+          "pointTypeNotFound": "Nie znaleziono typu punktów.",
+          "inMatches": "Nie można usunąć: ten uczestnik jest nadal używany w meczach {matches}."
         },
         "columnQualification": "Kwalifikacja",
         "originAuto": "Auto",
@@ -3935,6 +4148,7 @@
         "fieldEndDate": "Data zakończenia",
         "fieldLiquipedia": "Link do Liquipedii",
         "cancel": "Anuluj",
+        "confirm": "Potwierdź",
         "save": "Zapisz",
         "saving": "Zapisywanie…",
         "addSuccess": "Etap dodany.",
@@ -4103,7 +4317,8 @@
           "cannotMove": "Tego kontenera nie można przesunąć dalej.",
           "parentInvalid": "Tego zestawu nie można tu użyć.",
           "tiebreakersInvalid": "Użyj każdego tiebreakera tylko raz, z podanej listy.",
-          "pointsValue": "Podaj liczbę całkowitą od -1000 do 1000."
+          "pointsValue": "Podaj liczbę całkowitą od -1000 do 1000.",
+          "stageHasPlayedMatchesForceHint": "Ten etap ma rozegrane mecze. Zaznacz wymuszone usuwanie, aby mimo to go usunąć."
         },
         "tiebreakerOrder": {
           "title": "Tiebreakery",
@@ -4127,6 +4342,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "Zacznij tiebreakery od nowa dla drużyn nadal remisujących",
+        "fieldTiebreakerResetHint": "Gdy tiebreaker rozdziela część remisujących drużyn, drużyny nadal remisujące zaczynają ponownie od pierwszego tiebreakera zamiast przechodzić do następnego.",
         "fieldSharedRanks": "Drużyny wciąż remisujące dzielą miejsce",
         "fieldSharedRanksHint": "Drużyny, których nie rozdzielą kryteria rozstrzygające, dostają w tabeli to samo miejsce (1, 2, 2, 4). Nadal są wymienione w kolejności rozstawienia, a zasady kwalifikacji i pick'em nadal opierają się na tej kolejności.",
         "fieldByeWeight": "Waga wolnego losu w Buchholzu",
@@ -4151,12 +4368,15 @@
         "matchScopeNoTeams": "Do tej grupy nie przypisano jeszcze drużyn, więc jej tabela jest pusta. Najpierw przypisz drużyny.",
         "matchScopeSwitchWarning": "Przejście na zakres etapu wyświetla tylko przypisane drużyny. Drużyny, które grały w tej grupie, ale nie są przypisane, znikną z jej tabeli, dopóki ich nie przypiszesz.",
         "fieldMatchWinPoints": "Punkty za wygrany mecz",
-        "fieldMatchWinPointsHint": "Punkty, które drużyna zdobywa za każdy wygrany mecz w tym stage'u, liczone w typie punktów turnieju. Wpisz 0, aby ich nie przyznawać."
+        "fieldMatchWinPointsHint": "Punkty, które drużyna zdobywa za każdy wygrany mecz w tym stage'u, liczone w typie punktów turnieju. Wpisz 0, aby ich nie przyznawać.",
+        "entrantSearchPlaceholder": "Szukaj drużyny",
+        "entrantUnassignedOnly": "Tylko bez grupy",
+        "entrantNoResults": "Nie znaleziono drużyny."
       },
       "bracketPage": {
         "title": "Zarządzanie drabinką",
         "subtitle": "Etapy, kontenery i edytor wizualny turnieju.",
-        "backToTournament": "← Wróć do turnieju"
+        "backToTournament": "Wróć do turnieju"
       },
       "qualifications": {
         "heading": "Zasady kwalifikacji",
@@ -4178,7 +4398,6 @@
         "matchLabelFallback": "runda {round}",
         "destinationContainer": "Awans do {container} ({stage}, {tournament})",
         "destinationTournament": "Awansuje do {tournament}",
-        "destinationPlacement": "Miejsce {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Wybierz grupę lub wynik meczu",
           "sourceSearch": "Szukaj grupy lub meczu",
@@ -4195,9 +4414,7 @@
         "destinationKindPlacement": "Miejsce końcowe",
         "fieldDestinationContainer": "Kontener docelowy",
         "fieldDestinationContainerPlaceholder": "Szukaj turnieju, etapu lub kontenera",
-        "fieldPlacement": "Miejsce",
-        "fieldPlacementLabel": "Etykieta miejsca",
-        "fieldPlacementLabelPlaceholder": "np. Mistrz, Wicemistrz, 3.-4.",
+        "fieldPlacement": "Od miejsca",
         "fieldPoints": "Punkty",
         "fieldCashPrizeAmount": "Kwota nagrody",
         "fieldCashPrizeCurrency": "Waluta",
@@ -4220,7 +4437,8 @@
           "selfQualification": "Zasada nie może kierować swojego źródła z powrotem do niego samego.",
           "tooLong": "Za długie.",
           "notInTournament": "Ten kontener nie należy do wybranego turnieju.",
-          "formInvalid": "Niektóre pola wymagają poprawy, nic nie zostało zapisane."
+          "formInvalid": "Niektóre pola wymagają poprawy, nic nie zostało zapisane.",
+          "mustBeAfterPlacement": "Musi być większe lub równe pierwszemu miejscu."
         },
         "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "Nowa reguła",
@@ -4231,7 +4449,29 @@
         "fieldDestinationTournamentSearch": "Nazwa turnieju lub ID",
         "fieldDestinationContainerNeedsTournament": "Najpierw wybierz turniej",
         "fieldDestinationContainerSearch": "Wyszukaj etap lub kontener",
-        "loadingContainers": "Ładowanie etapów…"
+        "loadingContainers": "Ładowanie etapów…",
+        "automatic": {
+          "button": "Automatyczne tworzenie",
+          "title": "Automatyczne tworzenie",
+          "modeLeaderboard": "Klasyfikacja z drabinek",
+          "modeGroups": "Zbiorcze tworzenie dla grup",
+          "loading": "Wczytywanie turnieju…",
+          "noBrackets": "Brak znanej drabinki do uzupełnienia. Wykrywane są drabinki z pojedynczą, podwójną i potrójną eliminacją bez reguł.",
+          "noGroups": "Ten turniej nie ma grup.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "Zwycięzca: {match}",
+          "loser": "Przegrany: {match}",
+          "selectAll": "Zaznacz wszystko",
+          "clearAll": "Odznacz",
+          "groupsField": "Grupy źródłowe",
+          "setHeading": "{stage}, {set}",
+          "create": "Utwórz reguły",
+          "creating": "Tworzenie…",
+          "success": "{count, plural, one {Utworzono # regułę.} few {Utworzono # reguły.} many {Utworzono # reguł.} other {Utworzono # reguły.}}",
+          "loadError": "Nie udało się wczytać danych."
+        },
+        "fieldPlacementTo": "Do miejsca",
+        "placementToHint": "Ostatnie miejsce pozycji dzielonej, np. 6 dla 5.-6. Zostaw puste dla pojedynczego miejsca."
       },
       "finalStandings": {
         "heading": "Klasyfikacja końcowa",
@@ -4252,7 +4492,7 @@
       "operations": {
         "title": "Operacje",
         "subtitle": "Działania zbiorcze na meczach tego turnieju.",
-        "backToTournament": "← Wróć do turnieju",
+        "backToTournament": "Wróć do turnieju",
         "patchSectionTitle": "Zbiorcza zmiana patcha",
         "patchSectionHint": "Przypisuje wersję patcha wielu meczom naraz, z opcjonalnym filtrem kontenera i zakresu dat.",
         "fieldPatch": "Patch",
@@ -4312,13 +4552,25 @@
           "invalidStatus": "Nieprawidłowy status.",
           "noMatches": "Nie zaznaczono żadnego meczu.",
           "matchNotFound": "Jednego z meczów nie znaleziono w tym turnieju."
-        }
+        },
+        "dateSectionTitle": "Zbiorcza zmiana daty",
+        "dateSectionHint": "Ustawia tę samą datę i godzinę dla wszystkich meczów w rundzie lub dla wszystkich meczów zaplanowanych obecnie na dany dzień. Opcjonalnie można ograniczyć do jednego kontenera.",
+        "fieldDateScope": "Wybierz mecze według",
+        "dateScopeRound": "Runda",
+        "dateScopeCurrentDate": "Obecna data",
+        "dateRoundPlaceholder": "Wybierz rundę",
+        "roundOption": "Runda {round}",
+        "fieldCurrentDate": "Obecna data",
+        "fieldNewDate": "Nowa data i godzina",
+        "dateSubmitButton": "Zmień datę",
+        "dateNoMatches": "Żaden mecz nie pasuje do tego wyboru.",
+        "dateSuccess": "{count, plural, one {Zaktualizowano # mecz} few {Zaktualizowano # mecze} many {Zaktualizowano # meczów} other {Zaktualizowano # meczu}}"
       },
       "editor": {
         "title": "Edytor drabinki",
         "subtitle": "Wygeneruj drabinkę z szablonu, a potem dowolnie ją dostosuj: przeciągaj połączenia zwycięzców/przegranych do kolejnych meczów.",
-        "backToTournament": "← Wróć do turnieju",
-        "legacyImportLink": "Importuj mecze z V1 →",
+        "backToTournament": "Wróć do turnieju",
+        "legacyImportLink": "Importuj mecze z V1",
         "startedNotice": "Edycja odblokowana: mecze rozegrane i trwające są zablokowane, resztę można zmieniać bez utraty wyników.",
         "swissContainersNotice": "Grupy w systemie szwajcarskim tego etapu ({names}) są zarządzane ze strony turnieju, nie w tym edytorze: runda szwajcarska generuje się dynamicznie po każdym wyniku, nie ma stałego schematu do narysowania.",
         "templateFormat": "Format",
@@ -4390,7 +4642,7 @@
       "legacyImport": {
         "title": "Import drabinki z V1",
         "subtitle": "Umieść już przeniesione mecze w prawdziwej strukturze drabinki, bez zmieniania ich wyników, map ani statystyk. Możesz też dodawać mecze i dowolnie zmieniać strukturę, jak w zwykłym turnieju.",
-        "backToEditor": "← Wróć do edytora",
+        "backToEditor": "Wróć do edytora",
         "generateButton": "Wygeneruj",
         "generating": "Generowanie…",
         "generateConfirm": "Wygenerować nową pustą strukturę dla tego etapu? Każde miejsce zaczyna jako nieprzypisane, gotowe na mecz z puli.",
@@ -4438,6 +4690,8 @@
       },
       "matches": {
         "listHeading": "Mecze",
+        "searchPlaceholder": "Szukaj meczu",
+        "statusFilterAny": "Wszystkie statusy",
         "listEmpty": "Brak meczów.",
         "columnContainer": "Kontener",
         "columnRound": "Runda",
@@ -4456,19 +4710,17 @@
         "deleteButton": "Usuń",
         "tbdLabel": "TBD",
         "editTitle": "Edytuj mecz",
-        "backToBracket": "← Wróć do drabinki",
+        "backToBracket": "Wróć do drabinki",
         "publicPageButton": "Zobacz stronę publiczną",
-        "backToMatch": "← {entrantA} vs {entrantB}",
+        "backToMatch": "{entrantA} vs {entrantB}",
         "vetoNavButton": "Veto",
         "roundLabel": "Runda {round}",
         "vsLabel": "VS",
-        "infoHeading": "Informacje",
-        "infoContainer": "Kontener",
         "deleteConfirm": "Trwale usunąć ten mecz?",
         "deleteSuccess": "Mecz usunięty.",
         "deleteError": {
           "notFound": "Nie znaleziono meczu.",
-          "completedLocked": "Nie można usunąć zakończonego meczu."
+          "completedLocked": "Nie można usunąć zakończonego meczu. Zmień jego status, zapisz, a potem usuń."
         },
         "status": {
           "pending": "Nadchodzący",
@@ -4638,7 +4890,9 @@
             "banHasNoSide": "Ban nie ma strony ani drużyny wybierającej stronę.",
             "invalidSide": "Nieprawidłowa strona.",
             "bo1DeciderSameTeam": "W BO1 decider jest przypisany tej samej drużynie, która wybiera jego stronę."
-          }
+          },
+          "columnSide": "Strona",
+          "columnSidePickedBy": "Stronę wybiera"
         },
         "gameSearch": {
           "title": "Szukaj gry",
@@ -4844,7 +5098,9 @@
             "mergeInvalidMatchId": "Jeden z identyfikatorów meczów Riot jest nieprawidłowy.",
             "mergeInvalidRoundRange": "Pierwsza runda każdego segmentu musi być przed ostatnią.",
             "mergeMapNotFound": "Ta mapa już nie istnieje."
-          }
+          },
+          "resultLocked": "Wynik zachowany: kolejne mecze już się rozpoczęły, więc zwycięzca i wynik tego meczu nie zostały zmienione.",
+          "resultKept": "Wynik zachowany: nie ma już wystarczającej liczby rozegranych map, aby potwierdzić zapisany rezultat. Sprawdź wynik tego meczu."
         },
         "draft": {
           "metaTitle": "Draft",
@@ -5060,7 +5316,9 @@
             "riotSuccess": "Gra zapisana z Riot",
             "riotTournamentRealm": "Ta gra odbyła się w realmie turniejowym, więc nie można jej pobrać z API Riot."
           },
-          "lineupButton": "Ustawienie"
+          "lineupButton": "Ustawienie",
+          "resultLocked": "Wynik zachowany: kolejne mecze już się rozpoczęły, więc zwycięzca i wynik tego meczu nie zostały zmienione.",
+          "resultKept": "Wynik zachowany: nie ma już wystarczającej liczby rozegranych map, aby potwierdzić zapisany rezultat. Sprawdź wynik tego meczu."
         },
         "liquipediaImportButton": "Import meczu z Liquipedii",
         "lineup": {
@@ -5133,6 +5391,22 @@
           "trinket": "Talizman",
           "empty": "Puste",
           "search": "Szukaj…"
+        },
+        "liveData": {
+          "heading": "Dane na żywo (GRID)",
+          "fieldSeriesId": "ID serii GRID",
+          "hint": "Panel danych na żywo pojawia się na stronie meczu, dopóki mecz trwa.",
+          "notConfigured": "Klucz API GRID nie jest skonfigurowany na tym serwerze, dane na żywo nie będą pobierane.",
+          "save": "Zapisz",
+          "unlink": "Odłącz",
+          "saved": "Seria GRID połączona",
+          "unlinked": "Seria GRID odłączona",
+          "error": {
+            "required": "Podaj ID serii GRID.",
+            "invalid": "ID serii może zawierać tylko cyfry.",
+            "alreadyLinked": "Ta seria jest już połączona z innym meczem.",
+            "matchNotFound": "Ten mecz już nie istnieje."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",
@@ -5320,13 +5594,6 @@
         "fieldGcTeam": "Drużyna GC",
         "fieldOpponent": "Drużyna przeciwna",
         "teamPickPlaceholder": "Wybierz drużynę",
-        "opponentPickPlaceholder": "Istniejąca drużyna widmo",
-        "opponentNewPlaceholder": "Lub nazwa nowej drużyny",
-        "gcPlayers": "Skład drużyny GC",
-        "opponentPlayers": "Skład przeciwnika",
-        "playerPickPlaceholder": "Gracz {n}",
-        "newHandlePlaceholder": "Nick nowego profilu widma",
-        "or": "lub",
         "clear": "Usuń",
         "searchPlaceholder": "Szukaj...",
         "noResults": "Brak wyników",
@@ -5340,9 +5607,16 @@
           "invalid": "Nieprawidłowa wartość.",
           "notFound": "Nie znaleziono.",
           "notGhost": "Ten profil nie jest profilem widma.",
-          "ghostTeam": "Wybierz drużynę objętą zakresem, a nie drużynę widmo.",
-          "duplicate": "Ten gracz jest już wybrany."
-        }
+          "ghostTeam": "Wybierz drużynę objętą zakresem, a nie drużynę widmo."
+        },
+        "tournamentPlaceholder": "Wybierz turniej spoza relacji",
+        "tournamentCustom": "Nowy turniej",
+        "tournamentCustomPlaceholder": "Nazwa nowego turnieju",
+        "tournamentBackToList": "Wróć do listy",
+        "opponentPlaceholder": "Wybierz drużynę spoza relacji",
+        "opponentCustom": "Nowa drużyna",
+        "opponentCustomPlaceholder": "Nazwa nowej drużyny",
+        "opponentBackToList": "Wróć do listy"
       },
       "logo": {
         "sectionLogo": "Logo",
@@ -5389,8 +5663,12 @@
           "storageFailed": "Nie udało się zapisać obrazu w magazynie. Spróbuj ponownie za chwilę.",
           "saveFailed": "Nie udało się zapisać logo. Spróbuj ponownie za chwilę.",
           "empty": "Wybierz obraz.",
-          "notFound": "Nie znaleziono turnieju."
-        }
+          "notFound": "Nie znaleziono turnieju.",
+          "overlap": "Inne logo w tym motywie obejmuje już ten okres (początek: {since}, koniec: {until})."
+        },
+        "logoUploadFromHint": "Pozostaw puste, aby oznaczyć od zawsze.",
+        "logoSinceAlways": "Od zawsze",
+        "logoUntilOngoing": "trwa"
       },
       "fieldOrganizer": "Organizator",
       "organizerPlaceholder": "Wybierz organizację",
@@ -5447,6 +5725,8 @@
         }
       },
       "leaguepediaButton": "Leaguepedia",
+      "activateAction": "Aktywuj",
+      "deactivateAction": "Dezaktywuj",
       "fieldPointTypeSearch": "Szukaj typu punktów",
       "fieldPointTypeNoResults": "Nie znaleziono typu punktów"
     },
@@ -5454,7 +5734,6 @@
       "title": "Zgłoszenia",
       "subtitle": "Zgłoszenia użytkowników dotyczące innego konta, wiadomości na forum lub reakcji.",
       "searchPlaceholder": "Powód lub kategoria...",
-      "searchSubmit": "Szukaj",
       "statusLabel": "Status",
       "statusAny": "Dowolny status",
       "status": {
@@ -5485,7 +5764,6 @@
       "resolveConfirm": "Oznacz jako rozpatrzone",
       "dismissConfirm": "Odrzuć zgłoszenie",
       "cancel": "Anuluj",
-      "saving": "Zapisywanie...",
       "resolveSuccess": "Zgłoszenie oznaczone jako rozpatrzone.",
       "dismissSuccess": "Zgłoszenie odrzucone.",
       "reviewedBy": "Sprawdzone przez {username}",
@@ -5508,7 +5786,6 @@
       "title": "Automoderacja",
       "subtitle": "Wiadomości na forum automatycznie oflagowane, ponieważ zawierają podejrzane słowo.",
       "searchPlaceholder": "Wykryte słowo lub wiadomość...",
-      "searchSubmit": "Szukaj",
       "statusLabel": "Status",
       "statusAny": "Dowolny status",
       "status": {
@@ -5521,7 +5798,6 @@
       "columnMatch": "Wykryte słowo",
       "columnSnippet": "Wiadomość",
       "columnStatus": "Status",
-      "columnActions": "Akcje",
       "empty": "Brak oflagowanych wiadomości.",
       "unknownUser": "Usunięte konto",
       "actionButton": "Podejmij działanie",
@@ -5602,6 +5878,8 @@
         },
         "editor": "Edytowane przez",
         "history": {
+          "columnDecision": "Decyzja",
+          "columnDate": "Data",
           "title": "Historia",
           "subtitle": "Wszystkie decyzje podjęte w sprawie obrazów alertów, zachowane nawet po zresetowaniu obrazu.",
           "empty": "Brak decyzji.",
@@ -5622,7 +5900,6 @@
       "title": "Wiadomości na forum",
       "subtitle": "Moderuj każdą wiadomość opublikowaną w wątkach forum o turniejach, meczach i aktualnościach.",
       "searchPlaceholder": "Treść wiadomości lub autor...",
-      "searchSubmit": "Szukaj",
       "statusLabel": "Status",
       "statusAny": "Dowolny status",
       "status": {
@@ -5660,13 +5937,13 @@
       "statDeleted": "Usunięte",
       "error": {
         "notFound": "Ta wiadomość już nie istnieje."
-      }
+      },
+      "cancel": "Anuluj"
     },
     "sanctions": {
       "title": "Sankcje",
       "subtitle": "Notatki, ostrzeżenia, wyciszenia, zawieszenia i bany nałożone na konta lub drużyny.",
       "searchPlaceholder": "Powód lub nazwa użytkownika...",
-      "searchSubmit": "Szukaj",
       "statusLabel": "Status",
       "statusAny": "Dowolny status",
       "status": {
@@ -5689,7 +5966,6 @@
       "columnStartsAt": "Początek",
       "columnEndsAt": "Koniec",
       "columnStatus": "Status",
-      "columnActions": "Akcje",
       "empty": "Brak sankcji.",
       "unknownTarget": "Usunięty cel",
       "targetUser": "Użytkownik",
@@ -5734,7 +6010,6 @@
       "title": "Dziennik aktywności",
       "subtitle": "Każde śledzone utworzenie, zmiana i usunięcie w panelu admina.",
       "searchPlaceholder": "Opis...",
-      "searchSubmit": "Szukaj",
       "logNameLabel": "Dziennik",
       "logNameAny": "Dowolny dziennik",
       "eventLabel": "Zdarzenie",
@@ -5770,133 +6045,14 @@
         "notFound": "Nie znaleziono profilu widma."
       }
     },
-    "memberSort": {
-      "label": "Sortuj według",
-      "name": "Nazwa",
-      "role": "Rola",
-      "joined": "Data dołączenia",
-      "left": "Data odejścia"
-    },
     "rosterLeft": {
       "hasLeft": "Opuścił zespół",
       "untilLabel": "Odejście",
       "unknownHint": "Data zakończenia nieznana, zostaw puste, jeśli jej nie znasz."
     },
-    "vetoManagement": {
-      "title": "Weto map na żywo",
-      "subtitle": "Drużyny banują mapy z prywatnego linku, a wynik uzupełnia mecz na bieżąco.",
-      "openPage": "Weto map na żywo",
-      "backToTournament": "Wróć do {name}",
-      "enableTitle": "Aktywacja",
-      "enableDescription": "Po włączeniu każda drużyna turnieju otrzyma prywatny link do weta, a organizator będzie mógł zarządzać wetem ze swojego panelu.",
-      "enabled": "Włączone",
-      "disabled": "Wyłączone",
-      "enableButton": "Włącz weto",
-      "disableButton": "Wyłącz weto",
-      "enabledSuccess": "Weto na żywo włączone.",
-      "disabledSuccess": "Weto na żywo wyłączone.",
-      "settingsTitle": "Ustawienia",
-      "settingsDescription": "Zasady stosowane w każdym meczu turnieju.",
-      "firstMoverLabel": "Kto zaczyna weto",
-      "mode": {
-        "coin_toss": "Decyduje rzut monetą",
-        "coin_toss_winner": "Decyduje zwycięzca rzutu monetą",
-        "advantage": "Decyduje drużyna z przewagą",
-        "predefined": "Z góry ustalone"
-      },
-      "modeHint": {
-        "coin_toss": "Rzut monetą wybiera drużynę, która banuje jako pierwsza.",
-        "coin_toss_winner": "Rzut monetą wyłania zwycięzcę, który wybiera, która drużyna banuje jako pierwsza.",
-        "advantage": "Drużyna z przewagą wybiera, która drużyna banuje jako pierwsza.",
-        "predefined": "Drużyna z wybranego miejsca (drużyna A lub B meczu) zawsze banuje jako pierwsza."
-      },
-      "advantageLabel": "Drużyna z przewagą",
-      "advantageNone": "Wybierz drużynę",
-      "slotLabel": "Drużyna zaczynająca",
-      "slotA": "Drużyna A",
-      "slotB": "Drużyna B",
-      "timeoutLabel": "Czas na akcję (sekundy)",
-      "timeoutHint": "Drużyna, której skończy się czas, dostaje losową mapę lub stronę. Od 10 do 600.",
-      "poolLabel": "Pula map",
-      "poolCount": "Wybrano {count}, potrzeba 7.",
-      "patchLabel": "Lub użyj map z patcha",
-      "patchHint": "Używane, gdy powyżej nie wybrano żadnej mapy, na przykład 11.07. Używane są mapy rozgrywane w tym patchu.",
-      "saveButton": "Zapisz",
-      "saving": "Zapisywanie...",
-      "saveSuccess": "Ustawienia zapisane.",
-      "saveFailed": "Niektóre pola są nieprawidłowe.",
-      "linksTitle": "Linki drużyn",
-      "linksDescription": "Każda drużyna ma jeden prywatny link na cały turniej. Każdy, kto ma link, może banować w imieniu drużyny, bez konta.",
-      "noEntrants": "Brak drużyn w tym turnieju.",
-      "noLink": "Brak linku",
-      "generate": "Generuj",
-      "copyLink": "Kopiuj link",
-      "copied": "Skopiowano",
-      "copyFailed": "Nie udało się skopiować linku.",
-      "regenerate": "Generuj ponownie",
-      "regenerated": "Wygenerowano nowy link, stary już nie działa.",
-      "regenerateTitle": "Wygenerować ten link ponownie?",
-      "regenerateDescription": "Obecny link drużyny {team} przestanie działać natychmiast. Wyślij nowy link drużynie.",
-      "cancel": "Anuluj",
-      "matchesTitle": "Mecze",
-      "matchesDescription": "Dostosuj pulę map meczu lub zresetuj rozpoczęte weto.",
-      "noMatches": "Brak nadchodzących meczów.",
-      "teamsUnknown": "Drużyny nie są jeszcze znane",
-      "editPool": "Pula map",
-      "matchPoolHint": "Mapy tylko dla tego meczu. Bez wyboru używana jest pula turnieju.",
-      "useTournamentPool": "Użyj puli turnieju",
-      "poolSaved": "Pula map zapisana.",
-      "reset": "Resetuj",
-      "resetTitle": "Zresetować to weto?",
-      "resetDescription": "Wszystkie bany, wybory i strony zostaną usunięte, a drużyny będą musiały ponownie potwierdzić gotowość.",
-      "resetDone": "Weto zresetowane.",
-      "status": {
-        "waiting": "Oczekiwanie",
-        "choosing": "Wybór zaczynającego",
-        "running": "W toku",
-        "done": "Zakończone"
-      },
-      "error": {
-        "notFound": "Nie znaleziono.",
-        "firstMoverMode": {
-          "invalid": "Wybierz prawidłową opcję."
-        },
-        "advantageEntrantId": {
-          "required": "Wybierz drużynę z przewagą.",
-          "invalid": "Ta drużyna nie bierze udziału w turnieju."
-        },
-        "predefinedSlot": {
-          "invalid": "Wybierz drużynę A lub B."
-        },
-        "actionTimeoutSeconds": {
-          "required": "Podaj czas.",
-          "notInteger": "Podaj całkowitą liczbę sekund.",
-          "outOfRange": "Podaj wartość od 10 do 600 sekund."
-        },
-        "mapPool": {
-          "required": "Wybierz 7 map lub podaj patch.",
-          "invalidMap": "Jedna z map jest nieprawidłowa.",
-          "duplicateMap": "Mapa została wybrana dwa razy.",
-          "poolSize": "Wybierz dokładnie 7 map.",
-          "vetoRunning": "Weto jest w toku, poczekaj na jego koniec lub zresetuj je przed zmianą puli."
-        },
-        "mapPoolPatch": {
-          "invalidPatch": "Podaj patch w formacie 11.07.",
-          "patchUnknown": "Ten patch nie daje puli 7 map, wybierz je ręcznie."
-        },
-        "matchPool": {
-          "notFound": "Nie znaleziono meczu.",
-          "invalidMap": "Jedna z map jest nieprawidłowa.",
-          "duplicateMap": "Mapa została wybrana dwa razy.",
-          "poolSize": "Wybierz dokładnie 7 map lub żadnej, aby użyć puli turnieju.",
-          "vetoStarted": "Weto już się rozpoczęło, najpierw je zresetuj."
-        }
-      },
-      "copyOverlay": "Link do overlaya",
-      "overlayCopied": "Link do overlaya skopiowany, dodaj go jako źródło przeglądarki."
-    },
     "personPicker": {
-      "notInGame": "Jeszcze nie w {game}"
+      "notInGame": "Jeszcze nie w {game}",
+      "puuidLinked": "PUUID powiązany ({clients})"
     },
     "rosterSource": {
       "placeholder": "Link do ogłoszenia",
@@ -5918,8 +6074,6 @@
       }
     },
     "settings": {
-      "title": "Konfiguracja",
-      "subtitle": "Globalne ustawienia serwisu.",
       "save": "Zapisz",
       "saving": "Zapisywanie...",
       "saveSuccess": "Ustawienia zapisane",
@@ -5934,7 +6088,6 @@
         "title": "Portal OpenData",
         "description": "Publiczne zbiory danych (turnieje, drużyny, gracze, mecze) do przeglądania i pobrania w formacie JSON.",
         "publicPortal": "Portal publiczny",
-        "monitoring": "Monitoring",
         "enabled": "Portal włączony",
         "enabledHint": "Po wyłączeniu portal i jego API odpowiadają, że usługa jest niedostępna.",
         "requireAccount": "Wymagane konto",
@@ -5959,9 +6112,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "Monitoring OpenData",
+      "title": "OpenData",
       "subtitle": "Korzystanie z portalu OpenData i jego wpływ na obciążenie serwisu.",
-      "backToSettings": "Konfiguracja",
       "rangeLabel": "Okres",
       "range": {
         "1h": "1 godzina",
@@ -5972,17 +6124,17 @@
       "verdict": {
         "healthy": "Portal nie obciąża serwisu",
         "strained": "Portal staje się wymagający",
-        "overloaded": "Portal musiał zostać spowolniony, aby chronić serwis"
+        "overloaded": "Portal obciążył serwis"
       },
       "verdictHint": {
-        "healthy": "Brak presji obciążenia, żadne zapytanie nie zostało odrzucone.",
+        "healthy": "Brak obciążenia związanego z portalem, żadne zapytanie nie zostało odrzucone.",
         "strained": "Obserwuj trend: obniż limity lub wymagaj konta, jeśli dalej rośnie.",
-        "overloaded": "Zapytania były odrzucane, gdy serwis był obciążony. Rozważ obniżenie limitów lub wymaganie konta."
+        "overloaded": "Serwis osiągnął krytyczne obciążenie podczas wykonywania tych zapytań albo kolejka się przepełniła. Rozważ obniżenie limitów lub wymaganie konta."
       },
       "reasons": {
         "shed": "{shed} zapytań odrzuconych, aby serwis działał płynnie",
-        "critical": "Serwis osiągnął krytyczny poziom obciążenia",
-        "elevated": "Serwis był pod podwyższonym obciążeniem przez {share} czasu",
+        "critical": "Serwis osiągnął krytyczny poziom obciążenia, gdy wykonywały się zapytania o niskim priorytecie",
+        "elevated": "Serwis był pod obciążeniem przez {share} czasu, gdy wykonywały się zapytania o niskim priorytecie",
         "rateLimited": "Wiele zapytań osiągnęło limit",
         "slow": "Wolne odpowiedzi (95. percentyl: {p95} ms)"
       },
@@ -6001,14 +6153,15 @@
         "errors": "Błędy",
         "authRequired": "Odrzucone (bez konta)",
         "rowsServed": "Zwrócone wiersze",
-        "elevatedShare": "Czas pod obciążeniem"
+        "elevatedShare": "Czas pod obciążeniem",
+        "activeShare": "W tym z naszymi zapytaniami"
       },
       "requestsChart": "Zapytania",
       "requestsChartHint": "Obsłużone, ograniczone, odrzucone z powodu obciążenia serwisu oraz błędy.",
       "pressureChart": "Obciążenie serwisu",
-      "pressureChartHint": "Opóźnienie pętli zdarzeń (ostrzeżenie od {elevated} ms, krytyczne od {critical} ms), zapytania serwisu czekające na połączenie z bazą, trwające zapytania OpenData.",
+      "pressureChartHint": "Utrzymujące się opóźnienie pętli zdarzeń (ostrzeżenie od {elevated} ms, stan krytyczny od {critical} ms), zapytania serwisu czekające na połączenie z bazą danych, trwające zapytania o niskim priorytecie.",
       "instances": "Serwery",
-      "instancesHint": "Ostatni pomiar każdego serwera. OpenData wykonuje {normal} zapytania naraz na serwer, {elevated} pod obciążeniem, żadnego przy krytycznym obciążeniu.",
+      "instancesHint": "Ostatni pomiar każdego serwera. Liczba zapytań o niskim priorytecie wykonywanych naraz na serwer: {normal}, a pod obciążeniem {elevated}, przy czym każde jest opóźniane i odciążane.",
       "instancesEmpty": "Brak niedawnego pomiaru.",
       "columns": {
         "instance": "Serwer",
@@ -6053,7 +6206,7 @@
         "errors": "Błędy",
         "lag": "Opóźnienie (ms)",
         "poolWaiting": "Oczekujące zapytania",
-        "inFlight": "OpenData w toku"
+        "inFlight": "Trwające zapytania o niskim priorytecie"
       }
     },
     "publicApiKeys": {
@@ -6061,6 +6214,8 @@
       "subtitle": "Klucze utworzone przez użytkowników w ich ustawieniach. Limit {rate} żądań na sekundę na konto.",
       "searchPlaceholder": "Szukaj po nazwie, opisie lub użytkowniku",
       "statusFilter": "Status",
+      "statusAll": "Wszystkie",
+      "columnCreated": "Utworzono",
       "status": {
         "active": "Aktywny",
         "suspended": "Zawieszony",
@@ -6125,8 +6280,7 @@
       "subtitle": "Tweety kont drużyn, posortowane przez AI, aby człowiek mógł sprawdzić zmiany w rosterach.",
       "empty": "Nie ma tu nic do sprawdzenia.",
       "tabs": {
-        "roster": "Roster",
-        "unsure": "Do sprawdzenia",
+        "pending": "Do sprawdzenia",
         "done": "Sprawdzone"
       },
       "filters": {
@@ -6161,6 +6315,10 @@
         "not_roster": "Nie roster",
         "unsure": "Niepewne"
       },
+      "confidence": {
+        "sure": "Pewne",
+        "unsure": "Niepewne"
+      },
       "card": {
         "openTweet": "Otwórz tweet",
         "noText": "Brak tekstu",
@@ -6181,11 +6339,7 @@
         "allSeen": "Przejrzano wszystkie tweety na tej stronie.",
         "restart": "Zacznij od nowa",
         "showOriginal": "Pokaż oryginał",
-        "showTranslation": "Pokaż tłumaczenie na angielski",
-        "explanation": "Wyjaśnienie",
-        "explanationPlaceholder": "Dlaczego nie dotyczy składu?",
-        "confirm": "Potwierdź",
-        "pickTopic": "O czym to jest?"
+        "showTranslation": "Pokaż tłumaczenie na angielski"
       },
       "reviewed": {
         "team_edited": "Drużyna edytowana",
@@ -6196,7 +6350,6 @@
       "error": {
         "notFound": "Ten tweet już nie istnieje.",
         "invalidState": "Ten tweet nie może przyjąć tej akcji, mógł już zostać sprawdzony.",
-        "invalidTopic": "Wybierz prawidłowy temat.",
         "noteTooLong": "Notatka jest za długa (maksymalnie 1000 znaków)."
       },
       "accounts": {
@@ -6250,7 +6403,6 @@
         }
       },
       "searchPlaceholder": "Szukaj tweeta lub drużyny",
-      "searchSubmit": "Szukaj",
       "statusLabel": "Status",
       "columnTeam": "Drużyna",
       "columnTweet": "Tweet",
@@ -6423,6 +6575,134 @@
         "help": "Pomoc"
       },
       "keepHint": "Umieść nazwę w nawiasach klamrowych, aby nie była tłumaczona, na przykład {example}. Zawsze zachowywane: {names}."
+    },
+    "coverage": {
+      "title": "Relacje",
+      "subtitle": "Śledź turnieje z innych stron przez Open Coverage i importuj ich dane po sprawdzeniu.",
+      "originHint": "Administrator strony turniejowej musi zatwierdzić GC Stats z tym adresem: {origin}",
+      "cancel": "Anuluj",
+      "sites": {
+        "title": "Strony turniejowe",
+        "add": "Dodaj stronę",
+        "submit": "Dodaj",
+        "empty": "Brak stron turniejowych.",
+        "name": "Nazwa",
+        "origin": "Adres",
+        "originHint": "Origin strony bez ścieżki, na przykład https://example.org",
+        "license": "Licencja danych",
+        "enabled": "Aktywna",
+        "remove": "Usuń",
+        "removeTitle": "Usunąć {name}?",
+        "removeDescription": "Śledzone turnieje i powiązania zostaną usunięte. Zaimportowane dane pozostaną.",
+        "added": "Dodano stronę.",
+        "removed": "Usunięto stronę.",
+        "enabledToast": "Włączono stronę.",
+        "disabledToast": "Wyłączono stronę."
+      },
+      "links": {
+        "title": "Śledzone turnieje",
+        "follow": "Śledź turniej",
+        "submit": "Śledź",
+        "empty": "Brak śledzonych turniejów.",
+        "noSite": "Najpierw dodaj i włącz stronę turniejową.",
+        "tournament": "Turniej",
+        "site": "Strona",
+        "local": "Turniej w GC Stats",
+        "synced": "Ostatni odczyt",
+        "state": "Stan",
+        "url": "Adres strony turnieju",
+        "urlHint": "Publiczna strona turnieju w wybranym serwisie.",
+        "followed": "Turniej jest śledzony."
+      },
+      "state": {
+        "pending": "Zmiany do sprawdzenia",
+        "upToDate": "Aktualne",
+        "revoked": "Odłączone przez stronę",
+        "error": "Błąd odczytu",
+        "waiting": "Oczekuje"
+      },
+      "detail": {
+        "refresh": "Odczytaj ponownie",
+        "refreshed": "Dane odczytane ponownie.",
+        "forget": "Przestań śledzić",
+        "forgetTitle": "Przestać śledzić ten turniej?",
+        "forgetDescription": "Jego zdarzenia będą odtąd ignorowane. Zaimportowane dane pozostaną.",
+        "forgotten": "Turniej nie jest już śledzony.",
+        "license": "Licencja danych: {license}",
+        "lastApplied": "Ostatnio zastosowano: {date}",
+        "never": "Nigdy nie zastosowano",
+        "noData": "Nic jeszcze nie odczytano ze strony.",
+        "tournament": "Turniej",
+        "target": "Cel",
+        "targetHint": "Wybierz, gdzie trafią dane. Wybór zostaje po pierwszym zastosowaniu.",
+        "tournamentExisting": "Istniejący turniej",
+        "tournamentCreate": "Utwórz turniej",
+        "chooseTournament": "Wybierz turniej",
+        "teams": "Drużyny ({count})",
+        "sourceName": "Na stronie",
+        "action": "Akcja",
+        "local": "W GC Stats",
+        "chooseMode": "Wybierz",
+        "mode": {
+          "map": "Użyj istniejącego",
+          "create": "Utwórz"
+        },
+        "chooseTeam": "Wybierz drużynę",
+        "search": "Szukaj",
+        "noResults": "Brak wyników.",
+        "change": "Zmień",
+        "mapped": "Zapisane",
+        "suggested": "Sugestia",
+        "createUnmatched": "Utwórz niedopasowane",
+        "summary": "Zastosuj",
+        "counts": "Etapy: {stages}, mecze: {matches}, zakończone: {completed}, gry: {games}",
+        "corrections": "Korekty organizatora",
+        "removals": "Gracze, których strona już nie wymienia",
+        "importBracket": "Importuj drabinkę, terminarz i wyniki",
+        "importBracketHint": "Odznacz, aby zaimportować tylko drużyny i ich składy turniejowe. Turniej z drabinką utworzoną tutaj nie może przyjąć drabinki ze strony.",
+        "removeMissing": "Usuń tych graczy ze składów turniejowych",
+        "removeMissingHint": "Zmienia się tylko skład tego turnieju, nigdy historia składów drużyn.",
+        "apply": "Zastosuj",
+        "confirmTitle": "Zastosować te dane?",
+        "confirmDescription": "Dane ze strony zastąpią to, co zaimportowano wcześniej, także ręczne zmiany w zaimportowanych meczach.",
+        "applied": "Dane zastosowane.",
+        "playersHint": "Graczy nie wybiera się tutaj. Po pobraniu mapy każdy jest łączony z profilem o jego PUUID Riot albo tworzony z nazwą ze strony, a potem dodawany do składu turniejowego."
+      },
+      "correction": {
+        "score_error": "Błąd wyniku",
+        "ruling": "Decyzja sędziego",
+        "forfeit": "Walkower",
+        "disqualification": "Dyskwalifikacja",
+        "games_error": "Błąd danych gier",
+        "reset": "Wynik usunięty",
+        "other": "Inne"
+      },
+      "error": {
+        "notConfigured": "Relacje nie są skonfigurowane: ustaw klucz podpisu i udostępnij stronę przez https.",
+        "invalidOrigin": "Podaj origin https, na przykład https://example.org",
+        "duplicate": "Ta pozycja jest już użyta.",
+        "unreachable": "Nie można połączyć się ze stroną lub jej odpowiedź jest nieprawidłowa.",
+        "notASite": "Ten adres nie opisuje strony turniejowej.",
+        "notFound": "Nie znaleziono.",
+        "siteDisabled": "Ta strona jest wyłączona.",
+        "platform_not_approved": "Strona nie zatwierdziła jeszcze GC Stats.",
+        "link_revoked": "Strona odłączyła to połączenie.",
+        "tournament_not_found": "Strona nie ma publicznego turnieju pod tym adresem.",
+        "link_not_found": "Strona nie zna już tego połączenia.",
+        "invalid_signature": "Strona odrzuciła podpis.",
+        "rate_limited": "Zbyt wiele zapytań do strony, spróbuj później.",
+        "maintenance": "Strona jest w konserwacji, spróbuj później.",
+        "wrongGame": "Można śledzić tylko turnieje VALORANT.",
+        "failed": "Żądanie nie powiodło się.",
+        "required": "To pole jest wymagane.",
+        "invalid": "Ta wartość jest nieprawidłowa.",
+        "tooLong": "Ta wartość jest za długa.",
+        "forbidden": "Nie masz uprawnień do utworzenia tego.",
+        "revoked": "To połączenie jest odłączone.",
+        "outdated": "Dane zmieniły się od załadowania strony. Odśwież ją i sprawdź ponownie.",
+        "tournamentHasBracket": "Ten turniej ma już drabinkę utworzoną w GC Stats. Odznacz import drabinki lub wybierz inny turniej.",
+        "invalidBracket": "Drabinka wysłana przez stronę jest niespójna."
+      }
     }
   },
   "dashboard": {
@@ -6455,10 +6735,12 @@
       "allAuthors": "Wszyscy autorzy",
       "authorAdminSpace": "Autorzy",
       "logs": "Logi",
-      "veto": "Weto map",
       "webhooks": "Webhooki",
       "discordSpace": "Bot Discord",
-      "discordServers": "Moje serwery"
+      "discordServers": "Moje serwery",
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Bot Twitch",
+      "twitchChannel": "Mój kanał"
     },
     "switcher": {
       "selectOrganization": "Wybierz organizację",
@@ -6466,7 +6748,8 @@
       "apiKeySpace": "Przestrzeń kluczy API",
       "adminAccess": "Admin",
       "authorAdminSpace": "Autorzy",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "picker": {
       "title": "Twoje organizacje",
@@ -6480,7 +6763,8 @@
       "noResults": "Nie znaleziono organizacji.",
       "adminBadge": "Admin",
       "authorAdminSpace": "Autorzy",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "authors": {
       "title": "Autorzy",
@@ -6570,7 +6854,13 @@
       "removeButton": "Odbierz",
       "removeConfirm": "Odebrać {name} dostęp do dashboardu tej organizacji?",
       "removeSuccess": "Dostęp odebrany.",
-      "saveSuccess": "Rola zaktualizowana."
+      "saveSuccess": "Rola zaktualizowana.",
+      "hint": "Konta, które mogą otworzyć panel tej organizacji, oraz ich role.",
+      "searchPlaceholder": "Szukaj konta",
+      "editButton": "Edytuj",
+      "editTitle": "Edytuj dostęp: {name}",
+      "editDescription": "Zmień role, które to konto ma w panelu.",
+      "addDescription": "Wybierz konto i role, które będzie mieć w panelu tej organizacji."
     },
     "members": {
       "title": "Członkowie",
@@ -6657,6 +6947,15 @@
       "discordIdHint": "Identyfikator użytkownika Discord (Tryb dewelopera, prawy klik na profilu, Kopiuj ID użytkownika) lub link z zaproszeniem na serwer."
     },
     "credits": {
+      "editButton": "Edytuj",
+      "editTitle": "Edytuj wpis: {handle}",
+      "editDescription": "Zmień rolę lub wyświetlany tytuł.",
+      "columnTarget": "Dotyczy",
+      "searchPlaceholder": "Szukaj wpisu…",
+      "filterAllTournaments": "Wszystkie turnieje",
+      "filterAllPeople": "Wszystkie osoby",
+      "filterAllRoles": "Wszystkie role",
+      "noMatch": "Żaden wpis nie pasuje do tych filtrów.",
       "title": "Wpisy produkcyjne",
       "hint": "Kto komentował, produkował lub organizował turniej albo mecz dla tej organizacji. Wyświetlane na stronie danego turnieju lub meczu.",
       "readOnlyHint": "Nie masz uprawnień do zarządzania wpisami produkcyjnymi tej organizacji.",
@@ -6673,7 +6972,6 @@
       "titleOverrideLabel": "Wyświetlany tytuł",
       "titleOverridePlaceholder": "np. Gościnny analityk",
       "addSubmit": "Dodaj ({count})",
-      "addSubmitting": "Dodawanie…",
       "addSuccess": "{created, plural, =0 {Nie dodano żadnego wpisu.} one {Dodano # wpis.} few {Dodano # wpisy.} many {Dodano # wpisów.} other {Dodano # wpisu.}}",
       "save": "Zapisz",
       "saving": "Zapisywanie…",
@@ -6784,30 +7082,17 @@
       "deleteError": "Nie udało się usunąć tego kanału.",
       "unlinkError": "Nie udało się odłączyć tego meczu.",
       "linksTitle": "Powiązane mecze",
-      "linksHint": "Przypisz kanał do meczu, który transmitował. Widoczne na stronie meczu.",
       "channelLabel": "Kanał",
       "channelPlaceholder": "Wybierz kanał…",
       "tournamentLabel": "Turniej",
-      "tournamentPlaceholder": "Wybierz…",
-      "tournamentSearchPlaceholder": "Szukaj turnieju…",
-      "tournamentNoResults": "Brak wyników.",
-      "clear": "Wyczyść",
       "matchLabel": "Mecz",
-      "matchPlaceholder": "Brak meczów w tym turnieju.",
-      "matchSearchPlaceholder": "Filtruj mecze…",
-      "matchSelectedCount": "{count, plural, =0 {Nie wybrano meczów} one {Wybrano 1 mecz} few {Wybrano # mecze} many {Wybrano # meczów} other {Wybrano # meczu}}",
-      "matchSelectAll": "Zaznacz wszystkie",
-      "matchClearSelection": "Wyczyść",
-      "matchLoading": "Wczytywanie…",
       "linkSubmit": "Powiąż",
       "linkManySuccess": "{linked, plural, =0 {Nie powiązano nowych meczów} one {Powiązano 1 mecz} few {Powiązano # mecze} many {Powiązano # meczów} other {Powiązano # meczu}}{alreadyLinked, plural, =0 {} other { (już powiązane: {alreadyLinked})}}.",
       "linkEmpty": "Brak powiązanych meczów.",
       "linkFilterEmpty": "Brak powiązanych nadchodzących meczów.",
       "filterUpcoming": "Nadchodzące",
       "filterAll": "Wszystkie",
-      "previous": "Poprzednia",
       "next": "Następna",
-      "pageOf": "Strona {page} z {total}",
       "unlinkButton": "Odłącz",
       "unlinkConfirm": "Odłączyć ten kanał od tego meczu?",
       "unlinkSuccess": "Mecz odłączony.",
@@ -6823,15 +7108,30 @@
         "matchNotInTournament": "Ten mecz nie należy do wybranego turnieju.",
         "alreadyLinked": "Ten kanał jest już powiązany z tym meczem.",
         "invalidType": "Nieprawidłowy typ.",
-        "matchNotInTeams": "Ten mecz nie dotyczy żadnej drużyny twojej organizacji."
+        "matchNotInTeams": "Ten mecz nie dotyczy żadnej drużyny twojej organizacji.",
+        "matchesRequired": "Wybierz co najmniej jeden mecz."
       },
-      "teamScopeHint": "Twoja organizacja zarządza drużyną {teams}: możesz łączyć transmisje tylko z meczami tej drużyny."
+      "teamScopeHint": "Twoja organizacja zarządza drużyną {teams}: możesz łączyć transmisje tylko z meczami tej drużyny.",
+      "editTitle": "Edytuj {name}",
+      "editButton": "Edytuj",
+      "statusLabel": "Status",
+      "statusActive": "Aktywna",
+      "statusInactive": "Nieaktywna",
+      "channelSearchPlaceholder": "Szukaj kanału…",
+      "linkSearchPlaceholder": "Szukaj powiązanego meczu…",
+      "linkSubmitCount": "Powiąż ({count})",
+      "matchesLabel": "Mecze",
+      "dateLabel": "Data"
     },
     "vods": {
       "title": "VOD",
       "subtitle": "Nagrania powiązane z meczami tej organizacji, widoczne na stronie meczu.",
       "readOnlyHint": "Nie masz uprawnień do zarządzania VOD tej organizacji.",
       "empty": "Brak VOD.",
+      "editTitle": "Edytuj VOD",
+      "editButton": "Edytuj",
+      "searchPlaceholder": "Szukaj VOD…",
+      "dateLabel": "Data",
       "addTitle": "Dodaj VOD",
       "tournamentLabel": "Turniej",
       "tournamentPlaceholder": "Wybierz…",
@@ -6890,7 +7190,6 @@
       "title": "Klucze API",
       "subtitle": "Klucze API wydane dla tej organizacji.",
       "readOnlyHint": "Nie masz uprawnień do zarządzania kluczami API tej organizacji.",
-      "heading": "Klucze API",
       "columnClientName": "Klient",
       "columnKey": "Klucz",
       "columnRateLimit": "Limit zapytań",
@@ -6900,6 +7199,7 @@
       "statusActive": "Aktywny",
       "statusInactive": "Nieaktywny",
       "empty": "Brak kluczy API.",
+      "searchPlaceholder": "Szukaj kluczy",
       "overviewActiveKeys": "Aktywne klucze",
       "overviewRequests": "Zapytania w tym miesiącu",
       "overviewAvgResponse": "Średni czas odpowiedzi",
@@ -6981,7 +7281,6 @@
       "roleDeleted": "Rola usunięta.",
       "memberRoleLinksTitle": "Automatyczne nadawanie według roli członka",
       "memberRoleLinksHint": "Gdy osoba z powiązanym kontem otrzyma jedną z tych ról w składzie, automatycznie dostaje odpowiadającą jej rolę w dashboardzie. Nie dotyczy osób, które mają już tu dostęp do dashboardu.",
-      "memberRoleLinkNone": "(Niepowiązane)",
       "memberRoleLinkSaved": "Powiązanie zaktualizowane.",
       "error": {
         "required": "To pole jest wymagane.",
@@ -6990,7 +7289,11 @@
         "roleNameTaken": "W tej organizacji istnieje już rola o tej nazwie.",
         "notFound": "Nie znaleziono roli.",
         "roleInUse": "Ta rola jest nadal przypisana co najmniej jednemu kontu, najpierw ją tam usuń."
-      }
+      },
+      "permissionsTitle": "Uprawnienia",
+      "memberRoleLinksEmpty": "Brak powiązanej roli w składzie.",
+      "memberRoleLinkRemove": "Odłącz tę rolę w składzie",
+      "memberRoleLinkAdd": "Dodaj rolę w składzie"
     },
     "news": {
       "title": "Aktualności",
@@ -7143,7 +7446,18 @@
           "linkCancel": "Anuluj",
           "image": "Wstaw obraz",
           "imageDisabled": "Najpierw zapisz szkic, aby wstawiać obrazy",
-          "code": "Blok kodu"
+          "code": "Blok kodu",
+          "toolbar": "Formatowanie",
+          "rule": "Separator",
+          "unlink": "Usuń link",
+          "undo": "Cofnij",
+          "redo": "Ponów",
+          "textStyle": "Styl tekstu",
+          "paragraph": "Zwykły tekst",
+          "h1": "Nagłówek 1",
+          "h4": "Nagłówek 4",
+          "textSize": "Rozmiar tekstu",
+          "defaultSize": "Domyślny"
         },
         "error": {
           "required": "To pole jest wymagane.",
@@ -7207,12 +7521,10 @@
       "title": "Logi organizacji",
       "subtitle": "Każda zmiana wykonana w imieniu tej organizacji.",
       "searchPlaceholder": "Opis...",
-      "searchSubmit": "Szukaj",
       "subjectLabel": "Obiekt",
       "subjectAny": "Wszystkie obiekty",
       "eventLabel": "Zdarzenie",
       "eventAny": "Wszystkie zdarzenia",
-      "loading": "Ładowanie",
       "event": {
         "created": "Utworzono",
         "updated": "Zaktualizowano",
@@ -7240,15 +7552,7 @@
       "columnCreatedAt": "Data",
       "empty": "Brak zapisanej aktywności.",
       "systemCauser": "System",
-      "total": "{count, plural, one {# wpis} few {# wpisy} many {# wpisów} other {# wpisu}}",
-      "previous": "Poprzednia strona",
       "next": "Następna strona"
-    },
-    "veto": {
-      "title": "Weto map",
-      "subtitle": "Skonfiguruj weto na żywo w turniejach organizowanych przez Twoją organizację.",
-      "readOnlyHint": "Nie masz uprawnień do zarządzania wetem map.",
-      "noTournaments": "Żaden turniej Twojej organizacji nie ma włączonego weta map. Administrator GC Stats włączy je dla Ciebie."
     },
     "webhooks": {
       "title": "Webhooki",
@@ -7842,6 +8146,250 @@
           "sendFailed": "Nie udało się wysłać testu, sprawdź, czy bot może pisać na tym kanale."
         }
       }
+    },
+    "targetPicker": {
+      "breadcrumb": "Turnieje i mecze",
+      "levelTournaments": "Turnieje",
+      "level": {
+        "tournament": "Turniej",
+        "match": "Mecz"
+      },
+      "tournamentSearchPlaceholder": "Szukaj turnieju…",
+      "matchSearchPlaceholder": "Szukaj meczu…",
+      "tournamentEmpty": "Nie znaleziono turniejów.",
+      "matchEmpty": "Brak meczów w tym turnieju.",
+      "loading": "Ładowanie…",
+      "selectAll": "Zaznacz wszystko",
+      "deselectAll": "Odznacz wszystko",
+      "clearSelection": "Wyczyść wszystko",
+      "selectedInside": "{count} w środku",
+      "openLevel": "Otwórz {name}",
+      "openMatches": "Mecze",
+      "goBack": "Wróć",
+      "summaryTitle": "Wybór ({count})",
+      "summaryEmpty": "Nic jeszcze nie wybrano.",
+      "removeTarget": "Usuń {name}"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "Kto może zadawać pytania w imieniu Twojej organizacji i ile.",
+      "quotaUsed": "Pytania z pakietu w tym miesiącu",
+      "keyUsed": "Pytania na Waszych kluczach w tym miesiącu",
+      "linkedKeys": "Połączone klucze",
+      "keysTitle": "Klucze organizacji",
+      "keysHint": "Uprawnieni członkowie mogą je wybierać do swoich pytań. Każdy klucz jest zaszyfrowany i nigdy nie jest ponownie wyświetlany.",
+      "usageTitle": "Wykorzystanie w tym miesiącu",
+      "usageEmpty": "W tym miesiącu nie zadano pytań.",
+      "usageRow": "Z pakietu: {platform}, na Waszych kluczach: {orgKey}",
+      "rulesTitle": "Dostęp i limity",
+      "rulesHint": "Reguła domyślna dotyczy wszystkich członków. Zastępują ją reguły ich ról, a reguła dla członka zastępuje obie. Przy kilku rolach obowiązuje najbardziej hojna. Właściciele zawsze mają dostęp.",
+      "rulesEmpty": "Brak reguł, dostęp mają tylko właściciele.",
+      "addTitle": "Dodaj regułę",
+      "editTitle": "Edytuj regułę: {name}",
+      "save": "Zapisz",
+      "saved": "Reguła zapisana.",
+      "cancel": "Anuluj",
+      "edit": "Edytuj",
+      "remove": "Usuń",
+      "removed": "Reguła usunięta.",
+      "removeTitle": "Usunąć tę regułę?",
+      "removeText": "{name} straci uprawnienia wynikające z tej reguły.",
+      "columnTarget": "Kto",
+      "targetType": "Dotyczy",
+      "targetDefault": "Domyślna (wszyscy członkowie)",
+      "targetRole": "Rola",
+      "targetUser": "Członek",
+      "userPlaceholder": "Wybierz członka",
+      "userSearch": "Szukaj członka",
+      "userNoResults": "Nie znaleziono członka",
+      "limits": "Limity",
+      "limitsHint": "Wszystkie limity muszą być spełnione. Bez limitów obowiązuje tylko pula organizacji. Procent to część pytań z pakietu w danym miesiącu.",
+      "unlimited": "Bez limitu",
+      "value": "Wartość",
+      "unit": "Jednostka",
+      "period": "Okres",
+      "addLimit": "Dodaj limit",
+      "removeLimit": "Usuń ten limit",
+      "units": {
+        "requests": "Pytania",
+        "percent": "% puli"
+      },
+      "periods": {
+        "day": "Na dzień",
+        "week": "Na tydzień",
+        "month": "Na miesiąc",
+        "year": "Na rok"
+      },
+      "summary": {
+        "requests": "Pytania: {value}, {period}",
+        "percent": "{value}% puli, {period}"
+      },
+      "errors": {
+        "required": "Wybierz rolę lub członka.",
+        "notMember": "To konto nie ma dostępu do organizacji.",
+        "role": "Ta rola nie istnieje w organizacji.",
+        "duplicate": "Reguła dla tego wyboru już istnieje.",
+        "notFound": "Ta reguła już nie istnieje.",
+        "notEnabled": "Data Explorer nie jest dostępny dla Twojej organizacji.",
+        "failed": "Nie udało się zapisać reguły."
+      },
+      "limitErrors": {
+        "invalid": "Ten limit jest nieprawidłowy.",
+        "value": "Podaj liczbę całkowitą nie mniejszą niż 1.",
+        "percent": "Procent nie może przekraczać 100.",
+        "percentPeriod": "Procent obowiązuje tylko w skali miesiąca.",
+        "duplicate": "Ten limit jest już ustawiony dla tego okresu.",
+        "tooMany": "Zbyt wiele limitów."
+      },
+      "blocks": {
+        "label": "Zabroń członkowi używania tego klucza",
+        "forbid": "Zabroń",
+        "empty": "Mogą go używać wszyscy uprawnieni członkowie.",
+        "allow": "Ponownie zezwól {name}",
+        "forbidden": "Zablokowano klucz temu członkowi.",
+        "allowed": "Członek ponownie dopuszczony.",
+        "errors": {
+          "required": "Wybierz członka.",
+          "notMember": "To konto nie ma dostępu do organizacji.",
+          "duplicate": "Ten członek ma już zablokowany ten klucz.",
+          "notFound": "Ten klucz lub ta blokada już nie istnieje.",
+          "notEnabled": "Data Explorer nie jest otwarty dla twojej organizacji.",
+          "failed": "Nie udało się zapisać zmiany."
+        }
+      }
+    },
+    "twitch": {
+      "title": "Bot Twitch",
+      "subtitle": "Skonfiguruj komendy bota GC Stats na swoim czacie.",
+      "save": "Zapisz",
+      "saved": "Zapisano.",
+      "cancel": "Anuluj",
+      "edit": "Edytuj",
+      "delete": "Usuń",
+      "add": {
+        "title": "Dodaj bota do swojego kanału",
+        "body": "Twitch poprosi Cię o zezwolenie botowi GC Stats na czytanie i pisanie na Twoim czacie.",
+        "button": "Dodaj przez Twitch"
+      },
+      "outcome": {
+        "added": "Bot dołączył do Twojego czatu.",
+        "botAuthorized": "Konto bota zostało autoryzowane.",
+        "denied": "Odmówiono autoryzacji, bot nie został dodany.",
+        "failed": "Połączenie z Twitch nie powiodło się. Spróbuj ponownie.",
+        "wrongAccount": "Zaloguj się na Twitch na oczekiwane konto i spróbuj ponownie.",
+        "subscribeFailed": "Twój kanał został zapisany, ale bot nie mógł dołączyć do czatu. Połącz go ponownie za chwilę.",
+        "unavailable": "Bot Twitch nie jest jeszcze dostępny."
+      },
+      "status": {
+        "active": "Aktywny",
+        "paused": "Wstrzymany",
+        "notListening": "Brak połączenia z czatem",
+        "revoked": "Dostęp cofnięty na Twitch",
+        "modHint": "Wskazówka: nadaj botowi rolę moderatora kanału, aby limity czatu go nie spowalniały.",
+        "reconnect": "Połącz ponownie",
+        "remove": "Usuń bota",
+        "removeTitle": "Usunąć bota?",
+        "removeDescription": "Bot opuści Twój czat. Twoje ustawienia i własne komendy zostaną usunięte.",
+        "removed": "Bot został usunięty.",
+        "pending": "Oczekiwanie na potwierdzenie z Twitcha"
+      },
+      "settings": {
+        "title": "Ustawienia",
+        "enabled": "Bot odpowiada na czacie",
+        "game": "Gra",
+        "team": "Drużyna",
+        "teamHint": "Zostaw puste, aby użyć drużyny, do której należy twój kanał Twitch, lub drużyny gracza powiązanego z twoim kontem.",
+        "teamPlaceholder": "Automatyczne wykrywanie",
+        "teamSearch": "Szukaj drużyny",
+        "teamNoResults": "Nie znaleziono drużyny.",
+        "prefix": "Prefiks",
+        "prefixHint": "Do 3 znaków przed nazwą komendy, bez spacji. Nie może zaczynać się od / ani od kropki.",
+        "cooldown": "Czas odnowienia (sekundy)",
+        "cooldownHint": "Minimalny czas między dwiema odpowiedziami na tę samą komendę, od 0 do 300.",
+        "language": "Język bota",
+        "timezone": "Strefa czasowa",
+        "teamClear": "Usuń drużynę",
+        "detected": "Wykryta drużyna: {team}",
+        "notDetected": "Nie znaleziono drużyny na podstawie twoich kont. Wybierz ją z listy.",
+        "teamUnavailable": "Drużyna niedostępna"
+      },
+      "command": {
+        "title": "Komendy",
+        "dialogDescription": "Pozostaw tekst pusty, aby zachować domyślny.",
+        "team": {
+          "title": "Skład drużyny"
+        },
+        "match": {
+          "title": "Mecze na żywo i nadchodzące"
+        },
+        "results": {
+          "title": "Ostatnie wyniki"
+        },
+        "enabled": "Komenda włączona",
+        "disabled": "Wyłączona",
+        "name": "Nazwa komendy",
+        "count": "Liczba meczów",
+        "includeStaff": "Uwzględnij staff",
+        "preview": "Podgląd",
+        "text": {
+          "message": "Wiadomość",
+          "item": "Każdy wpis",
+          "liveItem": "Mecz na żywo",
+          "empty": "Gdy nie ma nic do pokazania"
+        }
+      },
+      "custom": {
+        "title": "Własne komendy",
+        "add": "Dodaj komendę",
+        "addTitle": "Nowa komenda",
+        "editTitle": "Edytuj komendę",
+        "response": "Odpowiedź",
+        "empty": "Nie ma jeszcze własnych komend.",
+        "deleteTitle": "Usunąć tę komendę?",
+        "deleteDescription": "Bot przestanie na nią odpowiadać.",
+        "deleted": "Komenda usunięta."
+      },
+      "error": {
+        "validation": "Sprawdź zaznaczone pola.",
+        "notFound": "Ten element już nie istnieje. Odśwież stronę.",
+        "rateLimited": "Zbyt wiele żądań. Poczekaj chwilę.",
+        "limit": "Kanał może mieć maksymalnie {max} własnych komend.",
+        "unavailable": "Nie udało się usunąć bota z Twitcha. Spróbuj ponownie za chwilę.",
+        "network": "Żądanie nie powiodło się. Spróbuj ponownie."
+      },
+      "fieldError": {
+        "required": "To pole jest wymagane.",
+        "tooLong": "Ten tekst jest zbyt długi.",
+        "invalid": "Nieprawidłowa wartość.",
+        "taken": "Inna komenda używa już tej nazwy.",
+        "range": "Wartość poza zakresem.",
+        "unknownVariable": "Nieznana zmienna: {variable}"
+      },
+      "variables": {
+        "insert": "Wstaw zmienną",
+        "hint": "Kliknij zmienną, aby wstawić ją do tekstu w miejscu kursora.",
+        "general": "Ogólne",
+        "nextmatch": "Następne mecze",
+        "lastmatch": "Ostatnie mecze",
+        "name": {
+          "user": "Widz",
+          "channel": "Kanał",
+          "team": "Drużyna",
+          "list": "Lista wpisów",
+          "player": "Gracz",
+          "role": "Rola",
+          "opponent": "Przeciwnik",
+          "opponenttag": "Tag przeciwnika",
+          "date": "Data",
+          "event": "Wydarzenie",
+          "stage": "Etap",
+          "format": "Format",
+          "score": "Wynik",
+          "result": "Rezultat",
+          "shortresult": "Krótki rezultat"
+        },
+        "tooLong": "Tekst jest zbyt długi, aby wstawić tę zmienną."
+      }
     }
   },
   "globalSearch": {
@@ -7887,13 +8435,32 @@
     "filterAllCategories": "Wszystkie kategorie",
     "filterAllYears": "Wszystkie lata",
     "sortLabel": "Sortuj według",
-    "sortDate": "Data",
     "sortName": "Nazwa",
     "live": "Na żywo",
     "noResults": "Żaden turniej nie pasuje do tych filtrów.",
     "previous": "Poprzednia",
     "next": "Następna",
-    "pageOf": "Strona {page} z {total}"
+    "pageOf": "Strona {page} z {total}",
+    "filterStatusLabel": "Status",
+    "filterAllStatuses": "Wszystkie statusy",
+    "statusLive": "Na żywo",
+    "statusUpcoming": "Nadchodzący",
+    "statusFinished": "Zakończony",
+    "filterCategorySearch": "Szukaj kategorii",
+    "filterCategoryNoResult": "Nie znaleziono kategorii",
+    "sortOption": {
+      "newest": "Najnowsze najpierw",
+      "oldest": "Najstarsze najpierw",
+      "nameAsc": "Nazwa od A do Z",
+      "nameDesc": "Nazwa od Z do A"
+    },
+    "resetFilters": "Resetuj filtry",
+    "removeFilter": "Usuń filtr {name}",
+    "sectionLive": "Na żywo",
+    "sectionUpcoming": "Nadchodzące",
+    "sectionFinished": "Zakończone",
+    "seeAllUpcoming": "Zobacz wszystkie nadchodzące",
+    "teamsCount": "{count, plural, one {# drużyna} few {# drużyny} many {# drużyn} other {# drużyny}}"
   },
   "newsPage": {
     "title": "Aktualności",
@@ -7933,13 +8500,21 @@
     "filterDateFrom": "Data początkowa",
     "filterDateTo": "Data końcowa",
     "sortLabel": "Sortuj według",
-    "sortDate": "Data",
-    "sortTournament": "Turniej",
     "noResults": "Żaden mecz nie pasuje do tych filtrów.",
     "fallbackNotice": "Żaden mecz nie pasuje do tych filtrów, zamiast tego pokazujemy najnowsze mecze.",
     "previous": "Poprzednia",
     "next": "Następna",
-    "pageOf": "Strona {page} z {total}"
+    "pageOf": "Strona {page} z {total}",
+    "filterCategorySearch": "Szukaj kategorii",
+    "filterCategoryNoResult": "Nie znaleziono kategorii",
+    "resetFilters": "Resetuj filtry",
+    "removeFilter": "Usuń filtr {name}",
+    "sortOption": {
+      "newest": "Najnowsze najpierw",
+      "oldest": "Najstarsze najpierw",
+      "tournamentAsc": "Turniej od A do Z",
+      "tournamentDesc": "Turniej od Z do A"
+    }
   },
   "helpAddTournament": {
     "title": "Dodaj turniej",
@@ -8012,7 +8587,8 @@
         "2": "Oni/ich"
       },
       "reason": "Dlaczego proponujesz tę zmianę?",
-      "liquipediaSourced": "Pobrano z Liquipedii"
+      "liquipediaSourced": "Pobrano z Liquipedii",
+      "birthDate": "Data urodzenia"
     },
     "addTag": "Dodaj",
     "countryPlaceholder": "Szukaj kraju…",
@@ -8176,12 +8752,30 @@
       "userLinkOtherPerson": "Twoje konto jest już powiązane z innym graczem. Jeśli oba profile to ta sama osoba, poproś zespół o ich połączenie.",
       "sourceTooLong": "Ten link jest za długi (maksymalnie 500 znaków).",
       "invalidSource": "Ta opcja nie jest tutaj dostępna.",
-      "leftSourceRequiresLeft": "Źródło odejścia wymaga oznaczenia członka jako odchodzącego."
+      "leftSourceRequiresLeft": "Źródło odejścia wymaga oznaczenia członka jako odchodzącego.",
+      "birthDateFuture": "Data urodzenia nie może być z przyszłości.",
+      "birthDateTooOld": "Data urodzenia nie może być wcześniejsza niż 1900 rok.",
+      "invalidDate": "Nieprawidłowa data."
     },
     "discordIdHint": "Identyfikator użytkownika Discord (Tryb dewelopera, prawy klik na profilu, Kopiuj ID użytkownika) lub link z zaproszeniem na serwer.",
     "useLinkedDiscord": "Użyj mojego połączonego konta Discord"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "Zawodniczki",
+      "coaching": "Sztab trenerski",
+      "management": "Zarząd"
+    },
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "Rezerwowa",
+      "stand_in": "Stand in",
+      "coach": "Trener",
+      "assistant coach": "Asyst. trenera",
+      "performance coach": "Perf. coach",
+      "analyst": "Analityk",
+      "manager": "Manager"
+    },
     "tabOverview": "Przegląd",
     "statusLive": "Na żywo",
     "noStages": "Ten turniej nie ma jeszcze skonfigurowanego etapu.",
@@ -8638,7 +9232,13 @@
     "copyError": "Nie udało się skopiować obrazu. Pobierz go zamiast tego.",
     "exporting": "Generowanie",
     "exportError": "Nie udało się wygenerować obrazu. Spróbuj ponownie.",
-    "descriptionGames": "Obraz PNG o szerokości {width} px, gotowy do udostępnienia. Wybierz wszystkie gry lub jedną grę."
+    "descriptionGames": "Obraz PNG o szerokości {width} px, gotowy do udostępnienia. Wybierz wszystkie gry lub jedną grę.",
+    "design": "Wygląd",
+    "designClassic": "Klasyczny",
+    "designBigPicture": "Big picture",
+    "win": "Wygrana",
+    "loss": "Przegrana",
+    "firstKills": "Pierwsze zabójstwa"
   },
   "share": {
     "button": "Udostępnij",
@@ -8652,6 +9252,7 @@
     "calendarCopied": "Link skopiowany"
   },
   "calendar": {
+    "allGames": "Wszystkie gry",
     "monthView": "Miesiąc",
     "weekView": "Tydzień",
     "previousMonth": "Poprzedni miesiąc",
@@ -8698,69 +9299,6 @@
     "points": "Awans przez punkty {label}",
     "pointsUnknown": "Awans przez punkty",
     "iconLabel": "Źródło kwalifikacji"
-  },
-  "veto": {
-    "title": "Weto map",
-    "invalidLinkTitle": "Nieprawidłowy link do weta",
-    "invalidLinkHint": "Ten link jest nieprawidłowy lub weto nie jest włączone w tym turnieju. Poproś organizatorów o nowy link.",
-    "noMatch": "Na razie brak meczu do weta. Ta strona odświeży się sama, gdy Twój następny mecz będzie gotowy.",
-    "you": "Ty",
-    "opponent": "Przeciwnik",
-    "ready": "Gotowi",
-    "bestOf": "BO{count}",
-    "poolError": "Pula map tego meczu nie jest jeszcze kompletna. Poproś organizatorów o jej ustawienie.",
-    "waitingTitle": "Gotowi na weto?",
-    "waitingHint": "Weto rozpoczyna się, gdy obie drużyny są gotowe.",
-    "readyButton": "Jesteśmy gotowi",
-    "cancelReady": "Jeszcze nie gotowi",
-    "chooseFirstTitle": "Kto zaczyna weto?",
-    "chooseFirstHint": "Wybierasz, która drużyna banuje jako pierwsza.",
-    "weStart": "My zaczynamy",
-    "opponentStarts": "{team} zaczyna",
-    "waitingChoice": "{team} wybiera, kto zaczyna weto.",
-    "yourTurn": {
-      "ban": "Twoja kolej: zbanuj mapę",
-      "pick": "Twoja kolej: wybierz mapę",
-      "side": "Twoja kolej: wybierz stronę"
-    },
-    "stepWaiting": {
-      "ban": "Wybierają mapę do zbanowania.",
-      "pick": "Wybierają mapę do gry.",
-      "side": "Wybierają stronę."
-    },
-    "theirTurn": "{team} wykonuje ruch",
-    "attack": "Atak",
-    "defense": "Obrona",
-    "toBeDecided": "Do ustalenia",
-    "stepLabel": {
-      "ban": "Ban",
-      "pick": "Wybór",
-      "side": "Strona",
-      "decider": "Decydująca"
-    },
-    "vetoDone": "Weto zakończone. Powodzenia w grze!",
-    "gameFinishedHint": "Gdy Twoja gra się skończy, naciśnij ten przycisk, aby powiadomić zespół GC Stats. To nie powiadamia organizatora turnieju.",
-    "gameFinishedButton": "Gra zakończona",
-    "staffNotified": "Zespół GC Stats został powiadomiony (nie organizator turnieju).",
-    "previousMatch": "Poprzedni mecz",
-    "nextMatch": "Następny mecz",
-    "error": {
-      "unknown": "Coś poszło nie tak, spróbuj ponownie.",
-      "network": "Problem z połączeniem, spróbuj ponownie.",
-      "notFound": "Ten mecz jest niedostępny.",
-      "notAllowed": "Nie bierzesz udziału w tym meczu.",
-      "wrongPhase": "Ta akcja jest teraz niedostępna.",
-      "notYourTurn": "To nie Twoja kolej.",
-      "wrongStep": "To nie jest oczekiwana akcja.",
-      "mapUnavailable": "Ta mapa jest niedostępna.",
-      "invalidSide": "Nieprawidłowa strona.",
-      "noStep": "Weto już się zakończyło.",
-      "poolInvalid": "Pula map tego meczu nie jest kompletna.",
-      "alreadyNotified": "Zespół został już powiadomiony.",
-      "matchCompleted": "Ten mecz już się zakończył.",
-      "rateLimited": "Zbyt wiele żądań, zwolnij.",
-      "invalidRequest": "Nieprawidłowe żądanie."
-    }
   },
   "game": {
     "switcherLabel": "Gra",
@@ -8879,6 +9417,30 @@
       "map_players": {
         "name": "Tablice wyników",
         "description": "Każdy wiersz gracza z każdej zakończonej mapy: agent, zabójstwa, śmierci, asysty, ACS, ADR, KAST, first kille, clutche i multikille."
+      },
+      "games": {
+        "name": "Gry",
+        "description": "Wszystkie gry każdej serii: strony, zabójstwa, cele, złoto, czas trwania i zwycięzca."
+      },
+      "game_players": {
+        "name": "Tabele wyników",
+        "description": "Każdy wiersz gracza z każdej zakończonej gry: bohater, rola, zabójstwa, śmierci, asysty, CS, złoto, obrażenia i wizja."
+      },
+      "roster_entries": {
+        "name": "Składy",
+        "description": "Wszystkie wpisy składów: gracz, drużyna, rola, data rozpoczęcia i zakończenia."
+      },
+      "organizations": {
+        "name": "Organizacje",
+        "description": "Wszystkie organizacje z działalnością, krajem, organizowanymi turniejami, opisem i mediami społecznościowymi."
+      },
+      "point_types": {
+        "name": "Typy punktów",
+        "description": "Wszystkie typy punktów rankingowych z okresem i liczbą turniejów."
+      },
+      "points": {
+        "name": "Punkty",
+        "description": "Każdy wiersz rankingów punktowych: miejsca, wygrane mecze i ręczne korekty każdej drużyny."
       }
     },
     "usage": {
@@ -8938,7 +9500,13 @@
       "players": "Nick, imię, drużyna...",
       "matches": "Turniej, faza, drużyna...",
       "maps": "Turniej, mapa, drużyna...",
-      "map_players": "Gracz, drużyna, agent, mapa..."
+      "map_players": "Gracz, drużyna, agent, mapa...",
+      "games": "Turniej, drużyna...",
+      "game_players": "Gracz, drużyna, bohater...",
+      "roster_entries": "Gracz, drużyna, rola...",
+      "organizations": "Nazwa, działalność...",
+      "point_types": "Nazwa...",
+      "points": "Typ punktów, drużyna, turniej..."
     },
     "clearSearch": "Wyczyść wyszukiwanie",
     "filters": {
@@ -9053,7 +9621,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "Gra nr",
+      "duration_seconds": "Czas (s)",
+      "blue_team_id": "ID niebieskiej drużyny",
+      "blue_team_name": "Niebieska drużyna",
+      "blue_kills": "Zabójstwa niebieskich",
+      "blue_towers": "Wieże niebieskich",
+      "blue_dragons": "Smoki niebieskich",
+      "blue_barons": "Barony niebieskich",
+      "blue_gold": "Złoto niebieskich",
+      "red_team_id": "ID czerwonej drużyny",
+      "red_team_name": "Czerwona drużyna",
+      "red_kills": "Zabójstwa czerwonych",
+      "red_towers": "Wieże czerwonych",
+      "red_dragons": "Smoki czerwonych",
+      "red_barons": "Barony czerwonych",
+      "red_gold": "Złoto czerwonych",
+      "game_id": "ID gry",
+      "champion": "Bohater",
+      "role": "Rola",
+      "cs": "CS",
+      "gold": "Złoto",
+      "damage": "Obrażenia",
+      "vision": "Wizja",
+      "gold_diff_15": "Różnica złota w 15",
+      "xp_diff_15": "Różnica XP w 15",
+      "cs_diff_15": "Różnica CS w 15",
+      "lanes": "Linie",
+      "has_left": "Odszedł",
+      "inactive_since": "Nieaktywny od",
+      "tags": "Działalność",
+      "tournaments_count": "Turnieje",
+      "point_type_id": "ID typu punktów",
+      "point_type_name": "Typ punktów",
+      "kind": "Rodzaj",
+      "placement": "Miejsce",
+      "wins": "Wygrane",
+      "reason": "Powód",
+      "awarded_at": "Przyznano",
+      "points": "Punkty"
     }
   },
   "pointsPage": {
@@ -9070,5 +9677,603 @@
     "title": "Zasoby",
     "subtitle": "Przydatne linki sceny Game Changers w {game}: serwery Discord, regulaminy i więcej.",
     "empty": "Brak zasobów."
+  },
+  "placement": {
+    "first": "Pierwsze miejsce",
+    "second": "Drugie miejsce",
+    "third": "Trzecie miejsce",
+    "single": "{rank}. miejsce",
+    "range": "{from}.-{to}. miejsce"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "Kreator zapytań",
+    "builderSubtitle": "Twórz własne tabele i wykresy na podstawie danych z meczów Game Changers.",
+    "access": {
+      "login": "Zaloguj się",
+      "signedOut": {
+        "title": "Zaloguj się, aby kontynuować",
+        "text": "Ta część Data Explorer wymaga konta."
+      },
+      "notEnabled": {
+        "title": "Tylko na zaproszenie",
+        "text": "Data Explorer jest dostępny dla zaproszonych kont i organizacji oraz dla partnerów API."
+      },
+      "sanctioned": {
+        "title": "Dostęp zawieszony",
+        "text": "Aktywna sankcja na Twoim koncie uniemożliwia uruchamianie zapytań."
+      },
+      "closed": {
+        "title": "Zamknięty",
+        "text": "Data Explorer jest na razie zamknięty."
+      }
+    },
+    "views": {
+      "player_stats": "Statystyki zawodniczek",
+      "map_results": "Wyniki map",
+      "match_results": "Wyniki meczów",
+      "team_rounds": "Rundy drużyn",
+      "player_rounds": "Rundy zawodniczek",
+      "kills": "Zabójstwa",
+      "damage": "Obrażenia",
+      "vetos": "Veta map",
+      "rosters": "Składy",
+      "points": "Punkty rankingowe"
+    },
+    "form": {
+      "view": "Dane",
+      "measures": "Miary",
+      "dimensions": "Grupuj według",
+      "granularity": "Dokładność daty",
+      "filters": "Filtry",
+      "scopeHelp": "Filtruj według zawodniczki, drużyny lub turnieju (równa się) albo według zakresu dat nie dłuższego niż rok.",
+      "addFilter": "Dodaj filtr",
+      "removeFilter": "Usuń ten filtr",
+      "value": "Wartość",
+      "chooseValue": "Wybierz wartość",
+      "from": "Od",
+      "to": "Do",
+      "sortBy": "Sortuj według",
+      "sortDefault": "Pierwsza miara",
+      "descending": "Malejąco",
+      "ascending": "Rosnąco",
+      "limit": "Limit wierszy",
+      "run": "Uruchom zapytanie",
+      "running": "Uruchamianie...",
+      "searchField": "Szukaj pola",
+      "addSort": "Dodaj sortowanie",
+      "removeSort": "Usuń to sortowanie"
+    },
+    "pickers": {
+      "player": "Wybierz zawodniczkę",
+      "team": "Wybierz drużynę",
+      "tournament": "Wybierz turniej",
+      "search": "Szukaj...",
+      "noResults": "Brak wyników"
+    },
+    "operators": {
+      "equals": "równa się",
+      "notEquals": "nie równa się",
+      "contains": "zawiera",
+      "notContains": "nie zawiera",
+      "gt": "większe niż",
+      "gte": "co najmniej",
+      "lt": "mniejsze niż",
+      "lte": "co najwyżej",
+      "set": "ma wartość",
+      "notSet": "jest puste",
+      "inDateRange": "pomiędzy"
+    },
+    "granularity": {
+      "day": "Dzień",
+      "week": "Tydzień",
+      "month": "Miesiąc",
+      "year": "Rok"
+    },
+    "boolean": {
+      "true": "Tak",
+      "false": "Nie"
+    },
+    "results": {
+      "loading": "Uruchamianie zapytania...",
+      "empty": "Żadne dane nie pasują do tego zapytania.",
+      "rowCount": "{count, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}",
+      "truncated": "Pokazano pierwsze wiersze ({count}). Zwiększ limit wierszy lub dodaj filtry, aby zobaczyć resztę.",
+      "chartTitle": "{measure} (pierwsze wiersze: {count})"
+    },
+    "errors": {
+      "keyExhausted": "Na Twoim kluczu skończyły się środki lub osiągnięto budżet. Doładuj go u dostawcy albo wybierz inny klucz.",
+      "orgKeyExhausted": "Na kluczu organizacji skończyły się środki lub osiągnięto budżet. Powiadom właściciela albo wybierz inny klucz.",
+      "platformBudget": "Pytania w pakiecie są niedostępne: osiągnięto miesięczny budżet GC Stats. Wybierz jeden ze swoich kluczy.",
+      "signedOut": "Twoja sesja wygasła. Zaloguj się ponownie.",
+      "notEnabled": "Data Explorer nie jest dostępny dla Twojego konta.",
+      "sanctioned": "Aktywna sankcja na Twoim koncie uniemożliwia uruchamianie zapytań.",
+      "rateLimited": "Zbyt wiele zapytań. Odczekaj kilka minut przed ponowną próbą.",
+      "unavailable": "Data Explorer jest chwilowo niedostępny.",
+      "failed": "Nie udało się uruchomić tego zapytania.",
+      "reference": "Numer referencyjny: {id}",
+      "fields": {
+        "required": "Wybierz co najmniej jedną miarę lub jedno grupowanie.",
+        "invalid": "Ta wartość jest nieprawidłowa.",
+        "unknownMember": "To pole nie jest dostępne dla tych danych.",
+        "tooMany": "Wybrano zbyt wiele wartości.",
+        "operator": "Ten warunek nie ma zastosowania do tego pola.",
+        "valueRequired": "Wpisz wartość.",
+        "valueTooLong": "Ta wartość jest zbyt długa.",
+        "number": "Wpisz liczbę.",
+        "date": "Wpisz prawidłową datę.",
+        "dateOrder": "Data początkowa musi być wcześniejsza niż data końcowa.",
+        "limit": "Wpisz liczbę całkowitą od 1 do {max}.",
+        "scope": "Zawęź zapytanie: filtruj według zawodniczki, drużyny lub turnieju (równa się) albo według zakresu dat nie dłuższego niż rok.",
+        "duplicate": "Każde pole można sortować tylko raz."
+      },
+      "quota": "Nie masz już w tym miesiącu pytań w pakiecie. Wybierz jeden ze swoich kluczy lub podłącz nowy.",
+      "busy": "Usługa AI jest zajęta. Spróbuj ponownie za minutę.",
+      "keyRejected": "Twój dostawca odrzucił Twój klucz.",
+      "model": "Nie udało się przetworzyć pytania. Spróbuj ponownie.",
+      "unanswerable": "Na to pytanie nie można odpowiedzieć na podstawie dostępnych danych. Sformułuj je inaczej lub użyj kreatora zapytań.",
+      "unknownName": "Brak dopasowań dla “{name}”. Sprawdź pisownię.",
+      "question": {
+        "required": "Wpisz pytanie.",
+        "tooLong": "Użyj maksymalnie {max} znaków."
+      },
+      "orgKeyRejected": "Dostawca organizacji odrzucił jej klucz. Poproś właściciela o sprawdzenie.",
+      "orgQuota": "Ta organizacja nie ma już dla ciebie pytań w ten sposób. Wybierz inny klucz lub konto.",
+      "payer": "Nie możesz już korzystać z tego konta. Odśwież stronę.",
+      "keyUnavailable": "Nie możesz już używać tego klucza. Wybierz inny.",
+      "closed": "Data Explorer jest na razie zamknięty.",
+      "concurrent": "Masz już uruchomione zapytanie. Poczekaj, aż się zakończy.",
+      "durationLimited": "Twoje zapytania wykorzystały cały czas wykonania na tę godzinę. Spróbuj ponownie później albo zawęź zapytania.",
+      "overloaded": "Zbyt wiele zapytań czeka, gdy strona jest mocno obciążona. Spróbuj ponownie za minutę."
+    },
+    "members": {
+      "tournament_id": "Turniej",
+      "team_id": "Drużyna",
+      "player_id": "Zawodniczka",
+      "opponent_id": "Przeciwnik",
+      "tournament_name": "Nazwa turnieju",
+      "tournament_region": "Region",
+      "tournament_category": "Kategoria",
+      "stage_name": "Faza",
+      "played_at": "Data",
+      "patch": "Patch",
+      "map_name": "Mapa",
+      "player_handle": "Nick zawodniczki",
+      "player_country_code": "Kraj",
+      "team_name": "Nazwa drużyny",
+      "opponent_name": "Nazwa przeciwnika",
+      "agent_name": "Agent",
+      "is_forfeit": "Walkower",
+      "best_of": "Best of",
+      "maps_played": "Rozegrane mapy",
+      "maps_won": "Wygrane mapy",
+      "map_win_rate": "Procent wygranych map (%)",
+      "matches_played": "Rozegrane mecze",
+      "matches_won": "Wygrane mecze",
+      "match_win_rate": "Procent wygranych meczów (%)",
+      "rounds_played": "Rozegrane rundy",
+      "total_kills": "Łączna liczba zabójstw",
+      "avg_kills": "Zabójstwa na mapę",
+      "max_kills": "Maks. zabójstw",
+      "total_deaths": "Łączna liczba śmierci",
+      "avg_deaths": "Śmierci na mapę",
+      "total_assists": "Łączna liczba asyst",
+      "avg_assists": "Asysty na mapę",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "Maks. ACS",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "Headshoty (%)",
+      "rating": "Rating",
+      "total_first_kills": "Łączna liczba pierwszych zabójstw",
+      "avg_first_kills": "Pierwsze zabójstwa na mapę",
+      "total_first_deaths": "Łączna liczba pierwszych śmierci",
+      "avg_first_deaths": "Pierwsze śmierci na mapę",
+      "total_trade_kills": "Trade kille",
+      "total_traded_deaths": "Strade'owane śmierci",
+      "total_clutches_won": "Wygrane clutche",
+      "total_clutches_played": "Rozegrane clutche",
+      "clutch_win_rate": "Procent wygranych clutchy (%)",
+      "total_multikills_2k": "Rundy z 2K",
+      "total_multikills_3k": "Rundy z 3K",
+      "total_multikills_4k": "Rundy z 4K",
+      "total_aces": "Ace'y",
+      "total_maps_won": "Łącznie wygrane mapy",
+      "total_maps_lost": "Łącznie przegrane mapy",
+      "total_rounds_won": "Wygrane rundy",
+      "total_rounds_lost": "Przegrane rundy",
+      "attack_round_win_rate": "Procent wygranych rund w ataku (%)",
+      "defense_round_win_rate": "Procent wygranych rund w obronie (%)",
+      "rounds": "Rundy",
+      "rounds_won": "Wygrane rundy",
+      "round_win_rate": "Procent wygranych rund",
+      "total_damage": "Łączne obrażenia",
+      "avg_damage": "Średnie obrażenia",
+      "total_headshots": "Trafienia w głowę",
+      "total_bodyshots": "Trafienia w tułów",
+      "total_legshots": "Trafienia w nogi",
+      "headshot_rate": "Procent headshotów",
+      "map_number": "Numer mapy",
+      "victim_agent": "Agent ofiary",
+      "damage": "Obrażenia",
+      "headshots": "Headshoty w rundzie",
+      "bodyshots": "Trafienia w tułów w rundzie",
+      "legshots": "Trafienia w nogi w rundzie",
+      "round_number": "Numer rundy",
+      "side": "Strona",
+      "round_won": "Runda wygrana",
+      "is_pistol": "Runda pistoletowa",
+      "buy_type": "Typ zakupu",
+      "opponent_buy_type": "Zakup przeciwnika",
+      "opening_kill_rate": "Procent otwierających zabójstw",
+      "trade_kill_rate": "Procent zabójstw z wymiany",
+      "traded_rate": "Procent zabójstw z odpowiedzią",
+      "avg_time_seconds": "Średni czas zabójstwa (s)",
+      "avg_distance_meters": "Średni dystans (m)",
+      "max_distance_meters": "Największy dystans (m)",
+      "killer_country_code": "Kraj zabójczyni",
+      "killer_agent": "Agent zabójczyni",
+      "victim_country_code": "Kraj ofiary",
+      "weapon": "Broń",
+      "damage_type": "Typ obrażeń",
+      "is_secondary_fire": "Tryb alternatywny",
+      "assist_count": "Asysty przy zabójstwie",
+      "time_seconds": "Czas w rundzie (s)",
+      "kill_order": "Kolejność zabójstwa w rundzie",
+      "killer_kill_number": "Które zabójstwo zabójczyni",
+      "is_opening": "Otwierające zabójstwo",
+      "is_trade": "Zabójstwo z wymiany",
+      "is_traded": "Z odpowiedzią",
+      "is_after_plant": "Po podłożeniu",
+      "is_teamkill": "Zabójstwo sojusznika",
+      "killer_team_alive": "Żywe w drużynie zabójczyni",
+      "victim_team_alive": "Żywe w drużynie ofiary",
+      "distance_meters": "Dystans (m)",
+      "killer_loadout_weapon": "Kupiona broń zabójczyni",
+      "victim_loadout_weapon": "Kupiona broń ofiary",
+      "killer_loadout_value": "Wartość ekwipunku zabójczyni",
+      "victim_loadout_value": "Wartość ekwipunku ofiary",
+      "win_type": "Sposób zakończenia rundy",
+      "is_overtime": "Dogrywka",
+      "plant_site": "Miejsce podłożenia",
+      "score_before": "Wynik przed rundą",
+      "opponent_score_before": "Wynik przeciwnika przed",
+      "score_difference_before": "Różnica punktów przed",
+      "kills_per_round": "Zabójstwa na rundę",
+      "damage_per_round": "Obrażenia na rundę",
+      "survival_rate": "Procent przeżycia",
+      "kast_rate": "KAST na rundę",
+      "total_plants": "Podłożenia",
+      "total_defuses": "Rozbrojenia",
+      "total_multikill_rounds": "Rundy z multikillem",
+      "total_operator_kills": "Zabójstwa z Operatora",
+      "avg_loadout_value": "Średnia wartość ekwipunku",
+      "avg_money_spent": "Średnio wydane kredyty",
+      "is_planted": "Spike podłożony",
+      "previous_round_won": "Poprzednia runda wygrana",
+      "got_first_blood": "Drużyna zdobyła pierwszą krew",
+      "max_man_advantage": "Największa przewaga liczebna",
+      "max_man_disadvantage": "Największe osłabienie",
+      "armor": "Pancerz",
+      "loadout_value": "Wartość ekwipunku",
+      "money_spent": "Wydane kredyty",
+      "money_remaining": "Pozostałe kredyty",
+      "combat_score": "Punkty bojowe",
+      "kills": "Zabójstwa w rundzie",
+      "deaths": "Śmierci w rundzie",
+      "assists": "Asysty w rundzie",
+      "damage_received": "Otrzymane obrażenia",
+      "is_first_kill": "Zdobyła pierwsze zabójstwo",
+      "is_first_death": "Zginęła pierwsza",
+      "trade_kills": "Wymiany w rundzie",
+      "was_traded": "Śmierć pomszczona",
+      "survived": "Przeżyła",
+      "has_kast": "Runda KAST",
+      "planted": "Podłożyła spike",
+      "defused": "Rozbroiła spike",
+      "clutch_opponents": "Przeciwniczki w clutchu (1vN)",
+      "clutch_won": "Clutch wygrany",
+      "first_kill_time_seconds": "Czas pierwszego zabójstwa (s)",
+      "first_kill_weapon": "Broń pierwszego zabójstwa",
+      "death_time_seconds": "Czas śmierci (s)",
+      "death_weapon": "Zabita bronią",
+      "melee_kills": "Zabójstwa nożem",
+      "ability_kills": "Zabójstwa umiejętnością",
+      "ultimate_kills": "Zabójstwa ultimate",
+      "total_fall_deaths": "Śmierci od upadku",
+      "total_ability1_kills": "Zabójstwa umiejętnością 1",
+      "total_ability2_kills": "Zabójstwa umiejętnością 2",
+      "total_grenade_kills": "Zabójstwa granatem",
+      "total_ultimate_kills": "Łącznie zabójstwa ultimate",
+      "plant_rate": "Procent podłożeń",
+      "first_blood_rate": "Procent pierwszej krwi",
+      "avg_plant_time_seconds": "Średni czas podłożenia (s)",
+      "avg_first_blood_time_seconds": "Średni czas pierwszej krwi (s)",
+      "plant_time_seconds": "Czas podłożenia (s)",
+      "opponent_loadout_value": "Wartość ekwipunku przeciwnika",
+      "operators": "Posiadane Operatory",
+      "opponent_operators": "Operatory przeciwnika",
+      "first_blood_weapon": "Broń pierwszej krwi",
+      "first_blood_time_seconds": "Czas pierwszej krwi (s)",
+      "total_vetos": "Kroki veto",
+      "total_picks": "Wybory",
+      "total_bans": "Bany",
+      "veto_type": "Typ veto",
+      "veto_order": "Kolejność veto",
+      "picked_side": "Wybrana strona",
+      "side_picked_by": "Stronę wybrała",
+      "victim_id": "Ofiara",
+      "victim_handle": "Ofiara",
+      "killer_id": "Zabójczyni",
+      "killer_handle": "Zabójczyni",
+      "first_blood_player_id": "Pierwsza krew od",
+      "first_blood_player_handle": "Pierwsza krew od",
+      "first_death_player_id": "Pierwsza śmierć",
+      "first_death_player_handle": "Pierwsza śmierć",
+      "planter_id": "Podkładająca",
+      "planter_handle": "Podkładająca",
+      "defuser_id": "Rozbrajająca",
+      "defuser_handle": "Rozbrajająca",
+      "clutcher_id": "Zawodniczka w clutchu",
+      "clutcher_handle": "Zawodniczka w clutchu",
+      "killer_team_id": "Drużyna zabójczyni",
+      "killer_team_name": "Drużyna zabójczyni",
+      "victim_team_id": "Drużyna ofiary",
+      "victim_team_name": "Drużyna ofiary",
+      "operator_kills": "Zabójstwa z Operator",
+      "outlaw_kills": "Zabójstwa z Outlaw",
+      "marshal_kills": "Zabójstwa z Marshal",
+      "vandal_kills": "Zabójstwa z Vandal",
+      "phantom_kills": "Zabójstwa z Phantom",
+      "guardian_kills": "Zabójstwa z Guardian",
+      "bulldog_kills": "Zabójstwa z Bulldog",
+      "spectre_kills": "Zabójstwa z Spectre",
+      "stinger_kills": "Zabójstwa z Stinger",
+      "judge_kills": "Zabójstwa z Judge",
+      "bucky_kills": "Zabójstwa z Bucky",
+      "odin_kills": "Zabójstwa z Odin",
+      "ares_kills": "Zabójstwa z Ares",
+      "sheriff_kills": "Zabójstwa z Sheriff",
+      "ghost_kills": "Zabójstwa z Ghost",
+      "frenzy_kills": "Zabójstwa z Frenzy",
+      "classic_kills": "Zabójstwa z Classic",
+      "bandit_kills": "Zabójstwa z Bandit",
+      "warden_kills": "Zabójstwa z Warden",
+      "shorty_kills": "Zabójstwa z Shorty",
+      "total_clutches_1v1_won": "Wygrane clutche 1v1",
+      "total_clutches_1v1_played": "Rozegrane clutche 1v1",
+      "total_clutches_1v2_won": "Wygrane clutche 1v2",
+      "total_clutches_1v2_played": "Rozegrane clutche 1v2",
+      "total_clutches_1v3_won": "Wygrane clutche 1v3",
+      "total_clutches_1v3_played": "Rozegrane clutche 1v3",
+      "total_clutches_1v4_won": "Wygrane clutche 1v4",
+      "total_clutches_1v4_played": "Rozegrane clutche 1v4",
+      "total_clutches_1v5_won": "Wygrane clutche 1v5",
+      "total_clutches_1v5_played": "Rozegrane clutche 1v5",
+      "role": "Rola",
+      "joined_at": "Data dołączenia",
+      "left_at": "Data odejścia",
+      "is_current": "Obecny członek",
+      "is_inactive": "Nieaktywny",
+      "days_in_team": "Dni w drużynie",
+      "total_players": "Osoby",
+      "total_stints": "Okresy gry",
+      "avg_days_in_team": "Średnia liczba dni w drużynie",
+      "max_days_in_team": "Najdłuższy czas w drużynie (dni)",
+      "ranking_name": "Ranking",
+      "point_source": "Źródło punktów",
+      "ranking_category": "Kategoria korekty",
+      "adjustment_reason": "Powód korekty",
+      "placement": "Miejsce",
+      "awarded_at": "Data przyznania",
+      "total_points": "Punkty",
+      "total_placement_points": "Punkty za miejsca",
+      "total_match_points": "Punkty za wygrane mecze",
+      "total_adjustment_points": "Punkty z korekt",
+      "best_placement": "Najlepsze miejsce"
+    },
+    "askTitle": "Zadaj pytanie",
+    "askSubtitle": "Zapytaj o statystyki Game Changers własnymi słowami i otrzymaj tabelę oraz wykres.",
+    "ask": {
+      "budgetSpent": "Osiągnięto miesięczny budżet GC Stats",
+      "label": "Twoje pytanie",
+      "placeholder": "10 najlepszych zawodniczek pod względem ACS w EMEA w 2026 roku",
+      "submit": "Zapytaj",
+      "submitting": "Odczytywanie pytania...",
+      "examplesTitle": "Przykłady",
+      "example1": "10 najlepszych zawodniczek pod względem ACS w EMEA w tym roku",
+      "example2": "Procent wygranych każdej drużyny na Ascent w tym roku",
+      "example3": "Najczęściej wybierani agenci w ostatnich 90 dniach",
+      "understoodAs": "Zrozumiano jako",
+      "manageKeys": "Zarządzaj moimi kluczami",
+      "remaining": "Pozostałe pytania w tym miesiącu: {remaining} z {share}",
+      "orgRemaining": "{name}: pozostałe pytania w pakiecie dla Ciebie: {remaining}",
+      "payer": "Rozlicz na",
+      "personal": "Osobiste",
+      "key": "Używany klucz",
+      "included": "Pytania w pakiecie",
+      "orgKeyStatus": "Rozliczane z klucza organizacji",
+      "orgKeyRemaining": "Pozostało ci {remaining} pytań na tym kluczu",
+      "ownKeyStatus": "Rozliczane z twojego klucza"
+    },
+    "keys": {
+      "status": {
+        "rejected": "Klucz odrzucony przez dostawcę",
+        "exhausted": "Brak środków lub osiągnięty budżet"
+      },
+      "addEmail": "Dodaj adres mailowy",
+      "title": "Klucze Data Explorer",
+      "subtitle": "Podłącz własny klucz AI, aby nadal zadawać pytania po wykorzystaniu miesięcznej puli.",
+      "help": "Twój klucz jest sprawdzany u dostawcy, przechowywany w formie zaszyfrowanej i nigdy więcej nie jest wyświetlany. Dostawca nalicza Ci opłaty za pytania, na które odpowiada.",
+      "platformUsage": "Pytania z puli wykorzystane w tym miesiącu",
+      "personalUsage": "Pytania z Twoim kluczem w tym miesiącu",
+      "keyLabel": "Klucz API",
+      "newKeyLabel": "Nowy klucz API",
+      "link": "Podłącz klucz",
+      "replace": "Zastąp klucz",
+      "use": "Ustaw jako domyślny",
+      "inUse": "Domyślny",
+      "remove": "Usuń",
+      "removeTitle": "Usunąć Twój klucz {provider}?",
+      "replaceTitle": "Zastąp swój klucz {provider}",
+      "removeText": "Pytania nie będą już mogły z niego korzystać.",
+      "cancel": "Anuluj",
+      "errors": {
+        "email": "Dodaj adres mailowy do konta, aby połączyć klucz. Służy do pilnych alertów dotyczących klucza, na przykład o wycieku.",
+        "signedOut": "Twoja sesja wygasła. Zaloguj się ponownie.",
+        "notEnabled": "Data Explorer nie jest dostępny dla Twojego konta.",
+        "sanctioned": "Aktywna sankcja na Twoim koncie to uniemożliwia.",
+        "rateLimited": "Zbyt wiele prób. Odczekaj przed ponowną próbą.",
+        "failed": "Nie udało się zapisać klucza.",
+        "provider": "Nieznany dostawca.",
+        "required": "Wpisz swój klucz API.",
+        "format": "To nie wygląda na klucz API.",
+        "rejected": "Dostawca odrzucił ten klucz.",
+        "noProduct": "To konto nie ma produktu Infomaniak AI Tools.",
+        "unreachable": "Nie udało się połączyć z dostawcą. Spróbuj ponownie później.",
+        "notFound": "Ten klucz już nie istnieje.",
+        "closed": "Data Explorer jest na razie zamknięty.",
+        "urlRequired": "Podaj bazowy adres URL.",
+        "urlTooLong": "Ten adres URL jest za długi.",
+        "urlInvalid": "Podaj poprawny adres URL bez parametrów.",
+        "urlNotHttps": "Adres URL musi zaczynać się od https://.",
+        "urlCredentials": "Adres URL nie może zawierać nazwy użytkownika ani hasła.",
+        "urlPrivate": "Ten adres nie jest publiczny.",
+        "modelRequired": "Podaj nazwę modelu.",
+        "modelFormat": "Nazwa modelu nie może zawierać spacji ani liter ze znakami diakrytycznymi.",
+        "modelRefused": "Wywołanie testowe nie powiodło się. Sprawdź adres URL, nazwę modelu i obsługę wywołań narzędzi."
+      },
+      "orgRemaining": "{name}, pozostałe pytania",
+      "done": {
+        "save": "Klucz zapisany.",
+        "activate": "Klucz jest teraz używany.",
+        "remove": "Klucz usunięty."
+      },
+      "customName": "Własny (zgodny z OpenAI)",
+      "urlLabel": "Bazowy adres URL",
+      "urlHelp": "Adres przed /chat/completions. Musi być publiczny i używać HTTPS: serwer na Twoim komputerze jest nieosiągalny. Zapisanie wysyła krótkie wywołanie testowe, za które płacisz dostawcy.",
+      "modelLabel": "Model",
+      "loadModels": "Wczytaj modele",
+      "pickModel": "Wybierz model",
+      "searchModel": "Szukaj modelu",
+      "typeModel": "Wpisz nazwę modelu",
+      "backToList": "Wróć do listy",
+      "noModels": "Nie znaleziono modelu."
+    },
+    "docs": {
+      "title": "Jak to działa",
+      "intro": "Data Explorer odpowiada na pytania o statystyki Game Changers za pomocą tabeli i wykresu.",
+      "askTitle": "Zadawanie pytania",
+      "askText": "Napisz pytanie własnymi słowami, w dowolnym języku, maksymalnie {max} znaków. Podaj zawodniczki, drużyny, mapy, regiony lub okres, które Cię interesują. Jeśli ich nie podasz, użyte zostanie ostatnie 90 dni.",
+      "askCheck": "Nad każdym wynikiem pole „Zrozumiano jako” pokazuje użyte dane i filtry. Sprawdź je, zanim zaufasz liczbom, i przeformułuj pytanie, jeśli nie o to Ci chodziło. Kreator zapytań daje Ci pełną kontrolę bez AI.",
+      "dataTitle": "Dostępne dane",
+      "views": {
+        "player_stats": "Indywidualne wyniki na każdej mapie: zabójstwa, śmierci, asysty, ACS, ADR, KAST, procent trafień w głowę, rating, pierwsze zabójstwa, clutche, multikille i agenci.",
+        "map_results": "Wyniki drużyn na mapach: wygrane mapy, procent wygranych i rundy, w ataku i w obronie.",
+        "match_results": "Wyniki meczów drużyn: wygrane mecze, procent wygranych oraz wygrane i przegrane mapy.",
+        "team_rounds": "Co drużyna zrobiła w każdej rundzie: strona, zakup, wynik, podłożenie, pierwsza krew, przewaga, clutch i sposób zakończenia.",
+        "player_rounds": "Co każda zawodniczka zrobiła w rundzie: zabójstwa wg broni, pierwsze zabójstwo, przeżycie, obrażenia, ekwipunek, clutche, podłożenia i rozbrojenia oraz wynik rundy.",
+        "kills": "Każde zabójstwo: kto kogo, jaką bronią, kiedy, z jakiej odległości, ilu było żywych i czy runda została wygrana.",
+        "damage": "Obrażenia między dwiema zawodniczkami w każdej rundzie, z trafieniami w głowę, tułów i nogi.",
+        "vetos": "Wybory, bany i mapy decydujące, wybrana strona oraz czy drużyna wygrała potem mapę i mecz.",
+        "rosters": "Zawodniczki i sztab każdej drużyny: rola, daty dołączenia i odejścia, obecni lub byli członkowie oraz czas w drużynie.",
+        "points": "Punkty rankingowe drużyn: miejsca, wygrane mecze i ręczne korekty."
+      },
+      "dataScope": "Liczone są tylko zakończone mapy i mecze z opublikowanych turniejów, które są nadal aktywne.",
+      "limitsTitle": "Limity",
+      "limitScope": "Zapytanie wymaga wskazania zawodniczki, drużyny lub turnieju albo okresu nie dłuższego niż {days} dni.",
+      "limitRows": "Wynik zawiera maksymalnie {max} wierszy.",
+      "limitRate": "Jedno zapytanie naraz, a liczba zapytań i łączny czas wykonania na godzinę zależą od Twojego konta. Gdy strona jest obciążona, zapytania czekają.",
+      "limitQuota": "Pytania opłacane przez GC Stats są liczone miesięcznie, a ich liczba zależy od Twojego konta. Kreator zapytań nie jest wliczany.",
+      "keysTitle": "Korzystanie z własnego klucza",
+      "keysText": "Przy każdym pytaniu wybierz pytania z pakietu lub podłączony klucz. Dostawca rozlicza się bezpośrednio z tobą.",
+      "keysWarning": "Klucz API daje dostęp do Twojego konta u dostawcy. Utwórz klucz tylko dla GC Stats, ustaw limit wydatków, nigdy nie udostępniaj go nigdzie indziej i usuń go w razie wątpliwości.",
+      "providers": {
+        "infomaniak": "W Infomaniak Manager otwórz swój produkt AI Tools, utwórz token API z zakresem AI i wklej go w ustawieniach.",
+        "anthropic": "W Anthropic Console otwórz klucze API, utwórz klucz i wklej go w ustawieniach.",
+        "openai": "Na platformie OpenAI otwórz klucze API, utwórz klucz i wklej go w ustawieniach.",
+        "custom": "Podaj bazowy adres URL usługi zgodnej z API OpenAI, swój klucz i model obsługujący wywołania narzędzi."
+      },
+      "helpTitle": "Potrzebujesz pomocy?",
+      "helpText": "Zgłoś nam błędną odpowiedź lub błąd na naszym Discordzie, podając numer referencyjny widoczny pod komunikatem."
+    }
+  },
+  "apiDocs": {
+    "title": "Dokumentacja API",
+    "subtitle": "Przeglądaj wszystkie endpointy i testuj je w przeglądarce z własnym kluczem API.",
+    "back": "Dokumentacja dla programistów",
+    "getKey": "Uzyskaj klucz",
+    "apiKey": "Klucz API",
+    "search": "Szukaj",
+    "searchPlaceholder": "Ścieżka lub opis...",
+    "showDeprecated": "Pokaż przestarzałe",
+    "noResults": "Brak pasujących endpointów.",
+    "deprecated": "Przestarzały",
+    "replacedBy": "Przestarzały, użyj {path}.",
+    "send": "Wyślij",
+    "copyCurl": "Kopiuj cURL",
+    "copied": "Skopiowano",
+    "copyFailed": "Nie udało się skopiować.",
+    "networkError": "Błąd sieci, sprawdź połączenie.",
+    "apiKeyRequired": "Wpisz klucz API, aby wysłać żądanie.",
+    "required": "Ten parametr jest wymagany.",
+    "responseShape": "Struktura odpowiedzi",
+    "statusCodes": "Kody statusu"
+  },
+  "rosterAnnouncement": {
+    "join": "Ogłoszenie o dołączeniu",
+    "left": "Ogłoszenie o odejściu"
+  },
+  "twitchBot": {
+    "title": "Bot Twitch",
+    "intro": "Pozwól swojemu czatowi pytać GC Stats o Twoją drużynę: jej skład, najbliższe mecze i ostatnie wyniki.",
+    "signIn": "Zaloguj się przez Twitch",
+    "addBot": "Dodaj bota",
+    "linkTwitch": "Połącz moje konto Twitch",
+    "features": {
+      "title": "Komendy",
+      "team": {
+        "title": "!team",
+        "body": "Aktualna drużyna i jej członkowie."
+      },
+      "match": {
+        "title": "!match",
+        "body": "Mecz na żywo lub najbliższe mecze."
+      },
+      "results": {
+        "title": "!results",
+        "body": "Ostatnie mecze i ich wyniki."
+      },
+      "custom": {
+        "title": "Twoje komendy",
+        "body": "Zmieniaj prefiks, nazwy i teksty oraz twórz własne komendy."
+      }
+    },
+    "chat": {
+      "noTeam": "{channel} nie ma obecnie drużyny.",
+      "result": {
+        "win": "W",
+        "loss": "P",
+        "draw": "R"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team} nie ma jeszcze składu."
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "NA ŻYWO: {team} {score} {opponent} ({event})",
+        "empty": "Brak zaplanowanych meczów dla {team}."
+      },
+      "results": {
+        "message": "Ostatnie mecze {team}: {list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "Brak jeszcze wyników dla {team}."
+      }
+    }
   }
 }

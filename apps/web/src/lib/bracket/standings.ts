@@ -204,8 +204,11 @@ export async function computeContainerStandings(
   const withMapRecord = (ranked: (RankedStandingsEntry & { position: number })[]): GroupStandingsEntry[] =>
     ranked.map((r) => ({ ...r, ...(records.totals.get(Number(r.id)) ?? emptyMapRecord()) }));
 
+  const { tiebreakerReset } = config;
   const calculator =
-    config.type === "swiss" ? createSwissStandings({ tiebreakers: config.tiebreakers }) : createRoundRobinStandings({ tiebreakers: config.tiebreakers });
+    config.type === "swiss"
+      ? createSwissStandings({ tiebreakers: config.tiebreakers, tiebreakerReset })
+      : createRoundRobinStandings({ tiebreakers: config.tiebreakers, tiebreakerReset });
   const ranked = calculator.recompute(dtos);
   // Points, when enabled, come before the match record and the tiebreakers.
   if (points) ranked.sort((a, b) => (b.points ?? 0) - (a.points ?? 0));

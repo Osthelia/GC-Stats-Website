@@ -11,8 +11,11 @@ import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
 import { GAME_INFO } from "@gc-stats/db/game";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
+import { AdminTableCard } from "@/components/admin/admin-table-card";
 import { CountryFlag } from "@/components/admin/country-flag";
 import { listPlayerDuplicates, type DuplicateSide } from "@/lib/admin-player-duplicates";
 import { requireAdminPermission } from "@/lib/rbac";
@@ -56,18 +59,17 @@ export default async function AdminPlayerDuplicatesPage({ params }: { params: Pr
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <Link href="/admin/players" className="text-sm text-muted-foreground hover:text-foreground">
-          {t("backToList")}
-        </Link>
-        <h1 className="mt-1 text-2xl font-semibold">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("description", { game: GAME_INFO[game].name })}</p>
-      </div>
+      <PageHeader
+        variant="plain"
+        back={<AdminBackLink href="/admin/players" label={t("backToList")} />}
+        title={t("title")}
+        subtitle={t("description", { game: GAME_INFO[game].name })}
+      />
 
-      <div className="overflow-x-auto rounded-md border">
+      <AdminTableCard>
         <Table>
           <TableHeader>
-            <TableRow>
+            <TableRow className="bg-muted/40 hover:bg-muted/40">
               <TableHead>{t("columnSource", { game: GAME_INFO[game].shortName })}</TableHead>
               <TableHead>{t("columnTarget")}</TableHead>
               <TableHead className="text-right" />
@@ -75,8 +77,8 @@ export default async function AdminPlayerDuplicatesPage({ params }: { params: Pr
           </TableHeader>
           <TableBody>
             {pairs.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={3} className="py-8 text-center text-sm text-muted-foreground">
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={3} className="h-24 text-center text-muted-foreground">
                   {t("empty")}
                 </TableCell>
               </TableRow>
@@ -90,15 +92,15 @@ export default async function AdminPlayerDuplicatesPage({ params }: { params: Pr
                   <PersonCell person={target} />
                 </TableCell>
                 <TableCell className="text-right">
-                  <Button variant="outline" size="sm" render={<Link href={`/admin/players/${source.id}/merge?target=${target.id}`} />}>
-                    {t("merge")}
+                  <Button variant="outline" size="sm" asChild>
+                    <Link href={`/admin/players/${source.id}/merge?target=${target.id}`}>{t("merge")}</Link>
                   </Button>
                 </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
-      </div>
+      </AdminTableCard>
     </div>
   );
 }

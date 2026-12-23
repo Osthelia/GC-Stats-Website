@@ -13,11 +13,12 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Check, Copy, Plug } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
 import { ActiveStatusBadge } from "@/components/admin/active-status-badge";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminTableCard } from "@/components/admin/admin-table-card";
 import { OAuthClientDialog } from "@/components/admin/oauth-client-dialog";
 import { RevealClientSecretDialog } from "@/components/admin/reveal-client-secret-dialog";
 import { regenerateOAuthClientSecret, toggleOAuthClientActive, deleteOAuthClient } from "@/actions/admin-oauth-clients";
@@ -50,9 +51,9 @@ function ClientIdCell({ clientId, label }: { clientId: string; label: string }) 
   return (
     <div className="flex items-center gap-1.5">
       <span title={clientId}>{short}</span>
-      <button type="button" onClick={handleCopy} aria-label={label} title={label} className="flex-none text-muted-foreground hover:text-foreground">
+      <Button variant="ghost" size="icon-sm" onClick={handleCopy} aria-label={label} title={label} className="flex-none text-muted-foreground">
         {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -108,15 +109,12 @@ export function OAuthClientsPanel({ clients, canManage }: { clients: AdminOAuthC
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">{t("heading")}</h2>
-        {canManage && <Button onClick={() => setCreating(true)}>{t("createButton")}</Button>}
-      </div>
+      <h2 className="text-sm font-semibold">{t("heading")}</h2>
 
-      <div className="overflow-x-auto rounded-md border">
+      <AdminTableCard actions={canManage && <Button onClick={() => setCreating(true)}>{t("createButton")}</Button>}>
         <Table>
           <TableHeader>
-            <TableRow>
+            <TableRow className="bg-muted/40 hover:bg-muted/40">
               <TableHead>{t("columnName")}</TableHead>
               <TableHead>{t("columnClientId")}</TableHead>
               <TableHead>{t("columnType")}</TableHead>
@@ -188,7 +186,7 @@ export function OAuthClientsPanel({ clients, canManage }: { clients: AdminOAuthC
             ))}
           </TableBody>
         </Table>
-      </div>
+      </AdminTableCard>
 
       <OAuthClientDialog client={editing} open={editing !== null} onOpenChange={(open) => !open && setEditing(null)} />
       <OAuthClientDialog
@@ -202,7 +200,7 @@ export function OAuthClientsPanel({ clients, canManage }: { clients: AdminOAuthC
       />
       <RevealClientSecretDialog reveal={reveal} onClose={() => setReveal(null)} />
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={regenerating !== null}
         onOpenChange={(open) => !open && setRegenerating(null)}
         title={t("regenerateConfirmTitle")}
@@ -210,11 +208,10 @@ export function OAuthClientsPanel({ clients, canManage }: { clients: AdminOAuthC
         confirmLabel={t("regenerateButton")}
         cancelLabel={t("cancel")}
         onConfirm={handleRegenerate}
-        isPending={isPending}
-        destructive={false}
+        pending={isPending}
       />
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={deleting !== null}
         onOpenChange={(open) => !open && setDeleting(null)}
         title={t("deleteConfirmTitle")}
@@ -222,7 +219,8 @@ export function OAuthClientsPanel({ clients, canManage }: { clients: AdminOAuthC
         confirmLabel={t("deleteButton")}
         cancelLabel={t("cancel")}
         onConfirm={handleDelete}
-        isPending={isPending}
+        pending={isPending}
+        destructive
       />
     </div>
   );

@@ -11,14 +11,15 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { PlusIcon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
 import { type GameSlug } from "@gc-stats/db/game";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { GameChips } from "@/components/admin/game-chips";
 import { useGame } from "@/lib/use-game";
-import { FormField } from "@/components/admin/form-field";
 import { UserPicker } from "@/components/admin/user-picker";
 import { createOrganization, type CreateOrganizationFieldErrors } from "@/actions/admin-organizations";
 
@@ -62,48 +63,39 @@ export function CreateOrganizationDialog() {
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>{t("create.button")}</Button>
-      <Dialog
+      <Button onClick={() => setOpen(true)}>
+        <PlusIcon />
+        {t("create.button")}
+      </Button>
+      <AdminFormDialog
         open={open}
         onOpenChange={(next) => {
           setOpen(next);
           if (!next) reset();
         }}
+        title={t("create.title")}
+        description={t("create.description")}
+        submitLabel={t("create.submit")}
+        cancelLabel={t("create.cancel")}
+        onSubmit={handleSubmit}
+        pending={isPending}
       >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("create.title")}</DialogTitle>
-            <DialogDescription>{t("create.description")}</DialogDescription>
-          </DialogHeader>
-
-          <div className="flex flex-col gap-4 py-2">
-            <FormField label={t("edit.fieldName")} htmlFor="create-organization-name" required error={err("name")}>
-              <Input id="create-organization-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!fieldErrors.name} />
-            </FormField>
-            <FormField label={t("edit.fieldGames")} htmlFor="create-organization-games" required error={err("games")}>
-              <GameChips id="create-organization-games" value={games} onChange={setGames} invalid={!!fieldErrors.games} />
-            </FormField>
-            <FormField label={t("create.fieldOwner")} htmlFor="create-organization-owner" error={err("owner")}>
-              <UserPicker
-                value={owner}
-                onChange={setOwner}
-                placeholder={t("create.ownerDefault")}
-                searchPlaceholder={t("create.ownerSearch")}
-                noResultsLabel={t("create.ownerNoResults")}
-              />
-            </FormField>
-          </div>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
-              {t("create.cancel")}
-            </Button>
-            <Button onClick={handleSubmit} disabled={isPending}>
-              {t("create.submit")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        <AdminField label={t("edit.fieldName")} htmlFor="create-organization-name" required error={err("name")}>
+          <Input id="create-organization-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!fieldErrors.name} />
+        </AdminField>
+        <AdminField label={t("edit.fieldGames")} htmlFor="create-organization-games" required error={err("games")}>
+          <GameChips id="create-organization-games" value={games} onChange={setGames} invalid={!!fieldErrors.games} />
+        </AdminField>
+        <AdminField label={t("create.fieldOwner")} htmlFor="create-organization-owner" error={err("owner")}>
+          <UserPicker
+            value={owner}
+            onChange={setOwner}
+            placeholder={t("create.ownerDefault")}
+            searchPlaceholder={t("create.ownerSearch")}
+            noResultsLabel={t("create.ownerNoResults")}
+          />
+        </AdminField>
+      </AdminFormDialog>
     </>
   );
 }

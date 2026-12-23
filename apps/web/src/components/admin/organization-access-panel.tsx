@@ -12,21 +12,21 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { ORGANIZATION_PERMISSION_GROUPS } from "@gc-stats/db";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { updateOrganizationMaxPermissions } from "@/actions/admin-organizations";
 
-/** "organization.news.publish" -> "organization_news_publish", to key into admin.organizations.edit.accessPermissionNames (i18n keys can't contain dots — they're read as nesting). Mirrors RolePermissionsForm::permissionKey. */
+/** "organization.news.publish" -> "organization_news_publish", to key into admin.organizations.edit.accessPermissionNames (i18n keys can't contain dots, they're read as nesting). Mirrors RolePermissionsForm::permissionKey. */
 function permissionKey(name: string): string {
   return name.replace(/[^a-zA-Z0-9]/g, "_");
 }
 
 /**
- * The "access" side of the 2-level org edit (content vs. access): the
- * ceiling of `ORGANIZATION_PERMISSIONS` this organization's own future
- * role system (a /dashboard not built yet, see SUIVI.MD) could ever grant
- * its members — mirrors V1's Publisher max_permissions editor.
+ * The "access" side of the 2 level org edit (content vs. access): the ceiling of
+ * `ORGANIZATION_PERMISSIONS` this organization own role system could ever grant its members.
+ * Mirrors V1's Publisher max_permissions editor.
  */
 export function OrganizationAccessPanel({
   organizationId,
@@ -57,20 +57,28 @@ export function OrganizationAccessPanel({
         toast.error(t(`accessError.${result.error}`));
         return;
       }
-      toast.success(t("saveSuccess"));
+      toast.success(t("accessSaveSuccess"));
     });
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("sectionAccess")}</CardTitle>
-        <CardDescription>{t("accessHint")}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-5">
+    <AdminSectionCard
+      title={t("sectionAccess")}
+      description={t("accessHint")}
+      contentClassName="flex flex-col gap-5"
+      actions={
+        canManage && (
+          <Button onClick={handleSave} disabled={isPending}>
+            {isPending && <Spinner />}
+            {t("save")}
+          </Button>
+        )
+      }
+    >
+      <div className="grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2 xl:grid-cols-3">
         {ORGANIZATION_PERMISSION_GROUPS.map((group) => (
           <div key={group.key} className="flex flex-col gap-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t(`accessPermissionGroups.${group.key}`)}</h3>
+            <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t(`accessPermissionGroups.${group.key}`)}</h3>
             <div className="flex flex-col gap-1.5">
               {group.permissions.map((name) => (
                 <label key={name} className="flex items-center gap-2.5 text-sm">
@@ -81,15 +89,7 @@ export function OrganizationAccessPanel({
             </div>
           </div>
         ))}
-
-        {canManage && (
-          <div>
-            <Button size="sm" onClick={handleSave} disabled={isPending}>
-              {t("save")}
-            </Button>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+      </div>
+    </AdminSectionCard>
   );
 }

@@ -7,19 +7,9 @@
  */
 
 import type { ReactNode } from "react";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 
-const STYLES = {
-  active: "bg-emerald-400/10 text-emerald-300 border-emerald-400/20",
-  inactive: "bg-muted text-muted-foreground border-border",
-} as const;
-
-/** Shared colored active/inactive badge, same palette as the moderation status badges. */
+/** Shared active/inactive badge. */
 export function ActiveStatusBadge({ active, activeLabel, inactiveLabel }: { active: boolean; activeLabel: ReactNode; inactiveLabel: ReactNode }) {
-  return (
-    <Badge variant="outline" className={cn(active ? STYLES.active : STYLES.inactive)}>
-      {active ? activeLabel : inactiveLabel}
-    </Badge>
-  );
+  return <Badge variant={active ? "success" : "secondary"}>{active ? activeLabel : inactiveLabel}</Badge>;
 }

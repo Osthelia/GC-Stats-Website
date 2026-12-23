@@ -14,8 +14,9 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { DownloadIcon, Loader2Icon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { DownloadIcon } from "lucide-react";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
 import { importLiquipediaData, type LiquipediaImportResult } from "@/actions/liquipedia-import";
 import { useGame } from "@/lib/use-game";
 
@@ -41,10 +42,10 @@ export function LiquipediaImportBar({ tournamentId }: { tournamentId: number }) 
   const nothing = result && result.created === 0 && result.upToDate === 0 && result.alreadyPending === 0 && result.noPage.length === 0;
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border p-3">
+    <div className="flex flex-col gap-2 rounded-2xl border border-border/60 bg-card p-4 shadow-soft">
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={handleImport} disabled={isPending}>
-          {isPending ? <Loader2Icon className="animate-spin" /> : <DownloadIcon />}
+          {isPending ? <Spinner /> : <DownloadIcon />}
           {isPending ? t("loading") : t("button")}
         </Button>
         <p className="text-sm text-muted-foreground">{t("hint")}</p>
@@ -55,7 +56,7 @@ export function LiquipediaImportBar({ tournamentId }: { tournamentId: number }) 
           {result.created > 0 && <li>{t("created", { count: result.created })}</li>}
           {result.upToDate > 0 && <li>{t("upToDate", { count: result.upToDate })}</li>}
           {result.alreadyPending > 0 && <li>{t("alreadyPending", { count: result.alreadyPending })}</li>}
-          {result.noPage.length > 0 && <li className="text-amber-500">{t("noPage", { names: result.noPage.join(", ") })}</li>}
+          {result.noPage.length > 0 && <li className="text-warning">{t("noPage", { names: result.noPage.join(", ") })}</li>}
         </ul>
       )}
     </div>

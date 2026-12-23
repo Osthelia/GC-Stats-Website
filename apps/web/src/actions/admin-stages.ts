@@ -11,7 +11,8 @@
 
 "use server";
 
-import { and, eq } from "drizzle-orm";
+import { MAX_NUMBER } from "@/lib/admin-validation";
+import { and, eq, inArray } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
@@ -52,7 +53,7 @@ function validateStage(input: StageInput): StageFieldErrors {
   const name = input.name.trim();
   if (!name) fieldErrors.name = "required";
   else if (name.length > 255) fieldErrors.name = "tooLong";
-  if (!Number.isInteger(input.sequenceOrder) || input.sequenceOrder < 1) fieldErrors.sequenceOrder = "invalid";
+  if (!Number.isInteger(input.sequenceOrder) || input.sequenceOrder < 1 || input.sequenceOrder > MAX_NUMBER) fieldErrors.sequenceOrder = "invalid";
   if (!isStageStatus(input.status)) fieldErrors.status = "invalid";
 
   if (input.startDate !== null && !DATE_RE.test(input.startDate)) fieldErrors.startDate = "invalid";
@@ -145,9 +146,13 @@ export async function toggleStageActive(game: GameSlug, id: number): Promise<Tog
 
 export type DeleteStageResult = { ok: true } | { ok: false; error: "notFound" | "hasPlayedMatches" };
 
-export async function deleteStage(game: GameSlug, id: number, tournamentId: number): Promise<DeleteStageResult> {
-  const { stages } = gameTables(game);
+/** Without `force`, refuses when a match of the stage is live or completed. With it, the stage goes with every
+ *  match, map and stat row underneath. */
+export async function deleteStage(game: GameSlug, id: number, tournamentId: number, force: boolean): Promise<DeleteStageResult> {
+  const { stages, stageContainers, matches } = gameTables(game);
   await requireTournamentsActor(game);
+
+  if (typeof force !== "boolean") return { ok: false, error: "notFound" };
 
   const [existing] = await db
     .select({ id: stages.id })
@@ -156,12 +161,16 @@ export async function deleteStage(game: GameSlug, id: number, tournamentId: numb
     .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
 
-  try {
-    await db.delete(stages).where(eq(stages.id, id));
-  } catch (err) {
-    const code = (err as { cause?: { code?: string } }).cause?.code;
-    if (code === "23503") return { ok: false, error: "hasPlayedMatches" };
-    throw err;
+  if (!force) {
+    const [played] = await db
+      .select({ id: matches.id })
+      .from(matches)
+      .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
+      .where(and(eq(stageContainers.stageId, id), inArray(matches.status, ["live", "completed"])))
+      .limit(1);
+    if (played) return { ok: false, error: "hasPlayedMatches" };
   }
+
+  await db.delete(stages).where(eq(stages.id, id));
   return { ok: true };
 }

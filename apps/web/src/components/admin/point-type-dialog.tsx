@@ -12,15 +12,16 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { AdminField } from "@/components/admin/admin-field";
 import { EntityLogoPanel } from "@/components/admin/entity-logo-panel";
 import { createPointType, updatePointType, type PointTypeFieldErrors } from "@/actions/admin-point-types";
 import type { AdminPointTypeRow } from "@/lib/admin-point-types";
 import type { AdminLogoEntry } from "@/lib/admin-logos";
 import { useGame } from "@/lib/use-game";
+import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
 
 type FormState = { name: string; startDate: string; endDate: string };
 
@@ -77,30 +78,24 @@ export function PointTypeDialog({
 
   return (
     <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
+      <DialogContent className={pointType ? "max-h-[90vh] overflow-y-auto sm:max-w-2xl" : undefined}>
         <DialogHeader>
           <DialogTitle>{pointType ? t("editTitle") : t("createTitle")}</DialogTitle>
           <DialogDescription>{pointType ? t("editDescription") : t("createDescription")}</DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-4 py-2">
-          <FormField label={t("fieldName")} htmlFor="pt-name" required error={err("name")} hint={t("fieldNameHint")}>
+          <AdminField label={t("fieldName")} htmlFor="pt-name" required error={err("name")} hint={t("fieldNameHint")}>
             <Input id="pt-name" value={form.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!fieldErrors.name} />
-          </FormField>
+          </AdminField>
 
           <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("fieldStartDate")} htmlFor="pt-start-date" required error={err("startDate")}>
-              <Input
-                id="pt-start-date"
-                type="date"
-                value={form.startDate}
-                onChange={(e) => set("startDate", e.target.value)}
-                aria-invalid={!!fieldErrors.startDate}
-              />
-            </FormField>
-            <FormField label={t("fieldEndDate")} htmlFor="pt-end-date" required error={err("endDate")}>
-              <Input id="pt-end-date" type="date" value={form.endDate} onChange={(e) => set("endDate", e.target.value)} aria-invalid={!!fieldErrors.endDate} />
-            </FormField>
+            <AdminField label={t("fieldStartDate")} htmlFor="pt-start-date" required error={err("startDate")}>
+              <DateInput id="pt-start-date" value={form.startDate} onChange={(v) => set("startDate", v)} aria-invalid={!!fieldErrors.startDate} />
+            </AdminField>
+            <AdminField label={t("fieldEndDate")} htmlFor="pt-end-date" required error={err("endDate")}>
+              <DateInput id="pt-end-date" value={form.endDate} onChange={(v) => set("endDate", v)} aria-invalid={!!fieldErrors.endDate} />
+            </AdminField>
           </div>
 
           {pointType && (

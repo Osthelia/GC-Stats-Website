@@ -34,8 +34,6 @@ export const PERMISSIONS = {
   playersEdit: "players.edit",
   playersDelete: "players.delete",
   playersMerge: "players.merge",
-  financeView: "finance.view",
-  financeManage: "finance.manage",
   aboutView: "about.view",
   aboutManage: "about.manage",
   resourcesView: "resources.view",
@@ -46,8 +44,6 @@ export const PERMISSIONS = {
   emotesManage: "emotes.manage",
   pointTypesView: "point-types.view",
   pointTypesManage: "point-types.manage",
-  newsLanguagesView: "news-languages.view",
-  newsLanguagesManage: "news-languages.manage",
   organizationsView: "organizations.view",
   organizationsEdit: "organizations.edit",
   organizationsManageAccess: "organizations.manage-access",
@@ -65,6 +61,8 @@ export const PERMISSIONS = {
   rosterWatchManage: "roster-watch.manage",
   teamRequestsView: "team-requests.view",
   teamRequestsManage: "team-requests.manage",
+  coverageView: "coverage.view",
+  coverageManage: "coverage.manage",
   forumView: "forum.view",
   forumManage: "forum.manage",
   sanctionsView: "sanctions.view",
@@ -86,13 +84,11 @@ export const PERMISSION_GROUPS: { key: string; permissions: PermissionName[] }[]
     key: "players",
     permissions: [PERMISSIONS.playersView, PERMISSIONS.playersCreate, PERMISSIONS.playersEdit, PERMISSIONS.playersDelete, PERMISSIONS.playersMerge],
   },
-  { key: "finance", permissions: [PERMISSIONS.financeView, PERMISSIONS.financeManage] },
   { key: "about", permissions: [PERMISSIONS.aboutView, PERMISSIONS.aboutManage] },
   { key: "resources", permissions: [PERMISSIONS.resourcesView, PERMISSIONS.resourcesManage] },
   { key: "apiKeys", permissions: [PERMISSIONS.apiKeysView, PERMISSIONS.apiKeysManage] },
   { key: "emotes", permissions: [PERMISSIONS.emotesView, PERMISSIONS.emotesManage] },
   { key: "pointTypes", permissions: [PERMISSIONS.pointTypesView, PERMISSIONS.pointTypesManage] },
-  { key: "newsLanguages", permissions: [PERMISSIONS.newsLanguagesView, PERMISSIONS.newsLanguagesManage] },
   {
     key: "organizations",
     permissions: [
@@ -109,6 +105,7 @@ export const PERMISSION_GROUPS: { key: string; permissions: PermissionName[] }[]
   { key: "moderation", permissions: [PERMISSIONS.moderationView, PERMISSIONS.moderationManage] },
   { key: "rosterWatch", permissions: [PERMISSIONS.rosterWatchView, PERMISSIONS.rosterWatchManage] },
   { key: "teamRequests", permissions: [PERMISSIONS.teamRequestsView, PERMISSIONS.teamRequestsManage] },
+  { key: "coverage", permissions: [PERMISSIONS.coverageView, PERMISSIONS.coverageManage] },
   { key: "forum", permissions: [PERMISSIONS.forumView, PERMISSIONS.forumManage] },
   { key: "sanctions", permissions: [PERMISSIONS.sanctionsView, PERMISSIONS.sanctionsManage] },
   { key: "activityLog", permissions: [PERMISSIONS.activityLogView] },
@@ -116,14 +113,15 @@ export const PERMISSION_GROUPS: { key: string; permissions: PermissionName[] }[]
   { key: "settings", permissions: [PERMISSIONS.settingsView, PERMISSIONS.settingsManage] },
 ];
 
-export const ALL_PERMISSIONS: PermissionName[] = PERMISSION_GROUPS.flatMap((g) => g.permissions);
+/** Same list as GAMES in game.ts. Not imported: the migration image only has this file. */
+export const PERMISSION_GAMES = ["valorant", "lol"] as const;
 
 /**
- * Permissions over content that exists once per game (teams, players, tournaments, change
- * requests, point types, resources). A role assigned to a single game grants only these, for that game;
- * every other permission needs the role to be assigned for all games.
+ * Permissions over things that exist once per game. A role never holds the base
+ * name: it holds one permission per game (`teams.create.valorant`, `teams.create.lol`).
  */
 export const GAME_PERMISSIONS: readonly PermissionName[] = [
+  PERMISSIONS.adminAccess,
   PERMISSIONS.teamsView,
   PERMISSIONS.teamsCreate,
   PERMISSIONS.teamsEdit,
@@ -143,3 +141,12 @@ export const GAME_PERMISSIONS: readonly PermissionName[] = [
   PERMISSIONS.resourcesView,
   PERMISSIONS.resourcesManage,
 ];
+
+export function gamePermission(name: PermissionName, game: (typeof PERMISSION_GAMES)[number]): string {
+  return `${name}.${game}`;
+}
+
+/** Every name a role can hold. */
+export const ALL_PERMISSIONS: string[] = PERMISSION_GROUPS.flatMap((group) => group.permissions).flatMap((name) =>
+  GAME_PERMISSIONS.includes(name) ? PERMISSION_GAMES.map((game) => gamePermission(name, game)) : [name],
+);

@@ -15,12 +15,28 @@ import { GAMES, type GameSlug } from "@gc-stats/db/game";
 const END = String.raw`(?=[/?#]|$)`;
 
 // Public pages that exist once per game, under /{game}/...
-export const PUBLIC_GAME_SEGMENTS = ["team", "player", "tournaments", "match", "news", "organization", "points", "search", "widget", "resources"] as const;
+export const PUBLIC_GAME_SEGMENTS = [
+  "team",
+  "player",
+  "tournaments",
+  "match",
+  "news",
+  "organization",
+  "points",
+  "search",
+  "widget",
+  "resources",
+  "opendata",
+] as const;
 
 const PUBLIC_RE = new RegExp(String.raw`^/(${PUBLIC_GAME_SEGMENTS.join("|")})${END}`);
+// The forum home and its general threads are per game, its rules and thread pages (global ids) are not.
+const FORUM_RE = new RegExp(String.raw`^/forum(?=/general${END}|[?#]|$)`);
 const USER_NEWS_RE = new RegExp(String.raw`^/user/([^/?#]+)/news${END}`);
 // Admin content sections, under /admin/{game}/...
-const ADMIN_RE = new RegExp(String.raw`^/admin/(teams|players|tournaments|organizations|change-requests|point-types|resources)${END}`);
+const ADMIN_RE = new RegExp(
+  String.raw`^/admin/(teams|players|tournaments|organizations|change-requests|point-types|resources|roster-watch|team-requests|coverage)${END}`,
+);
 // The admin dashboard itself, /admin/{game} (its pagination and tab links keep their query).
 const ADMIN_DASHBOARD_RE = /^\/admin(?=[?#]|$)/;
 // Dashboard sections that depend on the game, under /dashboard/{organizationId}/{game}/...
@@ -31,7 +47,7 @@ const DASHBOARD_AUTHOR_RE = new RegExp(String.raw`^/dashboard/(author|authors/\d
 
 /** Path of `href` for `game`, unchanged when it is not a per-game page or already carries a game. */
 export function withGame(href: string, game: GameSlug): string {
-  if (PUBLIC_RE.test(href)) return `/${game}${href}`;
+  if (PUBLIC_RE.test(href) || FORUM_RE.test(href)) return `/${game}${href}`;
   if (USER_NEWS_RE.test(href)) return href.replace(/^\/user\//, `/${game}/user/`);
   if (ADMIN_RE.test(href)) return href.replace(/^\/admin\//, `/admin/${game}/`);
   if (ADMIN_DASHBOARD_RE.test(href)) return href.replace(/^\/admin/, `/admin/${game}`);
@@ -43,7 +59,7 @@ export function withGame(href: string, game: GameSlug): string {
 }
 
 // Game-less paths naming one existing entity by id or slug.
-const PUBLIC_ENTITY_RE = new RegExp(String.raw`^/(?:(?:team|player|match|organization|tournaments|news|points)/[^/?#]|widget${END})`);
+const PUBLIC_ENTITY_RE = new RegExp(String.raw`^/(?:(?:team|player|match|organization|tournaments|news|points|opendata)/[^/?#]|widget${END})`);
 const ADMIN_ENTITY_RE = /^\/(?:admin\/[a-z-]+|dashboard\/\d+\/[a-z]+|dashboard\/author|dashboard\/authors\/\d+)\/\d+(?=[/?#]|$)/;
 
 /**

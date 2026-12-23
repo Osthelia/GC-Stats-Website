@@ -13,9 +13,11 @@
 import { eq } from "drizzle-orm";
 import type { getTranslations } from "next-intl/server";
 import { db } from "@gc-stats/db/client";
-import { sanctions, userReports, gameTables } from "@gc-stats/db";
+import { sanctions, userReports, users, forumMessages, gameTables } from "@gc-stats/db";
+import { getCurrentLogoUrls } from "@/lib/admin-logos";
+import { resolveForumThreadLink } from "@/lib/forum-thread-link";
 import { SANCTION_COLORS, type SanctionType } from "@/lib/sanction-constants";
-import type { DiscordContainer, DiscordContainerBlock, DiscordEmbed, DiscordEmbedField } from "@/lib/discord-notifications-client";
+import type { DiscordCollapsibleItem, DiscordContainer, DiscordContainerBlock, DiscordEmbed, DiscordEmbedField } from "@/lib/discord-notifications-client";
 import type { GameSlug } from "@gc-stats/db/game";
 
 type Translator = Awaited<ReturnType<typeof getTranslations>>;
@@ -31,7 +33,26 @@ const CHANGE_REQUEST_STATUS_COLORS: Record<"approved" | "rejected" | "partial", 
   partial: 0xe67e22,
 };
 
-const MAX_CONTAINER_TEXT_LENGTH = 3500;
+/** The notifications service refuses a container holding more than 4000 characters of text. */
+const CONTAINER_TEXT_BUDGET = 3400;
+/** Items of one collapsible block (the service takes 10), and items shown in all (it takes 40 components in a container). */
+const COLLAPSIBLE_MAX_ITEMS = 10;
+const CHANGE_REQUEST_MAX_ITEMS = 25;
+const EXCERPT_LENGTH = 400;
+
+function truncate(text: string, max: number): string {
+  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
+}
+
+/** A Discord timestamp: shown in the reader's own timezone and language. */
+function discordTime(date: Date, style: "F" | "R"): string {
+  return `<t:${Math.floor(date.getTime() / 1000)}:${style}>`;
+}
+
+/** Full date and time, then how long ago or from now: "Monday 21 December 2026 12:00 (in 2 days)". */
+function discordMoment(date: Date): string {
+  return `${discordTime(date, "F")} (${discordTime(date, "R")})`;
+}
 
 /** Every field/object shown in a Discord notification is attributed to GC Stats — never a bare, unbranded message. */
 const ATTRIBUTION = "GC Stats";
@@ -54,9 +75,12 @@ export async function buildSanctionEmbed(t: Translator, sanctionId: number): Pro
   if (!row) return null;
 
   const type = row.type as SanctionType;
-  const fields: DiscordEmbedField[] = [{ name: translate(t, "admin.sanctions.fieldReason"), value: row.reason.slice(0, 1024) }];
+  const fields: DiscordEmbedField[] = [
+    { name: translate(t, "admin.sanctions.fieldReason"), value: row.reason.slice(0, 1024) },
+    { name: translate(t, "notifications.discordIssuedLabel"), value: discordMoment(row.startsAt) },
+  ];
   if (row.endsAt) {
-    fields.push({ name: translate(t, "admin.sanctions.columnEndsAt"), value: row.endsAt.toISOString().slice(0, 10), inline: true });
+    fields.push({ name: translate(t, "admin.sanctions.columnEndsAt"), value: discordMoment(row.endsAt) });
   }
 
   return {
@@ -71,34 +95,106 @@ export async function buildSanctionEmbed(t: Translator, sanctionId: number): Pro
   };
 }
 
-/** Builds the report.resolved embed, reading the report's category/reason/resolution note fresh. */
-export async function buildReportEmbed(t: Translator, reportId: number, status: "resolved" | "dismissed"): Promise<{ embed: DiscordEmbed } | null> {
+/** Builds the report.resolved container, reading the report and what was reported fresh. The reported content sits in a collapsible, closed by default. */
+export async function buildReportContainer(
+  t: Translator,
+  reportId: number,
+  status: "resolved" | "dismissed",
+  link: string,
+  buttonLabel: string,
+  baseUrl: string,
+): Promise<{ container: DiscordContainer } | null> {
   const [row] = await db
-    .select({ category: userReports.category, reason: userReports.reason, resolutionNote: userReports.resolutionNote })
+    .select({
+      category: userReports.category,
+      reason: userReports.reason,
+      resolutionNote: userReports.resolutionNote,
+      reportedMessageId: userReports.reportedMessageId,
+      reportedUserId: userReports.reportedUserId,
+    })
     .from(userReports)
     .where(eq(userReports.id, reportId))
     .limit(1);
   if (!row) return null;
 
-  const fields: DiscordEmbedField[] = [
-    {
-      name: translate(t, "forum.report.categoryLabel"),
-      value: tHas(t, `forum.report.category.${row.category}`) ? translate(t, `forum.report.category.${row.category}`) : row.category,
-      inline: true,
-    },
-    { name: translate(t, "forum.report.reasonLabel"), value: row.reason.slice(0, 1024) },
+  const category = tHas(t, `forum.report.category.${row.category}`) ? translate(t, `forum.report.category.${row.category}`) : row.category;
+  const lines = [
+    `**${translate(t, "forum.report.categoryLabel")}**\n${category}`,
+    `**${translate(t, "forum.report.reasonLabel")}**\n${truncate(row.reason, 500)}`,
   ];
-  if (row.resolutionNote) fields.push({ name: translate(t, "admin.reports.noteLabel"), value: row.resolutionNote.slice(0, 1024) });
+  if (row.resolutionNote) lines.push(`**${translate(t, "admin.reports.noteLabel")}**\n${truncate(row.resolutionNote, 500)}`);
 
-  return {
-    embed: {
-      title: translate(t, "notifications.type.report.resolved.title"),
-      description: translate(t, "notifications.type.report.resolved.body", { status: translate(t, `admin.reports.status.${status}`) }),
-      color: REPORT_STATUS_COLORS[status],
-      authorName: ATTRIBUTION,
-      fields,
-    },
-  };
+  const blocks: DiscordContainerBlock[] = [
+    { kind: "text", content: `**${ATTRIBUTION}**\n${translate(t, "notifications.type.report.resolved.title")}` },
+    { kind: "text", content: translate(t, "notifications.type.report.resolved.body", { status: translate(t, `admin.reports.status.${status}`) }) },
+    { kind: "separator", divider: true },
+    { kind: "text", content: lines.join("\n\n") },
+  ];
+
+  const reported = await reportedItem(t, row.reportedMessageId, row.reportedUserId, baseUrl);
+  if (reported) {
+    blocks.push({ kind: "separator", divider: true }, { kind: "collapsible", items: [reported] });
+  }
+  blocks.push({ kind: "separator", divider: true }, { kind: "buttons", buttons: [{ label: buttonLabel, url: link }] });
+
+  return { container: { accentColor: REPORT_STATUS_COLORS[status], blocks } };
+}
+
+/** What the report was about, as a closed collapsible item. A removed or moderated message is not shown again. */
+async function reportedItem(t: Translator, messageId: number | null, userId: string | null, baseUrl: string): Promise<DiscordCollapsibleItem | null> {
+  const label = translate(t, "notifications.discordReportedLabel");
+  if (messageId !== null) {
+    const [message] = await db
+      .select({
+        threadId: forumMessages.threadId,
+        body: forumMessages.body,
+        hiddenAt: forumMessages.hiddenAt,
+        deletedAt: forumMessages.deletedAt,
+        author: users.username,
+      })
+      .from(forumMessages)
+      .leftJoin(users, eq(users.id, forumMessages.userId))
+      .where(eq(forumMessages.id, messageId))
+      .limit(1);
+    if (!message || message.hiddenAt || message.deletedAt) {
+      return { label, expanded: false, blocks: [{ kind: "text", content: translate(t, "notifications.discordReportedUnavailable") }] };
+    }
+    const author = message.author ?? "?";
+    const quoted = truncate(message.body, EXCERPT_LENGTH)
+      .split("\n")
+      .map((line) => `> ${line}`)
+      .join("\n");
+    const path = await resolveForumThreadLink(message.threadId, messageId);
+    return {
+      label,
+      description: truncate(translate(t, "notifications.discordReportedMessage", { author }), 100),
+      expanded: false,
+      blocks: [
+        { kind: "text", content: `**${translate(t, "notifications.discordReportedMessage", { author })}**\n${quoted}` },
+        { kind: "buttons", buttons: [{ label: translate(t, "notifications.discordReportedOpen"), url: `${baseUrl}/en${path}` }] },
+      ],
+    };
+  }
+  if (userId !== null) {
+    const [user] = await db.select({ username: users.username }).from(users).where(eq(users.id, userId)).limit(1);
+    if (!user?.username) {
+      return { label, expanded: false, blocks: [{ kind: "text", content: translate(t, "notifications.discordReportedUnavailable") }] };
+    }
+    const description = translate(t, "notifications.discordReportedUser", { username: user.username });
+    return {
+      label,
+      description: truncate(description, 100),
+      expanded: false,
+      blocks: [
+        { kind: "text", content: `**${description}**` },
+        {
+          kind: "buttons",
+          buttons: [{ label: translate(t, "notifications.discordProfileButton"), url: `${baseUrl}/en/user/${encodeURIComponent(user.username)}` }],
+        },
+      ],
+    };
+  }
+  return null;
 }
 
 function fieldLabel(field: string, t: Translator): string {
@@ -136,34 +232,25 @@ const ITEM_STATUS_KEY: Record<string, string> = {
   failed: "admin.changeRequests.detail.itemStatusFailed",
 };
 
-function itemLine(item: { field: string; oldValue: unknown; newValue: unknown; status: string; resolutionNote: string | null }, t: Translator): string {
-  const label = fieldLabel(item.field, t);
-  const oldText = formatFieldValue(item.oldValue, t);
-  const newText = formatFieldValue(item.newValue, t);
+/** One item of the change request, closed by default: the field and its verdict on the header, the values inside. */
+function itemEntry(
+  item: { field: string; oldValue: unknown; newValue: unknown; status: string; resolutionNote: string | null },
+  t: Translator,
+): DiscordCollapsibleItem {
   const icon = ITEM_STATUS_ICON[item.status] ?? "•";
   const statusKey = ITEM_STATUS_KEY[item.status];
   const statusLabel = statusKey ? translate(t, statusKey) : item.status;
+  const oldText = truncate(formatFieldValue(item.oldValue, t), 150);
+  const newText = truncate(formatFieldValue(item.newValue, t), 150);
 
-  let line = `**${label}**\n${translate(t, "admin.changeRequests.detail.oldValue")}: ${oldText} → ${translate(t, "admin.changeRequests.detail.newValue")}: ${newText}\n${icon} ${statusLabel}`;
-  if (item.resolutionNote) line += `\n> ${item.resolutionNote}`;
-  return line;
-}
-
-/** Packs item lines into as few text blocks as possible, each under the Worker's per-block character limit. */
-function chunkItemLines(lines: string[]): string[] {
-  const chunks: string[] = [];
-  let current = "";
-  for (const line of lines) {
-    const candidate = current ? `${current}\n\n${line}` : line;
-    if (candidate.length > MAX_CONTAINER_TEXT_LENGTH && current) {
-      chunks.push(current);
-      current = line;
-    } else {
-      current = candidate;
-    }
-  }
-  if (current) chunks.push(current);
-  return chunks;
+  let body = `${translate(t, "admin.changeRequests.detail.oldValue")}: ${oldText} → ${translate(t, "admin.changeRequests.detail.newValue")}: ${newText}`;
+  if (item.resolutionNote) body += `\n> ${truncate(item.resolutionNote, 200)}`;
+  return {
+    label: truncate(`${icon} ${fieldLabel(item.field, t)}`, 100),
+    description: truncate(statusLabel, 100),
+    expanded: false,
+    blocks: [{ kind: "text", content: body }],
+  };
 }
 
 const FORUM_CONTAINER_TYPES = ["forum.reply", "forum.mention", "forum.reaction"] as const;
@@ -229,6 +316,7 @@ export async function buildChangeRequestDecisionContainer(
   changeRequestId: number,
   link: string,
   viewButtonLabel: string,
+  baseUrl: string,
 ): Promise<ChangeRequestDecision> {
   const { changeRequests, changeRequestItems, teams, people } = gameTables(game);
   const [request] = await db
@@ -256,29 +344,58 @@ export async function buildChangeRequestDecisionContainer(
     .where(eq(changeRequestItems.changeRequestId, changeRequestId));
   if (items.length === 0) return null;
 
+  // The name and the photo of the team or player, and the page the first button opens.
   let subjectName: string;
+  let subjectLabel: string;
+  let profileUrl: string | null = null;
+  let photo: string | null = null;
   if (request.subjectType === "team") {
     const [team] = await db.select({ name: teams.name }).from(teams).where(eq(teams.id, request.subjectId)).limit(1);
-    subjectName = team
-      ? `${translate(t, "admin.changeRequests.subjectTeam")} · ${team.name}`
-      : translate(t, "admin.changeRequests.unknownSubject", { id: request.subjectId });
+    subjectLabel = translate(t, "admin.changeRequests.subjectTeam");
+    subjectName = team?.name ?? translate(t, "admin.changeRequests.unknownSubject", { id: request.subjectId });
+    if (team) {
+      profileUrl = `${baseUrl}/en/${game}/team/${request.subjectId}`;
+      photo = (await getCurrentLogoUrls("team", [request.subjectId], game)).get(request.subjectId) ?? null;
+    }
   } else {
     const [person] = await db.select({ handle: people.handle }).from(people).where(eq(people.id, request.subjectId)).limit(1);
-    subjectName = person
-      ? `${translate(t, "admin.changeRequests.subjectPerson")} · ${person.handle}`
-      : translate(t, "admin.changeRequests.unknownSubject", { id: request.subjectId });
+    subjectLabel = translate(t, "admin.changeRequests.subjectPerson");
+    subjectName = person?.handle ?? translate(t, "admin.changeRequests.unknownSubject", { id: request.subjectId });
+    if (person) {
+      profileUrl = `${baseUrl}/en/${game}/player/${request.subjectId}`;
+      photo = (await getCurrentLogoUrls("person", [request.subjectId])).get(request.subjectId) ?? null;
+    }
   }
 
-  const header = `**${ATTRIBUTION}**\n${translate(t, `notifications.type.change_request.${status}.title`)}\n${subjectName}`;
-
+  const headerTexts = [`**${ATTRIBUTION}**\n${translate(t, `notifications.type.change_request.${status}.title`)}`, `${subjectLabel} · **${subjectName}**`];
   const blocks: DiscordContainerBlock[] = [
-    { kind: "text", content: header },
+    photo?.startsWith("https://")
+      ? { kind: "section", texts: headerTexts, accessory: { thumbnail: { url: photo, description: subjectName, size: "medium" } } }
+      : { kind: "text", content: headerTexts.join("\n") },
     { kind: "separator", divider: true },
   ];
-  for (const chunk of chunkItemLines(items.map((item) => itemLine(item, t)))) {
-    blocks.push({ kind: "text", content: chunk });
+
+  // Every item is a closed collapsible. The text shown is capped, the rest is on the page of the request.
+  const entries: DiscordCollapsibleItem[] = [];
+  let used = headerTexts.join("").length;
+  for (const item of items.slice(0, CHANGE_REQUEST_MAX_ITEMS)) {
+    const entry = itemEntry(item, t);
+    const size =
+      entry.label.length + (entry.description?.length ?? 0) + entry.blocks.reduce((sum, block) => sum + (block.kind === "text" ? block.content.length : 0), 0);
+    if (used + size > CONTAINER_TEXT_BUDGET) break;
+    used += size;
+    entries.push(entry);
   }
-  blocks.push({ kind: "separator", divider: true }, { kind: "buttons", buttons: [{ label: viewButtonLabel, url: link }] });
+  for (let index = 0; index < entries.length; index += COLLAPSIBLE_MAX_ITEMS) {
+    blocks.push({ kind: "collapsible", items: entries.slice(index, index + COLLAPSIBLE_MAX_ITEMS) });
+  }
+  if (entries.length < items.length) {
+    blocks.push({ kind: "text", content: `-# ${translate(t, "notifications.discordMoreItems", { count: items.length - entries.length })}` });
+  }
+
+  const buttons = [{ label: viewButtonLabel, url: link }];
+  if (profileUrl) buttons.unshift({ label: translate(t, "notifications.discordProfileButton"), url: profileUrl });
+  blocks.push({ kind: "separator", divider: true }, { kind: "buttons", buttons });
 
   return { recipientId: request.requestedBy, container: { accentColor: CHANGE_REQUEST_STATUS_COLORS[status], blocks } };
 }

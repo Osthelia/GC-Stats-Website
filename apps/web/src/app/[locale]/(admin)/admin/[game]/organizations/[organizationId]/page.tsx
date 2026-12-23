@@ -9,22 +9,34 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ExternalLinkIcon, UsersIcon } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
+import { GAMES } from "@gc-stats/db/game";
 import { Link } from "@/i18n/navigation";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { PageHeader, PageHeaderMeta } from "@osthelia/dashboard-ui/components/page-header";
 import { getAdminOrganization, getAdminOrganizationMembers } from "@/lib/admin-organizations";
 import { listOrganizationAccess } from "@/lib/organization-access-data";
 import { listOrganizationRoles } from "@/lib/organization-roles-data";
-import { getEntityLogos } from "@/lib/admin-logos";
+import { displayLogoUrl, getEntityLogos } from "@/lib/admin-logos";
 import { parseEntityId } from "@/lib/entity-id";
+import { organizationTagStyle } from "@/lib/organization-tags";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
-import type { AppLocale } from "@/i18n/routing";
-import { OrganizationEditForm } from "@/components/admin/organization-edit-form";
-import { GAMES } from "@gc-stats/db/game";
+import { countryNames } from "@/lib/countries";
+import { cn } from "@/lib/utils";
 import { GameScope } from "@/lib/use-game";
+import type { AppLocale } from "@/i18n/routing";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
+import { AdminEntityLogo } from "@/components/admin/admin-entity-logo";
+import { CountryFlag } from "@/components/admin/country-flag";
+import { OrganizationEditForm } from "@/components/admin/organization-edit-form";
 import { OrganizationMembersPanel } from "@/components/admin/organization-members-panel";
 import { OrganizationAccessPanel } from "@/components/admin/organization-access-panel";
 import { OrganizationDashboardAccessPanel } from "@/components/admin/organization-dashboard-access-panel";
 import { EntityLogoPanel } from "@/components/admin/entity-logo-panel";
+import { OrganizationDataExplorerPanel } from "@/components/admin/organization-data-explorer-panel";
+import { getOrgExplorerSettings } from "@/lib/data-explorer/org-data";
 import { OrganizationDeleteButton } from "@/components/admin/organization-delete-button";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; organizationId: string }> }): Promise<Metadata> {
@@ -43,55 +55,113 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
 
   const access = await requireAdminPermission(locale as AppLocale, PERMISSIONS.organizationsView);
   const t = await getTranslations({ locale, namespace: "admin.organizations.edit" });
+  const tTags = await getTranslations({ locale, namespace: "admin.organizations.tagOptions" });
   const tGame = await getTranslations({ locale, namespace: "game" });
-  const [organization, membersPerGame, accessGrants, roles, logos] = await Promise.all([
+  const [organization, membersPerGame, accessGrants, roles, logos, explorer] = await Promise.all([
     getAdminOrganization(id),
     Promise.all(GAMES.map(async (game) => ({ game, members: await getAdminOrganizationMembers(game, id) }))),
     listOrganizationAccess(id),
     listOrganizationRoles(id),
     getEntityLogos("organization", id),
+    getOrgExplorerSettings(id),
   ]);
   if (!organization) notFound();
 
   const canEditProfile = hasAccess(access, PERMISSIONS.organizationsEdit);
   const canManageAccess = hasAccess(access, PERMISSIONS.organizationsManageAccess);
+  const currentLogo = logos.find((e) => e.isOngoing && e.isVisible && !e.theme) ?? logos.find((e) => e.isOngoing && e.isVisible) ?? null;
+  const country = countryNames(organization.countryCode, organization.secondaryCountryCode, locale as AppLocale);
+  const currentMembers = new Set(membersPerGame.flatMap(({ members }) => members.filter((m) => m.isCurrent).map((m) => m.personId))).size;
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <Link href="/admin/organizations" className="text-sm text-muted-foreground hover:text-foreground">
-            {t("backToList")}
-          </Link>
-          <h1 className="mt-1 text-2xl font-semibold">{organization.name}</h1>
-        </div>
-        {hasAccess(access, PERMISSIONS.organizationsDelete) && (
-          <OrganizationDeleteButton organizationId={organization.id} organizationName={organization.name} />
-        )}
-      </div>
-
-      <OrganizationEditForm
-        organization={organization}
-        rightExtra={
-          <EntityLogoPanel
-            namespace="admin.organizations.edit"
-            entityType="organization"
-            entityId={organization.id}
-            displayName={organization.name}
-            entries={logos}
-            canEdit={canEditProfile}
+      <PageHeader
+        back={<AdminBackLink href="/admin/organizations" label={t("backToList")} />}
+        media={
+          <AdminEntityLogo
+            src={displayLogoUrl(currentLogo, "organization")}
+            alt={organization.name}
+            sizeClassName="size-16 text-2xl"
+            initial={organization.name}
           />
         }
+        badges={
+          <>
+            {organization.games.map((game) => (
+              <Badge key={game} variant="secondary">
+                {tGame(game)}
+              </Badge>
+            ))}
+            {organization.tags.map((tag) => (
+              <Badge key={tag} variant="outline" className={cn(organizationTagStyle(tag))}>
+                {tTags.has(tag) ? tTags(tag) : tag}
+              </Badge>
+            ))}
+          </>
+        }
+        title={organization.name}
+        subtitle={organization.slug}
+        meta={
+          <>
+            {country && (
+              <PageHeaderMeta icon={<CountryFlag code={organization.countryCode} secondaryCode={organization.secondaryCountryCode} className="size-3.5" />}>
+                {country}
+              </PageHeaderMeta>
+            )}
+            <PageHeaderMeta icon={<UsersIcon aria-hidden="true" />}>{t("currentMembers", { count: currentMembers })}</PageHeaderMeta>
+          </>
+        }
+        description={organization.bio ?? undefined}
+        actions={
+          <>
+            <Button variant="outline" asChild>
+              <Link href={`/organization/${organization.id}/${organization.slug}`} target="_blank" rel="noopener">
+                <ExternalLinkIcon />
+                {t("viewPublic")}
+              </Link>
+            </Button>
+            {hasAccess(access, PERMISSIONS.organizationsDelete) && (
+              <OrganizationDeleteButton organizationId={organization.id} organizationName={organization.name} />
+            )}
+          </>
+        }
+      />
+
+      {/* disabled on a fieldset cascades to every input/button/select inside it,
+          so a view-only admin (organizationsView without organizationsEdit) gets a fully inert
+          form instead of a throw on Save. */}
+      <fieldset disabled={!canEditProfile} className="contents">
+        <OrganizationEditForm organization={organization} />
+      </fieldset>
+
+      <EntityLogoPanel
+        namespace="admin.organizations.edit"
+        entityType="organization"
+        entityId={organization.id}
+        displayName={organization.name}
+        entries={logos}
+        canEdit={canEditProfile}
       />
 
       <OrganizationAccessPanel organizationId={organization.id} initialMaxPermissions={organization.maxPermissions} canManage={canManageAccess} />
 
-      <OrganizationDashboardAccessPanel organizationId={organization.id} initialGrants={accessGrants} roles={roles} canManage={canManageAccess} />
+      <OrganizationDashboardAccessPanel organizationId={organization.id} grants={accessGrants} roles={roles} canManage={canManageAccess} />
+
+      <OrganizationDataExplorerPanel
+        organizationId={organization.id}
+        initialEnabled={explorer?.enabled ?? false}
+        initialQuota={explorer?.quota ?? 0}
+        canManage={canManageAccess}
+      />
 
       {membersPerGame.map(({ game, members }) => (
         <GameScope key={game} game={game}>
-          <h2 className="text-lg font-semibold">{tGame(game)}</h2>
-          <OrganizationMembersPanel organizationId={organization.id} initialMembers={members} canManage={canManageAccess} />
+          <OrganizationMembersPanel
+            organizationId={organization.id}
+            title={`${t("sectionMembers")} (${tGame(game)})`}
+            members={members}
+            canManage={canManageAccess}
+          />
         </GameScope>
       ))}
     </div>

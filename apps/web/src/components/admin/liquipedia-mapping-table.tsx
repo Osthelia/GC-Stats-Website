@@ -15,8 +15,9 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CheckIcon, XIcon } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
 import { RequiredMark } from "@/components/admin/required-mark";
 import type { MatchConfidence } from "@/lib/liquipedia-team-match";
 import { cn } from "@/lib/utils";
@@ -26,13 +27,13 @@ export type RowState = { name: string; checked: boolean; confidence: RowConfiden
 export type MappingItem = { id: number; label: string; badge?: string; sublabel?: string; currentName: string | null };
 export type MappingRowError = { error: string; teamName?: string };
 
-const CONFIDENCE_CLASS: Record<RowConfidence, string> = {
-  exact: "bg-emerald-500/15 text-emerald-400",
-  confident: "bg-sky-500/15 text-sky-400",
-  possible: "bg-amber-500/15 text-amber-400",
-  manual: "bg-violet-500/15 text-violet-400",
-  linked: "bg-muted text-muted-foreground",
-  none: "bg-muted text-muted-foreground",
+const CONFIDENCE_VARIANT: Record<RowConfidence, "success" | "info" | "warning" | "default" | "secondary"> = {
+  exact: "success",
+  confident: "info",
+  possible: "warning",
+  manual: "default",
+  linked: "secondary",
+  none: "secondary",
 };
 
 export function LiquipediaMappingTable({
@@ -64,56 +65,60 @@ export function LiquipediaMappingTable({
   const t = useTranslations("admin.tournaments.liquipedia");
 
   return (
-    <div className="overflow-x-auto rounded-md border">
-      <table className="w-full text-sm">
-        <thead className="bg-muted/40 text-left text-xs text-muted-foreground">
-          <tr>
-            <th className="w-10 px-3 py-2" />
-            <th className="px-3 py-2 font-medium">{labelColumn}</th>
-            <th className="px-3 py-2 font-medium">
+    <div className="overflow-hidden rounded-xl border">
+      <Table>
+        <TableHeader className="bg-muted/40">
+          <TableRow>
+            <TableHead className="h-9 w-10 px-3" />
+            <TableHead className="h-9 px-3">{labelColumn}</TableHead>
+            <TableHead className="h-9 px-3">
               {nameColumn ?? t("columnName")}
               <RequiredMark />
-            </th>
-            <th className="px-3 py-2 font-medium">{t("columnConfidence")}</th>
-          </tr>
-        </thead>
-        <tbody>
+            </TableHead>
+            <TableHead className="h-9 px-3">{t("columnConfidence")}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {items.map((item) => {
             const row = rows[item.id]!;
             const error = rowErrors[item.id];
             return (
-              <tr
+              <TableRow
                 key={item.id}
                 onClick={() => onToggle(item.id)}
                 aria-selected={row.checked}
                 className={cn(
-                  "border-t transition-colors select-none active:brightness-125",
+                  "select-none active:brightness-125",
                   canManage && "cursor-pointer",
-                  row.checked ? "bg-emerald-500/10 hover:bg-emerald-500/15" : "bg-red-500/10 hover:bg-red-500/15",
+                  row.checked ? "bg-success/10 hover:bg-success/15" : "bg-destructive/10 hover:bg-destructive/15",
                 )}
               >
-                <td className="px-3 py-2 align-top">
+                <TableCell className="px-3 py-2 align-top whitespace-normal">
                   <span
                     className={cn(
                       "mt-1.5 flex size-4 items-center justify-center rounded border",
-                      row.checked ? "border-emerald-500 bg-emerald-500 text-white" : "border-red-500/70 text-red-400",
+                      row.checked ? "border-success bg-success text-white" : "border-destructive/70 text-destructive",
                     )}
                     aria-label={row.checked ? t("rowChecked") : t("rowUnchecked")}
                   >
                     {row.checked ? <CheckIcon className="size-3" /> : <XIcon className="size-3" />}
                   </span>
-                </td>
-                <td className="px-3 py-2 align-top">
+                </TableCell>
+                <TableCell className="px-3 py-2 align-top whitespace-normal">
                   <div className="mt-1 flex items-center gap-2 font-medium">
                     {item.label}
-                    {item.badge && <Badge className="bg-muted text-[10px] text-muted-foreground uppercase">{item.badge}</Badge>}
+                    {item.badge && (
+                      <Badge variant="secondary" className="text-[10px] uppercase">
+                        {item.badge}
+                      </Badge>
+                    )}
                   </div>
                   {item.sublabel && <div className="text-xs text-muted-foreground">{item.sublabel}</div>}
                   {item.currentName && row.confidence === "linked" && row.name !== item.currentName && (
                     <div className="text-xs text-muted-foreground">{t("currentName", { name: item.currentName })}</div>
                   )}
-                </td>
-                <td className="px-3 py-2 align-top" onClick={(e) => e.stopPropagation()}>
+                </TableCell>
+                <TableCell className="px-3 py-2 align-top whitespace-normal" onClick={(e) => e.stopPropagation()}>
                   <LiquipediaNameInput
                     value={row.name}
                     suggestions={suggestions}
@@ -127,18 +132,18 @@ export function LiquipediaMappingTable({
                       {errorText(error)}
                     </p>
                   )}
-                </td>
-                <td className="px-3 py-2 align-top">
-                  <Badge className={cn("mt-1", CONFIDENCE_CLASS[row.confidence])}>
+                </TableCell>
+                <TableCell className="px-3 py-2 align-top whitespace-normal">
+                  <Badge variant={CONFIDENCE_VARIANT[row.confidence]} className="mt-1">
                     {t(`confidence.${row.confidence}`)}
                     {row.score !== null && row.confidence !== "exact" ? ` ${row.score}%` : row.confidence === "exact" ? " 100%" : ""}
                   </Badge>
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             );
           })}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
   );
 }

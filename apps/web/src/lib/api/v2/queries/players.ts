@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - players
  *
  * Query helpers for the API v2 player endpoints: listing, profile, match
@@ -9,10 +9,12 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+import { englishPlacementLabel } from "@/lib/placement-en";
 import { and, asc, desc, eq, gte, ilike, inArray, isNotNull, lt, lte, notInArray, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { readDb as db } from "@gc-stats/db/client";
-import { organizations, gameTables, type valorantTables, valorantTablesOf } from "@gc-stats/db";
+import { organizations, gameTables, type valorantTables } from "@gc-stats/db";
+import { appearances } from "../../appearances";
 import { isNewsPublishedCondition } from "@/lib/news-publish-condition";
 import { toApiTeamFromJoined } from "../../v1/entities";
 import { escapeLike, exclusiveUpperBound } from "../../v1/params";
@@ -33,7 +35,7 @@ import { rejectGhost } from "@/lib/api/v1/ghost";
 import { rosterPeriodIsDated } from "@/lib/roster-sql";
 import type { GameSlug } from "@gc-stats/db/game";
 
-async function personExists(game: GameSlug, id: number): Promise<boolean> {
+export async function personExists(game: GameSlug, id: number): Promise<boolean> {
   const { people } = gameTables(game);
   const [row] = await db.select({ id: people.id, isGhost: people.isGhost }).from(people).where(eq(people.id, id)).limit(1);
   rejectGhost(row, "player");
@@ -47,7 +49,7 @@ async function getPlayerAchievementsV2(game: GameSlug, personId: number): Promis
     .select({
       qualificationId: stageQualifications.id,
       placement: stageQualifications.placement,
-      placementLabel: stageQualifications.placementLabel,
+      placementTo: stageQualifications.placementTo,
       tournamentId: tournaments.id,
       tournamentName: tournaments.name,
       endDate: tournaments.endDate,
@@ -79,7 +81,7 @@ async function getPlayerAchievementsV2(game: GameSlug, personId: number): Promis
       tournament_id: r.tournamentId,
       tournament_name: r.tournamentName,
       placement: r.placement,
-      placement_label: r.placementLabel,
+      placement_label: englishPlacementLabel(r.placement, r.placementTo ?? r.placement),
       end_date: r.endDate,
     }));
 
@@ -133,13 +135,12 @@ const EMPTY_MATCHES: ApiPaginatedTeamMatches = { page: 1, per_page: 20, total: 0
  */
 async function getPlayerLastMatchesV2(game: GameSlug, personId: number, perPage = 20): Promise<ApiPaginatedTeamMatches> {
   const { matches, stageContainers, stages } = gameTables(game);
-  const { maps, mapPlayerStats } = valorantTablesOf(game);
+  const played = appearances(game);
   const playedRows = await db
     .selectDistinct({ id: matches.id, scheduledAt: matches.scheduledAt })
-    .from(mapPlayerStats)
-    .innerJoin(maps, eq(maps.id, mapPlayerStats.mapId))
-    .innerJoin(matches, eq(matches.id, maps.matchId))
-    .where(eq(mapPlayerStats.personId, personId))
+    .from(played)
+    .innerJoin(matches, eq(matches.id, played.matchId))
+    .where(eq(played.personId, personId))
     .orderBy(desc(matches.scheduledAt), desc(matches.id));
 
   const total = playedRows.length;
@@ -200,29 +201,28 @@ async function getPlayerLastMatchesV2(game: GameSlug, personId: number, perPage 
 /** One entry per (tournament, entrant) the player played for, from `map_player_stats`. W/L only counts decided matches the player played in. */
 async function getPlayerLastTournamentsV2(game: GameSlug, personId: number, limit = 10): Promise<ApiTournamentEntry[]> {
   const { teams, entrants, matches, tournaments } = gameTables(game);
-  const { maps, mapPlayerStats } = valorantTablesOf(game);
+  const played = appearances(game);
   const entrantRows = await db
     .selectDistinct({ entrantId: entrants.id, entrantName: entrants.displayName, tournament: tournaments, team: teams })
-    .from(mapPlayerStats)
-    .innerJoin(entrants, eq(entrants.id, mapPlayerStats.entrantId))
+    .from(played)
+    .innerJoin(entrants, eq(entrants.id, played.entrantId))
     .innerJoin(tournaments, eq(tournaments.id, entrants.tournamentId))
     .leftJoin(teams, eq(teams.id, entrants.teamId))
-    .where(eq(mapPlayerStats.personId, personId))
+    .where(eq(played.personId, personId))
     .orderBy(desc(tournaments.endDate), desc(tournaments.startDate), desc(tournaments.id))
     .limit(limit);
 
   if (entrantRows.length === 0) return [];
 
   const matchRows = await db
-    .selectDistinct({ matchId: matches.id, entrantId: mapPlayerStats.entrantId, winnerId: matches.winnerId })
-    .from(mapPlayerStats)
-    .innerJoin(maps, eq(maps.id, mapPlayerStats.mapId))
-    .innerJoin(matches, eq(matches.id, maps.matchId))
+    .selectDistinct({ matchId: matches.id, entrantId: played.entrantId, winnerId: matches.winnerId })
+    .from(played)
+    .innerJoin(matches, eq(matches.id, played.matchId))
     .where(
       and(
-        eq(mapPlayerStats.personId, personId),
+        eq(played.personId, personId),
         inArray(
-          mapPlayerStats.entrantId,
+          played.entrantId,
           entrantRows.map((r) => r.entrantId),
         ),
         isNotNull(matches.winnerId),
@@ -379,7 +379,7 @@ export async function searchPlayersByNameV2(game: GameSlug, query: string): Prom
 }
 
 /** First player (by handle asc) whose handle starts with the given string — the sub endpoints (matches/stats) resolve a single player, unlike the top level `by-name` which returns every match. */
-async function resolvePersonIdByName(game: GameSlug, query: string): Promise<number | null> {
+export async function resolvePersonIdByName(game: GameSlug, query: string): Promise<number | null> {
   const { people } = gameTables(game);
   const pattern = `${escapeLike(query)}%`;
   const [row] = await db
@@ -402,15 +402,14 @@ function matchDateConditions(game: GameSlug, filter: { from?: string; to?: strin
 /** Every match id this person played, resolved from `map_player_stats` (ground truth) — same limitation as `getPlayerLastMatchesV2` above. */
 async function getPlayerPlayedMatchIds(game: GameSlug, personId: number, tournamentId?: number): Promise<number[]> {
   const { matches, stageContainers, stages } = gameTables(game);
-  const { maps, mapPlayerStats } = valorantTablesOf(game);
-  const conditions = [eq(mapPlayerStats.personId, personId)];
+  const played = appearances(game);
+  const conditions = [eq(played.personId, personId)];
   if (tournamentId) conditions.push(eq(stages.tournamentId, tournamentId));
 
   const rows = await db
     .selectDistinct({ id: matches.id })
-    .from(mapPlayerStats)
-    .innerJoin(maps, eq(maps.id, mapPlayerStats.mapId))
-    .innerJoin(matches, eq(matches.id, maps.matchId))
+    .from(played)
+    .innerJoin(matches, eq(matches.id, played.matchId))
     .innerJoin(stageContainers, eq(stageContainers.id, matches.containerId))
     .innerJoin(stages, eq(stages.id, stageContainers.stageId))
     .where(and(...conditions));

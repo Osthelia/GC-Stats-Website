@@ -8,7 +8,7 @@
 
 import { Loader2 } from "lucide-react";
 
-/** Full-page loading state for a public site route segment (`loading.tsx`), CLAUDE.md's "indicateur de chargement" rule. */
+/** Full-page loading state for a public site route segment (`loading.tsx`). */
 export function PageLoading() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center py-20">

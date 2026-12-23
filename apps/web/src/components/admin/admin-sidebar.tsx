@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - admin-sidebar
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -8,13 +8,12 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowLeft, ChevronDown } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { GcStatsWordmark } from "@/components/site/gc-stats-wordmark";
 import { GAMES, type GameSlug } from "@gc-stats/db/game";
 import { withGame } from "@/lib/game-href";
-import { cn } from "@/lib/utils";
 import {
   ADMIN_TOP_ITEMS as TOP_ITEMS,
   ADMIN_NAV_GROUPS as NAV_GROUPS,
@@ -23,6 +22,7 @@ import {
 } from "@/lib/admin-nav-items";
 import {
   Sidebar,
+  SidebarCollapsibleGroup,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -30,11 +30,11 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
+  SidebarMenuIcon,
   SidebarMenuItem,
-  SidebarSeparator,
-} from "@/components/ui/sidebar";
-
-const STORAGE_PREFIX = "gcs_admin_nav_";
+  SidebarRail,
+  useSidebar,
+} from "@osthelia/dashboard-ui/components/sidebar";
 
 const ALERT_LABEL_KEYS: Record<string, string> = {
   "/admin/change-requests": "pendingChangeRequests",
@@ -44,56 +44,15 @@ const ALERT_LABEL_KEYS: Record<string, string> = {
   "/admin/moderation": "pendingModeration",
 };
 
-function NavGroup({ groupKey, label, children }: { groupKey: string; label: string; children: React.ReactNode }) {
-  const [open, setOpen] = useState(true);
-  const storageKey = `${STORAGE_PREFIX}${groupKey}`;
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem(storageKey);
-    if (stored !== null) setOpen(stored !== "0");
-  }, [storageKey]);
-
-  const toggle = () => {
-    setOpen((prev) => {
-      const next = !prev;
-      window.localStorage.setItem(storageKey, next ? "1" : "0");
-      return next;
-    });
-  };
-
-  return (
-    <SidebarGroup className="gap-1">
-      <button
-        type="button"
-        onClick={toggle}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/60 outline-hidden transition-colors hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[collapsible=icon]:hidden"
-      >
-        <span>{label}</span>
-        <ChevronDown className={cn("size-3.5 shrink-0 transition-transform duration-200", !open && "-rotate-90")} />
-      </button>
-      <div
-        className={cn(
-          "grid transition-[grid-template-rows] duration-200 ease-linear",
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-          "group-data-[collapsible=icon]:grid-rows-[1fr]",
-        )}
-      >
-        <div className="overflow-hidden">
-          <SidebarGroupContent>{children}</SidebarGroupContent>
-        </div>
-      </div>
-    </SidebarGroup>
-  );
-}
-
 function NavItemLabel({ item, label, hasAlert, alertLabel }: { item: NavItem; label: string; hasAlert: boolean; alertLabel: string }) {
   return (
     <>
-      <span className="relative flex-none">
-        <item.icon className="size-3.5" />
-        {hasAlert && <span role="img" aria-label={alertLabel} className="absolute -right-1 -top-1 size-2 rounded-full bg-red-500 ring-2 ring-sidebar" />}
-      </span>
+      <SidebarMenuIcon className="relative">
+        <item.icon />
+        {hasAlert && (
+          <span role="img" aria-label={alertLabel} className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-destructive ring-2 ring-sidebar" />
+        )}
+      </SidebarMenuIcon>
       <span>{label}</span>
     </>
   );
@@ -116,100 +75,133 @@ export function AdminSidebar({
 }) {
   const t = useTranslations("admin.nav");
   const tGame = useTranslations("game");
+  const tHeader = useTranslations("admin.header");
   const pathname = usePathname();
+  const { setOpenMobile } = useSidebar();
 
   // The dashboard lives at /admin/{game}.
   const isDashboard = pathname === "/admin" || GAMES.some((game) => pathname === `/admin/${game}`);
   const isActive = (item: NavItem, href = item.href) =>
     item.href === "/admin" ? isDashboard : item.exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
-  const canSeeWith = (granted: string[], superAdmin: boolean) => (item: NavItem) =>
-    superAdmin || (!item.superAdminOnly && (!item.permission || granted.includes(item.permission)));
+  const canSeeWith = (granted: string[], superAdmin: boolean) => (item: NavItem) => {
+    if (superAdmin) return !item.hiddenWith;
+    if (item.superAdminOnly || (item.hiddenWith && granted.includes(item.hiddenWith))) return false;
+    return !item.permission || granted.includes(item.permission) || (item.orPermission !== undefined && granted.includes(item.orPermission));
+  };
   const canSee = canSeeWith(permissions, isSuperAdmin);
 
   // Per game, the items the viewer may open there; a game without any (or without admin access) gets no group.
   const gameGroups = games
     .filter((entry) => entry.isGameAdmin)
-    .map((entry) => ({ game: entry.game, items: GAME_ITEMS.filter(canSeeWith(entry.permissions, entry.isSuperAdmin)) }))
+    .map((entry) => ({
+      game: entry.game,
+      items: GAME_ITEMS.filter((item) => !item.games || item.games.includes(entry.game)).filter(canSeeWith(entry.permissions, entry.isSuperAdmin)),
+    }))
     .filter((group) => group.items.length > 0);
 
   const visibleGroups = NAV_GROUPS.map((group) => ({ ...group, items: group.items.filter(canSee) })).filter((group) => group.items.length > 0);
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" variant="floating">
       <SidebarHeader>
-        <div className="flex items-center gap-2.5 px-2 py-1.5">
-          <div className="flex h-7 w-7 flex-none items-center justify-center rounded-md bg-[#e4ae22] text-[12px] font-bold text-[#0e0e0e]">GC</div>
-          <span className="truncate text-sm font-semibold group-data-[collapsible=icon]:hidden">Admin</span>
-        </div>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" asChild tooltip={`GC Stats, ${tHeader("administration")}`}>
+              <Link href="/admin" onClick={() => setOpenMobile(false)}>
+                <span className="grid size-9 flex-none place-items-center rounded-xl bg-[#e4ae22] text-sm font-bold text-[#0e0e0e]">GC</span>
+                <div className="grid flex-1 text-left leading-tight">
+                  <GcStatsWordmark className="truncate text-lg font-bold text-sidebar-foreground" />
+                  <span className="truncate text-xs text-muted-foreground">{tHeader("administration")}</span>
+                </div>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent className="gap-3">
-        <SidebarGroup className="pb-3">
+      <SidebarContent>
+        <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenu className="gap-1.5">
+            <SidebarMenu>
               {TOP_ITEMS.map((item) => (
                 <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton isActive={isActive(item)} tooltip={t(item.labelKey)} render={<Link href={item.href} />}>
-                    <item.icon className="size-3.5" />
-                    <span>{t(item.labelKey)}</span>
+                  <SidebarMenuButton asChild isActive={isActive(item)} tooltip={t(item.labelKey)}>
+                    <Link href={item.href} aria-current={isActive(item) ? "page" : undefined} onClick={() => setOpenMobile(false)}>
+                      <SidebarMenuIcon>
+                        <item.icon />
+                      </SidebarMenuIcon>
+                      <span>{t(item.labelKey)}</span>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
           </SidebarGroupContent>
-          <SidebarSeparator className="mt-3 mb-0 group-data-[collapsible=icon]:hidden" />
         </SidebarGroup>
 
         {gameGroups.map(({ game, items }) => (
-          <NavGroup key={game} groupKey={`game_${game}`} label={tGame(game)}>
-            <SidebarMenu className="gap-1.5">
-              {items.map((item) => {
-                const href = withGame(item.href, game);
-                const alertKey = ALERT_LABEL_KEYS[item.href];
-                return (
-                  <SidebarMenuItem key={href}>
-                    <SidebarMenuButton isActive={isActive(item, href)} tooltip={`${tGame(game)}: ${t(item.labelKey)}`} render={<Link href={href} />}>
-                      <NavItemLabel
-                        item={item}
-                        label={t(item.labelKey)}
-                        hasAlert={gameAlerts[game]?.[item.href] === true}
-                        alertLabel={alertKey ? t(alertKey) : ""}
-                      />
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </NavGroup>
+          <SidebarCollapsibleGroup key={game} label={tGame(game)}>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {items.map((item) => {
+                  const href = withGame(item.href, game);
+                  const alertKey = ALERT_LABEL_KEYS[item.href];
+                  return (
+                    <SidebarMenuItem key={href}>
+                      <SidebarMenuButton asChild isActive={isActive(item, href)} tooltip={`${tGame(game)}: ${t(item.labelKey)}`}>
+                        <Link href={href} aria-current={isActive(item, href) ? "page" : undefined} onClick={() => setOpenMobile(false)}>
+                          <NavItemLabel
+                            item={item}
+                            label={t(item.labelKey)}
+                            hasAlert={gameAlerts[game]?.[item.href] === true}
+                            alertLabel={alertKey ? t(alertKey) : ""}
+                          />
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarCollapsibleGroup>
         ))}
 
         {visibleGroups.map((group) => (
-          <NavGroup key={group.key} groupKey={group.key} label={t(group.labelKey)}>
-            <SidebarMenu className="gap-1.5">
-              {group.items.map((item) => {
-                const alertKey = ALERT_LABEL_KEYS[item.href];
-                return (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton isActive={isActive(item)} tooltip={t(item.labelKey)} render={<Link href={item.href} />}>
-                      <NavItemLabel item={item} label={t(item.labelKey)} hasAlert={alerts[item.href] === true} alertLabel={alertKey ? t(alertKey) : ""} />
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </NavGroup>
+          <SidebarCollapsibleGroup key={group.key} label={t(group.labelKey)}>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map((item) => {
+                  const alertKey = ALERT_LABEL_KEYS[item.href];
+                  return (
+                    <SidebarMenuItem key={item.href}>
+                      <SidebarMenuButton asChild isActive={isActive(item)} tooltip={t(item.labelKey)}>
+                        <Link href={item.href} aria-current={isActive(item) ? "page" : undefined} onClick={() => setOpenMobile(false)}>
+                          <NavItemLabel item={item} label={t(item.labelKey)} hasAlert={alerts[item.href] === true} alertLabel={alertKey ? t(alertKey) : ""} />
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarCollapsibleGroup>
         ))}
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip={t("backToSite")} render={<Link href="/" />}>
-              <ArrowLeft />
-              <span>{t("backToSite")}</span>
+            <SidebarMenuButton asChild tooltip={t("backToSite")}>
+              <Link href="/">
+                <SidebarMenuIcon>
+                  <ArrowLeft />
+                </SidebarMenuIcon>
+                <span>{t("backToSite")}</span>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
+      <SidebarRail />
     </Sidebar>
   );
 }

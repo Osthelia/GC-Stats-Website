@@ -15,7 +15,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDownIcon } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { Input } from "@osthelia/dashboard-ui/components/input";
 import { cn } from "@/lib/utils";
 import { matchesSearchWords, searchWords } from "@/lib/search-words";
 import { useAnchorRect } from "@/hooks/use-anchor-rect";
@@ -158,7 +158,7 @@ export function SearchablePicker({
           setOpen(true);
         }}
         className={cn(
-          "flex h-8 w-full min-w-0 items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent px-2.5 py-1 text-left text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+          "flex h-8 w-full min-w-0 items-center justify-between gap-1.5 rounded-lg border border-input bg-card px-2.5 shadow-xs py-1 text-left text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
           className,
         )}
       >
@@ -173,7 +173,7 @@ export function SearchablePicker({
           <div
             ref={contentRef}
             style={{ position: "fixed", top: rect.bottom + 4, left: rect.left, width: Math.max(rect.width, 288) }}
-            className="z-50 overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10"
+            className="z-50 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-soft-lg"
           >
             <div className="p-1.5">
               <Input
@@ -203,7 +203,7 @@ export function SearchablePicker({
                   onMouseEnter={() => setActive(index)}
                   onClick={() => choose(row.id)}
                   className={cn(
-                    "flex w-full items-center rounded-md px-2 py-1.5 text-left text-sm disabled:pointer-events-none disabled:opacity-50",
+                    "flex w-full items-center rounded-md px-2 py-1.5 text-left text-sm active:brightness-95 disabled:pointer-events-none disabled:opacity-50",
                     active === index ? "bg-accent text-accent-foreground" : value === row.id && "bg-accent/60",
                   )}
                 >

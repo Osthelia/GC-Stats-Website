@@ -28,8 +28,8 @@ export function ostheliaName(user: { name: string | null; username: string | nul
   return undefined;
 }
 
-/** `users.pronouns`: 0 = she/her, 1 = he/him, 2 = they/them (the column default), null = not set. */
-const PRONOUNS: Record<number, string> = { 0: "she/her", 1: "he/him", 2: "they/them" };
+/** `users.pronouns`: 0 = She/her, 1 = He/him, 2 = They/them (the column default), null = not set. */
+const PRONOUNS: Record<number, string> = { 0: "She/her", 1: "He/him", 2: "They/them" };
 
 /** Osthelia ID's pronouns are free text; "not set" stays empty (null), like a new Osthelia account. */
 export function pronounsText(value: number | null): string | null | undefined {

@@ -16,7 +16,8 @@ import { useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { MousePointerClick } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Label } from "@/components/ui/label";
+import { Card } from "@osthelia/dashboard-ui/components/card";
+import { Label } from "@osthelia/dashboard-ui/components/label";
 import { AdminEntityLogo } from "@/components/admin/admin-entity-logo";
 import { TeamPicker } from "@/components/admin/team-picker";
 import { TeamRequestBuilder } from "@/components/admin/team-request-builder";
@@ -34,15 +35,15 @@ export function TeamRequestsRecommended({ rows, canManage }: { rows: Recommended
         {teamId !== null ? (
           <TeamRequestBuilder key={teamId} teamId={teamId} onDone={() => setTeamId(null)} />
         ) : (
-          <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed px-6 py-20 text-center">
+          <Card className="items-center gap-2 px-6 py-20 text-center">
             <MousePointerClick className="size-8 text-muted-foreground" />
             <p className="font-medium">{t("emptyTitle")}</p>
             <p className="text-sm text-muted-foreground">{t("emptyHint")}</p>
-          </div>
+          </Card>
         )}
       </div>
 
-      <aside className="flex flex-col gap-4 lg:sticky lg:top-4">
+      <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
         {canManage && (
           <div className="flex flex-col gap-1.5">
             <Label>{t("pickTeam")}</Label>
@@ -60,7 +61,7 @@ export function TeamRequestsRecommended({ rows, canManage }: { rows: Recommended
         <div className="flex flex-col gap-2">
           <h2 className="text-sm font-semibold">{t("listTitle", { count: rows.length })}</h2>
           {rows.length === 0 ? (
-            <p className="rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground">{t("empty")}</p>
+            <p className="rounded-xl border border-dashed p-4 text-center text-sm text-muted-foreground">{t("empty")}</p>
           ) : (
             <ul className="flex max-h-[70vh] flex-col gap-1.5 overflow-y-auto pr-1">
               {rows.map((row) => (
@@ -71,7 +72,7 @@ export function TeamRequestsRecommended({ rows, canManage }: { rows: Recommended
                     aria-pressed={teamId === row.teamId}
                     onClick={() => setTeamId(row.teamId)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/50 enabled:hover:bg-muted enabled:active:scale-[0.98]",
+                      "flex w-full items-center gap-3 rounded-xl border bg-card px-3 py-2 text-left transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/50 enabled:hover:bg-muted enabled:active:scale-[0.98]",
                       teamId === row.teamId && "border-primary bg-primary/10",
                     )}
                   >

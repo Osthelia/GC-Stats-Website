@@ -10,11 +10,11 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, desc, eq, inArray, isNull } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, ne, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { logos } from "@gc-stats/db";
 import { logoUrl } from "@gc-stats/storage";
-import { rangeLower, rangeUpper, rangeIsOpen } from "@/lib/daterange";
+import { rangeLower, rangeUpper, rangeIsOpen, utcDayBound, utcDayPeriod } from "@/lib/daterange";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export type LogoEntityType = "team" | "person" | "organization" | "news-author" | "tournament" | "point-type";
@@ -202,4 +202,53 @@ export async function getEntityLogosBatch<T extends LogoEntityType>(
   }
 
   return map;
+}
+
+/** Dates of the entry a new period collides with, null for an unbounded side. */
+export type LogoConflict = { since: string | null; until: string | null };
+
+/**
+ * Where a period fits in the history of an entity+theme, checked before anything is stored or written:
+ * `toClose` lists the current logos an ongoing period takes over from, `toReplace` the ongoing logos starting
+ * the same day (only with `replaceSameStart`), `conflict` is the first entry it would still overlap (the `logos_no_overlap` constraint would reject the write).
+ */
+export async function planLogoPeriod(
+  game: GameSlug,
+  entityType: LogoEntityType,
+  entityId: number,
+  theme: string | null,
+  from: string,
+  until: string,
+  { excludeId, replaceSameStart = false }: { excludeId?: string; replaceSameStart?: boolean } = {},
+): Promise<{ toClose: { id: string; period: string }[]; toReplace: { id: string }[]; conflict: LogoConflict | null }> {
+  const takesOver =
+    !until && from
+      ? sql<boolean>`${logos.period} @> CURRENT_TIMESTAMP AND (lower_inf(${logos.period}) OR lower(${logos.period}) < ${utcDayBound(from)}::timestamptz)`
+      : sql<boolean>`false`;
+
+  const replaces =
+    replaceSameStart && !until && from
+      ? sql<boolean>`upper_inf(${logos.period}) AND lower(${logos.period}) IS NOT DISTINCT FROM ${utcDayBound(from)}::timestamptz`
+      : sql<boolean>`false`;
+
+  const overlapping = await db
+    .select({ id: logos.id, period: logos.period, takesOver, replaces })
+    .from(logos)
+    .where(
+      and(
+        eq(logos.entityType, entityType),
+        logoGameClause(entityType, game),
+        eq(logos.entityId, entityId),
+        theme ? eq(logos.theme, theme) : isNull(logos.theme),
+        excludeId ? ne(logos.id, excludeId) : undefined,
+        sql`${logos.period} && ${utcDayPeriod(from, until)}::tstzrange`,
+      ),
+    );
+
+  const blocking = overlapping.find((row) => !row.takesOver && !row.replaces);
+  return {
+    toClose: overlapping.filter((row) => row.takesOver),
+    toReplace: overlapping.filter((row) => row.replaces),
+    conflict: blocking ? { since: rangeLower(blocking.period)?.slice(0, 10) ?? null, until: rangeUpper(blocking.period)?.slice(0, 10) ?? null } : null,
+  };
 }

@@ -14,6 +14,7 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { gameTables, valorantTablesOf } from "@gc-stats/db";
 import type { GameSlug } from "@gc-stats/db/game";
 import type { SideSource } from "./team-side";
+import { ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 
 const RECENT_MAPS = 5;
 
@@ -51,7 +52,10 @@ export async function recentPlayerIds(game: GameSlug, teamId: number, mapId: num
 
 async function rosterIds(game: GameSlug, entrantId: number, teamId: number | null): Promise<Set<number>> {
   const { entrantMembers, rosterMemberships } = gameTables(game);
-  const members = await db.select({ personId: entrantMembers.personId }).from(entrantMembers).where(eq(entrantMembers.entrantId, entrantId));
+  const members = await db
+    .select({ personId: entrantMembers.personId })
+    .from(entrantMembers)
+    .where(and(eq(entrantMembers.entrantId, entrantId), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES)));
   if (members.length > 0 || teamId === null) return new Set(members.map((r) => r.personId));
 
   const current = await db

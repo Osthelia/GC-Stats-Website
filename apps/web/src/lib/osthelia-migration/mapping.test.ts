@@ -7,9 +7,9 @@ import { gcStatsTotp, ostheliaTotp } from "./verify";
 
 describe("pronouns", () => {
   it("maps GC-Stats' numbers to text and keeps 'not set' empty", () => {
-    expect(pronounsText(0)).toBe("she/her");
-    expect(pronounsText(1)).toBe("he/him");
-    expect(pronounsText(2)).toBe("they/them");
+    expect(pronounsText(0)).toBe("She/her");
+    expect(pronounsText(1)).toBe("He/him");
+    expect(pronounsText(2)).toBe("They/them");
     expect(pronounsText(null)).toBeNull();
   });
 

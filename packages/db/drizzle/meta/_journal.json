@@ -698,22 +698,176 @@
     {
       "idx": 99,
       "version": "7",
-      "when": 1797769531950,
-      "tag": "0099_users_pronouns_text",
+      "when": 1797261986702,
+      "tag": "0099_drop_about_sections",
       "breakpoints": true
     },
     {
       "idx": 100,
       "version": "7",
-      "when": 1797930820246,
-      "tag": "0100_osthelia_organizations",
+      "when": 1797261987702,
+      "tag": "0100_drop_veto_and_news_languages",
       "breakpoints": true
     },
     {
       "idx": 101,
       "version": "7",
-      "when": 1797930839675,
-      "tag": "0101_passkey_reset_notice",
+      "when": 1797264130309,
+      "tag": "0101_petite_romulus",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1797280383743,
+      "tag": "0102_placement_range",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1797280386477,
+      "tag": "0103_drop_placement_label",
+      "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1797283776005,
+      "tag": "0104_data_explorer_cube_views",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1797287644000,
+      "tag": "0105_data_explorer_organizations",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1797288264482,
+      "tag": "0106_data_explorer_default_rule",
+      "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "7",
+      "when": 1797288795168,
+      "tag": "0107_data_explorer_org_key_blocks",
+      "breakpoints": true
+    },
+    {
+      "idx": 108,
+      "version": "7",
+      "when": 1797297478239,
+      "tag": "0108_data_explorer_round_facts",
+      "breakpoints": true
+    },
+    {
+      "idx": 109,
+      "version": "7",
+      "when": 1797466522715,
+      "tag": "0109_data_explorer_request_log",
+      "breakpoints": true
+    },
+    {
+      "idx": 110,
+      "version": "7",
+      "when": 1797466912321,
+      "tag": "0110_pressure_sample_shares",
+      "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "7",
+      "when": 1797468781177,
+      "tag": "0111_search_trigram",
+      "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "7",
+      "when": 1797521523050,
+      "tag": "0112_reactivate_on_match",
+      "breakpoints": true
+    },
+    {
+      "idx": 113,
+      "version": "7",
+      "when": 1797521868101,
+      "tag": "0113_twitch_bot",
+      "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "7",
+      "when": 1797600000000,
+      "tag": "0114_cube_views_active_stages",
+      "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "7",
+      "when": 1797722864699,
+      "tag": "0115_match_live_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "7",
+      "when": 1797731484477,
+      "tag": "0116_visit_hashes",
+      "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1797813074089,
+      "tag": "0117_x_player_signals",
+      "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1797977840290,
+      "tag": "0118_osthelia_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 119,
+      "version": "7",
+      "when": 1797991827546,
+      "tag": "0119_tournament_grid_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 120,
+      "version": "7",
+      "when": 1797992174835,
+      "tag": "0120_data_explorer_roster_points",
+      "breakpoints": true
+    },
+    {
+      "idx": 121,
+      "version": "7",
+      "when": 1798001200068,
+      "tag": "0121_open_coverage",
+      "breakpoints": true
+    },
+    {
+      "idx": 122,
+      "version": "7",
+      "when": 1798041451246,
+      "tag": "0122_osthelia_organizations",
+      "breakpoints": true
+    },
+    {
+      "idx": 123,
+      "version": "7",
+      "when": 1798041465288,
+      "tag": "0123_passkey_reset_notice",
       "breakpoints": true
     }
   ]

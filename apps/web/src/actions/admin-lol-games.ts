@@ -14,6 +14,7 @@
 
 "use server";
 
+import { MAX_NUMBER } from "@/lib/admin-validation";
 import { eq, and, ne, inArray } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { after } from "next/server";
@@ -24,7 +25,7 @@ import { draftProblem, draftStep, stepSide, type DraftEntry, type DraftProblem, 
 import { hasAccess, requireActorPermission } from "@/lib/rbac";
 import { matchTag } from "@/lib/cache-tags";
 import { getAdminMatch, type AdminMatchDetail } from "@/lib/admin-matches";
-import { maybeAutoCompleteMatchFromMaps } from "@/lib/bracket/auto-complete-match";
+import { maybeAutoCompleteMatchFromMaps, type MatchSyncWarning } from "@/lib/bracket/auto-complete-match";
 import { diffChanges, logActivity } from "@/lib/activity-log";
 import { ensurePatchCatalog, fetchChampionNamesForPatch, getBuildOptions } from "@/lib/data-dragon-client";
 import {
@@ -69,8 +70,9 @@ export type LeagueGameInput = {
   isForfeit: boolean;
   note: string;
 };
-export type LeagueGameResult = { ok: true; id: number } | { ok: false; error: "notFound" } | { ok: false; fieldErrors: LeagueGameFieldErrors };
-export type DeleteLeagueGameResult = { ok: true } | { ok: false; error: "notFound" };
+export type LeagueGameResult =
+  { ok: true; id: number; resultLocked?: boolean } | { ok: false; error: "notFound" } | { ok: false; fieldErrors: LeagueGameFieldErrors };
+export type DeleteLeagueGameResult = { ok: true; resultLocked?: boolean; resultKept?: boolean } | { ok: false; error: "notFound" };
 
 const RIOT_MATCH_ID_RE = /^[A-Z0-9]+_\d+$/;
 
@@ -91,11 +93,12 @@ function entrantOfSide(side: LeagueSide, blueEntrantId: number, entrantAId: numb
 }
 
 /** Keeps the match score in line with its games after a manual change; never fails the save itself. */
-async function syncMatchScoreFromGames(game: GameSlug, matchId: number): Promise<void> {
+async function syncMatchScoreFromGames(game: GameSlug, matchId: number): Promise<MatchSyncWarning | undefined> {
   try {
-    await maybeAutoCompleteMatchFromMaps(game, matchId);
+    return await maybeAutoCompleteMatchFromMaps(game, matchId);
   } catch (err) {
     console.warn("[admin-lol-games] match score sync failed for match #%s: %s", matchId, err instanceof Error ? err.message : String(err));
+    return undefined;
   }
 }
 
@@ -110,7 +113,7 @@ async function validateLeagueGameInput(
   const fieldErrors: LeagueGameFieldErrors = {};
 
   const order = Number(input.order);
-  if (!Number.isInteger(order) || order < 1) {
+  if (!Number.isInteger(order) || order < 1 || order > MAX_NUMBER) {
     fieldErrors.order = "invalid";
   } else {
     const [conflict] = await db
@@ -194,11 +197,11 @@ export async function addLeagueGame(game: GameSlug, tournamentId: number, matchI
     );
     return row;
   });
-  await syncMatchScoreFromGames(game, matchId);
+  const resultLocked = (await syncMatchScoreFromGames(game, matchId)) === "resultLocked";
   updateTag(matchTag(game, matchId));
   after(() => ensurePatchCatalog(match.patch));
 
-  return { ok: true, id: created.id };
+  return { ok: true, id: created.id, resultLocked };
 }
 
 export async function updateLeagueGame(
@@ -244,11 +247,11 @@ export async function updateLeagueGame(
       );
     }
   });
-  await syncMatchScoreFromGames(game, matchId);
+  const resultLocked = (await syncMatchScoreFromGames(game, matchId)) === "resultLocked";
   updateTag(matchTag(game, matchId));
   after(() => ensurePatchCatalog(match.patch));
 
-  return { ok: true, id: gameId };
+  return { ok: true, id: gameId, resultLocked };
 }
 
 export type LeagueDraftInput = {
@@ -410,10 +413,10 @@ export async function deleteLeagueGame(game: GameSlug, tournamentId: number, mat
       tx,
     );
   });
-  await syncMatchScoreFromGames(game, matchId);
+  const warning = await syncMatchScoreFromGames(game, matchId);
   updateTag(matchTag(game, matchId));
 
-  return { ok: true };
+  return { ok: true, resultLocked: warning === "resultLocked", resultKept: warning === "resultKept" };
 }
 
 // --- Liquipedia wikicode import --------------------------------------------

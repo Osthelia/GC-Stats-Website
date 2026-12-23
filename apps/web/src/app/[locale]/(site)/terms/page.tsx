@@ -18,11 +18,11 @@ export default function TermsPage() {
   const lastUpdated = formatLastUpdated(useLocale());
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 px-6 py-16">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-6 px-6 py-9 pb-[72px]">
       <LegalPageHeader title={t("title")} lastUpdated={t("lastUpdated", { date: lastUpdated })} />
       <LegalIntro>{t("intro")}</LegalIntro>
 
-      <div className="space-y-5 pt-6">
+      <div className="space-y-6">
         <SectionCard icon={icons.info} title={t("service.title")}>
           <SectionText>{t("service.text")}</SectionText>
         </SectionCard>

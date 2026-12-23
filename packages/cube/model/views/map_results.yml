@@ -1,0 +1,11 @@
+views:
+  - name: map_results
+    description: >
+      Map outcomes seen from each team, one row per team per map: maps won,
+      map win rate, rounds won and lost, attack and defense round win rates, by
+      map, opponent, tournament or patch. Every map appears once for each team.
+    cubes:
+      - join_path: val_map_results
+        includes: "*"
+        excludes:
+          - id

@@ -10,9 +10,10 @@ import type { Metadata } from "next";
 import { Bot } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card, CardContent } from "@osthelia/dashboard-ui/components/card";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 import { requireDiscordAccess } from "@/lib/dashboard-rbac";
 import { listManageableGuilds } from "@/lib/discord-bot/guilds";
@@ -35,17 +36,14 @@ export default async function DashboardDiscordServersPage({ params }: { params: 
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{t("serversTitle")}</h1>
-        <p className="text-sm text-muted-foreground">{t("serversSubtitle")}</p>
-      </div>
+      <PageHeader variant="plain" title={t("serversTitle")} subtitle={t("serversSubtitle")} />
 
       {!result.ok ? (
         <Card>
           <CardContent className="flex flex-col items-start gap-3">
             <p className="text-sm text-muted-foreground">{t("serversUnavailable")}</p>
-            <Button variant="outline" size="sm" render={<Link href="/settings/account" />}>
-              {t("reconnectDiscord")}
+            <Button variant="outline" size="sm" asChild>
+              <Link href="/settings/account">{t("reconnectDiscord")}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -60,7 +58,7 @@ export default async function DashboardDiscordServersPage({ params }: { params: 
           {result.guilds.map((guild) => {
             const inviteUrl = guild.botJoined ? null : getGcsBotInviteUrl(guild.id);
             return (
-              <div key={guild.id} className="flex flex-col gap-4 rounded-lg border bg-card p-4">
+              <div key={guild.id} className="flex flex-col gap-4 rounded-xl border bg-card p-4">
                 <div className="flex items-center gap-3">
                   <OrgLogoTile name={guild.name} logoUrl={guild.iconUrl} className="size-10" />
                   <div className="min-w-0 flex-1">
@@ -75,14 +73,18 @@ export default async function DashboardDiscordServersPage({ params }: { params: 
                   </div>
                 </div>
                 {guild.botJoined ? (
-                  <Button variant="outline" size="sm" render={<Link href={`/dashboard/discord/${guild.id}`} />}>
-                    <Bot />
-                    {t("configure")}
+                  <Button variant="outline" size="sm" asChild>
+                    <Link href={`/dashboard/discord/${guild.id}`}>
+                      <Bot />
+                      {t("configure")}
+                    </Link>
                   </Button>
                 ) : inviteUrl ? (
-                  <Button size="sm" render={<a href={inviteUrl} target="_blank" rel="noopener noreferrer" />}>
-                    <Bot />
-                    {t("addBot")}
+                  <Button size="sm" asChild>
+                    <a href={inviteUrl} target="_blank" rel="noopener noreferrer">
+                      <Bot />
+                      {t("addBot")}
+                    </a>
                   </Button>
                 ) : (
                   <p className="text-xs text-muted-foreground">{t("botUnavailable")}</p>

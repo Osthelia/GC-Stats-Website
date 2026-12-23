@@ -17,11 +17,11 @@ export default function BecomePublisherPage() {
   const t = useTranslations("becomePublisher");
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 px-6 py-16">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-6 px-6 py-9 pb-[72px]">
       <LegalPageHeader title={t("title")} />
       <LegalIntro>{t("intro")}</LegalIntro>
 
-      <div className="space-y-5 pt-6">
+      <div className="space-y-6">
         <SectionCard icon={icons.info} title={t("what.title")}>
           <SectionText>{t("what.body")}</SectionText>
         </SectionCard>

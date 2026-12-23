@@ -26,10 +26,12 @@ import { pruneOpenDataLogs } from "./jobs/prune-opendata-logs";
 import { dispatchWebhooks } from "./jobs/dispatch-webhooks";
 import { pruneWebhookLogs } from "./jobs/prune-webhook-logs";
 import { dispatchDiscordBot } from "./jobs/dispatch-discord-bot";
-import { rosterWatch } from "./jobs/roster-watch";
 import { refreshEsportsAccounts } from "./jobs/refresh-esports-accounts";
 import { autoFetchMaps } from "./jobs/auto-fetch-maps";
+import { syncOpenCoverage } from "./jobs/sync-open-coverage";
+import { rebuildExplorerFacts, refreshExplorerFacts } from "./jobs/refresh-explorer-facts";
 import { isNoopSummary } from "./for-each-game";
+import { sendVisitCounts } from "./jobs/send-visit-counts";
 import { startCronCheckIn } from "./cron-monitor";
 import * as Sentry from "@sentry/nextjs";
 export type ScheduledJob = { name: string; cron: string; run: () => Promise<string> };
@@ -48,12 +50,15 @@ export const jobs: ScheduledJob[] = [
   { name: "flush-change-request-discord-notices", cron: "* * * * *", run: flushChangeRequestDiscordNotices },
   { name: "deactivate-inactive-entities", cron: "10 0 1 * *", run: deactivateInactiveEntities },
   { name: "prune-opendata-logs", cron: "0 0 * * *", run: pruneOpenDataLogs },
+  { name: "send-visit-counts", cron: "0 0 * * *", run: () => sendVisitCounts() },
   { name: "dispatch-webhooks", cron: "* * * * *", run: dispatchWebhooks },
   { name: "prune-webhook-logs", cron: "0 0 * * *", run: pruneWebhookLogs },
   { name: "dispatch-discord-bot", cron: "* * * * *", run: dispatchDiscordBot },
-  { name: "roster-watch", cron: "0 6 * * *", run: rosterWatch },
   { name: "refresh-esports-accounts", cron: "0 0 * * *", run: refreshEsportsAccounts },
   { name: "auto-fetch-maps", cron: "* * * * *", run: autoFetchMaps },
+  { name: "sync-open-coverage", cron: "* * * * *", run: syncOpenCoverage },
+  { name: "refresh-explorer-facts", cron: "*/15 * * * *", run: refreshExplorerFacts },
+  { name: "rebuild-explorer-facts", cron: "0 0 * * *", run: rebuildExplorerFacts },
 ];
 /** Runs every job matching this cron expression, sequentially, swallowing individual failures. Used by the /api/internal/cron route. */
 export async function runJobsForCron(cronExpr: string): Promise<void> {

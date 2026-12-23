@@ -2,8 +2,7 @@
  * GC-Stats - Proxy utilities
  *
  * i18n routing middleware (Next.js 16 renamed the "middleware" file
- * convention to "proxy"), matches all routes except API, Osthelia ID's
- * /o-id paths (rewritten to it by next.config.mjs), internal Next.js
+ * convention to "proxy"), matches all routes except API, internal Next.js
  * assets, and files with an extension. Also completes game-less URLs of
  * per-game pages: an entity ("/team/3") goes to the default game, the other
  * pages ("/search") to the game the visitor browsed last. Remembers the game
@@ -15,18 +14,30 @@
  */
 
 import createMiddleware from "next-intl/middleware";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { DEFAULT_GAME, isGameSlug } from "@gc-stats/db/game";
 import { routing } from "./i18n/routing";
 import { isLegacyEntityPath, withGame } from "./lib/game-href";
 import { fallbackPublicGame, isGamePublic } from "./lib/public-games";
+import { recordVisit } from "./lib/visit-count";
 
 const GAME_COOKIE = "gcs-game";
 const GAME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 const intlMiddleware = createMiddleware(routing);
 
-export default function proxy(request: NextRequest) {
+export default function proxy(request: NextRequest, event: NextFetchEvent) {
+  // Forwarded to Osthelia ID by next.config: no locale, no visit. It requires the client's address, which only
+  // development, without an ingress, lacks.
+  if (request.nextUrl.pathname.startsWith("/o-id/")) {
+    const headers = new Headers(request.headers);
+    if (process.env.NODE_ENV === "development" && !headers.has("x-forwarded-for")) headers.set("x-forwarded-for", "127.0.0.1");
+    return NextResponse.next({ request: { headers } });
+  }
+
+  // Runs after the response, a visit never slows a page down.
+  if (request.method === "GET") event.waitUntil(recordVisit(request.headers));
+
   const { pathname, search } = request.nextUrl;
   const parts = pathname.split("/").filter(Boolean);
   const locale = parts[0] && (routing.locales as readonly string[]).includes(parts[0]) ? parts[0] : null;
@@ -54,5 +65,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|o-id(?:/|$)|_next|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|.*\\..*).*)", "/o-id/:path*"],
 };

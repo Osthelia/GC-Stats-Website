@@ -1,0 +1,3 @@
+ALTER TABLE "data_explorer_org_grants" DROP CONSTRAINT "data_explorer_org_grants_target_check";--> statement-breakpoint
+CREATE UNIQUE INDEX "data_explorer_org_grants_default_unique" ON "data_explorer_org_grants" USING btree ("organization_id") WHERE "data_explorer_org_grants"."user_id" IS NULL AND "data_explorer_org_grants"."role_id" IS NULL;--> statement-breakpoint
+ALTER TABLE "data_explorer_org_grants" ADD CONSTRAINT "data_explorer_org_grants_target_check" CHECK ("data_explorer_org_grants"."user_id" IS NULL OR "data_explorer_org_grants"."role_id" IS NULL);

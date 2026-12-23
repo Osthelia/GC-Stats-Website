@@ -12,8 +12,8 @@
 import { or } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { organizations } from "@gc-stats/db";
-import { typoVariants } from "@/lib/search-typo";
-import { foldedIlike } from "@/lib/db-search";
+import { searchTermWords } from "@/lib/search-typo";
+import { specialCharFoldedIlike, matchAllWords } from "@/lib/db-search";
 
 export type OrganizationPickerResult = { id: number; name: string; slug: string };
 
@@ -24,8 +24,10 @@ export async function searchOrganizationsQuery(query: string): Promise<Organizat
     return db.select({ id: organizations.id, name: organizations.name, slug: organizations.slug }).from(organizations).orderBy(organizations.name).limit(8);
   }
 
-  const variants = typoVariants(q.toLowerCase());
-  const clauses = variants.flatMap((v) => [foldedIlike(organizations.name, v), foldedIlike(organizations.slug, v)]);
+  const words = matchAllWords(searchTermWords(q), (v) => [specialCharFoldedIlike(organizations.name, v), specialCharFoldedIlike(organizations.slug, v)]);
+  const clauses = words ? [words] : [];
+
+  if (clauses.length === 0) return [];
 
   return db
     .select({ id: organizations.id, name: organizations.name, slug: organizations.slug })

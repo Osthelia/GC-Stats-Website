@@ -12,6 +12,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Download, Loader2 } from "lucide-react";
+import type { GameSlug } from "@gc-stats/db/game";
 import { openDataExportFileName, type OpenDataDataset, type OpenDataErrorCode } from "@/lib/opendata/datasets-meta";
 import { cn } from "@/lib/utils";
 
@@ -20,10 +21,12 @@ import { cn } from "@/lib/utils";
  * `selection` holds the search and column filter params, the export then only has the matching rows.
  */
 export function OpenDataDownloadButton({
+  game,
   dataset,
   variant = "primary",
   selection = "",
 }: {
+  game: GameSlug;
   dataset: OpenDataDataset;
   variant?: "primary" | "secondary";
   selection?: string;
@@ -34,7 +37,7 @@ export function OpenDataDownloadButton({
   async function handleClick() {
     setLoading(true);
     try {
-      const response = await fetch(`/api/opendata/${dataset}/export${selection ? `?${selection}` : ""}`);
+      const response = await fetch(`/api/${game}/opendata/${dataset}/export${selection ? `?${selection}` : ""}`);
       if (!response.ok) {
         const body = (await response.json().catch(() => ({}))) as { error?: OpenDataErrorCode };
         toast.error(t(`errors.${body.error ?? "internal_error"}`));
@@ -46,7 +49,7 @@ export function OpenDataDownloadButton({
       anchor.href = url;
       // The server name says whether it really filtered the rows.
       const serverName = /filename="([^"]+)"/.exec(response.headers.get("Content-Disposition") ?? "")?.[1];
-      anchor.download = serverName ?? openDataExportFileName(dataset, selection !== "", new Date().toISOString().slice(0, 10));
+      anchor.download = serverName ?? openDataExportFileName(game, dataset, selection !== "", new Date().toISOString().slice(0, 10));
       anchor.click();
       // Revoking in the same tick can cancel the download in some browsers.
       setTimeout(() => URL.revokeObjectURL(url), 60_000);

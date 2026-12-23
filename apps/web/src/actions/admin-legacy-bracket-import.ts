@@ -14,6 +14,7 @@
 
 "use server";
 
+import { MAX_NUMBER } from "@/lib/admin-validation";
 import { eq, and } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
@@ -67,8 +68,8 @@ export async function generateLegacyBracketShape(game: GameSlug, input: Generate
   if (entrantCount < 2) return { ok: false, error: "notEnoughEntrants" };
   if (input.format === "triple_elimination" && entrantCount < 3) return { ok: false, error: "notEnoughEntrantsTriple" };
   if (input.format === "gsl_group" && entrantCount !== 4) return { ok: false, error: "gslRequiresFour" };
-  if (!Number.isInteger(input.bestOf) || input.bestOf < 1) return { ok: false, error: "invalidBestOf" };
-  if (!Number.isInteger(input.grandFinalBestOf) || input.grandFinalBestOf < 1) return { ok: false, error: "invalidBestOf" };
+  if (!Number.isInteger(input.bestOf) || input.bestOf < 1 || input.bestOf > 99) return { ok: false, error: "invalidBestOf" };
+  if (!Number.isInteger(input.grandFinalBestOf) || input.grandFinalBestOf < 1 || input.grandFinalBestOf > 99) return { ok: false, error: "invalidBestOf" };
 
   async function makeContainer(name: string, containerType: "bracket" | "group" = "bracket", config: Record<string, unknown> = {}) {
     const [row] = await db
@@ -338,8 +339,8 @@ export async function addLegacyTargetMatch(game: GameSlug, input: AddLegacyTarge
   const { matches } = gameTables(game);
   await requireTournamentsActor(game);
 
-  if (!Number.isInteger(input.round) || input.round < 1) return { ok: false, error: "invalidRound" };
-  if (!Number.isInteger(input.bestOf) || input.bestOf < 1) return { ok: false, error: "invalidBestOf" };
+  if (!Number.isInteger(input.round) || input.round < 1 || input.round > MAX_NUMBER) return { ok: false, error: "invalidRound" };
+  if (!Number.isInteger(input.bestOf) || input.bestOf < 1 || input.bestOf > 99) return { ok: false, error: "invalidBestOf" };
   if (!(await isLegacyTargetContainer(game, input.containerId, input.stageId))) return { ok: false, error: "containerNotFound" };
 
   await db.insert(matches).values({ containerId: input.containerId, round: input.round, bestOf: input.bestOf, status: "pending" });
@@ -378,8 +379,9 @@ export async function moveLegacyTargetMatch(game: GameSlug, input: MoveLegacyTar
   const { matches } = gameTables(game);
   await requireTournamentsActor(game);
 
-  if (!Number.isInteger(input.round) || input.round < 1) return { ok: false, error: "invalidRound" };
-  if (input.displayOrder !== null && (!Number.isInteger(input.displayOrder) || input.displayOrder < 0)) return { ok: false, error: "invalidPosition" };
+  if (!Number.isInteger(input.round) || input.round < 1 || input.round > MAX_NUMBER) return { ok: false, error: "invalidRound" };
+  if (input.displayOrder !== null && (!Number.isInteger(input.displayOrder) || input.displayOrder < 0 || input.displayOrder > MAX_NUMBER))
+    return { ok: false, error: "invalidPosition" };
 
   const loaded = await loadMatchWithContainer(game, input.matchId, input.stageId);
   if (!loaded) return { ok: false, error: "notFound" };

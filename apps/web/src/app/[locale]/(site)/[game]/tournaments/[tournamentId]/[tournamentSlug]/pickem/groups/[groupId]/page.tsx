@@ -92,7 +92,7 @@ export default async function PickemGroupDetailPage({
     <div>
       <TournamentHeader game={game} tournament={tournament} basePath={basePath} activeTab="pickem" />
 
-      <div className="mx-auto flex max-w-[1000px] flex-col gap-6 px-6 py-7 pb-[70px]">
+      <div className="mx-auto flex max-w-[clamp(1500px,88vw,2400px)] flex-col gap-6 px-6 py-7 pb-[70px]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="flex items-center gap-2 text-xl font-bold">
             {group.name}

@@ -12,9 +12,9 @@
 
 import { headers } from "next/headers";
 import { ostheliaServer } from "@/lib/osthelia";
-import { upsertGcStatsUser } from "@/lib/osthelia-profile";
+import { mirrorOstheliaUser } from "@/lib/osthelia-user-mirror";
 
 export async function refreshProfileCopy(): Promise<void> {
   const session = await ostheliaServer.getSession(await headers());
-  if (session) await ostheliaServer.ensureSiteUser(session, upsertGcStatsUser);
+  if (session) await ostheliaServer.ensureSiteUser(session, mirrorOstheliaUser);
 }

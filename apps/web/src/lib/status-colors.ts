@@ -40,3 +40,24 @@ export function stageContainerStatusBadgeClass(status: string): string {
 export function mapCompletedBadgeClass(isCompleted: boolean): string {
   return isCompleted ? GRAY : GREEN;
 }
+
+type StatusBadgeVariant = "destructive" | "secondary" | "success";
+
+/** Dashboard V2 badge variants of the same statuses (live red, finished gray, upcoming green). */
+export function tournamentStatusBadgeVariant(status: string): StatusBadgeVariant {
+  if (status === "live") return "destructive";
+  if (status === "finished") return "secondary";
+  return "success";
+}
+
+export function stageContainerStatusBadgeVariant(status: string): StatusBadgeVariant {
+  if (status === "active") return "destructive";
+  if (status === "completed") return "secondary";
+  return "success";
+}
+
+export function matchStatusBadgeVariant(status: string): StatusBadgeVariant {
+  if (status === "live") return "destructive";
+  if (status === "completed") return "secondary";
+  return "success";
+}

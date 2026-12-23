@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - edit-person-profile-dialog
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -11,11 +11,12 @@
 import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { CountrySelect } from "@/components/admin/country-select";
 import { TagsInput } from "@/components/admin/tags-input";
 import {
@@ -164,149 +165,140 @@ export function EditPersonProfileDialog({
           }}
         />
       )}
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("editProfileTitle", { handle })}</DialogTitle>
-            <DialogDescription>{t("editProfileDescription")}</DialogDescription>
-          </DialogHeader>
-
-          {loading ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">{t("editProfileLoading")}</p>
-          ) : (
-            <div className="flex flex-col gap-5 py-2">
-              <div className="flex flex-col gap-3">
-                <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">{t("editProfileBasicSection")}</p>
-                <FormField label={t("editProfilePhotoLabel")} htmlFor="edit-person-photo" hint={t("editProfilePhotoNotes")} error={err("photo")}>
-                  <div className="flex items-center gap-3">
-                    <OrgLogoTile name={editHandle || handle} logoUrl={photoPreview ?? photoUrl} className="size-20 rounded-lg border text-xl" />
-                    <Button
-                      id="edit-person-photo"
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      disabled={isPending}
-                      onClick={() => setPhotoDialogOpen(true)}
-                      aria-invalid={!!fieldErrors.photo}
-                    >
-                      {photoPreview || photoUrl ? t("editProfilePhotoReplace") : t("editProfilePhotoChoose")}
-                    </Button>
-                  </div>
-                </FormField>
-                <FormField label={t("editProfileHandleLabel")} htmlFor="edit-person-handle" required error={err("handle")}>
-                  <Input id="edit-person-handle" value={editHandle} onChange={(e) => setEditHandle(e.target.value)} aria-invalid={!!fieldErrors.handle} />
-                </FormField>
-                <div className="grid grid-cols-2 gap-3">
-                  <FormField label={t("editProfileFirstNameLabel")} htmlFor="edit-person-first-name">
-                    <Input id="edit-person-first-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
-                  </FormField>
-                  <FormField label={t("editProfileLastNameLabel")} htmlFor="edit-person-last-name">
-                    <Input id="edit-person-last-name" value={lastName} onChange={(e) => setLastName(e.target.value)} />
-                  </FormField>
+      <AdminFormDialog
+        open={open}
+        onOpenChange={setOpen}
+        title={t("editProfileTitle", { handle })}
+        description={t("editProfileDescription")}
+        submitLabel={isPending ? t("editProfileSaving") : t("save")}
+        cancelLabel={t("createPersonCancel")}
+        onSubmit={handleSave}
+        pending={isPending}
+        submitDisabled={loading}
+        size="lg"
+      >
+        {loading ? (
+          <p className="flex items-center justify-center gap-2 py-6 text-sm text-muted-foreground">
+            <Spinner />
+            {t("editProfileLoading")}
+          </p>
+        ) : (
+          <div className="flex flex-col gap-5 py-2">
+            <div className="flex flex-col gap-3">
+              <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">{t("editProfileBasicSection")}</p>
+              <AdminField label={t("editProfilePhotoLabel")} htmlFor="edit-person-photo" hint={t("editProfilePhotoNotes")} error={err("photo")}>
+                <div className="flex items-center gap-3">
+                  <OrgLogoTile name={editHandle || handle} logoUrl={photoPreview ?? photoUrl} className="size-20 rounded-lg border text-xl" />
+                  <Button
+                    id="edit-person-photo"
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={isPending}
+                    onClick={() => setPhotoDialogOpen(true)}
+                    aria-invalid={!!fieldErrors.photo}
+                  >
+                    {photoPreview || photoUrl ? t("editProfilePhotoReplace") : t("editProfilePhotoChoose")}
+                  </Button>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <FormField label={t("editProfileCountryLabel")} htmlFor="edit-person-country" error={err("countryCode")}>
-                    <CountrySelect
-                      id="edit-person-country"
-                      value={countryCode}
-                      onChange={setCountryCode}
-                      placeholder={t("createPersonCountryPlaceholder")}
-                      clearLabel={t("createPersonCountryClear")}
-                      invalid={!!fieldErrors.countryCode}
-                    />
-                  </FormField>
-                  <FormField label={t("editProfilePronounsLabel")} htmlFor="edit-person-pronouns" error={err("pronouns")}>
-                    <Select
-                      items={{
-                        none: t("editProfilePronounsNone"),
-                        [PRONOUN_VALUES[0]]: t("editProfilePronounFeminine"),
-                        [PRONOUN_VALUES[1]]: t("editProfilePronounMasculine"),
-                        [PRONOUN_VALUES[2]]: t("editProfilePronounNeutral"),
-                      }}
-                      value={pronouns || "none"}
-                      onValueChange={(v) => setPronouns(v && v !== "none" ? v : "")}
-                    >
-                      <SelectTrigger id="edit-person-pronouns" aria-invalid={!!fieldErrors.pronouns} className="w-full">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="none">{t("editProfilePronounsNone")}</SelectItem>
-                        <SelectItem value={PRONOUN_VALUES[0]}>{t("editProfilePronounFeminine")}</SelectItem>
-                        <SelectItem value={PRONOUN_VALUES[1]}>{t("editProfilePronounMasculine")}</SelectItem>
-                        <SelectItem value={PRONOUN_VALUES[2]}>{t("editProfilePronounNeutral")}</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </FormField>
-                </div>
+              </AdminField>
+              <AdminField label={t("editProfileHandleLabel")} htmlFor="edit-person-handle" required error={err("handle")}>
+                <Input id="edit-person-handle" value={editHandle} onChange={(e) => setEditHandle(e.target.value)} aria-invalid={!!fieldErrors.handle} />
+              </AdminField>
+              <div className="grid grid-cols-2 gap-3">
+                <AdminField label={t("editProfileFirstNameLabel")} htmlFor="edit-person-first-name">
+                  <Input id="edit-person-first-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+                </AdminField>
+                <AdminField label={t("editProfileLastNameLabel")} htmlFor="edit-person-last-name">
+                  <Input id="edit-person-last-name" value={lastName} onChange={(e) => setLastName(e.target.value)} />
+                </AdminField>
               </div>
-
-              <div className="flex flex-col gap-3 border-t pt-4">
-                <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">{t("editProfileAdvancedSection")}</p>
-                <div className="grid grid-cols-2 gap-3">
-                  {gameHasVlr(game) && (
-                    <FormField label={t("editProfileVlrIdLabel")} htmlFor="edit-person-vlr-id" error={err("vlrId")}>
-                      <Input
-                        id="edit-person-vlr-id"
-                        inputMode="numeric"
-                        value={vlrId}
-                        onChange={(e) => setVlrId(e.target.value)}
-                        aria-invalid={!!fieldErrors.vlrId}
-                      />
-                    </FormField>
-                  )}
-                  <FormField label={t("editProfileLiquipediaLabel")} htmlFor="edit-person-liquipedia" error={err("liquipediaLink")}>
-                    <Input
-                      id="edit-person-liquipedia"
-                      value={liquipediaLink}
-                      onChange={(e) => setLiquipediaLink(e.target.value)}
-                      aria-invalid={!!fieldErrors.liquipediaLink}
-                    />
-                  </FormField>
-                </div>
-
-                <FormField label={t("editProfileAliasesLabel")} htmlFor="edit-person-aliases">
-                  <TagsInput
-                    value={aliases}
-                    onChange={setAliases}
-                    placeholder={t("editProfileAliasesPlaceholder")}
-                    addLabel={t("editProfileAliasesAdd")}
-                    emptyLabel={t("editProfileAliasesEmpty")}
-                    removeLabel={t("editProfileAliasesRemove")}
+              <div className="grid grid-cols-2 gap-3">
+                <AdminField label={t("editProfileCountryLabel")} htmlFor="edit-person-country" error={err("countryCode")}>
+                  <CountrySelect
+                    id="edit-person-country"
+                    value={countryCode}
+                    onChange={setCountryCode}
+                    placeholder={t("createPersonCountryPlaceholder")}
+                    clearLabel={t("createPersonCountryClear")}
+                    invalid={!!fieldErrors.countryCode}
                   />
-                </FormField>
-
-                <div className="grid grid-cols-2 gap-3">
-                  {PERSON_SOCIAL_KEYS.map((key) => (
-                    <FormField
-                      key={key}
-                      label={t(`socialLabels.${key}`)}
-                      htmlFor={`edit-person-social-${key}`}
-                      hint={key === "discord" ? t("discordIdHint") : undefined}
-                      error={fieldErrors.socials?.[key] ? t(`error.${fieldErrors.socials[key]}` as "error.invalid") : undefined}
-                    >
-                      <Input
-                        id={`edit-person-social-${key}`}
-                        value={socials[key] ?? ""}
-                        onChange={(e) => setSocials((prev) => ({ ...prev, [key]: e.target.value }))}
-                        aria-invalid={!!fieldErrors.socials?.[key]}
-                      />
-                    </FormField>
-                  ))}
-                </div>
+                </AdminField>
+                <AdminField label={t("editProfilePronounsLabel")} htmlFor="edit-person-pronouns" error={err("pronouns")}>
+                  <AdminSelectField
+                    id="edit-person-pronouns"
+                    searchable={false}
+                    invalid={!!fieldErrors.pronouns}
+                    options={[
+                      { value: "none", label: t("editProfilePronounsNone") },
+                      { value: PRONOUN_VALUES[0], label: t("editProfilePronounFeminine") },
+                      { value: PRONOUN_VALUES[1], label: t("editProfilePronounMasculine") },
+                      { value: PRONOUN_VALUES[2], label: t("editProfilePronounNeutral") },
+                    ]}
+                    value={pronouns || "none"}
+                    onValueChange={(v) => setPronouns(v !== "none" ? v : "")}
+                  />
+                </AdminField>
               </div>
             </div>
-          )}
 
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
-              {t("createPersonCancel")}
-            </Button>
-            <Button onClick={handleSave} disabled={isPending || loading}>
-              {isPending ? t("editProfileSaving") : t("save")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+            <div className="flex flex-col gap-3 border-t pt-4">
+              <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">{t("editProfileAdvancedSection")}</p>
+              <div className="grid grid-cols-2 gap-3">
+                {gameHasVlr(game) && (
+                  <AdminField label={t("editProfileVlrIdLabel")} htmlFor="edit-person-vlr-id" error={err("vlrId")}>
+                    <Input
+                      id="edit-person-vlr-id"
+                      inputMode="numeric"
+                      value={vlrId}
+                      onChange={(e) => setVlrId(e.target.value)}
+                      aria-invalid={!!fieldErrors.vlrId}
+                    />
+                  </AdminField>
+                )}
+                <AdminField label={t("editProfileLiquipediaLabel")} htmlFor="edit-person-liquipedia" error={err("liquipediaLink")}>
+                  <Input
+                    id="edit-person-liquipedia"
+                    value={liquipediaLink}
+                    onChange={(e) => setLiquipediaLink(e.target.value)}
+                    aria-invalid={!!fieldErrors.liquipediaLink}
+                  />
+                </AdminField>
+              </div>
+
+              <AdminField label={t("editProfileAliasesLabel")} htmlFor="edit-person-aliases">
+                <TagsInput
+                  value={aliases}
+                  onChange={setAliases}
+                  placeholder={t("editProfileAliasesPlaceholder")}
+                  addLabel={t("editProfileAliasesAdd")}
+                  emptyLabel={t("editProfileAliasesEmpty")}
+                  removeLabel={t("editProfileAliasesRemove")}
+                />
+              </AdminField>
+
+              <div className="grid grid-cols-2 gap-3">
+                {PERSON_SOCIAL_KEYS.map((key) => (
+                  <AdminField
+                    key={key}
+                    label={t(`socialLabels.${key}`)}
+                    htmlFor={`edit-person-social-${key}`}
+                    hint={key === "discord" ? t("discordIdHint") : undefined}
+                    error={fieldErrors.socials?.[key] ? t(`error.${fieldErrors.socials[key]}` as "error.invalid") : undefined}
+                  >
+                    <Input
+                      id={`edit-person-social-${key}`}
+                      value={socials[key] ?? ""}
+                      onChange={(e) => setSocials((prev) => ({ ...prev, [key]: e.target.value }))}
+                      aria-invalid={!!fieldErrors.socials?.[key]}
+                    />
+                  </AdminField>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </AdminFormDialog>
     </>
   );
 }
