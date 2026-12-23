@@ -18,6 +18,7 @@ import {
   MAX_LIMIT,
   MAX_ORDER,
   SUB_FIELDS,
+  UNSCOPED_VIEWS,
   type ExplorerFilter,
   type ExplorerQuery,
   type ExplorerSchema,
@@ -57,7 +58,7 @@ export function normalizeModelQuery(input: unknown, schema: ExplorerSchema, now:
     });
 
   const namesEntity = filters.some((f) => f.operator === "equals" && (f.member in ENTITY_FILTERS || (f.member in COMPANION_IDS && f.member !== "stage_name")));
-  if (!namesEntity && !filters.some((f) => f.operator === "inDateRange")) {
+  if (!UNSCOPED_VIEWS.includes(view.name) && !namesEntity && !filters.some((f) => f.operator === "inDateRange")) {
     const from = new Date(now.getTime() - DEFAULT_PERIOD_DAYS * 86_400_000);
     filters.push({ member: "played_at", operator: "inDateRange", values: [from.toISOString().slice(0, 10), now.toISOString().slice(0, 10)] });
   }

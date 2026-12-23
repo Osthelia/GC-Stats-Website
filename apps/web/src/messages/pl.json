@@ -9548,7 +9548,9 @@
       "player_rounds": "Rundy zawodniczek",
       "kills": "Zabójstwa",
       "damage": "Obrażenia",
-      "vetos": "Veta map"
+      "vetos": "Veta map",
+      "rosters": "Składy",
+      "points": "Punkty rankingowe"
     },
     "form": {
       "view": "Dane",
@@ -9881,7 +9883,28 @@
       "total_clutches_1v4_won": "Wygrane clutche 1v4",
       "total_clutches_1v4_played": "Rozegrane clutche 1v4",
       "total_clutches_1v5_won": "Wygrane clutche 1v5",
-      "total_clutches_1v5_played": "Rozegrane clutche 1v5"
+      "total_clutches_1v5_played": "Rozegrane clutche 1v5",
+      "role": "Rola",
+      "joined_at": "Data dołączenia",
+      "left_at": "Data odejścia",
+      "is_current": "Obecny członek",
+      "is_inactive": "Nieaktywny",
+      "days_in_team": "Dni w drużynie",
+      "total_players": "Osoby",
+      "total_stints": "Okresy gry",
+      "avg_days_in_team": "Średnia liczba dni w drużynie",
+      "max_days_in_team": "Najdłuższy czas w drużynie (dni)",
+      "ranking_name": "Ranking",
+      "point_source": "Źródło punktów",
+      "ranking_category": "Kategoria korekty",
+      "adjustment_reason": "Powód korekty",
+      "placement": "Miejsce",
+      "awarded_at": "Data przyznania",
+      "total_points": "Punkty",
+      "total_placement_points": "Punkty za miejsca",
+      "total_match_points": "Punkty za wygrane mecze",
+      "total_adjustment_points": "Punkty z korekt",
+      "best_placement": "Najlepsze miejsce"
     },
     "askTitle": "Zadaj pytanie",
     "askSubtitle": "Zapytaj o statystyki Game Changers własnymi słowami i otrzymaj tabelę oraz wykres.",
@@ -9986,7 +10009,9 @@
         "player_rounds": "Co każda zawodniczka zrobiła w rundzie: zabójstwa wg broni, pierwsze zabójstwo, przeżycie, obrażenia, ekwipunek, clutche, podłożenia i rozbrojenia oraz wynik rundy.",
         "kills": "Każde zabójstwo: kto kogo, jaką bronią, kiedy, z jakiej odległości, ilu było żywych i czy runda została wygrana.",
         "damage": "Obrażenia między dwiema zawodniczkami w każdej rundzie, z trafieniami w głowę, tułów i nogi.",
-        "vetos": "Wybory, bany i mapy decydujące, wybrana strona oraz czy drużyna wygrała potem mapę i mecz."
+        "vetos": "Wybory, bany i mapy decydujące, wybrana strona oraz czy drużyna wygrała potem mapę i mecz.",
+        "rosters": "Zawodniczki i sztab każdej drużyny: rola, daty dołączenia i odejścia, obecni lub byli członkowie oraz czas w drużynie.",
+        "points": "Punkty rankingowe drużyn: miejsca, wygrane mecze i ręczne korekty."
       },
       "dataScope": "Liczone są tylko zakończone mapy i mecze z opublikowanych turniejów, które są nadal aktywne.",
       "limitsTitle": "Limity",

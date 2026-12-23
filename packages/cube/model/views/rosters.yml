@@ -1,0 +1,9 @@
+views:
+  - name: rosters
+    description: >
+      Team rosters and transfers, one row per stint of a player or staff member in a team, with role, join and leave dates.
+    cubes:
+      - join_path: val_rosters
+        includes: "*"
+        excludes:
+          - id

@@ -368,4 +368,32 @@ export const EVAL_QUESTIONS: EvalQuestion[] = [
     dimensions: ["player_handle"],
     filters: [["player_country_code", "ESP"]],
   }),
+
+  ask("Who is currently on the Karmine Corp GC roster?", {
+    view: "rosters",
+    measures: [["total_players", "total_stints", "avg_days_in_team", "max_days_in_team"]],
+    dimensions: ["player_handle"],
+    filters: [
+      ["team_name", "Karmine"],
+      ["is_current", "true"],
+    ],
+  }),
+  ask("Dans quelles équipes a joué cabbit ?", {
+    view: "rosters",
+    measures: [["total_stints", "total_players", "max_days_in_team", "avg_days_in_team"]],
+    dimensions: ["team_name"],
+    filters: [["player_handle", "cabbit"]],
+  }),
+  ask("Classement des équipes aux points en EMEA", {
+    view: "points",
+    measures: [["total_points"]],
+    dimensions: ["team_name"],
+    filters: [["ranking_name", "EMEA"]],
+    order: "desc",
+  }),
+  ask("How many points did G2 Gozen get from match wins?", {
+    view: "points",
+    measures: [["total_match_points", "total_points"]],
+    filters: [["team_name", "G2"]],
+  }),
 ];

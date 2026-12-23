@@ -9545,7 +9545,9 @@
       "player_rounds": "Vòng đấu của người chơi",
       "kills": "Pha hạ gục",
       "damage": "Sát thương",
-      "vetos": "Cấm chọn bản đồ"
+      "vetos": "Cấm chọn bản đồ",
+      "rosters": "Đội hình",
+      "points": "Điểm xếp hạng"
     },
     "form": {
       "view": "Dữ liệu",
@@ -9878,7 +9880,28 @@
       "total_clutches_1v4_won": "Clutch 1v4 thắng",
       "total_clutches_1v4_played": "Clutch 1v4 đã chơi",
       "total_clutches_1v5_won": "Clutch 1v5 thắng",
-      "total_clutches_1v5_played": "Clutch 1v5 đã chơi"
+      "total_clutches_1v5_played": "Clutch 1v5 đã chơi",
+      "role": "Vai trò",
+      "joined_at": "Ngày gia nhập",
+      "left_at": "Ngày rời đội",
+      "is_current": "Thành viên hiện tại",
+      "is_inactive": "Không hoạt động",
+      "days_in_team": "Số ngày ở đội",
+      "total_players": "Số người",
+      "total_stints": "Số giai đoạn",
+      "avg_days_in_team": "Số ngày trung bình ở đội",
+      "max_days_in_team": "Thời gian lâu nhất ở đội (ngày)",
+      "ranking_name": "Bảng xếp hạng",
+      "point_source": "Nguồn điểm",
+      "ranking_category": "Loại điều chỉnh",
+      "adjustment_reason": "Lý do điều chỉnh",
+      "placement": "Thứ hạng",
+      "awarded_at": "Ngày trao",
+      "total_points": "Điểm",
+      "total_placement_points": "Điểm thứ hạng",
+      "total_match_points": "Điểm thắng trận",
+      "total_adjustment_points": "Điểm điều chỉnh",
+      "best_placement": "Thứ hạng cao nhất"
     },
     "askTitle": "Đặt câu hỏi",
     "askSubtitle": "Hỏi về thống kê Game Changers bằng lời của bạn và nhận một bảng cùng một biểu đồ.",
@@ -9983,7 +10006,9 @@
         "player_rounds": "Mỗi người chơi đã làm gì trong mỗi vòng: hạ gục theo vũ khí, mạng đầu, sống sót, sát thương, trang bị, clutch, đặt và gỡ bom, kèm kết quả vòng.",
         "kills": "Mọi pha hạ gục: ai hạ ai, bằng vũ khí gì, lúc nào, từ bao xa, số người còn sống và vòng đó có thắng không.",
         "damage": "Sát thương giữa hai người chơi trong mỗi vòng, gồm trúng đầu, thân và chân.",
-        "vetos": "Các lượt chọn, cấm và bản đồ quyết định, phe được chọn và đội sau đó có thắng bản đồ và trận đấu không."
+        "vetos": "Các lượt chọn, cấm và bản đồ quyết định, phe được chọn và đội sau đó có thắng bản đồ và trận đấu không.",
+        "rosters": "Tuyển thủ và ban huấn luyện của mỗi đội: vai trò, ngày gia nhập và rời đội, thành viên hiện tại hoặc cũ và thời gian ở đội.",
+        "points": "Điểm xếp hạng của các đội: thứ hạng, số trận thắng và điều chỉnh thủ công."
       },
       "dataScope": "Chỉ tính các bản đồ và trận đấu đã kết thúc thuộc những giải đấu đã công bố và vẫn còn hoạt động.",
       "limitsTitle": "Giới hạn",

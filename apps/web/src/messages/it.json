@@ -9545,7 +9545,9 @@
       "player_rounds": "Round delle giocatrici",
       "kills": "Uccisioni",
       "damage": "Danni",
-      "vetos": "Veto delle mappe"
+      "vetos": "Veto delle mappe",
+      "rosters": "Rose",
+      "points": "Punti classifica"
     },
     "form": {
       "view": "Dati",
@@ -9878,7 +9880,28 @@
       "total_clutches_1v4_won": "Clutch 1v4 vinti",
       "total_clutches_1v4_played": "Clutch 1v4 giocati",
       "total_clutches_1v5_won": "Clutch 1v5 vinti",
-      "total_clutches_1v5_played": "Clutch 1v5 giocati"
+      "total_clutches_1v5_played": "Clutch 1v5 giocati",
+      "role": "Ruolo",
+      "joined_at": "Arrivo il",
+      "left_at": "Uscita il",
+      "is_current": "Membro attuale",
+      "is_inactive": "Inattivo",
+      "days_in_team": "Giorni in squadra",
+      "total_players": "Persone",
+      "total_stints": "Periodi",
+      "avg_days_in_team": "Media di giorni in squadra",
+      "max_days_in_team": "Permanenza più lunga (giorni)",
+      "ranking_name": "Classifica",
+      "point_source": "Origine dei punti",
+      "ranking_category": "Categoria della correzione",
+      "adjustment_reason": "Motivo della correzione",
+      "placement": "Piazzamento",
+      "awarded_at": "Assegnati il",
+      "total_points": "Punti",
+      "total_placement_points": "Punti piazzamento",
+      "total_match_points": "Punti vittorie",
+      "total_adjustment_points": "Punti di correzione",
+      "best_placement": "Miglior piazzamento"
     },
     "askTitle": "Fai una domanda",
     "askSubtitle": "Chiedi delle statistiche Game Changers con parole tue e ottieni una tabella e un grafico.",
@@ -9983,7 +10006,9 @@
         "player_rounds": "Cosa ha fatto ogni giocatrice in ogni round: uccisioni per arma, prima uccisione, sopravvivenza, danni, equipaggiamento, clutch, piazzamenti e disinneschi, con l'esito.",
         "kills": "Ogni uccisione: chi ha ucciso chi, con quale arma, quando, da che distanza, quante erano vive e se il round è stato vinto.",
         "damage": "Danni tra due giocatrici in ogni round, con colpi alla testa, al corpo e alle gambe.",
-        "vetos": "Scelte, ban e mappe decisive, il lato scelto e se la squadra ha poi vinto mappa e partita."
+        "vetos": "Scelte, ban e mappe decisive, il lato scelto e se la squadra ha poi vinto mappa e partita.",
+        "rosters": "Giocatrici e staff di ogni squadra: ruolo, date di arrivo e partenza, membri attuali o passati e tempo in squadra.",
+        "points": "Punti classifica delle squadre: piazzamenti, vittorie nei match e correzioni manuali."
       },
       "dataScope": "Vengono conteggiati solo le mappe e i match completati dei tornei pubblicati ancora attivi.",
       "limitsTitle": "Limiti",

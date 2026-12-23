@@ -56,6 +56,8 @@ const DEFAULTS: Record<ExplorerViewName, { measures: string[]; dimensions: strin
   kills: { measures: ["total_kills", "round_win_rate"], dimensions: ["killer_handle"] },
   damage: { measures: ["total_damage", "headshot_rate"], dimensions: ["player_handle"] },
   vetos: { measures: ["total_picks", "total_bans"], dimensions: ["map_name"] },
+  rosters: { measures: ["total_players"], dimensions: ["team_name"] },
+  points: { measures: ["total_points"], dimensions: ["ranking_name", "team_name"] },
 };
 
 const BUY_TYPES = ["pistol", "eco", "force", "full"];
@@ -64,6 +66,8 @@ const SIDES = ["attack", "defense"];
 const KILL_WEAPONS = [...VALORANT_WEAPONS, "Headhunter", "Tour De Force", "Overdrive", "Melee", "Ultimate", "Ability1", "Ability2", "GrenadeAbility"];
 const VALUE_LISTS: Record<string, readonly string[]> = {
   map_name: VALORANT_MAP_POOL,
+  role: ["player", "player-igl", "sub", "coach", "assistant coach", "performance coach", "analyst", "manager"],
+  point_source: ["placement", "match_win", "adjustment"],
   agent_name: VALORANT_AGENTS,
   killer_agent: VALORANT_AGENTS,
   victim_agent: VALORANT_AGENTS,

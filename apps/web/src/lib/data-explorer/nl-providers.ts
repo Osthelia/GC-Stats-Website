@@ -20,7 +20,7 @@ export type ModelProvider = (typeof MODEL_PROVIDERS)[number];
 type HostedProvider = Exclude<ModelProvider, "custom">;
 
 const DEFAULT_MODELS: Record<HostedProvider, string> = {
-  infomaniak: "google/gemma-4-31B-it",
+  infomaniak: "zai-org/GLM-5.3-Flash",
   anthropic: "claude-haiku-5-5",
   openai: "gpt-6-luna",
 };

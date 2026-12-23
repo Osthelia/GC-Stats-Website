@@ -9552,7 +9552,9 @@
       "player_rounds": "Ronde pemain",
       "kills": "Kill",
       "damage": "Damage",
-      "vetos": "Veto map"
+      "vetos": "Veto map",
+      "rosters": "Roster",
+      "points": "Poin peringkat"
     },
     "form": {
       "view": "Data",
@@ -9885,7 +9887,28 @@
       "total_clutches_1v4_won": "Clutch 1v4 menang",
       "total_clutches_1v4_played": "Clutch 1v4 dimainkan",
       "total_clutches_1v5_won": "Clutch 1v5 menang",
-      "total_clutches_1v5_played": "Clutch 1v5 dimainkan"
+      "total_clutches_1v5_played": "Clutch 1v5 dimainkan",
+      "role": "Peran",
+      "joined_at": "Bergabung pada",
+      "left_at": "Keluar pada",
+      "is_current": "Anggota saat ini",
+      "is_inactive": "Tidak aktif",
+      "days_in_team": "Hari di tim",
+      "total_players": "Orang",
+      "total_stints": "Periode",
+      "avg_days_in_team": "Rata rata hari di tim",
+      "max_days_in_team": "Masa terlama di tim (hari)",
+      "ranking_name": "Peringkat",
+      "point_source": "Sumber poin",
+      "ranking_category": "Kategori penyesuaian",
+      "adjustment_reason": "Alasan penyesuaian",
+      "placement": "Penempatan",
+      "awarded_at": "Diberikan pada",
+      "total_points": "Poin",
+      "total_placement_points": "Poin penempatan",
+      "total_match_points": "Poin kemenangan",
+      "total_adjustment_points": "Poin penyesuaian",
+      "best_placement": "Penempatan terbaik"
     },
     "askTitle": "Ajukan pertanyaan",
     "askSubtitle": "Tanyakan statistik Game Changers dengan kata katamu sendiri dan dapatkan tabel serta grafik.",
@@ -9990,7 +10013,9 @@
         "player_rounds": "Yang dilakukan tiap pemain di tiap ronde: kill per senjata, kill pertama, bertahan hidup, damage, perlengkapan, clutch, plant dan defuse, beserta hasil ronde.",
         "kills": "Setiap kill: siapa membunuh siapa, dengan senjata apa, kapan, dari jarak berapa, jumlah pemain hidup dan apakah ronde dimenangkan.",
         "damage": "Damage antara dua pemain di tiap ronde, dengan headshot, bodyshot dan legshot.",
-        "vetos": "Pick, ban dan decider, sisi yang dipilih serta apakah tim lalu memenangkan map dan pertandingan."
+        "vetos": "Pick, ban dan decider, sisi yang dipilih serta apakah tim lalu memenangkan map dan pertandingan.",
+        "rosters": "Pemain dan staf setiap tim: peran, tanggal bergabung dan keluar, anggota saat ini atau mantan, serta lama di tim.",
+        "points": "Poin peringkat tim: penempatan, kemenangan pertandingan, dan penyesuaian manual."
       },
       "dataScope": "Hanya peta dan pertandingan yang sudah selesai dari turnamen terpublikasi yang masih aktif yang dihitung.",
       "limitsTitle": "Batasan",

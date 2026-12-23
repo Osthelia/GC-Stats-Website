@@ -9545,7 +9545,9 @@
       "player_rounds": "Oyuncu rauntları",
       "kills": "Öldürmeler",
       "damage": "Hasar",
-      "vetos": "Harita vetoları"
+      "vetos": "Harita vetoları",
+      "rosters": "Kadrolar",
+      "points": "Sıralama puanları"
     },
     "form": {
       "view": "Veri",
@@ -9878,7 +9880,28 @@
       "total_clutches_1v4_won": "Kazanılan 1v4 clutch",
       "total_clutches_1v4_played": "Oynanan 1v4 clutch",
       "total_clutches_1v5_won": "Kazanılan 1v5 clutch",
-      "total_clutches_1v5_played": "Oynanan 1v5 clutch"
+      "total_clutches_1v5_played": "Oynanan 1v5 clutch",
+      "role": "Rol",
+      "joined_at": "Katılma tarihi",
+      "left_at": "Ayrılma tarihi",
+      "is_current": "Mevcut üye",
+      "is_inactive": "Pasif",
+      "days_in_team": "Takımdaki gün sayısı",
+      "total_players": "Kişiler",
+      "total_stints": "Dönemler",
+      "avg_days_in_team": "Takımda ortalama gün",
+      "max_days_in_team": "Takımda en uzun süre (gün)",
+      "ranking_name": "Sıralama",
+      "point_source": "Puan kaynağı",
+      "ranking_category": "Düzeltme kategorisi",
+      "adjustment_reason": "Düzeltme nedeni",
+      "placement": "Derece",
+      "awarded_at": "Verilme tarihi",
+      "total_points": "Puan",
+      "total_placement_points": "Derece puanları",
+      "total_match_points": "Galibiyet puanları",
+      "total_adjustment_points": "Düzeltme puanları",
+      "best_placement": "En iyi derece"
     },
     "askTitle": "Bir soru sor",
     "askSubtitle": "Game Changers istatistiklerini kendi cümlelerinle sor, bir tablo ve grafik al.",
@@ -9983,7 +10006,9 @@
         "player_rounds": "Her oyuncunun her rauntta yaptıkları: silaha göre öldürme, ilk öldürme, hayatta kalma, hasar, ekipman, clutch, kurulum ve imha, raunt sonucuyla.",
         "kills": "Her öldürme: kim kimi, hangi silahla, ne zaman, hangi mesafeden, o an kaç kişi hayattaydı ve raunt kazanıldı mı.",
         "damage": "Her rauntta iki oyuncu arasındaki hasar; kafa, gövde ve bacak isabetleriyle.",
-        "vetos": "Harita seçimleri, yasakları ve belirleyici haritalar, seçilen taraf ve takımın haritayı ile maçı kazanıp kazanmadığı."
+        "vetos": "Harita seçimleri, yasakları ve belirleyici haritalar, seçilen taraf ve takımın haritayı ile maçı kazanıp kazanmadığı.",
+        "rosters": "Her takımın oyuncuları ve ekibi: rol, katılma ve ayrılma tarihleri, mevcut veya eski üyeler ve takımda geçen süre.",
+        "points": "Takımların sıralama puanları: dereceler, maç galibiyetleri ve elle yapılan düzeltmeler."
       },
       "dataScope": "Yalnızca yayınlanmış ve hâlâ etkin olan turnuvaların tamamlanmış haritaları ve maçları sayılır.",
       "limitsTitle": "Sınırlar",

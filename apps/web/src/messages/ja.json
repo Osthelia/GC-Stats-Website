@@ -9545,7 +9545,9 @@
       "player_rounds": "選手のラウンド",
       "kills": "キル",
       "damage": "ダメージ",
-      "vetos": "マップVETO"
+      "vetos": "マップVETO",
+      "rosters": "ロスター",
+      "points": "ランキングポイント"
     },
     "form": {
       "view": "データ",
@@ -9878,7 +9880,28 @@
       "total_clutches_1v4_won": "1v4クラッチ成功",
       "total_clutches_1v4_played": "1v4クラッチ回数",
       "total_clutches_1v5_won": "1v5クラッチ成功",
-      "total_clutches_1v5_played": "1v5クラッチ回数"
+      "total_clutches_1v5_played": "1v5クラッチ回数",
+      "role": "役割",
+      "joined_at": "加入日",
+      "left_at": "脱退日",
+      "is_current": "現メンバー",
+      "is_inactive": "非アクティブ",
+      "days_in_team": "在籍日数",
+      "total_players": "人数",
+      "total_stints": "在籍回数",
+      "avg_days_in_team": "平均在籍日数",
+      "max_days_in_team": "最長在籍日数",
+      "ranking_name": "ランキング",
+      "point_source": "ポイントの獲得元",
+      "ranking_category": "調整カテゴリ",
+      "adjustment_reason": "調整理由",
+      "placement": "順位",
+      "awarded_at": "付与日",
+      "total_points": "ポイント",
+      "total_placement_points": "順位ポイント",
+      "total_match_points": "勝利ポイント",
+      "total_adjustment_points": "調整ポイント",
+      "best_placement": "最高順位"
     },
     "askTitle": "質問する",
     "askSubtitle": "Game Changersのスタッツについて自分の言葉で質問すると、表とグラフが表示されます。",
@@ -9983,7 +10006,9 @@
         "player_rounds": "各ラウンドの選手の動き：武器別キル、初キル、生存、ダメージ、装備、クラッチ、設置と解除、ラウンド結果。",
         "kills": "全キル：誰が誰を、どの武器で、いつ、どの距離で倒したか、その時の生存人数とラウンドの勝敗。",
         "damage": "各ラウンドの2選手間のダメージ（頭、胴体、脚の内訳付き）。",
-        "vetos": "マップのピック、バン、決定戦、選択サイド、その後マップと試合に勝ったか。"
+        "vetos": "マップのピック、バン、決定戦、選択サイド、その後マップと試合に勝ったか。",
+        "rosters": "各チームの選手とスタッフ：役割、加入日と脱退日、現在または過去のメンバー、在籍期間。",
+        "points": "チームのランキングポイント：順位、試合の勝利、手動調整。"
       },
       "dataScope": "公開中で現在も有効な大会の、完了したマップと試合のみが集計されます。",
       "limitsTitle": "制限",

@@ -9549,7 +9549,9 @@
       "player_rounds": "Rondas de jugadoras",
       "kills": "Bajas",
       "damage": "Daño",
-      "vetos": "Vetos de mapas"
+      "vetos": "Vetos de mapas",
+      "rosters": "Plantillas",
+      "points": "Puntos de clasificación"
     },
     "form": {
       "view": "Datos",
@@ -9882,7 +9884,28 @@
       "total_clutches_1v4_won": "Clutches 1v4 ganados",
       "total_clutches_1v4_played": "Clutches 1v4 jugados",
       "total_clutches_1v5_won": "Clutches 1v5 ganados",
-      "total_clutches_1v5_played": "Clutches 1v5 jugados"
+      "total_clutches_1v5_played": "Clutches 1v5 jugados",
+      "role": "Rol",
+      "joined_at": "Fecha de llegada",
+      "left_at": "Fecha de salida",
+      "is_current": "Miembro actual",
+      "is_inactive": "Inactivo",
+      "days_in_team": "Días en el equipo",
+      "total_players": "Personas",
+      "total_stints": "Etapas",
+      "avg_days_in_team": "Media de días en el equipo",
+      "max_days_in_team": "Mayor tiempo en el equipo (días)",
+      "ranking_name": "Clasificación",
+      "point_source": "Origen de los puntos",
+      "ranking_category": "Categoría del ajuste",
+      "adjustment_reason": "Motivo del ajuste",
+      "placement": "Posición",
+      "awarded_at": "Otorgados el",
+      "total_points": "Puntos",
+      "total_placement_points": "Puntos por posición",
+      "total_match_points": "Puntos por victorias",
+      "total_adjustment_points": "Puntos de ajuste",
+      "best_placement": "Mejor posición"
     },
     "askTitle": "Haz una pregunta",
     "askSubtitle": "Pregunta sobre las estadísticas de Game Changers con tus propias palabras y obtén una tabla y un gráfico.",
@@ -9987,7 +10010,9 @@
         "player_rounds": "Lo que hizo cada jugadora en cada ronda: bajas por arma, primera baja, supervivencia, daño, equipo, clutches, colocaciones y desactivaciones, con el resultado.",
         "kills": "Cada baja: quién eliminó a quién, con qué arma, cuándo, a qué distancia, cuántas quedaban vivas y si se ganó la ronda.",
         "damage": "Daño entre dos jugadoras en cada ronda, con disparos a la cabeza, cuerpo y piernas.",
-        "vetos": "Selecciones, vetos y mapas decisivos, el bando elegido y si el equipo ganó después el mapa y la partida."
+        "vetos": "Selecciones, vetos y mapas decisivos, el bando elegido y si el equipo ganó después el mapa y la partida.",
+        "rosters": "Jugadoras y cuerpo técnico de cada equipo: rol, fechas de llegada y salida, miembros actuales o anteriores y tiempo en el equipo.",
+        "points": "Puntos de clasificación de los equipos: posiciones, victorias de partido y ajustes manuales."
       },
       "dataScope": "Solo se cuentan los mapas y partidos finalizados de torneos publicados que siguen activos.",
       "limitsTitle": "Límites",

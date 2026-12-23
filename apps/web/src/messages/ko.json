@@ -9537,7 +9537,9 @@
       "player_rounds": "선수 라운드",
       "kills": "킬",
       "damage": "피해량",
-      "vetos": "맵 밴픽"
+      "vetos": "맵 밴픽",
+      "rosters": "로스터",
+      "points": "랭킹 포인트"
     },
     "form": {
       "view": "데이터",
@@ -9870,7 +9872,28 @@
       "total_clutches_1v4_won": "1v4 클러치 성공",
       "total_clutches_1v4_played": "1v4 클러치 시도",
       "total_clutches_1v5_won": "1v5 클러치 성공",
-      "total_clutches_1v5_played": "1v5 클러치 시도"
+      "total_clutches_1v5_played": "1v5 클러치 시도",
+      "role": "역할",
+      "joined_at": "합류일",
+      "left_at": "이탈일",
+      "is_current": "현재 멤버",
+      "is_inactive": "비활성",
+      "days_in_team": "팀 소속 일수",
+      "total_players": "인원",
+      "total_stints": "소속 횟수",
+      "avg_days_in_team": "평균 소속 일수",
+      "max_days_in_team": "최장 소속 일수",
+      "ranking_name": "랭킹",
+      "point_source": "포인트 출처",
+      "ranking_category": "조정 분류",
+      "adjustment_reason": "조정 사유",
+      "placement": "순위",
+      "awarded_at": "부여일",
+      "total_points": "포인트",
+      "total_placement_points": "순위 포인트",
+      "total_match_points": "승리 포인트",
+      "total_adjustment_points": "조정 포인트",
+      "best_placement": "최고 순위"
     },
     "askTitle": "질문하기",
     "askSubtitle": "Game Changers 통계를 자유롭게 질문하면 표와 차트를 받을 수 있습니다.",
@@ -9975,7 +9998,9 @@
         "player_rounds": "라운드별 선수 기록: 무기별 킬, 첫 킬, 생존, 피해량, 장비, 클러치, 설치와 해체, 라운드 결과.",
         "kills": "모든 킬: 누가 누구를, 어떤 무기로, 언제, 얼마나 먼 거리에서, 생존 인원과 라운드 승패.",
         "damage": "라운드별 두 선수 간 피해량(헤드, 몸, 다리 포함).",
-        "vetos": "맵 픽, 밴, 결정전, 선택한 진영과 이후 맵 및 경기 승리 여부."
+        "vetos": "맵 픽, 밴, 결정전, 선택한 진영과 이후 맵 및 경기 승리 여부.",
+        "rosters": "각 팀의 선수와 스태프: 역할, 합류일과 이탈일, 현재 또는 이전 멤버, 팀에 머문 기간.",
+        "points": "팀의 랭킹 포인트: 순위, 매치 승리, 수동 조정."
       },
       "dataScope": "게시되어 있고 여전히 활성 상태인 대회의 완료된 맵과 경기만 집계됩니다.",
       "limitsTitle": "제한",

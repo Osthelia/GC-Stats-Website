@@ -9545,7 +9545,9 @@
       "player_rounds": "Player rounds",
       "kills": "Kills",
       "damage": "Damage",
-      "vetos": "Map vetoes"
+      "vetos": "Map vetoes",
+      "rosters": "Rosters",
+      "points": "Ranking points"
     },
     "form": {
       "view": "Data",
@@ -9878,7 +9880,28 @@
       "total_clutches_1v4_won": "1v4 clutches won",
       "total_clutches_1v4_played": "1v4 clutches played",
       "total_clutches_1v5_won": "1v5 clutches won",
-      "total_clutches_1v5_played": "1v5 clutches played"
+      "total_clutches_1v5_played": "1v5 clutches played",
+      "role": "Role",
+      "joined_at": "Joined on",
+      "left_at": "Left on",
+      "is_current": "Current member",
+      "is_inactive": "Inactive",
+      "days_in_team": "Days in the team",
+      "total_players": "People",
+      "total_stints": "Stints",
+      "avg_days_in_team": "Average days in the team",
+      "max_days_in_team": "Longest time in the team (days)",
+      "ranking_name": "Ranking",
+      "point_source": "Points source",
+      "ranking_category": "Adjustment category",
+      "adjustment_reason": "Adjustment reason",
+      "placement": "Placement",
+      "awarded_at": "Awarded on",
+      "total_points": "Points",
+      "total_placement_points": "Placement points",
+      "total_match_points": "Match win points",
+      "total_adjustment_points": "Adjustment points",
+      "best_placement": "Best placement"
     },
     "askTitle": "Ask a question",
     "askSubtitle": "Ask about Game Changers statistics in your own words and get a table and a chart.",
@@ -9983,7 +10006,9 @@
         "player_rounds": "What each player did in each round: kills by weapon, first kill, survival, damage, equipment, clutches, plants and defuses, with the result of the round.",
         "kills": "Every kill: who killed whom, with which weapon, when, from how far, players alive at that moment and whether the round was won.",
         "damage": "Damage between two players in each round, with headshots, bodyshots and legshots.",
-        "vetos": "Map picks, bans and deciders, the side chosen and whether the team then won the map and the match."
+        "vetos": "Map picks, bans and deciders, the side chosen and whether the team then won the map and the match.",
+        "rosters": "Players and staff of each team: role, join and leave dates, current or former members and time spent in the team.",
+        "points": "Ranking points of teams: placements, match wins and manual adjustments."
       },
       "dataScope": "Only completed maps and matches of published tournaments that are still active are counted.",
       "limitsTitle": "Limits",

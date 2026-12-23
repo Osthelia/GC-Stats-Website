@@ -25,6 +25,7 @@ import {
   MAX_ORDER,
   MAX_VALUE_LENGTH,
   SUB_FIELDS,
+  UNSCOPED_VIEWS,
   type ExplorerColumn,
   type ExplorerFilter,
   type ExplorerMember,
@@ -144,7 +145,7 @@ export function validateQuery(input: unknown, schema: ExplorerSchema): Validated
   const limit = input.limit;
   if (typeof limit !== "number" || !Number.isInteger(limit) || limit < 1 || limit > MAX_LIMIT) errors.push({ field: "limit", code: "limit" });
 
-  if (errors.length === 0 && !isScoped(filters)) errors.push({ field: "filters", code: "scope" });
+  if (errors.length === 0 && !UNSCOPED_VIEWS.includes(view.name) && !isScoped(filters)) errors.push({ field: "filters", code: "scope" });
   if (errors.length > 0) return { ok: false, errors };
   return { ok: true, query: { view: view.name, measures, dimensions, granularity, filters, order, limit: limit as number } };
 }

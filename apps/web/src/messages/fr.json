@@ -9549,7 +9549,9 @@
       "player_rounds": "Rounds des joueuses",
       "kills": "Kills",
       "damage": "Dégâts",
-      "vetos": "Vetos de maps"
+      "vetos": "Vetos de maps",
+      "rosters": "Effectifs",
+      "points": "Points de classement"
     },
     "form": {
       "view": "Données",
@@ -9882,7 +9884,28 @@
       "total_clutches_1v4_won": "Clutchs 1v4 gagnés",
       "total_clutches_1v4_played": "Clutchs 1v4 joués",
       "total_clutches_1v5_won": "Clutchs 1v5 gagnés",
-      "total_clutches_1v5_played": "Clutchs 1v5 joués"
+      "total_clutches_1v5_played": "Clutchs 1v5 joués",
+      "role": "Rôle",
+      "joined_at": "Arrivée le",
+      "left_at": "Départ le",
+      "is_current": "Membre actuel",
+      "is_inactive": "Inactif",
+      "days_in_team": "Jours dans l’équipe",
+      "total_players": "Personnes",
+      "total_stints": "Passages",
+      "avg_days_in_team": "Jours en moyenne dans l’équipe",
+      "max_days_in_team": "Plus longue durée dans l’équipe (jours)",
+      "ranking_name": "Classement",
+      "point_source": "Origine des points",
+      "ranking_category": "Catégorie d’ajustement",
+      "adjustment_reason": "Motif de l’ajustement",
+      "placement": "Placement",
+      "awarded_at": "Attribués le",
+      "total_points": "Points",
+      "total_placement_points": "Points de placement",
+      "total_match_points": "Points de victoire de match",
+      "total_adjustment_points": "Points d’ajustement",
+      "best_placement": "Meilleur placement"
     },
     "askTitle": "Poser une question",
     "askSubtitle": "Interrogez les statistiques Game Changers avec vos mots et obtenez un tableau et un graphique.",
@@ -9987,7 +10010,9 @@
         "player_rounds": "Ce qu'a fait chaque joueuse à chaque round : kills par arme, premier kill, survie, dégâts, équipement, clutchs, plants et désamorçages, avec le résultat du round.",
         "kills": "Chaque kill : qui a tué qui, avec quelle arme, à quel moment, à quelle distance, le nombre de joueuses en vie et si le round a été gagné.",
         "damage": "Dégâts entre deux joueuses à chaque round, avec les tirs à la tête, au corps et aux jambes.",
-        "vetos": "Les picks, bans et maps décisives, le camp choisi et si l'équipe a ensuite gagné la map et le match."
+        "vetos": "Les picks, bans et maps décisives, le camp choisi et si l'équipe a ensuite gagné la map et le match.",
+        "rosters": "Joueuses et staff de chaque équipe : rôle, dates d’arrivée et de départ, membres actuels ou anciens et temps passé dans l’équipe.",
+        "points": "Points de classement des équipes : placements, victoires de match et ajustements manuels."
       },
       "dataScope": "Seuls les cartes et matchs terminés des tournois publiés et toujours actifs sont comptés.",
       "limitsTitle": "Limites",

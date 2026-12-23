@@ -134,6 +134,15 @@ describe("sorting", () => {
   });
 });
 
+describe("unscoped views", () => {
+  it("needs neither a named entity nor a period on the small views only", () => {
+    const rosters: ExplorerSchema = [{ name: "rosters", measures: [{ name: "total_players", type: "number" }], dimensions: [] }];
+    const query = { view: "rosters", measures: ["total_players"], dimensions: [], granularity: "month", filters: [], order: [], limit: 100 };
+    expect(validateQuery(query, rosters).ok).toBe(true);
+    expect(errorsOf({ ...base, filters: [] })).toEqual(["filters:scope"]);
+  });
+});
+
 describe("buildCubeQuery", () => {
   it("groups by the id next to a name, and by granularity for a date", () => {
     const { cubeQuery, columns } = buildCubeQuery(

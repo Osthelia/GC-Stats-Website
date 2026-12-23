@@ -9549,7 +9549,9 @@
       "player_rounds": "Mga round ng manlalaro",
       "kills": "Mga kill",
       "damage": "Damage",
-      "vetos": "Mga veto ng mapa"
+      "vetos": "Mga veto ng mapa",
+      "rosters": "Mga roster",
+      "points": "Mga puntos sa ranking"
     },
     "form": {
       "view": "Data",
@@ -9882,7 +9884,28 @@
       "total_clutches_1v4_won": "Naipanalong 1v4 clutch",
       "total_clutches_1v4_played": "Nalarong 1v4 clutch",
       "total_clutches_1v5_won": "Naipanalong 1v5 clutch",
-      "total_clutches_1v5_played": "Nalarong 1v5 clutch"
+      "total_clutches_1v5_played": "Nalarong 1v5 clutch",
+      "role": "Papel",
+      "joined_at": "Sumali noong",
+      "left_at": "Umalis noong",
+      "is_current": "Kasalukuyang miyembro",
+      "is_inactive": "Hindi aktibo",
+      "days_in_team": "Mga araw sa koponan",
+      "total_players": "Mga tao",
+      "total_stints": "Mga panahon",
+      "avg_days_in_team": "Karaniwang araw sa koponan",
+      "max_days_in_team": "Pinakamatagal sa koponan (araw)",
+      "ranking_name": "Ranking",
+      "point_source": "Pinagmulan ng puntos",
+      "ranking_category": "Kategorya ng pagsasaayos",
+      "adjustment_reason": "Dahilan ng pagsasaayos",
+      "placement": "Puwesto",
+      "awarded_at": "Iginawad noong",
+      "total_points": "Puntos",
+      "total_placement_points": "Puntos sa puwesto",
+      "total_match_points": "Puntos sa panalo",
+      "total_adjustment_points": "Puntos ng pagsasaayos",
+      "best_placement": "Pinakamataas na puwesto"
     },
     "askTitle": "Magtanong",
     "askSubtitle": "Magtanong tungkol sa stats ng Game Changers sa sarili mong salita at makakuha ng table at chart.",
@@ -9987,7 +10010,9 @@
         "player_rounds": "Ginawa ng bawat manlalaro sa bawat round: kill ayon sa armas, unang kill, survival, damage, gamit, clutch, plant at defuse, kasama ang resulta.",
         "kills": "Bawat kill: sino ang pumatay kanino, anong armas, kailan, gaano kalayo, ilan ang buhay at kung naipanalo ang round.",
         "damage": "Damage sa pagitan ng dalawang manlalaro sa bawat round, kasama ang headshot, bodyshot at legshot.",
-        "vetos": "Mga pick, ban at decider, ang piniling panig at kung naipanalo ang mapa at match."
+        "vetos": "Mga pick, ban at decider, ang piniling panig at kung naipanalo ang mapa at match.",
+        "rosters": "Mga manlalaro at staff ng bawat koponan: papel, petsa ng pagsali at pag alis, kasalukuyan o dating miyembro at tagal sa koponan.",
+        "points": "Mga puntos sa ranking ng mga koponan: puwesto, panalo sa match at manwal na pagsasaayos."
       },
       "dataScope": "Tanging mga natapos na mapa at laban ng mga nailathalang tournament na aktibo pa ang binibilang.",
       "limitsTitle": "Mga limitasyon",

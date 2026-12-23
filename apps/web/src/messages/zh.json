@@ -9530,7 +9530,9 @@
       "player_rounds": "选手回合",
       "kills": "击杀",
       "damage": "伤害",
-      "vetos": "地图禁选"
+      "vetos": "地图禁选",
+      "rosters": "阵容",
+      "points": "排名积分"
     },
     "form": {
       "view": "数据",
@@ -9863,7 +9865,28 @@
       "total_clutches_1v4_won": "1v4残局胜利",
       "total_clutches_1v4_played": "1v4残局次数",
       "total_clutches_1v5_won": "1v5残局胜利",
-      "total_clutches_1v5_played": "1v5残局次数"
+      "total_clutches_1v5_played": "1v5残局次数",
+      "role": "角色",
+      "joined_at": "加入日期",
+      "left_at": "离队日期",
+      "is_current": "现任成员",
+      "is_inactive": "不活跃",
+      "days_in_team": "在队天数",
+      "total_players": "人数",
+      "total_stints": "效力次数",
+      "avg_days_in_team": "平均在队天数",
+      "max_days_in_team": "最长在队天数",
+      "ranking_name": "排名榜",
+      "point_source": "积分来源",
+      "ranking_category": "调整类别",
+      "adjustment_reason": "调整原因",
+      "placement": "名次",
+      "awarded_at": "授予日期",
+      "total_points": "积分",
+      "total_placement_points": "名次积分",
+      "total_match_points": "胜场积分",
+      "total_adjustment_points": "调整积分",
+      "best_placement": "最佳名次"
     },
     "askTitle": "提问",
     "askSubtitle": "用你自己的话询问 Game Changers 数据，即可获得表格和图表。",
@@ -9968,7 +9991,9 @@
         "player_rounds": "每位选手每回合的表现：各武器击杀、首杀、存活、伤害、装备、残局、安装与拆除，以及回合结果。",
         "kills": "每一次击杀：谁击杀了谁、使用什么武器、何时、距离多远、当时存活人数以及是否赢下回合。",
         "damage": "每回合两名选手之间的伤害，包含头部、身体和腿部命中。",
-        "vetos": "选图、禁图和决胜图、所选攻守方，以及队伍之后是否赢下地图和比赛。"
+        "vetos": "选图、禁图和决胜图、所选攻守方，以及队伍之后是否赢下地图和比赛。",
+        "rosters": "各队的选手与工作人员：角色、加入和离队日期、现任或前成员以及在队时长。",
+        "points": "战队排名积分：名次、比赛胜利和手动调整。"
       },
       "dataScope": "仅统计已发布且仍有效的赛事中已完成的地图和比赛。",
       "limitsTitle": "限制",

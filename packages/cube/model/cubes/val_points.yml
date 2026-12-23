@@ -1,0 +1,40 @@
+# One row per source of ranking points of a team, see packages/db/drizzle (schema "cube").
+cubes:
+  - name: val_points
+    sql_table: cube.val_points
+    public: false
+
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true }
+      - { name: team_id, sql: team_id, type: number }
+      - { name: team_name, sql: team_name, type: string }
+      - { name: ranking_name, sql: ranking_name, type: string, description: "Points ranking (circuit)" }
+      - { name: point_source, sql: point_source, type: string, description: "placement, match_win or adjustment" }
+      - { name: ranking_category, sql: ranking_category, type: string, description: "Column of a manual adjustment" }
+      - { name: adjustment_reason, sql: adjustment_reason, type: string }
+      - { name: placement, sql: placement, type: number, description: "Final rank in the tournament" }
+      - { name: tournament_id, sql: tournament_id, type: number }
+      - { name: tournament_name, sql: tournament_name, type: string }
+      - { name: tournament_region, sql: tournament_region, type: string }
+      - { name: tournament_category, sql: tournament_category, type: string }
+      - { name: stage_name, sql: stage_name, type: string }
+      - { name: awarded_at, sql: awarded_at, type: time }
+
+    measures:
+      - { name: total_points, sql: points, type: sum }
+      - name: total_placement_points
+        type: sum
+        sql: points
+        filters:
+          - sql: "{CUBE}.point_source = 'placement'"
+      - name: total_match_points
+        type: sum
+        sql: points
+        filters:
+          - sql: "{CUBE}.point_source = 'match_win'"
+      - name: total_adjustment_points
+        type: sum
+        sql: points
+        filters:
+          - sql: "{CUBE}.point_source = 'adjustment'"
+      - { name: best_placement, sql: placement, type: min }

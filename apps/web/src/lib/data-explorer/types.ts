@@ -29,8 +29,11 @@ export type EndpointError =
 /** The field of the key form an error belongs to. */
 export const keyErrorField = (error: string) => (error.startsWith("url") ? "url" : error.startsWith("model") ? "model" : "key");
 
-export const EXPLORER_VIEWS = ["player_stats", "map_results", "match_results", "team_rounds", "player_rounds", "kills", "damage", "vetos"] as const;
+export const EXPLORER_VIEWS = ["player_stats", "map_results", "match_results", "team_rounds", "player_rounds", "kills", "damage", "vetos", "rosters", "points"] as const;
 export type ExplorerViewName = (typeof EXPLORER_VIEWS)[number];
+
+/** Small views: a query on them needs neither a named entity nor a period. */
+export const UNSCOPED_VIEWS: readonly string[] = ["rosters", "points"] satisfies ExplorerViewName[];
 
 export type MemberType = "number" | "string" | "time" | "boolean";
 export type ExplorerMember = { name: string; type: MemberType; description?: string };
@@ -344,6 +347,27 @@ export const TRANSLATED_MEMBERS: readonly string[] = [
   "total_clutches_1v4_played",
   "total_clutches_1v5_won",
   "total_clutches_1v5_played",
+  "role",
+  "joined_at",
+  "left_at",
+  "is_current",
+  "is_inactive",
+  "days_in_team",
+  "total_players",
+  "total_stints",
+  "avg_days_in_team",
+  "max_days_in_team",
+  "ranking_name",
+  "point_source",
+  "ranking_category",
+  "adjustment_reason",
+  "placement",
+  "awarded_at",
+  "total_points",
+  "total_placement_points",
+  "total_match_points",
+  "total_adjustment_points",
+  "best_placement",
 ];
 
 export type QueryErrorCode =
