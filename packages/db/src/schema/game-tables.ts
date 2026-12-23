@@ -291,6 +291,8 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       socials: jsonb("socials").notNull().default({}),
       playerPovPhrase: text("player_pov_phrase"),
       pointTypeId: bigint("point_type_id", { mode: "number" }).references(() => pointTypes.id, { onDelete: "set null" }),
+      // GRID tournament whose series are linked to the matches automatically (see apps/web lib/grid).
+      gridTournamentId: text("grid_tournament_id"),
       // Organization shown as the tournament's organizer.
       organizerOrganizationId: bigint("organizer_organization_id", { mode: "number" }).references(() => organizations.id, { onDelete: "set null" }),
       createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -511,7 +513,7 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       matchId: bigint("match_id", { mode: "number" })
         .primaryKey()
         .references(() => matches.id, { onDelete: "cascade" }),
-      gridSeriesId: text("grid_series_id").notNull(),
+      gridSeriesId: text("grid_series_id"), // null: unlinked by an admin, the auto detection leaves the match alone
       snapshot: jsonb("snapshot"), // null until GRID answered once
       attemptedAt: timestamp("attempted_at", { withTimezone: true }), // last request to GRID, success or not
       fetchedAt: timestamp("fetched_at", { withTimezone: true }), // last successful one, age of the snapshot

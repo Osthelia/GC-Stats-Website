@@ -3813,6 +3813,27 @@
       "remove": "Filter entfernen"
     },
     "tournaments": {
+      "grid": {
+        "heading": "GRID Livedaten",
+        "fieldId": "GRID Turnier ID",
+        "hint": "Die Matches werden anhand der Teams und Startzeiten automatisch mit den GRID Serien verknüpft. Ein Match kann auf seiner Bearbeitungsseite auch manuell verknüpft oder getrennt werden.",
+        "notConfigured": "Der GRID API Schlüssel ist auf diesem Server nicht konfiguriert.",
+        "save": "Speichern und erkennen",
+        "remove": "Entfernen",
+        "saved": "{count, plural, =0 {Kein neues Match verknüpft} one {# Match verknüpft} other {# Matches verknüpft}}",
+        "removed": "GRID Turnier entfernt",
+        "linkedCount": "{linked} von {total} Matches verknüpft",
+        "notLinked": "Nicht verknüpft",
+        "versus": "gegen",
+        "error": {
+          "required": "Gib eine GRID Turnier ID ein.",
+          "invalid": "Die Turnier ID darf nur Ziffern enthalten.",
+          "notConfigured": "Der GRID API Schlüssel ist auf diesem Server nicht konfiguriert.",
+          "notFound": "GRID hat kein Turnier mit dieser ID, oder der Schlüssel hat keinen Zugriff darauf.",
+          "unavailable": "GRID ist nicht erreichbar, versuche es später erneut.",
+          "tournamentMissing": "Dieses Turnier existiert nicht mehr."
+        }
+      },
       "rosters": {
         "title": "Turnierroster",
         "back": "Zurück zu {name}",

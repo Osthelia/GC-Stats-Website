@@ -3817,6 +3817,27 @@
       "remove": "Hapus filter"
     },
     "tournaments": {
+      "grid": {
+        "heading": "Data langsung GRID",
+        "fieldId": "ID turnamen GRID",
+        "hint": "Pertandingan ditautkan otomatis ke seri GRID berdasarkan tim dan waktu mulai. Pertandingan juga bisa ditautkan atau dilepas secara manual di halaman editnya.",
+        "notConfigured": "Kunci API GRID belum dikonfigurasi di server ini.",
+        "save": "Simpan dan deteksi",
+        "remove": "Hapus",
+        "saved": "{count, plural, =0 {Tidak ada pertandingan baru yang ditautkan} other {# pertandingan ditautkan}}",
+        "removed": "Turnamen GRID dihapus",
+        "linkedCount": "{linked} dari {total} pertandingan ditautkan",
+        "notLinked": "Belum ditautkan",
+        "versus": "vs",
+        "error": {
+          "required": "Masukkan ID turnamen GRID.",
+          "invalid": "ID turnamen hanya boleh berisi angka.",
+          "notConfigured": "Kunci API GRID belum dikonfigurasi di server ini.",
+          "notFound": "GRID tidak memiliki turnamen dengan ID ini, atau kunci tidak memberi akses.",
+          "unavailable": "GRID tidak dapat dihubungi, coba lagi nanti.",
+          "tournamentMissing": "Turnamen ini sudah tidak ada."
+        }
+      },
       "rosters": {
         "title": "Roster turnamen",
         "back": "Kembali ke {name}",

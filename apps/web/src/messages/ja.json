@@ -3810,6 +3810,27 @@
       "remove": "フィルターを削除"
     },
     "tournaments": {
+      "grid": {
+        "heading": "GRIDライブデータ",
+        "fieldId": "GRID大会ID",
+        "hint": "チームと開始時刻をもとに、試合はGRIDのシリーズに自動で紐付けられます。試合の編集ページから手動で紐付けや解除もできます。",
+        "notConfigured": "このサーバーにはGRIDのAPIキーが設定されていません。",
+        "save": "保存して検出",
+        "remove": "削除",
+        "saved": "{count, plural, =0 {新たに紐付けた試合はありません} other {#試合を紐付けました}}",
+        "removed": "GRID大会を削除しました",
+        "linkedCount": "{total}試合中{linked}試合を紐付け済み",
+        "notLinked": "未紐付け",
+        "versus": "vs",
+        "error": {
+          "required": "GRID大会IDを入力してください。",
+          "invalid": "大会IDは数字のみで入力してください。",
+          "notConfigured": "このサーバーにはGRIDのAPIキーが設定されていません。",
+          "notFound": "このIDの大会がGRIDにないか、キーにアクセス権がありません。",
+          "unavailable": "GRIDに接続できません。後でもう一度お試しください。",
+          "tournamentMissing": "この大会は存在しません。"
+        }
+      },
       "rosters": {
         "title": "大会のロースター",
         "back": "{name}に戻る",

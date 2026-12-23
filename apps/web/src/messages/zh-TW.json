@@ -3802,6 +3802,27 @@
       "remove": "移除篩選"
     },
     "tournaments": {
+      "grid": {
+        "heading": "GRID 即時資料",
+        "fieldId": "GRID 賽事 ID",
+        "hint": "系統會依隊伍與開賽時間自動將比賽連結到 GRID 系列賽。也可以在比賽編輯頁面手動連結或取消連結。",
+        "notConfigured": "此伺服器未設定 GRID API 金鑰。",
+        "save": "儲存並偵測",
+        "remove": "移除",
+        "saved": "{count, plural, =0 {沒有新連結的比賽} other {已連結 # 場比賽}}",
+        "removed": "已移除 GRID 賽事",
+        "linkedCount": "{total} 場比賽中已連結 {linked} 場",
+        "notLinked": "未連結",
+        "versus": "vs",
+        "error": {
+          "required": "請輸入 GRID 賽事 ID。",
+          "invalid": "賽事 ID 只能包含數字。",
+          "notConfigured": "此伺服器未設定 GRID API 金鑰。",
+          "notFound": "GRID 上沒有此 ID 的賽事，或金鑰無權存取。",
+          "unavailable": "無法連線至 GRID，請稍後再試。",
+          "tournamentMissing": "此賽事已不存在。"
+        }
+      },
       "rosters": {
         "title": "賽事名單",
         "back": "返回 {name}",

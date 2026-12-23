@@ -3814,6 +3814,27 @@
       "remove": "Alisin ang filter"
     },
     "tournaments": {
+      "grid": {
+        "heading": "Live data ng GRID",
+        "fieldId": "ID ng torneo sa GRID",
+        "hint": "Awtomatikong ikinakabit ang mga laban sa mga serye ng GRID batay sa mga koponan at oras ng simula. Maaari ring ikabit o tanggalin nang manu-mano ang isang laban sa pahina ng pag-edit nito.",
+        "notConfigured": "Hindi naka-configure ang GRID API key sa server na ito.",
+        "save": "I-save at tukuyin",
+        "remove": "Alisin",
+        "saved": "{count, plural, =0 {Walang bagong laban na naikabit} one {# laban ang naikabit} other {# na laban ang naikabit}}",
+        "removed": "Inalis ang torneo sa GRID",
+        "linkedCount": "{linked} sa {total} laban ang nakakabit",
+        "notLinked": "Hindi nakakabit",
+        "versus": "vs",
+        "error": {
+          "required": "Maglagay ng ID ng torneo sa GRID.",
+          "invalid": "Mga numero lang ang dapat laman ng ID ng torneo.",
+          "notConfigured": "Hindi naka-configure ang GRID API key sa server na ito.",
+          "notFound": "Walang torneo sa GRID na may ganitong ID, o walang access ang key.",
+          "unavailable": "Hindi makontak ang GRID, subukang muli mamaya.",
+          "tournamentMissing": "Wala na ang torneong ito."
+        }
+      },
       "rosters": {
         "title": "Mga roster ng tournament",
         "back": "Bumalik sa {name}",

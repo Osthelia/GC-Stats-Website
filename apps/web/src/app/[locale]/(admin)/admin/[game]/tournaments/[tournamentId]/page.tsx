@@ -32,6 +32,9 @@ import { TournamentEntrantsPanel } from "@/components/admin/tournament-entrants-
 import { TournamentStagesOverview } from "@/components/admin/tournament-stages-overview";
 import { EntityLogoPanel } from "@/components/admin/entity-logo-panel";
 import { gameFromParams } from "@/lib/game";
+import { TournamentGridCard } from "@/components/admin/tournament-grid-card";
+import { getTournamentGridId, listTournamentGridMatches } from "@/lib/grid/auto-link";
+import { isGridConfigured } from "@/lib/grid/client";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; tournamentId: string; game: string }> }): Promise<Metadata> {
   const game = await gameFromParams(params);
@@ -47,13 +50,15 @@ export default async function AdminTournamentDetailPage({ params }: { params: Pr
   const id = Number(tournamentId);
   if (!Number.isInteger(id)) notFound();
 
-  const [access, tournament, entrants, stages, pointTypeOptions, logos] = await Promise.all([
+  const [access, tournament, entrants, stages, pointTypeOptions, logos, gridId, gridMatches] = await Promise.all([
     requireAdminPermission(locale as AppLocale, PERMISSIONS.tournamentsView, game),
     getAdminTournament(game, id),
     listTournamentEntrants(game, id),
     listTournamentStages(game, id),
     listPointTypeOptions(game),
     getEntityLogos("tournament", id, game),
+    getTournamentGridId(game, id),
+    listTournamentGridMatches(game, id),
   ]);
   if (!tournament) notFound();
   const canManage = hasAccess(access, PERMISSIONS.tournamentsManage);
@@ -136,6 +141,14 @@ export default async function AdminTournamentDetailPage({ params }: { params: Pr
             displayName={tournament.name}
             entries={logos}
             canEdit={canManage}
+          />
+          <TournamentGridCard
+            key={gridId}
+            tournamentId={id}
+            gridId={gridId}
+            matches={gridMatches.map((m) => ({ id: m.id, teamA: m.teamA[0] ?? null, teamB: m.teamB[0] ?? null, seriesId: m.seriesId }))}
+            configured={isGridConfigured()}
+            canManage={canManage}
           />
         </div>
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">

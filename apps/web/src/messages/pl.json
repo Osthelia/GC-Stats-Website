@@ -3813,6 +3813,27 @@
       "remove": "Usuń filtr"
     },
     "tournaments": {
+      "grid": {
+        "heading": "Dane na żywo GRID",
+        "fieldId": "ID turnieju GRID",
+        "hint": "Mecze są automatycznie łączone z seriami GRID na podstawie drużyn i godzin rozpoczęcia. Mecz można też połączyć lub rozłączyć ręcznie na stronie edycji.",
+        "notConfigured": "Klucz API GRID nie jest skonfigurowany na tym serwerze.",
+        "save": "Zapisz i wykryj",
+        "remove": "Usuń",
+        "saved": "{count, plural, =0 {Nie połączono nowych meczów} one {Połączono # mecz} few {Połączono # mecze} many {Połączono # meczów} other {Połączono # meczu}}",
+        "removed": "Usunięto turniej GRID",
+        "linkedCount": "Połączone mecze: {linked} z {total}",
+        "notLinked": "Niepołączony",
+        "versus": "kontra",
+        "error": {
+          "required": "Podaj ID turnieju GRID.",
+          "invalid": "ID turnieju może zawierać tylko cyfry.",
+          "notConfigured": "Klucz API GRID nie jest skonfigurowany na tym serwerze.",
+          "notFound": "GRID nie ma turnieju o tym ID albo klucz nie daje do niego dostępu.",
+          "unavailable": "Nie można połączyć się z GRID, spróbuj później.",
+          "tournamentMissing": "Ten turniej już nie istnieje."
+        }
+      },
       "rosters": {
         "title": "Składy turnieju",
         "back": "Wróć do: {name}",

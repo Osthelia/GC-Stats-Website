@@ -3810,6 +3810,27 @@
       "remove": "Remove filter"
     },
     "tournaments": {
+      "grid": {
+        "heading": "GRID live data",
+        "fieldId": "GRID tournament ID",
+        "hint": "The matches are linked to the GRID series automatically, from the teams and start times. A match can still be linked or unlinked by hand on its edit page.",
+        "notConfigured": "The GRID API key is not configured on this server.",
+        "save": "Save and detect",
+        "remove": "Remove",
+        "saved": "{count, plural, =0 {No new match linked} one {# match linked} other {# matches linked}}",
+        "removed": "GRID tournament removed",
+        "linkedCount": "{linked} of {total} matches linked",
+        "notLinked": "Not linked",
+        "versus": "vs",
+        "error": {
+          "required": "Enter a GRID tournament ID.",
+          "invalid": "The tournament ID must contain digits only.",
+          "notConfigured": "The GRID API key is not configured on this server.",
+          "notFound": "GRID has no tournament with this ID, or the key does not give access to it.",
+          "unavailable": "GRID could not be reached, try again later.",
+          "tournamentMissing": "This tournament no longer exists."
+        }
+      },
       "rosters": {
         "title": "Tournament rosters",
         "back": "Back to {name}",

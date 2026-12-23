@@ -44,7 +44,7 @@ import { LeaguepediaSourceFooter } from "@/components/leaguepedia-source-footer"
 import { gameFromParams } from "@/lib/game";
 import { MatchLivePanel } from "@/components/match/match-live-panel";
 import { isGridConfigured } from "@/lib/grid/client";
-import { isMatchLinkedToGrid } from "@/lib/grid/live-data";
+import { ensureMatchGridSeries } from "@/lib/grid/auto-link";
 
 function SideCardSkeleton() {
   return <div className="h-64 w-full animate-pulse rounded-2xl border border-neutral-800" style={{ background: "var(--gcs-surface-3)" }} />;
@@ -197,7 +197,7 @@ export default async function Page({
   const t = await getTranslations("matchPage");
   const isCompleted = match.status === "completed";
   const [teamAName, teamBName] = sideNames(match, t);
-  const hasLiveData = match.status === "live" && isGridConfigured() && (await isMatchLinkedToGrid(game, matchId));
+  const hasLiveData = match.status === "live" && isGridConfigured() && (await ensureMatchGridSeries(game, matchId));
 
   return (
     <div className="mx-auto w-full max-w-[clamp(1500px,88vw,2400px)] px-4 py-8 md:px-6">

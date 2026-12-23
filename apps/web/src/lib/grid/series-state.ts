@@ -82,11 +82,31 @@ export function parseSeriesState(raw: unknown): LiveSeries | null {
   };
 }
 
-const teamKey = (value: string) =>
+/** Words many team names share, which identify no team. */
+const GENERIC_WORDS = new Set("gc team esports esport gaming club the in female fe visa black white gold blue red brazil brasil".split(" "));
+
+const words = (value: string) =>
   value
     .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]/gu, "");
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[.'’]/g, "")
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+
+/**
+ * How surely a GRID team name designates the team known under `names` (full name, tag...): 2 the same name, 1 a word of its
+ * own in common (GRID writes sponsors and suffixes differently: "VISA KRÜ Blaze", "Gentle Mates (2)"), 0 no sign of it.
+ */
+export function teamNameScore(gridName: string, names: (string | null)[]): 0 | 1 | 2 {
+  const grid = words(gridName);
+  const known = names.map((value) => words(value ?? "")).filter((list) => list.length > 0);
+  if (grid.length === 0) return 0;
+  if (known.some((list) => list.join("") === grid.join(""))) return 2;
+  const distinctive = grid.filter((word) => word.length > 1 && !GENERIC_WORDS.has(word));
+  return known.some((list) => list.some((word) => distinctive.includes(word))) ? 1 : 0;
+}
 
 /**
  * The series with its teams in the order of the match header (team A first). GRID and the site each have their own team ids, so
@@ -94,17 +114,17 @@ const teamKey = (value: string) =>
  * to another. When neither team is recognised, GRID's series order is kept.
  */
 export function orderLikeMatch(series: LiveSeries, a: (string | null)[], b: (string | null)[]): LiveSeries {
-  const keys = (names: (string | null)[]) => names.map((value) => teamKey(value ?? "")).filter(Boolean);
-  const oriented = <T extends { name: string }>(teams: T[], first: string[], second: string[]) => {
+  const oriented = <T extends { name: string }>(teams: T[], first: (string | null)[], second: (string | null)[]) => {
     const [x, y] = teams;
-    const swapped = teams.length === 2 && (second.includes(teamKey(x!.name)) || first.includes(teamKey(y!.name)));
-    return swapped ? [y!, x!] : teams;
+    if (teams.length !== 2) return teams;
+    const straight = teamNameScore(x!.name, first) + teamNameScore(y!.name, second);
+    const crossed = teamNameScore(x!.name, second) + teamNameScore(y!.name, first);
+    return crossed > straight ? [y!, x!] : teams;
   };
 
-  const [keysA, keysB] = [keys(a), keys(b)];
-  const teams = oriented(series.teams, keysA, keysB);
+  const teams = oriented(series.teams, a, b);
   // Games follow the ordered series names, or the header's when GRID names no team on the series.
-  const [first, second] = teams.length === 2 ? [keys([teams[0]!.name]), keys([teams[1]!.name])] : [keysA, keysB];
+  const [first, second] = teams.length === 2 ? [[teams[0]!.name], [teams[1]!.name]] : [a, b];
   return { ...series, teams, games: series.games.map((game) => ({ ...game, teams: oriented(game.teams, first!, second!) })) };
 }
 
@@ -113,7 +133,7 @@ export function refreshSeconds(requestsPerMinute: number, watchedMatches: number
   return Math.max(MIN_REFRESH_SECONDS, Math.ceil((60 * Math.max(1, watchedMatches)) / requestsPerMinute));
 }
 
-/** A GRID series id, as GRID writes it: digits only. */
-export function isGridSeriesId(value: string): boolean {
+/** A GRID id (series, tournament), as GRID writes it: digits only. */
+export function isGridId(value: string): boolean {
   return /^[1-9]\d{0,19}$/.test(value);
 }

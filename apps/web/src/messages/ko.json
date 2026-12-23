@@ -3802,6 +3802,27 @@
       "remove": "필터 제거"
     },
     "tournaments": {
+      "grid": {
+        "heading": "GRID 실시간 데이터",
+        "fieldId": "GRID 대회 ID",
+        "hint": "팀과 시작 시간을 기준으로 경기가 GRID 시리즈에 자동으로 연결됩니다. 경기 편집 페이지에서 직접 연결하거나 해제할 수도 있습니다.",
+        "notConfigured": "이 서버에 GRID API 키가 설정되어 있지 않습니다.",
+        "save": "저장 후 감지",
+        "remove": "제거",
+        "saved": "{count, plural, =0 {새로 연결된 경기가 없습니다} other {#개 경기를 연결했습니다}}",
+        "removed": "GRID 대회를 제거했습니다",
+        "linkedCount": "{total}개 경기 중 {linked}개 연결됨",
+        "notLinked": "연결 안 됨",
+        "versus": "vs",
+        "error": {
+          "required": "GRID 대회 ID를 입력하세요.",
+          "invalid": "대회 ID는 숫자만 입력할 수 있습니다.",
+          "notConfigured": "이 서버에 GRID API 키가 설정되어 있지 않습니다.",
+          "notFound": "해당 ID의 GRID 대회가 없거나 키에 접근 권한이 없습니다.",
+          "unavailable": "GRID에 연결할 수 없습니다. 나중에 다시 시도하세요.",
+          "tournamentMissing": "이 대회는 더 이상 존재하지 않습니다."
+        }
+      },
       "rosters": {
         "title": "대회 로스터",
         "back": "{name}(으)로 돌아가기",

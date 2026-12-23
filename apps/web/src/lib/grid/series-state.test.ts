@@ -8,7 +8,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { isGridSeriesId, orderLikeMatch, parseSeriesState, refreshSeconds } from "./series-state";
+import { isGridId, orderLikeMatch, parseSeriesState, refreshSeconds } from "./series-state";
 
 const raw = {
   started: true,
@@ -71,10 +71,10 @@ describe("orderLikeMatch", () => {
   });
 });
 
-describe("isGridSeriesId", () => {
+describe("isGridId", () => {
   it("accepts digits only", () => {
-    expect(isGridSeriesId("2629390")).toBe(true);
-    expect(["", "0", "12a", "-3", "1.5"].some(isGridSeriesId)).toBe(false);
+    expect(isGridId("2629390")).toBe(true);
+    expect(["", "0", "12a", "-3", "1.5"].some(isGridId)).toBe(false);
   });
 });
 

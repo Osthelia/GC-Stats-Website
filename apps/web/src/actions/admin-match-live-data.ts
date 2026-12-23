@@ -10,13 +10,13 @@
 
 "use server";
 
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq, isNotNull, ne } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
 import type { GameSlug } from "@gc-stats/db/game";
 import { logActivity } from "@/lib/activity-log";
 import { isUniqueViolation } from "@/lib/db-errors";
-import { isGridSeriesId } from "@/lib/grid/series-state";
+import { isGridId } from "@/lib/grid/series-state";
 import { requireActorPermission } from "@/lib/rbac";
 
 export type GridSeriesError = "required" | "invalid" | "alreadyLinked" | "matchNotFound";
@@ -28,7 +28,7 @@ export async function setMatchGridSeries(game: GameSlug, matchId: number, input:
 
   const seriesId = typeof input === "string" ? input.trim() : "";
   if (!seriesId) return { ok: false, error: "required" };
-  if (!isGridSeriesId(seriesId)) return { ok: false, error: "invalid" };
+  if (!isGridId(seriesId)) return { ok: false, error: "invalid" };
 
   const [match] = await db.select({ id: matches.id }).from(matches).where(eq(matches.id, matchId)).limit(1);
   if (!match) return { ok: false, error: "matchNotFound" };
@@ -74,7 +74,12 @@ export async function unlinkMatchGridSeries(game: GameSlug, matchId: number): Pr
   const { userId } = await requireActorPermission(PERMISSIONS.tournamentsManage, game);
 
   await db.transaction(async (tx) => {
-    const [removed] = await tx.delete(matchLiveData).where(eq(matchLiveData.matchId, matchId)).returning({ matchId: matchLiveData.matchId });
+    // The row stays, without series: the automatic detection must not link the match again.
+    const [removed] = await tx
+      .update(matchLiveData)
+      .set({ gridSeriesId: null, snapshot: null, attemptedAt: null, fetchedAt: null })
+      .where(and(eq(matchLiveData.matchId, matchId), isNotNull(matchLiveData.gridSeriesId)))
+      .returning({ matchId: matchLiveData.matchId });
     if (!removed) return;
     await logActivity(
       { game, subject: "match", subjectId: matchId, event: "updated", description: `Unlinked match #${matchId} from GRID`, actorUserId: userId },

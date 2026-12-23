@@ -3810,6 +3810,27 @@
       "remove": "Filtreyi kaldır"
     },
     "tournaments": {
+      "grid": {
+        "heading": "GRID canlı verileri",
+        "fieldId": "GRID turnuva kimliği",
+        "hint": "Maçlar, takımlara ve başlangıç saatlerine göre GRID serilerine otomatik bağlanır. Bir maç, düzenleme sayfasından elle de bağlanabilir veya bağlantısı kaldırılabilir.",
+        "notConfigured": "GRID API anahtarı bu sunucuda yapılandırılmamış.",
+        "save": "Kaydet ve algıla",
+        "remove": "Kaldır",
+        "saved": "{count, plural, =0 {Yeni maç bağlanmadı} one {# maç bağlandı} other {# maç bağlandı}}",
+        "removed": "GRID turnuvası kaldırıldı",
+        "linkedCount": "{total} maçın {linked} tanesi bağlı",
+        "notLinked": "Bağlı değil",
+        "versus": "vs",
+        "error": {
+          "required": "Bir GRID turnuva kimliği girin.",
+          "invalid": "Turnuva kimliği yalnızca rakam içermelidir.",
+          "notConfigured": "GRID API anahtarı bu sunucuda yapılandırılmamış.",
+          "notFound": "GRID'de bu kimliğe sahip turnuva yok veya anahtar erişim vermiyor.",
+          "unavailable": "GRID'e ulaşılamadı, daha sonra tekrar deneyin.",
+          "tournamentMissing": "Bu turnuva artık mevcut değil."
+        }
+      },
       "rosters": {
         "title": "Turnuva kadroları",
         "back": "{name} sayfasına dön",

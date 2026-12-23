@@ -3814,6 +3814,27 @@
       "remove": "Quitar el filtro"
     },
     "tournaments": {
+      "grid": {
+        "heading": "Datos en directo de GRID",
+        "fieldId": "ID de torneo GRID",
+        "hint": "Los partidos se vinculan automáticamente a las series de GRID según los equipos y los horarios. También se puede vincular o desvincular un partido a mano en su página de edición.",
+        "notConfigured": "La clave API de GRID no está configurada en este servidor.",
+        "save": "Guardar y detectar",
+        "remove": "Quitar",
+        "saved": "{count, plural, =0 {Ningún partido nuevo vinculado} one {# partido vinculado} other {# partidos vinculados}}",
+        "removed": "Torneo GRID quitado",
+        "linkedCount": "{linked} de {total} partidos vinculados",
+        "notLinked": "Sin vincular",
+        "versus": "contra",
+        "error": {
+          "required": "Introduce un ID de torneo GRID.",
+          "invalid": "El ID de torneo solo puede contener cifras.",
+          "notConfigured": "La clave API de GRID no está configurada en este servidor.",
+          "notFound": "GRID no tiene ningún torneo con este ID, o la clave no da acceso a él.",
+          "unavailable": "No se pudo contactar con GRID, inténtalo más tarde.",
+          "tournamentMissing": "Este torneo ya no existe."
+        }
+      },
       "rosters": {
         "title": "Rosters del torneo",
         "back": "Volver a {name}",

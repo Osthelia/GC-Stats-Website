@@ -58,17 +58,18 @@ async function refresh(game: GameSlug, matchId: number): Promise<void> {
       ),
     )
     .returning({ seriesId: matchLiveData.gridSeriesId });
-  if (!claimed) return;
+  if (!claimed?.seriesId) return;
+  const { seriesId } = claimed;
 
   if (!(await checkRateLimitDb("grid:series-state", 60_000, budget))) return;
 
-  const series = await fetchSeriesState(claimed.seriesId);
+  const series = await fetchSeriesState(seriesId);
   if (!series) return;
   await db
     .update(matchLiveData)
     .set({ snapshot: series, fetchedAt: sql`now()` })
     // The match may have been linked to another series while GRID answered.
-    .where(and(eq(matchLiveData.matchId, matchId), eq(matchLiveData.gridSeriesId, claimed.seriesId)));
+    .where(and(eq(matchLiveData.matchId, matchId), eq(matchLiveData.gridSeriesId, seriesId)));
 }
 
 /** The live data of a match, refreshed when old. Null when the match is not linked to a GRID series. */
@@ -77,6 +78,7 @@ export async function getMatchLiveData(game: GameSlug, matchId: number): Promise
   const { matchLiveData } = gameTables(game);
   const [row] = await db
     .select({
+      seriesId: matchLiveData.gridSeriesId,
       snapshot: matchLiveData.snapshot,
       // Measured by the database, which wrote fetched_at: the visitor's clock plays no part.
       ageMs: sql<number | null>`(extract(epoch from now() - ${matchLiveData.fetchedAt}) * 1000)::float8`,
@@ -84,11 +86,7 @@ export async function getMatchLiveData(game: GameSlug, matchId: number): Promise
     .from(matchLiveData)
     .where(eq(matchLiveData.matchId, matchId))
     .limit(1);
-  return row ? { series: row.snapshot as LiveSeries | null, ageMs: row.ageMs } : null;
-}
-
-export async function isMatchLinkedToGrid(game: GameSlug, matchId: number): Promise<boolean> {
-  return (await getMatchGridSeriesId(game, matchId)) !== null;
+  return row?.seriesId ? { series: row.snapshot as LiveSeries | null, ageMs: row.ageMs } : null;
 }
 
 export async function getMatchGridSeriesId(game: GameSlug, matchId: number): Promise<string | null> {
