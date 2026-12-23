@@ -10,18 +10,25 @@
 
 "use client";
 
+import type { SocialProvider } from "@osthelia/auth/client";
 import { useLinkedAccounts, usePasskeys, useProfile, useSession, useSessions } from "@osthelia/auth/react";
 import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { DataSection } from "./data-section";
 import { EmailSection } from "./email-section";
 import { LinkedAccountsSection } from "./linked-accounts-section";
 import { OstheliaAuth } from "./osthelia-auth";
 import { PasskeysSection } from "./passkeys-section";
 import { PasswordSection } from "./password-section";
+import { PasswordConfirmProvider, usePasswordConfirm } from "./password-confirm";
 import { SessionsSection } from "./sessions-section";
 import { TwoFactorSection } from "./two-factor-section";
+
+const LinkAccountContext = createContext<((provider: SocialProvider) => void) | null>(null);
+
+/** Links a Discord, Twitch or X account, for the cards that come in as children. Null outside the account settings. */
+export const useLinkAccount = () => useContext(LinkAccountContext);
 
 /** `linked` and `linkError` are what the page was opened with after linking a Discord, Twitch or X account. */
 export function OstheliaAccountSettings({ linked, linkError, children }: { linked?: string; linkError?: string; children?: ReactNode }) {
@@ -36,21 +43,46 @@ export function OstheliaAccountSettings({ linked, linkError, children }: { linke
   );
 }
 
-function Sections({ linked, linkError, reload, children }: { linked?: string; linkError?: string; reload: () => void; children?: ReactNode }) {
+function Sections(props: { linked?: string; linkError?: string; reload: () => void; children?: ReactNode }) {
+  const accounts = useLinkedAccounts();
+  const hasPassword = accounts.accounts?.some((account) => account.providerId === "credential") ?? false;
+  return (
+    <PasswordConfirmProvider hasPassword={hasPassword}>
+      <ConfirmedSections {...props} accounts={accounts} hasPassword={hasPassword} />
+    </PasswordConfirmProvider>
+  );
+}
+
+function ConfirmedSections({
+  linked,
+  linkError,
+  reload,
+  children,
+  accounts,
+  hasPassword,
+}: {
+  linked?: string;
+  linkError?: string;
+  reload: () => void;
+  children?: ReactNode;
+  accounts: ReturnType<typeof useLinkedAccounts>;
+  hasPassword: boolean;
+}) {
   const locale = useLocale();
+  const confirm = usePasswordConfirm();
   const router = useRouter();
   const { profile } = useProfile();
   const { session, refresh } = useSession();
-  const accounts = useLinkedAccounts();
   const passkeys = usePasskeys();
   const sessions = useSessions();
 
-  const hasPassword = accounts.accounts?.some((account) => account.providerId === "credential") ?? false;
   const social = accounts.accounts?.filter((account) => account.providerId !== "credential") ?? [];
   // The last way to sign in can't be removed: the server refuses it too, this only hides the button.
   const methods = (hasPassword ? 1 : 0) + social.length + (passkeys.passkeys?.length ?? 0);
   const canRemoveAMethod = methods > 1;
   const returnTo = `/${locale}/settings/account`;
+  const linkAccount = (provider: SocialProvider) =>
+    confirm((confirmation) => accounts.link({ provider, callbackURL: `${returnTo}?linked=${provider}`, errorCallbackURL: returnTo, ...confirmation }));
 
   return (
     <>
@@ -68,7 +100,7 @@ function Sections({ linked, linkError, reload, children }: { linked?: string; li
             error={accounts.error}
             linkedNotice={linked}
             linkErrorNotice={linkError}
-            link={(provider) => void accounts.link({ provider, callbackURL: `${returnTo}?linked=${provider}`, errorCallbackURL: returnTo })}
+            link={linkAccount}
             unlink={(account) => void accounts.unlink({ providerId: account.providerId, accountId: account.accountId })}
           />
           <PasskeysSection
@@ -76,7 +108,7 @@ function Sections({ linked, linkError, reload, children }: { linked?: string; li
             canDelete={canRemoveAMethod}
             pending={passkeys.pending}
             error={passkeys.error}
-            add={() => void passkeys.add()}
+            add={() => confirm((confirmation) => passkeys.add(confirmation))}
             remove={(id) => void passkeys.remove({ id })}
           />
           <SessionsSection
@@ -86,7 +118,7 @@ function Sections({ linked, linkError, reload, children }: { linked?: string; li
             revoke={(id) => void sessions.revoke(id)}
             revokeAll={() => void sessions.revokeAll().then((result) => !result.error && router.push("/login"))}
           />
-          {children}
+          <LinkAccountContext.Provider value={linkAccount}>{children}</LinkAccountContext.Provider>
         </div>
       </div>
 

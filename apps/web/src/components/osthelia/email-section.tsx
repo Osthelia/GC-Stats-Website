@@ -15,6 +15,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { SettingsCard } from "@/components/settings/settings-card";
 import { useErrorText } from "./osthelia-auth";
+import { usePasswordConfirm } from "./password-confirm";
 import { inputClass, labelClass, primaryButtonClass, secondaryButtonClass } from "./styles";
 
 export function EmailSection({ email, verified }: { email: string; verified: boolean }) {
@@ -23,17 +24,20 @@ export function EmailSection({ email, verified }: { email: string; verified: boo
   const errorText = useErrorText();
   const credentials = useCredentials();
   const verification = useEmailVerification();
+  const confirm = usePasswordConfirm();
   const [newEmail, setNewEmail] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
 
-  async function handleSubmit(event: FormEvent) {
+  function handleSubmit(event: FormEvent) {
     event.preventDefault();
     const next = newEmail.trim();
     if (!next) return;
-    const result = await credentials.changeEmail({ newEmail: next, callbackURL: `/${locale}/settings/account` });
-    if (result.error) return;
-    setSentTo(next.toLowerCase());
-    setNewEmail("");
+    confirm(async (confirmation) => {
+      const result = await credentials.changeEmail({ newEmail: next, callbackURL: `/${locale}/settings/account`, ...confirmation });
+      if (result.error) return result;
+      setSentTo(next.toLowerCase());
+      setNewEmail("");
+    });
   }
 
   const error = errorText(credentials.error);
