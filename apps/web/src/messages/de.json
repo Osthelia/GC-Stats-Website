@@ -196,7 +196,21 @@
         "noLinks": "Links sind in Ihrer Bio nicht erlaubt."
       },
       "pictureLabel": "Profilbild",
-      "pictureNone": "Kein Bild"
+      "shared": "Dies ist dein Osthelia Profil: Name, Bild, Bio und Netzwerke gelten auf all unseren Plattformen, nicht nur auf GC Stats.",
+      "picture": {
+        "change": "Bild ändern",
+        "sending": "Bild wird geprüft...",
+        "remove": "Entfernen",
+        "moderationNote": "Dein Bild wird vor der Veröffentlichung automatisch (von OpenAI) geprüft.",
+        "error": {
+          "invalid": "Dieses Bild konnte nicht gelesen werden, versuche ein anderes.",
+          "refused": "Dieses Bild wurde von unserer Moderation abgelehnt, wähle ein anderes.",
+          "unavailable": "Bilder können gerade nicht hochgeladen werden, versuche es später erneut.",
+          "rateLimited": "Zu viele Versuche, warte eine Minute.",
+          "signedOut": "Deine Sitzung ist abgelaufen, melde dich erneut an.",
+          "failed": "Speichern fehlgeschlagen, versuche es gleich noch einmal."
+        }
+      }
     },
     "password": {
       "heading": "Passwort",
@@ -892,6 +906,10 @@
     "hosting": {
       "title": "Hosting",
       "text": "Die Website, die Datenbank und die Serverprotokolle werden bei Infomaniak in der Schweiz gehostet. Externe Sicherungen sind verschlüsselt und bei Exoscale in Zürich und Genf gespeichert. Öffentliche Dateien (Bilder, Logos) laufen über das CDN Bunny.net, das so eingerichtet ist, dass es keine IP-Adresse erhebt."
+    },
+    "profilePicture": {
+      "title": "Profilbild",
+      "text": "Wenn du ein Profilbild hochlädst, wird es vor der Veröffentlichung automatisch geprüft: Unser Server liest den darin enthaltenen Text und sendet Bild und Text zur Moderation an OpenAI (USA). Ein abgelehntes Bild wird nicht gespeichert. Ein akzeptiertes Bild ist öffentlich, erscheint auf allen Osthelia Plattformen und wird gelöscht, wenn du es ersetzt, entfernst oder dein Konto löschst. Das Bild deines Discord, Twitch oder X Kontos, das bei der Registrierung übernommen wird, durchläuft dieselbe Prüfung."
     }
   },
   "legalNotice": {
@@ -2557,6 +2575,7 @@
           "storageFailed": "Das Bild konnte nicht im Speicher abgelegt werden. Versuche es gleich noch einmal.",
           "saveFailed": "Das Logo konnte nicht gespeichert werden. Versuche es gleich noch einmal.",
           "empty": "Bitte wählen Sie ein Bild aus.",
+          "ownerRequired": "Füge zuerst einen Eigentümer hinzu: Das erste Mitglied einer Organisation muss ein Eigentümer sein.",
           "lastOwner": "Die Organisation muss immer mindestens eine:n Inhaber:in behalten.",
           "ownerOnly": "Nur ein:e Inhaber:in kann die Inhaber:innen Rolle gewähren oder bearbeiten.",
           "userNotFound": "Konto nicht gefunden.",

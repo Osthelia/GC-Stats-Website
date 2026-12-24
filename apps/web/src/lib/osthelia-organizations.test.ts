@@ -117,11 +117,18 @@ describe("syncOrganizationCopy", () => {
   });
 
   it("removes nobody while the members are still being sent", async () => {
-    fake.answer([{ id: 42, socials: {}, pending: true }], [{ id: 42 }], accounts);
+    fake.answer([{ id: 42, socials: {}, pending: true }], [{ id: 42 }], accounts, [], [], [{ id: 5, name: "Editor", ostheliaId: "role-editor" }]);
     await syncOrganizationCopy(snapshot);
     expect(fake.tables("delete")).not.toContain(organizationRoles);
     expect(fake.calls.filter((c) => c.method === "delete").map((c) => c.args[0])).toEqual([organizationAccessRoles]);
     expect(fake.tables("insert")).toEqual([organizationAccess]);
+  });
+
+  it("still mirrors the roles while the members wait for an owner, without touching who holds them", async () => {
+    fake.answer([{ id: 42, socials: {}, pending: true }], [{ id: 42 }], [], [], [{ id: 9, ostheliaId: "role-editor" }]);
+    await syncOrganizationCopy({ ...snapshot, members: [] });
+    expect(fake.tables("insert")).toEqual([organizationRoles]);
+    expect(fake.tables("delete")).toEqual([]);
   });
 
   it("keeps the links too long for Osthelia ID", async () => {
@@ -167,7 +174,7 @@ describe("linkOrganization", () => {
 
   it("keeps the members here while there is no owner to send them after", async () => {
     // State, roles to send, state, local members.
-    fake.answer([{ ostheliaId: "uuid", pending: true }], [], [{ ostheliaId: "uuid", pending: true }], [{ userId: "member", isOwner: false }], []);
+    fake.answer([{ ostheliaId: "uuid", pending: true }], [], [{ ostheliaId: "uuid", pending: true }], [{ userId: "member", isOwner: false }], [], []);
     api.get.mockResolvedValue(ownerless);
     await linkOrganization(42);
     expect(api.addMember).not.toHaveBeenCalled();
@@ -196,6 +203,16 @@ describe("linkOrganization", () => {
     api.addMember.mockRejectedValueOnce(new OstheliaError(503, ErrorCode.UNKNOWN_ERROR));
     await expect(linkOrganization(42)).rejects.toThrow(OstheliaError);
     expect(fake.calls.filter((c) => c.method === "set").map((c) => c.args[0])).toEqual([{ ostheliaId: "uuid", ostheliaLinkPending: true }]);
+  });
+
+  it("creates it without an owner when the owner's account is gone", async () => {
+    // State, the locked row, its owners, the update, roles to send, state.
+    fake.answer([{ ostheliaId: null }], [{ name: "Acme", slug: "acme", socials: {}, ostheliaId: null }], [{ userId: "gone" }], [], [], [{ pending: false }], []);
+    api.getByLegacyId.mockRejectedValueOnce(new OstheliaError(404, ErrorCode.ORGANIZATION_NOT_FOUND));
+    api.create.mockRejectedValueOnce(new OstheliaError(404, ErrorCode.USER_NOT_FOUND)).mockResolvedValueOnce(ownerless);
+    api.get.mockResolvedValue(ownerless);
+    await linkOrganization(42);
+    expect(api.create.mock.calls.map(([input]) => input.owner_user_id)).toEqual(["gone", undefined]);
   });
 
   it("never links again one deleted in Osthelia ID", async () => {

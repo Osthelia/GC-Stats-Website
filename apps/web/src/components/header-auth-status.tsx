@@ -8,6 +8,7 @@
 
 "use client";
 
+import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
@@ -69,18 +70,18 @@ export function HeaderAuthStatus({ isAdmin = false, isDashboard = false, compact
           aria-expanded={open}
           className="flex items-center gap-2 whitespace-nowrap rounded-[10px] py-1 pl-1 pr-2 text-sm text-neutral-300 transition-colors hover:text-neutral-50"
         >
-          {user?.image ? (
-            // Arbitrary host (OAuth provider avatar) — plain <img>, not next/image.
-
-            <img src={user.image} alt="" className="h-7 w-7 flex-none rounded-full object-cover" />
-          ) : (
-            <span
-              aria-hidden="true"
-              className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[#e4ae22]/15 text-[12px] font-bold text-[#e4ae22]"
-            >
-              {label.charAt(0).toUpperCase() || "?"}
-            </span>
-          )}
+          <ImageWithFallback
+            src={user?.image}
+            className="h-7 w-7 flex-none rounded-full object-cover"
+            fallback={
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[#e4ae22]/15 text-[12px] font-bold text-[#e4ae22]"
+              >
+                {label.charAt(0).toUpperCase() || "?"}
+              </span>
+            }
+          />
           {!compact && <span className="max-w-[120px] truncate">{label}</span>}
           {!compact && (
             <span aria-hidden="true" className="flex-none text-[10px] text-neutral-500">

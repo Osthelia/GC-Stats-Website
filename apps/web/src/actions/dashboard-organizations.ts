@@ -66,14 +66,7 @@ import {
 import { gameHasVlr, type GameSlug } from "@gc-stats/db/game";
 import { ErrorCode, OstheliaError } from "@osthelia/auth/server";
 import { ostheliaServer } from "@/lib/osthelia";
-import {
-  SHARED_ROLE_NAME_MAX,
-  linkedOrganizationId,
-  mergeSocials,
-  sendOrganizationLogo,
-  sendSharedFields,
-  syncOrganizationCopy,
-} from "@/lib/osthelia-organizations";
+import { SHARED_ROLE_NAME_MAX, linkedOrganizationId, mergeSocials, sendOrganizationLogo, sendSharedFields, syncOrganizationCopy, refreshOrganization } from "@/lib/osthelia-organizations";
 
 export type { OrganizationProfileInput, OrganizationProfileField, OrganizationProfileFieldErrors } from "@/lib/organization-profile-validation";
 export type OrganizationProfileResult = { ok: true } | { ok: false; fieldErrors: OrganizationProfileFieldErrors };
@@ -91,7 +84,11 @@ export type {
 export async function updateDashboardOrganizationProfile(organizationId: number, input: OrganizationProfileInput): Promise<OrganizationProfileResult> {
   const { userId: actorUserId } = await requireDashboardOrgActorPermission(organizationId, ORGANIZATION_PERMISSIONS.profileEdit);
 
-  const { fieldErrors, name, slug, countryCode, secondaryCountryCode, bio, liquipediaLink, socials, tags } = validateOrganizationProfileInput(input);
+  const [existing] = await db.select().from(organizations).where(eq(organizations.id, organizationId)).limit(1);
+  const { fieldErrors, name, slug, countryCode, secondaryCountryCode, bio, liquipediaLink, socials, tags } = validateOrganizationProfileInput(
+    input,
+    existing?.socials,
+  );
 
   if (!fieldErrors.slug) {
     const [slugTaken] = await db
@@ -104,7 +101,6 @@ export async function updateDashboardOrganizationProfile(organizationId: number,
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
-  const [existing] = await db.select().from(organizations).where(eq(organizations.id, organizationId)).limit(1);
   const allSocials = mergeSocials(existing?.socials, socials);
   if (existing) await sendSharedFields(organizationId, existing, { name, socials: allSocials });
   const values = {
@@ -709,7 +705,14 @@ export async function deleteOrganizationRole(organizationId: number, roleId: num
 
   // Deleted there, the copy of the answer removes it here.
   const shared = await sharedRole(organizationId, roleId);
-  await syncOrganizationCopy(await ostheliaServer.organizations.deleteRole(shared.organizationId, shared.roleId));
+  try {
+    await syncOrganizationCopy(await ostheliaServer.organizations.deleteRole(shared.organizationId, shared.roleId));
+  } catch (cause) {
+    if (roleRefusal(cause) !== "notFound") throw cause;
+    // Already deleted from another app, and the webhook hasn't arrived: the copy catches up.
+    await refreshOrganization(shared.organizationId);
+    return { ok: true };
+  }
   await logActivity({
     subject: "organization",
     subjectId: organizationId,

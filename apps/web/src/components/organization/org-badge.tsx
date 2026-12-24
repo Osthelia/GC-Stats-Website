@@ -22,7 +22,19 @@ export function OrgBadge({ name, logoUrl, logoUrlLight, size = 30 }: { name: str
       style={{ width: size, height: size, background: "var(--gcs-surface-2)" }}
     >
       {dark && light ? (
-        <ThemedLogoImage dark={dark} light={light} alt={name} width={size} height={size} className="h-full w-full object-cover" />
+        <ThemedLogoImage
+          dark={dark}
+          light={light}
+          alt={name}
+          width={size}
+          height={size}
+          className="h-full w-full object-cover"
+          fallback={
+            <span className="font-black text-neutral-500" style={{ fontSize: Math.round(size * 0.4) }}>
+              {name.charAt(0).toUpperCase()}
+            </span>
+          }
+        />
       ) : (
         <span className="font-black text-neutral-500" style={{ fontSize: Math.round(size * 0.4) }}>
           {name.charAt(0).toUpperCase()}

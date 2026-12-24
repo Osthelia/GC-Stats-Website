@@ -15,7 +15,7 @@
 
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
-import { organizationAccess, organizationRoles, users } from "@gc-stats/db";
+import { organizationAccess, organizationAccessRoles, organizationRoles, organizations, users } from "@gc-stats/db";
 import { ErrorCode, OstheliaError, type Organization } from "@osthelia/auth/server";
 import { logActivity } from "@/lib/activity-log";
 import { ostheliaServer } from "@/lib/osthelia";
@@ -30,6 +30,7 @@ const memberErrors: Partial<Record<string, string>> = {
   [ErrorCode.USER_NOT_FOUND]: "userNotFound",
   [ErrorCode.ORGANIZATION_OWNERSHIP_REQUIRED]: "lastOwner",
   [ErrorCode.MEMBER_NOT_FOUND]: "notFound",
+  [ErrorCode.ROLE_NOT_FOUND]: "invalidRole",
   [ErrorCode.ORGANIZATION_NOT_FOUND]: "organizationNotFound",
 };
 
@@ -59,6 +60,24 @@ async function setRoles(ostheliaId: string, userId: string, roleIds: number[]): 
       roles.flatMap((role) => (role.ostheliaId ? [role.ostheliaId] : [])),
     ),
   );
+}
+
+/** True while the members wait for an owner: Osthelia ID doesn't have them yet, so their access only exists here. */
+async function isLinkPending(organizationId: number): Promise<boolean> {
+  const [row] = await db.select({ pending: organizations.ostheliaLinkPending }).from(organizations).where(eq(organizations.id, organizationId)).limit(1);
+  return !!row?.pending;
+}
+
+/** Replaces the roles of a member Osthelia ID doesn't have yet. They are sent there with the member. */
+async function setLocalRoles(organizationId: number, userId: string, roleIds: number[]): Promise<void> {
+  await db.transaction(async (tx) => {
+    await tx
+      .delete(organizationAccessRoles)
+      .where(and(eq(organizationAccessRoles.organizationId, organizationId), eq(organizationAccessRoles.userId, userId)));
+    if (roleIds.length > 0) {
+      await tx.insert(organizationAccessRoles).values([...new Set(roleIds)].map((roleId) => ({ organizationId, userId, roleId })));
+    }
+  });
 }
 
 export type AddAccessFieldErrors = Partial<Record<"user" | "role", string>>;
@@ -100,26 +119,46 @@ export async function addOrganizationAccessEntry(
 
   const ostheliaId = await linkedOrganizationId(organizationId);
   const refused = await changeMembership(() => ostheliaServer.organizations.addMember(ostheliaId, userId, roleOf(selection)));
-  if (refused) return { ok: false, fieldErrors: { user: refused } };
+  // Osthelia ID only takes an owner as the first member.
+  if (refused) return { ok: false, fieldErrors: { user: refused === "lastOwner" ? "ownerRequired" : refused } };
+
+  const logGrant = (roleIds: number[]) =>
+    logActivity({
+      subject: "organization",
+      subjectId: organizationId,
+      event: "updated",
+      description: `Granted dashboard access to user ${userId} on organization #${organizationId}`,
+      actorUserId,
+      properties: { section: "access", userId, isOwner: selection.isOwner, roleIds },
+    });
+
   if (!selection.isOwner && selection.roleIds.length > 0) {
-    const roleRefused = await setRoles(ostheliaId, userId, selection.roleIds);
-    if (roleRefused) return { ok: false, fieldErrors: { role: roleRefused } };
+    // A member left without the roles asked for is removed again, so that the form can be sent again.
+    const undo = async () => {
+      try {
+        const kept = await changeMembership(() => ostheliaServer.organizations.removeMember(ostheliaId, userId));
+        if (!kept) return;
+        console.error("[osthelia] organization #%d member %s kept without roles: %s", organizationId, userId, kept);
+      } catch (error) {
+        console.error("[osthelia] organization #%d member %s kept without roles", organizationId, userId, error);
+      }
+      await logGrant([]);
+    };
+
+    let roleRefused: string | null;
+    try {
+      roleRefused = await setRoles(ostheliaId, userId, selection.roleIds);
+    } catch (error) {
+      await undo();
+      throw error;
+    }
+    if (roleRefused) {
+      await undo();
+      return { ok: false, fieldErrors: { role: roleRefused } };
+    }
   }
 
-  await db.transaction(async (tx) => {
-    await logActivity(
-      {
-        subject: "organization",
-        subjectId: organizationId,
-        event: "updated",
-        description: `Granted dashboard access to user ${userId} on organization #${organizationId}`,
-        actorUserId,
-        properties: { section: "access", userId, isOwner: selection.isOwner, roleIds: selection.roleIds },
-      },
-      tx,
-    );
-  });
-
+  await logGrant(selection.roleIds);
   return { ok: true };
 }
 
@@ -155,11 +194,19 @@ export async function updateOrganizationAccessRolesEntry(
 
   const ostheliaId = await linkedOrganizationId(organizationId);
   if (existing.isOwner !== selection.isOwner) {
-    const refused = await changeMembership(() => ostheliaServer.organizations.updateMemberRole(ostheliaId, existing.userId, roleOf(selection)));
+    let refused = await changeMembership(() => ostheliaServer.organizations.updateMemberRole(ostheliaId, existing.userId, roleOf(selection)));
+    // The first owner of an organization whose members are waiting for one.
+    if (refused === "notFound" && selection.isOwner && (await isLinkPending(organizationId))) {
+      refused = await changeMembership(() => ostheliaServer.organizations.addMember(ostheliaId, existing.userId, "owner"));
+    }
     if (refused) return { ok: false, fieldErrors: { role: refused } };
   }
   if (!selection.isOwner) {
-    const refused = await setRoles(ostheliaId, existing.userId, selection.roleIds);
+    let refused = await setRoles(ostheliaId, existing.userId, selection.roleIds);
+    if (refused === "notFound" && (await isLinkPending(organizationId))) {
+      await setLocalRoles(organizationId, existing.userId, selection.roleIds);
+      refused = null;
+    }
     if (refused) return { ok: false, fieldErrors: { role: refused } };
   }
 

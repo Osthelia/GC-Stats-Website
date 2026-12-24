@@ -196,7 +196,21 @@
         "noLinks": "Hindi pinapayagan ang mga link sa iyong bio."
       },
       "pictureLabel": "Larawan sa profile",
-      "pictureNone": "Walang larawan"
+      "shared": "Ito ang iyong Osthelia profile: ang pangalan, larawan, bio at socials mo ay ginagamit sa lahat ng aming platform, hindi lang sa GC Stats.",
+      "picture": {
+        "change": "Palitan ang larawan",
+        "sending": "Sinusuri ang larawan...",
+        "remove": "Alisin",
+        "moderationNote": "Awtomatikong sinusuri (ng OpenAI) ang larawan mo bago ito ilathala.",
+        "error": {
+          "invalid": "Hindi mabasa ang larawang ito, sumubok ng iba.",
+          "refused": "Tinanggihan ng moderasyon ang larawang ito, pumili ng iba.",
+          "unavailable": "Hindi makakapag upload ng larawan ngayon, subukan mamaya.",
+          "rateLimited": "Masyadong maraming pagsubok, maghintay ng isang minuto.",
+          "signedOut": "Nag expire ang session mo, mag sign in muli.",
+          "failed": "Hindi na save, subukan muli sandali."
+        }
+      }
     },
     "password": {
       "heading": "Password",
@@ -892,6 +906,10 @@
     "hosting": {
       "title": "Hosting",
       "text": "Naka-host ang site, ang database at ang mga log ng server sa Infomaniak, sa Switzerland. Naka-encrypt ang mga offsite backup at nakaimbak sa Exoscale, sa Zurich at Geneva. Dumadaan ang mga pampublikong file (mga larawan, logo) sa CDN na Bunny.net, na naka-set up para hindi mangolekta ng anumang IP address."
+    },
+    "profilePicture": {
+      "title": "Larawan sa profile",
+      "text": "Kapag nag upload ka ng larawan sa profile, awtomatiko itong sinusuri bago ilathala: binabasa ng aming server ang anumang nakasulat dito, saka ipinapadala ang larawan at tekstong iyon sa OpenAI (Estados Unidos) para sa moderasyon. Hindi itinatago ang tinanggihang larawan. Ang tinanggap na larawan ay pampubliko, ipinapakita sa lahat ng Osthelia platform, at binubura kapag pinalitan, inalis mo ito o binura ang iyong account. Ang larawan ng iyong Discord, Twitch o X account na ginagamit kapag nag sign up ka gamit ito ay dumaraan sa parehong pagsusuri."
     }
   },
   "legalNotice": {
@@ -2558,6 +2576,7 @@
           "storageFailed": "Hindi ma-save sa storage ang larawan. Subukan muli sa ilang sandali.",
           "saveFailed": "Hindi ma-save ang logo. Subukan muli sa ilang sandali.",
           "empty": "Pumili ng larawan.",
+          "ownerRequired": "Magdagdag muna ng may-ari: dapat may-ari ang unang miyembro ng isang organisasyon.",
           "lastOwner": "Dapat laging may kahit isang may-ari ang organisasyon.",
           "ownerOnly": "May-ari lamang ang makakapagbigay o makakapag-edit ng tungkulin ng may-ari.",
           "userNotFound": "Hindi nahanap ang account.",

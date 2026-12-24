@@ -8,6 +8,7 @@
 
 "use client";
 
+import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -76,11 +77,13 @@ export function OrgAccessPanel({
           const initial = (grant.username ?? "?").trim().charAt(0).toUpperCase() || "?";
           return (
             <span className="flex items-center gap-2.5 font-medium">
-              {grant.image ? (
-                <img src={grant.image} alt="" className="size-7 shrink-0 rounded-lg object-cover" />
-              ) : (
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xs font-black text-primary">{initial}</span>
-              )}
+              <ImageWithFallback
+                src={grant.image}
+                className="size-7 shrink-0 rounded-lg object-cover"
+                fallback={
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xs font-black text-primary">{initial}</span>
+                }
+              />
               {grant.username ?? <span className="text-muted-foreground">{tAccess("noUsername")}</span>}
             </span>
           );

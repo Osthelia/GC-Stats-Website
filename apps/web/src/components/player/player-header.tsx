@@ -151,6 +151,7 @@ export async function PlayerHeader({
                   dark={player.logoUrl ?? player.logoUrlLight!}
                   light={player.logoUrlLight ?? player.logoUrl!}
                   alt={player.handle}
+                  fallback={<span className="text-[40px] font-black text-neutral-600">{player.handle.charAt(0).toUpperCase()}</span>}
                   width={118}
                   height={118}
                   className="h-full w-full object-cover"

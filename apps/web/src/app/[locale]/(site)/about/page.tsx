@@ -6,6 +6,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { listAboutProjects, type AboutProjectType } from "@/lib/admin-about";
@@ -126,11 +127,11 @@ export default async function AboutPage() {
                       {username && <Link href={`/user/${username}`} className="absolute inset-0" aria-label={member.name} />}
 
                       <div className="relative mb-4 flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-full border border-neutral-800 bg-black/60 pointer-events-none transition-transform group-hover:scale-110">
-                        {member.picture ? (
-                          <img src={member.picture} alt="" className="h-full w-full object-cover" />
-                        ) : (
-                          <span className="text-2xl font-black text-neutral-600">{member.name.charAt(0).toUpperCase()}</span>
-                        )}
+                        <ImageWithFallback
+                          src={member.picture}
+                          className="h-full w-full object-cover"
+                          fallback={<span className="text-2xl font-black text-neutral-600">{member.name.charAt(0).toUpperCase()}</span>}
+                        />
                       </div>
 
                       <h3 className="pointer-events-none text-sm font-black tracking-wide text-neutral-50 uppercase">{member.name}</h3>

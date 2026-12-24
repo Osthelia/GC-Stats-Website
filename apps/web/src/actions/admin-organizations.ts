@@ -136,14 +136,14 @@ export type OrganizationProfileResult = { ok: true } | { ok: false; fieldErrors:
 export async function updateOrganizationProfile(organizationId: number, input: AdminOrganizationProfileInput): Promise<OrganizationProfileResult> {
   const { userId: actorUserId } = await requireOrganizationActor(PERMISSIONS.organizationsEdit, organizationId);
 
-  const validated = validateOrganizationProfileInput(input);
+  const [existing] = await db.select().from(organizations).where(eq(organizations.id, organizationId)).limit(1);
+  const validated = validateOrganizationProfileInput(input, existing?.socials);
   const { name, slug, countryCode, secondaryCountryCode, bio, liquipediaLink, socials, tags } = validated;
   const fieldErrors: AdminOrganizationProfileFieldErrors = validated.fieldErrors;
   const { games, error: gamesError } = validateOrganizationGames(input.games);
   if (gamesError) fieldErrors.games = gamesError;
   else if (!(await canOnOrganization(actorUserId, PERMISSIONS.organizationsEdit, games))) fieldErrors.games = "forbidden";
 
-  const [existing] = await db.select().from(organizations).where(eq(organizations.id, organizationId)).limit(1);
   if (!existing) return { ok: false, fieldErrors: { name: "notFound" } };
 
   if (!fieldErrors.slug) {

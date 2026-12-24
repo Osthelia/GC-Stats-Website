@@ -62,8 +62,11 @@ export type ValidatedOrganizationProfile = {
   tags: string[];
 };
 
-/** Field-shape validation only — slug-uniqueness (needs a DB lookup scoped to the organization being edited) stays with each caller. */
-export function validateOrganizationProfileInput(input: OrganizationProfileInput): ValidatedOrganizationProfile {
+/**
+ * Field-shape validation only — slug-uniqueness (needs a DB lookup scoped to the organization being edited) stays with each caller.
+ * A link over the limit that is already saved (`storedSocials`) is accepted as long as it isn't changed.
+ */
+export function validateOrganizationProfileInput(input: OrganizationProfileInput, storedSocials?: unknown): ValidatedOrganizationProfile {
   const fieldErrors: OrganizationProfileFieldErrors = {};
 
   const name = input.name.trim();
@@ -93,10 +96,11 @@ export function validateOrganizationProfileInput(input: OrganizationProfileInput
 
   const socials: Record<string, string> = {};
   const socialErrors: Partial<Record<(typeof ORGANIZATION_SOCIAL_KEYS)[number], string>> = {};
+  const stored = (storedSocials ?? {}) as Record<string, string>;
   for (const key of ORGANIZATION_SOCIAL_KEYS) {
     const value = input.socials[key]?.trim();
     if (!value) continue;
-    if (value.length > SOCIAL_HANDLE_MAX) socialErrors[key] = "tooLong";
+    if (value.length > SOCIAL_HANDLE_MAX && value !== stored[key]?.trim()) socialErrors[key] = "tooLong";
     else if (!isValidUrl(value)) socialErrors[key] = "invalid";
     else socials[key] = value;
   }

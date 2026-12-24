@@ -49,6 +49,10 @@ export default function PrivacyPage() {
           <SectionText>{t("socialLogin.text")}</SectionText>
         </SectionCard>
 
+        <SectionCard icon={icons.id} title={t("profilePicture.title")}>
+          <SectionText>{t("profilePicture.text")}</SectionText>
+        </SectionCard>
+
         <SectionCard icon={icons.gavel} title={t("moderation.title")}>
           <SectionText>{t("moderation.text")}</SectionText>
           <Callout>{t("moderation.retentionNote")}</Callout>

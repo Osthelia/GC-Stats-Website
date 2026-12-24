@@ -161,7 +161,6 @@ async function shareMembers(organizationId: number, organization: Organization):
     .where(eq(organizationAccess.organizationId, organizationId))
     .orderBy(sql`${organizationAccess.isOwner} desc`, asc(organizationAccess.userId));
   let remote = organization;
-  if (members.length > 0 && remote.members.length === 0 && !members[0]!.isOwner) return;
 
   const held = await db
     .select({ userId: organizationAccessRoles.userId, ostheliaId: organizationRoles.ostheliaId })
@@ -172,6 +171,8 @@ async function shareMembers(organizationId: number, organization: Organization):
   for (const { userId, isOwner } of members) {
     const role = isOwner ? "owner" : "member";
     if (!remote.members.some((member) => member.user_id === userId)) {
+      // Owners come first: none could be added, so the others wait for one.
+      if (!isOwner && remote.members.length === 0) return;
       try {
         remote = await ostheliaServer.organizations.addMember(remote.id, userId, role);
       } catch (error) {
@@ -211,16 +212,22 @@ async function attach(organizationId: number): Promise<string> {
     }
     const created = !remote;
     if (!remote) {
-      const [owner] = await tx
+      const owners = await tx
         .select({ userId: organizationAccess.userId })
         .from(organizationAccess)
         .where(and(eq(organizationAccess.organizationId, organizationId), eq(organizationAccess.isOwner, true)))
-        .orderBy(asc(organizationAccess.userId))
-        .limit(1);
-      remote = await createSharedOrganization(
-        { name: row.name, slug: row.slug, socials: ostheliaSocials((row.socials ?? {}) as Record<string, string>) },
-        owner?.userId ?? null,
-      );
+        .orderBy(asc(organizationAccess.userId));
+      const input = { name: row.name, slug: row.slug, socials: ostheliaSocials((row.socials ?? {}) as Record<string, string>) };
+      // An owner whose account is gone from Osthelia ID is passed over, down to creating it without one.
+      for (const { userId } of owners) {
+        try {
+          remote = await createSharedOrganization(input, userId);
+          break;
+        } catch (error) {
+          if (!hasCode(error, ErrorCode.USER_NOT_FOUND)) throw error;
+        }
+      }
+      remote ??= await createSharedOrganization(input, null);
     }
     await tx.update(organizations).set({ ostheliaId: remote.id, ostheliaLinkPending: created }).where(eq(organizations.id, organizationId));
     return remote.id;
@@ -326,9 +333,10 @@ function keptSocials(local: unknown): Record<string, string> {
 
 /**
  * Mirrors the shared roles and who holds them. Skipped while the organization has roles of its own still to send:
- * the snapshot doesn't know them, so applying it would drop who holds them.
+ * the snapshot doesn't know them, so applying it would drop who holds them. With `keepHolders`, only the roles are
+ * mirrored: the members are still being sent, so who holds what is only known here.
  */
-async function syncRoles(tx: Tx, organizationId: number, organization: Organization, memberIds: Set<string>): Promise<void> {
+async function syncRoles(tx: Tx, organizationId: number, organization: Organization, memberIds: Set<string>, keepHolders: boolean): Promise<void> {
   const local = await tx
     .select({ id: organizationRoles.id, name: organizationRoles.name, ostheliaId: organizationRoles.ostheliaId })
     .from(organizationRoles)
@@ -366,6 +374,7 @@ async function syncRoles(tx: Tx, organizationId: number, organization: Organizat
     for (const row of rows) localIds.set(row.ostheliaId!, row.id);
   }
 
+  if (keepHolders) return;
   await tx.delete(organizationAccessRoles).where(eq(organizationAccessRoles.organizationId, organizationId));
   const held = organization.members
     .filter((member) => member.role !== "owner" && memberIds.has(member.user_id))
@@ -444,7 +453,7 @@ export async function syncOrganizationCopy(organization: Organization, readAt = 
       }
     }
 
-    if (!copy.pending) await syncRoles(tx, organizationId, organization, memberIds);
+    await syncRoles(tx, organizationId, organization, memberIds, !!copy.pending);
     return organizationId;
   });
 

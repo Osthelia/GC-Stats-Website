@@ -196,7 +196,21 @@
         "noLinks": "Les liens ne sont pas autorisés dans votre bio."
       },
       "pictureLabel": "Photo de profil",
-      "pictureNone": "Aucune photo"
+      "shared": "Il s'agit de votre profil Osthelia : votre nom, votre photo, votre bio et vos réseaux s'appliquent sur toutes nos plateformes, pas seulement GC Stats.",
+      "picture": {
+        "change": "Changer la photo",
+        "sending": "Vérification de la photo...",
+        "remove": "Retirer",
+        "moderationNote": "Votre photo est vérifiée automatiquement (par OpenAI) avant d'être publiée.",
+        "error": {
+          "invalid": "Cette photo n'a pas pu être lue, essayez-en une autre.",
+          "refused": "Cette photo a été refusée par notre modération, choisissez en une autre.",
+          "unavailable": "L'envoi de photos est indisponible pour le moment, réessayez plus tard.",
+          "rateLimited": "Trop de tentatives, patientez une minute avant de réessayer.",
+          "signedOut": "Votre session a expiré, reconnectez vous.",
+          "failed": "L'enregistrement a échoué, réessayez dans un instant."
+        }
+      }
     },
     "password": {
       "heading": "Mot de passe",
@@ -892,6 +906,10 @@
     "hosting": {
       "title": "Hébergement",
       "text": "Le site, la base de données et les journaux du serveur sont hébergés chez Infomaniak, en Suisse. Les sauvegardes hors site sont chiffrées et stockées chez Exoscale, à Zurich et à Genève. Les fichiers publics (images, logos) passent par le CDN Bunny.net, configuré pour ne collecter aucune adresse IP."
+    },
+    "profilePicture": {
+      "title": "Photo de profil",
+      "text": "Quand vous importez une photo de profil, elle est vérifiée automatiquement avant d'être publiée : notre serveur lit le texte qu'elle contient, puis envoie la photo et ce texte à OpenAI (États Unis) pour modération. Une photo refusée n'est pas conservée. Une photo acceptée est publique, affichée sur toutes les plateformes Osthelia, et supprimée quand vous la remplacez, la retirez ou supprimez votre compte. La photo de votre compte Discord, Twitch ou X, reprise quand vous vous inscrivez avec, passe par le même contrôle."
     }
   },
   "legalNotice": {
@@ -2558,6 +2576,7 @@
           "storageFailed": "L'image n'a pas pu être enregistrée sur le stockage. Réessaie dans un instant.",
           "saveFailed": "Le logo n'a pas pu être enregistré. Réessaie dans un instant.",
           "empty": "Merci de choisir une image.",
+          "ownerRequired": "Ajoutez d'abord un propriétaire : le premier membre d'une organisation doit en être propriétaire.",
           "lastOwner": "L'organisation doit toujours garder au moins un propriétaire.",
           "ownerOnly": "Seul un propriétaire peut donner ou modifier le rôle propriétaire.",
           "userNotFound": "Compte introuvable.",

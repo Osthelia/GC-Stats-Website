@@ -196,7 +196,21 @@
         "noLinks": "Tautan tidak diizinkan di bio Anda."
       },
       "pictureLabel": "Foto profil",
-      "pictureNone": "Tanpa foto"
+      "shared": "Ini adalah profil Osthelia Anda: nama, foto, bio, dan media sosial berlaku di semua platform kami, bukan hanya GC Stats.",
+      "picture": {
+        "change": "Ganti foto",
+        "sending": "Memeriksa foto...",
+        "remove": "Hapus",
+        "moderationNote": "Foto Anda diperiksa otomatis (oleh OpenAI) sebelum dipublikasikan.",
+        "error": {
+          "invalid": "Foto ini tidak bisa dibaca, coba yang lain.",
+          "refused": "Foto ini ditolak moderasi kami, pilih yang lain.",
+          "unavailable": "Foto tidak bisa diunggah saat ini, coba lagi nanti.",
+          "rateLimited": "Terlalu banyak percobaan, tunggu satu menit.",
+          "signedOut": "Sesi Anda berakhir, masuk kembali.",
+          "failed": "Gagal menyimpan, coba lagi sebentar."
+        }
+      }
     },
     "password": {
       "heading": "Kata sandi",
@@ -892,6 +906,10 @@
     "hosting": {
       "title": "Hosting",
       "text": "Situs, basis data, dan log server di-hosting oleh Infomaniak, di Swiss. Cadangan di luar lokasi dienkripsi dan disimpan di Exoscale, di Zurich dan Jenewa. File publik (gambar, logo) melewati CDN Bunny.net, yang diatur agar tidak mengumpulkan alamat IP apa pun."
+    },
+    "profilePicture": {
+      "title": "Foto profil",
+      "text": "Saat Anda mengunggah foto profil, foto diperiksa otomatis sebelum dipublikasikan: server kami membaca teks di dalamnya, lalu mengirim foto dan teks tersebut ke OpenAI (Amerika Serikat) untuk moderasi. Foto yang ditolak tidak disimpan. Foto yang diterima bersifat publik, ditampilkan di semua platform Osthelia, dan dihapus saat Anda menggantinya, menghapusnya, atau menghapus akun. Foto akun Discord, Twitch, atau X yang dipakai saat Anda mendaftar dengannya melewati pemeriksaan yang sama."
     }
   },
   "legalNotice": {
@@ -2561,6 +2579,7 @@
           "storageFailed": "Gambar tidak dapat disimpan ke penyimpanan. Coba lagi sebentar lagi.",
           "saveFailed": "Logo tidak dapat disimpan. Coba lagi sebentar lagi.",
           "empty": "Silakan pilih gambar.",
+          "ownerRequired": "Tambahkan pemilik terlebih dahulu: anggota pertama organisasi harus seorang pemilik.",
           "lastOwner": "Organisasi harus selalu memiliki setidaknya satu pemilik.",
           "ownerOnly": "Hanya pemilik yang dapat memberikan atau menyunting peran pemilik.",
           "userNotFound": "Akun tidak ditemukan.",

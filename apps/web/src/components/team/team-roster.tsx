@@ -100,6 +100,11 @@ export async function TeamRoster({ members, showAnnouncements = false }: { membe
                           dark={m.photoUrl ?? m.photoUrlLight!}
                           light={m.photoUrlLight ?? m.photoUrl!}
                           alt={m.handle}
+                          fallback={
+                            <span className="text-base font-black" style={{ color: avatarStyle.badgeText }}>
+                              {m.handle.charAt(0).toUpperCase()}
+                            </span>
+                          }
                           width={40}
                           height={40}
                           className="h-full w-full object-cover"

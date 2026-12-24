@@ -8,15 +8,10 @@
 
 "use client";
 
-import { useState } from "react";
+import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 
 /** User avatar with an initials fallback if the stored image URL fails to load. */
 export function UserAvatar({ image, initial, className }: { image: string | null; initial: string; className?: string }) {
-  const [failed, setFailed] = useState(false);
-
-  if (image && !failed) {
-    return <img src={image} alt="" className={className} onError={() => setFailed(true)} />;
-  }
-
-  return <span className="flex h-full w-full items-center justify-center text-[40px] font-black text-neutral-600">{initial}</span>;
+  const fallback = <span className="flex h-full w-full items-center justify-center text-[40px] font-black text-neutral-600">{initial}</span>;
+  return <ImageWithFallback src={image} className={className} fallback={fallback} />;
 }

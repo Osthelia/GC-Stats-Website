@@ -196,7 +196,21 @@
         "noLinks": "簡介中不允許包含連結。"
       },
       "pictureLabel": "個人資料圖片",
-      "pictureNone": "無圖片"
+      "shared": "這是您的 Osthelia 個人檔案：名稱、頭像、簡介和社群帳號適用於我們的所有平台，而不只是 GC Stats。",
+      "picture": {
+        "change": "更換頭像",
+        "sending": "正在檢查圖片...",
+        "remove": "移除",
+        "moderationNote": "圖片發布前會由 OpenAI 自動檢查。",
+        "error": {
+          "invalid": "無法讀取此圖片，請換一張。",
+          "refused": "此圖片未通過審核，請換一張。",
+          "unavailable": "目前無法上傳圖片，請稍後再試。",
+          "rateLimited": "嘗試次數過多，請一分鐘後再試。",
+          "signedOut": "工作階段已過期，請重新登入。",
+          "failed": "儲存失敗，請稍後再試。"
+        }
+      }
     },
     "password": {
       "heading": "密碼",
@@ -888,6 +902,10 @@
     "hosting": {
       "title": "託管",
       "text": "網站、資料庫與伺服器日誌託管於瑞士的 Infomaniak。異地備份經過加密，儲存在位於蘇黎世與日內瓦的 Exoscale。公開檔案（圖片、標誌）透過 CDN Bunny.net 提供，該 CDN 設定為不收集任何 IP 位址。"
+    },
+    "profilePicture": {
+      "title": "個人頭像",
+      "text": "您上傳的頭像會在發布前自動檢查：我們的伺服器讀取圖片中的文字，再將圖片與文字傳送給 OpenAI（美國）審核。被拒絕的圖片不會保存。通過審核的圖片為公開內容，顯示於所有 Osthelia 平台，當您更換、移除頭像或刪除帳號時會一併刪除。使用 Discord、Twitch 或 X 註冊時沿用的帳號頭像，同樣需要通過此檢查。"
     }
   },
   "legalNotice": {
@@ -2546,6 +2564,7 @@
           "storageFailed": "無法將圖片儲存到儲存。請稍後再試。",
           "saveFailed": "無法儲存徽標。請稍後再試。",
           "empty": "請選擇一張圖片。",
+          "ownerRequired": "請先新增擁有者：組織的第一位成員必須是擁有者。",
           "lastOwner": "該機構必須始終保留至少一位所有者。",
           "ownerOnly": "只有所有者才能授予或修改所有者角色。",
           "userNotFound": "未找到該帳戶。",

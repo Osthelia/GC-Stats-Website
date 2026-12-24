@@ -196,7 +196,21 @@
         "noLinks": "Không được phép chèn liên kết trong tiểu sử của bạn."
       },
       "pictureLabel": "Ảnh đại diện",
-      "pictureNone": "Không có ảnh"
+      "shared": "Đây là hồ sơ Osthelia của bạn: tên, ảnh, tiểu sử và mạng xã hội áp dụng trên mọi nền tảng của chúng tôi, không chỉ GC Stats.",
+      "picture": {
+        "change": "Đổi ảnh",
+        "sending": "Đang kiểm tra ảnh...",
+        "remove": "Xóa",
+        "moderationNote": "Ảnh của bạn được tự động kiểm tra (bởi OpenAI) trước khi đăng.",
+        "error": {
+          "invalid": "Không đọc được ảnh này, hãy thử ảnh khác.",
+          "refused": "Ảnh này bị kiểm duyệt từ chối, hãy chọn ảnh khác.",
+          "unavailable": "Hiện không thể tải ảnh lên, hãy thử lại sau.",
+          "rateLimited": "Thử quá nhiều lần, hãy đợi một phút.",
+          "signedOut": "Phiên đã hết hạn, hãy đăng nhập lại.",
+          "failed": "Lưu thất bại, hãy thử lại sau giây lát."
+        }
+      }
     },
     "password": {
       "heading": "Mật khẩu",
@@ -892,6 +906,10 @@
     "hosting": {
       "title": "Lưu trữ",
       "text": "Trang web, cơ sở dữ liệu và nhật ký máy chủ được lưu trữ tại Infomaniak, Thụy Sĩ. Bản sao lưu ngoài được mã hóa và lưu tại Exoscale, ở Zurich và Geneva. Tệp công khai (hình ảnh, logo) đi qua CDN Bunny.net, được cấu hình để không thu thập bất kỳ địa chỉ IP nào."
+    },
+    "profilePicture": {
+      "title": "Ảnh hồ sơ",
+      "text": "Khi bạn tải ảnh hồ sơ lên, ảnh được tự động kiểm tra trước khi đăng: máy chủ của chúng tôi đọc chữ trong ảnh, rồi gửi ảnh và đoạn chữ đó đến OpenAI (Hoa Kỳ) để kiểm duyệt. Ảnh bị từ chối không được lưu. Ảnh được chấp nhận là công khai, hiển thị trên mọi nền tảng Osthelia và bị xóa khi bạn thay, gỡ ảnh hoặc xóa tài khoản. Ảnh của tài khoản Discord, Twitch hoặc X được lấy khi bạn đăng ký bằng tài khoản đó cũng qua cùng bước kiểm tra."
     }
   },
   "legalNotice": {
@@ -2554,6 +2572,7 @@
           "storageFailed": "Không thể lưu hình ảnh vào bộ nhớ. Hãy thử lại sau một lát.",
           "saveFailed": "Không thể lưu logo. Hãy thử lại sau một lát.",
           "empty": "Vui lòng chọn một hình ảnh.",
+          "ownerRequired": "Hãy thêm chủ sở hữu trước: thành viên đầu tiên của tổ chức phải là chủ sở hữu.",
           "lastOwner": "Tổ chức phải luôn giữ ít nhất một chủ sở hữu.",
           "ownerOnly": "Chỉ chủ sở hữu mới có thể cấp hoặc sửa vai trò chủ sở hữu.",
           "userNotFound": "Không tìm thấy tài khoản.",

@@ -196,7 +196,21 @@
         "noLinks": "Biyografinde bağlantılara izin verilmiyor."
       },
       "pictureLabel": "Profil resmi",
-      "pictureNone": "Resim yok"
+      "shared": "Bu senin Osthelia profilin: adın, fotoğrafın, biyografin ve sosyal hesapların yalnızca GC Stats'ta değil, tüm platformlarımızda geçerlidir.",
+      "picture": {
+        "change": "Fotoğrafı değiştir",
+        "sending": "Fotoğraf kontrol ediliyor...",
+        "remove": "Kaldır",
+        "moderationNote": "Fotoğrafın yayınlanmadan önce otomatik olarak (OpenAI tarafından) kontrol edilir.",
+        "error": {
+          "invalid": "Bu fotoğraf okunamadı, başka bir tane dene.",
+          "refused": "Bu fotoğraf denetimimiz tarafından reddedildi, başka bir tane seç.",
+          "unavailable": "Şu anda fotoğraf yüklenemiyor, daha sonra tekrar dene.",
+          "rateLimited": "Çok fazla deneme, tekrar denemeden önce bir dakika bekle.",
+          "signedOut": "Oturumun sona erdi, tekrar giriş yap.",
+          "failed": "Kaydedilemedi, birazdan tekrar dene."
+        }
+      }
     },
     "password": {
       "heading": "Şifre",
@@ -892,6 +906,10 @@
     "hosting": {
       "title": "Barındırma",
       "text": "Site, veritabanı ve sunucu kayıtları İsviçre'de Infomaniak tarafından barındırılır. Site dışı yedekler şifrelenir ve Exoscale'de, Zürih ve Cenevre'de saklanır. Herkese açık dosyalar (görseller, logolar) hiçbir IP adresi toplamayacak şekilde ayarlanmış Bunny.net CDN üzerinden sunulur."
+    },
+    "profilePicture": {
+      "title": "Profil fotoğrafı",
+      "text": "Bir profil fotoğrafı yüklediğinde yayınlanmadan önce otomatik olarak kontrol edilir: sunucumuz içindeki yazıyı okur, ardından fotoğrafı ve bu metni denetim için OpenAI'a (Amerika Birleşik Devletleri) gönderir. Reddedilen fotoğraf saklanmaz. Kabul edilen fotoğraf herkese açıktır, tüm Osthelia platformlarında görünür ve değiştirdiğinde, kaldırdığında veya hesabını sildiğinde silinir. Kayıt olurken kullanılan Discord, Twitch veya X hesabının fotoğrafı da aynı kontrolden geçer."
     }
   },
   "legalNotice": {
@@ -2554,6 +2572,7 @@
           "storageFailed": "Görsel depolamaya kaydedilemedi. Birazdan tekrar deneyin.",
           "saveFailed": "Logo kaydedilemedi. Birazdan tekrar deneyin.",
           "empty": "Lütfen bir görsel seçin.",
+          "ownerRequired": "Önce bir sahip ekleyin: bir organizasyonun ilk üyesi sahip olmalıdır.",
           "lastOwner": "Organizasyonun her zaman en az bir sahibi olmalıdır.",
           "ownerOnly": "Sahip rolünü yalnızca bir sahip verebilir veya düzenleyebilir.",
           "userNotFound": "Hesap bulunamadı.",

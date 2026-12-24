@@ -12,14 +12,14 @@ import { useImagePickerState } from "@osthelia/dashboard-ui/hooks/use-image-uplo
 import { ImageCropDialog } from "@/components/forms/image-crop-dialog";
 import { IMAGE_PRESETS, type ImagePresetName } from "@/lib/image-upload";
 
-/** Public site file choice and crop dialog. `onPick` receives the cropped file. */
-export function useImagePicker({ preset: presetName, onPick }: { preset: ImagePresetName; onPick: (file: File) => void }) {
+/** Public site file choice and crop dialog. `onPick` receives the cropped file, `note` is added to the dialog description. */
+export function useImagePicker({ preset: presetName, note, onPick }: { preset: ImagePresetName; note?: string; onPick: (file: File) => void }) {
   const preset = IMAGE_PRESETS[presetName];
   const { inputProps, crop, ...picker } = useImagePickerState({ preset, onPick });
   const element = (
     <>
       <input {...inputProps} />
-      {crop && <ImageCropDialog {...crop} preset={preset} />}
+      {crop && <ImageCropDialog {...crop} preset={preset} note={note} />}
     </>
   );
 

@@ -196,7 +196,21 @@
         "noLinks": "I link non sono consentiti nella bio."
       },
       "pictureLabel": "Immagine del profilo",
-      "pictureNone": "Nessuna immagine"
+      "shared": "Questo è il tuo profilo Osthelia: nome, foto, biografia e social valgono su tutte le nostre piattaforme, non solo su GC Stats.",
+      "picture": {
+        "change": "Cambia foto",
+        "sending": "Controllo della foto...",
+        "remove": "Rimuovi",
+        "moderationNote": "La foto viene controllata automaticamente (da OpenAI) prima della pubblicazione.",
+        "error": {
+          "invalid": "Impossibile leggere questa foto, provane un'altra.",
+          "refused": "Questa foto è stata rifiutata dalla moderazione, scegline un'altra.",
+          "unavailable": "Al momento non è possibile caricare foto, riprova più tardi.",
+          "rateLimited": "Troppi tentativi, attendi un minuto prima di riprovare.",
+          "signedOut": "La sessione è scaduta, accedi di nuovo.",
+          "failed": "Salvataggio non riuscito, riprova tra poco."
+        }
+      }
     },
     "password": {
       "heading": "Password",
@@ -892,6 +906,10 @@
     "hosting": {
       "title": "Hosting",
       "text": "Il sito, il database e i log del server sono ospitati da Infomaniak, in Svizzera. I backup esterni sono cifrati e conservati da Exoscale, a Zurigo e Ginevra. I file pubblici (immagini, loghi) passano dal CDN Bunny.net, configurato per non raccogliere alcun indirizzo IP."
+    },
+    "profilePicture": {
+      "title": "Foto del profilo",
+      "text": "Quando carichi una foto del profilo, viene controllata automaticamente prima della pubblicazione: il nostro server legge il testo che contiene, poi invia la foto e il testo a OpenAI (Stati Uniti) per la moderazione. Una foto rifiutata non viene conservata. Una foto accettata è pubblica, visibile su tutte le piattaforme Osthelia, e viene eliminata quando la sostituisci, la rimuovi o elimini l'account. La foto del tuo account Discord, Twitch o X, usata quando ti registri con esso, passa dallo stesso controllo."
     }
   },
   "legalNotice": {
@@ -2554,6 +2572,7 @@
           "storageFailed": "Impossibile salvare l'immagine nell'archivio. Riprova tra un attimo.",
           "saveFailed": "Impossibile salvare il logo. Riprova tra un attimo.",
           "empty": "Scegli un'immagine.",
+          "ownerRequired": "Aggiungi prima un proprietario: il primo membro di un'organizzazione deve essere un proprietario.",
           "lastOwner": "L'organizzazione deve sempre avere almeno un proprietario.",
           "ownerOnly": "Solo un proprietario può assegnare o modificare il ruolo di proprietario.",
           "userNotFound": "Account non trovato.",

@@ -76,7 +76,52 @@ describe("addOrganizationAccessEntry", () => {
   });
 });
 
+describe("addOrganizationAccessEntry, when it can't finish", () => {
+  it("asks for an owner first on an organization without members", async () => {
+    fake.answer([{ id: 1 }], [{ id: "user" }], []);
+    members.addMember.mockRejectedValueOnce(refused(ErrorCode.ORGANIZATION_OWNERSHIP_REQUIRED));
+    await expect(addOrganizationAccessEntry(42, "user", { isOwner: false, roleIds: [1] }, false, "actor")).resolves.toEqual({
+      ok: false,
+      fieldErrors: { user: "ownerRequired" },
+    });
+  });
+
+  it("removes the member again when the roles are refused", async () => {
+    fake.answer([{ id: 1 }], [{ id: "user" }], [], [{ ostheliaId: "role-1" }]);
+    members.setMemberRoles.mockRejectedValueOnce(refused(ErrorCode.ROLE_NOT_FOUND));
+    await expect(addOrganizationAccessEntry(42, "user", { isOwner: false, roleIds: [1] }, false, "actor")).resolves.toEqual({
+      ok: false,
+      fieldErrors: { role: "invalidRole" },
+    });
+    expect(members.removeMember).toHaveBeenCalledWith("uuid-42", "user");
+    expect(logActivity).not.toHaveBeenCalled();
+  });
+
+  it("logs the member it couldn't remove again", async () => {
+    fake.answer([{ id: 1 }], [{ id: "user" }], [], [{ ostheliaId: "role-1" }]);
+    members.setMemberRoles.mockRejectedValueOnce(new OstheliaError(503, ErrorCode.UNKNOWN_ERROR));
+    members.removeMember.mockRejectedValueOnce(new OstheliaError(503, ErrorCode.UNKNOWN_ERROR));
+    vi.spyOn(console, "error").mockImplementationOnce(() => {});
+    await expect(addOrganizationAccessEntry(42, "user", { isOwner: false, roleIds: [1] }, false, "actor")).rejects.toThrow(OstheliaError);
+    expect(logActivity).toHaveBeenCalledOnce();
+  });
+});
+
 describe("updateOrganizationAccessRolesEntry", () => {
+  it("keeps the roles here while the member waits for an owner", async () => {
+    fake.answer([{ id: 1 }], [{ id: 7, userId: "member", isOwner: false }], [{ ostheliaId: "role-1" }], [{ pending: true }]);
+    members.setMemberRoles.mockRejectedValueOnce(refused(ErrorCode.MEMBER_NOT_FOUND));
+    await expect(updateOrganizationAccessRolesEntry(42, 7, { isOwner: false, roleIds: [1] }, false, true, "actor")).resolves.toEqual({ ok: true });
+    expect(fake.tables("insert")).toHaveLength(1);
+  });
+
+  it("adds a waiting member as the first owner", async () => {
+    fake.answer([{ id: 7, userId: "member", isOwner: false }], [{ pending: true }]);
+    members.updateMemberRole.mockRejectedValueOnce(refused(ErrorCode.MEMBER_NOT_FOUND));
+    await expect(updateOrganizationAccessRolesEntry(42, 7, { isOwner: true, roleIds: [] }, true, true, "actor")).resolves.toEqual({ ok: true });
+    expect(members.addMember).toHaveBeenCalledWith("uuid-42", "member", "owner");
+  });
+
   it("only replaces the roles when ownership doesn't change", async () => {
     fake.answer([{ id: 1 }, { id: 2 }], [{ id: 7, userId: "member", isOwner: false }], [{ ostheliaId: "role-1" }, { ostheliaId: "role-2" }]);
     await expect(updateOrganizationAccessRolesEntry(42, 7, { isOwner: false, roleIds: [1, 2] }, false, true, "actor")).resolves.toEqual({ ok: true });

@@ -196,7 +196,21 @@
         "noLinks": "Linki w bio są niedozwolone."
       },
       "pictureLabel": "Zdjęcie profilowe",
-      "pictureNone": "Brak zdjęcia"
+      "shared": "To Twój profil Osthelia: nazwa, zdjęcie, bio i media społecznościowe obowiązują na wszystkich naszych platformach, nie tylko w GC Stats.",
+      "picture": {
+        "change": "Zmień zdjęcie",
+        "sending": "Sprawdzanie zdjęcia...",
+        "remove": "Usuń",
+        "moderationNote": "Zdjęcie jest automatycznie sprawdzane (przez OpenAI) przed publikacją.",
+        "error": {
+          "invalid": "Nie udało się odczytać zdjęcia, spróbuj innego.",
+          "refused": "To zdjęcie zostało odrzucone przez moderację, wybierz inne.",
+          "unavailable": "Przesyłanie zdjęć jest teraz niedostępne, spróbuj później.",
+          "rateLimited": "Zbyt wiele prób, odczekaj minutę.",
+          "signedOut": "Sesja wygasła, zaloguj się ponownie.",
+          "failed": "Nie udało się zapisać, spróbuj za chwilę."
+        }
+      }
     },
     "password": {
       "heading": "Hasło",
@@ -892,6 +906,10 @@
     "hosting": {
       "title": "Hosting",
       "text": "Strona, baza danych i logi serwera są hostowane przez Infomaniak w Szwajcarii. Zewnętrzne kopie zapasowe są szyfrowane i przechowywane w Exoscale, w Zurychu i Genewie. Pliki publiczne (obrazy, loga) przechodzą przez CDN Bunny.net, skonfigurowany tak, by nie zbierać żadnego adresu IP."
+    },
+    "profilePicture": {
+      "title": "Zdjęcie profilowe",
+      "text": "Przesłane zdjęcie profilowe jest automatycznie sprawdzane przed publikacją: nasz serwer odczytuje zawarty w nim tekst, a następnie wysyła zdjęcie i tekst do OpenAI (Stany Zjednoczone) w celu moderacji. Odrzucone zdjęcie nie jest przechowywane. Zaakceptowane zdjęcie jest publiczne, widoczne na wszystkich platformach Osthelia i usuwane, gdy je zastąpisz, usuniesz lub skasujesz konto. Zdjęcie z konta Discord, Twitch lub X, pobierane przy rejestracji za jego pomocą, przechodzi tę samą kontrolę."
     }
   },
   "legalNotice": {
@@ -2557,6 +2575,7 @@
           "storageFailed": "Nie udało się zapisać obrazu w magazynie. Spróbuj ponownie za chwilę.",
           "saveFailed": "Nie udało się zapisać logo. Spróbuj ponownie za chwilę.",
           "empty": "Wybierz obraz.",
+          "ownerRequired": "Najpierw dodaj właściciela: pierwszym członkiem organizacji musi być właściciel.",
           "lastOwner": "Organizacja musi zawsze mieć co najmniej jednego właściciela.",
           "ownerOnly": "Tylko właściciel może nadać lub zmienić rolę właściciela.",
           "userNotFound": "Nie znaleziono konta.",

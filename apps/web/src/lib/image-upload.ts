@@ -26,6 +26,8 @@ export const IMAGE_PRESETS = {
     allowPadding: true,
     keepGif: false,
   },
+  // The Osthelia profile picture, which Osthelia ID stores at 512 px.
+  avatar: { accept: RASTER, maxMb: 10, minSide: 100, aspect: 1, ratioLabel: "1:1", outputMax: 512, allowPadding: true, keepGif: false },
   cover: { accept: [...RASTER, "image/gif"], maxMb: 10, minSide: 400, aspect: 16 / 9, ratioLabel: "16:9", outputMax: 1600, allowPadding: true, keepGif: true },
   article: { accept: RASTER, maxMb: 10, minSide: 400, aspect: 16 / 9, ratioLabel: "16:9", outputMax: 1600, allowPadding: true, keepGif: false },
   emote: { accept: [...RASTER, "image/gif"], maxMb: 10, minSide: 32, aspect: 1, ratioLabel: "1:1", outputMax: 512, allowPadding: true, keepGif: true },

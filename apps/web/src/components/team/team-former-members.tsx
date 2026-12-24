@@ -84,6 +84,7 @@ export async function TeamFormerMembers({
                       dark={m.photoUrl ?? m.photoUrlLight!}
                       light={m.photoUrlLight ?? m.photoUrl!}
                       alt={m.handle}
+                      fallback={m.handle.charAt(0).toUpperCase()}
                       width={30}
                       height={30}
                       className="h-full w-full object-cover"

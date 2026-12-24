@@ -196,7 +196,21 @@
         "noLinks": "Links aren't allowed in your bio."
       },
       "pictureLabel": "Profile picture",
-      "pictureNone": "No picture"
+      "shared": "This is your Osthelia profile: your name, picture, bio and socials apply on all our platforms, not only GC Stats.",
+      "picture": {
+        "change": "Change picture",
+        "sending": "Checking the picture...",
+        "remove": "Remove",
+        "moderationNote": "Your picture is checked automatically (by OpenAI) before it is published.",
+        "error": {
+          "invalid": "This picture could not be read, try another one.",
+          "refused": "This picture was refused by our moderation, choose another one.",
+          "unavailable": "Pictures can't be uploaded right now, try again later.",
+          "rateLimited": "Too many attempts, wait a minute before trying again.",
+          "signedOut": "Your session has expired, sign in again.",
+          "failed": "Saving failed, try again in a moment."
+        }
+      }
     },
     "password": {
       "heading": "Password",
@@ -892,6 +906,10 @@
     "hosting": {
       "title": "Hosting",
       "text": "The site, the database and the server logs are hosted by Infomaniak, in Switzerland. Offsite backups are encrypted and stored at Exoscale, in Zurich and Geneva. Public files (images, logos) go through the Bunny.net CDN, set up to collect no IP address."
+    },
+    "profilePicture": {
+      "title": "Profile picture",
+      "text": "When you upload a profile picture, it is checked automatically before being published: our server reads any text written in it, then sends the picture and that text to OpenAI (United States) for moderation. A refused picture is not stored. An accepted picture is public, shown on all Osthelia platforms, and deleted when you replace it, remove it or delete your account. The picture of your Discord, Twitch or X account, used when you sign up with it, goes through the same check."
     }
   },
   "legalNotice": {
@@ -2554,6 +2572,7 @@
           "storageFailed": "The image couldn't be saved to storage. Try again in a moment.",
           "saveFailed": "The logo couldn't be saved. Try again in a moment.",
           "empty": "Please choose an image.",
+          "ownerRequired": "Add an owner first: the first member of an organization must be an owner.",
           "lastOwner": "The organization must always keep at least one owner.",
           "ownerOnly": "Only an owner can grant or edit the owner role.",
           "userNotFound": "Account not found.",

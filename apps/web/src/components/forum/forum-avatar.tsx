@@ -8,23 +8,17 @@
 
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 
 /** Same image-or-initial fallback treatment as the news article byline (news/[slug]/page.tsx). */
 export function ForumAvatar({ username, image, size = 32 }: { username: string | null; image: string | null; size?: number }) {
-  const [failed, setFailed] = useState(false);
   const initial = (username ?? "?").charAt(0).toUpperCase();
   return (
     <span
       className="flex flex-none items-center justify-center overflow-hidden rounded-full bg-white/[0.08] font-bold text-neutral-300"
       style={{ width: size, height: size, fontSize: size * 0.4 }}
     >
-      {image && !failed ? (
-        <Image src={image} alt="" width={size} height={size} className="h-full w-full object-cover" unoptimized onError={() => setFailed(true)} />
-      ) : (
-        initial
-      )}
+      <ImageWithFallback src={image} width={size} height={size} className="h-full w-full object-cover" fallback={initial} />
     </span>
   );
 }

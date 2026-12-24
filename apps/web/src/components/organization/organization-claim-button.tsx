@@ -8,7 +8,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { InfoIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -23,6 +23,7 @@ const inputClass =
 
 export function OrganizationClaimButton({ organizationId, signedIn }: { organizationId: number; signedIn: boolean }) {
   const t = useTranslations("organizationPage.claim");
+  const proofId = useId();
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const [proofUrl, setProofUrl] = useState("");
@@ -73,9 +74,9 @@ export function OrganizationClaimButton({ organizationId, signedIn }: { organiza
           ) : (
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
               <p className="text-[13.5px] text-neutral-400">{t("description")}</p>
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="flex items-center gap-1 text-[13px] text-neutral-400">
-                  {t("proof")}
+                  <label htmlFor={proofId}>{t("proof")}</label>
                   <span className="text-[#e08585]">*</span>
                   <TooltipProvider>
                     <Tooltip>
@@ -90,9 +91,16 @@ export function OrganizationClaimButton({ organizationId, signedIn }: { organiza
                     </Tooltip>
                   </TooltipProvider>
                 </span>
-                <input type="url" value={proofUrl} onChange={(e) => setProofUrl(e.target.value)} aria-invalid={!!errors?.proofUrl} className={inputClass} />
+                <input
+                  id={proofId}
+                  type="url"
+                  value={proofUrl}
+                  onChange={(e) => setProofUrl(e.target.value)}
+                  aria-invalid={!!errors?.proofUrl}
+                  className={inputClass}
+                />
                 {fieldError(errors?.proofUrl)}
-              </label>
+              </div>
               <label className="flex flex-col gap-1.5">
                 <span className="text-[13px] text-neutral-400">{t("message")}</span>
                 <textarea

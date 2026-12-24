@@ -196,7 +196,21 @@
         "noLinks": "Links não são permitidos na sua bio."
       },
       "pictureLabel": "Foto de perfil",
-      "pictureNone": "Sem foto"
+      "shared": "Este é o seu perfil Osthelia: o seu nome, foto, biografia e redes aplicam-se em todas as nossas plataformas, não apenas no GC Stats.",
+      "picture": {
+        "change": "Alterar foto",
+        "sending": "A verificar a foto...",
+        "remove": "Remover",
+        "moderationNote": "A sua foto é verificada automaticamente (pela OpenAI) antes de ser publicada.",
+        "error": {
+          "invalid": "Não foi possível ler esta foto, experimente outra.",
+          "refused": "A nossa moderação recusou esta foto, escolha outra.",
+          "unavailable": "Não é possível enviar fotos neste momento, tente mais tarde.",
+          "rateLimited": "Demasiadas tentativas, aguarde um minuto antes de tentar novamente.",
+          "signedOut": "A sua sessão expirou, inicie sessão novamente.",
+          "failed": "Não foi possível guardar, tente novamente dentro de momentos."
+        }
+      }
     },
     "password": {
       "heading": "Senha",
@@ -892,6 +906,10 @@
     "hosting": {
       "title": "Hospedagem",
       "text": "O site, o banco de dados e os registros do servidor estão hospedados na Infomaniak, na Suíça. Os backups externos são criptografados e armazenados na Exoscale, em Zurique e Genebra. Os arquivos públicos (imagens, logos) passam pelo CDN Bunny.net, configurado para não coletar nenhum endereço IP."
+    },
+    "profilePicture": {
+      "title": "Foto de perfil",
+      "text": "Quando envia uma foto de perfil, ela é verificada automaticamente antes de ser publicada: o nosso servidor lê o texto nela contido e envia a foto e esse texto à OpenAI (Estados Unidos) para moderação. Uma foto recusada não é guardada. Uma foto aceite é pública, visível em todas as plataformas Osthelia, e é eliminada quando a substitui, a remove ou apaga a sua conta. A foto da sua conta Discord, Twitch ou X, usada quando se regista com ela, passa pela mesma verificação."
     }
   },
   "legalNotice": {
@@ -2557,6 +2575,7 @@
           "storageFailed": "Não foi possível guardar a imagem no armazenamento. Tente novamente daqui a pouco.",
           "saveFailed": "Não foi possível guardar o logo. Tente novamente daqui a pouco.",
           "empty": "Escolha uma imagem.",
+          "ownerRequired": "Adicione primeiro um proprietário: o primeiro membro de uma organização tem de ser um proprietário.",
           "lastOwner": "A organização deve sempre manter pelo menos um proprietário.",
           "ownerOnly": "Apenas um proprietário pode conceder ou editar o cargo de proprietário.",
           "userNotFound": "Conta não encontrada.",

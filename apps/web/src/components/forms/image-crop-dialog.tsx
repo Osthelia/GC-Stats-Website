@@ -35,12 +35,14 @@ export function ImageCropDialog({
   src,
   fileName,
   preset,
+  note,
   onCancel,
   onConfirm,
 }: {
   src: string;
   fileName: string;
   preset: ImagePreset;
+  note?: string;
   onCancel: () => void;
   onConfirm: (file: File) => void;
 }) {
@@ -55,7 +57,10 @@ export function ImageCropDialog({
       <DialogContent className={st.content} onAnimationEnd={onAnimationEnd}>
         <DialogHeader>
           <DialogTitle>{t("cropTitle")}</DialogTitle>
-          <DialogDescription className={st.text}>{preset.allowPadding ? t("cropDescriptionPadding") : t("cropDescription")}</DialogDescription>
+          <DialogDescription className={st.text}>
+            {preset.allowPadding ? t("cropDescriptionPadding") : t("cropDescription")}
+            {note && <span className="mt-1 block">{note}</span>}
+          </DialogDescription>
         </DialogHeader>
 
         <div className={cn("relative h-72 w-full overflow-hidden rounded-lg sm:h-80", st.stage)}>
