@@ -69,7 +69,12 @@ async function getUsernames(members: OstheliaTeamMember[]): Promise<Map<string, 
   const rows = await db
     .select({ id: users.id, username: users.username })
     .from(users)
-    .where(inArray(users.id, members.map((member) => member.id)));
+    .where(
+      inArray(
+        users.id,
+        members.map((member) => member.id),
+      ),
+    );
   return new Map(rows.map((row) => [row.id, row.username]));
 }
 
@@ -132,7 +137,9 @@ export default async function AboutPage() {
 
                       {member.roles.length > 0 && (
                         <span className="pointer-events-none mt-3 inline-flex items-center rounded-sm bg-[#e4ae221a] px-2.5 py-1.5 font-mono text-[9px] font-black tracking-widest text-[#e4ae22] uppercase">
-                          {member.roles.map((role) => (t.has(`team.roles.${role}` as "team.roles.president") ? t(`team.roles.${role}` as "team.roles.president") : role)).join(", ")}
+                          {member.roles
+                            .map((role) => (t.has(`team.roles.${role}` as "team.roles.president") ? t(`team.roles.${role}` as "team.roles.president") : role))
+                            .join(", ")}
                         </span>
                       )}
 

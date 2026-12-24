@@ -129,9 +129,7 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
                 {t("viewPublic")}
               </Link>
             </Button>
-            {canDelete && (
-              <OrganizationDeleteButton organizationId={organization.id} organizationName={organization.name} />
-            )}
+            {canDelete && <OrganizationDeleteButton organizationId={organization.id} organizationName={organization.name} />}
           </>
         }
       />
@@ -163,16 +161,18 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
         canManage={canManageAccess}
       />
 
-      {membersPerGame.filter(({ game }) => viewGames.includes(game) || memberGames.includes(game)).map(({ game, members }) => (
-        <GameScope key={game} game={game}>
-          <OrganizationMembersPanel
-            organizationId={organization.id}
-            title={`${t("sectionMembers")} (${tGame(game)})`}
-            members={members}
-            canManage={memberGames.includes(game)}
-          />
-        </GameScope>
-      ))}
+      {membersPerGame
+        .filter(({ game }) => viewGames.includes(game) || memberGames.includes(game))
+        .map(({ game, members }) => (
+          <GameScope key={game} game={game}>
+            <OrganizationMembersPanel
+              organizationId={organization.id}
+              title={`${t("sectionMembers")} (${tGame(game)})`}
+              members={members}
+              canManage={memberGames.includes(game)}
+            />
+          </GameScope>
+        ))}
     </div>
   );
 }

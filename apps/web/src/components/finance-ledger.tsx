@@ -20,7 +20,8 @@ export function FinanceLedger({ entries }: { entries: OstheliaFinanceEntry[] }) 
   const money = useMemo(() => new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" }), [locale]);
   const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }), [locale]);
 
-  const categoryLabel = (category: string) => ((FINANCE_CATEGORIES as readonly string[]).includes(category) ? t(`category.${category as (typeof FINANCE_CATEGORIES)[number]}`) : category);
+  const categoryLabel = (category: string) =>
+    (FINANCE_CATEGORIES as readonly string[]).includes(category) ? t(`category.${category as (typeof FINANCE_CATEGORIES)[number]}`) : category;
 
   const { avgIncome, avgExpense, avgNet, monthCount } = useMemo(() => {
     const monthlyTotals = new Map<string, { income: number; expense: number }>();
