@@ -26,8 +26,6 @@ export type OstheliaTeamMember = {
   socials: { platform: string; label: string; href: string | null; handle: string }[];
 };
 
-export const FINANCE_CATEGORIES = ["infrastructure", "software", "donation"] as const;
-
 export type OstheliaFinanceEntry = {
   /** ISO date (YYYY-MM-DD). */
   date: string;

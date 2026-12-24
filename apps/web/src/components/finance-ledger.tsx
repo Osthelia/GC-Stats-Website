@@ -11,7 +11,8 @@
 import { useMemo } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { SectionCard, SmallCard, icons } from "@/components/legal/ui";
-import { FINANCE_CATEGORIES, type OstheliaFinanceEntry } from "@/lib/osthelia-website";
+import { FINANCE_CATEGORIES } from "@/lib/finance-categories";
+import type { OstheliaFinanceEntry } from "@/lib/osthelia-website";
 
 export function FinanceLedger({ entries }: { entries: OstheliaFinanceEntry[] }) {
   const t = useTranslations("financePage");
