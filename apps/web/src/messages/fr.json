@@ -749,7 +749,29 @@
       }
     },
     "team": {
-      "title": "L'équipe"
+      "title": "L'équipe",
+      "unavailable": "L'équipe ne peut pas être affichée pour le moment, réessayez un peu plus tard.",
+      "categories": {
+        "executive": "Bureau",
+        "tech": "Tech",
+        "communication": "Communication",
+        "design": "Graphisme",
+        "esport": "Esport"
+      },
+      "roles": {
+        "president": "Président·e",
+        "coPresident": "Coprésident·e",
+        "leadTech": "Responsable tech",
+        "leadCommunication": "Responsable communication",
+        "leadGraphicDesign": "Responsable graphisme",
+        "leadValorant": "Responsable esport Valorant",
+        "leadLol": "Responsable esport LoL",
+        "developer": "Développeur·se",
+        "communityManager": "Community manager",
+        "graphicDesign": "Graphiste",
+        "valorantEditor": "Éditeur·ice Valorant",
+        "lolEditor": "Éditeur·ice LoL"
+      }
     },
     "projects": {
       "title": "Projets",
@@ -1385,7 +1407,7 @@
   },
   "financePage": {
     "title": "Finances",
-    "intro": "GC Stats publie l'intégralité de ses revenus et dépenses en toute transparence. Les chiffres ci-dessous sont calculés en direct depuis notre livre de comptes.",
+    "intro": "GC Stats est géré par Osthelia, qui publie en toute transparence chaque recette et dépense de l'association. Les chiffres ci-dessous viennent de son registre.",
     "avgIncome": "Revenus mensuels moy.",
     "avgExpense": "Dépenses mensuelles moy.",
     "avgNet": "Gain mensuel moy.",
@@ -1395,16 +1417,17 @@
     "income": "Revenu",
     "jsonFeedNote": "Ce livre de comptes est aussi disponible en JSON, pour les autres projets GC Stats qui réutilisent ces entrées, à l'adresse",
     "category": {
-      "Donation": "Don",
-      "Advertising": "Publicité",
-      "Infrastructure": "Infrastructure",
-      "Software & Licenses": "Logiciels & licences",
-      "Other": "Autre"
+      "infrastructure": "Infrastructure",
+      "software": "Logiciel",
+      "donation": "Don"
     },
     "expensesDoc": {
       "text": "Pour comprendre simplement à quoi servent nos dépenses mensuelles, nous les expliquons dans un document.",
       "link": "Lire le document"
-    }
+    },
+    "unavailable": "Le registre ne peut pas être affiché pour le moment, réessayez un peu plus tard.",
+    "paidFromBalance": "Payé avec un solde prépayé, non compté dans les totaux",
+    "receipt": "Justificatif"
   },
   "teamPage": {
     "tabOverview": "Aperçu",
@@ -3164,69 +3187,6 @@
           "tooLong": "Trop long.",
           "invalid": "Valeur invalide.",
           "notFound": "Projet introuvable."
-        }
-      },
-      "team": {
-        "heading": "Équipe",
-        "subtitle": "Membres affichés sur la page About publique, leur catégorie et leur rôle d’affichage.",
-        "categories": {
-          "heading": "Catégories",
-          "empty": "Aucune catégorie pour le moment.",
-          "createButton": "Ajouter une catégorie",
-          "editButton": "Modifier",
-          "deleteButton": "Supprimer",
-          "deleteConfirm": "Supprimer définitivement la catégorie \"{key}\" ? Les membres qu’elle contient deviennent non catégorisés.",
-          "deleteSuccess": "Catégorie supprimée.",
-          "createTitle": "Ajouter une catégorie",
-          "createDescription": "La clé identifie cette catégorie et ne peut plus être modifiée ensuite.",
-          "editTitle": "Modifier la catégorie - {key}",
-          "editDescription": "Libellé, dans les deux langues.",
-          "saveSuccess": "Catégorie enregistrée.",
-          "cancel": "Annuler",
-          "save": "Enregistrer",
-          "saving": "Enregistrement…",
-          "fieldKey": "Clé",
-          "fieldKeyHint": "Lettres minuscules, chiffres et tirets uniquement (ex. \"staff\").",
-          "fieldLabelFr": "Libellé (FR)",
-          "fieldLabelEn": "Libellé (EN)",
-          "fieldOrder": "Ordre d’affichage",
-          "error": {
-            "required": "Ce champ est obligatoire.",
-            "tooLong": "Trop long.",
-            "invalid": "Valeur invalide.",
-            "invalidKey": "Lettres minuscules, chiffres et tirets uniquement.",
-            "keyTaken": "Une catégorie avec cette clé existe déjà.",
-            "notFound": "Catégorie introuvable."
-          }
-        },
-        "members": {
-          "heading": "Membres",
-          "empty": "Aucun membre pour le moment (attribuez un rôle global à un utilisateur pour l’ajouter).",
-          "colMember": "Membre",
-          "colRoles": "Rôles",
-          "colCategory": "Catégorie",
-          "colVisible": "Visibilité",
-          "editButton": "Modifier",
-          "editDescription": "Catégorie, rôle d’affichage et visibilité sur la page About publique.",
-          "saveSuccess": "Réglages du membre enregistrés.",
-          "cancel": "Annuler",
-          "save": "Enregistrer",
-          "saving": "Enregistrement…",
-          "fieldCategory": "Catégorie",
-          "noCategory": "Non catégorisé",
-          "fieldDisplayRoleFr": "Rôle affiché (FR)",
-          "fieldDisplayRoleEn": "Rôle affiché (EN)",
-          "fieldDisplayRoleHint": "Laissez les deux vides pour afficher les rôles réels à la place.",
-          "fieldOrder": "Ordre d’affichage",
-          "fieldIsVisible": "Visible sur la page publique",
-          "visible": "Visible",
-          "hidden": "Masqué",
-          "error": {
-            "required": "Ce champ est obligatoire.",
-            "tooLong": "Trop long.",
-            "invalid": "Valeur invalide.",
-            "notFound": "Ce membre ou cette catégorie n’existe plus. Rafraîchissez la page."
-          }
         }
       }
     },

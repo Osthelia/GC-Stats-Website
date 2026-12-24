@@ -749,7 +749,29 @@
       }
     },
     "team": {
-      "title": "チーム"
+      "title": "チーム",
+      "unavailable": "現在、チームを表示できません。しばらくしてからもう一度お試しください。",
+      "categories": {
+        "executive": "役員会",
+        "tech": "技術",
+        "communication": "広報",
+        "design": "グラフィックデザイン",
+        "esport": "eスポーツ"
+      },
+      "roles": {
+        "president": "代表",
+        "coPresident": "共同代表",
+        "leadTech": "技術リード",
+        "leadCommunication": "広報リード",
+        "leadGraphicDesign": "グラフィックデザインリード",
+        "leadValorant": "Valorant eスポーツリード",
+        "leadLol": "LoL eスポーツリード",
+        "developer": "開発担当",
+        "communityManager": "コミュニティマネージャー",
+        "graphicDesign": "グラフィックデザイン担当",
+        "valorantEditor": "Valorant 編集担当",
+        "lolEditor": "LoL 編集担当"
+      }
     },
     "projects": {
       "title": "プロジェクト",
@@ -1381,7 +1403,7 @@
   },
   "financePage": {
     "title": "財務",
-    "intro": "GC Statsはすべての収入と支出を公開しています。以下の数値は台帳からリアルタイムに算出されています。",
+    "intro": "GC Stats は Osthelia が運営しています。協会はすべての収入と支出を公開しています。以下の数値は協会の帳簿に基づいています。",
     "avgIncome": "月平均収入",
     "avgExpense": "月平均支出",
     "avgNet": "月平均利益",
@@ -1391,16 +1413,17 @@
     "income": "収入",
     "jsonFeedNote": "この台帳は、これらの記録を再利用する他のGC Statsプロジェクト向けにJSON形式でも公開されています。こちら",
     "category": {
-      "Donation": "寄付",
-      "Advertising": "広告",
-      "Infrastructure": "インフラ",
-      "Software & Licenses": "ソフトウェア＆ライセンス",
-      "Other": "その他"
+      "infrastructure": "インフラ",
+      "software": "ソフトウェア",
+      "donation": "寄付"
     },
     "expensesDoc": {
       "text": "毎月の支出が何に使われているかを分かりやすく説明した資料を用意しています。",
       "link": "資料を読む"
-    }
+    },
+    "unavailable": "現在、帳簿を表示できません。しばらくしてからもう一度お試しください。",
+    "paidFromBalance": "前払い残高から支払い済み、合計には含まれません",
+    "receipt": "領収書"
   },
   "teamPage": {
     "tabOverview": "概要",
@@ -3160,69 +3183,6 @@
           "tooLong": "長すぎます。",
           "invalid": "値が無効です。",
           "notFound": "プロジェクトが見つかりません。"
-        }
-      },
-      "team": {
-        "heading": "チーム",
-        "subtitle": "公開のAboutページに表示されるメンバー、そのカテゴリーと表示ロールです。",
-        "categories": {
-          "heading": "カテゴリー",
-          "empty": "カテゴリーがまだありません。",
-          "createButton": "カテゴリーを追加",
-          "editButton": "編集",
-          "deleteButton": "削除",
-          "deleteConfirm": "カテゴリー「{key}」を完全に削除しますか？含まれるメンバーは未分類になります。",
-          "deleteSuccess": "カテゴリーを削除しました。",
-          "createTitle": "カテゴリーを追加",
-          "createDescription": "このキーはカテゴリーを識別するもので、後から変更できません。",
-          "editTitle": "カテゴリーの編集（{key}）",
-          "editDescription": "ラベルを、両方の言語で設定します。",
-          "saveSuccess": "カテゴリーを保存しました。",
-          "cancel": "キャンセル",
-          "save": "保存",
-          "saving": "保存中…",
-          "fieldKey": "キー",
-          "fieldKeyHint": "半角小文字、数字、ハイフンのみ使用できます（例：「staff」）。",
-          "fieldLabelFr": "ラベル（FR）",
-          "fieldLabelEn": "ラベル（EN）",
-          "fieldOrder": "表示順",
-          "error": {
-            "required": "この項目は必須です。",
-            "tooLong": "長すぎます。",
-            "invalid": "値が無効です。",
-            "invalidKey": "半角小文字、数字、ハイフンのみ使用できます。",
-            "keyTaken": "このキーを持つカテゴリーはすでに存在します。",
-            "notFound": "カテゴリーが見つかりません。"
-          }
-        },
-        "members": {
-          "heading": "メンバー",
-          "empty": "チームメンバーがまだいません（ユーザーにグローバルロールを付与すると追加されます）。",
-          "colMember": "メンバー",
-          "colRoles": "ロール",
-          "colCategory": "カテゴリー",
-          "colVisible": "表示設定",
-          "editButton": "編集",
-          "editDescription": "公開のAboutページにおけるカテゴリー、表示ロール、表示設定です。",
-          "saveSuccess": "メンバー設定を保存しました。",
-          "cancel": "キャンセル",
-          "save": "保存",
-          "saving": "保存中…",
-          "fieldCategory": "カテゴリー",
-          "noCategory": "未分類",
-          "fieldDisplayRoleFr": "表示ロール（FR）",
-          "fieldDisplayRoleEn": "表示ロール（EN）",
-          "fieldDisplayRoleHint": "両方を空にすると、実際のロール名が代わりに表示されます。",
-          "fieldOrder": "表示順",
-          "fieldIsVisible": "公開ページに表示する",
-          "visible": "表示",
-          "hidden": "非表示",
-          "error": {
-            "required": "この項目は必須です。",
-            "tooLong": "長すぎます。",
-            "invalid": "値が無効です。",
-            "notFound": "このメンバーまたはカテゴリーはすでに存在しません。ページを更新してください。"
-          }
         }
       }
     },

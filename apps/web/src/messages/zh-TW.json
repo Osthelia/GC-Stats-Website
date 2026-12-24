@@ -749,7 +749,29 @@
       }
     },
     "team": {
-      "title": "團隊"
+      "title": "團隊",
+      "unavailable": "暫時無法顯示團隊，請稍後再試。",
+      "categories": {
+        "executive": "理事會",
+        "tech": "技術",
+        "communication": "公關傳播",
+        "design": "平面設計",
+        "esport": "電競"
+      },
+      "roles": {
+        "president": "會長",
+        "coPresident": "共同會長",
+        "leadTech": "技術負責人",
+        "leadCommunication": "傳播負責人",
+        "leadGraphicDesign": "設計負責人",
+        "leadValorant": "Valorant 電競負責人",
+        "leadLol": "英雄聯盟電競負責人",
+        "developer": "開發者",
+        "communityManager": "社群經理",
+        "graphicDesign": "平面設計師",
+        "valorantEditor": "Valorant 編輯",
+        "lolEditor": "英雄聯盟編輯"
+      }
     },
     "projects": {
       "title": "專案",
@@ -1373,7 +1395,7 @@
   },
   "financePage": {
     "title": "財務",
-    "intro": "GC Stats 公開每一筆收支，以下資料根據我們的帳目即時計算。",
+    "intro": "GC Stats 由 Osthelia 營運，該協會公開其每一筆收入與支出。以下數據來自協會的帳本。",
     "avgIncome": "月均收入",
     "avgExpense": "月均支出",
     "avgNet": "月均結餘",
@@ -1383,16 +1405,17 @@
     "income": "收入",
     "jsonFeedNote": "此帳目也以 JSON 格式提供，供其他複用這些資料的 GC Stats 專案使用，地址為",
     "category": {
-      "Donation": "捐贈",
-      "Advertising": "廣告",
-      "Infrastructure": "基礎設施",
-      "Software & Licenses": "軟體與授權",
-      "Other": "其他"
+      "infrastructure": "基礎設施",
+      "software": "軟體",
+      "donation": "捐款"
     },
     "expensesDoc": {
       "text": "為了讓大家簡單了解我們每月的支出用在哪裡，我們寫了一份說明文件。",
       "link": "閱讀文件"
-    }
+    },
+    "unavailable": "暫時無法顯示帳本，請稍後再試。",
+    "paidFromBalance": "以預付餘額支付，不計入總額",
+    "receipt": "憑證"
   },
   "teamPage": {
     "tabOverview": "概覽",
@@ -3152,69 +3175,6 @@
           "tooLong": "內容過長。",
           "invalid": "值無效。",
           "notFound": "未找到該專案。"
-        }
-      },
-      "team": {
-        "heading": "團隊",
-        "subtitle": "公開關於頁面上展示的成員，及其分類和顯示角色。",
-        "categories": {
-          "heading": "分類",
-          "empty": "暫無分類。",
-          "createButton": "新增分類",
-          "editButton": "編輯",
-          "deleteButton": "刪除",
-          "deleteConfirm": "確定要永久刪除分類「{key}」嗎？其下成員將變為未分類。",
-          "deleteSuccess": "分類已刪除。",
-          "createTitle": "新增分類",
-          "createDescription": "該鍵用於標識此分類，建立後不可更改。",
-          "editTitle": "編輯分類，{key}",
-          "editDescription": "標籤，雙語（FR/EN）。",
-          "saveSuccess": "分類已儲存。",
-          "cancel": "取消",
-          "save": "儲存",
-          "saving": "儲存中…",
-          "fieldKey": "鍵",
-          "fieldKeyHint": "僅限小寫字母、數字及連字元（例如「staff」）。",
-          "fieldLabelFr": "標籤（FR）",
-          "fieldLabelEn": "標籤（EN）",
-          "fieldOrder": "顯示順序",
-          "error": {
-            "required": "此欄位為必填項。",
-            "tooLong": "內容過長。",
-            "invalid": "值無效。",
-            "invalidKey": "僅限小寫字母、數字及連字元。",
-            "keyTaken": "已存在使用該鍵的分類。",
-            "notFound": "未找到該分類。"
-          }
-        },
-        "members": {
-          "heading": "成員",
-          "empty": "暫無團隊成員（為使用者授予全域性角色即可新增）。",
-          "colMember": "成員",
-          "colRoles": "角色",
-          "colCategory": "分類",
-          "colVisible": "可見性",
-          "editButton": "編輯",
-          "editDescription": "分類、顯示角色及在公開關於頁面上的可見性。",
-          "saveSuccess": "成員設定已儲存。",
-          "cancel": "取消",
-          "save": "儲存",
-          "saving": "儲存中…",
-          "fieldCategory": "分類",
-          "noCategory": "未分類",
-          "fieldDisplayRoleFr": "顯示角色（FR）",
-          "fieldDisplayRoleEn": "顯示角色（EN）",
-          "fieldDisplayRoleHint": "兩項都留空則改為顯示實際角色名稱。",
-          "fieldOrder": "顯示順序",
-          "fieldIsVisible": "在公開頁面上可見",
-          "visible": "可見",
-          "hidden": "已隱藏",
-          "error": {
-            "required": "此欄位為必填項。",
-            "tooLong": "內容過長。",
-            "invalid": "值無效。",
-            "notFound": "該成員或分類已不存在，請更新頁面。"
-          }
         }
       }
     },

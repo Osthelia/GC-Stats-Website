@@ -749,7 +749,29 @@
       }
     },
     "team": {
-      "title": "The team"
+      "title": "The team",
+      "unavailable": "The team cannot be shown right now, try again a bit later.",
+      "categories": {
+        "executive": "Board",
+        "tech": "Tech",
+        "communication": "Communication",
+        "design": "Graphic design",
+        "esport": "Esports"
+      },
+      "roles": {
+        "president": "President",
+        "coPresident": "Copresident",
+        "leadTech": "Lead Tech",
+        "leadCommunication": "Lead Communication",
+        "leadGraphicDesign": "Lead Graphic Design",
+        "leadValorant": "Lead Valorant Esports",
+        "leadLol": "Lead LoL Esports",
+        "developer": "Developer",
+        "communityManager": "Community Manager",
+        "graphicDesign": "Graphic Design",
+        "valorantEditor": "Valorant Editor",
+        "lolEditor": "LoL Editor"
+      }
     },
     "projects": {
       "title": "Projects",
@@ -1381,7 +1403,7 @@
   },
   "financePage": {
     "title": "Finance",
-    "intro": "GC Stats publishes every income and expense in the open. The numbers below are computed live from our ledger.",
+    "intro": "GC Stats is run by Osthelia, which publishes every income and expense of the association in the open. The numbers below come from its ledger.",
     "avgIncome": "Avg. monthly income",
     "avgExpense": "Avg. monthly expenses",
     "avgNet": "Avg. monthly gain",
@@ -1391,16 +1413,17 @@
     "income": "Income",
     "jsonFeedNote": "This ledger is also available as JSON, for other GC Stats projects that reuse these entries, at",
     "category": {
-      "Donation": "Donation",
-      "Advertising": "Advertising",
-      "Infrastructure": "Infrastructure",
-      "Software & Licenses": "Software & Licenses",
-      "Other": "Other"
+      "infrastructure": "Infrastructure",
+      "software": "Software",
+      "donation": "Donation"
     },
     "expensesDoc": {
       "text": "To understand what our monthly expenses are for, we explain them in plain words in a document.",
       "link": "Read the document"
-    }
+    },
+    "unavailable": "The ledger cannot be shown right now, try again a bit later.",
+    "paidFromBalance": "Paid from a prepaid balance, not counted in the totals",
+    "receipt": "Receipt"
   },
   "teamPage": {
     "tabOverview": "Overview",
@@ -3160,69 +3183,6 @@
           "tooLong": "Too long.",
           "invalid": "Invalid value.",
           "notFound": "Project not found."
-        }
-      },
-      "team": {
-        "heading": "Team",
-        "subtitle": "Members shown on the public About page, their category and display role.",
-        "categories": {
-          "heading": "Categories",
-          "empty": "No categories yet.",
-          "createButton": "Add category",
-          "editButton": "Edit",
-          "deleteButton": "Delete",
-          "deleteConfirm": "Permanently delete category \"{key}\"? Members in it become uncategorized.",
-          "deleteSuccess": "Category deleted.",
-          "createTitle": "Add a category",
-          "createDescription": "The key identifies this category and can't be changed afterwards.",
-          "editTitle": "Edit category - {key}",
-          "editDescription": "Label, in both languages.",
-          "saveSuccess": "Category saved.",
-          "cancel": "Cancel",
-          "save": "Save",
-          "saving": "Saving…",
-          "fieldKey": "Key",
-          "fieldKeyHint": "Lowercase letters, digits and hyphens only (e.g. \"staff\").",
-          "fieldLabelFr": "Label (FR)",
-          "fieldLabelEn": "Label (EN)",
-          "fieldOrder": "Display order",
-          "error": {
-            "required": "This field is required.",
-            "tooLong": "Too long.",
-            "invalid": "Invalid value.",
-            "invalidKey": "Lowercase letters, digits and hyphens only.",
-            "keyTaken": "A category with this key already exists.",
-            "notFound": "Category not found."
-          }
-        },
-        "members": {
-          "heading": "Members",
-          "empty": "No team members yet (grant a global role to a user to add them).",
-          "colMember": "Member",
-          "colRoles": "Roles",
-          "colCategory": "Category",
-          "colVisible": "Visibility",
-          "editButton": "Edit",
-          "editDescription": "Category, display role and visibility on the public About page.",
-          "saveSuccess": "Member settings saved.",
-          "cancel": "Cancel",
-          "save": "Save",
-          "saving": "Saving…",
-          "fieldCategory": "Category",
-          "noCategory": "Uncategorized",
-          "fieldDisplayRoleFr": "Display role (FR)",
-          "fieldDisplayRoleEn": "Display role (EN)",
-          "fieldDisplayRoleHint": "Leave both empty to show the actual role names instead.",
-          "fieldOrder": "Display order",
-          "fieldIsVisible": "Visible on the public page",
-          "visible": "Visible",
-          "hidden": "Hidden",
-          "error": {
-            "required": "This field is required.",
-            "tooLong": "Too long.",
-            "invalid": "Invalid value.",
-            "notFound": "This member or category no longer exists. Refresh the page."
-          }
         }
       }
     },

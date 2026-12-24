@@ -9,7 +9,7 @@
 import { getTranslations } from "next-intl/server";
 import { LegalPageHeader, LegalIntro, InfoBar } from "@/components/legal/ui";
 import { FinanceLedger } from "@/components/finance-ledger";
-import { getPublicFinanceEntries } from "@/lib/finance-ledger";
+import { getOstheliaFinanceEntries } from "@/lib/osthelia-website";
 import { staticTitleMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = staticTitleMetadata("financePage.title");
@@ -19,7 +19,7 @@ const EXPENSES_DOC_URL = "https://kdrive.infomaniak.com/app/share/3832823/e84df0
 
 export default async function FinancePage() {
   const t = await getTranslations("financePage");
-  const entries = await getPublicFinanceEntries();
+  const entries = await getOstheliaFinanceEntries();
 
   return (
     <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-6 px-6 py-9 pb-[72px]">
@@ -40,7 +40,7 @@ export default async function FinancePage() {
         </InfoBar>
       )}
 
-      <FinanceLedger entries={entries} />
+      {entries ? <FinanceLedger entries={entries} /> : <p className="text-center text-sm text-neutral-500">{t("unavailable")}</p>}
 
       <p className="text-center text-xs text-neutral-500">
         {t("jsonFeedNote")}{" "}

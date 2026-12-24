@@ -749,7 +749,29 @@
       }
     },
     "team": {
-      "title": "الفريق"
+      "title": "الفريق",
+      "unavailable": "لا يمكن عرض الفريق حاليًا، حاول مرة أخرى بعد قليل.",
+      "categories": {
+        "executive": "المكتب التنفيذي",
+        "tech": "التقنية",
+        "communication": "التواصل",
+        "design": "التصميم الغرافيكي",
+        "esport": "الرياضات الإلكترونية"
+      },
+      "roles": {
+        "president": "الرئاسة",
+        "coPresident": "الرئاسة المشتركة",
+        "leadTech": "قيادة التقنية",
+        "leadCommunication": "قيادة التواصل",
+        "leadGraphicDesign": "قيادة التصميم الغرافيكي",
+        "leadValorant": "قيادة رياضات Valorant الإلكترونية",
+        "leadLol": "قيادة رياضات LoL الإلكترونية",
+        "developer": "التطوير",
+        "communityManager": "إدارة المجتمع",
+        "graphicDesign": "التصميم الغرافيكي",
+        "valorantEditor": "تحرير Valorant",
+        "lolEditor": "تحرير LoL"
+      }
     },
     "projects": {
       "title": "المشاريع",
@@ -1377,7 +1399,7 @@
   },
   "financePage": {
     "title": "الشؤون المالية",
-    "intro": "ينشر GC Stats كل دخل وكل مصروف بشكل علني. تُحسب الأرقام أدناه مباشرةً من سجلنا.",
+    "intro": "تدير Osthelia موقع GC Stats، وتنشر الجمعية كل إيراداتها ومصروفاتها علنًا. الأرقام أدناه مأخوذة من سجلها.",
     "avgIncome": "متوسط الدخل الشهري",
     "avgExpense": "متوسط المصاريف الشهرية",
     "avgNet": "متوسط الربح الشهري",
@@ -1387,16 +1409,17 @@
     "income": "دخل",
     "jsonFeedNote": "هذا السجل متاح أيضًا بصيغة JSON، لمشاريع GC Stats الأخرى التي تعيد استخدام هذه القيود، على العنوان",
     "category": {
-      "Donation": "تبرع",
-      "Advertising": "إعلانات",
-      "Infrastructure": "البنية التحتية",
-      "Software & Licenses": "البرمجيات والتراخيص",
-      "Other": "أخرى"
+      "infrastructure": "البنية التحتية",
+      "software": "البرمجيات",
+      "donation": "تبرع"
     },
     "expensesDoc": {
       "text": "لفهم ما تُصرف عليه نفقاتنا الشهرية بشكل بسيط، نشرحها في مستند.",
       "link": "قراءة المستند"
-    }
+    },
+    "unavailable": "لا يمكن عرض السجل حاليًا، حاول مرة أخرى بعد قليل.",
+    "paidFromBalance": "دُفع من رصيد مسبق الدفع ولا يُحتسب ضمن المجاميع",
+    "receipt": "إيصال"
   },
   "teamPage": {
     "tabOverview": "نظرة عامة",
@@ -3156,69 +3179,6 @@
           "tooLong": "طويل جدًا.",
           "invalid": "قيمة غير صالحة.",
           "notFound": "المشروع غير موجود."
-        }
-      },
-      "team": {
-        "heading": "الفريق",
-        "subtitle": "الأعضاء المعروضون على صفحة من نحن العامة، وفئتهم ودورهم المعروض.",
-        "categories": {
-          "heading": "الفئات",
-          "empty": "لا توجد فئات بعد.",
-          "createButton": "إضافة فئة",
-          "editButton": "تعديل",
-          "deleteButton": "حذف",
-          "deleteConfirm": "هل تريد حذف الفئة \"{key}\" نهائيًا؟ سيصبح أعضاؤها بلا فئة.",
-          "deleteSuccess": "تم حذف الفئة.",
-          "createTitle": "إضافة فئة",
-          "createDescription": "يحدد المفتاح هذه الفئة ولا يمكن تغييره لاحقًا.",
-          "editTitle": "تعديل الفئة - {key}",
-          "editDescription": "التسمية باللغتين.",
-          "saveSuccess": "تم حفظ الفئة.",
-          "cancel": "إلغاء",
-          "save": "حفظ",
-          "saving": "جارٍ الحفظ…",
-          "fieldKey": "المفتاح",
-          "fieldKeyHint": "أحرف لاتينية صغيرة وأرقام وشرطات فقط (مثل \"staff\").",
-          "fieldLabelFr": "التسمية (FR)",
-          "fieldLabelEn": "التسمية (EN)",
-          "fieldOrder": "ترتيب العرض",
-          "error": {
-            "required": "هذا الحقل مطلوب.",
-            "tooLong": "طويل جدًا.",
-            "invalid": "قيمة غير صالحة.",
-            "invalidKey": "أحرف لاتينية صغيرة وأرقام وشرطات فقط.",
-            "keyTaken": "توجد فئة بهذا المفتاح بالفعل.",
-            "notFound": "الفئة غير موجودة."
-          }
-        },
-        "members": {
-          "heading": "الأعضاء",
-          "empty": "لا يوجد أعضاء في الفريق بعد (امنح مستخدمًا دورًا عامًا لإضافته).",
-          "colMember": "العضو",
-          "colRoles": "الأدوار",
-          "colCategory": "الفئة",
-          "colVisible": "الظهور",
-          "editButton": "تعديل",
-          "editDescription": "الفئة والدور المعروض والظهور على صفحة من نحن العامة.",
-          "saveSuccess": "تم حفظ إعدادات العضو.",
-          "cancel": "إلغاء",
-          "save": "حفظ",
-          "saving": "جارٍ الحفظ…",
-          "fieldCategory": "الفئة",
-          "noCategory": "بلا فئة",
-          "fieldDisplayRoleFr": "الدور المعروض (FR)",
-          "fieldDisplayRoleEn": "الدور المعروض (EN)",
-          "fieldDisplayRoleHint": "اترك الحقلين فارغين لعرض أسماء الأدوار الفعلية.",
-          "fieldOrder": "ترتيب العرض",
-          "fieldIsVisible": "ظاهر في الصفحة العامة",
-          "visible": "ظاهر",
-          "hidden": "مخفي",
-          "error": {
-            "required": "هذا الحقل مطلوب.",
-            "tooLong": "طويل جدًا.",
-            "invalid": "قيمة غير صالحة.",
-            "notFound": "هذا العضو أو هذه الفئة لم يعد موجودًا. أعد تحميل الصفحة."
-          }
         }
       }
     },

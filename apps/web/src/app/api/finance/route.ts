@@ -1,8 +1,7 @@
-﻿/**
+/**
  * GC-Stats - route
  *
- * Public JSON endpoint mirroring the /finance page's shared ledger, so
- * other GC Stats projects can reuse it without scraping HTML.
+ * Public JSON feed of the association ledger, as served by the Osthelia website.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -10,11 +9,11 @@
  */
 
 import { NextResponse } from "next/server";
-import { getPublicFinanceEntries } from "@/lib/finance-ledger";
+import { getOstheliaFinanceEntries } from "@/lib/osthelia-website";
 
-/** Public JSON mirror of /finance, so other GC Stats projects (e.g. static sites) can reuse the shared ledger without scraping the HTML page. */
 export async function GET() {
-  const entries = await getPublicFinanceEntries();
+  const entries = await getOstheliaFinanceEntries();
+  if (!entries) return NextResponse.json({ error: "Service unavailable" }, { status: 503, headers: { "Access-Control-Allow-Origin": "*" } });
   return NextResponse.json(entries, {
     headers: {
       "Access-Control-Allow-Origin": "*",

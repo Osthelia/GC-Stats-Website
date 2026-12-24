@@ -10,10 +10,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
 import { AboutProjectsPanel } from "@/components/admin/about-projects-panel";
-import { AboutTeamCategoriesPanel } from "@/components/admin/about-team-categories-panel";
-import { AboutTeamMembersPanel } from "@/components/admin/about-team-members-panel";
 import { listAboutProjects } from "@/lib/admin-about";
-import { listAboutTeamCategories, listAboutTeamMembersAdmin } from "@/lib/admin-about-team";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
 
@@ -28,7 +25,7 @@ export default async function AdminAboutPage({ params }: { params: Promise<{ loc
   const access = await requireAdminPermission(locale as AppLocale, PERMISSIONS.aboutView);
   const t = await getTranslations({ locale, namespace: "admin.about" });
 
-  const [projects, teamCategories, teamMembers] = await Promise.all([listAboutProjects(), listAboutTeamCategories(), listAboutTeamMembersAdmin()]);
+  const projects = await listAboutProjects();
   const canManage = hasAccess(access, PERMISSIONS.aboutManage);
 
   return (
@@ -39,15 +36,6 @@ export default async function AdminAboutPage({ params }: { params: Promise<{ loc
       </div>
 
       <AboutProjectsPanel projects={projects} canManage={canManage} />
-
-      <div className="flex flex-col gap-4">
-        <div>
-          <h2 className="text-lg font-semibold tracking-tight">{t("team.heading")}</h2>
-          <p className="text-sm text-muted-foreground">{t("team.subtitle")}</p>
-        </div>
-        <AboutTeamCategoriesPanel categories={teamCategories} canManage={canManage} />
-        <AboutTeamMembersPanel members={teamMembers} categories={teamCategories} canManage={canManage} />
-      </div>
     </div>
   );
 }

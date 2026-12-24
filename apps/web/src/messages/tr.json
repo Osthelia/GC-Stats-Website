@@ -749,7 +749,29 @@
       }
     },
     "team": {
-      "title": "Ekip"
+      "title": "Ekip",
+      "unavailable": "Ekip şu anda gösterilemiyor, biraz sonra tekrar deneyin.",
+      "categories": {
+        "executive": "Yönetim kurulu",
+        "tech": "Teknoloji",
+        "communication": "İletişim",
+        "design": "Grafik tasarım",
+        "esport": "Espor"
+      },
+      "roles": {
+        "president": "Başkan",
+        "coPresident": "Eş başkan",
+        "leadTech": "Teknik lider",
+        "leadCommunication": "İletişim lideri",
+        "leadGraphicDesign": "Grafik tasarım lideri",
+        "leadValorant": "Valorant espor lideri",
+        "leadLol": "LoL espor lideri",
+        "developer": "Geliştirici",
+        "communityManager": "Topluluk yöneticisi",
+        "graphicDesign": "Grafik tasarımcı",
+        "valorantEditor": "Valorant editörü",
+        "lolEditor": "LoL editörü"
+      }
     },
     "projects": {
       "title": "Projeler",
@@ -1381,7 +1403,7 @@
   },
   "financePage": {
     "title": "Finans",
-    "intro": "GC Stats tüm gelir ve giderlerini herkese açık şekilde yayınlar. Aşağıdaki rakamlar defterimizden anlık olarak hesaplanır.",
+    "intro": "GC Stats, derneğin tüm gelir ve giderlerini açıkça yayımlayan Osthelia tarafından yönetiliyor. Aşağıdaki rakamlar derneğin defterinden alınır.",
     "avgIncome": "Ort. aylık gelir",
     "avgExpense": "Ort. aylık gider",
     "avgNet": "Ort. aylık kazanç",
@@ -1391,16 +1413,17 @@
     "income": "Gelir",
     "jsonFeedNote": "Bu defter, bu kayıtları yeniden kullanan diğer GC Stats projeleri için JSON olarak da mevcuttur, adres:",
     "category": {
-      "Donation": "Bağış",
-      "Advertising": "Reklam",
-      "Infrastructure": "Altyapı",
-      "Software & Licenses": "Yazılım ve Lisanslar",
-      "Other": "Diğer"
+      "infrastructure": "Altyapı",
+      "software": "Yazılım",
+      "donation": "Bağış"
     },
     "expensesDoc": {
       "text": "Aylık harcamalarımızın neye gittiğini basitçe anlamanız için bunları bir belgede açıklıyoruz.",
       "link": "Belgeyi oku"
-    }
+    },
+    "unavailable": "Defter şu anda gösterilemiyor, biraz sonra tekrar deneyin.",
+    "paidFromBalance": "Ön ödemeli bakiyeden ödendi, toplamlara dahil değil",
+    "receipt": "Makbuz"
   },
   "teamPage": {
     "tabOverview": "Genel bakış",
@@ -3160,69 +3183,6 @@
           "tooLong": "Çok uzun.",
           "invalid": "Geçersiz değer.",
           "notFound": "Proje bulunamadı."
-        }
-      },
-      "team": {
-        "heading": "Ekip",
-        "subtitle": "Herkese açık Hakkımızda sayfasında gösterilen üyeler, kategorileri ve görüntülenen rolleri.",
-        "categories": {
-          "heading": "Kategoriler",
-          "empty": "Henüz kategori yok.",
-          "createButton": "Kategori ekle",
-          "editButton": "Düzenle",
-          "deleteButton": "Sil",
-          "deleteConfirm": "\"{key}\" kategorisi kalıcı olarak silinsin mi? İçindeki üyeler kategorisiz kalır.",
-          "deleteSuccess": "Kategori silindi.",
-          "createTitle": "Kategori ekle",
-          "createDescription": "Anahtar bu kategoriyi tanımlar ve daha sonra değiştirilemez.",
-          "editTitle": "Kategoriyi düzenle: {key}",
-          "editDescription": "Her iki dilde etiket.",
-          "saveSuccess": "Kategori kaydedildi.",
-          "cancel": "İptal",
-          "save": "Kaydet",
-          "saving": "Kaydediliyor…",
-          "fieldKey": "Anahtar",
-          "fieldKeyHint": "Yalnızca küçük harf, rakam ve tire (örn. \"staff\").",
-          "fieldLabelFr": "Etiket (FR)",
-          "fieldLabelEn": "Etiket (EN)",
-          "fieldOrder": "Görüntüleme sırası",
-          "error": {
-            "required": "Bu alan zorunludur.",
-            "tooLong": "Çok uzun.",
-            "invalid": "Geçersiz değer.",
-            "invalidKey": "Yalnızca küçük harf, rakam ve tire.",
-            "keyTaken": "Bu anahtara sahip bir kategori zaten mevcut.",
-            "notFound": "Kategori bulunamadı."
-          }
-        },
-        "members": {
-          "heading": "Üyeler",
-          "empty": "Henüz ekip üyesi yok (eklemek için bir kullanıcıya genel rol ver).",
-          "colMember": "Üye",
-          "colRoles": "Roller",
-          "colCategory": "Kategori",
-          "colVisible": "Görünürlük",
-          "editButton": "Düzenle",
-          "editDescription": "Herkese açık Hakkımızda sayfasında kategori, görüntülenen rol ve görünürlük.",
-          "saveSuccess": "Üye ayarları kaydedildi.",
-          "cancel": "İptal",
-          "save": "Kaydet",
-          "saving": "Kaydediliyor…",
-          "fieldCategory": "Kategori",
-          "noCategory": "Kategorisiz",
-          "fieldDisplayRoleFr": "Görüntülenen rol (FR)",
-          "fieldDisplayRoleEn": "Görüntülenen rol (EN)",
-          "fieldDisplayRoleHint": "Bunun yerine gerçek rol isimlerini göstermek için her ikisini de boş bırakın.",
-          "fieldOrder": "Görüntüleme sırası",
-          "fieldIsVisible": "Herkese açık sayfada görünür",
-          "visible": "Görünür",
-          "hidden": "Gizli",
-          "error": {
-            "required": "Bu alan zorunludur.",
-            "tooLong": "Çok uzun.",
-            "invalid": "Geçersiz değer.",
-            "notFound": "Bu üye veya kategori artık mevcut değil. Sayfayı yenileyin."
-          }
         }
       }
     },

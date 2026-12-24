@@ -9,7 +9,10 @@
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { listAboutProjects, type AboutProjectType } from "@/lib/admin-about";
-import { getAboutTeam, type AboutTeamMember } from "@/lib/about-data";
+import { inArray } from "drizzle-orm";
+import { db } from "@gc-stats/db/client";
+import { users } from "@gc-stats/db";
+import { getOstheliaTeam, TEAM_CATEGORIES, type OstheliaTeamMember } from "@/lib/osthelia-website";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 import { LinkedText } from "@/components/site/linked-text";
 import { DiscordIcon, TwitchIcon, XIcon, InstagramIcon, YoutubeIcon, TiktokIcon, WebsiteIcon, SOCIAL_BRAND_COLORS } from "@/components/icons/brand-icons";
@@ -60,24 +63,19 @@ function localized(value: Record<string, string> | null | undefined, locale: str
   return value[locale] ?? value.en ?? Object.values(value)[0] ?? "";
 }
 
-type TeamCategory = AboutTeamMember["category"];
-
-/** Members already come sorted by category order then member order (getAboutTeam) — grouping here just needs to preserve that order. */
-function groupTeamByCategory(team: AboutTeamMember[]): [TeamCategory, AboutTeamMember[]][] {
-  const groups: [TeamCategory, AboutTeamMember[]][] = [];
-  for (const member of team) {
-    const last = groups.at(-1);
-    if (last && last[0]?.key === member.category?.key) {
-      last[1].push(member);
-    } else {
-      groups.push([member.category, [member]]);
-    }
-  }
-  return groups;
+/** Usernames of the members who have a GC Stats profile, by Osthelia account id. */
+async function getUsernames(members: OstheliaTeamMember[]): Promise<Map<string, string | null>> {
+  if (members.length === 0) return new Map();
+  const rows = await db
+    .select({ id: users.id, username: users.username })
+    .from(users)
+    .where(inArray(users.id, members.map((member) => member.id)));
+  return new Map(rows.map((row) => [row.id, row.username]));
 }
 
 export default async function AboutPage() {
-  const [t, locale, projects, team] = await Promise.all([getTranslations("aboutPage"), getLocale(), listAboutProjects(), getAboutTeam()]);
+  const [t, locale, projects, team] = await Promise.all([getTranslations("aboutPage"), getLocale(), listAboutProjects(), getOstheliaTeam()]);
+  const usernames = await getUsernames(team ?? []);
 
   const activeProjects = projects.filter((p) => p.isActive);
 
@@ -98,23 +96,21 @@ export default async function AboutPage() {
         </section>
       ))}
 
-      {team.length > 0 && (
-        <section className="space-y-8">
-          <div className="border-b border-neutral-800 pb-2">
-            <h2 className="text-xs font-bold tracking-[0.2em] text-neutral-200 uppercase">{t("team.title")}</h2>
-          </div>
-          {groupTeamByCategory(team).map(([category, members]) => (
-            <div key={category?.key ?? "__uncategorized__"} className="space-y-5">
-              {category && (
-                <h3 className="text-center text-[11px] font-bold tracking-[0.2em] text-neutral-500 uppercase">
-                  {localized(category.label, locale as AppLocale)}
-                </h3>
-              )}
+      <section className="space-y-8">
+        <div className="border-b border-neutral-800 pb-2">
+          <h2 className="text-xs font-bold tracking-[0.2em] text-neutral-200 uppercase">{t("team.title")}</h2>
+        </div>
+        {!team && <p className="text-center text-sm text-neutral-500">{t("team.unavailable")}</p>}
+        {TEAM_CATEGORIES.map((category) => {
+          const members = team?.filter((member) => member.category === category) ?? [];
+          if (members.length === 0) return null;
+          return (
+            <div key={category} className="space-y-5">
+              <h3 className="text-center text-[11px] font-bold tracking-[0.2em] text-neutral-500 uppercase">{t(`team.categories.${category}`)}</h3>
               <div className="flex flex-wrap justify-center gap-6">
                 {members.map((member) => {
-                  const displayName = member.name || member.username;
-                  const roleLabel = member.displayRole ? localized(member.displayRole, locale as AppLocale) : member.roleNames.join(", ");
-                  const links = Object.entries(member.socials).filter(([key, url]) => !!url && SOCIAL_ICONS[key]);
+                  const username = usernames.get(member.id);
+                  const links = member.socials.filter((social) => !!social.href && SOCIAL_ICONS[social.platform]);
                   return (
                     <div
                       key={member.id}
@@ -122,21 +118,21 @@ export default async function AboutPage() {
                     >
                       <div className="absolute inset-x-0 top-0 h-[2px] bg-[#e4ae22]" />
 
-                      <Link href={`/user/${member.username}`} className="absolute inset-0" aria-label={displayName} />
+                      {username && <Link href={`/user/${username}`} className="absolute inset-0" aria-label={member.name} />}
 
                       <div className="relative mb-4 flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-full border border-neutral-800 bg-black/60 pointer-events-none transition-transform group-hover:scale-110">
-                        {member.image ? (
-                          <img src={member.image} alt="" className="h-full w-full object-cover" />
+                        {member.picture ? (
+                          <img src={member.picture} alt="" className="h-full w-full object-cover" />
                         ) : (
-                          <span className="text-2xl font-black text-neutral-600">{displayName.charAt(0).toUpperCase()}</span>
+                          <span className="text-2xl font-black text-neutral-600">{member.name.charAt(0).toUpperCase()}</span>
                         )}
                       </div>
 
-                      <h3 className="pointer-events-none text-sm font-black tracking-wide text-neutral-50 uppercase">{displayName}</h3>
+                      <h3 className="pointer-events-none text-sm font-black tracking-wide text-neutral-50 uppercase">{member.name}</h3>
 
-                      {roleLabel && (
+                      {member.roles.length > 0 && (
                         <span className="pointer-events-none mt-3 inline-flex items-center rounded-sm bg-[#e4ae221a] px-2.5 py-1.5 font-mono text-[9px] font-black tracking-widest text-[#e4ae22] uppercase">
-                          {roleLabel}
+                          {member.roles.map((role) => (t.has(`team.roles.${role}` as "team.roles.president") ? t(`team.roles.${role}` as "team.roles.president") : role)).join(", ")}
                         </span>
                       )}
 
@@ -146,12 +142,12 @@ export default async function AboutPage() {
 
                       {links.length > 0 && (
                         <div className="relative z-10 mt-5 flex flex-wrap justify-center gap-2">
-                          {links.map(([key, url]) => {
+                          {links.map(({ platform: key, href }) => {
                             const Icon = SOCIAL_ICONS[key]!;
                             return (
                               <a
                                 key={key}
-                                href={url}
+                                href={href!}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={key}
@@ -169,9 +165,9 @@ export default async function AboutPage() {
                 })}
               </div>
             </div>
-          ))}
-        </section>
-      )}
+          );
+        })}
+      </section>
 
       {activeProjects.length > 0 && (
         <section className="space-y-4">

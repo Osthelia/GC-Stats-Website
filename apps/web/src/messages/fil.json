@@ -749,7 +749,29 @@
       }
     },
     "team": {
-      "title": "Ang team"
+      "title": "Ang team",
+      "unavailable": "Hindi maipakita ang koponan sa ngayon, subukan muli mamaya.",
+      "categories": {
+        "executive": "Lupong tagapagpaganap",
+        "tech": "Teknolohiya",
+        "communication": "Komunikasyon",
+        "design": "Disenyong grapiko",
+        "esport": "Esports"
+      },
+      "roles": {
+        "president": "Pangulo",
+        "coPresident": "Katuwang na Pangulo",
+        "leadTech": "Pinuno ng Tech",
+        "leadCommunication": "Pinuno ng Komunikasyon",
+        "leadGraphicDesign": "Pinuno ng Disenyong Grapiko",
+        "leadValorant": "Pinuno ng Valorant Esports",
+        "leadLol": "Pinuno ng LoL Esports",
+        "developer": "Developer",
+        "communityManager": "Community manager",
+        "graphicDesign": "Graphic designer",
+        "valorantEditor": "Editor ng Valorant",
+        "lolEditor": "Editor ng LoL"
+      }
     },
     "projects": {
       "title": "Mga proyekto",
@@ -1385,7 +1407,7 @@
   },
   "financePage": {
     "title": "Pananalapi",
-    "intro": "Hayagang inilalathala ng GC Stats ang bawat kita at gastos. Live na kinakalkula mula sa aming ledger ang mga numero sa ibaba.",
+    "intro": "Ang GC Stats ay pinapatakbo ng Osthelia, na hayagang inilalathala ang bawat kita at gastos ng asosasyon. Galing sa talaan nito ang mga numero sa ibaba.",
     "avgIncome": "Karaniwang buwanang kita",
     "avgExpense": "Karaniwang buwanang gastos",
     "avgNet": "Karaniwang buwanang tubo",
@@ -1395,16 +1417,17 @@
     "income": "Kita",
     "jsonFeedNote": "Available din ang ledger na ito bilang JSON, para sa iba pang proyekto ng GC Stats na gumagamit muli ng mga entry na ito, sa",
     "category": {
-      "Donation": "Donasyon",
-      "Advertising": "Advertising",
-      "Infrastructure": "Imprastraktura",
-      "Software & Licenses": "Software at Lisensya",
-      "Other": "Iba pa"
+      "infrastructure": "Imprastraktura",
+      "software": "Software",
+      "donation": "Donasyon"
     },
     "expensesDoc": {
       "text": "Para madaling maunawaan kung saan napupunta ang aming buwanang gastos, ipinapaliwanag namin ito sa isang dokumento.",
       "link": "Basahin ang dokumento"
-    }
+    },
+    "unavailable": "Hindi maipakita ang talaan sa ngayon, subukan muli mamaya.",
+    "paidFromBalance": "Binayaran mula sa prepaid na balanse, hindi kasama sa kabuuan",
+    "receipt": "Resibo"
   },
   "teamPage": {
     "tabOverview": "Pangkalahatang-ideya",
@@ -3164,69 +3187,6 @@
           "tooLong": "Masyadong mahaba.",
           "invalid": "Hindi wastong value.",
           "notFound": "Hindi nahanap ang proyekto."
-        }
-      },
-      "team": {
-        "heading": "Team",
-        "subtitle": "Mga miyembrong ipinapakita sa pampublikong pahinang Tungkol, ang kanilang kategorya at tungkuling ipinapakita.",
-        "categories": {
-          "heading": "Mga kategorya",
-          "empty": "Wala pang kategorya.",
-          "createButton": "Magdagdag ng kategorya",
-          "editButton": "I-edit",
-          "deleteButton": "Burahin",
-          "deleteConfirm": "Permanenteng burahin ang kategoryang \"{key}\"? Magiging walang kategorya ang mga miyembrong nasa loob nito.",
-          "deleteSuccess": "Nabura na ang kategorya.",
-          "createTitle": "Magdagdag ng kategorya",
-          "createDescription": "Tinutukoy ng key ang kategoryang ito at hindi na mababago pagkatapos.",
-          "editTitle": "I-edit ang kategorya - {key}",
-          "editDescription": "Label, sa parehong wika.",
-          "saveSuccess": "Na-save ang kategorya.",
-          "cancel": "Kanselahin",
-          "save": "I-save",
-          "saving": "Sine-save…",
-          "fieldKey": "Key",
-          "fieldKeyHint": "Maliliit na letra, numero, at gitling lamang (hal. \"staff\").",
-          "fieldLabelFr": "Label (FR)",
-          "fieldLabelEn": "Label (EN)",
-          "fieldOrder": "Pagkakasunod-sunod ng pagpapakita",
-          "error": {
-            "required": "Kinakailangan ang field na ito.",
-            "tooLong": "Masyadong mahaba.",
-            "invalid": "Hindi wastong value.",
-            "invalidKey": "Maliliit na letra, numero, at gitling lamang.",
-            "keyTaken": "May kategorya nang may ganitong key.",
-            "notFound": "Hindi nahanap ang kategorya."
-          }
-        },
-        "members": {
-          "heading": "Mga miyembro",
-          "empty": "Wala pang miyembro ng team (bigyan ng global na tungkulin ang isang user para idagdag sila).",
-          "colMember": "Miyembro",
-          "colRoles": "Mga Tungkulin",
-          "colCategory": "Kategorya",
-          "colVisible": "Visibility",
-          "editButton": "I-edit",
-          "editDescription": "Kategorya, ipinapakitang tungkulin, at visibility sa pampublikong pahinang Tungkol.",
-          "saveSuccess": "Na-save ang mga setting ng miyembro.",
-          "cancel": "Kanselahin",
-          "save": "I-save",
-          "saving": "Sine-save…",
-          "fieldCategory": "Kategorya",
-          "noCategory": "Walang kategorya",
-          "fieldDisplayRoleFr": "Ipinapakitang tungkulin (FR)",
-          "fieldDisplayRoleEn": "Ipinapakitang tungkulin (EN)",
-          "fieldDisplayRoleHint": "Iwanang walang laman ang dalawa para ipakita na lang ang aktwal na pangalan ng mga tungkulin.",
-          "fieldOrder": "Pagkakasunod-sunod ng pagpapakita",
-          "fieldIsVisible": "Nakikita sa pampublikong pahina",
-          "visible": "Nakikita",
-          "hidden": "Nakatago",
-          "error": {
-            "required": "Kinakailangan ang field na ito.",
-            "tooLong": "Masyadong mahaba.",
-            "invalid": "Hindi wastong value.",
-            "notFound": "Wala na ang miyembro o kategoryang ito. I-refresh ang pahina."
-          }
         }
       }
     },

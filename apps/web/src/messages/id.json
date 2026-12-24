@@ -749,7 +749,29 @@
       }
     },
     "team": {
-      "title": "Tim"
+      "title": "Tim",
+      "unavailable": "Tim tidak dapat ditampilkan saat ini, coba lagi nanti.",
+      "categories": {
+        "executive": "Pengurus eksekutif",
+        "tech": "Teknologi",
+        "communication": "Komunikasi",
+        "design": "Desain grafis",
+        "esport": "Esport"
+      },
+      "roles": {
+        "president": "Presiden",
+        "coPresident": "Wakil presiden bersama",
+        "leadTech": "Pimpinan teknologi",
+        "leadCommunication": "Pimpinan komunikasi",
+        "leadGraphicDesign": "Pimpinan desain grafis",
+        "leadValorant": "Pimpinan esport Valorant",
+        "leadLol": "Pimpinan esport LoL",
+        "developer": "Pengembang",
+        "communityManager": "Manajer komunitas",
+        "graphicDesign": "Desainer grafis",
+        "valorantEditor": "Editor Valorant",
+        "lolEditor": "Editor LoL"
+      }
     },
     "projects": {
       "title": "Proyek",
@@ -1388,7 +1410,7 @@
   },
   "financePage": {
     "title": "Keuangan",
-    "intro": "GC Stats menerbitkan setiap pemasukan dan pengeluaran secara terbuka. Angka di bawah dihitung langsung dari buku besar kami.",
+    "intro": "GC Stats dikelola oleh Osthelia, yang memublikasikan setiap pemasukan dan pengeluaran asosiasi secara terbuka. Angka di bawah berasal dari buku kasnya.",
     "avgIncome": "Rerata pemasukan bulanan",
     "avgExpense": "Rerata pengeluaran bulanan",
     "avgNet": "Rerata keuntungan bulanan",
@@ -1398,16 +1420,17 @@
     "income": "Pemasukan",
     "jsonFeedNote": "Buku besar ini juga tersedia dalam format JSON, untuk proyek GC Stats lain yang memakai ulang entri ini, di",
     "category": {
-      "Donation": "Donasi",
-      "Advertising": "Iklan",
-      "Infrastructure": "Infrastruktur",
-      "Software & Licenses": "Perangkat lunak & Lisensi",
-      "Other": "Lainnya"
+      "infrastructure": "Infrastruktur",
+      "software": "Perangkat lunak",
+      "donation": "Donasi"
     },
     "expensesDoc": {
       "text": "Agar mudah memahami untuk apa pengeluaran bulanan kami, kami menjelaskannya dalam sebuah dokumen.",
       "link": "Baca dokumen"
-    }
+    },
+    "unavailable": "Buku kas tidak dapat ditampilkan saat ini, coba lagi nanti.",
+    "paidFromBalance": "Dibayar dari saldo prabayar, tidak dihitung dalam total",
+    "receipt": "Bukti"
   },
   "teamPage": {
     "tabOverview": "Ikhtisar",
@@ -3167,69 +3190,6 @@
           "tooLong": "Terlalu panjang.",
           "invalid": "Nilai tidak valid.",
           "notFound": "Proyek tidak ditemukan."
-        }
-      },
-      "team": {
-        "heading": "Tim",
-        "subtitle": "Anggota yang ditampilkan di halaman Tentang publik, kategori, dan peran tampilannya.",
-        "categories": {
-          "heading": "Kategori",
-          "empty": "Belum ada kategori.",
-          "createButton": "Tambah kategori",
-          "editButton": "Sunting",
-          "deleteButton": "Hapus",
-          "deleteConfirm": "Hapus kategori \"{key}\" secara permanen? Anggota di dalamnya menjadi tanpa kategori.",
-          "deleteSuccess": "Kategori dihapus.",
-          "createTitle": "Tambah kategori",
-          "createDescription": "Kunci mengidentifikasi kategori ini dan tidak dapat diubah setelahnya.",
-          "editTitle": "Sunting kategori: {key}",
-          "editDescription": "Label, dalam kedua bahasa.",
-          "saveSuccess": "Kategori disimpan.",
-          "cancel": "Batal",
-          "save": "Simpan",
-          "saving": "Menyimpan…",
-          "fieldKey": "Kunci",
-          "fieldKeyHint": "Hanya huruf kecil, angka, dan tanda hubung (mis. \"staff\").",
-          "fieldLabelFr": "Label (FR)",
-          "fieldLabelEn": "Label (EN)",
-          "fieldOrder": "Urutan tampilan",
-          "error": {
-            "required": "Kolom ini wajib diisi.",
-            "tooLong": "Terlalu panjang.",
-            "invalid": "Nilai tidak valid.",
-            "invalidKey": "Hanya huruf kecil, angka, dan tanda hubung.",
-            "keyTaken": "Kategori dengan kunci ini sudah ada.",
-            "notFound": "Kategori tidak ditemukan."
-          }
-        },
-        "members": {
-          "heading": "Anggota",
-          "empty": "Belum ada anggota tim (berikan peran global kepada pengguna untuk menambahkannya).",
-          "colMember": "Anggota",
-          "colRoles": "Peran",
-          "colCategory": "Kategori",
-          "colVisible": "Visibilitas",
-          "editButton": "Sunting",
-          "editDescription": "Kategori, peran tampilan, dan visibilitas di halaman Tentang publik.",
-          "saveSuccess": "Pengaturan anggota disimpan.",
-          "cancel": "Batal",
-          "save": "Simpan",
-          "saving": "Menyimpan…",
-          "fieldCategory": "Kategori",
-          "noCategory": "Tanpa kategori",
-          "fieldDisplayRoleFr": "Peran tampilan (FR)",
-          "fieldDisplayRoleEn": "Peran tampilan (EN)",
-          "fieldDisplayRoleHint": "Biarkan keduanya kosong untuk menampilkan nama peran sebenarnya.",
-          "fieldOrder": "Urutan tampilan",
-          "fieldIsVisible": "Terlihat di halaman publik",
-          "visible": "Terlihat",
-          "hidden": "Disembunyikan",
-          "error": {
-            "required": "Kolom ini wajib diisi.",
-            "tooLong": "Terlalu panjang.",
-            "invalid": "Nilai tidak valid.",
-            "notFound": "Anggota atau kategori ini sudah tidak ada. Muat ulang halaman."
-          }
         }
       }
     },

@@ -749,7 +749,29 @@
       }
     },
     "team": {
-      "title": "Đội ngũ"
+      "title": "Đội ngũ",
+      "unavailable": "Hiện không thể hiển thị đội ngũ, vui lòng thử lại sau.",
+      "categories": {
+        "executive": "Ban điều hành",
+        "tech": "Kỹ thuật",
+        "communication": "Truyền thông",
+        "design": "Thiết kế đồ họa",
+        "esport": "Esports"
+      },
+      "roles": {
+        "president": "Chủ tịch",
+        "coPresident": "Đồng chủ tịch",
+        "leadTech": "Trưởng nhóm kỹ thuật",
+        "leadCommunication": "Trưởng nhóm truyền thông",
+        "leadGraphicDesign": "Trưởng nhóm thiết kế",
+        "leadValorant": "Trưởng nhóm esports Valorant",
+        "leadLol": "Trưởng nhóm esports LoL",
+        "developer": "Lập trình viên",
+        "communityManager": "Quản lý cộng đồng",
+        "graphicDesign": "Thiết kế đồ họa",
+        "valorantEditor": "Biên tập viên Valorant",
+        "lolEditor": "Biên tập viên LoL"
+      }
     },
     "projects": {
       "title": "Dự án",
@@ -1381,7 +1403,7 @@
   },
   "financePage": {
     "title": "Tài chính",
-    "intro": "GC Stats công khai mọi khoản thu và chi. Các con số bên dưới được tính trực tiếp từ sổ cái của chúng tôi.",
+    "intro": "GC Stats do Osthelia vận hành. Hiệp hội công khai mọi khoản thu chi của mình. Các số liệu dưới đây lấy từ sổ thu chi của hiệp hội.",
     "avgIncome": "Thu nhập trung bình hằng tháng",
     "avgExpense": "Chi phí trung bình hằng tháng",
     "avgNet": "Lợi nhuận trung bình hằng tháng",
@@ -1391,16 +1413,17 @@
     "income": "Thu",
     "jsonFeedNote": "Sổ cái này cũng có sẵn dưới dạng JSON, dành cho các dự án GC Stats khác tái sử dụng các khoản này, tại",
     "category": {
-      "Donation": "Quyên góp",
-      "Advertising": "Quảng cáo",
-      "Infrastructure": "Hạ tầng",
-      "Software & Licenses": "Phần mềm & giấy phép",
-      "Other": "Khác"
+      "infrastructure": "Hạ tầng",
+      "software": "Phần mềm",
+      "donation": "Quyên góp"
     },
     "expensesDoc": {
       "text": "Để hiểu đơn giản chi phí hằng tháng của chúng tôi dùng vào việc gì, chúng tôi giải thích trong một tài liệu.",
       "link": "Đọc tài liệu"
-    }
+    },
+    "unavailable": "Hiện không thể hiển thị sổ thu chi, vui lòng thử lại sau.",
+    "paidFromBalance": "Thanh toán từ số dư trả trước, không tính vào tổng",
+    "receipt": "Chứng từ"
   },
   "teamPage": {
     "tabOverview": "Tổng quan",
@@ -3160,69 +3183,6 @@
           "tooLong": "Quá dài.",
           "invalid": "Giá trị không hợp lệ.",
           "notFound": "Không tìm thấy dự án."
-        }
-      },
-      "team": {
-        "heading": "Đội ngũ",
-        "subtitle": "Các thành viên hiển thị trên trang Giới thiệu công khai, danh mục và vai trò hiển thị của họ.",
-        "categories": {
-          "heading": "Danh mục",
-          "empty": "Chưa có danh mục nào.",
-          "createButton": "Thêm danh mục",
-          "editButton": "Sửa",
-          "deleteButton": "Xóa",
-          "deleteConfirm": "Xóa vĩnh viễn danh mục \"{key}\"? Các thành viên trong đó sẽ trở thành chưa phân loại.",
-          "deleteSuccess": "Đã xóa danh mục.",
-          "createTitle": "Thêm một danh mục",
-          "createDescription": "Khóa xác định danh mục này và không thể thay đổi sau đó.",
-          "editTitle": "Sửa danh mục - {key}",
-          "editDescription": "Nhãn, bằng cả hai ngôn ngữ.",
-          "saveSuccess": "Đã lưu danh mục.",
-          "cancel": "Hủy",
-          "save": "Lưu",
-          "saving": "Đang lưu…",
-          "fieldKey": "Khóa",
-          "fieldKeyHint": "Chỉ gồm chữ thường, chữ số và dấu gạch ngang (ví dụ: \"staff\").",
-          "fieldLabelFr": "Nhãn (FR)",
-          "fieldLabelEn": "Nhãn (EN)",
-          "fieldOrder": "Thứ tự hiển thị",
-          "error": {
-            "required": "Trường này là bắt buộc.",
-            "tooLong": "Quá dài.",
-            "invalid": "Giá trị không hợp lệ.",
-            "invalidKey": "Chỉ gồm chữ thường, chữ số và dấu gạch ngang.",
-            "keyTaken": "Đã tồn tại một danh mục có khóa này.",
-            "notFound": "Không tìm thấy danh mục."
-          }
-        },
-        "members": {
-          "heading": "Thành viên",
-          "empty": "Chưa có thành viên đội ngũ (hãy cấp một vai trò toàn cục cho một người dùng để thêm họ).",
-          "colMember": "Thành viên",
-          "colRoles": "Vai trò",
-          "colCategory": "Danh mục",
-          "colVisible": "Hiển thị",
-          "editButton": "Sửa",
-          "editDescription": "Danh mục, vai trò hiển thị và chế độ hiển thị trên trang Giới thiệu công khai.",
-          "saveSuccess": "Đã lưu cài đặt thành viên.",
-          "cancel": "Hủy",
-          "save": "Lưu",
-          "saving": "Đang lưu…",
-          "fieldCategory": "Danh mục",
-          "noCategory": "Chưa phân loại",
-          "fieldDisplayRoleFr": "Vai trò hiển thị (FR)",
-          "fieldDisplayRoleEn": "Vai trò hiển thị (EN)",
-          "fieldDisplayRoleHint": "Để trống cả hai để hiển thị tên vai trò thực tế thay thế.",
-          "fieldOrder": "Thứ tự hiển thị",
-          "fieldIsVisible": "Hiển thị trên trang công khai",
-          "visible": "Hiển thị",
-          "hidden": "Đã ẩn",
-          "error": {
-            "required": "Trường này là bắt buộc.",
-            "tooLong": "Quá dài.",
-            "invalid": "Giá trị không hợp lệ.",
-            "notFound": "Thành viên hoặc danh mục này không còn tồn tại. Hãy làm mới trang."
-          }
         }
       }
     },

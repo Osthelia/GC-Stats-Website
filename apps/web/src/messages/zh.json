@@ -749,7 +749,29 @@
       }
     },
     "team": {
-      "title": "团队"
+      "title": "团队",
+      "unavailable": "暂时无法显示团队，请稍后再试。",
+      "categories": {
+        "executive": "执行委员会",
+        "tech": "技术",
+        "communication": "宣传传播",
+        "design": "平面设计",
+        "esport": "电竞"
+      },
+      "roles": {
+        "president": "会长",
+        "coPresident": "联席会长",
+        "leadTech": "技术负责人",
+        "leadCommunication": "传播负责人",
+        "leadGraphicDesign": "设计负责人",
+        "leadValorant": "Valorant 电竞负责人",
+        "leadLol": "英雄联盟电竞负责人",
+        "developer": "开发者",
+        "communityManager": "社区经理",
+        "graphicDesign": "平面设计师",
+        "valorantEditor": "Valorant 编辑",
+        "lolEditor": "英雄联盟编辑"
+      }
     },
     "projects": {
       "title": "项目",
@@ -1366,7 +1388,7 @@
   },
   "financePage": {
     "title": "财务",
-    "intro": "GC Stats 公开每一笔收支，以下数据根据我们的账目实时计算。",
+    "intro": "GC Stats 由 Osthelia 运营，该协会公开其每一笔收入和支出。以下数据来自协会的账本。",
     "avgIncome": "月均收入",
     "avgExpense": "月均支出",
     "avgNet": "月均结余",
@@ -1376,16 +1398,17 @@
     "income": "收入",
     "jsonFeedNote": "此账目也以 JSON 格式提供，供其他复用这些数据的 GC Stats 项目使用，地址为",
     "category": {
-      "Donation": "捐赠",
-      "Advertising": "广告",
-      "Infrastructure": "基础设施",
-      "Software & Licenses": "软件与授权",
-      "Other": "其他"
+      "infrastructure": "基础设施",
+      "software": "软件",
+      "donation": "捐赠"
     },
     "expensesDoc": {
       "text": "为了让大家简单了解我们每月的支出用在哪里，我们写了一份说明文档。",
       "link": "阅读文档"
-    }
+    },
+    "unavailable": "暂时无法显示账本，请稍后再试。",
+    "paidFromBalance": "使用预付余额支付，不计入总额",
+    "receipt": "凭证"
   },
   "teamPage": {
     "tabOverview": "概览",
@@ -3145,69 +3168,6 @@
           "tooLong": "内容过长。",
           "invalid": "值无效。",
           "notFound": "未找到该项目。"
-        }
-      },
-      "team": {
-        "heading": "团队",
-        "subtitle": "公开关于页面上展示的成员，及其分类和显示角色。",
-        "categories": {
-          "heading": "分类",
-          "empty": "暂无分类。",
-          "createButton": "添加分类",
-          "editButton": "编辑",
-          "deleteButton": "删除",
-          "deleteConfirm": "确定要永久删除分类“{key}”吗？其下成员将变为未分类。",
-          "deleteSuccess": "分类已删除。",
-          "createTitle": "添加分类",
-          "createDescription": "该键用于标识此分类，创建后不可更改。",
-          "editTitle": "编辑分类，{key}",
-          "editDescription": "标签，双语（FR/EN）。",
-          "saveSuccess": "分类已保存。",
-          "cancel": "取消",
-          "save": "保存",
-          "saving": "保存中…",
-          "fieldKey": "键",
-          "fieldKeyHint": "仅限小写字母、数字及连字符（例如“staff”）。",
-          "fieldLabelFr": "标签（FR）",
-          "fieldLabelEn": "标签（EN）",
-          "fieldOrder": "显示顺序",
-          "error": {
-            "required": "此字段为必填项。",
-            "tooLong": "内容过长。",
-            "invalid": "值无效。",
-            "invalidKey": "仅限小写字母、数字及连字符。",
-            "keyTaken": "已存在使用该键的分类。",
-            "notFound": "未找到该分类。"
-          }
-        },
-        "members": {
-          "heading": "成员",
-          "empty": "暂无团队成员（为用户授予全局角色即可添加）。",
-          "colMember": "成员",
-          "colRoles": "角色",
-          "colCategory": "分类",
-          "colVisible": "可见性",
-          "editButton": "编辑",
-          "editDescription": "分类、显示角色及在公开关于页面上的可见性。",
-          "saveSuccess": "成员设置已保存。",
-          "cancel": "取消",
-          "save": "保存",
-          "saving": "保存中…",
-          "fieldCategory": "分类",
-          "noCategory": "未分类",
-          "fieldDisplayRoleFr": "显示角色（FR）",
-          "fieldDisplayRoleEn": "显示角色（EN）",
-          "fieldDisplayRoleHint": "两项都留空则改为显示实际角色名称。",
-          "fieldOrder": "显示顺序",
-          "fieldIsVisible": "在公开页面上可见",
-          "visible": "可见",
-          "hidden": "已隐藏",
-          "error": {
-            "required": "此字段为必填项。",
-            "tooLong": "内容过长。",
-            "invalid": "值无效。",
-            "notFound": "该成员或分类已不存在，请刷新页面。"
-          }
         }
       }
     },
