@@ -38,7 +38,7 @@
     "@gc-stats/lol-stats-engine": "*",
     "@gc-stats/map-stats-engine": "*",
     "@gc-stats/storage": "*",
-    "@osthelia/auth": "^1.0.0",
+    "@osthelia/auth": "^1.0.2",
     "@osthelia/bracket-engine": "*",
     "@osthelia/dashboard-ui": "^1.0.0",
     "@osthelia/open-coverage": "^1.0.2",

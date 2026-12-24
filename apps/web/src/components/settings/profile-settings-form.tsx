@@ -36,7 +36,17 @@ const SOCIAL_META: Record<(typeof USER_SOCIAL_KEYS)[number], { label: string; ic
 export type FanTeamState = { team: { id: number; label: string } | null; tags: string[]; tag: string };
 
 /** Team picker of one game, with the fan tag choices of the picked team. */
-export function FanTeamField({ game, state, onChange, error }: { game: GameSlug; state: FanTeamState; onChange: (state: FanTeamState) => void; error?: string }) {
+export function FanTeamField({
+  game,
+  state,
+  onChange,
+  error,
+}: {
+  game: GameSlug;
+  state: FanTeamState;
+  onChange: (state: FanTeamState) => void;
+  error?: string;
+}) {
   const t = useTranslations("accountSettings.profile");
 
   async function handleTeamChange(entity: { id: number; label: string } | null) {

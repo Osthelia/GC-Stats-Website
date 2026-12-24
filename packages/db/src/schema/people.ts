@@ -10,7 +10,23 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { pgTable, bigserial, bigint, text, jsonb, boolean, char, uuid, unique, index, smallint, date, integer, foreignKey, timestamp } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  bigserial,
+  bigint,
+  text,
+  jsonb,
+  boolean,
+  char,
+  uuid,
+  unique,
+  index,
+  smallint,
+  date,
+  integer,
+  foreignKey,
+  timestamp,
+} from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { tstzrange } from "./custom-types";
 import { users } from "./auth";
