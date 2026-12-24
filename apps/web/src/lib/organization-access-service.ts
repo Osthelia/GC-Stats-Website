@@ -71,9 +71,7 @@ async function isLinkPending(organizationId: number): Promise<boolean> {
 /** Replaces the roles of a member Osthelia ID doesn't have yet. They are sent there with the member. */
 async function setLocalRoles(organizationId: number, userId: string, roleIds: number[]): Promise<void> {
   await db.transaction(async (tx) => {
-    await tx
-      .delete(organizationAccessRoles)
-      .where(and(eq(organizationAccessRoles.organizationId, organizationId), eq(organizationAccessRoles.userId, userId)));
+    await tx.delete(organizationAccessRoles).where(and(eq(organizationAccessRoles.organizationId, organizationId), eq(organizationAccessRoles.userId, userId)));
     if (roleIds.length > 0) {
       await tx.insert(organizationAccessRoles).values([...new Set(roleIds)].map((roleId) => ({ organizationId, userId, roleId })));
     }

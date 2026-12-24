@@ -207,7 +207,15 @@ describe("linkOrganization", () => {
 
   it("creates it without an owner when the owner's account is gone", async () => {
     // State, the locked row, its owners, the update, roles to send, state.
-    fake.answer([{ ostheliaId: null }], [{ name: "Acme", slug: "acme", socials: {}, ostheliaId: null }], [{ userId: "gone" }], [], [], [{ pending: false }], []);
+    fake.answer(
+      [{ ostheliaId: null }],
+      [{ name: "Acme", slug: "acme", socials: {}, ostheliaId: null }],
+      [{ userId: "gone" }],
+      [],
+      [],
+      [{ pending: false }],
+      [],
+    );
     api.getByLegacyId.mockRejectedValueOnce(new OstheliaError(404, ErrorCode.ORGANIZATION_NOT_FOUND));
     api.create.mockRejectedValueOnce(new OstheliaError(404, ErrorCode.USER_NOT_FOUND)).mockResolvedValueOnce(ownerless);
     api.get.mockResolvedValue(ownerless);

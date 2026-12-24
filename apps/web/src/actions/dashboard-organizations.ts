@@ -66,7 +66,15 @@ import {
 import { gameHasVlr, type GameSlug } from "@gc-stats/db/game";
 import { ErrorCode, OstheliaError } from "@osthelia/auth/server";
 import { ostheliaServer } from "@/lib/osthelia";
-import { SHARED_ROLE_NAME_MAX, linkedOrganizationId, mergeSocials, sendOrganizationLogo, sendSharedFields, syncOrganizationCopy, refreshOrganization } from "@/lib/osthelia-organizations";
+import {
+  SHARED_ROLE_NAME_MAX,
+  linkedOrganizationId,
+  mergeSocials,
+  sendOrganizationLogo,
+  sendSharedFields,
+  syncOrganizationCopy,
+  refreshOrganization,
+} from "@/lib/osthelia-organizations";
 
 export type { OrganizationProfileInput, OrganizationProfileField, OrganizationProfileFieldErrors } from "@/lib/organization-profile-validation";
 export type OrganizationProfileResult = { ok: true } | { ok: false; fieldErrors: OrganizationProfileFieldErrors };
