@@ -2,7 +2,7 @@
  * GC-Stats - osthelia-roles
  *
  * Global roles come from Osthelia ID groups: a member of the group
- * `gc-stats:<role.groupSlug>` holds that role. `user_roles` is a local copy.
+ * `<site slug>:<role.groupSlug>` holds that role. `user_roles` is a local copy.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -16,7 +16,9 @@ import { logAccountActivity } from "@/lib/account-activity-log";
 import { ostheliaServer } from "@/lib/osthelia";
 import { mirrorOstheliaUser } from "@/lib/osthelia-user-mirror";
 
-const GROUP_PREFIX = "gc-stats:";
+// Osthelia ID only tells a site the groups named after its slug. Another instance of GC-Stats on the same Osthelia ID
+// (staging) is a site of its own, with its own slug and so its own groups.
+export const GROUP_PREFIX = `${process.env.OSTHELIA_ID_SITE_SLUG || "gc-stats"}:`;
 
 /** A group slug for a new role, derived from its name. It stays when the role is renamed. */
 export async function freeGroupSlug(name: string): Promise<string> {

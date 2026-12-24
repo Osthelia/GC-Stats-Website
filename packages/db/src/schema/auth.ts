@@ -141,7 +141,7 @@ export const roles = pgTable("roles", {
   name: text("name").notNull(),
   scopeType: text("scope_type").notNull().default("global"), // 'global' | 'team' | 'publisher'
   isSuperAdmin: boolean("is_super_admin").notNull().default(false),
-  // The Osthelia ID group whose members hold the role, without the "gc-stats:" prefix. Global roles only.
+  // The Osthelia ID group whose members hold the role, without the site slug prefix. Global roles only.
   groupSlug: text("group_slug").unique(),
 });
 export const permissions = pgTable("permissions", {

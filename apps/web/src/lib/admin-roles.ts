@@ -90,7 +90,7 @@ export type AdminRoleDetail = {
   id: number;
   name: string;
   isSuperAdmin: boolean;
-  /** Without the "gc-stats:" prefix. */
+  /** Without the site slug prefix. */
   groupSlug: string | null;
   permissionNames: string[];
   members: AdminRoleMember[];

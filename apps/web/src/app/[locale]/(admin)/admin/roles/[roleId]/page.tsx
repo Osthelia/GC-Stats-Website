@@ -20,6 +20,7 @@ import { RoleRenameForm } from "@/components/admin/role-rename-form";
 import { RolePermissionsForm } from "@/components/admin/role-permissions-form";
 import { RoleMembersPanel } from "@/components/admin/role-members-panel";
 import { RoleDeleteButton } from "@/components/admin/role-delete-button";
+import { GROUP_PREFIX } from "@/lib/osthelia-roles";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; roleId: string }> }): Promise<Metadata> {
   const { locale, roleId } = await params;
@@ -54,7 +55,7 @@ export default async function AdminRolePage({ params }: { params: Promise<{ loca
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-6">
           <RoleRenameForm roleId={role.id} initialName={role.name} />
-          <RoleMembersPanel group={`gc-stats:${role.groupSlug}`} members={role.members} />
+          <RoleMembersPanel group={`${GROUP_PREFIX}${role.groupSlug}`} members={role.members} />
         </div>
         <RolePermissionsForm roleId={role.id} isSuperAdmin={role.isSuperAdmin} initialPermissions={role.permissionNames} />
       </div>
