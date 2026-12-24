@@ -3663,7 +3663,7 @@
     },
     "roles": {
       "title": "角色与权限",
-      "subtitle": "全局角色及其授予的权限，仅超级管理员可用。",
+      "subtitle": "全局角色及其授予的权限，仅管理员可用。",
       "searchPlaceholder": "搜索角色…",
       "noResults": "未找到角色。",
       "columnName": "角色",
@@ -3674,7 +3674,7 @@
       "permissionsCount": "{count, plural, other {# 项权限}}",
       "allPermissions": "所有权限",
       "protectedBadge": "受保护",
-      "protectedRoleHint": "超级管理员始终拥有全部权限，无法编辑。",
+      "protectedRoleHint": "管理员始终拥有全部权限，无法编辑。",
       "backToList": "返回角色列表",
       "fieldName": "名称",
       "save": "保存",
@@ -3778,7 +3778,7 @@
         "nameTaken": "已存在同名角色。",
         "roleNotFound": "未找到该角色。",
         "permissionNotFound": "其中一个所选权限已不存在。",
-        "protectedRole": "超级管理员角色无法编辑或删除，它始终拥有全部权限。",
+        "protectedRole": "管理员角色无法编辑或删除，它始终拥有全部权限。",
         "userNotFound": "未找到该用户。",
         "selfDemote": "您不能移除自己的管理员权限。"
       },

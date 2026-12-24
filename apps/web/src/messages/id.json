@@ -3685,7 +3685,7 @@
     },
     "roles": {
       "title": "Peran dan izin",
-      "subtitle": "Peran global dan apa yang diberikannya. Hanya super admin.",
+      "subtitle": "Peran global dan apa yang diberikannya. Hanya admin.",
       "searchPlaceholder": "Cari peran…",
       "noResults": "Peran tidak ditemukan.",
       "columnName": "Peran",
@@ -3696,7 +3696,7 @@
       "permissionsCount": "{count, plural, other {# izin}}",
       "allPermissions": "Semua izin",
       "protectedBadge": "Dilindungi",
-      "protectedRoleHint": "Super Admin selalu memiliki semua izin: ini tidak dapat disunting.",
+      "protectedRoleHint": "Admin selalu memiliki semua izin: ini tidak dapat disunting.",
       "backToList": "Kembali ke peran",
       "fieldName": "Nama",
       "save": "Simpan",
@@ -3800,7 +3800,7 @@
         "nameTaken": "Peran dengan nama ini sudah ada.",
         "roleNotFound": "Peran tidak ditemukan.",
         "permissionNotFound": "Salah satu izin yang dipilih sudah tidak ada.",
-        "protectedRole": "Peran Super Admin tidak dapat disunting atau dihapus: ia selalu memiliki semua izin.",
+        "protectedRole": "Peran Admin tidak dapat disunting atau dihapus: ia selalu memiliki semua izin.",
         "userNotFound": "Pengguna tidak ditemukan.",
         "selfDemote": "Anda tidak dapat mencabut akses admin Anda sendiri."
       },

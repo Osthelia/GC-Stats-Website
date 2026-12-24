@@ -3681,7 +3681,7 @@
     },
     "roles": {
       "title": "Rollen & Berechtigungen",
-      "subtitle": "Globale Rollen und was sie gewähren. Nur für Super Admins.",
+      "subtitle": "Globale Rollen und was sie gewähren. Nur für Admins.",
       "searchPlaceholder": "Rolle suchen…",
       "noResults": "Keine Rollen gefunden.",
       "columnName": "Rolle",
@@ -3692,7 +3692,7 @@
       "permissionsCount": "{count, plural, one {# Berechtigung} other {# Berechtigungen}}",
       "allPermissions": "Alle Berechtigungen",
       "protectedBadge": "Geschützt",
-      "protectedRoleHint": "Super Admin hat immer jede Berechtigung: dies kann nicht bearbeitet werden.",
+      "protectedRoleHint": "Admin hat immer jede Berechtigung: dies kann nicht bearbeitet werden.",
       "backToList": "Zurück zu den Rollen",
       "fieldName": "Name",
       "save": "Speichern",
@@ -3796,7 +3796,7 @@
         "nameTaken": "Eine Rolle mit diesem Namen existiert bereits.",
         "roleNotFound": "Rolle nicht gefunden.",
         "permissionNotFound": "Eine der ausgewählten Berechtigungen existiert nicht mehr.",
-        "protectedRole": "Die Rolle Super Admin kann nicht bearbeitet oder gelöscht werden: sie hat immer jede Berechtigung.",
+        "protectedRole": "Die Rolle Admin kann nicht bearbeitet oder gelöscht werden: sie hat immer jede Berechtigung.",
         "userNotFound": "Benutzer:in nicht gefunden.",
         "selfDemote": "Sie können sich Ihren eigenen Admin Zugriff nicht selbst entziehen."
       },

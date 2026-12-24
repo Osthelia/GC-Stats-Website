@@ -3682,7 +3682,7 @@
     },
     "roles": {
       "title": "Rôles & permissions",
-      "subtitle": "Rôles globaux et ce qu'ils accordent. Réservé au super admin.",
+      "subtitle": "Rôles globaux et ce qu'ils accordent. Réservé aux admins.",
       "searchPlaceholder": "Rechercher un rôle…",
       "noResults": "Aucun rôle trouvé.",
       "columnName": "Rôle",
@@ -3693,7 +3693,7 @@
       "permissionsCount": "{count, plural, one {# permission} other {# permissions}}",
       "allPermissions": "Toutes les permissions",
       "protectedBadge": "Protégé",
-      "protectedRoleHint": "Super Admin a toujours toutes les permissions : non modifiable.",
+      "protectedRoleHint": "Admin a toujours toutes les permissions : non modifiable.",
       "backToList": "Retour aux rôles",
       "fieldName": "Nom",
       "save": "Enregistrer",
@@ -3797,7 +3797,7 @@
         "nameTaken": "Un rôle avec ce nom existe déjà.",
         "roleNotFound": "Rôle introuvable.",
         "permissionNotFound": "Une des permissions sélectionnées n'existe plus.",
-        "protectedRole": "Le rôle Super Admin ne peut pas être modifié ou supprimé : il a toujours toutes les permissions.",
+        "protectedRole": "Le rôle Admin ne peut pas être modifié ou supprimé : il a toujours toutes les permissions.",
         "userNotFound": "Utilisateur introuvable.",
         "selfDemote": "Vous ne pouvez pas retirer votre propre accès admin."
       },

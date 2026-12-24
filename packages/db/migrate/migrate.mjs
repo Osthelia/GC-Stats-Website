@@ -5,7 +5,7 @@
  * (Argo CD PreSync Job): plain JavaScript on `drizzle-orm` and `pg` only, no drizzle-kit, esbuild or tsx.
  * Same bookkeeping table (drizzle.__drizzle_migrations), so a database migrated by drizzle-kit carries on from where it is.
  * Once the migrations are applied, the permissions catalog is synced into the database (new permissions inserted and
- * given to the Super Admin role, nothing is ever removed).
+ * given to the Admin role, nothing is ever removed).
  *
  * @copyright Copyright (c) 2026 Osthelia — GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0

@@ -3678,7 +3678,7 @@
     },
     "roles": {
       "title": "Vai trò & quyền hạn",
-      "subtitle": "Các vai trò toàn cục và những gì chúng được cấp. Chỉ dành cho super admin.",
+      "subtitle": "Các vai trò toàn cục và những gì chúng được cấp. Chỉ dành cho admin.",
       "searchPlaceholder": "Tìm một vai trò…",
       "noResults": "Không tìm thấy vai trò.",
       "columnName": "Vai trò",
@@ -3689,7 +3689,7 @@
       "permissionsCount": "{count, plural, other {# quyền hạn}}",
       "allPermissions": "Tất cả quyền hạn",
       "protectedBadge": "Được bảo vệ",
-      "protectedRoleHint": "Super Admin luôn có mọi quyền hạn: không thể sửa.",
+      "protectedRoleHint": "Admin luôn có mọi quyền hạn: không thể sửa.",
       "backToList": "Quay lại vai trò",
       "fieldName": "Tên",
       "save": "Lưu",
@@ -3793,7 +3793,7 @@
         "nameTaken": "Đã tồn tại một vai trò có tên này.",
         "roleNotFound": "Không tìm thấy vai trò.",
         "permissionNotFound": "Một trong các quyền hạn đã chọn không còn tồn tại.",
-        "protectedRole": "Không thể sửa hoặc xóa vai trò Super Admin: nó luôn có mọi quyền hạn.",
+        "protectedRole": "Không thể sửa hoặc xóa vai trò Admin: nó luôn có mọi quyền hạn.",
         "userNotFound": "Không tìm thấy người dùng.",
         "selfDemote": "Bạn không thể gỡ quyền quản trị của chính mình."
       },

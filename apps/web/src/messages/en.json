@@ -3678,7 +3678,7 @@
     },
     "roles": {
       "title": "Roles & permissions",
-      "subtitle": "Global roles and what they grant. Super-admin only.",
+      "subtitle": "Global roles and what they grant. Admins only.",
       "searchPlaceholder": "Search a role…",
       "noResults": "No roles found.",
       "columnName": "Role",
@@ -3689,7 +3689,7 @@
       "permissionsCount": "{count, plural, one {# permission} other {# permissions}}",
       "allPermissions": "All permissions",
       "protectedBadge": "Protected",
-      "protectedRoleHint": "Super Admin always has every permission: this can't be edited.",
+      "protectedRoleHint": "Admin always has every permission: this can't be edited.",
       "backToList": "Back to roles",
       "fieldName": "Name",
       "save": "Save",
@@ -3793,7 +3793,7 @@
         "nameTaken": "A role with this name already exists.",
         "roleNotFound": "Role not found.",
         "permissionNotFound": "One of the selected permissions no longer exists.",
-        "protectedRole": "The Super Admin role can't be edited or deleted: it always has every permission.",
+        "protectedRole": "The Admin role can't be edited or deleted: it always has every permission.",
         "userNotFound": "User not found.",
         "selfDemote": "You cannot remove your own admin access."
       },

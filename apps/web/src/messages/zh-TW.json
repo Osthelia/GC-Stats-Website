@@ -3670,7 +3670,7 @@
     },
     "roles": {
       "title": "角色與許可權",
-      "subtitle": "全域性角色及其授予的許可權，僅超級管理員可用。",
+      "subtitle": "全域性角色及其授予的許可權，僅管理員可用。",
       "searchPlaceholder": "搜尋角色…",
       "noResults": "未找到角色。",
       "columnName": "角色",
@@ -3681,7 +3681,7 @@
       "permissionsCount": "{count, plural, other {# 項許可權}}",
       "allPermissions": "所有許可權",
       "protectedBadge": "受保護",
-      "protectedRoleHint": "超級管理員始終擁有全部許可權，無法編輯。",
+      "protectedRoleHint": "管理員始終擁有全部許可權，無法編輯。",
       "backToList": "返回角色列表",
       "fieldName": "名稱",
       "save": "儲存",
@@ -3785,7 +3785,7 @@
         "nameTaken": "已存在同名角色。",
         "roleNotFound": "未找到該角色。",
         "permissionNotFound": "其中一個所選許可權已不存在。",
-        "protectedRole": "超級管理員角色無法編輯或刪除，它始終擁有全部許可權。",
+        "protectedRole": "管理員角色無法編輯或刪除，它始終擁有全部許可權。",
         "userNotFound": "未找到該使用者。",
         "selfDemote": "您不能移除自己的管理員許可權。"
       },

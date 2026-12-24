@@ -3674,7 +3674,7 @@
     },
     "roles": {
       "title": "الأدوار والصلاحيات",
-      "subtitle": "الأدوار العامة وما تمنحه. للمسؤول الأعلى فقط.",
+      "subtitle": "الأدوار العامة وما تمنحه. للمسؤول فقط.",
       "searchPlaceholder": "ابحث عن دور…",
       "noResults": "لم يتم العثور على أدوار.",
       "columnName": "الدور",
@@ -3685,7 +3685,7 @@
       "permissionsCount": "{count, plural, zero {لا صلاحيات} one {صلاحية واحدة} two {صلاحيتان} few {# صلاحيات} many {# صلاحية} other {# صلاحية}}",
       "allPermissions": "كل الصلاحيات",
       "protectedBadge": "محمي",
-      "protectedRoleHint": "يملك Super Admin دائمًا كل الصلاحيات: لا يمكن تعديل ذلك.",
+      "protectedRoleHint": "يملك Admin دائمًا كل الصلاحيات: لا يمكن تعديل ذلك.",
       "backToList": "العودة إلى الأدوار",
       "fieldName": "الاسم",
       "save": "حفظ",
@@ -3789,7 +3789,7 @@
         "nameTaken": "يوجد دور بهذا الاسم بالفعل.",
         "roleNotFound": "الدور غير موجود.",
         "permissionNotFound": "إحدى الصلاحيات المحددة لم تعد موجودة.",
-        "protectedRole": "لا يمكن تعديل دور Super Admin أو حذفه: فهو يملك دائمًا كل الصلاحيات.",
+        "protectedRole": "لا يمكن تعديل دور Admin أو حذفه: فهو يملك دائمًا كل الصلاحيات.",
         "userNotFound": "المستخدم غير موجود.",
         "selfDemote": "لا يمكنك إزالة صلاحية الإدارة الخاصة بك."
       },

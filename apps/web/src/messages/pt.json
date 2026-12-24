@@ -3681,7 +3681,7 @@
     },
     "roles": {
       "title": "Cargos e permissões",
-      "subtitle": "Cargos globais e o que eles concedem. Apenas super admin.",
+      "subtitle": "Cargos globais e o que eles concedem. Apenas admin.",
       "searchPlaceholder": "Buscar um cargo…",
       "noResults": "Nenhum cargo encontrado.",
       "columnName": "Cargo",
@@ -3692,7 +3692,7 @@
       "permissionsCount": "{count, plural, one {# permissão} other {# permissões}}",
       "allPermissions": "Todas as permissões",
       "protectedBadge": "Protegido",
-      "protectedRoleHint": "O Super Admin sempre tem todas as permissões: isso não pode ser editado.",
+      "protectedRoleHint": "O Admin sempre tem todas as permissões: isso não pode ser editado.",
       "backToList": "Voltar para os cargos",
       "fieldName": "Nome",
       "save": "Salvar",
@@ -3796,7 +3796,7 @@
         "nameTaken": "Já existe um cargo com este nome.",
         "roleNotFound": "Cargo não encontrado.",
         "permissionNotFound": "Uma das permissões selecionadas não existe mais.",
-        "protectedRole": "O cargo Super Admin não pode ser editado nem excluído: ele sempre tem todas as permissões.",
+        "protectedRole": "O cargo Admin não pode ser editado nem excluído: ele sempre tem todas as permissões.",
         "userNotFound": "Usuário não encontrado.",
         "selfDemote": "Você não pode remover seu próprio acesso de admin."
       },

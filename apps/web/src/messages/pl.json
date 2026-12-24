@@ -3681,7 +3681,7 @@
     },
     "roles": {
       "title": "Role i uprawnienia",
-      "subtitle": "Role globalne i to, co nadają. Tylko dla super admina.",
+      "subtitle": "Role globalne i to, co nadają. Tylko dla admina.",
       "searchPlaceholder": "Szukaj roli…",
       "noResults": "Nie znaleziono ról.",
       "columnName": "Rola",
@@ -3692,7 +3692,7 @@
       "permissionsCount": "{count, plural, one {# uprawnienie} few {# uprawnienia} many {# uprawnień} other {# uprawnienia}}",
       "allPermissions": "Wszystkie uprawnienia",
       "protectedBadge": "Chroniona",
-      "protectedRoleHint": "Super Admin zawsze ma wszystkie uprawnienia: nie można tego edytować.",
+      "protectedRoleHint": "Admin zawsze ma wszystkie uprawnienia: nie można tego edytować.",
       "backToList": "Wróć do ról",
       "fieldName": "Nazwa",
       "save": "Zapisz",
@@ -3796,7 +3796,7 @@
         "nameTaken": "Rola o tej nazwie już istnieje.",
         "roleNotFound": "Nie znaleziono roli.",
         "permissionNotFound": "Jedno z wybranych uprawnień już nie istnieje.",
-        "protectedRole": "Roli Super Admin nie można edytować ani usunąć: zawsze ma wszystkie uprawnienia.",
+        "protectedRole": "Roli Admin nie można edytować ani usunąć: zawsze ma wszystkie uprawnienia.",
         "userNotFound": "Nie znaleziono użytkownika.",
         "selfDemote": "Nie możesz odebrać sobie dostępu administratora."
       },

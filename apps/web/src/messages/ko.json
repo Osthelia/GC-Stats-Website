@@ -3670,7 +3670,7 @@
     },
     "roles": {
       "title": "역할 및 권한",
-      "subtitle": "전역 역할과 각 역할이 부여하는 권한입니다. 슈퍼 관리자 전용입니다.",
+      "subtitle": "전역 역할과 각 역할이 부여하는 권한입니다. 관리자 전용입니다.",
       "searchPlaceholder": "역할 검색…",
       "noResults": "역할을 찾을 수 없습니다.",
       "columnName": "역할",
@@ -3681,7 +3681,7 @@
       "permissionsCount": "권한 {count}개",
       "allPermissions": "모든 권한",
       "protectedBadge": "보호됨",
-      "protectedRoleHint": "슈퍼 관리자는 항상 모든 권한을 가지며, 이는 수정할 수 없습니다.",
+      "protectedRoleHint": "관리자는 항상 모든 권한을 가지며, 이는 수정할 수 없습니다.",
       "backToList": "역할로 돌아가기",
       "fieldName": "이름",
       "save": "저장",
@@ -3785,7 +3785,7 @@
         "nameTaken": "이미 같은 이름의 역할이 존재합니다.",
         "roleNotFound": "역할을 찾을 수 없습니다.",
         "permissionNotFound": "선택한 권한 중 하나가 더 이상 존재하지 않습니다.",
-        "protectedRole": "슈퍼 관리자 역할은 수정하거나 삭제할 수 없습니다. 항상 모든 권한을 가집니다.",
+        "protectedRole": "관리자 역할은 수정하거나 삭제할 수 없습니다. 항상 모든 권한을 가집니다.",
         "userNotFound": "사용자를 찾을 수 없습니다.",
         "selfDemote": "자신의 관리자 권한은 제거할 수 없습니다."
       },

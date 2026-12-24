@@ -2,7 +2,7 @@
  * GC-Stats — seed-admin-permissions
  *
  * Seeds the `permissions` table from the ALL_PERMISSIONS catalog and
- * attaches them all to the Super Admin role. Idempotent, safe to re-run
+ * attaches them all to the Admin role. Idempotent, safe to re-run
  * after adding a new permission to the catalog.
  *
  * @copyright Copyright (c) 2026 Osthelia — GC-Stats-Website
@@ -18,7 +18,7 @@ import { ALL_PERMISSIONS } from "../src/permissions";
 /**
  * Inserts every permission from the ALL_PERMISSIONS catalog (idempotent —
  * safe to re-run after adding a new permission there). Also attaches all of
- * them to the "Super Admin" role so the /admin/roles permission editor
+ * them to the "Admin" role so the /admin/roles permission editor
  * reflects reality — purely cosmetic, since isSuperAdmin already bypasses
  * every hasAccess() check regardless of rolePermissions rows.
  */

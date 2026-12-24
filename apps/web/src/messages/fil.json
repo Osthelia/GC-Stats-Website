@@ -3682,7 +3682,7 @@
     },
     "roles": {
       "title": "Mga tungkulin at pahintulot",
-      "subtitle": "Mga global na tungkulin at kung ano ang ibinibigay ng mga ito. Super admin lamang.",
+      "subtitle": "Mga global na tungkulin at kung ano ang ibinibigay ng mga ito. Admin lamang.",
       "searchPlaceholder": "Maghanap ng tungkulin…",
       "noResults": "Walang nahanap na tungkulin.",
       "columnName": "Tungkulin",
@@ -3693,7 +3693,7 @@
       "permissionsCount": "{count, plural, one {# pahintulot} other {# pahintulot}}",
       "allPermissions": "Lahat ng pahintulot",
       "protectedBadge": "Protektado",
-      "protectedRoleHint": "Laging may bawat pahintulot ang Super Admin: hindi ito maaaring i-edit.",
+      "protectedRoleHint": "Laging may bawat pahintulot ang Admin: hindi ito maaaring i-edit.",
       "backToList": "Bumalik sa mga tungkulin",
       "fieldName": "Pangalan",
       "save": "I-save",
@@ -3797,7 +3797,7 @@
         "nameTaken": "May tungkulin nang may ganitong pangalan.",
         "roleNotFound": "Hindi nahanap ang tungkulin.",
         "permissionNotFound": "Wala na ang isa sa mga napiling pahintulot.",
-        "protectedRole": "Hindi maaaring i-edit o burahin ang tungkuling Super Admin: laging may bawat pahintulot ito.",
+        "protectedRole": "Hindi maaaring i-edit o burahin ang tungkuling Admin: laging may bawat pahintulot ito.",
         "userNotFound": "Hindi nahanap ang user.",
         "selfDemote": "Hindi mo maaaring alisin ang sarili mong admin access."
       },

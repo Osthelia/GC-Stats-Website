@@ -3678,7 +3678,7 @@
     },
     "roles": {
       "title": "ロールと権限",
-      "subtitle": "グローバルロールとその権限です。Super Admin専用です。",
+      "subtitle": "グローバルロールとその権限です。Admin専用です。",
       "searchPlaceholder": "ロールを検索…",
       "noResults": "該当するロールが見つかりません。",
       "columnName": "ロール",
@@ -3689,7 +3689,7 @@
       "permissionsCount": "{count, plural, other {#件の権限}}",
       "allPermissions": "すべての権限",
       "protectedBadge": "保護対象",
-      "protectedRoleHint": "Super Adminは常にすべての権限を持ち、編集できません。",
+      "protectedRoleHint": "Adminは常にすべての権限を持ち、編集できません。",
       "backToList": "ロール一覧に戻る",
       "fieldName": "名前",
       "save": "保存",
@@ -3793,7 +3793,7 @@
         "nameTaken": "この名前のロールはすでに存在します。",
         "roleNotFound": "ロールが見つかりません。",
         "permissionNotFound": "選択した権限の一部がすでに存在しません。",
-        "protectedRole": "Super Adminロールは編集も削除もできません。常にすべての権限を持ちます。",
+        "protectedRole": "Adminロールは編集も削除もできません。常にすべての権限を持ちます。",
         "userNotFound": "ユーザーが見つかりません。",
         "selfDemote": "自分自身の管理者権限を削除することはできません。"
       },

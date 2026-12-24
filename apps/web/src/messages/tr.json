@@ -3678,7 +3678,7 @@
     },
     "roles": {
       "title": "Roller ve izinler",
-      "subtitle": "Genel roller ve verdikleri yetkiler. Yalnızca süper yönetici.",
+      "subtitle": "Genel roller ve verdikleri yetkiler. Yalnızca yönetici.",
       "searchPlaceholder": "Bir rol ara…",
       "noResults": "Rol bulunamadı.",
       "columnName": "Rol",
@@ -3689,7 +3689,7 @@
       "permissionsCount": "{count, plural, other {# izin}}",
       "allPermissions": "Tüm izinler",
       "protectedBadge": "Korumalı",
-      "protectedRoleHint": "Süper Yönetici her zaman tüm izinlere sahiptir, bu düzenlenemez.",
+      "protectedRoleHint": "Yönetici her zaman tüm izinlere sahiptir, bu düzenlenemez.",
       "backToList": "Rollere dön",
       "fieldName": "Ad",
       "save": "Kaydet",
@@ -3793,7 +3793,7 @@
         "nameTaken": "Bu isimde bir rol zaten mevcut.",
         "roleNotFound": "Rol bulunamadı.",
         "permissionNotFound": "Seçilen izinlerden biri artık mevcut değil.",
-        "protectedRole": "Süper Yönetici rolü düzenlenemez veya silinemez, her zaman tüm izinlere sahiptir.",
+        "protectedRole": "Yönetici rolü düzenlenemez veya silinemez, her zaman tüm izinlere sahiptir.",
         "userNotFound": "Kullanıcı bulunamadı.",
         "selfDemote": "Kendi yönetici erişiminizi kaldıramazsınız."
       },
