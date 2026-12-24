@@ -694,15 +694,11 @@ export type SetMemberRoleLinkResult = { ok: true } | { ok: false; error: string 
 
 /**
  * `target`: "none" removes the link (member role stays purely visual),
- * "owner" links to the immutable owner sentinel, a number links to one of
- * this organization's own custom roles — see autoGrantAccessForMemberRole
+ * a number links to one of this organization's own custom roles (never to
+ * owner) — see autoGrantAccessForMemberRole
  * (organization-membership-service.ts) for what a link actually does.
  */
-export async function setOrganizationMemberRoleLink(
-  organizationId: number,
-  memberRole: string,
-  target: "none" | "owner" | number,
-): Promise<SetMemberRoleLinkResult> {
+export async function setOrganizationMemberRoleLink(organizationId: number, memberRole: string, target: "none" | number): Promise<SetMemberRoleLinkResult> {
   const { userId: actorUserId } = await requireDashboardOrgOwnerActor(organizationId);
 
   if (!(ORGANIZATION_MEMBER_ROLES as readonly string[]).includes(memberRole)) return { ok: false, error: "invalidRole" };
@@ -730,16 +726,13 @@ export async function setOrganizationMemberRoleLink(
     return { ok: true };
   }
 
-  let permissionRoleId: number | null = null;
-  if (target !== "owner") {
-    const [role] = await db
-      .select({ id: organizationRoles.id })
-      .from(organizationRoles)
-      .where(and(eq(organizationRoles.id, target), eq(organizationRoles.organizationId, organizationId)))
-      .limit(1);
-    if (!role) return { ok: false, error: "invalidRole" };
-    permissionRoleId = role.id;
-  }
+  const [role] = await db
+    .select({ id: organizationRoles.id })
+    .from(organizationRoles)
+    .where(and(eq(organizationRoles.id, target), eq(organizationRoles.organizationId, organizationId)))
+    .limit(1);
+  if (!role) return { ok: false, error: "invalidRole" };
+  const permissionRoleId = role.id;
 
   await db.transaction(async (tx) => {
     await tx

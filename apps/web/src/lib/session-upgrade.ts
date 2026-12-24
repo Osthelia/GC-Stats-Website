@@ -73,7 +73,9 @@ export async function upgradeOldSession(request: NextRequest): Promise<SessionUp
   if (!cookie || !secret) return null;
 
   const clear = (response: NextResponse) => {
-    for (const part of cookie.parts) response.cookies.delete(part);
+    // Browsers ignore a `__Secure-` cookie set without `Secure`, its removal included.
+    const secure = cookie.name.startsWith("__Secure-");
+    for (const part of cookie.parts) response.cookies.set(part, "", { expires: new Date(0), path: "/", httpOnly: true, sameSite: "lax", secure });
     return response;
   };
   const userId = await oldCookieUser(cookie, secret);

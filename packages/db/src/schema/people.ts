@@ -162,7 +162,7 @@ export const organizationMemberRoleLinks = pgTable(
       .notNull()
       .references(() => organizations.id, { onDelete: "cascade" }),
     memberRole: text("member_role").notNull(), // one of ORGANIZATION_MEMBER_ROLES
-    // NULL = the immutable 'owner' sentinel, same convention as organization_access.role_id.
+    // NULL = an old link to 'owner', which grants nothing.
     permissionRoleId: bigint("permission_role_id", { mode: "number" }).references(() => organizationRoles.id),
   },
   (t) => [unique("organization_member_role_links_org_role_unique").on(t.organizationId, t.memberRole)],

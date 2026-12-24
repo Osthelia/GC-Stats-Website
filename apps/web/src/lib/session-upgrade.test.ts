@@ -41,7 +41,8 @@ async function outcome(req: NextRequest) {
   return { redirect: upgrade.redirect, setCookie: response.headers.getSetCookie() };
 }
 
-const cleared = (setCookie: string[], name: string) => setCookie.some((line) => line.startsWith(`${name}=;`) && /Expires=Thu, 01 Jan 1970/i.test(line));
+const cleared = (setCookie: string[], name: string) =>
+  setCookie.some((line) => line.startsWith(`${name}=;`) && /Expires=Thu, 01 Jan 1970/i.test(line) && /; Secure/i.test(line) === name.startsWith("__Secure-"));
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -63,6 +64,13 @@ describe("upgradeOldSession", () => {
     expect(set).toMatch(/SameSite=lax/i);
     expect(set).toMatch(/Path=\//);
     expect(cleared(result!.setCookie, OLD)).toBe(true);
+  });
+
+  it("clears a cookie set over http without Secure, which http would refuse", async () => {
+    const name = "authjs.session-token";
+    const result = await outcome(request({ [name]: await oldCookie({}, { salt: name }) }));
+
+    expect(cleared(result!.setCookie, name)).toBe(true);
   });
 
   it("reads a cookie Auth.js split into chunks", async () => {
