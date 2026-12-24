@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const ofUser = vi.hoisted(() => vi.fn());
 const byIds = vi.hoisted(() => vi.fn());
-vi.mock("@gc-stats/db/client", async () => ({ adminDb: (await import("./fake-db.test-helper")).fake.db }));
+// Every user lookup finds nobody.
+vi.mock("@gc-stats/db/client", () => ({ adminDb: { select: () => ({ from: () => ({ where: () => ({ limit: async () => [] }) }) }) } }));
 vi.mock("@/lib/osthelia", () => ({ ostheliaServer: { groups: { ofUser }, profiles: { byIds } } }));
 vi.mock("@/lib/account-activity-log", () => ({ logAccountActivity: vi.fn() }));
 vi.mock("@/lib/osthelia-user-mirror", () => ({ mirrorOstheliaUser: vi.fn() }));
