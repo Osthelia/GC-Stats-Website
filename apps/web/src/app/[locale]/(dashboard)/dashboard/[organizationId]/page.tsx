@@ -17,7 +17,8 @@ import { getOrganizationAccessCount } from "@/lib/organization-access-data";
 import { getEntityLogos, themedLogoUrls } from "@/lib/admin-logos";
 import { parseEntityId } from "@/lib/entity-id";
 import type { AppLocale } from "@/i18n/routing";
-import { Card, CardContent } from "@/components/ui/card";
+import { CardIcon, StatCard } from "@osthelia/dashboard-ui/components/card";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; organizationId: string }> }): Promise<Metadata> {
@@ -53,61 +54,36 @@ export default async function DashboardOrganizationPage({ params }: { params: Pr
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center gap-3">
-        <OrgLogoTile name={organization.name} logoUrl={logoUrls.light} darkLogoUrl={logoUrls.dark} className="size-11 rounded-xl text-lg" />
-        <div>
-          <h1 className="text-2xl font-semibold">{organization.name}</h1>
-          <p className="text-sm text-muted-foreground">{t("title")}</p>
-        </div>
-      </div>
+      <PageHeader
+        variant="plain"
+        media={<OrgLogoTile name={organization.name} logoUrl={logoUrls.light} darkLogoUrl={logoUrls.dark} className="size-12 rounded-xl text-lg" />}
+        title={organization.name}
+        subtitle={t("title")}
+      />
 
       {membership.isGlobalAdminOverride && (
-        <div className="flex items-center gap-2.5 rounded-lg border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-400">
+        <div className="flex items-center gap-2.5 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-400">
           <ShieldAlert className="size-4 shrink-0" />
           <span>{t("adminOverrideNotice")}</span>
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Card className="border-primary/20">
-          <CardContent className="flex items-center gap-3 py-4">
-            <Users className="size-8 shrink-0 text-primary" />
-            <div>
-              <p className="text-2xl font-bold">{accessCount}</p>
-              <p className="text-xs text-muted-foreground">{t("statMembers")}</p>
-            </div>
-          </CardContent>
-        </Card>
-        <Card className="border-amber-400/30">
-          <CardContent className="flex items-center gap-3 py-4">
-            <ShieldCheck className="size-8 shrink-0 text-amber-500" />
-            <div>
-              <p className="text-2xl font-bold">{roleLabel}</p>
-              <p className="text-xs text-muted-foreground">{t("statRole")}</p>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="flex items-center gap-3 py-4">
-            <KeyRound className="size-8 shrink-0 text-muted-foreground" />
-            <div>
-              <p className="text-2xl font-bold">{membership.permissions.size}</p>
-              <p className="text-xs text-muted-foreground">{t("statPermissions")}</p>
-            </div>
-          </CardContent>
-        </Card>
+        <StatCard label={t("statMembers")} value={accessCount} icon={Users} tone="primary" />
+        <StatCard label={t("statRole")} value={roleLabel} icon={ShieldCheck} tone="warning" />
+        <StatCard label={t("statPermissions")} value={membership.permissions.size} icon={KeyRound} tone="info" />
       </div>
 
       <div className="flex flex-col gap-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{t("quickLinksTitle")}</h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("quickLinksTitle")}</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {quickLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="flex items-center gap-3 rounded-lg border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card p-4 text-card-foreground shadow-soft transition-all outline-none hover:-translate-y-0.5 hover:shadow-soft-lg focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-0 active:scale-[0.99]"
             >
-              <link.icon className="size-5 text-primary" />
+              <CardIcon icon={link.icon} tone="primary" />
               <span className="text-sm font-medium">{t(link.labelKey)}</span>
             </Link>
           ))}

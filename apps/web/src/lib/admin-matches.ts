@@ -19,6 +19,7 @@ import { gameTables, leagueTablesOf, valorantTables, valorantTablesOf } from "@g
 import type { GameSlug } from "@gc-stats/db/game";
 import { blueEntrantOf, type LeagueSide } from "@gc-stats/lol-stats-engine";
 import { buildFromStored, type LeagueLineupStats, type LineupBuild } from "@/lib/league-lineup-rules";
+import { ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 
 export type AdminMatchListRow = {
   id: number;
@@ -228,7 +229,6 @@ export const getAdminMap = cache(async (mapId: number): Promise<AdminMapRow | nu
 
 export type AdminRosterMember = { id: number; handle: string; isStarter: boolean };
 
-const ROSTER_PLAYER_ROLES = ["player", "player-igl", "sub", "stand_in"];
 const ROSTER_BENCH_ROLES = ["sub", "stand_in"];
 
 /** Players of this tournament entry: the locked `entrant_members`, else the team roster at the match date (tournament dates when unscheduled). Player pool for the manual scoreboard form. */
@@ -238,7 +238,7 @@ export async function getEntrantRoster(game: GameSlug, entrantId: number, played
     .select({ id: people.id, handle: people.handle, role: entrantMembers.role, isStarter: entrantMembers.isStarter })
     .from(entrantMembers)
     .innerJoin(people, eq(people.id, entrantMembers.personId))
-    .where(and(eq(entrantMembers.entrantId, entrantId), inArray(entrantMembers.role, ROSTER_PLAYER_ROLES)))
+    .where(and(eq(entrantMembers.entrantId, entrantId), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES)))
     .orderBy(asc(people.handle));
 
   const rows =
@@ -254,7 +254,7 @@ export async function getEntrantRoster(game: GameSlug, entrantId: number, played
             .where(
               and(
                 eq(entrants.id, entrantId),
-                inArray(rosterMemberships.role, ROSTER_PLAYER_ROLES),
+                inArray(rosterMemberships.role, ENTRANT_PLAYER_ROLES),
                 playedAt
                   ? sql`${rosterMemberships.period} @> ${playedAt}::timestamptz::date`
                   : sql`${rosterMemberships.period} && daterange(${tournaments.startDate}::date, ${tournaments.endDate}::date, '[]')`,

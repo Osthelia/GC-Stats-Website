@@ -14,7 +14,7 @@
  */
 
 import { useTranslations } from "next-intl";
-import { gameHasVeto, isGameSlug, type GameSlug } from "@gc-stats/db/game";
+import { isGameSlug, type GameSlug } from "@gc-stats/db/game";
 import { GameSwitchTabs } from "@/components/game-switch-tabs";
 import { usePathname } from "@/i18n/navigation";
 
@@ -34,7 +34,7 @@ function scopeOf(pathname: string): Scope | null {
   return {
     current,
     hrefFor: (game) => {
-      const keepSection = section && (section !== "veto" || gameHasVeto(game));
+      const keepSection = section;
       return `/${[...prefix, game, ...(keepSection ? [section] : [])].join("/")}`;
     },
   };

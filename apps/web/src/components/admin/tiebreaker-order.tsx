@@ -10,7 +10,7 @@
 
 import { useTranslations } from "next-intl";
 import { ArrowDownIcon, ArrowUpIcon, PlusIcon, XIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import { useGame } from "@/lib/use-game";
 import { gameHasMaps } from "@gc-stats/db/game";
 

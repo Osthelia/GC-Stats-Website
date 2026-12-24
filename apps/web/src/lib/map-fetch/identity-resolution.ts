@@ -10,12 +10,13 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 // adminDb: these reads must see writes made moments earlier.
 import { adminDb as db } from "@gc-stats/db/client";
 import { gameTables, valPersonEsportsAccounts } from "@gc-stats/db";
 import { resolveAgentName, type RiotContent } from "@/lib/riot-content-client";
 import type { GameSlug } from "@gc-stats/db/game";
+import { ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 
 /** Which Riot client served the game, each one has its own PUUIDs. */
 export type RiotIdClient = "live" | "esports";
@@ -118,6 +119,9 @@ export async function persistPuuidMapping(game: GameSlug, mapping: Map<string, n
 
 export async function getEntrantPersonIds(game: GameSlug, entrantId: number): Promise<Set<number>> {
   const { entrantMembers } = gameTables(game);
-  const rows = await db.select({ personId: entrantMembers.personId }).from(entrantMembers).where(eq(entrantMembers.entrantId, entrantId));
+  const rows = await db
+    .select({ personId: entrantMembers.personId })
+    .from(entrantMembers)
+    .where(and(eq(entrantMembers.entrantId, entrantId), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES)));
   return new Set(rows.map((r) => r.personId));
 }

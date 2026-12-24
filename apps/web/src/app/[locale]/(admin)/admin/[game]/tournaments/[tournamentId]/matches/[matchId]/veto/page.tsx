@@ -11,12 +11,12 @@ import { gameHasMaps } from "@gc-stats/db/game";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { getAdminMatch, listMatchVetos } from "@/lib/admin-matches";
 import { listTournamentEntrants } from "@/lib/admin-tournament-detail";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
-import { MatchVsBanner } from "@/components/admin/match-vs-banner";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { MatchVetoPanel } from "@/components/admin/match-veto-panel";
 import { gameFromParams } from "@/lib/game";
 
@@ -52,11 +52,14 @@ export default async function AdminMatchVetoPage({ params }: { params: Promise<{
 
   return (
     <div className="flex flex-col gap-6">
-      <Link href={`/admin/tournaments/${tournId}/matches/${id}`} className="text-sm text-muted-foreground hover:text-foreground">
-        {t("backToMatch", { entrantA: entrantAName, entrantB: entrantBName })}
-      </Link>
-
-      <MatchVsBanner entrantAName={entrantAName} entrantBName={entrantBName} />
+      <PageHeader
+        variant="plain"
+        back={
+          <AdminBackLink href={`/admin/tournaments/${tournId}/matches/${id}`} label={t("backToMatch", { entrantA: entrantAName, entrantB: entrantBName })} />
+        }
+        title={t("veto.heading")}
+        subtitle={`${entrantAName} ${t("vsLabel")} ${entrantBName}`}
+      />
 
       <MatchVetoPanel match={match} entrants={entrants} initialVetos={vetos} canManage={canManage} />
     </div>

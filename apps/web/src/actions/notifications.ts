@@ -11,13 +11,13 @@
 
 "use server";
 
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { markAllRead, markRead } from "@/lib/notify";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
 async function requireUserId(): Promise<string> {
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) throw new Error("Not authenticated");
   return userId;

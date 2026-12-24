@@ -106,14 +106,8 @@ export async function MatchMedia({
             {povs.map((p) => (
               <a key={p.id} href={p.url} target="_blank" rel="noreferrer noopener" className={linkClassName}>
                 <TwitchIcon className="h-3.5 w-3.5 flex-none text-neutral-400" />
-                {p.handle && p.title ? (
-                  <>
-                    <span className="font-black text-white">{p.handle}</span>
-                    <span className="text-neutral-400">{p.title}</span>
-                  </>
-                ) : (
-                  (p.title ?? (p.handle ? t("povOf", { name: p.handle }) : p.twitchLogin))
-                )}
+                {/* Player nickname, channel name as a fallback. The stream title is not shown. */}
+                <span className="font-black text-white">{p.handle ?? p.twitchLogin}</span>
               </a>
             ))}
           </div>

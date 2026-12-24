@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - point-types-panel
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -12,29 +12,33 @@ import { useMemo, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminSortableTh } from "@/components/admin/admin-sortable-th";
-import { AdminPagination } from "@/components/admin/admin-pagination";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@osthelia/dashboard-ui/components/alert-dialog";
 import { PointTypeDialog } from "@/components/admin/point-type-dialog";
+import { AdminEntityLogo } from "@/components/admin/admin-entity-logo";
 import { PointAdjustmentsDialog } from "@/components/admin/point-adjustments-dialog";
 import { deletePointType } from "@/actions/admin-point-types";
-import { cn } from "@/lib/utils";
-import type { AdminPointTypeRow, SortDirection } from "@/lib/admin-point-types";
+import type { AdminPointTypeRow } from "@/lib/admin-point-types";
 import type { AdminLogoEntry } from "@/lib/admin-logos";
-import { AdminEntityLogo } from "@/components/admin/admin-entity-logo";
 import { useGame } from "@/lib/use-game";
 
 type PointTypeValidity = "active" | "upcoming" | "expired";
 
-const VALIDITY_STYLES: Record<PointTypeValidity, string> = {
-  active: "bg-emerald-400/10 text-emerald-300 border-emerald-400/20",
-  upcoming: "bg-sky-400/10 text-sky-300 border-sky-400/20",
-  expired: "bg-muted text-muted-foreground border-border",
-};
+const VALIDITY_VARIANTS: Record<PointTypeValidity, "success" | "info" | "secondary"> = { active: "success", upcoming: "info", expired: "secondary" };
 
-// Derived from start/end date, not stored — a point type has no status column of its own.
+// Derived from start/end date, not stored: a point type has no status column of its own.
 function pointTypeValidity(pointType: AdminPointTypeRow): PointTypeValidity {
   const today = new Date().toISOString().slice(0, 10);
   if (today < pointType.startDate.slice(0, 10)) return "upcoming";
@@ -47,16 +51,12 @@ export function PointTypesPanel({
   logos,
   logoUrls,
   canManage,
-  sortable,
-  pagination,
 }: {
   pointTypes: AdminPointTypeRow[];
   logos: Record<number, AdminLogoEntry[]>;
   /** Current thumbnail of each point type, resolved on the server. */
   logoUrls: Record<number, string | null>;
   canManage: boolean;
-  sortable: { pathname: string; sort: string; direction: SortDirection; query: Record<string, string> };
-  pagination: { page: number; totalPages: number; total: number };
 }) {
   const game = useGame();
   const t = useTranslations("admin.pointTypes");
@@ -65,18 +65,20 @@ export function PointTypesPanel({
   const validityLabels: Record<PointTypeValidity, string> = { active: t("statusActive"), upcoming: t("statusUpcoming"), expired: t("statusExpired") };
   const [editing, setEditing] = useState<AdminPointTypeRow | null>(null);
   const [creating, setCreating] = useState(false);
+  const [deleting, setDeleting] = useState<AdminPointTypeRow | null>(null);
   const [adjusting, setAdjusting] = useState<AdminPointTypeRow | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  // Calendar dates (no time component, no timezone) — mirrors finance-ledger.tsx,
-  // which deliberately skips <FormattedDate> (timezone-aware) for the same reason.
+  // Calendar dates (no time, no timezone), so no timezone aware <FormattedDate>.
   const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }), [locale]);
   const formatDate = (value: string) => dateFormat.format(new Date(`${value.slice(0, 10)}T00:00:00`));
 
-  function handleDelete(pointType: AdminPointTypeRow) {
-    if (!window.confirm(t("deleteConfirm", { name: pointType.name }))) return;
+  function handleDelete() {
+    if (!deleting) return;
+    const target = deleting;
     startTransition(async () => {
-      const result = await deletePointType(game, pointType.id);
+      const result = await deletePointType(game, target.id);
+      setDeleting(null);
       if (!result.ok) {
         toast.error(t("error.notFound"));
         return;
@@ -86,108 +88,109 @@ export function PointTypesPanel({
     });
   }
 
+  const columns = useMemo<ColumnDef<AdminPointTypeRow>[]>(
+    () => [
+      {
+        accessorKey: "name",
+        header: ({ column }) => <SortHeader column={column}>{t("columnName")}</SortHeader>,
+        cell: ({ row }) => (
+          <span className="flex items-center gap-2 font-medium">
+            <AdminEntityLogo src={logoUrls[row.original.id] ?? null} alt={row.original.name} sizeClassName="size-7" />
+            {row.original.name}
+          </span>
+        ),
+      },
+      {
+        accessorKey: "startDate",
+        header: ({ column }) => <SortHeader column={column}>{t("columnStartDate")}</SortHeader>,
+        cell: ({ row }) => formatDate(row.original.startDate),
+      },
+      {
+        accessorKey: "endDate",
+        header: ({ column }) => <SortHeader column={column}>{t("columnEndDate")}</SortHeader>,
+        cell: ({ row }) => formatDate(row.original.endDate),
+      },
+      {
+        id: "status",
+        header: t("columnStatus"),
+        enableSorting: false,
+        cell: ({ row }) => {
+          const validity = pointTypeValidity(row.original);
+          return <Badge variant={VALIDITY_VARIANTS[validity]}>{validityLabels[validity]}</Badge>;
+        },
+      },
+      {
+        id: "actions",
+        header: "",
+        enableSorting: false,
+        cell: ({ row }) => (
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" size="sm" onClick={() => setAdjusting(row.original)}>
+              {t("adjustmentsButton")}
+            </Button>
+            {canManage && (
+              <>
+                <Button variant="outline" size="sm" onClick={() => setEditing(row.original)}>
+                  {t("editButton")}
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => setDeleting(row.original)} className="text-destructive hover:text-destructive">
+                  {t("deleteButton")}
+                </Button>
+              </>
+            )}
+          </div>
+        ),
+      },
+    ],
+    // formatDate and validityLabels only change with the locale.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [canManage, locale, logoUrls, t],
+  );
+
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">{t("heading")}</h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-sm font-semibold">{t("heading")}</h2>
         {canManage && <Button onClick={() => setCreating(true)}>{t("createButton")}</Button>}
       </div>
 
-      <div className="overflow-x-auto rounded-md border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <AdminSortableTh
-                pathname={sortable.pathname}
-                col="name"
-                label={t("columnName")}
-                currentSort={sortable.sort}
-                currentDirection={sortable.direction}
-                query={sortable.query}
-              />
-              <AdminSortableTh
-                pathname={sortable.pathname}
-                col="startDate"
-                label={t("columnStartDate")}
-                currentSort={sortable.sort}
-                currentDirection={sortable.direction}
-                query={sortable.query}
-              />
-              <AdminSortableTh
-                pathname={sortable.pathname}
-                col="endDate"
-                label={t("columnEndDate")}
-                currentSort={sortable.sort}
-                currentDirection={sortable.direction}
-                query={sortable.query}
-              />
-              <TableHead>{t("columnStatus")}</TableHead>
-              <TableHead className="text-right" />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {pointTypes.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={5} className="py-8 text-center text-sm text-muted-foreground">
-                  {t("empty")}
-                </TableCell>
-              </TableRow>
-            )}
-            {pointTypes.map((pointType) => {
-              const validity = pointTypeValidity(pointType);
-              return (
-                <TableRow key={pointType.id}>
-                  <TableCell className="font-medium">
-                    <div className="flex items-center gap-2">
-                      <AdminEntityLogo src={logoUrls[pointType.id] ?? null} alt={pointType.name} sizeClassName="size-7" />
-                      {pointType.name}
-                    </div>
-                  </TableCell>
-                  <TableCell>{formatDate(pointType.startDate)}</TableCell>
-                  <TableCell>{formatDate(pointType.endDate)}</TableCell>
-                  <TableCell>
-                    <Badge variant="outline" className={cn(VALIDITY_STYLES[validity])}>
-                      {validityLabels[validity]}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-2">
-                      <Button variant="outline" size="sm" onClick={() => setAdjusting(pointType)}>
-                        {t("adjustmentsButton")}
-                      </Button>
-                      {canManage && (
-                        <>
-                          <Button variant="outline" size="sm" onClick={() => setEditing(pointType)}>
-                            {t("editButton")}
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            disabled={isPending}
-                            onClick={() => handleDelete(pointType)}
-                            className="text-destructive hover:text-destructive"
-                          >
-                            {t("deleteButton")}
-                          </Button>
-                        </>
-                      )}
-                    </div>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      </div>
-
-      <AdminPagination
-        pathname={sortable.pathname}
-        page={pagination.page}
-        totalPages={pagination.totalPages}
-        total={pagination.total}
-        query={sortable.query}
-        label={`${pagination.total}`}
+      <DataTable
+        columns={columns}
+        data={pointTypes}
+        getRowId={(row) => String(row.id)}
+        empty={t("empty")}
+        initialSorting={[{ id: "name", desc: false }]}
+        toolbar={(table) => (
+          <Input
+            value={(table.getState().globalFilter as string) ?? ""}
+            onChange={(e) => table.setGlobalFilter(e.target.value)}
+            placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
+            className="max-w-64"
+          />
+        )}
       />
+
+      <AlertDialog open={deleting !== null} onOpenChange={(open) => !open && !isPending && setDeleting(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("deleteButton")}</AlertDialogTitle>
+            <AlertDialogDescription>{deleting ? t("deleteConfirm", { name: deleting.name }) : ""}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isPending}>{t("cancel")}</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={isPending}
+              onClick={(e) => {
+                e.preventDefault();
+                handleDelete();
+              }}
+            >
+              {t("deleteButton")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <PointTypeDialog
         pointType={editing}

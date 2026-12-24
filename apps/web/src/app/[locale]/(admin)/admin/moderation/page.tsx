@@ -10,9 +10,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Clock, ShieldOff, ShieldCheck } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
-import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
-import { AdminPagination } from "@/components/admin/admin-pagination";
-import { AdminStatCard } from "@/components/admin/admin-stat-card";
+import { StatCard } from "@osthelia/dashboard-ui/components/card";
 import { ModerationSuspectsPanel } from "@/components/admin/moderation-suspects-panel";
 import {
   listAdminModerationSuspects,
@@ -59,48 +57,38 @@ export default async function AdminModerationPage({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <AdminStatCard label={t("statPending")} value={counts.pending} icon={Clock} color="amber" />
-        <AdminStatCard label={t("statActioned")} value={counts.actioned} icon={ShieldOff} color="destructive" />
-        <AdminStatCard label={t("statDismissed")} value={counts.dismissed} icon={ShieldCheck} color="muted" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard label={t("statPending")} value={counts.pending} icon={Clock} tone="warning" />
+        <StatCard label={t("statActioned")} value={counts.actioned} icon={ShieldOff} tone="destructive" />
+        <StatCard label={t("statDismissed")} value={counts.dismissed} icon={ShieldCheck} tone="info" />
       </div>
-
-      <AdminSearchSortBar
-        searchPlaceholder={t("searchPlaceholder")}
-        searchSubmitLabel={t("searchSubmit")}
-        searchValue={q}
-        sort={sort}
-        direction={direction}
-        activeWithinValue=""
-        activeWithinLabel=""
-        activeWithinOptions={[]}
-        statusValue={status}
-        statusLabel={t("statusLabel")}
-        statusOptions={[
-          { value: "", label: t("statusAny") },
-          { value: "pending", label: t("status.pending") },
-          { value: "actioned", label: t("status.actioned") },
-          { value: "dismissed", label: t("status.dismissed") },
-        ]}
-      />
 
       <ModerationSuspectsPanel
         rows={rows}
         canManage={canManage}
-        sortable={{ pathname: "/admin/moderation", sort, direction, query: { q, status, sort, direction } }}
-      />
-
-      <AdminPagination
-        pathname="/admin/moderation"
-        page={page}
-        totalPages={totalPages}
-        total={total}
-        query={{ q, status, sort, direction }}
-        label={`${total}`}
+        sortable={{ pathname: "/admin/moderation", sort, direction, query: { q, status } }}
+        pagination={{ page, totalPages, total }}
+        search={{
+          placeholder: t("searchPlaceholder"),
+          value: q,
+          filters: [
+            {
+              key: "status",
+              value: status,
+              label: t("statusLabel"),
+              options: [
+                { value: "", label: t("statusAny") },
+                { value: "pending", label: t("status.pending") },
+                { value: "actioned", label: t("status.actioned") },
+                { value: "dismissed", label: t("status.dismissed") },
+              ],
+            },
+          ],
+        }}
       />
     </div>
   );

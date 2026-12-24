@@ -2,9 +2,9 @@
  * GC-Stats - opendata handler
  *
  * Single entry point of every OpenData API call. Order matters, cheapest
- * checks first: kill switch, params, shed under critical load when the answer
- * is not cached, account, rate limit (on the OpenData pool), cache,
- * concurrency gate, query. Every call is logged for /admin/settings/opendata.
+ * checks first: kill switch, params, account, rate limit (on the OpenData
+ * pool), cache (stale answers accepted under load), concurrency gate, query
+ * (slower and lighter under load). Every call is logged for /admin/opendata.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -12,7 +12,7 @@
  */
 
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { getSession, hasSessionCookie } from "@/lib/session";
 import { getClientIp } from "@/lib/client-ip";
 import { openDataDb } from "@gc-stats/db/client";
 import { INTEGER_FILTER_PATTERN } from "@/lib/column-filter";
@@ -24,7 +24,6 @@ import { acquireSlot, currentPressure } from "./pressure";
 import { hashClient, recordOpenDataRequest, type OpenDataOutcome } from "./metrics";
 import { queryOpenDataCounts, queryOpenDataExport, queryOpenDataPage, type OpenDataPageQuery } from "./datasets";
 import {
-  OPENDATA_DATASET_META,
   OPENDATA_DEFAULT_PAGE_SIZE,
   OPENDATA_FILTER_PREFIX,
   OPENDATA_LIST_VALUES,
@@ -32,7 +31,9 @@ import {
   OPENDATA_MAX_QUERY_LENGTH,
   OPENDATA_PAGE_SIZES,
   isIntegerColumnType,
+  openDataDatasets,
   openDataExportFileName,
+  openDataMeta,
   isOpenDataDataset,
   type OpenDataDataset,
   type OpenDataErrorCode,
@@ -41,6 +42,7 @@ import {
   type OpenDataRequestKind,
   type OpenDataRow,
 } from "./datasets-meta";
+import type { GameSlug } from "@gc-stats/db/game";
 
 const BROWSE_TTL_MS = 60_000;
 const EXPORT_TTL_MS = 10 * 60_000;
@@ -48,40 +50,55 @@ const COUNTS_TTL_MS = 10 * 60_000;
 const SHED_RETRY_AFTER_S = 30;
 const MAX_PAGE = 100_000;
 
-type BrowseValue = { rows: OpenDataRow[]; total: number };
+type OpenDataCounts = Partial<Record<OpenDataDataset, number>>;
+type BrowseValue = { rows: OpenDataRow[]; total: number; generatedAt: string };
 
 declare global {
-  var __gcsOpenDataCaches:
-    { browse: OpenDataCache<BrowseValue>; export: OpenDataCache<string>; counts: OpenDataCache<Record<OpenDataDataset, number>> } | undefined;
+  var __gcsOpenDataCaches: { browse: OpenDataCache<BrowseValue>; export: OpenDataCache<string>; counts: OpenDataCache<OpenDataCounts> } | undefined;
 }
 
 function caches() {
   globalThis.__gcsOpenDataCaches ??= {
     browse: new OpenDataCache<BrowseValue>(500, 64 * 1024 * 1024, (v) => JSON.stringify(v.rows).length),
     export: new OpenDataCache<string>(32, 256 * 1024 * 1024, (v) => v.length),
-    counts: new OpenDataCache<Record<OpenDataDataset, number>>(1, 1024, () => 1),
+    counts: new OpenDataCache<OpenDataCounts>(8, 1024, () => 1),
   };
   return globalThis.__gcsOpenDataCaches;
 }
 
 class OpenDataShedError extends Error {}
 
-/** Runs a query inside a gate slot, throws OpenDataShedError when the site needs the capacity. */
-async function gated<T>(run: () => Promise<T>, onQueue: (ms: number) => void): Promise<T> {
-  const slot = await acquireSlot();
+/**
+ * Runs a query inside a gate slot, telling it to be light when the site is loaded. Throws OpenDataShedError when the
+ * queue is full.
+ */
+async function gated<T>(run: (light: boolean) => Promise<T>, onQueue: (ms: number) => void, followUp = false): Promise<T> {
+  const slot = await acquireSlot(!followUp);
   if (!slot) throw new OpenDataShedError();
   onQueue(slot.queueMs);
   try {
-    return await run();
+    return await run(slot.level !== "normal");
   } finally {
     slot.release();
   }
 }
 
+/** Under load an answer a few minutes old is better than a query. */
+const staleOk = () => currentPressure() !== "normal";
+
 /** Dataset counts for the portal home page, cached and gated like the API. `null` while shed. */
-export async function getOpenDataCounts(): Promise<Record<OpenDataDataset, number> | null> {
+export async function getOpenDataCounts(game: GameSlug): Promise<OpenDataCounts | null> {
   try {
-    const { value } = await caches().counts.getOrLoad("counts", COUNTS_TTL_MS, () => gated(queryOpenDataCounts, () => {}));
+    const { value } = await caches().counts.getOrLoad(
+      `counts:${game}`,
+      COUNTS_TTL_MS,
+      () =>
+        gated(
+          () => queryOpenDataCounts(game),
+          () => {},
+        ),
+      staleOk(),
+    );
     return value;
   } catch (error) {
     if (error instanceof OpenDataShedError) return null;
@@ -95,8 +112,8 @@ type ParsedBrowse = { ok: true; query: OpenDataPageQuery } | { ok: false; field:
 type ParsedSelection = { ok: true; q: string; filters: OpenDataFilter[] } | { ok: false; field: string; message: string };
 
 /** Search and column filters, shared by the table and the export so a download matches what is shown. */
-function parseSelection(dataset: OpenDataDataset, params: URLSearchParams): ParsedSelection {
-  const meta = OPENDATA_DATASET_META[dataset];
+function parseSelection(game: GameSlug, dataset: OpenDataDataset, params: URLSearchParams): ParsedSelection {
+  const meta = openDataMeta(game, dataset);
 
   const q = (params.get("q") ?? "").trim();
   if (q.length > OPENDATA_MAX_QUERY_LENGTH) return { ok: false, field: "q", message: `q must be at most ${OPENDATA_MAX_QUERY_LENGTH} characters` };
@@ -125,8 +142,8 @@ function selectionKey(q: string, filters: OpenDataFilter[]): [string, string[]] 
   return [q.toLowerCase(), filters.map((f) => `${f.column}=${f.value.toLowerCase()}`).sort()];
 }
 
-export function parseBrowseQuery(dataset: OpenDataDataset, params: URLSearchParams): ParsedBrowse {
-  const meta = OPENDATA_DATASET_META[dataset];
+export function parseBrowseQuery(game: GameSlug, dataset: OpenDataDataset, params: URLSearchParams): ParsedBrowse {
+  const meta = openDataMeta(game, dataset);
 
   const pageRaw = params.get("page") ?? "1";
   const page = Number(pageRaw);
@@ -144,19 +161,15 @@ export function parseBrowseQuery(dataset: OpenDataDataset, params: URLSearchPara
   const direction = params.get("direction") ?? (params.has("sort") ? "asc" : meta.defaultDirection);
   if (direction !== "asc" && direction !== "desc") return { ok: false, field: "direction", message: "direction must be asc or desc" };
 
-  const selection = parseSelection(dataset, params);
+  const selection = parseSelection(game, dataset, params);
   if (!selection.ok) return selection;
   const { q, filters } = selection;
 
-  return { ok: true, query: { dataset, page, perPage, sort, direction, q, filters } };
+  return { ok: true, query: { game, dataset, page, perPage, sort, direction, q, filters } };
 }
 
 function errorResponse(code: OpenDataErrorCode, status: number, extra: Record<string, unknown> = {}, headers: Record<string, string> = {}): NextResponse {
   return NextResponse.json({ error: code, ...extra }, { status, headers: { "Cache-Control": "no-store", ...headers } });
-}
-
-function hasSessionCookie(request: Request): boolean {
-  return (request.headers.get("cookie") ?? "").includes("authjs.session-token");
 }
 
 type HandlerResult = { body: string; rowCount: number; cacheHit: boolean; headers?: Record<string, string> };
@@ -168,6 +181,7 @@ type HandlerResult = { body: string; rowCount: number; cacheHit: boolean; header
  */
 async function withOpenData(
   request: Request,
+  game: GameSlug,
   datasetParam: string,
   kind: OpenDataRequestKind,
   prepare: (
@@ -182,7 +196,8 @@ async function withOpenData(
 
   const log = (dataset: OpenDataDataset, outcome: OpenDataOutcome, statusCode: number, cacheHit = false, rowCount = 0) =>
     recordOpenDataRequest({
-      dataset,
+      // Valorant rows keep the bare dataset name, the history of the log predates the other games.
+      dataset: game === "valorant" ? dataset : `${game}:${dataset}`,
       kind,
       outcome,
       statusCode,
@@ -195,7 +210,7 @@ async function withOpenData(
       pressure,
     });
 
-  if (!isOpenDataDataset(datasetParam)) return errorResponse("not_found", 404, { datasets: Object.keys(OPENDATA_DATASET_META) });
+  if (!isOpenDataDataset(game, datasetParam)) return errorResponse("not_found", 404, { datasets: openDataDatasets(game) });
   const dataset = datasetParam;
 
   const config = await getOpenDataConfig();
@@ -210,15 +225,9 @@ async function withOpenData(
     return prepared.response;
   }
 
-  const cache = kind === "browse" ? caches().browse : caches().export;
-  if (pressure === "critical" && !cache.has(prepared.cacheKey)) {
-    log(dataset, "shed", 503);
-    return errorResponse("busy", 503, {}, { "Retry-After": String(SHED_RETRY_AFTER_S) });
-  }
-
-  // auth() reads the user on the main pool: optional sessions are only resolved under normal load.
-  if (config.requireAccount || (pressure === "normal" && hasSessionCookie(request))) {
-    userId = (await auth())?.user?.id ?? null;
+  // getSession() reads the user on the main pool: optional sessions are only resolved under normal load.
+  if (config.requireAccount || (pressure === "normal" && hasSessionCookie(request.headers.get("cookie")))) {
+    userId = (await getSession())?.user?.id ?? null;
   }
   if (config.requireAccount && !userId) {
     log(dataset, "auth_required", 401);
@@ -234,7 +243,7 @@ async function withOpenData(
   }
 
   try {
-    const result = await prepared.load((ms) => (queueMs = ms));
+    const result = await prepared.load((ms) => (queueMs += ms));
     log(dataset, "ok", 200, result.cacheHit, result.rowCount);
     return new NextResponse(result.body, {
       status: 200,
@@ -258,18 +267,31 @@ async function withOpenData(
   }
 }
 
-export function handleOpenDataBrowse(request: Request, datasetParam: string): Promise<NextResponse> {
-  return withOpenData(request, datasetParam, "browse", (dataset) => {
-    const parsed = parseBrowseQuery(dataset, new URL(request.url).searchParams);
+export function handleOpenDataBrowse(request: Request, game: GameSlug, datasetParam: string): Promise<NextResponse> {
+  return withOpenData(request, game, datasetParam, "browse", (dataset) => {
+    const parsed = parseBrowseQuery(game, dataset, new URL(request.url).searchParams);
     if (!parsed.ok) return { ok: false, response: errorResponse("bad_request", 400, { field: parsed.field, message: parsed.message }) };
     const { query } = parsed;
-    const cacheKey = JSON.stringify([query.dataset, query.sort, query.direction, query.page, query.perPage, ...selectionKey(query.q, query.filters)]);
+    const cacheKey = JSON.stringify([
+      query.game,
+      query.dataset,
+      query.sort,
+      query.direction,
+      query.page,
+      query.perPage,
+      ...selectionKey(query.q, query.filters),
+    ]);
 
     return {
       ok: true,
       cacheKey,
       load: async (onQueue) => {
-        const { value, hit } = await caches().browse.getOrLoad(cacheKey, BROWSE_TTL_MS, () => gated(() => queryOpenDataPage(query), onQueue));
+        const { value, hit } = await caches().browse.getOrLoad(
+          cacheKey,
+          BROWSE_TTL_MS,
+          () => gated(async (light) => ({ ...(await queryOpenDataPage(query, light)), generatedAt: new Date().toISOString() }), onQueue),
+          staleOk(),
+        );
         const response: OpenDataPageResponse = {
           dataset: query.dataset,
           page: query.page,
@@ -280,7 +302,7 @@ export function handleOpenDataBrowse(request: Request, datasetParam: string): Pr
           direction: query.direction,
           q: query.q,
           filters: query.filters,
-          generated_at: new Date().toISOString(),
+          generated_at: value.generatedAt,
           data: value.rows,
         };
         return { body: JSON.stringify(response), rowCount: value.rows.length, cacheHit: hit };
@@ -289,23 +311,24 @@ export function handleOpenDataBrowse(request: Request, datasetParam: string): Pr
   });
 }
 
-export function handleOpenDataExport(request: Request, datasetParam: string): Promise<NextResponse> {
-  return withOpenData(request, datasetParam, "export", (dataset) => {
-    const selection = parseSelection(dataset, new URL(request.url).searchParams);
+export function handleOpenDataExport(request: Request, game: GameSlug, datasetParam: string): Promise<NextResponse> {
+  return withOpenData(request, game, datasetParam, "export", (dataset) => {
+    const selection = parseSelection(game, dataset, new URL(request.url).searchParams);
     if (!selection.ok) return { ok: false, response: errorResponse("bad_request", 400, { field: selection.field, message: selection.message }) };
     const { q, filters } = selection;
     const filtered = q !== "" || filters.length > 0;
-    const cacheKey = JSON.stringify([dataset, ...selectionKey(q, filters)]);
+    const cacheKey = JSON.stringify([game, dataset, ...selectionKey(q, filters)]);
 
     return {
       ok: true,
       cacheKey,
       load: async (onQueue) => {
-        const { value, hit } = await caches().export.getOrLoad(cacheKey, EXPORT_TTL_MS, async () => {
-          const rows = await gated(() => queryOpenDataExport(dataset, q, filters), onQueue);
-          const source = `${process.env.SITE_URL ?? ""}/opendata/${dataset}`;
+        const load = async () => {
+          const rows = await queryOpenDataExport(game, dataset, q, filters, (run, followUp) => gated(run, onQueue, followUp));
+          const source = `${process.env.SITE_URL ?? ""}/${game}/opendata/${dataset}`;
           // count stays ahead of the selection, it is read back from the first bytes below.
           return JSON.stringify({
+            game,
             dataset,
             generated_at: new Date().toISOString(),
             source,
@@ -313,14 +336,15 @@ export function handleOpenDataExport(request: Request, datasetParam: string): Pr
             ...(filtered ? { q, filters } : {}),
             data: rows,
           });
-        });
+        };
+        const { value, hit } = await caches().export.getOrLoad(cacheKey, EXPORT_TTL_MS, load, staleOk());
         const date = new Date().toISOString().slice(0, 10);
         const countMatch = /"count":(\d+)/.exec(value.slice(0, 512));
         return {
           body: value,
           rowCount: countMatch ? Number(countMatch[1]) : 0,
           cacheHit: hit,
-          headers: { "Content-Disposition": `attachment; filename="${openDataExportFileName(dataset, filtered, date)}"` },
+          headers: { "Content-Disposition": `attachment; filename="${openDataExportFileName(game, dataset, filtered, date)}"` },
         };
       },
     };

@@ -60,16 +60,17 @@ import {
   X,
 } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Slider } from "@/components/ui/slider";
-import { Switch } from "@/components/ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { VariablePickerDialog } from "@/components/dashboard/variable-picker-dialog";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@osthelia/dashboard-ui/components/select";
+import { Skeleton } from "@osthelia/dashboard-ui/components/skeleton";
+import { Slider } from "@osthelia/dashboard-ui/components/slider";
+import { Switch } from "@osthelia/dashboard-ui/components/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@osthelia/dashboard-ui/components/tabs";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { AdminField } from "@/components/admin/admin-field";
 import { saveDiscordTemplate, sendDiscordTestAlert } from "@/actions/discord-bot";
 import { assignFolder, buildLayerRows, dropLayerRow, FOLDER_ROW_PREFIX, isLayerLocked } from "@/lib/discord-bot/layer-folders";
 import type { PreviewData } from "@/lib/discord-bot/preview";
@@ -172,7 +173,7 @@ function NumberField({
   onChange: (value: number) => void;
 }) {
   return (
-    <FormField label={label} htmlFor={id}>
+    <AdminField label={label} htmlFor={id}>
       <Input
         id={id}
         type="number"
@@ -185,7 +186,7 @@ function NumberField({
           if (event.target.value !== "" && Number.isFinite(next)) onChange(Math.min(max, Math.max(min, next)));
         }}
       />
-    </FormField>
+    </AdminField>
   );
 }
 
@@ -209,9 +210,9 @@ function SliderField({
   onChange: (value: number) => void;
 }) {
   return (
-    <FormField label={`${label} (${display})`} htmlFor={id}>
-      <Slider id={id} value={value} min={min} max={max} step={step} onValueChange={(v) => onChange(Array.isArray(v) ? (v[0] ?? value) : (v as number))} />
-    </FormField>
+    <AdminField label={`${label} (${display})`} htmlFor={id}>
+      <Slider id={id} aria-label={label} value={[value]} min={min} max={max} step={step} onValueChange={([next]) => onChange(next ?? value)} />
+    </AdminField>
   );
 }
 
@@ -229,8 +230,8 @@ function SimpleSelect<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <FormField label={label} htmlFor={id}>
-      <Select items={items} value={value} onValueChange={(v) => v && onChange(v as T)}>
+    <AdminField label={label} htmlFor={id}>
+      <Select value={value} onValueChange={(v) => v && onChange(v as T)}>
         <SelectTrigger id={id} className="w-full">
           <SelectValue />
         </SelectTrigger>
@@ -242,20 +243,7 @@ function SimpleSelect<T extends string>({
           ))}
         </SelectContent>
       </Select>
-    </FormField>
-  );
-}
-
-function Chip({ active, onClick, children, mono }: { active: boolean; onClick: () => void; children: React.ReactNode; mono?: boolean }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`rounded-md border px-2 py-1 text-xs transition-colors active:scale-95 ${mono ? "font-mono" : "font-medium"} ${active ? "border-primary bg-primary text-primary-foreground" : "bg-muted hover:bg-accent"}`}
-    >
-      {children}
-    </button>
+    </AdminField>
   );
 }
 
@@ -275,8 +263,8 @@ function GroupedSelect<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <FormField label={label} htmlFor={id}>
-      <Select items={labels} value={value} onValueChange={(v) => v && onChange(v as T)}>
+    <AdminField label={label} htmlFor={id}>
+      <Select value={value} onValueChange={(v) => v && onChange(v as T)}>
         <SelectTrigger id={id} className="w-full">
           <SelectValue />
         </SelectTrigger>
@@ -293,7 +281,7 @@ function GroupedSelect<T extends string>({
           ))}
         </SelectContent>
       </Select>
-    </FormField>
+    </AdminField>
   );
 }
 
@@ -436,7 +424,6 @@ export function DiscordTemplateEditor({
   );
   const [issues, setIssues] = useState<string[]>([]);
   const [preset, setPreset] = useState<TemplatePreset | null>(null);
-  const [variableGroup, setVariableGroup] = useState("match");
   const [variablesOpen, setVariablesOpen] = useState(false);
   const [preview, setPreview] = useState<{
     state: "idle" | "loading" | "ready" | "error";
@@ -824,7 +811,6 @@ export function DiscordTemplateEditor({
   const groupLabel = (group: string) => numberedLabel(group) ?? t(`variableGroup.${group}`);
   const conditionValueLabel = (value: string) => t(`conditionValue.${value}`);
 
-  const fontItems = Object.fromEntries(TEMPLATE_FONTS.map((f) => [f.id, f.name]));
   const conditionGroups = TEMPLATE_CONDITION_GROUPS.map((g) => ({
     label: groupLabel(g.group),
     options: g.keys,
@@ -855,7 +841,6 @@ export function DiscordTemplateEditor({
   };
   const categoryOf = (group: string) => (numbered.maps.includes(group) ? "maps" : numbered.vetos.includes(group) ? "vetos" : group);
   const categories = [...new Set(TEMPLATE_VARIABLE_GROUPS.map((g) => categoryOf(g.group)))];
-  const category = categoryOf(variableGroup);
   const categoryLabel = (c: string) => t(`variableGroup.${c}`);
   // Full name of a variable, numbered ones (map3.score, veto2.team) share one label with the number filled in.
   const variableLabel = (key: string) => {
@@ -867,8 +852,15 @@ export function DiscordTemplateEditor({
     return t(`variableName.${key.replace(".", "_")}`);
   };
   const conditionKeyLabels = Object.fromEntries(TEMPLATE_CONDITION_KEYS.map((k) => [k, variableLabel(k)]));
-  // The name of a map is listed once (`map1`), `map1.name` stays valid in saved templates.
-  const pickerKeys = (TEMPLATE_VARIABLE_GROUPS.find((g) => g.group === variableGroup)?.keys ?? []).filter((k) => !/^map\d\.name$/.test(k));
+  const variableCategories = categories.map((c) => ({
+    key: c,
+    label: categoryLabel(c),
+    sections: TEMPLATE_VARIABLE_GROUPS.filter((g) => categoryOf(g.group) === c).map((g) => ({
+      key: g.group,
+      // The name of a map is listed once (`map1`), `map1.name` stays valid in saved templates.
+      options: g.keys.filter((k) => !/^map\d\.name$/.test(k)).map((k) => ({ key: k, label: variableLabel(k) })),
+    })),
+  }));
   const layerName = (layer: TemplateLayer) =>
     layer.type === "text" ? layer.text.trim().slice(0, 28) || t("field.custom") : layer.type === "image" ? sourceLabel(layer.source) : t("shape");
   const LayerIcon = (layer: TemplateLayer) => (layer.type === "text" ? Type : layer.type === "image" ? ImageIcon : Shapes);
@@ -1089,7 +1081,7 @@ export function DiscordTemplateEditor({
             {selectedFolder ? (
               <div className="flex flex-col gap-3 rounded-lg border p-3">
                 <p className="text-sm font-medium">{t("folder")}</p>
-                <FormField
+                <AdminField
                   label={t("folderName")}
                   htmlFor="tpl-folder-name"
                   required
@@ -1101,7 +1093,7 @@ export function DiscordTemplateEditor({
                     maxLength={TEMPLATE_LIMITS.folderName}
                     onChange={(e) => patchFolder(selectedFolder.id, { name: e.target.value }, `folder-name-${selectedFolder.id}`)}
                   />
-                </FormField>
+                </AdminField>
                 <label className="flex items-center gap-2 text-sm">
                   <Switch checked={selectedFolder.locked} onCheckedChange={(locked) => patchFolder(selectedFolder.id, { locked })} />
                   {t("lockFolder")}
@@ -1157,7 +1149,7 @@ export function DiscordTemplateEditor({
                     <TabsContent value="content" className="flex flex-col gap-3 pt-2">
                       {selected.type === "text" && (
                         <>
-                          <FormField label={t("customText")} htmlFor="tpl-text" hint={t.raw("customTextHint") as string}>
+                          <AdminField label={t("customText")} htmlFor="tpl-text" hint={t.raw("customTextHint") as string}>
                             <Textarea
                               ref={textRef}
                               id="tpl-text"
@@ -1166,7 +1158,7 @@ export function DiscordTemplateEditor({
                               maxLength={TEMPLATE_LIMITS.customText}
                               onChange={(e) => patchLayer(selected.id, { text: e.target.value }, `text-${selected.id}`)}
                             />
-                          </FormField>
+                          </AdminField>
                           <Button type="button" variant="outline" size="sm" onClick={() => setVariablesOpen(true)}>
                             <Braces />
                             {t("insertVariable")}
@@ -1184,7 +1176,7 @@ export function DiscordTemplateEditor({
                       )}
                       {selected.type === "image" && (
                         <>
-                          <FormField label={t("sourceLabel")} htmlFor="tpl-source">
+                          <AdminField label={t("sourceLabel")} htmlFor="tpl-source">
                             <Button
                               id="tpl-source"
                               type="button"
@@ -1195,9 +1187,9 @@ export function DiscordTemplateEditor({
                               <span className="truncate">{sourceLabel(selected.source)}</span>
                               <ImageIcon />
                             </Button>
-                          </FormField>
+                          </AdminField>
                           {selected.source === "custom" && (
-                            <FormField
+                            <AdminField
                               label={t("customUrl")}
                               htmlFor="tpl-custom-url"
                               required
@@ -1212,7 +1204,7 @@ export function DiscordTemplateEditor({
                                 placeholder="https://"
                                 onChange={(e) => patchLayer(selected.id, { url: e.target.value.trim() }, `url-${selected.id}`)}
                               />
-                            </FormField>
+                            </AdminField>
                           )}
                           <SimpleSelect
                             id="tpl-fit"
@@ -1349,9 +1341,8 @@ export function DiscordTemplateEditor({
                     <TabsContent value="style" className="flex flex-col gap-3 pt-2">
                       {selected.type === "text" && (
                         <>
-                          <FormField label={t("font")} htmlFor="tpl-font">
+                          <AdminField label={t("font")} htmlFor="tpl-font">
                             <Select
-                              items={fontItems}
                               value={selected.font}
                               onValueChange={(v) => {
                                 if (!v) return;
@@ -1380,7 +1371,7 @@ export function DiscordTemplateEditor({
                                 ))}
                               </SelectContent>
                             </Select>
-                          </FormField>
+                          </AdminField>
                           <div className="grid grid-cols-2 gap-2">
                             <NumberField
                               id="tpl-size"
@@ -1416,13 +1407,13 @@ export function DiscordTemplateEditor({
                               onChange={(lineHeight) => patchLayer(selected.id, { lineHeight }, `line-${selected.id}`)}
                             />
                           </div>
-                          <FormField label={t("color")} htmlFor="tpl-color">
+                          <AdminField label={t("color")} htmlFor="tpl-color">
                             <ColorInput
                               id="tpl-color"
                               value={selected.color}
                               onChange={(color) => patchLayer(selected.id, { color }, `color-${selected.id}`)}
                             />
-                          </FormField>
+                          </AdminField>
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                             <label className="flex items-center gap-2 text-sm">
                               <Switch
@@ -1462,7 +1453,7 @@ export function DiscordTemplateEditor({
                           {selected.shadow && (
                             <div className="grid grid-cols-2 gap-2 rounded-md border p-2">
                               <div className="col-span-2">
-                                <FormField label={t("shadowColor")} htmlFor="tpl-shadow-color">
+                                <AdminField label={t("shadowColor")} htmlFor="tpl-shadow-color">
                                   <ColorInput
                                     id="tpl-shadow-color"
                                     value={selected.shadow.color}
@@ -1477,7 +1468,7 @@ export function DiscordTemplateEditor({
                                       )
                                     }
                                   />
-                                </FormField>
+                                </AdminField>
                               </div>
                               <NumberField
                                 id="tpl-shadow-blur"
@@ -1529,26 +1520,26 @@ export function DiscordTemplateEditor({
                               max={30}
                               onChange={(borderWidth) => patchLayer(selected.id, { borderWidth }, `bw-${selected.id}`)}
                             />
-                            <FormField label={t("borderColor")} htmlFor="tpl-border-color">
+                            <AdminField label={t("borderColor")} htmlFor="tpl-border-color">
                               <ColorInput
                                 id="tpl-border-color"
                                 value={selected.borderColor}
                                 onChange={(borderColor) => patchLayer(selected.id, { borderColor }, `bc-${selected.id}`)}
                               />
-                            </FormField>
+                            </AdminField>
                           </div>
                         </>
                       )}
 
                       {selected.type === "shape" && (
                         <>
-                          <FormField label={t("color")} htmlFor="tpl-shape-color">
+                          <AdminField label={t("color")} htmlFor="tpl-shape-color">
                             <ColorInput
                               id="tpl-shape-color"
                               value={selected.color}
                               onChange={(color) => patchLayer(selected.id, { color }, `color-${selected.id}`)}
                             />
-                          </FormField>
+                          </AdminField>
                           <label className="flex items-center gap-2 text-sm">
                             <Switch
                               checked={selected.color2 !== null}
@@ -1562,13 +1553,13 @@ export function DiscordTemplateEditor({
                           </label>
                           {selected.color2 !== null && (
                             <div className="grid grid-cols-2 gap-2 rounded-md border p-2">
-                              <FormField label={t("color2")} htmlFor="tpl-shape-color2">
+                              <AdminField label={t("color2")} htmlFor="tpl-shape-color2">
                                 <ColorInput
                                   id="tpl-shape-color2"
                                   value={selected.color2}
                                   onChange={(color2) => patchLayer(selected.id, { color2 }, `color2-${selected.id}`)}
                                 />
-                              </FormField>
+                              </AdminField>
                               <NumberField
                                 id="tpl-angle"
                                 label={t("angle")}
@@ -1596,13 +1587,13 @@ export function DiscordTemplateEditor({
                               max={30}
                               onChange={(borderWidth) => patchLayer(selected.id, { borderWidth }, `bw-${selected.id}`)}
                             />
-                            <FormField label={t("borderColor")} htmlFor="tpl-border-color">
+                            <AdminField label={t("borderColor")} htmlFor="tpl-border-color">
                               <ColorInput
                                 id="tpl-border-color"
                                 value={selected.borderColor}
                                 onChange={(borderColor) => patchLayer(selected.id, { borderColor }, `bc-${selected.id}`)}
                               />
-                            </FormField>
+                            </AdminField>
                           </div>
                         </>
                       )}
@@ -1662,7 +1653,7 @@ export function DiscordTemplateEditor({
                                   onChange={(value) => patchCondition(selected, index, { value })}
                                 />
                               ) : (
-                                <FormField label={t("conditionValueLabel")} htmlFor={`tpl-cond-value-${index}`}>
+                                <AdminField label={t("conditionValueLabel")} htmlFor={`tpl-cond-value-${index}`}>
                                   <Input
                                     id={`tpl-cond-value-${index}`}
                                     value={condition.value}
@@ -1673,7 +1664,7 @@ export function DiscordTemplateEditor({
                                       })
                                     }
                                   />
-                                </FormField>
+                                </AdminField>
                               ))}
                           </div>
                         );
@@ -1717,13 +1708,13 @@ export function DiscordTemplateEditor({
                   max={TEMPLATE_LIMITS.maxHeight}
                   onChange={(height) => update((prev) => ({ ...prev, height }), "canvas-height")}
                 />
-                <FormField label={t("backgroundColor")} htmlFor="tpl-bg">
+                <AdminField label={t("backgroundColor")} htmlFor="tpl-bg">
                   <ColorInput
                     id="tpl-bg"
                     value={template.backgroundColor}
                     onChange={(value) => update((prev) => ({ ...prev, backgroundColor: value }), "background")}
                   />
-                </FormField>
+                </AdminField>
                 <label className="flex items-center gap-2 text-sm">
                   <Switch checked={template.footer} onCheckedChange={(footer) => update((prev) => ({ ...prev, footer }))} />
                   {t("footer")}
@@ -1805,10 +1796,9 @@ export function DiscordTemplateEditor({
               <DialogTitle>{t("sendTest")}</DialogTitle>
               <DialogDescription>{t("sendTestHint")}</DialogDescription>
             </DialogHeader>
-            <FormField label={t("testChannel")} htmlFor="tpl-test-channel" required error={testError}>
+            <AdminField label={t("testChannel")} htmlFor="tpl-test-channel" required error={testError}>
               <Select
-                items={Object.fromEntries((channels ?? []).map((c) => [c.id, `#${c.name}`]))}
-                value={testChannel || null}
+                value={testChannel || undefined}
                 onValueChange={(v) => {
                   if (!v) return;
                   setTestChannel(v);
@@ -1826,7 +1816,7 @@ export function DiscordTemplateEditor({
                   ))}
                 </SelectContent>
               </Select>
-            </FormField>
+            </AdminField>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setTestOpen(false)} disabled={isSendingTest}>
                 {t("cancel")}
@@ -1847,21 +1837,23 @@ export function DiscordTemplateEditor({
             <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
               <div className="flex gap-1 overflow-x-auto sm:flex-col sm:overflow-y-auto">
                 {TEMPLATE_IMAGE_CATEGORIES.map((c) => (
-                  <button
+                  <Button
                     key={c.category}
                     type="button"
                     onClick={() => setPickerCategory(c.category)}
                     aria-pressed={c.category === pickerCategory}
-                    className={`shrink-0 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors active:scale-[0.98] ${c.category === pickerCategory ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
+                    size="sm"
+                    variant={c.category === pickerCategory ? "default" : "ghost"}
+                    className="shrink-0 justify-start"
                   >
                     {t(`imageCategory.${c.category}`)}
-                  </button>
+                  </Button>
                 ))}
               </div>
               <div className="flex min-h-0 flex-col gap-2">
                 {pickerCategory === "custom" ? (
                   <div className="flex flex-col gap-3 rounded-md border p-3">
-                    <FormField label={t("customUrl")} htmlFor="tpl-picker-url" required error={customUrlError} hint={t("customUrlHint")}>
+                    <AdminField label={t("customUrl")} htmlFor="tpl-picker-url" required error={customUrlError} hint={t("customUrlHint")}>
                       <Input
                         id="tpl-picker-url"
                         type="url"
@@ -1874,7 +1866,7 @@ export function DiscordTemplateEditor({
                         }}
                         onKeyDown={(e) => e.key === "Enter" && submitCustomUrl()}
                       />
-                    </FormField>
+                    </AdminField>
                     <Button type="button" onClick={submitCustomUrl}>
                       {t("useImage")}
                     </Button>
@@ -1884,15 +1876,17 @@ export function DiscordTemplateEditor({
                     {(TEMPLATE_IMAGE_CATEGORIES.find((c) => c.category === pickerCategory)?.sources ?? []).map((source) => {
                       const { size } = imageCategoryOf(source);
                       return (
-                        <button
+                        <Button
                           key={source}
                           type="button"
                           onClick={() => choosePicture(source)}
-                          className="flex items-center justify-between gap-3 rounded px-2 py-1.5 text-left text-sm transition-colors hover:bg-muted active:scale-[0.99] active:bg-primary active:text-primary-foreground"
+                          variant="ghost"
+                          size="sm"
+                          className="shrink-0 justify-between gap-3"
                         >
                           <span>{sourceLabel(source)}</span>
                           <span className="shrink-0 font-mono text-xs text-muted-foreground">{`${size.width} x ${size.height}`}</span>
-                        </button>
+                        </Button>
                       );
                     })}
                   </div>
@@ -1901,56 +1895,14 @@ export function DiscordTemplateEditor({
             </div>
           </DialogContent>
         </Dialog>
-        <Dialog open={variablesOpen} onOpenChange={setVariablesOpen}>
-          <DialogContent className="flex h-[70vh] flex-col gap-3 sm:max-w-3xl">
-            <DialogHeader>
-              <DialogTitle>{t("insertVariable")}</DialogTitle>
-              <DialogDescription>{t("insertVariableHint")}</DialogDescription>
-            </DialogHeader>
-            <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
-              <div className="flex gap-1 overflow-x-auto sm:flex-col sm:overflow-y-auto">
-                {categories.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => setVariableGroup(c === "maps" ? "map1" : c === "vetos" ? "veto1" : c)}
-                    aria-pressed={c === category}
-                    className={`shrink-0 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors active:scale-[0.98] ${c === category ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
-                  >
-                    {categoryLabel(c)}
-                  </button>
-                ))}
-              </div>
-              <div className="flex min-h-0 flex-col gap-2">
-                {(category === "maps" || category === "vetos") && (
-                  <div className="flex flex-wrap gap-1">
-                    {numbered[category].map((g, i) => (
-                      <Chip key={g} active={g === variableGroup} onClick={() => setVariableGroup(g)}>
-                        {i + 1}
-                      </Chip>
-                    ))}
-                  </div>
-                )}
-                <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto rounded-md border p-1">
-                  {pickerKeys.map((key) => (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => {
-                        if (selected) insertVariable(selected, key);
-                        setVariablesOpen(false);
-                      }}
-                      className="flex items-center justify-between gap-3 rounded px-2 py-1.5 text-left text-sm transition-colors hover:bg-muted active:scale-[0.99] active:bg-primary active:text-primary-foreground"
-                    >
-                      <span>{variableLabel(key)}</span>
-                      <span className="shrink-0 font-mono text-xs text-muted-foreground">{`{${key}}`}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </DialogContent>
-        </Dialog>
+        <VariablePickerDialog
+          open={variablesOpen}
+          onOpenChange={setVariablesOpen}
+          title={t("insertVariable")}
+          description={t("insertVariableHint")}
+          categories={variableCategories}
+          onPick={(key) => selected && insertVariable(selected, key)}
+        />
       </DialogContent>
     </Dialog>
   );

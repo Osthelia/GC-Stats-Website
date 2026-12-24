@@ -1,0 +1,80 @@
+# See packages/db/drizzle (schema "cube").
+cubes:
+  - name: val_damages
+    sql_table: cube.val_damages
+    public: false
+
+    dimensions:
+      - { name: id, sql: id, type: number, primary_key: true }
+      - { name: map_id, sql: map_id, type: number }
+      - { name: match_id, sql: match_id, type: number }
+      - { name: tournament_id, sql: tournament_id, type: number }
+      - { name: tournament_name, sql: tournament_name, type: string }
+      - { name: tournament_region, sql: tournament_region, type: string }
+      - { name: tournament_category, sql: tournament_category, type: string }
+      - { name: stage_id, sql: stage_id, type: number }
+      - { name: stage_name, sql: stage_name, type: string }
+      - { name: played_at, sql: played_at, type: time }
+      - { name: patch, sql: patch, type: string }
+      - { name: best_of, sql: best_of, type: number }
+      - { name: map_name, sql: map_name, type: string, description: "Valorant map, e.g. Ascent" }
+      - { name: map_number, sql: map_number, type: number, description: "Position of the map in the series, from 1" }
+      - { name: player_id, sql: player_id, type: number }
+      - { name: player_handle, sql: player_handle, type: string }
+      - { name: team_id, sql: team_id, type: number }
+      - { name: team_name, sql: team_name, type: string }
+      - { name: agent_name, sql: agent_name, type: string, description: "Valorant agent, e.g. Jett" }
+      - { name: victim_id, sql: victim_id, type: number }
+      - { name: victim_handle, sql: victim_handle, type: string }
+      - { name: opponent_id, sql: opponent_id, type: number }
+      - { name: opponent_name, sql: opponent_name, type: string }
+      - { name: victim_agent, sql: victim_agent, type: string }
+      - { name: damage, sql: damage, type: number }
+      - { name: headshots, sql: headshots, type: number }
+      - { name: bodyshots, sql: bodyshots, type: number }
+      - { name: legshots, sql: legshots, type: number }
+      - { name: round_number, sql: round_number, type: number, description: "1 to 24, above for overtime" }
+      - { name: side, sql: side, type: string, description: "attack or defense" }
+      - { name: round_won, sql: round_won, type: boolean }
+      - { name: is_pistol, sql: is_pistol, type: boolean }
+      - { name: buy_type, sql: buy_type, type: string, description: "Buy of the team: pistol, eco, force or full" }
+      - { name: opponent_buy_type, sql: opponent_buy_type, type: string, description: "Buy of the opponent: pistol, eco, force or full" }
+
+    measures:
+      - name: rounds
+        type: count_distinct
+        sql: "{CUBE}.team_round_id"
+        description: "Distinct team rounds matching the filters. Show it next to any round rate."
+      - name: rounds_won
+        type: count_distinct
+        sql: "{CUBE}.team_round_id"
+        description: "Matching rounds that were won"
+        filters:
+          - sql: "{CUBE}.is_win = 1"
+      - name: round_win_rate
+        type: number
+        sql: "100.0 * COUNT(DISTINCT {CUBE}.team_round_id) FILTER (WHERE {CUBE}.is_win = 1) / NULLIF(COUNT(DISTINCT {CUBE}.team_round_id), 0)"
+        description: "Matching rounds won over matching rounds, in percent (0 to 100)"
+      - name: maps_played
+        type: count_distinct
+        sql: "{CUBE}.map_id"
+      - name: total_damage
+        type: sum
+        sql: "{CUBE}.damage"
+      - name: avg_damage
+        type: avg
+        sql: "{CUBE}.damage"
+        description: "Damage per duel in a round"
+      - name: total_headshots
+        type: sum
+        sql: "{CUBE}.headshots"
+      - name: total_bodyshots
+        type: sum
+        sql: "{CUBE}.bodyshots"
+      - name: total_legshots
+        type: sum
+        sql: "{CUBE}.legshots"
+      - name: headshot_rate
+        type: number
+        sql: "100.0 * SUM({CUBE}.headshots) / NULLIF(SUM({CUBE}.headshots + {CUBE}.bodyshots + {CUBE}.legshots), 0)"
+        description: "Headshots over all hits, in percent (0 to 100)"

@@ -11,14 +11,13 @@
 import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { Label } from "@osthelia/dashboard-ui/components/label";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
 import { RequiredMark } from "@/components/admin/required-mark";
 import { sanctionDiscordImage, type DiscordImageSanctionFieldErrors } from "@/actions/admin-discord-images";
 import { DISCORD_IMAGE_SANCTION_REASON_MAX } from "@/lib/discord-bot/shared";
@@ -79,83 +78,73 @@ export function DiscordImageSanctionDialog({
   ];
   const reasonError = fieldErrors.reason ? t(`error.reason.${fieldErrors.reason}`, { max: DISCORD_IMAGE_SANCTION_REASON_MAX }) : undefined;
 
+  // The tooltip of an option explains why it is off when it cannot be picked, its effect otherwise.
+  const optionHint = (key: (typeof options)[number]["key"], disabled: boolean) => {
+    if (disabled && key === "blacklistUser" && !row?.editorDiscordId) return t("error.blacklistUser.noEditor");
+    if (disabled) return t("alreadyBlacklisted");
+    return t(`option.${key}.hint`);
+  };
+
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("title")}</DialogTitle>
-          <DialogDescription>{t("description")}</DialogDescription>
-        </DialogHeader>
-
-        <div className="flex flex-col gap-4 py-2">
-          <div className="flex flex-col gap-2">
-            <p className="text-sm font-medium">
-              {t("sanctionsLabel")}
-              <RequiredMark />
-            </p>
-            {options.map(({ key, disabled }) => (
-              <div key={key} className="flex items-start gap-3 rounded-md border p-3">
-                <Checkbox
-                  id={`dis-${key}`}
-                  checked={form[key]}
-                  disabled={disabled || isPending}
-                  onCheckedChange={(checked) => set(key, checked === true)}
-                  aria-invalid={!!fieldErrors.sanctions}
-                />
-                <div className="flex flex-col gap-0.5">
-                  <Label htmlFor={`dis-${key}`} className="cursor-pointer">
-                    {t(`option.${key}.label`)}
-                  </Label>
-                  <p className="text-xs text-muted-foreground">{t(`option.${key}.hint`)}</p>
-                  {disabled && (key === "blacklistGuild" || key === "blacklistUser") && (
-                    <p className="text-xs text-amber-400">
-                      {key === "blacklistUser" && !row?.editorDiscordId ? t("error.blacklistUser.noEditor") : t("alreadyBlacklisted")}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))}
-            {fieldErrors.sanctions && (
-              <p role="alert" className="text-xs text-destructive">
-                {t("error.sanctions.required")}
-              </p>
-            )}
-            {fieldErrors.blacklistUser && (
-              <p role="alert" className="text-xs text-destructive">
-                {t("error.blacklistUser.noEditor")}
-              </p>
-            )}
-          </div>
-
-          <FormField label={t("reasonLabel")} htmlFor="dis-reason" required error={reasonError} hint={t("reasonHint")}>
-            <Textarea
-              id="dis-reason"
-              rows={3}
-              value={form.reason}
-              maxLength={DISCORD_IMAGE_SANCTION_REASON_MAX}
-              onChange={(e) => set("reason", e.target.value)}
-              aria-invalid={!!fieldErrors.reason}
-              disabled={isPending}
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("title")}
+      description={t("description")}
+      submitLabel={isPending ? t("submitting") : t("submit")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+    >
+      <div className="flex flex-col gap-2">
+        <p className="text-sm font-medium">
+          {t("sanctionsLabel")}
+          <RequiredMark />
+        </p>
+        {options.map(({ key, disabled }) => (
+          <div key={key} className="flex items-center gap-3 rounded-lg border p-3">
+            <Checkbox
+              id={`dis-${key}`}
+              checked={form[key]}
+              disabled={disabled || isPending}
+              onCheckedChange={(checked) => set(key, checked === true)}
+              aria-invalid={!!fieldErrors.sanctions}
             />
-          </FormField>
+            <Label htmlFor={`dis-${key}`} className="cursor-pointer">
+              {t(`option.${key}.label`)}
+            </Label>
+            <AdminInfoHint>{optionHint(key, disabled)}</AdminInfoHint>
+          </div>
+        ))}
+        {fieldErrors.sanctions && (
+          <p role="alert" className="text-xs text-destructive">
+            {t("error.sanctions.required")}
+          </p>
+        )}
+        {fieldErrors.blacklistUser && (
+          <p role="alert" className="text-xs text-destructive">
+            {t("error.blacklistUser.noEditor")}
+          </p>
+        )}
+      </div>
 
-          {formError && (
-            <p role="alert" className="text-sm text-destructive">
-              {formError}
-            </p>
-          )}
-        </div>
+      <AdminField label={t("reasonLabel")} htmlFor="dis-reason" required error={reasonError} hint={t("reasonHint")}>
+        <Textarea
+          id="dis-reason"
+          rows={3}
+          value={form.reason}
+          maxLength={DISCORD_IMAGE_SANCTION_REASON_MAX}
+          onChange={(e) => set("reason", e.target.value)}
+          aria-invalid={!!fieldErrors.reason}
+          disabled={isPending}
+        />
+      </AdminField>
 
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button variant="destructive" onClick={handleSubmit} disabled={isPending}>
-            {isPending && <Loader2 className="size-4 animate-spin" />}
-            {isPending ? t("submitting") : t("submit")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      {formError && (
+        <p role="alert" className="text-sm text-destructive">
+          {formError}
+        </p>
+      )}
+    </AdminFormDialog>
   );
 }

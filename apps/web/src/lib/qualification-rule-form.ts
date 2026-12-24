@@ -16,7 +16,7 @@ export type QualificationDestinationState = {
   destinationTournament: { id: number; name: string } | null;
   destinationContainerId: number | null;
   placement: string;
-  placementLabel: string;
+  placementTo: string;
   points: string;
   cashPrizeAmount: string;
   cashPrizeCurrency: string;
@@ -27,7 +27,7 @@ export const EMPTY_QUALIFICATION_DESTINATION: QualificationDestinationState = {
   destinationTournament: null,
   destinationContainerId: null,
   placement: "",
-  placementLabel: "",
+  placementTo: "",
   points: "",
   cashPrizeAmount: "",
   cashPrizeCurrency: "",
@@ -73,7 +73,7 @@ export function qualificationFormFromRule(rule: AdminQualificationRule): Qualifi
       ...EMPTY_QUALIFICATION_DESTINATION,
       destinationKind: "placement",
       placement: String(destination.placement),
-      placementLabel: destination.placementLabel,
+      placementTo: destination.placementTo > destination.placement ? String(destination.placementTo) : "",
       points: destination.points !== null ? String(destination.points) : "",
       cashPrizeAmount: destination.cashPrizeAmount ?? "",
       cashPrizeCurrency: destination.cashPrizeCurrency ?? "",

@@ -9,7 +9,7 @@
 import { InfoIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Small inline notice for admin panels — "not built yet" / "heads up" banners. Not the public-site `components/legal/ui.tsx` InfoBar (different design system, cf. CLAUDE.md admin/site component split). */
+/** Small inline notice for admin panels — "not built yet" / "heads up" banners. Not the public-site `components/legal/ui.tsx` InfoBar (different design system, admin/site component split). */
 export function AdminInfoBar({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <div

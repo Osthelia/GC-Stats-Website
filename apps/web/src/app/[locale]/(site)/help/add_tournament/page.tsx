@@ -31,28 +31,30 @@ export default async function HelpAddTournamentPage({ params }: { params: Promis
   ];
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16 space-y-8">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] space-y-6 px-6 py-9 pb-[72px]">
       <LegalPageHeader title={t("title")} />
       <LegalIntro>{t("intro")}</LegalIntro>
 
-      <SectionCard icon={icons.discord} title={t("ticket.title")}>
-        <p className="text-sm leading-relaxed text-neutral-400">{t("ticket.body")}</p>
-        <ChannelCard icon={icons.discord} title={t("ticket.discordCta")} value={DISCORD_INVITE_LABEL} href={DISCORD_INVITE_URL} />
-        <Callout>{t("ticket.hint")}</Callout>
-      </SectionCard>
+      <div className="space-y-6">
+        <SectionCard icon={icons.discord} title={t("ticket.title")}>
+          <p className="text-sm leading-relaxed text-neutral-400">{t("ticket.body")}</p>
+          <ChannelCard icon={icons.discord} title={t("ticket.discordCta")} value={DISCORD_INVITE_LABEL} href={DISCORD_INVITE_URL} />
+          <Callout>{t("ticket.hint")}</Callout>
+        </SectionCard>
 
-      <SectionCard icon={icons.info} title={t("info.title")}>
-        <ul className="space-y-3">
-          {infoItems.map((item, i) => (
-            <li key={i} className="flex items-start gap-2.5 text-sm leading-relaxed text-neutral-400">
-              <span className="mt-2 h-1 w-1 flex-none rounded-full bg-[#e4ae22]" />
-              <span>
-                <strong className="font-semibold text-neutral-200">{item.label}</strong> {item.text}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </SectionCard>
+        <SectionCard icon={icons.info} title={t("info.title")}>
+          <ul className="space-y-3">
+            {infoItems.map((item, i) => (
+              <li key={i} className="flex items-start gap-2.5 text-sm leading-relaxed text-neutral-400">
+                <span className="mt-2 h-1 w-1 flex-none rounded-full bg-[#e4ae22]" />
+                <span>
+                  <strong className="font-semibold text-neutral-200">{item.label}</strong> {item.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </SectionCard>
+      </div>
 
       <p className="text-center text-xs font-semibold uppercase tracking-wide text-neutral-500">{t("footerNote")}</p>
     </div>

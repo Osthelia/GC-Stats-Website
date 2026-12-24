@@ -25,7 +25,7 @@ const GAP_INSET = 18;
 
 /**
  * Admin copy of the public site's bracket-elbow-edge.tsx (kept separate per
- * CLAUDE.md's admin/public component split even though the geometry is
+ * the admin/public component split even though the geometry is
  * identical — see bracket-viewer-canvas.tsx's docstring).
  *
  * A hand-built orthogonal connector — React Flow's `step`/`smoothstep`

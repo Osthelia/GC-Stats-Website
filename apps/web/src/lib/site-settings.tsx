@@ -68,6 +68,8 @@ try {
 `;
 
 type SiteSettingsContextValue = SiteSettings & {
+  /** False until the stored settings are read, the values are the defaults before that. */
+  loaded: boolean;
   setTheme: (theme: SiteTheme) => void;
   setTimezone: (timezone: string) => void;
   setAdminTimezone: (adminTimezone: string) => void;
@@ -76,9 +78,9 @@ type SiteSettingsContextValue = SiteSettings & {
   setNewsLanguages: (languages: string[] | null) => void;
 };
 
-// Matches "/admin" and "/<locale>/admin", not a public path like "/user/admin".
+// Matches "/admin", "/dashboard" and their "/<locale>/..." forms (both run on the dashboard-ui shell), not a public path like "/user/admin".
 function isAdminPath(pathname: string | null): boolean {
-  return pathname ? /^(\/[a-z]{2})?\/admin(\/|$)/.test(pathname) : false;
+  return pathname ? /^(\/[a-z]{2})?\/(admin|dashboard)(\/|$)/.test(pathname) : false;
 }
 
 const SiteSettingsContext = createContext<SiteSettingsContextValue | null>(null);
@@ -120,6 +122,7 @@ export function SiteSettingsProvider({ children }: { children: React.ReactNode }
   // script above already set data-site-theme synchronously for the theme
   // specifically, so only the state (not the visible dark/light class) jumps.
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
+  const [loaded, setLoaded] = useState(false);
   const pathname = usePathname();
   // `/admin` keeps its own permanently-dark shadcn theme (see SUIVI.md) and
   // is unaffected by this picker — it must never pick up a "light" choice
@@ -128,6 +131,7 @@ export function SiteSettingsProvider({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     setSettings(readStoredSettings());
+    setLoaded(true);
   }, []);
 
   useEffect(() => {
@@ -181,7 +185,7 @@ export function SiteSettingsProvider({ children }: { children: React.ReactNode }
   );
 
   return (
-    <SiteSettingsContext.Provider value={{ ...settings, setTheme, setTimezone, setAdminTimezone, setClock24, toggleAccent, setNewsLanguages }}>
+    <SiteSettingsContext.Provider value={{ ...settings, loaded, setTheme, setTimezone, setAdminTimezone, setClock24, toggleAccent, setNewsLanguages }}>
       {children}
     </SiteSettingsContext.Provider>
   );

@@ -10,6 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+import { unstable_cache } from "next/cache";
 import { and, count, desc, eq, inArray, or, sql, type SQL } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db } from "@gc-stats/db/client";
@@ -561,12 +562,8 @@ export async function getOrganizationProductionsPage(
 
 export type TournamentProductionSort = "target" | "date";
 
-/** Tournament page's "Production" tab — production credits scoped to this tournament, whether given at the tournament level, on one of its matches or on one of their maps. */
-export async function getTournamentProductionsPage(
-  game: GameSlug,
-  tournamentId: number,
-  opts: ProductionPageOpts<TournamentProductionSort>,
-): Promise<ProductionPage> {
+/** Production credits of a tournament, whether given at the tournament level, on one of its matches or on one of their maps. */
+function tournamentProductionScope(game: GameSlug, tournamentId: number) {
   const { productionCredits, matches, stageContainers, stages } = gameTables(game);
   const mapTable = seriesMapTableOf(game);
   const tournamentMatchIds = db
@@ -576,15 +573,31 @@ export async function getTournamentProductionsPage(
     .innerJoin(stages, eq(stages.id, stageContainers.stageId))
     .where(eq(stages.tournamentId, tournamentId));
 
-  return paginateProductionRows(
-    game,
-    or(
-      eq(productionCredits.tournamentId, tournamentId),
-      inArray(productionCredits.matchId, tournamentMatchIds),
-      inArray(productionCredits.mapId, db.select({ id: mapTable.id }).from(mapTable).where(inArray(mapTable.matchId, tournamentMatchIds))),
-    )!,
-    opts,
-  );
+  return or(
+    eq(productionCredits.tournamentId, tournamentId),
+    inArray(productionCredits.matchId, tournamentMatchIds),
+    inArray(productionCredits.mapId, db.select({ id: mapTable.id }).from(mapTable).where(inArray(mapTable.matchId, tournamentMatchIds))),
+  )!;
+}
+
+/** Whether the "Production" tab has anything to show. Cached 5 minutes, it is read on every tournament page. */
+export const hasTournamentProductions = unstable_cache(
+  async (game: GameSlug, tournamentId: number): Promise<boolean> => {
+    const { productionCredits } = gameTables(game);
+    const rows = await db.select({ id: productionCredits.id }).from(productionCredits).where(tournamentProductionScope(game, tournamentId)).limit(1);
+    return rows.length > 0;
+  },
+  ["tournament-has-productions"],
+  { revalidate: 300 },
+);
+
+/** Tournament page's "Production" tab — production credits scoped to this tournament, whether given at the tournament level, on one of its matches or on one of their maps. */
+export async function getTournamentProductionsPage(
+  game: GameSlug,
+  tournamentId: number,
+  opts: ProductionPageOpts<TournamentProductionSort>,
+): Promise<ProductionPage> {
+  return paginateProductionRows(game, tournamentProductionScope(game, tournamentId), opts);
 }
 
 export type PersonProductionSort = "tournament" | "date";

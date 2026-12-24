@@ -16,7 +16,7 @@ import { Link, useRouter } from "@/i18n/navigation";
  * change a query param (?region=..., ?category=..., ...), server-rendering
  * the filtered list on navigation rather than managing state client-side.
  * Reusable across any public list page (tournaments, and future teams/
- * players lists) — CLAUDE.md forbids both the native `<select>` and
+ * players lists) — avoids both the native `<select>` and
  * reinventing this per page.
  */
 export function ListFilterDropdown({

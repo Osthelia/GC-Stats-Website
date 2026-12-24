@@ -84,6 +84,8 @@ export interface SwissGroupConfig {
   tiebreakers: SwissStandingsTiebreaker[];
   pointsConfig: StandingsPointsConfig | null;
   sharedRanks: boolean;
+  /** When teams are still tied after a tiebreaker split the group, the order restarts from the first tiebreaker for the teams left tied. */
+  tiebreakerReset: boolean;
   byeWeight: number;
 }
 
@@ -94,6 +96,8 @@ export interface RoundRobinGroupConfig {
   pointsConfig: StandingsPointsConfig | null;
   /** Teams the tiebreakers can't separate share their rank (1, 2, 2, 4) on the table. */
   sharedRanks: boolean;
+  /** See `SwissGroupConfig.tiebreakerReset`. */
+  tiebreakerReset: boolean;
 }
 
 export type GroupContainerConfig = SwissGroupConfig | RoundRobinGroupConfig;
@@ -153,6 +157,8 @@ export function parseGroupConfig(config: unknown): GroupContainerConfig {
       tiebreakers: c.tiebreakers ?? [...DEFAULT_TIEBREAKERS],
       pointsConfig: parsePointsConfig(c.pointsConfig),
       sharedRanks: c.sharedRanks === true,
+      // Missing means on, like the engine's default.
+      tiebreakerReset: c.tiebreakerReset !== false,
       byeWeight: byeWeightOf(config),
     };
   }
@@ -164,6 +170,7 @@ export function parseGroupConfig(config: unknown): GroupContainerConfig {
       tiebreakers: c.tiebreakers ?? [...DEFAULT_TIEBREAKERS],
       pointsConfig: parsePointsConfig(c.pointsConfig),
       sharedRanks: c.sharedRanks === true,
+      tiebreakerReset: c.tiebreakerReset !== false,
     };
   }
   throw new Error(`parseGroupConfig: unknown group config type "${String(type)}"`);

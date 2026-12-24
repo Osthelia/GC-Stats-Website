@@ -35,10 +35,14 @@ const GAME_STATIC_PATHS: Array<{ path: string; priority: number; changeFrequency
   { path: "/tournaments", priority: 0.8, changeFrequency: "weekly" },
   { path: "/news", priority: 0.6, changeFrequency: "daily" },
   { path: "/resources", priority: 0.5, changeFrequency: "weekly" },
+  { path: "/calendar", priority: 0.5, changeFrequency: "daily" },
+  { path: "/forum", priority: 0.4, changeFrequency: "daily" },
+  { path: "/opendata", priority: 0.3, changeFrequency: "weekly" },
 ];
 
 const STATIC_PATHS: Array<{ path: string; priority: number; changeFrequency: ChangeFrequency }> = [
   { path: "/about", priority: 0.5, changeFrequency: "daily" },
+  { path: "/calendar", priority: 0.5, changeFrequency: "daily" },
   { path: "/transparency", priority: 0.5, changeFrequency: "daily" },
   { path: "/finance", priority: 0.5, changeFrequency: "daily" },
   { path: "/developers-doc", priority: 0.2, changeFrequency: "yearly" },

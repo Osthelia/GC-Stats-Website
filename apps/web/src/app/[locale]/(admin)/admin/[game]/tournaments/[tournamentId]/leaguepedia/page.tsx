@@ -10,7 +10,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { getAdminTournament } from "@/lib/admin-tournaments";
 import { getLeaguepediaLinkStatus } from "@/lib/admin-leaguepedia";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
@@ -43,12 +44,7 @@ export default async function AdminTournamentLeaguepediaPage({ params }: { param
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <Link href={`/admin/tournaments/${id}`} className="text-sm text-muted-foreground hover:text-foreground">
-          {tBack("backToTournament")}
-        </Link>
-        <h1 className="mt-1 text-2xl font-semibold">{tournament.name}</h1>
-      </div>
+      <PageHeader variant="plain" back={<AdminBackLink href={`/admin/tournaments/${id}`} label={tBack("backToTournament")} />} title={tournament.name} />
 
       <div className="max-w-2xl">
         <TournamentLeaguepediaPanel

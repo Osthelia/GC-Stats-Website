@@ -8,9 +8,10 @@
 
 "use client";
 
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@osthelia/dashboard-ui/components/switch";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
 
-/** Labelled switch of the admin settings forms. */
+/** Labelled switch of the admin settings forms. The description lives in an info tooltip, never under the label. */
 export function SwitchRow({
   id,
   label,
@@ -29,12 +30,14 @@ export function SwitchRow({
   error?: string;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 rounded-lg border p-3">
+    <div className="flex items-center justify-between gap-4 rounded-xl border bg-card p-3">
       <div className="flex flex-col gap-0.5">
-        <label htmlFor={id} className="text-sm font-medium">
-          {label}
-        </label>
-        <p className="text-xs text-muted-foreground">{description}</p>
+        <div className="flex items-center gap-1.5">
+          <label htmlFor={id} className="text-sm font-medium">
+            {label}
+          </label>
+          <AdminInfoHint>{description}</AdminInfoHint>
+        </div>
         {error && (
           <p role="alert" className="text-xs text-destructive">
             {error}

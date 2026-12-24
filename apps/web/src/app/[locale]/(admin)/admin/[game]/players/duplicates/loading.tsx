@@ -6,7 +6,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@osthelia/dashboard-ui/components/skeleton";
 
 // The duplicates search compares every handle, so the page shows a skeleton while it runs.
 export default function Loading() {

@@ -35,7 +35,7 @@ export default async function DashboardAllOrganizationsPage({ params }: { params
   return (
     <div className="flex flex-col gap-3">
       <div>
-        <h1 className="text-2xl font-semibold">{t("allOrganizations")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("allOrganizations")}</h1>
         <p className="text-sm text-muted-foreground">{t("allOrganizationsSubtitle")}</p>
       </div>
       <AdminOrgList

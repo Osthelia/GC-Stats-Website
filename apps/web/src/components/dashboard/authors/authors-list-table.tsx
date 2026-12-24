@@ -11,10 +11,12 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card } from "@osthelia/dashboard-ui/components/card";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 import type { DashboardAuthorRow } from "@/lib/dashboard-authors-data";
 
@@ -34,18 +36,23 @@ export function AuthorsListTable({ authors }: { authors: DashboardAuthorRow[] })
   const filtered = needle ? authors.filter((a) => normalize(`${a.name} ${a.slug} ${a.username ?? ""}`).includes(needle)) : authors;
 
   return (
-    <div className="flex flex-col gap-3">
-      <div>
-        <h2 className="text-lg font-semibold">{t("title")}</h2>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
+    <div className="flex flex-col gap-4">
+      <PageHeader variant="plain" title={t("title")} subtitle={t("subtitle")} />
 
-      <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("searchPlaceholder")} className="w-full sm:w-72" />
+      <Card className="gap-0 overflow-hidden py-0">
+        <div className="border-b px-4 py-3">
+          <Input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
+            className="w-full sm:w-72"
+          />
+        </div>
 
-      <div className="overflow-x-auto rounded-md border">
         <Table>
           <TableHeader>
-            <TableRow>
+            <TableRow className="bg-muted/40 hover:bg-muted/40">
               <TableHead>{t("columnAuthor")}</TableHead>
               <TableHead>{t("columnAccount")}</TableHead>
               <TableHead>{t("columnAccess")}</TableHead>
@@ -75,20 +82,20 @@ export function AuthorsListTable({ authors }: { authors: DashboardAuthorRow[] })
                 </TableCell>
                 <TableCell>{author.username ? `@${author.username}` : "-"}</TableCell>
                 <TableCell>
-                  <Badge variant={author.isAuthor ? "default" : "outline"}>{author.isAuthor ? t("accessGranted") : t("accessNone")}</Badge>
+                  <Badge variant={author.isAuthor ? "success" : "outline"}>{author.isAuthor ? t("accessGranted") : t("accessNone")}</Badge>
                 </TableCell>
                 <TableCell className="text-right tabular-nums">{author.individualCount}</TableCell>
                 <TableCell className="text-right tabular-nums">{author.organizationCount}</TableCell>
                 <TableCell className="text-right">
-                  <Button variant="outline" size="sm" render={<Link href={`/dashboard/authors/${author.id}`} />}>
-                    {t("viewButton")}
+                  <Button variant="outline" size="sm" asChild>
+                    <Link href={`/dashboard/authors/${author.id}`}>{t("viewButton")}</Link>
                   </Button>
                 </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
-      </div>
+      </Card>
     </div>
   );
 }

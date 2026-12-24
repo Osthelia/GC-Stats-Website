@@ -14,8 +14,9 @@ import { listPersonalApiKeys, getPersonalApiKeysOverview } from "@/lib/dashboard
 import { regeneratePersonalApiKey } from "@/actions/dashboard-personal-api-keys";
 import type { AppLocale } from "@/i18n/routing";
 import { ApiKeysPanel } from "@/components/dashboard/api-keys-panel";
-import { DashboardStatCard } from "@/components/dashboard/dashboard-stat-card";
-import { DashboardInfoBar } from "@/components/dashboard/dashboard-info-bar";
+import { StatCard } from "@osthelia/dashboard-ui/components/card";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -33,24 +34,28 @@ export default async function DashboardPersonalApiKeysPage({ params }: { params:
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
+      <PageHeader
+        variant="plain"
+        title={
+          <span className="flex items-center gap-2">
+            {t("title")}
+            <AdminInfoHint>{t("createHint")}</AdminInfoHint>
+          </span>
+        }
+        subtitle={t("subtitle")}
+      />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <DashboardStatCard label={tShared("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} color="sky" />
-        <DashboardStatCard label={tShared("overviewRequests")} value={overview.requestsThisMonth} icon={Send} color="violet" />
-        <DashboardStatCard label={tShared("overviewAvgResponse")} value={tShared("msValue", { value: overview.avgResponseMs })} icon={Timer} color="amber" />
-        <DashboardStatCard
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard label={tShared("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} tone="info" />
+        <StatCard label={tShared("overviewRequests")} value={overview.requestsThisMonth} icon={Send} tone="primary" />
+        <StatCard label={tShared("overviewAvgResponse")} value={tShared("msValue", { value: overview.avgResponseMs })} icon={Timer} tone="warning" />
+        <StatCard
           label={tShared("overviewErrorRate")}
           value={`${overview.errorRatePercent}%`}
           icon={AlertTriangle}
-          color={overview.errorRatePercent > 0 ? "destructive" : "emerald"}
+          tone={overview.errorRatePercent > 0 ? "destructive" : "success"}
         />
       </div>
-
-      <DashboardInfoBar>{t("createHint")}</DashboardInfoBar>
 
       <ApiKeysPanel keys={keys} canManage statsBasePath="/dashboard/api-keys" onRegenerate={regeneratePersonalApiKey} />
     </div>

@@ -130,6 +130,27 @@
         "body": "点击下方按钮确认这是您的邮箱地址，此链接将于 24 小时后失效。",
         "cta": "验证邮箱"
       }
+    },
+    "errors": {
+      "emailNotVerified": "请先确认你的电子邮箱。我们可以重新发送链接。",
+      "passwordTooLong": "该密码太长。",
+      "sessionExpired": "你的会话已过期，请重新登录。",
+      "passkeyCancelled": "通行密钥请求已取消或已超时。",
+      "passkeyFailed": "无法验证通行密钥，请重试。",
+      "passkeyExists": "该通行密钥已注册。",
+      "providerUnavailable": "此登录方式目前不可用。",
+      "passwordAlreadySet": "该账号已设置密码。",
+      "notFound": "找不到你要的内容。",
+      "notAllowed": "你无权执行此操作。",
+      "blocked": "出于安全考虑，此请求已被拦截。请从网站重新尝试。",
+      "network": "无法连接到服务器。请检查网络后重试。"
+    },
+    "passkeyHint": "没有找到通行密钥？迁移到 Osthelia 账号之前的通行密钥已被重置。请使用密码或已关联的 Discord、Twitch、X 账号登录，然后在设置中添加新的通行密钥。如果你以前只使用通行密钥，请通过“忘记密码？”用邮件设置密码。",
+    "passkeyNotice": {
+      "title": "你的通行密钥已被重置",
+      "body": "GC-Stats 现在使用 Osthelia 账号。之前的通行密钥已被重置，请添加新的通行密钥，它可用于所有 Osthelia 网站。",
+      "add": "添加通行密钥",
+      "notNow": "暂不"
     }
   },
   "accountSettings": {
@@ -174,7 +195,9 @@
         "invalidTeam": "未找到该战队。",
         "invalidTeamTag": "请从该战队自身的标签列表中选择。",
         "noLinks": "简介中不允许包含链接。"
-      }
+      },
+      "pictureLabel": "头像",
+      "pictureNone": "无头像"
     },
     "password": {
       "heading": "密码",
@@ -195,7 +218,8 @@
         "currentInvalid": "当前密码不正确。",
         "reauthRequired": "出于安全考虑，请先退出登录并重新登录，然后在 10 分钟内再次尝试。",
         "lastAuthMethod": "这是您唯一的登录方式，请先添加另一种方式（绑定账户或通行密钥），再删除密码。"
-      }
+      },
+      "changeOnlyDescription": "修改你的密码。"
     },
     "email": {
       "heading": "邮箱地址",
@@ -522,6 +546,14 @@
       },
       "blocked": "你的 API 访问权限已被封禁，无法再创建 API 密钥。",
       "contactDiscord": "在 Discord 上联系我们"
+    },
+    "sessions": {
+      "heading": "会话",
+      "description": "你的 Osthelia 账号当前登录的位置。",
+      "current": "此设备",
+      "revoke": "退出",
+      "revokeAll": "在所有位置退出",
+      "lastActive": "最后活动 {date}"
     }
   },
   "notifications": {
@@ -532,6 +564,15 @@
     "discordSourceLabel": "原始消息",
     "discordReplyLabel": "回复",
     "discordReactionLabel": "反应",
+    "discordIssuedLabel": "签发时间",
+    "discordProfileButton": "查看个人资料",
+    "discordChangeRequestButton": "查看修改请求",
+    "discordReportedLabel": "被举报的内容",
+    "discordReportedMessage": "{author} 的论坛消息",
+    "discordReportedUser": "用户 {username}",
+    "discordReportedUnavailable": "该内容已不可用。",
+    "discordReportedOpen": "查看内容",
+    "discordMoreItems": "另有 {count} 项，请查看修改请求",
     "markAllRead": "全部标记为已读",
     "markingAllRead": "正在标记为已读…",
     "empty": "暂无通知。",
@@ -697,6 +738,16 @@
   },
   "aboutPage": {
     "title": "关于 GC Stats",
+    "sections": {
+      "why": {
+        "title": "为什么？",
+        "content": "GC Stats 源于一次挫败感。当 VLR 决定不再覆盖 Cash Cup 小组赛时，我感到既难过又失望。我在他们的 Discord 上表达了我的不解，希望得到一个解释，却没有得到任何回应。相反，有人添加了一条评论（现已删除），说反正我们也不是为了数据才打比赛的。\n\n我很沮丧，也很生气。于是我对自己说：“Fuck it，我要做一个属于自己的 VLR。”就这样，一个耗费了两个月开发时间和无数个不眠之夜的项目诞生了。\n\n在筹备项目的过程中，我才发现 Game Changers 的记录到底有多么匮乏。VLR 和 Liquipedia 上的信息常常过时、不完整，甚至自相矛盾。我开始问自己一些难题：如何才能毫无差错地收集所有这些数据？如何弥补多年来的缺漏和错误？2025 年之前的数据还有可能保存下来吗？\n\n说实话，我还没有找到所有答案。但我会竭尽全力去寻找，靠我自己，也希望一路上能得到大家的帮助。\n\n数据将会公开。这个项目将与社区一起成长，由大家的想法和反馈共同塑造。最重要的是，不会遗漏任何一项赛事。无论规模大小、级别高低，所有官方赛事都会被收录，社区向我提供的所有赛事也同样会被收录。\n\nVLR 曾经是我的骄傲，是一份能展示我的经历、我的队伍和我最精彩时刻的简历。我希望有一天，在求职时能分享我的 GC Stats 主页，并且更加自豪。"
+      },
+      "branding": {
+        "title": "品牌形象",
+        "content": "GC-Stats 的视觉形象显然不是最好的：我们决定不在素材、标志或任何内容中使用 AI。\n\n我们不是平面设计师，所以它肯定不是最漂亮的，但已经足够了。\n\n我们的素材：https://kdrive.infomaniak.com/app/share/3832823/4009e578-332e-4231-88a2-a5069bee2cfb"
+      }
+    },
     "team": {
       "title": "团队"
     },
@@ -770,7 +821,7 @@
     "intro": "本政策向您说明我们如何处理本站的数据，重点在于透明度与对隐私的尊重。",
     "analytics": {
       "title": "访问与统计数据",
-      "text": "我们仅根据服务器日志统计网站访问量，不在您的浏览器中使用跟踪器、跟踪 Cookie 或设备指纹识别。为了掌握流量并保护网站免受机器人和滥用行为的侵害，我们的服务器会记录每个请求（IP 地址、请求的页面、浏览器、日期）以及由 IP 地址推断出的国家和网络运营商，保存 14 天。由这些日志得出的汇总数据（按网站和国家统计的请求数）不包含任何 IP 地址。如果您拥有账户，每次登录的 IP 地址还会在账户安全日志中保存 90 天。"
+      "text": "我们仅在自己的服务器上统计网站访问量，不在您的浏览器中使用跟踪器或跟踪 Cookie。为了统计访问次数，服务器会将 IP 地址和浏览器转换为每天更换的加密指纹，并在 3 天后删除。我们只保留总数并发送给 Osthelia，真人与机器人分开统计。为了掌握流量并保护网站免受机器人和滥用行为的侵害，我们的服务器会记录每个请求（IP 地址、请求的页面、浏览器、日期）以及由 IP 地址推断出的国家和网络运营商，保存 14 天。由这些日志得出的汇总数据（按网站和国家统计的请求数）不包含任何 IP 地址。如果您拥有账户，每次登录的 IP 地址还会在账户安全日志中保存 90 天。"
     },
     "publicData": {
       "title": "公开数据",
@@ -975,7 +1026,7 @@
     },
     "apiReference": {
       "title": "API 参考文档",
-      "body": "每个接口、请求结构及实时响应示例都记录在我们专属的 API 文档站点上。",
+      "body": "所有路由及其响应结构都记录在此，并可直接在浏览器中试用。",
       "badge": "查看文档"
     },
     "openSource": {
@@ -1382,6 +1433,8 @@
     "matchesFilterTournamentDefault": "所有赛事",
     "matchesFilterOpponentLabel": "对手",
     "matchesFilterOpponentDefault": "所有对手",
+    "matchesFilterOpponentSearch": "搜索对手",
+    "matchesFilterOpponentNoResult": "未找到对手",
     "matchesFilterResultLabel": "结果",
     "matchesFilterResultDefault": "所有结果",
     "matchesFilterResultWin": "胜",
@@ -1462,6 +1515,10 @@
     }
   },
   "playerPage": {
+    "aliases": "别名",
+    "age": "{age, plural, other {#岁}}",
+    "bornOn": "出生日期：{date}",
+    "happyBirthday": "生日快乐！",
     "tabOverview": "概览",
     "tabMatches": "比赛",
     "tabTeamsHistory": "战队历史",
@@ -1490,6 +1547,8 @@
     "matchesFilterTournamentDefault": "所有赛事",
     "matchesFilterOpponentLabel": "对手",
     "matchesFilterOpponentDefault": "所有对手",
+    "matchesFilterOpponentSearch": "搜索对手",
+    "matchesFilterOpponentNoResult": "未找到对手",
     "matchesFilterResultLabel": "结果",
     "matchesFilterResultDefault": "所有结果",
     "matchesFilterResultWin": "胜",
@@ -1719,7 +1778,6 @@
     "streams": "直播",
     "vods": "录像回放",
     "povs": "第一视角",
-    "povOf": "{name} 的第一视角",
     "allMaps": "所有地图",
     "vs": "对",
     "mvp": "MVP",
@@ -1746,7 +1804,19 @@
     "pick": "选用",
     "unplacedPicks": "未放置的选用",
     "allGames": "全部对局",
-    "draft": "选人"
+    "draft": "选人",
+    "liveData": {
+      "title": "实时数据",
+      "source": "来源：GRID",
+      "delayed": "数据有延迟",
+      "loading": "正在加载实时数据",
+      "unavailable": "实时数据暂时无法使用",
+      "notStarted": "第一局尚未开始",
+      "game": "第 {n} 局",
+      "kills": "击杀",
+      "deaths": "死亡",
+      "assists": "助攻"
+    }
   },
   "donate": {
     "button": "捐赠",
@@ -1766,11 +1836,10 @@
   },
   "footer": {
     "tagline": "汇聚所有官方 Game Changers 赛事。",
-    "product": "产品",
-    "productAllMatches": "所有比赛",
+    "product": "探索",
     "productTournaments": "赛事",
     "productForum": "论坛",
-    "contribute": "参与贡献",
+    "contribute": "社区",
     "contributeEditPage": "编辑页面",
     "contributeAddTournament": "添加赛事",
     "contributeBecomePublisher": "成为发布者",
@@ -1788,7 +1857,9 @@
     "privacy": "隐私政策",
     "productOpenData": "OpenData",
     "productDiscordBot": "Discord 机器人",
-    "productResources": "资源"
+    "productResources": "资源",
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Twitch 机器人"
   },
   "forum": {
     "overview": {
@@ -1958,12 +2029,113 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "本月 Infomaniak 支出",
+      "title": "Data Explorer",
+      "subtitle": "本月使用情况和最新错误。访问权限在用户页面上授予。",
+      "enabledUsers": "拥有访问权限的用户",
+      "platformRequests": "额度内的问题",
+      "personalRequests": "使用自有密钥的问题",
+      "errorsLastWeek": "最近 7 天的错误",
+      "tabUsers": "用户",
+      "tabErrors": "错误",
+      "searchUsers": "搜索用户名",
+      "searchErrors": "搜索参考编号或用户名",
+      "columnUser": "用户",
+      "columnAccess": "访问权限",
+      "columnDate": "日期",
+      "columnError": "错误",
+      "accessGranted": "已授予",
+      "accessRemoved": "已移除",
+      "payload": "请求",
+      "empty": "暂无可显示的内容。",
+      "tabMonitoring": "监控",
+      "tabSettings": "设置",
+      "monitoring": {
+        "requests": "请求",
+        "clients": "客户端",
+        "queryTime": "总查询时间",
+        "p95": "查询时间第 95 百分位数",
+        "avgQueue": "平均等待时间",
+        "limited": "已限流",
+        "shed": "已拒绝（网站负载）",
+        "errors": "错误",
+        "requestsChart": "请求",
+        "loadChart": "网站负载",
+        "loadChartHint": "事件循环延迟（{elevated} ms 起警告，{critical} ms 起严重）、等待数据库连接的网站查询、运行中的低优先级查询（OpenData 和 Data Explorer）。",
+        "consumers": "主要客户端",
+        "consumersHint": "按查询时间排序。没有账号的访客按其 IP 地址的哈希值分组。",
+        "noRequests": "此时间段内没有请求。",
+        "columnClient": "客户端",
+        "columnTier": "级别",
+        "visitor": "访客 {hash}"
+      },
+      "settings": {
+        "accessTitle": "访问权限",
+        "accessMode": "谁可以使用 Data Explorer",
+        "accessModeHint": "管理 API 的工作人员始终可以访问。更改会在 15 秒内生效。",
+        "modes": {
+          "public": "向所有人开放",
+          "signedIn": "已登录账号",
+          "invite": "仅限受邀者（已授权的账号和组织、API 合作伙伴）",
+          "closed": "已关闭（仅限工作人员）"
+        },
+        "tiers": {
+          "anonymous": "没有账号的访客",
+          "user": "已登录账号",
+          "api": "受邀账号和 API 合作伙伴",
+          "staff": "工作人员"
+        },
+        "fields": {
+          "perMinute": "每分钟请求数",
+          "perHour": "每小时请求数",
+          "secondsPerHour": "每小时查询秒数",
+          "quota": "每月内含问题数"
+        },
+        "hints": {
+          "perMinute": "查询构建器的查询和提问合并计算。",
+          "perHour": "查询构建器的查询和提问合并计算。",
+          "secondsPerHour": "查询占用数据库的总时间，避免耗时的查询被无限重复执行。",
+          "quota": "每人由 GC Stats 付费的问题数。设为 0 时仅能使用个人密钥以及组织的密钥或配额。"
+        },
+        "save": "保存",
+        "saved": "设置已保存。",
+        "saveError": "部分数值无效。",
+        "saveFailed": "无法保存设置。",
+        "errors": {
+          "required": "此字段为必填项。",
+          "invalid": "此数值无效。",
+          "outOfRange": "请输入介于 {min} 和 {max} 之间的数值。"
+        }
+      }
+    },
     "timezone": {
-      "label": "后台时区",
-      "hint": "后台的所有日期都以此时区显示和编辑。",
       "changed": "后台时区已设置为 {timezone}。"
     },
+    "header": {
+      "theme": "主题",
+      "themeLight": "浅色",
+      "themeDark": "深色",
+      "themeSystem": "系统",
+      "administration": "管理",
+      "settings": "设置",
+      "settingsOpen": "打开设置",
+      "settingsLead": "仅应用于此浏览器。",
+      "language": "语言",
+      "timezone": "时区",
+      "timezoneNow": "当前时间",
+      "density": "显示",
+      "sidebarDensity": "侧边栏",
+      "densityNormal": "标准",
+      "densityCompact": "紧凑",
+      "densityNormalHint": "间距舒适，易于阅读。",
+      "densityCompactHint": "间距更小，屏幕可显示更多行。",
+      "selectPlaceholder": "选择",
+      "selectSearch": "搜索...",
+      "selectEmpty": "没有结果。"
+    },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "控制台",
       "groupContent": "内容",
       "organizations": "机构",
@@ -1973,11 +2145,10 @@
       "users": "用户",
       "roles": "角色与权限",
       "apiKeys": "API 密钥",
+      "apiSettings": "API 设置",
       "emotes": "表情",
       "pointTypes": "积分类型",
-      "newsLanguages": "新闻语言",
       "changeRequests": "修改请求",
-      "finance": "财务",
       "about": "关于 / 项目",
       "backToSite": "返回站点",
       "pendingChangeRequests": "待处理的变更请求",
@@ -1993,11 +2164,12 @@
       "sanctions": "处罚记录",
       "activityLog": "活动日志",
       "oauthClients": "OAuth 客户端",
-      "settings": "配置",
       "discordImages": "Discord 机器人图片",
       "rosterWatch": "名单监控",
       "teamRequests": "团队请求",
-      "resources": "资源"
+      "resources": "资源",
+      "opendata": "OpenData",
+      "coverage": "赛事覆盖"
     },
     "dashboard": {
       "title": "控制台",
@@ -2029,13 +2201,27 @@
         "empty": "暂无近期变更。",
         "deletedSubject": "已删除选手"
       },
+      "previousPage": "上一页",
+      "nextPage": "下一页",
       "causerSystem": "系统"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "邀请此账号：在 Data Explorer 仅限受邀者时可访问，并适用受邀账号的限制和内含问题额度。",
+        "statusGranted": "已授予访问权限",
+        "statusNotGranted": "无访问权限",
+        "grantButton": "授予访问权限",
+        "revokeButton": "移除访问权限",
+        "grantSuccess": "已授予访问权限。",
+        "revokeSuccess": "已移除访问权限。",
+        "error": {
+          "notFound": "该用户已不存在。"
+        }
+      },
       "title": "用户",
       "subtitle": "管理账户及角色分配。",
       "searchPlaceholder": "按用户名或邮箱搜索…",
-      "searchSubmit": "搜索",
       "columnUser": "用户",
       "columnEmail": "邮箱",
       "columnRoles": "角色",
@@ -2045,12 +2231,7 @@
       "never": "从未",
       "noResults": "未找到用户。",
       "view": "查看",
-      "editRoles": "编辑角色",
-      "editRolesTitle": "编辑角色，{username}",
-      "editRolesDescription": "仅限全局角色，战队/发布者范围的角色请在其他位置管理。",
-      "save": "保存",
       "cancel": "取消",
-      "saveSuccess": "角色已更新。",
       "backToList": "← 返回用户列表",
       "noUsername": "无用户名",
       "joinedOn": "注册于 <date></date>",
@@ -2061,30 +2242,6 @@
         "roleNotFound": "其中一个所选角色已不存在。",
         "selfDemote": "您不能移除自己的管理员权限。",
         "gameNotFound": "该游戏不存在。"
-      },
-      "authMethods": {
-        "heading": "身份验证",
-        "password": "密码",
-        "set": "已设置",
-        "notSet": "未设置",
-        "twoFactor": "双重身份验证",
-        "enabled": "已启用",
-        "disabled": "已禁用",
-        "disableTwoFactorButton": "禁用",
-        "disableTwoFactorConfirm": "确定要为该用户禁用双重身份验证吗？仅在已确认的、无法通过常规方式解决的锁定情况下执行此操作。",
-        "disableTwoFactorSuccess": "双重身份验证已禁用。",
-        "passkeys": "通行密钥",
-        "passkeyCount": "{count, plural, =0 {无} other {# 个通行密钥}}",
-        "oauthAccounts": "已绑定账户",
-        "none": "无",
-        "activeSessions": "活跃会话",
-        "revokeSessionsButton": "在所有设备退出登录",
-        "revokeSessionsConfirm": "确定要让该用户退出所有活跃会话吗？",
-        "revokeSessionsSuccess": "会话已撤销。",
-        "error": {
-          "notFound": "未找到该用户。",
-          "protectedTarget": "只有超级管理员才能对管理员账户执行此操作。"
-        }
       },
       "author": {
         "heading": "资讯作者权限",
@@ -2130,13 +2287,13 @@
       },
       "messagesPanel": {
         "title": "论坛消息"
-      }
+      },
+      "rolesManagedOnOsthelia": "角色在 Osthelia 上管理。"
     },
     "organizations": {
       "title": "机构",
       "subtitle": "管理机构（赛事组织者、制作团队、媒体）及其访问权限。",
       "searchPlaceholder": "名称、Slug 或 ID…",
-      "searchSubmit": "搜索",
       "columnName": "机构",
       "columnCountry": "国家",
       "columnTags": "标签",
@@ -2160,7 +2317,11 @@
         "submit": "创建",
         "cancel": "取消",
         "success": "{name} 已创建。",
-        "manage": "管理"
+        "manage": "管理",
+        "fieldOwner": "所有者",
+        "ownerDefault": "你（默认）",
+        "ownerSearch": "搜索账号…",
+        "ownerNoResults": "未找到账号。"
       },
       "edit": {
         "backToList": "← 返回机构列表",
@@ -2242,8 +2403,7 @@
           "staff": "工作人员",
           "people": "人员",
           "apiKeys": "API 密钥",
-          "logs": "日志",
-          "veto": "地图禁用"
+          "logs": "日志"
         },
         "accessPermissionNames": {
           "organization_profile_edit": "编辑资料（名称、社交账号、标签）",
@@ -2268,14 +2428,12 @@
           "organization_people_link_user": "将人员绑定至用户账户",
           "organization_people_edit_profile": "编辑人员资料（基本及高级信息）",
           "organization_api_keys_manage": "管理该机构的 API 密钥",
-          "organization_logs_view": "查看组织日志",
-          "organization_veto_manage": "管理所主办赛事的实时地图禁用"
+          "organization_logs_view": "查看组织日志"
         },
         "accessError": {
           "notFound": "未找到该机构。"
         },
         "memberPast": "历史成员",
-        "memberHistoryTitle": "历史记录",
         "memberAddFromLabel": "起始",
         "memberAddUntilLabel": "截止",
         "memberDelete": "删除",
@@ -2288,7 +2446,6 @@
         "memberAddPersonNoResults": "无结果。",
         "memberAddRole": "角色",
         "memberAddSubmit": "添加",
-        "memberAddSubmitting": "添加中…",
         "role": {
           "owner": "所有者",
           "president": "会长",
@@ -2339,21 +2496,69 @@
           "lastOwner": "该机构必须始终保留至少一位所有者。",
           "ownerOnly": "只有所有者才能授予或修改所有者角色。",
           "userNotFound": "未找到该账户。",
-          "alreadyHasAccess": "该账户已拥有此机构的访问权限。"
+          "alreadyHasAccess": "该账户已拥有此机构的访问权限。",
+          "openConflict": "该角色已存在一条进行中的记录。",
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
         },
-        "fieldGames": "游戏"
+        "fieldGames": "游戏",
+        "viewPublic": "查看公开页面",
+        "currentMembers": "{count, plural, other {当前成员 # 人}}",
+        "saveError": "部分字段无效。",
+        "accessSaveSuccess": "权限已更新。",
+        "memberAddSuccess": "成员已添加。",
+        "memberEditSuccess": "成员已更新。",
+        "memberDeleteSuccess": "成员已移除。",
+        "memberDeleteError": "该成员已不存在。",
+        "memberAddDescription": "将人员添加到此组织的公开阵容。",
+        "memberEditTitle": "编辑 {handle}",
+        "memberEditDescription": "修改此成员的角色和日期。",
+        "memberColumnMember": "成员",
+        "memberColumnStatus": "身份类型",
+        "memberCurrent": "当前",
+        "memberEdit": "编辑",
+        "memberSearchPlaceholder": "搜索成员…",
+        "memberFilterLabel": "成员状态",
+        "memberFilterAll": "全部 ({count})",
+        "memberFilterCurrent": "当前 ({count})",
+        "memberFilterPast": "过往 ({count})",
+        "accessColumnAccount": "账户",
+        "accessEdit": "编辑角色",
+        "accessSearchPlaceholder": "搜索账号…",
+        "accessAddDescription": "授予账号访问此组织控制面板的权限。",
+        "accessEditTitle": "{name} 的角色",
+        "accessEditDescription": "修改此账号的控制面板角色。",
+        "memberConflictTitle": "结束进行中的记录？",
+        "memberConflictDescription": "{handle} 已有一条角色为 {role} 的进行中记录。保存后，该记录将在本记录的开始日期结束。",
+        "memberConflictConfirm": "结束并保存",
+        "logoUploadFromHint": "留空表示一直以来。",
+        "logoSinceAlways": "一直以来",
+        "logoUntilOngoing": "进行中"
       },
       "filterKindLabel": "组织类型",
       "filterKindAll": "所有组织",
       "filterKindStandalone": "普通组织",
-      "filterKindTeam": "战队组织"
+      "filterKindTeam": "战队组织",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "授予此组织访问权限",
+        "quota": "每月包含提问次数",
+        "quotaHint": "从平台预算中划拨。设为 0 时，组织只能使用自己的密钥。",
+        "save": "保存",
+        "saved": "Data Explorer 访问权限已保存。",
+        "errors": {
+          "notFound": "该组织已不存在。",
+          "required": "请输入提问次数。",
+          "invalid": "请输入 0 到 1000000 之间的整数。",
+          "budget": "平台预算仅剩 {available} 次提问。",
+          "failed": "无法保存访问权限。"
+        }
+      }
     },
     "teams": {
       "title": "战队",
       "subtitle": "管理战队资料及名单。",
       "searchPlaceholder": "名称、ID 或 VLR ID…",
       "searchPlaceholderLol": "名称或 ID…",
-      "searchSubmit": "搜索",
       "activeWithinLabel": "近期活跃度",
       "activeWithinAny": "任意时间",
       "activeWithin60": "最近 60 天内活跃",
@@ -2389,13 +2594,13 @@
         "deleteSuccess": "战队已删除。",
         "deleteError": {
           "notFound": "未找到该战队。",
-          "inUse": "该战队仍有比赛或赛事历史记录，无法删除。"
+          "inUse": "该战队仍有比赛或赛事历史记录，无法删除。",
+          "inTournaments": "该队伍已报名：{tournaments}。请先将其移出，或合并到其他队伍。"
         },
         "sectionProfile": "资料",
         "sectionSocials": "社交链接",
         "sectionTags": "粉丝标签",
         "sectionRoster": "名单",
-        "rosterHistoryTitle": "历史记录",
         "sectionNameHistory": "曾用名历史",
         "sectionLogo": "商标",
         "fieldName": "名称",
@@ -2418,8 +2623,6 @@
         "tagsEmpty": "暂无标签。",
         "tagsRemove": "移除",
         "nameHistoryEmpty": "暂无曾用名记录。",
-        "nameHistoryPeriod": "{since} → {until}",
-        "nameHistoryOngoing": "{since} → 至今",
         "nameHistoryHidden": "已隐藏",
         "nameHistoryShow": "显示",
         "nameHistoryHide": "隐藏",
@@ -2481,6 +2684,30 @@
           "notFound": "该名单记录已不存在。"
         },
         "rosterEmpty": "暂无活跃成员。",
+        "saveError": "部分字段无效。",
+        "statusActive": "生效中",
+        "statusInactive": "已解散",
+        "currentMembers": "{count, plural, =0 {当前没有成员} other {当前成员 # 人}}",
+        "rosterColumnMember": "成员",
+        "rosterColumnLanes": "分路",
+        "rosterColumnStatus": "身份类型",
+        "rosterCurrent": "当前",
+        "rosterEdit": "编辑",
+        "rosterEditTitle": "编辑 {handle}",
+        "rosterEditDescription": "修改此阵容记录的角色、日期和来源。",
+        "rosterAddDescription": "选择一名人员，然后设置其在该战队的角色和任职日期。",
+        "rosterAddSuccess": "已将成员添加到阵容。",
+        "rosterEditSuccess": "阵容记录已更新。",
+        "rosterDeleteSuccess": "阵容记录已删除。",
+        "rosterSearchPlaceholder": "搜索成员…",
+        "rosterFilterLabel": "阵容筛选",
+        "rosterFilterAll": "全部 ({count})",
+        "rosterFilterCurrent": "当前 ({count})",
+        "rosterFilterPast": "历史 ({count})",
+        "nameHistoryAddDescription": "记录该战队曾经使用的名称及使用时间段。",
+        "nameHistoryAddSuccess": "已将名称添加到历史记录。",
+        "nameHistoryDeleteSuccess": "已从历史记录中删除名称。",
+        "nameHistoryToday": "今天",
         "rosterAddTitle": "添加成员",
         "rosterAddPersonLabel": "人员",
         "rosterAddPersonPlaceholder": "选择…",
@@ -2516,7 +2743,8 @@
           "empty": "请选择一张图片。",
           "requiresLeft": "勾选“已离开战队”后才能填写离开日期。",
           "invalidDiscordId": "请输入有效的 Discord 用户 ID(17 到 20 位数字)或服务器邀请链接(discord.gg/...)。",
-          "invalidEmail": "请输入有效的邮箱地址。"
+          "invalidEmail": "请输入有效的邮箱地址。",
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
         },
         "fieldOrganization": "组织",
         "organizationPlaceholder": "选择组织",
@@ -2524,7 +2752,12 @@
         "organizationNoResults": "未找到组织",
         "organizationClear": "移除",
         "organizationHint": "关联的组织将失去公开页面：其成员会显示为该战队的工作人员，并且可在后台管理该战队比赛的直播。",
-        "discordHint": "Discord 用户 ID(开发者模式,右键点击个人资料,复制用户 ID)或服务器邀请链接。"
+        "discordHint": "Discord 用户 ID(开发者模式,右键点击个人资料,复制用户 ID)或服务器邀请链接。",
+        "rosterAddUntilLabel": "离开于",
+        "rosterInactiveSince": "自 {date} 起不再活跃",
+        "logoUploadFromHint": "留空表示一直以来。",
+        "logoSinceAlways": "一直以来",
+        "logoUntilOngoing": "进行中"
       },
       "merge": {
         "title": "合并战队",
@@ -2566,7 +2799,6 @@
       "subtitle": "管理选手资料及战队归属。",
       "searchPlaceholder": "用户名、ID 或 VLR ID…",
       "searchPlaceholderLol": "用户名、ID 或 Riot ID…",
-      "searchSubmit": "搜索",
       "activeWithinLabel": "近期活跃度",
       "activeWithinAny": "任意时间",
       "activeWithin60": "最近 60 天内活跃",
@@ -2648,7 +2880,6 @@
         "aliasesAdd": "添加",
         "aliasesEmpty": "暂无别名。",
         "aliasesRemove": "移除",
-        "sectionIdentifiers": "标识符",
         "fieldValId": "Riot ID",
         "fieldEsportsPuuids": "电竞 PUUID",
         "esportsPuuidsHint": "一名选手可以拥有多个电竞账号。抓取地图时发现的账号会添加到这里。",
@@ -2672,6 +2903,7 @@
         "fieldCountryPlaceholder": "搜索国家…",
         "fieldCountryClear": "（无）",
         "fieldPronouns": "代词",
+        "fieldBirthDate": "出生日期",
         "fieldPronounsNone": "（未指定）",
         "pronounFeminine": "她",
         "pronounMasculine": "他",
@@ -2684,7 +2916,6 @@
         "save": "保存",
         "saveSuccess": "资料已更新。",
         "historyEmpty": "暂无历史记录。",
-        "historyPastTitle": "历史记录",
         "historyPast": "历史战队",
         "historyInactiveSinceLabel": "不再活跃起始于",
         "historyAddTitle": "添加战队",
@@ -2711,6 +2942,8 @@
         "error": {
           "puuidInvalid": "{puuid} 不是有效的 PUUID（不含空格，最多 255 个字符）。",
           "puuidTaken": "{puuid} 已属于 {handle}。",
+          "birthDateFuture": "出生日期不能是将来的日期。",
+          "birthDateTooOld": "出生日期不能早于1900年。",
           "required": "此字段为必填项。",
           "tooLong": "此字段过长。",
           "invalid": "值无效。",
@@ -2730,7 +2963,8 @@
           "saveFailed": "无法保存徽标。请稍后再试。",
           "empty": "请选择一张图片。",
           "invalidDiscordId": "请输入有效的 Discord 用户 ID(17 到 20 位数字)或服务器邀请链接(discord.gg/...)。",
-          "requiresLeft": "勾选“已离开战队”后才能填写离开日期。"
+          "requiresLeft": "勾选“已离开战队”后才能填写离开日期。",
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
         },
         "fieldDiscordId": "Discord",
         "discordIdHint": "Discord 用户 ID(开发者模式,右键点击个人资料,复制用户 ID)或服务器邀请链接。",
@@ -2753,21 +2987,50 @@
         "riotAccountErrorHeldByOther": "此 Riot 账号已属于 {handle}。",
         "riotAccountErrorAlreadyOnPlayer": "该选手已有此 Riot 账号。",
         "riotAccountErrorGeneric": "无法更改 Riot 账号。",
-        "sectionGames": "游戏",
-        "gamesHint": "一个人，每个游戏一份资料。名称、国家、代词、简介、别名、社交链接、照片和绑定账户是共享的，其余内容属于各个游戏。",
         "sharedHint": "名称、国家、代词、简介、别名、社交链接和照片与此人的其他游戏共享。",
-        "gameCurrent": "当前游戏",
-        "gameHasProfile": "已有资料",
         "gameNoProfile": "暂无资料",
-        "gameOpen": "打开",
         "gameAddButton": "添加到 {game}",
-        "gameAdding": "正在添加...",
         "gameAddSuccess": "已添加到 {game}。",
         "gameAddError": {
           "invalidGame": "该游戏不存在。",
           "notFound": "该选手已不存在。",
           "alreadyThere": "该选手在此游戏中已有资料。"
-        }
+        },
+        "saveError": "部分值无效，请检查标记的字段。",
+        "statusActive": "生效中",
+        "statusInactive": "已解散",
+        "sectionGameData": "{game} 数据",
+        "gameDataHint": "仅适用于此游戏。该人员的其他游戏保留各自的数据。",
+        "historyColumnTeam": "战队",
+        "historyColumnLanes": "分路",
+        "historyColumnStatus": "身份类型",
+        "historyCurrent": "当前",
+        "historyEdit": "编辑",
+        "historyEditTitle": "编辑在 {team} 的经历",
+        "historyEditDescription": "此经历的角色、日期和来源。",
+        "historyAddDescription": "添加该选手在某支战队的经历。",
+        "historyAddSuccess": "已将战队添加到历史记录。",
+        "historyEditSuccess": "经历已更新。",
+        "historyDeleteSuccess": "经历已删除。",
+        "historySearchPlaceholder": "搜索战队…",
+        "historyFilterLabel": "筛选战队历史",
+        "historyFilterAll": "全部 ({count})",
+        "historyFilterCurrent": "当前 ({count})",
+        "historyFilterPast": "过往 ({count})",
+        "linkedAccountLinked": "账号已关联。",
+        "linkedAccountUnlinked": "账号已解除关联。",
+        "gameAddConfirmTitle": "创建 {game} 资料？",
+        "gameAddConfirmDescription": "{handle} 将获得一份 {game} 资料。名称、国家、照片及其他共享数据会被沿用，其余内容从空白开始。",
+        "gameAddConfirmSubmit": "创建资料",
+        "deleteChooseDescription": "{handle} 在多个游戏中都有资料。请选择要删除的资料，此操作无法撤销。",
+        "deleteChooseLabel": "要删除的资料",
+        "deleteChooseGame": "{game} 资料",
+        "deleteGameError": "{game}：{reason}",
+        "historyAddUntilLabel": "离开于",
+        "historyInactiveSince": "自 {date} 起不再活跃",
+        "logoUploadFromHint": "留空表示一直以来。",
+        "logoSinceAlways": "一直以来",
+        "logoUntilOngoing": "进行中"
       },
       "merge": {
         "title": "合并选手",
@@ -2843,106 +3106,9 @@
         "notFound": "Riot 没有此请求的数据：账号或比赛不存在，或不在此地区。"
       }
     },
-    "finance": {
-      "title": "财务",
-      "subtitle": "支撑公开 /finance 页面的账目。",
-      "searchPlaceholder": "按标签搜索…",
-      "searchSubmit": "搜索",
-      "typeLabel": "类型",
-      "typeAny": "任意类型",
-      "typeIncome": "收入",
-      "typeExpense": "支出",
-      "statIncome": "总收入",
-      "statExpense": "总支出",
-      "statNet": "净额",
-      "columnDate": "日期",
-      "columnLabel": "标签",
-      "columnCategory": "类别",
-      "columnAmount": "金额",
-      "noResults": "未找到记录。",
-      "editButton": "编辑",
-      "deleteButton": "删除",
-      "confirmTitle": "确认删除",
-      "deleteConfirm": "确定要永久删除“{label}”吗？此操作无法撤销。",
-      "deleteSuccess": "记录已删除。",
-      "cancel": "取消",
-      "save": "保存",
-      "saving": "保存中…",
-      "fieldDate": "日期",
-      "fieldType": "类型",
-      "fieldLabel": "标签",
-      "fieldCategory": "类别",
-      "fieldCustomCategory": "自定义类别",
-      "fieldAmount": "金额",
-      "fieldCurrency": "货币",
-      "fieldAmountEur": "金额（欧元）",
-      "fieldAmountUsd": "金额（美元）",
-      "fieldDescription": "描述",
-      "fieldSourceUrl": "来源链接",
-      "fieldSourceUrlHint": "可填写收据、发票或捐款页面的链接。",
-      "category": {
-        "Donation": "捐赠",
-        "Advertising": "广告",
-        "Infrastructure": "基础设施",
-        "Software & Licenses": "软件与授权",
-        "Other": "其他"
-      },
-      "create": {
-        "button": "添加记录",
-        "title": "添加一条财务记录",
-        "description": "输入一个金额及货币，系统会同时存储欧元和美元金额，按实时欧元/美元汇率换算。",
-        "success": "记录已创建。",
-        "staleRate": "实时欧元/美元汇率暂不可用，此记录已按 1:1 汇率换算，请检查并更正金额。"
-      },
-      "edit": {
-        "title": "编辑财务记录",
-        "description": "此处可直接编辑两种存储金额（欧元与美元）。",
-        "updateSuccess": "记录已更新。"
-      },
-      "error": {
-        "invalid": "值无效。",
-        "required": "此字段为必填项。",
-        "tooShort": "内容过短。",
-        "tooLong": "内容过长。",
-        "notFound": "未找到该记录。"
-      }
-    },
     "about": {
       "title": "关于 / 项目",
       "subtitle": "公开 /about 页面的内容板块及展示项目。",
-      "sections": {
-        "heading": "板块",
-        "empty": "暂无板块。",
-        "noContent": "暂无内容。",
-        "createButton": "添加板块",
-        "editButton": "编辑",
-        "deleteButton": "删除",
-        "deleteConfirm": "确定要永久删除板块“{key}”吗？此操作无法撤销。",
-        "deleteSuccess": "板块已删除。",
-        "createTitle": "添加板块",
-        "createDescription": "该键用于标识此板块在公开页面上的位置，创建后不可更改。",
-        "editTitle": "编辑板块，{key}",
-        "editDescription": "标题及内容，双语（FR/EN）。",
-        "saveSuccess": "板块已保存。",
-        "cancel": "取消",
-        "save": "保存",
-        "saving": "保存中…",
-        "fieldKey": "键",
-        "fieldKeyHint": "仅限小写字母、数字及连字符（例如“mission”）。",
-        "fieldTitleFr": "标题（FR）",
-        "fieldTitleEn": "标题（EN）",
-        "fieldContentFr": "内容（FR）",
-        "fieldContentEn": "内容（EN）",
-        "fieldOrder": "显示顺序",
-        "error": {
-          "required": "此字段为必填项。",
-          "tooLong": "内容过长。",
-          "invalid": "值无效。",
-          "invalidKey": "仅限小写字母、数字及连字符。",
-          "keyTaken": "已存在使用该键的板块。",
-          "notFound": "未找到该板块。"
-        }
-      },
       "projects": {
         "heading": "项目",
         "empty": "暂无项目。",
@@ -3021,7 +3187,6 @@
           "colRoles": "角色",
           "colCategory": "分类",
           "colVisible": "可见性",
-          "colActions": "操作",
           "editButton": "编辑",
           "editDescription": "分类、显示角色及在公开关于页面上的可见性。",
           "saveSuccess": "成员设置已保存。",
@@ -3050,7 +3215,6 @@
       "title": "API 密钥",
       "subtitle": "签发给任何用户或机构的所有 API 密钥，任何密钥（个人或机构）的创建及生命周期管理都只能在此处进行。",
       "searchPlaceholder": "客户端名称、用户名、ID…",
-      "searchSubmit": "搜索",
       "heading": "API 密钥",
       "columnUser": "所有者",
       "columnClientName": "客户端",
@@ -3117,7 +3281,8 @@
       },
       "tabs": {
         "partner": "合作伙伴密钥",
-        "public": "公开密钥"
+        "public": "公开密钥",
+        "settings": "设置"
       }
     },
     "apiKeyStats": {
@@ -3222,7 +3387,6 @@
       "title": "表情",
       "subtitle": "可在论坛及反应中使用的表情。",
       "searchPlaceholder": "表情名称…",
-      "searchSubmit": "搜索",
       "heading": "表情",
       "columnName": "名称",
       "columnSource": "来源",
@@ -3231,7 +3395,6 @@
       "statusInactive": "已停用",
       "statusLabel": "状态",
       "statusAny": "任意状态",
-      "resultsCount": "{count} 个表情",
       "empty": "暂无表情。",
       "createButton": "添加表情",
       "editButton": "编辑",
@@ -3279,7 +3442,6 @@
       "title": "积分类型",
       "subtitle": "赛事可绑定的命名积分体系，每种都有各自的有效期。",
       "searchPlaceholder": "名称或标签…",
-      "searchSubmit": "搜索",
       "heading": "积分类型",
       "columnName": "名称",
       "columnStartDate": "开始日期",
@@ -3317,7 +3479,6 @@
       },
       "logo": {
         "sectionLogo": "商标",
-        "logoNoneYet": "暂无商标。",
         "logoHistoryEmpty": "暂无商标历史。",
         "logoHistoryHidden": "已隐藏",
         "logoUploadButton": "上传商标",
@@ -3360,8 +3521,12 @@
           "storageFailed": "无法将图片保存到存储。请稍后再试。",
           "saveFailed": "无法保存徽标。请稍后再试。",
           "empty": "请选择一张图片。",
-          "notFound": "该商标已不存在。"
-        }
+          "notFound": "该商标已不存在。",
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
+        },
+        "logoUploadFromHint": "留空表示一直以来。",
+        "logoSinceAlways": "一直以来",
+        "logoUntilOngoing": "进行中"
       },
       "adjustmentsButton": "调整",
       "adjustments": {
@@ -3412,52 +3577,10 @@
         }
       }
     },
-    "newsLanguages": {
-      "title": "新闻语言",
-      "subtitle": "资讯文章可选择的语言，适用于控制台及公开站点。",
-      "searchPlaceholder": "代码或名称…",
-      "searchSubmit": "搜索",
-      "heading": "语言",
-      "columnCode": "代码",
-      "columnName": "名称",
-      "columnSortOrder": "顺序",
-      "columnStatus": "状态",
-      "statusActive": "启用",
-      "statusInactive": "已停用",
-      "empty": "暂无语言。",
-      "createButton": "添加语言",
-      "editButton": "编辑",
-      "deleteButton": "删除",
-      "createTitle": "添加语言",
-      "editTitle": "编辑语言",
-      "dialogDescription": "已停用的语言不再出现在新文章的语言选择器或公开筛选器中，但已用该语言撰写的文章会继续显示。",
-      "fieldCode": "代码",
-      "fieldCodeHint": "例如“en”“fr”“zh_Hans”，创建后不可更改。",
-      "fieldName": "显示名称",
-      "fieldSortOrder": "显示顺序",
-      "fieldIsActive": "启用",
-      "cancel": "取消",
-      "save": "保存",
-      "saving": "保存中…",
-      "createSuccess": "语言已创建。",
-      "updateSuccess": "语言已更新。",
-      "deleteSuccess": "语言已删除。",
-      "deleteConfirm": "确定要永久删除语言“{name}”吗？",
-      "confirmTitle": "确认删除",
-      "error": {
-        "required": "此字段为必填项。",
-        "tooLong": "内容过长。",
-        "invalid": "代码无效（例如“en”“zh_Hans”）。",
-        "duplicate": "该代码已存在。",
-        "notFound": "未找到该语言。",
-        "inUse": "无法删除：仍有至少一篇文章使用该语言。"
-      }
-    },
     "changeRequests": {
       "title": "修改请求",
       "subtitle": "通过公开战队/选手页面的“建议编辑”提交的修改提案。",
       "searchPlaceholder": "对象或申请人用户名…",
-      "searchSubmit": "搜索",
       "statusLabel": "状态",
       "statusAny": "任意状态",
       "statusPending": "待审核",
@@ -3511,6 +3634,7 @@
           "invalidRole": "该角色已不再有效。",
           "invalidLane": "有一条分路无效。",
           "logoNotFound": "该商标记录已不存在。",
+          "logoOverlap": "该时间段与历史记录中的另一个标志重叠。",
           "alreadyLinked": "该选手已绑定至另一个账户。",
           "unknownField": "不受支持的字段。",
           "unknown": "未知错误。",
@@ -3525,6 +3649,7 @@
         "actionSuccess": "条目已处理。",
         "actionError": "出现了错误。",
         "field": {
+          "birthDate": "出生日期",
           "roster": "战队变更（自动检测）",
           "membership_add": "新增名单记录",
           "membership_edit": "修改名单记录",
@@ -3543,7 +3668,16 @@
           "deletedAccount": "已删除账户",
           "replyPlaceholder": "回复申请人…",
           "send": "发送",
-          "error": "出现了错误。"
+          "error": "出现了错误。",
+          "requesterTag": "申请人",
+          "closed": "该请求已处理，讨论已关闭。",
+          "errors": {
+            "bodyRequired": "请先输入消息。",
+            "bodyTooLong": "消息过长（最多 2000 个字符）。",
+            "notFound": "此修改请求已不存在。",
+            "notAuthorized": "你无权在此发言。",
+            "resolved": "该请求已处理，讨论已关闭。"
+          }
         },
         "requesterNoPlayer": "申请者未关联选手账号。",
         "requesterPlayerMatch": "已关联选手账号：{handle}，即被编辑的资料。",
@@ -3551,14 +3685,25 @@
         "requesterTeamMatch": "已关联选手账号：{handle}，在被编辑队伍的阵容中。",
         "requesterTeamOther": "已关联选手账号：{handle}，不在被编辑队伍的阵容中。",
         "joinSource": "加入来源",
-        "leftSource": "离队来源"
+        "leftSource": "离队来源",
+        "itemsHeading": "建议的修改",
+        "networks": {
+          "linked": "账号已关联到此资料",
+          "linkedOther": "资料已关联到其他账号 ({username})",
+          "notLinked": "账号未关联到此资料",
+          "account": "账号社交网络（登录）",
+          "profile": "资料社交网络",
+          "match": "匹配",
+          "noAccountNetworks": "账号未连接任何社交网络。",
+          "noProfileNetworks": "资料中没有社交网络。"
+        },
+        "alreadyResolved": "该请求已处理过。请刷新页面。"
       }
     },
     "roles": {
       "title": "角色与权限",
       "subtitle": "全局角色及其授予的权限，仅超级管理员可用。",
       "searchPlaceholder": "搜索角色…",
-      "searchSubmit": "搜索",
       "noResults": "未找到角色。",
       "columnName": "角色",
       "columnMembers": "成员",
@@ -3569,7 +3714,7 @@
       "allPermissions": "所有权限",
       "protectedBadge": "受保护",
       "protectedRoleHint": "超级管理员始终拥有全部权限，无法编辑。",
-      "backToList": "← 返回角色列表",
+      "backToList": "返回角色列表",
       "fieldName": "名称",
       "save": "保存",
       "saveSuccess": "已保存。",
@@ -3584,12 +3729,10 @@
         "users": "用户",
         "teams": "战队",
         "players": "选手",
-        "finance": "财务",
         "about": "关于 / 项目",
         "apiKeys": "API 密钥",
         "emotes": "表情",
         "pointTypes": "积分类型",
-        "newsLanguages": "新闻语言",
         "organizations": "机构",
         "changeRequests": "修改请求",
         "tournaments": "赛事",
@@ -3602,7 +3745,8 @@
         "settings": "配置",
         "rosterWatch": "名单监控",
         "teamRequests": "团队请求",
-        "resources": "资源"
+        "resources": "资源",
+        "coverage": "赛事覆盖"
       },
       "permissionNames": {
         "admin_access": "访问管理面板",
@@ -3619,8 +3763,6 @@
         "players_edit": "编辑选手（资料、战队历史、绑定账户）",
         "players_delete": "删除选手",
         "players_merge": "合并选手",
-        "finance_view": "查看财务账目",
-        "finance_manage": "管理财务账目（创建、编辑、删除）",
         "about_view": "查看关于页面内容",
         "about_manage": "管理关于页面内容（板块、项目）",
         "api_keys_view": "查看 API 密钥",
@@ -3629,8 +3771,6 @@
         "emotes_manage": "管理表情（创建、编辑、删除）",
         "point_types_view": "查看积分类型",
         "point_types_manage": "管理积分类型（创建、编辑、删除）",
-        "news_languages_view": "查看新闻语言",
-        "news_languages_manage": "管理新闻语言（创建、编辑、删除）",
         "organizations_view": "查看机构",
         "organizations_edit": "编辑机构（资料、商标、标签）",
         "organizations_manage_access": "管理机构访问权限（权限上限、成员、所有者）",
@@ -3658,7 +3798,9 @@
         "team_requests_view": "查看团队请求",
         "team_requests_manage": "准备并跟进发送给团队的信息请求",
         "resources_view": "查看资源",
-        "resources_manage": "管理资源"
+        "resources_manage": "管理资源",
+        "coverage_view": "查看关注的赛事",
+        "coverage_manage": "管理关注的赛事"
       },
       "create": {
         "button": "新建角色",
@@ -3668,14 +3810,6 @@
         "submit": "创建",
         "success": "角色已创建。"
       },
-      "memberAddPlaceholder": "选择一个用户…",
-      "memberAddSearchPlaceholder": "按用户名或邮箱搜索…",
-      "memberAddNoResults": "无结果。",
-      "memberAddSubmit": "添加",
-      "memberAdded": "成员已添加。",
-      "memberRemove": "移除",
-      "memberRemoveConfirm": "确定要将 {username} 从此角色中移除吗？",
-      "memberRemoved": "成员已移除。",
       "membersEmpty": "暂无成员。",
       "error": {
         "nameRequired": "此字段为必填项。",
@@ -3686,7 +3820,8 @@
         "protectedRole": "超级管理员角色无法编辑或删除，它始终拥有全部权限。",
         "userNotFound": "未找到该用户。",
         "selfDemote": "您不能移除自己的管理员权限。"
-      }
+      },
+      "managedOnOsthelia": "成员在 Osthelia 上通过群组 {group} 管理。"
     },
     "filters": {
       "button": "筛选",
@@ -3696,13 +3831,126 @@
       "valuePlaceholder": "值…",
       "addAnother": "添加另一个筛选条件",
       "apply": "应用",
-      "clear": "清除"
+      "clear": "清除",
+      "remove": "移除筛选"
     },
     "tournaments": {
+      "grid": {
+        "heading": "GRID 实时数据",
+        "fieldId": "GRID 赛事 ID",
+        "hint": "系统会根据队伍和开赛时间自动将比赛关联到 GRID 系列赛。也可以在比赛编辑页面手动关联或取消关联。",
+        "notConfigured": "此服务器未配置 GRID API 密钥。",
+        "save": "保存并检测",
+        "remove": "移除",
+        "saved": "{count, plural, =0 {没有新关联的比赛} other {已关联 # 场比赛}}",
+        "removed": "已移除 GRID 赛事",
+        "linkedCount": "{total} 场比赛中已关联 {linked} 场",
+        "notLinked": "未关联",
+        "versus": "vs",
+        "error": {
+          "required": "请输入 GRID 赛事 ID。",
+          "invalid": "赛事 ID 只能包含数字。",
+          "notConfigured": "此服务器未配置 GRID API 密钥。",
+          "notFound": "GRID 上没有此 ID 的赛事，或密钥无权访问。",
+          "unavailable": "无法连接 GRID，请稍后重试。",
+          "tournamentMissing": "该赛事已不存在。"
+        }
+      },
+      "rosters": {
+        "title": "赛事名单",
+        "back": "返回 {name}",
+        "importHeading": "从文本导入",
+        "modeLabel": "文本内容为",
+        "mode": {
+          "single": "单个名单",
+          "multi": "多个名单",
+          "teams": "战队列表"
+        },
+        "targetLabel": "参赛方",
+        "targetNone": "尚未报名",
+        "targetHint": "接收该名单的参赛方。保留“尚未报名”即可在下一步选择战队。",
+        "textLabel": "粘贴的文本",
+        "textHint": {
+          "single": "推文、网页或列表均可。可识别：@账号、Riot ID（name#tag）、名字以及职位，例如 (C) 教练、(AC) 助理教练、(M) 经理、IGL、SUB。",
+          "multi": "每支战队一个区块，区块之间用空行分隔。区块第一行为战队名称，后面可附上其 X 账号。",
+          "teams": "每行一支战队。仅为战队报名，不改动任何名单。"
+        },
+        "analyse": "读取文本",
+        "analysing": "正在查找账号…",
+        "entrantsHeading": "参赛方",
+        "noEntrants": "暂无参赛方报名。",
+        "noRoster": "尚未录入名单",
+        "edit": "编辑",
+        "reviewHeading": "保存前请核对",
+        "relayWarning": "部分 Riot 账号未能查询，请核对按名字匹配的选手。",
+        "ignoredLines": "{count, plural, other {已忽略 # 行}}",
+        "team": "战队",
+        "newTeamName": "新战队名称",
+        "teamPlaceholder": "选择一支战队…",
+        "search": "搜索…",
+        "noTeam": "未找到战队。",
+        "createTeam": "创建战队",
+        "readAs": "原文写作“{name}”",
+        "discard": "舍弃",
+        "teamOnly": "仅为战队报名，其名单保持不变。",
+        "replaces": "{count, plural, other {保存将替换已录入的 # 名成员。}}",
+        "via": {
+          "account": "Riot 账号",
+          "twitter": "X 账号",
+          "name": "仅名字"
+        },
+        "newPerson": "新选手",
+        "toPick": "待选择",
+        "include": "包含",
+        "handle": "选手名称",
+        "playerPlaceholder": "选择一名选手…",
+        "noPlayer": "未找到选手。",
+        "roleLabel": "职位",
+        "pickExisting": "选择已有选手",
+        "createPerson": "新建",
+        "removeMember": "移除",
+        "addMember": "添加成员",
+        "save": "保存",
+        "saving": "保存中…",
+        "cancel": "取消",
+        "saved": "已保存 {teams, plural, other {# 支战队}}和 {players, plural, other {# 名成员}}。",
+        "role": {
+          "player": "选手",
+          "player-igl": "选手（指挥）",
+          "sub": "替补",
+          "stand_in": "Stand in",
+          "coach": "教练",
+          "assistant coach": "助理教练",
+          "performance coach": "状态教练",
+          "analyst": "分析师",
+          "manager": "经理"
+        },
+        "error": {
+          "required": "此字段为必填项。",
+          "invalid": "无效的值。",
+          "tooLong": "内容过长。",
+          "tooMany": "一次处理的战队或成员过多。",
+          "notFound": "未找到，请刷新页面。",
+          "duplicate": "此人以相同职位出现了两次。",
+          "duplicateTeam": "该战队出现了两次。",
+          "tournamentNotFound": "未找到该赛事。",
+          "entrantNotFound": "未找到该参赛方。",
+          "createForbidden": "你无权创建选手，请选择已有选手。",
+          "createTeamForbidden": "你无权创建战队，请选择已有战队。",
+          "accountHeld": "该账号已属于某位选手，请选择该选手。",
+          "textRequired": "请先粘贴文本。",
+          "textTooLong": "文本过长。",
+          "modeInvalid": "无效的值。",
+          "nothingFound": "未在此文本中找到任何选手或战队。",
+          "checkFields": "请检查标出的字段。",
+          "unexpected": "出错了，请重试。",
+          "teamExists": "已存在同名战队，请直接选择。"
+        },
+        "ambiguousTeam": "有多支战队匹配该名称，请选择一支。"
+      },
       "title": "赛事",
       "subtitle": "创建及管理赛事及其阶段、对阵表和参赛方。",
       "searchPlaceholder": "赛事名称…",
-      "searchSubmit": "搜索",
       "heading": "赛事",
       "statTotal": "赛事总数",
       "columnName": "名称",
@@ -3791,6 +4039,7 @@
         "hasPlayedMatches": "无法删除：该赛事已有已进行的比赛，请先移除其阶段/对阵表。"
       },
       "entrants": {
+        "rostersButton": "名单",
         "heading": "参赛方",
         "empty": "暂无参赛方报名。",
         "quickAddHeading": "快速添加",
@@ -3800,7 +4049,6 @@
         "quickAddCreatePlaceholder": "或创建一支新战队并添加…",
         "quickAddCreateButton": "创建并添加",
         "quickAddSuccess": "战队已添加。",
-        "columnSeed": "种子序号",
         "columnName": "名称",
         "columnType": "类型",
         "editButton": "编辑",
@@ -3840,7 +4088,8 @@
           "alreadyRegistered": "该战队已报名此赛事。",
           "teamNotFound": "未找到该战队。",
           "sameTournament": "来源不能是当前赛事。",
-          "pointTypeNotFound": "未找到积分类型。"
+          "pointTypeNotFound": "未找到积分类型。",
+          "inMatches": "无法移除：比赛 {matches} 仍在使用该参赛者。"
         },
         "columnQualification": "晋级来源",
         "originAuto": "自动",
@@ -3881,6 +4130,7 @@
         "fieldEndDate": "结束日期",
         "fieldLiquipedia": "Liquipedia 链接",
         "cancel": "取消",
+        "confirm": "确认",
         "save": "保存",
         "saving": "保存中…",
         "addSuccess": "阶段已添加。",
@@ -4049,7 +4299,8 @@
           "cannotMove": "此容器无法再移动。",
           "parentInvalid": "此集合无法在此处使用。",
           "tiebreakersInvalid": "每个决胜规则只能从所列选项中使用一次。",
-          "pointsValue": "请输入 -1000 到 1000 之间的整数。"
+          "pointsValue": "请输入 -1000 到 1000 之间的整数。",
+          "stageHasPlayedMatchesForceHint": "此阶段有已进行的比赛。如仍要删除，请勾选强制删除。"
         },
         "tiebreakerOrder": {
           "title": "决胜规则",
@@ -4073,6 +4324,8 @@
             "seed": "种子"
           }
         },
+        "fieldTiebreakerReset": "对仍然持平的队伍重新开始决胜规则",
+        "fieldTiebreakerResetHint": "当某条决胜规则分出部分持平队伍后，仍然持平的队伍将从第一条决胜规则重新开始，而不是继续使用下一条。",
         "fieldSharedRanks": "仍然打平的战队共享排名",
         "fieldSharedRanksHint": "决胜规则无法区分的战队在积分榜上获得相同排名（1、2、2、4）。它们仍按种子顺序排列，晋级规则和竞猜仍按该顺序计算。",
         "fieldByeWeight": "布赫霍尔茨中轮空的权重",
@@ -4097,12 +4350,15 @@
         "matchScopeNoTeams": "本组尚未分配任何队伍,因此积分表为空。请先为其分配队伍。",
         "matchScopeSwitchWarning": "切换为整个阶段范围后,只会列出已分配的队伍。在本组比赛过但未分配的队伍,在分配之前会从积分表中消失。",
         "fieldMatchWinPoints": "每场比赛胜利积分",
-        "fieldMatchWinPointsHint": "队伍在此阶段每赢一场比赛获得的积分,计入赛事的积分类型。无积分请填 0。"
+        "fieldMatchWinPointsHint": "队伍在此阶段每赢一场比赛获得的积分,计入赛事的积分类型。无积分请填 0。",
+        "entrantSearchPlaceholder": "搜索战队",
+        "entrantUnassignedOnly": "仅显示未分组",
+        "entrantNoResults": "未找到战队。"
       },
       "bracketPage": {
         "title": "对阵表管理",
         "subtitle": "该赛事的阶段、容器及可视化编辑器。",
-        "backToTournament": "← 返回赛事"
+        "backToTournament": "返回赛事"
       },
       "qualifications": {
         "heading": "晋级规则",
@@ -4124,7 +4380,6 @@
         "matchLabelFallback": "第 {round} 轮",
         "destinationContainer": "晋级至 {container}（{stage}，{tournament}）",
         "destinationTournament": "晋级至 {tournament}",
-        "destinationPlacement": "名次 {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "选择小组或比赛结果",
           "sourceSearch": "搜索小组或比赛",
@@ -4141,9 +4396,7 @@
         "destinationKindPlacement": "最终名次",
         "fieldDestinationContainer": "目标容器",
         "fieldDestinationContainerPlaceholder": "搜索赛事、阶段或容器",
-        "fieldPlacement": "名次",
-        "fieldPlacementLabel": "名次标签",
-        "fieldPlacementLabelPlaceholder": "例如冠军、亚军、第三四名",
+        "fieldPlacement": "起始名次",
         "fieldPoints": "积分",
         "fieldCashPrizeAmount": "奖金金额",
         "fieldCashPrizeCurrency": "货币",
@@ -4166,7 +4419,8 @@
           "selfQualification": "规则不能将自身来源重新指回自身。",
           "tooLong": "内容过长。",
           "notInTournament": "此容器不属于所选赛事。",
-          "formInvalid": "部分字段需要修正，未保存任何内容。"
+          "formInvalid": "部分字段需要修正，未保存任何内容。",
+          "mustBeAfterPlacement": "必须大于或等于起始名次。"
         },
         "matchOption": "{label}：{a} vs {b}（{container}，{stage}）",
         "formTitleCreate": "新建规则",
@@ -4177,7 +4431,29 @@
         "fieldDestinationTournamentSearch": "赛事名称或 ID",
         "fieldDestinationContainerNeedsTournament": "请先选择赛事",
         "fieldDestinationContainerSearch": "搜索阶段或容器",
-        "loadingContainers": "正在加载阶段…"
+        "loadingContainers": "正在加载阶段…",
+        "automatic": {
+          "button": "自动创建",
+          "title": "自动创建",
+          "modeLeaderboard": "根据对阵图生成排名",
+          "modeGroups": "批量创建小组规则",
+          "loading": "正在加载赛事…",
+          "noBrackets": "没有可补充的已知对阵图。系统可识别尚无规则的单败、双败和三败淘汰对阵图。",
+          "noGroups": "此赛事没有小组。",
+          "bracketHeading": "{stage}（{containers}）",
+          "winner": "{match} 胜者",
+          "loser": "{match} 败者",
+          "selectAll": "全选",
+          "clearAll": "清除",
+          "groupsField": "来源小组",
+          "setHeading": "{stage}，{set}",
+          "create": "创建规则",
+          "creating": "创建中…",
+          "success": "{count, plural, other {已创建 # 条规则。}}",
+          "loadError": "无法加载数据。"
+        },
+        "fieldPlacementTo": "结束名次",
+        "placementToHint": "并列名次的最后一名，例如第5-6名填6。单一名次请留空。"
       },
       "finalStandings": {
         "heading": "最终排名",
@@ -4198,7 +4474,7 @@
       "operations": {
         "title": "批量操作",
         "subtitle": "对此赛事比赛的批量操作。",
-        "backToTournament": "← 返回赛事",
+        "backToTournament": "返回赛事",
         "patchSectionTitle": "批量更新版本",
         "patchSectionHint": "为多场比赛一次性应用某个版本号，可选按容器及日期范围筛选。",
         "fieldPatch": "版本",
@@ -4258,13 +4534,25 @@
           "invalidStatus": "状态无效。",
           "noMatches": "未选择任何比赛。",
           "matchNotFound": "部分比赛在本赛事中不存在。"
-        }
+        },
+        "dateSectionTitle": "批量修改日期",
+        "dateSectionHint": "为某一轮次的所有比赛，或当前安排在某一天的所有比赛设置相同的日期和时间。可选择仅限某个容器。",
+        "fieldDateScope": "比赛筛选方式",
+        "dateScopeRound": "轮次",
+        "dateScopeCurrentDate": "当前日期",
+        "dateRoundPlaceholder": "选择轮次",
+        "roundOption": "第 {round} 轮",
+        "fieldCurrentDate": "当前日期",
+        "fieldNewDate": "新的日期和时间",
+        "dateSubmitButton": "修改日期",
+        "dateNoMatches": "没有符合该条件的比赛。",
+        "dateSuccess": "{count, plural, other {已更新 # 场比赛}}"
       },
       "editor": {
         "title": "对阵表编辑器",
         "subtitle": "从模板生成对阵表，然后自由调整：拖拽连接获胜方/失败方到下一场比赛。",
-        "backToTournament": "← 返回赛事",
-        "legacyImportLink": "导入历史比赛 →",
+        "backToTournament": "返回赛事",
+        "legacyImportLink": "导入历史比赛",
         "startedNotice": "编辑已解锁：已结束和进行中的比赛被冻结，其余内容可在不丢失结果的情况下修改。",
         "swissContainersNotice": "该阶段的瑞士轮小组（{names}）在赛事页面管理，而非在此编辑器中：瑞士轮的每一轮都在结果出来后动态生成，没有固定的图结构可供绘制。",
         "templateFormat": "格式",
@@ -4336,7 +4624,7 @@
       "legacyImport": {
         "title": "历史对阵表导入",
         "subtitle": "将已迁移的比赛放入真实的对阵表结构中，不改动其比分、地图或数据。您也可以像普通赛事一样自由添加比赛及调整结构。",
-        "backToEditor": "← 返回编辑器",
+        "backToEditor": "返回编辑器",
         "generateButton": "生成",
         "generating": "生成中…",
         "generateConfirm": "确定要为此阶段生成一个新的空结构吗？每个名额都从未分配开始，等待从比赛池中分配。",
@@ -4384,6 +4672,8 @@
       },
       "matches": {
         "listHeading": "比赛",
+        "searchPlaceholder": "搜索比赛",
+        "statusFilterAny": "所有状态",
         "listEmpty": "暂无比赛。",
         "columnContainer": "容器",
         "columnRound": "轮次",
@@ -4402,19 +4692,17 @@
         "deleteButton": "删除",
         "tbdLabel": "待定",
         "editTitle": "编辑比赛",
-        "backToBracket": "← 返回对阵表",
+        "backToBracket": "返回对阵表",
         "publicPageButton": "查看公开页面",
-        "backToMatch": "← {entrantA} 对 {entrantB}",
+        "backToMatch": "{entrantA} 对 {entrantB}",
         "vetoNavButton": "选禁",
         "roundLabel": "第 {round} 轮",
         "vsLabel": "VS",
-        "infoHeading": "信息",
-        "infoContainer": "容器",
         "deleteConfirm": "确定要永久删除此比赛吗？",
         "deleteSuccess": "比赛已删除。",
         "deleteError": {
           "notFound": "未找到该比赛。",
-          "completedLocked": "已结束的比赛无法删除。"
+          "completedLocked": "已结束的比赛无法删除。请先更改状态并保存，然后再删除。"
         },
         "status": {
           "pending": "即将开始",
@@ -4584,7 +4872,9 @@
             "banHasNoSide": "Ban 没有阵营或阵营选择方。",
             "invalidSide": "阵营无效。",
             "bo1DeciderSameTeam": "在 BO1 中，Decider 归属及其阵营选择均由同一支战队决定。"
-          }
+          },
+          "columnSide": "阵营",
+          "columnSidePickedBy": "阵营选择方"
         },
         "gameSearch": {
           "title": "查找对局",
@@ -4790,7 +5080,9 @@
             "mergeInvalidMatchId": "其中一个 Riot 比赛 ID 无效。",
             "mergeInvalidRoundRange": "每个分段的起始回合必须早于其结束回合。",
             "mergeMapNotFound": "该地图已不存在。"
-          }
+          },
+          "resultLocked": "结果已保留：后续比赛已经开始，因此本场比赛的胜方和比分未更改。",
+          "resultKept": "结果已保留：已进行的地图数量不足以确认记录的比分。请检查本场比赛的结果。"
         },
         "draft": {
           "metaTitle": "选角",
@@ -5006,7 +5298,9 @@
             "riotSuccess": "已从 Riot 保存对局",
             "riotTournamentRealm": "该对局在赛事服务器进行，无法从 Riot API 获取。"
           },
-          "lineupButton": "出场阵容"
+          "lineupButton": "出场阵容",
+          "resultLocked": "结果已保留：后续比赛已经开始，因此本场比赛的胜方和比分未更改。",
+          "resultKept": "结果已保留：已进行的地图数量不足以确认记录的比分。请检查本场比赛的结果。"
         },
         "liquipediaImportButton": "Liquipedia 比赛导入",
         "lineup": {
@@ -5079,6 +5373,22 @@
           "trinket": "饰品",
           "empty": "无",
           "search": "搜索…"
+        },
+        "liveData": {
+          "heading": "实时数据 (GRID)",
+          "fieldSeriesId": "GRID 系列赛 ID",
+          "hint": "比赛进行期间，比赛页面会显示实时数据面板。",
+          "notConfigured": "此服务器未配置 GRID API 密钥，不会获取实时数据。",
+          "save": "保存",
+          "unlink": "取消关联",
+          "saved": "已关联 GRID 系列赛",
+          "unlinked": "已取消关联 GRID 系列赛",
+          "error": {
+            "required": "请输入 GRID 系列赛 ID。",
+            "invalid": "系列赛 ID 只能包含数字。",
+            "alreadyLinked": "该系列赛已关联到另一场比赛。",
+            "matchNotFound": "该比赛已不存在。"
+          }
         }
       },
       "liquipediaButton": "Liquipedia",
@@ -5266,13 +5576,6 @@
         "fieldGcTeam": "GC 队伍",
         "fieldOpponent": "对手队伍",
         "teamPickPlaceholder": "选择队伍",
-        "opponentPickPlaceholder": "已有的幽灵队伍",
-        "opponentNewPlaceholder": "或新队伍名称",
-        "gcPlayers": "GC 队伍阵容",
-        "opponentPlayers": "对手阵容",
-        "playerPickPlaceholder": "选手 {n}",
-        "newHandlePlaceholder": "新幽灵资料的昵称",
-        "or": "或",
         "clear": "移除",
         "searchPlaceholder": "搜索...",
         "noResults": "无结果",
@@ -5286,9 +5589,16 @@
           "invalid": "无效的值。",
           "notFound": "未找到。",
           "notGhost": "此资料不是幽灵资料。",
-          "ghostTeam": "请选择已覆盖的队伍，而不是幽灵队伍。",
-          "duplicate": "该选手已被选择。"
-        }
+          "ghostTeam": "请选择已覆盖的队伍，而不是幽灵队伍。"
+        },
+        "tournamentPlaceholder": "选择一个未收录的赛事",
+        "tournamentCustom": "新赛事",
+        "tournamentCustomPlaceholder": "新赛事名称",
+        "tournamentBackToList": "返回列表",
+        "opponentPlaceholder": "选择一支未收录的战队",
+        "opponentCustom": "新战队",
+        "opponentCustomPlaceholder": "新战队名称",
+        "opponentBackToList": "返回列表"
       },
       "logo": {
         "sectionLogo": "商标",
@@ -5335,8 +5645,12 @@
           "storageFailed": "无法将图片保存到存储。请稍后再试。",
           "saveFailed": "无法保存徽标。请稍后再试。",
           "empty": "请选择一张图片。",
-          "notFound": "未找到该赛事。"
-        }
+          "notFound": "未找到该赛事。",
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
+        },
+        "logoUploadFromHint": "留空表示一直以来。",
+        "logoSinceAlways": "一直以来",
+        "logoUntilOngoing": "进行中"
       },
       "fieldOrganizer": "主办方",
       "organizerPlaceholder": "选择组织",
@@ -5393,6 +5707,8 @@
         }
       },
       "leaguepediaButton": "Leaguepedia",
+      "activateAction": "启用",
+      "deactivateAction": "停用",
       "fieldPointTypeSearch": "搜索积分类型",
       "fieldPointTypeNoResults": "未找到积分类型"
     },
@@ -5400,7 +5716,6 @@
       "title": "举报",
       "subtitle": "用户对另一账户、论坛消息或反应提交的举报。",
       "searchPlaceholder": "原因或类别…",
-      "searchSubmit": "搜索",
       "statusLabel": "状态",
       "statusAny": "任意状态",
       "status": {
@@ -5431,7 +5746,6 @@
       "resolveConfirm": "标记为已处理",
       "dismissConfirm": "驳回举报",
       "cancel": "取消",
-      "saving": "保存中…",
       "resolveSuccess": "举报已标记为已处理。",
       "dismissSuccess": "举报已驳回。",
       "reviewedBy": "由 {username} 审核",
@@ -5454,7 +5768,6 @@
       "title": "自动管理",
       "subtitle": "因包含可疑词汇而被自动标记的论坛消息。",
       "searchPlaceholder": "匹配的词汇或消息…",
-      "searchSubmit": "搜索",
       "statusLabel": "状态",
       "statusAny": "任意状态",
       "status": {
@@ -5467,7 +5780,6 @@
       "columnMatch": "匹配词汇",
       "columnSnippet": "消息",
       "columnStatus": "状态",
-      "columnActions": "操作",
       "empty": "暂无被标记的消息。",
       "unknownUser": "已删除账户",
       "actionButton": "处理",
@@ -5548,6 +5860,8 @@
         },
         "editor": "编辑者",
         "history": {
+          "columnDecision": "决定",
+          "columnDate": "日期",
           "title": "历史记录",
           "subtitle": "对警报图片做出的所有决定，即使图片被重置也会保留。",
           "empty": "暂无决定。",
@@ -5568,7 +5882,6 @@
       "title": "论坛消息",
       "subtitle": "管理发布在赛事、比赛及资讯论坛主题中的所有消息。",
       "searchPlaceholder": "消息内容或作者…",
-      "searchSubmit": "搜索",
       "statusLabel": "状态",
       "statusAny": "任意状态",
       "status": {
@@ -5606,13 +5919,13 @@
       "statDeleted": "已删除",
       "error": {
         "notFound": "该消息已不存在。"
-      }
+      },
+      "cancel": "取消"
     },
     "sanctions": {
       "title": "处罚记录",
       "subtitle": "对账户或战队发起的备注、警告、禁言、停权及封禁记录。",
       "searchPlaceholder": "原因或用户名…",
-      "searchSubmit": "搜索",
       "statusLabel": "状态",
       "statusAny": "任意状态",
       "status": {
@@ -5635,7 +5948,6 @@
       "columnStartsAt": "开始",
       "columnEndsAt": "结束",
       "columnStatus": "状态",
-      "columnActions": "操作",
       "empty": "暂无处罚记录。",
       "unknownTarget": "已删除对象",
       "targetUser": "用户",
@@ -5680,7 +5992,6 @@
       "title": "活动日志",
       "subtitle": "管理面板中每一次被追踪的创建、更新及删除操作。",
       "searchPlaceholder": "描述…",
-      "searchSubmit": "搜索",
       "logNameLabel": "日志",
       "logNameAny": "任意日志",
       "eventLabel": "事件",
@@ -5716,133 +6027,14 @@
         "notFound": "未找到幽灵资料。"
       }
     },
-    "memberSort": {
-      "label": "排序方式",
-      "name": "名称",
-      "role": "角色",
-      "joined": "加入日期",
-      "left": "离开日期"
-    },
     "rosterLeft": {
       "hasLeft": "已离开战队",
       "untilLabel": "离开于",
       "unknownHint": "结束日期未知，不知道时请留空。"
     },
-    "vetoManagement": {
-      "title": "实时地图禁用",
-      "subtitle": "各队通过私有链接禁用地图，结果会实时填入比赛。",
-      "openPage": "实时地图禁用",
-      "backToTournament": "返回 {name}",
-      "enableTitle": "启用",
-      "enableDescription": "启用后，赛事中的每支队伍都会获得一个私有禁用链接，主办方可在其仪表盘中管理禁用。",
-      "enabled": "已启用",
-      "disabled": "已停用",
-      "enableButton": "启用地图禁用",
-      "disableButton": "停用地图禁用",
-      "enabledSuccess": "实时禁用已启用。",
-      "disabledSuccess": "实时禁用已停用。",
-      "settingsTitle": "设置",
-      "settingsDescription": "适用于赛事所有比赛的规则。",
-      "firstMoverLabel": "谁先禁用",
-      "mode": {
-        "coin_toss": "由抛硬币决定",
-        "coin_toss_winner": "由抛硬币胜者决定",
-        "advantage": "由优势队伍决定",
-        "predefined": "预先指定"
-      },
-      "modeHint": {
-        "coin_toss": "抛硬币决定先禁用的队伍。",
-        "coin_toss_winner": "抛硬币选出胜者，由其决定哪支队伍先禁用。",
-        "advantage": "被设为优势的队伍决定哪支队伍先禁用。",
-        "predefined": "所选位置的队伍（比赛的 A 队或 B 队）始终先禁用。"
-      },
-      "advantageLabel": "优势队伍",
-      "advantageNone": "选择一支队伍",
-      "slotLabel": "先手队伍",
-      "slotA": "A 队",
-      "slotB": "B 队",
-      "timeoutLabel": "每次操作时间（秒）",
-      "timeoutHint": "超时的队伍将随机获得地图或阵营。范围为 10 到 600。",
-      "poolLabel": "地图池",
-      "poolCount": "已选 {count} 张，需要 7 张。",
-      "patchLabel": "或使用某个版本的地图",
-      "patchHint": "未在上方选择地图时使用，例如 11.07。将使用该版本中进行过比赛的地图。",
-      "saveButton": "保存",
-      "saving": "保存中...",
-      "saveSuccess": "设置已保存。",
-      "saveFailed": "部分字段无效。",
-      "linksTitle": "队伍链接",
-      "linksDescription": "每支队伍在整个赛事中拥有一个私有链接。任何持有链接的人都可以代表队伍禁用，无需账号。",
-      "noEntrants": "此赛事暂无队伍。",
-      "noLink": "暂无链接",
-      "generate": "生成",
-      "copyLink": "复制链接",
-      "copied": "已复制",
-      "copyFailed": "无法复制链接。",
-      "regenerate": "重新生成",
-      "regenerated": "已生成新链接，旧链接已失效。",
-      "regenerateTitle": "重新生成此链接？",
-      "regenerateDescription": "{team} 的当前链接将立即失效。请把新链接发给该队伍。",
-      "cancel": "取消",
-      "matchesTitle": "比赛",
-      "matchesDescription": "调整比赛的地图池，或重置已开始的禁用。",
-      "noMatches": "暂无即将进行的比赛。",
-      "teamsUnknown": "队伍尚未确定",
-      "editPool": "地图池",
-      "matchPoolHint": "仅用于本场比赛的地图。未选择时，使用赛事地图池。",
-      "useTournamentPool": "使用赛事地图池",
-      "poolSaved": "地图池已保存。",
-      "reset": "重置",
-      "resetTitle": "重置此禁用？",
-      "resetDescription": "已选择的所有禁用、选择和阵营都将被清除，队伍需要重新准备。",
-      "resetDone": "禁用已重置。",
-      "status": {
-        "waiting": "等待中",
-        "choosing": "正在选择先手",
-        "running": "进行中",
-        "done": "已完成"
-      },
-      "error": {
-        "notFound": "未找到。",
-        "firstMoverMode": {
-          "invalid": "请选择有效的选项。"
-        },
-        "advantageEntrantId": {
-          "required": "请选择优势队伍。",
-          "invalid": "该队伍不在此赛事中。"
-        },
-        "predefinedSlot": {
-          "invalid": "请选择 A 队或 B 队。"
-        },
-        "actionTimeoutSeconds": {
-          "required": "请输入时间。",
-          "notInteger": "请输入整数秒数。",
-          "outOfRange": "请输入 10 到 600 秒之间的值。"
-        },
-        "mapPool": {
-          "required": "请选择 7 张地图，或指定一个版本。",
-          "invalidMap": "其中一张地图无效。",
-          "duplicateMap": "有地图被重复选择。",
-          "poolSize": "请恰好选择 7 张地图。",
-          "vetoRunning": "禁用正在进行，请等待结束或先重置，再更改地图池。"
-        },
-        "mapPoolPatch": {
-          "invalidPatch": "请输入类似 11.07 的版本号。",
-          "patchUnknown": "该版本没有 7 张地图的地图池，请手动选择。"
-        },
-        "matchPool": {
-          "notFound": "未找到比赛。",
-          "invalidMap": "其中一张地图无效。",
-          "duplicateMap": "有地图被重复选择。",
-          "poolSize": "请恰好选择 7 张地图，或不选以使用赛事地图池。",
-          "vetoStarted": "禁用已开始，请先重置。"
-        }
-      },
-      "copyOverlay": "叠加层链接",
-      "overlayCopied": "叠加层链接已复制，请将其添加为浏览器源。"
-    },
     "personPicker": {
-      "notInGame": "尚未加入 {game}"
+      "notInGame": "尚未加入 {game}",
+      "puuidLinked": "已关联 PUUID ({clients})"
     },
     "rosterSource": {
       "placeholder": "公告链接",
@@ -5864,8 +6056,6 @@
       }
     },
     "settings": {
-      "title": "配置",
-      "subtitle": "全站设置。",
       "save": "保存",
       "saving": "保存中...",
       "saveSuccess": "设置已保存",
@@ -5880,7 +6070,6 @@
         "title": "OpenData 门户",
         "description": "可浏览并以 JSON 下载的公开数据集（赛事、战队、选手、比赛）。",
         "publicPortal": "公开门户",
-        "monitoring": "监控",
         "enabled": "启用门户",
         "enabledHint": "关闭后，门户及其 API 会回复服务不可用。",
         "requireAccount": "需要账号",
@@ -5905,9 +6094,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "OpenData 监控",
+      "title": "OpenData",
       "subtitle": "OpenData 门户的使用情况及其对网站负载的影响。",
-      "backToSettings": "配置",
       "rangeLabel": "时间段",
       "range": {
         "1h": "1 小时",
@@ -5918,17 +6106,17 @@
       "verdict": {
         "healthy": "门户没有给网站带来压力",
         "strained": "门户的负载正在变高",
-        "overloaded": "为保护网站，门户已被降速"
+        "overloaded": "门户给网站带来了压力"
       },
       "verdictHint": {
-        "healthy": "没有负载压力，没有被拒绝的请求。",
+        "healthy": "没有与门户相关的负载，没有被拒绝的请求。",
         "strained": "请关注趋势：如果持续上升，请降低限额或要求账号。",
-        "overloaded": "网站高负载期间有请求被拒绝。请考虑降低限额或要求账号。"
+        "overloaded": "这些查询运行期间网站达到了严重负载，或队列已溢出。请考虑降低限额或要求账号。"
       },
       "reasons": {
         "shed": "为保持网站流畅，拒绝了 {shed} 个请求",
-        "critical": "网站达到了严重负载水平",
-        "elevated": "网站有 {share} 的时间处于高负载",
+        "critical": "低优先级查询运行期间，网站达到了严重负载水平",
+        "elevated": "低优先级查询运行期间，网站有 {share} 的时间处于高负载",
         "rateLimited": "大量请求触及限额",
         "slow": "响应缓慢（第 95 百分位为 {p95} ms）"
       },
@@ -5947,14 +6135,15 @@
         "errors": "错误",
         "authRequired": "已拒绝（无账号）",
         "rowsServed": "返回行数",
-        "elevatedShare": "高负载时间"
+        "elevatedShare": "高负载时间",
+        "activeShare": "其中伴随我方查询"
       },
       "requestsChart": "请求",
       "requestsChartHint": "已返回、已限流、因网站负载被拒绝的请求以及错误。",
       "pressureChart": "网站负载",
-      "pressureChartHint": "事件循环延迟（{elevated} ms 起警告，{critical} ms 起严重），等待数据库连接的网站查询，正在运行的 OpenData 查询。",
+      "pressureChartHint": "持续的事件循环延迟（{elevated} ms 起警告，{critical} ms 起严重）、等待数据库连接的网站查询、运行中的低优先级查询。",
       "instances": "服务器",
-      "instancesHint": "每台服务器的最新采样。OpenData 每台服务器同时运行 {normal} 个查询，高负载时 {elevated} 个，严重负载时不运行。",
+      "instancesHint": "每台服务器的最新采样。低优先级查询在每台服务器上同时运行 {normal} 个，高负载时 {elevated} 个，每个查询都会延后并减轻负担。",
       "instancesEmpty": "没有最近的采样。",
       "columns": {
         "instance": "服务器",
@@ -5999,7 +6188,7 @@
         "errors": "错误",
         "lag": "延迟 (ms)",
         "poolWaiting": "等待中的查询",
-        "inFlight": "运行中的 OpenData"
+        "inFlight": "运行中的低优先级查询"
       }
     },
     "publicApiKeys": {
@@ -6007,6 +6196,8 @@
       "subtitle": "用户在设置中创建的密钥。每个账号每秒限 {rate} 次请求。",
       "searchPlaceholder": "按名称、描述或用户搜索",
       "statusFilter": "状态",
+      "statusAll": "全部",
+      "columnCreated": "创建时间",
       "status": {
         "active": "有效",
         "suspended": "已暂停",
@@ -6071,8 +6262,7 @@
       "subtitle": "战队账号的推文由 AI 分类，以便人工审核名单变动。",
       "empty": "这里没有需要审核的内容。",
       "tabs": {
-        "roster": "名单",
-        "unsure": "待确认",
+        "pending": "待审核",
         "done": "已审核"
       },
       "filters": {
@@ -6107,6 +6297,10 @@
         "not_roster": "非名单",
         "unsure": "不确定"
       },
+      "confidence": {
+        "sure": "确定",
+        "unsure": "不确定"
+      },
       "card": {
         "openTweet": "打开推文",
         "noText": "无文字",
@@ -6127,11 +6321,7 @@
         "allSeen": "你已看完本页所有推文。",
         "restart": "重新开始",
         "showOriginal": "显示原文",
-        "showTranslation": "显示英文翻译",
-        "explanation": "说明",
-        "explanationPlaceholder": "为什么与阵容无关？",
-        "confirm": "确认",
-        "pickTopic": "内容是关于什么的？"
+        "showTranslation": "显示英文翻译"
       },
       "reviewed": {
         "team_edited": "战队已编辑",
@@ -6142,7 +6332,6 @@
       "error": {
         "notFound": "该推文已不存在。",
         "invalidState": "该推文无法执行此操作，可能已被审核。",
-        "invalidTopic": "请选择有效的主题。",
         "noteTooLong": "备注太长（最多 1000 个字符）。"
       },
       "accounts": {
@@ -6196,7 +6385,6 @@
         }
       },
       "searchPlaceholder": "搜索推文或战队",
-      "searchSubmit": "搜索",
       "statusLabel": "状态",
       "columnTeam": "战队",
       "columnTweet": "推文",
@@ -6369,6 +6557,134 @@
         "help": "帮助"
       },
       "keepHint": "用大括号括住名称即可不翻译，例如 {example}。始终保留：{names}。"
+    },
+    "coverage": {
+      "title": "赛事覆盖",
+      "subtitle": "通过 Open Coverage 关注其他网站的赛事，审核后导入数据。",
+      "originHint": "赛事网站的管理员需要用此地址批准 GC Stats：{origin}",
+      "cancel": "取消",
+      "sites": {
+        "title": "赛事网站",
+        "add": "添加网站",
+        "submit": "添加",
+        "empty": "暂无赛事网站。",
+        "name": "名称",
+        "origin": "地址",
+        "originHint": "网站的源地址，不含路径，例如 https://example.org",
+        "license": "数据许可",
+        "enabled": "已启用",
+        "remove": "移除",
+        "removeTitle": "移除 {name}？",
+        "removeDescription": "将删除其关注的赛事和匹配关系，已导入的数据会保留。",
+        "added": "网站已添加。",
+        "removed": "网站已移除。",
+        "enabledToast": "网站已启用。",
+        "disabledToast": "网站已停用。"
+      },
+      "links": {
+        "title": "关注的赛事",
+        "follow": "关注赛事",
+        "submit": "关注",
+        "empty": "暂无关注的赛事。",
+        "noSite": "请先添加并启用一个赛事网站。",
+        "tournament": "赛事",
+        "site": "网站",
+        "local": "GC Stats 赛事",
+        "synced": "上次读取",
+        "state": "状态",
+        "url": "赛事页面地址",
+        "urlHint": "所选网站上该赛事的公开页面。",
+        "followed": "已关注赛事。"
+      },
+      "state": {
+        "pending": "有待审核的变更",
+        "upToDate": "已是最新",
+        "revoked": "已被网站切断",
+        "error": "读取失败",
+        "waiting": "等待中"
+      },
+      "detail": {
+        "refresh": "重新读取",
+        "refreshed": "数据已重新读取。",
+        "forget": "取消关注",
+        "forgetTitle": "取消关注此赛事？",
+        "forgetDescription": "此后将忽略其事件，已导入的数据会保留。",
+        "forgotten": "已取消关注赛事。",
+        "license": "数据许可：{license}",
+        "lastApplied": "上次应用：{date}",
+        "never": "从未应用",
+        "noData": "尚未从网站读取任何内容。",
+        "tournament": "赛事",
+        "target": "导入目标",
+        "targetHint": "选择数据导入位置。首次应用后将固定。",
+        "tournamentExisting": "现有赛事",
+        "tournamentCreate": "创建赛事",
+        "chooseTournament": "选择赛事",
+        "teams": "战队（{count}）",
+        "sourceName": "网站上",
+        "action": "操作",
+        "local": "GC Stats 上",
+        "chooseMode": "选择",
+        "mode": {
+          "map": "使用现有",
+          "create": "新建"
+        },
+        "chooseTeam": "选择战队",
+        "search": "搜索",
+        "noResults": "没有结果。",
+        "change": "更改",
+        "mapped": "已保存",
+        "suggested": "建议",
+        "createUnmatched": "新建未匹配项",
+        "summary": "应用",
+        "counts": "阶段：{stages}，比赛：{matches}，已结束：{completed}，对局：{games}",
+        "corrections": "主办方的更正",
+        "removals": "网站已不再列出的选手",
+        "importBracket": "导入对阵图、赛程和结果",
+        "importBracketHint": "取消勾选则只导入战队及其赛事名单。已在此处构建对阵图的赛事无法接收网站的对阵图。",
+        "removeMissing": "从赛事名单中移除这些选手",
+        "removeMissingHint": "只修改本赛事名单，绝不修改战队阵容历史。",
+        "apply": "应用",
+        "confirmTitle": "应用这些数据？",
+        "confirmDescription": "网站数据将替换之前导入的内容，包括对已导入比赛的手动修改。",
+        "applied": "数据已应用。",
+        "playersHint": "选手不在此处选择。获取地图数据时，每位选手会关联到拥有其 Riot PUUID 的档案，或以网站上的名称新建，然后加入赛事名单。"
+      },
+      "correction": {
+        "score_error": "比分错误",
+        "ruling": "裁判判罚",
+        "forfeit": "弃权",
+        "disqualification": "取消资格",
+        "games_error": "对局数据错误",
+        "reset": "结果已撤销",
+        "other": "其他"
+      },
+      "error": {
+        "notConfigured": "尚未配置赛事覆盖：请设置签名密钥并通过 https 提供网站。",
+        "invalidOrigin": "请输入 https 源地址，例如 https://example.org",
+        "duplicate": "该条目已被使用。",
+        "unreachable": "无法连接网站或其响应无效。",
+        "notASite": "该地址不是赛事网站。",
+        "notFound": "未找到。",
+        "siteDisabled": "该网站已停用。",
+        "platform_not_approved": "该网站尚未批准 GC Stats。",
+        "link_revoked": "网站已切断此链接。",
+        "tournament_not_found": "该地址没有公开赛事。",
+        "link_not_found": "网站已无法识别此链接。",
+        "invalid_signature": "网站拒绝了签名。",
+        "rate_limited": "对网站的请求过多，请稍后再试。",
+        "maintenance": "网站正在维护，请稍后再试。",
+        "wrongGame": "只能关注 VALORANT 赛事。",
+        "failed": "请求失败。",
+        "required": "此项为必填。",
+        "invalid": "此值无效。",
+        "tooLong": "此值过长。",
+        "forbidden": "你没有创建此项的权限。",
+        "revoked": "此链接已被切断。",
+        "outdated": "页面加载后数据已变化，请刷新后重新检查。",
+        "tournamentHasBracket": "该赛事已有在 GC Stats 构建的对阵图。请取消导入对阵图或选择其他赛事。",
+        "invalidBracket": "网站发送的对阵图不一致。"
+      }
     }
   },
   "dashboard": {
@@ -6401,10 +6717,12 @@
       "allAuthors": "所有作者",
       "authorAdminSpace": "作者",
       "logs": "日志",
-      "veto": "地图禁用",
       "webhooks": "Webhook",
       "discordSpace": "Discord 机器人",
-      "discordServers": "我的服务器"
+      "discordServers": "我的服务器",
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Twitch 机器人",
+      "twitchChannel": "我的频道"
     },
     "switcher": {
       "selectOrganization": "选择一个机构",
@@ -6412,7 +6730,8 @@
       "apiKeySpace": "API 密钥空间",
       "adminAccess": "管理",
       "authorAdminSpace": "作者",
-      "discordSpace": "Discord 机器人"
+      "discordSpace": "Discord 机器人",
+      "twitchSpace": "Twitch 机器人"
     },
     "picker": {
       "title": "您的机构",
@@ -6426,7 +6745,8 @@
       "noResults": "未找到机构。",
       "adminBadge": "管理",
       "authorAdminSpace": "作者",
-      "discordSpace": "Discord 机器人"
+      "discordSpace": "Discord 机器人",
+      "twitchSpace": "Twitch 机器人"
     },
     "authors": {
       "title": "作者",
@@ -6516,7 +6836,13 @@
       "removeButton": "撤销",
       "removeConfirm": "确定要撤销 {name} 对此机构的控制台访问权限吗？",
       "removeSuccess": "访问权限已撤销。",
-      "saveSuccess": "角色已更新。"
+      "saveSuccess": "角色已更新。",
+      "hint": "可以打开此组织控制面板的账号及其角色。",
+      "searchPlaceholder": "搜索账号",
+      "editButton": "编辑",
+      "editTitle": "编辑 {name} 的访问权限",
+      "editDescription": "修改此账号在控制面板中的角色。",
+      "addDescription": "选择一个账号及其在此组织控制面板中的角色。"
     },
     "members": {
       "title": "成员",
@@ -6603,6 +6929,15 @@
       "discordIdHint": "Discord 用户 ID(开发者模式,右键点击个人资料,复制用户 ID)或服务器邀请链接。"
     },
     "credits": {
+      "editButton": "编辑",
+      "editTitle": "编辑 {handle} 的署名",
+      "editDescription": "修改角色或显示头衔。",
+      "columnTarget": "署名对象",
+      "searchPlaceholder": "搜索署名…",
+      "filterAllTournaments": "所有赛事",
+      "filterAllPeople": "所有人员",
+      "filterAllRoles": "所有角色",
+      "noMatch": "没有符合筛选条件的署名。",
       "title": "制作署名",
       "hint": "记录谁为此机构解说、制作或组织了某场赛事或比赛，显示在相应的赛事或比赛页面上。",
       "readOnlyHint": "您没有权限管理此机构的制作署名。",
@@ -6619,7 +6954,6 @@
       "titleOverrideLabel": "显示头衔",
       "titleOverridePlaceholder": "例如客座分析师",
       "addSubmit": "添加 ({count})",
-      "addSubmitting": "添加中…",
       "addSuccess": "{created, plural, =0 {未添加任何署名。} other {已添加 # 条署名。}}",
       "save": "保存",
       "saving": "保存中…",
@@ -6730,30 +7064,17 @@
       "deleteError": "无法删除此频道。",
       "unlinkError": "无法解除此比赛的关联。",
       "linksTitle": "已关联比赛",
-      "linksHint": "将频道与其转播的比赛关联，会显示在比赛页面上。",
       "channelLabel": "频道",
       "channelPlaceholder": "选择一个频道…",
       "tournamentLabel": "赛事",
-      "tournamentPlaceholder": "选择…",
-      "tournamentSearchPlaceholder": "搜索赛事…",
-      "tournamentNoResults": "无结果。",
-      "clear": "清除",
       "matchLabel": "比赛",
-      "matchPlaceholder": "该赛事暂无比赛。",
-      "matchSearchPlaceholder": "筛选比赛…",
-      "matchSelectedCount": "{count, plural, =0 {未选择比赛} other {已选择 # 场比赛}}",
-      "matchSelectAll": "全选",
-      "matchClearSelection": "清除",
-      "matchLoading": "加载中…",
       "linkSubmit": "关联",
       "linkManySuccess": "{linked, plural, =0 {未关联新比赛} other {已关联 # 场比赛}}{alreadyLinked, plural, =0 {} other {（已有 {alreadyLinked} 场此前已关联）}}。",
       "linkEmpty": "暂无已关联比赛。",
       "linkFilterEmpty": "暂无即将开始的已关联比赛。",
       "filterUpcoming": "即将开始",
       "filterAll": "全部",
-      "previous": "上一页",
       "next": "下一页",
-      "pageOf": "第 {page} 页，共 {total} 页",
       "unlinkButton": "解除关联",
       "unlinkConfirm": "确定要将该频道与此比赛解除关联吗？",
       "unlinkSuccess": "关联已解除。",
@@ -6769,15 +7090,30 @@
         "matchNotInTournament": "此比赛不属于所选赛事。",
         "alreadyLinked": "该频道已关联至此比赛。",
         "invalidType": "类型无效。",
-        "matchNotInTeams": "该比赛不涉及你所在组织的任何战队。"
+        "matchNotInTeams": "该比赛不涉及你所在组织的任何战队。",
+        "matchesRequired": "请至少选择一场比赛。"
       },
-      "teamScopeHint": "你的组织管理 {teams}：只能将直播关联到该战队的比赛。"
+      "teamScopeHint": "你的组织管理 {teams}：只能将直播关联到该战队的比赛。",
+      "editTitle": "编辑 {name}",
+      "editButton": "编辑",
+      "statusLabel": "身份类型",
+      "statusActive": "生效中",
+      "statusInactive": "已解散",
+      "channelSearchPlaceholder": "搜索频道…",
+      "linkSearchPlaceholder": "搜索已关联的比赛…",
+      "linkSubmitCount": "关联 ({count})",
+      "matchesLabel": "比赛",
+      "dateLabel": "日期"
     },
     "vods": {
       "title": "录像回放",
       "subtitle": "与此机构比赛关联的录像回放，显示在比赛页面上。",
       "readOnlyHint": "您没有权限管理此机构的录像回放。",
       "empty": "暂无录像回放。",
+      "editTitle": "编辑录像",
+      "editButton": "编辑",
+      "searchPlaceholder": "搜索录像…",
+      "dateLabel": "日期",
       "addTitle": "添加录像",
       "tournamentLabel": "赛事",
       "tournamentPlaceholder": "选择…",
@@ -6836,7 +7172,6 @@
       "title": "API 密钥",
       "subtitle": "为此机构签发的 API 密钥。",
       "readOnlyHint": "您没有权限管理此机构的 API 密钥。",
-      "heading": "API 密钥",
       "columnClientName": "客户端",
       "columnKey": "密钥",
       "columnRateLimit": "速率限制",
@@ -6846,6 +7181,7 @@
       "statusActive": "启用",
       "statusInactive": "已停用",
       "empty": "暂无 API 密钥。",
+      "searchPlaceholder": "搜索密钥",
       "overviewActiveKeys": "启用中的密钥",
       "overviewRequests": "本月请求数",
       "overviewAvgResponse": "平均响应时间",
@@ -6927,7 +7263,6 @@
       "roleDeleted": "角色已删除。",
       "memberRoleLinksTitle": "名单角色自动授予",
       "memberRoleLinksHint": "可选：当已绑定账户的用户被赋予以下名单角色之一时，自动授予其对应的控制台角色，不会影响此处已拥有访问权限的人员。",
-      "memberRoleLinkNone": "（未关联）",
       "memberRoleLinkSaved": "关联已更新。",
       "error": {
         "required": "此字段为必填项。",
@@ -6936,7 +7271,11 @@
         "roleNameTaken": "此机构中已存在同名角色。",
         "notFound": "未找到该角色。",
         "roleInUse": "该角色仍被分配给至少一个账户，请先在那里移除。"
-      }
+      },
+      "permissionsTitle": "权限",
+      "memberRoleLinksEmpty": "未关联任何阵容角色。",
+      "memberRoleLinkRemove": "解除此阵容角色的关联",
+      "memberRoleLinkAdd": "添加阵容角色"
     },
     "news": {
       "title": "资讯",
@@ -7089,7 +7428,18 @@
           "linkCancel": "取消",
           "image": "插入图片",
           "imageDisabled": "请先保存草稿再插入图片",
-          "code": "代码块"
+          "code": "代码块",
+          "toolbar": "格式",
+          "rule": "分隔线",
+          "unlink": "移除链接",
+          "undo": "撤销",
+          "redo": "重做",
+          "textStyle": "文本样式",
+          "paragraph": "正文",
+          "h1": "标题 1",
+          "h4": "标题 4",
+          "textSize": "文字大小",
+          "defaultSize": "默认"
         },
         "error": {
           "required": "此字段为必填项。",
@@ -7153,12 +7503,10 @@
       "title": "组织日志",
       "subtitle": "以该组织名义进行的所有更改。",
       "searchPlaceholder": "描述...",
-      "searchSubmit": "搜索",
       "subjectLabel": "对象",
       "subjectAny": "所有对象",
       "eventLabel": "事件",
       "eventAny": "所有事件",
-      "loading": "加载中",
       "event": {
         "created": "创建",
         "updated": "更新",
@@ -7186,15 +7534,7 @@
       "columnCreatedAt": "日期",
       "empty": "暂无记录的活动。",
       "systemCauser": "系统",
-      "total": "{count, plural, other {#条}}",
-      "previous": "上一页",
       "next": "下一页"
-    },
-    "veto": {
-      "title": "地图禁用",
-      "subtitle": "为你的组织主办的赛事设置实时禁用。",
-      "readOnlyHint": "你没有管理地图禁用的权限。",
-      "noTournaments": "你的组织没有启用地图禁用的赛事。GC Stats 管理员会为你启用。"
     },
     "webhooks": {
       "title": "Webhook",
@@ -7788,6 +8128,250 @@
           "sendFailed": "测试发送失败，请检查机器人是否有权在此频道发言。"
         }
       }
+    },
+    "targetPicker": {
+      "breadcrumb": "赛事和比赛",
+      "levelTournaments": "赛事",
+      "level": {
+        "tournament": "赛事",
+        "match": "比赛"
+      },
+      "tournamentSearchPlaceholder": "搜索赛事…",
+      "matchSearchPlaceholder": "搜索比赛…",
+      "tournamentEmpty": "未找到赛事。",
+      "matchEmpty": "此赛事没有比赛。",
+      "loading": "加载中…",
+      "selectAll": "全选",
+      "deselectAll": "取消全选",
+      "clearSelection": "全部清除",
+      "selectedInside": "已选 {count} 项",
+      "openLevel": "打开 {name}",
+      "openMatches": "比赛",
+      "goBack": "返回",
+      "summaryTitle": "已选 ({count})",
+      "summaryEmpty": "尚未选择任何内容。",
+      "removeTarget": "移除 {name}"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "管理谁可以代表组织提问，以及可提问的次数。",
+      "quotaUsed": "本月已用的包含提问",
+      "keyUsed": "本月使用组织密钥的提问",
+      "linkedKeys": "已关联密钥",
+      "keysTitle": "组织密钥",
+      "keysHint": "获授权的成员可在提问时选用。每个密钥都加密存储，且不会再次显示。",
+      "usageTitle": "本月用量",
+      "usageEmpty": "本月还没有提问。",
+      "usageRow": "包含 {platform} 次，组织密钥 {orgKey} 次",
+      "rulesTitle": "访问与配额",
+      "rulesHint": "默认规则适用于所有成员。角色规则会替代它，成员规则会替代两者。拥有多个角色时，以最宽松的为准。所有者始终拥有访问权限。",
+      "rulesEmpty": "暂无规则，只有所有者可以访问。",
+      "addTitle": "添加规则",
+      "editTitle": "编辑 {name} 的规则",
+      "save": "保存",
+      "saved": "规则已保存。",
+      "cancel": "取消",
+      "edit": "编辑",
+      "remove": "删除",
+      "removed": "规则已删除。",
+      "removeTitle": "删除此规则？",
+      "removeText": "{name} 将失去此规则授予的权限。",
+      "columnTarget": "对象",
+      "targetType": "适用于",
+      "targetDefault": "默认（所有成员）",
+      "targetRole": "角色",
+      "targetUser": "成员",
+      "userPlaceholder": "选择成员",
+      "userSearch": "搜索成员",
+      "userNoResults": "未找到成员",
+      "limits": "限制",
+      "limitsHint": "必须同时满足所有限制。没有限制时仅适用组织配额。百分比指每月包含提问中的份额。",
+      "unlimited": "无限制",
+      "value": "数值",
+      "unit": "单位",
+      "period": "周期",
+      "addLimit": "添加限制",
+      "removeLimit": "删除此限制",
+      "units": {
+        "requests": "提问次数",
+        "percent": "配额的 %"
+      },
+      "periods": {
+        "day": "每天",
+        "week": "每周",
+        "month": "每月",
+        "year": "每年"
+      },
+      "summary": {
+        "requests": "{value} 次提问，{period}",
+        "percent": "配额的 {value}%，{period}"
+      },
+      "errors": {
+        "required": "请选择角色或成员。",
+        "notMember": "该账户无权访问此组织。",
+        "role": "组织中不存在此角色。",
+        "duplicate": "该对象已有规则。",
+        "notFound": "此规则已不存在。",
+        "notEnabled": "Data Explorer 尚未向你的组织开放。",
+        "failed": "无法保存规则。"
+      },
+      "limitErrors": {
+        "invalid": "此限制无效。",
+        "value": "请输入不小于 1 的整数。",
+        "percent": "百分比不能超过 100。",
+        "percentPeriod": "百分比只能按月设置。",
+        "duplicate": "该周期已设置此限制。",
+        "tooMany": "限制过多。"
+      },
+      "blocks": {
+        "label": "禁止成员使用此密钥",
+        "forbid": "禁止",
+        "empty": "所有获授权的成员都可以使用。",
+        "allow": "重新允许 {name}",
+        "forbidden": "已禁止该成员使用此密钥。",
+        "allowed": "已重新允许该成员。",
+        "errors": {
+          "required": "请选择成员。",
+          "notMember": "此账户无权访问该组织。",
+          "duplicate": "该成员已被禁止使用此密钥。",
+          "notFound": "此密钥或限制已不存在。",
+          "notEnabled": "您的组织未开放 Data Explorer。",
+          "failed": "无法保存更改。"
+        }
+      }
+    },
+    "twitch": {
+      "title": "Twitch 机器人",
+      "subtitle": "在你的聊天中设置 GC Stats 机器人的命令。",
+      "save": "保存",
+      "saved": "已保存。",
+      "cancel": "取消",
+      "edit": "编辑",
+      "delete": "删除",
+      "add": {
+        "title": "将机器人添加到你的频道",
+        "body": "Twitch 会请求你允许 GC Stats 机器人在你的聊天中读取和发送消息。",
+        "button": "通过 Twitch 添加"
+      },
+      "outcome": {
+        "added": "机器人已加入你的聊天。",
+        "botAuthorized": "机器人账户已授权。",
+        "denied": "授权被拒绝，机器人未添加。",
+        "failed": "与 Twitch 的连接失败。请重试。",
+        "wrongAccount": "请使用指定的账户登录 Twitch，然后重试。",
+        "subscribeFailed": "你的频道已保存，但机器人无法加入聊天。请稍后重新连接。",
+        "unavailable": "Twitch 机器人暂不可用。"
+      },
+      "status": {
+        "active": "运行中",
+        "paused": "已暂停",
+        "notListening": "未连接到聊天",
+        "revoked": "Twitch 上的访问权限已撤销",
+        "modHint": "提示：将机器人设为你频道的管理员，以免它受聊天限制影响而变慢。",
+        "reconnect": "重新连接",
+        "remove": "移除机器人",
+        "removeTitle": "移除机器人？",
+        "removeDescription": "机器人将离开你的聊天。你的设置和自定义命令将被删除。",
+        "removed": "机器人已移除。",
+        "pending": "等待 Twitch 确认"
+      },
+      "settings": {
+        "title": "设置",
+        "enabled": "机器人在聊天中回复",
+        "game": "游戏",
+        "team": "战队",
+        "teamHint": "留空则使用拥有你 Twitch 频道的战队，或与你账号关联的选手所在战队。",
+        "teamPlaceholder": "自动检测",
+        "teamSearch": "搜索战队",
+        "teamNoResults": "未找到战队。",
+        "prefix": "前缀",
+        "prefixHint": "命令名称前最多 3 个字符，不含空格。不能以 / 或点号开头。",
+        "cooldown": "冷却时间（秒）",
+        "cooldownHint": "同一命令两次回复之间的最短时间，范围 0 到 300。",
+        "language": "机器人语言",
+        "timezone": "时区",
+        "teamClear": "移除战队",
+        "detected": "检测到的战队：{team}",
+        "notDetected": "未能通过你的账号找到战队。请从列表中选择。",
+        "teamUnavailable": "不可用的队伍"
+      },
+      "command": {
+        "title": "命令",
+        "dialogDescription": "文本留空则保留默认内容。",
+        "team": {
+          "title": "战队名单"
+        },
+        "match": {
+          "title": "进行中和即将进行的比赛"
+        },
+        "results": {
+          "title": "最新结果"
+        },
+        "enabled": "启用命令",
+        "disabled": "已禁用",
+        "name": "命令名称",
+        "count": "比赛数量",
+        "includeStaff": "包含工作人员",
+        "preview": "预览",
+        "text": {
+          "message": "消息内容",
+          "item": "每个条目",
+          "liveItem": "进行中的比赛",
+          "empty": "没有可显示内容时"
+        }
+      },
+      "custom": {
+        "title": "自定义命令",
+        "add": "添加命令",
+        "addTitle": "新命令",
+        "editTitle": "编辑命令",
+        "response": "回复",
+        "empty": "还没有自定义命令。",
+        "deleteTitle": "删除此命令？",
+        "deleteDescription": "机器人将不再回复它。",
+        "deleted": "命令已删除。"
+      },
+      "error": {
+        "validation": "请检查标出的字段。",
+        "notFound": "此项目已不存在。请刷新页面。",
+        "rateLimited": "请求过多。请稍候。",
+        "limit": "每个频道最多 {max} 个自定义命令。",
+        "unavailable": "无法从 Twitch 移除机器人，请稍后再试。",
+        "network": "请求失败。请重试。"
+      },
+      "fieldError": {
+        "required": "此字段为必填项。",
+        "tooLong": "文本过长。",
+        "invalid": "值无效。",
+        "taken": "另一个命令已使用此名称。",
+        "range": "值超出范围。",
+        "unknownVariable": "未知变量：{variable}"
+      },
+      "variables": {
+        "insert": "插入变量",
+        "hint": "点击变量即可将其插入文本中的光标位置。",
+        "general": "常规",
+        "nextmatch": "接下来的比赛",
+        "lastmatch": "最近的比赛",
+        "name": {
+          "user": "观众",
+          "channel": "频道",
+          "team": "战队",
+          "list": "条目列表",
+          "player": "选手",
+          "role": "角色",
+          "opponent": "对手",
+          "opponenttag": "对手标签",
+          "date": "日期",
+          "event": "赛事",
+          "stage": "阶段",
+          "format": "赛制",
+          "score": "比分",
+          "result": "结果",
+          "shortresult": "简短结果"
+        },
+        "tooLong": "文本过长，无法插入此变量。"
+      }
     }
   },
   "globalSearch": {
@@ -7833,13 +8417,32 @@
     "filterAllCategories": "所有类别",
     "filterAllYears": "所有年份",
     "sortLabel": "排序方式",
-    "sortDate": "日期",
     "sortName": "名称",
     "live": "直播中",
     "noResults": "没有符合这些筛选条件的赛事。",
     "previous": "上一页",
     "next": "下一页",
-    "pageOf": "第 {page} 页，共 {total} 页"
+    "pageOf": "第 {page} 页，共 {total} 页",
+    "filterStatusLabel": "状态",
+    "filterAllStatuses": "所有状态",
+    "statusLive": "进行中",
+    "statusUpcoming": "即将开始",
+    "statusFinished": "已结束",
+    "filterCategorySearch": "搜索类别",
+    "filterCategoryNoResult": "未找到类别",
+    "sortOption": {
+      "newest": "最新优先",
+      "oldest": "最早优先",
+      "nameAsc": "名称 A 到 Z",
+      "nameDesc": "名称 Z 到 A"
+    },
+    "resetFilters": "重置筛选",
+    "removeFilter": "移除筛选 {name}",
+    "sectionLive": "正在进行",
+    "sectionUpcoming": "即将开始",
+    "sectionFinished": "已结束",
+    "seeAllUpcoming": "查看全部即将开始",
+    "teamsCount": "{count, plural, other {# 支队伍}}"
   },
   "newsPage": {
     "title": "资讯",
@@ -7879,13 +8482,21 @@
     "filterDateFrom": "开始日期",
     "filterDateTo": "结束日期",
     "sortLabel": "排序方式",
-    "sortDate": "日期",
-    "sortTournament": "赛事",
     "noResults": "没有符合这些筛选条件的比赛。",
     "fallbackNotice": "没有符合这些筛选条件的比赛，以下展示最近的比赛。",
     "previous": "上一页",
     "next": "下一页",
-    "pageOf": "第 {page} 页，共 {total} 页"
+    "pageOf": "第 {page} 页，共 {total} 页",
+    "filterCategorySearch": "搜索类别",
+    "filterCategoryNoResult": "未找到类别",
+    "resetFilters": "重置筛选",
+    "removeFilter": "移除筛选 {name}",
+    "sortOption": {
+      "newest": "最新优先",
+      "oldest": "最早优先",
+      "tournamentAsc": "赛事 A 到 Z",
+      "tournamentDesc": "赛事 Z 到 A"
+    }
   },
   "helpAddTournament": {
     "title": "添加赛事",
@@ -7958,7 +8569,8 @@
         "2": "他们"
       },
       "reason": "您为什么建议进行此项修改？",
-      "liquipediaSourced": "来自 Liquipedia"
+      "liquipediaSourced": "来自 Liquipedia",
+      "birthDate": "出生日期"
     },
     "addTag": "添加",
     "countryPlaceholder": "搜索国家…",
@@ -8122,12 +8734,30 @@
       "userLinkOtherPerson": "你的账户已绑定到另一位选手。如果两份资料是同一个人，请联系工作人员合并。",
       "sourceTooLong": "此链接过长（最多 500 个字符）。",
       "invalidSource": "此选项在此处不可用。",
-      "leftSourceRequiresLeft": "离队来源要求成员已标记为离队。"
+      "leftSourceRequiresLeft": "离队来源要求成员已标记为离队。",
+      "birthDateFuture": "出生日期不能是将来的日期。",
+      "birthDateTooOld": "出生日期不能早于1900年。",
+      "invalidDate": "日期无效。"
     },
     "discordIdHint": "Discord 用户 ID(开发者模式,右键点击个人资料,复制用户 ID)或服务器邀请链接。",
     "useLinkedDiscord": "使用我已关联的 Discord 账号"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "选手",
+      "coaching": "教练组",
+      "management": "管理层"
+    },
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "替补",
+      "stand_in": "Stand in",
+      "coach": "教练",
+      "assistant coach": "助理教练",
+      "performance coach": "状态教练",
+      "analyst": "分析师",
+      "manager": "经理"
+    },
     "tabOverview": "概览",
     "statusLive": "直播中",
     "noStages": "此赛事尚未设置任何阶段。",
@@ -8584,7 +9214,13 @@
     "copyError": "无法复制图片，请改为下载。",
     "exporting": "生成中",
     "exportError": "无法生成图片，请重试。",
-    "descriptionGames": "PNG 图片，宽 {width} 像素，可直接分享。选择全部对局或单局。"
+    "descriptionGames": "PNG 图片，宽 {width} 像素，可直接分享。选择全部对局或单局。",
+    "design": "设计",
+    "designClassic": "经典",
+    "designBigPicture": "Big picture",
+    "win": "胜利",
+    "loss": "失败",
+    "firstKills": "首杀"
   },
   "share": {
     "button": "分享",
@@ -8598,6 +9234,7 @@
     "calendarCopied": "链接已复制"
   },
   "calendar": {
+    "allGames": "全部游戏",
     "monthView": "月",
     "weekView": "周",
     "previousMonth": "上个月",
@@ -8644,69 +9281,6 @@
     "points": "通过 {label} 积分晋级",
     "pointsUnknown": "通过积分晋级",
     "iconLabel": "晋级来源"
-  },
-  "veto": {
-    "title": "地图禁用",
-    "invalidLinkTitle": "禁用链接无效",
-    "invalidLinkHint": "此链接无效，或该赛事未启用禁用。请向主办方索取新链接。",
-    "noMatch": "暂无可禁用的比赛。下一场比赛准备好后，此页面会自动更新。",
-    "you": "你",
-    "opponent": "对手",
-    "ready": "已准备",
-    "bestOf": "BO{count}",
-    "poolError": "本场比赛的地图池尚不完整。请联系主办方进行设置。",
-    "waitingTitle": "准备好禁用了吗？",
-    "waitingHint": "双方队伍都准备好后，禁用才会开始。",
-    "readyButton": "我们已准备好",
-    "cancelReady": "尚未准备好",
-    "chooseFirstTitle": "谁先禁用？",
-    "chooseFirstHint": "由你选择哪支队伍先禁用。",
-    "weStart": "我们先手",
-    "opponentStarts": "{team} 先手",
-    "waitingChoice": "{team} 正在选择谁先禁用。",
-    "yourTurn": {
-      "ban": "轮到你了：禁用一张地图",
-      "pick": "轮到你了：选择一张地图",
-      "side": "轮到你了：选择阵营"
-    },
-    "stepWaiting": {
-      "ban": "对方正在选择要禁用的地图。",
-      "pick": "对方正在选择要选用的地图。",
-      "side": "对方正在选择阵营。"
-    },
-    "theirTurn": "{team} 正在操作",
-    "attack": "进攻",
-    "defense": "防守",
-    "toBeDecided": "待定",
-    "stepLabel": {
-      "ban": "禁用",
-      "pick": "选用",
-      "side": "阵营",
-      "decider": "决胜图"
-    },
-    "vetoDone": "禁用已结束。祝你比赛顺利！",
-    "gameFinishedHint": "比赛结束后，请按此按钮通知 GC Stats 工作人员。这不会通知赛事主办方。",
-    "gameFinishedButton": "比赛已结束",
-    "staffNotified": "已通知 GC Stats 工作人员（未通知赛事主办方）。",
-    "previousMatch": "上一场比赛",
-    "nextMatch": "下一场比赛",
-    "error": {
-      "unknown": "出了点问题，请重试。",
-      "network": "连接出现问题，请重试。",
-      "notFound": "此比赛不可用。",
-      "notAllowed": "你不属于这场比赛。",
-      "wrongPhase": "当前无法执行此操作。",
-      "notYourTurn": "还没轮到你。",
-      "wrongStep": "这不是预期的操作。",
-      "mapUnavailable": "此地图不可用。",
-      "invalidSide": "阵营无效。",
-      "noStep": "禁用已经结束。",
-      "poolInvalid": "本场比赛的地图池不完整。",
-      "alreadyNotified": "已通知过工作人员。",
-      "matchCompleted": "这场比赛已经结束。",
-      "rateLimited": "请求过多，请慢一点。",
-      "invalidRequest": "请求无效。"
-    }
   },
   "game": {
     "switcherLabel": "游戏",
@@ -8825,6 +9399,30 @@
       "map_players": {
         "name": "记分板",
         "description": "每张已结束地图的每位选手数据：特工、击杀、死亡、助攻、ACS、ADR、KAST、首杀、残局和多杀。"
+      },
+      "games": {
+        "name": "对局",
+        "description": "每个系列赛的所有对局：阵营、击杀、目标、经济、时长和胜方。"
+      },
+      "game_players": {
+        "name": "记分板",
+        "description": "每场已结束对局的每名选手数据：英雄、位置、击杀、死亡、助攻、补刀、经济、伤害和视野。"
+      },
+      "roster_entries": {
+        "name": "阵容",
+        "description": "所有阵容记录：选手、队伍、角色、开始和结束日期。"
+      },
+      "organizations": {
+        "name": "组织",
+        "description": "所有组织及其业务、国家、主办赛事、简介和社交账号。"
+      },
+      "point_types": {
+        "name": "积分类型",
+        "description": "所有排名积分类型及其周期和赛事数量。"
+      },
+      "points": {
+        "name": "积分",
+        "description": "积分排名的每一项：名次、比赛胜场和手动调整。"
       }
     },
     "usage": {
@@ -8884,7 +9482,13 @@
       "players": "ID、姓名、战队...",
       "matches": "赛事、阶段、战队...",
       "maps": "赛事、地图、战队...",
-      "map_players": "选手、战队、特工、地图..."
+      "map_players": "选手、战队、特工、地图...",
+      "games": "赛事、队伍...",
+      "game_players": "选手、队伍、英雄...",
+      "roster_entries": "选手、队伍、角色...",
+      "organizations": "名称、业务...",
+      "point_types": "名称...",
+      "points": "积分类型、队伍、赛事..."
     },
     "clearSearch": "清除搜索",
     "filters": {
@@ -8999,7 +9603,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "局次",
+      "duration_seconds": "时长（秒）",
+      "blue_team_id": "蓝方队伍ID",
+      "blue_team_name": "蓝方",
+      "blue_kills": "蓝方击杀",
+      "blue_towers": "蓝方防御塔",
+      "blue_dragons": "蓝方小龙",
+      "blue_barons": "蓝方大龙",
+      "blue_gold": "蓝方经济",
+      "red_team_id": "红方队伍ID",
+      "red_team_name": "红方",
+      "red_kills": "红方击杀",
+      "red_towers": "红方防御塔",
+      "red_dragons": "红方小龙",
+      "red_barons": "红方大龙",
+      "red_gold": "红方经济",
+      "game_id": "对局ID",
+      "champion": "英雄",
+      "role": "位置",
+      "cs": "补刀",
+      "gold": "经济",
+      "damage": "伤害",
+      "vision": "视野",
+      "gold_diff_15": "15分钟经济差",
+      "xp_diff_15": "15分钟经验差",
+      "cs_diff_15": "15分钟补刀差",
+      "lanes": "分路",
+      "has_left": "已离队",
+      "inactive_since": "停赛起始",
+      "tags": "业务",
+      "tournaments_count": "赛事数",
+      "point_type_id": "积分类型ID",
+      "point_type_name": "积分类型",
+      "kind": "类别",
+      "placement": "名次",
+      "wins": "胜场",
+      "reason": "原因",
+      "awarded_at": "发放日期",
+      "points": "积分"
     }
   },
   "pointsPage": {
@@ -9016,5 +9659,603 @@
     "title": "资源",
     "subtitle": "{game} Game Changers 赛场的实用链接：Discord 服务器、规则手册等。",
     "empty": "暂无资源。"
+  },
+  "placement": {
+    "first": "第一名",
+    "second": "第二名",
+    "third": "第三名",
+    "single": "第{rank}名",
+    "range": "第{from}-{to}名"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "查询构建器",
+    "builderSubtitle": "用 Game Changers 比赛数据制作你自己的表格和图表。",
+    "access": {
+      "login": "登录",
+      "signedOut": {
+        "title": "登录后继续",
+        "text": "Data Explorer 的这一部分需要账号才能使用。"
+      },
+      "notEnabled": {
+        "title": "仅限受邀者",
+        "text": "Data Explorer 向受邀的账号和组织以及 API 合作伙伴开放。"
+      },
+      "sanctioned": {
+        "title": "访问已暂停",
+        "text": "你的账号存在生效中的处罚，无法运行查询。"
+      },
+      "closed": {
+        "title": "已关闭",
+        "text": "Data Explorer 目前暂时关闭。"
+      }
+    },
+    "views": {
+      "player_stats": "选手数据",
+      "map_results": "地图结果",
+      "match_results": "比赛结果",
+      "team_rounds": "队伍回合",
+      "player_rounds": "选手回合",
+      "kills": "击杀",
+      "damage": "伤害",
+      "vetos": "地图禁选",
+      "rosters": "阵容",
+      "points": "排名积分"
+    },
+    "form": {
+      "view": "数据",
+      "measures": "指标",
+      "dimensions": "分组依据",
+      "granularity": "日期精度",
+      "filters": "筛选",
+      "scopeHelp": "请按选手、战队或赛事（等于）筛选，或按最长一年的日期范围筛选。",
+      "addFilter": "添加筛选条件",
+      "removeFilter": "移除此筛选条件",
+      "value": "值",
+      "chooseValue": "选择一个值",
+      "from": "起始",
+      "to": "截止",
+      "sortBy": "排序方式",
+      "sortDefault": "第一个指标",
+      "descending": "降序",
+      "ascending": "升序",
+      "limit": "行数上限",
+      "run": "运行查询",
+      "running": "运行中...",
+      "searchField": "搜索字段",
+      "addSort": "添加排序",
+      "removeSort": "删除此排序"
+    },
+    "pickers": {
+      "player": "选择选手",
+      "team": "选择战队",
+      "tournament": "选择赛事",
+      "search": "搜索...",
+      "noResults": "无结果"
+    },
+    "operators": {
+      "equals": "等于",
+      "notEquals": "不等于",
+      "contains": "包含",
+      "notContains": "不包含",
+      "gt": "大于",
+      "gte": "至少",
+      "lt": "小于",
+      "lte": "至多",
+      "set": "有值",
+      "notSet": "为空",
+      "inDateRange": "介于"
+    },
+    "granularity": {
+      "day": "日",
+      "week": "周",
+      "month": "月",
+      "year": "年"
+    },
+    "boolean": {
+      "true": "是",
+      "false": "否"
+    },
+    "results": {
+      "loading": "正在运行你的查询...",
+      "empty": "没有符合此查询的数据。",
+      "rowCount": "{count, plural, other {# 行}}",
+      "truncated": "仅显示前 {count} 行。提高行数上限或添加筛选条件即可查看其余数据。",
+      "chartTitle": "{measure}（前 {count} 行）"
+    },
+    "errors": {
+      "keyExhausted": "您的密钥已无额度或已达预算上限。请向服务商充值或选择其他密钥。",
+      "orgKeyExhausted": "组织的密钥已无额度或已达预算上限。请通知所有者或选择其他密钥。",
+      "platformBudget": "内含提问暂不可用：GC Stats 的每月预算已用完。请选择您自己的密钥。",
+      "signedOut": "你的会话已结束，请重新登录。",
+      "notEnabled": "Data Explorer 未向你的账号开放。",
+      "sanctioned": "你的账号存在生效中的处罚，无法运行查询。",
+      "rateLimited": "查询过于频繁，请等待几分钟后再试。",
+      "unavailable": "Data Explorer 暂时不可用。",
+      "failed": "无法运行此查询。",
+      "reference": "参考编号：{id}",
+      "fields": {
+        "required": "请至少选择一个指标或一个分组。",
+        "invalid": "此值无效。",
+        "unknownMember": "此字段不适用于该数据。",
+        "tooMany": "所选值过多。",
+        "operator": "此条件不适用于该字段。",
+        "valueRequired": "请输入一个值。",
+        "valueTooLong": "此值过长。",
+        "number": "请输入数字。",
+        "date": "请输入有效的日期。",
+        "dateOrder": "开始日期必须早于结束日期。",
+        "limit": "请输入 1 到 {max} 之间的整数。",
+        "scope": "请缩小查询范围：按选手、战队或赛事（等于）筛选，或按最长一年的日期范围筛选。",
+        "duplicate": "每个字段只能排序一次。"
+      },
+      "quota": "本月的内含提问次数已用完。请选择您的密钥或关联一个密钥。",
+      "busy": "AI 服务繁忙，请一分钟后再试。",
+      "keyRejected": "服务商拒绝了你的密钥。",
+      "model": "无法处理该问题，请重试。",
+      "unanswerable": "现有数据无法回答此问题。请换一种说法，或使用查询构建器。",
+      "unknownName": "没有与“{name}”匹配的内容，请检查拼写。",
+      "question": {
+        "required": "请输入问题。",
+        "tooLong": "最多 {max} 个字符。"
+      },
+      "orgKeyRejected": "组织的服务商拒绝了其密钥。请让所有者检查。",
+      "orgQuota": "此组织已无法以这种方式为您提供提问次数。请选择其他密钥或账户。",
+      "payer": "您无法再使用此账户。请刷新页面。",
+      "keyUnavailable": "您无法再使用此密钥。请选择其他密钥。",
+      "closed": "Data Explorer 目前暂时关闭。",
+      "concurrent": "你已有一个查询正在运行。请等待它完成。",
+      "durationLimited": "你的查询已用完本小时的全部执行时间。请稍后重试，或缩小查询范围。",
+      "overloaded": "网站繁忙，等待中的查询过多。请一分钟后重试。"
+    },
+    "members": {
+      "tournament_id": "赛事",
+      "team_id": "战队",
+      "player_id": "选手",
+      "opponent_id": "对手",
+      "tournament_name": "赛事名称",
+      "tournament_region": "赛区",
+      "tournament_category": "类别",
+      "stage_name": "阶段",
+      "played_at": "日期",
+      "patch": "版本",
+      "map_name": "地图",
+      "player_handle": "选手名称",
+      "player_country_code": "国家",
+      "team_name": "战队名称",
+      "opponent_name": "对手名称",
+      "agent_name": "特工",
+      "is_forfeit": "弃权",
+      "best_of": "BO 局数",
+      "maps_played": "出场地图数",
+      "maps_won": "获胜地图数",
+      "map_win_rate": "地图胜率 (%)",
+      "matches_played": "出场比赛数",
+      "matches_won": "获胜比赛数",
+      "match_win_rate": "比赛胜率 (%)",
+      "rounds_played": "出场回合数",
+      "total_kills": "总击杀",
+      "avg_kills": "场均击杀（每图）",
+      "max_kills": "最高击杀",
+      "total_deaths": "总死亡",
+      "avg_deaths": "每图死亡",
+      "total_assists": "总助攻",
+      "avg_assists": "每图助攻",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "最高 ACS",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "爆头率 (%)",
+      "rating": "评分",
+      "total_first_kills": "总首杀",
+      "avg_first_kills": "每图首杀",
+      "total_first_deaths": "总首死",
+      "avg_first_deaths": "每图首死",
+      "total_trade_kills": "补枪击杀",
+      "total_traded_deaths": "被补枪的死亡",
+      "total_clutches_won": "残局胜利数",
+      "total_clutches_played": "残局次数",
+      "clutch_win_rate": "残局胜率 (%)",
+      "total_multikills_2k": "双杀回合",
+      "total_multikills_3k": "三杀回合",
+      "total_multikills_4k": "四杀回合",
+      "total_aces": "五杀",
+      "total_maps_won": "总胜利地图数",
+      "total_maps_lost": "总失利地图数",
+      "total_rounds_won": "胜利回合数",
+      "total_rounds_lost": "失利回合数",
+      "attack_round_win_rate": "进攻回合胜率 (%)",
+      "defense_round_win_rate": "防守回合胜率 (%)",
+      "rounds": "回合数",
+      "rounds_won": "胜利回合",
+      "round_win_rate": "回合胜率",
+      "total_damage": "总伤害",
+      "avg_damage": "平均伤害",
+      "total_headshots": "爆头数",
+      "total_bodyshots": "身体命中数",
+      "total_legshots": "腿部命中数",
+      "headshot_rate": "爆头率",
+      "map_number": "地图序号",
+      "victim_agent": "被击杀者特工",
+      "damage": "伤害",
+      "headshots": "回合爆头",
+      "bodyshots": "回合身体命中",
+      "legshots": "回合腿部命中",
+      "round_number": "回合序号",
+      "side": "攻守方",
+      "round_won": "赢下回合",
+      "is_pistol": "手枪局",
+      "buy_type": "经济类型",
+      "opponent_buy_type": "对手经济类型",
+      "opening_kill_rate": "首杀占比",
+      "trade_kill_rate": "补枪击杀占比",
+      "traded_rate": "被补枪占比",
+      "avg_time_seconds": "平均击杀时间 (秒)",
+      "avg_distance_meters": "平均距离 (米)",
+      "max_distance_meters": "最远距离 (米)",
+      "killer_country_code": "击杀者国家",
+      "killer_agent": "击杀者特工",
+      "victim_country_code": "被击杀者国家",
+      "weapon": "武器",
+      "damage_type": "伤害类型",
+      "is_secondary_fire": "次要射击",
+      "assist_count": "该击杀助攻数",
+      "time_seconds": "回合内时间 (秒)",
+      "kill_order": "回合内击杀顺序",
+      "killer_kill_number": "击杀者第几杀",
+      "is_opening": "首杀",
+      "is_trade": "补枪击杀",
+      "is_traded": "被补枪",
+      "is_after_plant": "安装后",
+      "is_teamkill": "误杀队友",
+      "killer_team_alive": "击杀方存活人数",
+      "victim_team_alive": "被击杀方存活人数",
+      "distance_meters": "距离 (米)",
+      "killer_loadout_weapon": "击杀者购买武器",
+      "victim_loadout_weapon": "被击杀者购买武器",
+      "killer_loadout_value": "击杀者装备价值",
+      "victim_loadout_value": "被击杀者装备价值",
+      "win_type": "回合结束方式",
+      "is_overtime": "加时",
+      "plant_site": "安装点位",
+      "score_before": "回合前比分",
+      "opponent_score_before": "回合前对手比分",
+      "score_difference_before": "回合前分差",
+      "kills_per_round": "每回合击杀",
+      "damage_per_round": "每回合伤害",
+      "survival_rate": "存活率",
+      "kast_rate": "回合KAST",
+      "total_plants": "安装次数",
+      "total_defuses": "拆除次数",
+      "total_multikill_rounds": "多杀回合",
+      "total_operator_kills": "Operator击杀",
+      "avg_loadout_value": "平均装备价值",
+      "avg_money_spent": "平均花费信用点",
+      "is_planted": "已安装爆能器",
+      "previous_round_won": "上一回合胜利",
+      "got_first_blood": "队伍拿下首杀",
+      "max_man_advantage": "最大人数优势",
+      "max_man_disadvantage": "最大人数劣势",
+      "armor": "护甲",
+      "loadout_value": "装备价值",
+      "money_spent": "花费信用点",
+      "money_remaining": "剩余信用点",
+      "combat_score": "战斗评分",
+      "kills": "回合击杀",
+      "deaths": "回合死亡",
+      "assists": "回合助攻",
+      "damage_received": "承受伤害",
+      "is_first_kill": "拿下首杀",
+      "is_first_death": "首死",
+      "trade_kills": "回合补枪击杀",
+      "was_traded": "阵亡被补枪",
+      "survived": "存活",
+      "has_kast": "KAST回合",
+      "planted": "亲自安装",
+      "defused": "亲自拆除",
+      "clutch_opponents": "残局对手人数 (1vN)",
+      "clutch_won": "残局胜利",
+      "first_kill_time_seconds": "首次击杀时间 (秒)",
+      "first_kill_weapon": "首次击杀武器",
+      "death_time_seconds": "阵亡时间 (秒)",
+      "death_weapon": "死于武器",
+      "melee_kills": "刀杀",
+      "ability_kills": "技能击杀",
+      "ultimate_kills": "终极技能击杀",
+      "total_fall_deaths": "坠落死亡",
+      "total_ability1_kills": "技能1击杀",
+      "total_ability2_kills": "技能2击杀",
+      "total_grenade_kills": "手雷击杀",
+      "total_ultimate_kills": "终极技能击杀总数",
+      "plant_rate": "安装率",
+      "first_blood_rate": "首杀率",
+      "avg_plant_time_seconds": "平均安装时间 (秒)",
+      "avg_first_blood_time_seconds": "平均首杀时间 (秒)",
+      "plant_time_seconds": "安装时间 (秒)",
+      "opponent_loadout_value": "对手装备价值",
+      "operators": "持有Operator数",
+      "opponent_operators": "对手Operator数",
+      "first_blood_weapon": "首杀武器",
+      "first_blood_time_seconds": "首杀时间 (秒)",
+      "total_vetos": "禁选次数",
+      "total_picks": "选图次数",
+      "total_bans": "禁图次数",
+      "veto_type": "禁选类型",
+      "veto_order": "禁选顺序",
+      "picked_side": "所选攻守方",
+      "side_picked_by": "选边队伍",
+      "victim_id": "被击杀者",
+      "victim_handle": "被击杀者",
+      "killer_id": "击杀者",
+      "killer_handle": "击杀者",
+      "first_blood_player_id": "首杀选手",
+      "first_blood_player_handle": "首杀选手",
+      "first_death_player_id": "首死选手",
+      "first_death_player_handle": "首死选手",
+      "planter_id": "安装者",
+      "planter_handle": "安装者",
+      "defuser_id": "拆除者",
+      "defuser_handle": "拆除者",
+      "clutcher_id": "残局选手",
+      "clutcher_handle": "残局选手",
+      "killer_team_id": "击杀方队伍",
+      "killer_team_name": "击杀方队伍",
+      "victim_team_id": "被击杀方队伍",
+      "victim_team_name": "被击杀方队伍",
+      "operator_kills": "Operator击杀",
+      "outlaw_kills": "Outlaw击杀",
+      "marshal_kills": "Marshal击杀",
+      "vandal_kills": "Vandal击杀",
+      "phantom_kills": "Phantom击杀",
+      "guardian_kills": "Guardian击杀",
+      "bulldog_kills": "Bulldog击杀",
+      "spectre_kills": "Spectre击杀",
+      "stinger_kills": "Stinger击杀",
+      "judge_kills": "Judge击杀",
+      "bucky_kills": "Bucky击杀",
+      "odin_kills": "Odin击杀",
+      "ares_kills": "Ares击杀",
+      "sheriff_kills": "Sheriff击杀",
+      "ghost_kills": "Ghost击杀",
+      "frenzy_kills": "Frenzy击杀",
+      "classic_kills": "Classic击杀",
+      "bandit_kills": "Bandit击杀",
+      "warden_kills": "Warden击杀",
+      "shorty_kills": "Shorty击杀",
+      "total_clutches_1v1_won": "1v1残局胜利",
+      "total_clutches_1v1_played": "1v1残局次数",
+      "total_clutches_1v2_won": "1v2残局胜利",
+      "total_clutches_1v2_played": "1v2残局次数",
+      "total_clutches_1v3_won": "1v3残局胜利",
+      "total_clutches_1v3_played": "1v3残局次数",
+      "total_clutches_1v4_won": "1v4残局胜利",
+      "total_clutches_1v4_played": "1v4残局次数",
+      "total_clutches_1v5_won": "1v5残局胜利",
+      "total_clutches_1v5_played": "1v5残局次数",
+      "role": "角色",
+      "joined_at": "加入日期",
+      "left_at": "离队日期",
+      "is_current": "现任成员",
+      "is_inactive": "不活跃",
+      "days_in_team": "在队天数",
+      "total_players": "人数",
+      "total_stints": "效力次数",
+      "avg_days_in_team": "平均在队天数",
+      "max_days_in_team": "最长在队天数",
+      "ranking_name": "排名榜",
+      "point_source": "积分来源",
+      "ranking_category": "调整类别",
+      "adjustment_reason": "调整原因",
+      "placement": "名次",
+      "awarded_at": "授予日期",
+      "total_points": "积分",
+      "total_placement_points": "名次积分",
+      "total_match_points": "胜场积分",
+      "total_adjustment_points": "调整积分",
+      "best_placement": "最佳名次"
+    },
+    "askTitle": "提问",
+    "askSubtitle": "用你自己的话询问 Game Changers 数据，即可获得表格和图表。",
+    "ask": {
+      "budgetSpent": "GC Stats 每月预算已达上限",
+      "label": "你的问题",
+      "placeholder": "2026 年 EMEA 赛区 ACS 排名前 10 的选手",
+      "submit": "提问",
+      "submitting": "正在读取你的问题...",
+      "examplesTitle": "示例",
+      "example1": "今年 EMEA 赛区 ACS 排名前 10 的选手",
+      "example2": "今年各战队在 Ascent 上的胜率",
+      "example3": "过去 90 天内出场最多的特工",
+      "understoodAs": "理解为",
+      "manageKeys": "管理我的密钥",
+      "remaining": "本月剩余 {remaining} 个问题（共 {share} 个）",
+      "orgRemaining": "{name}：你还可以使用 {remaining} 个包含的提问",
+      "payer": "扣除来源",
+      "personal": "个人",
+      "key": "使用的密钥",
+      "included": "内含提问次数",
+      "orgKeyStatus": "计费到组织密钥",
+      "orgKeyRemaining": "您在此密钥上还可提问 {remaining} 次",
+      "ownKeyStatus": "计费到您的密钥"
+    },
+    "keys": {
+      "status": {
+        "rejected": "服务商拒绝了密钥",
+        "exhausted": "额度用尽或已达预算上限"
+      },
+      "addEmail": "添加电子邮箱",
+      "title": "Data Explorer 密钥",
+      "subtitle": "绑定你自己的 AI 密钥，在每月额度用完后继续提问。",
+      "help": "你的密钥会向其服务商验证，加密存储且不会再次显示。服务商将按它回答的问题向你收费。",
+      "platformUsage": "本月已用的内含问题数",
+      "personalUsage": "本月使用你的密钥提问数",
+      "keyLabel": "API 密钥",
+      "newKeyLabel": "新的 API 密钥",
+      "link": "绑定密钥",
+      "replace": "更换密钥",
+      "use": "设为默认",
+      "inUse": "默认",
+      "remove": "移除",
+      "removeTitle": "移除你的 {provider} 密钥？",
+      "replaceTitle": "替换你的 {provider} 密钥",
+      "removeText": "之后提问将无法再使用它。",
+      "cancel": "取消",
+      "errors": {
+        "email": "请先在账户中添加电子邮箱才能关联密钥。该邮箱用于密钥相关的紧急提醒，例如密钥泄露。",
+        "signedOut": "你的会话已结束，请重新登录。",
+        "notEnabled": "Data Explorer 未向你的账号开放。",
+        "sanctioned": "你的账号存在生效中的处罚，无法执行此操作。",
+        "rateLimited": "尝试次数过多，请稍候再试。",
+        "failed": "无法保存你的密钥。",
+        "provider": "未知的服务商。",
+        "required": "请输入你的 API 密钥。",
+        "format": "这看起来不像 API 密钥。",
+        "rejected": "服务商拒绝了此密钥。",
+        "noProduct": "此账号没有 Infomaniak AI Tools 产品。",
+        "unreachable": "无法连接服务商，请稍后再试。",
+        "notFound": "此密钥已不存在。",
+        "closed": "Data Explorer 目前暂时关闭。",
+        "urlRequired": "请输入基础 URL。",
+        "urlTooLong": "此 URL 过长。",
+        "urlInvalid": "请输入不带参数的有效 URL。",
+        "urlNotHttps": "URL 必须以 https:// 开头。",
+        "urlCredentials": "URL 不能包含用户名或密码。",
+        "urlPrivate": "此地址不是公开地址。",
+        "modelRequired": "请输入模型名称。",
+        "modelFormat": "模型名称不能包含空格或带重音的字符。",
+        "modelRefused": "测试调用失败。请检查 URL、模型名称以及该模型是否支持工具调用。"
+      },
+      "orgRemaining": "{name} 剩余提问",
+      "done": {
+        "save": "密钥已保存。",
+        "activate": "现在使用此密钥。",
+        "remove": "密钥已删除。"
+      },
+      "customName": "自定义（兼容 OpenAI）",
+      "urlLabel": "基础 URL",
+      "urlHelp": "/chat/completions 之前的地址。必须是公开地址并使用 HTTPS：无法访问你自己电脑上的服务器。保存时会发送一次简短的测试调用，费用由你的服务商收取。",
+      "modelLabel": "模型",
+      "loadModels": "加载模型",
+      "pickModel": "选择模型",
+      "searchModel": "搜索模型",
+      "typeModel": "输入模型名称",
+      "backToList": "返回列表",
+      "noModels": "未找到模型。"
+    },
+    "docs": {
+      "title": "使用说明",
+      "intro": "Data Explorer 会用表格和图表回答关于 Game Changers 数据的问题。",
+      "askTitle": "提问",
+      "askText": "用你自己的话、任意语言写下问题，最多 {max} 个字符。请说明你关心的选手、战队、地图、赛区或时间段。如未说明，则使用过去 90 天的数据。",
+      "askCheck": "每个结果上方的“理解为”会显示所使用的数据和筛选条件。在依赖这些数字之前请先核对，如果与你的本意不符，请换一种问法。查询构建器让你无需 AI 即可完全掌控。",
+      "dataTitle": "可用数据",
+      "views": {
+        "player_stats": "每张地图上的个人表现：击杀、死亡、助攻、ACS、ADR、KAST、爆头率、评分、首杀、残局、多杀和特工。",
+        "map_results": "战队的地图结果：获胜地图数、胜率和回合数，分进攻方和防守方。",
+        "match_results": "战队的比赛结果：获胜场次、胜率以及胜负地图数。",
+        "team_rounds": "队伍每回合的表现：攻守方、经济、比分、安装、首杀、人数优势、残局和结束方式。",
+        "player_rounds": "每位选手每回合的表现：各武器击杀、首杀、存活、伤害、装备、残局、安装与拆除，以及回合结果。",
+        "kills": "每一次击杀：谁击杀了谁、使用什么武器、何时、距离多远、当时存活人数以及是否赢下回合。",
+        "damage": "每回合两名选手之间的伤害，包含头部、身体和腿部命中。",
+        "vetos": "选图、禁图和决胜图、所选攻守方，以及队伍之后是否赢下地图和比赛。",
+        "rosters": "各队的选手与工作人员：角色、加入和离队日期、现任或前成员以及在队时长。",
+        "points": "战队排名积分：名次、比赛胜利和手动调整。"
+      },
+      "dataScope": "仅统计已发布且仍有效的赛事中已完成的地图和比赛。",
+      "limitsTitle": "限制",
+      "limitScope": "查询需要指定一名选手、一支战队或一项赛事，或指定最长 {days} 天的时间段。",
+      "limitRows": "每个结果最多包含 {max} 行。",
+      "limitRate": "一次只能运行一个查询，每小时的查询次数和总执行时间取决于你的账号。网站繁忙时查询需要等待。",
+      "limitQuota": "由 GC Stats 付费的问题按月计算，额度取决于你的账号。查询构建器不计入。",
+      "keysTitle": "使用你自己的密钥",
+      "keysText": "每次提问可选择内含次数或您关联的密钥。服务商会直接向您收费。",
+      "keysWarning": "API 密钥可访问你在服务商处的账号。请创建仅供 GC Stats 使用的密钥，设置消费上限，切勿在其他地方分享，如有疑虑请删除。",
+      "providers": {
+        "infomaniak": "在 Infomaniak Manager 中打开你的 AI Tools 产品，创建一个具有 AI 权限范围的 API 令牌，并粘贴到你的设置中。",
+        "anthropic": "在 Anthropic Console 中打开 API 密钥页面，创建密钥并粘贴到你的设置中。",
+        "openai": "在 OpenAI 平台上打开 API 密钥页面，创建密钥并粘贴到你的设置中。",
+        "custom": "输入兼容 OpenAI API 的服务的基础 URL、你的密钥和支持工具调用的模型。"
+      },
+      "helpTitle": "需要帮助？",
+      "helpText": "如遇错误回答或报错，请在我们的 Discord 上反馈，并附上消息下方显示的参考编号。"
+    }
+  },
+  "apiDocs": {
+    "title": "API 参考",
+    "subtitle": "浏览所有接口，并使用你自己的 API 密钥在浏览器中直接调用。",
+    "back": "开发者文档",
+    "getKey": "获取密钥",
+    "apiKey": "API 密钥",
+    "search": "搜索",
+    "searchPlaceholder": "路径或说明...",
+    "showDeprecated": "显示已弃用",
+    "noResults": "没有匹配的接口。",
+    "deprecated": "已弃用",
+    "replacedBy": "已弃用，请改用 {path}。",
+    "send": "发送",
+    "copyCurl": "复制 cURL",
+    "copied": "已复制",
+    "copyFailed": "复制失败。",
+    "networkError": "网络错误，请检查连接。",
+    "apiKeyRequired": "请输入 API 密钥后再发送请求。",
+    "required": "此参数为必填项。",
+    "responseShape": "响应结构",
+    "statusCodes": "状态码"
+  },
+  "rosterAnnouncement": {
+    "join": "加入公告",
+    "left": "离队公告"
+  },
+  "twitchBot": {
+    "title": "Twitch 机器人",
+    "intro": "让你的聊天观众向 GC Stats 查询你的战队：名单、接下来的比赛和最新结果。",
+    "signIn": "使用 Twitch 登录",
+    "addBot": "添加机器人",
+    "linkTwitch": "绑定我的 Twitch 账户",
+    "features": {
+      "title": "命令",
+      "team": {
+        "title": "!team",
+        "body": "当前战队及其成员。"
+      },
+      "match": {
+        "title": "!match",
+        "body": "进行中的比赛或接下来的比赛。"
+      },
+      "results": {
+        "title": "!results",
+        "body": "最新比赛及其比分。"
+      },
+      "custom": {
+        "title": "你的命令",
+        "body": "更改前缀、名称和文本，并编写你自己的命令。"
+      }
+    },
+    "chat": {
+      "noTeam": "{channel} 目前没有战队。",
+      "result": {
+        "win": "胜",
+        "loss": "负",
+        "draw": "平"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team} 还没有名单。"
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "直播中：{team} {score} {opponent}（{event}）",
+        "empty": "{team} 暂无已安排的比赛。"
+      },
+      "results": {
+        "message": "{team} 的最新比赛：{list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "{team} 暂无结果。"
+      }
+    }
   }
 }

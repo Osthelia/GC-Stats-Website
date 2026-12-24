@@ -130,6 +130,27 @@
         "body": "Nhấp vào nút bên dưới để xác nhận đây là địa chỉ email của bạn. Liên kết này hết hạn sau 24 giờ.",
         "cta": "Xác minh email"
       }
+    },
+    "errors": {
+      "emailNotVerified": "Hãy xác nhận địa chỉ email của bạn trước. Chúng tôi có thể gửi lại liên kết.",
+      "passwordTooLong": "Mật khẩu này quá dài.",
+      "sessionExpired": "Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại.",
+      "passkeyCancelled": "Yêu cầu khóa truy cập đã bị hủy hoặc hết thời gian.",
+      "passkeyFailed": "Không thể xác minh khóa truy cập. Vui lòng thử lại.",
+      "passkeyExists": "Khóa truy cập này đã được đăng ký.",
+      "providerUnavailable": "Phương thức đăng nhập này hiện không khả dụng.",
+      "passwordAlreadySet": "Tài khoản này đã có mật khẩu.",
+      "notFound": "Chúng tôi không tìm thấy nội dung bạn cần.",
+      "notAllowed": "Bạn không được phép thực hiện thao tác này.",
+      "blocked": "Yêu cầu này đã bị chặn để bảo vệ bạn. Vui lòng thử lại từ trang web.",
+      "network": "Không thể kết nối tới máy chủ. Hãy kiểm tra kết nối và thử lại."
+    },
+    "passkeyHint": "Không tìm thấy khóa truy cập? Các khóa truy cập từ trước khi chuyển sang tài khoản Osthelia đã được đặt lại. Hãy đăng nhập bằng mật khẩu hoặc tài khoản Discord, Twitch hay X đã liên kết, rồi thêm khóa truy cập mới trong phần cài đặt. Nếu trước đây bạn chỉ dùng khóa truy cập, hãy dùng \"Quên mật khẩu?\" để đặt mật khẩu qua email.",
+    "passkeyNotice": {
+      "title": "Khóa truy cập của bạn đã được đặt lại",
+      "body": "GC-Stats hiện dùng tài khoản Osthelia. Các khóa truy cập cũ đã được đặt lại, hãy thêm khóa mới: khóa này dùng được trên mọi trang Osthelia.",
+      "add": "Thêm khóa truy cập",
+      "notNow": "Để sau"
     }
   },
   "accountSettings": {
@@ -174,7 +195,9 @@
         "invalidTeam": "Không tìm thấy đội này.",
         "invalidTeamTag": "Hãy chọn một tag trong danh sách riêng của đội này.",
         "noLinks": "Không được phép chèn liên kết trong tiểu sử của bạn."
-      }
+      },
+      "pictureLabel": "Ảnh đại diện",
+      "pictureNone": "Không có ảnh"
     },
     "password": {
       "heading": "Mật khẩu",
@@ -195,7 +218,8 @@
         "currentInvalid": "Mật khẩu hiện tại không đúng.",
         "reauthRequired": "Vì lý do bảo mật, hãy đăng xuất rồi đăng nhập lại, sau đó thử lại trong vòng 10 phút.",
         "lastAuthMethod": "Đây là cách đăng nhập duy nhất của bạn: hãy thêm một cách khác (tài khoản liên kết hoặc passkey) trước khi xóa mật khẩu."
-      }
+      },
+      "changeOnlyDescription": "Đổi mật khẩu của bạn."
     },
     "email": {
       "heading": "Địa chỉ email",
@@ -522,6 +546,14 @@
       },
       "blocked": "Quyền truy cập API của bạn đã bị chặn, bạn không thể tạo khóa API nữa.",
       "contactDiscord": "Liên hệ với chúng tôi trên Discord"
+    },
+    "sessions": {
+      "heading": "Phiên đăng nhập",
+      "description": "Nơi bạn đang đăng nhập vào tài khoản Osthelia.",
+      "current": "Thiết bị này",
+      "revoke": "Đăng xuất",
+      "revokeAll": "Đăng xuất ở mọi nơi",
+      "lastActive": "Hoạt động gần nhất {date}"
     }
   },
   "notifications": {
@@ -532,6 +564,15 @@
     "discordSourceLabel": "Tin nhắn gốc",
     "discordReplyLabel": "Phản hồi",
     "discordReactionLabel": "Biểu cảm",
+    "discordIssuedLabel": "Đã ban hành",
+    "discordProfileButton": "Xem hồ sơ",
+    "discordChangeRequestButton": "Xem yêu cầu thay đổi",
+    "discordReportedLabel": "Nội dung bị báo cáo",
+    "discordReportedMessage": "Tin nhắn diễn đàn của {author}",
+    "discordReportedUser": "Người dùng {username}",
+    "discordReportedUnavailable": "Nội dung này không còn khả dụng.",
+    "discordReportedOpen": "Xem nội dung",
+    "discordMoreItems": "+{count} mục nữa, xem yêu cầu thay đổi",
     "markAllRead": "Đánh dấu tất cả là đã đọc",
     "markingAllRead": "Đang đánh dấu là đã đọc…",
     "empty": "Chưa có thông báo nào.",
@@ -697,6 +738,16 @@
   },
   "aboutPage": {
     "title": "Giới thiệu về GC-Stats",
+    "sections": {
+      "why": {
+        "title": "Tại sao?",
+        "content": "GC Stats bắt nguồn từ một sự thất vọng. Khi VLR quyết định ngừng đưa tin về vòng bảng của các Cash Cup, tôi thấy điều đó thật buồn và đáng tiếc. Tôi đã bày tỏ sự khó hiểu của mình trên Discord của họ để tìm lời giải thích, nhưng không nhận được gì. Thay vào đó, họ để lại một bình luận (sau này đã bị xóa) nói rằng dù sao chúng tôi cũng không làm việc này vì số liệu thống kê.\n\nTôi bực bội. Tôi tức giận. Và tôi tự nhủ: \"Fuck it, mình sẽ tự làm phiên bản VLR của riêng mình.\" Một dự án tốn hai tháng phát triển và vô số đêm không ngủ đã ra đời.\n\nTrong lúc chuẩn bị dự án, tôi nhận ra Game Changers thực sự được ghi chép kém đến mức nào. VLR và Liquipedia có xu hướng chứa thông tin lỗi thời, thiếu sót, thậm chí mâu thuẫn hoàn toàn. Tôi bắt đầu tự đặt ra những câu hỏi khó: làm sao thu thập toàn bộ dữ liệu này mà không sai sót? Làm sao bù đắp những khoảng trống và lỗi sai của nhiều năm? Liệu có thể bảo tồn dữ liệu trước năm 2025 không?\n\nThành thật mà nói, tôi chưa có tất cả câu trả lời. Nhưng tôi sẽ dốc hết sức để tìm ra chúng, một mình, và hy vọng sẽ có sự giúp đỡ trên đường đi.\n\nDữ liệu sẽ được công khai. Dự án sẽ lớn lên cùng cộng đồng, được định hình bởi ý tưởng và phản hồi của họ. Và trên hết, sẽ không có giải đấu nào bị bỏ sót. Bất kể quy mô hay cấp độ, mọi giải đấu chính thức đều sẽ được bao phủ, và mọi giải đấu mà cộng đồng gửi đến cho tôi cũng vậy.\n\nVLR từng là niềm tự hào của tôi, một bản CV nơi tôi có thể khoe lịch sử, các đội và những khoảnh khắc đẹp nhất của mình. Một ngày nào đó, tôi hy vọng sẽ ứng tuyển vào đâu đó và chia sẻ hồ sơ GC Stats của mình, với niềm tự hào lớn hơn nữa."
+      },
+      "branding": {
+        "title": "Nhận diện thương hiệu",
+        "content": "Hình ảnh của GC-Stats rõ ràng không phải là đẹp nhất: chúng tôi đã quyết định không dùng AI cho tài nguyên, logo hay bất kỳ nội dung nào.\n\nVì không phải nhà thiết kế đồ họa nên kết quả rõ ràng không đẹp nhất, nhưng cũng đủ dùng.\n\nTài nguyên của chúng tôi : https://kdrive.infomaniak.com/app/share/3832823/4009e578-332e-4231-88a2-a5069bee2cfb"
+      }
+    },
     "team": {
       "title": "Đội ngũ"
     },
@@ -774,7 +825,7 @@
     "intro": "Chính sách này cho bạn biết cách chúng tôi xử lý dữ liệu trên trang web này, với trọng tâm là sự minh bạch và tôn trọng quyền riêng tư.",
     "analytics": {
       "title": "Điều hướng & thống kê",
-      "text": "Chúng tôi chỉ đo lượng truy cập trang web từ nhật ký máy chủ, không có trình theo dõi trong trình duyệt của bạn, không có cookie theo dõi và không lấy dấu vân tay thiết bị. Để theo dõi lưu lượng và bảo vệ trang web khỏi bot cùng hành vi lạm dụng, máy chủ của chúng tôi ghi lại mọi yêu cầu (địa chỉ IP, trang được yêu cầu, trình duyệt, ngày) trong 14 ngày, kèm quốc gia và nhà mạng suy ra từ địa chỉ IP. Các số liệu tổng hợp từ nhật ký này (số yêu cầu theo trang web và quốc gia) không chứa địa chỉ IP nào. Nếu bạn có tài khoản, địa chỉ IP của mỗi lần đăng nhập cũng được lưu 90 ngày trong nhật ký bảo mật của tài khoản."
+      "text": "Chúng tôi chỉ đo lượng truy cập trang web từ máy chủ của mình, không có trình theo dõi trong trình duyệt và không có cookie theo dõi. Để đếm lượt truy cập, máy chủ chuyển địa chỉ IP và trình duyệt thành một dấu vân tay được mã hóa, thay đổi mỗi ngày và bị xóa sau 3 ngày. Chỉ số tổng được lưu và gửi đến Osthelia, người và bot được đếm riêng. Để theo dõi lưu lượng và bảo vệ trang web khỏi bot cùng hành vi lạm dụng, máy chủ của chúng tôi ghi lại mọi yêu cầu (địa chỉ IP, trang được yêu cầu, trình duyệt, ngày) trong 14 ngày, kèm quốc gia và nhà mạng suy ra từ địa chỉ IP. Các số liệu tổng hợp từ nhật ký này (số yêu cầu theo trang web và quốc gia) không chứa địa chỉ IP nào. Nếu bạn có tài khoản, địa chỉ IP của mỗi lần đăng nhập cũng được lưu 90 ngày trong nhật ký bảo mật của tài khoản."
     },
     "publicData": {
       "title": "Dữ liệu công khai",
@@ -983,7 +1034,7 @@
     },
     "apiReference": {
       "title": "Tài liệu tham khảo API",
-      "body": "Mọi route, cấu trúc yêu cầu và ví dụ phản hồi trực tiếp đều được ghi chép trên trang tài liệu API riêng của chúng tôi.",
+      "body": "Mọi đường dẫn và cấu trúc phản hồi đều có tài liệu tại đây và bạn có thể chạy thử trên trình duyệt.",
       "badge": "Xem tài liệu"
     },
     "openSource": {
@@ -1397,6 +1448,8 @@
     "matchesFilterTournamentDefault": "Tất cả giải đấu",
     "matchesFilterOpponentLabel": "Đối thủ",
     "matchesFilterOpponentDefault": "Tất cả đối thủ",
+    "matchesFilterOpponentSearch": "Tìm một đối thủ",
+    "matchesFilterOpponentNoResult": "Không tìm thấy đối thủ",
     "matchesFilterResultLabel": "Kết quả",
     "matchesFilterResultDefault": "Tất cả kết quả",
     "matchesFilterResultWin": "Thắng",
@@ -1477,6 +1530,10 @@
     }
   },
   "playerPage": {
+    "aliases": "Biệt danh",
+    "age": "{age, plural, other {# tuổi}}",
+    "bornOn": "Ngày sinh: {date}",
+    "happyBirthday": "Chúc mừng sinh nhật!",
     "tabOverview": "Tổng quan",
     "tabMatches": "Trận đấu",
     "tabTeamsHistory": "Lịch sử đội",
@@ -1505,6 +1562,8 @@
     "matchesFilterTournamentDefault": "Tất cả giải đấu",
     "matchesFilterOpponentLabel": "Đối thủ",
     "matchesFilterOpponentDefault": "Tất cả đối thủ",
+    "matchesFilterOpponentSearch": "Tìm một đối thủ",
+    "matchesFilterOpponentNoResult": "Không tìm thấy đối thủ",
     "matchesFilterResultLabel": "Kết quả",
     "matchesFilterResultDefault": "Tất cả kết quả",
     "matchesFilterResultWin": "Thắng",
@@ -1734,7 +1793,6 @@
     "streams": "Stream",
     "vods": "VOD",
     "povs": "POV",
-    "povOf": "POV của {name}",
     "allMaps": "Tất cả bản đồ",
     "vs": "vs",
     "mvp": "MVP",
@@ -1761,7 +1819,19 @@
     "pick": "Chọn",
     "unplacedPicks": "Lượt chọn chưa được xếp vị trí",
     "allGames": "Tất cả các ván",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Dữ liệu trực tiếp",
+      "source": "Nguồn: GRID",
+      "delayed": "Dữ liệu bị trễ",
+      "loading": "Đang tải dữ liệu trực tiếp",
+      "unavailable": "Dữ liệu trực tiếp hiện không khả dụng",
+      "notStarted": "Ván đầu tiên chưa bắt đầu",
+      "game": "Ván {n}",
+      "kills": "Hạ gục",
+      "deaths": "Số lần chết",
+      "assists": "Hỗ trợ"
+    }
   },
   "donate": {
     "button": "Quyên góp",
@@ -1781,11 +1851,10 @@
   },
   "footer": {
     "tagline": "Mọi giải đấu Game Changers chính thức, tại một nơi.",
-    "product": "Sản phẩm",
-    "productAllMatches": "Tất cả trận đấu",
+    "product": "Khám phá",
     "productTournaments": "Giải đấu",
     "productForum": "Diễn đàn",
-    "contribute": "Đóng góp",
+    "contribute": "Cộng đồng",
     "contributeEditPage": "Sửa một trang",
     "contributeAddTournament": "Thêm một giải đấu",
     "contributeBecomePublisher": "Trở thành nhà xuất bản",
@@ -1803,7 +1872,9 @@
     "privacy": "Quyền riêng tư",
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot Discord",
-    "productResources": "Tài nguyên"
+    "productResources": "Tài nguyên",
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Bot Twitch"
   },
   "forum": {
     "overview": {
@@ -1973,12 +2044,113 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "Chi phí Infomaniak tháng này",
+      "title": "Data Explorer",
+      "subtitle": "Mức sử dụng trong tháng này và các lỗi mới nhất. Quyền truy cập được cấp trên trang của người dùng.",
+      "enabledUsers": "Người dùng có quyền truy cập",
+      "platformRequests": "Câu hỏi được bao gồm",
+      "personalRequests": "Câu hỏi dùng khóa riêng",
+      "errorsLastWeek": "Lỗi trong 7 ngày qua",
+      "tabUsers": "Người dùng",
+      "tabErrors": "Lỗi",
+      "searchUsers": "Tìm tên người dùng",
+      "searchErrors": "Tìm mã tham chiếu hoặc tên người dùng",
+      "columnUser": "Người dùng",
+      "columnAccess": "Quyền truy cập",
+      "columnDate": "Ngày",
+      "columnError": "Lỗi",
+      "accessGranted": "Đã cấp",
+      "accessRemoved": "Đã gỡ",
+      "payload": "Yêu cầu",
+      "empty": "Không có gì để hiển thị.",
+      "tabMonitoring": "Giám sát",
+      "tabSettings": "Cài đặt",
+      "monitoring": {
+        "requests": "Yêu cầu",
+        "clients": "Máy khách",
+        "queryTime": "Tổng thời gian truy vấn",
+        "p95": "Thời gian truy vấn ở bách phân vị 95",
+        "avgQueue": "Thời gian chờ trung bình",
+        "limited": "Bị giới hạn",
+        "shed": "Bị từ chối (tải trang web)",
+        "errors": "Lỗi",
+        "requestsChart": "Yêu cầu",
+        "loadChart": "Tải trang web",
+        "loadChartHint": "Độ trễ vòng lặp sự kiện (cảnh báo từ {elevated} ms, nghiêm trọng từ {critical} ms), truy vấn của trang web đang chờ kết nối cơ sở dữ liệu, truy vấn ưu tiên thấp đang chạy (OpenData và Data Explorer).",
+        "consumers": "Máy khách hàng đầu",
+        "consumersHint": "Xếp hạng theo thời gian truy vấn. Khách không có tài khoản được gộp theo mã băm của địa chỉ IP.",
+        "noRequests": "Không có yêu cầu trong khoảng thời gian này.",
+        "columnClient": "Máy khách",
+        "columnTier": "Cấp độ",
+        "visitor": "Khách {hash}"
+      },
+      "settings": {
+        "accessTitle": "Quyền truy cập",
+        "accessMode": "Ai được dùng Data Explorer",
+        "accessModeHint": "Nhân viên quản lý API luôn có quyền truy cập. Thay đổi được áp dụng trong vòng 15 giây.",
+        "modes": {
+          "public": "Mở cho mọi người",
+          "signedIn": "Tài khoản đã đăng nhập",
+          "invite": "Chỉ dành cho người được mời (tài khoản và tổ chức được cấp quyền, đối tác API)",
+          "closed": "Đã đóng (chỉ nhân viên)"
+        },
+        "tiers": {
+          "anonymous": "Khách không có tài khoản",
+          "user": "Tài khoản đã đăng nhập",
+          "api": "Tài khoản được mời và đối tác API",
+          "staff": "Nhân viên"
+        },
+        "fields": {
+          "perMinute": "Số yêu cầu mỗi phút",
+          "perHour": "Số yêu cầu mỗi giờ",
+          "secondsPerHour": "Số giây truy vấn mỗi giờ",
+          "quota": "Số câu hỏi đi kèm mỗi tháng"
+        },
+        "hints": {
+          "perMinute": "Tính chung truy vấn từ trình tạo và câu hỏi.",
+          "perHour": "Tính chung truy vấn từ trình tạo và câu hỏi.",
+          "secondsPerHour": "Tổng thời gian truy vấn trên cơ sở dữ liệu, để các truy vấn nặng không thể lặp lại vô tận.",
+          "quota": "Số câu hỏi do GC Stats chi trả cho mỗi người. Giá trị 0 chỉ còn khóa cá nhân và khóa hoặc hạn mức của tổ chức."
+        },
+        "save": "Lưu",
+        "saved": "Đã lưu cài đặt.",
+        "saveError": "Một số giá trị không hợp lệ.",
+        "saveFailed": "Không thể lưu cài đặt.",
+        "errors": {
+          "required": "Trường này là bắt buộc.",
+          "invalid": "Giá trị này không hợp lệ.",
+          "outOfRange": "Nhập giá trị từ {min} đến {max}."
+        }
+      }
+    },
     "timezone": {
-      "label": "Múi giờ quản trị",
-      "hint": "Mọi ngày giờ trong trang quản trị đều được hiển thị và chỉnh sửa theo múi giờ này.",
       "changed": "Đã đặt múi giờ quản trị thành {timezone}."
     },
+    "header": {
+      "theme": "Giao diện",
+      "themeLight": "Sáng",
+      "themeDark": "Tối",
+      "themeSystem": "Hệ thống",
+      "administration": "Quản trị",
+      "settings": "Cài đặt",
+      "settingsOpen": "Mở cài đặt",
+      "settingsLead": "Chỉ áp dụng cho trình duyệt này.",
+      "language": "Ngôn ngữ",
+      "timezone": "Múi giờ",
+      "timezoneNow": "Giờ hiện tại",
+      "density": "Hiển thị",
+      "sidebarDensity": "Thanh bên",
+      "densityNormal": "Bình thường",
+      "densityCompact": "Gọn",
+      "densityNormalHint": "Khoảng cách thoải mái, dễ đọc.",
+      "densityCompactHint": "Khoảng cách chặt hơn, hiển thị nhiều dòng hơn trên màn hình.",
+      "selectPlaceholder": "Chọn",
+      "selectSearch": "Tìm kiếm...",
+      "selectEmpty": "Không có kết quả."
+    },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "Bảng điều khiển",
       "groupContent": "Nội dung",
       "organizations": "Tổ chức",
@@ -1988,11 +2160,10 @@
       "users": "Người dùng",
       "roles": "Vai trò & quyền hạn",
       "apiKeys": "Khóa API",
+      "apiSettings": "Cài đặt API",
       "emotes": "Emote",
       "pointTypes": "Loại điểm",
-      "newsLanguages": "Ngôn ngữ tin tức",
       "changeRequests": "Yêu cầu thay đổi",
-      "finance": "Tài chính",
       "about": "Giới thiệu / Dự án",
       "backToSite": "Quay lại trang web",
       "pendingChangeRequests": "Yêu cầu thay đổi đang chờ",
@@ -2008,11 +2179,12 @@
       "sanctions": "Hình phạt",
       "activityLog": "Nhật ký hoạt động",
       "oauthClients": "Ứng dụng OAuth",
-      "settings": "Cấu hình",
       "discordImages": "Hình ảnh của bot Discord",
       "rosterWatch": "Theo dõi roster",
       "teamRequests": "Yêu cầu gửi đội",
-      "resources": "Tài nguyên"
+      "resources": "Tài nguyên",
+      "opendata": "OpenData",
+      "coverage": "Tường thuật"
     },
     "dashboard": {
       "title": "Bảng điều khiển",
@@ -2044,13 +2216,27 @@
         "empty": "Không có thay đổi gần đây.",
         "deletedSubject": "Tuyển thủ đã xóa"
       },
+      "previousPage": "Trang trước",
+      "nextPage": "Trang sau",
       "causerSystem": "Hệ thống"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "Mời tài khoản này: được truy cập khi Data Explorer chỉ dành cho người được mời, với giới hạn và số câu hỏi đi kèm của tài khoản được mời.",
+        "statusGranted": "Đã cấp quyền truy cập",
+        "statusNotGranted": "Không có quyền truy cập",
+        "grantButton": "Cấp quyền truy cập",
+        "revokeButton": "Gỡ quyền truy cập",
+        "grantSuccess": "Đã cấp quyền truy cập.",
+        "revokeSuccess": "Đã gỡ quyền truy cập.",
+        "error": {
+          "notFound": "Người dùng này không còn tồn tại."
+        }
+      },
       "title": "Người dùng",
       "subtitle": "Quản lý tài khoản và việc gán vai trò.",
       "searchPlaceholder": "Tìm theo tên người dùng hoặc email…",
-      "searchSubmit": "Tìm kiếm",
       "columnUser": "Người dùng",
       "columnEmail": "Email",
       "columnRoles": "Vai trò",
@@ -2060,12 +2246,7 @@
       "never": "Chưa bao giờ",
       "noResults": "Không tìm thấy người dùng.",
       "view": "Xem",
-      "editRoles": "Sửa vai trò",
-      "editRolesTitle": "Sửa vai trò - {username}",
-      "editRolesDescription": "Chỉ các vai trò toàn cục. Các vai trò theo phạm vi đội/nhà xuất bản được quản lý ở nơi khác.",
-      "save": "Lưu",
       "cancel": "Hủy",
-      "saveSuccess": "Đã cập nhật vai trò.",
       "backToList": "← Quay lại người dùng",
       "noUsername": "Không có tên người dùng",
       "joinedOn": "Tham gia vào <date></date>",
@@ -2076,30 +2257,6 @@
         "roleNotFound": "Một trong các vai trò đã chọn không còn tồn tại.",
         "selfDemote": "Bạn không thể gỡ quyền quản trị của chính mình.",
         "gameNotFound": "Game này không tồn tại."
-      },
-      "authMethods": {
-        "heading": "Xác thực",
-        "password": "Mật khẩu",
-        "set": "Đã đặt",
-        "notSet": "Chưa đặt",
-        "twoFactor": "Xác thực hai yếu tố",
-        "enabled": "Đã bật",
-        "disabled": "Đã tắt",
-        "disableTwoFactorButton": "Tắt",
-        "disableTwoFactorConfirm": "Tắt xác thực hai yếu tố cho người dùng này? Chỉ làm vậy trong các trường hợp bị khóa tài khoản đã được xác nhận qua kênh khác.",
-        "disableTwoFactorSuccess": "Đã tắt xác thực hai yếu tố.",
-        "passkeys": "Passkey",
-        "passkeyCount": "{count, plural, =0 {Không có} other {# passkey}}",
-        "oauthAccounts": "Tài khoản đã liên kết",
-        "none": "Không có",
-        "activeSessions": "Phiên đang hoạt động",
-        "revokeSessionsButton": "Đăng xuất mọi nơi",
-        "revokeSessionsConfirm": "Đăng xuất người dùng này khỏi mọi phiên đang hoạt động?",
-        "revokeSessionsSuccess": "Đã thu hồi các phiên.",
-        "error": {
-          "notFound": "Không tìm thấy người dùng.",
-          "protectedTarget": "Chỉ super admin mới có thể thực hiện thao tác này trên tài khoản quản trị viên."
-        }
       },
       "author": {
         "heading": "Quyền tác giả tin tức",
@@ -2145,13 +2302,13 @@
       },
       "messagesPanel": {
         "title": "Tin nhắn diễn đàn"
-      }
+      },
+      "rolesManagedOnOsthelia": "Vai trò được quản lý trên Osthelia."
     },
     "organizations": {
       "title": "Tổ chức",
       "subtitle": "Quản lý các tổ chức (đơn vị tổ chức giải đấu, sản xuất, truyền thông) và quyền truy cập của họ.",
       "searchPlaceholder": "Tên, slug hoặc ID…",
-      "searchSubmit": "Tìm kiếm",
       "columnName": "Tổ chức",
       "columnCountry": "Quốc gia",
       "columnTags": "Thẻ",
@@ -2175,7 +2332,11 @@
         "submit": "Tạo",
         "cancel": "Hủy",
         "success": "Đã tạo {name}.",
-        "manage": "Quản lý"
+        "manage": "Quản lý",
+        "fieldOwner": "Chủ sở hữu",
+        "ownerDefault": "Bạn (mặc định)",
+        "ownerSearch": "Tìm tài khoản…",
+        "ownerNoResults": "Không tìm thấy tài khoản."
       },
       "edit": {
         "backToList": "← Quay lại tổ chức",
@@ -2257,8 +2418,7 @@
           "staff": "Nhân sự",
           "people": "Con người",
           "apiKeys": "Khóa API",
-          "logs": "Nhật ký",
-          "veto": "Veto bản đồ"
+          "logs": "Nhật ký"
         },
         "accessPermissionNames": {
           "organization_profile_edit": "Sửa hồ sơ (tên, mạng xã hội, thẻ)",
@@ -2283,14 +2443,12 @@
           "organization_people_link_user": "Liên kết một người với một tài khoản người dùng",
           "organization_people_edit_profile": "Sửa hồ sơ của một người (thông tin cơ bản và nâng cao)",
           "organization_api_keys_manage": "Quản lý các khóa API của tổ chức",
-          "organization_logs_view": "Xem nhật ký của tổ chức",
-          "organization_veto_manage": "Quản lý veto bản đồ trực tiếp của các giải đấu đã tổ chức"
+          "organization_logs_view": "Xem nhật ký của tổ chức"
         },
         "accessError": {
           "notFound": "Không tìm thấy tổ chức."
         },
         "memberPast": "Cựu thành viên",
-        "memberHistoryTitle": "Lịch sử",
         "memberAddFromLabel": "Từ",
         "memberAddUntilLabel": "Đến",
         "memberDelete": "Xóa",
@@ -2303,7 +2461,6 @@
         "memberAddPersonNoResults": "Không có kết quả.",
         "memberAddRole": "Vai trò",
         "memberAddSubmit": "Thêm",
-        "memberAddSubmitting": "Đang thêm…",
         "role": {
           "owner": "Chủ sở hữu",
           "president": "Chủ tịch",
@@ -2354,21 +2511,69 @@
           "lastOwner": "Tổ chức phải luôn giữ ít nhất một chủ sở hữu.",
           "ownerOnly": "Chỉ chủ sở hữu mới có thể cấp hoặc sửa vai trò chủ sở hữu.",
           "userNotFound": "Không tìm thấy tài khoản.",
-          "alreadyHasAccess": "Tài khoản này đã có quyền truy cập vào tổ chức này."
+          "alreadyHasAccess": "Tài khoản này đã có quyền truy cập vào tổ chức này.",
+          "openConflict": "Đã tồn tại một mục đang diễn ra với vai trò này.",
+          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until})."
         },
-        "fieldGames": "Game"
+        "fieldGames": "Game",
+        "viewPublic": "Xem trang công khai",
+        "currentMembers": "{count, plural, other {# thành viên hiện tại}}",
+        "saveError": "Một số trường không hợp lệ.",
+        "accessSaveSuccess": "Đã cập nhật quyền hạn.",
+        "memberAddSuccess": "Đã thêm thành viên.",
+        "memberEditSuccess": "Đã cập nhật thành viên.",
+        "memberDeleteSuccess": "Đã gỡ thành viên.",
+        "memberDeleteError": "Thành viên này không còn tồn tại.",
+        "memberAddDescription": "Thêm một người vào đội hình công khai của tổ chức này.",
+        "memberEditTitle": "Chỉnh sửa {handle}",
+        "memberEditDescription": "Thay đổi vai trò và ngày tháng của thành viên này.",
+        "memberColumnMember": "Thành viên",
+        "memberColumnStatus": "Tư cách pháp lý",
+        "memberCurrent": "Hiện tại",
+        "memberEdit": "Sửa",
+        "memberSearchPlaceholder": "Tìm thành viên…",
+        "memberFilterLabel": "Trạng thái thành viên",
+        "memberFilterAll": "Tất cả ({count})",
+        "memberFilterCurrent": "Hiện tại ({count})",
+        "memberFilterPast": "Trước đây ({count})",
+        "accessColumnAccount": "Tài khoản",
+        "accessEdit": "Sửa vai trò",
+        "accessSearchPlaceholder": "Tìm tài khoản…",
+        "accessAddDescription": "Cấp cho một tài khoản quyền truy cập bảng điều khiển của tổ chức này.",
+        "accessEditTitle": "Vai trò của {name}",
+        "accessEditDescription": "Thay đổi vai trò bảng điều khiển của tài khoản này.",
+        "memberConflictTitle": "Đóng mục đang diễn ra?",
+        "memberConflictDescription": "{handle} đã có một mục đang diễn ra với vai trò {role}. Khi lưu, mục đó sẽ được đóng vào ngày bắt đầu của mục này.",
+        "memberConflictConfirm": "Đóng và lưu",
+        "logoUploadFromHint": "Để trống nếu áp dụng từ trước đến nay.",
+        "logoSinceAlways": "Từ trước đến nay",
+        "logoUntilOngoing": "đang áp dụng"
       },
       "filterKindLabel": "Loại tổ chức",
       "filterKindAll": "Tất cả tổ chức",
       "filterKindStandalone": "Tổ chức thông thường",
-      "filterKindTeam": "Tổ chức của đội"
+      "filterKindTeam": "Tổ chức của đội",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "Cấp quyền cho tổ chức này",
+        "quota": "Số câu hỏi được bao gồm mỗi tháng",
+        "quotaHint": "Trích từ ngân sách của nền tảng. Nếu là 0, tổ chức chỉ dùng được khóa của mình.",
+        "save": "Lưu",
+        "saved": "Đã lưu quyền truy cập Data Explorer.",
+        "errors": {
+          "notFound": "Tổ chức này không còn tồn tại.",
+          "required": "Nhập số câu hỏi.",
+          "invalid": "Nhập số nguyên từ 0 đến 1000000.",
+          "budget": "Ngân sách nền tảng chỉ còn {available} câu hỏi.",
+          "failed": "Không thể lưu quyền truy cập."
+        }
+      }
     },
     "teams": {
       "title": "Đội",
       "subtitle": "Quản lý hồ sơ đội và đội hình.",
       "searchPlaceholder": "Tên, ID hoặc VLR ID…",
       "searchPlaceholderLol": "Tên hoặc ID…",
-      "searchSubmit": "Tìm kiếm",
       "activeWithinLabel": "Hoạt động gần đây",
       "activeWithinAny": "Bất kỳ lúc nào",
       "activeWithin60": "Hoạt động trong 60 ngày",
@@ -2404,13 +2609,13 @@
         "deleteSuccess": "Đã xóa đội.",
         "deleteError": {
           "notFound": "Không tìm thấy đội.",
-          "inUse": "Đội này vẫn còn các trận đấu hoặc lịch sử giải đấu đã ghi nhận và không thể xóa."
+          "inUse": "Đội này vẫn còn các trận đấu hoặc lịch sử giải đấu đã ghi nhận và không thể xóa.",
+          "inTournaments": "Đội này đã đăng ký tại: {tournaments}. Hãy gỡ đội khỏi đó hoặc gộp vào đội khác trước."
         },
         "sectionProfile": "Hồ sơ",
         "sectionSocials": "Liên kết mạng xã hội",
         "sectionTags": "Tag fan",
         "sectionRoster": "Đội hình",
-        "rosterHistoryTitle": "Lịch sử",
         "sectionNameHistory": "Lịch sử tên",
         "sectionLogo": "Logo",
         "fieldName": "Tên",
@@ -2433,8 +2638,6 @@
         "tagsEmpty": "Chưa có tag.",
         "tagsRemove": "Gỡ bỏ",
         "nameHistoryEmpty": "Chưa ghi nhận thay đổi tên nào.",
-        "nameHistoryPeriod": "{since} → {until}",
-        "nameHistoryOngoing": "{since} → hôm nay",
         "nameHistoryHidden": "Đã ẩn",
         "nameHistoryShow": "Hiện",
         "nameHistoryHide": "Ẩn",
@@ -2496,6 +2699,30 @@
           "notFound": "Mục đội hình này không còn tồn tại."
         },
         "rosterEmpty": "Không có thành viên đang hoạt động.",
+        "saveError": "Một số trường không hợp lệ.",
+        "statusActive": "Đang hiệu lực",
+        "statusInactive": "Không hoạt động",
+        "currentMembers": "{count, plural, =0 {Không có thành viên hiện tại} other {# thành viên hiện tại}}",
+        "rosterColumnMember": "Thành viên",
+        "rosterColumnLanes": "Đường",
+        "rosterColumnStatus": "Tư cách pháp lý",
+        "rosterCurrent": "Hiện tại",
+        "rosterEdit": "Sửa",
+        "rosterEditTitle": "Chỉnh sửa {handle}",
+        "rosterEditDescription": "Thay đổi vai trò, ngày tháng và nguồn của mục đội hình này.",
+        "rosterAddDescription": "Chọn một người, sau đó đặt vai trò và thời gian gắn bó với đội này.",
+        "rosterAddSuccess": "Đã thêm thành viên vào đội hình.",
+        "rosterEditSuccess": "Đã cập nhật mục đội hình.",
+        "rosterDeleteSuccess": "Đã xóa mục đội hình.",
+        "rosterSearchPlaceholder": "Tìm thành viên…",
+        "rosterFilterLabel": "Bộ lọc đội hình",
+        "rosterFilterAll": "Tất cả ({count})",
+        "rosterFilterCurrent": "Hiện tại ({count})",
+        "rosterFilterPast": "Lịch sử ({count})",
+        "nameHistoryAddDescription": "Ghi lại tên đội này từng dùng, cùng khoảng thời gian sử dụng.",
+        "nameHistoryAddSuccess": "Đã thêm tên vào lịch sử.",
+        "nameHistoryDeleteSuccess": "Đã xóa tên khỏi lịch sử.",
+        "nameHistoryToday": "Hôm nay",
         "rosterAddTitle": "Thêm một thành viên",
         "rosterAddPersonLabel": "Người",
         "rosterAddPersonPlaceholder": "Chọn…",
@@ -2531,7 +2758,8 @@
           "empty": "Vui lòng chọn một hình ảnh.",
           "requiresLeft": "Hãy chọn ô \"Đã rời đội\" để đặt ngày rời.",
           "invalidDiscordId": "Nhập ID người dùng Discord hợp lệ (17 đến 20 chữ số) hoặc lời mời máy chủ (discord.gg/...).",
-          "invalidEmail": "Nhập địa chỉ email hợp lệ."
+          "invalidEmail": "Nhập địa chỉ email hợp lệ.",
+          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until})."
         },
         "fieldOrganization": "Tổ chức",
         "organizationPlaceholder": "Chọn một tổ chức",
@@ -2539,7 +2767,12 @@
         "organizationNoResults": "Không tìm thấy tổ chức",
         "organizationClear": "Gỡ bỏ",
         "organizationHint": "Một tổ chức được liên kết sẽ mất trang công khai của nó: các thành viên của nó hiển thị là nhân sự của đội này, và nó quản lý các stream của trận đấu của đội này từ bảng điều khiển.",
-        "discordHint": "ID người dùng Discord (chế độ Developer, nhấp chuột phải vào hồ sơ, Copy User ID) hoặc liên kết mời máy chủ."
+        "discordHint": "ID người dùng Discord (chế độ Developer, nhấp chuột phải vào hồ sơ, Copy User ID) hoặc liên kết mời máy chủ.",
+        "rosterAddUntilLabel": "Rời vào",
+        "rosterInactiveSince": "Không hoạt động từ {date}",
+        "logoUploadFromHint": "Để trống nếu áp dụng từ trước đến nay.",
+        "logoSinceAlways": "Từ trước đến nay",
+        "logoUntilOngoing": "đang áp dụng"
       },
       "merge": {
         "title": "Gộp đội",
@@ -2581,7 +2814,6 @@
       "subtitle": "Quản lý hồ sơ và đội trực thuộc.",
       "searchPlaceholder": "Biệt danh, ID hoặc VLR ID…",
       "searchPlaceholderLol": "Biệt danh, ID hoặc Riot ID…",
-      "searchSubmit": "Tìm kiếm",
       "activeWithinLabel": "Hoạt động gần đây",
       "activeWithinAny": "Bất kỳ lúc nào",
       "activeWithin60": "Hoạt động trong 60 ngày",
@@ -2644,21 +2876,45 @@
         "riotAccountErrorHeldByOther": "Tài khoản Riot này đã thuộc về {handle}.",
         "riotAccountErrorAlreadyOnPlayer": "Tuyển thủ này đã có tài khoản Riot này.",
         "riotAccountErrorGeneric": "Không thể thay đổi tài khoản Riot.",
-        "sectionGames": "Game",
-        "gamesHint": "Một người, một hồ sơ cho mỗi game. Tên, quốc gia, đại từ, tiểu sử, biệt danh, mạng xã hội, ảnh và tài khoản liên kết được dùng chung, phần còn lại thuộc về từng game.",
         "sharedHint": "Tên, quốc gia, đại từ, tiểu sử, biệt danh, mạng xã hội và ảnh được dùng chung với các game khác của người này.",
-        "gameCurrent": "Game hiện tại",
-        "gameHasProfile": "Đã có hồ sơ",
         "gameNoProfile": "Chưa có hồ sơ",
-        "gameOpen": "Mở",
         "gameAddButton": "Thêm vào {game}",
-        "gameAdding": "Đang thêm...",
         "gameAddSuccess": "Đã thêm vào {game}.",
         "gameAddError": {
           "invalidGame": "Game này không tồn tại.",
           "notFound": "Tuyển thủ này không còn tồn tại.",
           "alreadyThere": "Tuyển thủ này đã có hồ sơ trong game này."
         },
+        "saveError": "Một số giá trị không hợp lệ, hãy kiểm tra các trường được đánh dấu.",
+        "statusActive": "Đang hiệu lực",
+        "statusInactive": "Không hoạt động",
+        "sectionGameData": "Dữ liệu {game}",
+        "gameDataHint": "Riêng cho trò chơi này. Các trò chơi khác của người này giữ dữ liệu riêng.",
+        "historyColumnTeam": "Đội",
+        "historyColumnLanes": "Đường",
+        "historyColumnStatus": "Tư cách pháp lý",
+        "historyCurrent": "Hiện tại",
+        "historyEdit": "Sửa",
+        "historyEditTitle": "Chỉnh sửa giai đoạn tại {team}",
+        "historyEditDescription": "Vai trò, ngày tháng và nguồn của giai đoạn này.",
+        "historyAddDescription": "Thêm một giai đoạn của người chơi này tại một đội.",
+        "historyAddSuccess": "Đã thêm đội vào lịch sử.",
+        "historyEditSuccess": "Đã cập nhật giai đoạn.",
+        "historyDeleteSuccess": "Đã xóa giai đoạn.",
+        "historySearchPlaceholder": "Tìm một đội…",
+        "historyFilterLabel": "Lọc lịch sử đội",
+        "historyFilterAll": "Tất cả ({count})",
+        "historyFilterCurrent": "Hiện tại ({count})",
+        "historyFilterPast": "Trước đây ({count})",
+        "linkedAccountLinked": "Đã liên kết tài khoản.",
+        "linkedAccountUnlinked": "Đã hủy liên kết tài khoản.",
+        "gameAddConfirmTitle": "Tạo hồ sơ {game}?",
+        "gameAddConfirmDescription": "{handle} sẽ có hồ sơ {game}. Tên, quốc gia, ảnh và các dữ liệu dùng chung khác được dùng lại, phần còn lại để trống.",
+        "gameAddConfirmSubmit": "Tạo hồ sơ",
+        "deleteChooseDescription": "{handle} có hồ sơ ở nhiều trò chơi. Chọn các hồ sơ cần xóa, hành động này không thể hoàn tác.",
+        "deleteChooseLabel": "Hồ sơ cần xóa",
+        "deleteChooseGame": "Hồ sơ {game}",
+        "deleteGameError": "{game}: {reason}",
         "sectionHistory": "Lịch sử đội",
         "sectionLogo": "Logo",
         "logoNoneYet": "Chưa có logo.",
@@ -2697,7 +2953,6 @@
         "aliasesAdd": "Thêm",
         "aliasesEmpty": "Chưa có bí danh.",
         "aliasesRemove": "Gỡ bỏ",
-        "sectionIdentifiers": "Định danh",
         "fieldValId": "Riot ID",
         "fieldEsportsPuuids": "PUUID esports",
         "esportsPuuidsHint": "Một tuyển thủ có thể có nhiều tài khoản esports. Các tài khoản tìm thấy khi lấy dữ liệu bản đồ được thêm vào đây.",
@@ -2721,6 +2976,7 @@
         "fieldCountryPlaceholder": "Tìm một quốc gia…",
         "fieldCountryClear": "(Không có)",
         "fieldPronouns": "Đại từ nhân xưng",
+        "fieldBirthDate": "Ngày sinh",
         "fieldPronounsNone": "(Không chỉ định)",
         "pronounFeminine": "She/her",
         "pronounMasculine": "He/him",
@@ -2733,7 +2989,6 @@
         "save": "Lưu",
         "saveSuccess": "Đã cập nhật hồ sơ.",
         "historyEmpty": "Chưa có lịch sử.",
-        "historyPastTitle": "Lịch sử",
         "historyPast": "Đội cũ",
         "historyInactiveSinceLabel": "Không hoạt động từ",
         "historyAddTitle": "Thêm một đội",
@@ -2760,6 +3015,8 @@
         "error": {
           "puuidInvalid": "{puuid} không phải PUUID hợp lệ (không có khoảng trắng, tối đa 255 ký tự).",
           "puuidTaken": "{puuid} đã thuộc về {handle}.",
+          "birthDateFuture": "Ngày sinh không được ở tương lai.",
+          "birthDateTooOld": "Ngày sinh không được trước năm 1900.",
           "required": "Trường này là bắt buộc.",
           "tooLong": "Trường này quá dài.",
           "invalid": "Giá trị không hợp lệ.",
@@ -2779,10 +3036,16 @@
           "saveFailed": "Không thể lưu logo. Hãy thử lại sau một lát.",
           "empty": "Vui lòng chọn một hình ảnh.",
           "invalidDiscordId": "Nhập ID người dùng Discord hợp lệ (17 đến 20 chữ số) hoặc lời mời máy chủ (discord.gg/...).",
-          "requiresLeft": "Hãy chọn ô \"Đã rời đội\" để đặt ngày rời."
+          "requiresLeft": "Hãy chọn ô \"Đã rời đội\" để đặt ngày rời.",
+          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until})."
         },
         "fieldDiscordId": "Discord",
-        "discordIdHint": "ID người dùng Discord (chế độ Developer, nhấp chuột phải vào hồ sơ, Copy User ID) hoặc liên kết mời máy chủ."
+        "discordIdHint": "ID người dùng Discord (chế độ Developer, nhấp chuột phải vào hồ sơ, Copy User ID) hoặc liên kết mời máy chủ.",
+        "historyAddUntilLabel": "Rời vào",
+        "historyInactiveSince": "Không hoạt động từ {date}",
+        "logoUploadFromHint": "Để trống nếu áp dụng từ trước đến nay.",
+        "logoSinceAlways": "Từ trước đến nay",
+        "logoUntilOngoing": "đang áp dụng"
       },
       "merge": {
         "title": "Gộp tuyển thủ",
@@ -2858,106 +3121,9 @@
         "notFound": "Riot không có dữ liệu cho yêu cầu này: tài khoản hoặc ván đấu không tồn tại hoặc không thuộc khu vực này."
       }
     },
-    "finance": {
-      "title": "Tài chính",
-      "subtitle": "Sổ cái đằng sau trang công khai /finance.",
-      "searchPlaceholder": "Tìm theo nhãn…",
-      "searchSubmit": "Tìm kiếm",
-      "typeLabel": "Loại",
-      "typeAny": "Mọi loại",
-      "typeIncome": "Thu",
-      "typeExpense": "Chi",
-      "statIncome": "Tổng thu",
-      "statExpense": "Tổng chi",
-      "statNet": "Ròng",
-      "columnDate": "Ngày",
-      "columnLabel": "Nhãn",
-      "columnCategory": "Danh mục",
-      "columnAmount": "Số tiền",
-      "noResults": "Không tìm thấy khoản nào.",
-      "editButton": "Sửa",
-      "deleteButton": "Xóa",
-      "confirmTitle": "Xác nhận xóa",
-      "deleteConfirm": "Xóa vĩnh viễn \"{label}\"? Không thể hoàn tác.",
-      "deleteSuccess": "Đã xóa khoản.",
-      "cancel": "Hủy",
-      "save": "Lưu",
-      "saving": "Đang lưu…",
-      "fieldDate": "Ngày",
-      "fieldType": "Loại",
-      "fieldLabel": "Nhãn",
-      "fieldCategory": "Danh mục",
-      "fieldCustomCategory": "Danh mục tùy chỉnh",
-      "fieldAmount": "Số tiền",
-      "fieldCurrency": "Tiền tệ",
-      "fieldAmountEur": "Số tiền (EUR)",
-      "fieldAmountUsd": "Số tiền (USD)",
-      "fieldDescription": "Mô tả",
-      "fieldSourceUrl": "URL nguồn",
-      "fieldSourceUrlHint": "Tùy chọn: liên kết đến biên lai, hóa đơn hoặc trang quyên góp.",
-      "category": {
-        "Donation": "Quyên góp",
-        "Advertising": "Quảng cáo",
-        "Infrastructure": "Hạ tầng",
-        "Software & Licenses": "Phần mềm & giấy phép",
-        "Other": "Khác"
-      },
-      "create": {
-        "button": "Thêm khoản",
-        "title": "Thêm một khoản tài chính",
-        "description": "Nhập một số tiền và một loại tiền tệ duy nhất, cả USD và EUR đều được lưu, quy đổi theo tỉ giá EUR/USD trực tiếp.",
-        "success": "Đã tạo khoản.",
-        "staleRate": "Tỉ giá EUR/USD trực tiếp không khả dụng, khoản này được quy đổi theo tỉ giá 1:1. Vui lòng kiểm tra và sửa lại số tiền."
-      },
-      "edit": {
-        "title": "Sửa khoản tài chính",
-        "description": "Cả hai số tiền đã lưu (EUR và USD) đều có thể sửa trực tiếp tại đây.",
-        "updateSuccess": "Đã cập nhật khoản."
-      },
-      "error": {
-        "invalid": "Giá trị không hợp lệ.",
-        "required": "Trường này là bắt buộc.",
-        "tooShort": "Quá ngắn.",
-        "tooLong": "Quá dài.",
-        "notFound": "Không tìm thấy khoản."
-      }
-    },
     "about": {
       "title": "Giới thiệu / Dự án",
       "subtitle": "Các khối nội dung và dự án được giới thiệu trên trang công khai /about.",
-      "sections": {
-        "heading": "Các phần",
-        "empty": "Chưa có phần nào.",
-        "noContent": "Chưa có nội dung.",
-        "createButton": "Thêm phần",
-        "editButton": "Sửa",
-        "deleteButton": "Xóa",
-        "deleteConfirm": "Xóa vĩnh viễn phần \"{key}\"? Không thể hoàn tác.",
-        "deleteSuccess": "Đã xóa phần.",
-        "createTitle": "Thêm một phần",
-        "createDescription": "Khóa xác định phần này trên trang công khai và không thể thay đổi sau đó.",
-        "editTitle": "Sửa phần - {key}",
-        "editDescription": "Tiêu đề và nội dung, bằng cả hai ngôn ngữ.",
-        "saveSuccess": "Đã lưu phần.",
-        "cancel": "Hủy",
-        "save": "Lưu",
-        "saving": "Đang lưu…",
-        "fieldKey": "Khóa",
-        "fieldKeyHint": "Chỉ gồm chữ thường, chữ số và dấu gạch ngang (ví dụ: \"mission\").",
-        "fieldTitleFr": "Tiêu đề (FR)",
-        "fieldTitleEn": "Tiêu đề (EN)",
-        "fieldContentFr": "Nội dung (FR)",
-        "fieldContentEn": "Nội dung (EN)",
-        "fieldOrder": "Thứ tự hiển thị",
-        "error": {
-          "required": "Trường này là bắt buộc.",
-          "tooLong": "Quá dài.",
-          "invalid": "Giá trị không hợp lệ.",
-          "invalidKey": "Chỉ gồm chữ thường, chữ số và dấu gạch ngang.",
-          "keyTaken": "Đã tồn tại một phần có khóa này.",
-          "notFound": "Không tìm thấy phần."
-        }
-      },
       "projects": {
         "heading": "Dự án",
         "empty": "Chưa có dự án nào.",
@@ -3036,7 +3202,6 @@
           "colRoles": "Vai trò",
           "colCategory": "Danh mục",
           "colVisible": "Hiển thị",
-          "colActions": "Thao tác",
           "editButton": "Sửa",
           "editDescription": "Danh mục, vai trò hiển thị và chế độ hiển thị trên trang Giới thiệu công khai.",
           "saveSuccess": "Đã lưu cài đặt thành viên.",
@@ -3065,7 +3230,6 @@
       "title": "Khóa API",
       "subtitle": "Mọi khóa API được cấp cho bất kỳ người dùng hoặc tổ chức nào. Việc tạo và quản lý vòng đời của mọi khóa, cá nhân hay tổ chức, chỉ diễn ra tại đây.",
       "searchPlaceholder": "Tên client, tên người dùng, ID…",
-      "searchSubmit": "Tìm kiếm",
       "heading": "Khóa API",
       "columnUser": "Chủ sở hữu",
       "columnClientName": "Client",
@@ -3132,7 +3296,8 @@
       },
       "tabs": {
         "partner": "Khóa đối tác",
-        "public": "Khóa công khai"
+        "public": "Khóa công khai",
+        "settings": "Cài đặt"
       }
     },
     "apiKeyStats": {
@@ -3237,7 +3402,6 @@
       "title": "Emote",
       "subtitle": "Các emote có thể dùng trong diễn đàn và biểu cảm.",
       "searchPlaceholder": "Tên emote…",
-      "searchSubmit": "Tìm kiếm",
       "heading": "Emote",
       "columnName": "Tên",
       "columnSource": "Nguồn",
@@ -3246,7 +3410,6 @@
       "statusInactive": "Không hoạt động",
       "statusLabel": "Trạng thái",
       "statusAny": "Mọi trạng thái",
-      "resultsCount": "{count} emote",
       "empty": "Chưa có emote.",
       "createButton": "Thêm emote",
       "editButton": "Sửa",
@@ -3294,7 +3457,6 @@
       "title": "Loại điểm",
       "subtitle": "Các hệ thống điểm có tên mà giải đấu có thể gắn vào, mỗi hệ thống có thời hạn hiệu lực riêng.",
       "searchPlaceholder": "Tên hoặc nhãn…",
-      "searchSubmit": "Tìm kiếm",
       "heading": "Loại điểm",
       "columnName": "Tên",
       "columnStartDate": "Ngày bắt đầu",
@@ -3332,7 +3494,6 @@
       },
       "logo": {
         "sectionLogo": "Logo",
-        "logoNoneYet": "Chưa có logo.",
         "logoHistoryEmpty": "Chưa có lịch sử logo.",
         "logoHistoryHidden": "Đã ẩn",
         "logoUploadButton": "Tải lên logo",
@@ -3375,8 +3536,12 @@
           "storageFailed": "Không thể lưu hình ảnh vào bộ nhớ. Hãy thử lại sau một lát.",
           "saveFailed": "Không thể lưu logo. Hãy thử lại sau một lát.",
           "empty": "Vui lòng chọn một hình ảnh.",
-          "notFound": "Logo này không còn tồn tại."
-        }
+          "notFound": "Logo này không còn tồn tại.",
+          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until})."
+        },
+        "logoUploadFromHint": "Để trống nếu áp dụng từ trước đến nay.",
+        "logoSinceAlways": "Từ trước đến nay",
+        "logoUntilOngoing": "đang áp dụng"
       },
       "adjustmentsButton": "Điều chỉnh",
       "adjustments": {
@@ -3427,52 +3592,10 @@
         }
       }
     },
-    "newsLanguages": {
-      "title": "Ngôn ngữ tin tức",
-      "subtitle": "Các ngôn ngữ có thể chọn cho một bài viết tin tức, trên bảng điều khiển và trên trang web công khai.",
-      "searchPlaceholder": "Mã hoặc tên…",
-      "searchSubmit": "Tìm kiếm",
-      "heading": "Ngôn ngữ",
-      "columnCode": "Mã",
-      "columnName": "Tên",
-      "columnSortOrder": "Thứ tự",
-      "columnStatus": "Trạng thái",
-      "statusActive": "Đang hoạt động",
-      "statusInactive": "Không hoạt động",
-      "empty": "Chưa có ngôn ngữ.",
-      "createButton": "Thêm ngôn ngữ",
-      "editButton": "Sửa",
-      "deleteButton": "Xóa",
-      "createTitle": "Thêm một ngôn ngữ",
-      "editTitle": "Sửa ngôn ngữ",
-      "dialogDescription": "Một ngôn ngữ không hoạt động sẽ không còn xuất hiện trong bộ chọn ngôn ngữ của bài viết mới hay trong bộ lọc công khai, nhưng các bài viết đã được viết bằng ngôn ngữ đó vẫn được hiển thị.",
-      "fieldCode": "Mã",
-      "fieldCodeHint": "Ví dụ \"en\", \"fr\", \"zh_Hans\". Cố định sau khi tạo.",
-      "fieldName": "Tên hiển thị",
-      "fieldSortOrder": "Thứ tự hiển thị",
-      "fieldIsActive": "Đang hoạt động",
-      "cancel": "Hủy",
-      "save": "Lưu",
-      "saving": "Đang lưu…",
-      "createSuccess": "Đã tạo ngôn ngữ.",
-      "updateSuccess": "Đã cập nhật ngôn ngữ.",
-      "deleteSuccess": "Đã xóa ngôn ngữ.",
-      "deleteConfirm": "Xóa vĩnh viễn ngôn ngữ \"{name}\"?",
-      "confirmTitle": "Xác nhận xóa",
-      "error": {
-        "required": "Trường này là bắt buộc.",
-        "tooLong": "Quá dài.",
-        "invalid": "Mã không hợp lệ (ví dụ \"en\", \"zh_Hans\").",
-        "duplicate": "Mã này đã tồn tại.",
-        "notFound": "Không tìm thấy ngôn ngữ.",
-        "inUse": "Không thể xóa: ít nhất một bài viết vẫn đang dùng ngôn ngữ này."
-      }
-    },
     "changeRequests": {
       "title": "Yêu cầu thay đổi",
       "subtitle": "Các đề xuất chỉnh sửa được gửi qua \"Đề xuất chỉnh sửa\" trên các trang đội/tuyển thủ công khai.",
       "searchPlaceholder": "Đối tượng hoặc tên người dùng người yêu cầu…",
-      "searchSubmit": "Tìm kiếm",
       "statusLabel": "Trạng thái",
       "statusAny": "Mọi trạng thái",
       "statusPending": "Đang chờ",
@@ -3526,6 +3649,7 @@
           "invalidRole": "Vai trò không còn hợp lệ.",
           "invalidLane": "Có một đường không hợp lệ.",
           "logoNotFound": "Mục logo không còn tồn tại.",
+          "logoOverlap": "Khoảng thời gian này trùng với một logo khác trong lịch sử.",
           "alreadyLinked": "Tuyển thủ này đã được liên kết với một tài khoản khác.",
           "unknownField": "Trường không được hỗ trợ.",
           "unknown": "Lỗi không xác định.",
@@ -3540,6 +3664,7 @@
         "actionSuccess": "Đã xử lý mục.",
         "actionError": "Đã xảy ra lỗi.",
         "field": {
+          "birthDate": "Ngày sinh",
           "roster": "Thay đổi đội (phát hiện tự động)",
           "membership_add": "Thêm vào đội hình",
           "membership_edit": "Sửa mục đội hình",
@@ -3558,7 +3683,16 @@
           "deletedAccount": "Tài khoản đã xóa",
           "replyPlaceholder": "Phản hồi người yêu cầu…",
           "send": "Gửi",
-          "error": "Đã xảy ra lỗi."
+          "error": "Đã xảy ra lỗi.",
+          "requesterTag": "Người yêu cầu",
+          "closed": "Yêu cầu này đã được giải quyết, cuộc thảo luận đã đóng.",
+          "errors": {
+            "bodyRequired": "Hãy viết tin nhắn trước.",
+            "bodyTooLong": "Tin nhắn quá dài (tối đa 2000 ký tự).",
+            "notFound": "Yêu cầu thay đổi này không còn tồn tại.",
+            "notAuthorized": "Bạn không được phép đăng ở đây.",
+            "resolved": "Yêu cầu này đã được giải quyết, cuộc thảo luận đã đóng."
+          }
         },
         "requesterNoPlayer": "Không có tài khoản tuyển thủ nào được liên kết với người yêu cầu.",
         "requesterPlayerMatch": "Tài khoản tuyển thủ đã liên kết: {handle}, chính là hồ sơ đang được sửa.",
@@ -3566,14 +3700,25 @@
         "requesterTeamMatch": "Tài khoản tuyển thủ đã liên kết: {handle}, thuộc đội hình của đội đang được sửa.",
         "requesterTeamOther": "Tài khoản tuyển thủ đã liên kết: {handle}, không thuộc đội hình của đội đang được sửa.",
         "joinSource": "Nguồn gia nhập",
-        "leftSource": "Nguồn rời đi"
+        "leftSource": "Nguồn rời đi",
+        "itemsHeading": "Thay đổi được đề xuất",
+        "networks": {
+          "linked": "Tài khoản đã liên kết với hồ sơ này",
+          "linkedOther": "Hồ sơ đã liên kết với tài khoản khác ({username})",
+          "notLinked": "Tài khoản chưa liên kết với hồ sơ này",
+          "account": "Mạng xã hội của tài khoản (đăng nhập)",
+          "profile": "Mạng xã hội của hồ sơ",
+          "match": "Khớp",
+          "noAccountNetworks": "Chưa có mạng xã hội nào kết nối với tài khoản.",
+          "noProfileNetworks": "Hồ sơ chưa có mạng xã hội."
+        },
+        "alreadyResolved": "Yêu cầu này đã được xử lý. Hãy tải lại trang."
       }
     },
     "roles": {
       "title": "Vai trò & quyền hạn",
       "subtitle": "Các vai trò toàn cục và những gì chúng được cấp. Chỉ dành cho super admin.",
       "searchPlaceholder": "Tìm một vai trò…",
-      "searchSubmit": "Tìm kiếm",
       "noResults": "Không tìm thấy vai trò.",
       "columnName": "Vai trò",
       "columnMembers": "Thành viên",
@@ -3584,7 +3729,7 @@
       "allPermissions": "Tất cả quyền hạn",
       "protectedBadge": "Được bảo vệ",
       "protectedRoleHint": "Super Admin luôn có mọi quyền hạn: không thể sửa.",
-      "backToList": "← Quay lại vai trò",
+      "backToList": "Quay lại vai trò",
       "fieldName": "Tên",
       "save": "Lưu",
       "saveSuccess": "Đã lưu.",
@@ -3599,12 +3744,10 @@
         "users": "Người dùng",
         "teams": "Đội",
         "players": "Tuyển thủ",
-        "finance": "Tài chính",
         "about": "Giới thiệu / Dự án",
         "apiKeys": "Khóa API",
         "emotes": "Emote",
         "pointTypes": "Loại điểm",
-        "newsLanguages": "Ngôn ngữ tin tức",
         "organizations": "Tổ chức",
         "changeRequests": "Yêu cầu thay đổi",
         "tournaments": "Giải đấu",
@@ -3617,7 +3760,8 @@
         "settings": "Cấu hình",
         "rosterWatch": "Theo dõi roster",
         "teamRequests": "Yêu cầu gửi đội",
-        "resources": "Tài nguyên"
+        "resources": "Tài nguyên",
+        "coverage": "Tường thuật"
       },
       "permissionNames": {
         "admin_access": "Truy cập bảng quản trị",
@@ -3634,8 +3778,6 @@
         "players_edit": "Sửa tuyển thủ (hồ sơ, lịch sử đội, tài khoản liên kết)",
         "players_delete": "Xóa tuyển thủ",
         "players_merge": "Gộp tuyển thủ",
-        "finance_view": "Xem sổ cái tài chính",
-        "finance_manage": "Quản lý sổ cái tài chính (tạo, sửa, xóa)",
         "about_view": "Xem nội dung trang Giới thiệu",
         "about_manage": "Quản lý nội dung trang Giới thiệu (các phần, dự án)",
         "api_keys_view": "Xem khóa API",
@@ -3644,8 +3786,6 @@
         "emotes_manage": "Quản lý emote (tạo, sửa, xóa)",
         "point_types_view": "Xem loại điểm",
         "point_types_manage": "Quản lý loại điểm (tạo, sửa, xóa)",
-        "news_languages_view": "Xem ngôn ngữ tin tức",
-        "news_languages_manage": "Quản lý ngôn ngữ tin tức (tạo, sửa, xóa)",
         "organizations_view": "Xem tổ chức",
         "organizations_edit": "Sửa tổ chức (hồ sơ, logo, thẻ)",
         "organizations_manage_access": "Quản lý quyền truy cập tổ chức (quyền hạn tối đa, thành viên, chủ sở hữu)",
@@ -3673,7 +3813,9 @@
         "team_requests_view": "Xem các yêu cầu gửi đội",
         "team_requests_manage": "Chuẩn bị và theo dõi các yêu cầu thông tin gửi cho các đội",
         "resources_view": "Xem tài nguyên",
-        "resources_manage": "Quản lý tài nguyên"
+        "resources_manage": "Quản lý tài nguyên",
+        "coverage_view": "Xem giải đang theo dõi",
+        "coverage_manage": "Quản lý giải đang theo dõi"
       },
       "create": {
         "button": "Vai trò mới",
@@ -3683,14 +3825,6 @@
         "submit": "Tạo",
         "success": "Đã tạo vai trò."
       },
-      "memberAddPlaceholder": "Chọn một người dùng…",
-      "memberAddSearchPlaceholder": "Tìm theo tên người dùng hoặc email…",
-      "memberAddNoResults": "Không có kết quả.",
-      "memberAddSubmit": "Thêm",
-      "memberAdded": "Đã thêm thành viên.",
-      "memberRemove": "Gỡ bỏ",
-      "memberRemoveConfirm": "Gỡ {username} khỏi vai trò này?",
-      "memberRemoved": "Đã gỡ thành viên.",
       "membersEmpty": "Chưa có thành viên.",
       "error": {
         "nameRequired": "Trường này là bắt buộc.",
@@ -3701,7 +3835,8 @@
         "protectedRole": "Không thể sửa hoặc xóa vai trò Super Admin: nó luôn có mọi quyền hạn.",
         "userNotFound": "Không tìm thấy người dùng.",
         "selfDemote": "Bạn không thể gỡ quyền quản trị của chính mình."
-      }
+      },
+      "managedOnOsthelia": "Thành viên được quản lý trên Osthelia, qua nhóm {group}."
     },
     "filters": {
       "button": "Lọc",
@@ -3711,13 +3846,126 @@
       "valuePlaceholder": "Giá trị…",
       "addAnother": "Thêm bộ lọc khác",
       "apply": "Áp dụng",
-      "clear": "Xóa"
+      "clear": "Xóa",
+      "remove": "Bỏ bộ lọc"
     },
     "tournaments": {
+      "grid": {
+        "heading": "Dữ liệu trực tiếp GRID",
+        "fieldId": "ID giải đấu GRID",
+        "hint": "Các trận đấu được tự động liên kết với loạt trận GRID dựa trên đội và giờ bắt đầu. Bạn cũng có thể liên kết hoặc gỡ liên kết thủ công ở trang chỉnh sửa trận đấu.",
+        "notConfigured": "Khóa API GRID chưa được cấu hình trên máy chủ này.",
+        "save": "Lưu và phát hiện",
+        "remove": "Gỡ",
+        "saved": "{count, plural, =0 {Không có trận mới được liên kết} other {Đã liên kết # trận}}",
+        "removed": "Đã gỡ giải đấu GRID",
+        "linkedCount": "Đã liên kết {linked} trên {total} trận",
+        "notLinked": "Chưa liên kết",
+        "versus": "vs",
+        "error": {
+          "required": "Nhập ID giải đấu GRID.",
+          "invalid": "ID giải đấu chỉ được chứa chữ số.",
+          "notConfigured": "Khóa API GRID chưa được cấu hình trên máy chủ này.",
+          "notFound": "GRID không có giải đấu với ID này, hoặc khóa không có quyền truy cập.",
+          "unavailable": "Không thể kết nối GRID, hãy thử lại sau.",
+          "tournamentMissing": "Giải đấu này không còn tồn tại."
+        }
+      },
+      "rosters": {
+        "title": "Đội hình giải đấu",
+        "back": "Quay lại {name}",
+        "importHeading": "Nhập từ văn bản",
+        "modeLabel": "Văn bản gồm",
+        "mode": {
+          "single": "Một đội hình",
+          "multi": "Nhiều đội hình",
+          "teams": "Danh sách các đội"
+        },
+        "targetLabel": "Đội tham gia",
+        "targetNone": "Chưa đăng ký",
+        "targetHint": "Đội tham gia sẽ nhận đội hình. Giữ “Chưa đăng ký” để chọn đội ở màn hình tiếp theo.",
+        "textLabel": "Văn bản đã dán",
+        "textHint": {
+          "single": "Một tweet, một trang hoặc một danh sách. Nội dung được đọc: @tài khoản, Riot ID (name#tag), tên và vai trò như (C) huấn luyện viên, (AC) trợ lý huấn luyện viên, (M) quản lý, IGL, SUB.",
+          "multi": "Mỗi đội một khối, cách nhau bằng một dòng trống. Dòng đầu của khối là tên đội, có thể kèm theo tài khoản X của đội.",
+          "teams": "Mỗi dòng một đội. Các đội được đăng ký mà không thay đổi đội hình nào."
+        },
+        "analyse": "Đọc văn bản",
+        "analysing": "Đang tìm tài khoản…",
+        "entrantsHeading": "Đội tham gia",
+        "noEntrants": "Chưa có đội nào đăng ký.",
+        "noRoster": "Chưa nhập đội hình",
+        "edit": "Sửa",
+        "reviewHeading": "Kiểm tra trước khi lưu",
+        "relayWarning": "Không thể tra cứu hết các tài khoản Riot, hãy kiểm tra những tuyển thủ được khớp theo tên.",
+        "ignoredLines": "{count, plural, other {Đã bỏ qua # dòng}}",
+        "team": "Đội",
+        "newTeamName": "Tên đội mới",
+        "teamPlaceholder": "Chọn một đội…",
+        "search": "Tìm kiếm…",
+        "noTeam": "Không tìm thấy đội.",
+        "createTeam": "Tạo đội",
+        "readAs": "Được viết là “{name}”",
+        "discard": "Loại bỏ",
+        "teamOnly": "Đội được đăng ký, đội hình giữ nguyên.",
+        "replaces": "{count, plural, other {Lưu sẽ thay thế # thành viên đã nhập.}}",
+        "via": {
+          "account": "Tài khoản Riot",
+          "twitter": "Tài khoản X",
+          "name": "Chỉ có tên"
+        },
+        "newPerson": "Tuyển thủ mới",
+        "toPick": "Cần chọn",
+        "include": "Bao gồm",
+        "handle": "Tên tuyển thủ",
+        "playerPlaceholder": "Chọn một tuyển thủ…",
+        "noPlayer": "Không tìm thấy tuyển thủ.",
+        "roleLabel": "Vai trò",
+        "pickExisting": "Chọn có sẵn",
+        "createPerson": "Tạo mới",
+        "removeMember": "Xóa",
+        "addMember": "Thêm thành viên",
+        "save": "Lưu",
+        "saving": "Đang lưu…",
+        "cancel": "Hủy",
+        "saved": "Đã lưu {teams, plural, other {# đội}} và {players, plural, other {# thành viên}}.",
+        "role": {
+          "player": "Tuyển thủ",
+          "player-igl": "Tuyển thủ (IGL)",
+          "sub": "Dự bị",
+          "stand_in": "Stand in",
+          "coach": "Huấn luyện viên",
+          "assistant coach": "Trợ lý huấn luyện viên",
+          "performance coach": "Huấn luyện viên hiệu suất",
+          "analyst": "Nhà phân tích",
+          "manager": "Quản lý"
+        },
+        "error": {
+          "required": "Trường này là bắt buộc.",
+          "invalid": "Giá trị không hợp lệ.",
+          "tooLong": "Quá dài.",
+          "tooMany": "Quá nhiều đội hoặc thành viên cùng lúc.",
+          "notFound": "Không tìm thấy, hãy tải lại trang.",
+          "duplicate": "Người này được liệt kê hai lần với cùng một vai trò.",
+          "duplicateTeam": "Đội này xuất hiện hai lần.",
+          "tournamentNotFound": "Không tìm thấy giải đấu.",
+          "entrantNotFound": "Không tìm thấy đội tham gia.",
+          "createForbidden": "Bạn không thể tạo tuyển thủ, hãy chọn một người có sẵn.",
+          "createTeamForbidden": "Bạn không thể tạo đội, hãy chọn một đội có sẵn.",
+          "accountHeld": "Tài khoản này đã thuộc về một tuyển thủ, hãy chọn người đó.",
+          "textRequired": "Hãy dán văn bản trước.",
+          "textTooLong": "Văn bản quá dài.",
+          "modeInvalid": "Giá trị không hợp lệ.",
+          "nothingFound": "Không tìm thấy tuyển thủ hoặc đội nào trong văn bản này.",
+          "checkFields": "Kiểm tra các trường được đánh dấu.",
+          "unexpected": "Đã xảy ra lỗi, hãy thử lại.",
+          "teamExists": "Đã có đội mang tên này, hãy chọn đội đó."
+        },
+        "ambiguousTeam": "Có nhiều đội khớp với tên này, hãy chọn một đội."
+      },
       "title": "Giải đấu",
       "subtitle": "Tạo và quản lý giải đấu, các giai đoạn, nhánh đấu và đội tham gia của chúng.",
       "searchPlaceholder": "Tên giải đấu…",
-      "searchSubmit": "Tìm kiếm",
       "activeFilterLabel": "Hoạt động",
       "activeFilterAny": "Tất cả giải đấu",
       "activeFilterActive": "Đang hoạt động",
@@ -3810,6 +4058,7 @@
         "hasPlayedMatches": "Không thể xóa: giải đấu này có các trận đấu đã được chơi. Hãy gỡ các giai đoạn/nhánh đấu của nó trước."
       },
       "entrants": {
+        "rostersButton": "Đội hình",
         "heading": "Đội tham gia",
         "empty": "Chưa có đội nào đăng ký.",
         "quickAddHeading": "Thêm nhanh",
@@ -3819,7 +4068,6 @@
         "quickAddCreatePlaceholder": "Hoặc tạo một đội mới và thêm vào…",
         "quickAddCreateButton": "Tạo và thêm",
         "quickAddSuccess": "Đã thêm đội.",
-        "columnSeed": "Hạt giống",
         "columnName": "Tên",
         "columnType": "Loại",
         "editButton": "Sửa",
@@ -3859,7 +4107,8 @@
           "alreadyRegistered": "Đội này đã đăng ký cho giải đấu này.",
           "teamNotFound": "Không tìm thấy đội.",
           "sameTournament": "Nguồn không thể là giải đấu này.",
-          "pointTypeNotFound": "Không tìm thấy loại điểm."
+          "pointTypeNotFound": "Không tìm thấy loại điểm.",
+          "inMatches": "Không thể gỡ: bên tham dự này vẫn đang được dùng trong các trận {matches}."
         },
         "columnQualification": "Giành quyền",
         "originAuto": "Tự động",
@@ -3900,6 +4149,7 @@
         "fieldEndDate": "Ngày kết thúc",
         "fieldLiquipedia": "Liên kết Liquipedia",
         "cancel": "Hủy",
+        "confirm": "Xác nhận",
         "save": "Lưu",
         "saving": "Đang lưu…",
         "addSuccess": "Đã thêm giai đoạn.",
@@ -4068,7 +4318,8 @@
           "cannotMove": "Không thể di chuyển vùng chứa này thêm nữa.",
           "parentInvalid": "Không thể dùng bộ này ở đây.",
           "tiebreakersInvalid": "Chỉ dùng mỗi tiêu chí một lần, từ danh sách có sẵn.",
-          "pointsValue": "Nhập số nguyên từ -1000 đến 1000."
+          "pointsValue": "Nhập số nguyên từ -1000 đến 1000.",
+          "stageHasPlayedMatchesForceHint": "Giai đoạn này có trận đã đấu. Hãy chọn xóa cưỡng bức nếu vẫn muốn xóa."
         },
         "tiebreakerOrder": {
           "title": "Tiêu chí phụ",
@@ -4092,6 +4343,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "Bắt đầu lại tiêu chí phụ cho các đội còn bằng nhau",
+        "fieldTiebreakerResetHint": "Khi một tiêu chí phụ phân định được một số đội bằng nhau, các đội vẫn còn bằng nhau sẽ bắt đầu lại từ tiêu chí phụ đầu tiên thay vì chuyển sang tiêu chí tiếp theo.",
         "fieldSharedRanks": "Các đội vẫn hòa nhau dùng chung thứ hạng",
         "fieldSharedRanksHint": "Các đội mà tiêu chí phụ không tách được sẽ có cùng thứ hạng trên bảng (1, 2, 2, 4). Họ vẫn được xếp theo thứ tự hạt giống, và luật đi tiếp cùng pick'em vẫn dựa trên thứ tự đó.",
         "fieldByeWeight": "Trọng số bye trong Buchholz",
@@ -4116,12 +4369,15 @@
         "matchScopeNoTeams": "Chưa có đội nào được ghim vào bảng này nên bảng xếp hạng đang trống. Hãy gán đội cho bảng trước.",
         "matchScopeSwitchWarning": "Chuyển sang phạm vi giai đoạn sẽ chỉ liệt kê các đội đã ghim. Những đội đã thi đấu trong bảng này nhưng chưa được ghim sẽ biến mất khỏi bảng xếp hạng cho đến khi bạn ghim họ.",
         "fieldMatchWinPoints": "Điểm cho mỗi trận thắng",
-        "fieldMatchWinPointsHint": "Điểm đội nhận được cho mỗi trận thắng trong stage này, được tính vào loại điểm của giải đấu. Nhập 0 nếu không có."
+        "fieldMatchWinPointsHint": "Điểm đội nhận được cho mỗi trận thắng trong stage này, được tính vào loại điểm của giải đấu. Nhập 0 nếu không có.",
+        "entrantSearchPlaceholder": "Tìm đội",
+        "entrantUnassignedOnly": "Chỉ đội chưa có bảng",
+        "entrantNoResults": "Không tìm thấy đội nào."
       },
       "bracketPage": {
         "title": "Quản lý nhánh đấu",
         "subtitle": "Các giai đoạn, vùng chứa và trình chỉnh sửa trực quan của giải đấu.",
-        "backToTournament": "← Quay lại giải đấu"
+        "backToTournament": "Quay lại giải đấu"
       },
       "qualifications": {
         "heading": "Quy tắc giành quyền",
@@ -4143,7 +4399,6 @@
         "matchLabelFallback": "round {round}",
         "destinationContainer": "Đi tiếp đến {container} ({stage}, {tournament})",
         "destinationTournament": "Đi tiếp đến {tournament}",
-        "destinationPlacement": "Thứ hạng {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Chọn bảng hoặc kết quả trận đấu",
           "sourceSearch": "Tìm bảng hoặc trận đấu",
@@ -4160,9 +4415,7 @@
         "destinationKindPlacement": "Thứ hạng chung cuộc",
         "fieldDestinationContainer": "Vùng chứa đích",
         "fieldDestinationContainerPlaceholder": "Tìm một giải đấu, giai đoạn hoặc vùng chứa",
-        "fieldPlacement": "Thứ hạng",
-        "fieldPlacementLabel": "Nhãn thứ hạng",
-        "fieldPlacementLabelPlaceholder": "ví dụ: Vô địch, Á quân, Hạng 3 và 4",
+        "fieldPlacement": "Từ hạng",
         "fieldPoints": "Điểm",
         "fieldCashPrizeAmount": "Số tiền thưởng",
         "fieldCashPrizeCurrency": "Tiền tệ",
@@ -4185,7 +4438,8 @@
           "selfQualification": "Một quy tắc không thể đưa nguồn của chính nó quay lại chính nó.",
           "tooLong": "Quá dài.",
           "notInTournament": "Container này không thuộc giải đấu đã chọn.",
-          "formInvalid": "Một số trường cần chỉnh sửa, chưa có gì được lưu."
+          "formInvalid": "Một số trường cần chỉnh sửa, chưa có gì được lưu.",
+          "mustBeAfterPlacement": "Phải lớn hơn hoặc bằng hạng đầu."
         },
         "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "Quy tắc mới",
@@ -4196,7 +4450,29 @@
         "fieldDestinationTournamentSearch": "Tên hoặc ID giải đấu",
         "fieldDestinationContainerNeedsTournament": "Chọn giải đấu trước",
         "fieldDestinationContainerSearch": "Tìm giai đoạn hoặc container",
-        "loadingContainers": "Đang tải giai đoạn…"
+        "loadingContainers": "Đang tải giai đoạn…",
+        "automatic": {
+          "button": "Tạo tự động",
+          "title": "Tạo tự động",
+          "modeLeaderboard": "Xếp hạng từ nhánh đấu",
+          "modeGroups": "Tạo hàng loạt cho bảng đấu",
+          "loading": "Đang tải giải đấu…",
+          "noBrackets": "Không còn nhánh đấu đã biết nào cần bổ sung. Hệ thống nhận diện nhánh loại trực tiếp đơn, kép và ba chưa có quy tắc.",
+          "noGroups": "Giải đấu này không có bảng đấu.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "Đội thắng {match}",
+          "loser": "Đội thua {match}",
+          "selectAll": "Chọn tất cả",
+          "clearAll": "Bỏ chọn",
+          "groupsField": "Bảng nguồn",
+          "setHeading": "{stage}, {set}",
+          "create": "Tạo quy tắc",
+          "creating": "Đang tạo…",
+          "success": "{count, plural, other {Đã tạo # quy tắc.}}",
+          "loadError": "Không thể tải dữ liệu."
+        },
+        "fieldPlacementTo": "Đến hạng",
+        "placementToHint": "Hạng cuối của vị trí đồng hạng, ví dụ 6 cho hạng 5-6. Để trống nếu chỉ một hạng."
       },
       "finalStandings": {
         "heading": "Bảng xếp hạng cuối cùng",
@@ -4217,7 +4493,7 @@
       "operations": {
         "title": "Vận hành",
         "subtitle": "Các thao tác hàng loạt trên các trận đấu của giải đấu này.",
-        "backToTournament": "← Quay lại giải đấu",
+        "backToTournament": "Quay lại giải đấu",
         "patchSectionTitle": "Cập nhật patch hàng loạt",
         "patchSectionHint": "Áp dụng một phiên bản patch cho nhiều trận đấu cùng lúc, với bộ lọc vùng chứa và khoảng ngày tùy chọn.",
         "fieldPatch": "Patch",
@@ -4277,13 +4553,25 @@
           "invalidStatus": "Trạng thái không hợp lệ.",
           "noMatches": "Chưa chọn trận đấu nào.",
           "matchNotFound": "Không tìm thấy một trong các trận đấu trong giải đấu này."
-        }
+        },
+        "dateSectionTitle": "Đổi ngày hàng loạt",
+        "dateSectionHint": "Đặt cùng một ngày giờ cho tất cả trận đấu trong một vòng, hoặc tất cả trận đấu hiện được xếp lịch vào một ngày nhất định. Có thể giới hạn trong một vùng chứa.",
+        "fieldDateScope": "Chọn trận đấu theo",
+        "dateScopeRound": "Vòng",
+        "dateScopeCurrentDate": "Ngày hiện tại",
+        "dateRoundPlaceholder": "Chọn một vòng",
+        "roundOption": "Vòng {round}",
+        "fieldCurrentDate": "Ngày hiện tại",
+        "fieldNewDate": "Ngày giờ mới",
+        "dateSubmitButton": "Đổi ngày",
+        "dateNoMatches": "Không có trận đấu nào khớp với lựa chọn này.",
+        "dateSuccess": "{count, plural, other {Đã cập nhật # trận đấu}}"
       },
       "editor": {
         "title": "Trình chỉnh sửa nhánh đấu",
         "subtitle": "Tạo một nhánh đấu từ một mẫu, rồi điều chỉnh tự do: kéo nối đội thắng/đội thua tới các trận đấu tiếp theo.",
-        "backToTournament": "← Quay lại giải đấu",
-        "legacyImportLink": "Nhập các trận đấu cũ →",
+        "backToTournament": "Quay lại giải đấu",
+        "legacyImportLink": "Nhập các trận đấu cũ",
         "startedNotice": "Đã mở khóa chỉnh sửa: các trận đấu đã chơi và đang diễn ra bị đóng băng, mọi thứ khác có thể đổi mà không mất kết quả.",
         "swissContainersNotice": "Các bảng Swiss của giai đoạn này ({names}) được quản lý từ trang giải đấu, không phải trong trình chỉnh sửa này: một round Swiss được tạo động sau mỗi kết quả, không có đồ thị cố định để vẽ.",
         "templateFormat": "Thể thức",
@@ -4355,7 +4643,7 @@
       "legacyImport": {
         "title": "Nhập nhánh đấu cũ",
         "subtitle": "Đặt các trận đấu đã được chuyển đổi vào một cấu trúc nhánh đấu thật, mà không đụng đến tỉ số, bản đồ hay thống kê của chúng. Bạn cũng có thể thêm trận đấu và điều chỉnh cấu trúc tự do, như một giải đấu bình thường.",
-        "backToEditor": "← Quay lại trình chỉnh sửa",
+        "backToEditor": "Quay lại trình chỉnh sửa",
         "generateButton": "Tạo",
         "generating": "Đang tạo…",
         "generateConfirm": "Tạo một cấu trúc trống mới cho giai đoạn này? Mọi vị trí bắt đầu ở trạng thái chưa gán, sẵn sàng nhận một trận đấu từ kho.",
@@ -4403,6 +4691,8 @@
       },
       "matches": {
         "listHeading": "Trận đấu",
+        "searchPlaceholder": "Tìm trận đấu",
+        "statusFilterAny": "Mọi trạng thái",
         "listEmpty": "Chưa có trận đấu.",
         "columnContainer": "Vùng chứa",
         "columnRound": "Round",
@@ -4421,19 +4711,17 @@
         "deleteButton": "Xóa",
         "tbdLabel": "TBD",
         "editTitle": "Sửa trận đấu",
-        "backToBracket": "← Quay lại nhánh đấu",
+        "backToBracket": "Quay lại nhánh đấu",
         "publicPageButton": "Xem trang công khai",
-        "backToMatch": "← {entrantA} vs {entrantB}",
+        "backToMatch": "{entrantA} vs {entrantB}",
         "vetoNavButton": "Veto",
         "roundLabel": "Round {round}",
         "vsLabel": "VS",
-        "infoHeading": "Thông tin",
-        "infoContainer": "Vùng chứa",
         "deleteConfirm": "Xóa vĩnh viễn trận đấu này?",
         "deleteSuccess": "Đã xóa trận đấu.",
         "deleteError": {
           "notFound": "Không tìm thấy trận đấu.",
-          "completedLocked": "Không thể xóa một trận đấu đã kết thúc."
+          "completedLocked": "Không thể xóa một trận đấu đã kết thúc. Hãy đổi trạng thái, lưu, rồi xóa."
         },
         "status": {
           "pending": "Sắp diễn ra",
@@ -4603,7 +4891,9 @@
             "banHasNoSide": "Một lượt ban không có phe hay người chọn phe.",
             "invalidSide": "Phe không hợp lệ.",
             "bo1DeciderSameTeam": "Ở BO1, decider được tính cho, và phe của nó do chọn bởi, cùng một đội."
-          }
+          },
+          "columnSide": "Phe",
+          "columnSidePickedBy": "Phe được chọn bởi"
         },
         "gameSearch": {
           "title": "Tìm ván đấu",
@@ -4809,7 +5099,9 @@
             "mergeInvalidMatchId": "Một trong các ID trận Riot không hợp lệ.",
             "mergeInvalidRoundRange": "Round đầu của mỗi đoạn phải trước round cuối của nó.",
             "mergeMapNotFound": "Bản đồ này không còn tồn tại."
-          }
+          },
+          "resultLocked": "Kết quả được giữ nguyên: các trận tiếp theo đã bắt đầu nên đội thắng và tỷ số của trận này không thay đổi.",
+          "resultKept": "Đã giữ nguyên kết quả: không còn đủ bản đồ đã đấu để xác nhận tỷ số đã ghi. Hãy kiểm tra kết quả trận đấu này."
         },
         "liquipediaImportButton": "Nhập trận đấu từ Liquipedia",
         "draft": {
@@ -5026,7 +5318,9 @@
             "riotSuccess": "Đã lưu ván từ Riot",
             "riotTournamentRealm": "Ván này được chơi trên tournament realm nên không thể lấy từ Riot API."
           },
-          "lineupButton": "Đội hình ra sân"
+          "lineupButton": "Đội hình ra sân",
+          "resultLocked": "Kết quả được giữ nguyên: các trận tiếp theo đã bắt đầu nên đội thắng và tỷ số của trận này không thay đổi.",
+          "resultKept": "Đã giữ nguyên kết quả: không còn đủ bản đồ đã đấu để xác nhận tỷ số đã ghi. Hãy kiểm tra kết quả trận đấu này."
         },
         "lineup": {
           "metaTitle": "Đội hình ra sân",
@@ -5098,6 +5392,22 @@
           "trinket": "Phụ kiện",
           "empty": "Trống",
           "search": "Tìm…"
+        },
+        "liveData": {
+          "heading": "Dữ liệu trực tiếp (GRID)",
+          "fieldSeriesId": "ID chuỗi trận GRID",
+          "hint": "Bảng dữ liệu trực tiếp hiển thị trên trang trận đấu khi trận đang diễn ra.",
+          "notConfigured": "Khóa API GRID chưa được cấu hình trên máy chủ này, sẽ không lấy được dữ liệu trực tiếp.",
+          "save": "Lưu",
+          "unlink": "Hủy liên kết",
+          "saved": "Đã liên kết chuỗi trận GRID",
+          "unlinked": "Đã hủy liên kết chuỗi trận GRID",
+          "error": {
+            "required": "Nhập ID chuỗi trận GRID.",
+            "invalid": "ID chuỗi trận chỉ được chứa chữ số.",
+            "alreadyLinked": "Chuỗi trận này đã được liên kết với trận khác.",
+            "matchNotFound": "Trận đấu này không còn tồn tại."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",
@@ -5285,13 +5595,6 @@
         "fieldGcTeam": "Đội GC",
         "fieldOpponent": "Đội đối thủ",
         "teamPickPlaceholder": "Chọn một đội",
-        "opponentPickPlaceholder": "Đội ghost hiện có",
-        "opponentNewPlaceholder": "Hoặc tên một đội mới",
-        "gcPlayers": "Đội hình đội GC",
-        "opponentPlayers": "Đội hình đối thủ",
-        "playerPickPlaceholder": "Tuyển thủ {n}",
-        "newHandlePlaceholder": "Biệt danh của hồ sơ ghost mới",
-        "or": "hoặc",
         "clear": "Gỡ bỏ",
         "searchPlaceholder": "Tìm kiếm...",
         "noResults": "Không có kết quả",
@@ -5305,9 +5608,16 @@
           "invalid": "Giá trị không hợp lệ.",
           "notFound": "Không tìm thấy.",
           "notGhost": "Hồ sơ này không phải là hồ sơ ghost.",
-          "ghostTeam": "Hãy chọn một đội đã được đưa tin, không phải đội ghost.",
-          "duplicate": "Tuyển thủ này đã được chọn."
-        }
+          "ghostTeam": "Hãy chọn một đội đã được đưa tin, không phải đội ghost."
+        },
+        "tournamentPlaceholder": "Chọn giải đấu chưa được đưa tin",
+        "tournamentCustom": "Giải đấu mới",
+        "tournamentCustomPlaceholder": "Tên giải đấu mới",
+        "tournamentBackToList": "Quay lại danh sách",
+        "opponentPlaceholder": "Chọn đội chưa được đưa tin",
+        "opponentCustom": "Đội mới",
+        "opponentCustomPlaceholder": "Tên đội mới",
+        "opponentBackToList": "Quay lại danh sách"
       },
       "logo": {
         "sectionLogo": "Logo",
@@ -5354,8 +5664,12 @@
           "storageFailed": "Không thể lưu hình ảnh vào bộ nhớ. Hãy thử lại sau một lát.",
           "saveFailed": "Không thể lưu logo. Hãy thử lại sau một lát.",
           "empty": "Vui lòng chọn một hình ảnh.",
-          "notFound": "Không tìm thấy giải đấu."
-        }
+          "notFound": "Không tìm thấy giải đấu.",
+          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until})."
+        },
+        "logoUploadFromHint": "Để trống nếu áp dụng từ trước đến nay.",
+        "logoSinceAlways": "Từ trước đến nay",
+        "logoUntilOngoing": "đang áp dụng"
       },
       "fieldOrganizer": "Đơn vị tổ chức",
       "organizerPlaceholder": "Chọn một tổ chức",
@@ -5408,6 +5722,8 @@
         }
       },
       "leaguepediaButton": "Leaguepedia",
+      "activateAction": "Kích hoạt",
+      "deactivateAction": "Vô hiệu hóa",
       "fieldPointTypeSearch": "Tìm loại điểm",
       "fieldPointTypeNoResults": "Không tìm thấy loại điểm"
     },
@@ -5415,7 +5731,6 @@
       "title": "Báo cáo",
       "subtitle": "Các báo cáo của người dùng nhắm vào một tài khoản khác, một tin nhắn diễn đàn hoặc một biểu cảm.",
       "searchPlaceholder": "Lý do hoặc danh mục...",
-      "searchSubmit": "Tìm kiếm",
       "statusLabel": "Trạng thái",
       "statusAny": "Mọi trạng thái",
       "status": {
@@ -5446,7 +5761,6 @@
       "resolveConfirm": "Đánh dấu là đã xử lý",
       "dismissConfirm": "Bác bỏ báo cáo",
       "cancel": "Hủy",
-      "saving": "Đang lưu...",
       "resolveSuccess": "Báo cáo đã được đánh dấu là đã xử lý.",
       "dismissSuccess": "Đã bác bỏ báo cáo.",
       "reviewedBy": "Được xem xét bởi {username}",
@@ -5469,7 +5783,6 @@
       "title": "Kiểm duyệt tự động",
       "subtitle": "Các tin nhắn diễn đàn bị tự động gắn cờ vì chứa một từ ngữ đáng ngờ.",
       "searchPlaceholder": "Từ khớp hoặc tin nhắn...",
-      "searchSubmit": "Tìm kiếm",
       "statusLabel": "Trạng thái",
       "statusAny": "Mọi trạng thái",
       "status": {
@@ -5482,7 +5795,6 @@
       "columnMatch": "Từ khớp",
       "columnSnippet": "Tin nhắn",
       "columnStatus": "Trạng thái",
-      "columnActions": "Thao tác",
       "empty": "Không có tin nhắn bị gắn cờ.",
       "unknownUser": "Tài khoản đã xóa",
       "actionButton": "Xử lý",
@@ -5563,6 +5875,8 @@
         },
         "editor": "Chỉnh sửa bởi",
         "history": {
+          "columnDecision": "Quyết định",
+          "columnDate": "Ngày",
           "title": "Lịch sử",
           "subtitle": "Mọi quyết định đã đưa ra về hình ảnh cảnh báo, được giữ lại ngay cả sau khi hình ảnh được đặt lại.",
           "empty": "Chưa có quyết định nào.",
@@ -5583,7 +5897,6 @@
       "title": "Tin nhắn diễn đàn",
       "subtitle": "Kiểm duyệt mọi tin nhắn được đăng trong các chủ đề diễn đàn của giải đấu, trận đấu và tin tức.",
       "searchPlaceholder": "Nội dung tin nhắn hoặc tác giả...",
-      "searchSubmit": "Tìm kiếm",
       "statusLabel": "Trạng thái",
       "statusAny": "Mọi trạng thái",
       "status": {
@@ -5621,13 +5934,13 @@
       "statDeleted": "Đã xóa",
       "error": {
         "notFound": "Tin nhắn này không còn tồn tại."
-      }
+      },
+      "cancel": "Hủy"
     },
     "sanctions": {
       "title": "Hình phạt",
       "subtitle": "Ghi chú, cảnh cáo, cấm chat, đình chỉ và cấm vĩnh viễn áp dụng cho tài khoản hoặc đội.",
       "searchPlaceholder": "Lý do hoặc tên người dùng...",
-      "searchSubmit": "Tìm kiếm",
       "statusLabel": "Trạng thái",
       "statusAny": "Mọi trạng thái",
       "status": {
@@ -5650,7 +5963,6 @@
       "columnStartsAt": "Bắt đầu",
       "columnEndsAt": "Kết thúc",
       "columnStatus": "Trạng thái",
-      "columnActions": "Thao tác",
       "empty": "Không có hình phạt.",
       "unknownTarget": "Đối tượng đã xóa",
       "targetUser": "Người dùng",
@@ -5695,7 +6007,6 @@
       "title": "Nhật ký hoạt động",
       "subtitle": "Mọi thao tác tạo, cập nhật và xóa được theo dõi trên toàn bảng quản trị.",
       "searchPlaceholder": "Mô tả...",
-      "searchSubmit": "Tìm kiếm",
       "logNameLabel": "Nhật ký",
       "logNameAny": "Mọi nhật ký",
       "eventLabel": "Sự kiện",
@@ -5731,133 +6042,14 @@
         "notFound": "Không tìm thấy hồ sơ ghost."
       }
     },
-    "memberSort": {
-      "label": "Sắp xếp theo",
-      "name": "Tên",
-      "role": "Vai trò",
-      "joined": "Ngày gia nhập",
-      "left": "Ngày rời"
-    },
     "rosterLeft": {
       "hasLeft": "Đã rời đội",
       "untilLabel": "Rời vào",
       "unknownHint": "Chưa rõ ngày kết thúc, để trống nếu bạn không biết."
     },
-    "vetoManagement": {
-      "title": "Veto bản đồ trực tiếp",
-      "subtitle": "Các đội veto bản đồ của mình từ một liên kết riêng, và kết quả điền vào trận đấu ngay khi nó diễn ra.",
-      "openPage": "Veto bản đồ trực tiếp",
-      "backToTournament": "Quay lại {name}",
-      "enableTitle": "Kích hoạt",
-      "enableDescription": "Khi được bật, mọi đội của giải đấu đều nhận một liên kết veto riêng, và đơn vị tổ chức có thể quản lý veto từ bảng điều khiển của mình.",
-      "enabled": "Đã bật",
-      "disabled": "Đã tắt",
-      "enableButton": "Bật veto",
-      "disableButton": "Tắt veto",
-      "enabledSuccess": "Đã bật veto trực tiếp.",
-      "disabledSuccess": "Đã tắt veto trực tiếp.",
-      "settingsTitle": "Cài đặt",
-      "settingsDescription": "Các quy tắc áp dụng cho mọi trận đấu của giải đấu.",
-      "firstMoverLabel": "Ai bắt đầu veto",
-      "mode": {
-        "coin_toss": "Tung đồng xu quyết định",
-        "coin_toss_winner": "Đội thắng tung đồng xu quyết định",
-        "advantage": "Đội có lợi thế quyết định",
-        "predefined": "Định sẵn"
-      },
-      "modeHint": {
-        "coin_toss": "Một lần tung đồng xu chọn đội ban trước.",
-        "coin_toss_winner": "Một lần tung đồng xu chọn ra đội thắng, đội này chọn đội nào ban trước.",
-        "advantage": "Một đội được đặt có lợi thế sẽ chọn đội nào ban trước.",
-        "predefined": "Đội ở vị trí đã chọn (đội A hoặc B của trận đấu) luôn ban trước."
-      },
-      "advantageLabel": "Đội có lợi thế",
-      "advantageNone": "Chọn một đội",
-      "slotLabel": "Đội bắt đầu",
-      "slotA": "Đội A",
-      "slotB": "Đội B",
-      "timeoutLabel": "Thời gian mỗi hành động (giây)",
-      "timeoutHint": "Đội hết thời gian sẽ nhận một bản đồ hoặc phe ngẫu nhiên. Từ 10 đến 600.",
-      "poolLabel": "Map pool",
-      "poolCount": "Đã chọn {count}, cần 7.",
-      "patchLabel": "Hoặc dùng các bản đồ của một patch",
-      "patchHint": "Được dùng khi không chọn bản đồ nào ở trên, ví dụ 11.07. Các bản đồ đã chơi trong patch này sẽ được dùng.",
-      "saveButton": "Lưu",
-      "saving": "Đang lưu...",
-      "saveSuccess": "Đã lưu cài đặt.",
-      "saveFailed": "Một số trường không hợp lệ.",
-      "linksTitle": "Liên kết của đội",
-      "linksDescription": "Mỗi đội có một liên kết riêng cho toàn bộ giải đấu. Bất kỳ ai có liên kết đều có thể veto cho đội, không cần tài khoản.",
-      "noEntrants": "Giải đấu này chưa có đội nào.",
-      "noLink": "Chưa có liên kết",
-      "generate": "Tạo",
-      "copyLink": "Sao chép liên kết",
-      "copied": "Đã sao chép",
-      "copyFailed": "Không thể sao chép liên kết.",
-      "regenerate": "Tạo lại",
-      "regenerated": "Đã tạo liên kết mới, liên kết cũ không còn hoạt động.",
-      "regenerateTitle": "Tạo lại liên kết này?",
-      "regenerateDescription": "Liên kết hiện tại của {team} ngừng hoạt động ngay lập tức. Hãy gửi liên kết mới cho đội.",
-      "cancel": "Hủy",
-      "matchesTitle": "Trận đấu",
-      "matchesDescription": "Điều chỉnh map pool của một trận đấu hoặc đặt lại một veto đã bắt đầu.",
-      "noMatches": "Không có trận đấu sắp tới.",
-      "teamsUnknown": "Chưa biết các đội",
-      "editPool": "Map pool",
-      "matchPoolHint": "Bản đồ chỉ cho trận đấu này. Nếu không chọn, map pool của giải đấu sẽ được dùng.",
-      "useTournamentPool": "Dùng map pool của giải đấu",
-      "poolSaved": "Đã lưu map pool.",
-      "reset": "Đặt lại",
-      "resetTitle": "Đặt lại veto này?",
-      "resetDescription": "Mọi ban, pick và phe đã chọn sẽ bị xóa và các đội phải sẵn sàng lại.",
-      "resetDone": "Đã đặt lại veto.",
-      "status": {
-        "waiting": "Đang chờ",
-        "choosing": "Đang chọn ai bắt đầu",
-        "running": "Đang diễn ra",
-        "done": "Hoàn tất"
-      },
-      "error": {
-        "notFound": "Không tìm thấy.",
-        "firstMoverMode": {
-          "invalid": "Hãy chọn một tùy chọn hợp lệ."
-        },
-        "advantageEntrantId": {
-          "required": "Hãy chọn đội có lợi thế.",
-          "invalid": "Đội này không thuộc giải đấu."
-        },
-        "predefinedSlot": {
-          "invalid": "Hãy chọn đội A hoặc B."
-        },
-        "actionTimeoutSeconds": {
-          "required": "Hãy nhập một khoảng thời gian.",
-          "notInteger": "Hãy nhập một số nguyên giây.",
-          "outOfRange": "Hãy nhập từ 10 đến 600 giây."
-        },
-        "mapPool": {
-          "required": "Hãy chọn 7 bản đồ, hoặc nhập một patch.",
-          "invalidMap": "Một trong các bản đồ không hợp lệ.",
-          "duplicateMap": "Một bản đồ được chọn hai lần.",
-          "poolSize": "Hãy chọn đúng 7 bản đồ.",
-          "vetoRunning": "Một veto đang diễn ra, hãy đợi nó kết thúc hoặc đặt lại trước khi đổi map pool."
-        },
-        "mapPoolPatch": {
-          "invalidPatch": "Hãy nhập một patch như 11.07.",
-          "patchUnknown": "Patch này không cho ra map pool gồm 7 bản đồ, hãy chọn thủ công."
-        },
-        "matchPool": {
-          "notFound": "Không tìm thấy trận đấu.",
-          "invalidMap": "Một trong các bản đồ không hợp lệ.",
-          "duplicateMap": "Một bản đồ được chọn hai lần.",
-          "poolSize": "Hãy chọn đúng 7 bản đồ, hoặc không chọn để dùng map pool của giải đấu.",
-          "vetoStarted": "Veto đã bắt đầu, hãy đặt lại nó trước."
-        }
-      },
-      "copyOverlay": "Liên kết lớp phủ",
-      "overlayCopied": "Đã sao chép liên kết lớp phủ, hãy thêm nó làm browser source."
-    },
     "personPicker": {
-      "notInGame": "Chưa có trong {game}"
+      "notInGame": "Chưa có trong {game}",
+      "puuidLinked": "Đã liên kết PUUID ({clients})"
     },
     "rosterSource": {
       "placeholder": "Liên kết thông báo",
@@ -5879,8 +6071,6 @@
       }
     },
     "settings": {
-      "title": "Cấu hình",
-      "subtitle": "Cài đặt chung của trang.",
       "save": "Lưu",
       "saving": "Đang lưu...",
       "saveSuccess": "Đã lưu cài đặt",
@@ -5895,7 +6085,6 @@
         "title": "Cổng OpenData",
         "description": "Bộ dữ liệu công khai (giải đấu, đội, tuyển thủ, trận đấu) để duyệt và tải xuống dạng JSON.",
         "publicPortal": "Cổng công khai",
-        "monitoring": "Giám sát",
         "enabled": "Bật cổng",
         "enabledHint": "Khi tắt, cổng và API của nó trả lời rằng dịch vụ không khả dụng.",
         "requireAccount": "Bắt buộc tài khoản",
@@ -5920,9 +6109,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "Giám sát OpenData",
+      "title": "OpenData",
       "subtitle": "Mức sử dụng cổng OpenData và ảnh hưởng đến tải của trang.",
-      "backToSettings": "Cấu hình",
       "rangeLabel": "Khoảng thời gian",
       "range": {
         "1h": "1 giờ",
@@ -5933,17 +6121,17 @@
       "verdict": {
         "healthy": "Cổng không gây tải cho trang",
         "strained": "Cổng đang trở nên nặng",
-        "overloaded": "Cổng đã bị làm chậm để bảo vệ trang"
+        "overloaded": "Cổng đã gây tải cho trang"
       },
       "verdictHint": {
-        "healthy": "Không có áp lực tải, không yêu cầu nào bị từ chối.",
+        "healthy": "Không có tải liên quan đến cổng, không yêu cầu nào bị từ chối.",
         "strained": "Theo dõi xu hướng: giảm giới hạn hoặc bắt buộc tài khoản nếu tiếp tục tăng.",
-        "overloaded": "Một số yêu cầu bị từ chối khi trang đang chịu tải. Hãy cân nhắc giảm giới hạn hoặc bắt buộc tài khoản."
+        "overloaded": "Trang đã đạt mức tải nghiêm trọng khi các truy vấn này chạy, hoặc hàng đợi bị tràn. Hãy cân nhắc giảm giới hạn hoặc bắt buộc tài khoản."
       },
       "reasons": {
         "shed": "{shed} yêu cầu bị từ chối để trang luôn phản hồi nhanh",
-        "critical": "Trang đã đạt mức tải nghiêm trọng",
-        "elevated": "Trang chịu tải cao trong {share} thời gian",
+        "critical": "Trang đã đạt mức tải nghiêm trọng khi các truy vấn ưu tiên thấp đang chạy",
+        "elevated": "Trang chịu tải trong {share} thời gian khi các truy vấn ưu tiên thấp đang chạy",
         "rateLimited": "Nhiều yêu cầu chạm giới hạn",
         "slow": "Phản hồi chậm (phân vị 95 ở {p95} ms)"
       },
@@ -5962,14 +6150,15 @@
         "errors": "Lỗi",
         "authRequired": "Bị từ chối (không tài khoản)",
         "rowsServed": "Số dòng trả về",
-        "elevatedShare": "Thời gian chịu tải"
+        "elevatedShare": "Thời gian chịu tải",
+        "activeShare": "Trong đó có truy vấn của chúng ta"
       },
       "requestsChart": "Yêu cầu",
       "requestsChartHint": "Đã phục vụ, bị giới hạn, bị từ chối do tải của trang, và lỗi.",
       "pressureChart": "Tải của trang",
-      "pressureChartHint": "Độ trễ vòng lặp sự kiện (cảnh báo từ {elevated} ms, nghiêm trọng từ {critical} ms), truy vấn của trang chờ kết nối cơ sở dữ liệu, truy vấn OpenData đang chạy.",
+      "pressureChartHint": "Độ trễ kéo dài của vòng lặp sự kiện (cảnh báo từ {elevated} ms, nghiêm trọng từ {critical} ms), truy vấn của trang web đang chờ kết nối cơ sở dữ liệu, truy vấn ưu tiên thấp đang chạy.",
       "instances": "Máy chủ",
-      "instancesHint": "Mẫu gần nhất của mỗi máy chủ. OpenData chạy {normal} truy vấn cùng lúc mỗi máy chủ, {elevated} khi chịu tải, không truy vấn nào khi tải nghiêm trọng.",
+      "instancesHint": "Mẫu gần nhất của mỗi máy chủ. Truy vấn ưu tiên thấp chạy {normal} truy vấn cùng lúc trên mỗi máy chủ, {elevated} khi chịu tải, mỗi truy vấn đều được làm trễ và giảm nhẹ.",
       "instancesEmpty": "Không có mẫu gần đây.",
       "columns": {
         "instance": "Máy chủ",
@@ -6014,7 +6203,7 @@
         "errors": "Lỗi",
         "lag": "Độ trễ (ms)",
         "poolWaiting": "Truy vấn đang chờ",
-        "inFlight": "OpenData đang chạy"
+        "inFlight": "Truy vấn ưu tiên thấp đang chạy"
       }
     },
     "publicApiKeys": {
@@ -6022,6 +6211,8 @@
       "subtitle": "Các khóa do người dùng tạo trong phần cài đặt. Giới hạn {rate} yêu cầu mỗi giây cho mỗi tài khoản.",
       "searchPlaceholder": "Tìm theo tên, mô tả hoặc người dùng",
       "statusFilter": "Trạng thái",
+      "statusAll": "Tất cả",
+      "columnCreated": "Ngày tạo",
       "status": {
         "active": "Đang hoạt động",
         "suspended": "Đã tạm ngưng",
@@ -6086,8 +6277,7 @@
       "subtitle": "Tweet của các tài khoản đội, được AI phân loại để con người xem xét các thay đổi roster.",
       "empty": "Không có gì cần xem xét ở đây.",
       "tabs": {
-        "roster": "Roster",
-        "unsure": "Cần kiểm tra",
+        "pending": "Cần xem xét",
         "done": "Đã xem xét"
       },
       "filters": {
@@ -6122,6 +6312,10 @@
         "not_roster": "Không phải roster",
         "unsure": "Chưa chắc"
       },
+      "confidence": {
+        "sure": "Chắc chắn",
+        "unsure": "Chưa chắc"
+      },
       "card": {
         "openTweet": "Mở tweet",
         "noText": "Không có văn bản",
@@ -6142,11 +6336,7 @@
         "allSeen": "Bạn đã xem hết các tweet của trang này.",
         "restart": "Bắt đầu lại",
         "showOriginal": "Hiện bản gốc",
-        "showTranslation": "Hiện bản dịch tiếng Anh",
-        "explanation": "Giải thích",
-        "explanationPlaceholder": "Vì sao không liên quan đến đội hình?",
-        "confirm": "Xác nhận",
-        "pickTopic": "Nội dung nói về gì?"
+        "showTranslation": "Hiện bản dịch tiếng Anh"
       },
       "reviewed": {
         "team_edited": "Đã sửa đội",
@@ -6157,7 +6347,6 @@
       "error": {
         "notFound": "Tweet này không còn tồn tại.",
         "invalidState": "Tweet này không thể thực hiện thao tác này, có thể đã được xem xét.",
-        "invalidTopic": "Chọn một chủ đề hợp lệ.",
         "noteTooLong": "Ghi chú quá dài (tối đa 1000 ký tự)."
       },
       "accounts": {
@@ -6211,7 +6400,6 @@
         }
       },
       "searchPlaceholder": "Tìm tweet hoặc đội",
-      "searchSubmit": "Tìm kiếm",
       "statusLabel": "Trạng thái",
       "columnTeam": "Đội",
       "columnTweet": "Tweet",
@@ -6384,6 +6572,134 @@
         "help": "Trợ giúp"
       },
       "keepHint": "Đặt tên trong ngoặc nhọn để không bị dịch, ví dụ {example}. Luôn giữ nguyên: {names}."
+    },
+    "coverage": {
+      "title": "Tường thuật",
+      "subtitle": "Theo dõi giải đấu của các trang khác qua Open Coverage và nhập dữ liệu sau khi xem xét.",
+      "originHint": "Quản trị viên của trang giải đấu phải phê duyệt GC Stats bằng địa chỉ này: {origin}",
+      "cancel": "Hủy",
+      "sites": {
+        "title": "Trang giải đấu",
+        "add": "Thêm trang",
+        "submit": "Thêm",
+        "empty": "Chưa có trang giải đấu nào.",
+        "name": "Tên",
+        "origin": "Địa chỉ",
+        "originHint": "Origin của trang, không kèm đường dẫn, ví dụ https://example.org",
+        "license": "Giấy phép dữ liệu",
+        "enabled": "Đang bật",
+        "remove": "Gỡ",
+        "removeTitle": "Gỡ {name}?",
+        "removeDescription": "Các giải đang theo dõi và liên kết đối chiếu sẽ bị xóa. Dữ liệu đã nhập vẫn giữ.",
+        "added": "Đã thêm trang.",
+        "removed": "Đã gỡ trang.",
+        "enabledToast": "Đã bật trang.",
+        "disabledToast": "Đã tắt trang."
+      },
+      "links": {
+        "title": "Giải đang theo dõi",
+        "follow": "Theo dõi giải đấu",
+        "submit": "Theo dõi",
+        "empty": "Chưa theo dõi giải nào.",
+        "noSite": "Hãy thêm và bật một trang giải đấu trước.",
+        "tournament": "Giải đấu",
+        "site": "Trang",
+        "local": "Giải trên GC Stats",
+        "synced": "Lần đọc cuối",
+        "state": "Trạng thái",
+        "url": "Địa chỉ trang giải đấu",
+        "urlHint": "Trang công khai của giải trên trang đã chọn.",
+        "followed": "Đã theo dõi giải đấu."
+      },
+      "state": {
+        "pending": "Có thay đổi cần xem",
+        "upToDate": "Đã cập nhật",
+        "revoked": "Bị trang ngắt",
+        "error": "Đọc thất bại",
+        "waiting": "Đang chờ"
+      },
+      "detail": {
+        "refresh": "Đọc lại",
+        "refreshed": "Đã đọc lại dữ liệu.",
+        "forget": "Ngừng theo dõi",
+        "forgetTitle": "Ngừng theo dõi giải này?",
+        "forgetDescription": "Từ nay các sự kiện của giải sẽ bị bỏ qua. Dữ liệu đã nhập vẫn giữ.",
+        "forgotten": "Đã ngừng theo dõi giải.",
+        "license": "Giấy phép dữ liệu: {license}",
+        "lastApplied": "Áp dụng lần cuối: {date}",
+        "never": "Chưa từng áp dụng",
+        "noData": "Chưa đọc được gì từ trang.",
+        "tournament": "Giải đấu",
+        "target": "Đích đến",
+        "targetHint": "Chọn nơi nhận dữ liệu. Lựa chọn được giữ sau lần áp dụng đầu tiên.",
+        "tournamentExisting": "Giải có sẵn",
+        "tournamentCreate": "Tạo giải đấu",
+        "chooseTournament": "Chọn giải đấu",
+        "teams": "Đội ({count})",
+        "sourceName": "Trên trang",
+        "action": "Thao tác",
+        "local": "Trên GC Stats",
+        "chooseMode": "Chọn",
+        "mode": {
+          "map": "Dùng mục có sẵn",
+          "create": "Tạo mới"
+        },
+        "chooseTeam": "Chọn đội",
+        "search": "Tìm kiếm",
+        "noResults": "Không có kết quả.",
+        "change": "Thay đổi",
+        "mapped": "Đã lưu",
+        "suggested": "Gợi ý",
+        "createUnmatched": "Tạo các mục chưa khớp",
+        "summary": "Áp dụng",
+        "counts": "Vòng: {stages}, trận: {matches}, đã xong: {completed}, ván: {games}",
+        "corrections": "Chỉnh sửa của ban tổ chức",
+        "removals": "Người chơi không còn được trang liệt kê",
+        "importBracket": "Nhập nhánh đấu, lịch và kết quả",
+        "importBracketHint": "Bỏ chọn để chỉ nhập đội và đội hình giải. Giải có nhánh đấu tạo tại đây không thể nhận nhánh đấu của trang.",
+        "removeMissing": "Xóa những người chơi này khỏi đội hình giải",
+        "removeMissingHint": "Chỉ đội hình của giải này thay đổi, lịch sử đội hình của đội không bao giờ đổi.",
+        "apply": "Áp dụng",
+        "confirmTitle": "Áp dụng dữ liệu này?",
+        "confirmDescription": "Dữ liệu của trang sẽ thay thế dữ liệu đã nhập trước đó, kể cả các sửa đổi thủ công trên trận đã nhập.",
+        "applied": "Đã áp dụng dữ liệu.",
+        "playersHint": "Không chọn người chơi ở đây. Khi lấy dữ liệu bản đồ, mỗi người được liên kết với hồ sơ có Riot PUUID của họ, hoặc được tạo theo tên trên trang, rồi thêm vào đội hình giải."
+      },
+      "correction": {
+        "score_error": "Sai tỷ số",
+        "ruling": "Quyết định của trọng tài",
+        "forfeit": "Bỏ cuộc",
+        "disqualification": "Truất quyền thi đấu",
+        "games_error": "Lỗi dữ liệu ván",
+        "reset": "Đã gỡ kết quả",
+        "other": "Khác"
+      },
+      "error": {
+        "notConfigured": "Tính năng chưa được cấu hình: hãy đặt khóa ký và phục vụ trang qua https.",
+        "invalidOrigin": "Nhập origin https, chẳng hạn https://example.org",
+        "duplicate": "Mục này đã được dùng.",
+        "unreachable": "Không thể kết nối trang hoặc phản hồi không hợp lệ.",
+        "notASite": "Địa chỉ này không mô tả một trang giải đấu.",
+        "notFound": "Không tìm thấy.",
+        "siteDisabled": "Trang này đang tắt.",
+        "platform_not_approved": "Trang chưa phê duyệt GC Stats.",
+        "link_revoked": "Trang đã ngắt liên kết này.",
+        "tournament_not_found": "Trang không có giải công khai ở địa chỉ này.",
+        "link_not_found": "Trang không còn nhận ra liên kết này.",
+        "invalid_signature": "Trang đã từ chối chữ ký.",
+        "rate_limited": "Gọi đến trang quá nhiều, hãy thử lại sau.",
+        "maintenance": "Trang đang bảo trì, hãy thử lại sau.",
+        "wrongGame": "Chỉ theo dõi được giải VALORANT.",
+        "failed": "Yêu cầu thất bại.",
+        "required": "Trường này là bắt buộc.",
+        "invalid": "Giá trị này không hợp lệ.",
+        "tooLong": "Giá trị này quá dài.",
+        "forbidden": "Bạn không có quyền tạo mục này.",
+        "revoked": "Liên kết này đã bị ngắt.",
+        "outdated": "Dữ liệu đã thay đổi kể từ khi tải trang. Hãy tải lại và kiểm tra.",
+        "tournamentHasBracket": "Giải này đã có nhánh đấu tạo trên GC Stats. Bỏ chọn nhập nhánh đấu hoặc chọn giải khác.",
+        "invalidBracket": "Nhánh đấu do trang gửi không nhất quán."
+      }
     }
   },
   "dashboard": {
@@ -6416,10 +6732,12 @@
       "allAuthors": "Tất cả tác giả",
       "authorAdminSpace": "Tác giả",
       "logs": "Nhật ký",
-      "veto": "Veto bản đồ",
       "webhooks": "Webhook",
       "discordSpace": "Bot Discord",
-      "discordServers": "Máy chủ của tôi"
+      "discordServers": "Máy chủ của tôi",
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Bot Twitch",
+      "twitchChannel": "Kênh của tôi"
     },
     "switcher": {
       "selectOrganization": "Chọn một tổ chức",
@@ -6427,7 +6745,8 @@
       "apiKeySpace": "Không gian khóa API",
       "adminAccess": "Quản trị viên",
       "authorAdminSpace": "Tác giả",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "picker": {
       "title": "Các tổ chức của bạn",
@@ -6441,7 +6760,8 @@
       "noResults": "Không tìm thấy tổ chức.",
       "adminBadge": "Quản trị viên",
       "authorAdminSpace": "Tác giả",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "authors": {
       "title": "Tác giả",
@@ -6531,7 +6851,13 @@
       "removeButton": "Thu hồi",
       "removeConfirm": "Thu hồi quyền truy cập bảng điều khiển của {name} vào tổ chức này?",
       "removeSuccess": "Đã thu hồi quyền truy cập.",
-      "saveSuccess": "Đã cập nhật vai trò."
+      "saveSuccess": "Đã cập nhật vai trò.",
+      "hint": "Các tài khoản có thể mở bảng điều khiển của tổ chức này và vai trò của họ.",
+      "searchPlaceholder": "Tìm tài khoản",
+      "editButton": "Sửa",
+      "editTitle": "Chỉnh sửa quyền truy cập của {name}",
+      "editDescription": "Thay đổi vai trò của tài khoản này trong bảng điều khiển.",
+      "addDescription": "Chọn một tài khoản và các vai trò trong bảng điều khiển của tổ chức này."
     },
     "members": {
       "title": "Thành viên",
@@ -6618,6 +6944,15 @@
       "discordIdHint": "ID người dùng Discord (chế độ Developer, nhấp chuột phải vào hồ sơ, Copy User ID) hoặc liên kết mời máy chủ."
     },
     "credits": {
+      "editButton": "Sửa",
+      "editTitle": "Sửa ghi công của {handle}",
+      "editDescription": "Thay đổi vai trò hoặc chức danh hiển thị.",
+      "columnTarget": "Ghi công cho",
+      "searchPlaceholder": "Tìm ghi công…",
+      "filterAllTournaments": "Tất cả giải đấu",
+      "filterAllPeople": "Tất cả mọi người",
+      "filterAllRoles": "Tất cả vai trò",
+      "noMatch": "Không có ghi công nào khớp với bộ lọc.",
       "title": "Ghi công sản xuất",
       "hint": "Ai đã bình luận, sản xuất hoặc tổ chức một giải đấu hay trận đấu cho tổ chức này. Hiển thị trên trang giải đấu hoặc trận đấu tương ứng.",
       "readOnlyHint": "Bạn không có quyền quản lý ghi công sản xuất của tổ chức này.",
@@ -6634,7 +6969,6 @@
       "titleOverrideLabel": "Chức danh hiển thị",
       "titleOverridePlaceholder": "ví dụ: Nhà phân tích khách mời",
       "addSubmit": "Thêm ({count})",
-      "addSubmitting": "Đang thêm…",
       "addSuccess": "{created, plural, =0 {Chưa thêm ghi công nào.} other {Đã thêm # ghi công.}}",
       "save": "Lưu",
       "saving": "Đang lưu…",
@@ -6745,30 +7079,17 @@
       "deleteError": "Không thể xóa kênh này.",
       "unlinkError": "Không thể hủy liên kết trận đấu này.",
       "linksTitle": "Trận đấu đã liên kết",
-      "linksHint": "Gắn một kênh vào trận đấu mà nó đã phát sóng, hiển thị trên trang trận đấu.",
       "channelLabel": "Kênh",
       "channelPlaceholder": "Chọn một kênh…",
       "tournamentLabel": "Giải đấu",
-      "tournamentPlaceholder": "Chọn…",
-      "tournamentSearchPlaceholder": "Tìm một giải đấu…",
-      "tournamentNoResults": "Không có kết quả.",
-      "clear": "Xóa",
       "matchLabel": "Trận đấu",
-      "matchPlaceholder": "Giải đấu này không có trận đấu nào.",
-      "matchSearchPlaceholder": "Lọc trận đấu…",
-      "matchSelectedCount": "{count, plural, =0 {Chưa chọn trận đấu nào} other {Đã chọn # trận đấu}}",
-      "matchSelectAll": "Chọn tất cả",
-      "matchClearSelection": "Xóa",
-      "matchLoading": "Đang tải…",
       "linkSubmit": "Liên kết",
       "linkManySuccess": "{linked, plural, =0 {Không có trận đấu mới nào được liên kết} other {Đã liên kết # trận đấu}}{alreadyLinked, plural, =0 {} other { ({alreadyLinked} đã được liên kết trước đó)}}.",
       "linkEmpty": "Chưa có trận đấu nào được liên kết.",
       "linkFilterEmpty": "Chưa có trận đấu sắp tới nào được liên kết.",
       "filterUpcoming": "Sắp diễn ra",
       "filterAll": "Tất cả",
-      "previous": "Trước",
       "next": "Sau",
-      "pageOf": "Trang {page} trên {total}",
       "unlinkButton": "Hủy liên kết",
       "unlinkConfirm": "Hủy liên kết kênh này khỏi trận đấu này?",
       "unlinkSuccess": "Đã hủy liên kết trận đấu.",
@@ -6784,15 +7105,30 @@
         "matchNotInTournament": "Trận đấu này không thuộc giải đấu đã chọn.",
         "alreadyLinked": "Kênh này đã được liên kết với trận đấu này.",
         "invalidType": "Loại không hợp lệ.",
-        "matchNotInTeams": "Trận đấu này không liên quan đến đội nào của tổ chức bạn."
+        "matchNotInTeams": "Trận đấu này không liên quan đến đội nào của tổ chức bạn.",
+        "matchesRequired": "Chọn ít nhất một trận đấu."
       },
-      "teamScopeHint": "Tổ chức của bạn quản lý {teams}: bạn chỉ có thể liên kết stream của mình với các trận đấu của đội này."
+      "teamScopeHint": "Tổ chức của bạn quản lý {teams}: bạn chỉ có thể liên kết stream của mình với các trận đấu của đội này.",
+      "editTitle": "Chỉnh sửa {name}",
+      "editButton": "Sửa",
+      "statusLabel": "Tư cách pháp lý",
+      "statusActive": "Đang hiệu lực",
+      "statusInactive": "Không hoạt động",
+      "channelSearchPlaceholder": "Tìm kênh…",
+      "linkSearchPlaceholder": "Tìm trận đấu đã liên kết…",
+      "linkSubmitCount": "Liên kết ({count})",
+      "matchesLabel": "Trận đấu",
+      "dateLabel": "Ngày"
     },
     "vods": {
       "title": "VOD",
       "subtitle": "Các bản phát lại video được liên kết với trận đấu của tổ chức này, hiển thị trên trang trận đấu.",
       "readOnlyHint": "Bạn không có quyền quản lý VOD của tổ chức này.",
       "empty": "Chưa có VOD.",
+      "editTitle": "Chỉnh sửa VOD",
+      "editButton": "Sửa",
+      "searchPlaceholder": "Tìm VOD…",
+      "dateLabel": "Ngày",
       "addTitle": "Thêm một VOD",
       "tournamentLabel": "Giải đấu",
       "tournamentPlaceholder": "Chọn…",
@@ -6851,7 +7187,6 @@
       "title": "Khóa API",
       "subtitle": "Các khóa API được cấp cho tổ chức này.",
       "readOnlyHint": "Bạn không có quyền quản lý các khóa API của tổ chức này.",
-      "heading": "Khóa API",
       "columnClientName": "Client",
       "columnKey": "Khóa",
       "columnRateLimit": "Giới hạn tốc độ",
@@ -6861,6 +7196,7 @@
       "statusActive": "Đang hoạt động",
       "statusInactive": "Không hoạt động",
       "empty": "Chưa có khóa API.",
+      "searchPlaceholder": "Tìm khóa",
       "overviewActiveKeys": "Khóa đang hoạt động",
       "overviewRequests": "Yêu cầu trong tháng này",
       "overviewAvgResponse": "Thời gian phản hồi trung bình",
@@ -6942,7 +7278,6 @@
       "roleDeleted": "Đã xóa vai trò.",
       "memberRoleLinksTitle": "Tự động cấp theo vai trò thành viên",
       "memberRoleLinksHint": "Tùy chọn: khi một người có tài khoản liên kết nhận một trong các vai trò đội hình này, tự động cấp cho họ vai trò bảng điều khiển tương ứng. Không ảnh hưởng đến những ai đã có quyền truy cập bảng điều khiển tại đây.",
-      "memberRoleLinkNone": "(Không liên kết)",
       "memberRoleLinkSaved": "Đã cập nhật liên kết.",
       "error": {
         "required": "Trường này là bắt buộc.",
@@ -6951,7 +7286,11 @@
         "roleNameTaken": "Đã có một vai trò mang tên này trong tổ chức này.",
         "notFound": "Không tìm thấy vai trò.",
         "roleInUse": "Vai trò này vẫn đang được gán cho ít nhất một tài khoản, hãy gỡ nó ở đó trước."
-      }
+      },
+      "permissionsTitle": "Quyền hạn",
+      "memberRoleLinksEmpty": "Chưa liên kết vai trò đội hình nào.",
+      "memberRoleLinkRemove": "Hủy liên kết vai trò đội hình này",
+      "memberRoleLinkAdd": "Thêm vai trò đội hình"
     },
     "news": {
       "title": "Tin tức",
@@ -7104,7 +7443,18 @@
           "linkCancel": "Hủy",
           "image": "Chèn hình ảnh",
           "imageDisabled": "Hãy lưu bản nháp trước để chèn hình ảnh",
-          "code": "Khối mã"
+          "code": "Khối mã",
+          "toolbar": "Định dạng",
+          "rule": "Đường phân cách",
+          "unlink": "Gỡ liên kết",
+          "undo": "Hoàn tác",
+          "redo": "Làm lại",
+          "textStyle": "Kiểu văn bản",
+          "paragraph": "Văn bản thường",
+          "h1": "Tiêu đề 1",
+          "h4": "Tiêu đề 4",
+          "textSize": "Cỡ chữ",
+          "defaultSize": "Mặc định"
         },
         "error": {
           "required": "Trường này là bắt buộc.",
@@ -7168,12 +7518,10 @@
       "title": "Nhật ký tổ chức",
       "subtitle": "Mọi thay đổi được thực hiện thay mặt tổ chức này.",
       "searchPlaceholder": "Mô tả...",
-      "searchSubmit": "Tìm kiếm",
       "subjectLabel": "Đối tượng",
       "subjectAny": "Mọi đối tượng",
       "eventLabel": "Sự kiện",
       "eventAny": "Mọi sự kiện",
-      "loading": "Đang tải",
       "event": {
         "created": "Đã tạo",
         "updated": "Đã cập nhật",
@@ -7201,15 +7549,7 @@
       "columnCreatedAt": "Ngày",
       "empty": "Chưa ghi nhận hoạt động nào.",
       "systemCauser": "Hệ thống",
-      "total": "{count, plural, other {# mục}}",
-      "previous": "Trang trước",
       "next": "Trang sau"
-    },
-    "veto": {
-      "title": "Veto bản đồ",
-      "subtitle": "Thiết lập veto trực tiếp cho các giải đấu mà tổ chức của bạn tổ chức.",
-      "readOnlyHint": "Bạn không có quyền quản lý veto bản đồ.",
-      "noTournaments": "Không có giải đấu nào của tổ chức bạn được bật veto bản đồ. Quản trị viên GC Stats sẽ bật nó cho bạn."
     },
     "webhooks": {
       "title": "Webhook",
@@ -7803,6 +8143,250 @@
           "sendFailed": "Không gửi thử được, hãy kiểm tra bot có quyền viết trong kênh này."
         }
       }
+    },
+    "targetPicker": {
+      "breadcrumb": "Giải đấu và trận đấu",
+      "levelTournaments": "Giải đấu",
+      "level": {
+        "tournament": "Giải đấu",
+        "match": "Trận"
+      },
+      "tournamentSearchPlaceholder": "Tìm một giải đấu…",
+      "matchSearchPlaceholder": "Tìm một trận đấu…",
+      "tournamentEmpty": "Không tìm thấy giải đấu.",
+      "matchEmpty": "Giải đấu này chưa có trận đấu nào.",
+      "loading": "Đang tải…",
+      "selectAll": "Chọn tất cả",
+      "deselectAll": "Bỏ chọn tất cả",
+      "clearSelection": "Xóa tất cả",
+      "selectedInside": "{count} bên trong",
+      "openLevel": "Mở {name}",
+      "openMatches": "Trận đấu",
+      "goBack": "Quay lại",
+      "summaryTitle": "Đã chọn ({count})",
+      "summaryEmpty": "Chưa chọn gì.",
+      "removeTarget": "Gỡ {name}"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "Ai được đặt câu hỏi thay mặt tổ chức, và bao nhiêu câu.",
+      "quotaUsed": "Câu hỏi được bao gồm đã dùng trong tháng",
+      "keyUsed": "Câu hỏi dùng khóa của bạn trong tháng",
+      "linkedKeys": "Khóa đã liên kết",
+      "keysTitle": "Khóa của tổ chức",
+      "keysHint": "Thành viên được phép có thể chọn chúng cho câu hỏi của mình. Mỗi khóa được mã hóa và không bao giờ hiển thị lại.",
+      "usageTitle": "Mức dùng trong tháng",
+      "usageEmpty": "Chưa có câu hỏi nào trong tháng.",
+      "usageRow": "{platform} được bao gồm, {orgKey} dùng khóa của bạn",
+      "rulesTitle": "Quyền truy cập và hạn mức",
+      "rulesHint": "Quy tắc mặc định áp dụng cho mọi thành viên. Quy tắc theo vai trò thay thế nó, và quy tắc cho một thành viên thay thế cả hai. Khi có nhiều vai trò, quy tắc rộng nhất được áp dụng. Chủ sở hữu luôn có quyền.",
+      "rulesEmpty": "Chưa có quy tắc, chỉ chủ sở hữu có quyền.",
+      "addTitle": "Thêm quy tắc",
+      "editTitle": "Sửa quy tắc của {name}",
+      "save": "Lưu",
+      "saved": "Đã lưu quy tắc.",
+      "cancel": "Hủy",
+      "edit": "Sửa",
+      "remove": "Xóa",
+      "removed": "Đã xóa quy tắc.",
+      "removeTitle": "Xóa quy tắc này?",
+      "removeText": "{name} sẽ mất quyền mà quy tắc này cho phép.",
+      "columnTarget": "Ai",
+      "targetType": "Áp dụng cho",
+      "targetDefault": "Mặc định (mọi thành viên)",
+      "targetRole": "Vai trò",
+      "targetUser": "Thành viên",
+      "userPlaceholder": "Chọn thành viên",
+      "userSearch": "Tìm thành viên",
+      "userNoResults": "Không tìm thấy thành viên",
+      "limits": "Giới hạn",
+      "limitsHint": "Phải tuân thủ mọi giới hạn. Không có giới hạn thì chỉ áp dụng hạn mức của tổ chức. Phần trăm là một phần số câu hỏi hàng tháng được bao gồm.",
+      "unlimited": "Không giới hạn",
+      "value": "Giá trị",
+      "unit": "Đơn vị",
+      "period": "Chu kỳ",
+      "addLimit": "Thêm giới hạn",
+      "removeLimit": "Xóa giới hạn này",
+      "units": {
+        "requests": "Câu hỏi",
+        "percent": "% hạn mức"
+      },
+      "periods": {
+        "day": "Mỗi ngày",
+        "week": "Mỗi tuần",
+        "month": "Mỗi tháng",
+        "year": "Mỗi năm"
+      },
+      "summary": {
+        "requests": "{value} câu hỏi, {period}",
+        "percent": "{value}% hạn mức, {period}"
+      },
+      "errors": {
+        "required": "Hãy chọn vai trò hoặc thành viên.",
+        "notMember": "Tài khoản này không có quyền vào tổ chức.",
+        "role": "Vai trò này không có trong tổ chức.",
+        "duplicate": "Đã có quy tắc cho lựa chọn này.",
+        "notFound": "Quy tắc này không còn tồn tại.",
+        "notEnabled": "Data Explorer chưa mở cho tổ chức của bạn.",
+        "failed": "Không thể lưu quy tắc."
+      },
+      "limitErrors": {
+        "invalid": "Giới hạn này không hợp lệ.",
+        "value": "Nhập số nguyên từ 1 trở lên.",
+        "percent": "Phần trăm không được vượt quá 100.",
+        "percentPeriod": "Phần trăm chỉ áp dụng theo tháng.",
+        "duplicate": "Giới hạn này đã được đặt cho chu kỳ này.",
+        "tooMany": "Quá nhiều giới hạn."
+      },
+      "blocks": {
+        "label": "Cấm một thành viên dùng khóa này",
+        "forbid": "Cấm",
+        "empty": "Mọi thành viên được phép đều dùng được.",
+        "allow": "Cho phép lại {name}",
+        "forbidden": "Đã cấm thành viên dùng khóa này.",
+        "allowed": "Đã cho phép lại thành viên.",
+        "errors": {
+          "required": "Hãy chọn thành viên.",
+          "notMember": "Tài khoản này không có quyền truy cập tổ chức.",
+          "duplicate": "Thành viên này đã bị cấm dùng khóa này.",
+          "notFound": "Khóa hoặc lệnh cấm này không còn tồn tại.",
+          "notEnabled": "Data Explorer chưa mở cho tổ chức của bạn.",
+          "failed": "Không thể lưu thay đổi."
+        }
+      }
+    },
+    "twitch": {
+      "title": "Bot Twitch",
+      "subtitle": "Thiết lập các lệnh của bot GC Stats trong khung chat của bạn.",
+      "save": "Lưu",
+      "saved": "Đã lưu.",
+      "cancel": "Hủy",
+      "edit": "Sửa",
+      "delete": "Xóa",
+      "add": {
+        "title": "Thêm bot vào kênh của bạn",
+        "body": "Twitch sẽ yêu cầu bạn cho phép bot GC Stats đọc và viết trong khung chat của bạn.",
+        "button": "Thêm bằng Twitch"
+      },
+      "outcome": {
+        "added": "Bot đã tham gia khung chat của bạn.",
+        "botAuthorized": "Tài khoản bot đã được cấp quyền.",
+        "denied": "Yêu cầu cấp quyền bị từ chối, bot chưa được thêm.",
+        "failed": "Kết nối với Twitch thất bại. Hãy thử lại.",
+        "wrongAccount": "Đăng nhập Twitch bằng đúng tài khoản được yêu cầu rồi thử lại.",
+        "subscribeFailed": "Kênh của bạn đã được lưu nhưng bot không thể tham gia chat. Hãy kết nối lại sau giây lát.",
+        "unavailable": "Bot Twitch hiện chưa khả dụng."
+      },
+      "status": {
+        "active": "Đang hoạt động",
+        "paused": "Đã tạm dừng",
+        "notListening": "Chưa kết nối với chat",
+        "revoked": "Quyền truy cập đã bị thu hồi trên Twitch",
+        "modHint": "Mẹo: đặt bot làm người kiểm duyệt của kênh để bot không bị chậm do giới hạn chat.",
+        "reconnect": "Kết nối lại",
+        "remove": "Gỡ bot",
+        "removeTitle": "Gỡ bot?",
+        "removeDescription": "Bot sẽ rời khung chat của bạn. Cài đặt và lệnh tùy chỉnh của bạn sẽ bị xóa.",
+        "removed": "Đã gỡ bot.",
+        "pending": "Đang chờ Twitch xác nhận"
+      },
+      "settings": {
+        "title": "Cài đặt",
+        "enabled": "Bot trả lời trong chat",
+        "game": "Trò chơi",
+        "team": "Đội",
+        "teamHint": "Để trống để dùng đội sở hữu kênh Twitch của bạn, hoặc đội của tuyển thủ liên kết với tài khoản của bạn.",
+        "teamPlaceholder": "Tự động phát hiện",
+        "teamSearch": "Tìm đội",
+        "teamNoResults": "Không tìm thấy đội nào.",
+        "prefix": "Tiền tố",
+        "prefixHint": "Tối đa 3 ký tự trước tên lệnh, không có khoảng trắng. Không được bắt đầu bằng / hoặc dấu chấm.",
+        "cooldown": "Thời gian chờ (giây)",
+        "cooldownHint": "Thời gian tối thiểu giữa hai lần trả lời cùng một lệnh, từ 0 đến 300.",
+        "language": "Ngôn ngữ của bot",
+        "timezone": "Múi giờ",
+        "teamClear": "Bỏ chọn đội",
+        "detected": "Đội được phát hiện: {team}",
+        "notDetected": "Không tìm thấy đội nào từ các tài khoản của bạn. Hãy chọn một đội trong danh sách.",
+        "teamUnavailable": "Đội không khả dụng"
+      },
+      "command": {
+        "title": "Lệnh",
+        "dialogDescription": "Để trống để giữ nội dung mặc định.",
+        "team": {
+          "title": "Đội hình của đội"
+        },
+        "match": {
+          "title": "Trận đang diễn ra và sắp tới"
+        },
+        "results": {
+          "title": "Kết quả mới nhất"
+        },
+        "enabled": "Bật lệnh",
+        "disabled": "Đã tắt",
+        "name": "Tên lệnh",
+        "count": "Số trận đấu",
+        "includeStaff": "Bao gồm ban huấn luyện",
+        "preview": "Xem trước",
+        "text": {
+          "message": "Tin nhắn",
+          "item": "Mỗi mục",
+          "liveItem": "Trận đang diễn ra",
+          "empty": "Khi không có gì để hiển thị"
+        }
+      },
+      "custom": {
+        "title": "Lệnh tùy chỉnh",
+        "add": "Thêm lệnh",
+        "addTitle": "Lệnh mới",
+        "editTitle": "Sửa lệnh",
+        "response": "Câu trả lời",
+        "empty": "Chưa có lệnh tùy chỉnh nào.",
+        "deleteTitle": "Xóa lệnh này?",
+        "deleteDescription": "Bot sẽ ngừng trả lời lệnh này.",
+        "deleted": "Đã xóa lệnh."
+      },
+      "error": {
+        "validation": "Kiểm tra các trường được đánh dấu.",
+        "notFound": "Mục này không còn tồn tại. Hãy tải lại trang.",
+        "rateLimited": "Quá nhiều yêu cầu. Vui lòng đợi một lát.",
+        "limit": "Mỗi kênh chỉ được tối đa {max} lệnh tùy chỉnh.",
+        "unavailable": "Không thể gỡ bot khỏi Twitch. Hãy thử lại sau giây lát.",
+        "network": "Yêu cầu thất bại. Hãy thử lại."
+      },
+      "fieldError": {
+        "required": "Trường này là bắt buộc.",
+        "tooLong": "Nội dung này quá dài.",
+        "invalid": "Giá trị không hợp lệ.",
+        "taken": "Một lệnh khác đã dùng tên này.",
+        "range": "Giá trị nằm ngoài phạm vi.",
+        "unknownVariable": "Biến không xác định: {variable}"
+      },
+      "variables": {
+        "insert": "Chèn một biến",
+        "hint": "Nhấp vào một biến để chèn nó vào văn bản, tại vị trí con trỏ.",
+        "general": "Chung",
+        "nextmatch": "Các trận tiếp theo",
+        "lastmatch": "Các trận gần nhất",
+        "name": {
+          "user": "Người xem",
+          "channel": "Kênh",
+          "team": "Đội",
+          "list": "Danh sách mục",
+          "player": "Tuyển thủ",
+          "role": "Vai trò",
+          "opponent": "Đối thủ",
+          "opponenttag": "Tag đối thủ",
+          "date": "Ngày",
+          "event": "Sự kiện",
+          "stage": "Giai đoạn",
+          "format": "Thể thức",
+          "score": "Tỷ số",
+          "result": "Kết quả",
+          "shortresult": "Kết quả rút gọn"
+        },
+        "tooLong": "Văn bản quá dài nên không thể chèn biến này."
+      }
     }
   },
   "globalSearch": {
@@ -7848,13 +8432,32 @@
     "filterAllCategories": "Tất cả danh mục",
     "filterAllYears": "Tất cả các năm",
     "sortLabel": "Sắp xếp theo",
-    "sortDate": "Ngày",
     "sortName": "Tên",
     "live": "Trực tiếp",
     "noResults": "Không có giải đấu nào khớp với các bộ lọc này.",
     "previous": "Trước",
     "next": "Sau",
-    "pageOf": "Trang {page} trên {total}"
+    "pageOf": "Trang {page} trên {total}",
+    "filterStatusLabel": "Trạng thái",
+    "filterAllStatuses": "Tất cả trạng thái",
+    "statusLive": "Trực tiếp",
+    "statusUpcoming": "Sắp diễn ra",
+    "statusFinished": "Đã kết thúc",
+    "filterCategorySearch": "Tìm danh mục",
+    "filterCategoryNoResult": "Không tìm thấy danh mục",
+    "sortOption": {
+      "newest": "Mới nhất trước",
+      "oldest": "Cũ nhất trước",
+      "nameAsc": "Tên từ A đến Z",
+      "nameDesc": "Tên từ Z đến A"
+    },
+    "resetFilters": "Đặt lại bộ lọc",
+    "removeFilter": "Xóa bộ lọc {name}",
+    "sectionLive": "Đang diễn ra",
+    "sectionUpcoming": "Sắp diễn ra",
+    "sectionFinished": "Đã kết thúc",
+    "seeAllUpcoming": "Xem tất cả sắp diễn ra",
+    "teamsCount": "{count, plural, other {# đội}}"
   },
   "newsPage": {
     "title": "Tin tức",
@@ -7894,13 +8497,21 @@
     "filterDateFrom": "Ngày bắt đầu",
     "filterDateTo": "Ngày kết thúc",
     "sortLabel": "Sắp xếp theo",
-    "sortDate": "Ngày",
-    "sortTournament": "Giải đấu",
     "noResults": "Không có trận đấu nào khớp với các bộ lọc này.",
     "fallbackNotice": "Không có trận đấu nào khớp với các bộ lọc này, hiển thị các trận đấu gần đây nhất thay thế.",
     "previous": "Trước",
     "next": "Sau",
-    "pageOf": "Trang {page} trên {total}"
+    "pageOf": "Trang {page} trên {total}",
+    "filterCategorySearch": "Tìm danh mục",
+    "filterCategoryNoResult": "Không tìm thấy danh mục",
+    "resetFilters": "Đặt lại bộ lọc",
+    "removeFilter": "Xóa bộ lọc {name}",
+    "sortOption": {
+      "newest": "Mới nhất trước",
+      "oldest": "Cũ nhất trước",
+      "tournamentAsc": "Giải đấu từ A đến Z",
+      "tournamentDesc": "Giải đấu từ Z đến A"
+    }
   },
   "helpAddTournament": {
     "title": "Thêm một giải đấu",
@@ -7973,7 +8584,8 @@
         "2": "They/them"
       },
       "reason": "Tại sao bạn đề xuất thay đổi này?",
-      "liquipediaSourced": "Lấy từ Liquipedia"
+      "liquipediaSourced": "Lấy từ Liquipedia",
+      "birthDate": "Ngày sinh"
     },
     "addTag": "Thêm",
     "countryPlaceholder": "Tìm một quốc gia…",
@@ -8137,12 +8749,30 @@
       "userLinkOtherPerson": "Tài khoản của bạn đã được liên kết với một tuyển thủ khác. Nếu hai hồ sơ là cùng một người, hãy nhờ ban quản trị gộp chúng lại.",
       "sourceTooLong": "Liên kết này quá dài (tối đa 500 ký tự).",
       "invalidSource": "Tùy chọn này không khả dụng ở đây.",
-      "leftSourceRequiresLeft": "Nguồn rời đi yêu cầu thành viên phải được đánh dấu là đã rời."
+      "leftSourceRequiresLeft": "Nguồn rời đi yêu cầu thành viên phải được đánh dấu là đã rời.",
+      "birthDateFuture": "Ngày sinh không được ở tương lai.",
+      "birthDateTooOld": "Ngày sinh không được trước năm 1900.",
+      "invalidDate": "Ngày không hợp lệ."
     },
     "discordIdHint": "ID người dùng Discord (chế độ Developer, nhấp chuột phải vào hồ sơ, Copy User ID) hoặc liên kết mời máy chủ.",
     "useLinkedDiscord": "Dùng tài khoản Discord đã liên kết của tôi"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "Tuyển thủ",
+      "coaching": "Ban huấn luyện",
+      "management": "Quản lý"
+    },
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "Dự bị",
+      "stand_in": "Stand in",
+      "coach": "HLV",
+      "assistant coach": "Trợ lý HLV",
+      "performance coach": "HLV hiệu suất",
+      "analyst": "Phân tích",
+      "manager": "Quản lý"
+    },
     "tabOverview": "Tổng quan",
     "statusLive": "Trực tiếp",
     "noStages": "Giải đấu này chưa có giai đoạn nào được thiết lập.",
@@ -8595,7 +9225,13 @@
     "copyError": "Không thể sao chép hình ảnh. Hãy tải xuống thay thế.",
     "exporting": "Đang tạo",
     "exportError": "Không thể tạo hình ảnh. Hãy thử lại.",
-    "descriptionGames": "Ảnh PNG rộng {width} px, sẵn sàng để chia sẻ. Chọn tất cả các ván hoặc chỉ một ván."
+    "descriptionGames": "Ảnh PNG rộng {width} px, sẵn sàng để chia sẻ. Chọn tất cả các ván hoặc chỉ một ván.",
+    "design": "Thiết kế",
+    "designClassic": "Cổ điển",
+    "designBigPicture": "Big picture",
+    "win": "Thắng",
+    "loss": "Thua",
+    "firstKills": "Hạ gục đầu tiên"
   },
   "share": {
     "button": "Chia sẻ",
@@ -8609,6 +9245,7 @@
     "calendarCopied": "Đã sao chép liên kết"
   },
   "calendar": {
+    "allGames": "Tất cả trò chơi",
     "monthView": "Tháng",
     "weekView": "Tuần",
     "previousMonth": "Tháng trước",
@@ -8655,69 +9292,6 @@
     "points": "Giành quyền qua điểm {label}",
     "pointsUnknown": "Giành quyền qua điểm",
     "iconLabel": "Nguồn giành quyền"
-  },
-  "veto": {
-    "title": "Veto bản đồ",
-    "invalidLinkTitle": "Liên kết veto không hợp lệ",
-    "invalidLinkHint": "Liên kết này không hợp lệ hoặc veto chưa được bật cho giải đấu này. Hãy yêu cầu đơn vị tổ chức cung cấp liên kết mới.",
-    "noMatch": "Hiện chưa có trận đấu nào để veto. Trang này tự cập nhật khi trận đấu tiếp theo của bạn sẵn sàng.",
-    "you": "Bạn",
-    "opponent": "Đối thủ",
-    "ready": "Sẵn sàng",
-    "bestOf": "BO{count}",
-    "poolError": "Map pool của trận đấu này chưa đầy đủ. Hãy yêu cầu đơn vị tổ chức thiết lập.",
-    "waitingTitle": "Sẵn sàng veto?",
-    "waitingHint": "Veto bắt đầu khi cả hai đội đã sẵn sàng.",
-    "readyButton": "Chúng tôi đã sẵn sàng",
-    "cancelReady": "Chưa sẵn sàng",
-    "chooseFirstTitle": "Ai bắt đầu veto?",
-    "chooseFirstHint": "Bạn chọn đội nào ban trước.",
-    "weStart": "Chúng tôi bắt đầu",
-    "opponentStarts": "{team} bắt đầu",
-    "waitingChoice": "{team} đang chọn ai bắt đầu veto.",
-    "yourTurn": {
-      "ban": "Đến lượt bạn: ban một bản đồ",
-      "pick": "Đến lượt bạn: pick một bản đồ",
-      "side": "Đến lượt bạn: chọn phe của bạn"
-    },
-    "stepWaiting": {
-      "ban": "Họ đang chọn một bản đồ để ban.",
-      "pick": "Họ đang chọn một bản đồ để pick.",
-      "side": "Họ đang chọn một phe."
-    },
-    "theirTurn": "{team} đang chơi",
-    "attack": "Tấn công",
-    "defense": "Phòng thủ",
-    "toBeDecided": "Sẽ được quyết định",
-    "stepLabel": {
-      "ban": "Ban",
-      "pick": "Pick",
-      "side": "Phe",
-      "decider": "Decider"
-    },
-    "vetoDone": "Veto đã kết thúc. Chúc bạn may mắn trong trận đấu!",
-    "gameFinishedHint": "Khi trận đấu của bạn kết thúc, hãy nhấn nút này để thông báo cho đội ngũ GC Stats. Việc này không thông báo cho đơn vị tổ chức giải đấu.",
-    "gameFinishedButton": "Trận đấu đã kết thúc",
-    "staffNotified": "Đội ngũ GC Stats đã được thông báo (không phải đơn vị tổ chức giải đấu).",
-    "previousMatch": "Trận trước",
-    "nextMatch": "Trận sau",
-    "error": {
-      "unknown": "Đã xảy ra lỗi, hãy thử lại.",
-      "network": "Sự cố kết nối, hãy thử lại.",
-      "notFound": "Trận đấu này không khả dụng.",
-      "notAllowed": "Bạn không thuộc trận đấu này.",
-      "wrongPhase": "Thao tác này hiện không khả dụng.",
-      "notYourTurn": "Chưa đến lượt bạn.",
-      "wrongStep": "Đây không phải thao tác được mong đợi.",
-      "mapUnavailable": "Bản đồ này không khả dụng.",
-      "invalidSide": "Phe không hợp lệ.",
-      "noStep": "Veto đã kết thúc.",
-      "poolInvalid": "Map pool của trận đấu này chưa đầy đủ.",
-      "alreadyNotified": "Đội ngũ đã được thông báo.",
-      "matchCompleted": "Trận đấu này đã kết thúc.",
-      "rateLimited": "Quá nhiều yêu cầu, hãy chậm lại.",
-      "invalidRequest": "Yêu cầu không hợp lệ."
-    }
   },
   "liquipediaHub": {
     "title": "Liquipedia",
@@ -8819,6 +9393,30 @@
       "map_players": {
         "name": "Bảng điểm",
         "description": "Mỗi dòng tuyển thủ của mỗi bản đồ đã kết thúc: đặc vụ, hạ gục, tử vong, hỗ trợ, ACS, ADR, KAST, first kill, clutch và multikill."
+      },
+      "games": {
+        "name": "Ván đấu",
+        "description": "Mọi ván của từng loạt trận: phe, hạ gục, mục tiêu, vàng, thời lượng và đội thắng."
+      },
+      "game_players": {
+        "name": "Bảng điểm",
+        "description": "Mọi dòng người chơi của từng ván đã kết thúc: tướng, vai trò, hạ gục, tử vong, hỗ trợ, CS, vàng, sát thương và tầm nhìn."
+      },
+      "roster_entries": {
+        "name": "Đội hình",
+        "description": "Mọi mục đội hình: người chơi, đội, vai trò, ngày bắt đầu và kết thúc."
+      },
+      "organizations": {
+        "name": "Tổ chức",
+        "description": "Mọi tổ chức cùng hoạt động, quốc gia, giải đấu đã tổ chức, tiểu sử và mạng xã hội."
+      },
+      "point_types": {
+        "name": "Loại điểm",
+        "description": "Mọi loại điểm xếp hạng cùng thời gian áp dụng và số giải đấu."
+      },
+      "points": {
+        "name": "Điểm",
+        "description": "Mọi dòng của bảng xếp hạng điểm: thứ hạng, trận thắng và điều chỉnh thủ công của từng đội."
       }
     },
     "usage": {
@@ -8878,7 +9476,13 @@
       "players": "Biệt danh, tên, đội...",
       "matches": "Giải đấu, vòng, đội...",
       "maps": "Giải đấu, bản đồ, đội...",
-      "map_players": "Tuyển thủ, đội, đặc vụ, bản đồ..."
+      "map_players": "Tuyển thủ, đội, đặc vụ, bản đồ...",
+      "games": "Giải đấu, đội...",
+      "game_players": "Người chơi, đội, tướng...",
+      "roster_entries": "Người chơi, đội, vai trò...",
+      "organizations": "Tên, hoạt động...",
+      "point_types": "Tên...",
+      "points": "Loại điểm, đội, giải đấu..."
     },
     "clearSearch": "Xóa tìm kiếm",
     "filters": {
@@ -8993,7 +9597,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "Ván số",
+      "duration_seconds": "Thời lượng (giây)",
+      "blue_team_id": "ID đội xanh",
+      "blue_team_name": "Đội xanh",
+      "blue_kills": "Hạ gục xanh",
+      "blue_towers": "Trụ xanh",
+      "blue_dragons": "Rồng xanh",
+      "blue_barons": "Baron xanh",
+      "blue_gold": "Vàng xanh",
+      "red_team_id": "ID đội đỏ",
+      "red_team_name": "Đội đỏ",
+      "red_kills": "Hạ gục đỏ",
+      "red_towers": "Trụ đỏ",
+      "red_dragons": "Rồng đỏ",
+      "red_barons": "Baron đỏ",
+      "red_gold": "Vàng đỏ",
+      "game_id": "ID ván",
+      "champion": "Tướng",
+      "role": "Vai trò",
+      "cs": "CS",
+      "gold": "Vàng",
+      "damage": "Sát thương",
+      "vision": "Tầm nhìn",
+      "gold_diff_15": "Chênh lệch vàng phút 15",
+      "xp_diff_15": "Chênh lệch XP phút 15",
+      "cs_diff_15": "Chênh lệch CS phút 15",
+      "lanes": "Đường",
+      "has_left": "Đã rời",
+      "inactive_since": "Không hoạt động từ",
+      "tags": "Hoạt động",
+      "tournaments_count": "Giải đấu",
+      "point_type_id": "ID loại điểm",
+      "point_type_name": "Loại điểm",
+      "kind": "Dạng",
+      "placement": "Thứ hạng",
+      "wins": "Trận thắng",
+      "reason": "Lý do",
+      "awarded_at": "Trao ngày",
+      "points": "Điểm"
     }
   },
   "leaguepediaSource": {
@@ -9031,5 +9674,603 @@
     "title": "Tài nguyên",
     "subtitle": "Các liên kết hữu ích của cộng đồng Game Changers {game}: máy chủ Discord, luật thi đấu và hơn thế nữa.",
     "empty": "Chưa có tài nguyên nào."
+  },
+  "placement": {
+    "first": "Hạng nhất",
+    "second": "Hạng nhì",
+    "third": "Hạng ba",
+    "single": "Hạng {rank}",
+    "range": "Hạng {from}-{to}"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "Trình tạo truy vấn",
+    "builderSubtitle": "Tự tạo bảng và biểu đồ của bạn từ dữ liệu trận đấu Game Changers.",
+    "access": {
+      "login": "Đăng nhập",
+      "signedOut": {
+        "title": "Đăng nhập để tiếp tục",
+        "text": "Phần này của Data Explorer yêu cầu tài khoản."
+      },
+      "notEnabled": {
+        "title": "Chỉ dành cho người được mời",
+        "text": "Data Explorer mở cho các tài khoản và tổ chức được mời cùng các đối tác API."
+      },
+      "sanctioned": {
+        "title": "Quyền truy cập bị đình chỉ",
+        "text": "Tài khoản của bạn đang chịu một hình phạt còn hiệu lực nên không thể chạy truy vấn."
+      },
+      "closed": {
+        "title": "Đã đóng",
+        "text": "Data Explorer hiện đang đóng."
+      }
+    },
+    "views": {
+      "player_stats": "Thống kê tuyển thủ",
+      "map_results": "Kết quả bản đồ",
+      "match_results": "Kết quả trận đấu",
+      "team_rounds": "Vòng đấu của đội",
+      "player_rounds": "Vòng đấu của người chơi",
+      "kills": "Pha hạ gục",
+      "damage": "Sát thương",
+      "vetos": "Cấm chọn bản đồ",
+      "rosters": "Đội hình",
+      "points": "Điểm xếp hạng"
+    },
+    "form": {
+      "view": "Dữ liệu",
+      "measures": "Chỉ số",
+      "dimensions": "Nhóm theo",
+      "granularity": "Độ chi tiết của ngày",
+      "filters": "Bộ lọc",
+      "scopeHelp": "Lọc theo một tuyển thủ, một đội hoặc một giải đấu (bằng), hoặc theo khoảng thời gian tối đa một năm.",
+      "addFilter": "Thêm bộ lọc",
+      "removeFilter": "Xóa bộ lọc này",
+      "value": "Giá trị",
+      "chooseValue": "Chọn một giá trị",
+      "from": "Từ",
+      "to": "Đến",
+      "sortBy": "Sắp xếp theo",
+      "sortDefault": "Chỉ số đầu tiên",
+      "descending": "Giảm dần",
+      "ascending": "Tăng dần",
+      "limit": "Giới hạn số hàng",
+      "run": "Chạy truy vấn",
+      "running": "Đang chạy...",
+      "searchField": "Tìm trường",
+      "addSort": "Thêm sắp xếp",
+      "removeSort": "Xóa sắp xếp này"
+    },
+    "pickers": {
+      "player": "Chọn tuyển thủ",
+      "team": "Chọn đội",
+      "tournament": "Chọn giải đấu",
+      "search": "Tìm kiếm...",
+      "noResults": "Không có kết quả"
+    },
+    "operators": {
+      "equals": "bằng",
+      "notEquals": "khác",
+      "contains": "chứa",
+      "notContains": "không chứa",
+      "gt": "lớn hơn",
+      "gte": "ít nhất",
+      "lt": "nhỏ hơn",
+      "lte": "nhiều nhất",
+      "set": "có giá trị",
+      "notSet": "để trống",
+      "inDateRange": "trong khoảng"
+    },
+    "granularity": {
+      "day": "Ngày",
+      "week": "Tuần",
+      "month": "Tháng",
+      "year": "Năm"
+    },
+    "boolean": {
+      "true": "Có",
+      "false": "Không"
+    },
+    "results": {
+      "loading": "Đang chạy truy vấn của bạn...",
+      "empty": "Không có dữ liệu nào khớp với truy vấn này.",
+      "rowCount": "{count, plural, other {# hàng}}",
+      "truncated": "{count} hàng đầu tiên. Hãy tăng giới hạn số hàng hoặc thêm bộ lọc để xem phần còn lại.",
+      "chartTitle": "{measure} ({count} hàng đầu tiên)"
+    },
+    "errors": {
+      "keyExhausted": "Khóa của bạn đã hết tín dụng hoặc đã đạt ngân sách tối đa. Hãy nạp thêm ở nhà cung cấp hoặc chọn khóa khác.",
+      "orgKeyExhausted": "Khóa của tổ chức đã hết tín dụng hoặc đã đạt ngân sách tối đa. Hãy báo cho chủ sở hữu hoặc chọn khóa khác.",
+      "platformBudget": "Không dùng được câu hỏi đi kèm: đã đạt ngân sách tháng của GC Stats. Hãy chọn một khóa của bạn.",
+      "signedOut": "Phiên của bạn đã kết thúc. Hãy đăng nhập lại.",
+      "notEnabled": "Data Explorer không được mở cho tài khoản của bạn.",
+      "sanctioned": "Tài khoản của bạn đang chịu một hình phạt còn hiệu lực nên không thể chạy truy vấn.",
+      "rateLimited": "Quá nhiều truy vấn. Vui lòng đợi vài phút rồi thử lại.",
+      "unavailable": "Data Explorer tạm thời không khả dụng.",
+      "failed": "Không thể chạy truy vấn này.",
+      "reference": "Mã tham chiếu: {id}",
+      "fields": {
+        "required": "Chọn ít nhất một chỉ số hoặc một cách nhóm.",
+        "invalid": "Giá trị này không hợp lệ.",
+        "unknownMember": "Trường này không có cho dữ liệu này.",
+        "tooMany": "Đã chọn quá nhiều giá trị.",
+        "operator": "Điều kiện này không áp dụng cho trường này.",
+        "valueRequired": "Hãy nhập một giá trị.",
+        "valueTooLong": "Giá trị này quá dài.",
+        "number": "Hãy nhập một số.",
+        "date": "Hãy nhập ngày hợp lệ.",
+        "dateOrder": "Ngày bắt đầu phải trước ngày kết thúc.",
+        "limit": "Hãy nhập số nguyên từ 1 đến {max}.",
+        "scope": "Thu hẹp truy vấn: lọc theo một tuyển thủ, một đội hoặc một giải đấu (bằng), hoặc theo khoảng thời gian tối đa một năm.",
+        "duplicate": "Mỗi trường chỉ được sắp xếp một lần."
+      },
+      "quota": "Bạn đã hết câu hỏi có sẵn trong tháng này. Hãy chọn một khóa của bạn hoặc liên kết khóa.",
+      "busy": "Dịch vụ AI đang bận. Hãy thử lại sau một phút.",
+      "keyRejected": "Nhà cung cấp đã từ chối khóa của bạn.",
+      "model": "Không thể xử lý câu hỏi. Hãy thử lại.",
+      "unanswerable": "Không thể trả lời câu hỏi này bằng dữ liệu hiện có. Hãy thử diễn đạt lại hoặc dùng trình tạo truy vấn.",
+      "unknownName": "Không có gì khớp với “{name}”. Hãy kiểm tra chính tả.",
+      "question": {
+        "required": "Hãy nhập câu hỏi.",
+        "tooLong": "Dùng tối đa {max} ký tự."
+      },
+      "orgKeyRejected": "Nhà cung cấp của tổ chức đã từ chối khóa. Hãy nhờ chủ sở hữu kiểm tra.",
+      "orgQuota": "Tổ chức này không còn câu hỏi cho bạn theo cách này. Hãy chọn khóa hoặc tài khoản khác.",
+      "payer": "Bạn không còn dùng được tài khoản này. Hãy tải lại trang.",
+      "keyUnavailable": "Bạn không còn dùng được khóa này. Hãy chọn khóa khác.",
+      "closed": "Data Explorer hiện đang đóng.",
+      "concurrent": "Bạn đang có một truy vấn chạy. Hãy chờ truy vấn đó hoàn tất.",
+      "durationLimited": "Các truy vấn của bạn đã dùng hết thời gian thực thi trong giờ này. Hãy thử lại sau hoặc thu hẹp truy vấn.",
+      "overloaded": "Có quá nhiều truy vấn đang chờ trong khi trang web quá tải. Hãy thử lại sau một phút."
+    },
+    "members": {
+      "tournament_id": "Giải đấu",
+      "team_id": "Đội",
+      "player_id": "Tuyển thủ",
+      "opponent_id": "Đối thủ",
+      "tournament_name": "Tên giải đấu",
+      "tournament_region": "Khu vực",
+      "tournament_category": "Danh mục",
+      "stage_name": "Giai đoạn",
+      "played_at": "Ngày",
+      "patch": "Phiên bản",
+      "map_name": "Bản đồ",
+      "player_handle": "Tên tuyển thủ",
+      "player_country_code": "Quốc gia",
+      "team_name": "Tên đội",
+      "opponent_name": "Tên đối thủ",
+      "agent_name": "Tướng",
+      "is_forfeit": "Xử thua",
+      "best_of": "Best of",
+      "maps_played": "Số bản đồ đã chơi",
+      "maps_won": "Số bản đồ thắng",
+      "map_win_rate": "Tỷ lệ thắng bản đồ (%)",
+      "matches_played": "Số trận đã chơi",
+      "matches_won": "Số trận thắng",
+      "match_win_rate": "Tỷ lệ thắng trận (%)",
+      "rounds_played": "Số round đã chơi",
+      "total_kills": "Tổng số kill",
+      "avg_kills": "Kill mỗi bản đồ",
+      "max_kills": "Kill cao nhất",
+      "total_deaths": "Tổng số death",
+      "avg_deaths": "Death mỗi bản đồ",
+      "total_assists": "Tổng số assist",
+      "avg_assists": "Assist mỗi bản đồ",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "ACS cao nhất",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "Headshot (%)",
+      "rating": "Rating",
+      "total_first_kills": "Tổng số first kill",
+      "avg_first_kills": "First kill mỗi bản đồ",
+      "total_first_deaths": "Tổng số first death",
+      "avg_first_deaths": "First death mỗi bản đồ",
+      "total_trade_kills": "Trade kill",
+      "total_traded_deaths": "Death được trade",
+      "total_clutches_won": "Clutch thắng",
+      "total_clutches_played": "Clutch đã chơi",
+      "clutch_win_rate": "Tỷ lệ thắng clutch (%)",
+      "total_multikills_2k": "Round 2K",
+      "total_multikills_3k": "Round 3K",
+      "total_multikills_4k": "Round 4K",
+      "total_aces": "Ace",
+      "total_maps_won": "Tổng số bản đồ thắng",
+      "total_maps_lost": "Tổng số bản đồ thua",
+      "total_rounds_won": "Round thắng",
+      "total_rounds_lost": "Round thua",
+      "attack_round_win_rate": "Tỷ lệ thắng round tấn công (%)",
+      "defense_round_win_rate": "Tỷ lệ thắng round phòng thủ (%)",
+      "rounds": "Số vòng",
+      "rounds_won": "Vòng thắng",
+      "round_win_rate": "Tỷ lệ thắng vòng",
+      "total_damage": "Tổng sát thương",
+      "avg_damage": "Sát thương trung bình",
+      "total_headshots": "Phát trúng đầu",
+      "total_bodyshots": "Phát trúng thân",
+      "total_legshots": "Phát trúng chân",
+      "headshot_rate": "Tỷ lệ trúng đầu",
+      "map_number": "Thứ tự bản đồ",
+      "victim_agent": "Đặc vụ của nạn nhân",
+      "damage": "Sát thương",
+      "headshots": "Trúng đầu trong vòng",
+      "bodyshots": "Trúng thân trong vòng",
+      "legshots": "Trúng chân trong vòng",
+      "round_number": "Số thứ tự vòng",
+      "side": "Phe",
+      "round_won": "Thắng vòng",
+      "is_pistol": "Vòng súng lục",
+      "buy_type": "Kiểu mua",
+      "opponent_buy_type": "Kiểu mua của đối thủ",
+      "opening_kill_rate": "Tỷ lệ hạ gục mở màn",
+      "trade_kill_rate": "Tỷ lệ hạ gục đổi mạng",
+      "traded_rate": "Tỷ lệ bị đổi lại",
+      "avg_time_seconds": "Thời điểm hạ gục trung bình (s)",
+      "avg_distance_meters": "Khoảng cách trung bình (m)",
+      "max_distance_meters": "Khoảng cách xa nhất (m)",
+      "killer_country_code": "Quốc gia người hạ gục",
+      "killer_agent": "Đặc vụ hạ gục",
+      "victim_country_code": "Quốc gia nạn nhân",
+      "weapon": "Vũ khí",
+      "damage_type": "Loại sát thương",
+      "is_secondary_fire": "Bắn phụ",
+      "assist_count": "Hỗ trợ trong pha hạ gục",
+      "time_seconds": "Thời điểm trong vòng (s)",
+      "kill_order": "Thứ tự hạ gục trong vòng",
+      "killer_kill_number": "Mạng thứ mấy của người hạ",
+      "is_opening": "Hạ gục mở màn",
+      "is_trade": "Hạ gục đổi mạng",
+      "is_traded": "Bị đổi lại",
+      "is_after_plant": "Sau khi đặt bom",
+      "is_teamkill": "Hạ đồng đội",
+      "killer_team_alive": "Số người sống đội hạ",
+      "victim_team_alive": "Số người sống đội bị hạ",
+      "distance_meters": "Khoảng cách (m)",
+      "killer_loadout_weapon": "Súng đã mua của người hạ",
+      "victim_loadout_weapon": "Súng đã mua của nạn nhân",
+      "killer_loadout_value": "Giá trị trang bị người hạ",
+      "victim_loadout_value": "Giá trị trang bị nạn nhân",
+      "win_type": "Cách kết thúc vòng",
+      "is_overtime": "Hiệp phụ",
+      "plant_site": "Khu vực đặt bom",
+      "score_before": "Tỷ số trước vòng",
+      "opponent_score_before": "Tỷ số đối thủ trước đó",
+      "score_difference_before": "Chênh lệch tỷ số trước đó",
+      "kills_per_round": "Hạ gục mỗi vòng",
+      "damage_per_round": "Sát thương mỗi vòng",
+      "survival_rate": "Tỷ lệ sống sót",
+      "kast_rate": "KAST theo vòng",
+      "total_plants": "Số lần đặt bom",
+      "total_defuses": "Số lần gỡ bom",
+      "total_multikill_rounds": "Vòng đa hạ gục",
+      "total_operator_kills": "Hạ gục bằng Operator",
+      "avg_loadout_value": "Giá trị trang bị trung bình",
+      "avg_money_spent": "Tín dụng tiêu trung bình",
+      "is_planted": "Đã đặt Spike",
+      "previous_round_won": "Thắng vòng trước",
+      "got_first_blood": "Đội có First Blood",
+      "max_man_advantage": "Lợi thế quân số lớn nhất",
+      "max_man_disadvantage": "Bất lợi quân số lớn nhất",
+      "armor": "Giáp",
+      "loadout_value": "Giá trị trang bị",
+      "money_spent": "Tín dụng đã tiêu",
+      "money_remaining": "Tín dụng còn lại",
+      "combat_score": "Điểm giao tranh",
+      "kills": "Hạ gục trong vòng",
+      "deaths": "Số lần chết trong vòng",
+      "assists": "Hỗ trợ trong vòng",
+      "damage_received": "Sát thương nhận",
+      "is_first_kill": "Có mạng đầu tiên",
+      "is_first_death": "Chết đầu tiên",
+      "trade_kills": "Đổi mạng trong vòng",
+      "was_traded": "Cái chết được đổi",
+      "survived": "Sống sót",
+      "has_kast": "Vòng KAST",
+      "planted": "Đã tự đặt Spike",
+      "defused": "Đã gỡ Spike",
+      "clutch_opponents": "Số đối thủ khi clutch (1vN)",
+      "clutch_won": "Thắng clutch",
+      "first_kill_time_seconds": "Thời điểm mạng đầu (s)",
+      "first_kill_weapon": "Vũ khí mạng đầu",
+      "death_time_seconds": "Thời điểm chết (s)",
+      "death_weapon": "Bị hạ bởi vũ khí",
+      "melee_kills": "Hạ gục bằng dao",
+      "ability_kills": "Hạ gục bằng kỹ năng",
+      "ultimate_kills": "Hạ gục bằng chiêu cuối",
+      "total_fall_deaths": "Chết do rơi",
+      "total_ability1_kills": "Hạ gục bằng kỹ năng 1",
+      "total_ability2_kills": "Hạ gục bằng kỹ năng 2",
+      "total_grenade_kills": "Hạ gục bằng lựu đạn",
+      "total_ultimate_kills": "Tổng hạ gục chiêu cuối",
+      "plant_rate": "Tỷ lệ đặt bom",
+      "first_blood_rate": "Tỷ lệ First Blood",
+      "avg_plant_time_seconds": "Thời điểm đặt bom trung bình (s)",
+      "avg_first_blood_time_seconds": "Thời điểm First Blood trung bình (s)",
+      "plant_time_seconds": "Thời điểm đặt bom (s)",
+      "opponent_loadout_value": "Giá trị trang bị đối thủ",
+      "operators": "Số Operator nắm giữ",
+      "opponent_operators": "Operator của đối thủ",
+      "first_blood_weapon": "Vũ khí First Blood",
+      "first_blood_time_seconds": "Thời điểm First Blood (s)",
+      "total_vetos": "Số lượt cấm chọn",
+      "total_picks": "Lượt chọn",
+      "total_bans": "Lượt cấm",
+      "veto_type": "Loại cấm chọn",
+      "veto_order": "Thứ tự cấm chọn",
+      "picked_side": "Phe được chọn",
+      "side_picked_by": "Đội chọn phe",
+      "victim_id": "Nạn nhân",
+      "victim_handle": "Nạn nhân",
+      "killer_id": "Người hạ gục",
+      "killer_handle": "Người hạ gục",
+      "first_blood_player_id": "Người lấy First Blood",
+      "first_blood_player_handle": "Người lấy First Blood",
+      "first_death_player_id": "Người chết đầu tiên",
+      "first_death_player_handle": "Người chết đầu tiên",
+      "planter_id": "Người đặt bom",
+      "planter_handle": "Người đặt bom",
+      "defuser_id": "Người gỡ bom",
+      "defuser_handle": "Người gỡ bom",
+      "clutcher_id": "Người clutch",
+      "clutcher_handle": "Người clutch",
+      "killer_team_id": "Đội hạ gục",
+      "killer_team_name": "Đội hạ gục",
+      "victim_team_id": "Đội nạn nhân",
+      "victim_team_name": "Đội nạn nhân",
+      "operator_kills": "Hạ gục bằng Operator",
+      "outlaw_kills": "Hạ gục bằng Outlaw",
+      "marshal_kills": "Hạ gục bằng Marshal",
+      "vandal_kills": "Hạ gục bằng Vandal",
+      "phantom_kills": "Hạ gục bằng Phantom",
+      "guardian_kills": "Hạ gục bằng Guardian",
+      "bulldog_kills": "Hạ gục bằng Bulldog",
+      "spectre_kills": "Hạ gục bằng Spectre",
+      "stinger_kills": "Hạ gục bằng Stinger",
+      "judge_kills": "Hạ gục bằng Judge",
+      "bucky_kills": "Hạ gục bằng Bucky",
+      "odin_kills": "Hạ gục bằng Odin",
+      "ares_kills": "Hạ gục bằng Ares",
+      "sheriff_kills": "Hạ gục bằng Sheriff",
+      "ghost_kills": "Hạ gục bằng Ghost",
+      "frenzy_kills": "Hạ gục bằng Frenzy",
+      "classic_kills": "Hạ gục bằng Classic",
+      "bandit_kills": "Hạ gục bằng Bandit",
+      "warden_kills": "Hạ gục bằng Warden",
+      "shorty_kills": "Hạ gục bằng Shorty",
+      "total_clutches_1v1_won": "Clutch 1v1 thắng",
+      "total_clutches_1v1_played": "Clutch 1v1 đã chơi",
+      "total_clutches_1v2_won": "Clutch 1v2 thắng",
+      "total_clutches_1v2_played": "Clutch 1v2 đã chơi",
+      "total_clutches_1v3_won": "Clutch 1v3 thắng",
+      "total_clutches_1v3_played": "Clutch 1v3 đã chơi",
+      "total_clutches_1v4_won": "Clutch 1v4 thắng",
+      "total_clutches_1v4_played": "Clutch 1v4 đã chơi",
+      "total_clutches_1v5_won": "Clutch 1v5 thắng",
+      "total_clutches_1v5_played": "Clutch 1v5 đã chơi",
+      "role": "Vai trò",
+      "joined_at": "Ngày gia nhập",
+      "left_at": "Ngày rời đội",
+      "is_current": "Thành viên hiện tại",
+      "is_inactive": "Không hoạt động",
+      "days_in_team": "Số ngày ở đội",
+      "total_players": "Số người",
+      "total_stints": "Số giai đoạn",
+      "avg_days_in_team": "Số ngày trung bình ở đội",
+      "max_days_in_team": "Thời gian lâu nhất ở đội (ngày)",
+      "ranking_name": "Bảng xếp hạng",
+      "point_source": "Nguồn điểm",
+      "ranking_category": "Loại điều chỉnh",
+      "adjustment_reason": "Lý do điều chỉnh",
+      "placement": "Thứ hạng",
+      "awarded_at": "Ngày trao",
+      "total_points": "Điểm",
+      "total_placement_points": "Điểm thứ hạng",
+      "total_match_points": "Điểm thắng trận",
+      "total_adjustment_points": "Điểm điều chỉnh",
+      "best_placement": "Thứ hạng cao nhất"
+    },
+    "askTitle": "Đặt câu hỏi",
+    "askSubtitle": "Hỏi về thống kê Game Changers bằng lời của bạn và nhận một bảng cùng một biểu đồ.",
+    "ask": {
+      "budgetSpent": "Đã đạt ngân sách tháng của GC Stats",
+      "label": "Câu hỏi của bạn",
+      "placeholder": "10 tuyển thủ hàng đầu theo ACS tại EMEA năm 2026",
+      "submit": "Hỏi",
+      "submitting": "Đang đọc câu hỏi của bạn...",
+      "examplesTitle": "Ví dụ",
+      "example1": "10 tuyển thủ hàng đầu theo ACS tại EMEA năm nay",
+      "example2": "Tỷ lệ thắng của từng đội trên Ascent năm nay",
+      "example3": "Những tướng được chơi nhiều nhất trong 90 ngày qua",
+      "understoodAs": "Được hiểu là",
+      "manageKeys": "Quản lý khóa của tôi",
+      "remaining": "Còn {remaining} trên {share} câu hỏi trong tháng này",
+      "orgRemaining": "{name}: bạn còn {remaining} câu hỏi được bao gồm",
+      "payer": "Tính vào",
+      "personal": "Cá nhân",
+      "key": "Khóa sử dụng",
+      "included": "Câu hỏi có sẵn",
+      "orgKeyStatus": "Tính phí vào khóa của tổ chức",
+      "orgKeyRemaining": "Bạn còn {remaining} câu hỏi với khóa này",
+      "ownKeyStatus": "Tính phí vào khóa của bạn"
+    },
+    "keys": {
+      "status": {
+        "rejected": "Nhà cung cấp từ chối khóa",
+        "exhausted": "Hết tín dụng hoặc đã đạt ngân sách"
+      },
+      "addEmail": "Thêm địa chỉ email",
+      "title": "Khóa Data Explorer",
+      "subtitle": "Liên kết khóa AI của riêng bạn để tiếp tục đặt câu hỏi khi đã dùng hết phần hằng tháng.",
+      "help": "Khóa của bạn được kiểm tra với nhà cung cấp, được lưu dưới dạng mã hóa và không bao giờ hiển thị lại. Nhà cung cấp sẽ tính phí cho bạn với các câu hỏi mà khóa này trả lời.",
+      "platformUsage": "Câu hỏi đi kèm đã dùng trong tháng này",
+      "personalUsage": "Câu hỏi dùng khóa của bạn trong tháng này",
+      "keyLabel": "Khóa API",
+      "newKeyLabel": "Khóa API mới",
+      "link": "Liên kết khóa",
+      "replace": "Thay khóa",
+      "use": "Đặt làm mặc định",
+      "inUse": "Mặc định",
+      "remove": "Xóa",
+      "removeTitle": "Xóa khóa {provider} của bạn?",
+      "replaceTitle": "Thay thế khóa {provider} của bạn",
+      "removeText": "Các câu hỏi sẽ không thể dùng khóa này nữa.",
+      "cancel": "Hủy",
+      "errors": {
+        "email": "Thêm địa chỉ email vào tài khoản để liên kết khóa. Địa chỉ này dùng cho cảnh báo quan trọng về khóa, ví dụ khi bị rò rỉ.",
+        "signedOut": "Phiên của bạn đã kết thúc. Hãy đăng nhập lại.",
+        "notEnabled": "Data Explorer không được mở cho tài khoản của bạn.",
+        "sanctioned": "Tài khoản của bạn đang chịu một hình phạt còn hiệu lực nên không thể thực hiện.",
+        "rateLimited": "Quá nhiều lần thử. Vui lòng đợi rồi thử lại.",
+        "failed": "Không thể lưu khóa của bạn.",
+        "provider": "Nhà cung cấp không xác định.",
+        "required": "Hãy nhập khóa API của bạn.",
+        "format": "Đây có vẻ không phải là khóa API.",
+        "rejected": "Nhà cung cấp đã từ chối khóa này.",
+        "noProduct": "Tài khoản này không có sản phẩm Infomaniak AI Tools.",
+        "unreachable": "Không thể kết nối đến nhà cung cấp. Hãy thử lại sau.",
+        "notFound": "Khóa này không còn tồn tại.",
+        "closed": "Data Explorer hiện đang đóng.",
+        "urlRequired": "Nhập URL gốc.",
+        "urlTooLong": "URL này quá dài.",
+        "urlInvalid": "Nhập URL hợp lệ, không có tham số.",
+        "urlNotHttps": "URL phải bắt đầu bằng https://.",
+        "urlCredentials": "URL không được chứa tên người dùng hoặc mật khẩu.",
+        "urlPrivate": "Địa chỉ này không công khai.",
+        "modelRequired": "Nhập tên mô hình.",
+        "modelFormat": "Tên mô hình không được có khoảng trắng hoặc chữ có dấu.",
+        "modelRefused": "Lệnh gọi thử thất bại. Kiểm tra URL, tên mô hình và khả năng gọi công cụ của mô hình."
+      },
+      "orgRemaining": "{name}, số câu hỏi còn lại",
+      "done": {
+        "save": "Đã lưu khóa.",
+        "activate": "Khóa này đang được dùng.",
+        "remove": "Đã xóa khóa."
+      },
+      "customName": "Tùy chỉnh (tương thích OpenAI)",
+      "urlLabel": "URL gốc",
+      "urlHelp": "Địa chỉ đứng trước /chat/completions. Phải công khai và dùng HTTPS: không thể truy cập máy chủ trên máy tính của bạn. Khi lưu, một lệnh gọi thử ngắn được gửi đi và nhà cung cấp sẽ tính phí.",
+      "modelLabel": "Mô hình",
+      "loadModels": "Tải danh sách mô hình",
+      "pickModel": "Chọn mô hình",
+      "searchModel": "Tìm mô hình",
+      "typeModel": "Nhập tên mô hình",
+      "backToList": "Quay lại danh sách",
+      "noModels": "Không tìm thấy mô hình."
+    },
+    "docs": {
+      "title": "Cách hoạt động",
+      "intro": "Data Explorer trả lời các câu hỏi về thống kê Game Changers bằng bảng và biểu đồ.",
+      "askTitle": "Đặt câu hỏi",
+      "askText": "Viết câu hỏi bằng lời của bạn, bằng bất kỳ ngôn ngữ nào, tối đa {max} ký tự. Nêu tên tuyển thủ, đội, bản đồ, khu vực hoặc khoảng thời gian bạn quan tâm. Nếu không nêu, 90 ngày gần nhất sẽ được dùng.",
+      "askCheck": "Phía trên mỗi kết quả, mục “Được hiểu là” cho biết dữ liệu và bộ lọc đã được dùng. Hãy kiểm tra trước khi tin vào các con số và diễn đạt lại nếu đó không phải ý bạn. Trình tạo truy vấn cho bạn toàn quyền kiểm soát mà không cần AI.",
+      "dataTitle": "Dữ liệu hiện có",
+      "views": {
+        "player_stats": "Thành tích cá nhân trên từng bản đồ: hạ gục, tử vong, hỗ trợ, ACS, ADR, KAST, tỷ lệ bắn trúng đầu, rating, hạ gục đầu tiên, clutch, hạ nhiều mạng và tướng.",
+        "map_results": "Kết quả bản đồ của các đội: số bản đồ thắng, tỷ lệ thắng và số vòng, ở phe tấn công và phe phòng thủ.",
+        "match_results": "Kết quả trận đấu của các đội: số trận thắng, tỷ lệ thắng và số bản đồ thắng và thua.",
+        "team_rounds": "Đội đã làm gì trong mỗi vòng: phe, mua sắm, tỷ số, đặt bom, First Blood, lợi thế quân số, clutch và cách kết thúc.",
+        "player_rounds": "Mỗi người chơi đã làm gì trong mỗi vòng: hạ gục theo vũ khí, mạng đầu, sống sót, sát thương, trang bị, clutch, đặt và gỡ bom, kèm kết quả vòng.",
+        "kills": "Mọi pha hạ gục: ai hạ ai, bằng vũ khí gì, lúc nào, từ bao xa, số người còn sống và vòng đó có thắng không.",
+        "damage": "Sát thương giữa hai người chơi trong mỗi vòng, gồm trúng đầu, thân và chân.",
+        "vetos": "Các lượt chọn, cấm và bản đồ quyết định, phe được chọn và đội sau đó có thắng bản đồ và trận đấu không.",
+        "rosters": "Tuyển thủ và ban huấn luyện của mỗi đội: vai trò, ngày gia nhập và rời đội, thành viên hiện tại hoặc cũ và thời gian ở đội.",
+        "points": "Điểm xếp hạng của các đội: thứ hạng, số trận thắng và điều chỉnh thủ công."
+      },
+      "dataScope": "Chỉ tính các bản đồ và trận đấu đã kết thúc thuộc những giải đấu đã công bố và vẫn còn hoạt động.",
+      "limitsTitle": "Giới hạn",
+      "limitScope": "Một truy vấn cần có tuyển thủ, đội hoặc giải đấu, hoặc một khoảng thời gian tối đa {days} ngày.",
+      "limitRows": "Một kết quả chứa tối đa {max} hàng.",
+      "limitRate": "Mỗi lần chỉ chạy một truy vấn, số truy vấn và tổng thời gian thực thi mỗi giờ tùy thuộc vào tài khoản của bạn. Truy vấn sẽ phải chờ khi trang web quá tải.",
+      "limitQuota": "Các câu hỏi do GC Stats chi trả được tính theo tháng, với số lượng tùy thuộc vào tài khoản của bạn. Trình tạo truy vấn không bị tính.",
+      "keysTitle": "Dùng khóa của riêng bạn",
+      "keysText": "Với mỗi câu hỏi, chọn câu hỏi có sẵn hoặc khóa bạn đã liên kết. Nhà cung cấp tính phí trực tiếp cho bạn.",
+      "keysWarning": "Khóa API cho phép truy cập tài khoản của bạn tại nhà cung cấp. Hãy tạo khóa chỉ dành cho GC Stats, đặt giới hạn chi tiêu, không bao giờ chia sẻ ở nơi khác và xóa khóa nếu nghi ngờ.",
+      "providers": {
+        "infomaniak": "Trong Infomaniak Manager, mở sản phẩm AI Tools của bạn, tạo token API có phạm vi AI rồi dán vào phần cài đặt.",
+        "anthropic": "Trong Anthropic Console, mở mục khóa API, tạo một khóa rồi dán vào phần cài đặt.",
+        "openai": "Trên nền tảng OpenAI, mở mục khóa API, tạo một khóa rồi dán vào phần cài đặt.",
+        "custom": "Nhập URL gốc của dịch vụ tương thích với API OpenAI, khóa của bạn và một mô hình hỗ trợ gọi công cụ."
+      },
+      "helpTitle": "Cần trợ giúp?",
+      "helpText": "Hãy báo cho chúng tôi câu trả lời sai hoặc lỗi trên Discord, kèm mã tham chiếu hiển thị bên dưới thông báo."
+    }
+  },
+  "apiDocs": {
+    "title": "Tài liệu tham chiếu API",
+    "subtitle": "Xem mọi endpoint và chạy thử ngay trên trình duyệt bằng khóa API của bạn.",
+    "back": "Tài liệu cho lập trình viên",
+    "getKey": "Lấy khóa",
+    "apiKey": "Khóa API",
+    "search": "Tìm kiếm",
+    "searchPlaceholder": "Đường dẫn hoặc mô tả...",
+    "showDeprecated": "Hiện mục đã lỗi thời",
+    "noResults": "Không có endpoint phù hợp.",
+    "deprecated": "Lỗi thời",
+    "replacedBy": "Đã lỗi thời, hãy dùng {path}.",
+    "send": "Gửi",
+    "copyCurl": "Sao chép cURL",
+    "copied": "Đã sao chép",
+    "copyFailed": "Không thể sao chép.",
+    "networkError": "Lỗi mạng, hãy kiểm tra kết nối.",
+    "apiKeyRequired": "Nhập khóa API để gửi yêu cầu.",
+    "required": "Tham số này là bắt buộc.",
+    "responseShape": "Cấu trúc phản hồi",
+    "statusCodes": "Mã trạng thái"
+  },
+  "rosterAnnouncement": {
+    "join": "Thông báo gia nhập",
+    "left": "Thông báo rời đội"
+  },
+  "twitchBot": {
+    "title": "Bot Twitch",
+    "intro": "Cho phép khung chat hỏi GC Stats về đội của bạn: đội hình, các trận tiếp theo và kết quả mới nhất.",
+    "signIn": "Đăng nhập bằng Twitch",
+    "addBot": "Thêm bot",
+    "linkTwitch": "Liên kết tài khoản Twitch của tôi",
+    "features": {
+      "title": "Lệnh",
+      "team": {
+        "title": "!team",
+        "body": "Đội hiện tại và các thành viên."
+      },
+      "match": {
+        "title": "!match",
+        "body": "Trận đang diễn ra hoặc các trận tiếp theo."
+      },
+      "results": {
+        "title": "!results",
+        "body": "Các trận gần nhất và tỷ số."
+      },
+      "custom": {
+        "title": "Lệnh của bạn",
+        "body": "Đổi tiền tố, tên và nội dung, đồng thời tự viết lệnh của riêng bạn."
+      }
+    },
+    "chat": {
+      "noTeam": "{channel} hiện không thuộc đội nào.",
+      "result": {
+        "win": "T",
+        "loss": "B",
+        "draw": "H"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team} chưa có đội hình."
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "TRỰC TIẾP: {team} {score} {opponent} ({event})",
+        "empty": "Chưa có trận nào được lên lịch cho {team}."
+      },
+      "results": {
+        "message": "Các trận mới nhất của {team}: {list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "Chưa có kết quả nào cho {team}."
+      }
+    }
   }
 }

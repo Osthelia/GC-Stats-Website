@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { isLegacyEntityPath } from "./game-href";
+import { isLegacyEntityPath, withGame } from "./game-href";
+import { ADMIN_GAME_ITEMS } from "@/lib/admin-nav-items";
 
 describe("isLegacyEntityPath", () => {
   it.each([
@@ -38,5 +39,26 @@ describe("isLegacyEntityPath", () => {
     "/dashboard/authors/3",
   ])("leaves %s to the preferred game", (path) => {
     expect(isLegacyEntityPath(path)).toBe(false);
+  });
+});
+
+describe("withGame", () => {
+  it.each(ADMIN_GAME_ITEMS.map((item) => item.href))("puts the game in the admin section %s", (href) => {
+    expect(withGame(href, "valorant")).toBe(href.replace("/admin/", "/admin/valorant/"));
+  });
+
+  it.each([
+    ["/forum", "/lol/forum"],
+    ["/forum?tab=latest", "/lol/forum?tab=latest"],
+    ["/forum/general/create", "/lol/forum/general/create"],
+    ["/opendata", "/lol/opendata"],
+    ["/opendata/teams", "/lol/opendata/teams"],
+  ])("completes %s with the game", (path, expected) => {
+    expect(withGame(path, "lol")).toBe(expected);
+  });
+
+  // /calendar is the calendar of every game, thread ids and the rules do not belong to a game.
+  it.each(["/calendar", "/calendar?view=week", "/forum/rules", "/forum/threads/3", "/lol/forum", "/forum-something"])("leaves %s as is", (path) => {
+    expect(withGame(path, "lol")).toBe(path);
   });
 });

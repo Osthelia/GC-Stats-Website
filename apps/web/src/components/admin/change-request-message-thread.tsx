@@ -8,70 +8,67 @@
 
 "use client";
 
-import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { Chat, type ChatMessage } from "@osthelia/dashboard-ui/components/chat";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { postChangeRequestMessage } from "@/actions/change-requests";
 import type { ChangeRequestMessageRow } from "@/lib/change-request-messages";
 import { useGame } from "@/lib/use-game";
 
-/** Net-new admin-side reader/writer for change_request_messages — see components/settings/change-request-message-thread.tsx for the public counterpart (kept separate per CLAUDE.md, not shared). */
+const MESSAGE_MAX_LENGTH = 2000;
+const ERROR_CODES = ["bodyRequired", "bodyTooLong", "notFound", "notAuthorized", "resolved"] as const;
+
+/** Admin side of the discussion with the requester (the public counterpart lives in components/settings). */
 export function AdminChangeRequestMessageThread({
   changeRequestId,
+  requesterUserId,
   messages,
   canPost,
 }: {
   changeRequestId: number;
+  requesterUserId: string | null;
   messages: ChangeRequestMessageRow[];
   canPost: boolean;
 }) {
   const game = useGame();
   const t = useTranslations("admin.changeRequests.detail.thread");
   const router = useRouter();
-  const [body, setBody] = useState("");
-  const [pending, setPending] = useState(false);
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setPending(true);
-    const result = await postChangeRequestMessage(game, changeRequestId, body);
-    setPending(false);
-    if (!result.ok) {
-      toast.error(t("error"));
-      return;
-    }
-    setBody("");
-    router.refresh();
-  }
+  const chatMessages: ChatMessage[] = messages.map((message) => {
+    const fromRequester = message.userId !== null && message.userId === requesterUserId;
+    return {
+      id: message.id,
+      author: message.username ?? t("deletedAccount"),
+      body: message.body,
+      side: fromRequester ? "start" : "end",
+      tag: fromRequester ? t("requesterTag") : undefined,
+    };
+  });
 
   return (
-    <div className="flex flex-col gap-3">
-      <h2 className="text-sm font-semibold">{t("heading")}</h2>
-
-      {messages.length === 0 ? (
-        <p className="text-sm text-muted-foreground">{t("empty")}</p>
-      ) : (
-        <div className="flex max-h-[420px] flex-col gap-2 overflow-y-auto">
-          {messages.map((message) => (
-            <div key={message.id} className="rounded-lg border bg-muted/40 p-3">
-              <p className="mb-1 text-xs font-medium text-muted-foreground">{message.username ?? t("deletedAccount")}</p>
-              <p className="whitespace-pre-wrap text-sm">{message.body}</p>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {canPost && (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row sm:items-start">
-          <Textarea value={body} onChange={(e) => setBody(e.target.value)} rows={1} className="min-h-9 flex-1" placeholder={t("replyPlaceholder")} />
-          <Button type="submit" size="sm" disabled={pending}>
-            {t("send")}
-          </Button>
-        </form>
-      )}
-    </div>
+    <AdminSectionCard title={t("heading")}>
+      <Chat
+        messages={chatMessages}
+        emptyLabel={t("empty")}
+        placeholder={t("replyPlaceholder")}
+        sendLabel={t("send")}
+        maxLength={MESSAGE_MAX_LENGTH}
+        readOnlyLabel={t("closed")}
+        onSend={
+          canPost
+            ? async (body) => {
+                const result = await postChangeRequestMessage(game, changeRequestId, body);
+                if (!result.ok) {
+                  const known = (ERROR_CODES as readonly string[]).includes(result.error);
+                  return { ok: false, error: known ? t(`errors.${result.error}` as "errors.bodyRequired") : t("error") };
+                }
+                router.refresh();
+                return { ok: true };
+              }
+            : undefined
+        }
+      />
+    </AdminSectionCard>
   );
 }

@@ -18,7 +18,7 @@ import { getEntityLogos, themedLogoUrls, getCurrentLogoUrlsThemed } from "@/lib/
 import { slugify } from "@/lib/entity-id";
 import { abbreviateTournamentName } from "@/lib/home-data";
 import { isNewsPublishedCondition } from "@/lib/news-publish-condition";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { getDashboardMemberships, hasOrgPermission } from "@/lib/dashboard-rbac";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -130,7 +130,7 @@ export type PublicNewsArticle = {
  * can check formatting/relations the way readers will actually see them.
  */
 async function canPreviewUnpublishedNews(row: { organizationId: number | null; authorId: number | null }): Promise<boolean> {
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) return false;
 

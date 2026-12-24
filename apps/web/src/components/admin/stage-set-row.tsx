@@ -14,15 +14,15 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Checkbox } from "@/components/ui/checkbox";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { ContainerDialog, type SetOption } from "@/components/admin/container-dialog";
 import { SetDialog } from "@/components/admin/set-dialog";
 import { DragHandle, useStructureDnd } from "@/components/admin/structure-dnd";
 import { deleteContainer } from "@/actions/admin-containers";
-import { stageContainerStatusBadgeClass } from "@/lib/status-colors";
+import { stageContainerStatusBadgeVariant } from "@/lib/status-colors";
 import type { AdminContainerRow } from "@/lib/admin-tournament-detail";
 
 /** A set of a stage with the containers nested in it (rendered by the caller as children). */
@@ -79,7 +79,9 @@ export function StageSetRow({
             <span className="text-xs text-muted-foreground">
               {t("containerTypeSet")}
               {" · "}
-              <Badge className={cn("align-middle", stageContainerStatusBadgeClass(status))}>{t(`containerStatus.${status}`)}</Badge>
+              <Badge variant={stageContainerStatusBadgeVariant(status)} className="align-middle">
+                {t(`containerStatus.${status}`)}
+              </Badge>
               {" · "}
               {t("setContents", { count: containerCount })}
             </span>
@@ -119,7 +121,7 @@ export function StageSetRow({
       <SetDialog stageId={stageId} set={set} open={renaming} onOpenChange={setRenaming} />
       <SetDialog stageId={stageId} sets={sets} defaultParentId={set.id} open={addingSet} onOpenChange={setAddingSet} />
       <ContainerDialog stageId={stageId} sets={sets} defaultParentId={set.id} open={addingContainer} onOpenChange={setAddingContainer} />
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={confirmingDelete}
         onOpenChange={setConfirmingDelete}
         title={t("deleteSetTitle")}
@@ -127,7 +129,8 @@ export function StageSetRow({
         confirmLabel={t("deleteContainerButton")}
         cancelLabel={t("cancel")}
         onConfirm={handleDelete}
-        isPending={isPending}
+        pending={isPending}
+        destructive
       >
         {playedMatchCount > 0 && (
           <div className="flex flex-col gap-2 rounded-md border border-destructive/40 bg-destructive/5 p-3">
@@ -138,7 +141,7 @@ export function StageSetRow({
             </label>
           </div>
         )}
-      </ConfirmDialog>
+      </AdminConfirmDialog>
     </div>
   );
 }

@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * GC-Stats - admin-game-switcher
  *
@@ -10,10 +8,19 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+"use client";
+
 import { useTranslations } from "next-intl";
-import type { GameSlug } from "@gc-stats/db/game";
-import { GameSwitchTabs } from "@/components/game-switch-tabs";
+import { GAME_INFO, type GameSlug } from "@gc-stats/db/game";
+import { AdminLinkTabs } from "@/components/admin/admin-link-tabs";
+import { GameMark } from "@/components/game-switch-tabs";
 import { useRouteGame } from "@/lib/use-game";
+
+// Brand color of the mark of the selected game.
+export const GAME_COLOR: Record<GameSlug, string> = {
+  valorant: "[&_svg]:text-[#ff4655]",
+  lol: "[&_svg]:text-[#c8aa6e]",
+};
 
 /**
  * `games` are the games the viewer can administer
@@ -25,11 +32,18 @@ export function AdminGameSwitcher({ games, publicGames }: { games: readonly Game
 
   if (games.length < 2) return null;
   return (
-    <GameSwitchTabs
-      items={games.map((game) => ({ game, href: `/admin/${game}`, label: t(game), notPublic: publicGames.includes(game) ? undefined : t("notPublicBadge") }))}
-      current={current}
-      groupLabel={t("switcherLabel")}
-      className="flex-none"
+    <AdminLinkTabs
+      label={t("switcherLabel")}
+      tabs={games.map((game) => ({
+        key: game,
+        href: `/admin/${game}`,
+        label: GAME_INFO[game].shortName,
+        active: game === current,
+        icon: <GameMark game={game} />,
+        activeClassName: GAME_COLOR[game],
+        marker: publicGames.includes(game) ? undefined : t("notPublicBadge"),
+        title: publicGames.includes(game) ? t(game) : `${t(game)}, ${t("notPublicBadge")}`,
+      }))}
     />
   );
 }

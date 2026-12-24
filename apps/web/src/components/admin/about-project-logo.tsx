@@ -11,11 +11,11 @@
 import { ImageOff } from "lucide-react";
 import { useImageWithRetry } from "@/lib/use-image-with-retry";
 
-/** Every logo needs a fallback (CLAUDE.md) — falls back to a neutral icon tile if `src` is missing or fails to load. */
+/** Every logo needs a fallback — falls back to a neutral icon tile if `src` is missing or fails to load. */
 export function AboutProjectLogo({ src, alt }: { src: string | null; alt: string }) {
   const { imgRef, attemptSrc, failed, handleError } = useImageWithRetry(src);
 
-  if (!src || failed) {
+  if (!attemptSrc || failed) {
     return (
       <div className="flex size-10 shrink-0 items-center justify-center rounded-md border bg-muted text-muted-foreground">
         <ImageOff className="size-4" />
@@ -23,5 +23,5 @@ export function AboutProjectLogo({ src, alt }: { src: string | null; alt: string
     );
   }
 
-  return <img ref={imgRef} src={attemptSrc ?? src} alt={alt} className="size-10 shrink-0 rounded-md border object-contain" onError={handleError} />;
+  return <img ref={imgRef} src={attemptSrc} alt={alt} className="size-10 shrink-0 rounded-md border object-contain" onError={handleError} />;
 }

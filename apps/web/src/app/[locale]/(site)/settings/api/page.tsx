@@ -13,7 +13,7 @@ import { redirect } from "@/i18n/navigation";
 import { getCurrentUserId } from "@/lib/session";
 import { isApiAccessBlocked, listPublicApiKeys } from "@/lib/public-api-keys";
 import { getPublicApiConfig } from "@/lib/public-api/config";
-import { SettingsNav } from "@/components/settings/settings-nav";
+import { SettingsShell } from "@/components/settings/settings-shell";
 import { DISCORD_INVITE_URL } from "@/lib/discord-invite";
 import { PublicApiKeysSettings } from "@/components/settings/public-api-keys-settings";
 
@@ -37,14 +37,7 @@ export default async function ApiSettingsPage({ params }: { params: Promise<{ lo
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "accountSettings.publicApi" });
 
   return (
-    <div className="mx-auto max-w-[1000px] px-6 pt-16 pb-28">
-      <div className="mb-8">
-        <h1 className="mb-2 text-[28px] font-bold tracking-tight text-neutral-50">{t("title")}</h1>
-        <p className="text-[14.5px] text-neutral-400">{t("subtitle")}</p>
-      </div>
-
-      <SettingsNav active="api" />
-
+    <SettingsShell active="api" title={t("title")} subtitle={t("subtitle")}>
       <PublicApiKeysSettings
         keys={keys}
         blocked={blocked}
@@ -53,6 +46,6 @@ export default async function ApiSettingsPage({ params }: { params: Promise<{ lo
         ratePerSecond={config.ratePerSecond}
         maxKeys={config.maxKeysPerUser}
       />
-    </div>
+    </SettingsShell>
   );
 }

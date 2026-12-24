@@ -10,9 +10,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { signIn } from "next-auth/react";
 import { updateDiscordNotificationPreferences, refreshDiscordEligibility } from "@/actions/notification-settings";
 import { EMAIL_CATEGORIES, type EmailCategory } from "@/lib/notification-categories";
+import { useLinkAccount } from "@/components/osthelia/account-settings";
 import { SettingsCard } from "./settings-card";
 
 export function DiscordNotificationsSettings({
@@ -27,6 +27,7 @@ export function DiscordNotificationsSettings({
   inviteUrl: string | null;
 }) {
   const t = useTranslations("accountSettings.discordNotifications");
+  const linkAccount = useLinkAccount();
   const [prefs, setPrefs] = useState(initialPrefs);
   const [linked, setLinked] = useState(initiallyLinked);
   const [joined, setJoined] = useState(initiallyJoined);
@@ -99,7 +100,8 @@ export function DiscordNotificationsSettings({
           <p className="text-[13px] text-[var(--gcs-text-dim)]">{t("notLinked")}</p>
           <button
             type="button"
-            onClick={() => signIn("discord", { callbackUrl: "/settings/account" })}
+            onClick={() => linkAccount?.("discord")}
+            disabled={!linkAccount}
             className="rounded-[8px] border border-neutral-700 px-3 py-1.5 text-[13px] font-medium text-neutral-200 transition-colors hover:border-neutral-600 hover:bg-[var(--gcs-hover)]"
           >
             {t("connect")}

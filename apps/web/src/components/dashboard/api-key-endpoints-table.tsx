@@ -11,7 +11,8 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { Card } from "@osthelia/dashboard-ui/components/card";
 import { cn } from "@/lib/utils";
 
 type Endpoint = { endpoint: string; requests: number; avgDurationMs: number; errorRatePercent: number };
@@ -48,7 +49,7 @@ export function ApiKeyEndpointsTable({ endpoints }: { endpoints: Endpoint[] }) {
         <button
           type="button"
           onClick={() => toggleSort(sortKey)}
-          className={cn("flex cursor-pointer items-center gap-1 hover:text-foreground", active && "text-foreground")}
+          className={cn("flex cursor-pointer items-center gap-1 hover:text-foreground active:translate-y-px", active && "text-foreground")}
         >
           {label}
           {active && (direction === "asc" ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />)}
@@ -58,10 +59,10 @@ export function ApiKeyEndpointsTable({ endpoints }: { endpoints: Endpoint[] }) {
   }
 
   return (
-    <div className="overflow-x-auto rounded-md border">
+    <Card className="gap-0 overflow-hidden py-0">
       <Table>
         <TableHeader>
-          <TableRow>
+          <TableRow className="bg-muted/40 hover:bg-muted/40">
             <Th label={t("columnEndpoint")} sortKey="endpoint" />
             <Th label={t("columnRequests")} sortKey="requests" />
             <Th label={t("columnAvgDuration")} sortKey="avgDurationMs" />
@@ -71,7 +72,7 @@ export function ApiKeyEndpointsTable({ endpoints }: { endpoints: Endpoint[] }) {
         <TableBody>
           {sorted.length === 0 && (
             <TableRow>
-              <TableCell colSpan={4} className="py-8 text-center text-sm text-muted-foreground">
+              <TableCell colSpan={4} className="h-24 text-center text-muted-foreground">
                 {t("endpointsEmpty")}
               </TableCell>
             </TableRow>
@@ -86,6 +87,6 @@ export function ApiKeyEndpointsTable({ endpoints }: { endpoints: Endpoint[] }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

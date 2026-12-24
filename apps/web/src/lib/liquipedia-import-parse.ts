@@ -10,6 +10,7 @@
  */
 
 import { extractTemplate, parseTemplateParams } from "@/lib/wikicode-import";
+import { birthDateError } from "@/lib/birthday";
 import { countryCodeFromEnglishName } from "@/lib/countries";
 import { GAME_INFO, type GameSlug } from "@gc-stats/db/game";
 
@@ -21,6 +22,8 @@ export type ParsedPlayerInfobox = {
   firstName: string | null;
   lastName: string | null;
   countryCode: string | null;
+  /** `YYYY-MM-DD`, null when the page has no complete date. */
+  birthDate: string | null;
   /** One full URL per key, a person keeps a single account. */
   socials: Partial<Record<ImportSocialKey, string>>;
 };
@@ -98,6 +101,23 @@ function splitRealName(name: string): { firstName: string | null; lastName: stri
   return { firstName: trimmed.slice(0, space), lastName: trimmed.slice(space + 1).trim() || null };
 }
 
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+/** `birth_date` as `YYYY-MM-DD`, "April 5, 2001" or "5 April 2001". Partial dates give null. */
+function birthDateOf(value: string | undefined): string | null {
+  const cleaned = clean(value)
+    .replace(/<ref[\s\S]*$/i, "")
+    .trim();
+  let parts: [string, number, string] | null = null;
+  let match: RegExpExecArray | null;
+  if ((match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(cleaned))) parts = [match[1]!, Number(match[2]), match[3]!];
+  else if ((match = /^([a-z]+) (\d{1,2}),? (\d{4})$/i.exec(cleaned))) parts = [match[3]!, MONTHS.indexOf(match[1]!.toLowerCase()) + 1, match[2]!];
+  else if ((match = /^(\d{1,2}) ([a-z]+),? (\d{4})$/i.exec(cleaned))) parts = [match[3]!, MONTHS.indexOf(match[2]!.toLowerCase()) + 1, match[1]!];
+  if (!parts) return null;
+  const date = `${parts[0]}-${String(parts[1]).padStart(2, "0")}-${parts[2].padStart(2, "0")}`;
+  return birthDateError(date) ? null : date;
+}
+
 function countryOf(value: string | undefined): string | null {
   const cleaned = clean(value);
   return cleaned ? countryCodeFromEnglishName(cleaned) : null;
@@ -116,7 +136,7 @@ export function parsePlayerInfobox(wikitext: string): ParsedPlayerInfobox | null
     if (url) socials[key] = url;
   }
 
-  return { ...splitRealName(clean(params["name"])), countryCode: countryOf(params["country"]), socials };
+  return { ...splitRealName(clean(params["name"])), countryCode: countryOf(params["country"]), birthDate: birthDateOf(params["birth_date"]), socials };
 }
 
 export function parseTeamInfobox(wikitext: string): ParsedTeamInfobox | null {

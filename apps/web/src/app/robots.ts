@@ -9,30 +9,26 @@
 import type { MetadataRoute } from "next";
 
 /**
- * Search engines may index the public site (V1's robots.txt, plus the V2
- * private areas). AI crawlers and SEO/data scrapers are refused site-wide:
- * the data is available through the API under its own terms, not for
- * bulk harvesting or model training.
+ * Search engines and AI search may read the public site (V1's robots.txt, plus
+ * the V2 private areas). AI search covers both the bots fetching a page because
+ * a user asked (ChatGPT-User, Claude-User...) and the ones indexing for AI
+ * search answers (OAI-SearchBot, PerplexityBot...): they fall under the "*"
+ * rule. AI training crawlers and SEO/data scrapers are refused site-wide: the
+ * data is available through the API under its own terms, not for bulk
+ * harvesting or model training.
  */
 
-// AI training / AI assistant crawlers.
+// AI training and bulk collection crawlers.
 const AI_BOTS = [
   "GPTBot",
-  "ChatGPT-User",
-  "OAI-SearchBot",
   "ClaudeBot",
-  "Claude-User",
-  "Claude-SearchBot",
   "anthropic-ai",
   "Google-Extended",
   "GoogleOther",
   "Applebot-Extended",
   "CCBot",
-  "PerplexityBot",
-  "Perplexity-User",
   "Bytespider",
   "meta-externalagent",
-  "meta-externalfetcher",
   "FacebookBot",
   "Amazonbot",
   "cohere-ai",
@@ -41,8 +37,6 @@ const AI_BOTS = [
   "YouBot",
   "AI2Bot",
   "Ai2Bot-Dolma",
-  "DuckAssistBot",
-  "MistralAI-User",
   "PanguBot",
   "Timpibot",
   "omgili",

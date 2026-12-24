@@ -11,12 +11,12 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { requireDashboardOrgAccess } from "@/lib/dashboard-rbac";
 import { getAdminOrganization } from "@/lib/admin-organizations";
-import { listOrganizationRolesWithPermissions, listOrganizationMemberRoleLinks, listOrganizationRoles } from "@/lib/organization-roles-data";
+import { listOrganizationRolesWithPermissions, listOrganizationMemberRoleLinks } from "@/lib/organization-roles-data";
 import { parseEntityId } from "@/lib/entity-id";
 import type { AppLocale } from "@/i18n/routing";
 import { redirect } from "@/i18n/navigation";
 import { OrgRoleManager } from "@/components/dashboard/org-role-manager";
-import { OrgMemberRoleLinksPanel } from "@/components/dashboard/org-member-role-links-panel";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; organizationId: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -37,18 +37,16 @@ export default async function DashboardOrganizationPermissionsPage({ params }: {
   const organization = await getAdminOrganization(id);
   if (!organization) notFound();
 
-  const [t, roles, roleSummaries, memberRoleLinks] = await Promise.all([
+  const [t, roles, memberRoleLinks] = await Promise.all([
     getTranslations({ locale, namespace: "dashboard.permissions" }),
     listOrganizationRolesWithPermissions(id),
-    listOrganizationRoles(id),
     listOrganizationMemberRoleLinks(id),
   ]);
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
-      <OrgRoleManager organizationId={id} maxPermissions={organization.maxPermissions} initialRoles={roles} />
-      <OrgMemberRoleLinksPanel organizationId={id} roles={roleSummaries} initialLinks={memberRoleLinks} />
+      <PageHeader variant="plain" title={t("title")} subtitle={organization.name} />
+      <OrgRoleManager organizationId={id} maxPermissions={organization.maxPermissions} initialRoles={roles} initialLinks={memberRoleLinks} />
     </div>
   );
 }

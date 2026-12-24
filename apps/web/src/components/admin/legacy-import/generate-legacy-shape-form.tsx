@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - generate-legacy-shape-form
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -11,11 +11,12 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FormField } from "@/components/admin/form-field";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { generateLegacyBracketShape } from "@/actions/admin-legacy-bracket-import";
 import type { BracketFormat } from "@/actions/admin-bracket-editor";
 import { useGame } from "@/lib/use-game";
@@ -56,43 +57,35 @@ export function GenerateLegacyShapeForm({ stageId, onGenerated }: { stageId: num
   }
 
   return (
-    <div className="flex flex-wrap items-end gap-3 rounded-md border bg-muted/30 p-3">
-      <FormField label={tEditor("templateFormat")} htmlFor="legacy-import-format" className="w-56">
-        <Select
-          items={Object.fromEntries(FORMATS.map((f) => [f, tEditor(`format.${f}`)]))}
+    <div className="flex flex-wrap items-end gap-3 rounded-2xl border bg-card p-4">
+      <AdminField label={tEditor("templateFormat")} htmlFor="legacy-import-format" className="w-56">
+        <AdminSelectField
+          id="legacy-import-format"
+          searchable={false}
+          options={FORMATS.map((f) => ({ value: f, label: tEditor(`format.${f}`) }))}
           value={format}
-          onValueChange={(v) => v && setFormat(v as BracketFormat)}
-        >
-          <SelectTrigger id="legacy-import-format" className="w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {FORMATS.map((f) => (
-              <SelectItem key={f} value={f}>
-                {tEditor(`format.${f}`)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </FormField>
+          onValueChange={(v) => setFormat(v as BracketFormat)}
+        />
+      </AdminField>
 
-      <FormField label={tEditor("fieldBestOf")} htmlFor="legacy-import-best-of" className="w-24">
+      <AdminField label={tEditor("fieldBestOf")} htmlFor="legacy-import-best-of" className="w-24">
         <Input id="legacy-import-best-of" type="number" min={1} value={bestOf} onChange={(e) => setBestOf(e.target.value)} />
-      </FormField>
+      </AdminField>
 
-      <FormField label={tEditor("fieldGrandFinalBestOf")} htmlFor="legacy-import-gf-best-of" className="w-24">
+      <AdminField label={tEditor("fieldGrandFinalBestOf")} htmlFor="legacy-import-gf-best-of" className="w-24">
         <Input id="legacy-import-gf-best-of" type="number" min={1} value={grandFinalBestOf} onChange={(e) => setGrandFinalBestOf(e.target.value)} />
-      </FormField>
+      </AdminField>
 
-      <FormField label={tEditor("slotCountLabel")} htmlFor="legacy-import-slot-count" className="w-24">
+      <AdminField label={tEditor("slotCountLabel")} htmlFor="legacy-import-slot-count" className="w-24">
         <Input id="legacy-import-slot-count" type="number" min={2} value={slotCount} onChange={(e) => setSlotCount(e.target.value)} />
-      </FormField>
+      </AdminField>
 
       <Button onClick={() => setConfirmOpen(true)} disabled={isPending || !canGenerate}>
+        {isPending && <Spinner />}
         {isPending ? t("generating") : t("generateButton")}
       </Button>
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={t("generateButton")}
@@ -100,6 +93,7 @@ export function GenerateLegacyShapeForm({ stageId, onGenerated }: { stageId: num
         confirmLabel={t("generateButton")}
         cancelLabel={tEditor("cancel")}
         onConfirm={handleGenerate}
+        destructive
       />
     </div>
   );

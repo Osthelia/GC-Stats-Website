@@ -291,7 +291,6 @@ export type TeamAchievement = {
   tournamentName: string;
   category: string | null;
   placement: number;
-  placementLabel: string | null;
   endDate: string | null;
 };
 
@@ -301,7 +300,6 @@ export async function getTeamAchievements(game: GameSlug, teamId: number): Promi
     .select({
       qualificationId: stageQualifications.id,
       placement: stageQualifications.placement,
-      placementLabel: stageQualifications.placementLabel,
       tournamentId: tournaments.id,
       tournamentName: tournaments.name,
       category: tournaments.category,

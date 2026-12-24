@@ -11,14 +11,14 @@ import { gameHasSeriesGames } from "@gc-stats/db/game";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { getAdminMatch, getLeagueGameDraft } from "@/lib/admin-matches";
 import { after } from "next/server";
 import { fetchChampionNamesForPatch, syncIconsOfPatch } from "@/lib/data-dragon-client";
 import { listTournamentEntrants } from "@/lib/admin-tournament-detail";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
-import { MatchVsBanner } from "@/components/admin/match-vs-banner";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { LeagueGameDraftEditor } from "@/components/admin/league-game-draft-editor";
 import { gameFromParams } from "@/lib/game";
 
@@ -66,19 +66,16 @@ export default async function AdminLeagueGameDraftPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <Link href={`/admin/tournaments/${tournId}/matches/${id}`} className="text-sm text-muted-foreground hover:text-foreground">
-        {draftT("backToMatch")}
-      </Link>
-
-      <MatchVsBanner entrantAName={entrantName(match.entrantAId)} entrantBName={entrantName(match.entrantBId)} />
-
-      <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-bold">{draftT("title", { order: draft.order })}</h1>
-        <p>{draftT("description")}</p>
-      </div>
+      <PageHeader
+        variant="plain"
+        back={<AdminBackLink href={`/admin/tournaments/${tournId}/matches/${id}`} label={draftT("backToMatch")} />}
+        title={draftT("title", { order: draft.order })}
+        subtitle={`${entrantName(match.entrantAId)} ${t("vsLabel")} ${entrantName(match.entrantBId)}`}
+        description={draftT("description")}
+      />
 
       {draft.draftImportDiffers && (
-        <p role="alert" className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+        <p role="alert" className="rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">
           {draftT("differsWarning")}
         </p>
       )}

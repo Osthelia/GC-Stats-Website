@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - rate-limit
  *
  * Per API key rate limit of the API, on top of lib/rate-limit.ts.
@@ -13,7 +13,7 @@ import type { ResolvedApiKey } from "./auth";
 const WINDOW_MS = 60_000;
 /**
  * Partner keys: their own per minute limit, `null` = unlimited. Public keys: the per second
- * limit of /admin/settings, shared by every public key of the same account. `cost` lets a heavier endpoint
+ * limit of /admin/api-keys/settings, shared by every public key of the same account. `cost` lets a heavier endpoint
  * (teams/players = 10) consume more of the window per call. Returns true when the call is allowed.
  */
 export async function checkRateLimit(

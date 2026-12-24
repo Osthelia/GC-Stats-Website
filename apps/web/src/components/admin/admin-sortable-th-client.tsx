@@ -9,7 +9,7 @@
 "use client";
 
 import { ChevronUp, ChevronDown } from "lucide-react";
-import { TableHead } from "@/components/ui/table";
+import { TableHead } from "@osthelia/dashboard-ui/components/table";
 import { cn } from "@/lib/utils";
 
 /**
@@ -36,7 +36,11 @@ export function AdminSortableThClient<Col extends string>({
   const active = sort === col;
   return (
     <TableHead className={className}>
-      <button type="button" onClick={() => onSort(col)} className="group inline-flex items-center gap-1 text-foreground select-none hover:text-primary">
+      <button
+        type="button"
+        onClick={() => onSort(col)}
+        className="group inline-flex items-center gap-1 text-foreground select-none hover:text-primary active:translate-y-px"
+      >
         {label}
         <span className="flex flex-col -space-y-0.5">
           <ChevronUp className={cn("size-2.5 opacity-30 group-hover:opacity-70", active && direction === "asc" && "text-primary opacity-100")} />

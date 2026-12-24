@@ -10,7 +10,7 @@
  */
 
 import crypto from "node:crypto";
-import { getDiscordAccessToken } from "@/lib/discord-guild-membership";
+import { ostheliaServer } from "@/lib/osthelia";
 import { customBotToken, getGuildSettings, listGuildSettings, resolveBotToken } from "./settings";
 import type { DiscordBotChannel, DiscordBotGuild } from "./shared";
 
@@ -21,7 +21,7 @@ const MANAGE_GUILD = BigInt(0x20);
 // Guild text and announcement channels.
 const TEXT_CHANNEL_TYPES = [0, 5];
 
-type UserGuild = { id: string; name: string; icon: string | null; owner: boolean; permissions: string };
+type UserGuild = NonNullable<Awaited<ReturnType<typeof ostheliaServer.discord.guilds>>["guilds"]>[number];
 
 export type GuildsResult = { ok: true; guilds: DiscordBotGuild[] } | { ok: false; error: "notLinked" | "unavailable" };
 
@@ -119,12 +119,14 @@ function canManage(guild: UserGuild): boolean {
 
 /** Servers the user owns or holds Administrator or Manage Server on, read live from their Discord account. */
 export async function listManageableGuilds(userId: string): Promise<GuildsResult> {
-  // The default bot's server list does not depend on the user, so it loads while the token resolves.
+  // The default bot's server list does not depend on the user, so it loads alongside the user's.
   const defaultBotGuildIdsPromise = listBotGuildIds(process.env.GCS_DISCORD_BOT_TOKEN ?? null);
-  const accessToken = await getDiscordAccessToken(userId);
-  if (!accessToken) return { ok: false, error: "notLinked" };
-
-  const userGuilds = await discordGet<UserGuild[]>("/users/@me/guilds", `Bearer ${accessToken}`);
+  const answer = await ostheliaServer.discord.guilds(userId).catch((error) => {
+    console.warn("[discord-bot] failed to list the user's servers", error);
+    return null;
+  });
+  if (answer && !answer.discord_id) return { ok: false, error: "notLinked" };
+  const userGuilds = answer?.guilds;
   if (!userGuilds) return { ok: false, error: "unavailable" };
 
   const manageable = userGuilds.filter(canManage);

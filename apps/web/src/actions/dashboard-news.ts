@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - dashboard-news
  *
  * Dashboard server actions for writing news articles, either individually
@@ -13,18 +13,21 @@
 "use server";
 
 import { eq, ne, and } from "drizzle-orm";
+import { updateTag } from "next/cache";
 import { adminDb as db } from "@gc-stats/db/client";
 import { newsAuthors, users, ORGANIZATION_PERMISSIONS, gameTables } from "@gc-stats/db";
 import { storeNewsImage, deleteNewsImage, newsImageUrl, validateImageBuffer } from "@gc-stats/storage";
 import { requireDashboardOrgActor, requireAuthorActor, hasOrgPermission, type DashboardOrgMembership } from "@/lib/dashboard-rbac";
-import { getOrCreateAuthorProfileId, isNewsLanguageActive, scopeCondition, type DashboardNewsScope } from "@/lib/dashboard-news-data";
+import { getOrCreateAuthorProfileId, scopeCondition, type DashboardNewsScope } from "@/lib/dashboard-news-data";
 import { logActivity, diffChanges, type ActivityChanges, type ActivityEvent } from "@/lib/activity-log";
-import { sanitizeNewsContent } from "@/lib/news-content-sanitize";
+import { isNewsContentEmpty, sanitizeNewsContent } from "@/lib/news-content-sanitize";
 import { searchTeamsQuery, type TeamPickerResult } from "@/lib/team-search";
 import { searchPeopleQuery, type PersonPickerResult } from "@/lib/person-search";
 import { searchTournamentsQuery, type TournamentPickerResult } from "@/lib/tournament-search";
 import { searchNewsAuthorsQuery, type NewsAuthorPickerResult } from "@/lib/news-author-search";
 import { slugify } from "@/lib/entity-id";
+import { NEWS_LANGUAGES_TAG } from "@/lib/cache-tags";
+import { isSiteLocale } from "@/i18n/routing";
 import { parseIsoInstant } from "@/lib/datetime-local";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -154,14 +157,13 @@ async function validateArticle(
 
   const lang = input.lang.trim();
   if (!lang) fieldErrors.lang = "required";
-  else if (!(await isNewsLanguageActive(lang))) fieldErrors.lang = "invalid";
+  else if (!isSiteLocale(lang)) fieldErrors.lang = "invalid";
 
   const excerpt = input.excerpt.trim();
   if (excerpt.length > 500) fieldErrors.excerpt = "tooLong";
 
   const content = sanitizeNewsContent(input.content);
-  const isContentEmpty = content.replace(/[<>]/g, "").trim().length === 0;
-  if (isContentEmpty) fieldErrors.content = "required";
+  if (isNewsContentEmpty(content)) fieldErrors.content = "required";
 
   return { fieldErrors, slug, content };
 }
@@ -240,6 +242,7 @@ export async function updateDashboardNewsArticle(
   if (Object.keys(changes).length > 0)
     await logNews({ userId, organizationId, newsId, event: "updated", description: `Updated news article #${newsId} (${values.title})`, changes });
 
+  updateTag(NEWS_LANGUAGES_TAG);
   return { ok: true, id: newsId };
 }
 
@@ -295,6 +298,7 @@ export async function publishDashboardNewsArticle(
     },
   });
 
+  updateTag(NEWS_LANGUAGES_TAG);
   return { ok: true };
 }
 
@@ -323,6 +327,7 @@ export async function unpublishDashboardNewsArticle(game: GameSlug, organization
     changes: { status: { old: "published", new: "draft" } },
   });
 
+  updateTag(NEWS_LANGUAGES_TAG);
   return { ok: true };
 }
 
@@ -464,6 +469,7 @@ export async function archiveDashboardNewsArticle(game: GameSlug, organizationId
     section: "status",
     changes: { status: { old: existing.status, new: "archived" } },
   });
+  updateTag(NEWS_LANGUAGES_TAG);
   return { ok: true };
 }
 
@@ -509,6 +515,7 @@ export async function deleteDashboardNewsArticle(game: GameSlug, organizationId:
   await logNews({ userId, organizationId, newsId, event: "deleted", description: `Deleted news article #${newsId} (${existing.title})` });
   await Promise.all(images.map((img) => deleteNewsImage(img.id).catch(() => {})));
 
+  updateTag(NEWS_LANGUAGES_TAG);
   return { ok: true };
 }
 

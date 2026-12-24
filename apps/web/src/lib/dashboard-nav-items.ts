@@ -23,9 +23,10 @@ import {
   Radio,
   Film,
   ScrollText,
-  Swords,
   Webhook,
   Bot,
+  ChartColumn,
+  MessageSquare,
 } from "lucide-react";
 import { ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 
@@ -40,8 +41,8 @@ export type DashboardNavItem = {
   permission?: string;
   /** Hidden for an organization linked to a team (no public profile, its staff comes from the team, no production credits). */
   hiddenForTeamLinked?: boolean;
-  /** Only exists for games with a veto system (Valorant), hidden while browsing another game. */
-  vetoOnly?: boolean;
+  /** Only for an organization granted the Data Explorer. */
+  requiresDataExplorer?: boolean;
 };
 
 // Mirrors admin-nav-items.ts's shape (top item + collapsible groups, shared
@@ -79,7 +80,6 @@ export const DASHBOARD_ORG_NAV_GROUPS: { key: string; labelKey: string; items: D
     items: [
       { href: (id) => `/dashboard/${id}/streams`, labelKey: "streams", icon: Radio, permission: ORGANIZATION_PERMISSIONS.streamsView },
       { href: (id) => `/dashboard/${id}/vods`, labelKey: "vods", icon: Film, permission: ORGANIZATION_PERMISSIONS.vodsLink },
-      { href: (id) => `/dashboard/${id}/veto`, labelKey: "veto", icon: Swords, permission: ORGANIZATION_PERMISSIONS.vetoManage, vetoOnly: true },
     ],
   },
   {
@@ -88,6 +88,7 @@ export const DASHBOARD_ORG_NAV_GROUPS: { key: string; labelKey: string; items: D
     items: [
       { href: (id) => `/dashboard/${id}/api-keys`, labelKey: "apiKeys", icon: KeySquare, permission: ORGANIZATION_PERMISSIONS.apiKeysManage },
       { href: (id) => `/dashboard/${id}/webhooks`, labelKey: "webhooks", icon: Webhook, permission: ORGANIZATION_PERMISSIONS.apiKeysManage },
+      { href: (id) => `/dashboard/${id}/data-explorer`, labelKey: "dataExplorer", icon: ChartColumn, ownerOnly: true, requiresDataExplorer: true },
     ],
   },
 ];
@@ -132,6 +133,12 @@ export const DASHBOARD_DISCORD_NAV_ITEMS: { href: string; labelKey: string; icon
   { href: DASHBOARD_DISCORD_HREF, labelKey: "discordServers", icon: Bot },
 ];
 
+/** The Twitch bot space (/dashboard/twitch), gated by a linked Twitch account. */
+export const DASHBOARD_TWITCH_HREF = "/dashboard/twitch";
+export const DASHBOARD_TWITCH_NAV_ITEMS: { href: string; labelKey: string; icon: ComponentType<{ className?: string }>; exact?: boolean }[] = [
+  { href: DASHBOARD_TWITCH_HREF, labelKey: "twitchChannel", icon: MessageSquare },
+];
+
 /** Resolves any /dashboard/{id}/*, /dashboard/author/* or /dashboard/api-keys/* pathname to its nav item's labelKey, mirroring matchAdminNavItem — used by dashboard-header.tsx to name the current page. */
 export function matchDashboardNavItemLabel(pathname: string): string {
   if (pathname === DASHBOARD_HOME_HREF) return "overview";
@@ -142,6 +149,7 @@ export function matchDashboardNavItemLabel(pathname: string): string {
     return authorItem?.labelKey ?? "myArticles";
   }
   if (isDashboardPathIn(pathname, DASHBOARD_DISCORD_HREF)) return "discordServers";
+  if (isDashboardPathIn(pathname, DASHBOARD_TWITCH_HREF)) return "twitchChannel";
   if (isDashboardPathIn(pathname, "/dashboard/api-keys/webhooks")) return "webhooks";
   if (isDashboardPathIn(pathname, "/dashboard/api-keys")) return "myApiKeys";
   const suffix = pathname.replace(/^\/dashboard\/\d+/, "");

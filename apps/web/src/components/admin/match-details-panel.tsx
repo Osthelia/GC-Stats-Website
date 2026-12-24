@@ -12,14 +12,15 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { DateTimeInput } from "@/components/ui/datetime-input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { DateTimeInput } from "@/components/admin/admin-datetime-input";
 import { EntrantSelect } from "@/components/admin/entrant-select";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { FormField } from "@/components/admin/form-field";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import {
   updateMatchDetails,
   reportMatchResult,
@@ -28,7 +29,7 @@ import {
   type MatchDetailsFieldErrors,
   type ReportResultFieldErrors,
 } from "@/actions/admin-matches";
-import { matchStatusBadgeClass } from "@/lib/status-colors";
+import { matchStatusBadgeVariant } from "@/lib/status-colors";
 import type { AdminMatchDetail } from "@/lib/admin-matches";
 import { useGame } from "@/lib/use-game";
 
@@ -70,6 +71,14 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
   const [label, setLabel] = useState(match.label ?? "");
   const [scoreA, setScoreA] = useState(match.scoreA !== null ? String(match.scoreA) : "");
   const [scoreB, setScoreB] = useState(match.scoreB !== null ? String(match.scoreB) : "");
+
+  /** Picking another team than the stored one empties the score fields, the old result does not apply to it. */
+  function changeEntrant(set: (value: string) => void, stored: number | null, id: number | null) {
+    set(id === null ? ENTRANT_NONE : String(id));
+    if (stored === null || stored === id) return;
+    setScoreA("");
+    setScoreB("");
+  }
 
   const bothEntrantsSet = entrantAId !== ENTRANT_NONE && entrantBId !== ENTRANT_NONE;
   // BYE: exactly one team set, the empty side gets -1 and the present team wins.
@@ -168,80 +177,87 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
     });
   }
 
+  const statusSelectOptions = statusOptions.map((v) => ({ value: v, label: t(`status.${v}`) }));
+  const bestOfOptions = BEST_OF_VALUES.map((v) => ({ value: v, label: `BO${v}` }));
+
   return (
-    <Card>
-      <CardHeader className="flex-row items-center justify-between space-y-0">
-        <CardTitle className="flex items-center gap-2 text-base">
-          {t("detailsHeading")}
-          <Badge className={matchStatusBadgeClass(match.status)}>{t(`status.${match.status}`)}</Badge>
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        {locked && <p className="rounded-md border bg-amber-500/10 px-4 py-3 text-sm text-amber-500">{t("completedLockedNotice")}</p>}
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        handleSave();
+      }}
+    >
+      <AdminSectionCard
+        title={
+          <span className="flex items-center gap-2">
+            {t("detailsHeading")}
+            <Badge variant={matchStatusBadgeVariant(match.status)}>{t(`status.${match.status}`)}</Badge>
+          </span>
+        }
+        contentClassName="flex flex-col gap-4"
+      >
+        {locked && <p className="rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">{t("completedLockedNotice")}</p>}
         {(resultErr("winnerId") || resultErr("matchId")) && (
-          <p role="alert" className="rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+          <p role="alert" className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
             {resultErr("winnerId") ?? resultErr("matchId")}
           </p>
         )}
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <FormField label={t("fieldEntrantA")} htmlFor="m-entrant-a" error={detailsErr("entrantAId")}>
+          <AdminField label={t("fieldEntrantA")} htmlFor="m-entrant-a" error={detailsErr("entrantAId")}>
             <EntrantSelect
               id="m-entrant-a"
               value={entrantAId === ENTRANT_NONE ? null : Number(entrantAId)}
               entrants={entrants}
-              onChange={(id) => setEntrantAId(id === null ? ENTRANT_NONE : String(id))}
+              onChange={(id) => changeEntrant(setEntrantAId, match.entrantAId, id)}
               noneLabel={t("entrantNone")}
               disabled={locked || !canManage}
               invalid={!!detailsErr("entrantAId")}
             />
-          </FormField>
-          <FormField label={t("fieldEntrantB")} htmlFor="m-entrant-b" error={detailsErr("entrantBId")}>
+          </AdminField>
+          <AdminField label={t("fieldEntrantB")} htmlFor="m-entrant-b" error={detailsErr("entrantBId")}>
             <EntrantSelect
               id="m-entrant-b"
               value={entrantBId === ENTRANT_NONE ? null : Number(entrantBId)}
               entrants={entrants}
-              onChange={(id) => setEntrantBId(id === null ? ENTRANT_NONE : String(id))}
+              onChange={(id) => changeEntrant(setEntrantBId, match.entrantBId, id)}
               noneLabel={t("entrantNone")}
               disabled={locked || !canManage}
               invalid={!!detailsErr("entrantBId")}
             />
-          </FormField>
+          </AdminField>
 
-          <FormField label={t("fieldStatus")} htmlFor="m-status" required error={detailsErr("status")}>
-            <Select
-              items={Object.fromEntries(statusOptions.map((v) => [v, t(`status.${v}`)]))}
+          <AdminField label={t("fieldStatus")} htmlFor="m-status" required error={detailsErr("status")}>
+            <AdminSelectField
+              id="m-status"
+              searchable={false}
+              className="w-full"
               value={status}
-              onValueChange={(v) => v && setStatus(v as StatusValue)}
-            >
-              <SelectTrigger id="m-status" className="w-full" disabled={!canManage}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {statusOptions.map((v) => (
-                  <SelectItem key={v} value={v}>
-                    {t(`status.${v}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
-          <FormField label={t("fieldBestOf")} htmlFor="m-best-of" required error={detailsErr("bestOf")}>
-            <Select items={Object.fromEntries(BEST_OF_VALUES.map((v) => [v, `BO${v}`]))} value={bestOf} onValueChange={(v) => v && setBestOf(v)}>
-              <SelectTrigger id="m-best-of" className="w-full" disabled={!canManage}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {BEST_OF_VALUES.map((v) => (
-                  <SelectItem key={v} value={v}>
-                    BO{v}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
+              options={statusSelectOptions}
+              onValueChange={(v) => setStatus(v as StatusValue)}
+              disabled={!canManage}
+              invalid={!!detailsErrors.status}
+            />
+          </AdminField>
+          <AdminField label={t("fieldBestOf")} htmlFor="m-best-of" required error={detailsErr("bestOf")}>
+            <AdminSelectField
+              id="m-best-of"
+              searchable={false}
+              className="w-full"
+              value={bestOf}
+              options={bestOfOptions}
+              onValueChange={setBestOf}
+              disabled={!canManage}
+              invalid={!!detailsErrors.bestOf}
+            />
+          </AdminField>
 
-          <FormField label={t("fieldScoreA")} htmlFor="m-score-a" error={resultErr("score")}>
+          <AdminField
+            label={t("fieldScoreA")}
+            htmlFor="m-score-a"
+            error={resultErr("score")}
+            hint={noEntrantSet ? t("resultNeedsBothEntrants") : t("scoreForfeitHint")}
+          >
             <Input
               id="m-score-a"
               type="number"
@@ -251,8 +267,8 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
               disabled={scoresDisabled}
               aria-invalid={!!resultErrors.score}
             />
-          </FormField>
-          <FormField label={t("fieldScoreB")} htmlFor="m-score-b" error={resultErr("score")}>
+          </AdminField>
+          <AdminField label={t("fieldScoreB")} htmlFor="m-score-b" error={resultErr("score")}>
             <Input
               id="m-score-b"
               type="number"
@@ -262,22 +278,13 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
               disabled={scoresDisabled}
               aria-invalid={!!resultErrors.score}
             />
-          </FormField>
-          <p className="-mt-2 text-xs text-muted-foreground md:col-span-2">{noEntrantSet ? t("resultNeedsBothEntrants") : t("scoreForfeitHint")}</p>
+          </AdminField>
 
-          <div className="md:col-span-2">
-            <FormField label={t("fieldScheduledAt")} htmlFor="m-scheduled-at" error={detailsErr("scheduledAt")}>
-              <DateTimeInput
-                id="m-scheduled-at"
-                value={scheduledAt}
-                onChange={setScheduledAt}
-                disabled={!canManage}
-                aria-invalid={!!detailsErrors.scheduledAt}
-              />
-            </FormField>
-          </div>
+          <AdminField className="md:col-span-2" label={t("fieldScheduledAt")} htmlFor="m-scheduled-at" error={detailsErr("scheduledAt")}>
+            <DateTimeInput id="m-scheduled-at" value={scheduledAt} onChange={setScheduledAt} disabled={!canManage} aria-invalid={!!detailsErrors.scheduledAt} />
+          </AdminField>
 
-          <FormField label={t("fieldPatch")} htmlFor="m-patch" error={detailsErr("patch")}>
+          <AdminField label={t("fieldPatch")} htmlFor="m-patch" error={detailsErr("patch")}>
             <Input
               id="m-patch"
               placeholder="9.03"
@@ -286,20 +293,21 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
               disabled={!canManage}
               aria-invalid={!!detailsErrors.patch}
             />
-          </FormField>
-          <FormField label={t("fieldLabel")} htmlFor="m-label" error={detailsErr("label")}>
+          </AdminField>
+          <AdminField label={t("fieldLabel")} htmlFor="m-label" error={detailsErr("label")}>
             <Input id="m-label" value={label} onChange={(e) => setLabel(e.target.value)} disabled={!canManage} aria-invalid={!!detailsErrors.label} />
-          </FormField>
+          </AdminField>
         </div>
 
         {canManage && (
           <div>
-            <Button onClick={handleSave} disabled={isPending}>
+            <Button type="submit" disabled={isPending}>
+              {isPending && <Spinner />}
               {isPending ? t("saving") : t("save")}
             </Button>
           </div>
         )}
-      </CardContent>
-    </Card>
+      </AdminSectionCard>
+    </form>
   );
 }

@@ -13,11 +13,10 @@ import { useGame } from "@/lib/use-game";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { createContainerSet, updateContainerSet, type ContainerFieldErrors } from "@/actions/admin-containers";
 import type { AdminContainerRow } from "@/lib/admin-tournament-detail";
 import type { SetOption } from "@/components/admin/container-dialog";
@@ -76,70 +75,51 @@ export function SetDialog({
 
   const err = (field: keyof ContainerFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
 
-  const riotClientItems = { [NO_CLIENT_VALUE]: t("riotClientUnset"), esports: t("riotClientEsports"), region: t("riotClientRegion") };
+  const riotClientOptions = [
+    { value: NO_CLIENT_VALUE, label: t("riotClientUnset") },
+    { value: "esports", label: t("riotClientEsports") },
+    { value: "region", label: t("riotClientRegion") },
+  ];
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{existing ? t("setEditTitle") : t("setAddTitle")}</DialogTitle>
-          <DialogDescription>{existing ? t("setEditDescription") : t("setAddDescription")}</DialogDescription>
-        </DialogHeader>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={existing ? t("setEditTitle") : t("setAddTitle")}
+      description={existing ? t("setEditDescription") : t("setAddDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+    >
+      <AdminField label={t("fieldContainerName")} htmlFor="set-name" required error={err("name")}>
+        <Input id="set-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!fieldErrors.name} />
+      </AdminField>
 
-        <div className="flex flex-col gap-4 py-2">
-          <FormField label={t("fieldContainerName")} htmlFor="set-name" required error={err("name")}>
-            <Input id="set-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!fieldErrors.name} />
-          </FormField>
+      {existing && game === "valorant" && (
+        <AdminField label={t("fieldRiotClient")} htmlFor="set-riot-client" error={err("riotClient")} hint={t("fieldRiotClientHint")}>
+          <AdminSelectField
+            id="set-riot-client"
+            searchable={false}
+            value={riotClient}
+            options={riotClientOptions}
+            onValueChange={(v) => v && setRiotClient(v)}
+            invalid={!!fieldErrors.riotClient}
+          />
+        </AdminField>
+      )}
 
-          {existing && game === "valorant" && (
-            <FormField label={t("fieldRiotClient")} htmlFor="set-riot-client" error={err("riotClient")} hint={t("fieldRiotClientHint")}>
-              <Select items={riotClientItems} value={riotClient} onValueChange={(v) => setRiotClient(String(v))}>
-                <SelectTrigger id="set-riot-client" className="w-full" aria-invalid={!!fieldErrors.riotClient}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {Object.entries(riotClientItems).map(([value, label]) => (
-                    <SelectItem key={value} value={value}>
-                      {label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
-          )}
-
-          {!existing && sets.length > 0 && (
-            <FormField label={t("fieldParentSet")} htmlFor="set-parent" error={err("parentId")} hint={t("fieldParentSetHint")}>
-              <Select
-                items={{ [ROOT_VALUE]: t("parentSetNone"), ...Object.fromEntries(sets.map((s) => [String(s.id), s.label])) }}
-                value={parentId}
-                onValueChange={(v) => setParentId(String(v))}
-              >
-                <SelectTrigger id="set-parent" className="w-full" aria-invalid={!!fieldErrors.parentId}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={ROOT_VALUE}>{t("parentSetNone")}</SelectItem>
-                  {sets.map((s) => (
-                    <SelectItem key={s.id} value={String(s.id)}>
-                      {s.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
-          )}
-        </div>
-
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSubmit} disabled={isPending}>
-            {isPending ? t("saving") : t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      {!existing && sets.length > 0 && (
+        <AdminField label={t("fieldParentSet")} htmlFor="set-parent" error={err("parentId")} hint={t("fieldParentSetHint")}>
+          <AdminSelectField
+            id="set-parent"
+            value={parentId}
+            options={[{ value: ROOT_VALUE, label: t("parentSetNone") }, ...sets.map((s) => ({ value: String(s.id), label: s.label }))]}
+            onValueChange={(v) => v && setParentId(v)}
+            invalid={!!fieldErrors.parentId}
+          />
+        </AdminField>
+      )}
+    </AdminFormDialog>
   );
 }

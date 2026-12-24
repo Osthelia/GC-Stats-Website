@@ -13,7 +13,7 @@ import { ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 import { requireDashboardOrgAccess, hasOrgPermission } from "@/lib/dashboard-rbac";
 import { getAdminOrganization } from "@/lib/admin-organizations";
 import { listOrganizationStreamChannelRows, listOrganizationStreamLinks } from "@/lib/dashboard-streams-data";
-import { listActiveNewsLanguages } from "@/lib/news-languages";
+import { listSiteLanguages } from "@/lib/news-languages";
 import { parseEntityId } from "@/lib/entity-id";
 import { getOrganizationLinkedTeams } from "@/lib/organization-team-link";
 import type { AppLocale } from "@/i18n/routing";
@@ -54,17 +54,13 @@ export default async function DashboardOrganizationStreamsPage({ params }: { par
     getAdminOrganization(id),
     listOrganizationStreamChannelRows(game, id),
     listOrganizationStreamLinks(game, id),
-    listActiveNewsLanguages(),
+    listSiteLanguages(),
     getOrganizationLinkedTeams(game, id),
   ]);
   if (!organization) notFound();
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
       {linkedTeams.length > 0 && (
         <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
           {t("teamScopeHint", { teams: linkedTeams.map((team) => team.name).join(", ") })}
@@ -72,10 +68,11 @@ export default async function DashboardOrganizationStreamsPage({ params }: { par
       )}
       <OrgStreamsPanel
         organizationId={id}
-        initialChannels={channels}
-        initialLinks={links}
+        title={t("title")}
+        hint={t("subtitle")}
+        channels={channels}
+        links={links}
         languages={languages}
-        canView={canView}
         canEdit={hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.streamsEdit)}
         canDelete={hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.streamsDelete)}
         canLink={hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.streamsLink)}

@@ -14,7 +14,7 @@ import { cache } from "react";
 import { eq, and, isNull } from "drizzle-orm";
 import { GAMES, type GameSlug } from "@gc-stats/db/game";
 import { db } from "@gc-stats/db/client";
-import { roles, rolePermissions, permissions, userRoles, GAME_PERMISSIONS } from "@gc-stats/db";
+import { roles, rolePermissions, permissions, userRoles, GAME_PERMISSIONS, gamePermission } from "@gc-stats/db";
 import { getSession } from "@/lib/session";
 import { isGamePublic } from "@/lib/public-games";
 import { redirect } from "@/i18n/navigation";
@@ -26,7 +26,7 @@ export type CurrentUserAccess = {
   userId: string;
   isSuperAdmin: boolean;
   permissions: Set<string>;
-  /** Admin access that applies to the requested game: a role for every game or for that game (every-game roles only without `game`). */
+  /** Admin access for the requested game, or for every game without `game`. */
   isGameAdmin: boolean;
 };
 
@@ -37,40 +37,27 @@ export type CurrentUserAccess = {
  * all; see apps/web/src/lib/dashboard-rbac.ts.
  * Deduplicated per request (layout, headers and dashboard checks all call it).
  *
- * A role can be assigned to every game (user_roles.game null) or to a single
- * one. Without `game` only the every-game assignments count, with `game` the
- * ones limited to that game count too. Holding admin.access through any
- * assignment lets the user into /admin. A super admin role limited to a game
- * is only an admin of that game's content.
+ * Permissions over per-game content are stored once per game. The set returned
+ * carries base names: with `game`, the ones held for that game, without it, the
+ * ones held for every game. `admin.access` for any game lets the user into /admin.
  */
 export const getGlobalAccess = cache(async (userId: string, game?: GameSlug): Promise<CurrentUserAccess> => {
   const rows = await db
-    .select({
-      isSuperAdmin: roles.isSuperAdmin,
-      permissionName: permissions.name,
-      assignedGame: userRoles.game,
-    })
+    .select({ isSuperAdmin: roles.isSuperAdmin, permissionName: permissions.name })
     .from(userRoles)
     .innerJoin(roles, eq(roles.id, userRoles.roleId))
     .leftJoin(rolePermissions, eq(rolePermissions.roleId, roles.id))
     .leftJoin(permissions, eq(permissions.id, rolePermissions.permissionId))
     .where(and(eq(userRoles.userId, userId), eq(roles.scopeType, "global"), isNull(userRoles.scopeId)));
 
-  const perms = new Set<string>();
-  let isSuperAdmin = false;
-  let isGameAdmin = false;
-  for (const row of rows) {
-    const applies = row.assignedGame === null || row.assignedGame === game;
-    if (row.isSuperAdmin && row.assignedGame === null) isSuperAdmin = true;
-    if (row.isSuperAdmin && row.assignedGame !== null) {
-      perms.add(ADMIN_ACCESS_PERMISSION);
-      if (applies) for (const permission of GAME_PERMISSIONS) perms.add(permission);
-    }
-    if (applies && (row.isSuperAdmin || row.permissionName === ADMIN_ACCESS_PERMISSION)) isGameAdmin = true;
-    // A role limited to a game only grants the content permissions of that game.
-    const allowed = row.assignedGame === null || (GAME_PERMISSIONS as readonly string[]).includes(row.permissionName ?? "");
-    if (row.permissionName && ((applies && allowed) || row.permissionName === ADMIN_ACCESS_PERMISSION)) perms.add(row.permissionName);
+  const isSuperAdmin = rows.some((row) => row.isSuperAdmin);
+  const perms = new Set(rows.flatMap((row) => row.permissionName ?? []));
+  const games = game ? [game] : GAMES;
+  for (const name of GAME_PERMISSIONS) {
+    if (games.every((slug) => perms.has(gamePermission(name, slug)))) perms.add(name);
   }
+  const isGameAdmin = isSuperAdmin || perms.has(ADMIN_ACCESS_PERMISSION);
+  if (GAMES.some((slug) => perms.has(gamePermission(ADMIN_ACCESS_PERMISSION, slug)))) perms.add(ADMIN_ACCESS_PERMISSION);
   return { userId, isSuperAdmin, permissions: perms, isGameAdmin };
 });
 

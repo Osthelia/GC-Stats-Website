@@ -12,9 +12,11 @@ import { getTranslations } from "next-intl/server";
 import { ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 import { requireDashboardOrgAccess, hasOrgPermission } from "@/lib/dashboard-rbac";
 import { getAdminOrganization } from "@/lib/admin-organizations";
-import { getEntityLogos } from "@/lib/admin-logos";
+import { getEntityLogos, themedLogoUrls } from "@/lib/admin-logos";
 import { parseEntityId } from "@/lib/entity-id";
 import type { AppLocale } from "@/i18n/routing";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { OrgLogoTile } from "@/components/dashboard/org-logo";
 import { OrgProfileForm } from "@/components/dashboard/org-profile-form";
 import { DashboardLogoPanel } from "@/components/dashboard/dashboard-logo-panel";
 
@@ -38,9 +40,16 @@ export default async function DashboardOrganizationProfilePage({ params }: { par
   const canEditProfile = hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.profileEdit);
   const canUploadLogo = hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.logoUpload);
 
+  const logoUrls = themedLogoUrls(logos, "organization");
+
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <PageHeader
+        variant="plain"
+        media={<OrgLogoTile name={organization.name} logoUrl={logoUrls.light} darkLogoUrl={logoUrls.dark} className="size-12 rounded-xl text-lg" />}
+        title={t("title")}
+        subtitle={organization.name}
+      />
       <DashboardLogoPanel organizationId={id} displayName={organization.name} entries={logos} canEdit={canUploadLogo} />
       <OrgProfileForm organization={organization} canEdit={canEditProfile} />
     </div>

@@ -16,7 +16,7 @@ import { after } from "next/server";
 import { and, eq } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { reactions, emotes, forumMessages } from "@gc-stats/db";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { assertCanPostToForum, type PostGuardError } from "@/lib/forum-guards";
 import { REACTABLE_TYPES, getReactionSummary, type ReactableType, type ReactionSummary } from "@/lib/reactions";
 import { notify } from "@/lib/notify";
@@ -58,7 +58,7 @@ async function notifyForumReaction(input: {
 
 /** Reacting reuses the same forum participation guard as posting (assertCanPostToForum), since a muted/suspended account shouldn't be able to farm reactions either. */
 export async function toggleReaction(input: { reactableType: ReactableType; reactableId: number; emoteId: number }): Promise<ReactionActionResult> {
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) return { ok: false, error: "guest" };
 

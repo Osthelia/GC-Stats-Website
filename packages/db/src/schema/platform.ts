@@ -10,7 +10,23 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { pgTable, bigserial, bigint, text, char, boolean, integer, smallint, numeric, date, timestamp, jsonb, primaryKey, index } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  bigserial,
+  bigint,
+  text,
+  char,
+  boolean,
+  integer,
+  smallint,
+  numeric,
+  date,
+  timestamp,
+  jsonb,
+  primaryKey,
+  index,
+  real,
+} from "drizzle-orm/pg-core";
 import { users } from "./auth";
 
 export const financeEntries = pgTable("finance_entries", {
@@ -23,14 +39,6 @@ export const financeEntries = pgTable("finance_entries", {
   amountUsd: numeric("amount_usd", { precision: 10, scale: 2 }).notNull(),
   amountEur: numeric("amount_eur", { precision: 10, scale: 2 }).notNull(),
   sourceUrl: text("source_url"),
-});
-
-export const aboutSections = pgTable("about_sections", {
-  id: bigserial("id", { mode: "number" }).primaryKey(),
-  key: text("key").notNull().unique(),
-  title: jsonb("title").notNull(), // i18n {"fr": "...", "en": "..."}
-  content: jsonb("content").notNull(),
-  order: integer("order").notNull().default(0),
 });
 
 export const aboutProjects = pgTable("about_projects", {
@@ -98,6 +106,18 @@ export const pageViews = pgTable(
   (t) => [primaryKey({ columns: [t.uri, t.viewedAt] }), index("page_views_viewed_at_idx").on(t.viewedAt)],
 );
 
+// One row per visitor and day, only kept until the day is counted (see lib/visit-count.ts).
+export const visitHashes = pgTable(
+  "visit_hashes",
+  {
+    day: date("day").notNull(),
+    // Keyed hash of the day, address and browser, neither can be read back.
+    hash: text("hash").notNull(),
+    bot: boolean("bot").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.hash] })],
+);
+
 // Site wide settings edited from /admin/settings, one JSON document per key.
 export const siteConfig = pgTable("site_config", {
   key: text("key").primaryKey(),
@@ -141,6 +161,31 @@ export const opendataPressureSamples = pgTable(
     dbPoolWaiting: smallint("db_pool_waiting").notNull(),
     inFlight: smallint("in_flight").notNull(),
     queued: smallint("queued").notNull(),
+    // Share of the minute under load, and the part of it during which low priority queries were running.
+    raisedShare: real("raised_share").notNull().default(0),
+    activeShare: real("active_share").notNull().default(0),
   },
   (t) => [index("opendata_pressure_samples_sampled_at_idx").on(t.sampledAt)],
+);
+
+// One row per Data Explorer query or question (see lib/data-explorer/guard.ts).
+export const dataExplorerRequestLog = pgTable(
+  "data_explorer_request_log",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    kind: text("kind").notNull(), // 'builder' | 'question'
+    outcome: text("outcome").notNull(), // 'ok' | 'rate_limited' | 'duration_limited' | 'concurrent' | 'shed' | 'rejected' | 'error'
+    tier: text("tier").notNull(), // 'anonymous' | 'user' | 'api' | 'staff'
+    durationMs: integer("duration_ms").notNull(),
+    // Time spent on the database query alone, what the duration limit counts.
+    queryMs: integer("query_ms").notNull().default(0),
+    queueMs: integer("queue_ms").notNull().default(0),
+    rowCount: integer("row_count").notNull().default(0),
+    userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
+    // Keyed hash of the client IP, never the address itself.
+    clientHash: char("client_hash", { length: 16 }).notNull(),
+    pressure: text("pressure").notNull(), // 'normal' | 'elevated' | 'critical'
+  },
+  (t) => [index("data_explorer_request_log_created_at_idx").on(t.createdAt)],
 );

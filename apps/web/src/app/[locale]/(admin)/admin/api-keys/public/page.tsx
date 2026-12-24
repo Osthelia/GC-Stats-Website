@@ -9,15 +9,9 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { AlertTriangle, KeyRound, Send, Timer } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
-import { Card, CardContent } from "@/components/ui/card";
-import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
-import { AdminStatCard } from "@/components/admin/admin-stat-card";
-import { AdminPagination } from "@/components/admin/admin-pagination";
+import { StatCard } from "@osthelia/dashboard-ui/components/card";
+import { PublicApiKeysTable } from "@/components/admin/public-api-keys-table";
 import { ApiKeysTabs } from "@/components/admin/api-keys-tabs";
-import { PublicApiKeyActions } from "@/components/admin/public-api-key-actions";
-import { PublicApiKeyStatusBadges } from "@/components/admin/public-api-key-status-badges";
-import { FormattedDate } from "@/components/formatted-date";
 import { getGlobalApiKeysOverview } from "@/lib/admin-api-keys";
 import { listAdminPublicApiKeys, PUBLIC_API_KEY_STATUSES, PUBLIC_API_KEYS_PAGE_SIZE, type PublicApiKeyStatusFilter } from "@/lib/admin-public-api-keys";
 import { getPublicApiConfig } from "@/lib/public-api/config";
@@ -58,73 +52,32 @@ export default async function AdminPublicApiKeysPage({
       </div>
       <ApiKeysTabs active="public" />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <AdminStatCard label={tKeys("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} color="sky" />
-        <AdminStatCard label={tKeys("overviewRequests")} value={overview.requestsThisMonth} icon={Send} color="violet" />
-        <AdminStatCard label={tKeys("overviewAvgResponse")} value={tKeys("msValue", { value: overview.avgResponseMs })} icon={Timer} color="amber" />
-        <AdminStatCard
+        <StatCard label={tKeys("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} tone="info" />
+        <StatCard label={tKeys("overviewRequests")} value={overview.requestsThisMonth} icon={Send} tone="primary" />
+        <StatCard label={tKeys("overviewAvgResponse")} value={tKeys("msValue", { value: overview.avgResponseMs })} icon={Timer} tone="warning" />
+        <StatCard
           label={tKeys("overviewErrorRate")}
           value={`${overview.errorRatePercent}%`}
           icon={AlertTriangle}
-          color={overview.errorRatePercent > 0 ? "destructive" : "emerald"}
+          tone={overview.errorRatePercent > 0 ? "destructive" : "success"}
         />
       </div>
-      <AdminSearchSortBar
-        searchPlaceholder={t("searchPlaceholder")}
-        searchSubmitLabel={tKeys("searchSubmit")}
-        searchValue={q}
-        sort=""
-        direction=""
-        activeWithinValue=""
-        activeWithinLabel=""
-        activeWithinOptions={[]}
-        statusValue={status ?? ""}
-        statusLabel={t("statusFilter")}
-        statusOptions={PUBLIC_API_KEY_STATUSES.map((value) => ({ value, label: t(`status.${value}`) }))}
-      />
-      {rows.length === 0 ? (
-        <Card>
-          <CardContent className="py-10 text-center text-sm text-muted-foreground">{t("empty")}</CardContent>
-        </Card>
-      ) : (
-        <div className="flex flex-col gap-3">
-          {rows.map((key) => (
-            <Card key={key.id}>
-              <CardContent className="flex flex-col gap-3">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex min-w-0 flex-col gap-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Link href={`/admin/api-keys/${key.id}`} className="text-lg font-semibold transition-colors hover:underline active:opacity-70">
-                        {key.clientName}
-                      </Link>
-                      <PublicApiKeyStatusBadges apiKey={key} />
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      {key.userId ? (
-                        <Link href={`/admin/users/${key.userId}`} className="font-medium text-foreground transition-colors hover:underline active:opacity-70">
-                          {key.username ?? key.email ?? key.userId}
-                        </Link>
-                      ) : (
-                        "-"
-                      )}{" "}
-                      · <span className="font-mono text-xs">{key.keyHashPreview}…</span> · <FormattedDate date={key.createdAt} mode="date" /> ·{" "}
-                      {t("requests30d", { count: key.requests30d })}
-                    </p>
-                  </div>
-                </div>
-                <p className="rounded-md border bg-muted/40 px-4 py-3 text-[15px] leading-relaxed whitespace-pre-line">{key.usageDescription || "-"}</p>
-                <PublicApiKeyActions apiKey={key} canManage={canManage} />
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
-      <AdminPagination
-        pathname="/admin/api-keys/public"
-        page={page}
-        totalPages={totalPages}
-        total={total}
-        query={{ q, ...(status ? { status } : {}) }}
-        label={`${total}`}
+      <PublicApiKeysTable
+        keys={rows}
+        canManage={canManage}
+        search={{
+          placeholder: t("searchPlaceholder"),
+          value: q,
+          filters: [
+            {
+              key: "status",
+              value: status ?? "",
+              label: t("statusFilter"),
+              options: [{ value: "", label: t("statusAll") }, ...PUBLIC_API_KEY_STATUSES.map((value) => ({ value, label: t(`status.${value}`) }))],
+            },
+          ],
+        }}
+        pager={{ pathname: "/admin/api-keys/public", page, totalPages, total, query: { q, ...(status ? { status } : {}) } }}
       />
     </div>
   );

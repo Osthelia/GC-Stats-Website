@@ -16,14 +16,16 @@ import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Loader2Icon, RefreshCwIcon, SearchIcon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { FormField } from "@/components/admin/form-field";
-import { SearchablePicker } from "@/components/admin/searchable-picker";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { Label } from "@osthelia/dashboard-ui/components/label";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@osthelia/dashboard-ui/components/tooltip";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { addLeagueGame, updateLeagueGame, type LeagueGameFieldErrors, type LeagueGameInput } from "@/actions/admin-lol-games";
 import { prepareGameForMatch, refreshLeaguepediaGameList, type GameRef, type GamePreview } from "@/actions/admin-leaguepedia";
 import { isGameListOnCooldown } from "@/lib/leaguepedia-game-list-cooldown";
@@ -132,7 +134,7 @@ export function LeagueGameDialog({
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((prev) => ({ ...prev, [key]: value }));
   const fieldErr = (field: keyof LeagueGameFieldErrors) => (fieldErrors[field] ? t(`fieldError.${fieldErrors[field]}`) : undefined);
 
-  const winnerItems: Record<string, string> = { [NO_WINNER]: t("fieldWinnerNone"), ...Object.fromEntries(entrants.map((e) => [String(e.id), e.name])) };
+  const winnerOptions = [{ value: NO_WINNER, label: t("fieldWinnerNone") }, ...entrants.map((e) => ({ value: String(e.id), label: e.name }))];
 
   const leaguepediaLabel = (g: LeaguepediaGameOption) => {
     const date = g.playedAt ? new Date(g.playedAt).toLocaleDateString(locale) : "";
@@ -152,11 +154,14 @@ export function LeagueGameDialog({
       .join(" · ");
   };
   // The page ranks the list: the series' own games first (rankLeaguepediaGames); the rest follows, so a naming difference never hides a game.
-  const leaguepediaOptions = leaguepediaGames.map((g) => ({
-    id: g.leaguepediaGameId,
-    label: leaguepediaLabel(g),
-    disabled: !g.hasData || (g.storedAs !== null && g.storedAs.gameId !== editing?.id),
-  }));
+  const leaguepediaOptions = [
+    { value: NO_LEAGUEPEDIA, label: t("gameImport.none") },
+    ...leaguepediaGames.map((g) => ({
+      value: g.leaguepediaGameId,
+      label: leaguepediaLabel(g),
+      disabled: !g.hasData || (g.storedAs !== null && g.storedAs.gameId !== editing?.id),
+    })),
+  ];
   const selectedLeaguepedia = leaguepediaGames.find((g) => g.leaguepediaGameId === form.leaguepediaGameId) ?? null;
   const fetchSource = selectedLeaguepedia?.hasData
     ? "leaguepedia"
@@ -297,142 +302,123 @@ export function LeagueGameDialog({
       onOpenChange(false);
       router.refresh();
       toast.success(t("saveSuccess"));
+      if (result.resultLocked) toast.warning(t("resultLocked"));
     });
   }
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{editing ? t("editTitle") : t("createTitle")}</DialogTitle>
-          <DialogDescription>{t("dialogDescription")}</DialogDescription>
-        </DialogHeader>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={editing ? t("editTitle") : t("createTitle")}
+      description={t("dialogDescription")}
+      submitLabel={t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSave}
+      pending={isPending}
+    >
+      <div className="grid grid-cols-2 gap-4">
+        <AdminField label={t("fieldOrder")} htmlFor="game-order" required error={fieldErr("order")}>
+          <Input id="game-order" type="number" min={1} value={form.order} onChange={(e) => set("order", e.target.value)} aria-invalid={!!fieldErrors.order} />
+        </AdminField>
+        <AdminField label={t("fieldWinner")} htmlFor="game-winner" error={fieldErr("winnerEntrantId") ?? fieldErr("isCompleted")}>
+          <AdminSelectField
+            id="game-winner"
+            searchable={false}
+            className="w-full"
+            value={form.winner}
+            options={winnerOptions}
+            onValueChange={(v) => set("winner", v)}
+            invalid={!!fieldErrors.winnerEntrantId}
+          />
+        </AdminField>
+      </div>
 
-        <div className="flex flex-col gap-4 py-2">
-          <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("fieldOrder")} htmlFor="game-order" required error={fieldErr("order")}>
-              <Input
-                id="game-order"
-                type="number"
-                min={1}
-                value={form.order}
-                onChange={(e) => set("order", e.target.value)}
-                aria-invalid={!!fieldErrors.order}
-              />
-            </FormField>
-            <FormField label={t("fieldWinner")} htmlFor="game-winner" error={fieldErr("winnerEntrantId") ?? fieldErr("isCompleted")}>
-              <Select items={winnerItems} value={form.winner} onValueChange={(v) => set("winner", v as string)}>
-                <SelectTrigger id="game-winner" className="w-full" aria-invalid={!!fieldErrors.winnerEntrantId}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_WINNER}>{t("fieldWinnerNone")}</SelectItem>
-                  {entrants.map((e) => (
-                    <SelectItem key={e.id} value={String(e.id)}>
-                      {e.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
-          </div>
+      {leaguepediaGames.length > 0 && (
+        <AdminField label={t("gameImport.label")} htmlFor="game-leaguepedia">
+          <AdminSelectField
+            id="game-leaguepedia"
+            className="w-full"
+            value={form.leaguepediaGameId}
+            options={leaguepediaOptions}
+            onValueChange={selectLeaguepediaGame}
+            labels={{ placeholder: t("gameImport.none"), search: t("gameImport.searchPlaceholder"), empty: t("gameImport.noResults") }}
+          />
+        </AdminField>
+      )}
 
-          {leaguepediaGames.length > 0 && (
-            <FormField label={t("gameImport.label")} htmlFor="game-leaguepedia">
-              <SearchablePicker
-                id="game-leaguepedia"
-                value={form.leaguepediaGameId === NO_LEAGUEPEDIA ? null : form.leaguepediaGameId}
-                options={leaguepediaOptions}
-                onChange={(id) => selectLeaguepediaGame(id ?? NO_LEAGUEPEDIA)}
-                placeholder={t("gameImport.none")}
-                noneLabel={t("gameImport.none")}
-                searchPlaceholder={t("gameImport.searchPlaceholder")}
-                noResultsLabel={t("gameImport.noResults")}
-              />
-            </FormField>
+      {form.leaguepediaGameId === NO_LEAGUEPEDIA && leaguepediaLink.linked && (
+        <div>
+          {onCooldown ? (
+            <Tooltip>
+              <TooltipTrigger asChild>{refreshGamesButton}</TooltipTrigger>
+              <TooltipContent>{t("gameImport.refreshCooldown")}</TooltipContent>
+            </Tooltip>
+          ) : (
+            refreshGamesButton
           )}
+        </div>
+      )}
 
-          {form.leaguepediaGameId === NO_LEAGUEPEDIA && leaguepediaLink.linked && (
-            <div>
-              {onCooldown ? (
-                <Tooltip>
-                  <TooltipTrigger render={refreshGamesButton} />
-                  <TooltipContent>{t("gameImport.refreshCooldown")}</TooltipContent>
-                </Tooltip>
-              ) : (
-                refreshGamesButton
-              )}
-            </div>
-          )}
+      <AdminField label={t("fieldApiMatchId")} htmlFor="game-api-match-id" hint={t("fieldApiMatchIdHint")} error={fieldErr("apiMatchId")}>
+        <Input
+          id="game-api-match-id"
+          className="font-mono text-xs"
+          value={form.apiMatchId}
+          onChange={(e) => set("apiMatchId", e.target.value)}
+          aria-invalid={!!fieldErrors.apiMatchId}
+        />
+      </AdminField>
 
-          <FormField label={t("fieldApiMatchId")} htmlFor="game-api-match-id" hint={t("fieldApiMatchIdHint")} error={fieldErr("apiMatchId")}>
-            <Input
-              id="game-api-match-id"
-              className="font-mono text-xs"
-              value={form.apiMatchId}
-              onChange={(e) => set("apiMatchId", e.target.value)}
-              aria-invalid={!!fieldErrors.apiMatchId}
-            />
-          </FormField>
+      {fetchSource !== null && (
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" onClick={() => handlePrepare("fetch")} disabled={isPending}>
+            {isPending && <Spinner />}
+            {isPending ? t("gameImport.fetching") : t(fetchSource === "riot" ? "gameImport.riotFetch" : "gameImport.fetch")}
+          </Button>
+          <Button type="button" variant="outline" onClick={() => handlePrepare("renew")} disabled={isPending}>
+            {t("gameImport.renew")}
+          </Button>
+          <Button type="button" variant="outline" onClick={() => handlePrepare("reprocess")} disabled={isPending}>
+            {t("gameImport.reprocess")}
+          </Button>
+        </div>
+      )}
+      {form.leaguepediaGameId === NO_LEAGUEPEDIA && isTournamentRealm(form.apiMatchId) && (
+        <p className="text-xs text-muted-foreground">{t("gameImport.riotTournamentRealm")}</p>
+      )}
 
-          {fetchSource !== null && (
-            <div className="flex flex-wrap gap-2">
-              <Button onClick={() => handlePrepare("fetch")} disabled={isPending}>
-                {isPending ? t("gameImport.fetching") : t(fetchSource === "riot" ? "gameImport.riotFetch" : "gameImport.fetch")}
-              </Button>
-              <Button variant="outline" onClick={() => handlePrepare("renew")} disabled={isPending}>
-                {t("gameImport.renew")}
-              </Button>
-              <Button variant="outline" onClick={() => handlePrepare("reprocess")} disabled={isPending}>
-                {t("gameImport.reprocess")}
-              </Button>
-            </div>
-          )}
-          {form.leaguepediaGameId === NO_LEAGUEPEDIA && isTournamentRealm(form.apiMatchId) && (
-            <p className="text-xs text-muted-foreground">{t("gameImport.riotTournamentRealm")}</p>
-          )}
-
-          {!editing && relayAvailable && (
-            <div className="flex flex-col gap-1.5 rounded-lg border p-3">
-              <div className="text-sm font-medium">{t("find.openLabel")}</div>
-              <p className="text-xs text-muted-foreground">{t("find.openHint")}</p>
-              <div>
-                <Button size="sm" onClick={() => setView("find")}>
-                  <SearchIcon />
-                  {t("find.open")}
-                </Button>
-              </div>
-            </div>
-          )}
-
-          <FormField label={t("fieldNote")} htmlFor="game-note" error={fieldErr("note")}>
-            <Input id="game-note" maxLength={500} value={form.note} onChange={(e) => set("note", e.target.value)} aria-invalid={!!fieldErrors.note} />
-          </FormField>
-
-          <div className="flex items-center gap-6">
-            <label className="flex items-center gap-2 text-sm">
-              <Checkbox checked={form.isCompleted} onCheckedChange={(c) => set("isCompleted", c === true)} />
-              {t("fieldCompleted")}
-            </label>
-            <label className="flex items-center gap-2 text-sm">
-              <Checkbox
-                checked={form.isForfeit}
-                onCheckedChange={(c) => setForm((prev) => ({ ...prev, isForfeit: c === true, isCompleted: c === true ? true : prev.isCompleted }))}
-              />
-              {t("fieldForfeit")}
-            </label>
+      {!editing && relayAvailable && (
+        <div className="flex flex-col gap-1.5 rounded-xl border border-border/60 p-3">
+          <div className="text-sm font-medium">{t("find.openLabel")}</div>
+          <p className="text-xs text-muted-foreground">{t("find.openHint")}</p>
+          <div>
+            <Button type="button" size="sm" onClick={() => setView("find")}>
+              <SearchIcon />
+              {t("find.open")}
+            </Button>
           </div>
         </div>
+      )}
 
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSave} disabled={isPending}>
-            {isPending ? t("saving") : t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      <AdminField label={t("fieldNote")} htmlFor="game-note" error={fieldErr("note")}>
+        <Input id="game-note" maxLength={500} value={form.note} onChange={(e) => set("note", e.target.value)} aria-invalid={!!fieldErrors.note} />
+      </AdminField>
+
+      <div className="flex items-center gap-6">
+        <div className="flex items-center gap-2">
+          <Checkbox id="game-completed" checked={form.isCompleted} onCheckedChange={(c) => set("isCompleted", c === true)} />
+          <Label htmlFor="game-completed">{t("fieldCompleted")}</Label>
+        </div>
+        <div className="flex items-center gap-2">
+          <Checkbox
+            id="game-forfeit"
+            checked={form.isForfeit}
+            onCheckedChange={(c) => setForm((prev) => ({ ...prev, isForfeit: c === true, isCompleted: c === true ? true : prev.isCompleted }))}
+          />
+          <Label htmlFor="game-forfeit">{t("fieldForfeit")}</Label>
+        </div>
+      </div>
+    </AdminFormDialog>
   );
 }

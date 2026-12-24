@@ -17,6 +17,7 @@ import { routing, rtlLocales, type AppLocale } from "@/i18n/routing";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteSettingsProvider, THEME_INIT_SCRIPT } from "@/lib/site-settings";
+import { getSession } from "@/lib/session";
 import "../globals.css";
 import "flag-icons/css/flag-icons.min.css";
 
@@ -53,6 +54,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   // admin/dashboard messages are provided by their own layouts, keeps them out of every public page payload.
   const { admin: _admin, dashboard: _dashboard, ...clientMessages } = await getMessages();
 
+  // Auth.js sign-in is off, so /api/auth/session (what useSession() fetches) doesn't exist: the client cache is seeded
+  // from the Osthelia ID session instead and never refetched; the key re-seeds it when the user changes. update() keeps
+  // it, as it only stores a non-empty answer.
+  const session = await getSession();
+
   return (
     <html
       lang={locale}
@@ -80,7 +86,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           {/* Client-side session cache used by useSession() in SiteHeader (and
               any future client component) — a server component can't call
               that hook, so this has to wrap everything below it. */}
-          <SessionProvider>
+          <SessionProvider key={session?.user?.id ?? "anonymous"} session={session} refetchOnWindowFocus={false}>
             <SiteSettingsProvider>
               <TooltipProvider>{children}</TooltipProvider>
             </SiteSettingsProvider>

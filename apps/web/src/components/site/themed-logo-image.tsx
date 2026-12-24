@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
  *
  * Falls back to a neutral tile if the stored URL 404s or otherwise fails to
  * load at runtime (file deleted from storage, CDN outage, etc.) — every logo
- * needs a fallback per CLAUDE.md, and the "no URL at all" case is already
+ * needs a fallback, and the "no URL at all" case is already
  * handled by callers choosing not to render this component in the first
  * place.
  */

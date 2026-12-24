@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - news-content-sanitize
  *
  * Server-side HTML allow-list sanitizer run on every news article save, not
@@ -11,6 +11,7 @@
  */
 
 import sanitizeHtml from "sanitize-html";
+import { NEWS_FONT_SIZES } from "@/lib/news-font-sizes";
 
 // Mirrors V1's App\Services\HtmlSanitizer allow-list (run server-side on
 // every save, not just trusted at the client) — Tiptap's default StarterKit
@@ -19,6 +20,7 @@ import sanitizeHtml from "sanitize-html";
 const ALLOWED_TAGS = [
   "p",
   "br",
+  "hr",
   "strong",
   "em",
   "u",
@@ -46,9 +48,10 @@ const ALLOWED_ATTRIBUTES: sanitizeHtml.IOptions["allowedAttributes"] = {
   span: ["style"],
 };
 
-/** Only `color`/`background-color` on a `<span style="...">` — matches Tiptap's forecolor/backcolor output, same allow-list shape V1 gave its own sanitizer. */
+/** Only `color`/`background-color`/`font-size` on a `<span style="...">` — matches Tiptap's forecolor/backcolor output, same allow-list shape V1 gave its own sanitizer. */
 const ALLOWED_STYLES: sanitizeHtml.IOptions["allowedStyles"] = {
   span: {
+    "font-size": [new RegExp(`^(${NEWS_FONT_SIZES.join("|")})$`)],
     color: [/^#[0-9a-fA-F]{3,8}$/, /^rgb\(/],
     "background-color": [/^#[0-9a-fA-F]{3,8}$/, /^rgb\(/],
   },
@@ -64,4 +67,9 @@ export function sanitizeNewsContent(html: string): string {
       a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer nofollow" }, true),
     },
   });
+}
+
+/** True when a sanitized article holds neither text nor image (an empty editor still emits `<p></p>`). */
+export function isNewsContentEmpty(content: string): boolean {
+  return !content.includes("<img") && sanitizeHtml(content, { allowedTags: [], allowedAttributes: {} }).trim().length === 0;
 }

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - legacy-match-pool-card
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -10,6 +10,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import { formatSideScore } from "@/lib/match-score-format";
 import type { EditorMatch } from "@/lib/admin-bracket-editor-data";
 
@@ -36,13 +37,14 @@ export function LegacyMatchPoolCard({
     : null;
 
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "flex w-full flex-col gap-1 rounded-md border bg-card p-2 text-left text-xs shadow-sm transition-colors",
-        disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:border-primary/60",
+        "h-auto w-full flex-col items-stretch gap-1 p-2 text-left text-xs font-normal whitespace-normal",
+        !disabled && "cursor-pointer hover:border-primary/60",
         selected && "border-primary bg-primary/10 ring-1 ring-primary",
       )}
     >
@@ -58,6 +60,6 @@ export function LegacyMatchPoolCard({
         <span>{selected ? t("selectedHint") : t(`status.${match.status}`)}</span>
         {dateLabel && <span>{dateLabel}</span>}
       </div>
-    </button>
+    </Button>
   );
 }

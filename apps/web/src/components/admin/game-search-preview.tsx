@@ -11,7 +11,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
 import { AgentIcon } from "@/components/match/agent-icon";
 import { MatchRoundHistory } from "@/components/match/match-round-history";
 import type { MatchSide } from "@/lib/match-page-data";
@@ -42,7 +42,7 @@ export function GameSearchPreview({ preview, sides }: { preview: GamePreview; si
   return (
     <div className="flex flex-col gap-3">
       {preview.teams.map((team, index) => (
-        <div key={team.color} className="overflow-x-auto rounded-md border">
+        <div key={team.color} className="overflow-x-auto rounded-xl border">
           <Table>
             <TableHeader>
               <TableRow>

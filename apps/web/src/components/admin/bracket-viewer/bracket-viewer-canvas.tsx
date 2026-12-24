@@ -31,7 +31,7 @@ const EDGE_TYPES = { bracketViewerElbow: BracketViewerElbowEdge };
  * file's shared-use docstring, so both draw the exact same shape) but every
  * match node links into the admin match page instead of being purely
  * decorative. Kept as a separate component from the public canvas per
- * CLAUDE.md's admin/public split, even though the geometry is identical.
+ * the admin/public split, even though the geometry is identical.
  *
  * Same cross-lane-hidden-until-hover behavior as the public canvas (see
  * that file's docstring) — only same-lane links show by default, hovering a
@@ -139,7 +139,7 @@ export function BracketViewerCanvas({ tournamentId, containers, tbdLabel }: { to
   if (nodes.length === 0) return null;
 
   return (
-    <div className="gcs-flow-canvas overflow-hidden rounded-md border" style={{ height }}>
+    <div className="gcs-flow-canvas overflow-hidden rounded-xl border" style={{ height }}>
       <style>{CONTROLS_DARK_STYLE}</style>
       <ReactFlowProvider>
         <ReactFlow

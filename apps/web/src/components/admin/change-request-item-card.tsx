@@ -11,8 +11,9 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
 import { resolveChangeRequestItem, getItemRosterTarget } from "@/actions/admin-change-requests";
 import { useRosterConflicts } from "@/components/admin/roster-conflict-dialog";
 import { ChangeRequestValue } from "@/components/admin/change-request-item-value";
@@ -92,7 +93,7 @@ export function ChangeRequestItemCard({
     startTransition(async () => {
       const result = await resolveChangeRequestItem(game, item.id, action, note, closeIds);
       if (!result.ok) {
-        toast.error(t(result.error === "otherGame" ? "applyErrorCode.otherGame" : "actionError"));
+        toast.error(t(result.error === "otherGame" ? "applyErrorCode.otherGame" : result.error === "alreadyResolved" ? "alreadyResolved" : "actionError"));
         return;
       }
       onResolved({ ...item, status: result.status, applyError: result.applyError, resolutionNote: note.trim() || null });
@@ -147,6 +148,7 @@ export function ChangeRequestItemCard({
           <Textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("notePlaceholder")} className="min-h-9 flex-1" rows={1} />
           <div className="flex shrink-0 gap-2">
             <Button size="sm" disabled={isPending} onClick={() => resolve("approve")}>
+              {isPending && <Spinner />}
               {t("approve")}
             </Button>
             <Button size="sm" variant="outline" disabled={isPending} onClick={() => resolve("reject")} className="text-destructive hover:text-destructive">

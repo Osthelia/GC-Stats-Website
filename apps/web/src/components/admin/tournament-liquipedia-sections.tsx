@@ -13,7 +13,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@osthelia/dashboard-ui/components/tabs";
 import { LiquipediaImportBar } from "@/components/admin/liquipedia-import-bar";
 import { TournamentLiquipediaPanel } from "@/components/admin/tournament-liquipedia-panel";
 import { TournamentLiquipediaPeoplePanel } from "@/components/admin/tournament-liquipedia-people-panel";

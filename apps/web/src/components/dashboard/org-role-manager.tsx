@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - org-role-manager
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -11,24 +11,31 @@
 import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { PencilIcon, PlusIcon, Trash2Icon, XIcon } from "lucide-react";
 import { ORGANIZATION_PERMISSION_GROUPS } from "@gc-stats/db";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { cn } from "@/lib/utils";
 import {
   createOrganizationRole,
   renameOrganizationRole,
   deleteOrganizationRole,
   updateOrganizationRolePermissions,
+  setOrganizationMemberRoleLink,
   type RoleFieldErrors,
 } from "@/actions/dashboard-organizations";
-import type { OrganizationRoleWithPermissions } from "@/lib/organization-roles-data";
+import { ORGANIZATION_MEMBER_ROLES } from "@/lib/organization-roles";
+import type { OrganizationMemberRoleLink, OrganizationRoleWithPermissions } from "@/lib/organization-roles-data";
+
 const OWNER_TAB = "owner";
 
 /** "organization.news.publish" -> "organization_news_publish", to key into admin.organizations.edit.accessPermissionNames, same i18n keys the admin ceiling editor already uses (dots can't nest in i18n paths), so the two share one translated permission-name catalog. */
@@ -41,26 +48,32 @@ function permissionKey(name: string): string {
  * is a fixed, immutable tab (always every permission up to the ceiling a
  * site admin unlocked, can't be renamed/deleted/edited), every other role
  * is created, renamed, deleted, and permission-edited here, entirely by the
- * organization itself. See organization_roles/organization_access in
+ * organization itself. Each of those tabs also lists the public roster roles
+ * that auto-grant it, added through a select. See organization_roles,
+ * organization_access and organization_member_role_links in
  * packages/db/src/schema/people.ts.
  */
 export function OrgRoleManager({
   organizationId,
   maxPermissions,
   initialRoles,
+  initialLinks,
 }: {
   organizationId: number;
   maxPermissions: string[];
   initialRoles: OrganizationRoleWithPermissions[];
+  initialLinks: OrganizationMemberRoleLink[];
 }) {
   const t = useTranslations("admin.organizations.edit");
   const tDash = useTranslations("dashboard.permissions");
   const [roles, setRoles] = useState(initialRoles);
+  const [links, setLinks] = useState(initialLinks);
   const [activeTab, setActiveTab] = useState<string>(roles[0] ? String(roles[0].id) : OWNER_TAB);
   const [selectedByRole, setSelectedByRole] = useState<Record<number, Set<string>>>(() =>
     Object.fromEntries(initialRoles.map((r) => [r.id, new Set(r.permissions)])),
   );
   const [isPending, startTransition] = useTransition();
+  const [savingPermissions, setSavingPermissions] = useState(false);
 
   const [createOpen, setCreateOpen] = useState(false);
   const [createName, setCreateName] = useState("");
@@ -77,6 +90,15 @@ export function OrgRoleManager({
   const selected = activeRole ? (selectedByRole[activeRole.id] ?? new Set<string>()) : ceiling;
   const roleNameError = (errors: RoleFieldErrors) => (errors.name ? tDash(`error.${errors.name}` as "error.required") : undefined);
 
+  // Links of the active tab. The owner tab has none: ownership is never granted by a roster role.
+  const linkedRoles = links.filter((l) => l.permissionRoleId === activeRole?.id).map((l) => l.memberRole);
+  const roleNameOf = (id: number) => roles.find((r) => r.id === id)?.name ?? "";
+  const addOptions = ORGANIZATION_MEMBER_ROLES.filter((memberRole) => !linkedRoles.includes(memberRole)).map((memberRole) => {
+    const current = links.find((l) => l.memberRole === memberRole);
+    const label = t(`role.${memberRole}` as "role.owner");
+    return { value: memberRole, label: current ? `${label} (${roleNameOf(current.permissionRoleId)})` : label };
+  });
+
   function toggle(name: string) {
     if (!activeRole) return;
     setSelectedByRole((prev) => {
@@ -89,8 +111,10 @@ export function OrgRoleManager({
 
   function handleSave() {
     if (!activeRole) return;
+    setSavingPermissions(true);
     startTransition(async () => {
       const result = await updateOrganizationRolePermissions(organizationId, activeRole.id, [...selected]);
+      setSavingPermissions(false);
       if (!result.ok) {
         toast.error(t(`error.${result.error}` as "error.invalidRole"));
         return;
@@ -141,14 +165,15 @@ export function OrgRoleManager({
   function confirmDelete() {
     if (!deleting) return;
     const role = deleting;
-    setDeleting(null);
     startTransition(async () => {
       const result = await deleteOrganizationRole(organizationId, role.id);
+      setDeleting(null);
       if (!result.ok) {
         toast.error(tDash(`error.${result.error}` as "error.roleInUse"));
         return;
       }
       setRoles((prev) => prev.filter((r) => r.id !== role.id));
+      setLinks((prev) => prev.filter((l) => l.permissionRoleId !== role.id));
       setSelectedByRole((prev) => {
         const next = { ...prev };
         delete next[role.id];
@@ -159,72 +184,79 @@ export function OrgRoleManager({
     });
   }
 
+  /** Points a public roster role at the active tab, or unlinks it. */
+  function changeLink(memberRole: string, target: "none" | number) {
+    startTransition(async () => {
+      const result = await setOrganizationMemberRoleLink(organizationId, memberRole, target);
+      if (!result.ok) {
+        toast.error(t(`error.${result.error}` as "error.invalid"));
+        return;
+      }
+      setLinks((prev) => {
+        const rest = prev.filter((l) => l.memberRole !== memberRole);
+        if (target === "none") return rest;
+        return [...rest, { memberRole, permissionRoleId: target }];
+      });
+      toast.success(tDash("memberRoleLinkSaved"));
+    });
+  }
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{tDash("title")}</CardTitle>
-        <CardDescription>{tDash("hint")}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-5">
-        <p className="rounded-lg border border-dashed border-primary/40 bg-primary/10 px-3 py-2 text-xs text-muted-foreground">{tDash("ceilingHint")}</p>
+    <AdminSectionCard title={tDash("title")} description={tDash("hint")} contentClassName="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={tDash("roleColumn")}>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          aria-pressed={activeTab === OWNER_TAB}
+          onClick={() => setActiveTab(OWNER_TAB)}
+          className={cn("rounded-full", activeTab === OWNER_TAB && "border-amber-400 bg-amber-400 text-black hover:bg-amber-400 hover:text-black")}
+        >
+          {t("role.owner")}
+        </Button>
 
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={tDash("roleColumn")}>
-          <button
+        {roles.map((role) => (
+          <Button
+            key={role.id}
             type="button"
-            aria-pressed={activeTab === OWNER_TAB}
-            onClick={() => setActiveTab(OWNER_TAB)}
-            className={cn(
-              "rounded-full border px-3 py-1 text-sm font-medium transition-all hover:-translate-y-0.5",
-              activeTab === OWNER_TAB ? "border-amber-400 bg-amber-400 text-black" : "border-border bg-transparent text-muted-foreground hover:text-foreground",
-            )}
+            size="sm"
+            variant={activeTab === String(role.id) ? "default" : "outline"}
+            aria-pressed={activeTab === String(role.id)}
+            onClick={() => setActiveTab(String(role.id))}
+            className="rounded-full"
           >
-            {t("role.owner")}
-          </button>
+            {role.name}
+          </Button>
+        ))}
 
-          {roles.map((role) => (
-            <div key={role.id} className="flex items-center gap-0.5">
-              <button
-                type="button"
-                aria-pressed={activeTab === String(role.id)}
-                onClick={() => setActiveTab(String(role.id))}
-                className={cn(
-                  "rounded-full border px-3 py-1 text-sm font-medium transition-all hover:-translate-y-0.5",
-                  activeTab === String(role.id)
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-transparent text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {role.name}
-              </button>
-              <button
-                type="button"
-                aria-label={tDash("renameButton")}
-                onClick={() => openRename(role)}
-                className="rounded-full p-1 text-muted-foreground transition-colors hover:text-foreground"
-              >
-                <Pencil className="size-3" />
-              </button>
-              <button
-                type="button"
-                aria-label={tDash("deleteButton")}
-                onClick={() => setDeleting(role)}
-                className="rounded-full p-1 text-muted-foreground transition-colors hover:text-destructive"
-              >
-                <Trash2 className="size-3" />
-              </button>
-            </div>
-          ))}
+        <Button type="button" variant="outline" size="sm" className="ml-1 rounded-full" onClick={() => setCreateOpen(true)}>
+          <PlusIcon />
+          {tDash("createRole")}
+        </Button>
+      </div>
 
-          <Button type="button" variant="outline" size="sm" className="ml-1 h-7 gap-1 rounded-full px-3" onClick={() => setCreateOpen(true)}>
-            <Plus className="size-3.5" />
-            {tDash("createRole")}
+      {activeRole && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" variant="outline" size="sm" onClick={() => openRename(activeRole)} disabled={isPending}>
+            <PencilIcon />
+            {tDash("renameButton")}
+          </Button>
+          <Button type="button" variant="destructive" size="sm" onClick={() => setDeleting(activeRole)} disabled={isPending}>
+            <Trash2Icon />
+            {tDash("deleteButton")}
           </Button>
         </div>
+      )}
 
+      <div className="flex flex-col gap-3">
+        <h3 className="flex items-center gap-1.5 text-sm font-semibold">
+          {tDash("permissionsTitle")}
+          <AdminInfoHint>{tDash("ceilingHint")}</AdminInfoHint>
+        </h3>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {ORGANIZATION_PERMISSION_GROUPS.map((group) => (
             <div key={group.key} className="flex flex-col gap-2">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t(`accessPermissionGroups.${group.key}`)}</h3>
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t(`accessPermissionGroups.${group.key}`)}</h4>
               <div className="flex flex-col gap-1.5">
                 {group.permissions.map((name) => {
                   const allowed = ceiling.has(name);
@@ -240,19 +272,54 @@ export function OrgRoleManager({
             </div>
           ))}
         </div>
-
         {activeRole ? (
           <div>
             <Button size="sm" onClick={handleSave} disabled={isPending}>
+              {savingPermissions && <Spinner />}
               {tDash("save")}
             </Button>
           </div>
         ) : (
           <p className="text-xs text-muted-foreground">{tDash("ownerNote")}</p>
         )}
-      </CardContent>
+      </div>
 
-      <Dialog
+      {activeRole && (
+        <div className="flex flex-col gap-3">
+          <h3 className="flex items-center gap-1.5 text-sm font-semibold">
+            {tDash("memberRoleLinksTitle")}
+            <AdminInfoHint>{tDash("memberRoleLinksHint")}</AdminInfoHint>
+          </h3>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {linkedRoles.length === 0 && <span className="text-sm text-muted-foreground">{tDash("memberRoleLinksEmpty")}</span>}
+            {linkedRoles.map((memberRole) => (
+              <Badge key={memberRole} variant="outline" className="gap-1 pr-1">
+                {t(`role.${memberRole}` as "role.owner")}
+                <button
+                  type="button"
+                  aria-label={tDash("memberRoleLinkRemove")}
+                  disabled={isPending}
+                  onClick={() => changeLink(memberRole, "none")}
+                  className="rounded-full p-0.5 text-muted-foreground transition-colors hover:text-destructive active:scale-90 disabled:opacity-50"
+                >
+                  <XIcon className="size-3" />
+                </button>
+              </Badge>
+            ))}
+          </div>
+          <AdminSelectField
+            // Always empty: picking an option adds it to the list, then the select resets.
+            value=""
+            options={addOptions}
+            onValueChange={(next) => next && changeLink(next, activeRole.id)}
+            labels={{ placeholder: tDash("memberRoleLinkAdd") }}
+            disabled={isPending || addOptions.length === 0}
+            className="w-full sm:max-w-xs"
+          />
+        </div>
+      )}
+
+      <AdminFormDialog
         open={createOpen}
         onOpenChange={(next) => {
           setCreateOpen(next);
@@ -261,51 +328,37 @@ export function OrgRoleManager({
             setCreateErrors({});
           }
         }}
+        title={tDash("createRoleDialogTitle")}
+        description={tDash("createRoleDialogDescription")}
+        submitLabel={tDash("createRoleSubmit")}
+        cancelLabel={tDash("cancel")}
+        onSubmit={handleCreate}
+        pending={isPending}
+        size="sm"
       >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{tDash("createRoleDialogTitle")}</DialogTitle>
-            <DialogDescription>{tDash("createRoleDialogDescription")}</DialogDescription>
-          </DialogHeader>
-          <FormField label={tDash("roleNameLabel")} htmlFor="dashboard-role-create-name" required error={roleNameError(createErrors)}>
-            <Input id="dashboard-role-create-name" value={createName} onChange={(e) => setCreateName(e.target.value)} aria-invalid={!!createErrors.name} />
-          </FormField>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setCreateOpen(false)} disabled={isPending}>
-              {tDash("cancel")}
-            </Button>
-            <Button onClick={handleCreate} disabled={isPending}>
-              {tDash("createRoleSubmit")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        <AdminField label={tDash("roleNameLabel")} htmlFor="dashboard-role-create-name" required error={roleNameError(createErrors)}>
+          <Input id="dashboard-role-create-name" value={createName} onChange={(e) => setCreateName(e.target.value)} aria-invalid={!!createErrors.name} />
+        </AdminField>
+      </AdminFormDialog>
 
-      <Dialog
+      <AdminFormDialog
         open={renaming !== null}
         onOpenChange={(next) => {
           if (!next) setRenaming(null);
         }}
+        title={tDash("renameRoleDialogTitle")}
+        submitLabel={tDash("save")}
+        cancelLabel={tDash("cancel")}
+        onSubmit={handleRename}
+        pending={isPending}
+        size="sm"
       >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{tDash("renameRoleDialogTitle")}</DialogTitle>
-          </DialogHeader>
-          <FormField label={tDash("roleNameLabel")} htmlFor="dashboard-role-rename-name" required error={roleNameError(renameErrors)}>
-            <Input id="dashboard-role-rename-name" value={renameName} onChange={(e) => setRenameName(e.target.value)} aria-invalid={!!renameErrors.name} />
-          </FormField>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setRenaming(null)} disabled={isPending}>
-              {tDash("cancel")}
-            </Button>
-            <Button onClick={handleRename} disabled={isPending}>
-              {tDash("save")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        <AdminField label={tDash("roleNameLabel")} htmlFor="dashboard-role-rename-name" required error={roleNameError(renameErrors)}>
+          <Input id="dashboard-role-rename-name" value={renameName} onChange={(e) => setRenameName(e.target.value)} aria-invalid={!!renameErrors.name} />
+        </AdminField>
+      </AdminFormDialog>
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={deleting !== null}
         onOpenChange={(next) => {
           if (!next) setDeleting(null);
@@ -315,8 +368,9 @@ export function OrgRoleManager({
         confirmLabel={tDash("deleteButton")}
         cancelLabel={tDash("cancel")}
         onConfirm={confirmDelete}
-        isPending={isPending}
+        pending={isPending}
+        destructive
       />
-    </Card>
+    </AdminSectionCard>
   );
 }

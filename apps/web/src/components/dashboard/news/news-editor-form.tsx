@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - news-editor-form
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -11,13 +11,19 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { XIcon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Card, CardContent } from "@osthelia/dashboard-ui/components/card";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminRemoteSelect } from "@/components/admin/admin-remote-select";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import {
   createDashboardNewsArticle,
   updateDashboardNewsArticle,
@@ -27,13 +33,11 @@ import {
   type NewsArticleFieldErrors,
 } from "@/actions/dashboard-news";
 import { NewsRichTextEditor } from "@/components/dashboard/news/news-rich-text-editor";
-import { NewsRelationsPicker, type NewsRelationsValue } from "@/components/dashboard/news/news-relations-picker";
-import { EntitySinglePicker } from "@/components/dashboard/news/entity-single-picker";
+import { NewsRelationsPicker, type EntityOption, type NewsRelationsValue } from "@/components/dashboard/news/news-relations-picker";
 import { NewsCoverPanel } from "@/components/dashboard/news/news-cover-panel";
 import { NewsStatusActions } from "@/components/dashboard/news/news-status-actions";
 import { NewsConversationPanel } from "@/components/dashboard/news/news-conversation-panel";
 import type { DashboardNewsArticleDetail, DashboardNewsMessage } from "@/lib/dashboard-news-data";
-import type { EntityOption } from "@/components/dashboard/news/entity-multi-picker";
 import { useGame } from "@/lib/use-game";
 
 export function NewsEditorForm({
@@ -61,6 +65,7 @@ export function NewsEditorForm({
 }) {
   const game = useGame();
   const t = useTranslations("dashboard.news.editor");
+  const tNews = useTranslations("dashboard.news");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [fieldErrors, setFieldErrors] = useState<NewsArticleFieldErrors>({});
@@ -79,7 +84,6 @@ export function NewsEditorForm({
   const [images, setImages] = useState(article?.images ?? []);
   const [coverUrl, setCoverUrl] = useState(article?.imageCover ?? null);
 
-  const langItems = Object.fromEntries(languages.map((l) => [l.code, l.name]));
   const err = (field: keyof NewsArticleFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
 
   const isUnderReview = !!article && (article.status === "in_review" || article.status === "approved");
@@ -127,52 +131,62 @@ export function NewsEditorForm({
 
   return (
     <div className="flex flex-col gap-4">
+      <PageHeader variant="plain" back={<AdminBackLink href={listHref} label={tNews("backToList")} />} title={article ? t("editTitle") : t("createTitle")} />
+
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-start">
-        <div className="flex flex-col gap-4 lg:col-span-2">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
           <Card>
-            <CardContent className="flex flex-col gap-4 pt-6">
+            <CardContent className="flex flex-col gap-4">
               {contentLocked && <p className="text-sm text-muted-foreground">{t("error.locked")}</p>}
 
-              <FormField label={t("fieldTitle")} htmlFor="news-title" required error={err("title")}>
+              <AdminField label={t("fieldTitle")} htmlFor="news-title" required error={err("title")}>
                 <Input id="news-title" value={title} onChange={(e) => setTitle(e.target.value)} disabled={!editable} aria-invalid={!!fieldErrors.title} />
-              </FormField>
+              </AdminField>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <FormField label={t("fieldSlug")} htmlFor="news-slug" hint={t("fieldSlugHint")} error={err("slug")}>
+                <AdminField label={t("fieldSlug")} htmlFor="news-slug" hint={t("fieldSlugHint")} error={err("slug")}>
                   <Input id="news-slug" value={slug} onChange={(e) => setSlug(e.target.value)} disabled={!editable} aria-invalid={!!fieldErrors.slug} />
-                </FormField>
+                </AdminField>
 
-                <FormField label={t("fieldLang")} htmlFor="news-lang" required error={err("lang")}>
-                  <Select items={langItems} value={lang} onValueChange={(v) => setLang(v ?? "")} disabled={!editable}>
-                    <SelectTrigger id="news-lang" className="w-full" aria-invalid={!!fieldErrors.lang}>
-                      <SelectValue placeholder={t("fieldLangPlaceholder")} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {languages.map((l) => (
-                        <SelectItem key={l.code} value={l.code}>
-                          {l.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </FormField>
+                <AdminField label={t("fieldLang")} htmlFor="news-lang" required error={err("lang")}>
+                  <AdminSelectField
+                    id="news-lang"
+                    value={lang}
+                    options={languages.map((l) => ({ value: l.code, label: l.name }))}
+                    onValueChange={setLang}
+                    disabled={!editable}
+                    invalid={!!fieldErrors.lang}
+                    labels={{ placeholder: t("fieldLangPlaceholder") }}
+                  />
+                </AdminField>
               </div>
 
               {organizationId !== null && (
-                <FormField label={t("fieldAuthor")} htmlFor="news-author" hint={t("fieldAuthorHint")} error={err("authorId")}>
-                  <EntitySinglePicker
-                    value={author}
-                    onChange={editable ? setAuthor : () => {}}
-                    search={(q) => searchDashboardNewsAuthors(organizationId, q).then((rows) => rows.map((r) => ({ id: r.id, label: r.name })))}
-                    placeholder={t("fieldAuthorPlaceholder")}
-                    searchPlaceholder={t("relationsSearchPlaceholder")}
-                    noResultsLabel={t("relationsNoResults")}
-                    clearLabel={t("relationsRemove")}
-                  />
-                </FormField>
+                <AdminField label={t("fieldAuthor")} htmlFor="news-author" hint={t("fieldAuthorHint")} error={err("authorId")}>
+                  <div className="flex items-center gap-2">
+                    <div className="min-w-0 flex-1">
+                      <AdminRemoteSelect
+                        id="news-author"
+                        value={author ? { value: String(author.id), label: author.label } : null}
+                        onChange={(option) => setAuthor(option ? { id: Number(option.value), label: option.label } : null)}
+                        search={async (q) => (await searchDashboardNewsAuthors(organizationId, q)).map((r) => ({ value: String(r.id), label: r.name }))}
+                        disabled={!editable}
+                        invalid={!!fieldErrors.authorId}
+                        placeholder={t("fieldAuthorPlaceholder")}
+                        searchPlaceholder={t("relationsSearchPlaceholder")}
+                        emptyLabel={t("relationsNoResults")}
+                      />
+                    </div>
+                    {author && editable && (
+                      <Button type="button" variant="ghost" size="icon" aria-label={t("relationsRemove")} onClick={() => setAuthor(null)}>
+                        <XIcon />
+                      </Button>
+                    )}
+                  </div>
+                </AdminField>
               )}
 
-              <FormField label={t("fieldExcerpt")} htmlFor="news-excerpt" hint={t("fieldExcerptHint")} error={err("excerpt")}>
+              <AdminField label={t("fieldExcerpt")} htmlFor="news-excerpt" hint={t("fieldExcerptHint")} error={err("excerpt")}>
                 <Textarea
                   id="news-excerpt"
                   rows={2}
@@ -181,13 +195,15 @@ export function NewsEditorForm({
                   disabled={!editable}
                   aria-invalid={!!fieldErrors.excerpt}
                 />
-              </FormField>
+              </AdminField>
 
-              <FormField label={t("fieldContent")} htmlFor="news-content" required error={err("content")}>
+              <AdminField label={t("fieldContent")} htmlFor="news-content" required error={err("content")}>
                 <NewsRichTextEditor
+                  id="news-content"
                   content={content}
                   onChange={setContent}
                   disabled={!editable}
+                  invalid={!!fieldErrors.content}
                   onUploadImage={
                     article && editable
                       ? async (file) => {
@@ -204,69 +220,47 @@ export function NewsEditorForm({
                       : undefined
                   }
                 />
-              </FormField>
+              </AdminField>
             </CardContent>
           </Card>
 
           {article && editable && (
-            <Card>
-              <CardHeader>
-                <CardTitle>{t("sectionCover")}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <NewsCoverPanel
-                  organizationId={organizationId}
-                  newsId={article.id}
-                  images={images}
-                  coverUrl={coverUrl}
-                  onImagesChange={setImages}
-                  onCoverChange={setCoverUrl}
-                />
-              </CardContent>
-            </Card>
-          )}
-
-          {article && (
-            <Card>
-              <CardHeader>
-                <CardTitle>{t("sectionConversation")}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <NewsConversationPanel organizationId={organizationId} newsId={article.id} messages={messages} />
-              </CardContent>
-            </Card>
+            <NewsCoverPanel
+              organizationId={organizationId}
+              newsId={article.id}
+              images={images}
+              coverUrl={coverUrl}
+              onImagesChange={setImages}
+              onCoverChange={setCoverUrl}
+            />
           )}
         </div>
 
         <div className="flex flex-col gap-4">
           {article && (
-            <Card>
-              <CardHeader>
-                <CardTitle>{t("sectionStatus")}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <NewsStatusActions
-                  organizationId={organizationId}
-                  article={article}
-                  canEdit={canEdit}
-                  canReview={canReview}
-                  canPublish={canPublish}
-                  canDelete={canDelete}
-                  listHref={listHref}
-                />
-              </CardContent>
-            </Card>
+            <AdminSectionCard title={t("sectionStatus")}>
+              <NewsStatusActions
+                organizationId={organizationId}
+                article={article}
+                canEdit={canEdit}
+                canReview={canReview}
+                canPublish={canPublish}
+                canDelete={canDelete}
+                listHref={listHref}
+              />
+            </AdminSectionCard>
           )}
 
           {article && (canEdit || canEditPublished) && (
-            <Card>
-              <CardHeader>
-                <CardTitle>{t("sectionRelations")}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <NewsRelationsPicker organizationId={organizationId} value={relations} onChange={setRelations} />
-              </CardContent>
-            </Card>
+            <AdminSectionCard title={t("sectionRelations")}>
+              <NewsRelationsPicker organizationId={organizationId} value={relations} onChange={setRelations} />
+            </AdminSectionCard>
+          )}
+
+          {article && (
+            <AdminSectionCard title={t("sectionConversation")}>
+              <NewsConversationPanel organizationId={organizationId} newsId={article.id} messages={messages} />
+            </AdminSectionCard>
           )}
         </div>
       </div>
@@ -274,6 +268,7 @@ export function NewsEditorForm({
       {editable && (
         <div className="flex justify-end">
           <Button onClick={handleSubmit} disabled={isPending}>
+            {isPending && <Spinner />}
             {isPending ? t("saving") : article ? t("saveSubmit") : t("createSubmit")}
           </Button>
         </div>

@@ -18,44 +18,84 @@ import { closeRange, isRangeOrderInvalid, openRangeFrom } from "@/lib/daterange"
 import { ORGANIZATION_MEMBER_ROLES } from "@/lib/organization-roles";
 import { logActivity, diffChanges, type ActivityChanges } from "@/lib/activity-log";
 import { ensureGameProfile, personExists } from "@/lib/person-service";
+import { ostheliaServer } from "@/lib/osthelia";
+import { syncOrganizationCopy } from "@/lib/osthelia-organizations";
 import type { GameSlug } from "@gc-stats/db/game";
 
 type Db = typeof db | Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 /**
  * Opt-in bridge from the "visual" roster (organization_memberships) to real
- * /dashboard access (organization_access) — see organization_member_role_links'
- * own schema comment. No-op unless the organization's owner explicitly linked
- * this exact role, the person has a linked account, and that account doesn't
- * already have access here (never overwrites/escalates an existing grant).
+ * /dashboard access — see organization_member_role_links' own schema
+ * comment. No-op unless the organization's owner explicitly linked this exact
+ * role to one of its custom roles and the person has a linked account. The
+ * account is added to the organization in Osthelia ID as a member (never as
+ * owner: a link to the owner sentinel grants nothing), then gets the linked
+ * role unless it already holds one here (never overwrites or escalates).
+ * Runs after the roster change is saved: a failure is logged and leaves the
+ * roster as saved.
  */
-export async function autoGrantAccessForMemberRole(game: GameSlug, tx: Db, organizationId: number, personId: number, role: string): Promise<void> {
-  const { people } = gameTables(game);
-  const [link] = await tx
-    .select({ permissionRoleId: organizationMemberRoleLinks.permissionRoleId })
-    .from(organizationMemberRoleLinks)
-    .where(and(eq(organizationMemberRoleLinks.organizationId, organizationId), eq(organizationMemberRoleLinks.memberRole, role)))
-    .limit(1);
-  if (!link) return;
+export async function autoGrantAccessForMemberRole(game: GameSlug, organizationId: number, personId: number, role: string): Promise<void> {
+  try {
+    const { people } = gameTables(game);
+    const [link] = await db
+      .select({ permissionRoleId: organizationMemberRoleLinks.permissionRoleId })
+      .from(organizationMemberRoleLinks)
+      .where(and(eq(organizationMemberRoleLinks.organizationId, organizationId), eq(organizationMemberRoleLinks.memberRole, role)))
+      .limit(1);
+    if (!link || link.permissionRoleId === null) return;
 
-  const [person] = await tx.select({ userId: people.userId }).from(people).where(eq(people.id, personId)).limit(1);
-  if (!person?.userId) return;
+    const [person] = await db.select({ userId: people.userId }).from(people).where(eq(people.id, personId)).limit(1);
+    if (!person?.userId) return;
+    const userId = person.userId;
 
-  const [existingAccess] = await tx
-    .select({ id: organizationAccess.id })
-    .from(organizationAccess)
-    .where(and(eq(organizationAccess.userId, person.userId), eq(organizationAccess.organizationId, organizationId)))
-    .limit(1);
-  if (existingAccess) return;
+    const findMember = async () =>
+      (
+        await db
+          .select({ isOwner: organizationAccess.isOwner })
+          .from(organizationAccess)
+          .where(and(eq(organizationAccess.userId, userId), eq(organizationAccess.organizationId, organizationId)))
+          .limit(1)
+      )[0];
 
-  const isOwner = link.permissionRoleId === null;
-  const [created] = await tx.insert(organizationAccess).values({ userId: person.userId, organizationId, isOwner }).returning({ id: organizationAccess.id });
-  if (!isOwner && created) {
-    await tx.insert(organizationAccessRoles).values({ accessId: created.id, roleId: link.permissionRoleId as number });
+    let member = await findMember();
+    if (!member) {
+      await syncOrganizationCopy(await ostheliaServer.organizations.addMember(String(organizationId), userId, "member"));
+      member = await findMember();
+    }
+    if (!member || member.isOwner) return;
+
+    const [held] = await db
+      .select({ id: organizationAccessRoles.id })
+      .from(organizationAccessRoles)
+      .where(and(eq(organizationAccessRoles.organizationId, organizationId), eq(organizationAccessRoles.userId, userId)))
+      .limit(1);
+    if (held) return;
+
+    await db.insert(organizationAccessRoles).values({ organizationId, userId, roleId: link.permissionRoleId });
+  } catch (error) {
+    console.error("[organizations] dashboard access for roster role %s of player #%d on organization #%d not granted", role, personId, organizationId, error);
   }
 }
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Open entries of the same (person, organization, role) triple: they can not stay open next to a new ongoing one. */
+export async function findOpenMemberConflicts(game: GameSlug, tx: Db, organizationId: number, personId: number, role: string, excludeMembershipId?: number) {
+  const { organizationMemberships } = gameTables(game);
+  return tx
+    .select({ id: organizationMemberships.id, period: organizationMemberships.period })
+    .from(organizationMemberships)
+    .where(
+      and(
+        eq(organizationMemberships.personId, personId),
+        eq(organizationMemberships.organizationId, organizationId),
+        eq(organizationMemberships.role, role),
+        sql`${organizationMemberships.period} @> CURRENT_DATE`,
+        excludeMembershipId === undefined ? undefined : ne(organizationMemberships.id, excludeMembershipId),
+      ),
+    );
+}
 
 export type AddMemberField = "person" | "role" | "from" | "until";
 export type AddMemberFieldErrors = Partial<Record<AddMemberField, string>>;
@@ -111,6 +151,8 @@ export async function addOrganizationMemberEntry(
   from: string,
   until: string,
   actorUserId: string,
+  /** The caller confirmed that the open entry of the same role gets closed. Without it, an open entry makes the save fail. */
+  confirmClose = false,
 ): Promise<AddMemberResult> {
   const { organizationMemberships } = gameTables(game);
   const fieldErrors: AddMemberFieldErrors = { ...validateEntryFields(role, from, until) };
@@ -126,24 +168,18 @@ export async function addOrganizationMemberEntry(
   const period = until ? `[${from},${until})` : openRangeFrom(from);
   const isOngoing = !until;
 
+  if (isOngoing && !confirmClose && (await findOpenMemberConflicts(game, db, organizationId, personId as number, role)).length > 0) {
+    return { ok: false, fieldErrors: { role: "openConflict" } };
+  }
+
   await db.transaction(async (tx) => {
     await ensureGameProfile(tx, game, personId as number);
     // A person can't hold the same role on the same organization twice at
     // once (mirrors the EXCLUDE USING gist(person_id, organization_id, role,
-    // period) constraint) — close whatever else is open for this (person,
-    // org, role) triple before opening a new ongoing one.
+    // period) constraint): the caller confirmed closing whatever else is open
+    // for this (person, org, role) triple before opening a new ongoing one.
     if (isOngoing) {
-      const openElsewhere = await tx
-        .select({ id: organizationMemberships.id, period: organizationMemberships.period })
-        .from(organizationMemberships)
-        .where(
-          and(
-            eq(organizationMemberships.personId, personId as number),
-            eq(organizationMemberships.organizationId, organizationId),
-            eq(organizationMemberships.role, role),
-            sql`${organizationMemberships.period} @> CURRENT_DATE`,
-          ),
-        );
+      const openElsewhere = await findOpenMemberConflicts(game, tx, organizationId, personId as number, role);
       for (const row of openElsewhere) {
         await tx
           .update(organizationMemberships)
@@ -153,9 +189,9 @@ export async function addOrganizationMemberEntry(
     }
 
     await tx.insert(organizationMemberships).values({ personId: personId as number, organizationId, role, period });
-    if (isOngoing) await autoGrantAccessForMemberRole(game, tx, organizationId, personId as number, role);
     await logMemberChange(tx, { game, organizationId, personId: personId as number, role, actorUserId, action: "Added" });
   });
+  if (isOngoing) await autoGrantAccessForMemberRole(game, organizationId, personId as number, role);
 
   return { ok: true };
 }
@@ -169,6 +205,8 @@ export async function updateOrganizationMemberEntry(
   until: string,
   actorUserId: string,
   expectedOrganizationId?: number,
+  /** The caller confirmed that the open entry of the same role gets closed. Without it, an open entry makes the save fail. */
+  confirmClose = false,
 ): Promise<MemberEntryResult> {
   const { organizationMemberships } = gameTables(game);
   const fieldErrors: MemberEntryFieldErrors = validateEntryFields(role, from, until);
@@ -182,20 +220,13 @@ export async function updateOrganizationMemberEntry(
   const period = until ? `[${from},${until})` : openRangeFrom(from);
   const isOngoing = !until;
 
+  if (isOngoing && !confirmClose && (await findOpenMemberConflicts(game, db, membership.organizationId, membership.personId, role, membershipId)).length > 0) {
+    return { ok: false, fieldErrors: { role: "openConflict" } };
+  }
+
   await db.transaction(async (tx) => {
     if (isOngoing) {
-      const openElsewhere = await tx
-        .select({ id: organizationMemberships.id, period: organizationMemberships.period })
-        .from(organizationMemberships)
-        .where(
-          and(
-            eq(organizationMemberships.personId, membership.personId),
-            eq(organizationMemberships.organizationId, membership.organizationId),
-            eq(organizationMemberships.role, role),
-            sql`${organizationMemberships.period} @> CURRENT_DATE`,
-            ne(organizationMemberships.id, membershipId),
-          ),
-        );
+      const openElsewhere = await findOpenMemberConflicts(game, tx, membership.organizationId, membership.personId, role, membershipId);
       for (const row of openElsewhere) {
         await tx
           .update(organizationMemberships)
@@ -205,7 +236,6 @@ export async function updateOrganizationMemberEntry(
     }
 
     await tx.update(organizationMemberships).set({ role, period }).where(eq(organizationMemberships.id, membershipId));
-    if (isOngoing) await autoGrantAccessForMemberRole(game, tx, membership.organizationId, membership.personId, role);
     await logMemberChange(tx, {
       game,
       organizationId: membership.organizationId,
@@ -216,6 +246,7 @@ export async function updateOrganizationMemberEntry(
       changes: diffChanges(membership, { role, period }),
     });
   });
+  if (isOngoing) await autoGrantAccessForMemberRole(game, membership.organizationId, membership.personId, role);
 
   return { ok: true };
 }

@@ -9,9 +9,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { useRosterSourceMode, type RosterSourceMode } from "@/components/forms/use-roster-source-mode";
 import { ROSTER_SOURCE_MAX_LENGTH, ROSTER_SOURCE_PRESETS, type RosterSourceKind } from "@/lib/roster-source";
 
@@ -32,26 +32,19 @@ export function RosterSourceField({ id, kind, value, onChange, error, disabled }
 
   // The player declaration is only shown when it is the current value, it is never picked.
   const modes: RosterSourceMode[] = ["none", "link", ...ROSTER_SOURCE_PRESETS[kind], ...(mode === "declaredByPlayer" ? (["declaredByPlayer"] as const) : [])];
-  const items = Object.fromEntries(modes.map((m) => [m, t(`option.${m}` as "option.none")]));
   const label = t(kind === "join" ? "joinLabel" : "leftLabel");
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id} className="text-[11px] text-muted-foreground">
-        {label}
-      </Label>
-      <Select items={items} value={mode} disabled={disabled} onValueChange={(v) => v && select(v as RosterSourceMode)}>
-        <SelectTrigger id={id} aria-label={label} aria-invalid={!!error} className="w-full">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {modes.map((m) => (
-            <SelectItem key={m} value={m}>
-              {items[m]}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+    <AdminField label={label} htmlFor={id} error={error ? t(`error.${error}` as "error.invalidUrl") : undefined}>
+      <AdminSelectField
+        id={id}
+        searchable={false}
+        disabled={disabled}
+        invalid={!!error}
+        value={mode}
+        options={modes.map((m) => ({ value: m, label: t(`option.${m}` as "option.none") }))}
+        onValueChange={(next) => select(next as RosterSourceMode)}
+      />
       {mode === "link" && (
         <Input
           type="text"
@@ -65,11 +58,6 @@ export function RosterSourceField({ id, kind, value, onChange, error, disabled }
           disabled={disabled}
         />
       )}
-      {error && (
-        <p role="alert" className="text-xs text-destructive">
-          {t(`error.${error}` as "error.invalidUrl")}
-        </p>
-      )}
-    </div>
+    </AdminField>
   );
 }

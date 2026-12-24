@@ -11,7 +11,7 @@ import { gameHasMaps } from "@gc-stats/db/game";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { getAdminMatch, getAdminMap, getEntrantRoster, getAdminMapPlayerStats, getTeamPreviousLineup } from "@/lib/admin-matches";
 import { listTournamentEntrants } from "@/lib/admin-tournament-detail";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
@@ -84,9 +84,9 @@ export default async function AdminMapDetailPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <Link href={`/admin/tournaments/${tournId}/matches/${id}`} className="text-sm text-muted-foreground hover:text-foreground">
-        {t("backToMatch", { entrantA: entrantAName, entrantB: entrantBName })}
-      </Link>
+      <div className="text-sm">
+        <AdminBackLink href={`/admin/tournaments/${tournId}/matches/${id}`} label={t("backToMatch", { entrantA: entrantAName, entrantB: entrantBName })} />
+      </div>
 
       <MapArtBanner
         entrantAName={entrantAName}

@@ -12,6 +12,7 @@
 
 "use server";
 
+import { MAX_NUMBER } from "@/lib/admin-validation";
 import { and, eq, inArray, or } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
@@ -37,6 +38,7 @@ export type ContainerField =
   | "maxRounds"
   | "matchScope"
   | "tiebreakers"
+  | "tiebreakerReset"
   | "byeWeight"
   | "riotClient"
   | `points.${PointsField}`;
@@ -64,6 +66,8 @@ export type ContainerInput =
       pointsConfig: PointsInput;
       // Teams still tied after the tiebreakers share their rank on the table.
       sharedRanks?: boolean;
+      // The tiebreaker order restarts from the first one for the teams still tied. Missing means on.
+      tiebreakerReset?: boolean;
       // Swiss only, sent when a Buchholz tiebreaker is used: a bye's worth as an opponent's score, 0 to 1. Missing means 1.
       byeWeight?: number | null;
     };
@@ -77,10 +81,14 @@ function validateContainer(game: GameSlug, input: ContainerInput): ContainerFiel
 
   if (input.containerType === "group") {
     if (input.groupFormat === "swiss") {
-      if (input.qualifyAtWins !== null && (!Number.isInteger(input.qualifyAtWins) || input.qualifyAtWins < 1)) fieldErrors.qualifyAtWins = "invalid";
-      if (input.eliminateAtLosses !== null && (!Number.isInteger(input.eliminateAtLosses) || input.eliminateAtLosses < 1))
+      if (input.qualifyAtWins !== null && (!Number.isInteger(input.qualifyAtWins) || input.qualifyAtWins < 1 || input.qualifyAtWins > MAX_NUMBER))
+        fieldErrors.qualifyAtWins = "invalid";
+      if (
+        input.eliminateAtLosses !== null &&
+        (!Number.isInteger(input.eliminateAtLosses) || input.eliminateAtLosses < 1 || input.eliminateAtLosses > MAX_NUMBER)
+      )
         fieldErrors.eliminateAtLosses = "invalid";
-      if (!Number.isInteger(input.maxRounds) || (input.maxRounds ?? 0) < 1) fieldErrors.maxRounds = "invalid";
+      if (!Number.isInteger(input.maxRounds) || (input.maxRounds ?? 0) < 1 || (input.maxRounds ?? 0) > MAX_NUMBER) fieldErrors.maxRounds = "invalid";
       if (input.byeWeight !== undefined && !isByeWeight(input.byeWeight)) fieldErrors.byeWeight = "invalid";
     }
     // Swiss pairs inside one container and keeps per-container counters, so only round robin can count the whole stage.
@@ -91,6 +99,7 @@ function validateContainer(game: GameSlug, input: ContainerInput): ContainerFiel
     if (!Array.isArray(tiebreakers) || tiebreakers.some((tb) => !allowed.includes(tb)) || new Set(tiebreakers).size !== tiebreakers.length) {
       fieldErrors.tiebreakers = "tiebreakersInvalid";
     }
+    if (input.tiebreakerReset !== undefined && typeof input.tiebreakerReset !== "boolean") fieldErrors.tiebreakerReset = "invalid";
     if (input.pointsConfig !== null) {
       for (const field of POINTS_FIELDS) {
         const value: unknown = input.pointsConfig?.[field] ?? null;
@@ -108,7 +117,10 @@ function buildConfig(input: ContainerInput): Record<string, unknown> {
   const { tiebreakers } = input;
   const pointsConfig = input.pointsConfig && Object.fromEntries(POINTS_FIELDS.map((f) => [f, input.pointsConfig![f]]));
   const sharedRanks = input.sharedRanks === true;
-  if (input.groupFormat === "round_robin") return { type: "round_robin", matchScope: input.matchScope ?? "container", tiebreakers, pointsConfig, sharedRanks };
+  const tiebreakerReset = input.tiebreakerReset !== false;
+  if (input.groupFormat === "round_robin") {
+    return { type: "round_robin", matchScope: input.matchScope ?? "container", tiebreakers, pointsConfig, sharedRanks, tiebreakerReset };
+  }
   return {
     type: "swiss",
     matchScope: "container",
@@ -120,6 +132,7 @@ function buildConfig(input: ContainerInput): Record<string, unknown> {
     tiebreakers,
     pointsConfig,
     sharedRanks,
+    tiebreakerReset,
     byeWeight: input.byeWeight ?? 1,
   };
 }

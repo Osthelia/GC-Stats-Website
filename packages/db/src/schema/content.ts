@@ -1,7 +1,7 @@
 /**
  * GC-Stats — content module
  *
- * News (authors, languages, articles, messages, relations, images), forum
+ * News (authors, articles, messages, relations, images), forum
  * (threads, messages, moderation suspects, user reports), emotes and
  * reactions, sanctions, change requests (with items, messages, Discord
  * notices), and the Data Explorer API keys/usage/error log tables.
@@ -11,10 +11,26 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { pgTable, bigserial, bigint, text, varchar, jsonb, boolean, integer, timestamp, uuid, unique, check, type AnyPgColumn } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  bigserial,
+  bigint,
+  text,
+  varchar,
+  jsonb,
+  boolean,
+  integer,
+  timestamp,
+  uuid,
+  unique,
+  check,
+  type AnyPgColumn,
+  date,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { users } from "./auth";
-import { organizations } from "./people";
+import { organizationRoles, organizations } from "./people";
 
 // Portage direct de la V1 (pas de rework de domaine) - voir DATABASES.MD Â§6.
 // Les relations polymorphes Laravel restent en discriminant type+id sans FK
@@ -28,24 +44,13 @@ export const newsAuthors = pgTable("news_authors", {
   bio: text("bio"),
 });
 
-// Reference list of selectable article languages, editable from /admin (like
-// point types/emotes) rather than hardcoded — a `code` is a natural key
-// (ISO-ish, e.g. 'en'/'zh_Hans', mirrors V1's lang/*.php directories) so it
-// doubles as the FK target for news.lang without a surrogate id.
-export const newsLanguages = pgTable("news_languages", {
-  code: varchar("code", { length: 10 }).primaryKey(),
-  name: text("name").notNull(),
-  sortOrder: integer("sort_order").notNull().default(0),
-  isActive: boolean("is_active").notNull().default(true),
-});
-
 // --- Forum -----------------------------------------------------------------
 export const forumThreads = pgTable(
   "forum_threads",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
     category: text("category").notNull(), // 'tournament' | 'match' | 'news' | 'general'
-    // Game of the linked tournament, match or news; null for general threads.
+    // Game of the thread. Null for the general threads posted before the forum was split per game (Valorant's).
     game: text("game"),
     subjectType: text("subject_type"),
     subjectId: bigint("subject_id", { mode: "number" }),
@@ -168,9 +173,9 @@ export const dataExplorerApiKeys = pgTable(
   "data_explorer_api_keys",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
-    userId: text("user_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+    // A key belongs to a user or to an organization, never both.
+    userId: text("user_id").references(() => users.id, { onDelete: "cascade" }),
+    organizationId: bigint("organization_id", { mode: "number" }).references(() => organizations.id, { onDelete: "cascade" }),
     provider: text("provider").notNull(),
     isActive: boolean("is_active").notNull().default(true),
     keyEncrypted: text("key_encrypted").notNull(),
@@ -178,7 +183,69 @@ export const dataExplorerApiKeys = pgTable(
     lastValidatedAt: timestamp("last_validated_at", { withTimezone: true }),
     lastValidationStatus: text("last_validation_status"),
   },
-  (t) => [unique("data_explorer_api_keys_user_provider_unique").on(t.userId, t.provider)],
+  (t) => [
+    unique("data_explorer_api_keys_user_provider_unique").on(t.userId, t.provider),
+    unique("data_explorer_api_keys_org_provider_unique").on(t.organizationId, t.provider),
+    check("data_explorer_api_keys_owner_check", sql`(${t.userId} IS NULL) <> (${t.organizationId} IS NULL)`),
+  ],
+);
+
+// Who in an organization may spend its questions, and how much each of them.
+// Owners always may, a row on their account only limits them. A row with neither
+// account nor role is the default of every member, replaced by their role rows.
+export const dataExplorerOrgGrants = pgTable(
+  "data_explorer_org_grants",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    organizationId: bigint("organization_id", { mode: "number" })
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    userId: text("user_id").references(() => users.id, { onDelete: "cascade" }),
+    roleId: bigint("role_id", { mode: "number" }).references(() => organizationRoles.id, { onDelete: "cascade" }),
+    // ExplorerLimit[], see apps/web/src/lib/data-explorer/org-rules.ts. Empty means no limit of its own.
+    limits: jsonb("limits").notNull().default([]),
+  },
+  (t) => [
+    unique("data_explorer_org_grants_user_unique").on(t.organizationId, t.userId),
+    unique("data_explorer_org_grants_role_unique").on(t.organizationId, t.roleId),
+    uniqueIndex("data_explorer_org_grants_default_unique")
+      .on(t.organizationId)
+      .where(sql`${t.userId} IS NULL AND ${t.roleId} IS NULL`),
+    check("data_explorer_org_grants_target_check", sql`${t.userId} IS NULL OR ${t.roleId} IS NULL`),
+  ],
+);
+
+// Members who may not use one key of their organization, whatever their access rule.
+export const dataExplorerOrgKeyBlocks = pgTable(
+  "data_explorer_org_key_blocks",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    keyId: bigint("key_id", { mode: "number" })
+      .notNull()
+      .references(() => dataExplorerApiKeys.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+  },
+  (t) => [unique("data_explorer_org_key_blocks_unique").on(t.keyId, t.userId)],
+);
+
+// Questions paid by an organization, per member and UTC day.
+export const dataExplorerOrgUsages = pgTable(
+  "data_explorer_org_usages",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    organizationId: bigint("organization_id", { mode: "number" })
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    day: date("day", { mode: "string" }).notNull(),
+    platformRequestsCount: integer("platform_requests_count").notNull().default(0),
+    orgKeyRequestsCount: integer("org_key_requests_count").notNull().default(0),
+  },
+  (t) => [unique("data_explorer_org_usages_unique").on(t.organizationId, t.userId, t.day)],
 );
 
 export const dataExplorerUsages = pgTable("data_explorer_usages", {

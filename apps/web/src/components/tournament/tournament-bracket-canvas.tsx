@@ -82,7 +82,7 @@ const EDGE_TYPES = { bracketElbow: BracketElbowEdge };
  * reuses `@xyflow/react` (already adopted for the admin editor, cf.
  * bracket-engine-spec-v2.md's "an existing maintained library for complex
  * visuals" rule) with a purely public-styled node instead of the editable
- * admin one, per CLAUDE.md's dashboard/public-site component split.
+ * admin one, per the dashboard/public-site component split.
  * Layout comes from the shared `layoutBracket` helper (lane-merging +
  * vertical centering — see that file's docstring), same one the admin
  * editor uses, so both render the same shape.

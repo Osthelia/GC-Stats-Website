@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - legacy-slot-node
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import { SquarePenIcon, Trash2Icon, XIcon, MoveDownIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 import { formatSideScore } from "@/lib/match-score-format";
 
 export type LegacySlotNodeData = {
@@ -71,10 +72,13 @@ export function LegacySlotNode({ data }: NodeProps & { data: LegacySlotNodeData 
             </Link>
           )}
           {data.filled ? (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-xs"
               className="nodrag cursor-pointer text-muted-foreground hover:text-destructive"
               title={t("unassignButton")}
+              aria-label={t("unassignButton")}
               disabled={data.isPending}
               onClick={(e) => {
                 e.stopPropagation();
@@ -82,12 +86,15 @@ export function LegacySlotNode({ data }: NodeProps & { data: LegacySlotNodeData 
               }}
             >
               <XIcon className="size-3.5" />
-            </button>
+            </Button>
           ) : (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-xs"
               className="nodrag cursor-pointer text-muted-foreground hover:text-destructive"
               title={t("deleteSlotButton")}
+              aria-label={t("deleteSlotButton")}
               disabled={data.isPending}
               onClick={(e) => {
                 e.stopPropagation();
@@ -95,7 +102,7 @@ export function LegacySlotNode({ data }: NodeProps & { data: LegacySlotNodeData 
               }}
             >
               <Trash2Icon className="size-3.5" />
-            </button>
+            </Button>
           )}
         </div>
       </div>

@@ -10,8 +10,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { KeyRound, Send, Timer, AlertTriangle } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
-import { AdminSearchSortBar } from "@/components/admin/admin-search-sort-bar";
-import { AdminStatCard } from "@/components/admin/admin-stat-card";
+import { StatCard } from "@osthelia/dashboard-ui/components/card";
 import { ApiKeysPanel } from "@/components/admin/api-keys-panel";
 import { ApiKeysTabs } from "@/components/admin/api-keys-tabs";
 import { listAdminApiKeys, getGlobalApiKeysOverview, API_KEYS_PAGE_SIZE, type ApiKeySort, type SortDirection } from "@/lib/admin-api-keys";
@@ -57,30 +56,16 @@ export default async function AdminApiKeysPage({
       <ApiKeysTabs active="partner" />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <AdminStatCard label={t("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} color="sky" />
-        <AdminStatCard label={t("overviewRequests")} value={overview.requestsThisMonth} icon={Send} color="violet" />
-        <AdminStatCard label={t("overviewAvgResponse")} value={t("msValue", { value: overview.avgResponseMs })} icon={Timer} color="amber" />
-        <AdminStatCard
+        <StatCard label={t("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} tone="info" />
+        <StatCard label={t("overviewRequests")} value={overview.requestsThisMonth} icon={Send} tone="primary" />
+        <StatCard label={t("overviewAvgResponse")} value={t("msValue", { value: overview.avgResponseMs })} icon={Timer} tone="warning" />
+        <StatCard
           label={t("overviewErrorRate")}
           value={`${overview.errorRatePercent}%`}
           icon={AlertTriangle}
-          color={overview.errorRatePercent > 0 ? "destructive" : "emerald"}
+          tone={overview.errorRatePercent > 0 ? "destructive" : "success"}
         />
       </div>
-
-      <AdminSearchSortBar
-        searchPlaceholder={t("searchPlaceholder")}
-        searchSubmitLabel={t("searchSubmit")}
-        searchValue={q}
-        sort={sort}
-        direction={direction}
-        activeWithinValue=""
-        activeWithinLabel=""
-        activeWithinOptions={[]}
-        statusValue=""
-        statusLabel=""
-        statusOptions={[]}
-      />
 
       <ApiKeysPanel
         keys={keys}
@@ -88,6 +73,7 @@ export default async function AdminApiKeysPage({
         showUser
         sortable={{ pathname: "/admin/api-keys", sort, direction, query: { q, sort, direction } }}
         pagination={{ page, totalPages, total }}
+        search={{ placeholder: t("searchPlaceholder"), value: q }}
       />
     </div>
   );

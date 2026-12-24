@@ -1,10 +1,31 @@
 import { describe, expect, it } from "vitest";
-import { closeRange, displayMonthYear, isRangeOrderInvalid, isUnknownDate, monthYear, openRangeFrom, rangeIsOpen, rangeLower, rangeUpper } from "./daterange";
+import {
+  closeRange,
+  displayMonthYear,
+  isRangeOrderInvalid,
+  isUnknownDate,
+  monthYear,
+  openRangeFrom,
+  rangeIsOpen,
+  rangeLower,
+  rangeUpper,
+  utcDayPeriod,
+} from "./daterange";
 
 describe("rangeLower / rangeUpper", () => {
   it("reads both bounds of a closed range", () => {
     expect(rangeLower("[2024-01-01,2025-01-01)")).toBe("2024-01-01");
     expect(rangeUpper("[2024-01-01,2025-01-01)")).toBe("2025-01-01");
+  });
+
+  it("strips the quotes of timestamp bounds", () => {
+    expect(rangeLower('["2024-01-01 00:00:00+00",)')).toBe("2024-01-01 00:00:00+00");
+    expect(rangeUpper('(,"2025-01-01 00:00:00+00")')).toBe("2025-01-01 00:00:00+00");
+  });
+
+  it("builds a UTC day period with unbounded sides", () => {
+    expect(utcDayPeriod("2024-01-01", null)).toBe("[2024-01-01 00:00:00+00,)");
+    expect(utcDayPeriod("", "2025-01-01")).toBe("[,2025-01-01 00:00:00+00)");
   });
 
   it("returns null for an open upper bound", () => {

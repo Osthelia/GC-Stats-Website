@@ -12,7 +12,8 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Input } from "@/components/ui/input";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 import { ORGANIZATION_TAGS, organizationTagStyle } from "@/lib/organization-tags";
 import { cn } from "@/lib/utils";
@@ -76,13 +77,11 @@ export function AdminOrgList({ organizations }: { organizations: AdminOrgListIte
             <Link
               key={o.organizationId}
               href={`/dashboard/${o.organizationId}`}
-              className="flex items-center gap-3 rounded-lg border border-dashed bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md active:translate-y-0 active:scale-[0.98]"
+              className="flex items-center gap-3 border-dashed rounded-2xl border border-border/60 bg-card p-4 shadow-soft transition-all outline-none hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft-lg focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-0 active:scale-[0.99]"
             >
               <OrgLogoTile name={o.organizationName} logoUrl={o.logoUrl} darkLogoUrl={o.darkLogoUrl} className="size-10" />
               <span className="min-w-0 flex-1 truncate font-medium">{o.organizationName}</span>
-              <span className="flex-none rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
-                {t("adminBadge")}
-              </span>
+              <Badge variant="warning">{t("adminBadge")}</Badge>
             </Link>
           ))}
         </div>

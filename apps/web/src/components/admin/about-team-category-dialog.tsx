@@ -12,10 +12,9 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { saveAboutTeamCategory, type CategoryFieldErrors } from "@/actions/admin-about-team";
 import type { AboutTeamCategoryRow } from "@/lib/admin-about-team";
 
@@ -70,43 +69,34 @@ export function AboutTeamCategoryDialog({
   const err = (field: keyof CategoryFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{category ? t("editTitle", { key: category.key }) : t("createTitle")}</DialogTitle>
-          <DialogDescription>{category ? t("editDescription") : t("createDescription")}</DialogDescription>
-        </DialogHeader>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={category ? t("editTitle", { key: category.key }) : t("createTitle")}
+      description={category ? t("editDescription") : t("createDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+    >
+      {!category && (
+        <AdminField label={t("fieldKey")} htmlFor="atc-key" required error={err("key")} hint={t("fieldKeyHint")}>
+          <Input id="atc-key" value={form.key} onChange={(e) => set("key", e.target.value)} aria-invalid={!!fieldErrors.key} />
+        </AdminField>
+      )}
 
-        <div className="flex flex-col gap-4 py-2">
-          {!category && (
-            <FormField label={t("fieldKey")} htmlFor="atc-key" required error={err("key")} hint={t("fieldKeyHint")}>
-              <Input id="atc-key" value={form.key} onChange={(e) => set("key", e.target.value)} aria-invalid={!!fieldErrors.key} />
-            </FormField>
-          )}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AdminField label={t("fieldLabelFr")} htmlFor="atc-label-fr" required error={err("labelFr")}>
+          <Input id="atc-label-fr" value={form.labelFr} onChange={(e) => set("labelFr", e.target.value)} aria-invalid={!!fieldErrors.labelFr} />
+        </AdminField>
+        <AdminField label={t("fieldLabelEn")} htmlFor="atc-label-en" required error={err("labelEn")}>
+          <Input id="atc-label-en" value={form.labelEn} onChange={(e) => set("labelEn", e.target.value)} aria-invalid={!!fieldErrors.labelEn} />
+        </AdminField>
+      </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("fieldLabelFr")} htmlFor="atc-label-fr" required error={err("labelFr")}>
-              <Input id="atc-label-fr" value={form.labelFr} onChange={(e) => set("labelFr", e.target.value)} aria-invalid={!!fieldErrors.labelFr} />
-            </FormField>
-            <FormField label={t("fieldLabelEn")} htmlFor="atc-label-en" required error={err("labelEn")}>
-              <Input id="atc-label-en" value={form.labelEn} onChange={(e) => set("labelEn", e.target.value)} aria-invalid={!!fieldErrors.labelEn} />
-            </FormField>
-          </div>
-
-          <FormField label={t("fieldOrder")} htmlFor="atc-order" error={err("order")}>
-            <Input id="atc-order" type="number" min="0" value={form.order} onChange={(e) => set("order", e.target.value)} aria-invalid={!!fieldErrors.order} />
-          </FormField>
-        </div>
-
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSubmit} disabled={isPending}>
-            {isPending ? t("saving") : t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      <AdminField label={t("fieldOrder")} htmlFor="atc-order" error={err("order")}>
+        <Input id="atc-order" type="number" min="0" value={form.order} onChange={(e) => set("order", e.target.value)} aria-invalid={!!fieldErrors.order} />
+      </AdminField>
+    </AdminFormDialog>
   );
 }

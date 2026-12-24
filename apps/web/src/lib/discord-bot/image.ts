@@ -9,14 +9,12 @@
  */
 
 import crypto from "node:crypto";
-import { lookup as dnsLookup } from "node:dns";
 import { readFile } from "node:fs/promises";
-import https from "node:https";
-import { isIP } from "node:net";
 import path from "node:path";
 import satori from "satori";
 import sharp from "sharp";
-import { discordBackgroundUrl } from "@gc-stats/storage";
+import { discordBackgroundUrl, getObject } from "@gc-stats/storage";
+import { guardedFetch } from "../data-explorer/guarded-fetch";
 import { loadRenderFonts } from "./fonts";
 import { GCS_SITE_URL } from "./shared";
 import {
@@ -55,116 +53,14 @@ type Node = { type: string; props: { style?: Record<string, unknown>; children?:
 type Resize = { width: number; height: number; fit: "cover" | "contain" };
 type Box = { x: number; y: number; width: number; height: number; opacity: number; rotation: number };
 
-/** Groups of an IPv6 address expanded to 8 numbers, null when malformed. */
-function ipv6Groups(address: string): number[] | null {
-  let text = address.toLowerCase().split("%")[0] ?? "";
-  // A trailing dotted IPv4 becomes two hex groups.
-  const dotted = text.match(/^(.*:)(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
-  if (dotted) {
-    const [, head = "", a = 0, b = 0, c = 0, d = 0] = dotted;
-    text = `${head}${((Number(a) << 8) | Number(b)).toString(16)}:${((Number(c) << 8) | Number(d)).toString(16)}`;
+/** Downloads a user supplied image: https only, no redirect, private addresses refused. Null when refused or unreachable. */
+async function fetchExternalImage(url: string): Promise<Buffer | null> {
+  try {
+    const response = await guardedFetch(url, { method: "GET", headers: {}, timeoutMs: ASSET_TIMEOUT_MS, maxBytes: ASSET_MAX_BYTES });
+    return response.status === 200 ? Buffer.from(await response.arrayBuffer()) : null;
+  } catch {
+    return null;
   }
-  const halves = text.split("::");
-  if (halves.length > 2) return null;
-  const side = (part: string | undefined) => (part ? part.split(":") : []);
-  const head = side(halves[0]);
-  const tail = side(halves[1]);
-  const missing = halves.length === 2 ? 8 - head.length - tail.length : 0;
-  if (missing < 0 || (halves.length === 1 && head.length !== 8)) return null;
-  const groups = [...head, ...Array<string>(missing).fill("0"), ...tail].map((g) => parseInt(g, 16));
-  return groups.length === 8 && groups.every((g) => Number.isInteger(g) && g >= 0 && g <= 0xffff) ? groups : null;
-}
-
-function isPrivateIpv4(a: number, b: number): boolean {
-  return (
-    a === 0 ||
-    a === 10 ||
-    a === 127 ||
-    (a === 100 && b >= 64 && b <= 127) ||
-    (a === 169 && b === 254) ||
-    (a === 172 && b >= 16 && b <= 31) ||
-    (a === 192 && b === 168) ||
-    a >= 224
-  );
-}
-
-function isPrivateAddress(address: string): boolean {
-  if (isIP(address) === 6) {
-    const g = ipv6Groups(address);
-    if (!g) return true;
-    const [g0 = 0, g1 = 0, , , , g5 = 0, g6 = 0] = g;
-    const zeroPrefix = g.slice(0, 5).every((x) => x === 0);
-    // IPv4-mapped, IPv4-compatible and NAT64 addresses carry an IPv4 address in their last 32 bits.
-    if ((zeroPrefix && (g5 === 0xffff || g5 === 0)) || (g0 === 0x64 && g1 === 0xff9b)) return isPrivateIpv4(g6 >> 8, g6 & 0xff);
-    // Unspecified, loopback, unique local (fc00::/7) and link local (fe80::/10).
-    return g.every((x, i) => x === 0 || (i === 7 && x === 1)) || (g0 & 0xfe00) === 0xfc00 || (g0 & 0xffc0) === 0xfe80;
-  }
-  const [a = 0, b = 0] = address.split(".").map(Number);
-  return isPrivateIpv4(a, b);
-}
-
-/** Body of a fetch response, null when it is larger than the asset limit. */
-async function readLimited(response: Response): Promise<Buffer | null> {
-  if (Number(response.headers.get("content-length")) > ASSET_MAX_BYTES || !response.body) return null;
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  const reader = response.body.getReader();
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > ASSET_MAX_BYTES) {
-      await reader.cancel();
-      return null;
-    }
-    chunks.push(value);
-  }
-  return Buffer.concat(chunks);
-}
-
-/** Downloads a user supplied image: https only, no redirect, and the address is checked at connection time so DNS cannot swap it afterwards. */
-function fetchExternalImage(url: string): Promise<Buffer | null> {
-  return new Promise((resolve) => {
-    try {
-      const target = new URL(url);
-      const host = target.hostname.replace(/^\[|\]$/g, "");
-      if (target.protocol !== "https:" || (isIP(host) && isPrivateAddress(host))) return resolve(null);
-      const request = https.get(target, {
-        timeout: ASSET_TIMEOUT_MS,
-        signal: AbortSignal.timeout(ASSET_TIMEOUT_MS),
-        lookup: (hostname: string, options: { all?: boolean }, callback: (...args: unknown[]) => void) => {
-          dnsLookup(hostname, { all: true }, (error, addresses) => {
-            if (error) return callback(error);
-            if (addresses.length === 0 || addresses.some((a) => isPrivateAddress(a.address))) return callback(new Error("private address"));
-            if (options.all) return callback(null, addresses);
-            callback(null, addresses[0]?.address, addresses[0]?.family);
-          });
-        },
-      } as https.RequestOptions);
-      request.on("response", (res) => {
-        if (res.statusCode !== 200 || Number(res.headers["content-length"]) > ASSET_MAX_BYTES) {
-          request.destroy();
-          return resolve(null);
-        }
-        const chunks: Buffer[] = [];
-        let size = 0;
-        res.on("data", (chunk: Buffer) => {
-          size += chunk.byteLength;
-          if (size > ASSET_MAX_BYTES) {
-            request.destroy();
-            return resolve(null);
-          }
-          chunks.push(chunk);
-        });
-        res.on("end", () => resolve(Buffer.concat(chunks)));
-        res.on("error", () => resolve(null));
-      });
-      request.on("timeout", () => request.destroy());
-      request.on("error", () => resolve(null));
-    } catch {
-      resolve(null);
-    }
-  });
 }
 
 export function sha256Hex(data: Buffer): string {
@@ -177,14 +73,30 @@ export async function hashExternalImage(url: string): Promise<string | null> {
   return data ? sha256Hex(data) : null;
 }
 
-/** File of a site asset (`/valorant/...`) in the public folder, null for any other address. */
+/** Folders of the public directory the bot reads site assets from (game art and default logos). */
+const SITE_ASSET_FOLDERS = ["valorant", "logos"];
+
+/** File of a site asset (`/valorant/...`, `/logos/...`, `/favicon.svg`) in the public folder, null for any other address. */
 async function readSiteAsset(url: string): Promise<Buffer | null> {
-  const prefix = `${GCS_SITE_URL}/valorant/`;
-  if (!url.startsWith(prefix)) return null;
-  const root = path.join(process.cwd(), "public", "valorant");
-  const file = path.resolve(root, decodeURIComponent(url.slice(prefix.length)));
-  if (!file.startsWith(root + path.sep)) return null;
-  return readFile(file).catch(() => null);
+  if (url === `${GCS_SITE_URL}/favicon.svg`) return readFile(path.join(process.cwd(), "public", "favicon.svg")).catch(() => null);
+  for (const folder of SITE_ASSET_FOLDERS) {
+    const prefix = `${GCS_SITE_URL}/${folder}/`;
+    if (!url.startsWith(prefix)) continue;
+    const root = path.join(process.cwd(), "public", folder);
+    const file = path.resolve(root, decodeURIComponent(url.slice(prefix.length)));
+    if (!file.startsWith(root + path.sep)) return null;
+    return readFile(file).catch(() => null);
+  }
+  return null;
+}
+
+/** Picture of the storage bucket, read by its key. Any other address goes through the guarded download. */
+async function readStoredImage(url: string): Promise<Buffer | null> {
+  const base = process.env.S3_PUBLIC_URL?.replace(/\/+$/, "");
+  if (!base || !url.startsWith(`${base}/`)) return fetchExternalImage(url);
+  const key = decodeURIComponent(url.slice(base.length + 1).split("?")[0] ?? "");
+  const data = await getObject(key);
+  return data && data.byteLength <= ASSET_MAX_BYTES ? Buffer.from(data) : null;
 }
 
 /** Image as a data URI Satori can embed (it cannot read webp), null when unreachable. */
@@ -196,12 +108,8 @@ async function toDataUri(url: string, resize?: Resize, external = false, pins?: 
       // The picture must be the one the template was saved with.
       if (input && pins && pins[url] !== sha256Hex(input)) return null;
     } else {
-      // Site assets come from disk, the server does not need to reach itself over HTTP.
-      input = await readSiteAsset(url);
-      if (!input) {
-        const response = await fetch(url, { signal: AbortSignal.timeout(ASSET_TIMEOUT_MS) });
-        input = response.ok ? await readLimited(response) : null;
-      }
+      // Site and bucket pictures are read directly, without an HTTP request to the address.
+      input = (await readSiteAsset(url)) ?? (await readStoredImage(url));
     }
     if (!input) return null;
     let pipeline = sharp(input);

@@ -1,0 +1,9 @@
+views:
+  - name: team_rounds
+    description: >
+      Rounds of teams, one row per team per round: round win rate by side, buy type, score, plant site, way of winning, first blood, man advantage, planter, clutcher. Use it for questions about what a team does in a round. Every round appears once for each team.
+    cubes:
+      - join_path: val_rounds
+        includes: "*"
+        excludes:
+          - id

@@ -11,11 +11,11 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Check, Copy } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { DashboardInfoBar } from "@/components/dashboard/dashboard-info-bar";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
+import { AdminInfoBar } from "@/components/admin/admin-info-bar";
 
-/** Shows a freshly generated/regenerated API key plaintext exactly once, mirrors components/admin/reveal-api-key-dialog.tsx. Shared by the org-scoped and personal API key panels. */
+/** Shows a freshly regenerated API key plaintext exactly once, mirrors components/admin/reveal-api-key-dialog.tsx. Shared by the org-scoped and personal API key panels. */
 export function RevealApiKeyDialog({ plainKey, onClose }: { plainKey: string | null; onClose: () => void }) {
   const t = useTranslations("dashboard.apiKeys");
   const [copied, setCopied] = useState(false);
@@ -35,9 +35,9 @@ export function RevealApiKeyDialog({ plainKey, onClose }: { plainKey: string | n
           <DialogDescription>{t("revealDescription")}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex items-center gap-2 rounded-md border bg-muted px-3 py-2 font-mono text-sm break-all">{plainKey}</div>
+        <div className="flex items-center gap-2 rounded-lg border bg-muted px-3 py-2 font-mono text-sm break-all">{plainKey}</div>
 
-        <DashboardInfoBar>{t("revealWarning")}</DashboardInfoBar>
+        <AdminInfoBar>{t("revealWarning")}</AdminInfoBar>
 
         <DialogFooter>
           <Button variant="outline" onClick={handleCopy}>

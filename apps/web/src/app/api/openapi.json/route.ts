@@ -11,13 +11,19 @@
 
 import { NextResponse } from "next/server";
 import openapi from "../../../../openapi.json";
+import { publicGames } from "@/lib/public-games";
 
 /** Public OpenAPI 3.1 document for the read-only stats API. */
 export async function GET() {
-  return NextResponse.json(openapi, {
-    headers: {
-      "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "public, max-age=300",
+  const games: readonly string[] = publicGames();
+  const paths = Object.fromEntries(Object.entries(openapi.paths).filter(([path]) => games.includes(path.split("/")[1]!)));
+  return NextResponse.json(
+    { ...openapi, paths },
+    {
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=300",
+      },
     },
-  });
+  );
 }

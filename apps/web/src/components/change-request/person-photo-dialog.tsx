@@ -10,9 +10,13 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import * as PublicDialog from "@/components/ui/dialog";
+import * as DashboardDialog from "@osthelia/dashboard-ui/components/dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
 import { Link } from "@/i18n/navigation";
 import { ImageUploadField } from "@/components/forms/image-upload-field";
+import { AdminImageUploadField } from "@/components/admin/admin-image-upload";
 import type { PhotoConsent } from "@/lib/change-request-fields";
 
 /** The public site and the dashboard use different design tokens, the logic and texts are shared. */
@@ -38,9 +42,6 @@ const STYLES = {
     bullet: "bg-[#e4ae22]",
     bulletMuted: "bg-neutral-600",
     body: "text-neutral-300",
-    accent: "accent-[#e4ae22]",
-    primary: "bg-[#e4ae22] text-[#0e0e0e] hover:bg-[#c9981d] active:bg-[#b3860f]",
-    secondary: "border border-neutral-700 bg-[var(--gcs-surface-2)] text-neutral-200 hover:border-[#e4ae22]/60",
   },
   dashboard: {
     content: "sm:max-w-[760px]",
@@ -63,9 +64,6 @@ const STYLES = {
     bullet: "bg-primary",
     bulletMuted: "bg-muted-foreground/50",
     body: "text-foreground/80",
-    accent: "accent-primary",
-    primary: "bg-primary text-primary-foreground hover:bg-primary/90",
-    secondary: "border border-border bg-background text-foreground hover:bg-muted",
   },
 } as const;
 
@@ -84,6 +82,46 @@ function RuleItem({ children, muted, styles }: { children: string; muted?: boole
   );
 }
 
+const PUBLIC_BUTTON = "rounded-[9px] py-2.5 text-[14px] font-semibold transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50";
+
+/** Footer button of either variant: the dashboard one is the shared dashboard button. */
+function ActionButton({
+  variant,
+  secondary,
+  disabled,
+  onClick,
+  children,
+}: {
+  variant: keyof typeof STYLES;
+  secondary?: boolean;
+  disabled?: boolean;
+  onClick: () => void;
+  children: string;
+}) {
+  if (variant === "dashboard") {
+    return (
+      <Button type="button" variant={secondary ? "outline" : "default"} disabled={disabled} onClick={onClick}>
+        {children}
+      </Button>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onClick}
+      className={`${PUBLIC_BUTTON} ${
+        secondary
+          ? "border border-neutral-700 bg-[var(--gcs-surface-2)] px-4 text-neutral-200 hover:border-[#e4ae22]/60"
+          : "bg-[#e4ae22] px-5 text-[#0e0e0e] hover:bg-[#c9981d] active:bg-[#b3860f]"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
 /** Two steps: the rights text must be accepted before the upload field and the photo rules appear. */
 export function PersonPhotoDialog({
   variant = "public",
@@ -95,13 +133,14 @@ export function PersonPhotoDialog({
   onConfirm: (file: File, consent: PhotoConsent) => void;
 }) {
   const st = STYLES[variant];
-  const primaryButton = `rounded-[9px] px-5 py-2.5 text-[14px] font-semibold transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 ${st.primary}`;
-  const secondaryButton = `rounded-[9px] px-4 py-2.5 text-[14px] font-semibold transition-all active:scale-[0.97] ${st.secondary}`;
   const t = useTranslations("suggestEdit.logo.photo");
   const [capacity, setCapacity] = useState<PhotoConsent | null>(null);
   const [accepted, setAccepted] = useState(false);
   const [step, setStep] = useState<"consent" | "upload">("consent");
   const [file, setFile] = useState<File | null>(null);
+
+  // The dashboard opens this from its own dialog: a dialog of another library would not receive clicks there.
+  const { Dialog, DialogContent, DialogHeader, DialogTitle } = variant === "public" ? PublicDialog : DashboardDialog;
 
   return (
     <Dialog open onOpenChange={(next) => !next && onClose()}>
@@ -160,12 +199,16 @@ export function PersonPhotoDialog({
                   })}
                 </p>
                 <label className={`flex cursor-pointer items-start gap-2.5 rounded-[9px] border p-3 text-[13.5px] ${st.card}`}>
-                  <input
-                    type="checkbox"
-                    checked={accepted}
-                    onChange={(e) => setAccepted(e.target.checked)}
-                    className={`mt-0.5 h-4 w-4 flex-none ${st.accent}`}
-                  />
+                  {variant === "dashboard" ? (
+                    <Checkbox checked={accepted} onCheckedChange={(checked) => setAccepted(checked === true)} className="mt-0.5" />
+                  ) : (
+                    <input
+                      type="checkbox"
+                      checked={accepted}
+                      onChange={(e) => setAccepted(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 flex-none accent-[#e4ae22]"
+                    />
+                  )}
                   <span>
                     {t(`legalCheckbox.${capacity}`)} <span className={st.error}>*</span>
                   </span>
@@ -173,12 +216,12 @@ export function PersonPhotoDialog({
               </>
             )}
             <div className="flex flex-wrap justify-end gap-2">
-              <button type="button" onClick={onClose} className={secondaryButton}>
+              <ActionButton variant={variant} secondary onClick={onClose}>
                 {t("cancel")}
-              </button>
-              <button type="button" disabled={!capacity || !accepted} onClick={() => setStep("upload")} className={primaryButton}>
+              </ActionButton>
+              <ActionButton variant={variant} disabled={!capacity || !accepted} onClick={() => setStep("upload")}>
                 {t("accept")}
-              </button>
+              </ActionButton>
             </div>
           </div>
         ) : (
@@ -188,7 +231,11 @@ export function PersonPhotoDialog({
             </DialogHeader>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              <ImageUploadField id="person-photo-file" preset="photo" variant={variant === "public" ? "public" : "app"} file={file} onChange={setFile} />
+              {variant === "dashboard" ? (
+                <AdminImageUploadField id="person-photo-file" preset="photo" file={file} onChange={setFile} />
+              ) : (
+                <ImageUploadField id="person-photo-file" preset="photo" file={file} onChange={setFile} />
+              )}
 
               <div className="flex flex-col gap-3">
                 <h3 className={`text-[12px] font-semibold uppercase tracking-wide ${st.small}`}>{t("rulesTitle")}</h3>
@@ -203,12 +250,12 @@ export function PersonPhotoDialog({
             </div>
 
             <div className="flex flex-wrap justify-end gap-2">
-              <button type="button" onClick={onClose} className={secondaryButton}>
+              <ActionButton variant={variant} secondary onClick={onClose}>
                 {t("cancel")}
-              </button>
-              <button type="button" disabled={!file} onClick={() => file && capacity && onConfirm(file, capacity)} className={primaryButton}>
+              </ActionButton>
+              <ActionButton variant={variant} disabled={!file} onClick={() => file && capacity && onConfirm(file, capacity)}>
                 {t("confirm")}
-              </button>
+              </ActionButton>
             </div>
           </div>
         )}

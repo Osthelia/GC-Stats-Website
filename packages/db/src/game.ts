@@ -31,7 +31,7 @@ export function isGameSlug(value: unknown): value is GameSlug {
   return typeof value === "string" && (GAMES as readonly string[]).includes(value);
 }
 
-// Features only some games have (LoL has no maps/stats nor veto).
+// Features only some games have (LoL has no maps nor map stats).
 export function gameHasMaps(game: GameSlug): boolean {
   return game === "valorant";
 }
@@ -43,10 +43,6 @@ export function gameHasLiquipediaMatches(game: GameSlug): boolean {
 
 // VLR.gg only covers Valorant.
 export function gameHasVlr(game: GameSlug): boolean {
-  return game === "valorant";
-}
-
-export function gameHasVeto(game: GameSlug): boolean {
   return game === "valorant";
 }
 

@@ -8,7 +8,4 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-/** Players locked in per side of a ghost match. */
-export const GHOST_MATCH_PLAYER_SLOTS = 5;
-
 export const GHOST_MATCH_BEST_OF_VALUES = ["1", "3", "5", "7"] as const;

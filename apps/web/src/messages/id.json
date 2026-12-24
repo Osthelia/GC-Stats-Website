@@ -130,6 +130,27 @@
         "body": "Klik tombol di bawah untuk memastikan ini adalah alamat email Anda. Tautan ini kedaluwarsa dalam 24 jam.",
         "cta": "Verifikasi email"
       }
+    },
+    "errors": {
+      "emailNotVerified": "Konfirmasi alamat email Anda terlebih dahulu. Kami dapat mengirim ulang tautannya.",
+      "passwordTooLong": "Kata sandi itu terlalu panjang.",
+      "sessionExpired": "Sesi Anda telah berakhir. Silakan masuk lagi.",
+      "passkeyCancelled": "Permintaan passkey dibatalkan atau waktunya habis.",
+      "passkeyFailed": "Passkey tidak dapat diverifikasi. Silakan coba lagi.",
+      "passkeyExists": "Passkey ini sudah terdaftar.",
+      "providerUnavailable": "Metode masuk ini sedang tidak tersedia.",
+      "passwordAlreadySet": "Akun ini sudah memiliki kata sandi.",
+      "notFound": "Kami tidak dapat menemukan yang Anda cari.",
+      "notAllowed": "Anda tidak diizinkan melakukan itu.",
+      "blocked": "Permintaan ini diblokir demi keamanan Anda. Silakan coba lagi dari situs.",
+      "network": "Tidak dapat menjangkau server. Periksa koneksi Anda dan coba lagi."
+    },
+    "passkeyHint": "Passkey tidak ditemukan? Passkey sebelum pindah ke akun Osthelia telah direset. Masuk dengan kata sandi atau akun Discord, Twitch, atau X yang tertaut, lalu tambahkan passkey baru di pengaturan. Jika Anda hanya memakai passkey, gunakan \"Lupa kata sandi?\" untuk membuat kata sandi lewat email.",
+    "passkeyNotice": {
+      "title": "Passkey Anda telah direset",
+      "body": "GC-Stats kini memakai akun Osthelia. Passkey lama telah direset, jadi tambahkan yang baru: berfungsi di semua situs Osthelia.",
+      "add": "Tambah passkey",
+      "notNow": "Nanti saja"
     }
   },
   "accountSettings": {
@@ -174,7 +195,9 @@
         "invalidTeam": "Tim ini tidak ditemukan.",
         "invalidTeamTag": "Pilih tag dari daftar tag milik tim ini.",
         "noLinks": "Tautan tidak diizinkan di bio Anda."
-      }
+      },
+      "pictureLabel": "Foto profil",
+      "pictureNone": "Tanpa foto"
     },
     "password": {
       "heading": "Kata sandi",
@@ -195,7 +218,8 @@
         "currentInvalid": "Kata sandi saat ini salah.",
         "reauthRequired": "Demi keamanan Anda, keluar lalu masuk kembali, kemudian coba lagi dalam 10 menit.",
         "lastAuthMethod": "Ini adalah cara masuk tunggal Anda: tambahkan cara lain (akun tertaut atau passkey) sebelum menghapus kata sandi."
-      }
+      },
+      "changeOnlyDescription": "Ubah kata sandi Anda."
     },
     "email": {
       "heading": "Alamat email",
@@ -522,6 +546,14 @@
       },
       "blocked": "Akses API kamu telah diblokir, kamu tidak dapat lagi membuat kunci API.",
       "contactDiscord": "Hubungi kami di Discord"
+    },
+    "sessions": {
+      "heading": "Sesi",
+      "description": "Tempat Anda masuk ke akun Osthelia.",
+      "current": "Perangkat ini",
+      "revoke": "Keluar",
+      "revokeAll": "Keluar di mana saja",
+      "lastActive": "Terakhir aktif {date}"
     }
   },
   "notifications": {
@@ -532,6 +564,15 @@
     "discordSourceLabel": "Pesan asli",
     "discordReplyLabel": "Balasan",
     "discordReactionLabel": "Reaksi",
+    "discordIssuedLabel": "Dikeluarkan",
+    "discordProfileButton": "Lihat profil",
+    "discordChangeRequestButton": "Lihat permintaan perubahan",
+    "discordReportedLabel": "Konten yang dilaporkan",
+    "discordReportedMessage": "Pesan forum dari {author}",
+    "discordReportedUser": "Pengguna {username}",
+    "discordReportedUnavailable": "Konten ini sudah tidak tersedia.",
+    "discordReportedOpen": "Lihat konten",
+    "discordMoreItems": "+{count} item lagi, lihat permintaan perubahan",
     "markAllRead": "Tandai semua sudah dibaca",
     "markingAllRead": "Menandai sudah dibaca…",
     "empty": "Belum ada notifikasi.",
@@ -697,6 +738,16 @@
   },
   "aboutPage": {
     "title": "Tentang GC-Stats",
+    "sections": {
+      "why": {
+        "title": "Mengapa?",
+        "content": "GC Stats lahir dari rasa frustrasi. Ketika VLR memutuskan berhenti meliput fase grup Cash Cup, saya merasa itu menyedihkan dan mengecewakan. Saya menyampaikan kebingungan saya di Discord mereka untuk meminta penjelasan, tetapi tidak mendapat jawaban. Sebaliknya, ada komentar yang kini sudah dihapus, yang mengatakan bahwa kami toh tidak melakukannya demi statistik.\n\nSaya frustrasi. Saya marah. Dan saya berkata pada diri sendiri: \"Fuck it, saya akan membuat versi VLR saya sendiri.\" Lahirlah sebuah proyek yang memakan dua bulan pengembangan dan malam-malam tanpa tidur yang tak terhitung.\n\nSaat menyiapkan proyek ini, saya menyadari betapa buruknya dokumentasi Game Changers selama ini. VLR dan Liquipedia cenderung memuat informasi yang usang, tidak lengkap, bahkan saling bertentangan. Saya mulai bertanya pada diri sendiri hal-hal sulit: bagaimana mengumpulkan semua data ini tanpa kesalahan? Bagaimana mengejar ketertinggalan dan memperbaiki kesalahan bertahun-tahun? Apakah data sebelum 2025 bisa dipertahankan?\n\nJujur saja, saya belum punya semua jawabannya. Namun saya akan memberikan segalanya untuk menemukannya, sendirian, dan semoga dengan bantuan di sepanjang jalan.\n\nData akan terbuka untuk umum. Proyek ini akan tumbuh bersama komunitas, dibentuk oleh ide dan masukan mereka. Dan yang terpenting, tidak ada turnamen yang akan dilewatkan. Seberapa pun ukurannya, apa pun tingkatannya, setiap turnamen resmi akan diliput, begitu pula setiap turnamen yang dibawa komunitas kepada saya.\n\nVLR dulu adalah kebanggaan saya, sebuah CV tempat saya memamerkan perjalanan, tim, dan momen terbaik saya. Suatu hari nanti, saya berharap bisa melamar ke suatu tempat dan membagikan profil GC Stats saya, dengan rasa bangga yang lebih besar."
+      },
+      "branding": {
+        "title": "Identitas merek",
+        "content": "Citra GC-Stats jelas bukan yang terbaik: kami memutuskan untuk tidak menggunakan AI untuk aset, logo, atau konten apa pun.\n\nKarena bukan desainer grafis, hasilnya jelas bukan yang tercantik, tetapi cukup baik.\n\nAset kami : https://kdrive.infomaniak.com/app/share/3832823/4009e578-332e-4231-88a2-a5069bee2cfb"
+      }
+    },
     "team": {
       "title": "Tim"
     },
@@ -774,7 +825,7 @@
     "intro": "Kebijakan ini menjelaskan bagaimana kami menangani data di situs ini, dengan fokus pada transparansi dan penghormatan terhadap privasi.",
     "analytics": {
       "title": "Navigasi dan Statistik",
-      "text": "Kami mengukur jumlah pengunjung situs hanya dari log server kami, tanpa pelacak di browser Anda, tanpa cookie pelacakan, dan tanpa fingerprinting. Untuk memantau lalu lintas serta melindungi situs dari bot dan penyalahgunaan, server kami mencatat setiap permintaan (alamat IP, halaman yang diminta, browser, tanggal) selama 14 hari, beserta negara dan operator jaringan yang disimpulkan dari alamat IP. Angka keseluruhan dari log tersebut (jumlah permintaan per situs dan per negara) tidak memuat alamat IP. Jika Anda memiliki akun, alamat IP setiap login juga disimpan selama 90 hari di log keamanan akun Anda."
+      "text": "Kami mengukur jumlah pengunjung situs hanya dari server kami, tanpa pelacak di browser Anda dan tanpa cookie pelacakan. Untuk menghitung kunjungan, server kami mengubah alamat IP dan browser menjadi sidik terenkripsi yang berganti setiap hari dan dihapus setelah 3 hari. Hanya jumlah total yang disimpan dan dikirim ke Osthelia, dengan orang dan bot dihitung terpisah. Untuk memantau lalu lintas serta melindungi situs dari bot dan penyalahgunaan, server kami mencatat setiap permintaan (alamat IP, halaman yang diminta, browser, tanggal) selama 14 hari, beserta negara dan operator jaringan yang disimpulkan dari alamat IP. Angka keseluruhan dari log tersebut (jumlah permintaan per situs dan per negara) tidak memuat alamat IP. Jika Anda memiliki akun, alamat IP setiap login juga disimpan selama 90 hari di log keamanan akun Anda."
     },
     "publicData": {
       "title": "Data Publik",
@@ -983,7 +1034,7 @@
     },
     "apiReference": {
       "title": "Referensi API",
-      "body": "Setiap rute, struktur permintaan, dan contoh respons langsung didokumentasikan di situs dokumentasi API khusus kami.",
+      "body": "Semua rute dan bentuk responsnya didokumentasikan di sini dan bisa dicoba dari browser.",
       "badge": "Lihat dokumentasi"
     },
     "openSource": {
@@ -1404,6 +1455,8 @@
     "matchesFilterTournamentDefault": "Semua turnamen",
     "matchesFilterOpponentLabel": "Lawan",
     "matchesFilterOpponentDefault": "Semua lawan",
+    "matchesFilterOpponentSearch": "Cari lawan",
+    "matchesFilterOpponentNoResult": "Lawan tidak ditemukan",
     "matchesFilterResultLabel": "Hasil",
     "matchesFilterResultDefault": "Semua hasil",
     "matchesFilterResultWin": "Menang",
@@ -1484,6 +1537,10 @@
     }
   },
   "playerPage": {
+    "aliases": "Alias",
+    "age": "{age, plural, other {# tahun}}",
+    "bornOn": "Tanggal lahir: {date}",
+    "happyBirthday": "Selamat ulang tahun!",
     "tabOverview": "Ikhtisar",
     "tabMatches": "Pertandingan",
     "tabTeamsHistory": "Riwayat tim",
@@ -1512,6 +1569,8 @@
     "matchesFilterTournamentDefault": "Semua turnamen",
     "matchesFilterOpponentLabel": "Lawan",
     "matchesFilterOpponentDefault": "Semua lawan",
+    "matchesFilterOpponentSearch": "Cari lawan",
+    "matchesFilterOpponentNoResult": "Lawan tidak ditemukan",
     "matchesFilterResultLabel": "Hasil",
     "matchesFilterResultDefault": "Semua hasil",
     "matchesFilterResultWin": "Menang",
@@ -1741,7 +1800,6 @@
     "streams": "Siaran",
     "vods": "VOD",
     "povs": "POV",
-    "povOf": "POV {name}",
     "allMaps": "Semua Peta",
     "vs": "vs",
     "mvp": "MVP",
@@ -1768,7 +1826,19 @@
     "pick": "Pick",
     "unplacedPicks": "Pick yang belum ditempatkan",
     "allGames": "Semua game",
-    "draft": "Draft"
+    "draft": "Draft",
+    "liveData": {
+      "title": "Data langsung",
+      "source": "Sumber: GRID",
+      "delayed": "Data tertunda",
+      "loading": "Memuat data langsung",
+      "unavailable": "Data langsung belum tersedia saat ini",
+      "notStarted": "Gim pertama belum dimulai",
+      "game": "Gim {n}",
+      "kills": "Kill",
+      "deaths": "Kematian",
+      "assists": "Asis"
+    }
   },
   "donate": {
     "button": "Berdonasi",
@@ -1788,11 +1858,10 @@
   },
   "footer": {
     "tagline": "Setiap kompetisi resmi Game Changers, di satu tempat.",
-    "product": "Produk",
-    "productAllMatches": "Semua pertandingan",
+    "product": "Jelajahi",
     "productTournaments": "Turnamen",
     "productForum": "Forum",
-    "contribute": "Berkontribusi",
+    "contribute": "Komunitas",
     "contributeEditPage": "Sunting halaman",
     "contributeAddTournament": "Tambah turnamen",
     "contributeBecomePublisher": "Jadi penerbit",
@@ -1810,7 +1879,9 @@
     "privacy": "Privasi",
     "productOpenData": "OpenData",
     "productDiscordBot": "Bot Discord",
-    "productResources": "Sumber daya"
+    "productResources": "Sumber daya",
+    "productDataExplorer": "Data Explorer",
+    "productTwitchBot": "Bot Twitch"
   },
   "forum": {
     "overview": {
@@ -1980,12 +2051,113 @@
     }
   },
   "admin": {
+    "dataExplorer": {
+      "spend": "Pengeluaran Infomaniak bulan ini",
+      "title": "Data Explorer",
+      "subtitle": "Penggunaan bulan ini dan error terbaru. Akses diberikan di halaman pengguna.",
+      "enabledUsers": "Pengguna dengan akses",
+      "platformRequests": "Pertanyaan yang termasuk",
+      "personalRequests": "Pertanyaan dengan kunci sendiri",
+      "errorsLastWeek": "Error dalam 7 hari terakhir",
+      "tabUsers": "Pengguna",
+      "tabErrors": "Error",
+      "searchUsers": "Cari nama pengguna",
+      "searchErrors": "Cari referensi atau nama pengguna",
+      "columnUser": "Pengguna",
+      "columnAccess": "Akses",
+      "columnDate": "Tanggal",
+      "columnError": "Error",
+      "accessGranted": "Diberikan",
+      "accessRemoved": "Dicabut",
+      "payload": "Permintaan",
+      "empty": "Tidak ada yang bisa ditampilkan.",
+      "tabMonitoring": "Pemantauan",
+      "tabSettings": "Pengaturan",
+      "monitoring": {
+        "requests": "Permintaan",
+        "clients": "Klien",
+        "queryTime": "Total waktu kueri",
+        "p95": "Waktu kueri persentil ke-95",
+        "avgQueue": "Rata-rata waktu tunggu",
+        "limited": "Dibatasi",
+        "shed": "Ditolak (beban situs)",
+        "errors": "Galat",
+        "requestsChart": "Permintaan",
+        "loadChart": "Beban situs",
+        "loadChartHint": "Keterlambatan event loop (peringatan mulai {elevated} ms, kritis mulai {critical} ms), kueri situs yang menunggu koneksi database, kueri prioritas rendah yang berjalan (OpenData dan Data Explorer).",
+        "consumers": "Klien teratas",
+        "consumersHint": "Diurutkan berdasarkan waktu kueri. Pengunjung tanpa akun dikelompokkan berdasarkan hash alamat IP mereka.",
+        "noRequests": "Tidak ada permintaan pada periode ini.",
+        "columnClient": "Klien",
+        "columnTier": "Tingkat",
+        "visitor": "Pengunjung {hash}"
+      },
+      "settings": {
+        "accessTitle": "Akses",
+        "accessMode": "Siapa yang dapat menggunakan Data Explorer",
+        "accessModeHint": "Staf yang mengelola API selalu memiliki akses. Perubahan berlaku dalam 15 detik.",
+        "modes": {
+          "public": "Terbuka untuk semua",
+          "signedIn": "Akun yang sudah masuk",
+          "invite": "Khusus undangan (akun dan organisasi yang diberi akses, mitra API)",
+          "closed": "Ditutup (khusus staf)"
+        },
+        "tiers": {
+          "anonymous": "Pengunjung tanpa akun",
+          "user": "Akun yang sudah masuk",
+          "api": "Akun undangan dan mitra API",
+          "staff": "Staf"
+        },
+        "fields": {
+          "perMinute": "Permintaan per menit",
+          "perHour": "Permintaan per jam",
+          "secondsPerHour": "Detik kueri per jam",
+          "quota": "Pertanyaan yang termasuk per bulan"
+        },
+        "hints": {
+          "perMinute": "Gabungan kueri pembuat dan pertanyaan.",
+          "perHour": "Gabungan kueri pembuat dan pertanyaan.",
+          "secondsPerHour": "Total waktu database yang dipakai kueri, agar kueri berat tidak bisa diulang tanpa henti.",
+          "quota": "Pertanyaan yang dibayar oleh GC Stats, per orang. Nilai 0 hanya menyisakan kunci pribadi serta kunci atau kuota organisasi."
+        },
+        "save": "Simpan",
+        "saved": "Pengaturan disimpan.",
+        "saveError": "Beberapa nilai tidak valid.",
+        "saveFailed": "Pengaturan tidak dapat disimpan.",
+        "errors": {
+          "required": "Kolom ini wajib diisi.",
+          "invalid": "Nilai ini tidak valid.",
+          "outOfRange": "Masukkan nilai antara {min} dan {max}."
+        }
+      }
+    },
     "timezone": {
-      "label": "Zona waktu admin",
-      "hint": "Setiap tanggal di admin ditampilkan dan disunting dalam zona waktu ini.",
       "changed": "Zona waktu admin diatur ke {timezone}."
     },
+    "header": {
+      "theme": "Tema",
+      "themeLight": "Terang",
+      "themeDark": "Gelap",
+      "themeSystem": "Sistem",
+      "administration": "Administrasi",
+      "settings": "Pengaturan",
+      "settingsOpen": "Buka pengaturan",
+      "settingsLead": "Hanya berlaku untuk browser ini.",
+      "language": "Bahasa",
+      "timezone": "Zona waktu",
+      "timezoneNow": "Waktu saat ini",
+      "density": "Tampilan",
+      "sidebarDensity": "Bilah samping",
+      "densityNormal": "Normal",
+      "densityCompact": "Ringkas",
+      "densityNormalHint": "Jarak yang nyaman, mudah dibaca.",
+      "densityCompactHint": "Jarak lebih rapat, lebih banyak baris di layar.",
+      "selectPlaceholder": "Pilih",
+      "selectSearch": "Cari...",
+      "selectEmpty": "Tidak ada hasil."
+    },
     "nav": {
+      "dataExplorer": "Data Explorer",
       "dashboard": "Dasbor",
       "groupContent": "Konten",
       "organizations": "Organisasi",
@@ -1995,11 +2167,10 @@
       "users": "Pengguna",
       "roles": "Peran dan izin",
       "apiKeys": "Kunci API",
+      "apiSettings": "Pengaturan API",
       "emotes": "Emote",
       "pointTypes": "Jenis poin",
-      "newsLanguages": "Bahasa berita",
       "changeRequests": "Permintaan perubahan",
-      "finance": "Keuangan",
       "about": "Tentang / Proyek",
       "backToSite": "Kembali ke situs",
       "pendingChangeRequests": "Permintaan perubahan tertunda",
@@ -2015,11 +2186,12 @@
       "sanctions": "Sanksi",
       "activityLog": "Log aktivitas",
       "oauthClients": "Klien OAuth",
-      "settings": "Konfigurasi",
       "discordImages": "Gambar bot Discord",
       "rosterWatch": "Pantauan roster",
       "teamRequests": "Permintaan tim",
-      "resources": "Sumber daya"
+      "resources": "Sumber daya",
+      "opendata": "OpenData",
+      "coverage": "Liputan"
     },
     "dashboard": {
       "title": "Dasbor",
@@ -2051,13 +2223,27 @@
         "empty": "Tidak ada perubahan terbaru.",
         "deletedSubject": "Pemain dihapus"
       },
+      "previousPage": "Halaman sebelumnya",
+      "nextPage": "Halaman berikutnya",
       "causerSystem": "Sistem"
     },
     "users": {
+      "dataExplorer": {
+        "heading": "Data Explorer",
+        "hint": "Mengundang akun ini: akses saat Data Explorer khusus undangan, dengan batas dan pertanyaan yang termasuk untuk akun undangan.",
+        "statusGranted": "Akses diberikan",
+        "statusNotGranted": "Tidak ada akses",
+        "grantButton": "Beri akses",
+        "revokeButton": "Cabut akses",
+        "grantSuccess": "Akses diberikan.",
+        "revokeSuccess": "Akses dicabut.",
+        "error": {
+          "notFound": "Pengguna ini sudah tidak ada."
+        }
+      },
       "title": "Pengguna",
       "subtitle": "Kelola akun dan penetapan peran.",
       "searchPlaceholder": "Cari berdasarkan nama pengguna atau email…",
-      "searchSubmit": "Cari",
       "columnUser": "Pengguna",
       "columnEmail": "Email",
       "columnRoles": "Peran",
@@ -2067,12 +2253,7 @@
       "never": "Tidak pernah",
       "noResults": "Pengguna tidak ditemukan.",
       "view": "Lihat",
-      "editRoles": "Sunting peran",
-      "editRolesTitle": "Sunting peran: {username}",
-      "editRolesDescription": "Hanya peran global. Peran yang dibatasi pada tim/penerbit dikelola di tempat lain.",
-      "save": "Simpan",
       "cancel": "Batal",
-      "saveSuccess": "Peran diperbarui.",
       "backToList": "← Kembali ke pengguna",
       "noUsername": "Tanpa nama pengguna",
       "joinedOn": "Bergabung <date></date>",
@@ -2083,30 +2264,6 @@
         "roleNotFound": "Salah satu peran yang dipilih sudah tidak ada.",
         "selfDemote": "Anda tidak dapat mencabut akses admin Anda sendiri.",
         "gameNotFound": "Game ini tidak ada."
-      },
-      "authMethods": {
-        "heading": "Autentikasi",
-        "password": "Kata sandi",
-        "set": "Sudah diatur",
-        "notSet": "Belum diatur",
-        "twoFactor": "Autentikasi dua faktor",
-        "enabled": "Aktif",
-        "disabled": "Nonaktif",
-        "disableTwoFactorButton": "Nonaktifkan",
-        "disableTwoFactorConfirm": "Nonaktifkan autentikasi dua faktor untuk pengguna ini? Lakukan hanya untuk kasus terkunci yang sudah dikonfirmasi di luar jalur resmi.",
-        "disableTwoFactorSuccess": "Autentikasi dua faktor dinonaktifkan.",
-        "passkeys": "Passkey",
-        "passkeyCount": "{count, plural, =0 {Tidak ada} other {# passkey}}",
-        "oauthAccounts": "Akun tertaut",
-        "none": "Tidak ada",
-        "activeSessions": "Sesi aktif",
-        "revokeSessionsButton": "Keluarkan dari mana saja",
-        "revokeSessionsConfirm": "Keluarkan pengguna ini dari setiap sesi aktif?",
-        "revokeSessionsSuccess": "Sesi dicabut.",
-        "error": {
-          "notFound": "Pengguna tidak ditemukan.",
-          "protectedTarget": "Hanya super admin yang dapat melakukan ini pada akun admin."
-        }
       },
       "author": {
         "heading": "Akses penulis berita",
@@ -2152,13 +2309,13 @@
       },
       "messagesPanel": {
         "title": "Pesan forum"
-      }
+      },
+      "rolesManagedOnOsthelia": "Peran dikelola di Osthelia."
     },
     "organizations": {
       "title": "Organisasi",
       "subtitle": "Kelola organisasi (penyelenggara turnamen, produksi, media) dan aksesnya.",
       "searchPlaceholder": "Nama, slug, atau ID…",
-      "searchSubmit": "Cari",
       "columnName": "Organisasi",
       "columnCountry": "Negara",
       "columnTags": "Tag",
@@ -2182,7 +2339,11 @@
         "submit": "Buat",
         "cancel": "Batal",
         "success": "{name} dibuat.",
-        "manage": "Kelola"
+        "manage": "Kelola",
+        "fieldOwner": "Pemilik",
+        "ownerDefault": "Anda (bawaan)",
+        "ownerSearch": "Cari akun…",
+        "ownerNoResults": "Akun tidak ditemukan."
       },
       "edit": {
         "backToList": "← Kembali ke organisasi",
@@ -2264,8 +2425,7 @@
           "staff": "Staf",
           "people": "Orang",
           "apiKeys": "Kunci API",
-          "logs": "Log",
-          "veto": "Veto peta"
+          "logs": "Log"
         },
         "accessPermissionNames": {
           "organization_profile_edit": "Sunting profil (nama, media sosial, tag)",
@@ -2290,14 +2450,12 @@
           "organization_people_link_user": "Tautkan orang ke akun pengguna",
           "organization_people_edit_profile": "Sunting profil seseorang (info dasar dan lanjutan)",
           "organization_api_keys_manage": "Kelola kunci API organisasi",
-          "organization_logs_view": "Lihat log organisasi",
-          "organization_veto_manage": "Kelola veto peta langsung dari turnamen yang diselenggarakan"
+          "organization_logs_view": "Lihat log organisasi"
         },
         "accessError": {
           "notFound": "Organisasi tidak ditemukan."
         },
         "memberPast": "Mantan anggota",
-        "memberHistoryTitle": "Riwayat",
         "memberAddFromLabel": "Dari",
         "memberAddUntilLabel": "Sampai",
         "memberDelete": "Hapus",
@@ -2310,7 +2468,6 @@
         "memberAddPersonNoResults": "Tidak ada hasil.",
         "memberAddRole": "Peran",
         "memberAddSubmit": "Tambah",
-        "memberAddSubmitting": "Menambahkan…",
         "role": {
           "owner": "Pemilik",
           "president": "Presiden",
@@ -2361,21 +2518,69 @@
           "lastOwner": "Organisasi harus selalu memiliki setidaknya satu pemilik.",
           "ownerOnly": "Hanya pemilik yang dapat memberikan atau menyunting peran pemilik.",
           "userNotFound": "Akun tidak ditemukan.",
-          "alreadyHasAccess": "Akun ini sudah memiliki akses ke organisasi ini."
+          "alreadyHasAccess": "Akun ini sudah memiliki akses ke organisasi ini.",
+          "openConflict": "Sudah ada entri berjalan dengan peran ini.",
+          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until})."
         },
-        "fieldGames": "Game"
+        "fieldGames": "Game",
+        "viewPublic": "Lihat halaman publik",
+        "currentMembers": "{count, plural, other {# anggota saat ini}}",
+        "saveError": "Beberapa kolom tidak valid.",
+        "accessSaveSuccess": "Izin diperbarui.",
+        "memberAddSuccess": "Anggota ditambahkan.",
+        "memberEditSuccess": "Anggota diperbarui.",
+        "memberDeleteSuccess": "Anggota dikeluarkan.",
+        "memberDeleteError": "Anggota ini sudah tidak ada.",
+        "memberAddDescription": "Menambahkan orang ke roster publik organisasi ini.",
+        "memberEditTitle": "Edit {handle}",
+        "memberEditDescription": "Ubah peran dan tanggal anggota ini.",
+        "memberColumnMember": "Anggota",
+        "memberColumnStatus": "Status",
+        "memberCurrent": "Saat ini",
+        "memberEdit": "Sunting",
+        "memberSearchPlaceholder": "Cari anggota…",
+        "memberFilterLabel": "Status anggota",
+        "memberFilterAll": "Semua ({count})",
+        "memberFilterCurrent": "Saat ini ({count})",
+        "memberFilterPast": "Mantan ({count})",
+        "accessColumnAccount": "Akun",
+        "accessEdit": "Sunting peran",
+        "accessSearchPlaceholder": "Cari akun…",
+        "accessAddDescription": "Memberi akun akses ke dashboard organisasi ini.",
+        "accessEditTitle": "Peran {name}",
+        "accessEditDescription": "Ubah peran dashboard akun ini.",
+        "memberConflictTitle": "Tutup entri yang sedang berjalan?",
+        "memberConflictDescription": "{handle} sudah memiliki entri berjalan sebagai {role}. Menyimpan akan menutupnya pada tanggal mulai entri ini.",
+        "memberConflictConfirm": "Tutup dan simpan",
+        "logoUploadFromHint": "Kosongkan untuk sejak awal.",
+        "logoSinceAlways": "Sejak awal",
+        "logoUntilOngoing": "berlangsung"
       },
       "filterKindLabel": "Jenis organisasi",
       "filterKindAll": "Semua organisasi",
       "filterKindStandalone": "Organisasi standar",
-      "filterKindTeam": "Organisasi tim"
+      "filterKindTeam": "Organisasi tim",
+      "dataExplorer": {
+        "title": "Data Explorer",
+        "enabled": "Beri akses ke organisasi ini",
+        "quota": "Pertanyaan termasuk per bulan",
+        "quotaHint": "Diambil dari anggaran platform. Dengan 0, organisasi hanya bisa memakai kuncinya sendiri.",
+        "save": "Simpan",
+        "saved": "Akses Data Explorer disimpan.",
+        "errors": {
+          "notFound": "Organisasi ini sudah tidak ada.",
+          "required": "Masukkan jumlah pertanyaan.",
+          "invalid": "Masukkan bilangan bulat antara 0 dan 1000000.",
+          "budget": "Hanya tersisa {available} pertanyaan di anggaran platform.",
+          "failed": "Akses tidak dapat disimpan."
+        }
+      }
     },
     "teams": {
       "title": "Tim",
       "subtitle": "Kelola profil dan roster tim.",
       "searchPlaceholder": "Nama, ID, atau ID VLR…",
       "searchPlaceholderLol": "Nama atau ID…",
-      "searchSubmit": "Cari",
       "activeWithinLabel": "Aktivitas terbaru",
       "activeWithinAny": "Kapan saja",
       "activeWithin60": "Aktif dalam 60 hari",
@@ -2411,13 +2616,13 @@
         "deleteSuccess": "Tim dihapus.",
         "deleteError": {
           "notFound": "Tim tidak ditemukan.",
-          "inUse": "Tim ini masih memiliki pertandingan atau riwayat turnamen yang tercatat dan tidak dapat dihapus."
+          "inUse": "Tim ini masih memiliki pertandingan atau riwayat turnamen yang tercatat dan tidak dapat dihapus.",
+          "inTournaments": "Tim ini terdaftar di: {tournaments}. Keluarkan dulu dari sana atau gabungkan ke tim lain."
         },
         "sectionProfile": "Profil",
         "sectionSocials": "Tautan media sosial",
         "sectionTags": "Tag penggemar",
         "sectionRoster": "Roster",
-        "rosterHistoryTitle": "Riwayat",
         "sectionNameHistory": "Riwayat nama",
         "sectionLogo": "Logo",
         "fieldName": "Nama",
@@ -2440,8 +2645,6 @@
         "tagsEmpty": "Tidak ada tag.",
         "tagsRemove": "Hapus",
         "nameHistoryEmpty": "Tidak ada perubahan nama yang tercatat.",
-        "nameHistoryPeriod": "{since} → {until}",
-        "nameHistoryOngoing": "{since} → hari ini",
         "nameHistoryHidden": "Disembunyikan",
         "nameHistoryShow": "Tampilkan",
         "nameHistoryHide": "Sembunyikan",
@@ -2503,6 +2706,30 @@
           "notFound": "Entri roster ini sudah tidak ada."
         },
         "rosterEmpty": "Tidak ada anggota aktif.",
+        "saveError": "Beberapa kolom tidak valid.",
+        "statusActive": "Aktif",
+        "statusInactive": "Tidak aktif",
+        "currentMembers": "{count, plural, =0 {Tidak ada anggota saat ini} other {# anggota saat ini}}",
+        "rosterColumnMember": "Anggota",
+        "rosterColumnLanes": "Lane",
+        "rosterColumnStatus": "Status",
+        "rosterCurrent": "Saat ini",
+        "rosterEdit": "Sunting",
+        "rosterEditTitle": "Edit {handle}",
+        "rosterEditDescription": "Ubah peran, tanggal, dan sumber entri roster ini.",
+        "rosterAddDescription": "Pilih orang, lalu atur peran dan tanggal masa baktinya di tim ini.",
+        "rosterAddSuccess": "Anggota ditambahkan ke roster.",
+        "rosterEditSuccess": "Entri roster diperbarui.",
+        "rosterDeleteSuccess": "Entri roster dihapus.",
+        "rosterSearchPlaceholder": "Cari anggota…",
+        "rosterFilterLabel": "Filter roster",
+        "rosterFilterAll": "Semua ({count})",
+        "rosterFilterCurrent": "Saat ini ({count})",
+        "rosterFilterPast": "Riwayat ({count})",
+        "nameHistoryAddDescription": "Catat nama yang pernah dipakai tim ini, beserta periode pemakaiannya.",
+        "nameHistoryAddSuccess": "Nama ditambahkan ke riwayat.",
+        "nameHistoryDeleteSuccess": "Nama dihapus dari riwayat.",
+        "nameHistoryToday": "Hari ini",
         "rosterAddTitle": "Tambah anggota",
         "rosterAddPersonLabel": "Orang",
         "rosterAddPersonPlaceholder": "Pilih…",
@@ -2538,7 +2765,8 @@
           "empty": "Silakan pilih gambar.",
           "requiresLeft": "Centang kotak \"Sudah keluar dari tim\" untuk mengatur tanggal keluar.",
           "invalidDiscordId": "Masukkan ID pengguna Discord yang valid (17 sampai 20 digit) atau undangan server (discord.gg/...).",
-          "invalidEmail": "Masukkan alamat email yang valid."
+          "invalidEmail": "Masukkan alamat email yang valid.",
+          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until})."
         },
         "fieldOrganization": "Organisasi",
         "organizationPlaceholder": "Pilih organisasi",
@@ -2546,7 +2774,12 @@
         "organizationNoResults": "Organisasi tidak ditemukan",
         "organizationClear": "Hapus",
         "organizationHint": "Organisasi yang tertaut kehilangan halaman publiknya: anggotanya muncul sebagai staf tim ini, dan ia mengelola siaran pertandingan tim ini dari dasbor.",
-        "discordHint": "ID pengguna Discord (mode Developer, klik kanan pada profil, Salin ID Pengguna) atau tautan undangan server."
+        "discordHint": "ID pengguna Discord (mode Developer, klik kanan pada profil, Salin ID Pengguna) atau tautan undangan server.",
+        "rosterAddUntilLabel": "Keluar pada",
+        "rosterInactiveSince": "Tidak aktif sejak {date}",
+        "logoUploadFromHint": "Kosongkan untuk sejak awal.",
+        "logoSinceAlways": "Sejak awal",
+        "logoUntilOngoing": "berlangsung"
       },
       "merge": {
         "title": "Gabungkan tim",
@@ -2588,7 +2821,6 @@
       "subtitle": "Kelola profil dan afiliasi tim.",
       "searchPlaceholder": "Handle, ID, atau ID VLR…",
       "searchPlaceholderLol": "Handle, ID, atau Riot ID…",
-      "searchSubmit": "Cari",
       "activeWithinLabel": "Aktivitas terbaru",
       "activeWithinAny": "Kapan saja",
       "activeWithin60": "Aktif dalam 60 hari",
@@ -2651,21 +2883,45 @@
         "riotAccountErrorHeldByOther": "Akun Riot ini sudah milik {handle}.",
         "riotAccountErrorAlreadyOnPlayer": "Pemain ini sudah memiliki akun Riot ini.",
         "riotAccountErrorGeneric": "Akun Riot tidak dapat diubah.",
-        "sectionGames": "Game",
-        "gamesHint": "Satu orang, satu profil per game. Nama, negara, kata ganti, bio, alias, sosial media, foto, dan akun tertaut dibagikan, sisanya milik masing-masing game.",
         "sharedHint": "Nama, negara, kata ganti, bio, alias, sosial media, dan foto dibagikan dengan game lain milik orang ini.",
-        "gameCurrent": "Game saat ini",
-        "gameHasProfile": "Punya profil",
         "gameNoProfile": "Belum ada profil",
-        "gameOpen": "Buka",
         "gameAddButton": "Tambahkan ke {game}",
-        "gameAdding": "Menambahkan...",
         "gameAddSuccess": "Ditambahkan ke {game}.",
         "gameAddError": {
           "invalidGame": "Game ini tidak ada.",
           "notFound": "Pemain ini sudah tidak ada.",
           "alreadyThere": "Pemain ini sudah punya profil di game ini."
         },
+        "saveError": "Beberapa nilai tidak valid, periksa kolom yang ditandai.",
+        "statusActive": "Aktif",
+        "statusInactive": "Tidak aktif",
+        "sectionGameData": "Data {game}",
+        "gameDataHint": "Khusus untuk game ini. Game lain milik orang ini tetap memakai datanya sendiri.",
+        "historyColumnTeam": "Tim",
+        "historyColumnLanes": "Lane",
+        "historyColumnStatus": "Status",
+        "historyCurrent": "Saat ini",
+        "historyEdit": "Sunting",
+        "historyEditTitle": "Edit masa bakti di {team}",
+        "historyEditDescription": "Peran, tanggal, dan sumber masa bakti ini.",
+        "historyAddDescription": "Tambahkan masa bakti pemain ini di sebuah tim.",
+        "historyAddSuccess": "Tim ditambahkan ke riwayat.",
+        "historyEditSuccess": "Masa bakti diperbarui.",
+        "historyDeleteSuccess": "Masa bakti dihapus.",
+        "historySearchPlaceholder": "Cari tim…",
+        "historyFilterLabel": "Filter riwayat tim",
+        "historyFilterAll": "Semua ({count})",
+        "historyFilterCurrent": "Saat ini ({count})",
+        "historyFilterPast": "Mantan ({count})",
+        "linkedAccountLinked": "Akun ditautkan.",
+        "linkedAccountUnlinked": "Tautan akun dilepas.",
+        "gameAddConfirmTitle": "Buat profil {game}?",
+        "gameAddConfirmDescription": "{handle} akan mendapat profil {game}. Nama, negara, foto, dan data bersama lainnya dipakai ulang, sisanya dimulai kosong.",
+        "gameAddConfirmSubmit": "Buat profil",
+        "deleteChooseDescription": "{handle} memiliki profil di beberapa game. Pilih profil yang akan dihapus, tindakan ini tidak bisa dibatalkan.",
+        "deleteChooseLabel": "Profil yang akan dihapus",
+        "deleteChooseGame": "Profil {game}",
+        "deleteGameError": "{game}: {reason}",
         "sectionHistory": "Riwayat tim",
         "sectionLogo": "Logo",
         "logoNoneYet": "Belum ada logo.",
@@ -2704,7 +2960,6 @@
         "aliasesAdd": "Tambah",
         "aliasesEmpty": "Tidak ada alias.",
         "aliasesRemove": "Hapus",
-        "sectionIdentifiers": "Pengenal",
         "fieldValId": "Riot ID",
         "fieldEsportsPuuids": "PUUID esports",
         "esportsPuuidsHint": "Seorang pemain dapat memiliki beberapa akun esports. Akun yang ditemukan saat mengambil peta ditambahkan di sini.",
@@ -2728,6 +2983,7 @@
         "fieldCountryPlaceholder": "Cari negara…",
         "fieldCountryClear": "(Tidak ada)",
         "fieldPronouns": "Kata ganti",
+        "fieldBirthDate": "Tanggal lahir",
         "fieldPronounsNone": "(Tidak ditentukan)",
         "pronounFeminine": "She/her",
         "pronounMasculine": "He/him",
@@ -2740,7 +2996,6 @@
         "save": "Simpan",
         "saveSuccess": "Profil diperbarui.",
         "historyEmpty": "Tidak ada riwayat.",
-        "historyPastTitle": "Riwayat",
         "historyPast": "Mantan tim",
         "historyInactiveSinceLabel": "Tidak aktif sejak",
         "historyAddTitle": "Tambah tim",
@@ -2767,6 +3022,8 @@
         "error": {
           "puuidInvalid": "{puuid} bukan PUUID yang valid (tanpa spasi, maksimal 255 karakter).",
           "puuidTaken": "{puuid} sudah dimiliki oleh {handle}.",
+          "birthDateFuture": "Tanggal lahir tidak boleh di masa depan.",
+          "birthDateTooOld": "Tanggal lahir tidak boleh sebelum tahun 1900.",
           "required": "Kolom ini wajib diisi.",
           "tooLong": "Kolom ini terlalu panjang.",
           "invalid": "Nilai tidak valid.",
@@ -2786,10 +3043,16 @@
           "saveFailed": "Logo tidak dapat disimpan. Coba lagi sebentar lagi.",
           "empty": "Silakan pilih gambar.",
           "invalidDiscordId": "Masukkan ID pengguna Discord yang valid (17 sampai 20 digit) atau undangan server (discord.gg/...).",
-          "requiresLeft": "Centang kotak \"Sudah keluar dari tim\" untuk mengatur tanggal keluar."
+          "requiresLeft": "Centang kotak \"Sudah keluar dari tim\" untuk mengatur tanggal keluar.",
+          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until})."
         },
         "fieldDiscordId": "Discord",
-        "discordIdHint": "ID pengguna Discord (mode Developer, klik kanan pada profil, Salin ID Pengguna) atau tautan undangan server."
+        "discordIdHint": "ID pengguna Discord (mode Developer, klik kanan pada profil, Salin ID Pengguna) atau tautan undangan server.",
+        "historyAddUntilLabel": "Keluar pada",
+        "historyInactiveSince": "Tidak aktif sejak {date}",
+        "logoUploadFromHint": "Kosongkan untuk sejak awal.",
+        "logoSinceAlways": "Sejak awal",
+        "logoUntilOngoing": "berlangsung"
       },
       "merge": {
         "title": "Gabungkan pemain",
@@ -2865,106 +3128,9 @@
         "notFound": "Riot tidak punya data untuk permintaan ini: akun atau game tidak ada, atau tidak berada di wilayah ini."
       }
     },
-    "finance": {
-      "title": "Keuangan",
-      "subtitle": "Buku besar di balik halaman publik /finance.",
-      "searchPlaceholder": "Cari berdasarkan label…",
-      "searchSubmit": "Cari",
-      "typeLabel": "Jenis",
-      "typeAny": "Jenis apa pun",
-      "typeIncome": "Pemasukan",
-      "typeExpense": "Pengeluaran",
-      "statIncome": "Total pemasukan",
-      "statExpense": "Total pengeluaran",
-      "statNet": "Bersih",
-      "columnDate": "Tanggal",
-      "columnLabel": "Label",
-      "columnCategory": "Kategori",
-      "columnAmount": "Jumlah",
-      "noResults": "Entri tidak ditemukan.",
-      "editButton": "Sunting",
-      "deleteButton": "Hapus",
-      "confirmTitle": "Konfirmasi penghapusan",
-      "deleteConfirm": "Hapus \"{label}\" secara permanen? Tindakan ini tidak dapat dibatalkan.",
-      "deleteSuccess": "Entri dihapus.",
-      "cancel": "Batal",
-      "save": "Simpan",
-      "saving": "Menyimpan…",
-      "fieldDate": "Tanggal",
-      "fieldType": "Jenis",
-      "fieldLabel": "Label",
-      "fieldCategory": "Kategori",
-      "fieldCustomCategory": "Kategori khusus",
-      "fieldAmount": "Jumlah",
-      "fieldCurrency": "Mata uang",
-      "fieldAmountEur": "Jumlah (EUR)",
-      "fieldAmountUsd": "Jumlah (USD)",
-      "fieldDescription": "Deskripsi",
-      "fieldSourceUrl": "URL sumber",
-      "fieldSourceUrlHint": "Opsional: tautan ke kuitansi, faktur, atau halaman donasi.",
-      "category": {
-        "Donation": "Donasi",
-        "Advertising": "Iklan",
-        "Infrastructure": "Infrastruktur",
-        "Software & Licenses": "Perangkat lunak & Lisensi",
-        "Other": "Lainnya"
-      },
-      "create": {
-        "button": "Tambah entri",
-        "title": "Tambah entri keuangan",
-        "description": "Masukkan satu jumlah dan mata uang, USD dan EUR keduanya disimpan, dikonversi melalui kurs EUR/USD langsung.",
-        "success": "Entri dibuat.",
-        "staleRate": "Kurs EUR/USD langsung tidak tersedia, entri ini dikonversi dengan kurs 1:1. Mohon periksa dan koreksi jumlahnya."
-      },
-      "edit": {
-        "title": "Sunting entri keuangan",
-        "description": "Kedua jumlah yang tersimpan (EUR dan USD) dapat disunting langsung di sini.",
-        "updateSuccess": "Entri diperbarui."
-      },
-      "error": {
-        "invalid": "Nilai tidak valid.",
-        "required": "Kolom ini wajib diisi.",
-        "tooShort": "Terlalu pendek.",
-        "tooLong": "Terlalu panjang.",
-        "notFound": "Entri tidak ditemukan."
-      }
-    },
     "about": {
       "title": "Tentang / Proyek",
       "subtitle": "Blok konten dan proyek unggulan di halaman publik /about.",
-      "sections": {
-        "heading": "Bagian",
-        "empty": "Belum ada bagian.",
-        "noContent": "Tidak ada konten.",
-        "createButton": "Tambah bagian",
-        "editButton": "Sunting",
-        "deleteButton": "Hapus",
-        "deleteConfirm": "Hapus bagian \"{key}\" secara permanen? Tindakan ini tidak dapat dibatalkan.",
-        "deleteSuccess": "Bagian dihapus.",
-        "createTitle": "Tambah bagian",
-        "createDescription": "Kunci mengidentifikasi bagian ini di halaman publik dan tidak dapat diubah setelahnya.",
-        "editTitle": "Sunting bagian: {key}",
-        "editDescription": "Judul dan konten, dalam kedua bahasa.",
-        "saveSuccess": "Bagian disimpan.",
-        "cancel": "Batal",
-        "save": "Simpan",
-        "saving": "Menyimpan…",
-        "fieldKey": "Kunci",
-        "fieldKeyHint": "Hanya huruf kecil, angka, dan tanda hubung (mis. \"mission\").",
-        "fieldTitleFr": "Judul (FR)",
-        "fieldTitleEn": "Judul (EN)",
-        "fieldContentFr": "Konten (FR)",
-        "fieldContentEn": "Konten (EN)",
-        "fieldOrder": "Urutan tampilan",
-        "error": {
-          "required": "Kolom ini wajib diisi.",
-          "tooLong": "Terlalu panjang.",
-          "invalid": "Nilai tidak valid.",
-          "invalidKey": "Hanya huruf kecil, angka, dan tanda hubung.",
-          "keyTaken": "Bagian dengan kunci ini sudah ada.",
-          "notFound": "Bagian tidak ditemukan."
-        }
-      },
       "projects": {
         "heading": "Proyek",
         "empty": "Belum ada proyek.",
@@ -3043,7 +3209,6 @@
           "colRoles": "Peran",
           "colCategory": "Kategori",
           "colVisible": "Visibilitas",
-          "colActions": "Aksi",
           "editButton": "Sunting",
           "editDescription": "Kategori, peran tampilan, dan visibilitas di halaman Tentang publik.",
           "saveSuccess": "Pengaturan anggota disimpan.",
@@ -3072,7 +3237,6 @@
       "title": "Kunci API",
       "subtitle": "Setiap kunci API yang diterbitkan untuk pengguna atau organisasi mana pun. Pembuatan dan pengelolaan siklus hidup setiap kunci, pribadi maupun organisasi, hanya dilakukan di sini.",
       "searchPlaceholder": "Nama klien, nama pengguna, ID…",
-      "searchSubmit": "Cari",
       "heading": "Kunci API",
       "columnUser": "Pemilik",
       "columnClientName": "Klien",
@@ -3139,7 +3303,8 @@
       },
       "tabs": {
         "partner": "Kunci mitra",
-        "public": "Kunci publik"
+        "public": "Kunci publik",
+        "settings": "Pengaturan"
       }
     },
     "apiKeyStats": {
@@ -3244,7 +3409,6 @@
       "title": "Emote",
       "subtitle": "Emote yang dapat dipakai di forum dan reaksi.",
       "searchPlaceholder": "Nama emote…",
-      "searchSubmit": "Cari",
       "heading": "Emote",
       "columnName": "Nama",
       "columnSource": "Sumber",
@@ -3253,7 +3417,6 @@
       "statusInactive": "Tidak aktif",
       "statusLabel": "Status",
       "statusAny": "Status apa pun",
-      "resultsCount": "{count} emote",
       "empty": "Tidak ada emote.",
       "createButton": "Tambah emote",
       "editButton": "Sunting",
@@ -3301,7 +3464,6 @@
       "title": "Jenis poin",
       "subtitle": "Sistem poin bernama yang dapat dikaitkan dengan turnamen, dan setiap sistem memiliki periode berlakunya sendiri.",
       "searchPlaceholder": "Nama atau label…",
-      "searchSubmit": "Cari",
       "heading": "Jenis poin",
       "columnName": "Nama",
       "columnStartDate": "Tanggal mulai",
@@ -3339,7 +3501,6 @@
       },
       "logo": {
         "sectionLogo": "Logo",
-        "logoNoneYet": "Belum ada logo.",
         "logoHistoryEmpty": "Tidak ada riwayat logo.",
         "logoHistoryHidden": "Disembunyikan",
         "logoUploadButton": "Unggah logo",
@@ -3382,8 +3543,12 @@
           "storageFailed": "Gambar tidak dapat disimpan ke penyimpanan. Coba lagi sebentar lagi.",
           "saveFailed": "Logo tidak dapat disimpan. Coba lagi sebentar lagi.",
           "empty": "Silakan pilih gambar.",
-          "notFound": "Logo ini sudah tidak ada."
-        }
+          "notFound": "Logo ini sudah tidak ada.",
+          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until})."
+        },
+        "logoUploadFromHint": "Kosongkan untuk sejak awal.",
+        "logoSinceAlways": "Sejak awal",
+        "logoUntilOngoing": "berlangsung"
       },
       "adjustmentsButton": "Penyesuaian",
       "adjustments": {
@@ -3434,52 +3599,10 @@
         }
       }
     },
-    "newsLanguages": {
-      "title": "Bahasa berita",
-      "subtitle": "Bahasa yang dapat dipilih untuk artikel berita, di dasbor dan di situs publik.",
-      "searchPlaceholder": "Kode atau nama…",
-      "searchSubmit": "Cari",
-      "heading": "Bahasa",
-      "columnCode": "Kode",
-      "columnName": "Nama",
-      "columnSortOrder": "Urutan",
-      "columnStatus": "Status",
-      "statusActive": "Aktif",
-      "statusInactive": "Tidak aktif",
-      "empty": "Tidak ada bahasa.",
-      "createButton": "Tambah bahasa",
-      "editButton": "Sunting",
-      "deleteButton": "Hapus",
-      "createTitle": "Tambah bahasa",
-      "editTitle": "Sunting bahasa",
-      "dialogDescription": "Bahasa yang tidak aktif tidak lagi muncul di pemilih bahasa artikel baru atau di filter publik, tetapi artikel yang sudah ditulis dalam bahasa tersebut tetap ditampilkan.",
-      "fieldCode": "Kode",
-      "fieldCodeHint": "Mis. \"en\", \"fr\", \"zh_Hans\". Tetap setelah dibuat.",
-      "fieldName": "Nama tampilan",
-      "fieldSortOrder": "Urutan tampilan",
-      "fieldIsActive": "Aktif",
-      "cancel": "Batal",
-      "save": "Simpan",
-      "saving": "Menyimpan…",
-      "createSuccess": "Bahasa dibuat.",
-      "updateSuccess": "Bahasa diperbarui.",
-      "deleteSuccess": "Bahasa dihapus.",
-      "deleteConfirm": "Hapus bahasa \"{name}\" secara permanen?",
-      "confirmTitle": "Konfirmasi penghapusan",
-      "error": {
-        "required": "Kolom ini wajib diisi.",
-        "tooLong": "Terlalu panjang.",
-        "invalid": "Kode tidak valid (mis. \"en\", \"zh_Hans\").",
-        "duplicate": "Kode ini sudah ada.",
-        "notFound": "Bahasa tidak ditemukan.",
-        "inUse": "Tidak dapat dihapus: setidaknya satu artikel masih memakai bahasa ini."
-      }
-    },
     "changeRequests": {
       "title": "Permintaan perubahan",
       "subtitle": "Usulan suntingan yang diajukan melalui \"Usulkan suntingan\" di halaman publik tim/pemain.",
       "searchPlaceholder": "Subjek atau nama pengguna pemohon…",
-      "searchSubmit": "Cari",
       "statusLabel": "Status",
       "statusAny": "Status apa pun",
       "statusPending": "Menunggu",
@@ -3533,6 +3656,7 @@
           "invalidRole": "Peran tidak lagi valid.",
           "invalidLane": "Salah satu lane tidak valid.",
           "logoNotFound": "Entri logo sudah tidak ada.",
+          "logoOverlap": "Periode ini tumpang tindih dengan logo lain dalam riwayat.",
           "alreadyLinked": "Pemain ini sudah tertaut ke akun lain.",
           "unknownField": "Kolom tidak didukung.",
           "unknown": "Kesalahan tidak diketahui.",
@@ -3547,6 +3671,7 @@
         "actionSuccess": "Item diselesaikan.",
         "actionError": "Terjadi kesalahan.",
         "field": {
+          "birthDate": "Tanggal lahir",
           "roster": "Perubahan tim (terdeteksi otomatis)",
           "membership_add": "Penambahan roster",
           "membership_edit": "Suntingan entri roster",
@@ -3565,7 +3690,16 @@
           "deletedAccount": "Akun dihapus",
           "replyPlaceholder": "Balas pemohon…",
           "send": "Kirim",
-          "error": "Terjadi kesalahan."
+          "error": "Terjadi kesalahan.",
+          "requesterTag": "Pemohon",
+          "closed": "Permintaan ini sudah selesai, diskusi ditutup.",
+          "errors": {
+            "bodyRequired": "Tulis pesan terlebih dahulu.",
+            "bodyTooLong": "Pesan terlalu panjang (maksimal 2000 karakter).",
+            "notFound": "Permintaan perubahan ini sudah tidak ada.",
+            "notAuthorized": "Kamu tidak diizinkan menulis di sini.",
+            "resolved": "Permintaan ini sudah selesai, diskusi ditutup."
+          }
         },
         "requesterNoPlayer": "Tidak ada akun pemain yang tertaut ke pemohon.",
         "requesterPlayerMatch": "Akun pemain tertaut: {handle}, profil yang disunting.",
@@ -3573,14 +3707,25 @@
         "requesterTeamMatch": "Akun pemain tertaut: {handle}, ada di roster tim yang disunting.",
         "requesterTeamOther": "Akun pemain tertaut: {handle}, tidak ada di roster tim yang disunting.",
         "joinSource": "Sumber kedatangan",
-        "leftSource": "Sumber kepergian"
+        "leftSource": "Sumber kepergian",
+        "itemsHeading": "Perubahan yang diusulkan",
+        "networks": {
+          "linked": "Akun tertaut ke profil ini",
+          "linkedOther": "Profil tertaut ke akun lain ({username})",
+          "notLinked": "Akun tidak tertaut ke profil ini",
+          "account": "Jejaring akun (login)",
+          "profile": "Jejaring profil",
+          "match": "Cocok",
+          "noAccountNetworks": "Tidak ada jejaring yang terhubung ke akun.",
+          "noProfileNetworks": "Tidak ada jejaring di profil."
+        },
+        "alreadyResolved": "Permintaan ini sudah ditangani. Muat ulang halaman."
       }
     },
     "roles": {
       "title": "Peran dan izin",
       "subtitle": "Peran global dan apa yang diberikannya. Hanya super admin.",
       "searchPlaceholder": "Cari peran…",
-      "searchSubmit": "Cari",
       "noResults": "Peran tidak ditemukan.",
       "columnName": "Peran",
       "columnMembers": "Anggota",
@@ -3591,7 +3736,7 @@
       "allPermissions": "Semua izin",
       "protectedBadge": "Dilindungi",
       "protectedRoleHint": "Super Admin selalu memiliki semua izin: ini tidak dapat disunting.",
-      "backToList": "← Kembali ke peran",
+      "backToList": "Kembali ke peran",
       "fieldName": "Nama",
       "save": "Simpan",
       "saveSuccess": "Tersimpan.",
@@ -3606,12 +3751,10 @@
         "users": "Pengguna",
         "teams": "Tim",
         "players": "Pemain",
-        "finance": "Keuangan",
         "about": "Tentang / Proyek",
         "apiKeys": "Kunci API",
         "emotes": "Emote",
         "pointTypes": "Jenis poin",
-        "newsLanguages": "Bahasa berita",
         "organizations": "Organisasi",
         "changeRequests": "Permintaan perubahan",
         "tournaments": "Turnamen",
@@ -3624,7 +3767,8 @@
         "settings": "Konfigurasi",
         "rosterWatch": "Pantauan roster",
         "teamRequests": "Permintaan tim",
-        "resources": "Sumber daya"
+        "resources": "Sumber daya",
+        "coverage": "Liputan"
       },
       "permissionNames": {
         "admin_access": "Mengakses panel admin",
@@ -3641,8 +3785,6 @@
         "players_edit": "Menyunting pemain (profil, riwayat tim, akun tertaut)",
         "players_delete": "Menghapus pemain",
         "players_merge": "Menggabungkan pemain",
-        "finance_view": "Melihat buku besar keuangan",
-        "finance_manage": "Mengelola buku besar keuangan (buat, sunting, hapus)",
         "about_view": "Melihat konten halaman Tentang",
         "about_manage": "Mengelola konten halaman Tentang (bagian, proyek)",
         "api_keys_view": "Melihat kunci API",
@@ -3651,8 +3793,6 @@
         "emotes_manage": "Mengelola emote (buat, sunting, hapus)",
         "point_types_view": "Melihat jenis poin",
         "point_types_manage": "Mengelola jenis poin (buat, sunting, hapus)",
-        "news_languages_view": "Melihat bahasa berita",
-        "news_languages_manage": "Mengelola bahasa berita (buat, sunting, hapus)",
         "organizations_view": "Melihat organisasi",
         "organizations_edit": "Menyunting organisasi (profil, logo, tag)",
         "organizations_manage_access": "Mengelola akses organisasi (izin maksimum, anggota, pemilik)",
@@ -3680,7 +3820,9 @@
         "team_requests_view": "Lihat permintaan tim",
         "team_requests_manage": "Siapkan dan lacak permintaan informasi yang dikirim ke tim",
         "resources_view": "Lihat sumber daya",
-        "resources_manage": "Kelola sumber daya"
+        "resources_manage": "Kelola sumber daya",
+        "coverage_view": "Melihat turnamen yang diikuti",
+        "coverage_manage": "Mengelola turnamen yang diikuti"
       },
       "create": {
         "button": "Peran baru",
@@ -3690,14 +3832,6 @@
         "submit": "Buat",
         "success": "Peran dibuat."
       },
-      "memberAddPlaceholder": "Pilih pengguna…",
-      "memberAddSearchPlaceholder": "Cari berdasarkan nama pengguna atau email…",
-      "memberAddNoResults": "Tidak ada hasil.",
-      "memberAddSubmit": "Tambah",
-      "memberAdded": "Anggota ditambahkan.",
-      "memberRemove": "Keluarkan",
-      "memberRemoveConfirm": "Keluarkan {username} dari peran ini?",
-      "memberRemoved": "Anggota dikeluarkan.",
       "membersEmpty": "Tidak ada anggota.",
       "error": {
         "nameRequired": "Kolom ini wajib diisi.",
@@ -3708,7 +3842,8 @@
         "protectedRole": "Peran Super Admin tidak dapat disunting atau dihapus: ia selalu memiliki semua izin.",
         "userNotFound": "Pengguna tidak ditemukan.",
         "selfDemote": "Anda tidak dapat mencabut akses admin Anda sendiri."
-      }
+      },
+      "managedOnOsthelia": "Anggota dikelola di Osthelia, melalui grup {group}."
     },
     "filters": {
       "button": "Filter",
@@ -3718,13 +3853,126 @@
       "valuePlaceholder": "Nilai…",
       "addAnother": "Tambah filter lain",
       "apply": "Terapkan",
-      "clear": "Hapus"
+      "clear": "Hapus",
+      "remove": "Hapus filter"
     },
     "tournaments": {
+      "grid": {
+        "heading": "Data langsung GRID",
+        "fieldId": "ID turnamen GRID",
+        "hint": "Pertandingan ditautkan otomatis ke seri GRID berdasarkan tim dan waktu mulai. Pertandingan juga bisa ditautkan atau dilepas secara manual di halaman editnya.",
+        "notConfigured": "Kunci API GRID belum dikonfigurasi di server ini.",
+        "save": "Simpan dan deteksi",
+        "remove": "Hapus",
+        "saved": "{count, plural, =0 {Tidak ada pertandingan baru yang ditautkan} other {# pertandingan ditautkan}}",
+        "removed": "Turnamen GRID dihapus",
+        "linkedCount": "{linked} dari {total} pertandingan ditautkan",
+        "notLinked": "Belum ditautkan",
+        "versus": "vs",
+        "error": {
+          "required": "Masukkan ID turnamen GRID.",
+          "invalid": "ID turnamen hanya boleh berisi angka.",
+          "notConfigured": "Kunci API GRID belum dikonfigurasi di server ini.",
+          "notFound": "GRID tidak memiliki turnamen dengan ID ini, atau kunci tidak memberi akses.",
+          "unavailable": "GRID tidak dapat dihubungi, coba lagi nanti.",
+          "tournamentMissing": "Turnamen ini sudah tidak ada."
+        }
+      },
+      "rosters": {
+        "title": "Roster turnamen",
+        "back": "Kembali ke {name}",
+        "importHeading": "Impor dari teks",
+        "modeLabel": "Teks berisi",
+        "mode": {
+          "single": "Satu roster",
+          "multi": "Beberapa roster",
+          "teams": "Daftar tim"
+        },
+        "targetLabel": "Peserta",
+        "targetNone": "Belum terdaftar",
+        "targetHint": "Peserta yang menerima roster. Biarkan “Belum terdaftar” untuk memilih tim di layar berikutnya.",
+        "textLabel": "Teks yang ditempel",
+        "textHint": {
+          "single": "Sebuah tweet, halaman, atau daftar. Yang dibaca: @handle, Riot ID (name#tag), nama, dan peran seperti (C) pelatih, (AC) asisten pelatih, (M) manajer, IGL, SUB.",
+          "multi": "Satu blok per tim, dipisahkan oleh baris kosong. Baris pertama blok adalah nama tim, lalu dapat diikuti handle X tim tersebut.",
+          "teams": "Satu tim per baris. Tim didaftarkan tanpa mengubah roster mana pun."
+        },
+        "analyse": "Baca teks",
+        "analysing": "Mencari akun…",
+        "entrantsHeading": "Peserta",
+        "noEntrants": "Tidak ada peserta terdaftar.",
+        "noRoster": "Belum ada roster",
+        "edit": "Sunting",
+        "reviewHeading": "Periksa sebelum menyimpan",
+        "relayWarning": "Tidak semua akun Riot dapat dicari, periksa pemain yang dicocokkan berdasarkan nama.",
+        "ignoredLines": "{count, plural, other {# baris diabaikan}}",
+        "team": "Tim",
+        "newTeamName": "Nama tim baru",
+        "teamPlaceholder": "Pilih tim…",
+        "search": "Cari…",
+        "noTeam": "Tim tidak ditemukan.",
+        "createTeam": "Buat tim",
+        "readAs": "Tertulis sebagai “{name}”",
+        "discard": "Buang",
+        "teamOnly": "Tim didaftarkan, rosternya tetap seperti semula.",
+        "replaces": "{count, plural, other {Menyimpan akan menggantikan # anggota yang sudah dimasukkan.}}",
+        "via": {
+          "account": "Akun Riot",
+          "twitter": "Akun X",
+          "name": "Nama saja"
+        },
+        "newPerson": "Pemain baru",
+        "toPick": "Perlu dipilih",
+        "include": "Sertakan",
+        "handle": "Nama pemain",
+        "playerPlaceholder": "Pilih pemain…",
+        "noPlayer": "Pemain tidak ditemukan.",
+        "roleLabel": "Peran",
+        "pickExisting": "Pilih yang ada",
+        "createPerson": "Buat baru",
+        "removeMember": "Hapus",
+        "addMember": "Tambah anggota",
+        "save": "Simpan",
+        "saving": "Menyimpan…",
+        "cancel": "Batal",
+        "saved": "{teams, plural, other {# tim}} dan {players, plural, other {# anggota}} disimpan.",
+        "role": {
+          "player": "Pemain",
+          "player-igl": "Pemain (IGL)",
+          "sub": "Pengganti",
+          "stand_in": "Stand in",
+          "coach": "Pelatih",
+          "assistant coach": "Asisten Pelatih",
+          "performance coach": "Pelatih Performa",
+          "analyst": "Analis",
+          "manager": "Manajer"
+        },
+        "error": {
+          "required": "Kolom ini wajib diisi.",
+          "invalid": "Nilai tidak valid.",
+          "tooLong": "Terlalu panjang.",
+          "tooMany": "Terlalu banyak tim atau anggota sekaligus.",
+          "notFound": "Tidak ditemukan, muat ulang halaman.",
+          "duplicate": "Orang ini tercantum dua kali dengan peran yang sama.",
+          "duplicateTeam": "Tim ini muncul dua kali.",
+          "tournamentNotFound": "Turnamen tidak ditemukan.",
+          "entrantNotFound": "Peserta tidak ditemukan.",
+          "createForbidden": "Anda tidak dapat membuat pemain, pilih yang sudah ada.",
+          "createTeamForbidden": "Anda tidak dapat membuat tim, pilih yang sudah ada.",
+          "accountHeld": "Akun ini sudah dimiliki seorang pemain, pilih pemain tersebut.",
+          "textRequired": "Tempel teks terlebih dahulu.",
+          "textTooLong": "Teks terlalu panjang.",
+          "modeInvalid": "Nilai tidak valid.",
+          "nothingFound": "Tidak ada pemain atau tim yang ditemukan dalam teks ini.",
+          "checkFields": "Periksa kolom yang ditandai.",
+          "unexpected": "Terjadi kesalahan, coba lagi.",
+          "teamExists": "Tim dengan nama ini sudah ada, pilih tim tersebut."
+        },
+        "ambiguousTeam": "Beberapa tim cocok dengan nama ini, pilih salah satu."
+      },
       "title": "Turnamen",
       "subtitle": "Buat dan kelola turnamen, tahap, bracket, dan pesertanya.",
       "searchPlaceholder": "Nama turnamen…",
-      "searchSubmit": "Cari",
       "activeFilterLabel": "Aktivitas",
       "activeFilterAny": "Semua turnamen",
       "activeFilterActive": "Aktif",
@@ -3817,6 +4065,7 @@
         "hasPlayedMatches": "Tidak dapat dihapus: turnamen ini memiliki pertandingan yang sudah dimainkan. Hapus dulu tahap/bracketnya."
       },
       "entrants": {
+        "rostersButton": "Roster",
         "heading": "Peserta",
         "empty": "Tidak ada peserta terdaftar.",
         "quickAddHeading": "Tambah cepat",
@@ -3826,7 +4075,6 @@
         "quickAddCreatePlaceholder": "Atau buat tim baru dan tambahkan…",
         "quickAddCreateButton": "Buat dan tambahkan",
         "quickAddSuccess": "Tim ditambahkan.",
-        "columnSeed": "Seed",
         "columnName": "Nama",
         "columnType": "Jenis",
         "editButton": "Sunting",
@@ -3866,7 +4114,8 @@
           "alreadyRegistered": "Tim ini sudah terdaftar di turnamen ini.",
           "teamNotFound": "Tim tidak ditemukan.",
           "sameTournament": "Sumber tidak boleh turnamen ini.",
-          "pointTypeNotFound": "Jenis poin tidak ditemukan."
+          "pointTypeNotFound": "Jenis poin tidak ditemukan.",
+          "inMatches": "Tidak dapat dikeluarkan: peserta ini masih dipakai di pertandingan {matches}."
         },
         "columnQualification": "Kualifikasi",
         "originAuto": "Otomatis",
@@ -3907,6 +4156,7 @@
         "fieldEndDate": "Tanggal selesai",
         "fieldLiquipedia": "Tautan Liquipedia",
         "cancel": "Batal",
+        "confirm": "Konfirmasi",
         "save": "Simpan",
         "saving": "Menyimpan…",
         "addSuccess": "Tahap ditambahkan.",
@@ -4075,7 +4325,8 @@
           "cannotMove": "Kontainer ini tidak dapat dipindahkan lebih jauh.",
           "parentInvalid": "Set ini tidak dapat digunakan di sini.",
           "tiebreakersInvalid": "Gunakan setiap tiebreaker sekali saja, dari daftar yang tersedia.",
-          "pointsValue": "Gunakan bilangan bulat antara -1000 dan 1000."
+          "pointsValue": "Gunakan bilangan bulat antara -1000 dan 1000.",
+          "stageHasPlayedMatchesForceHint": "Tahap ini memiliki pertandingan yang sudah dimainkan. Centang opsi hapus paksa untuk tetap menghapusnya."
         },
         "tiebreakerOrder": {
           "title": "Tiebreaker",
@@ -4099,6 +4350,8 @@
             "seed": "Seed"
           }
         },
+        "fieldTiebreakerReset": "Mulai ulang tiebreaker untuk tim yang masih seri",
+        "fieldTiebreakerResetHint": "Ketika sebuah tiebreaker memisahkan sebagian tim yang seri, tim yang masih seri akan mulai lagi dari tiebreaker pertama, bukan lanjut ke tiebreaker berikutnya.",
         "fieldSharedRanks": "Tim yang masih seri berbagi peringkat",
         "fieldSharedRanksHint": "Tim yang tidak bisa dipisahkan oleh tiebreaker mendapat peringkat yang sama di tabel (1, 2, 2, 4). Mereka tetap diurutkan menurut seed, dan aturan kualifikasi serta pick'em tetap memakai urutan itu.",
         "fieldByeWeight": "Bobot bye dalam Buchholz",
@@ -4123,12 +4376,15 @@
         "matchScopeNoTeams": "Belum ada tim yang disematkan ke grup ini, jadi tabelnya kosong. Tetapkan tim ke grup ini terlebih dahulu.",
         "matchScopeSwitchWarning": "Beralih ke cakupan stage hanya akan menampilkan tim yang disematkan. Tim yang bermain di grup ini tetapi tidak disematkan akan hilang dari tabelnya sampai Anda menyematkannya.",
         "fieldMatchWinPoints": "Poin per kemenangan pertandingan",
-        "fieldMatchWinPointsHint": "Poin yang didapat tim untuk setiap pertandingan yang dimenangkan di stage ini, dihitung dalam jenis poin turnamen. Isi 0 jika tanpa poin."
+        "fieldMatchWinPointsHint": "Poin yang didapat tim untuk setiap pertandingan yang dimenangkan di stage ini, dihitung dalam jenis poin turnamen. Isi 0 jika tanpa poin.",
+        "entrantSearchPlaceholder": "Cari tim",
+        "entrantUnassignedOnly": "Hanya tanpa grup",
+        "entrantNoResults": "Tim tidak ditemukan."
       },
       "bracketPage": {
         "title": "Manajemen bracket",
         "subtitle": "Tahap, kontainer, dan editor visual turnamen.",
-        "backToTournament": "← Kembali ke turnamen"
+        "backToTournament": "Kembali ke turnamen"
       },
       "qualifications": {
         "heading": "Aturan kualifikasi",
@@ -4150,7 +4406,6 @@
         "matchLabelFallback": "ronde {round}",
         "destinationContainer": "Maju ke {container} ({stage}, {tournament})",
         "destinationTournament": "Lolos ke {tournament}",
-        "destinationPlacement": "Peringkat {placement} · {label}",
         "bulk": {
           "sourcePlaceholder": "Pilih grup atau hasil pertandingan",
           "sourceSearch": "Cari grup atau pertandingan",
@@ -4167,9 +4422,7 @@
         "destinationKindPlacement": "Peringkat akhir",
         "fieldDestinationContainer": "Kontainer tujuan",
         "fieldDestinationContainerPlaceholder": "Cari turnamen, tahap, atau kontainer",
-        "fieldPlacement": "Peringkat",
-        "fieldPlacementLabel": "Label peringkat",
-        "fieldPlacementLabelPlaceholder": "mis. Juara, Runner up, 3 sampai 4",
+        "fieldPlacement": "Dari peringkat",
         "fieldPoints": "Poin",
         "fieldCashPrizeAmount": "Jumlah hadiah uang",
         "fieldCashPrizeCurrency": "Mata uang",
@@ -4192,7 +4445,8 @@
           "selfQualification": "Aturan tidak boleh mengirim sumbernya sendiri kembali ke dirinya.",
           "tooLong": "Terlalu panjang.",
           "notInTournament": "Container ini tidak termasuk dalam turnamen yang dipilih.",
-          "formInvalid": "Beberapa kolom perlu diperbaiki, tidak ada yang disimpan."
+          "formInvalid": "Beberapa kolom perlu diperbaiki, tidak ada yang disimpan.",
+          "mustBeAfterPlacement": "Harus lebih besar atau sama dengan peringkat awal."
         },
         "matchOption": "{label}: {a} vs {b} ({container}, {stage})",
         "formTitleCreate": "Aturan baru",
@@ -4203,7 +4457,29 @@
         "fieldDestinationTournamentSearch": "Nama turnamen atau ID",
         "fieldDestinationContainerNeedsTournament": "Pilih turnamen terlebih dahulu",
         "fieldDestinationContainerSearch": "Cari tahap atau container",
-        "loadingContainers": "Memuat tahap…"
+        "loadingContainers": "Memuat tahap…",
+        "automatic": {
+          "button": "Pembuatan otomatis",
+          "title": "Pembuatan otomatis",
+          "modeLeaderboard": "Peringkat dari bracket",
+          "modeGroups": "Buat massal untuk grup",
+          "loading": "Memuat turnamen…",
+          "noBrackets": "Tidak ada bracket yang dikenal untuk dilengkapi. Bracket eliminasi tunggal, ganda, dan tiga kali tanpa aturan akan terdeteksi.",
+          "noGroups": "Turnamen ini tidak memiliki grup.",
+          "bracketHeading": "{stage} ({containers})",
+          "winner": "Pemenang {match}",
+          "loser": "Yang kalah di {match}",
+          "selectAll": "Pilih semua",
+          "clearAll": "Batalkan pilihan",
+          "groupsField": "Grup sumber",
+          "setHeading": "{stage}, {set}",
+          "create": "Buat aturan",
+          "creating": "Membuat…",
+          "success": "{count, plural, other {# aturan dibuat.}}",
+          "loadError": "Data tidak dapat dimuat."
+        },
+        "fieldPlacementTo": "Sampai peringkat",
+        "placementToHint": "Peringkat terakhir dari posisi bersama, misalnya 6 untuk 5-6. Kosongkan untuk satu peringkat."
       },
       "finalStandings": {
         "heading": "Klasemen akhir",
@@ -4224,7 +4500,7 @@
       "operations": {
         "title": "Operasi",
         "subtitle": "Aksi massal pada pertandingan turnamen ini.",
-        "backToTournament": "← Kembali ke turnamen",
+        "backToTournament": "Kembali ke turnamen",
         "patchSectionTitle": "Pembaruan patch massal",
         "patchSectionHint": "Menerapkan versi patch ke beberapa pertandingan sekaligus, dengan filter kontainer dan rentang tanggal opsional.",
         "fieldPatch": "Patch",
@@ -4284,13 +4560,25 @@
           "invalidStatus": "Status tidak valid.",
           "noMatches": "Tidak ada pertandingan dipilih.",
           "matchNotFound": "Salah satu pertandingan tidak ditemukan di turnamen ini."
-        }
+        },
+        "dateSectionTitle": "Ubah tanggal massal",
+        "dateSectionHint": "Menetapkan tanggal dan waktu yang sama untuk semua pertandingan dalam satu ronde, atau semua pertandingan yang saat ini dijadwalkan pada hari tertentu. Dapat dibatasi pada satu kontainer.",
+        "fieldDateScope": "Pilih pertandingan berdasarkan",
+        "dateScopeRound": "Ronde",
+        "dateScopeCurrentDate": "Tanggal saat ini",
+        "dateRoundPlaceholder": "Pilih ronde",
+        "roundOption": "Ronde {round}",
+        "fieldCurrentDate": "Tanggal saat ini",
+        "fieldNewDate": "Tanggal dan waktu baru",
+        "dateSubmitButton": "Ubah tanggal",
+        "dateNoMatches": "Tidak ada pertandingan yang cocok dengan pilihan ini.",
+        "dateSuccess": "{count, plural, other {# pertandingan diperbarui}}"
       },
       "editor": {
         "title": "Editor bracket",
         "subtitle": "Buat bracket dari templat, lalu sesuaikan dengan bebas: seret untuk menghubungkan pemenang/pecundang ke pertandingan berikutnya.",
-        "backToTournament": "← Kembali ke turnamen",
-        "legacyImportLink": "Impor pertandingan lama →",
+        "backToTournament": "Kembali ke turnamen",
+        "legacyImportLink": "Impor pertandingan lama",
         "startedNotice": "Penyuntingan dibuka: pertandingan yang dimainkan dan langsung dibekukan, selebihnya dapat diubah tanpa kehilangan hasil.",
         "swissContainersNotice": "Grup Swiss tahap ini ({names}) dikelola dari halaman turnamen, bukan di editor ini: ronde Swiss dibuat secara dinamis setelah setiap hasil, tidak ada grafik tetap untuk digambar.",
         "templateFormat": "Format",
@@ -4362,7 +4650,7 @@
       "legacyImport": {
         "title": "Impor bracket lama",
         "subtitle": "Tempatkan pertandingan yang sudah dimigrasi ke struktur bracket sungguhan, tanpa menyentuh skor, peta, atau statistiknya. Anda juga dapat menambah pertandingan dan menyesuaikan struktur dengan bebas, seperti turnamen biasa.",
-        "backToEditor": "← Kembali ke editor",
+        "backToEditor": "Kembali ke editor",
         "generateButton": "Buat",
         "generating": "Membuat…",
         "generateConfirm": "Buat struktur kosong baru untuk tahap ini? Setiap slot dimulai tanpa penetapan, siap menerima pertandingan dari kumpulan.",
@@ -4410,6 +4698,8 @@
       },
       "matches": {
         "listHeading": "Pertandingan",
+        "searchPlaceholder": "Cari pertandingan",
+        "statusFilterAny": "Semua status",
         "listEmpty": "Tidak ada pertandingan.",
         "columnContainer": "Kontainer",
         "columnRound": "Ronde",
@@ -4428,19 +4718,17 @@
         "deleteButton": "Hapus",
         "tbdLabel": "TBD",
         "editTitle": "Sunting pertandingan",
-        "backToBracket": "← Kembali ke bracket",
+        "backToBracket": "Kembali ke bracket",
         "publicPageButton": "Lihat halaman publik",
-        "backToMatch": "← {entrantA} vs {entrantB}",
+        "backToMatch": "{entrantA} vs {entrantB}",
         "vetoNavButton": "Veto",
         "roundLabel": "Ronde {round}",
         "vsLabel": "VS",
-        "infoHeading": "Informasi",
-        "infoContainer": "Kontainer",
         "deleteConfirm": "Hapus pertandingan ini secara permanen?",
         "deleteSuccess": "Pertandingan dihapus.",
         "deleteError": {
           "notFound": "Pertandingan tidak ditemukan.",
-          "completedLocked": "Pertandingan yang sudah selesai tidak dapat dihapus."
+          "completedLocked": "Pertandingan yang sudah selesai tidak dapat dihapus. Ubah statusnya, simpan, lalu hapus."
         },
         "status": {
           "pending": "Mendatang",
@@ -4610,7 +4898,9 @@
             "banHasNoSide": "Ban tidak memiliki sisi atau pemilih sisi.",
             "invalidSide": "Sisi tidak valid.",
             "bo1DeciderSameTeam": "Pada BO1, decider dikreditkan ke tim yang sama dengan yang memilih sisinya."
-          }
+          },
+          "columnSide": "Sisi",
+          "columnSidePickedBy": "Sisi dipilih oleh"
         },
         "gameSearch": {
           "title": "Cari gim",
@@ -4816,7 +5106,9 @@
             "mergeInvalidMatchId": "Salah satu ID pertandingan Riot tidak valid.",
             "mergeInvalidRoundRange": "Ronde pertama setiap segmen harus sebelum ronde terakhirnya.",
             "mergeMapNotFound": "Peta ini sudah tidak ada."
-          }
+          },
+          "resultLocked": "Hasil dipertahankan: pertandingan berikutnya sudah dimulai, jadi pemenang dan skor pertandingan ini tidak diubah.",
+          "resultKept": "Hasil dipertahankan: jumlah map yang dimainkan tidak lagi cukup untuk mengonfirmasi skor yang tercatat. Periksa hasil pertandingan ini."
         },
         "liquipediaImportButton": "Impor Pertandingan Liquipedia",
         "draft": {
@@ -5033,7 +5325,9 @@
             "riotSuccess": "Game disimpan dari Riot",
             "riotTournamentRealm": "Game ini dimainkan di tournament realm, jadi tidak dapat diambil dari Riot API."
           },
-          "lineupButton": "Lineup"
+          "lineupButton": "Lineup",
+          "resultLocked": "Hasil dipertahankan: pertandingan berikutnya sudah dimulai, jadi pemenang dan skor pertandingan ini tidak diubah.",
+          "resultKept": "Hasil dipertahankan: jumlah map yang dimainkan tidak lagi cukup untuk mengonfirmasi skor yang tercatat. Periksa hasil pertandingan ini."
         },
         "lineup": {
           "metaTitle": "Lineup",
@@ -5105,6 +5399,22 @@
           "trinket": "Trinket",
           "empty": "Kosong",
           "search": "Cari…"
+        },
+        "liveData": {
+          "heading": "Data langsung (GRID)",
+          "fieldSeriesId": "ID seri GRID",
+          "hint": "Panel data langsung muncul di halaman pertandingan selama pertandingan berlangsung.",
+          "notConfigured": "Kunci API GRID belum dikonfigurasi di server ini, data langsung tidak akan diambil.",
+          "save": "Simpan",
+          "unlink": "Lepas tautan",
+          "saved": "Seri GRID ditautkan",
+          "unlinked": "Tautan seri GRID dilepas",
+          "error": {
+            "required": "Masukkan ID seri GRID.",
+            "invalid": "ID seri hanya boleh berisi angka.",
+            "alreadyLinked": "Seri ini sudah ditautkan ke pertandingan lain.",
+            "matchNotFound": "Pertandingan ini sudah tidak ada."
+          }
         }
       },
       "liquipediaButton": "Liquipedia",
@@ -5292,13 +5602,6 @@
         "fieldGcTeam": "Tim GC",
         "fieldOpponent": "Tim lawan",
         "teamPickPlaceholder": "Pilih tim",
-        "opponentPickPlaceholder": "Tim hantu yang ada",
-        "opponentNewPlaceholder": "Atau nama tim baru",
-        "gcPlayers": "Roster tim GC",
-        "opponentPlayers": "Roster lawan",
-        "playerPickPlaceholder": "Pemain {n}",
-        "newHandlePlaceholder": "Handle profil hantu baru",
-        "or": "atau",
         "clear": "Hapus",
         "searchPlaceholder": "Cari...",
         "noResults": "Tidak ada hasil",
@@ -5312,9 +5615,16 @@
           "invalid": "Nilai tidak valid.",
           "notFound": "Tidak ditemukan.",
           "notGhost": "Profil ini bukan profil hantu.",
-          "ghostTeam": "Pilih tim yang terliput, bukan tim hantu.",
-          "duplicate": "Pemain ini sudah dipilih."
-        }
+          "ghostTeam": "Pilih tim yang terliput, bukan tim hantu."
+        },
+        "tournamentPlaceholder": "Pilih turnamen yang belum diliput",
+        "tournamentCustom": "Turnamen baru",
+        "tournamentCustomPlaceholder": "Nama turnamen baru",
+        "tournamentBackToList": "Kembali ke daftar",
+        "opponentPlaceholder": "Pilih tim yang belum diliput",
+        "opponentCustom": "Tim baru",
+        "opponentCustomPlaceholder": "Nama tim baru",
+        "opponentBackToList": "Kembali ke daftar"
       },
       "logo": {
         "sectionLogo": "Logo",
@@ -5361,8 +5671,12 @@
           "storageFailed": "Gambar tidak dapat disimpan ke penyimpanan. Coba lagi sebentar lagi.",
           "saveFailed": "Logo tidak dapat disimpan. Coba lagi sebentar lagi.",
           "empty": "Silakan pilih gambar.",
-          "notFound": "Turnamen tidak ditemukan."
-        }
+          "notFound": "Turnamen tidak ditemukan.",
+          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until})."
+        },
+        "logoUploadFromHint": "Kosongkan untuk sejak awal.",
+        "logoSinceAlways": "Sejak awal",
+        "logoUntilOngoing": "berlangsung"
       },
       "fieldOrganizer": "Penyelenggara",
       "organizerPlaceholder": "Pilih organisasi",
@@ -5415,6 +5729,8 @@
         }
       },
       "leaguepediaButton": "Leaguepedia",
+      "activateAction": "Aktifkan",
+      "deactivateAction": "Nonaktifkan",
       "fieldPointTypeSearch": "Cari jenis poin",
       "fieldPointTypeNoResults": "Jenis poin tidak ditemukan"
     },
@@ -5422,7 +5738,6 @@
       "title": "Laporan",
       "subtitle": "Laporan pengguna terhadap akun lain, pesan forum, atau reaksi.",
       "searchPlaceholder": "Alasan atau kategori...",
-      "searchSubmit": "Cari",
       "statusLabel": "Status",
       "statusAny": "Status apa pun",
       "status": {
@@ -5453,7 +5768,6 @@
       "resolveConfirm": "Tandai sebagai selesai",
       "dismissConfirm": "Tolak laporan",
       "cancel": "Batal",
-      "saving": "Menyimpan...",
       "resolveSuccess": "Laporan ditandai selesai.",
       "dismissSuccess": "Laporan ditolak.",
       "reviewedBy": "Ditinjau oleh {username}",
@@ -5476,7 +5790,6 @@
       "title": "Moderasi otomatis",
       "subtitle": "Pesan forum yang ditandai otomatis karena mengandung istilah mencurigakan.",
       "searchPlaceholder": "Istilah yang cocok atau pesan...",
-      "searchSubmit": "Cari",
       "statusLabel": "Status",
       "statusAny": "Status apa pun",
       "status": {
@@ -5489,7 +5802,6 @@
       "columnMatch": "Istilah yang cocok",
       "columnSnippet": "Pesan",
       "columnStatus": "Status",
-      "columnActions": "Aksi",
       "empty": "Tidak ada pesan yang ditandai.",
       "unknownUser": "Akun dihapus",
       "actionButton": "Ambil tindakan",
@@ -5570,6 +5882,8 @@
         },
         "editor": "Diedit oleh",
         "history": {
+          "columnDecision": "Keputusan",
+          "columnDate": "Tanggal",
           "title": "Riwayat",
           "subtitle": "Semua keputusan yang diambil untuk gambar peringatan, tetap disimpan meski gambar sudah direset.",
           "empty": "Belum ada keputusan.",
@@ -5590,7 +5904,6 @@
       "title": "Pesan forum",
       "subtitle": "Moderasi setiap pesan yang diposting di thread forum turnamen, pertandingan, dan berita.",
       "searchPlaceholder": "Isi pesan atau penulis...",
-      "searchSubmit": "Cari",
       "statusLabel": "Status",
       "statusAny": "Status apa pun",
       "status": {
@@ -5628,13 +5941,13 @@
       "statDeleted": "Dihapus",
       "error": {
         "notFound": "Pesan ini sudah tidak ada."
-      }
+      },
+      "cancel": "Batal"
     },
     "sanctions": {
       "title": "Sanksi",
       "subtitle": "Catatan, peringatan, bisu, skors, dan blokir yang dijatuhkan pada akun atau tim.",
       "searchPlaceholder": "Alasan atau nama pengguna...",
-      "searchSubmit": "Cari",
       "statusLabel": "Status",
       "statusAny": "Status apa pun",
       "status": {
@@ -5657,7 +5970,6 @@
       "columnStartsAt": "Mulai",
       "columnEndsAt": "Berakhir",
       "columnStatus": "Status",
-      "columnActions": "Aksi",
       "empty": "Tidak ada sanksi.",
       "unknownTarget": "Target dihapus",
       "targetUser": "Pengguna",
@@ -5702,7 +6014,6 @@
       "title": "Log aktivitas",
       "subtitle": "Setiap pembuatan, pembaruan, dan penghapusan yang dilacak di seluruh panel admin.",
       "searchPlaceholder": "Deskripsi...",
-      "searchSubmit": "Cari",
       "logNameLabel": "Log",
       "logNameAny": "Log apa pun",
       "eventLabel": "Peristiwa",
@@ -5738,133 +6049,14 @@
         "notFound": "Profil hantu tidak ditemukan."
       }
     },
-    "memberSort": {
-      "label": "Urutkan berdasarkan",
-      "name": "Nama",
-      "role": "Peran",
-      "joined": "Tanggal bergabung",
-      "left": "Tanggal keluar"
-    },
     "rosterLeft": {
       "hasLeft": "Sudah keluar dari tim",
       "untilLabel": "Keluar pada",
       "unknownHint": "Tanggal berakhir tidak diketahui, biarkan kosong jika Anda tidak tahu."
     },
-    "vetoManagement": {
-      "title": "Veto peta langsung",
-      "subtitle": "Tim melakukan veto peta mereka dari tautan privat, dan hasilnya mengisi pertandingan saat berlangsung.",
-      "openPage": "Veto peta langsung",
-      "backToTournament": "Kembali ke {name}",
-      "enableTitle": "Aktivasi",
-      "enableDescription": "Setelah diaktifkan, setiap tim turnamen mendapat tautan veto privat, dan penyelenggara dapat mengelola veto dari dasbornya.",
-      "enabled": "Aktif",
-      "disabled": "Nonaktif",
-      "enableButton": "Aktifkan veto",
-      "disableButton": "Nonaktifkan veto",
-      "enabledSuccess": "Veto langsung diaktifkan.",
-      "disabledSuccess": "Veto langsung dinonaktifkan.",
-      "settingsTitle": "Pengaturan",
-      "settingsDescription": "Aturan yang berlaku untuk setiap pertandingan turnamen.",
-      "firstMoverLabel": "Siapa yang memulai veto",
-      "mode": {
-        "coin_toss": "Lempar koin menentukan",
-        "coin_toss_winner": "Pemenang lempar koin menentukan",
-        "advantage": "Tim yang diunggulkan menentukan",
-        "predefined": "Ditentukan sebelumnya"
-      },
-      "modeHint": {
-        "coin_toss": "Lempar koin memilih tim yang melakukan ban lebih dulu.",
-        "coin_toss_winner": "Lempar koin memilih pemenang, yang memilih tim mana yang melakukan ban lebih dulu.",
-        "advantage": "Tim yang ditetapkan memiliki keunggulan memilih tim mana yang melakukan ban lebih dulu.",
-        "predefined": "Tim pada slot yang dipilih (tim A atau B pertandingan) selalu melakukan ban lebih dulu."
-      },
-      "advantageLabel": "Tim dengan keunggulan",
-      "advantageNone": "Pilih tim",
-      "slotLabel": "Tim yang memulai",
-      "slotA": "Tim A",
-      "slotB": "Tim B",
-      "timeoutLabel": "Waktu per aksi (detik)",
-      "timeoutHint": "Tim yang kehabisan waktu mendapat peta atau sisi acak. Antara 10 dan 600.",
-      "poolLabel": "Kumpulan peta",
-      "poolCount": "{count} dipilih, 7 diperlukan.",
-      "patchLabel": "Atau pakai peta dari sebuah patch",
-      "patchHint": "Dipakai saat tidak ada peta dipilih di atas, misalnya 11.07. Peta yang dimainkan pada patch ini digunakan.",
-      "saveButton": "Simpan",
-      "saving": "Menyimpan...",
-      "saveSuccess": "Pengaturan disimpan.",
-      "saveFailed": "Beberapa kolom tidak valid.",
-      "linksTitle": "Tautan tim",
-      "linksDescription": "Setiap tim memiliki satu tautan privat untuk seluruh turnamen. Siapa pun yang memiliki tautan dapat melakukan veto untuk tim, tanpa akun.",
-      "noEntrants": "Belum ada tim di turnamen ini.",
-      "noLink": "Belum ada tautan",
-      "generate": "Buat",
-      "copyLink": "Salin tautan",
-      "copied": "Tersalin",
-      "copyFailed": "Tautan tidak dapat disalin.",
-      "regenerate": "Buat ulang",
-      "regenerated": "Tautan baru dibuat, tautan lama tidak lagi berfungsi.",
-      "regenerateTitle": "Buat ulang tautan ini?",
-      "regenerateDescription": "Tautan {team} saat ini langsung berhenti berfungsi. Kirim tautan baru ke tim.",
-      "cancel": "Batal",
-      "matchesTitle": "Pertandingan",
-      "matchesDescription": "Sesuaikan kumpulan peta sebuah pertandingan atau atur ulang veto yang sudah dimulai.",
-      "noMatches": "Tidak ada pertandingan mendatang.",
-      "teamsUnknown": "Tim belum diketahui",
-      "editPool": "Kumpulan peta",
-      "matchPoolHint": "Peta untuk pertandingan ini saja. Tanpa pilihan, kumpulan turnamen dipakai.",
-      "useTournamentPool": "Pakai kumpulan turnamen",
-      "poolSaved": "Kumpulan peta disimpan.",
-      "reset": "Atur ulang",
-      "resetTitle": "Atur ulang veto ini?",
-      "resetDescription": "Setiap ban, pick, dan sisi yang sudah dipilih dihapus dan tim harus bersiap lagi.",
-      "resetDone": "Veto diatur ulang.",
-      "status": {
-        "waiting": "Menunggu",
-        "choosing": "Memilih siapa yang memulai",
-        "running": "Berlangsung",
-        "done": "Selesai"
-      },
-      "error": {
-        "notFound": "Tidak ditemukan.",
-        "firstMoverMode": {
-          "invalid": "Pilih opsi yang valid."
-        },
-        "advantageEntrantId": {
-          "required": "Pilih tim dengan keunggulan.",
-          "invalid": "Tim ini tidak ada di turnamen."
-        },
-        "predefinedSlot": {
-          "invalid": "Pilih tim A atau B."
-        },
-        "actionTimeoutSeconds": {
-          "required": "Masukkan waktu.",
-          "notInteger": "Masukkan jumlah detik berupa bilangan bulat.",
-          "outOfRange": "Masukkan antara 10 dan 600 detik."
-        },
-        "mapPool": {
-          "required": "Pilih 7 peta, atau berikan patch.",
-          "invalidMap": "Salah satu peta tidak valid.",
-          "duplicateMap": "Satu peta dipilih dua kali.",
-          "poolSize": "Pilih tepat 7 peta.",
-          "vetoRunning": "Veto sedang berlangsung, tunggu hingga selesai atau atur ulang sebelum mengubah kumpulan."
-        },
-        "mapPoolPatch": {
-          "invalidPatch": "Masukkan patch seperti 11.07.",
-          "patchUnknown": "Patch ini tidak menghasilkan kumpulan 7 peta, pilih secara manual."
-        },
-        "matchPool": {
-          "notFound": "Pertandingan tidak ditemukan.",
-          "invalidMap": "Salah satu peta tidak valid.",
-          "duplicateMap": "Satu peta dipilih dua kali.",
-          "poolSize": "Pilih tepat 7 peta, atau tidak sama sekali untuk memakai kumpulan turnamen.",
-          "vetoStarted": "Veto sudah dimulai, atur ulang terlebih dahulu."
-        }
-      },
-      "copyOverlay": "Tautan overlay",
-      "overlayCopied": "Tautan overlay disalin, tambahkan sebagai sumber browser."
-    },
     "personPicker": {
-      "notInGame": "Belum ada di {game}"
+      "notInGame": "Belum ada di {game}",
+      "puuidLinked": "PUUID tertaut ({clients})"
     },
     "rosterSource": {
       "placeholder": "Tautan pengumuman",
@@ -5886,8 +6078,6 @@
       }
     },
     "settings": {
-      "title": "Konfigurasi",
-      "subtitle": "Pengaturan global situs.",
       "save": "Simpan",
       "saving": "Menyimpan...",
       "saveSuccess": "Pengaturan disimpan",
@@ -5902,7 +6092,6 @@
         "title": "Portal OpenData",
         "description": "Dataset publik (turnamen, tim, pemain, pertandingan) yang bisa dijelajahi dan diunduh dalam JSON.",
         "publicPortal": "Portal publik",
-        "monitoring": "Pemantauan",
         "enabled": "Portal aktif",
         "enabledHint": "Jika nonaktif, portal dan API-nya menjawab bahwa layanan tidak tersedia.",
         "requireAccount": "Wajib akun",
@@ -5927,9 +6116,8 @@
       }
     },
     "opendataMonitoring": {
-      "title": "Pemantauan OpenData",
+      "title": "OpenData",
       "subtitle": "Penggunaan portal OpenData dan dampaknya pada beban situs.",
-      "backToSettings": "Konfigurasi",
       "rangeLabel": "Periode",
       "range": {
         "1h": "1 jam",
@@ -5940,17 +6128,17 @@
       "verdict": {
         "healthy": "Portal tidak membebani situs",
         "strained": "Portal mulai menuntut",
-        "overloaded": "Portal harus diperlambat untuk melindungi situs"
+        "overloaded": "Portal telah membebani situs"
       },
       "verdictHint": {
-        "healthy": "Tidak ada tekanan beban, tidak ada permintaan yang ditolak.",
+        "healthy": "Tidak ada beban terkait portal, tidak ada permintaan yang ditolak.",
         "strained": "Pantau trennya: turunkan batas atau wajibkan akun jika terus naik.",
-        "overloaded": "Permintaan ditolak saat situs sedang terbebani. Pertimbangkan menurunkan batas atau mewajibkan akun."
+        "overloaded": "Situs mencapai beban kritis saat kueri ini berjalan, atau antrean meluap. Pertimbangkan menurunkan batas atau mewajibkan akun."
       },
       "reasons": {
         "shed": "{shed} permintaan ditolak agar situs tetap responsif",
-        "critical": "Situs mencapai tingkat beban kritis",
-        "elevated": "Situs berada di bawah beban tinggi selama {share} waktu",
+        "critical": "Situs mencapai tingkat beban kritis saat kueri prioritas rendah berjalan",
+        "elevated": "Situs terbebani selama {share} waktu saat kueri prioritas rendah berjalan",
         "rateLimited": "Banyak permintaan mencapai batas",
         "slow": "Respons lambat (persentil ke-95 pada {p95} ms)"
       },
@@ -5969,14 +6157,15 @@
         "errors": "Galat",
         "authRequired": "Ditolak (tanpa akun)",
         "rowsServed": "Baris disajikan",
-        "elevatedShare": "Waktu di bawah beban"
+        "elevatedShare": "Waktu di bawah beban",
+        "activeShare": "Di antaranya dengan kueri kami"
       },
       "requestsChart": "Permintaan",
       "requestsChartHint": "Disajikan, dibatasi, ditolak karena beban situs, dan galat.",
       "pressureChart": "Beban situs",
-      "pressureChartHint": "Keterlambatan event loop (peringatan mulai {elevated} ms, kritis mulai {critical} ms), kueri situs yang menunggu koneksi basis data, kueri OpenData yang berjalan.",
+      "pressureChartHint": "Keterlambatan event loop yang berkelanjutan (peringatan mulai {elevated} ms, kritis mulai {critical} ms), kueri situs yang menunggu koneksi database, kueri prioritas rendah yang berjalan.",
       "instances": "Server",
-      "instancesHint": "Sampel terakhir setiap server. OpenData menjalankan {normal} kueri sekaligus per server, {elevated} saat terbebani, tidak ada saat beban kritis.",
+      "instancesHint": "Sampel terakhir setiap server. Kueri prioritas rendah berjalan {normal} sekaligus per server, {elevated} saat terbebani, masing-masing ditunda dan diperingan.",
       "instancesEmpty": "Tidak ada sampel terbaru.",
       "columns": {
         "instance": "Server",
@@ -6021,7 +6210,7 @@
         "errors": "Galat",
         "lag": "Keterlambatan (ms)",
         "poolWaiting": "Kueri menunggu",
-        "inFlight": "OpenData berjalan"
+        "inFlight": "Kueri prioritas rendah berjalan"
       }
     },
     "publicApiKeys": {
@@ -6029,6 +6218,8 @@
       "subtitle": "Kunci yang dibuat pengguna dari pengaturan mereka. Batas {rate} permintaan per detik per akun.",
       "searchPlaceholder": "Cari berdasarkan nama, deskripsi, atau pengguna",
       "statusFilter": "Status",
+      "statusAll": "Semua",
+      "columnCreated": "Dibuat",
       "status": {
         "active": "Aktif",
         "suspended": "Ditangguhkan",
@@ -6093,8 +6284,7 @@
       "subtitle": "Tweet akun tim, disortir oleh AI agar perubahan roster bisa ditinjau manusia.",
       "empty": "Tidak ada yang perlu ditinjau di sini.",
       "tabs": {
-        "roster": "Roster",
-        "unsure": "Perlu dicek",
+        "pending": "Perlu ditinjau",
         "done": "Sudah ditinjau"
       },
       "filters": {
@@ -6129,6 +6319,10 @@
         "not_roster": "Bukan roster",
         "unsure": "Belum pasti"
       },
+      "confidence": {
+        "sure": "Pasti",
+        "unsure": "Belum pasti"
+      },
       "card": {
         "openTweet": "Buka tweet",
         "noText": "Tanpa teks",
@@ -6149,11 +6343,7 @@
         "allSeen": "Kamu sudah melihat semua tweet di halaman ini.",
         "restart": "Mulai ulang",
         "showOriginal": "Tampilkan aslinya",
-        "showTranslation": "Tampilkan terjemahan bahasa Inggris",
-        "explanation": "Penjelasan",
-        "explanationPlaceholder": "Kenapa ini tidak soal roster?",
-        "confirm": "Konfirmasi",
-        "pickTopic": "Ini tentang apa?"
+        "showTranslation": "Tampilkan terjemahan bahasa Inggris"
       },
       "reviewed": {
         "team_edited": "Tim diedit",
@@ -6164,7 +6354,6 @@
       "error": {
         "notFound": "Tweet ini sudah tidak ada.",
         "invalidState": "Tweet ini tidak bisa menerima aksi ini, mungkin sudah ditinjau.",
-        "invalidTopic": "Pilih topik yang valid.",
         "noteTooLong": "Catatan terlalu panjang (maksimal 1000 karakter)."
       },
       "accounts": {
@@ -6218,7 +6407,6 @@
         }
       },
       "searchPlaceholder": "Cari tweet atau tim",
-      "searchSubmit": "Cari",
       "statusLabel": "Status",
       "columnTeam": "Tim",
       "columnTweet": "Tweet",
@@ -6391,6 +6579,134 @@
         "help": "Bantuan"
       },
       "keepHint": "Apit nama dengan kurung kurawal agar tidak diterjemahkan, misalnya {example}. Selalu dipertahankan: {names}."
+    },
+    "coverage": {
+      "title": "Liputan",
+      "subtitle": "Ikuti turnamen dari situs lain dengan Open Coverage dan impor datanya setelah ditinjau.",
+      "originHint": "Administrator situs turnamen harus menyetujui GC Stats dengan alamat ini: {origin}",
+      "cancel": "Batal",
+      "sites": {
+        "title": "Situs turnamen",
+        "add": "Tambah situs",
+        "submit": "Tambah",
+        "empty": "Belum ada situs turnamen.",
+        "name": "Nama",
+        "origin": "Alamat",
+        "originHint": "Origin situs tanpa path, misalnya https://example.org",
+        "license": "Lisensi data",
+        "enabled": "Aktif",
+        "remove": "Hapus",
+        "removeTitle": "Hapus {name}?",
+        "removeDescription": "Turnamen yang diikuti dan pencocokannya dihapus. Data yang sudah diimpor tetap ada.",
+        "added": "Situs ditambahkan.",
+        "removed": "Situs dihapus.",
+        "enabledToast": "Situs diaktifkan.",
+        "disabledToast": "Situs dinonaktifkan."
+      },
+      "links": {
+        "title": "Turnamen yang diikuti",
+        "follow": "Ikuti turnamen",
+        "submit": "Ikuti",
+        "empty": "Belum ada turnamen yang diikuti.",
+        "noSite": "Tambahkan dan aktifkan situs turnamen terlebih dahulu.",
+        "tournament": "Turnamen",
+        "site": "Situs",
+        "local": "Turnamen GC Stats",
+        "synced": "Terakhir dibaca",
+        "state": "Status",
+        "url": "Alamat halaman turnamen",
+        "urlHint": "Halaman publik turnamen di situs yang dipilih.",
+        "followed": "Turnamen diikuti."
+      },
+      "state": {
+        "pending": "Perubahan untuk ditinjau",
+        "upToDate": "Terbaru",
+        "revoked": "Diputus oleh situs",
+        "error": "Gagal membaca",
+        "waiting": "Menunggu"
+      },
+      "detail": {
+        "refresh": "Baca lagi",
+        "refreshed": "Data dibaca ulang.",
+        "forget": "Berhenti mengikuti",
+        "forgetTitle": "Berhenti mengikuti turnamen ini?",
+        "forgetDescription": "Peristiwanya kini diabaikan. Data yang sudah diimpor tetap ada.",
+        "forgotten": "Turnamen tidak lagi diikuti.",
+        "license": "Lisensi data: {license}",
+        "lastApplied": "Terakhir diterapkan: {date}",
+        "never": "Belum pernah diterapkan",
+        "noData": "Belum ada yang dibaca dari situs.",
+        "tournament": "Turnamen",
+        "target": "Tujuan",
+        "targetHint": "Pilih ke mana data disimpan. Pilihan dipertahankan setelah penerapan pertama.",
+        "tournamentExisting": "Turnamen yang ada",
+        "tournamentCreate": "Buat turnamen",
+        "chooseTournament": "Pilih turnamen",
+        "teams": "Tim ({count})",
+        "sourceName": "Di situs",
+        "action": "Tindakan",
+        "local": "Di GC Stats",
+        "chooseMode": "Pilih",
+        "mode": {
+          "map": "Gunakan yang ada",
+          "create": "Buat"
+        },
+        "chooseTeam": "Pilih tim",
+        "search": "Cari",
+        "noResults": "Tidak ada hasil.",
+        "change": "Ubah",
+        "mapped": "Tersimpan",
+        "suggested": "Disarankan",
+        "createUnmatched": "Buat yang belum cocok",
+        "summary": "Terapkan",
+        "counts": "Tahap: {stages}, pertandingan: {matches}, selesai: {completed}, gim: {games}",
+        "corrections": "Koreksi dari penyelenggara",
+        "removals": "Pemain yang tidak lagi terdaftar di situs",
+        "importBracket": "Impor bagan, jadwal, dan hasil",
+        "importBracketHint": "Hapus centang untuk mengimpor tim dan roster turnamennya saja. Turnamen dengan bagan yang dibuat di sini tidak bisa menerima bagan dari situs.",
+        "removeMissing": "Keluarkan pemain ini dari roster turnamen",
+        "removeMissingHint": "Hanya roster turnamen ini yang berubah, riwayat roster tim tidak pernah berubah.",
+        "apply": "Terapkan",
+        "confirmTitle": "Terapkan data ini?",
+        "confirmDescription": "Data dari situs menggantikan impor sebelumnya, termasuk perubahan manual pada pertandingan yang diimpor.",
+        "applied": "Data diterapkan.",
+        "playersHint": "Pemain tidak dipilih di sini. Saat peta diambil, tiap pemain ditautkan ke profil dengan PUUID Riot miliknya, atau dibuat dengan namanya di situs, lalu ditambahkan ke roster turnamen."
+      },
+      "correction": {
+        "score_error": "Kesalahan skor",
+        "ruling": "Keputusan wasit",
+        "forfeit": "Menang WO",
+        "disqualification": "Diskualifikasi",
+        "games_error": "Kesalahan data gim",
+        "reset": "Hasil dihapus",
+        "other": "Lainnya"
+      },
+      "error": {
+        "notConfigured": "Liputan belum dikonfigurasi: atur kunci tanda tangan dan sajikan situs lewat https.",
+        "invalidOrigin": "Masukkan origin https, seperti https://example.org",
+        "duplicate": "Entri ini sudah digunakan.",
+        "unreachable": "Situs tidak dapat dihubungi atau jawabannya tidak valid.",
+        "notASite": "Alamat ini tidak menjelaskan situs turnamen.",
+        "notFound": "Tidak ditemukan.",
+        "siteDisabled": "Situs ini dinonaktifkan.",
+        "platform_not_approved": "Situs belum menyetujui GC Stats.",
+        "link_revoked": "Situs memutus tautan ini.",
+        "tournament_not_found": "Situs tidak memiliki turnamen publik di alamat ini.",
+        "link_not_found": "Situs tidak lagi mengenali tautan ini.",
+        "invalid_signature": "Situs menolak tanda tangan.",
+        "rate_limited": "Terlalu banyak panggilan ke situs, coba lagi nanti.",
+        "maintenance": "Situs sedang dalam pemeliharaan, coba lagi nanti.",
+        "wrongGame": "Hanya turnamen VALORANT yang bisa diikuti.",
+        "failed": "Permintaan gagal.",
+        "required": "Bidang ini wajib diisi.",
+        "invalid": "Nilai ini tidak valid.",
+        "tooLong": "Nilai ini terlalu panjang.",
+        "forbidden": "Anda tidak memiliki izin untuk membuatnya.",
+        "revoked": "Tautan ini terputus.",
+        "outdated": "Data berubah sejak halaman dimuat. Muat ulang lalu periksa kembali.",
+        "tournamentHasBracket": "Turnamen ini sudah memiliki bagan yang dibuat di GC Stats. Hapus centang impor bagan atau pilih turnamen lain.",
+        "invalidBracket": "Bagan yang dikirim situs tidak konsisten."
+      }
     }
   },
   "dashboard": {
@@ -6423,10 +6739,12 @@
       "allAuthors": "Semua penulis",
       "authorAdminSpace": "Penulis",
       "logs": "Log",
-      "veto": "Veto peta",
       "webhooks": "Webhook",
       "discordSpace": "Bot Discord",
-      "discordServers": "Server saya"
+      "discordServers": "Server saya",
+      "dataExplorer": "Data Explorer",
+      "twitchSpace": "Bot Twitch",
+      "twitchChannel": "Saluran saya"
     },
     "switcher": {
       "selectOrganization": "Pilih organisasi",
@@ -6434,7 +6752,8 @@
       "apiKeySpace": "Ruang kunci API",
       "adminAccess": "Admin",
       "authorAdminSpace": "Penulis",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "picker": {
       "title": "Organisasi Anda",
@@ -6448,7 +6767,8 @@
       "noResults": "Organisasi tidak ditemukan.",
       "adminBadge": "Admin",
       "authorAdminSpace": "Penulis",
-      "discordSpace": "Bot Discord"
+      "discordSpace": "Bot Discord",
+      "twitchSpace": "Bot Twitch"
     },
     "authors": {
       "title": "Penulis",
@@ -6538,7 +6858,13 @@
       "removeButton": "Cabut",
       "removeConfirm": "Cabut akses dasbor {name} ke organisasi ini?",
       "removeSuccess": "Akses dicabut.",
-      "saveSuccess": "Peran diperbarui."
+      "saveSuccess": "Peran diperbarui.",
+      "hint": "Akun yang bisa membuka dashboard organisasi ini beserta perannya.",
+      "searchPlaceholder": "Cari akun",
+      "editButton": "Sunting",
+      "editTitle": "Edit akses {name}",
+      "editDescription": "Ubah peran yang dimiliki akun ini di dashboard.",
+      "addDescription": "Pilih akun dan peran yang akan dimilikinya di dashboard organisasi ini."
     },
     "members": {
       "title": "Anggota",
@@ -6625,6 +6951,15 @@
       "discordIdHint": "ID pengguna Discord (mode Developer, klik kanan pada profil, Salin ID Pengguna) atau tautan undangan server."
     },
     "credits": {
+      "editButton": "Edit",
+      "editTitle": "Edit kredit {handle}",
+      "editDescription": "Ubah peran atau gelar yang ditampilkan.",
+      "columnTarget": "Dikreditkan pada",
+      "searchPlaceholder": "Cari kredit…",
+      "filterAllTournaments": "Semua turnamen",
+      "filterAllPeople": "Semua orang",
+      "filterAllRoles": "Semua peran",
+      "noMatch": "Tidak ada kredit yang cocok dengan filter ini.",
       "title": "Kredit produksi",
       "hint": "Siapa yang melakukan cast, memproduksi, atau menyelenggarakan turnamen atau pertandingan untuk organisasi ini. Ditampilkan di halaman turnamen atau pertandingan terkait.",
       "readOnlyHint": "Anda tidak memiliki izin untuk mengelola kredit produksi organisasi ini.",
@@ -6641,7 +6976,6 @@
       "titleOverrideLabel": "Judul yang ditampilkan",
       "titleOverridePlaceholder": "mis. Analis tamu",
       "addSubmit": "Tambah ({count})",
-      "addSubmitting": "Menambahkan…",
       "addSuccess": "{created, plural, =0 {Tidak ada kredit ditambahkan.} other {# kredit ditambahkan.}}",
       "save": "Simpan",
       "saving": "Menyimpan…",
@@ -6752,30 +7086,17 @@
       "deleteError": "Tidak dapat menghapus kanal ini.",
       "unlinkError": "Tidak dapat memutuskan tautan pertandingan ini.",
       "linksTitle": "Pertandingan tertaut",
-      "linksHint": "Kaitkan kanal dengan pertandingan yang disiarkannya, ditampilkan di halaman pertandingan.",
       "channelLabel": "Kanal",
       "channelPlaceholder": "Pilih kanal…",
       "tournamentLabel": "Turnamen",
-      "tournamentPlaceholder": "Pilih…",
-      "tournamentSearchPlaceholder": "Cari turnamen…",
-      "tournamentNoResults": "Tidak ada hasil.",
-      "clear": "Hapus",
       "matchLabel": "Pertandingan",
-      "matchPlaceholder": "Tidak ada pertandingan untuk turnamen ini.",
-      "matchSearchPlaceholder": "Filter pertandingan…",
-      "matchSelectedCount": "{count, plural, =0 {Tidak ada pertandingan dipilih} other {# pertandingan dipilih}}",
-      "matchSelectAll": "Pilih semua",
-      "matchClearSelection": "Hapus",
-      "matchLoading": "Memuat…",
       "linkSubmit": "Tautkan",
       "linkManySuccess": "{linked, plural, =0 {Tidak ada pertandingan baru tertaut} other {# pertandingan tertaut}}{alreadyLinked, plural, =0 {} other { ({alreadyLinked} sudah tertaut)}}.",
       "linkEmpty": "Belum ada pertandingan tertaut.",
       "linkFilterEmpty": "Tidak ada pertandingan mendatang yang tertaut.",
       "filterUpcoming": "Mendatang",
       "filterAll": "Semua",
-      "previous": "Sebelumnya",
       "next": "Berikutnya",
-      "pageOf": "Halaman {page} dari {total}",
       "unlinkButton": "Putuskan tautan",
       "unlinkConfirm": "Putuskan tautan kanal ini dari pertandingan ini?",
       "unlinkSuccess": "Tautan pertandingan diputuskan.",
@@ -6791,15 +7112,30 @@
         "matchNotInTournament": "Pertandingan ini bukan bagian dari turnamen yang dipilih.",
         "alreadyLinked": "Kanal ini sudah tertaut ke pertandingan ini.",
         "invalidType": "Jenis tidak valid.",
-        "matchNotInTeams": "Pertandingan ini tidak melibatkan tim mana pun dari organisasi Anda."
+        "matchNotInTeams": "Pertandingan ini tidak melibatkan tim mana pun dari organisasi Anda.",
+        "matchesRequired": "Pilih minimal satu pertandingan."
       },
-      "teamScopeHint": "Organisasi Anda mengelola {teams}: Anda hanya dapat menautkan siaran Anda ke pertandingan tim ini."
+      "teamScopeHint": "Organisasi Anda mengelola {teams}: Anda hanya dapat menautkan siaran Anda ke pertandingan tim ini.",
+      "editTitle": "Edit {name}",
+      "editButton": "Sunting",
+      "statusLabel": "Status",
+      "statusActive": "Aktif",
+      "statusInactive": "Tidak aktif",
+      "channelSearchPlaceholder": "Cari channel…",
+      "linkSearchPlaceholder": "Cari pertandingan tertaut…",
+      "linkSubmitCount": "Tautkan ({count})",
+      "matchesLabel": "Pertandingan",
+      "dateLabel": "Tanggal"
     },
     "vods": {
       "title": "VOD",
       "subtitle": "Tayangan ulang video yang tertaut ke pertandingan organisasi ini, ditampilkan di halaman pertandingan.",
       "readOnlyHint": "Anda tidak memiliki izin untuk mengelola VOD organisasi ini.",
       "empty": "Tidak ada VOD.",
+      "editTitle": "Edit VOD",
+      "editButton": "Sunting",
+      "searchPlaceholder": "Cari VOD…",
+      "dateLabel": "Tanggal",
       "addTitle": "Tambah VOD",
       "tournamentLabel": "Turnamen",
       "tournamentPlaceholder": "Pilih…",
@@ -6858,7 +7194,6 @@
       "title": "Kunci API",
       "subtitle": "Kunci API yang diterbitkan untuk organisasi ini.",
       "readOnlyHint": "Anda tidak memiliki izin untuk mengelola kunci API organisasi ini.",
-      "heading": "Kunci API",
       "columnClientName": "Klien",
       "columnKey": "Kunci",
       "columnRateLimit": "Batas laju",
@@ -6868,6 +7203,7 @@
       "statusActive": "Aktif",
       "statusInactive": "Tidak aktif",
       "empty": "Tidak ada kunci API.",
+      "searchPlaceholder": "Cari kunci",
       "overviewActiveKeys": "Kunci aktif",
       "overviewRequests": "Permintaan bulan ini",
       "overviewAvgResponse": "Rerata waktu respons",
@@ -6949,7 +7285,6 @@
       "roleDeleted": "Peran dihapus.",
       "memberRoleLinksTitle": "Pemberian otomatis berdasarkan peran anggota",
       "memberRoleLinksHint": "Opsional: ketika seseorang dengan akun tertaut mendapat salah satu peran roster ini, otomatis berikan peran dasbor yang sesuai. Tidak memengaruhi siapa pun yang sudah memiliki akses dasbor di sini.",
-      "memberRoleLinkNone": "(Tidak tertaut)",
       "memberRoleLinkSaved": "Tautan diperbarui.",
       "error": {
         "required": "Kolom ini wajib diisi.",
@@ -6958,7 +7293,11 @@
         "roleNameTaken": "Sebuah peran sudah memiliki nama ini di organisasi ini.",
         "notFound": "Peran tidak ditemukan.",
         "roleInUse": "Peran ini masih ditetapkan ke setidaknya satu akun, hapus dulu dari sana."
-      }
+      },
+      "permissionsTitle": "Izin",
+      "memberRoleLinksEmpty": "Belum ada peran roster yang ditautkan.",
+      "memberRoleLinkRemove": "Lepas peran roster ini",
+      "memberRoleLinkAdd": "Tambahkan peran roster"
     },
     "news": {
       "title": "Berita",
@@ -7111,7 +7450,18 @@
           "linkCancel": "Batal",
           "image": "Sisipkan gambar",
           "imageDisabled": "Simpan draf terlebih dahulu untuk menyisipkan gambar",
-          "code": "Blok kode"
+          "code": "Blok kode",
+          "toolbar": "Pemformatan",
+          "rule": "Pemisah",
+          "unlink": "Hapus tautan",
+          "undo": "Urungkan",
+          "redo": "Ulangi",
+          "textStyle": "Gaya teks",
+          "paragraph": "Teks normal",
+          "h1": "Judul 1",
+          "h4": "Judul 4",
+          "textSize": "Ukuran teks",
+          "defaultSize": "Bawaan"
         },
         "error": {
           "required": "Kolom ini wajib diisi.",
@@ -7175,12 +7525,10 @@
       "title": "Log organisasi",
       "subtitle": "Setiap perubahan yang dibuat atas nama organisasi ini.",
       "searchPlaceholder": "Deskripsi...",
-      "searchSubmit": "Cari",
       "subjectLabel": "Subjek",
       "subjectAny": "Subjek apa pun",
       "eventLabel": "Peristiwa",
       "eventAny": "Peristiwa apa pun",
-      "loading": "Memuat",
       "event": {
         "created": "Dibuat",
         "updated": "Diperbarui",
@@ -7208,15 +7556,7 @@
       "columnCreatedAt": "Tanggal",
       "empty": "Tidak ada aktivitas tercatat.",
       "systemCauser": "Sistem",
-      "total": "{count, plural, other {# entri}}",
-      "previous": "Halaman sebelumnya",
       "next": "Halaman berikutnya"
-    },
-    "veto": {
-      "title": "Veto peta",
-      "subtitle": "Atur veto langsung untuk turnamen yang diselenggarakan organisasi Anda.",
-      "readOnlyHint": "Anda tidak memiliki izin untuk mengelola veto peta.",
-      "noTournaments": "Tidak ada turnamen organisasi Anda yang mengaktifkan veto peta. Admin GC Stats mengaktifkannya untuk Anda."
     },
     "webhooks": {
       "title": "Webhook",
@@ -7810,6 +8150,250 @@
           "sendFailed": "Tes tidak dapat dikirim, periksa apakah bot boleh menulis di channel ini."
         }
       }
+    },
+    "targetPicker": {
+      "breadcrumb": "Turnamen dan pertandingan",
+      "levelTournaments": "Turnamen",
+      "level": {
+        "tournament": "Turnamen",
+        "match": "Match"
+      },
+      "tournamentSearchPlaceholder": "Cari turnamen…",
+      "matchSearchPlaceholder": "Cari pertandingan…",
+      "tournamentEmpty": "Turnamen tidak ditemukan.",
+      "matchEmpty": "Tidak ada pertandingan di turnamen ini.",
+      "loading": "Memuat…",
+      "selectAll": "Pilih semua",
+      "deselectAll": "Batalkan semua pilihan",
+      "clearSelection": "Hapus semua",
+      "selectedInside": "{count} di dalam",
+      "openLevel": "Buka {name}",
+      "openMatches": "Pertandingan",
+      "goBack": "Kembali",
+      "summaryTitle": "Pilihan ({count})",
+      "summaryEmpty": "Belum ada yang dipilih.",
+      "removeTarget": "Hapus {name}"
+    },
+    "dataExplorer": {
+      "title": "Data Explorer",
+      "subtitle": "Siapa yang boleh bertanya atas nama organisasi Anda, dan berapa banyak.",
+      "quotaUsed": "Pertanyaan termasuk yang terpakai bulan ini",
+      "keyUsed": "Pertanyaan dengan kunci Anda bulan ini",
+      "linkedKeys": "Kunci tertaut",
+      "keysTitle": "Kunci organisasi",
+      "keysHint": "Anggota yang diizinkan dapat memilihnya untuk pertanyaan mereka. Setiap kunci disimpan terenkripsi dan tidak pernah ditampilkan lagi.",
+      "usageTitle": "Pemakaian bulan ini",
+      "usageEmpty": "Belum ada pertanyaan bulan ini.",
+      "usageRow": "{platform} termasuk, {orgKey} dengan kunci Anda",
+      "rulesTitle": "Akses dan kuota",
+      "rulesHint": "Aturan bawaan berlaku untuk semua anggota. Aturan peran mereka menggantikannya, dan aturan untuk anggota menggantikan keduanya. Jika ada beberapa peran, yang paling longgar berlaku. Pemilik selalu punya akses.",
+      "rulesEmpty": "Belum ada aturan, hanya pemilik yang punya akses.",
+      "addTitle": "Tambah aturan",
+      "editTitle": "Ubah aturan {name}",
+      "save": "Simpan",
+      "saved": "Aturan disimpan.",
+      "cancel": "Batal",
+      "edit": "Ubah",
+      "remove": "Hapus",
+      "removed": "Aturan dihapus.",
+      "removeTitle": "Hapus aturan ini?",
+      "removeText": "{name} akan kehilangan izin dari aturan ini.",
+      "columnTarget": "Siapa",
+      "targetType": "Berlaku untuk",
+      "targetDefault": "Bawaan (semua anggota)",
+      "targetRole": "Peran",
+      "targetUser": "Anggota",
+      "userPlaceholder": "Pilih anggota",
+      "userSearch": "Cari anggota",
+      "userNoResults": "Anggota tidak ditemukan",
+      "limits": "Batas",
+      "limitsHint": "Semua batas harus dipatuhi. Tanpa batas, hanya kuota organisasi yang berlaku. Persentase adalah bagian dari pertanyaan bulanan termasuk.",
+      "unlimited": "Tanpa batas",
+      "value": "Nilai",
+      "unit": "Satuan",
+      "period": "Periode",
+      "addLimit": "Tambah batas",
+      "removeLimit": "Hapus batas ini",
+      "units": {
+        "requests": "Pertanyaan",
+        "percent": "% dari kuota"
+      },
+      "periods": {
+        "day": "Per hari",
+        "week": "Per minggu",
+        "month": "Per bulan",
+        "year": "Per tahun"
+      },
+      "summary": {
+        "requests": "{value} pertanyaan, {period}",
+        "percent": "{value}% dari kuota, {period}"
+      },
+      "errors": {
+        "required": "Pilih peran atau anggota.",
+        "notMember": "Akun ini tidak punya akses ke organisasi.",
+        "role": "Peran ini tidak ada di organisasi.",
+        "duplicate": "Aturan untuk pilihan ini sudah ada.",
+        "notFound": "Aturan ini sudah tidak ada.",
+        "notEnabled": "Data Explorer belum dibuka untuk organisasi Anda.",
+        "failed": "Aturan tidak dapat disimpan."
+      },
+      "limitErrors": {
+        "invalid": "Batas ini tidak valid.",
+        "value": "Masukkan bilangan bulat minimal 1.",
+        "percent": "Persentase tidak boleh lebih dari 100.",
+        "percentPeriod": "Persentase hanya berlaku per bulan.",
+        "duplicate": "Batas ini sudah diatur untuk periode ini.",
+        "tooMany": "Terlalu banyak batas."
+      },
+      "blocks": {
+        "label": "Larang anggota memakai kunci ini",
+        "forbid": "Larang",
+        "empty": "Semua anggota yang diizinkan dapat memakainya.",
+        "allow": "Izinkan {name} lagi",
+        "forbidden": "Anggota dilarang memakai kunci ini.",
+        "allowed": "Anggota diizinkan lagi.",
+        "errors": {
+          "required": "Pilih anggota.",
+          "notMember": "Akun ini tidak memiliki akses ke organisasi.",
+          "duplicate": "Anggota ini sudah dilarang memakai kunci ini.",
+          "notFound": "Kunci atau larangan ini sudah tidak ada.",
+          "notEnabled": "Data Explorer tidak dibuka untuk organisasi Anda.",
+          "failed": "Perubahan tidak dapat disimpan."
+        }
+      }
+    },
+    "twitch": {
+      "title": "Bot Twitch",
+      "subtitle": "Atur perintah bot GC Stats di chat Anda.",
+      "save": "Simpan",
+      "saved": "Tersimpan.",
+      "cancel": "Batal",
+      "edit": "Sunting",
+      "delete": "Hapus",
+      "add": {
+        "title": "Tambahkan bot ke saluran Anda",
+        "body": "Twitch akan meminta Anda mengizinkan bot GC Stats membaca dan menulis di chat Anda.",
+        "button": "Tambahkan dengan Twitch"
+      },
+      "outcome": {
+        "added": "Bot telah bergabung ke chat Anda.",
+        "botAuthorized": "Akun bot sudah diotorisasi.",
+        "denied": "Otorisasi ditolak, bot tidak ditambahkan.",
+        "failed": "Koneksi dengan Twitch gagal. Coba lagi.",
+        "wrongAccount": "Masuk ke Twitch dengan akun yang diminta, lalu coba lagi.",
+        "subscribeFailed": "Saluran Anda tersimpan tetapi bot tidak dapat bergabung ke chat. Hubungkan kembali sebentar lagi.",
+        "unavailable": "Bot Twitch belum tersedia."
+      },
+      "status": {
+        "active": "Aktif",
+        "paused": "Dijeda",
+        "notListening": "Tidak terhubung ke chat",
+        "revoked": "Akses dicabut di Twitch",
+        "modHint": "Tips: jadikan bot sebagai moderator saluran Anda agar tidak diperlambat oleh batasan chat.",
+        "reconnect": "Hubungkan kembali",
+        "remove": "Hapus bot",
+        "removeTitle": "Hapus bot?",
+        "removeDescription": "Bot akan keluar dari chat Anda. Pengaturan dan perintah kustom Anda dihapus.",
+        "removed": "Bot telah dihapus.",
+        "pending": "Menunggu konfirmasi Twitch"
+      },
+      "settings": {
+        "title": "Pengaturan",
+        "enabled": "Bot menjawab di chat",
+        "game": "Gim",
+        "team": "Tim",
+        "teamHint": "Kosongkan untuk memakai tim pemilik channel Twitch kamu, atau tim pemain yang tertaut dengan akun kamu.",
+        "teamPlaceholder": "Deteksi otomatis",
+        "teamSearch": "Cari tim",
+        "teamNoResults": "Tim tidak ditemukan.",
+        "prefix": "Awalan",
+        "prefixHint": "Maksimal 3 karakter sebelum nama perintah, tanpa spasi. Tidak boleh diawali / atau titik.",
+        "cooldown": "Jeda (detik)",
+        "cooldownHint": "Waktu minimum antara dua jawaban untuk perintah yang sama, dari 0 hingga 300.",
+        "language": "Bahasa bot",
+        "timezone": "Zona waktu",
+        "teamClear": "Hapus tim",
+        "detected": "Tim terdeteksi: {team}",
+        "notDetected": "Tidak ada tim yang ditemukan dari akun kamu. Pilih satu dari daftar.",
+        "teamUnavailable": "Tim tidak tersedia"
+      },
+      "command": {
+        "title": "Perintah",
+        "dialogDescription": "Biarkan teks kosong untuk memakai teks bawaan.",
+        "team": {
+          "title": "Roster tim"
+        },
+        "match": {
+          "title": "Pertandingan langsung dan mendatang"
+        },
+        "results": {
+          "title": "Hasil terbaru"
+        },
+        "enabled": "Perintah aktif",
+        "disabled": "Nonaktif",
+        "name": "Nama perintah",
+        "count": "Jumlah pertandingan",
+        "includeStaff": "Sertakan staf",
+        "preview": "Pratinjau",
+        "text": {
+          "message": "Pesan",
+          "item": "Setiap entri",
+          "liveItem": "Pertandingan langsung",
+          "empty": "Saat tidak ada yang bisa ditampilkan"
+        }
+      },
+      "custom": {
+        "title": "Perintah kustom",
+        "add": "Tambah perintah",
+        "addTitle": "Perintah baru",
+        "editTitle": "Sunting perintah",
+        "response": "Jawaban",
+        "empty": "Belum ada perintah kustom.",
+        "deleteTitle": "Hapus perintah ini?",
+        "deleteDescription": "Bot akan berhenti menjawabnya.",
+        "deleted": "Perintah dihapus."
+      },
+      "error": {
+        "validation": "Periksa kolom yang ditandai.",
+        "notFound": "Item ini sudah tidak ada. Muat ulang halaman.",
+        "rateLimited": "Terlalu banyak permintaan. Tunggu sebentar.",
+        "limit": "Satu saluran dibatasi {max} perintah kustom.",
+        "unavailable": "Bot tidak dapat dihapus dari Twitch. Coba lagi sebentar lagi.",
+        "network": "Permintaan gagal. Coba lagi."
+      },
+      "fieldError": {
+        "required": "Kolom ini wajib diisi.",
+        "tooLong": "Teks ini terlalu panjang.",
+        "invalid": "Nilai tidak valid.",
+        "taken": "Perintah lain sudah memakai nama ini.",
+        "range": "Nilai di luar rentang.",
+        "unknownVariable": "Variabel tidak dikenal: {variable}"
+      },
+      "variables": {
+        "insert": "Sisipkan variabel",
+        "hint": "Klik variabel untuk menyisipkannya ke dalam teks, di posisi kursor.",
+        "general": "Umum",
+        "nextmatch": "Pertandingan berikutnya",
+        "lastmatch": "Pertandingan terakhir",
+        "name": {
+          "user": "Penonton",
+          "channel": "Saluran",
+          "team": "Tim",
+          "list": "Daftar entri",
+          "player": "Pemain",
+          "role": "Peran",
+          "opponent": "Lawan",
+          "opponenttag": "Tag lawan",
+          "date": "Tanggal",
+          "event": "Acara",
+          "stage": "Babak",
+          "format": "Format",
+          "score": "Skor",
+          "result": "Hasil",
+          "shortresult": "Hasil singkat"
+        },
+        "tooLong": "Teks terlalu panjang untuk menyisipkan variabel ini."
+      }
     }
   },
   "globalSearch": {
@@ -7855,13 +8439,32 @@
     "filterAllCategories": "Semua kategori",
     "filterAllYears": "Semua tahun",
     "sortLabel": "Urutkan berdasarkan",
-    "sortDate": "Tanggal",
     "sortName": "Nama",
     "live": "Langsung",
     "noResults": "Tidak ada turnamen yang cocok dengan filter ini.",
     "previous": "Sebelumnya",
     "next": "Berikutnya",
-    "pageOf": "Halaman {page} dari {total}"
+    "pageOf": "Halaman {page} dari {total}",
+    "filterStatusLabel": "Status",
+    "filterAllStatuses": "Semua status",
+    "statusLive": "Langsung",
+    "statusUpcoming": "Akan datang",
+    "statusFinished": "Selesai",
+    "filterCategorySearch": "Cari kategori",
+    "filterCategoryNoResult": "Kategori tidak ditemukan",
+    "sortOption": {
+      "newest": "Terbaru dulu",
+      "oldest": "Terlama dulu",
+      "nameAsc": "Nama A sampai Z",
+      "nameDesc": "Nama Z sampai A"
+    },
+    "resetFilters": "Atur ulang filter",
+    "removeFilter": "Hapus filter {name}",
+    "sectionLive": "Sedang berlangsung",
+    "sectionUpcoming": "Akan datang",
+    "sectionFinished": "Selesai",
+    "seeAllUpcoming": "Lihat semua yang akan datang",
+    "teamsCount": "{count, plural, other {# tim}}"
   },
   "newsPage": {
     "title": "Berita",
@@ -7901,13 +8504,21 @@
     "filterDateFrom": "Tanggal mulai",
     "filterDateTo": "Tanggal selesai",
     "sortLabel": "Urutkan berdasarkan",
-    "sortDate": "Tanggal",
-    "sortTournament": "Turnamen",
     "noResults": "Tidak ada pertandingan yang cocok dengan filter ini.",
     "fallbackNotice": "Tidak ada pertandingan yang cocok dengan filter ini, menampilkan pertandingan terbaru sebagai gantinya.",
     "previous": "Sebelumnya",
     "next": "Berikutnya",
-    "pageOf": "Halaman {page} dari {total}"
+    "pageOf": "Halaman {page} dari {total}",
+    "filterCategorySearch": "Cari kategori",
+    "filterCategoryNoResult": "Kategori tidak ditemukan",
+    "resetFilters": "Atur ulang filter",
+    "removeFilter": "Hapus filter {name}",
+    "sortOption": {
+      "newest": "Terbaru dulu",
+      "oldest": "Terlama dulu",
+      "tournamentAsc": "Turnamen A sampai Z",
+      "tournamentDesc": "Turnamen Z sampai A"
+    }
   },
   "helpAddTournament": {
     "title": "Tambah Turnamen",
@@ -7980,7 +8591,8 @@
         "2": "They/them"
       },
       "reason": "Mengapa Anda mengusulkan perubahan ini?",
-      "liquipediaSourced": "Diambil dari Liquipedia"
+      "liquipediaSourced": "Diambil dari Liquipedia",
+      "birthDate": "Tanggal lahir"
     },
     "addTag": "Tambah",
     "countryPlaceholder": "Cari negara…",
@@ -8144,12 +8756,30 @@
       "userLinkOtherPerson": "Akun Anda sudah tertaut ke pemain lain. Jika kedua profil adalah orang yang sama, minta staf untuk menggabungkannya.",
       "sourceTooLong": "Tautan ini terlalu panjang (maksimal 500 karakter).",
       "invalidSource": "Opsi ini tidak tersedia di sini.",
-      "leftSourceRequiresLeft": "Sumber kepergian mengharuskan anggota ditandai sudah keluar."
+      "leftSourceRequiresLeft": "Sumber kepergian mengharuskan anggota ditandai sudah keluar.",
+      "birthDateFuture": "Tanggal lahir tidak boleh di masa depan.",
+      "birthDateTooOld": "Tanggal lahir tidak boleh sebelum tahun 1900.",
+      "invalidDate": "Tanggal tidak valid."
     },
     "discordIdHint": "ID pengguna Discord (mode Developer, klik kanan pada profil, Salin ID Pengguna) atau tautan undangan server.",
     "useLinkedDiscord": "Gunakan akun Discord saya yang tertaut"
   },
   "tournamentPage": {
+    "rosterGroup": {
+      "players": "Pemain",
+      "coaching": "Tim pelatih",
+      "management": "Manajemen"
+    },
+    "rosterRole": {
+      "player-igl": "IGL",
+      "sub": "Pengganti",
+      "stand_in": "Stand in",
+      "coach": "Pelatih",
+      "assistant coach": "Asisten pelatih",
+      "performance coach": "Pelatih performa",
+      "analyst": "Analis",
+      "manager": "Manajer"
+    },
     "tabOverview": "Ikhtisar",
     "statusLive": "Langsung",
     "noStages": "Turnamen ini belum memiliki tahap yang disiapkan.",
@@ -8602,7 +9232,13 @@
     "copyError": "Gambar tidak dapat disalin. Unduh saja.",
     "exporting": "Membuat",
     "exportError": "Gambar tidak dapat dibuat. Coba lagi.",
-    "descriptionGames": "Gambar PNG selebar {width} px, siap dibagikan. Pilih semua game atau satu game saja."
+    "descriptionGames": "Gambar PNG selebar {width} px, siap dibagikan. Pilih semua game atau satu game saja.",
+    "design": "Desain",
+    "designClassic": "Klasik",
+    "designBigPicture": "Big picture",
+    "win": "Menang",
+    "loss": "Kalah",
+    "firstKills": "First kill"
   },
   "share": {
     "button": "Bagikan",
@@ -8616,6 +9252,7 @@
     "calendarCopied": "Tautan tersalin"
   },
   "calendar": {
+    "allGames": "Semua game",
     "monthView": "Bulan",
     "weekView": "Minggu",
     "previousMonth": "Bulan sebelumnya",
@@ -8662,69 +9299,6 @@
     "points": "Lolos melalui poin {label}",
     "pointsUnknown": "Lolos melalui poin",
     "iconLabel": "Sumber kualifikasi"
-  },
-  "veto": {
-    "title": "Veto peta",
-    "invalidLinkTitle": "Tautan veto tidak valid",
-    "invalidLinkHint": "Tautan ini tidak valid atau veto tidak diaktifkan untuk turnamen ini. Minta tautan baru kepada penyelenggara.",
-    "noMatch": "Belum ada pertandingan untuk diveto. Halaman ini diperbarui sendiri saat pertandingan Anda berikutnya siap.",
-    "you": "Anda",
-    "opponent": "Lawan",
-    "ready": "Siap",
-    "bestOf": "BO{count}",
-    "poolError": "Kumpulan peta pertandingan ini belum lengkap. Minta penyelenggara untuk mengaturnya.",
-    "waitingTitle": "Siap untuk veto?",
-    "waitingHint": "Veto dimulai saat kedua tim siap.",
-    "readyButton": "Kami siap",
-    "cancelReady": "Belum siap",
-    "chooseFirstTitle": "Siapa yang memulai veto?",
-    "chooseFirstHint": "Anda memilih tim mana yang melakukan ban lebih dulu.",
-    "weStart": "Kami mulai",
-    "opponentStarts": "{team} mulai",
-    "waitingChoice": "{team} sedang memilih siapa yang memulai veto.",
-    "yourTurn": {
-      "ban": "Giliran Anda: ban sebuah peta",
-      "pick": "Giliran Anda: pick sebuah peta",
-      "side": "Giliran Anda: pilih sisi Anda"
-    },
-    "stepWaiting": {
-      "ban": "Mereka sedang memilih peta untuk diban.",
-      "pick": "Mereka sedang memilih peta untuk dipick.",
-      "side": "Mereka sedang memilih sisi."
-    },
-    "theirTurn": "{team} sedang bermain",
-    "attack": "Menyerang",
-    "defense": "Bertahan",
-    "toBeDecided": "Akan ditentukan",
-    "stepLabel": {
-      "ban": "Ban",
-      "pick": "Pick",
-      "side": "Sisi",
-      "decider": "Decider"
-    },
-    "vetoDone": "Veto selesai. Semoga sukses di game Anda!",
-    "gameFinishedHint": "Setelah game Anda selesai, tekan tombol ini untuk memberi tahu staf GC Stats. Ini tidak memberi tahu penyelenggara turnamen.",
-    "gameFinishedButton": "Game sudah selesai",
-    "staffNotified": "Staf GC Stats telah diberi tahu (bukan penyelenggara turnamen).",
-    "previousMatch": "Pertandingan sebelumnya",
-    "nextMatch": "Pertandingan berikutnya",
-    "error": {
-      "unknown": "Terjadi kesalahan, coba lagi.",
-      "network": "Masalah koneksi, coba lagi.",
-      "notFound": "Pertandingan ini tidak tersedia.",
-      "notAllowed": "Anda bukan bagian dari pertandingan ini.",
-      "wrongPhase": "Aksi ini tidak tersedia saat ini.",
-      "notYourTurn": "Bukan giliran Anda.",
-      "wrongStep": "Ini bukan aksi yang diharapkan.",
-      "mapUnavailable": "Peta ini tidak tersedia.",
-      "invalidSide": "Sisi tidak valid.",
-      "noStep": "Veto sudah selesai.",
-      "poolInvalid": "Kumpulan peta pertandingan ini belum lengkap.",
-      "alreadyNotified": "Staf sudah diberi tahu.",
-      "matchCompleted": "Pertandingan ini sudah selesai.",
-      "rateLimited": "Terlalu banyak permintaan, perlahan.",
-      "invalidRequest": "Permintaan tidak valid."
-    }
   },
   "liquipediaHub": {
     "title": "Liquipedia",
@@ -8826,6 +9400,30 @@
       "map_players": {
         "name": "Scoreboard",
         "description": "Setiap baris pemain dari setiap map yang selesai: agent, kill, death, assist, ACS, ADR, KAST, first kill, clutch, dan multikill."
+      },
+      "games": {
+        "name": "Gim",
+        "description": "Semua gim dari setiap seri: sisi, kill, objektif, gold, durasi dan pemenang."
+      },
+      "game_players": {
+        "name": "Papan skor",
+        "description": "Setiap baris pemain dari setiap gim selesai: champion, peran, kill, mati, assist, CS, gold, damage dan visi."
+      },
+      "roster_entries": {
+        "name": "Roster",
+        "description": "Semua entri roster: pemain, tim, peran, tanggal mulai dan selesai."
+      },
+      "organizations": {
+        "name": "Organisasi",
+        "description": "Semua organisasi beserta kegiatan, negara, turnamen yang diadakan, bio dan media sosial."
+      },
+      "point_types": {
+        "name": "Jenis poin",
+        "description": "Semua jenis poin peringkat beserta periode dan jumlah turnamen."
+      },
+      "points": {
+        "name": "Poin",
+        "description": "Setiap baris peringkat poin: penempatan, kemenangan match dan penyesuaian manual tiap tim."
       }
     },
     "usage": {
@@ -8885,7 +9483,13 @@
       "players": "Nickname, nama, tim...",
       "matches": "Turnamen, fase, tim...",
       "maps": "Turnamen, map, tim...",
-      "map_players": "Pemain, tim, agent, map..."
+      "map_players": "Pemain, tim, agent, map...",
+      "games": "Turnamen, tim...",
+      "game_players": "Pemain, tim, champion...",
+      "roster_entries": "Pemain, tim, peran...",
+      "organizations": "Nama, kegiatan...",
+      "point_types": "Nama...",
+      "points": "Jenis poin, tim, turnamen..."
     },
     "clearSearch": "Hapus pencarian",
     "filters": {
@@ -9000,7 +9604,46 @@
       "multikills_2k": "2K",
       "multikills_3k": "3K",
       "multikills_4k": "4K",
-      "multikills_5k": "5K"
+      "multikills_5k": "5K",
+      "game_order": "Gim ke",
+      "duration_seconds": "Durasi (dtk)",
+      "blue_team_id": "ID tim biru",
+      "blue_team_name": "Tim biru",
+      "blue_kills": "Kill biru",
+      "blue_towers": "Menara biru",
+      "blue_dragons": "Naga biru",
+      "blue_barons": "Baron biru",
+      "blue_gold": "Gold biru",
+      "red_team_id": "ID tim merah",
+      "red_team_name": "Tim merah",
+      "red_kills": "Kill merah",
+      "red_towers": "Menara merah",
+      "red_dragons": "Naga merah",
+      "red_barons": "Baron merah",
+      "red_gold": "Gold merah",
+      "game_id": "ID gim",
+      "champion": "Champion",
+      "role": "Peran",
+      "cs": "CS",
+      "gold": "Gold",
+      "damage": "Damage",
+      "vision": "Visi",
+      "gold_diff_15": "Selisih gold menit 15",
+      "xp_diff_15": "Selisih XP menit 15",
+      "cs_diff_15": "Selisih CS menit 15",
+      "lanes": "Lane",
+      "has_left": "Keluar",
+      "inactive_since": "Tidak aktif sejak",
+      "tags": "Kegiatan",
+      "tournaments_count": "Turnamen",
+      "point_type_id": "ID jenis poin",
+      "point_type_name": "Jenis poin",
+      "kind": "Macam",
+      "placement": "Penempatan",
+      "wins": "Kemenangan",
+      "reason": "Alasan",
+      "awarded_at": "Diberikan pada",
+      "points": "Poin"
     }
   },
   "leaguepediaSource": {
@@ -9038,5 +9681,603 @@
     "title": "Sumber daya",
     "subtitle": "Tautan berguna untuk skena Game Changers {game}: server Discord, buku aturan, dan lainnya.",
     "empty": "Belum ada sumber daya."
+  },
+  "placement": {
+    "first": "Juara pertama",
+    "second": "Juara kedua",
+    "third": "Juara ketiga",
+    "single": "Peringkat {rank}",
+    "range": "Peringkat {from}-{to}"
+  },
+  "dataExplorer": {
+    "title": "Data Explorer",
+    "builderTitle": "Pembuat kueri",
+    "builderSubtitle": "Buat tabel dan grafikmu sendiri dari data pertandingan Game Changers.",
+    "access": {
+      "login": "Masuk",
+      "signedOut": {
+        "title": "Masuk untuk melanjutkan",
+        "text": "Bagian Data Explorer ini memerlukan akun."
+      },
+      "notEnabled": {
+        "title": "Khusus undangan",
+        "text": "Data Explorer terbuka untuk akun dan organisasi yang diundang serta mitra API."
+      },
+      "sanctioned": {
+        "title": "Akses ditangguhkan",
+        "text": "Sanksi aktif pada akunmu mencegahmu menjalankan kueri."
+      },
+      "closed": {
+        "title": "Ditutup",
+        "text": "Data Explorer ditutup untuk saat ini."
+      }
+    },
+    "views": {
+      "player_stats": "Statistik pemain",
+      "map_results": "Hasil peta",
+      "match_results": "Hasil pertandingan",
+      "team_rounds": "Ronde tim",
+      "player_rounds": "Ronde pemain",
+      "kills": "Kill",
+      "damage": "Damage",
+      "vetos": "Veto map",
+      "rosters": "Roster",
+      "points": "Poin peringkat"
+    },
+    "form": {
+      "view": "Data",
+      "measures": "Metrik",
+      "dimensions": "Kelompokkan berdasarkan",
+      "granularity": "Presisi tanggal",
+      "filters": "Filter",
+      "scopeHelp": "Filter berdasarkan pemain, tim, atau turnamen (sama dengan), atau rentang tanggal paling lama satu tahun.",
+      "addFilter": "Tambah filter",
+      "removeFilter": "Hapus filter ini",
+      "value": "Nilai",
+      "chooseValue": "Pilih nilai",
+      "from": "Dari",
+      "to": "Sampai",
+      "sortBy": "Urutkan berdasarkan",
+      "sortDefault": "Metrik pertama",
+      "descending": "Menurun",
+      "ascending": "Menaik",
+      "limit": "Batas baris",
+      "run": "Jalankan kueri",
+      "running": "Menjalankan...",
+      "searchField": "Cari kolom",
+      "addSort": "Tambah urutan",
+      "removeSort": "Hapus urutan ini"
+    },
+    "pickers": {
+      "player": "Pilih pemain",
+      "team": "Pilih tim",
+      "tournament": "Pilih turnamen",
+      "search": "Cari...",
+      "noResults": "Tidak ada hasil"
+    },
+    "operators": {
+      "equals": "sama dengan",
+      "notEquals": "tidak sama dengan",
+      "contains": "mengandung",
+      "notContains": "tidak mengandung",
+      "gt": "lebih dari",
+      "gte": "minimal",
+      "lt": "kurang dari",
+      "lte": "maksimal",
+      "set": "memiliki nilai",
+      "notSet": "kosong",
+      "inDateRange": "di antara"
+    },
+    "granularity": {
+      "day": "Hari",
+      "week": "Minggu",
+      "month": "Bulan",
+      "year": "Tahun"
+    },
+    "boolean": {
+      "true": "Ya",
+      "false": "Tidak"
+    },
+    "results": {
+      "loading": "Menjalankan kuerimu...",
+      "empty": "Tidak ada data yang cocok dengan kueri ini.",
+      "rowCount": "{count, plural, other {# baris}}",
+      "truncated": "{count} baris pertama. Naikkan batas baris atau tambahkan filter untuk melihat sisanya.",
+      "chartTitle": "{measure} ({count} baris pertama)"
+    },
+    "errors": {
+      "keyExhausted": "Kunci Anda kehabisan kredit atau telah mencapai batas anggarannya. Isi ulang di penyedia atau pilih kunci lain.",
+      "orgKeyExhausted": "Kunci organisasi kehabisan kredit atau telah mencapai batas anggarannya. Beri tahu pemilik atau pilih kunci lain.",
+      "platformBudget": "Pertanyaan bawaan tidak tersedia: anggaran bulanan GC Stats telah tercapai. Pilih salah satu kunci Anda.",
+      "signedOut": "Sesimu telah berakhir. Masuk lagi.",
+      "notEnabled": "Data Explorer tidak dibuka untuk akunmu.",
+      "sanctioned": "Sanksi aktif pada akunmu mencegahmu menjalankan kueri.",
+      "rateLimited": "Terlalu banyak kueri. Tunggu beberapa menit sebelum mencoba lagi.",
+      "unavailable": "Data Explorer sementara tidak tersedia.",
+      "failed": "Kueri ini tidak dapat dijalankan.",
+      "reference": "Referensi: {id}",
+      "fields": {
+        "required": "Pilih setidaknya satu metrik atau satu pengelompokan.",
+        "invalid": "Nilai ini tidak valid.",
+        "unknownMember": "Kolom ini tidak tersedia untuk data ini.",
+        "tooMany": "Terlalu banyak nilai yang dipilih.",
+        "operator": "Kondisi ini tidak berlaku untuk kolom ini.",
+        "valueRequired": "Masukkan nilai.",
+        "valueTooLong": "Nilai ini terlalu panjang.",
+        "number": "Masukkan angka.",
+        "date": "Masukkan tanggal yang valid.",
+        "dateOrder": "Tanggal mulai harus sebelum tanggal akhir.",
+        "limit": "Masukkan bilangan bulat antara 1 dan {max}.",
+        "scope": "Persempit kueri: filter berdasarkan pemain, tim, atau turnamen (sama dengan), atau rentang tanggal paling lama satu tahun.",
+        "duplicate": "Setiap kolom hanya bisa diurutkan sekali."
+      },
+      "quota": "Anda tidak memiliki pertanyaan yang disertakan lagi bulan ini. Pilih salah satu kunci Anda atau tautkan kunci.",
+      "busy": "Layanan AI sedang sibuk. Coba lagi dalam satu menit.",
+      "keyRejected": "Penyedia menolak kuncimu.",
+      "model": "Pertanyaan tidak dapat diproses. Coba lagi.",
+      "unanswerable": "Pertanyaan ini tidak dapat dijawab dengan data yang tersedia. Coba ubah susunan katanya atau gunakan pembuat kueri.",
+      "unknownName": "Tidak ada yang cocok dengan “{name}”. Periksa ejaannya.",
+      "question": {
+        "required": "Masukkan pertanyaan.",
+        "tooLong": "Gunakan maksimal {max} karakter."
+      },
+      "orgKeyRejected": "Penyedia organisasi menolak kuncinya. Minta pemilik untuk memeriksanya.",
+      "orgQuota": "Organisasi ini tidak memiliki pertanyaan tersisa untuk Anda dengan cara ini. Pilih kunci atau akun lain.",
+      "payer": "Anda tidak bisa lagi menggunakan akun ini. Muat ulang halaman.",
+      "keyUnavailable": "Anda tidak bisa lagi memakai kunci ini. Pilih yang lain.",
+      "closed": "Data Explorer ditutup untuk saat ini.",
+      "concurrent": "Kamu sudah menjalankan satu kueri. Tunggu hingga selesai.",
+      "durationLimited": "Kuerimu sudah memakai seluruh waktu eksekusi untuk jam ini. Coba lagi nanti atau persempit kuerimu.",
+      "overloaded": "Terlalu banyak kueri menunggu saat situs sedang sibuk. Coba lagi dalam satu menit."
+    },
+    "members": {
+      "tournament_id": "Turnamen",
+      "team_id": "Tim",
+      "player_id": "Pemain",
+      "opponent_id": "Lawan",
+      "tournament_name": "Nama turnamen",
+      "tournament_region": "Wilayah",
+      "tournament_category": "Kategori",
+      "stage_name": "Babak",
+      "played_at": "Tanggal",
+      "patch": "Patch",
+      "map_name": "Peta",
+      "player_handle": "Nama pemain",
+      "player_country_code": "Negara",
+      "team_name": "Nama tim",
+      "opponent_name": "Nama lawan",
+      "agent_name": "Agen",
+      "is_forfeit": "Forfeit",
+      "best_of": "Best of",
+      "maps_played": "Peta dimainkan",
+      "maps_won": "Peta dimenangkan",
+      "map_win_rate": "Win rate peta (%)",
+      "matches_played": "Pertandingan dimainkan",
+      "matches_won": "Pertandingan dimenangkan",
+      "match_win_rate": "Win rate pertandingan (%)",
+      "rounds_played": "Ronde dimainkan",
+      "total_kills": "Total kill",
+      "avg_kills": "Kill per peta",
+      "max_kills": "Kill maksimum",
+      "total_deaths": "Total death",
+      "avg_deaths": "Death per peta",
+      "total_assists": "Total assist",
+      "avg_assists": "Assist per peta",
+      "kd_ratio": "K/D",
+      "kda_ratio": "KDA",
+      "avg_acs": "ACS",
+      "max_acs": "ACS maksimum",
+      "avg_adr": "ADR",
+      "avg_kast_percentage": "KAST (%)",
+      "avg_headshot_percentage": "Headshot (%)",
+      "rating": "Rating",
+      "total_first_kills": "Total first kill",
+      "avg_first_kills": "First kill per peta",
+      "total_first_deaths": "Total first death",
+      "avg_first_deaths": "First death per peta",
+      "total_trade_kills": "Trade kill",
+      "total_traded_deaths": "Death yang dibalas",
+      "total_clutches_won": "Clutch dimenangkan",
+      "total_clutches_played": "Clutch dimainkan",
+      "clutch_win_rate": "Win rate clutch (%)",
+      "total_multikills_2k": "Ronde 2K",
+      "total_multikills_3k": "Ronde 3K",
+      "total_multikills_4k": "Ronde 4K",
+      "total_aces": "Ace",
+      "total_maps_won": "Total peta dimenangkan",
+      "total_maps_lost": "Total peta kalah",
+      "total_rounds_won": "Ronde dimenangkan",
+      "total_rounds_lost": "Ronde kalah",
+      "attack_round_win_rate": "Win rate ronde menyerang (%)",
+      "defense_round_win_rate": "Win rate ronde bertahan (%)",
+      "rounds": "Ronde",
+      "rounds_won": "Ronde dimenangkan",
+      "round_win_rate": "Persentase menang ronde",
+      "total_damage": "Total damage",
+      "avg_damage": "Rata rata damage",
+      "total_headshots": "Headshot",
+      "total_bodyshots": "Bodyshot",
+      "total_legshots": "Legshot",
+      "headshot_rate": "Persentase headshot",
+      "map_number": "Urutan map",
+      "victim_agent": "Agen korban",
+      "damage": "Damage",
+      "headshots": "Headshot dalam ronde",
+      "bodyshots": "Bodyshot dalam ronde",
+      "legshots": "Legshot dalam ronde",
+      "round_number": "Nomor ronde",
+      "side": "Sisi",
+      "round_won": "Ronde dimenangkan",
+      "is_pistol": "Ronde pistol",
+      "buy_type": "Jenis buy",
+      "opponent_buy_type": "Jenis buy lawan",
+      "opening_kill_rate": "Persentase opening kill",
+      "trade_kill_rate": "Persentase trade kill",
+      "traded_rate": "Persentase kill dibalas",
+      "avg_time_seconds": "Rata rata waktu kill (d)",
+      "avg_distance_meters": "Rata rata jarak (m)",
+      "max_distance_meters": "Jarak terjauh (m)",
+      "killer_country_code": "Negara pembunuh",
+      "killer_agent": "Agen pembunuh",
+      "victim_country_code": "Negara korban",
+      "weapon": "Senjata",
+      "damage_type": "Jenis damage",
+      "is_secondary_fire": "Tembakan sekunder",
+      "assist_count": "Assist pada kill",
+      "time_seconds": "Waktu dalam ronde (d)",
+      "kill_order": "Urutan kill dalam ronde",
+      "killer_kill_number": "Kill ke berapa dari pembunuh",
+      "is_opening": "Opening kill",
+      "is_trade": "Trade kill",
+      "is_traded": "Dibalas",
+      "is_after_plant": "Setelah plant",
+      "is_teamkill": "Team kill",
+      "killer_team_alive": "Pemain hidup tim pembunuh",
+      "victim_team_alive": "Pemain hidup tim korban",
+      "distance_meters": "Jarak (m)",
+      "killer_loadout_weapon": "Senjata beli pembunuh",
+      "victim_loadout_weapon": "Senjata beli korban",
+      "killer_loadout_value": "Nilai loadout pembunuh",
+      "victim_loadout_value": "Nilai loadout korban",
+      "win_type": "Cara ronde berakhir",
+      "is_overtime": "Overtime",
+      "plant_site": "Site plant",
+      "score_before": "Skor sebelum ronde",
+      "opponent_score_before": "Skor lawan sebelumnya",
+      "score_difference_before": "Selisih skor sebelumnya",
+      "kills_per_round": "Kill per ronde",
+      "damage_per_round": "Damage per ronde",
+      "survival_rate": "Persentase bertahan hidup",
+      "kast_rate": "KAST per ronde",
+      "total_plants": "Plant",
+      "total_defuses": "Defuse",
+      "total_multikill_rounds": "Ronde multikill",
+      "total_operator_kills": "Kill Operator",
+      "avg_loadout_value": "Rata rata nilai loadout",
+      "avg_money_spent": "Rata rata kredit terpakai",
+      "is_planted": "Spike terpasang",
+      "previous_round_won": "Ronde sebelumnya menang",
+      "got_first_blood": "Tim meraih first blood",
+      "max_man_advantage": "Keunggulan pemain terbesar",
+      "max_man_disadvantage": "Kekurangan pemain terbesar",
+      "armor": "Armor",
+      "loadout_value": "Nilai loadout",
+      "money_spent": "Kredit terpakai",
+      "money_remaining": "Sisa kredit",
+      "combat_score": "Skor tempur",
+      "kills": "Kill dalam ronde",
+      "deaths": "Death dalam ronde",
+      "assists": "Assist dalam ronde",
+      "damage_received": "Damage diterima",
+      "is_first_kill": "Meraih kill pertama",
+      "is_first_death": "Mati pertama",
+      "trade_kills": "Trade kill dalam ronde",
+      "was_traded": "Kematian dibalas",
+      "survived": "Bertahan hidup",
+      "has_kast": "Ronde KAST",
+      "planted": "Memasang spike",
+      "defused": "Menjinakkan spike",
+      "clutch_opponents": "Lawan saat clutch (1vN)",
+      "clutch_won": "Clutch dimenangkan",
+      "first_kill_time_seconds": "Waktu kill pertama (d)",
+      "first_kill_weapon": "Senjata kill pertama",
+      "death_time_seconds": "Waktu kematian (d)",
+      "death_weapon": "Dibunuh dengan senjata",
+      "melee_kills": "Kill pisau",
+      "ability_kills": "Kill ability",
+      "ultimate_kills": "Kill ultimate",
+      "total_fall_deaths": "Mati karena jatuh",
+      "total_ability1_kills": "Kill ability 1",
+      "total_ability2_kills": "Kill ability 2",
+      "total_grenade_kills": "Kill granat",
+      "total_ultimate_kills": "Total kill ultimate",
+      "plant_rate": "Persentase plant",
+      "first_blood_rate": "Persentase first blood",
+      "avg_plant_time_seconds": "Rata rata waktu plant (d)",
+      "avg_first_blood_time_seconds": "Rata rata waktu first blood (d)",
+      "plant_time_seconds": "Waktu plant (d)",
+      "opponent_loadout_value": "Nilai loadout lawan",
+      "operators": "Operator dipegang",
+      "opponent_operators": "Operator lawan",
+      "first_blood_weapon": "Senjata first blood",
+      "first_blood_time_seconds": "Waktu first blood (d)",
+      "total_vetos": "Langkah veto",
+      "total_picks": "Pick",
+      "total_bans": "Ban",
+      "veto_type": "Jenis veto",
+      "veto_order": "Urutan veto",
+      "picked_side": "Sisi dipilih",
+      "side_picked_by": "Sisi dipilih oleh",
+      "victim_id": "Korban",
+      "victim_handle": "Korban",
+      "killer_id": "Pembunuh",
+      "killer_handle": "Pembunuh",
+      "first_blood_player_id": "First blood oleh",
+      "first_blood_player_handle": "First blood oleh",
+      "first_death_player_id": "Kematian pertama",
+      "first_death_player_handle": "Kematian pertama",
+      "planter_id": "Pemasang",
+      "planter_handle": "Pemasang",
+      "defuser_id": "Penjinak",
+      "defuser_handle": "Penjinak",
+      "clutcher_id": "Pemain clutch",
+      "clutcher_handle": "Pemain clutch",
+      "killer_team_id": "Tim pembunuh",
+      "killer_team_name": "Tim pembunuh",
+      "victim_team_id": "Tim korban",
+      "victim_team_name": "Tim korban",
+      "operator_kills": "Kill Operator",
+      "outlaw_kills": "Kill Outlaw",
+      "marshal_kills": "Kill Marshal",
+      "vandal_kills": "Kill Vandal",
+      "phantom_kills": "Kill Phantom",
+      "guardian_kills": "Kill Guardian",
+      "bulldog_kills": "Kill Bulldog",
+      "spectre_kills": "Kill Spectre",
+      "stinger_kills": "Kill Stinger",
+      "judge_kills": "Kill Judge",
+      "bucky_kills": "Kill Bucky",
+      "odin_kills": "Kill Odin",
+      "ares_kills": "Kill Ares",
+      "sheriff_kills": "Kill Sheriff",
+      "ghost_kills": "Kill Ghost",
+      "frenzy_kills": "Kill Frenzy",
+      "classic_kills": "Kill Classic",
+      "bandit_kills": "Kill Bandit",
+      "warden_kills": "Kill Warden",
+      "shorty_kills": "Kill Shorty",
+      "total_clutches_1v1_won": "Clutch 1v1 menang",
+      "total_clutches_1v1_played": "Clutch 1v1 dimainkan",
+      "total_clutches_1v2_won": "Clutch 1v2 menang",
+      "total_clutches_1v2_played": "Clutch 1v2 dimainkan",
+      "total_clutches_1v3_won": "Clutch 1v3 menang",
+      "total_clutches_1v3_played": "Clutch 1v3 dimainkan",
+      "total_clutches_1v4_won": "Clutch 1v4 menang",
+      "total_clutches_1v4_played": "Clutch 1v4 dimainkan",
+      "total_clutches_1v5_won": "Clutch 1v5 menang",
+      "total_clutches_1v5_played": "Clutch 1v5 dimainkan",
+      "role": "Peran",
+      "joined_at": "Bergabung pada",
+      "left_at": "Keluar pada",
+      "is_current": "Anggota saat ini",
+      "is_inactive": "Tidak aktif",
+      "days_in_team": "Hari di tim",
+      "total_players": "Orang",
+      "total_stints": "Periode",
+      "avg_days_in_team": "Rata rata hari di tim",
+      "max_days_in_team": "Masa terlama di tim (hari)",
+      "ranking_name": "Peringkat",
+      "point_source": "Sumber poin",
+      "ranking_category": "Kategori penyesuaian",
+      "adjustment_reason": "Alasan penyesuaian",
+      "placement": "Penempatan",
+      "awarded_at": "Diberikan pada",
+      "total_points": "Poin",
+      "total_placement_points": "Poin penempatan",
+      "total_match_points": "Poin kemenangan",
+      "total_adjustment_points": "Poin penyesuaian",
+      "best_placement": "Penempatan terbaik"
+    },
+    "askTitle": "Ajukan pertanyaan",
+    "askSubtitle": "Tanyakan statistik Game Changers dengan kata katamu sendiri dan dapatkan tabel serta grafik.",
+    "ask": {
+      "budgetSpent": "Anggaran bulanan GC Stats tercapai",
+      "label": "Pertanyaanmu",
+      "placeholder": "10 pemain teratas berdasarkan ACS di EMEA pada 2026",
+      "submit": "Tanyakan",
+      "submitting": "Membaca pertanyaanmu...",
+      "examplesTitle": "Contoh",
+      "example1": "10 pemain teratas berdasarkan ACS di EMEA tahun ini",
+      "example2": "Win rate setiap tim di Ascent tahun ini",
+      "example3": "Agen yang paling sering dimainkan dalam 90 hari terakhir",
+      "understoodAs": "Dipahami sebagai",
+      "manageKeys": "Kelola kunciku",
+      "remaining": "Sisa {remaining} dari {share} pertanyaan bulan ini",
+      "orgRemaining": "{name}: sisa {remaining} pertanyaan termasuk untuk Anda",
+      "payer": "Bebankan ke",
+      "personal": "Pribadi",
+      "key": "Kunci yang dipakai",
+      "included": "Pertanyaan yang disertakan",
+      "orgKeyStatus": "Ditagihkan ke kunci organisasi",
+      "orgKeyRemaining": "Tersisa {remaining} pertanyaan untuk Anda pada kunci ini",
+      "ownKeyStatus": "Ditagihkan ke kunci Anda"
+    },
+    "keys": {
+      "status": {
+        "rejected": "Kunci ditolak oleh penyedia",
+        "exhausted": "Kredit habis atau anggaran tercapai"
+      },
+      "addEmail": "Tambahkan email",
+      "title": "Kunci Data Explorer",
+      "subtitle": "Tautkan kunci AI milikmu untuk terus bertanya setelah jatah bulananmu habis.",
+      "help": "Kuncimu diperiksa ke penyedianya, disimpan terenkripsi, dan tidak pernah ditampilkan lagi. Penyedia menagihmu untuk pertanyaan yang dijawabnya.",
+      "platformUsage": "Pertanyaan bawaan yang terpakai bulan ini",
+      "personalUsage": "Pertanyaan dengan kuncimu bulan ini",
+      "keyLabel": "Kunci API",
+      "newKeyLabel": "Kunci API baru",
+      "link": "Tautkan kunci",
+      "replace": "Ganti kunci",
+      "use": "Jadikan bawaan",
+      "inUse": "Bawaan",
+      "remove": "Hapus",
+      "removeTitle": "Hapus kunci {provider} milikmu?",
+      "replaceTitle": "Ganti kunci {provider} milikmu",
+      "removeText": "Pertanyaan tidak akan bisa menggunakannya lagi.",
+      "cancel": "Batal",
+      "errors": {
+        "email": "Tambahkan alamat email ke akun Anda untuk menautkan kunci. Alamat ini dipakai untuk peringatan penting tentang kunci, misalnya kebocoran.",
+        "signedOut": "Sesimu telah berakhir. Masuk lagi.",
+        "notEnabled": "Data Explorer tidak dibuka untuk akunmu.",
+        "sanctioned": "Sanksi aktif pada akunmu mencegah tindakan ini.",
+        "rateLimited": "Terlalu banyak percobaan. Tunggu sebelum mencoba lagi.",
+        "failed": "Kuncimu tidak dapat disimpan.",
+        "provider": "Penyedia tidak dikenal.",
+        "required": "Masukkan kunci API milikmu.",
+        "format": "Ini tidak tampak seperti kunci API.",
+        "rejected": "Penyedia menolak kunci ini.",
+        "noProduct": "Akun ini tidak memiliki produk Infomaniak AI Tools.",
+        "unreachable": "Penyedia tidak dapat dihubungi. Coba lagi nanti.",
+        "notFound": "Kunci ini sudah tidak ada.",
+        "closed": "Data Explorer ditutup untuk saat ini.",
+        "urlRequired": "Masukkan URL dasar.",
+        "urlTooLong": "URL ini terlalu panjang.",
+        "urlInvalid": "Masukkan URL yang valid tanpa parameter.",
+        "urlNotHttps": "URL harus diawali https://.",
+        "urlCredentials": "URL tidak boleh berisi nama pengguna atau kata sandi.",
+        "urlPrivate": "Alamat ini tidak publik.",
+        "modelRequired": "Masukkan nama model.",
+        "modelFormat": "Nama model tidak boleh berisi spasi atau huruf beraksen.",
+        "modelRefused": "Panggilan uji gagal. Periksa URL, nama model, dan dukungan pemanggilan alat pada model."
+      },
+      "orgRemaining": "{name}, sisa pertanyaan",
+      "done": {
+        "save": "Kunci disimpan.",
+        "activate": "Kunci kini digunakan.",
+        "remove": "Kunci dihapus."
+      },
+      "customName": "Kustom (kompatibel dengan OpenAI)",
+      "urlLabel": "URL dasar",
+      "urlHelp": "Alamat sebelum /chat/completions. Harus publik dan memakai HTTPS: server di komputer Anda sendiri tidak dapat dijangkau. Saat disimpan, panggilan uji singkat dikirim dan ditagih oleh penyedia Anda.",
+      "modelLabel": "Model",
+      "loadModels": "Muat model",
+      "pickModel": "Pilih model",
+      "searchModel": "Cari model",
+      "typeModel": "Ketik nama model",
+      "backToList": "Kembali ke daftar",
+      "noModels": "Tidak ada model."
+    },
+    "docs": {
+      "title": "Cara kerjanya",
+      "intro": "Data Explorer menjawab pertanyaan tentang statistik Game Changers dengan tabel dan grafik.",
+      "askTitle": "Mengajukan pertanyaan",
+      "askText": "Tulis pertanyaanmu dengan bahasamu sendiri, dalam bahasa apa pun, maksimal {max} karakter. Sebutkan pemain, tim, peta, wilayah, atau periode yang ingin kamu lihat. Jika tidak disebutkan, data 90 hari terakhir yang digunakan.",
+      "askCheck": "Di atas setiap hasil, “Dipahami sebagai” menampilkan data dan filter yang digunakan. Periksa sebelum mengandalkan angkanya, dan ubah kalimat pertanyaanmu jika tidak sesuai dengan maksudmu. Pembuat kueri memberimu kendali penuh tanpa AI.",
+      "dataTitle": "Data yang tersedia",
+      "views": {
+        "player_stats": "Performa individu di setiap peta: kill, death, assist, ACS, ADR, KAST, persentase headshot, rating, first kill, clutch, multikill, dan agen.",
+        "map_results": "Hasil peta tim: peta yang dimenangkan, win rate, dan ronde, saat menyerang dan bertahan.",
+        "match_results": "Hasil pertandingan tim: pertandingan yang dimenangkan, win rate, serta peta yang menang dan kalah.",
+        "team_rounds": "Yang dilakukan tim di tiap ronde: sisi, buy, skor, plant, first blood, keunggulan pemain, clutch dan akhir ronde.",
+        "player_rounds": "Yang dilakukan tiap pemain di tiap ronde: kill per senjata, kill pertama, bertahan hidup, damage, perlengkapan, clutch, plant dan defuse, beserta hasil ronde.",
+        "kills": "Setiap kill: siapa membunuh siapa, dengan senjata apa, kapan, dari jarak berapa, jumlah pemain hidup dan apakah ronde dimenangkan.",
+        "damage": "Damage antara dua pemain di tiap ronde, dengan headshot, bodyshot dan legshot.",
+        "vetos": "Pick, ban dan decider, sisi yang dipilih serta apakah tim lalu memenangkan map dan pertandingan.",
+        "rosters": "Pemain dan staf setiap tim: peran, tanggal bergabung dan keluar, anggota saat ini atau mantan, serta lama di tim.",
+        "points": "Poin peringkat tim: penempatan, kemenangan pertandingan, dan penyesuaian manual."
+      },
+      "dataScope": "Hanya peta dan pertandingan yang sudah selesai dari turnamen terpublikasi yang masih aktif yang dihitung.",
+      "limitsTitle": "Batasan",
+      "limitScope": "Kueri memerlukan seorang pemain, sebuah tim, atau sebuah turnamen, atau periode paling lama {days} hari.",
+      "limitRows": "Satu hasil berisi paling banyak {max} baris.",
+      "limitRate": "Satu kueri dalam satu waktu, dengan jumlah kueri dan total waktu eksekusi per jam yang bergantung pada akunmu. Kueri menunggu saat situs sedang sibuk.",
+      "limitQuota": "Pertanyaan yang dibayar oleh GC Stats dihitung per bulan, dengan jumlah yang bergantung pada akunmu. Pembuat kueri tidak dihitung.",
+      "keysTitle": "Menggunakan kuncimu sendiri",
+      "keysText": "Pilih pertanyaan yang disertakan atau kunci yang Anda tautkan untuk setiap pertanyaan. Penyedia menagih Anda langsung.",
+      "keysWarning": "Kunci API memberikan akses ke akunmu di penyedia. Buat kunci khusus untuk GC Stats, tetapkan batas pengeluaran, jangan pernah membagikannya di tempat lain, dan hapus jika ragu.",
+      "providers": {
+        "infomaniak": "Di Infomaniak Manager, buka produk AI Tools milikmu, buat token API dengan cakupan AI, lalu tempelkan di pengaturanmu.",
+        "anthropic": "Di Anthropic Console, buka kunci API, buat kunci, lalu tempelkan di pengaturanmu.",
+        "openai": "Di platform OpenAI, buka kunci API, buat kunci, lalu tempelkan di pengaturanmu.",
+        "custom": "Masukkan URL dasar layanan yang kompatibel dengan API OpenAI, kunci Anda, dan model yang mendukung pemanggilan alat."
+      },
+      "helpTitle": "Butuh bantuan?",
+      "helpText": "Beri tahu kami jawaban yang salah atau galat di Discord kami, sertakan referensi yang ditampilkan di bawah pesan."
+    }
+  },
+  "apiDocs": {
+    "title": "Referensi API",
+    "subtitle": "Jelajahi semua endpoint dan coba langsung dari browser dengan kunci API kamu.",
+    "back": "Dokumentasi pengembang",
+    "getKey": "Dapatkan kunci",
+    "apiKey": "Kunci API",
+    "search": "Cari",
+    "searchPlaceholder": "Path atau ringkasan...",
+    "showDeprecated": "Tampilkan yang usang",
+    "noResults": "Tidak ada endpoint yang cocok.",
+    "deprecated": "Usang",
+    "replacedBy": "Usang, gunakan {path}.",
+    "send": "Kirim",
+    "copyCurl": "Salin cURL",
+    "copied": "Disalin",
+    "copyFailed": "Gagal menyalin.",
+    "networkError": "Kesalahan jaringan, periksa koneksimu.",
+    "apiKeyRequired": "Masukkan kunci API untuk mengirim permintaan.",
+    "required": "Parameter ini wajib.",
+    "responseShape": "Bentuk respons",
+    "statusCodes": "Kode status"
+  },
+  "rosterAnnouncement": {
+    "join": "Pengumuman bergabung",
+    "left": "Pengumuman keluar"
+  },
+  "twitchBot": {
+    "title": "Bot Twitch",
+    "intro": "Biarkan chat Anda bertanya kepada GC Stats tentang tim Anda: rosternya, pertandingan berikutnya, dan hasil terbarunya.",
+    "signIn": "Masuk dengan Twitch",
+    "addBot": "Tambahkan bot",
+    "linkTwitch": "Tautkan akun Twitch saya",
+    "features": {
+      "title": "Perintah",
+      "team": {
+        "title": "!team",
+        "body": "Tim saat ini beserta anggotanya."
+      },
+      "match": {
+        "title": "!match",
+        "body": "Pertandingan langsung atau yang berikutnya."
+      },
+      "results": {
+        "title": "!results",
+        "body": "Pertandingan terbaru beserta skornya."
+      },
+      "custom": {
+        "title": "Perintah Anda",
+        "body": "Ubah awalan, nama, dan teks, serta buat perintah Anda sendiri."
+      }
+    },
+    "chat": {
+      "noTeam": "{channel} saat ini tidak punya tim.",
+      "result": {
+        "win": "M",
+        "loss": "K",
+        "draw": "S"
+      },
+      "team": {
+        "message": "{team}: {list}",
+        "item": "{player}",
+        "empty": "{team} belum memiliki roster."
+      },
+      "match": {
+        "message": "{list}",
+        "item": "{team} vs {opponent}, {date} ({event})",
+        "liveItem": "LANGSUNG: {team} {score} {opponent} ({event})",
+        "empty": "Tidak ada pertandingan terjadwal untuk {team}."
+      },
+      "results": {
+        "message": "Pertandingan terbaru {team}: {list}",
+        "item": "{result} {score} vs {opponent}",
+        "empty": "Belum ada hasil untuk {team}."
+      }
+    }
   }
 }

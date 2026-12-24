@@ -9,6 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+import { englishPlacementLabel } from "@/lib/placement-en";
 import { and, eq, inArray, isNotNull, or } from "drizzle-orm";
 import { readDb as db } from "@gc-stats/db/client";
 import { type valorantTables, gameTables } from "@gc-stats/db";
@@ -68,7 +69,7 @@ async function getBestPlacements(game: GameSlug, entrantIds: number[]): Promise<
   if (entrantIds.length === 0) return map;
 
   const rows = await db
-    .select({ entrantId: qualificationResults.entrantId, placement: stageQualifications.placement, placementLabel: stageQualifications.placementLabel })
+    .select({ entrantId: qualificationResults.entrantId, placement: stageQualifications.placement, placementTo: stageQualifications.placementTo })
     .from(qualificationResults)
     .innerJoin(stageQualifications, eq(stageQualifications.id, qualificationResults.qualificationId))
     .where(
@@ -78,7 +79,8 @@ async function getBestPlacements(game: GameSlug, entrantIds: number[]): Promise<
   for (const p of rows) {
     if (p.placement == null) continue;
     const current = map.get(p.entrantId);
-    if (!current || p.placement < current.placement) map.set(p.entrantId, { placement: p.placement, label: p.placementLabel });
+    if (!current || p.placement < current.placement)
+      map.set(p.entrantId, { placement: p.placement, label: englishPlacementLabel(p.placement, p.placementTo ?? p.placement) });
   }
   return map;
 }

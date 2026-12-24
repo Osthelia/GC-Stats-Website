@@ -2,7 +2,7 @@
  * GC-Stats - opendata config
  *
  * OpenData portal settings stored in `site_config` (edited from
- * /admin/settings). Read through a short per process cache: every replica
+ * /admin/opendata). Read through a short per process cache: every replica
  * picks up a change within CONFIG_CACHE_MS.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website

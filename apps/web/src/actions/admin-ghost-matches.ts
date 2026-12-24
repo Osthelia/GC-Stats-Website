@@ -2,8 +2,7 @@
  * GC-Stats - admin-ghost-matches
  *
  * Admin server actions for a GC team's match played in an uncovered mix
- * tournament: creates the ghost tournament, the ghost opponent and any
- * ghost player in one go, and promotes a ghost profile once it's covered.
+ * tournament: creates the ghost tournament and the ghost opponent in one go, and promotes a ghost profile once it's covered.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -12,24 +11,19 @@
 
 "use server";
 
-import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { PERMISSIONS, gameTables, valorantTablesOf } from "@gc-stats/db";
+import { PERMISSIONS, gameTables, valorantTablesOf, valPersonEsportsAccounts } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
 import { logActivity } from "@/lib/activity-log";
-import { createPerson } from "@/lib/person-service";
-import { searchTeamsQuery, type TeamPickerResult } from "@/lib/team-search";
 import { searchPeopleQuery, type PersonPickerResult } from "@/lib/person-search";
-import { GHOST_MATCH_BEST_OF_VALUES, GHOST_MATCH_PLAYER_SLOTS } from "@/lib/ghost-match";
+import { GHOST_MATCH_BEST_OF_VALUES } from "@/lib/ghost-match";
 import { parseIsoInstant } from "@/lib/datetime-local";
 import type { GameSlug } from "@gc-stats/db/game";
 
 async function requireTournamentsActor(game: GameSlug): Promise<void> {
   await requireActorPermission(PERMISSIONS.tournamentsManage, game);
 }
-
-/** A roster slot: an existing person, or a handle for a new ghost player. */
-export type GhostMatchPlayerInput = { personId: number | null; handle: string };
 
 export type GhostMatchInput = {
   tournamentName: string;
@@ -39,36 +33,22 @@ export type GhostMatchInput = {
   gcTeamId: number | null;
   opponentTeamId: number | null;
   opponentTeamName: string;
-  gcPlayers: GhostMatchPlayerInput[];
-  opponentPlayers: GhostMatchPlayerInput[];
 };
 
 export type GhostMatchField = "tournamentName" | "stageName" | "scheduledAt" | "bestOf" | "gcTeamId" | "opponent";
-export type GhostMatchFieldErrors = Partial<Record<GhostMatchField, string>> & {
-  gcPlayers?: Record<number, string>;
-  opponentPlayers?: Record<number, string>;
-};
+export type GhostMatchFieldErrors = Partial<Record<GhostMatchField, string>>;
 export type GhostMatchResult = { ok: true; tournamentId: number; matchId: number } | { ok: false; fieldErrors: GhostMatchFieldErrors };
 
-export async function searchGhostTeams(game: GameSlug, query: string): Promise<TeamPickerResult[]> {
+/** Uncovered teams, to pick the opponent of a new match. */
+export async function listGhostTeams(game: GameSlug): Promise<{ id: number; name: string }[]> {
+  const { teams } = gameTables(game);
   await requireTournamentsActor(game);
-  return searchTeamsQuery(game, query, undefined, "only");
-}
-
-export async function searchGhostPeople(game: GameSlug, query: string): Promise<PersonPickerResult[]> {
-  await requireTournamentsActor(game);
-  return searchPeopleQuery(game, query, undefined, undefined, "only");
-}
-
-/** GC side can field an uncovered stand-in, so public and ghost people are both valid. */
-export async function searchPeopleIncludingGhosts(game: GameSlug, query: string): Promise<PersonPickerResult[]> {
-  await requireTournamentsActor(game);
-  return searchPeopleQuery(game, query, undefined, undefined, "include");
+  return db.select({ id: teams.id, name: teams.name }).from(teams).where(eq(teams.isGhost, true)).orderBy(asc(teams.name)).limit(500);
 }
 
 /** Riot puuid mapping on a map fetch: ghost people are only offered on a ghost tournament's match. */
 export async function searchPeopleForMapFetch(game: GameSlug, mapId: number, query: string): Promise<PersonPickerResult[]> {
-  const { tournaments, stages, stageContainers, matches } = gameTables(game);
+  const { tournaments, stages, stageContainers, matches, people } = gameTables(game);
   const { maps } = valorantTablesOf(game);
   await requireTournamentsActor(game);
   const [row] = await db
@@ -80,81 +60,33 @@ export async function searchPeopleForMapFetch(game: GameSlug, mapId: number, que
     .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
     .where(eq(maps.id, mapId))
     .limit(1);
-  return searchPeopleQuery(game, query, undefined, undefined, row?.isGhost ? "include" : "exclude");
+  const results = await searchPeopleQuery(game, query, undefined, undefined, row?.isGhost ? "include" : "exclude");
+  if (results.length === 0) return results;
+
+  // Flags the people already holding a puuid, so the admin sees it before linking another one.
+  const ids = results.map((r) => r.id);
+  const [liveRows, esportsRows] = await Promise.all([
+    db.select({ id: people.id, puuid: people.valId }).from(people).where(inArray(people.id, ids)),
+    db.select({ id: valPersonEsportsAccounts.personId }).from(valPersonEsportsAccounts).where(inArray(valPersonEsportsAccounts.personId, ids)),
+  ]);
+  const live = new Set(liveRows.filter((r) => r.puuid).map((r) => r.id));
+  const esports = new Set(esportsRows.map((r) => r.id));
+  return results.map((r) => ({
+    ...r,
+    puuidClients: [...(live.has(r.id) ? (["public"] as const) : []), ...(esports.has(r.id) ? (["esports"] as const) : [])],
+  }));
 }
 
-/** Current player roster of a GC team, to prefill its side of the form. */
-export async function getTeamCurrentPlayers(game: GameSlug, teamId: number): Promise<{ id: number; handle: string }[]> {
-  const { people, rosterMemberships } = gameTables(game);
+/** Names of the uncovered tournaments, to pick one for a new match. */
+export async function listGhostTournaments(game: GameSlug): Promise<string[]> {
+  const { tournaments } = gameTables(game);
   await requireTournamentsActor(game);
-  return db
-    .select({ id: people.id, handle: people.handle })
-    .from(rosterMemberships)
-    .innerJoin(people, eq(people.id, rosterMemberships.personId))
-    .where(
-      and(
-        eq(rosterMemberships.teamId, teamId),
-        inArray(rosterMemberships.role, ["player", "player-igl"]),
-        sql`${rosterMemberships.period} @> CURRENT_DATE`,
-        eq(rosterMemberships.hasLeft, false),
-      ),
-    )
-    .orderBy(asc(people.handle))
-    .limit(GHOST_MATCH_PLAYER_SLOTS);
-}
-
-/** Last roster fielded by a ghost team, to prefill the opponent side when reusing it. */
-export async function getGhostTeamLastPlayers(game: GameSlug, teamId: number): Promise<{ id: number; handle: string }[]> {
-  const { entrants, entrantMembers, teams, people } = gameTables(game);
-  await requireTournamentsActor(game);
-  const [last] = await db
-    .select({ id: entrants.id })
-    .from(entrants)
-    .innerJoin(teams, eq(teams.id, entrants.teamId))
-    .where(and(eq(entrants.teamId, teamId), eq(teams.isGhost, true)))
-    .orderBy(desc(entrants.id))
-    .limit(1);
-  if (!last) return [];
-  return db
-    .select({ id: people.id, handle: people.handle })
-    .from(entrantMembers)
-    .innerJoin(people, eq(people.id, entrantMembers.personId))
-    .where(eq(entrantMembers.entrantId, last.id))
-    .orderBy(asc(people.handle))
-    .limit(GHOST_MATCH_PLAYER_SLOTS);
-}
-
-async function validatePlayers(game: GameSlug, rows: GhostMatchPlayerInput[], ghostOnly: boolean): Promise<Record<number, string>> {
-  const { people } = gameTables(game);
-  const errors: Record<number, string> = {};
-  if (rows.length !== GHOST_MATCH_PLAYER_SLOTS) {
-    for (let i = 0; i < GHOST_MATCH_PLAYER_SLOTS; i++) errors[i] = "required";
-    return errors;
-  }
-
-  const ids = rows.map((r) => r.personId).filter((id): id is number => id !== null);
-  const found = ids.length ? await db.select({ id: people.id, isGhost: people.isGhost }).from(people).where(inArray(people.id, ids)) : [];
-  const byId = new Map(found.map((p) => [p.id, p]));
-  const seen = new Set<number>();
-
-  rows.forEach((row, i) => {
-    if (row.personId !== null) {
-      const person = byId.get(row.personId);
-      if (!person) errors[i] = "notFound";
-      else if (ghostOnly && !person.isGhost) errors[i] = "notGhost";
-      else if (seen.has(row.personId)) errors[i] = "duplicate";
-      seen.add(row.personId);
-      return;
-    }
-    const handle = row.handle.trim();
-    if (!handle) errors[i] = "required";
-    else if (handle.length > 100) errors[i] = "tooLong";
-  });
-  return errors;
+  const rows = await db.select({ name: tournaments.name }).from(tournaments).where(eq(tournaments.isGhost, true)).orderBy(asc(tournaments.name)).limit(500);
+  return rows.map((r) => r.name);
 }
 
 export async function createGhostMatch(game: GameSlug, input: GhostMatchInput): Promise<GhostMatchResult> {
-  const { tournaments, stages, stageContainers, entrants, entrantMembers, matches, teams } = gameTables(game);
+  const { tournaments, stages, stageContainers, entrants, matches, teams } = gameTables(game);
   await requireTournamentsActor(game);
 
   const fieldErrors: GhostMatchFieldErrors = {};
@@ -192,17 +124,6 @@ export async function createGhostMatch(game: GameSlug, input: GhostMatchInput): 
     else opponentTeam = row;
   } else if (!opponentTeamName) fieldErrors.opponent = "required";
   else if (opponentTeamName.length > 255) fieldErrors.opponent = "tooLong";
-
-  const gcPlayerErrors = await validatePlayers(game, input.gcPlayers, false);
-  if (Object.keys(gcPlayerErrors).length > 0) fieldErrors.gcPlayers = gcPlayerErrors;
-  const opponentPlayerErrors = await validatePlayers(game, input.opponentPlayers, true);
-  if (Object.keys(opponentPlayerErrors).length > 0) fieldErrors.opponentPlayers = opponentPlayerErrors;
-
-  // A person can't play on both sides of the same match.
-  const gcIds = new Set(input.gcPlayers.map((r) => r.personId).filter((id) => id !== null));
-  input.opponentPlayers.forEach((r, i) => {
-    if (r.personId !== null && gcIds.has(r.personId)) (fieldErrors.opponentPlayers ??= {})[i] = "duplicate";
-  });
 
   if (Object.keys(fieldErrors).length > 0 || !gcTeam || !scheduledAt) return { ok: false, fieldErrors };
 
@@ -276,18 +197,6 @@ export async function createGhostMatch(game: GameSlug, input: GhostMatchInput): 
     };
     const gcEntrantId = await entrantFor(gcTeam!);
     const opponentEntrantId = await entrantFor(opponentTeam);
-
-    const lockRoster = async (entrantId: number, rows: GhostMatchPlayerInput[]) => {
-      for (const row of rows) {
-        let personId = row.personId;
-        if (personId === null) {
-          personId = await createPerson(tx, game, { handle: row.handle.trim(), socials: {} }, { isGhost: true, isActive: true });
-        }
-        await tx.insert(entrantMembers).values({ entrantId, personId, role: "player" }).onConflictDoNothing();
-      }
-    };
-    await lockRoster(gcEntrantId, input.gcPlayers);
-    await lockRoster(opponentEntrantId, input.opponentPlayers);
 
     const [match] = await tx
       .insert(matches)

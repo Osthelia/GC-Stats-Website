@@ -9,7 +9,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { Segmented } from "@osthelia/dashboard-ui/components/segmented";
 import { BracketViewerCanvas } from "@/components/admin/bracket-viewer/bracket-viewer-canvas";
 import type { BracketContainerGroup } from "@/lib/bracket-group-containers";
 import type { PublicStageContainer } from "@/lib/tournament-bracket-data";
@@ -37,21 +37,13 @@ export function BracketViewerBracketGroups({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap gap-1.5">
-        {groups.map((g) => (
-          <button
-            key={g.key}
-            type="button"
-            onClick={() => setActiveKey(g.key)}
-            className={cn(
-              "rounded-md px-3 py-1.5 text-xs font-semibold transition-colors active:scale-[0.97]",
-              g.key === activeKey ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/70",
-            )}
-          >
-            {g.label}
-          </button>
-        ))}
-      </div>
+      <Segmented
+        label={groups.map((g) => g.label).join(", ")}
+        className="w-fit max-w-full overflow-x-auto"
+        value={active.key}
+        options={groups.map((g) => ({ value: g.key, label: g.label }))}
+        onValueChange={setActiveKey}
+      />
 
       <BracketViewerCanvas key={active.key} tournamentId={tournamentId} containers={active.containers} tbdLabel={tbdLabel} />
     </div>

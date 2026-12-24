@@ -8,67 +8,93 @@
 
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { AdminTableCard } from "@/components/admin/admin-table-card";
 import type { AdminDiscordImageDecisionRow } from "@/lib/admin-discord-image-reviews";
 
 function UserLink({ id, username, fallback }: { id: string | null; username: string | null; fallback: string }) {
-  if (!id) return <span className="text-foreground">{fallback}</span>;
+  if (!id) return <span>{fallback}</span>;
   return (
-    <Link href={`/admin/users/${id}`} className="text-foreground hover:underline">
+    <Link href={`/admin/users/${id}`} className="underline-offset-4 hover:underline focus-visible:underline active:opacity-70">
       {username ?? fallback}
     </Link>
   );
 }
 
-export async function DiscordImageHistoryPanel({ rows, locale }: { rows: AdminDiscordImageDecisionRow[]; locale: string }) {
+/** Table of the past decisions on the bot images, with its own pager in the footer. */
+export async function DiscordImageHistoryPanel({
+  rows,
+  locale,
+  pager,
+}: {
+  rows: AdminDiscordImageDecisionRow[];
+  locale: string;
+  pager: { pathname: string; page: number; totalPages: number; total: number; query: Record<string, string>; pageParam: string };
+}) {
   const t = await getTranslations({ locale, namespace: "admin.moderation.images" });
   const format = await getFormatter({ locale });
 
-  if (rows.length === 0) {
-    return <div className="rounded-md border py-8 text-center text-sm text-muted-foreground">{t("history.empty")}</div>;
-  }
-
   return (
-    <div className="flex flex-col divide-y rounded-md border">
-      {rows.map((row) => (
-        <div key={row.id} className="flex flex-col gap-1.5 p-3 text-sm">
-          <div className="flex flex-wrap items-center gap-2">
-            {row.decision === "verified" ? (
-              <Badge variant="outline" className="border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
-                {t("history.verified")}
-              </Badge>
-            ) : (
-              <Badge variant="outline" className="border-destructive/20 bg-destructive/10 text-destructive">
-                {t("history.sanctioned")}
-              </Badge>
-            )}
-            <Badge variant="outline">{t(`event.${row.event}`)}</Badge>
-            {row.sanctions.map((sanction) => (
-              <Badge key={sanction} variant="outline">
-                {t(`history.sanction.${sanction}`)}
-              </Badge>
-            ))}
-            <span className="ml-auto text-xs text-muted-foreground">
-              {format.dateTime(new Date(row.decidedAt), { dateStyle: "medium", timeStyle: "short" })}
-            </span>
-          </div>
-          <p className="text-muted-foreground">
-            {t("server")} <span className="font-mono text-foreground">{row.guildId}</span>
-          </p>
-          <p className="text-muted-foreground">
-            {t("editor")} <UserLink id={row.editorId} username={row.editorUsername} fallback={t("unknownUser")} />
-            {row.editorDiscordId && <span className="ml-1 font-mono text-xs">({row.editorDiscordId})</span>}
-          </p>
-          <p className="text-muted-foreground">
-            {t("history.moderator")} <UserLink id={row.moderatorId} username={row.moderatorUsername} fallback={t("unknownUser")} />
-          </p>
-          {row.reason && (
-            <p className="text-muted-foreground">
-              {t("history.reason")} <span className="text-foreground">{row.reason}</span>
-            </p>
+    <AdminTableCard pager={pager}>
+      <Table>
+        <TableHeader>
+          <TableRow className="bg-muted/40 hover:bg-muted/40">
+            <TableHead>{t("history.columnDecision")}</TableHead>
+            <TableHead>{t("editor")}</TableHead>
+            <TableHead>{t("server")}</TableHead>
+            <TableHead>{t("history.moderator")}</TableHead>
+            <TableHead>{t("history.reason")}</TableHead>
+            <TableHead>{t("history.columnDate")}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.length === 0 && (
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">
+                {t("history.empty")}
+              </TableCell>
+            </TableRow>
           )}
-        </div>
-      ))}
-    </div>
+          {rows.map((row) => (
+            <TableRow key={row.id}>
+              <TableCell>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Badge variant={row.decision === "verified" ? "success" : "destructive"}>
+                    {row.decision === "verified" ? t("history.verified") : t("history.sanctioned")}
+                  </Badge>
+                  <Badge variant="outline">{t(`event.${row.event}`)}</Badge>
+                  {row.sanctions.map((sanction) => (
+                    <Badge key={sanction} variant="outline">
+                      {t(`history.sanction.${sanction}`)}
+                    </Badge>
+                  ))}
+                </div>
+              </TableCell>
+              <TableCell className="text-sm">
+                <UserLink id={row.editorId} username={row.editorUsername} fallback={t("unknownUser")} />
+                {row.editorDiscordId && <span className="ml-1 font-mono text-xs text-muted-foreground">({row.editorDiscordId})</span>}
+              </TableCell>
+              <TableCell className="font-mono text-xs">{row.guildId}</TableCell>
+              <TableCell className="text-sm">
+                <UserLink id={row.moderatorId} username={row.moderatorUsername} fallback={t("unknownUser")} />
+              </TableCell>
+              <TableCell className="max-w-64">
+                {row.reason ? (
+                  <p className="truncate text-sm text-muted-foreground" title={row.reason}>
+                    {row.reason}
+                  </p>
+                ) : (
+                  <span className="text-muted-foreground">-</span>
+                )}
+              </TableCell>
+              <TableCell className="text-sm whitespace-nowrap text-muted-foreground">
+                {format.dateTime(new Date(row.decidedAt), { dateStyle: "medium", timeStyle: "short" })}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </AdminTableCard>
   );
 }

@@ -11,9 +11,10 @@
 
 "use server";
 
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { newsLanguages, ORGANIZATION_PERMISSIONS, gameTables } from "@gc-stats/db";
+import { ORGANIZATION_PERMISSIONS, gameTables } from "@gc-stats/db";
+import { isSiteLocale } from "@/i18n/routing";
 import { requireDashboardOrgActorPermission } from "@/lib/dashboard-rbac";
 import { isValidUrl } from "@/lib/admin-validation";
 import { logActivity, diffChanges } from "@/lib/activity-log";
@@ -25,15 +26,6 @@ import { gameHasMaps, type GameSlug } from "@gc-stats/db/game";
 
 export type { CreditMatchOption } from "@/lib/production-credits-data";
 export type { MatchMapOption } from "@/lib/dashboard-vods-data";
-
-async function isActiveLanguage(code: string): Promise<boolean> {
-  const [row] = await db
-    .select({ code: newsLanguages.code })
-    .from(newsLanguages)
-    .where(and(eq(newsLanguages.code, code), eq(newsLanguages.isActive, true)))
-    .limit(1);
-  return !!row;
-}
 
 /** Same search as the production-credits tournament picker, gated by this organization's vodsLink permission instead. */
 export async function searchTournamentsForVod(game: GameSlug, organizationId: number, query: string): Promise<TournamentPickerResult[]> {
@@ -53,7 +45,8 @@ export async function getMapOptionsForVod(game: GameSlug, organizationId: number
 
 export type VodField = "tournament" | "match" | "map" | "url" | "languageCode";
 export type VodFieldErrors = Partial<Record<VodField, string>>;
-export type AddVodInput = { tournamentId: number | null; matchId: number | null; mapId: number | null; url: string; languageCode: string };
+export type VodScope = "wholeMatch" | "map";
+export type AddVodInput = { tournamentId: number | null; matchId: number | null; scope: VodScope; mapId: number | null; url: string; languageCode: string };
 
 export type AddVodResult = { ok: true; id: number } | { ok: false; fieldErrors: VodFieldErrors };
 
@@ -64,18 +57,21 @@ export async function addVod(game: GameSlug, organizationId: number, input: AddV
   const fieldErrors: VodFieldErrors = {};
   if (!input.tournamentId) fieldErrors.tournament = "required";
   if (!input.matchId) fieldErrors.match = "required";
+  if (input.scope === "map" && input.mapId === null) fieldErrors.map = "required";
   if (!input.url.trim()) fieldErrors.url = "required";
   else if (!isValidUrl(input.url.trim())) fieldErrors.url = "invalidUrl";
   if (!input.languageCode) fieldErrors.languageCode = "required";
-  else if (!(await isActiveLanguage(input.languageCode))) fieldErrors.languageCode = "invalidLanguage";
+  else if (!isSiteLocale(input.languageCode)) fieldErrors.languageCode = "invalidLanguage";
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
   const matchTournamentId = await getMatchTournamentId(game, input.matchId as number);
   if (matchTournamentId === null) return { ok: false, fieldErrors: { match: "matchNotFound" } };
   if (matchTournamentId !== input.tournamentId) return { ok: false, fieldErrors: { match: "matchNotInTournament" } };
 
-  if (input.mapId !== null) {
-    const [map] = await listMapRefs(db, game, [input.mapId]);
+  // A whole match VOD never keeps a map, whatever the client sent.
+  const mapId = input.scope === "map" ? input.mapId : null;
+  if (mapId !== null) {
+    const [map] = await listMapRefs(db, game, [mapId]);
     // The error names the unit the form shows: "map" for Valorant, "game" for LoL.
     const unit = gameHasMaps(game) ? "map" : "game";
     if (!map) return { ok: false, fieldErrors: { map: `${unit}NotFound` } };
@@ -85,7 +81,7 @@ export async function addVod(game: GameSlug, organizationId: number, input: AddV
   const id = await db.transaction(async (tx) => {
     const [created] = await tx
       .insert(vods)
-      .values({ matchId: input.matchId as number, mapId: input.mapId, organizationId, url: input.url.trim(), languageCode: input.languageCode })
+      .values({ matchId: input.matchId as number, mapId, organizationId, url: input.url.trim(), languageCode: input.languageCode })
       .returning({ id: vods.id });
     if (!created) throw new Error("Insert returned no row");
     await logActivity(
@@ -95,7 +91,7 @@ export async function addVod(game: GameSlug, organizationId: number, input: AddV
         event: "created",
         description: `Created VOD #${created.id} on match #${input.matchId}`,
         actorUserId,
-        properties: { organizationId, matchId: input.matchId, mapId: input.mapId },
+        properties: { organizationId, matchId: input.matchId, mapId },
       },
       tx,
     );
@@ -118,7 +114,7 @@ export async function updateVod(game: GameSlug, organizationId: number, vodId: n
   if (!input.url.trim()) fieldErrors.url = "required";
   else if (!isValidUrl(input.url.trim())) fieldErrors.url = "invalidUrl";
   if (!input.languageCode) fieldErrors.languageCode = "required";
-  else if (!(await isActiveLanguage(input.languageCode))) fieldErrors.languageCode = "invalidLanguage";
+  else if (!isSiteLocale(input.languageCode)) fieldErrors.languageCode = "invalidLanguage";
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
   const values = { url: input.url.trim(), languageCode: input.languageCode };

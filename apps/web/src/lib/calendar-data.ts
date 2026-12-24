@@ -75,7 +75,7 @@ export type CalendarEvent = {
   end?: string;
   allDay: boolean;
   color: string;
-  extendedProps: { href: string; region?: string };
+  extendedProps: { href: string; region?: string; game: GameSlug };
 };
 
 export function isCalendarMonth(value: string): boolean {
@@ -173,24 +173,24 @@ export const getCalendarMonth = unstable_cache(
 
         return [
           {
-            id: `tournament-${tournament.id}`,
+            id: `${game}-tournament-${tournament.id}`,
             title: tournament.name,
             start: tournament.start,
             // FullCalendar's all-day end is exclusive; the database's is inclusive.
             end: exclusiveEnd.toISOString().slice(0, 10),
             allDay: true,
             color: regionMeta.color,
-            extendedProps: { href: `/tournaments/${tournament.id}/${slugify(tournament.name, "tournament")}`, region: regionMeta.short },
+            extendedProps: { href: `/${game}/tournaments/${tournament.id}/${slugify(tournament.name, "tournament")}`, region: regionMeta.short, game },
           },
         ];
       }),
       ...matchRows.map((match) => ({
-        id: `match-${match.id}`,
+        id: `${game}-match-${match.id}`,
         title: `${match.shortNameA || match.nameA || "TBD"} vs ${match.shortNameB || match.nameB || "TBD"}`,
         start: match.scheduledAt!.toISOString(),
         allDay: false,
         color: "#d32d50",
-        extendedProps: { href: `/match/${match.id}` },
+        extendedProps: { href: `/${game}/match/${match.id}`, game },
       })),
     ];
   },

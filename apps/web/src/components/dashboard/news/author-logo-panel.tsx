@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - author-logo-panel
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -12,12 +12,12 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ImageUploadField } from "@/components/forms/image-upload-field";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { AdminImageUploadField } from "@/components/admin/admin-image-upload";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 import { uploadMyAuthorLogo, deleteMyAuthorLogo } from "@/actions/dashboard-author";
 
@@ -82,31 +82,26 @@ export function AuthorLogoPanel({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("logoTitle")}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="flex items-center gap-3">
-          <OrgLogoTile name={displayName} logoUrl={logoUrl} className="size-14 text-lg" />
-          {!logoUrl && <p className="text-xs text-muted-foreground">{t("logoNoneYet")}</p>}
-        </div>
+    <AdminSectionCard title={t("logoTitle")} contentClassName="flex flex-col gap-4">
+      <div className="flex items-center gap-3">
+        <OrgLogoTile name={displayName} logoUrl={logoUrl} className="size-14 text-lg" />
+        {!logoUrl && <p className="text-xs text-muted-foreground">{t("logoNoneYet")}</p>}
+      </div>
 
-        {canEdit && (
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
-              {logoUrl ? t("logoReplaceButton") : t("logoUploadButton")}
+      {canEdit && (
+        <div className="flex gap-2">
+          <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
+            {logoUrl ? t("logoReplaceButton") : t("logoUploadButton")}
+          </Button>
+          {logoUrl && (
+            <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setConfirmRemove(true)} className="text-destructive hover:text-destructive">
+              {t("logoDeleteButton")}
             </Button>
-            {logoUrl && (
-              <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setConfirmRemove(true)} className="text-destructive hover:text-destructive">
-                {t("logoDeleteButton")}
-              </Button>
-            )}
-          </div>
-        )}
-      </CardContent>
+          )}
+        </div>
+      )}
 
-      <Dialog
+      <AdminFormDialog
         open={open}
         onOpenChange={(next) => {
           setOpen(next);
@@ -115,36 +110,26 @@ export function AuthorLogoPanel({
             setFile(null);
           }
         }}
+        title={logoUrl ? t("logoReplaceButton") : t("logoUploadButton")}
+        description={t("subtitle")}
+        submitLabel={t("save")}
+        cancelLabel={t("cancel")}
+        onSubmit={handleUpload}
+        pending={isPending}
       >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{logoUrl ? t("logoReplaceButton") : t("logoUploadButton")}</DialogTitle>
-            <DialogDescription>{t("subtitle")}</DialogDescription>
-          </DialogHeader>
+        <AdminField label={t("logoUploadFileLabel")} htmlFor="author-logo-file" required>
+          <AdminImageUploadField
+            id="author-logo-file"
+            preset="logo"
+            file={file}
+            onChange={setFile}
+            error={error ? t(`error.${error}` as "error.empty") : undefined}
+            disabled={isPending}
+          />
+        </AdminField>
+      </AdminFormDialog>
 
-          <FormField label={t("logoUploadFileLabel")} htmlFor="author-logo-file" required>
-            <ImageUploadField
-              id="author-logo-file"
-              preset="logo"
-              file={file}
-              onChange={setFile}
-              error={error ? t(`error.${error}` as "error.empty") : undefined}
-              disabled={isPending}
-            />
-          </FormField>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
-              {t("cancel")}
-            </Button>
-            <Button onClick={handleUpload} disabled={isPending}>
-              {t("save")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={confirmRemove}
         onOpenChange={setConfirmRemove}
         title={t("confirmTitle")}
@@ -152,9 +137,9 @@ export function AuthorLogoPanel({
         confirmLabel={t("logoDeleteButton")}
         cancelLabel={t("cancel")}
         onConfirm={handleRemove}
-        isPending={isPending}
+        pending={isPending}
         destructive
       />
-    </Card>
+    </AdminSectionCard>
   );
 }

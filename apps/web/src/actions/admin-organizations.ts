@@ -11,11 +11,14 @@
 
 "use server";
 
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq, ne, sum } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { organizations, PERMISSIONS, ALL_ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
+import { organizations, organizationAccess, users, PERMISSIONS, ALL_ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
+import { ErrorCode, OstheliaError, type Organization } from "@osthelia/auth/server";
 import { requireActorPermission } from "@/lib/rbac";
 import { logActivity, diffChanges } from "@/lib/activity-log";
+import { MAX_REQUESTS } from "@/lib/data-explorer/org-rules";
+import { platformCredentials, platformMonthlyTotal } from "@/lib/data-explorer/quota";
 import {
   validateOrganizationGames,
   validateOrganizationProfileInput,
@@ -40,8 +43,11 @@ import {
   type AddMemberResult,
   type MemberEntryResult,
   type MembershipActionResult,
+  findOpenMemberConflicts,
 } from "@/lib/organization-membership-service";
 import type { GameSlug } from "@gc-stats/db/game";
+import { ostheliaServer } from "@/lib/osthelia";
+import { sendSharedFields } from "@/lib/osthelia-organizations";
 
 // Re-checked here, not just relied on from the /admin layout guard — server
 // actions are reachable directly (as their own POST endpoint) regardless of
@@ -73,12 +79,13 @@ async function uniqueSlugFrom(name: string): Promise<string> {
   }
 }
 
-export type CreateOrganizationInput = { name: string; games: string[] };
-export type CreateOrganizationField = "name" | "games";
+/** `ownerUserId` null makes the creator the owner. */
+export type CreateOrganizationInput = { name: string; games: string[]; ownerUserId: string | null };
+export type CreateOrganizationField = "name" | "games" | "owner";
 export type CreateOrganizationFieldErrors = Partial<Record<CreateOrganizationField, string>>;
 export type CreateOrganizationResult = { ok: true; id: number } | { ok: false; fieldErrors: CreateOrganizationFieldErrors };
 
-/** Quick-create from the admin organizations list — mirrors createTeam's shape (name required, everything else editable afterwards). */
+/** Quick-create from the admin organizations list — mirrors createTeam's shape (name required, everything else editable afterwards). Created in Osthelia ID first, with the chosen user (the creator by default) as owner. */
 export async function createOrganization(input: CreateOrganizationInput): Promise<CreateOrganizationResult> {
   const actorUserId = await requireOrgActorId(PERMISSIONS.organizationsEdit);
 
@@ -90,13 +97,33 @@ export async function createOrganization(input: CreateOrganizationInput): Promis
   const { games, error: gamesError } = validateOrganizationGames(input.games);
   if (gamesError) fieldErrors.games = gamesError;
 
+  const ownerUserId = input.ownerUserId ?? actorUserId;
+  const [owner] = await db.select({ id: users.id }).from(users).where(eq(users.id, ownerUserId)).limit(1);
+  if (!owner) fieldErrors.owner = "userNotFound";
+
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
   const slug = await uniqueSlugFrom(name);
 
+  // Osthelia ID numbers the organization and makes the chosen user its owner; GC-Stats keeps the same ID.
+  let shared: Organization;
+  try {
+    shared = await ostheliaServer.organizations.create({ name, slug, owner_user_id: ownerUserId });
+  } catch (error) {
+    if (error instanceof OstheliaError && error.code === ErrorCode.USER_NOT_FOUND) return { ok: false, fieldErrors: { owner: "userNotFound" } };
+    throw error;
+  }
+  const id = Number(shared.id);
+
   const created = await db.transaction(async (tx) => {
-    const [row] = await tx.insert(organizations).values({ name, slug, games, tags: [], socials: {}, maxPermissions: [] }).returning({ id: organizations.id });
+    const [row] = await tx
+      .insert(organizations)
+      .values({ id, name: shared.name, slug: shared.slug, games, tags: [], socials: {}, maxPermissions: [] })
+      // Osthelia ID's organization.created webhook can arrive first and add the organization dormant.
+      .onConflictDoUpdate({ target: organizations.id, set: { games } })
+      .returning({ id: organizations.id });
     if (!row) throw new Error("Insert returned no row");
+    await tx.insert(organizationAccess).values({ organizationId: id, userId: ownerUserId, isOwner: true }).onConflictDoNothing();
     await logActivity(
       { subject: "organization", subjectId: row.id, event: "created", description: `Created organization #${row.id} (${name})`, actorUserId },
       tx,
@@ -134,6 +161,9 @@ export async function updateOrganizationProfile(organizationId: number, input: A
   }
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+
+  const sharedError = await sendSharedFields(organizationId, existing, { name, slug, bio: bio || null, socials });
+  if (sharedError) return { ok: false, fieldErrors: { slug: sharedError } };
 
   const values = {
     name,
@@ -250,14 +280,34 @@ export async function addOrganizationMember(
   role: string,
   from: string,
   until: string,
+  confirmClose = false,
 ): Promise<AddMemberResult> {
   const { userId } = await requireActorPermission(PERMISSIONS.organizationsManageAccess, game);
-  return addOrganizationMemberEntry(game, organizationId, personId, role, from, until, userId);
+  return addOrganizationMemberEntry(game, organizationId, personId, role, from, until, userId, confirmClose);
 }
 
-export async function updateOrganizationMember(game: GameSlug, membershipId: number, role: string, from: string, until: string): Promise<MemberEntryResult> {
+export async function updateOrganizationMember(
+  game: GameSlug,
+  membershipId: number,
+  role: string,
+  from: string,
+  until: string,
+  confirmClose = false,
+): Promise<MemberEntryResult> {
   const { userId } = await requireActorPermission(PERMISSIONS.organizationsManageAccess, game);
-  return updateOrganizationMemberEntry(game, membershipId, role, from, until, userId);
+  return updateOrganizationMemberEntry(game, membershipId, role, from, until, userId, undefined, confirmClose);
+}
+
+/** Whether a new ongoing entry of this role would close another open one (the form asks before saving). */
+export async function hasOpenOrganizationMemberConflict(
+  game: GameSlug,
+  organizationId: number,
+  personId: number,
+  role: string,
+  excludeMembershipId?: number,
+): Promise<boolean> {
+  await requireActorPermission(PERMISSIONS.organizationsManageAccess, game);
+  return (await findOpenMemberConflicts(game, db, organizationId, personId, role, excludeMembershipId)).length > 0;
 }
 
 export async function deleteOrganizationMembership(game: GameSlug, membershipId: number): Promise<MembershipActionResult> {
@@ -300,4 +350,56 @@ export async function updateOrganizationAccessRoles(organizationId: number, acce
 export async function removeOrganizationAccess(organizationId: number, accessId: number): Promise<AccessActionResult> {
   const actor = await requireActorPermission(PERMISSIONS.organizationsManageAccess);
   return removeOrganizationAccessEntry(organizationId, accessId, true, false, actor.userId);
+}
+
+export type UpdateOrgDataExplorerResult = { ok: true } | { ok: false; error: "notFound" | "required" | "invalid" | "budget"; available?: number };
+
+/** Grants or removes the Data Explorer of an organization, with its monthly questions on the platform key (0 means its own keys only). */
+export async function updateOrganizationDataExplorer(
+  organizationId: number,
+  input: { enabled: boolean; monthlyQuota: number | null },
+): Promise<UpdateOrgDataExplorerResult> {
+  const { userId: actorUserId } = await requireActorPermission(PERMISSIONS.organizationsManageAccess);
+
+  const [existing] = await db
+    .select({ dataExplorerEnabled: organizations.dataExplorerEnabled, dataExplorerMonthlyQuota: organizations.dataExplorerMonthlyQuota })
+    .from(organizations)
+    .where(eq(organizations.id, organizationId))
+    .limit(1);
+  if (!existing) return { ok: false, error: "notFound" };
+
+  const enabled = input?.enabled === true;
+  const quota = enabled ? input.monthlyQuota : existing.dataExplorerMonthlyQuota;
+  if (quota === null || quota === undefined) return { ok: false, error: "required" };
+  if (!Number.isInteger(quota) || quota < 0 || quota > MAX_REQUESTS) return { ok: false, error: "invalid" };
+
+  // The quotas of the organizations are taken from the platform budget, they cannot exceed it.
+  if (enabled && quota > 0 && platformCredentials()) {
+    const [others] = await db
+      .select({ value: sum(organizations.dataExplorerMonthlyQuota) })
+      .from(organizations)
+      .where(and(eq(organizations.dataExplorerEnabled, true), ne(organizations.id, organizationId)));
+    const available = Math.max(platformMonthlyTotal() - Number(others?.value ?? 0), 0);
+    if (quota > available) return { ok: false, error: "budget", available };
+  }
+
+  const values = { dataExplorerEnabled: enabled, dataExplorerMonthlyQuota: quota };
+  await db.transaction(async (tx) => {
+    await tx.update(organizations).set(values).where(eq(organizations.id, organizationId));
+    const changes = diffChanges(existing, values);
+    if (Object.keys(changes).length > 0) {
+      await logActivity(
+        {
+          subject: "organization",
+          subjectId: organizationId,
+          event: "updated",
+          description: `Updated Data Explorer access of organization #${organizationId}`,
+          actorUserId,
+          changes,
+        },
+        tx,
+      );
+    }
+  });
+  return { ok: true };
 }

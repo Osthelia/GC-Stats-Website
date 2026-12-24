@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - match-vetos
  *
  * Builds per-match map veto lists for the API v1/v2 match responses, falling
@@ -12,6 +12,7 @@
 import { asc, inArray } from "drizzle-orm";
 import { readDb as db } from "@gc-stats/db/client";
 import { valorantTablesOf } from "@gc-stats/db";
+import { gameHasMaps } from "@gc-stats/db/game";
 import { resolveEntrantTeamIds } from "../entrant-teams";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -24,8 +25,9 @@ export type ApiMatchVeto = { match_id: number; team_id: number; map_name: string
  * actually played (`type: "played"`).
  */
 export async function buildVetosByMatch(game: GameSlug, matchIds: number[]): Promise<Map<number, ApiMatchVeto[]>> {
+  // Games without maps have no veto.
+  if (!gameHasMaps(game) || matchIds.length === 0) return new Map();
   const { matchVetos, maps } = valorantTablesOf(game);
-  if (matchIds.length === 0) return new Map();
 
   const vetoRows = await db
     .select({ matchId: matchVetos.matchId, entrantId: matchVetos.entrantId, mapName: matchVetos.mapName, type: matchVetos.type, order: matchVetos.order })

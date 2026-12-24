@@ -14,11 +14,14 @@
 import { useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { ImageIcon, ImagePlus, Loader2, PenLine, Trash2 } from "lucide-react";
+import { ImageIcon, ImagePlus, PenLine, Trash2 } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
+import { AdminSectionCard } from "@/components/admin/admin-section-card";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { DiscordTemplateEditor } from "@/components/dashboard/discord-template-editor";
 import { chooseDiscordTemplatePreset, removeDiscordBackground, uploadDiscordBackground, type SaveDiscordTemplateResult } from "@/actions/discord-bot";
 import { DISCORD_BOT_EVENTS, type DiscordBotChannel, type DiscordBotEvent, type DiscordBotTemplateView } from "@/lib/discord-bot/shared";
@@ -70,7 +73,7 @@ function Preview({
     <div className="relative w-full overflow-hidden rounded-md border bg-muted" style={{ aspectRatio: ratio }}>
       {state === "loading" && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <Loader2 className="size-5 animate-spin text-muted-foreground" />
+          <Spinner className="size-5 text-muted-foreground" />
         </div>
       )}
       {state === "error" && (
@@ -135,11 +138,11 @@ function TemplateRow({
 
   const kind = ACCENT_KEY[event];
   const presetValue = template ? (presetOfTemplate(template.template, kind) ?? "custom") : "none";
-  const presetItems = {
-    none: tt("presetNone"),
-    ...Object.fromEntries(presetsOf(kind).map((p) => [p, tt(`preset.${p}`)])),
-    ...(presetValue === "custom" ? { custom: tt("presetCustom") } : {}),
-  };
+  const presetOptions = [
+    { value: "none", label: tt("presetNone") },
+    ...presetsOf(kind).map((p) => ({ value: p, label: tt(`preset.${p}`) })),
+    ...(presetValue === "custom" ? [{ value: "custom", label: tt("presetCustom") }] : []),
+  ];
 
   function handlePreset(next: string) {
     if (next === presetValue || next === "custom") return;
@@ -156,29 +159,14 @@ function TemplateRow({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border p-4">
+    <div className="flex flex-col gap-3 rounded-xl border p-4">
       <div>
         <p className="text-sm font-medium">{t(`event.${event}`)}</p>
         <p className="text-xs text-muted-foreground">{template ? tt("usingImage") : tt("usingText")}</p>
       </div>
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor={`preset-${event}`} className="text-xs font-medium">
-          {tt("presetChoose")}
-        </label>
-        <Select items={presetItems} value={presetValue} onValueChange={(v) => v && handlePreset(v)} disabled={isPending}>
-          <SelectTrigger id={`preset-${event}`} className="w-full">
-            {isPending ? <Loader2 className="animate-spin" /> : null}
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.entries(presetItems).map(([id, label]) => (
-              <SelectItem key={id} value={id}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      <AdminField label={tt("presetChoose")} htmlFor={`preset-${event}`}>
+        <AdminSelectField id={`preset-${event}`} options={presetOptions} value={presetValue} onValueChange={(v) => v && handlePreset(v)} disabled={isPending} />
+      </AdminField>
 
       <Preview
         guildId={guildId}
@@ -195,7 +183,7 @@ function TemplateRow({
         </Button>
         <input ref={fileRef} type="file" accept={ACCEPT} className="hidden" onChange={handleFile} />
         <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()} disabled={isPending}>
-          {isPending ? <Loader2 className="animate-spin" /> : <ImagePlus />}
+          {isPending ? <Spinner /> : <ImagePlus />}
           {template?.hasBackground ? tt("changeBackground") : tt("addBackground")}
         </Button>
         {template?.hasBackground && (
@@ -240,27 +228,27 @@ export function DiscordTemplatesPanel({
 }) {
   const t = useTranslations("dashboard.discord.templates");
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+    <AdminSectionCard
+      title={
+        <span className="flex items-center gap-2">
           <ImageIcon className="size-4" />
           {t("title")}
-        </CardTitle>
-        <CardDescription>{t("description")}</CardDescription>
-      </CardHeader>
-      <CardContent className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {DISCORD_BOT_EVENTS.map((event) => (
-          <TemplateRow
-            key={event}
-            guildId={guildId}
-            event={event}
-            template={templates.find((x) => x.event === event) ?? null}
-            locale={locale}
-            channels={channels}
-            background={background}
-          />
-        ))}
-      </CardContent>
-    </Card>
+          <AdminInfoHint>{t("description")}</AdminInfoHint>
+        </span>
+      }
+      contentClassName="grid grid-cols-1 gap-4 lg:grid-cols-3"
+    >
+      {DISCORD_BOT_EVENTS.map((event) => (
+        <TemplateRow
+          key={event}
+          guildId={guildId}
+          event={event}
+          template={templates.find((x) => x.event === event) ?? null}
+          locale={locale}
+          channels={channels}
+          background={background}
+        />
+      ))}
+    </AdminSectionCard>
   );
 }

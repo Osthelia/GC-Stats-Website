@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - legacy-import-workspace
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -12,10 +12,10 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FormField } from "@/components/admin/form-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
+import { AdminField } from "@/components/admin/admin-field";
 import {
   assignLegacyMatchToSlot,
   unassignLegacyMatch,
@@ -117,35 +117,25 @@ export function LegacyImportWorkspace({
       <GenerateLegacyShapeForm stageId={stageId} onGenerated={() => router.refresh()} />
 
       {targetContainers.length === 0 ? (
-        <p className="rounded-md border bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{t("noTargetYet")}</p>
+        <p className="rounded-xl border bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{t("noTargetYet")}</p>
       ) : (
         <>
-          <div className="flex flex-wrap items-end gap-3 rounded-md border bg-muted/30 p-3">
-            <FormField label={tEditor("addMatchLabel")} htmlFor="legacy-import-add-container" className="w-56">
-              <Select
-                items={Object.fromEntries(targetContainers.map((c) => [String(c.id), c.name]))}
-                value={addContainerId !== null ? String(addContainerId) : undefined}
-                onValueChange={(v) => v && setAddContainerId(Number(v))}
-              >
-                <SelectTrigger id="legacy-import-add-container" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {targetContainers.map((c) => (
-                    <SelectItem key={c.id} value={String(c.id)}>
-                      {c.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </FormField>
-            <FormField label={t("fieldRound")} htmlFor="legacy-import-add-round" className="w-20">
+          <div className="flex flex-wrap items-end gap-3 rounded-2xl border bg-card p-4">
+            <AdminField label={tEditor("addMatchLabel")} htmlFor="legacy-import-add-container" className="w-56">
+              <AdminSelectField
+                id="legacy-import-add-container"
+                options={targetContainers.map((c) => ({ value: String(c.id), label: c.name }))}
+                value={addContainerId !== null ? String(addContainerId) : ""}
+                onValueChange={(v) => setAddContainerId(Number(v))}
+              />
+            </AdminField>
+            <AdminField label={t("fieldRound")} htmlFor="legacy-import-add-round" className="w-20">
               <Input id="legacy-import-add-round" type="number" min={1} value={addRound} onChange={(e) => setAddRound(e.target.value)} />
-            </FormField>
-            <FormField label={tEditor("fieldBestOf")} htmlFor="legacy-import-add-bestof" className="w-20">
+            </AdminField>
+            <AdminField label={tEditor("fieldBestOf")} htmlFor="legacy-import-add-bestof" className="w-20">
               <Input id="legacy-import-add-bestof" type="number" min={1} value={addBestOf} onChange={(e) => setAddBestOf(e.target.value)} />
-            </FormField>
-            <Button variant="outline" size="sm" onClick={handleAddMatch} disabled={isPending}>
+            </AdminField>
+            <Button variant="outline" onClick={handleAddMatch} disabled={isPending}>
               {tEditor("addMatchButton")}
             </Button>
           </div>

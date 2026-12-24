@@ -12,9 +12,8 @@ import { getTranslations } from "next-intl/server";
 import { ArrowLeft, Activity, Clock, Gauge, TrendingUp } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
 import { Link } from "@/i18n/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ActiveStatusBadge } from "@/components/admin/active-status-badge";
-import { AdminStatCard } from "@/components/admin/admin-stat-card";
+import { Card, CardContent, CardHeader, CardTitle, StatCard } from "@osthelia/dashboard-ui/components/card";
 import { ApiKeyDailyChart } from "@/components/admin/api-key-daily-chart";
 import { ApiKeyEndpointsTable } from "@/components/admin/api-key-endpoints-table";
 import { hasAccess, requireAdminPermission } from "@/lib/rbac";
@@ -94,9 +93,9 @@ export default async function AdminApiKeyStatsPage({ params }: { params: Promise
       )}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <AdminStatCard label={t("volume24h")} value={stats.volume.day} icon={Activity} color="sky" />
-        <AdminStatCard label={t("volume7d")} value={stats.volume.week} icon={TrendingUp} color="violet" />
-        <AdminStatCard label={t("volume30d")} value={stats.volume.month} icon={Gauge} color="amber" />
+        <StatCard label={t("volume24h")} value={stats.volume.day} icon={Activity} tone="info" />
+        <StatCard label={t("volume7d")} value={stats.volume.week} icon={TrendingUp} tone="primary" />
+        <StatCard label={t("volume30d")} value={stats.volume.month} icon={Gauge} tone="warning" />
       </div>
 
       <Card>

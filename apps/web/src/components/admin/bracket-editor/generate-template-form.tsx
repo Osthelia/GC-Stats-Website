@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - generate-template-form
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -11,11 +11,12 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FormField } from "@/components/admin/form-field";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { generateBracketFromTemplate, type BracketFormat } from "@/actions/admin-bracket-editor";
 import { useGame } from "@/lib/use-game";
 
@@ -74,55 +75,52 @@ export function GenerateTemplateForm({
   }
 
   return (
-    <div className="flex flex-wrap items-end gap-3 rounded-md border bg-muted/30 p-3">
-      <FormField label={t("templateFormat")} htmlFor="editor-format" className="w-56">
-        <Select items={Object.fromEntries(FORMATS.map((f) => [f, t(`format.${f}`)]))} value={format} onValueChange={(v) => v && setFormat(v as BracketFormat)}>
-          <SelectTrigger id="editor-format" className="w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {FORMATS.map((f) => (
-              <SelectItem key={f} value={f}>
-                {t(`format.${f}`)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </FormField>
+    <div className="flex flex-wrap items-end gap-3 rounded-2xl border bg-card p-4">
+      <AdminField label={t("templateFormat")} htmlFor="editor-format" className="w-56">
+        <AdminSelectField
+          id="editor-format"
+          searchable={false}
+          options={FORMATS.map((f) => ({ value: f, label: t(`format.${f}`) }))}
+          value={format}
+          onValueChange={(v) => setFormat(v as BracketFormat)}
+        />
+      </AdminField>
 
-      <FormField label={t("fieldBestOf")} htmlFor="editor-best-of" className="w-24">
+      <AdminField label={t("fieldBestOf")} htmlFor="editor-best-of" className="w-24">
         <Input id="editor-best-of" type="number" min={1} value={bestOf} onChange={(e) => setBestOf(e.target.value)} />
-      </FormField>
+      </AdminField>
 
-      <FormField label={t("fieldGrandFinalBestOf")} htmlFor="editor-gf-best-of" className="w-24">
+      <AdminField label={t("fieldGrandFinalBestOf")} htmlFor="editor-gf-best-of" className="w-24">
         <Input id="editor-gf-best-of" type="number" min={1} value={grandFinalBestOf} onChange={(e) => setGrandFinalBestOf(e.target.value)} />
-      </FormField>
+      </AdminField>
 
-      <FormField label={t("seedModeLabel")} htmlFor="editor-seed-mode" className="w-48">
-        <Select items={{ seeded: t("seedModeSeeded"), manual: t("seedModeManual") }} value={mode} onValueChange={(v) => v && setMode(v as SeedMode)}>
-          <SelectTrigger id="editor-seed-mode" className="w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="seeded">{t("seedModeSeeded")}</SelectItem>
-            <SelectItem value="manual">{t("seedModeManual")}</SelectItem>
-          </SelectContent>
-        </Select>
-      </FormField>
+      <AdminField label={t("seedModeLabel")} htmlFor="editor-seed-mode" className="w-48">
+        <AdminSelectField
+          id="editor-seed-mode"
+          searchable={false}
+          options={[
+            { value: "seeded", label: t("seedModeSeeded") },
+            { value: "manual", label: t("seedModeManual") },
+          ]}
+          value={mode}
+          onValueChange={(v) => setMode(v as SeedMode)}
+        />
+      </AdminField>
 
       {mode === "manual" && (
-        <FormField label={t("slotCountLabel")} htmlFor="editor-slot-count" className="w-24" hint={t("slotCountHint")}>
+        <AdminField label={t("slotCountLabel")} htmlFor="editor-slot-count" className="w-24" hint={t("slotCountHint")}>
           <Input id="editor-slot-count" type="number" min={2} value={slotCount} onChange={(e) => setSlotCount(e.target.value)} />
-        </FormField>
+        </AdminField>
       )}
 
       <Button onClick={() => setConfirmOpen(true)} disabled={isPending || !canGenerate}>
+        {isPending && <Spinner />}
         {isPending ? t("generating") : t("generateButton")}
       </Button>
 
       {mode === "seeded" && !contiguous && <p className="w-full text-xs text-destructive">{t("seedsNotContiguous")}</p>}
 
-      <ConfirmDialog
+      <AdminConfirmDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={t("generateButton")}
@@ -130,6 +128,7 @@ export function GenerateTemplateForm({
         confirmLabel={t("generateButton")}
         cancelLabel={t("cancel")}
         onConfirm={handleGenerate}
+        destructive
       />
     </div>
   );

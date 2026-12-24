@@ -12,15 +12,15 @@ import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminField } from "@/components/admin/admin-field";
 import { StageStatusSelect } from "@/components/admin/stage-status-select";
 import { createStage, updateStage, type StageFieldErrors } from "@/actions/admin-stages";
 import type { AdminStageRow } from "@/lib/admin-tournament-detail";
 import type { StageStatus } from "@/lib/stage-status";
 import { useGame } from "@/lib/use-game";
+import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
 
 type FormState = {
   name: string;
@@ -105,82 +105,66 @@ export function StageDialog({
   const err = (field: keyof StageFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{stage ? t("editTitle") : t("addTitle")}</DialogTitle>
-          <DialogDescription>{stage ? t("editDescription") : t("addDescription")}</DialogDescription>
-        </DialogHeader>
-
-        <div className="flex flex-col gap-4 py-2">
-          <FormField label={t("fieldName")} htmlFor="stg-name" required error={err("name")}>
-            <Input id="stg-name" value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} aria-invalid={!!fieldErrors.name} />
-          </FormField>
-          <FormField label={t("fieldSequenceOrder")} htmlFor="stg-order" required error={err("sequenceOrder")} hint={t("fieldSequenceOrderHint")}>
-            <Input
-              id="stg-order"
-              type="number"
-              min={1}
-              value={form.sequenceOrder}
-              onChange={(e) => setForm((p) => ({ ...p, sequenceOrder: e.target.value }))}
-              aria-invalid={!!fieldErrors.sequenceOrder}
-            />
-          </FormField>
-          <FormField label={t("fieldStatus")} htmlFor="stg-status" required error={err("status")} hint={t("fieldStatusHint")}>
-            <StageStatusSelect id="stg-status" value={form.status} onChange={(status) => setForm((p) => ({ ...p, status }))} invalid={!!fieldErrors.status} />
-          </FormField>
-          <div className="grid grid-cols-2 gap-4">
-            <FormField label={t("fieldStartDate")} htmlFor="stg-start-date" error={err("startDate")}>
-              <Input
-                id="stg-start-date"
-                type="date"
-                value={form.startDate}
-                onChange={(e) => setForm((p) => ({ ...p, startDate: e.target.value }))}
-                aria-invalid={!!fieldErrors.startDate}
-              />
-            </FormField>
-            <FormField label={t("fieldEndDate")} htmlFor="stg-end-date" error={err("endDate")}>
-              <Input
-                id="stg-end-date"
-                type="date"
-                value={form.endDate}
-                onChange={(e) => setForm((p) => ({ ...p, endDate: e.target.value }))}
-                aria-invalid={!!fieldErrors.endDate}
-              />
-            </FormField>
-          </div>
-          <FormField label={t("fieldMatchWinPoints")} htmlFor="stg-match-win-points" required error={err("matchWinPoints")} hint={t("fieldMatchWinPointsHint")}>
-            <Input
-              id="stg-match-win-points"
-              type="number"
-              min={0}
-              step={1}
-              value={form.matchWinPoints}
-              onChange={(e) => setForm((p) => ({ ...p, matchWinPoints: e.target.value }))}
-              aria-invalid={!!fieldErrors.matchWinPoints}
-            />
-          </FormField>
-          <FormField label={t("fieldLiquipedia")} htmlFor="stg-liquipedia" error={err("liquipediaLink")}>
-            <Input
-              id="stg-liquipedia"
-              type="url"
-              value={form.liquipediaLink}
-              placeholder="https://liquipedia.net/…"
-              onChange={(e) => setForm((p) => ({ ...p, liquipediaLink: e.target.value }))}
-              aria-invalid={!!fieldErrors.liquipediaLink}
-            />
-          </FormField>
-        </div>
-
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSubmit} disabled={isPending}>
-            {isPending ? t("saving") : t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <AdminFormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={stage ? t("editTitle") : t("addTitle")}
+      description={stage ? t("editDescription") : t("addDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+    >
+      <AdminField label={t("fieldName")} htmlFor="stg-name" required error={err("name")}>
+        <Input id="stg-name" value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} aria-invalid={!!fieldErrors.name} />
+      </AdminField>
+      <AdminField label={t("fieldSequenceOrder")} htmlFor="stg-order" required error={err("sequenceOrder")} hint={t("fieldSequenceOrderHint")}>
+        <Input
+          id="stg-order"
+          type="number"
+          min={1}
+          value={form.sequenceOrder}
+          onChange={(e) => setForm((p) => ({ ...p, sequenceOrder: e.target.value }))}
+          aria-invalid={!!fieldErrors.sequenceOrder}
+        />
+      </AdminField>
+      <AdminField label={t("fieldStatus")} htmlFor="stg-status" required error={err("status")} hint={t("fieldStatusHint")}>
+        <StageStatusSelect id="stg-status" value={form.status} onChange={(status) => setForm((p) => ({ ...p, status }))} invalid={!!fieldErrors.status} />
+      </AdminField>
+      <div className="grid grid-cols-2 gap-4">
+        <AdminField label={t("fieldStartDate")} htmlFor="stg-start-date" error={err("startDate")}>
+          <DateInput
+            id="stg-start-date"
+            value={form.startDate}
+            onChange={(v) => setForm((p) => ({ ...p, startDate: v }))}
+            aria-invalid={!!fieldErrors.startDate}
+          />
+        </AdminField>
+        <AdminField label={t("fieldEndDate")} htmlFor="stg-end-date" error={err("endDate")}>
+          <DateInput id="stg-end-date" value={form.endDate} onChange={(v) => setForm((p) => ({ ...p, endDate: v }))} aria-invalid={!!fieldErrors.endDate} />
+        </AdminField>
+      </div>
+      <AdminField label={t("fieldMatchWinPoints")} htmlFor="stg-match-win-points" required error={err("matchWinPoints")} hint={t("fieldMatchWinPointsHint")}>
+        <Input
+          id="stg-match-win-points"
+          type="number"
+          min={0}
+          step={1}
+          value={form.matchWinPoints}
+          onChange={(e) => setForm((p) => ({ ...p, matchWinPoints: e.target.value }))}
+          aria-invalid={!!fieldErrors.matchWinPoints}
+        />
+      </AdminField>
+      <AdminField label={t("fieldLiquipedia")} htmlFor="stg-liquipedia" error={err("liquipediaLink")}>
+        <Input
+          id="stg-liquipedia"
+          type="url"
+          value={form.liquipediaLink}
+          placeholder="https://liquipedia.net/…"
+          onChange={(e) => setForm((p) => ({ ...p, liquipediaLink: e.target.value }))}
+          aria-invalid={!!fieldErrors.liquipediaLink}
+        />
+      </AdminField>
+    </AdminFormDialog>
   );
 }

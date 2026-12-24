@@ -33,7 +33,7 @@ export default async function TeamStaffPage({ params }: { params: Promise<{ team
   const [staff, t] = await Promise.all([getTeamStaff(game, team.organizationId), getTranslations("teamPage")]);
 
   return (
-    <div className="mx-auto max-w-[1000px] px-6 py-7 pb-[70px]">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-7 pb-[70px]">
       <OrganizationMembers
         current={staff.current}
         formers={staff.formers}

@@ -1,0 +1,9 @@
+views:
+  - name: points
+    description: >
+      Ranking points of teams, from tournament placements, stage match wins and manual adjustments.
+    cubes:
+      - join_path: val_points
+        includes: "*"
+        excludes:
+          - id

@@ -10,13 +10,15 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@osthelia/dashboard-ui/components/avatar";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { AdminTableCard } from "@/components/admin/admin-table-card";
 import { AboutTeamMemberDialog } from "@/components/admin/about-team-member-dialog";
 import type { AboutTeamMemberRow, AboutTeamCategoryRow } from "@/lib/admin-about-team";
 
+/** Staff members eligible for the public team section, with their category and visibility. */
 export function AboutTeamMembersPanel({
   members,
   categories,
@@ -32,22 +34,27 @@ export function AboutTeamMembersPanel({
 
   return (
     <div className="flex flex-col gap-3">
-      <h3 className="text-sm font-semibold text-muted-foreground">{t("heading")}</h3>
+      <h3 className="text-sm font-semibold">{t("heading")}</h3>
 
-      {members.length === 0 && <p className="text-sm text-muted-foreground">{t("empty")}</p>}
-
-      {members.length > 0 && (
+      <AdminTableCard>
         <Table>
           <TableHeader>
-            <TableRow>
+            <TableRow className="bg-muted/40 hover:bg-muted/40">
               <TableHead>{t("colMember")}</TableHead>
               <TableHead>{t("colRoles")}</TableHead>
               <TableHead>{t("colCategory")}</TableHead>
               <TableHead>{t("colVisible")}</TableHead>
-              {canManage && <TableHead className="text-right">{t("colActions")}</TableHead>}
+              {canManage && <TableHead className="text-right" />}
             </TableRow>
           </TableHeader>
           <TableBody>
+            {members.length === 0 && (
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={canManage ? 5 : 4} className="h-24 text-center text-muted-foreground">
+                  {t("empty")}
+                </TableCell>
+              </TableRow>
+            )}
             {members.map((member) => {
               const category = member.categoryId !== null ? categoryById.get(member.categoryId) : undefined;
               const displayName = member.name || member.username;
@@ -87,7 +94,7 @@ export function AboutTeamMembersPanel({
             })}
           </TableBody>
         </Table>
-      )}
+      </AdminTableCard>
 
       <AboutTeamMemberDialog member={editing} categories={categories} open={editing !== null} onOpenChange={(open) => !open && setEditing(null)} />
     </div>

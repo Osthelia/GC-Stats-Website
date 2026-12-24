@@ -13,15 +13,15 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormField } from "@/components/admin/form-field";
-import { ImageUploadField } from "@/components/forms/image-upload-field";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
+import { AdminField } from "@/components/admin/admin-field";
+import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
+import { AdminImageUploadField } from "@/components/admin/admin-image-upload";
 import { ResourceImage, RESOURCE_ICON_COMPONENTS } from "@/components/site/resource-image";
 import { saveResourceLink, uploadResourceImage, type ResourceFieldErrors } from "@/actions/admin-resources";
 import {
@@ -80,7 +80,7 @@ export function ResourceLinkDialog({
 
   const set = (key: keyof typeof form, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
   const err = (field: keyof ResourceFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
-  const categoryItems = Object.fromEntries(categories.map((c) => [String(c.id), stripKeepMarks(c.titleEn)]));
+  const categoryOptions = categories.map((c) => ({ value: String(c.id), label: stripKeepMarks(c.titleEn) }));
 
   // A link shows an image or a predefined icon, picking one drops the other.
   const setImageUrl = (imageUrl: string) => setForm((prev) => ({ ...prev, imageUrl, icon: imageUrl ? "" : prev.icon }));
@@ -142,106 +142,93 @@ export function ResourceLinkDialog({
   }
 
   return (
-    <Dialog open onOpenChange={(next) => !next && !isPending && onClose()}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>{link ? t("editLink") : t("createLink")}</DialogTitle>
-          <DialogDescription>{t("dialogDescription")}</DialogDescription>
-        </DialogHeader>
+    <AdminFormDialog
+      open
+      onOpenChange={(next) => !next && onClose()}
+      title={link ? t("editLink") : t("createLink")}
+      description={t("dialogDescription")}
+      submitLabel={isPending ? t("saving") : t("save")}
+      cancelLabel={t("cancel")}
+      onSubmit={handleSubmit}
+      pending={isPending}
+      submitDisabled={isUploading}
+      size="lg"
+    >
+      <AdminField label={t("fieldCategory")} htmlFor="rl-category" required error={err("categoryId")}>
+        <AdminSelectField
+          id="rl-category"
+          options={categoryOptions}
+          value={form.categoryId}
+          onValueChange={(v) => set("categoryId", v)}
+          invalid={!!fieldErrors.categoryId}
+        />
+      </AdminField>
 
-        <div className="flex flex-col gap-4 py-2">
-          <FormField label={t("fieldCategory")} htmlFor="rl-category" required error={err("categoryId")}>
-            <Select items={categoryItems} value={form.categoryId} onValueChange={(v) => set("categoryId", v ?? "")}>
-              <SelectTrigger id="rl-category" className="w-full" aria-invalid={!!fieldErrors.categoryId}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {categories.map((c) => (
-                  <SelectItem key={c.id} value={String(c.id)}>
-                    {stripKeepMarks(c.titleEn)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormField>
+      <AdminField label={t("fieldUrl")} htmlFor="rl-url" required error={err("url")}>
+        <Input id="rl-url" type="url" value={form.url} onChange={(e) => set("url", e.target.value)} aria-invalid={!!fieldErrors.url} />
+      </AdminField>
 
-          <FormField label={t("fieldUrl")} htmlFor="rl-url" required error={err("url")}>
-            <Input id="rl-url" type="url" value={form.url} onChange={(e) => set("url", e.target.value)} aria-invalid={!!fieldErrors.url} />
-          </FormField>
+      <div className="flex flex-col gap-4">
+        <AdminField
+          label={t("fieldTitleEn")}
+          htmlFor="rl-title-en"
+          required
+          error={err("titleEn")}
+          hint={t("keepHint", { example: "{Challengers}", names: RESOURCE_KEPT_TERMS.join(", ") })}
+        >
+          <Input id="rl-title-en" value={form.titleEn} onChange={(e) => set("titleEn", e.target.value)} aria-invalid={!!fieldErrors.titleEn} />
+        </AdminField>
+        <AdminField
+          label={t("fieldDescriptionEn")}
+          htmlFor="rl-desc-en"
+          error={err("descriptionEn")}
+          hint={t("keepHint", { example: "{Challengers}", names: RESOURCE_KEPT_TERMS.join(", ") })}
+        >
+          <Textarea
+            id="rl-desc-en"
+            rows={3}
+            value={form.descriptionEn}
+            onChange={(e) => set("descriptionEn", e.target.value)}
+            aria-invalid={!!fieldErrors.descriptionEn}
+          />
+        </AdminField>
+      </div>
 
-          <div className="flex flex-col gap-4">
-            <FormField
-              label={t("fieldTitleEn")}
-              htmlFor="rl-title-en"
-              required
-              error={err("titleEn")}
-              hint={t("keepHint", { example: "{Challengers}", names: RESOURCE_KEPT_TERMS.join(", ") })}
-            >
-              <Input id="rl-title-en" value={form.titleEn} onChange={(e) => set("titleEn", e.target.value)} aria-invalid={!!fieldErrors.titleEn} />
-            </FormField>
-            <FormField
-              label={t("fieldDescriptionEn")}
-              htmlFor="rl-desc-en"
-              error={err("descriptionEn")}
-              hint={t("keepHint", { example: "{Challengers}", names: RESOURCE_KEPT_TERMS.join(", ") })}
-            >
-              <Textarea
-                id="rl-desc-en"
-                rows={3}
-                value={form.descriptionEn}
-                onChange={(e) => set("descriptionEn", e.target.value)}
-                aria-invalid={!!fieldErrors.descriptionEn}
-              />
-            </FormField>
-          </div>
+      <div className="flex items-end gap-3">
+        <ResourceImage key={form.imageUrl} src={form.imageUrl || null} icon={form.icon} className="size-9" />
+        <AdminField label={t("fieldImageUrl")} htmlFor="rl-image-url" error={err("imageUrl")} className="flex-1">
+          <Input id="rl-image-url" type="url" value={form.imageUrl} onChange={(e) => setImageUrl(e.target.value)} aria-invalid={!!fieldErrors.imageUrl} />
+        </AdminField>
+      </div>
 
-          <div className="flex items-end gap-3">
-            <ResourceImage key={form.imageUrl} src={form.imageUrl || null} icon={form.icon} className="size-9" />
-            <FormField label={t("fieldImageUrl")} htmlFor="rl-image-url" error={err("imageUrl")} className="flex-1">
-              <Input id="rl-image-url" type="url" value={form.imageUrl} onChange={(e) => setImageUrl(e.target.value)} aria-invalid={!!fieldErrors.imageUrl} />
-            </FormField>
-          </div>
-
-          <FormField label={t("fieldUpload")} htmlFor="rl-upload">
-            <div className="flex flex-col gap-2">
-              <ImageUploadField
-                id="rl-upload"
-                preset="logo"
-                file={uploadFile}
-                onChange={setUploadFile}
-                error={uploadError ?? undefined}
-                disabled={isUploading}
-              />
-              <Button type="button" variant="outline" size="sm" className="self-start" onClick={handleUpload} disabled={isUploading || !uploadFile}>
-                {isUploading ? <Loader2 className="size-4 animate-spin" /> : t("uploadButton")}
-              </Button>
-            </div>
-          </FormField>
-
-          <FormField label={t("fieldIcon")} htmlFor="rl-icon" error={err("icon")} hint={t("iconHint")}>
-            <div id="rl-icon" className="flex flex-col gap-2">
-              <span className="text-xs text-muted-foreground">{t("iconGroupSocial")}</span>
-              <div className="flex flex-wrap gap-1.5">{RESOURCE_SOCIAL_ICONS.map((key) => iconButton(key, SOCIAL_NAMES[key]))}</div>
-              <span className="text-xs text-muted-foreground">{t("iconGroupStandard")}</span>
-              <div className="flex flex-wrap gap-1.5">{RESOURCE_STANDARD_ICONS.map((key) => iconButton(key, t(`icon.${key}`)))}</div>
-            </div>
-          </FormField>
-
-          <FormField label={t("fieldOrder")} htmlFor="rl-order" error={err("order")}>
-            <Input id="rl-order" type="number" min="0" value={form.order} onChange={(e) => set("order", e.target.value)} aria-invalid={!!fieldErrors.order} />
-          </FormField>
+      <AdminField label={t("fieldUpload")} htmlFor="rl-upload">
+        <div className="flex flex-col gap-2">
+          <AdminImageUploadField
+            id="rl-upload"
+            preset="logo"
+            file={uploadFile}
+            onChange={setUploadFile}
+            error={uploadError ?? undefined}
+            disabled={isUploading}
+          />
+          <Button type="button" variant="outline" size="sm" className="self-start" onClick={handleUpload} disabled={isUploading || !uploadFile}>
+            {isUploading ? <Spinner /> : t("uploadButton")}
+          </Button>
         </div>
+      </AdminField>
 
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose} disabled={isPending}>
-            {t("cancel")}
-          </Button>
-          <Button onClick={handleSubmit} disabled={isPending || isUploading}>
-            {isPending && <Loader2 className="size-4 animate-spin" />}
-            {isPending ? t("saving") : t("save")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      <AdminField label={t("fieldIcon")} htmlFor="rl-icon" error={err("icon")} hint={t("iconHint")}>
+        <div id="rl-icon" className="flex flex-col gap-2">
+          <span className="text-xs text-muted-foreground">{t("iconGroupSocial")}</span>
+          <div className="flex flex-wrap gap-1.5">{RESOURCE_SOCIAL_ICONS.map((key) => iconButton(key, SOCIAL_NAMES[key]))}</div>
+          <span className="text-xs text-muted-foreground">{t("iconGroupStandard")}</span>
+          <div className="flex flex-wrap gap-1.5">{RESOURCE_STANDARD_ICONS.map((key) => iconButton(key, t(`icon.${key}`)))}</div>
+        </div>
+      </AdminField>
+
+      <AdminField label={t("fieldOrder")} htmlFor="rl-order" error={err("order")}>
+        <Input id="rl-order" type="number" min="0" value={form.order} onChange={(e) => set("order", e.target.value)} aria-invalid={!!fieldErrors.order} />
+      </AdminField>
+    </AdminFormDialog>
   );
 }

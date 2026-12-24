@@ -13,25 +13,22 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ExternalLink, ImageOff, Play } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
 import { AdminEntityLogo } from "@/components/admin/admin-entity-logo";
-import { AdminSortableTh } from "@/components/admin/admin-sortable-th";
+import { AdminSortHead } from "@/components/admin/admin-sort-head";
+import { AdminTableCard } from "@/components/admin/admin-table-card";
+import type { AdminListFilterDef } from "@/components/admin/admin-list-toolbar";
 import { FormattedDate } from "@/components/formatted-date";
-import { cn } from "@/lib/utils";
 import type { RosterWatchRow, SortDirection } from "@/lib/admin-roster-watch";
 
-const VERDICT_STYLES = {
-  roster: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
-  unsure: "border-amber-400/20 bg-amber-400/10 text-amber-300",
-  not_roster: "border-border bg-muted text-muted-foreground",
-} as const;
+const VERDICT_VARIANTS = { roster: "success", unsure: "warning", not_roster: "secondary" } as const;
 
-const STATUS_STYLES: Record<string, string> = {
-  team_edited: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
-  ignored: "border-border bg-muted text-muted-foreground",
-  marked_not_roster: "border-sky-400/20 bg-sky-400/10 text-sky-300",
-  reported_missed: "border-amber-400/20 bg-amber-400/10 text-amber-300",
+const STATUS_VARIANTS: Record<string, "success" | "warning" | "info" | "secondary"> = {
+  team_edited: "success",
+  ignored: "secondary",
+  marked_not_roster: "info",
+  reported_missed: "warning",
 };
 
 function MediaThumb({ media, label }: { media: RosterWatchRow["media"][number]; label: string }) {
@@ -62,45 +59,54 @@ function MediaThumb({ media, label }: { media: RosterWatchRow["media"][number]; 
   );
 }
 
+/** History of the reviewed tweets: search and filters in the card header, sortable columns, pager in the footer. */
 export function RosterWatchPanel({
   rows,
   sortable,
+  pagination,
+  search,
 }: {
   rows: RosterWatchRow[];
   sortable: { pathname: string; sort: string; direction: SortDirection; query: Record<string, string> };
+  pagination: { page: number; totalPages: number; total: number };
+  search: { placeholder: string; value: string; filters: AdminListFilterDef[] };
 }) {
   const t = useTranslations("admin.rosterWatch");
+  const head = (col: string, label: string) => (
+    <AdminSortHead
+      pathname={sortable.pathname}
+      col={col}
+      label={label}
+      currentSort={sortable.sort}
+      currentDirection={sortable.direction}
+      query={sortable.query}
+    />
+  );
 
   return (
-    <div className="overflow-x-auto rounded-md border">
+    <AdminTableCard
+      search={{
+        searchPlaceholder: search.placeholder,
+        searchValue: search.value,
+        filters: search.filters,
+        query: { status: sortable.query.status ?? "", sort: sortable.sort, direction: sortable.direction },
+      }}
+      pager={{ pathname: sortable.pathname, ...pagination, query: sortable.query }}
+    >
       <Table>
         <TableHeader>
-          <TableRow>
-            <AdminSortableTh
-              pathname={sortable.pathname}
-              col="team"
-              label={t("columnTeam")}
-              currentSort={sortable.sort}
-              currentDirection={sortable.direction}
-              query={sortable.query}
-            />
+          <TableRow className="bg-muted/40 hover:bg-muted/40">
+            {head("team", t("columnTeam"))}
             <TableHead>{t("columnTweet")}</TableHead>
             <TableHead>{t("columnType")}</TableHead>
-            <AdminSortableTh
-              pathname={sortable.pathname}
-              col="tweetedAt"
-              label={t("columnDate")}
-              currentSort={sortable.sort}
-              currentDirection={sortable.direction}
-              query={sortable.query}
-            />
+            {head("tweetedAt", t("columnDate"))}
             <TableHead className="text-right">{t("columnReview")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
-            <TableRow>
-              <TableCell colSpan={5} className="py-8 text-center text-sm text-muted-foreground">
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={5} className="h-24 text-center text-muted-foreground">
                 {t("empty")}
               </TableCell>
             </TableRow>
@@ -136,12 +142,8 @@ export function RosterWatchPanel({
               <TableCell className="whitespace-normal">
                 <div className="flex flex-col items-start gap-1.5">
                   <div className="flex flex-wrap gap-1.5">
-                    {row.verdict && (
-                      <Badge variant="outline" className={cn(VERDICT_STYLES[row.verdict])}>
-                        {t(`verdict.${row.verdict}`)}
-                      </Badge>
-                    )}
-                    {row.topic && <Badge variant="outline">{t(`topic.${row.topic}`)}</Badge>}
+                    {row.verdict && <Badge variant={VERDICT_VARIANTS[row.verdict]}>{t(`verdict.${row.verdict}`)}</Badge>}
+                    {row.topic && <Badge variant="secondary">{t(`topic.${row.topic}`)}</Badge>}
                   </div>
                   {row.players.length > 0 && (
                     <span className="text-xs text-muted-foreground">
@@ -155,9 +157,7 @@ export function RosterWatchPanel({
               </TableCell>
               <TableCell className="text-right whitespace-normal">
                 <div className="flex flex-col items-end gap-1">
-                  <Badge variant="outline" className={cn(STATUS_STYLES[row.status])}>
-                    {t(`reviewed.${row.status}`)}
-                  </Badge>
+                  <Badge variant={STATUS_VARIANTS[row.status] ?? "secondary"}>{t(`reviewed.${row.status}`)}</Badge>
                   {row.reviewedByUsername && <span className="text-xs text-muted-foreground">{row.reviewedByUsername}</span>}
                   {row.reviewTopic && <span className="text-xs text-muted-foreground">{t(`topic.${row.reviewTopic}`)}</span>}
                   {row.reviewNote && <span className="max-w-56 whitespace-pre-wrap text-xs text-muted-foreground">{row.reviewNote}</span>}
@@ -167,6 +167,6 @@ export function RosterWatchPanel({
           ))}
         </TableBody>
       </Table>
-    </div>
+    </AdminTableCard>
   );
 }

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GC-Stats - deletable-edge
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -11,6 +11,7 @@
 import { BaseEdge, EdgeLabelRenderer, getBezierPath, type EdgeProps, type Edge } from "@xyflow/react";
 import { useTranslations } from "next-intl";
 import { XIcon } from "lucide-react";
+import { Button } from "@osthelia/dashboard-ui/components/button";
 
 export type DeletableEdgeData = { onDelete: () => void; readOnly: boolean };
 export type DeletableEdgeType = Edge<DeletableEdgeData>;
@@ -35,10 +36,13 @@ export function DeletableEdge({
       <BaseEdge id={id} path={edgePath} style={style} markerEnd={markerEnd} />
       {data && !data.readOnly && (
         <EdgeLabelRenderer>
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="icon-xs"
             title={t("deleteLinkTitle")}
-            className="nodrag nopan pointer-events-auto absolute flex size-4 cursor-pointer items-center justify-center rounded-full border bg-background text-muted-foreground shadow-sm transition-colors hover:border-destructive hover:bg-destructive hover:text-destructive-foreground"
+            aria-label={t("deleteLinkTitle")}
+            className="nodrag nopan pointer-events-auto absolute size-4 cursor-pointer rounded-full text-muted-foreground hover:border-destructive hover:bg-destructive hover:text-destructive-foreground"
             style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)` }}
             onClick={(e) => {
               e.stopPropagation();
@@ -46,7 +50,7 @@ export function DeletableEdge({
             }}
           >
             <XIcon className="size-2.5" />
-          </button>
+          </Button>
         </EdgeLabelRenderer>
       )}
     </>

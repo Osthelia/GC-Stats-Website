@@ -12,11 +12,12 @@
 
 "use server";
 
-import { and, eq, gte, inArray, lt, ne, sql } from "drizzle-orm";
+import { and, eq, gte, inArray, lt, ne, sql, type SQL } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { after } from "next/server";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
+import { MAX_NUMBER } from "@/lib/admin-validation";
 import { requireActorPermission } from "@/lib/rbac";
 import { matchTag } from "@/lib/cache-tags";
 import { isValidTimezone, parseIsoInstant, zonedInputToIso } from "@/lib/datetime-local";
@@ -77,10 +78,15 @@ export async function bulkPatchMatches(game: GameSlug, tournamentId: number, inp
   if (containerIds.length === 0) return { ok: true, count: 0 };
 
   const conditions = [inArray(matches.containerId, containerIds)];
-  if (input.dateFrom) conditions.push(gte(matches.scheduledAt, new Date(zonedInputToIso(`${input.dateFrom}T00:00`, input.timeZone)!)));
+  if (input.dateFrom) {
+    const start = dayStart(input.dateFrom, input.timeZone);
+    if (!start) return { ok: false, fieldErrors: { dateFrom: "invalid" } };
+    conditions.push(gte(matches.scheduledAt, start));
+  }
   if (input.dateTo) {
-    const nextDay = new Date(new Date(`${input.dateTo}T00:00:00Z`).getTime() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-    conditions.push(lt(matches.scheduledAt, new Date(zonedInputToIso(`${nextDay}T00:00`, input.timeZone)!)));
+    const end = dayStart(nextDate(input.dateTo), input.timeZone);
+    if (!end) return { ok: false, fieldErrors: { dateTo: "invalid" } };
+    conditions.push(lt(matches.scheduledAt, end));
   }
 
   const updated = await db.transaction(async (tx) => {
@@ -108,6 +114,19 @@ export async function bulkPatchMatches(game: GameSlug, tournamentId: number, inp
   if (gameHasDataDragon(game) && updated.length > 0) after(() => ensurePatchCatalog(patch));
 
   return { ok: true, count: updated.length };
+}
+
+/** First instant of the local day `date` (YYYY-MM-DD) in `timeZone`, null when it cannot be resolved. */
+function dayStart(date: string, timeZone: string): Date | null {
+  const iso = zonedInputToIso(`${date}T00:00`, timeZone);
+  if (!iso) return null;
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+/** The calendar day after `date` (YYYY-MM-DD). */
+function nextDate(date: string): string {
+  return new Date(new Date(`${date}T00:00:00Z`).getTime() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
 export type BulkCreateInput = { containerId: number | null; count: string; scheduledAt: string; bestOf: string };
@@ -173,6 +192,88 @@ export async function bulkCreateMatches(game: GameSlug, tournamentId: number, in
   });
 
   return { ok: true, count: created.length };
+}
+
+export type BulkDateScope = "round" | "currentDate";
+/** `timeZone` is the admin timezone `currentDate` (a day) is read in. */
+export type BulkDateInput = {
+  containerId: number | null;
+  scope: BulkDateScope;
+  round: string;
+  currentDate: string;
+  scheduledAt: string;
+  timeZone: string;
+};
+export type BulkDateField = "containerId" | "scope" | "round" | "currentDate" | "scheduledAt";
+export type BulkDateFieldErrors = Partial<Record<BulkDateField, string>>;
+export type BulkDateResult = { ok: true; count: number } | { ok: false; fieldErrors: BulkDateFieldErrors };
+
+/**
+ * Sets the same date/time on every match of the tournament selected either by
+ * round (optionally within one container) or by the day they are currently
+ * scheduled on (read in the admin timezone).
+ */
+export async function bulkSetMatchDates(game: GameSlug, tournamentId: number, input: BulkDateInput): Promise<BulkDateResult> {
+  const { matches } = gameTables(game);
+  const actorUserId = await requireTournamentsActor(game);
+
+  const fieldErrors: BulkDateFieldErrors = {};
+
+  const containerIds = await tournamentContainerIds(game, tournamentId, input.containerId);
+  if (containerIds === "notFound") fieldErrors.containerId = "containerNotFound";
+
+  const conditions: SQL[] = [];
+  if (input.scope === "round") {
+    const round = Number(input.round);
+    if (!input.round) fieldErrors.round = "required";
+    else if (!Number.isInteger(round) || round < 1 || round > MAX_NUMBER) fieldErrors.round = "invalid";
+    else conditions.push(eq(matches.round, round));
+  } else if (input.scope === "currentDate") {
+    if (!input.currentDate) fieldErrors.currentDate = "required";
+    else if (!isValidDate(input.currentDate) || !isValidTimezone(input.timeZone)) fieldErrors.currentDate = "invalid";
+    else {
+      const start = dayStart(input.currentDate, input.timeZone);
+      const end = dayStart(nextDate(input.currentDate), input.timeZone);
+      if (!start || !end) fieldErrors.currentDate = "invalid";
+      else conditions.push(gte(matches.scheduledAt, start), lt(matches.scheduledAt, end));
+    }
+  } else {
+    fieldErrors.scope = "invalid";
+  }
+
+  const scheduledDate = input.scheduledAt ? parseIsoInstant(input.scheduledAt) : null;
+  if (!input.scheduledAt) fieldErrors.scheduledAt = "required";
+  else if (!scheduledDate) fieldErrors.scheduledAt = "invalid";
+
+  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+  if (containerIds === "notFound" || !scheduledDate) throw new Error("unreachable");
+  if (containerIds.length === 0) return { ok: true, count: 0 };
+
+  const updated = await db.transaction(async (tx) => {
+    const rows = await tx
+      .update(matches)
+      .set({ scheduledAt: scheduledDate })
+      .where(and(inArray(matches.containerId, containerIds), ...conditions))
+      .returning({ id: matches.id });
+    if (rows.length > 0) {
+      await logActivity(
+        {
+          game,
+          subject: "tournament",
+          subjectId: tournamentId,
+          event: "updated",
+          description: `Set date ${scheduledDate.toISOString()} on ${rows.length} matches of tournament #${tournamentId}`,
+          actorUserId,
+          properties: { section: "bulkDate", scope: input.scope, scheduledAt: scheduledDate.toISOString(), matchIds: rows.map((r) => r.id) },
+        },
+        tx,
+      );
+    }
+    return rows;
+  });
+  for (const r of updated) updateTag(matchTag(game, r.id));
+
+  return { ok: true, count: updated.length };
 }
 
 export type MatchStatus = "pending" | "live" | "completed";

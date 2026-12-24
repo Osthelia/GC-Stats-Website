@@ -9,7 +9,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
-import { VerifyEmailStatus } from "@/components/auth/verify-email-status";
+import { VerifyEmailStatus } from "@/components/osthelia/verify-email-status";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -22,11 +22,11 @@ export default async function VerifyEmailPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ email?: string; token?: string }>;
+  searchParams: Promise<{ token?: string; verified?: string; error?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale as AppLocale);
-  const { email, token } = await searchParams;
+  const { token, verified, error } = await searchParams;
 
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "auth.verifyEmail" });
 
@@ -35,7 +35,7 @@ export default async function VerifyEmailPage({
       <div className="mb-8 max-w-[420px] text-center">
         <h1 className="mb-2 text-[30px] font-bold tracking-tight text-neutral-50">{t("title")}</h1>
       </div>
-      <VerifyEmailStatus email={email ?? null} token={token ?? null} />
+      <VerifyEmailStatus token={token ?? null} verified={verified === "1"} error={error ?? null} />
     </div>
   );
 }

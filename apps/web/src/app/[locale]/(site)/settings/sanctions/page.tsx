@@ -13,7 +13,7 @@ import { redirect, Link } from "@/i18n/navigation";
 import { getCurrentUserId } from "@/lib/session";
 import { listOwnSanctions } from "@/lib/settings-sanctions";
 import { SANCTION_COLORS } from "@/lib/sanction-constants";
-import { SettingsNav } from "@/components/settings/settings-nav";
+import { SettingsShell } from "@/components/settings/settings-shell";
 import { FormattedDate } from "@/components/formatted-date";
 import { ListPagination } from "@/components/filters/list-pagination";
 
@@ -50,14 +50,7 @@ export default async function MySanctionsPage({ params, searchParams }: { params
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "accountSettings.sanctions" });
 
   return (
-    <div className="mx-auto max-w-[1000px] px-6 pt-16 pb-28">
-      <div className="mb-8">
-        <h1 className="mb-2 text-[28px] font-bold tracking-tight text-neutral-50">{t("title")}</h1>
-        <p className="text-[14.5px] text-neutral-400">{t("subtitle")}</p>
-      </div>
-
-      <SettingsNav active="sanctions" />
-
+    <SettingsShell active="sanctions" title={t("title")} subtitle={t("subtitle")}>
       {rows.length === 0 ? (
         <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">
           {t("empty")}
@@ -94,6 +87,6 @@ export default async function MySanctionsPage({ params, searchParams }: { params
         nextLabel={t("next")}
         pageOfLabel={t("pageOf", { page, total: totalPages })}
       />
-    </div>
+    </SettingsShell>
   );
 }

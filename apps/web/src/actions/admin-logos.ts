@@ -13,15 +13,18 @@
 
 "use server";
 
-import { and, eq, isNull, ne, sql } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { logos, organizations, PERMISSIONS, gameTables } from "@gc-stats/db";
 import { tryStoreLogoPair, tryReplaceLogoFiles, deleteLogoFiles, validateImageBuffer, MAX_IMAGE_BYTES } from "@gc-stats/storage";
 import { requireActorPermission } from "@/lib/rbac";
-import { closeRange, isRangeOrderInvalid, openRangeFrom } from "@/lib/daterange";
-import { logoGameClause, logoGameOf, type LogoEntityType } from "@/lib/admin-logos";
+import { closeRange, isRangeOrderInvalid, utcDayBound, utcDayPeriod } from "@/lib/daterange";
+import { logoGameClause, logoGameOf, planLogoPeriod, type LogoConflict, type LogoEntityType } from "@/lib/admin-logos";
 import { logActivity, type ActivityLogClient, type ActivitySubject } from "@/lib/activity-log";
 import type { GameSlug } from "@gc-stats/db/game";
+import { sendOrganizationLogo } from "@/lib/osthelia-organizations";
+
+export type { LogoConflict };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const THEMES = ["light", "dark"] as const;
@@ -84,14 +87,16 @@ async function entityExists(game: GameSlug, entityType: LogoEntityType, entityId
 
 export type UploadLogoField = "file" | "theme" | "from" | "until";
 export type UploadLogoFieldErrors = Partial<Record<UploadLogoField, string>>;
-export type UploadLogoResult = { ok: true } | { ok: false; fieldErrors: UploadLogoFieldErrors };
+export type UploadLogoResult = { ok: true } | { ok: false; fieldErrors: UploadLogoFieldErrors; conflict?: LogoConflict };
 
 /**
  * Mirrors V1's LogoUploadService::storeLogoPair + HasLogo history semantics
  * (acceptWithHistory): stores a fresh full+thumbnail WebP pair under a new
  * uuid, then either opens a new "current" period (closing whatever was
  * previously open for the same entity+theme) or inserts a dated historical
- * entry when `until` is given.
+ * entry when `until` is given. An empty `from` means "since forever". An
+ * ongoing upload starting the same day as the current logo replaces it, any
+ * other overlap is refused.
  */
 export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityType, entityId: number, formData: FormData): Promise<UploadLogoResult> {
   const { userId: actorUserId } = await requireActorPermission(permissionFor(entityType), game);
@@ -100,7 +105,7 @@ export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityTyp
 
   const file = formData.get("file");
   const themeRaw = String(formData.get("theme") ?? "").trim();
-  const from = String(formData.get("from") ?? "").trim() || new Date().toISOString().slice(0, 10);
+  const from = String(formData.get("from") ?? "").trim();
   const until = String(formData.get("until") ?? "").trim();
 
   if (!(file instanceof File) || file.size === 0) fieldErrors.file = "required";
@@ -112,7 +117,7 @@ export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityTyp
     else theme = themeRaw;
   }
 
-  if (!DATE_RE.test(from)) fieldErrors.from = "invalidDate";
+  if (from && !DATE_RE.test(from)) fieldErrors.from = "invalidDate";
   if (until && !DATE_RE.test(until)) fieldErrors.until = "invalidDate";
   if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";
 
@@ -122,6 +127,9 @@ export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityTyp
   // still exists before doing any real work (upload, DB write).
   if (!(await entityExists(game, entityType, entityId))) return { ok: false, fieldErrors: { file: "notFound" } };
 
+  const plan = await planLogoPeriod(game, entityType, entityId, theme, from, until, { replaceSameStart: true });
+  if (plan.conflict) return { ok: false, fieldErrors: { from: "overlap" }, conflict: plan.conflict };
+
   const buffer = Buffer.from(await (file as File).arrayBuffer());
   const validation = await validateImageBuffer(buffer);
   if (!validation.ok) return { ok: false, fieldErrors: { file: validation.error } };
@@ -130,30 +138,20 @@ export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityTyp
   if (!storedResult.ok) return { ok: false, fieldErrors: { file: storedResult.error } };
   const stored = storedResult.logo;
 
-  const period = until ? `[${from},${until})` : openRangeFrom(from);
-  const isOngoing = !until;
+  const period = utcDayPeriod(from, until);
 
   try {
     await db.transaction(async (tx) => {
-      if (isOngoing) {
-        const openElsewhere = await tx
-          .select({ id: logos.id, period: logos.period })
-          .from(logos)
-          .where(
-            and(
-              eq(logos.entityType, entityType),
-              logoGameClause(entityType, game),
-              eq(logos.entityId, entityId),
-              theme ? eq(logos.theme, theme) : isNull(logos.theme),
-              sql`${logos.period} @> CURRENT_TIMESTAMP`,
-            ),
-          );
-        for (const row of openElsewhere) {
-          await tx
-            .update(logos)
-            .set({ period: closeRange(row.period, from) })
-            .where(eq(logos.id, row.id));
-        }
+      for (const row of plan.toClose) {
+        await tx
+          .update(logos)
+          .set({ period: closeRange(row.period, utcDayBound(from)) })
+          .where(eq(logos.id, row.id));
+      }
+
+      for (const row of plan.toReplace) {
+        await tx.delete(logos).where(eq(logos.id, row.id));
+        await logLogoChange(tx, game, entityType, entityId, actorUserId, "Deleted", row.id);
       }
 
       await tx.insert(logos).values({ id: stored.id, entityType, entityId, game: logoGameOf(entityType, game), period, theme, isVisible: true });
@@ -165,13 +163,17 @@ export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityTyp
     console.error("[logos] database write failed (%s #%d)", entityType, entityId, error);
     return { ok: false, fieldErrors: { file: "saveFailed" } };
   }
+  if (entityType === "organization") await sendOrganizationLogo(entityId);
+
+  // Only once the rows are gone for good, a rolled back write keeps its files.
+  for (const row of plan.toReplace) await deleteLogoFiles(entityType, row.id).catch(() => {});
 
   return { ok: true };
 }
 
 export type UpdateLogoField = "file" | "theme" | "from" | "until";
 export type UpdateLogoFieldErrors = Partial<Record<UpdateLogoField, string>>;
-export type UpdateLogoResult = { ok: true } | { ok: false; fieldErrors: UpdateLogoFieldErrors };
+export type UpdateLogoResult = { ok: true } | { ok: false; fieldErrors: UpdateLogoFieldErrors; conflict?: LogoConflict };
 
 /**
  * Edits an existing logo entry in place (theme/dates), and optionally the
@@ -207,11 +209,14 @@ export async function updateEntityLogo(game: GameSlug, entityType: LogoEntityTyp
     else theme = themeRaw;
   }
 
-  if (!DATE_RE.test(from)) fieldErrors.from = "invalidDate";
+  if (from && !DATE_RE.test(from)) fieldErrors.from = "invalidDate";
   if (until && !DATE_RE.test(until)) fieldErrors.until = "invalidDate";
   if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+
+  const plan = await planLogoPeriod(game, entityType, existing.entityId, theme, from, until, { excludeId: logoId });
+  if (plan.conflict) return { ok: false, fieldErrors: { from: "overlap" }, conflict: plan.conflict };
 
   let buffer: Buffer | null = null;
   if (hasFile) {
@@ -227,35 +232,25 @@ export async function updateEntityLogo(game: GameSlug, entityType: LogoEntityTyp
     if (!replaced.ok) return { ok: false, fieldErrors: { file: replaced.error } };
   }
 
-  const period = until ? `[${from},${until})` : openRangeFrom(from);
-  const isOngoing = !until;
+  const period = utcDayPeriod(from, until);
 
-  await db.transaction(async (tx) => {
-    if (isOngoing) {
-      const openElsewhere = await tx
-        .select({ id: logos.id, period: logos.period })
-        .from(logos)
-        .where(
-          and(
-            eq(logos.entityType, entityType),
-            logoGameClause(entityType, game),
-            eq(logos.entityId, existing.entityId),
-            theme ? eq(logos.theme, theme) : isNull(logos.theme),
-            ne(logos.id, logoId),
-            sql`${logos.period} @> CURRENT_TIMESTAMP`,
-          ),
-        );
-      for (const row of openElsewhere) {
+  try {
+    await db.transaction(async (tx) => {
+      for (const row of plan.toClose) {
         await tx
           .update(logos)
-          .set({ period: closeRange(row.period, from) })
+          .set({ period: closeRange(row.period, utcDayBound(from)) })
           .where(eq(logos.id, row.id));
       }
-    }
 
-    await tx.update(logos).set({ theme, period }).where(eq(logos.id, logoId));
-    await logLogoChange(tx, game, entityType, existing.entityId, actorUserId, "Updated", logoId);
-  });
+      await tx.update(logos).set({ theme, period }).where(eq(logos.id, logoId));
+      await logLogoChange(tx, game, entityType, existing.entityId, actorUserId, "Updated", logoId);
+    });
+  } catch (error) {
+    console.error("[logos] database write failed (%s logo %s)", entityType, logoId, error);
+    return { ok: false, fieldErrors: { file: "saveFailed" } };
+  }
+  if (entityType === "organization") await sendOrganizationLogo(existing.entityId);
 
   return { ok: true };
 }
@@ -277,6 +272,7 @@ export async function deleteEntityLogo(game: GameSlug, entityType: LogoEntityTyp
     await logLogoChange(tx, game, entityType, row.entityId, actorUserId, "Deleted", logoId);
   });
   await deleteLogoFiles(entityType, logoId).catch(() => {});
+  if (entityType === "organization") await sendOrganizationLogo(row.entityId);
 
   return { ok: true };
 }

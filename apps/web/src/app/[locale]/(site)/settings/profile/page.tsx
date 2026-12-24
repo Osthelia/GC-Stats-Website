@@ -11,10 +11,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { redirect } from "@/i18n/navigation";
 import { getCurrentUserId } from "@/lib/session";
-import { getMyProfile } from "@/actions/user-profile";
 import { publicGames } from "@/lib/public-games";
-import { SettingsNav } from "@/components/settings/settings-nav";
-import { ProfileSettingsForm } from "@/components/settings/profile-settings-form";
+import { SettingsShell } from "@/components/settings/settings-shell";
+import { ProfileSettings } from "@/components/osthelia/profile-settings";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -32,19 +31,11 @@ export default async function ProfileSettingsPage({ params }: { params: Promise<
     return null;
   }
 
-  const profile = await getMyProfile();
   const t = await getTranslations("accountSettings");
 
   return (
-    <div className="mx-auto max-w-[1000px] px-6 pt-16 pb-28">
-      <div className="mb-8">
-        <h1 className="mb-2 text-[28px] font-bold tracking-tight text-neutral-50">{t("profile.heading")}</h1>
-        <p className="text-[14.5px] text-neutral-400">{t("profile.description")}</p>
-      </div>
-
-      <SettingsNav active="profile" />
-
-      <ProfileSettingsForm profile={profile} games={publicGames()} />
-    </div>
+    <SettingsShell active="profile" title={t("profile.heading")} subtitle={t("profile.description")}>
+      <ProfileSettings games={publicGames()} />
+    </SettingsShell>
   );
 }

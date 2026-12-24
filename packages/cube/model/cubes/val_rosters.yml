@@ -1,0 +1,29 @@
+# One row per stint of a person in a team, see packages/db/drizzle (schema "cube").
+cubes:
+  - name: val_rosters
+    sql_table: cube.val_rosters
+    public: false
+
+    dimensions:
+      - { name: id, sql: id, type: number, primary_key: true }
+      - { name: team_id, sql: team_id, type: number }
+      - { name: team_name, sql: team_name, type: string }
+      - { name: player_id, sql: player_id, type: number }
+      - { name: player_handle, sql: player_handle, type: string, description: "Person: player or staff" }
+      - { name: player_country_code, sql: player_country_code, type: string }
+      - { name: role, sql: role, type: string, description: "player, player-igl, sub, coach, assistant coach, performance coach, analyst or manager" }
+      - { name: joined_at, sql: "{CUBE}.joined_at::timestamp", type: time }
+      - { name: left_at, sql: "{CUBE}.left_at::timestamp", type: time }
+      - { name: is_current, sql: is_current, type: boolean, description: "Still on the team" }
+      - { name: is_inactive, sql: is_inactive, type: boolean, description: "On the team but not playing" }
+      - { name: days_in_team, sql: days_in_team, type: number }
+
+    measures:
+      - name: total_players
+        description: "Distinct people, staff included unless filtered by role"
+        type: count_distinct
+        sql: "{CUBE}.player_handle"
+      - name: total_stints
+        type: count
+      - { name: avg_days_in_team, sql: days_in_team, type: avg }
+      - { name: max_days_in_team, sql: days_in_team, type: max }

@@ -11,11 +11,13 @@
 import { useState, useTransition } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { ExternalLink, Gavel, ImageOff, Loader2, ShieldCheck } from "lucide-react";
+import { ExternalLink, Gavel, ImageOff, ShieldCheck } from "lucide-react";
 import { useRouter, Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Card, CardContent } from "@osthelia/dashboard-ui/components/card";
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@osthelia/dashboard-ui/components/empty";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
 import { DiscordImageSanctionDialog } from "@/components/admin/discord-image-sanction-dialog";
 import { verifyDiscordImage } from "@/actions/admin-discord-images";
 import type { AdminDiscordImageRow } from "@/lib/admin-discord-image-reviews";
@@ -27,7 +29,7 @@ function ReviewImage({ src, alt }: { src: string; alt: string }) {
     <div className="relative aspect-video w-full bg-muted/30">
       {state === "loading" && (
         <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
-          <Loader2 className="size-5 animate-spin" />
+          <Spinner className="size-5" />
         </div>
       )}
       {state === "failed" ? (
@@ -65,15 +67,26 @@ export function DiscordImageReviewsPanel({ rows, canManage }: { rows: AdminDisco
   }
 
   if (rows.length === 0) {
-    return <div className="rounded-md border py-8 text-center text-sm text-muted-foreground">{t("empty")}</div>;
+    return (
+      <Card className="py-0">
+        <Empty>
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <ShieldCheck />
+            </EmptyMedia>
+            <EmptyTitle>{t("empty")}</EmptyTitle>
+          </EmptyHeader>
+        </Empty>
+      </Card>
+    );
   }
 
   return (
     <>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {rows.map((row) => (
-          <Card key={row.id} size="sm">
-            <CardContent className="flex flex-col gap-3">
+          <Card key={row.id} className="gap-3 py-4">
+            <CardContent className="flex flex-col gap-3 px-4">
               <a
                 href={row.imageUrl}
                 target="_blank"
@@ -90,16 +103,8 @@ export function DiscordImageReviewsPanel({ rows, canManage }: { rows: AdminDisco
               <div className="flex flex-col gap-1 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline">{t(`event.${row.event}`)}</Badge>
-                  {row.guildBlacklisted && (
-                    <Badge variant="outline" className="border-destructive/20 bg-destructive/10 text-destructive">
-                      {t("guildBlacklisted")}
-                    </Badge>
-                  )}
-                  {row.userBlacklisted && (
-                    <Badge variant="outline" className="border-destructive/20 bg-destructive/10 text-destructive">
-                      {t("userBlacklisted")}
-                    </Badge>
-                  )}
+                  {row.guildBlacklisted && <Badge variant="destructive">{t("guildBlacklisted")}</Badge>}
+                  {row.userBlacklisted && <Badge variant="destructive">{t("userBlacklisted")}</Badge>}
                 </div>
                 <p className="text-muted-foreground">
                   {t("server")} <span className="font-mono text-foreground">{row.guildId}</span>
@@ -121,11 +126,11 @@ export function DiscordImageReviewsPanel({ rows, canManage }: { rows: AdminDisco
               {canManage && (
                 <div className="flex gap-2">
                   <Button size="sm" variant="outline" className="flex-1" disabled={isPending} onClick={() => handleVerify(row)}>
-                    {verifyingId === row.id ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
+                    {verifyingId === row.id ? <Spinner /> : <ShieldCheck />}
                     {t("verifyButton")}
                   </Button>
                   <Button size="sm" variant="destructive" className="flex-1" disabled={isPending} onClick={() => setSanctioning(row)}>
-                    <Gavel className="size-4" />
+                    <Gavel />
                     {t("sanctionButton")}
                   </Button>
                 </div>

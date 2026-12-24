@@ -14,11 +14,12 @@
 import { useState, useTransition } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Check, CheckCircle2, ChevronDown, Copy, ExternalLink, Loader2, RotateCcw } from "lucide-react";
+import { Check, CheckCircle2, ChevronDown, Copy, ExternalLink, RotateCcw } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
 import { AdminEntityLogo } from "@/components/admin/admin-entity-logo";
 import { setTeamRequestStatus } from "@/actions/admin-team-requests";
 import { contactHref } from "@/lib/team-requests/contact";
@@ -62,7 +63,7 @@ function RequestRow({ row, canManage }: { row: TeamRequestRow; canManage: boolea
   }
 
   return (
-    <li className="flex flex-col gap-2 px-3 py-2.5">
+    <li className="flex flex-col gap-2 px-4 py-3">
       <div className="flex flex-wrap items-center gap-3">
         <AdminEntityLogo src={row.teamLogoUrl} alt={row.teamName} sizeClassName="size-9" />
         <div className="min-w-0 flex-1">
@@ -82,31 +83,20 @@ function RequestRow({ row, canManage }: { row: TeamRequestRow; canManage: boolea
           ))}
         </div>
         {href && (
-          <Button variant="outline" size="sm" className="active:scale-95" render={<a href={href} target="_blank" rel="noopener noreferrer" />}>
-            <ExternalLink className="size-4" />
-            {t("openContact")}
+          <Button variant="outline" size="sm" asChild>
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              <ExternalLink />
+              {t("openContact")}
+            </a>
           </Button>
         )}
-        <Button type="button" variant="outline" size="sm" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="active:scale-95">
+        <Button type="button" variant="outline" size="sm" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
           {t("message")}
         </Button>
         {canManage && (
-          <Button
-            type="button"
-            size="sm"
-            variant={row.status === "pending" ? "default" : "outline"}
-            onClick={changeStatus}
-            disabled={isPending}
-            className="active:scale-95"
-          >
-            {isPending ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : row.status === "pending" ? (
-              <Check className="size-4" />
-            ) : (
-              <RotateCcw className="size-4" />
-            )}
+          <Button type="button" size="sm" variant={row.status === "pending" ? "default" : "outline"} onClick={changeStatus} disabled={isPending}>
+            {isPending ? <Spinner /> : row.status === "pending" ? <Check className="size-4" /> : <RotateCcw className="size-4" />}
             {t(row.status === "pending" ? "markDone" : "reopen")}
           </Button>
         )}
@@ -114,8 +104,8 @@ function RequestRow({ row, canManage }: { row: TeamRequestRow; canManage: boolea
       {open && (
         <div className="flex flex-col gap-2 rounded-md border bg-muted/30 p-3">
           <pre className="font-sans text-sm break-words whitespace-pre-wrap">{row.message}</pre>
-          <Button type="button" variant="outline" size="sm" onClick={copy} className="w-fit active:scale-95">
-            {copied ? <CheckCircle2 className="size-4 text-emerald-500" /> : <Copy className="size-4" />}
+          <Button type="button" variant="outline" size="sm" onClick={copy} className="w-fit">
+            {copied ? <CheckCircle2 className="size-4 text-success" /> : <Copy className="size-4" />}
             {copied ? tBuilder("copied") : tBuilder("copy")}
           </Button>
         </div>
@@ -127,9 +117,9 @@ function RequestRow({ row, canManage }: { row: TeamRequestRow; canManage: boolea
 export function TeamRequestsTable({ rows, canManage }: { rows: TeamRequestRow[]; canManage: boolean }) {
   const t = useTranslations("admin.teamRequests.table");
 
-  if (rows.length === 0) return <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">{t("empty")}</p>;
+  if (rows.length === 0) return <p className="p-6 text-center text-sm text-muted-foreground">{t("empty")}</p>;
   return (
-    <ul className="divide-y rounded-lg border">
+    <ul className="divide-y">
       {rows.map((row) => (
         <RequestRow key={row.id} row={row} canManage={canManage} />
       ))}

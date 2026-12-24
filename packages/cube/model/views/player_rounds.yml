@@ -1,0 +1,9 @@
+views:
+  - name: player_rounds
+    description: >
+      What each player did in each round, one row per player per round: kills by weapon, first kill and death, survival, KAST, damage, weapon and armor bought, credits, clutch, plant, defuse, with the state and outcome of the round. Use it for round conditions on a player, e.g. the round win rate when a player gets an Operator kill (operator_kills gte 1).
+    cubes:
+      - join_path: val_round_players
+        includes: "*"
+        excludes:
+          - id

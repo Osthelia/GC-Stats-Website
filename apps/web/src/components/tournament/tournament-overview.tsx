@@ -17,7 +17,7 @@ import { groupBracketContainers } from "@/lib/bracket-group-containers";
 import type { PublicStage, PublicStageSummary } from "@/lib/tournament-bracket-data";
 import type { GameSlug } from "@gc-stats/db/game";
 
-/** A stage's own explicit dates only (never derived from its matches) — mirrors V1's phase tab exactly (`d M` / `d M – d M Y`), just with our "→" instead of V1's en dash (CLAUDE.md: no dashes in text). Calendar dates, no time-of-day, so formatted in UTC to avoid a viewer-timezone shift landing on the wrong day. */
+/** A stage's own explicit dates only (never derived from its matches) — mirrors V1's phase tab exactly (`d M` / `d M – d M Y`), just with our "→" instead of V1's en dash. Calendar dates, no time-of-day, so formatted in UTC to avoid a viewer-timezone shift landing on the wrong day. */
 function formatStageDateRange(stage: Pick<PublicStage, "startDate" | "endDate">, locale: string): string | null {
   if (!stage.startDate && !stage.endDate) return null;
   const fmt = (iso: string, withYear: boolean) =>

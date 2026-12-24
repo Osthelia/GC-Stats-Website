@@ -179,6 +179,7 @@ async function planPeople(game: GameSlug, tournamentId: number, plan: ImportPlan
     if (isEmpty(person.firstName) && infobox.firstName) items.push({ field: "firstName", oldValue: null, newValue: infobox.firstName });
     if (isEmpty(person.lastName) && infobox.lastName) items.push({ field: "lastName", oldValue: null, newValue: infobox.lastName });
     if (isEmpty(person.countryCode) && infobox.countryCode) items.push({ field: "countryCode", oldValue: null, newValue: infobox.countryCode });
+    if (!person.birthDate && infobox.birthDate) items.push({ field: "birthDate", oldValue: null, newValue: infobox.birthDate });
     for (const key of IMPORT_SOCIAL_KEYS) {
       const url = infobox.socials[key];
       if (url && isEmpty(socials[key])) items.push({ field: `socials.${key}`, oldValue: null, newValue: url });

@@ -17,7 +17,7 @@ import { visiblePerson } from "@/lib/ghost-visibility";
 import { organizations, newsAuthors, gameTables, leagueTablesOf, valorantTables, valorantTablesOf } from "@gc-stats/db";
 import { sortLanes, sortPatchesNewestFirst, type LeagueRole } from "@gc-stats/lol-stats-engine";
 import { resolveEntryLanes, type EntryLanes } from "@/lib/roster-lanes";
-import { displayRosterRole } from "@/lib/roster-roles";
+import { displayRosterRole, ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 import { rangeLower, rangeUpper } from "@/lib/daterange";
 import { rosterPeriodIsDated } from "@/lib/roster-sql";
 import { getEntityLogos, themedLogoUrls, getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
@@ -35,9 +35,11 @@ export type PlayerPageInfo = {
   handle: string;
   firstName: string | null;
   lastName: string | null;
+  aliases: string[];
   countryCode: string | null;
   secondaryCountryCode: string | null;
   pronouns: number | null;
+  birthDate: string | null;
   bio: string | null;
   socials: Record<string, string>;
   liquipediaLink: string | null;
@@ -57,9 +59,11 @@ export const getPlayerPageInfo = cache(async (game: GameSlug, id: number): Promi
         handle: people.handle,
         firstName: people.firstName,
         lastName: people.lastName,
+        aliases: people.aliases,
         countryCode: people.countryCode,
         secondaryCountryCode: people.secondaryCountryCode,
         pronouns: people.pronouns,
+        birthDate: people.birthDate,
         bio: people.bio,
         socials: people.socials,
         liquipediaLink: people.liquipediaLink,
@@ -79,9 +83,11 @@ export const getPlayerPageInfo = cache(async (game: GameSlug, id: number): Promi
     handle: row.handle,
     firstName: row.firstName,
     lastName: row.lastName,
+    aliases: Array.isArray(row.aliases) ? (row.aliases as string[]) : [],
     countryCode: row.countryCode,
     secondaryCountryCode: row.secondaryCountryCode,
     pronouns: row.pronouns,
+    birthDate: row.birthDate,
     bio: row.bio,
     socials: (row.socials as Record<string, string>) ?? {},
     liquipediaLink: row.liquipediaLink,
@@ -124,7 +130,7 @@ export async function getPlayerTabAvailability(game: GameSlug, personId: number)
       db
         .select({ one: sql`1` })
         .from(entrantMembers)
-        .where(eq(entrantMembers.personId, personId)),
+        .where(and(eq(entrantMembers.personId, personId), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES))),
     ];
   };
   const hasMatches = sql<boolean>`${sql.join(
@@ -296,7 +302,6 @@ export type PlayerAchievement = {
   category: string | null;
   teamName: string;
   placement: number;
-  placementLabel: string | null;
   endDate: string | null;
 };
 
@@ -312,7 +317,6 @@ export async function getPlayerAchievements(game: GameSlug, personId: number): P
     .select({
       qualificationId: stageQualifications.id,
       placement: stageQualifications.placement,
-      placementLabel: stageQualifications.placementLabel,
       tournamentId: tournaments.id,
       tournamentName: tournaments.name,
       category: tournaments.category,

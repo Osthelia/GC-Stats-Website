@@ -20,6 +20,7 @@ import { abbreviateTournamentName, type HomeMatch } from "@/lib/home-data";
 import { formatSideScore } from "@/lib/match-score-format";
 import { visibleTeam, visibleTournament } from "@/lib/ghost-visibility";
 import { gameHasMaps, type GameSlug } from "@gc-stats/db/game";
+import { ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 
 export const ENTITY_MATCHES_PAGE_SIZE = 20;
 
@@ -121,7 +122,7 @@ async function selfMatchesSubquery(game: GameSlug, entity: MatchEntity) {
       })
       .from(entrantMembers)
       .innerJoin(matches, or(eq(matches.entrantAId, entrantMembers.entrantId), eq(matches.entrantBId, entrantMembers.entrantId)))
-      .where(and(eq(entrantMembers.personId, entity.id), notExists(hasStats)));
+      .where(and(eq(entrantMembers.personId, entity.id), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES), notExists(hasStats)));
     const both = unionAll(played, rostered).as("self_both");
     return db
       .selectDistinctOn([both.matchId], {

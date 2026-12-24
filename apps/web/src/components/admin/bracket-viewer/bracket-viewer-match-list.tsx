@@ -11,13 +11,12 @@
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { SearchablePicker } from "@/components/admin/searchable-picker";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@osthelia/dashboard-ui/components/badge";
+import { Input } from "@osthelia/dashboard-ui/components/input";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { AdminSortableThClient } from "@/components/admin/admin-sortable-th-client";
-import { matchStatusBadgeClass } from "@/lib/status-colors";
+import { matchStatusBadgeVariant } from "@/lib/status-colors";
 import { formatSideScore } from "@/lib/match-score-format";
 import { cn } from "@/lib/utils";
 import { IMPORT_STATUS_ROW_CLASS } from "@/lib/liquipedia-import-status-types";
@@ -107,36 +106,29 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
     return <p className="rounded-lg border border-dashed px-3 py-6 text-center text-xs text-muted-foreground">{t("listEmpty")}</p>;
   }
 
-  const statusItems: Record<string, string> = { [ANY]: t("filterStatusAny"), ...Object.fromEntries(MATCH_STATUSES.map((s) => [s, t(`status.${s}`)])) };
+  const statusOptions = [{ value: ANY, label: t("filterStatusAny") }, ...MATCH_STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) }))];
+  const teamSelectOptions = [{ value: ANY, label: t("filterTeamAny") }, ...teamOptions.map((name) => ({ value: name, label: name }))];
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <Select items={statusItems} value={statusFilter || ANY} onValueChange={(v) => setStatusFilter(v && v !== ANY ? v : "")}>
-          <SelectTrigger aria-label={t("filterStatusLabel")} className="w-40">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.entries(statusItems).map(([value, label]) => (
-              <SelectItem key={value} value={value}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <AdminSelectField
+          searchable={false}
+          aria-label={t("filterStatusLabel")}
+          className="w-40"
+          value={statusFilter || ANY}
+          options={statusOptions}
+          onValueChange={(v) => setStatusFilter(v && v !== ANY ? v : "")}
+        />
 
-        <div className="w-48">
-          <SearchablePicker
-            value={teamFilter || null}
-            options={teamOptions.map((name) => ({ id: name, label: name }))}
-            onChange={(name) => setTeamFilter(name ?? "")}
-            placeholder={t("filterTeamAny")}
-            noneLabel={t("filterTeamAny")}
-            searchPlaceholder={tEntrants("fieldTeamSearchPlaceholder")}
-            noResultsLabel={tEntrants("fieldTeamNoResults")}
-            ariaLabel={t("filterTeamLabel")}
-          />
-        </div>
+        <AdminSelectField
+          aria-label={t("filterTeamLabel")}
+          className="w-48"
+          value={teamFilter || ANY}
+          options={teamSelectOptions}
+          labels={{ search: tEntrants("fieldTeamSearchPlaceholder"), empty: tEntrants("fieldTeamNoResults") }}
+          onValueChange={(v) => setTeamFilter(v && v !== ANY ? v : "")}
+        />
 
         <Input
           type="number"
@@ -149,7 +141,7 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
         />
       </div>
 
-      <div className="overflow-x-auto rounded-lg border">
+      <div className="overflow-x-auto rounded-xl border">
         <Table>
           <TableHeader>
             <TableRow>
@@ -189,7 +181,7 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
                     : "–"}
                 </TableCell>
                 <TableCell>
-                  <Badge className={matchStatusBadgeClass(match.status)}>{t(`status.${match.status}`)}</Badge>
+                  <Badge variant={matchStatusBadgeVariant(match.status)}>{t(`status.${match.status}`)}</Badge>
                 </TableCell>
                 <TableCell className="text-sm text-muted-foreground">{match.scheduledAt ? dateFormat.format(new Date(match.scheduledAt)) : "–"}</TableCell>
                 <TableCell className="text-right">

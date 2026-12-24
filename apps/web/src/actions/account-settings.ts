@@ -16,8 +16,8 @@ import bcrypt from "bcryptjs";
 import { and, eq } from "drizzle-orm";
 import { getLocale, getTranslations } from "next-intl/server";
 import { adminDb as db } from "@gc-stats/db/client";
-import { users, accounts, authenticators } from "@gc-stats/db";
-import { auth } from "@/auth";
+import { users, accounts, authenticators, newsAuthors } from "@gc-stats/db";
+import { getSession } from "@/lib/session";
 import { countAuthMethods } from "@/lib/account-security";
 import { createVerificationToken, consumeVerificationToken } from "@/lib/verification-tokens";
 import { sendEmail } from "@/lib/email/client";
@@ -28,6 +28,7 @@ import { createSessionReissueToken } from "@/lib/session-reissue";
 import { sendVerificationEmail } from "@/lib/email-verification";
 import { checkVerificationEmailThrottle } from "@/lib/auth-throttle";
 import { logAccountActivity } from "@/lib/account-activity-log";
+import { disconnectUserChannels } from "@/lib/twitch-bot/channels";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 /** `reissueToken` goes straight into `useSession().update({ reissueToken })` so the calling tab survives the session invalidation. */
@@ -37,7 +38,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMAIL_CHANGE_TOKEN_TTL_MS = 60 * 60_000;
 
 async function requireUserId(): Promise<string> {
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) throw new Error("Not authenticated");
   return userId;
@@ -49,9 +50,11 @@ const RECENT_AUTH_MS = 10 * 60_000;
  * Accounts with no password have nothing to re-check before a sensitive
  * change, so they need a fresh sign in instead: otherwise a stolen cookie
  * alone could add a password, move the email or delete the account.
+ * Sessions now come from Osthelia ID and carry no `authAt`, so this always
+ * asks for a new sign in.
  */
 async function isRecentlyAuthenticated(): Promise<boolean> {
-  const session = await auth();
+  const session = await getSession();
   return typeof session?.authAt === "number" && Date.now() - session.authAt < RECENT_AUTH_MS;
 }
 
@@ -195,6 +198,8 @@ export async function unlinkAccount(provider: string): Promise<ActionResult> {
   const authMethods = await countAuthMethods(userId);
   if (authMethods <= 1) return { ok: false, error: "lastAuthMethod" };
 
+  // Before the unlink: the streamer can no longer manage the bot afterwards.
+  if (provider === "twitch") await disconnectUserChannels(userId);
   await db.delete(accounts).where(and(eq(accounts.userId, userId), eq(accounts.provider, provider)));
   await logAccountActivity({ userId, event: "updated", description: `Unlinked ${provider} account`, properties: { section: "linkedAccount", provider } });
   return { ok: true };
@@ -232,6 +237,10 @@ export async function deleteAccount(currentPassword: string): Promise<ActionResu
     return { ok: false, error: "reauthRequired" };
   }
 
+  // Before the delete: the channel rows cascade away with the ids needed to unsubscribe.
+  await disconnectUserChannels(userId);
+  // The byline and its articles stay, but the foreign key would block the delete.
+  await db.update(newsAuthors).set({ userId: null }).where(eq(newsAuthors.userId, userId));
   await db.delete(users).where(eq(users.id, userId));
   await logAccountActivity({ userId, event: "deleted", description: "Account deleted by its owner", properties: { section: "account" } });
   return { ok: true };

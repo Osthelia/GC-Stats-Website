@@ -10,7 +10,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PERMISSIONS } from "@gc-stats/db";
-import { Link } from "@/i18n/navigation";
+import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
+import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { getStageEditorData } from "@/lib/admin-bracket-editor-data";
 import { requireAdminPermission } from "@/lib/rbac";
 import type { AppLocale } from "@/i18n/routing";
@@ -54,13 +55,12 @@ export default async function AdminLegacyBracketImportPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <Link href={`/admin/tournaments/${tournamentId}/stages/${id}/editor`} className="text-sm text-muted-foreground hover:text-foreground">
-          {t("backToEditor")}
-        </Link>
-        <h1 className="mt-1 text-2xl font-semibold">{data.stageName}</h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
+      <PageHeader
+        variant="plain"
+        back={<AdminBackLink href={`/admin/tournaments/${tournamentId}/stages/${id}/editor`} label={t("backToEditor")} />}
+        title={data.stageName}
+        subtitle={t("subtitle")}
+      />
 
       <LegacyImportWorkspace
         stageId={data.stageId}

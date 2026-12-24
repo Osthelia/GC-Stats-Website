@@ -8,7 +8,7 @@
 
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { parseEntityId, slugify } from "@/lib/entity-id";
 import { getPublicTournamentHeader } from "@/lib/tournament-bracket-data";
 import { getGroupDetail, getPickemEnabledStages, computeStageLeaderboard, getStageScoringConfig } from "@/lib/pickem/pickem-data";
@@ -50,7 +50,7 @@ export default async function PickemGroupDetailPage({
   const t = await getTranslations("pickemPage.groups");
   const tPickem = await getTranslations("pickemPage");
 
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id ?? null;
   const isMember = userId !== null && group.members.some((m) => m.userId === userId);
   if (!isMember) notFound();
@@ -92,7 +92,7 @@ export default async function PickemGroupDetailPage({
     <div>
       <TournamentHeader game={game} tournament={tournament} basePath={basePath} activeTab="pickem" />
 
-      <div className="mx-auto flex max-w-[1000px] flex-col gap-6 px-6 py-7 pb-[70px]">
+      <div className="mx-auto flex max-w-[clamp(1500px,88vw,2400px)] flex-col gap-6 px-6 py-7 pb-[70px]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="flex items-center gap-2 text-xl font-bold">
             {group.name}

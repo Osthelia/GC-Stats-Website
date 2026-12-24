@@ -11,18 +11,14 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@osthelia/dashboard-ui/components/table";
+import { Card } from "@osthelia/dashboard-ui/components/card";
 import { cn } from "@/lib/utils";
 
 type Endpoint = { endpoint: string; requests: number; avgDurationMs: number; errorRatePercent: number };
 type SortKey = "endpoint" | "requests" | "avgDurationMs" | "errorRatePercent";
 
-/**
- * Mirrors components/dashboard/api-key-endpoints-table.tsx (kept separate per
- * CLAUDE.md admin/dashboard component split). All rows are already loaded
- * (one key's 30-day endpoint breakdown, a small set) — sorting is a plain
- * client-side re-sort, no server round-trip needed.
- */
+/** All rows are already loaded (one key's 30-day endpoint breakdown, a small set), so sorting is a plain client-side re-sort. */
 export function ApiKeyEndpointsTable({ endpoints }: { endpoints: Endpoint[] }) {
   const t = useTranslations("admin.apiKeyStats");
   const [sort, setSort] = useState<SortKey>("requests");
@@ -53,7 +49,7 @@ export function ApiKeyEndpointsTable({ endpoints }: { endpoints: Endpoint[] }) {
         <button
           type="button"
           onClick={() => toggleSort(sortKey)}
-          className={cn("flex cursor-pointer items-center gap-1 hover:text-foreground", active && "text-foreground")}
+          className={cn("flex cursor-pointer items-center gap-1 hover:text-foreground active:translate-y-px", active && "text-foreground")}
         >
           {label}
           {active && (direction === "asc" ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />)}
@@ -63,10 +59,10 @@ export function ApiKeyEndpointsTable({ endpoints }: { endpoints: Endpoint[] }) {
   }
 
   return (
-    <div className="overflow-x-auto rounded-md border">
+    <Card className="gap-0 overflow-hidden py-0">
       <Table>
         <TableHeader>
-          <TableRow>
+          <TableRow className="bg-muted/40 hover:bg-muted/40">
             <Th label={t("columnEndpoint")} sortKey="endpoint" />
             <Th label={t("columnRequests")} sortKey="requests" />
             <Th label={t("columnAvgDuration")} sortKey="avgDurationMs" />
@@ -76,7 +72,7 @@ export function ApiKeyEndpointsTable({ endpoints }: { endpoints: Endpoint[] }) {
         <TableBody>
           {sorted.length === 0 && (
             <TableRow>
-              <TableCell colSpan={4} className="py-8 text-center text-sm text-muted-foreground">
+              <TableCell colSpan={4} className="h-24 text-center text-muted-foreground">
                 {t("endpointsEmpty")}
               </TableCell>
             </TableRow>
@@ -91,6 +87,6 @@ export function ApiKeyEndpointsTable({ endpoints }: { endpoints: Endpoint[] }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

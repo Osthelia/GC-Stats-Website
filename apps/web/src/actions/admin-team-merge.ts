@@ -52,7 +52,7 @@ export type MergeTeamsResult = { ok: true } | { ok: false; error: "sameTeam" | "
  * under it along for free.
  */
 export async function mergeTeams(game: GameSlug, sourceTeamId: number, targetTeamId: number, selection: TeamMergeSelection): Promise<MergeTeamsResult> {
-  const { teams, rosterMemberships, entrants, newsRelations } = gameTables(game);
+  const { teams, rosterMemberships, entrants, newsRelations, teamExternalLinks } = gameTables(game);
   const access = await requireActorPermission(PERMISSIONS.teamsMerge, game);
 
   if (sourceTeamId === targetTeamId) return { ok: false, error: "sameTeam" };
@@ -122,6 +122,8 @@ export async function mergeTeams(game: GameSlug, sourceTeamId: number, targetTea
         counts.roster++;
       }
     }
+
+    await tx.update(teamExternalLinks).set({ teamId: targetTeamId }).where(eq(teamExternalLinks.teamId, sourceTeamId));
 
     if (selection.tournaments.length) {
       const items = await tx

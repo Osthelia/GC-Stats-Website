@@ -10,7 +10,23 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { pgTable, bigserial, bigint, text, jsonb, boolean, char, uuid, unique, index, smallint, date } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  bigserial,
+  bigint,
+  text,
+  jsonb,
+  boolean,
+  char,
+  uuid,
+  unique,
+  index,
+  smallint,
+  date,
+  integer,
+  foreignKey,
+  timestamp,
+} from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { tstzrange } from "./custom-types";
 import { users } from "./auth";
@@ -50,6 +66,11 @@ export const organizations = pgTable("organizations", {
   bio: text("bio"),
   liquipediaLink: text("liquipedia_link"),
   maxPermissions: jsonb("max_permissions"),
+  // Granted by a site admin. The quota counts questions per month on the platform key, 0 means the organization's own keys only.
+  dataExplorerEnabled: boolean("data_explorer_enabled").notNull().default(false),
+  dataExplorerMonthlyQuota: integer("data_explorer_monthly_quota").notNull().default(0),
+  // When the Osthelia ID event last applied to this copy happened: older organization snapshots are skipped.
+  ostheliaSyncedAt: timestamp("osthelia_synced_at", { withTimezone: true, mode: "string" }),
 });
 
 // A custom, per-organization dashboard role — fully editable (create/rename/
@@ -100,21 +121,29 @@ export const organizationAccess = pgTable(
   (t) => [unique("organization_access_user_org_unique").on(t.userId, t.organizationId)],
 );
 
-// One row per extra role a non-owner organization_access grant holds — see
-// its comment above. Never populated for an owner grant (is_owner=true
-// already implies the whole ceiling, combining it with a role is meaningless).
+// One row per extra role a non-owner member holds — see organization_access
+// above. Keyed by organization + user, so a member's roles belong to the
+// membership itself and go with it when the member leaves. Never populated
+// for an owner (the owner already gets the whole ceiling, combining it with a
+// role is meaningless).
 export const organizationAccessRoles = pgTable(
   "organization_access_roles",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
-    accessId: bigint("access_id", { mode: "number" })
-      .notNull()
-      .references(() => organizationAccess.id, { onDelete: "cascade" }),
+    organizationId: bigint("organization_id", { mode: "number" }).notNull(),
+    userId: text("user_id").notNull(),
     roleId: bigint("role_id", { mode: "number" })
       .notNull()
       .references(() => organizationRoles.id, { onDelete: "cascade" }),
   },
-  (t) => [unique("organization_access_roles_unique").on(t.accessId, t.roleId)],
+  (t) => [
+    unique("organization_access_roles_unique").on(t.organizationId, t.userId, t.roleId),
+    foreignKey({
+      name: "organization_access_roles_member_fk",
+      columns: [t.userId, t.organizationId],
+      foreignColumns: [organizationAccess.userId, organizationAccess.organizationId],
+    }).onDelete("cascade"),
+  ],
 );
 
 // What one organization_roles row grants on /dashboard for its organization
@@ -149,7 +178,7 @@ export const organizationMemberRoleLinks = pgTable(
       .notNull()
       .references(() => organizations.id, { onDelete: "cascade" }),
     memberRole: text("member_role").notNull(), // one of ORGANIZATION_MEMBER_ROLES
-    // NULL = the immutable 'owner' sentinel, same convention as organization_access.role_id.
+    // NULL = an old link to 'owner', which grants nothing.
     permissionRoleId: bigint("permission_role_id", { mode: "number" }).references(() => organizationRoles.id),
   },
   (t) => [unique("organization_member_role_links_org_role_unique").on(t.organizationId, t.memberRole)],

@@ -15,6 +15,7 @@ import { gameTables, valorantTables } from "@gc-stats/db";
 import { recentPlayerIds } from "@/lib/map-fetch/team-side-sources";
 import { orderSuggestions, PLAYING_ROLES } from "@/lib/game-search/suggestions";
 import { isSaneRoster, type TeamReference } from "./checks";
+import { ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 
 const GAME = "valorant" as const;
 const RECENT_DAYS = 90;
@@ -106,7 +107,7 @@ export async function loadTeamContext(map: LiveMap, entrantId: number, now: Date
     db
       .select({ personId: entrantMembers.personId, role: entrantMembers.role, isStarter: entrantMembers.isStarter })
       .from(entrantMembers)
-      .where(eq(entrantMembers.entrantId, entrantId))
+      .where(and(eq(entrantMembers.entrantId, entrantId), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES)))
       .orderBy(asc(entrantMembers.id)),
     teamId === null
       ? []

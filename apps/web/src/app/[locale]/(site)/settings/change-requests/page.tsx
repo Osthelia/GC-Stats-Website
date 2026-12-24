@@ -12,7 +12,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { redirect, Link } from "@/i18n/navigation";
 import { getCurrentUserId } from "@/lib/session";
 import { listOwnChangeRequests } from "@/lib/settings-change-requests";
-import { SettingsNav } from "@/components/settings/settings-nav";
+import { SettingsShell } from "@/components/settings/settings-shell";
 import { ListPagination } from "@/components/filters/list-pagination";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -52,14 +52,7 @@ export default async function MyChangeRequestsPage({
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "accountSettings.changeRequests" });
 
   return (
-    <div className="mx-auto max-w-[1000px] px-6 pt-16 pb-28">
-      <div className="mb-8">
-        <h1 className="mb-2 text-[28px] font-bold tracking-tight text-neutral-50">{t("title")}</h1>
-        <p className="text-[14.5px] text-neutral-400">{t("subtitle")}</p>
-      </div>
-
-      <SettingsNav active="change-requests" />
-
+    <SettingsShell active="change-requests" title={t("title")} subtitle={t("subtitle")}>
       {rows.length === 0 ? (
         <p className="rounded-xl border border-neutral-800 bg-[var(--gcs-surface)] px-4 py-10 text-center text-sm text-[var(--gcs-text-tertiary)]">
           {t("empty")}
@@ -93,6 +86,6 @@ export default async function MyChangeRequestsPage({
         nextLabel={t("next")}
         pageOfLabel={t("pageOf", { page, total: totalPages })}
       />
-    </div>
+    </SettingsShell>
   );
 }

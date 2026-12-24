@@ -8,7 +8,7 @@
 
 import { getTranslations } from "next-intl/server";
 import { getPublicNewsIndex } from "@/lib/news-page-data";
-import { listActiveNewsLanguages, resolveNewsLanguages } from "@/lib/news-languages";
+import { listPublishedNewsLanguages, resolveNewsLanguages } from "@/lib/news-languages";
 import { NewsLanguageFilter } from "@/components/news/news-language-filter";
 import { NewsArticleCard } from "@/components/news/news-article-card";
 import { ListPagination } from "@/components/filters/list-pagination";
@@ -30,7 +30,7 @@ export default async function NewsIndexPage({
   const sp = await searchParams;
   const t = await getTranslations("newsPage");
 
-  const languageOptions = await listActiveNewsLanguages();
+  const languageOptions = await listPublishedNewsLanguages(game);
   const languages = sp.languages ? sp.languages.split(",").filter(Boolean) : await resolveNewsLanguages(locale as AppLocale);
   const page = Math.max(1, Number(sp.page) || 1);
 
@@ -41,7 +41,7 @@ export default async function NewsIndexPage({
   const buildHref = (nextPage: number) => `/news?languages=${languages.join(",")}${nextPage !== 1 ? `&page=${nextPage}` : ""}`;
 
   return (
-    <div className="mx-auto max-w-[1100px] px-6 py-10">
+    <div className="mx-auto max-w-[clamp(1500px,88vw,2400px)] px-6 py-9 pb-[72px]">
       <h1 className="mb-1 text-2xl font-black text-neutral-50">{t("title")}</h1>
       <p className="mb-6 text-sm text-[var(--gcs-text-tertiary)]">{t("resultsCount", { count: total })}</p>
 
