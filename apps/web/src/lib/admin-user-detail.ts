@@ -11,6 +11,7 @@
 
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
+import { organizationGames } from "@/lib/organization-admin-access";
 import {
   users,
   roles,
@@ -102,12 +103,13 @@ export type AdminUserOrganizationRow = {
 };
 
 /** "Voir les orgs de l'user" — dashboard access (organization_access), not the public roster credit (organization_memberships). */
-export async function getAdminUserOrganizations(userId: string): Promise<AdminUserOrganizationRow[]> {
-  const accessRows = await db
-    .select({ id: organizations.id, name: organizations.name, slug: organizations.slug, isOwner: organizationAccess.isOwner })
+export async function getAdminUserOrganizations(userId: string, games: readonly GameSlug[]): Promise<AdminUserOrganizationRow[]> {
+  const rows = await db
+    .select({ id: organizations.id, name: organizations.name, slug: organizations.slug, games: organizations.games, isOwner: organizationAccess.isOwner })
     .from(organizationAccess)
     .innerJoin(organizations, eq(organizations.id, organizationAccess.organizationId))
     .where(eq(organizationAccess.userId, userId));
+  const accessRows = rows.filter((r) => organizationGames(r.games).some((game) => games.includes(game)));
   if (accessRows.length === 0) return [];
 
   const roleRows = await db

@@ -2515,6 +2515,7 @@
           "streamer": "Streamer"
         },
         "error": {
+          "forbidden": "You don't have permission for any of the selected games.",
           "required": "This field is required.",
           "tooLong": "This field is too long.",
           "invalid": "Invalid value.",

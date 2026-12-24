@@ -15,7 +15,8 @@ import { and, eq, ne, sum } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { organizations, organizationAccess, users, PERMISSIONS, ALL_ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 import { ErrorCode, OstheliaError, type Organization } from "@osthelia/auth/server";
-import { requireActorPermission } from "@/lib/rbac";
+import { requireActorAccess, requireActorPermission } from "@/lib/rbac";
+import { canOnOrganization, requireOrganizationActor } from "@/lib/organization-admin-access";
 import { logActivity, diffChanges } from "@/lib/activity-log";
 import { MAX_REQUESTS } from "@/lib/data-explorer/org-rules";
 import { platformCredentials, platformMonthlyTotal } from "@/lib/data-explorer/quota";
@@ -52,11 +53,6 @@ import { sendSharedFields } from "@/lib/osthelia-organizations";
 // Re-checked here, not just relied on from the /admin layout guard — server
 // actions are reachable directly (as their own POST endpoint) regardless of
 // which page rendered the form that calls them.
-async function requireOrgActorId(permission: string = PERMISSIONS.organizationsEdit): Promise<string> {
-  const access = await requireActorPermission(permission);
-  return access.userId;
-}
-
 function slugify(name: string): string {
   return name
     .toLowerCase()
@@ -87,7 +83,7 @@ export type CreateOrganizationResult = { ok: true; id: number } | { ok: false; f
 
 /** Quick-create from the admin organizations list — mirrors createTeam's shape (name required, everything else editable afterwards). Created in Osthelia ID first, with the chosen user (the creator by default) as owner. */
 export async function createOrganization(input: CreateOrganizationInput): Promise<CreateOrganizationResult> {
-  const actorUserId = await requireOrgActorId(PERMISSIONS.organizationsEdit);
+  const { userId: actorUserId } = await requireActorAccess();
 
   const fieldErrors: CreateOrganizationFieldErrors = {};
   const name = input.name.trim();
@@ -96,6 +92,7 @@ export async function createOrganization(input: CreateOrganizationInput): Promis
 
   const { games, error: gamesError } = validateOrganizationGames(input.games);
   if (gamesError) fieldErrors.games = gamesError;
+  else if (!(await canOnOrganization(actorUserId, PERMISSIONS.organizationsEdit, games))) fieldErrors.games = "forbidden";
 
   const ownerUserId = input.ownerUserId ?? actorUserId;
   const [owner] = await db.select({ id: users.id }).from(users).where(eq(users.id, ownerUserId)).limit(1);
@@ -140,13 +137,14 @@ export type AdminOrganizationProfileFieldErrors = OrganizationProfileFieldErrors
 export type OrganizationProfileResult = { ok: true } | { ok: false; fieldErrors: AdminOrganizationProfileFieldErrors };
 
 export async function updateOrganizationProfile(organizationId: number, input: AdminOrganizationProfileInput): Promise<OrganizationProfileResult> {
-  const actorUserId = await requireOrgActorId();
+  const { userId: actorUserId } = await requireOrganizationActor(PERMISSIONS.organizationsEdit, organizationId);
 
   const validated = validateOrganizationProfileInput(input);
   const { name, slug, countryCode, secondaryCountryCode, bio, liquipediaLink, socials, tags } = validated;
   const fieldErrors: AdminOrganizationProfileFieldErrors = validated.fieldErrors;
   const { games, error: gamesError } = validateOrganizationGames(input.games);
   if (gamesError) fieldErrors.games = gamesError;
+  else if (!(await canOnOrganization(actorUserId, PERMISSIONS.organizationsEdit, games))) fieldErrors.games = "forbidden";
 
   const [existing] = await db.select().from(organizations).where(eq(organizations.id, organizationId)).limit(1);
   if (!existing) return { ok: false, fieldErrors: { name: "notFound" } };
@@ -201,7 +199,7 @@ export type UpdateMaxPermissionsResult = { ok: true } | { ok: false; error: "not
 
 /** The "access" side of the 2-level org edit (content vs. access) — sets the ceiling /dashboard's per-organization role system (organization_role_permissions) can ever grant this organization's own members. */
 export async function updateOrganizationMaxPermissions(organizationId: number, maxPermissions: string[]): Promise<UpdateMaxPermissionsResult> {
-  const { userId: actorUserId } = await requireActorPermission(PERMISSIONS.organizationsManageAccess);
+  const { userId: actorUserId } = await requireOrganizationActor(PERMISSIONS.organizationsManageAccess, organizationId);
 
   const [existing] = await db
     .select({ id: organizations.id, maxPermissions: organizations.maxPermissions })
@@ -237,7 +235,7 @@ export type DeleteOrganizationResult = { ok: true } | { ok: false; error: "notFo
 
 /** Hard-deletes an organization. `organization_memberships` cascades and `production_credits.organization_id` is set null (schema) — no FK violation is expected here, unlike deleteTeam. */
 export async function deleteOrganization(organizationId: number): Promise<DeleteOrganizationResult> {
-  const { userId: actorUserId } = await requireActorPermission(PERMISSIONS.organizationsDelete);
+  const { userId: actorUserId } = await requireOrganizationActor(PERMISSIONS.organizationsDelete, organizationId);
 
   const [existing] = await db
     .select({ id: organizations.id, name: organizations.name })
@@ -338,17 +336,17 @@ export type {
 // power could be inflated by it, unlike the /dashboard equivalent in
 // actions/dashboard-organizations.ts.
 export async function addOrganizationAccess(organizationId: number, userId: string | null, selection: AccessRoleSelection): Promise<AddAccessResult> {
-  const actor = await requireActorPermission(PERMISSIONS.organizationsManageAccess);
+  const actor = await requireOrganizationActor(PERMISSIONS.organizationsManageAccess, organizationId);
   return addOrganizationAccessEntry(organizationId, userId, selection, true, actor.userId);
 }
 
 export async function updateOrganizationAccessRoles(organizationId: number, accessId: number, selection: AccessRoleSelection): Promise<AccessEntryResult> {
-  const actor = await requireActorPermission(PERMISSIONS.organizationsManageAccess);
+  const actor = await requireOrganizationActor(PERMISSIONS.organizationsManageAccess, organizationId);
   return updateOrganizationAccessRolesEntry(organizationId, accessId, selection, true, false, actor.userId);
 }
 
 export async function removeOrganizationAccess(organizationId: number, accessId: number): Promise<AccessActionResult> {
-  const actor = await requireActorPermission(PERMISSIONS.organizationsManageAccess);
+  const actor = await requireOrganizationActor(PERMISSIONS.organizationsManageAccess, organizationId);
   return removeOrganizationAccessEntry(organizationId, accessId, true, false, actor.userId);
 }
 
@@ -359,7 +357,7 @@ export async function updateOrganizationDataExplorer(
   organizationId: number,
   input: { enabled: boolean; monthlyQuota: number | null },
 ): Promise<UpdateOrgDataExplorerResult> {
-  const { userId: actorUserId } = await requireActorPermission(PERMISSIONS.organizationsManageAccess);
+  const { userId: actorUserId } = await requireOrganizationActor(PERMISSIONS.organizationsManageAccess, organizationId);
 
   const [existing] = await db
     .select({ dataExplorerEnabled: organizations.dataExplorerEnabled, dataExplorerMonthlyQuota: organizations.dataExplorerMonthlyQuota })

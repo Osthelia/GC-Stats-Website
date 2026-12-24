@@ -18,6 +18,7 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { logos, organizations, PERMISSIONS, gameTables } from "@gc-stats/db";
 import { tryStoreLogoPair, tryReplaceLogoFiles, deleteLogoFiles, validateImageBuffer, MAX_IMAGE_BYTES } from "@gc-stats/storage";
 import { requireActorPermission } from "@/lib/rbac";
+import { requireOrganizationActor } from "@/lib/organization-admin-access";
 import { closeRange, isRangeOrderInvalid, utcDayBound, utcDayPeriod } from "@/lib/daterange";
 import { logoGameClause, logoGameOf, planLogoPeriod, type LogoConflict, type LogoEntityType } from "@/lib/admin-logos";
 import { logActivity, type ActivityLogClient, type ActivitySubject } from "@/lib/activity-log";
@@ -100,6 +101,7 @@ export type UploadLogoResult = { ok: true } | { ok: false; fieldErrors: UploadLo
  */
 export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityType, entityId: number, formData: FormData): Promise<UploadLogoResult> {
   const { userId: actorUserId } = await requireActorPermission(permissionFor(entityType), game);
+  if (entityType === "organization") await requireOrganizationActor(permissionFor(entityType), entityId);
 
   const fieldErrors: UploadLogoFieldErrors = {};
 
@@ -192,6 +194,7 @@ export async function updateEntityLogo(game: GameSlug, entityType: LogoEntityTyp
   // A person's photo is shared by every game, editing it takes a profile in the game the actor manages.
   if (!existing || (entityType === "person" && !(await entityExists(game, entityType, existing.entityId))))
     return { ok: false, fieldErrors: { file: "notFound" } };
+  if (entityType === "organization") await requireOrganizationActor(permissionFor(entityType), existing.entityId);
 
   const fieldErrors: UpdateLogoFieldErrors = {};
 
@@ -266,6 +269,7 @@ export async function deleteEntityLogo(game: GameSlug, entityType: LogoEntityTyp
     .where(and(eq(logos.id, logoId), eq(logos.entityType, entityType), logoGameClause(entityType, game)))
     .limit(1);
   if (!row || (entityType === "person" && !(await entityExists(game, entityType, row.entityId)))) return { ok: false, error: "notFound" };
+  if (entityType === "organization") await requireOrganizationActor(permissionFor(entityType), row.entityId);
 
   await db.transaction(async (tx) => {
     await tx.delete(logos).where(eq(logos.id, logoId));

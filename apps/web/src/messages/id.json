@@ -2522,6 +2522,7 @@
           "streamer": "Streamer"
         },
         "error": {
+          "forbidden": "Anda tidak memiliki izin untuk satu pun game yang dipilih.",
           "required": "Kolom ini wajib diisi.",
           "tooLong": "Kolom ini terlalu panjang.",
           "invalid": "Nilai tidak valid.",

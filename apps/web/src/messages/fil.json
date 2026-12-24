@@ -2519,6 +2519,7 @@
           "streamer": "Streamer"
         },
         "error": {
+          "forbidden": "Wala kang pahintulot sa alinman sa mga napiling laro.",
           "required": "Kinakailangan ang field na ito.",
           "tooLong": "Masyadong mahaba ang field na ito.",
           "invalid": "Hindi wastong value.",

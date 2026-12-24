@@ -2519,6 +2519,7 @@
           "streamer": "Streamer"
         },
         "error": {
+          "forbidden": "Vous n'avez la permission sur aucun des jeux sélectionnés.",
           "required": "Ce champ est requis.",
           "tooLong": "Ce champ est trop long.",
           "invalid": "Valeur invalide.",

@@ -35,6 +35,7 @@ import {
 import { listUserApiKeys } from "@/lib/admin-api-keys";
 import { listAdminForumMessages } from "@/lib/admin-forum-messages";
 import { requireAdminPermission, hasAccess } from "@/lib/rbac";
+import { gamesWithPermission } from "@/lib/organization-admin-access";
 import type { AppLocale } from "@/i18n/routing";
 import { FormattedDate } from "@/components/formatted-date";
 
@@ -64,7 +65,8 @@ export default async function AdminUserDetailPage({
 
   const canViewConnections = hasAccess(access, PERMISSIONS.usersViewConnections);
   const canViewPlayer = hasAccess(access, PERMISSIONS.playersView);
-  const canViewOrganizations = hasAccess(access, PERMISSIONS.organizationsView);
+  const organizationViewGames = await gamesWithPermission(access.userId, PERMISSIONS.organizationsView);
+  const canViewOrganizations = organizationViewGames.length > 0;
   const canViewSanctions = hasAccess(access, PERMISSIONS.sanctionsView);
   const canIssueSanction = hasAccess(access, PERMISSIONS.sanctionsManage);
   const canViewReports = hasAccess(access, PERMISSIONS.reportsView);
@@ -75,7 +77,7 @@ export default async function AdminUserDetailPage({
   const [apiKeys, linkedPlayer, userOrganizations, sanctions, reportsReceived, reportsSubmitted, forumMessages] = await Promise.all([
     canViewApiKeys ? listUserApiKeys(userId) : Promise.resolve([]),
     canViewPlayer ? getAdminUserLinkedPlayers(userId) : Promise.resolve([]),
-    canViewOrganizations ? getAdminUserOrganizations(userId) : Promise.resolve([]),
+    canViewOrganizations ? getAdminUserOrganizations(userId, organizationViewGames) : Promise.resolve([]),
     canViewSanctions ? listUserSanctions(userId) : Promise.resolve([]),
     canViewReports ? listUserReportsReceived(userId) : Promise.resolve([]),
     canViewReports ? listUserReportsSubmitted(userId) : Promise.resolve([]),

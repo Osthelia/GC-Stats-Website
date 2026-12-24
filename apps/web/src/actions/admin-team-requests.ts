@@ -70,18 +70,18 @@ function isUniqueViolation(error: unknown): boolean {
 }
 
 export async function searchRequestTeams(query: string) {
-  await requireActorPermission(PERMISSIONS.teamRequestsManage);
+  await requireActorPermission(PERMISSIONS.teamRequestsManage, "valorant");
   return searchTeamsQuery("valorant", typeof query === "string" ? query.slice(0, 100) : "");
 }
 
 export async function loadTeamRequestContext(teamId: number): Promise<TeamRequestContext | null> {
-  const access = await requireActorPermission(PERMISSIONS.teamRequestsManage);
+  const access = await requireActorPermission(PERMISSIONS.teamRequestsManage, "valorant");
   if (!Number.isInteger(teamId) || teamId <= 0) return null;
   return getTeamRequestContext(teamId, access.userId);
 }
 
 export async function createTeamRequest(input: CreateTeamRequestInput): Promise<CreateTeamRequestResult> {
-  const access = await requireActorPermission(PERMISSIONS.teamRequestsManage);
+  const access = await requireActorPermission(PERMISSIONS.teamRequestsManage, "valorant");
 
   const teamId = input.teamId;
   if (teamId === null || !Number.isInteger(teamId) || teamId <= 0) return { ok: false, error: "teamRequired", field: "team" };
@@ -157,7 +157,7 @@ export async function createTeamRequest(input: CreateTeamRequestInput): Promise<
 
 /** The status guard makes a double click a no-op: no row updated, no log, invalidState. */
 export async function setTeamRequestStatus(requestId: number, status: "pending" | "done"): Promise<SetTeamRequestStatusResult> {
-  const access = await requireActorPermission(PERMISSIONS.teamRequestsManage);
+  const access = await requireActorPermission(PERMISSIONS.teamRequestsManage, "valorant");
 
   if (!Number.isInteger(requestId) || requestId <= 0 || (status !== "pending" && status !== "done")) return { ok: false, error: "notFound" };
   const [request] = await db

@@ -2515,6 +2515,7 @@
           "streamer": "Streamer"
         },
         "error": {
+          "forbidden": "Bạn không có quyền với bất kỳ trò chơi nào đã chọn.",
           "required": "Trường này là bắt buộc.",
           "tooLong": "Trường này quá dài.",
           "invalid": "Giá trị không hợp lệ.",

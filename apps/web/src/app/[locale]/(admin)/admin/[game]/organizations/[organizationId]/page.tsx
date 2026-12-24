@@ -22,7 +22,9 @@ import { listOrganizationRoles } from "@/lib/organization-roles-data";
 import { displayLogoUrl, getEntityLogos } from "@/lib/admin-logos";
 import { parseEntityId } from "@/lib/entity-id";
 import { organizationTagStyle } from "@/lib/organization-tags";
-import { requireAdminPermission, hasAccess } from "@/lib/rbac";
+import { requireAdminAccess } from "@/lib/rbac";
+import { canOnOrganization, gamesWithPermission, organizationGames } from "@/lib/organization-admin-access";
+import { redirect } from "@/i18n/navigation";
 import { countryNames } from "@/lib/countries";
 import { cn } from "@/lib/utils";
 import { GameScope } from "@/lib/use-game";
@@ -53,7 +55,7 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
   const id = parseEntityId(organizationId);
   if (id === null) notFound();
 
-  const access = await requireAdminPermission(locale as AppLocale, PERMISSIONS.organizationsView);
+  const { userId } = await requireAdminAccess(locale as AppLocale);
   const t = await getTranslations({ locale, namespace: "admin.organizations.edit" });
   const tTags = await getTranslations({ locale, namespace: "admin.organizations.tagOptions" });
   const tGame = await getTranslations({ locale, namespace: "game" });
@@ -67,8 +69,15 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
   ]);
   if (!organization) notFound();
 
-  const canEditProfile = hasAccess(access, PERMISSIONS.organizationsEdit);
-  const canManageAccess = hasAccess(access, PERMISSIONS.organizationsManageAccess);
+  // One of its games is enough for the organization itself, its members are managed game by game.
+  const [viewGames, memberGames, canEditProfile, canManageAccess, canDelete] = await Promise.all([
+    gamesWithPermission(userId, PERMISSIONS.organizationsView, organizationGames(organization.games)),
+    gamesWithPermission(userId, PERMISSIONS.organizationsManageAccess),
+    canOnOrganization(userId, PERMISSIONS.organizationsEdit, organization.games),
+    canOnOrganization(userId, PERMISSIONS.organizationsManageAccess, organization.games),
+    canOnOrganization(userId, PERMISSIONS.organizationsDelete, organization.games),
+  ]);
+  if (viewGames.length === 0) redirect({ href: "/admin", locale: locale as AppLocale });
   const currentLogo = logos.find((e) => e.isOngoing && e.isVisible && !e.theme) ?? logos.find((e) => e.isOngoing && e.isVisible) ?? null;
   const country = countryNames(organization.countryCode, organization.secondaryCountryCode, locale as AppLocale);
   const currentMembers = new Set(membersPerGame.flatMap(({ members }) => members.filter((m) => m.isCurrent).map((m) => m.personId))).size;
@@ -120,7 +129,7 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
                 {t("viewPublic")}
               </Link>
             </Button>
-            {hasAccess(access, PERMISSIONS.organizationsDelete) && (
+            {canDelete && (
               <OrganizationDeleteButton organizationId={organization.id} organizationName={organization.name} />
             )}
           </>
@@ -154,13 +163,13 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
         canManage={canManageAccess}
       />
 
-      {membersPerGame.map(({ game, members }) => (
+      {membersPerGame.filter(({ game }) => viewGames.includes(game) || memberGames.includes(game)).map(({ game, members }) => (
         <GameScope key={game} game={game}>
           <OrganizationMembersPanel
             organizationId={organization.id}
             title={`${t("sectionMembers")} (${tGame(game)})`}
             members={members}
-            canManage={canManageAccess}
+            canManage={memberGames.includes(game)}
           />
         </GameScope>
       ))}

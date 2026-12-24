@@ -38,7 +38,7 @@ export default async function AdminOrganizationsPage({
   const { locale } = await params;
   const game = await gameFromParams(params);
   const sp = await searchParams;
-  const access = await requireAdminPermission(locale as AppLocale, PERMISSIONS.organizationsView);
+  const access = await requireAdminPermission(locale as AppLocale, PERMISSIONS.organizationsView, game);
   const t = await getTranslations({ locale, namespace: "admin.organizations" });
 
   const q = (sp.q ?? "").trim();

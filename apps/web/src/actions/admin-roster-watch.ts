@@ -27,7 +27,7 @@ export type ReviewSignalResult = { ok: true; status: SignalStatus; teamId: numbe
 
 /** `revising` is the decision being replaced, when the reviewer went back to a tweet they already handled. */
 export async function reviewRosterSignal(signalId: number, input: ReviewInput, revising: SignalStatus | null = null): Promise<ReviewSignalResult> {
-  const access = await requireActorPermission(PERMISSIONS.rosterWatchManage);
+  const access = await requireActorPermission(PERMISSIONS.rosterWatchManage, "valorant");
 
   if (!Number.isInteger(signalId) || signalId <= 0) return { ok: false, error: "notFound" };
   const [signal] = await db
@@ -115,7 +115,7 @@ export type AccountResult =
   | { ok: false; error: "notFound" | "teamRequired" | "teamNotFound" | "handleRequired" | "handleInvalid" | "handleTaken"; field?: "team" | "handle" };
 
 export async function addMonitoredAccount(input: { teamId: number | null; handle: string }): Promise<AccountResult> {
-  const access = await requireActorPermission(PERMISSIONS.rosterWatchManage);
+  const access = await requireActorPermission(PERMISSIONS.rosterWatchManage, "valorant");
 
   if (typeof input?.teamId !== "number" || !Number.isInteger(input.teamId) || input.teamId <= 0) return { ok: false, error: "teamRequired", field: "team" };
   const handle = normalizeXHandle(input.handle);
@@ -151,12 +151,12 @@ export async function addMonitoredAccount(input: { teamId: number | null; handle
 }
 
 export async function searchTournamentsForRosterWatch(query: string): Promise<TournamentPickerResult[]> {
-  await requireActorPermission(PERMISSIONS.rosterWatchManage);
+  await requireActorPermission(PERMISSIONS.rosterWatchManage, "valorant");
   return searchTournamentsQuery("valorant", typeof query === "string" ? query.slice(0, 100) : "");
 }
 
 export async function listTournamentStagesForRosterWatch(tournamentId: number): Promise<{ id: number; name: string }[]> {
-  await requireActorPermission(PERMISSIONS.rosterWatchManage);
+  await requireActorPermission(PERMISSIONS.rosterWatchManage, "valorant");
   if (!Number.isInteger(tournamentId) || tournamentId <= 0) return [];
   return db
     .select({ id: stages.id, name: stages.name })
@@ -170,7 +170,7 @@ export type ImportAccountsResult =
   | { ok: false; error: "tournamentRequired" | "tournamentNotFound" | "stageNotFound"; field: "tournament" | "stage" };
 
 export async function importTournamentAccounts(input: { tournamentId: number | null; stageId: number | null }): Promise<ImportAccountsResult> {
-  const access = await requireActorPermission(PERMISSIONS.rosterWatchManage);
+  const access = await requireActorPermission(PERMISSIONS.rosterWatchManage, "valorant");
 
   if (typeof input?.tournamentId !== "number" || !Number.isInteger(input.tournamentId) || input.tournamentId <= 0)
     return { ok: false, error: "tournamentRequired", field: "tournament" };
@@ -258,7 +258,7 @@ async function listImportableTeams(tournamentId: number, stageId: number | null)
 }
 
 export async function setMonitoredAccountEnabled(accountId: number, enabled: boolean): Promise<AccountResult> {
-  const access = await requireActorPermission(PERMISSIONS.rosterWatchManage);
+  const access = await requireActorPermission(PERMISSIONS.rosterWatchManage, "valorant");
 
   if (!Number.isInteger(accountId) || accountId <= 0 || typeof enabled !== "boolean") return { ok: false, error: "notFound" };
   const [account] = await db

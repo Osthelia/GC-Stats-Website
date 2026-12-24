@@ -2500,6 +2500,7 @@
           "streamer": "主播"
         },
         "error": {
+          "forbidden": "你没有任何所选游戏的权限。",
           "required": "此字段为必填项。",
           "tooLong": "此字段过长。",
           "invalid": "值无效。",

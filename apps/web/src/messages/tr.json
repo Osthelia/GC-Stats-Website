@@ -2515,6 +2515,7 @@
           "streamer": "Yayıncı"
         },
         "error": {
+          "forbidden": "Seçilen oyunların hiçbiri için yetkiniz yok.",
           "required": "Bu alan zorunludur.",
           "tooLong": "Bu alan çok uzun.",
           "invalid": "Geçersiz değer.",

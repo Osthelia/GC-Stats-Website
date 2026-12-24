@@ -140,6 +140,18 @@ export const GAME_PERMISSIONS: readonly PermissionName[] = [
   PERMISSIONS.tournamentsManage,
   PERMISSIONS.resourcesView,
   PERMISSIONS.resourcesManage,
+  PERMISSIONS.organizationsView,
+  PERMISSIONS.organizationsEdit,
+  PERMISSIONS.organizationsManageAccess,
+  PERMISSIONS.organizationsDelete,
+  PERMISSIONS.organizationsAccessDashboard,
+  // Valorant only for now, the LoL ones exist but nothing checks them.
+  PERMISSIONS.rosterWatchView,
+  PERMISSIONS.rosterWatchManage,
+  PERMISSIONS.teamRequestsView,
+  PERMISSIONS.teamRequestsManage,
+  PERMISSIONS.coverageView,
+  PERMISSIONS.coverageManage,
 ];
 
 export function gamePermission(name: PermissionName, game: (typeof PERMISSION_GAMES)[number]): string {

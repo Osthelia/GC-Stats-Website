@@ -2507,6 +2507,7 @@
           "streamer": "主播"
         },
         "error": {
+          "forbidden": "你沒有任何所選遊戲的權限。",
           "required": "此欄位為必填項。",
           "tooLong": "此欄位過長。",
           "invalid": "值無效。",

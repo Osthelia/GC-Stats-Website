@@ -28,7 +28,7 @@ import {
 } from "@gc-stats/db";
 import { getSession } from "@/lib/session";
 import { redirect } from "@/i18n/navigation";
-import { getGlobalAccess, hasAccess } from "@/lib/rbac";
+import { gamesWithPermission, organizationGames } from "@/lib/organization-admin-access";
 import { getLinkedDiscordId } from "@/lib/discord-guild-membership";
 import { getLinkedTwitchId } from "@/lib/twitch-bot/channels";
 import type { AppLocale } from "@/i18n/routing";
@@ -59,7 +59,7 @@ export type DashboardAccess = {
   isAuthor: boolean;
   /** Owns at least one personal API key (api_key.user_id), independent of any organization — see /dashboard/api-keys. Same idea as isAuthor: having the key is the grant, no separate permission to hold. */
   hasApiKey: boolean;
-  /** Site admin holding the global override (see hasGlobalOrgOverride): can browse every author profile and individual article from /dashboard/authors. */
+  /** Site admin holding the global override (see hasAuthorAdminOverride): can browse every author profile and individual article from /dashboard/authors. */
   isAuthorAdmin: boolean;
   /** Linked Discord account, the grant of the Discord bot space (/dashboard/discord): the servers they manage come from it. */
   hasDiscord: boolean;
@@ -170,14 +170,18 @@ export function hasOrgPermission(membership: DashboardOrgMembership, permission:
   return membership.permissions.has(permission);
 }
 
-/** True for a site admin who can jump into any organization's dashboard from /dashboard without an organization_access row (see getGlobalOrgAdminMemberships), gated by its own organizationsAccessDashboard permission. */
-async function hasGlobalOrgOverride(userId: string): Promise<boolean> {
-  const globalAccess = await getGlobalAccess(userId);
-  return hasAccess(globalAccess, PERMISSIONS.organizationsAccessDashboard);
+/** The games whose organizations a site admin may open from /dashboard without an organization_access row (see getGlobalOrgAdminMemberships), gated by its own organizationsAccessDashboard permission. */
+async function globalOrgOverrideGames(userId: string) {
+  return gamesWithPermission(userId, PERMISSIONS.organizationsAccessDashboard);
+}
+
+/** Authors and their articles aren't tied to a game, the override on any game covers them. */
+async function hasAuthorAdminOverride(userId: string): Promise<boolean> {
+  return (await globalOrgOverrideGames(userId)).length > 0;
 }
 
 /**
- * Every organization, synthesized as an owner-equivalent membership, for a
+ * Every organization of the games the admin holds the override on, synthesized as an owner-equivalent membership, for a
  * site admin holding the global override — lets them see and manage any
  * organization from /dashboard/{id} without a real organization_access row.
  * Kept separate from getDashboardMemberships (real grants only): other
@@ -185,7 +189,8 @@ async function hasGlobalOrgOverride(userId: string): Promise<boolean> {
  * for an org" test) must keep reflecting real grants, not this override.
  */
 async function getGlobalOrgAdminMemberships(userId: string): Promise<DashboardOrgMembership[]> {
-  if (!(await hasGlobalOrgOverride(userId))) return [];
+  const games = await globalOrgOverrideGames(userId);
+  if (games.length === 0) return [];
 
   const rows = await db
     .select({
@@ -193,11 +198,13 @@ async function getGlobalOrgAdminMemberships(userId: string): Promise<DashboardOr
       name: organizations.name,
       slug: organizations.slug,
       tags: organizations.tags,
+      games: organizations.games,
       hasDataExplorer: organizations.dataExplorerEnabled,
       isTeamLinked: orgHasTeamSql().mapWith(Boolean),
     })
     .from(organizations);
-  return rows.map((r) => ({
+  const reachable = rows.filter((r) => organizationGames(r.games).some((game) => games.includes(game)));
+  return reachable.map((r) => ({
     organizationId: r.id,
     organizationName: r.name,
     organizationSlug: r.slug,
@@ -220,15 +227,15 @@ async function getCombinedDashboardMemberships(userId: string): Promise<Dashboar
 
 /** Cheap "should the nav show the dashboard link" check — same grants as requireDashboardAccess (organization_access, isAuthor, a personal API key, or the global admin override), no permission detail needed. */
 export async function hasDashboardAccess(userId: string): Promise<boolean> {
-  const [memberships, isAuthor, hasApiKey, isGlobalOrgAdmin, discordId, twitchId] = await Promise.all([
+  const [memberships, isAuthor, hasApiKey, overrideGames, discordId, twitchId] = await Promise.all([
     getDashboardMemberships(userId),
     getIsAuthor(userId),
     getHasPersonalApiKey(userId),
-    hasGlobalOrgOverride(userId),
+    globalOrgOverrideGames(userId),
     getLinkedDiscordId(userId),
     getLinkedTwitchId(userId),
   ]);
-  return memberships.length > 0 || isAuthor || hasApiKey || isGlobalOrgAdmin || !!discordId || !!twitchId;
+  return memberships.length > 0 || isAuthor || hasApiKey || overrideGames.length > 0 || !!discordId || !!twitchId;
 }
 
 /** Redirects to /login (no session) or / (logged in, but no organization_access, isAuthor grant, personal API key, or global admin override) — use at the top of the /dashboard layout. `memberships` already includes the global admin override entries (see getCombinedDashboardMemberships), so every caller reading it — picker, sidebar, org switcher, per-org access checks — sees every organization for such an admin without extra plumbing. */
@@ -241,7 +248,7 @@ export async function requireDashboardAccess(locale: AppLocale): Promise<Dashboa
     getCombinedDashboardMemberships(userId as string),
     getIsAuthor(userId as string),
     getHasPersonalApiKey(userId as string),
-    hasGlobalOrgOverride(userId as string),
+    hasAuthorAdminOverride(userId as string),
     getLinkedDiscordId(userId as string),
     getLinkedTwitchId(userId as string),
   ]);
@@ -278,7 +285,7 @@ export async function requireAuthorAdminAccess(locale: AppLocale): Promise<{ use
   const userId = session?.user?.id;
   if (!userId) redirect({ href: "/login", locale });
 
-  if (!(await hasGlobalOrgOverride(userId as string))) redirect({ href: "/dashboard", locale });
+  if (!(await hasAuthorAdminOverride(userId as string))) redirect({ href: "/dashboard", locale });
   return { userId: userId as string };
 }
 

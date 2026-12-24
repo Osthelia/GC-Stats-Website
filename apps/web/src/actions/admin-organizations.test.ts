@@ -5,7 +5,11 @@ vi.mock("@gc-stats/db/client", async () => {
   const { fake } = await import("@/lib/fake-db.test-helper");
   return { db: fake.db, adminDb: fake.db };
 });
-vi.mock("@/lib/rbac", () => ({ requireActorPermission: vi.fn(async () => ({ userId: "admin" })) }));
+vi.mock("@/lib/rbac", () => ({
+  requireActorAccess: vi.fn(async () => ({ userId: "admin" })),
+  requireActorPermission: vi.fn(async () => ({ userId: "admin" })),
+}));
+vi.mock("@/lib/organization-admin-access", () => ({ canOnOrganization: vi.fn(async () => true), requireOrganizationActor: vi.fn() }));
 vi.mock("@/lib/osthelia", () => ({ ostheliaServer: { organizations: { create } } }));
 vi.mock("@/lib/activity-log", () => ({ logActivity: vi.fn(), diffChanges: vi.fn(() => ({})) }));
 
