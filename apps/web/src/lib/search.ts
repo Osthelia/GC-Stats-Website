@@ -186,8 +186,9 @@ export async function searchGlobal(
         secondaryCountryCode: organizations.secondaryCountryCode,
       })
       .from(organizations)
-      // A team-linked organization has no public page.
-      .where(and(where, organizationHasNoTeam(game)))
+      // A team-linked organization has no public page. A dormant one (made on another Osthelia site, no games yet)
+      // isn't searchable.
+      .where(and(where, organizationHasNoTeam(game), sql`cardinality(${organizations.games}) > 0`))
       .orderBy(...order)
       .limit(candidateLimit);
 

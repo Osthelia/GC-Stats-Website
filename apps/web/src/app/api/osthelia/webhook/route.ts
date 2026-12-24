@@ -16,6 +16,8 @@ import { logAccountActivity } from "@/lib/account-activity-log";
 import { ostheliaServer } from "@/lib/osthelia";
 import { syncOstheliaRoles } from "@/lib/osthelia-roles";
 import { mirrorOstheliaUser } from "@/lib/osthelia-user-mirror";
+import { revokeSiteSessions } from "@/lib/osthelia-account";
+import { clearDeletedOrganization, syncOrganizationCopy } from "@/lib/osthelia-organizations";
 import { disconnectUserChannels } from "@/lib/twitch-bot/channels";
 
 export const POST = ostheliaServer.webhookHandler({
@@ -35,4 +37,11 @@ export const POST = ostheliaServer.webhookHandler({
     await db.delete(users).where(eq(users.id, user_id));
     await logAccountActivity({ userId: user_id, event: "deleted", description: "Account deleted on Osthelia", properties: { section: "account" } });
   },
+  onSessionsRevoked: ({ user_id }) => revokeSiteSessions(user_id),
+  onOrganizationCreated: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationUpdated: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationDeleted: ({ organization_id }) => clearDeletedOrganization(organization_id),
+  onOrganizationMemberAdded: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationMemberRemoved: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
+  onOrganizationMemberRoleChanged: ({ organization }, event) => syncOrganizationCopy(organization, event.occurred_at),
 });

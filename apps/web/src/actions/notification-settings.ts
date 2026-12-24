@@ -14,14 +14,14 @@
 import { eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { users } from "@gc-stats/db";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { EMAIL_CATEGORIES, type EmailCategory } from "@/lib/notification-categories";
 import { getLinkedDiscordId, hasJoinedDiscordGuild } from "@/lib/discord-guild-membership";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
 async function requireUserId(): Promise<string> {
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) throw new Error("Not authenticated");
   return userId;

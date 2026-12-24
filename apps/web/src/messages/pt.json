@@ -130,6 +130,27 @@
         "body": "Clique no botão abaixo para confirmar que este é o seu endereço de e-mail. Este link expira em 24 horas.",
         "cta": "Verificar e-mail"
       }
+    },
+    "errors": {
+      "emailNotVerified": "Confirme primeiro o seu e-mail. Podemos reenviar o link.",
+      "passwordTooLong": "Essa senha é muito longa.",
+      "sessionExpired": "Sua sessão expirou. Faça login novamente.",
+      "passkeyCancelled": "A solicitação da chave de acesso foi cancelada ou expirou.",
+      "passkeyFailed": "Não foi possível verificar a chave de acesso. Tente novamente.",
+      "passkeyExists": "Esta chave de acesso já está registrada.",
+      "providerUnavailable": "Este método de login não está disponível no momento.",
+      "passwordAlreadySet": "Esta conta já tem uma senha.",
+      "notFound": "Não encontramos o que você procurava.",
+      "notAllowed": "Você não tem permissão para fazer isso.",
+      "blocked": "Esta solicitação foi bloqueada por sua segurança. Tente novamente a partir do site.",
+      "network": "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente."
+    },
+    "passkeyHint": "Nenhuma chave de acesso encontrada? As chaves de acesso de antes da mudança para as contas Osthelia foram redefinidas. Entre com sua senha ou com uma conta Discord, Twitch ou X vinculada e adicione uma nova chave de acesso nas configurações. Se você usava apenas uma chave de acesso, use \"Esqueceu a senha?\" para definir uma senha por e-mail.",
+    "passkeyNotice": {
+      "title": "Suas chaves de acesso foram redefinidas",
+      "body": "O GC-Stats agora usa uma conta Osthelia. As chaves de acesso anteriores foram redefinidas, então adicione uma nova: ela funciona em todos os sites da Osthelia.",
+      "add": "Adicionar uma chave de acesso",
+      "notNow": "Agora não"
     }
   },
   "accountSettings": {
@@ -174,7 +195,9 @@
         "invalidTeam": "Este time não foi encontrado.",
         "invalidTeamTag": "Escolha uma tag da lista deste time.",
         "noLinks": "Links não são permitidos na sua bio."
-      }
+      },
+      "pictureLabel": "Foto de perfil",
+      "pictureNone": "Sem foto"
     },
     "password": {
       "heading": "Senha",
@@ -195,7 +218,8 @@
         "currentInvalid": "A senha atual está incorreta.",
         "reauthRequired": "Para sua segurança, saia e entre novamente, depois tente de novo em até 10 minutos.",
         "lastAuthMethod": "Este é seu único método de login: adicione outro (uma conta vinculada ou uma passkey) antes de remover sua senha."
-      }
+      },
+      "changeOnlyDescription": "Altere sua senha."
     },
     "email": {
       "heading": "Endereço de e-mail",
@@ -522,6 +546,14 @@
       },
       "blocked": "Seu acesso à API foi bloqueado, você não pode mais criar chaves de API.",
       "contactDiscord": "Fale conosco no Discord"
+    },
+    "sessions": {
+      "heading": "Sessões",
+      "description": "Onde você está conectado à sua conta Osthelia.",
+      "current": "Este dispositivo",
+      "revoke": "Sair",
+      "revokeAll": "Sair em todos os lugares",
+      "lastActive": "Última atividade {date}"
     }
   },
   "notifications": {
@@ -2303,7 +2335,11 @@
         "submit": "Criar",
         "cancel": "Cancelar",
         "success": "{name} criada.",
-        "manage": "Gerenciar"
+        "manage": "Gerenciar",
+        "fieldOwner": "Proprietário",
+        "ownerDefault": "Você (padrão)",
+        "ownerSearch": "Pesquisar uma conta…",
+        "ownerNoResults": "Nenhuma conta encontrada."
       },
       "edit": {
         "backToList": "← Voltar para as organizações",

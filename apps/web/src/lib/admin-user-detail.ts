@@ -9,7 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, desc, eq, inArray, isNull } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import {
   users,
@@ -104,25 +104,24 @@ export type AdminUserOrganizationRow = {
 /** "Voir les orgs de l'user" — dashboard access (organization_access), not the public roster credit (organization_memberships). */
 export async function getAdminUserOrganizations(userId: string): Promise<AdminUserOrganizationRow[]> {
   const accessRows = await db
-    .select({ accessId: organizationAccess.id, id: organizations.id, name: organizations.name, slug: organizations.slug, isOwner: organizationAccess.isOwner })
+    .select({ id: organizations.id, name: organizations.name, slug: organizations.slug, isOwner: organizationAccess.isOwner })
     .from(organizationAccess)
     .innerJoin(organizations, eq(organizations.id, organizationAccess.organizationId))
     .where(eq(organizationAccess.userId, userId));
   if (accessRows.length === 0) return [];
 
-  const accessIds = accessRows.map((r) => r.accessId);
   const roleRows = await db
-    .select({ accessId: organizationAccessRoles.accessId, roleName: organizationRoles.name })
+    .select({ organizationId: organizationAccessRoles.organizationId, roleName: organizationRoles.name })
     .from(organizationAccessRoles)
     .innerJoin(organizationRoles, eq(organizationRoles.id, organizationAccessRoles.roleId))
-    .where(inArray(organizationAccessRoles.accessId, accessIds));
+    .where(eq(organizationAccessRoles.userId, userId));
 
   return accessRows.map((r) => ({
     id: r.id,
     name: r.name,
     slug: r.slug,
     isOwner: r.isOwner,
-    roleNames: roleRows.filter((rr) => rr.accessId === r.accessId).map((rr) => rr.roleName),
+    roleNames: roleRows.filter((rr) => rr.organizationId === r.id).map((rr) => rr.roleName),
   }));
 }
 

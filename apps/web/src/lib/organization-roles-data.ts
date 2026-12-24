@@ -43,12 +43,14 @@ export async function listOrganizationRolesWithPermissions(organizationId: numbe
   return roles.map((role) => ({ ...role, permissions: permRows.filter((p) => p.roleId === role.id).map((p) => p.permission) }));
 }
 
-export type OrganizationMemberRoleLink = { memberRole: string; permissionRoleId: number | null };
+export type OrganizationMemberRoleLink = { memberRole: string; permissionRoleId: number };
 
 /** Every opted-in member-role -> access-role link for this organization — feeds the auto-grant config panel on /dashboard/{id}/permissions, see organization_member_role_links' schema comment. */
 export async function listOrganizationMemberRoleLinks(organizationId: number): Promise<OrganizationMemberRoleLink[]> {
-  return db
+  const rows = await db
     .select({ memberRole: organizationMemberRoleLinks.memberRole, permissionRoleId: organizationMemberRoleLinks.permissionRoleId })
     .from(organizationMemberRoleLinks)
     .where(eq(organizationMemberRoleLinks.organizationId, organizationId));
+  // Links to owner, saved before roster roles stopped granting it, do nothing.
+  return rows.flatMap(({ memberRole, permissionRoleId }) => (permissionRoleId === null ? [] : [{ memberRole, permissionRoleId }]));
 }

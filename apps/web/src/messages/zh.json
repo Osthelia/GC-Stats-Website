@@ -130,6 +130,27 @@
         "body": "点击下方按钮确认这是您的邮箱地址，此链接将于 24 小时后失效。",
         "cta": "验证邮箱"
       }
+    },
+    "errors": {
+      "emailNotVerified": "请先确认你的电子邮箱。我们可以重新发送链接。",
+      "passwordTooLong": "该密码太长。",
+      "sessionExpired": "你的会话已过期，请重新登录。",
+      "passkeyCancelled": "通行密钥请求已取消或已超时。",
+      "passkeyFailed": "无法验证通行密钥，请重试。",
+      "passkeyExists": "该通行密钥已注册。",
+      "providerUnavailable": "此登录方式目前不可用。",
+      "passwordAlreadySet": "该账号已设置密码。",
+      "notFound": "找不到你要的内容。",
+      "notAllowed": "你无权执行此操作。",
+      "blocked": "出于安全考虑，此请求已被拦截。请从网站重新尝试。",
+      "network": "无法连接到服务器。请检查网络后重试。"
+    },
+    "passkeyHint": "没有找到通行密钥？迁移到 Osthelia 账号之前的通行密钥已被重置。请使用密码或已关联的 Discord、Twitch、X 账号登录，然后在设置中添加新的通行密钥。如果你以前只使用通行密钥，请通过“忘记密码？”用邮件设置密码。",
+    "passkeyNotice": {
+      "title": "你的通行密钥已被重置",
+      "body": "GC-Stats 现在使用 Osthelia 账号。之前的通行密钥已被重置，请添加新的通行密钥，它可用于所有 Osthelia 网站。",
+      "add": "添加通行密钥",
+      "notNow": "暂不"
     }
   },
   "accountSettings": {
@@ -174,7 +195,9 @@
         "invalidTeam": "未找到该战队。",
         "invalidTeamTag": "请从该战队自身的标签列表中选择。",
         "noLinks": "简介中不允许包含链接。"
-      }
+      },
+      "pictureLabel": "头像",
+      "pictureNone": "无头像"
     },
     "password": {
       "heading": "密码",
@@ -195,7 +218,8 @@
         "currentInvalid": "当前密码不正确。",
         "reauthRequired": "出于安全考虑，请先退出登录并重新登录，然后在 10 分钟内再次尝试。",
         "lastAuthMethod": "这是您唯一的登录方式，请先添加另一种方式（绑定账户或通行密钥），再删除密码。"
-      }
+      },
+      "changeOnlyDescription": "修改你的密码。"
     },
     "email": {
       "heading": "邮箱地址",
@@ -522,6 +546,14 @@
       },
       "blocked": "你的 API 访问权限已被封禁，无法再创建 API 密钥。",
       "contactDiscord": "在 Discord 上联系我们"
+    },
+    "sessions": {
+      "heading": "会话",
+      "description": "你的 Osthelia 账号当前登录的位置。",
+      "current": "此设备",
+      "revoke": "退出",
+      "revokeAll": "在所有位置退出",
+      "lastActive": "最后活动 {date}"
     }
   },
   "notifications": {
@@ -2285,7 +2317,11 @@
         "submit": "创建",
         "cancel": "取消",
         "success": "{name} 已创建。",
-        "manage": "管理"
+        "manage": "管理",
+        "fieldOwner": "所有者",
+        "ownerDefault": "你（默认）",
+        "ownerSearch": "搜索账号…",
+        "ownerNoResults": "未找到账号。"
       },
       "edit": {
         "backToList": "← 返回机构列表",

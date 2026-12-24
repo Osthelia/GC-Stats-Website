@@ -19,6 +19,7 @@ import { DEFAULT_GAME, isGameSlug } from "@gc-stats/db/game";
 import { routing } from "./i18n/routing";
 import { isLegacyEntityPath, withGame } from "./lib/game-href";
 import { fallbackPublicGame, isGamePublic } from "./lib/public-games";
+import { upgradeOldSession } from "./lib/session-upgrade";
 import { recordVisit } from "./lib/visit-count";
 
 const GAME_COOKIE = "gcs-game";
@@ -26,7 +27,7 @@ const GAME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 const intlMiddleware = createMiddleware(routing);
 
-export default function proxy(request: NextRequest, event: NextFetchEvent) {
+export default async function proxy(request: NextRequest, event: NextFetchEvent) {
   // Forwarded to Osthelia ID by next.config: no locale, no visit. It requires the client's address, which only
   // development, without an ingress, lacks.
   if (request.nextUrl.pathname.startsWith("/o-id/")) {
@@ -35,6 +36,14 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
     return NextResponse.next({ request: { headers } });
   }
 
+  // An old login cookie from before Osthelia ID: exchanged for a session (the page loads again with it) or cleared.
+  const upgrade = await upgradeOldSession(request);
+  if (upgrade?.redirect) return upgrade.apply(NextResponse.redirect(request.nextUrl, 307));
+  const response = routedResponse(request, event);
+  return upgrade ? upgrade.apply(response) : response;
+}
+
+function routedResponse(request: NextRequest, event: NextFetchEvent) {
   // Runs after the response, a visit never slows a page down.
   if (request.method === "GET") event.waitUntil(recordVisit(request.headers));
 

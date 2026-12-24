@@ -130,6 +130,27 @@
         "body": "下のボタンをクリックして、これがあなたのメールアドレスであることを確認してください。このリンクは24時間で期限切れになります。",
         "cta": "メールアドレスを確認"
       }
+    },
+    "errors": {
+      "emailNotVerified": "先にメールアドレスを確認してください。リンクを再送できます。",
+      "passwordTooLong": "パスワードが長すぎます。",
+      "sessionExpired": "セッションの有効期限が切れました。もう一度ログインしてください。",
+      "passkeyCancelled": "パスキーのリクエストがキャンセルされたか、タイムアウトしました。",
+      "passkeyFailed": "パスキーを確認できませんでした。もう一度お試しください。",
+      "passkeyExists": "このパスキーはすでに登録されています。",
+      "providerUnavailable": "このログイン方法は現在ご利用いただけません。",
+      "passwordAlreadySet": "このアカウントにはすでにパスワードが設定されています。",
+      "notFound": "お探しのものが見つかりませんでした。",
+      "notAllowed": "この操作を行う権限がありません。",
+      "blocked": "安全のため、このリクエストはブロックされました。サイトからもう一度お試しください。",
+      "network": "サーバーに接続できませんでした。接続を確認してもう一度お試しください。"
+    },
+    "passkeyHint": "パスキーが見つかりませんか？ Osthelia アカウントへの移行前のパスキーはリセットされました。パスワード、または連携済みの Discord・Twitch・X アカウントでログインし、設定から新しいパスキーを追加してください。パスキーだけを使っていた場合は、「パスワードをお忘れですか？」からメールでパスワードを設定してください。",
+    "passkeyNotice": {
+      "title": "パスキーがリセットされました",
+      "body": "GC-Stats は Osthelia アカウントを使用するようになりました。以前のパスキーはリセットされたため、新しく追加してください。すべての Osthelia サイトで使えます。",
+      "add": "パスキーを追加",
+      "notNow": "今はしない"
     }
   },
   "accountSettings": {
@@ -174,7 +195,9 @@
         "invalidTeam": "このチームが見つかりませんでした。",
         "invalidTeamTag": "このチーム自身のリストからタグを選択してください。",
         "noLinks": "自己紹介にリンクを含めることはできません。"
-      }
+      },
+      "pictureLabel": "プロフィール画像",
+      "pictureNone": "画像なし"
     },
     "password": {
       "heading": "パスワード",
@@ -195,7 +218,8 @@
         "currentInvalid": "現在のパスワードが正しくありません。",
         "reauthRequired": "セキュリティのため、一度サインアウトしてから再度サインインし、10分以内にもう一度お試しください。",
         "lastAuthMethod": "これが唯一のサインイン方法です。パスワードを削除する前に、別の方法（連携アカウントまたはパスキー）を追加してください。"
-      }
+      },
+      "changeOnlyDescription": "パスワードを変更します。"
     },
     "email": {
       "heading": "メールアドレス",
@@ -522,6 +546,14 @@
       },
       "blocked": "APIへのアクセスがブロックされたため、APIキーを作成できなくなりました。",
       "contactDiscord": "Discordでお問い合わせ"
+    },
+    "sessions": {
+      "heading": "セッション",
+      "description": "Osthelia アカウントでログインしている場所です。",
+      "current": "このデバイス",
+      "revoke": "ログアウト",
+      "revokeAll": "すべてのデバイスでログアウト",
+      "lastActive": "最終アクティブ {date}"
     }
   },
   "notifications": {
@@ -2300,7 +2332,11 @@
         "submit": "作成",
         "cancel": "キャンセル",
         "success": "{name} を作成しました。",
-        "manage": "管理"
+        "manage": "管理",
+        "fieldOwner": "オーナー",
+        "ownerDefault": "自分（デフォルト）",
+        "ownerSearch": "アカウントを検索…",
+        "ownerNoResults": "アカウントが見つかりません。"
       },
       "edit": {
         "backToList": "← 組織一覧に戻る",

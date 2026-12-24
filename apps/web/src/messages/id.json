@@ -130,6 +130,27 @@
         "body": "Klik tombol di bawah untuk memastikan ini adalah alamat email Anda. Tautan ini kedaluwarsa dalam 24 jam.",
         "cta": "Verifikasi email"
       }
+    },
+    "errors": {
+      "emailNotVerified": "Konfirmasi alamat email Anda terlebih dahulu. Kami dapat mengirim ulang tautannya.",
+      "passwordTooLong": "Kata sandi itu terlalu panjang.",
+      "sessionExpired": "Sesi Anda telah berakhir. Silakan masuk lagi.",
+      "passkeyCancelled": "Permintaan passkey dibatalkan atau waktunya habis.",
+      "passkeyFailed": "Passkey tidak dapat diverifikasi. Silakan coba lagi.",
+      "passkeyExists": "Passkey ini sudah terdaftar.",
+      "providerUnavailable": "Metode masuk ini sedang tidak tersedia.",
+      "passwordAlreadySet": "Akun ini sudah memiliki kata sandi.",
+      "notFound": "Kami tidak dapat menemukan yang Anda cari.",
+      "notAllowed": "Anda tidak diizinkan melakukan itu.",
+      "blocked": "Permintaan ini diblokir demi keamanan Anda. Silakan coba lagi dari situs.",
+      "network": "Tidak dapat menjangkau server. Periksa koneksi Anda dan coba lagi."
+    },
+    "passkeyHint": "Passkey tidak ditemukan? Passkey sebelum pindah ke akun Osthelia telah direset. Masuk dengan kata sandi atau akun Discord, Twitch, atau X yang tertaut, lalu tambahkan passkey baru di pengaturan. Jika Anda hanya memakai passkey, gunakan \"Lupa kata sandi?\" untuk membuat kata sandi lewat email.",
+    "passkeyNotice": {
+      "title": "Passkey Anda telah direset",
+      "body": "GC-Stats kini memakai akun Osthelia. Passkey lama telah direset, jadi tambahkan yang baru: berfungsi di semua situs Osthelia.",
+      "add": "Tambah passkey",
+      "notNow": "Nanti saja"
     }
   },
   "accountSettings": {
@@ -174,7 +195,9 @@
         "invalidTeam": "Tim ini tidak ditemukan.",
         "invalidTeamTag": "Pilih tag dari daftar tag milik tim ini.",
         "noLinks": "Tautan tidak diizinkan di bio Anda."
-      }
+      },
+      "pictureLabel": "Foto profil",
+      "pictureNone": "Tanpa foto"
     },
     "password": {
       "heading": "Kata sandi",
@@ -195,7 +218,8 @@
         "currentInvalid": "Kata sandi saat ini salah.",
         "reauthRequired": "Demi keamanan Anda, keluar lalu masuk kembali, kemudian coba lagi dalam 10 menit.",
         "lastAuthMethod": "Ini adalah cara masuk tunggal Anda: tambahkan cara lain (akun tertaut atau passkey) sebelum menghapus kata sandi."
-      }
+      },
+      "changeOnlyDescription": "Ubah kata sandi Anda."
     },
     "email": {
       "heading": "Alamat email",
@@ -522,6 +546,14 @@
       },
       "blocked": "Akses API kamu telah diblokir, kamu tidak dapat lagi membuat kunci API.",
       "contactDiscord": "Hubungi kami di Discord"
+    },
+    "sessions": {
+      "heading": "Sesi",
+      "description": "Tempat Anda masuk ke akun Osthelia.",
+      "current": "Perangkat ini",
+      "revoke": "Keluar",
+      "revokeAll": "Keluar di mana saja",
+      "lastActive": "Terakhir aktif {date}"
     }
   },
   "notifications": {
@@ -2307,7 +2339,11 @@
         "submit": "Buat",
         "cancel": "Batal",
         "success": "{name} dibuat.",
-        "manage": "Kelola"
+        "manage": "Kelola",
+        "fieldOwner": "Pemilik",
+        "ownerDefault": "Anda (bawaan)",
+        "ownerSearch": "Cari akun…",
+        "ownerNoResults": "Akun tidak ditemukan."
       },
       "edit": {
         "backToList": "← Kembali ke organisasi",

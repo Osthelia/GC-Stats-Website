@@ -14,7 +14,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { users, userReports } from "@gc-stats/db";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { canSubmitReport } from "@/lib/forum-guards";
 import { REPORT_CATEGORIES, type ReportCategory } from "@/lib/report-categories";
 
@@ -23,7 +23,7 @@ export type ActionResult = { ok: true } | { ok: false; error: string };
 const REASON_MAX_LENGTH = 500;
 
 async function requireUserId(): Promise<string> {
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) throw new Error("Not authenticated");
   return userId;

@@ -15,7 +15,7 @@ import { after } from "next/server";
 import { and, eq, isNull, ne, or } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { forumMessages, forumThreads, users, userReports } from "@gc-stats/db";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 import { assertCanPostToForum, canCreateThread, canPostMessage, canSubmitReport } from "@/lib/forum-guards";
 import { moderateForumMessage } from "@/lib/forum-automod";
 import { REPORT_CATEGORIES, type ReportCategory } from "@/lib/report-categories";
@@ -36,7 +36,7 @@ const REASON_MAX_LENGTH = 500;
 export type ForumActionResult<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
 async function requireUserId(): Promise<string> {
-  const session = await auth();
+  const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) throw new Error("Not authenticated");
   return userId;

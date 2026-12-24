@@ -10,7 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { eq, inArray, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { organizationAccess, organizationAccessRoles, organizationRoles, users } from "@gc-stats/db";
 
@@ -44,18 +44,13 @@ export async function listOrganizationAccess(organizationId: number): Promise<Or
   if (grants.length === 0) return [];
 
   const roleRows = await db
-    .select({ accessId: organizationAccessRoles.accessId, roleId: organizationAccessRoles.roleId, roleName: organizationRoles.name })
+    .select({ userId: organizationAccessRoles.userId, roleId: organizationAccessRoles.roleId, roleName: organizationRoles.name })
     .from(organizationAccessRoles)
     .innerJoin(organizationRoles, eq(organizationRoles.id, organizationAccessRoles.roleId))
-    .where(
-      inArray(
-        organizationAccessRoles.accessId,
-        grants.map((g) => g.accessId),
-      ),
-    );
+    .where(eq(organizationAccessRoles.organizationId, organizationId));
 
   return grants.map((g) => {
-    const myRoles = roleRows.filter((r) => r.accessId === g.accessId);
+    const myRoles = roleRows.filter((r) => r.userId === g.userId);
     return { ...g, roleIds: myRoles.map((r) => r.roleId), roleNames: myRoles.map((r) => r.roleName) };
   });
 }

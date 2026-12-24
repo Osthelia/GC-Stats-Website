@@ -130,6 +130,27 @@
         "body": "點選下方按鈕確認這是您的電子郵件地址，此連結將於 24 小時後失效。",
         "cta": "驗證電子郵件"
       }
+    },
+    "errors": {
+      "emailNotVerified": "請先確認你的電子郵件地址。我們可以重新寄送連結。",
+      "passwordTooLong": "該密碼太長。",
+      "sessionExpired": "你的工作階段已過期，請重新登入。",
+      "passkeyCancelled": "通行金鑰請求已取消或已逾時。",
+      "passkeyFailed": "無法驗證通行金鑰，請再試一次。",
+      "passkeyExists": "此通行金鑰已註冊。",
+      "providerUnavailable": "此登入方式目前無法使用。",
+      "passwordAlreadySet": "此帳號已設定密碼。",
+      "notFound": "找不到你要的內容。",
+      "notAllowed": "你無權執行此操作。",
+      "blocked": "基於安全考量，此請求已被封鎖。請從網站重新嘗試。",
+      "network": "無法連線到伺服器。請檢查網路連線後再試一次。"
+    },
+    "passkeyHint": "找不到通行金鑰嗎？遷移到 Osthelia 帳號之前的通行金鑰已被重設。請使用密碼或已連結的 Discord、Twitch、X 帳號登入，然後在設定中新增通行金鑰。如果你先前只使用通行金鑰，請透過「忘記密碼？」以電子郵件設定密碼。",
+    "passkeyNotice": {
+      "title": "你的通行金鑰已被重設",
+      "body": "GC-Stats 現在使用 Osthelia 帳號。先前的通行金鑰已被重設，請新增一組新的通行金鑰，可用於所有 Osthelia 網站。",
+      "add": "新增通行金鑰",
+      "notNow": "暫時不要"
     }
   },
   "accountSettings": {
@@ -174,7 +195,9 @@
         "invalidTeam": "未找到該戰隊。",
         "invalidTeamTag": "請從該戰隊自身的標籤列表中選擇。",
         "noLinks": "簡介中不允許包含連結。"
-      }
+      },
+      "pictureLabel": "個人資料圖片",
+      "pictureNone": "無圖片"
     },
     "password": {
       "heading": "密碼",
@@ -195,7 +218,8 @@
         "currentInvalid": "當前密碼不正確。",
         "reauthRequired": "出於安全考慮，請先退出登入並重新登入，然後在 10 分鐘內再次嘗試。",
         "lastAuthMethod": "這是您唯一的登入方式，請先新增另一種方式（綁定帳戶或通行金鑰），再刪除密碼。"
-      }
+      },
+      "changeOnlyDescription": "變更你的密碼。"
     },
     "email": {
       "heading": "電子郵件地址",
@@ -522,6 +546,14 @@
       },
       "blocked": "你的 API 存取權限已被封鎖，無法再建立 API 金鑰。",
       "contactDiscord": "在 Discord 上聯絡我們"
+    },
+    "sessions": {
+      "heading": "工作階段",
+      "description": "你的 Osthelia 帳號目前登入的位置。",
+      "current": "此裝置",
+      "revoke": "登出",
+      "revokeAll": "在所有位置登出",
+      "lastActive": "最後活動 {date}"
     }
   },
   "notifications": {
@@ -2292,7 +2324,11 @@
         "submit": "建立",
         "cancel": "取消",
         "success": "{name} 已建立。",
-        "manage": "管理"
+        "manage": "管理",
+        "fieldOwner": "擁有者",
+        "ownerDefault": "你（預設）",
+        "ownerSearch": "搜尋帳號…",
+        "ownerNoResults": "找不到帳號。"
       },
       "edit": {
         "backToList": "← 返回機構列表",

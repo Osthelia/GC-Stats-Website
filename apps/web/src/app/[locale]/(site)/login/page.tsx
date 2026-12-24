@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { redirect } from "@/i18n/navigation";
-import { AuthForm } from "@/components/auth/auth-form";
+import { LoginForm } from "@/components/osthelia/login-form";
 import { getCurrentUserId } from "@/lib/session";
 import { safeCallbackUrl } from "@/lib/safe-callback-url";
 
@@ -42,7 +42,7 @@ export default async function LoginPage({ params, searchParams }: { params: Prom
         <p className="text-[15px] leading-[1.6] text-neutral-400">{t("subtitle")}</p>
         <p className="mt-3 text-[13px] leading-[1.6] text-amber-400/80">{tAuth("v1Notice")}</p>
       </div>
-      <AuthForm mode="login" callbackUrl={callbackUrl} />
+      <LoginForm callbackUrl={callbackUrl} />
     </div>
   );
 }

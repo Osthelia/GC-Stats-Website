@@ -48,8 +48,8 @@ function permissionKey(name: string): string {
  * is a fixed, immutable tab (always every permission up to the ceiling a
  * site admin unlocked, can't be renamed/deleted/edited), every other role
  * is created, renamed, deleted, and permission-edited here, entirely by the
- * organization itself. Each tab also lists the public roster roles that
- * auto-grant it, added through a select. See organization_roles,
+ * organization itself. Each of those tabs also lists the public roster roles
+ * that auto-grant it, added through a select. See organization_roles,
  * organization_access and organization_member_role_links in
  * packages/db/src/schema/people.ts.
  */
@@ -90,10 +90,9 @@ export function OrgRoleManager({
   const selected = activeRole ? (selectedByRole[activeRole.id] ?? new Set<string>()) : ceiling;
   const roleNameError = (errors: RoleFieldErrors) => (errors.name ? tDash(`error.${errors.name}` as "error.required") : undefined);
 
-  // Links of the active tab: owner is stored as a null permissionRoleId.
-  const activeTargetId = activeRole ? activeRole.id : null;
-  const linkedRoles = links.filter((l) => l.permissionRoleId === activeTargetId).map((l) => l.memberRole);
-  const roleNameOf = (id: number | null) => (id === null ? t("role.owner") : (roles.find((r) => r.id === id)?.name ?? ""));
+  // Links of the active tab. The owner tab has none: ownership is never granted by a roster role.
+  const linkedRoles = links.filter((l) => l.permissionRoleId === activeRole?.id).map((l) => l.memberRole);
+  const roleNameOf = (id: number) => roles.find((r) => r.id === id)?.name ?? "";
   const addOptions = ORGANIZATION_MEMBER_ROLES.filter((memberRole) => !linkedRoles.includes(memberRole)).map((memberRole) => {
     const current = links.find((l) => l.memberRole === memberRole);
     const label = t(`role.${memberRole}` as "role.owner");
@@ -185,8 +184,8 @@ export function OrgRoleManager({
     });
   }
 
-  /** Points a public roster role at the active tab (null target meaning owner), or unlinks it. */
-  function changeLink(memberRole: string, target: "none" | "owner" | number) {
+  /** Points a public roster role at the active tab, or unlinks it. */
+  function changeLink(memberRole: string, target: "none" | number) {
     startTransition(async () => {
       const result = await setOrganizationMemberRoleLink(organizationId, memberRole, target);
       if (!result.ok) {
@@ -196,7 +195,7 @@ export function OrgRoleManager({
       setLinks((prev) => {
         const rest = prev.filter((l) => l.memberRole !== memberRole);
         if (target === "none") return rest;
-        return [...rest, { memberRole, permissionRoleId: target === "owner" ? null : target }];
+        return [...rest, { memberRole, permissionRoleId: target }];
       });
       toast.success(tDash("memberRoleLinkSaved"));
     });
@@ -285,38 +284,40 @@ export function OrgRoleManager({
         )}
       </div>
 
-      <div className="flex flex-col gap-3">
-        <h3 className="flex items-center gap-1.5 text-sm font-semibold">
-          {tDash("memberRoleLinksTitle")}
-          <AdminInfoHint>{tDash("memberRoleLinksHint")}</AdminInfoHint>
-        </h3>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {linkedRoles.length === 0 && <span className="text-sm text-muted-foreground">{tDash("memberRoleLinksEmpty")}</span>}
-          {linkedRoles.map((memberRole) => (
-            <Badge key={memberRole} variant="outline" className="gap-1 pr-1">
-              {t(`role.${memberRole}` as "role.owner")}
-              <button
-                type="button"
-                aria-label={tDash("memberRoleLinkRemove")}
-                disabled={isPending}
-                onClick={() => changeLink(memberRole, "none")}
-                className="rounded-full p-0.5 text-muted-foreground transition-colors hover:text-destructive active:scale-90 disabled:opacity-50"
-              >
-                <XIcon className="size-3" />
-              </button>
-            </Badge>
-          ))}
+      {activeRole && (
+        <div className="flex flex-col gap-3">
+          <h3 className="flex items-center gap-1.5 text-sm font-semibold">
+            {tDash("memberRoleLinksTitle")}
+            <AdminInfoHint>{tDash("memberRoleLinksHint")}</AdminInfoHint>
+          </h3>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {linkedRoles.length === 0 && <span className="text-sm text-muted-foreground">{tDash("memberRoleLinksEmpty")}</span>}
+            {linkedRoles.map((memberRole) => (
+              <Badge key={memberRole} variant="outline" className="gap-1 pr-1">
+                {t(`role.${memberRole}` as "role.owner")}
+                <button
+                  type="button"
+                  aria-label={tDash("memberRoleLinkRemove")}
+                  disabled={isPending}
+                  onClick={() => changeLink(memberRole, "none")}
+                  className="rounded-full p-0.5 text-muted-foreground transition-colors hover:text-destructive active:scale-90 disabled:opacity-50"
+                >
+                  <XIcon className="size-3" />
+                </button>
+              </Badge>
+            ))}
+          </div>
+          <AdminSelectField
+            // Always empty: picking an option adds it to the list, then the select resets.
+            value=""
+            options={addOptions}
+            onValueChange={(next) => next && changeLink(next, activeRole.id)}
+            labels={{ placeholder: tDash("memberRoleLinkAdd") }}
+            disabled={isPending || addOptions.length === 0}
+            className="w-full sm:max-w-xs"
+          />
         </div>
-        <AdminSelectField
-          // Always empty: picking an option adds it to the list, then the select resets.
-          value=""
-          options={addOptions}
-          onValueChange={(next) => next && changeLink(next, activeRole ? activeRole.id : "owner")}
-          labels={{ placeholder: tDash("memberRoleLinkAdd") }}
-          disabled={isPending || addOptions.length === 0}
-          className="w-full sm:max-w-xs"
-        />
-      </div>
+      )}
 
       <AdminFormDialog
         open={createOpen}

@@ -11,8 +11,9 @@
 "use client";
 
 import { ChevronDownIcon, LayoutDashboardIcon, LogOutIcon, SettingsIcon, ShieldIcon, UserIcon } from "lucide-react";
-import { signOut, useSession } from "next-auth/react";
-import { useTranslations } from "next-intl";
+import { useSession } from "next-auth/react";
+import { useLocale, useTranslations } from "next-intl";
+import { createOstheliaClient } from "@osthelia/auth/client";
 import { Avatar, AvatarFallback, AvatarImage } from "@osthelia/dashboard-ui/components/avatar";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import {
@@ -23,12 +24,22 @@ import {
   DropdownMenuTrigger,
 } from "@osthelia/dashboard-ui/components/dropdown-menu";
 import { Skeleton } from "@osthelia/dashboard-ui/components/skeleton";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 
 const ITEM = "cursor-pointer active:brightness-95";
 
 export function AdminUserMenu({ isAdmin = false, isDashboard = false }: { isAdmin?: boolean; isDashboard?: boolean }) {
   const t = useTranslations("nav");
+  const locale = useLocale();
+  const router = useRouter();
+
+  // Ends the session at Osthelia ID, on this site only, then goes home.
+  async function handleLogout() {
+    const { error } = await createOstheliaClient({ locale }).signOut();
+    if (error) return;
+    router.push("/");
+    router.refresh();
+  }
   const { data: session, status } = useSession();
 
   if (status === "loading") return <Skeleton aria-hidden="true" className="size-9 flex-none rounded-full" />;
@@ -89,7 +100,7 @@ export function AdminUserMenu({ isAdmin = false, isDashboard = false }: { isAdmi
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive" className={ITEM} onSelect={() => void signOut({ callbackUrl: "/" })}>
+        <DropdownMenuItem variant="destructive" className={ITEM} onSelect={() => void handleLogout()}>
           <LogOutIcon />
           {t("logout")}
         </DropdownMenuItem>

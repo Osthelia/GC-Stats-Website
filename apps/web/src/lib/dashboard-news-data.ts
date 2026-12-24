@@ -15,7 +15,7 @@ import { newsAuthors, users, gameTables } from "@gc-stats/db";
 import { newsImageUrl } from "@gc-stats/storage";
 import { slugify } from "@/lib/entity-id";
 import type { GameSlug } from "@gc-stats/db/game";
-import { auth } from "@/auth";
+import { getSession } from "@/lib/session";
 
 function isScheduled(status: string, publishedAt: Date | null): boolean {
   return status === "published" && !!publishedAt && publishedAt.getTime() > Date.now();
@@ -171,7 +171,7 @@ export type DashboardNewsMessage = {
 
 export async function listDashboardNewsMessages(game: GameSlug, newsId: number): Promise<DashboardNewsMessage[]> {
   const { newsMessages } = gameTables(game);
-  const viewerId = (await auth())?.user?.id ?? null;
+  const viewerId = (await getSession())?.user?.id ?? null;
   const rows = await db
     .select({
       id: newsMessages.id,

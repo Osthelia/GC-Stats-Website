@@ -22,7 +22,6 @@ export async function getExplorerOrgs(userId: string): Promise<ExplorerOrg[]> {
       organizationId: organizations.id,
       name: organizations.name,
       quota: organizations.dataExplorerMonthlyQuota,
-      accessId: organizationAccess.id,
       isOwner: organizationAccess.isOwner,
     })
     .from(organizationAccess)
@@ -33,12 +32,15 @@ export async function getExplorerOrgs(userId: string): Promise<ExplorerOrg[]> {
 
   const [roles, grants] = await Promise.all([
     db
-      .select({ accessId: organizationAccessRoles.accessId, roleId: organizationAccessRoles.roleId })
+      .select({ organizationId: organizationAccessRoles.organizationId, roleId: organizationAccessRoles.roleId })
       .from(organizationAccessRoles)
       .where(
-        inArray(
-          organizationAccessRoles.accessId,
-          rows.map((r) => r.accessId),
+        and(
+          eq(organizationAccessRoles.userId, userId),
+          inArray(
+            organizationAccessRoles.organizationId,
+            rows.map((r) => r.organizationId),
+          ),
         ),
       ),
     db
@@ -56,7 +58,7 @@ export async function getExplorerOrgs(userId: string): Promise<ExplorerOrg[]> {
     const rules = matchingRules(grants.filter((g) => g.organizationId === row.organizationId) as OrgGrant[], {
       userId,
       isOwner: row.isOwner,
-      roleIds: roles.filter((r) => r.accessId === row.accessId).map((r) => r.roleId),
+      roleIds: roles.filter((r) => r.organizationId === row.organizationId).map((r) => r.roleId),
     });
     return rules.length > 0 ? [{ organizationId: row.organizationId, name: row.name, quota: row.quota, rules }] : [];
   });

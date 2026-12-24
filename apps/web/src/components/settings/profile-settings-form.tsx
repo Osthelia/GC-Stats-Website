@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
 import { useRouter } from "@/i18n/navigation";
 import { updateMyProfile, getTeamFanTags, type MyProfile } from "@/actions/user-profile";
+import { pronounLabelKey } from "@/lib/user-pronouns";
 import { USER_SOCIAL_KEYS, PRONOUN_OPTIONS, type UserProfileFieldErrors } from "@/lib/user-profile-validation";
 import { DiscordIcon, TwitchIcon, XIcon, InstagramIcon, YoutubeIcon, TiktokIcon } from "@/components/icons/brand-icons";
 import { PublicSelect } from "@/components/forms/public-select";
@@ -32,10 +33,10 @@ const SOCIAL_META: Record<(typeof USER_SOCIAL_KEYS)[number], { label: string; ic
   discord: { label: "Discord", icon: DiscordIcon },
 };
 
-type FanTeamState = { team: { id: number; label: string } | null; tags: string[]; tag: string };
+export type FanTeamState = { team: { id: number; label: string } | null; tags: string[]; tag: string };
 
 /** Team picker of one game, with the fan tag choices of the picked team. */
-function FanTeamField({ game, state, onChange, error }: { game: GameSlug; state: FanTeamState; onChange: (state: FanTeamState) => void; error?: string }) {
+export function FanTeamField({ game, state, onChange, error }: { game: GameSlug; state: FanTeamState; onChange: (state: FanTeamState) => void; error?: string }) {
   const t = useTranslations("accountSettings.profile");
 
   async function handleTeamChange(entity: { id: number; label: string } | null) {
@@ -112,7 +113,18 @@ export function ProfileSettingsForm({ profile, games }: { profile: MyProfile; ga
 
   const err = (field: string) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
 
-  const pronounOptions = [{ value: "", label: t("pronounsNone") }, ...PRONOUN_OPTIONS.map((p) => ({ value: String(p), label: t(`pronounsOption.${p}`) }))];
+  // A value already stored that isn't one of the choices (free text from the Osthelia account) stays selectable.
+  const pronounChoices = [
+    ...PRONOUN_OPTIONS,
+    ...(profile.pronouns && !(PRONOUN_OPTIONS as readonly string[]).includes(profile.pronouns) ? [profile.pronouns] : []),
+  ];
+  const pronounOptions = [
+    { value: "", label: t("pronounsNone") },
+    ...pronounChoices.map((p) => {
+      const key = pronounLabelKey(p);
+      return { value: p, label: key ? t(`pronounsOption.${key}`) : p };
+    }),
+  ];
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
