@@ -37,7 +37,7 @@ describe("resolveAccessToken with Osthelia ID tokens", () => {
   });
 
   it("copies a user GC-Stats hasn't seen yet before accepting the token", async () => {
-    const profile = { id: userId };
+    const profile = { id: userId, organizations: [] };
     mocks.verifyAccessToken.mockResolvedValue({ sub: userId, scope: "profile" });
     mocks.byIds.mockResolvedValue([profile]);
 

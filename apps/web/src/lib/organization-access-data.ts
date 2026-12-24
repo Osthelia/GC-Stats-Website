@@ -10,9 +10,9 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { eq, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
-import { organizationAccess, organizationAccessRoles, organizationRoles, users } from "@gc-stats/db";
+import { organizationAccess, organizationAccessRoles, organizationRoles, organizations, users } from "@gc-stats/db";
 
 export type OrganizationAccessGrant = {
   accessId: number;
@@ -61,4 +61,20 @@ export async function getOrganizationAccessCount(organizationId: number): Promis
     .from(organizationAccess)
     .where(eq(organizationAccess.organizationId, organizationId));
   return Number(rows[0]?.total ?? 0);
+}
+
+/** Deleted in Osthelia ID: its page stays, but it has no members to manage and can't be claimed. */
+export async function isDeletedInOsthelia(organizationId: number): Promise<boolean> {
+  const [row] = await db.select({ deletedAt: organizations.ostheliaDeletedAt }).from(organizations).where(eq(organizations.id, organizationId)).limit(1);
+  return !!row?.deletedAt;
+}
+
+/** An organization without owner can be claimed. */
+export async function hasOrganizationOwner(organizationId: number): Promise<boolean> {
+  const [owner] = await db
+    .select({ id: organizationAccess.id })
+    .from(organizationAccess)
+    .where(and(eq(organizationAccess.organizationId, organizationId), eq(organizationAccess.isOwner, true)))
+    .limit(1);
+  return owner !== undefined;
 }

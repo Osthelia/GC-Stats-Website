@@ -2,26 +2,26 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const logActivity = vi.hoisted(() => vi.fn());
 const syncOrganizationCopy = vi.hoisted(() => vi.fn());
-const members = vi.hoisted(() => ({ addMember: vi.fn(), updateMemberRole: vi.fn(), removeMember: vi.fn() }));
+const members = vi.hoisted(() => ({ addMember: vi.fn(), updateMemberRole: vi.fn(), removeMember: vi.fn(), setMemberRoles: vi.fn() }));
 vi.mock("@gc-stats/db/client", async () => ({ db: (await import("./fake-db.test-helper")).fake.db }));
 vi.mock("@/lib/activity-log", () => ({ logActivity }));
 vi.mock("@/lib/osthelia", () => ({ ostheliaServer: { organizations: members } }));
-vi.mock("@/lib/osthelia-organizations", () => ({ syncOrganizationCopy }));
+vi.mock("@/lib/organization-access-data", () => ({ isDeletedInOsthelia: async () => false }));
+vi.mock("@/lib/osthelia-organizations", () => ({ syncOrganizationCopy, linkedOrganizationId: async () => "uuid-42" }));
 
 import { ErrorCode, OstheliaError } from "@osthelia/auth/server";
-import { organizationAccessRoles } from "@gc-stats/db";
 import { fake } from "./fake-db.test-helper";
 import { addOrganizationAccessEntry, removeOrganizationAccessEntry, updateOrganizationAccessRolesEntry } from "./organization-access-service";
 
 const organization = {
   id: "42",
+  legacy_id: null,
   slug: "acme",
   name: "Acme",
   logo: null,
-  bio: null,
+  logo_light: null,
+  roles: [],
   socials: [],
-  country_code: null,
-  secondary_country_code: null,
   members: [],
 };
 const refused = (code: ErrorCode) => new OstheliaError(409, code);
@@ -33,20 +33,19 @@ beforeEach(() => {
 });
 
 describe("addOrganizationAccessEntry", () => {
-  it("adds the member in Osthelia ID, refreshes the copy from its answer, then gives the roles here", async () => {
-    // Roles check, user lookup, existing access lookup.
-    fake.answer([{ id: 1 }], [{ id: "user" }], []);
+  it("adds the member and their roles in Osthelia ID, refreshing the copy from each answer", async () => {
+    // Roles check, user lookup, existing access lookup, the roles' Osthelia IDs.
+    fake.answer([{ id: 1 }], [{ id: "user" }], [], [{ ostheliaId: "role-1" }]);
     await expect(addOrganizationAccessEntry(42, "user", { isOwner: false, roleIds: [1] }, false, "actor")).resolves.toEqual({ ok: true });
-    expect(members.addMember).toHaveBeenCalledWith("42", "user", "member");
+    expect(members.addMember).toHaveBeenCalledWith("uuid-42", "user", "member");
     expect(syncOrganizationCopy).toHaveBeenCalledWith(organization);
-    expect(fake.tables("insert")).toEqual([organizationAccessRoles]);
-    expect(fake.calls.find((c) => c.method === "values")!.args[0]).toEqual([{ organizationId: 42, userId: "user", roleId: 1 }]);
+    expect(members.setMemberRoles).toHaveBeenCalledWith("uuid-42", "user", ["role-1"]);
   });
 
   it("adds an owner as owner, with no roles", async () => {
     fake.answer([{ id: "user" }], []);
     await addOrganizationAccessEntry(42, "user", { isOwner: true, roleIds: [] }, true, "actor");
-    expect(members.addMember).toHaveBeenCalledWith("42", "user", "owner");
+    expect(members.addMember).toHaveBeenCalledWith("uuid-42", "user", "owner");
     expect(fake.tables("insert")).toEqual([]);
   });
 
@@ -78,21 +77,17 @@ describe("addOrganizationAccessEntry", () => {
 });
 
 describe("updateOrganizationAccessRolesEntry", () => {
-  it("only changes the roles here when ownership doesn't change", async () => {
-    fake.answer([{ id: 1 }, { id: 2 }], [{ id: 7, userId: "member", isOwner: false }]);
+  it("only replaces the roles when ownership doesn't change", async () => {
+    fake.answer([{ id: 1 }, { id: 2 }], [{ id: 7, userId: "member", isOwner: false }], [{ ostheliaId: "role-1" }, { ostheliaId: "role-2" }]);
     await expect(updateOrganizationAccessRolesEntry(42, 7, { isOwner: false, roleIds: [1, 2] }, false, true, "actor")).resolves.toEqual({ ok: true });
     expect(members.updateMemberRole).not.toHaveBeenCalled();
-    expect(fake.tables("delete")).toEqual([organizationAccessRoles]);
-    expect(fake.calls.find((c) => c.method === "values")!.args[0]).toEqual([
-      { organizationId: 42, userId: "member", roleId: 1 },
-      { organizationId: 42, userId: "member", roleId: 2 },
-    ]);
+    expect(members.setMemberRoles).toHaveBeenCalledWith("uuid-42", "member", ["role-1", "role-2"]);
   });
 
   it("makes a member owner in Osthelia ID first", async () => {
     fake.answer([{ id: 7, userId: "member", isOwner: false }]);
     await updateOrganizationAccessRolesEntry(42, 7, { isOwner: true, roleIds: [] }, true, true, "actor");
-    expect(members.updateMemberRole).toHaveBeenCalledWith("42", "member", "owner");
+    expect(members.updateMemberRole).toHaveBeenCalledWith("uuid-42", "member", "owner");
     expect(syncOrganizationCopy).toHaveBeenCalledWith(organization);
     expect(fake.tables("insert")).toEqual([]);
   });
@@ -121,7 +116,7 @@ describe("removeOrganizationAccessEntry", () => {
   it("removes the member in Osthelia ID and refreshes the copy, which drops their roles", async () => {
     fake.answer([{ id: 7, userId: "member", isOwner: false }]);
     await expect(removeOrganizationAccessEntry(42, 7, false, true, "actor")).resolves.toEqual({ ok: true });
-    expect(members.removeMember).toHaveBeenCalledWith("42", "member");
+    expect(members.removeMember).toHaveBeenCalledWith("uuid-42", "member");
     expect(syncOrganizationCopy).toHaveBeenCalledWith(organization);
     expect(logActivity).toHaveBeenCalledOnce();
   });

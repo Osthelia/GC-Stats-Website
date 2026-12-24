@@ -883,6 +883,20 @@
       "when": 1798087796826,
       "tag": "0125_rename_admin_role",
       "breakpoints": true
+    },
+    {
+      "idx": 126,
+      "version": "7",
+      "when": 1798094462024,
+      "tag": "0126_shared_organizations",
+      "breakpoints": true
+    },
+    {
+      "idx": 127,
+      "version": "7",
+      "when": 1798100019831,
+      "tag": "0127_shared_organizations_state",
+      "breakpoints": true
     }
   ]
 }

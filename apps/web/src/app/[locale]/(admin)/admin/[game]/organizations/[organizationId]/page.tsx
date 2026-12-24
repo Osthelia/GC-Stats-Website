@@ -40,6 +40,8 @@ import { EntityLogoPanel } from "@/components/admin/entity-logo-panel";
 import { OrganizationDataExplorerPanel } from "@/components/admin/organization-data-explorer-panel";
 import { getOrgExplorerSettings } from "@/lib/data-explorer/org-data";
 import { OrganizationDeleteButton } from "@/components/admin/organization-delete-button";
+import { isDeletedInOsthelia } from "@/lib/organization-access-data";
+import { OstheliaOrganizationNotice } from "@/components/dashboard/osthelia-organization-notice";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; organizationId: string }> }): Promise<Metadata> {
   const { locale, organizationId } = await params;
@@ -68,6 +70,7 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
     getOrgExplorerSettings(id),
   ]);
   if (!organization) notFound();
+  const deletedInOsthelia = await isDeletedInOsthelia(id);
 
   // One of its games is enough for the organization itself, its members are managed game by game.
   const [viewGames, memberGames, canEditProfile, canManageAccess, canDelete] = await Promise.all([
@@ -134,6 +137,8 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
         }
       />
 
+      <OstheliaOrganizationNotice locale={locale} deleted={deletedInOsthelia} />
+
       {/* disabled on a fieldset cascades to every input/button/select inside it,
           so a view-only admin (organizationsView without organizationsEdit) gets a fully inert
           form instead of a throw on Save. */}
@@ -150,16 +155,20 @@ export default async function AdminOrganizationPage({ params }: { params: Promis
         canEdit={canEditProfile}
       />
 
-      <OrganizationAccessPanel organizationId={organization.id} initialMaxPermissions={organization.maxPermissions} canManage={canManageAccess} />
+      {!deletedInOsthelia && (
+        <>
+          <OrganizationAccessPanel organizationId={organization.id} initialMaxPermissions={organization.maxPermissions} canManage={canManageAccess} />
 
-      <OrganizationDashboardAccessPanel organizationId={organization.id} grants={accessGrants} roles={roles} canManage={canManageAccess} />
+          <OrganizationDashboardAccessPanel organizationId={organization.id} grants={accessGrants} roles={roles} canManage={canManageAccess} />
 
-      <OrganizationDataExplorerPanel
-        organizationId={organization.id}
-        initialEnabled={explorer?.enabled ?? false}
-        initialQuota={explorer?.quota ?? 0}
-        canManage={canManageAccess}
-      />
+          <OrganizationDataExplorerPanel
+            organizationId={organization.id}
+            initialEnabled={explorer?.enabled ?? false}
+            initialQuota={explorer?.quota ?? 0}
+            canManage={canManageAccess}
+          />
+        </>
+      )}
 
       {membersPerGame
         .filter(({ game }) => viewGames.includes(game) || memberGames.includes(game))

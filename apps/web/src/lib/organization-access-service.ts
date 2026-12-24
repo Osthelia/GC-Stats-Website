@@ -5,7 +5,7 @@
  * organization-access-rules.ts. Who is a member, and who is owner, lives in
  * Osthelia ID: each change is made there first, then the local copy is
  * refreshed from the organization it answers, as its webhook would. The roles
- * a member holds stay here. Shared by admin and /dashboard callers, which only
+ * a member holds are shared there too. Shared by admin and /dashboard callers, which only
  * differ in the permission required to reach these functions.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -13,13 +13,14 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
-import { organizationAccess, organizationAccessRoles, users } from "@gc-stats/db";
+import { organizationAccess, organizationRoles, users } from "@gc-stats/db";
 import { ErrorCode, OstheliaError, type Organization } from "@osthelia/auth/server";
 import { logActivity } from "@/lib/activity-log";
 import { ostheliaServer } from "@/lib/osthelia";
-import { syncOrganizationCopy } from "@/lib/osthelia-organizations";
+import { linkedOrganizationId, syncOrganizationCopy } from "@/lib/osthelia-organizations";
+import { isDeletedInOsthelia } from "@/lib/organization-access-data";
 import { assertRolesGrantable, assertCanModifyGrant, type AccessRoleSelection } from "@/lib/organization-access-rules";
 
 export type { AccessRoleSelection } from "@/lib/organization-access-rules";
@@ -47,6 +48,18 @@ async function changeMembership(change: () => Promise<Organization>): Promise<st
 }
 
 const roleOf = (selection: AccessRoleSelection) => (selection.isOwner ? "owner" : "member");
+
+/** Replaces the roles a non-owner holds, given by their local numbers. */
+async function setRoles(ostheliaId: string, userId: string, roleIds: number[]): Promise<string | null> {
+  const roles = await db.select({ ostheliaId: organizationRoles.ostheliaId }).from(organizationRoles).where(inArray(organizationRoles.id, roleIds));
+  return changeMembership(() =>
+    ostheliaServer.organizations.setMemberRoles(
+      ostheliaId,
+      userId,
+      roles.flatMap((role) => (role.ostheliaId ? [role.ostheliaId] : [])),
+    ),
+  );
+}
 
 export type AddAccessFieldErrors = Partial<Record<"user" | "role", string>>;
 export type AddAccessResult = { ok: true } | { ok: false; fieldErrors: AddAccessFieldErrors };
@@ -83,14 +96,17 @@ export async function addOrganizationAccessEntry(
     .where(and(eq(organizationAccess.userId, userId), eq(organizationAccess.organizationId, organizationId)))
     .limit(1);
   if (existing) return { ok: false, fieldErrors: { user: "alreadyHasAccess" } };
+  if (await isDeletedInOsthelia(organizationId)) return { ok: false, fieldErrors: { user: "organizationNotFound" } };
 
-  const refused = await changeMembership(() => ostheliaServer.organizations.addMember(String(organizationId), userId, roleOf(selection)));
+  const ostheliaId = await linkedOrganizationId(organizationId);
+  const refused = await changeMembership(() => ostheliaServer.organizations.addMember(ostheliaId, userId, roleOf(selection)));
   if (refused) return { ok: false, fieldErrors: { user: refused } };
+  if (!selection.isOwner && selection.roleIds.length > 0) {
+    const roleRefused = await setRoles(ostheliaId, userId, selection.roleIds);
+    if (roleRefused) return { ok: false, fieldErrors: { role: roleRefused } };
+  }
 
   await db.transaction(async (tx) => {
-    if (!selection.isOwner && selection.roleIds.length > 0) {
-      await tx.insert(organizationAccessRoles).values(selection.roleIds.map((roleId) => ({ organizationId, userId, roleId })));
-    }
     await logActivity(
       {
         subject: "organization",
@@ -137,18 +153,17 @@ export async function updateOrganizationAccessRolesEntry(
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
+  const ostheliaId = await linkedOrganizationId(organizationId);
   if (existing.isOwner !== selection.isOwner) {
-    const refused = await changeMembership(() => ostheliaServer.organizations.updateMemberRole(String(organizationId), existing.userId, roleOf(selection)));
+    const refused = await changeMembership(() => ostheliaServer.organizations.updateMemberRole(ostheliaId, existing.userId, roleOf(selection)));
+    if (refused) return { ok: false, fieldErrors: { role: refused } };
+  }
+  if (!selection.isOwner) {
+    const refused = await setRoles(ostheliaId, existing.userId, selection.roleIds);
     if (refused) return { ok: false, fieldErrors: { role: refused } };
   }
 
   await db.transaction(async (tx) => {
-    await tx
-      .delete(organizationAccessRoles)
-      .where(and(eq(organizationAccessRoles.organizationId, organizationId), eq(organizationAccessRoles.userId, existing.userId)));
-    if (!selection.isOwner && selection.roleIds.length > 0) {
-      await tx.insert(organizationAccessRoles).values(selection.roleIds.map((roleId) => ({ organizationId, userId: existing.userId, roleId })));
-    }
     await logActivity(
       {
         subject: "organization",
@@ -188,8 +203,11 @@ export async function removeOrganizationAccessEntry(
   }
 
   // The local copy loses the member, and their roles with it.
-  const refused = await changeMembership(() => ostheliaServer.organizations.removeMember(String(organizationId), existing.userId));
-  if (refused) return { ok: false, error: refused };
+  const ostheliaId = await linkedOrganizationId(organizationId);
+  const refused = await changeMembership(() => ostheliaServer.organizations.removeMember(ostheliaId, existing.userId));
+  // Not a member there, as when the members are still being sent: only the access here is left to remove.
+  if (refused === "notFound") await db.delete(organizationAccess).where(eq(organizationAccess.id, accessId));
+  else if (refused) return { ok: false, error: refused };
 
   await logActivity({
     subject: "organization",

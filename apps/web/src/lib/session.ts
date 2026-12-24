@@ -18,15 +18,18 @@ import { SESSION_COOKIE, type Profile } from "@osthelia/auth/server";
 import { adminDb as db } from "@gc-stats/db/client";
 import { users } from "@gc-stats/db";
 import { ostheliaServer } from "@/lib/osthelia";
+import { syncMemberships } from "@/lib/osthelia-organizations";
 import { mirrorOstheliaUser } from "@/lib/osthelia-user-mirror";
 
 /**
  * The webhook keeps the site's copy of an account current. Only a user without a row yet (a first visit) is copied
- * here, so that the row exists before anything reads it.
+ * here, so that the row exists before anything reads it. The row can also come from a webhook or a token, so the
+ * organizations are checked at every visit.
  */
 export async function ensureUserRow(profile: Profile): Promise<void> {
   const [row] = await db.select({ id: users.id }).from(users).where(eq(users.id, profile.id)).limit(1);
   if (!row) await mirrorOstheliaUser(profile);
+  await syncMemberships(profile.id, profile.organizations);
 }
 
 /**

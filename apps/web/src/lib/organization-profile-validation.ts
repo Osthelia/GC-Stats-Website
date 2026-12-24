@@ -20,6 +20,9 @@ import { ORGANIZATION_TAGS } from "@/lib/organization-tags";
 // duplicating this validation would let the two drift out of sync.
 export const ORGANIZATION_SOCIAL_KEYS = ["twitter", "twitch", "instagram", "youtube", "tiktok", "discord", "website"] as const;
 
+// Osthelia ID's limit on a social link.
+export const SOCIAL_HANDLE_MAX = 256;
+
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 function isValidUrl(value: string): boolean {
@@ -93,7 +96,7 @@ export function validateOrganizationProfileInput(input: OrganizationProfileInput
   for (const key of ORGANIZATION_SOCIAL_KEYS) {
     const value = input.socials[key]?.trim();
     if (!value) continue;
-    if (value.length > 2000) socialErrors[key] = "tooLong";
+    if (value.length > SOCIAL_HANDLE_MAX) socialErrors[key] = "tooLong";
     else if (!isValidUrl(value)) socialErrors[key] = "invalid";
     else socials[key] = value;
   }

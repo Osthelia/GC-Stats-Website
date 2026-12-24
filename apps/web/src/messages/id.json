@@ -30,7 +30,6 @@
       "title": "Buat akun",
       "subtitle": "Gratis, kurang dari satu menit."
     },
-    "v1Notice": "Akun V1 tidak dipindahkan ke V2. Silakan buat akun baru.",
     "discord": "Lanjutkan dengan Discord",
     "twitch": "Lanjutkan dengan Twitch",
     "twitter": "Lanjutkan dengan X",
@@ -1739,7 +1738,29 @@
     "unknownDate": "Tidak diketahui",
     "streamTypeOfficial": "Resmi",
     "streamTypeWatchparty": "Watchparty",
-    "organizedTournaments": "Turnamen yang diselenggarakan"
+    "organizedTournaments": "Turnamen yang diselenggarakan",
+    "ostheliaNotice": "Organisasi Osthelia, disinkronkan antar aplikasi",
+    "claim": {
+      "button": "Klaim organisasi ini",
+      "signIn": "Masuk untuk mengklaim organisasi ini",
+      "title": "Klaim organisasi ini",
+      "description": "Organisasi ini belum memiliki pemilik. Administrator Osthelia akan meninjau permintaan Anda sebelum memberi akses.",
+      "proof": "Tautan bukti",
+      "proofHelp": "Tautan yang menunjukkan bahwa Anda mewakili organisasi, misalnya pesan di server Discord atau akun X miliknya.",
+      "message": "Pesan",
+      "submit": "Kirim permintaan",
+      "submitting": "Mengirim",
+      "success": "Permintaan terkirim. Administrator akan meninjaunya.",
+      "error": {
+        "required": "Kolom ini wajib diisi.",
+        "invalid": "Masukkan tautan https yang valid.",
+        "tooLong": "Terlalu panjang.",
+        "alreadyClaimed": "Organisasi ini sudah memiliki pemilik.",
+        "pending": "Anda sudah memiliki permintaan yang menunggu.",
+        "signIn": "Masuk untuk melanjutkan.",
+        "unavailable": "Permintaan tidak dapat dikirim. Coba lagi nanti."
+      }
+    }
   },
   "production": {
     "title": "Produksi",
@@ -2364,17 +2385,18 @@
         "success": "{name} dibuat.",
         "manage": "Kelola",
         "fieldOwner": "Pemilik",
-        "ownerDefault": "Anda (bawaan)",
+        "ownerDefault": "Tanpa pemilik (perlu diklaim)",
         "ownerSearch": "Cari akun…",
         "ownerNoResults": "Akun tidak ditemukan."
       },
       "edit": {
         "backToList": "← Kembali ke organisasi",
         "delete": "Hapus organisasi",
-        "deleteConfirm": "Hapus {name} secara permanen? Tindakan ini tidak dapat dibatalkan.",
+        "deleteConfirm": "Hapus {name} dari GC Stats? Organisasi juga dihapus dari Osthelia jika tidak ada aplikasi lain yang menggunakannya. Tindakan ini tidak dapat dibatalkan.",
         "deleteSuccess": "Organisasi dihapus.",
         "deleteError": {
-          "notFound": "Organisasi tidak ditemukan."
+          "notFound": "Organisasi tidak ditemukan.",
+          "ostheliaUnavailable": "Osthelia tidak dapat dihubungi, tidak ada yang dihapus. Coba lagi nanti."
         },
         "sectionProfile": "Profil",
         "sectionSocials": "Tautan media sosial",
@@ -7253,7 +7275,8 @@
         "reservedRoleName": "Nama ini dicadangkan.",
         "roleNameTaken": "Sebuah peran sudah memiliki nama ini di organisasi ini.",
         "notFound": "Peran tidak ditemukan.",
-        "roleInUse": "Peran ini masih ditetapkan ke setidaknya satu akun, hapus dulu dari sana."
+        "roleInUse": "Peran ini masih ditetapkan ke setidaknya satu akun, hapus dulu dari sana.",
+        "tooManyRoles": "Organisasi ini memiliki terlalu banyak peran."
       },
       "permissionsTitle": "Izin",
       "memberRoleLinksEmpty": "Belum ada peran roster yang ditautkan.",
@@ -8355,6 +8378,12 @@
         },
         "tooLong": "Teks terlalu panjang untuk menyisipkan variabel ini."
       }
+    },
+    "ostheliaOrganization": {
+      "title": "Organisasi Osthelia.",
+      "description": "Nama, logo, tautan sosial, anggota, dan perannya dibagikan dengan Playora dan aplikasi lain yang menggunakannya. Izin, bagian profil lainnya, dan publikasi Anda tetap di GC Stats.",
+      "deletedTitle": "Dihapus dari Osthelia.",
+      "deletedDescription": "Halaman publiknya tetap ada di GC Stats, tetapi tidak dapat lagi diklaim atau dikelola oleh anggota."
     }
   },
   "globalSearch": {

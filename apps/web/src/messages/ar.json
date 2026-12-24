@@ -30,7 +30,6 @@
       "title": "إنشاء حساب",
       "subtitle": "مجاني، ويستغرق أقل من دقيقة."
     },
-    "v1Notice": "لم يتم نقل حسابات V1 إلى V2. يرجى إنشاء حساب جديد.",
     "discord": "المتابعة عبر Discord",
     "twitch": "المتابعة عبر Twitch",
     "twitter": "المتابعة عبر X",
@@ -1728,7 +1727,29 @@
     "unknownDate": "غير معروف",
     "streamTypeOfficial": "رسمي",
     "streamTypeWatchparty": "Watchparty",
-    "organizedTournaments": "البطولات المنظمة"
+    "organizedTournaments": "البطولات المنظمة",
+    "ostheliaNotice": "منظمة Osthelia، متزامنة بين التطبيقات",
+    "claim": {
+      "button": "المطالبة بهذه المنظمة",
+      "signIn": "سجّل الدخول للمطالبة بهذه المنظمة",
+      "title": "المطالبة بهذه المنظمة",
+      "description": "ليس لهذه المنظمة مالك بعد. يراجع مسؤول في Osthelia طلبك قبل منحك الوصول.",
+      "proof": "رابط الإثبات",
+      "proofHelp": "رابط يثبت أنك تمثل المنظمة، مثل رسالة على خادم Discord أو حساب X الخاص بها.",
+      "message": "رسالة",
+      "submit": "إرسال الطلب",
+      "submitting": "جارٍ الإرسال",
+      "success": "تم إرسال الطلب. سيراجعه أحد المسؤولين.",
+      "error": {
+        "required": "هذا الحقل مطلوب.",
+        "invalid": "أدخل رابط https صالحًا.",
+        "tooLong": "هذا طويل جدًا.",
+        "alreadyClaimed": "لهذه المنظمة مالك بالفعل.",
+        "pending": "لديك طلب قيد الانتظار بالفعل.",
+        "signIn": "سجّل الدخول للمتابعة.",
+        "unavailable": "تعذّر إرسال الطلب. حاول لاحقًا."
+      }
+    }
   },
   "production": {
     "title": "الإنتاج",
@@ -2353,17 +2374,18 @@
         "success": "تم إنشاء {name}.",
         "manage": "إدارة",
         "fieldOwner": "المالك",
-        "ownerDefault": "أنت (افتراضي)",
+        "ownerDefault": "بلا مالك (بانتظار المطالبة)",
         "ownerSearch": "ابحث عن حساب…",
         "ownerNoResults": "لم يتم العثور على أي حساب."
       },
       "edit": {
         "backToList": "→ العودة إلى المنظمات",
         "delete": "حذف المنظمة",
-        "deleteConfirm": "هل تريد حذف {name} نهائيًا؟ لا يمكن التراجع عن ذلك.",
+        "deleteConfirm": "هل تريد حذف {name} من GC Stats؟ ستُحذف أيضًا من Osthelia إذا لم يستخدمها تطبيق آخر. لا يمكن التراجع عن ذلك.",
         "deleteSuccess": "تم حذف المنظمة.",
         "deleteError": {
-          "notFound": "المنظمة غير موجودة."
+          "notFound": "المنظمة غير موجودة.",
+          "ostheliaUnavailable": "تعذّر الاتصال بـ Osthelia، لم يُحذف شيء. حاول لاحقًا."
         },
         "sectionProfile": "الملف",
         "sectionSocials": "روابط الشبكات الاجتماعية",
@@ -7242,7 +7264,8 @@
         "reservedRoleName": "هذا الاسم محجوز.",
         "roleNameTaken": "يوجد دور بهذا الاسم في هذه المنظمة بالفعل.",
         "notFound": "الدور غير موجود.",
-        "roleInUse": "لا يزال هذا الدور مُسندًا إلى حساب واحد على الأقل، أزله من هناك أولًا."
+        "roleInUse": "لا يزال هذا الدور مُسندًا إلى حساب واحد على الأقل، أزله من هناك أولًا.",
+        "tooManyRoles": "لهذه المنظمة أدوار كثيرة جدًا."
       },
       "permissionsTitle": "الصلاحيات",
       "memberRoleLinksEmpty": "لا يوجد دور تشكيلة مرتبط.",
@@ -8344,6 +8367,12 @@
         },
         "tooLong": "النص أطول من أن يُدرج فيه هذا المتغير."
       }
+    },
+    "ostheliaOrganization": {
+      "title": "منظمة Osthelia.",
+      "description": "اسمها وشعاراتها وروابطها الاجتماعية وأعضاؤها وأدوارها مشتركة مع Playora والتطبيقات الأخرى التي تستخدمها. تبقى الأذونات وبقية الملف وما تنشره على GC Stats.",
+      "deletedTitle": "تم حذفها من Osthelia.",
+      "deletedDescription": "تبقى صفحتها العامة على GC Stats، لكن لم يعد من الممكن المطالبة بها أو إدارتها من قبل الأعضاء."
     }
   },
   "globalSearch": {

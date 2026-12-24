@@ -1,28 +1,40 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ErrorCode, OstheliaError } from "@osthelia/auth/server";
 
-const update = vi.hoisted(() => vi.fn());
+const api = vi.hoisted(() => ({
+  get: vi.fn(),
+  getByLegacyId: vi.fn(),
+  create: vi.fn(),
+  update: vi.fn(),
+  remove: vi.fn(),
+  createRole: vi.fn(),
+  setMemberRoles: vi.fn(),
+  addMember: vi.fn(),
+}));
 const logActivity = vi.hoisted(() => vi.fn());
-const getEntityLogos = vi.hoisted(() => vi.fn());
+const logos = vi.hoisted(() => ({ sendOrganizationLogo: vi.fn(), receiveOrganizationLogos: vi.fn() }));
 vi.mock("@gc-stats/db/client", async () => ({ db: (await import("./fake-db.test-helper")).fake.db }));
-vi.mock("@/lib/osthelia", () => ({ ostheliaServer: { organizations: { update } } }));
+vi.mock("@/lib/osthelia", () => ({ ostheliaServer: { organizations: api } }));
 vi.mock("@/lib/activity-log", () => ({ logActivity }));
-vi.mock("@/lib/admin-logos", async (original) => ({ ...(await original<typeof import("@/lib/admin-logos")>()), getEntityLogos }));
+vi.mock("@/lib/osthelia-organization-logos", () => logos);
 
-import { organizationAccess, organizationAccessRoles, organizations } from "@gc-stats/db";
+import { organizationAccess, organizationAccessRoles, organizationRoles, organizations } from "@gc-stats/db";
 import type { Organization } from "@osthelia/auth/server";
 import { fake } from "./fake-db.test-helper";
 import {
   clearDeletedOrganization,
+  createSharedOrganization,
+  linkOrganization,
+  linkedOrganizationId,
+  mergeSocials,
   ostheliaSocials,
-  sendOrganizationLogo,
-  sendSharedFields,
+  removeSharedOrganization,
   sharedFieldsUpdate,
   socialsCopy,
   syncOrganizationCopy,
 } from "./osthelia-organizations";
 
-const before = { name: "Acme", slug: "acme", bio: null, socials: { twitch: "https://twitch.tv/acme" } };
+const before = { name: "Acme", socials: { twitch: "https://twitch.tv/acme" } };
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -30,139 +42,197 @@ beforeEach(() => {
 });
 
 const snapshot: Organization = {
-  id: "42",
-  slug: "acme",
+  id: "uuid",
+  legacy_id: "42",
+  slug: "acme-there",
   name: "Acme",
   logo: null,
-  bio: null,
+  logo_light: null,
   socials: [{ platform: "twitch", handle: "https://twitch.tv/acme" }],
-  country_code: null,
-  secondary_country_code: null,
+  roles: [{ id: "role-editor", name: "Editor" }],
   members: [
-    { user_id: "owner", role: "owner" },
-    { user_id: "member", role: "member" },
-    { user_id: "no-gc-stats-account", role: "member" },
+    { user_id: "owner", role: "owner", role_ids: [] },
+    { user_id: "member", role: "member", role_ids: ["role-editor"] },
+    { user_id: "no-gc-stats-account", role: "member", role_ids: [] },
   ],
 };
+
+const accounts = [{ id: "owner" }, { id: "member" }];
+const inserted = () => fake.calls.filter((c) => c.method === "values").map((c) => c.args[0]);
 
 describe("socials", () => {
   it("keeps Osthelia ID's list as { platform: value }", () => {
     expect(socialsCopy([{ platform: "twitch", handle: "https://twitch.tv/acme" }])).toEqual({ twitch: "https://twitch.tv/acme" });
   });
 
-  it("sends GC-Stats' socials in the profile form's order, without empty ones", () => {
-    expect(ostheliaSocials({ website: "https://acme.gg", twitter: "https://x.com/acme", twitch: "" })).toEqual([
+  it("sends the profile form's platforms first, then the others, without empty or overlong ones", () => {
+    expect(ostheliaSocials({ bluesky: "acme", website: "https://acme.gg", twitter: "https://x.com/acme", twitch: "", youtube: "a".repeat(257) })).toEqual([
       { platform: "twitter", handle: "https://x.com/acme" },
       { platform: "website", handle: "https://acme.gg" },
+      { platform: "bluesky", handle: "acme" },
     ]);
   });
-});
 
-describe("sharedFieldsUpdate", () => {
+  it("keeps the platforms the form doesn't edit when saving", () => {
+    expect(mergeSocials({ bluesky: "acme", twitch: "old" }, { twitter: "new" })).toEqual({ bluesky: "acme", twitter: "new" });
+  });
+
   it("holds only the shared fields that changed", () => {
-    expect(sharedFieldsUpdate(before, { ...before, slug: "acme-gg", bio: "Hi" })).toEqual({ slug: "acme-gg", bio: "Hi" });
+    expect(sharedFieldsUpdate(before, { ...before, name: "Acme Esports" })).toEqual({ name: "Acme Esports" });
     expect(sharedFieldsUpdate(before, { ...before, socials: {} })).toEqual({ socials: [] });
     expect(sharedFieldsUpdate(before, { ...before })).toEqual({});
   });
 });
 
-describe("sendSharedFields", () => {
-  it("sends a change to Osthelia ID by the organization's ID", async () => {
-    await expect(sendSharedFields(42, before, { ...before, name: "Acme Esports" })).resolves.toBeNull();
-    expect(update).toHaveBeenCalledWith("42", { name: "Acme Esports" });
-  });
-
-  it("sends nothing when no shared field changed", async () => {
-    await expect(sendSharedFields(42, before, { ...before })).resolves.toBeNull();
-    expect(update).not.toHaveBeenCalled();
-  });
-
-  it("answers slugTaken when Osthelia ID has the slug on another organization", async () => {
-    update.mockRejectedValueOnce(new OstheliaError(409, ErrorCode.ORGANIZATION_SLUG_ALREADY_TAKEN));
-    await expect(sendSharedFields(42, before, { ...before, slug: "taken" })).resolves.toBe("slugTaken");
-  });
-
-  it("throws other errors, so the edit isn't saved here alone", async () => {
-    update.mockRejectedValueOnce(new OstheliaError(503, ErrorCode.UNKNOWN_ERROR));
-    await expect(sendSharedFields(42, before, { ...before, slug: "other" })).rejects.toThrow(OstheliaError);
-  });
-});
-
 describe("syncOrganizationCopy", () => {
-  it("refreshes the copy and replaces the members that have a GC-Stats account", async () => {
-    fake.answer([{ inserted: false }], [{ id: "owner" }, { id: "member" }]);
+  it("refreshes the shared fields, members and roles, but not the slug", async () => {
+    // The local organization, its update, the accounts, then the local roles.
+    fake.answer([{ id: 42 }], [{ id: 42 }], accounts, [], [], [], [{ id: 5, name: "Editor", ostheliaId: "role-editor" }]);
     await syncOrganizationCopy(snapshot);
 
-    const upsert = fake.calls.find((c) => c.method === "values" && (c.args[0] as { id?: number }).id === 42)!.args[0];
-    expect(upsert).toEqual({
-      id: 42,
-      name: "Acme",
-      slug: "acme",
-      bio: null,
-      socials: { twitch: "https://twitch.tv/acme" },
-      games: [],
-      tags: [],
-      maxPermissions: [],
-    });
-    const conflict = fake.calls.find((c) => c.method === "onConflictDoUpdate")!.args[0] as { set: unknown };
-    // An organization GC-Stats has keeps its games, tags and ceiling.
-    expect(conflict.set).toEqual({ name: "Acme", slug: "acme", bio: null, socials: { twitch: "https://twitch.tv/acme" } });
-    expect(fake.tables("insert")).toEqual([organizations, organizationAccess]);
-    expect(fake.calls.filter((c) => c.method === "values")[1]!.args[0]).toEqual([
-      { organizationId: 42, userId: "owner", isOwner: true },
-      { organizationId: 42, userId: "member", isOwner: false },
+    const set = fake.calls.find((c) => c.method === "set")!.args[0];
+    expect(set).toEqual({ ostheliaId: "uuid", name: "Acme", socials: { twitch: "https://twitch.tv/acme" }, ostheliaSyncedAt: expect.any(String) });
+    expect(fake.tables("insert")).toEqual([organizationAccess, organizationAccessRoles]);
+    expect(inserted()).toEqual([
+      [
+        { organizationId: 42, userId: "owner", isOwner: true },
+        { organizationId: 42, userId: "member", isOwner: false },
+      ],
+      [{ organizationId: 42, userId: "member", roleId: 5 }],
     ]);
-    // Members that left go, and owners hold no roles.
-    expect(fake.tables("delete")).toEqual([organizationAccess, organizationAccessRoles]);
-    expect(logActivity).not.toHaveBeenCalled();
+    expect(logos.receiveOrganizationLogos).toHaveBeenCalledWith(42, snapshot);
   });
 
-  it("adds an organization GC-Stats doesn't have yet as dormant, and logs it", async () => {
-    fake.answer([{ inserted: true }], [], []);
-    await syncOrganizationCopy({ ...snapshot, members: [{ user_id: "no-gc-stats-account", role: "owner" }] });
-    expect(logActivity).toHaveBeenCalledWith(expect.objectContaining({ subject: "organization", subjectId: 42, event: "created", actorUserId: null }), fake.db);
-    // Nobody with a GC-Stats account: every access row of the organization goes.
-    expect(fake.tables("insert")).toEqual([organizations]);
-    expect(fake.tables("delete")).toEqual([organizationAccess]);
+  it("adds the roles made on other apps", async () => {
+    fake.answer([{ id: 42 }], [{ id: 42 }], accounts, [], [], [], [], [{ id: 9, ostheliaId: "role-editor" }]);
+    await syncOrganizationCopy(snapshot);
+    expect(fake.tables("insert")).toEqual([organizationAccess, organizationRoles, organizationAccessRoles]);
+    expect(inserted()[1]).toEqual([{ organizationId: 42, name: "Editor", ostheliaId: "role-editor" }]);
   });
 
-  it("only overwrites a copy last synced no later than the event, and remembers the event's time", async () => {
-    fake.answer([{ inserted: false }], [{ id: "owner" }, { id: "member" }]);
-    await syncOrganizationCopy(snapshot, "2026-12-22T10:00:00.123Z");
-    const conflict = fake.calls.find((c) => c.method === "onConflictDoUpdate")!.args[0] as { set: Record<string, unknown>; setWhere?: unknown };
-    expect(conflict.set.ostheliaSyncedAt).toBe("2026-12-22T10:00:00.123Z");
-    expect(conflict.setWhere).toBeDefined();
+  it("leaves who holds a role alone while roles are still to be sent", async () => {
+    fake.answer([{ id: 42 }], [{ id: 42 }], accounts, [], [], [], [{ id: 5, name: "Editor", ostheliaId: null }]);
+    await syncOrganizationCopy(snapshot);
+    expect(fake.tables("insert")).toEqual([organizationAccess]);
+  });
+
+  it("removes nobody while the members are still being sent", async () => {
+    fake.answer([{ id: 42, socials: {}, pending: true }], [{ id: 42 }], accounts);
+    await syncOrganizationCopy(snapshot);
+    expect(fake.tables("delete")).not.toContain(organizationRoles);
+    expect(fake.calls.filter((c) => c.method === "delete").map((c) => c.args[0])).toEqual([organizationAccessRoles]);
+    expect(fake.tables("insert")).toEqual([organizationAccess]);
+  });
+
+  it("keeps the links too long for Osthelia ID", async () => {
+    const long = "https://acme.gg/" + "a".repeat(260);
+    fake.answer([{ id: 42, socials: { website: long, discord: "gone" } }], [{ id: 42 }], accounts, [], [], [], [], []);
+    await syncOrganizationCopy(snapshot);
+    expect(fake.calls.find((c) => c.method === "set")!.args[0]).toEqual(
+      expect.objectContaining({ socials: { website: long, twitch: "https://twitch.tv/acme" } }),
+    );
+  });
+
+  it("ignores an organization GC-Stats doesn't have", async () => {
+    fake.answer([]);
+    await syncOrganizationCopy(snapshot);
+    expect(fake.tables("update")).toEqual([]);
+    expect(fake.tables("insert")).toEqual([]);
+    expect(logos.receiveOrganizationLogos).not.toHaveBeenCalled();
   });
 
   it("skips a snapshot older than the one already applied", async () => {
-    // The guarded upsert updates nothing, so it returns no row.
-    fake.answer([]);
+    // The guarded update changes nothing, so it returns no row.
+    fake.answer([{ id: 42 }], []);
     await syncOrganizationCopy(snapshot, "2026-12-22T09:00:00.000Z");
+    expect(fake.tables("update")).toEqual([organizations]);
     expect(fake.tables("delete")).toEqual([]);
-    expect(fake.tables("insert")).toEqual([organizations]);
-    expect(logActivity).not.toHaveBeenCalled();
+    expect(logos.receiveOrganizationLogos).not.toHaveBeenCalled();
+  });
+});
+
+describe("createSharedOrganization", () => {
+  it("adds a suffix to a slug another app already uses", async () => {
+    api.create.mockRejectedValueOnce(new OstheliaError(409, ErrorCode.ORGANIZATION_SLUG_ALREADY_TAKEN)).mockResolvedValueOnce(snapshot);
+    await createSharedOrganization({ name: "Acme", slug: "acme" }, null);
+    expect(api.create.mock.calls.map(([input]) => input)).toEqual([
+      { name: "Acme", slug: "acme" },
+      { name: "Acme", slug: "acme-2" },
+    ]);
+  });
+});
+
+describe("linkOrganization", () => {
+  const ownerless = { ...snapshot, roles: [], members: [] };
+
+  it("keeps the members here while there is no owner to send them after", async () => {
+    // State, roles to send, state, local members.
+    fake.answer([{ ostheliaId: "uuid", pending: true }], [], [{ ostheliaId: "uuid", pending: true }], [{ userId: "member", isOwner: false }], []);
+    api.get.mockResolvedValue(ownerless);
+    await linkOrganization(42);
+    expect(api.addMember).not.toHaveBeenCalled();
+    expect(fake.calls.filter((c) => c.method === "set").map((c) => c.args[0])).not.toContainEqual({ ostheliaLinkPending: false });
   });
 
-  it("applies a snapshot without a usable event time, without a guard", async () => {
-    fake.answer([{ inserted: false }], [{ id: "owner" }, { id: "member" }]);
-    await syncOrganizationCopy(snapshot, "not a date");
-    const conflict = fake.calls.find((c) => c.method === "onConflictDoUpdate")!.args[0] as { set: Record<string, unknown>; setWhere?: unknown };
-    expect(conflict.set).not.toHaveProperty("ostheliaSyncedAt");
-    expect(conflict.setWhere).toBeUndefined();
-    expect(fake.tables("delete")).toEqual([organizationAccess, organizationAccessRoles]);
+  it("saves the new ID before sending the members, so a failure creates no second organization", async () => {
+    // State, the locked row, its owner, the update, roles to send, state, members, held roles.
+    fake.answer(
+      [{ ostheliaId: null }],
+      [{ name: "Acme", slug: "acme", socials: {}, ostheliaId: null }],
+      [{ userId: "owner" }],
+      [],
+      [],
+      [{ ostheliaId: "uuid", pending: true }],
+      [
+        { userId: "owner", isOwner: true },
+        { userId: "member", isOwner: false },
+      ],
+      [],
+    );
+    api.getByLegacyId.mockRejectedValueOnce(new OstheliaError(404, ErrorCode.ORGANIZATION_NOT_FOUND));
+    const created = { ...ownerless, members: [{ user_id: "owner", role: "owner", role_ids: [] }] };
+    api.create.mockResolvedValueOnce(created);
+    api.get.mockResolvedValue(created);
+    api.addMember.mockRejectedValueOnce(new OstheliaError(503, ErrorCode.UNKNOWN_ERROR));
+    await expect(linkOrganization(42)).rejects.toThrow(OstheliaError);
+    expect(fake.calls.filter((c) => c.method === "set").map((c) => c.args[0])).toEqual([{ ostheliaId: "uuid", ostheliaLinkPending: true }]);
   });
 
-  it("refuses an ID that isn't a number", async () => {
-    await expect(syncOrganizationCopy({ ...snapshot, id: "abc" })).rejects.toThrow();
+  it("never links again one deleted in Osthelia ID", async () => {
+    fake.answer([{ ostheliaId: "uuid", deletedAt: "2026-12-24" }]);
+    await expect(linkedOrganizationId(42)).rejects.toThrow(OstheliaError);
+    expect(api.create).not.toHaveBeenCalled();
+    expect(api.get).not.toHaveBeenCalled();
+  });
+});
+
+describe("removeSharedOrganization", () => {
+  it("removes it by its Osthelia ID", async () => {
+    fake.answer([{ ostheliaId: "uuid" }]);
+    await removeSharedOrganization(42);
+    expect(api.remove).toHaveBeenCalledWith("uuid");
+  });
+
+  it("has nothing to do for one Osthelia ID doesn't know", async () => {
+    fake.answer([{ ostheliaId: null }]);
+    api.getByLegacyId.mockRejectedValueOnce(new OstheliaError(404, ErrorCode.ORGANIZATION_NOT_FOUND));
+    await expect(removeSharedOrganization(42)).resolves.toBeUndefined();
+    expect(api.remove).not.toHaveBeenCalled();
+  });
+
+  it("throws when Osthelia ID can't be reached", async () => {
+    fake.answer([{ ostheliaId: "uuid" }]);
+    api.remove.mockRejectedValueOnce(new OstheliaError(503, ErrorCode.UNKNOWN_ERROR));
+    await expect(removeSharedOrganization(42)).rejects.toThrow(OstheliaError);
   });
 });
 
 describe("clearDeletedOrganization", () => {
-  it("removes the dashboard access and logs it for an admin", async () => {
-    fake.answer([{ name: "Acme" }]);
-    await clearDeletedOrganization("42");
-    expect(fake.tables("delete")).toEqual([organizationAccess]);
-    expect(fake.tables("update")).toEqual([]);
+  it("closes member management and logs it for an admin", async () => {
+    fake.answer([{ id: 42, name: "Acme" }]);
+    await clearDeletedOrganization("uuid");
+    expect(fake.tables("delete")).toEqual([organizationAccessRoles, organizationAccess]);
+    expect(fake.calls.find((c) => c.method === "set")!.args[0]).toEqual(expect.objectContaining({ ostheliaDeletedAt: expect.any(String) }));
     expect(logActivity).toHaveBeenCalledWith(
       expect.objectContaining({ subjectId: 42, actorUserId: null, properties: { section: "access", deletedInOsthelia: true } }),
       fake.db,
@@ -171,36 +241,8 @@ describe("clearDeletedOrganization", () => {
 
   it("does nothing for an organization GC-Stats doesn't have", async () => {
     fake.answer([]);
-    await clearDeletedOrganization("42");
+    await clearDeletedOrganization("uuid");
     expect(fake.tables("delete")).toEqual([]);
     expect(logActivity).not.toHaveBeenCalled();
-  });
-});
-
-describe("sendOrganizationLogo", () => {
-  const entry = { id: "a", since: null, until: null, isOngoing: true, isVisible: true, thumbnailUrl: null };
-
-  it("sends the logo shown on the dark theme", async () => {
-    getEntityLogos.mockResolvedValueOnce([
-      { ...entry, id: "light", theme: "light", url: "https://cdn.example.com/light.webp" },
-      { ...entry, id: "dark", theme: "dark", url: "https://cdn.example.com/dark.webp" },
-    ]);
-    await sendOrganizationLogo(42);
-    expect(update).toHaveBeenCalledWith("42", { logo: "https://cdn.example.com/dark.webp" });
-  });
-
-  it("clears the logo when none is left", async () => {
-    getEntityLogos.mockResolvedValueOnce([]);
-    await sendOrganizationLogo(42);
-    expect(update).toHaveBeenCalledWith("42", { logo: null });
-  });
-
-  it("logs a failure instead of failing the logo change", async () => {
-    const error = vi.spyOn(console, "error").mockImplementation(() => {});
-    getEntityLogos.mockResolvedValueOnce([]);
-    update.mockRejectedValueOnce(new OstheliaError(400, ErrorCode.VALIDATION_ERROR));
-    await expect(sendOrganizationLogo(42)).resolves.toBeUndefined();
-    expect(error).toHaveBeenCalled();
-    error.mockRestore();
   });
 });

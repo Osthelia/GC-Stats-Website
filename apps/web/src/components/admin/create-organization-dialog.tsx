@@ -32,7 +32,7 @@ export function CreateOrganizationDialog() {
   const currentGame = useGame();
   const [name, setName] = useState("");
   const [games, setGames] = useState<GameSlug[]>([currentGame]);
-  // Empty means the creator becomes the owner.
+  // Empty means no owner: the organization waits to be claimed.
   const [owner, setOwner] = useState<{ id: string; username: string | null } | null>(null);
 
   function reset() {

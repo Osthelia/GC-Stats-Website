@@ -18,6 +18,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
 import { OrgProfileForm } from "@/components/dashboard/org-profile-form";
+import { OstheliaOrganizationNotice } from "@/components/dashboard/osthelia-organization-notice";
 import { DashboardLogoPanel } from "@/components/dashboard/dashboard-logo-panel";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; organizationId: string }> }): Promise<Metadata> {
@@ -50,6 +51,7 @@ export default async function DashboardOrganizationProfilePage({ params }: { par
         title={t("title")}
         subtitle={organization.name}
       />
+      <OstheliaOrganizationNotice locale={locale} />
       <DashboardLogoPanel organizationId={id} displayName={organization.name} entries={logos} canEdit={canUploadLogo} />
       <OrgProfileForm organization={organization} canEdit={canEditProfile} />
     </div>

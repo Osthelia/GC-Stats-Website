@@ -30,7 +30,6 @@
       "title": "アカウントを作成",
       "subtitle": "無料で、1分もかかりません。"
     },
-    "v1Notice": "V1アカウントはV2に引き継がれていません。新しくアカウントを作成してください。",
     "discord": "Discordで続ける",
     "twitch": "Twitchで続ける",
     "twitter": "Xで続ける",
@@ -1732,7 +1731,29 @@
     "unknownDate": "不明",
     "streamTypeOfficial": "公式",
     "streamTypeWatchparty": "ウォッチパーティー",
-    "organizedTournaments": "主催した大会"
+    "organizedTournaments": "主催した大会",
+    "ostheliaNotice": "Osthelia の組織（アプリ間で同期）",
+    "claim": {
+      "button": "この組織を申請する",
+      "signIn": "この組織を申請するにはログインしてください",
+      "title": "この組織を申請する",
+      "description": "この組織にはまだオーナーがいません。アクセス権を付与する前に Osthelia の管理者が申請を確認します。",
+      "proof": "証明リンク",
+      "proofHelp": "組織の Discord サーバーや X アカウントの投稿など、あなたが組織の代表であることを示すリンクです。",
+      "message": "メッセージ",
+      "submit": "申請を送る",
+      "submitting": "送信中",
+      "success": "申請を送りました。管理者が確認します。",
+      "error": {
+        "required": "この項目は必須です。",
+        "invalid": "有効な https リンクを入力してください。",
+        "tooLong": "長すぎます。",
+        "alreadyClaimed": "この組織にはすでにオーナーがいます。",
+        "pending": "保留中の申請があります。",
+        "signIn": "続行するにはログインしてください。",
+        "unavailable": "申請を送れませんでした。後でもう一度お試しください。"
+      }
+    }
   },
   "production": {
     "title": "プロダクション",
@@ -2357,17 +2378,18 @@
         "success": "{name} を作成しました。",
         "manage": "管理",
         "fieldOwner": "オーナー",
-        "ownerDefault": "自分（デフォルト）",
+        "ownerDefault": "オーナーなし（申請待ち）",
         "ownerSearch": "アカウントを検索…",
         "ownerNoResults": "アカウントが見つかりません。"
       },
       "edit": {
         "backToList": "← 組織一覧に戻る",
         "delete": "組織を削除",
-        "deleteConfirm": "{name} を完全に削除しますか。この操作は元に戻せません。",
+        "deleteConfirm": "{name} を GC Stats から削除しますか？他のアプリで使われていない場合は Osthelia からも削除されます。元に戻せません。",
         "deleteSuccess": "組織を削除しました。",
         "deleteError": {
-          "notFound": "組織が見つかりません。"
+          "notFound": "組織が見つかりません。",
+          "ostheliaUnavailable": "Osthelia に接続できないため、何も削除されませんでした。後でもう一度お試しください。"
         },
         "sectionProfile": "プロフィール",
         "sectionSocials": "ソーシャルリンク",
@@ -7246,7 +7268,8 @@
         "reservedRoleName": "この名前は予約されています。",
         "roleNameTaken": "この組織にはすでにこの名前のロールがあります。",
         "notFound": "ロールが見つかりません。",
-        "roleInUse": "このロールは少なくとも1つのアカウントに割り当てられています。先にそちらから削除してください。"
+        "roleInUse": "このロールは少なくとも1つのアカウントに割り当てられています。先にそちらから削除してください。",
+        "tooManyRoles": "この組織のロールが多すぎます。"
       },
       "permissionsTitle": "権限",
       "memberRoleLinksEmpty": "リンクされたロスターの役割はありません。",
@@ -8348,6 +8371,12 @@
         },
         "tooLong": "テキストが長すぎるため、この変数を挿入できません。"
       }
+    },
+    "ostheliaOrganization": {
+      "title": "Osthelia の組織です。",
+      "description": "名前、ロゴ、SNSリンク、メンバー、ロールは Playora やこの組織を利用する他のアプリと共有されます。権限、その他のプロフィール、公開内容は GC Stats に残ります。",
+      "deletedTitle": "Osthelia で削除されました。",
+      "deletedDescription": "公開ページは GC Stats に残りますが、申請やメンバーによる管理はできなくなりました。"
     }
   },
   "globalSearch": {

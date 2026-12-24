@@ -30,7 +30,6 @@
       "title": "Tạo tài khoản",
       "subtitle": "Miễn phí, chưa đến một phút."
     },
-    "v1Notice": "Các tài khoản V1 chưa được chuyển sang V2. Vui lòng tạo tài khoản mới.",
     "discord": "Tiếp tục với Discord",
     "twitch": "Tiếp tục với Twitch",
     "twitter": "Tiếp tục với X",
@@ -1732,7 +1731,29 @@
     "unknownDate": "Không rõ",
     "streamTypeOfficial": "Chính thức",
     "streamTypeWatchparty": "Watchparty",
-    "organizedTournaments": "Giải đấu đã tổ chức"
+    "organizedTournaments": "Giải đấu đã tổ chức",
+    "ostheliaNotice": "Tổ chức Osthelia, đồng bộ giữa các ứng dụng",
+    "claim": {
+      "button": "Nhận quyền tổ chức này",
+      "signIn": "Đăng nhập để nhận quyền tổ chức này",
+      "title": "Nhận quyền tổ chức này",
+      "description": "Tổ chức này chưa có chủ sở hữu. Quản trị viên Osthelia sẽ xem xét yêu cầu trước khi cấp quyền cho bạn.",
+      "proof": "Liên kết chứng minh",
+      "proofHelp": "Liên kết cho thấy bạn đại diện cho tổ chức, ví dụ tin nhắn trên máy chủ Discord hoặc tài khoản X của tổ chức.",
+      "message": "Lời nhắn",
+      "submit": "Gửi yêu cầu",
+      "submitting": "Đang gửi",
+      "success": "Đã gửi yêu cầu. Quản trị viên sẽ xem xét.",
+      "error": {
+        "required": "Trường này là bắt buộc.",
+        "invalid": "Nhập liên kết https hợp lệ.",
+        "tooLong": "Quá dài.",
+        "alreadyClaimed": "Tổ chức này đã có chủ sở hữu.",
+        "pending": "Bạn đã có một yêu cầu đang chờ.",
+        "signIn": "Đăng nhập để tiếp tục.",
+        "unavailable": "Không thể gửi yêu cầu. Hãy thử lại sau."
+      }
+    }
   },
   "production": {
     "title": "Sản xuất",
@@ -2357,17 +2378,18 @@
         "success": "Đã tạo {name}.",
         "manage": "Quản lý",
         "fieldOwner": "Chủ sở hữu",
-        "ownerDefault": "Bạn (mặc định)",
+        "ownerDefault": "Không có chủ sở hữu (chờ nhận)",
         "ownerSearch": "Tìm tài khoản…",
         "ownerNoResults": "Không tìm thấy tài khoản."
       },
       "edit": {
         "backToList": "← Quay lại tổ chức",
         "delete": "Xóa tổ chức",
-        "deleteConfirm": "Xóa vĩnh viễn {name}? Không thể hoàn tác.",
+        "deleteConfirm": "Xóa {name} khỏi GC Stats? Tổ chức cũng bị xóa khỏi Osthelia nếu không ứng dụng nào khác sử dụng. Không thể hoàn tác.",
         "deleteSuccess": "Đã xóa tổ chức.",
         "deleteError": {
-          "notFound": "Không tìm thấy tổ chức."
+          "notFound": "Không tìm thấy tổ chức.",
+          "ostheliaUnavailable": "Không kết nối được Osthelia, chưa xóa gì cả. Hãy thử lại sau."
         },
         "sectionProfile": "Hồ sơ",
         "sectionSocials": "Liên kết mạng xã hội",
@@ -7246,7 +7268,8 @@
         "reservedRoleName": "Tên này đã được dành riêng.",
         "roleNameTaken": "Đã có một vai trò mang tên này trong tổ chức này.",
         "notFound": "Không tìm thấy vai trò.",
-        "roleInUse": "Vai trò này vẫn đang được gán cho ít nhất một tài khoản, hãy gỡ nó ở đó trước."
+        "roleInUse": "Vai trò này vẫn đang được gán cho ít nhất một tài khoản, hãy gỡ nó ở đó trước.",
+        "tooManyRoles": "Tổ chức này có quá nhiều vai trò."
       },
       "permissionsTitle": "Quyền hạn",
       "memberRoleLinksEmpty": "Chưa liên kết vai trò đội hình nào.",
@@ -8348,6 +8371,12 @@
         },
         "tooLong": "Văn bản quá dài nên không thể chèn biến này."
       }
+    },
+    "ostheliaOrganization": {
+      "title": "Tổ chức Osthelia.",
+      "description": "Tên, logo, liên kết mạng xã hội, thành viên và vai trò được dùng chung với Playora và các ứng dụng khác có tổ chức này. Quyền hạn, phần còn lại của hồ sơ và nội dung bạn đăng vẫn ở GC Stats.",
+      "deletedTitle": "Đã bị xóa trên Osthelia.",
+      "deletedDescription": "Trang công khai vẫn còn trên GC Stats, nhưng không thể nhận quyền sở hữu hoặc để thành viên quản lý nữa."
     }
   },
   "globalSearch": {

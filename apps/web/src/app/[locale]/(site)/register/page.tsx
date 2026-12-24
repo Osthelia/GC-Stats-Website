@@ -33,14 +33,12 @@ export default async function RegisterPage({ params, searchParams }: { params: P
   }
 
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "auth.register" });
-  const tAuth = await getTranslations({ locale: locale as AppLocale, namespace: "auth" });
 
   return (
     <div className="mx-auto flex max-w-[clamp(1500px,88vw,2400px)] flex-col items-center px-6 pt-20 pb-28">
       <div className="mb-8 max-w-[420px] text-center">
         <h1 className="mb-2 text-[30px] font-bold tracking-tight text-neutral-50">{t("title")}</h1>
         <p className="text-[15px] leading-[1.6] text-neutral-400">{t("subtitle")}</p>
-        <p className="mt-3 text-[13px] leading-[1.6] text-amber-400/80">{tAuth("v1Notice")}</p>
       </div>
       <RegisterForm callbackUrl={callbackUrl} />
     </div>

@@ -30,7 +30,6 @@
       "title": "建立帳戶",
       "subtitle": "免費註冊，不到一分鐘即可完成。"
     },
-    "v1Notice": "V1 帳戶未遷移至 V2，請建立新帳戶。",
     "discord": "使用 Discord 繼續",
     "twitch": "使用 Twitch 繼續",
     "twitter": "使用 X 繼續",
@@ -1724,7 +1723,29 @@
     "unknownDate": "未知",
     "streamTypeOfficial": "官方",
     "streamTypeWatchparty": "觀賽派對",
-    "organizedTournaments": "主辦的賽事"
+    "organizedTournaments": "主辦的賽事",
+    "ostheliaNotice": "Osthelia 組織，在各應用程式間同步",
+    "claim": {
+      "button": "認領此組織",
+      "signIn": "登入後認領此組織",
+      "title": "認領此組織",
+      "description": "此組織還沒有擁有者。Osthelia 管理員會在授予存取權限前審核您的請求。",
+      "proof": "證明連結",
+      "proofHelp": "能證明您代表該組織的連結，例如其 Discord 伺服器或 X 帳號上的訊息。",
+      "message": "訊息",
+      "submit": "傳送請求",
+      "submitting": "傳送中",
+      "success": "請求已傳送，管理員將進行審核。",
+      "error": {
+        "required": "此欄位為必填。",
+        "invalid": "請輸入有效的 https 連結。",
+        "tooLong": "內容過長。",
+        "alreadyClaimed": "此組織已有擁有者。",
+        "pending": "您已有一個待處理的請求。",
+        "signIn": "請登入後繼續。",
+        "unavailable": "無法傳送請求，請稍後再試。"
+      }
+    }
   },
   "production": {
     "title": "製作團隊",
@@ -2349,17 +2370,18 @@
         "success": "{name} 已建立。",
         "manage": "管理",
         "fieldOwner": "擁有者",
-        "ownerDefault": "你（預設）",
+        "ownerDefault": "無擁有者（待認領）",
         "ownerSearch": "搜尋帳號…",
         "ownerNoResults": "找不到帳號。"
       },
       "edit": {
         "backToList": "← 返回機構列表",
         "delete": "刪除機構",
-        "deleteConfirm": "確定要永久刪除 {name} 嗎？此操作無法撤銷。",
+        "deleteConfirm": "要從 GC Stats 刪除 {name} 嗎？如果沒有其他應用程式使用它，也會從 Osthelia 刪除。此操作無法復原。",
         "deleteSuccess": "機構已刪除。",
         "deleteError": {
-          "notFound": "未找到該機構。"
+          "notFound": "未找到該機構。",
+          "ostheliaUnavailable": "無法連線至 Osthelia，未刪除任何內容。請稍後再試。"
         },
         "sectionProfile": "資料",
         "sectionSocials": "社群連結",
@@ -7238,7 +7260,8 @@
         "reservedRoleName": "該名稱為保留名稱。",
         "roleNameTaken": "此機構中已存在同名角色。",
         "notFound": "未找到該角色。",
-        "roleInUse": "該角色仍被分配給至少一個帳戶，請先在那裡移除。"
+        "roleInUse": "該角色仍被分配給至少一個帳戶，請先在那裡移除。",
+        "tooManyRoles": "此組織的角色過多。"
       },
       "permissionsTitle": "許可權",
       "memberRoleLinksEmpty": "未連結任何陣容角色。",
@@ -8340,6 +8363,12 @@
         },
         "tooLong": "文字過長，無法插入此變數。"
       }
+    },
+    "ostheliaOrganization": {
+      "title": "Osthelia 組織。",
+      "description": "其名稱、標誌、社群連結、成員和角色與 Playora 及其他使用它的應用程式共用。權限、其餘資料和您發布的內容保留在 GC Stats。",
+      "deletedTitle": "已在 Osthelia 上刪除。",
+      "deletedDescription": "其公開頁面仍保留在 GC Stats，但無法再認領或由成員管理。"
     }
   },
   "globalSearch": {

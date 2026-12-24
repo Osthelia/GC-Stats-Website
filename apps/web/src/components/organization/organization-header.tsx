@@ -15,6 +15,9 @@ import { DiscordIcon, TwitchIcon, XIcon, InstagramIcon, YoutubeIcon, TiktokIcon,
 import { LiquipediaLinkPill } from "@/components/tournament/liquipedia-link-pill";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
 import { EntityTabBar } from "@/components/site/entity-tab-bar";
+import { OrganizationClaimButton } from "@/components/organization/organization-claim-button";
+import { hasOrganizationOwner, isDeletedInOsthelia } from "@/lib/organization-access-data";
+import { getCurrentUserId } from "@/lib/session";
 import type { AppLocale } from "@/i18n/routing";
 
 const SOCIAL_ICONS: Record<string, (props: { className?: string }) => React.ReactNode> = {
@@ -43,6 +46,9 @@ export async function OrganizationHeader({
   const t = await getTranslations("organizationPage");
   const tTags = await getTranslations("organizationPage.tagOptions");
   const locale = await getLocale();
+  const [hasOwner, deletedInOsthelia] = await Promise.all([hasOrganizationOwner(organization.id), isDeletedInOsthelia(organization.id)]);
+  const claimable = !hasOwner && !deletedInOsthelia;
+  const userId = claimable ? await getCurrentUserId() : null;
 
   const links: {
     key: string;
@@ -141,6 +147,13 @@ export async function OrganizationHeader({
             <h1 className="text-[46px] leading-none font-black tracking-tight text-[var(--gcs-text)]">{organization.name}</h1>
 
             <span className="font-mono text-[11px] tracking-[0.1em] text-neutral-500 uppercase">{t("memberCount", { count: memberCount })}</span>
+
+            {!deletedInOsthelia && (
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="text-[12.5px] text-neutral-500">{t("ostheliaNotice")}</span>
+                {claimable && <OrganizationClaimButton organizationId={organization.id} signedIn={userId !== null} />}
+              </div>
+            )}
 
             {organization.bio && <p className="max-w-[620px] text-[14.5px] leading-relaxed text-neutral-400">{organization.bio}</p>}
 

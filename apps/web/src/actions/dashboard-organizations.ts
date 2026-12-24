@@ -64,7 +64,16 @@ import {
   type MembershipActionResult,
 } from "@/lib/organization-membership-service";
 import { gameHasVlr, type GameSlug } from "@gc-stats/db/game";
-import { sendOrganizationLogo, sendSharedFields } from "@/lib/osthelia-organizations";
+import { ErrorCode, OstheliaError } from "@osthelia/auth/server";
+import { ostheliaServer } from "@/lib/osthelia";
+import {
+  SHARED_ROLE_NAME_MAX,
+  linkedOrganizationId,
+  mergeSocials,
+  sendOrganizationLogo,
+  sendSharedFields,
+  syncOrganizationCopy,
+} from "@/lib/osthelia-organizations";
 
 export type { OrganizationProfileInput, OrganizationProfileField, OrganizationProfileFieldErrors } from "@/lib/organization-profile-validation";
 export type OrganizationProfileResult = { ok: true } | { ok: false; fieldErrors: OrganizationProfileFieldErrors };
@@ -96,10 +105,8 @@ export async function updateDashboardOrganizationProfile(organizationId: number,
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
   const [existing] = await db.select().from(organizations).where(eq(organizations.id, organizationId)).limit(1);
-  if (existing) {
-    const sharedError = await sendSharedFields(organizationId, existing, { name, slug, bio: bio || null, socials });
-    if (sharedError) return { ok: false, fieldErrors: { slug: sharedError } };
-  }
+  const allSocials = mergeSocials(existing?.socials, socials);
+  if (existing) await sendSharedFields(organizationId, existing, { name, socials: allSocials });
   const values = {
     name,
     slug,
@@ -107,7 +114,7 @@ export async function updateDashboardOrganizationProfile(organizationId: number,
     secondaryCountryCode: secondaryCountryCode || null,
     bio: bio || null,
     liquipediaLink: liquipediaLink || null,
-    socials,
+    socials: allSocials,
     tags,
   };
   await db.transaction(async (tx) => {
@@ -571,10 +578,26 @@ export type RoleFieldErrors = Partial<Record<RoleField, string>>;
 
 const RESERVED_ROLE_NAMES = new Set(["owner"]);
 
+const roleRefusals: Partial<Record<string, string>> = {
+  [ErrorCode.ROLE_NAME_IS_ALREADY_TAKEN]: "roleNameTaken",
+  [ErrorCode.TOO_MANY_ROLES]: "tooManyRoles",
+  [ErrorCode.ROLE_NOT_FOUND]: "notFound",
+};
+
+const roleRefusal = (error: unknown) => (error instanceof OstheliaError ? roleRefusals[error.code] : undefined);
+
+/** The Osthelia IDs of a role and its organization. */
+async function sharedRole(organizationId: number, roleId: number) {
+  const ostheliaId = await linkedOrganizationId(organizationId);
+  const [role] = await db.select({ ostheliaId: organizationRoles.ostheliaId }).from(organizationRoles).where(eq(organizationRoles.id, roleId)).limit(1);
+  if (!role?.ostheliaId) throw new Error(`Role #${roleId} is not shared with Osthelia ID`);
+  return { organizationId: ostheliaId, roleId: role.ostheliaId };
+}
+
 function validateRoleName(name: string, existingNames: string[]): string | null {
   const trimmed = name.trim();
   if (!trimmed) return "required";
-  if (trimmed.length > 100) return "tooLong";
+  if (trimmed.length > SHARED_ROLE_NAME_MAX) return "tooLong";
   if (RESERVED_ROLE_NAMES.has(trimmed.toLowerCase())) return "reservedRoleName";
   if (existingNames.some((n) => n.toLowerCase() === trimmed.toLowerCase())) return "roleNameTaken";
   return null;
@@ -592,23 +615,33 @@ export async function createOrganizationRole(organizationId: number, name: strin
   );
   if (error) return { ok: false, fieldErrors: { name: error } };
 
-  const id = await db.transaction(async (tx) => {
-    const [created] = await tx.insert(organizationRoles).values({ organizationId, name: name.trim() }).returning({ id: organizationRoles.id });
-    if (!created) throw new Error("Insert returned no row");
-    await logActivity(
-      {
-        subject: "organization",
-        subjectId: organizationId,
-        event: "updated",
-        description: `Created role "${name.trim()}" on organization #${organizationId}`,
-        actorUserId,
-        properties: { section: "roles", roleId: created.id },
-      },
-      tx,
-    );
-    return created.id;
+  const ostheliaId = await linkedOrganizationId(organizationId);
+  let organization;
+  try {
+    organization = await ostheliaServer.organizations.createRole(ostheliaId, name.trim());
+  } catch (cause) {
+    const key = roleRefusal(cause);
+    if (key) return { ok: false, fieldErrors: { name: key } };
+    throw cause;
+  }
+  await syncOrganizationCopy(organization);
+  const shared = organization.roles.find((r) => r.name === name.trim());
+  const [created] = await db
+    .select({ id: organizationRoles.id })
+    .from(organizationRoles)
+    .where(eq(organizationRoles.ostheliaId, shared?.id ?? ""))
+    .limit(1);
+  if (!created) throw new Error("The created role was not copied");
+
+  await logActivity({
+    subject: "organization",
+    subjectId: organizationId,
+    event: "updated",
+    description: `Created role "${name.trim()}" on organization #${organizationId}`,
+    actorUserId,
+    properties: { section: "roles", roleId: created.id },
   });
-  return { ok: true, id };
+  return { ok: true, id: created.id };
 }
 
 export type RenameRoleResult = { ok: true } | { ok: false; fieldErrors: RoleFieldErrors };
@@ -630,22 +663,23 @@ export async function renameOrganizationRole(organizationId: number, roleId: num
   );
   if (error) return { ok: false, fieldErrors: { name: error } };
 
-  await db.transaction(async (tx) => {
-    await tx.update(organizationRoles).set({ name: name.trim() }).where(eq(organizationRoles.id, roleId));
-    if (role.name !== name.trim()) {
-      await logActivity(
-        {
-          subject: "organization",
-          subjectId: organizationId,
-          event: "updated",
-          description: `Renamed role #${roleId} on organization #${organizationId}`,
-          actorUserId,
-          changes: { name: { old: role.name, new: name.trim() } },
-          properties: { section: "roles", roleId },
-        },
-        tx,
-      );
-    }
+  if (role.name === name.trim()) return { ok: true };
+  const shared = await sharedRole(organizationId, roleId);
+  try {
+    await syncOrganizationCopy(await ostheliaServer.organizations.renameRole(shared.organizationId, shared.roleId, name.trim()));
+  } catch (cause) {
+    const key = roleRefusal(cause);
+    if (key) return { ok: false, fieldErrors: { name: key } };
+    throw cause;
+  }
+  await logActivity({
+    subject: "organization",
+    subjectId: organizationId,
+    event: "updated",
+    description: `Renamed role #${roleId} on organization #${organizationId}`,
+    actorUserId,
+    changes: { name: { old: role.name, new: name.trim() } },
+    properties: { section: "roles", roleId },
   });
   return { ok: true };
 }
@@ -673,19 +707,16 @@ export async function deleteOrganizationRole(organizationId: number, roleId: num
     .limit(1);
   if (linkedToMemberRole) return { ok: false, error: "roleInUse" };
 
-  await db.transaction(async (tx) => {
-    await tx.delete(organizationRoles).where(eq(organizationRoles.id, roleId));
-    await logActivity(
-      {
-        subject: "organization",
-        subjectId: organizationId,
-        event: "updated",
-        description: `Deleted role "${role.name}" on organization #${organizationId}`,
-        actorUserId,
-        properties: { section: "roles", roleId },
-      },
-      tx,
-    );
+  // Deleted there, the copy of the answer removes it here.
+  const shared = await sharedRole(organizationId, roleId);
+  await syncOrganizationCopy(await ostheliaServer.organizations.deleteRole(shared.organizationId, shared.roleId));
+  await logActivity({
+    subject: "organization",
+    subjectId: organizationId,
+    event: "updated",
+    description: `Deleted role "${role.name}" on organization #${organizationId}`,
+    actorUserId,
+    properties: { section: "roles", roleId },
   });
   return { ok: true };
 }

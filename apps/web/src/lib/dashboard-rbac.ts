@@ -9,7 +9,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { eq, exists, inArray, or } from "drizzle-orm";
+import { and, eq, exists, inArray, isNull, or } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import {
   organizations,
@@ -122,7 +122,7 @@ export async function getDashboardMemberships(userId: string): Promise<Dashboard
     })
     .from(organizationAccess)
     .innerJoin(organizations, eq(organizations.id, organizationAccess.organizationId))
-    .where(eq(organizationAccess.userId, userId));
+    .where(and(eq(organizationAccess.userId, userId), isNull(organizations.ostheliaDeletedAt)));
 
   if (rows.length === 0) return [];
 
@@ -202,7 +202,9 @@ async function getGlobalOrgAdminMemberships(userId: string): Promise<DashboardOr
       hasDataExplorer: organizations.dataExplorerEnabled,
       isTeamLinked: orgHasTeamSql().mapWith(Boolean),
     })
-    .from(organizations);
+    .from(organizations)
+    // One deleted in Osthelia ID has no dashboard, not even for a site admin: /admin edits its page.
+    .where(isNull(organizations.ostheliaDeletedAt));
   const reachable = rows.filter((r) => organizationGames(r.games).some((game) => games.includes(game)));
   return reachable.map((r) => ({
     organizationId: r.id,

@@ -32,6 +32,7 @@ import { syncOpenCoverage } from "./jobs/sync-open-coverage";
 import { rebuildExplorerFacts, refreshExplorerFacts } from "./jobs/refresh-explorer-facts";
 import { isNoopSummary } from "./for-each-game";
 import { sendVisitCounts } from "./jobs/send-visit-counts";
+import { linkOrganizations, resyncOrganizations } from "./jobs/sync-organizations";
 import { startCronCheckIn } from "./cron-monitor";
 import * as Sentry from "@sentry/nextjs";
 export type ScheduledJob = { name: string; cron: string; run: () => Promise<string> };
@@ -59,6 +60,8 @@ export const jobs: ScheduledJob[] = [
   { name: "sync-open-coverage", cron: "* * * * *", run: syncOpenCoverage },
   { name: "refresh-explorer-facts", cron: "*/15 * * * *", run: refreshExplorerFacts },
   { name: "rebuild-explorer-facts", cron: "0 0 * * *", run: rebuildExplorerFacts },
+  { name: "link-organizations", cron: "*/15 * * * *", run: linkOrganizations },
+  { name: "resync-organizations", cron: "0 0 * * *", run: resyncOrganizations },
 ];
 /** Runs every job matching this cron expression, sequentially, swallowing individual failures. Used by the /api/internal/cron route. */
 export async function runJobsForCron(cronExpr: string): Promise<void> {

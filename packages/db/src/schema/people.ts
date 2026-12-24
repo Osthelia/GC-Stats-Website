@@ -69,8 +69,19 @@ export const organizations = pgTable("organizations", {
   // Granted by a site admin. The quota counts questions per month on the platform key, 0 means the organization's own keys only.
   dataExplorerEnabled: boolean("data_explorer_enabled").notNull().default(false),
   dataExplorerMonthlyQuota: integer("data_explorer_monthly_quota").notNull().default(0),
-  // When the Osthelia ID event last applied to this copy happened: older organization snapshots are skipped.
+  // When the Osthelia ID snapshot last applied to this copy was read: older ones are skipped.
   ostheliaSyncedAt: timestamp("osthelia_synced_at", { withTimezone: true, mode: "string" }),
+  // The same organization in Osthelia ID. Null until linked, see lib/osthelia-organizations.ts.
+  ostheliaId: text("osthelia_id").unique(),
+  // The logo links last exchanged with Osthelia ID: a different one there was changed by another app.
+  ostheliaLogo: text("osthelia_logo"),
+  ostheliaLogoLight: text("osthelia_logo_light"),
+  // A logo change that didn't reach Osthelia ID, to send again.
+  ostheliaLogoPending: boolean("osthelia_logo_pending").notNull().default(false),
+  // Created in Osthelia ID but its members are not all there yet: none are removed here meanwhile.
+  ostheliaLinkPending: boolean("osthelia_link_pending").notNull().default(false),
+  // Deleted in Osthelia ID: still shown publicly, no longer managed by members.
+  ostheliaDeletedAt: timestamp("osthelia_deleted_at", { withTimezone: true, mode: "string" }),
 });
 
 // A custom, per-organization dashboard role — fully editable (create/rename/
@@ -92,6 +103,8 @@ export const organizationRoles = pgTable(
       .notNull()
       .references(() => organizations.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
+    // Roles are shared through Osthelia ID, what they permit stays here. Null until a role from before is sent there.
+    ostheliaId: text("osthelia_id").unique(),
   },
   (t) => [unique("organization_roles_org_name_unique").on(t.organizationId, t.name)],
 );

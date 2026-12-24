@@ -15,6 +15,7 @@ import { and, eq } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { oauthAccessTokens, oauthClients, users } from "@gc-stats/db";
 import { ostheliaServer } from "@/lib/osthelia";
+import { syncMemberships } from "@/lib/osthelia-organizations";
 import { mirrorOstheliaUser } from "@/lib/osthelia-user-mirror";
 import { hashOpaqueToken } from "@/lib/oauth/token-crypto";
 import { parseScopeParam } from "@/lib/oauth/scope-list";
@@ -56,6 +57,7 @@ async function verifyOstheliaToken(token: string): Promise<ResolvedAccessToken |
     const [profile] = await ostheliaServer.profiles.byIds([claims.sub]);
     if (!profile) return null;
     await mirrorOstheliaUser(profile);
+    await syncMemberships(profile.id, profile.organizations);
   }
   return { userId: claims.sub, scopes: parseScopeParam(claims.scope) };
 }

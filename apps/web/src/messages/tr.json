@@ -30,7 +30,6 @@
       "title": "Hesap oluştur",
       "subtitle": "Ücretsiz, bir dakikadan kısa sürer."
     },
-    "v1Notice": "V1 hesapları V2'ye aktarılmadı. Lütfen yeni bir hesap oluştur.",
     "discord": "Discord ile devam et",
     "twitch": "Twitch ile devam et",
     "twitter": "X ile devam et",
@@ -1732,7 +1731,29 @@
     "unknownDate": "Bilinmiyor",
     "streamTypeOfficial": "Resmi",
     "streamTypeWatchparty": "Watchparty",
-    "organizedTournaments": "Düzenlenen turnuvalar"
+    "organizedTournaments": "Düzenlenen turnuvalar",
+    "ostheliaNotice": "Osthelia organizasyonu, uygulamalar arasında eşitlenir",
+    "claim": {
+      "button": "Bu organizasyonu sahiplen",
+      "signIn": "Bu organizasyonu sahiplenmek için giriş yapın",
+      "title": "Bu organizasyonu sahiplen",
+      "description": "Bu organizasyonun henüz sahibi yok. Erişim vermeden önce bir Osthelia yöneticisi talebinizi inceler.",
+      "proof": "Kanıt bağlantısı",
+      "proofHelp": "Organizasyonu temsil ettiğinizi gösteren bir bağlantı, örneğin Discord sunucusundaki veya X hesabındaki bir mesaj.",
+      "message": "Mesaj",
+      "submit": "Talep gönder",
+      "submitting": "Gönderiliyor",
+      "success": "Talep gönderildi. Bir yönetici inceleyecek.",
+      "error": {
+        "required": "Bu alan zorunludur.",
+        "invalid": "Geçerli bir https bağlantısı girin.",
+        "tooLong": "Bu çok uzun.",
+        "alreadyClaimed": "Bu organizasyonun zaten bir sahibi var.",
+        "pending": "Zaten bekleyen bir talebiniz var.",
+        "signIn": "Devam etmek için giriş yapın.",
+        "unavailable": "Talep gönderilemedi. Daha sonra tekrar deneyin."
+      }
+    }
   },
   "production": {
     "title": "Prodüksiyon",
@@ -2357,17 +2378,18 @@
         "success": "{name} oluşturuldu.",
         "manage": "Yönet",
         "fieldOwner": "Sahip",
-        "ownerDefault": "Sen (varsayılan)",
+        "ownerDefault": "Sahip yok (sahiplenilecek)",
         "ownerSearch": "Hesap ara…",
         "ownerNoResults": "Hesap bulunamadı."
       },
       "edit": {
         "backToList": "← Organizasyonlara dön",
         "delete": "Organizasyonu sil",
-        "deleteConfirm": "{name} kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+        "deleteConfirm": "{name} GC Stats'tan silinsin mi? Başka hiçbir uygulama kullanmıyorsa Osthelia'dan da silinir. Bu işlem geri alınamaz.",
         "deleteSuccess": "Organizasyon silindi.",
         "deleteError": {
-          "notFound": "Organizasyon bulunamadı."
+          "notFound": "Organizasyon bulunamadı.",
+          "ostheliaUnavailable": "Osthelia'ya ulaşılamadı, hiçbir şey silinmedi. Daha sonra tekrar deneyin."
         },
         "sectionProfile": "Profil",
         "sectionSocials": "Sosyal medya bağlantıları",
@@ -7246,7 +7268,8 @@
         "reservedRoleName": "Bu ad ayrılmıştır.",
         "roleNameTaken": "Bu organizasyonda bu ada sahip bir rol zaten var.",
         "notFound": "Rol bulunamadı.",
-        "roleInUse": "Bu rol hâlâ en az bir hesaba atanmış durumda, önce oradan kaldırın."
+        "roleInUse": "Bu rol hâlâ en az bir hesaba atanmış durumda, önce oradan kaldırın.",
+        "tooManyRoles": "Bu organizasyonda çok fazla rol var."
       },
       "permissionsTitle": "İzinler",
       "memberRoleLinksEmpty": "Bağlı kadro rolü yok.",
@@ -8348,6 +8371,12 @@
         },
         "tooLong": "Metin bu değişkeni eklemek için çok uzun."
       }
+    },
+    "ostheliaOrganization": {
+      "title": "Osthelia organizasyonu.",
+      "description": "Adı, logoları, sosyal bağlantıları, üyeleri ve rolleri Playora ve onu kullanan diğer uygulamalarla ortaktır. İzinler, profilin geri kalanı ve yayınladıklarınız GC Stats'ta kalır.",
+      "deletedTitle": "Osthelia'dan silindi.",
+      "deletedDescription": "Herkese açık sayfası GC Stats'ta kalır, ancak artık sahiplenilemez veya üyeler tarafından yönetilemez."
     }
   },
   "globalSearch": {

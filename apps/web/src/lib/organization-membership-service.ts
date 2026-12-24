@@ -13,13 +13,14 @@
 
 import { and, eq, ne, sql } from "drizzle-orm";
 import { db, adminDb } from "@gc-stats/db/client";
-import { organizations, organizationAccess, organizationAccessRoles, organizationMemberRoleLinks, gameTables } from "@gc-stats/db";
+import { organizations, organizationAccess, organizationAccessRoles, organizationRoles, organizationMemberRoleLinks, gameTables } from "@gc-stats/db";
 import { closeRange, isRangeOrderInvalid, openRangeFrom } from "@/lib/daterange";
 import { ORGANIZATION_MEMBER_ROLES } from "@/lib/organization-roles";
 import { logActivity, diffChanges, type ActivityChanges } from "@/lib/activity-log";
+import { isDeletedInOsthelia } from "@/lib/organization-access-data";
 import { ensureGameProfile, personExists } from "@/lib/person-service";
 import { ostheliaServer } from "@/lib/osthelia";
-import { syncOrganizationCopy } from "@/lib/osthelia-organizations";
+import { linkedOrganizationId, syncOrganizationCopy } from "@/lib/osthelia-organizations";
 import type { GameSlug } from "@gc-stats/db/game";
 
 type Db = typeof db | Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -43,7 +44,7 @@ export async function autoGrantAccessForMemberRole(game: GameSlug, organizationI
       .from(organizationMemberRoleLinks)
       .where(and(eq(organizationMemberRoleLinks.organizationId, organizationId), eq(organizationMemberRoleLinks.memberRole, role)))
       .limit(1);
-    if (!link || link.permissionRoleId === null) return;
+    if (!link || link.permissionRoleId === null || (await isDeletedInOsthelia(organizationId))) return;
 
     const [person] = await db.select({ userId: people.userId }).from(people).where(eq(people.id, personId)).limit(1);
     if (!person?.userId) return;
@@ -60,7 +61,7 @@ export async function autoGrantAccessForMemberRole(game: GameSlug, organizationI
 
     let member = await findMember();
     if (!member) {
-      await syncOrganizationCopy(await ostheliaServer.organizations.addMember(String(organizationId), userId, "member"));
+      await syncOrganizationCopy(await ostheliaServer.organizations.addMember(await linkedOrganizationId(organizationId), userId, "member"));
       member = await findMember();
     }
     if (!member || member.isOwner) return;
@@ -72,7 +73,14 @@ export async function autoGrantAccessForMemberRole(game: GameSlug, organizationI
       .limit(1);
     if (held) return;
 
-    await db.insert(organizationAccessRoles).values({ organizationId, userId, roleId: link.permissionRoleId });
+    const ostheliaId = await linkedOrganizationId(organizationId);
+    const [linked] = await db
+      .select({ ostheliaId: organizationRoles.ostheliaId })
+      .from(organizationRoles)
+      .where(eq(organizationRoles.id, link.permissionRoleId))
+      .limit(1);
+    if (!linked?.ostheliaId) return;
+    await syncOrganizationCopy(await ostheliaServer.organizations.setMemberRoles(ostheliaId, userId, [linked.ostheliaId]));
   } catch (error) {
     console.error("[organizations] dashboard access for roster role %s of player #%d on organization #%d not granted", role, personId, organizationId, error);
   }

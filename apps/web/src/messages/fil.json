@@ -30,7 +30,6 @@
       "title": "Gumawa ng account",
       "subtitle": "Libre, wala pang isang minuto."
     },
-    "v1Notice": "Hindi nailipat sa V2 ang mga V1 account. Mangyaring gumawa ng bagong account.",
     "discord": "Magpatuloy gamit ang Discord",
     "twitch": "Magpatuloy gamit ang Twitch",
     "twitter": "Magpatuloy gamit ang X",
@@ -1736,7 +1735,29 @@
     "unknownDate": "Hindi alam",
     "streamTypeOfficial": "Opisyal",
     "streamTypeWatchparty": "Watchparty",
-    "organizedTournaments": "Mga inorganisang torneo"
+    "organizedTournaments": "Mga inorganisang torneo",
+    "ostheliaNotice": "Organisasyong Osthelia, naka-sync sa mga app",
+    "claim": {
+      "button": "I-claim ang organisasyong ito",
+      "signIn": "Mag-sign in para i-claim ang organisasyong ito",
+      "title": "I-claim ang organisasyong ito",
+      "description": "Wala pang owner ang organisasyong ito. Susuriin ng administrator ng Osthelia ang iyong kahilingan bago ka bigyan ng access.",
+      "proof": "Link ng patunay",
+      "proofHelp": "Isang link na nagpapakitang kinakatawan mo ang organisasyon, gaya ng post sa Discord server o X account nito.",
+      "message": "Mensahe",
+      "submit": "Ipadala ang kahilingan",
+      "submitting": "Ipinapadala",
+      "success": "Naipadala ang kahilingan. Susuriin ito ng administrator.",
+      "error": {
+        "required": "Kinakailangan ang field na ito.",
+        "invalid": "Maglagay ng wastong https link.",
+        "tooLong": "Masyadong mahaba ito.",
+        "alreadyClaimed": "May owner na ang organisasyong ito.",
+        "pending": "May nakabinbin ka nang kahilingan.",
+        "signIn": "Mag-sign in para magpatuloy.",
+        "unavailable": "Hindi naipadala ang kahilingan. Subukan ulit mamaya."
+      }
+    }
   },
   "production": {
     "title": "Production",
@@ -2361,17 +2382,18 @@
         "success": "Nagawa na ang {name}.",
         "manage": "Pamahalaan",
         "fieldOwner": "May-ari",
-        "ownerDefault": "Ikaw (default)",
+        "ownerDefault": "Walang owner (iki-claim pa)",
         "ownerSearch": "Maghanap ng account…",
         "ownerNoResults": "Walang nahanap na account."
       },
       "edit": {
         "backToList": "← Bumalik sa mga organisasyon",
         "delete": "Burahin ang organisasyon",
-        "deleteConfirm": "Permanenteng burahin ang {name}? Hindi na ito maibabalik.",
+        "deleteConfirm": "Burahin ang {name} sa GC Stats? Buburahin din ito sa Osthelia kung walang ibang app na gumagamit nito. Hindi ito maibabalik.",
         "deleteSuccess": "Nabura na ang organisasyon.",
         "deleteError": {
-          "notFound": "Hindi nahanap ang organisasyon."
+          "notFound": "Hindi nahanap ang organisasyon.",
+          "ostheliaUnavailable": "Hindi maabot ang Osthelia, walang nabura. Subukan ulit mamaya."
         },
         "sectionProfile": "Profile",
         "sectionSocials": "Mga social link",
@@ -7250,7 +7272,8 @@
         "reservedRoleName": "Nakareserba ang pangalang ito.",
         "roleNameTaken": "May tungkulin nang may ganitong pangalan sa organisasyong ito.",
         "notFound": "Hindi nahanap ang tungkulin.",
-        "roleInUse": "Nakatalaga pa rin ang tungkuling ito sa kahit isang account, alisin muna ito doon."
+        "roleInUse": "Nakatalaga pa rin ang tungkuling ito sa kahit isang account, alisin muna ito doon.",
+        "tooManyRoles": "Masyadong maraming role ang organisasyong ito."
       },
       "permissionsTitle": "Mga Pahintulot",
       "memberRoleLinksEmpty": "Walang naka-link na roster role.",
@@ -8352,6 +8375,12 @@
         },
         "tooLong": "Masyadong mahaba ang teksto para maipasok ang variable na ito."
       }
+    },
+    "ostheliaOrganization": {
+      "title": "Organisasyong Osthelia.",
+      "description": "Ang pangalan, mga logo, social link, miyembro at role nito ay kasama sa Playora at iba pang app na gumagamit nito. Ang mga pahintulot, natitirang profile at mga inilalathala mo ay nananatili sa GC Stats.",
+      "deletedTitle": "Na delete sa Osthelia.",
+      "deletedDescription": "Mananatili ang pampublikong pahina nito sa GC Stats, pero hindi na ito maaaring i claim o pamahalaan ng mga miyembro."
     }
   },
   "globalSearch": {

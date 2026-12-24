@@ -30,7 +30,6 @@
       "title": "Create an account",
       "subtitle": "Free, takes less than a minute."
     },
-    "v1Notice": "V1 accounts have not been carried over to V2. Please create a new account.",
     "discord": "Continue with Discord",
     "twitch": "Continue with Twitch",
     "twitter": "Continue with X",
@@ -1732,7 +1731,29 @@
     "unknownDate": "Unknown",
     "streamTypeOfficial": "Official",
     "streamTypeWatchparty": "Watchparty",
-    "organizedTournaments": "Organized tournaments"
+    "organizedTournaments": "Organized tournaments",
+    "ostheliaNotice": "Osthelia organization, synced between apps",
+    "claim": {
+      "button": "Claim this organization",
+      "signIn": "Sign in to claim this organization",
+      "title": "Claim this organization",
+      "description": "This organization has no owner yet. An Osthelia administrator reviews your request before giving you access.",
+      "proof": "Proof link",
+      "proofHelp": "A link showing that you speak for the organization, such as a post on its Discord server or X account.",
+      "message": "Message",
+      "submit": "Send request",
+      "submitting": "Sending",
+      "success": "Request sent. It will be reviewed by an administrator.",
+      "error": {
+        "required": "This field is required.",
+        "invalid": "Enter a valid https link.",
+        "tooLong": "This is too long.",
+        "alreadyClaimed": "This organization already has an owner.",
+        "pending": "You already have a pending request.",
+        "signIn": "Sign in to continue.",
+        "unavailable": "The request could not be sent. Try again later."
+      }
+    }
   },
   "production": {
     "title": "Production",
@@ -2357,17 +2378,18 @@
         "success": "{name} created.",
         "manage": "Manage",
         "fieldOwner": "Owner",
-        "ownerDefault": "You (default)",
+        "ownerDefault": "No owner (to be claimed)",
         "ownerSearch": "Search for an account…",
         "ownerNoResults": "No account found."
       },
       "edit": {
         "backToList": "← Back to organizations",
         "delete": "Delete organization",
-        "deleteConfirm": "Permanently delete {name}? This can't be undone.",
+        "deleteConfirm": "Delete {name} from GC Stats? It is also deleted from Osthelia if no other app uses it. This can't be undone.",
         "deleteSuccess": "Organization deleted.",
         "deleteError": {
-          "notFound": "Organization not found."
+          "notFound": "Organization not found.",
+          "ostheliaUnavailable": "Osthelia could not be reached, nothing was deleted. Try again later."
         },
         "sectionProfile": "Profile",
         "sectionSocials": "Social links",
@@ -7246,7 +7268,8 @@
         "reservedRoleName": "This name is reserved.",
         "roleNameTaken": "A role already has this name in this organization.",
         "notFound": "Role not found.",
-        "roleInUse": "This role is still assigned to at least one account, remove it there first."
+        "roleInUse": "This role is still assigned to at least one account, remove it there first.",
+        "tooManyRoles": "This organization has too many roles."
       },
       "permissionsTitle": "Permissions",
       "memberRoleLinksEmpty": "No roster role linked.",
@@ -8348,6 +8371,12 @@
         },
         "tooLong": "The text is too long to insert this variable."
       }
+    },
+    "ostheliaOrganization": {
+      "title": "Osthelia organization.",
+      "description": "Its name, logos, social links, members and roles are shared with Playora and the other apps it is on. Permissions, the rest of the profile and what you publish stay on GC Stats.",
+      "deletedTitle": "Deleted on Osthelia.",
+      "deletedDescription": "Its public page stays on GC Stats, but it can no longer be claimed or managed by members."
     }
   },
   "globalSearch": {

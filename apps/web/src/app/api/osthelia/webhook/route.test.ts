@@ -6,7 +6,7 @@ const mirrorOstheliaUser = vi.hoisted(() => vi.fn());
 vi.hoisted(() => {
   process.env.OSTHELIA_ID_WEBHOOK_SECRET = `whsec_${Buffer.from("test-signing-key-for-the-webhook").toString("base64")}`;
 });
-const syncOrganizationCopy = vi.hoisted(() => vi.fn());
+const refreshOrganization = vi.hoisted(() => vi.fn());
 const clearDeletedOrganization = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/osthelia-user-mirror", () => ({ mirrorOstheliaUser }));
 vi.mock("@/lib/osthelia-roles", () => ({ syncOstheliaRoles: vi.fn() }));
@@ -14,7 +14,7 @@ vi.mock("@/lib/twitch-bot/channels", () => ({ disconnectUserChannels: vi.fn() })
 vi.mock("@gc-stats/db/client", () => ({ adminDb: {} }));
 const account = vi.hoisted(() => ({ revokeSiteSessions: vi.fn() }));
 vi.mock("@/lib/osthelia-account", () => account);
-vi.mock("@/lib/osthelia-organizations", () => ({ syncOrganizationCopy, clearDeletedOrganization }));
+vi.mock("@/lib/osthelia-organizations", () => ({ refreshOrganization, clearDeletedOrganization }));
 
 import { POST } from "./route";
 
@@ -54,19 +54,19 @@ async function delivery(event: unknown, overrides: { id?: string; signWith?: str
 
 const organization: Organization = {
   id: "42",
+  legacy_id: null,
   slug: "acme",
   name: "Acme",
   logo: null,
-  bio: null,
+  logo_light: null,
+  roles: [],
   socials: [],
-  country_code: null,
-  secondary_country_code: null,
-  members: [{ user_id: user.id, role: "owner" }],
+  members: [{ user_id: user.id, role: "owner" as const, role_ids: [] }],
 };
 
 beforeEach(() => {
   mirrorOstheliaUser.mockReset();
-  syncOrganizationCopy.mockReset();
+  refreshOrganization.mockReset();
   clearDeletedOrganization.mockReset();
   account.revokeSiteSessions.mockReset();
 });
@@ -117,23 +117,16 @@ describe("POST /api/osthelia/webhook", () => {
     ["organization.member.added", { organization, user_id: user.id }],
     ["organization.member.removed", { organization, user_id: user.id }],
     ["organization.member.role_changed", { organization, user_id: user.id }],
-  ])("refreshes the organization copy on %s, with when it happened", async (type, data) => {
-    const occurredAt = "2026-12-22T10:00:00.123Z";
-    const response = await POST(await delivery({ type, occurred_at: occurredAt, data }));
+  ])("reads the organization again on %s, as its snapshot can be late", async (type, data) => {
+    const response = await POST(await delivery({ type, occurred_at: "2026-12-22T10:00:00.123Z", data }));
     expect(response.status).toBe(200);
-    expect(syncOrganizationCopy).toHaveBeenCalledWith(organization, occurredAt);
-  });
-
-  it("applies an organization snapshot that doesn't say when it happened", async () => {
-    const response = await POST(await delivery({ type: "organization.updated", data: { organization } }));
-    expect(response.status).toBe(200);
-    expect(syncOrganizationCopy).toHaveBeenCalledWith(organization, undefined);
+    expect(refreshOrganization).toHaveBeenCalledWith(organization.id);
   });
 
   it("clears the organization's dashboard access on organization.deleted", async () => {
     const response = await POST(await delivery({ type: "organization.deleted", data: { organization_id: "42" } }));
     expect(response.status).toBe(200);
     expect(clearDeletedOrganization).toHaveBeenCalledWith("42");
-    expect(syncOrganizationCopy).not.toHaveBeenCalled();
+    expect(refreshOrganization).not.toHaveBeenCalled();
   });
 });

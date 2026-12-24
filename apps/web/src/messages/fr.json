@@ -30,7 +30,6 @@
       "title": "Créer un compte",
       "subtitle": "Gratuit, en moins d'une minute."
     },
-    "v1Notice": "Les comptes de la V1 n'ont pas été transférés vers la V2, merci de créer un nouveau compte.",
     "discord": "Continuer avec Discord",
     "twitch": "Continuer avec Twitch",
     "twitter": "Continuer avec X",
@@ -1736,7 +1735,29 @@
     "unknownDate": "Inconnue",
     "streamTypeOfficial": "Officiel",
     "streamTypeWatchparty": "Watchparty",
-    "organizedTournaments": "Tournois organisés"
+    "organizedTournaments": "Tournois organisés",
+    "ostheliaNotice": "Organisation Osthelia, synchronisée entre les applications",
+    "claim": {
+      "button": "Revendiquer cette organisation",
+      "signIn": "Connectez-vous pour revendiquer cette organisation",
+      "title": "Revendiquer cette organisation",
+      "description": "Cette organisation n'a pas encore d'owner. Un administrateur Osthelia vérifie votre demande avant de vous donner l'accès.",
+      "proof": "Lien de preuve",
+      "proofHelp": "Un lien montrant que vous représentez l'organisation, comme un message sur son serveur Discord ou son compte X.",
+      "message": "Message",
+      "submit": "Envoyer la demande",
+      "submitting": "Envoi",
+      "success": "Demande envoyée. Elle sera vérifiée par un administrateur.",
+      "error": {
+        "required": "Ce champ est requis.",
+        "invalid": "Saisissez un lien https valide.",
+        "tooLong": "C'est trop long.",
+        "alreadyClaimed": "Cette organisation a déjà un owner.",
+        "pending": "Vous avez déjà une demande en attente.",
+        "signIn": "Connectez-vous pour continuer.",
+        "unavailable": "La demande n'a pas pu être envoyée. Réessayez plus tard."
+      }
+    }
   },
   "production": {
     "title": "Production",
@@ -2361,17 +2382,18 @@
         "success": "{name} créée.",
         "manage": "Gérer",
         "fieldOwner": "Propriétaire",
-        "ownerDefault": "Vous (par défaut)",
+        "ownerDefault": "Aucun owner (à revendiquer)",
         "ownerSearch": "Rechercher un compte…",
         "ownerNoResults": "Aucun compte trouvé."
       },
       "edit": {
         "backToList": "← Retour aux organisations",
         "delete": "Supprimer l'organisation",
-        "deleteConfirm": "Supprimer définitivement {name} ? Action irréversible.",
+        "deleteConfirm": "Supprimer {name} de GC Stats ? Elle est aussi supprimée d'Osthelia si aucune autre application ne l'utilise. Action irréversible.",
         "deleteSuccess": "Organisation supprimée.",
         "deleteError": {
-          "notFound": "Organisation introuvable."
+          "notFound": "Organisation introuvable.",
+          "ostheliaUnavailable": "Osthelia est injoignable, rien n'a été supprimé. Réessayez plus tard."
         },
         "sectionProfile": "Profil",
         "sectionSocials": "Réseaux sociaux",
@@ -7250,7 +7272,8 @@
         "reservedRoleName": "Ce nom est réservé.",
         "roleNameTaken": "Un rôle porte déjà ce nom dans cette organisation.",
         "notFound": "Rôle introuvable.",
-        "roleInUse": "Ce rôle est encore attribué à au moins un compte, retirez-le d'abord."
+        "roleInUse": "Ce rôle est encore attribué à au moins un compte, retirez-le d'abord.",
+        "tooManyRoles": "Cette organisation a trop de rôles."
       },
       "permissionsTitle": "Permissions",
       "memberRoleLinksEmpty": "Aucun rôle d'effectif lié.",
@@ -8352,6 +8375,12 @@
         },
         "tooLong": "Le texte est trop long pour insérer cette variable."
       }
+    },
+    "ostheliaOrganization": {
+      "title": "Organisation Osthelia.",
+      "description": "Son nom, ses logos, ses réseaux, ses membres et ses rôles sont communs à Playora et aux autres applications qui l'utilisent. Les permissions, le reste du profil et vos publications restent sur GC Stats.",
+      "deletedTitle": "Supprimée d'Osthelia.",
+      "deletedDescription": "Sa page publique reste sur GC Stats, mais elle ne peut plus être revendiquée ni gérée par des membres."
     }
   },
   "globalSearch": {

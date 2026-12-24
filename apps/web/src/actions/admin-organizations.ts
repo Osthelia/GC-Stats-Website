@@ -47,8 +47,7 @@ import {
   findOpenMemberConflicts,
 } from "@/lib/organization-membership-service";
 import type { GameSlug } from "@gc-stats/db/game";
-import { ostheliaServer } from "@/lib/osthelia";
-import { sendSharedFields } from "@/lib/osthelia-organizations";
+import { createSharedOrganization, mergeSocials, removeSharedOrganization, sendSharedFields } from "@/lib/osthelia-organizations";
 
 // Re-checked here, not just relied on from the /admin layout guard — server
 // actions are reachable directly (as their own POST endpoint) regardless of
@@ -75,13 +74,13 @@ async function uniqueSlugFrom(name: string): Promise<string> {
   }
 }
 
-/** `ownerUserId` null makes the creator the owner. */
+/** `ownerUserId` null creates an organization without an owner, to be claimed. */
 export type CreateOrganizationInput = { name: string; games: string[]; ownerUserId: string | null };
 export type CreateOrganizationField = "name" | "games" | "owner";
 export type CreateOrganizationFieldErrors = Partial<Record<CreateOrganizationField, string>>;
 export type CreateOrganizationResult = { ok: true; id: number } | { ok: false; fieldErrors: CreateOrganizationFieldErrors };
 
-/** Quick-create from the admin organizations list — mirrors createTeam's shape (name required, everything else editable afterwards). Created in Osthelia ID first, with the chosen user (the creator by default) as owner. */
+/** Quick-create from the admin organizations list — mirrors createTeam's shape (name required, everything else editable afterwards). Created in Osthelia ID first, with the chosen user as owner, if any. */
 export async function createOrganization(input: CreateOrganizationInput): Promise<CreateOrganizationResult> {
   const { userId: actorUserId } = await requireActorAccess();
 
@@ -94,33 +93,31 @@ export async function createOrganization(input: CreateOrganizationInput): Promis
   if (gamesError) fieldErrors.games = gamesError;
   else if (!(await canOnOrganization(actorUserId, PERMISSIONS.organizationsEdit, games))) fieldErrors.games = "forbidden";
 
-  const ownerUserId = input.ownerUserId ?? actorUserId;
-  const [owner] = await db.select({ id: users.id }).from(users).where(eq(users.id, ownerUserId)).limit(1);
-  if (!owner) fieldErrors.owner = "userNotFound";
+  const { ownerUserId } = input;
+  if (ownerUserId) {
+    const [owner] = await db.select({ id: users.id }).from(users).where(eq(users.id, ownerUserId)).limit(1);
+    if (!owner) fieldErrors.owner = "userNotFound";
+  }
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
   const slug = await uniqueSlugFrom(name);
 
-  // Osthelia ID numbers the organization and makes the chosen user its owner; GC-Stats keeps the same ID.
+  // Created in Osthelia ID first, with the chosen user as owner. Without one it waits to be claimed.
   let shared: Organization;
   try {
-    shared = await ostheliaServer.organizations.create({ name, slug, owner_user_id: ownerUserId });
+    shared = await createSharedOrganization({ name, slug }, ownerUserId);
   } catch (error) {
     if (error instanceof OstheliaError && error.code === ErrorCode.USER_NOT_FOUND) return { ok: false, fieldErrors: { owner: "userNotFound" } };
     throw error;
   }
-  const id = Number(shared.id);
-
   const created = await db.transaction(async (tx) => {
     const [row] = await tx
       .insert(organizations)
-      .values({ id, name: shared.name, slug: shared.slug, games, tags: [], socials: {}, maxPermissions: [] })
-      // Osthelia ID's organization.created webhook can arrive first and add the organization dormant.
-      .onConflictDoUpdate({ target: organizations.id, set: { games } })
+      .values({ name: shared.name, slug, games, tags: [], socials: {}, maxPermissions: [], ostheliaId: shared.id })
       .returning({ id: organizations.id });
     if (!row) throw new Error("Insert returned no row");
-    await tx.insert(organizationAccess).values({ organizationId: id, userId: ownerUserId, isOwner: true }).onConflictDoNothing();
+    if (ownerUserId) await tx.insert(organizationAccess).values({ organizationId: row.id, userId: ownerUserId, isOwner: true });
     await logActivity(
       { subject: "organization", subjectId: row.id, event: "created", description: `Created organization #${row.id} (${name})`, actorUserId },
       tx,
@@ -160,8 +157,8 @@ export async function updateOrganizationProfile(organizationId: number, input: A
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
-  const sharedError = await sendSharedFields(organizationId, existing, { name, slug, bio: bio || null, socials });
-  if (sharedError) return { ok: false, fieldErrors: { slug: sharedError } };
+  const allSocials = mergeSocials(existing.socials, socials);
+  await sendSharedFields(organizationId, existing, { name, socials: allSocials });
 
   const values = {
     name,
@@ -170,7 +167,7 @@ export async function updateOrganizationProfile(organizationId: number, input: A
     secondaryCountryCode: secondaryCountryCode || null,
     bio: bio || null,
     liquipediaLink: liquipediaLink || null,
-    socials,
+    socials: allSocials,
     tags,
     games,
   };
@@ -231,7 +228,7 @@ export async function updateOrganizationMaxPermissions(organizationId: number, m
   return { ok: true };
 }
 
-export type DeleteOrganizationResult = { ok: true } | { ok: false; error: "notFound" };
+export type DeleteOrganizationResult = { ok: true } | { ok: false; error: "notFound" | "ostheliaUnavailable" };
 
 /** Hard-deletes an organization. `organization_memberships` cascades and `production_credits.organization_id` is set null (schema) — no FK violation is expected here, unlike deleteTeam. */
 export async function deleteOrganization(organizationId: number): Promise<DeleteOrganizationResult> {
@@ -243,6 +240,14 @@ export async function deleteOrganization(organizationId: number): Promise<Delete
     .where(eq(organizations.id, organizationId))
     .limit(1);
   if (!existing) return { ok: false, error: "notFound" };
+
+  // First there: a failure keeps the organization, rather than leaving it to come back.
+  try {
+    await removeSharedOrganization(organizationId);
+  } catch (error) {
+    console.error("[organizations] #%d not removed from Osthelia ID", organizationId, error);
+    return { ok: false, error: "ostheliaUnavailable" };
+  }
 
   await db.transaction(async (tx) => {
     await tx.delete(organizations).where(eq(organizations.id, organizationId));

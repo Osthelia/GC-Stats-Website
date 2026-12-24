@@ -20,6 +20,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { CardIcon, StatCard } from "@osthelia/dashboard-ui/components/card";
 import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { OrgLogoTile } from "@/components/dashboard/org-logo";
+import { OstheliaOrganizationNotice } from "@/components/dashboard/osthelia-organization-notice";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; organizationId: string }> }): Promise<Metadata> {
   const { organizationId } = await params;
@@ -60,6 +61,8 @@ export default async function DashboardOrganizationPage({ params }: { params: Pr
         title={organization.name}
         subtitle={t("title")}
       />
+
+      <OstheliaOrganizationNotice locale={locale} />
 
       {membership.isGlobalAdminOverride && (
         <div className="flex items-center gap-2.5 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-400">

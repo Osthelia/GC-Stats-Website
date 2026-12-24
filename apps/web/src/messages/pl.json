@@ -30,7 +30,6 @@
       "title": "Utwórz konto",
       "subtitle": "Za darmo, zajmuje mniej niż minutę."
     },
-    "v1Notice": "Konta z V1 nie zostały przeniesione do V2. Utwórz nowe konto.",
     "discord": "Kontynuuj przez Discord",
     "twitch": "Kontynuuj przez Twitch",
     "twitter": "Kontynuuj przez X",
@@ -1735,7 +1734,29 @@
     "unknownDate": "Nieznana",
     "streamTypeOfficial": "Oficjalny",
     "streamTypeWatchparty": "Watchparty",
-    "organizedTournaments": "Zorganizowane turnieje"
+    "organizedTournaments": "Zorganizowane turnieje",
+    "ostheliaNotice": "Organizacja Osthelia, synchronizowana między aplikacjami",
+    "claim": {
+      "button": "Przejmij tę organizację",
+      "signIn": "Zaloguj się, aby przejąć tę organizację",
+      "title": "Przejmij tę organizację",
+      "description": "Ta organizacja nie ma jeszcze właściciela. Administrator Osthelia sprawdzi zgłoszenie, zanim przyzna dostęp.",
+      "proof": "Link z dowodem",
+      "proofHelp": "Link pokazujący, że reprezentujesz organizację, np. wiadomość na jej serwerze Discord lub koncie X.",
+      "message": "Wiadomość",
+      "submit": "Wyślij zgłoszenie",
+      "submitting": "Wysyłanie",
+      "success": "Zgłoszenie wysłane. Sprawdzi je administrator.",
+      "error": {
+        "required": "To pole jest wymagane.",
+        "invalid": "Podaj prawidłowy link https.",
+        "tooLong": "To jest zbyt długie.",
+        "alreadyClaimed": "Ta organizacja ma już właściciela.",
+        "pending": "Masz już oczekujące zgłoszenie.",
+        "signIn": "Zaloguj się, aby kontynuować.",
+        "unavailable": "Nie udało się wysłać zgłoszenia. Spróbuj później."
+      }
+    }
   },
   "production": {
     "title": "Produkcja",
@@ -2360,17 +2381,18 @@
         "success": "Utworzono {name}.",
         "manage": "Zarządzaj",
         "fieldOwner": "Właściciel",
-        "ownerDefault": "Ty (domyślnie)",
+        "ownerDefault": "Brak właściciela (do przejęcia)",
         "ownerSearch": "Szukaj konta…",
         "ownerNoResults": "Nie znaleziono konta."
       },
       "edit": {
         "backToList": "← Wróć do organizacji",
         "delete": "Usuń organizację",
-        "deleteConfirm": "Trwale usunąć {name}? Tej operacji nie można cofnąć.",
+        "deleteConfirm": "Usunąć {name} z GC Stats? Zostanie też usunięta z Osthelia, jeśli nie korzysta z niej inna aplikacja. Tej operacji nie można cofnąć.",
         "deleteSuccess": "Organizacja usunięta.",
         "deleteError": {
-          "notFound": "Nie znaleziono organizacji."
+          "notFound": "Nie znaleziono organizacji.",
+          "ostheliaUnavailable": "Nie można połączyć się z Osthelia, nic nie zostało usunięte. Spróbuj później."
         },
         "sectionProfile": "Profil",
         "sectionSocials": "Linki do social mediów",
@@ -7249,7 +7271,8 @@
         "reservedRoleName": "Ta nazwa jest zarezerwowana.",
         "roleNameTaken": "W tej organizacji istnieje już rola o tej nazwie.",
         "notFound": "Nie znaleziono roli.",
-        "roleInUse": "Ta rola jest nadal przypisana co najmniej jednemu kontu, najpierw ją tam usuń."
+        "roleInUse": "Ta rola jest nadal przypisana co najmniej jednemu kontu, najpierw ją tam usuń.",
+        "tooManyRoles": "Ta organizacja ma zbyt wiele ról."
       },
       "permissionsTitle": "Uprawnienia",
       "memberRoleLinksEmpty": "Brak powiązanej roli w składzie.",
@@ -8351,6 +8374,12 @@
         },
         "tooLong": "Tekst jest zbyt długi, aby wstawić tę zmienną."
       }
+    },
+    "ostheliaOrganization": {
+      "title": "Organizacja Osthelia.",
+      "description": "Nazwa, logo, media społecznościowe, członkowie i role są wspólne z Playora i innymi aplikacjami, które z niej korzystają. Uprawnienia, reszta profilu i publikacje pozostają w GC Stats.",
+      "deletedTitle": "Usunięta z Osthelia.",
+      "deletedDescription": "Jej publiczna strona pozostaje w GC Stats, ale nie można już o nią wystąpić ani zarządzać nią jako członek."
     }
   },
   "globalSearch": {

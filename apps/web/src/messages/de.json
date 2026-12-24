@@ -30,7 +30,6 @@
       "title": "Konto erstellen",
       "subtitle": "Kostenlos, dauert weniger als eine Minute."
     },
-    "v1Notice": "V1 Konten wurden nicht in V2 übernommen. Bitte erstellen Sie ein neues Konto.",
     "discord": "Mit Discord fortfahren",
     "twitch": "Mit Twitch fortfahren",
     "twitter": "Mit X fortfahren",
@@ -1735,7 +1734,29 @@
     "unknownDate": "Unbekannt",
     "streamTypeOfficial": "Offiziell",
     "streamTypeWatchparty": "Watchparty",
-    "organizedTournaments": "Veranstaltete Turniere"
+    "organizedTournaments": "Veranstaltete Turniere",
+    "ostheliaNotice": "Osthelia Organisation, zwischen Apps synchronisiert",
+    "claim": {
+      "button": "Diese Organisation beanspruchen",
+      "signIn": "Melde dich an, um diese Organisation zu beanspruchen",
+      "title": "Diese Organisation beanspruchen",
+      "description": "Diese Organisation hat noch keinen Owner. Ein Osthelia Administrator prüft deine Anfrage, bevor du Zugriff erhältst.",
+      "proof": "Nachweislink",
+      "proofHelp": "Ein Link, der zeigt, dass du für die Organisation sprichst, etwa ein Beitrag auf ihrem Discord Server oder X Konto.",
+      "message": "Nachricht",
+      "submit": "Anfrage senden",
+      "submitting": "Wird gesendet",
+      "success": "Anfrage gesendet. Ein Administrator wird sie prüfen.",
+      "error": {
+        "required": "Dieses Feld ist erforderlich.",
+        "invalid": "Gib einen gültigen https Link ein.",
+        "tooLong": "Das ist zu lang.",
+        "alreadyClaimed": "Diese Organisation hat bereits einen Owner.",
+        "pending": "Du hast bereits eine offene Anfrage.",
+        "signIn": "Melde dich an, um fortzufahren.",
+        "unavailable": "Die Anfrage konnte nicht gesendet werden. Versuche es später erneut."
+      }
+    }
   },
   "production": {
     "title": "Produktion",
@@ -2360,17 +2381,18 @@
         "success": "{name} erstellt.",
         "manage": "Verwalten",
         "fieldOwner": "Inhaber",
-        "ownerDefault": "Du (Standard)",
+        "ownerDefault": "Kein Owner (zu beanspruchen)",
         "ownerSearch": "Konto suchen…",
         "ownerNoResults": "Kein Konto gefunden."
       },
       "edit": {
         "backToList": "← Zurück zu den Organisationen",
         "delete": "Organisation löschen",
-        "deleteConfirm": "{name} endgültig löschen? Dies kann nicht rückgängig gemacht werden.",
+        "deleteConfirm": "{name} von GC Stats löschen? Sie wird auch bei Osthelia gelöscht, wenn keine andere App sie nutzt. Dies kann nicht rückgängig gemacht werden.",
         "deleteSuccess": "Organisation gelöscht.",
         "deleteError": {
-          "notFound": "Organisation nicht gefunden."
+          "notFound": "Organisation nicht gefunden.",
+          "ostheliaUnavailable": "Osthelia ist nicht erreichbar, nichts wurde gelöscht. Versuche es später erneut."
         },
         "sectionProfile": "Profil",
         "sectionSocials": "Social Media Links",
@@ -7249,7 +7271,8 @@
         "reservedRoleName": "Dieser Name ist reserviert.",
         "roleNameTaken": "Eine Rolle dieser Organisation trägt bereits diesen Namen.",
         "notFound": "Rolle nicht gefunden.",
-        "roleInUse": "Diese Rolle ist noch mindestens einem Konto zugewiesen, entfernen Sie sie dort zuerst."
+        "roleInUse": "Diese Rolle ist noch mindestens einem Konto zugewiesen, entfernen Sie sie dort zuerst.",
+        "tooManyRoles": "Diese Organisation hat zu viele Rollen."
       },
       "permissionsTitle": "Berechtigungen",
       "memberRoleLinksEmpty": "Keine Roster Rolle verknüpft.",
@@ -8351,6 +8374,12 @@
         },
         "tooLong": "Der Text ist zu lang, um diese Variable einzufügen."
       }
+    },
+    "ostheliaOrganization": {
+      "title": "Osthelia Organisation.",
+      "description": "Name, Logos, soziale Netzwerke, Mitglieder und Rollen werden mit Playora und den anderen Apps geteilt, die sie nutzen. Berechtigungen, das restliche Profil und deine Veröffentlichungen bleiben auf GC Stats.",
+      "deletedTitle": "Auf Osthelia gelöscht.",
+      "deletedDescription": "Die öffentliche Seite bleibt auf GC Stats, kann aber nicht mehr beansprucht oder von Mitgliedern verwaltet werden."
     }
   },
   "globalSearch": {
