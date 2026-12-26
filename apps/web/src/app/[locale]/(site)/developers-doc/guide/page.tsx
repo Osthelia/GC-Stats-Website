@@ -108,7 +108,10 @@ function Code({ children, label }: { children: string; label?: string }) {
   return (
     <div className="space-y-1.5">
       {label && <p className="text-xs font-semibold text-neutral-500">{label}</p>}
-      <pre dir="ltr" className="overflow-x-auto rounded-lg border border-neutral-800 bg-black/30 px-3 py-2.5 font-mono text-[12.5px] leading-relaxed text-neutral-200">
+      <pre
+        dir="ltr"
+        className="overflow-x-auto rounded-lg border border-neutral-800 bg-black/30 px-3 py-2.5 font-mono text-[12.5px] leading-relaxed text-neutral-200"
+      >
         <code>{children}</code>
       </pre>
     </div>
@@ -236,7 +239,9 @@ export default async function ApiGuidePage() {
           <div id="partnerKeys" className="scroll-mt-24">
             <SectionCard stacked icon={icons.shield} title={t("partnerKeys.title")}>
               <SectionText>{t("partnerKeys.intro")}</SectionText>
-              <SectionList items={[t("partnerKeys.manage"), t("partnerKeys.permission"), t("partnerKeys.secret"), t("partnerKeys.stats"), t("partnerKeys.remove")]} />
+              <SectionList
+                items={[t("partnerKeys.manage"), t("partnerKeys.permission"), t("partnerKeys.secret"), t("partnerKeys.stats"), t("partnerKeys.remove")]}
+              />
               <Link href="/dashboard/api-keys" className={linkClass}>
                 {t("partnerKeys.link")}
               </Link>
@@ -291,7 +296,12 @@ export default async function ApiGuidePage() {
 
               <Heading id="webhooks-url">{t("webhooks.urlTitle")}</Heading>
               <SectionList
-                items={[t("webhooks.urlHttps"), t("webhooks.urlPublic"), t("webhooks.urlFormat", { max: WEBHOOK_LIMITS.urlMaxLength }), t("webhooks.urlRedirect")]}
+                items={[
+                  t("webhooks.urlHttps"),
+                  t("webhooks.urlPublic"),
+                  t("webhooks.urlFormat", { max: WEBHOOK_LIMITS.urlMaxLength }),
+                  t("webhooks.urlRedirect"),
+                ]}
               />
 
               <Heading id="webhooks-kind">{t("webhooks.kindTitle")}</Heading>

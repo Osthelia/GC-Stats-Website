@@ -48,7 +48,12 @@ export default async function DashboardOrganizationPermissionsPage({ params }: {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader variant="plain" title={t("title")} subtitle={organization.name} actions={<OrgRolesExplainer examples={examples} isTeamLinked={membership.isTeamLinked} />} />
+      <PageHeader
+        variant="plain"
+        title={t("title")}
+        subtitle={organization.name}
+        actions={<OrgRolesExplainer examples={examples} isTeamLinked={membership.isTeamLinked} />}
+      />
       <OrgRoleManager organizationId={id} maxPermissions={organization.maxPermissions} initialRoles={roles} initialLinks={memberRoleLinks} />
     </div>
   );

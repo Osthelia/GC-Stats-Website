@@ -26,7 +26,15 @@ export function OrgRolesExplainer({ examples, isTeamLinked }: { examples: RoleEx
   if (!current) return null;
 
   const roles = current.isOwner ? tEdit("role.owner") : current.roleNames.join(", ");
-  const verdict = current.isOwner ? "owner" : current.roleNames.length > 1 ? "union" : current.roleNames.length === 1 ? "single" : isTeamLinked ? "noneLinked" : "none";
+  const verdict = current.isOwner
+    ? "owner"
+    : current.roleNames.length > 1
+      ? "union"
+      : current.roleNames.length === 1
+        ? "single"
+        : isTeamLinked
+          ? "noneLinked"
+          : "none";
 
   return (
     <Explainer intro={t("intro")}>
