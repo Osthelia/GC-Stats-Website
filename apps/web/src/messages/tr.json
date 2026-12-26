@@ -770,20 +770,6 @@
         "communication": "İletişim",
         "design": "Grafik tasarım",
         "esport": "Espor"
-      },
-      "roles": {
-        "president": "Başkan",
-        "coPresident": "Eş başkan",
-        "leadTech": "Teknik lider",
-        "leadCommunication": "İletişim lideri",
-        "leadGraphicDesign": "Grafik tasarım lideri",
-        "leadValorant": "Valorant espor lideri",
-        "leadLol": "LoL espor lideri",
-        "developer": "Geliştirici",
-        "communityManager": "Topluluk yöneticisi",
-        "graphicDesign": "Grafik tasarımcı",
-        "valorantEditor": "Valorant editörü",
-        "lolEditor": "LoL editörü"
       }
     },
     "projects": {

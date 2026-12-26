@@ -770,20 +770,6 @@
         "communication": "التواصل",
         "design": "التصميم الغرافيكي",
         "esport": "الرياضات الإلكترونية"
-      },
-      "roles": {
-        "president": "الرئاسة",
-        "coPresident": "الرئاسة المشتركة",
-        "leadTech": "قيادة التقنية",
-        "leadCommunication": "قيادة التواصل",
-        "leadGraphicDesign": "قيادة التصميم الغرافيكي",
-        "leadValorant": "قيادة رياضات Valorant الإلكترونية",
-        "leadLol": "قيادة رياضات LoL الإلكترونية",
-        "developer": "التطوير",
-        "communityManager": "إدارة المجتمع",
-        "graphicDesign": "التصميم الغرافيكي",
-        "valorantEditor": "تحرير Valorant",
-        "lolEditor": "تحرير LoL"
       }
     },
     "projects": {

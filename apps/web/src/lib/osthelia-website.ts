@@ -23,6 +23,8 @@ export type OstheliaTeamMember = {
   bio: string | null;
   category: string;
   roles: string[];
+  /** Role names in the requested language, following the pronouns of the member. */
+  roleLabels: string[];
   socials: { platform: string; label: string; href: string | null; handle: string }[];
 };
 
@@ -62,8 +64,8 @@ async function readList<T>(path: string): Promise<T[] | null> {
 }
 
 /** Members in display order, grouped by category. */
-export async function getOstheliaTeam(): Promise<OstheliaTeamMember[] | null> {
-  const members = await readList<OstheliaTeamMember>("/api/team");
+export async function getOstheliaTeam(locale = "en"): Promise<OstheliaTeamMember[] | null> {
+  const members = await readList<OstheliaTeamMember>(`/api/team?locale=${encodeURIComponent(locale)}`);
   return members && members.map((member) => ({ ...member, picture: member.picture && absoluteUrl(member.picture) }));
 }
 

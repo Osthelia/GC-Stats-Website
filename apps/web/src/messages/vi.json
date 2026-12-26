@@ -770,20 +770,6 @@
         "communication": "Truyền thông",
         "design": "Thiết kế đồ họa",
         "esport": "Esports"
-      },
-      "roles": {
-        "president": "Chủ tịch",
-        "coPresident": "Đồng chủ tịch",
-        "leadTech": "Trưởng nhóm kỹ thuật",
-        "leadCommunication": "Trưởng nhóm truyền thông",
-        "leadGraphicDesign": "Trưởng nhóm thiết kế",
-        "leadValorant": "Trưởng nhóm esports Valorant",
-        "leadLol": "Trưởng nhóm esports LoL",
-        "developer": "Lập trình viên",
-        "communityManager": "Quản lý cộng đồng",
-        "graphicDesign": "Thiết kế đồ họa",
-        "valorantEditor": "Biên tập viên Valorant",
-        "lolEditor": "Biên tập viên LoL"
       }
     },
     "projects": {

@@ -770,20 +770,6 @@
         "communication": "宣传传播",
         "design": "平面设计",
         "esport": "电竞"
-      },
-      "roles": {
-        "president": "会长",
-        "coPresident": "联席会长",
-        "leadTech": "技术负责人",
-        "leadCommunication": "传播负责人",
-        "leadGraphicDesign": "设计负责人",
-        "leadValorant": "Valorant 电竞负责人",
-        "leadLol": "英雄联盟电竞负责人",
-        "developer": "开发者",
-        "communityManager": "社区经理",
-        "graphicDesign": "平面设计师",
-        "valorantEditor": "Valorant 编辑",
-        "lolEditor": "英雄联盟编辑"
       }
     },
     "projects": {

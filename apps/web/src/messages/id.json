@@ -770,20 +770,6 @@
         "communication": "Komunikasi",
         "design": "Desain grafis",
         "esport": "Esport"
-      },
-      "roles": {
-        "president": "Presiden",
-        "coPresident": "Wakil presiden bersama",
-        "leadTech": "Pimpinan teknologi",
-        "leadCommunication": "Pimpinan komunikasi",
-        "leadGraphicDesign": "Pimpinan desain grafis",
-        "leadValorant": "Pimpinan esport Valorant",
-        "leadLol": "Pimpinan esport LoL",
-        "developer": "Pengembang",
-        "communityManager": "Manajer komunitas",
-        "graphicDesign": "Desainer grafis",
-        "valorantEditor": "Editor Valorant",
-        "lolEditor": "Editor LoL"
       }
     },
     "projects": {

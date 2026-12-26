@@ -770,20 +770,6 @@
         "communication": "Comunicação",
         "design": "Design gráfico",
         "esport": "Esports"
-      },
-      "roles": {
-        "president": "Presidência",
-        "coPresident": "Copresidência",
-        "leadTech": "Liderança técnica",
-        "leadCommunication": "Liderança de comunicação",
-        "leadGraphicDesign": "Liderança de design gráfico",
-        "leadValorant": "Liderança de esports Valorant",
-        "leadLol": "Liderança de esports LoL",
-        "developer": "Desenvolvimento",
-        "communityManager": "Community manager",
-        "graphicDesign": "Design gráfico",
-        "valorantEditor": "Redação de Valorant",
-        "lolEditor": "Redação de LoL"
       }
     },
     "projects": {

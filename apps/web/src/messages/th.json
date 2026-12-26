@@ -770,20 +770,6 @@
         "communication": "การสื่อสาร",
         "design": "กราฟิกดีไซน์",
         "esport": "อีสปอร์ต"
-      },
-      "roles": {
-        "president": "ประธาน",
-        "coPresident": "ประธานร่วม",
-        "leadTech": "หัวหน้าฝ่ายเทคโนโลยี",
-        "leadCommunication": "หัวหน้าฝ่ายสื่อสาร",
-        "leadGraphicDesign": "หัวหน้าฝ่ายกราฟิก",
-        "leadValorant": "หัวหน้าอีสปอร์ต Valorant",
-        "leadLol": "หัวหน้าอีสปอร์ต LoL",
-        "developer": "นักพัฒนา",
-        "communityManager": "ผู้ดูแลชุมชน",
-        "graphicDesign": "นักออกแบบกราฟิก",
-        "valorantEditor": "บรรณาธิการ Valorant",
-        "lolEditor": "บรรณาธิการ LoL"
       }
     },
     "projects": {

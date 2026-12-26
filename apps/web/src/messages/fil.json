@@ -770,20 +770,6 @@
         "communication": "Komunikasyon",
         "design": "Disenyong grapiko",
         "esport": "Esports"
-      },
-      "roles": {
-        "president": "Pangulo",
-        "coPresident": "Katuwang na Pangulo",
-        "leadTech": "Pinuno ng Tech",
-        "leadCommunication": "Pinuno ng Komunikasyon",
-        "leadGraphicDesign": "Pinuno ng Disenyong Grapiko",
-        "leadValorant": "Pinuno ng Valorant Esports",
-        "leadLol": "Pinuno ng LoL Esports",
-        "developer": "Developer",
-        "communityManager": "Community manager",
-        "graphicDesign": "Graphic designer",
-        "valorantEditor": "Editor ng Valorant",
-        "lolEditor": "Editor ng LoL"
       }
     },
     "projects": {

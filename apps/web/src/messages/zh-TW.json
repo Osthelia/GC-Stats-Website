@@ -770,20 +770,6 @@
         "communication": "公關傳播",
         "design": "平面設計",
         "esport": "電競"
-      },
-      "roles": {
-        "president": "會長",
-        "coPresident": "共同會長",
-        "leadTech": "技術負責人",
-        "leadCommunication": "傳播負責人",
-        "leadGraphicDesign": "設計負責人",
-        "leadValorant": "Valorant 電競負責人",
-        "leadLol": "英雄聯盟電競負責人",
-        "developer": "開發者",
-        "communityManager": "社群經理",
-        "graphicDesign": "平面設計師",
-        "valorantEditor": "Valorant 編輯",
-        "lolEditor": "英雄聯盟編輯"
       }
     },
     "projects": {

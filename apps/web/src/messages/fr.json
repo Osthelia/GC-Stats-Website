@@ -770,20 +770,6 @@
         "communication": "Communication",
         "design": "Graphisme",
         "esport": "Esport"
-      },
-      "roles": {
-        "president": "Président·e",
-        "coPresident": "Coprésident·e",
-        "leadTech": "Responsable tech",
-        "leadCommunication": "Responsable communication",
-        "leadGraphicDesign": "Responsable graphisme",
-        "leadValorant": "Responsable esport Valorant",
-        "leadLol": "Responsable esport LoL",
-        "developer": "Développeur·se",
-        "communityManager": "Community manager",
-        "graphicDesign": "Graphiste",
-        "valorantEditor": "Éditeur·ice Valorant",
-        "lolEditor": "Éditeur·ice LoL"
       }
     },
     "projects": {

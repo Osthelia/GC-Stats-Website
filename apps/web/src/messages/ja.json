@@ -770,20 +770,6 @@
         "communication": "広報",
         "design": "グラフィックデザイン",
         "esport": "eスポーツ"
-      },
-      "roles": {
-        "president": "代表",
-        "coPresident": "共同代表",
-        "leadTech": "技術リード",
-        "leadCommunication": "広報リード",
-        "leadGraphicDesign": "グラフィックデザインリード",
-        "leadValorant": "Valorant eスポーツリード",
-        "leadLol": "LoL eスポーツリード",
-        "developer": "開発担当",
-        "communityManager": "コミュニティマネージャー",
-        "graphicDesign": "グラフィックデザイン担当",
-        "valorantEditor": "Valorant 編集担当",
-        "lolEditor": "LoL 編集担当"
       }
     },
     "projects": {
