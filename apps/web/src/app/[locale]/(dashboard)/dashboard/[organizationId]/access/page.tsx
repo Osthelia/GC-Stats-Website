@@ -13,7 +13,7 @@ import { ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 import { requireDashboardOrgAccess, hasOrgPermission } from "@/lib/dashboard-rbac";
 import { getAdminOrganization } from "@/lib/admin-organizations";
 import { listOrganizationAccess } from "@/lib/organization-access-data";
-import { listOrganizationRoles } from "@/lib/organization-roles-data";
+import { getExplainerData } from "@/lib/access-explainer-data";
 import { parseEntityId } from "@/lib/entity-id";
 import type { AppLocale } from "@/i18n/routing";
 import { OrgAccessPanel } from "@/components/dashboard/org-access-panel";
@@ -30,8 +30,9 @@ export default async function DashboardOrganizationAccessPage({ params }: { para
   if (id === null) notFound();
 
   const { membership } = await requireDashboardOrgAccess(locale as AppLocale, id);
-  const [organization, grants, roles] = await Promise.all([getAdminOrganization(id), listOrganizationAccess(id), listOrganizationRoles(id)]);
+  const [organization, grants] = await Promise.all([getAdminOrganization(id), listOrganizationAccess(id)]);
   if (!organization) notFound();
+  const explainer = await getExplainerData(id, organization.games);
 
   const t = await getTranslations({ locale, namespace: "dashboard.access" });
   // Email is never surfaced on the dashboard, only in /admin, so it's stripped before reaching the client payload.
@@ -43,7 +44,9 @@ export default async function DashboardOrganizationAccessPage({ params }: { para
         organizationId={id}
         title={t("title")}
         grants={safeGrants}
-        roles={roles}
+        roles={explainer.roles}
+        explainer={explainer}
+        isOwner={membership.isOwner}
         canManage={hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.membersManage)}
         canGrantOwner={membership.isOwner}
       />

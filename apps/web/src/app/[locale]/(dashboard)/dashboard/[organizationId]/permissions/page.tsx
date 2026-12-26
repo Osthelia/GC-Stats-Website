@@ -15,6 +15,8 @@ import { listOrganizationRolesWithPermissions, listOrganizationMemberRoleLinks }
 import { parseEntityId } from "@/lib/entity-id";
 import type { AppLocale } from "@/i18n/routing";
 import { redirect } from "@/i18n/navigation";
+import { OrgRolesExplainer } from "@/components/dashboard/org-roles-explainer";
+import { listRoleExamples } from "@/lib/role-examples";
 import { OrgRoleManager } from "@/components/dashboard/org-role-manager";
 import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 
@@ -37,15 +39,16 @@ export default async function DashboardOrganizationPermissionsPage({ params }: {
   const organization = await getAdminOrganization(id);
   if (!organization) notFound();
 
-  const [t, roles, memberRoleLinks] = await Promise.all([
+  const [t, roles, memberRoleLinks, examples] = await Promise.all([
     getTranslations({ locale, namespace: "dashboard.permissions" }),
     listOrganizationRolesWithPermissions(id),
     listOrganizationMemberRoleLinks(id),
+    listRoleExamples(id, organization.maxPermissions, membership.isTeamLinked),
   ]);
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader variant="plain" title={t("title")} subtitle={organization.name} />
+      <PageHeader variant="plain" title={t("title")} subtitle={organization.name} actions={<OrgRolesExplainer examples={examples} isTeamLinked={membership.isTeamLinked} />} />
       <OrgRoleManager organizationId={id} maxPermissions={organization.maxPermissions} initialRoles={roles} initialLinks={memberRoleLinks} />
     </div>
   );

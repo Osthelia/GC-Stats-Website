@@ -6727,6 +6727,138 @@
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "Przewodnik po stronie",
+      "offer": "Chcesz krótko poznać edytor artykułów?",
+      "content": {
+        "title": "Treść",
+        "description": "Formatuj za pomocą paska narzędzi: nagłówki, rozmiar tekstu, listy, cytaty, linki i kod. Obrazy można wstawiać po utworzeniu artykułu."
+      },
+      "cover": {
+        "title": "Obrazy i okładka",
+        "description": "Prześlij tutaj swoje obrazy i wybierz okładkę."
+      },
+      "relations": {
+        "title": "Powiązane elementy",
+        "description": "Powiąż drużyny, graczy i turnieje: artykuł pojawi się także na ich stronach."
+      },
+      "status": {
+        "title": "Status i recenzja",
+        "description": "Szkic jest przesyłany do recenzji. Recenzent go zatwierdza lub prosi o poprawki, a potem artykuł jest publikowany od razu lub później."
+      },
+      "conversation": {
+        "title": "Rozmowa",
+        "description": "Prywatna wymiana między autorami a recenzentami, z historią przesłań i próśb o poprawki."
+      },
+      "create": {
+        "title": "Utwórz szkic",
+        "description": "Po utworzeniu możesz dodać obrazy, powiązać drużyny lub graczy i przesłać artykuł do recenzji."
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "Twój Dashboard",
+        "description": "Tu znajdziesz wszystko, czym Twoja organizacja zarządza w GC Stats. Ten przewodnik zajmuje mniej niż minutę."
+      },
+      "organization": {
+        "title": "Organizacja",
+        "description": "Tutaj przełączasz się między swoimi organizacjami i przestrzeniami osobistymi."
+      },
+      "game": {
+        "title": "Gra",
+        "description": "Niektóre strony, na przykład członkowie i aktualności, są osobne dla każdej gry."
+      },
+      "people": {
+        "title": "Twój zespół",
+        "description": "Członkowie są wymieniani publicznie. Dostęp pozwala kontu się zalogować. Dodanie jednego nie daje drugiego."
+      },
+      "content": {
+        "title": "Treści",
+        "description": "Artykuły i informacje o produkcji."
+      },
+      "broadcast": {
+        "title": "Transmisje",
+        "description": "Twoje kanały streamingowe i VOD z Twoich meczów."
+      },
+      "help": {
+        "title": "Potrzebujesz pomocy?",
+        "description": "Ten przycisk odtwarza przewodnik ponownie. Niektóre strony mają też przycisk Jak to działa z Twoimi własnymi danymi."
+      }
+    },
+    "rolesExplainer": {
+      "intro": "Uprawnienia nigdy nie są przyznawane bezpośrednio kontu. Konto ma role, a role mają uprawnienia.",
+      "exampleWith": "Przykład:",
+      "accountStep": "1. Konto",
+      "accountHint": "Osoba z dostępem do Dashboard.",
+      "holds": "Ma",
+      "rolesStep": "2. Role dostępu",
+      "rolesHint": "Konto może mieć kilka ról.",
+      "noRole": "Brak roli",
+      "gives": "Co daje",
+      "permissionsStep": "3. Co może robić to konto",
+      "permissionCount": "{count, plural, =0 {Brak uprawnień} one {# uprawnienie} few {# uprawnienia} many {# uprawnień} other {# uprawnienia}}",
+      "ceiling": "Nigdy więcej niż to, co GC Stats odblokował dla Twojej organizacji.",
+      "ceilingLinked": "Role nigdy nie wykraczają poza to, co odblokował GC Stats. Organizacje powiązane z drużyną zawsze mają uprawnienia do transmisji, członków i osób, a nigdy do aktualności.",
+      "verdict": {
+        "owner": "{name} ma status właściciela: wszystkie uprawnienia odblokowane dla organizacji, niezależnie od ról.",
+        "union": "{name} ma kilka ról: ich uprawnienia się sumują.",
+        "single": "{name} może robić tylko to, na co pozwala ta rola.",
+        "none": "{name} może otworzyć Dashboard, ale nie ma żadnej roli, więc nie ma uprawnień.",
+        "noneLinked": "{name} nie ma żadnej roli, ale i tak ma uprawnienia każdej organizacji powiązanej z drużyną."
+      }
+    },
+    "streamsExplainer": {
+      "intro": "Samo dodanie kanału nie wystarczy: pojawia się na stronie meczu dopiero po powiązaniu z tym meczem.",
+      "exampleWith": "Przykład:",
+      "channelStep": "1. Kanał",
+      "channelHint": "Nazwa, platforma, adres i język.",
+      "noChannel": "Brak kanałów",
+      "link": "Powiąż z meczami",
+      "matchStep": "2. Strony meczów",
+      "matchHint": "Kanał jest wyświetlany na stronie każdego powiązanego meczu.",
+      "linkCount": "{count, plural, =0 {Brak powiązanych meczów} one {# powiązany mecz} few {# powiązane mecze} many {# powiązanych meczów} other {# powiązanego meczu}}",
+      "verdict": {
+        "noChannel": "Najpierw dodaj kanał, a potem powiąż go ze swoimi meczami.",
+        "linked": "{name} pojawia się przy powiązanych meczach.",
+        "unlinked": "{name} nie pojawia się jeszcze nigdzie: powiąż kanał z meczem."
+      },
+      "vodTitle": "Po meczu",
+      "vod": "Powtórki dodaje się na stronie VOD, dla całego meczu lub pojedynczej mapy."
+    },
+    "explainer": {
+      "titleColumn": "Stanowisko",
+      "accessRoleColumn": "Rola dostępu",
+      "intro": "Członek jest wymieniany publicznie. Dostęp pozwala kontu zalogować się do Dashboard. Jedno nie daje drugiego.",
+      "exampleWith": "Przykład:",
+      "empty": "Dodaj członka lub przyznaj dostęp, aby zobaczyć, jak to działa na Twoich własnych osobach.",
+      "memberStep": "1. Członek (publiczne wymienienie)",
+      "memberTitle": "{name}, stanowisko: {title}",
+      "notMember": "{name} nie jest członkiem",
+      "visible": "Widoczne na publicznej stronie organizacji.",
+      "hidden": "Niewidoczne na publicznej stronie organizacji.",
+      "linked": "Powiązane konto: {account}",
+      "notLinked": "Brak powiązanego konta",
+      "linkAccount": "Powiąż konto",
+      "openMembers": "Otwórz Członków",
+      "accessStep": "2. Dostęp (logowanie do Dashboard)",
+      "accessTitle": "Rola dostępu: {role}",
+      "noAccess": "Brak dostępu",
+      "canLogIn": "Może otworzyć Dashboard organizacji.",
+      "cannotLogIn": "Nie może otworzyć Dashboard organizacji.",
+      "grantAccess": "Przyznaj dostęp",
+      "verdict": {
+        "noAccount": "{name} widnieje na publicznej stronie, ale nie może się zalogować: nie ma powiązanego konta.",
+        "noAccess": "Konto osoby {name} jest powiązane, ale nie ma jeszcze dostępu. Samo powiązanie konta nie wystarczy.",
+        "both": "{name} widnieje na publicznej stronie i może się zalogować. Stanowisko i rola dostępu są od siebie niezależne.",
+        "accessOnly": "{name} może się zalogować, ale nie widnieje na publicznej stronie, ponieważ nie jest członkiem."
+      },
+      "ruleTitle": "Skrót: reguła automatyczna",
+      "ruleText": "Stanowisko może nadawać rolę dostępu. Dzieje się tak, gdy dodawany jest członek z tym stanowiskiem lub zostaje mu powiązane konto. Nigdy nie zastępuje już posiadanej roli.",
+      "noRule": "Żadna reguła nie jest aktywna (domyślnie).",
+      "rule": "Stanowisko {title} nadaje rolę dostępu {role}.",
+      "manageRules": "Zarządzaj regułami",
+      "ownersOnly": "Tylko właściciele mogą zmieniać te reguły."
+    },
     "nav": {
       "brand": "Dashboard",
       "overview": "Przegląd",
@@ -10324,6 +10456,139 @@
         "item": "{result} {score} vs {opponent}",
         "empty": "Brak jeszcze wyników dla {team}."
       }
+    }
+  },
+  "apiGuide": {
+    "title": "Przewodnik po API",
+    "subtitle": "Klucze, limity zapytań, błędy i webhooki. Trasy i formaty odpowiedzi znajdziesz w dokumentacji API.",
+    "back": "Dokumentacja dla deweloperów",
+    "reference": "Dokumentacja API",
+    "card": {
+      "title": "Przewodnik po API",
+      "body": "Jak się uwierzytelnić, jakie są limity i błędy oraz jak odbierać i weryfikować webhooki.",
+      "badge": "Przeczytaj przewodnik"
+    },
+    "basics": {
+      "title": "Podstawy",
+      "intro": "API służy tylko do odczytu i zwraca JSON. Każda trasa należy do gry i wersji:",
+      "versions": "Nowsze wersje trasy dodają dane, nie zmieniając starszych.",
+      "legacy": "Starsze adresy URL bez gry (/api/v1, /api/v2, /api/v3) nadal działają i wskazują na Valorant.",
+      "cache": "Odpowiedzi mogą być przechowywane w pamięci podręcznej do 60 sekund, nie ma potrzeby częściej wywoływać tego samego adresu URL."
+    },
+    "auth": {
+      "title": "Uwierzytelnianie",
+      "intro": "Każde zapytanie musi zawierać Twój klucz w nagłówku x-api-key.",
+      "kinds": "Istnieją dwa rodzaje kluczy, klucze partnerskie i klucze publiczne. Oba używają tego samego nagłówka i mają dostęp do tych samych tras.",
+      "unauthorized": "Brakujący, nieznany lub nieaktywny klucz daje odpowiedź 401.",
+      "forbidden": "Zawieszony klucz, wyłączone klucze publiczne lub cofnięty dostęp partnerski dają odpowiedź 403."
+    },
+    "limits": {
+      "title": "Limity zapytań",
+      "intro": "Limity liczone są na minutę. Dotyczą konta, a nie pojedynczego źródła zapytań.",
+      "partner": "Klucze partnerskie współdzielą pulę swojego konta lub organizacji. Klucz może też mieć własny, niższy limit. Niektóre konta nie mają limitu.",
+      "public": "Wszystkie Twoje klucze publiczne współdzielą {rate} zapytań na minutę. Tworzenie kolejnych kluczy nie zwiększa tej liczby, a wartość ta może się w każdej chwili zmienić.",
+      "cost": "Pobranie drużyny, gracza lub organizacji liczy się jako {cost} zapytań (trasy drużyn, graczy i organizacji według id lub nazwy, Valorant V2 i League of Legends).",
+      "retry": "Po przekroczeniu limitu API odpowiada 429. Retry-After podaje liczbę sekund do odczekania, a scope wskazuje, który limit został osiągnięty (konto lub klucz)."
+    },
+    "errors": {
+      "title": "Błędy",
+      "intro": "Każdy błąd używa odpowiedniego statusu HTTP i treści JSON z komunikatem o błędzie.",
+      "code": "Status",
+      "meaning": "Znaczenie",
+      "status400": "Nieprawidłowy parametr (na przykład nieliczbowe id, data w formacie innym niż YYYY-MM-DD lub nieznana wartość).",
+      "status401": "Brak nagłówka x-api-key albo klucz nieznany lub nieaktywny.",
+      "status403": "Klucz zawieszony, klucze publiczne wyłączone lub cofnięty dostęp partnerski.",
+      "status404": "Nie znaleziono zasobu lub dane nie są dostępne dla tej gry.",
+      "status429": "Przekroczono limit zapytań.",
+      "status500": "Błąd wewnętrzny."
+    },
+    "partnerKeys": {
+      "title": "Klucze partnerskie",
+      "intro": "Dostęp partnerski przyznaje zespół GC Stats kontu lub organizacji. Daje własny limit zapytań i webhooki.",
+      "manage": "Po uzyskaniu dostępu samodzielnie tworzysz, zmieniasz nazwy, regenerujesz i usuwasz swoje klucze w Dashboard.",
+      "permission": "W przypadku organizacji potrzebujesz uprawnienia do zarządzania kluczami API.",
+      "secret": "Klucz jest wyświetlany tylko raz, przy tworzeniu lub regeneracji. Skopiuj go od razu. Regeneracja natychmiast wyłącza stary klucz.",
+      "stats": "Każdy klucz ma stronę statystyk: liczba zapytań, opóźnienia, błędy i wywoływane trasy.",
+      "remove": "Usunięcie klucza usuwa też jego webhooki.",
+      "link": "Otwórz moje klucze API"
+    },
+    "publicKeys": {
+      "title": "Klucze publiczne",
+      "intro": "Każde konto GC Stats może utworzyć bezpłatny klucz publiczny w ustawieniach, bez czekania na zespół.",
+      "fields": "Podajesz produkt lub firmę, która będzie korzystać z danych (od {nameMin} do {nameMax} znaków), oraz opis zastosowania (od {usageMin} do {usageMax} znaków).",
+      "max": "Aktywne klucze na konto: maksymalnie {max}. Zawieszony klucz nadal zajmuje miejsce.",
+      "secret": "Klucz publiczny jest wyświetlany tylko raz i nie można go zregenerować. Unieważnij go i utwórz nowy.",
+      "noWebhooks": "Klucze publiczne nie mają webhooków.",
+      "status": "Status",
+      "effect": "Co to oznacza",
+      "active": "Aktywny",
+      "activeEffect": "Klucz działa. Możesz go w każdej chwili unieważnić.",
+      "revoked": "Unieważniony",
+      "revokedEffect": "Klucz już nie działa, a jego miejsce jest wolne.",
+      "suspended": "Zawieszony",
+      "suspendedEffect": "Zawieszony przez zespół: daje odpowiedź 403 i nie możesz go unieważnić. Skontaktuj się z nami na Discordzie, aby go przywrócić.",
+      "blocked": "Jeśli zespół zablokuje dostęp do API Twojego konta, wszystkie Twoje klucze publiczne zostaną unieważnione i nie będzie można tworzyć nowych.",
+      "link": "Utwórz klucz publiczny"
+    },
+    "webhooks": {
+      "title": "Webhooki",
+      "intro": "Zamiast ciągle odpytywać API, klucz partnerski może rejestrować endpointy HTTPS: GC Stats wysyła do nich POST, gdy dane się zmieniają.",
+      "manageTitle": "Zarządzanie endpointami",
+      "managePersonal": "Klucze osobiste: w Dashboard otwórz Klucze API, a następnie Webhooki.",
+      "manageOrganization": "Klucze organizacji: otwórz Webhooki w panelu bocznym organizacji. Potrzebujesz uprawnienia do zarządzania kluczami API.",
+      "endpointLimit": "Konto lub organizacja może mieć maksymalnie {max} endpointów, łącznie dla wszystkich kluczy.",
+      "actions": "Każdy endpoint możesz edytować, włączyć lub wyłączyć, wysłać do niego test, wyświetlić lub odnowić jego sekret oraz go usunąć. Ostatnie dostawy można wysłać ponownie.",
+      "keyRemoved": "Usunięcie lub dezaktywacja klucza usuwa jego endpointy.",
+      "urlTitle": "Adres URL endpointu",
+      "urlHttps": "Adres URL musi używać HTTPS.",
+      "urlPublic": "Musi wskazywać adres publiczny. Adresy lokalne i prywatne są odrzucane i sprawdzane ponownie przy każdej dostawie.",
+      "urlFormat": "Bez nazwy użytkownika i hasła, maksymalnie {max} znaków.",
+      "urlRedirect": "Przekierowania nie są obsługiwane.",
+      "kindTitle": "Typy endpointów",
+      "kindStandard": "Standard: podpisany POST JSON z wybranymi przez Ciebie zdarzeniami.",
+      "kindDiscord": "Discord: przyjmuje adres URL webhooka Discorda, odbiera tylko roster.updated i publikuje link do tweeta na Twoim kanale, bez podpisu.",
+      "eventsTitle": "Zdarzenia",
+      "event": "Zdarzenie",
+      "sentWhen": "Wysyłane, gdy",
+      "events": {
+        "match_created": "Zostaje utworzony mecz.",
+        "match_updated": "Mecz się zmienia, w tym wynik lub status jednej z jego map.",
+        "tournament_created": "Zostaje utworzony turniej.",
+        "tournament_updated": "Turniej się zmienia.",
+        "team_updated": "Drużyna się zmienia.",
+        "player_updated": "Gracz się zmienia.",
+        "roster_updated": "Zmiana w składzie zostaje zatwierdzona przez nasz zespół."
+      },
+      "delivery": "Zmiany są wysyłane mniej więcej co minutę. Payload zawiera obiekt w stanie z chwili dodania dostawy do kolejki, a nie różnice. Ukryte lub usunięte obiekty nigdy nie są wysyłane.",
+      "order": "Dostawy mogą docierać w innej kolejności: polegaj na occurred_at i na samych danych.",
+      "valorantOnly": "Webhooki obejmują tylko dane z Valorant.",
+      "filtersTitle": "Filtry",
+      "filtersIntro": "Pusty filtr przepuszcza wszystko. Wszystkie ustawione filtry muszą pasować.",
+      "filterRegions": "Regiony turniejów (maksymalnie {max}): tylko zdarzenia meczów i turniejów.",
+      "filterOfficial": "Oficjalne, nieoficjalne lub oba: tylko zdarzenia meczów i turniejów.",
+      "filterTeams": "Drużyny (maksymalnie {max}): wszystkie zdarzenia, w tym gracze obecnie należący do tych drużyn.",
+      "filterNoTournament": "Mecz bez turnieju jest pomijany, gdy tylko ustawisz filtr regionu lub oficjalności.",
+      "requestTitle": "Zapytanie",
+      "header": "Nagłówek",
+      "value": "Wartość",
+      "headerEvent": "Nazwa zdarzenia.",
+      "headerDelivery": "Id dostawy. Pozostaje taki sam przy ponownych próbach: użyj go, aby ignorować duplikaty.",
+      "headerTimestamp": "Czas Unix próby, w sekundach.",
+      "headerSignature": "sha256= i podpis w zapisie szesnastkowym.",
+      "payloadExample": "Przykład payloadu",
+      "payloadData": "W zdarzeniach meczów, turniejów, drużyn i graczy data ma te same pola co odpowiedni zbiór danych OpenData. region i official występują tylko w zdarzeniach meczów i turniejów.",
+      "rosterExample": "Zmiana w składzie",
+      "pingExample": "Test wysłany z Dashboard",
+      "signatureTitle": "Weryfikacja podpisów",
+      "signatureIntro": "Każdy endpoint standard ma własny sekret (zaczyna się od whsec_), używany do podpisywania każdej dostawy:",
+      "verifyRaw": "Oblicz podpis z surowej treści, dokładnie w otrzymanej postaci.",
+      "verifyCompare": "Porównaj go metodą o stałym czasie wykonania.",
+      "verifyAge": "Odrzucaj stare znaczniki czasu (na przykład starsze niż 5 minut), aby blokować ataki powtórzeniowe.",
+      "retryTitle": "Odpowiedzi i ponowne próby",
+      "respond": "Odpowiedz statusem 2xx w ciągu 10 sekund, a cięższe przetwarzanie wykonaj później.",
+      "retries": "Nieudana dostawa jest ponawiana po 1 minucie, 5 minutach, 30 minutach, 2 godzinach, a potem 6 godzinach. Po tych 6 próbach zostaje oznaczona jako nieudana. Nieudany test nie jest ponawiany.",
+      "disable": "Po 20 nieudanych próbach z rzędu endpoint zostaje wyłączony. Napraw go, a potem włącz ponownie. Odpowiedź 429 się nie liczy.",
+      "history": "Zakończone dostawy są przechowywane przez 30 dni."
     }
   }
 }

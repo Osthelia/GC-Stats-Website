@@ -6724,6 +6724,138 @@
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "Page guide",
+      "offer": "Take a quick tour of the article editor?",
+      "content": {
+        "title": "Content",
+        "description": "Format with the toolbar: headings, text size, lists, quotes, links and code. Images can be inserted once the article is created."
+      },
+      "cover": {
+        "title": "Images and cover",
+        "description": "Upload your images here and choose the cover."
+      },
+      "relations": {
+        "title": "Related",
+        "description": "Link teams, players and tournaments: the article also appears on their pages."
+      },
+      "status": {
+        "title": "Status and review",
+        "description": "A draft is submitted for review. A reviewer approves it or asks for changes, then it is published, now or at a later date."
+      },
+      "conversation": {
+        "title": "Conversation",
+        "description": "Private exchange between writers and reviewers, with the history of submissions and requested changes."
+      },
+      "create": {
+        "title": "Create the draft",
+        "description": "Once created, you can add images, link teams or players and submit the article for review."
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "Your dashboard",
+        "description": "Everything your organization manages on GC Stats is here. This tour takes less than a minute."
+      },
+      "organization": {
+        "title": "Organization",
+        "description": "Switch between your organizations and your personal spaces here."
+      },
+      "game": {
+        "title": "Game",
+        "description": "Some pages, such as members and news, are separate for each game."
+      },
+      "people": {
+        "title": "Your team",
+        "description": "Members are credited publicly. Access lets an account log in. Adding one does not give the other."
+      },
+      "content": {
+        "title": "Content",
+        "description": "News articles and production credits."
+      },
+      "broadcast": {
+        "title": "Broadcast",
+        "description": "Your stream channels and the VODs of your matches."
+      },
+      "help": {
+        "title": "Need help?",
+        "description": "This button replays the tour. Some pages also have a How it works button with your own data."
+      }
+    },
+    "rolesExplainer": {
+      "intro": "Permissions are never given to an account directly. An account holds roles, and roles hold permissions.",
+      "exampleWith": "Example with",
+      "accountStep": "1. Account",
+      "accountHint": "Someone with an access to the dashboard.",
+      "holds": "Holds",
+      "rolesStep": "2. Access roles",
+      "rolesHint": "An account can hold several roles.",
+      "noRole": "No role",
+      "gives": "Which gives",
+      "permissionsStep": "3. What this account can do",
+      "permissionCount": "{count, plural, =0 {No permission} one {# permission} other {# permissions}}",
+      "ceiling": "Never more than what GC Stats unlocked for your organization.",
+      "ceilingLinked": "Roles never go beyond what GC Stats unlocked. Organizations linked to a team always get the stream, member and people permissions, and never the news ones.",
+      "verdict": {
+        "owner": "{name} is an owner: every permission unlocked for the organization, whatever the roles.",
+        "union": "{name} holds several roles: their permissions add up.",
+        "single": "{name} can do what this role allows, nothing more.",
+        "none": "{name} can open the dashboard but has no role, so no permission.",
+        "noneLinked": "{name} has no role, but still gets the permissions of every organization linked to a team."
+      }
+    },
+    "streamsExplainer": {
+      "intro": "Adding a channel is not enough: it appears on a match page only once linked to that match.",
+      "exampleWith": "Example with",
+      "channelStep": "1. Channel",
+      "channelHint": "Its name, platform, address and language.",
+      "noChannel": "No channel yet",
+      "link": "Link to matches",
+      "matchStep": "2. Match pages",
+      "matchHint": "The channel is shown on the page of each linked match.",
+      "linkCount": "{count, plural, =0 {No linked match} one {# linked match} other {# linked matches}}",
+      "verdict": {
+        "noChannel": "Add a channel first, then link it to your matches.",
+        "linked": "{name} is shown on its linked matches.",
+        "unlinked": "{name} is not shown anywhere yet: link it to a match."
+      },
+      "vodTitle": "After the match",
+      "vod": "Replays are added on the VODs page, for a whole match or a single map."
+    },
+    "explainer": {
+      "titleColumn": "Title",
+      "accessRoleColumn": "Access role",
+      "intro": "A member is credited publicly. An access lets an account log in to the dashboard. One does not give the other.",
+      "exampleWith": "Example with",
+      "empty": "Add a member or grant an access to see how it works with your own people.",
+      "memberStep": "1. Member (public credit)",
+      "memberTitle": "{name}, title: {title}",
+      "notMember": "{name} is not a member",
+      "visible": "Shown on the public page of the organization.",
+      "hidden": "Not shown on the public page of the organization.",
+      "linked": "Linked account: {account}",
+      "notLinked": "No linked account",
+      "linkAccount": "Link an account",
+      "openMembers": "Open Members",
+      "accessStep": "2. Access (dashboard login)",
+      "accessTitle": "Access role: {role}",
+      "noAccess": "No access",
+      "canLogIn": "Can open the dashboard of the organization.",
+      "cannotLogIn": "Cannot open the dashboard of the organization.",
+      "grantAccess": "Grant access",
+      "verdict": {
+        "noAccount": "{name} is credited on the public page but cannot log in: no account is linked.",
+        "noAccess": "The account of {name} is linked but has no access yet. Linking an account is not enough.",
+        "both": "{name} is shown on the public page and can log in. The title and the access role are independent.",
+        "accessOnly": "{name} can log in but is not shown on the public page: they are not a member."
+      },
+      "ruleTitle": "Shortcut: automatic rule",
+      "ruleText": "A title can give an access role. It applies when a member with this title is added or gets an account linked. It never replaces a role already held.",
+      "noRule": "No rule is active (the default).",
+      "rule": "Title {title} gives the access role {role}.",
+      "manageRules": "Manage rules",
+      "ownersOnly": "Only owners can change these rules."
+    },
     "nav": {
       "brand": "Dashboard",
       "overview": "Overview",
@@ -10321,6 +10453,139 @@
         "item": "{result} {score} vs {opponent}",
         "empty": "No result for {team} yet."
       }
+    }
+  },
+  "apiGuide": {
+    "title": "API guide",
+    "subtitle": "Keys, rate limits, errors and webhooks. Routes and response shapes are in the API reference.",
+    "back": "Developer docs",
+    "reference": "API reference",
+    "card": {
+      "title": "API guide",
+      "body": "How to authenticate, what the rate limits and errors are, and how to receive and verify webhooks.",
+      "badge": "Read the guide"
+    },
+    "basics": {
+      "title": "Basics",
+      "intro": "The API is read only and returns JSON. Each route belongs to a game and a version:",
+      "versions": "Newer versions of a route add data without changing the older ones.",
+      "legacy": "Older URLs without a game (/api/v1, /api/v2, /api/v3) still work and point to Valorant.",
+      "cache": "Responses may be cached for up to 60 seconds, there is no need to call the same URL more often."
+    },
+    "auth": {
+      "title": "Authentication",
+      "intro": "Every request must carry your key in the x-api-key header.",
+      "kinds": "There are two kinds of keys, partner keys and public keys. Both use the same header and reach the same routes.",
+      "unauthorized": "A missing, unknown or inactive key answers 401.",
+      "forbidden": "A suspended key, disabled public keys or a removed partner access answer 403."
+    },
+    "limits": {
+      "title": "Rate limits",
+      "intro": "Limits are counted per minute. They apply to an account, not to a single request source.",
+      "partner": "Partner keys share the budget of their account or organization. A key can also have its own lower limit. Some accounts have no limit.",
+      "public": "All your public keys share {rate} requests per minute. Creating more keys does not raise it, and this value can change at any time.",
+      "cost": "Looking up a team, a player or an organization counts as {cost} requests (teams, players and organization routes by id or by name, Valorant V2 and League of Legends).",
+      "retry": "Over a limit, the API answers 429. Retry-After gives the seconds to wait, and scope tells which limit was hit (account or key)."
+    },
+    "errors": {
+      "title": "Errors",
+      "intro": "Every error uses the matching HTTP status and a JSON body with an error message.",
+      "code": "Status",
+      "meaning": "Meaning",
+      "status400": "Invalid parameter (for example a non numeric id, a date outside the YYYY-MM-DD format or an unknown value).",
+      "status401": "Missing x-api-key header, or unknown or inactive key.",
+      "status403": "Suspended key, public keys disabled, or partner access removed.",
+      "status404": "Resource not found, or data not available for this game.",
+      "status429": "Rate limit exceeded.",
+      "status500": "Internal error."
+    },
+    "partnerKeys": {
+      "title": "Partner keys",
+      "intro": "Partner access is granted by the GC Stats team to an account or an organization. It gives its own rate limit and webhooks.",
+      "manage": "Once you have access, you create, rename, regenerate and delete your keys yourself from the Dashboard.",
+      "permission": "For an organization, you need the permission to manage API keys.",
+      "secret": "A key is shown only once, when it is created or regenerated. Copy it right away. Regenerating stops the old key immediately.",
+      "stats": "Each key has a statistics page: request volume, latency, errors and routes called.",
+      "remove": "Deleting a key also deletes its webhooks.",
+      "link": "Open my API keys"
+    },
+    "publicKeys": {
+      "title": "Public keys",
+      "intro": "Any GC Stats account can create a free public key from its settings, without waiting for the team.",
+      "fields": "You give the product or company that will use the data ({nameMin} to {nameMax} characters) and a description of the usage ({usageMin} to {usageMax} characters).",
+      "max": "Active keys per account: {max} at most. A suspended key still takes a slot.",
+      "secret": "A public key is shown only once and cannot be regenerated. Revoke it and create a new one instead.",
+      "noWebhooks": "Public keys have no webhooks.",
+      "status": "Status",
+      "effect": "What it means",
+      "active": "Active",
+      "activeEffect": "The key works. You can revoke it at any time.",
+      "revoked": "Revoked",
+      "revokedEffect": "The key no longer works and its slot is free.",
+      "suspended": "Suspended",
+      "suspendedEffect": "Suspended by the team: it answers 403 and you cannot revoke it. Contact us on Discord to have it reinstated.",
+      "blocked": "If the team blocks the API access of your account, all your public keys are revoked and you cannot create new ones.",
+      "link": "Create a public key"
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "intro": "Instead of polling the API, a partner key can register HTTPS endpoints: GC Stats then sends a POST to them when data changes.",
+      "manageTitle": "Managing endpoints",
+      "managePersonal": "Personal keys: in the Dashboard, open API keys then Webhooks.",
+      "manageOrganization": "Organization keys: open Webhooks in the sidebar of the organization. You need the permission to manage API keys.",
+      "endpointLimit": "An account or organization can have up to {max} endpoints, all keys together.",
+      "actions": "For each endpoint you can edit it, enable or disable it, send a test, show or renew its secret, and delete it. Recent deliveries can be sent again.",
+      "keyRemoved": "Deleting or deactivating a key deletes its endpoints.",
+      "urlTitle": "Endpoint URL",
+      "urlHttps": "The URL must use HTTPS.",
+      "urlPublic": "It must point to a public address. Local and private addresses are refused, and checked again at each delivery.",
+      "urlFormat": "No username or password, and {max} characters at most.",
+      "urlRedirect": "Redirects are not followed.",
+      "kindTitle": "Endpoint types",
+      "kindStandard": "Standard: a signed JSON POST with the events you choose.",
+      "kindDiscord": "Discord: takes a Discord webhook URL, only receives roster.updated and posts the tweet link in your channel, without signature.",
+      "eventsTitle": "Events",
+      "event": "Event",
+      "sentWhen": "Sent when",
+      "events": {
+        "match_created": "A match is created.",
+        "match_updated": "A match changes, including the score or status of one of its maps.",
+        "tournament_created": "A tournament is created.",
+        "tournament_updated": "A tournament changes.",
+        "team_updated": "A team changes.",
+        "player_updated": "A player changes.",
+        "roster_updated": "A roster change is validated by our team."
+      },
+      "delivery": "Changes are sent about every minute. The payload holds the entity as it is when the delivery is queued, not a diff. Hidden or deleted entities are never sent.",
+      "order": "Deliveries may arrive out of order: rely on occurred_at and on the data itself.",
+      "valorantOnly": "Webhooks cover Valorant data only.",
+      "filtersTitle": "Filters",
+      "filtersIntro": "An empty filter lets everything through. All the filters you set must match.",
+      "filterRegions": "Tournament regions ({max} at most): match and tournament events only.",
+      "filterOfficial": "Official, unofficial or both: match and tournament events only.",
+      "filterTeams": "Teams ({max} at most): every event, including the players currently in these teams.",
+      "filterNoTournament": "A match without a tournament is left out as soon as a region or official filter is set.",
+      "requestTitle": "Request",
+      "header": "Header",
+      "value": "Value",
+      "headerEvent": "The event name.",
+      "headerDelivery": "Delivery id. It stays the same on retries: use it to ignore duplicates.",
+      "headerTimestamp": "Unix time of the attempt, in seconds.",
+      "headerSignature": "sha256= followed by the signature in hexadecimal.",
+      "payloadExample": "Payload example",
+      "payloadData": "For match, tournament, team and player events, data has the same fields as the matching OpenData dataset. region and official are only present on match and tournament events.",
+      "rosterExample": "Roster change",
+      "pingExample": "Test sent from the Dashboard",
+      "signatureTitle": "Verifying signatures",
+      "signatureIntro": "Each standard endpoint has its own secret (it starts with whsec_), used to sign every delivery:",
+      "verifyRaw": "Compute the signature over the raw body, exactly as received.",
+      "verifyCompare": "Compare it with a constant time comparison.",
+      "verifyAge": "Reject old timestamps (more than 5 minutes for example) to block replays.",
+      "retryTitle": "Responses and retries",
+      "respond": "Answer with a 2xx status within 10 seconds, then do the heavy work afterwards.",
+      "retries": "A failed delivery is retried after 1 minute, 5 minutes, 30 minutes, 2 hours then 6 hours. After these 6 attempts it is marked as failed. A failed test is not retried.",
+      "disable": "After 20 failed attempts in a row, the endpoint is switched off. Fix it, then enable it again. A 429 answer does not count.",
+      "history": "Finished deliveries are kept for 30 days."
     }
   }
 }

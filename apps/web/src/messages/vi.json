@@ -6724,6 +6724,138 @@
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "Hướng dẫn trang",
+      "offer": "Xem nhanh một vòng trình soạn bài?",
+      "content": {
+        "title": "Nội dung",
+        "description": "Định dạng bằng thanh công cụ: tiêu đề phụ, cỡ chữ, danh sách, trích dẫn, liên kết và mã. Có thể chèn hình ảnh sau khi bài viết được tạo."
+      },
+      "cover": {
+        "title": "Hình ảnh và ảnh bìa",
+        "description": "Tải ảnh của bạn lên đây và chọn ảnh bìa."
+      },
+      "relations": {
+        "title": "Mục liên quan",
+        "description": "Liên kết đội, tuyển thủ và giải đấu: bài viết cũng xuất hiện trên trang của họ."
+      },
+      "status": {
+        "title": "Trạng thái và xem xét",
+        "description": "Bản nháp được gửi để xem xét. Người xem xét chấp thuận hoặc yêu cầu thay đổi, sau đó bài được xuất bản ngay hoặc vào ngày sau."
+      },
+      "conversation": {
+        "title": "Trao đổi",
+        "description": "Trao đổi riêng tư giữa người viết và người xem xét, kèm lịch sử các lần gửi và thay đổi được yêu cầu."
+      },
+      "create": {
+        "title": "Tạo bản nháp",
+        "description": "Sau khi tạo, bạn có thể thêm hình ảnh, liên kết đội hoặc tuyển thủ và gửi bài để xem xét."
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "Bảng điều khiển của bạn",
+        "description": "Mọi thứ tổ chức của bạn quản lý trên GC Stats đều ở đây. Chuyến tham quan này chưa đến một phút."
+      },
+      "organization": {
+        "title": "Tổ chức",
+        "description": "Chuyển giữa các tổ chức và không gian cá nhân của bạn tại đây."
+      },
+      "game": {
+        "title": "Trò chơi",
+        "description": "Một số trang, như thành viên và tin tức, được tách riêng cho từng trò chơi."
+      },
+      "people": {
+        "title": "Đội ngũ của bạn",
+        "description": "Thành viên được ghi danh công khai. Quyền truy cập cho phép một tài khoản đăng nhập. Thêm cái này không đồng nghĩa với có cái kia."
+      },
+      "content": {
+        "title": "Nội dung",
+        "description": "Bài viết tin tức và ghi danh sản xuất."
+      },
+      "broadcast": {
+        "title": "Phát sóng",
+        "description": "Các kênh stream và VOD của những trận đấu của bạn."
+      },
+      "help": {
+        "title": "Cần trợ giúp?",
+        "description": "Nút này phát lại chuyến tham quan. Một số trang cũng có nút Cách hoạt động với chính dữ liệu của bạn."
+      }
+    },
+    "rolesExplainer": {
+      "intro": "Quyền hạn không bao giờ được cấp trực tiếp cho tài khoản. Tài khoản giữ các vai trò, và vai trò chứa quyền hạn.",
+      "exampleWith": "Ví dụ với",
+      "accountStep": "1. Tài khoản",
+      "accountHint": "Người có quyền truy cập bảng điều khiển.",
+      "holds": "Giữ",
+      "rolesStep": "2. Vai trò truy cập",
+      "rolesHint": "Một tài khoản có thể giữ nhiều vai trò.",
+      "noRole": "Không có vai trò",
+      "gives": "Từ đó có",
+      "permissionsStep": "3. Tài khoản này có thể làm gì",
+      "permissionCount": "{count, plural, =0 {Không có quyền nào} other {# quyền}}",
+      "ceiling": "Không bao giờ vượt quá những gì GC Stats đã mở cho tổ chức của bạn.",
+      "ceilingLinked": "Vai trò không bao giờ vượt quá những gì GC Stats đã mở. Tổ chức liên kết với đội tuyển luôn có quyền về luồng phát, thành viên và nhân sự, và không bao giờ có quyền về tin tức.",
+      "verdict": {
+        "owner": "{name} là chủ sở hữu: có mọi quyền đã mở cho tổ chức, bất kể vai trò.",
+        "union": "{name} giữ nhiều vai trò: các quyền được cộng lại.",
+        "single": "{name} chỉ có thể làm những gì vai trò này cho phép.",
+        "none": "{name} có thể mở bảng điều khiển nhưng không có vai trò, nên không có quyền nào.",
+        "noneLinked": "{name} không có vai trò nào, nhưng vẫn có các quyền của mọi tổ chức liên kết với đội tuyển."
+      }
+    },
+    "streamsExplainer": {
+      "intro": "Chỉ thêm kênh là chưa đủ: kênh chỉ xuất hiện trên trang trận đấu sau khi được liên kết với trận đó.",
+      "exampleWith": "Ví dụ với",
+      "channelStep": "1. Kênh",
+      "channelHint": "Tên, nền tảng, địa chỉ và ngôn ngữ.",
+      "noChannel": "Chưa có kênh nào",
+      "link": "Liên kết với trận đấu",
+      "matchStep": "2. Trang trận đấu",
+      "matchHint": "Kênh được hiển thị trên trang của mỗi trận đã liên kết.",
+      "linkCount": "{count, plural, =0 {Chưa liên kết trận nào} other {# trận đã liên kết}}",
+      "verdict": {
+        "noChannel": "Hãy thêm kênh trước, rồi liên kết kênh với các trận đấu của bạn.",
+        "linked": "{name} được hiển thị trên các trận đã liên kết.",
+        "unlinked": "{name} chưa được hiển thị ở đâu cả: hãy liên kết với một trận đấu."
+      },
+      "vodTitle": "Sau trận đấu",
+      "vod": "Bản phát lại được thêm ở trang VOD, cho cả trận hoặc từng map."
+    },
+    "explainer": {
+      "titleColumn": "Chức danh",
+      "accessRoleColumn": "Vai trò truy cập",
+      "intro": "Thành viên được ghi danh công khai. Quyền truy cập cho phép một tài khoản đăng nhập vào bảng điều khiển. Có cái này không đồng nghĩa với có cái kia.",
+      "exampleWith": "Ví dụ với",
+      "empty": "Thêm một thành viên hoặc cấp quyền truy cập để xem cách hoạt động với chính những người của bạn.",
+      "memberStep": "1. Thành viên (ghi danh công khai)",
+      "memberTitle": "{name}, chức danh: {title}",
+      "notMember": "{name} không phải là thành viên",
+      "visible": "Được hiển thị trên trang công khai của tổ chức.",
+      "hidden": "Không được hiển thị trên trang công khai của tổ chức.",
+      "linked": "Tài khoản đã liên kết: {account}",
+      "notLinked": "Chưa liên kết tài khoản",
+      "linkAccount": "Liên kết tài khoản",
+      "openMembers": "Mở Thành viên",
+      "accessStep": "2. Quyền truy cập (đăng nhập bảng điều khiển)",
+      "accessTitle": "Vai trò truy cập: {role}",
+      "noAccess": "Không có quyền truy cập",
+      "canLogIn": "Có thể mở bảng điều khiển của tổ chức.",
+      "cannotLogIn": "Không thể mở bảng điều khiển của tổ chức.",
+      "grantAccess": "Cấp quyền truy cập",
+      "verdict": {
+        "noAccount": "{name} được ghi danh trên trang công khai nhưng không thể đăng nhập: chưa có tài khoản nào được liên kết.",
+        "noAccess": "Tài khoản của {name} đã được liên kết nhưng chưa có quyền truy cập. Chỉ liên kết tài khoản là chưa đủ.",
+        "both": "{name} được hiển thị trên trang công khai và có thể đăng nhập. Chức danh và vai trò truy cập độc lập với nhau.",
+        "accessOnly": "{name} có thể đăng nhập nhưng không được hiển thị trên trang công khai vì không phải là thành viên."
+      },
+      "ruleTitle": "Lối tắt: quy tắc tự động",
+      "ruleText": "Một chức danh có thể cấp một vai trò truy cập. Quy tắc áp dụng khi thành viên có chức danh này được thêm vào hoặc được liên kết tài khoản. Quy tắc không bao giờ thay thế vai trò đang có.",
+      "noRule": "Chưa có quy tắc nào được bật (mặc định).",
+      "rule": "Chức danh {title} cấp vai trò truy cập {role}.",
+      "manageRules": "Quản lý quy tắc",
+      "ownersOnly": "Chỉ chủ sở hữu mới có thể thay đổi các quy tắc này."
+    },
     "nav": {
       "brand": "Bảng điều khiển",
       "overview": "Tổng quan",
@@ -10321,6 +10453,139 @@
         "item": "{result} {score} vs {opponent}",
         "empty": "Chưa có kết quả nào cho {team}."
       }
+    }
+  },
+  "apiGuide": {
+    "title": "Hướng dẫn API",
+    "subtitle": "Khóa, giới hạn yêu cầu, lỗi và webhook. Các route và định dạng phản hồi nằm trong tài liệu tham khảo API.",
+    "back": "Tài liệu cho nhà phát triển",
+    "reference": "Tài liệu tham khảo API",
+    "card": {
+      "title": "Hướng dẫn API",
+      "body": "Cách xác thực, giới hạn yêu cầu và lỗi, cùng cách nhận và xác minh webhook.",
+      "badge": "Đọc hướng dẫn"
+    },
+    "basics": {
+      "title": "Cơ bản",
+      "intro": "API chỉ đọc và trả về JSON. Mỗi route thuộc về một trò chơi và một phiên bản:",
+      "versions": "Phiên bản mới của một route bổ sung dữ liệu mà không thay đổi các phiên bản cũ.",
+      "legacy": "Các URL cũ không có tên trò chơi (/api/v1, /api/v2, /api/v3) vẫn hoạt động và trỏ đến Valorant.",
+      "cache": "Phản hồi có thể được lưu đệm tối đa 60 giây, không cần gọi cùng một URL thường xuyên hơn."
+    },
+    "auth": {
+      "title": "Xác thực",
+      "intro": "Mọi yêu cầu phải gửi kèm khóa của bạn trong header x-api-key.",
+      "kinds": "Có hai loại khóa là khóa đối tác và khóa công khai. Cả hai dùng cùng một header và truy cập cùng các route.",
+      "unauthorized": "Khóa bị thiếu, không xác định hoặc không hoạt động sẽ nhận phản hồi 401.",
+      "forbidden": "Khóa bị tạm ngưng, khóa công khai bị vô hiệu hóa hoặc quyền đối tác bị thu hồi sẽ nhận phản hồi 403."
+    },
+    "limits": {
+      "title": "Giới hạn yêu cầu",
+      "intro": "Giới hạn được tính theo phút. Chúng áp dụng cho tài khoản, không phải cho một nguồn yêu cầu riêng lẻ.",
+      "partner": "Các khóa đối tác dùng chung hạn mức của tài khoản hoặc tổ chức. Một khóa cũng có thể có giới hạn riêng thấp hơn. Một số tài khoản không có giới hạn.",
+      "public": "Tất cả khóa công khai của bạn dùng chung {rate} yêu cầu mỗi phút. Tạo thêm khóa không làm tăng con số này, và giá trị này có thể thay đổi bất cứ lúc nào.",
+      "cost": "Tra cứu một đội, tuyển thủ hoặc tổ chức được tính là {cost} yêu cầu (các route đội, tuyển thủ và tổ chức theo id hoặc tên, Valorant V2 và League of Legends).",
+      "retry": "Khi vượt giới hạn, API trả về 429. Retry-After cho biết số giây cần chờ, còn scope cho biết giới hạn nào đã bị chạm (tài khoản hoặc khóa)."
+    },
+    "errors": {
+      "title": "Lỗi",
+      "intro": "Mỗi lỗi dùng mã trạng thái HTTP tương ứng và phần thân JSON kèm thông báo lỗi.",
+      "code": "Trạng thái",
+      "meaning": "Ý nghĩa",
+      "status400": "Tham số không hợp lệ (ví dụ id không phải số, ngày không theo định dạng YYYY-MM-DD hoặc giá trị không xác định).",
+      "status401": "Thiếu header x-api-key, hoặc khóa không xác định hay không hoạt động.",
+      "status403": "Khóa bị tạm ngưng, khóa công khai bị vô hiệu hóa hoặc quyền đối tác bị thu hồi.",
+      "status404": "Không tìm thấy tài nguyên, hoặc không có dữ liệu cho trò chơi này.",
+      "status429": "Vượt quá giới hạn yêu cầu.",
+      "status500": "Lỗi nội bộ."
+    },
+    "partnerKeys": {
+      "title": "Khóa đối tác",
+      "intro": "Quyền đối tác do đội ngũ GC Stats cấp cho một tài khoản hoặc tổ chức. Quyền này đi kèm giới hạn riêng và webhook.",
+      "manage": "Khi đã được cấp quyền, bạn tự tạo, đổi tên, tạo lại và xóa khóa của mình từ Dashboard.",
+      "permission": "Đối với tổ chức, bạn cần có quyền quản lý khóa API.",
+      "secret": "Khóa chỉ hiển thị một lần khi được tạo hoặc tạo lại. Hãy sao chép ngay. Việc tạo lại sẽ vô hiệu khóa cũ ngay lập tức.",
+      "stats": "Mỗi khóa có một trang thống kê: lượng yêu cầu, độ trễ, lỗi và các route đã gọi.",
+      "remove": "Xóa khóa cũng sẽ xóa các webhook của khóa đó.",
+      "link": "Mở khóa API của tôi"
+    },
+    "publicKeys": {
+      "title": "Khóa công khai",
+      "intro": "Bất kỳ tài khoản GC Stats nào cũng có thể tạo khóa công khai miễn phí trong phần cài đặt mà không cần chờ đội ngũ.",
+      "fields": "Bạn cung cấp sản phẩm hoặc công ty sẽ sử dụng dữ liệu ({nameMin} đến {nameMax} ký tự) và mô tả cách sử dụng ({usageMin} đến {usageMax} ký tự).",
+      "max": "Số khóa đang hoạt động mỗi tài khoản: tối đa {max}. Khóa bị tạm ngưng vẫn chiếm một chỗ.",
+      "secret": "Khóa công khai chỉ hiển thị một lần và không thể tạo lại. Hãy thu hồi và tạo khóa mới.",
+      "noWebhooks": "Khóa công khai không có webhook.",
+      "status": "Trạng thái",
+      "effect": "Ý nghĩa",
+      "active": "Đang hoạt động",
+      "activeEffect": "Khóa hoạt động. Bạn có thể thu hồi bất cứ lúc nào.",
+      "revoked": "Đã thu hồi",
+      "revokedEffect": "Khóa không còn hoạt động và chỗ của nó được giải phóng.",
+      "suspended": "Đã tạm ngưng",
+      "suspendedEffect": "Bị đội ngũ tạm ngưng: khóa nhận phản hồi 403 và bạn không thể thu hồi. Hãy liên hệ chúng tôi trên Discord để được khôi phục.",
+      "blocked": "Nếu đội ngũ chặn quyền truy cập API của tài khoản bạn, tất cả khóa công khai sẽ bị thu hồi và bạn không thể tạo khóa mới.",
+      "link": "Tạo khóa công khai"
+    },
+    "webhooks": {
+      "title": "Webhook",
+      "intro": "Thay vì liên tục gọi API, khóa đối tác có thể đăng ký các endpoint HTTPS: GC Stats sẽ gửi POST đến đó khi dữ liệu thay đổi.",
+      "manageTitle": "Quản lý endpoint",
+      "managePersonal": "Khóa cá nhân: trong Dashboard, mở Khóa API rồi chọn Webhook.",
+      "manageOrganization": "Khóa tổ chức: mở Webhook ở thanh bên của tổ chức. Bạn cần có quyền quản lý khóa API.",
+      "endpointLimit": "Một tài khoản hoặc tổ chức có thể có tối đa {max} endpoint, tính trên tất cả các khóa.",
+      "actions": "Với mỗi endpoint, bạn có thể chỉnh sửa, bật hoặc tắt, gửi thử, xem hoặc làm mới secret và xóa. Các lần gửi gần đây có thể được gửi lại.",
+      "keyRemoved": "Xóa hoặc vô hiệu hóa khóa sẽ xóa các endpoint của khóa đó.",
+      "urlTitle": "URL của endpoint",
+      "urlHttps": "URL phải dùng HTTPS.",
+      "urlPublic": "URL phải trỏ đến địa chỉ công khai. Địa chỉ nội bộ và riêng tư bị từ chối, và được kiểm tra lại ở mỗi lần gửi.",
+      "urlFormat": "Không chứa tên người dùng hay mật khẩu, và tối đa {max} ký tự.",
+      "urlRedirect": "Không đi theo chuyển hướng.",
+      "kindTitle": "Loại endpoint",
+      "kindStandard": "Standard: một POST JSON có chữ ký với các sự kiện bạn chọn.",
+      "kindDiscord": "Discord: nhận URL webhook của Discord, chỉ nhận roster.updated và đăng liên kết tweet vào kênh của bạn, không có chữ ký.",
+      "eventsTitle": "Sự kiện",
+      "event": "Sự kiện",
+      "sentWhen": "Được gửi khi",
+      "events": {
+        "match_created": "Một trận đấu được tạo.",
+        "match_updated": "Một trận đấu thay đổi, bao gồm tỷ số hoặc trạng thái của một trong các map.",
+        "tournament_created": "Một giải đấu được tạo.",
+        "tournament_updated": "Một giải đấu thay đổi.",
+        "team_updated": "Một đội thay đổi.",
+        "player_updated": "Một tuyển thủ thay đổi.",
+        "roster_updated": "Một thay đổi đội hình được đội ngũ của chúng tôi xác nhận."
+      },
+      "delivery": "Các thay đổi được gửi khoảng mỗi phút. Payload chứa thực thể ở trạng thái khi lần gửi được đưa vào hàng đợi, không phải phần chênh lệch. Thực thể bị ẩn hoặc đã xóa không bao giờ được gửi.",
+      "order": "Các lần gửi có thể đến không theo thứ tự: hãy dựa vào occurred_at và chính dữ liệu.",
+      "valorantOnly": "Webhook chỉ bao gồm dữ liệu Valorant.",
+      "filtersTitle": "Bộ lọc",
+      "filtersIntro": "Bộ lọc trống cho mọi thứ đi qua. Tất cả bộ lọc bạn đặt đều phải khớp.",
+      "filterRegions": "Khu vực giải đấu (tối đa {max}): chỉ sự kiện trận đấu và giải đấu.",
+      "filterOfficial": "Chính thức, không chính thức hoặc cả hai: chỉ sự kiện trận đấu và giải đấu.",
+      "filterTeams": "Đội (tối đa {max}): mọi sự kiện, bao gồm các tuyển thủ hiện đang ở trong những đội này.",
+      "filterNoTournament": "Trận đấu không thuộc giải nào sẽ bị loại ngay khi đặt bộ lọc khu vực hoặc chính thức.",
+      "requestTitle": "Yêu cầu",
+      "header": "Header",
+      "value": "Giá trị",
+      "headerEvent": "Tên sự kiện.",
+      "headerDelivery": "Id lần gửi. Giữ nguyên khi thử lại: dùng nó để bỏ qua bản trùng.",
+      "headerTimestamp": "Thời gian Unix của lần thử, tính bằng giây.",
+      "headerSignature": "sha256= theo sau là chữ ký ở dạng thập lục phân.",
+      "payloadExample": "Ví dụ payload",
+      "payloadData": "Với sự kiện trận đấu, giải đấu, đội và tuyển thủ, data có các trường giống bộ dữ liệu OpenData tương ứng. region và official chỉ có trong sự kiện trận đấu và giải đấu.",
+      "rosterExample": "Thay đổi đội hình",
+      "pingExample": "Bản thử gửi từ Dashboard",
+      "signatureTitle": "Xác minh chữ ký",
+      "signatureIntro": "Mỗi endpoint standard có secret riêng (bắt đầu bằng whsec_), dùng để ký mọi lần gửi:",
+      "verifyRaw": "Tính chữ ký trên phần thân thô, đúng như khi nhận được.",
+      "verifyCompare": "So sánh bằng phép so sánh thời gian không đổi.",
+      "verifyAge": "Từ chối các dấu thời gian cũ (ví dụ hơn 5 phút) để chặn tấn công phát lại.",
+      "retryTitle": "Phản hồi và thử lại",
+      "respond": "Trả về trạng thái 2xx trong vòng 10 giây, sau đó mới xử lý các tác vụ nặng.",
+      "retries": "Lần gửi thất bại được thử lại sau 1 phút, 5 phút, 30 phút, 2 giờ rồi 6 giờ. Sau 6 lần thử này, nó được đánh dấu là thất bại. Bản thử thất bại không được thử lại.",
+      "disable": "Sau 20 lần thử thất bại liên tiếp, endpoint bị tắt. Hãy sửa lỗi rồi bật lại. Phản hồi 429 không được tính.",
+      "history": "Các lần gửi đã hoàn tất được lưu trong 30 ngày."
     }
   }
 }

@@ -6716,6 +6716,138 @@
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "頁面指南",
+      "offer": "要快速瀏覽一下文章編輯器嗎？",
+      "content": {
+        "title": "正文",
+        "description": "使用工具列設定格式：小標題、文字大小、清單、引用、連結與程式碼。文章建立後即可插入圖片。"
+      },
+      "cover": {
+        "title": "圖片與封面",
+        "description": "在此上傳圖片並選擇封面。"
+      },
+      "relations": {
+        "title": "關聯項",
+        "description": "連結隊伍、選手與賽事：文章也會顯示在它們的頁面上。"
+      },
+      "status": {
+        "title": "狀態與稽核",
+        "description": "草稿提交稽核。稽核者批准或要求修改，之後立即或稍後發布。"
+      },
+      "conversation": {
+        "title": "討論",
+        "description": "撰寫者與稽核者之間的私密交流，保留提交與修改要求的歷史紀錄。"
+      },
+      "create": {
+        "title": "建立草稿",
+        "description": "建立後，您可以新增圖片、連結隊伍或選手，並將文章提交稽核。"
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "您的控制台",
+        "description": "機構在 GC Stats 上管理的一切都在這裡。本次導覽不到一分鐘。"
+      },
+      "organization": {
+        "title": "機構",
+        "description": "在這裡切換您的機構與個人空間。"
+      },
+      "game": {
+        "title": "遊戲",
+        "description": "部分頁面（例如成員與資訊）依遊戲分開。"
+      },
+      "people": {
+        "title": "您的團隊",
+        "description": "成員會公開列名。訪問許可權讓帳號可以登入。新增其中一項並不會取得另一項。"
+      },
+      "content": {
+        "title": "內容",
+        "description": "資訊文章與製作列名。"
+      },
+      "broadcast": {
+        "title": "轉播",
+        "description": "您的直播頻道以及比賽的錄影回放。"
+      },
+      "help": {
+        "title": "需要協助嗎？",
+        "description": "此按鈕會重新播放導覽。部分頁面另有「運作方式」按鈕，以您自己的資料說明。"
+      }
+    },
+    "rolesExplainer": {
+      "intro": "許可權絕不直接授予帳號。帳號持有角色，角色包含許可權。",
+      "exampleWith": "範例對象",
+      "accountStep": "1. 帳號",
+      "accountHint": "擁有控制台訪問許可權的人。",
+      "holds": "持有",
+      "rolesStep": "2. 訪問角色",
+      "rolesHint": "一個帳號可以持有多個角色。",
+      "noRole": "無角色",
+      "gives": "因而取得",
+      "permissionsStep": "3. 此帳號可以做什麼",
+      "permissionCount": "{count, plural, =0 {沒有任何許可權} other {# 項許可權}}",
+      "ceiling": "絕不會超出 GC Stats 為您的機構開放的範圍。",
+      "ceilingLinked": "角色永遠不會超出 GC Stats 開放的範圍。與戰隊連結的組織一律擁有直播、成員和人物權限，且永遠沒有新聞權限。",
+      "verdict": {
+        "owner": "{name} 是擁有者：無論角色為何，都擁有為機構開放的全部許可權。",
+        "union": "{name} 持有多個角色：許可權會累加。",
+        "single": "{name} 只能執行此角色允許的操作。",
+        "none": "{name} 可以開啟控制台，但沒有任何角色，因此沒有許可權。",
+        "noneLinked": "{name} 沒有任何角色，但仍擁有所有與戰隊連結的組織都有的權限。"
+      }
+    },
+    "streamsExplainer": {
+      "intro": "僅新增頻道還不夠：只有連結到某場比賽後，它才會顯示在該比賽頁面上。",
+      "exampleWith": "範例對象",
+      "channelStep": "1. 頻道",
+      "channelHint": "名稱、平台、網址與語言。",
+      "noChannel": "尚無頻道",
+      "link": "連結比賽",
+      "matchStep": "2. 比賽頁面",
+      "matchHint": "頻道會顯示在每場已連結比賽的頁面上。",
+      "linkCount": "{count, plural, =0 {沒有連結的比賽} other {# 場已連結比賽}}",
+      "verdict": {
+        "noChannel": "請先新增頻道，再連結到您的比賽。",
+        "linked": "{name} 會顯示在其連結的比賽上。",
+        "unlinked": "{name} 目前沒有顯示在任何地方：請將它連結到一場比賽。"
+      },
+      "vodTitle": "賽後",
+      "vod": "重播在「錄影回放」頁面新增，可對應整場比賽或單張地圖。"
+    },
+    "explainer": {
+      "titleColumn": "職稱",
+      "accessRoleColumn": "訪問角色",
+      "intro": "成員會在公開頁面上列名。訪問許可權讓某個帳號可以登入控制台。擁有其中一項並不會取得另一項。",
+      "exampleWith": "範例對象",
+      "empty": "新增成員或授予訪問許可權，即可用您自己的人員查看運作方式。",
+      "memberStep": "1. 成員（公開列名）",
+      "memberTitle": "{name}，職稱：{title}",
+      "notMember": "{name} 不是成員",
+      "visible": "顯示在機構的公開頁面上。",
+      "hidden": "不顯示在機構的公開頁面上。",
+      "linked": "已連結帳號：{account}",
+      "notLinked": "未連結帳號",
+      "linkAccount": "連結帳號",
+      "openMembers": "開啟成員",
+      "accessStep": "2. 訪問許可權（控制台登入）",
+      "accessTitle": "訪問角色：{role}",
+      "noAccess": "無訪問許可權",
+      "canLogIn": "可以開啟機構的控制台。",
+      "cannotLogIn": "無法開啟機構的控制台。",
+      "grantAccess": "授予訪問許可權",
+      "verdict": {
+        "noAccount": "{name} 已在公開頁面列名，但無法登入：尚未連結帳號。",
+        "noAccess": "{name} 的帳號已連結，但尚無訪問許可權。僅連結帳號是不夠的。",
+        "both": "{name} 顯示在公開頁面上，並且可以登入。職稱與訪問角色彼此獨立。",
+        "accessOnly": "{name} 可以登入，但不會顯示在公開頁面上：此人不是成員。"
+      },
+      "ruleTitle": "捷徑：自動規則",
+      "ruleText": "職稱可以授予訪問角色。當新增擔任此職稱的成員或為其連結帳號時生效。它絕不會取代已擁有的角色。",
+      "noRule": "目前沒有啟用任何規則（預設）。",
+      "rule": "職稱 {title} 授予訪問角色 {role}。",
+      "manageRules": "管理規則",
+      "ownersOnly": "只有擁有者可以變更這些規則。"
+    },
     "nav": {
       "brand": "控制台",
       "overview": "概覽",
@@ -10313,6 +10445,139 @@
         "item": "{result} {score} vs {opponent}",
         "empty": "{team} 尚無結果。"
       }
+    }
+  },
+  "apiGuide": {
+    "title": "API 指南",
+    "subtitle": "金鑰、速率限制、錯誤與 webhook。路由與回應結構請參閱 API 參考文件。",
+    "back": "開發者文件",
+    "reference": "API 參考文件",
+    "card": {
+      "title": "API 指南",
+      "body": "如何進行身分驗證、有哪些速率限制與錯誤，以及如何接收並驗證 webhook。",
+      "badge": "閱讀指南"
+    },
+    "basics": {
+      "title": "基礎知識",
+      "intro": "API 為唯讀介面，回傳 JSON。每個路由都屬於某個遊戲與某個版本：",
+      "versions": "路由的新版本會新增資料，而不會變更舊版本。",
+      "legacy": "不含遊戲名稱的舊 URL（/api/v1、/api/v2、/api/v3）仍可使用，並指向 Valorant。",
+      "cache": "回應最長可能快取 60 秒，無需更頻繁地呼叫同一個 URL。"
+    },
+    "auth": {
+      "title": "身分驗證",
+      "intro": "每個請求都必須在 x-api-key 標頭中帶上您的金鑰。",
+      "kinds": "金鑰分為合作夥伴金鑰與公開金鑰兩種。兩者使用相同的標頭，可存取相同的路由。",
+      "unauthorized": "金鑰缺少、未知或未啟用時回傳 401。",
+      "forbidden": "金鑰已停用、公開金鑰功能已關閉或合作夥伴存取權限已移除時回傳 403。"
+    },
+    "limits": {
+      "title": "速率限制",
+      "intro": "限制以每分鐘計算。限制針對帳戶，而非單一請求來源。",
+      "partner": "合作夥伴金鑰共用其帳戶或組織的配額。單一金鑰也可以設定更低的獨立限制。部分帳戶沒有限制。",
+      "public": "您的所有公開金鑰共用每分鐘 {rate} 次請求。建立更多金鑰不會提高此額度，且此數值可能隨時變更。",
+      "cost": "查詢隊伍、選手或組織以 {cost} 次請求計算（依 id 或名稱查詢的隊伍、選手與組織路由，Valorant V2 與 League of Legends）。",
+      "retry": "超過限制時，API 回傳 429。Retry-After 表示需要等待的秒數，scope 指出觸發了哪項限制（帳戶或金鑰）。"
+    },
+    "errors": {
+      "title": "錯誤",
+      "intro": "每個錯誤都使用對應的 HTTP 狀態碼，並回傳包含錯誤訊息的 JSON 本文。",
+      "code": "狀態碼",
+      "meaning": "意義",
+      "status400": "參數無效（例如非數字的 id、不符合 YYYY-MM-DD 格式的日期或未知的值）。",
+      "status401": "缺少 x-api-key 標頭，或金鑰未知或未啟用。",
+      "status403": "金鑰已停用、公開金鑰功能已關閉或合作夥伴存取權限已移除。",
+      "status404": "找不到資源，或此遊戲沒有該資料。",
+      "status429": "超出速率限制。",
+      "status500": "內部錯誤。"
+    },
+    "partnerKeys": {
+      "title": "合作夥伴金鑰",
+      "intro": "合作夥伴存取權限由 GC Stats 團隊授予帳戶或組織，提供專屬的速率限制與 webhook。",
+      "manage": "取得權限後，您可以在 Dashboard 中自行建立、重新命名、重新產生與刪除金鑰。",
+      "permission": "若為組織，您需要擁有管理 API 金鑰的權限。",
+      "secret": "金鑰僅在建立或重新產生時顯示一次。請立即複製。重新產生後舊金鑰會立即失效。",
+      "stats": "每把金鑰都有統計頁面：請求量、延遲、錯誤與呼叫的路由。",
+      "remove": "刪除金鑰時也會一併刪除其 webhook。",
+      "link": "開啟我的 API 金鑰"
+    },
+    "publicKeys": {
+      "title": "公開金鑰",
+      "intro": "任何 GC Stats 帳戶都可以在設定中建立免費的公開金鑰，無需等待團隊。",
+      "fields": "您需填寫將使用資料的產品或公司（{nameMin} 至 {nameMax} 個字元）以及用途說明（{usageMin} 至 {usageMax} 個字元）。",
+      "max": "每個帳戶最多 {max} 把有效金鑰。遭停用的金鑰仍會占用名額。",
+      "secret": "公開金鑰僅顯示一次，且無法重新產生。請撤銷後建立新的金鑰。",
+      "noWebhooks": "公開金鑰沒有 webhook。",
+      "status": "狀態",
+      "effect": "意義",
+      "active": "生效中",
+      "activeEffect": "金鑰可正常使用。您可以隨時撤銷。",
+      "revoked": "已撤銷",
+      "revokedEffect": "金鑰不再可用，名額已釋出。",
+      "suspended": "已停用",
+      "suspendedEffect": "由團隊停用：回傳 403，且您無法撤銷。請在 Discord 上聯絡我們以恢復。",
+      "blocked": "若團隊封鎖了您帳戶的 API 存取權限，您的所有公開金鑰都會被撤銷，且無法建立新金鑰。",
+      "link": "建立公開金鑰"
+    },
+    "webhooks": {
+      "title": "Webhook",
+      "intro": "無需持續輪詢 API，合作夥伴金鑰可以註冊 HTTPS 端點：當資料變更時，GC Stats 會向其傳送 POST 請求。",
+      "manageTitle": "管理端點",
+      "managePersonal": "個人金鑰：在 Dashboard 中開啟 API 金鑰，然後開啟 Webhook。",
+      "manageOrganization": "組織金鑰：在組織的側邊欄中開啟 Webhook。您需要擁有管理 API 金鑰的權限。",
+      "endpointLimit": "一個帳戶或組織最多可擁有 {max} 個端點（所有金鑰合計）。",
+      "actions": "您可以對每個端點進行編輯、啟用或停用、傳送測試、檢視或更新簽章密鑰以及刪除。最近的推送可以重新傳送。",
+      "keyRemoved": "刪除或停用金鑰會刪除其端點。",
+      "urlTitle": "端點 URL",
+      "urlHttps": "URL 必須使用 HTTPS。",
+      "urlPublic": "必須指向公開位址。本機與私有位址會被拒絕，且每次推送時都會重新檢查。",
+      "urlFormat": "不得包含使用者名稱或密碼，最多 {max} 個字元。",
+      "urlRedirect": "不會跟隨重新導向。",
+      "kindTitle": "端點類型",
+      "kindStandard": "Standard：包含您所選事件的簽章 JSON POST。",
+      "kindDiscord": "Discord：使用 Discord webhook URL，僅接收 roster.updated，並在您的頻道中發布推文連結，不含簽章。",
+      "eventsTitle": "事件",
+      "event": "事件",
+      "sentWhen": "傳送時機",
+      "events": {
+        "match_created": "建立比賽時。",
+        "match_updated": "比賽變更時，包括某張地圖的比分或狀態。",
+        "tournament_created": "建立賽事時。",
+        "tournament_updated": "賽事變更時。",
+        "team_updated": "隊伍變更時。",
+        "player_updated": "選手變更時。",
+        "roster_updated": "陣容異動經我們團隊審核通過時。"
+      },
+      "delivery": "變更大約每分鐘傳送一次。Payload 包含推送排入佇列時的實體內容，而非差異。隱藏或刪除的實體永遠不會傳送。",
+      "order": "推送可能不按順序抵達：請以 occurred_at 與資料本身為準。",
+      "valorantOnly": "Webhook 僅涵蓋 Valorant 資料。",
+      "filtersTitle": "篩選條件",
+      "filtersIntro": "空白的篩選條件會放行所有內容。您設定的所有篩選條件必須全部符合。",
+      "filterRegions": "賽事地區（最多 {max} 個）：僅適用於比賽與賽事事件。",
+      "filterOfficial": "官方、非官方或兩者：僅適用於比賽與賽事事件。",
+      "filterTeams": "隊伍（最多 {max} 支）：所有事件，包括目前在這些隊伍中的選手。",
+      "filterNoTournament": "一旦設定了地區或官方篩選條件，不屬於任何賽事的比賽會被排除。",
+      "requestTitle": "請求",
+      "header": "標頭",
+      "value": "值",
+      "headerEvent": "事件名稱。",
+      "headerDelivery": "推送 id。重試時保持不變：請用它忽略重複的推送。",
+      "headerTimestamp": "本次嘗試的 Unix 時間（秒）。",
+      "headerSignature": "sha256= 後接十六進位簽章。",
+      "payloadExample": "Payload 範例",
+      "payloadData": "比賽、賽事、隊伍與選手事件中，data 的欄位與對應的 OpenData 資料集相同。region 與 official 僅出現在比賽與賽事事件中。",
+      "rosterExample": "陣容異動",
+      "pingExample": "從 Dashboard 傳送的測試",
+      "signatureTitle": "驗證簽章",
+      "signatureIntro": "每個 standard 端點都有自己的簽章密鑰（以 whsec_ 開頭），用於簽署每次推送：",
+      "verifyRaw": "以接收到的原始本文計算簽章。",
+      "verifyCompare": "使用固定時間比較進行比對。",
+      "verifyAge": "拒絕過舊的時間戳記（例如超過 5 分鐘）以阻擋重送攻擊。",
+      "retryTitle": "回應與重試",
+      "respond": "請在 10 秒內回傳 2xx 狀態碼，耗時的處理留待之後進行。",
+      "retries": "失敗的推送會在 1 分鐘、5 分鐘、30 分鐘、2 小時與 6 小時後重試。這 6 次嘗試之後會標記為失敗。失敗的測試不會重試。",
+      "disable": "連續 20 次嘗試失敗後，端點會被關閉。修正後請重新啟用。429 回應不列入計算。",
+      "history": "已完成的推送紀錄保留 30 天。"
     }
   }
 }

@@ -69,7 +69,7 @@ export type DashboardAccess = {
 };
 
 /** Adds the permissions every team-linked organization gets and strips those it can never hold (news). */
-function applyLinkedPermissions(permissions: Iterable<string>): Set<string> {
+export function applyLinkedPermissions(permissions: Iterable<string>): Set<string> {
   const result = new Set(permissions);
   for (const p of LINKED_ORGANIZATION_FORBIDDEN_PERMISSIONS) result.delete(p);
   for (const p of LINKED_ORGANIZATION_PERMISSIONS) result.add(p);

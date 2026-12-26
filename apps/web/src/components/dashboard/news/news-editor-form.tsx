@@ -35,6 +35,7 @@ import {
 import { NewsRichTextEditor } from "@/components/dashboard/news/news-rich-text-editor";
 import { NewsRelationsPicker, type EntityOption, type NewsRelationsValue } from "@/components/dashboard/news/news-relations-picker";
 import { NewsCoverPanel } from "@/components/dashboard/news/news-cover-panel";
+import { NewsEditorGuide } from "@/components/dashboard/news/news-editor-guide";
 import { NewsStatusActions } from "@/components/dashboard/news/news-status-actions";
 import { NewsConversationPanel } from "@/components/dashboard/news/news-conversation-panel";
 import type { DashboardNewsArticleDetail, DashboardNewsMessage } from "@/lib/dashboard-news-data";
@@ -131,7 +132,12 @@ export function NewsEditorForm({
 
   return (
     <div className="flex flex-col gap-4">
-      <PageHeader variant="plain" back={<AdminBackLink href={listHref} label={tNews("backToList")} />} title={article ? t("editTitle") : t("createTitle")} />
+      <PageHeader
+        variant="plain"
+        back={<AdminBackLink href={listHref} label={tNews("backToList")} />}
+        title={article ? t("editTitle") : t("createTitle")}
+        actions={organizationId !== null ? <NewsEditorGuide isNew={!article} /> : undefined}
+      />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-start">
         <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
@@ -197,77 +203,87 @@ export function NewsEditorForm({
                 />
               </AdminField>
 
-              <AdminField label={t("fieldContent")} htmlFor="news-content" required error={err("content")}>
-                <NewsRichTextEditor
-                  id="news-content"
-                  content={content}
-                  onChange={setContent}
-                  disabled={!editable}
-                  invalid={!!fieldErrors.content}
-                  onUploadImage={
-                    article && editable
-                      ? async (file) => {
-                          const formData = new FormData();
-                          formData.append("file", file);
-                          const result = await uploadDashboardNewsImage(game, organizationId, article.id, formData);
-                          if (!result.ok) {
-                            toast.error(t(`error.${result.error}`));
-                            return null;
+              <div data-guide="news-content">
+                <AdminField label={t("fieldContent")} htmlFor="news-content" required error={err("content")}>
+                  <NewsRichTextEditor
+                    id="news-content"
+                    content={content}
+                    onChange={setContent}
+                    disabled={!editable}
+                    invalid={!!fieldErrors.content}
+                    onUploadImage={
+                      article && editable
+                        ? async (file) => {
+                            const formData = new FormData();
+                            formData.append("file", file);
+                            const result = await uploadDashboardNewsImage(game, organizationId, article.id, formData);
+                            if (!result.ok) {
+                              toast.error(t(`error.${result.error}`));
+                              return null;
+                            }
+                            setImages((prev) => [...prev, { id: result.id, url: result.url }]);
+                            return result.url;
                           }
-                          setImages((prev) => [...prev, { id: result.id, url: result.url }]);
-                          return result.url;
-                        }
-                      : undefined
-                  }
-                />
-              </AdminField>
+                        : undefined
+                    }
+                  />
+                </AdminField>
+              </div>
             </CardContent>
           </Card>
 
           {article && editable && (
-            <NewsCoverPanel
-              organizationId={organizationId}
-              newsId={article.id}
-              images={images}
-              coverUrl={coverUrl}
-              onImagesChange={setImages}
-              onCoverChange={setCoverUrl}
-            />
+            <div data-guide="news-cover">
+              <NewsCoverPanel
+                organizationId={organizationId}
+                newsId={article.id}
+                images={images}
+                coverUrl={coverUrl}
+                onImagesChange={setImages}
+                onCoverChange={setCoverUrl}
+              />
+            </div>
           )}
         </div>
 
         <div className="flex flex-col gap-4">
           {article && (
-            <AdminSectionCard title={t("sectionStatus")}>
-              <NewsStatusActions
-                organizationId={organizationId}
-                article={article}
-                canEdit={canEdit}
-                canReview={canReview}
-                canPublish={canPublish}
-                canDelete={canDelete}
-                listHref={listHref}
-              />
-            </AdminSectionCard>
+            <div data-guide="news-status">
+              <AdminSectionCard title={t("sectionStatus")}>
+                <NewsStatusActions
+                  organizationId={organizationId}
+                  article={article}
+                  canEdit={canEdit}
+                  canReview={canReview}
+                  canPublish={canPublish}
+                  canDelete={canDelete}
+                  listHref={listHref}
+                />
+              </AdminSectionCard>
+            </div>
           )}
 
           {article && (canEdit || canEditPublished) && (
-            <AdminSectionCard title={t("sectionRelations")}>
-              <NewsRelationsPicker organizationId={organizationId} value={relations} onChange={setRelations} />
-            </AdminSectionCard>
+            <div data-guide="news-relations">
+              <AdminSectionCard title={t("sectionRelations")}>
+                <NewsRelationsPicker organizationId={organizationId} value={relations} onChange={setRelations} />
+              </AdminSectionCard>
+            </div>
           )}
 
           {article && (
-            <AdminSectionCard title={t("sectionConversation")}>
-              <NewsConversationPanel organizationId={organizationId} newsId={article.id} messages={messages} />
-            </AdminSectionCard>
+            <div data-guide="news-conversation">
+              <AdminSectionCard title={t("sectionConversation")}>
+                <NewsConversationPanel organizationId={organizationId} newsId={article.id} messages={messages} />
+              </AdminSectionCard>
+            </div>
           )}
         </div>
       </div>
 
       {editable && (
         <div className="flex justify-end">
-          <Button onClick={handleSubmit} disabled={isPending}>
+          <Button data-guide="news-save" onClick={handleSubmit} disabled={isPending}>
             {isPending && <Spinner />}
             {isPending ? t("saving") : article ? t("saveSubmit") : t("createSubmit")}
           </Button>

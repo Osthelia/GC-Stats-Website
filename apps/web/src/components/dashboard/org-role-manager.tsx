@@ -10,6 +10,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import { toast } from "sonner";
 import { PencilIcon, PlusIcon, Trash2Icon, XIcon } from "lucide-react";
 import { ORGANIZATION_PERMISSION_GROUPS } from "@gc-stats/db";
@@ -66,6 +67,7 @@ export function OrgRoleManager({
 }) {
   const t = useTranslations("admin.organizations.edit");
   const tDash = useTranslations("dashboard.permissions");
+  const router = useRouter();
   const [roles, setRoles] = useState(initialRoles);
   const [links, setLinks] = useState(initialLinks);
   const [activeTab, setActiveTab] = useState<string>(roles[0] ? String(roles[0].id) : OWNER_TAB);
@@ -119,6 +121,7 @@ export function OrgRoleManager({
         toast.error(t(`error.${result.error}` as "error.invalidRole"));
         return;
       }
+      router.refresh();
       toast.success(tDash("saveSuccess"));
     });
   }
@@ -158,6 +161,7 @@ export function OrgRoleManager({
       const trimmed = renameName.trim();
       setRoles((prev) => prev.map((r) => (r.id === renaming.id ? { ...r, name: trimmed } : r)).sort((a, b) => a.name.localeCompare(b.name)));
       setRenaming(null);
+      router.refresh();
       toast.success(tDash("roleRenamed"));
     });
   }
@@ -180,6 +184,7 @@ export function OrgRoleManager({
         return next;
       });
       if (activeTab === String(role.id)) setActiveTab(OWNER_TAB);
+      router.refresh();
       toast.success(tDash("roleDeleted"));
     });
   }

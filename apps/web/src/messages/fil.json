@@ -6728,6 +6728,138 @@
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "Gabay sa pahina",
+      "offer": "Gusto mo ba ng mabilis na tour ng editor ng artikulo?",
+      "content": {
+        "title": "Content",
+        "description": "Mag format gamit ang toolbar: mga heading, laki ng teksto, listahan, sipi, link at code. Maaaring magpasok ng mga larawan kapag nagawa na ang artikulo."
+      },
+      "cover": {
+        "title": "Mga larawan at cover",
+        "description": "I upload dito ang iyong mga larawan at piliin ang cover."
+      },
+      "relations": {
+        "title": "Mga kaugnay na item",
+        "description": "Mag link ng mga team, player at tournament: lalabas din ang artikulo sa kanilang mga pahina."
+      },
+      "status": {
+        "title": "Status at pagsusuri",
+        "description": "Isinusumite ang draft para suriin. Inaaprubahan ito ng tagasuri o humihiling ng pagbabago, saka ipa publish, ngayon o mamaya."
+      },
+      "conversation": {
+        "title": "Usapan",
+        "description": "Pribadong palitan sa pagitan ng mga manunulat at tagasuri, kasama ang kasaysayan ng mga pagsusumite at hinihinging pagbabago."
+      },
+      "create": {
+        "title": "Gumawa ng draft",
+        "description": "Kapag nagawa na, makakapagdagdag ka ng mga larawan, makakapag link ng mga team o player at maisusumite ang artikulo para suriin."
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "Ang iyong dashboard",
+        "description": "Nandito ang lahat ng pinamamahalaan ng iyong organisasyon sa GC Stats. Wala pang isang minuto ang tour na ito."
+      },
+      "organization": {
+        "title": "Organisasyon",
+        "description": "Dito ka lilipat sa pagitan ng iyong mga organisasyon at personal na espasyo."
+      },
+      "game": {
+        "title": "Laro",
+        "description": "Ang ilang pahina, gaya ng mga miyembro at balita, ay hiwalay sa bawat laro."
+      },
+      "people": {
+        "title": "Iyong team",
+        "description": "Ang mga miyembro ay kinikilala sa publiko. Ang access ay nagpapahintulot sa isang account na mag log in. Hindi ibinibigay ng isa ang isa pa."
+      },
+      "content": {
+        "title": "Content",
+        "description": "Mga artikulo ng balita at mga production credit."
+      },
+      "broadcast": {
+        "title": "Broadcast",
+        "description": "Ang iyong mga stream channel at ang mga VOD ng iyong mga match."
+      },
+      "help": {
+        "title": "Kailangan ng tulong?",
+        "description": "Inuulit ng button na ito ang tour. May button din na Paano ito gumagana ang ilang pahina, gamit ang sarili mong data."
+      }
+    },
+    "rolesExplainer": {
+      "intro": "Hindi kailanman direktang ibinibigay ang mga pahintulot sa isang account. May hawak na mga role ang account, at may hawak na mga pahintulot ang mga role.",
+      "exampleWith": "Halimbawa gamit si",
+      "accountStep": "1. Account",
+      "accountHint": "Isang taong may access sa dashboard.",
+      "holds": "May hawak na",
+      "rolesStep": "2. Mga access role",
+      "rolesHint": "Maaaring humawak ng ilang role ang isang account.",
+      "noRole": "Walang role",
+      "gives": "Na nagbibigay ng",
+      "permissionsStep": "3. Ang magagawa ng account na ito",
+      "permissionCount": "{count, plural, =0 {Walang pahintulot} one {# pahintulot} other {# na pahintulot}}",
+      "ceiling": "Hindi kailanman hihigit sa binuksan ng GC Stats para sa iyong organisasyon.",
+      "ceilingLinked": "Hindi kailanman lalampas ang mga role sa binuksan ng GC Stats. Ang mga organisasyong naka-link sa isang team ay laging may pahintulot sa stream, miyembro at mga tao, at hindi kailanman sa balita.",
+      "verdict": {
+        "owner": "Owner si {name}: may lahat ng pahintulot na binuksan para sa organisasyon, anuman ang mga role.",
+        "union": "May ilang role si {name}: pinagsasama ang mga pahintulot ng mga ito.",
+        "single": "Magagawa ni {name} ang pinapayagan ng role na ito, wala nang iba.",
+        "none": "Mabubuksan ni {name} ang dashboard pero wala siyang role, kaya walang pahintulot.",
+        "noneLinked": "Walang role si {name}, pero nakukuha pa rin ang mga pahintulot ng bawat organisasyong naka-link sa isang team."
+      }
+    },
+    "streamsExplainer": {
+      "intro": "Hindi sapat ang pagdagdag ng channel: lalabas lang ito sa pahina ng match kapag naka link na sa match na iyon.",
+      "exampleWith": "Halimbawa gamit ang",
+      "channelStep": "1. Channel",
+      "channelHint": "Pangalan, platform, address at wika nito.",
+      "noChannel": "Wala pang channel",
+      "link": "I link sa mga match",
+      "matchStep": "2. Mga pahina ng match",
+      "matchHint": "Ipinapakita ang channel sa pahina ng bawat naka link na match.",
+      "linkCount": "{count, plural, =0 {Walang naka link na match} one {# naka link na match} other {# na naka link na match}}",
+      "verdict": {
+        "noChannel": "Magdagdag muna ng channel, saka i link sa iyong mga match.",
+        "linked": "Ipinapakita ang {name} sa mga naka link na match nito.",
+        "unlinked": "Hindi pa ipinapakita ang {name} kahit saan: i link ito sa isang match."
+      },
+      "vodTitle": "Pagkatapos ng match",
+      "vod": "Idinadagdag ang mga replay sa pahina ng Mga VOD, para sa buong match o iisang map."
+    },
+    "explainer": {
+      "titleColumn": "Titulo",
+      "accessRoleColumn": "Access role",
+      "intro": "Ang miyembro ay kinikilala sa publiko. Ang access ay nagpapahintulot sa isang account na mag log in sa dashboard. Hindi ibinibigay ng isa ang isa pa.",
+      "exampleWith": "Halimbawa gamit si",
+      "empty": "Magdagdag ng miyembro o magbigay ng access para makita kung paano ito gumagana sa sarili mong mga tao.",
+      "memberStep": "1. Miyembro (pampublikong pagkilala)",
+      "memberTitle": "{name}, titulo: {title}",
+      "notMember": "Hindi miyembro si {name}",
+      "visible": "Ipinapakita sa pampublikong pahina ng organisasyon.",
+      "hidden": "Hindi ipinapakita sa pampublikong pahina ng organisasyon.",
+      "linked": "Naka link na account: {account}",
+      "notLinked": "Walang naka link na account",
+      "linkAccount": "Mag link ng account",
+      "openMembers": "Buksan ang Mga Miyembro",
+      "accessStep": "2. Access (pag log in sa dashboard)",
+      "accessTitle": "Access role: {role}",
+      "noAccess": "Walang access",
+      "canLogIn": "Maaaring buksan ang dashboard ng organisasyon.",
+      "cannotLogIn": "Hindi mabubuksan ang dashboard ng organisasyon.",
+      "grantAccess": "Magbigay ng access",
+      "verdict": {
+        "noAccount": "Kinikilala si {name} sa pampublikong pahina pero hindi makakapag log in: walang naka link na account.",
+        "noAccess": "Naka link na ang account ni {name} pero wala pa itong access. Hindi sapat ang pag link ng account.",
+        "both": "Ipinapakita si {name} sa pampublikong pahina at makakapag log in. Magkahiwalay ang titulo at ang access role.",
+        "accessOnly": "Makakapag log in si {name} pero hindi ipinapakita sa pampublikong pahina dahil hindi miyembro."
+      },
+      "ruleTitle": "Shortcut: awtomatikong tuntunin",
+      "ruleText": "Maaaring magbigay ng access role ang isang titulo. Umiiral ito kapag may idinagdag na miyembrong may ganitong titulo o nilagyan ng naka link na account. Hindi nito kailanman pinapalitan ang role na hawak na.",
+      "noRule": "Walang aktibong tuntunin (default).",
+      "rule": "Ang titulong {title} ay nagbibigay ng access role na {role}.",
+      "manageRules": "Pamahalaan ang mga tuntunin",
+      "ownersOnly": "Mga owner lang ang makakapagbago ng mga tuntuning ito."
+    },
     "nav": {
       "brand": "Dashboard",
       "overview": "Pangkalahatang-ideya",
@@ -10325,6 +10457,139 @@
         "item": "{result} {score} vs {opponent}",
         "empty": "Wala pang resulta para sa {team}."
       }
+    }
+  },
+  "apiGuide": {
+    "title": "Gabay sa API",
+    "subtitle": "Mga key, limitasyon sa request, error at webhooks. Ang mga route at anyo ng response ay nasa sanggunian ng API.",
+    "back": "Dokumentasyon para sa developer",
+    "reference": "Sanggunian ng API",
+    "card": {
+      "title": "Gabay sa API",
+      "body": "Paano mag authenticate, ano ang mga limitasyon sa request at error, at paano tumanggap at mag verify ng webhooks.",
+      "badge": "Basahin ang gabay"
+    },
+    "basics": {
+      "title": "Mga pangunahing kaalaman",
+      "intro": "Ang API ay pang basa lamang at nagbabalik ng JSON. Bawat route ay kabilang sa isang laro at isang bersyon:",
+      "versions": "Nagdadagdag ng data ang mga mas bagong bersyon ng route nang hindi binabago ang mga luma.",
+      "legacy": "Gumagana pa rin ang mga lumang URL na walang laro (/api/v1, /api/v2, /api/v3) at tumuturo sa Valorant.",
+      "cache": "Maaaring naka cache ang mga response nang hanggang 60 segundo, kaya hindi kailangang tawagin ang parehong URL nang mas madalas."
+    },
+    "auth": {
+      "title": "Authentication",
+      "intro": "Dapat dala ng bawat request ang iyong key sa x-api-key header.",
+      "kinds": "May dalawang uri ng key, partner key at public key. Pareho silang gumagamit ng iisang header at nakakaabot sa parehong mga route.",
+      "unauthorized": "Ang nawawala, hindi kilala o hindi aktibong key ay sinasagot ng 401.",
+      "forbidden": "Ang suspendidong key, naka disable na public key o inalis na partner access ay sinasagot ng 403."
+    },
+    "limits": {
+      "title": "Mga limitasyon sa request",
+      "intro": "Binibilang ang mga limitasyon kada minuto. Nalalapat ang mga ito sa account, hindi sa iisang pinagmumulan ng request.",
+      "partner": "Pinaghahatian ng mga partner key ang quota ng kanilang account o organisasyon. Maaari ring may sarili at mas mababang limitasyon ang isang key. May ilang account na walang limitasyon.",
+      "public": "Pinaghahatian ng lahat ng iyong public key ang {rate} request kada minuto. Hindi ito tataas kapag gumawa ng mas maraming key, at maaaring magbago ang halagang ito anumang oras.",
+      "cost": "Ang paghahanap ng team, player o organisasyon ay binibilang na {cost} request (mga route ng team, player at organisasyon ayon sa id o pangalan, Valorant V2 at League of Legends).",
+      "retry": "Kapag lumampas sa limitasyon, sumasagot ang API ng 429. Ibinibigay ng Retry-After ang segundong dapat hintayin, at sinasabi ng scope kung aling limitasyon ang naabot (account o key)."
+    },
+    "errors": {
+      "title": "Mga error",
+      "intro": "Bawat error ay gumagamit ng katumbas na HTTP status at JSON body na may mensahe ng error.",
+      "code": "Status",
+      "meaning": "Kahulugan",
+      "status400": "Hindi wastong parameter (halimbawa, id na hindi numero, petsang wala sa format na YYYY-MM-DD o hindi kilalang halaga).",
+      "status401": "Walang x-api-key header, o hindi kilala o hindi aktibo ang key.",
+      "status403": "Suspendido ang key, naka disable ang mga public key, o inalis ang partner access.",
+      "status404": "Hindi nahanap ang resource, o walang data para sa larong ito.",
+      "status429": "Lumampas sa limitasyon ng request.",
+      "status500": "Panloob na error."
+    },
+    "partnerKeys": {
+      "title": "Mga partner key",
+      "intro": "Ang partner access ay ibinibigay ng GC Stats team sa isang account o organisasyon. May sarili itong limitasyon sa request at webhooks.",
+      "manage": "Kapag may access ka na, ikaw mismo ang gagawa, magpapalit ng pangalan, mag regenerate at magbubura ng iyong mga key mula sa Dashboard.",
+      "permission": "Para sa organisasyon, kailangan mo ng pahintulot na pamahalaan ang mga API key.",
+      "secret": "Isang beses lang ipinapakita ang key, kapag ginawa o ni regenerate. Kopyahin agad. Kapag nag regenerate, titigil kaagad ang lumang key.",
+      "stats": "Bawat key ay may pahina ng statistics: dami ng request, latency, mga error at mga tinawag na route.",
+      "remove": "Kapag binura ang key, mabubura rin ang mga webhook nito.",
+      "link": "Buksan ang aking mga API key"
+    },
+    "publicKeys": {
+      "title": "Mga public key",
+      "intro": "Kahit anong GC Stats account ay makakagawa ng libreng public key mula sa settings nito, nang hindi naghihintay sa team.",
+      "fields": "Ibibigay mo ang produkto o kumpanyang gagamit ng data ({nameMin} hanggang {nameMax} karakter) at paglalarawan ng paggamit ({usageMin} hanggang {usageMax} karakter).",
+      "max": "Aktibong key bawat account: {max} lang ang pinakamarami. Kumukuha pa rin ng slot ang suspendidong key.",
+      "secret": "Isang beses lang ipinapakita ang public key at hindi ito ma regenerate. Bawiin ito at gumawa ng bago.",
+      "noWebhooks": "Walang webhooks ang mga public key.",
+      "status": "Status",
+      "effect": "Ibig sabihin",
+      "active": "Aktibo",
+      "activeEffect": "Gumagana ang key. Maaari mo itong bawiin anumang oras.",
+      "revoked": "Binawi",
+      "revokedEffect": "Hindi na gumagana ang key at bakante na ang slot nito.",
+      "suspended": "Suspendido",
+      "suspendedEffect": "Sinuspinde ng team: sumasagot ito ng 403 at hindi mo ito mababawi. Makipag usap sa amin sa Discord para maibalik ito.",
+      "blocked": "Kapag hinarang ng team ang API access ng iyong account, babawiin ang lahat ng iyong public key at hindi ka na makakagawa ng bago.",
+      "link": "Gumawa ng public key"
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "intro": "Sa halip na paulit ulit na tawagin ang API, maaaring magrehistro ang partner key ng mga HTTPS endpoint: magpapadala ang GC Stats ng POST sa mga ito kapag nagbago ang data.",
+      "manageTitle": "Pamamahala ng mga endpoint",
+      "managePersonal": "Mga personal na key: sa Dashboard, buksan ang Mga API key saka ang Webhooks.",
+      "manageOrganization": "Mga key ng organisasyon: buksan ang Webhooks sa sidebar ng organisasyon. Kailangan mo ng pahintulot na pamahalaan ang mga API key.",
+      "endpointLimit": "Ang isang account o organisasyon ay maaaring magkaroon ng hanggang {max} endpoint, pinagsama ang lahat ng key.",
+      "actions": "Sa bawat endpoint, maaari mo itong i edit, i enable o i disable, magpadala ng test, ipakita o i renew ang secret nito, at burahin. Maaaring ipadala ulit ang mga kamakailang delivery.",
+      "keyRemoved": "Kapag binura o na deactivate ang key, mabubura ang mga endpoint nito.",
+      "urlTitle": "URL ng endpoint",
+      "urlHttps": "Dapat gumamit ng HTTPS ang URL.",
+      "urlPublic": "Dapat itong tumuro sa pampublikong address. Tinatanggihan ang mga local at pribadong address, at sinusuri muli sa bawat delivery.",
+      "urlFormat": "Walang username o password, at {max} karakter lang ang pinakamahaba.",
+      "urlRedirect": "Hindi sinusundan ang mga redirect.",
+      "kindTitle": "Mga uri ng endpoint",
+      "kindStandard": "Standard: isang pirmadong JSON POST na may mga event na pinili mo.",
+      "kindDiscord": "Discord: tumatanggap ng Discord webhook URL, roster.updated lang ang natatanggap at ipinopost ang link ng tweet sa iyong channel, nang walang pirma.",
+      "eventsTitle": "Mga event",
+      "event": "Event",
+      "sentWhen": "Ipinapadala kapag",
+      "events": {
+        "match_created": "May ginawang match.",
+        "match_updated": "May nagbago sa match, kabilang ang score o status ng isa sa mga map nito.",
+        "tournament_created": "May ginawang tournament.",
+        "tournament_updated": "May nagbago sa tournament.",
+        "team_updated": "May nagbago sa team.",
+        "player_updated": "May nagbago sa player.",
+        "roster_updated": "Na validate ng aming team ang pagbabago sa roster."
+      },
+      "delivery": "Ipinapadala ang mga pagbabago halos bawat minuto. Laman ng payload ang entity sa estado nito noong pumila ang delivery, hindi ang pagkakaiba. Hindi kailanman ipinapadala ang mga nakatago o binurang entity.",
+      "order": "Maaaring dumating ang mga delivery nang wala sa ayos: umasa sa occurred_at at sa data mismo.",
+      "valorantOnly": "Data ng Valorant lang ang saklaw ng webhooks.",
+      "filtersTitle": "Mga filter",
+      "filtersIntro": "Pinalulusot ng walang lamang filter ang lahat. Dapat tumugma ang lahat ng filter na itinakda mo.",
+      "filterRegions": "Mga rehiyon ng tournament ({max} ang pinakamarami): mga event ng match at tournament lang.",
+      "filterOfficial": "Opisyal, hindi opisyal o pareho: mga event ng match at tournament lang.",
+      "filterTeams": "Mga team ({max} ang pinakamarami): lahat ng event, kasama ang mga player na kasalukuyang nasa mga team na ito.",
+      "filterNoTournament": "Hindi isinasama ang match na walang tournament sa sandaling may itakdang filter ng rehiyon o opisyal.",
+      "requestTitle": "Request",
+      "header": "Header",
+      "value": "Halaga",
+      "headerEvent": "Ang pangalan ng event.",
+      "headerDelivery": "Id ng delivery. Hindi ito nagbabago sa mga pag ulit: gamitin ito para balewalain ang mga duplicate.",
+      "headerTimestamp": "Unix time ng pagsubok, sa segundo.",
+      "headerSignature": "sha256= na sinusundan ng pirma sa hexadecimal.",
+      "payloadExample": "Halimbawa ng payload",
+      "payloadData": "Para sa mga event ng match, tournament, team at player, may parehong mga field ang data gaya ng katumbas na OpenData dataset. Nasa mga event ng match at tournament lang ang region at official.",
+      "rosterExample": "Pagbabago sa roster",
+      "pingExample": "Test na ipinadala mula sa Dashboard",
+      "signatureTitle": "Pag verify ng mga pirma",
+      "signatureIntro": "Bawat standard endpoint ay may sariling secret (nagsisimula sa whsec_), na ginagamit para pirmahan ang bawat delivery:",
+      "verifyRaw": "Kalkulahin ang pirma sa raw body, eksakto kung paano natanggap.",
+      "verifyCompare": "Ihambing ito gamit ang constant time na paghahambing.",
+      "verifyAge": "Tanggihan ang mga lumang timestamp (higit sa 5 minuto halimbawa) para harangan ang mga replay.",
+      "retryTitle": "Mga response at pag ulit",
+      "respond": "Sumagot ng 2xx status sa loob ng 10 segundo, saka gawin ang mabibigat na trabaho pagkatapos.",
+      "retries": "Inuulit ang nabigong delivery pagkalipas ng 1 minuto, 5 minuto, 30 minuto, 2 oras saka 6 na oras. Pagkatapos ng 6 na pagsubok na ito, mamarkahan itong nabigo. Hindi inuulit ang nabigong test.",
+      "disable": "Pagkatapos ng 20 sunod sunod na nabigong pagsubok, papatayin ang endpoint. Ayusin ito, saka i enable muli. Hindi binibilang ang 429 na sagot.",
+      "history": "Itinatago ang mga natapos na delivery nang 30 araw."
     }
   }
 }

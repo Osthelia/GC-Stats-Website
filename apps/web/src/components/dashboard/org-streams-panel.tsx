@@ -19,6 +19,7 @@ import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Segmented } from "@osthelia/dashboard-ui/components/segmented";
 import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
+import { OrgStreamsExplainer } from "@/components/dashboard/org-streams-explainer";
 import { AdminInfoHint } from "@/components/admin/admin-info-hint";
 import { OrgStreamChannelDialog } from "@/components/dashboard/org-stream-channel-dialog";
 import { OrgStreamLinkForm } from "@/components/dashboard/org-stream-link-form";
@@ -229,10 +230,13 @@ export function OrgStreamsPanel({
 
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="flex items-center gap-2 text-2xl font-semibold">
-        {title}
-        <AdminInfoHint>{hint}</AdminInfoHint>
-      </h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="flex items-center gap-2 text-2xl font-semibold">
+          {title}
+          <AdminInfoHint>{hint}</AdminInfoHint>
+        </h1>
+        <OrgStreamsExplainer channels={channels} links={links} />
+      </div>
 
       {!canManageChannel && !canLink && (
         <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{t("readOnlyHint")}</p>

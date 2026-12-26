@@ -6724,6 +6724,138 @@
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "Sayfa rehberi",
+      "offer": "Yazı editöründe kısa bir tura çıkmak ister misiniz?",
+      "content": {
+        "title": "İçerik",
+        "description": "Araç çubuğuyla biçimlendirin: başlıklar, metin boyutu, listeler, alıntılar, bağlantılar ve kod. Görseller yazı oluşturulduktan sonra eklenebilir."
+      },
+      "cover": {
+        "title": "Görseller ve kapak",
+        "description": "Görsellerinizi buraya yükleyin ve kapağı seçin."
+      },
+      "relations": {
+        "title": "İlgili öğeler",
+        "description": "Takım, oyuncu ve turnuva bağlayın: yazı onların sayfalarında da görünür."
+      },
+      "status": {
+        "title": "Durum ve inceleme",
+        "description": "Taslak incelemeye gönderilir. Bir inceleyen onaylar veya değişiklik ister, ardından hemen veya daha sonra yayınlanır."
+      },
+      "conversation": {
+        "title": "Konuşma",
+        "description": "Yazarlar ile inceleyenler arasında, gönderimlerin ve istenen değişikliklerin geçmişini içeren özel yazışma."
+      },
+      "create": {
+        "title": "Taslak oluştur",
+        "description": "Oluşturduktan sonra görsel ekleyebilir, takım veya oyuncu bağlayabilir ve yazıyı incelemeye gönderebilirsiniz."
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "Kontrol paneliniz",
+        "description": "Organizasyonunuzun GC Stats üzerinde yönettiği her şey burada. Bu tur bir dakikadan kısa sürer."
+      },
+      "organization": {
+        "title": "Organizasyon",
+        "description": "Organizasyonlarınız ve kişisel alanlarınız arasında buradan geçiş yapın."
+      },
+      "game": {
+        "title": "Oyun",
+        "description": "Üyeler ve haberler gibi bazı sayfalar her oyun için ayrıdır."
+      },
+      "people": {
+        "title": "Ekibiniz",
+        "description": "Üyeler herkese açık olarak tanıtılır. Erişim bir hesabın giriş yapmasını sağlar. Birini eklemek diğerini vermez."
+      },
+      "content": {
+        "title": "İçerik",
+        "description": "Haber yazıları ve prodüksiyon katkıları."
+      },
+      "broadcast": {
+        "title": "Yayın",
+        "description": "Yayın kanallarınız ve maçlarınızın VOD'ları."
+      },
+      "help": {
+        "title": "Yardım mı gerekiyor?",
+        "description": "Bu düğme turu yeniden başlatır. Bazı sayfalarda kendi verilerinizle Nasıl çalışır düğmesi de bulunur."
+      }
+    },
+    "rolesExplainer": {
+      "intro": "İzinler hiçbir zaman doğrudan bir hesaba verilmez. Hesap rollere, roller ise izinlere sahiptir.",
+      "exampleWith": "Örnek:",
+      "accountStep": "1. Hesap",
+      "accountHint": "Kontrol paneline erişimi olan biri.",
+      "holds": "Sahip olduğu",
+      "rolesStep": "2. Erişim rolleri",
+      "rolesHint": "Bir hesabın birden fazla rolü olabilir.",
+      "noRole": "Rol yok",
+      "gives": "Sağladığı",
+      "permissionsStep": "3. Bu hesabın yapabildikleri",
+      "permissionCount": "{count, plural, =0 {İzin yok} one {# izin} other {# izin}}",
+      "ceiling": "GC Stats'ın organizasyonunuz için açtığından fazlası asla olmaz.",
+      "ceilingLinked": "Roller, GC Stats'ın açtığı sınırı asla aşmaz. Bir takıma bağlı kuruluşlar yayın, üye ve kişi izinlerine her zaman sahiptir, haber izinlerine ise asla sahip olmaz.",
+      "verdict": {
+        "owner": "{name} bir sahip: rollerden bağımsız olarak organizasyon için açılan tüm izinlere sahip.",
+        "union": "{name} birden fazla role sahip: izinleri birleşir.",
+        "single": "{name} yalnızca bu rolün izin verdiklerini yapabilir.",
+        "none": "{name} kontrol panelini açabilir ancak rolü yok, dolayısıyla izni de yok.",
+        "noneLinked": "{name} adlı kişinin rolü yok, ancak bir takıma bağlı her kuruluşa verilen izinlere yine de sahip."
+      }
+    },
+    "streamsExplainer": {
+      "intro": "Kanal eklemek yeterli değildir: bir maç sayfasında ancak o maça bağlandıktan sonra görünür.",
+      "exampleWith": "Örnek:",
+      "channelStep": "1. Kanal",
+      "channelHint": "Adı, platformu, adresi ve dili.",
+      "noChannel": "Henüz kanal yok",
+      "link": "Maçlara bağla",
+      "matchStep": "2. Maç sayfaları",
+      "matchHint": "Kanal, bağlı her maçın sayfasında gösterilir.",
+      "linkCount": "{count, plural, =0 {Bağlı maç yok} one {# bağlı maç} other {# bağlı maç}}",
+      "verdict": {
+        "noChannel": "Önce bir kanal ekleyin, ardından maçlarınıza bağlayın.",
+        "linked": "{name} bağlı olduğu maçlarda gösteriliyor.",
+        "unlinked": "{name} henüz hiçbir yerde gösterilmiyor: bir maça bağlayın."
+      },
+      "vodTitle": "Maçtan sonra",
+      "vod": "Tekrarlar, maçın tamamı veya tek bir harita için VOD'lar sayfasından eklenir."
+    },
+    "explainer": {
+      "titleColumn": "Unvan",
+      "accessRoleColumn": "Erişim rolü",
+      "intro": "Bir üye herkese açık olarak tanıtılır. Erişim ise bir hesabın kontrol paneline giriş yapmasını sağlar. Biri diğerini vermez.",
+      "exampleWith": "Örnek:",
+      "empty": "Kendi kişilerinizle nasıl çalıştığını görmek için bir üye ekleyin veya erişim verin.",
+      "memberStep": "1. Üye (herkese açık tanıtım)",
+      "memberTitle": "{name}, unvan: {title}",
+      "notMember": "{name} üye değil",
+      "visible": "Organizasyonun herkese açık sayfasında gösterilir.",
+      "hidden": "Organizasyonun herkese açık sayfasında gösterilmez.",
+      "linked": "Bağlı hesap: {account}",
+      "notLinked": "Bağlı hesap yok",
+      "linkAccount": "Hesap bağla",
+      "openMembers": "Üyeler sayfasını aç",
+      "accessStep": "2. Erişim (panel girişi)",
+      "accessTitle": "Erişim rolü: {role}",
+      "noAccess": "Erişim yok",
+      "canLogIn": "Organizasyonun kontrol panelini açabilir.",
+      "cannotLogIn": "Organizasyonun kontrol panelini açamaz.",
+      "grantAccess": "Erişim ver",
+      "verdict": {
+        "noAccount": "{name} herkese açık sayfada yer alıyor ancak giriş yapamıyor: bağlı bir hesap yok.",
+        "noAccess": "{name} adlı kişinin hesabı bağlı ancak henüz erişimi yok. Hesap bağlamak yeterli değildir.",
+        "both": "{name} herkese açık sayfada gösteriliyor ve giriş yapabiliyor. Unvan ve erişim rolü birbirinden bağımsızdır.",
+        "accessOnly": "{name} giriş yapabiliyor ancak herkese açık sayfada gösterilmiyor: üye değil."
+      },
+      "ruleTitle": "Kısayol: otomatik kural",
+      "ruleText": "Bir unvan bir erişim rolü verebilir. Bu unvana sahip bir üye eklendiğinde veya üyeye bir hesap bağlandığında uygulanır. Zaten sahip olunan bir rolün yerini asla almaz.",
+      "noRule": "Etkin bir kural yok (varsayılan).",
+      "rule": "{title} unvanı {role} erişim rolünü verir.",
+      "manageRules": "Kuralları yönet",
+      "ownersOnly": "Bu kuralları yalnızca sahipler değiştirebilir."
+    },
     "nav": {
       "brand": "Panel",
       "overview": "Genel Bakış",
@@ -10321,6 +10453,139 @@
         "item": "{result} {score} vs {opponent}",
         "empty": "{team} için henüz sonuç yok."
       }
+    }
+  },
+  "apiGuide": {
+    "title": "API rehberi",
+    "subtitle": "Anahtarlar, istek sınırları, hatalar ve webhook'lar. Rotalar ve yanıt biçimleri API referansında.",
+    "back": "Geliştirici belgeleri",
+    "reference": "API referansı",
+    "card": {
+      "title": "API rehberi",
+      "body": "Kimlik doğrulama nasıl yapılır, istek sınırları ve hatalar nelerdir, webhook'lar nasıl alınır ve doğrulanır.",
+      "badge": "Rehberi oku"
+    },
+    "basics": {
+      "title": "Temel bilgiler",
+      "intro": "API salt okunurdur ve JSON döndürür. Her rota bir oyuna ve bir sürüme aittir:",
+      "versions": "Bir rotanın yeni sürümleri, eski sürümleri değiştirmeden veri ekler.",
+      "legacy": "Oyun içermeyen eski URL'ler (/api/v1, /api/v2, /api/v3) hâlâ çalışır ve Valorant'ı gösterir.",
+      "cache": "Yanıtlar 60 saniyeye kadar önbellekte tutulabilir, aynı URL'yi daha sık çağırmanıza gerek yoktur."
+    },
+    "auth": {
+      "title": "Kimlik doğrulama",
+      "intro": "Her istek, anahtarınızı x-api-key başlığında taşımalıdır.",
+      "kinds": "İki tür anahtar vardır: partner anahtarları ve genel anahtarlar. İkisi de aynı başlığı kullanır ve aynı rotalara erişir.",
+      "unauthorized": "Eksik, bilinmeyen veya devre dışı bir anahtar 401 yanıtı alır.",
+      "forbidden": "Askıya alınmış bir anahtar, devre dışı bırakılmış genel anahtarlar veya kaldırılmış bir partner erişimi 403 yanıtı alır."
+    },
+    "limits": {
+      "title": "İstek sınırları",
+      "intro": "Sınırlar dakika başına hesaplanır. Tek bir istek kaynağına değil, hesaba uygulanır.",
+      "partner": "Partner anahtarları, hesabının veya organizasyonunun kotasını paylaşır. Bir anahtarın kendine ait daha düşük bir sınırı da olabilir. Bazı hesapların sınırı yoktur.",
+      "public": "Tüm genel anahtarlarınız dakikada {rate} isteği paylaşır. Daha fazla anahtar oluşturmak bu sayıyı artırmaz ve bu değer her an değişebilir.",
+      "cost": "Bir takımı, oyuncuyu veya organizasyonu sorgulamak {cost} istek sayılır (id veya ada göre takım, oyuncu ve organizasyon rotaları, Valorant V2 ve League of Legends).",
+      "retry": "Sınır aşıldığında API 429 yanıtı verir. Retry-After beklenecek saniyeyi, scope ise hangi sınıra ulaşıldığını (hesap veya anahtar) belirtir."
+    },
+    "errors": {
+      "title": "Hatalar",
+      "intro": "Her hata, karşılık gelen HTTP durumunu ve hata mesajı içeren bir JSON gövdesini kullanır.",
+      "code": "Durum",
+      "meaning": "Anlamı",
+      "status400": "Geçersiz parametre (örneğin sayısal olmayan bir id, YYYY-MM-DD biçimi dışında bir tarih veya bilinmeyen bir değer).",
+      "status401": "x-api-key başlığı eksik ya da anahtar bilinmiyor veya devre dışı.",
+      "status403": "Anahtar askıya alınmış, genel anahtarlar devre dışı ya da partner erişimi kaldırılmış.",
+      "status404": "Kaynak bulunamadı ya da bu oyun için veri yok.",
+      "status429": "İstek sınırı aşıldı.",
+      "status500": "Sunucu içi hata."
+    },
+    "partnerKeys": {
+      "title": "Partner anahtarları",
+      "intro": "Partner erişimi, GC Stats ekibi tarafından bir hesaba veya organizasyona verilir. Kendine ait bir istek sınırı ve webhook'lar sağlar.",
+      "manage": "Erişim aldıktan sonra anahtarlarınızı Dashboard üzerinden kendiniz oluşturur, yeniden adlandırır, yeniler ve silersiniz.",
+      "permission": "Bir organizasyon için API anahtarlarını yönetme iznine ihtiyacınız vardır.",
+      "secret": "Bir anahtar yalnızca bir kez, oluşturulduğunda veya yenilendiğinde gösterilir. Hemen kopyalayın. Yenileme, eski anahtarı anında durdurur.",
+      "stats": "Her anahtarın bir istatistik sayfası vardır: istek hacmi, gecikme, hatalar ve çağrılan rotalar.",
+      "remove": "Bir anahtarı silmek, webhook'larını da siler.",
+      "link": "API anahtarlarımı aç"
+    },
+    "publicKeys": {
+      "title": "Genel anahtarlar",
+      "intro": "Her GC Stats hesabı, ekibi beklemeden ayarlarından ücretsiz bir genel anahtar oluşturabilir.",
+      "fields": "Verileri kullanacak ürünü veya şirketi ({nameMin} ile {nameMax} karakter arası) ve kullanımın açıklamasını ({usageMin} ile {usageMax} karakter arası) belirtirsiniz.",
+      "max": "Hesap başına aktif anahtar: en fazla {max}. Askıya alınmış bir anahtar yine de yer kaplar.",
+      "secret": "Genel anahtar yalnızca bir kez gösterilir ve yenilenemez. İptal edip yeni bir tane oluşturun.",
+      "noWebhooks": "Genel anahtarların webhook'u yoktur.",
+      "status": "Durum",
+      "effect": "Ne anlama geliyor",
+      "active": "Aktif",
+      "activeEffect": "Anahtar çalışır. İstediğiniz zaman iptal edebilirsiniz.",
+      "revoked": "İptal edildi",
+      "revokedEffect": "Anahtar artık çalışmaz ve yeri boşalır.",
+      "suspended": "Askıya alındı",
+      "suspendedEffect": "Ekip tarafından askıya alınmıştır: 403 yanıtı alır ve iptal edemezsiniz. Yeniden etkinleştirilmesi için Discord'dan bize ulaşın.",
+      "blocked": "Ekip hesabınızın API erişimini engellerse tüm genel anahtarlarınız iptal edilir ve yenilerini oluşturamazsınız.",
+      "link": "Genel anahtar oluştur"
+    },
+    "webhooks": {
+      "title": "Webhook'lar",
+      "intro": "API'yi sürekli sorgulamak yerine, bir partner anahtarı HTTPS endpoint'leri kaydedebilir: GC Stats veriler değiştiğinde onlara bir POST gönderir.",
+      "manageTitle": "Endpoint'leri yönetme",
+      "managePersonal": "Kişisel anahtarlar: Dashboard'da API anahtarları'nı, ardından Webhook'lar'ı açın.",
+      "manageOrganization": "Organizasyon anahtarları: organizasyonun kenar çubuğunda Webhook'lar'ı açın. API anahtarlarını yönetme iznine ihtiyacınız vardır.",
+      "endpointLimit": "Bir hesap veya organizasyon, tüm anahtarlar toplamında en fazla {max} endpoint'e sahip olabilir.",
+      "actions": "Her endpoint'i düzenleyebilir, etkinleştirebilir veya devre dışı bırakabilir, test gönderebilir, gizli anahtarını görüntüleyip yenileyebilir ve silebilirsiniz. Son gönderimler yeniden gönderilebilir.",
+      "keyRemoved": "Bir anahtarı silmek veya devre dışı bırakmak, endpoint'lerini siler.",
+      "urlTitle": "Endpoint URL'si",
+      "urlHttps": "URL HTTPS kullanmalıdır.",
+      "urlPublic": "Herkese açık bir adresi göstermelidir. Yerel ve özel adresler reddedilir ve her gönderimde yeniden kontrol edilir.",
+      "urlFormat": "Kullanıcı adı veya parola içeremez ve en fazla {max} karakter olabilir.",
+      "urlRedirect": "Yönlendirmeler takip edilmez.",
+      "kindTitle": "Endpoint türleri",
+      "kindStandard": "Standard: seçtiğiniz olaylarla imzalı bir JSON POST.",
+      "kindDiscord": "Discord: bir Discord webhook URL'si alır, yalnızca roster.updated alır ve tweet bağlantısını kanalınızda paylaşır, imza yoktur.",
+      "eventsTitle": "Olaylar",
+      "event": "Olay",
+      "sentWhen": "Gönderilme zamanı",
+      "events": {
+        "match_created": "Bir maç oluşturulduğunda.",
+        "match_updated": "Bir maç değiştiğinde, haritalarından birinin skoru veya durumu dahil.",
+        "tournament_created": "Bir turnuva oluşturulduğunda.",
+        "tournament_updated": "Bir turnuva değiştiğinde.",
+        "team_updated": "Bir takım değiştiğinde.",
+        "player_updated": "Bir oyuncu değiştiğinde.",
+        "roster_updated": "Bir kadro değişikliği ekibimizce onaylandığında."
+      },
+      "delivery": "Değişiklikler yaklaşık dakikada bir gönderilir. Payload, farkları değil, varlığın gönderim kuyruğa alındığı andaki halini içerir. Gizlenen veya silinen varlıklar asla gönderilmez.",
+      "order": "Gönderimler sırasız ulaşabilir: occurred_at değerine ve verinin kendisine güvenin.",
+      "valorantOnly": "Webhook'lar yalnızca Valorant verilerini kapsar.",
+      "filtersTitle": "Filtreler",
+      "filtersIntro": "Boş bir filtre her şeyi geçirir. Ayarladığınız tüm filtrelerin eşleşmesi gerekir.",
+      "filterRegions": "Turnuva bölgeleri (en fazla {max}): yalnızca maç ve turnuva olayları.",
+      "filterOfficial": "Resmi, resmi olmayan veya ikisi: yalnızca maç ve turnuva olayları.",
+      "filterTeams": "Takımlar (en fazla {max}): şu anda bu takımlarda olan oyuncular dahil tüm olaylar.",
+      "filterNoTournament": "Turnuvası olmayan bir maç, bölge veya resmiyet filtresi ayarlandığı anda dışarıda bırakılır.",
+      "requestTitle": "İstek",
+      "header": "Başlık",
+      "value": "Değer",
+      "headerEvent": "Olayın adı.",
+      "headerDelivery": "Gönderim id'si. Yeniden denemelerde aynı kalır: yinelenenleri yok saymak için kullanın.",
+      "headerTimestamp": "Denemenin saniye cinsinden Unix zamanı.",
+      "headerSignature": "sha256= ve ardından onaltılık biçimde imza.",
+      "payloadExample": "Payload örneği",
+      "payloadData": "Maç, turnuva, takım ve oyuncu olaylarında data, karşılık gelen OpenData veri kümesiyle aynı alanlara sahiptir. region ve official yalnızca maç ve turnuva olaylarında bulunur.",
+      "rosterExample": "Kadro değişikliği",
+      "pingExample": "Dashboard'dan gönderilen test",
+      "signatureTitle": "İmzaları doğrulama",
+      "signatureIntro": "Her standard endpoint'in, her gönderimi imzalamak için kullanılan kendi gizli anahtarı vardır (whsec_ ile başlar):",
+      "verifyRaw": "İmzayı, alındığı haliyle ham gövde üzerinden hesaplayın.",
+      "verifyCompare": "Sabit zamanlı bir karşılaştırmayla kıyaslayın.",
+      "verifyAge": "Tekrar saldırılarını engellemek için eski zaman damgalarını (örneğin 5 dakikadan eski) reddedin.",
+      "retryTitle": "Yanıtlar ve yeniden denemeler",
+      "respond": "10 saniye içinde 2xx durumuyla yanıt verin, ağır işlemleri sonra yapın.",
+      "retries": "Başarısız bir gönderim 1 dakika, 5 dakika, 30 dakika, 2 saat ve ardından 6 saat sonra yeniden denenir. Bu 6 denemeden sonra başarısız olarak işaretlenir. Başarısız bir test yeniden denenmez.",
+      "disable": "Art arda 20 başarısız denemeden sonra endpoint kapatılır. Sorunu giderip yeniden etkinleştirin. 429 yanıtı sayılmaz.",
+      "history": "Tamamlanan gönderimler 30 gün saklanır."
     }
   }
 }

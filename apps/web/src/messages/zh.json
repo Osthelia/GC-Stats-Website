@@ -6709,6 +6709,138 @@
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "页面指南",
+      "offer": "要快速浏览一下文章编辑器吗？",
+      "content": {
+        "title": "正文",
+        "description": "使用工具栏设置格式：小标题、文字大小、列表、引用、链接和代码。文章创建后即可插入图片。"
+      },
+      "cover": {
+        "title": "图片和封面",
+        "description": "在这里上传图片并选择封面。"
+      },
+      "relations": {
+        "title": "关联项",
+        "description": "关联战队、选手和赛事：文章也会显示在它们的页面上。"
+      },
+      "status": {
+        "title": "状态与审核",
+        "description": "草稿提交审核。审核者批准或要求修改，之后立即或稍后发布。"
+      },
+      "conversation": {
+        "title": "讨论",
+        "description": "撰写者与审核者之间的私密交流，保留提交和修改要求的历史记录。"
+      },
+      "create": {
+        "title": "创建草稿",
+        "description": "创建后，您可以添加图片、关联战队或选手，并将文章提交审核。"
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "您的控制台",
+        "description": "机构在 GC Stats 上管理的一切都在这里。本次导览不到一分钟。"
+      },
+      "organization": {
+        "title": "机构",
+        "description": "在这里切换您的机构和个人空间。"
+      },
+      "game": {
+        "title": "游戏",
+        "description": "部分页面（例如成员和资讯）按游戏分开。"
+      },
+      "people": {
+        "title": "您的团队",
+        "description": "成员会公开署名。访问权限让账号可以登录。添加其中一项并不会获得另一项。"
+      },
+      "content": {
+        "title": "内容",
+        "description": "资讯文章和制作署名。"
+      },
+      "broadcast": {
+        "title": "转播",
+        "description": "您的直播频道以及比赛的录像回放。"
+      },
+      "help": {
+        "title": "需要帮助？",
+        "description": "点击此按钮可重新播放导览。部分页面还有“工作原理”按钮，用您自己的数据进行说明。"
+      }
+    },
+    "rolesExplainer": {
+      "intro": "权限从不直接授予账号。账号持有角色，角色包含权限。",
+      "exampleWith": "示例对象",
+      "accountStep": "1. 账号",
+      "accountHint": "拥有控制台访问权限的人。",
+      "holds": "持有",
+      "rolesStep": "2. 访问角色",
+      "rolesHint": "一个账号可以持有多个角色。",
+      "noRole": "无角色",
+      "gives": "从而获得",
+      "permissionsStep": "3. 此账号可以做什么",
+      "permissionCount": "{count, plural, =0 {无任何权限} other {# 项权限}}",
+      "ceiling": "绝不会超出 GC Stats 为您的机构开放的范围。",
+      "ceilingLinked": "角色永远不会超出 GC Stats 开放的范围。与战队关联的组织始终拥有直播、成员和人物权限，且永远没有新闻权限。",
+      "verdict": {
+        "owner": "{name} 是所有者：无论角色如何，都拥有为机构开放的全部权限。",
+        "union": "{name} 持有多个角色：权限会叠加。",
+        "single": "{name} 只能执行该角色允许的操作。",
+        "none": "{name} 可以打开控制台，但没有任何角色，因此没有权限。",
+        "noneLinked": "{name} 没有任何角色，但仍拥有所有与战队关联的组织都有的权限。"
+      }
+    },
+    "streamsExplainer": {
+      "intro": "仅添加频道还不够：只有关联到某场比赛后，它才会显示在该比赛页面上。",
+      "exampleWith": "示例对象",
+      "channelStep": "1. 频道",
+      "channelHint": "名称、平台、地址和语言。",
+      "noChannel": "还没有频道",
+      "link": "关联比赛",
+      "matchStep": "2. 比赛页面",
+      "matchHint": "频道会显示在每场关联比赛的页面上。",
+      "linkCount": "{count, plural, =0 {没有关联的比赛} other {# 场关联比赛}}",
+      "verdict": {
+        "noChannel": "请先添加频道，然后关联到您的比赛。",
+        "linked": "{name} 会显示在其关联的比赛上。",
+        "unlinked": "{name} 目前没有在任何地方显示：请将其关联到一场比赛。"
+      },
+      "vodTitle": "赛后",
+      "vod": "回放在“录像回放”页面添加，可对应整场比赛或单张地图。"
+    },
+    "explainer": {
+      "titleColumn": "职位",
+      "accessRoleColumn": "访问角色",
+      "intro": "成员会在公开页面上署名。访问权限让某个账号可以登录控制台。拥有其中一项并不会获得另一项。",
+      "exampleWith": "示例对象",
+      "empty": "添加成员或授予访问权限，即可用您自己的人员查看其运作方式。",
+      "memberStep": "1. 成员（公开署名）",
+      "memberTitle": "{name}，职位：{title}",
+      "notMember": "{name} 不是成员",
+      "visible": "显示在机构的公开页面上。",
+      "hidden": "不显示在机构的公开页面上。",
+      "linked": "关联账号：{account}",
+      "notLinked": "未关联账号",
+      "linkAccount": "关联账号",
+      "openMembers": "打开成员",
+      "accessStep": "2. 访问权限（控制台登录）",
+      "accessTitle": "访问角色：{role}",
+      "noAccess": "无访问权限",
+      "canLogIn": "可以打开机构的控制台。",
+      "cannotLogIn": "无法打开机构的控制台。",
+      "grantAccess": "授予访问权限",
+      "verdict": {
+        "noAccount": "{name} 已在公开页面署名，但无法登录：尚未关联账号。",
+        "noAccess": "{name} 的账号已关联，但尚无访问权限。仅关联账号是不够的。",
+        "both": "{name} 显示在公开页面上，并且可以登录。职位与访问角色相互独立。",
+        "accessOnly": "{name} 可以登录，但不会显示在公开页面上：此人不是成员。"
+      },
+      "ruleTitle": "快捷方式：自动规则",
+      "ruleText": "职位可以授予访问角色。当添加担任该职位的成员或为其关联账号时生效。它绝不会替换已拥有的角色。",
+      "noRule": "当前没有启用任何规则（默认）。",
+      "rule": "职位 {title} 授予访问角色 {role}。",
+      "manageRules": "管理规则",
+      "ownersOnly": "只有所有者可以更改这些规则。"
+    },
     "nav": {
       "brand": "控制台",
       "overview": "概览",
@@ -10306,6 +10438,139 @@
         "item": "{result} {score} vs {opponent}",
         "empty": "{team} 暂无结果。"
       }
+    }
+  },
+  "apiGuide": {
+    "title": "API 指南",
+    "subtitle": "密钥、速率限制、错误和 webhook。路由和响应结构见 API 参考文档。",
+    "back": "开发者文档",
+    "reference": "API 参考文档",
+    "card": {
+      "title": "API 指南",
+      "body": "如何进行身份验证、有哪些速率限制和错误，以及如何接收并验证 webhook。",
+      "badge": "阅读指南"
+    },
+    "basics": {
+      "title": "基础知识",
+      "intro": "API 为只读接口，返回 JSON。每个路由都属于某个游戏和某个版本：",
+      "versions": "路由的新版本会增加数据，而不会改变旧版本。",
+      "legacy": "不带游戏名的旧 URL（/api/v1、/api/v2、/api/v3）仍然可用，并指向 Valorant。",
+      "cache": "响应最长可能缓存 60 秒，无需更频繁地调用同一个 URL。"
+    },
+    "auth": {
+      "title": "身份验证",
+      "intro": "每个请求都必须在 x-api-key 请求头中携带您的密钥。",
+      "kinds": "密钥分为合作伙伴密钥和公开密钥两种。两者使用相同的请求头，可访问相同的路由。",
+      "unauthorized": "密钥缺失、未知或未启用时返回 401。",
+      "forbidden": "密钥已暂停、公开密钥已停用或合作伙伴访问权限已移除时返回 403。"
+    },
+    "limits": {
+      "title": "速率限制",
+      "intro": "限制按分钟计算。限制针对账户，而不是单个请求来源。",
+      "partner": "合作伙伴密钥共享其账户或组织的配额。单个密钥也可以设置更低的独立限制。部分账户没有限制。",
+      "public": "您的所有公开密钥共享每分钟 {rate} 次请求。创建更多密钥不会提高该额度，且此数值可能随时更改。",
+      "cost": "查询战队、选手或组织按 {cost} 次请求计算（按 id 或名称查询的战队、选手和组织路由，Valorant V2 和 League of Legends）。",
+      "retry": "超过限制时，API 返回 429。Retry-After 给出需要等待的秒数，scope 表明触发了哪项限制（账户或密钥）。"
+    },
+    "errors": {
+      "title": "错误",
+      "intro": "每个错误都使用对应的 HTTP 状态码，并返回包含错误信息的 JSON 正文。",
+      "code": "状态码",
+      "meaning": "含义",
+      "status400": "参数无效（例如非数字的 id、不符合 YYYY-MM-DD 格式的日期或未知的值）。",
+      "status401": "缺少 x-api-key 请求头，或密钥未知或未启用。",
+      "status403": "密钥已暂停、公开密钥已停用或合作伙伴访问权限已移除。",
+      "status404": "未找到资源，或该游戏没有此数据。",
+      "status429": "超出速率限制。",
+      "status500": "内部错误。"
+    },
+    "partnerKeys": {
+      "title": "合作伙伴密钥",
+      "intro": "合作伙伴访问权限由 GC Stats 团队授予账户或组织，提供专属的速率限制和 webhook。",
+      "manage": "获得权限后，您可以在 Dashboard 中自行创建、重命名、重新生成和删除密钥。",
+      "permission": "对于组织，您需要拥有管理 API 密钥的权限。",
+      "secret": "密钥仅在创建或重新生成时显示一次。请立即复制。重新生成后旧密钥会立即失效。",
+      "stats": "每个密钥都有统计页面：请求量、延迟、错误和调用的路由。",
+      "remove": "删除密钥时也会删除其 webhook。",
+      "link": "打开我的 API 密钥"
+    },
+    "publicKeys": {
+      "title": "公开密钥",
+      "intro": "任何 GC Stats 账户都可以在设置中创建免费的公开密钥，无需等待团队。",
+      "fields": "您需要填写将使用数据的产品或公司（{nameMin} 至 {nameMax} 个字符）以及用途说明（{usageMin} 至 {usageMax} 个字符）。",
+      "max": "每个账户最多 {max} 个有效密钥。已暂停的密钥仍占用名额。",
+      "secret": "公开密钥仅显示一次，且无法重新生成。请吊销后创建新密钥。",
+      "noWebhooks": "公开密钥没有 webhook。",
+      "status": "状态",
+      "effect": "含义",
+      "active": "生效中",
+      "activeEffect": "密钥可正常使用。您可以随时吊销。",
+      "revoked": "已吊销",
+      "revokedEffect": "密钥不再可用，名额已释放。",
+      "suspended": "已暂停",
+      "suspendedEffect": "被团队暂停：返回 403，且您无法吊销。请在 Discord 上联系我们以恢复。",
+      "blocked": "如果团队封禁了您账户的 API 访问权限，您的所有公开密钥都会被吊销，且无法创建新密钥。",
+      "link": "创建公开密钥"
+    },
+    "webhooks": {
+      "title": "Webhook",
+      "intro": "无需不断轮询 API，合作伙伴密钥可以注册 HTTPS 接口：当数据发生变化时，GC Stats 会向其发送 POST 请求。",
+      "manageTitle": "管理接口",
+      "managePersonal": "个人密钥：在 Dashboard 中打开 API 密钥，然后打开 Webhook。",
+      "manageOrganization": "组织密钥：在组织的侧边栏中打开 Webhook。您需要拥有管理 API 密钥的权限。",
+      "endpointLimit": "一个账户或组织最多可拥有 {max} 个接口（所有密钥合计）。",
+      "actions": "您可以对每个接口进行编辑、启用或停用、发送测试、查看或更新签名密钥以及删除。最近的推送可以重新发送。",
+      "keyRemoved": "删除或停用密钥会删除其接口。",
+      "urlTitle": "接口 URL",
+      "urlHttps": "URL 必须使用 HTTPS。",
+      "urlPublic": "必须指向公网地址。本地和私有地址会被拒绝，并在每次推送时重新检查。",
+      "urlFormat": "不得包含用户名或密码，最多 {max} 个字符。",
+      "urlRedirect": "不会跟随重定向。",
+      "kindTitle": "接口类型",
+      "kindStandard": "Standard：包含您所选事件的签名 JSON POST。",
+      "kindDiscord": "Discord：使用 Discord webhook URL，仅接收 roster.updated，并在您的频道中发布推文链接，不带签名。",
+      "eventsTitle": "事件",
+      "event": "事件",
+      "sentWhen": "发送时机",
+      "events": {
+        "match_created": "创建比赛时。",
+        "match_updated": "比赛发生变化时，包括某张地图的比分或状态。",
+        "tournament_created": "创建赛事时。",
+        "tournament_updated": "赛事发生变化时。",
+        "team_updated": "战队发生变化时。",
+        "player_updated": "选手发生变化时。",
+        "roster_updated": "阵容变动经我们团队审核通过时。"
+      },
+      "delivery": "变更大约每分钟发送一次。Payload 包含推送入队时的实体内容，而非差异。隐藏或删除的实体永远不会发送。",
+      "order": "推送可能乱序到达：请以 occurred_at 和数据本身为准。",
+      "valorantOnly": "Webhook 仅涵盖 Valorant 数据。",
+      "filtersTitle": "筛选条件",
+      "filtersIntro": "空的筛选条件会放行所有内容。您设置的所有筛选条件必须全部匹配。",
+      "filterRegions": "赛事地区（最多 {max} 个）：仅适用于比赛和赛事事件。",
+      "filterOfficial": "官方、非官方或两者：仅适用于比赛和赛事事件。",
+      "filterTeams": "战队（最多 {max} 支）：所有事件，包括当前在这些战队中的选手。",
+      "filterNoTournament": "一旦设置了地区或官方筛选条件，不属于任何赛事的比赛会被排除。",
+      "requestTitle": "请求",
+      "header": "请求头",
+      "value": "值",
+      "headerEvent": "事件名称。",
+      "headerDelivery": "推送 id。重试时保持不变：请用它忽略重复推送。",
+      "headerTimestamp": "本次尝试的 Unix 时间（秒）。",
+      "headerSignature": "sha256= 后接十六进制签名。",
+      "payloadExample": "Payload 示例",
+      "payloadData": "对于比赛、赛事、战队和选手事件，data 的字段与对应的 OpenData 数据集相同。region 和 official 仅出现在比赛和赛事事件中。",
+      "rosterExample": "阵容变动",
+      "pingExample": "从 Dashboard 发送的测试",
+      "signatureTitle": "验证签名",
+      "signatureIntro": "每个 standard 接口都有自己的签名密钥（以 whsec_ 开头），用于为每次推送签名：",
+      "verifyRaw": "基于接收到的原始正文计算签名。",
+      "verifyCompare": "使用恒定时间比较进行比对。",
+      "verifyAge": "拒绝过旧的时间戳（例如超过 5 分钟）以阻止重放攻击。",
+      "retryTitle": "响应与重试",
+      "respond": "请在 10 秒内返回 2xx 状态码，耗时的处理放在之后进行。",
+      "retries": "失败的推送会在 1 分钟、5 分钟、30 分钟、2 小时和 6 小时后重试。这 6 次尝试之后会标记为失败。失败的测试不会重试。",
+      "disable": "连续 20 次尝试失败后，接口会被关闭。修复后请重新启用。429 响应不计入。",
+      "history": "已完成的推送记录保留 30 天。"
     }
   }
 }

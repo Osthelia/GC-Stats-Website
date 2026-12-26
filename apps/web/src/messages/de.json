@@ -6727,6 +6727,138 @@
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "Seitenanleitung",
+      "offer": "Kurze Tour durch den Artikeleditor?",
+      "content": {
+        "title": "Inhalt",
+        "description": "Formatieren Sie mit der Werkzeugleiste: Überschriften, Textgröße, Listen, Zitate, Links und Code. Bilder können eingefügt werden, sobald der Artikel erstellt ist."
+      },
+      "cover": {
+        "title": "Bilder und Titelbild",
+        "description": "Laden Sie hier Ihre Bilder hoch und wählen Sie das Titelbild."
+      },
+      "relations": {
+        "title": "Verknüpfte Elemente",
+        "description": "Verknüpfen Sie Teams, Spieler und Turniere: Der Artikel erscheint auch auf deren Seiten."
+      },
+      "status": {
+        "title": "Status und Prüfung",
+        "description": "Ein Entwurf wird zur Prüfung eingereicht. Ein Prüfer genehmigt ihn oder fordert Änderungen an, dann wird er sofort oder später veröffentlicht."
+      },
+      "conversation": {
+        "title": "Konversation",
+        "description": "Privater Austausch zwischen Autoren und Prüfern, mit dem Verlauf der Einreichungen und Änderungswünsche."
+      },
+      "create": {
+        "title": "Entwurf erstellen",
+        "description": "Nach dem Erstellen können Sie Bilder hinzufügen, Teams oder Spieler verknüpfen und den Artikel zur Prüfung einreichen."
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "Ihr Dashboard",
+        "description": "Alles, was Ihre Organisation auf GC Stats verwaltet, finden Sie hier. Diese Tour dauert weniger als eine Minute."
+      },
+      "organization": {
+        "title": "Organisation",
+        "description": "Hier wechseln Sie zwischen Ihren Organisationen und Ihren persönlichen Bereichen."
+      },
+      "game": {
+        "title": "Spiel",
+        "description": "Einige Seiten, etwa Mitglieder und News, sind je Spiel getrennt."
+      },
+      "people": {
+        "title": "Ihr Team",
+        "description": "Mitglieder werden öffentlich genannt. Ein Zugriff erlaubt einem Konto die Anmeldung. Das eine gewährt nicht das andere."
+      },
+      "content": {
+        "title": "Inhalt",
+        "description": "News Artikel und Produktions Credits."
+      },
+      "broadcast": {
+        "title": "Übertragung",
+        "description": "Ihre Streamkanäle und die VODs Ihrer Matches."
+      },
+      "help": {
+        "title": "Brauchen Sie Hilfe?",
+        "description": "Dieser Button startet die Tour erneut. Manche Seiten haben auch einen Button So funktioniert es mit Ihren eigenen Daten."
+      }
+    },
+    "rolesExplainer": {
+      "intro": "Berechtigungen werden nie direkt einem Konto erteilt. Ein Konto hat Rollen, und Rollen enthalten Berechtigungen.",
+      "exampleWith": "Beispiel mit",
+      "accountStep": "1. Konto",
+      "accountHint": "Eine Person mit Zugriff auf das Dashboard.",
+      "holds": "Hat",
+      "rolesStep": "2. Zugriffsrollen",
+      "rolesHint": "Ein Konto kann mehrere Rollen haben.",
+      "noRole": "Keine Rolle",
+      "gives": "Das ergibt",
+      "permissionsStep": "3. Was dieses Konto tun kann",
+      "permissionCount": "{count, plural, =0 {Keine Berechtigung} one {# Berechtigung} other {# Berechtigungen}}",
+      "ceiling": "Nie mehr als das, was GC Stats für Ihre Organisation freigeschaltet hat.",
+      "ceilingLinked": "Rollen gehen nie über das hinaus, was GC Stats freigeschaltet hat. Mit einem Team verknüpfte Organisationen erhalten immer die Berechtigungen für Streams, Mitglieder und Personen, aber nie die für News.",
+      "verdict": {
+        "owner": "{name} ist Inhaber: alle für die Organisation freigeschalteten Berechtigungen, unabhängig von den Rollen.",
+        "union": "{name} hat mehrere Rollen: Die Berechtigungen addieren sich.",
+        "single": "{name} kann tun, was diese Rolle erlaubt, mehr nicht.",
+        "none": "{name} kann das Dashboard öffnen, hat aber keine Rolle und damit keine Berechtigung.",
+        "noneLinked": "{name} hat keine Rolle, erhält aber trotzdem die Berechtigungen jeder mit einem Team verknüpften Organisation."
+      }
+    },
+    "streamsExplainer": {
+      "intro": "Einen Kanal hinzuzufügen reicht nicht: Er erscheint erst dann auf einer Matchseite, wenn er mit diesem Match verknüpft ist.",
+      "exampleWith": "Beispiel mit",
+      "channelStep": "1. Kanal",
+      "channelHint": "Name, Plattform, Adresse und Sprache.",
+      "noChannel": "Noch kein Kanal",
+      "link": "Mit Matches verknüpfen",
+      "matchStep": "2. Matchseiten",
+      "matchHint": "Der Kanal wird auf der Seite jedes verknüpften Matches angezeigt.",
+      "linkCount": "{count, plural, =0 {Kein verknüpftes Match} one {# verknüpftes Match} other {# verknüpfte Matches}}",
+      "verdict": {
+        "noChannel": "Fügen Sie zuerst einen Kanal hinzu und verknüpfen Sie ihn dann mit Ihren Matches.",
+        "linked": "{name} wird bei den verknüpften Matches angezeigt.",
+        "unlinked": "{name} wird noch nirgends angezeigt: Verknüpfen Sie den Kanal mit einem Match."
+      },
+      "vodTitle": "Nach dem Match",
+      "vod": "Wiederholungen werden auf der Seite VODs hinzugefügt, für ein ganzes Match oder eine einzelne Map."
+    },
+    "explainer": {
+      "titleColumn": "Titel",
+      "accessRoleColumn": "Zugriffsrolle",
+      "intro": "Ein Mitglied wird öffentlich genannt. Ein Zugriff erlaubt einem Konto, sich im Dashboard anzumelden. Das eine gewährt nicht das andere.",
+      "exampleWith": "Beispiel mit",
+      "empty": "Fügen Sie ein Mitglied hinzu oder gewähren Sie einen Zugriff, um die Funktionsweise mit Ihren eigenen Personen zu sehen.",
+      "memberStep": "1. Mitglied (öffentliche Nennung)",
+      "memberTitle": "{name}, Titel: {title}",
+      "notMember": "{name} ist kein Mitglied",
+      "visible": "Wird auf der öffentlichen Seite der Organisation angezeigt.",
+      "hidden": "Wird nicht auf der öffentlichen Seite der Organisation angezeigt.",
+      "linked": "Verknüpftes Konto: {account}",
+      "notLinked": "Kein verknüpftes Konto",
+      "linkAccount": "Konto verknüpfen",
+      "openMembers": "Mitglieder öffnen",
+      "accessStep": "2. Zugriff (Anmeldung im Dashboard)",
+      "accessTitle": "Zugriffsrolle: {role}",
+      "noAccess": "Kein Zugriff",
+      "canLogIn": "Kann das Dashboard der Organisation öffnen.",
+      "cannotLogIn": "Kann das Dashboard der Organisation nicht öffnen.",
+      "grantAccess": "Zugriff gewähren",
+      "verdict": {
+        "noAccount": "{name} wird auf der öffentlichen Seite genannt, kann sich aber nicht anmelden: Es ist kein Konto verknüpft.",
+        "noAccess": "Das Konto von {name} ist verknüpft, hat aber noch keinen Zugriff. Ein Konto zu verknüpfen reicht nicht aus.",
+        "both": "{name} wird auf der öffentlichen Seite angezeigt und kann sich anmelden. Titel und Zugriffsrolle sind voneinander unabhängig.",
+        "accessOnly": "{name} kann sich anmelden, wird aber nicht auf der öffentlichen Seite angezeigt, da kein Mitgliedseintrag besteht."
+      },
+      "ruleTitle": "Abkürzung: automatische Regel",
+      "ruleText": "Ein Titel kann eine Zugriffsrolle vergeben. Das geschieht, wenn ein Mitglied mit diesem Titel hinzugefügt wird oder ein Konto verknüpft bekommt. Eine bereits vorhandene Rolle wird nie ersetzt.",
+      "noRule": "Keine Regel ist aktiv (Standard).",
+      "rule": "Der Titel {title} vergibt die Zugriffsrolle {role}.",
+      "manageRules": "Regeln verwalten",
+      "ownersOnly": "Nur Inhaber können diese Regeln ändern."
+    },
     "nav": {
       "brand": "Dashboard",
       "overview": "Übersicht",
@@ -10324,6 +10456,139 @@
         "item": "{result} {score} vs {opponent}",
         "empty": "Noch kein Ergebnis für {team}."
       }
+    }
+  },
+  "apiGuide": {
+    "title": "API Leitfaden",
+    "subtitle": "Schlüssel, Anfragelimits, Fehler und Webhooks. Routen und Antwortformate finden Sie in der API Referenz.",
+    "back": "Entwicklerdokumentation",
+    "reference": "API Referenz",
+    "card": {
+      "title": "API Leitfaden",
+      "body": "Wie Sie sich authentifizieren, welche Limits und Fehler es gibt und wie Sie Webhooks empfangen und prüfen.",
+      "badge": "Leitfaden lesen"
+    },
+    "basics": {
+      "title": "Grundlagen",
+      "intro": "Die API ist nur lesend und liefert JSON. Jede Route gehört zu einem Spiel und einer Version:",
+      "versions": "Neuere Versionen einer Route ergänzen Daten, ohne die älteren zu verändern.",
+      "legacy": "Ältere URLs ohne Spiel (/api/v1, /api/v2, /api/v3) funktionieren weiterhin und verweisen auf Valorant.",
+      "cache": "Antworten können bis zu 60 Sekunden zwischengespeichert werden, dieselbe URL muss nicht häufiger aufgerufen werden."
+    },
+    "auth": {
+      "title": "Authentifizierung",
+      "intro": "Jede Anfrage muss Ihren Schlüssel im Header x-api-key enthalten.",
+      "kinds": "Es gibt zwei Arten von Schlüsseln, Partnerschlüssel und öffentliche Schlüssel. Beide nutzen denselben Header und erreichen dieselben Routen.",
+      "unauthorized": "Ein fehlender, unbekannter oder inaktiver Schlüssel wird mit 401 beantwortet.",
+      "forbidden": "Ein gesperrter Schlüssel, deaktivierte öffentliche Schlüssel oder ein entzogener Partnerzugang werden mit 403 beantwortet."
+    },
+    "limits": {
+      "title": "Anfragelimits",
+      "intro": "Die Limits werden pro Minute gezählt. Sie gelten für ein Konto, nicht für eine einzelne Anfragequelle.",
+      "partner": "Partnerschlüssel teilen sich das Kontingent ihres Kontos oder ihrer Organisation. Ein Schlüssel kann auch ein eigenes, niedrigeres Limit haben. Manche Konten haben kein Limit.",
+      "public": "Alle Ihre öffentlichen Schlüssel teilen sich {rate} Anfragen pro Minute. Weitere Schlüssel erhöhen diesen Wert nicht, und er kann sich jederzeit ändern.",
+      "cost": "Die Abfrage eines Teams, eines Spielers oder einer Organisation zählt als {cost} Anfragen (Routen für Teams, Spieler und Organisationen nach id oder Name, Valorant V2 und League of Legends).",
+      "retry": "Bei Überschreitung eines Limits antwortet die API mit 429. Retry-After nennt die Wartezeit in Sekunden, und scope gibt an, welches Limit erreicht wurde (Konto oder Schlüssel)."
+    },
+    "errors": {
+      "title": "Fehler",
+      "intro": "Jeder Fehler verwendet den passenden HTTP Status und einen JSON Body mit einer Fehlermeldung.",
+      "code": "Status",
+      "meaning": "Bedeutung",
+      "status400": "Ungültiger Parameter (zum Beispiel eine nicht numerische id, ein Datum außerhalb des Formats YYYY-MM-DD oder ein unbekannter Wert).",
+      "status401": "Header x-api-key fehlt, oder der Schlüssel ist unbekannt oder inaktiv.",
+      "status403": "Schlüssel gesperrt, öffentliche Schlüssel deaktiviert oder Partnerzugang entzogen.",
+      "status404": "Ressource nicht gefunden, oder Daten für dieses Spiel nicht verfügbar.",
+      "status429": "Anfragelimit überschritten.",
+      "status500": "Interner Fehler."
+    },
+    "partnerKeys": {
+      "title": "Partnerschlüssel",
+      "intro": "Der Partnerzugang wird vom GC Stats Team für ein Konto oder eine Organisation vergeben. Er bietet ein eigenes Anfragelimit und Webhooks.",
+      "manage": "Sobald Sie Zugang haben, erstellen, benennen, erneuern und löschen Sie Ihre Schlüssel selbst im Dashboard.",
+      "permission": "Für eine Organisation benötigen Sie die Berechtigung zum Verwalten von API Schlüsseln.",
+      "secret": "Ein Schlüssel wird nur einmal angezeigt, beim Erstellen oder Erneuern. Kopieren Sie ihn sofort. Beim Erneuern wird der alte Schlüssel sofort ungültig.",
+      "stats": "Jeder Schlüssel hat eine Statistikseite: Anfragevolumen, Latenz, Fehler und aufgerufene Routen.",
+      "remove": "Beim Löschen eines Schlüssels werden auch seine Webhooks gelöscht.",
+      "link": "Meine API Schlüssel öffnen"
+    },
+    "publicKeys": {
+      "title": "Öffentliche Schlüssel",
+      "intro": "Jedes GC Stats Konto kann in den Einstellungen einen kostenlosen öffentlichen Schlüssel erstellen, ohne auf das Team zu warten.",
+      "fields": "Sie geben das Produkt oder Unternehmen an, das die Daten nutzt ({nameMin} bis {nameMax} Zeichen), und beschreiben die Nutzung ({usageMin} bis {usageMax} Zeichen).",
+      "max": "Aktive Schlüssel pro Konto: höchstens {max}. Ein gesperrter Schlüssel belegt weiterhin einen Platz.",
+      "secret": "Ein öffentlicher Schlüssel wird nur einmal angezeigt und kann nicht erneuert werden. Widerrufen Sie ihn und erstellen Sie einen neuen.",
+      "noWebhooks": "Öffentliche Schlüssel haben keine Webhooks.",
+      "status": "Status",
+      "effect": "Bedeutung",
+      "active": "Aktiv",
+      "activeEffect": "Der Schlüssel funktioniert. Sie können ihn jederzeit widerrufen.",
+      "revoked": "Widerrufen",
+      "revokedEffect": "Der Schlüssel funktioniert nicht mehr und sein Platz ist wieder frei.",
+      "suspended": "Gesperrt",
+      "suspendedEffect": "Vom Team gesperrt: Er wird mit 403 beantwortet und Sie können ihn nicht widerrufen. Kontaktieren Sie uns auf Discord, um ihn wiederherstellen zu lassen.",
+      "blocked": "Wenn das Team den API Zugang Ihres Kontos sperrt, werden alle Ihre öffentlichen Schlüssel widerrufen und Sie können keine neuen erstellen.",
+      "link": "Öffentlichen Schlüssel erstellen"
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "intro": "Statt die API ständig abzufragen, kann ein Partnerschlüssel HTTPS Endpoints registrieren: GC Stats sendet ihnen dann einen POST, wenn sich Daten ändern.",
+      "manageTitle": "Endpoints verwalten",
+      "managePersonal": "Persönliche Schlüssel: Öffnen Sie im Dashboard API Schlüssel und dann Webhooks.",
+      "manageOrganization": "Schlüssel der Organisation: Öffnen Sie Webhooks in der Seitenleiste der Organisation. Sie benötigen die Berechtigung zum Verwalten von API Schlüsseln.",
+      "endpointLimit": "Ein Konto oder eine Organisation kann bis zu {max} Endpoints haben, über alle Schlüssel hinweg.",
+      "actions": "Jeden Endpoint können Sie bearbeiten, aktivieren oder deaktivieren, testen, sein Secret anzeigen oder erneuern und ihn löschen. Letzte Zustellungen können erneut gesendet werden.",
+      "keyRemoved": "Wird ein Schlüssel gelöscht oder deaktiviert, werden seine Endpoints gelöscht.",
+      "urlTitle": "URL des Endpoints",
+      "urlHttps": "Die URL muss HTTPS verwenden.",
+      "urlPublic": "Sie muss auf eine öffentliche Adresse zeigen. Lokale und private Adressen werden abgelehnt und bei jeder Zustellung erneut geprüft.",
+      "urlFormat": "Kein Benutzername oder Passwort und höchstens {max} Zeichen.",
+      "urlRedirect": "Weiterleitungen werden nicht verfolgt.",
+      "kindTitle": "Arten von Endpoints",
+      "kindStandard": "Standard: ein signierter JSON POST mit den von Ihnen gewählten Ereignissen.",
+      "kindDiscord": "Discord: nimmt eine Discord Webhook URL, empfängt nur roster.updated und postet den Tweet Link in Ihrem Kanal, ohne Signatur.",
+      "eventsTitle": "Ereignisse",
+      "event": "Ereignis",
+      "sentWhen": "Gesendet, wenn",
+      "events": {
+        "match_created": "Ein Match erstellt wird.",
+        "match_updated": "Sich ein Match ändert, einschließlich Ergebnis oder Status einer seiner Maps.",
+        "tournament_created": "Ein Turnier erstellt wird.",
+        "tournament_updated": "Sich ein Turnier ändert.",
+        "team_updated": "Sich ein Team ändert.",
+        "player_updated": "Sich ein Spieler ändert.",
+        "roster_updated": "Eine Roster Änderung von unserem Team bestätigt wird."
+      },
+      "delivery": "Änderungen werden etwa jede Minute gesendet. Der Payload enthält die Entität in dem Zustand beim Einreihen der Zustellung, keinen Diff. Verborgene oder gelöschte Entitäten werden nie gesendet.",
+      "order": "Zustellungen können in falscher Reihenfolge eintreffen: Verlassen Sie sich auf occurred_at und auf die Daten selbst.",
+      "valorantOnly": "Webhooks umfassen nur Valorant Daten.",
+      "filtersTitle": "Filter",
+      "filtersIntro": "Ein leerer Filter lässt alles durch. Alle gesetzten Filter müssen zutreffen.",
+      "filterRegions": "Turnierregionen (höchstens {max}): nur Match und Turnier Ereignisse.",
+      "filterOfficial": "Offiziell, inoffiziell oder beides: nur Match und Turnier Ereignisse.",
+      "filterTeams": "Teams (höchstens {max}): alle Ereignisse, einschließlich der Spieler, die aktuell in diesen Teams sind.",
+      "filterNoTournament": "Ein Match ohne Turnier wird ausgeschlossen, sobald ein Regionsfilter oder ein Filter für offizielle Turniere gesetzt ist.",
+      "requestTitle": "Anfrage",
+      "header": "Header",
+      "value": "Wert",
+      "headerEvent": "Der Name des Ereignisses.",
+      "headerDelivery": "Zustellungs id. Sie bleibt bei Wiederholungen gleich: Nutzen Sie sie, um Duplikate zu ignorieren.",
+      "headerTimestamp": "Unix Zeit des Versuchs in Sekunden.",
+      "headerSignature": "sha256= gefolgt von der Signatur in Hexadezimalschreibweise.",
+      "payloadExample": "Beispiel für einen Payload",
+      "payloadData": "Bei Match, Turnier, Team und Spieler Ereignissen hat data dieselben Felder wie der passende OpenData Datensatz. region und official sind nur bei Match und Turnier Ereignissen vorhanden.",
+      "rosterExample": "Roster Änderung",
+      "pingExample": "Aus dem Dashboard gesendeter Test",
+      "signatureTitle": "Signaturen prüfen",
+      "signatureIntro": "Jeder standard Endpoint hat ein eigenes Secret (es beginnt mit whsec_), mit dem jede Zustellung signiert wird:",
+      "verifyRaw": "Berechnen Sie die Signatur über den rohen Body, genau wie empfangen.",
+      "verifyCompare": "Vergleichen Sie sie mit einem Vergleich in konstanter Zeit.",
+      "verifyAge": "Lehnen Sie alte Zeitstempel ab (zum Beispiel älter als 5 Minuten), um Replays zu verhindern.",
+      "retryTitle": "Antworten und Wiederholungen",
+      "respond": "Antworten Sie innerhalb von 10 Sekunden mit einem 2xx Status und erledigen Sie aufwendige Arbeiten danach.",
+      "retries": "Eine fehlgeschlagene Zustellung wird nach 1 Minute, 5 Minuten, 30 Minuten, 2 Stunden und dann 6 Stunden wiederholt. Nach diesen 6 Versuchen wird sie als fehlgeschlagen markiert. Ein fehlgeschlagener Test wird nicht wiederholt.",
+      "disable": "Nach 20 fehlgeschlagenen Versuchen in Folge wird der Endpoint abgeschaltet. Beheben Sie das Problem und aktivieren Sie ihn wieder. Eine 429 Antwort zählt nicht.",
+      "history": "Abgeschlossene Zustellungen werden 30 Tage aufbewahrt."
     }
   }
 }

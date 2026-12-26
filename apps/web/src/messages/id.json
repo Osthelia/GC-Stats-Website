@@ -6731,6 +6731,138 @@
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "Panduan halaman",
+      "offer": "Ikuti tur singkat editor artikel?",
+      "content": {
+        "title": "Konten",
+        "description": "Format dengan bilah alat: subjudul, ukuran teks, daftar, kutipan, tautan, dan kode. Gambar dapat disisipkan setelah artikel dibuat."
+      },
+      "cover": {
+        "title": "Gambar dan sampul",
+        "description": "Unggah gambar Anda di sini dan pilih sampulnya."
+      },
+      "relations": {
+        "title": "Item terkait",
+        "description": "Tautkan tim, pemain, dan turnamen: artikel juga muncul di halaman mereka."
+      },
+      "status": {
+        "title": "Status dan tinjauan",
+        "description": "Draf diajukan untuk ditinjau. Peninjau menyetujuinya atau meminta perubahan, lalu diterbitkan, sekarang atau nanti."
+      },
+      "conversation": {
+        "title": "Percakapan",
+        "description": "Percakapan pribadi antara penulis dan peninjau, dengan riwayat pengajuan dan perubahan yang diminta."
+      },
+      "create": {
+        "title": "Buat draf",
+        "description": "Setelah dibuat, Anda dapat menambahkan gambar, menautkan tim atau pemain, dan mengajukan artikel untuk ditinjau."
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "Dasbor Anda",
+        "description": "Semua yang dikelola organisasi Anda di GC Stats ada di sini. Tur ini kurang dari satu menit."
+      },
+      "organization": {
+        "title": "Organisasi",
+        "description": "Beralih di sini antara organisasi Anda dan ruang pribadi Anda."
+      },
+      "game": {
+        "title": "Game",
+        "description": "Beberapa halaman, seperti anggota dan berita, terpisah untuk setiap game."
+      },
+      "people": {
+        "title": "Tim Anda",
+        "description": "Anggota dicantumkan secara publik. Akses memungkinkan akun untuk masuk. Menambahkan yang satu tidak memberikan yang lain."
+      },
+      "content": {
+        "title": "Konten",
+        "description": "Artikel berita dan kredit produksi."
+      },
+      "broadcast": {
+        "title": "Siaran",
+        "description": "Kanal siaran Anda dan VOD pertandingan Anda."
+      },
+      "help": {
+        "title": "Butuh bantuan?",
+        "description": "Tombol ini memutar ulang tur. Beberapa halaman juga memiliki tombol Cara kerjanya dengan data Anda sendiri."
+      }
+    },
+    "rolesExplainer": {
+      "intro": "Izin tidak pernah diberikan langsung ke akun. Akun memegang peran, dan peran memuat izin.",
+      "exampleWith": "Contoh dengan",
+      "accountStep": "1. Akun",
+      "accountHint": "Seseorang yang memiliki akses ke dasbor.",
+      "holds": "Memegang",
+      "rolesStep": "2. Peran akses",
+      "rolesHint": "Satu akun dapat memegang beberapa peran.",
+      "noRole": "Tanpa peran",
+      "gives": "Yang memberikan",
+      "permissionsStep": "3. Yang dapat dilakukan akun ini",
+      "permissionCount": "{count, plural, =0 {Tidak ada izin} other {# izin}}",
+      "ceiling": "Tidak pernah melebihi yang dibuka GC Stats untuk organisasi Anda.",
+      "ceilingLinked": "Peran tidak pernah melebihi yang dibuka GC Stats. Organisasi yang tertaut ke tim selalu mendapat izin siaran, anggota, dan orang, dan tidak pernah mendapat izin berita.",
+      "verdict": {
+        "owner": "{name} adalah pemilik: semua izin yang dibuka untuk organisasi, apa pun perannya.",
+        "union": "{name} memegang beberapa peran: izinnya digabungkan.",
+        "single": "{name} hanya dapat melakukan yang diizinkan peran ini.",
+        "none": "{name} dapat membuka dasbor tetapi tidak memiliki peran, jadi tidak memiliki izin.",
+        "noneLinked": "{name} tidak memiliki peran, tetapi tetap mendapat izin yang dimiliki setiap organisasi yang tertaut ke tim."
+      }
+    },
+    "streamsExplainer": {
+      "intro": "Menambahkan kanal saja tidak cukup: kanal baru muncul di halaman pertandingan setelah ditautkan ke pertandingan itu.",
+      "exampleWith": "Contoh dengan",
+      "channelStep": "1. Kanal",
+      "channelHint": "Nama, platform, alamat, dan bahasanya.",
+      "noChannel": "Belum ada kanal",
+      "link": "Tautkan ke pertandingan",
+      "matchStep": "2. Halaman pertandingan",
+      "matchHint": "Kanal ditampilkan di halaman setiap pertandingan yang ditautkan.",
+      "linkCount": "{count, plural, =0 {Tidak ada pertandingan tertaut} other {# pertandingan tertaut}}",
+      "verdict": {
+        "noChannel": "Tambahkan kanal terlebih dahulu, lalu tautkan ke pertandingan Anda.",
+        "linked": "{name} ditampilkan di pertandingan yang tertaut.",
+        "unlinked": "{name} belum ditampilkan di mana pun: tautkan ke sebuah pertandingan."
+      },
+      "vodTitle": "Setelah pertandingan",
+      "vod": "Tayangan ulang ditambahkan di halaman VOD, untuk satu pertandingan penuh atau satu map."
+    },
+    "explainer": {
+      "titleColumn": "Jabatan",
+      "accessRoleColumn": "Peran akses",
+      "intro": "Anggota dicantumkan secara publik. Akses memungkinkan sebuah akun masuk ke dasbor. Yang satu tidak memberikan yang lain.",
+      "exampleWith": "Contoh dengan",
+      "empty": "Tambahkan anggota atau berikan akses untuk melihat cara kerjanya dengan orang orang Anda sendiri.",
+      "memberStep": "1. Anggota (pencantuman publik)",
+      "memberTitle": "{name}, jabatan: {title}",
+      "notMember": "{name} bukan anggota",
+      "visible": "Ditampilkan di halaman publik organisasi.",
+      "hidden": "Tidak ditampilkan di halaman publik organisasi.",
+      "linked": "Akun tertaut: {account}",
+      "notLinked": "Tidak ada akun tertaut",
+      "linkAccount": "Tautkan akun",
+      "openMembers": "Buka Anggota",
+      "accessStep": "2. Akses (masuk ke dasbor)",
+      "accessTitle": "Peran akses: {role}",
+      "noAccess": "Tidak ada akses",
+      "canLogIn": "Dapat membuka dasbor organisasi.",
+      "cannotLogIn": "Tidak dapat membuka dasbor organisasi.",
+      "grantAccess": "Berikan akses",
+      "verdict": {
+        "noAccount": "{name} dicantumkan di halaman publik tetapi tidak bisa masuk: tidak ada akun yang tertaut.",
+        "noAccess": "Akun {name} sudah tertaut tetapi belum memiliki akses. Menautkan akun saja tidak cukup.",
+        "both": "{name} ditampilkan di halaman publik dan bisa masuk. Jabatan dan peran akses tidak saling bergantung.",
+        "accessOnly": "{name} bisa masuk tetapi tidak ditampilkan di halaman publik karena bukan anggota."
+      },
+      "ruleTitle": "Pintasan: aturan otomatis",
+      "ruleText": "Sebuah jabatan dapat memberikan peran akses. Aturan berlaku saat anggota dengan jabatan ini ditambahkan atau ditautkan ke akun. Aturan tidak pernah menggantikan peran yang sudah dimiliki.",
+      "noRule": "Tidak ada aturan yang aktif (bawaan).",
+      "rule": "Jabatan {title} memberikan peran akses {role}.",
+      "manageRules": "Kelola aturan",
+      "ownersOnly": "Hanya pemilik yang dapat mengubah aturan ini."
+    },
     "nav": {
       "brand": "Dasbor",
       "overview": "Ikhtisar",
@@ -10328,6 +10460,139 @@
         "item": "{result} {score} vs {opponent}",
         "empty": "Belum ada hasil untuk {team}."
       }
+    }
+  },
+  "apiGuide": {
+    "title": "Panduan API",
+    "subtitle": "Kunci, batas permintaan, galat, dan webhook. Rute dan bentuk respons ada di referensi API.",
+    "back": "Dokumentasi pengembang",
+    "reference": "Referensi API",
+    "card": {
+      "title": "Panduan API",
+      "body": "Cara autentikasi, batas permintaan dan galat, serta cara menerima dan memverifikasi webhook.",
+      "badge": "Baca panduan"
+    },
+    "basics": {
+      "title": "Dasar",
+      "intro": "API ini hanya untuk membaca dan mengembalikan JSON. Setiap rute termasuk dalam satu game dan satu versi:",
+      "versions": "Versi rute yang lebih baru menambahkan data tanpa mengubah versi lama.",
+      "legacy": "URL lama tanpa game (/api/v1, /api/v2, /api/v3) masih berfungsi dan mengarah ke Valorant.",
+      "cache": "Respons dapat disimpan di cache hingga 60 detik, tidak perlu memanggil URL yang sama lebih sering."
+    },
+    "auth": {
+      "title": "Autentikasi",
+      "intro": "Setiap permintaan harus membawa kunci Anda di header x-api-key.",
+      "kinds": "Ada dua jenis kunci, kunci partner dan kunci publik. Keduanya memakai header yang sama dan menjangkau rute yang sama.",
+      "unauthorized": "Kunci yang tidak ada, tidak dikenal, atau tidak aktif dijawab dengan 401.",
+      "forbidden": "Kunci yang ditangguhkan, kunci publik yang dinonaktifkan, atau akses partner yang dicabut dijawab dengan 403."
+    },
+    "limits": {
+      "title": "Batas permintaan",
+      "intro": "Batas dihitung per menit. Batas berlaku untuk akun, bukan untuk satu sumber permintaan.",
+      "partner": "Kunci partner berbagi kuota akun atau organisasinya. Sebuah kunci juga bisa memiliki batas sendiri yang lebih rendah. Beberapa akun tidak memiliki batas.",
+      "public": "Semua kunci publik Anda berbagi {rate} permintaan per menit. Membuat lebih banyak kunci tidak menambahnya, dan nilai ini dapat berubah kapan saja.",
+      "cost": "Mencari tim, pemain, atau organisasi dihitung sebagai {cost} permintaan (rute tim, pemain, dan organisasi berdasarkan id atau nama, Valorant V2 dan League of Legends).",
+      "retry": "Jika melewati batas, API menjawab 429. Retry-After memberikan jumlah detik yang harus ditunggu, dan scope menunjukkan batas mana yang tercapai (akun atau kunci)."
+    },
+    "errors": {
+      "title": "Galat",
+      "intro": "Setiap galat memakai status HTTP yang sesuai dan isi JSON dengan pesan galat.",
+      "code": "Status",
+      "meaning": "Arti",
+      "status400": "Parameter tidak valid (misalnya id yang bukan angka, tanggal di luar format YYYY-MM-DD, atau nilai yang tidak dikenal).",
+      "status401": "Header x-api-key tidak ada, atau kunci tidak dikenal atau tidak aktif.",
+      "status403": "Kunci ditangguhkan, kunci publik dinonaktifkan, atau akses partner dicabut.",
+      "status404": "Sumber daya tidak ditemukan, atau data tidak tersedia untuk game ini.",
+      "status429": "Batas permintaan terlampaui.",
+      "status500": "Galat internal."
+    },
+    "partnerKeys": {
+      "title": "Kunci partner",
+      "intro": "Akses partner diberikan oleh tim GC Stats kepada akun atau organisasi. Akses ini memberi batas permintaan tersendiri dan webhook.",
+      "manage": "Setelah mendapat akses, Anda membuat, mengganti nama, membuat ulang, dan menghapus kunci sendiri dari Dashboard.",
+      "permission": "Untuk organisasi, Anda memerlukan izin mengelola kunci API.",
+      "secret": "Kunci hanya ditampilkan sekali, saat dibuat atau dibuat ulang. Segera salin. Membuat ulang akan langsung menghentikan kunci lama.",
+      "stats": "Setiap kunci memiliki halaman statistik: volume permintaan, latensi, galat, dan rute yang dipanggil.",
+      "remove": "Menghapus kunci juga menghapus webhook-nya.",
+      "link": "Buka kunci API saya"
+    },
+    "publicKeys": {
+      "title": "Kunci publik",
+      "intro": "Akun GC Stats mana pun dapat membuat kunci publik gratis dari pengaturannya, tanpa menunggu tim.",
+      "fields": "Anda mencantumkan produk atau perusahaan yang akan memakai data ({nameMin} hingga {nameMax} karakter) dan deskripsi penggunaan ({usageMin} hingga {usageMax} karakter).",
+      "max": "Kunci aktif per akun: maksimal {max}. Kunci yang ditangguhkan tetap memakai slot.",
+      "secret": "Kunci publik hanya ditampilkan sekali dan tidak dapat dibuat ulang. Cabut lalu buat yang baru.",
+      "noWebhooks": "Kunci publik tidak memiliki webhook.",
+      "status": "Status",
+      "effect": "Artinya",
+      "active": "Aktif",
+      "activeEffect": "Kunci berfungsi. Anda dapat mencabutnya kapan saja.",
+      "revoked": "Dicabut",
+      "revokedEffect": "Kunci tidak berfungsi lagi dan slotnya kosong.",
+      "suspended": "Ditangguhkan",
+      "suspendedEffect": "Ditangguhkan oleh tim: dijawab dengan 403 dan Anda tidak dapat mencabutnya. Hubungi kami di Discord agar dipulihkan.",
+      "blocked": "Jika tim memblokir akses API akun Anda, semua kunci publik Anda dicabut dan Anda tidak dapat membuat yang baru.",
+      "link": "Buat kunci publik"
+    },
+    "webhooks": {
+      "title": "Webhook",
+      "intro": "Daripada terus memanggil API, kunci partner dapat mendaftarkan endpoint HTTPS: GC Stats lalu mengirim POST ke sana saat data berubah.",
+      "manageTitle": "Mengelola endpoint",
+      "managePersonal": "Kunci pribadi: di Dashboard, buka Kunci API lalu Webhook.",
+      "manageOrganization": "Kunci organisasi: buka Webhook di bilah samping organisasi. Anda memerlukan izin mengelola kunci API.",
+      "endpointLimit": "Satu akun atau organisasi dapat memiliki hingga {max} endpoint, gabungan semua kunci.",
+      "actions": "Untuk setiap endpoint, Anda dapat mengedit, mengaktifkan atau menonaktifkan, mengirim tes, menampilkan atau memperbarui secret, dan menghapusnya. Pengiriman terbaru dapat dikirim ulang.",
+      "keyRemoved": "Menghapus atau menonaktifkan kunci akan menghapus endpoint-nya.",
+      "urlTitle": "URL endpoint",
+      "urlHttps": "URL harus menggunakan HTTPS.",
+      "urlPublic": "URL harus mengarah ke alamat publik. Alamat lokal dan privat ditolak, dan diperiksa lagi pada setiap pengiriman.",
+      "urlFormat": "Tanpa nama pengguna atau kata sandi, dan maksimal {max} karakter.",
+      "urlRedirect": "Pengalihan tidak diikuti.",
+      "kindTitle": "Jenis endpoint",
+      "kindStandard": "Standard: POST JSON bertanda tangan berisi event yang Anda pilih.",
+      "kindDiscord": "Discord: menerima URL webhook Discord, hanya menerima roster.updated dan memposting tautan tweet di kanal Anda, tanpa tanda tangan.",
+      "eventsTitle": "Event",
+      "event": "Event",
+      "sentWhen": "Dikirim saat",
+      "events": {
+        "match_created": "Pertandingan dibuat.",
+        "match_updated": "Pertandingan berubah, termasuk skor atau status salah satu map-nya.",
+        "tournament_created": "Turnamen dibuat.",
+        "tournament_updated": "Turnamen berubah.",
+        "team_updated": "Tim berubah.",
+        "player_updated": "Pemain berubah.",
+        "roster_updated": "Perubahan roster divalidasi oleh tim kami."
+      },
+      "delivery": "Perubahan dikirim kira kira setiap menit. Payload berisi entitas sebagaimana adanya saat pengiriman masuk antrean, bukan selisihnya. Entitas yang disembunyikan atau dihapus tidak pernah dikirim.",
+      "order": "Pengiriman bisa tiba tidak berurutan: andalkan occurred_at dan datanya sendiri.",
+      "valorantOnly": "Webhook hanya mencakup data Valorant.",
+      "filtersTitle": "Filter",
+      "filtersIntro": "Filter kosong meloloskan semuanya. Semua filter yang Anda atur harus cocok.",
+      "filterRegions": "Wilayah turnamen (maksimal {max}): hanya event pertandingan dan turnamen.",
+      "filterOfficial": "Resmi, tidak resmi, atau keduanya: hanya event pertandingan dan turnamen.",
+      "filterTeams": "Tim (maksimal {max}): semua event, termasuk pemain yang saat ini berada di tim tersebut.",
+      "filterNoTournament": "Pertandingan tanpa turnamen dikecualikan begitu filter wilayah atau resmi diatur.",
+      "requestTitle": "Permintaan",
+      "header": "Header",
+      "value": "Nilai",
+      "headerEvent": "Nama event.",
+      "headerDelivery": "Id pengiriman. Tetap sama saat dicoba ulang: gunakan untuk mengabaikan duplikat.",
+      "headerTimestamp": "Waktu Unix percobaan, dalam detik.",
+      "headerSignature": "sha256= diikuti tanda tangan dalam heksadesimal.",
+      "payloadExample": "Contoh payload",
+      "payloadData": "Untuk event pertandingan, turnamen, tim, dan pemain, data memiliki bidang yang sama dengan dataset OpenData yang sesuai. region dan official hanya ada pada event pertandingan dan turnamen.",
+      "rosterExample": "Perubahan roster",
+      "pingExample": "Tes yang dikirim dari Dashboard",
+      "signatureTitle": "Memverifikasi tanda tangan",
+      "signatureIntro": "Setiap endpoint standard memiliki secret sendiri (diawali whsec_), yang digunakan untuk menandatangani setiap pengiriman:",
+      "verifyRaw": "Hitung tanda tangan dari isi mentah, persis seperti yang diterima.",
+      "verifyCompare": "Bandingkan dengan perbandingan berwaktu konstan.",
+      "verifyAge": "Tolak timestamp lama (misalnya lebih dari 5 menit) untuk mencegah pengiriman ulang berbahaya.",
+      "retryTitle": "Respons dan percobaan ulang",
+      "respond": "Jawab dengan status 2xx dalam 10 detik, lalu lakukan pekerjaan berat setelahnya.",
+      "retries": "Pengiriman yang gagal dicoba ulang setelah 1 menit, 5 menit, 30 menit, 2 jam, lalu 6 jam. Setelah 6 percobaan ini, pengiriman ditandai gagal. Tes yang gagal tidak dicoba ulang.",
+      "disable": "Setelah 20 percobaan gagal berturut turut, endpoint dimatikan. Perbaiki lalu aktifkan lagi. Respons 429 tidak dihitung.",
+      "history": "Pengiriman yang sudah selesai disimpan selama 30 hari."
     }
   }
 }
