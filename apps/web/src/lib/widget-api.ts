@@ -12,7 +12,7 @@
 import { NextResponse } from "next/server";
 import type { WidgetSearchParams } from "@/lib/widget-params";
 
-export const SITE_URL = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+export const SITE_URL = (process.env.SITE_URL ?? "http://localhost:3100").replace(/\/$/, "");
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",

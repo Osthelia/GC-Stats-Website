@@ -192,6 +192,38 @@
           "error"
         ]
       },
+      "RateLimitResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "API key rate limit exceeded, set on this key only"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "account",
+              "key"
+            ],
+            "description": "account: the limit shared by all the keys of the account. key: the limit of this key only."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Requests allowed per window for this scope.",
+            "example": 120
+          },
+          "windowSeconds": {
+            "type": "integer",
+            "example": 60
+          }
+        },
+        "required": [
+          "error",
+          "scope",
+          "limit",
+          "windowSeconds"
+        ]
+      },
       "PlayerTeamHistoryEntry": {
         "type": "object",
         "properties": {
@@ -4448,11 +4480,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -4529,11 +4561,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -4613,11 +4645,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -4682,11 +4714,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -4806,11 +4838,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -4925,11 +4957,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -5042,11 +5074,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -5113,11 +5145,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -5194,11 +5226,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -5275,11 +5307,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -5344,11 +5376,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -5461,11 +5493,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -5578,11 +5610,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -5697,11 +5729,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -5821,11 +5853,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -5994,11 +6026,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -6067,11 +6099,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -6148,11 +6180,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -6219,11 +6251,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -6298,11 +6330,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -6379,11 +6411,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -6460,11 +6492,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -6621,11 +6653,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -6804,11 +6836,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -6986,11 +7018,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -7169,11 +7201,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -7351,11 +7383,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -7523,11 +7555,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -7694,11 +7726,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -7784,11 +7816,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -7873,11 +7905,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -7952,11 +7984,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -8034,11 +8066,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -8114,11 +8146,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -8186,11 +8218,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -8369,11 +8401,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -8553,11 +8585,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -8693,11 +8725,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -8830,11 +8862,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -8910,11 +8942,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -8982,11 +9014,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -9165,11 +9197,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -9349,11 +9381,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -9454,11 +9486,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -9556,11 +9588,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -9680,11 +9712,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -9803,11 +9835,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -9882,11 +9914,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -9953,11 +9985,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -10125,11 +10157,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -10298,11 +10330,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -10438,11 +10470,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -10575,11 +10607,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -10743,11 +10775,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -10910,11 +10942,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -10990,11 +11022,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -11062,11 +11094,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -11221,11 +11253,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -11380,11 +11412,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -11541,11 +11573,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -11670,11 +11702,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -11797,11 +11829,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -11947,11 +11979,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -12028,11 +12060,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -12155,11 +12187,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -12235,11 +12267,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -12307,11 +12339,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -12490,11 +12522,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -12672,11 +12704,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -12775,11 +12807,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -12877,11 +12909,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -13004,11 +13036,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -13084,11 +13116,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -13156,11 +13188,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -13339,11 +13371,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -13521,11 +13553,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -13671,11 +13703,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -13750,11 +13782,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -13821,11 +13853,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -13993,11 +14025,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -14164,11 +14196,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -14254,11 +14286,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -14343,11 +14375,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -14504,11 +14536,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -14584,11 +14616,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -14656,11 +14688,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -14815,11 +14847,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -14974,11 +15006,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -15055,11 +15087,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -15493,11 +15525,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -15726,11 +15758,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -15958,11 +15990,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -16190,11 +16222,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }
@@ -16421,11 +16453,11 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for this API key.",
+            "description": "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/RateLimitResponse"
                 }
               }
             }

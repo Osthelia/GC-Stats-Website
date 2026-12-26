@@ -66,18 +66,18 @@ export async function updateOpenDataSettings(input: OpenDataSettingsInput): Prom
 }
 export type PublicApiSettingsFieldErrors = Partial<Record<keyof PublicApiConfig, "required" | "invalid" | "outOfRange">>;
 export type PublicApiSettingsResult = { ok: true; config: PublicApiConfig } | { ok: false; fieldErrors: PublicApiSettingsFieldErrors };
-export async function updatePublicApiSettings(input: { enabled: unknown; ratePerSecond: unknown; maxKeysPerUser: unknown }): Promise<PublicApiSettingsResult> {
+export async function updatePublicApiSettings(input: { enabled: unknown; ratePerMinute: unknown; maxKeysPerUser: unknown }): Promise<PublicApiSettingsResult> {
   const access = await requireActorPermission(PERMISSIONS.settingsManage);
   const fieldErrors: PublicApiSettingsFieldErrors = {};
   if (typeof input.enabled !== "boolean") fieldErrors.enabled = "invalid";
-  const rateError = validateLimit(input.ratePerSecond, PUBLIC_API_LIMIT_BOUNDS.ratePerSecond);
-  if (rateError) fieldErrors.ratePerSecond = rateError;
+  const rateError = validateLimit(input.ratePerMinute, PUBLIC_API_LIMIT_BOUNDS.ratePerMinute);
+  if (rateError) fieldErrors.ratePerMinute = rateError;
   const maxKeysError = validateLimit(input.maxKeysPerUser, PUBLIC_API_LIMIT_BOUNDS.maxKeysPerUser);
   if (maxKeysError) fieldErrors.maxKeysPerUser = maxKeysError;
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
   const config: PublicApiConfig = {
     enabled: input.enabled as boolean,
-    ratePerSecond: input.ratePerSecond as number,
+    ratePerMinute: input.ratePerMinute as number,
     maxKeysPerUser: input.maxKeysPerUser as number,
   };
   const before = await readPublicApiConfig();

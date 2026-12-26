@@ -11,14 +11,17 @@
  */
 import { eq } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
-import { apiKeys } from "@gc-stats/db";
+import { apiKeys, partnerApiAccounts } from "@gc-stats/db";
 import { hashApiKey } from "@/lib/api-key-crypto";
+import { partnerAccountOfKey, type PartnerAccount } from "@/lib/partner-api/accounts";
 export type ResolvedApiKey = {
   id: number;
   clientName: string;
   rateLimit: number | null;
   kind: "partner" | "public";
   userId: string | null;
+  /** Partner access of the key's owner, `null` for public keys and for owners whose access was removed. */
+  account: PartnerAccount | null;
 };
 /** A suspended key is told so instead of getting a plain 401. */
 export type ApiKeyLookup = ResolvedApiKey | { suspended: true } | null;
@@ -32,14 +35,19 @@ async function lookupApiKey(hash: string): Promise<ApiKeyLookup> {
       kind: apiKeys.kind,
       userId: apiKeys.userId,
       suspendedAt: apiKeys.suspendedAt,
+      accountId: partnerApiAccounts.id,
+      accountRateLimit: partnerApiAccounts.rateLimit,
     })
     .from(apiKeys)
+    .leftJoin(partnerApiAccounts, partnerAccountOfKey())
     .where(eq(apiKeys.keyHash, hash))
     .limit(1);
   if (!row) return null;
   if (row.suspendedAt) return { suspended: true };
   if (!row.isActive) return null;
-  return { id: row.id, clientName: row.clientName, rateLimit: row.rateLimit, kind: row.kind === "public" ? "public" : "partner", userId: row.userId };
+  const kind = row.kind === "public" ? "public" : "partner";
+  const account = kind === "partner" && row.accountId !== null ? { id: row.accountId, rateLimit: row.accountRateLimit } : null;
+  return { id: row.id, clientName: row.clientName, rateLimit: row.rateLimit, kind, userId: row.userId, account };
 }
 /** Validates the `x-api-key` header against `api_key`, `null` when missing, unknown or inactive. */
 export async function resolveApiKey(request: Request): Promise<ApiKeyLookup> {

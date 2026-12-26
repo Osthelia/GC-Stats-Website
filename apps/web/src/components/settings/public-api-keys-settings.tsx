@@ -83,14 +83,14 @@ export function PublicApiKeysSettings({
   blocked,
   discordUrl,
   enabled,
-  ratePerSecond,
+  ratePerMinute,
   maxKeys,
 }: {
   keys: PublicApiKeyRow[];
   blocked: boolean;
   discordUrl: string;
   enabled: boolean;
-  ratePerSecond: number;
+  ratePerMinute: number;
   maxKeys: number;
 }) {
   const t = useTranslations("accountSettings.publicApi");
@@ -151,7 +151,7 @@ export function PublicApiKeysSettings({
       <div className="flex gap-3 rounded-[12px] border border-[#e4ae22]/30 bg-[#e4ae22]/5 p-4">
         <AlertTriangle className="mt-0.5 size-5 flex-none text-[#e4ae22]" />
         <div className="flex flex-col gap-1.5 text-[13.5px] leading-[1.6] text-neutral-300">
-          <p>{t("notice.rateLimit", { rate: ratePerSecond })}</p>
+          <p>{t("notice.rateLimit", { rate: ratePerMinute })}</p>
           <p>{t("notice.stable")}</p>
           <p>{t("notice.noWebhooks")}</p>
           <Link href="/developers-doc" className="w-fit font-semibold text-[#e4ae22] underline-offset-4 transition-colors hover:underline active:opacity-70">

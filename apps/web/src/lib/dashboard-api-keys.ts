@@ -10,7 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, asc, count, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, count, eq, inArray, isNull, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { apiKeys, apiRequestLog } from "@gc-stats/db";
 import { getApiKeysOverview, type ApiKeysOverview } from "@/lib/api-key-stats";
@@ -43,7 +43,7 @@ export async function listOrganizationApiKeys(organizationId: number): Promise<D
       kind: sql<"partner" | "public">`${apiKeys.kind}`,
     })
     .from(apiKeys)
-    .where(eq(apiKeys.organizationId, organizationId))
+    .where(and(eq(apiKeys.organizationId, organizationId), isNull(apiKeys.deletedAt)))
     .orderBy(asc(apiKeys.clientName));
 
   if (rows.length === 0) return [];
@@ -64,9 +64,14 @@ export async function listOrganizationApiKeys(organizationId: number): Promise<D
 }
 
 export async function getOrganizationApiKeysOverview(organizationId: number): Promise<ApiKeysOverview> {
-  const orgKeys = await db.select({ id: apiKeys.id, isActive: apiKeys.isActive }).from(apiKeys).where(eq(apiKeys.organizationId, organizationId));
-  const activeKeyIds = orgKeys.filter((k) => k.isActive).map((k) => k.id);
-  return getApiKeysOverview(activeKeyIds);
+  const orgKeys = await db
+    .select({ id: apiKeys.id, isActive: apiKeys.isActive, deletedAt: apiKeys.deletedAt })
+    .from(apiKeys)
+    .where(eq(apiKeys.organizationId, organizationId));
+  return getApiKeysOverview(
+    orgKeys.filter((k) => k.isActive).map((k) => k.id),
+    orgKeys.filter((k) => k.deletedAt).map((k) => k.id),
+  );
 }
 
 export async function getOrganizationApiKey(organizationId: number, apiKeyId: number): Promise<DashboardApiKeyRow | null> {
@@ -80,7 +85,7 @@ export async function getOrganizationApiKey(organizationId: number, apiKeyId: nu
       kind: sql<"partner" | "public">`${apiKeys.kind}`,
     })
     .from(apiKeys)
-    .where(and(eq(apiKeys.id, apiKeyId), eq(apiKeys.organizationId, organizationId)))
+    .where(and(eq(apiKeys.id, apiKeyId), eq(apiKeys.organizationId, organizationId), isNull(apiKeys.deletedAt)))
     .limit(1);
   if (!row) return null;
   return { ...row, keyHashPreview: row.keyHash.slice(0, 10), requestCount: 0 };

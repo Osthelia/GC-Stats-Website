@@ -53,7 +53,7 @@ export default async function AdminApiKeyStatsPage({ params }: { params: Promise
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <Link
-          href={publicKey ? "/admin/api-keys/public" : "/admin/api-keys"}
+          href={publicKey ? "/admin/api-keys/public" : "/admin/api-keys/partner"}
           className="flex w-fit items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-4" />

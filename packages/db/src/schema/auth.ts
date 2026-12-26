@@ -203,8 +203,23 @@ export const apiKeys = pgTable("api_key", {
   usageDescription: text("usage_description"),
   // Suspended by an admin, only an admin can lift it (the owner is told to ask on Discord).
   suspendedAt: timestamp("suspended_at", { withTimezone: true }),
+  // Deleted partner keys are kept (inactive and hidden) so their traffic stays in the owner's usage figures.
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+// Partner API access of an account or organization: exactly one owner (CHECK and organization FK added in the
+// migration, as for api_key). No row means no partner access. `rateLimit` is the per minute budget shared by all of
+// the owner's partner keys, null = unlimited.
+export const partnerApiAccounts = pgTable("partner_api_accounts", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  userId: text("user_id")
+    .unique()
+    .references(() => users.id, { onDelete: "cascade" }),
+  organizationId: bigint("organization_id", { mode: "number" }).unique(),
+  rateLimit: bigint("rate_limit", { mode: "number" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const apiKeyReveals = pgTable("api_key_reveals", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
   apiKeyId: bigint("api_key_id", { mode: "number" })

@@ -12,7 +12,7 @@ import { NextResponse, after } from "next/server";
 import { db } from "@gc-stats/db/client";
 import { apiRequestLog, GameFeatureUnavailableError } from "@gc-stats/db";
 import { resolveApiKey } from "./auth";
-import { checkRateLimit } from "./rate-limit";
+import { checkRateLimit, type RateLimitVerdict } from "./rate-limit";
 import { getPublicApiConfig } from "@/lib/public-api/config";
 import { hiddenGamePathGate } from "@/lib/api/game-gate";
 /** Thrown by a query/route to short-circuit `withApiV1` with a specific status (400 bad params, ...). */
@@ -64,6 +64,16 @@ function logRequest(request: Request, endpointTemplate: string, apiKeyId: number
       .catch((err) => console.error("Failed to log API v1 request", err)),
   );
 }
+/** 429 naming which limit was hit: the account's (all its keys together) or this key's own. */
+function rateLimitedResponse({ scope, limit, windowSeconds, retryAfter }: Extract<RateLimitVerdict, { ok: false }>): NextResponse {
+  const error =
+    scope === "account" ? "Account rate limit exceeded, shared by all the API keys of this account" : "API key rate limit exceeded, set on this key only";
+  return NextResponse.json(
+    { error, scope, limit, windowSeconds },
+    { status: 429, headers: { "Retry-After": String(retryAfter), "X-RateLimit-Scope": scope, "X-RateLimit-Limit": String(limit) } },
+  );
+}
+
 /**
  * Auth (`x-api-key`) + rate limit + logging wrapper for every `/api/v1`
  * route. `endpointTemplate` is the route's path *shape* (e.g. "/v1/teams/:id"),
@@ -94,9 +104,14 @@ export async function withApiV1<T>(request: Request, endpointTemplate: string, h
     logRequest(request, endpointTemplate, key.id, startedAt, 403);
     return NextResponse.json({ error: "Public API keys are currently disabled" }, { status: 403 });
   }
-  if (!(await checkRateLimit(key, publicConfig?.ratePerSecond ?? 0, cost))) {
+  if (key.kind === "partner" && !key.account) {
+    logRequest(request, endpointTemplate, key.id, startedAt, 403);
+    return NextResponse.json({ error: "This account no longer has partner API access, contact us on Discord" }, { status: 403 });
+  }
+  const verdict = await checkRateLimit(key, publicConfig?.ratePerMinute ?? 0, cost);
+  if (!verdict.ok) {
     logRequest(request, endpointTemplate, key.id, startedAt, 429);
-    return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429, headers: { "Retry-After": publicConfig ? "1" : "60" } });
+    return rateLimitedResponse(verdict);
   }
   try {
     const result = await cachedResult(request, handler);

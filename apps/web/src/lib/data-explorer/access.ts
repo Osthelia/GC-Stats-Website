@@ -13,9 +13,10 @@
 import { cache } from "react";
 import { and, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { apiKeys, organizationAccess, PERMISSIONS, sanctions, users } from "@gc-stats/db";
+import { apiKeys, organizationAccess, partnerApiAccounts, PERMISSIONS, sanctions, users } from "@gc-stats/db";
 import { getGlobalAccess, hasAccess } from "@/lib/rbac";
 import { getCurrentUserId } from "@/lib/session";
+import { partnerAccountOfKey } from "@/lib/partner-api/accounts";
 import { accessDenial, explorerTier, type AccessDenial } from "./access-rules";
 import { getExplorerConfig } from "./config";
 import type { ExplorerTier } from "./config-shared";
@@ -23,12 +24,13 @@ import { getExplorerOrgs } from "./org-access";
 
 export type ExplorerAccess = { ok: true; userId: string | null; tier: ExplorerTier } | { ok: false; reason: AccessDenial | "sanctioned" };
 
-/** An active partner key, their own or one of an organization they have access to. */
+/** An active partner key with partner access, their own or one of an organization they have access to. */
 async function isApiPartner(userId: string): Promise<boolean> {
   const theirOrgs = db.select({ id: organizationAccess.organizationId }).from(organizationAccess).where(eq(organizationAccess.userId, userId));
   const [key] = await db
     .select({ id: apiKeys.id })
     .from(apiKeys)
+    .innerJoin(partnerApiAccounts, partnerAccountOfKey())
     .where(
       and(
         eq(apiKeys.kind, "partner"),

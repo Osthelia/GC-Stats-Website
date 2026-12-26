@@ -24,6 +24,37 @@ export function parseSampleRate(raw: string | undefined): number | undefined {
   return rate > 0 && rate <= 1 ? rate : undefined;
 }
 
+const FAILED_QUERY = "Failed query: ";
+// Drizzle appends the bound values to its message: personal data, and different on every occurrence.
+const QUERY_PARAMS = /\nparams:[\s\S]*$/;
+
+type ScrubbableEvent = {
+  exception?: { values?: { value?: string }[] };
+  breadcrumbs?: { message?: string; data?: unknown }[];
+  fingerprint?: string[];
+};
+
+/** Removes the bound values of failed queries and groups them by statement and cause. */
+export function scrubFailedQuery<T extends ScrubbableEvent>(event: T): T {
+  for (const crumb of event.breadcrumbs ?? []) {
+    if (!crumb.message?.includes(FAILED_QUERY)) continue;
+    crumb.message = crumb.message.replace(QUERY_PARAMS, "");
+    // The console arguments repeat the values.
+    delete crumb.data;
+  }
+
+  const values = event.exception?.values ?? [];
+  let query: string | undefined;
+  for (const exception of values) {
+    if (!exception.value?.startsWith(FAILED_QUERY)) continue;
+    exception.value = exception.value.replace(QUERY_PARAMS, "");
+    query = exception.value;
+  }
+  // The deepest cause comes first.
+  if (query) event.fingerprint = [query, values[0]?.value ?? ""];
+  return event;
+}
+
 export function sentryOptions({ dsn, environment, tracesSampleRate }: SentrySettings) {
   return {
     dsn,
@@ -43,5 +74,6 @@ export function sentryOptions({ dsn, environment, tracesSampleRate }: SentrySett
       genAI: { inputs: false, outputs: false },
     },
     ignoreSpans: [PROBE_PATH],
+    beforeSend: <T extends ScrubbableEvent>(event: T) => scrubFailedQuery(event),
   };
 }

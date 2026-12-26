@@ -13,9 +13,9 @@
 "use server";
 
 import crypto from "node:crypto";
-import { and, count, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNull } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { apiKeys, valorantTables, webhookDeliveries, webhookEndpoints, ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
+import { apiKeys, partnerApiAccounts, valorantTables, webhookDeliveries, webhookEndpoints, ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 import { requireApiKeyActor, requireDashboardOrgActorPermission } from "@/lib/dashboard-rbac";
 import { logActivity } from "@/lib/activity-log";
 import { decrypt, encrypt } from "@/lib/encryption";
@@ -26,6 +26,8 @@ import { DEFAULT_GAME } from "@gc-stats/db/game";
 import { searchTeamsQuery } from "@/lib/team-search";
 import type { TeamPickerResult } from "@/lib/team-search";
 import { isDiscordWebhookUrl, validateWebhookUrl, type WebhookUrlError } from "@/lib/webhooks/url-guard";
+import { countOwnerWebhookEndpoints } from "@/lib/webhooks/endpoints";
+import { accountOwnerCondition, getPartnerAccount, type ApiKeyOwner } from "@/lib/partner-api/accounts";
 import {
   ROSTER_WEBHOOK_EVENT,
   WEBHOOK_KINDS,
@@ -58,18 +60,22 @@ export type WebhookFieldErrors = Partial<{
   filterOfficial: "invalid";
 }>;
 
-type ActionError = "notFound" | "tooManyEndpoints" | "invalid" | "keyInactive";
+type ActionError = "notFound" | "tooManyEndpoints" | "invalid" | "keyInactive" | "noPartnerAccess";
 export type SaveWebhookResult = { ok: true; secret?: string } | { ok: false; error: ActionError; fieldErrors?: WebhookFieldErrors };
-export type WebhookSimpleResult = { ok: true } | { ok: false; error: "notFound" };
+export type WebhookSimpleResult = { ok: true } | { ok: false; error: "notFound" | "noPartnerAccess" };
 export type WebhookSecretResult = { ok: true; secret: string } | { ok: false; error: "notFound" };
-export type WebhookSendResult = { ok: true; delivered: boolean; statusCode: number | null; error: string | null } | { ok: false; error: "notFound" | "busy" };
+export type WebhookSendResult =
+  { ok: true; delivered: boolean; statusCode: number | null; error: string | null } | { ok: false; error: "notFound" | "busy" | "noPartnerAccess" };
 
 function generateSecret(): string {
   return `whsec_${crypto.randomBytes(32).toString("base64url")}`;
 }
 
+const toOwner = (scope: WebhookKeyScope, userId: string): ApiKeyOwner =>
+  scope.organizationId != null ? { type: "organization", organizationId: scope.organizationId } : { type: "user", userId };
+
 /** Checks the actor may manage this partner key, throws when not signed in or not allowed. */
-async function authorizeKey(scope: WebhookKeyScope): Promise<{ userId: string; keyActive: boolean } | null> {
+async function authorizeKey(scope: WebhookKeyScope): Promise<{ userId: string; keyActive: boolean; partner: boolean } | null> {
   if (!Number.isInteger(scope.apiKeyId) || scope.apiKeyId <= 0) return null;
   const actor =
     scope.organizationId != null
@@ -78,11 +84,13 @@ async function authorizeKey(scope: WebhookKeyScope): Promise<{ userId: string; k
   const [key] = await db
     .select({ userId: apiKeys.userId, organizationId: apiKeys.organizationId, kind: apiKeys.kind, isActive: apiKeys.isActive })
     .from(apiKeys)
-    .where(eq(apiKeys.id, scope.apiKeyId))
+    .where(and(eq(apiKeys.id, scope.apiKeyId), isNull(apiKeys.deletedAt)))
     .limit(1);
   if (!key || key.kind !== "partner") return null;
   const owned = scope.organizationId != null ? key.organizationId === scope.organizationId : key.userId === actor.userId;
-  return owned ? { userId: actor.userId, keyActive: key.isActive } : null;
+  if (!owned) return null;
+  const partner = (await getPartnerAccount(toOwner(scope, actor.userId))) !== null;
+  return { userId: actor.userId, keyActive: key.isActive, partner };
 }
 
 async function findEndpoint(apiKeyId: number, endpointId: unknown) {
@@ -168,27 +176,38 @@ export async function createWebhookEndpoint(scope: WebhookKeyScope, input: Webho
   if (!actor) return { ok: false, error: "notFound" };
   // Deactivating a key deletes its webhooks, none can be added back meanwhile.
   if (!actor.keyActive) return { ok: false, error: "keyInactive" };
+  if (!actor.partner) return { ok: false, error: "noPartnerAccess" };
 
   const validated = await validateInput(input);
   if (!validated.ok) return { ok: false, error: "invalid", fieldErrors: validated.fieldErrors };
 
-  const [{ total } = { total: 0 }] = await db.select({ total: count() }).from(webhookEndpoints).where(eq(webhookEndpoints.apiKeyId, scope.apiKeyId));
-  if (total >= WEBHOOK_LIMITS.endpointsPerKey) return { ok: false, error: "tooManyEndpoints" };
-
+  const owner = toOwner(scope, actor.userId);
   const secret = generateSecret();
-  const [row] = await db
-    .insert(webhookEndpoints)
-    .values({ apiKeyId: scope.apiKeyId, ...validated.value, secretEncrypted: encrypt(secret) })
-    .returning({ id: webhookEndpoints.id });
-  if (!row) throw new Error("webhook endpoint insert returned no row");
-  await logActivity({
-    subject: "apiKey",
-    subjectId: scope.apiKeyId,
-    event: "updated",
-    description: `Created webhook #${row.id} on API key #${scope.apiKeyId}`,
-    actorUserId: actor.userId,
-    properties: { section: "webhook", webhookId: row.id },
+  const failure = await db.transaction(async (tx): Promise<ActionError | null> => {
+    // Locking the account serializes the creations of all its keys, so the cap cannot be exceeded.
+    const [account] = await tx.select({ id: partnerApiAccounts.id }).from(partnerApiAccounts).where(accountOwnerCondition(owner)).for("update");
+    if (!account) return "noPartnerAccess";
+    if ((await countOwnerWebhookEndpoints(owner, tx)) >= WEBHOOK_LIMITS.endpointsPerAccount) return "tooManyEndpoints";
+
+    const [row] = await tx
+      .insert(webhookEndpoints)
+      .values({ apiKeyId: scope.apiKeyId, ...validated.value, secretEncrypted: encrypt(secret) })
+      .returning({ id: webhookEndpoints.id });
+    if (!row) throw new Error("webhook endpoint insert returned no row");
+    await logActivity(
+      {
+        subject: "apiKey",
+        subjectId: scope.apiKeyId,
+        event: "updated",
+        description: `Created webhook #${row.id} on API key #${scope.apiKeyId}`,
+        actorUserId: actor.userId,
+        properties: { section: "webhook", webhookId: row.id },
+      },
+      tx,
+    );
+    return null;
   });
+  if (failure) return { ok: false, error: failure };
   // A Discord endpoint is not signed, its secret is never used.
   return { ok: true, secret: validated.value.kind === "standard" ? secret : undefined };
 }
@@ -197,6 +216,7 @@ export async function updateWebhookEndpoint(scope: WebhookKeyScope, endpointId: 
   const actor = await authorizeKey(scope);
   const endpoint = actor ? await findEndpoint(scope.apiKeyId, endpointId) : null;
   if (!actor || !endpoint) return { ok: false, error: "notFound" };
+  if (!actor.partner) return { ok: false, error: "noPartnerAccess" };
 
   const validated = await validateInput(input);
   if (!validated.ok) return { ok: false, error: "invalid", fieldErrors: validated.fieldErrors };
@@ -229,6 +249,7 @@ export async function setWebhookEndpointActive(scope: WebhookKeyScope, endpointI
   const actor = await authorizeKey(scope);
   const endpoint = actor ? await findEndpoint(scope.apiKeyId, endpointId) : null;
   if (!actor || !endpoint || typeof active !== "boolean") return { ok: false, error: "notFound" };
+  if (active && !actor.partner) return { ok: false, error: "noPartnerAccess" };
 
   await db
     .update(webhookEndpoints)
@@ -295,6 +316,7 @@ export async function sendWebhookTest(scope: WebhookKeyScope, endpointId: unknow
   const actor = await authorizeKey(scope);
   const endpoint = actor ? await findEndpoint(scope.apiKeyId, endpointId) : null;
   if (!actor || !endpoint) return { ok: false, error: "notFound" };
+  if (!actor.partner) return { ok: false, error: "noPartnerAccess" };
 
   const payload = { event: "ping", occurred_at: new Date().toISOString(), data: { webhook_id: endpoint.id, message: "GC Stats webhook test" } };
   const result = await sendTestPing(endpoint.id, payload);
@@ -312,6 +334,7 @@ export async function redeliverWebhook(scope: WebhookKeyScope, deliveryId: unkno
     .where(and(eq(webhookDeliveries.id, deliveryId), eq(webhookEndpoints.apiKeyId, scope.apiKeyId)))
     .limit(1);
   if (!owned) return { ok: false, error: "notFound" };
+  if (!actor.partner) return { ok: false, error: "noPartnerAccess" };
 
   const result = await sendDeliveryNow(owned.id);
   if (!result) return { ok: false, error: "busy" };

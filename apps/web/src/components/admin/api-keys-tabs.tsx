@@ -7,7 +7,7 @@
  */
 
 import { getTranslations } from "next-intl/server";
-import { Handshake, KeyRound, Settings } from "lucide-react";
+import { Gauge, Handshake, KeyRound, Settings } from "lucide-react";
 import { PERMISSIONS } from "@gc-stats/db";
 import { Link } from "@/i18n/navigation";
 import { getGlobalAccess, hasAccess } from "@/lib/rbac";
@@ -15,12 +15,13 @@ import { getCurrentUserId } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
 const TABS = [
-  { key: "partner", href: "/admin/api-keys", icon: Handshake },
+  { key: "accounts", href: "/admin/api-keys", icon: Gauge },
+  { key: "partner", href: "/admin/api-keys/partner", icon: Handshake },
   { key: "public", href: "/admin/api-keys/public", icon: KeyRound },
   { key: "settings", href: "/admin/api-keys/settings", icon: Settings },
 ] as const;
 
-/** Switches between the partner keys, the public keys and the API settings, each shown to those who may open it. */
+/** Switches between the partner accounts, the partner keys, the public keys and the API settings, each shown to those who may open it. */
 export async function ApiKeysTabs({ active }: { active: (typeof TABS)[number]["key"] }) {
   const t = await getTranslations("admin.apiKeys.tabs");
   const userId = await getCurrentUserId();

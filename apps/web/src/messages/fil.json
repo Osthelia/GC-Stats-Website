@@ -514,7 +514,7 @@
       "title": "Mga API key",
       "subtitle": "Gumawa ng libreng public API key para magamit ang GC Stats API sa iyong project.",
       "notice": {
-        "rateLimit": "Limitado ang mga public key sa {rate} request bawat segundo bawat account, hati sa lahat ng iyong key. Maaaring magbago ang limitasyong ito anumang oras, nang walang abiso.",
+        "rateLimit": "Limitado ang mga public key sa {rate} request bawat minuto bawat account, hati sa lahat ng iyong key. Maaaring magbago ang limitasyong ito anumang oras, nang walang abiso.",
         "stable": "Ang tanging paraan para magkaroon ng stable na limit ay humiling ng partner API key sa GC Stats team.",
         "noWebhooks": "Walang access sa webhooks ang mga public key, nakalaan ang mga ito para sa mga partner key.",
         "requestPartner": "Humiling ng partner API key"
@@ -1085,7 +1085,7 @@
       "title": "Public API key",
       "body": "Kahit anong GC Stats account ay puwedeng gumawa ng libreng public key sa loob ng ilang segundo, nang hindi naghihintay sa amin.",
       "step1": "Gawin ito mula sa settings ng iyong account, at sabihin sa amin ang produkto o kumpanyang gagamit ng data at kung paano.",
-      "step2": "Limitado ang mga public key sa ilang request bawat segundo, at puwedeng magbago ang limit na ito anumang oras.",
+      "step2": "Limitado ang mga public key sa ilang request bawat minuto, at puwedeng magbago ang limit na ito anumang oras.",
       "step3": "Walang access sa webhooks ang mga public key. Para sa stable na limit at webhooks, humiling ng partner key sa ibaba.",
       "button": "Gumawa ng public key"
     },
@@ -3234,16 +3234,16 @@
     },
     "apiKeys": {
       "title": "Mga API key",
-      "subtitle": "Bawat API key na ibinigay sa sinumang user o organisasyon. Ang paggawa at pamamahala ng buong siklo ng bawat key, personal man o ng organisasyon, ay dito lamang nangyayari.",
+      "subtitle": "Mga partner key ng lahat ng user at organisasyon. Pinamamahalaan ng mga account na may partner access ang mga key nila sa dashboard.",
       "searchPlaceholder": "Pangalan ng client, username, ID…",
       "heading": "Mga API key",
       "columnUser": "May-ari",
       "columnClientName": "Client",
       "columnKey": "Key",
-      "columnRateLimit": "Rate limit",
+      "columnRateLimit": "Limit (req/min)",
       "columnRequests": "Mga Request",
       "columnStatus": "Katayuan",
-      "noRateLimit": "Wala",
+      "noRateLimit": "Limit ng account",
       "statusActive": "Aktibo",
       "statusInactive": "Hindi aktibo",
       "empty": "Walang API key.",
@@ -3273,8 +3273,8 @@
       "ownerOrganizationSearchPlaceholder": "Pangalan ng organisasyon…",
       "ownerNoResults": "Walang resulta.",
       "fieldClientName": "Pangalan ng client",
-      "fieldRateLimit": "Rate limit",
-      "fieldRateLimitHint": "Pinapayagang mga request (iwanang walang laman para walang limitasyon).",
+      "fieldRateLimit": "Limit (req/min)",
+      "fieldRateLimitHint": "Iwanang blangko para limit ng account lang ang ilapat.",
       "cancel": "Kanselahin",
       "save": "I-save",
       "saving": "Sine-save…",
@@ -3298,13 +3298,16 @@
         "notFound": "Hindi nahanap ang key.",
         "userNotFound": "Hindi nahanap ang user.",
         "organizationNotFound": "Hindi nahanap ang organisasyon.",
-        "ownerRequired": "Pumili ng user o organisasyon."
+        "ownerRequired": "Pumili ng user o organisasyon.",
+        "noPartnerAccount": "Bigyan muna ng partner access ang may-ari na ito sa tab na Mga account."
       },
       "tabs": {
         "partner": "Mga partner key",
         "public": "Mga public key",
-        "settings": "Mga setting"
-      }
+        "settings": "Mga setting",
+        "accounts": "Mga account"
+      },
+      "publicRateLimit": "Pinagsasaluhang public na limitasyon"
     },
     "apiKeyStats": {
       "title": "Estadistika ng API key",
@@ -6107,8 +6110,8 @@
         "keys": "Mga public key",
         "enabled": "Naka-enable ang mga public key",
         "enabledHint": "Kapag naka-off, walang public key na magagawa at sasagot ng 403 ang mga dati nang key.",
-        "ratePerSecond": "Request bawat segundo",
-        "ratePerSecondHint": "Bawat account, hati sa lahat ng public key nito, mula {min} hanggang {max}. Ang mabibigat na endpoint ay binibilang na maraming request.",
+        "ratePerMinute": "Request bawat minuto",
+        "ratePerMinuteHint": "Bawat account, hati sa lahat ng public key nito, mula {min} hanggang {max}. Ang mabibigat na endpoint ay binibilang na maraming request.",
         "maxKeysPerUser": "Aktibong key kada account",
         "maxKeysPerUserHint": "Mula {min} hanggang {max}.",
         "propagationHint": "Aabot ang mga pagbabago sa lahat ng server sa loob ng 15 segundo."
@@ -6214,7 +6217,7 @@
     },
     "publicApiKeys": {
       "title": "Mga public API key",
-      "subtitle": "Mga key na ginawa ng mga user mula sa kanilang settings. Limitasyon na {rate} request bawat segundo bawat account.",
+      "subtitle": "Mga key na ginawa ng mga user mula sa kanilang settings. Limitasyon na {rate} request bawat minuto bawat account.",
       "searchPlaceholder": "Maghanap ayon sa pangalan, paglalarawan, o user",
       "statusFilter": "Status",
       "statusAll": "Lahat",
@@ -6706,6 +6709,36 @@
         "tournamentHasBracket": "May bracket na ang torneong ito na ginawa sa GC Stats. Alisin ang check sa pag-import ng bracket o pumili ng ibang torneo.",
         "invalidBracket": "Hindi magkakatugma ang bracket na ipinadala ng site."
       }
+    },
+    "partnerAccounts": {
+      "title": "Mga partner account",
+      "subtitle": "Access sa partner API at kabuuang limit na pinaghahatian ng lahat ng key ng bawat account.",
+      "grantButton": "Magbigay ng access",
+      "editButton": "I-edit",
+      "removeButton": "Alisin ang access",
+      "createTitle": "Magbigay ng partner access",
+      "editTitle": "Limit ni {name}",
+      "dialogDescription": "Pinaghahatian ng lahat ng partner key ng account ang limit na ito.",
+      "fieldRateLimit": "Kabuuang limit (req/min)",
+      "fieldRateLimitHint": "Mga request bawat minuto para sa lahat ng key. Iwanang blangko kung walang limit.",
+      "save": "I-save",
+      "cancel": "Kanselahin",
+      "columnOwner": "May-ari",
+      "columnRateLimit": "Kabuuang limit (req/min)",
+      "columnKeys": "Mga key",
+      "unlimited": "Walang limit",
+      "empty": "Walang partner account.",
+      "searchPlaceholder": "Maghanap ng account",
+      "removeConfirm": "Alisin ang partner access ni {name}? Tatanggihan ang mga key at titigil ang mga webhook hanggang maibigay muli ang access.",
+      "saveSuccess": "Na-save ang account.",
+      "removeSuccess": "Naalis ang access.",
+      "error": {
+        "invalid": "Di wastong value.",
+        "notFound": "Hindi nahanap ang account.",
+        "userNotFound": "Hindi nahanap ang user.",
+        "organizationNotFound": "Hindi nahanap ang organisasyon.",
+        "alreadyPartner": "May partner access na ang may-ari na ito, i-edit ito mula sa listahan."
+      }
     }
   },
   "dashboard": {
@@ -7195,10 +7228,10 @@
       "readOnlyHint": "Wala kang pahintulot na pamahalaan ang mga API key ng organisasyong ito.",
       "columnClientName": "Client",
       "columnKey": "Key",
-      "columnRateLimit": "Rate limit",
+      "columnRateLimit": "Limit (req/min)",
       "columnRequests": "Mga Request",
       "columnStatus": "Katayuan",
-      "noRateLimit": "Wala",
+      "noRateLimit": "Limit ng account",
       "statusActive": "Aktibo",
       "statusInactive": "Hindi aktibo",
       "empty": "Walang API key.",
@@ -7207,7 +7240,7 @@
       "overviewRequests": "Mga request ngayong buwan",
       "overviewAvgResponse": "Karaniwang oras ng response",
       "overviewErrorRate": "Rate ng error",
-      "createHint": "Ang mga API key ay ibinibigay ng isang admin ng GC Stats. Makipag-ugnayan sa isa para magawan ng bagong key ang organisasyong ito: maaari kang gumawa ng bagong secret ng umiiral na key at tingnan ang estadistika ng paggamit nito rito.",
+      "createHint": "Gumawa ng kahit ilang key na kailangan mo, bawat isa may sariling limit. Hindi kailanman lalampas sa limit ng account ang kabuuan ng lahat. Ang partner access at limit nito ay ibinibigay ng isang GC Stats admin.",
       "statsButton": "Estadistika",
       "cancel": "Kanselahin",
       "regenerateButton": "Gumawa ng bago",
@@ -7220,15 +7253,36 @@
       "done": "Tapos na",
       "msValue": "{value} ms",
       "error": {
-        "notFound": "Hindi nahanap ang key."
+        "notFound": "Hindi nahanap ang key.",
+        "required": "Kailangan ang field na ito.",
+        "tooLong": "Masyadong mahaba.",
+        "invalid": "Di wastong value.",
+        "noPartnerAccount": "Walang partner API access ang account na ito."
       },
       "kindPublic": "Public",
-      "publicRateLimit": "Pinagsasaluhang public na limitasyon"
+      "publicRateLimit": "Pinagsasaluhang public na limitasyon",
+      "createButton": "Gumawa ng key",
+      "editButton": "I-edit",
+      "deleteButton": "Burahin",
+      "createTitle": "Gumawa ng API key",
+      "createDescription": "Isang beses lang ipinapakita ang buong key, pagkatapos itong gawin.",
+      "editTitle": "I-edit ang API key",
+      "editDescription": "Mababago ang pangalan at limit nang hindi gumagawa ng bagong key.",
+      "fieldClientName": "Pangalan ng client",
+      "fieldRateLimit": "Limit (req/min)",
+      "fieldRateLimitHint": "Iwanang blangko para limit ng account lang ang ilapat. Hindi kailanman lalampas sa limit ng account ang kabuuan ng lahat ng key mo.",
+      "save": "I-save",
+      "createSuccess": "Nagawa ang API key.",
+      "updateSuccess": "Na-update ang API key.",
+      "deleteSuccess": "Nabura ang key.",
+      "deleteConfirm": "Permanenteng burahin ang key na “{name}” at ang mga webhook nito? Agad titigil ang mga app na gumagamit nito.",
+      "accountLimit": "Limit ng account (req/min)",
+      "unlimited": "Walang limit"
     },
     "myApiKeys": {
       "title": "Aking mga API key",
       "subtitle": "Mga personal na API key na ibinigay sa iyong account.",
-      "createHint": "Ang mga API key ay ibinibigay ng isang admin ng GC Stats. Makipag-ugnayan sa isa para magawan ng bagong key ang iyong account: maaari kang gumawa ng bagong secret ng umiiral na key at tingnan ang estadistika ng paggamit nito rito."
+      "createHint": "Gumawa ng kahit ilang key na kailangan mo, bawat isa may sariling limit. Hindi kailanman lalampas sa limit ng account mo ang kabuuan ng lahat. Ang partner access at limit nito ay ibinibigay ng isang GC Stats admin."
     },
     "apiKeyStats": {
       "title": "Estadistika ng API key",
@@ -7654,7 +7708,7 @@
       "removeTeam": "Alisin si {name}",
       "error": {
         "notFound": "Wala na ang endpoint o key na ito.",
-        "tooManyEndpoints": "Hindi hihigit sa {max} endpoint kada API key.",
+        "tooManyEndpoints": "Hanggang {max} webhook endpoint bawat account, kasama ang lahat ng API key.",
         "keyInactive": "Hindi aktibo ang API key na ito, walang webhook na maidaragdag.",
         "invalid": "May mga field na hindi valid.",
         "network": "Error sa network, subukan ulit.",
@@ -7689,7 +7743,8 @@
         },
         "kind": {
           "invalid": "Pumili ng wastong uri."
-        }
+        },
+        "noPartnerAccess": "Inalis ang partner access: hindi ipinapadala ang mga webhook at walang maaaring idagdag o paganahin."
       },
       "kind": {
         "label": "Uri",

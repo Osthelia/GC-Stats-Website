@@ -514,7 +514,7 @@
       "title": "Claves de API",
       "subtitle": "Crea una clave de API pública gratuita para usar la API de GC Stats en tu proyecto.",
       "notice": {
-        "rateLimit": "Las claves públicas están limitadas a {rate} solicitudes por segundo por cuenta, compartidas entre todas tus claves. Este límite puede cambiar en cualquier momento, sin previo aviso.",
+        "rateLimit": "Las claves públicas están limitadas a {rate} solicitudes por minuto por cuenta, compartidas entre todas tus claves. Este límite puede cambiar en cualquier momento, sin previo aviso.",
         "stable": "La única forma de tener un límite estable es solicitar una clave de API de partner al equipo de GC Stats.",
         "noWebhooks": "Las claves públicas no dan acceso a los webhooks, que están reservados a las claves de partner.",
         "requestPartner": "Solicitar una clave de API de partner"
@@ -1085,7 +1085,7 @@
       "title": "Clave de API pública",
       "body": "Cualquier cuenta de GC Stats puede crear una clave pública gratuita en unos segundos, sin esperarnos.",
       "step1": "Créala desde los ajustes de tu cuenta, indicando el producto o la empresa que usará los datos y cómo.",
-      "step2": "Las claves públicas están limitadas a unas pocas peticiones por segundo, y este límite puede cambiar en cualquier momento.",
+      "step2": "Las claves públicas están limitadas a unas pocas peticiones por minuto, y este límite puede cambiar en cualquier momento.",
       "step3": "Las claves públicas no dan acceso a los webhooks. Para tener un límite estable y webhooks, solicita una clave de partner más abajo.",
       "button": "Crear una clave pública"
     },
@@ -3234,16 +3234,16 @@
     },
     "apiKeys": {
       "title": "Claves de API",
-      "subtitle": "Todas las claves de API emitidas para cualquier usuario u organización. La creación y la gestión del ciclo de vida de todas las claves, personales o de organización, se hacen solo aquí.",
+      "subtitle": "Claves de socio de todos los usuarios y organizaciones. Las cuentas con acceso de socio gestionan sus claves desde el panel.",
       "searchPlaceholder": "Nombre del cliente, nombre de usuario, ID…",
       "heading": "Claves de API",
       "columnUser": "Propietario",
       "columnClientName": "Cliente",
       "columnKey": "Clave",
-      "columnRateLimit": "Límite de peticiones",
+      "columnRateLimit": "Límite (sol/min)",
       "columnRequests": "Peticiones",
       "columnStatus": "Estado",
-      "noRateLimit": "Ninguno",
+      "noRateLimit": "Límite de la cuenta",
       "statusActive": "Activa",
       "statusInactive": "Inactiva",
       "empty": "No hay claves de API.",
@@ -3273,8 +3273,8 @@
       "ownerOrganizationSearchPlaceholder": "Nombre de la organización…",
       "ownerNoResults": "Sin resultados.",
       "fieldClientName": "Nombre del cliente",
-      "fieldRateLimit": "Límite de peticiones",
-      "fieldRateLimitHint": "Peticiones permitidas (déjalo vacío para no poner límite).",
+      "fieldRateLimit": "Límite (sol/min)",
+      "fieldRateLimitHint": "Déjalo vacío para aplicar solo el límite de la cuenta.",
       "cancel": "Cancelar",
       "save": "Guardar",
       "saving": "Guardando…",
@@ -3298,13 +3298,16 @@
         "notFound": "Clave no encontrada.",
         "userNotFound": "Usuario no encontrado.",
         "organizationNotFound": "Organización no encontrada.",
-        "ownerRequired": "Elige un usuario o una organización."
+        "ownerRequired": "Elige un usuario o una organización.",
+        "noPartnerAccount": "Primero concede acceso de socio a este propietario desde la pestaña Cuentas."
       },
       "tabs": {
         "partner": "Claves de socios",
         "public": "Claves públicas",
-        "settings": "Ajustes"
-      }
+        "settings": "Ajustes",
+        "accounts": "Cuentas"
+      },
+      "publicRateLimit": "Límite público compartido"
     },
     "apiKeyStats": {
       "title": "Estadísticas de la clave de API",
@@ -6107,8 +6110,8 @@
         "keys": "Claves públicas",
         "enabled": "Claves públicas activadas",
         "enabledHint": "Si está desactivado, no se puede crear ninguna clave pública y las existentes responden 403.",
-        "ratePerSecond": "Peticiones por segundo",
-        "ratePerSecondHint": "Por cuenta, compartido entre todas sus claves públicas, entre {min} y {max}. Los endpoints pesados cuentan como varias solicitudes.",
+        "ratePerMinute": "Peticiones por minuto",
+        "ratePerMinuteHint": "Por cuenta, compartido entre todas sus claves públicas, entre {min} y {max}. Los endpoints pesados cuentan como varias solicitudes.",
         "maxKeysPerUser": "Claves activas por cuenta",
         "maxKeysPerUserHint": "Entre {min} y {max}.",
         "propagationHint": "Los cambios llegan a todos los servidores en menos de 15 segundos."
@@ -6214,7 +6217,7 @@
     },
     "publicApiKeys": {
       "title": "Claves API públicas",
-      "subtitle": "Claves creadas por los usuarios desde su configuración. Límite de {rate} solicitudes por segundo por cuenta.",
+      "subtitle": "Claves creadas por los usuarios desde su configuración. Límite de {rate} solicitudes por minuto por cuenta.",
       "searchPlaceholder": "Buscar por nombre, descripción o usuario",
       "statusFilter": "Estado",
       "statusAll": "Todos",
@@ -6706,6 +6709,36 @@
         "tournamentHasBracket": "Este torneo ya tiene un cuadro creado en GC Stats. Desmarca la importación del cuadro o elige otro torneo.",
         "invalidBracket": "El cuadro enviado por el sitio no es coherente."
       }
+    },
+    "partnerAccounts": {
+      "title": "Cuentas de socio",
+      "subtitle": "Acceso a la API de socios y límite global compartido por todas las claves de cada cuenta.",
+      "grantButton": "Conceder acceso",
+      "editButton": "Editar",
+      "removeButton": "Retirar acceso",
+      "createTitle": "Conceder acceso de socio",
+      "editTitle": "Límite de {name}",
+      "dialogDescription": "Este límite lo comparten todas las claves de socio de la cuenta.",
+      "fieldRateLimit": "Límite global (sol/min)",
+      "fieldRateLimitHint": "Solicitudes por minuto para todas las claves juntas. Déjalo vacío para no limitar.",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "columnOwner": "Propietario",
+      "columnRateLimit": "Límite global (sol/min)",
+      "columnKeys": "Claves",
+      "unlimited": "Ilimitado",
+      "empty": "No hay cuentas de socio.",
+      "searchPlaceholder": "Buscar cuentas",
+      "removeConfirm": "¿Retirar el acceso de socio de {name}? Sus claves serán rechazadas y sus webhooks se detendrán hasta que se vuelva a conceder el acceso.",
+      "saveSuccess": "Cuenta guardada.",
+      "removeSuccess": "Acceso retirado.",
+      "error": {
+        "invalid": "Valor no válido.",
+        "notFound": "Cuenta no encontrada.",
+        "userNotFound": "Usuario no encontrado.",
+        "organizationNotFound": "Organización no encontrada.",
+        "alreadyPartner": "Este propietario ya tiene acceso de socio, edítalo desde la lista."
+      }
     }
   },
   "dashboard": {
@@ -7195,10 +7228,10 @@
       "readOnlyHint": "No tienes permiso para gestionar las claves de API de esta organización.",
       "columnClientName": "Cliente",
       "columnKey": "Clave",
-      "columnRateLimit": "Límite de peticiones",
+      "columnRateLimit": "Límite (sol/min)",
       "columnRequests": "Peticiones",
       "columnStatus": "Estado",
-      "noRateLimit": "Ninguno",
+      "noRateLimit": "Límite de la cuenta",
       "statusActive": "Activa",
       "statusInactive": "Inactiva",
       "empty": "No hay claves de API.",
@@ -7207,7 +7240,7 @@
       "overviewRequests": "Peticiones este mes",
       "overviewAvgResponse": "Tiempo de respuesta medio",
       "overviewErrorRate": "Tasa de errores",
-      "createHint": "Las claves de API las emite un admin de GC Stats. Contacta con uno para que cree una nueva clave para esta organización: aquí puedes regenerar el secreto de una clave existente y consultar sus estadísticas de uso.",
+      "createHint": "Crea todas las claves que necesites, cada una con su propio límite. Todas juntas nunca pueden superar el límite de la cuenta. El acceso de socio y su límite los concede un admin de GC Stats.",
       "statsButton": "Estadísticas",
       "cancel": "Cancelar",
       "regenerateButton": "Regenerar",
@@ -7220,15 +7253,36 @@
       "done": "Hecho",
       "msValue": "{value} ms",
       "error": {
-        "notFound": "Clave no encontrada."
+        "notFound": "Clave no encontrada.",
+        "required": "Este campo es obligatorio.",
+        "tooLong": "Demasiado largo.",
+        "invalid": "Valor no válido.",
+        "noPartnerAccount": "Esta cuenta no tiene acceso a la API de socios."
       },
       "kindPublic": "Pública",
-      "publicRateLimit": "Límite público compartido"
+      "publicRateLimit": "Límite público compartido",
+      "createButton": "Crear clave",
+      "editButton": "Editar",
+      "deleteButton": "Eliminar",
+      "createTitle": "Crear una clave API",
+      "createDescription": "La clave completa solo se muestra una vez, justo después de crearla.",
+      "editTitle": "Editar clave API",
+      "editDescription": "El nombre y el límite se pueden cambiar sin regenerar la clave.",
+      "fieldClientName": "Nombre del cliente",
+      "fieldRateLimit": "Límite (sol/min)",
+      "fieldRateLimitHint": "Déjalo vacío para aplicar solo el límite de la cuenta. Todas tus claves juntas nunca pueden superar el límite de la cuenta.",
+      "save": "Guardar",
+      "createSuccess": "Clave API creada.",
+      "updateSuccess": "Clave API actualizada.",
+      "deleteSuccess": "Clave eliminada.",
+      "deleteConfirm": "¿Eliminar definitivamente la clave «{name}» y sus webhooks? Las aplicaciones que la usen dejarán de funcionar de inmediato.",
+      "accountLimit": "Límite de la cuenta (sol/min)",
+      "unlimited": "Ilimitado"
     },
     "myApiKeys": {
       "title": "Mis claves de API",
       "subtitle": "Claves de API personales emitidas para tu cuenta.",
-      "createHint": "Las claves de API las emite un admin de GC Stats. Contacta con uno para que cree una nueva clave para tu cuenta: aquí puedes regenerar el secreto de una clave existente y consultar sus estadísticas de uso."
+      "createHint": "Crea todas las claves que necesites, cada una con su propio límite. Todas juntas nunca pueden superar el límite de tu cuenta. El acceso de socio y su límite los concede un admin de GC Stats."
     },
     "apiKeyStats": {
       "title": "Estadísticas de la clave de API",
@@ -7654,7 +7708,7 @@
       "removeTeam": "Quitar {name}",
       "error": {
         "notFound": "Este endpoint o esta clave ya no existe.",
-        "tooManyEndpoints": "Como máximo {max} endpoints por clave de API.",
+        "tooManyEndpoints": "Máximo {max} endpoints de webhook por cuenta, sumando todas las claves API.",
         "keyInactive": "Esta clave de API está inactiva, no se puede añadir ningún webhook.",
         "invalid": "Algunos campos no son válidos.",
         "network": "Error de red, inténtalo de nuevo.",
@@ -7689,7 +7743,8 @@
         },
         "kind": {
           "invalid": "Elige un tipo válido."
-        }
+        },
+        "noPartnerAccess": "Se retiró el acceso de socio: los webhooks no se envían y no se puede añadir ni activar ninguno."
       },
       "kind": {
         "label": "Tipo",

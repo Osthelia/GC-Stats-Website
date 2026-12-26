@@ -53,3 +53,15 @@ export async function isRateLimitSpentDb(key: string, windowMs: number, max: num
     .limit(1);
   return (row?.count ?? 0) >= max;
 }
+
+/** Seconds left before the current window of `key` resets, at least 1. */
+export async function getRateLimitRetryAfterDb(key: string, windowMs: number): Promise<number> {
+  const [row] = await db
+    .select({
+      seconds: sql<number>`ceil(extract(epoch from ${rateLimitCounters.windowStart} + (${windowMs}::text || ' milliseconds')::interval - now()))::int`,
+    })
+    .from(rateLimitCounters)
+    .where(sql`${rateLimitCounters.key} = ${key}`)
+    .limit(1);
+  return Math.max(1, Number(row?.seconds ?? 1));
+}

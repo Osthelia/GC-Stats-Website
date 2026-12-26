@@ -514,7 +514,7 @@
       "title": "API 키",
       "subtitle": "무료 공개 API 키를 만들어 프로젝트에서 GC Stats API를 사용해 보세요.",
       "notice": {
-        "rateLimit": "공개 키는 계정당 초당 {rate}회 요청으로 제한되며, 모든 키가 이 한도를 공유합니다. 이 한도는 사전 통지 없이 언제든지 변경될 수 있습니다.",
+        "rateLimit": "공개 키는 계정당 분당 {rate}회 요청으로 제한되며, 모든 키가 이 한도를 공유합니다. 이 한도는 사전 통지 없이 언제든지 변경될 수 있습니다.",
         "stable": "안정적인 제한을 받는 유일한 방법은 GC Stats 팀에 파트너 API 키를 요청하는 것이에요.",
         "noWebhooks": "공개 키로는 webhook을 사용할 수 없어요. webhook은 파트너 키 전용이에요.",
         "requestPartner": "파트너 API 키 요청하기"
@@ -1077,7 +1077,7 @@
       "title": "공개 API 키",
       "body": "GC Stats 계정이 있다면 누구나 저희를 기다릴 필요 없이 몇 초 만에 무료 공개 키를 만들 수 있어요.",
       "step1": "계정 설정에서 만들고, 데이터를 사용할 제품 또는 회사와 사용 방법을 알려 주세요.",
-      "step2": "공개 키는 초당 몇 회의 요청으로 제한되며, 이 제한은 언제든지 변경될 수 있어요.",
+      "step2": "공개 키는 분당 몇 회의 요청으로 제한되며, 이 제한은 언제든지 변경될 수 있어요.",
       "step3": "공개 키로는 webhook을 사용할 수 없어요. 안정적인 제한과 webhook이 필요하다면 아래에서 파트너 키를 요청하세요.",
       "button": "공개 키 만들기"
     },
@@ -3222,16 +3222,16 @@
     },
     "apiKeys": {
       "title": "API 키",
-      "subtitle": "모든 사용자 또는 조직에 발급된 API 키입니다. 개인 및 조직 키의 생성과 수명 주기 관리는 이곳에서만 이루어집니다.",
+      "subtitle": "모든 사용자와 단체의 파트너 키입니다. 파트너 액세스가 있는 계정은 대시보드에서 키를 관리합니다.",
       "searchPlaceholder": "클라이언트 이름, 사용자명, ID…",
       "heading": "API 키",
       "columnUser": "소유자",
       "columnClientName": "클라이언트",
       "columnKey": "키",
-      "columnRateLimit": "요청 제한",
+      "columnRateLimit": "한도(요청/분)",
       "columnRequests": "요청 수",
       "columnStatus": "상태",
-      "noRateLimit": "없음",
+      "noRateLimit": "계정 한도",
       "statusActive": "활성",
       "statusInactive": "비활성",
       "empty": "API 키가 없습니다.",
@@ -3261,8 +3261,8 @@
       "ownerOrganizationSearchPlaceholder": "조직 이름…",
       "ownerNoResults": "결과가 없습니다.",
       "fieldClientName": "클라이언트 이름",
-      "fieldRateLimit": "요청 제한",
-      "fieldRateLimitHint": "허용 요청 수 (제한을 두지 않으려면 비워 두세요).",
+      "fieldRateLimit": "한도(요청/분)",
+      "fieldRateLimitHint": "비워 두면 계정 한도만 적용됩니다.",
       "cancel": "취소",
       "save": "저장",
       "saving": "저장 중…",
@@ -3286,13 +3286,16 @@
         "notFound": "키를 찾을 수 없습니다.",
         "userNotFound": "사용자를 찾을 수 없습니다.",
         "organizationNotFound": "조직을 찾을 수 없습니다.",
-        "ownerRequired": "사용자 또는 조직을 선택하세요."
+        "ownerRequired": "사용자 또는 조직을 선택하세요.",
+        "noPartnerAccount": "먼저 계정 탭에서 이 소유자에게 파트너 액세스를 부여하세요."
       },
       "tabs": {
         "partner": "파트너 키",
         "public": "공개 키",
-        "settings": "설정"
-      }
+        "settings": "설정",
+        "accounts": "계정"
+      },
+      "publicRateLimit": "공유 공개 한도"
     },
     "apiKeyStats": {
       "title": "API 키 통계",
@@ -6095,8 +6098,8 @@
         "keys": "공개 키",
         "enabled": "공개 키 활성화",
         "enabledHint": "꺼져 있으면 공개 키를 만들 수 없고 기존 키는 403으로 응답해요.",
-        "ratePerSecond": "초당 요청 수",
-        "ratePerSecondHint": "계정당, 모든 공개 키가 공유, {min}에서 {max} 사이. 무거운 엔드포인트는 여러 요청으로 계산됩니다.",
+        "ratePerMinute": "분당 요청 수",
+        "ratePerMinuteHint": "계정당, 모든 공개 키가 공유, {min}에서 {max} 사이. 무거운 엔드포인트는 여러 요청으로 계산됩니다.",
         "maxKeysPerUser": "계정당 활성 키 수",
         "maxKeysPerUserHint": "{min}에서 {max} 사이.",
         "propagationHint": "변경 사항은 15초 이내에 모든 서버에 반영돼요."
@@ -6202,7 +6205,7 @@
     },
     "publicApiKeys": {
       "title": "공개 API 키",
-      "subtitle": "사용자가 설정에서 생성한 키입니다. 계정당 초당 {rate}회 요청 제한.",
+      "subtitle": "사용자가 설정에서 생성한 키입니다. 계정당 분당 {rate}회 요청 제한.",
       "searchPlaceholder": "이름, 설명 또는 사용자로 검색",
       "statusFilter": "상태",
       "statusAll": "전체",
@@ -6694,6 +6697,36 @@
         "tournamentHasBracket": "이 대회에는 GC Stats에서 만든 대진표가 있습니다. 대진표 가져오기를 해제하거나 다른 대회를 선택하세요.",
         "invalidBracket": "사이트가 보낸 대진표가 일관되지 않습니다."
       }
+    },
+    "partnerAccounts": {
+      "title": "파트너 계정",
+      "subtitle": "파트너 API 액세스와 각 계정의 모든 키가 공유하는 전체 한도입니다.",
+      "grantButton": "액세스 부여",
+      "editButton": "수정",
+      "removeButton": "액세스 제거",
+      "createTitle": "파트너 액세스 부여",
+      "editTitle": "{name}의 한도",
+      "dialogDescription": "이 한도는 계정의 모든 파트너 키가 공유합니다.",
+      "fieldRateLimit": "전체 한도(요청/분)",
+      "fieldRateLimitHint": "모든 키를 합친 분당 요청 수입니다. 비워 두면 제한이 없습니다.",
+      "save": "저장",
+      "cancel": "취소",
+      "columnOwner": "소유자",
+      "columnRateLimit": "전체 한도(요청/분)",
+      "columnKeys": "키",
+      "unlimited": "무제한",
+      "empty": "파트너 계정이 없습니다.",
+      "searchPlaceholder": "계정 검색",
+      "removeConfirm": "{name}의 파트너 액세스를 제거할까요? 다시 부여할 때까지 키가 거부되고 웹훅이 중지됩니다.",
+      "saveSuccess": "계정을 저장했습니다.",
+      "removeSuccess": "액세스를 제거했습니다.",
+      "error": {
+        "invalid": "잘못된 값입니다.",
+        "notFound": "계정을 찾을 수 없습니다.",
+        "userNotFound": "사용자를 찾을 수 없습니다.",
+        "organizationNotFound": "단체를 찾을 수 없습니다.",
+        "alreadyPartner": "이 소유자는 이미 파트너 액세스가 있습니다. 목록에서 수정하세요."
+      }
     }
   },
   "dashboard": {
@@ -7183,10 +7216,10 @@
       "readOnlyHint": "이 조직의 API 키를 관리할 권한이 없습니다.",
       "columnClientName": "클라이언트",
       "columnKey": "키",
-      "columnRateLimit": "요청 제한",
+      "columnRateLimit": "한도(요청/분)",
       "columnRequests": "요청 수",
       "columnStatus": "상태",
-      "noRateLimit": "없음",
+      "noRateLimit": "계정 한도",
       "statusActive": "활성",
       "statusInactive": "비활성",
       "empty": "API 키가 없습니다.",
@@ -7195,7 +7228,7 @@
       "overviewRequests": "이번 달 요청 수",
       "overviewAvgResponse": "평균 응답 시간",
       "overviewErrorRate": "오류율",
-      "createHint": "API 키는 GC Stats 관리자가 발급합니다. 이 조직을 위한 새 키 발급을 원하시면 관리자에게 문의하세요. 여기서 기존 키의 시크릿을 재발급하거나 사용 통계를 확인할 수 있습니다.",
+      "createHint": "필요한 만큼 키를 만들고 키마다 한도를 지정하세요. 모든 키를 합쳐도 계정 한도를 넘을 수 없습니다. 파트너 액세스와 한도는 GC Stats 관리자가 부여합니다.",
       "statsButton": "통계",
       "cancel": "취소",
       "regenerateButton": "재발급",
@@ -7208,15 +7241,36 @@
       "done": "완료",
       "msValue": "{value}ms",
       "error": {
-        "notFound": "키를 찾을 수 없습니다."
+        "notFound": "키를 찾을 수 없습니다.",
+        "required": "필수 항목입니다.",
+        "tooLong": "너무 깁니다.",
+        "invalid": "잘못된 값입니다.",
+        "noPartnerAccount": "이 계정에는 파트너 API 액세스가 없습니다."
       },
       "kindPublic": "공개",
-      "publicRateLimit": "공유 공개 한도"
+      "publicRateLimit": "공유 공개 한도",
+      "createButton": "키 만들기",
+      "editButton": "수정",
+      "deleteButton": "삭제",
+      "createTitle": "API 키 만들기",
+      "createDescription": "전체 키는 생성 직후 한 번만 표시됩니다.",
+      "editTitle": "API 키 수정",
+      "editDescription": "키를 다시 생성하지 않고 이름과 한도를 변경할 수 있습니다.",
+      "fieldClientName": "클라이언트 이름",
+      "fieldRateLimit": "한도(요청/분)",
+      "fieldRateLimitHint": "비워 두면 계정 한도만 적용됩니다. 모든 키를 합쳐도 계정 한도를 넘을 수 없습니다.",
+      "save": "저장",
+      "createSuccess": "API 키를 만들었습니다.",
+      "updateSuccess": "API 키를 수정했습니다.",
+      "deleteSuccess": "키를 삭제했습니다.",
+      "deleteConfirm": "“{name}” 키와 해당 웹훅을 영구적으로 삭제할까요? 이 키를 사용하는 앱은 즉시 작동을 멈춥니다.",
+      "accountLimit": "계정 한도(요청/분)",
+      "unlimited": "무제한"
     },
     "myApiKeys": {
       "title": "내 API 키",
       "subtitle": "내 계정에 발급된 개인 API 키입니다.",
-      "createHint": "API 키는 GC Stats 관리자가 발급합니다. 계정을 위한 새 키 발급을 원하시면 관리자에게 문의하세요. 여기서 기존 키의 시크릿을 재발급하거나 사용 통계를 확인할 수 있습니다."
+      "createHint": "필요한 만큼 키를 만들고 키마다 한도를 지정하세요. 모든 키를 합쳐도 내 계정 한도를 넘을 수 없습니다. 파트너 액세스와 한도는 GC Stats 관리자가 부여합니다."
     },
     "apiKeyStats": {
       "title": "API 키 통계",
@@ -7642,7 +7696,7 @@
       "removeTeam": "{name} 제거",
       "error": {
         "notFound": "이 엔드포인트 또는 키는 더 이상 존재하지 않아요.",
-        "tooManyEndpoints": "API 키당 엔드포인트는 최대 {max}개예요.",
+        "tooManyEndpoints": "계정당 모든 API 키를 합쳐 웹훅 엔드포인트는 최대 {max}개입니다.",
         "keyInactive": "이 API 키는 비활성 상태라서 webhook을 추가할 수 없어요.",
         "invalid": "일부 항목이 올바르지 않아요.",
         "network": "네트워크 오류가 발생했어요. 다시 시도해 주세요.",
@@ -7677,7 +7731,8 @@
         },
         "kind": {
           "invalid": "올바른 유형을 선택하세요."
-        }
+        },
+        "noPartnerAccess": "파트너 액세스가 제거되었습니다. 웹훅이 전송되지 않으며 추가하거나 활성화할 수 없습니다."
       },
       "kind": {
         "label": "유형",

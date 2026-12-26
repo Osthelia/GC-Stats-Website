@@ -29,7 +29,7 @@ export function parsePublicApiConfig(raw: unknown): PublicApiConfig {
   const value = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   return {
     enabled: typeof value.enabled === "boolean" ? value.enabled : PUBLIC_API_CONFIG_DEFAULTS.enabled,
-    ratePerSecond: clampLimit(value.ratePerSecond, PUBLIC_API_LIMIT_BOUNDS.ratePerSecond, PUBLIC_API_CONFIG_DEFAULTS.ratePerSecond),
+    ratePerMinute: clampLimit(value.ratePerMinute, PUBLIC_API_LIMIT_BOUNDS.ratePerMinute, PUBLIC_API_CONFIG_DEFAULTS.ratePerMinute),
     maxKeysPerUser: clampLimit(value.maxKeysPerUser, PUBLIC_API_LIMIT_BOUNDS.maxKeysPerUser, PUBLIC_API_CONFIG_DEFAULTS.maxKeysPerUser),
   };
 }

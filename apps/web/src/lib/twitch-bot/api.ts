@@ -20,7 +20,7 @@ const CHAT_EVENT = "channel.chat.message";
 export const CHANNEL_SCOPE = "channel:bot";
 export const BOT_ACCOUNT_SCOPES = "user:bot user:read:chat user:write:chat";
 
-const siteUrl = () => (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const siteUrl = () => (process.env.SITE_URL ?? "http://localhost:3100").replace(/\/$/, "");
 export const oauthRedirectUri = () => `${siteUrl()}/api/twitch-bot/callback`;
 // Twitch only calls public HTTPS URLs, local dev points this at a tunnel.
 const eventSubCallback = () => process.env.GCS_TWITCH_EVENTSUB_CALLBACK_URL || `${siteUrl()}/api/twitch-bot/eventsub`;

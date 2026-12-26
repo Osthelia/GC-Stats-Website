@@ -54,9 +54,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   // admin/dashboard messages are provided by their own layouts, keeps them out of every public page payload.
   const { admin: _admin, dashboard: _dashboard, ...clientMessages } = await getMessages();
 
-  // Auth.js sign-in is off, so /api/auth/session (what useSession() fetches) doesn't exist: the client cache is seeded
-  // from the Osthelia ID session instead and never refetched; the key re-seeds it when the user changes. update() keeps
-  // it, as it only stores a non-empty answer.
+  // Seeds the client cache of useSession() with the Osthelia ID session, so the first paint needs no fetch; the key
+  // re-seeds it when the user changes. A refetch is answered by /api/auth/session.
   const session = await getSession();
 
   return (

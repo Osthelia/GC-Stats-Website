@@ -514,7 +514,7 @@
       "title": "Kunci API",
       "subtitle": "Buat kunci API publik gratis untuk menggunakan API GC Stats di proyek Anda.",
       "notice": {
-        "rateLimit": "Kunci publik dibatasi {rate} permintaan per detik per akun, dibagi untuk semua kunci kamu. Batas ini dapat berubah sewaktu waktu, tanpa pemberitahuan.",
+        "rateLimit": "Kunci publik dibatasi {rate} permintaan per menit per akun, dibagi untuk semua kunci kamu. Batas ini dapat berubah sewaktu waktu, tanpa pemberitahuan.",
         "stable": "Satu satunya cara untuk mendapatkan batas yang stabil adalah meminta kunci API partner dari tim GC Stats.",
         "noWebhooks": "Kunci publik tidak memberikan akses ke webhook, yang hanya tersedia untuk kunci partner.",
         "requestPartner": "Minta kunci API partner"
@@ -1085,7 +1085,7 @@
       "title": "Kunci API publik",
       "body": "Setiap akun GC Stats dapat membuat kunci publik gratis dalam beberapa detik, tanpa menunggu kami.",
       "step1": "Buat dari pengaturan akun Anda, dengan menyebutkan produk atau perusahaan yang akan menggunakan data dan caranya.",
-      "step2": "Kunci publik dibatasi beberapa permintaan per detik, dan batas ini dapat berubah kapan saja.",
+      "step2": "Kunci publik dibatasi beberapa permintaan per menit, dan batas ini dapat berubah kapan saja.",
       "step3": "Kunci publik tidak memberikan akses ke webhook. Untuk batas yang stabil dan webhook, minta kunci partner di bawah.",
       "button": "Buat kunci publik"
     },
@@ -3237,16 +3237,16 @@
     },
     "apiKeys": {
       "title": "Kunci API",
-      "subtitle": "Setiap kunci API yang diterbitkan untuk pengguna atau organisasi mana pun. Pembuatan dan pengelolaan siklus hidup setiap kunci, pribadi maupun organisasi, hanya dilakukan di sini.",
+      "subtitle": "Kunci mitra semua pengguna dan organisasi. Akun dengan akses mitra mengelola kuncinya dari dasbor.",
       "searchPlaceholder": "Nama klien, nama pengguna, ID…",
       "heading": "Kunci API",
       "columnUser": "Pemilik",
       "columnClientName": "Klien",
       "columnKey": "Kunci",
-      "columnRateLimit": "Batas laju",
+      "columnRateLimit": "Batas (permintaan/menit)",
       "columnRequests": "Permintaan",
       "columnStatus": "Status",
-      "noRateLimit": "Tidak ada",
+      "noRateLimit": "Batas akun",
       "statusActive": "Aktif",
       "statusInactive": "Tidak aktif",
       "empty": "Tidak ada kunci API.",
@@ -3276,8 +3276,8 @@
       "ownerOrganizationSearchPlaceholder": "Nama organisasi…",
       "ownerNoResults": "Tidak ada hasil.",
       "fieldClientName": "Nama klien",
-      "fieldRateLimit": "Batas laju",
-      "fieldRateLimitHint": "Permintaan yang diizinkan (biarkan kosong untuk tanpa batas).",
+      "fieldRateLimit": "Batas (permintaan/menit)",
+      "fieldRateLimitHint": "Kosongkan agar hanya batas akun yang berlaku.",
       "cancel": "Batal",
       "save": "Simpan",
       "saving": "Menyimpan…",
@@ -3301,13 +3301,16 @@
         "notFound": "Kunci tidak ditemukan.",
         "userNotFound": "Pengguna tidak ditemukan.",
         "organizationNotFound": "Organisasi tidak ditemukan.",
-        "ownerRequired": "Pilih pengguna atau organisasi."
+        "ownerRequired": "Pilih pengguna atau organisasi.",
+        "noPartnerAccount": "Berikan dulu akses mitra kepada pemilik ini dari tab Akun."
       },
       "tabs": {
         "partner": "Kunci mitra",
         "public": "Kunci publik",
-        "settings": "Pengaturan"
-      }
+        "settings": "Pengaturan",
+        "accounts": "Akun"
+      },
+      "publicRateLimit": "Batas publik bersama"
     },
     "apiKeyStats": {
       "title": "Statistik kunci API",
@@ -6110,8 +6113,8 @@
         "keys": "Kunci publik",
         "enabled": "Kunci publik diaktifkan",
         "enabledHint": "Jika nonaktif, tidak ada kunci publik yang dapat dibuat dan kunci yang ada akan merespons 403.",
-        "ratePerSecond": "Permintaan per detik",
-        "ratePerSecondHint": "Per akun, dibagi untuk semua kunci publiknya, antara {min} dan {max}. Endpoint berat dihitung sebagai beberapa permintaan.",
+        "ratePerMinute": "Permintaan per menit",
+        "ratePerMinuteHint": "Per akun, dibagi untuk semua kunci publiknya, antara {min} dan {max}. Endpoint berat dihitung sebagai beberapa permintaan.",
         "maxKeysPerUser": "Kunci aktif per akun",
         "maxKeysPerUserHint": "Antara {min} dan {max}.",
         "propagationHint": "Perubahan diterapkan ke semua server dalam 15 detik."
@@ -6217,7 +6220,7 @@
     },
     "publicApiKeys": {
       "title": "Kunci API publik",
-      "subtitle": "Kunci yang dibuat pengguna dari pengaturan mereka. Batas {rate} permintaan per detik per akun.",
+      "subtitle": "Kunci yang dibuat pengguna dari pengaturan mereka. Batas {rate} permintaan per menit per akun.",
       "searchPlaceholder": "Cari berdasarkan nama, deskripsi, atau pengguna",
       "statusFilter": "Status",
       "statusAll": "Semua",
@@ -6709,6 +6712,36 @@
         "tournamentHasBracket": "Turnamen ini sudah memiliki bagan yang dibuat di GC Stats. Hapus centang impor bagan atau pilih turnamen lain.",
         "invalidBracket": "Bagan yang dikirim situs tidak konsisten."
       }
+    },
+    "partnerAccounts": {
+      "title": "Akun mitra",
+      "subtitle": "Akses API mitra dan batas global yang dipakai bersama oleh semua kunci tiap akun.",
+      "grantButton": "Berikan akses",
+      "editButton": "Ubah",
+      "removeButton": "Cabut akses",
+      "createTitle": "Berikan akses mitra",
+      "editTitle": "Batas {name}",
+      "dialogDescription": "Batas ini dipakai bersama oleh semua kunci mitra pada akun.",
+      "fieldRateLimit": "Batas global (permintaan/menit)",
+      "fieldRateLimitHint": "Permintaan per menit untuk semua kunci sekaligus. Kosongkan jika tanpa batas.",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "columnOwner": "Pemilik",
+      "columnRateLimit": "Batas global (permintaan/menit)",
+      "columnKeys": "Kunci",
+      "unlimited": "Tanpa batas",
+      "empty": "Belum ada akun mitra.",
+      "searchPlaceholder": "Cari akun",
+      "removeConfirm": "Cabut akses mitra {name}? Kuncinya akan ditolak dan webhooknya berhenti sampai akses diberikan kembali.",
+      "saveSuccess": "Akun disimpan.",
+      "removeSuccess": "Akses dicabut.",
+      "error": {
+        "invalid": "Nilai tidak valid.",
+        "notFound": "Akun tidak ditemukan.",
+        "userNotFound": "Pengguna tidak ditemukan.",
+        "organizationNotFound": "Organisasi tidak ditemukan.",
+        "alreadyPartner": "Pemilik ini sudah memiliki akses mitra, ubah dari daftar."
+      }
     }
   },
   "dashboard": {
@@ -7198,10 +7231,10 @@
       "readOnlyHint": "Anda tidak memiliki izin untuk mengelola kunci API organisasi ini.",
       "columnClientName": "Klien",
       "columnKey": "Kunci",
-      "columnRateLimit": "Batas laju",
+      "columnRateLimit": "Batas (permintaan/menit)",
       "columnRequests": "Permintaan",
       "columnStatus": "Status",
-      "noRateLimit": "Tidak ada",
+      "noRateLimit": "Batas akun",
       "statusActive": "Aktif",
       "statusInactive": "Tidak aktif",
       "empty": "Tidak ada kunci API.",
@@ -7210,7 +7243,7 @@
       "overviewRequests": "Permintaan bulan ini",
       "overviewAvgResponse": "Rerata waktu respons",
       "overviewErrorRate": "Tingkat kesalahan",
-      "createHint": "Kunci API diterbitkan oleh admin GC Stats. Hubungi salah satunya untuk dibuatkan kunci baru bagi organisasi ini: Anda dapat membuat ulang rahasia kunci yang ada dan memeriksa statistik penggunaannya di sini.",
+      "createHint": "Buat kunci sebanyak yang Anda perlukan, masing-masing dengan batasnya sendiri. Total semuanya tidak akan pernah melebihi batas akun. Akses mitra dan batasnya diberikan oleh admin GC Stats.",
       "statsButton": "Statistik",
       "cancel": "Batal",
       "regenerateButton": "Buat ulang",
@@ -7223,15 +7256,36 @@
       "done": "Selesai",
       "msValue": "{value} ms",
       "error": {
-        "notFound": "Kunci tidak ditemukan."
+        "notFound": "Kunci tidak ditemukan.",
+        "required": "Kolom ini wajib diisi.",
+        "tooLong": "Terlalu panjang.",
+        "invalid": "Nilai tidak valid.",
+        "noPartnerAccount": "Akun ini tidak memiliki akses API mitra."
       },
       "kindPublic": "Publik",
-      "publicRateLimit": "Batas publik bersama"
+      "publicRateLimit": "Batas publik bersama",
+      "createButton": "Buat kunci",
+      "editButton": "Ubah",
+      "deleteButton": "Hapus",
+      "createTitle": "Buat kunci API",
+      "createDescription": "Kunci lengkap hanya ditampilkan sekali, tepat setelah dibuat.",
+      "editTitle": "Ubah kunci API",
+      "editDescription": "Nama dan batas dapat diubah tanpa membuat ulang kunci.",
+      "fieldClientName": "Nama klien",
+      "fieldRateLimit": "Batas (permintaan/menit)",
+      "fieldRateLimitHint": "Kosongkan agar hanya batas akun yang berlaku. Total semua kunci Anda tidak akan pernah melebihi batas akun.",
+      "save": "Simpan",
+      "createSuccess": "Kunci API dibuat.",
+      "updateSuccess": "Kunci API diperbarui.",
+      "deleteSuccess": "Kunci dihapus.",
+      "deleteConfirm": "Hapus permanen kunci “{name}” beserta webhooknya? Aplikasi yang memakainya akan langsung berhenti berfungsi.",
+      "accountLimit": "Batas akun (permintaan/menit)",
+      "unlimited": "Tanpa batas"
     },
     "myApiKeys": {
       "title": "Kunci API saya",
       "subtitle": "Kunci API pribadi yang diterbitkan untuk akun Anda.",
-      "createHint": "Kunci API diterbitkan oleh admin GC Stats. Hubungi salah satunya untuk dibuatkan kunci baru bagi akun Anda: Anda dapat membuat ulang rahasia kunci yang ada dan memeriksa statistik penggunaannya di sini."
+      "createHint": "Buat kunci sebanyak yang Anda perlukan, masing-masing dengan batasnya sendiri. Total semuanya tidak akan pernah melebihi batas akun Anda. Akses mitra dan batasnya diberikan oleh admin GC Stats."
     },
     "apiKeyStats": {
       "title": "Statistik kunci API",
@@ -7657,7 +7711,7 @@
       "removeTeam": "Hapus {name}",
       "error": {
         "notFound": "Endpoint atau kunci ini sudah tidak ada.",
-        "tooManyEndpoints": "Maksimal {max} endpoint per kunci API.",
+        "tooManyEndpoints": "Maksimal {max} endpoint webhook per akun, gabungan semua kunci API.",
         "keyInactive": "Kunci API ini tidak aktif, webhook tidak bisa ditambahkan.",
         "invalid": "Beberapa kolom tidak valid.",
         "network": "Kesalahan jaringan, silakan coba lagi.",
@@ -7692,7 +7746,8 @@
         },
         "kind": {
           "invalid": "Pilih tipe yang valid."
-        }
+        },
+        "noPartnerAccess": "Akses mitra telah dicabut: webhook tidak dikirim dan tidak ada yang bisa ditambahkan atau diaktifkan."
       },
       "kind": {
         "label": "Tipe",

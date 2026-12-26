@@ -19,6 +19,15 @@ export const ErrorResponseSchema = z
   })
   .openapi("ErrorResponse");
 
+export const RateLimitResponseSchema = z
+  .object({
+    error: z.string().openapi({ example: "API key rate limit exceeded, set on this key only" }),
+    scope: z.enum(["account", "key"]).openapi({ description: "account: the limit shared by all the keys of the account. key: the limit of this key only." }),
+    limit: z.number().int().openapi({ description: "Requests allowed per window for this scope.", example: 120 }),
+    windowSeconds: z.number().int().openapi({ example: 60 }),
+  })
+  .openapi("RateLimitResponse");
+
 export const ApiTeamSchema = z
   .object({
     id: z.number().int(),

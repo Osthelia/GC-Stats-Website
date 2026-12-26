@@ -897,6 +897,20 @@
       "when": 1798100019831,
       "tag": "0127_shared_organizations_state",
       "breakpoints": true
+    },
+    {
+      "idx": 128,
+      "version": "7",
+      "when": 1798108871241,
+      "tag": "0128_partner_api_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 129,
+      "version": "7",
+      "when": 1798115615435,
+      "tag": "0129_api_key_soft_delete",
+      "breakpoints": true
     }
   ]
 }

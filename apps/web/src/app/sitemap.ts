@@ -60,7 +60,7 @@ const TOURNAMENT_TABS = ["", "/matches", "/stats"];
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
+  const siteUrl = process.env.SITE_URL ?? "http://localhost:3100";
   const base = siteUrl.endsWith("/") ? siteUrl.slice(0, -1) : siteUrl;
   const localize = (path: string) => localizedEntry(base, path);
   const perGame = await Promise.all(publicGames().map((game) => gameEntries(game, localize)));

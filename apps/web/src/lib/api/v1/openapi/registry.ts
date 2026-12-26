@@ -13,6 +13,7 @@ import { OpenAPIRegistry, type ResponseConfig, type RouteConfig } from "@asteaso
 import { z } from "./zod";
 import {
   ErrorResponseSchema,
+  RateLimitResponseSchema,
   ApiPlayerFullResponseSchema,
   ApiPlayerTeamHistorySchema,
   ApiLogoHistoryResponseSchema,
@@ -82,7 +83,10 @@ function jsonResponseSchema(schema: z.ZodTypeAny, description: string): Response
 }
 
 const UNAUTHORIZED: ResponseConfig = jsonResponseSchema(ErrorResponseSchema, "Missing or invalid x-api-key header.");
-const RATE_LIMITED: ResponseConfig = jsonResponseSchema(ErrorResponseSchema, "Rate limit exceeded for this API key.");
+const RATE_LIMITED: ResponseConfig = jsonResponseSchema(
+  RateLimitResponseSchema,
+  "Rate limit exceeded, `scope` tells whether it is the account one (shared by all its keys) or this key's own. See the Retry-After header.",
+);
 const BAD_REQUEST: ResponseConfig = jsonResponseSchema(ErrorResponseSchema, "A path or query parameter failed validation.");
 const NOT_FOUND: ResponseConfig = jsonResponseSchema(ErrorResponseSchema, "No resource matches the given id.");
 

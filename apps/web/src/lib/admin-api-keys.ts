@@ -8,7 +8,7 @@
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
-import { and, asc, count, desc, eq, inArray, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, isNotNull, isNull, or, sql, type SQL } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { apiKeys, apiRequestLog, users, organizations } from "@gc-stats/db";
 import { typoVariants } from "@/lib/search-typo";
@@ -57,7 +57,7 @@ export async function listAdminApiKeys(opts: {
   page: number;
 }): Promise<{ rows: AdminApiKeyRow[]; total: number }> {
   const { q, sort, direction, page } = opts;
-  const conditions: (SQL | undefined)[] = [eq(apiKeys.kind, "partner")];
+  const conditions: (SQL | undefined)[] = [eq(apiKeys.kind, "partner"), isNull(apiKeys.deletedAt)];
   if (q) {
     const numeric = /^\d+$/.test(q);
     const variants = typoVariants(q.toLowerCase());
@@ -105,11 +105,14 @@ export async function listAdminApiKeys(opts: {
 }
 /** Global "developer dashboard" summary across every active key, any owner — /admin/api-keys' equivalent of the per-organization overview on /dashboard. */
 export async function getGlobalApiKeysOverview(kind: "partner" | "public"): Promise<ApiKeysOverview> {
-  const activeRows = await db
-    .select({ id: apiKeys.id })
+  const rows = await db
+    .select({ id: apiKeys.id, deletedAt: apiKeys.deletedAt })
     .from(apiKeys)
-    .where(and(eq(apiKeys.isActive, true), eq(apiKeys.kind, kind)));
-  return getApiKeysOverview(activeRows.map((r) => r.id));
+    .where(and(eq(apiKeys.kind, kind), or(eq(apiKeys.isActive, true), isNotNull(apiKeys.deletedAt))));
+  return getApiKeysOverview(
+    rows.filter((r) => !r.deletedAt).map((r) => r.id),
+    rows.filter((r) => r.deletedAt).map((r) => r.id),
+  );
 }
 export async function getAdminApiKey(id: number): Promise<AdminApiKeyRow | null> {
   const [row] = await db
@@ -130,7 +133,7 @@ export async function getAdminApiKey(id: number): Promise<AdminApiKeyRow | null>
     .from(apiKeys)
     .leftJoin(users, eq(users.id, apiKeys.userId))
     .leftJoin(organizations, eq(organizations.id, apiKeys.organizationId))
-    .where(eq(apiKeys.id, id))
+    .where(and(eq(apiKeys.id, id), isNull(apiKeys.deletedAt)))
     .limit(1);
   if (!row) return null;
   return { ...row, keyHashPreview: row.keyHash.slice(0, 10), requestCount: 0 };
@@ -153,7 +156,7 @@ export async function listUserApiKeys(userId: string): Promise<AdminApiKeyRow[]>
     })
     .from(apiKeys)
     .innerJoin(users, eq(users.id, apiKeys.userId))
-    .where(eq(apiKeys.userId, userId))
+    .where(and(eq(apiKeys.userId, userId), isNull(apiKeys.deletedAt)))
     .orderBy(asc(apiKeys.clientName));
   return withRequestCounts(rows.map((r) => ({ ...r, keyHashPreview: r.keyHash.slice(0, 10) })));
 }

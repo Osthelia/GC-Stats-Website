@@ -14,24 +14,22 @@ export const PUBLIC_API_CONFIG_KEY = "public_api";
 export type PublicApiConfig = {
   /** When false, no public key can be created and existing ones answer 403. */
   enabled: boolean;
-  /** Requests per second of an account, shared by all its public keys. */
-  ratePerSecond: number;
+  /** Requests per minute of an account, shared by all its public keys. */
+  ratePerMinute: number;
   /** Active public keys a single account can hold. */
   maxKeysPerUser: number;
 };
 
 export const PUBLIC_API_CONFIG_DEFAULTS: PublicApiConfig = {
   enabled: true,
-  ratePerSecond: 15,
+  ratePerMinute: 15,
   maxKeysPerUser: 3,
 };
 
 export const PUBLIC_API_LIMIT_BOUNDS = {
-  ratePerSecond: { min: 1, max: 1000 },
+  ratePerMinute: { min: 1, max: 1000 },
   maxKeysPerUser: { min: 1, max: 20 },
 } as const;
-
-export const PUBLIC_API_WINDOW_MS = 1_000;
 
 export const PUBLIC_API_KEY_FIELD_LIMITS = {
   clientName: { min: 2, max: 80 },

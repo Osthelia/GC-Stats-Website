@@ -514,7 +514,7 @@
       "title": "API 密钥",
       "subtitle": "创建一个免费的公开 API 密钥，在您的项目中使用 GC Stats API。",
       "notice": {
-        "rateLimit": "公开密钥的限额为每个账号每秒 {rate} 次请求，由你的所有密钥共享。此限额可能随时更改，恕不另行通知。",
+        "rateLimit": "公开密钥的限额为每个账号每分钟 {rate} 次请求，由你的所有密钥共享。此限额可能随时更改，恕不另行通知。",
         "stable": "获得稳定限制的唯一方式是向 GC Stats 团队申请合作伙伴 API 密钥。",
         "noWebhooks": "公开密钥无法使用 webhook，webhook 仅供合作伙伴密钥使用。",
         "requestPartner": "申请合作伙伴 API 密钥"
@@ -1077,7 +1077,7 @@
       "title": "公开 API 密钥",
       "body": "任何 GC Stats 账户都可以在几秒钟内创建免费的公开密钥，无需等待我们。",
       "step1": "在账户设置中创建，并说明将使用数据的产品或公司及其用途。",
-      "step2": "公开密钥限制为每秒少量请求，且此限制可能随时更改。",
+      "step2": "公开密钥限制为每分钟少量请求，且此限制可能随时更改。",
       "step3": "公开密钥无法使用 webhook。如需稳定的限制和 webhook，请在下方申请合作伙伴密钥。",
       "button": "创建公开密钥"
     },
@@ -3215,16 +3215,16 @@
     },
     "apiKeys": {
       "title": "API 密钥",
-      "subtitle": "签发给任何用户或机构的所有 API 密钥，任何密钥（个人或机构）的创建及生命周期管理都只能在此处进行。",
+      "subtitle": "所有用户和组织的合作伙伴密钥。拥有合作伙伴权限的账户在控制面板中管理自己的密钥。",
       "searchPlaceholder": "客户端名称、用户名、ID…",
       "heading": "API 密钥",
       "columnUser": "所有者",
       "columnClientName": "客户端",
       "columnKey": "密钥",
-      "columnRateLimit": "速率限制",
+      "columnRateLimit": "限制（请求/分钟）",
       "columnRequests": "请求数",
       "columnStatus": "状态",
-      "noRateLimit": "无",
+      "noRateLimit": "账户限制",
       "statusActive": "启用",
       "statusInactive": "已停用",
       "empty": "暂无 API 密钥。",
@@ -3254,8 +3254,8 @@
       "ownerOrganizationSearchPlaceholder": "机构名称…",
       "ownerNoResults": "无结果。",
       "fieldClientName": "客户端名称",
-      "fieldRateLimit": "速率限制",
-      "fieldRateLimitHint": "允许的请求数（留空表示不限制）。",
+      "fieldRateLimit": "限制（请求/分钟）",
+      "fieldRateLimitHint": "留空则仅适用账户限制。",
       "cancel": "取消",
       "save": "保存",
       "saving": "保存中…",
@@ -3279,13 +3279,16 @@
         "notFound": "未找到该密钥。",
         "userNotFound": "未找到该用户。",
         "organizationNotFound": "未找到该机构。",
-        "ownerRequired": "请选择一个用户或机构。"
+        "ownerRequired": "请选择一个用户或机构。",
+        "noPartnerAccount": "请先在“账户”标签页中为该所有者授予合作伙伴权限。"
       },
       "tabs": {
         "partner": "合作伙伴密钥",
         "public": "公开密钥",
-        "settings": "设置"
-      }
+        "settings": "设置",
+        "accounts": "账户"
+      },
+      "publicRateLimit": "共享公开限额"
     },
     "apiKeyStats": {
       "title": "API 密钥数据",
@@ -6088,8 +6091,8 @@
         "keys": "公开密钥",
         "enabled": "启用公开密钥",
         "enabledHint": "关闭后，无法创建公开密钥，现有密钥将返回 403。",
-        "ratePerSecond": "每秒请求数",
-        "ratePerSecondHint": "按账号计算，由其所有公开密钥共享，介于 {min} 与 {max} 之间。高负载端点按多次请求计算。",
+        "ratePerMinute": "每分钟请求数",
+        "ratePerMinuteHint": "按账号计算，由其所有公开密钥共享，介于 {min} 与 {max} 之间。高负载端点按多次请求计算。",
         "maxKeysPerUser": "每个账户的有效密钥数",
         "maxKeysPerUserHint": "介于 {min} 和 {max} 之间。",
         "propagationHint": "更改将在 15 秒内同步到所有服务器。"
@@ -6195,7 +6198,7 @@
     },
     "publicApiKeys": {
       "title": "公开 API 密钥",
-      "subtitle": "用户在设置中创建的密钥。每个账号每秒限 {rate} 次请求。",
+      "subtitle": "用户在设置中创建的密钥。每个账号每分钟限 {rate} 次请求。",
       "searchPlaceholder": "按名称、描述或用户搜索",
       "statusFilter": "状态",
       "statusAll": "全部",
@@ -6687,6 +6690,36 @@
         "tournamentHasBracket": "该赛事已有在 GC Stats 构建的对阵图。请取消导入对阵图或选择其他赛事。",
         "invalidBracket": "网站发送的对阵图不一致。"
       }
+    },
+    "partnerAccounts": {
+      "title": "合作伙伴账户",
+      "subtitle": "合作伙伴 API 访问权限，以及每个账户所有密钥共享的总限制。",
+      "grantButton": "授予权限",
+      "editButton": "编辑",
+      "removeButton": "移除权限",
+      "createTitle": "授予合作伙伴权限",
+      "editTitle": "{name} 的限制",
+      "dialogDescription": "账户的所有合作伙伴密钥共享此限制。",
+      "fieldRateLimit": "总限制（请求/分钟）",
+      "fieldRateLimitHint": "所有密钥合计的每分钟请求数。留空表示不限制。",
+      "save": "保存",
+      "cancel": "取消",
+      "columnOwner": "所有者",
+      "columnRateLimit": "总限制（请求/分钟）",
+      "columnKeys": "密钥",
+      "unlimited": "无限制",
+      "empty": "暂无合作伙伴账户。",
+      "searchPlaceholder": "搜索账户",
+      "removeConfirm": "确定移除 {name} 的合作伙伴权限吗？在重新授予之前，其密钥将被拒绝，Webhook 将停止。",
+      "saveSuccess": "账户已保存。",
+      "removeSuccess": "权限已移除。",
+      "error": {
+        "invalid": "无效的值。",
+        "notFound": "未找到账户。",
+        "userNotFound": "未找到用户。",
+        "organizationNotFound": "未找到组织。",
+        "alreadyPartner": "该所有者已拥有合作伙伴访问权限，请在列表中编辑。"
+      }
     }
   },
   "dashboard": {
@@ -7176,10 +7209,10 @@
       "readOnlyHint": "您没有权限管理此机构的 API 密钥。",
       "columnClientName": "客户端",
       "columnKey": "密钥",
-      "columnRateLimit": "速率限制",
+      "columnRateLimit": "限制（请求/分钟）",
       "columnRequests": "请求数",
       "columnStatus": "状态",
-      "noRateLimit": "无",
+      "noRateLimit": "账户限制",
       "statusActive": "启用",
       "statusInactive": "已停用",
       "empty": "暂无 API 密钥。",
@@ -7188,7 +7221,7 @@
       "overviewRequests": "本月请求数",
       "overviewAvgResponse": "平均响应时间",
       "overviewErrorRate": "错误率",
-      "createHint": "API 密钥由 GC Stats 管理员签发。请联系管理员为此机构创建新密钥，您可以在此重新生成现有密钥的密文并查看其使用数据。",
+      "createHint": "按需创建任意数量的密钥，每个密钥可单独设限。所有密钥的总和永远不能超过账户限制。合作伙伴访问权限及其限制由 GC Stats 管理员授予。",
       "statsButton": "数据",
       "cancel": "取消",
       "regenerateButton": "重新生成",
@@ -7201,15 +7234,36 @@
       "done": "完成",
       "msValue": "{value} 毫秒",
       "error": {
-        "notFound": "未找到该密钥。"
+        "notFound": "未找到该密钥。",
+        "required": "此项为必填项。",
+        "tooLong": "内容过长。",
+        "invalid": "无效的值。",
+        "noPartnerAccount": "此账户没有合作伙伴 API 访问权限。"
       },
       "kindPublic": "公开",
-      "publicRateLimit": "共享公开限额"
+      "publicRateLimit": "共享公开限额",
+      "createButton": "创建密钥",
+      "editButton": "编辑",
+      "deleteButton": "删除",
+      "createTitle": "创建 API 密钥",
+      "createDescription": "完整密钥仅在创建后显示一次。",
+      "editTitle": "编辑 API 密钥",
+      "editDescription": "无需重新生成密钥即可修改名称和限制。",
+      "fieldClientName": "客户端名称",
+      "fieldRateLimit": "限制（请求/分钟）",
+      "fieldRateLimitHint": "留空则仅适用账户限制。你的所有密钥总和永远不能超过账户限制。",
+      "save": "保存",
+      "createSuccess": "API 密钥已创建。",
+      "updateSuccess": "API 密钥已更新。",
+      "deleteSuccess": "密钥已删除。",
+      "deleteConfirm": "确定永久删除密钥“{name}”及其 Webhook 吗？使用它的应用将立即停止工作。",
+      "accountLimit": "账户限制（请求/分钟）",
+      "unlimited": "无限制"
     },
     "myApiKeys": {
       "title": "我的 API 密钥",
       "subtitle": "签发给您账户的个人 API 密钥。",
-      "createHint": "API 密钥由 GC Stats 管理员签发。请联系管理员为您的账户创建新密钥，您可以在此重新生成现有密钥的密文并查看其使用数据。"
+      "createHint": "按需创建任意数量的密钥，每个密钥可单独设限。所有密钥的总和永远不能超过你的账户限制。合作伙伴访问权限及其限制由 GC Stats 管理员授予。"
     },
     "apiKeyStats": {
       "title": "API 密钥数据",
@@ -7635,7 +7689,7 @@
       "removeTeam": "移除 {name}",
       "error": {
         "notFound": "此接口或密钥已不存在。",
-        "tooManyEndpoints": "每个 API 密钥最多 {max} 个接口。",
+        "tooManyEndpoints": "每个账户的所有 API 密钥合计最多 {max} 个 Webhook 端点。",
         "keyInactive": "此 API 密钥未启用，无法添加 webhook。",
         "invalid": "部分字段无效。",
         "network": "网络错误，请重试。",
@@ -7670,7 +7724,8 @@
         },
         "kind": {
           "invalid": "请选择有效的类型。"
-        }
+        },
+        "noPartnerAccess": "合作伙伴访问权限已移除：不会发送 Webhook，也无法添加或启用。"
       },
       "kind": {
         "label": "类型",

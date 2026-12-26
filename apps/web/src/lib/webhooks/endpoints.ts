@@ -9,9 +9,10 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { asc, count, desc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
-import { valorantTables, webhookDeliveries, webhookEndpoints } from "@gc-stats/db";
+import { apiKeys, valorantTables, webhookDeliveries, webhookEndpoints } from "@gc-stats/db";
+import { keyOwnerCondition, type ApiKeyOwner } from "@/lib/partner-api/accounts";
 import {
   isWebhookEvent,
   type WebhookDeliveryStatus,
@@ -22,6 +23,16 @@ import {
 } from "./shared";
 
 const RECENT_DELIVERIES = 30;
+
+/** Endpoints of every key of an owner, capped per account (WEBHOOK_LIMITS.endpointsPerAccount). */
+export async function countOwnerWebhookEndpoints(owner: ApiKeyOwner, client: Pick<typeof db, "select"> = db): Promise<number> {
+  const [row] = await client
+    .select({ total: count() })
+    .from(webhookEndpoints)
+    .innerJoin(apiKeys, eq(apiKeys.id, webhookEndpoints.apiKeyId))
+    .where(keyOwnerCondition(owner));
+  return row?.total ?? 0;
+}
 
 export async function listWebhookEndpoints(apiKeyId: number): Promise<WebhookEndpointView[]> {
   const rows = await db.select().from(webhookEndpoints).where(eq(webhookEndpoints.apiKeyId, apiKeyId)).orderBy(asc(webhookEndpoints.createdAt));

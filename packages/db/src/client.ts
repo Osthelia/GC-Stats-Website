@@ -30,11 +30,15 @@ declare global {
   var __gcsReplica: { pool: Pool; state: ReplicaState } | undefined;
 }
 
-// Without a listener, an idle client's socket error (connection dropped by
-// Postgres/PgBouncer) is rethrown by EventEmitter as an unhandled rejection.
-// The pool already discards the broken client, so logging is enough.
+// An `error` event nobody listens to (connection dropped by Postgres/PgBouncer)
+// is thrown as an uncaught exception and kills the process. The pool listens to
+// idle clients only and removes that listener on checkout, so every client also
+// gets its own: during a transaction the pending query rejects anyway.
 function attachPoolErrorHandler(pool: Pool): Pool {
   pool.on("error", (err) => console.warn("[db] idle client error:", err.message));
+  pool.on("connect", (client) => {
+    client.on("error", (err) => console.warn("[db] client connection error:", err.message));
+  });
   return pool;
 }
 

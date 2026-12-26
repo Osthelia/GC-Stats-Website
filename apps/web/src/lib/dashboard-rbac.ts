@@ -19,6 +19,7 @@ import {
   organizationRolePermissions,
   users,
   apiKeys,
+  partnerApiAccounts,
   ORGANIZATION_PERMISSIONS,
   ALL_ORGANIZATION_PERMISSIONS,
   LINKED_ORGANIZATION_PERMISSIONS,
@@ -57,7 +58,7 @@ export type DashboardAccess = {
   memberships: DashboardOrgMembership[];
   /** Individual news-authoring grant (users.is_author), independent of any organization — see /dashboard/author. */
   isAuthor: boolean;
-  /** Owns at least one personal API key (api_key.user_id), independent of any organization — see /dashboard/api-keys. Same idea as isAuthor: having the key is the grant, no separate permission to hold. */
+  /** Owns at least one personal API key (api_key.user_id) or has personal partner API access, independent of any organization — see /dashboard/api-keys. Same idea as isAuthor: having the key is the grant, no separate permission to hold. */
   hasApiKey: boolean;
   /** Site admin holding the global override (see hasAuthorAdminOverride): can browse every author profile and individual article from /dashboard/authors. */
   isAuthorAdmin: boolean;
@@ -85,8 +86,15 @@ async function getIsAuthor(userId: string): Promise<boolean> {
 }
 
 async function getHasPersonalApiKey(userId: string): Promise<boolean> {
-  const [row] = await db.select({ id: apiKeys.id }).from(apiKeys).where(eq(apiKeys.userId, userId)).limit(1);
-  return !!row;
+  const [[key], [account]] = await Promise.all([
+    db
+      .select({ id: apiKeys.id })
+      .from(apiKeys)
+      .where(and(eq(apiKeys.userId, userId), isNull(apiKeys.deletedAt)))
+      .limit(1),
+    db.select({ id: partnerApiAccounts.id }).from(partnerApiAccounts).where(eq(partnerApiAccounts.userId, userId)).limit(1),
+  ]);
+  return !!key || !!account;
 }
 
 /** True when the organization runs a team in any game, public or not: permissions depend on it. */

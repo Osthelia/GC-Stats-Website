@@ -514,7 +514,7 @@
       "title": "Clés API",
       "subtitle": "Créez une clé API publique gratuite pour utiliser l'API GC Stats dans votre projet.",
       "notice": {
-        "rateLimit": "Les clés publiques sont limitées à {rate} requêtes par seconde par compte, partagées entre toutes vos clés. Cette limite peut changer à tout moment, sans préavis.",
+        "rateLimit": "Les clés publiques sont limitées à {rate} requêtes par minute par compte, partagées entre toutes vos clés. Cette limite peut changer à tout moment, sans préavis.",
         "stable": "Le seul moyen d'avoir une limite stable est de demander une clé API partenaire à l'équipe GC Stats.",
         "noWebhooks": "Les clés publiques ne donnent pas accès aux webhooks, ils sont réservés aux clés partenaires.",
         "requestPartner": "Demander une clé API partenaire"
@@ -1085,7 +1085,7 @@
       "title": "Clé API publique",
       "body": "Tout compte GC Stats peut créer une clé publique gratuite en quelques secondes, sans nous attendre.",
       "step1": "Créez la depuis les paramètres de votre compte, en indiquant le produit ou l'entreprise qui utilisera les données et comment.",
-      "step2": "Les clés publiques sont limitées à quelques requêtes par seconde, et cette limite peut changer à tout moment.",
+      "step2": "Les clés publiques sont limitées à quelques requêtes par minute, et cette limite peut changer à tout moment.",
       "step3": "Les clés publiques ne donnent pas accès aux webhooks. Pour une limite stable et les webhooks, demandez une clé partenaire ci-dessous.",
       "button": "Créer une clé publique"
     },
@@ -3234,16 +3234,16 @@
     },
     "apiKeys": {
       "title": "Clés API",
-      "subtitle": "Toutes les clés API émises pour un utilisateur ou une organisation. La création et la gestion du cycle de vie de chaque clé, personnelle ou d'organisation, se font uniquement ici.",
+      "subtitle": "Clés partenaire de tous les utilisateurs et organisations. Les comptes ayant un accès partenaire gèrent leurs clés depuis le tableau de bord.",
       "searchPlaceholder": "Nom du client, pseudo, ID…",
       "heading": "Clés API",
       "columnUser": "Propriétaire",
       "columnClientName": "Client",
       "columnKey": "Clé",
-      "columnRateLimit": "Limite de débit",
+      "columnRateLimit": "Limite (req/min)",
       "columnRequests": "Requêtes",
       "columnStatus": "Statut",
-      "noRateLimit": "Aucune",
+      "noRateLimit": "Limite du compte",
       "statusActive": "Active",
       "statusInactive": "Inactive",
       "empty": "Aucune clé API.",
@@ -3273,8 +3273,8 @@
       "ownerOrganizationSearchPlaceholder": "Nom de l'organisation…",
       "ownerNoResults": "Aucun résultat.",
       "fieldClientName": "Nom du client",
-      "fieldRateLimit": "Limite de débit",
-      "fieldRateLimitHint": "Requêtes autorisées (laisser vide pour aucune limite).",
+      "fieldRateLimit": "Limite (req/min)",
+      "fieldRateLimitHint": "Laissez vide pour n'appliquer que la limite du compte.",
       "cancel": "Annuler",
       "save": "Enregistrer",
       "saving": "Enregistrement…",
@@ -3298,13 +3298,16 @@
         "notFound": "Clé introuvable.",
         "userNotFound": "Utilisateur introuvable.",
         "organizationNotFound": "Organisation introuvable.",
-        "ownerRequired": "Choisissez un utilisateur ou une organisation."
+        "ownerRequired": "Choisissez un utilisateur ou une organisation.",
+        "noPartnerAccount": "Accordez d'abord l'accès partenaire à ce propriétaire, depuis l'onglet Comptes."
       },
       "tabs": {
         "partner": "Clés partenaires",
         "public": "Clés publiques",
-        "settings": "Réglages"
-      }
+        "settings": "Réglages",
+        "accounts": "Comptes"
+      },
+      "publicRateLimit": "Limite publique partagée"
     },
     "apiKeyStats": {
       "title": "Statistiques de la clé API",
@@ -6107,8 +6110,8 @@
         "keys": "Clés publiques",
         "enabled": "Clés publiques activées",
         "enabledHint": "Désactivé, aucune clé publique ne peut être créée et les clés existantes répondent 403.",
-        "ratePerSecond": "Requêtes par seconde",
-        "ratePerSecondHint": "Par compte, partagé entre toutes ses clés publiques, entre {min} et {max}. Les endpoints lourds comptent plusieurs requêtes.",
+        "ratePerMinute": "Requêtes par minute",
+        "ratePerMinuteHint": "Par compte, partagé entre toutes ses clés publiques, entre {min} et {max}. Les endpoints lourds comptent plusieurs requêtes.",
         "maxKeysPerUser": "Clés actives par compte",
         "maxKeysPerUserHint": "Entre {min} et {max}.",
         "propagationHint": "Les changements sont appliqués sur tous les serveurs en moins de 15 secondes."
@@ -6214,7 +6217,7 @@
     },
     "publicApiKeys": {
       "title": "Clés API publiques",
-      "subtitle": "Clés créées par les utilisateurs depuis leurs paramètres. Limite de {rate} requêtes par seconde par compte.",
+      "subtitle": "Clés créées par les utilisateurs depuis leurs paramètres. Limite de {rate} requêtes par minute par compte.",
       "searchPlaceholder": "Rechercher par nom, description ou utilisateur",
       "statusFilter": "Statut",
       "statusAll": "Tous",
@@ -6706,6 +6709,36 @@
         "tournamentHasBracket": "Ce tournoi a déjà un bracket construit sur GC Stats. Décochez l’import du bracket ou choisissez un autre tournoi.",
         "invalidBracket": "Le bracket envoyé par le site n’est pas cohérent."
       }
+    },
+    "partnerAccounts": {
+      "title": "Comptes partenaire",
+      "subtitle": "Accès à l'API partenaire et limite globale partagée par toutes les clés de chaque compte.",
+      "grantButton": "Accorder un accès",
+      "editButton": "Modifier",
+      "removeButton": "Retirer l'accès",
+      "createTitle": "Accorder un accès partenaire",
+      "editTitle": "Limite de {name}",
+      "dialogDescription": "Cette limite est partagée par toutes les clés partenaire du compte.",
+      "fieldRateLimit": "Limite globale (req/min)",
+      "fieldRateLimitHint": "Requêtes par minute, toutes clés confondues. Laissez vide pour ne pas limiter.",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "columnOwner": "Propriétaire",
+      "columnRateLimit": "Limite globale (req/min)",
+      "columnKeys": "Clés",
+      "unlimited": "Illimitée",
+      "empty": "Aucun compte partenaire.",
+      "searchPlaceholder": "Rechercher un compte",
+      "removeConfirm": "Retirer l'accès partenaire de {name} ? Ses clés seront refusées et ses webhooks arrêtés jusqu'à ce que l'accès soit de nouveau accordé.",
+      "saveSuccess": "Compte enregistré.",
+      "removeSuccess": "Accès retiré.",
+      "error": {
+        "invalid": "Valeur invalide.",
+        "notFound": "Compte introuvable.",
+        "userNotFound": "Utilisateur introuvable.",
+        "organizationNotFound": "Organisation introuvable.",
+        "alreadyPartner": "Ce propriétaire a déjà un accès partenaire, modifiez le depuis la liste."
+      }
     }
   },
   "dashboard": {
@@ -7195,10 +7228,10 @@
       "readOnlyHint": "Vous n'avez pas la permission de gérer les clés API de cette organisation.",
       "columnClientName": "Client",
       "columnKey": "Clé",
-      "columnRateLimit": "Limite de débit",
+      "columnRateLimit": "Limite (req/min)",
       "columnRequests": "Requêtes",
       "columnStatus": "Statut",
-      "noRateLimit": "Aucune",
+      "noRateLimit": "Limite du compte",
       "statusActive": "Active",
       "statusInactive": "Inactive",
       "empty": "Aucune clé API.",
@@ -7207,7 +7240,7 @@
       "overviewRequests": "Requêtes ce mois-ci",
       "overviewAvgResponse": "Temps de réponse moyen",
       "overviewErrorRate": "Taux d'erreur",
-      "createHint": "Les clés API sont créées par un admin GC Stats. Contactez-en un pour faire créer une nouvelle clé pour cette organisation : vous pouvez régénérer le secret d'une clé existante et consulter ses statistiques d'usage ici.",
+      "createHint": "Créez autant de clés que nécessaire, chacune avec sa propre limite. Toutes ensemble, elles ne peuvent jamais dépasser la limite du compte. L'accès partenaire et sa limite sont accordés par un admin GC Stats.",
       "statsButton": "Statistiques",
       "cancel": "Annuler",
       "regenerateButton": "Régénérer",
@@ -7220,15 +7253,36 @@
       "done": "Terminé",
       "msValue": "{value} ms",
       "error": {
-        "notFound": "Clé introuvable."
+        "notFound": "Clé introuvable.",
+        "required": "Ce champ est obligatoire.",
+        "tooLong": "Trop long.",
+        "invalid": "Valeur invalide.",
+        "noPartnerAccount": "Ce compte n'a pas d'accès à l'API partenaire."
       },
       "kindPublic": "Publique",
-      "publicRateLimit": "Limite publique partagée"
+      "publicRateLimit": "Limite publique partagée",
+      "createButton": "Créer une clé",
+      "editButton": "Modifier",
+      "deleteButton": "Supprimer",
+      "createTitle": "Créer une clé API",
+      "createDescription": "La clé complète n'est affichée qu'une seule fois, juste après sa création.",
+      "editTitle": "Modifier la clé API",
+      "editDescription": "Le nom et la limite se modifient sans régénérer la clé.",
+      "fieldClientName": "Nom du client",
+      "fieldRateLimit": "Limite (req/min)",
+      "fieldRateLimitHint": "Laissez vide pour n'appliquer que la limite du compte. Toutes vos clés réunies ne peuvent jamais dépasser la limite du compte.",
+      "save": "Enregistrer",
+      "createSuccess": "Clé API créée.",
+      "updateSuccess": "Clé API mise à jour.",
+      "deleteSuccess": "Clé supprimée.",
+      "deleteConfirm": "Supprimer définitivement la clé « {name} » et ses webhooks ? Les applications qui l'utilisent cesseront de fonctionner immédiatement.",
+      "accountLimit": "Limite du compte (req/min)",
+      "unlimited": "Illimitée"
     },
     "myApiKeys": {
       "title": "Mes clés API",
       "subtitle": "Clés API personnelles émises pour votre compte.",
-      "createHint": "Les clés API sont créées par un admin GC Stats. Contactez-en un pour faire créer une nouvelle clé pour votre compte : vous pouvez régénérer le secret d'une clé existante et consulter ses statistiques d'usage ici."
+      "createHint": "Créez autant de clés que nécessaire, chacune avec sa propre limite. Toutes ensemble, elles ne peuvent jamais dépasser la limite de votre compte. L'accès partenaire et sa limite sont accordés par un admin GC Stats."
     },
     "apiKeyStats": {
       "title": "Statistiques de la clé API",
@@ -7654,7 +7708,7 @@
       "removeTeam": "Retirer {name}",
       "error": {
         "notFound": "Cet endpoint ou cette clé n'existe plus.",
-        "tooManyEndpoints": "Au plus {max} endpoints par clé API.",
+        "tooManyEndpoints": "Au plus {max} endpoints webhook par compte, toutes clés API confondues.",
         "keyInactive": "Cette clé API est inactive, aucun webhook ne peut être ajouté.",
         "invalid": "Certains champs sont invalides.",
         "network": "Erreur réseau, réessayez.",
@@ -7689,7 +7743,8 @@
         },
         "kind": {
           "invalid": "Choisis un type valide."
-        }
+        },
+        "noPartnerAccess": "L'accès partenaire a été retiré : les webhooks ne sont plus envoyés et aucun ne peut être ajouté ou activé."
       },
       "kind": {
         "label": "Type",

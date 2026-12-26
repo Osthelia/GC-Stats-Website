@@ -8,7 +8,7 @@
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
-import { and, asc, count, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, count, eq, inArray, isNull, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { apiKeys, apiRequestLog } from "@gc-stats/db";
 import { getApiKeysOverview, type ApiKeysOverview } from "@/lib/api-key-stats";
@@ -25,7 +25,7 @@ export async function listPersonalApiKeys(userId: string): Promise<DashboardApiK
       kind: sql<"partner" | "public">`${apiKeys.kind}`,
     })
     .from(apiKeys)
-    .where(eq(apiKeys.userId, userId))
+    .where(and(eq(apiKeys.userId, userId), isNull(apiKeys.deletedAt)))
     .orderBy(asc(apiKeys.kind), asc(apiKeys.clientName));
   if (rows.length === 0) return [];
   const counts = await db
@@ -42,9 +42,11 @@ export async function listPersonalApiKeys(userId: string): Promise<DashboardApiK
   return rows.map((r) => ({ ...r, keyHashPreview: r.keyHash.slice(0, 10), requestCount: byKey.get(r.id) ?? 0 }));
 }
 export async function getPersonalApiKeysOverview(userId: string): Promise<ApiKeysOverview> {
-  const ownKeys = await db.select({ id: apiKeys.id, isActive: apiKeys.isActive }).from(apiKeys).where(eq(apiKeys.userId, userId));
-  const activeKeyIds = ownKeys.filter((k) => k.isActive).map((k) => k.id);
-  return getApiKeysOverview(activeKeyIds);
+  const ownKeys = await db.select({ id: apiKeys.id, isActive: apiKeys.isActive, deletedAt: apiKeys.deletedAt }).from(apiKeys).where(eq(apiKeys.userId, userId));
+  return getApiKeysOverview(
+    ownKeys.filter((k) => k.isActive).map((k) => k.id),
+    ownKeys.filter((k) => k.deletedAt).map((k) => k.id),
+  );
 }
 export async function getPersonalApiKey(userId: string, apiKeyId: number): Promise<DashboardApiKeyRow | null> {
   const [row] = await db
@@ -57,7 +59,7 @@ export async function getPersonalApiKey(userId: string, apiKeyId: number): Promi
       kind: sql<"partner" | "public">`${apiKeys.kind}`,
     })
     .from(apiKeys)
-    .where(and(eq(apiKeys.id, apiKeyId), eq(apiKeys.userId, userId)))
+    .where(and(eq(apiKeys.id, apiKeyId), eq(apiKeys.userId, userId), isNull(apiKeys.deletedAt)))
     .limit(1);
   if (!row) return null;
   return { ...row, keyHashPreview: row.keyHash.slice(0, 10), requestCount: 0 };

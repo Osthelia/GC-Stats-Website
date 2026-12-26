@@ -514,7 +514,7 @@
       "title": "Chiavi API",
       "subtitle": "Crea una chiave API pubblica gratuita per usare l'API di GC Stats nel tuo progetto.",
       "notice": {
-        "rateLimit": "Le chiavi pubbliche sono limitate a {rate} richieste al secondo per account, condivise tra tutte le tue chiavi. Questo limite può cambiare in qualsiasi momento, senza preavviso.",
+        "rateLimit": "Le chiavi pubbliche sono limitate a {rate} richieste al minuto per account, condivise tra tutte le tue chiavi. Questo limite può cambiare in qualsiasi momento, senza preavviso.",
         "stable": "L'unico modo per avere un limite stabile è richiedere una chiave API partner al team di GC Stats.",
         "noWebhooks": "Le chiavi pubbliche non danno accesso ai webhook, che sono riservati alle chiavi partner.",
         "requestPartner": "Richiedi una chiave API partner"
@@ -1085,7 +1085,7 @@
       "title": "Chiave API pubblica",
       "body": "Qualsiasi account GC Stats può creare una chiave pubblica gratuita in pochi secondi, senza aspettare noi.",
       "step1": "Creala dalle impostazioni del tuo account, indicando il prodotto o l'azienda che userà i dati e come.",
-      "step2": "Le chiavi pubbliche sono limitate a poche richieste al secondo, e questo limite può cambiare in qualsiasi momento.",
+      "step2": "Le chiavi pubbliche sono limitate a poche richieste al minuto, e questo limite può cambiare in qualsiasi momento.",
       "step3": "Le chiavi pubbliche non danno accesso ai webhook. Per un limite stabile e i webhook, richiedi una chiave partner qui sotto.",
       "button": "Crea una chiave pubblica"
     },
@@ -3230,16 +3230,16 @@
     },
     "apiKeys": {
       "title": "Chiavi API",
-      "subtitle": "Tutte le chiavi API emesse per qualsiasi utente od organizzazione. La creazione e la gestione di ogni chiave, personale o di un'organizzazione, avvengono solo qui.",
+      "subtitle": "Chiavi partner di tutti gli utenti e le organizzazioni. Gli account con accesso partner gestiscono le proprie chiavi dalla dashboard.",
       "searchPlaceholder": "Nome del client, nome utente, ID…",
       "heading": "Chiavi API",
       "columnUser": "Proprietario",
       "columnClientName": "Client",
       "columnKey": "Chiave",
-      "columnRateLimit": "Limite di richieste",
+      "columnRateLimit": "Limite (rich/min)",
       "columnRequests": "Richieste",
       "columnStatus": "Stato",
-      "noRateLimit": "Nessuno",
+      "noRateLimit": "Limite dell'account",
       "statusActive": "Attiva",
       "statusInactive": "Inattiva",
       "empty": "Nessuna chiave API.",
@@ -3269,8 +3269,8 @@
       "ownerOrganizationSearchPlaceholder": "Nome dell'organizzazione…",
       "ownerNoResults": "Nessun risultato.",
       "fieldClientName": "Nome del client",
-      "fieldRateLimit": "Limite di richieste",
-      "fieldRateLimitHint": "Richieste consentite (lascia vuoto per nessun limite).",
+      "fieldRateLimit": "Limite (rich/min)",
+      "fieldRateLimitHint": "Lascia vuoto per applicare solo il limite dell'account.",
       "cancel": "Annulla",
       "save": "Salva",
       "saving": "Salvataggio…",
@@ -3294,13 +3294,16 @@
         "notFound": "Chiave non trovata.",
         "userNotFound": "Utente non trovato.",
         "organizationNotFound": "Organizzazione non trovata.",
-        "ownerRequired": "Scegli un utente o un'organizzazione."
+        "ownerRequired": "Scegli un utente o un'organizzazione.",
+        "noPartnerAccount": "Concedi prima l'accesso partner a questo proprietario dalla scheda Account."
       },
       "tabs": {
         "partner": "Chiavi partner",
         "public": "Chiavi pubbliche",
-        "settings": "Impostazioni"
-      }
+        "settings": "Impostazioni",
+        "accounts": "Account"
+      },
+      "publicRateLimit": "Limite pubblico condiviso"
     },
     "apiKeyStats": {
       "title": "Statistiche della chiave API",
@@ -6103,8 +6106,8 @@
         "keys": "Chiavi pubbliche",
         "enabled": "Chiavi pubbliche attive",
         "enabledHint": "Se disattivato, non è possibile creare chiavi pubbliche e quelle esistenti rispondono 403.",
-        "ratePerSecond": "Richieste al secondo",
-        "ratePerSecondHint": "Per account, condiviso tra tutte le sue chiavi pubbliche, tra {min} e {max}. Gli endpoint pesanti contano come più richieste.",
+        "ratePerMinute": "Richieste al minuto",
+        "ratePerMinuteHint": "Per account, condiviso tra tutte le sue chiavi pubbliche, tra {min} e {max}. Gli endpoint pesanti contano come più richieste.",
         "maxKeysPerUser": "Chiavi attive per account",
         "maxKeysPerUserHint": "Tra {min} e {max}.",
         "propagationHint": "Le modifiche raggiungono tutti i server entro 15 secondi."
@@ -6210,7 +6213,7 @@
     },
     "publicApiKeys": {
       "title": "Chiavi API pubbliche",
-      "subtitle": "Chiavi create dagli utenti dalle proprie impostazioni. Limite di {rate} richieste al secondo per account.",
+      "subtitle": "Chiavi create dagli utenti dalle proprie impostazioni. Limite di {rate} richieste al minuto per account.",
       "searchPlaceholder": "Cerca per nome, descrizione o utente",
       "statusFilter": "Stato",
       "statusAll": "Tutti",
@@ -6702,6 +6705,36 @@
         "tournamentHasBracket": "Questo torneo ha già un tabellone creato su GC Stats. Deseleziona l’importazione del tabellone o scegli un altro torneo.",
         "invalidBracket": "Il tabellone inviato dal sito non è coerente."
       }
+    },
+    "partnerAccounts": {
+      "title": "Account partner",
+      "subtitle": "Accesso all'API partner e limite globale condiviso da tutte le chiavi di ogni account.",
+      "grantButton": "Concedi accesso",
+      "editButton": "Modifica",
+      "removeButton": "Revoca accesso",
+      "createTitle": "Concedi accesso partner",
+      "editTitle": "Limite di {name}",
+      "dialogDescription": "Questo limite è condiviso da tutte le chiavi partner dell'account.",
+      "fieldRateLimit": "Limite globale (rich/min)",
+      "fieldRateLimitHint": "Richieste al minuto per tutte le chiavi insieme. Lascia vuoto per nessun limite.",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "columnOwner": "Proprietario",
+      "columnRateLimit": "Limite globale (rich/min)",
+      "columnKeys": "Chiavi",
+      "unlimited": "Illimitato",
+      "empty": "Nessun account partner.",
+      "searchPlaceholder": "Cerca account",
+      "removeConfirm": "Revocare l'accesso partner di {name}? Le sue chiavi verranno rifiutate e i webhook fermati finché l'accesso non sarà concesso di nuovo.",
+      "saveSuccess": "Account salvato.",
+      "removeSuccess": "Accesso revocato.",
+      "error": {
+        "invalid": "Valore non valido.",
+        "notFound": "Account non trovato.",
+        "userNotFound": "Utente non trovato.",
+        "organizationNotFound": "Organizzazione non trovata.",
+        "alreadyPartner": "Questo proprietario ha già l'accesso partner, modificalo dall'elenco."
+      }
     }
   },
   "dashboard": {
@@ -7191,10 +7224,10 @@
       "readOnlyHint": "Non hai il permesso di gestire le chiavi API di questa organizzazione.",
       "columnClientName": "Client",
       "columnKey": "Chiave",
-      "columnRateLimit": "Limite di richieste",
+      "columnRateLimit": "Limite (rich/min)",
       "columnRequests": "Richieste",
       "columnStatus": "Stato",
-      "noRateLimit": "Nessuno",
+      "noRateLimit": "Limite dell'account",
       "statusActive": "Attiva",
       "statusInactive": "Inattiva",
       "empty": "Nessuna chiave API.",
@@ -7203,7 +7236,7 @@
       "overviewRequests": "Richieste questo mese",
       "overviewAvgResponse": "Tempo medio di risposta",
       "overviewErrorRate": "Tasso di errore",
-      "createHint": "Le chiavi API sono emesse da un admin di GC Stats. Contattane uno per far creare una nuova chiave per questa organizzazione: qui puoi rigenerare il segreto di una chiave esistente e controllarne le statistiche d'uso.",
+      "createHint": "Crea tutte le chiavi che ti servono, ognuna con il proprio limite. Tutte insieme non possono mai superare il limite dell'account. L'accesso partner e il suo limite sono concessi da un admin di GC Stats.",
       "statsButton": "Statistiche",
       "cancel": "Annulla",
       "regenerateButton": "Rigenera",
@@ -7216,15 +7249,36 @@
       "done": "Fatto",
       "msValue": "{value} ms",
       "error": {
-        "notFound": "Chiave non trovata."
+        "notFound": "Chiave non trovata.",
+        "required": "Questo campo è obbligatorio.",
+        "tooLong": "Troppo lungo.",
+        "invalid": "Valore non valido.",
+        "noPartnerAccount": "Questo account non ha accesso all'API partner."
       },
       "kindPublic": "Pubblica",
-      "publicRateLimit": "Limite pubblico condiviso"
+      "publicRateLimit": "Limite pubblico condiviso",
+      "createButton": "Crea chiave",
+      "editButton": "Modifica",
+      "deleteButton": "Elimina",
+      "createTitle": "Crea una chiave API",
+      "createDescription": "La chiave completa viene mostrata una sola volta, subito dopo la creazione.",
+      "editTitle": "Modifica chiave API",
+      "editDescription": "Nome e limite si possono cambiare senza rigenerare la chiave.",
+      "fieldClientName": "Nome del client",
+      "fieldRateLimit": "Limite (rich/min)",
+      "fieldRateLimitHint": "Lascia vuoto per applicare solo il limite dell'account. Tutte le tue chiavi insieme non possono mai superare il limite dell'account.",
+      "save": "Salva",
+      "createSuccess": "Chiave API creata.",
+      "updateSuccess": "Chiave API aggiornata.",
+      "deleteSuccess": "Chiave eliminata.",
+      "deleteConfirm": "Eliminare definitivamente la chiave «{name}» e i suoi webhook? Le applicazioni che la usano smetteranno subito di funzionare.",
+      "accountLimit": "Limite dell'account (rich/min)",
+      "unlimited": "Illimitato"
     },
     "myApiKeys": {
       "title": "Le mie chiavi API",
       "subtitle": "Chiavi API personali emesse per il tuo account.",
-      "createHint": "Le chiavi API sono emesse da un admin di GC Stats. Contattane uno per far creare una nuova chiave per il tuo account: qui puoi rigenerare il segreto di una chiave esistente e controllarne le statistiche d'uso."
+      "createHint": "Crea tutte le chiavi che ti servono, ognuna con il proprio limite. Tutte insieme non possono mai superare il limite del tuo account. L'accesso partner e il suo limite sono concessi da un admin di GC Stats."
     },
     "apiKeyStats": {
       "title": "Statistiche della chiave API",
@@ -7650,7 +7704,7 @@
       "removeTeam": "Rimuovi {name}",
       "error": {
         "notFound": "Questo endpoint o questa chiave non esiste più.",
-        "tooManyEndpoints": "Al massimo {max} endpoint per chiave API.",
+        "tooManyEndpoints": "Al massimo {max} endpoint webhook per account, tutte le chiavi API insieme.",
         "keyInactive": "Questa chiave API è inattiva, non è possibile aggiungere alcun webhook.",
         "invalid": "Alcuni campi non sono validi.",
         "network": "Errore di rete, riprova.",
@@ -7685,7 +7739,8 @@
         },
         "kind": {
           "invalid": "Scegli un tipo valido."
-        }
+        },
+        "noPartnerAccess": "L'accesso partner è stato rimosso: i webhook non vengono inviati e non è possibile aggiungerne o attivarne."
       },
       "kind": {
         "label": "Tipo",

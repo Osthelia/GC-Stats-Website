@@ -13,6 +13,8 @@ const nextConfig = {
   // node_modules subset into .next/standalone, no need to ship the whole
   // monorepo node_modules into the runtime image.
   output: "standalone",
+  // Tag invalidations shared between the pods (REDIS_CACHE_URL), see cache-handler.js
+  cacheHandler: path.join(__dirname, "cache-handler.js"),
   // Monorepo: trace file dependencies from the repo root (two levels up),
   // not just apps/web, so npm workspace hoisted deps resolve correctly.
   outputFileTracingRoot: path.join(__dirname, "../../"),

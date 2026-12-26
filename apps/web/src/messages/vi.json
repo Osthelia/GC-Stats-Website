@@ -514,7 +514,7 @@
       "title": "Khóa API",
       "subtitle": "Tạo một khóa API công khai miễn phí để dùng API của GC Stats trong dự án của bạn.",
       "notice": {
-        "rateLimit": "Khóa công khai bị giới hạn {rate} yêu cầu mỗi giây cho mỗi tài khoản, dùng chung cho tất cả khóa của bạn. Giới hạn này có thể thay đổi bất cứ lúc nào, không cần báo trước.",
+        "rateLimit": "Khóa công khai bị giới hạn {rate} yêu cầu mỗi phút cho mỗi tài khoản, dùng chung cho tất cả khóa của bạn. Giới hạn này có thể thay đổi bất cứ lúc nào, không cần báo trước.",
         "stable": "Cách duy nhất để có giới hạn ổn định là yêu cầu khóa API đối tác từ đội ngũ GC Stats.",
         "noWebhooks": "Khóa công khai không được dùng webhook, webhook chỉ dành cho khóa đối tác.",
         "requestPartner": "Yêu cầu khóa API đối tác"
@@ -1085,7 +1085,7 @@
       "title": "Khóa API công khai",
       "body": "Mọi tài khoản GC Stats đều có thể tạo khóa công khai miễn phí trong vài giây, không cần chờ chúng tôi.",
       "step1": "Tạo khóa trong phần cài đặt tài khoản, cho chúng tôi biết sản phẩm hoặc công ty sẽ dùng dữ liệu và cách dùng.",
-      "step2": "Khóa công khai bị giới hạn ở vài yêu cầu mỗi giây, và giới hạn này có thể thay đổi bất cứ lúc nào.",
+      "step2": "Khóa công khai bị giới hạn ở vài yêu cầu mỗi phút, và giới hạn này có thể thay đổi bất cứ lúc nào.",
       "step3": "Khóa công khai không được dùng webhook. Để có giới hạn ổn định và webhook, hãy yêu cầu khóa đối tác bên dưới.",
       "button": "Tạo khóa công khai"
     },
@@ -3230,16 +3230,16 @@
     },
     "apiKeys": {
       "title": "Khóa API",
-      "subtitle": "Mọi khóa API được cấp cho bất kỳ người dùng hoặc tổ chức nào. Việc tạo và quản lý vòng đời của mọi khóa, cá nhân hay tổ chức, chỉ diễn ra tại đây.",
+      "subtitle": "Khóa đối tác của mọi người dùng và tổ chức. Tài khoản có quyền đối tác tự quản lý khóa trong bảng điều khiển.",
       "searchPlaceholder": "Tên client, tên người dùng, ID…",
       "heading": "Khóa API",
       "columnUser": "Chủ sở hữu",
       "columnClientName": "Client",
       "columnKey": "Khóa",
-      "columnRateLimit": "Giới hạn tốc độ",
+      "columnRateLimit": "Giới hạn (yêu cầu/phút)",
       "columnRequests": "Yêu cầu",
       "columnStatus": "Trạng thái",
-      "noRateLimit": "Không có",
+      "noRateLimit": "Giới hạn tài khoản",
       "statusActive": "Đang hoạt động",
       "statusInactive": "Không hoạt động",
       "empty": "Chưa có khóa API.",
@@ -3269,8 +3269,8 @@
       "ownerOrganizationSearchPlaceholder": "Tên tổ chức…",
       "ownerNoResults": "Không có kết quả.",
       "fieldClientName": "Tên client",
-      "fieldRateLimit": "Giới hạn tốc độ",
-      "fieldRateLimitHint": "Số yêu cầu được phép (để trống nếu không giới hạn).",
+      "fieldRateLimit": "Giới hạn (yêu cầu/phút)",
+      "fieldRateLimitHint": "Để trống để chỉ áp dụng giới hạn tài khoản.",
       "cancel": "Hủy",
       "save": "Lưu",
       "saving": "Đang lưu…",
@@ -3294,13 +3294,16 @@
         "notFound": "Không tìm thấy khóa.",
         "userNotFound": "Không tìm thấy người dùng.",
         "organizationNotFound": "Không tìm thấy tổ chức.",
-        "ownerRequired": "Hãy chọn một người dùng hoặc tổ chức."
+        "ownerRequired": "Hãy chọn một người dùng hoặc tổ chức.",
+        "noPartnerAccount": "Trước tiên hãy cấp quyền đối tác cho chủ sở hữu này ở thẻ Tài khoản."
       },
       "tabs": {
         "partner": "Khóa đối tác",
         "public": "Khóa công khai",
-        "settings": "Cài đặt"
-      }
+        "settings": "Cài đặt",
+        "accounts": "Tài khoản"
+      },
+      "publicRateLimit": "Giới hạn công khai dùng chung"
     },
     "apiKeyStats": {
       "title": "Thống kê khóa API",
@@ -6103,8 +6106,8 @@
         "keys": "Khóa công khai",
         "enabled": "Bật khóa công khai",
         "enabledHint": "Khi tắt, không thể tạo khóa công khai nào và các khóa hiện có sẽ trả về 403.",
-        "ratePerSecond": "Yêu cầu mỗi giây",
-        "ratePerSecondHint": "Cho mỗi tài khoản, dùng chung cho tất cả khóa công khai của tài khoản đó, từ {min} đến {max}. Các endpoint nặng được tính là nhiều yêu cầu.",
+        "ratePerMinute": "Yêu cầu mỗi phút",
+        "ratePerMinuteHint": "Cho mỗi tài khoản, dùng chung cho tất cả khóa công khai của tài khoản đó, từ {min} đến {max}. Các endpoint nặng được tính là nhiều yêu cầu.",
         "maxKeysPerUser": "Số khóa hoạt động mỗi tài khoản",
         "maxKeysPerUserHint": "Từ {min} đến {max}.",
         "propagationHint": "Thay đổi được áp dụng trên mọi máy chủ trong vòng 15 giây."
@@ -6210,7 +6213,7 @@
     },
     "publicApiKeys": {
       "title": "Khóa API công khai",
-      "subtitle": "Các khóa do người dùng tạo trong phần cài đặt. Giới hạn {rate} yêu cầu mỗi giây cho mỗi tài khoản.",
+      "subtitle": "Các khóa do người dùng tạo trong phần cài đặt. Giới hạn {rate} yêu cầu mỗi phút cho mỗi tài khoản.",
       "searchPlaceholder": "Tìm theo tên, mô tả hoặc người dùng",
       "statusFilter": "Trạng thái",
       "statusAll": "Tất cả",
@@ -6702,6 +6705,36 @@
         "tournamentHasBracket": "Giải này đã có nhánh đấu tạo trên GC Stats. Bỏ chọn nhập nhánh đấu hoặc chọn giải khác.",
         "invalidBracket": "Nhánh đấu do trang gửi không nhất quán."
       }
+    },
+    "partnerAccounts": {
+      "title": "Tài khoản đối tác",
+      "subtitle": "Quyền truy cập API đối tác và giới hạn chung cho tất cả khóa của mỗi tài khoản.",
+      "grantButton": "Cấp quyền",
+      "editButton": "Sửa",
+      "removeButton": "Gỡ quyền",
+      "createTitle": "Cấp quyền đối tác",
+      "editTitle": "Giới hạn của {name}",
+      "dialogDescription": "Tất cả khóa đối tác của tài khoản dùng chung giới hạn này.",
+      "fieldRateLimit": "Giới hạn chung (yêu cầu/phút)",
+      "fieldRateLimitHint": "Số yêu cầu mỗi phút cho tất cả khóa cộng lại. Để trống nếu không giới hạn.",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "columnOwner": "Chủ sở hữu",
+      "columnRateLimit": "Giới hạn chung (yêu cầu/phút)",
+      "columnKeys": "Khóa",
+      "unlimited": "Không giới hạn",
+      "empty": "Không có tài khoản đối tác.",
+      "searchPlaceholder": "Tìm tài khoản",
+      "removeConfirm": "Gỡ quyền đối tác của {name}? Khóa sẽ bị từ chối và webhook sẽ dừng cho đến khi được cấp quyền lại.",
+      "saveSuccess": "Đã lưu tài khoản.",
+      "removeSuccess": "Đã gỡ quyền.",
+      "error": {
+        "invalid": "Giá trị không hợp lệ.",
+        "notFound": "Không tìm thấy tài khoản.",
+        "userNotFound": "Không tìm thấy người dùng.",
+        "organizationNotFound": "Không tìm thấy tổ chức.",
+        "alreadyPartner": "Chủ sở hữu này đã có quyền đối tác, hãy chỉnh sửa trong danh sách."
+      }
     }
   },
   "dashboard": {
@@ -7191,10 +7224,10 @@
       "readOnlyHint": "Bạn không có quyền quản lý các khóa API của tổ chức này.",
       "columnClientName": "Client",
       "columnKey": "Khóa",
-      "columnRateLimit": "Giới hạn tốc độ",
+      "columnRateLimit": "Giới hạn (yêu cầu/phút)",
       "columnRequests": "Yêu cầu",
       "columnStatus": "Trạng thái",
-      "noRateLimit": "Không có",
+      "noRateLimit": "Giới hạn tài khoản",
       "statusActive": "Đang hoạt động",
       "statusInactive": "Không hoạt động",
       "empty": "Chưa có khóa API.",
@@ -7203,7 +7236,7 @@
       "overviewRequests": "Yêu cầu trong tháng này",
       "overviewAvgResponse": "Thời gian phản hồi trung bình",
       "overviewErrorRate": "Tỉ lệ lỗi",
-      "createHint": "Khóa API do quản trị viên GC Stats cấp. Hãy liên hệ một người để tạo khóa mới cho tổ chức này: bạn có thể tạo lại khóa bí mật của một khóa hiện có và xem thống kê sử dụng của nó tại đây.",
+      "createHint": "Tạo bao nhiêu khóa tùy ý, mỗi khóa có giới hạn riêng. Tổng tất cả không bao giờ vượt quá giới hạn tài khoản. Quyền đối tác và giới hạn do quản trị viên GC Stats cấp.",
       "statsButton": "Thống kê",
       "cancel": "Hủy",
       "regenerateButton": "Tạo lại",
@@ -7216,15 +7249,36 @@
       "done": "Xong",
       "msValue": "{value} ms",
       "error": {
-        "notFound": "Không tìm thấy khóa."
+        "notFound": "Không tìm thấy khóa.",
+        "required": "Trường này là bắt buộc.",
+        "tooLong": "Quá dài.",
+        "invalid": "Giá trị không hợp lệ.",
+        "noPartnerAccount": "Tài khoản này không có quyền truy cập API đối tác."
       },
       "kindPublic": "Công khai",
-      "publicRateLimit": "Giới hạn công khai dùng chung"
+      "publicRateLimit": "Giới hạn công khai dùng chung",
+      "createButton": "Tạo khóa",
+      "editButton": "Sửa",
+      "deleteButton": "Xóa",
+      "createTitle": "Tạo khóa API",
+      "createDescription": "Khóa đầy đủ chỉ hiển thị một lần, ngay sau khi tạo.",
+      "editTitle": "Sửa khóa API",
+      "editDescription": "Có thể đổi tên và giới hạn mà không cần tạo lại khóa.",
+      "fieldClientName": "Tên ứng dụng khách",
+      "fieldRateLimit": "Giới hạn (yêu cầu/phút)",
+      "fieldRateLimitHint": "Để trống để chỉ áp dụng giới hạn tài khoản. Tổng tất cả khóa của bạn không bao giờ vượt quá giới hạn tài khoản.",
+      "save": "Lưu",
+      "createSuccess": "Đã tạo khóa API.",
+      "updateSuccess": "Đã cập nhật khóa API.",
+      "deleteSuccess": "Đã xóa khóa.",
+      "deleteConfirm": "Xóa vĩnh viễn khóa “{name}” và các webhook của nó? Ứng dụng đang dùng khóa này sẽ ngừng hoạt động ngay lập tức.",
+      "accountLimit": "Giới hạn tài khoản (yêu cầu/phút)",
+      "unlimited": "Không giới hạn"
     },
     "myApiKeys": {
       "title": "Khóa API của tôi",
       "subtitle": "Các khóa API cá nhân được cấp cho tài khoản của bạn.",
-      "createHint": "Khóa API do quản trị viên GC Stats cấp. Hãy liên hệ một người để tạo khóa mới cho tài khoản của bạn: bạn có thể tạo lại khóa bí mật của một khóa hiện có và xem thống kê sử dụng của nó tại đây."
+      "createHint": "Tạo bao nhiêu khóa tùy ý, mỗi khóa có giới hạn riêng. Tổng tất cả không bao giờ vượt quá giới hạn tài khoản của bạn. Quyền đối tác và giới hạn do quản trị viên GC Stats cấp."
     },
     "apiKeyStats": {
       "title": "Thống kê khóa API",
@@ -7650,7 +7704,7 @@
       "removeTeam": "Bỏ {name}",
       "error": {
         "notFound": "Endpoint hoặc khóa này không còn tồn tại.",
-        "tooManyEndpoints": "Tối đa {max} endpoint cho mỗi khóa API.",
+        "tooManyEndpoints": "Tối đa {max} endpoint webhook mỗi tài khoản, tính chung mọi khóa API.",
         "keyInactive": "Khóa API này không hoạt động, không thể thêm webhook.",
         "invalid": "Một số trường không hợp lệ.",
         "network": "Lỗi mạng, vui lòng thử lại.",
@@ -7685,7 +7739,8 @@
         },
         "kind": {
           "invalid": "Hãy chọn một loại hợp lệ."
-        }
+        },
+        "noPartnerAccess": "Quyền đối tác đã bị gỡ: webhook không được gửi và không thể thêm hoặc bật webhook nào."
       },
       "kind": {
         "label": "Loại",

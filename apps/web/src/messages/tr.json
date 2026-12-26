@@ -514,7 +514,7 @@
       "title": "API anahtarları",
       "subtitle": "GC Stats API'sini projenizde kullanmak için ücretsiz bir genel API anahtarı oluşturun.",
       "notice": {
-        "rateLimit": "Genel anahtarlar, hesap başına saniyede {rate} istekle sınırlıdır ve bu sınır tüm anahtarlarınız arasında paylaşılır. Bu sınır herhangi bir zamanda, önceden bildirilmeksizin değişebilir.",
+        "rateLimit": "Genel anahtarlar, hesap başına dakikada {rate} istekle sınırlıdır ve bu sınır tüm anahtarlarınız arasında paylaşılır. Bu sınır herhangi bir zamanda, önceden bildirilmeksizin değişebilir.",
         "stable": "Sabit bir sınır elde etmenin tek yolu, GC Stats ekibinden bir partner API anahtarı talep etmektir.",
         "noWebhooks": "Genel anahtarlar webhook'lara erişim sağlamaz, webhook'lar partner anahtarlarına ayrılmıştır.",
         "requestPartner": "Partner API anahtarı talep et"
@@ -1085,7 +1085,7 @@
       "title": "Genel API anahtarı",
       "body": "Her GC Stats hesabı, bizi beklemeden birkaç saniyede ücretsiz bir genel anahtar oluşturabilir.",
       "step1": "Hesap ayarlarınızdan oluşturun, verileri kullanacak ürünü veya şirketi ve nasıl kullanılacağını belirtin.",
-      "step2": "Genel anahtarlar saniyede birkaç istekle sınırlıdır ve bu sınır herhangi bir zamanda değişebilir.",
+      "step2": "Genel anahtarlar dakikada birkaç istekle sınırlıdır ve bu sınır herhangi bir zamanda değişebilir.",
       "step3": "Genel anahtarlar webhook'lara erişim sağlamaz. Sabit bir sınır ve webhook'lar için aşağıdan bir partner anahtarı talep edin.",
       "button": "Genel anahtar oluştur"
     },
@@ -3230,16 +3230,16 @@
     },
     "apiKeys": {
       "title": "API anahtarları",
-      "subtitle": "Herhangi bir kullanıcıya veya organizasyona verilen her API anahtarı. Kişisel veya organizasyon fark etmeksizin her anahtarın oluşturulması ve yaşam döngüsü yönetimi yalnızca burada gerçekleşir.",
+      "subtitle": "Tüm kullanıcıların ve organizasyonların partner anahtarları. Partner erişimi olan hesaplar anahtarlarını panelden yönetir.",
       "searchPlaceholder": "İstemci adı, kullanıcı adı, ID…",
       "heading": "API anahtarları",
       "columnUser": "Sahip",
       "columnClientName": "İstemci",
       "columnKey": "Anahtar",
-      "columnRateLimit": "Hız sınırı",
+      "columnRateLimit": "Limit (istek/dk)",
       "columnRequests": "İstekler",
       "columnStatus": "Durum",
-      "noRateLimit": "Yok",
+      "noRateLimit": "Hesap limiti",
       "statusActive": "Aktif",
       "statusInactive": "İnaktif",
       "empty": "API anahtarı yok.",
@@ -3269,8 +3269,8 @@
       "ownerOrganizationSearchPlaceholder": "Organizasyon adı…",
       "ownerNoResults": "Sonuç yok.",
       "fieldClientName": "İstemci adı",
-      "fieldRateLimit": "Hız sınırı",
-      "fieldRateLimitHint": "İzin verilen istekler (sınırsız için boş bırakın).",
+      "fieldRateLimit": "Limit (istek/dk)",
+      "fieldRateLimitHint": "Yalnızca hesap limitinin uygulanması için boş bırak.",
       "cancel": "İptal",
       "save": "Kaydet",
       "saving": "Kaydediliyor…",
@@ -3294,13 +3294,16 @@
         "notFound": "Anahtar bulunamadı.",
         "userNotFound": "Kullanıcı bulunamadı.",
         "organizationNotFound": "Organizasyon bulunamadı.",
-        "ownerRequired": "Bir kullanıcı veya organizasyon seçin."
+        "ownerRequired": "Bir kullanıcı veya organizasyon seçin.",
+        "noPartnerAccount": "Önce Hesaplar sekmesinden bu sahibe partner erişimi ver."
       },
       "tabs": {
         "partner": "İş ortağı anahtarları",
         "public": "Genel anahtarlar",
-        "settings": "Ayarlar"
-      }
+        "settings": "Ayarlar",
+        "accounts": "Hesaplar"
+      },
+      "publicRateLimit": "Paylaşılan genel sınır"
     },
     "apiKeyStats": {
       "title": "API anahtarı istatistikleri",
@@ -6103,8 +6106,8 @@
         "keys": "Genel anahtarlar",
         "enabled": "Genel anahtarlar etkin",
         "enabledHint": "Kapalıyken hiçbir genel anahtar oluşturulamaz ve mevcut anahtarlar 403 yanıtı verir.",
-        "ratePerSecond": "Saniye başına istek",
-        "ratePerSecondHint": "Hesap başına, tüm genel anahtarları arasında paylaşılır, {min} ile {max} arasında. Ağır endpoint'ler birden fazla istek sayılır.",
+        "ratePerMinute": "Dakika başına istek",
+        "ratePerMinuteHint": "Hesap başına, tüm genel anahtarları arasında paylaşılır, {min} ile {max} arasında. Ağır endpoint'ler birden fazla istek sayılır.",
         "maxKeysPerUser": "Hesap başına aktif anahtar",
         "maxKeysPerUserHint": "{min} ile {max} arasında.",
         "propagationHint": "Değişiklikler 15 saniye içinde tüm sunuculara ulaşır."
@@ -6210,7 +6213,7 @@
     },
     "publicApiKeys": {
       "title": "Genel API anahtarları",
-      "subtitle": "Kullanıcıların ayarlarından oluşturduğu anahtarlar. Hesap başına saniyede {rate} istek sınırı.",
+      "subtitle": "Kullanıcıların ayarlarından oluşturduğu anahtarlar. Hesap başına dakikada {rate} istek sınırı.",
       "searchPlaceholder": "Ada, açıklamaya veya kullanıcıya göre ara",
       "statusFilter": "Durum",
       "statusAll": "Tümü",
@@ -6702,6 +6705,36 @@
         "tournamentHasBracket": "Bu turnuvanın GC Stats üzerinde oluşturulmuş bir eşleşme ağacı var. Ağaç aktarımının işaretini kaldırın veya başka turnuva seçin.",
         "invalidBracket": "Sitenin gönderdiği eşleşme ağacı tutarlı değil."
       }
+    },
+    "partnerAccounts": {
+      "title": "Partner hesapları",
+      "subtitle": "Partner API erişimi ve her hesabın tüm anahtarlarının paylaştığı genel limit.",
+      "grantButton": "Erişim ver",
+      "editButton": "Düzenle",
+      "removeButton": "Erişimi kaldır",
+      "createTitle": "Partner erişimi ver",
+      "editTitle": "{name} limiti",
+      "dialogDescription": "Bu limiti hesabın tüm partner anahtarları paylaşır.",
+      "fieldRateLimit": "Genel limit (istek/dk)",
+      "fieldRateLimitHint": "Tüm anahtarlar için dakikadaki toplam istek. Sınırsız için boş bırak.",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "columnOwner": "Sahip",
+      "columnRateLimit": "Genel limit (istek/dk)",
+      "columnKeys": "Anahtarlar",
+      "unlimited": "Sınırsız",
+      "empty": "Partner hesabı yok.",
+      "searchPlaceholder": "Hesap ara",
+      "removeConfirm": "{name} için partner erişimi kaldırılsın mı? Erişim yeniden verilene kadar anahtarları reddedilir ve webhookları durur.",
+      "saveSuccess": "Hesap kaydedildi.",
+      "removeSuccess": "Erişim kaldırıldı.",
+      "error": {
+        "invalid": "Geçersiz değer.",
+        "notFound": "Hesap bulunamadı.",
+        "userNotFound": "Kullanıcı bulunamadı.",
+        "organizationNotFound": "Organizasyon bulunamadı.",
+        "alreadyPartner": "Bu sahibin zaten ortak erişimi var, listeden düzenleyin."
+      }
     }
   },
   "dashboard": {
@@ -7191,10 +7224,10 @@
       "readOnlyHint": "Bu organizasyonun API anahtarlarını yönetme izniniz yok.",
       "columnClientName": "İstemci",
       "columnKey": "Anahtar",
-      "columnRateLimit": "Hız sınırı",
+      "columnRateLimit": "Limit (istek/dk)",
       "columnRequests": "İstekler",
       "columnStatus": "Durum",
-      "noRateLimit": "Yok",
+      "noRateLimit": "Hesap limiti",
       "statusActive": "Aktif",
       "statusInactive": "Pasif",
       "empty": "API anahtarı yok.",
@@ -7203,7 +7236,7 @@
       "overviewRequests": "Bu ayki istekler",
       "overviewAvgResponse": "Ort. yanıt süresi",
       "overviewErrorRate": "Hata oranı",
-      "createHint": "API anahtarları bir GC Stats yöneticisi tarafından verilir. Bu organizasyon için yeni bir anahtar oluşturulması için biriyle iletişime geçin, mevcut bir anahtarın gizli değerini burada yeniden oluşturabilir ve kullanım istatistiklerini kontrol edebilirsiniz.",
+      "createHint": "İhtiyacın kadar anahtar oluştur, her birinin kendi limiti olsun. Hepsi birlikte hesap limitini asla aşamaz. Partner erişimi ve limiti bir GC Stats yöneticisi tarafından verilir.",
       "statsButton": "İstatistikler",
       "cancel": "İptal",
       "regenerateButton": "Yeniden oluştur",
@@ -7216,15 +7249,36 @@
       "done": "Bitti",
       "msValue": "{value} ms",
       "error": {
-        "notFound": "Anahtar bulunamadı."
+        "notFound": "Anahtar bulunamadı.",
+        "required": "Bu alan zorunludur.",
+        "tooLong": "Çok uzun.",
+        "invalid": "Geçersiz değer.",
+        "noPartnerAccount": "Bu hesabın partner API erişimi yok."
       },
       "kindPublic": "Genel",
-      "publicRateLimit": "Paylaşılan genel sınır"
+      "publicRateLimit": "Paylaşılan genel sınır",
+      "createButton": "Anahtar oluştur",
+      "editButton": "Düzenle",
+      "deleteButton": "Sil",
+      "createTitle": "API anahtarı oluştur",
+      "createDescription": "Anahtarın tamamı yalnızca oluşturulduktan hemen sonra bir kez gösterilir.",
+      "editTitle": "API anahtarını düzenle",
+      "editDescription": "Ad ve limit, anahtar yeniden üretilmeden değiştirilebilir.",
+      "fieldClientName": "İstemci adı",
+      "fieldRateLimit": "Limit (istek/dk)",
+      "fieldRateLimitHint": "Yalnızca hesap limitinin uygulanması için boş bırak. Tüm anahtarların birlikte hesap limitini asla aşamaz.",
+      "save": "Kaydet",
+      "createSuccess": "API anahtarı oluşturuldu.",
+      "updateSuccess": "API anahtarı güncellendi.",
+      "deleteSuccess": "Anahtar silindi.",
+      "deleteConfirm": "“{name}” anahtarı ve webhookları kalıcı olarak silinsin mi? Onu kullanan uygulamalar hemen çalışmayı durdurur.",
+      "accountLimit": "Hesap limiti (istek/dk)",
+      "unlimited": "Sınırsız"
     },
     "myApiKeys": {
       "title": "API anahtarlarım",
       "subtitle": "Hesabınıza verilen kişisel API anahtarları.",
-      "createHint": "API anahtarları bir GC Stats yöneticisi tarafından verilir. Hesabınız için yeni bir anahtar oluşturulması için biriyle iletişime geçin, mevcut bir anahtarın gizli değerini burada yeniden oluşturabilir ve kullanım istatistiklerini kontrol edebilirsiniz."
+      "createHint": "İhtiyacın kadar anahtar oluştur, her birinin kendi limiti olsun. Hepsi birlikte hesabının limitini asla aşamaz. Partner erişimi ve limiti bir GC Stats yöneticisi tarafından verilir."
     },
     "apiKeyStats": {
       "title": "API anahtarı istatistikleri",
@@ -7650,7 +7704,7 @@
       "removeTeam": "{name} kaldır",
       "error": {
         "notFound": "Bu endpoint veya anahtar artık mevcut değil.",
-        "tooManyEndpoints": "API anahtarı başına en fazla {max} endpoint.",
+        "tooManyEndpoints": "Hesap başına, tüm API anahtarları toplamında en fazla {max} webhook uç noktası.",
         "keyInactive": "Bu API anahtarı aktif değil, webhook eklenemez.",
         "invalid": "Bazı alanlar geçersiz.",
         "network": "Ağ hatası, lütfen tekrar deneyin.",
@@ -7685,7 +7739,8 @@
         },
         "kind": {
           "invalid": "Geçerli bir tür seçin."
-        }
+        },
+        "noPartnerAccess": "Ortak erişimi kaldırıldı: webhook'lar gönderilmez ve yenisi eklenemez veya etkinleştirilemez."
       },
       "kind": {
         "label": "Tür",

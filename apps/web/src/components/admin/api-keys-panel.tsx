@@ -180,7 +180,7 @@ export function ApiKeysPanel({
                 )}
                 <TableCell className="font-medium">{key.clientName}</TableCell>
                 <TableCell className="font-mono text-xs text-muted-foreground">{key.keyHashPreview}…</TableCell>
-                <TableCell className="text-muted-foreground">{key.rateLimit ?? t("noRateLimit")}</TableCell>
+                <TableCell className="text-muted-foreground">{key.kind === "public" ? t("publicRateLimit") : (key.rateLimit ?? t("noRateLimit"))}</TableCell>
                 <TableCell className="text-muted-foreground">{key.requestCount}</TableCell>
                 <TableCell>
                   <ActiveStatusBadge active={key.isActive} activeLabel={t("statusActive")} inactiveLabel={t("statusInactive")} />
@@ -201,9 +201,11 @@ export function ApiKeysPanel({
                         <Button variant="outline" size="sm" disabled={isPending} onClick={() => setConfirming({ kind: "regenerate", key })}>
                           {t("regenerateButton")}
                         </Button>
-                        <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleToggle(key)}>
-                          {key.isActive ? t("deactivateButton") : t("activateButton")}
-                        </Button>
+                        {(key.kind === "public" || !key.isActive) && (
+                          <Button variant="outline" size="sm" disabled={isPending} onClick={() => handleToggle(key)}>
+                            {key.isActive ? t("deactivateButton") : t("activateButton")}
+                          </Button>
+                        )}
                         <Button
                           variant="outline"
                           size="sm"

@@ -83,7 +83,7 @@ const PRIVATE_PATHS = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
-  const base = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const base = (process.env.SITE_URL ?? "http://localhost:3100").replace(/\/$/, "");
 
   return {
     rules: [

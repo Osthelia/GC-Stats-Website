@@ -514,7 +514,7 @@
       "title": "API 金鑰",
       "subtitle": "建立免費的公開 API 金鑰，在您的專案中使用 GC Stats API。",
       "notice": {
-        "rateLimit": "公開金鑰的限制為每個帳號每秒 {rate} 次請求，由你的所有金鑰共用。此限制可能隨時變更，恕不另行通知。",
+        "rateLimit": "公開金鑰的限制為每個帳號每分鐘 {rate} 次請求，由你的所有金鑰共用。此限制可能隨時變更，恕不另行通知。",
         "stable": "取得穩定限制的唯一方式，是向 GC Stats 團隊申請合作夥伴 API 金鑰。",
         "noWebhooks": "公開金鑰無法使用 webhook，webhook 僅供合作夥伴金鑰使用。",
         "requestPartner": "申請合作夥伴 API 金鑰"
@@ -1077,7 +1077,7 @@
       "title": "公開 API 金鑰",
       "body": "任何 GC Stats 帳戶都能在幾秒內建立免費的公開金鑰，無需等待我們。",
       "step1": "在帳戶設定中建立，並說明將使用資料的產品或公司及其用途。",
-      "step2": "公開金鑰限制為每秒少量請求，且此限制可能隨時變更。",
+      "step2": "公開金鑰限制為每分鐘少量請求，且此限制可能隨時變更。",
       "step3": "公開金鑰無法使用 webhook。如需穩定的限制與 webhook，請在下方申請合作夥伴金鑰。",
       "button": "建立公開金鑰"
     },
@@ -3222,16 +3222,16 @@
     },
     "apiKeys": {
       "title": "API 金鑰",
-      "subtitle": "簽發給任何使用者或機構的所有 API 金鑰，任何金鑰（個人或機構）的建立及生命週期管理都只能在此處進行。",
+      "subtitle": "所有使用者與組織的合作夥伴金鑰。擁有合作夥伴權限的帳戶可在控制台管理自己的金鑰。",
       "searchPlaceholder": "客戶端名稱、使用者名稱、ID…",
       "heading": "API 金鑰",
       "columnUser": "所有者",
       "columnClientName": "客戶端",
       "columnKey": "金鑰",
-      "columnRateLimit": "速率限制",
+      "columnRateLimit": "限制（請求/分鐘）",
       "columnRequests": "請求數",
       "columnStatus": "狀態",
-      "noRateLimit": "無",
+      "noRateLimit": "帳戶限制",
       "statusActive": "啟用",
       "statusInactive": "已停用",
       "empty": "暫無 API 金鑰。",
@@ -3261,8 +3261,8 @@
       "ownerOrganizationSearchPlaceholder": "機構名稱…",
       "ownerNoResults": "無結果。",
       "fieldClientName": "客戶端名稱",
-      "fieldRateLimit": "速率限制",
-      "fieldRateLimitHint": "允許的請求數（留空表示不限制）。",
+      "fieldRateLimit": "限制（請求/分鐘）",
+      "fieldRateLimitHint": "留空則僅套用帳戶限制。",
       "cancel": "取消",
       "save": "儲存",
       "saving": "儲存中…",
@@ -3286,13 +3286,16 @@
         "notFound": "未找到該金鑰。",
         "userNotFound": "未找到該使用者。",
         "organizationNotFound": "未找到該機構。",
-        "ownerRequired": "請選擇一個使用者或機構。"
+        "ownerRequired": "請選擇一個使用者或機構。",
+        "noPartnerAccount": "請先在「帳戶」分頁授予此擁有者合作夥伴權限。"
       },
       "tabs": {
         "partner": "合作夥伴金鑰",
         "public": "公開金鑰",
-        "settings": "設定"
-      }
+        "settings": "設定",
+        "accounts": "帳戶"
+      },
+      "publicRateLimit": "共用公開限制"
     },
     "apiKeyStats": {
       "title": "API 金鑰資料",
@@ -6095,8 +6098,8 @@
         "keys": "公開金鑰",
         "enabled": "啟用公開金鑰",
         "enabledHint": "關閉時，無法建立公開金鑰，現有金鑰會回應 403。",
-        "ratePerSecond": "每秒請求數",
-        "ratePerSecondHint": "以帳號計算，由其所有公開金鑰共用，介於 {min} 與 {max} 之間。高負載端點會計為多次請求。",
+        "ratePerMinute": "每分鐘請求數",
+        "ratePerMinuteHint": "以帳號計算，由其所有公開金鑰共用，介於 {min} 與 {max} 之間。高負載端點會計為多次請求。",
         "maxKeysPerUser": "每個帳戶的有效金鑰數",
         "maxKeysPerUserHint": "介於 {min} 到 {max} 之間。",
         "propagationHint": "變更會在 15 秒內套用到所有伺服器。"
@@ -6202,7 +6205,7 @@
     },
     "publicApiKeys": {
       "title": "公開 API 金鑰",
-      "subtitle": "使用者在設定中建立的金鑰。每個帳號每秒限 {rate} 次請求。",
+      "subtitle": "使用者在設定中建立的金鑰。每個帳號每分鐘限 {rate} 次請求。",
       "searchPlaceholder": "依名稱、說明或使用者搜尋",
       "statusFilter": "狀態",
       "statusAll": "全部",
@@ -6694,6 +6697,36 @@
         "tournamentHasBracket": "此賽事已有在 GC Stats 建立的對戰表。請取消匯入對戰表或選擇其他賽事。",
         "invalidBracket": "網站傳送的對戰表不一致。"
       }
+    },
+    "partnerAccounts": {
+      "title": "合作夥伴帳戶",
+      "subtitle": "合作夥伴 API 存取權，以及每個帳戶所有金鑰共用的總限制。",
+      "grantButton": "授予權限",
+      "editButton": "編輯",
+      "removeButton": "移除權限",
+      "createTitle": "授予合作夥伴權限",
+      "editTitle": "{name} 的限制",
+      "dialogDescription": "帳戶的所有合作夥伴金鑰共用此限制。",
+      "fieldRateLimit": "總限制（請求/分鐘）",
+      "fieldRateLimitHint": "所有金鑰合計的每分鐘請求數。留空表示不限制。",
+      "save": "儲存",
+      "cancel": "取消",
+      "columnOwner": "擁有者",
+      "columnRateLimit": "總限制（請求/分鐘）",
+      "columnKeys": "金鑰",
+      "unlimited": "無限制",
+      "empty": "沒有合作夥伴帳戶。",
+      "searchPlaceholder": "搜尋帳戶",
+      "removeConfirm": "確定要移除 {name} 的合作夥伴權限嗎？重新授予之前，其金鑰會被拒絕，Webhook 也會停止。",
+      "saveSuccess": "已儲存帳戶。",
+      "removeSuccess": "已移除權限。",
+      "error": {
+        "invalid": "無效的值。",
+        "notFound": "找不到帳戶。",
+        "userNotFound": "找不到使用者。",
+        "organizationNotFound": "找不到組織。",
+        "alreadyPartner": "此擁有者已有合作夥伴存取權，請在清單中編輯。"
+      }
     }
   },
   "dashboard": {
@@ -7183,10 +7216,10 @@
       "readOnlyHint": "您沒有許可權管理此機構的 API 金鑰。",
       "columnClientName": "客戶端",
       "columnKey": "金鑰",
-      "columnRateLimit": "速率限制",
+      "columnRateLimit": "限制（請求/分鐘）",
       "columnRequests": "請求數",
       "columnStatus": "狀態",
-      "noRateLimit": "無",
+      "noRateLimit": "帳戶限制",
       "statusActive": "啟用",
       "statusInactive": "已停用",
       "empty": "暫無 API 金鑰。",
@@ -7195,7 +7228,7 @@
       "overviewRequests": "本月請求數",
       "overviewAvgResponse": "平均響應時間",
       "overviewErrorRate": "錯誤率",
-      "createHint": "API 金鑰由 GC Stats 管理員簽發。請聯絡管理員為此機建構立新金鑰，您可以在此重新生成現有金鑰的密文並檢視其使用資料。",
+      "createHint": "可依需求建立任意數量的金鑰，每個金鑰可單獨設限。所有金鑰的總和永遠不能超過帳戶限制。合作夥伴存取權及其限制由 GC Stats 管理員授予。",
       "statsButton": "資料",
       "cancel": "取消",
       "regenerateButton": "重新生成",
@@ -7208,15 +7241,36 @@
       "done": "完成",
       "msValue": "{value} 毫秒",
       "error": {
-        "notFound": "未找到該金鑰。"
+        "notFound": "未找到該金鑰。",
+        "required": "此欄位為必填。",
+        "tooLong": "內容過長。",
+        "invalid": "無效的值。",
+        "noPartnerAccount": "此帳戶沒有合作夥伴 API 存取權。"
       },
       "kindPublic": "公開",
-      "publicRateLimit": "共用公開限制"
+      "publicRateLimit": "共用公開限制",
+      "createButton": "建立金鑰",
+      "editButton": "編輯",
+      "deleteButton": "刪除",
+      "createTitle": "建立 API 金鑰",
+      "createDescription": "完整金鑰僅在建立後顯示一次。",
+      "editTitle": "編輯 API 金鑰",
+      "editDescription": "不需重新產生金鑰即可修改名稱與限制。",
+      "fieldClientName": "用戶端名稱",
+      "fieldRateLimit": "限制（請求/分鐘）",
+      "fieldRateLimitHint": "留空則僅套用帳戶限制。你的所有金鑰總和永遠不能超過帳戶限制。",
+      "save": "儲存",
+      "createSuccess": "已建立 API 金鑰。",
+      "updateSuccess": "已更新 API 金鑰。",
+      "deleteSuccess": "已刪除金鑰。",
+      "deleteConfirm": "確定要永久刪除金鑰「{name}」及其 Webhook 嗎？使用它的應用程式將立即停止運作。",
+      "accountLimit": "帳戶限制（請求/分鐘）",
+      "unlimited": "無限制"
     },
     "myApiKeys": {
       "title": "我的 API 金鑰",
       "subtitle": "簽發給您帳戶的個人 API 金鑰。",
-      "createHint": "API 金鑰由 GC Stats 管理員簽發。請聯絡管理員為您的帳戶建立新金鑰，您可以在此重新生成現有金鑰的密文並檢視其使用資料。"
+      "createHint": "可依需求建立任意數量的金鑰，每個金鑰可單獨設限。所有金鑰的總和永遠不能超過你的帳戶限制。合作夥伴存取權及其限制由 GC Stats 管理員授予。"
     },
     "apiKeyStats": {
       "title": "API 金鑰資料",
@@ -7642,7 +7696,7 @@
       "removeTeam": "移除 {name}",
       "error": {
         "notFound": "此端點或金鑰已不存在。",
-        "tooManyEndpoints": "每把 API 金鑰最多 {max} 個端點。",
+        "tooManyEndpoints": "每個帳戶的所有 API 金鑰合計最多 {max} 個 Webhook 端點。",
         "keyInactive": "此 API 金鑰未啟用，無法新增 webhook。",
         "invalid": "部分欄位無效。",
         "network": "網路錯誤，請重試。",
@@ -7677,7 +7731,8 @@
         },
         "kind": {
           "invalid": "請選擇有效的類型。"
-        }
+        },
+        "noPartnerAccess": "合作夥伴存取權已移除：不會傳送 Webhook，也無法新增或啟用。"
       },
       "kind": {
         "label": "類型",

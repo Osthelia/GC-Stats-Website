@@ -514,7 +514,7 @@
       "title": "API keys",
       "subtitle": "Create a free public API key to use the GC Stats API in your project.",
       "notice": {
-        "rateLimit": "Public keys are limited to {rate} requests per second per account, shared by all your keys. This limit can change at any time, without notice.",
+        "rateLimit": "Public keys are limited to {rate} requests per minute per account, shared by all your keys. This limit can change at any time, without notice.",
         "stable": "The only way to get a stable limit is to request a partner API key from the GC Stats team.",
         "noWebhooks": "Public keys do not give access to webhooks, they are reserved for partner keys.",
         "requestPartner": "Request a partner API key"
@@ -1085,7 +1085,7 @@
       "title": "Public API key",
       "body": "Any GC Stats account can create a free public key in a few seconds, without waiting for us.",
       "step1": "Create it from your account settings, telling us the product or company that will use the data and how.",
-      "step2": "Public keys are limited to a few requests per second, and this limit can change at any time.",
+      "step2": "Public keys are limited to a few requests per minute, and this limit can change at any time.",
       "step3": "Public keys do not give access to webhooks. For a stable limit and webhooks, request a partner key below.",
       "button": "Create a public key"
     },
@@ -3230,16 +3230,16 @@
     },
     "apiKeys": {
       "title": "API keys",
-      "subtitle": "Every API key issued to any user or organization. Creation and lifecycle management for every key, personal or organization, happen only here.",
+      "subtitle": "Partner keys of every user and organization. Owners with partner access manage their own keys from the dashboard.",
       "searchPlaceholder": "Client name, username, ID…",
       "heading": "API keys",
       "columnUser": "Owner",
       "columnClientName": "Client",
       "columnKey": "Key",
-      "columnRateLimit": "Rate limit",
+      "columnRateLimit": "Rate limit (req/min)",
       "columnRequests": "Requests",
       "columnStatus": "Status",
-      "noRateLimit": "None",
+      "noRateLimit": "Account limit",
       "statusActive": "Active",
       "statusInactive": "Inactive",
       "empty": "No API keys.",
@@ -3269,8 +3269,8 @@
       "ownerOrganizationSearchPlaceholder": "Organization name…",
       "ownerNoResults": "No results.",
       "fieldClientName": "Client name",
-      "fieldRateLimit": "Rate limit",
-      "fieldRateLimitHint": "Allowed requests (leave empty for no limit).",
+      "fieldRateLimit": "Rate limit (req/min)",
+      "fieldRateLimitHint": "Leave empty to only apply the account limit.",
       "cancel": "Cancel",
       "save": "Save",
       "saving": "Saving…",
@@ -3294,13 +3294,16 @@
         "notFound": "Key not found.",
         "userNotFound": "User not found.",
         "organizationNotFound": "Organization not found.",
-        "ownerRequired": "Pick a user or organization."
+        "ownerRequired": "Pick a user or organization.",
+        "noPartnerAccount": "Grant partner access to this owner first, from the Accounts tab."
       },
       "tabs": {
         "partner": "Partner keys",
         "public": "Public keys",
-        "settings": "Settings"
-      }
+        "settings": "Settings",
+        "accounts": "Accounts"
+      },
+      "publicRateLimit": "Shared public limit"
     },
     "apiKeyStats": {
       "title": "API key stats",
@@ -6103,8 +6106,8 @@
         "keys": "Public keys",
         "enabled": "Public keys enabled",
         "enabledHint": "When off, no public key can be created and existing ones answer 403.",
-        "ratePerSecond": "Requests per second",
-        "ratePerSecondHint": "Per account, shared by all its public keys, between {min} and {max}. Heavy endpoints count several requests.",
+        "ratePerMinute": "Requests per minute",
+        "ratePerMinuteHint": "Per account, shared by all its public keys, between {min} and {max}. Heavy endpoints count several requests.",
         "maxKeysPerUser": "Active keys per account",
         "maxKeysPerUserHint": "Between {min} and {max}.",
         "propagationHint": "Changes reach every server within 15 seconds."
@@ -6210,7 +6213,7 @@
     },
     "publicApiKeys": {
       "title": "Public API keys",
-      "subtitle": "Keys created by users from their settings. Limit of {rate} requests per second per account.",
+      "subtitle": "Keys created by users from their settings. Limit of {rate} requests per minute per account.",
       "searchPlaceholder": "Search by name, description or user",
       "statusFilter": "Status",
       "statusAll": "All",
@@ -6702,6 +6705,36 @@
         "tournamentHasBracket": "This tournament already has a bracket built on GC Stats. Untick the bracket import or choose another tournament.",
         "invalidBracket": "The bracket sent by the site is not consistent."
       }
+    },
+    "partnerAccounts": {
+      "title": "Partner accounts",
+      "subtitle": "Partner API access and the global rate limit shared by all the keys of each account.",
+      "grantButton": "Grant access",
+      "editButton": "Edit",
+      "removeButton": "Remove access",
+      "createTitle": "Grant partner access",
+      "editTitle": "Limit of {name}",
+      "dialogDescription": "This limit is shared by all the partner keys of the account.",
+      "fieldRateLimit": "Global rate limit (req/min)",
+      "fieldRateLimitHint": "Requests per minute for all keys together. Leave empty for no limit.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "columnOwner": "Owner",
+      "columnRateLimit": "Global limit (req/min)",
+      "columnKeys": "Keys",
+      "unlimited": "Unlimited",
+      "empty": "No partner accounts.",
+      "searchPlaceholder": "Search accounts",
+      "removeConfirm": "Remove the partner access of {name}? Their keys will be refused and their webhooks stop until access is granted again.",
+      "saveSuccess": "Account saved.",
+      "removeSuccess": "Access removed.",
+      "error": {
+        "invalid": "Invalid value.",
+        "notFound": "Account not found.",
+        "userNotFound": "User not found.",
+        "organizationNotFound": "Organization not found.",
+        "alreadyPartner": "This owner already has partner access, edit it from the list."
+      }
     }
   },
   "dashboard": {
@@ -7191,10 +7224,10 @@
       "readOnlyHint": "You don't have permission to manage this organization's API keys.",
       "columnClientName": "Client",
       "columnKey": "Key",
-      "columnRateLimit": "Rate limit",
+      "columnRateLimit": "Rate limit (req/min)",
       "columnRequests": "Requests",
       "columnStatus": "Status",
-      "noRateLimit": "None",
+      "noRateLimit": "Account limit",
       "statusActive": "Active",
       "statusInactive": "Inactive",
       "empty": "No API keys.",
@@ -7203,7 +7236,7 @@
       "overviewRequests": "Requests this month",
       "overviewAvgResponse": "Avg. response time",
       "overviewErrorRate": "Error rate",
-      "createHint": "API keys are issued by a GC Stats admin. Contact one to get a new key created for this organization: you can regenerate an existing key's secret and check its usage stats here.",
+      "createHint": "Create as many keys as you need, each with its own limit. All of them together can never exceed the account limit. Partner access and its limit are granted by a GC Stats admin.",
       "statsButton": "Stats",
       "cancel": "Cancel",
       "regenerateButton": "Regenerate",
@@ -7216,15 +7249,36 @@
       "done": "Done",
       "msValue": "{value} ms",
       "error": {
-        "notFound": "Key not found."
+        "notFound": "Key not found.",
+        "required": "This field is required.",
+        "tooLong": "Too long.",
+        "invalid": "Invalid value.",
+        "noPartnerAccount": "This account has no partner API access."
       },
       "kindPublic": "Public",
-      "publicRateLimit": "Shared public limit"
+      "publicRateLimit": "Shared public limit",
+      "createButton": "Create key",
+      "editButton": "Edit",
+      "deleteButton": "Delete",
+      "createTitle": "Create an API key",
+      "createDescription": "The full key is shown only once, right after creation.",
+      "editTitle": "Edit API key",
+      "editDescription": "Name and rate limit can be changed without regenerating the key.",
+      "fieldClientName": "Client name",
+      "fieldRateLimit": "Rate limit (req/min)",
+      "fieldRateLimitHint": "Leave empty to only apply the account limit. All your keys together can never exceed the account limit.",
+      "save": "Save",
+      "createSuccess": "API key created.",
+      "updateSuccess": "API key updated.",
+      "deleteSuccess": "Key deleted.",
+      "deleteConfirm": "Permanently delete the key \"{name}\" and its webhooks? Any app using it will stop working immediately.",
+      "accountLimit": "Account limit (req/min)",
+      "unlimited": "Unlimited"
     },
     "myApiKeys": {
       "title": "My API keys",
       "subtitle": "Personal API keys issued to your account.",
-      "createHint": "API keys are issued by a GC Stats admin. Contact one to get a new key created for your account: you can regenerate an existing key's secret and check its usage stats here."
+      "createHint": "Create as many keys as you need, each with its own limit. All of them together can never exceed your account limit. Partner access and its limit are granted by a GC Stats admin."
     },
     "apiKeyStats": {
       "title": "API key stats",
@@ -7650,7 +7704,7 @@
       "removeTeam": "Remove {name}",
       "error": {
         "notFound": "This endpoint or key no longer exists.",
-        "tooManyEndpoints": "At most {max} endpoints per API key.",
+        "tooManyEndpoints": "At most {max} webhook endpoints per account, all API keys together.",
         "keyInactive": "This API key is inactive, no webhook can be added.",
         "invalid": "Some fields are invalid.",
         "network": "Network error, please try again.",
@@ -7685,7 +7739,8 @@
         },
         "kind": {
           "invalid": "Pick a valid type."
-        }
+        },
+        "noPartnerAccess": "Partner access was removed: webhooks are not sent and none can be added or enabled."
       },
       "kind": {
         "label": "Type",

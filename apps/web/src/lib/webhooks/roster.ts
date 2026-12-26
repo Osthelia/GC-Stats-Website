@@ -12,7 +12,8 @@
 
 import { and, eq, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { apiKeys, webhookDeliveries, webhookEndpoints, type XSignalMedia } from "@gc-stats/db";
+import { apiKeys, partnerApiAccounts, webhookDeliveries, webhookEndpoints, type XSignalMedia } from "@gc-stats/db";
+import { partnerAccountOfKey } from "@/lib/partner-api/accounts";
 import { ROSTER_WEBHOOK_EVENT } from "./shared";
 
 export type ValidatedRosterSignal = {
@@ -34,6 +35,7 @@ export async function queueRosterWebhooks(signal: ValidatedRosterSignal): Promis
     .select({ id: webhookEndpoints.id, filterTeamIds: webhookEndpoints.filterTeamIds })
     .from(webhookEndpoints)
     .innerJoin(apiKeys, and(eq(apiKeys.id, webhookEndpoints.apiKeyId), eq(apiKeys.isActive, true), eq(apiKeys.kind, "partner")))
+    .innerJoin(partnerApiAccounts, partnerAccountOfKey())
     .where(and(eq(webhookEndpoints.isActive, true), sql`${ROSTER_WEBHOOK_EVENT} = any(${webhookEndpoints.events})`));
 
   // A revised review can validate a signal a second time, each endpoint only gets it once.

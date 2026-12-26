@@ -34,7 +34,7 @@ import { isGamePublic } from "@/lib/public-games";
 export { EMAIL_CATEGORIES, type EmailCategory, type NotificationType };
 
 const PAGE_SIZE = 20;
-export const APP_BASE_URL = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+export const APP_BASE_URL = (process.env.SITE_URL ?? "http://localhost:3100").replace(/\/$/, "");
 
 const EMAIL_CATEGORY_BY_TYPE: Record<NotificationType, EmailCategory> = {
   "sanction.issued": "sanction",

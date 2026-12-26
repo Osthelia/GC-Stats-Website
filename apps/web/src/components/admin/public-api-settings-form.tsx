@@ -23,7 +23,7 @@ import { SwitchRow } from "@/components/admin/switch-row";
 import { updatePublicApiSettings, type PublicApiSettingsFieldErrors } from "@/actions/admin-settings";
 import { PUBLIC_API_LIMIT_BOUNDS, type PublicApiConfig } from "@/lib/public-api/config-shared";
 
-type FormState = { enabled: boolean; ratePerSecond: string; maxKeysPerUser: string };
+type FormState = { enabled: boolean; ratePerMinute: string; maxKeysPerUser: string };
 
 function toNumber(value: string): number | null {
   return value.trim() === "" ? null : Number(value);
@@ -36,7 +36,7 @@ export function PublicApiSettingsForm({ initialConfig, canManage }: { initialCon
   const [fieldErrors, setFieldErrors] = useState<PublicApiSettingsFieldErrors>({});
   const [form, setForm] = useState<FormState>({
     enabled: initialConfig.enabled,
-    ratePerSecond: String(initialConfig.ratePerSecond),
+    ratePerMinute: String(initialConfig.ratePerMinute),
     maxKeysPerUser: String(initialConfig.maxKeysPerUser),
   });
 
@@ -54,7 +54,7 @@ export function PublicApiSettingsForm({ initialConfig, canManage }: { initialCon
       try {
         result = await updatePublicApiSettings({
           enabled: form.enabled,
-          ratePerSecond: toNumber(form.ratePerSecond),
+          ratePerMinute: toNumber(form.ratePerMinute),
           maxKeysPerUser: toNumber(form.maxKeysPerUser),
         });
       } catch (error) {
@@ -102,22 +102,22 @@ export function PublicApiSettingsForm({ initialConfig, canManage }: { initialCon
           />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <AdminField
-              label={t("publicApi.ratePerSecond")}
+              label={t("publicApi.ratePerMinute")}
               htmlFor="papi-rate"
               required
-              error={err("ratePerSecond", PUBLIC_API_LIMIT_BOUNDS.ratePerSecond)}
-              hint={t("publicApi.ratePerSecondHint", PUBLIC_API_LIMIT_BOUNDS.ratePerSecond)}
+              error={err("ratePerMinute", PUBLIC_API_LIMIT_BOUNDS.ratePerMinute)}
+              hint={t("publicApi.ratePerMinuteHint", PUBLIC_API_LIMIT_BOUNDS.ratePerMinute)}
             >
               <Input
                 id="papi-rate"
                 type="number"
                 inputMode="numeric"
-                min={PUBLIC_API_LIMIT_BOUNDS.ratePerSecond.min}
-                max={PUBLIC_API_LIMIT_BOUNDS.ratePerSecond.max}
-                value={form.ratePerSecond}
-                onChange={(e) => set("ratePerSecond", e.target.value)}
+                min={PUBLIC_API_LIMIT_BOUNDS.ratePerMinute.min}
+                max={PUBLIC_API_LIMIT_BOUNDS.ratePerMinute.max}
+                value={form.ratePerMinute}
+                onChange={(e) => set("ratePerMinute", e.target.value)}
                 disabled={disabled}
-                aria-invalid={!!fieldErrors.ratePerSecond}
+                aria-invalid={!!fieldErrors.ratePerMinute}
               />
             </AdminField>
             <AdminField
