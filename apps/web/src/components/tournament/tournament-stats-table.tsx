@@ -42,7 +42,8 @@ const dash = "-";
 /** Max Champions show */
 const SHOWN_CHAMPIONS = 5;
 
-/** Cells are built here from plain data, so the RSC payload carries one small object per row instead of prerendered nodes. */
+/** Cells are built here from plain data, so the RSC payload carries one small object per row instead of prerendered nodes.
+ *  Links are not prefetched: one request per row gets the visitor rate limited. */
 export function TournamentStatsTable<K extends StatColumnSetKey>({
   groupBy,
   players,
@@ -86,7 +87,7 @@ export function TournamentStatsTable<K extends StatColumnSetKey>({
         initial: (p.handle ?? "?").charAt(0).toUpperCase(),
         label:
           p.personId !== null && p.handle ? (
-            <Link href={`/player/${p.personId}/${slugify(p.handle)}`} className="hover:text-[#e4ae22]">
+            <Link href={`/player/${p.personId}/${slugify(p.handle)}`} prefetch={false} className="hover:text-[#e4ae22]">
               {p.handle}
             </Link>
           ) : (
@@ -137,7 +138,11 @@ export function TournamentStatsTable<K extends StatColumnSetKey>({
 
       team.cells[key] = p.teamName ? (
         p.teamId ? (
-          <Link href={`/team/${p.teamId}/${slugify(p.teamName)}`} className="flex min-w-0 items-center justify-center gap-1.5 hover:text-[#e4ae22]">
+          <Link
+            href={`/team/${p.teamId}/${slugify(p.teamName)}`}
+            prefetch={false}
+            className="flex min-w-0 items-center justify-center gap-1.5 hover:text-[#e4ae22]"
+          >
             <TeamBadge tag={p.teamName} logoUrl={p.logoUrl} logoUrlLight={p.logoUrlLight} size={18} />
             <span className="truncate">{p.teamName}</span>
           </Link>

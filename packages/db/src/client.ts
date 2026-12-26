@@ -15,6 +15,7 @@
 import { Pool } from "pg";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as schema from "./schema";
+import { retryDnsFailures } from "./dns-retry";
 import { createFallbackPool, createReplicaPool, isReplicaFailure, replicaUrl, type ReplicaState } from "./replica";
 
 type Db = NodePgDatabase<typeof schema>;
@@ -49,7 +50,8 @@ function poolSize(sizeEnv: string | undefined, fallbackMax?: number): { max?: nu
 }
 
 function createPool(sizeEnv: string | undefined, fallbackMax?: number): Pool {
-  return attachPoolErrorHandler(new Pool({ connectionString: process.env.DATABASE_URL, ...poolSize(sizeEnv, fallbackMax) }));
+  // Not for the replica: a query it cannot serve goes to the primary at once.
+  return retryDnsFailures(attachPoolErrorHandler(new Pool({ connectionString: process.env.DATABASE_URL, ...poolSize(sizeEnv, fallbackMax) })));
 }
 
 // null when DATABASE_REPLICA_HOST is empty: every read then goes to the primary.

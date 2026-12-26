@@ -19,6 +19,10 @@ export type SentrySettings = {
 // Kubernetes probes, too frequent to be worth tracing.
 export const PROBE_PATH = /\/api\/(healthz|readyz)(?![\w-])/;
 
+// Browser extensions and in app browsers: their scripts run in the page, their errors are not ours.
+export const FOREIGN_SCRIPTS = [/\/executors\/\d+\.js/, /^(chrome|moz|safari-web)-extension:/];
+export const FOREIGN_ERRORS = [/window\.webkit\.messageHandlers/];
+
 export function parseSampleRate(raw: string | undefined): number | undefined {
   const rate = Number(raw);
   return rate > 0 && rate <= 1 ? rate : undefined;
@@ -74,6 +78,8 @@ export function sentryOptions({ dsn, environment, tracesSampleRate }: SentrySett
       genAI: { inputs: false, outputs: false },
     },
     ignoreSpans: [PROBE_PATH],
+    denyUrls: FOREIGN_SCRIPTS,
+    ignoreErrors: FOREIGN_ERRORS,
     beforeSend: <T extends ScrubbableEvent>(event: T) => scrubFailedQuery(event),
   };
 }

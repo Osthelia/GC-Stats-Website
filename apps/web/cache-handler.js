@@ -36,8 +36,7 @@ function redisStore() {
     const bounded = () => client.withAbortSignal(AbortSignal.timeout(TIMEOUT_MS));
     shared = {
       read: (keys) => bounded().mGet(keys),
-      write: (entries) =>
-        Promise.all(entries.map(([key, value]) => bounded().set(key, value, { expiration: { type: "EX", value: TAG_TTL_SECONDS } }))),
+      write: (entries) => Promise.all(entries.map(([key, value]) => bounded().set(key, value, { expiration: { type: "EX", value: TAG_TTL_SECONDS } }))),
     };
   }
   return shared;

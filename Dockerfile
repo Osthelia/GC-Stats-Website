@@ -39,6 +39,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # with it points at that host everywhere it runs. Empty = assets served by the app itself.
 ARG ASSET_PREFIX=
 ENV ASSET_PREFIX=${ASSET_PREFIX}
+# Commit of the build: a page opened on an older one reloads instead of navigating (version skew).
+ARG NEXT_DEPLOYMENT_ID=
+ENV NEXT_DEPLOYMENT_ID=${NEXT_DEPLOYMENT_ID}
 # In-cluster URL of Osthelia ID, baked into the /o-id rewrite.
 ARG OSTHELIA_ID_INTERNAL_URL=
 ENV OSTHELIA_ID_INTERNAL_URL=${OSTHELIA_ID_INTERNAL_URL}
