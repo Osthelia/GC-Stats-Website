@@ -15,6 +15,7 @@ import { resolveApiKey } from "./auth";
 import { checkRateLimit } from "./rate-limit";
 import { getPublicApiConfig } from "@/lib/public-api/config";
 import { hiddenGamePathGate } from "@/lib/api/game-gate";
+import { logError } from "@/lib/monitoring/log-error";
 /** Thrown by a query/route to short-circuit `withApiV1` with a specific status (400 bad params, ...). */
 export class ApiV1Error extends Error {
   constructor(
@@ -61,7 +62,7 @@ function logRequest(request: Request, endpointTemplate: string, apiKeyId: number
     db
       .insert(apiRequestLog)
       .values({ apiKeyId, method, endpoint: endpointTemplate, statusCode, durationMs, userAgent })
-      .catch((err) => console.error("Failed to log API v1 request", err)),
+      .catch((err) => logError("Failed to log API v1 request", err)),
   );
 }
 /**
@@ -115,7 +116,7 @@ export async function withApiV1<T>(request: Request, endpointTemplate: string, h
       logRequest(request, endpointTemplate, key.id, startedAt, err.status);
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
-    console.error("API v1 error on %s", endpointTemplate, err);
+    logError("API v1 error on %s", endpointTemplate, err);
     logRequest(request, endpointTemplate, key.id, startedAt, 500);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

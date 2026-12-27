@@ -48,6 +48,7 @@ import {
 } from "@/lib/organization-membership-service";
 import type { GameSlug } from "@gc-stats/db/game";
 import { createSharedOrganization, mergeSocials, removeSharedOrganization, sendSharedFields } from "@/lib/osthelia-organizations";
+import { logError } from "@/lib/monitoring/log-error";
 
 // Re-checked here, not just relied on from the /admin layout guard — server
 // actions are reachable directly (as their own POST endpoint) regardless of
@@ -245,7 +246,7 @@ export async function deleteOrganization(organizationId: number): Promise<Delete
   try {
     await removeSharedOrganization(organizationId);
   } catch (error) {
-    console.error("[organizations] #%d not removed from Osthelia ID", organizationId, error);
+    logError("[organizations] #%d not removed from Osthelia ID", organizationId, error);
     return { ok: false, error: "ostheliaUnavailable" };
   }
 

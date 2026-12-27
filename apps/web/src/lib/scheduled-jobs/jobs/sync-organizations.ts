@@ -13,6 +13,7 @@ import { and, asc, eq, isNotNull, isNull, or, inArray, sql } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { organizationRoles, organizations } from "@gc-stats/db";
 import { linkOrganization } from "@/lib/osthelia-organizations";
+import { logError } from "@/lib/monitoring/log-error";
 
 const LINKS_PER_RUN = 50;
 
@@ -24,7 +25,7 @@ async function linkAll(ids: number[]): Promise<number> {
       await linkOrganization(id);
       done++;
     } catch (error) {
-      console.error("[organizations] #%d not synced with Osthelia ID", id, error);
+      logError("[organizations] #%d not synced with Osthelia ID", id, error);
     }
   }
   return done;

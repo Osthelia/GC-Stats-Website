@@ -24,6 +24,28 @@ export function parseSampleRate(raw: string | undefined): number | undefined {
   return rate > 0 && rate <= 1 ? rate : undefined;
 }
 
+/** Drizzle puts the values of a failed query in its message, they can be user data. */
+function withoutQueryParams(text: string): string {
+  return text.replace(/(Failed query:[\s\S]*?)\nparams: [\s\S]*$/, "$1");
+}
+
+export function stripQueryParams<E extends { exception?: { values?: { value?: string }[] } }>(event: E): E {
+  for (const exception of event.exception?.values ?? []) {
+    if (exception.value) exception.value = withoutQueryParams(exception.value);
+  }
+  return event;
+}
+
+/** Console output is attached to events. The raw arguments go too: a logged database error holds the values in its fields. */
+export function stripConsoleBreadcrumb<B extends { category?: string; message?: string; data?: Record<string, unknown> }>(breadcrumb: B): B {
+  if (breadcrumb.category !== "console") return breadcrumb;
+  return {
+    ...breadcrumb,
+    message: breadcrumb.message && withoutQueryParams(breadcrumb.message),
+    data: { ...breadcrumb.data, arguments: undefined },
+  };
+}
+
 export function sentryOptions({ dsn, environment, tracesSampleRate }: SentrySettings) {
   return {
     dsn,
@@ -43,5 +65,7 @@ export function sentryOptions({ dsn, environment, tracesSampleRate }: SentrySett
       genAI: { inputs: false, outputs: false },
     },
     ignoreSpans: [PROBE_PATH],
+    beforeSend: stripQueryParams,
+    beforeBreadcrumb: stripConsoleBreadcrumb,
   };
 }

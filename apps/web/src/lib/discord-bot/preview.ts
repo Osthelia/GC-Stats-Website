@@ -11,12 +11,13 @@
 import { loadPreviewMatch } from "./match-data";
 import { resolveAlertFields, resolveAlertImages } from "./render";
 import { SAMPLE_MAPS, sampleMatch, type AlertKind, type AlertMatch } from "./variables";
+import { logError } from "@/lib/monitoring/log-error";
 
 export type PreviewData = { matchId: number; fields: Record<string, string>; images: Record<string, string | null> };
 
 export async function resolvePreviewData(kind: AlertKind, locale: string): Promise<PreviewData> {
   const real = await loadPreviewMatch().catch((error) => {
-    console.error("[discord-bot] preview match load failed", error);
+    logError("[discord-bot] preview match load failed", error);
     return null;
   });
   // A live alert needs a live match, the preview match is usually finished.

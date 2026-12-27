@@ -29,6 +29,7 @@ import {
   MESSAGE_IMAGE_REMOVAL_QUEUED_HASH,
   type DiscordBotEvent,
 } from "./shared";
+import { logError } from "@/lib/monitoring/log-error";
 
 const MAX_SENDS_PER_RUN = 100;
 // A claim without message id older than this belongs to a run that never finished.
@@ -267,7 +268,7 @@ export async function dispatchDiscordBot(): Promise<string> {
         try {
           outcome = await deliver(sub, themes.get(sub.id) as Theme, ctx, kind, task.messageKind, task.mapId, budget);
         } catch (error) {
-          console.error("[discord-bot] alert delivery failed (subscription #%d, match #%d)", sub.id, ctx.match.id, error);
+          logError("[discord-bot] alert delivery failed (subscription #%d, match #%d)", sub.id, ctx.match.id, error);
           counts.failed++;
           continue;
         }

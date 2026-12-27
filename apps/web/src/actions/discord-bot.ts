@@ -43,6 +43,7 @@ import {
   type DiscordBotEvent,
   type DiscordBotOfficialFilter,
 } from "@/lib/discord-bot/shared";
+import { logError } from "@/lib/monitoring/log-error";
 
 const { teams } = valorantTables;
 
@@ -493,7 +494,7 @@ export async function sendDiscordTestAlert(
     }
     return { ok: true };
   } catch (error) {
-    console.error("[discord-bot] test alert failed (%s)", auth.event, error);
+    logError("[discord-bot] test alert failed (%s)", auth.event, error);
     return { ok: false, error: "sendFailed" };
   }
 }

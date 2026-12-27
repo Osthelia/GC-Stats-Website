@@ -20,6 +20,7 @@ import { postDiscordWebhook } from "@/lib/discord-webhook";
 import { pressureSnapshot, takePressureWindow, type PressureLevel } from "./pressure";
 import type { GameSlug } from "@gc-stats/db/game";
 import type { OpenDataDataset, OpenDataRequestKind } from "./datasets-meta";
+import { logError } from "@/lib/monitoring/log-error";
 
 export type OpenDataOutcome = "ok" | "rate_limited" | "shed" | "auth_required" | "disabled" | "bad_request" | "error";
 
@@ -98,7 +99,7 @@ async function flush(): Promise<void> {
   try {
     await openDataDb.insert(opendataRequestLog).values(batch);
   } catch (error) {
-    console.error("[opendata] request log write failed (%d rows)", batch.length, error);
+    logError("[opendata] request log write failed (%d rows)", batch.length, error);
     s.buffer.unshift(...batch);
     if (s.buffer.length > MAX_BUFFER) s.buffer.splice(0, s.buffer.length - MAX_BUFFER);
   } finally {
@@ -165,7 +166,7 @@ async function takeSample(instance: string): Promise<void> {
       activeShare,
     });
   } catch (error) {
-    console.error("[opendata] pressure sample write failed", error);
+    logError("[opendata] pressure sample write failed", error);
   }
 
   // A load our queries had no part in is not an OpenData alert.

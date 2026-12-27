@@ -18,6 +18,7 @@ import { OstheliaError, SESSION_COOKIE } from "@osthelia/auth/server";
 import { adminDb as db } from "@gc-stats/db/client";
 import { users } from "@gc-stats/db";
 import { ostheliaServer } from "@/lib/osthelia";
+import { logError } from "@/lib/monitoring/log-error";
 
 // Auth.js names its cookie after whether it was set over https, and splits a large one into `<name>.0`, `<name>.1`...
 const OLD_COOKIES = ["__Secure-authjs.session-token", "authjs.session-token"];
@@ -103,7 +104,7 @@ export async function upgradeOldSession(request: NextRequest): Promise<SessionUp
     if (error instanceof OstheliaError && (error.status === 401 || error.status === 403)) {
       console.error(`Osthelia ID refused the session upgrade (${error.code}): check the service key and its scopes`);
     } else {
-      console.error("Session upgrade failed, the old login cookie is kept for the next request", error);
+      logError("Session upgrade failed, the old login cookie is kept for the next request", error);
     }
     return null;
   }

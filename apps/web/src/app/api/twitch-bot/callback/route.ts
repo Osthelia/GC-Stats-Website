@@ -20,6 +20,7 @@ import { CHANNEL_SCOPE, getBotUserId, identifyAuthorization, subscribeToChat } f
 import { getLinkedTwitchId } from "@/lib/twitch-bot/channels";
 import { TWITCH_STATE_COOKIE } from "@/lib/twitch-bot/oauth-state";
 import { routing } from "@/i18n/routing";
+import { logError } from "@/lib/monitoring/log-error";
 
 type Outcome = "added" | "botAuthorized" | "denied" | "failed" | "wrongAccount" | "subscribeFailed";
 
@@ -60,7 +61,7 @@ export async function GET(request: Request) {
     await db.update(twitchBotChannels).set({ subscriptionId }).where(eq(twitchBotChannels.broadcasterId, identity.userId));
     return done(subscriptionId ? "added" : "subscribeFailed");
   } catch (error) {
-    console.error("[twitch-bot] authorization failed", error);
+    logError("[twitch-bot] authorization failed", error);
     return done("failed");
   }
 }

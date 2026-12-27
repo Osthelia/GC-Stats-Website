@@ -24,6 +24,7 @@ import { logoGameClause, logoGameOf, planLogoPeriod, type LogoConflict, type Log
 import { logActivity, type ActivityLogClient, type ActivitySubject } from "@/lib/activity-log";
 import type { GameSlug } from "@gc-stats/db/game";
 import { sendOrganizationLogo } from "@/lib/osthelia-organizations";
+import { logError } from "@/lib/monitoring/log-error";
 
 export type { LogoConflict };
 
@@ -162,7 +163,7 @@ export async function uploadEntityLogo(game: GameSlug, entityType: LogoEntityTyp
   } catch (error) {
     // Don't leave orphaned files in the bucket if the DB write failed.
     await deleteLogoFiles(entityType, stored.id).catch(() => {});
-    console.error("[logos] database write failed (%s #%d)", entityType, entityId, error);
+    logError("[logos] database write failed (%s #%d)", entityType, entityId, error);
     return { ok: false, fieldErrors: { file: "saveFailed" } };
   }
   if (entityType === "organization") await sendOrganizationLogo(entityId);
@@ -250,7 +251,7 @@ export async function updateEntityLogo(game: GameSlug, entityType: LogoEntityTyp
       await logLogoChange(tx, game, entityType, existing.entityId, actorUserId, "Updated", logoId);
     });
   } catch (error) {
-    console.error("[logos] database write failed (%s logo %s)", entityType, logoId, error);
+    logError("[logos] database write failed (%s logo %s)", entityType, logoId, error);
     return { ok: false, fieldErrors: { file: "saveFailed" } };
   }
   if (entityType === "organization") await sendOrganizationLogo(existing.entityId);

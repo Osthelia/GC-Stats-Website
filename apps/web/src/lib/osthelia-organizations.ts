@@ -28,6 +28,7 @@ import { logActivity } from "@/lib/activity-log";
 import { ostheliaServer } from "@/lib/osthelia";
 import { receiveOrganizationLogos, sendOrganizationLogo } from "@/lib/osthelia-organization-logos";
 import { ORGANIZATION_SOCIAL_KEYS, SOCIAL_HANDLE_MAX } from "@/lib/organization-profile-validation";
+import { logError } from "@/lib/monitoring/log-error";
 
 export { sendOrganizationLogo };
 
@@ -537,7 +538,7 @@ export async function syncMemberships(userId: string, memberships: { id: string 
     try {
       await refreshOrganization(ostheliaId!);
     } catch (error) {
-      console.error("[osthelia] organization %s not synced for a member", ostheliaId, error);
+      logError("[osthelia] organization %s not synced for a member", ostheliaId, error);
     }
   }
 }

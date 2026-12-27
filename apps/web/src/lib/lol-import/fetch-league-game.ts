@@ -64,6 +64,7 @@ import { entrantForName, type SeriesEntrant } from "@/lib/lol-import/series-entr
 import { accountHolder, insertAccount, isAccountTaken } from "@/lib/lol-accounts";
 import { importGame } from "./import-game";
 import { loadLeaguepediaGame } from "./leaguepedia-game";
+import { logError } from "@/lib/monitoring/log-error";
 
 /** fetch: the bucket, or the source (Leaguepedia, Riot) when the game is not there. renew: the source, always. reprocess: the bucket only. */
 export type GameLoadMode = "fetch" | "renew" | "reprocess";
@@ -367,7 +368,7 @@ export async function commitGame(input: CommitInput): Promise<CommitResult> {
     return { ok: true, gameId: stored.gameId };
   } catch (err) {
     if (err instanceof AccountConflictError) return { ok: false, error: { kind: "accountConflict", puuid: err.puuid } };
-    console.error("[leaguepedia] storing game %d of match #%s failed", input.order, input.matchId, err);
+    logError("[leaguepedia] storing game %d of match #%s failed", input.order, input.matchId, err);
     return { ok: false, error: { kind: "storeFailed", message: describeStoreError(err) } };
   }
 }
@@ -510,7 +511,7 @@ async function refreshAccounts(match: RiotMatchDto, platform: string, seenAt: Da
       .where(sql`${a.puuid} = v.puuid`);
   } catch (err) {
     // The game is stored; a stale Riot ID is not worth failing the save for.
-    console.error("[leaguepedia] could not refresh the accounts of game %s", match.metadata.matchId, err);
+    logError("[leaguepedia] could not refresh the accounts of game %s", match.metadata.matchId, err);
   }
 }
 
@@ -731,7 +732,7 @@ async function rememberLeaguepediaTeamNames(
       await tx.insert(lolLeaguepediaTeamNames).values(links.map(({ teamId, name }) => ({ teamId, name })));
     });
   } catch (err) {
-    console.error("[leaguepedia] could not remember the team names of the sides", err);
+    logError("[leaguepedia] could not remember the team names of the sides", err);
   }
 }
 

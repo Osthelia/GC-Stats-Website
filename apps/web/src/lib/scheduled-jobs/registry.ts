@@ -13,6 +13,7 @@
 import cron from "node-cron";
 import { jobs } from "./jobs-list";
 import { isNoopSummary } from "./for-each-game";
+import { logError } from "@/lib/monitoring/log-error";
 
 let started = false;
 
@@ -35,7 +36,7 @@ export function startScheduledJobs(): void {
         const summary = await job.run();
         if (!isNoopSummary(summary)) console.log("[scheduled:%s] %s", job.name, summary);
       } catch (error) {
-        console.error("[scheduled:%s] failed", job.name, error);
+        logError("[scheduled:%s] failed", job.name, error);
       } finally {
         isRunning = false;
       }

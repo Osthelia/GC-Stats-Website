@@ -16,6 +16,7 @@ import { twitchBotChannels } from "@gc-stats/db";
 import { handleChatMessage, type ChatMessageEvent } from "@/lib/twitch-bot/handler";
 import { isValidEventSubRequest } from "@/lib/twitch-bot/signature";
 import { readBody } from "@/lib/read-body";
+import { logError } from "@/lib/monitoring/log-error";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
       try {
         await handleChatMessage(event);
       } catch (error) {
-        console.error("[twitch-bot] chat message failed for channel %s", event.broadcaster_user_id, error);
+        logError("[twitch-bot] chat message failed for channel %s", event.broadcaster_user_id, error);
       }
     });
   }

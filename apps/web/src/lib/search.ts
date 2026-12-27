@@ -33,6 +33,7 @@ import { abbreviateTournamentName } from "@/lib/home-data";
 import { visibleTeam, visiblePerson, visibleTournament } from "@/lib/ghost-visibility";
 import type { GameSlug } from "@gc-stats/db/game";
 import { gameSqlTables, getPopularity } from "@/lib/search-popularity";
+import { captureDatabaseError } from "@/lib/monitoring/log-error";
 
 export type SearchResultType = "team" | "player" | "tournament" | "organization";
 
@@ -111,6 +112,7 @@ async function withFuzzyFallback<T>(exact: PromiseLike<T[]>, fuzzy: (() => Promi
   } catch (error) {
     // pg_trgm missing (migration not applied yet) must not break the search.
     console.error("[search] fuzzy fallback failed: %s", String((error as Error).cause ?? error));
+    captureDatabaseError(error);
     return rows;
   }
 }

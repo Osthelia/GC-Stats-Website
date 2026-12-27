@@ -19,6 +19,7 @@ import { GCS_SITE_URL, type DiscordBotEvent } from "@/lib/discord-bot/shared";
 import { getGuildTemplates } from "@/lib/discord-bot/templates";
 import type { AlertKind } from "@/lib/discord-bot/render";
 import { routing } from "@/i18n/routing";
+import { logError } from "@/lib/monitoring/log-error";
 
 const KIND_BY_EVENT: Record<DiscordBotEvent, AlertKind> = { match_live: "live", match_finished: "finished", map_finished: "map" };
 
@@ -48,7 +49,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     });
     return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png", "Cache-Control": "private, no-store" } });
   } catch (error) {
-    console.error("[discord-bot] review render failed (review #%d)", id, error);
+    logError("[discord-bot] review render failed (review #%d)", id, error);
     return NextResponse.json({ error: "Render failed" }, { status: 500 });
   }
 }

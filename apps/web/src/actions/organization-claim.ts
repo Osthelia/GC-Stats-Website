@@ -17,6 +17,7 @@ import { ErrorCode, OstheliaError } from "@osthelia/auth/server";
 import { ostheliaServer } from "@/lib/osthelia";
 import { linkedOrganizationId } from "@/lib/osthelia-organizations";
 import { getCurrentUserId } from "@/lib/session";
+import { logError } from "@/lib/monitoring/log-error";
 
 export type ClaimField = "proofUrl" | "message";
 export type ClaimResult =
@@ -72,7 +73,7 @@ export async function claimOrganization(organizationId: number, proofUrl: string
   } catch (error) {
     const refusal = error instanceof OstheliaError ? refusals[error.code] : undefined;
     if (refusal) return { ok: false, error: refusal };
-    console.error("[organizations] claim of #%d not sent", organizationId, error);
+    logError("[organizations] claim of #%d not sent", organizationId, error);
     return { ok: false, error: "unavailable" };
   }
 }

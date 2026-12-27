@@ -15,6 +15,7 @@ import { getCurrentUserId } from "@/lib/session";
 import { getExplorerAccess } from "./access";
 import { activateKey, checkSubmittedKey, deleteKey, isModelProvider, listSubmittedModels, saveKey, type KeyCheckError, type ModelListResult } from "./keys";
 import type { ModelProvider } from "./nl-providers";
+import { logError } from "@/lib/monitoring/log-error";
 
 export type KeyActionError = "signedOut" | "notEnabled" | "sanctioned" | "closed" | "failed" | "provider" | "notFound" | KeyCheckError;
 export type KeyActionResult = { ok: true } | { ok: false; error: KeyActionError };
@@ -37,7 +38,7 @@ async function runAs(
     if (result.ok) revalidatePath("/[locale]/(site)/settings/data-explorer", "page");
     return result;
   } catch (error) {
-    console.error("[data-explorer] key action failed: %o", error);
+    logError("[data-explorer] key action failed: %o", error);
     return { ok: false, error: "failed" };
   }
 }
@@ -58,7 +59,7 @@ export async function listCustomModels(baseUrl: unknown, key: unknown): Promise<
   try {
     return await listSubmittedModels(access.userId, baseUrl, key);
   } catch (error) {
-    console.error("[data-explorer] model list failed: %o", error);
+    logError("[data-explorer] model list failed: %o", error);
     return { ok: false, error: "failed" };
   }
 }

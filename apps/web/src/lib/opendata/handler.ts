@@ -43,6 +43,7 @@ import {
   type OpenDataRow,
 } from "./datasets-meta";
 import type { GameSlug } from "@gc-stats/db/game";
+import { logError } from "@/lib/monitoring/log-error";
 
 const BROWSE_TTL_MS = 60_000;
 const EXPORT_TTL_MS = 10 * 60_000;
@@ -102,7 +103,7 @@ export async function getOpenDataCounts(game: GameSlug): Promise<OpenDataCounts 
     return value;
   } catch (error) {
     if (error instanceof OpenDataShedError) return null;
-    console.error("[opendata] counts query failed", error);
+    logError("[opendata] counts query failed", error);
     return null;
   }
 }
@@ -261,7 +262,7 @@ async function withOpenData(
       log(dataset, "shed", 503);
       return errorResponse("busy", 503, {}, { "Retry-After": String(SHED_RETRY_AFTER_S) });
     }
-    console.error("[opendata] %s %s failed", kind, dataset, error);
+    logError("[opendata] %s %s failed", kind, dataset, error);
     log(dataset, "error", 500);
     return errorResponse("internal_error", 500);
   }

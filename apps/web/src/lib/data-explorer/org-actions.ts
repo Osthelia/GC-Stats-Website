@@ -33,6 +33,7 @@ import {
 } from "./keys";
 import type { ModelProvider } from "./nl-providers";
 import { parseLimits, type LimitErrors } from "./org-rules";
+import { logError } from "@/lib/monitoring/log-error";
 
 export type OrgKeyError = KeyCheckError | "notEnabled" | "provider" | "notFound" | "failed";
 export type OrgKeyResult = { ok: true } | { ok: false; error: OrgKeyError };
@@ -67,7 +68,7 @@ async function keyAction(
     if (result.ok) revalidate();
     return result;
   } catch (error) {
-    console.error("[data-explorer] organization key action failed: %o", error);
+    logError("[data-explorer] organization key action failed: %o", error);
     return { ok: false, error: "failed" };
   }
 }
@@ -92,7 +93,7 @@ export async function listOrgCustomModels(
   try {
     return await listSubmittedModels(userId, baseUrl, key);
   } catch (error) {
-    console.error("[data-explorer] organization model list failed: %o", error);
+    logError("[data-explorer] organization model list failed: %o", error);
     return { ok: false, error: "failed" };
   }
 }
@@ -128,7 +129,7 @@ async function blockAction(
     if (result.ok) revalidate();
     return result;
   } catch (error) {
-    console.error("[data-explorer] organization key block failed: %o", error);
+    logError("[data-explorer] organization key block failed: %o", error);
     return { ok: false, error: "failed" };
   }
 }
@@ -238,7 +239,7 @@ export async function saveOrgGrant(organizationId: number, input: OrgGrantInput)
     revalidate();
     return { ok: true };
   } catch (error) {
-    console.error("[data-explorer] organization rule not saved: %o", error);
+    logError("[data-explorer] organization rule not saved: %o", error);
     return { ok: false, target: "failed" };
   }
 }

@@ -22,6 +22,7 @@ import { ensureGameProfile, personExists } from "@/lib/person-service";
 import { ostheliaServer } from "@/lib/osthelia";
 import { linkedOrganizationId, syncOrganizationCopy } from "@/lib/osthelia-organizations";
 import type { GameSlug } from "@gc-stats/db/game";
+import { logError } from "@/lib/monitoring/log-error";
 
 type Db = typeof db | Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -82,7 +83,7 @@ export async function autoGrantAccessForMemberRole(game: GameSlug, organizationI
     if (!linked?.ostheliaId) return;
     await syncOrganizationCopy(await ostheliaServer.organizations.setMemberRoles(ostheliaId, userId, [linked.ostheliaId]));
   } catch (error) {
-    console.error("[organizations] dashboard access for roster role %s of player #%d on organization #%d not granted", role, personId, organizationId, error);
+    logError("[organizations] dashboard access for roster role %s of player #%d on organization #%d not granted", role, personId, organizationId, error);
   }
 }
 

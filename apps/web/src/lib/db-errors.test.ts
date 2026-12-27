@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { isUniqueViolation } from "./db-errors";
+import { DrizzleQueryError } from "drizzle-orm/errors";
+import { isDatabaseError, isUniqueViolation } from "./db-errors";
 
 describe("isUniqueViolation", () => {
   it("matches the code and constraint on the error itself", () => {
@@ -18,5 +19,20 @@ describe("isUniqueViolation", () => {
     expect(isUniqueViolation({ code: "23514", constraint: "a_pkey" }, "a_pkey")).toBe(false);
     expect(isUniqueViolation(new Error("Connection terminated"), "a_pkey")).toBe(false);
     expect(isUniqueViolation(null, "a_pkey")).toBe(false);
+  });
+});
+
+describe("isDatabaseError", () => {
+  it("accepts a failed query and an error raised by Postgres", () => {
+    expect(isDatabaseError(new DrizzleQueryError("select 1", [], new Error("Connection terminated")))).toBe(true);
+    expect(isDatabaseError(Object.assign(new Error("deadlock detected"), { code: "40P01", severity: "ERROR" }))).toBe(true);
+    expect(isDatabaseError(new Error("Save failed", { cause: new DrizzleQueryError("select 1", []) }))).toBe(true);
+  });
+
+  it("rejects everything else", () => {
+    expect(isDatabaseError(Object.assign(new Error("write EPIPE"), { code: "EPIPE" }))).toBe(false);
+    expect(isDatabaseError(new Error("fetch failed"))).toBe(false);
+    expect(isDatabaseError("text")).toBe(false);
+    expect(isDatabaseError(null)).toBe(false);
   });
 });
