@@ -285,6 +285,7 @@ export function EntityLogoPanel({
         pending={isPending}
       >
         <AdminField label={editing ? t("logoEditFileLabel") : t("logoUploadFileLabel")} htmlFor="logo-form-file" required={!editing}>
+          {editing && !form.file && <LogoImage key={editing.id} src={editing.thumbnailUrl} alt={displayName} logoId={editing.id} className="size-16" />}
           <AdminImageUploadField
             id="logo-form-file"
             preset="logo"
