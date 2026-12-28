@@ -2569,7 +2569,8 @@
           "userNotFound": "Cuenta no encontrada.",
           "alreadyHasAccess": "Esta cuenta ya tiene acceso a esta organización.",
           "openConflict": "Ya existe una entrada en curso con este rol.",
-          "overlap": "Otro logo de este tema ya cubre este periodo (inicio: {since}, fin: {until})."
+          "overlap": "Otro logo de este tema ya cubre este periodo (inicio: {since}, fin: {until}).",
+          "unclaimedUnavailable": "Por ahora no se puede crear una organización sin propietario, elige un propietario."
         },
         "fieldGames": "Juegos",
         "viewPublic": "Ver página pública",
@@ -4470,7 +4471,13 @@
           "loadError": "No se pudieron cargar los datos."
         },
         "fieldPlacementTo": "Hasta el puesto",
-        "placementToHint": "Último puesto de una posición compartida, por ejemplo 6 para 5.º-6.º. Dejar vacío para un puesto único."
+        "placementToHint": "Último puesto de una posición compartida, por ejemplo 6 para 5.º-6.º. Dejar vacío para un puesto único.",
+        "fieldColor": "Color",
+        "color": {
+          "green": "Verde",
+          "blue": "Azul",
+          "orange": "Naranja"
+        }
       },
       "finalStandings": {
         "heading": "Clasificación final",
@@ -5574,11 +5581,12 @@
         "sampleTitle": "Ejemplos",
         "conflictSampleTitle": "Conflictos a revisar a mano",
         "confirmTitle": "¿Recalcular los marcadores?",
-        "confirmDescription": "{count} partidos recibirán un marcador, un ganador y el estado \"completado\".",
+        "confirmDescription": "{count} partidos recibirán un marcador, un ganador y el estado \"completado\". Fases finalizadas: {phases}.",
         "confirmButton": "Aplicar",
         "cancel": "Cancelar",
-        "applySuccess": "{count} partidos actualizados.",
-        "error": "El recálculo falló."
+        "applySuccess": "{count} partidos actualizados, {phases} fases finalizadas.",
+        "error": "El recálculo falló.",
+        "phases": "{count, plural, one {# fase por finalizar} other {# fases por finalizar}}"
       },
       "ghostMatch": {
         "button": "Partido fuera de cobertura",

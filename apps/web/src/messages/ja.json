@@ -2565,7 +2565,8 @@
           "userNotFound": "アカウントが見つかりません。",
           "alreadyHasAccess": "このアカウントはすでにこの組織へのアクセス権を持っています。",
           "openConflict": "この役割の継続中の項目はすでに存在します。",
-          "overlap": "このテーマの別のロゴがすでにこの期間をカバーしています（開始：{since}、終了：{until}）。"
+          "overlap": "このテーマの別のロゴがすでにこの期間をカバーしています（開始：{since}、終了：{until}）。",
+          "unclaimedUnavailable": "現在、オーナーのいない組織は作成できません。オーナーを選択してください。"
         },
         "fieldGames": "ゲーム",
         "viewPublic": "公開ページを見る",
@@ -4460,7 +4461,13 @@
           "loadError": "データを読み込めませんでした。"
         },
         "fieldPlacementTo": "最終順位",
-        "placementToHint": "同順位の最後の順位です（5-6位なら6）。単独順位の場合は空欄にします。"
+        "placementToHint": "同順位の最後の順位です（5-6位なら6）。単独順位の場合は空欄にします。",
+        "fieldColor": "色",
+        "color": {
+          "green": "緑",
+          "blue": "青",
+          "orange": "オレンジ"
+        }
       },
       "finalStandings": {
         "heading": "最終順位",
@@ -5564,11 +5571,12 @@
         "sampleTitle": "例",
         "conflictSampleTitle": "手動で確認する競合",
         "confirmTitle": "試合スコアを再計算しますか？",
-        "confirmDescription": "{count} 試合にスコア、勝者、「完了」ステータスが設定されます。",
+        "confirmDescription": "{count} 試合にスコア、勝者、「完了」ステータスが設定されます。完了にするフェーズ: {phases}件。",
         "confirmButton": "適用",
         "cancel": "キャンセル",
-        "applySuccess": "{count} 試合を更新しました。",
-        "error": "再計算に失敗しました。"
+        "applySuccess": "{count}試合を更新し、{phases}件のフェーズを完了しました。",
+        "error": "再計算に失敗しました。",
+        "phases": "完了にするフェーズ: {count}件"
       },
       "ghostMatch": {
         "button": "対象外の試合",

@@ -2565,7 +2565,8 @@
           "userNotFound": "Account not found.",
           "alreadyHasAccess": "This account already has access to this organization.",
           "openConflict": "An ongoing entry with this role already exists.",
-          "overlap": "Another logo with this theme already covers this period (start: {since}, end: {until})."
+          "overlap": "Another logo with this theme already covers this period (start: {since}, end: {until}).",
+          "unclaimedUnavailable": "An organization without owner cannot be created for now, pick an owner."
         },
         "fieldGames": "Games",
         "viewPublic": "View public page",
@@ -4466,7 +4467,13 @@
           "loadError": "The data could not be loaded."
         },
         "fieldPlacementTo": "To place",
-        "placementToHint": "Last place of a shared placement, such as 6 for 5-6th. Leave empty for a single place."
+        "placementToHint": "Last place of a shared placement, such as 6 for 5-6th. Leave empty for a single place.",
+        "fieldColor": "Color",
+        "color": {
+          "green": "Green",
+          "blue": "Blue",
+          "orange": "Orange"
+        }
       },
       "finalStandings": {
         "heading": "Final standings",
@@ -5570,11 +5577,12 @@
         "sampleTitle": "Examples",
         "conflictSampleTitle": "Conflicts to check by hand",
         "confirmTitle": "Recompute match scores?",
-        "confirmDescription": "{count} matches will get a score, a winner and the \"completed\" status.",
+        "confirmDescription": "{count} matches will get a score, a winner and the \"completed\" status. Completed phases: {phases}.",
         "confirmButton": "Apply",
         "cancel": "Cancel",
-        "applySuccess": "{count} matches updated.",
-        "error": "Recompute failed."
+        "applySuccess": "{count} matches updated, {phases} phases completed.",
+        "error": "Recompute failed.",
+        "phases": "{count, plural, one {# phase to complete} other {# phases to complete}}"
       },
       "ghostMatch": {
         "button": "Uncovered match",

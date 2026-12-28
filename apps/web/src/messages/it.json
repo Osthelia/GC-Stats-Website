@@ -2565,7 +2565,8 @@
           "userNotFound": "Account non trovato.",
           "alreadyHasAccess": "Questo account ha già accesso a questa organizzazione.",
           "openConflict": "Esiste già una voce in corso con questo ruolo.",
-          "overlap": "Un altro logo di questo tema copre già questo periodo (inizio: {since}, fine: {until})."
+          "overlap": "Un altro logo di questo tema copre già questo periodo (inizio: {since}, fine: {until}).",
+          "unclaimedUnavailable": "Al momento non è possibile creare un'organizzazione senza proprietario, scegli un proprietario."
         },
         "fieldGames": "Giochi",
         "viewPublic": "Vedi la pagina pubblica",
@@ -4464,7 +4465,13 @@
           "loadError": "Impossibile caricare i dati."
         },
         "fieldPlacementTo": "Al posto",
-        "placementToHint": "Ultimo posto di un piazzamento condiviso, ad esempio 6 per 5º-6º. Lascia vuoto per un posto singolo."
+        "placementToHint": "Ultimo posto di un piazzamento condiviso, ad esempio 6 per 5º-6º. Lascia vuoto per un posto singolo.",
+        "fieldColor": "Colore",
+        "color": {
+          "green": "Verde",
+          "blue": "Blu",
+          "orange": "Arancione"
+        }
       },
       "finalStandings": {
         "heading": "Classifica finale",
@@ -5568,11 +5575,12 @@
         "sampleTitle": "Esempi",
         "conflictSampleTitle": "Conflitti da verificare a mano",
         "confirmTitle": "Ricalcolare i punteggi delle partite?",
-        "confirmDescription": "{count} partite riceveranno un punteggio, un vincitore e lo stato \"completata\".",
+        "confirmDescription": "{count} partite riceveranno un punteggio, un vincitore e lo stato \"completata\". Fasi completate: {phases}.",
         "confirmButton": "Applica",
         "cancel": "Annulla",
-        "applySuccess": "{count} partite aggiornate.",
-        "error": "Ricalcolo non riuscito."
+        "applySuccess": "{count} partite aggiornate, {phases} fasi completate.",
+        "error": "Ricalcolo non riuscito.",
+        "phases": "{count, plural, one {# fase da completare} other {# fasi da completare}}"
       },
       "ghostMatch": {
         "button": "Partita fuori copertura",

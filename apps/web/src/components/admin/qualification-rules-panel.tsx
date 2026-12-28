@@ -24,6 +24,7 @@ import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminSelectField, type AdminSelectOption } from "@/components/admin/admin-select-field";
 import { AutomaticRulesDialog } from "@/components/admin/automatic-rules-dialog";
+import { QualificationColorField } from "@/components/admin/qualification-color-field";
 import { QualificationDestinationFields } from "@/components/admin/qualification-destination-fields";
 import {
   createQualificationRule,
@@ -297,6 +298,10 @@ export function QualificationRulesPanel({
                           ))}
                         </div>
                       </AdminField>
+                    )}
+
+                    {isGroup && form.destination.destinationKind === "container" && (
+                      <QualificationColorField idPrefix="qr" value={form.color} error={err("color")} onChange={(color) => patchForm({ color })} />
                     )}
 
                     {isGroup && (

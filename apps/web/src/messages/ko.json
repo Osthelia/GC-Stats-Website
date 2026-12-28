@@ -2557,7 +2557,8 @@
           "userNotFound": "계정을 찾을 수 없습니다.",
           "alreadyHasAccess": "이 계정은 이미 이 단체에 대한 접근 권한을 가지고 있습니다.",
           "openConflict": "이 역할로 진행 중인 항목이 이미 있습니다.",
-          "overlap": "이 테마의 다른 로고가 이미 이 기간을 사용하고 있습니다 (시작: {since}, 종료: {until})."
+          "overlap": "이 테마의 다른 로고가 이미 이 기간을 사용하고 있습니다 (시작: {since}, 종료: {until}).",
+          "unclaimedUnavailable": "현재는 소유자가 없는 조직을 만들 수 없습니다. 소유자를 선택하세요."
         },
         "fieldGames": "게임",
         "viewPublic": "공개 페이지 보기",
@@ -4452,7 +4453,13 @@
           "loadError": "데이터를 불러올 수 없습니다."
         },
         "fieldPlacementTo": "끝 순위",
-        "placementToHint": "공동 순위의 마지막 순위입니다(5-6위는 6). 단독 순위는 비워 두세요."
+        "placementToHint": "공동 순위의 마지막 순위입니다(5-6위는 6). 단독 순위는 비워 두세요.",
+        "fieldColor": "색상",
+        "color": {
+          "green": "초록",
+          "blue": "파랑",
+          "orange": "주황"
+        }
       },
       "finalStandings": {
         "heading": "최종 순위",
@@ -5556,11 +5563,12 @@
         "sampleTitle": "예시",
         "conflictSampleTitle": "직접 확인할 충돌",
         "confirmTitle": "경기 점수를 재계산할까요?",
-        "confirmDescription": "{count}개 경기에 점수, 승자, \"완료\" 상태가 설정됩니다.",
+        "confirmDescription": "{count}개 경기에 점수, 승자, \"완료\" 상태가 설정됩니다. 완료되는 단계: {phases}개.",
         "confirmButton": "적용",
         "cancel": "취소",
-        "applySuccess": "{count}개 경기를 업데이트했습니다.",
-        "error": "재계산에 실패했습니다."
+        "applySuccess": "경기 {count}개를 업데이트하고 단계 {phases}개를 완료했습니다.",
+        "error": "재계산에 실패했습니다.",
+        "phases": "완료할 단계: {count}개"
       },
       "ghostMatch": {
         "button": "커버리지 외 경기",

@@ -2569,7 +2569,8 @@
           "userNotFound": "Compte introuvable.",
           "alreadyHasAccess": "Ce compte a déjà accès à cette organisation.",
           "openConflict": "Une entrée en cours avec ce rôle existe déjà.",
-          "overlap": "Un autre logo de ce thème couvre déjà cette période (début : {since}, fin : {until})."
+          "overlap": "Un autre logo de ce thème couvre déjà cette période (début : {since}, fin : {until}).",
+          "unclaimedUnavailable": "Impossible de créer une organisation sans propriétaire pour le moment, choisissez un propriétaire."
         },
         "fieldGames": "Jeux",
         "viewPublic": "Voir la page publique",
@@ -4470,7 +4471,13 @@
           "loadError": "Impossible de charger les données."
         },
         "fieldPlacementTo": "À la place",
-        "placementToHint": "Dernière place d'un classement partagé, par exemple 6 pour 5-6e. Laisser vide pour une place unique."
+        "placementToHint": "Dernière place d'un classement partagé, par exemple 6 pour 5-6e. Laisser vide pour une place unique.",
+        "fieldColor": "Couleur",
+        "color": {
+          "green": "Vert",
+          "blue": "Bleu",
+          "orange": "Orange"
+        }
       },
       "finalStandings": {
         "heading": "Classement final",
@@ -5574,11 +5581,12 @@
         "sampleTitle": "Exemples",
         "conflictSampleTitle": "Conflits à vérifier à la main",
         "confirmTitle": "Recalculer les scores des matchs ?",
-        "confirmDescription": "{count} matchs vont recevoir un score, un vainqueur et le statut « terminé ».",
+        "confirmDescription": "{count} matchs vont recevoir un score, un vainqueur et le statut « terminé ». Phases passées en terminé : {phases}.",
         "confirmButton": "Appliquer",
         "cancel": "Annuler",
-        "applySuccess": "{count} matchs mis à jour.",
-        "error": "Le recalcul a échoué."
+        "applySuccess": "{count} matchs mis à jour, {phases} phases terminées.",
+        "error": "Le recalcul a échoué.",
+        "phases": "{count, plural, one {# phase à terminer} other {# phases à terminer}}"
       },
       "ghostMatch": {
         "button": "Match hors couverture",

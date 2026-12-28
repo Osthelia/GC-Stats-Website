@@ -2572,7 +2572,8 @@
           "userNotFound": "Akun tidak ditemukan.",
           "alreadyHasAccess": "Akun ini sudah memiliki akses ke organisasi ini.",
           "openConflict": "Sudah ada entri berjalan dengan peran ini.",
-          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until})."
+          "overlap": "Logo lain dengan tema ini sudah mencakup periode tersebut (mulai: {since}, selesai: {until}).",
+          "unclaimedUnavailable": "Organisasi tanpa pemilik belum dapat dibuat saat ini, pilih seorang pemilik."
         },
         "fieldGames": "Game",
         "viewPublic": "Lihat halaman publik",
@@ -4471,7 +4472,13 @@
           "loadError": "Data tidak dapat dimuat."
         },
         "fieldPlacementTo": "Sampai peringkat",
-        "placementToHint": "Peringkat terakhir dari posisi bersama, misalnya 6 untuk 5-6. Kosongkan untuk satu peringkat."
+        "placementToHint": "Peringkat terakhir dari posisi bersama, misalnya 6 untuk 5-6. Kosongkan untuk satu peringkat.",
+        "fieldColor": "Warna",
+        "color": {
+          "green": "Hijau",
+          "blue": "Biru",
+          "orange": "Oranye"
+        }
       },
       "finalStandings": {
         "heading": "Klasemen akhir",
@@ -5575,11 +5582,12 @@
         "sampleTitle": "Contoh",
         "conflictSampleTitle": "Konflik yang perlu diperiksa manual",
         "confirmTitle": "Hitung ulang skor pertandingan?",
-        "confirmDescription": "{count} pertandingan akan mendapat skor, pemenang, dan status \"selesai\".",
+        "confirmDescription": "{count} pertandingan akan mendapat skor, pemenang, dan status \"selesai\". Fase yang diselesaikan: {phases}.",
         "confirmButton": "Terapkan",
         "cancel": "Batal",
-        "applySuccess": "{count} pertandingan diperbarui.",
-        "error": "Penghitungan ulang gagal."
+        "applySuccess": "{count} pertandingan diperbarui, {phases} fase diselesaikan.",
+        "error": "Penghitungan ulang gagal.",
+        "phases": "Fase yang akan diselesaikan: {count}"
       },
       "ghostMatch": {
         "button": "Pertandingan tak terliput",

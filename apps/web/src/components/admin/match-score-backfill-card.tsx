@@ -30,7 +30,7 @@ export function MatchScoreBackfillCard({ tournamentId }: { tournamentId: number 
       try {
         const result = await backfillMatchScoresFromMaps(game, tournamentId, apply);
         if (apply) {
-          toast.success(t("applySuccess", { count: result.resolvable }));
+          toast.success(t("applySuccess", { count: result.resolvable, phases: result.phases }));
           setConfirmOpen(false);
           // Re-preview so what's left (undecided/conflicts) stays visible.
           setReport(await backfillMatchScoresFromMaps(game, tournamentId, false));
@@ -49,7 +49,7 @@ export function MatchScoreBackfillCard({ tournamentId }: { tournamentId: number 
         <Button variant="outline" onClick={() => run(false)} disabled={isPending}>
           {isPending && !confirmOpen ? t("previewing") : t("previewButton")}
         </Button>
-        <Button onClick={() => setConfirmOpen(true)} disabled={isPending || !report || report.resolvable === 0}>
+        <Button onClick={() => setConfirmOpen(true)} disabled={isPending || !report || (report.resolvable === 0 && report.phases === 0)}>
           {t("applyButton", { count: report?.resolvable ?? 0 })}
         </Button>
       </div>
@@ -58,6 +58,7 @@ export function MatchScoreBackfillCard({ tournamentId }: { tournamentId: number 
         <div className="flex flex-col gap-3 text-sm">
           <ul className="flex flex-wrap gap-x-6 gap-y-1">
             <li>{t("resolvable", { count: report.resolvable })}</li>
+            <li>{t("phases", { count: report.phases })}</li>
             <li className="text-muted-foreground">{t("undecided", { count: report.undecided })}</li>
             <li className={report.conflicts > 0 ? "text-destructive" : "text-muted-foreground"}>{t("conflicts", { count: report.conflicts })}</li>
           </ul>
@@ -70,7 +71,7 @@ export function MatchScoreBackfillCard({ tournamentId }: { tournamentId: number 
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={t("confirmTitle")}
-        description={t("confirmDescription", { count: report?.resolvable ?? 0 })}
+        description={t("confirmDescription", { count: report?.resolvable ?? 0, phases: report?.phases ?? 0 })}
         confirmLabel={t("confirmButton")}
         cancelLabel={t("cancel")}
         onConfirm={() => run(true)}

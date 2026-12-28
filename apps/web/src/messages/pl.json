@@ -2568,7 +2568,8 @@
           "userNotFound": "Nie znaleziono konta.",
           "alreadyHasAccess": "To konto ma już dostęp do tej organizacji.",
           "openConflict": "Trwający wpis z tą rolą już istnieje.",
-          "overlap": "Inne logo w tym motywie obejmuje już ten okres (początek: {since}, koniec: {until})."
+          "overlap": "Inne logo w tym motywie obejmuje już ten okres (początek: {since}, koniec: {until}).",
+          "unclaimedUnavailable": "Na razie nie można utworzyć organizacji bez właściciela, wybierz właściciela."
         },
         "fieldGames": "Gry",
         "viewPublic": "Zobacz stronę publiczną",
@@ -4463,7 +4464,13 @@
           "loadError": "Nie udało się wczytać danych."
         },
         "fieldPlacementTo": "Do miejsca",
-        "placementToHint": "Ostatnie miejsce pozycji dzielonej, np. 6 dla 5.-6. Zostaw puste dla pojedynczego miejsca."
+        "placementToHint": "Ostatnie miejsce pozycji dzielonej, np. 6 dla 5.-6. Zostaw puste dla pojedynczego miejsca.",
+        "fieldColor": "Kolor",
+        "color": {
+          "green": "Zielony",
+          "blue": "Niebieski",
+          "orange": "Pomarańczowy"
+        }
       },
       "finalStandings": {
         "heading": "Klasyfikacja końcowa",
@@ -5567,11 +5574,12 @@
         "sampleTitle": "Przykłady",
         "conflictSampleTitle": "Konflikty do ręcznego sprawdzenia",
         "confirmTitle": "Przeliczyć wyniki meczów?",
-        "confirmDescription": "Meczów, które otrzymają wynik, zwycięzcę i status „zakończony”: {count}.",
+        "confirmDescription": "Meczów, które otrzymają wynik, zwycięzcę i status „zakończony”: {count}. Zakończone fazy: {phases}.",
         "confirmButton": "Zastosuj",
         "cancel": "Anuluj",
-        "applySuccess": "Zaktualizowano meczów: {count}.",
-        "error": "Przeliczanie nie powiodło się."
+        "applySuccess": "Zaktualizowane mecze: {count}, zakończone fazy: {phases}.",
+        "error": "Przeliczanie nie powiodło się.",
+        "phases": "Fazy do zakończenia: {count}"
       },
       "ghostMatch": {
         "button": "Mecz poza zakresem",

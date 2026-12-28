@@ -2557,7 +2557,8 @@
           "userNotFound": "未找到該帳戶。",
           "alreadyHasAccess": "該帳戶已擁有此機構的訪問許可權。",
           "openConflict": "此角色已有一筆進行中的紀錄。",
-          "overlap": "此主題的另一個標誌已涵蓋這段期間（開始：{since}，結束：{until}）。"
+          "overlap": "此主題的另一個標誌已涵蓋這段期間（開始：{since}，結束：{until}）。",
+          "unclaimedUnavailable": "目前無法建立沒有擁有者的組織，請選擇一位擁有者。"
         },
         "fieldGames": "遊戲",
         "viewPublic": "檢視公開頁面",
@@ -4456,7 +4457,13 @@
           "loadError": "無法載入資料。"
         },
         "fieldPlacementTo": "結束名次",
-        "placementToHint": "並列名次的最後一名，例如第5-6名填6。單一名次請留空。"
+        "placementToHint": "並列名次的最後一名，例如第5-6名填6。單一名次請留空。",
+        "fieldColor": "顏色",
+        "color": {
+          "green": "綠色",
+          "blue": "藍色",
+          "orange": "橘色"
+        }
       },
       "finalStandings": {
         "heading": "最終排名",
@@ -5560,11 +5567,12 @@
         "sampleTitle": "示例",
         "conflictSampleTitle": "需手動檢查的衝突",
         "confirmTitle": "重新計算比賽比分？",
-        "confirmDescription": "{count} 場比賽將獲得比分、勝者和「已完成」狀態。",
+        "confirmDescription": "{count} 場比賽將獲得比分、勝者和「已完成」狀態。結束的階段：{phases}。",
         "confirmButton": "應用",
         "cancel": "取消",
-        "applySuccess": "已更新 {count} 場比賽。",
-        "error": "重新計算失敗。"
+        "applySuccess": "已更新 {count} 場比賽，已結束 {phases} 個階段。",
+        "error": "重新計算失敗。",
+        "phases": "待結束的階段：{count}"
       },
       "ghostMatch": {
         "button": "非覆蓋比賽",

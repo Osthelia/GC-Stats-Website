@@ -2550,7 +2550,8 @@
           "userNotFound": "未找到该账户。",
           "alreadyHasAccess": "该账户已拥有此机构的访问权限。",
           "openConflict": "该角色已存在一条进行中的记录。",
-          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。",
+          "unclaimedUnavailable": "目前无法创建没有所有者的组织，请选择一位所有者。"
         },
         "fieldGames": "游戏",
         "viewPublic": "查看公开页面",
@@ -4445,7 +4446,13 @@
           "loadError": "无法加载数据。"
         },
         "fieldPlacementTo": "结束名次",
-        "placementToHint": "并列名次的最后一名，例如第5-6名填6。单一名次请留空。"
+        "placementToHint": "并列名次的最后一名，例如第5-6名填6。单一名次请留空。",
+        "fieldColor": "颜色",
+        "color": {
+          "green": "绿色",
+          "blue": "蓝色",
+          "orange": "橙色"
+        }
       },
       "finalStandings": {
         "heading": "最终排名",
@@ -5549,11 +5556,12 @@
         "sampleTitle": "示例",
         "conflictSampleTitle": "需手动检查的冲突",
         "confirmTitle": "重新计算比赛比分？",
-        "confirmDescription": "{count} 场比赛将获得比分、胜者和“已完成”状态。",
+        "confirmDescription": "{count} 场比赛将获得比分、胜者和“已完成”状态。结束的阶段：{phases}。",
         "confirmButton": "应用",
         "cancel": "取消",
-        "applySuccess": "已更新 {count} 场比赛。",
-        "error": "重新计算失败。"
+        "applySuccess": "已更新 {count} 场比赛，已结束 {phases} 个阶段。",
+        "error": "重新计算失败。",
+        "phases": "待结束的阶段：{count}"
       },
       "ghostMatch": {
         "button": "非覆盖比赛",

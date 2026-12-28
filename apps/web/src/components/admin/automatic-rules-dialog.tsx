@@ -20,6 +20,7 @@ import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
 import { AdminField } from "@/components/admin/admin-field";
+import { QualificationColorField } from "@/components/admin/qualification-color-field";
 import { QualificationDestinationFields } from "@/components/admin/qualification-destination-fields";
 import {
   createGroupQualificationRules,
@@ -27,6 +28,7 @@ import {
   listAutomaticRuleOptions,
   type QualificationRuleFieldErrors,
 } from "@/actions/admin-bracket-qualifications";
+import { DEFAULT_QUALIFICATION_COLOR, type QualificationColor } from "@/lib/qualification-color";
 import type { AutomaticRuleOptions, LeaderboardSuggestion } from "@/lib/admin-bracket-qualifications";
 import { EMPTY_QUALIFICATION_DESTINATION, qualificationFormInput, type QualificationDestinationState } from "@/lib/qualification-rule-form";
 import { placementLabel } from "@/lib/placement";
@@ -70,6 +72,7 @@ export function AutomaticRulesDialog({
   const [rankFrom, setRankFrom] = useState("");
   const [rankTo, setRankTo] = useState("");
   const [destination, setDestination] = useState(emptyDestination);
+  const [color, setColor] = useState<QualificationColor>(DEFAULT_QUALIFICATION_COLOR);
   const [errors, setErrors] = useState<QualificationRuleFieldErrors>({});
 
   const err = (field: keyof QualificationRuleFieldErrors) => (errors[field] ? t(`error.${errors[field]}` as "error.required", { max: 300 }) : undefined);
@@ -134,7 +137,7 @@ export function AutomaticRulesDialog({
         return;
       }
 
-      const input = qualificationFormInput({ source: null, outcome: null, rankFrom, rankTo, destination });
+      const input = qualificationFormInput({ source: null, outcome: null, rankFrom, rankTo, color, destination });
       const result = await createGroupQualificationRules(game, tournament.id, { ...input, containerIds: [...groups] });
       if (result.ok) return finish(result.count);
       setErrors(result.fieldErrors);
@@ -281,6 +284,17 @@ export function AutomaticRulesDialog({
                   </AdminField>
                 </div>
                 <div className="flex flex-col gap-3">
+                  {destination.destinationKind === "container" && (
+                    <QualificationColorField
+                      idPrefix="qr-bulk"
+                      value={color}
+                      error={err("color")}
+                      onChange={(next) => {
+                        setColor(next);
+                        setErrors({});
+                      }}
+                    />
+                  )}
                   <QualificationDestinationFields
                     idPrefix="qr-bulk"
                     value={destination}

@@ -925,6 +925,13 @@
       "when": 1798476688563,
       "tag": "0131_api_key_secret_seen",
       "breakpoints": true
+    },
+    {
+      "idx": 132,
+      "version": "7",
+      "when": 1798477052052,
+      "tag": "0132_qualification_color",
+      "breakpoints": true
     }
   ]
 }

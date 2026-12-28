@@ -16,9 +16,10 @@ import { gameTables } from "@gc-stats/db";
 import type { GameSlug } from "@gc-stats/db/game";
 import { connectedBrackets, missingThirdPlaceEdges, suggestPlacements, type LeaderboardPlacement } from "@/lib/bracket/leaderboard-suggestions";
 import { containerOrderBy } from "@/lib/bracket/container-order";
+import { DEFAULT_QUALIFICATION_COLOR, isQualificationColor, type QualificationColor } from "@/lib/qualification-color";
 
 export type AdminQualificationSource =
-  | { kind: "rank"; containerId: number; containerName: string; stageName: string; rankFrom: number; rankTo: number }
+  | { kind: "rank"; containerId: number; containerName: string; stageName: string; rankFrom: number; rankTo: number; color: QualificationColor }
   | {
       kind: "match";
       matchId: number;
@@ -125,6 +126,7 @@ export async function getAdminQualificationRules(game: GameSlug, tournamentId: n
         stageName: container.stageName,
         rankFrom: rule.rankFrom,
         rankTo: rule.rankTo,
+        color: isQualificationColor(rule.color) ? rule.color : DEFAULT_QUALIFICATION_COLOR,
       };
     } else if (rule.sourceMatchId !== null) {
       const match = matchById.get(rule.sourceMatchId);

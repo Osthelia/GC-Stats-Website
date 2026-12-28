@@ -2568,7 +2568,8 @@
           "userNotFound": "Konto nicht gefunden.",
           "alreadyHasAccess": "Dieses Konto hat bereits Zugriff auf diese Organisation.",
           "openConflict": "Ein laufender Eintrag mit dieser Rolle existiert bereits.",
-          "overlap": "Ein anderes Logo mit diesem Design deckt diesen Zeitraum bereits ab (Beginn: {since}, Ende: {until})."
+          "overlap": "Ein anderes Logo mit diesem Design deckt diesen Zeitraum bereits ab (Beginn: {since}, Ende: {until}).",
+          "unclaimedUnavailable": "Eine Organisation ohne Eigentümer kann derzeit nicht erstellt werden, wähle einen Eigentümer."
         },
         "fieldGames": "Spiele",
         "viewPublic": "Öffentliche Seite ansehen",
@@ -4463,7 +4464,13 @@
           "loadError": "Die Daten konnten nicht geladen werden."
         },
         "fieldPlacementTo": "Bis Platz",
-        "placementToHint": "Letzter Platz einer geteilten Platzierung, z. B. 6 für 5.-6. Für einen einzelnen Platz leer lassen."
+        "placementToHint": "Letzter Platz einer geteilten Platzierung, z. B. 6 für 5.-6. Für einen einzelnen Platz leer lassen.",
+        "fieldColor": "Farbe",
+        "color": {
+          "green": "Grün",
+          "blue": "Blau",
+          "orange": "Orange"
+        }
       },
       "finalStandings": {
         "heading": "Endstand",
@@ -5567,11 +5574,12 @@
         "sampleTitle": "Beispiele",
         "conflictSampleTitle": "Manuell zu prüfende Konflikte",
         "confirmTitle": "Match-Ergebnisse neu berechnen?",
-        "confirmDescription": "{count} Matches erhalten ein Ergebnis, einen Sieger und den Status „abgeschlossen“.",
+        "confirmDescription": "{count} Matches erhalten ein Ergebnis, einen Sieger und den Status „abgeschlossen“. Abgeschlossene Phasen: {phases}.",
         "confirmButton": "Anwenden",
         "cancel": "Abbrechen",
-        "applySuccess": "{count} Matches aktualisiert.",
-        "error": "Neuberechnung fehlgeschlagen."
+        "applySuccess": "{count} Matches aktualisiert, {phases} Phasen abgeschlossen.",
+        "error": "Neuberechnung fehlgeschlagen.",
+        "phases": "{count, plural, one {# Phase abzuschließen} other {# Phasen abzuschließen}}"
       },
       "ghostMatch": {
         "button": "Match außerhalb der Abdeckung",

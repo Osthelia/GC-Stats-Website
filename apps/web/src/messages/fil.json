@@ -2569,7 +2569,8 @@
           "userNotFound": "Hindi nahanap ang account.",
           "alreadyHasAccess": "May access na ang account na ito sa organisasyong ito.",
           "openConflict": "May kasalukuyang entry na na may ganitong role.",
-          "overlap": "May ibang logo sa temang ito na sumasakop na sa panahong ito (simula: {since}, wakas: {until})."
+          "overlap": "May ibang logo sa temang ito na sumasakop na sa panahong ito (simula: {since}, wakas: {until}).",
+          "unclaimedUnavailable": "Hindi pa makakagawa ng organisasyong walang may-ari sa ngayon, pumili ng may-ari."
         },
         "fieldGames": "Mga laro",
         "viewPublic": "Tingnan ang pampublikong pahina",
@@ -4468,7 +4469,13 @@
           "loadError": "Hindi ma-load ang data."
         },
         "fieldPlacementTo": "Hanggang puwesto",
-        "placementToHint": "Huling puwesto ng pinaghahatiang ranggo, gaya ng 6 para sa 5-6. Iwang blangko para sa iisang puwesto."
+        "placementToHint": "Huling puwesto ng pinaghahatiang ranggo, gaya ng 6 para sa 5-6. Iwang blangko para sa iisang puwesto.",
+        "fieldColor": "Kulay",
+        "color": {
+          "green": "Berde",
+          "blue": "Asul",
+          "orange": "Kahel"
+        }
       },
       "finalStandings": {
         "heading": "Pangwakas na standings",
@@ -5572,11 +5579,12 @@
         "sampleTitle": "Mga halimbawa",
         "conflictSampleTitle": "Mga conflict na susuriin nang mano-mano",
         "confirmTitle": "Muling kalkulahin ang mga iskor ng laban?",
-        "confirmDescription": "{count} laban ang magkakaroon ng iskor, nanalo, at katayuang \"tapos na\".",
+        "confirmDescription": "{count} laban ang magkakaroon ng iskor, nanalo, at katayuang \"tapos na\". Mga natapos na phase: {phases}.",
         "confirmButton": "Ilapat",
         "cancel": "Kanselahin",
-        "applySuccess": "{count} laban ang na-update.",
-        "error": "Nabigo ang muling pagkalkula."
+        "applySuccess": "{count} match ang na-update, {phases} phase ang natapos.",
+        "error": "Nabigo ang muling pagkalkula.",
+        "phases": "Mga phase na tatapusin: {count}"
       },
       "ghostMatch": {
         "button": "Laban na hindi sakop",

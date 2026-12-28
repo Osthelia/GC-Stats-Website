@@ -2565,7 +2565,8 @@
           "userNotFound": "Hesap bulunamadı.",
           "alreadyHasAccess": "Bu hesabın bu organizasyona erişimi zaten var.",
           "openConflict": "Bu role sahip devam eden bir kayıt zaten var.",
-          "overlap": "Bu temaya ait başka bir logo bu dönemi zaten kapsıyor (başlangıç: {since}, bitiş: {until})."
+          "overlap": "Bu temaya ait başka bir logo bu dönemi zaten kapsıyor (başlangıç: {since}, bitiş: {until}).",
+          "unclaimedUnavailable": "Şu anda sahibi olmayan bir organizasyon oluşturulamıyor, bir sahip seçin."
         },
         "fieldGames": "Oyunlar",
         "viewPublic": "Herkese açık sayfayı gör",
@@ -4460,7 +4461,13 @@
           "loadError": "Veriler yüklenemedi."
         },
         "fieldPlacementTo": "Bitiş sırası",
-        "placementToHint": "Paylaşılan sıralamanın son sırası, örneğin 5.-6. için 6. Tek sıra için boş bırakın."
+        "placementToHint": "Paylaşılan sıralamanın son sırası, örneğin 5.-6. için 6. Tek sıra için boş bırakın.",
+        "fieldColor": "Renk",
+        "color": {
+          "green": "Yeşil",
+          "blue": "Mavi",
+          "orange": "Turuncu"
+        }
       },
       "finalStandings": {
         "heading": "Final sıralaması",
@@ -5564,11 +5571,12 @@
         "sampleTitle": "Örnekler",
         "conflictSampleTitle": "Elle kontrol edilecek çakışmalar",
         "confirmTitle": "Maç skorları yeniden hesaplansın mı?",
-        "confirmDescription": "{count} maça skor, kazanan ve \"tamamlandı\" durumu atanacak.",
+        "confirmDescription": "{count} maça skor, kazanan ve \"tamamlandı\" durumu atanacak. Tamamlanan aşama sayısı: {phases}.",
         "confirmButton": "Uygula",
         "cancel": "İptal",
-        "applySuccess": "{count} maç güncellendi.",
-        "error": "Yeniden hesaplama başarısız."
+        "applySuccess": "{count} maç güncellendi, {phases} aşama tamamlandı.",
+        "error": "Yeniden hesaplama başarısız.",
+        "phases": "Tamamlanacak aşama sayısı: {count}"
       },
       "ghostMatch": {
         "button": "Kapsam dışı maç",

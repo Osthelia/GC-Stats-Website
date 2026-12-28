@@ -254,6 +254,68 @@ async function completeStageScopedGroups(game: GameSlug, tx: Tx, stageId: number
   }
 }
 
+/**
+ * The containers and stages of a tournament with nothing left to play that aren't marked completed yet. `resolvedIds`
+ * are matches about to be completed, so a preview can count them.
+ */
+export async function findFinishedPhases(game: GameSlug, tx: Tx, tournamentId: number, resolvedIds: ReadonlySet<number> = new Set()) {
+  const { stages, stageContainers, matches, groupEntries } = gameTables(game);
+  const rows = await tx
+    .select({ container: stageContainers, stageStatus: stages.status })
+    .from(stageContainers)
+    .innerJoin(stages, eq(stages.id, stageContainers.stageId))
+    .where(eq(stages.tournamentId, tournamentId));
+  // A set only groups other containers, it has nothing to play.
+  const containers = rows.map((r) => r.container).filter((c) => c.containerType !== "set");
+  if (containers.length === 0) return { containers: [], stageIds: [] };
+  const containerIds = containers.map((c) => c.id);
+  const [matchRows, entryRows] = await Promise.all([
+    tx
+      .select({
+        id: matches.id,
+        containerId: matches.containerId,
+        entrantAId: matches.entrantAId,
+        entrantBId: matches.entrantBId,
+        status: matches.status,
+      })
+      .from(matches)
+      .where(inArray(matches.containerId, containerIds)),
+    tx.select().from(groupEntries).where(inArray(groupEntries.containerId, containerIds)),
+  ]);
+
+  const finished = containers.filter((container) => {
+    if (container.status === "completed") return false;
+    let counted = matchRows.filter((m) => m.containerId === container.id);
+    if (container.containerType === "group" && usesStageScope(container.config)) {
+      const pinned = new Set(entryRows.filter((e) => e.containerId === container.id).map((e) => e.entrantId));
+      const scope = new Set(containers.filter((c) => c.stageId === container.stageId && countsForStageScope(c)).map((c) => c.id));
+      counted = matchRows.filter(
+        (m) =>
+          m.containerId === container.id ||
+          (scope.has(m.containerId) && ((m.entrantAId !== null && pinned.has(m.entrantAId)) || (m.entrantBId !== null && pinned.has(m.entrantBId)))),
+      );
+    }
+    return counted.length > 0 && counted.every((m) => m.status === "completed" || resolvedIds.has(m.id));
+  });
+
+  // Stages whose containers are all completed already but that were left open.
+  const stageIds = [...new Set(rows.filter((r) => r.stageStatus !== "completed").map((r) => r.container.stageId))].filter((stageId) => {
+    const own = containers.filter((c) => c.stageId === stageId);
+    return own.length > 0 && own.every((c) => c.status === "completed");
+  });
+
+  return { containers: finished, stageIds };
+}
+
+/** Marks them completed, resolving their qualification rules like a result played live does. Returns how many changed. */
+export async function completeFinishedPhases(game: GameSlug, tx: Tx, tournamentId: number): Promise<number> {
+  const { stages } = gameTables(game);
+  const { containers, stageIds } = await findFinishedPhases(game, tx, tournamentId);
+  for (const container of containers) await completeContainer(game, tx, container);
+  if (stageIds.length > 0) await tx.update(stages).set({ status: "completed" }).where(inArray(stages.id, stageIds));
+  return containers.length + stageIds.length;
+}
+
 async function completeContainer(game: GameSlug, tx: Tx, container: typeof valorantTables.stageContainers.$inferSelect): Promise<void> {
   const { stageContainers, stages } = gameTables(game);
   await tx.update(stageContainers).set({ status: "completed" }).where(eq(stageContainers.id, container.id));
@@ -264,7 +326,8 @@ async function completeContainer(game: GameSlug, tx: Tx, container: typeof valor
   await resolveContainerMatchQualifications(game, tx, container.id);
 
   const siblingContainers = await tx.select().from(stageContainers).where(eq(stageContainers.stageId, container.stageId));
-  if (siblingContainers.every((c) => c.status === "completed")) {
+  // Sets never complete on their own, they must not keep the stage open.
+  if (siblingContainers.every((c) => c.containerType === "set" || c.status === "completed")) {
     await tx.update(stages).set({ status: "completed" }).where(eq(stages.id, container.stageId));
   }
 }

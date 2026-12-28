@@ -2568,7 +2568,8 @@
           "userNotFound": "Conta não encontrada.",
           "alreadyHasAccess": "Esta conta já tem acesso a esta organização.",
           "openConflict": "Já existe uma entrada em curso com esta função.",
-          "overlap": "Outro logo deste tema já cobre este período (início: {since}, fim: {until})."
+          "overlap": "Outro logo deste tema já cobre este período (início: {since}, fim: {until}).",
+          "unclaimedUnavailable": "De momento não é possível criar uma organização sem proprietário, escolha um proprietário."
         },
         "fieldGames": "Jogos",
         "viewPublic": "Ver a página pública",
@@ -4463,7 +4464,13 @@
           "loadError": "Não foi possível carregar os dados."
         },
         "fieldPlacementTo": "Até ao lugar",
-        "placementToHint": "Último lugar de uma classificação partilhada, por exemplo 6 para 5.º-6.º. Deixe vazio para um só lugar."
+        "placementToHint": "Último lugar de uma classificação partilhada, por exemplo 6 para 5.º-6.º. Deixe vazio para um só lugar.",
+        "fieldColor": "Cor",
+        "color": {
+          "green": "Verde",
+          "blue": "Azul",
+          "orange": "Laranja"
+        }
       },
       "finalStandings": {
         "heading": "Classificação final",
@@ -5567,11 +5574,12 @@
         "sampleTitle": "Exemplos",
         "conflictSampleTitle": "Conflitos para verificar manualmente",
         "confirmTitle": "Recalcular os placares?",
-        "confirmDescription": "{count} partidas receberão placar, vencedor e o status \"concluída\".",
+        "confirmDescription": "{count} partidas receberão placar, vencedor e o status \"concluída\". Fases concluídas: {phases}.",
         "confirmButton": "Aplicar",
         "cancel": "Cancelar",
-        "applySuccess": "{count} partidas atualizadas.",
-        "error": "Falha no recálculo."
+        "applySuccess": "{count} partidas atualizadas, {phases} fases concluídas.",
+        "error": "Falha no recálculo.",
+        "phases": "{count, plural, one {# fase a concluir} other {# fases a concluir}}"
       },
       "ghostMatch": {
         "button": "Partida fora da cobertura",

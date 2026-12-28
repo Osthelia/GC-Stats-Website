@@ -2565,7 +2565,8 @@
           "userNotFound": "Không tìm thấy tài khoản.",
           "alreadyHasAccess": "Tài khoản này đã có quyền truy cập vào tổ chức này.",
           "openConflict": "Đã tồn tại một mục đang diễn ra với vai trò này.",
-          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until})."
+          "overlap": "Một logo khác cùng giao diện đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until}).",
+          "unclaimedUnavailable": "Hiện chưa thể tạo tổ chức không có chủ sở hữu, hãy chọn một chủ sở hữu."
         },
         "fieldGames": "Game",
         "viewPublic": "Xem trang công khai",
@@ -4464,7 +4465,13 @@
           "loadError": "Không thể tải dữ liệu."
         },
         "fieldPlacementTo": "Đến hạng",
-        "placementToHint": "Hạng cuối của vị trí đồng hạng, ví dụ 6 cho hạng 5-6. Để trống nếu chỉ một hạng."
+        "placementToHint": "Hạng cuối của vị trí đồng hạng, ví dụ 6 cho hạng 5-6. Để trống nếu chỉ một hạng.",
+        "fieldColor": "Màu",
+        "color": {
+          "green": "Xanh lá",
+          "blue": "Xanh dương",
+          "orange": "Cam"
+        }
       },
       "finalStandings": {
         "heading": "Bảng xếp hạng cuối cùng",
@@ -5568,11 +5575,12 @@
         "sampleTitle": "Ví dụ",
         "conflictSampleTitle": "Mâu thuẫn cần kiểm tra thủ công",
         "confirmTitle": "Tính lại tỉ số các trận đấu?",
-        "confirmDescription": "{count} trận đấu sẽ nhận một tỉ số, một đội thắng và trạng thái \"đã hoàn thành\".",
+        "confirmDescription": "{count} trận đấu sẽ nhận một tỉ số, một đội thắng và trạng thái \"đã hoàn thành\". Giai đoạn được kết thúc: {phases}.",
         "confirmButton": "Áp dụng",
         "cancel": "Hủy",
-        "applySuccess": "Đã cập nhật {count} trận đấu.",
-        "error": "Tính lại thất bại."
+        "applySuccess": "Đã cập nhật {count} trận, kết thúc {phases} giai đoạn.",
+        "error": "Tính lại thất bại.",
+        "phases": "Số giai đoạn cần kết thúc: {count}"
       },
       "ghostMatch": {
         "button": "Trận đấu chưa được đưa tin",

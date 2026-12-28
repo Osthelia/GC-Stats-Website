@@ -19,6 +19,7 @@ import { PERMISSIONS, gameTables, valorantTablesOf } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
 import { matchTag } from "@/lib/cache-tags";
 import { syncGroupRecordsFromMatches } from "@/lib/bracket/group-progression";
+import { completeFinishedPhases, findFinishedPhases } from "@/lib/bracket/match-resolution-service";
 import type { GameSlug } from "@gc-stats/db/game";
 
 const ID_CHUNK = 1000;
@@ -48,6 +49,8 @@ export type ScoreBackfillReport = {
   undecided: number;
   /** The maps designate a different winner than the one already stored. */
   conflicts: number;
+  /** Phases (stages and their containers) with every match played that get (or got) the completed status. */
+  phases: number;
   sample: ScoreBackfillSample[];
   conflictSample: ScoreBackfillSample[];
 };
@@ -111,7 +114,8 @@ function sampleRows(computed: Computed[]): ScoreBackfillSample[] {
  * score, the winner and the "completed" status — a status/result fix-up
  * only, like bulkSetMatchStatus: no resolveMatch, no bracket propagation
  * (historical brackets were already filled in by the migration), but group
- * records are realigned on the new winners. A match
+ * records are realigned on the new winners and the phases with every match
+ * played are completed. A match
  * whose stored winner disagrees with its maps is left untouched and
  * reported as a conflict.
  */
@@ -131,7 +135,11 @@ export async function backfillMatchScoresFromMaps(game: GameSlug, tournamentId: 
   resolvable.sort((a, b) => a.id - b.id);
   conflicts.sort((a, b) => a.id - b.id);
 
-  if (apply && resolvable.length > 0) {
+  let phases = 0;
+  if (!apply) {
+    const finished = await findFinishedPhases(game, db, tournamentId, new Set(resolvable.map((r) => r.id)));
+    phases = finished.containers.length + finished.stageIds.length;
+  } else {
     // Few distinct (score, winner side) combinations exist, so grouping
     // turns thousands of rows into a handful of UPDATEs.
     const groups = new Map<string, { scoreA: number; scoreB: number; winnerIsA: boolean; ids: number[] }>();
@@ -163,6 +171,8 @@ export async function backfillMatchScoresFromMaps(game: GameSlug, tournamentId: 
         .innerJoin(stages, eq(stages.id, stageContainers.stageId))
         .where(and(eq(stages.tournamentId, tournamentId), eq(stageContainers.containerType, "group")));
       for (const c of groupContainers) await syncGroupRecordsFromMatches(game, tx, c.id);
+      // Last, so rank qualifications read the realigned group records.
+      phases = await completeFinishedPhases(game, tx, tournamentId);
     });
     for (const r of resolvable) updateTag(matchTag(game, r.id));
   }
@@ -172,6 +182,7 @@ export async function backfillMatchScoresFromMaps(game: GameSlug, tournamentId: 
     resolvable: resolvable.length,
     undecided,
     conflicts: conflicts.length,
+    phases,
     sample: sampleRows(resolvable),
     conflictSample: sampleRows(conflicts),
   };
