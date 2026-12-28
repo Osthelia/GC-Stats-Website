@@ -11,11 +11,13 @@
 import { and, desc, eq, gte, inArray, isNotNull, or, sql } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { apiKeys, apiRequestLog, users } from "@gc-stats/db";
+import type { ApiKeyScope } from "@/lib/api-key-scopes";
 
 export type PublicApiKeyRow = {
   id: number;
   clientName: string;
   usageDescription: string | null;
+  scopes: ApiKeyScope[];
   keyHashPreview: string;
   isActive: boolean;
   suspended: boolean;
@@ -29,6 +31,7 @@ export async function listPublicApiKeys(userId: string): Promise<PublicApiKeyRow
       id: apiKeys.id,
       clientName: apiKeys.clientName,
       usageDescription: apiKeys.usageDescription,
+      scopes: sql<ApiKeyScope[]>`${apiKeys.scopes}`,
       keyHash: apiKeys.keyHash,
       isActive: apiKeys.isActive,
       suspendedAt: apiKeys.suspendedAt,

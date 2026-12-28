@@ -12,7 +12,7 @@ export const PARTNER_RATE_LIMIT_MAX = 1_000_000;
 export const PARTNER_KEY_NAME_MAX = 100;
 export const PARTNER_WINDOW_MS = 60_000;
 
-export type ApiKeyField = "clientName" | "rateLimit";
+export type ApiKeyField = "clientName" | "rateLimit" | "scopes";
 export type ApiKeyFieldError = "required" | "tooLong" | "invalid";
 export type ApiKeyFieldErrors = Partial<Record<ApiKeyField, ApiKeyFieldError>>;
 export type ApiKeyInput = { clientName: string; rateLimit: string };

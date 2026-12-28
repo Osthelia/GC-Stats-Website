@@ -555,7 +555,8 @@
         "invalid": "部分欄位無效。",
         "notFound": "此金鑰已不存在。",
         "network": "網路錯誤，請重試。",
-        "blocked": "你的 API 存取權限已被封鎖。"
+        "blocked": "你的 API 存取權限已被封鎖。",
+        "invalidScopes": "無法將這些權限授予此金鑰。"
       },
       "blocked": "你的 API 存取權限已被封鎖，無法再建立 API 金鑰。",
       "contactDiscord": "在 Discord 上聯絡我們"
@@ -7363,7 +7364,8 @@
         "required": "此欄位為必填。",
         "tooLong": "內容過長。",
         "invalid": "無效的值。",
-        "noPartnerAccount": "此帳戶沒有合作夥伴 API 存取權。"
+        "noPartnerAccount": "此帳戶沒有合作夥伴 API 存取權。",
+        "regenerateRequired": "管理員曾看過此金鑰。請重新生成後再授予權限。"
       },
       "kindPublic": "公開",
       "publicRateLimit": "共用公開限制",
@@ -10369,6 +10371,14 @@
       },
       "helpTitle": "需要幫助？",
       "helpText": "如遇錯誤回答或錯誤訊息，請在我們的 Discord 上回報，並附上訊息下方顯示的參考編號。"
+    },
+    "copy": {
+      "curl": "複製為 cURL",
+      "json": "複製 JSON",
+      "help": "透過 API 執行相同查詢。請將 YOUR_API_KEY 換成您在設定中建立的金鑰。金鑰需要「Data Explorer 查詢」權限。",
+      "docs": "API 文件",
+      "copied": "查詢已複製",
+      "failed": "無法複製"
     }
   },
   "apiDocs": {
@@ -10391,7 +10401,9 @@
     "apiKeyRequired": "請輸入 API 金鑰後再傳送請求。",
     "required": "此參數為必填。",
     "responseShape": "回應結構",
-    "statusCodes": "狀態碼"
+    "statusCodes": "狀態碼",
+    "body": "請求內容（JSON）",
+    "bodyInvalid": "內容必須是有效的 JSON"
   },
   "rosterAnnouncement": {
     "join": "加入公告",
@@ -10579,5 +10591,23 @@
       "disable": "連續 20 次嘗試失敗後，端點會被關閉。修正後請重新啟用。429 回應不列入計算。",
       "history": "已完成的推送紀錄保留 30 天。"
     }
+  },
+  "apiKeyScopes": {
+    "label": "權限",
+    "query": {
+      "name": "Data Explorer 查詢",
+      "description": "讀取 Data Explorer 檢視表並在限額內執行查詢。"
+    },
+    "ask": {
+      "name": "Data Explorer 提問",
+      "description": "用自然語言提問：消耗您的內含提問次數或模型金鑰。"
+    },
+    "organizations": {
+      "name": "向組織扣費",
+      "description": "使用組織的提問次數或模型金鑰，將提問記在組織名下。"
+    },
+    "edit": "權限（{count}）",
+    "save": "儲存",
+    "cancel": "取消"
   }
 }

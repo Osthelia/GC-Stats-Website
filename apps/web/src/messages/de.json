@@ -555,7 +555,8 @@
         "invalid": "Einige Felder sind ungültig.",
         "notFound": "Dieser Schlüssel existiert nicht mehr.",
         "network": "Netzwerkfehler, bitte versuchen Sie es erneut.",
-        "blocked": "Dein Zugriff auf die API wurde gesperrt."
+        "blocked": "Dein Zugriff auf die API wurde gesperrt.",
+        "invalidScopes": "Diese Berechtigungen können diesem Schlüssel nicht erteilt werden."
       },
       "blocked": "Dein Zugriff auf die API wurde gesperrt, du kannst keine API Schlüssel mehr erstellen.",
       "contactDiscord": "Kontaktiere uns auf Discord"
@@ -7374,7 +7375,8 @@
         "required": "Dieses Feld ist erforderlich.",
         "tooLong": "Zu lang.",
         "invalid": "Ungültiger Wert.",
-        "noPartnerAccount": "Dieses Konto hat keinen Zugang zur Partner API."
+        "noPartnerAccount": "Dieses Konto hat keinen Zugang zur Partner API.",
+        "regenerateRequired": "Ein Admin hat diesen Schlüssel gesehen. Erzeuge ihn neu, bevor du Berechtigungen erteilst."
       },
       "kindPublic": "Öffentlich",
       "publicRateLimit": "Geteiltes öffentliches Limit",
@@ -10380,6 +10382,14 @@
       },
       "helpTitle": "Brauchst du Hilfe?",
       "helpText": "Melde uns eine falsche Antwort oder einen Fehler auf unserem Discord, zusammen mit der Referenz, die unter der Meldung angezeigt wird."
+    },
+    "copy": {
+      "curl": "Als cURL kopieren",
+      "json": "JSON kopieren",
+      "help": "Führt dieselbe Abfrage über die API aus. Ersetze YOUR_API_KEY durch deinen Schlüssel, den du in deinen Einstellungen erstellst. Der Schlüssel benötigt die Berechtigung „Data Explorer Abfragen“.",
+      "docs": "API Dokumentation",
+      "copied": "Abfrage kopiert",
+      "failed": "Kopieren nicht möglich"
     }
   },
   "apiDocs": {
@@ -10402,7 +10412,9 @@
     "apiKeyRequired": "Gib deinen API Schlüssel ein, um eine Anfrage zu senden.",
     "required": "Dieser Parameter ist erforderlich.",
     "responseShape": "Aufbau der Antwort",
-    "statusCodes": "Statuscodes"
+    "statusCodes": "Statuscodes",
+    "body": "Anfragetext (JSON)",
+    "bodyInvalid": "Der Anfragetext muss gültiges JSON sein"
   },
   "rosterAnnouncement": {
     "join": "Ankündigung des Zugangs",
@@ -10590,5 +10602,23 @@
       "disable": "Nach 20 fehlgeschlagenen Versuchen in Folge wird der Endpoint abgeschaltet. Beheben Sie das Problem und aktivieren Sie ihn wieder. Eine 429 Antwort zählt nicht.",
       "history": "Abgeschlossene Zustellungen werden 30 Tage aufbewahrt."
     }
+  },
+  "apiKeyScopes": {
+    "label": "Berechtigungen",
+    "query": {
+      "name": "Data Explorer Abfragen",
+      "description": "Data Explorer Ansichten lesen und Abfragen innerhalb deiner Limits ausführen."
+    },
+    "ask": {
+      "name": "Data Explorer Fragen",
+      "description": "Fragen in natürlicher Sprache stellen: nutzt deine enthaltenen Fragen oder deine Modellschlüssel."
+    },
+    "organizations": {
+      "name": "Organisationen belasten",
+      "description": "Fragen deinen Organisationen berechnen, mit deren Fragen oder Modellschlüsseln."
+    },
+    "edit": "Berechtigungen ({count})",
+    "save": "Speichern",
+    "cancel": "Abbrechen"
   }
 }

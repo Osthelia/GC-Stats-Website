@@ -1,7 +1,7 @@
 ﻿/**
  * GC-Stats - partner-key-dialog
  *
- * Creation and edition of a partner key by its owner: name and own rate limit.
+ * Creation and edition of a partner key by its owner: name, own rate limit and scopes.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -17,6 +17,8 @@ import { useRouter } from "@/i18n/navigation";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { ApiKeyScopeFields } from "@/components/api-keys/scope-fields";
+import type { ApiKeyScope } from "@/lib/api-key-scopes";
 import { createPartnerApiKey, updatePartnerApiKey } from "@/actions/partner-api-keys";
 import type { ApiKeyFieldErrors, ApiKeyInput } from "@/lib/partner-api/validation";
 import type { DashboardApiKeyRow } from "@/lib/dashboard-api-keys";
@@ -39,15 +41,17 @@ export function PartnerKeyDialog({
   const [fieldErrors, setFieldErrors] = useState<ApiKeyFieldErrors>({});
   const [form, setForm] = useState<ApiKeyInput>({ clientName: apiKey?.clientName ?? "", rateLimit: apiKey?.rateLimit?.toString() ?? "" });
 
+  const [scopes, setScopes] = useState<ApiKeyScope[]>(apiKey?.scopes ?? []);
+
   function handleSubmit() {
     setFieldErrors({});
     startTransition(async () => {
       let plainKey: string | null = null;
       if (apiKey) {
-        const result = await updatePartnerApiKey(organizationId, apiKey.id, form);
+        const result = await updatePartnerApiKey(organizationId, apiKey.id, form, scopes);
         if (!result.ok) return showErrors(result);
       } else {
-        const result = await createPartnerApiKey(organizationId, form);
+        const result = await createPartnerApiKey(organizationId, form, scopes);
         if (!result.ok) return showErrors(result);
         plainKey = result.plainKey;
       }
@@ -58,7 +62,7 @@ export function PartnerKeyDialog({
     });
   }
 
-  function showErrors({ error, fieldErrors }: { error?: "notFound" | "noPartnerAccount"; fieldErrors: ApiKeyFieldErrors }) {
+  function showErrors({ error, fieldErrors }: { error?: "notFound" | "noPartnerAccount" | "regenerateRequired"; fieldErrors: ApiKeyFieldErrors }) {
     if (error) toast.error(t(`error.${error}`));
     setFieldErrors(fieldErrors);
   }
@@ -94,6 +98,18 @@ export function PartnerKeyDialog({
           aria-invalid={!!fieldErrors.rateLimit}
         />
       </AdminField>
+      <ApiKeyScopeFields
+        owner={organizationId === null ? "user" : "organization"}
+        value={scopes}
+        onChange={setScopes}
+        disabled={isPending}
+        lockedReason={apiKey?.secretSeenByAdmin ? t("error.regenerateRequired") : undefined}
+      />
+      {err("scopes") && (
+        <p role="alert" className="text-sm text-destructive">
+          {err("scopes")}
+        </p>
+      )}
     </AdminFormDialog>
   );
 }

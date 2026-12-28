@@ -13,6 +13,7 @@
 import { and, asc, count, eq, inArray, isNull, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { apiKeys, apiRequestLog } from "@gc-stats/db";
+import type { ApiKeyScope } from "@/lib/api-key-scopes";
 import { getApiKeysOverview, type ApiKeysOverview } from "@/lib/api-key-stats";
 
 export type { ApiKeysOverview as OrganizationApiKeysOverview } from "@/lib/api-key-stats";
@@ -24,6 +25,8 @@ export type DashboardApiKeyRow = {
   clientName: string;
   keyHashPreview: string;
   rateLimit: number | null;
+  scopes: ApiKeyScope[];
+  secretSeenByAdmin: boolean;
   isActive: boolean;
   kind: "partner" | "public";
   requestCount: number;
@@ -39,6 +42,8 @@ export async function listOrganizationApiKeys(organizationId: number): Promise<D
       clientName: apiKeys.clientName,
       keyHash: apiKeys.keyHash,
       rateLimit: apiKeys.rateLimit,
+      scopes: sql<ApiKeyScope[]>`${apiKeys.scopes}`,
+      secretSeenByAdmin: apiKeys.secretSeenByAdmin,
       isActive: apiKeys.isActive,
       kind: sql<"partner" | "public">`${apiKeys.kind}`,
     })
@@ -81,6 +86,8 @@ export async function getOrganizationApiKey(organizationId: number, apiKeyId: nu
       clientName: apiKeys.clientName,
       keyHash: apiKeys.keyHash,
       rateLimit: apiKeys.rateLimit,
+      scopes: sql<ApiKeyScope[]>`${apiKeys.scopes}`,
+      secretSeenByAdmin: apiKeys.secretSeenByAdmin,
       isActive: apiKeys.isActive,
       kind: sql<"partner" | "public">`${apiKeys.kind}`,
     })

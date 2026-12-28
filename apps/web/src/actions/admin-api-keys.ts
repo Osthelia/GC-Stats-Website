@@ -61,6 +61,7 @@ export async function createApiKey(owner: ApiKeyOwner, input: ApiKeyInput): Prom
       ...validated.value,
       keyHash: hashApiKey(plainKey),
       isActive: true,
+      secretSeenByAdmin: true,
     })
     .returning({ id: apiKeys.id });
   if (!created) throw new Error("Insert returned no row");
@@ -155,9 +156,10 @@ export async function regenerateApiKey(id: number): Promise<RegenerateApiKeyResu
   // Public keys are never regenerated: the owner creates a new one.
   if (!existing || existing.kind !== "partner") return { ok: false, error: "notFound" };
   const plainKey = generatePlainApiKey();
+  // The admin sees the new key: it must not carry the rights the owner granted to theirs.
   await db
     .update(apiKeys)
-    .set({ keyHash: hashApiKey(plainKey) })
+    .set({ keyHash: hashApiKey(plainKey), scopes: [], secretSeenByAdmin: true })
     .where(eq(apiKeys.id, id));
   return { ok: true, plainKey };
 }

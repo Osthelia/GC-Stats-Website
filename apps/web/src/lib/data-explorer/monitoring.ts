@@ -44,12 +44,15 @@ export async function getExplorerMonitoring(range: MonitoringRange) {
       select coalesce(l.user_id, l.client_hash) as key,
         max(l.user_id) as user_id,
         max(u.username) as username,
+        max(o.name) as organization_name,
         (array_agg(l.tier order by l.created_at desc))[1] as tier,
         count(*)::int as requests,
         coalesce(sum(l.query_ms), 0)::bigint as query_ms,
         count(*) filter (where l.outcome in ('rate_limited', 'duration_limited', 'concurrent'))::int as limited
       from data_explorer_request_log l
       left join users u on u.id = l.user_id
+      left join partner_api_accounts a on l.user_id is null and l.client_hash::text = 'partner:' || a.id
+      left join organizations o on o.id = a.organization_id
       where l.created_at >= ${since}
       group by 1
       order by query_ms desc, requests desc
@@ -78,6 +81,7 @@ export async function getExplorerMonitoring(range: MonitoringRange) {
       key: String(r.key),
       userId: (r.user_id as string | null) ?? null,
       username: (r.username as string | null) ?? null,
+      organizationName: (r.organization_name as string | null) ?? null,
       tier: r.tier as ExplorerTier,
       requests: num(r.requests),
       queryMs: num(r.query_ms),

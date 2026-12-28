@@ -14,6 +14,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CopyQuery } from "@/components/data-explorer/copy-query";
 import { useMemberLabel } from "@/components/data-explorer/use-member-label";
 import { PublicSelect } from "@/components/forms/public-select";
 import type { ExplorerColumn, ExplorerResult, ExplorerRow, Granularity } from "@/lib/data-explorer/types";
@@ -137,7 +138,10 @@ export function ExplorerResults({ result, pending }: { result: ExplorerResult | 
   const { rows, columns, truncated } = result;
   if (rows.length === 0) {
     return (
-      <p className="rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] px-6 py-12 text-center text-sm text-neutral-400">{t("results.empty")}</p>
+      <div className="space-y-2">
+        <CopyQuery query={result.query} />
+        <p className="rounded-2xl border border-neutral-800 bg-[var(--gcs-surface)] px-6 py-12 text-center text-sm text-neutral-400">{t("results.empty")}</p>
+      </div>
     );
   }
 
@@ -146,7 +150,10 @@ export function ExplorerResults({ result, pending }: { result: ExplorerResult | 
       {/* The chart keeps no choice from the previous query. */}
       <ResultChart key={columns.map((c) => c.key).join()} rows={rows} columns={columns} format={format} />
       <div className="space-y-2">
-        <p className="text-xs text-neutral-500">{t(truncated ? "results.truncated" : "results.rowCount", { count: rows.length })}</p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-neutral-500">{t(truncated ? "results.truncated" : "results.rowCount", { count: rows.length })}</p>
+          <CopyQuery query={result.query} />
+        </div>
         <div className="max-h-[70vh] overflow-auto rounded-2xl border border-neutral-800">
           <table className="w-full text-[13px]">
             <thead className="sticky top-0 bg-[var(--gcs-surface-2)]">

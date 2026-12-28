@@ -11,6 +11,7 @@
 import { and, asc, count, eq, inArray, isNull, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { apiKeys, apiRequestLog } from "@gc-stats/db";
+import type { ApiKeyScope } from "@/lib/api-key-scopes";
 import { getApiKeysOverview, type ApiKeysOverview } from "@/lib/api-key-stats";
 import type { DashboardApiKeyRow } from "@/lib/dashboard-api-keys";
 /** /dashboard/api-keys — same shape as lib/dashboard-api-keys.ts's org-scoped functions, scoped by api_key.user_id instead of organization_id (see /dashboard/[organizationId]/api-keys for the org version). */
@@ -21,6 +22,8 @@ export async function listPersonalApiKeys(userId: string): Promise<DashboardApiK
       clientName: apiKeys.clientName,
       keyHash: apiKeys.keyHash,
       rateLimit: apiKeys.rateLimit,
+      scopes: sql<ApiKeyScope[]>`${apiKeys.scopes}`,
+      secretSeenByAdmin: apiKeys.secretSeenByAdmin,
       isActive: apiKeys.isActive,
       kind: sql<"partner" | "public">`${apiKeys.kind}`,
     })
@@ -55,6 +58,8 @@ export async function getPersonalApiKey(userId: string, apiKeyId: number): Promi
       clientName: apiKeys.clientName,
       keyHash: apiKeys.keyHash,
       rateLimit: apiKeys.rateLimit,
+      scopes: sql<ApiKeyScope[]>`${apiKeys.scopes}`,
+      secretSeenByAdmin: apiKeys.secretSeenByAdmin,
       isActive: apiKeys.isActive,
       kind: sql<"partner" | "public">`${apiKeys.kind}`,
     })

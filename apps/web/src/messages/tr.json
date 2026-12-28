@@ -555,7 +555,8 @@
         "invalid": "Bazı alanlar geçersiz.",
         "notFound": "Bu anahtar artık mevcut değil.",
         "network": "Ağ hatası, lütfen tekrar deneyin.",
-        "blocked": "API erişiminiz engellendi."
+        "blocked": "API erişiminiz engellendi.",
+        "invalidScopes": "Bu yetkiler bu anahtara verilemez."
       },
       "blocked": "API erişiminiz engellendi, artık API anahtarı oluşturamazsınız.",
       "contactDiscord": "Discord üzerinden bize ulaşın"
@@ -7371,7 +7372,8 @@
         "required": "Bu alan zorunludur.",
         "tooLong": "Çok uzun.",
         "invalid": "Geçersiz değer.",
-        "noPartnerAccount": "Bu hesabın partner API erişimi yok."
+        "noPartnerAccount": "Bu hesabın partner API erişimi yok.",
+        "regenerateRequired": "Bir yönetici bu anahtarı gördü. İzin vermeden önce yeniden oluşturun."
       },
       "kindPublic": "Genel",
       "publicRateLimit": "Paylaşılan genel sınır",
@@ -10377,6 +10379,14 @@
       },
       "helpTitle": "Yardıma mı ihtiyacın var?",
       "helpText": "Yanlış bir yanıtı veya hatayı, mesajın altında gösterilen referansla birlikte Discord sunucumuzda bize bildir."
+    },
+    "copy": {
+      "curl": "cURL olarak kopyala",
+      "json": "JSON kopyala",
+      "help": "Aynı sorguyu API üzerinden çalıştırır. YOUR_API_KEY yerine ayarlarınızda oluşturduğunuz anahtarı yazın. Anahtarın “Data Explorer sorguları” iznine sahip olması gerekir.",
+      "docs": "API belgeleri",
+      "copied": "Sorgu kopyalandı",
+      "failed": "Kopyalanamadı"
     }
   },
   "apiDocs": {
@@ -10399,7 +10409,9 @@
     "apiKeyRequired": "İstek göndermek için API anahtarınızı girin.",
     "required": "Bu parametre zorunlu.",
     "responseShape": "Yanıt yapısı",
-    "statusCodes": "Durum kodları"
+    "statusCodes": "Durum kodları",
+    "body": "İstek gövdesi (JSON)",
+    "bodyInvalid": "Gövde geçerli bir JSON olmalıdır"
   },
   "rosterAnnouncement": {
     "join": "Katılım duyurusu",
@@ -10587,5 +10599,23 @@
       "disable": "Art arda 20 başarısız denemeden sonra endpoint kapatılır. Sorunu giderip yeniden etkinleştirin. 429 yanıtı sayılmaz.",
       "history": "Tamamlanan gönderimler 30 gün saklanır."
     }
+  },
+  "apiKeyScopes": {
+    "label": "Yetkiler",
+    "query": {
+      "name": "Data Explorer sorguları",
+      "description": "Data Explorer görünümlerini okuma ve limitleriniz dahilinde sorgu çalıştırma."
+    },
+    "ask": {
+      "name": "Data Explorer soruları",
+      "description": "Doğal dille soru sorma: dahil sorularınızı veya model anahtarlarınızı kullanır."
+    },
+    "organizations": {
+      "name": "Organizasyonlara yansıtma",
+      "description": "Soruları organizasyonlarınıza, onların soruları veya model anahtarlarıyla yansıtma."
+    },
+    "edit": "Yetkiler ({count})",
+    "save": "Kaydet",
+    "cancel": "İptal"
   }
 }

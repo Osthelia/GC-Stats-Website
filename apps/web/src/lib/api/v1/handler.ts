@@ -11,7 +11,7 @@
 import { NextResponse, after } from "next/server";
 import { db } from "@gc-stats/db/client";
 import { apiRequestLog, GameFeatureUnavailableError } from "@gc-stats/db";
-import { resolveApiKey } from "./auth";
+import { resolveApiKey, type ResolvedApiKey } from "./auth";
 import { checkRateLimit, type RateLimitVerdict } from "./rate-limit";
 import { getPublicApiConfig } from "@/lib/public-api/config";
 import { hiddenGamePathGate } from "@/lib/api/game-gate";
@@ -20,6 +20,9 @@ export class ApiV1Error extends Error {
   constructor(
     public status: number,
     message: string,
+    /** Extra fields of the error body, such as the invalid fields of a query. */
+    public details?: Record<string, unknown>,
+    public headers?: Record<string, string>,
   ) {
     super(message);
   }
@@ -85,7 +88,14 @@ function rateLimitedResponse({ scope, limit, windowSeconds, retryAfter }: Extrac
  * `cost` (default 1) is how much of the per-minute window this call consumes
  * — heavier endpoints (teams/players V2) charge more than 1.
  */
-export async function withApiV1<T>(request: Request, endpointTemplate: string, handler: () => Promise<T | null>, cost = 1): Promise<NextResponse> {
+export async function withApiV1<T>(
+  request: Request,
+  endpointTemplate: string,
+  handler: (key: ResolvedApiKey) => Promise<T | null>,
+  cost = 1,
+  // Off when the answer depends on who asks: the cache is shared by every key.
+  { cache = true }: { cache?: boolean } = {},
+): Promise<NextResponse> {
   // A game that is not public yet answers 404 before anything else, so the key check can't reveal it exists. Every
   // path segment is checked, not a fixed position: the route's [game] param is always one of them, so a moved route
   // or an extra prefix can't skip the gate.
@@ -114,7 +124,7 @@ export async function withApiV1<T>(request: Request, endpointTemplate: string, h
     return rateLimitedResponse(verdict);
   }
   try {
-    const result = await cachedResult(request, handler);
+    const result = cache ? await cachedResult(request, () => handler(key)) : await handler(key);
     if (result === null) {
       logRequest(request, endpointTemplate, key.id, startedAt, 404);
       return NextResponse.json({ error: "Not found" }, { status: 404 });
@@ -128,7 +138,7 @@ export async function withApiV1<T>(request: Request, endpointTemplate: string, h
     }
     if (err instanceof ApiV1Error) {
       logRequest(request, endpointTemplate, key.id, startedAt, err.status);
-      return NextResponse.json({ error: err.message }, { status: err.status });
+      return NextResponse.json({ error: err.message, ...err.details }, { status: err.status, headers: err.headers });
     }
     console.error("API v1 error on %s", endpointTemplate, err);
     logRequest(request, endpointTemplate, key.id, startedAt, 500);

@@ -555,7 +555,8 @@
         "invalid": "Alcuni campi non sono validi.",
         "notFound": "Questa chiave non esiste più.",
         "network": "Errore di rete, riprova.",
-        "blocked": "Il tuo accesso all'API è stato bloccato."
+        "blocked": "Il tuo accesso all'API è stato bloccato.",
+        "invalidScopes": "Questi permessi non possono essere concessi a questa chiave."
       },
       "blocked": "Il tuo accesso all'API è stato bloccato, non puoi più creare chiavi API.",
       "contactDiscord": "Contattaci su Discord"
@@ -7371,7 +7372,8 @@
         "required": "Questo campo è obbligatorio.",
         "tooLong": "Troppo lungo.",
         "invalid": "Valore non valido.",
-        "noPartnerAccount": "Questo account non ha accesso all'API partner."
+        "noPartnerAccount": "Questo account non ha accesso all'API partner.",
+        "regenerateRequired": "Un amministratore ha visto questa chiave. Rigenerala prima di concedere permessi."
       },
       "kindPublic": "Pubblica",
       "publicRateLimit": "Limite pubblico condiviso",
@@ -10377,6 +10379,14 @@
       },
       "helpTitle": "Serve aiuto?",
       "helpText": "Segnalaci una risposta sbagliata o un errore sul nostro Discord, con il riferimento mostrato sotto il messaggio."
+    },
+    "copy": {
+      "curl": "Copia come cURL",
+      "json": "Copia JSON",
+      "help": "Esegue la stessa query tramite l'API. Sostituisci YOUR_API_KEY con la tua chiave, creata nelle impostazioni. La chiave deve avere il permesso “Query di Data Explorer”.",
+      "docs": "Documentazione API",
+      "copied": "Query copiata",
+      "failed": "Impossibile copiare"
     }
   },
   "apiDocs": {
@@ -10399,7 +10409,9 @@
     "apiKeyRequired": "Inserisci la tua chiave API per inviare una richiesta.",
     "required": "Questo parametro è obbligatorio.",
     "responseShape": "Struttura della risposta",
-    "statusCodes": "Codici di stato"
+    "statusCodes": "Codici di stato",
+    "body": "Corpo della richiesta (JSON)",
+    "bodyInvalid": "Il corpo deve essere un JSON valido"
   },
   "rosterAnnouncement": {
     "join": "Annuncio di arrivo",
@@ -10587,5 +10599,23 @@
       "disable": "Dopo 20 tentativi falliti di fila, l'endpoint viene disattivato. Correggilo e poi riattivalo. Una risposta 429 non conta.",
       "history": "Le consegne concluse vengono conservate per 30 giorni."
     }
+  },
+  "apiKeyScopes": {
+    "label": "Permessi",
+    "query": {
+      "name": "Query di Data Explorer",
+      "description": "Leggere le viste di Data Explorer ed eseguire query entro i tuoi limiti."
+    },
+    "ask": {
+      "name": "Domande di Data Explorer",
+      "description": "Fare domande in linguaggio naturale: usa le domande incluse o le tue chiavi del modello."
+    },
+    "organizations": {
+      "name": "Addebitare alle organizzazioni",
+      "description": "Addebitare domande alle tue organizzazioni, usando le loro domande o chiavi del modello."
+    },
+    "edit": "Permessi ({count})",
+    "save": "Salva",
+    "cancel": "Annulla"
   }
 }

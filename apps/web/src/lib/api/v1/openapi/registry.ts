@@ -68,6 +68,7 @@ import {
   ApiSearchResultsSchema,
   searchFilterQuerySchema,
 } from "./schemas";
+import { MAX_DIMENSIONS, MAX_FILTERS, MAX_LIMIT, MAX_MEASURES, MAX_ORDER, MAX_QUESTION_LENGTH } from "../../../data-explorer/types";
 
 export const registry = new OpenAPIRegistry();
 
@@ -818,4 +819,204 @@ registerRoute({
   tags: ["Search"],
   request: { query: searchFilterQuerySchema },
   response: jsonResponseSchema(ApiSearchResultsSchema, "Up to `limit` best matching results per entity type, same ranking as the site's search."),
+});
+
+const explorerErrorSchema = z.object({
+  error: z.string(),
+  code: z.string().optional(),
+  requestId: z.string().optional(),
+  errors: z.array(z.object({ field: z.string(), code: z.string() })).optional(),
+});
+
+const explorerMemberSchema = z.object({ name: z.string(), type: z.enum(["number", "string", "time", "boolean"]), description: z.string().optional() });
+
+const explorerResultSchema = z.object({
+  columns: z.array(z.object({ key: z.string(), member: z.string(), type: z.string(), kind: z.enum(["measure", "dimension"]) })),
+  rows: z.array(z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()]))),
+  truncated: z.boolean(),
+  granularity: z.string().nullable(),
+});
+
+const explorerResponses = {
+  401: UNAUTHORIZED,
+  403: jsonResponseSchema(explorerErrorSchema, "The key lacks the scope (`missingScope`), or its owner has no access to the Data Explorer."),
+  429: jsonResponseSchema(explorerErrorSchema, "Rate limit of the API key, or request, time or concurrency limit of the Data Explorer."),
+  503: jsonResponseSchema(explorerErrorSchema, "The Data Explorer is unavailable or the site is under load."),
+};
+
+registry.registerPath({
+  method: "get",
+  path: "/valorant/v3/data-explorer/schema",
+  summary: "Data Explorer views and their fields",
+  description: "Lists the views that can be queried, with the measures and dimensions of each. Needs the `data-explorer:query` scope.",
+  tags: ["Data Explorer"],
+  security: [{ ApiKeyAuth: [] }],
+  responses: {
+    200: jsonResponseSchema(
+      z.object({
+        views: z.array(
+          z.object({
+            name: z.string(),
+            description: z.string().optional(),
+            measures: z.array(explorerMemberSchema),
+            dimensions: z.array(explorerMemberSchema),
+          }),
+        ),
+      }),
+      "The views and their fields.",
+    ),
+    ...explorerResponses,
+  },
+});
+
+const explorerQueryExample = {
+  view: "player_stats",
+  measures: ["maps_played", "avg_acs", "kd_ratio"],
+  dimensions: ["player_handle"],
+  granularity: "month",
+  filters: [{ member: "played_at", operator: "inDateRange", values: ["2026-01-01", "2026-03-31"] }],
+  order: [{ member: "avg_acs", direction: "desc" }],
+  limit: 20,
+};
+
+registry.registerPath({
+  method: "post",
+  path: "/valorant/v3/data-explorer/query",
+  summary: "Run a Data Explorer query",
+  description:
+    "Ratelimit cost: 10 per call, and the Data Explorer limits of the account apply. " +
+    "Field names come from the schema endpoint, without the view prefix. Filter operators: equals, notEquals, contains, notContains, " +
+    "gt, gte, lt, lte, inDateRange (two YYYY-MM-DD dates), set, notSet. `granularity` (day, week, month, year) applies when a date is a dimension. " +
+    "Views other than rosters and points need an `equals` filter on a player, team or tournament, or a date range of 366 days at most. " +
+    "The Data Explorer pages can copy any query they ran in this format. Needs the `data-explorer:query` scope.",
+  tags: ["Data Explorer"],
+  security: [{ ApiKeyAuth: [] }],
+  request: {
+    body: {
+      required: true,
+      content: {
+        "application/json": {
+          example: explorerQueryExample,
+          schema: z.object({
+            view: z.string(),
+            measures: z.array(z.string()).max(MAX_MEASURES),
+            dimensions: z.array(z.string()).max(MAX_DIMENSIONS),
+            granularity: z.string().optional(),
+            filters: z.array(z.object({ member: z.string(), operator: z.string(), values: z.array(z.string()).optional() })).max(MAX_FILTERS),
+            order: z
+              .array(z.object({ member: z.string(), direction: z.enum(["asc", "desc"]) }))
+              .max(MAX_ORDER)
+              .optional(),
+            limit: z.number().int().min(1).max(MAX_LIMIT),
+          }),
+        },
+      },
+    },
+  },
+  responses: {
+    200: jsonResponseSchema(explorerResultSchema, "The rows, keyed by the `key` of each column."),
+    400: jsonResponseSchema(explorerErrorSchema, "Invalid query, `errors` names each wrong field."),
+    413: jsonResponseSchema(explorerErrorSchema, "The body is over 64 KB."),
+    ...explorerResponses,
+  },
+});
+
+registry.registerPath({
+  method: "post",
+  path: "/valorant/v3/data-explorer/ask",
+  summary: "Ask a Data Explorer question in plain language",
+  description:
+    "Ratelimit cost: 10 per call, the Data Explorer limits apply and each call uses one question. Needs the API key of a user account with the `data-explorer:ask` scope, " +
+    "and `data-explorer:organizations` to charge an organization. " +
+    "`payer` is `personal` (default) or an organization id, `key` is `included` (default) or the provider of one of that payer's model keys, " +
+    "see the status endpoint. The returned `query` can be run again with the query endpoint, without using a question.",
+  tags: ["Data Explorer"],
+  security: [{ ApiKeyAuth: [] }],
+  request: {
+    body: {
+      required: true,
+      content: {
+        "application/json": {
+          example: { question: "Top 10 players by ACS in 2026", payer: "personal", key: "included" },
+          schema: z.object({
+            question: z.string().max(MAX_QUESTION_LENGTH),
+            payer: z.union([z.literal("personal"), z.number().int()]).optional(),
+            key: z.enum(["included", "infomaniak", "anthropic", "openai", "custom"]).optional(),
+          }),
+        },
+      },
+    },
+  },
+  responses: {
+    200: jsonResponseSchema(
+      explorerResultSchema.extend({
+        interpretation: z.object({ view: z.string(), filters: z.array(z.object({ member: z.string(), operator: z.string(), values: z.array(z.string()) })) }),
+        source: z.enum(["platform", "organization", "personal"]),
+        query: z.record(z.string(), z.unknown()),
+      }),
+      "How the question was understood, the query that ran and its rows.",
+    ),
+    400: jsonResponseSchema(explorerErrorSchema, "Invalid request or unusable model key."),
+    413: jsonResponseSchema(explorerErrorSchema, "The body is over 64 KB."),
+    422: jsonResponseSchema(explorerErrorSchema, "The question cannot be answered, or a name in it was not found."),
+    502: jsonResponseSchema(explorerErrorSchema, "The model gave no usable answer."),
+    ...explorerResponses,
+  },
+});
+
+const explorerModelKeySchema = z.object({
+  provider: z.string(),
+  preferred: z.boolean(),
+  status: z.enum(["ok", "rejected", "exhausted"]),
+  linkedAt: z.string(),
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/valorant/v3/data-explorer/status",
+  summary: "Data Explorer status of the account",
+  description:
+    "Access, limits and usage of the account behind the API key, questions left, linked model keys and organizations. Keys themselves are never returned. " +
+    "Needs a Data Explorer scope: questions and model keys are only listed with `data-explorer:ask`, organizations with `data-explorer:organizations`.",
+  tags: ["Data Explorer"],
+  security: [{ ApiKeyAuth: [] }],
+  responses: {
+    200: jsonResponseSchema(
+      z.object({
+        apiKey: z.object({
+          name: z.string(),
+          kind: z.enum(["partner", "public"]),
+          scopes: z.array(z.string()),
+          rateLimitPerMinute: z.number().nullable(),
+          accountRateLimitPerMinute: z.number().nullable(),
+        }),
+        access: z.object({ enabled: z.boolean(), tier: z.string().nullable(), reason: z.string().nullable() }),
+        limits: z.object({ perMinute: z.number(), perHour: z.number(), secondsPerHour: z.number() }).nullable(),
+        usage: z.object({ lastMinute: z.number(), lastHour: z.number(), querySecondsLastHour: z.number() }).nullable(),
+        questions: z
+          .object({
+            included: z.number(),
+            includedUsed: z.number(),
+            includedRemaining: z.number(),
+            ownKeyUsed: z.number(),
+            includedUnavailable: z.boolean(),
+          })
+          .nullable(),
+        modelKeys: z.array(explorerModelKeySchema),
+        organizations: z.array(
+          z.object({
+            id: z.number(),
+            name: z.string(),
+            includedRemaining: z.number(),
+            ownKeyRemaining: z.number().nullable(),
+            modelKeys: z.array(explorerModelKeySchema),
+          }),
+        ),
+      }),
+      "The status of the account.",
+    ),
+    401: UNAUTHORIZED,
+    403: jsonResponseSchema(explorerErrorSchema, "The key has no Data Explorer scope (`missingScope`)."),
+    429: RATE_LIMITED,
+  },
 });

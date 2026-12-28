@@ -555,7 +555,8 @@
         "invalid": "Certains champs sont invalides.",
         "notFound": "Cette clé n'existe plus.",
         "network": "Erreur réseau, réessayez.",
-        "blocked": "Votre accès à l'API a été bloqué."
+        "blocked": "Votre accès à l'API a été bloqué.",
+        "invalidScopes": "Ces scopes ne peuvent pas être accordés à cette clé."
       },
       "blocked": "Votre accès à l'API a été bloqué, vous ne pouvez plus créer de clé API.",
       "contactDiscord": "Nous contacter sur Discord"
@@ -7375,7 +7376,8 @@
         "required": "Ce champ est obligatoire.",
         "tooLong": "Trop long.",
         "invalid": "Valeur invalide.",
-        "noPartnerAccount": "Ce compte n'a pas d'accès à l'API partenaire."
+        "noPartnerAccount": "Ce compte n'a pas d'accès à l'API partenaire.",
+        "regenerateRequired": "Un admin a vu cette clé. Régénérez la avant d'accorder des autorisations."
       },
       "kindPublic": "Publique",
       "publicRateLimit": "Limite publique partagée",
@@ -10381,6 +10383,14 @@
       },
       "helpTitle": "Besoin d'aide ?",
       "helpText": "Signalez nous une mauvaise réponse ou une erreur sur notre Discord, avec la référence affichée sous le message."
+    },
+    "copy": {
+      "curl": "Copier en cURL",
+      "json": "Copier le JSON",
+      "help": "Exécute cette même requête via l'API. Remplacez YOUR_API_KEY par votre clé, créée dans vos paramètres. La clé doit avoir l'autorisation « Requêtes Data Explorer ».",
+      "docs": "Doc API",
+      "copied": "Requête copiée",
+      "failed": "Impossible de copier"
     }
   },
   "apiDocs": {
@@ -10403,7 +10413,9 @@
     "apiKeyRequired": "Saisissez votre clé API pour envoyer une requête.",
     "required": "Ce paramètre est requis.",
     "responseShape": "Forme de la réponse",
-    "statusCodes": "Codes de statut"
+    "statusCodes": "Codes de statut",
+    "body": "Corps de la requête (JSON)",
+    "bodyInvalid": "Le corps doit être un JSON valide"
   },
   "rosterAnnouncement": {
     "join": "Annonce d'arrivée",
@@ -10591,5 +10603,23 @@
       "disable": "Après 20 tentatives échouées d'affilée, l'endpoint est désactivé. Corrigez le puis réactivez le. Une réponse 429 ne compte pas.",
       "history": "Les envois terminés sont conservés 30 jours."
     }
+  },
+  "apiKeyScopes": {
+    "label": "Scopes",
+    "query": {
+      "name": "Requêtes Data Explorer",
+      "description": "Lire les vues du Data Explorer et lancer des requêtes dans vos limites."
+    },
+    "ask": {
+      "name": "Questions Data Explorer",
+      "description": "Poser des questions en langage courant : utilise vos questions incluses ou vos clés de modèle."
+    },
+    "organizations": {
+      "name": "Débiter les organisations",
+      "description": "Imputer des questions à vos organisations, sur leurs questions ou leurs clés de modèle."
+    },
+    "edit": "Scopes ({count})",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
   }
 }

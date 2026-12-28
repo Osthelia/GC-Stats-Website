@@ -555,7 +555,8 @@
         "invalid": "Một số trường không hợp lệ.",
         "notFound": "Khóa này không còn tồn tại.",
         "network": "Lỗi mạng, vui lòng thử lại.",
-        "blocked": "Quyền truy cập API của bạn đã bị chặn."
+        "blocked": "Quyền truy cập API của bạn đã bị chặn.",
+        "invalidScopes": "Không thể cấp các quyền này cho khóa này."
       },
       "blocked": "Quyền truy cập API của bạn đã bị chặn, bạn không thể tạo khóa API nữa.",
       "contactDiscord": "Liên hệ với chúng tôi trên Discord"
@@ -7371,7 +7372,8 @@
         "required": "Trường này là bắt buộc.",
         "tooLong": "Quá dài.",
         "invalid": "Giá trị không hợp lệ.",
-        "noPartnerAccount": "Tài khoản này không có quyền truy cập API đối tác."
+        "noPartnerAccount": "Tài khoản này không có quyền truy cập API đối tác.",
+        "regenerateRequired": "Một quản trị viên đã xem khóa này. Hãy tạo lại trước khi cấp quyền."
       },
       "kindPublic": "Công khai",
       "publicRateLimit": "Giới hạn công khai dùng chung",
@@ -10377,6 +10379,14 @@
       },
       "helpTitle": "Cần trợ giúp?",
       "helpText": "Hãy báo cho chúng tôi câu trả lời sai hoặc lỗi trên Discord, kèm mã tham chiếu hiển thị bên dưới thông báo."
+    },
+    "copy": {
+      "curl": "Sao chép dạng cURL",
+      "json": "Sao chép JSON",
+      "help": "Chạy cùng truy vấn này qua API. Thay YOUR_API_KEY bằng khóa của bạn, được tạo trong phần cài đặt. Khóa cần có quyền “Truy vấn Data Explorer”.",
+      "docs": "Tài liệu API",
+      "copied": "Đã sao chép truy vấn",
+      "failed": "Không thể sao chép"
     }
   },
   "apiDocs": {
@@ -10399,7 +10409,9 @@
     "apiKeyRequired": "Nhập khóa API để gửi yêu cầu.",
     "required": "Tham số này là bắt buộc.",
     "responseShape": "Cấu trúc phản hồi",
-    "statusCodes": "Mã trạng thái"
+    "statusCodes": "Mã trạng thái",
+    "body": "Nội dung yêu cầu (JSON)",
+    "bodyInvalid": "Nội dung phải là JSON hợp lệ"
   },
   "rosterAnnouncement": {
     "join": "Thông báo gia nhập",
@@ -10587,5 +10599,23 @@
       "disable": "Sau 20 lần thử thất bại liên tiếp, endpoint bị tắt. Hãy sửa lỗi rồi bật lại. Phản hồi 429 không được tính.",
       "history": "Các lần gửi đã hoàn tất được lưu trong 30 ngày."
     }
+  },
+  "apiKeyScopes": {
+    "label": "Quyền",
+    "query": {
+      "name": "Truy vấn Data Explorer",
+      "description": "Đọc các chế độ xem Data Explorer và chạy truy vấn trong giới hạn của bạn."
+    },
+    "ask": {
+      "name": "Câu hỏi Data Explorer",
+      "description": "Đặt câu hỏi bằng ngôn ngữ tự nhiên: dùng số câu hỏi đi kèm hoặc khóa mô hình của bạn."
+    },
+    "organizations": {
+      "name": "Tính cho tổ chức",
+      "description": "Tính câu hỏi cho tổ chức của bạn, dùng câu hỏi hoặc khóa mô hình của họ."
+    },
+    "edit": "Quyền ({count})",
+    "save": "Lưu",
+    "cancel": "Hủy"
   }
 }

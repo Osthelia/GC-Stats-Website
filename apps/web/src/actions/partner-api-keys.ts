@@ -17,13 +17,14 @@ import { apiKeys, ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 import { requireApiKeyActor, requireDashboardOrgActorPermission } from "@/lib/dashboard-rbac";
 import { logActivity, type ActivityLogClient } from "@/lib/activity-log";
 import { generatePlainApiKey, hashApiKey } from "@/lib/api-key-crypto";
+import { parseApiKeyScopes } from "@/lib/api-key-scopes";
 import { softDeletePartnerKey } from "@/lib/partner-api/delete-key";
 import { getPartnerAccount, keyOwnerCondition, type ApiKeyOwner } from "@/lib/partner-api/accounts";
 import { validateApiKeyInput, type ApiKeyFieldErrors, type ApiKeyInput } from "@/lib/partner-api/validation";
 import type { RegenerateApiKeyResult } from "@/lib/dashboard-api-keys";
 
 export type CreatePartnerKeyResult = { ok: true; plainKey: string } | { ok: false; fieldErrors: ApiKeyFieldErrors; error?: "noPartnerAccount" };
-export type UpdatePartnerKeyResult = { ok: true } | { ok: false; fieldErrors: ApiKeyFieldErrors; error?: "notFound" };
+export type UpdatePartnerKeyResult = { ok: true } | { ok: false; fieldErrors: ApiKeyFieldErrors; error?: "notFound" | "regenerateRequired" };
 export type DeletePartnerKeyResult = { ok: true } | { ok: false; error: "notFound" };
 
 /** `organizationId` null means the signed in user's personal keys. */
@@ -56,10 +57,12 @@ function log(client: ActivityLogClient, actorUserId: string, owner: ApiKeyOwner,
   );
 }
 
-export async function createPartnerApiKey(organizationId: number | null, input: ApiKeyInput): Promise<CreatePartnerKeyResult> {
+export async function createPartnerApiKey(organizationId: number | null, input: ApiKeyInput, scopes: unknown): Promise<CreatePartnerKeyResult> {
   const { actorUserId, owner } = await requireKeyOwner(organizationId);
   const validated = validateApiKeyInput(input);
   if (!validated.ok) return { ok: false, fieldErrors: validated.fieldErrors };
+  const granted = parseApiKeyScopes(scopes, owner.type);
+  if (!granted) return { ok: false, fieldErrors: { scopes: "invalid" } };
   if (!(await getPartnerAccount(owner))) return { ok: false, fieldErrors: {}, error: "noPartnerAccount" };
 
   const plainKey = generatePlainApiKey();
@@ -70,6 +73,7 @@ export async function createPartnerApiKey(organizationId: number | null, input: 
         userId: owner.type === "user" ? owner.userId : null,
         organizationId: owner.type === "organization" ? owner.organizationId : null,
         ...validated.value,
+        scopes: granted,
         keyHash: hashApiKey(plainKey),
       })
       .returning({ id: apiKeys.id });
@@ -79,15 +83,25 @@ export async function createPartnerApiKey(organizationId: number | null, input: 
   return { ok: true, plainKey };
 }
 
-export async function updatePartnerApiKey(organizationId: number | null, id: number, input: ApiKeyInput): Promise<UpdatePartnerKeyResult> {
+export async function updatePartnerApiKey(organizationId: number | null, id: number, input: ApiKeyInput, scopes: unknown): Promise<UpdatePartnerKeyResult> {
   const { actorUserId, owner } = await requireKeyOwner(organizationId);
   if (!isKeyId(id)) return { ok: false, fieldErrors: {}, error: "notFound" };
   const validated = validateApiKeyInput(input);
   if (!validated.ok) return { ok: false, fieldErrors: validated.fieldErrors };
+  const granted = parseApiKeyScopes(scopes, owner.type);
+  if (!granted) return { ok: false, fieldErrors: { scopes: "invalid" } };
 
   return db.transaction(async (tx): Promise<UpdatePartnerKeyResult> => {
-    const updated = await tx.update(apiKeys).set(validated.value).where(ownedKey(owner, id)).returning({ id: apiKeys.id });
-    if (updated.length === 0) return { ok: false, fieldErrors: {}, error: "notFound" };
+    const updated = await tx
+      .update(apiKeys)
+      .set({ ...validated.value, scopes: granted })
+      // In the write itself, so that an admin regenerating at the same time cannot slip in between.
+      .where(and(ownedKey(owner, id), granted.length > 0 ? eq(apiKeys.secretSeenByAdmin, false) : undefined))
+      .returning({ id: apiKeys.id });
+    if (updated.length === 0) {
+      const [owned] = await tx.select({ id: apiKeys.id }).from(apiKeys).where(ownedKey(owner, id)).limit(1);
+      return { ok: false, fieldErrors: {}, error: owned ? "regenerateRequired" : "notFound" };
+    }
     await log(tx, actorUserId, owner, id, "updated", "edit");
     return { ok: true };
   });
@@ -101,7 +115,7 @@ export async function regeneratePartnerApiKey(organizationId: number | null, id:
   return db.transaction(async (tx): Promise<RegenerateApiKeyResult> => {
     const updated = await tx
       .update(apiKeys)
-      .set({ keyHash: hashApiKey(plainKey) })
+      .set({ keyHash: hashApiKey(plainKey), secretSeenByAdmin: false })
       .where(ownedKey(owner, id))
       .returning({ id: apiKeys.id });
     if (updated.length === 0) return { ok: false, error: "notFound" };

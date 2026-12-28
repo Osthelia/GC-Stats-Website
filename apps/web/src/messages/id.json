@@ -555,7 +555,8 @@
         "invalid": "Beberapa kolom tidak valid.",
         "notFound": "Kunci ini sudah tidak ada.",
         "network": "Kesalahan jaringan, silakan coba lagi.",
-        "blocked": "Akses API kamu telah diblokir."
+        "blocked": "Akses API kamu telah diblokir.",
+        "invalidScopes": "Izin ini tidak dapat diberikan ke kunci ini."
       },
       "blocked": "Akses API kamu telah diblokir, kamu tidak dapat lagi membuat kunci API.",
       "contactDiscord": "Hubungi kami di Discord"
@@ -7378,7 +7379,8 @@
         "required": "Kolom ini wajib diisi.",
         "tooLong": "Terlalu panjang.",
         "invalid": "Nilai tidak valid.",
-        "noPartnerAccount": "Akun ini tidak memiliki akses API mitra."
+        "noPartnerAccount": "Akun ini tidak memiliki akses API mitra.",
+        "regenerateRequired": "Seorang admin telah melihat kunci ini. Buat ulang sebelum memberikan izin."
       },
       "kindPublic": "Publik",
       "publicRateLimit": "Batas publik bersama",
@@ -10384,6 +10386,14 @@
       },
       "helpTitle": "Butuh bantuan?",
       "helpText": "Beri tahu kami jawaban yang salah atau galat di Discord kami, sertakan referensi yang ditampilkan di bawah pesan."
+    },
+    "copy": {
+      "curl": "Salin sebagai cURL",
+      "json": "Salin JSON",
+      "help": "Menjalankan kueri yang sama melalui API. Ganti YOUR_API_KEY dengan kunci Anda yang dibuat di pengaturan. Kunci memerlukan izin “Kueri Data Explorer”.",
+      "docs": "Dokumentasi API",
+      "copied": "Kueri disalin",
+      "failed": "Tidak dapat menyalin"
     }
   },
   "apiDocs": {
@@ -10406,7 +10416,9 @@
     "apiKeyRequired": "Masukkan kunci API untuk mengirim permintaan.",
     "required": "Parameter ini wajib.",
     "responseShape": "Bentuk respons",
-    "statusCodes": "Kode status"
+    "statusCodes": "Kode status",
+    "body": "Isi permintaan (JSON)",
+    "bodyInvalid": "Isi harus berupa JSON yang valid"
   },
   "rosterAnnouncement": {
     "join": "Pengumuman bergabung",
@@ -10594,5 +10606,23 @@
       "disable": "Setelah 20 percobaan gagal berturut turut, endpoint dimatikan. Perbaiki lalu aktifkan lagi. Respons 429 tidak dihitung.",
       "history": "Pengiriman yang sudah selesai disimpan selama 30 hari."
     }
+  },
+  "apiKeyScopes": {
+    "label": "Izin",
+    "query": {
+      "name": "Kueri Data Explorer",
+      "description": "Membaca tampilan Data Explorer dan menjalankan kueri dalam batas Anda."
+    },
+    "ask": {
+      "name": "Pertanyaan Data Explorer",
+      "description": "Bertanya dengan bahasa sehari-hari: memakai jatah pertanyaan atau kunci model Anda."
+    },
+    "organizations": {
+      "name": "Bebankan ke organisasi",
+      "description": "Membebankan pertanyaan ke organisasi Anda, memakai jatah atau kunci model mereka."
+    },
+    "edit": "Izin ({count})",
+    "save": "Simpan",
+    "cancel": "Batal"
   }
 }

@@ -555,7 +555,8 @@
         "invalid": "Some fields are invalid.",
         "notFound": "This key no longer exists.",
         "network": "Network error, please try again.",
-        "blocked": "Your access to the API has been blocked."
+        "blocked": "Your access to the API has been blocked.",
+        "invalidScopes": "These scopes cannot be granted to this key."
       },
       "blocked": "Your access to the API has been blocked, you can no longer create API keys.",
       "contactDiscord": "Contact us on Discord"
@@ -7371,7 +7372,8 @@
         "required": "This field is required.",
         "tooLong": "Too long.",
         "invalid": "Invalid value.",
-        "noPartnerAccount": "This account has no partner API access."
+        "noPartnerAccount": "This account has no partner API access.",
+        "regenerateRequired": "An admin has seen this key. Regenerate it before granting permissions."
       },
       "kindPublic": "Public",
       "publicRateLimit": "Shared public limit",
@@ -10377,6 +10379,14 @@
       },
       "helpTitle": "Need help?",
       "helpText": "Tell us about a wrong answer or an error on our Discord, with the reference shown under the message."
+    },
+    "copy": {
+      "curl": "Copy as cURL",
+      "json": "Copy JSON",
+      "help": "Runs this same query through the API. Replace YOUR_API_KEY with your key, created in your settings. The key needs the “Data Explorer queries” permission.",
+      "docs": "API docs",
+      "copied": "Query copied",
+      "failed": "Could not copy"
     }
   },
   "apiDocs": {
@@ -10399,7 +10409,9 @@
     "apiKeyRequired": "Enter your API key to send a request.",
     "required": "This parameter is required.",
     "responseShape": "Response shape",
-    "statusCodes": "Status codes"
+    "statusCodes": "Status codes",
+    "body": "Request body (JSON)",
+    "bodyInvalid": "The body must be valid JSON"
   },
   "rosterAnnouncement": {
     "join": "Arrival announcement",
@@ -10587,5 +10599,23 @@
       "disable": "After 20 failed attempts in a row, the endpoint is switched off. Fix it, then enable it again. A 429 answer does not count.",
       "history": "Finished deliveries are kept for 30 days."
     }
+  },
+  "apiKeyScopes": {
+    "label": "Scopes",
+    "query": {
+      "name": "Data Explorer queries",
+      "description": "Read the Data Explorer views and run queries within your limits."
+    },
+    "ask": {
+      "name": "Data Explorer questions",
+      "description": "Ask questions in plain language: uses your included questions or your model keys."
+    },
+    "organizations": {
+      "name": "Charge organizations",
+      "description": "Charge questions to your organizations, using their questions or model keys."
+    },
+    "edit": "Scopes ({count})",
+    "save": "Save",
+    "cancel": "Cancel"
   }
 }

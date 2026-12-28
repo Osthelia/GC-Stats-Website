@@ -555,7 +555,8 @@
         "invalid": "May mga field na hindi valid.",
         "notFound": "Wala na ang key na ito.",
         "network": "Error sa network, subukan ulit.",
-        "blocked": "Na-block ang access mo sa API."
+        "blocked": "Na-block ang access mo sa API.",
+        "invalidScopes": "Hindi maibibigay ang mga pahintulot na ito sa key na ito."
       },
       "blocked": "Na-block ang access mo sa API, hindi ka na makakagawa ng mga API key.",
       "contactDiscord": "Makipag-ugnayan sa amin sa Discord"
@@ -7375,7 +7376,8 @@
         "required": "Kailangan ang field na ito.",
         "tooLong": "Masyadong mahaba.",
         "invalid": "Di wastong value.",
-        "noPartnerAccount": "Walang partner API access ang account na ito."
+        "noPartnerAccount": "Walang partner API access ang account na ito.",
+        "regenerateRequired": "Nakita na ng isang admin ang key na ito. Gumawa ng bago bago magbigay ng mga pahintulot."
       },
       "kindPublic": "Public",
       "publicRateLimit": "Pinagsasaluhang public na limitasyon",
@@ -10381,6 +10383,14 @@
       },
       "helpTitle": "Kailangan ng tulong?",
       "helpText": "Sabihin sa amin sa aming Discord ang maling sagot o error, kasama ang reference na nakikita sa ilalim ng mensahe."
+    },
+    "copy": {
+      "curl": "Kopyahin bilang cURL",
+      "json": "Kopyahin ang JSON",
+      "help": "Pinapatakbo ang parehong query sa API. Palitan ang YOUR_API_KEY ng iyong key na ginawa sa iyong settings. Kailangan ng key ang pahintulot na “Mga query sa Data Explorer”.",
+      "docs": "Dokumentasyon ng API",
+      "copied": "Nakopya ang query",
+      "failed": "Hindi makopya"
     }
   },
   "apiDocs": {
@@ -10403,7 +10413,9 @@
     "apiKeyRequired": "Ilagay ang API key para magpadala ng request.",
     "required": "Kinakailangan ang parameter na ito.",
     "responseShape": "Anyo ng tugon",
-    "statusCodes": "Mga status code"
+    "statusCodes": "Mga status code",
+    "body": "Katawan ng request (JSON)",
+    "bodyInvalid": "Dapat valid na JSON ang katawan"
   },
   "rosterAnnouncement": {
     "join": "Anunsyo ng pagsali",
@@ -10591,5 +10603,23 @@
       "disable": "Pagkatapos ng 20 sunod sunod na nabigong pagsubok, papatayin ang endpoint. Ayusin ito, saka i enable muli. Hindi binibilang ang 429 na sagot.",
       "history": "Itinatago ang mga natapos na delivery nang 30 araw."
     }
+  },
+  "apiKeyScopes": {
+    "label": "Mga pahintulot",
+    "query": {
+      "name": "Mga query sa Data Explorer",
+      "description": "Basahin ang mga view ng Data Explorer at magpatakbo ng query sa loob ng iyong limitasyon."
+    },
+    "ask": {
+      "name": "Mga tanong sa Data Explorer",
+      "description": "Magtanong sa karaniwang wika: gumagamit ng kasama mong tanong o ng iyong mga model key."
+    },
+    "organizations": {
+      "name": "Singilin ang mga organisasyon",
+      "description": "Isingil ang mga tanong sa iyong mga organisasyon, gamit ang kanilang tanong o model key."
+    },
+    "edit": "Mga pahintulot ({count})",
+    "save": "I-save",
+    "cancel": "Kanselahin"
   }
 }

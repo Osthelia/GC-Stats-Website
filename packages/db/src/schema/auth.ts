@@ -201,6 +201,10 @@ export const apiKeys = pgTable("api_key", {
   // 'partner': issued by an admin, own rate limit, webhooks. 'public': self service from /settings/api, global rate limit.
   kind: text("kind").notNull().default("partner"),
   usageDescription: text("usage_description"),
+  // Rights beyond the public data routes, granted by the owner (see lib/api-key-scopes.ts in the web app).
+  scopes: text("scopes").array().notNull().default([]),
+  // An admin has seen the secret: the owner regenerates it before granting scopes.
+  secretSeenByAdmin: boolean("secret_seen_by_admin").notNull().default(false),
   // Suspended by an admin, only an admin can lift it (the owner is told to ask on Discord).
   suspendedAt: timestamp("suspended_at", { withTimezone: true }),
   // Deleted partner keys are kept (inactive and hidden) so their traffic stays in the owner's usage figures.

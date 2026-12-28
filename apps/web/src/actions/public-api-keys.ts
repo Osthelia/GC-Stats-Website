@@ -2,8 +2,8 @@
  * GC-Stats - public-api-keys
  *
  * Server actions of /settings/api: an account creates and revokes its own
- * public API keys. A revoked key stays listed, inactive, and cannot be
- * turned back on.
+ * public API keys and chooses their scopes. A revoked key stays listed,
+ * inactive, and cannot be turned back on.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -17,6 +17,7 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { apiKeys, users } from "@gc-stats/db";
 import { getCurrentUserId } from "@/lib/session";
 import { logActivity } from "@/lib/activity-log";
+import { parseApiKeyScopes } from "@/lib/api-key-scopes";
 import { generatePlainApiKey, hashApiKey } from "@/lib/api-key-crypto";
 import { getPublicApiConfig } from "@/lib/public-api/config";
 import { validatePublicApiKeyFields, type PublicApiKeyFieldErrors } from "@/lib/public-api/config-shared";
@@ -24,15 +25,25 @@ import { countUsedPublicApiKeySlots } from "@/lib/public-api-keys";
 
 export type CreatePublicApiKeyResult =
   | { ok: true; plainKey: string }
-  | { ok: false; error: "unauthenticated" | "disabled" | "blocked" | "tooManyKeys" | "invalid"; fieldErrors?: PublicApiKeyFieldErrors; max?: number };
+  | {
+      ok: false;
+      error: "unauthenticated" | "disabled" | "blocked" | "tooManyKeys" | "invalid" | "invalidScopes";
+      fieldErrors?: PublicApiKeyFieldErrors;
+      max?: number;
+    };
 export type RevokePublicApiKeyResult = { ok: true } | { ok: false; error: "unauthenticated" | "notFound" };
 
-export async function createPublicApiKey(input: { clientName: unknown; usageDescription: unknown }): Promise<CreatePublicApiKeyResult> {
+export type UpdatePublicApiKeyScopesResult = { ok: true } | { ok: false; error: "unauthenticated" | "notFound" | "invalidScopes" };
+
+export async function createPublicApiKey(input: { clientName: unknown; usageDescription: unknown; scopes: unknown }): Promise<CreatePublicApiKeyResult> {
   const userId = await getCurrentUserId();
   if (!userId) return { ok: false, error: "unauthenticated" };
 
   const validated = validatePublicApiKeyFields(input);
   if (!validated.ok) return { ok: false, error: "invalid", fieldErrors: validated.fieldErrors };
+
+  const scopes = parseApiKeyScopes(input.scopes, "user");
+  if (!scopes) return { ok: false, error: "invalidScopes" };
 
   const config = await getPublicApiConfig();
   if (!config.enabled) return { ok: false, error: "disabled" };
@@ -48,7 +59,7 @@ export async function createPublicApiKey(input: { clientName: unknown; usageDesc
 
     const [row] = await tx
       .insert(apiKeys)
-      .values({ userId, clientName, usageDescription, keyHash: hashApiKey(plainKey), kind: "public" })
+      .values({ userId, clientName, usageDescription, scopes, keyHash: hashApiKey(plainKey), kind: "public" })
       .returning({ id: apiKeys.id });
     if (!row) throw new Error("public API key insert returned no row");
     await logActivity(
@@ -58,11 +69,40 @@ export async function createPublicApiKey(input: { clientName: unknown; usageDesc
         event: "created",
         description: `Created public API key #${row.id} (${clientName})`,
         actorUserId: userId,
-        properties: { kind: "public" },
+        properties: { kind: "public", scopes },
       },
       tx,
     );
     return { ok: true, plainKey };
+  });
+}
+
+export async function updatePublicApiKeyScopes(id: unknown, input: unknown): Promise<UpdatePublicApiKeyScopesResult> {
+  const userId = await getCurrentUserId();
+  if (!userId) return { ok: false, error: "unauthenticated" };
+  if (typeof id !== "number" || !Number.isInteger(id) || id <= 0) return { ok: false, error: "notFound" };
+  const scopes = parseApiKeyScopes(input, "user");
+  if (!scopes) return { ok: false, error: "invalidScopes" };
+
+  return db.transaction(async (tx): Promise<UpdatePublicApiKeyScopesResult> => {
+    const updated = await tx
+      .update(apiKeys)
+      .set({ scopes })
+      .where(and(eq(apiKeys.id, id), eq(apiKeys.userId, userId), eq(apiKeys.kind, "public"), eq(apiKeys.isActive, true), isNull(apiKeys.suspendedAt)))
+      .returning({ id: apiKeys.id });
+    if (updated.length === 0) return { ok: false, error: "notFound" };
+    await logActivity(
+      {
+        subject: "apiKey",
+        subjectId: id,
+        event: "updated",
+        description: `Changed the scopes of public API key #${id}`,
+        actorUserId: userId,
+        properties: { kind: "public", section: "scopes", scopes },
+      },
+      tx,
+    );
+    return { ok: true };
   });
 }
 

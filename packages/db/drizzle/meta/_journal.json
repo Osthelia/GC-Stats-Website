@@ -911,6 +911,20 @@
       "when": 1798115615435,
       "tag": "0129_api_key_soft_delete",
       "breakpoints": true
+    },
+    {
+      "idx": 130,
+      "version": "7",
+      "when": 1798374360581,
+      "tag": "0130_api_key_scopes",
+      "breakpoints": true
+    },
+    {
+      "idx": 131,
+      "version": "7",
+      "when": 1798476688563,
+      "tag": "0131_api_key_secret_seen",
+      "breakpoints": true
     }
   ]
 }

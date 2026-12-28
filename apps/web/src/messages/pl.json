@@ -555,7 +555,8 @@
         "invalid": "Niektóre pola są nieprawidłowe.",
         "notFound": "Ten klucz już nie istnieje.",
         "network": "Błąd sieci, spróbuj ponownie.",
-        "blocked": "Twój dostęp do API został zablokowany."
+        "blocked": "Twój dostęp do API został zablokowany.",
+        "invalidScopes": "Tych uprawnień nie można przyznać temu kluczowi."
       },
       "blocked": "Twój dostęp do API został zablokowany, nie możesz już tworzyć kluczy API.",
       "contactDiscord": "Skontaktuj się z nami na Discordzie"
@@ -7374,7 +7375,8 @@
         "required": "To pole jest wymagane.",
         "tooLong": "Zbyt długie.",
         "invalid": "Nieprawidłowa wartość.",
-        "noPartnerAccount": "To konto nie ma dostępu do partnerskiego API."
+        "noPartnerAccount": "To konto nie ma dostępu do partnerskiego API.",
+        "regenerateRequired": "Administrator widział ten klucz. Wygeneruj go ponownie przed nadaniem uprawnień."
       },
       "kindPublic": "Publiczny",
       "publicRateLimit": "Wspólny limit publiczny",
@@ -10380,6 +10382,14 @@
       },
       "helpTitle": "Potrzebujesz pomocy?",
       "helpText": "Zgłoś nam błędną odpowiedź lub błąd na naszym Discordzie, podając numer referencyjny widoczny pod komunikatem."
+    },
+    "copy": {
+      "curl": "Kopiuj jako cURL",
+      "json": "Kopiuj JSON",
+      "help": "Wykonuje to samo zapytanie przez API. Zastąp YOUR_API_KEY swoim kluczem utworzonym w ustawieniach. Klucz musi mieć uprawnienie „Zapytania Data Explorer”.",
+      "docs": "Dokumentacja API",
+      "copied": "Skopiowano zapytanie",
+      "failed": "Nie udało się skopiować"
     }
   },
   "apiDocs": {
@@ -10402,7 +10412,9 @@
     "apiKeyRequired": "Wpisz klucz API, aby wysłać żądanie.",
     "required": "Ten parametr jest wymagany.",
     "responseShape": "Struktura odpowiedzi",
-    "statusCodes": "Kody statusu"
+    "statusCodes": "Kody statusu",
+    "body": "Treść żądania (JSON)",
+    "bodyInvalid": "Treść musi być poprawnym JSON"
   },
   "rosterAnnouncement": {
     "join": "Ogłoszenie o dołączeniu",
@@ -10590,5 +10602,23 @@
       "disable": "Po 20 nieudanych próbach z rzędu endpoint zostaje wyłączony. Napraw go, a potem włącz ponownie. Odpowiedź 429 się nie liczy.",
       "history": "Zakończone dostawy są przechowywane przez 30 dni."
     }
+  },
+  "apiKeyScopes": {
+    "label": "Uprawnienia",
+    "query": {
+      "name": "Zapytania Data Explorer",
+      "description": "Odczyt widoków Data Explorer i wykonywanie zapytań w ramach limitów."
+    },
+    "ask": {
+      "name": "Pytania Data Explorer",
+      "description": "Zadawanie pytań w języku naturalnym: zużywa dostępne pytania lub klucze modeli."
+    },
+    "organizations": {
+      "name": "Obciążanie organizacji",
+      "description": "Rozliczanie pytań na konto organizacji, z ich pytań lub kluczy modeli."
+    },
+    "edit": "Uprawnienia ({count})",
+    "save": "Zapisz",
+    "cancel": "Anuluj"
   }
 }

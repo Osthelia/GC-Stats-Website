@@ -22,6 +22,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { postCurl } from "@/lib/api-docs/curl";
 import { stripAccents } from "@/lib/search-typo";
 import { cn } from "@/lib/utils";
 
@@ -123,6 +124,8 @@ function requestPath(operation: ApiOperation, values: Record<string, string>): s
 function Endpoint({ operation, apiKey, open, onToggle }: { operation: ApiOperation; apiKey: string; open: boolean; onToggle: () => void }) {
   const t = useTranslations("apiDocs");
   const [values, setValues] = useState<Record<string, string>>({});
+  const [body, setBody] = useState(operation.body ?? "");
+  const [invalidBody, setInvalidBody] = useState(false);
   const [missing, setMissing] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
@@ -130,19 +133,32 @@ function Endpoint({ operation, apiKey, open, onToggle }: { operation: ApiOperati
   async function send() {
     const empty = operation.parameters.filter((p) => p.required && !(values[p.name] ?? "").trim()).map((p) => p.name);
     setMissing(apiKey.trim() ? empty : [...empty, "x-api-key"]);
-    if (empty.length > 0 || !apiKey.trim()) return;
+    let badBody = false;
+    if (operation.body !== null) {
+      try {
+        JSON.parse(body);
+      } catch {
+        badBody = true;
+      }
+    }
+    setInvalidBody(badBody);
+    if (empty.length > 0 || !apiKey.trim() || badBody) return;
     setLoading(true);
     const startedAt = performance.now();
     try {
-      const response = await fetch(requestPath(operation, values), { headers: { "x-api-key": apiKey.trim() } });
+      const response = await fetch(requestPath(operation, values), {
+        method: operation.method,
+        headers: { "x-api-key": apiKey.trim(), ...(operation.body === null ? {} : { "content-type": "application/json" }) },
+        body: operation.body === null ? undefined : body,
+      });
       const text = await response.text();
-      let body = text;
+      let answer = text;
       try {
-        body = JSON.stringify(JSON.parse(text), null, 2);
+        answer = JSON.stringify(JSON.parse(text), null, 2);
       } catch {
         // Not JSON (a proxy error page): shown as received.
       }
-      setResult({ status: response.status, duration: Math.round(performance.now() - startedAt), body });
+      setResult({ status: response.status, duration: Math.round(performance.now() - startedAt), body: answer });
     } catch {
       setResult(null);
       toast.error(t("networkError"));
@@ -152,7 +168,8 @@ function Endpoint({ operation, apiKey, open, onToggle }: { operation: ApiOperati
   }
 
   async function copyCurl() {
-    const command = `curl -H "x-api-key: YOUR_API_KEY" "${window.location.origin}${requestPath(operation, values)}"`;
+    const url = `${window.location.origin}${requestPath(operation, values)}`;
+    const command = operation.body === null ? `curl -H "x-api-key: YOUR_API_KEY" "${url}"` : postCurl(url, body);
     try {
       await navigator.clipboard.writeText(command);
       toast.success(t("copied"));
@@ -197,6 +214,30 @@ function Endpoint({ operation, apiKey, open, onToggle }: { operation: ApiOperati
                 />
               ))}
             </div>
+          )}
+
+          {operation.body !== null && (
+            <label className="block space-y-1.5">
+              <span className="text-xs font-semibold text-neutral-400">
+                {t("body")} <span className="text-red-400">*</span>
+              </span>
+              <textarea
+                value={body}
+                rows={Math.min(body.split("\n").length, 20)}
+                spellCheck={false}
+                aria-invalid={invalidBody}
+                onChange={(e) => {
+                  setBody(e.target.value);
+                  setInvalidBody(false);
+                }}
+                className={cn(FIELD, "h-auto w-full resize-y py-2 font-mono text-[12px]")}
+              />
+              {invalidBody && (
+                <span role="alert" className="block text-[13px] text-red-400">
+                  {t("bodyInvalid")}
+                </span>
+              )}
+            </label>
           )}
 
           {missing.includes("x-api-key") && (

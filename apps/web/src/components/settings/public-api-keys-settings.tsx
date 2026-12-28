@@ -12,7 +12,9 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { AlertTriangle, Check, Copy, KeyRound, Loader2 } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { createPublicApiKey, revokePublicApiKey } from "@/actions/public-api-keys";
+import { createPublicApiKey, revokePublicApiKey, updatePublicApiKeyScopes } from "@/actions/public-api-keys";
+import { ApiKeyScopeFields } from "@/components/api-keys/scope-fields";
+import type { ApiKeyScope } from "@/lib/api-key-scopes";
 import { useConfirmClick } from "@/lib/use-confirm-click";
 import { FormattedDate } from "@/components/formatted-date";
 import { PUBLIC_API_KEY_FIELD_LIMITS, type PublicApiKeyField, type PublicApiKeyFieldErrors } from "@/lib/public-api/config-shared";
@@ -78,6 +80,64 @@ function NewKeyReveal({ plainKey, onDismiss }: { plainKey: string; onDismiss: ()
   );
 }
 
+/** Scopes of an existing key, folded until asked for. */
+function KeyScopes({ apiKey }: { apiKey: PublicApiKeyRow }) {
+  const t = useTranslations("apiKeyScopes");
+  const tApi = useTranslations("accountSettings.publicApi");
+  const router = useRouter();
+  const [draft, setDraft] = useState<ApiKeyScope[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function handleSave(scopes: ApiKeyScope[]) {
+    setError(null);
+    setPending(true);
+    try {
+      const result = await updatePublicApiKeyScopes(apiKey.id, scopes);
+      if (!result.ok) {
+        setError(tApi(`error.${result.error}`));
+        return;
+      }
+      setDraft(null);
+      router.refresh();
+    } catch {
+      setError(tApi("error.network"));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  const buttonClass = "rounded-[8px] px-3 py-1.5 text-[13px] font-medium transition-colors hover:bg-white/5 active:bg-white/10 disabled:opacity-60";
+
+  if (!draft) {
+    return (
+      <button type="button" onClick={() => setDraft(apiKey.scopes)} className={`${buttonClass} text-neutral-300`}>
+        {t("edit", { count: apiKey.scopes.length })}
+      </button>
+    );
+  }
+
+  return (
+    <div className="flex w-full flex-col gap-2 border-t border-neutral-800 pt-3 text-neutral-300">
+      <ApiKeyScopeFields owner="user" value={draft} onChange={setDraft} disabled={pending} />
+      {error && (
+        <p role="alert" className="text-[12.5px] text-[#e08585]">
+          {error}
+        </p>
+      )}
+      <div className="flex gap-2">
+        <button type="button" onClick={() => handleSave(draft)} disabled={pending} className={`${buttonClass} inline-flex items-center gap-2 text-[#e4ae22]`}>
+          {pending && <Loader2 className="size-3.5 animate-spin" />}
+          {t("save")}
+        </button>
+        <button type="button" onClick={() => setDraft(null)} disabled={pending} className={`${buttonClass} text-neutral-400`}>
+          {t("cancel")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function PublicApiKeysSettings({
   keys,
   blocked,
@@ -99,6 +159,7 @@ export function PublicApiKeysSettings({
 
   const [clientName, setClientName] = useState("");
   const [usageDescription, setUsageDescription] = useState("");
+  const [scopes, setScopes] = useState<ApiKeyScope[]>([]);
   const [fieldErrors, setFieldErrors] = useState<PublicApiKeyFieldErrors>({});
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -116,7 +177,7 @@ export function PublicApiKeysSettings({
     setFieldErrors({});
     setPending(true);
     try {
-      const result = await createPublicApiKey({ clientName, usageDescription });
+      const result = await createPublicApiKey({ clientName, usageDescription, scopes });
       if (!result.ok) {
         if (result.fieldErrors) setFieldErrors(result.fieldErrors);
         setError(result.error === "tooManyKeys" ? t("error.tooManyKeys", { max: result.max ?? maxKeys }) : t(`error.${result.error}`));
@@ -125,6 +186,7 @@ export function PublicApiKeysSettings({
       setPlainKey(result.plainKey);
       setClientName("");
       setUsageDescription("");
+      setScopes([]);
       router.refresh();
     } catch {
       setError(t("error.network"));
@@ -223,6 +285,9 @@ export function PublicApiKeysSettings({
                 </span>
               )}
             </label>
+            <div className="text-neutral-400">
+              <ApiKeyScopeFields owner="user" value={scopes} onChange={setScopes} disabled={pending} />
+            </div>
             <p className="text-[12.5px] leading-[1.6] text-neutral-500">
               {t.rich("create.termsNote", {
                 terms: (chunks) => (
@@ -292,6 +357,7 @@ export function PublicApiKeysSettings({
                     onConfirm={() => handleRevoke(key.id)}
                   />
                 )}
+                {key.isActive && !key.suspended && <KeyScopes apiKey={key} />}
               </div>
             ))}
           </div>

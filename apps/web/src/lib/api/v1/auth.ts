@@ -20,6 +20,7 @@ export type ResolvedApiKey = {
   rateLimit: number | null;
   kind: "partner" | "public";
   userId: string | null;
+  scopes: string[];
   /** Partner access of the key's owner, `null` for public keys and for owners whose access was removed. */
   account: PartnerAccount | null;
 };
@@ -34,6 +35,7 @@ async function lookupApiKey(hash: string): Promise<ApiKeyLookup> {
       isActive: apiKeys.isActive,
       kind: apiKeys.kind,
       userId: apiKeys.userId,
+      scopes: apiKeys.scopes,
       suspendedAt: apiKeys.suspendedAt,
       accountId: partnerApiAccounts.id,
       accountRateLimit: partnerApiAccounts.rateLimit,
@@ -47,7 +49,7 @@ async function lookupApiKey(hash: string): Promise<ApiKeyLookup> {
   if (!row.isActive) return null;
   const kind = row.kind === "public" ? "public" : "partner";
   const account = kind === "partner" && row.accountId !== null ? { id: row.accountId, rateLimit: row.accountRateLimit } : null;
-  return { id: row.id, clientName: row.clientName, rateLimit: row.rateLimit, kind, userId: row.userId, account };
+  return { id: row.id, clientName: row.clientName, rateLimit: row.rateLimit, kind, userId: row.userId, scopes: row.scopes, account };
 }
 /** Validates the `x-api-key` header against `api_key`, `null` when missing, unknown or inactive. */
 export async function resolveApiKey(request: Request): Promise<ApiKeyLookup> {

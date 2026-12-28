@@ -555,7 +555,8 @@
         "invalid": "部分字段无效。",
         "notFound": "此密钥已不存在。",
         "network": "网络错误，请重试。",
-        "blocked": "你的 API 访问权限已被封禁。"
+        "blocked": "你的 API 访问权限已被封禁。",
+        "invalidScopes": "无法向此密钥授予这些权限。"
       },
       "blocked": "你的 API 访问权限已被封禁，无法再创建 API 密钥。",
       "contactDiscord": "在 Discord 上联系我们"
@@ -7356,7 +7357,8 @@
         "required": "此项为必填项。",
         "tooLong": "内容过长。",
         "invalid": "无效的值。",
-        "noPartnerAccount": "此账户没有合作伙伴 API 访问权限。"
+        "noPartnerAccount": "此账户没有合作伙伴 API 访问权限。",
+        "regenerateRequired": "管理员已看过此密钥。请重新生成后再授予权限。"
       },
       "kindPublic": "公开",
       "publicRateLimit": "共享公开限额",
@@ -10362,6 +10364,14 @@
       },
       "helpTitle": "需要帮助？",
       "helpText": "如遇错误回答或报错，请在我们的 Discord 上反馈，并附上消息下方显示的参考编号。"
+    },
+    "copy": {
+      "curl": "复制为 cURL",
+      "json": "复制 JSON",
+      "help": "通过 API 运行同一查询。请将 YOUR_API_KEY 替换为您在设置中创建的密钥。密钥需要“Data Explorer 查询”权限。",
+      "docs": "API 文档",
+      "copied": "查询已复制",
+      "failed": "无法复制"
     }
   },
   "apiDocs": {
@@ -10384,7 +10394,9 @@
     "apiKeyRequired": "请输入 API 密钥后再发送请求。",
     "required": "此参数为必填项。",
     "responseShape": "响应结构",
-    "statusCodes": "状态码"
+    "statusCodes": "状态码",
+    "body": "请求正文（JSON）",
+    "bodyInvalid": "正文必须是有效的 JSON"
   },
   "rosterAnnouncement": {
     "join": "加入公告",
@@ -10572,5 +10584,23 @@
       "disable": "连续 20 次尝试失败后，接口会被关闭。修复后请重新启用。429 响应不计入。",
       "history": "已完成的推送记录保留 30 天。"
     }
+  },
+  "apiKeyScopes": {
+    "label": "权限",
+    "query": {
+      "name": "Data Explorer 查询",
+      "description": "读取 Data Explorer 视图并在限额内运行查询。"
+    },
+    "ask": {
+      "name": "Data Explorer 提问",
+      "description": "用自然语言提问：消耗你的内含提问次数或模型密钥。"
+    },
+    "organizations": {
+      "name": "向组织扣费",
+      "description": "使用组织的提问次数或模型密钥，将提问记到组织名下。"
+    },
+    "edit": "权限（{count}）",
+    "save": "保存",
+    "cancel": "取消"
   }
 }

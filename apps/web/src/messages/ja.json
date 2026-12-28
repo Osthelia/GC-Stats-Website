@@ -555,7 +555,8 @@
         "invalid": "一部の項目が無効です。",
         "notFound": "このキーはもう存在しません。",
         "network": "ネットワークエラーです。もう一度お試しください。",
-        "blocked": "APIへのアクセスがブロックされました。"
+        "blocked": "APIへのアクセスがブロックされました。",
+        "invalidScopes": "このキーにはこれらの権限を付与できません。"
       },
       "blocked": "APIへのアクセスがブロックされたため、APIキーを作成できなくなりました。",
       "contactDiscord": "Discordでお問い合わせ"
@@ -7371,7 +7372,8 @@
         "required": "この項目は必須です。",
         "tooLong": "長すぎます。",
         "invalid": "無効な値です。",
-        "noPartnerAccount": "このアカウントにはパートナー API へのアクセス権がありません。"
+        "noPartnerAccount": "このアカウントにはパートナー API へのアクセス権がありません。",
+        "regenerateRequired": "管理者がこのキーを閲覧しています。権限を付与する前に再生成してください。"
       },
       "kindPublic": "公開",
       "publicRateLimit": "共有の公開制限",
@@ -10377,6 +10379,14 @@
       },
       "helpTitle": "お困りですか？",
       "helpText": "誤った回答やエラーは、メッセージの下に表示される参照番号を添えて、Discordでお知らせください。"
+    },
+    "copy": {
+      "curl": "cURLとしてコピー",
+      "json": "JSONをコピー",
+      "help": "同じクエリをAPIで実行します。YOUR_API_KEY を設定画面で作成したキーに置き換えてください。キーには「Data Explorer のクエリ」の権限が必要です。",
+      "docs": "APIドキュメント",
+      "copied": "クエリをコピーしました",
+      "failed": "コピーできませんでした"
     }
   },
   "apiDocs": {
@@ -10399,7 +10409,9 @@
     "apiKeyRequired": "リクエストを送るにはAPIキーを入力してください。",
     "required": "このパラメータは必須です。",
     "responseShape": "レスポンスの構造",
-    "statusCodes": "ステータスコード"
+    "statusCodes": "ステータスコード",
+    "body": "リクエスト本文（JSON）",
+    "bodyInvalid": "本文は有効なJSONである必要があります"
   },
   "rosterAnnouncement": {
     "join": "加入の発表",
@@ -10587,5 +10599,23 @@
       "disable": "20回連続で試行に失敗すると、エンドポイントは無効になります。修正してから再度有効にしてください。429の応答はカウントされません。",
       "history": "完了した配信は30日間保存されます。"
     }
+  },
+  "apiKeyScopes": {
+    "label": "権限",
+    "query": {
+      "name": "Data Explorer のクエリ",
+      "description": "Data Explorer のビューを読み取り、制限内でクエリを実行します。"
+    },
+    "ask": {
+      "name": "Data Explorer の質問",
+      "description": "自然な言葉で質問します。付属の質問数またはモデルキーを消費します。"
+    },
+    "organizations": {
+      "name": "組織への請求",
+      "description": "組織の質問数またはモデルキーを使い、質問を組織に割り当てます。"
+    },
+    "edit": "権限（{count}）",
+    "save": "保存",
+    "cancel": "キャンセル"
   }
 }
