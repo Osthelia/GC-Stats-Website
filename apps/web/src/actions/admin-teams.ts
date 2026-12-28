@@ -12,14 +12,14 @@
 "use server";
 
 import { summarizeNames } from "@/lib/summarize-names";
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { organizations, teamPrivateContacts, PERMISSIONS, gameTables } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
 import { isValidCountryCode } from "@/lib/countries";
 import { isEmail } from "@/lib/team-requests/contact";
 import { normalizeDiscordValue } from "@/lib/person-social-keys";
-import { isRangeOrderInvalid, openRangeFrom } from "@/lib/daterange";
+import { isRangeOrderInvalid, openRangeFrom, rangeLower, rangeUpper } from "@/lib/daterange";
 import { isRosterRoleOf } from "@/lib/roster-roles";
 import { areLanes } from "@gc-stats/lol-stats-engine";
 import { replaceEntryLanes } from "@/lib/roster-lanes";
@@ -186,32 +186,61 @@ export async function updateTeamProfile(game: GameSlug, teamId: number, input: T
 }
 
 export type NameHistoryFieldErrors = Partial<Record<"name" | "from" | "until", string>>;
-export type NameHistoryResult = { ok: true } | { ok: false; fieldErrors: NameHistoryFieldErrors };
+/** The recorded name that already covers part of the submitted period. */
+export type NameHistoryConflict = { name: string; since: string | null; until: string | null };
+export type NameHistoryResult = { ok: true } | { ok: false; fieldErrors: NameHistoryFieldErrors; conflict?: NameHistoryConflict };
+
+function validateNameHistoryInput(name: string, from: string, until: string): NameHistoryFieldErrors {
+  const fieldErrors: NameHistoryFieldErrors = {};
+
+  if (!name) fieldErrors.name = "required";
+  else if (name.length > 255) fieldErrors.name = "tooLong";
+
+  if (!DATE_RE.test(from)) fieldErrors.from = "invalid";
+  if (until && !DATE_RE.test(until)) fieldErrors.until = "invalid";
+  if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";
+
+  return fieldErrors;
+}
+
+/** A team can only have one name at a time, the database refuses overlapping periods. */
+async function findNameHistoryConflict(game: GameSlug, teamId: number, period: string, excludeEntryId?: number): Promise<NameHistoryConflict | null> {
+  const { teamNameHistory } = gameTables(game);
+  const [row] = await db
+    .select({ name: teamNameHistory.name, period: teamNameHistory.period })
+    .from(teamNameHistory)
+    .where(
+      and(
+        eq(teamNameHistory.teamId, teamId),
+        excludeEntryId ? ne(teamNameHistory.id, excludeEntryId) : undefined,
+        sql`${teamNameHistory.period} && ${period}::daterange`,
+      ),
+    )
+    .limit(1);
+  return row ? { name: row.name, since: rangeLower(row.period), until: rangeUpper(row.period) } : null;
+}
 
 export async function addTeamNameHistoryEntry(game: GameSlug, teamId: number, name: string, from: string, until: string): Promise<NameHistoryResult> {
   const { teams, teamNameHistory } = gameTables(game);
   const actorUserId = await requireAdminActorId(game);
 
-  const fieldErrors: NameHistoryFieldErrors = {};
   const trimmedName = name.trim();
-
-  if (!trimmedName) fieldErrors.name = "required";
-  else if (trimmedName.length > 255) fieldErrors.name = "tooLong";
-
-  if (!DATE_RE.test(from)) fieldErrors.from = "invalid";
-  if (until && !DATE_RE.test(until)) fieldErrors.until = "invalid";
-  if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";
+  const fieldErrors = validateNameHistoryInput(trimmedName, from, until);
 
   const [team] = await db.select({ id: teams.id }).from(teams).where(eq(teams.id, teamId)).limit(1);
   if (!team) return { ok: false, fieldErrors: { name: "notFound" } };
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
+  const period = until ? `[${from},${until})` : openRangeFrom(from);
+  const conflict = await findNameHistoryConflict(game, teamId, period);
+  if (conflict) return { ok: false, fieldErrors: { from: "overlap" }, conflict };
+
   await db.transaction(async (tx) => {
     await tx.insert(teamNameHistory).values({
       teamId,
       name: trimmedName,
-      period: until ? `[${from},${until})` : openRangeFrom(from),
+      period,
       isVisible: true,
     });
     await logActivity(
@@ -226,6 +255,45 @@ export async function addTeamNameHistoryEntry(game: GameSlug, teamId: number, na
       },
       tx,
     );
+  });
+
+  return { ok: true };
+}
+
+export async function updateTeamNameHistoryEntry(game: GameSlug, entryId: number, name: string, from: string, until: string): Promise<NameHistoryResult> {
+  const { teamNameHistory } = gameTables(game);
+  const actorUserId = await requireAdminActorId(game);
+
+  const trimmedName = name.trim();
+  const fieldErrors = validateNameHistoryInput(trimmedName, from, until);
+
+  const [entry] = await db.select().from(teamNameHistory).where(eq(teamNameHistory.id, entryId)).limit(1);
+  if (!entry) return { ok: false, fieldErrors: { name: "notFound" } };
+
+  if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
+
+  const values = { name: trimmedName, period: until ? `[${from},${until})` : openRangeFrom(from) };
+  const conflict = await findNameHistoryConflict(game, entry.teamId, values.period, entryId);
+  if (conflict) return { ok: false, fieldErrors: { from: "overlap" }, conflict };
+
+  await db.transaction(async (tx) => {
+    await tx.update(teamNameHistory).set(values).where(eq(teamNameHistory.id, entryId));
+    const changes = diffChanges(entry, values);
+    if (Object.keys(changes).length > 0) {
+      await logActivity(
+        {
+          game,
+          subject: "team",
+          subjectId: entry.teamId,
+          event: "updated",
+          description: `Updated name "${trimmedName}" in the history of team #${entry.teamId}`,
+          actorUserId,
+          changes,
+          properties: { section: "nameHistory", name: trimmedName },
+        },
+        tx,
+      );
+    }
   });
 
   return { ok: true };
