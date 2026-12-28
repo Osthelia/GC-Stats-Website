@@ -57,10 +57,12 @@ function GameRow({
       <div className="flex shrink-0 items-center gap-2">
         {game.isForfeit && <span className="text-xs font-semibold text-destructive">{t("forfeit")}</span>}
         <Badge variant={game.isCompleted ? "secondary" : "success"}>{game.isCompleted ? t("finished") : t("notFinished")}</Badge>
-        <Button variant="outline" size="sm" asChild>
-          <Link href={draftHref}>{t("draftButton")}</Link>
-        </Button>
-        {game.source === null && (
+        {!game.isForfeit && (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={draftHref}>{t("draftButton")}</Link>
+          </Button>
+        )}
+        {!game.isForfeit && game.source === null && (
           <Button variant="outline" size="sm" asChild>
             <Link href={lineupHref}>{t("lineupButton")}</Link>
           </Button>

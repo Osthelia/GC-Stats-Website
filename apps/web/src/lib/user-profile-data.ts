@@ -55,6 +55,8 @@ export const getUserProfileByUsername = cache(async (username: string): Promise<
 
 export type UserFanTeam = {
   id: number;
+  /** Team ids are per game, so the link must name the game the team belongs to. */
+  game: GameSlug;
   // Full team name — used for the /team/{id}/{slug} URL, never displayed as is.
   name: string;
   // Short name/tag shown as "Supports {displayName}" when the user has no custom fan tag.
@@ -85,6 +87,7 @@ export async function getUserFanTeam(userId: string, game: GameSlug): Promise<Us
 
   return {
     id: team.id,
+    game,
     name: team.name,
     displayName: team.shortName || team.name,
     tag: row.team_tag || null,
@@ -130,6 +133,7 @@ export async function getUserFanTeamsBatch(userIds: string[], game: GameSlug): P
     const themed = logosByTeam.get(row.team_id) ?? { dark: null, light: null };
     map.set(row.id, {
       id: team.id,
+      game,
       name: team.name,
       displayName: team.shortName || team.name,
       tag: row.team_tag || null,

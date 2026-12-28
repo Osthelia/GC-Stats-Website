@@ -11,6 +11,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { useRouter } from "@/i18n/navigation";
 import { ImageOffIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { Button } from "@osthelia/dashboard-ui/components/button";
@@ -37,23 +38,9 @@ import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
 
 const NO_THEME = "none";
 
-/** Set right before a reload when an edit replaced the image bytes at the same URL, read once so that one image doesn't serve a stale cached copy (see s3.ts's 1h cache-control) right after being edited. */
-function readAndClearCacheBust(logoId: string): number | null {
-  try {
-    const key = `gcs_logo_bust_${logoId}`;
-    const value = sessionStorage.getItem(key);
-    if (!value) return null;
-    sessionStorage.removeItem(key);
-    return Number(value);
-  } catch {
-    return null;
-  }
-}
-
-/** Every logo needs a fallback: a neutral tile when `src` is missing or fails to load. */
-function LogoImage({ src, alt, className, logoId }: { src: string | null; alt: string; className?: string; logoId: string }) {
+/** Every logo needs a fallback: a neutral tile when `src` is missing or fails to load. `version` skips the cached copy of an image replaced at the same URL. */
+function LogoImage({ src, alt, className, version }: { src: string | null; alt: string; className?: string; version?: number }) {
   const [failed, setFailed] = useState(false);
-  const [bust] = useState(() => (logoId ? readAndClearCacheBust(logoId) : null));
 
   if (!src || failed) {
     return (
@@ -63,7 +50,7 @@ function LogoImage({ src, alt, className, logoId }: { src: string | null; alt: s
     );
   }
 
-  const finalSrc = bust ? `${src}${src.includes("?") ? "&" : "?"}v=${bust}` : src;
+  const finalSrc = version ? `${src}${src.includes("?") ? "&" : "?"}v=${version}` : src;
 
   return (
     <img
@@ -100,6 +87,7 @@ export function EntityLogoPanel({
   const game = useGame();
   const t = useTranslations(namespace);
   const locale = useLocale();
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<AdminLogoEntry | null>(null);
@@ -108,6 +96,8 @@ export function EntityLogoPanel({
   const [fieldErrors, setFieldErrors] = useState<UploadLogoFieldErrors & UpdateLogoFieldErrors>({});
 
   const [conflict, setConflict] = useState<LogoConflict | null>(null);
+  // Images replaced since the page loaded: same URL, new bytes (see s3.ts's 1h cache-control).
+  const [versions, setVersions] = useState<Record<string, number>>({});
 
   const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }), [locale]);
   const formatDate = (value: string | null) => formatCalendarDate(dateFormat, value, "?");
@@ -147,16 +137,10 @@ export function EntityLogoPanel({
         setFieldErrors(result.fieldErrors);
         return;
       }
-      if (target && form.file) {
-        // Same URL, new bytes: bust the cache for this one image right after reload (see s3.ts's cache-control).
-        try {
-          sessionStorage.setItem(`gcs_logo_bust_${target.id}`, String(Date.now()));
-        } catch {
-          // sessionStorage unavailable (private mode, etc.): worst case the image just looks stale until the cache expires.
-        }
-      }
+      if (target && form.file) setVersions((prev) => ({ ...prev, [target.id]: Date.now() }));
+      close();
+      router.refresh();
       toast.success(target ? t("logoEditSuccess") : t("logoUploadSuccess"));
-      window.location.reload();
     });
   }
 
@@ -170,8 +154,8 @@ export function EntityLogoPanel({
         toast.error(t(`logoDeleteError.${result.error}` as "logoDeleteError.notFound"));
         return;
       }
+      router.refresh();
       toast.success(t("logoDeleteSuccess"));
-      window.location.reload();
     });
   }
 
@@ -193,7 +177,7 @@ export function EntityLogoPanel({
         enableSorting: false,
         cell: ({ row }) => (
           <span className="flex items-center gap-2">
-            <LogoImage src={row.original.thumbnailUrl} alt={displayName} logoId={row.original.id} />
+            <LogoImage key={versions[row.original.id]} src={row.original.thumbnailUrl} alt={displayName} version={versions[row.original.id]} />
             {!row.original.isVisible && <HiddenBadge>{t("logoHistoryHidden")}</HiddenBadge>}
           </span>
         ),
@@ -251,7 +235,7 @@ export function EntityLogoPanel({
     ],
     // formatDate and openEdit only depend on the locale and on state set by the dialogs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [canEdit, displayName, locale, t],
+    [canEdit, displayName, locale, t, versions],
   );
 
   const open = creating || editing !== null;
@@ -285,7 +269,9 @@ export function EntityLogoPanel({
         pending={isPending}
       >
         <AdminField label={editing ? t("logoEditFileLabel") : t("logoUploadFileLabel")} htmlFor="logo-form-file" required={!editing}>
-          {editing && !form.file && <LogoImage key={editing.id} src={editing.thumbnailUrl} alt={displayName} logoId={editing.id} className="size-16" />}
+          {editing && !form.file && (
+            <LogoImage key={editing.id} src={editing.thumbnailUrl} alt={displayName} version={versions[editing.id]} className="size-16" />
+          )}
           <AdminImageUploadField
             id="logo-form-file"
             preset="logo"

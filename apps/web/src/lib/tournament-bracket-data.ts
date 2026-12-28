@@ -189,7 +189,7 @@ export type PublicStage = {
 /** A stage as listed in the stage pills, without its bracket. */
 export type PublicStageSummary = Omit<PublicStage, "containers" | "finalStandings">;
 
-/** Stage to show when none is requested: the one whose dates contain today, else the latest one already started, else the first. */
+/** Stage to show when none is requested: the one whose dates contain today, else the one that ended last among those already started, else the first. */
 export function pickDefaultStage<T extends { startDate: string | null; endDate: string | null }>(stages: T[]): T | undefined {
   const today = new Date().toISOString().slice(0, 10);
   const day = (iso: string | null) => iso?.slice(0, 10) ?? null;
@@ -203,7 +203,9 @@ export function pickDefaultStage<T extends { startDate: string | null; endDate: 
     const start = day(s.startDate) ?? day(s.endDate);
     return start != null && start <= today;
   });
-  return started[started.length - 1] ?? stages[0];
+  // Stage order is not always chronological. On a tie the later stage in the order wins.
+  const lastDay = (s: T) => day(s.endDate) ?? day(s.startDate) ?? "";
+  return started.reduce<T | undefined>((latest, s) => (!latest || lastDay(s) >= lastDay(latest) ? s : latest), undefined) ?? stages[0];
 }
 
 /** Every public stage for the pills, but only the displayed one (`activeStageId`, else the one running today) gets its bracket built. */
