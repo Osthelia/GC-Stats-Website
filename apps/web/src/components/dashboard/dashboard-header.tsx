@@ -15,6 +15,7 @@ import { AdminSettingsMenu } from "@/components/admin/admin-settings-menu";
 import { AdminUserMenu } from "@/components/admin/admin-user-menu";
 import { usePathname } from "@/i18n/navigation";
 import { matchDashboardNavItemLabel, stripDashboardGame } from "@/lib/dashboard-nav-items";
+import { DashboardGuide } from "@/components/dashboard/dashboard-guide";
 import { DashboardGameSwitcher } from "@/components/dashboard/dashboard-game-switcher";
 import { OrgSwitcher, type DashboardOrgSwitcherItem } from "@/components/dashboard/org-switcher";
 
@@ -47,15 +48,20 @@ export function DashboardHeader({
         <span className="text-sm font-medium">{t(matchDashboardNavItemLabel(pathname))}</span>
       </div>
       <div className="ml-auto flex items-center gap-3">
-        <DashboardGameSwitcher games={games} />
-        <OrgSwitcher
-          organizations={organizations}
-          isAuthor={isAuthor}
-          hasApiKey={hasApiKey}
-          hasDiscord={hasDiscord}
-          hasTwitch={hasTwitch}
-          isAuthorAdmin={isAuthorAdmin}
-        />
+        <DashboardGuide offer={organizations.length > 0} />
+        <div data-guide="game-switcher" className="empty:hidden">
+          <DashboardGameSwitcher games={games} />
+        </div>
+        <div data-guide="org-switcher">
+          <OrgSwitcher
+            organizations={organizations}
+            isAuthor={isAuthor}
+            hasApiKey={hasApiKey}
+            hasDiscord={hasDiscord}
+            hasTwitch={hasTwitch}
+            isAuthorAdmin={isAuthorAdmin}
+          />
+        </div>
         <AdminSettingsMenu />
         <AdminUserMenu isAdmin={isAdmin} isDashboard />
       </div>

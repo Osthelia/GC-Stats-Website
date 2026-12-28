@@ -19,29 +19,52 @@ export type SentrySettings = {
 // Kubernetes probes, too frequent to be worth tracing.
 export const PROBE_PATH = /\/api\/(healthz|readyz)(?![\w-])/;
 
+// Browser extensions and in app browsers: their scripts run in the page, their errors are not ours.
+export const FOREIGN_SCRIPTS = [/\/executors\/\d+\.js/, /^(chrome|moz|safari-web)-extension:/];
+export const FOREIGN_ERRORS = [/window\.webkit\.messageHandlers/];
+
 export function parseSampleRate(raw: string | undefined): number | undefined {
   const rate = Number(raw);
   return rate > 0 && rate <= 1 ? rate : undefined;
 }
 
-/** Drizzle puts the values of a failed query in its message, they can be user data. */
-function withoutQueryParams(text: string): string {
-  return text.replace(/(Failed query:[\s\S]*?)\nparams: [\s\S]*$/, "$1");
-}
+const FAILED_QUERY = "Failed query: ";
+// Drizzle appends the bound values to its message: personal data, and different on every occurrence.
+const QUERY_PARAMS = /\nparams:[\s\S]*$/;
 
-export function stripQueryParams<E extends { exception?: { values?: { value?: string }[] } }>(event: E): E {
-  for (const exception of event.exception?.values ?? []) {
-    if (exception.value) exception.value = withoutQueryParams(exception.value);
+type ScrubbableEvent = {
+  exception?: { values?: { value?: string }[] };
+  breadcrumbs?: { message?: string; data?: unknown }[];
+  fingerprint?: string[];
+};
+
+/** Removes the bound values of failed queries and groups them by statement and cause. */
+export function scrubFailedQuery<T extends ScrubbableEvent>(event: T): T {
+  for (const crumb of event.breadcrumbs ?? []) {
+    if (!crumb.message?.includes(FAILED_QUERY)) continue;
+    crumb.message = crumb.message.replace(QUERY_PARAMS, "");
+    // The console arguments repeat the values.
+    delete crumb.data;
   }
+
+  const values = event.exception?.values ?? [];
+  let query: string | undefined;
+  for (const exception of values) {
+    if (!exception.value?.startsWith(FAILED_QUERY)) continue;
+    exception.value = exception.value.replace(QUERY_PARAMS, "");
+    query = exception.value;
+  }
+  // The deepest cause comes first.
+  if (query) event.fingerprint = [query, values[0]?.value ?? ""];
   return event;
 }
 
-/** Console output is attached to events. The raw arguments go too: a logged database error holds the values in its fields. */
+/** Same for console output before it is recorded: traces carry it too, and they skip `beforeSend`. The raw arguments go, a logged database error holds the values in its fields. */
 export function stripConsoleBreadcrumb<B extends { category?: string; message?: string; data?: Record<string, unknown> }>(breadcrumb: B): B {
   if (breadcrumb.category !== "console") return breadcrumb;
   return {
     ...breadcrumb,
-    message: breadcrumb.message && withoutQueryParams(breadcrumb.message),
+    message: breadcrumb.message?.includes(FAILED_QUERY) ? breadcrumb.message.replace(QUERY_PARAMS, "") : breadcrumb.message,
     data: { ...breadcrumb.data, arguments: undefined },
   };
 }
@@ -65,7 +88,9 @@ export function sentryOptions({ dsn, environment, tracesSampleRate }: SentrySett
       genAI: { inputs: false, outputs: false },
     },
     ignoreSpans: [PROBE_PATH],
-    beforeSend: stripQueryParams,
+    denyUrls: FOREIGN_SCRIPTS,
+    ignoreErrors: FOREIGN_ERRORS,
+    beforeSend: <T extends ScrubbableEvent>(event: T) => scrubFailedQuery(event),
     beforeBreadcrumb: stripConsoleBreadcrumb,
   };
 }

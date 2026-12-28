@@ -80,7 +80,8 @@ async function getUsernames(members: OstheliaTeamMember[]): Promise<Map<string, 
 }
 
 export default async function AboutPage() {
-  const [t, locale, projects, team] = await Promise.all([getTranslations("aboutPage"), getLocale(), listAboutProjects(), getOstheliaTeam()]);
+  const locale = await getLocale();
+  const [t, projects, team] = await Promise.all([getTranslations("aboutPage"), listAboutProjects(), getOstheliaTeam(locale)]);
   const usernames = await getUsernames(team ?? []);
 
   const activeProjects = projects.filter((p) => p.isActive);
@@ -138,9 +139,7 @@ export default async function AboutPage() {
 
                       {member.roles.length > 0 && (
                         <span className="pointer-events-none mt-3 inline-flex items-center rounded-sm bg-[#e4ae221a] px-2.5 py-1.5 font-mono text-[9px] font-black tracking-widest text-[#e4ae22] uppercase">
-                          {member.roles
-                            .map((role) => (t.has(`team.roles.${role}` as "team.roles.president") ? t(`team.roles.${role}` as "team.roles.president") : role))
-                            .join(", ")}
+                          {(member.roleLabels ?? member.roles).join(", ")}
                         </span>
                       )}
 

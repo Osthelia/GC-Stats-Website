@@ -38,6 +38,7 @@ const EMPTY_SELECTION: RoleChecklistSelection = { isOwner: false, roleIds: [] };
 export function OrgAccessDialog({
   organizationId,
   grant,
+  initialUser = null,
   open,
   onOpenChange,
   roles,
@@ -45,6 +46,8 @@ export function OrgAccessDialog({
 }: {
   organizationId: number;
   grant: DashboardAccessGrant | null;
+  /** Account already chosen when a new access is opened from elsewhere. */
+  initialUser?: PickedUser | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   roles: OrganizationRoleSummary[];
@@ -52,6 +55,7 @@ export function OrgAccessDialog({
 }) {
   const t = useTranslations("admin.organizations.edit");
   const tAccess = useTranslations("dashboard.access");
+  const tExplainer = useTranslations("dashboard.explainer");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [user, setUser] = useState<PickedUser | null>(null);
@@ -60,10 +64,10 @@ export function OrgAccessDialog({
 
   useEffect(() => {
     if (!open) return;
-    setUser(null);
+    setUser(initialUser);
     setSelection(grant ? { isOwner: grant.isOwner, roleIds: grant.roleIds } : EMPTY_SELECTION);
     setErrors({});
-  }, [open, grant]);
+  }, [open, grant, initialUser]);
 
   const err = (field: keyof (AddAccessFieldErrors & AccessEntryFieldErrors)) => (errors[field] ? t(`error.${errors[field]}` as "error.invalid") : undefined);
   const idPrefix = grant ? `dashboard-access-edit-${grant.accessId}` : "dashboard-access-add";
@@ -113,7 +117,7 @@ export function OrgAccessDialog({
         </AdminField>
       )}
 
-      <AdminField label={tAccess("roleColumn")} htmlFor={`${idPrefix}-roles`} required error={err("role")}>
+      <AdminField label={tExplainer("accessRoleColumn")} htmlFor={`${idPrefix}-roles`} required error={err("role")}>
         <div id={`${idPrefix}-roles`}>
           {roles.length === 0 && !canGrantOwner && !grant?.isOwner ? (
             <p className="text-sm text-muted-foreground">{tAccess("noRolesYet")}</p>

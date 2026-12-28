@@ -182,14 +182,18 @@ export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: 
       laneMaxX.set(lane, Math.max(laneMaxX.get(lane) ?? 0, x));
     }
     const qualifiers = graphContainers.flatMap((c) => c.graph?.qualifiers ?? []);
+    // Matches whose winner plays on further along the same lane. A loser dropping to another lane leaves the right side free.
+    const continuingMatchIds = new Set(
+      layoutEdges.filter((e) => e.fromResult === "winner" && matchLane.get(e.fromMatchId) === matchLane.get(e.toMatchId)).map((e) => e.fromMatchId),
+    );
     const qualifierNodes: Node<BracketQualifierNodeData>[] = qualifiers.map((q, i) => {
       const source = String(q.sourceMatchId);
       const siblings = qualifiers.filter((other) => other.sourceMatchId === q.sourceMatchId);
       const index = siblings.indexOf(q);
       const pos = layout.positions.get(source) ?? { x: 0, y: 0 };
       const offsetY = (index - (siblings.length - 1) / 2) * (BRACKET_QUALIFIER_NODE_HEIGHT + QUALIFIER_GAP);
-      // A match with a following match has no free column to its right, so its qualifier hangs below it instead.
-      const below = nonTerminalMatchIds.has(source);
+      // A match with a following match in its lane has no free column to its right, so its qualifier hangs below it instead.
+      const below = continuingMatchIds.has(source);
       return {
         id: `qualifier-${i}`,
         type: "bracketQualifierNode",

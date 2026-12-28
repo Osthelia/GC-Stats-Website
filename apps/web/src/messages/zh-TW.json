@@ -514,7 +514,7 @@
       "title": "API 金鑰",
       "subtitle": "建立免費的公開 API 金鑰，在您的專案中使用 GC Stats API。",
       "notice": {
-        "rateLimit": "公開金鑰的限制為每個帳號每秒 {rate} 次請求，由你的所有金鑰共用。此限制可能隨時變更，恕不另行通知。",
+        "rateLimit": "公開金鑰的限制為每個帳號每分鐘 {rate} 次請求，由你的所有金鑰共用。此限制可能隨時變更，恕不另行通知。",
         "stable": "取得穩定限制的唯一方式，是向 GC Stats 團隊申請合作夥伴 API 金鑰。",
         "noWebhooks": "公開金鑰無法使用 webhook，webhook 僅供合作夥伴金鑰使用。",
         "requestPartner": "申請合作夥伴 API 金鑰"
@@ -555,7 +555,8 @@
         "invalid": "部分欄位無效。",
         "notFound": "此金鑰已不存在。",
         "network": "網路錯誤，請重試。",
-        "blocked": "你的 API 存取權限已被封鎖。"
+        "blocked": "你的 API 存取權限已被封鎖。",
+        "invalidScopes": "無法將這些權限授予此金鑰。"
       },
       "blocked": "你的 API 存取權限已被封鎖，無法再建立 API 金鑰。",
       "contactDiscord": "在 Discord 上聯絡我們"
@@ -770,20 +771,6 @@
         "communication": "公關傳播",
         "design": "平面設計",
         "esport": "電競"
-      },
-      "roles": {
-        "president": "會長",
-        "coPresident": "共同會長",
-        "leadTech": "技術負責人",
-        "leadCommunication": "傳播負責人",
-        "leadGraphicDesign": "設計負責人",
-        "leadValorant": "Valorant 電競負責人",
-        "leadLol": "英雄聯盟電競負責人",
-        "developer": "開發者",
-        "communityManager": "社群經理",
-        "graphicDesign": "平面設計師",
-        "valorantEditor": "Valorant 編輯",
-        "lolEditor": "英雄聯盟編輯"
       }
     },
     "projects": {
@@ -1077,7 +1064,7 @@
       "title": "公開 API 金鑰",
       "body": "任何 GC Stats 帳戶都能在幾秒內建立免費的公開金鑰，無需等待我們。",
       "step1": "在帳戶設定中建立，並說明將使用資料的產品或公司及其用途。",
-      "step2": "公開金鑰限制為每秒少量請求，且此限制可能隨時變更。",
+      "step2": "公開金鑰限制為每分鐘少量請求，且此限制可能隨時變更。",
       "step3": "公開金鑰無法使用 webhook。如需穩定的限制與 webhook，請在下方申請合作夥伴金鑰。",
       "button": "建立公開金鑰"
     },
@@ -2570,7 +2557,8 @@
           "userNotFound": "未找到該帳戶。",
           "alreadyHasAccess": "該帳戶已擁有此機構的訪問許可權。",
           "openConflict": "此角色已有一筆進行中的紀錄。",
-          "overlap": "此主題的另一個標誌已涵蓋這段期間（開始：{since}，結束：{until}）。"
+          "overlap": "此主題的另一個標誌已涵蓋這段期間（開始：{since}，結束：{until}）。",
+          "unclaimedUnavailable": "目前無法建立沒有擁有者的組織，請選擇一位擁有者。"
         },
         "fieldGames": "遊戲",
         "viewPublic": "檢視公開頁面",
@@ -3222,16 +3210,16 @@
     },
     "apiKeys": {
       "title": "API 金鑰",
-      "subtitle": "簽發給任何使用者或機構的所有 API 金鑰，任何金鑰（個人或機構）的建立及生命週期管理都只能在此處進行。",
+      "subtitle": "所有使用者與組織的合作夥伴金鑰。擁有合作夥伴權限的帳戶可在控制台管理自己的金鑰。",
       "searchPlaceholder": "客戶端名稱、使用者名稱、ID…",
       "heading": "API 金鑰",
       "columnUser": "所有者",
       "columnClientName": "客戶端",
       "columnKey": "金鑰",
-      "columnRateLimit": "速率限制",
+      "columnRateLimit": "限制（請求/分鐘）",
       "columnRequests": "請求數",
       "columnStatus": "狀態",
-      "noRateLimit": "無",
+      "noRateLimit": "帳戶限制",
       "statusActive": "啟用",
       "statusInactive": "已停用",
       "empty": "暫無 API 金鑰。",
@@ -3261,8 +3249,8 @@
       "ownerOrganizationSearchPlaceholder": "機構名稱…",
       "ownerNoResults": "無結果。",
       "fieldClientName": "客戶端名稱",
-      "fieldRateLimit": "速率限制",
-      "fieldRateLimitHint": "允許的請求數（留空表示不限制）。",
+      "fieldRateLimit": "限制（請求/分鐘）",
+      "fieldRateLimitHint": "留空則僅套用帳戶限制。",
       "cancel": "取消",
       "save": "儲存",
       "saving": "儲存中…",
@@ -3286,13 +3274,16 @@
         "notFound": "未找到該金鑰。",
         "userNotFound": "未找到該使用者。",
         "organizationNotFound": "未找到該機構。",
-        "ownerRequired": "請選擇一個使用者或機構。"
+        "ownerRequired": "請選擇一個使用者或機構。",
+        "noPartnerAccount": "請先在「帳戶」分頁授予此擁有者合作夥伴權限。"
       },
       "tabs": {
         "partner": "合作夥伴金鑰",
         "public": "公開金鑰",
-        "settings": "設定"
-      }
+        "settings": "設定",
+        "accounts": "帳戶"
+      },
+      "publicRateLimit": "共用公開限制"
     },
     "apiKeyStats": {
       "title": "API 金鑰資料",
@@ -4466,7 +4457,13 @@
           "loadError": "無法載入資料。"
         },
         "fieldPlacementTo": "結束名次",
-        "placementToHint": "並列名次的最後一名，例如第5-6名填6。單一名次請留空。"
+        "placementToHint": "並列名次的最後一名，例如第5-6名填6。單一名次請留空。",
+        "fieldColor": "顏色",
+        "color": {
+          "green": "綠色",
+          "blue": "藍色",
+          "orange": "橘色"
+        }
       },
       "finalStandings": {
         "heading": "最終排名",
@@ -5570,11 +5567,12 @@
         "sampleTitle": "示例",
         "conflictSampleTitle": "需手動檢查的衝突",
         "confirmTitle": "重新計算比賽比分？",
-        "confirmDescription": "{count} 場比賽將獲得比分、勝者和「已完成」狀態。",
+        "confirmDescription": "{count} 場比賽將獲得比分、勝者和「已完成」狀態。結束的階段：{phases}。",
         "confirmButton": "應用",
         "cancel": "取消",
-        "applySuccess": "已更新 {count} 場比賽。",
-        "error": "重新計算失敗。"
+        "applySuccess": "已更新 {count} 場比賽，已結束 {phases} 個階段。",
+        "error": "重新計算失敗。",
+        "phases": "待結束的階段：{count}"
       },
       "ghostMatch": {
         "button": "非覆蓋比賽",
@@ -6095,8 +6093,8 @@
         "keys": "公開金鑰",
         "enabled": "啟用公開金鑰",
         "enabledHint": "關閉時，無法建立公開金鑰，現有金鑰會回應 403。",
-        "ratePerSecond": "每秒請求數",
-        "ratePerSecondHint": "以帳號計算，由其所有公開金鑰共用，介於 {min} 與 {max} 之間。高負載端點會計為多次請求。",
+        "ratePerMinute": "每分鐘請求數",
+        "ratePerMinuteHint": "以帳號計算，由其所有公開金鑰共用，介於 {min} 與 {max} 之間。高負載端點會計為多次請求。",
         "maxKeysPerUser": "每個帳戶的有效金鑰數",
         "maxKeysPerUserHint": "介於 {min} 到 {max} 之間。",
         "propagationHint": "變更會在 15 秒內套用到所有伺服器。"
@@ -6202,7 +6200,7 @@
     },
     "publicApiKeys": {
       "title": "公開 API 金鑰",
-      "subtitle": "使用者在設定中建立的金鑰。每個帳號每秒限 {rate} 次請求。",
+      "subtitle": "使用者在設定中建立的金鑰。每個帳號每分鐘限 {rate} 次請求。",
       "searchPlaceholder": "依名稱、說明或使用者搜尋",
       "statusFilter": "狀態",
       "statusAll": "全部",
@@ -6694,9 +6692,171 @@
         "tournamentHasBracket": "此賽事已有在 GC Stats 建立的對戰表。請取消匯入對戰表或選擇其他賽事。",
         "invalidBracket": "網站傳送的對戰表不一致。"
       }
+    },
+    "partnerAccounts": {
+      "title": "合作夥伴帳戶",
+      "subtitle": "合作夥伴 API 存取權，以及每個帳戶所有金鑰共用的總限制。",
+      "grantButton": "授予權限",
+      "editButton": "編輯",
+      "removeButton": "移除權限",
+      "createTitle": "授予合作夥伴權限",
+      "editTitle": "{name} 的限制",
+      "dialogDescription": "帳戶的所有合作夥伴金鑰共用此限制。",
+      "fieldRateLimit": "總限制（請求/分鐘）",
+      "fieldRateLimitHint": "所有金鑰合計的每分鐘請求數。留空表示不限制。",
+      "save": "儲存",
+      "cancel": "取消",
+      "columnOwner": "擁有者",
+      "columnRateLimit": "總限制（請求/分鐘）",
+      "columnKeys": "金鑰",
+      "unlimited": "無限制",
+      "empty": "沒有合作夥伴帳戶。",
+      "searchPlaceholder": "搜尋帳戶",
+      "removeConfirm": "確定要移除 {name} 的合作夥伴權限嗎？重新授予之前，其金鑰會被拒絕，Webhook 也會停止。",
+      "saveSuccess": "已儲存帳戶。",
+      "removeSuccess": "已移除權限。",
+      "error": {
+        "invalid": "無效的值。",
+        "notFound": "找不到帳戶。",
+        "userNotFound": "找不到使用者。",
+        "organizationNotFound": "找不到組織。",
+        "alreadyPartner": "此擁有者已有合作夥伴存取權，請在清單中編輯。"
+      }
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "頁面指南",
+      "offer": "要快速瀏覽一下文章編輯器嗎？",
+      "content": {
+        "title": "正文",
+        "description": "使用工具列設定格式：小標題、文字大小、清單、引用、連結與程式碼。文章建立後即可插入圖片。"
+      },
+      "cover": {
+        "title": "圖片與封面",
+        "description": "在此上傳圖片並選擇封面。"
+      },
+      "relations": {
+        "title": "關聯項",
+        "description": "連結隊伍、選手與賽事：文章也會顯示在它們的頁面上。"
+      },
+      "status": {
+        "title": "狀態與稽核",
+        "description": "草稿提交稽核。稽核者批准或要求修改，之後立即或稍後發布。"
+      },
+      "conversation": {
+        "title": "討論",
+        "description": "撰寫者與稽核者之間的私密交流，保留提交與修改要求的歷史紀錄。"
+      },
+      "create": {
+        "title": "建立草稿",
+        "description": "建立後，您可以新增圖片、連結隊伍或選手，並將文章提交稽核。"
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "您的控制台",
+        "description": "機構在 GC Stats 上管理的一切都在這裡。本次導覽不到一分鐘。"
+      },
+      "organization": {
+        "title": "機構",
+        "description": "在這裡切換您的機構與個人空間。"
+      },
+      "game": {
+        "title": "遊戲",
+        "description": "部分頁面（例如成員與資訊）依遊戲分開。"
+      },
+      "people": {
+        "title": "您的團隊",
+        "description": "成員會公開列名。訪問許可權讓帳號可以登入。新增其中一項並不會取得另一項。"
+      },
+      "content": {
+        "title": "內容",
+        "description": "資訊文章與製作列名。"
+      },
+      "broadcast": {
+        "title": "轉播",
+        "description": "您的直播頻道以及比賽的錄影回放。"
+      },
+      "help": {
+        "title": "需要協助嗎？",
+        "description": "此按鈕會重新播放導覽。部分頁面另有「運作方式」按鈕，以您自己的資料說明。"
+      }
+    },
+    "rolesExplainer": {
+      "intro": "許可權絕不直接授予帳號。帳號持有角色，角色包含許可權。",
+      "exampleWith": "範例對象",
+      "accountStep": "1. 帳號",
+      "accountHint": "擁有控制台訪問許可權的人。",
+      "holds": "持有",
+      "rolesStep": "2. 訪問角色",
+      "rolesHint": "一個帳號可以持有多個角色。",
+      "noRole": "無角色",
+      "gives": "因而取得",
+      "permissionsStep": "3. 此帳號可以做什麼",
+      "permissionCount": "{count, plural, =0 {沒有任何許可權} other {# 項許可權}}",
+      "ceiling": "絕不會超出 GC Stats 為您的機構開放的範圍。",
+      "ceilingLinked": "角色永遠不會超出 GC Stats 開放的範圍。與戰隊連結的組織一律擁有直播、成員和人物權限，且永遠沒有新聞權限。",
+      "verdict": {
+        "owner": "{name} 是擁有者：無論角色為何，都擁有為機構開放的全部許可權。",
+        "union": "{name} 持有多個角色：許可權會累加。",
+        "single": "{name} 只能執行此角色允許的操作。",
+        "none": "{name} 可以開啟控制台，但沒有任何角色，因此沒有許可權。",
+        "noneLinked": "{name} 沒有任何角色，但仍擁有所有與戰隊連結的組織都有的權限。"
+      }
+    },
+    "streamsExplainer": {
+      "intro": "僅新增頻道還不夠：只有連結到某場比賽後，它才會顯示在該比賽頁面上。",
+      "exampleWith": "範例對象",
+      "channelStep": "1. 頻道",
+      "channelHint": "名稱、平台、網址與語言。",
+      "noChannel": "尚無頻道",
+      "link": "連結比賽",
+      "matchStep": "2. 比賽頁面",
+      "matchHint": "頻道會顯示在每場已連結比賽的頁面上。",
+      "linkCount": "{count, plural, =0 {沒有連結的比賽} other {# 場已連結比賽}}",
+      "verdict": {
+        "noChannel": "請先新增頻道，再連結到您的比賽。",
+        "linked": "{name} 會顯示在其連結的比賽上。",
+        "unlinked": "{name} 目前沒有顯示在任何地方：請將它連結到一場比賽。"
+      },
+      "vodTitle": "賽後",
+      "vod": "重播在「錄影回放」頁面新增，可對應整場比賽或單張地圖。"
+    },
+    "explainer": {
+      "titleColumn": "職稱",
+      "accessRoleColumn": "訪問角色",
+      "intro": "成員會在公開頁面上列名。訪問許可權讓某個帳號可以登入控制台。擁有其中一項並不會取得另一項。",
+      "exampleWith": "範例對象",
+      "empty": "新增成員或授予訪問許可權，即可用您自己的人員查看運作方式。",
+      "memberStep": "1. 成員（公開列名）",
+      "memberTitle": "{name}，職稱：{title}",
+      "notMember": "{name} 不是成員",
+      "visible": "顯示在機構的公開頁面上。",
+      "hidden": "不顯示在機構的公開頁面上。",
+      "linked": "已連結帳號：{account}",
+      "notLinked": "未連結帳號",
+      "linkAccount": "連結帳號",
+      "openMembers": "開啟成員",
+      "accessStep": "2. 訪問許可權（控制台登入）",
+      "accessTitle": "訪問角色：{role}",
+      "noAccess": "無訪問許可權",
+      "canLogIn": "可以開啟機構的控制台。",
+      "cannotLogIn": "無法開啟機構的控制台。",
+      "grantAccess": "授予訪問許可權",
+      "verdict": {
+        "noAccount": "{name} 已在公開頁面列名，但無法登入：尚未連結帳號。",
+        "noAccess": "{name} 的帳號已連結，但尚無訪問許可權。僅連結帳號是不夠的。",
+        "both": "{name} 顯示在公開頁面上，並且可以登入。職稱與訪問角色彼此獨立。",
+        "accessOnly": "{name} 可以登入，但不會顯示在公開頁面上：此人不是成員。"
+      },
+      "ruleTitle": "捷徑：自動規則",
+      "ruleText": "職稱可以授予訪問角色。當新增擔任此職稱的成員或為其連結帳號時生效。它絕不會取代已擁有的角色。",
+      "noRule": "目前沒有啟用任何規則（預設）。",
+      "rule": "職稱 {title} 授予訪問角色 {role}。",
+      "manageRules": "管理規則",
+      "ownersOnly": "只有擁有者可以變更這些規則。"
+    },
     "nav": {
       "brand": "控制台",
       "overview": "概覽",
@@ -7183,10 +7343,10 @@
       "readOnlyHint": "您沒有許可權管理此機構的 API 金鑰。",
       "columnClientName": "客戶端",
       "columnKey": "金鑰",
-      "columnRateLimit": "速率限制",
+      "columnRateLimit": "限制（請求/分鐘）",
       "columnRequests": "請求數",
       "columnStatus": "狀態",
-      "noRateLimit": "無",
+      "noRateLimit": "帳戶限制",
       "statusActive": "啟用",
       "statusInactive": "已停用",
       "empty": "暫無 API 金鑰。",
@@ -7195,7 +7355,7 @@
       "overviewRequests": "本月請求數",
       "overviewAvgResponse": "平均響應時間",
       "overviewErrorRate": "錯誤率",
-      "createHint": "API 金鑰由 GC Stats 管理員簽發。請聯絡管理員為此機建構立新金鑰，您可以在此重新生成現有金鑰的密文並檢視其使用資料。",
+      "createHint": "可依需求建立任意數量的金鑰，每個金鑰可單獨設限。所有金鑰的總和永遠不能超過帳戶限制。合作夥伴存取權及其限制由 GC Stats 管理員授予。",
       "statsButton": "資料",
       "cancel": "取消",
       "regenerateButton": "重新生成",
@@ -7208,15 +7368,37 @@
       "done": "完成",
       "msValue": "{value} 毫秒",
       "error": {
-        "notFound": "未找到該金鑰。"
+        "notFound": "未找到該金鑰。",
+        "required": "此欄位為必填。",
+        "tooLong": "內容過長。",
+        "invalid": "無效的值。",
+        "noPartnerAccount": "此帳戶沒有合作夥伴 API 存取權。",
+        "regenerateRequired": "管理員曾看過此金鑰。請重新生成後再授予權限。"
       },
       "kindPublic": "公開",
-      "publicRateLimit": "共用公開限制"
+      "publicRateLimit": "共用公開限制",
+      "createButton": "建立金鑰",
+      "editButton": "編輯",
+      "deleteButton": "刪除",
+      "createTitle": "建立 API 金鑰",
+      "createDescription": "完整金鑰僅在建立後顯示一次。",
+      "editTitle": "編輯 API 金鑰",
+      "editDescription": "不需重新產生金鑰即可修改名稱與限制。",
+      "fieldClientName": "用戶端名稱",
+      "fieldRateLimit": "限制（請求/分鐘）",
+      "fieldRateLimitHint": "留空則僅套用帳戶限制。你的所有金鑰總和永遠不能超過帳戶限制。",
+      "save": "儲存",
+      "createSuccess": "已建立 API 金鑰。",
+      "updateSuccess": "已更新 API 金鑰。",
+      "deleteSuccess": "已刪除金鑰。",
+      "deleteConfirm": "確定要永久刪除金鑰「{name}」及其 Webhook 嗎？使用它的應用程式將立即停止運作。",
+      "accountLimit": "帳戶限制（請求/分鐘）",
+      "unlimited": "無限制"
     },
     "myApiKeys": {
       "title": "我的 API 金鑰",
       "subtitle": "簽發給您帳戶的個人 API 金鑰。",
-      "createHint": "API 金鑰由 GC Stats 管理員簽發。請聯絡管理員為您的帳戶建立新金鑰，您可以在此重新生成現有金鑰的密文並檢視其使用資料。"
+      "createHint": "可依需求建立任意數量的金鑰，每個金鑰可單獨設限。所有金鑰的總和永遠不能超過你的帳戶限制。合作夥伴存取權及其限制由 GC Stats 管理員授予。"
     },
     "apiKeyStats": {
       "title": "API 金鑰資料",
@@ -7642,7 +7824,7 @@
       "removeTeam": "移除 {name}",
       "error": {
         "notFound": "此端點或金鑰已不存在。",
-        "tooManyEndpoints": "每把 API 金鑰最多 {max} 個端點。",
+        "tooManyEndpoints": "每個帳戶的所有 API 金鑰合計最多 {max} 個 Webhook 端點。",
         "keyInactive": "此 API 金鑰未啟用，無法新增 webhook。",
         "invalid": "部分欄位無效。",
         "network": "網路錯誤，請重試。",
@@ -7677,7 +7859,8 @@
         },
         "kind": {
           "invalid": "請選擇有效的類型。"
-        }
+        },
+        "noPartnerAccess": "合作夥伴存取權已移除：不會傳送 Webhook，也無法新增或啟用。"
       },
       "kind": {
         "label": "類型",
@@ -10196,6 +10379,14 @@
       },
       "helpTitle": "需要幫助？",
       "helpText": "如遇錯誤回答或錯誤訊息，請在我們的 Discord 上回報，並附上訊息下方顯示的參考編號。"
+    },
+    "copy": {
+      "curl": "複製為 cURL",
+      "json": "複製 JSON",
+      "help": "透過 API 執行相同查詢。請將 YOUR_API_KEY 換成您在設定中建立的金鑰。金鑰需要「Data Explorer 查詢」權限。",
+      "docs": "API 文件",
+      "copied": "查詢已複製",
+      "failed": "無法複製"
     }
   },
   "apiDocs": {
@@ -10218,7 +10409,9 @@
     "apiKeyRequired": "請輸入 API 金鑰後再傳送請求。",
     "required": "此參數為必填。",
     "responseShape": "回應結構",
-    "statusCodes": "狀態碼"
+    "statusCodes": "狀態碼",
+    "body": "請求內容（JSON）",
+    "bodyInvalid": "內容必須是有效的 JSON"
   },
   "rosterAnnouncement": {
     "join": "加入公告",
@@ -10273,5 +10466,156 @@
         "empty": "{team} 尚無結果。"
       }
     }
+  },
+  "apiGuide": {
+    "title": "API 指南",
+    "subtitle": "金鑰、速率限制、錯誤與 webhook。路由與回應結構請參閱 API 參考文件。",
+    "back": "開發者文件",
+    "reference": "API 參考文件",
+    "card": {
+      "title": "API 指南",
+      "body": "如何進行身分驗證、有哪些速率限制與錯誤，以及如何接收並驗證 webhook。",
+      "badge": "閱讀指南"
+    },
+    "basics": {
+      "title": "基礎知識",
+      "intro": "API 為唯讀介面，回傳 JSON。每個路由都屬於某個遊戲與某個版本：",
+      "versions": "路由的新版本會新增資料，而不會變更舊版本。",
+      "legacy": "不含遊戲名稱的舊 URL（/api/v1、/api/v2、/api/v3）仍可使用，並指向 Valorant。",
+      "cache": "回應最長可能快取 60 秒，無需更頻繁地呼叫同一個 URL。"
+    },
+    "auth": {
+      "title": "身分驗證",
+      "intro": "每個請求都必須在 x-api-key 標頭中帶上您的金鑰。",
+      "kinds": "金鑰分為合作夥伴金鑰與公開金鑰兩種。兩者使用相同的標頭，可存取相同的路由。",
+      "unauthorized": "金鑰缺少、未知或未啟用時回傳 401。",
+      "forbidden": "金鑰已停用、公開金鑰功能已關閉或合作夥伴存取權限已移除時回傳 403。"
+    },
+    "limits": {
+      "title": "速率限制",
+      "intro": "限制以每分鐘計算。限制針對帳戶，而非單一請求來源。",
+      "partner": "合作夥伴金鑰共用其帳戶或組織的配額。單一金鑰也可以設定更低的獨立限制。部分帳戶沒有限制。",
+      "public": "您的所有公開金鑰共用每分鐘 {rate} 次請求。建立更多金鑰不會提高此額度，且此數值可能隨時變更。",
+      "cost": "查詢隊伍、選手或組織以 {cost} 次請求計算（依 id 或名稱查詢的隊伍、選手與組織路由，Valorant V2 與 League of Legends）。",
+      "retry": "超過限制時，API 回傳 429。Retry-After 表示需要等待的秒數，scope 指出觸發了哪項限制（帳戶或金鑰）。"
+    },
+    "errors": {
+      "title": "錯誤",
+      "intro": "每個錯誤都使用對應的 HTTP 狀態碼，並回傳包含錯誤訊息的 JSON 本文。",
+      "code": "狀態碼",
+      "meaning": "意義",
+      "status400": "參數無效（例如非數字的 id、不符合 YYYY-MM-DD 格式的日期或未知的值）。",
+      "status401": "缺少 x-api-key 標頭，或金鑰未知或未啟用。",
+      "status403": "金鑰已停用、公開金鑰功能已關閉或合作夥伴存取權限已移除。",
+      "status404": "找不到資源，或此遊戲沒有該資料。",
+      "status429": "超出速率限制。",
+      "status500": "內部錯誤。"
+    },
+    "partnerKeys": {
+      "title": "合作夥伴金鑰",
+      "intro": "合作夥伴存取權限由 GC Stats 團隊授予帳戶或組織，提供專屬的速率限制與 webhook。",
+      "manage": "取得權限後，您可以在 Dashboard 中自行建立、重新命名、重新產生與刪除金鑰。",
+      "permission": "若為組織，您需要擁有管理 API 金鑰的權限。",
+      "secret": "金鑰僅在建立或重新產生時顯示一次。請立即複製。重新產生後舊金鑰會立即失效。",
+      "stats": "每把金鑰都有統計頁面：請求量、延遲、錯誤與呼叫的路由。",
+      "remove": "刪除金鑰時也會一併刪除其 webhook。",
+      "link": "開啟我的 API 金鑰"
+    },
+    "publicKeys": {
+      "title": "公開金鑰",
+      "intro": "任何 GC Stats 帳戶都可以在設定中建立免費的公開金鑰，無需等待團隊。",
+      "fields": "您需填寫將使用資料的產品或公司（{nameMin} 至 {nameMax} 個字元）以及用途說明（{usageMin} 至 {usageMax} 個字元）。",
+      "max": "每個帳戶最多 {max} 把有效金鑰。遭停用的金鑰仍會占用名額。",
+      "secret": "公開金鑰僅顯示一次，且無法重新產生。請撤銷後建立新的金鑰。",
+      "noWebhooks": "公開金鑰沒有 webhook。",
+      "status": "狀態",
+      "effect": "意義",
+      "active": "生效中",
+      "activeEffect": "金鑰可正常使用。您可以隨時撤銷。",
+      "revoked": "已撤銷",
+      "revokedEffect": "金鑰不再可用，名額已釋出。",
+      "suspended": "已停用",
+      "suspendedEffect": "由團隊停用：回傳 403，且您無法撤銷。請在 Discord 上聯絡我們以恢復。",
+      "blocked": "若團隊封鎖了您帳戶的 API 存取權限，您的所有公開金鑰都會被撤銷，且無法建立新金鑰。",
+      "link": "建立公開金鑰"
+    },
+    "webhooks": {
+      "title": "Webhook",
+      "intro": "無需持續輪詢 API，合作夥伴金鑰可以註冊 HTTPS 端點：當資料變更時，GC Stats 會向其傳送 POST 請求。",
+      "manageTitle": "管理端點",
+      "managePersonal": "個人金鑰：在 Dashboard 中開啟 API 金鑰，然後開啟 Webhook。",
+      "manageOrganization": "組織金鑰：在組織的側邊欄中開啟 Webhook。您需要擁有管理 API 金鑰的權限。",
+      "endpointLimit": "一個帳戶或組織最多可擁有 {max} 個端點（所有金鑰合計）。",
+      "actions": "您可以對每個端點進行編輯、啟用或停用、傳送測試、檢視或更新簽章密鑰以及刪除。最近的推送可以重新傳送。",
+      "keyRemoved": "刪除或停用金鑰會刪除其端點。",
+      "urlTitle": "端點 URL",
+      "urlHttps": "URL 必須使用 HTTPS。",
+      "urlPublic": "必須指向公開位址。本機與私有位址會被拒絕，且每次推送時都會重新檢查。",
+      "urlFormat": "不得包含使用者名稱或密碼，最多 {max} 個字元。",
+      "urlRedirect": "不會跟隨重新導向。",
+      "kindTitle": "端點類型",
+      "kindStandard": "Standard：包含您所選事件的簽章 JSON POST。",
+      "kindDiscord": "Discord：使用 Discord webhook URL，僅接收 roster.updated，並在您的頻道中發布推文連結，不含簽章。",
+      "eventsTitle": "事件",
+      "event": "事件",
+      "sentWhen": "傳送時機",
+      "events": {
+        "match_created": "建立比賽時。",
+        "match_updated": "比賽變更時，包括某張地圖的比分或狀態。",
+        "tournament_created": "建立賽事時。",
+        "tournament_updated": "賽事變更時。",
+        "team_updated": "隊伍變更時。",
+        "player_updated": "選手變更時。",
+        "roster_updated": "陣容異動經我們團隊審核通過時。"
+      },
+      "delivery": "變更大約每分鐘傳送一次。Payload 包含推送排入佇列時的實體內容，而非差異。隱藏或刪除的實體永遠不會傳送。",
+      "order": "推送可能不按順序抵達：請以 occurred_at 與資料本身為準。",
+      "valorantOnly": "Webhook 僅涵蓋 Valorant 資料。",
+      "filtersTitle": "篩選條件",
+      "filtersIntro": "空白的篩選條件會放行所有內容。您設定的所有篩選條件必須全部符合。",
+      "filterRegions": "賽事地區（最多 {max} 個）：僅適用於比賽與賽事事件。",
+      "filterOfficial": "官方、非官方或兩者：僅適用於比賽與賽事事件。",
+      "filterTeams": "隊伍（最多 {max} 支）：所有事件，包括目前在這些隊伍中的選手。",
+      "filterNoTournament": "一旦設定了地區或官方篩選條件，不屬於任何賽事的比賽會被排除。",
+      "requestTitle": "請求",
+      "header": "標頭",
+      "value": "值",
+      "headerEvent": "事件名稱。",
+      "headerDelivery": "推送 id。重試時保持不變：請用它忽略重複的推送。",
+      "headerTimestamp": "本次嘗試的 Unix 時間（秒）。",
+      "headerSignature": "sha256= 後接十六進位簽章。",
+      "payloadExample": "Payload 範例",
+      "payloadData": "比賽、賽事、隊伍與選手事件中，data 的欄位與對應的 OpenData 資料集相同。region 與 official 僅出現在比賽與賽事事件中。",
+      "rosterExample": "陣容異動",
+      "pingExample": "從 Dashboard 傳送的測試",
+      "signatureTitle": "驗證簽章",
+      "signatureIntro": "每個 standard 端點都有自己的簽章密鑰（以 whsec_ 開頭），用於簽署每次推送：",
+      "verifyRaw": "以接收到的原始本文計算簽章。",
+      "verifyCompare": "使用固定時間比較進行比對。",
+      "verifyAge": "拒絕過舊的時間戳記（例如超過 5 分鐘）以阻擋重送攻擊。",
+      "retryTitle": "回應與重試",
+      "respond": "請在 10 秒內回傳 2xx 狀態碼，耗時的處理留待之後進行。",
+      "retries": "失敗的推送會在 1 分鐘、5 分鐘、30 分鐘、2 小時與 6 小時後重試。這 6 次嘗試之後會標記為失敗。失敗的測試不會重試。",
+      "disable": "連續 20 次嘗試失敗後，端點會被關閉。修正後請重新啟用。429 回應不列入計算。",
+      "history": "已完成的推送紀錄保留 30 天。"
+    }
+  },
+  "apiKeyScopes": {
+    "label": "權限",
+    "query": {
+      "name": "Data Explorer 查詢",
+      "description": "讀取 Data Explorer 檢視表並在限額內執行查詢。"
+    },
+    "ask": {
+      "name": "Data Explorer 提問",
+      "description": "用自然語言提問：消耗您的內含提問次數或模型金鑰。"
+    },
+    "organizations": {
+      "name": "向組織扣費",
+      "description": "使用組織的提問次數或模型金鑰，將提問記在組織名下。"
+    },
+    "edit": "權限（{count}）",
+    "save": "儲存",
+    "cancel": "取消"
   }
 }

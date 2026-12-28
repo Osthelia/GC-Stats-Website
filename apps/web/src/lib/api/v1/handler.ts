@@ -11,8 +11,8 @@
 import { NextResponse, after } from "next/server";
 import { db } from "@gc-stats/db/client";
 import { apiRequestLog, GameFeatureUnavailableError } from "@gc-stats/db";
-import { resolveApiKey } from "./auth";
-import { checkRateLimit } from "./rate-limit";
+import { resolveApiKey, type ResolvedApiKey } from "./auth";
+import { checkRateLimit, type RateLimitVerdict } from "./rate-limit";
 import { getPublicApiConfig } from "@/lib/public-api/config";
 import { hiddenGamePathGate } from "@/lib/api/game-gate";
 import { logError } from "@/lib/monitoring/log-error";
@@ -21,6 +21,9 @@ export class ApiV1Error extends Error {
   constructor(
     public status: number,
     message: string,
+    /** Extra fields of the error body, such as the invalid fields of a query. */
+    public details?: Record<string, unknown>,
+    public headers?: Record<string, string>,
   ) {
     super(message);
   }
@@ -65,6 +68,16 @@ function logRequest(request: Request, endpointTemplate: string, apiKeyId: number
       .catch((err) => logError("Failed to log API v1 request", err)),
   );
 }
+/** 429 naming which limit was hit: the account's (all its keys together) or this key's own. */
+function rateLimitedResponse({ scope, limit, windowSeconds, retryAfter }: Extract<RateLimitVerdict, { ok: false }>): NextResponse {
+  const error =
+    scope === "account" ? "Account rate limit exceeded, shared by all the API keys of this account" : "API key rate limit exceeded, set on this key only";
+  return NextResponse.json(
+    { error, scope, limit, windowSeconds },
+    { status: 429, headers: { "Retry-After": String(retryAfter), "X-RateLimit-Scope": scope, "X-RateLimit-Limit": String(limit) } },
+  );
+}
+
 /**
  * Auth (`x-api-key`) + rate limit + logging wrapper for every `/api/v1`
  * route. `endpointTemplate` is the route's path *shape* (e.g. "/v1/teams/:id"),
@@ -76,7 +89,14 @@ function logRequest(request: Request, endpointTemplate: string, apiKeyId: number
  * `cost` (default 1) is how much of the per-minute window this call consumes
  * — heavier endpoints (teams/players V2) charge more than 1.
  */
-export async function withApiV1<T>(request: Request, endpointTemplate: string, handler: () => Promise<T | null>, cost = 1): Promise<NextResponse> {
+export async function withApiV1<T>(
+  request: Request,
+  endpointTemplate: string,
+  handler: (key: ResolvedApiKey) => Promise<T | null>,
+  cost = 1,
+  // Off when the answer depends on who asks: the cache is shared by every key.
+  { cache = true }: { cache?: boolean } = {},
+): Promise<NextResponse> {
   // A game that is not public yet answers 404 before anything else, so the key check can't reveal it exists. Every
   // path segment is checked, not a fixed position: the route's [game] param is always one of them, so a moved route
   // or an extra prefix can't skip the gate.
@@ -95,12 +115,17 @@ export async function withApiV1<T>(request: Request, endpointTemplate: string, h
     logRequest(request, endpointTemplate, key.id, startedAt, 403);
     return NextResponse.json({ error: "Public API keys are currently disabled" }, { status: 403 });
   }
-  if (!(await checkRateLimit(key, publicConfig?.ratePerSecond ?? 0, cost))) {
+  if (key.kind === "partner" && !key.account) {
+    logRequest(request, endpointTemplate, key.id, startedAt, 403);
+    return NextResponse.json({ error: "This account no longer has partner API access, contact us on Discord" }, { status: 403 });
+  }
+  const verdict = await checkRateLimit(key, publicConfig?.ratePerMinute ?? 0, cost);
+  if (!verdict.ok) {
     logRequest(request, endpointTemplate, key.id, startedAt, 429);
-    return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429, headers: { "Retry-After": publicConfig ? "1" : "60" } });
+    return rateLimitedResponse(verdict);
   }
   try {
-    const result = await cachedResult(request, handler);
+    const result = cache ? await cachedResult(request, () => handler(key)) : await handler(key);
     if (result === null) {
       logRequest(request, endpointTemplate, key.id, startedAt, 404);
       return NextResponse.json({ error: "Not found" }, { status: 404 });
@@ -114,7 +139,7 @@ export async function withApiV1<T>(request: Request, endpointTemplate: string, h
     }
     if (err instanceof ApiV1Error) {
       logRequest(request, endpointTemplate, key.id, startedAt, err.status);
-      return NextResponse.json({ error: err.message }, { status: err.status });
+      return NextResponse.json({ error: err.message, ...err.details }, { status: err.status, headers: err.headers });
     }
     logError("API v1 error on %s", endpointTemplate, err);
     logRequest(request, endpointTemplate, key.id, startedAt, 500);

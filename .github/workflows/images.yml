@@ -73,6 +73,7 @@ jobs:
           build-args: |
             ASSET_PREFIX=${{ matrix.assetPrefix }}
             OSTHELIA_ID_INTERNAL_URL=http://osthelia-id:3003
+            NEXT_DEPLOYMENT_ID=${{ env.TAG }}
           load: true
           tags: ${{ env.IMAGE }}:${{ env.TAG }}
           cache-from: type=gha,scope=${{ matrix.image }}

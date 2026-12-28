@@ -13,11 +13,13 @@
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { gameTables } from "@gc-stats/db";
 import type { Tx } from "./repository";
+import { DEFAULT_QUALIFICATION_COLOR, isQualificationColor, type QualificationColor } from "@/lib/qualification-color";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export type ContainerAdvancementRule = {
   rankFrom: number;
   rankTo: number;
+  color: QualificationColor;
   /** Null when the rule only targets a tournament (phase not decided yet). */
   destinationContainerName: string | null;
   destinationStageId: number | null;
@@ -44,6 +46,7 @@ export async function getContainerAdvancementRules(game: GameSlug, tx: Tx, conta
   const results: ContainerAdvancementRule[] = [];
   for (const rule of rules) {
     if (rule.rankFrom === null || rule.rankTo === null) continue;
+    const color = isQualificationColor(rule.color) ? rule.color : DEFAULT_QUALIFICATION_COLOR;
     if (rule.destinationContainerId === null) {
       if (rule.destinationTournamentId === null) continue;
       const [tournament] = await tx
@@ -54,6 +57,7 @@ export async function getContainerAdvancementRules(game: GameSlug, tx: Tx, conta
       results.push({
         rankFrom: rule.rankFrom,
         rankTo: rule.rankTo,
+        color,
         destinationContainerName: null,
         destinationStageId: null,
         destinationTournamentId: tournament.id,
@@ -71,6 +75,7 @@ export async function getContainerAdvancementRules(game: GameSlug, tx: Tx, conta
     results.push({
       rankFrom: rule.rankFrom,
       rankTo: rule.rankTo,
+      color,
       destinationContainerName: dest.containerName,
       destinationStageId: dest.stageId,
       destinationTournamentId: dest.tournamentId,

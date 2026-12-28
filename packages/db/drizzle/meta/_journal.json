@@ -897,6 +897,41 @@
       "when": 1798100019831,
       "tag": "0127_shared_organizations_state",
       "breakpoints": true
+    },
+    {
+      "idx": 128,
+      "version": "7",
+      "when": 1798108871241,
+      "tag": "0128_partner_api_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 129,
+      "version": "7",
+      "when": 1798115615435,
+      "tag": "0129_api_key_soft_delete",
+      "breakpoints": true
+    },
+    {
+      "idx": 130,
+      "version": "7",
+      "when": 1798374360581,
+      "tag": "0130_api_key_scopes",
+      "breakpoints": true
+    },
+    {
+      "idx": 131,
+      "version": "7",
+      "when": 1798476688563,
+      "tag": "0131_api_key_secret_seen",
+      "breakpoints": true
+    },
+    {
+      "idx": 132,
+      "version": "7",
+      "when": 1798477052052,
+      "tag": "0132_qualification_color",
+      "breakpoints": true
     }
   ]
 }

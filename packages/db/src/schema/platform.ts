@@ -174,7 +174,7 @@ export const dataExplorerRequestLog = pgTable(
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-    kind: text("kind").notNull(), // 'builder' | 'question'
+    kind: text("kind").notNull(), // 'builder' | 'question' | 'api'
     outcome: text("outcome").notNull(), // 'ok' | 'rate_limited' | 'duration_limited' | 'concurrent' | 'shed' | 'rejected' | 'error'
     tier: text("tier").notNull(), // 'anonymous' | 'user' | 'api' | 'staff'
     durationMs: integer("duration_ms").notNull(),

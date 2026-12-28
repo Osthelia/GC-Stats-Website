@@ -110,6 +110,11 @@ export async function createOrganization(input: CreateOrganizationInput): Promis
     shared = await createSharedOrganization({ name, slug }, ownerUserId);
   } catch (error) {
     if (error instanceof OstheliaError && error.code === ErrorCode.USER_NOT_FOUND) return { ok: false, fieldErrors: { owner: "userNotFound" } };
+    // Only an organization without owner needs the `organizations:unclaimed` scope on the service key.
+    if (!ownerUserId && error instanceof OstheliaError && error.code === ErrorCode.MISSING_SCOPE) {
+      console.error("Osthelia ID refused an organization without owner: %s", error.message);
+      return { ok: false, fieldErrors: { owner: "unclaimedUnavailable" } };
+    }
     throw error;
   }
   const created = await db.transaction(async (tx) => {

@@ -10,6 +10,7 @@
 
 import type { QualificationRuleInput } from "@/actions/admin-bracket-qualifications";
 import type { AdminQualificationRule } from "@/lib/admin-bracket-qualifications";
+import { DEFAULT_QUALIFICATION_COLOR, type QualificationColor } from "@/lib/qualification-color";
 
 export type QualificationDestinationState = {
   destinationKind: "container" | "placement";
@@ -39,6 +40,7 @@ export type QualificationRuleFormState = {
   outcome: "winner" | "loser" | null;
   rankFrom: string;
   rankTo: string;
+  color: QualificationColor;
   destination: QualificationDestinationState;
 };
 
@@ -47,6 +49,7 @@ export const EMPTY_QUALIFICATION_FORM: QualificationRuleFormState = {
   outcome: null,
   rankFrom: "",
   rankTo: "",
+  color: DEFAULT_QUALIFICATION_COLOR,
   destination: EMPTY_QUALIFICATION_DESTINATION,
 };
 
@@ -54,7 +57,13 @@ export function qualificationFormFromRule(rule: AdminQualificationRule): Qualifi
   const { source, destination } = rule;
   const base: QualificationRuleFormState =
     source.kind === "rank"
-      ? { ...EMPTY_QUALIFICATION_FORM, source: `group:${source.containerId}`, rankFrom: String(source.rankFrom), rankTo: String(source.rankTo) }
+      ? {
+          ...EMPTY_QUALIFICATION_FORM,
+          source: `group:${source.containerId}`,
+          rankFrom: String(source.rankFrom),
+          rankTo: String(source.rankTo),
+          color: source.color,
+        }
       : { ...EMPTY_QUALIFICATION_FORM, source: `match:${source.matchId}`, outcome: source.outcome };
   if (destination.kind === "container") {
     return {
@@ -89,6 +98,7 @@ export function qualificationFormInput(form: QualificationRuleFormState): Qualif
     sourceContainerId: kind === "group" ? Number(id) : null,
     rankFrom: form.rankFrom,
     rankTo: form.rankTo,
+    color: form.color,
     sourceMatchId: kind === "match" ? Number(id) : null,
     outcome: kind === "match" ? form.outcome : null,
     ...destination,

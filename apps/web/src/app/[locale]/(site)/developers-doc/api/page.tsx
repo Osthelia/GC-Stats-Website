@@ -20,6 +20,7 @@ export const generateMetadata = staticTitleMetadata("apiDocs.title");
 
 export default async function ApiReferencePage() {
   const t = await getTranslations("apiDocs");
+  const tGuide = await getTranslations("apiGuide");
   // The API answers 404 for a game that is not public yet, its endpoints are not listed either.
   const games: readonly string[] = publicGames();
   const operations = listApiOperations().filter((operation) => games.includes(operation.game));
@@ -39,6 +40,12 @@ export default async function ApiReferencePage() {
           <p className="max-w-2xl text-[14.5px] text-neutral-400">{t("subtitle")}</p>
         </div>
         <div className="flex gap-2">
+          <Link
+            href="/developers-doc/guide"
+            className="inline-flex items-center gap-2 rounded-[9px] border border-neutral-700 bg-[var(--gcs-surface-2)] px-3.5 py-2 text-[13px] font-semibold text-neutral-200 transition-all hover:bg-[var(--gcs-hover)] active:scale-[0.97]"
+          >
+            {tGuide("card.title")}
+          </Link>
           <a
             href="/api/openapi.json"
             target="_blank"

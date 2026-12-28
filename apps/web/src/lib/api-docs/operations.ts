@@ -31,6 +31,8 @@ export type ApiOperation = {
   deprecated: boolean;
   replacedBy: string | null;
   parameters: ApiParameter[];
+  /** Example of the JSON body, null for calls without one. */
+  body: string | null;
   responses: { status: string; description: string }[];
   /** Shape of a successful answer, values replaced by their type. */
   shape: unknown;
@@ -57,6 +59,7 @@ type Operation = {
   deprecated?: boolean;
   "x-replaced-by"?: string;
   parameters?: Parameter[];
+  requestBody?: { content?: Record<string, { example?: unknown }> };
   responses: Record<string, { description?: string; content?: Record<string, { schema?: Schema }> }>;
 };
 
@@ -115,6 +118,7 @@ export function listApiOperations(source: unknown = openapi): ApiOperation[] {
       deprecated: !!operation.deprecated,
       replacedBy: operation["x-replaced-by"] ?? null,
       parameters: (operation.parameters ?? []).map((parameter) => toParameter(document, parameter)),
+      body: operation.requestBody ? JSON.stringify(operation.requestBody.content?.["application/json"]?.example ?? {}, null, 2) : null,
       responses: Object.entries(operation.responses).map(([status, response]) => ({ status, description: response.description ?? "" })),
       shape: shapeOf(document, operation.responses["200"]?.content?.["application/json"]?.schema, 0),
     })),

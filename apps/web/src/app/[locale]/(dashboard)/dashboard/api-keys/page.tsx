@@ -8,10 +8,10 @@
 
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { KeyRound, Send, Timer, AlertTriangle } from "lucide-react";
+import { KeyRound, Send, Timer, AlertTriangle, Gauge } from "lucide-react";
 import { requireApiKeyAccess } from "@/lib/dashboard-rbac";
 import { listPersonalApiKeys, getPersonalApiKeysOverview } from "@/lib/dashboard-personal-api-keys";
-import { regeneratePersonalApiKey } from "@/actions/dashboard-personal-api-keys";
+import { getPartnerAccount } from "@/lib/partner-api/accounts";
 import type { AppLocale } from "@/i18n/routing";
 import { ApiKeysPanel } from "@/components/dashboard/api-keys-panel";
 import { StatCard } from "@osthelia/dashboard-ui/components/card";
@@ -30,7 +30,11 @@ export default async function DashboardPersonalApiKeysPage({ params }: { params:
   const t = await getTranslations({ locale, namespace: "dashboard.myApiKeys" });
   const tShared = await getTranslations({ locale, namespace: "dashboard.apiKeys" });
 
-  const [keys, overview] = await Promise.all([listPersonalApiKeys(userId), getPersonalApiKeysOverview(userId)]);
+  const [keys, overview, account] = await Promise.all([
+    listPersonalApiKeys(userId),
+    getPersonalApiKeysOverview(userId),
+    getPartnerAccount({ type: "user", userId }),
+  ]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -45,7 +49,8 @@ export default async function DashboardPersonalApiKeysPage({ params }: { params:
         subtitle={t("subtitle")}
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {account && <StatCard label={tShared("accountLimit")} value={account.rateLimit ?? tShared("unlimited")} icon={Gauge} tone="primary" />}
         <StatCard label={tShared("overviewActiveKeys")} value={overview.activeKeys} icon={KeyRound} tone="info" />
         <StatCard label={tShared("overviewRequests")} value={overview.requestsThisMonth} icon={Send} tone="primary" />
         <StatCard label={tShared("overviewAvgResponse")} value={tShared("msValue", { value: overview.avgResponseMs })} icon={Timer} tone="warning" />
@@ -57,7 +62,7 @@ export default async function DashboardPersonalApiKeysPage({ params }: { params:
         />
       </div>
 
-      <ApiKeysPanel keys={keys} canManage statsBasePath="/dashboard/api-keys" onRegenerate={regeneratePersonalApiKey} />
+      <ApiKeysPanel keys={keys} canManage statsBasePath="/dashboard/api-keys" organizationId={null} hasPartnerAccess={!!account} />
     </div>
   );
 }

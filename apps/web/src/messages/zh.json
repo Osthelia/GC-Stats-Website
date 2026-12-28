@@ -514,7 +514,7 @@
       "title": "API 密钥",
       "subtitle": "创建一个免费的公开 API 密钥，在您的项目中使用 GC Stats API。",
       "notice": {
-        "rateLimit": "公开密钥的限额为每个账号每秒 {rate} 次请求，由你的所有密钥共享。此限额可能随时更改，恕不另行通知。",
+        "rateLimit": "公开密钥的限额为每个账号每分钟 {rate} 次请求，由你的所有密钥共享。此限额可能随时更改，恕不另行通知。",
         "stable": "获得稳定限制的唯一方式是向 GC Stats 团队申请合作伙伴 API 密钥。",
         "noWebhooks": "公开密钥无法使用 webhook，webhook 仅供合作伙伴密钥使用。",
         "requestPartner": "申请合作伙伴 API 密钥"
@@ -555,7 +555,8 @@
         "invalid": "部分字段无效。",
         "notFound": "此密钥已不存在。",
         "network": "网络错误，请重试。",
-        "blocked": "你的 API 访问权限已被封禁。"
+        "blocked": "你的 API 访问权限已被封禁。",
+        "invalidScopes": "无法向此密钥授予这些权限。"
       },
       "blocked": "你的 API 访问权限已被封禁，无法再创建 API 密钥。",
       "contactDiscord": "在 Discord 上联系我们"
@@ -770,20 +771,6 @@
         "communication": "宣传传播",
         "design": "平面设计",
         "esport": "电竞"
-      },
-      "roles": {
-        "president": "会长",
-        "coPresident": "联席会长",
-        "leadTech": "技术负责人",
-        "leadCommunication": "传播负责人",
-        "leadGraphicDesign": "设计负责人",
-        "leadValorant": "Valorant 电竞负责人",
-        "leadLol": "英雄联盟电竞负责人",
-        "developer": "开发者",
-        "communityManager": "社区经理",
-        "graphicDesign": "平面设计师",
-        "valorantEditor": "Valorant 编辑",
-        "lolEditor": "英雄联盟编辑"
       }
     },
     "projects": {
@@ -1077,7 +1064,7 @@
       "title": "公开 API 密钥",
       "body": "任何 GC Stats 账户都可以在几秒钟内创建免费的公开密钥，无需等待我们。",
       "step1": "在账户设置中创建，并说明将使用数据的产品或公司及其用途。",
-      "step2": "公开密钥限制为每秒少量请求，且此限制可能随时更改。",
+      "step2": "公开密钥限制为每分钟少量请求，且此限制可能随时更改。",
       "step3": "公开密钥无法使用 webhook。如需稳定的限制和 webhook，请在下方申请合作伙伴密钥。",
       "button": "创建公开密钥"
     },
@@ -2563,7 +2550,8 @@
           "userNotFound": "未找到该账户。",
           "alreadyHasAccess": "该账户已拥有此机构的访问权限。",
           "openConflict": "该角色已存在一条进行中的记录。",
-          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。"
+          "overlap": "该主题的另一个徽标已覆盖此时间段（开始：{since}，结束：{until}）。",
+          "unclaimedUnavailable": "目前无法创建没有所有者的组织，请选择一位所有者。"
         },
         "fieldGames": "游戏",
         "viewPublic": "查看公开页面",
@@ -3215,16 +3203,16 @@
     },
     "apiKeys": {
       "title": "API 密钥",
-      "subtitle": "签发给任何用户或机构的所有 API 密钥，任何密钥（个人或机构）的创建及生命周期管理都只能在此处进行。",
+      "subtitle": "所有用户和组织的合作伙伴密钥。拥有合作伙伴权限的账户在控制面板中管理自己的密钥。",
       "searchPlaceholder": "客户端名称、用户名、ID…",
       "heading": "API 密钥",
       "columnUser": "所有者",
       "columnClientName": "客户端",
       "columnKey": "密钥",
-      "columnRateLimit": "速率限制",
+      "columnRateLimit": "限制（请求/分钟）",
       "columnRequests": "请求数",
       "columnStatus": "状态",
-      "noRateLimit": "无",
+      "noRateLimit": "账户限制",
       "statusActive": "启用",
       "statusInactive": "已停用",
       "empty": "暂无 API 密钥。",
@@ -3254,8 +3242,8 @@
       "ownerOrganizationSearchPlaceholder": "机构名称…",
       "ownerNoResults": "无结果。",
       "fieldClientName": "客户端名称",
-      "fieldRateLimit": "速率限制",
-      "fieldRateLimitHint": "允许的请求数（留空表示不限制）。",
+      "fieldRateLimit": "限制（请求/分钟）",
+      "fieldRateLimitHint": "留空则仅适用账户限制。",
       "cancel": "取消",
       "save": "保存",
       "saving": "保存中…",
@@ -3279,13 +3267,16 @@
         "notFound": "未找到该密钥。",
         "userNotFound": "未找到该用户。",
         "organizationNotFound": "未找到该机构。",
-        "ownerRequired": "请选择一个用户或机构。"
+        "ownerRequired": "请选择一个用户或机构。",
+        "noPartnerAccount": "请先在“账户”标签页中为该所有者授予合作伙伴权限。"
       },
       "tabs": {
         "partner": "合作伙伴密钥",
         "public": "公开密钥",
-        "settings": "设置"
-      }
+        "settings": "设置",
+        "accounts": "账户"
+      },
+      "publicRateLimit": "共享公开限额"
     },
     "apiKeyStats": {
       "title": "API 密钥数据",
@@ -4455,7 +4446,13 @@
           "loadError": "无法加载数据。"
         },
         "fieldPlacementTo": "结束名次",
-        "placementToHint": "并列名次的最后一名，例如第5-6名填6。单一名次请留空。"
+        "placementToHint": "并列名次的最后一名，例如第5-6名填6。单一名次请留空。",
+        "fieldColor": "颜色",
+        "color": {
+          "green": "绿色",
+          "blue": "蓝色",
+          "orange": "橙色"
+        }
       },
       "finalStandings": {
         "heading": "最终排名",
@@ -5559,11 +5556,12 @@
         "sampleTitle": "示例",
         "conflictSampleTitle": "需手动检查的冲突",
         "confirmTitle": "重新计算比赛比分？",
-        "confirmDescription": "{count} 场比赛将获得比分、胜者和“已完成”状态。",
+        "confirmDescription": "{count} 场比赛将获得比分、胜者和“已完成”状态。结束的阶段：{phases}。",
         "confirmButton": "应用",
         "cancel": "取消",
-        "applySuccess": "已更新 {count} 场比赛。",
-        "error": "重新计算失败。"
+        "applySuccess": "已更新 {count} 场比赛，已结束 {phases} 个阶段。",
+        "error": "重新计算失败。",
+        "phases": "待结束的阶段：{count}"
       },
       "ghostMatch": {
         "button": "非覆盖比赛",
@@ -6088,8 +6086,8 @@
         "keys": "公开密钥",
         "enabled": "启用公开密钥",
         "enabledHint": "关闭后，无法创建公开密钥，现有密钥将返回 403。",
-        "ratePerSecond": "每秒请求数",
-        "ratePerSecondHint": "按账号计算，由其所有公开密钥共享，介于 {min} 与 {max} 之间。高负载端点按多次请求计算。",
+        "ratePerMinute": "每分钟请求数",
+        "ratePerMinuteHint": "按账号计算，由其所有公开密钥共享，介于 {min} 与 {max} 之间。高负载端点按多次请求计算。",
         "maxKeysPerUser": "每个账户的有效密钥数",
         "maxKeysPerUserHint": "介于 {min} 和 {max} 之间。",
         "propagationHint": "更改将在 15 秒内同步到所有服务器。"
@@ -6195,7 +6193,7 @@
     },
     "publicApiKeys": {
       "title": "公开 API 密钥",
-      "subtitle": "用户在设置中创建的密钥。每个账号每秒限 {rate} 次请求。",
+      "subtitle": "用户在设置中创建的密钥。每个账号每分钟限 {rate} 次请求。",
       "searchPlaceholder": "按名称、描述或用户搜索",
       "statusFilter": "状态",
       "statusAll": "全部",
@@ -6687,9 +6685,171 @@
         "tournamentHasBracket": "该赛事已有在 GC Stats 构建的对阵图。请取消导入对阵图或选择其他赛事。",
         "invalidBracket": "网站发送的对阵图不一致。"
       }
+    },
+    "partnerAccounts": {
+      "title": "合作伙伴账户",
+      "subtitle": "合作伙伴 API 访问权限，以及每个账户所有密钥共享的总限制。",
+      "grantButton": "授予权限",
+      "editButton": "编辑",
+      "removeButton": "移除权限",
+      "createTitle": "授予合作伙伴权限",
+      "editTitle": "{name} 的限制",
+      "dialogDescription": "账户的所有合作伙伴密钥共享此限制。",
+      "fieldRateLimit": "总限制（请求/分钟）",
+      "fieldRateLimitHint": "所有密钥合计的每分钟请求数。留空表示不限制。",
+      "save": "保存",
+      "cancel": "取消",
+      "columnOwner": "所有者",
+      "columnRateLimit": "总限制（请求/分钟）",
+      "columnKeys": "密钥",
+      "unlimited": "无限制",
+      "empty": "暂无合作伙伴账户。",
+      "searchPlaceholder": "搜索账户",
+      "removeConfirm": "确定移除 {name} 的合作伙伴权限吗？在重新授予之前，其密钥将被拒绝，Webhook 将停止。",
+      "saveSuccess": "账户已保存。",
+      "removeSuccess": "权限已移除。",
+      "error": {
+        "invalid": "无效的值。",
+        "notFound": "未找到账户。",
+        "userNotFound": "未找到用户。",
+        "organizationNotFound": "未找到组织。",
+        "alreadyPartner": "该所有者已拥有合作伙伴访问权限，请在列表中编辑。"
+      }
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "页面指南",
+      "offer": "要快速浏览一下文章编辑器吗？",
+      "content": {
+        "title": "正文",
+        "description": "使用工具栏设置格式：小标题、文字大小、列表、引用、链接和代码。文章创建后即可插入图片。"
+      },
+      "cover": {
+        "title": "图片和封面",
+        "description": "在这里上传图片并选择封面。"
+      },
+      "relations": {
+        "title": "关联项",
+        "description": "关联战队、选手和赛事：文章也会显示在它们的页面上。"
+      },
+      "status": {
+        "title": "状态与审核",
+        "description": "草稿提交审核。审核者批准或要求修改，之后立即或稍后发布。"
+      },
+      "conversation": {
+        "title": "讨论",
+        "description": "撰写者与审核者之间的私密交流，保留提交和修改要求的历史记录。"
+      },
+      "create": {
+        "title": "创建草稿",
+        "description": "创建后，您可以添加图片、关联战队或选手，并将文章提交审核。"
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "您的控制台",
+        "description": "机构在 GC Stats 上管理的一切都在这里。本次导览不到一分钟。"
+      },
+      "organization": {
+        "title": "机构",
+        "description": "在这里切换您的机构和个人空间。"
+      },
+      "game": {
+        "title": "游戏",
+        "description": "部分页面（例如成员和资讯）按游戏分开。"
+      },
+      "people": {
+        "title": "您的团队",
+        "description": "成员会公开署名。访问权限让账号可以登录。添加其中一项并不会获得另一项。"
+      },
+      "content": {
+        "title": "内容",
+        "description": "资讯文章和制作署名。"
+      },
+      "broadcast": {
+        "title": "转播",
+        "description": "您的直播频道以及比赛的录像回放。"
+      },
+      "help": {
+        "title": "需要帮助？",
+        "description": "点击此按钮可重新播放导览。部分页面还有“工作原理”按钮，用您自己的数据进行说明。"
+      }
+    },
+    "rolesExplainer": {
+      "intro": "权限从不直接授予账号。账号持有角色，角色包含权限。",
+      "exampleWith": "示例对象",
+      "accountStep": "1. 账号",
+      "accountHint": "拥有控制台访问权限的人。",
+      "holds": "持有",
+      "rolesStep": "2. 访问角色",
+      "rolesHint": "一个账号可以持有多个角色。",
+      "noRole": "无角色",
+      "gives": "从而获得",
+      "permissionsStep": "3. 此账号可以做什么",
+      "permissionCount": "{count, plural, =0 {无任何权限} other {# 项权限}}",
+      "ceiling": "绝不会超出 GC Stats 为您的机构开放的范围。",
+      "ceilingLinked": "角色永远不会超出 GC Stats 开放的范围。与战队关联的组织始终拥有直播、成员和人物权限，且永远没有新闻权限。",
+      "verdict": {
+        "owner": "{name} 是所有者：无论角色如何，都拥有为机构开放的全部权限。",
+        "union": "{name} 持有多个角色：权限会叠加。",
+        "single": "{name} 只能执行该角色允许的操作。",
+        "none": "{name} 可以打开控制台，但没有任何角色，因此没有权限。",
+        "noneLinked": "{name} 没有任何角色，但仍拥有所有与战队关联的组织都有的权限。"
+      }
+    },
+    "streamsExplainer": {
+      "intro": "仅添加频道还不够：只有关联到某场比赛后，它才会显示在该比赛页面上。",
+      "exampleWith": "示例对象",
+      "channelStep": "1. 频道",
+      "channelHint": "名称、平台、地址和语言。",
+      "noChannel": "还没有频道",
+      "link": "关联比赛",
+      "matchStep": "2. 比赛页面",
+      "matchHint": "频道会显示在每场关联比赛的页面上。",
+      "linkCount": "{count, plural, =0 {没有关联的比赛} other {# 场关联比赛}}",
+      "verdict": {
+        "noChannel": "请先添加频道，然后关联到您的比赛。",
+        "linked": "{name} 会显示在其关联的比赛上。",
+        "unlinked": "{name} 目前没有在任何地方显示：请将其关联到一场比赛。"
+      },
+      "vodTitle": "赛后",
+      "vod": "回放在“录像回放”页面添加，可对应整场比赛或单张地图。"
+    },
+    "explainer": {
+      "titleColumn": "职位",
+      "accessRoleColumn": "访问角色",
+      "intro": "成员会在公开页面上署名。访问权限让某个账号可以登录控制台。拥有其中一项并不会获得另一项。",
+      "exampleWith": "示例对象",
+      "empty": "添加成员或授予访问权限，即可用您自己的人员查看其运作方式。",
+      "memberStep": "1. 成员（公开署名）",
+      "memberTitle": "{name}，职位：{title}",
+      "notMember": "{name} 不是成员",
+      "visible": "显示在机构的公开页面上。",
+      "hidden": "不显示在机构的公开页面上。",
+      "linked": "关联账号：{account}",
+      "notLinked": "未关联账号",
+      "linkAccount": "关联账号",
+      "openMembers": "打开成员",
+      "accessStep": "2. 访问权限（控制台登录）",
+      "accessTitle": "访问角色：{role}",
+      "noAccess": "无访问权限",
+      "canLogIn": "可以打开机构的控制台。",
+      "cannotLogIn": "无法打开机构的控制台。",
+      "grantAccess": "授予访问权限",
+      "verdict": {
+        "noAccount": "{name} 已在公开页面署名，但无法登录：尚未关联账号。",
+        "noAccess": "{name} 的账号已关联，但尚无访问权限。仅关联账号是不够的。",
+        "both": "{name} 显示在公开页面上，并且可以登录。职位与访问角色相互独立。",
+        "accessOnly": "{name} 可以登录，但不会显示在公开页面上：此人不是成员。"
+      },
+      "ruleTitle": "快捷方式：自动规则",
+      "ruleText": "职位可以授予访问角色。当添加担任该职位的成员或为其关联账号时生效。它绝不会替换已拥有的角色。",
+      "noRule": "当前没有启用任何规则（默认）。",
+      "rule": "职位 {title} 授予访问角色 {role}。",
+      "manageRules": "管理规则",
+      "ownersOnly": "只有所有者可以更改这些规则。"
+    },
     "nav": {
       "brand": "控制台",
       "overview": "概览",
@@ -7176,10 +7336,10 @@
       "readOnlyHint": "您没有权限管理此机构的 API 密钥。",
       "columnClientName": "客户端",
       "columnKey": "密钥",
-      "columnRateLimit": "速率限制",
+      "columnRateLimit": "限制（请求/分钟）",
       "columnRequests": "请求数",
       "columnStatus": "状态",
-      "noRateLimit": "无",
+      "noRateLimit": "账户限制",
       "statusActive": "启用",
       "statusInactive": "已停用",
       "empty": "暂无 API 密钥。",
@@ -7188,7 +7348,7 @@
       "overviewRequests": "本月请求数",
       "overviewAvgResponse": "平均响应时间",
       "overviewErrorRate": "错误率",
-      "createHint": "API 密钥由 GC Stats 管理员签发。请联系管理员为此机构创建新密钥，您可以在此重新生成现有密钥的密文并查看其使用数据。",
+      "createHint": "按需创建任意数量的密钥，每个密钥可单独设限。所有密钥的总和永远不能超过账户限制。合作伙伴访问权限及其限制由 GC Stats 管理员授予。",
       "statsButton": "数据",
       "cancel": "取消",
       "regenerateButton": "重新生成",
@@ -7201,15 +7361,37 @@
       "done": "完成",
       "msValue": "{value} 毫秒",
       "error": {
-        "notFound": "未找到该密钥。"
+        "notFound": "未找到该密钥。",
+        "required": "此项为必填项。",
+        "tooLong": "内容过长。",
+        "invalid": "无效的值。",
+        "noPartnerAccount": "此账户没有合作伙伴 API 访问权限。",
+        "regenerateRequired": "管理员已看过此密钥。请重新生成后再授予权限。"
       },
       "kindPublic": "公开",
-      "publicRateLimit": "共享公开限额"
+      "publicRateLimit": "共享公开限额",
+      "createButton": "创建密钥",
+      "editButton": "编辑",
+      "deleteButton": "删除",
+      "createTitle": "创建 API 密钥",
+      "createDescription": "完整密钥仅在创建后显示一次。",
+      "editTitle": "编辑 API 密钥",
+      "editDescription": "无需重新生成密钥即可修改名称和限制。",
+      "fieldClientName": "客户端名称",
+      "fieldRateLimit": "限制（请求/分钟）",
+      "fieldRateLimitHint": "留空则仅适用账户限制。你的所有密钥总和永远不能超过账户限制。",
+      "save": "保存",
+      "createSuccess": "API 密钥已创建。",
+      "updateSuccess": "API 密钥已更新。",
+      "deleteSuccess": "密钥已删除。",
+      "deleteConfirm": "确定永久删除密钥“{name}”及其 Webhook 吗？使用它的应用将立即停止工作。",
+      "accountLimit": "账户限制（请求/分钟）",
+      "unlimited": "无限制"
     },
     "myApiKeys": {
       "title": "我的 API 密钥",
       "subtitle": "签发给您账户的个人 API 密钥。",
-      "createHint": "API 密钥由 GC Stats 管理员签发。请联系管理员为您的账户创建新密钥，您可以在此重新生成现有密钥的密文并查看其使用数据。"
+      "createHint": "按需创建任意数量的密钥，每个密钥可单独设限。所有密钥的总和永远不能超过你的账户限制。合作伙伴访问权限及其限制由 GC Stats 管理员授予。"
     },
     "apiKeyStats": {
       "title": "API 密钥数据",
@@ -7635,7 +7817,7 @@
       "removeTeam": "移除 {name}",
       "error": {
         "notFound": "此接口或密钥已不存在。",
-        "tooManyEndpoints": "每个 API 密钥最多 {max} 个接口。",
+        "tooManyEndpoints": "每个账户的所有 API 密钥合计最多 {max} 个 Webhook 端点。",
         "keyInactive": "此 API 密钥未启用，无法添加 webhook。",
         "invalid": "部分字段无效。",
         "network": "网络错误，请重试。",
@@ -7670,7 +7852,8 @@
         },
         "kind": {
           "invalid": "请选择有效的类型。"
-        }
+        },
+        "noPartnerAccess": "合作伙伴访问权限已移除：不会发送 Webhook，也无法添加或启用。"
       },
       "kind": {
         "label": "类型",
@@ -10189,6 +10372,14 @@
       },
       "helpTitle": "需要帮助？",
       "helpText": "如遇错误回答或报错，请在我们的 Discord 上反馈，并附上消息下方显示的参考编号。"
+    },
+    "copy": {
+      "curl": "复制为 cURL",
+      "json": "复制 JSON",
+      "help": "通过 API 运行同一查询。请将 YOUR_API_KEY 替换为您在设置中创建的密钥。密钥需要“Data Explorer 查询”权限。",
+      "docs": "API 文档",
+      "copied": "查询已复制",
+      "failed": "无法复制"
     }
   },
   "apiDocs": {
@@ -10211,7 +10402,9 @@
     "apiKeyRequired": "请输入 API 密钥后再发送请求。",
     "required": "此参数为必填项。",
     "responseShape": "响应结构",
-    "statusCodes": "状态码"
+    "statusCodes": "状态码",
+    "body": "请求正文（JSON）",
+    "bodyInvalid": "正文必须是有效的 JSON"
   },
   "rosterAnnouncement": {
     "join": "加入公告",
@@ -10266,5 +10459,156 @@
         "empty": "{team} 暂无结果。"
       }
     }
+  },
+  "apiGuide": {
+    "title": "API 指南",
+    "subtitle": "密钥、速率限制、错误和 webhook。路由和响应结构见 API 参考文档。",
+    "back": "开发者文档",
+    "reference": "API 参考文档",
+    "card": {
+      "title": "API 指南",
+      "body": "如何进行身份验证、有哪些速率限制和错误，以及如何接收并验证 webhook。",
+      "badge": "阅读指南"
+    },
+    "basics": {
+      "title": "基础知识",
+      "intro": "API 为只读接口，返回 JSON。每个路由都属于某个游戏和某个版本：",
+      "versions": "路由的新版本会增加数据，而不会改变旧版本。",
+      "legacy": "不带游戏名的旧 URL（/api/v1、/api/v2、/api/v3）仍然可用，并指向 Valorant。",
+      "cache": "响应最长可能缓存 60 秒，无需更频繁地调用同一个 URL。"
+    },
+    "auth": {
+      "title": "身份验证",
+      "intro": "每个请求都必须在 x-api-key 请求头中携带您的密钥。",
+      "kinds": "密钥分为合作伙伴密钥和公开密钥两种。两者使用相同的请求头，可访问相同的路由。",
+      "unauthorized": "密钥缺失、未知或未启用时返回 401。",
+      "forbidden": "密钥已暂停、公开密钥已停用或合作伙伴访问权限已移除时返回 403。"
+    },
+    "limits": {
+      "title": "速率限制",
+      "intro": "限制按分钟计算。限制针对账户，而不是单个请求来源。",
+      "partner": "合作伙伴密钥共享其账户或组织的配额。单个密钥也可以设置更低的独立限制。部分账户没有限制。",
+      "public": "您的所有公开密钥共享每分钟 {rate} 次请求。创建更多密钥不会提高该额度，且此数值可能随时更改。",
+      "cost": "查询战队、选手或组织按 {cost} 次请求计算（按 id 或名称查询的战队、选手和组织路由，Valorant V2 和 League of Legends）。",
+      "retry": "超过限制时，API 返回 429。Retry-After 给出需要等待的秒数，scope 表明触发了哪项限制（账户或密钥）。"
+    },
+    "errors": {
+      "title": "错误",
+      "intro": "每个错误都使用对应的 HTTP 状态码，并返回包含错误信息的 JSON 正文。",
+      "code": "状态码",
+      "meaning": "含义",
+      "status400": "参数无效（例如非数字的 id、不符合 YYYY-MM-DD 格式的日期或未知的值）。",
+      "status401": "缺少 x-api-key 请求头，或密钥未知或未启用。",
+      "status403": "密钥已暂停、公开密钥已停用或合作伙伴访问权限已移除。",
+      "status404": "未找到资源，或该游戏没有此数据。",
+      "status429": "超出速率限制。",
+      "status500": "内部错误。"
+    },
+    "partnerKeys": {
+      "title": "合作伙伴密钥",
+      "intro": "合作伙伴访问权限由 GC Stats 团队授予账户或组织，提供专属的速率限制和 webhook。",
+      "manage": "获得权限后，您可以在 Dashboard 中自行创建、重命名、重新生成和删除密钥。",
+      "permission": "对于组织，您需要拥有管理 API 密钥的权限。",
+      "secret": "密钥仅在创建或重新生成时显示一次。请立即复制。重新生成后旧密钥会立即失效。",
+      "stats": "每个密钥都有统计页面：请求量、延迟、错误和调用的路由。",
+      "remove": "删除密钥时也会删除其 webhook。",
+      "link": "打开我的 API 密钥"
+    },
+    "publicKeys": {
+      "title": "公开密钥",
+      "intro": "任何 GC Stats 账户都可以在设置中创建免费的公开密钥，无需等待团队。",
+      "fields": "您需要填写将使用数据的产品或公司（{nameMin} 至 {nameMax} 个字符）以及用途说明（{usageMin} 至 {usageMax} 个字符）。",
+      "max": "每个账户最多 {max} 个有效密钥。已暂停的密钥仍占用名额。",
+      "secret": "公开密钥仅显示一次，且无法重新生成。请吊销后创建新密钥。",
+      "noWebhooks": "公开密钥没有 webhook。",
+      "status": "状态",
+      "effect": "含义",
+      "active": "生效中",
+      "activeEffect": "密钥可正常使用。您可以随时吊销。",
+      "revoked": "已吊销",
+      "revokedEffect": "密钥不再可用，名额已释放。",
+      "suspended": "已暂停",
+      "suspendedEffect": "被团队暂停：返回 403，且您无法吊销。请在 Discord 上联系我们以恢复。",
+      "blocked": "如果团队封禁了您账户的 API 访问权限，您的所有公开密钥都会被吊销，且无法创建新密钥。",
+      "link": "创建公开密钥"
+    },
+    "webhooks": {
+      "title": "Webhook",
+      "intro": "无需不断轮询 API，合作伙伴密钥可以注册 HTTPS 接口：当数据发生变化时，GC Stats 会向其发送 POST 请求。",
+      "manageTitle": "管理接口",
+      "managePersonal": "个人密钥：在 Dashboard 中打开 API 密钥，然后打开 Webhook。",
+      "manageOrganization": "组织密钥：在组织的侧边栏中打开 Webhook。您需要拥有管理 API 密钥的权限。",
+      "endpointLimit": "一个账户或组织最多可拥有 {max} 个接口（所有密钥合计）。",
+      "actions": "您可以对每个接口进行编辑、启用或停用、发送测试、查看或更新签名密钥以及删除。最近的推送可以重新发送。",
+      "keyRemoved": "删除或停用密钥会删除其接口。",
+      "urlTitle": "接口 URL",
+      "urlHttps": "URL 必须使用 HTTPS。",
+      "urlPublic": "必须指向公网地址。本地和私有地址会被拒绝，并在每次推送时重新检查。",
+      "urlFormat": "不得包含用户名或密码，最多 {max} 个字符。",
+      "urlRedirect": "不会跟随重定向。",
+      "kindTitle": "接口类型",
+      "kindStandard": "Standard：包含您所选事件的签名 JSON POST。",
+      "kindDiscord": "Discord：使用 Discord webhook URL，仅接收 roster.updated，并在您的频道中发布推文链接，不带签名。",
+      "eventsTitle": "事件",
+      "event": "事件",
+      "sentWhen": "发送时机",
+      "events": {
+        "match_created": "创建比赛时。",
+        "match_updated": "比赛发生变化时，包括某张地图的比分或状态。",
+        "tournament_created": "创建赛事时。",
+        "tournament_updated": "赛事发生变化时。",
+        "team_updated": "战队发生变化时。",
+        "player_updated": "选手发生变化时。",
+        "roster_updated": "阵容变动经我们团队审核通过时。"
+      },
+      "delivery": "变更大约每分钟发送一次。Payload 包含推送入队时的实体内容，而非差异。隐藏或删除的实体永远不会发送。",
+      "order": "推送可能乱序到达：请以 occurred_at 和数据本身为准。",
+      "valorantOnly": "Webhook 仅涵盖 Valorant 数据。",
+      "filtersTitle": "筛选条件",
+      "filtersIntro": "空的筛选条件会放行所有内容。您设置的所有筛选条件必须全部匹配。",
+      "filterRegions": "赛事地区（最多 {max} 个）：仅适用于比赛和赛事事件。",
+      "filterOfficial": "官方、非官方或两者：仅适用于比赛和赛事事件。",
+      "filterTeams": "战队（最多 {max} 支）：所有事件，包括当前在这些战队中的选手。",
+      "filterNoTournament": "一旦设置了地区或官方筛选条件，不属于任何赛事的比赛会被排除。",
+      "requestTitle": "请求",
+      "header": "请求头",
+      "value": "值",
+      "headerEvent": "事件名称。",
+      "headerDelivery": "推送 id。重试时保持不变：请用它忽略重复推送。",
+      "headerTimestamp": "本次尝试的 Unix 时间（秒）。",
+      "headerSignature": "sha256= 后接十六进制签名。",
+      "payloadExample": "Payload 示例",
+      "payloadData": "对于比赛、赛事、战队和选手事件，data 的字段与对应的 OpenData 数据集相同。region 和 official 仅出现在比赛和赛事事件中。",
+      "rosterExample": "阵容变动",
+      "pingExample": "从 Dashboard 发送的测试",
+      "signatureTitle": "验证签名",
+      "signatureIntro": "每个 standard 接口都有自己的签名密钥（以 whsec_ 开头），用于为每次推送签名：",
+      "verifyRaw": "基于接收到的原始正文计算签名。",
+      "verifyCompare": "使用恒定时间比较进行比对。",
+      "verifyAge": "拒绝过旧的时间戳（例如超过 5 分钟）以阻止重放攻击。",
+      "retryTitle": "响应与重试",
+      "respond": "请在 10 秒内返回 2xx 状态码，耗时的处理放在之后进行。",
+      "retries": "失败的推送会在 1 分钟、5 分钟、30 分钟、2 小时和 6 小时后重试。这 6 次尝试之后会标记为失败。失败的测试不会重试。",
+      "disable": "连续 20 次尝试失败后，接口会被关闭。修复后请重新启用。429 响应不计入。",
+      "history": "已完成的推送记录保留 30 天。"
+    }
+  },
+  "apiKeyScopes": {
+    "label": "权限",
+    "query": {
+      "name": "Data Explorer 查询",
+      "description": "读取 Data Explorer 视图并在限额内运行查询。"
+    },
+    "ask": {
+      "name": "Data Explorer 提问",
+      "description": "用自然语言提问：消耗你的内含提问次数或模型密钥。"
+    },
+    "organizations": {
+      "name": "向组织扣费",
+      "description": "使用组织的提问次数或模型密钥，将提问记到组织名下。"
+    },
+    "edit": "权限（{count}）",
+    "save": "保存",
+    "cancel": "取消"
   }
 }

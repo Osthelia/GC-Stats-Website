@@ -61,7 +61,7 @@ export function hexToInt(hex: string): number {
   return parseInt(hex.slice(1), 16);
 }
 
-export const GCS_SITE_URL = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+export const GCS_SITE_URL = (process.env.SITE_URL ?? "http://localhost:3100").replace(/\/$/, "");
 
 export type DiscordBotGuild = { id: string; name: string; iconUrl: string | null; botJoined: boolean };
 export type DiscordBotChannel = { id: string; name: string };

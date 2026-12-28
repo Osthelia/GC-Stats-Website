@@ -108,7 +108,9 @@ function readStoredSettings(): SiteSettings {
 function guessDefaults(): SiteSettings {
   let timezone = DEFAULT_SETTINGS.timezone;
   try {
-    timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || timezone;
+    const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    // Some browsers report "Etc/Unknown", which Intl then refuses as a time zone.
+    if (detected && isValidTimezone(detected)) timezone = detected;
   } catch {
     // Intl unsupported/blocked — keep UTC.
   }

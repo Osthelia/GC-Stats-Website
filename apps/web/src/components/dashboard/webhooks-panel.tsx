@@ -159,7 +159,7 @@ function EndpointDialog({
         const result = editing ? await updateWebhookEndpoint(scope, editing.id, input) : await createWebhookEndpoint(scope, input);
         if (!result.ok) {
           if (result.fieldErrors) setFieldErrors(result.fieldErrors);
-          setFormError(t(`error.${result.error}`, { max: WEBHOOK_LIMITS.endpointsPerKey }));
+          setFormError(t(`error.${result.error}`, { max: WEBHOOK_LIMITS.endpointsPerAccount }));
           return;
         }
         toast.success(editing ? t("updated") : t("created"));
@@ -328,12 +328,18 @@ export function WebhooksPanel({
   deliveries,
   regions,
   keyActive,
+  partnerAccess,
+  accountFull,
 }: {
   scope: WebhookKeyScope;
   endpoints: WebhookEndpointView[];
   deliveries: WebhookDeliveryView[];
   regions: string[];
   keyActive: boolean;
+  /** Without it nothing is sent, so nothing can be added, enabled, tested or redelivered. */
+  partnerAccess: boolean;
+  /** The cap counts the endpoints of every key of the account. */
+  accountFull: boolean;
 }) {
   const t = useTranslations("dashboard.webhooks");
   const router = useRouter();
@@ -368,7 +374,7 @@ export function WebhooksPanel({
 
   async function handleToggle(endpoint: WebhookEndpointView) {
     const result = await run(`toggle-${endpoint.id}`, () => setWebhookEndpointActive(scope, endpoint.id, !endpoint.isActive));
-    if (result && !result.ok) toast.error(t("error.notFound"));
+    if (result && !result.ok) toast.error(t(`error.${result.error}`));
     else if (result) router.refresh();
   }
 
@@ -458,7 +464,7 @@ export function WebhooksPanel({
                 variant="ghost"
                 size="xs"
                 onClick={async () => reportSend(await run(`redeliver-${d.id}`, () => redeliverWebhook(scope, d.id)))}
-                disabled={busy === `redeliver-${d.id}`}
+                disabled={!partnerAccess || busy === `redeliver-${d.id}`}
               >
                 {busy === `redeliver-${d.id}` ? <Spinner /> : <RotateCw />}
                 {t("redeliver")}
@@ -469,7 +475,7 @@ export function WebhooksPanel({
       },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run and reportSend only close over stable setters and the router
-    [t, busy, scope, endpoints],
+    [t, busy, scope, endpoints, partnerAccess],
   );
 
   return (
@@ -487,7 +493,7 @@ export function WebhooksPanel({
             <Button variant="outline" size="icon-sm" onClick={() => router.refresh()} aria-label={t("refresh")}>
               <RefreshCw />
             </Button>
-            <Button size="sm" onClick={() => setDialog({ editing: null })} disabled={!keyActive || endpoints.length >= WEBHOOK_LIMITS.endpointsPerKey}>
+            <Button size="sm" onClick={() => setDialog({ editing: null })} disabled={!keyActive || !partnerAccess || accountFull}>
               <Plus />
               {t("add")}
             </Button>
@@ -496,6 +502,7 @@ export function WebhooksPanel({
         contentClassName="flex flex-col gap-6"
       >
         {!keyActive && <p className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning">{t("keyInactive")}</p>}
+        {!partnerAccess && <p className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning">{t("error.noPartnerAccess")}</p>}
 
         {endpoints.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("empty")}</p>
@@ -556,7 +563,7 @@ export function WebhooksPanel({
                     variant="outline"
                     size="sm"
                     onClick={async () => reportSend(await run(`test-${endpoint.id}`, () => sendWebhookTest(scope, endpoint.id)))}
-                    disabled={busy === `test-${endpoint.id}`}
+                    disabled={!partnerAccess || busy === `test-${endpoint.id}`}
                   >
                     {busy === `test-${endpoint.id}` ? <Spinner /> : <Send />}
                     {busy === `test-${endpoint.id}` ? t("testing") : t("test")}

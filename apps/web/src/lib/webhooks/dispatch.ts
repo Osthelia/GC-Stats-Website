@@ -17,7 +17,8 @@ import crypto from "node:crypto";
 import https from "node:https";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
-import { apiKeys, valorantTables, webhookDeliveries, webhookEndpoints } from "@gc-stats/db";
+import { apiKeys, partnerApiAccounts, valorantTables, webhookDeliveries, webhookEndpoints } from "@gc-stats/db";
+import { partnerAccountOfKey } from "@/lib/partner-api/accounts";
 import { decrypt } from "@/lib/encryption";
 import { queryOpenDataRowsByIds } from "@/lib/opendata/datasets";
 import type { OpenDataDataset, OpenDataRow } from "@/lib/opendata/datasets-meta";
@@ -130,6 +131,7 @@ async function fanOutEvents(): Promise<[number, number]> {
       })
       .from(webhookEndpoints)
       .innerJoin(apiKeys, and(eq(apiKeys.id, webhookEndpoints.apiKeyId), eq(apiKeys.isActive, true), eq(apiKeys.kind, "partner")))
+      .innerJoin(partnerApiAccounts, partnerAccountOfKey())
       .where(eq(webhookEndpoints.isActive, true));
     if (endpoints.length === 0) return [claimed.rows.length, 0];
 
@@ -335,17 +337,22 @@ async function leaseDeliveries(where: ReturnType<typeof sql>, limit: number): Pr
       endpointActive: webhookEndpoints.isActive,
       keyActive: apiKeys.isActive,
       keyKind: apiKeys.kind,
+      accountId: partnerApiAccounts.id,
     })
     .from(webhookDeliveries)
     .innerJoin(webhookEndpoints, eq(webhookEndpoints.id, webhookDeliveries.endpointId))
     .innerJoin(apiKeys, eq(apiKeys.id, webhookEndpoints.apiKeyId))
+    .leftJoin(partnerApiAccounts, partnerAccountOfKey())
     .where(
       inArray(
         webhookDeliveries.id,
         leased.rows.map((r) => r.id),
       ),
     );
-  return rows.map(({ endpointActive, keyActive, keyKind, ...r }) => ({ ...r, usable: endpointActive && keyActive && keyKind === "partner" }));
+  return rows.map(({ endpointActive, keyActive, keyKind, accountId, ...r }) => ({
+    ...r,
+    usable: endpointActive && keyActive && keyKind === "partner" && accountId !== null,
+  }));
 }
 
 async function sendDue(): Promise<{ sent: number; failed: number }> {

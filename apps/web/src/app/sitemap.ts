@@ -46,6 +46,7 @@ const STATIC_PATHS: Array<{ path: string; priority: number; changeFrequency: Cha
   { path: "/transparency", priority: 0.5, changeFrequency: "daily" },
   { path: "/finance", priority: 0.5, changeFrequency: "daily" },
   { path: "/developers-doc", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/developers-doc/guide", priority: 0.2, changeFrequency: "yearly" },
   { path: "/data", priority: 0.2, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
@@ -60,7 +61,7 @@ const TOURNAMENT_TABS = ["", "/matches", "/stats"];
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
+  const siteUrl = process.env.SITE_URL ?? "http://localhost:3100";
   const base = siteUrl.endsWith("/") ? siteUrl.slice(0, -1) : siteUrl;
   const localize = (path: string) => localizedEntry(base, path);
   const perGame = await Promise.all(publicGames().map((game) => gameEntries(game, localize)));

@@ -514,7 +514,7 @@
       "title": "API keys",
       "subtitle": "Create a free public API key to use the GC Stats API in your project.",
       "notice": {
-        "rateLimit": "Public keys are limited to {rate} requests per second per account, shared by all your keys. This limit can change at any time, without notice.",
+        "rateLimit": "Public keys are limited to {rate} requests per minute per account, shared by all your keys. This limit can change at any time, without notice.",
         "stable": "The only way to get a stable limit is to request a partner API key from the GC Stats team.",
         "noWebhooks": "Public keys do not give access to webhooks, they are reserved for partner keys.",
         "requestPartner": "Request a partner API key"
@@ -555,7 +555,8 @@
         "invalid": "Some fields are invalid.",
         "notFound": "This key no longer exists.",
         "network": "Network error, please try again.",
-        "blocked": "Your access to the API has been blocked."
+        "blocked": "Your access to the API has been blocked.",
+        "invalidScopes": "These scopes cannot be granted to this key."
       },
       "blocked": "Your access to the API has been blocked, you can no longer create API keys.",
       "contactDiscord": "Contact us on Discord"
@@ -770,20 +771,6 @@
         "communication": "Communication",
         "design": "Graphic design",
         "esport": "Esports"
-      },
-      "roles": {
-        "president": "President",
-        "coPresident": "Copresident",
-        "leadTech": "Lead Tech",
-        "leadCommunication": "Lead Communication",
-        "leadGraphicDesign": "Lead Graphic Design",
-        "leadValorant": "Lead Valorant Esports",
-        "leadLol": "Lead LoL Esports",
-        "developer": "Developer",
-        "communityManager": "Community Manager",
-        "graphicDesign": "Graphic Design",
-        "valorantEditor": "Valorant Editor",
-        "lolEditor": "LoL Editor"
       }
     },
     "projects": {
@@ -1085,7 +1072,7 @@
       "title": "Public API key",
       "body": "Any GC Stats account can create a free public key in a few seconds, without waiting for us.",
       "step1": "Create it from your account settings, telling us the product or company that will use the data and how.",
-      "step2": "Public keys are limited to a few requests per second, and this limit can change at any time.",
+      "step2": "Public keys are limited to a few requests per minute, and this limit can change at any time.",
       "step3": "Public keys do not give access to webhooks. For a stable limit and webhooks, request a partner key below.",
       "button": "Create a public key"
     },
@@ -2578,7 +2565,8 @@
           "userNotFound": "Account not found.",
           "alreadyHasAccess": "This account already has access to this organization.",
           "openConflict": "An ongoing entry with this role already exists.",
-          "overlap": "Another logo with this theme already covers this period (start: {since}, end: {until})."
+          "overlap": "Another logo with this theme already covers this period (start: {since}, end: {until}).",
+          "unclaimedUnavailable": "An organization without owner cannot be created for now, pick an owner."
         },
         "fieldGames": "Games",
         "viewPublic": "View public page",
@@ -3230,16 +3218,16 @@
     },
     "apiKeys": {
       "title": "API keys",
-      "subtitle": "Every API key issued to any user or organization. Creation and lifecycle management for every key, personal or organization, happen only here.",
+      "subtitle": "Partner keys of every user and organization. Owners with partner access manage their own keys from the dashboard.",
       "searchPlaceholder": "Client name, username, ID…",
       "heading": "API keys",
       "columnUser": "Owner",
       "columnClientName": "Client",
       "columnKey": "Key",
-      "columnRateLimit": "Rate limit",
+      "columnRateLimit": "Rate limit (req/min)",
       "columnRequests": "Requests",
       "columnStatus": "Status",
-      "noRateLimit": "None",
+      "noRateLimit": "Account limit",
       "statusActive": "Active",
       "statusInactive": "Inactive",
       "empty": "No API keys.",
@@ -3269,8 +3257,8 @@
       "ownerOrganizationSearchPlaceholder": "Organization name…",
       "ownerNoResults": "No results.",
       "fieldClientName": "Client name",
-      "fieldRateLimit": "Rate limit",
-      "fieldRateLimitHint": "Allowed requests (leave empty for no limit).",
+      "fieldRateLimit": "Rate limit (req/min)",
+      "fieldRateLimitHint": "Leave empty to only apply the account limit.",
       "cancel": "Cancel",
       "save": "Save",
       "saving": "Saving…",
@@ -3294,13 +3282,16 @@
         "notFound": "Key not found.",
         "userNotFound": "User not found.",
         "organizationNotFound": "Organization not found.",
-        "ownerRequired": "Pick a user or organization."
+        "ownerRequired": "Pick a user or organization.",
+        "noPartnerAccount": "Grant partner access to this owner first, from the Accounts tab."
       },
       "tabs": {
         "partner": "Partner keys",
         "public": "Public keys",
-        "settings": "Settings"
-      }
+        "settings": "Settings",
+        "accounts": "Accounts"
+      },
+      "publicRateLimit": "Shared public limit"
     },
     "apiKeyStats": {
       "title": "API key stats",
@@ -4476,7 +4467,13 @@
           "loadError": "The data could not be loaded."
         },
         "fieldPlacementTo": "To place",
-        "placementToHint": "Last place of a shared placement, such as 6 for 5-6th. Leave empty for a single place."
+        "placementToHint": "Last place of a shared placement, such as 6 for 5-6th. Leave empty for a single place.",
+        "fieldColor": "Color",
+        "color": {
+          "green": "Green",
+          "blue": "Blue",
+          "orange": "Orange"
+        }
       },
       "finalStandings": {
         "heading": "Final standings",
@@ -5580,11 +5577,12 @@
         "sampleTitle": "Examples",
         "conflictSampleTitle": "Conflicts to check by hand",
         "confirmTitle": "Recompute match scores?",
-        "confirmDescription": "{count} matches will get a score, a winner and the \"completed\" status.",
+        "confirmDescription": "{count} matches will get a score, a winner and the \"completed\" status. Completed phases: {phases}.",
         "confirmButton": "Apply",
         "cancel": "Cancel",
-        "applySuccess": "{count} matches updated.",
-        "error": "Recompute failed."
+        "applySuccess": "{count} matches updated, {phases} phases completed.",
+        "error": "Recompute failed.",
+        "phases": "{count, plural, one {# phase to complete} other {# phases to complete}}"
       },
       "ghostMatch": {
         "button": "Uncovered match",
@@ -6103,8 +6101,8 @@
         "keys": "Public keys",
         "enabled": "Public keys enabled",
         "enabledHint": "When off, no public key can be created and existing ones answer 403.",
-        "ratePerSecond": "Requests per second",
-        "ratePerSecondHint": "Per account, shared by all its public keys, between {min} and {max}. Heavy endpoints count several requests.",
+        "ratePerMinute": "Requests per minute",
+        "ratePerMinuteHint": "Per account, shared by all its public keys, between {min} and {max}. Heavy endpoints count several requests.",
         "maxKeysPerUser": "Active keys per account",
         "maxKeysPerUserHint": "Between {min} and {max}.",
         "propagationHint": "Changes reach every server within 15 seconds."
@@ -6210,7 +6208,7 @@
     },
     "publicApiKeys": {
       "title": "Public API keys",
-      "subtitle": "Keys created by users from their settings. Limit of {rate} requests per second per account.",
+      "subtitle": "Keys created by users from their settings. Limit of {rate} requests per minute per account.",
       "searchPlaceholder": "Search by name, description or user",
       "statusFilter": "Status",
       "statusAll": "All",
@@ -6702,9 +6700,171 @@
         "tournamentHasBracket": "This tournament already has a bracket built on GC Stats. Untick the bracket import or choose another tournament.",
         "invalidBracket": "The bracket sent by the site is not consistent."
       }
+    },
+    "partnerAccounts": {
+      "title": "Partner accounts",
+      "subtitle": "Partner API access and the global rate limit shared by all the keys of each account.",
+      "grantButton": "Grant access",
+      "editButton": "Edit",
+      "removeButton": "Remove access",
+      "createTitle": "Grant partner access",
+      "editTitle": "Limit of {name}",
+      "dialogDescription": "This limit is shared by all the partner keys of the account.",
+      "fieldRateLimit": "Global rate limit (req/min)",
+      "fieldRateLimitHint": "Requests per minute for all keys together. Leave empty for no limit.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "columnOwner": "Owner",
+      "columnRateLimit": "Global limit (req/min)",
+      "columnKeys": "Keys",
+      "unlimited": "Unlimited",
+      "empty": "No partner accounts.",
+      "searchPlaceholder": "Search accounts",
+      "removeConfirm": "Remove the partner access of {name}? Their keys will be refused and their webhooks stop until access is granted again.",
+      "saveSuccess": "Account saved.",
+      "removeSuccess": "Access removed.",
+      "error": {
+        "invalid": "Invalid value.",
+        "notFound": "Account not found.",
+        "userNotFound": "User not found.",
+        "organizationNotFound": "Organization not found.",
+        "alreadyPartner": "This owner already has partner access, edit it from the list."
+      }
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "Page guide",
+      "offer": "Take a quick tour of the article editor?",
+      "content": {
+        "title": "Content",
+        "description": "Format with the toolbar: headings, text size, lists, quotes, links and code. Images can be inserted once the article is created."
+      },
+      "cover": {
+        "title": "Images and cover",
+        "description": "Upload your images here and choose the cover."
+      },
+      "relations": {
+        "title": "Related",
+        "description": "Link teams, players and tournaments: the article also appears on their pages."
+      },
+      "status": {
+        "title": "Status and review",
+        "description": "A draft is submitted for review. A reviewer approves it or asks for changes, then it is published, now or at a later date."
+      },
+      "conversation": {
+        "title": "Conversation",
+        "description": "Private exchange between writers and reviewers, with the history of submissions and requested changes."
+      },
+      "create": {
+        "title": "Create the draft",
+        "description": "Once created, you can add images, link teams or players and submit the article for review."
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "Your dashboard",
+        "description": "Everything your organization manages on GC Stats is here. This tour takes less than a minute."
+      },
+      "organization": {
+        "title": "Organization",
+        "description": "Switch between your organizations and your personal spaces here."
+      },
+      "game": {
+        "title": "Game",
+        "description": "Some pages, such as members and news, are separate for each game."
+      },
+      "people": {
+        "title": "Your team",
+        "description": "Members are credited publicly. Access lets an account log in. Adding one does not give the other."
+      },
+      "content": {
+        "title": "Content",
+        "description": "News articles and production credits."
+      },
+      "broadcast": {
+        "title": "Broadcast",
+        "description": "Your stream channels and the VODs of your matches."
+      },
+      "help": {
+        "title": "Need help?",
+        "description": "This button replays the tour. Some pages also have a How it works button with your own data."
+      }
+    },
+    "rolesExplainer": {
+      "intro": "Permissions are never given to an account directly. An account holds roles, and roles hold permissions.",
+      "exampleWith": "Example with",
+      "accountStep": "1. Account",
+      "accountHint": "Someone with an access to the dashboard.",
+      "holds": "Holds",
+      "rolesStep": "2. Access roles",
+      "rolesHint": "An account can hold several roles.",
+      "noRole": "No role",
+      "gives": "Which gives",
+      "permissionsStep": "3. What this account can do",
+      "permissionCount": "{count, plural, =0 {No permission} one {# permission} other {# permissions}}",
+      "ceiling": "Never more than what GC Stats unlocked for your organization.",
+      "ceilingLinked": "Roles never go beyond what GC Stats unlocked. Organizations linked to a team always get the stream, member and people permissions, and never the news ones.",
+      "verdict": {
+        "owner": "{name} is an owner: every permission unlocked for the organization, whatever the roles.",
+        "union": "{name} holds several roles: their permissions add up.",
+        "single": "{name} can do what this role allows, nothing more.",
+        "none": "{name} can open the dashboard but has no role, so no permission.",
+        "noneLinked": "{name} has no role, but still gets the permissions of every organization linked to a team."
+      }
+    },
+    "streamsExplainer": {
+      "intro": "Adding a channel is not enough: it appears on a match page only once linked to that match.",
+      "exampleWith": "Example with",
+      "channelStep": "1. Channel",
+      "channelHint": "Its name, platform, address and language.",
+      "noChannel": "No channel yet",
+      "link": "Link to matches",
+      "matchStep": "2. Match pages",
+      "matchHint": "The channel is shown on the page of each linked match.",
+      "linkCount": "{count, plural, =0 {No linked match} one {# linked match} other {# linked matches}}",
+      "verdict": {
+        "noChannel": "Add a channel first, then link it to your matches.",
+        "linked": "{name} is shown on its linked matches.",
+        "unlinked": "{name} is not shown anywhere yet: link it to a match."
+      },
+      "vodTitle": "After the match",
+      "vod": "Replays are added on the VODs page, for a whole match or a single map."
+    },
+    "explainer": {
+      "titleColumn": "Title",
+      "accessRoleColumn": "Access role",
+      "intro": "A member is credited publicly. An access lets an account log in to the dashboard. One does not give the other.",
+      "exampleWith": "Example with",
+      "empty": "Add a member or grant an access to see how it works with your own people.",
+      "memberStep": "1. Member (public credit)",
+      "memberTitle": "{name}, title: {title}",
+      "notMember": "{name} is not a member",
+      "visible": "Shown on the public page of the organization.",
+      "hidden": "Not shown on the public page of the organization.",
+      "linked": "Linked account: {account}",
+      "notLinked": "No linked account",
+      "linkAccount": "Link an account",
+      "openMembers": "Open Members",
+      "accessStep": "2. Access (dashboard login)",
+      "accessTitle": "Access role: {role}",
+      "noAccess": "No access",
+      "canLogIn": "Can open the dashboard of the organization.",
+      "cannotLogIn": "Cannot open the dashboard of the organization.",
+      "grantAccess": "Grant access",
+      "verdict": {
+        "noAccount": "{name} is credited on the public page but cannot log in: no account is linked.",
+        "noAccess": "The account of {name} is linked but has no access yet. Linking an account is not enough.",
+        "both": "{name} is shown on the public page and can log in. The title and the access role are independent.",
+        "accessOnly": "{name} can log in but is not shown on the public page: they are not a member."
+      },
+      "ruleTitle": "Shortcut: automatic rule",
+      "ruleText": "A title can give an access role. It applies when a member with this title is added or gets an account linked. It never replaces a role already held.",
+      "noRule": "No rule is active (the default).",
+      "rule": "Title {title} gives the access role {role}.",
+      "manageRules": "Manage rules",
+      "ownersOnly": "Only owners can change these rules."
+    },
     "nav": {
       "brand": "Dashboard",
       "overview": "Overview",
@@ -7191,10 +7351,10 @@
       "readOnlyHint": "You don't have permission to manage this organization's API keys.",
       "columnClientName": "Client",
       "columnKey": "Key",
-      "columnRateLimit": "Rate limit",
+      "columnRateLimit": "Rate limit (req/min)",
       "columnRequests": "Requests",
       "columnStatus": "Status",
-      "noRateLimit": "None",
+      "noRateLimit": "Account limit",
       "statusActive": "Active",
       "statusInactive": "Inactive",
       "empty": "No API keys.",
@@ -7203,7 +7363,7 @@
       "overviewRequests": "Requests this month",
       "overviewAvgResponse": "Avg. response time",
       "overviewErrorRate": "Error rate",
-      "createHint": "API keys are issued by a GC Stats admin. Contact one to get a new key created for this organization: you can regenerate an existing key's secret and check its usage stats here.",
+      "createHint": "Create as many keys as you need, each with its own limit. All of them together can never exceed the account limit. Partner access and its limit are granted by a GC Stats admin.",
       "statsButton": "Stats",
       "cancel": "Cancel",
       "regenerateButton": "Regenerate",
@@ -7216,15 +7376,37 @@
       "done": "Done",
       "msValue": "{value} ms",
       "error": {
-        "notFound": "Key not found."
+        "notFound": "Key not found.",
+        "required": "This field is required.",
+        "tooLong": "Too long.",
+        "invalid": "Invalid value.",
+        "noPartnerAccount": "This account has no partner API access.",
+        "regenerateRequired": "An admin has seen this key. Regenerate it before granting permissions."
       },
       "kindPublic": "Public",
-      "publicRateLimit": "Shared public limit"
+      "publicRateLimit": "Shared public limit",
+      "createButton": "Create key",
+      "editButton": "Edit",
+      "deleteButton": "Delete",
+      "createTitle": "Create an API key",
+      "createDescription": "The full key is shown only once, right after creation.",
+      "editTitle": "Edit API key",
+      "editDescription": "Name and rate limit can be changed without regenerating the key.",
+      "fieldClientName": "Client name",
+      "fieldRateLimit": "Rate limit (req/min)",
+      "fieldRateLimitHint": "Leave empty to only apply the account limit. All your keys together can never exceed the account limit.",
+      "save": "Save",
+      "createSuccess": "API key created.",
+      "updateSuccess": "API key updated.",
+      "deleteSuccess": "Key deleted.",
+      "deleteConfirm": "Permanently delete the key \"{name}\" and its webhooks? Any app using it will stop working immediately.",
+      "accountLimit": "Account limit (req/min)",
+      "unlimited": "Unlimited"
     },
     "myApiKeys": {
       "title": "My API keys",
       "subtitle": "Personal API keys issued to your account.",
-      "createHint": "API keys are issued by a GC Stats admin. Contact one to get a new key created for your account: you can regenerate an existing key's secret and check its usage stats here."
+      "createHint": "Create as many keys as you need, each with its own limit. All of them together can never exceed your account limit. Partner access and its limit are granted by a GC Stats admin."
     },
     "apiKeyStats": {
       "title": "API key stats",
@@ -7650,7 +7832,7 @@
       "removeTeam": "Remove {name}",
       "error": {
         "notFound": "This endpoint or key no longer exists.",
-        "tooManyEndpoints": "At most {max} endpoints per API key.",
+        "tooManyEndpoints": "At most {max} webhook endpoints per account, all API keys together.",
         "keyInactive": "This API key is inactive, no webhook can be added.",
         "invalid": "Some fields are invalid.",
         "network": "Network error, please try again.",
@@ -7685,7 +7867,8 @@
         },
         "kind": {
           "invalid": "Pick a valid type."
-        }
+        },
+        "noPartnerAccess": "Partner access was removed: webhooks are not sent and none can be added or enabled."
       },
       "kind": {
         "label": "Type",
@@ -10204,6 +10387,14 @@
       },
       "helpTitle": "Need help?",
       "helpText": "Tell us about a wrong answer or an error on our Discord, with the reference shown under the message."
+    },
+    "copy": {
+      "curl": "Copy as cURL",
+      "json": "Copy JSON",
+      "help": "Runs this same query through the API. Replace YOUR_API_KEY with your key, created in your settings. The key needs the “Data Explorer queries” permission.",
+      "docs": "API docs",
+      "copied": "Query copied",
+      "failed": "Could not copy"
     }
   },
   "apiDocs": {
@@ -10226,7 +10417,9 @@
     "apiKeyRequired": "Enter your API key to send a request.",
     "required": "This parameter is required.",
     "responseShape": "Response shape",
-    "statusCodes": "Status codes"
+    "statusCodes": "Status codes",
+    "body": "Request body (JSON)",
+    "bodyInvalid": "The body must be valid JSON"
   },
   "rosterAnnouncement": {
     "join": "Arrival announcement",
@@ -10281,5 +10474,156 @@
         "empty": "No result for {team} yet."
       }
     }
+  },
+  "apiGuide": {
+    "title": "API guide",
+    "subtitle": "Keys, rate limits, errors and webhooks. Routes and response shapes are in the API reference.",
+    "back": "Developer docs",
+    "reference": "API reference",
+    "card": {
+      "title": "API guide",
+      "body": "How to authenticate, what the rate limits and errors are, and how to receive and verify webhooks.",
+      "badge": "Read the guide"
+    },
+    "basics": {
+      "title": "Basics",
+      "intro": "The API is read only and returns JSON. Each route belongs to a game and a version:",
+      "versions": "Newer versions of a route add data without changing the older ones.",
+      "legacy": "Older URLs without a game (/api/v1, /api/v2, /api/v3) still work and point to Valorant.",
+      "cache": "Responses may be cached for up to 60 seconds, there is no need to call the same URL more often."
+    },
+    "auth": {
+      "title": "Authentication",
+      "intro": "Every request must carry your key in the x-api-key header.",
+      "kinds": "There are two kinds of keys, partner keys and public keys. Both use the same header and reach the same routes.",
+      "unauthorized": "A missing, unknown or inactive key answers 401.",
+      "forbidden": "A suspended key, disabled public keys or a removed partner access answer 403."
+    },
+    "limits": {
+      "title": "Rate limits",
+      "intro": "Limits are counted per minute. They apply to an account, not to a single request source.",
+      "partner": "Partner keys share the budget of their account or organization. A key can also have its own lower limit. Some accounts have no limit.",
+      "public": "All your public keys share {rate} requests per minute. Creating more keys does not raise it, and this value can change at any time.",
+      "cost": "Looking up a team, a player or an organization counts as {cost} requests (teams, players and organization routes by id or by name, Valorant V2 and League of Legends).",
+      "retry": "Over a limit, the API answers 429. Retry-After gives the seconds to wait, and scope tells which limit was hit (account or key)."
+    },
+    "errors": {
+      "title": "Errors",
+      "intro": "Every error uses the matching HTTP status and a JSON body with an error message.",
+      "code": "Status",
+      "meaning": "Meaning",
+      "status400": "Invalid parameter (for example a non numeric id, a date outside the YYYY-MM-DD format or an unknown value).",
+      "status401": "Missing x-api-key header, or unknown or inactive key.",
+      "status403": "Suspended key, public keys disabled, or partner access removed.",
+      "status404": "Resource not found, or data not available for this game.",
+      "status429": "Rate limit exceeded.",
+      "status500": "Internal error."
+    },
+    "partnerKeys": {
+      "title": "Partner keys",
+      "intro": "Partner access is granted by the GC Stats team to an account or an organization. It gives its own rate limit and webhooks.",
+      "manage": "Once you have access, you create, rename, regenerate and delete your keys yourself from the Dashboard.",
+      "permission": "For an organization, you need the permission to manage API keys.",
+      "secret": "A key is shown only once, when it is created or regenerated. Copy it right away. Regenerating stops the old key immediately.",
+      "stats": "Each key has a statistics page: request volume, latency, errors and routes called.",
+      "remove": "Deleting a key also deletes its webhooks.",
+      "link": "Open my API keys"
+    },
+    "publicKeys": {
+      "title": "Public keys",
+      "intro": "Any GC Stats account can create a free public key from its settings, without waiting for the team.",
+      "fields": "You give the product or company that will use the data ({nameMin} to {nameMax} characters) and a description of the usage ({usageMin} to {usageMax} characters).",
+      "max": "Active keys per account: {max} at most. A suspended key still takes a slot.",
+      "secret": "A public key is shown only once and cannot be regenerated. Revoke it and create a new one instead.",
+      "noWebhooks": "Public keys have no webhooks.",
+      "status": "Status",
+      "effect": "What it means",
+      "active": "Active",
+      "activeEffect": "The key works. You can revoke it at any time.",
+      "revoked": "Revoked",
+      "revokedEffect": "The key no longer works and its slot is free.",
+      "suspended": "Suspended",
+      "suspendedEffect": "Suspended by the team: it answers 403 and you cannot revoke it. Contact us on Discord to have it reinstated.",
+      "blocked": "If the team blocks the API access of your account, all your public keys are revoked and you cannot create new ones.",
+      "link": "Create a public key"
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "intro": "Instead of polling the API, a partner key can register HTTPS endpoints: GC Stats then sends a POST to them when data changes.",
+      "manageTitle": "Managing endpoints",
+      "managePersonal": "Personal keys: in the Dashboard, open API keys then Webhooks.",
+      "manageOrganization": "Organization keys: open Webhooks in the sidebar of the organization. You need the permission to manage API keys.",
+      "endpointLimit": "An account or organization can have up to {max} endpoints, all keys together.",
+      "actions": "For each endpoint you can edit it, enable or disable it, send a test, show or renew its secret, and delete it. Recent deliveries can be sent again.",
+      "keyRemoved": "Deleting or deactivating a key deletes its endpoints.",
+      "urlTitle": "Endpoint URL",
+      "urlHttps": "The URL must use HTTPS.",
+      "urlPublic": "It must point to a public address. Local and private addresses are refused, and checked again at each delivery.",
+      "urlFormat": "No username or password, and {max} characters at most.",
+      "urlRedirect": "Redirects are not followed.",
+      "kindTitle": "Endpoint types",
+      "kindStandard": "Standard: a signed JSON POST with the events you choose.",
+      "kindDiscord": "Discord: takes a Discord webhook URL, only receives roster.updated and posts the tweet link in your channel, without signature.",
+      "eventsTitle": "Events",
+      "event": "Event",
+      "sentWhen": "Sent when",
+      "events": {
+        "match_created": "A match is created.",
+        "match_updated": "A match changes, including the score or status of one of its maps.",
+        "tournament_created": "A tournament is created.",
+        "tournament_updated": "A tournament changes.",
+        "team_updated": "A team changes.",
+        "player_updated": "A player changes.",
+        "roster_updated": "A roster change is validated by our team."
+      },
+      "delivery": "Changes are sent about every minute. The payload holds the entity as it is when the delivery is queued, not a diff. Hidden or deleted entities are never sent.",
+      "order": "Deliveries may arrive out of order: rely on occurred_at and on the data itself.",
+      "valorantOnly": "Webhooks cover Valorant data only.",
+      "filtersTitle": "Filters",
+      "filtersIntro": "An empty filter lets everything through. All the filters you set must match.",
+      "filterRegions": "Tournament regions ({max} at most): match and tournament events only.",
+      "filterOfficial": "Official, unofficial or both: match and tournament events only.",
+      "filterTeams": "Teams ({max} at most): every event, including the players currently in these teams.",
+      "filterNoTournament": "A match without a tournament is left out as soon as a region or official filter is set.",
+      "requestTitle": "Request",
+      "header": "Header",
+      "value": "Value",
+      "headerEvent": "The event name.",
+      "headerDelivery": "Delivery id. It stays the same on retries: use it to ignore duplicates.",
+      "headerTimestamp": "Unix time of the attempt, in seconds.",
+      "headerSignature": "sha256= followed by the signature in hexadecimal.",
+      "payloadExample": "Payload example",
+      "payloadData": "For match, tournament, team and player events, data has the same fields as the matching OpenData dataset. region and official are only present on match and tournament events.",
+      "rosterExample": "Roster change",
+      "pingExample": "Test sent from the Dashboard",
+      "signatureTitle": "Verifying signatures",
+      "signatureIntro": "Each standard endpoint has its own secret (it starts with whsec_), used to sign every delivery:",
+      "verifyRaw": "Compute the signature over the raw body, exactly as received.",
+      "verifyCompare": "Compare it with a constant time comparison.",
+      "verifyAge": "Reject old timestamps (more than 5 minutes for example) to block replays.",
+      "retryTitle": "Responses and retries",
+      "respond": "Answer with a 2xx status within 10 seconds, then do the heavy work afterwards.",
+      "retries": "A failed delivery is retried after 1 minute, 5 minutes, 30 minutes, 2 hours then 6 hours. After these 6 attempts it is marked as failed. A failed test is not retried.",
+      "disable": "After 20 failed attempts in a row, the endpoint is switched off. Fix it, then enable it again. A 429 answer does not count.",
+      "history": "Finished deliveries are kept for 30 days."
+    }
+  },
+  "apiKeyScopes": {
+    "label": "Scopes",
+    "query": {
+      "name": "Data Explorer queries",
+      "description": "Read the Data Explorer views and run queries within your limits."
+    },
+    "ask": {
+      "name": "Data Explorer questions",
+      "description": "Ask questions in plain language: uses your included questions or your model keys."
+    },
+    "organizations": {
+      "name": "Charge organizations",
+      "description": "Charge questions to your organizations, using their questions or model keys."
+    },
+    "edit": "Scopes ({count})",
+    "save": "Save",
+    "cancel": "Cancel"
   }
 }

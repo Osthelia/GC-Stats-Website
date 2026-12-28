@@ -14,16 +14,15 @@ import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Input } from "@osthelia/dashboard-ui/components/input";
-import { Segmented } from "@osthelia/dashboard-ui/components/segmented";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
 import { AdminField } from "@/components/admin/admin-field";
-import { AdminRemoteSelect } from "@/components/admin/admin-remote-select";
-import { searchUsersForLink } from "@/actions/admin-players";
-import { createApiKey, searchOrganizationsForApiKey, updateApiKeyMeta, type ApiKeyFieldErrors, type ApiKeyOwner } from "@/actions/admin-api-keys";
+import { OwnerPicker } from "@/components/admin/owner-picker";
+import { createApiKey, updateApiKeyMeta } from "@/actions/admin-api-keys";
+import type { ApiKeyOwner } from "@/lib/partner-api/accounts";
+import type { ApiKeyFieldErrors } from "@/lib/partner-api/validation";
 import type { AdminApiKeyRow } from "@/lib/admin-api-keys";
 
 type FormState = { clientName: string; rateLimit: string };
-type OwnerType = "user" | "organization";
 
 function emptyState(): FormState {
   return { clientName: "", rateLimit: "" };
@@ -52,9 +51,7 @@ export function ApiKeyDialog({
   const [isPending, startTransition] = useTransition();
   const [fieldErrors, setFieldErrors] = useState<ApiKeyFieldErrors>({});
   const [form, setForm] = useState<FormState>(emptyState());
-  const [ownerType, setOwnerType] = useState<OwnerType>("user");
-  const [ownerUser, setOwnerUser] = useState<{ id: string; username: string | null } | null>(null);
-  const [ownerOrg, setOwnerOrg] = useState<{ id: number; name: string } | null>(null);
+  const [pickedOwner, setPickedOwner] = useState<ApiKeyOwner | null>(null);
   const [ownerError, setOwnerError] = useState(false);
 
   // Opened with a fixed userId (a user's own admin page) → no owner picker at all.
@@ -64,9 +61,7 @@ export function ApiKeyDialog({
     if (open) {
       setForm(apiKey ? stateFromKey(apiKey) : emptyState());
       setFieldErrors({});
-      setOwnerType("user");
-      setOwnerUser(null);
-      setOwnerOrg(null);
+      setPickedOwner(null);
       setOwnerError(false);
     }
   }, [open, apiKey]);
@@ -81,6 +76,13 @@ export function ApiKeyDialog({
       startTransition(async () => {
         const result = await updateApiKeyMeta(apiKey.id, form);
         if (!result.ok) {
+          // The owner can delete the key while this dialog is open.
+          if (result.error) {
+            toast.error(t(`error.${result.error}`));
+            onOpenChange(false);
+            router.refresh();
+            return;
+          }
           setFieldErrors(result.fieldErrors);
           return;
         }
@@ -91,27 +93,16 @@ export function ApiKeyDialog({
       return;
     }
 
-    let owner: ApiKeyOwner;
-    if (ownerFixed && userId) {
-      owner = { type: "user", userId };
-    } else if (ownerType === "user") {
-      if (!ownerUser) {
-        setOwnerError(true);
-        return;
-      }
-      owner = { type: "user", userId: ownerUser.id };
-    } else {
-      if (!ownerOrg) {
-        setOwnerError(true);
-        return;
-      }
-      owner = { type: "organization", organizationId: ownerOrg.id };
+    const owner: ApiKeyOwner | null = ownerFixed && userId ? { type: "user", userId } : pickedOwner;
+    if (!owner) {
+      setOwnerError(true);
+      return;
     }
 
     startTransition(async () => {
       const result = await createApiKey(owner, form);
       if (!result.ok) {
-        if (result.error === "userNotFound" || result.error === "organizationNotFound") {
+        if (result.error) {
           toast.error(t(`error.${result.error}`));
           return;
         }
@@ -135,46 +126,7 @@ export function ApiKeyDialog({
         </DialogHeader>
 
         <div className="flex flex-col gap-4 py-2">
-          {!apiKey && !ownerFixed && (
-            <AdminField label={t("fieldOwner")} htmlFor="ak-owner" required error={ownerError ? t("error.ownerRequired") : undefined}>
-              <div className="flex flex-col gap-2">
-                <Segmented
-                  label={t("fieldOwner")}
-                  value={ownerType}
-                  onValueChange={setOwnerType}
-                  options={[
-                    { value: "user", label: t("ownerUser") },
-                    { value: "organization", label: t("ownerOrganization") },
-                  ]}
-                />
-                {ownerType === "user" ? (
-                  <AdminRemoteSelect
-                    id="ak-owner"
-                    invalid={ownerError}
-                    value={ownerUser ? { value: ownerUser.id, label: ownerUser.username ?? ownerUser.id } : null}
-                    onChange={(option) => setOwnerUser(option ? { id: option.value, username: option.label } : null)}
-                    search={async (query) =>
-                      (await searchUsersForLink(query)).map((u) => ({ value: u.id, label: u.username ?? u.id, description: u.email ?? undefined }))
-                    }
-                    placeholder={t("ownerUserPlaceholder")}
-                    searchPlaceholder={t("ownerUserSearchPlaceholder")}
-                    emptyLabel={t("ownerNoResults")}
-                  />
-                ) : (
-                  <AdminRemoteSelect
-                    id="ak-owner"
-                    invalid={ownerError}
-                    value={ownerOrg ? { value: String(ownerOrg.id), label: ownerOrg.name } : null}
-                    onChange={(option) => setOwnerOrg(option ? { id: Number(option.value), name: option.label } : null)}
-                    search={async (query) => (await searchOrganizationsForApiKey(query)).map((o) => ({ value: String(o.id), label: o.name }))}
-                    placeholder={t("ownerOrganizationPlaceholder")}
-                    searchPlaceholder={t("ownerOrganizationSearchPlaceholder")}
-                    emptyLabel={t("ownerNoResults")}
-                  />
-                )}
-              </div>
-            </AdminField>
-          )}
+          {!apiKey && !ownerFixed && <OwnerPicker onChange={setPickedOwner} invalid={ownerError} />}
           <AdminField label={t("fieldClientName")} htmlFor="ak-client-name" required error={err("clientName")}>
             <Input id="ak-client-name" value={form.clientName} onChange={(e) => set("clientName", e.target.value)} aria-invalid={!!fieldErrors.clientName} />
           </AdminField>

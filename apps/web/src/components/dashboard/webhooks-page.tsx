@@ -16,8 +16,11 @@ import { Card, CardContent } from "@osthelia/dashboard-ui/components/card";
 import { PageHeader } from "@osthelia/dashboard-ui/components/page-header";
 import { WebhooksPanel } from "@/components/dashboard/webhooks-panel";
 import { WebhookKeySelect } from "@/components/dashboard/webhook-key-select";
-import { listRecentWebhookDeliveries, listWebhookEndpoints, listWebhookRegions } from "@/lib/webhooks/endpoints";
+import { getCurrentUserId } from "@/lib/session";
+import { countOwnerWebhookEndpoints, listRecentWebhookDeliveries, listWebhookEndpoints, listWebhookRegions } from "@/lib/webhooks/endpoints";
+import { WEBHOOK_LIMITS } from "@/lib/webhooks/shared";
 import { parseEntityId } from "@/lib/entity-id";
+import { getPartnerAccount, type ApiKeyOwner } from "@/lib/partner-api/accounts";
 import type { DashboardApiKeyRow } from "@/lib/dashboard-api-keys";
 
 export async function DashboardWebhooksPage({
@@ -39,6 +42,12 @@ export async function DashboardWebhooksPage({
   const requestedId = requestedKey ? parseEntityId(requestedKey) : null;
   const selected = partnerKeys.find((k) => k.id === requestedId) ?? partnerKeys[0] ?? null;
 
+  const owner: ApiKeyOwner | null = !selected
+    ? null
+    : organizationId === null
+      ? { type: "user", userId: (await getCurrentUserId())! }
+      : { type: "organization", organizationId };
+  const [accountEndpoints, account] = owner ? await Promise.all([countOwnerWebhookEndpoints(owner), getPartnerAccount(owner)]) : [0, null];
   const [endpoints, deliveries, regions] = selected
     ? await Promise.all([listWebhookEndpoints(selected.id), listRecentWebhookDeliveries(selected.id), listWebhookRegions()])
     : [[], [], []];
@@ -69,6 +78,8 @@ export async function DashboardWebhooksPage({
           deliveries={deliveries}
           regions={regions}
           keyActive={selected.isActive}
+          partnerAccess={account !== null}
+          accountFull={accountEndpoints >= WEBHOOK_LIMITS.endpointsPerAccount}
         />
       )}
     </div>

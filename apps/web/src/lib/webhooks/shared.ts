@@ -38,7 +38,7 @@ export const WEBHOOK_OFFICIAL_FILTERS = ["all", "official", "unofficial"] as con
 export type WebhookOfficialFilter = (typeof WEBHOOK_OFFICIAL_FILTERS)[number];
 
 export const WEBHOOK_LIMITS = {
-  endpointsPerKey: 10,
+  endpointsPerAccount: 10,
   urlMaxLength: 500,
   descriptionMaxLength: 200,
   filterRegions: 20,

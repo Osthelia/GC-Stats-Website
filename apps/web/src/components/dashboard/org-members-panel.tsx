@@ -23,6 +23,9 @@ import { AdminInfoHint } from "@/components/admin/admin-info-hint";
 import { CountryFlag } from "@/components/admin/country-flag";
 import { OrgMemberDialog } from "@/components/dashboard/org-member-dialog";
 import { OrgMemberLinkDialog } from "@/components/dashboard/org-member-link-dialog";
+import { OrgAccessExplainer } from "@/components/dashboard/org-access-explainer";
+import { OrgAccessDialog } from "@/components/dashboard/org-access-dialog";
+import type { getExplainerData } from "@/lib/access-explainer-data";
 import { EditPersonProfileDialog } from "@/components/dashboard/edit-person-profile-dialog";
 import { deleteDashboardOrganizationMembership } from "@/actions/dashboard-organizations";
 import { ORGANIZATION_MEMBER_ROLES } from "@/lib/organization-roles";
@@ -41,6 +44,8 @@ export function OrgMembersPanel({
   canCreatePerson,
   canLinkUser,
   canEditProfile,
+  explainer,
+  isOwner,
 }: {
   organizationId: number;
   title: string;
@@ -49,10 +54,13 @@ export function OrgMembersPanel({
   canCreatePerson: boolean;
   canLinkUser: boolean;
   canEditProfile: boolean;
+  explainer: Awaited<ReturnType<typeof getExplainerData>>;
+  isOwner: boolean;
 }) {
   const game = useGame();
   const t = useTranslations("admin.organizations.edit");
   const tMembers = useTranslations("dashboard.members");
+  const tExplainer = useTranslations("dashboard.explainer");
   const locale = useLocale();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -60,6 +68,7 @@ export function OrgMembersPanel({
   const [creating, setCreating] = useState(false);
   const [deleting, setDeleting] = useState<AdminOrganizationMember | null>(null);
   const [linking, setLinking] = useState<AdminOrganizationMember | null>(null);
+  const [newAccessUser, setNewAccessUser] = useState<{ id: string; username: string | null } | null>(null);
   const [status, setStatus] = useState<StatusFilter>("all");
 
   // Calendar dates (no time, no timezone), so no timezone aware <FormattedDate>.
@@ -101,7 +110,7 @@ export function OrgMembersPanel({
       {
         id: "role",
         accessorFn: (member) => ORGANIZATION_MEMBER_ROLES.indexOf(member.role as (typeof ORGANIZATION_MEMBER_ROLES)[number]),
-        header: ({ column }) => <SortHeader column={column}>{t("memberAddRole")}</SortHeader>,
+        header: ({ column }) => <SortHeader column={column}>{tExplainer("titleColumn")}</SortHeader>,
         cell: ({ row }) => <Badge variant="outline">{t(`role.${row.original.role}` as "role.owner")}</Badge>,
       },
       {
@@ -185,7 +194,7 @@ export function OrgMembersPanel({
     ],
     // formatDate only changes with the locale.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [canManage, canLinkUser, canEditProfile, organizationId, locale, t, tMembers],
+    [canManage, canLinkUser, canEditProfile, organizationId, locale, t, tMembers, tExplainer],
   );
 
   return (
@@ -195,12 +204,24 @@ export function OrgMembersPanel({
           {title}
           <AdminInfoHint>{tMembers("hint")}</AdminInfoHint>
         </h1>
-        {canManage && (
-          <Button onClick={() => setCreating(true)}>
-            <PlusIcon />
-            {t("memberAddTitle")}
-          </Button>
-        )}
+        <div className="flex flex-wrap gap-2">
+          <OrgAccessExplainer
+            organizationId={organizationId}
+            members={explainer.members}
+            grants={explainer.grants}
+            rules={explainer.rules}
+            isOwner={isOwner}
+            linkGame={game}
+            onLinkAccount={canLinkUser ? (target) => setLinking(members.find((member) => member.personId === target.personId) ?? null) : undefined}
+            onGrantAccess={canManage ? (account) => setNewAccessUser({ id: account.userId, username: account.username }) : undefined}
+          />
+          {canManage && (
+            <Button onClick={() => setCreating(true)}>
+              <PlusIcon />
+              {t("memberAddTitle")}
+            </Button>
+          )}
+        </div>
       </div>
 
       {!canManage && <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{tMembers("readOnlyHint")}</p>}
@@ -246,6 +267,15 @@ export function OrgMembersPanel({
         canCreatePerson={canCreatePerson}
       />
       <OrgMemberDialog organizationId={organizationId} member={null} open={creating} onOpenChange={setCreating} canCreatePerson={canCreatePerson} />
+      <OrgAccessDialog
+        organizationId={organizationId}
+        grant={null}
+        initialUser={newAccessUser}
+        open={newAccessUser !== null}
+        onOpenChange={(open) => !open && setNewAccessUser(null)}
+        roles={explainer.roles}
+        canGrantOwner={isOwner}
+      />
       <OrgMemberLinkDialog organizationId={organizationId} member={linking} onOpenChange={(open) => !open && setLinking(null)} />
 
       <AdminConfirmDialog

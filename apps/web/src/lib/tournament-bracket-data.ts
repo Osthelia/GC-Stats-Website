@@ -19,6 +19,7 @@ import { listTournamentStages, type AdminContainerRow } from "@/lib/admin-tourna
 import { getStageEditorData, type EditorMatch, type EditorEdge } from "@/lib/admin-bracket-editor-data";
 import { computeContainerStandings, type GroupStandingsEntry } from "@/lib/bracket/standings";
 import { getContainerAdvancementRules, getMatchAdvancementRules } from "@/lib/bracket/container-qualifications";
+import type { QualificationColor } from "@/lib/qualification-color";
 import { getStageFinalStandings } from "@/lib/bracket/final-standings";
 import { parseGroupConfig } from "@/lib/bracket/config-types";
 import { getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
@@ -125,7 +126,7 @@ export type PublicStandingsRow = GroupStandingsEntry & {
   logoUrlLight: string | null;
 };
 
-export type PublicQualificationRule = { rankFrom: number; rankTo: number; label: string; url: string };
+export type PublicQualificationRule = { rankFrom: number; rankTo: number; color: QualificationColor; label: string; url: string };
 
 /** A bracket match's winner/loser advancing to another container — rendered as a V1-style "Qualified" slot after the match. `entrantName` is null until the match is decided. */
 export type PublicMatchQualifier = {
@@ -330,6 +331,7 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
           qualificationRules = advancementRules.map((r) => ({
             rankFrom: r.rankFrom,
             rankTo: r.rankTo,
+            color: r.color,
             label: r.destinationContainerName ? `${r.destinationTournamentName} · ${r.destinationContainerName}` : r.destinationTournamentName,
             url: `/tournaments/${r.destinationTournamentId}/${slugify(r.destinationTournamentName)}${r.destinationStageId !== null ? `?stage=${r.destinationStageId}` : ""}`,
           }));

@@ -514,7 +514,7 @@
       "title": "APIキー",
       "subtitle": "無料の公開APIキーを作成して、プロジェクトでGC Stats APIを利用できます。",
       "notice": {
-        "rateLimit": "公開キーは、アカウントごとに毎秒{rate}リクエストに制限され、すべてのキーで共有されます。この制限は予告なくいつでも変更される場合があります。",
+        "rateLimit": "公開キーは、アカウントごとに毎分{rate}リクエストに制限され、すべてのキーで共有されます。この制限は予告なくいつでも変更される場合があります。",
         "stable": "安定した上限を得る唯一の方法は、GC Statsチームにパートナー APIキーをリクエストすることです。",
         "noWebhooks": "公開キーではwebhookを利用できません。webhookはパートナーキー専用です。",
         "requestPartner": "パートナーAPIキーをリクエスト"
@@ -555,7 +555,8 @@
         "invalid": "一部の項目が無効です。",
         "notFound": "このキーはもう存在しません。",
         "network": "ネットワークエラーです。もう一度お試しください。",
-        "blocked": "APIへのアクセスがブロックされました。"
+        "blocked": "APIへのアクセスがブロックされました。",
+        "invalidScopes": "このキーにはこれらの権限を付与できません。"
       },
       "blocked": "APIへのアクセスがブロックされたため、APIキーを作成できなくなりました。",
       "contactDiscord": "Discordでお問い合わせ"
@@ -770,20 +771,6 @@
         "communication": "広報",
         "design": "グラフィックデザイン",
         "esport": "eスポーツ"
-      },
-      "roles": {
-        "president": "代表",
-        "coPresident": "共同代表",
-        "leadTech": "技術リード",
-        "leadCommunication": "広報リード",
-        "leadGraphicDesign": "グラフィックデザインリード",
-        "leadValorant": "Valorant eスポーツリード",
-        "leadLol": "LoL eスポーツリード",
-        "developer": "開発担当",
-        "communityManager": "コミュニティマネージャー",
-        "graphicDesign": "グラフィックデザイン担当",
-        "valorantEditor": "Valorant 編集担当",
-        "lolEditor": "LoL 編集担当"
       }
     },
     "projects": {
@@ -1085,7 +1072,7 @@
       "title": "公開APIキー",
       "body": "GC Statsアカウントがあれば誰でも、私たちを待つことなく数秒で無料の公開キーを作成できます。",
       "step1": "アカウント設定から作成し、データを利用する製品または会社と、その用途をお知らせください。",
-      "step2": "公開キーは毎秒数リクエストに制限されており、この上限はいつでも変更される場合があります。",
+      "step2": "公開キーは毎分数リクエストに制限されており、この上限はいつでも変更される場合があります。",
       "step3": "公開キーではwebhookを利用できません。安定した上限とwebhookが必要な場合は、下記からパートナーキーをリクエストしてください。",
       "button": "公開キーを作成"
     },
@@ -2578,7 +2565,8 @@
           "userNotFound": "アカウントが見つかりません。",
           "alreadyHasAccess": "このアカウントはすでにこの組織へのアクセス権を持っています。",
           "openConflict": "この役割の継続中の項目はすでに存在します。",
-          "overlap": "このテーマの別のロゴがすでにこの期間をカバーしています（開始：{since}、終了：{until}）。"
+          "overlap": "このテーマの別のロゴがすでにこの期間をカバーしています（開始：{since}、終了：{until}）。",
+          "unclaimedUnavailable": "現在、オーナーのいない組織は作成できません。オーナーを選択してください。"
         },
         "fieldGames": "ゲーム",
         "viewPublic": "公開ページを見る",
@@ -3230,16 +3218,16 @@
     },
     "apiKeys": {
       "title": "APIキー",
-      "subtitle": "すべてのユーザーおよび組織に発行されたAPIキーです。作成とライフサイクル管理は、個人用・組織用を問わずすべてここでのみ行います。",
+      "subtitle": "すべてのユーザーと組織のパートナーキーです。パートナーアクセスを持つアカウントはダッシュボードでキーを管理します。",
       "searchPlaceholder": "クライアント名、ユーザー名、ID…",
       "heading": "APIキー",
       "columnUser": "所有者",
       "columnClientName": "クライアント",
       "columnKey": "キー",
-      "columnRateLimit": "レート制限",
+      "columnRateLimit": "上限（リクエスト/分）",
       "columnRequests": "リクエスト数",
       "columnStatus": "状態",
-      "noRateLimit": "なし",
+      "noRateLimit": "アカウントの上限",
       "statusActive": "有効",
       "statusInactive": "無効",
       "empty": "APIキーがありません。",
@@ -3269,8 +3257,8 @@
       "ownerOrganizationSearchPlaceholder": "組織名…",
       "ownerNoResults": "該当する結果がありません。",
       "fieldClientName": "クライアント名",
-      "fieldRateLimit": "レート制限",
-      "fieldRateLimitHint": "許可するリクエスト数（無制限にする場合は空欄）。",
+      "fieldRateLimit": "上限（リクエスト/分）",
+      "fieldRateLimitHint": "空欄の場合はアカウントの上限のみが適用されます。",
       "cancel": "キャンセル",
       "save": "保存",
       "saving": "保存中…",
@@ -3294,13 +3282,16 @@
         "notFound": "キーが見つかりません。",
         "userNotFound": "ユーザーが見つかりません。",
         "organizationNotFound": "組織が見つかりません。",
-        "ownerRequired": "ユーザーまたは組織を選択してください。"
+        "ownerRequired": "ユーザーまたは組織を選択してください。",
+        "noPartnerAccount": "先に「アカウント」タブでこの所有者にパートナーアクセスを付与してください。"
       },
       "tabs": {
         "partner": "パートナーキー",
         "public": "公開キー",
-        "settings": "設定"
-      }
+        "settings": "設定",
+        "accounts": "アカウント"
+      },
+      "publicRateLimit": "共有の公開制限"
     },
     "apiKeyStats": {
       "title": "APIキー統計",
@@ -4470,7 +4461,13 @@
           "loadError": "データを読み込めませんでした。"
         },
         "fieldPlacementTo": "最終順位",
-        "placementToHint": "同順位の最後の順位です（5-6位なら6）。単独順位の場合は空欄にします。"
+        "placementToHint": "同順位の最後の順位です（5-6位なら6）。単独順位の場合は空欄にします。",
+        "fieldColor": "色",
+        "color": {
+          "green": "緑",
+          "blue": "青",
+          "orange": "オレンジ"
+        }
       },
       "finalStandings": {
         "heading": "最終順位",
@@ -5574,11 +5571,12 @@
         "sampleTitle": "例",
         "conflictSampleTitle": "手動で確認する競合",
         "confirmTitle": "試合スコアを再計算しますか？",
-        "confirmDescription": "{count} 試合にスコア、勝者、「完了」ステータスが設定されます。",
+        "confirmDescription": "{count} 試合にスコア、勝者、「完了」ステータスが設定されます。完了にするフェーズ: {phases}件。",
         "confirmButton": "適用",
         "cancel": "キャンセル",
-        "applySuccess": "{count} 試合を更新しました。",
-        "error": "再計算に失敗しました。"
+        "applySuccess": "{count}試合を更新し、{phases}件のフェーズを完了しました。",
+        "error": "再計算に失敗しました。",
+        "phases": "完了にするフェーズ: {count}件"
       },
       "ghostMatch": {
         "button": "対象外の試合",
@@ -6103,8 +6101,8 @@
         "keys": "公開キー",
         "enabled": "公開キーを有効化",
         "enabledHint": "オフの場合、公開キーは作成できず、既存のキーは403を返します。",
-        "ratePerSecond": "毎秒リクエスト数",
-        "ratePerSecondHint": "アカウントごと、すべての公開キーで共有、{min}から{max}の範囲。負荷の高いエンドポイントは複数リクエストとしてカウントされます。",
+        "ratePerMinute": "毎分リクエスト数",
+        "ratePerMinuteHint": "アカウントごと、すべての公開キーで共有、{min}から{max}の範囲。負荷の高いエンドポイントは複数リクエストとしてカウントされます。",
         "maxKeysPerUser": "アカウントごとの有効キー数",
         "maxKeysPerUserHint": "{min}から{max}まで。",
         "propagationHint": "変更は15秒以内にすべてのサーバーに反映されます。"
@@ -6210,7 +6208,7 @@
     },
     "publicApiKeys": {
       "title": "公開APIキー",
-      "subtitle": "ユーザーが設定から作成したキーです。アカウントごとに毎秒{rate}リクエストの制限があります。",
+      "subtitle": "ユーザーが設定から作成したキーです。アカウントごとに毎分{rate}リクエストの制限があります。",
       "searchPlaceholder": "名前、説明、ユーザーで検索",
       "statusFilter": "ステータス",
       "statusAll": "すべて",
@@ -6702,9 +6700,171 @@
         "tournamentHasBracket": "この大会には GC Stats で作成したブラケットがあります。ブラケットの取り込みを外すか、別の大会を選んでください。",
         "invalidBracket": "サイトから送られたブラケットに矛盾があります。"
       }
+    },
+    "partnerAccounts": {
+      "title": "パートナーアカウント",
+      "subtitle": "パートナー API へのアクセスと、各アカウントの全キーで共有する全体の上限。",
+      "grantButton": "アクセスを付与",
+      "editButton": "編集",
+      "removeButton": "アクセスを削除",
+      "createTitle": "パートナーアクセスを付与",
+      "editTitle": "{name} の上限",
+      "dialogDescription": "この上限はアカウントのすべてのパートナーキーで共有されます。",
+      "fieldRateLimit": "全体の上限（リクエスト/分）",
+      "fieldRateLimitHint": "全キー合計の 1 分あたりのリクエスト数です。空欄の場合は無制限です。",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "columnOwner": "所有者",
+      "columnRateLimit": "全体の上限（リクエスト/分）",
+      "columnKeys": "キー",
+      "unlimited": "無制限",
+      "empty": "パートナーアカウントはありません。",
+      "searchPlaceholder": "アカウントを検索",
+      "removeConfirm": "{name} のパートナーアクセスを削除しますか？再び付与するまで、キーは拒否され Webhook は停止します。",
+      "saveSuccess": "アカウントを保存しました。",
+      "removeSuccess": "アクセスを削除しました。",
+      "error": {
+        "invalid": "無効な値です。",
+        "notFound": "アカウントが見つかりません。",
+        "userNotFound": "ユーザーが見つかりません。",
+        "organizationNotFound": "組織が見つかりません。",
+        "alreadyPartner": "この所有者はすでにパートナーアクセスを持っています。一覧から編集してください。"
+      }
     }
   },
   "dashboard": {
+    "newsEditorGuide": {
+      "button": "ページガイド",
+      "offer": "記事エディターの簡単なツアーを見ますか?",
+      "content": {
+        "title": "コンテンツ",
+        "description": "ツールバーで書式を設定します。見出し、文字サイズ、リスト、引用、リンク、コードが使えます。画像は記事の作成後に挿入できます。"
+      },
+      "cover": {
+        "title": "画像とカバー",
+        "description": "ここで画像をアップロードし、カバーを選びます。"
+      },
+      "relations": {
+        "title": "関連項目",
+        "description": "チーム、選手、大会を紐付けると、記事はそれぞれのページにも表示されます。"
+      },
+      "status": {
+        "title": "ステータスとレビュー",
+        "description": "下書きはレビューに提出されます。レビュー担当者が承認または修正を依頼し、その後すぐにまたは後日公開されます。"
+      },
+      "conversation": {
+        "title": "会話",
+        "description": "執筆者とレビュー担当者の非公開のやり取りです。提出と修正依頼の履歴が残ります。"
+      },
+      "create": {
+        "title": "下書きを作成",
+        "description": "作成すると、画像の追加、チームや選手の紐付け、レビューへの提出ができるようになります。"
+      }
+    },
+    "guide": {
+      "welcome": {
+        "title": "あなたのダッシュボード",
+        "description": "組織がGC Statsで管理するものはすべてここにあります。このツアーは1分もかかりません。"
+      },
+      "organization": {
+        "title": "組織",
+        "description": "ここで組織や個人スペースを切り替えます。"
+      },
+      "game": {
+        "title": "ゲーム",
+        "description": "メンバーやニュースなど一部のページは、ゲームごとに分かれています。"
+      },
+      "people": {
+        "title": "あなたのチーム",
+        "description": "メンバーは公開ページにクレジットされます。アクセスはアカウントのログインを可能にします。一方を追加しても、もう一方は付与されません。"
+      },
+      "content": {
+        "title": "コンテンツ",
+        "description": "ニュース記事と制作クレジット。"
+      },
+      "broadcast": {
+        "title": "配信",
+        "description": "配信チャンネルと試合のVOD。"
+      },
+      "help": {
+        "title": "お困りですか?",
+        "description": "このボタンでツアーをもう一度表示できます。一部のページには、実際のデータで説明する「仕組み」ボタンもあります。"
+      }
+    },
+    "rolesExplainer": {
+      "intro": "権限がアカウントに直接付与されることはありません。アカウントはロールを持ち、ロールが権限を持ちます。",
+      "exampleWith": "例に使う人物",
+      "accountStep": "1. アカウント",
+      "accountHint": "ダッシュボードへのアクセスを持つ人です。",
+      "holds": "保持",
+      "rolesStep": "2. アクセスロール",
+      "rolesHint": "1つのアカウントは複数のロールを持てます。",
+      "noRole": "ロールなし",
+      "gives": "付与される内容",
+      "permissionsStep": "3. このアカウントができること",
+      "permissionCount": "{count, plural, =0 {権限なし} other {権限#件}}",
+      "ceiling": "GC Statsが組織に開放した範囲を超えることはありません。",
+      "ceilingLinked": "ロールがGC Statsの開放した範囲を超えることはありません。チームに紐づく組織は、配信、メンバー、人物の権限を常に持ち、ニュースの権限を持つことはありません。",
+      "verdict": {
+        "owner": "{name}はオーナーです。ロールに関係なく、組織に開放されたすべての権限を持ちます。",
+        "union": "{name}は複数のロールを持っています。権限は合算されます。",
+        "single": "{name}はこのロールで許可されたことだけを行えます。",
+        "none": "{name}はダッシュボードを開けますが、ロールがないため権限はありません。",
+        "noneLinked": "{name}にはロールがありませんが、チームに紐づくすべての組織に与えられる権限は持っています。"
+      }
+    },
+    "streamsExplainer": {
+      "intro": "チャンネルを追加するだけでは不十分です。試合に紐付けて初めて、その試合ページに表示されます。",
+      "exampleWith": "例に使うチャンネル",
+      "channelStep": "1. チャンネル",
+      "channelHint": "名前、プラットフォーム、アドレス、言語。",
+      "noChannel": "チャンネルはまだありません",
+      "link": "試合に紐付ける",
+      "matchStep": "2. 試合ページ",
+      "matchHint": "チャンネルは紐付けた各試合のページに表示されます。",
+      "linkCount": "{count, plural, =0 {紐付けた試合なし} other {紐付けた試合#件}}",
+      "verdict": {
+        "noChannel": "まずチャンネルを追加してから、試合に紐付けてください。",
+        "linked": "{name}は紐付けた試合に表示されます。",
+        "unlinked": "{name}はまだどこにも表示されていません。試合に紐付けてください。"
+      },
+      "vodTitle": "試合後",
+      "vod": "リプレイはVODページで、試合全体または1マップ単位で追加します。"
+    },
+    "explainer": {
+      "titleColumn": "肩書き",
+      "accessRoleColumn": "アクセスロール",
+      "intro": "メンバーは公開ページにクレジットされます。アクセスは、アカウントがダッシュボードにログインできるようにするものです。一方があっても、もう一方は付与されません。",
+      "exampleWith": "例に使う人物",
+      "empty": "メンバーを追加するかアクセスを付与すると、実際の人物で仕組みを確認できます。",
+      "memberStep": "1. メンバー(公開クレジット)",
+      "memberTitle": "{name}、肩書き: {title}",
+      "notMember": "{name}はメンバーではありません",
+      "visible": "組織の公開ページに表示されます。",
+      "hidden": "組織の公開ページには表示されません。",
+      "linked": "連携アカウント: {account}",
+      "notLinked": "連携アカウントなし",
+      "linkAccount": "アカウントを連携",
+      "openMembers": "メンバーを開く",
+      "accessStep": "2. アクセス(ダッシュボードへのログイン)",
+      "accessTitle": "アクセスロール: {role}",
+      "noAccess": "アクセスなし",
+      "canLogIn": "組織のダッシュボードを開けます。",
+      "cannotLogIn": "組織のダッシュボードを開けません。",
+      "grantAccess": "アクセスを付与",
+      "verdict": {
+        "noAccount": "{name}は公開ページにクレジットされていますが、アカウントが連携されていないためログインできません。",
+        "noAccess": "{name}のアカウントは連携されていますが、まだアクセスがありません。アカウントを連携するだけでは不十分です。",
+        "both": "{name}は公開ページに表示され、ログインもできます。肩書きとアクセスロールは互いに独立しています。",
+        "accessOnly": "{name}はログインできますが、メンバーではないため公開ページには表示されません。"
+      },
+      "ruleTitle": "ショートカット: 自動ルール",
+      "ruleText": "肩書きに応じてアクセスロールを付与できます。その肩書きを持つメンバーが追加されたとき、またはアカウントが連携されたときに適用されます。すでに持っているロールを置き換えることはありません。",
+      "noRule": "有効なルールはありません(初期設定)。",
+      "rule": "肩書き「{title}」はアクセスロール「{role}」を付与します。",
+      "manageRules": "ルールを管理",
+      "ownersOnly": "これらのルールを変更できるのはオーナーのみです。"
+    },
     "nav": {
       "brand": "ダッシュボード",
       "overview": "概要",
@@ -7191,10 +7351,10 @@
       "readOnlyHint": "この組織のAPIキーを管理する権限がありません。",
       "columnClientName": "クライアント",
       "columnKey": "キー",
-      "columnRateLimit": "レート制限",
+      "columnRateLimit": "上限（リクエスト/分）",
       "columnRequests": "リクエスト数",
       "columnStatus": "ステータス",
-      "noRateLimit": "なし",
+      "noRateLimit": "アカウントの上限",
       "statusActive": "有効",
       "statusInactive": "無効",
       "empty": "APIキーがありません。",
@@ -7203,7 +7363,7 @@
       "overviewRequests": "今月のリクエスト数",
       "overviewAvgResponse": "平均応答時間",
       "overviewErrorRate": "エラー率",
-      "createHint": "APIキーはGC Stats管理者によって発行されます。この組織用の新しいキー作成については管理者に連絡してください。既存のキーのシークレットの再生成と使用状況の確認はここから行えます。",
+      "createHint": "必要なだけキーを作成し、それぞれに上限を設定できます。全キーの合計がアカウントの上限を超えることはありません。パートナーアクセスとその上限は GC Stats の管理者が付与します。",
       "statsButton": "統計",
       "cancel": "キャンセル",
       "regenerateButton": "再生成",
@@ -7216,15 +7376,37 @@
       "done": "完了",
       "msValue": "{value} ms",
       "error": {
-        "notFound": "キーが見つかりません。"
+        "notFound": "キーが見つかりません。",
+        "required": "この項目は必須です。",
+        "tooLong": "長すぎます。",
+        "invalid": "無効な値です。",
+        "noPartnerAccount": "このアカウントにはパートナー API へのアクセス権がありません。",
+        "regenerateRequired": "管理者がこのキーを閲覧しています。権限を付与する前に再生成してください。"
       },
       "kindPublic": "公開",
-      "publicRateLimit": "共有の公開制限"
+      "publicRateLimit": "共有の公開制限",
+      "createButton": "キーを作成",
+      "editButton": "編集",
+      "deleteButton": "削除",
+      "createTitle": "API キーを作成",
+      "createDescription": "キー全体は作成直後に一度だけ表示されます。",
+      "editTitle": "API キーを編集",
+      "editDescription": "キーを再生成せずに名前と上限を変更できます。",
+      "fieldClientName": "クライアント名",
+      "fieldRateLimit": "上限（リクエスト/分）",
+      "fieldRateLimitHint": "空欄の場合はアカウントの上限のみが適用されます。全キーの合計がアカウントの上限を超えることはありません。",
+      "save": "保存",
+      "createSuccess": "API キーを作成しました。",
+      "updateSuccess": "API キーを更新しました。",
+      "deleteSuccess": "キーを削除しました。",
+      "deleteConfirm": "キー「{name}」とその Webhook を完全に削除しますか？このキーを使用しているアプリはすぐに動作しなくなります。",
+      "accountLimit": "アカウントの上限（リクエスト/分）",
+      "unlimited": "無制限"
     },
     "myApiKeys": {
       "title": "自分のAPIキー",
       "subtitle": "あなたのアカウントに発行された個人用APIキーです。",
-      "createHint": "APIキーはGC Stats管理者によって発行されます。あなたのアカウント用の新しいキー作成については管理者に連絡してください。既存のキーのシークレットの再生成と使用状況の確認はここから行えます。"
+      "createHint": "必要なだけキーを作成し、それぞれに上限を設定できます。全キーの合計がアカウントの上限を超えることはありません。パートナーアクセスとその上限は GC Stats の管理者が付与します。"
     },
     "apiKeyStats": {
       "title": "APIキー統計",
@@ -7650,7 +7832,7 @@
       "removeTeam": "{name}を削除",
       "error": {
         "notFound": "このエンドポイントまたはキーはもう存在しません。",
-        "tooManyEndpoints": "APIキーごとにエンドポイントは最大{max}個です。",
+        "tooManyEndpoints": "Webhook エンドポイントはアカウントごとに全 API キー合計で最大 {max} 件です。",
         "keyInactive": "このAPIキーは無効なため、webhookを追加できません。",
         "invalid": "一部の項目が無効です。",
         "network": "ネットワークエラーです。もう一度お試しください。",
@@ -7685,7 +7867,8 @@
         },
         "kind": {
           "invalid": "有効なタイプを選択してください。"
-        }
+        },
+        "noPartnerAccess": "パートナーアクセスが削除されました。Webhook は送信されず、追加や有効化もできません。"
       },
       "kind": {
         "label": "タイプ",
@@ -10204,6 +10387,14 @@
       },
       "helpTitle": "お困りですか？",
       "helpText": "誤った回答やエラーは、メッセージの下に表示される参照番号を添えて、Discordでお知らせください。"
+    },
+    "copy": {
+      "curl": "cURLとしてコピー",
+      "json": "JSONをコピー",
+      "help": "同じクエリをAPIで実行します。YOUR_API_KEY を設定画面で作成したキーに置き換えてください。キーには「Data Explorer のクエリ」の権限が必要です。",
+      "docs": "APIドキュメント",
+      "copied": "クエリをコピーしました",
+      "failed": "コピーできませんでした"
     }
   },
   "apiDocs": {
@@ -10226,7 +10417,9 @@
     "apiKeyRequired": "リクエストを送るにはAPIキーを入力してください。",
     "required": "このパラメータは必須です。",
     "responseShape": "レスポンスの構造",
-    "statusCodes": "ステータスコード"
+    "statusCodes": "ステータスコード",
+    "body": "リクエスト本文（JSON）",
+    "bodyInvalid": "本文は有効なJSONである必要があります"
   },
   "rosterAnnouncement": {
     "join": "加入の発表",
@@ -10281,5 +10474,156 @@
         "empty": "{team}の結果はまだありません。"
       }
     }
+  },
+  "apiGuide": {
+    "title": "APIガイド",
+    "subtitle": "キー、レート制限、エラー、webhookについて。ルートとレスポンス形式はAPIリファレンスにあります。",
+    "back": "開発者向けドキュメント",
+    "reference": "APIリファレンス",
+    "card": {
+      "title": "APIガイド",
+      "body": "認証方法、レート制限とエラー、webhookの受信と検証の方法を説明します。",
+      "badge": "ガイドを読む"
+    },
+    "basics": {
+      "title": "基本",
+      "intro": "このAPIは読み取り専用で、JSONを返します。各ルートはゲームとバージョンに属します。",
+      "versions": "ルートの新しいバージョンは、古いバージョンを変更せずにデータを追加します。",
+      "legacy": "ゲームを含まない旧URL(/api/v1、/api/v2、/api/v3)は引き続き利用でき、Valorantを指します。",
+      "cache": "レスポンスは最大60秒間キャッシュされることがあるため、同じURLをそれより頻繁に呼び出す必要はありません。"
+    },
+    "auth": {
+      "title": "認証",
+      "intro": "すべてのリクエストで、x-api-keyヘッダーにキーを指定する必要があります。",
+      "kinds": "キーにはパートナーキーと公開キーの2種類があります。どちらも同じヘッダーを使い、同じルートにアクセスできます。",
+      "unauthorized": "キーがない、不明、または無効な場合は401を返します。",
+      "forbidden": "キーが停止中、公開キーが無効化されている、またはパートナーアクセスが取り消されている場合は403を返します。"
+    },
+    "limits": {
+      "title": "レート制限",
+      "intro": "制限は1分単位でカウントされます。個々のリクエスト元ではなく、アカウントに適用されます。",
+      "partner": "パートナーキーは、アカウントまたは組織の利用枠を共有します。キーごとにより低い独自の制限を設定することもできます。制限のないアカウントもあります。",
+      "public": "すべての公開キーで毎分{rate}リクエストを共有します。キーを増やしても上限は増えず、この値はいつでも変更される可能性があります。",
+      "cost": "チーム、選手、組織の参照は{cost}リクエストとしてカウントされます(idまたは名前によるチーム、選手、組織のルート、Valorant V2とLeague of Legends)。",
+      "retry": "制限を超えると、APIは429を返します。Retry-Afterは待機すべき秒数を、scopeはどの制限(アカウントまたはキー)に達したかを示します。"
+    },
+    "errors": {
+      "title": "エラー",
+      "intro": "各エラーは対応するHTTPステータスと、エラーメッセージを含むJSON本文を返します。",
+      "code": "ステータス",
+      "meaning": "意味",
+      "status400": "不正なパラメーター(数値でないid、YYYY-MM-DD形式でない日付、不明な値など)。",
+      "status401": "x-api-keyヘッダーがないか、キーが不明または無効です。",
+      "status403": "キーが停止中、公開キーが無効、またはパートナーアクセスが取り消されています。",
+      "status404": "リソースが見つからないか、このゲームではデータを利用できません。",
+      "status429": "レート制限を超えました。",
+      "status500": "内部エラー。"
+    },
+    "partnerKeys": {
+      "title": "パートナーキー",
+      "intro": "パートナーアクセスは、GC Statsチームがアカウントまたは組織に付与します。専用のレート制限とwebhookを利用できます。",
+      "manage": "アクセスが付与されると、Dashboardからキーの作成、名前の変更、再生成、削除を自分で行えます。",
+      "permission": "組織の場合は、APIキーを管理する権限が必要です。",
+      "secret": "キーは作成時または再生成時に一度だけ表示されます。すぐにコピーしてください。再生成すると古いキーは即座に無効になります。",
+      "stats": "各キーには統計ページがあり、リクエスト数、レイテンシ、エラー、呼び出されたルートを確認できます。",
+      "remove": "キーを削除すると、そのwebhookも削除されます。",
+      "link": "自分のAPIキーを開く"
+    },
+    "publicKeys": {
+      "title": "公開キー",
+      "intro": "GC Statsアカウントがあれば、チームの対応を待たずに設定画面から無料の公開キーを作成できます。",
+      "fields": "データを利用する製品または会社({nameMin}〜{nameMax}文字)と、用途の説明({usageMin}〜{usageMax}文字)を入力します。",
+      "max": "アカウントごとの有効なキーは最大{max}個です。停止中のキーも枠を使用します。",
+      "secret": "公開キーは一度だけ表示され、再生成できません。無効化して新しいキーを作成してください。",
+      "noWebhooks": "公開キーではwebhookを利用できません。",
+      "status": "ステータス",
+      "effect": "意味",
+      "active": "有効",
+      "activeEffect": "キーは利用できます。いつでも無効化できます。",
+      "revoked": "無効化済み",
+      "revokedEffect": "キーは利用できなくなり、枠が空きます。",
+      "suspended": "停止中",
+      "suspendedEffect": "チームによって停止されています。403を返し、自分で無効化することはできません。復旧するにはDiscordでお問い合わせください。",
+      "blocked": "チームがアカウントのAPIアクセスをブロックすると、すべての公開キーが無効化され、新しいキーは作成できません。",
+      "link": "公開キーを作成"
+    },
+    "webhooks": {
+      "title": "Webhook",
+      "intro": "APIを繰り返しポーリングする代わりに、パートナーキーではHTTPSエンドポイントを登録できます。データが変更されると、GC StatsがそこへPOSTを送信します。",
+      "manageTitle": "エンドポイントの管理",
+      "managePersonal": "個人キー: DashboardでAPIキーを開き、次にWebhookを開きます。",
+      "manageOrganization": "組織のキー: 組織のサイドバーでWebhookを開きます。APIキーを管理する権限が必要です。",
+      "endpointLimit": "アカウントまたは組織は、すべてのキーを合わせて最大{max}個のエンドポイントを持てます。",
+      "actions": "各エンドポイントは、編集、有効化または無効化、テスト送信、シークレットの表示または更新、削除ができます。最近の配信は再送できます。",
+      "keyRemoved": "キーを削除または無効化すると、そのエンドポイントは削除されます。",
+      "urlTitle": "エンドポイントURL",
+      "urlHttps": "URLはHTTPSを使用する必要があります。",
+      "urlPublic": "公開アドレスを指している必要があります。ローカルアドレスやプライベートアドレスは拒否され、配信のたびに再確認されます。",
+      "urlFormat": "ユーザー名とパスワードは含められず、最大{max}文字です。",
+      "urlRedirect": "リダイレクトは追跡しません。",
+      "kindTitle": "エンドポイントの種類",
+      "kindStandard": "Standard: 選択したイベントを署名付きのJSON POSTで送信します。",
+      "kindDiscord": "Discord: Discordのwebhook URLを指定します。roster.updatedのみを受信し、署名なしでツイートのリンクをチャンネルに投稿します。",
+      "eventsTitle": "イベント",
+      "event": "イベント",
+      "sentWhen": "送信されるタイミング",
+      "events": {
+        "match_created": "試合が作成されたとき。",
+        "match_updated": "試合が変更されたとき(マップのスコアやステータスを含む)。",
+        "tournament_created": "大会が作成されたとき。",
+        "tournament_updated": "大会が変更されたとき。",
+        "team_updated": "チームが変更されたとき。",
+        "player_updated": "選手が変更されたとき。",
+        "roster_updated": "ロスター変更が私たちのチームに承認されたとき。"
+      },
+      "delivery": "変更はおよそ1分ごとに送信されます。ペイロードには差分ではなく、配信がキューに入った時点のエンティティが含まれます。非表示または削除されたエンティティは送信されません。",
+      "order": "配信は順不同で届く場合があります。occurred_atとデータそのものを基準にしてください。",
+      "valorantOnly": "WebhookはValorantのデータのみを対象とします。",
+      "filtersTitle": "フィルター",
+      "filtersIntro": "空のフィルターはすべてを通します。設定したすべてのフィルターに一致する必要があります。",
+      "filterRegions": "大会の地域(最大{max}件): 試合と大会のイベントのみ。",
+      "filterOfficial": "公式、非公式、またはその両方: 試合と大会のイベントのみ。",
+      "filterTeams": "チーム(最大{max}件): これらのチームに現在所属する選手を含むすべてのイベント。",
+      "filterNoTournament": "大会に属さない試合は、地域または公式のフィルターを設定すると除外されます。",
+      "requestTitle": "リクエスト",
+      "header": "ヘッダー",
+      "value": "値",
+      "headerEvent": "イベント名。",
+      "headerDelivery": "配信id。再試行しても変わりません。重複を無視するために使用してください。",
+      "headerTimestamp": "試行時のUnix時間(秒)。",
+      "headerSignature": "sha256=の後に16進数の署名が続きます。",
+      "payloadExample": "ペイロードの例",
+      "payloadData": "試合、大会、チーム、選手のイベントでは、dataは対応するOpenDataデータセットと同じフィールドを持ちます。regionとofficialは試合と大会のイベントにのみ含まれます。",
+      "rosterExample": "ロスター変更",
+      "pingExample": "Dashboardから送信したテスト",
+      "signatureTitle": "署名の検証",
+      "signatureIntro": "各standardエンドポイントには独自のシークレット(whsec_で始まります)があり、すべての配信の署名に使われます。",
+      "verifyRaw": "受信したままの生の本文に対して署名を計算してください。",
+      "verifyCompare": "一定時間の比較方法で照合してください。",
+      "verifyAge": "リプレイを防ぐため、古いタイムスタンプ(例えば5分以上前)は拒否してください。",
+      "retryTitle": "レスポンスと再試行",
+      "respond": "10秒以内に2xxステータスを返し、重い処理はその後に行ってください。",
+      "retries": "失敗した配信は1分後、5分後、30分後、2時間後、6時間後に再試行されます。これら6回の試行後は失敗として記録されます。失敗したテストは再試行されません。",
+      "disable": "20回連続で試行に失敗すると、エンドポイントは無効になります。修正してから再度有効にしてください。429の応答はカウントされません。",
+      "history": "完了した配信は30日間保存されます。"
+    }
+  },
+  "apiKeyScopes": {
+    "label": "権限",
+    "query": {
+      "name": "Data Explorer のクエリ",
+      "description": "Data Explorer のビューを読み取り、制限内でクエリを実行します。"
+    },
+    "ask": {
+      "name": "Data Explorer の質問",
+      "description": "自然な言葉で質問します。付属の質問数またはモデルキーを消費します。"
+    },
+    "organizations": {
+      "name": "組織への請求",
+      "description": "組織の質問数またはモデルキーを使い、質問を組織に割り当てます。"
+    },
+    "edit": "権限（{count}）",
+    "save": "保存",
+    "cancel": "キャンセル"
   }
 }

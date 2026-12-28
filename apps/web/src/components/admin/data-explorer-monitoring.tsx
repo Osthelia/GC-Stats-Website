@@ -105,7 +105,7 @@ export async function DataExplorerMonitoring({ range, canViewUsers }: { range: M
                           {row.username ?? row.userId}
                         </Link>
                       ) : (
-                        t("visitor", { hash: row.key })
+                        (row.organizationName ?? t("visitor", { hash: row.key }))
                       )}
                     </TableCell>
                     <TableCell>{tTiers(row.tier)}</TableCell>

@@ -25,11 +25,12 @@ export type ApiKeysOverview = {
  * "Developer dashboard" summary for a set of active key ids — mirrors V1's
  * Developers\DashboardController. Shared by /admin/api-keys (all keys) and
  * /dashboard/{id}/api-keys (one organization's keys), which each resolve
- * their own `activeKeyIds` before calling this.
+ * their own `activeKeyIds` before calling this. `deletedKeyIds` only add their past traffic.
  */
-export async function getApiKeysOverview(activeKeyIds: number[]): Promise<ApiKeysOverview> {
+export async function getApiKeysOverview(activeKeyIds: number[], deletedKeyIds: number[] = []): Promise<ApiKeysOverview> {
   const activeKeys = activeKeyIds.length;
-  if (activeKeys === 0) return { activeKeys: 0, requestsThisMonth: 0, avgResponseMs: 0, errorRatePercent: 0 };
+  const keyIds = [...activeKeyIds, ...deletedKeyIds];
+  if (keyIds.length === 0) return { activeKeys: 0, requestsThisMonth: 0, avgResponseMs: 0, errorRatePercent: 0 };
 
   const startOfMonth = new Date();
   startOfMonth.setDate(1);
@@ -42,7 +43,7 @@ export async function getApiKeysOverview(activeKeyIds: number[]): Promise<ApiKey
       avgDuration: sql<number>`coalesce(avg(${apiRequestLog.durationMs}), 0)`,
     })
     .from(apiRequestLog)
-    .where(and(inArray(apiRequestLog.apiKeyId, activeKeyIds), gte(apiRequestLog.createdAt, startOfMonth)));
+    .where(and(inArray(apiRequestLog.apiKeyId, keyIds), gte(apiRequestLog.createdAt, startOfMonth)));
 
   const total = Number(row?.total ?? 0);
   const errors = Number(row?.errors ?? 0);

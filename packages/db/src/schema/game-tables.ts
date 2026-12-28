@@ -563,6 +563,8 @@ export function defineGameTables<const P extends GamePrefix>(p: P, mapIdRef?: ()
       rankTo: integer("rank_to"),
       sourceMatchId: bigint("source_match_id", { mode: "number" }).references(() => matches.id, { onDelete: "cascade" }),
       outcome: matchResultEnum("outcome"),
+      // Color of the rank range in the public Swiss/round robin standings: 'green' | 'blue' | 'orange'.
+      color: text("color").notNull().default("green"),
       destinationType: text("destination_type").notNull(), // 'container' | 'placement'
       // Tournament a 'container' rule advances into. Always set for such a rule, even without a destination container (the
       // phase is not decided yet); then it is the only link to the tournament.

@@ -432,11 +432,20 @@ export type Interpretation = { view: ExplorerViewName; filters: ExplorerFilter[]
 export type QuestionResult =
   | ({ status: "ok"; interpretation: Interpretation; source: "platform" | "organization" | "personal" } & ExplorerData)
   | { status: "invalid"; error: "required" | "tooLong" }
-  | { status: "error"; code: QuestionFailure; requestId?: string; name?: string };
+  | { status: "error"; code: QuestionFailure; requestId?: string; name?: string; retryAfter?: number };
 
 export const MAX_QUESTION_LENGTH = 1000;
 
-export type ExplorerData = { columns: ExplorerColumn[]; rows: ExplorerRow[]; truncated: boolean; granularity: Granularity | null };
+export type ExplorerData = {
+  columns: ExplorerColumn[];
+  rows: ExplorerRow[];
+  truncated: boolean;
+  granularity: Granularity | null;
+  /** The validated query that ran, to run it again through the API. */
+  query: ExplorerQuery;
+};
 
 export type ExplorerResult =
-  ({ status: "ok" } & ExplorerData) | { status: "invalid"; errors: QueryError[] } | { status: "error"; code: ExplorerFailure; requestId?: string };
+  | ({ status: "ok" } & ExplorerData)
+  | { status: "invalid"; errors: QueryError[] }
+  | { status: "error"; code: ExplorerFailure; requestId?: string; retryAfter?: number };

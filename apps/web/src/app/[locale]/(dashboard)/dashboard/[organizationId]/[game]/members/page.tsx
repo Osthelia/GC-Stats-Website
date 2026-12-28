@@ -12,6 +12,7 @@ import { getTranslations } from "next-intl/server";
 import { ORGANIZATION_PERMISSIONS } from "@gc-stats/db";
 import { requireDashboardOrgAccess, hasOrgPermission } from "@/lib/dashboard-rbac";
 import { getAdminOrganization, getAdminOrganizationMembers } from "@/lib/admin-organizations";
+import { getExplainerData } from "@/lib/access-explainer-data";
 import { parseEntityId } from "@/lib/entity-id";
 import type { AppLocale } from "@/i18n/routing";
 import { OrgMembersPanel } from "@/components/dashboard/org-members-panel";
@@ -32,6 +33,7 @@ export default async function DashboardOrganizationMembersPage({ params }: { par
   const { membership } = await requireDashboardOrgAccess(locale as AppLocale, id);
   const [organization, members] = await Promise.all([getAdminOrganization(id), getAdminOrganizationMembers(game, id)]);
   if (!organization) notFound();
+  const explainer = await getExplainerData(id, organization.games);
 
   const t = await getTranslations({ locale, namespace: "dashboard.members" });
 
@@ -41,6 +43,8 @@ export default async function DashboardOrganizationMembersPage({ params }: { par
         organizationId={id}
         title={t("title")}
         members={members}
+        explainer={explainer}
+        isOwner={membership.isOwner}
         canManage={hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.membersManage)}
         canCreatePerson={hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.peopleCreate)}
         canLinkUser={hasOrgPermission(membership, ORGANIZATION_PERMISSIONS.peopleLinkUser)}

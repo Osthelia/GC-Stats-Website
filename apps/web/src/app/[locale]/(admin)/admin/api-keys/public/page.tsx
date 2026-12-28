@@ -48,7 +48,7 @@ export default async function AdminPublicApiKeysPage({
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-2xl font-semibold">{tKeys("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle", { rate: config.ratePerSecond })}</p>
+        <p className="text-sm text-muted-foreground">{t("subtitle", { rate: config.ratePerMinute })}</p>
       </div>
       <ApiKeysTabs active="public" />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

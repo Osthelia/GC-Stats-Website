@@ -11,7 +11,8 @@
 import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { BarChart3, RefreshCwIcon } from "lucide-react";
+import { BarChart3, PencilIcon, PlusIcon, RefreshCwIcon, Trash2Icon } from "lucide-react";
+import { useRouter } from "@/i18n/navigation";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { Button } from "@osthelia/dashboard-ui/components/button";
@@ -20,30 +21,54 @@ import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/co
 import { ActiveStatusBadge } from "@/components/admin/active-status-badge";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { RevealApiKeyDialog } from "@/components/dashboard/reveal-api-key-dialog";
-import type { DashboardApiKeyRow, RegenerateApiKeyResult } from "@/lib/dashboard-api-keys";
+import { PartnerKeyDialog } from "@/components/dashboard/partner-key-dialog";
+import { deletePartnerApiKey, regeneratePartnerApiKey } from "@/actions/partner-api-keys";
+import type { DashboardApiKeyRow } from "@/lib/dashboard-api-keys";
 
-/** Shared table of self-service API keys, used by both the org-scoped space (/dashboard/{id}/api-keys) and the personal one (/dashboard/api-keys). Only `statsBasePath`/`onRegenerate` differ between the two callers. */
+/** Shared table of self-service API keys, used by both the org-scoped space (/dashboard/{id}/api-keys) and the personal one (/dashboard/api-keys). */
 export function ApiKeysPanel({
   keys,
   canManage,
   statsBasePath,
-  onRegenerate,
+  organizationId,
+  hasPartnerAccess,
 }: {
   keys: DashboardApiKeyRow[];
   canManage: boolean;
   statsBasePath: string;
-  onRegenerate: (id: number) => Promise<RegenerateApiKeyResult>;
+  /** `null` for the personal keys. */
+  organizationId: number | null;
+  /** Without partner access no key can be created. */
+  hasPartnerAccess: boolean;
 }) {
   const t = useTranslations("dashboard.apiKeys");
+  const router = useRouter();
   const [revealKey, setRevealKey] = useState<string | null>(null);
   const [regenerating, setRegenerating] = useState<DashboardApiKeyRow | null>(null);
+  const [deleting, setDeleting] = useState<DashboardApiKeyRow | null>(null);
+  const [dialog, setDialog] = useState<{ apiKey: DashboardApiKeyRow | null } | null>(null);
   const [isPending, startTransition] = useTransition();
+
+  function confirmDelete() {
+    if (!deleting) return;
+    const key = deleting;
+    startTransition(async () => {
+      const result = await deletePartnerApiKey(organizationId, key.id);
+      setDeleting(null);
+      if (!result.ok) {
+        toast.error(t("error.notFound"));
+        return;
+      }
+      router.refresh();
+      toast.success(t("deleteSuccess"));
+    });
+  }
 
   function confirmRegenerate() {
     if (!regenerating) return;
     const key = regenerating;
     startTransition(async () => {
-      const result = await onRegenerate(key.id);
+      const result = await regeneratePartnerApiKey(organizationId, key.id);
       setRegenerating(null);
       if (!result.ok) {
         toast.error(t("error.notFound"));
@@ -103,10 +128,26 @@ export function ApiKeysPanel({
               </Link>
             </Button>
             {canManage && row.original.kind === "partner" && (
-              <Button variant="outline" size="sm" disabled={isPending} onClick={() => setRegenerating(row.original)}>
-                <RefreshCwIcon />
-                {t("regenerateButton")}
-              </Button>
+              <>
+                <Button variant="outline" size="sm" disabled={isPending} onClick={() => setDialog({ apiKey: row.original })}>
+                  <PencilIcon />
+                  {t("editButton")}
+                </Button>
+                <Button variant="outline" size="sm" disabled={isPending} onClick={() => setRegenerating(row.original)}>
+                  <RefreshCwIcon />
+                  {t("regenerateButton")}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={isPending}
+                  onClick={() => setDeleting(row.original)}
+                  className="text-destructive hover:text-destructive"
+                >
+                  <Trash2Icon />
+                  {t("deleteButton")}
+                </Button>
+              </>
             )}
           </div>
         ),
@@ -117,6 +158,15 @@ export function ApiKeysPanel({
 
   return (
     <>
+      {canManage && hasPartnerAccess && (
+        <div className="flex justify-end">
+          <Button onClick={() => setDialog({ apiKey: null })}>
+            <PlusIcon />
+            {t("createButton")}
+          </Button>
+        </div>
+      )}
+
       <DataTable
         columns={columns}
         data={keys}
@@ -135,6 +185,20 @@ export function ApiKeysPanel({
       />
 
       <RevealApiKeyDialog plainKey={revealKey} onClose={() => setRevealKey(null)} />
+
+      {dialog && <PartnerKeyDialog apiKey={dialog.apiKey} organizationId={organizationId} onClose={() => setDialog(null)} onCreated={setRevealKey} />}
+
+      <AdminConfirmDialog
+        open={deleting !== null}
+        onOpenChange={(open) => !open && setDeleting(null)}
+        title={t("deleteButton")}
+        description={deleting ? t("deleteConfirm", { name: deleting.clientName }) : undefined}
+        confirmLabel={t("deleteButton")}
+        cancelLabel={t("cancel")}
+        onConfirm={confirmDelete}
+        pending={isPending}
+        destructive
+      />
 
       <AdminConfirmDialog
         open={regenerating !== null}

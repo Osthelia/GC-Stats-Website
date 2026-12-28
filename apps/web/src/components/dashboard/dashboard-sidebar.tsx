@@ -190,16 +190,18 @@ export function DashboardSidebar({ organizations, isAuthorAdmin = false }: { org
             </SidebarGroup>
 
             {visibleGroups.map((group) => (
-              <SidebarCollapsibleGroup key={group.key} label={t(group.labelKey)}>
-                <SidebarGroupContent>
-                  <SidebarMenu>
-                    {group.items.map((item) => {
-                      const href = item.href(activeOrg.organizationId);
-                      return navButton(href, t(item.labelKey), item.icon, isActive(href));
-                    })}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </SidebarCollapsibleGroup>
+              <div key={group.key} data-guide={`nav-${group.key}`}>
+                <SidebarCollapsibleGroup label={t(group.labelKey)}>
+                  <SidebarGroupContent>
+                    <SidebarMenu>
+                      {group.items.map((item) => {
+                        const href = item.href(activeOrg.organizationId);
+                        return navButton(href, t(item.labelKey), item.icon, isActive(href));
+                      })}
+                    </SidebarMenu>
+                  </SidebarGroupContent>
+                </SidebarCollapsibleGroup>
+              </div>
             ))}
           </>
         ) : (

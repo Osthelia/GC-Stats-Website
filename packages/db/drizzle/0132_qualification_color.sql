@@ -1,0 +1,2 @@
+ALTER TABLE "lol_stage_qualifications" ADD COLUMN "color" text DEFAULT 'green' NOT NULL;--> statement-breakpoint
+ALTER TABLE "val_stage_qualifications" ADD COLUMN "color" text DEFAULT 'green' NOT NULL;

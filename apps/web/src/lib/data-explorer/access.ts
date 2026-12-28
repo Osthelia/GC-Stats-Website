@@ -13,9 +13,11 @@
 import { cache } from "react";
 import { and, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
-import { apiKeys, organizationAccess, PERMISSIONS, sanctions, users } from "@gc-stats/db";
+import { apiKeys, organizationAccess, partnerApiAccounts, PERMISSIONS, sanctions, users } from "@gc-stats/db";
+import type { ResolvedApiKey } from "@/lib/api/v1/auth";
 import { getGlobalAccess, hasAccess } from "@/lib/rbac";
 import { getCurrentUserId } from "@/lib/session";
+import { partnerAccountOfKey } from "@/lib/partner-api/accounts";
 import { accessDenial, explorerTier, type AccessDenial } from "./access-rules";
 import { getExplorerConfig } from "./config";
 import type { ExplorerTier } from "./config-shared";
@@ -23,12 +25,13 @@ import { getExplorerOrgs } from "./org-access";
 
 export type ExplorerAccess = { ok: true; userId: string | null; tier: ExplorerTier } | { ok: false; reason: AccessDenial | "sanctioned" };
 
-/** An active partner key, their own or one of an organization they have access to. */
+/** An active partner key with partner access, their own or one of an organization they have access to. */
 async function isApiPartner(userId: string): Promise<boolean> {
   const theirOrgs = db.select({ id: organizationAccess.organizationId }).from(organizationAccess).where(eq(organizationAccess.userId, userId));
   const [key] = await db
     .select({ id: apiKeys.id })
     .from(apiKeys)
+    .innerJoin(partnerApiAccounts, partnerAccountOfKey())
     .where(
       and(
         eq(apiKeys.kind, "partner"),
@@ -61,8 +64,8 @@ async function isSanctioned(userId: string): Promise<boolean> {
 }
 
 // Uncached pool: a removed access or a new ban applies to the very next query.
-export const getExplorerAccess = cache(async (): Promise<ExplorerAccess> => {
-  const [userId, { accessMode }] = await Promise.all([getCurrentUserId(), getExplorerConfig()]);
+async function userAccess(userId: string | null): Promise<ExplorerAccess> {
+  const { accessMode } = await getExplorerConfig();
 
   let tier: ExplorerTier = "anonymous";
   if (userId) {
@@ -83,4 +86,20 @@ export const getExplorerAccess = cache(async (): Promise<ExplorerAccess> => {
 
   const reason = accessDenial(accessMode, tier);
   return reason ? { ok: false, reason } : { ok: true, userId, tier };
-});
+}
+
+export const getExplorerAccess = cache(async (): Promise<ExplorerAccess> => userAccess(await getCurrentUserId()));
+
+/**
+ * Access of an API call: the rights of the account that owns the key. A key of
+ * an organization has no account, it counts as an API partner, with limits
+ * shared by all the keys of that organization.
+ */
+export async function getExplorerKeyAccess(key: ResolvedApiKey): Promise<ExplorerAccess & { client?: string }> {
+  if (key.userId) return userAccess(key.userId);
+  const { accessMode } = await getExplorerConfig();
+  const tier: ExplorerTier = key.account ? "api" : "user";
+  const reason = accessDenial(accessMode, tier);
+  if (reason) return { ok: false, reason };
+  return { ok: true, userId: null, tier, client: key.account ? `partner:${key.account.id}` : `key:${key.id}` };
+}

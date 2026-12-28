@@ -20,6 +20,8 @@ import { Input } from "@osthelia/dashboard-ui/components/input";
 import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { AdminInfoHint } from "@/components/admin/admin-info-hint";
+import { OrgAccessExplainer } from "@/components/dashboard/org-access-explainer";
+import type { getExplainerData } from "@/lib/access-explainer-data";
 import { OrgAccessDialog, type DashboardAccessGrant } from "@/components/dashboard/org-access-dialog";
 import { removeDashboardOrganizationAccess } from "@/actions/dashboard-organizations";
 import type { OrganizationRoleSummary } from "@/lib/organization-roles-data";
@@ -32,6 +34,8 @@ export function OrgAccessPanel({
   roles,
   canManage,
   canGrantOwner,
+  explainer,
+  isOwner,
 }: {
   organizationId: number;
   title: string;
@@ -39,12 +43,16 @@ export function OrgAccessPanel({
   roles: OrganizationRoleSummary[];
   canManage: boolean;
   canGrantOwner: boolean;
+  explainer: Awaited<ReturnType<typeof getExplainerData>>;
+  isOwner: boolean;
 }) {
   const t = useTranslations("admin.organizations.edit");
   const tAccess = useTranslations("dashboard.access");
+  const tExplainer = useTranslations("dashboard.explainer");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [creating, setCreating] = useState(false);
+  const [newAccessUser, setNewAccessUser] = useState<{ id: string; username: string | null } | null>(null);
   const [editing, setEditing] = useState<DashboardAccessGrant | null>(null);
   const [removing, setRemoving] = useState<DashboardAccessGrant | null>(null);
 
@@ -93,7 +101,7 @@ export function OrgAccessPanel({
         id: "roles",
         // Owners first, then by role names.
         accessorFn: (grant) => (grant.isOwner ? "" : grant.roleNames.join(", ")),
-        header: ({ column }) => <SortHeader column={column}>{tAccess("roleColumn")}</SortHeader>,
+        header: ({ column }) => <SortHeader column={column}>{tExplainer("accessRoleColumn")}</SortHeader>,
         cell: ({ row }) => {
           const grant = row.original;
           if (grant.isOwner) return <Badge variant="outline">{t("role.owner")}</Badge>;
@@ -139,7 +147,7 @@ export function OrgAccessPanel({
     ],
     // canModify only depends on canManage and canGrantOwner.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [canManage, canGrantOwner, t, tAccess],
+    [canManage, canGrantOwner, t, tAccess, tExplainer],
   );
 
   return (
@@ -149,12 +157,29 @@ export function OrgAccessPanel({
           {title}
           <AdminInfoHint>{tAccess("hint")}</AdminInfoHint>
         </h1>
-        {canManage && (
-          <Button onClick={() => setCreating(true)}>
-            <PlusIcon />
-            {tAccess("addTitle")}
-          </Button>
-        )}
+        <div className="flex flex-wrap gap-2">
+          <OrgAccessExplainer
+            organizationId={organizationId}
+            members={explainer.members}
+            grants={explainer.grants}
+            rules={explainer.rules}
+            isOwner={isOwner}
+            onGrantAccess={
+              canManage
+                ? (account) => {
+                    setNewAccessUser({ id: account.userId, username: account.username });
+                    setCreating(true);
+                  }
+                : undefined
+            }
+          />
+          {canManage && (
+            <Button onClick={() => setCreating(true)}>
+              <PlusIcon />
+              {tAccess("addTitle")}
+            </Button>
+          )}
+        </div>
       </div>
 
       {!canManage && <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">{tAccess("readOnlyHint")}</p>}
@@ -176,7 +201,18 @@ export function OrgAccessPanel({
         )}
       />
 
-      <OrgAccessDialog organizationId={organizationId} grant={null} open={creating} onOpenChange={setCreating} roles={roles} canGrantOwner={canGrantOwner} />
+      <OrgAccessDialog
+        organizationId={organizationId}
+        grant={null}
+        initialUser={newAccessUser}
+        open={creating}
+        onOpenChange={(open) => {
+          setCreating(open);
+          if (!open) setNewAccessUser(null);
+        }}
+        roles={roles}
+        canGrantOwner={canGrantOwner}
+      />
       <OrgAccessDialog
         organizationId={organizationId}
         grant={editing}

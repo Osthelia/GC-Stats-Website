@@ -58,10 +58,12 @@ function SectionIcon({ children }: { children: ReactNode }) {
   );
 }
 
-/** Section card: icon + title on the left, content on the right (stacked on mobile). */
-export function SectionCard({ icon, title, children }: { icon?: ReactNode; title: string; children: ReactNode }) {
+/** Section card: icon + title on the left, content on the right (stacked on mobile, or always with `stacked`). */
+export function SectionCard({ icon, title, stacked, children }: { icon?: ReactNode; title: string; stacked?: boolean; children: ReactNode }) {
   return (
-    <section className="grid gap-5 rounded-2xl border border-neutral-700 bg-[var(--gcs-surface)] p-6 transition-colors hover:border-neutral-600 sm:p-8 lg:grid-cols-[280px_1fr] lg:gap-10">
+    <section
+      className={`grid gap-5 rounded-2xl border border-neutral-700 bg-[var(--gcs-surface)] p-6 transition-colors hover:border-neutral-600 sm:p-8 ${stacked ? "grid-cols-[minmax(0,1fr)]" : "lg:grid-cols-[280px_1fr] lg:gap-10"}`}
+    >
       <div className="flex items-start gap-3.5">
         {icon && <SectionIcon>{icon}</SectionIcon>}
         <h2 className="pt-2 text-lg font-semibold leading-tight tracking-tight text-neutral-50">{title}</h2>

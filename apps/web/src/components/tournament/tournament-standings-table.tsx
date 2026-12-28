@@ -9,6 +9,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { TeamBadge } from "@/components/home/team-badge";
+import { QUALIFICATION_COLOR_HEX } from "@/lib/qualification-color";
 import type { PublicStandingsRow, PublicQualificationRule } from "@/lib/tournament-bracket-data";
 import { gameHasMaps, type GameSlug } from "@gc-stats/db/game";
 
@@ -29,8 +30,8 @@ function roundColorOf(roundDiff: number): string {
  * indicator lifted directly from V1 (`swiss-standings.blade.php`,
  * `round-robin.blade.php`, `qualification-legend.blade.php`): one combined
  * Matches (W-L) and Maps (W-L) column each, a colored round differential
- * with the raw round W/L underneath, a green/red left border per row when
- * the container has advancement rules (rank qualifies vs. doesn't), and a
+ * with the raw round W/L underneath, a colored left border per row when
+ * the container has advancement rules (the rule's color, red when the rank doesn't qualify), and a
  * legend sentence per rule below the table.
  */
 export async function TournamentStandingsTable({
@@ -66,7 +67,7 @@ export async function TournamentStandingsTable({
         <tbody>
           {standings.map((row) => {
             const rule = qualificationRules.find((r) => row.position >= r.rankFrom && row.position <= r.rankTo);
-            const borderColor = !hasQualificationRules ? "transparent" : rule ? QUALIFIED : ELIMINATED;
+            const borderColor = !hasQualificationRules ? "transparent" : rule ? QUALIFICATION_COLOR_HEX[rule.color] : ELIMINATED;
             return (
               <tr
                 key={row.id}
@@ -129,6 +130,7 @@ export async function TournamentStandingsTable({
             );
             return (
               <p key={`${rule.rankFrom}-${rule.rankTo}`} className="text-[11px] font-medium text-neutral-400">
+                <span className="mr-1.5 inline-block size-2 rounded-full" style={{ background: QUALIFICATION_COLOR_HEX[rule.color] }} aria-hidden="true" />
                 {rule.rankFrom === rule.rankTo
                   ? t.rich("qualificationSingle", { rank: rule.rankFrom, destination: rule.label, dest })
                   : t.rich("qualificationRange", { from: rule.rankFrom, to: rule.rankTo, destination: rule.label, dest })}

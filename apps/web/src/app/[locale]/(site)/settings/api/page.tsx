@@ -43,7 +43,7 @@ export default async function ApiSettingsPage({ params }: { params: Promise<{ lo
         blocked={blocked}
         discordUrl={DISCORD_INVITE_URL}
         enabled={config.enabled}
-        ratePerSecond={config.ratePerSecond}
+        ratePerMinute={config.ratePerMinute}
         maxKeys={config.maxKeysPerUser}
       />
     </SettingsShell>

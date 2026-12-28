@@ -16,6 +16,7 @@ export async function runQuery(query: ExplorerQuery, schema: ExplorerSchema): Pr
   const { cubeQuery, columns } = buildCubeQuery(query, schema);
   const rows = await loadCubeRows(cubeQuery);
   return {
+    query,
     columns,
     rows,
     truncated: rows.length >= query.limit,

@@ -19,16 +19,18 @@ import { getClientIp } from "@/lib/client-ip";
 import { hashClient } from "@/lib/opendata/metrics";
 import { acquireSlot, currentPressure, hasQueueRoom } from "@/lib/opendata/pressure";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { checkRateLimitDb } from "@/lib/rate-limit-db";
+import { checkRateLimitDb, getRateLimitCount, getRateLimitRetryAfterDb } from "@/lib/rate-limit-db";
 import { getExplorerConfig } from "./config";
 import type { ExplorerTier } from "./config-shared";
 import { logError } from "@/lib/monitoring/log-error";
 
-export type RunKind = "builder" | "question";
+export type RunKind = "builder" | "question" | "api";
 export type Refusal = "concurrent" | "rateLimited" | "durationLimited";
 export type RunOutcome = "ok" | "rate_limited" | "duration_limited" | "concurrent" | "shed" | "rejected" | "error";
 
 const HOUR_MS = 60 * 60_000;
+// The running query ends long before its lease does.
+const CONCURRENT_RETRY_SECONDS = 5;
 // Frees the client if the process died mid run. Longer than a model call and a Cube query together.
 const LEASE_MS = 3 * 60_000;
 
@@ -45,14 +47,29 @@ export type RunTracker = {
 
 type Result = { status: "ok" } | { status: "invalid" } | { status: "error"; code: string };
 
+const counterKey = (name: "minute" | "hour" | "time", client: string) => `data-explorer:${name}:${client}`;
+
+/** What a client spent of each window, read without consuming anything. */
+export async function getRunUsage(client: string): Promise<{ lastMinute: number; lastHour: number; querySecondsLastHour: number }> {
+  const [lastMinute, lastHour, queryMs] = await Promise.all([
+    getRateLimitCount(counterKey("minute", client), 60_000),
+    getRateLimitCount(counterKey("hour", client), HOUR_MS),
+    getRateLimitCount(counterKey("time", client), HOUR_MS),
+  ]);
+  return { lastMinute, lastHour, querySecondsLastHour: Math.round(queryMs / 100) / 10 };
+}
+
 export async function withExplorerRun<T extends Result>(
   kind: RunKind,
-  { userId, tier }: { userId: string | null; tier: ExplorerTier },
+  { userId, tier, client: clientId }: { userId: string | null; tier: ExplorerTier; client?: string },
   run: (tracker: RunTracker) => Promise<T>,
-): Promise<T | { status: "error"; code: Refusal }> {
+): Promise<T | { status: "error"; code: Refusal; retryAfter: number }> {
   const startedAt = Date.now();
-  const clientHash = hashClient(getClientIp(await headers()));
-  const client = userId ?? `ip:${clientHash}`;
+  const ipHash = hashClient(getClientIp(await headers()));
+  // `client` overrides who the limits are counted for, when there is no account.
+  const client = userId ?? clientId ?? `ip:${ipHash}`;
+  // Logged under the organization or key too, so that its servers are one client in the monitoring.
+  const clientHash = clientId?.slice(0, 16) ?? ipHash;
   const stats = { queryMs: 0, queueMs: 0, rowCount: 0, shed: false, modelFailed: false };
 
   const log = (outcome: RunOutcome) =>
@@ -72,25 +89,27 @@ export async function withExplorerRun<T extends Result>(
       })
       .catch((error) => logError("[data-explorer] request log write failed: %o", error));
 
-  const refuse = (code: Refusal) => {
+  const refuse = (code: Refusal, retryAfter: number) => {
     log(OUTCOMES[code]);
-    return { status: "error" as const, code };
+    return { status: "error" as const, code, retryAfter };
   };
 
   const lease = `data-explorer:running:${client}`;
-  if (!(await checkRateLimit(lease, LEASE_MS, 1, 1, openDataDb))) return refuse("concurrent");
+  if (!(await checkRateLimit(lease, LEASE_MS, 1, 1, openDataDb))) return refuse("concurrent", CONCURRENT_RETRY_SECONDS);
 
-  const timeKey = `data-explorer:time:${client}`;
+  const timeKey = counterKey("time", client);
   try {
     const limits = (await getExplorerConfig()).limits[tier];
     for (const [name, windowMs, max] of [
       ["minute", 60_000, limits.perMinute],
       ["hour", HOUR_MS, limits.perHour],
     ] as const) {
-      if (!(await checkRateLimit(`data-explorer:${name}:${client}`, windowMs, max, 1, openDataDb))) return refuse("rateLimited");
+      const key = counterKey(name, client);
+      if (!(await checkRateLimit(key, windowMs, max, 1, openDataDb))) return refuse("rateLimited", await getRateLimitRetryAfterDb(key, windowMs));
     }
     // A cost of 0 reads the counter: allowed while some of the time budget is left.
-    if (!(await checkRateLimit(timeKey, HOUR_MS, limits.secondsPerHour * 1000 - 1, 0, openDataDb))) return refuse("durationLimited");
+    if (!(await checkRateLimit(timeKey, HOUR_MS, limits.secondsPerHour * 1000 - 1, 0, openDataDb)))
+      return refuse("durationLimited", await getRateLimitRetryAfterDb(timeKey, HOUR_MS));
 
     const result = await run({
       hasRoom: () => {

@@ -26,6 +26,7 @@ import {
 import { listTournamentContainerOptions, type AdminContainerOption } from "@/lib/admin-tournament-detail";
 import { resolveContainerRankQualifications, resolveContainerMatchQualifications } from "@/lib/bracket/qualification-resolution";
 import type { Tx } from "@/lib/bracket/repository";
+import { DEFAULT_QUALIFICATION_COLOR, isQualificationColor, type QualificationColor } from "@/lib/qualification-color";
 import type { GameSlug } from "@gc-stats/db/game";
 
 async function requireTournamentsActor(game: GameSlug): Promise<void> {
@@ -51,6 +52,7 @@ export type QualificationRuleField =
   | "rankTo"
   | "sourceMatchId"
   | "outcome"
+  | "color"
   | "destinationTournamentId"
   | "destinationContainerId"
   | "placement"
@@ -69,6 +71,8 @@ export type QualificationRuleInput = {
   rankTo: string;
   sourceMatchId: number | null;
   outcome: "winner" | "loser" | null;
+  /** Only kept for a rank source. */
+  color: string;
   destinationKind: "container" | "placement";
   destinationTournamentId: number | null;
   destinationContainerId: number | null;
@@ -86,6 +90,7 @@ type ValidatedRule = {
   rankTo: number | null;
   sourceMatchId: number | null;
   outcome: "winner" | "loser" | null;
+  color: QualificationColor;
   destinationType: "container" | "placement";
   destinationTournamentId: number | null;
   destinationContainerId: number | null;
@@ -124,6 +129,7 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
   let rankTo: number | null = null;
   let sourceMatchId: number | null = null;
   let outcome: "winner" | "loser" | null = null;
+  let color: QualificationColor = DEFAULT_QUALIFICATION_COLOR;
   /** The containerId a "can't qualify into itself" check compares the destination against. */
   let sourceContainerIdForSelfCheck: number | null = null;
 
@@ -148,6 +154,9 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
     if (!input.rankTo || !Number.isInteger(parsedTo) || parsedTo < 1 || parsedTo > MAX_NUMBER) fieldErrors.rankTo = "invalid";
     else if (rankFrom !== null && parsedTo < rankFrom) fieldErrors.rankTo = "mustBeAfterRankFrom";
     else rankTo = parsedTo;
+
+    if (!isQualificationColor(input.color)) fieldErrors.color = "invalid";
+    else color = input.color;
   } else {
     if (input.sourceMatchId === null) {
       fieldErrors.sourceMatchId = "required";
@@ -234,6 +243,7 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
       rankTo,
       sourceMatchId,
       outcome,
+      color,
       destinationType: input.destinationKind,
       destinationTournamentId,
       destinationContainerId,
@@ -378,6 +388,7 @@ export async function createLeaderboardRules(game: GameSlug, tournamentId: numbe
       rankTo: "",
       sourceMatchId: row.matchId,
       outcome: row.outcome,
+      color: DEFAULT_QUALIFICATION_COLOR,
       destinationKind: "placement",
       destinationTournamentId: null,
       destinationContainerId: null,

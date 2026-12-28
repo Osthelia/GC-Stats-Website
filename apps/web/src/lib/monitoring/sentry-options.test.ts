@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSampleRate, PROBE_PATH, sentryOptions, stripConsoleBreadcrumb, stripQueryParams } from "./sentry-options";
+import { parseSampleRate, PROBE_PATH, scrubFailedQuery, sentryOptions, stripConsoleBreadcrumb } from "./sentry-options";
 
 describe("parseSampleRate", () => {
   it("accepts rates above 0 up to 1 only", () => {
@@ -15,10 +15,21 @@ describe("PROBE_PATH", () => {
   });
 });
 
-describe("stripQueryParams", () => {
-  it("removes the values of a failed query only", () => {
-    const event = { exception: { values: [{ value: "Failed query: select $1\nparams: a@b.c\nsecond line" }, { value: "Other\nparams: kept" }] } };
-    expect(stripQueryParams(event).exception.values.map((v) => v.value)).toEqual(["Failed query: select $1", "Other\nparams: kept"]);
+describe("scrubFailedQuery", () => {
+  const message = "Failed query: select 1 where a = $1\nparams: secret";
+
+  it("removes the values and groups by statement and cause", () => {
+    const event = scrubFailedQuery({
+      exception: { values: [{ value: "read ECONNRESET" }, { value: message }] },
+      breadcrumbs: [{ message: `[x] ${message}`, data: { arguments: ["secret"] } }],
+    });
+    expect(JSON.stringify(event)).not.toContain("secret");
+    expect(event).toHaveProperty("fingerprint", ["Failed query: select 1 where a = $1", "read ECONNRESET"]);
+  });
+
+  it("leaves other errors alone", () => {
+    const event = { exception: { values: [{ value: "boom" }] } };
+    expect(scrubFailedQuery(event)).toEqual({ exception: { values: [{ value: "boom" }] } });
   });
 });
 

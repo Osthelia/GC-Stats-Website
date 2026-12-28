@@ -6,8 +6,10 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 import { captureException } from "@sentry/nextjs";
+import { reloadOnChunkError } from "./chunk-reload";
 
 export function captureBoundaryError(error: Error & { digest?: string }) {
+  if (reloadOnChunkError(error)) return;
   // An error with a digest comes from the server, which already reported it.
   if (!error.digest) captureException(error);
 }

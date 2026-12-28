@@ -14,6 +14,7 @@ import { staticTitleMetadata } from "@/lib/page-metadata";
 export const generateMetadata = staticTitleMetadata("developersDoc.title");
 export default function DevelopersDocPage() {
   const t = useTranslations("developersDoc");
+  const tGuide = useTranslations("apiGuide");
   const repos = [
     { name: "Osthelia/GC-Stats-Website", url: "https://github.com/Osthelia/GC-Stats-Website" },
     { name: "Osthelia/GC-Stats-Documentation", url: "https://github.com/Osthelia/GC-Stats-Documentation" },
@@ -66,6 +67,18 @@ export default function DevelopersDocPage() {
         <SectionCard icon={icons.ban} title={t("restrictions.title")}>
           <SectionText>{t("restrictions.body")}</SectionText>
         </SectionCard>
+        <SectionCard icon={icons.info} title={tGuide("card.title")}>
+          <div className="flex items-start justify-between gap-4">
+            <SectionText>{tGuide("card.body")}</SectionText>
+            <Link
+              href="/developers-doc/guide"
+              className="inline-flex shrink-0 items-center rounded-lg bg-[#e4ae22] px-4 py-2 text-[13px] font-semibold text-[#0e0e0e] transition hover:bg-[#c9981d] active:scale-95"
+            >
+              {tGuide("card.badge")}
+            </Link>
+          </div>
+        </SectionCard>
+
         <SectionCard icon={icons.code} title={t("apiReference.title")}>
           <div className="flex items-start justify-between gap-4">
             <SectionText>{t("apiReference.body")}</SectionText>

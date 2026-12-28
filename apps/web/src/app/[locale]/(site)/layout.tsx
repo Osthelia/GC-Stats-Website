@@ -27,8 +27,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     getPreferredGame(),
   ]);
 
-  // Seeds useSession() with the session already read above: there is no
-  // /api/auth/session to fetch it from (Auth.js sign-in is off).
+  // Seeds useSession() with the session already read above.
   // SessionProvider only reads its `session` prop on mount, so the key forces a
   // remount (re-seeding it) when login/logout changes the user after a refresh.
   return (
