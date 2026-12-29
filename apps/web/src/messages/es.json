@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "Ella",
         "1": "Él",
-        "2": "Elle"
+        "2": "Elle",
+        "3": "Ella/elle",
+        "4": "Él/elle"
       },
       "teamLabel": "Equipo favorito",
       "teamPlaceholder": "Ningún equipo seleccionado",
@@ -1528,7 +1530,9 @@
     "pronounsOption": {
       "0": "Ella",
       "1": "Él",
-      "2": "Elle"
+      "2": "Elle",
+      "3": "Ella/elle",
+      "4": "Él/elle"
     },
     "report": {
       "button": "Denunciar",
@@ -2984,6 +2988,8 @@
         "pronounFeminine": "Ella",
         "pronounMasculine": "Él",
         "pronounNeutral": "Elle",
+        "pronounFeminineNeutral": "Ella/elle",
+        "pronounMasculineNeutral": "Él/elle",
         "fieldBio": "Biografía",
         "fieldVlrId": "ID de VLR",
         "fieldLiquipedia": "Enlace de Liquipedia",
@@ -7080,6 +7086,8 @@
       "editProfilePronounFeminine": "Ella",
       "editProfilePronounMasculine": "Él",
       "editProfilePronounNeutral": "Elle",
+      "editProfilePronounFeminineNeutral": "Ella/elle",
+      "editProfilePronounMasculineNeutral": "Él/elle",
       "editProfileAdvancedSection": "Información avanzada",
       "editProfileVlrIdLabel": "ID de VLR",
       "editProfileLiquipediaLabel": "Enlace de Liquipedia",
@@ -8786,7 +8794,9 @@
       "pronounsOption": {
         "0": "Ella",
         "1": "Él",
-        "2": "Elle"
+        "2": "Elle",
+        "3": "Ella/elle",
+        "4": "Él/elle"
       },
       "reason": "¿Por qué sugieres este cambio?",
       "liquipediaSourced": "Tomado de Liquipedia",

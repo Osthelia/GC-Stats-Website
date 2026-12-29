@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "She/her",
         "1": "He/him",
-        "2": "They/them"
+        "2": "They/them",
+        "3": "She/they",
+        "4": "He/they"
       },
       "teamLabel": "Tim yang didukung",
       "teamPlaceholder": "Belum ada tim dipilih",
@@ -1531,7 +1533,9 @@
     "pronounsOption": {
       "0": "She/her",
       "1": "He/him",
-      "2": "They/them"
+      "2": "They/them",
+      "3": "She/they",
+      "4": "He/they"
     },
     "report": {
       "button": "Laporkan",
@@ -3045,6 +3049,8 @@
         "pronounFeminine": "She/her",
         "pronounMasculine": "He/him",
         "pronounNeutral": "They/them",
+        "pronounFeminineNeutral": "She/they",
+        "pronounMasculineNeutral": "He/they",
         "fieldBio": "Bio",
         "fieldVlrId": "ID VLR",
         "fieldLiquipedia": "Tautan Liquipedia",
@@ -7083,6 +7089,8 @@
       "editProfilePronounFeminine": "She/her",
       "editProfilePronounMasculine": "He/him",
       "editProfilePronounNeutral": "They/them",
+      "editProfilePronounFeminineNeutral": "She/they",
+      "editProfilePronounMasculineNeutral": "He/they",
       "editProfileAdvancedSection": "Info lanjutan",
       "editProfileVlrIdLabel": "ID VLR",
       "editProfileLiquipediaLabel": "Tautan Liquipedia",
@@ -8789,7 +8797,9 @@
       "pronounsOption": {
         "0": "She/her",
         "1": "He/him",
-        "2": "They/them"
+        "2": "They/them",
+        "3": "She/they",
+        "4": "He/they"
       },
       "reason": "Mengapa Anda mengusulkan perubahan ini?",
       "liquipediaSourced": "Diambil dari Liquipedia",

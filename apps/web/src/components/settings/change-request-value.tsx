@@ -11,7 +11,7 @@
 import { useTranslations } from "next-intl";
 import { rosterSourceTextKey } from "@/lib/roster-source";
 
-const PRONOUN_KEYS: Record<string, "0" | "1" | "2"> = { "0": "0", "1": "1", "2": "2" };
+const PRONOUN_KEYS: Record<string, "0" | "1" | "2" | "3" | "4"> = { "0": "0", "1": "1", "2": "2", "3": "3", "4": "4" };
 
 /**
  * Read-only port of components/admin/change-request-item-value.tsx for the

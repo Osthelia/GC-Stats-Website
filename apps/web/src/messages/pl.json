@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "Ona/jej",
         "1": "On/jego",
-        "2": "Oni/ich"
+        "2": "Oni/ich",
+        "3": "Ona/oni",
+        "4": "On/oni"
       },
       "teamLabel": "Wspierana drużyna",
       "teamPlaceholder": "Nie wybrano drużyny",
@@ -1527,7 +1529,9 @@
     "pronounsOption": {
       "0": "Ona/jej",
       "1": "On/jego",
-      "2": "Oni/ich"
+      "2": "Oni/ich",
+      "3": "Ona/oni",
+      "4": "On/oni"
     },
     "report": {
       "button": "Zgłoś",
@@ -2983,6 +2987,8 @@
         "pronounFeminine": "Ona/jej",
         "pronounMasculine": "On/jego",
         "pronounNeutral": "Oni/ich",
+        "pronounFeminineNeutral": "Ona/oni",
+        "pronounMasculineNeutral": "On/oni",
         "fieldBio": "Bio",
         "fieldVlrId": "ID VLR",
         "fieldLiquipedia": "Link do Liquipedii",
@@ -7079,6 +7085,8 @@
       "editProfilePronounFeminine": "Ona/jej",
       "editProfilePronounMasculine": "On/jego",
       "editProfilePronounNeutral": "Oni/ich",
+      "editProfilePronounFeminineNeutral": "Ona/oni",
+      "editProfilePronounMasculineNeutral": "On/oni",
       "editProfileAdvancedSection": "Zaawansowane informacje",
       "editProfileVlrIdLabel": "ID VLR",
       "editProfileLiquipediaLabel": "Link do Liquipedii",
@@ -8785,7 +8793,9 @@
       "pronounsOption": {
         "0": "Ona/jej",
         "1": "On/jego",
-        "2": "Oni/ich"
+        "2": "Oni/ich",
+        "3": "Ona/oni",
+        "4": "On/oni"
       },
       "reason": "Dlaczego proponujesz tę zmianę?",
       "liquipediaSourced": "Pobrano z Liquipedii",

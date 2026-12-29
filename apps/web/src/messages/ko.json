@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "그녀",
         "1": "그",
-        "2": "그들"
+        "2": "그들",
+        "3": "그녀/그들",
+        "4": "그/그들"
       },
       "teamLabel": "응원하는 팀",
       "teamPlaceholder": "선택된 팀 없음",
@@ -1516,7 +1518,9 @@
     "pronounsOption": {
       "0": "그녀",
       "1": "그",
-      "2": "그들"
+      "2": "그들",
+      "3": "그녀/그들",
+      "4": "그/그들"
     },
     "report": {
       "button": "신고",
@@ -2972,6 +2976,8 @@
         "pronounFeminine": "그녀",
         "pronounMasculine": "그",
         "pronounNeutral": "그들",
+        "pronounFeminineNeutral": "그녀/그들",
+        "pronounMasculineNeutral": "그/그들",
         "fieldBio": "소개",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "Liquipedia 링크",
@@ -7068,6 +7074,8 @@
       "editProfilePronounFeminine": "그녀",
       "editProfilePronounMasculine": "그",
       "editProfilePronounNeutral": "그들",
+      "editProfilePronounFeminineNeutral": "그녀/그들",
+      "editProfilePronounMasculineNeutral": "그/그들",
       "editProfileAdvancedSection": "상세 정보",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "Liquipedia 링크",
@@ -8774,7 +8782,9 @@
       "pronounsOption": {
         "0": "그녀",
         "1": "그",
-        "2": "그들"
+        "2": "그들",
+        "3": "그녀/그들",
+        "4": "그/그들"
       },
       "reason": "왜 이 변경을 제안하시나요?",
       "liquipediaSourced": "Liquipedia에서 가져옴",

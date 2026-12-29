@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "Elle",
         "1": "Il",
-        "2": "Iel"
+        "2": "Iel",
+        "3": "Elle/iel",
+        "4": "Il/iel"
       },
       "teamLabel": "Équipe supportée",
       "teamPlaceholder": "Aucune équipe sélectionnée",
@@ -1528,7 +1530,9 @@
     "pronounsOption": {
       "0": "Elle",
       "1": "Il",
-      "2": "Iel"
+      "2": "Iel",
+      "3": "Elle/iel",
+      "4": "Il/iel"
     },
     "report": {
       "button": "Signaler",
@@ -2984,6 +2988,8 @@
         "pronounFeminine": "Elle",
         "pronounMasculine": "Il",
         "pronounNeutral": "Iel",
+        "pronounFeminineNeutral": "Elle/iel",
+        "pronounMasculineNeutral": "Il/iel",
         "fieldBio": "Bio",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "Lien Liquipedia",
@@ -7080,6 +7086,8 @@
       "editProfilePronounFeminine": "Elle",
       "editProfilePronounMasculine": "Il",
       "editProfilePronounNeutral": "Iel",
+      "editProfilePronounFeminineNeutral": "Elle/iel",
+      "editProfilePronounMasculineNeutral": "Il/iel",
       "editProfileAdvancedSection": "Infos avancées",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "Lien Liquipedia",
@@ -8786,7 +8794,9 @@
       "pronounsOption": {
         "0": "Elle",
         "1": "Il",
-        "2": "Iel"
+        "2": "Iel",
+        "3": "Elle/iel",
+        "4": "Il/iel"
       },
       "reason": "Pourquoi suggérez-vous ce changement ?",
       "liquipediaSourced": "Repris de Liquipedia",

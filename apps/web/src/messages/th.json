@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "เธอ (She/her)",
         "1": "เขา (He/him)",
-        "2": "พวกเขา (They/them)"
+        "2": "พวกเขา (They/them)",
+        "3": "เธอ/พวกเขา (She/they)",
+        "4": "เขา/พวกเขา (He/they)"
       },
       "teamLabel": "ทีมที่เชียร์",
       "teamPlaceholder": "ยังไม่ได้เลือกทีม",
@@ -1512,7 +1514,9 @@
     "pronounsOption": {
       "0": "เธอ (She/her)",
       "1": "เขา (He/him)",
-      "2": "พวกเขา (They/them)"
+      "2": "พวกเขา (They/them)",
+      "3": "เธอ/พวกเขา (She/they)",
+      "4": "เขา/พวกเขา (He/they)"
     },
     "report": {
       "button": "รายงาน",
@@ -2968,6 +2972,8 @@
         "pronounFeminine": "เธอ (She/her)",
         "pronounMasculine": "เขา (He/him)",
         "pronounNeutral": "พวกเขา (They/them)",
+        "pronounFeminineNeutral": "เธอ/พวกเขา (She/they)",
+        "pronounMasculineNeutral": "เขา/พวกเขา (He/they)",
         "fieldBio": "ประวัติย่อ",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "ลิงก์ Liquipedia",
@@ -7064,6 +7070,8 @@
       "editProfilePronounFeminine": "เธอ (She/her)",
       "editProfilePronounMasculine": "เขา (He/him)",
       "editProfilePronounNeutral": "พวกเขา (They/them)",
+      "editProfilePronounFeminineNeutral": "เธอ/พวกเขา (She/they)",
+      "editProfilePronounMasculineNeutral": "เขา/พวกเขา (He/they)",
       "editProfileAdvancedSection": "ข้อมูลขั้นสูง",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "ลิงก์ Liquipedia",
@@ -8770,7 +8778,9 @@
       "pronounsOption": {
         "0": "เธอ (She/her)",
         "1": "เขา (He/him)",
-        "2": "พวกเขา (They/them)"
+        "2": "พวกเขา (They/them)",
+        "3": "เธอ/พวกเขา (She/they)",
+        "4": "เขา/พวกเขา (He/they)"
       },
       "reason": "ทำไมคุณจึงเสนอการเปลี่ยนแปลงนี้?",
       "liquipediaSourced": "นำมาจาก Liquipedia",

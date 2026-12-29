@@ -349,7 +349,7 @@ export type OrgPersonProfileInput = {
   firstName: string;
   lastName: string;
   countryCode: string;
-  pronouns: string; // "0" | "1" | "2" | ""
+  pronouns: string; // "0" | "1" | "2" | "3" | "4" | ""
   vlrId: string;
   liquipediaLink: string;
   aliases: string[];
@@ -360,7 +360,7 @@ export type OrgPersonProfileField = "handle" | "photo" | "countryCode" | "pronou
 export type OrgPersonProfileFieldErrors = Partial<Record<OrgPersonProfileField, string>> & { socials?: Partial<Record<PersonSocialKey, string>> };
 export type OrgPersonProfileResult = { ok: true } | { ok: false; fieldErrors: OrgPersonProfileFieldErrors };
 
-const ORG_PRONOUN_OPTIONS = [0, 1, 2] as const;
+const ORG_PRONOUN_OPTIONS = [0, 1, 2, 3, 4] as const;
 
 /** Write side — same field scope as getPersonProfileForOrganization above, same validation rules as admin's updatePlayerProfile for the fields they share. */
 export async function updatePersonProfileForOrganization(

@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "هي",
         "1": "هو",
-        "2": "هم"
+        "2": "هم",
+        "3": "هي/هم",
+        "4": "هو/هم"
       },
       "teamLabel": "الفريق المفضّل",
       "teamPlaceholder": "لم يتم اختيار فريق",
@@ -1520,7 +1522,9 @@
     "pronounsOption": {
       "0": "هي",
       "1": "هو",
-      "2": "هم"
+      "2": "هم",
+      "3": "هي/هم",
+      "4": "هو/هم"
     },
     "report": {
       "button": "إبلاغ",
@@ -2976,6 +2980,8 @@
         "pronounFeminine": "هي",
         "pronounMasculine": "هو",
         "pronounNeutral": "هم",
+        "pronounFeminineNeutral": "هي/هم",
+        "pronounMasculineNeutral": "هو/هم",
         "fieldBio": "النبذة",
         "fieldVlrId": "معرّف VLR",
         "fieldLiquipedia": "رابط Liquipedia",
@@ -7072,6 +7078,8 @@
       "editProfilePronounFeminine": "هي",
       "editProfilePronounMasculine": "هو",
       "editProfilePronounNeutral": "هم",
+      "editProfilePronounFeminineNeutral": "هي/هم",
+      "editProfilePronounMasculineNeutral": "هو/هم",
       "editProfileAdvancedSection": "معلومات متقدمة",
       "editProfileVlrIdLabel": "معرّف VLR",
       "editProfileLiquipediaLabel": "رابط Liquipedia",
@@ -8778,7 +8786,9 @@
       "pronounsOption": {
         "0": "هي",
         "1": "هو",
-        "2": "هم"
+        "2": "هم",
+        "3": "هي/هم",
+        "4": "هو/هم"
       },
       "reason": "لماذا تقترح هذا التغيير؟",
       "liquipediaSourced": "مأخوذ من Liquipedia",

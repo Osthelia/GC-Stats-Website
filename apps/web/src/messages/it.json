@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "Lei",
         "1": "Lui",
-        "2": "Loro"
+        "2": "Loro",
+        "3": "Lei/loro",
+        "4": "Lui/loro"
       },
       "teamLabel": "Team supportato",
       "teamPlaceholder": "Nessun team selezionato",
@@ -1524,7 +1526,9 @@
     "pronounsOption": {
       "0": "Lei",
       "1": "Lui",
-      "2": "Loro"
+      "2": "Loro",
+      "3": "Lei/loro",
+      "4": "Lui/loro"
     },
     "report": {
       "button": "Segnala",
@@ -2980,6 +2984,8 @@
         "pronounFeminine": "Lei",
         "pronounMasculine": "Lui",
         "pronounNeutral": "Loro",
+        "pronounFeminineNeutral": "Lei/loro",
+        "pronounMasculineNeutral": "Lui/loro",
         "fieldBio": "Bio",
         "fieldVlrId": "ID VLR",
         "fieldLiquipedia": "Link Liquipedia",
@@ -7076,6 +7082,8 @@
       "editProfilePronounFeminine": "Lei",
       "editProfilePronounMasculine": "Lui",
       "editProfilePronounNeutral": "Loro",
+      "editProfilePronounFeminineNeutral": "Lei/loro",
+      "editProfilePronounMasculineNeutral": "Lui/loro",
       "editProfileAdvancedSection": "Informazioni avanzate",
       "editProfileVlrIdLabel": "ID VLR",
       "editProfileLiquipediaLabel": "Link Liquipedia",
@@ -8782,7 +8790,9 @@
       "pronounsOption": {
         "0": "Lei",
         "1": "Lui",
-        "2": "Loro"
+        "2": "Loro",
+        "3": "Lei/loro",
+        "4": "Lui/loro"
       },
       "reason": "Perché suggerisci questa modifica?",
       "liquipediaSourced": "Preso da Liquipedia",

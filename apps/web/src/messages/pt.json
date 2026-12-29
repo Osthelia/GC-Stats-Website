@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "Ela/dela",
         "1": "Ele/dele",
-        "2": "Elu/delu"
+        "2": "Elu/delu",
+        "3": "Ela/elu",
+        "4": "Ele/elu"
       },
       "teamLabel": "Time apoiado",
       "teamPlaceholder": "Nenhum time selecionado",
@@ -1527,7 +1529,9 @@
     "pronounsOption": {
       "0": "Ela/dela",
       "1": "Ele/dele",
-      "2": "Elu/delu"
+      "2": "Elu/delu",
+      "3": "Ela/elu",
+      "4": "Ele/elu"
     },
     "report": {
       "button": "Denunciar",
@@ -2983,6 +2987,8 @@
         "pronounFeminine": "Ela/dela",
         "pronounMasculine": "Ele/dele",
         "pronounNeutral": "Elu/delu",
+        "pronounFeminineNeutral": "Ela/elu",
+        "pronounMasculineNeutral": "Ele/elu",
         "fieldBio": "Bio",
         "fieldVlrId": "ID VLR",
         "fieldLiquipedia": "Link da Liquipedia",
@@ -7079,6 +7085,8 @@
       "editProfilePronounFeminine": "Ela/dela",
       "editProfilePronounMasculine": "Ele/dele",
       "editProfilePronounNeutral": "Elu/delu",
+      "editProfilePronounFeminineNeutral": "Ela/elu",
+      "editProfilePronounMasculineNeutral": "Ele/elu",
       "editProfileAdvancedSection": "Informações avançadas",
       "editProfileVlrIdLabel": "ID VLR",
       "editProfileLiquipediaLabel": "Link da Liquipedia",
@@ -8785,7 +8793,9 @@
       "pronounsOption": {
         "0": "Ela/dela",
         "1": "Ele/dele",
-        "2": "Elu/delu"
+        "2": "Elu/delu",
+        "3": "Ela/elu",
+        "4": "Ele/elu"
       },
       "reason": "Por que você está sugerindo esta alteração?",
       "liquipediaSourced": "Obtido da Liquipedia",

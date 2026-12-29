@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "彼女",
         "1": "彼",
-        "2": "彼ら（they/them）"
+        "2": "彼ら（they/them）",
+        "3": "彼女/彼ら（she/they）",
+        "4": "彼/彼ら（he/they）"
       },
       "teamLabel": "応援チーム",
       "teamPlaceholder": "チームが選択されていません",
@@ -1524,7 +1526,9 @@
     "pronounsOption": {
       "0": "彼女",
       "1": "彼",
-      "2": "その他"
+      "2": "その他",
+      "3": "彼女/彼ら（she/they）",
+      "4": "彼/彼ら（he/they）"
     },
     "report": {
       "button": "通報",
@@ -2980,6 +2984,8 @@
         "pronounFeminine": "彼女",
         "pronounMasculine": "彼",
         "pronounNeutral": "They/them",
+        "pronounFeminineNeutral": "彼女/彼ら（she/they）",
+        "pronounMasculineNeutral": "彼/彼ら（he/they）",
         "fieldBio": "自己紹介",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "Liquipediaリンク",
@@ -7076,6 +7082,8 @@
       "editProfilePronounFeminine": "She/her",
       "editProfilePronounMasculine": "He/him",
       "editProfilePronounNeutral": "They/them",
+      "editProfilePronounFeminineNeutral": "She/they",
+      "editProfilePronounMasculineNeutral": "He/they",
       "editProfileAdvancedSection": "詳細情報",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "Liquipediaリンク",
@@ -8782,7 +8790,9 @@
       "pronounsOption": {
         "0": "she/her",
         "1": "he/him",
-        "2": "they/them"
+        "2": "they/them",
+        "3": "she/they",
+        "4": "he/they"
       },
       "reason": "この変更を提案する理由は何ですか？",
       "liquipediaSourced": "Liquipediaから取得",

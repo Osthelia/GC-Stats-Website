@@ -20,8 +20,8 @@ export function toApiTeamV2(row: TeamRow): ApiTeamV2 {
   return { ...toApiTeam(row), liquipedia_link: row.liquipediaLink };
 }
 
-// people.pronouns smallint (0/1/2), same order as the site's `pronounsOption` labels.
-export const API_PRONOUNS = ["she/her", "he/him", "they/them"] as const;
+// people.pronouns smallint (0 to 4), same order as the site's `pronounsOption` labels.
+export const API_PRONOUNS = ["she/her", "he/him", "they/them", "she/they", "he/they"] as const;
 export type ApiPronouns = { id: number; name: (typeof API_PRONOUNS)[number] };
 
 function toApiPronouns(value: number | null): ApiPronouns | null {

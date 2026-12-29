@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "Sie/ihr",
         "1": "Er/ihm",
-        "2": "They/them"
+        "2": "They/them",
+        "3": "Sie/they",
+        "4": "Er/they"
       },
       "teamLabel": "Unterstütztes Team",
       "teamPlaceholder": "Kein Team ausgewählt",
@@ -1527,7 +1529,9 @@
     "pronounsOption": {
       "0": "Sie/ihr",
       "1": "Er/ihm",
-      "2": "They/them"
+      "2": "They/them",
+      "3": "Sie/they",
+      "4": "Er/they"
     },
     "report": {
       "button": "Melden",
@@ -2983,6 +2987,8 @@
         "pronounFeminine": "Sie/ihr",
         "pronounMasculine": "Er/ihm",
         "pronounNeutral": "They/them",
+        "pronounFeminineNeutral": "Sie/they",
+        "pronounMasculineNeutral": "Er/they",
         "fieldBio": "Biografie",
         "fieldVlrId": "VLR-ID",
         "fieldLiquipedia": "Liquipedia Link",
@@ -7079,6 +7085,8 @@
       "editProfilePronounFeminine": "Sie/ihr",
       "editProfilePronounMasculine": "Er/ihm",
       "editProfilePronounNeutral": "They/them",
+      "editProfilePronounFeminineNeutral": "Sie/they",
+      "editProfilePronounMasculineNeutral": "Er/they",
       "editProfileAdvancedSection": "Erweiterte Angaben",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "Liquipedia Link",
@@ -8785,7 +8793,9 @@
       "pronounsOption": {
         "0": "Sie/ihr",
         "1": "Er/ihm",
-        "2": "They/them"
+        "2": "They/them",
+        "3": "Sie/they",
+        "4": "Er/they"
       },
       "reason": "Warum schlagen Sie diese Änderung vor?",
       "liquipediaSourced": "Von Liquipedia übernommen",

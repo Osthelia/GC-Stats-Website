@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "She/her",
         "1": "He/him",
-        "2": "They/them"
+        "2": "They/them",
+        "3": "She/they",
+        "4": "He/they"
       },
       "teamLabel": "Sinusuportahang team",
       "teamPlaceholder": "Walang napiling team",
@@ -1528,7 +1530,9 @@
     "pronounsOption": {
       "0": "She/her",
       "1": "He/him",
-      "2": "They/them"
+      "2": "They/them",
+      "3": "She/they",
+      "4": "He/they"
     },
     "report": {
       "button": "I-report",
@@ -3042,6 +3046,8 @@
         "pronounFeminine": "She/her",
         "pronounMasculine": "He/him",
         "pronounNeutral": "They/them",
+        "pronounFeminineNeutral": "She/they",
+        "pronounMasculineNeutral": "He/they",
         "fieldBio": "Bio",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "Link sa Liquipedia",
@@ -7080,6 +7086,8 @@
       "editProfilePronounFeminine": "She/her",
       "editProfilePronounMasculine": "He/him",
       "editProfilePronounNeutral": "They/them",
+      "editProfilePronounFeminineNeutral": "She/they",
+      "editProfilePronounMasculineNeutral": "He/they",
       "editProfileAdvancedSection": "Advanced na impormasyon",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "Link sa Liquipedia",
@@ -8786,7 +8794,9 @@
       "pronounsOption": {
         "0": "She/her",
         "1": "He/him",
-        "2": "They/them"
+        "2": "They/them",
+        "3": "She/they",
+        "4": "He/they"
       },
       "reason": "Bakit mo iminumungkahi ang pagbabagong ito?",
       "liquipediaSourced": "Kinuha mula sa Liquipedia",

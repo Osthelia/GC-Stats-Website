@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "她",
         "1": "他",
-        "2": "他们"
+        "2": "他们",
+        "3": "她/他们",
+        "4": "他/他们"
       },
       "teamLabel": "支持的战队",
       "teamPlaceholder": "未选择战队",
@@ -1509,7 +1511,9 @@
     "pronounsOption": {
       "0": "她",
       "1": "他",
-      "2": "他们"
+      "2": "他们",
+      "3": "她/他们",
+      "4": "他/他们"
     },
     "report": {
       "button": "举报",
@@ -2965,6 +2969,8 @@
         "pronounFeminine": "她",
         "pronounMasculine": "他",
         "pronounNeutral": "他们",
+        "pronounFeminineNeutral": "她/他们",
+        "pronounMasculineNeutral": "他/他们",
         "fieldBio": "简介",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "Liquipedia 链接",
@@ -7061,6 +7067,8 @@
       "editProfilePronounFeminine": "她",
       "editProfilePronounMasculine": "他",
       "editProfilePronounNeutral": "他们",
+      "editProfilePronounFeminineNeutral": "她/他们",
+      "editProfilePronounMasculineNeutral": "他/他们",
       "editProfileAdvancedSection": "高级信息",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "Liquipedia 链接",
@@ -8767,7 +8775,9 @@
       "pronounsOption": {
         "0": "她",
         "1": "他",
-        "2": "他们"
+        "2": "他们",
+        "3": "她/他们",
+        "4": "他/他们"
       },
       "reason": "您为什么建议进行此项修改？",
       "liquipediaSourced": "来自 Liquipedia",
