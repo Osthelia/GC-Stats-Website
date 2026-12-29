@@ -24,7 +24,12 @@ import type { HomeMatch } from "@/lib/home-data";
 import type { EntityMatchStatusFilter as MatchStatusFilter } from "@/lib/entity-matches";
 import type { LeagueStatsFilters, ParsedStatsFilters } from "@/lib/stats-filters";
 import { resolveDateBounds } from "@/lib/stats-filters";
-import { resolveEntrantQualificationSources, type EntrantQualificationSource } from "@/lib/entrant-qualification-source";
+import {
+  findStageQualificationSources,
+  resolveEntrantQualificationSources,
+  type EntrantQualificationSource,
+  type StageQualificationSource,
+} from "@/lib/entrant-qualification-source";
 import { gameHasLanes, gameHasMaps, type GameSlug } from "@gc-stats/db/game";
 import { getTournamentLanes } from "@/lib/roster-lanes";
 import { displayRosterRole, ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
@@ -48,7 +53,7 @@ export type TournamentParticipant = {
   logoUrl: string | null;
   logoUrlLight: string | null;
   seed: number | null;
-  qualificationSource: EntrantQualificationSource | null;
+  qualificationSource: EntrantQualificationSource | StageQualificationSource | null;
   roster: TournamentRosterPlayer[];
 };
 
@@ -132,9 +137,18 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
 
   const entrantIds = entrantRows.map((e) => e.id);
   const teamIds = [...new Set(entrantRows.map((e) => e.teamId).filter((id): id is number => id != null))];
-  const [logosByTeamId, sourceByEntrant, lockedRows, [tournament]] = await Promise.all([
+  const [logosByTeamId, sourceByEntrant, stageSourceByEntrant, lockedRows, [tournament]] = await Promise.all([
     getCurrentLogoUrlsThemed("team", teamIds, game),
     resolveEntrantQualificationSources(game, db, tournamentId, entrantRows),
+    // Only fills in where the admin made no choice, "none" included.
+    stageId != null
+      ? findStageQualificationSources(
+          game,
+          db,
+          stageId,
+          entrantRows.filter((e) => !e.qualificationSourceManual).map((e) => e.id),
+        )
+      : new Map<number, StageQualificationSource>(),
     db
       .select({ entrantId: entrantMembers.entrantId, personId: people.id, handle: people.handle, role: entrantMembers.role })
       .from(entrantMembers)
@@ -190,7 +204,7 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
     logoUrl: e.teamId ? (logosByTeamId.get(e.teamId)?.dark ?? null) : null,
     logoUrlLight: e.teamId ? (logosByTeamId.get(e.teamId)?.light ?? null) : null,
     seed: e.seed,
-    qualificationSource: sourceByEntrant.get(e.id) ?? null,
+    qualificationSource: sourceByEntrant.get(e.id) ?? stageSourceByEntrant.get(e.id) ?? null,
     roster: rosterByEntrant.get(e.id) ?? [],
   }));
 }

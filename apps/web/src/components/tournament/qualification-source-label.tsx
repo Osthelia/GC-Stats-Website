@@ -11,15 +11,15 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { slugify } from "@/lib/entity-id";
-import type { EntrantQualificationSource } from "@/lib/entrant-qualification-source";
+import type { EntrantQualificationSource, StageQualificationSource } from "@/lib/entrant-qualification-source";
 
-/** "Qualified via {tournament}" (linked), or the invite / points wording. Shared by the public teams panel and the admin entrants table. */
+/** "Qualified via {tournament}" (linked), the same with an earlier stage (not linked), or the invite / points wording. Shared by the public teams panel and the admin entrants table. */
 export function QualificationSourceLabel({
   source,
   linkClassName,
   plain = false,
 }: {
-  source: EntrantQualificationSource;
+  source: EntrantQualificationSource | StageQualificationSource;
   linkClassName?: string;
   plain?: boolean;
 }) {
@@ -27,6 +27,13 @@ export function QualificationSourceLabel({
 
   if (source.type === "invite") return <>{t("invite")}</>;
   if (source.type === "points") return <>{source.pointTypeName ? t("points", { label: source.pointTypeName }) : t("pointsUnknown")}</>;
+  if (source.type === "stage") {
+    return (
+      <>
+        {t.rich("viaTournament", { name: source.stageName, tournament: (chunks) => chunks })} ({source.detail})
+      </>
+    );
+  }
   if (!source.tournamentId || !source.tournamentName) return <>{t("tournament")}</>;
 
   const href = `/tournaments/${source.tournamentId}/${slugify(source.tournamentName)}`;
