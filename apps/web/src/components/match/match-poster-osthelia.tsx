@@ -14,6 +14,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
+import { forfeitLabel } from "@/lib/match-score-format";
 import { cdnUrl } from "@/lib/cdn";
 import { defaultTeamLogos, defaultTournamentLogo } from "@/lib/default-logos";
 import { useGame } from "@/lib/use-game";
@@ -64,7 +65,19 @@ function Art({ src, style, fallback = null }: { src: string | null; style: CSSPr
 
 const ellipsis: CSSProperties = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
 
-function TeamHeader({ side, team, score, won }: { side: Side; team: MatchSide; score: number | null; won: boolean }) {
+function TeamHeader({
+  side,
+  team,
+  score,
+  won,
+  forfeitWinnerId,
+}: {
+  side: Side;
+  team: MatchSide;
+  score: number | null;
+  won: boolean;
+  forfeitWinnerId: number | null;
+}) {
   const t = useTranslations("matchPoster");
   const fallback = defaultTeamLogos(useGame()).dark;
   return (
@@ -86,7 +99,9 @@ function TeamHeader({ side, team, score, won }: { side: Side; team: MatchSide; s
         <span style={{ ...ellipsis, fontSize: 32 }}>{team.shortName ?? team.displayName}</span>
         <span style={{ ...ellipsis, fontSize: 21 }}>{t(won ? "win" : "loss")}</span>
       </div>
-      <span style={{ flex: "none", fontSize: 80, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{score != null && score >= 0 ? score : "-"}</span>
+      <span style={{ flex: "none", fontSize: 80, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
+        {forfeitLabel(team.entrantId, forfeitWinnerId) ?? (score != null && score >= 0 ? score : "-")}
+      </span>
     </div>
   );
 }
@@ -258,6 +273,7 @@ export function MatchPosterOsthelia({
   b,
   scoreA,
   scoreB,
+  forfeitWinnerId,
   playersA,
   playersB,
   mapName,
@@ -268,6 +284,8 @@ export function MatchPosterOsthelia({
   b: MatchSide;
   scoreA: number | null;
   scoreB: number | null;
+  /** Winner of a match whose games were all forfeited, null when the image shows a single map. */
+  forfeitWinnerId: number | null;
   playersA: MatchMapPlayerRow[];
   playersB: MatchMapPlayerRow[];
   /** Null when the image covers every map: the map panel then stacks the art of each played map. */
@@ -306,9 +324,9 @@ export function MatchPosterOsthelia({
       }}
     >
       <header style={{ display: "grid", gridTemplateColumns: columns, height: 159 }}>
-        <TeamHeader side="a" team={a} score={scoreA} won={wonA} />
+        <TeamHeader side="a" team={a} score={scoreA} won={wonA} forfeitWinnerId={forfeitWinnerId} />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", background: CENTER }}>{tournamentLogo({ width: 150, height: 112 })}</div>
-        <TeamHeader side="b" team={b} score={scoreB} won={wonB} />
+        <TeamHeader side="b" team={b} score={scoreB} won={wonB} forfeitWinnerId={forfeitWinnerId} />
       </header>
 
       <section style={{ display: "grid", gridTemplateColumns: columns, height: 233 }}>

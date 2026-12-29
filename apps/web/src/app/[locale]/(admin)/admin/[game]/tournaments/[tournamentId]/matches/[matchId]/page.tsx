@@ -91,7 +91,15 @@ export default async function AdminMatchShowPage({ params }: { params: Promise<{
     <div className="flex flex-col gap-6">
       <PageHeader
         back={<AdminBackLink href={`/admin/tournaments/${tournId}/bracket${match.stageId ? `?stage=${match.stageId}` : ""}`} label={t("backToBracket")} />}
-        media={<MatchScoreTile a={match.scoreA ?? 0} b={match.scoreB ?? 0} entrantAId={match.entrantAId} entrantBId={match.entrantBId} />}
+        media={
+          <MatchScoreTile
+            a={match.scoreA ?? 0}
+            b={match.scoreB ?? 0}
+            entrantAId={match.entrantAId}
+            entrantBId={match.entrantBId}
+            forfeitWinnerId={match.forfeitWinnerId}
+          />
+        }
         badges={
           <>
             <Badge variant={matchStatusBadgeVariant(match.status)}>{t(`status.${match.status}`)}</Badge>

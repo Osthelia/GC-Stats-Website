@@ -11,6 +11,7 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { useRouter } from "@/i18n/navigation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Spinner } from "@osthelia/dashboard-ui/components/spinner";
@@ -32,6 +33,7 @@ const SOCIAL_KEYS = ["twitter", "twitch", "instagram", "youtube", "tiktok", "dis
 export function TeamEditForm({ team }: { team: AdminTeamProfile }) {
   const game = useGame();
   const t = useTranslations("admin.teams.edit");
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [errors, setErrors] = useState<TeamProfileFieldErrors>({});
 
@@ -72,6 +74,7 @@ export function TeamEditForm({ team }: { team: AdminTeamProfile }) {
         toast.error(t("saveError"));
         return;
       }
+      router.refresh();
       toast.success(t("saveSuccess"));
     });
   }

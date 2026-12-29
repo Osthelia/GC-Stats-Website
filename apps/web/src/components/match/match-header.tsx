@@ -13,6 +13,7 @@ import { Link } from "@/i18n/navigation";
 import { GOLD, RED, tint } from "@/lib/theme-colors";
 import { defaultTeamLogos } from "@/lib/default-logos";
 import { slugify } from "@/lib/entity-id";
+import { forfeitLabel } from "@/lib/match-score-format";
 import type { MatchHeader as MatchHeaderData, MatchSide } from "@/lib/match-page-data";
 import { FormattedDate } from "@/components/formatted-date";
 import { ThemedLogoImage } from "@/components/site/themed-logo-image";
@@ -82,7 +83,7 @@ export async function MatchHeader({ game, match, children }: { game: GameSlug; m
   // never a forfeit, it's an unfilled bracket slot (bye) auto-advancing the
   // other side.
   const sideLabel = (score: number | null, entrantId: number | null, fallback: number | string) =>
-    score === -1 ? (entrantId == null ? "BYE" : "FF") : (score ?? fallback);
+    forfeitLabel(entrantId, match.forfeitWinnerId) ?? (score === -1 ? (entrantId == null ? "BYE" : "FF") : (score ?? fallback));
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-neutral-800" style={{ background: "var(--gcs-surface-3)" }}>

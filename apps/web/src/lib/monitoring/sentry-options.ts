@@ -59,6 +59,16 @@ export function scrubFailedQuery<T extends ScrubbableEvent>(event: T): T {
   return event;
 }
 
+/** Same for console output before it is recorded: traces carry it too, and they skip `beforeSend`. The raw arguments go, a logged database error holds the values in its fields. */
+export function stripConsoleBreadcrumb<B extends { category?: string; message?: string; data?: Record<string, unknown> }>(breadcrumb: B): B {
+  if (breadcrumb.category !== "console") return breadcrumb;
+  return {
+    ...breadcrumb,
+    message: breadcrumb.message?.includes(FAILED_QUERY) ? breadcrumb.message.replace(QUERY_PARAMS, "") : breadcrumb.message,
+    data: { ...breadcrumb.data, arguments: undefined },
+  };
+}
+
 export function sentryOptions({ dsn, environment, tracesSampleRate }: SentrySettings) {
   return {
     dsn,
@@ -81,5 +91,6 @@ export function sentryOptions({ dsn, environment, tracesSampleRate }: SentrySett
     denyUrls: FOREIGN_SCRIPTS,
     ignoreErrors: FOREIGN_ERRORS,
     beforeSend: <T extends ScrubbableEvent>(event: T) => scrubFailedQuery(event),
+    beforeBreadcrumb: stripConsoleBreadcrumb,
   };
 }

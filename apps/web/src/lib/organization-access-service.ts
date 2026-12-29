@@ -22,6 +22,7 @@ import { ostheliaServer } from "@/lib/osthelia";
 import { linkedOrganizationId, syncOrganizationCopy } from "@/lib/osthelia-organizations";
 import { isDeletedInOsthelia } from "@/lib/organization-access-data";
 import { assertRolesGrantable, assertCanModifyGrant, type AccessRoleSelection } from "@/lib/organization-access-rules";
+import { logError } from "@/lib/monitoring/log-error";
 
 export type { AccessRoleSelection } from "@/lib/organization-access-rules";
 
@@ -138,7 +139,7 @@ export async function addOrganizationAccessEntry(
         if (!kept) return;
         console.error("[osthelia] organization #%d member %s kept without roles: %s", organizationId, userId, kept);
       } catch (error) {
-        console.error("[osthelia] organization #%d member %s kept without roles", organizationId, userId, error);
+        logError("[osthelia] organization #%d member %s kept without roles", organizationId, userId, error);
       }
       await logGrant([]);
     };

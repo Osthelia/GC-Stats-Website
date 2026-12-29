@@ -22,6 +22,7 @@ import { checkRateLimit } from "@/lib/rate-limit";
 import { checkRateLimitDb, getRateLimitCount, getRateLimitRetryAfterDb } from "@/lib/rate-limit-db";
 import { getExplorerConfig } from "./config";
 import type { ExplorerTier } from "./config-shared";
+import { logError } from "@/lib/monitoring/log-error";
 
 export type RunKind = "builder" | "question" | "api";
 export type Refusal = "concurrent" | "rateLimited" | "durationLimited";
@@ -86,7 +87,7 @@ export async function withExplorerRun<T extends Result>(
         clientHash,
         pressure: currentPressure(),
       })
-      .catch((error) => console.error("[data-explorer] request log write failed: %o", error));
+      .catch((error) => logError("[data-explorer] request log write failed: %o", error));
 
   const refuse = (code: Refusal, retryAfter: number) => {
     log(OUTCOMES[code]);
@@ -145,12 +146,12 @@ export async function withExplorerRun<T extends Result>(
     // Failed and timed out queries cost the database too.
     if (stats.queryMs > 0) {
       await checkRateLimitDb(timeKey, HOUR_MS, Number.MAX_SAFE_INTEGER, stats.queryMs, openDataDb).catch((error) =>
-        console.error("[data-explorer] query time not counted: %o", error),
+        logError("[data-explorer] query time not counted: %o", error),
       );
     }
     await openDataDb
       .delete(rateLimitCounters)
       .where(eq(rateLimitCounters.key, lease))
-      .catch((error) => console.error("[data-explorer] lease not released: %o", error));
+      .catch((error) => logError("[data-explorer] lease not released: %o", error));
   }
 }

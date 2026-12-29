@@ -20,13 +20,14 @@ import { PILL_ACTIVE_CLASS, PILL_INACTIVE_CLASS } from "@/components/match/match
 import { otherEntrantOf } from "@gc-stats/lol-stats-engine";
 import { averageScoreRows, championIconMap, gameScoreRows } from "@/lib/league-scoreboard";
 import type { LeagueSeries } from "@/lib/match-league-games";
+import { formatSideScore } from "@/lib/match-score-format";
 import type { MatchSide } from "@/lib/match-page-data";
 
 const ALL_GAMES = "all";
 
-type Props = { series: LeagueSeries; a: MatchSide; b: MatchSide; teamAName: string; teamBName: string };
+type Props = { series: LeagueSeries; a: MatchSide; b: MatchSide; teamAName: string; teamBName: string; forfeitWinnerId: number | null };
 
-export function MatchLeagueGames({ series, a, b, teamAName, teamBName }: Props) {
+export function MatchLeagueGames({ series, a, b, teamAName, teamBName, forfeitWinnerId }: Props) {
   const t = useTranslations("matchPage");
   const { games, averages } = series;
   const played = games.filter((game) => game.isCompleted);
@@ -122,7 +123,10 @@ export function MatchLeagueGames({ series, a, b, teamAName, teamBName }: Props) 
                 b={b}
                 teamAName={teamAName}
                 teamBName={teamBName}
-                scores={{ a: String(active.scoreAfter.a), b: String(active.scoreAfter.b) }}
+                scores={{
+                  a: formatSideScore(active.scoreAfter.a, a.entrantId, forfeitWinnerId),
+                  b: formatSideScore(active.scoreAfter.b, b.entrantId, forfeitWinnerId),
+                }}
                 winner={active.winnerEntrantId === a.entrantId ? "a" : active.winnerEntrantId === b.entrantId ? "b" : null}
               />
             }

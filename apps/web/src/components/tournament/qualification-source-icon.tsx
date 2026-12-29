@@ -12,10 +12,10 @@ import { useTranslations } from "next-intl";
 import { InfoIcon } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { QualificationSourceLabel } from "@/components/tournament/qualification-source-label";
-import type { EntrantQualificationSource } from "@/lib/entrant-qualification-source";
+import type { EntrantQualificationSource, StageQualificationSource } from "@/lib/entrant-qualification-source";
 
 /** Discreet icon, the qualification source shows on hover or focus. */
-export function QualificationSourceIcon({ source }: { source: EntrantQualificationSource }) {
+export function QualificationSourceIcon({ source }: { source: EntrantQualificationSource | StageQualificationSource }) {
   const t = useTranslations("qualificationSource");
   return (
     <Tooltip>

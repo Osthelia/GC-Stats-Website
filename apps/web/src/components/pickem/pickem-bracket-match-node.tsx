@@ -20,6 +20,7 @@ export type PickemLockedMatch = {
   realEntrantBId: number | null;
   realScoreA: number | null;
   realScoreB: number | null;
+  realForfeitWinnerId: number | null;
   realWinnerId: number | null;
   live: boolean;
   /** Entrants that can still play this match, null when it can't be narrowed yet. */
@@ -159,7 +160,7 @@ function LockedSideRow({
       )}
       {score !== null && (
         <span className="font-mono text-[12.5px] tabular-nums" style={{ fontWeight: won ? 800 : 500, color: won ? GOLD : "var(--gcs-text-tertiary)" }}>
-          {formatSideScore(score, entrantId)}
+          {formatSideScore(score, entrantId, locked.realForfeitWinnerId)}
         </span>
       )}
     </div>

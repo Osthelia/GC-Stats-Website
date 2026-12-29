@@ -189,7 +189,7 @@ export type PublicStage = {
 /** A stage as listed in the stage pills, without its bracket. */
 export type PublicStageSummary = Omit<PublicStage, "containers" | "finalStandings">;
 
-/** Stage to show when none is requested: the one whose dates contain today, else the latest one already started, else the first. */
+/** Stage to show when none is requested: the one whose dates contain today, else the one that ended last among those already started, else the first. */
 export function pickDefaultStage<T extends { startDate: string | null; endDate: string | null }>(stages: T[]): T | undefined {
   const today = new Date().toISOString().slice(0, 10);
   const day = (iso: string | null) => iso?.slice(0, 10) ?? null;
@@ -203,7 +203,9 @@ export function pickDefaultStage<T extends { startDate: string | null; endDate: 
     const start = day(s.startDate) ?? day(s.endDate);
     return start != null && start <= today;
   });
-  return started[started.length - 1] ?? stages[0];
+  // Stage order is not always chronological. On a tie the later stage in the order wins.
+  const lastDay = (s: T) => day(s.endDate) ?? day(s.startDate) ?? "";
+  return started.reduce<T | undefined>((latest, s) => (!latest || lastDay(s) >= lastDay(latest) ? s : latest), undefined) ?? stages[0];
 }
 
 /** Every public stage for the pills, but only the displayed one (`activeStageId`, else the one running today) gets its bracket built. */
@@ -247,6 +249,14 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
   const entrantNameById = new Map(editorData?.entrants.map((e) => [e.id, e.displayName]) ?? []);
   const entrantTeamIdById = new Map(editorData?.entrants.map((e) => [e.id, e.teamId]) ?? []);
   const stageTeamIds = [...new Set([...entrantTeamIdById.values()].filter((id): id is number => id !== null))];
+
+  const teamRows = stageTeamIds.length
+    ? await db.select({ id: teams.id, shortName: teams.shortName, isGhost: teams.isGhost }).from(teams).where(inArray(teams.id, stageTeamIds))
+    : [];
+  const teamById = new Map(teamRows.map((t) => [t.id, t]));
+  // A ghost team has no public page.
+  const teamHref = (teamId: number | null, displayName: string | null) =>
+    teamId !== null && displayName !== null && !teamById.get(teamId)?.isGhost ? `/team/${teamId}/${slugify(displayName)}` : null;
 
   const finalStandingsPromise = getStageFinalStandings(game, db, stage.id);
   const teamLogos: Map<number, { dark: string | null; light: string | null }> = stageTeamIds.length
@@ -321,7 +331,7 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
             return {
               ...r,
               displayName,
-              teamHref: teamId !== null && displayName !== null ? `/team/${teamId}/${slugify(displayName)}` : null,
+              teamHref: teamHref(teamId, displayName),
               logoUrl: logos?.dark ?? null,
               logoUrlLight: logos?.light ?? null,
             };
@@ -342,15 +352,6 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
   );
 
   const finalStandingsRaw = await finalStandingsPromise;
-  const finalStandingTeamIds = [
-    ...new Set(
-      finalStandingsRaw.map((r) => (r.entrantId !== null ? (entrantTeamIdById.get(r.entrantId) ?? null) : null)).filter((id): id is number => id !== null),
-    ),
-  ];
-  const finalStandingTeamRows = finalStandingTeamIds.length
-    ? await db.select({ id: teams.id, shortName: teams.shortName }).from(teams).where(inArray(teams.id, finalStandingTeamIds))
-    : [];
-  const shortNameByTeamId = new Map(finalStandingTeamRows.map((t) => [t.id, t.shortName]));
   const finalStandings: PublicFinalStandingRow[] = finalStandingsRaw.map((r) => {
     const displayName = r.entrantId !== null ? (entrantNameById.get(r.entrantId) ?? `#${r.entrantId}`) : null;
     const teamId = r.entrantId !== null ? (entrantTeamIdById.get(r.entrantId) ?? null) : null;
@@ -364,8 +365,8 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
       cashPrizeCurrency: r.cashPrizeCurrency,
       entrantId: r.entrantId,
       displayName,
-      shortName: teamId !== null ? (shortNameByTeamId.get(teamId) ?? null) : null,
-      teamHref: teamId !== null && displayName !== null ? `/team/${teamId}/${slugify(displayName)}` : null,
+      shortName: teamId !== null ? (teamById.get(teamId)?.shortName ?? null) : null,
+      teamHref: teamHref(teamId, displayName),
       logoUrl: logos?.dark ?? null,
       logoUrlLight: logos?.light ?? null,
     };

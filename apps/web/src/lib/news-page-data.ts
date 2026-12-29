@@ -104,7 +104,8 @@ export async function getPublicNewsIndex(
   };
 }
 
-export type PublicNewsRelation = { id: number; label: string; href: string };
+/** `href` is null for a ghost team, which has no public page. */
+export type PublicNewsRelation = { id: number; label: string; href: string | null };
 
 export type PublicNewsArticle = {
   id: number;
@@ -205,7 +206,7 @@ export const getPublicNewsArticle = cache(async (game: GameSlug, slug: string): 
   const tournamentIds = relations.filter((r) => r.relatableType === "tournament").map((r) => r.relatableId);
 
   const [teamRows, personRows, tournamentRows] = await Promise.all([
-    teamIds.length ? db.select({ id: teams.id, name: teams.name }).from(teams).where(inArray(teams.id, teamIds)) : Promise.resolve([]),
+    teamIds.length ? db.select({ id: teams.id, name: teams.name, isGhost: teams.isGhost }).from(teams).where(inArray(teams.id, teamIds)) : Promise.resolve([]),
     personIds.length ? db.select({ id: people.id, handle: people.handle }).from(people).where(inArray(people.id, personIds)) : Promise.resolve([]),
     tournamentIds.length
       ? db.select({ id: tournaments.id, name: tournaments.name }).from(tournaments).where(inArray(tournaments.id, tournamentIds))
@@ -224,7 +225,7 @@ export const getPublicNewsArticle = cache(async (game: GameSlug, slug: string): 
     publishedAt: row.publishedAt,
     author,
     publisher,
-    teams: teamRows.map((t) => ({ id: t.id, label: t.name, href: `/team/${t.id}/${slugify(t.name)}` })),
+    teams: teamRows.map((t) => ({ id: t.id, label: t.name, href: t.isGhost ? null : `/team/${t.id}/${slugify(t.name)}` })),
     people: personRows.map((p) => ({ id: p.id, label: p.handle, href: `/player/${p.id}/${slugify(p.handle)}` })),
     tournaments: tournamentRows.map((t) => ({ id: t.id, label: abbreviateTournamentName(t.name), href: `/tournaments/${t.id}/${slugify(t.name)}` })),
   };

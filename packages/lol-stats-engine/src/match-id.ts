@@ -64,6 +64,18 @@ export function riotCluster(riotMatchId: string): RiotCluster | null {
   return platform === null ? null : clusterForPlatform(platform);
 }
 
+/**
+ * The id of a player in a game whose data has no puuids (Leaguepedia's games of 2022): the match id and the participant
+ * number. It only tells the players of that one game apart and is never stored as a Riot account. A puuid has no ":".
+ */
+export function placeholderPuuid(riotMatchId: string, participantId: number): string {
+  return `${riotMatchId}:${participantId}`;
+}
+
+export function isPlaceholderPuuid(puuid: string): boolean {
+  return puuid.includes(":");
+}
+
 export const TOURNAMENT_REALM = "tournament";
 export type Realm = RiotCluster | typeof TOURNAMENT_REALM;
 

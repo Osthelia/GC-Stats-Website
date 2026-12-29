@@ -218,6 +218,7 @@ export function MatchPosterDialog({ matchId, open, onOpenChange }: { matchId: nu
                       b={state.data.match.b}
                       scoreA={selectedMap ? selectedMap.teamAScore : state.data.match.scoreA}
                       scoreB={selectedMap ? selectedMap.teamBScore : state.data.match.scoreB}
+                      forfeitWinnerId={selectedMap ? null : state.data.match.forfeitWinnerId}
                       playersA={selectedMap ? selectedMap.playersA : state.data.aggregated.playersA}
                       playersB={selectedMap ? selectedMap.playersB : state.data.aggregated.playersB}
                       mapName={selectedMap?.mapName ?? null}

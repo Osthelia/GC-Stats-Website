@@ -20,6 +20,7 @@ import { getEntityLogos, themedLogoUrls } from "@/lib/admin-logos";
 import { closeRange, openRangeFrom, rangeIsOpen, rangeLower } from "@/lib/daterange";
 import { guardedFetch } from "@/lib/data-explorer/guarded-fetch";
 import { ostheliaServer } from "@/lib/osthelia";
+import { logError } from "@/lib/monitoring/log-error";
 
 type LogoLinks = { logo: string | null; light: string | null };
 
@@ -67,7 +68,7 @@ export async function sendOrganizationLogo(organizationId: number): Promise<void
       throw error;
     }
   } catch (error) {
-    console.error("[osthelia] organization #%d logo not sent", organizationId, error);
+    logError("[osthelia] organization #%d logo not sent", organizationId, error);
   }
 }
 
@@ -149,7 +150,7 @@ export async function receiveOrganizationLogos(organizationId: number, organizat
     });
   } catch (error) {
     for (const { id } of stored) await deleteLogoFiles("organization", id).catch(() => {});
-    console.error("[osthelia] organization #%d logo not received", organizationId, error);
+    logError("[osthelia] organization #%d logo not received", organizationId, error);
     return;
   }
   for (const id of replaced) await deleteLogoFiles("organization", id).catch(() => {});

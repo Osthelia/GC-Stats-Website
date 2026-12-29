@@ -41,11 +41,13 @@ export type AdminPlayerRow = {
 
 // `people` refers to the outer query's FROM table — same correlated-subquery
 // pattern as admin-teams.ts / V1's PlayerController::latestMatchSubquery().
+/** Team the person is on today in any role, a playing role winning over a staff one. */
 function currentTeamSql(game: GameSlug) {
   const { people, rosterMemberships } = gameTables(game);
   return sql<number | null>`(
   SELECT rm.team_id FROM ${rosterMemberships} rm
-  WHERE rm.person_id = ${qualifiedColumn(people, "id")} AND rm.role = 'player' AND rm.period @> CURRENT_DATE
+  WHERE rm.person_id = ${qualifiedColumn(people, "id")} AND rm.period @> CURRENT_DATE AND NOT (rm.has_left AND upper_inf(rm.period))
+  ORDER BY rm.role NOT IN ('player', 'player-igl'), rm.role <> 'sub', lower(rm.period) DESC
   LIMIT 1
 )`;
 }

@@ -32,7 +32,7 @@ import { PERSON_SOCIAL_KEYS } from "@/lib/person-social-keys";
 import { useGame } from "@/lib/use-game";
 import { gameHasVlr } from "@gc-stats/db/game";
 
-const PRONOUN_VALUES = ["0", "1", "2"] as const;
+const PRONOUN_VALUES = ["0", "1", "2", "3", "4"] as const;
 
 /**
  * Dashboard-scoped profile editor for a roster person, gated by the
@@ -234,6 +234,8 @@ export function EditPersonProfileDialog({
                       { value: PRONOUN_VALUES[0], label: t("editProfilePronounFeminine") },
                       { value: PRONOUN_VALUES[1], label: t("editProfilePronounMasculine") },
                       { value: PRONOUN_VALUES[2], label: t("editProfilePronounNeutral") },
+                      { value: PRONOUN_VALUES[3], label: t("editProfilePronounFeminineNeutral") },
+                      { value: PRONOUN_VALUES[4], label: t("editProfilePronounMasculineNeutral") },
                     ]}
                     value={pronouns || "none"}
                     onValueChange={(v) => setPronouns(v !== "none" ? v : "")}

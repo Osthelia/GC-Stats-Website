@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "She/her",
         "1": "He/him",
-        "2": "They/them"
+        "2": "They/them",
+        "3": "She/they",
+        "4": "He/they"
       },
       "teamLabel": "Đội yêu thích",
       "teamPlaceholder": "Chưa chọn đội",
@@ -1524,7 +1526,9 @@
     "pronounsOption": {
       "0": "She/her",
       "1": "He/him",
-      "2": "They/them"
+      "2": "They/them",
+      "3": "She/they",
+      "4": "He/they"
     },
     "report": {
       "button": "Báo cáo",
@@ -2704,6 +2708,10 @@
         "nameHistoryFieldFrom": "Từ",
         "nameHistoryFieldUntil": "Đến",
         "nameHistoryAddSubmit": "Thêm",
+        "nameHistoryOverlap": "\"{name}\" đã bao phủ giai đoạn này (bắt đầu: {since}, kết thúc: {until}).",
+        "nameHistoryEditTitle": "Sửa tên",
+        "nameHistoryEditDescription": "Thay đổi tên hoặc giai đoạn sử dụng tên.",
+        "nameHistoryEditSuccess": "Đã cập nhật tên.",
         "logoNoneYet": "Chưa có logo.",
         "logoHistoryEmpty": "Chưa có lịch sử logo.",
         "logoHistoryHidden": "Đã ẩn",
@@ -3034,6 +3042,8 @@
         "pronounFeminine": "She/her",
         "pronounMasculine": "He/him",
         "pronounNeutral": "They/them",
+        "pronounFeminineNeutral": "She/they",
+        "pronounMasculineNeutral": "He/they",
         "fieldBio": "Tiểu sử",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "Liên kết Liquipedia",
@@ -6033,6 +6043,11 @@
     "ghost": {
       "badge": "Ghost",
       "badgeHint": "Chỉ hiển thị trên các trận đấu của nó",
+      "mark": "Đánh dấu không phải GC",
+      "markTitle": "Đánh dấu đội này không phải GC?",
+      "markConfirm": "{name} sẽ mất trang công khai và biến mất khỏi tìm kiếm, danh sách và bảng xếp hạng điểm. Tên đội vẫn hiển thị ở nơi admin đã thêm, không có liên kết.",
+      "markSuccess": "Đã đánh dấu đội không phải GC.",
+      "markError": "Đội này đã được đánh dấu hoặc không còn tồn tại.",
       "promote": "Công khai",
       "promoteTitle": "Công khai hồ sơ này?",
       "promoteConfirm": "{name} sẽ trở thành một hồ sơ công khai thông thường, có trang riêng và có mặt trong tìm kiếm và danh sách.",
@@ -7067,6 +7082,8 @@
       "editProfilePronounFeminine": "She/her",
       "editProfilePronounMasculine": "He/him",
       "editProfilePronounNeutral": "They/them",
+      "editProfilePronounFeminineNeutral": "She/they",
+      "editProfilePronounMasculineNeutral": "He/they",
       "editProfileAdvancedSection": "Thông tin nâng cao",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "Liên kết Liquipedia",
@@ -8773,7 +8790,9 @@
       "pronounsOption": {
         "0": "She/her",
         "1": "He/him",
-        "2": "They/them"
+        "2": "They/them",
+        "3": "She/they",
+        "4": "He/they"
       },
       "reason": "Tại sao bạn đề xuất thay đổi này?",
       "liquipediaSourced": "Lấy từ Liquipedia",

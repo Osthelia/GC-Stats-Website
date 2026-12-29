@@ -70,15 +70,10 @@ export async function PlayerFormerTeams({
         <p className="text-sm text-neutral-500">{t("noFormerTeams")}</p>
       ) : (
         <div className="overflow-hidden rounded-xl border border-neutral-800">
-          {shown.map((team) => (
-            <div
-              key={`${team.teamId}-${team.role}-${team.since}`}
-              className="border-b border-neutral-900 bg-[var(--gcs-surface-2)] transition-colors last:border-b-0 hover:bg-[var(--gcs-hover)]"
-            >
-              <Link
-                href={`/team/${team.teamId}/${slugify(team.teamName)}`}
-                className="grid grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-2.5 p-2.5 active:opacity-70"
-              >
+          {shown.map((team) => {
+            const rowClass = "grid grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-2.5 p-2.5";
+            const row = (
+              <>
                 <TeamBadge tag={team.teamShortName ?? team.teamName} logoUrl={team.teamLogoUrl} logoUrlLight={team.teamLogoUrlLight} size={30} />
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <span className="truncate text-[13.5px] font-semibold text-neutral-100">{team.teamName}</span>
@@ -92,10 +87,24 @@ export async function PlayerFormerTeams({
                 <span className="font-mono text-[10.5px] text-neutral-600">
                   {displayMonthYear(team.since, t("unknownDate"))} – {displayMonthYear(team.until, t("unknownDate"))}
                 </span>
-              </Link>
-              {showAnnouncements && <RosterAnnouncementLinks joinSource={team.joinSource} leftSource={team.leftSource} className="pr-2.5 pb-2.5 pl-[50px]" />}
-            </div>
-          ))}
+              </>
+            );
+            return (
+              <div
+                key={`${team.teamId}-${team.role}-${team.since}`}
+                className={`border-b border-neutral-900 bg-[var(--gcs-surface-2)] transition-colors last:border-b-0 ${team.teamIsGhost ? "" : "hover:bg-[var(--gcs-hover)]"}`}
+              >
+                {team.teamIsGhost ? (
+                  <div className={rowClass}>{row}</div>
+                ) : (
+                  <Link href={`/team/${team.teamId}/${slugify(team.teamName)}`} className={`${rowClass} active:opacity-70`}>
+                    {row}
+                  </Link>
+                )}
+                {showAnnouncements && <RosterAnnouncementLinks joinSource={team.joinSource} leftSource={team.leftSource} className="pr-2.5 pb-2.5 pl-[50px]" />}
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

@@ -2,7 +2,8 @@
  * GC-Stats - admin-ghost-matches
  *
  * Admin server actions for a GC team's match played in an uncovered mix
- * tournament: creates the ghost tournament and the ghost opponent in one go, and promotes a ghost profile once it's covered.
+ * tournament: creates the ghost tournament and the ghost opponent in one go, promotes a ghost profile
+ * once it's covered and marks a public team as a ghost.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -229,6 +230,28 @@ export async function promoteGhostTeam(game: GameSlug, teamId: number): Promise<
     description: `Promoted ghost team #${teamId} to a public team`,
     actorUserId,
     changes: { isGhost: { old: true, new: false } },
+  });
+  return { ok: true };
+}
+
+/** Marks a public team as not GC: it becomes a ghost, shown by name only where an admin placed it. */
+export async function markTeamAsGhost(game: GameSlug, teamId: number): Promise<PromoteGhostResult> {
+  const { teams } = gameTables(game);
+  const { userId: actorUserId } = await requireActorPermission(PERMISSIONS.teamsEdit, game);
+  const updated = await db
+    .update(teams)
+    .set({ isGhost: true })
+    .where(and(eq(teams.id, teamId), eq(teams.isGhost, false)))
+    .returning({ id: teams.id });
+  if (!updated.length) return { ok: false, error: "notFound" };
+  await logActivity({
+    game,
+    subject: "team",
+    subjectId: teamId,
+    event: "updated",
+    description: `Marked team #${teamId} as a ghost team (not GC)`,
+    actorUserId,
+    changes: { isGhost: { old: false, new: true } },
   });
   return { ok: true };
 }

@@ -18,7 +18,7 @@ import { parseRiotId } from "@gc-stats/lol-stats-engine";
 import { getAccountByRiotId, type RiotRelayError } from "@/lib/riot-relay-client";
 import { getLolAccountByRiotId, relayProblemKind } from "@/lib/lol-relay-client";
 import { displayRosterRole, type EntrantRole } from "@/lib/roster-roles";
-import { teamHandleKey, teamNameKey } from "./keys";
+import { matchTeam, type ResolvedTeam } from "./match-team";
 import type { ParsedMember, ParsedTeam } from "./parse";
 import type { AnalysedMember, AnalysedTeam, MatchSource, PersonCandidate, RosterAccounts } from "./types";
 
@@ -29,12 +29,6 @@ function handleOfSocial(column: PgColumn): SQL<string | null> {
   return sql<string | null>`lower(substring(${column}->>'twitter' from '(?:twitter|x)\\.com/(?:#!/)?@?([A-Za-z0-9_]{1,15})'))`;
 }
 
-type ResolvedTeam = {
-  team: { id: number; name: string } | null;
-  /** Several teams match and none could be picked. */
-  ambiguous: boolean;
-};
-
 async function resolveTeams(game: GameSlug, parsed: ParsedTeam[]): Promise<ResolvedTeam[]> {
   if (parsed.every((team) => !team.name && !team.twitter)) return parsed.map(() => ({ team: null, ambiguous: false }));
   const { teams, teamNameHistory, teamExternalLinks } = gameTables(game);
@@ -42,42 +36,20 @@ async function resolveTeams(game: GameSlug, parsed: ParsedTeam[]): Promise<Resol
   // The team table is small enough to be matched in memory, on keys that ignore punctuation.
   const [rows, history, links] = await Promise.all([
     db
-      .select({ id: teams.id, name: teams.name, shortName: teams.shortName, isActive: teams.isActive, twitter: handleOfSocial(teams.socials) })
-      .from(teams)
-      .where(eq(teams.isGhost, false)),
+      .select({
+        id: teams.id,
+        name: teams.name,
+        shortName: teams.shortName,
+        isActive: teams.isActive,
+        isGhost: teams.isGhost,
+        twitter: handleOfSocial(teams.socials),
+      })
+      .from(teams),
     db.select({ teamId: teamNameHistory.teamId, name: teamNameHistory.name }).from(teamNameHistory),
     db.select({ key: teamExternalLinks.externalKey, teamId: teamExternalLinks.teamId }).from(teamExternalLinks).where(eq(teamExternalLinks.source, "text")),
   ]);
-  const byId = new Map(rows.map((row) => [row.id, row]));
   const linked = new Map(links.map((link) => [link.key, link.teamId]));
-
-  /** The only team among these, or the only active one. */
-  const single = (ids: number[]): number | null => {
-    const unique = [...new Set(ids)].filter((id) => byId.has(id));
-    if (unique.length === 1) return unique[0]!;
-    const active = unique.filter((id) => byId.get(id)!.isActive);
-    return active.length === 1 ? active[0]! : null;
-  };
-
-  return parsed.map((team) => {
-    const nameKey = team.name ? teamNameKey(team.name) : "";
-    const handle = team.twitter?.toLowerCase() ?? null;
-    const id =
-      (handle ? linked.get(teamHandleKey(handle)) : undefined) ??
-      (nameKey ? linked.get(nameKey) : undefined) ??
-      (handle ? single(rows.filter((row) => row.twitter === handle).map((row) => row.id)) : null) ??
-      (nameKey ? single(rows.filter((row) => teamNameKey(row.name) === nameKey).map((row) => row.id)) : null) ??
-      (nameKey ? single(history.filter((row) => teamNameKey(row.name) === nameKey).map((row) => row.teamId)) : null) ??
-      (nameKey ? single(rows.filter((row) => row.shortName && teamNameKey(row.shortName) === nameKey).map((row) => row.id)) : null);
-    const found = id == null ? undefined : byId.get(id);
-    if (found) return { team: { id: found.id, name: found.name }, ambiguous: false };
-    const matches =
-      (handle !== null && rows.some((row) => row.twitter === handle)) ||
-      (!!nameKey &&
-        (rows.some((row) => teamNameKey(row.name) === nameKey || (!!row.shortName && teamNameKey(row.shortName) === nameKey)) ||
-          history.some((row) => byId.has(row.teamId) && teamNameKey(row.name) === nameKey)));
-    return { team: null, ambiguous: matches };
-  });
+  return parsed.map((team) => matchTeam(team, rows, history, linked));
 }
 
 async function lookUpAccounts(game: GameSlug, members: ParsedMember[]) {

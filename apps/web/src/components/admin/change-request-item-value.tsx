@@ -11,7 +11,7 @@ import { sortLanes } from "@gc-stats/lol-stats-engine/lanes";
 import { LaneIcons } from "@/components/match/lol-icon";
 import { rosterSourceTextKey } from "@/lib/roster-source";
 
-const PRONOUN_KEYS: Record<string, "0" | "1" | "2"> = { "0": "0", "1": "1", "2": "2" };
+const PRONOUN_KEYS: Record<string, "0" | "1" | "2" | "3" | "4"> = { "0": "0", "1": "1", "2": "2", "3": "3", "4": "4" };
 
 /** Renders one field's old/new value for the review UI — same field vocabulary as change-request-fields.ts, plus the structural ops (membership_*, name_history_*, logo*) which don't map to a single scalar. */
 export function ChangeRequestValue({

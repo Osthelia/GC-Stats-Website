@@ -3,8 +3,9 @@
  *
  * The match and timeline of one game, from the bucket or from Leaguepedia's two V5 pages. Leaguepedia
  * stores the `info` block alone for some games, so the `metadata` wrapper is rebuilt from it, as
- * leaguepedia-v5-export does. Nothing is stored here: the caller passes the result to importGame,
- * which validates it and writes the bucket copy.
+ * leaguepedia-v5-export does. Old games (2022) have no puuids, so their players get placeholder ids.
+ * Nothing is stored here: the caller passes the result to importGame, which validates it and writes
+ * the bucket copy.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia License v1.0
@@ -12,7 +13,7 @@
  */
 
 import { readLolImport, type LolImportPayload } from "@gc-stats/storage";
-import type { RiotMatchDto, RiotTimelineDto } from "@gc-stats/lol-stats-engine";
+import { placeholderPuuid, type RiotMatchDto, type RiotTimelineDto } from "@gc-stats/lol-stats-engine";
 import type { GameLoadMode } from "./fetch-league-game";
 import { fetchLeaguepediaPages, type LeaguepediaError, type LeaguepediaPage } from "@/lib/leaguepedia-client";
 
@@ -31,6 +32,9 @@ interface Participant {
   participantId: number;
   puuid: string;
 }
+
+/** A participant as the wiki stores it: games from 2022 have no puuid. */
+type StoredParticipant = Omit<Participant, "puuid"> & { puuid?: string };
 
 const DATA_VERSION = "2";
 
@@ -63,7 +67,7 @@ export function parseGamePages(riotMatchId: string, pages: LeaguepediaPage[]): L
   if (match.metadata.matchId !== riotMatchId) return { ok: false, error: { kind: "wrongGame" } };
 
   const timelineText = pageText(pages, `V5 data:${riotMatchId}/Timeline`);
-  const timeline = timelineText === null ? null : riotTimeline(parseJson(timelineText), riotMatchId, match.info.gameId);
+  const timeline = timelineText === null ? null : riotTimeline(parseJson(timelineText), match);
   if (!timeline) return { ok: false, error: { kind: "timelineMissing" } };
 
   return { ok: true, payload: { match, timeline }, fromBucket: false };
@@ -82,23 +86,32 @@ function riotMatch(stored: unknown): RiotMatchDto | null {
 
   const { platformId, gameId, participants } = stored;
   if (typeof platformId !== "string" || typeof gameId !== "number" || !isParticipants(participants)) return null;
+  const matchId = `${platformId}_${gameId}`;
+  const players = withPuuids(participants, matchId);
   return {
-    metadata: { dataVersion: DATA_VERSION, matchId: `${platformId}_${gameId}`, participants: getParticipantsPuuids(participants) },
-    info: stored as unknown as RiotMatchDto["info"],
+    metadata: { dataVersion: DATA_VERSION, matchId, participants: getParticipantsPuuids(players) },
+    info: { ...stored, participants: players } as unknown as RiotMatchDto["info"],
   };
 }
 
 /** A full timeline, or the timeline `info` alone. The info must belong to the same game as the match. */
-function riotTimeline(stored: unknown, matchId: string, gameId: number): RiotTimelineDto | null {
+function riotTimeline(stored: unknown, match: RiotMatchDto): RiotTimelineDto | null {
   if (isRecord(stored) && isRecord(stored.metadata) && isRecord(stored.info)) return stored as unknown as RiotTimelineDto;
   if (!isRecord(stored)) return null;
 
   const { frames, participants } = stored;
-  if (!Array.isArray(frames) || !isParticipants(participants) || stored.gameId !== gameId) return null;
+  if (!Array.isArray(frames) || !isParticipants(participants) || stored.gameId !== match.info.gameId) return null;
+  const { matchId } = match.metadata;
+  const players = withPuuids(participants, matchId);
   return {
-    metadata: { dataVersion: DATA_VERSION, matchId, participants: getParticipantsPuuids(participants) },
-    info: stored as unknown as RiotTimelineDto["info"],
+    metadata: { dataVersion: DATA_VERSION, matchId, participants: getParticipantsPuuids(players) },
+    info: { ...stored, participants: players } as unknown as RiotTimelineDto["info"],
   };
+}
+
+/** The participants, with a placeholder id for each one the wiki has no puuid for. */
+function withPuuids(participants: StoredParticipant[], matchId: string): Participant[] {
+  return participants.map((p) => ({ ...p, puuid: p.puuid || placeholderPuuid(matchId, p.participantId) }));
 }
 
 function getParticipantsPuuids(participants: Participant[]): string[] {
@@ -109,8 +122,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function isParticipants(value: unknown): value is Participant[] {
-  return Array.isArray(value) && value.length > 0 && value.every((p) => isRecord(p) && typeof p.participantId === "number" && typeof p.puuid === "string");
+function isParticipants(value: unknown): value is StoredParticipant[] {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every((p) => isRecord(p) && typeof p.participantId === "number" && (p.puuid === undefined || typeof p.puuid === "string"))
+  );
 }
 
 function parseJson(text: string): unknown {

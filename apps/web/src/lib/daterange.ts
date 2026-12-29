@@ -64,6 +64,13 @@ export function isUnknownDate(date: string | null): boolean {
   return date === UNKNOWN_DATE_SENTINEL;
 }
 
+/** Last day covered by a period ending at `date` (exclusive upper bound). */
+export function dayBefore(date: string): string {
+  const d = new Date(`${date.slice(0, 10)}T00:00:00.000Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
 /** True when `until` is not after `from`. Both bounds at the "unknown" sentinel is a valid entry. */
 export function isRangeOrderInvalid(from: string, until: string | null): boolean {
   if (!until) return false;

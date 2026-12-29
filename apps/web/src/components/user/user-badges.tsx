@@ -28,7 +28,7 @@ export async function UserBadges({ pronouns, fanTeam, size = "md" }: { pronouns:
       )}
       {fanTeam && (
         <Link
-          href={`/team/${fanTeam.id}/${slugify(fanTeam.name)}`}
+          href={`/${fanTeam.game}/team/${fanTeam.id}/${slugify(fanTeam.name)}`}
           className={`flex items-center gap-1.5 rounded-md border border-[#5c4c22] bg-[#e4ae22]/10 ${pill} font-bold tracking-[0.04em] text-[#e4ae22] transition-colors hover:bg-[#e4ae22]/20`}
         >
           {(fanTeam.logoUrl || fanTeam.logoUrlLight) && (

@@ -21,6 +21,7 @@ import { DISCORD_BOT_DEFAULT_BACKGROUND, DISCORD_BOT_EVENTS, GCS_SITE_URL, type 
 import { getGuildTemplates } from "@/lib/discord-bot/templates";
 import { createDefaultTemplate, externalImageUrls, presetsOf, templateSchema, type AlertTemplate, type TemplatePreset } from "@/lib/discord-bot/template";
 import { routing } from "@/i18n/routing";
+import { logError } from "@/lib/monitoring/log-error";
 
 const KIND_BY_EVENT: Record<DiscordBotEvent, AlertKind> = { match_live: "live", match_finished: "finished", map_finished: "map" };
 
@@ -69,7 +70,7 @@ async function renderPreview(
     });
     return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png", "Cache-Control": "private, no-store" } });
   } catch (error) {
-    console.error("[discord-bot] preview render failed (%s)", event, error);
+    logError("[discord-bot] preview render failed (%s)", event, error);
     return NextResponse.json({ error: "Render failed" }, { status: 500 });
   }
 }

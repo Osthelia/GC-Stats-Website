@@ -22,6 +22,7 @@ import { buildTeamDisplayResolver, type TeamDisplayResolver } from "@/lib/histor
 import { ECO_TIERS, loadoutTierFor, emptyEcoTierSummary, type EcoTierKey, type EcoTierSummary } from "@/lib/eco-tiers";
 import { knownScheduledAt } from "@/lib/match-schedule";
 import { MATCH_STATS_TAG, matchTag } from "@/lib/cache-tags";
+import { forfeitWinnerId } from "@/lib/forfeit-winner";
 import { visiblePerson } from "@/lib/ghost-visibility";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -50,6 +51,8 @@ export type MatchHeader = {
   scoreA: number | null;
   scoreB: number | null;
   winnerId: number | null;
+  /** Winner of a match whose games were all forfeited, shown as W - FF. */
+  forfeitWinnerId: number | null;
   a: MatchSide;
   b: MatchSide;
   tournamentId: number;
@@ -123,6 +126,7 @@ export const getMatchHeader = cache(async (game: GameSlug, matchId: number): Pro
       scoreA: matches.scoreA,
       scoreB: matches.scoreB,
       winnerId: matches.winnerId,
+      forfeitWinnerId: forfeitWinnerId(game),
       tournamentId: tournaments.id,
       tournamentName: tournaments.name,
       tournamentIsGhost: tournaments.isGhost,
@@ -176,6 +180,7 @@ export const getMatchHeader = cache(async (game: GameSlug, matchId: number): Pro
     scoreA: row.scoreA,
     scoreB: row.scoreB,
     winnerId: row.winnerId,
+    forfeitWinnerId: row.forfeitWinnerId,
     a: resolveSide(row.a, at, resolver),
     b: resolveSide(row.b, at, resolver),
     tournamentId: row.tournamentId,
@@ -677,6 +682,8 @@ export type MatchEncounter = {
   scoreB: number | null;
   /** Score/result oriented from the current match's team A perspective, regardless of which side each team was on back then. */
   result: "win" | "loss" | "draw";
+  /** Every game was forfeited, the score reads W - FF. */
+  onlyForfeits: boolean;
 };
 
 export async function getMatchEncounters(
@@ -699,6 +706,7 @@ export async function getMatchEncounters(
       scheduledAt: matches.scheduledAt,
       scoreA: matches.scoreA,
       scoreB: matches.scoreB,
+      forfeitWinnerId: forfeitWinnerId(game),
       sideATeamId: sideAEntrant.teamId,
       tournamentName: tournaments.name,
     })
@@ -739,6 +747,7 @@ export async function getMatchEncounters(
       scoreA,
       scoreB,
       result,
+      onlyForfeits: r.forfeitWinnerId !== null,
     };
   });
 

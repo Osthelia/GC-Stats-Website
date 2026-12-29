@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   closeRange,
+  dayBefore,
   displayMonthYear,
   isRangeOrderInvalid,
   isUnknownDate,
@@ -84,6 +85,17 @@ describe("isRangeOrderInvalid", () => {
 
   it("accepts both bounds unknown", () => {
     expect(isRangeOrderInvalid("1900-01-01", "1900-01-01")).toBe(false);
+  });
+});
+
+describe("dayBefore", () => {
+  it("steps back over month and year boundaries", () => {
+    expect(dayBefore("2024-03-01")).toBe("2024-02-29");
+    expect(dayBefore("2025-01-01")).toBe("2024-12-31");
+  });
+
+  it("only reads the day of a timestamp bound", () => {
+    expect(dayBefore("2024-05-02 00:00:00+00")).toBe("2024-05-01");
   });
 });
 

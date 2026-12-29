@@ -30,7 +30,7 @@ import { PERSON_SOCIAL_KEYS } from "@/lib/person-social-keys";
 import { useGame } from "@/lib/use-game";
 import { GAME_INFO, gameHasVlr } from "@gc-stats/db/game";
 
-const PRONOUN_VALUES = ["0", "1", "2"] as const;
+const PRONOUN_VALUES = ["0", "1", "2", "3", "4"] as const;
 
 /**
  * Profile of a person, saved in one go. The identity (name, country, pronouns, bio, aliases, socials) is shared by
@@ -105,6 +105,8 @@ export function PlayerEditForm({
     { value: PRONOUN_VALUES[0], label: t("pronounFeminine") },
     { value: PRONOUN_VALUES[1], label: t("pronounMasculine") },
     { value: PRONOUN_VALUES[2], label: t("pronounNeutral") },
+    { value: PRONOUN_VALUES[3], label: t("pronounFeminineNeutral") },
+    { value: PRONOUN_VALUES[4], label: t("pronounMasculineNeutral") },
   ];
 
   return (

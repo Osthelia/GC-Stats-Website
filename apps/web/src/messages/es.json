@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "Ella",
         "1": "Él",
-        "2": "Elle"
+        "2": "Elle",
+        "3": "Ella/elle",
+        "4": "Él/elle"
       },
       "teamLabel": "Equipo favorito",
       "teamPlaceholder": "Ningún equipo seleccionado",
@@ -1528,7 +1530,9 @@
     "pronounsOption": {
       "0": "Ella",
       "1": "Él",
-      "2": "Elle"
+      "2": "Elle",
+      "3": "Ella/elle",
+      "4": "Él/elle"
     },
     "report": {
       "button": "Denunciar",
@@ -2708,6 +2712,10 @@
         "nameHistoryFieldFrom": "Desde",
         "nameHistoryFieldUntil": "Hasta",
         "nameHistoryAddSubmit": "Añadir",
+        "nameHistoryOverlap": "«{name}» ya cubre este periodo (inicio: {since}, fin: {until}).",
+        "nameHistoryEditTitle": "Editar el nombre",
+        "nameHistoryEditDescription": "Cambia el nombre o el periodo correspondiente.",
+        "nameHistoryEditSuccess": "Nombre actualizado.",
         "logoNoneYet": "Aún no hay logo.",
         "logoHistoryEmpty": "No hay historial de logos.",
         "logoHistoryHidden": "Oculto",
@@ -2980,6 +2988,8 @@
         "pronounFeminine": "Ella",
         "pronounMasculine": "Él",
         "pronounNeutral": "Elle",
+        "pronounFeminineNeutral": "Ella/elle",
+        "pronounMasculineNeutral": "Él/elle",
         "fieldBio": "Biografía",
         "fieldVlrId": "ID de VLR",
         "fieldLiquipedia": "Enlace de Liquipedia",
@@ -6037,6 +6047,11 @@
     "ghost": {
       "badge": "Fantasma",
       "badgeHint": "Solo visible en sus partidos",
+      "mark": "Marcar como no GC",
+      "markTitle": "¿Marcar este equipo como no GC?",
+      "markConfirm": "{name} perderá su página pública y desaparecerá de la búsqueda, los listados y las clasificaciones de puntos. Su nombre seguirá visible donde un admin lo haya colocado, sin enlace.",
+      "markSuccess": "Equipo marcado como no GC.",
+      "markError": "Este equipo ya está marcado o ya no existe.",
       "promote": "Hacer público",
       "promoteTitle": "¿Hacer público este perfil?",
       "promoteConfirm": "{name} pasará a ser un perfil público normal, con su propia página y presencia en la búsqueda y los listados.",
@@ -7071,6 +7086,8 @@
       "editProfilePronounFeminine": "Ella",
       "editProfilePronounMasculine": "Él",
       "editProfilePronounNeutral": "Elle",
+      "editProfilePronounFeminineNeutral": "Ella/elle",
+      "editProfilePronounMasculineNeutral": "Él/elle",
       "editProfileAdvancedSection": "Información avanzada",
       "editProfileVlrIdLabel": "ID de VLR",
       "editProfileLiquipediaLabel": "Enlace de Liquipedia",
@@ -8777,7 +8794,9 @@
       "pronounsOption": {
         "0": "Ella",
         "1": "Él",
-        "2": "Elle"
+        "2": "Elle",
+        "3": "Ella/elle",
+        "4": "Él/elle"
       },
       "reason": "¿Por qué sugieres este cambio?",
       "liquipediaSourced": "Tomado de Liquipedia",

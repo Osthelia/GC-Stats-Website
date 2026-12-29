@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "She/her",
         "1": "He/him",
-        "2": "They/them"
+        "2": "They/them",
+        "3": "She/they",
+        "4": "He/they"
       },
       "teamLabel": "Supported team",
       "teamPlaceholder": "No team selected",
@@ -1524,7 +1526,9 @@
     "pronounsOption": {
       "0": "She/her",
       "1": "He/him",
-      "2": "They/them"
+      "2": "They/them",
+      "3": "She/they",
+      "4": "He/they"
     },
     "report": {
       "button": "Report",
@@ -2704,6 +2708,10 @@
         "nameHistoryFieldFrom": "From",
         "nameHistoryFieldUntil": "Until",
         "nameHistoryAddSubmit": "Add",
+        "nameHistoryOverlap": "\"{name}\" already covers this period (start: {since}, end: {until}).",
+        "nameHistoryEditTitle": "Edit name",
+        "nameHistoryEditDescription": "Change the name or the period it was used.",
+        "nameHistoryEditSuccess": "Name updated.",
         "logoNoneYet": "No logo yet.",
         "logoHistoryEmpty": "No logo history.",
         "logoHistoryHidden": "Hidden",
@@ -2976,6 +2984,8 @@
         "pronounFeminine": "She/her",
         "pronounMasculine": "He/him",
         "pronounNeutral": "They/them",
+        "pronounFeminineNeutral": "She/they",
+        "pronounMasculineNeutral": "He/they",
         "fieldBio": "Bio",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "Liquipedia link",
@@ -6033,6 +6043,11 @@
     "ghost": {
       "badge": "Ghost",
       "badgeHint": "Only visible on its matches",
+      "mark": "Mark as not GC",
+      "markTitle": "Mark this team as not GC?",
+      "markConfirm": "{name} will lose its public page and disappear from search, listings and point rankings. Its name stays visible where an admin placed it, without a link.",
+      "markSuccess": "Team marked as not GC.",
+      "markError": "This team is already marked or no longer exists.",
       "promote": "Make public",
       "promoteTitle": "Make this profile public?",
       "promoteConfirm": "{name} will become a regular public profile, with its own page and a place in search and listings.",
@@ -7067,6 +7082,8 @@
       "editProfilePronounFeminine": "She/her",
       "editProfilePronounMasculine": "He/him",
       "editProfilePronounNeutral": "They/them",
+      "editProfilePronounFeminineNeutral": "She/they",
+      "editProfilePronounMasculineNeutral": "He/they",
       "editProfileAdvancedSection": "Advanced info",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "Liquipedia link",
@@ -8773,7 +8790,9 @@
       "pronounsOption": {
         "0": "She/her",
         "1": "He/him",
-        "2": "They/them"
+        "2": "They/them",
+        "3": "She/they",
+        "4": "He/they"
       },
       "reason": "Why are you suggesting this change?",
       "liquipediaSourced": "Taken from Liquipedia",

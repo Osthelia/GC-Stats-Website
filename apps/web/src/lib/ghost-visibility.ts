@@ -2,8 +2,9 @@
  * GC-Stats - ghost-visibility
  *
  * Ghost profiles (teams, people, tournaments flagged `is_ghost`) exist only
- * to hold a GC team's match played in an uncovered mix tournament. They are
- * rendered on that match and nowhere else: no page, no search, no listing.
+ * to hold a GC team's match played in an uncovered mix tournament. A team an
+ * admin marked as not GC is a ghost too. They are shown by name where an admin
+ * placed them, never as a link: no page, no search, no listing.
  * Every public query filters through these clauses.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website

@@ -16,7 +16,7 @@ import { accounts, users } from "@gc-stats/db";
 
 const PLACEHOLDER_EMAIL_DOMAIN = "@no-email.invalid";
 // Order of the `pronounsOption` labels.
-const PRONOUNS = ["She/her", "He/him", "They/them"];
+const PRONOUNS = ["She/her", "He/him", "They/them", "She/they", "He/they"];
 const PROVIDERS = ["discord", "twitch", "twitter"];
 
 export async function mirrorOstheliaUser(profile: Profile): Promise<void> {

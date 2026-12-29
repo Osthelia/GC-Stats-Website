@@ -50,7 +50,7 @@ async function requireAdminActorId(game: GameSlug, permission: string): Promise<
 }
 
 const SOCIAL_KEYS = PERSON_SOCIAL_KEYS;
-const PRONOUN_OPTIONS = [0, 1, 2] as const;
+const PRONOUN_OPTIONS = [0, 1, 2, 3, 4] as const;
 
 export type PlayerProfileInput = {
   handle: string;
@@ -59,7 +59,7 @@ export type PlayerProfileInput = {
   lastName: string;
   countryCode: string;
   secondaryCountryCode: string;
-  pronouns: string; // "0" | "1" | "2" | ""
+  pronouns: string; // "0" | "1" | "2" | "3" | "4" | ""
   birthDate: string; // "YYYY-MM-DD" | ""
   bio: string;
   vlrId: string;
@@ -334,10 +334,10 @@ export async function createPlayer(game: GameSlug, input: CreatePlayerInput): Pr
   return { ok: true, id: player.id };
 }
 
-/** Typo-tolerant team search backing TeamPicker — mirrors searchPeople above, for the player-side "add team history" picker. */
-export async function searchTeams(game: GameSlug, query: string) {
+/** Typo-tolerant team search backing TeamPicker — mirrors searchPeople above, for the player-side "add team history" picker. Ghost teams are included by default, admins can still place them. */
+export async function searchTeams(game: GameSlug, query: string, ghosts: "include" | "exclude" = "include") {
   await requireActorAccess(game);
-  return searchTeamsQuery(game, query);
+  return searchTeamsQuery(game, query, undefined, ghosts);
 }
 
 export type AddTeamHistoryField = "team" | "role" | "lanes" | "from" | "until" | "inactiveSince" | "joinSource" | "leftSource";

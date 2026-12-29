@@ -31,10 +31,11 @@ import { checkLoginThrottle, checkTwoFactorThrottle } from "@/lib/auth-throttle"
 import { markEmailVerifiedFromProvider } from "@/lib/email-verification";
 import { logAccountActivity } from "@/lib/account-activity-log";
 import { getProviderUsername, syncProviderUsername } from "@/lib/oauth-profile";
+import { logError } from "@/lib/monitoring/log-error";
 
 /** A failed log write must never block a login. */
 function logQuietly(input: Parameters<typeof logAccountActivity>[0]): Promise<void> {
-  return logAccountActivity(input).catch((error) => console.error("Account activity log failed", error));
+  return logAccountActivity(input).catch((error) => logError("Account activity log failed", error));
 }
 
 // `.code` ends up as the `code` query param on a `redirect:false` signIn()'s
@@ -248,7 +249,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             });
           } else {
             await syncProviderUsername(account.provider, account.providerAccountId, profile).catch((error) =>
-              console.error("[auth] provider username sync failed (%s)", account.provider, error),
+              logError("[auth] provider username sync failed (%s)", account.provider, error),
             );
           }
           await markEmailVerifiedFromProvider(activeUserId, account.provider, profile);
@@ -335,7 +336,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           await markEmailVerifiedFromProvider(user.id, account.provider, profile);
           // The account row is only guaranteed to exist here, after the adapter linked it.
           await syncProviderUsername(account.provider, account.providerAccountId, profile).catch((error) =>
-            console.error("[auth] provider username sync failed (%s)", account.provider, error),
+            logError("[auth] provider username sync failed (%s)", account.provider, error),
           );
         }
         const method = account?.provider ?? "credentials";

@@ -224,7 +224,7 @@ function buildTeamRow(team: RiotTeamDto, participants: RiotParticipantDto[], ctx
     dragons: team.objectives.dragon.kills,
     barons: team.objectives.baron.kills,
     heralds: team.objectives.riftHerald.kills,
-    grubs: team.objectives.horde.kills,
+    grubs: team.objectives.horde?.kills ?? 0,
     gold: own.reduce((sum, p) => sum + p.goldEarned, 0),
     objectives,
   };

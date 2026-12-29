@@ -20,6 +20,7 @@ import { logActivity } from "@/lib/activity-log";
 import { normalizeXHandle, planReview, type ReviewError, type ReviewInput } from "@/lib/roster-watch/review";
 import { cancelPendingRosterWebhooks, queueRosterWebhooks } from "@/lib/webhooks/roster";
 import { SIGNAL_STATUSES, type SignalStatus, type Stage, type Verdict } from "@/lib/roster-watch/constants";
+import { logError } from "@/lib/monitoring/log-error";
 
 const { entrants, groupEntries, matches, stageContainers, stages, teams, tournaments } = valorantTables;
 
@@ -81,7 +82,7 @@ async function cancelValidatedSignal(signalId: number): Promise<void> {
   try {
     await cancelPendingRosterWebhooks(signalId);
   } catch (error) {
-    console.error("[roster-watch] webhook cancellation failed (signal #%d)", signalId, error);
+    logError("[roster-watch] webhook cancellation failed (signal #%d)", signalId, error);
   }
 }
 
@@ -106,7 +107,7 @@ async function queueValidatedSignal(signalId: number): Promise<void> {
       .limit(1);
     if (row) await queueRosterWebhooks({ ...row, validatedAt: new Date() });
   } catch (error) {
-    console.error("[roster-watch] webhook queueing failed (signal #%d)", signalId, error);
+    logError("[roster-watch] webhook queueing failed (signal #%d)", signalId, error);
   }
 }
 

@@ -29,6 +29,7 @@ import {
   entrantIdForColor,
   type RawMapperContext,
 } from "./raw-mapper";
+import { logError } from "@/lib/monitoring/log-error";
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -46,7 +47,7 @@ async function rateIncomingMap(tx: Tx, match: RiotMatchDto, ctx: RawMapperContex
     );
     return { ratingModel, ratingByPuuid: new Map(results.map((r) => [r.id, r])) };
   } catch (error) {
-    console.error("[rating] map %d left unrated", ctx.mapId, error);
+    logError("[rating] map %d left unrated", ctx.mapId, error);
     return none;
   }
 }

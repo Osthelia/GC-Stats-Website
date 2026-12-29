@@ -28,7 +28,7 @@ const SOCIAL_DOMAINS: Record<(typeof USER_SOCIAL_KEYS)[number], string[]> = {
 
 // Osthelia ID keeps pronouns as free text, "" means unset. These are the choices the form offers, the labels GC-Stats
 // stores the index of in users.pronouns; anything else already set stays valid up to the length Osthelia ID accepts.
-export const PRONOUN_OPTIONS = ["She/her", "He/him", "They/them"] as const;
+export const PRONOUN_OPTIONS = ["She/her", "He/him", "They/them", "She/they", "He/they"] as const;
 export const MAX_PRONOUNS_LENGTH = 64;
 
 const USERNAME_RE = /^[a-zA-Z0-9_-]{3,32}$/;

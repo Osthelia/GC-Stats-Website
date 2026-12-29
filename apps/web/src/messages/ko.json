@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "그녀",
         "1": "그",
-        "2": "그들"
+        "2": "그들",
+        "3": "그녀/그들",
+        "4": "그/그들"
       },
       "teamLabel": "응원하는 팀",
       "teamPlaceholder": "선택된 팀 없음",
@@ -1516,7 +1518,9 @@
     "pronounsOption": {
       "0": "그녀",
       "1": "그",
-      "2": "그들"
+      "2": "그들",
+      "3": "그녀/그들",
+      "4": "그/그들"
     },
     "report": {
       "button": "신고",
@@ -2696,6 +2700,10 @@
         "nameHistoryFieldFrom": "시작일",
         "nameHistoryFieldUntil": "종료일",
         "nameHistoryAddSubmit": "추가",
+        "nameHistoryOverlap": "\"{name}\" 이름이 이미 이 기간을 사용하고 있습니다 (시작: {since}, 종료: {until}).",
+        "nameHistoryEditTitle": "이름 수정",
+        "nameHistoryEditDescription": "이름 또는 사용 기간을 변경합니다.",
+        "nameHistoryEditSuccess": "이름이 업데이트되었습니다.",
         "logoNoneYet": "아직 로고가 없습니다.",
         "logoHistoryEmpty": "로고 이력이 없습니다.",
         "logoHistoryHidden": "숨김",
@@ -2968,6 +2976,8 @@
         "pronounFeminine": "그녀",
         "pronounMasculine": "그",
         "pronounNeutral": "그들",
+        "pronounFeminineNeutral": "그녀/그들",
+        "pronounMasculineNeutral": "그/그들",
         "fieldBio": "소개",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "Liquipedia 링크",
@@ -6025,6 +6035,11 @@
     "ghost": {
       "badge": "고스트",
       "badgeHint": "자신의 경기에서만 표시",
+      "mark": "GC 아님으로 표시",
+      "markTitle": "이 팀을 GC 아님으로 표시할까요?",
+      "markConfirm": "{name} 팀의 공개 페이지가 사라지고 검색, 목록, 포인트 순위에서 제외됩니다. 관리자가 추가한 곳에는 링크 없이 이름만 표시됩니다.",
+      "markSuccess": "팀을 GC 아님으로 표시했습니다.",
+      "markError": "이미 표시되었거나 더 이상 존재하지 않는 팀입니다.",
       "promote": "공개로 전환",
       "promoteTitle": "이 프로필을 공개할까요?",
       "promoteConfirm": "{name} 은(는) 전용 페이지가 있고 검색과 목록에 표시되는 일반 공개 프로필이 됩니다.",
@@ -7059,6 +7074,8 @@
       "editProfilePronounFeminine": "그녀",
       "editProfilePronounMasculine": "그",
       "editProfilePronounNeutral": "그들",
+      "editProfilePronounFeminineNeutral": "그녀/그들",
+      "editProfilePronounMasculineNeutral": "그/그들",
       "editProfileAdvancedSection": "상세 정보",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "Liquipedia 링크",
@@ -8765,7 +8782,9 @@
       "pronounsOption": {
         "0": "그녀",
         "1": "그",
-        "2": "그들"
+        "2": "그들",
+        "3": "그녀/그들",
+        "4": "그/그들"
       },
       "reason": "왜 이 변경을 제안하시나요?",
       "liquipediaSourced": "Liquipedia에서 가져옴",

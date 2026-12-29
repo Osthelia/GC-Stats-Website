@@ -38,6 +38,7 @@ import {
   clusterForPlatform,
   formatRiotId,
   inferRoles,
+  isPlaceholderPuuid,
   isTournamentRealm,
   LEAGUE_ROLES,
   missingChampionIds,
@@ -64,6 +65,7 @@ import { entrantForName, type SeriesEntrant } from "@/lib/lol-import/series-entr
 import { accountHolder, insertAccount, isAccountTaken } from "@/lib/lol-accounts";
 import { importGame } from "./import-game";
 import { loadLeaguepediaGame } from "./leaguepedia-game";
+import { logError } from "@/lib/monitoring/log-error";
 
 /** fetch: the bucket, or the source (Leaguepedia, Riot) when the game is not there. renew: the source, always. reprocess: the bucket only. */
 export type GameLoadMode = "fetch" | "renew" | "reprocess";
@@ -248,7 +250,7 @@ export async function prepareGame(input: PrepareInput): Promise<PrepareResult> {
         const person = linked.get(p.puuid) ?? null;
         return {
           puuid: p.puuid,
-          riotId: formatRiotId(p) ?? p.puuid.slice(0, 8),
+          riotId: formatRiotId(p) ?? (p.summonerName || p.puuid.slice(0, 8)),
           side: sideForTeamId(p.teamId),
           role: effective.get(p.participantId) ?? null,
           assignedRole: assigned.get(p.participantId) ?? null,
@@ -367,7 +369,7 @@ export async function commitGame(input: CommitInput): Promise<CommitResult> {
     return { ok: true, gameId: stored.gameId };
   } catch (err) {
     if (err instanceof AccountConflictError) return { ok: false, error: { kind: "accountConflict", puuid: err.puuid } };
-    console.error("[leaguepedia] storing game %d of match #%s failed", input.order, input.matchId, err);
+    logError("[leaguepedia] storing game %d of match #%s failed", input.order, input.matchId, err);
     return { ok: false, error: { kind: "storeFailed", message: describeStoreError(err) } };
   }
 }
@@ -450,9 +452,14 @@ class AccountConflictError extends Error {
  * Links one Riot account to a person, or creates the person with it, and returns the person. A known person with a new
  * account gets it added next to the ones they have. An account that another person already holds is never moved:
  * that throws AccountConflictError, which aborts the transaction it runs in. Runs on the store transaction, so the
- * writes only stay when the game is stored.
+ * writes only stay when the game is stored. A placeholder id is no Riot account, so only the person is returned or created.
  */
 async function linkAccount(tx: PersonWriteClient, mapping: PlayerMapping, sighting: AccountSighting): Promise<number> {
+  if (isPlaceholderPuuid(mapping.puuid)) {
+    if (mapping.personId === null) return createPerson(tx, "lol", { handle: (mapping.createHandle ?? "").trim() });
+    await ensureGameProfile(tx, "lol", mapping.personId);
+    return mapping.personId;
+  }
   const holder = await accountHolder(mapping.puuid, tx);
   const values = {
     puuid: mapping.puuid,
@@ -510,7 +517,7 @@ async function refreshAccounts(match: RiotMatchDto, platform: string, seenAt: Da
       .where(sql`${a.puuid} = v.puuid`);
   } catch (err) {
     // The game is stored; a stale Riot ID is not worth failing the save for.
-    console.error("[leaguepedia] could not refresh the accounts of game %s", match.metadata.matchId, err);
+    logError("[leaguepedia] could not refresh the accounts of game %s", match.metadata.matchId, err);
   }
 }
 
@@ -690,11 +697,11 @@ export async function loadKnownPeople(personIds: readonly number[]): Promise<Map
 
 /** The ranked suggestions of one unlinked participant, per entrant. */
 function suggestionsFor(
-  participant: { riotIdGameName?: string },
+  participant: { riotIdGameName?: string; summonerName?: string },
   lane: string | null,
   candidates: Map<number, SuggestionCandidate[]>,
 ): Record<number, PersonRef[]> {
-  const riotName = participant.riotIdGameName ?? "";
+  const riotName = participant.riotIdGameName || participant.summonerName || "";
   return Object.fromEntries(
     [...candidates].map(([entrantId, list]) => [entrantId, rankSuggestions(riotName, lane, list).map(({ id, handle }) => ({ id, handle }))]),
   );
@@ -731,7 +738,7 @@ async function rememberLeaguepediaTeamNames(
       await tx.insert(lolLeaguepediaTeamNames).values(links.map(({ teamId, name }) => ({ teamId, name })));
     });
   } catch (err) {
-    console.error("[leaguepedia] could not remember the team names of the sides", err);
+    logError("[leaguepedia] could not remember the team names of the sides", err);
   }
 }
 

@@ -149,7 +149,7 @@ async function MatchLeagueGamesSection({
   teamBName: string;
 }) {
   const series = await getMatchLeagueGames(matchId, match.patch, { entrantAId: match.a.entrantId, entrantBId: match.b.entrantId });
-  return <MatchLeagueGames series={series} a={match.a} b={match.b} teamAName={teamAName} teamBName={teamBName} />;
+  return <MatchLeagueGames series={series} a={match.a} b={match.b} teamAName={teamAName} teamBName={teamBName} forfeitWinnerId={match.forfeitWinnerId} />;
 }
 
 async function MatchLeaguepediaSource({ matchId }: { matchId: number }) {

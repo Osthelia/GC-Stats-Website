@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "她",
         "1": "他",
-        "2": "他們"
+        "2": "他們",
+        "3": "她/他們",
+        "4": "他/他們"
       },
       "teamLabel": "支援的戰隊",
       "teamPlaceholder": "未選擇戰隊",
@@ -1516,7 +1518,9 @@
     "pronounsOption": {
       "0": "她",
       "1": "他",
-      "2": "他們"
+      "2": "他們",
+      "3": "她/他們",
+      "4": "他/他們"
     },
     "report": {
       "button": "舉報",
@@ -2696,6 +2700,10 @@
         "nameHistoryFieldFrom": "起始",
         "nameHistoryFieldUntil": "截止",
         "nameHistoryAddSubmit": "新增",
+        "nameHistoryOverlap": "「{name}」已涵蓋這段期間（開始：{since}，結束：{until}）。",
+        "nameHistoryEditTitle": "編輯名稱",
+        "nameHistoryEditDescription": "變更名稱或其使用期間。",
+        "nameHistoryEditSuccess": "名稱已更新。",
         "logoNoneYet": "暫無商標。",
         "logoHistoryEmpty": "暫無商標歷史。",
         "logoHistoryHidden": "已隱藏",
@@ -3026,6 +3034,8 @@
         "pronounFeminine": "她",
         "pronounMasculine": "他",
         "pronounNeutral": "他們",
+        "pronounFeminineNeutral": "她/他們",
+        "pronounMasculineNeutral": "他/他們",
         "fieldBio": "簡介",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "Liquipedia 連結",
@@ -6025,6 +6035,11 @@
     "ghost": {
       "badge": "幽靈",
       "badgeHint": "僅在其比賽中可見",
+      "mark": "標記為非 GC",
+      "markTitle": "將此隊伍標記為非 GC？",
+      "markConfirm": "{name} 將不再擁有公開頁面，並從搜尋、列表和積分排名中消失。在管理員加入它的地方仍會顯示其名稱，但沒有連結。",
+      "markSuccess": "隊伍已標記為非 GC。",
+      "markError": "該隊伍已被標記或已不存在。",
       "promote": "設為公開",
       "promoteTitle": "將此資料設為公開？",
       "promoteConfirm": "{name} 將成為普通公開資料，擁有自己的頁面並出現在搜尋和列表中。",
@@ -7059,6 +7074,8 @@
       "editProfilePronounFeminine": "她",
       "editProfilePronounMasculine": "他",
       "editProfilePronounNeutral": "他們",
+      "editProfilePronounFeminineNeutral": "她/他們",
+      "editProfilePronounMasculineNeutral": "他/他們",
       "editProfileAdvancedSection": "高階資訊",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "Liquipedia 連結",
@@ -8765,7 +8782,9 @@
       "pronounsOption": {
         "0": "她",
         "1": "他",
-        "2": "他們"
+        "2": "他們",
+        "3": "她/他們",
+        "4": "他/他們"
       },
       "reason": "您為什麼建議進行此項修改？",
       "liquipediaSourced": "來自 Liquipedia",

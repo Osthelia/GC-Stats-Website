@@ -31,6 +31,7 @@ export type BracketMatchNodeData = {
   entrantBLogoUrlLight: string | null;
   scoreA: number | null;
   scoreB: number | null;
+  forfeitWinnerId: number | null;
   winnerSide: "a" | "b" | null;
   tbdLabel: string;
   matchHref: string;
@@ -70,6 +71,7 @@ function SideRow({
   logoUrl,
   logoUrlLight,
   score,
+  forfeitWinnerId,
   isWinner,
   isLoser,
   tbdLabel,
@@ -79,6 +81,7 @@ function SideRow({
   logoUrl: string | null;
   logoUrlLight: string | null;
   score: number | null;
+  forfeitWinnerId: number | null;
   isWinner: boolean;
   isLoser: boolean;
   tbdLabel: string;
@@ -103,7 +106,7 @@ function SideRow({
           className="font-mono text-[12.5px] tabular-nums"
           style={{ fontWeight: isWinner ? 800 : 500, color: isWinner ? GOLD : "var(--gcs-text-tertiary)" }}
         >
-          {formatSideScore(score, entrantId)}
+          {formatSideScore(score, entrantId, forfeitWinnerId)}
         </span>
       )}
     </div>
@@ -141,6 +144,7 @@ export function BracketMatchNode({ data }: NodeProps & { data: BracketMatchNodeD
           logoUrl={data.entrantALogoUrl}
           logoUrlLight={data.entrantALogoUrlLight}
           score={data.scoreA}
+          forfeitWinnerId={data.forfeitWinnerId}
           isWinner={data.winnerSide === "a"}
           isLoser={data.winnerSide === "b"}
           tbdLabel={data.tbdLabel}
@@ -151,6 +155,7 @@ export function BracketMatchNode({ data }: NodeProps & { data: BracketMatchNodeD
           logoUrl={data.entrantBLogoUrl}
           logoUrlLight={data.entrantBLogoUrlLight}
           score={data.scoreB}
+          forfeitWinnerId={data.forfeitWinnerId}
           isWinner={data.winnerSide === "b"}
           isLoser={data.winnerSide === "a"}
           tbdLabel={data.tbdLabel}

@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "เธอ (She/her)",
         "1": "เขา (He/him)",
-        "2": "พวกเขา (They/them)"
+        "2": "พวกเขา (They/them)",
+        "3": "เธอ/พวกเขา (She/they)",
+        "4": "เขา/พวกเขา (He/they)"
       },
       "teamLabel": "ทีมที่เชียร์",
       "teamPlaceholder": "ยังไม่ได้เลือกทีม",
@@ -1512,7 +1514,9 @@
     "pronounsOption": {
       "0": "เธอ (She/her)",
       "1": "เขา (He/him)",
-      "2": "พวกเขา (They/them)"
+      "2": "พวกเขา (They/them)",
+      "3": "เธอ/พวกเขา (She/they)",
+      "4": "เขา/พวกเขา (He/they)"
     },
     "report": {
       "button": "รายงาน",
@@ -2692,6 +2696,10 @@
         "nameHistoryFieldFrom": "ตั้งแต่",
         "nameHistoryFieldUntil": "จนถึง",
         "nameHistoryAddSubmit": "เพิ่ม",
+        "nameHistoryOverlap": "\"{name}\" ครอบคลุมช่วงเวลานี้แล้ว (เริ่ม: {since}, สิ้นสุด: {until})",
+        "nameHistoryEditTitle": "แก้ไขชื่อ",
+        "nameHistoryEditDescription": "เปลี่ยนชื่อหรือช่วงเวลาที่ใช้ชื่อนี้",
+        "nameHistoryEditSuccess": "อัปเดตชื่อแล้ว",
         "logoNoneYet": "ยังไม่มีโลโก้",
         "logoHistoryEmpty": "ไม่มีประวัติโลโก้",
         "logoHistoryHidden": "ซ่อนอยู่",
@@ -2964,6 +2972,8 @@
         "pronounFeminine": "เธอ (She/her)",
         "pronounMasculine": "เขา (He/him)",
         "pronounNeutral": "พวกเขา (They/them)",
+        "pronounFeminineNeutral": "เธอ/พวกเขา (She/they)",
+        "pronounMasculineNeutral": "เขา/พวกเขา (He/they)",
         "fieldBio": "ประวัติย่อ",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "ลิงก์ Liquipedia",
@@ -6021,6 +6031,11 @@
     "ghost": {
       "badge": "ผี",
       "badgeHint": "แสดงเฉพาะในแมตช์ของตน",
+      "mark": "ทำเครื่องหมายว่าไม่ใช่ GC",
+      "markTitle": "ทำเครื่องหมายทีมนี้ว่าไม่ใช่ GC?",
+      "markConfirm": "{name} จะไม่มีหน้าสาธารณะ และจะหายไปจากการค้นหา รายการ และอันดับคะแนน ชื่อทีมยังแสดงในที่ที่แอดมินเพิ่มไว้ โดยไม่มีลิงก์",
+      "markSuccess": "ทำเครื่องหมายทีมว่าไม่ใช่ GC แล้ว",
+      "markError": "ทีมนี้ถูกทำเครื่องหมายแล้วหรือไม่มีอยู่แล้ว",
       "promote": "ทำให้เป็นสาธารณะ",
       "promoteTitle": "ทำให้โปรไฟล์นี้เป็นสาธารณะ?",
       "promoteConfirm": "{name} จะกลายเป็นโปรไฟล์สาธารณะปกติ มีหน้าของตัวเองและปรากฏในการค้นหาและรายการ",
@@ -7055,6 +7070,8 @@
       "editProfilePronounFeminine": "เธอ (She/her)",
       "editProfilePronounMasculine": "เขา (He/him)",
       "editProfilePronounNeutral": "พวกเขา (They/them)",
+      "editProfilePronounFeminineNeutral": "เธอ/พวกเขา (She/they)",
+      "editProfilePronounMasculineNeutral": "เขา/พวกเขา (He/they)",
       "editProfileAdvancedSection": "ข้อมูลขั้นสูง",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "ลิงก์ Liquipedia",
@@ -8761,7 +8778,9 @@
       "pronounsOption": {
         "0": "เธอ (She/her)",
         "1": "เขา (He/him)",
-        "2": "พวกเขา (They/them)"
+        "2": "พวกเขา (They/them)",
+        "3": "เธอ/พวกเขา (She/they)",
+        "4": "เขา/พวกเขา (He/they)"
       },
       "reason": "ทำไมคุณจึงเสนอการเปลี่ยนแปลงนี้?",
       "liquipediaSourced": "นำมาจาก Liquipedia",

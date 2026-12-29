@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "Lei",
         "1": "Lui",
-        "2": "Loro"
+        "2": "Loro",
+        "3": "Lei/loro",
+        "4": "Lui/loro"
       },
       "teamLabel": "Team supportato",
       "teamPlaceholder": "Nessun team selezionato",
@@ -1524,7 +1526,9 @@
     "pronounsOption": {
       "0": "Lei",
       "1": "Lui",
-      "2": "Loro"
+      "2": "Loro",
+      "3": "Lei/loro",
+      "4": "Lui/loro"
     },
     "report": {
       "button": "Segnala",
@@ -2704,6 +2708,10 @@
         "nameHistoryFieldFrom": "Dal",
         "nameHistoryFieldUntil": "Fino al",
         "nameHistoryAddSubmit": "Aggiungi",
+        "nameHistoryOverlap": "\"{name}\" copre già questo periodo (inizio: {since}, fine: {until}).",
+        "nameHistoryEditTitle": "Modifica nome",
+        "nameHistoryEditDescription": "Modifica il nome o il periodo in cui è stato usato.",
+        "nameHistoryEditSuccess": "Nome aggiornato.",
         "logoNoneYet": "Ancora nessun logo.",
         "logoHistoryEmpty": "Nessuno storico dei loghi.",
         "logoHistoryHidden": "Nascosto",
@@ -2976,6 +2984,8 @@
         "pronounFeminine": "Lei",
         "pronounMasculine": "Lui",
         "pronounNeutral": "Loro",
+        "pronounFeminineNeutral": "Lei/loro",
+        "pronounMasculineNeutral": "Lui/loro",
         "fieldBio": "Bio",
         "fieldVlrId": "ID VLR",
         "fieldLiquipedia": "Link Liquipedia",
@@ -6033,6 +6043,11 @@
     "ghost": {
       "badge": "Fantasma",
       "badgeHint": "Visibile solo nelle sue partite",
+      "mark": "Segna come non GC",
+      "markTitle": "Segnare questo team come non GC?",
+      "markConfirm": "{name} perderà la sua pagina pubblica e sparirà da ricerca, elenchi e classifiche a punti. Il nome resta visibile dove un admin lo ha inserito, senza link.",
+      "markSuccess": "Team segnato come non GC.",
+      "markError": "Questo team è già segnato o non esiste più.",
       "promote": "Rendi pubblico",
       "promoteTitle": "Rendere pubblico questo profilo?",
       "promoteConfirm": "{name} diventerà un normale profilo pubblico, con una propria pagina e presente in ricerca ed elenchi.",
@@ -7067,6 +7082,8 @@
       "editProfilePronounFeminine": "Lei",
       "editProfilePronounMasculine": "Lui",
       "editProfilePronounNeutral": "Loro",
+      "editProfilePronounFeminineNeutral": "Lei/loro",
+      "editProfilePronounMasculineNeutral": "Lui/loro",
       "editProfileAdvancedSection": "Informazioni avanzate",
       "editProfileVlrIdLabel": "ID VLR",
       "editProfileLiquipediaLabel": "Link Liquipedia",
@@ -8773,7 +8790,9 @@
       "pronounsOption": {
         "0": "Lei",
         "1": "Lui",
-        "2": "Loro"
+        "2": "Loro",
+        "3": "Lei/loro",
+        "4": "Lui/loro"
       },
       "reason": "Perché suggerisci questa modifica?",
       "liquipediaSourced": "Preso da Liquipedia",

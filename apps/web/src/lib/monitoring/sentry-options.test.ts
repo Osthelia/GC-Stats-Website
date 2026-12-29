@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSampleRate, PROBE_PATH, scrubFailedQuery } from "./sentry-options";
+import { parseSampleRate, PROBE_PATH, scrubFailedQuery, sentryOptions, stripConsoleBreadcrumb } from "./sentry-options";
 
 describe("parseSampleRate", () => {
   it("accepts rates above 0 up to 1 only", () => {
@@ -30,5 +30,20 @@ describe("scrubFailedQuery", () => {
   it("leaves other errors alone", () => {
     const event = { exception: { values: [{ value: "boom" }] } };
     expect(scrubFailedQuery(event)).toEqual({ exception: { values: [{ value: "boom" }] } });
+  });
+});
+
+describe("stripConsoleBreadcrumb", () => {
+  it("removes query values and raw arguments from console output only", () => {
+    const message = "[job] failed Error: Failed query: select $1\nparams: a@b.c";
+    const breadcrumb = stripConsoleBreadcrumb({ category: "console", message, data: { logger: "console", arguments: [{ params: ["a@b.c"] }] } });
+    expect(breadcrumb.message).toBe("[job] failed Error: Failed query: select $1");
+    expect(JSON.stringify(breadcrumb)).not.toContain("a@b.c");
+    const click = { category: "ui.click", message: "button" };
+    expect(stripConsoleBreadcrumb(click)).toBe(click);
+  });
+
+  it("is part of the options", () => {
+    expect(sentryOptions({ dsn: "x" }).beforeBreadcrumb).toBe(stripConsoleBreadcrumb);
   });
 });

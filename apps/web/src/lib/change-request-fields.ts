@@ -32,8 +32,8 @@ export type ChangeRequestFieldDef = {
   options?: readonly string[];
 };
 
-/** "0"|"1"|"2" mirrors people.pronouns (smallint) in admin/player-edit-form.tsx; "" means unset. */
-export const PRONOUN_OPTIONS = ["", "0", "1", "2"] as const;
+/** "0" to "4" mirrors people.pronouns (smallint) in admin/player-edit-form.tsx; "" means unset. */
+export const PRONOUN_OPTIONS = ["", "0", "1", "2", "3", "4"] as const;
 
 const TEAM_SOCIAL_FIELDS: ChangeRequestFieldDef[] = [
   { key: "socials.twitter", labelKey: "twitter", type: "url", maxLength: 300 },

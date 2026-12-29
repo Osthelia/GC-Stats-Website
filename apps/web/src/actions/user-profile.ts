@@ -76,7 +76,7 @@ async function loadFanTeam(game: GameSlug, teamId: number | null, teamTag: strin
   const [row] = await db
     .select({ id: teams.id, name: teams.name, countryCode: teams.countryCode, tags: teams.tags })
     .from(teams)
-    .where(eq(teams.id, teamId))
+    .where(and(eq(teams.id, teamId), visibleTeam(game)))
     .limit(1);
   if (!row) return { team: null, teamTag: "" };
   return { team: { id: row.id, name: row.name, countryCode: row.countryCode, tags: (row.tags as string[] | null) ?? [] }, teamTag };

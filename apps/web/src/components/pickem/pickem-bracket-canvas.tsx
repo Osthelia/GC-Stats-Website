@@ -133,6 +133,7 @@ export function PickemBracketCanvas({
           realEntrantBId: m.entrantBId,
           realScoreA: m.scoreA,
           realScoreB: m.scoreB,
+          realForfeitWinnerId: m.forfeitWinnerId ?? null,
           realWinnerId: m.winnerId,
           live: m.status === "live",
           reachable,

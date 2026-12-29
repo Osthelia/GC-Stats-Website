@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "هي",
         "1": "هو",
-        "2": "هم"
+        "2": "هم",
+        "3": "هي/هم",
+        "4": "هو/هم"
       },
       "teamLabel": "الفريق المفضّل",
       "teamPlaceholder": "لم يتم اختيار فريق",
@@ -1520,7 +1522,9 @@
     "pronounsOption": {
       "0": "هي",
       "1": "هو",
-      "2": "هم"
+      "2": "هم",
+      "3": "هي/هم",
+      "4": "هو/هم"
     },
     "report": {
       "button": "إبلاغ",
@@ -2700,6 +2704,10 @@
         "nameHistoryFieldFrom": "من",
         "nameHistoryFieldUntil": "حتى",
         "nameHistoryAddSubmit": "إضافة",
+        "nameHistoryOverlap": "الاسم \"{name}\" يغطي هذه الفترة بالفعل (البداية: {since}، النهاية: {until}).",
+        "nameHistoryEditTitle": "تعديل الاسم",
+        "nameHistoryEditDescription": "غيّر الاسم أو الفترة التي استُخدم فيها.",
+        "nameHistoryEditSuccess": "تم تحديث الاسم.",
         "logoNoneYet": "لا يوجد شعار بعد.",
         "logoHistoryEmpty": "لا يوجد سجل للشعارات.",
         "logoHistoryHidden": "مخفي",
@@ -2972,6 +2980,8 @@
         "pronounFeminine": "هي",
         "pronounMasculine": "هو",
         "pronounNeutral": "هم",
+        "pronounFeminineNeutral": "هي/هم",
+        "pronounMasculineNeutral": "هو/هم",
         "fieldBio": "النبذة",
         "fieldVlrId": "معرّف VLR",
         "fieldLiquipedia": "رابط Liquipedia",
@@ -6029,6 +6039,11 @@
     "ghost": {
       "badge": "شبح",
       "badgeHint": "يظهر في مبارياته فقط",
+      "mark": "تمييز كفريق غير GC",
+      "markTitle": "تمييز هذا الفريق كفريق غير GC؟",
+      "markConfirm": "سيفقد {name} صفحته العامة ويختفي من البحث والقوائم وتصنيفات النقاط. يبقى اسمه ظاهرًا حيث أضافه أحد المشرفين، دون رابط.",
+      "markSuccess": "تم تمييز الفريق كفريق غير GC.",
+      "markError": "هذا الفريق مميّز بالفعل أو لم يعد موجودًا.",
       "promote": "جعله عامًا",
       "promoteTitle": "هل تريد جعل هذا الملف عامًا؟",
       "promoteConfirm": "سيصبح {name} ملفًا عامًا عاديًا، له صفحته الخاصة ويظهر في البحث والقوائم.",
@@ -7063,6 +7078,8 @@
       "editProfilePronounFeminine": "هي",
       "editProfilePronounMasculine": "هو",
       "editProfilePronounNeutral": "هم",
+      "editProfilePronounFeminineNeutral": "هي/هم",
+      "editProfilePronounMasculineNeutral": "هو/هم",
       "editProfileAdvancedSection": "معلومات متقدمة",
       "editProfileVlrIdLabel": "معرّف VLR",
       "editProfileLiquipediaLabel": "رابط Liquipedia",
@@ -8769,7 +8786,9 @@
       "pronounsOption": {
         "0": "هي",
         "1": "هو",
-        "2": "هم"
+        "2": "هم",
+        "3": "هي/هم",
+        "4": "هو/هم"
       },
       "reason": "لماذا تقترح هذا التغيير؟",
       "liquipediaSourced": "مأخوذ من Liquipedia",

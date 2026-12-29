@@ -788,7 +788,10 @@ export const ApiPressEntrySchema = z
 
 export const ApiPlayerV2Schema = ApiPlayerSchema.extend({
   pronouns: z
-    .object({ id: z.number().int().openapi({ description: "0 = she/her, 1 = he/him, 2 = they/them." }), name: z.enum(["she/her", "he/him", "they/them"]) })
+    .object({
+      id: z.number().int().openapi({ description: "0 = she/her, 1 = he/him, 2 = they/them, 3 = she/they, 4 = he/they." }),
+      name: z.enum(["she/her", "he/him", "they/them", "she/they", "he/they"]),
+    })
     .nullable()
     .openapi({ description: "Pronouns set on the profile, null when unset." }),
   liquipedia_link: z.string().nullable(),

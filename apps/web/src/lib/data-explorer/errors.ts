@@ -13,6 +13,7 @@ import { randomUUID } from "node:crypto";
 import { db } from "@gc-stats/db/client";
 import { dataExplorerErrorLogs } from "@gc-stats/db";
 import { CubeError } from "./cube";
+import { logError } from "@/lib/monitoring/log-error";
 
 export async function logExplorerError(source: string, userId: string | null, payload: unknown, error: unknown): Promise<string> {
   const requestId = randomUUID();
@@ -26,9 +27,9 @@ export async function logExplorerError(source: string, userId: string | null, pa
       errorMessage: (error instanceof Error ? error.message : String(error)).slice(0, 4000),
       httpStatus: error instanceof CubeError ? error.status : null,
     });
-  } catch (logError) {
-    console.error("[data-explorer] could not log error %s: %o", requestId, logError);
+  } catch (writeError) {
+    logError("[data-explorer] could not log error %s: %o", requestId, writeError);
   }
-  console.error("[data-explorer] %s failed, reference %s: %o", source, requestId, error);
+  logError("[data-explorer] %s failed, reference %s: %o", source, requestId, error);
   return requestId;
 }

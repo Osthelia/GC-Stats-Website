@@ -3267,14 +3267,16 @@
                 "properties": {
                   "id": {
                     "type": "integer",
-                    "description": "0 = she/her, 1 = he/him, 2 = they/them."
+                    "description": "0 = she/her, 1 = he/him, 2 = they/them, 3 = she/they, 4 = he/they."
                   },
                   "name": {
                     "type": "string",
                     "enum": [
                       "she/her",
                       "he/him",
-                      "they/them"
+                      "they/them",
+                      "she/they",
+                      "he/they"
                     ]
                   }
                 },

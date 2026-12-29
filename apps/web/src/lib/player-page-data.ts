@@ -18,9 +18,10 @@ import { organizations, newsAuthors, gameTables, leagueTablesOf, valorantTables,
 import { sortLanes, sortPatchesNewestFirst, type LeagueRole } from "@gc-stats/lol-stats-engine";
 import { resolveEntryLanes, type EntryLanes } from "@/lib/roster-lanes";
 import { displayRosterRole, ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
-import { rangeLower, rangeUpper } from "@/lib/daterange";
+import { dayBefore, isUnknownDate, rangeLower, rangeUpper } from "@/lib/daterange";
 import { rosterPeriodIsDated } from "@/lib/roster-sql";
-import { getEntityLogos, themedLogoUrls, getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
+import { getEntityLogos, themedLogoUrls } from "@/lib/admin-logos";
+import { buildTeamDisplayResolver } from "@/lib/historical-team-display";
 import { getEntityMatches } from "@/lib/entity-matches";
 import type { HomeMatch } from "@/lib/home-data";
 import { resolveNewsLanguages } from "@/lib/news-languages";
@@ -178,6 +179,8 @@ export type PlayerTeamHistoryEntry = {
   teamShortName: string | null;
   teamCountryCode: string | null;
   teamSecondaryCountryCode: string | null;
+  /** A ghost team has no public page, its name is not a link. */
+  teamIsGhost: boolean;
   role: string;
   since: string | null;
   until: string | null;
@@ -192,7 +195,10 @@ export type PlayerTeamHistoryEntry = {
   lanesFromGames: boolean;
 };
 
-/** Deduplicated per request: the overview reads it from two Suspense boundaries. */
+/**
+ * Former teams carry the name and logo of the last day there, the live ones when that day is unknown.
+ * Deduplicated per request: the overview reads it from two Suspense boundaries.
+ */
 export const getPlayerTeamHistory = cache(
   async (game: GameSlug, personId: number): Promise<{ current: PlayerTeamHistoryEntry[]; formers: PlayerTeamHistoryEntry[] }> => {
     const { teams, rosterMemberships } = gameTables(game);
@@ -204,6 +210,7 @@ export const getPlayerTeamHistory = cache(
         teamShortName: teams.shortName,
         teamCountryCode: teams.countryCode,
         teamSecondaryCountryCode: teams.secondaryCountryCode,
+        teamIsGhost: teams.isGhost,
         role: rosterMemberships.role,
         period: rosterMemberships.period,
         hasLeft: rosterMemberships.hasLeft,
@@ -216,8 +223,11 @@ export const getPlayerTeamHistory = cache(
       .where(eq(rosterMemberships.personId, personId))
       .orderBy(desc(rosterMemberships.id));
 
-    const [logosByTeamId, lanesByMembershipId] = await Promise.all([
-      getCurrentLogoUrlsThemed("team", [...new Set(rows.map((r) => r.teamId))], game),
+    const [resolver, lanesByMembershipId] = await Promise.all([
+      buildTeamDisplayResolver(
+        game,
+        rows.map((r) => r.teamId),
+      ),
       gameHasLanes(game) ? resolveEntryLanes(rows.map((r) => ({ ...r, personId }))) : new Map<number, EntryLanes>(),
     ]);
 
@@ -225,21 +235,25 @@ export const getPlayerTeamHistory = cache(
     const formers: PlayerTeamHistoryEntry[] = [];
 
     for (const r of rows) {
+      const until = rangeUpper(r.period);
+      const lastDay = r.hasLeft && until && !isUnknownDate(until) ? new Date(dayBefore(until)) : null;
+      const logos = lastDay ? resolver.logosAt(r.teamId, lastDay) : themedLogoUrls(resolver.logoEntriesOf(r.teamId), "team");
       const entry: PlayerTeamHistoryEntry = {
         membershipId: r.membershipId,
         teamId: r.teamId,
-        teamName: r.teamName,
+        teamName: lastDay ? resolver.nameAt(r.teamId, lastDay, r.teamName) : r.teamName,
         teamShortName: r.teamShortName,
         teamCountryCode: r.teamCountryCode,
         teamSecondaryCountryCode: r.teamSecondaryCountryCode,
+        teamIsGhost: r.teamIsGhost,
         role: displayRosterRole(game, r.role),
         since: rangeLower(r.period),
-        until: rangeUpper(r.period),
+        until,
         inactiveSince: r.inactiveSince,
         joinSource: r.joinSource,
         leftSource: r.leftSource,
-        teamLogoUrl: logosByTeamId.get(r.teamId)?.dark ?? null,
-        teamLogoUrlLight: logosByTeamId.get(r.teamId)?.light ?? null,
+        teamLogoUrl: logos.dark,
+        teamLogoUrlLight: logos.light,
         lanes: lanesByMembershipId.get(r.membershipId)?.lanes ?? [],
         lanesFromGames: lanesByMembershipId.get(r.membershipId)?.fromGames ?? false,
       };

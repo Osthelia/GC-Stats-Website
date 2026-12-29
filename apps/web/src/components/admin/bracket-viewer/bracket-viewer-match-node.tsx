@@ -27,6 +27,7 @@ export type BracketViewerMatchNodeData = {
   entrantBName: string | null;
   scoreA: number | null;
   scoreB: number | null;
+  forfeitWinnerId: number | null;
   winnerSide: "a" | "b" | null;
   tbdLabel: string;
   matchHref: string;
@@ -45,6 +46,7 @@ function SideRow({
   entrantId,
   name,
   score,
+  forfeitWinnerId,
   isWinner,
   isLoser,
   tbdLabel,
@@ -52,6 +54,7 @@ function SideRow({
   entrantId: number | null;
   name: string | null;
   score: number | null;
+  forfeitWinnerId: number | null;
   isWinner: boolean;
   isLoser: boolean;
   tbdLabel: string;
@@ -63,7 +66,7 @@ function SideRow({
       </span>
       {score !== null && (
         <span className={cn("font-mono text-[12.5px] tabular-nums", isWinner ? "font-extrabold text-green-500" : "text-muted-foreground")}>
-          {formatSideScore(score, entrantId)}
+          {formatSideScore(score, entrantId, forfeitWinnerId)}
         </span>
       )}
     </div>
@@ -105,6 +108,7 @@ export function BracketViewerMatchNode({ data }: NodeProps & { data: BracketView
           entrantId={data.entrantAId}
           name={data.entrantAName}
           score={data.scoreA}
+          forfeitWinnerId={data.forfeitWinnerId}
           isWinner={data.winnerSide === "a"}
           isLoser={data.winnerSide === "b"}
           tbdLabel={data.tbdLabel}
@@ -113,6 +117,7 @@ export function BracketViewerMatchNode({ data }: NodeProps & { data: BracketView
           entrantId={data.entrantBId}
           name={data.entrantBName}
           score={data.scoreB}
+          forfeitWinnerId={data.forfeitWinnerId}
           isWinner={data.winnerSide === "b"}
           isLoser={data.winnerSide === "a"}
           tbdLabel={data.tbdLabel}

@@ -171,7 +171,9 @@
       "pronounsOption": {
         "0": "O (kadın)",
         "1": "O (erkek)",
-        "2": "Onlar"
+        "2": "Onlar",
+        "3": "O (kadın)/Onlar",
+        "4": "O (erkek)/Onlar"
       },
       "teamLabel": "Desteklenen takım",
       "teamPlaceholder": "Takım seçilmedi",
@@ -1524,7 +1526,9 @@
     "pronounsOption": {
       "0": "O (kadın)",
       "1": "O (erkek)",
-      "2": "Onlar"
+      "2": "Onlar",
+      "3": "O (kadın)/Onlar",
+      "4": "O (erkek)/Onlar"
     },
     "report": {
       "button": "Bildir",
@@ -2704,6 +2708,10 @@
         "nameHistoryFieldFrom": "Başlangıç",
         "nameHistoryFieldUntil": "Bitiş",
         "nameHistoryAddSubmit": "Ekle",
+        "nameHistoryOverlap": "\"{name}\" bu dönemi zaten kapsıyor (başlangıç: {since}, bitiş: {until}).",
+        "nameHistoryEditTitle": "İsmi düzenle",
+        "nameHistoryEditDescription": "İsmi veya kullanıldığı dönemi değiştir.",
+        "nameHistoryEditSuccess": "İsim güncellendi.",
         "logoNoneYet": "Henüz logo yok.",
         "logoHistoryEmpty": "Logo geçmişi yok.",
         "logoHistoryHidden": "Gizli",
@@ -2976,6 +2984,8 @@
         "pronounFeminine": "O (kadın)",
         "pronounMasculine": "O (erkek)",
         "pronounNeutral": "Onlar",
+        "pronounFeminineNeutral": "O (kadın)/Onlar",
+        "pronounMasculineNeutral": "O (erkek)/Onlar",
         "fieldBio": "Biyografi",
         "fieldVlrId": "VLR ID",
         "fieldLiquipedia": "Liquipedia bağlantısı",
@@ -6033,6 +6043,11 @@
     "ghost": {
       "badge": "Hayalet",
       "badgeHint": "Yalnızca maçlarında görünür",
+      "mark": "GC değil olarak işaretle",
+      "markTitle": "Bu takım GC değil olarak işaretlensin mi?",
+      "markConfirm": "{name} herkese açık sayfasını kaybedecek ve aramadan, listelerden ve puan sıralamalarından kalkacak. Adı, bir adminin eklediği yerlerde bağlantısız olarak görünmeye devam eder.",
+      "markSuccess": "Takım GC değil olarak işaretlendi.",
+      "markError": "Bu takım zaten işaretli veya artık mevcut değil.",
       "promote": "Herkese aç",
       "promoteTitle": "Bu profil herkese açılsın mı?",
       "promoteConfirm": "{name} kendi sayfası olan, aramada ve listelerde yer alan normal bir herkese açık profil olacak.",
@@ -7067,6 +7082,8 @@
       "editProfilePronounFeminine": "O (kadın)",
       "editProfilePronounMasculine": "O (erkek)",
       "editProfilePronounNeutral": "O (nötr)",
+      "editProfilePronounFeminineNeutral": "O (kadın)/Onlar",
+      "editProfilePronounMasculineNeutral": "O (erkek)/Onlar",
       "editProfileAdvancedSection": "Gelişmiş bilgiler",
       "editProfileVlrIdLabel": "VLR ID",
       "editProfileLiquipediaLabel": "Liquipedia bağlantısı",
@@ -8773,7 +8790,9 @@
       "pronounsOption": {
         "0": "O (kadın)",
         "1": "O (erkek)",
-        "2": "Onlar"
+        "2": "Onlar",
+        "3": "O (kadın)/Onlar",
+        "4": "O (erkek)/Onlar"
       },
       "reason": "Bu değişikliği neden öneriyorsunuz?",
       "liquipediaSourced": "Liquipedia'dan alındı",

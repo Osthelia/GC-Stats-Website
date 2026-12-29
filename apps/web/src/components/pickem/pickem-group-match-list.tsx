@@ -129,7 +129,7 @@ function GroupMatchCard({
         {isPicked && <PickOutcomeIcon outcome={outcome} className="h-3 w-3" />}
         {score !== null && match.status !== "pending" && (
           <span className="font-mono text-[12.5px] tabular-nums" style={{ fontWeight: won ? 800 : 500, color: won ? GOLD : "var(--gcs-text-tertiary)" }}>
-            {formatSideScore(score, entrantId)}
+            {formatSideScore(score, entrantId, match.forfeitWinnerId)}
           </span>
         )}
       </>

@@ -8,10 +8,10 @@
 
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { EyeIcon, EyeOffIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { EyeIcon, EyeOffIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Input } from "@osthelia/dashboard-ui/components/input";
@@ -20,13 +20,20 @@ import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { HiddenBadge } from "@/components/admin/hidden-badge";
-import { addTeamNameHistoryEntry, deleteTeamNameHistoryEntry, toggleTeamNameHistoryVisibility, type NameHistoryFieldErrors } from "@/actions/admin-teams";
+import {
+  addTeamNameHistoryEntry,
+  deleteTeamNameHistoryEntry,
+  toggleTeamNameHistoryVisibility,
+  updateTeamNameHistoryEntry,
+  type NameHistoryConflict,
+  type NameHistoryFieldErrors,
+} from "@/actions/admin-teams";
 import type { AdminTeamNameHistoryEntry } from "@/lib/admin-teams";
 import { formatCalendarDate } from "@/lib/calendar-date";
 import { useGame } from "@/lib/use-game";
 import { DateInput } from "@osthelia/dashboard-ui/components/date-input";
 
-/** Past names of a team: a table, a modal to add one. */
+/** Past names of a team: a table, a modal to add or edit one. */
 export function TeamNameHistoryPanel({ teamId, entries, canEdit }: { teamId: number; entries: AdminTeamNameHistoryEntry[]; canEdit: boolean }) {
   const game = useGame();
   const t = useTranslations("admin.teams.edit");
@@ -34,35 +41,46 @@ export function TeamNameHistoryPanel({ teamId, entries, canEdit }: { teamId: num
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [creating, setCreating] = useState(false);
+  const [editing, setEditing] = useState<AdminTeamNameHistoryEntry | null>(null);
   const [deleting, setDeleting] = useState<AdminTeamNameHistoryEntry | null>(null);
   const [name, setName] = useState("");
   const [from, setFrom] = useState("");
   const [until, setUntil] = useState("");
   const [fieldErrors, setFieldErrors] = useState<NameHistoryFieldErrors>({});
-
-  useEffect(() => {
-    if (creating) {
-      setName("");
-      setFrom("");
-      setUntil("");
-      setFieldErrors({});
-    }
-  }, [creating]);
+  const [conflict, setConflict] = useState<NameHistoryConflict | null>(null);
 
   const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", year: "numeric" }), [locale]);
   const formatDate = (value: string | null) => formatCalendarDate(dateFormat, value, "-");
 
-  function handleAdd() {
+  function openDialog(entry: AdminTeamNameHistoryEntry | null) {
+    setName(entry?.name ?? "");
+    setFrom(entry?.since ?? "");
+    setUntil(entry?.until ?? "");
     setFieldErrors({});
+    if (entry) setEditing(entry);
+    else setCreating(true);
+  }
+
+  function closeDialog() {
+    setCreating(false);
+    setEditing(null);
+  }
+
+  function handleSubmit() {
+    setFieldErrors({});
+    const target = editing;
     startTransition(async () => {
-      const result = await addTeamNameHistoryEntry(game, teamId, name, from, until);
+      const result = target
+        ? await updateTeamNameHistoryEntry(game, target.id, name, from, until)
+        : await addTeamNameHistoryEntry(game, teamId, name, from, until);
       if (!result.ok) {
+        setConflict(result.conflict ?? null);
         setFieldErrors(result.fieldErrors);
         return;
       }
-      setCreating(false);
+      closeDialog();
       router.refresh();
-      toast.success(t("nameHistoryAddSuccess"));
+      toast.success(target ? t("nameHistoryEditSuccess") : t("nameHistoryAddSuccess"));
     });
   }
 
@@ -92,7 +110,16 @@ export function TeamNameHistoryPanel({ teamId, entries, canEdit }: { teamId: num
     });
   }
 
-  const err = (field: keyof NameHistoryFieldErrors) => (fieldErrors[field] ? t(`error.${fieldErrors[field]}`) : undefined);
+  function err(field: keyof NameHistoryFieldErrors) {
+    const code = fieldErrors[field];
+    if (!code) return undefined;
+    if (code !== "overlap" || !conflict) return t(`error.${code}`);
+    return t("nameHistoryOverlap", {
+      name: conflict.name,
+      since: formatDate(conflict.since),
+      until: conflict.until ? formatDate(conflict.until) : t("nameHistoryToday"),
+    });
+  }
 
   const columns = useMemo<ColumnDef<AdminTeamNameHistoryEntry>[]>(
     () => [
@@ -128,6 +155,15 @@ export function TeamNameHistoryPanel({ teamId, entries, canEdit }: { teamId: num
               <Button
                 variant="outline"
                 size="icon-sm"
+                aria-label={t("nameHistoryEditTitle")}
+                title={t("nameHistoryEditTitle")}
+                onClick={() => openDialog(row.original)}
+              >
+                <PencilIcon />
+              </Button>
+              <Button
+                variant="outline"
+                size="icon-sm"
                 disabled={isPending}
                 aria-label={row.original.isVisible ? t("nameHistoryHide") : t("nameHistoryShow")}
                 title={row.original.isVisible ? t("nameHistoryHide") : t("nameHistoryShow")}
@@ -149,7 +185,7 @@ export function TeamNameHistoryPanel({ teamId, entries, canEdit }: { teamId: num
           ) : null,
       },
     ],
-    // handleToggle and formatDate only depend on state refreshed with the table.
+    // handleToggle, openDialog and formatDate only depend on state refreshed with the table.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [canEdit, isPending, locale, t],
   );
@@ -159,7 +195,7 @@ export function TeamNameHistoryPanel({ teamId, entries, canEdit }: { teamId: num
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">{t("sectionNameHistory")}</h2>
         {canEdit && (
-          <Button onClick={() => setCreating(true)}>
+          <Button onClick={() => openDialog(null)}>
             <PlusIcon />
             {t("nameHistoryAddTitle")}
           </Button>
@@ -175,13 +211,13 @@ export function TeamNameHistoryPanel({ teamId, entries, canEdit }: { teamId: num
       />
 
       <AdminFormDialog
-        open={creating}
-        onOpenChange={setCreating}
-        title={t("nameHistoryAddTitle")}
-        description={t("nameHistoryAddDescription")}
-        submitLabel={t("nameHistoryAddSubmit")}
+        open={creating || editing !== null}
+        onOpenChange={(open) => !open && closeDialog()}
+        title={editing ? t("nameHistoryEditTitle") : t("nameHistoryAddTitle")}
+        description={editing ? t("nameHistoryEditDescription") : t("nameHistoryAddDescription")}
+        submitLabel={editing ? t("save") : t("nameHistoryAddSubmit")}
         cancelLabel={t("cancel")}
-        onSubmit={handleAdd}
+        onSubmit={handleSubmit}
         pending={isPending}
       >
         <AdminField label={t("nameHistoryFieldName")} htmlFor="name-history-name" required error={err("name")}>
