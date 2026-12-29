@@ -14,7 +14,7 @@ import { requireTwitchAccess } from "@/lib/dashboard-rbac";
 import { publicGames } from "@/lib/public-games";
 import { getSubscriptionStatus, isTwitchBotConfigured } from "@/lib/twitch-bot/api";
 import { getChannel, listCustomCommands, UNLINKED_REASON } from "@/lib/twitch-bot/channels";
-import { getChannelTeam } from "@/lib/twitch-bot/replies";
+import { getChannelContext, getChosenPlayer, getChosenTeam } from "@/lib/twitch-bot/replies";
 import { BUILTIN_COMMANDS, COMMAND_TEXTS, resolveCommands, type BuiltinCommand, type CommandTextKey } from "@/lib/twitch-bot/shared";
 import type { AppLocale } from "@/i18n/routing";
 
@@ -36,7 +36,13 @@ export default async function DashboardTwitchPage({
   const t = await getTranslations({ locale, namespace: "dashboard.twitch" });
 
   const channel = await getChannel(twitchId);
-  const [team, customCommands] = channel ? await Promise.all([getChannelTeam(channel), listCustomCommands(channel.broadcasterId)]) : [null, []];
+  const [context, customCommands] = channel
+    ? await Promise.all([getChannelContext(channel, channel.broadcasterName ?? channel.broadcasterLogin), listCustomCommands(channel.broadcasterId)])
+    : [null, []];
+
+  // The settings keep both choices: the one of the other mode is looked up on its own, so saving does not replace it.
+  const team = channel?.mode === "player" ? (channel.teamId ? await getChosenTeam(channel.game, channel.teamId) : null) : context?.team;
+  const player = channel?.mode === "team" ? (channel.personId ? await getChosenPlayer(channel.game, channel.personId) : null) : context?.player;
 
   // A stored subscription may still await, or have failed, the verification of the webhook.
   const status = channel?.subscriptionId ? await getSubscriptionStatus(channel.broadcasterId, channel.subscriptionId) : "missing";
@@ -48,7 +54,12 @@ export default async function DashboardTwitchPage({
   const defaultTexts = Object.fromEntries(
     BUILTIN_COMMANDS.map((command) => [
       command,
-      Object.fromEntries((Object.keys(COMMAND_TEXTS[command]) as CommandTextKey[]).map((key) => [key, chat.raw(`${command}.${key}`) as string])),
+      Object.fromEntries(
+        (Object.keys(COMMAND_TEXTS[command]) as CommandTextKey[]).map((key) => [
+          key,
+          chat.raw(`${channel?.mode === "player" ? "player." : ""}${command}.${key}`) as string,
+        ]),
+      ),
     ]),
   ) as Record<BuiltinCommand, Partial<Record<CommandTextKey, string>>>;
 
@@ -69,6 +80,13 @@ export default async function DashboardTwitchPage({
                 game: channel.game,
                 teamId: channel.teamId,
                 team: team ? { id: team.id, name: team.name } : null,
+                mode: channel.mode,
+                personId: channel.personId,
+                player: player
+                  ? { id: player.id, handle: player.handle, countryCode: player.countryCode, secondaryCountryCode: player.secondaryCountryCode }
+                  : null,
+                nameSource: channel.nameSource,
+                sharedChatSourceOnly: channel.sharedChatSourceOnly,
                 prefix: channel.prefix,
                 locale: channel.locale,
                 timezone: channel.timezone,

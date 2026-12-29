@@ -2,7 +2,7 @@
  * GC-Stats - replies
  *
  * Text the Twitch chat bot answers to a command: the roster, the next or live
- * matches and the last results of the team of the channel.
+ * matches and the last results of the team, or of the player, of the channel.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -14,19 +14,20 @@ import { getTranslations } from "next-intl/server";
 import { db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
 import { isGameSlug } from "@gc-stats/db/game";
-import { getEntityMatches } from "@/lib/entity-matches";
+import { getEntityMatches, type MatchEntity } from "@/lib/entity-matches";
 import { visibleTeam } from "@/lib/ghost-visibility";
 import { isGamePublic } from "@/lib/public-games";
 import { getTeamRoster } from "@/lib/team-page-data";
 import type { HomeMatch } from "@/lib/home-data";
 import type { AppLocale } from "@/i18n/routing";
 import type { TwitchBotChannel } from "./channels";
-import { detectChannelTeam, type ChannelTeam } from "./team-detection";
+import { detectChannelPlayer, detectChannelTeam, getGamePlayer, teamOfPlayers, type ChannelPlayer, type ChannelTeam } from "./team-detection";
 import {
   MATCH_FIELDS,
   MATCH_SLOTS,
   matchesNeeded,
   renderText,
+  textsField,
   type BuiltinCommand,
   type BuiltinCommandSettings,
   type CommandTextKey,
@@ -48,26 +49,69 @@ export async function getChosenTeam(game: string | null, teamId: number): Promis
   return row ? { game, id: teamId, name: row.name } : null;
 }
 
+/** A player chosen in the settings, null when they cannot be shown. */
+export async function getChosenPlayer(game: string | null, personId: number): Promise<ChannelPlayer | null> {
+  if (!game || !isGameSlug(game) || !isGamePublic(game)) return null;
+  return getGamePlayer(game, personId);
+}
+
 const DETECTION_TTL_MS = 5 * 60 * 1000;
 const DETECTION_CACHE_MAX = 500;
-const detectionCache = new Map<string, { team: ChannelTeam | null; expires: number }>();
+const detectionCache = new Map<string, { value: unknown; expires: number }>();
+
+type Identity = Pick<TwitchBotChannel, "game" | "userId" | "broadcasterLogin">;
 
 /** Detection scans the social links of teams and people, so a channel is detected at most once every few minutes. */
-async function detectChannelTeamCached(channel: Pick<TwitchBotChannel, "game" | "userId" | "broadcasterLogin">): Promise<ChannelTeam | null> {
-  const key = `${channel.userId}:${channel.broadcasterLogin}:${channel.game ?? ""}`;
+async function cachedDetection<T>(kind: string, channel: Identity, detect: (identity: Identity) => Promise<T>): Promise<T> {
+  const key = `${kind}:${channel.userId}:${channel.broadcasterLogin}:${channel.game ?? ""}`;
   const now = Date.now();
   const hit = detectionCache.get(key);
-  if (hit && hit.expires > now) return hit.team;
-  const team = await detectChannelTeam(channel);
+  if (hit && hit.expires > now) return hit.value as T;
+  const value = await detect(channel);
   if (detectionCache.size >= DETECTION_CACHE_MAX) detectionCache.delete(detectionCache.keys().next().value!);
-  detectionCache.set(key, { team, expires: now + DETECTION_TTL_MS });
-  return team;
+  detectionCache.set(key, { value, expires: now + DETECTION_TTL_MS });
+  return value;
 }
 
-/** Team the channel talks about: the chosen one, else the one detected from the linked accounts. */
-export async function getChannelTeam(channel: Pick<TwitchBotChannel, "game" | "teamId" | "userId" | "broadcasterLogin">): Promise<ChannelTeam | null> {
-  return channel.teamId ? getChosenTeam(channel.game, channel.teamId) : detectChannelTeamCached(channel);
+/** What the channel talks about and how the bot names it. */
+export type ChannelContext = {
+  /** Player of the "player" mode, always null in "team" mode. */
+  player: ChannelPlayer | null;
+  /** Chosen or detected team in "team" mode, current team of the player in "player" mode. */
+  team: ChannelTeam | null;
+  name: string;
+};
+
+type ContextChannel = Identity & Pick<TwitchBotChannel, "mode" | "teamId" | "personId" | "nameSource">;
+
+export async function getChannelContext(channel: ContextChannel, twitchName: string): Promise<ChannelContext> {
+  const detectPlayer = () => cachedDetection("player", channel, detectChannelPlayer);
+  let player: ChannelPlayer | null = null;
+  let team: ChannelTeam | null;
+  if (channel.mode === "player") {
+    player = channel.personId ? await getChosenPlayer(channel.game, channel.personId) : await detectPlayer();
+    team = player ? await teamOfPlayers(player.game, [player.id]) : null;
+  } else {
+    team = channel.teamId ? await getChosenTeam(channel.game, channel.teamId) : await cachedDetection("team", channel, detectChannelTeam);
+  }
+  // The GC Stats handle of the streamer, their Twitch name when GC Stats does not know them.
+  // In "player" mode that is the player the bot talks about, chosen or detected.
+  const handle = channel.nameSource === "gcs" ? (channel.mode === "player" ? player : await detectPlayer())?.handle : null;
+  return { player, team, name: handle ?? twitchName };
 }
+
+/** Whose matches a command lists, null when the channel has nobody to talk about. */
+function matchSource(
+  { player, team }: ChannelContext,
+  mode: TwitchBotChannel["mode"],
+  ahead: boolean,
+): { game: ChannelTeam["game"]; entity: MatchEntity } | null {
+  if (mode !== "player") return team && { game: team.game, entity: { kind: "team", id: team.id } };
+  if (!player) return null;
+  return { game: player.game, entity: ahead ? { kind: "playerSchedule", id: player.id, teamId: team?.id ?? null } : { kind: "player", id: player.id } };
+}
+
+type MatchSource = NonNullable<ReturnType<typeof matchSource>>;
 
 export function formatMatchDate(date: Date, locale: string, timeZone: string): string {
   return new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone, timeZoneName: "short" }).format(
@@ -79,11 +123,10 @@ export function formatMatchDate(date: Date, locale: string, timeZone: string): s
 const LATE_START_MS = 3 * 60 * 60 * 1000;
 
 /** Live matches first, then the upcoming ones, soonest first. */
-async function getNextMatches(team: ChannelTeam, limit: number): Promise<HomeMatch[]> {
-  const entity = { kind: "team" as const, id: team.id };
-  const live = await getEntityMatches(team.game, entity, { statuses: ["live"], limit });
+async function getNextMatches({ game, entity }: MatchSource, limit: number): Promise<HomeMatch[]> {
+  const live = await getEntityMatches(game, entity, { statuses: ["live"], limit });
   if (live.length >= limit) return live;
-  const upcoming = await getEntityMatches(team.game, entity, {
+  const upcoming = await getEntityMatches(game, entity, {
     statuses: ["pending"],
     scheduledFrom: new Date(Date.now() - LATE_START_MS),
     limit: limit - live.length,
@@ -91,9 +134,9 @@ async function getNextMatches(team: ChannelTeam, limit: number): Promise<HomeMat
   return [...live, ...upcoming];
 }
 
-const getLastMatches = (team: ChannelTeam, limit: number) => getEntityMatches(team.game, { kind: "team", id: team.id }, { statuses: ["completed"], limit });
+const getLastMatches = ({ game, entity }: MatchSource, limit: number) => getEntityMatches(game, entity, { statuses: ["completed"], limit });
 
-// The team of the channel is always on side "a".
+// The team, or the player, of the channel is always on side "a".
 const resultOf = (m: HomeMatch) => (m.leader === "a" ? "win" : m.leader === "b" ? "loss" : "draw");
 
 function matchVariables(m: HomeMatch, locale: string, timeZone: string) {
@@ -110,18 +153,22 @@ function matchVariables(m: HomeMatch, locale: string, timeZone: string) {
 /** Answer of a custom command. A match variable without its match shows "-". */
 export async function buildCustomReply(
   response: string,
-  channel: Pick<TwitchBotChannel, "locale" | "timezone" | "broadcasterLogin">,
-  team: ChannelTeam | null,
+  channel: Pick<TwitchBotChannel, "locale" | "timezone" | "mode">,
+  context: ChannelContext,
   user: string,
 ): Promise<string> {
-  const variables: Record<string, string> = { user, channel: channel.broadcasterLogin, team: team?.name ?? "" };
+  const variables: Record<string, string> = { user, channel: context.name, team: context.team?.name ?? "" };
   const needed = matchesNeeded(response);
   if (needed.nextmatch || needed.lastmatch) {
     const t = await getTranslations({ locale: channel.locale as AppLocale, namespace: "twitchBot.chat" });
     const matches: Record<MatchSlot, HomeMatch[]> = {
-      nextmatch: team && needed.nextmatch ? await getNextMatches(team, needed.nextmatch) : [],
-      lastmatch: team && needed.lastmatch ? await getLastMatches(team, needed.lastmatch) : [],
+      nextmatch: [],
+      lastmatch: [],
     };
+    const ahead = matchSource(context, channel.mode, true);
+    const past = matchSource(context, channel.mode, false);
+    if (ahead && needed.nextmatch) matches.nextmatch = await getNextMatches(ahead, needed.nextmatch);
+    if (past && needed.lastmatch) matches.lastmatch = await getLastMatches(past, needed.lastmatch);
     for (const slot of MATCH_SLOTS) {
       for (let index = 0; index < needed[slot]; index++) {
         const match = matches[slot][index];
@@ -150,24 +197,33 @@ function customMatchValues(
 export async function buildBuiltinReply(
   command: BuiltinCommand,
   settings: BuiltinCommandSettings,
-  channel: Pick<TwitchBotChannel, "locale" | "timezone" | "broadcasterLogin">,
-  team: ChannelTeam | null,
+  channel: Pick<TwitchBotChannel, "locale" | "timezone" | "mode">,
+  context: ChannelContext,
   user: string,
 ): Promise<string> {
   const locale = channel.locale as AppLocale;
   const t = await getTranslations({ locale, namespace: "twitchBot.chat" });
-  if (!team) return t("noTeam", { channel: channel.broadcasterLogin });
+  const { player, team, name } = context;
+  const isPlayer = channel.mode === "player";
+  if (isPlayer && !player) return t("noPlayer", { channel: name });
+  // A player without a team still has results, and may be on a tournament roster.
+  if (!team && (!isPlayer || command === "team")) return t(isPlayer ? "player.noTeam" : "noTeam", { channel: name });
 
   // Raw messages: their {variables} are filled by renderText, not by ICU.
-  const text = (key: CommandTextKey) => settings.texts[key] || (t.raw(`${command}.${key}`) as string);
-  const base = { team: team.name, user, channel: channel.broadcasterLogin };
+  const custom = settings[textsField(channel.mode)];
+  const text = (key: CommandTextKey) => custom[key] || (t.raw(`${isPlayer ? "player." : ""}${command}.${key}`) as string);
+  // A player may have no team: "-" rather than a hole in a custom text.
+  const base = { team: team?.name ?? "-", user, channel: name };
 
   let items: string[];
   if (command === "team") {
+    // Checked above: this command always has a team.
+    const { game, id } = team!;
     const tRole = await getTranslations({ locale, namespace: "teamPage" });
-    const { current } = await getTeamRoster(team.game, team.id, { photos: false });
+    const { current } = await getTeamRoster(game, id, { photos: false });
     items = current
-      .filter((m) => settings.includeStaff || !m.isStaff)
+      // In "player" mode the list is their teammates.
+      .filter((m) => (settings.includeStaff || !m.isStaff) && m.personId !== player?.id)
       .sort((a, b) => Number(a.isStaff) - Number(b.isStaff) || a.handle.localeCompare(b.handle))
       .map((m) =>
         renderText(text("item"), {
@@ -177,11 +233,13 @@ export async function buildBuiltinReply(
       );
   } else {
     const variables = (m: HomeMatch) => ({ ...matchVariables(m, locale, channel.timezone), team: m.aName });
+    // Never null here: the missing team or player is answered above.
+    const source = matchSource(context, channel.mode, command === "match")!;
     if (command === "match") {
-      const next = await getNextMatches(team, settings.count);
+      const next = await getNextMatches(source, settings.count);
       items = next.map((m) => renderText(text(m.status === "live" ? "liveItem" : "item"), variables(m)));
     } else {
-      const last = await getLastMatches(team, settings.count);
+      const last = await getLastMatches(source, settings.count);
       items = last.map((m) => renderText(text("item"), { ...variables(m), result: t(`result.${resultOf(m)}`) }));
     }
   }

@@ -65,12 +65,26 @@ export async function getBotUserId(): Promise<string | null> {
   return id;
 }
 
-export async function sendChatMessage(broadcasterId: string, message: string, replyTo?: string): Promise<boolean> {
+/** Display name of a Twitch user, with its capitals, null when Twitch cannot be asked. */
+export async function getDisplayName(userId: string): Promise<string | null> {
+  const response = await helix(`/users?id=${encodeURIComponent(userId)}`);
+  if (!response?.ok) return null;
+  return ((await response.json()) as { data?: { display_name: string }[] }).data?.[0]?.display_name ?? null;
+}
+
+export async function sendChatMessage(broadcasterId: string, message: string, options: { replyTo?: string; sourceOnly: boolean }): Promise<boolean> {
   const senderId = await getBotUserId();
   if (!senderId) return false;
   const response = await helix("/chat/messages", {
     method: "POST",
-    body: JSON.stringify({ broadcaster_id: broadcasterId, sender_id: senderId, message, reply_parent_message_id: replyTo }),
+    body: JSON.stringify({
+      broadcaster_id: broadcasterId,
+      sender_id: senderId,
+      message,
+      reply_parent_message_id: options.replyTo,
+      // Only matters in a shared chat session, and only accepted with an app access token.
+      for_source_only: options.sourceOnly,
+    }),
   });
   if (!response?.ok) {
     console.warn("[twitch-bot] send message failed for channel %s with status %s", broadcasterId, response?.status ?? "none");

@@ -32,6 +32,10 @@ export async function getChannel(broadcasterId: string): Promise<TwitchBotChanne
   return row ?? null;
 }
 
+export async function saveBroadcasterName(broadcasterId: string, broadcasterName: string): Promise<void> {
+  await db.update(twitchBotChannels).set({ broadcasterName }).where(eq(twitchBotChannels.broadcasterId, broadcasterId));
+}
+
 /** Disabled reason of a channel whose owner unlinked their Twitch account. */
 export const UNLINKED_REASON = "unlinked";
 

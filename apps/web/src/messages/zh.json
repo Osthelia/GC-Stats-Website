@@ -8496,13 +8496,36 @@
         "teamClear": "移除战队",
         "detected": "检测到的战队：{team}",
         "notDetected": "未能通过你的账号找到战队。请从列表中选择。",
-        "teamUnavailable": "不可用的队伍"
+        "teamUnavailable": "不可用的队伍",
+        "mode": "模式",
+        "modeHint": "战队：战队的阵容、比赛和结果。选手：所在战队和队友、个人战绩以及即将进行的比赛。",
+        "modes": {
+          "team": "战队",
+          "player": "选手"
+        },
+        "player": "选手",
+        "playerHint": "留空则使用与你的账号或 Twitch 频道关联的 GC Stats 资料。",
+        "playerSearch": "搜索选手",
+        "playerNoResults": "未找到选手。",
+        "playerClear": "移除选手",
+        "playerDetected": "检测到的选手：{player}",
+        "playerNotDetected": "无法根据你的账号找到资料，请在列表中选择你自己的。",
+        "playerUnavailable": "选手不可用",
+        "nameSource": "显示名称",
+        "nameSourceHint": "机器人回复中对你频道的称呼。没有 GC Stats 资料时使用 Twitch 名称。",
+        "nameSources": {
+          "twitch": "Twitch 名称",
+          "gcs": "GC Stats 昵称"
+        },
+        "sharedChat": "仅在我的聊天室回复",
+        "sharedChatHint": "适用于共享聊天。关闭后，所有参与频道的聊天室都能看到机器人的回复。"
       },
       "command": {
         "title": "命令",
         "dialogDescription": "文本留空则保留默认内容。",
         "team": {
-          "title": "战队名单"
+          "title": "战队名单",
+          "playerTitle": "战队和队友"
         },
         "match": {
           "title": "进行中和即将进行的比赛"
@@ -10476,6 +10499,26 @@
         "message": "{team} 的最新比赛：{list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "{team} 暂无结果。"
+      },
+      "noPlayer": "没有与 {channel} 关联的 GC Stats 选手。",
+      "player": {
+        "noTeam": "{channel} 目前没有战队。",
+        "team": {
+          "message": "{channel} 效力于 {team}，队友：{list}",
+          "item": "{player}",
+          "empty": "{channel} 在 {team} 还没有队友。"
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "直播中：{team} {score} {opponent}（{event}）",
+          "empty": "{channel} 暂无已安排的比赛。"
+        },
+        "results": {
+          "message": "{channel} 最近的比赛：{list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "{channel} 暂无比赛结果。"
+        }
       }
     }
   },

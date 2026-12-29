@@ -8515,13 +8515,36 @@
         "teamClear": "Alisin ang team",
         "detected": "Natukoy na team: {team}",
         "notDetected": "Walang nahanap na team mula sa mga account mo. Pumili ng isa sa listahan.",
-        "teamUnavailable": "Hindi available ang team"
+        "teamUnavailable": "Hindi available ang team",
+        "mode": "Mode",
+        "modeHint": "Team: roster, mga laban at resulta ng isang team. Player: team at mga kakampi, mga resulta at susunod na laban.",
+        "modes": {
+          "team": "Team",
+          "player": "Player"
+        },
+        "player": "Player",
+        "playerHint": "Iwanang blangko para gamitin ang GC Stats profile na naka-link sa account o Twitch channel mo.",
+        "playerSearch": "Maghanap ng player",
+        "playerNoResults": "Walang nahanap na player.",
+        "playerClear": "Alisin ang player",
+        "playerDetected": "Natukoy na player: {player}",
+        "playerNotDetected": "Walang profile mula sa mga account mo. Piliin ang iyo sa listahan.",
+        "playerUnavailable": "Hindi available ang player",
+        "nameSource": "Ipapakitang pangalan",
+        "nameSourceHint": "Pangalan ng channel mo sa mga sagot ng bot. Kung walang GC Stats profile, pangalan sa Twitch ang gagamitin.",
+        "nameSources": {
+          "twitch": "Pangalan sa Twitch",
+          "gcs": "GC Stats nickname"
+        },
+        "sharedChat": "Sa chat ko lang sumagot",
+        "sharedChatHint": "Habang shared chat. Kapag naka-off, makikita ang mga sagot sa chat ng lahat ng kasaling channel."
       },
       "command": {
         "title": "Mga command",
         "dialogDescription": "Iwang blangko ang text para manatili ang default.",
         "team": {
-          "title": "Roster ng team"
+          "title": "Roster ng team",
+          "playerTitle": "Team at mga kakampi"
         },
         "match": {
           "title": "Mga live at paparating na laban"
@@ -10495,6 +10518,26 @@
         "message": "Mga pinakabagong laban ng {team}: {list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "Wala pang resulta para sa {team}."
+      },
+      "noPlayer": "Walang GC Stats player na naka-link sa {channel}.",
+      "player": {
+        "noTeam": "Walang team si {channel} sa ngayon.",
+        "team": {
+          "message": "Naglalaro si {channel} para sa {team} kasama sina: {list}",
+          "item": "{player}",
+          "empty": "Wala pang kakampi si {channel} sa {team}."
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "LIVE: {team} {score} {opponent} ({event})",
+          "empty": "Walang nakaiskedyul na laban para kay {channel}."
+        },
+        "results": {
+          "message": "Mga huling laban ni {channel}: {list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "Wala pang resulta para kay {channel}."
+        }
       }
     }
   },

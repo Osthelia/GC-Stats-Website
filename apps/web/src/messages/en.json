@@ -8511,13 +8511,36 @@
         "teamClear": "Remove the team",
         "detected": "Detected team: {team}",
         "notDetected": "No team found from your accounts. Choose one in the list.",
-        "teamUnavailable": "Unavailable team"
+        "teamUnavailable": "Unavailable team",
+        "mode": "Mode",
+        "modeHint": "Team: roster, matches and results of a team. Player: their team and teammates, their results and their next matches.",
+        "modes": {
+          "team": "Team",
+          "player": "Player"
+        },
+        "player": "Player",
+        "playerHint": "Leave empty to use the GC Stats profile linked to your account or your Twitch channel.",
+        "playerSearch": "Search a player",
+        "playerNoResults": "No player found.",
+        "playerClear": "Remove the player",
+        "playerDetected": "Detected player: {player}",
+        "playerNotDetected": "No profile found from your accounts. Choose yours in the list.",
+        "playerUnavailable": "Unavailable player",
+        "nameSource": "Displayed name",
+        "nameSourceHint": "Name given to your channel in the bot answers. Without a GC Stats profile, the Twitch name is used.",
+        "nameSources": {
+          "twitch": "Twitch name",
+          "gcs": "GC Stats handle"
+        },
+        "sharedChat": "Answer only in my chat",
+        "sharedChatHint": "During a shared chat. When off, the bot answers are visible in the chats of every channel taking part."
       },
       "command": {
         "title": "Commands",
         "dialogDescription": "Leave a text empty to keep the default one.",
         "team": {
-          "title": "Roster of the team"
+          "title": "Roster of the team",
+          "playerTitle": "Team and teammates"
         },
         "match": {
           "title": "Live and upcoming matches"
@@ -10491,6 +10514,26 @@
         "message": "Latest matches of {team}: {list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "No result for {team} yet."
+      },
+      "noPlayer": "No GC Stats player is linked to {channel}.",
+      "player": {
+        "noTeam": "{channel} has no team at the moment.",
+        "team": {
+          "message": "{channel} plays for {team} with: {list}",
+          "item": "{player}",
+          "empty": "{channel} has no teammates at {team} yet."
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "LIVE: {team} {score} {opponent} ({event})",
+          "empty": "No match scheduled for {channel}."
+        },
+        "results": {
+          "message": "Latest matches of {channel}: {list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "No result for {channel} yet."
+        }
       }
     }
   },

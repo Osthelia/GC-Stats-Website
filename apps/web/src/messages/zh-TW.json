@@ -8503,13 +8503,36 @@
         "teamClear": "移除戰隊",
         "detected": "偵測到的戰隊：{team}",
         "notDetected": "無法透過你的帳號找到戰隊。請從清單中選擇。",
-        "teamUnavailable": "無法使用的隊伍"
+        "teamUnavailable": "無法使用的隊伍",
+        "mode": "模式",
+        "modeHint": "戰隊：戰隊的陣容、比賽與結果。選手：所屬戰隊與隊友、個人戰績及即將進行的比賽。",
+        "modes": {
+          "team": "戰隊",
+          "player": "選手"
+        },
+        "player": "選手",
+        "playerHint": "留空則使用與你的帳號或 Twitch 頻道連結的 GC Stats 資料。",
+        "playerSearch": "搜尋選手",
+        "playerNoResults": "找不到選手。",
+        "playerClear": "移除選手",
+        "playerDetected": "偵測到的選手：{player}",
+        "playerNotDetected": "無法從你的帳號找到資料，請在清單中選擇你自己的。",
+        "playerUnavailable": "選手無法使用",
+        "nameSource": "顯示名稱",
+        "nameSourceHint": "機器人回覆中對你頻道的稱呼。沒有 GC Stats 資料時使用 Twitch 名稱。",
+        "nameSources": {
+          "twitch": "Twitch 名稱",
+          "gcs": "GC Stats 暱稱"
+        },
+        "sharedChat": "只在我的聊天室回覆",
+        "sharedChatHint": "適用於共享聊天。關閉後，所有參與頻道的聊天室都看得到機器人的回覆。"
       },
       "command": {
         "title": "指令",
         "dialogDescription": "文字留空則保留預設內容。",
         "team": {
-          "title": "戰隊名單"
+          "title": "戰隊名單",
+          "playerTitle": "戰隊與隊友"
         },
         "match": {
           "title": "進行中與即將進行的比賽"
@@ -10483,6 +10506,26 @@
         "message": "{team} 的最新比賽：{list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "{team} 尚無結果。"
+      },
+      "noPlayer": "沒有與 {channel} 連結的 GC Stats 選手。",
+      "player": {
+        "noTeam": "{channel} 目前沒有戰隊。",
+        "team": {
+          "message": "{channel} 效力於 {team}，隊友：{list}",
+          "item": "{player}",
+          "empty": "{channel} 在 {team} 還沒有隊友。"
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "直播中：{team} {score} {opponent}（{event}）",
+          "empty": "{channel} 目前沒有排定的比賽。"
+        },
+        "results": {
+          "message": "{channel} 最近的比賽：{list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "{channel} 目前沒有比賽結果。"
+        }
       }
     }
   },

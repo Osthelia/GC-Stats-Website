@@ -21,23 +21,28 @@ import { isGamePublic } from "@/lib/public-games";
 import { searchTeamsQuery, type TeamPickerResult } from "@/lib/team-search";
 import { TIMEZONE_IDS } from "@/lib/timezones";
 import { routing } from "@/i18n/routing";
-import { unsubscribe } from "@/lib/twitch-bot/api";
+import { searchPeopleQuery, type PersonPickerResult } from "@/lib/person-search";
+import { getDisplayName, unsubscribe } from "@/lib/twitch-bot/api";
 import { getChannel, getLinkedTwitchId, listCustomCommands, type TwitchBotChannel } from "@/lib/twitch-bot/channels";
-import { buildBuiltinReply, getChannelTeam, getChosenTeam } from "@/lib/twitch-bot/replies";
+import { buildBuiltinReply, getChannelContext, getChosenPlayer, getChosenTeam } from "@/lib/twitch-bot/replies";
 import {
+  BOT_MODES,
   BUILTIN_COMMANDS,
   checkCooldown,
   checkName,
   checkPrefix,
   checkText,
   CUSTOM_COMMAND_VARIABLES,
+  NAME_SOURCES,
   normalizeName,
   parseBuiltinCommand,
   resolveCommands,
   toChatMessage,
   TWITCH_BOT_LIMITS,
+  type BotMode,
   type BuiltinCommand,
   type FieldErrors,
+  type NameSource,
 } from "@/lib/twitch-bot/shared";
 
 export type TwitchActionResult =
@@ -63,9 +68,19 @@ export async function searchTwitchBotTeams(game: unknown, query: unknown): Promi
   return searchTeamsQuery(game, query.slice(0, 100));
 }
 
+export async function searchTwitchBotPlayers(game: unknown, query: unknown): Promise<PersonPickerResult[]> {
+  await actorChannel();
+  if (typeof game !== "string" || !isGameSlug(game) || !isGamePublic(game) || typeof query !== "string") return [];
+  return searchPeopleQuery(game, query.slice(0, 100));
+}
+
 export async function saveTwitchBotSettings(input: {
   game: unknown;
   teamId: unknown;
+  mode: unknown;
+  personId: unknown;
+  nameSource: unknown;
+  sharedChatSourceOnly: unknown;
   prefix: unknown;
   locale: unknown;
   timezone: unknown;
@@ -77,7 +92,7 @@ export async function saveTwitchBotSettings(input: {
   if (!(await allowed(channel))) return { ok: false, error: "rateLimited" };
 
   const errors: FieldErrors = {};
-  const { game, teamId, locale, timezone, cooldownSeconds, isEnabled } = input;
+  const { game, teamId, mode, personId, nameSource, sharedChatSourceOnly, locale, timezone, cooldownSeconds, isEnabled } = input;
   const prefix = typeof input.prefix === "string" ? input.prefix.trim() : "";
 
   if (typeof game !== "string" || !isGameSlug(game) || !isGamePublic(game)) errors.game = { code: "invalid" };
@@ -87,6 +102,13 @@ export async function saveTwitchBotSettings(input: {
   if (teamId !== null && !unchangedTeam && !errors.game && (!Number.isInteger(teamId) || !(await getChosenTeam(game as string, teamId as number)))) {
     errors.teamId = { code: "invalid" };
   }
+  const unchangedPlayer = personId === channel.personId && game === channel.game;
+  if (personId !== null && !unchangedPlayer && !errors.game && (!Number.isInteger(personId) || !(await getChosenPlayer(game as string, personId as number)))) {
+    errors.personId = { code: "invalid" };
+  }
+  if (!BOT_MODES.includes(mode as BotMode)) errors.mode = { code: "invalid" };
+  if (!NAME_SOURCES.includes(nameSource as NameSource)) errors.nameSource = { code: "invalid" };
+  if (typeof sharedChatSourceOnly !== "boolean") errors.sharedChatSourceOnly = { code: "invalid" };
   const prefixError = checkPrefix(prefix);
   if (prefixError) errors.prefix = prefixError;
   if (typeof locale !== "string" || !(routing.locales as readonly string[]).includes(locale)) errors.locale = { code: "invalid" };
@@ -101,6 +123,10 @@ export async function saveTwitchBotSettings(input: {
     .set({
       game: game as string,
       teamId: teamId as number | null,
+      mode: mode as BotMode,
+      personId: personId as number | null,
+      nameSource: nameSource as NameSource,
+      sharedChatSourceOnly: sharedChatSourceOnly as boolean,
       prefix,
       locale: locale as string,
       timezone: timezone as string,
@@ -197,6 +223,7 @@ export async function previewTwitchBotCommand(command: unknown): Promise<string 
   const channel = await actorChannel();
   if (!channel || !BUILTIN_COMMANDS.includes(command as BuiltinCommand) || !(await allowed(channel))) return null;
   const settings = resolveCommands(channel.commands)[command as BuiltinCommand];
-  const team = await getChannelTeam(channel);
-  return toChatMessage(await buildBuiltinReply(command as BuiltinCommand, settings, channel, team, channel.broadcasterLogin));
+  const name = channel.broadcasterName ?? (await getDisplayName(channel.broadcasterId)) ?? channel.broadcasterLogin;
+  const context = await getChannelContext(channel, name);
+  return toChatMessage(await buildBuiltinReply(command as BuiltinCommand, settings, channel, context, name));
 }

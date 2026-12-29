@@ -16,7 +16,7 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { twitchBotChannels } from "@gc-stats/db";
 import { getCurrentUserId } from "@/lib/session";
 import { publicGames } from "@/lib/public-games";
-import { CHANNEL_SCOPE, getBotUserId, identifyAuthorization, subscribeToChat } from "@/lib/twitch-bot/api";
+import { CHANNEL_SCOPE, getBotUserId, identifyAuthorization, subscribeToChat, getDisplayName } from "@/lib/twitch-bot/api";
 import { getLinkedTwitchId } from "@/lib/twitch-bot/channels";
 import { TWITCH_STATE_COOKIE } from "@/lib/twitch-bot/oauth-state";
 import { routing } from "@/i18n/routing";
@@ -49,12 +49,13 @@ export async function GET(request: Request) {
     if (identity.userId !== (await getLinkedTwitchId(userId))) return done("wrongAccount");
     if (!identity.scopes.includes(CHANNEL_SCOPE)) return done("denied");
 
+    const broadcasterName = await getDisplayName(identity.userId);
     await db
       .insert(twitchBotChannels)
-      .values({ broadcasterId: identity.userId, broadcasterLogin: identity.login, userId, locale, game: publicGames()[0] ?? null })
+      .values({ broadcasterId: identity.userId, broadcasterName, broadcasterLogin: identity.login, userId, locale, game: publicGames()[0] ?? null })
       .onConflictDoUpdate({
         target: twitchBotChannels.broadcasterId,
-        set: { broadcasterLogin: identity.login, userId, disabledReason: null, updatedAt: new Date() },
+        set: { broadcasterLogin: identity.login, ...(broadcasterName ? { broadcasterName } : {}), userId, disabledReason: null, updatedAt: new Date() },
       });
 
     const subscriptionId = await subscribeToChat(identity.userId);

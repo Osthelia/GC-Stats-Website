@@ -8507,13 +8507,36 @@
         "teamClear": "إزالة الفريق",
         "detected": "الفريق المكتشف: {team}",
         "notDetected": "لم يتم العثور على فريق من حساباتك. اختر فريقًا من القائمة.",
-        "teamUnavailable": "فريق غير متاح"
+        "teamUnavailable": "فريق غير متاح",
+        "mode": "الوضع",
+        "modeHint": "الفريق: تشكيلة فريق ومبارياته ونتائجه. اللاعب: فريقه وزملاؤه ونتائجه ومبارياته القادمة.",
+        "modes": {
+          "team": "فريق",
+          "player": "لاعب"
+        },
+        "player": "اللاعب",
+        "playerHint": "اتركه فارغًا لاستخدام ملف GC Stats المرتبط بحسابك أو بقناتك على Twitch.",
+        "playerSearch": "ابحث عن لاعب",
+        "playerNoResults": "لم يتم العثور على لاعب.",
+        "playerClear": "إزالة اللاعب",
+        "playerDetected": "اللاعب المكتشف: {player}",
+        "playerNotDetected": "لم يتم العثور على ملف من حساباتك. اختر ملفك من القائمة.",
+        "playerUnavailable": "اللاعب غير متاح",
+        "nameSource": "الاسم المعروض",
+        "nameSourceHint": "اسم قناتك في ردود البوت. بدون ملف GC Stats يُستخدم اسم Twitch.",
+        "nameSources": {
+          "twitch": "اسم Twitch",
+          "gcs": "لقب GC Stats"
+        },
+        "sharedChat": "الرد في دردشتي فقط",
+        "sharedChatHint": "أثناء الدردشة المشتركة. عند إيقافه تظهر ردود البوت في دردشات جميع القنوات المشاركة."
       },
       "command": {
         "title": "الأوامر",
         "dialogDescription": "اترك النص فارغًا للإبقاء على النص الافتراضي.",
         "team": {
-          "title": "تشكيلة الفريق"
+          "title": "تشكيلة الفريق",
+          "playerTitle": "الفريق والزملاء"
         },
         "match": {
           "title": "المباريات المباشرة والقادمة"
@@ -10487,6 +10510,26 @@
         "message": "أحدث مباريات {team}: {list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "لا توجد نتائج لـ {team} بعد."
+      },
+      "noPlayer": "لا يوجد لاعب في GC Stats مرتبط بـ {channel}.",
+      "player": {
+        "noTeam": "ليس لدى {channel} فريق حاليًا.",
+        "team": {
+          "message": "يلعب {channel} لفريق {team} مع: {list}",
+          "item": "{player}",
+          "empty": "ليس لدى {channel} زملاء في {team} بعد."
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "مباشر: {team} {score} {opponent} ({event})",
+          "empty": "لا توجد مباراة مجدولة لـ {channel}."
+        },
+        "results": {
+          "message": "آخر مباريات {channel}: {list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "لا توجد نتائج لـ {channel} بعد."
+        }
       }
     }
   },

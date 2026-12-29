@@ -8518,13 +8518,36 @@
         "teamClear": "Hapus tim",
         "detected": "Tim terdeteksi: {team}",
         "notDetected": "Tidak ada tim yang ditemukan dari akun kamu. Pilih satu dari daftar.",
-        "teamUnavailable": "Tim tidak tersedia"
+        "teamUnavailable": "Tim tidak tersedia",
+        "mode": "Mode",
+        "modeHint": "Tim: roster, pertandingan, dan hasil sebuah tim. Pemain: tim dan rekan setim, hasil serta pertandingan berikutnya.",
+        "modes": {
+          "team": "Tim",
+          "player": "Pemain"
+        },
+        "player": "Pemain",
+        "playerHint": "Kosongkan untuk memakai profil GC Stats yang tertaut ke akun atau kanal Twitch kamu.",
+        "playerSearch": "Cari pemain",
+        "playerNoResults": "Pemain tidak ditemukan.",
+        "playerClear": "Hapus pemain",
+        "playerDetected": "Pemain terdeteksi: {player}",
+        "playerNotDetected": "Tidak ada profil dari akun kamu. Pilih profilmu di daftar.",
+        "playerUnavailable": "Pemain tidak tersedia",
+        "nameSource": "Nama yang ditampilkan",
+        "nameSourceHint": "Nama kanal kamu dalam jawaban bot. Tanpa profil GC Stats, nama Twitch yang dipakai.",
+        "nameSources": {
+          "twitch": "Nama Twitch",
+          "gcs": "Nickname GC Stats"
+        },
+        "sharedChat": "Jawab hanya di chat saya",
+        "sharedChatHint": "Saat chat bersama. Jika nonaktif, jawaban bot terlihat di chat semua kanal yang ikut."
       },
       "command": {
         "title": "Perintah",
         "dialogDescription": "Biarkan teks kosong untuk memakai teks bawaan.",
         "team": {
-          "title": "Roster tim"
+          "title": "Roster tim",
+          "playerTitle": "Tim dan rekan setim"
         },
         "match": {
           "title": "Pertandingan langsung dan mendatang"
@@ -10498,6 +10521,26 @@
         "message": "Pertandingan terbaru {team}: {list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "Belum ada hasil untuk {team}."
+      },
+      "noPlayer": "Tidak ada pemain GC Stats yang tertaut ke {channel}.",
+      "player": {
+        "noTeam": "{channel} belum punya tim saat ini.",
+        "team": {
+          "message": "{channel} bermain untuk {team} bersama: {list}",
+          "item": "{player}",
+          "empty": "{channel} belum punya rekan setim di {team}."
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "LANGSUNG: {team} {score} {opponent} ({event})",
+          "empty": "Belum ada pertandingan terjadwal untuk {channel}."
+        },
+        "results": {
+          "message": "Pertandingan terakhir {channel}: {list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "Belum ada hasil untuk {channel}."
+        }
       }
     }
   },

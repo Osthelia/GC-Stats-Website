@@ -27,8 +27,10 @@ import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
+import { AdminInfoHint } from "@/components/admin/admin-info-hint";
 import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { AdminSelectField } from "@/components/admin/admin-select-field";
+import { PersonPicker } from "@/components/admin/person-picker";
 import { TeamPicker } from "@/components/admin/team-picker";
 import { VariablePickerDialog, type VariableCategory } from "@/components/dashboard/variable-picker-dialog";
 import { TwitchIcon } from "@/components/icons/brand-icons";
@@ -40,21 +42,27 @@ import {
   saveTwitchBotCommand,
   saveTwitchBotCustomCommand,
   saveTwitchBotSettings,
+  searchTwitchBotPlayers,
   searchTwitchBotTeams,
   type TwitchActionResult,
 } from "@/actions/twitch-bot";
 import {
+  BOT_MODES,
   BUILTIN_COMMANDS,
   COMMAND_TEXTS,
   CUSTOM_BASE_VARIABLES,
   MATCH_FIELDS,
   MATCH_SLOTS,
+  NAME_SOURCES,
+  textsField,
   TWITCH_BOT_LIMITS,
+  type BotMode,
   type BuiltinCommand,
   type BuiltinCommandSettings,
   type CommandsSettings,
   type CommandTextKey,
   type FieldErrors,
+  type NameSource,
 } from "@/lib/twitch-bot/shared";
 
 type CustomCommand = { id: number; name: string; response: string; isEnabled: boolean };
@@ -67,6 +75,12 @@ type Channel = {
   /** Chosen team, null = automatic detection. */
   teamId: number | null;
   team: { id: number; name: string } | null;
+  mode: BotMode;
+  /** Chosen player, null = automatic detection. */
+  personId: number | null;
+  player: { id: number; handle: string; countryCode?: string | null; secondaryCountryCode?: string | null } | null;
+  nameSource: NameSource;
+  sharedChatSourceOnly: boolean;
   prefix: string;
   locale: string;
   timezone: string;
@@ -193,6 +207,10 @@ function SettingsCard({ channel, games }: { channel: Channel; games: GameSlug[] 
     // The detected team is not a choice: empty means automatic detection. A chosen team that
     // cannot be shown keeps its id, so saving does not silently drop it.
     team: channel.teamId === null ? null : (channel.team ?? { id: channel.teamId, name: t("settings.teamUnavailable") }),
+    mode: channel.mode,
+    player: channel.personId === null ? null : (channel.player ?? { id: channel.personId, handle: t("settings.playerUnavailable") }),
+    nameSource: channel.nameSource,
+    sharedChatSourceOnly: channel.sharedChatSourceOnly,
     prefix: channel.prefix,
     locale: channel.locale,
     timezone: channel.timezone,
@@ -204,7 +222,21 @@ function SettingsCard({ channel, games }: { channel: Channel; games: GameSlug[] 
   const unavailable = channel.teamId !== null && !channel.team && form.team?.id === channel.teamId;
   const teamError = error("teamId") ?? (unavailable ? t("settings.teamUnavailable") : undefined);
   const detected =
-    channel.teamId === null && !form.team ? (channel.team ? t("settings.detected", { team: channel.team.name }) : t("settings.notDetected")) : null;
+    channel.mode === "team" && channel.teamId === null && !form.team
+      ? channel.team
+        ? t("settings.detected", { team: channel.team.name })
+        : t("settings.notDetected")
+      : null;
+
+  const playerUnavailable = channel.mode === "player" && channel.personId !== null && !channel.player && form.player?.id === channel.personId;
+  const playerError = error("personId") ?? (playerUnavailable ? t("settings.playerUnavailable") : undefined);
+  // Only known once the saved mode is "player".
+  const detectedPlayer =
+    channel.mode === "player" && channel.personId === null && !form.player
+      ? channel.player
+        ? t("settings.playerDetected", { player: channel.player.handle })
+        : t("settings.playerNotDetected")
+      : null;
 
   return (
     <AdminSectionCard title={t("settings.title")}>
@@ -218,6 +250,10 @@ function SettingsCard({ channel, games }: { channel: Channel; games: GameSlug[] 
               saveTwitchBotSettings({
                 game: form.game,
                 teamId: form.team?.id ?? null,
+                mode: form.mode,
+                personId: form.player?.id ?? null,
+                nameSource: form.nameSource,
+                sharedChatSourceOnly: form.sharedChatSourceOnly,
                 prefix: form.prefix,
                 locale: form.locale,
                 timezone: form.timezone,
@@ -232,6 +268,13 @@ function SettingsCard({ channel, games }: { channel: Channel; games: GameSlug[] 
           <Switch checked={form.isEnabled} onCheckedChange={(v) => set("isEnabled", v)} />
           {t("settings.enabled")}
         </label>
+        <div className="flex items-center gap-3 text-sm font-medium">
+          <label className="flex cursor-pointer items-center gap-3">
+            <Switch checked={form.sharedChatSourceOnly} onCheckedChange={(v) => set("sharedChatSourceOnly", v)} />
+            {t("settings.sharedChat")}
+          </label>
+          <AdminInfoHint>{t("settings.sharedChatHint")}</AdminInfoHint>
+        </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <AdminField label={t("settings.game")} htmlFor="tw-game" required error={error("game")}>
@@ -239,31 +282,82 @@ function SettingsCard({ channel, games }: { channel: Channel; games: GameSlug[] 
               id="tw-game"
               options={games.map((g) => ({ value: g, label: GAME_NAMES[g] }))}
               value={form.game}
-              onValueChange={(v) => v && setForm((prev) => ({ ...prev, game: v as GameSlug, team: v === prev.game ? prev.team : null }))}
+              onValueChange={(v) =>
+                v &&
+                setForm((prev) => ({ ...prev, game: v as GameSlug, team: v === prev.game ? prev.team : null, player: v === prev.game ? prev.player : null }))
+              }
             />
           </AdminField>
 
-          <AdminField label={t("settings.team")} htmlFor="tw-team" error={teamError} hint={[t("settings.teamHint"), detected].filter(Boolean).join(" ")}>
-            <div className="flex items-center gap-2">
-              <div className="min-w-0 flex-1">
-                <TeamPicker
-                  key={form.game}
-                  id="tw-team"
-                  value={form.team}
-                  onChange={(team) => set("team", team)}
-                  placeholder={t("settings.teamPlaceholder")}
-                  searchPlaceholder={t("settings.teamSearch")}
-                  noResultsLabel={t("settings.teamNoResults")}
-                  search={(query) => searchTwitchBotTeams(form.game, query)}
-                  invalid={!!teamError}
-                />
+          <AdminField label={t("settings.mode")} htmlFor="tw-mode" required error={error("mode")} hint={t("settings.modeHint")}>
+            <AdminSelectField
+              id="tw-mode"
+              options={BOT_MODES.map((m) => ({ value: m, label: t(`settings.modes.${m}`) }))}
+              value={form.mode}
+              onValueChange={(v) => v && set("mode", v as BotMode)}
+            />
+          </AdminField>
+
+          {form.mode === "player" ? (
+            <AdminField
+              label={t("settings.player")}
+              htmlFor="tw-player"
+              error={playerError}
+              hint={[t("settings.playerHint"), detectedPlayer].filter(Boolean).join(" ")}
+            >
+              <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <PersonPicker
+                    key={form.game}
+                    id="tw-player"
+                    value={form.player}
+                    onChange={(player) => set("player", player)}
+                    placeholder={t("settings.teamPlaceholder")}
+                    searchPlaceholder={t("settings.playerSearch")}
+                    noResultsLabel={t("settings.playerNoResults")}
+                    search={(query) => searchTwitchBotPlayers(form.game, query)}
+                    invalid={!!playerError}
+                  />
+                </div>
+                {form.player && (
+                  <Button type="button" variant="outline" size="icon" onClick={() => set("player", null)} aria-label={t("settings.playerClear")}>
+                    <X />
+                  </Button>
+                )}
               </div>
-              {form.team && (
-                <Button type="button" variant="outline" size="icon" onClick={() => set("team", null)} aria-label={t("settings.teamClear")}>
-                  <X />
-                </Button>
-              )}
-            </div>
+            </AdminField>
+          ) : (
+            <AdminField label={t("settings.team")} htmlFor="tw-team" error={teamError} hint={[t("settings.teamHint"), detected].filter(Boolean).join(" ")}>
+              <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <TeamPicker
+                    key={form.game}
+                    id="tw-team"
+                    value={form.team}
+                    onChange={(team) => set("team", team)}
+                    placeholder={t("settings.teamPlaceholder")}
+                    searchPlaceholder={t("settings.teamSearch")}
+                    noResultsLabel={t("settings.teamNoResults")}
+                    search={(query) => searchTwitchBotTeams(form.game, query)}
+                    invalid={!!teamError}
+                  />
+                </div>
+                {form.team && (
+                  <Button type="button" variant="outline" size="icon" onClick={() => set("team", null)} aria-label={t("settings.teamClear")}>
+                    <X />
+                  </Button>
+                )}
+              </div>
+            </AdminField>
+          )}
+
+          <AdminField label={t("settings.nameSource")} htmlFor="tw-name-source" required error={error("nameSource")} hint={t("settings.nameSourceHint")}>
+            <AdminSelectField
+              id="tw-name-source"
+              options={NAME_SOURCES.map((s) => ({ value: s, label: t(`settings.nameSources.${s}`) }))}
+              value={form.nameSource}
+              onValueChange={(v) => v && set("nameSource", v as NameSource)}
+            />
           </AdminField>
 
           <AdminField label={t("settings.prefix")} htmlFor="tw-prefix" required error={error("prefix")} hint={t("settings.prefixHint")}>
@@ -310,12 +404,17 @@ function SettingsCard({ channel, games }: { channel: Channel; games: GameSlug[] 
   );
 }
 
+const commandTitleKey = (command: BuiltinCommand, mode: BotMode) =>
+  command === "team" && mode === "player" ? ("command.team.playerTitle" as const) : (`command.${command}.title` as const);
+
 function BuiltinDialog({
+  mode,
   command,
   settings,
   defaults,
   onClose,
 }: {
+  mode: BotMode;
   command: BuiltinCommand;
   settings: BuiltinCommandSettings;
   defaults: Partial<Record<CommandTextKey, string>>;
@@ -332,12 +431,14 @@ function BuiltinDialog({
     },
   ];
   const texts = Object.entries(COMMAND_TEXTS[command]) as [CommandTextKey, readonly string[]][];
+  // Only the texts of the current mode are edited, the other ones are sent back untouched.
+  const field = textsField(mode);
 
   return (
     <AdminFormDialog
       open
       onOpenChange={(open) => !open && onClose()}
-      title={t(`command.${command}.title`)}
+      title={t(commandTitleKey(command, mode))}
       description={t("command.dialogDescription")}
       submitLabel={t("save")}
       cancelLabel={t("cancel")}
@@ -375,12 +476,12 @@ function BuiltinDialog({
           key={key}
           id={`tw-${key}`}
           label={t(`command.text.${key}`)}
-          error={error(key)}
+          error={error(mode === "player" ? `playerTexts.${key}` : key)}
           rows={2}
           placeholder={defaults[key]}
-          value={form.texts[key] ?? ""}
+          value={form[field][key] ?? ""}
           categories={categoriesOf(variables)}
-          onChange={(value) => setForm((prev) => ({ ...prev, texts: { ...prev.texts, [key]: value || null } }))}
+          onChange={(value) => setForm((prev) => ({ ...prev, [field]: { ...prev[field], [key]: value || null } }))}
         />
       ))}
     </AdminFormDialog>
@@ -419,7 +520,7 @@ function BuiltinCommandsCard({ channel, defaultTexts }: { channel: Channel; defa
                   {settings.name}
                   {!settings.enabled && <Badge variant="outline">{t("command.disabled")}</Badge>}
                 </p>
-                <p className="text-xs text-muted-foreground">{t(`command.${command}.title`)}</p>
+                <p className="text-xs text-muted-foreground">{t(commandTitleKey(command, channel.mode))}</p>
               </div>
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" onClick={() => handlePreview(command)} disabled={previewing === command}>
@@ -440,6 +541,7 @@ function BuiltinCommandsCard({ channel, defaultTexts }: { channel: Channel; defa
       {editing && (
         <BuiltinDialog
           key={editing}
+          mode={channel.mode}
           command={editing}
           settings={channel.commands[editing]}
           defaults={defaultTexts[editing]}
