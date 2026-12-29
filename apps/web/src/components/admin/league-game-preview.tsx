@@ -39,7 +39,7 @@ import { LINEUP_HANDLE_MAX_LENGTH } from "@/lib/league-lineup-rules";
 import { LolSideBadge } from "@/components/admin/lol-side-badge";
 import { useRiotErrorText } from "@/components/admin/use-riot-error-text";
 import { isRelayProblemKind, retryAfterOf } from "@/lib/riot-errors";
-import type { LeagueSide } from "@gc-stats/lol-stats-engine";
+import { isPlaceholderPuuid, type LeagueSide } from "@gc-stats/lol-stats-engine";
 
 type PersonChoice = { id: number; handle: string };
 type Mapping = { mode: "existing" | "create"; person: PersonChoice | null; handle: string };
@@ -142,7 +142,8 @@ export function GameImportPreview({
   }
 
   return (
-    <div className="flex flex-col gap-4 py-2">
+    // Scrolls inside the dialog, up to its edges, while the title above and the buttons below stay in view.
+    <div className="-mx-7 flex min-h-0 flex-col gap-4 overflow-y-auto px-7 pt-2">
       <div className="flex flex-col gap-1 text-sm">
         <div className="font-semibold">{t("gameLabel", { order })}</div>
         <div className="text-muted-foreground">{winnerText}</div>
@@ -190,7 +191,7 @@ export function GameImportPreview({
         ))}
       </div>
 
-      <DialogFooter>
+      <DialogFooter className="sticky bottom-0 z-10 -mx-7 border-t bg-card px-7 pt-4">
         <Button variant="outline" onClick={onBack} disabled={isPending}>
           {t("gameImport.back")}
         </Button>
@@ -293,16 +294,21 @@ function PlayerRow({
                 placeholder={t("gameImport.newHandle")}
               />
             )}
-            {mapping?.mode === "existing" && mapping.person && existingAccounts !== undefined && existingAccounts.length > 0 && (
-              <p className="text-xs text-warning">
-                {t("gameImport.accountNote", {
-                  realm: realmLabel(game.realm),
-                  platform: game.platform,
-                  handle: mapping.person.handle,
-                  existing: existingAccounts.map((account) => `${realmLabel(account.realm)}${account.platform ? ` ${account.platform}` : ""}`).join(", "),
-                })}
-              </p>
-            )}
+            {/* A placeholder id is not saved as an account, so there is nothing to note. */}
+            {!isPlaceholderPuuid(player.puuid) &&
+              mapping?.mode === "existing" &&
+              mapping.person &&
+              existingAccounts !== undefined &&
+              existingAccounts.length > 0 && (
+                <p className="text-xs text-warning">
+                  {t("gameImport.accountNote", {
+                    realm: realmLabel(game.realm),
+                    platform: game.platform,
+                    handle: mapping.person.handle,
+                    existing: existingAccounts.map((account) => `${realmLabel(account.realm)}${account.platform ? ` ${account.platform}` : ""}`).join(", "),
+                  })}
+                </p>
+              )}
           </div>
         )}
       </div>

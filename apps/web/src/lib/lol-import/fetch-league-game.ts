@@ -38,6 +38,7 @@ import {
   clusterForPlatform,
   formatRiotId,
   inferRoles,
+  isPlaceholderPuuid,
   isTournamentRealm,
   LEAGUE_ROLES,
   missingChampionIds,
@@ -249,7 +250,7 @@ export async function prepareGame(input: PrepareInput): Promise<PrepareResult> {
         const person = linked.get(p.puuid) ?? null;
         return {
           puuid: p.puuid,
-          riotId: formatRiotId(p) ?? p.puuid.slice(0, 8),
+          riotId: formatRiotId(p) ?? (p.summonerName || p.puuid.slice(0, 8)),
           side: sideForTeamId(p.teamId),
           role: effective.get(p.participantId) ?? null,
           assignedRole: assigned.get(p.participantId) ?? null,
@@ -451,9 +452,14 @@ class AccountConflictError extends Error {
  * Links one Riot account to a person, or creates the person with it, and returns the person. A known person with a new
  * account gets it added next to the ones they have. An account that another person already holds is never moved:
  * that throws AccountConflictError, which aborts the transaction it runs in. Runs on the store transaction, so the
- * writes only stay when the game is stored.
+ * writes only stay when the game is stored. A placeholder id is no Riot account, so only the person is returned or created.
  */
 async function linkAccount(tx: PersonWriteClient, mapping: PlayerMapping, sighting: AccountSighting): Promise<number> {
+  if (isPlaceholderPuuid(mapping.puuid)) {
+    if (mapping.personId === null) return createPerson(tx, "lol", { handle: (mapping.createHandle ?? "").trim() });
+    await ensureGameProfile(tx, "lol", mapping.personId);
+    return mapping.personId;
+  }
   const holder = await accountHolder(mapping.puuid, tx);
   const values = {
     puuid: mapping.puuid,
@@ -691,11 +697,11 @@ export async function loadKnownPeople(personIds: readonly number[]): Promise<Map
 
 /** The ranked suggestions of one unlinked participant, per entrant. */
 function suggestionsFor(
-  participant: { riotIdGameName?: string },
+  participant: { riotIdGameName?: string; summonerName?: string },
   lane: string | null,
   candidates: Map<number, SuggestionCandidate[]>,
 ): Record<number, PersonRef[]> {
-  const riotName = participant.riotIdGameName ?? "";
+  const riotName = participant.riotIdGameName || participant.summonerName || "";
   return Object.fromEntries(
     [...candidates].map(([entrantId, list]) => [entrantId, rankSuggestions(riotName, lane, list).map(({ id, handle }) => ({ id, handle }))]),
   );

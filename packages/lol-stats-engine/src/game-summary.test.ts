@@ -42,6 +42,18 @@ describe("buildGameSummary (real LoL game: 10 players, 2 teams, red won)", () =>
   });
 });
 
+describe("buildGameSummary (a game from before void grubs)", () => {
+  it("counts no grubs when the match has no horde objective", () => {
+    const teams = match.info.teams.map((t) => ({ ...t, objectives: { ...t.objectives, horde: undefined } }));
+    const old = buildGameSummary(
+      { ...match, info: { ...match.info, teams } },
+      { gameId: 1, order: 1, entrantIdBySide: { blue: 10, red: 20 }, personIdByPuuid, championNameById: namesForEveryChampion(match) },
+    );
+    expect(old.teams.map((t) => t.grubs)).toEqual([0, 0]);
+    expect(old.teams[0]!.objectives).not.toHaveProperty("horde");
+  });
+});
+
 describe("firstPickSideOf", () => {
   it("is the side that made ban turn 1: blue in this game", () => {
     expect(firstPickSideOf(match)).toBe("blue");

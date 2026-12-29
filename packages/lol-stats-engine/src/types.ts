@@ -41,6 +41,7 @@ export interface RiotParticipantDto {
   puuid: string;
   riotIdGameName?: string; // shown in the import preview, e.g. "SLYA Pivotless"
   riotIdTagline?: string;
+  summonerName?: string; // the name before Riot IDs (late 2023), e.g. "BIG Crowmac"
   participantId: number; // 1–10
   teamId: RiotTeamId;
   teamPosition: string; // TOP | JUNGLE | MIDDLE | BOTTOM | UTILITY | "" when unknown; AFK or shuffled in tournament games
@@ -88,7 +89,7 @@ export interface RiotTeamDto {
     inhibitor: RiotObjectiveDto;
     riftHerald: RiotObjectiveDto;
     tower: RiotObjectiveDto;
-    horde: RiotObjectiveDto; // void grubs
+    horde?: RiotObjectiveDto; // void grubs; missing in games from before they existed (2024)
     atakhan?: RiotObjectiveDto;
     [objective: string]: RiotObjectiveDto | undefined;
   };

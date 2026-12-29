@@ -240,7 +240,7 @@ export function LeagueGameDialog({
   if (preview) {
     return (
       <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-        <DialogContent className="sm:max-w-3xl">
+        <DialogContent className="flex max-h-[95dvh] flex-col sm:max-w-3xl">
           <DialogHeader>
             <DialogTitle>{t("gameImport.previewTitle")}</DialogTitle>
             <DialogDescription>{t("gameImport.previewDescription")}</DialogDescription>
