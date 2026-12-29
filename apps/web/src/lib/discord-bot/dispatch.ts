@@ -98,6 +98,8 @@ async function deliver(
         match.maps.map((m) => [m.id, m.scoreA, m.scoreB, m.isCompleted, m.mvp?.handle ?? null]),
         match.vetos.length,
         sub.locale,
+        // Only when set, so the hash of every other message stays the same.
+        ...(match.forfeitWinner ? [match.forfeitWinner] : []),
       ]),
     )
     .digest("hex");

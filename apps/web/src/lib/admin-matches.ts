@@ -19,6 +19,7 @@ import { gameTables, leagueTablesOf, valorantTables, valorantTablesOf } from "@g
 import type { GameSlug } from "@gc-stats/db/game";
 import { blueEntrantOf, type LeagueSide } from "@gc-stats/lol-stats-engine";
 import { buildFromStored, type LeagueLineupStats, type LineupBuild } from "@/lib/league-lineup-rules";
+import { forfeitWinnerId } from "@/lib/forfeit-winner";
 import { ENTRANT_PLAYER_ROLES } from "@/lib/roster-roles";
 
 export type AdminMatchListRow = {
@@ -36,6 +37,7 @@ export type AdminMatchListRow = {
   entrantBName: string | null;
   scoreA: number | null;
   scoreB: number | null;
+  forfeitWinnerId: number | null;
   scheduledAt: string | null;
   patch: string | null;
 };
@@ -48,6 +50,7 @@ export async function listTournamentMatches(game: GameSlug, tournamentId: number
   const rows = await db
     .select({
       match: matches,
+      forfeitWinnerId: forfeitWinnerId(game),
       containerName: stageContainers.name,
       stageName: stages.name,
       entrantAName: entrantA.displayName,
@@ -61,7 +64,7 @@ export async function listTournamentMatches(game: GameSlug, tournamentId: number
     .where(eq(stages.tournamentId, tournamentId))
     .orderBy(asc(matches.containerId), asc(matches.round), asc(matches.id));
 
-  return rows.map(({ match: m, containerName, stageName, entrantAName, entrantBName }) => ({
+  return rows.map(({ match: m, forfeitWinnerId, containerName, stageName, entrantAName, entrantBName }) => ({
     id: m.id,
     containerId: m.containerId,
     containerName,
@@ -76,6 +79,7 @@ export async function listTournamentMatches(game: GameSlug, tournamentId: number
     entrantBName,
     scoreA: m.scoreA,
     scoreB: m.scoreB,
+    forfeitWinnerId,
     scheduledAt: m.scheduledAt ? m.scheduledAt.toISOString() : null,
     patch: m.patch,
   }));
@@ -97,6 +101,7 @@ export type AdminMatchDetail = {
   scoreA: number | null;
   scoreB: number | null;
   winnerId: number | null;
+  forfeitWinnerId: number | null;
   scheduledAt: string | null;
   patch: string | null;
   isForfeit: boolean;
@@ -124,6 +129,7 @@ export const getAdminMatch = cache(async (game: GameSlug, matchId: number): Prom
       scoreA: matches.scoreA,
       scoreB: matches.scoreB,
       winnerId: matches.winnerId,
+      forfeitWinnerId: forfeitWinnerId(game),
       scheduledAt: matches.scheduledAt,
       patch: matches.patch,
       isForfeit: matches.isForfeit,

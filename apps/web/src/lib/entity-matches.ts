@@ -17,6 +17,7 @@ import { gameTables, leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
 import { buildTeamDisplayResolver } from "@/lib/historical-team-display";
 import { normalizeRegion } from "@/lib/tournament-regions";
 import { abbreviateTournamentName, type HomeMatch } from "@/lib/home-data";
+import { forfeitWinnerId } from "@/lib/forfeit-winner";
 import { formatSideScore } from "@/lib/match-score-format";
 import { visibleTeam, visibleTournament } from "@/lib/ghost-visibility";
 import { gameHasMaps, type GameSlug } from "@gc-stats/db/game";
@@ -185,6 +186,7 @@ async function entityMatchesSubquery(game: GameSlug, entity: MatchEntity) {
       selfDisplayName: sql<string | null>`${selfEntrant(game).displayName}`.as("self_display_name"),
       opponentEntrantId: opponentEntrantId.mapWith(Number).as("opponent_entrant_id"),
       opponentScore: sql<number | null>`case when ${selfIsA} then ${matches.scoreB} else ${matches.scoreA} end`.as("opponent_score"),
+      forfeitWinnerId: forfeitWinnerId(game).as("forfeit_winner_id"),
       opponentTeamId: sql<number | null>`${oppEntrant(game).teamId}`.mapWith(Number).as("opponent_team_id"),
       opponentDisplayName: sql<string | null>`${oppEntrant(game).displayName}`.as("opponent_display_name"),
     })
@@ -274,12 +276,12 @@ async function fetchMatches(game: GameSlug, m: EntityMatchesSq, opts: EntityMatc
       region: normalizeRegion(r.region),
       aName: a.name,
       aTag: a.tag,
-      aScore: formatSideScore(r.selfScore, r.selfEntrantId),
+      aScore: formatSideScore(r.selfScore, r.selfEntrantId, r.forfeitWinnerId),
       aLogoUrl: a.logoUrl,
       aLogoUrlLight: a.logoUrlLight,
       bName: b.name,
       bTag: b.tag,
-      bScore: formatSideScore(r.opponentScore, r.opponentEntrantId),
+      bScore: formatSideScore(r.opponentScore, r.opponentEntrantId, r.forfeitWinnerId),
       bLogoUrl: b.logoUrl,
       bLogoUrlLight: b.logoUrlLight,
       leader,

@@ -14,6 +14,8 @@ import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
+import { forfeitWinnerId } from "@/lib/forfeit-winner";
+import { forfeitLabel } from "@/lib/match-score-format";
 import { visibleTeam, visibleTournament } from "@/lib/ghost-visibility";
 import { buildTeamDisplayResolver } from "@/lib/historical-team-display";
 import { routing, type AppLocale } from "@/i18n/routing";
@@ -123,6 +125,7 @@ export async function buildMatchCalendar(game: GameSlug, scope: CalendarScope, l
       bestOf: matches.bestOf,
       scoreA: matches.scoreA,
       scoreB: matches.scoreB,
+      forfeitWinnerId: forfeitWinnerId(game),
       entrantAId: matches.entrantAId,
       entrantBId: matches.entrantBId,
       stageName: stages.name,
@@ -153,7 +156,8 @@ export async function buildMatchCalendar(game: GameSlug, scope: CalendarScope, l
     return entrant.teamId ? resolver.nameAt(entrant.teamId, at, entrant.displayName) : entrant.displayName;
   };
   // -1 is the forfeit sentinel.
-  const scoreLabel = (score: number | null) => (score === -1 ? "FF" : String(score ?? 0));
+  const scoreLabel = (score: number | null, entrantId: number | null, winnerByForfeit: number | null) =>
+    forfeitLabel(entrantId, winnerByForfeit) ?? (score === -1 ? "FF" : String(score ?? 0));
 
   const stamp = formatUtc(new Date());
   // SITE_URL, not the request's origin: behind a reverse proxy the server only sees its own bind address (0.0.0.0:3000).
@@ -177,7 +181,7 @@ export async function buildMatchCalendar(game: GameSlug, scope: CalendarScope, l
     const nameB = sideName(row.entrantBId, start);
     const summary =
       row.status === "completed" && row.scoreA !== null && row.scoreB !== null
-        ? `${nameA} ${scoreLabel(row.scoreA)} - ${scoreLabel(row.scoreB)} ${nameB}`
+        ? `${nameA} ${scoreLabel(row.scoreA, row.entrantAId, row.forfeitWinnerId)} - ${scoreLabel(row.scoreB, row.entrantBId, row.forfeitWinnerId)} ${nameB}`
         : `${nameA} vs ${nameB}`;
     const url = `${origin}/${locale}/${game}/match/${row.id}`;
     const description = [`${row.tournamentName} (${row.stageName})`, t("bestOf", { count: row.bestOf }), url].join("\n");

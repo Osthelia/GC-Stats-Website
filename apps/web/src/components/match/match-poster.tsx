@@ -14,6 +14,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { forfeitLabel } from "@/lib/match-score-format";
 import { defaultTeamLogos } from "@/lib/default-logos";
 import { useGame } from "@/lib/use-game";
 import { GOLD, tint } from "@/lib/theme-colors";
@@ -124,6 +125,9 @@ function PosterHeader({
   const scoreA = game ? game.scoreAfter.a : map ? map.teamAScore : match.scoreA;
   const scoreB = game ? game.scoreAfter.b : map ? map.teamBScore : match.scoreB;
   const fallback = match.status === "completed" || map || game ? "–" : "0";
+  // A single map keeps its own score.
+  const sideLabel = (score: number | null, entrantId: number | null) =>
+    (map ? null : forfeitLabel(entrantId, match.forfeitWinnerId)) ?? scoreLabel(score, entrantId, fallback);
   const leadA = game ? game.winnerEntrantId === match.a.entrantId : (scoreA ?? 0) > (scoreB ?? 0);
   const leadB = game ? game.winnerEntrantId === match.b.entrantId : (scoreB ?? 0) > (scoreA ?? 0);
   const playedMaps = data.maps.filter(isPlayed);
@@ -164,9 +168,9 @@ function PosterHeader({
         <TeamHead side={match.a} name={teamAName} align="left" />
 
         <div className="flex items-center font-mono text-[68px] leading-none font-black tracking-tighter tabular-nums">
-          <span style={{ color: leadA ? GOLD : "#f2f2f2" }}>{scoreLabel(scoreA, match.a.entrantId, fallback)}</span>
+          <span style={{ color: leadA ? GOLD : "#f2f2f2" }}>{sideLabel(scoreA, match.a.entrantId)}</span>
           <span className="mx-4 text-neutral-600">–</span>
-          <span style={{ color: leadB ? GOLD : "#f2f2f2" }}>{scoreLabel(scoreB, match.b.entrantId, fallback)}</span>
+          <span style={{ color: leadB ? GOLD : "#f2f2f2" }}>{sideLabel(scoreB, match.b.entrantId)}</span>
         </div>
 
         <TeamHead side={match.b} name={teamBName} align="right" />

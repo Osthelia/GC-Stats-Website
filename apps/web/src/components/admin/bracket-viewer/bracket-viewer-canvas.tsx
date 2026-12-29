@@ -73,6 +73,7 @@ export function BracketViewerCanvas({ tournamentId, containers, tbdLabel }: { to
             entrantBName: m.entrantBName,
             scoreA: m.scoreA,
             scoreB: m.scoreB,
+            forfeitWinnerId: m.forfeitWinnerId ?? null,
             winnerSide,
             tbdLabel,
             matchHref: `/admin/tournaments/${tournamentId}/matches/${m.id}`,

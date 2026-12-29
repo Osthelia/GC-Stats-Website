@@ -11,6 +11,7 @@
 import { and, eq, exists, gte, inArray, or, type SQL } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { getCurrentLogoUrls } from "@/lib/admin-logos";
+import { forfeitWinnerId } from "@/lib/forfeit-winner";
 import { valorantTables } from "@gc-stats/db";
 import type { AlertMatch, AlertMvp } from "./render";
 
@@ -95,6 +96,7 @@ export async function loadMatchContexts(onlyMatchId?: number): Promise<MatchCont
       bestOf: matches.bestOf,
       scoreA: matches.scoreA,
       scoreB: matches.scoreB,
+      forfeitWinnerId: forfeitWinnerId("valorant"),
       entrantAId: matches.entrantAId,
       entrantBId: matches.entrantBId,
       tournamentName: tournaments.name,
@@ -217,6 +219,7 @@ export async function loadMatchContexts(onlyMatchId?: number): Promise<MatchCont
         scoreB: r.scoreB,
         byeA: r.entrantAId === null,
         byeB: r.entrantBId === null,
+        forfeitWinner: r.forfeitWinnerId === null ? null : r.forfeitWinnerId === r.entrantAId ? "a" : "b",
         bestOf: r.bestOf,
         tournamentName: r.tournamentName,
         stageName: r.stageName,

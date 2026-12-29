@@ -16,6 +16,11 @@ describe("formatScore", () => {
 });
 
 describe("buildAlertFields", () => {
+  it("shows W - FF when every map was forfeited, the maps keep their own score", () => {
+    const fields = buildAlertFields("finished", { ...sampleMatch("finished"), forfeitWinner: "b" }, t);
+    expect(fields).toMatchObject({ score: "FF - W", scoreA: "FF", scoreB: "W", matchScore: "FF - W", "map1.score": "13 - 9" });
+  });
+
   it("describes a finished match", () => {
     const fields = buildAlertFields("finished", sampleMatch("finished"), t);
     expect(fields).toMatchObject({

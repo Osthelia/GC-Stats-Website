@@ -19,6 +19,7 @@ import { buildChampionStatRows, compareByLanes, sortPatchesNewestFirst, type Cha
 import { getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
 import { getChampionIconLookup } from "@/lib/data-dragon-client";
 import { normalizeRegion } from "@/lib/tournament-regions";
+import { forfeitWinnerId } from "@/lib/forfeit-winner";
 import { formatSideScore } from "@/lib/match-score-format";
 import type { HomeMatch } from "@/lib/home-data";
 import type { EntityMatchStatusFilter as MatchStatusFilter } from "@/lib/entity-matches";
@@ -353,6 +354,7 @@ export async function getTournamentMatches(
       label: matches.label,
       scoreA: matches.scoreA,
       scoreB: matches.scoreB,
+      forfeitWinnerId: forfeitWinnerId(game),
       entrantAId: matches.entrantAId,
       entrantBId: matches.entrantBId,
       containerName: stageContainers.name,
@@ -421,12 +423,12 @@ export async function getTournamentMatches(
       region: normalizeRegion(r.region),
       aName: a.name,
       aTag: a.tag,
-      aScore: formatSideScore(r.scoreA, r.entrantAId),
+      aScore: formatSideScore(r.scoreA, r.entrantAId, r.forfeitWinnerId),
       aLogoUrl: a.logoUrl,
       aLogoUrlLight: a.logoUrlLight,
       bName: b.name,
       bTag: b.tag,
-      bScore: formatSideScore(r.scoreB, r.entrantBId),
+      bScore: formatSideScore(r.scoreB, r.entrantBId, r.forfeitWinnerId),
       bLogoUrl: b.logoUrl,
       bLogoUrlLight: b.logoUrlLight,
       leader,

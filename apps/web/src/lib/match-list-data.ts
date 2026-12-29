@@ -18,6 +18,7 @@ import { gameTables } from "@gc-stats/db";
 import { normalizeRegion } from "@/lib/tournament-regions";
 import { abbreviateTournamentName, type HomeMatch } from "@/lib/home-data";
 import { buildTeamDisplayResolver } from "@/lib/historical-team-display";
+import { forfeitWinnerId } from "@/lib/forfeit-winner";
 import { formatSideScore } from "@/lib/match-score-format";
 import { TOURNAMENT_FACETS_TAG } from "@/lib/cache-tags";
 import { visibleTournament } from "@/lib/ghost-visibility";
@@ -59,6 +60,7 @@ type RawMatchRow = {
   label: string | null;
   scoreA: number | null;
   scoreB: number | null;
+  forfeitWinnerId: number | null;
   entrantAId: number | null;
   entrantBId: number | null;
   aDisplayName: string;
@@ -88,6 +90,7 @@ function listColumns(game: GameSlug) {
     label: matches.label,
     scoreA: matches.scoreA,
     scoreB: matches.scoreB,
+    forfeitWinnerId: forfeitWinnerId(game),
     entrantAId: matches.entrantAId,
     entrantBId: matches.entrantBId,
     aDisplayName: entrantA(game).displayName,
@@ -177,12 +180,12 @@ async function enrichMatchRows(game: GameSlug, rows: RawMatchRow[]): Promise<Hom
       region: normalizeRegion(m.region),
       aName: a.name,
       aTag: a.tag,
-      aScore: formatSideScore(m.scoreA, m.entrantAId),
+      aScore: formatSideScore(m.scoreA, m.entrantAId, m.forfeitWinnerId),
       aLogoUrl: a.logoUrl,
       aLogoUrlLight: a.logoUrlLight,
       bName: b.name,
       bTag: b.tag,
-      bScore: formatSideScore(m.scoreB, m.entrantBId),
+      bScore: formatSideScore(m.scoreB, m.entrantBId, m.forfeitWinnerId),
       bLogoUrl: b.logoUrl,
       bLogoUrlLight: b.logoUrlLight,
       leader,

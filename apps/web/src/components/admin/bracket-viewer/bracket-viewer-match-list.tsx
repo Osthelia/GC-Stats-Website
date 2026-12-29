@@ -177,7 +177,7 @@ export function BracketViewerMatchList({ tournamentId, matches }: { tournamentId
                 <TableCell className="font-medium">{match.entrantBName ?? t("tbdLabel")}</TableCell>
                 <TableCell className="text-sm text-muted-foreground">
                   {match.scoreA !== null && match.scoreB !== null
-                    ? `${formatSideScore(match.scoreA, match.entrantAId)} - ${formatSideScore(match.scoreB, match.entrantBId)}`
+                    ? `${formatSideScore(match.scoreA, match.entrantAId, match.forfeitWinnerId)} - ${formatSideScore(match.scoreB, match.entrantBId, match.forfeitWinnerId)}`
                     : "–"}
                 </TableCell>
                 <TableCell>

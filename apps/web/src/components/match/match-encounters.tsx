@@ -64,11 +64,11 @@ export async function MatchEncounters({
               </div>
               <div className="flex flex-none items-center gap-1.5 font-mono text-sm font-black tracking-tighter">
                 <span style={{ color: enc.result === "win" ? GOLD : "var(--gcs-text)" }}>
-                  {enc.scoreA == null ? "–" : enc.scoreA === -1 ? "FF" : enc.scoreA}
+                  {enc.onlyForfeits ? (enc.result === "win" ? "W" : "FF") : enc.scoreA == null ? "–" : enc.scoreA === -1 ? "FF" : enc.scoreA}
                 </span>
                 <span className="text-neutral-700">–</span>
                 <span style={{ color: enc.result === "loss" ? GOLD : "var(--gcs-text)" }}>
-                  {enc.scoreB == null ? "–" : enc.scoreB === -1 ? "FF" : enc.scoreB}
+                  {enc.onlyForfeits ? (enc.result === "loss" ? "W" : "FF") : enc.scoreB == null ? "–" : enc.scoreB === -1 ? "FF" : enc.scoreB}
                 </span>
               </div>
             </Link>

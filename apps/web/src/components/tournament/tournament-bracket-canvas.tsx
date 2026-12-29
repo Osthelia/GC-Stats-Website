@@ -162,6 +162,7 @@ export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: 
             entrantBLogoUrlLight: m.entrantBLogoUrlLight,
             scoreA: m.scoreA,
             scoreB: m.scoreB,
+            forfeitWinnerId: m.forfeitWinnerId ?? null,
             winnerSide,
             tbdLabel,
             matchHref: `/match/${m.id}`,

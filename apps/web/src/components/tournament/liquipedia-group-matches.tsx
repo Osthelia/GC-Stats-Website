@@ -43,7 +43,9 @@ export function LiquipediaGroupMatches({ matches }: { matches: PublicBracketMatc
                 {match.entrantAName ?? t("tbd")}
               </span>
               <span className="font-mono text-xs text-neutral-400 tabular-nums">
-                {hasScore ? `${formatSideScore(match.scoreA, match.entrantAId)} - ${formatSideScore(match.scoreB, match.entrantBId)}` : t("vs")}
+                {hasScore
+                  ? `${formatSideScore(match.scoreA, match.entrantAId, match.forfeitWinnerId)} - ${formatSideScore(match.scoreB, match.entrantBId, match.forfeitWinnerId)}`
+                  : t("vs")}
               </span>
               <span className={cn("truncate", winnerSide === "b" ? "font-bold text-[#e4ae22]" : "font-medium text-neutral-200")}>
                 {match.entrantBName ?? t("tbd")}

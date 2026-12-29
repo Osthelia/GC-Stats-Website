@@ -47,6 +47,8 @@ export type AlertMatch = {
   // Side with no entrant: its -1 score is a bye rather than a forfeit.
   byeA?: boolean;
   byeB?: boolean;
+  // Winning side when every map was forfeited, the match score then reads W - FF.
+  forfeitWinner?: "a" | "b" | null;
   bestOf: number;
   tournamentName: string;
   // Stage of the tournament the match belongs to.
@@ -74,6 +76,12 @@ function sideScore(score: number | null, bye = false): string {
 
 export function formatScore(a: number | null, b: number | null, byeA = false, byeB = false): string {
   return `${sideScore(a, byeA)} - ${sideScore(b, byeB)}`;
+}
+
+/** One side of the match score. */
+function matchSideScore(match: AlertMatch, side: "a" | "b"): string {
+  if (match.forfeitWinner) return match.forfeitWinner === side ? "W" : "FF";
+  return side === "a" ? sideScore(match.scoreA, match.byeA) : sideScore(match.scoreB, match.byeB);
 }
 
 /** The map the alert is about: the finished one of a map alert, the one being played for a live match. */
@@ -129,6 +137,7 @@ export function buildAlertFields(kind: AlertKind, match: AlertMatch, t: Translat
   const mvpA = teamMvpOf(kind, match, "a", map);
   const mvpB = teamMvpOf(kind, match, "b", map);
   const current = currentMapOf(kind, match, map);
+  const matchScore = `${matchSideScore(match, "a")} - ${matchSideScore(match, "b")}`;
   const mvpFields = (prefix: string, player: AlertMvp | null) => ({
     [`${prefix}.name`]: player?.handle ?? "",
     [`${prefix}.acs`]: player ? String(player.acs) : "",
@@ -180,15 +189,15 @@ export function buildAlertFields(kind: AlertKind, match: AlertMatch, t: Translat
     teamB: match.nameB,
     teamAShort: match.shortA,
     teamBShort: match.shortB,
-    scoreA: map ? sideScore(map.scoreA) : sideScore(match.scoreA, match.byeA),
-    scoreB: map ? sideScore(map.scoreB) : sideScore(match.scoreB, match.byeB),
-    score: map ? formatScore(map.scoreA, map.scoreB) : formatScore(match.scoreA, match.scoreB, match.byeA, match.byeB),
+    scoreA: map ? sideScore(map.scoreA) : matchSideScore(match, "a"),
+    scoreB: map ? sideScore(map.scoreB) : matchSideScore(match, "b"),
+    score: map ? formatScore(map.scoreA, map.scoreB) : matchScore,
     status: kind === "map" && map ? t("mapFinished", { number: map.order }) : isLive ? t("live") : t("finished"),
     bestOf: t("bestOf", { count: match.bestOf }),
     bestOfShort: `BO${match.bestOf}`,
     map: map?.mapName ?? "",
     maps: finishedMaps.map(mapLabel).join("\n"),
-    matchScore: formatScore(match.scoreA, match.scoreB, match.byeA, match.byeB),
+    matchScore,
     mapsInline: finishedMaps.map(mapLabel).join("  ·  "),
     vetos: sortedVetos.map(vetoLabel).join("  ·  "),
     mvp: mvp ? t("mvp", { name: mvp.handle, acs: mvp.acs }) : "",

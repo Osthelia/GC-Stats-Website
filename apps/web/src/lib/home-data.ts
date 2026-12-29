@@ -20,6 +20,7 @@ import { normalizeRegion, type RegionKey } from "@/lib/tournament-regions";
 import { getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
 import { buildTeamDisplayResolver } from "@/lib/historical-team-display";
 import { slugify } from "@/lib/entity-id";
+import { forfeitWinnerId } from "@/lib/forfeit-winner";
 import { formatSideScore } from "@/lib/match-score-format";
 import { isNewsPublishedCondition } from "@/lib/news-publish-condition";
 import { getTranslations } from "next-intl/server";
@@ -138,6 +139,7 @@ async function fetchHomeMatchRows(game: GameSlug, mode: "first" | "past" | "futu
         label: matches.label,
         scoreA: matches.scoreA,
         scoreB: matches.scoreB,
+        forfeitWinnerId: forfeitWinnerId(game),
         region: tournaments.region,
         tournamentName: tournaments.name,
         entrantAId: matches.entrantAId,
@@ -210,12 +212,12 @@ async function fetchHomeMatchRows(game: GameSlug, mode: "first" | "past" | "futu
       region: normalizeRegion(m.region),
       aName: a.name,
       aTag: a.tag,
-      aScore: formatSideScore(m.scoreA, m.entrantAId),
+      aScore: formatSideScore(m.scoreA, m.entrantAId, m.forfeitWinnerId),
       aLogoUrl: a.logoUrl,
       aLogoUrlLight: a.logoUrlLight,
       bName: b.name,
       bTag: b.tag,
-      bScore: formatSideScore(m.scoreB, m.entrantBId),
+      bScore: formatSideScore(m.scoreB, m.entrantBId, m.forfeitWinnerId),
       bLogoUrl: b.logoUrl,
       bLogoUrlLight: b.logoUrlLight,
       leader,
