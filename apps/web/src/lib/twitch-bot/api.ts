@@ -2,7 +2,8 @@
  * GC-Stats - api
  *
  * Twitch calls of the chat bot: its identity, chat messages, the EventSub
- * subscription of a channel and the authorization of a streamer.
+ * subscription of a channel and the authorization of a streamer. The bot has its
+ * own Twitch application, separate from the one used to sign in to the site.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia Limited Commercial License v2.0
@@ -20,23 +21,28 @@ const CHAT_EVENT = "channel.chat.message";
 export const CHANNEL_SCOPE = "channel:bot";
 export const BOT_ACCOUNT_SCOPES = "user:bot user:read:chat user:write:chat";
 
+const clientId = () => process.env.GCS_TWITCH_BOT_CLIENT_ID;
+const clientSecret = () => process.env.GCS_TWITCH_BOT_CLIENT_SECRET;
+
 const siteUrl = () => (process.env.SITE_URL ?? "http://localhost:3100").replace(/\/$/, "");
 export const oauthRedirectUri = () => `${siteUrl()}/api/twitch-bot/callback`;
 // Twitch only calls public HTTPS URLs, local dev points this at a tunnel.
 const eventSubCallback = () => process.env.GCS_TWITCH_EVENTSUB_CALLBACK_URL || `${siteUrl()}/api/twitch-bot/eventsub`;
 
 export function isTwitchBotConfigured(): boolean {
-  return !!(process.env.TWITCH_CLIENT_ID && process.env.TWITCH_CLIENT_SECRET && process.env.GCS_TWITCH_BOT_LOGIN && process.env.GCS_TWITCH_EVENTSUB_SECRET);
+  return !!(clientId() && clientSecret() && process.env.GCS_TWITCH_BOT_LOGIN && process.env.GCS_TWITCH_EVENTSUB_SECRET);
 }
 
 async function helix(path: string, init: RequestInit = {}): Promise<Response | null> {
+  // Checked here: without them getAppAccessToken would fall back to the site application.
+  if (!clientId() || !clientSecret()) return null;
   try {
     // Inside the try: the token request fails too when Twitch is unreachable.
-    const token = await getAppAccessToken();
+    const token = await getAppAccessToken(clientId(), clientSecret());
     if (!token) return null;
     return await fetch(`${HELIX}${path}`, {
       ...init,
-      headers: { "Client-Id": process.env.TWITCH_CLIENT_ID!, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      headers: { "Client-Id": clientId()!, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
   } catch (error) {
@@ -127,15 +133,15 @@ export async function unsubscribe(subscriptionId: string): Promise<boolean> {
 }
 
 export function authorizeUrl(scope: string, state: string): string {
-  const params = new URLSearchParams({ client_id: process.env.TWITCH_CLIENT_ID!, redirect_uri: oauthRedirectUri(), response_type: "code", scope, state });
+  const params = new URLSearchParams({ client_id: clientId()!, redirect_uri: oauthRedirectUri(), response_type: "code", scope, state });
   return `${OAUTH}/authorize?${params}`;
 }
 
 /** Who authorized and what, from the code of the authorization redirect. The token itself is not kept. */
 export async function identifyAuthorization(code: string): Promise<{ userId: string; login: string; scopes: string[] } | null> {
   const body = new URLSearchParams({
-    client_id: process.env.TWITCH_CLIENT_ID!,
-    client_secret: process.env.TWITCH_CLIENT_SECRET!,
+    client_id: clientId()!,
+    client_secret: clientSecret()!,
     code,
     grant_type: "authorization_code",
     redirect_uri: oauthRedirectUri(),

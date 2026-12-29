@@ -16,16 +16,13 @@
 const MAX_LOGINS_PER_REQUEST = 100;
 const TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000; // Twitch app tokens last ~60 days, refreshed well before that.
 
-let cachedToken: { value: string; expiresAt: number } | null = null;
+// One token per Twitch application: the site and the chat bot each have their own.
+const cachedTokens = new Map<string, { value: string; expiresAt: number }>();
 
-export async function getAppAccessToken(): Promise<string | null> {
-  if (cachedToken && cachedToken.expiresAt > Date.now()) {
-    return cachedToken.value;
-  }
-
-  const clientId = process.env.TWITCH_CLIENT_ID;
-  const clientSecret = process.env.TWITCH_CLIENT_SECRET;
+export async function getAppAccessToken(clientId = process.env.TWITCH_CLIENT_ID, clientSecret = process.env.TWITCH_CLIENT_SECRET): Promise<string | null> {
   if (!clientId || !clientSecret) return null;
+  const cached = cachedTokens.get(clientId);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
 
   const params = new URLSearchParams({
     client_id: clientId,
@@ -42,8 +39,8 @@ export async function getAppAccessToken(): Promise<string | null> {
   const data = (await response.json()) as { access_token?: string };
   if (!data.access_token) return null;
 
-  cachedToken = { value: data.access_token, expiresAt: Date.now() + TOKEN_TTL_MS };
-  return cachedToken.value;
+  cachedTokens.set(clientId, { value: data.access_token, expiresAt: Date.now() + TOKEN_TTL_MS });
+  return data.access_token;
 }
 
 export type LiveStream = { title: string; url: string };
