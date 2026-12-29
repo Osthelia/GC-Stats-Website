@@ -316,6 +316,8 @@ export function LeagueGameDialog({
       cancelLabel={t("cancel")}
       onSubmit={handleSave}
       pending={isPending}
+      // As wide as the longest Leaguepedia game name, up to 56rem. Help texts wrap instead of widening the dialog.
+      className="grid-cols-[minmax(0,1fr)] sm:w-max sm:max-w-[min(56rem,calc(100%-2rem))] sm:min-w-lg [&_p]:w-0 [&_p]:min-w-full"
     >
       <div className="grid grid-cols-2 gap-4">
         <AdminField label={t("fieldOrder")} htmlFor="game-order" required error={fieldErr("order")}>
@@ -336,14 +338,22 @@ export function LeagueGameDialog({
 
       {leaguepediaGames.length > 0 && (
         <AdminField label={t("gameImport.label")} htmlFor="game-leaguepedia">
-          <AdminSelectField
-            id="game-leaguepedia"
-            className="w-full"
-            value={form.leaguepediaGameId}
-            options={leaguepediaOptions}
-            onValueChange={selectLeaguepediaGame}
-            labels={{ placeholder: t("gameImport.none"), search: t("gameImport.searchPlaceholder"), empty: t("gameImport.noResults") }}
-          />
+          <div>
+            <AdminSelectField
+              id="game-leaguepedia"
+              className="w-full"
+              value={form.leaguepediaGameId}
+              options={leaguepediaOptions}
+              onValueChange={selectLeaguepediaGame}
+              labels={{ placeholder: t("gameImport.none"), search: t("gameImport.searchPlaceholder"), empty: t("gameImport.noResults") }}
+            />
+            {/* Takes no height: it gives the dialog the width of the longest name, so the list, as wide as the select, shows it in full. */}
+            <div aria-hidden className="invisible h-0 overflow-hidden px-7 text-sm whitespace-nowrap">
+              {leaguepediaOptions.map((option) => (
+                <div key={option.value}>{option.label}</div>
+              ))}
+            </div>
+          </div>
         </AdminField>
       )}
 
