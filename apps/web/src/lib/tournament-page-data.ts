@@ -41,6 +41,7 @@ function roleRank(role: string): number {
 
 export type TournamentParticipant = {
   entrantId: number;
+  /** Null without a public page: a placeholder or a ghost team. */
   teamId: number | null;
   displayName: string;
   shortName: string | null;
@@ -115,6 +116,7 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
       displayName: entrants.displayName,
       seed: entrants.seed,
       shortName: teams.shortName,
+      isGhost: teams.isGhost,
       qualificationSourceManual: entrants.qualificationSourceManual,
       qualificationSourceType: entrants.qualificationSourceType,
       qualificationSourceTournamentId: entrants.qualificationSourceTournamentId,
@@ -182,7 +184,7 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
 
   return entrantRows.map((e) => ({
     entrantId: e.id,
-    teamId: e.teamId,
+    teamId: e.isGhost ? null : e.teamId,
     displayName: e.displayName,
     shortName: e.shortName,
     logoUrl: e.teamId ? (logosByTeamId.get(e.teamId)?.dark ?? null) : null,
@@ -529,6 +531,7 @@ export function tournamentStatsScope(game: GameSlug, tournamentId: number, filte
 
 export type TournamentStatsPlayerMeta = {
   agents: string[];
+  /** Null without a public page: a placeholder or a ghost team. */
   teamId: number | null;
   teamName: string | null;
   logoUrl: string | null;
@@ -545,7 +548,7 @@ export type TournamentStatsPlayerMeta = {
  * per explicit user decision.
  */
 export async function getTournamentStatsPlayerMeta(game: GameSlug, scope: SQLWrapper): Promise<Map<number, TournamentStatsPlayerMeta>> {
-  const { entrants } = gameTables(game);
+  const { entrants, teams } = gameTables(game);
   const { mapPlayerStats } = valorantTablesOf(game);
   const [agentRows, entrantRows] = await Promise.all([
     db
@@ -559,11 +562,13 @@ export async function getTournamentStatsPlayerMeta(game: GameSlug, scope: SQLWra
         id: entrants.id,
         teamId: entrants.teamId,
         displayName: entrants.displayName,
+        isGhost: teams.isGhost,
       })
       .from(mapPlayerStats)
       .innerJoin(entrants, eq(entrants.id, mapPlayerStats.entrantId))
+      .leftJoin(teams, eq(teams.id, entrants.teamId))
       .where(inArray(mapPlayerStats.id, scope))
-      .groupBy(mapPlayerStats.personId, entrants.id)
+      .groupBy(mapPlayerStats.personId, entrants.id, teams.id)
       .orderBy(mapPlayerStats.personId, desc(sql`count(*)`), entrants.id),
   ]);
 
@@ -583,7 +588,7 @@ export async function getTournamentStatsPlayerMeta(game: GameSlug, scope: SQLWra
     const personId = entrant.personId;
     result.set(personId, {
       agents: (agentsByPerson.get(personId) ?? []).sort(),
-      teamId: entrant.teamId,
+      teamId: entrant.isGhost ? null : entrant.teamId,
       teamName: entrant.displayName,
       logoUrl: entrant.teamId != null ? (logosByTeamId.get(entrant.teamId)?.dark ?? null) : null,
       logoUrlLight: entrant.teamId != null ? (logosByTeamId.get(entrant.teamId)?.light ?? null) : null,
@@ -594,6 +599,7 @@ export async function getTournamentStatsPlayerMeta(game: GameSlug, scope: SQLWra
 
 export type LeagueStatsPlayerMeta = {
   champions: { name: string; iconUrl: string | null }[];
+  /** Null without a public page: a placeholder or a ghost team. */
   teamId: number | null;
   teamName: string | null;
   logoUrl: string | null;
@@ -660,7 +666,7 @@ export async function getTournamentPatches(game: GameSlug, tournamentId: number)
  * (`scope`). A player who appeared under two entrants is attributed to the one they have the most game rows for.
  */
 export async function getLeagueStatsPlayerMeta(game: GameSlug, scope: SQLWrapper): Promise<Map<number, LeagueStatsPlayerMeta>> {
-  const { entrants } = gameTables(game);
+  const { entrants, teams } = gameTables(game);
   const { gamePlayerStats } = leagueTablesOf(game);
   const played = count();
   const [championRows, entrantRows, iconUrlOf] = await Promise.all([
@@ -677,11 +683,13 @@ export async function getLeagueStatsPlayerMeta(game: GameSlug, scope: SQLWrapper
         id: entrants.id,
         teamId: entrants.teamId,
         displayName: entrants.displayName,
+        isGhost: teams.isGhost,
       })
       .from(gamePlayerStats)
       .innerJoin(entrants, eq(entrants.id, gamePlayerStats.entrantId))
+      .leftJoin(teams, eq(teams.id, entrants.teamId))
       .where(inArray(gamePlayerStats.id, scope))
-      .groupBy(gamePlayerStats.personId, entrants.id)
+      .groupBy(gamePlayerStats.personId, entrants.id, teams.id)
       .orderBy(gamePlayerStats.personId, desc(count()), entrants.id),
     getChampionIconLookup(),
   ]);
@@ -703,7 +711,7 @@ export async function getLeagueStatsPlayerMeta(game: GameSlug, scope: SQLWrapper
     if (entrant.personId == null) continue;
     result.set(entrant.personId, {
       champions: championsByPerson.get(entrant.personId) ?? [],
-      teamId: entrant.teamId,
+      teamId: entrant.isGhost ? null : entrant.teamId,
       teamName: entrant.displayName,
       logoUrl: entrant.teamId != null ? (logosByTeamId.get(entrant.teamId)?.dark ?? null) : null,
       logoUrlLight: entrant.teamId != null ? (logosByTeamId.get(entrant.teamId)?.light ?? null) : null,

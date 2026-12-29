@@ -11,30 +11,34 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { GlobeIcon } from "lucide-react";
+import { GhostIcon, GlobeIcon } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
-import { promoteGhostPlayer, promoteGhostTeam } from "@/actions/admin-ghost-matches";
+import { markTeamAsGhost, promoteGhostPlayer, promoteGhostTeam } from "@/actions/admin-ghost-matches";
 import { useGame } from "@/lib/use-game";
 
-/** Turns a ghost team or player into a regular public profile. */
-export function GhostPromoteButton({ kind, id, name }: { kind: "team" | "player"; id: number; name: string }) {
+type GhostPromoteButtonProps = { id: number; name: string } & ({ kind: "team"; isGhost: boolean } | { kind: "player"; isGhost: true });
+
+/** Turns a ghost team or player into a regular public profile, or marks a public team as not GC (ghost). */
+export function GhostPromoteButton({ kind, id, name, isGhost }: GhostPromoteButtonProps) {
   const game = useGame();
   const t = useTranslations("admin.ghost");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const label = isGhost ? t("promote") : t("mark");
 
-  function handlePromote() {
+  function handleConfirm() {
     startTransition(async () => {
-      const result = kind === "team" ? await promoteGhostTeam(game, id) : await promoteGhostPlayer(game, id);
+      const action = kind === "player" ? promoteGhostPlayer : isGhost ? promoteGhostTeam : markTeamAsGhost;
+      const result = await action(game, id);
       setConfirmOpen(false);
       if (!result.ok) {
-        toast.error(t(`promoteError.${result.error}`));
+        toast.error(isGhost ? t(`promoteError.${result.error}`) : t("markError"));
         return;
       }
-      toast.success(t("promoteSuccess"));
+      toast.success(isGhost ? t("promoteSuccess") : t("markSuccess"));
       router.refresh();
     });
   }
@@ -42,17 +46,17 @@ export function GhostPromoteButton({ kind, id, name }: { kind: "team" | "player"
   return (
     <>
       <Button variant="outline" disabled={isPending} onClick={() => setConfirmOpen(true)}>
-        <GlobeIcon />
-        {t("promote")}
+        {isGhost ? <GlobeIcon /> : <GhostIcon />}
+        {label}
       </Button>
       <AdminConfirmDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title={t("promoteTitle")}
-        description={t("promoteConfirm", { name })}
-        confirmLabel={t("promote")}
+        title={isGhost ? t("promoteTitle") : t("markTitle")}
+        description={isGhost ? t("promoteConfirm", { name }) : t("markConfirm", { name })}
+        confirmLabel={label}
         cancelLabel={t("cancel")}
-        onConfirm={handlePromote}
+        onConfirm={handleConfirm}
         pending={isPending}
       />
     </>

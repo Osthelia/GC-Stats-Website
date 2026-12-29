@@ -6037,6 +6037,11 @@
     "ghost": {
       "badge": "Ghost",
       "badgeHint": "Chỉ hiển thị trên các trận đấu của nó",
+      "mark": "Đánh dấu không phải GC",
+      "markTitle": "Đánh dấu đội này không phải GC?",
+      "markConfirm": "{name} sẽ mất trang công khai và biến mất khỏi tìm kiếm, danh sách và bảng xếp hạng điểm. Tên đội vẫn hiển thị ở nơi admin đã thêm, không có liên kết.",
+      "markSuccess": "Đã đánh dấu đội không phải GC.",
+      "markError": "Đội này đã được đánh dấu hoặc không còn tồn tại.",
       "promote": "Công khai",
       "promoteTitle": "Công khai hồ sơ này?",
       "promoteConfirm": "{name} sẽ trở thành một hồ sơ công khai thông thường, có trang riêng và có mặt trong tìm kiếm và danh sách.",

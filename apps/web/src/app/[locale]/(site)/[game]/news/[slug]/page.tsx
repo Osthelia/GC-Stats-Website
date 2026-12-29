@@ -80,15 +80,21 @@ export default async function NewsArticlePage({
         <aside className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 [&>:first-child]:lg:mt-0 [&>:first-child]:lg:border-t-0 [&>:first-child]:lg:pt-0">
           {(article.teams.length > 0 || article.people.length > 0 || article.tournaments.length > 0) && (
             <div className="mt-8 flex flex-wrap gap-1.5 border-t border-neutral-800 pt-6">
-              {[...article.teams, ...article.people, ...article.tournaments].map((rel) => (
-                <Link
-                  key={`${rel.href}-${rel.id}`}
-                  href={rel.href}
-                  className="rounded-full border border-neutral-800 px-3 py-1 text-xs font-medium text-neutral-400 transition-colors hover:border-neutral-700 hover:text-neutral-200"
-                >
-                  {rel.label}
-                </Link>
-              ))}
+              {[...article.teams, ...article.people, ...article.tournaments].map((rel) =>
+                rel.href ? (
+                  <Link
+                    key={`${rel.href}-${rel.id}`}
+                    href={rel.href}
+                    className="rounded-full border border-neutral-800 px-3 py-1 text-xs font-medium text-neutral-400 transition-colors hover:border-neutral-700 hover:text-neutral-200"
+                  >
+                    {rel.label}
+                  </Link>
+                ) : (
+                  <span key={`ghost-${rel.id}`} className="rounded-full border border-neutral-800 px-3 py-1 text-xs font-medium text-neutral-400">
+                    {rel.label}
+                  </span>
+                ),
+              )}
             </div>
           )}
 

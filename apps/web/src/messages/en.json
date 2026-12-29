@@ -6037,6 +6037,11 @@
     "ghost": {
       "badge": "Ghost",
       "badgeHint": "Only visible on its matches",
+      "mark": "Mark as not GC",
+      "markTitle": "Mark this team as not GC?",
+      "markConfirm": "{name} will lose its public page and disappear from search, listings and point rankings. Its name stays visible where an admin placed it, without a link.",
+      "markSuccess": "Team marked as not GC.",
+      "markError": "This team is already marked or no longer exists.",
       "promote": "Make public",
       "promoteTitle": "Make this profile public?",
       "promoteConfirm": "{name} will become a regular public profile, with its own page and a place in search and listings.",

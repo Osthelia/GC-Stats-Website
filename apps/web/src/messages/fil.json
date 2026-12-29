@@ -6041,6 +6041,11 @@
     "ghost": {
       "badge": "Ghost",
       "badgeHint": "Makikita lamang sa mga laban nito",
+      "mark": "Markahan bilang hindi GC",
+      "markTitle": "Markahan ang team na ito bilang hindi GC?",
+      "markConfirm": "Mawawalan ng pampublikong pahina ang {name} at mawawala ito sa paghahanap, mga listahan at ranking ng puntos. Makikita pa rin ang pangalan nito kung saan ito inilagay ng admin, nang walang link.",
+      "markSuccess": "Namarkahan ang team bilang hindi GC.",
+      "markError": "Namarkahan na ang team na ito o wala na ito.",
       "promote": "Gawing pampubliko",
       "promoteTitle": "Gawing pampubliko ang profile na ito?",
       "promoteConfirm": "Magiging karaniwang pampublikong profile ang {name}, na may sariling pahina at puwesto sa paghahanap at mga listahan.",

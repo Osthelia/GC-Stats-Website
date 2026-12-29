@@ -24,6 +24,7 @@ import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { TeamPicker } from "@/components/admin/team-picker";
+import { searchTeams } from "@/actions/admin-players";
 import { createGhostMatch, listGhostTeams, listGhostTournaments, type GhostMatchFieldErrors } from "@/actions/admin-ghost-matches";
 import { GHOST_MATCH_BEST_OF_VALUES } from "@/lib/ghost-match";
 import { useGame } from "@/lib/use-game";
@@ -164,6 +165,7 @@ export function GhostMatchDialog() {
               invalid={!!fieldErrors.gcTeamId}
               value={gcTeam}
               onChange={setGcTeam}
+              search={(query) => searchTeams(game, query, "exclude")}
               placeholder={t("teamPickPlaceholder")}
               searchPlaceholder={t("searchPlaceholder")}
               noResultsLabel={t("noResults")}

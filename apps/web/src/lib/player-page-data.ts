@@ -178,6 +178,8 @@ export type PlayerTeamHistoryEntry = {
   teamShortName: string | null;
   teamCountryCode: string | null;
   teamSecondaryCountryCode: string | null;
+  /** A ghost team has no public page, its name is not a link. */
+  teamIsGhost: boolean;
   role: string;
   since: string | null;
   until: string | null;
@@ -204,6 +206,7 @@ export const getPlayerTeamHistory = cache(
         teamShortName: teams.shortName,
         teamCountryCode: teams.countryCode,
         teamSecondaryCountryCode: teams.secondaryCountryCode,
+        teamIsGhost: teams.isGhost,
         role: rosterMemberships.role,
         period: rosterMemberships.period,
         hasLeft: rosterMemberships.hasLeft,
@@ -232,6 +235,7 @@ export const getPlayerTeamHistory = cache(
         teamShortName: r.teamShortName,
         teamCountryCode: r.teamCountryCode,
         teamSecondaryCountryCode: r.teamSecondaryCountryCode,
+        teamIsGhost: r.teamIsGhost,
         role: displayRosterRole(game, r.role),
         since: rangeLower(r.period),
         until: rangeUpper(r.period),

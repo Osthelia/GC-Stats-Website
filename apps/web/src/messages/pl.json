@@ -6040,6 +6040,11 @@
     "ghost": {
       "badge": "Widmo",
       "badgeHint": "Widoczny tylko w swoich meczach",
+      "mark": "Oznacz jako nie GC",
+      "markTitle": "Oznaczyć tę drużynę jako nie GC?",
+      "markConfirm": "{name} straci stronę publiczną i zniknie z wyszukiwarki, list i rankingów punktowych. Nazwa pozostanie widoczna tam, gdzie dodał ją admin, bez linku.",
+      "markSuccess": "Drużyna oznaczona jako nie GC.",
+      "markError": "Ta drużyna jest już oznaczona lub już nie istnieje.",
       "promote": "Upublicznij",
       "promoteTitle": "Upublicznić ten profil?",
       "promoteConfirm": "{name} stanie się zwykłym profilem publicznym, z własną stroną i obecnością w wyszukiwarce oraz na listach.",

@@ -6037,6 +6037,11 @@
     "ghost": {
       "badge": "Hayalet",
       "badgeHint": "Yalnızca maçlarında görünür",
+      "mark": "GC değil olarak işaretle",
+      "markTitle": "Bu takım GC değil olarak işaretlensin mi?",
+      "markConfirm": "{name} herkese açık sayfasını kaybedecek ve aramadan, listelerden ve puan sıralamalarından kalkacak. Adı, bir adminin eklediği yerlerde bağlantısız olarak görünmeye devam eder.",
+      "markSuccess": "Takım GC değil olarak işaretlendi.",
+      "markError": "Bu takım zaten işaretli veya artık mevcut değil.",
       "promote": "Herkese aç",
       "promoteTitle": "Bu profil herkese açılsın mı?",
       "promoteConfirm": "{name} kendi sayfası olan, aramada ve listelerde yer alan normal bir herkese açık profil olacak.",

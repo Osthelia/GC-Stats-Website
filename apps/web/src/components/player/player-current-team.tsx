@@ -47,32 +47,41 @@ export async function PlayerCurrentTeam({
         <div className="flex flex-col gap-2">
           {teams.map((team) => {
             const accent = roleAccent(team.role);
+            const card = (
+              <>
+                <TeamBadge tag={team.teamShortName ?? team.teamName} logoUrl={team.teamLogoUrl} logoUrlLight={team.teamLogoUrlLight} size={40} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-bold tracking-tight text-[var(--gcs-text)]">{team.teamName}</p>
+                  <div className="mt-1 flex min-w-0 items-center gap-2">
+                    <span
+                      className="flex-none rounded-sm px-1.5 py-0.5 font-mono text-[8px] font-black tracking-widest uppercase"
+                      style={{
+                        background: accent.badgeBg,
+                        color: accent.badgeText,
+                      }}
+                    >
+                      {tRoles.has(team.role) ? tRoles(team.role, { pronouns: pronouns ?? 2 }) : team.role}
+                    </span>
+                    <LaneIcons lanes={team.lanes} size={14} />
+                    <span className="truncate font-mono text-[9px] font-bold tracking-widest text-neutral-500 uppercase">
+                      {displayMonthYear(team.since, t("unknownDate"))}
+                    </span>
+                  </div>
+                </div>
+              </>
+            );
             return (
               <div
                 key={`${team.teamId}-${team.role}`}
-                className="rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] transition-colors hover:border-neutral-700"
+                className={`rounded-lg border border-neutral-800 bg-[var(--gcs-surface-2)] transition-colors ${team.teamIsGhost ? "" : "hover:border-neutral-700"}`}
               >
-                <Link href={`/team/${team.teamId}/${slugify(team.teamName)}`} className="flex items-center gap-3 p-3 active:opacity-70">
-                  <TeamBadge tag={team.teamShortName ?? team.teamName} logoUrl={team.teamLogoUrl} logoUrlLight={team.teamLogoUrlLight} size={40} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold tracking-tight text-[var(--gcs-text)]">{team.teamName}</p>
-                    <div className="mt-1 flex min-w-0 items-center gap-2">
-                      <span
-                        className="flex-none rounded-sm px-1.5 py-0.5 font-mono text-[8px] font-black tracking-widest uppercase"
-                        style={{
-                          background: accent.badgeBg,
-                          color: accent.badgeText,
-                        }}
-                      >
-                        {tRoles.has(team.role) ? tRoles(team.role, { pronouns: pronouns ?? 2 }) : team.role}
-                      </span>
-                      <LaneIcons lanes={team.lanes} size={14} />
-                      <span className="truncate font-mono text-[9px] font-bold tracking-widest text-neutral-500 uppercase">
-                        {displayMonthYear(team.since, t("unknownDate"))}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
+                {team.teamIsGhost ? (
+                  <div className="flex items-center gap-3 p-3">{card}</div>
+                ) : (
+                  <Link href={`/team/${team.teamId}/${slugify(team.teamName)}`} className="flex items-center gap-3 p-3 active:opacity-70">
+                    {card}
+                  </Link>
+                )}
                 {showAnnouncements && <RosterAnnouncementLinks joinSource={team.joinSource} leftSource={null} className="pr-3 pb-3 pl-16" />}
               </div>
             );

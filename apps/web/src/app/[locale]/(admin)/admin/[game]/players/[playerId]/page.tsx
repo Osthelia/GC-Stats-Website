@@ -109,7 +109,7 @@ export default async function AdminPlayerPage({ params }: { params: Promise<{ lo
                   {t("viewPublic")}
                 </Link>
               </Button>
-              {player.isGhost && canEdit && <GhostPromoteButton kind="player" id={player.id} name={player.handle} />}
+              {player.isGhost && canEdit && <GhostPromoteButton kind="player" id={player.id} name={player.handle} isGhost />}
               {hasAccess(access, PERMISSIONS.playersMerge) && (
                 <Button variant="outline" size="sm" asChild>
                   <Link href={`/admin/players/${player.id}/merge`}>

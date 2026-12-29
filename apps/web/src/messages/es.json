@@ -6041,6 +6041,11 @@
     "ghost": {
       "badge": "Fantasma",
       "badgeHint": "Solo visible en sus partidos",
+      "mark": "Marcar como no GC",
+      "markTitle": "¿Marcar este equipo como no GC?",
+      "markConfirm": "{name} perderá su página pública y desaparecerá de la búsqueda, los listados y las clasificaciones de puntos. Su nombre seguirá visible donde un admin lo haya colocado, sin enlace.",
+      "markSuccess": "Equipo marcado como no GC.",
+      "markError": "Este equipo ya está marcado o ya no existe.",
       "promote": "Hacer público",
       "promoteTitle": "¿Hacer público este perfil?",
       "promoteConfirm": "{name} pasará a ser un perfil público normal, con su propia página y presencia en la búsqueda y los listados.",

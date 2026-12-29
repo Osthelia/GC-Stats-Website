@@ -18,6 +18,7 @@ import { isNewsPublishedCondition } from "@/lib/news-publish-condition";
 import { getEntityLogos, getCurrentLogoUrlsThemed, themedLogoUrls } from "@/lib/admin-logos";
 import type { GameSlug } from "@gc-stats/db/game";
 import { publicGames } from "@/lib/public-games";
+import { visibleTeam } from "@/lib/ghost-visibility";
 import { FAN_TEAM_COLUMNS } from "@/lib/fan-team-columns";
 
 export type UserProfileInfo = {
@@ -79,7 +80,11 @@ export async function getUserFanTeam(userId: string, game: GameSlug): Promise<Us
   const row = result.rows[0];
   if (!row?.team_id) return null;
 
-  const [team] = await db.select({ id: teams.id, name: teams.name, shortName: teams.shortName }).from(teams).where(eq(teams.id, row.team_id)).limit(1);
+  const [team] = await db
+    .select({ id: teams.id, name: teams.name, shortName: teams.shortName })
+    .from(teams)
+    .where(and(eq(teams.id, row.team_id), visibleTeam(game)))
+    .limit(1);
   if (!team) return null;
 
   const logos = await getEntityLogos("team", team.id, game);
@@ -123,7 +128,10 @@ export async function getUserFanTeamsBatch(userIds: string[], game: GameSlug): P
   if (rowsWithTeam.length === 0) return map;
 
   const teamIds: number[] = [...new Set(rowsWithTeam.map((r) => r.team_id))];
-  const teamRows = await db.select({ id: teams.id, name: teams.name, shortName: teams.shortName }).from(teams).where(inArray(teams.id, teamIds));
+  const teamRows = await db
+    .select({ id: teams.id, name: teams.name, shortName: teams.shortName })
+    .from(teams)
+    .where(and(inArray(teams.id, teamIds), visibleTeam(game)));
   const teamsById = new Map(teamRows.map((t) => [t.id, t]));
   const logosByTeam = await getCurrentLogoUrlsThemed("team", teamIds, game);
 

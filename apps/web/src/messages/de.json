@@ -6040,6 +6040,11 @@
     "ghost": {
       "badge": "Geist",
       "badgeHint": "Nur in seinen Matches sichtbar",
+      "mark": "Als nicht GC markieren",
+      "markTitle": "Dieses Team als nicht GC markieren?",
+      "markConfirm": "{name} verliert die öffentliche Seite und verschwindet aus Suche, Listen und Punkteranglisten. Der Name bleibt dort sichtbar, wo ein Admin das Team eingetragen hat, ohne Link.",
+      "markSuccess": "Team als nicht GC markiert.",
+      "markError": "Dieses Team ist bereits markiert oder existiert nicht mehr.",
       "promote": "Öffentlich machen",
       "promoteTitle": "Dieses Profil öffentlich machen?",
       "promoteConfirm": "{name} wird zu einem normalen öffentlichen Profil, mit eigener Seite und Präsenz in Suche und Listen.",

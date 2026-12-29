@@ -6029,6 +6029,11 @@
     "ghost": {
       "badge": "幽靈",
       "badgeHint": "僅在其比賽中可見",
+      "mark": "標記為非 GC",
+      "markTitle": "將此隊伍標記為非 GC？",
+      "markConfirm": "{name} 將不再擁有公開頁面，並從搜尋、列表和積分排名中消失。在管理員加入它的地方仍會顯示其名稱，但沒有連結。",
+      "markSuccess": "隊伍已標記為非 GC。",
+      "markError": "該隊伍已被標記或已不存在。",
       "promote": "設為公開",
       "promoteTitle": "將此資料設為公開？",
       "promoteConfirm": "{name} 將成為普通公開資料，擁有自己的頁面並出現在搜尋和列表中。",

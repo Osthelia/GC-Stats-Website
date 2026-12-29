@@ -35,6 +35,8 @@ const isoDateTime = (expr: SQL) => sql`to_char(${expr} at time zone 'UTC', 'YYYY
 function baseQueries(game: GameSlug): Record<OpenDataDataset, SQL> {
   const prefix = GAME_INFO[game].tablePrefix;
   const tb = (name: string) => sql.raw(`${prefix}_${name}`);
+  // A ghost team keeps its name but gets no id (no public page).
+  const publicTeamId = (column: SQL) => sql`(select pt.id from ${tb("teams")} pt where pt.id = ${column} and not pt.is_ghost)::int`;
   const vlrId = (column: SQL) => (gameHasVlr(game) ? sql`${column},` : sql``);
   const lanes = gameHasSeriesGames(game)
     ? sql`(select string_agg(rl.lane, ', ' order by rl.lane) from ${tb("roster_membership_lanes")} rl where rl.roster_membership_id = rm.id) as lanes,`
@@ -118,13 +120,13 @@ function baseQueries(game: GameSlug): Record<OpenDataDataset, SQL> {
       c.name as bracket_name,
       m.round,
       m.best_of,
-      ea.team_id::int as team_a_id,
+      ${publicTeamId(sql`ea.team_id`)} as team_a_id,
       ea.display_name as team_a_name,
       m.score_a,
       m.score_b,
-      eb.team_id::int as team_b_id,
+      ${publicTeamId(sql`eb.team_id`)} as team_b_id,
       eb.display_name as team_b_name,
-      ew.team_id::int as winner_team_id,
+      ${publicTeamId(sql`ew.team_id`)} as winner_team_id,
       m.is_forfeit,
       m.patch
     from ${tb("matches")} m
@@ -144,14 +146,14 @@ function baseQueries(game: GameSlug): Record<OpenDataDataset, SQL> {
       mp."order" as map_order,
       mp.map_name,
       mp.is_completed,
-      ea.team_id::int as team_a_id,
+      ${publicTeamId(sql`ea.team_id`)} as team_a_id,
       ea.display_name as team_a_name,
       mp.team_a_score as score_a,
       mp.team_b_score as score_b,
-      eb.team_id::int as team_b_id,
+      ${publicTeamId(sql`eb.team_id`)} as team_b_id,
       eb.display_name as team_b_name,
-      case when not mp.is_completed or mp.team_a_score = mp.team_b_score then null
-        when mp.team_a_score > mp.team_b_score then ea.team_id else eb.team_id end::int as winner_team_id,
+      ${publicTeamId(sql`case when not mp.is_completed or mp.team_a_score = mp.team_b_score then null
+        when mp.team_a_score > mp.team_b_score then ea.team_id else eb.team_id end`)} as winner_team_id,
       (select rs.rounds_won from ${tb("map_team_round_summary")} rs where rs.map_id = mp.id and rs.entrant_id = m.entrant_a_id and rs.side = 'atk' order by rs.id desc limit 1) as team_a_atk_rounds_won,
       (select rs.rounds_won from ${tb("map_team_round_summary")} rs where rs.map_id = mp.id and rs.entrant_id = m.entrant_a_id and rs.side = 'def' order by rs.id desc limit 1) as team_a_def_rounds_won,
       (select rs.rounds_won from ${tb("map_team_round_summary")} rs where rs.map_id = mp.id and rs.entrant_id = m.entrant_b_id and rs.side = 'atk' order by rs.id desc limit 1) as team_b_atk_rounds_won,
@@ -177,7 +179,7 @@ function baseQueries(game: GameSlug): Record<OpenDataDataset, SQL> {
       mp.map_name,
       case when p.is_ghost then null else p.id end::int as player_id,
       coalesce(p.handle, ps.val_name) as player_handle,
-      e.team_id::int as team_id,
+      ${publicTeamId(sql`e.team_id`)} as team_id,
       e.display_name as team_name,
       ps.agent_name as agent,
       ps.kills,
@@ -215,21 +217,21 @@ function baseQueries(game: GameSlug): Record<OpenDataDataset, SQL> {
       g."order" as game_order,
       g.duration_seconds,
       g.is_completed,
-      be.team_id::int as blue_team_id,
+      ${publicTeamId(sql`be.team_id`)} as blue_team_id,
       be.display_name as blue_team_name,
       bs.kills as blue_kills,
       bs.towers as blue_towers,
       bs.dragons as blue_dragons,
       bs.barons as blue_barons,
       bs.gold as blue_gold,
-      re.team_id::int as red_team_id,
+      ${publicTeamId(sql`re.team_id`)} as red_team_id,
       re.display_name as red_team_name,
       rs.kills as red_kills,
       rs.towers as red_towers,
       rs.dragons as red_dragons,
       rs.barons as red_barons,
       rs.gold as red_gold,
-      we.team_id::int as winner_team_id,
+      ${publicTeamId(sql`we.team_id`)} as winner_team_id,
       g.is_forfeit,
       m.patch
     from ${tb("games")} g
@@ -253,7 +255,7 @@ function baseQueries(game: GameSlug): Record<OpenDataDataset, SQL> {
       t.name as tournament_name,
       case when p.is_ghost then null else p.id end::int as player_id,
       p.handle as player_handle,
-      e.team_id::int as team_id,
+      ${publicTeamId(sql`e.team_id`)} as team_id,
       e.display_name as team_name,
       ps.champion_name as champion,
       ps.role,

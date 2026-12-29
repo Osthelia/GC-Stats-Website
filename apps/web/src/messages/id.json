@@ -6044,6 +6044,11 @@
     "ghost": {
       "badge": "Hantu",
       "badgeHint": "Hanya terlihat di pertandingannya",
+      "mark": "Tandai sebagai bukan GC",
+      "markTitle": "Tandai tim ini sebagai bukan GC?",
+      "markConfirm": "{name} akan kehilangan halaman publiknya dan hilang dari pencarian, daftar, dan peringkat poin. Namanya tetap terlihat di tempat admin menambahkannya, tanpa tautan.",
+      "markSuccess": "Tim ditandai sebagai bukan GC.",
+      "markError": "Tim ini sudah ditandai atau tidak ada lagi.",
       "promote": "Jadikan publik",
       "promoteTitle": "Jadikan profil ini publik?",
       "promoteConfirm": "{name} akan menjadi profil publik biasa, dengan halamannya sendiri dan tempat di pencarian dan daftar.",

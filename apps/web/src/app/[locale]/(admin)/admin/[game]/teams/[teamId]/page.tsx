@@ -99,13 +99,16 @@ export default async function AdminTeamPage({ params }: { params: Promise<{ loca
         description={team.bio ?? undefined}
         actions={
           <>
-            <Button variant="outline" asChild>
-              <Link href={`/team/${team.id}/${slugify(team.name)}`} target="_blank" rel="noopener">
-                <ExternalLinkIcon />
-                {t("viewPublic")}
-              </Link>
-            </Button>
-            {team.isGhost && canEdit && <GhostPromoteButton kind="team" id={team.id} name={team.name} />}
+            {/* A ghost team has no public page. */}
+            {!team.isGhost && (
+              <Button variant="outline" asChild>
+                <Link href={`/team/${team.id}/${slugify(team.name)}`} target="_blank" rel="noopener">
+                  <ExternalLinkIcon />
+                  {t("viewPublic")}
+                </Link>
+              </Button>
+            )}
+            {canEdit && <GhostPromoteButton kind="team" id={team.id} name={team.name} isGhost={team.isGhost} />}
             {hasAccess(access, PERMISSIONS.teamsMerge) && (
               <Button variant="outline" asChild>
                 <Link href={`/admin/teams/${team.id}/merge`}>

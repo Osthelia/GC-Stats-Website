@@ -250,6 +250,14 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
   const entrantTeamIdById = new Map(editorData?.entrants.map((e) => [e.id, e.teamId]) ?? []);
   const stageTeamIds = [...new Set([...entrantTeamIdById.values()].filter((id): id is number => id !== null))];
 
+  const teamRows = stageTeamIds.length
+    ? await db.select({ id: teams.id, shortName: teams.shortName, isGhost: teams.isGhost }).from(teams).where(inArray(teams.id, stageTeamIds))
+    : [];
+  const teamById = new Map(teamRows.map((t) => [t.id, t]));
+  // A ghost team has no public page.
+  const teamHref = (teamId: number | null, displayName: string | null) =>
+    teamId !== null && displayName !== null && !teamById.get(teamId)?.isGhost ? `/team/${teamId}/${slugify(displayName)}` : null;
+
   const finalStandingsPromise = getStageFinalStandings(game, db, stage.id);
   const teamLogos: Map<number, { dark: string | null; light: string | null }> = stageTeamIds.length
     ? await getCurrentLogoUrlsThemed("team", stageTeamIds, game)
@@ -323,7 +331,7 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
             return {
               ...r,
               displayName,
-              teamHref: teamId !== null && displayName !== null ? `/team/${teamId}/${slugify(displayName)}` : null,
+              teamHref: teamHref(teamId, displayName),
               logoUrl: logos?.dark ?? null,
               logoUrlLight: logos?.light ?? null,
             };
@@ -344,15 +352,6 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
   );
 
   const finalStandingsRaw = await finalStandingsPromise;
-  const finalStandingTeamIds = [
-    ...new Set(
-      finalStandingsRaw.map((r) => (r.entrantId !== null ? (entrantTeamIdById.get(r.entrantId) ?? null) : null)).filter((id): id is number => id !== null),
-    ),
-  ];
-  const finalStandingTeamRows = finalStandingTeamIds.length
-    ? await db.select({ id: teams.id, shortName: teams.shortName }).from(teams).where(inArray(teams.id, finalStandingTeamIds))
-    : [];
-  const shortNameByTeamId = new Map(finalStandingTeamRows.map((t) => [t.id, t.shortName]));
   const finalStandings: PublicFinalStandingRow[] = finalStandingsRaw.map((r) => {
     const displayName = r.entrantId !== null ? (entrantNameById.get(r.entrantId) ?? `#${r.entrantId}`) : null;
     const teamId = r.entrantId !== null ? (entrantTeamIdById.get(r.entrantId) ?? null) : null;
@@ -366,8 +365,8 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
       cashPrizeCurrency: r.cashPrizeCurrency,
       entrantId: r.entrantId,
       displayName,
-      shortName: teamId !== null ? (shortNameByTeamId.get(teamId) ?? null) : null,
-      teamHref: teamId !== null && displayName !== null ? `/team/${teamId}/${slugify(displayName)}` : null,
+      shortName: teamId !== null ? (teamById.get(teamId)?.shortName ?? null) : null,
+      teamHref: teamHref(teamId, displayName),
       logoUrl: logos?.dark ?? null,
       logoUrlLight: logos?.light ?? null,
     };
