@@ -10,16 +10,24 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, ne } from "drizzle-orm";
 import { gameTables, type valorantTables } from "@gc-stats/db";
 import type { Tx } from "./repository";
 import { findGroupRankSeeds, findQualificationSeeds, fillMatchSlotFromSeed } from "./repository";
 import { computeContainerStandings } from "./standings";
 import type { GameSlug } from "@gc-stats/db/game";
 
+/** Records the entrant at a rank of the rule (null for a match rule, which has one result), in place of any other entrant recorded there before. */
 async function recordQualification(game: GameSlug, tx: Tx, qualificationId: number, entrantId: number, rank: number | null): Promise<void> {
   const { qualificationResults } = gameTables(game);
-  await tx.insert(qualificationResults).values({ qualificationId, entrantId, rank }).onConflictDoNothing();
+  const { qualificationId: ruleId, entrantId: resultEntrantId, rank: resultRank } = qualificationResults;
+  await tx
+    .delete(qualificationResults)
+    .where(and(eq(ruleId, qualificationId), ne(resultEntrantId, entrantId), rank === null ? undefined : eq(resultRank, rank)));
+  await tx
+    .insert(qualificationResults)
+    .values({ qualificationId, entrantId, rank })
+    .onConflictDoUpdate({ target: [ruleId, resultEntrantId], set: { rank } });
 }
 
 /**

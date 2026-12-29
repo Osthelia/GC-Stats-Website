@@ -200,11 +200,9 @@ async function validateBlocks(game: GameSlug, tournamentId: number, blocks: Rost
   const personRows = personIds.length ? await db.select({ id: sharedPeople.id }).from(sharedPeople).where(inArray(sharedPeople.id, personIds)) : [];
   const knownPeople = new Set(personRows.map((row) => row.id));
 
-  // A new team must not take the name of an existing one.
+  // A new team must not take the name of an existing one, ghosts included.
   const createsTeam = blocks.some((block) => block.entrantId === null && block.teamId === null);
-  const takenNames = new Set(
-    createsTeam ? (await db.select({ name: teams.name }).from(teams).where(eq(teams.isGhost, false))).map((row) => teamNameKey(row.name)) : [],
-  );
+  const takenNames = new Set(createsTeam ? (await db.select({ name: teams.name }).from(teams)).map((row) => teamNameKey(row.name)) : []);
 
   const targets = new Set<string>();
   for (const [i, block] of blocks.entries()) {

@@ -13,7 +13,7 @@
 "use server";
 
 import { MAX_NUMBER } from "@/lib/admin-validation";
-import { eq } from "drizzle-orm";
+import { and, eq, gt, lt, or } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { PERMISSIONS, gameTables } from "@gc-stats/db";
 import { requireActorPermission } from "@/lib/rbac";
@@ -262,9 +262,9 @@ async function validateRule(game: GameSlug, input: QualificationRuleInput): Prom
  * event has already happened for a rule added retroactively onto an
  * already-completed stage (the primary use case here: configuring a
  * tournament's final standings after the fact). Re-running the same
- * resolution functions is safe either way — `qualificationResults` inserts
- * are `onConflictDoNothing` and `fillMatchSlotFromSeed` never overwrites a
- * slot that already holds a team.
+ * resolution functions is safe either way — a `qualificationResults` row is
+ * only replaced by the team now at its rank and `fillMatchSlotFromSeed` never
+ * overwrites a slot that already holds a team.
  */
 async function resolveIfSourceAlreadyDecided(game: GameSlug, tx: Tx, value: { sourceContainerId: number | null; sourceMatchId: number | null }): Promise<void> {
   const { stageContainers, matches } = gameTables(game);
@@ -297,9 +297,27 @@ export async function createQualificationRule(game: GameSlug, input: Qualificati
   return { ok: true, id };
 }
 
-/** Saves a rule and works its result out again. Teams already placed in a match stay there. */
+/** Removes the results a rule can no longer have: all of them with another source, else those outside its ranks. */
+async function deleteOutdatedResults(
+  game: GameSlug,
+  tx: Tx,
+  existing: { id: number } & Pick<ValidatedRule, "sourceContainerId" | "sourceMatchId" | "outcome">,
+  value: ValidatedRule,
+): Promise<void> {
+  const { qualificationResults } = gameTables(game);
+  const sameSource =
+    existing.sourceContainerId === value.sourceContainerId && existing.sourceMatchId === value.sourceMatchId && existing.outcome === value.outcome;
+  if (sameSource && (value.rankFrom === null || value.rankTo === null)) return;
+  const outsideRanks = sameSource ? or(lt(qualificationResults.rank, value.rankFrom!), gt(qualificationResults.rank, value.rankTo!)) : undefined;
+  await tx.delete(qualificationResults).where(and(eq(qualificationResults.qualificationId, existing.id), outsideRanks));
+}
+
+/**
+ * Saves a rule and works its result out again. Results that still fit the rule stay when its source is not completed:
+ * nothing would bring them back. Teams already placed in a match stay there.
+ */
 export async function updateQualificationRule(game: GameSlug, id: number, input: QualificationRuleInput): Promise<QualificationRuleResult> {
-  const { stageQualifications, qualificationResults } = gameTables(game);
+  const { stageQualifications } = gameTables(game);
   await requireTournamentsActor(game);
 
   const [existing] = await db.select().from(stageQualifications).where(eq(stageQualifications.id, id));
@@ -310,7 +328,7 @@ export async function updateQualificationRule(game: GameSlug, id: number, input:
 
   await db.transaction(async (tx) => {
     await tx.update(stageQualifications).set(validated.value).where(eq(stageQualifications.id, id));
-    await tx.delete(qualificationResults).where(eq(qualificationResults.qualificationId, id));
+    await deleteOutdatedResults(game, tx, existing, validated.value);
     await resolveIfSourceAlreadyDecided(game, tx, validated.value);
   });
   return { ok: true, id };
