@@ -932,6 +932,13 @@
       "when": 1798477052052,
       "tag": "0132_qualification_color",
       "breakpoints": true
+    },
+    {
+      "idx": 133,
+      "version": "7",
+      "when": 1798564311578,
+      "tag": "0133_twitch_bot_modes",
+      "breakpoints": true
     }
   ]
 }

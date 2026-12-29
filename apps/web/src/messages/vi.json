@@ -8511,13 +8511,36 @@
         "teamClear": "Bỏ chọn đội",
         "detected": "Đội được phát hiện: {team}",
         "notDetected": "Không tìm thấy đội nào từ các tài khoản của bạn. Hãy chọn một đội trong danh sách.",
-        "teamUnavailable": "Đội không khả dụng"
+        "teamUnavailable": "Đội không khả dụng",
+        "mode": "Chế độ",
+        "modeHint": "Đội: đội hình, trận đấu và kết quả của một đội. Tuyển thủ: đội và đồng đội, kết quả và các trận sắp tới.",
+        "modes": {
+          "team": "Đội",
+          "player": "Tuyển thủ"
+        },
+        "player": "Tuyển thủ",
+        "playerHint": "Để trống để dùng hồ sơ GC Stats liên kết với tài khoản hoặc kênh Twitch của bạn.",
+        "playerSearch": "Tìm tuyển thủ",
+        "playerNoResults": "Không tìm thấy tuyển thủ.",
+        "playerClear": "Bỏ tuyển thủ",
+        "playerDetected": "Tuyển thủ được nhận diện: {player}",
+        "playerNotDetected": "Không tìm thấy hồ sơ từ tài khoản của bạn. Hãy chọn hồ sơ trong danh sách.",
+        "playerUnavailable": "Tuyển thủ không khả dụng",
+        "nameSource": "Tên hiển thị",
+        "nameSourceHint": "Tên kênh của bạn trong câu trả lời của bot. Nếu không có hồ sơ GC Stats, tên Twitch được dùng.",
+        "nameSources": {
+          "twitch": "Tên Twitch",
+          "gcs": "Biệt danh GC Stats"
+        },
+        "sharedChat": "Chỉ trả lời trong chat của tôi",
+        "sharedChatHint": "Trong khi chat chung. Nếu tắt, câu trả lời hiển thị trong chat của mọi kênh tham gia."
       },
       "command": {
         "title": "Lệnh",
         "dialogDescription": "Để trống để giữ nội dung mặc định.",
         "team": {
-          "title": "Đội hình của đội"
+          "title": "Đội hình của đội",
+          "playerTitle": "Đội và đồng đội"
         },
         "match": {
           "title": "Trận đang diễn ra và sắp tới"
@@ -10491,6 +10514,26 @@
         "message": "Các trận mới nhất của {team}: {list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "Chưa có kết quả nào cho {team}."
+      },
+      "noPlayer": "Không có tuyển thủ GC Stats nào liên kết với {channel}.",
+      "player": {
+        "noTeam": "{channel} hiện chưa có đội.",
+        "team": {
+          "message": "{channel} thi đấu cho {team} cùng: {list}",
+          "item": "{player}",
+          "empty": "{channel} chưa có đồng đội tại {team}."
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "TRỰC TIẾP: {team} {score} {opponent} ({event})",
+          "empty": "Chưa có trận nào được xếp lịch cho {channel}."
+        },
+        "results": {
+          "message": "Các trận gần đây của {channel}: {list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "{channel} chưa có kết quả nào."
+        }
       }
     }
   },

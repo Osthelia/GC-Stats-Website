@@ -11,12 +11,13 @@
 
 import { checkRateLimit, isRateLimitSpent } from "@/lib/rate-limit";
 import { sendChatMessage, getBotUserId } from "./api";
-import { getChannel, listCustomCommands } from "./channels";
-import { buildBuiltinReply, buildCustomReply, getChannelTeam } from "./replies";
+import { getChannel, listCustomCommands, saveBroadcasterName } from "./channels";
+import { buildBuiltinReply, buildCustomReply, getChannelContext } from "./replies";
 import { BUILTIN_COMMANDS, parseChatCommand, resolveCommands, toChatMessage } from "./shared";
 
 export type ChatMessageEvent = {
   broadcaster_user_id: string;
+  broadcaster_user_name: string;
   chatter_user_id: string;
   chatter_user_name: string;
   message_id: string;
@@ -56,10 +57,13 @@ export async function handleChatMessage(event: ChatMessageEvent): Promise<void> 
   // Only commands are deduplicated, so ordinary chat never writes to the database.
   if (!(await checkRateLimit(`twitch-bot:event:${event.message_id}`, DEDUPE_WINDOW_MS, 1))) return;
 
-  const team = await getChannelTeam(channel);
+  // Follows a streamer who changes the capitals of their name.
+  if (event.broadcaster_user_name !== channel.broadcasterName) await saveBroadcasterName(broadcasterId, event.broadcaster_user_name);
+
+  const context = await getChannelContext(channel, event.broadcaster_user_name);
   const reply = builtin
-    ? await buildBuiltinReply(builtin, commands[builtin], channel, team, event.chatter_user_name)
-    : await buildCustomReply(custom!.response, channel, team, event.chatter_user_name);
+    ? await buildBuiltinReply(builtin, commands[builtin], channel, context, event.chatter_user_name)
+    : await buildCustomReply(custom!.response, channel, context, event.chatter_user_name);
 
   const message = toChatMessage(reply);
   if (!message) return;
@@ -67,5 +71,5 @@ export async function handleChatMessage(event: ChatMessageEvent): Promise<void> 
   // Taken once the reply is ready, so a failed build does not spend the cooldown.
   if (cooldown > 0 && !(await checkRateLimit(commandKey, cooldown, 1))) return;
   if (!(await checkRateLimit(channelKey, CHANNEL_WINDOW_MS, CHANNEL_MAX_REPLIES))) return;
-  await sendChatMessage(broadcasterId, message, event.message_id);
+  await sendChatMessage(broadcasterId, message, { replyTo: event.message_id, sourceOnly: channel.sharedChatSourceOnly });
 }

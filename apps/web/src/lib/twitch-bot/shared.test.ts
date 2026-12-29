@@ -72,6 +72,16 @@ describe("validation", () => {
     const result = parseBuiltinCommand("results", { name: "Last", count: 9, enabled: true, includeStaff: false, texts: { item: "" } }, ["last"]);
     expect(result).toEqual({ ok: false, errors: { name: { code: "taken" }, count: { code: "range" }, item: { code: "required" } } });
   });
+  it("keeps the texts of each mode apart", () => {
+    const input = { ...defaultCommandSettings("results"), texts: { message: "{team}: {list}" }, playerTexts: { message: "{channel}: {list}" } };
+    expect(parseBuiltinCommand("results", input, [])).toEqual({ ok: true, value: input });
+    expect(parseBuiltinCommand("results", { ...input, playerTexts: { item: "{oops}" } }, [])).toEqual({
+      ok: false,
+      errors: { "playerTexts.item": { code: "unknownVariable", variable: "oops" } },
+    });
+    // Texts stored before the "player" mode stay the ones of the "team" mode.
+    expect(resolveCommands({ results: { texts: { message: "{list}" } } }).results).toMatchObject({ texts: { message: "{list}" }, playerTexts: {} });
+  });
   it("accepts the defaults", () => {
     expect(parseBuiltinCommand("team", defaultCommandSettings("team"), []).ok).toBe(true);
     expect(resolveCommands({ team: { name: "roster" } }).team).toMatchObject({ name: "roster", enabled: true });

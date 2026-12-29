@@ -8503,13 +8503,36 @@
         "teamClear": "팀 제거",
         "detected": "감지된 팀: {team}",
         "notDetected": "계정에서 팀을 찾지 못했습니다. 목록에서 선택하세요.",
-        "teamUnavailable": "사용할 수 없는 팀"
+        "teamUnavailable": "사용할 수 없는 팀",
+        "mode": "모드",
+        "modeHint": "팀: 팀의 로스터, 경기, 결과. 선수: 소속 팀과 팀원, 선수의 결과와 다음 경기.",
+        "modes": {
+          "team": "팀",
+          "player": "선수"
+        },
+        "player": "선수",
+        "playerHint": "비워 두면 계정 또는 Twitch 채널에 연결된 GC Stats 프로필을 사용합니다.",
+        "playerSearch": "선수 검색",
+        "playerNoResults": "선수를 찾을 수 없습니다.",
+        "playerClear": "선수 제거",
+        "playerDetected": "감지된 선수: {player}",
+        "playerNotDetected": "계정에서 프로필을 찾지 못했습니다. 목록에서 본인을 선택하세요.",
+        "playerUnavailable": "사용할 수 없는 선수",
+        "nameSource": "표시 이름",
+        "nameSourceHint": "봇 답변에서 채널을 부르는 이름입니다. GC Stats 프로필이 없으면 Twitch 이름을 사용합니다.",
+        "nameSources": {
+          "twitch": "Twitch 이름",
+          "gcs": "GC Stats 닉네임"
+        },
+        "sharedChat": "내 채팅에만 답변",
+        "sharedChatHint": "공유 채팅 중에 적용됩니다. 끄면 참여 중인 모든 채널의 채팅에 답변이 표시됩니다."
       },
       "command": {
         "title": "명령어",
         "dialogDescription": "기본 문구를 유지하려면 비워 두세요.",
         "team": {
-          "title": "팀 로스터"
+          "title": "팀 로스터",
+          "playerTitle": "팀과 팀원"
         },
         "match": {
           "title": "진행 중 및 예정 경기"
@@ -10483,6 +10506,26 @@
         "message": "{team}의 최근 경기: {list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "{team}의 결과가 아직 없어요."
+      },
+      "noPlayer": "{channel}에 연결된 GC Stats 선수가 없습니다.",
+      "player": {
+        "noTeam": "{channel}은(는) 현재 소속 팀이 없습니다.",
+        "team": {
+          "message": "{channel}의 팀: {team}, 팀원: {list}",
+          "item": "{player}",
+          "empty": "{channel}은(는) 아직 {team}에 팀원이 없습니다."
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "LIVE: {team} {score} {opponent} ({event})",
+          "empty": "{channel}의 예정된 경기가 없습니다."
+        },
+        "results": {
+          "message": "{channel}의 최근 경기: {list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "{channel}의 결과가 아직 없습니다."
+        }
       }
     }
   },

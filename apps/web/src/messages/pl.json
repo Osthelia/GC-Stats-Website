@@ -8514,13 +8514,36 @@
         "teamClear": "Usuń drużynę",
         "detected": "Wykryta drużyna: {team}",
         "notDetected": "Nie znaleziono drużyny na podstawie twoich kont. Wybierz ją z listy.",
-        "teamUnavailable": "Drużyna niedostępna"
+        "teamUnavailable": "Drużyna niedostępna",
+        "mode": "Tryb",
+        "modeHint": "Drużyna: skład, mecze i wyniki drużyny. Gracz: drużyna i koledzy z zespołu, wyniki gracza i najbliższe mecze.",
+        "modes": {
+          "team": "Drużyna",
+          "player": "Gracz"
+        },
+        "player": "Gracz",
+        "playerHint": "Zostaw puste, aby użyć profilu GC Stats powiązanego z kontem lub kanałem Twitch.",
+        "playerSearch": "Szukaj gracza",
+        "playerNoResults": "Nie znaleziono gracza.",
+        "playerClear": "Usuń gracza",
+        "playerDetected": "Wykryty gracz: {player}",
+        "playerNotDetected": "Nie znaleziono profilu na podstawie Twoich kont. Wybierz swój z listy.",
+        "playerUnavailable": "Gracz niedostępny",
+        "nameSource": "Wyświetlana nazwa",
+        "nameSourceHint": "Nazwa kanału w odpowiedziach bota. Bez profilu GC Stats używana jest nazwa z Twitcha.",
+        "nameSources": {
+          "twitch": "Nazwa z Twitcha",
+          "gcs": "Pseudonim GC Stats"
+        },
+        "sharedChat": "Odpowiadaj tylko na moim czacie",
+        "sharedChatHint": "Podczas wspólnego czatu. Po wyłączeniu odpowiedzi są widoczne na czatach wszystkich uczestniczących kanałów."
       },
       "command": {
         "title": "Komendy",
         "dialogDescription": "Pozostaw tekst pusty, aby zachować domyślny.",
         "team": {
-          "title": "Skład drużyny"
+          "title": "Skład drużyny",
+          "playerTitle": "Drużyna i koledzy z zespołu"
         },
         "match": {
           "title": "Mecze na żywo i nadchodzące"
@@ -10494,6 +10517,26 @@
         "message": "Ostatnie mecze {team}: {list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "Brak jeszcze wyników dla {team}."
+      },
+      "noPlayer": "Żaden gracz GC Stats nie jest powiązany z {channel}.",
+      "player": {
+        "noTeam": "{channel} nie ma obecnie drużyny.",
+        "team": {
+          "message": "{channel} gra dla {team} razem z: {list}",
+          "item": "{player}",
+          "empty": "{channel} nie ma jeszcze kolegów w drużynie {team}."
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "NA ŻYWO: {team} {score} {opponent} ({event})",
+          "empty": "Brak zaplanowanych meczów dla {channel}."
+        },
+        "results": {
+          "message": "Ostatnie mecze {channel}: {list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "Brak wyników dla {channel}."
+        }
       }
     }
   },

@@ -10,7 +10,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, asc, desc, eq, gte, inArray, notExists, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, notExists, or, sql, type SQL, type SQLWrapper } from "drizzle-orm";
 import { alias, unionAll } from "drizzle-orm/pg-core";
 import { db } from "@gc-stats/db/client";
 import { gameTables, leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
@@ -35,8 +35,11 @@ export type EntityMatchesFilters = {
 };
 export type EntityMatchesFilterOptions = { tournaments: { id: number; name: string }[]; opponents: { id: number; name: string }[] };
 
-/** Whose matches: a team (any of its entrants) or a player (matches with recorded stats). */
-export type MatchEntity = { kind: "team"; id: number } | { kind: "player"; id: number };
+/**
+ * Whose matches: a team (any of its entrants), a player (matches with recorded stats, or their entrant roster when a match has none), or what is ahead of a
+ * player (every entrant of their current team, and the entrants whose tournament roster lists them).
+ */
+export type MatchEntity = { kind: "team"; id: number } | { kind: "player"; id: number } | { kind: "playerSchedule"; id: number; teamId: number | null };
 
 type DbMatchStatus = "pending" | "live" | "completed";
 
@@ -93,38 +96,75 @@ function selfEntrant(game: GameSlug) {
   return alias(entrants, "self_entrant");
 }
 
+/** The matches a player has map stats in, and whether the outer match has any player stats. */
+function mapStatsOf(game: GameSlug, personId: number) {
+  const { matches } = gameTables(game);
+  const { maps, mapPlayerStats } = valorantTablesOf(game);
+  const played = db
+    .select({
+      matchId: sql<number>`${maps.matchId}`.mapWith(Number).as("match_id"),
+      entrantId: sql<number>`${mapPlayerStats.entrantId}`.mapWith(Number).as("entrant_id"),
+      source: sql<number>`0`.as("source"),
+    })
+    .from(mapPlayerStats)
+    .innerJoin(maps, eq(maps.id, mapPlayerStats.mapId))
+    .where(eq(mapPlayerStats.personId, personId));
+  const hasStats = db
+    .select({ one: sql`1` })
+    .from(maps)
+    .innerJoin(mapPlayerStats, eq(mapPlayerStats.mapId, maps.id))
+    .where(eq(maps.matchId, matches.id));
+  return { played, hasStats };
+}
+
+/** Same as mapStatsOf for the games whose stats are recorded per game. */
+function gameStatsOf(game: GameSlug, personId: number) {
+  const { matches } = gameTables(game);
+  const { games, gamePlayerStats } = leagueTablesOf(game);
+  const played = db
+    .select({
+      matchId: sql<number>`${games.matchId}`.mapWith(Number).as("match_id"),
+      entrantId: sql<number>`${gamePlayerStats.entrantId}`.mapWith(Number).as("entrant_id"),
+      source: sql<number>`0`.as("source"),
+    })
+    .from(gamePlayerStats)
+    .innerJoin(games, eq(games.id, gamePlayerStats.gameId))
+    .where(eq(gamePlayerStats.personId, personId));
+  const hasStats = db
+    .select({ one: sql`1` })
+    .from(games)
+    .innerJoin(gamePlayerStats, eq(gamePlayerStats.gameId, games.id))
+    .where(eq(games.matchId, matches.id));
+  return { played, hasStats };
+}
+
 /** The entity's own entrant for each of its matches. Null when a team has no entrant at all. */
 async function selfMatchesSubquery(game: GameSlug, entity: MatchEntity) {
   const { entrants, matches } = gameTables(game);
-  if (entity.kind === "player" && !gameHasMaps(game)) {
-    // The matches the player played a game in. A match with no player stats at all (not played yet, or not imported)
-    // is listed through the locked roster of its entrants instead.
+  if (entity.kind === "player") {
+    // The matches the player has stats in. A match with no player stats at all (not played yet, forfeited or not
+    // imported) is listed through the locked roster of its entrants instead.
     const { entrantMembers } = gameTables(game);
-    const { games, gamePlayerStats } = leagueTablesOf(game);
-    const played = db
-      .select({
-        matchId: sql<number>`${games.matchId}`.mapWith(Number).as("match_id"),
-        entrantId: sql<number>`${gamePlayerStats.entrantId}`.mapWith(Number).as("entrant_id"),
-        source: sql<number>`0`.as("source"),
-      })
-      .from(gamePlayerStats)
-      .innerJoin(games, eq(games.id, gamePlayerStats.gameId))
-      .where(eq(gamePlayerStats.personId, entity.id));
-    const hasStats = db
-      .select({ one: sql`1` })
-      .from(games)
-      .innerJoin(gamePlayerStats, eq(gamePlayerStats.gameId, games.id))
-      .where(eq(games.matchId, matches.id));
-    const rostered = db
-      .select({
-        matchId: sql<number>`${matches.id}`.mapWith(Number).as("match_id"),
-        entrantId: sql<number>`${entrantMembers.entrantId}`.mapWith(Number).as("entrant_id"),
-        source: sql<number>`1`.as("source"),
-      })
-      .from(entrantMembers)
-      .innerJoin(matches, or(eq(matches.entrantAId, entrantMembers.entrantId), eq(matches.entrantBId, entrantMembers.entrantId)))
-      .where(and(eq(entrantMembers.personId, entity.id), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES), notExists(hasStats)));
-    const both = unionAll(played, rostered).as("self_both");
+    const rosteredWithout = (hasStats: SQLWrapper) =>
+      db
+        .select({
+          matchId: sql<number>`${matches.id}`.mapWith(Number).as("match_id"),
+          entrantId: sql<number>`${entrantMembers.entrantId}`.mapWith(Number).as("entrant_id"),
+          source: sql<number>`1`.as("source"),
+        })
+        .from(entrantMembers)
+        .innerJoin(matches, or(eq(matches.entrantAId, entrantMembers.entrantId), eq(matches.entrantBId, entrantMembers.entrantId)))
+        .where(and(eq(entrantMembers.personId, entity.id), inArray(entrantMembers.role, ENTRANT_PLAYER_ROLES), notExists(hasStats)));
+    // One union per stats layout, their query types do not mix.
+    const withRoster = () => {
+      if (gameHasMaps(game)) {
+        const { played, hasStats } = mapStatsOf(game, entity.id);
+        return unionAll(played, rosteredWithout(hasStats)).as("self_both");
+      }
+      const { played, hasStats } = gameStatsOf(game, entity.id);
+      return unionAll(played, rosteredWithout(hasStats)).as("self_both");
+    };
+    const both = withRoster();
     return db
       .selectDistinctOn([both.matchId], {
         matchId: sql<number>`${both.matchId}`.mapWith(Number).as("self_match_id"),
@@ -134,21 +174,16 @@ async function selfMatchesSubquery(game: GameSlug, entity: MatchEntity) {
       .orderBy(both.matchId, both.source)
       .as("self_matches");
   }
-  if (entity.kind === "player") {
-    const { maps, mapPlayerStats } = valorantTablesOf(game);
-    return db
-      .selectDistinctOn([maps.matchId], {
-        matchId: sql<number>`${maps.matchId}`.mapWith(Number).as("self_match_id"),
-        entrantId: sql<number>`${mapPlayerStats.entrantId}`.mapWith(Number).as("self_entrant_id"),
-      })
-      .from(mapPlayerStats)
-      .innerJoin(maps, eq(maps.id, mapPlayerStats.mapId))
-      .where(eq(mapPlayerStats.personId, entity.id))
-      .orderBy(maps.matchId)
-      .as("self_matches");
-  }
 
-  const teamEntrantIds = (await db.select({ id: entrants.id }).from(entrants).where(eq(entrants.teamId, entity.id))).map((e) => e.id);
+  const { entrantMembers } = gameTables(game);
+  const ofEntity =
+    entity.kind === "team"
+      ? eq(entrants.teamId, entity.id)
+      : or(
+          entity.teamId === null ? undefined : eq(entrants.teamId, entity.teamId),
+          inArray(entrants.id, db.select({ id: entrantMembers.entrantId }).from(entrantMembers).where(eq(entrantMembers.personId, entity.id))),
+        );
+  const teamEntrantIds = (await db.select({ id: entrants.id }).from(entrants).where(ofEntity)).map((e) => e.id);
   if (teamEntrantIds.length === 0) return null;
   const isA = inArray(matches.entrantAId, teamEntrantIds);
   return db

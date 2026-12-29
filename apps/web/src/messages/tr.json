@@ -8511,13 +8511,36 @@
         "teamClear": "Takımı kaldır",
         "detected": "Algılanan takım: {team}",
         "notDetected": "Hesaplarından bir takım bulunamadı. Listeden birini seç.",
-        "teamUnavailable": "Takım kullanılamıyor"
+        "teamUnavailable": "Takım kullanılamıyor",
+        "mode": "Mod",
+        "modeHint": "Takım: bir takımın kadrosu, maçları ve sonuçları. Oyuncu: takımı ve takım arkadaşları, kendi sonuçları ve sıradaki maçları.",
+        "modes": {
+          "team": "Takım",
+          "player": "Oyuncu"
+        },
+        "player": "Oyuncu",
+        "playerHint": "Hesabınıza veya Twitch kanalınıza bağlı GC Stats profilini kullanmak için boş bırakın.",
+        "playerSearch": "Oyuncu ara",
+        "playerNoResults": "Oyuncu bulunamadı.",
+        "playerClear": "Oyuncuyu kaldır",
+        "playerDetected": "Algılanan oyuncu: {player}",
+        "playerNotDetected": "Hesaplarınızdan profil bulunamadı. Listeden kendi profilinizi seçin.",
+        "playerUnavailable": "Oyuncu kullanılamıyor",
+        "nameSource": "Gösterilen ad",
+        "nameSourceHint": "Bot yanıtlarında kanalınıza verilen ad. GC Stats profili yoksa Twitch adı kullanılır.",
+        "nameSources": {
+          "twitch": "Twitch adı",
+          "gcs": "GC Stats takma adı"
+        },
+        "sharedChat": "Yalnızca kendi sohbetimde yanıtla",
+        "sharedChatHint": "Ortak sohbet sırasında. Kapalıysa yanıtlar katılan tüm kanalların sohbetlerinde görünür."
       },
       "command": {
         "title": "Komutlar",
         "dialogDescription": "Varsayılan metni korumak için alanı boş bırak.",
         "team": {
-          "title": "Takım kadrosu"
+          "title": "Takım kadrosu",
+          "playerTitle": "Takım ve takım arkadaşları"
         },
         "match": {
           "title": "Canlı ve yaklaşan maçlar"
@@ -10491,6 +10514,26 @@
         "message": "{team} son maçları: {list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "{team} için henüz sonuç yok."
+      },
+      "noPlayer": "{channel} ile bağlantılı GC Stats oyuncusu yok.",
+      "player": {
+        "noTeam": "{channel} şu anda bir takımda değil.",
+        "team": {
+          "message": "{channel}, {team} takımında şunlarla oynuyor: {list}",
+          "item": "{player}",
+          "empty": "{channel} için {team} takımında henüz takım arkadaşı yok."
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "CANLI: {team} {score} {opponent} ({event})",
+          "empty": "{channel} için planlanmış maç yok."
+        },
+        "results": {
+          "message": "{channel} son maçları: {list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "{channel} için henüz sonuç yok."
+        }
       }
     }
   },

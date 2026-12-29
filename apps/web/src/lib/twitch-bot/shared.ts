@@ -9,6 +9,11 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
+export const BOT_MODES = ["team", "player"] as const;
+export type BotMode = (typeof BOT_MODES)[number];
+export const NAME_SOURCES = ["twitch", "gcs"] as const;
+export type NameSource = (typeof NAME_SOURCES)[number];
+
 export const BUILTIN_COMMANDS = ["team", "match", "results"] as const;
 export type BuiltinCommand = (typeof BUILTIN_COMMANDS)[number];
 
@@ -59,16 +64,23 @@ export type BuiltinCommandSettings = {
   count: number;
   /** Coaches and managers listed too (team). */
   includeStaff: boolean;
-  /** Null = default text of the channel language. */
-  texts: Partial<Record<CommandTextKey, string | null>>;
+  /** Texts of the "team" mode. Null = default text of the channel language. */
+  texts: CommandTexts;
+  /** Texts of the "player" mode, written apart: the same sentence rarely fits both. */
+  playerTexts: CommandTexts;
 };
+
+export type CommandTexts = Partial<Record<CommandTextKey, string | null>>;
+
+/** Settings field holding the texts of a mode. */
+export const textsField = (mode: BotMode) => (mode === "player" ? "playerTexts" : "texts");
 
 export type CommandsSettings = Record<BuiltinCommand, BuiltinCommandSettings>;
 
 const DEFAULT_COUNTS: Record<BuiltinCommand, number> = { team: 1, match: 1, results: 3 };
 
 export function defaultCommandSettings(command: BuiltinCommand): BuiltinCommandSettings {
-  return { enabled: true, name: command, count: DEFAULT_COUNTS[command], includeStaff: false, texts: {} };
+  return { enabled: true, name: command, count: DEFAULT_COUNTS[command], includeStaff: false, texts: {}, playerTexts: {} };
 }
 
 /** Stored overrides merged over the defaults. */
@@ -152,7 +164,6 @@ export function parseBuiltinCommand(
   takenNames: readonly string[],
 ): { ok: true; value: BuiltinCommandSettings } | { ok: false; errors: FieldErrors } {
   const raw = (input ?? {}) as Record<string, unknown>;
-  const rawTexts = (raw.texts ?? {}) as Record<string, unknown>;
   const errors: FieldErrors = {};
 
   const name = normalizeName(raw.name);
@@ -163,17 +174,27 @@ export function parseBuiltinCommand(
   if (typeof raw.enabled !== "boolean") errors.enabled = { code: "invalid" };
   if (typeof raw.includeStaff !== "boolean") errors.includeStaff = { code: "invalid" };
 
-  const texts: BuiltinCommandSettings["texts"] = {};
-  for (const [key, variables] of Object.entries(COMMAND_TEXTS[command]) as [CommandTextKey, readonly string[]][]) {
-    const value = rawTexts[key];
-    if (value === null || value === undefined) continue;
-    const error = typeof value === "string" ? checkText(value, variables) : { code: "invalid" as const };
-    if (error) errors[key] = error;
-    else texts[key] = (value as string).trim();
-  }
+  // Errors of the "player" texts are keyed "playerTexts.<key>".
+  const parseTexts = (input: unknown, errorPrefix: string): CommandTexts => {
+    const rawTexts = (input ?? {}) as Record<string, unknown>;
+    const texts: CommandTexts = {};
+    for (const [key, variables] of Object.entries(COMMAND_TEXTS[command]) as [CommandTextKey, readonly string[]][]) {
+      const value = rawTexts[key];
+      if (value === null || value === undefined) continue;
+      const error = typeof value === "string" ? checkText(value, variables) : { code: "invalid" as const };
+      if (error) errors[`${errorPrefix}${key}`] = error;
+      else texts[key] = (value as string).trim();
+    }
+    return texts;
+  };
+  const texts = parseTexts(raw.texts, "");
+  const playerTexts = parseTexts(raw.playerTexts, "playerTexts.");
 
   if (Object.keys(errors).length) return { ok: false, errors };
-  return { ok: true, value: { enabled: raw.enabled as boolean, name, count: raw.count as number, includeStaff: raw.includeStaff as boolean, texts } };
+  return {
+    ok: true,
+    value: { enabled: raw.enabled as boolean, name, count: raw.count as number, includeStaff: raw.includeStaff as boolean, texts, playerTexts },
+  };
 }
 
 /** The command typed in a chat message, lowercase and without prefix, null when the message is not a command. */

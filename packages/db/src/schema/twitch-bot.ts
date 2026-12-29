@@ -21,6 +21,16 @@ export const twitchBotChannels = pgTable("twitch_bot_channels", {
   // Team answered about. No foreign key: the id belongs to the table of `game`.
   game: text("game"),
   teamId: bigint("team_id", { mode: "number" }),
+  // 'team' answers about a team, 'player' about the player behind the channel.
+  mode: text("mode").$type<"team" | "player">().notNull().default("team"),
+  // Player of the 'player' mode, null = detected from the linked accounts.
+  personId: bigint("person_id", { mode: "number" }),
+  // Name the bot gives to the channel: its Twitch display name or its GC Stats handle.
+  nameSource: text("name_source").$type<"twitch" | "gcs">().notNull().default("twitch"),
+  // Twitch display name, with the capitals chosen by the streamer.
+  broadcasterName: text("broadcaster_name"),
+  // In a shared chat session, answers stay in this channel's chat.
+  sharedChatSourceOnly: boolean("shared_chat_source_only").notNull().default(true),
   prefix: text("prefix").notNull().default("!"),
   locale: text("locale").notNull().default("en"),
   timezone: text("timezone").notNull().default("Europe/Paris"),

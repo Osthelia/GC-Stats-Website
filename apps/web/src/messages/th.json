@@ -8499,13 +8499,36 @@
         "teamClear": "นำทีมออก",
         "detected": "ทีมที่ตรวจพบ: {team}",
         "notDetected": "ไม่พบทีมจากบัญชีของคุณ เลือกทีมจากรายการ",
-        "teamUnavailable": "ทีมไม่พร้อมใช้งาน"
+        "teamUnavailable": "ทีมไม่พร้อมใช้งาน",
+        "mode": "โหมด",
+        "modeHint": "ทีม: รายชื่อผู้เล่น การแข่งขัน และผลของทีม ผู้เล่น: ทีมและเพื่อนร่วมทีม ผลการแข่งและแมตช์ถัดไปของผู้เล่น",
+        "modes": {
+          "team": "ทีม",
+          "player": "ผู้เล่น"
+        },
+        "player": "ผู้เล่น",
+        "playerHint": "เว้นว่างเพื่อใช้โปรไฟล์ GC Stats ที่เชื่อมกับบัญชีหรือช่อง Twitch ของคุณ",
+        "playerSearch": "ค้นหาผู้เล่น",
+        "playerNoResults": "ไม่พบผู้เล่น",
+        "playerClear": "นำผู้เล่นออก",
+        "playerDetected": "ผู้เล่นที่ตรวจพบ: {player}",
+        "playerNotDetected": "ไม่พบโปรไฟล์จากบัญชีของคุณ โปรดเลือกจากรายการ",
+        "playerUnavailable": "ผู้เล่นไม่พร้อมใช้งาน",
+        "nameSource": "ชื่อที่แสดง",
+        "nameSourceHint": "ชื่อช่องของคุณในคำตอบของบอต หากไม่มีโปรไฟล์ GC Stats จะใช้ชื่อ Twitch",
+        "nameSources": {
+          "twitch": "ชื่อ Twitch",
+          "gcs": "ชื่อใน GC Stats"
+        },
+        "sharedChat": "ตอบเฉพาะในแชทของฉัน",
+        "sharedChatHint": "ระหว่างแชทร่วม หากปิด คำตอบของบอตจะแสดงในแชทของทุกช่องที่เข้าร่วม"
       },
       "command": {
         "title": "คำสั่ง",
         "dialogDescription": "เว้นข้อความว่างไว้เพื่อใช้ข้อความเริ่มต้น",
         "team": {
-          "title": "โรสเตอร์ของทีม"
+          "title": "โรสเตอร์ของทีม",
+          "playerTitle": "ทีมและเพื่อนร่วมทีม"
         },
         "match": {
           "title": "แมตช์สดและแมตช์ที่กำลังจะมาถึง"
@@ -10479,6 +10502,26 @@
         "message": "แมตช์ล่าสุดของ {team}: {list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "ยังไม่มีผลการแข่งขันของ {team}"
+      },
+      "noPlayer": "ไม่มีผู้เล่น GC Stats ที่เชื่อมกับ {channel}",
+      "player": {
+        "noTeam": "ขณะนี้ {channel} ยังไม่มีทีม",
+        "team": {
+          "message": "{channel} เล่นให้ {team} ร่วมกับ: {list}",
+          "item": "{player}",
+          "empty": "{channel} ยังไม่มีเพื่อนร่วมทีมใน {team}"
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "สด: {team} {score} {opponent} ({event})",
+          "empty": "ไม่มีแมตช์ที่กำหนดไว้สำหรับ {channel}"
+        },
+        "results": {
+          "message": "แมตช์ล่าสุดของ {channel}: {list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "ยังไม่มีผลการแข่งของ {channel}"
+        }
       }
     }
   },

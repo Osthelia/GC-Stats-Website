@@ -8511,13 +8511,36 @@
         "teamClear": "チームを解除",
         "detected": "検出されたチーム：{team}",
         "notDetected": "アカウントからチームが見つかりませんでした。一覧から選んでください。",
-        "teamUnavailable": "利用できないチーム"
+        "teamUnavailable": "利用できないチーム",
+        "mode": "モード",
+        "modeHint": "チーム：チームのロスター、試合、結果。選手：所属チームとチームメイト、本人の結果と今後の試合。",
+        "modes": {
+          "team": "チーム",
+          "player": "選手"
+        },
+        "player": "選手",
+        "playerHint": "空欄の場合、アカウントまたは Twitch チャンネルに連携された GC Stats プロフィールを使用します。",
+        "playerSearch": "選手を検索",
+        "playerNoResults": "選手が見つかりません。",
+        "playerClear": "選手を外す",
+        "playerDetected": "検出された選手：{player}",
+        "playerNotDetected": "アカウントからプロフィールが見つかりません。一覧から自分のプロフィールを選んでください。",
+        "playerUnavailable": "利用できない選手",
+        "nameSource": "表示名",
+        "nameSourceHint": "ボットの返信で使うチャンネル名です。GC Stats プロフィールがない場合は Twitch 名を使います。",
+        "nameSources": {
+          "twitch": "Twitch 名",
+          "gcs": "GC Stats の名前"
+        },
+        "sharedChat": "自分のチャットにのみ返信",
+        "sharedChatHint": "共有チャット中の設定です。オフにすると、参加している全チャンネルのチャットに返信が表示されます。"
       },
       "command": {
         "title": "コマンド",
         "dialogDescription": "テキストを空欄にすると、デフォルトのままになります。",
         "team": {
-          "title": "チームのロースター"
+          "title": "チームのロースター",
+          "playerTitle": "チームとチームメイト"
         },
         "match": {
           "title": "ライブ中と今後の試合"
@@ -10491,6 +10514,26 @@
         "message": "{team}の最新の試合：{list}",
         "item": "{result} {score} vs {opponent}",
         "empty": "{team}の結果はまだありません。"
+      },
+      "noPlayer": "{channel} に連携された GC Stats の選手はいません。",
+      "player": {
+        "noTeam": "{channel} は現在チームに所属していません。",
+        "team": {
+          "message": "{channel} は {team} でプレー中。チームメイト：{list}",
+          "item": "{player}",
+          "empty": "{channel} にはまだ {team} のチームメイトがいません。"
+        },
+        "match": {
+          "message": "{list}",
+          "item": "{team} vs {opponent}, {date} ({event})",
+          "liveItem": "ライブ：{team} {score} {opponent}（{event}）",
+          "empty": "{channel} の予定されている試合はありません。"
+        },
+        "results": {
+          "message": "{channel} の直近の試合：{list}",
+          "item": "{result} {score} vs {opponent}",
+          "empty": "{channel} の結果はまだありません。"
+        }
       }
     }
   },
