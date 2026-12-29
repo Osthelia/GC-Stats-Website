@@ -24,6 +24,7 @@ import { buildVetosByMatch } from "../../v1/queries/match-vetos";
 import type { ApiAvgStats } from "../../v1/avg-stats";
 import type { ApiTeamMatchEntry, ApiPaginatedTeamMatches } from "../../v1/queries/teams";
 import type { StatsFilter } from "../../v1/params";
+import { dayBefore } from "@/lib/daterange";
 import { buildTeamDisplayResolver } from "@/lib/historical-team-display";
 import { toApiPlayerV2, type ApiPlayerV2 } from "../entities";
 import { buildTournamentEntries, type ApiTournamentEntry, type EntrantTournamentRow, type WinLoss } from "./entrant-tournaments";
@@ -241,12 +242,6 @@ async function getPlayerLastTournamentsV2(game: GameSlug, personId: number, limi
 }
 
 export type ApiPlayerTeamHistoryV2 = ApiPlayerTeamHistory & { current_name: string; logos: ApiThemedLogoUrls };
-
-function dayBefore(date: string): string {
-  const d = new Date(`${date.slice(0, 10)}T00:00:00.000Z`);
-  d.setUTCDate(d.getUTCDate() - 1);
-  return d.toISOString().slice(0, 10);
-}
 
 /** Past stints carry the team's name and logo as of their last day, `current_name` is always the live name. */
 async function getPlayerTeamHistoryV2(game: GameSlug, personId: number): Promise<ApiPlayerTeamHistoryV2[]> {
