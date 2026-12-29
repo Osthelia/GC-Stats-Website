@@ -297,8 +297,9 @@ export async function createQualificationRule(game: GameSlug, input: Qualificati
   return { ok: true, id };
 }
 
+/** Saves a rule and works its result out again. Teams already placed in a match stay there. */
 export async function updateQualificationRule(game: GameSlug, id: number, input: QualificationRuleInput): Promise<QualificationRuleResult> {
-  const { stageQualifications } = gameTables(game);
+  const { stageQualifications, qualificationResults } = gameTables(game);
   await requireTournamentsActor(game);
 
   const [existing] = await db.select().from(stageQualifications).where(eq(stageQualifications.id, id));
@@ -309,6 +310,7 @@ export async function updateQualificationRule(game: GameSlug, id: number, input:
 
   await db.transaction(async (tx) => {
     await tx.update(stageQualifications).set(validated.value).where(eq(stageQualifications.id, id));
+    await tx.delete(qualificationResults).where(eq(qualificationResults.qualificationId, id));
     await resolveIfSourceAlreadyDecided(game, tx, validated.value);
   });
   return { ok: true, id };
