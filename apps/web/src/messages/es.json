@@ -6749,6 +6749,14 @@
         "organizationNotFound": "Organización no encontrada.",
         "alreadyPartner": "Este propietario ya tiene acceso de socio, edítalo desde la lista."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Nombre corto ya en uso",
+      "shortNameDescription": "El nombre corto {shortName} ya lo usa:",
+      "handleTitle": "El alias ya existe",
+      "handleDescription": "El alias {handle} ya existe. Comprueba que no sea la misma persona:",
+      "confirm": "Guardar de todos modos",
+      "cancel": "Cancelar"
     }
   },
   "dashboard": {

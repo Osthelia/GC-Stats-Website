@@ -12,10 +12,10 @@
 "use server";
 
 import { summarizeNames } from "@/lib/summarize-names";
-import { and, eq, ne, sql } from "drizzle-orm";
+import { and, asc, eq, ne, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { organizations, teamPrivateContacts, PERMISSIONS, gameTables } from "@gc-stats/db";
-import { requireActorPermission } from "@/lib/rbac";
+import { requireActorAccess, requireActorPermission } from "@/lib/rbac";
 import { isValidCountryCode } from "@/lib/countries";
 import { isEmail } from "@/lib/team-requests/contact";
 import { normalizeDiscordValue } from "@/lib/person-social-keys";
@@ -544,6 +544,20 @@ export async function updateRosterMemberEntry(
   });
 
   return { ok: true };
+}
+
+/** Teams of the game that already use this short name, for the warning before it is saved on another one. */
+export async function findTeamsWithShortName(game: GameSlug, shortName: string, excludeTeamId?: number): Promise<{ id: number; name: string }[]> {
+  const { teams } = gameTables(game);
+  await requireActorAccess(game);
+  const value = shortName.trim();
+  if (!value) return [];
+  return db
+    .select({ id: teams.id, name: teams.name })
+    .from(teams)
+    .where(and(sql`lower(${teams.shortName}) = lower(${value})`, excludeTeamId !== undefined ? ne(teams.id, excludeTeamId) : undefined))
+    .orderBy(asc(teams.name))
+    .limit(10);
 }
 
 export type CreateTeamInput = { name: string; shortName: string; countryCode: string; vlrId: string };

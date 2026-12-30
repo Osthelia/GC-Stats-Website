@@ -6745,6 +6745,14 @@
         "organizationNotFound": "組織が見つかりません。",
         "alreadyPartner": "この所有者はすでにパートナーアクセスを持っています。一覧から編集してください。"
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "この短縮名はすでに使われています",
+      "shortNameDescription": "短縮名「{shortName}」は次のチームが使用しています：",
+      "handleTitle": "このハンドルはすでに存在します",
+      "handleDescription": "ハンドル「{handle}」はすでに存在します。同じ人物でないか確認してください：",
+      "confirm": "このまま保存",
+      "cancel": "キャンセル"
     }
   },
   "dashboard": {

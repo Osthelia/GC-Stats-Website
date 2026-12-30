@@ -6749,6 +6749,14 @@
         "organizationNotFound": "Organisation introuvable.",
         "alreadyPartner": "Ce propriétaire a déjà un accès partenaire, modifiez le depuis la liste."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Nom court déjà pris",
+      "shortNameDescription": "Le nom court {shortName} est déjà utilisé par :",
+      "handleTitle": "Ce pseudo existe déjà",
+      "handleDescription": "Le pseudo {handle} existe déjà. Vérifiez qu'il ne s'agit pas de la même personne :",
+      "confirm": "Enregistrer quand même",
+      "cancel": "Annuler"
     }
   },
   "dashboard": {

@@ -6748,6 +6748,14 @@
         "organizationNotFound": "Organização não encontrada.",
         "alreadyPartner": "Este proprietário já tem acesso de parceiro, edite na lista."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Nome curto já em uso",
+      "shortNameDescription": "O nome curto {shortName} já é usado por:",
+      "handleTitle": "O nick já existe",
+      "handleDescription": "O nick {handle} já existe. Verifique se não é a mesma pessoa:",
+      "confirm": "Salvar mesmo assim",
+      "cancel": "Cancelar"
     }
   },
   "dashboard": {

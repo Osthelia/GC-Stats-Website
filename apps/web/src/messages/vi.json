@@ -6745,6 +6745,14 @@
         "organizationNotFound": "Không tìm thấy tổ chức.",
         "alreadyPartner": "Chủ sở hữu này đã có quyền đối tác, hãy chỉnh sửa trong danh sách."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Tên viết tắt đã được dùng",
+      "shortNameDescription": "Tên viết tắt {shortName} đã được dùng bởi:",
+      "handleTitle": "Biệt danh đã tồn tại",
+      "handleDescription": "Biệt danh {handle} đã tồn tại. Hãy kiểm tra xem có phải cùng một người không:",
+      "confirm": "Vẫn lưu",
+      "cancel": "Hủy"
     }
   },
   "dashboard": {

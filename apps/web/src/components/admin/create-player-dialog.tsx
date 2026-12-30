@@ -18,15 +18,18 @@ import { Input } from "@osthelia/dashboard-ui/components/input";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { CountrySelect } from "@/components/admin/country-select";
+import { useDuplicateWarning } from "@/components/admin/duplicate-warning-dialog";
 import { TeamPicker } from "@/components/admin/team-picker";
-import { createPlayer, type CreatePlayerFieldErrors } from "@/actions/admin-players";
+import { createPlayer, findPeopleWithHandle, type CreatePlayerFieldErrors } from "@/actions/admin-players";
 import { useGame } from "@/lib/use-game";
 import { gameHasVlr } from "@gc-stats/db/game";
 
 export function CreatePlayerDialog() {
   const game = useGame();
   const t = useTranslations("admin.players");
+  const tWarning = useTranslations("admin.duplicateWarning");
   const router = useRouter();
+  const { confirmDuplicates, dialog: duplicateDialog } = useDuplicateWarning();
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [fieldErrors, setFieldErrors] = useState<CreatePlayerFieldErrors>({});
@@ -44,8 +47,16 @@ export function CreatePlayerDialog() {
     setFieldErrors({});
   }
 
-  function handleSubmit() {
+  async function handleSubmit() {
     setFieldErrors({});
+    const people = await findPeopleWithHandle(game, handle);
+    const save = await confirmDuplicates({
+      title: tWarning("handleTitle"),
+      description: tWarning("handleDescription", { handle: handle.trim() }),
+      matches: people.map((person) => ({ id: person.id, name: person.handle })),
+    });
+    if (!save) return;
+
     startTransition(async () => {
       const result = await createPlayer(game, { handle, countryCode, vlrId, teamId: team ? String(team.id) : "" });
       if (!result.ok) {
@@ -114,6 +125,7 @@ export function CreatePlayerDialog() {
           />
         </AdminField>
       </AdminFormDialog>
+      {duplicateDialog}
     </>
   );
 }

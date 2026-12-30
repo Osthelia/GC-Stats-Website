@@ -6752,6 +6752,14 @@
         "organizationNotFound": "Organisasi tidak ditemukan.",
         "alreadyPartner": "Pemilik ini sudah memiliki akses mitra, ubah dari daftar."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Nama singkat sudah dipakai",
+      "shortNameDescription": "Nama singkat {shortName} sudah dipakai oleh:",
+      "handleTitle": "Handle sudah ada",
+      "handleDescription": "Handle {handle} sudah ada. Pastikan ini bukan orang yang sama:",
+      "confirm": "Tetap simpan",
+      "cancel": "Batal"
     }
   },
   "dashboard": {

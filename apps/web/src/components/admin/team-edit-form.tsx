@@ -20,9 +20,10 @@ import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { CountrySelect } from "@/components/admin/country-select";
+import { useDuplicateWarning } from "@/components/admin/duplicate-warning-dialog";
 import { OrganizationPicker } from "@/components/admin/organization-picker";
 import { TagsInput } from "@/components/admin/tags-input";
-import { updateTeamProfile, type TeamProfileFieldErrors } from "@/actions/admin-teams";
+import { findTeamsWithShortName, updateTeamProfile, type TeamProfileFieldErrors } from "@/actions/admin-teams";
 import type { AdminTeamProfile } from "@/lib/admin-teams";
 import { useGame } from "@/lib/use-game";
 import { gameHasVlr } from "@gc-stats/db/game";
@@ -33,7 +34,9 @@ const SOCIAL_KEYS = ["twitter", "twitch", "instagram", "youtube", "tiktok", "dis
 export function TeamEditForm({ team }: { team: AdminTeamProfile }) {
   const game = useGame();
   const t = useTranslations("admin.teams.edit");
+  const tWarning = useTranslations("admin.duplicateWarning");
   const router = useRouter();
+  const { confirmDuplicates, dialog: duplicateDialog } = useDuplicateWarning();
   const [isPending, startTransition] = useTransition();
   const [errors, setErrors] = useState<TeamProfileFieldErrors>({});
 
@@ -52,8 +55,18 @@ export function TeamEditForm({ team }: { team: AdminTeamProfile }) {
   const [socials, setSocials] = useState<Record<string, string>>(team.socials);
   const [tags, setTags] = useState<string[]>(team.tags);
 
-  function handleSave() {
+  async function handleSave() {
     setErrors({});
+    // Only a changed short name warns, so a known duplicate does not ask again on every save.
+    if (shortName.trim().toLowerCase() !== (team.shortName ?? "").toLowerCase()) {
+      const save = await confirmDuplicates({
+        title: tWarning("shortNameTitle"),
+        description: tWarning("shortNameDescription", { shortName: shortName.trim() }),
+        matches: await findTeamsWithShortName(game, shortName, team.id),
+      });
+      if (!save) return;
+    }
+
     startTransition(async () => {
       const result = await updateTeamProfile(game, team.id, {
         name,
@@ -218,6 +231,7 @@ export function TeamEditForm({ team }: { team: AdminTeamProfile }) {
           {t("save")}
         </Button>
       </div>
+      {duplicateDialog}
     </form>
   );
 }

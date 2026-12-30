@@ -6749,6 +6749,14 @@
         "organizationNotFound": "Hindi nahanap ang organisasyon.",
         "alreadyPartner": "May partner access na ang may-ari na ito, i-edit ito mula sa listahan."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Ginagamit na ang maikling pangalan",
+      "shortNameDescription": "Ginagamit na ang maikling pangalang {shortName} ng:",
+      "handleTitle": "Mayroon nang ganitong handle",
+      "handleDescription": "Mayroon nang handle na {handle}. Tiyaking hindi ito ang parehong tao:",
+      "confirm": "I-save pa rin",
+      "cancel": "Kanselahin"
     }
   },
   "dashboard": {

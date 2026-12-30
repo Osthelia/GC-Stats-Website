@@ -6733,6 +6733,14 @@
         "organizationNotFound": "ไม่พบองค์กร",
         "alreadyPartner": "เจ้าของรายนี้มีสิทธิ์พาร์ทเนอร์อยู่แล้ว แก้ไขได้จากรายการ"
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "ชื่อย่อนี้ถูกใช้แล้ว",
+      "shortNameDescription": "ชื่อย่อ {shortName} ถูกใช้แล้วโดย:",
+      "handleTitle": "มีชื่อในวงการนี้อยู่แล้ว",
+      "handleDescription": "มีชื่อในวงการ {handle} อยู่แล้ว โปรดตรวจสอบว่าไม่ใช่คนเดียวกัน:",
+      "confirm": "บันทึกต่อไป",
+      "cancel": "ยกเลิก"
     }
   },
   "dashboard": {

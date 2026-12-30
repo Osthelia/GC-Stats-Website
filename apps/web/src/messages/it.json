@@ -6745,6 +6745,14 @@
         "organizationNotFound": "Organizzazione non trovata.",
         "alreadyPartner": "Questo proprietario ha già l'accesso partner, modificalo dall'elenco."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Nome breve già in uso",
+      "shortNameDescription": "Il nome breve {shortName} è già usato da:",
+      "handleTitle": "Il nickname esiste già",
+      "handleDescription": "Il nickname {handle} esiste già. Verifica che non sia la stessa persona:",
+      "confirm": "Salva comunque",
+      "cancel": "Annulla"
     }
   },
   "dashboard": {

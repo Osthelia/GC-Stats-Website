@@ -11,7 +11,7 @@
 
 "use server";
 
-import { and, eq, ne } from "drizzle-orm";
+import { and, asc, eq, ne, sql } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { adminDb as db } from "@gc-stats/db/client";
 import { sharedPeople, PERMISSIONS, gameTables, lolPeople, lolPersonAccounts } from "@gc-stats/db";
@@ -263,6 +263,19 @@ export type { PersonPickerResult } from "@/lib/person-search";
 export async function searchPeople(game: GameSlug, query: string): Promise<PersonPickerResult[]> {
   await requireActorAccess(game);
   return searchPeopleQuery(game, query, undefined, undefined, "exclude", "all");
+}
+
+/** People who already have this handle in any game (same comparison as the duplicates page), for the warning before one more is created. */
+export async function findPeopleWithHandle(game: GameSlug, handle: string): Promise<{ id: number; handle: string }[]> {
+  await requireAdminActorId(game, PERMISSIONS.playersCreate);
+  const value = handle.trim();
+  if (!value) return [];
+  return db
+    .select({ id: sharedPeople.id, handle: sharedPeople.handle })
+    .from(sharedPeople)
+    .where(sql`lower(${sharedPeople.handle}) = lower(${value})`)
+    .orderBy(asc(sharedPeople.id))
+    .limit(10);
 }
 
 export type CreatePlayerInput = { handle: string; countryCode: string; vlrId: string; teamId: string };

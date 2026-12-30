@@ -6745,6 +6745,14 @@
         "organizationNotFound": "Organizasyon bulunamadı.",
         "alreadyPartner": "Bu sahibin zaten ortak erişimi var, listeden düzenleyin."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Kısa isim zaten kullanılıyor",
+      "shortNameDescription": "{shortName} kısa ismini zaten kullanan:",
+      "handleTitle": "Bu kullanıcı adı zaten var",
+      "handleDescription": "{handle} kullanıcı adı zaten var. Aynı kişi olmadığından emin olun:",
+      "confirm": "Yine de kaydet",
+      "cancel": "İptal"
     }
   },
   "dashboard": {

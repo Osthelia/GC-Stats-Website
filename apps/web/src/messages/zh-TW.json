@@ -6737,6 +6737,14 @@
         "organizationNotFound": "找不到組織。",
         "alreadyPartner": "此擁有者已有合作夥伴存取權，請在清單中編輯。"
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "簡稱已被使用",
+      "shortNameDescription": "簡稱 {shortName} 已被以下戰隊使用：",
+      "handleTitle": "該使用者名稱已存在",
+      "handleDescription": "使用者名稱 {handle} 已存在。請確認不是同一個人：",
+      "confirm": "仍然儲存",
+      "cancel": "取消"
     }
   },
   "dashboard": {

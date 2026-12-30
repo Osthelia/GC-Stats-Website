@@ -6748,6 +6748,14 @@
         "organizationNotFound": "Organisation nicht gefunden.",
         "alreadyPartner": "Dieser Inhaber hat bereits Partnerzugang, bearbeite ihn in der Liste."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Kurzname bereits vergeben",
+      "shortNameDescription": "Der Kurzname {shortName} wird bereits verwendet von:",
+      "handleTitle": "Handle existiert bereits",
+      "handleDescription": "Das Handle {handle} existiert bereits. Prüfe, ob es sich um dieselbe Person handelt:",
+      "confirm": "Trotzdem speichern",
+      "cancel": "Abbrechen"
     }
   },
   "dashboard": {

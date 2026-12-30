@@ -6745,6 +6745,14 @@
         "organizationNotFound": "Organization not found.",
         "alreadyPartner": "This owner already has partner access, edit it from the list."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Short name already taken",
+      "shortNameDescription": "The short name {shortName} is already used by:",
+      "handleTitle": "Handle already exists",
+      "handleDescription": "The handle {handle} already exists. Check that this is not the same person:",
+      "confirm": "Save anyway",
+      "cancel": "Cancel"
     }
   },
   "dashboard": {

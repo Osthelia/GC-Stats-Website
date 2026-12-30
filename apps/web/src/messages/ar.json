@@ -6741,6 +6741,14 @@
         "organizationNotFound": "المنظمة غير موجودة.",
         "alreadyPartner": "لدى هذا المالك وصول شريك بالفعل، عدّله من القائمة."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "الاسم المختصر مستخدم بالفعل",
+      "shortNameDescription": "الاسم المختصر {shortName} مستخدم بالفعل من قبل:",
+      "handleTitle": "الاسم المستعار موجود بالفعل",
+      "handleDescription": "الاسم المستعار {handle} موجود بالفعل. تأكد من أنه ليس الشخص نفسه:",
+      "confirm": "الحفظ على أي حال",
+      "cancel": "إلغاء"
     }
   },
   "dashboard": {
