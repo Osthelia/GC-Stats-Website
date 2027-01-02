@@ -11,6 +11,7 @@
 import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { GameMark } from "@/components/game-switch-tabs";
 import { GcStatsWordmark } from "@/components/site/gc-stats-wordmark";
 import { GAMES, type GameSlug } from "@gc-stats/db/game";
 import { withGame } from "@/lib/game-href";
@@ -140,8 +141,11 @@ export function AdminSidebar({
         </SidebarGroup>
 
         {gameGroups.map(({ game, items }) => (
-          <SidebarCollapsibleGroup key={game} label={tGame(game)}>
+          <SidebarCollapsibleGroup key={game} label={tGame(game)} className="group-data-[collapsible=icon]:border-b">
             <SidebarGroupContent>
+              <div title={tGame(game)} className="hidden justify-center pb-2 text-muted-foreground group-data-[collapsible=icon]:flex">
+                <GameMark game={game} />
+              </div>
               <SidebarMenu>
                 {items.map((item) => {
                   const href = withGame(item.href, game);
