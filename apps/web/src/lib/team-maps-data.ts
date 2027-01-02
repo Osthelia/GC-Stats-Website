@@ -16,6 +16,7 @@ import { alias } from "drizzle-orm/pg-core";
 import { db } from "@gc-stats/db/client";
 import { gameTables, valorantTables, valorantTablesOf } from "@gc-stats/db";
 import type { TournamentMapPickRate } from "@/lib/tournament-maps-data";
+import { buildTeamDisplayResolver, entrantDisplayAt } from "@/lib/historical-team-display";
 import { mapsFilterConditions, type MapsFilters } from "@/lib/maps-filters";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -289,6 +290,7 @@ export async function getTeamMapCompMatches(
       matchId: matches.id,
       scheduledAt: matches.scheduledAt,
       opponent: opponent.displayName,
+      opponentTeamId: opponent.teamId,
     })
     .from(mapPlayerStats)
     .innerJoin(maps, eq(maps.id, mapPlayerStats.mapId))
@@ -306,14 +308,19 @@ export async function getTeamMapCompMatches(
         ...mapsFilterConditions(game, filters),
       ),
     )
-    .groupBy(maps.id, mapPlayerStats.entrantId, matches.id, opponent.displayName)
+    .groupBy(maps.id, mapPlayerStats.entrantId, matches.id, opponent.id)
     .having(sql`${draftedAgents()} @> ${wanted} and ${draftedAgents()} <@ ${wanted}`)
     .orderBy(sql`${matches.scheduledAt} desc nulls last`);
 
+  const resolver = await buildTeamDisplayResolver(
+    game,
+    rows.map((r) => r.opponentTeamId).filter((id): id is number => id !== null),
+  );
   return rows.map((r) => {
     const isEntrantA = r.entrantAId === r.entrantId;
+    const opponentName = r.opponent !== null ? entrantDisplayAt(resolver, r.opponentTeamId, r.opponent, r.scheduledAt).name : "?";
     const ownScore = (isEntrantA ? r.teamAScore : r.teamBScore) ?? 0;
     const oppScore = (isEntrantA ? r.teamBScore : r.teamAScore) ?? 0;
-    return { matchId: r.matchId, opponent: r.opponent ?? "?", ownScore, oppScore, won: ownScore > oppScore, scheduledAt: r.scheduledAt };
+    return { matchId: r.matchId, opponent: opponentName, ownScore, oppScore, won: ownScore > oppScore, scheduledAt: r.scheduledAt };
   });
 }

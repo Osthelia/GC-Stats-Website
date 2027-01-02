@@ -16,7 +16,7 @@ import { alias } from "drizzle-orm/pg-core";
 import { db } from "@gc-stats/db/client";
 import { gameTables, leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
 import { buildChampionStatRows, compareByLanes, sortPatchesNewestFirst, type ChampionStatRow, type LeagueRole } from "@gc-stats/lol-stats-engine";
-import { getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
+import { buildTeamDisplayResolver, entrantDisplayAt, tournamentDisplayDate } from "@/lib/historical-team-display";
 import { getChampionIconLookup } from "@/lib/data-dragon-client";
 import { normalizeRegion } from "@/lib/tournament-regions";
 import { forfeitWinnerId } from "@/lib/forfeit-winner";
@@ -138,8 +138,8 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
 
   const entrantIds = entrantRows.map((e) => e.id);
   const teamIds = [...new Set(entrantRows.map((e) => e.teamId).filter((id): id is number => id != null))];
-  const [logosByTeamId, sourceByEntrant, stageSourceByEntrant, lockedRows, [tournament]] = await Promise.all([
-    getCurrentLogoUrlsThemed("team", teamIds, game),
+  const [resolver, sourceByEntrant, stageSourceByEntrant, lockedRows, [tournament]] = await Promise.all([
+    buildTeamDisplayResolver(game, teamIds),
     resolveEntrantQualificationSources(game, db, tournamentId, entrantRows),
     // Only fills in where the admin made no choice, "none" included.
     stageId != null
@@ -156,10 +156,7 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
       .innerJoin(people, eq(people.id, entrantMembers.personId))
       .where(inArray(entrantMembers.entrantId, entrantIds))
       .orderBy(people.handle),
-    // League lanes of a roster before its first game come from the roster entries covering the start date.
-    gameHasLanes(game)
-      ? db.select({ startDate: tournaments.startDate }).from(tournaments).where(eq(tournaments.id, tournamentId)).limit(1)
-      : Promise.resolve([]),
+    db.select({ startDate: tournaments.startDate, endDate: tournaments.endDate }).from(tournaments).where(eq(tournaments.id, tournamentId)).limit(1),
   ]);
 
   // Whoever has played for the entrant: the players of its maps or of its games.
@@ -174,9 +171,10 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
   );
 
   // League rosters show the lanes of each player, ordered Top to Support.
+  // Those of a roster before its first game come from the roster entries covering the start date.
   const rosterRows = [...lockedRows, ...fallbackRows];
   let lanesByEntrantAndPerson = new Map<string, LeagueRole[]>();
-  if (tournament && rosterRows.length > 0) {
+  if (gameHasLanes(game) && tournament && rosterRows.length > 0) {
     const teamIdByEntrant = new Map(entrantRows.map((e) => [e.id, e.teamId]));
     lanesByEntrantAndPerson = await getTournamentLanes(
       tournamentId,
@@ -197,17 +195,21 @@ export async function getTournamentParticipants(game: GameSlug, tournamentId: nu
   }
   for (const roster of rosterByEntrant.values()) roster.sort((a, b) => roleRank(a.role) - roleRank(b.role) || compareByLanes(a.lanes, b.lanes));
 
-  return entrantRows.map((e) => ({
-    entrantId: e.id,
-    teamId: e.isGhost ? null : e.teamId,
-    displayName: e.displayName,
-    shortName: e.shortName,
-    logoUrl: e.teamId ? (logosByTeamId.get(e.teamId)?.dark ?? null) : null,
-    logoUrlLight: e.teamId ? (logosByTeamId.get(e.teamId)?.light ?? null) : null,
-    seed: e.seed,
-    qualificationSource: sourceByEntrant.get(e.id) ?? stageSourceByEntrant.get(e.id) ?? null,
-    roster: rosterByEntrant.get(e.id) ?? [],
-  }));
+  const displayDate = tournament ? tournamentDisplayDate(tournament.startDate, tournament.endDate) : null;
+  return entrantRows.map((e) => {
+    const { name, logoUrl, logoUrlLight } = entrantDisplayAt(resolver, e.teamId, e.displayName, displayDate);
+    return {
+      entrantId: e.id,
+      teamId: e.isGhost ? null : e.teamId,
+      displayName: name,
+      shortName: e.shortName,
+      logoUrl,
+      logoUrlLight,
+      seed: e.seed,
+      qualificationSource: sourceByEntrant.get(e.id) ?? stageSourceByEntrant.get(e.id) ?? null,
+      roster: rosterByEntrant.get(e.id) ?? [],
+    };
+  });
 }
 
 const TOURNAMENT_MATCH_STATUS: Record<string, HomeMatch["status"]> = { pending: "upcoming", live: "live", completed: "finished" };
@@ -398,20 +400,16 @@ export async function getTournamentMatches(
   if (rows.length === 0) return [];
 
   const teamIds = [...new Set(rows.flatMap((r) => [r.aTeamId, r.bTeamId]).filter((id): id is number => id != null))];
-  const logosByTeamId = await getCurrentLogoUrlsThemed("team", teamIds, game);
-  const side = (name: string | null, teamId: number | null, shortName: string | null) =>
-    name === null
-      ? { name: "?", tag: "?", logoUrl: null, logoUrlLight: null }
-      : {
-          name,
-          tag: teamId ? (shortName ?? "?") : "?",
-          logoUrl: teamId ? (logosByTeamId.get(teamId)?.dark ?? null) : null,
-          logoUrlLight: teamId ? (logosByTeamId.get(teamId)?.light ?? null) : null,
-        };
+  const resolver = await buildTeamDisplayResolver(game, teamIds);
+  const side = (name: string | null, teamId: number | null, shortName: string | null, at: Date) => {
+    if (name === null) return { name: "?", tag: "?", logoUrl: null, logoUrlLight: null };
+    return { ...entrantDisplayAt(resolver, teamId, name, at), tag: shortName ?? "?" };
+  };
 
   return rows.map((r) => {
-    const a = side(r.aName, r.aTeamId, r.aShortName);
-    const b = side(r.bName, r.bTeamId, r.bShortName);
+    const at = r.scheduledAt ?? new Date();
+    const a = side(r.aName, r.aTeamId, r.aShortName, at);
+    const b = side(r.bName, r.bTeamId, r.bShortName, at);
     const status = TOURNAMENT_MATCH_STATUS[r.status] ?? "upcoming";
     const leader = status === "upcoming" || r.scoreA == null || r.scoreB == null || r.scoreA === r.scoreB ? null : r.scoreA > r.scoreB ? "a" : "b";
 
@@ -453,7 +451,7 @@ export type TournamentMatchesFilterOptions = {
  * registered team, and every map actually played (completed maps only).
  */
 export async function getTournamentMatchesFilterOptions(game: GameSlug, tournamentId: number): Promise<TournamentMatchesFilterOptions> {
-  const { entrants, matches, stageContainers, stages } = gameTables(game);
+  const { entrants, matches, stageContainers, stages, tournaments } = gameTables(game);
   const [stageRows, roundRows, teamRows, mapRows] = await Promise.all([
     db.select({ id: stages.id, name: stages.name }).from(stages).where(eq(stages.tournamentId, tournamentId)).orderBy(stages.sequenceOrder),
     db
@@ -463,8 +461,9 @@ export async function getTournamentMatchesFilterOptions(game: GameSlug, tourname
       .innerJoin(stages, eq(stages.id, stageContainers.stageId))
       .where(and(eq(stages.tournamentId, tournamentId), isNotNull(matches.label))),
     db
-      .select({ id: entrants.teamId, name: entrants.displayName })
+      .select({ id: entrants.teamId, name: entrants.displayName, startDate: tournaments.startDate, endDate: tournaments.endDate })
       .from(entrants)
+      .innerJoin(tournaments, eq(tournaments.id, entrants.tournamentId))
       .where(and(eq(entrants.tournamentId, tournamentId), isNotNull(entrants.teamId)))
       .orderBy(sql`${entrants.seed} nulls last`, entrants.id),
     gameHasMaps(game)
@@ -481,13 +480,21 @@ export async function getTournamentMatchesFilterOptions(game: GameSlug, tourname
       : Promise.resolve([] as { mapName: string | null }[]),
   ]);
 
+  const registeredTeams = teamRows.flatMap((r) => (r.id !== null ? [{ ...r, id: r.id }] : []));
+  const resolver = await buildTeamDisplayResolver(
+    game,
+    registeredTeams.map((r) => r.id),
+  );
   return {
     stages: stageRows,
     rounds: roundRows
       .map((r) => r.label)
       .filter((l): l is string => !!l)
       .sort(),
-    teams: teamRows.filter((r): r is { id: number; name: string } => r.id != null),
+    teams: registeredTeams.map((r) => ({
+      id: r.id,
+      name: entrantDisplayAt(resolver, r.id, r.name, tournamentDisplayDate(r.startDate, r.endDate)).name,
+    })),
     maps: mapRows
       .map((r) => r.mapName)
       .filter((m): m is string => !!m)
@@ -564,7 +571,7 @@ export type TournamentStatsPlayerMeta = {
  * per explicit user decision.
  */
 export async function getTournamentStatsPlayerMeta(game: GameSlug, scope: SQLWrapper): Promise<Map<number, TournamentStatsPlayerMeta>> {
-  const { entrants, teams } = gameTables(game);
+  const { entrants, teams, tournaments } = gameTables(game);
   const { mapPlayerStats } = valorantTablesOf(game);
   const [agentRows, entrantRows] = await Promise.all([
     db
@@ -579,12 +586,15 @@ export async function getTournamentStatsPlayerMeta(game: GameSlug, scope: SQLWra
         teamId: entrants.teamId,
         displayName: entrants.displayName,
         isGhost: teams.isGhost,
+        startDate: tournaments.startDate,
+        endDate: tournaments.endDate,
       })
       .from(mapPlayerStats)
       .innerJoin(entrants, eq(entrants.id, mapPlayerStats.entrantId))
+      .innerJoin(tournaments, eq(tournaments.id, entrants.tournamentId))
       .leftJoin(teams, eq(teams.id, entrants.teamId))
       .where(inArray(mapPlayerStats.id, scope))
-      .groupBy(mapPlayerStats.personId, entrants.id, teams.id)
+      .groupBy(mapPlayerStats.personId, entrants.id, teams.id, tournaments.id)
       .orderBy(mapPlayerStats.personId, desc(sql`count(*)`), entrants.id),
   ]);
 
@@ -596,18 +606,19 @@ export async function getTournamentStatsPlayerMeta(game: GameSlug, scope: SQLWra
     else agentsByPerson.set(r.personId, [r.agentName]);
   }
   const teamIds = [...new Set(entrantRows.map((e) => e.teamId).filter((id): id is number => id != null))];
-  const logosByTeamId = await getCurrentLogoUrlsThemed("team", teamIds, game);
+  const resolver = await buildTeamDisplayResolver(game, teamIds);
 
   const result = new Map<number, TournamentStatsPlayerMeta>();
   for (const entrant of entrantRows) {
     if (entrant.personId == null) continue;
     const personId = entrant.personId;
+    const team = entrantDisplayAt(resolver, entrant.teamId, entrant.displayName, tournamentDisplayDate(entrant.startDate, entrant.endDate));
     result.set(personId, {
       agents: (agentsByPerson.get(personId) ?? []).sort(),
       teamId: entrant.isGhost ? null : entrant.teamId,
-      teamName: entrant.displayName,
-      logoUrl: entrant.teamId != null ? (logosByTeamId.get(entrant.teamId)?.dark ?? null) : null,
-      logoUrlLight: entrant.teamId != null ? (logosByTeamId.get(entrant.teamId)?.light ?? null) : null,
+      teamName: team.name,
+      logoUrl: team.logoUrl,
+      logoUrlLight: team.logoUrlLight,
     });
   }
   return result;
@@ -682,7 +693,7 @@ export async function getTournamentPatches(game: GameSlug, tournamentId: number)
  * (`scope`). A player who appeared under two entrants is attributed to the one they have the most game rows for.
  */
 export async function getLeagueStatsPlayerMeta(game: GameSlug, scope: SQLWrapper): Promise<Map<number, LeagueStatsPlayerMeta>> {
-  const { entrants, teams } = gameTables(game);
+  const { entrants, teams, tournaments } = gameTables(game);
   const { gamePlayerStats } = leagueTablesOf(game);
   const played = count();
   const [championRows, entrantRows, iconUrlOf] = await Promise.all([
@@ -700,12 +711,15 @@ export async function getLeagueStatsPlayerMeta(game: GameSlug, scope: SQLWrapper
         teamId: entrants.teamId,
         displayName: entrants.displayName,
         isGhost: teams.isGhost,
+        startDate: tournaments.startDate,
+        endDate: tournaments.endDate,
       })
       .from(gamePlayerStats)
       .innerJoin(entrants, eq(entrants.id, gamePlayerStats.entrantId))
+      .innerJoin(tournaments, eq(tournaments.id, entrants.tournamentId))
       .leftJoin(teams, eq(teams.id, entrants.teamId))
       .where(inArray(gamePlayerStats.id, scope))
-      .groupBy(gamePlayerStats.personId, entrants.id, teams.id)
+      .groupBy(gamePlayerStats.personId, entrants.id, teams.id, tournaments.id)
       .orderBy(gamePlayerStats.personId, desc(count()), entrants.id),
     getChampionIconLookup(),
   ]);
@@ -720,17 +734,18 @@ export async function getLeagueStatsPlayerMeta(game: GameSlug, scope: SQLWrapper
     else championsByPerson.set(r.personId, [champion]);
   }
   const teamIds = [...new Set(entrantRows.map((e) => e.teamId).filter((id): id is number => id != null))];
-  const logosByTeamId = await getCurrentLogoUrlsThemed("team", teamIds, game);
+  const resolver = await buildTeamDisplayResolver(game, teamIds);
 
   const result = new Map<number, LeagueStatsPlayerMeta>();
   for (const entrant of entrantRows) {
     if (entrant.personId == null) continue;
+    const team = entrantDisplayAt(resolver, entrant.teamId, entrant.displayName, tournamentDisplayDate(entrant.startDate, entrant.endDate));
     result.set(entrant.personId, {
       champions: championsByPerson.get(entrant.personId) ?? [],
       teamId: entrant.isGhost ? null : entrant.teamId,
-      teamName: entrant.displayName,
-      logoUrl: entrant.teamId != null ? (logosByTeamId.get(entrant.teamId)?.dark ?? null) : null,
-      logoUrlLight: entrant.teamId != null ? (logosByTeamId.get(entrant.teamId)?.light ?? null) : null,
+      teamName: team.name,
+      logoUrl: team.logoUrl,
+      logoUrlLight: team.logoUrlLight,
     });
   }
   return result;

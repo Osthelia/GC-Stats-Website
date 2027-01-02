@@ -13,7 +13,7 @@
 import { inArray } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
-import { getEntityLogosBatch, themedLogoUrlsAt, type AdminLogoEntry, type ThemedLogoUrls } from "@/lib/admin-logos";
+import { getEntityLogosBatch, themedLogoUrls, themedLogoUrlsAt, type AdminLogoEntry, type ThemedLogoUrls } from "@/lib/admin-logos";
 import { rangeLower, rangeUpper } from "@/lib/daterange";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -35,6 +35,24 @@ export type TeamDisplayResolver = {
   /** Raw logo rows, for callers that need another URL shape than `logosAt`. */
   logoEntriesOf(teamId: number): AdminLogoEntry[];
 };
+
+/** The date deciding the team names and logos of a whole tournament: its last day, else its first, null when both are unknown. */
+export function tournamentDisplayDate(startDate: string | null, endDate: string | null): Date | null {
+  const day = endDate ?? startDate;
+  return day ? new Date(`${day.slice(0, 10)}T00:00:00.000Z`) : null;
+}
+
+/** An entrant's name and logos as of `at`. Without a date: its registered name and the current logos. */
+export function entrantDisplayAt(
+  resolver: TeamDisplayResolver,
+  teamId: number | null,
+  registeredName: string,
+  at: Date | null,
+): { name: string; logoUrl: string | null; logoUrlLight: string | null } {
+  if (teamId === null) return { name: registeredName, logoUrl: null, logoUrlLight: null };
+  const logos = at ? resolver.logosAt(teamId, at) : themedLogoUrls(resolver.logoEntriesOf(teamId), "team");
+  return { name: at ? resolver.nameAt(teamId, at, registeredName) : registeredName, logoUrl: logos.dark, logoUrlLight: logos.light };
+}
 
 /**
  * Batched resolver for a team's name/logo as they were at a given point in time — what
