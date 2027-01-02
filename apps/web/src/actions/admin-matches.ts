@@ -22,6 +22,7 @@ import { matchTag } from "@/lib/cache-tags";
 import { usesStageScope } from "@/lib/bracket/config-types";
 import { resolveMatch, resolveDoubleForfeit, MatchResolutionValidationError } from "@/lib/bracket/match-resolution-service";
 import { maybeAutoCompleteMatchFromMaps, type MatchSyncWarning } from "@/lib/bracket/auto-complete-match";
+import { reopenMatchResult } from "@/lib/bracket/reopen-match-result";
 import { syncGroupRecordsFromMatches } from "@/lib/bracket/group-progression";
 import { MAP_OPTIONS, MAP_UNKNOWN, VALORANT_MAP_POOL } from "@/lib/valorant-maps";
 import { VALORANT_AGENTS } from "@/lib/valorant-agents";
@@ -80,9 +81,9 @@ export type MatchDetailsInput = {
   label: string;
 };
 /** `completed`: the match was decided again from its games, after one of its teams was replaced or changed slot. `syncFailed`: that failed, the match has no result now.
- * `score`: the score after that, null when the teams did not change. */
+ * `score`: the score after that, null when the teams did not change. `nextMatchStarted`: a match fed by the old result has started, so its teams were left as they are. */
 export type MatchDetailsResult =
-  | { ok: true; completed: boolean; syncFailed: boolean; score: { a: number | null; b: number | null } | null }
+  | { ok: true; completed: boolean; syncFailed: boolean; score: { a: number | null; b: number | null } | null; nextMatchStarted: boolean }
   | { ok: false; fieldErrors: MatchDetailsFieldErrors };
 
 export async function updateMatchDetails(game: GameSlug, matchId: number, input: MatchDetailsInput): Promise<MatchDetailsResult> {
@@ -174,7 +175,12 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
     patch: input.patch.trim() || null,
     label: input.label.trim() || null,
   };
-  const teamsMoved = await db.transaction(async (tx) => {
+  // The result of a reopened bracket match has already put its teams in the next matches. When one of them leaves the
+  // match, it has to leave those too, the new result fills them again.
+  const teamLeft = [existing.entrantAId, existing.entrantBId].some((id) => id !== null && id !== input.entrantAId && id !== input.entrantBId);
+  const takeBackResult = !locked && teamLeft && existing.winnerId !== null;
+  const { teamsMoved, nextMatchStarted } = await db.transaction(async (tx) => {
+    const takenBack = !takeBackResult || (await reopenMatchResult(game, matchId, tx));
     await tx.update(matches).set(values).where(eq(matches.id, matchId));
     const moved = locked
       ? false
@@ -184,7 +190,7 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
     if (Object.keys(changes).length > 0) {
       await logActivity({ game, subject: "match", subjectId: matchId, event: "updated", description: `Updated match #${matchId}`, actorUserId, changes }, tx);
     }
-    return moved;
+    return { teamsMoved: moved, nextMatchStarted: !takenBack };
   });
   let completed = false;
   let syncFailed = false;
@@ -203,7 +209,7 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
   updateTag(matchTag(game, matchId));
   if (gameHasDataDragon(game) && values.patch !== null) after(() => ensurePatchCatalog(values.patch));
 
-  return { ok: true, completed, syncFailed, score };
+  return { ok: true, completed, syncFailed, score, nextMatchStarted };
 }
 
 export type DeleteMatchResult = { ok: true } | { ok: false; error: "notFound" | "completedLocked" };

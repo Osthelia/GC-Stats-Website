@@ -4751,6 +4751,7 @@
         "saving": "Zapisywanie…",
         "detailsSaveSuccess": "Mecz zaktualizowany.",
         "scoreSyncFailed": "Drużyny zapisano, ale nie udało się obliczyć wyniku na podstawie gier. Sprawdź wynik tego meczu.",
+        "nextMatchStarted": "Następny mecz już się rozpoczął, więc jego drużyny nie zostały zmienione. Sprawdź, czy nadal są poprawne.",
         "typedScoreIgnored": "Wpisany wynik nie został użyty: zapisane gry już rozstrzygają ten mecz.",
         "detailsError": {
           "required": "To pole jest wymagane.",

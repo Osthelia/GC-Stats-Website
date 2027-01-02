@@ -4733,6 +4733,7 @@
         "saving": "保存中…",
         "detailsSaveSuccess": "比赛已更新。",
         "scoreSyncFailed": "队伍已保存，但无法根据对局计算比分。请检查本场比赛的结果。",
+        "nextMatchStarted": "下一场比赛已经开始，因此未更改其队伍。请检查队伍是否仍然正确。",
         "typedScoreIgnored": "未使用您输入的比分：已记录的对局已决定本场比赛的结果。",
         "detailsError": {
           "required": "此字段为必填项。",

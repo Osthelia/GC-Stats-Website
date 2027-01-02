@@ -4740,6 +4740,7 @@
         "saving": "저장 중…",
         "detailsSaveSuccess": "경기가 업데이트되었습니다.",
         "scoreSyncFailed": "팀은 저장되었지만 게임에서 점수를 계산하지 못했습니다. 이 경기의 결과를 확인하세요.",
+        "nextMatchStarted": "다음 경기가 이미 시작되어 해당 경기의 팀은 변경되지 않았습니다. 팀이 여전히 올바른지 확인하세요.",
         "typedScoreIgnored": "입력한 점수는 사용되지 않았습니다. 기록된 게임으로 이 경기의 결과가 이미 결정되었습니다.",
         "detailsError": {
           "required": "필수 항목입니다.",

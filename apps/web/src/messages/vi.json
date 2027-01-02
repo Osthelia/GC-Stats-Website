@@ -4752,6 +4752,7 @@
         "saving": "Đang lưu…",
         "detailsSaveSuccess": "Đã cập nhật trận đấu.",
         "scoreSyncFailed": "Đã lưu các đội, nhưng không thể tính tỷ số từ các ván đấu. Hãy kiểm tra kết quả trận đấu này.",
+        "nextMatchStarted": "Trận đấu tiếp theo đã bắt đầu nên các đội của trận đó không được thay đổi. Hãy kiểm tra xem chúng còn đúng không.",
         "typedScoreIgnored": "Tỷ số bạn nhập không được sử dụng: các ván đấu đã ghi đã quyết định trận đấu này.",
         "detailsError": {
           "required": "Trường này là bắt buộc.",

@@ -25,12 +25,12 @@ type FedSlot = { matchId: number; slot: "a" | "b"; onlyOwnEntrants: boolean };
 /**
  * Puts a completed match back to pending, without score or winner, and takes back its propagation (bracket slots,
  * qualifications, group records, container and stage status). Returns false and changes nothing when a match fed by
- * the result (or a later Swiss round) has already started.
+ * the result (or a later Swiss round) has already started. Pass the transaction to run in when there is one.
  */
-export async function reopenMatchResult(game: GameSlug, matchId: number): Promise<boolean> {
+export async function reopenMatchResult(game: GameSlug, matchId: number, client: Pick<typeof db, "transaction"> = db): Promise<boolean> {
   const { matches, stages, stageContainers, stageQualifications, qualificationResults, bracketEdges, groupEntries } = gameTables(game);
 
-  return db.transaction(async (tx) => {
+  return client.transaction(async (tx) => {
     const [match] = await tx.select().from(matches).where(eq(matches.id, matchId));
     if (!match) return false;
     const [container] = await tx.select().from(stageContainers).where(eq(stageContainers.id, match.containerId));

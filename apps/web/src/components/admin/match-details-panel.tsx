@@ -106,6 +106,7 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
         setDetailsErrors(detailsResult.fieldErrors);
         return;
       }
+      if (detailsResult.nextMatchStarted) toast.warning(t("nextMatchStarted"));
 
       // Changing a team emptied the fields, but its games can give the same score as before. The form is not built again then.
       if (detailsResult.score && scoreA.trim() === "" && scoreB.trim() === "") {

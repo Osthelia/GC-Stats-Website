@@ -4758,6 +4758,7 @@
         "saving": "Enregistrement…",
         "detailsSaveSuccess": "Match mis à jour.",
         "scoreSyncFailed": "Les équipes ont été enregistrées, mais le score n'a pas pu être calculé à partir des parties. Vérifiez le résultat de ce match.",
+        "nextMatchStarted": "Le match suivant a déjà commencé, ses équipes n'ont donc pas été modifiées. Vérifiez qu'elles sont toujours correctes.",
         "typedScoreIgnored": "Le score saisi n'a pas été utilisé : les parties enregistrées décident déjà de ce match.",
         "detailsError": {
           "required": "Ce champ est requis.",

@@ -4751,6 +4751,7 @@
         "saving": "Salvando…",
         "detailsSaveSuccess": "Partida atualizada.",
         "scoreSyncFailed": "As equipas foram guardadas, mas não foi possível calcular o placar a partir dos jogos. Verifique o resultado desta partida.",
+        "nextMatchStarted": "A partida seguinte já começou, por isso as suas equipas não foram alteradas. Verifique se ainda estão corretas.",
         "typedScoreIgnored": "O placar introduzido não foi usado: os jogos registados já decidem esta partida.",
         "detailsError": {
           "required": "Este campo é obrigatório.",
