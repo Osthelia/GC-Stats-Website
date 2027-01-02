@@ -28,7 +28,7 @@ export function CreateTeamDialog() {
   const t = useTranslations("admin.teams");
   const tWarning = useTranslations("admin.duplicateWarning");
   const router = useRouter();
-  const { confirmDuplicates, dialog: duplicateDialog } = useDuplicateWarning();
+  const { confirmDuplicates, checking, dialog: duplicateDialog } = useDuplicateWarning();
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [fieldErrors, setFieldErrors] = useState<CreateTeamFieldErrors>({});
@@ -51,7 +51,7 @@ export function CreateTeamDialog() {
     const save = await confirmDuplicates({
       title: tWarning("shortNameTitle"),
       description: tWarning("shortNameDescription", { shortName: shortName.trim() }),
-      matches: await findTeamsWithShortName(game, shortName),
+      findMatches: () => findTeamsWithShortName(game, shortName),
     });
     if (!save) return;
 
@@ -89,7 +89,7 @@ export function CreateTeamDialog() {
         submitLabel={t("create.submit")}
         cancelLabel={t("create.cancel")}
         onSubmit={handleSubmit}
-        pending={isPending}
+        pending={isPending || checking}
       >
         <AdminField label={t("edit.fieldName")} htmlFor="create-team-name" required error={err("name")}>
           <Input id="create-team-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!fieldErrors.name} />

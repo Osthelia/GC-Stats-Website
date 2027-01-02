@@ -14,16 +14,27 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 
-type Warning = { title: string; description: string; matches: { id: number; name: string }[] };
+type Match = { id: number; name: string };
+type Warning = { title: string; description: string };
 
-/** `confirmDuplicates` resolves to true right away without matches, otherwise to the answer of the admin. */
+/**
+ * `confirmDuplicates` looks for matches and resolves to true right away without any, otherwise to the answer of the admin.
+ * `checking` is true until then: the form has to block its save button, or a second click saves twice.
+ */
 export function useDuplicateWarning() {
   const t = useTranslations("admin.duplicateWarning");
-  const [request, setRequest] = useState<(Warning & { resolve: (save: boolean) => void }) | null>(null);
+  const [request, setRequest] = useState<(Warning & { matches: Match[]; resolve: (save: boolean) => void }) | null>(null);
+  const [checking, setChecking] = useState(false);
 
-  function confirmDuplicates(warning: Warning): Promise<boolean> {
-    if (warning.matches.length === 0) return Promise.resolve(true);
-    return new Promise((resolve) => setRequest({ ...warning, resolve }));
+  async function confirmDuplicates({ findMatches, ...warning }: Warning & { findMatches: () => Promise<Match[]> }): Promise<boolean> {
+    setChecking(true);
+    try {
+      const matches = await findMatches();
+      if (matches.length === 0) return true;
+      return await new Promise<boolean>((resolve) => setRequest({ ...warning, matches, resolve }));
+    } finally {
+      setChecking(false);
+    }
   }
 
   function answer(save: boolean) {
@@ -50,5 +61,5 @@ export function useDuplicateWarning() {
       </ul>
     </AdminConfirmDialog>
   );
-  return { confirmDuplicates, dialog };
+  return { confirmDuplicates, checking, dialog };
 }

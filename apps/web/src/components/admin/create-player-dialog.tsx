@@ -29,7 +29,7 @@ export function CreatePlayerDialog() {
   const t = useTranslations("admin.players");
   const tWarning = useTranslations("admin.duplicateWarning");
   const router = useRouter();
-  const { confirmDuplicates, dialog: duplicateDialog } = useDuplicateWarning();
+  const { confirmDuplicates, checking, dialog: duplicateDialog } = useDuplicateWarning();
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [fieldErrors, setFieldErrors] = useState<CreatePlayerFieldErrors>({});
@@ -49,11 +49,10 @@ export function CreatePlayerDialog() {
 
   async function handleSubmit() {
     setFieldErrors({});
-    const people = await findPeopleWithHandle(game, handle);
     const save = await confirmDuplicates({
       title: tWarning("handleTitle"),
       description: tWarning("handleDescription", { handle: handle.trim() }),
-      matches: people.map((person) => ({ id: person.id, name: person.handle })),
+      findMatches: async () => (await findPeopleWithHandle(game, handle)).map((person) => ({ id: person.id, name: person.handle })),
     });
     if (!save) return;
 
@@ -91,7 +90,7 @@ export function CreatePlayerDialog() {
         submitLabel={t("create.submit")}
         cancelLabel={t("create.cancel")}
         onSubmit={handleSubmit}
-        pending={isPending}
+        pending={isPending || checking}
       >
         <AdminField label={t("edit.fieldHandle")} htmlFor="create-player-handle" required error={err("handle")}>
           <Input id="create-player-handle" value={handle} onChange={(e) => setHandle(e.target.value)} aria-invalid={!!fieldErrors.handle} />

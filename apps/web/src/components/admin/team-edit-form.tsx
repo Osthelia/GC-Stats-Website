@@ -36,7 +36,7 @@ export function TeamEditForm({ team }: { team: AdminTeamProfile }) {
   const t = useTranslations("admin.teams.edit");
   const tWarning = useTranslations("admin.duplicateWarning");
   const router = useRouter();
-  const { confirmDuplicates, dialog: duplicateDialog } = useDuplicateWarning();
+  const { confirmDuplicates, checking, dialog: duplicateDialog } = useDuplicateWarning();
   const [isPending, startTransition] = useTransition();
   const [errors, setErrors] = useState<TeamProfileFieldErrors>({});
 
@@ -62,7 +62,7 @@ export function TeamEditForm({ team }: { team: AdminTeamProfile }) {
       const save = await confirmDuplicates({
         title: tWarning("shortNameTitle"),
         description: tWarning("shortNameDescription", { shortName: shortName.trim() }),
-        matches: await findTeamsWithShortName(game, shortName, team.id),
+        findMatches: () => findTeamsWithShortName(game, shortName, team.id),
       });
       if (!save) return;
     }
@@ -226,8 +226,8 @@ export function TeamEditForm({ team }: { team: AdminTeamProfile }) {
       </div>
 
       <div className="flex justify-end">
-        <Button type="submit" disabled={isPending}>
-          {isPending && <Spinner />}
+        <Button type="submit" disabled={isPending || checking}>
+          {(isPending || checking) && <Spinner />}
           {t("save")}
         </Button>
       </div>
