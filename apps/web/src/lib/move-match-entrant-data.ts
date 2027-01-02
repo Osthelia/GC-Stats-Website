@@ -11,7 +11,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNotNull } from "drizzle-orm";
 import type { adminDb } from "@gc-stats/db/client";
 import { leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
 import { gameHasSeriesGames, type GameSlug } from "@gc-stats/db/game";
@@ -60,12 +60,18 @@ export async function moveMatchEntrantData(game: GameSlug, tx: Tx, matchId: numb
 async function moveLeagueData(game: GameSlug, tx: Tx, matchId: number, before: MatchSlots, after: MatchSlots): Promise<EntrantReplacement[]> {
   const { games, gamePlayerStats, gameTeamStats, gameDraft } = leagueTablesOf(game);
   const gameIds = tx.select({ id: games.id }).from(games).where(eq(games.matchId, matchId));
-  const recorded = await tx.selectDistinct({ id: gamePlayerStats.entrantId }).from(gamePlayerStats).where(inArray(gamePlayerStats.gameId, gameIds));
+  const players = await tx.selectDistinct({ id: gamePlayerStats.entrantId }).from(gamePlayerStats).where(inArray(gamePlayerStats.gameId, gameIds));
+  // A game entered by hand can have a draft or a winner without any player.
+  const draft = await tx.selectDistinct({ id: gameDraft.entrantId }).from(gameDraft).where(inArray(gameDraft.gameId, gameIds));
+  const winners = await tx
+    .selectDistinct({ id: games.winnerEntrantId })
+    .from(games)
+    .where(and(eq(games.matchId, matchId), isNotNull(games.winnerEntrantId)));
 
   const replacements = entrantReplacements(
     before,
     after,
-    recorded.map((r) => r.id),
+    [...players, ...draft, ...winners].flatMap((r) => r.id ?? []),
   );
   for (const { from, to } of replacements) {
     for (const table of [gamePlayerStats, gameTeamStats, gameDraft]) {
@@ -90,12 +96,14 @@ async function moveValorantData(game: GameSlug, tx: Tx, matchId: number, before:
   const { maps, mapPlayerStats, mapTeamRoundSummary, mapRoundsRaw, mapRoundPlayerLoadoutsRaw, matchVetos } = valorantTablesOf(game);
   const mapIds = tx.select({ id: maps.id }).from(maps).where(eq(maps.matchId, matchId));
   const roundIds = tx.select({ id: mapRoundsRaw.id }).from(mapRoundsRaw).where(inArray(mapRoundsRaw.mapId, mapIds));
-  const recorded = await tx.selectDistinct({ id: mapPlayerStats.entrantId }).from(mapPlayerStats).where(inArray(mapPlayerStats.mapId, mapIds));
+  const players = await tx.selectDistinct({ id: mapPlayerStats.entrantId }).from(mapPlayerStats).where(inArray(mapPlayerStats.mapId, mapIds));
+  // The veto is often saved before any map is played.
+  const veto = await tx.selectDistinct({ id: matchVetos.entrantId }).from(matchVetos).where(eq(matchVetos.matchId, matchId));
 
   const replacements = entrantReplacements(
     before,
     after,
-    recorded.map((r) => r.id),
+    [...players, ...veto].map((r) => r.id),
   );
   for (const { from, to } of replacements) {
     for (const table of [mapPlayerStats, mapTeamRoundSummary]) {

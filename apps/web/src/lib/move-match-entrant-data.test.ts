@@ -9,7 +9,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { valorantTablesOf } from "@gc-stats/db";
+import { leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
 import { entrantReplacements, moveMatchEntrantData, type MatchSlots } from "./move-match-entrant-data";
 
 describe("entrantReplacements", () => {
@@ -70,6 +70,18 @@ describe("moveMatchEntrantData", () => {
   it("swaps them once when the team is replaced in two saves", async () => {
     expect(await move([1, 2], [2, null])).toEqual({ moved: true, swapsScores: true, movesPlayersTo: undefined });
     expect(await move([2, null], [2, 3])).toEqual({ moved: true, swapsScores: false, movesPlayersTo: 3 });
+  });
+
+  it("finds a team whose slot was emptied in the veto or the draft when no player is recorded", async () => {
+    const { matchVetos } = valorantTablesOf("valorant");
+    const valorant = fakeTx(new Map([[matchVetos, [1, 2]]]));
+    await moveMatchEntrantData("valorant", valorant.tx, 1, [null, 2], [3, 2]);
+    expect(valorant.updates.find((u) => u.table === matchVetos)?.values).toEqual({ entrantId: 3 });
+
+    const { gameDraft } = leagueTablesOf("lol");
+    const league = fakeTx(new Map([[gameDraft, [1, 2]]]));
+    await moveMatchEntrantData("lol", league.tx, 1, [null, 2], [3, 2]);
+    expect(league.updates.find((u) => u.table === gameDraft)?.values).toEqual({ entrantId: 3 });
   });
 
   it("keeps the scores when the other team stays in its slot, and does nothing when no team changes", async () => {
