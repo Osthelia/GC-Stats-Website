@@ -361,6 +361,8 @@ export async function getTournamentMatches(
       entrantBId: matches.entrantBId,
       containerName: stageContainers.name,
       region: tournaments.region,
+      tournamentStartDate: tournaments.startDate,
+      tournamentEndDate: tournaments.endDate,
       aName: entrantA(game).displayName,
       aTeamId: entrantA(game).teamId,
       aShortName: teamA(game).shortName,
@@ -401,13 +403,14 @@ export async function getTournamentMatches(
 
   const teamIds = [...new Set(rows.flatMap((r) => [r.aTeamId, r.bTeamId]).filter((id): id is number => id != null))];
   const resolver = await buildTeamDisplayResolver(game, teamIds);
-  const side = (name: string | null, teamId: number | null, shortName: string | null, at: Date) => {
+  const side = (name: string | null, teamId: number | null, shortName: string | null, at: Date | null) => {
     if (name === null) return { name: "?", tag: "?", logoUrl: null, logoUrlLight: null };
     return { ...entrantDisplayAt(resolver, teamId, name, at), tag: shortName ?? "?" };
   };
 
   return rows.map((r) => {
-    const at = r.scheduledAt ?? new Date();
+    // Same date as the bracket, see buildStageView.
+    const at = r.scheduledAt ?? tournamentDisplayDate(r.tournamentStartDate, r.tournamentEndDate);
     const a = side(r.aName, r.aTeamId, r.aShortName, at);
     const b = side(r.bName, r.bTeamId, r.bShortName, at);
     const status = TOURNAMENT_MATCH_STATUS[r.status] ?? "upcoming";
