@@ -6762,6 +6762,7 @@
       "shortNameDescription": "Nama singkat {shortName} sudah dipakai oleh:",
       "handleTitle": "Handle sudah ada",
       "handleDescription": "Handle {handle} sudah ada. Pastikan ini bukan orang yang sama:",
+      "checkFailed": "Gagal memeriksa duplikat, tidak ada yang disimpan. Coba lagi.",
       "confirm": "Tetap simpan",
       "cancel": "Batal"
     }

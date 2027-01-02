@@ -6755,6 +6755,7 @@
       "shortNameDescription": "The short name {shortName} is already used by:",
       "handleTitle": "Handle already exists",
       "handleDescription": "The handle {handle} already exists. Check that this is not the same person:",
+      "checkFailed": "Could not check for duplicates, nothing was saved. Try again.",
       "confirm": "Save anyway",
       "cancel": "Cancel"
     }

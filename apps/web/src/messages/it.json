@@ -6755,6 +6755,7 @@
       "shortNameDescription": "Il nome breve {shortName} è già usato da:",
       "handleTitle": "Il nickname esiste già",
       "handleDescription": "Il nickname {handle} esiste già. Verifica che non sia la stessa persona:",
+      "checkFailed": "Impossibile verificare i duplicati, non è stato salvato nulla. Riprova.",
       "confirm": "Salva comunque",
       "cancel": "Annulla"
     }

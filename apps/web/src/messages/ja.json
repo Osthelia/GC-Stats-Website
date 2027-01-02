@@ -6755,6 +6755,7 @@
       "shortNameDescription": "短縮名「{shortName}」は次のチームが使用しています：",
       "handleTitle": "このハンドルはすでに存在します",
       "handleDescription": "ハンドル「{handle}」はすでに存在します。同じ人物でないか確認してください：",
+      "checkFailed": "重複を確認できなかったため、何も保存されていません。もう一度お試しください。",
       "confirm": "このまま保存",
       "cancel": "キャンセル"
     }

@@ -6758,6 +6758,7 @@
       "shortNameDescription": "Der Kurzname {shortName} wird bereits verwendet von:",
       "handleTitle": "Handle existiert bereits",
       "handleDescription": "Das Handle {handle} existiert bereits. Prüfe, ob es sich um dieselbe Person handelt:",
+      "checkFailed": "Die Prüfung auf Duplikate ist fehlgeschlagen, es wurde nichts gespeichert. Versuche es erneut.",
       "confirm": "Trotzdem speichern",
       "cancel": "Abbrechen"
     }

@@ -6758,6 +6758,7 @@
       "shortNameDescription": "Skróconej nazwy {shortName} używa już:",
       "handleTitle": "Taki nick już istnieje",
       "handleDescription": "Nick {handle} już istnieje. Sprawdź, czy to nie ta sama osoba:",
+      "checkFailed": "Nie udało się sprawdzić duplikatów, nic nie zapisano. Spróbuj ponownie.",
       "confirm": "Zapisz mimo to",
       "cancel": "Anuluj"
     }

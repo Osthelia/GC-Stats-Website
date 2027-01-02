@@ -6755,6 +6755,7 @@
       "shortNameDescription": "{shortName} kısa ismini zaten kullanan:",
       "handleTitle": "Bu kullanıcı adı zaten var",
       "handleDescription": "{handle} kullanıcı adı zaten var. Aynı kişi olmadığından emin olun:",
+      "checkFailed": "Yinelenen kayıtlar kontrol edilemedi, hiçbir şey kaydedilmedi. Tekrar deneyin.",
       "confirm": "Yine de kaydet",
       "cancel": "İptal"
     }

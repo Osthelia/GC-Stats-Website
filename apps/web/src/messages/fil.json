@@ -6759,6 +6759,7 @@
       "shortNameDescription": "Ginagamit na ang maikling pangalang {shortName} ng:",
       "handleTitle": "Mayroon nang ganitong handle",
       "handleDescription": "Mayroon nang handle na {handle}. Tiyaking hindi ito ang parehong tao:",
+      "checkFailed": "Hindi nasuri kung may kapareho, walang na-save. Subukan muli.",
       "confirm": "I-save pa rin",
       "cancel": "Kanselahin"
     }

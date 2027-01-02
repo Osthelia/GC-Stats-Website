@@ -6759,6 +6759,7 @@
       "shortNameDescription": "Le nom court {shortName} est déjà utilisé par :",
       "handleTitle": "Ce pseudo existe déjà",
       "handleDescription": "Le pseudo {handle} existe déjà. Vérifiez qu'il ne s'agit pas de la même personne :",
+      "checkFailed": "Impossible de vérifier les doublons, rien n'a été enregistré. Réessayez.",
       "confirm": "Enregistrer quand même",
       "cancel": "Annuler"
     }

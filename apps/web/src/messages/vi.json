@@ -6755,6 +6755,7 @@
       "shortNameDescription": "Tên viết tắt {shortName} đã được dùng bởi:",
       "handleTitle": "Biệt danh đã tồn tại",
       "handleDescription": "Biệt danh {handle} đã tồn tại. Hãy kiểm tra xem có phải cùng một người không:",
+      "checkFailed": "Không thể kiểm tra trùng lặp, chưa có gì được lưu. Hãy thử lại.",
       "confirm": "Vẫn lưu",
       "cancel": "Hủy"
     }

@@ -12,6 +12,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 
 type Match = { id: number; name: string };
@@ -19,6 +20,7 @@ type Warning = { title: string; description: string };
 
 /**
  * `confirmDuplicates` looks for matches and resolves to true right away without any, otherwise to the answer of the admin.
+ * A failed check shows an error and resolves to false.
  * `checking` is true until then: the form has to block its save button, or a second click saves twice.
  */
 export function useDuplicateWarning() {
@@ -32,6 +34,9 @@ export function useDuplicateWarning() {
       const matches = await findMatches();
       if (matches.length === 0) return true;
       return await new Promise<boolean>((resolve) => setRequest({ ...warning, matches, resolve }));
+    } catch {
+      toast.error(t("checkFailed"));
+      return false;
     } finally {
       setChecking(false);
     }

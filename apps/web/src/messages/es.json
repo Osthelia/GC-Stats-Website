@@ -6759,6 +6759,7 @@
       "shortNameDescription": "El nombre corto {shortName} ya lo usa:",
       "handleTitle": "El alias ya existe",
       "handleDescription": "El alias {handle} ya existe. Comprueba que no sea la misma persona:",
+      "checkFailed": "No se pudo comprobar si hay duplicados, no se guardó nada. Inténtalo de nuevo.",
       "confirm": "Guardar de todos modos",
       "cancel": "Cancelar"
     }
