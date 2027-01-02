@@ -11,7 +11,7 @@
 
 "use server";
 
-import { and, eq, ne } from "drizzle-orm";
+import { and, asc, eq, ne, sql } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { adminDb as db } from "@gc-stats/db/client";
 import { sharedPeople, PERMISSIONS, gameTables, lolPeople, lolPersonAccounts } from "@gc-stats/db";
@@ -22,8 +22,8 @@ import { isValidCountryCode } from "@/lib/countries";
 import { isRangeOrderInvalid, openRangeFrom } from "@/lib/daterange";
 import { closeOpenMemberships } from "@/lib/roster-close";
 import { normalizeRosterSource, validateRosterSource } from "@/lib/roster-source";
-import { isRosterRoleOf } from "@/lib/roster-roles";
-import { areLanes, formatRiotId, isRiotCluster, parseRiotId } from "@gc-stats/lol-stats-engine";
+import { isRosterRoleOf, rosterLanesError } from "@/lib/roster-roles";
+import { formatRiotId, isRiotCluster, parseRiotId } from "@gc-stats/lol-stats-engine";
 import { accountHolder, insertAccount, isAccountTaken } from "@/lib/lol-accounts";
 import { changeEsportsAccounts, findEsportsAccountHeldByOther, listEsportsPuuids } from "@/lib/val-esports-accounts";
 import { getLolAccountByRiotId, relayProblem } from "@/lib/lol-relay-client";
@@ -265,6 +265,19 @@ export async function searchPeople(game: GameSlug, query: string): Promise<Perso
   return searchPeopleQuery(game, query, undefined, undefined, "exclude", "all");
 }
 
+/** People who already have this handle in any game (same comparison as the duplicates page), for the warning before one more is created. */
+export async function findPeopleWithHandle(game: GameSlug, handle: string): Promise<{ id: number; handle: string }[]> {
+  await requireAdminActorId(game, PERMISSIONS.playersCreate);
+  const value = handle.trim();
+  if (!value) return [];
+  return db
+    .select({ id: sharedPeople.id, handle: sharedPeople.handle })
+    .from(sharedPeople)
+    .where(sql`lower(${sharedPeople.handle}) = lower(${value})`)
+    .orderBy(asc(sharedPeople.id))
+    .limit(10);
+}
+
 export type CreatePlayerInput = { handle: string; countryCode: string; vlrId: string; teamId: string };
 export type CreatePlayerField = "handle" | "countryCode" | "vlrId" | "teamId";
 export type CreatePlayerFieldErrors = Partial<Record<CreatePlayerField, string>>;
@@ -337,7 +350,7 @@ export async function createPlayer(game: GameSlug, input: CreatePlayerInput): Pr
 /** Typo-tolerant team search backing TeamPicker — mirrors searchPeople above, for the player-side "add team history" picker. Ghost teams are included by default, admins can still place them. */
 export async function searchTeams(game: GameSlug, query: string, ghosts: "include" | "exclude" = "include") {
   await requireActorAccess(game);
-  return searchTeamsQuery(game, query, undefined, ghosts);
+  return searchTeamsQuery(game, query, undefined, ghosts, true);
 }
 
 export type AddTeamHistoryField = "team" | "role" | "lanes" | "from" | "until" | "inactiveSince" | "joinSource" | "leftSource";
@@ -366,7 +379,8 @@ export async function addPlayerTeamHistoryEntry(
 
   if (!teamId) fieldErrors.team = "required";
   if (!isRosterRoleOf(game, role)) fieldErrors.role = "invalidRole";
-  if (!areLanes(lanes)) fieldErrors.lanes = "invalidLane";
+  const lanesError = rosterLanesError(role, lanes);
+  if (lanesError) fieldErrors.lanes = lanesError;
   if (!DATE_RE.test(from)) fieldErrors.from = "invalidDate";
   if (until && !DATE_RE.test(until)) fieldErrors.until = "invalidDate";
   if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";
@@ -440,7 +454,8 @@ export async function updatePlayerTeamHistoryEntry(
   const fieldErrors: TeamHistoryEntryFieldErrors = {};
 
   if (!isRosterRoleOf(game, role)) fieldErrors.role = "invalidRole";
-  if (!areLanes(lanes)) fieldErrors.lanes = "invalidLane";
+  const lanesError = rosterLanesError(role, lanes);
+  if (lanesError) fieldErrors.lanes = lanesError;
   if (!DATE_RE.test(from)) fieldErrors.from = "invalidDate";
   if (until && !DATE_RE.test(until)) fieldErrors.until = "invalidDate";
   if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";

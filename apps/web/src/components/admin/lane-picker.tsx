@@ -9,7 +9,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { LEAGUE_ROLES, sortLanes, type LeagueRole } from "@gc-stats/lol-stats-engine/lanes";
+import { LEAGUE_ROLES, type LeagueRole } from "@gc-stats/lol-stats-engine/lanes";
 import { Label } from "@osthelia/dashboard-ui/components/label";
 import { LaneIcons, laneIconUrl } from "@/components/match/lol-icon";
 import { cn } from "@/lib/utils";
@@ -17,21 +17,30 @@ import { cn } from "@/lib/utils";
 export function LanePicker({
   lanes,
   onChange,
+  several,
   gameLanes = [],
-  invalid = false,
+  error,
   disabled = false,
 }: {
+  /** In the order they were selected, the latest last. */
   lanes: LeagueRole[];
   onChange: (lanes: LeagueRole[]) => void;
+  /** Whether more than one lane can be selected. Otherwise choosing a lane replaces the selected one. */
+  several: boolean;
   /** The lanes played in games, shown when none are selected. */
   gameLanes?: LeagueRole[];
-  invalid?: boolean;
+  /** The lanes error of the save action. */
+  error?: string;
   disabled?: boolean;
 }) {
   const t = useTranslations("lanes");
 
+  // Gone as soon as the selection is fine again, without waiting for the next save.
+  const tooMany = error === "severalLanes" && !several && lanes.length > 1;
+
   function toggle(lane: LeagueRole) {
-    onChange(sortLanes(lanes.includes(lane) ? lanes.filter((l) => l !== lane) : [...lanes, lane]));
+    if (several) onChange(lanes.includes(lane) ? lanes.filter((l) => l !== lane) : [...lanes, lane]);
+    else onChange(lanes.length === 1 && lanes[0] === lane ? [] : [lane]);
   }
 
   return (
@@ -64,9 +73,9 @@ export function LanePicker({
           <LaneIcons lanes={gameLanes} size={14} />
         </p>
       )}
-      {invalid && (
+      {(tooMany || error === "invalidLane") && (
         <p role="alert" className="text-sm text-destructive">
-          {t("invalid")}
+          {t(tooMany ? "onlyOne" : "invalid")}
         </p>
       )}
     </div>

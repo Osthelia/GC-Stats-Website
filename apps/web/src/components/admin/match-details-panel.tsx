@@ -106,10 +106,17 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
         setDetailsErrors(detailsResult.fieldErrors);
         return;
       }
+      if (detailsResult.nextMatchStarted) toast.warning(t("nextMatchStarted"));
+
+      // Changing a team emptied the fields, but its games can give the same score as before. The form is not built again then.
+      if (detailsResult.score && scoreA.trim() === "" && scoreB.trim() === "") {
+        setScoreA(detailsResult.score.a !== null ? String(detailsResult.score.a) : "");
+        setScoreB(detailsResult.score.b !== null ? String(detailsResult.score.b) : "");
+      }
 
       const scoreAFilled = scoreA.trim() !== "";
       const scoreBFilled = scoreB.trim() !== "";
-      if (!locked && !noEntrantSet && (scoreAFilled || scoreBFilled)) {
+      if (!locked && !detailsResult.completed && !noEntrantSet && (scoreAFilled || scoreBFilled)) {
         if (!scoreAFilled || !scoreBFilled) {
           setResultErrors({ score: "invalid" });
           return;
@@ -170,10 +177,17 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
           setResultErrors(resultResult.fieldErrors);
           return;
         }
+      } else if (detailsResult.syncFailed) {
+        router.refresh();
+        toast.warning(t("scoreSyncFailed"));
+        return;
       }
 
       router.refresh();
-      toast.success(t("detailsSaveSuccess"));
+      const score = detailsResult.score;
+      const typedIgnored = detailsResult.completed && ((scoreAFilled && Number(scoreA) !== score?.a) || (scoreBFilled && Number(scoreB) !== score?.b));
+      if (typedIgnored) toast.warning(t("typedScoreIgnored"));
+      else toast.success(t("detailsSaveSuccess"));
     });
   }
 

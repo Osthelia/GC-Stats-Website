@@ -24,7 +24,7 @@ import { countsForStageScope, parseGroupConfig, type GroupContainerConfig } from
 import { computeContainerPoints } from "./points";
 import { disqualifiedEntrantIds, recordsFromMatches } from "./group-progression";
 import { matchResults } from "./match-outcome";
-import { buchholzMedianOf } from "./median-buchholz";
+import { buchholzMedianOf, buchholzOf } from "./median-buchholz";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export type GroupStandingsEntry = RankedStandingsEntry & { position: number; mapWins: number; mapLosses: number; roundWins: number; roundLosses: number };
@@ -182,6 +182,7 @@ export async function computeContainerStandings(
     (matchRecord.get(entrantId)?.wins ?? 0) +
     (storedById.get(entrantId)?.hadBye ? byeWeight : 0) -
     (1 - byeWeight) * winsAgainst(records.meetings.get(entrantId), disqualified);
+  const isOpponent = (entrantId: number) => !disqualified.has(entrantId);
 
   const dtos: StandingsEntry[] = entrantIds.map((entrantId) => {
     const stored = storedById.get(entrantId);
@@ -192,9 +193,9 @@ export async function computeContainerStandings(
       seed: stored?.seed ?? 0,
       wins: record.wins + (stored?.hadBye ? 1 : 0),
       losses: record.losses,
-      buchholz: stored?.buchholz ?? 0,
-      // Median-Buchholz from the counted matches each time (median-buchholz.ts), nothing is stored.
-      ...(config.type === "swiss" ? { buchholzMedian: buchholzMedianOf(records.meetings.get(entrantId), winsOf, (id) => !disqualified.has(id)) } : {}),
+      // A Swiss group's Buchholz and Median-Buchholz come from the counted matches each time (median-buchholz.ts), not from the stored value.
+      buchholz: config.type === "swiss" ? buchholzOf(records.meetings.get(entrantId), winsOf, isOpponent) : (stored?.buchholz ?? 0),
+      ...(config.type === "swiss" ? { buchholzMedian: buchholzMedianOf(records.meetings.get(entrantId), winsOf, isOpponent) } : {}),
       roundDiff: maps.roundWins - maps.roundLosses,
       mapDiff: maps.mapWins - maps.mapLosses,
       meetings: records.meetings.get(entrantId),

@@ -12,16 +12,15 @@
 "use server";
 
 import { summarizeNames } from "@/lib/summarize-names";
-import { and, eq, ne, sql } from "drizzle-orm";
+import { and, asc, eq, ne, sql } from "drizzle-orm";
 import { adminDb as db } from "@gc-stats/db/client";
 import { organizations, teamPrivateContacts, PERMISSIONS, gameTables } from "@gc-stats/db";
-import { requireActorPermission } from "@/lib/rbac";
+import { requireActorAccess, requireActorPermission } from "@/lib/rbac";
 import { isValidCountryCode } from "@/lib/countries";
 import { isEmail } from "@/lib/team-requests/contact";
 import { normalizeDiscordValue } from "@/lib/person-social-keys";
 import { isRangeOrderInvalid, openRangeFrom, rangeLower, rangeUpper } from "@/lib/daterange";
-import { isRosterRoleOf } from "@/lib/roster-roles";
-import { areLanes } from "@gc-stats/lol-stats-engine";
+import { isRosterRoleOf, rosterLanesError } from "@/lib/roster-roles";
 import { replaceEntryLanes } from "@/lib/roster-lanes";
 import { logActivity, diffChanges } from "@/lib/activity-log";
 import { logRosterChange } from "@/lib/roster-activity-log";
@@ -424,7 +423,8 @@ export async function addTeamRosterMember(
 
   if (!personId) fieldErrors.person = "required";
   if (!isRosterRoleOf(game, role)) fieldErrors.role = "invalidRole";
-  if (!areLanes(lanes)) fieldErrors.lanes = "invalidLane";
+  const lanesError = rosterLanesError(role, lanes);
+  if (lanesError) fieldErrors.lanes = lanesError;
   if (!DATE_RE.test(from)) fieldErrors.from = "invalidDate";
   if (until && !DATE_RE.test(until)) fieldErrors.until = "invalidDate";
   if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";
@@ -499,7 +499,8 @@ export async function updateRosterMemberEntry(
   const fieldErrors: RosterEntryFieldErrors = {};
 
   if (!isRosterRoleOf(game, role)) fieldErrors.role = "invalidRole";
-  if (!areLanes(lanes)) fieldErrors.lanes = "invalidLane";
+  const lanesError = rosterLanesError(role, lanes);
+  if (lanesError) fieldErrors.lanes = lanesError;
   if (!DATE_RE.test(from)) fieldErrors.from = "invalidDate";
   if (until && !DATE_RE.test(until)) fieldErrors.until = "invalidDate";
   if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";
@@ -544,6 +545,20 @@ export async function updateRosterMemberEntry(
   });
 
   return { ok: true };
+}
+
+/** Teams of the game that already use this short name, for the warning before it is saved on another one. */
+export async function findTeamsWithShortName(game: GameSlug, shortName: string, excludeTeamId?: number): Promise<{ id: number; name: string }[]> {
+  const { teams } = gameTables(game);
+  await requireActorAccess(game);
+  const value = shortName.trim();
+  if (!value) return [];
+  return db
+    .select({ id: teams.id, name: teams.name })
+    .from(teams)
+    .where(and(sql`lower(${teams.shortName}) = lower(${value})`, excludeTeamId !== undefined ? ne(teams.id, excludeTeamId) : undefined))
+    .orderBy(asc(teams.name))
+    .limit(10);
 }
 
 export type CreateTeamInput = { name: string; shortName: string; countryCode: string; vlrId: string };

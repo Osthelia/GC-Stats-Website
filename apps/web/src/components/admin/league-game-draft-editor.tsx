@@ -2,7 +2,7 @@
  * GC-Stats - league-game-draft-editor
  *
  * The draft of one League game: the blue side and the first pick, then one column per team with a champion for
- * each of its steps (empty steps are normal) and the picks not placed yet. Imported games start from their import.
+ * each of its bans, then each of its picks (empty ones are normal) and the picks not placed yet. Imported games start from their import.
  * Nothing is stored until Save, which replaces the game's draft in one transaction.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
@@ -21,11 +21,12 @@ import { AdminSelectField } from "@/components/admin/admin-select-field";
 import { SearchablePicker } from "@/components/admin/searchable-picker";
 import { saveLeagueGameDraft, type LeagueDraftError } from "@/actions/admin-lol-games";
 import type { LeagueDraftView } from "@/lib/admin-matches";
-import { LEAGUE_DRAFT_STEPS, draftStep, stepSide, type DraftPhase, type LeagueSide } from "@gc-stats/lol-stats-engine";
+import { LEAGUE_DRAFT_STEPS, draftStep, stepSide, type LeagueSide } from "@gc-stats/lol-stats-engine";
 import { useGame } from "@/lib/use-game";
 import { LolSideBadge } from "@/components/admin/lol-side-badge";
 
-const PHASES: DraftPhase[] = ["ban1", "pick1", "ban2", "pick2"];
+/** One section each, although the draft itself goes back and forth between bans and picks. */
+const SECTIONS = ["ban", "pick"] as const;
 
 export function LeagueGameDraftEditor({
   tournamentId,
@@ -150,10 +151,10 @@ export function LeagueGameDraftEditor({
               <LolSideBadge side={side} label={sideName(side)} />
             </div>
 
-            {PHASES.map((phase) => (
-              <section key={phase} className="flex flex-col gap-2">
-                <h3 className="text-sm font-semibold">{t(`phase.${phase}`)}</h3>
-                {LEAGUE_DRAFT_STEPS.filter((s) => s.phase === phase && stepSide(s, firstPick) === side).map((s) => {
+            {SECTIONS.map((type) => (
+              <section key={type} className="flex flex-col gap-2">
+                <h3 className="text-sm font-semibold">{t(`phase.${type}`)}</h3>
+                {LEAGUE_DRAFT_STEPS.filter((s) => s.type === type && stepSide(s, firstPick) === side).map((s) => {
                   const current = steps[s.step] ?? null;
                   const usedElsewhere = new Set(
                     Object.entries(steps)

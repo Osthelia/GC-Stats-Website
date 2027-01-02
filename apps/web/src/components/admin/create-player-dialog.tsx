@@ -18,15 +18,18 @@ import { Input } from "@osthelia/dashboard-ui/components/input";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { CountrySelect } from "@/components/admin/country-select";
+import { useDuplicateWarning } from "@/components/admin/duplicate-warning-dialog";
 import { TeamPicker } from "@/components/admin/team-picker";
-import { createPlayer, type CreatePlayerFieldErrors } from "@/actions/admin-players";
+import { createPlayer, findPeopleWithHandle, type CreatePlayerFieldErrors } from "@/actions/admin-players";
 import { useGame } from "@/lib/use-game";
 import { gameHasVlr } from "@gc-stats/db/game";
 
 export function CreatePlayerDialog() {
   const game = useGame();
   const t = useTranslations("admin.players");
+  const tWarning = useTranslations("admin.duplicateWarning");
   const router = useRouter();
+  const { confirmDuplicates, checking, dialog: duplicateDialog } = useDuplicateWarning();
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [fieldErrors, setFieldErrors] = useState<CreatePlayerFieldErrors>({});
@@ -44,8 +47,15 @@ export function CreatePlayerDialog() {
     setFieldErrors({});
   }
 
-  function handleSubmit() {
+  async function handleSubmit() {
     setFieldErrors({});
+    const save = await confirmDuplicates({
+      title: tWarning("handleTitle"),
+      description: tWarning("handleDescription", { handle: handle.trim() }),
+      findMatches: async () => (await findPeopleWithHandle(game, handle)).map((person) => ({ id: person.id, name: person.handle })),
+    });
+    if (!save) return;
+
     startTransition(async () => {
       const result = await createPlayer(game, { handle, countryCode, vlrId, teamId: team ? String(team.id) : "" });
       if (!result.ok) {
@@ -80,7 +90,7 @@ export function CreatePlayerDialog() {
         submitLabel={t("create.submit")}
         cancelLabel={t("create.cancel")}
         onSubmit={handleSubmit}
-        pending={isPending}
+        pending={isPending || checking}
       >
         <AdminField label={t("edit.fieldHandle")} htmlFor="create-player-handle" required error={err("handle")}>
           <Input id="create-player-handle" value={handle} onChange={(e) => setHandle(e.target.value)} aria-invalid={!!fieldErrors.handle} />
@@ -114,6 +124,7 @@ export function CreatePlayerDialog() {
           />
         </AdminField>
       </AdminFormDialog>
+      {duplicateDialog}
     </>
   );
 }

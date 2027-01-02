@@ -94,6 +94,12 @@ export function GameImportPreview({
     ? t("gameImport.winnerLabel", { name: winnerName || t(preview.winner === "blue" ? "gameImport.sideBlue" : "gameImport.sideRed") })
     : t("gameImport.noWinner");
 
+  // A game has one entrant on each side, so choosing one side settles the other.
+  function chooseSide(side: LeagueSide, entrantId: number) {
+    const other = preview.entrants.find((e) => e.id !== entrantId)?.id;
+    setSides(side === "blue" ? { blue: entrantId, red: other } : { blue: other, red: entrantId });
+  }
+
   function setMapping(puuid: string, next: Partial<Mapping>) {
     setMappings((prev) => ({ ...prev, [puuid]: { ...prev[puuid]!, ...next } }));
     const personId = next.person?.id;
@@ -163,7 +169,7 @@ export function GameImportPreview({
               id={`side-${side}`}
               options={entrantOptions}
               value={sides[side] !== undefined ? String(sides[side]) : ""}
-              onValueChange={(v) => setSides((prev) => ({ ...prev, [side]: Number(v) }))}
+              onValueChange={(v) => chooseSide(side, Number(v))}
               labels={{ placeholder: t("gameImport.chooseEntrant") }}
             />
           </AdminField>

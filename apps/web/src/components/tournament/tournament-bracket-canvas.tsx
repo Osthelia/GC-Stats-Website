@@ -19,8 +19,14 @@ import {
   BRACKET_QUALIFIER_NODE_HEIGHT,
   type BracketQualifierNodeData,
 } from "@/components/tournament/bracket-qualifier-node";
+import {
+  BracketContainerLabelNode,
+  BRACKET_CONTAINER_LABEL_HEIGHT,
+  type BracketContainerLabelNodeData,
+} from "@/components/tournament/bracket-container-label-node";
 import { BracketElbowEdge } from "@/components/tournament/bracket-elbow-edge";
 import { layoutBracket } from "@osthelia/bracket-engine";
+import { spaceOutLanes } from "@/lib/bracket-lane-spacing";
 import { CONTROLS_DARK_STYLE } from "@/lib/bracket-controls-style";
 import { GOLD, RED } from "@/lib/theme-colors";
 import type { PublicBracketMatch, PublicStageContainer } from "@/lib/tournament-bracket-data";
@@ -51,7 +57,14 @@ const QUALIFIER_GAP = 8;
 // Vertical gap between a match and the qualifier slot hanging below it.
 const QUALIFIER_BELOW_GAP = 14;
 
-const NODE_TYPES = { bracketMatchNode: BracketMatchNode, bracketQualifierNode: BracketQualifierNode };
+// Gap between a container's name and its top match. Keeps the name below the middle of LANE_GAP, where the cross-lane connectors run.
+const CONTAINER_LABEL_GAP = 4;
+
+const NODE_TYPES = {
+  bracketMatchNode: BracketMatchNode,
+  bracketQualifierNode: BracketQualifierNode,
+  bracketContainerLabelNode: BracketContainerLabelNode,
+};
 
 /** Live match round, else the first round still waiting on a result, else the last round: where a phone user lands. */
 function focusMatchIds(matches: PublicBracketMatch[]): string[] {
@@ -121,12 +134,26 @@ export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: 
       })),
     );
     const containerOrder = graphContainers.map((c) => String(c.id));
-    const layout = layoutBracket(layoutMatches, layoutEdges, containerOrder, {
+    const compactLayout = layoutBracket(layoutMatches, layoutEdges, containerOrder, {
       columnWidth: COLUMN_WIDTH,
       rowHeight: ROW_HEIGHT,
       laneGap: LANE_GAP,
     });
-    const matchLane = new Map(layoutMatches.map((m) => [m.id, layout.laneIndexByContainer.get(m.containerId)]));
+    const matchLane = new Map(layoutMatches.map((m) => [m.id, compactLayout.laneIndexByContainer.get(m.containerId)]));
+    const qualifiers = graphContainers.flatMap((c) => c.graph?.qualifiers ?? []);
+    // Matches whose winner plays on further along the same lane. A loser dropping to another lane leaves the right side free.
+    const continuingMatchIds = new Set(
+      layoutEdges.filter((e) => e.fromResult === "winner" && matchLane.get(e.fromMatchId) === matchLane.get(e.toMatchId)).map((e) => e.fromMatchId),
+    );
+    // Qualifiers hanging below a match need room, or they cover the next match in the column.
+    const extraBelow = new Map<string, number>();
+    for (const q of qualifiers) {
+      const source = String(q.sourceMatchId);
+      if (!continuingMatchIds.has(source)) continue;
+      const above = extraBelow.get(source);
+      extraBelow.set(source, (above === undefined ? QUALIFIER_BELOW_GAP : above + QUALIFIER_GAP) + BRACKET_QUALIFIER_NODE_HEIGHT);
+    }
+    const layout = spaceOutLanes(compactLayout, matchLane, extraBelow, { rowHeight: ROW_HEIGHT, laneGap: LANE_GAP });
     // A match nothing else feeds out of (the bracket's final, or a final
     // decider) — the cross-lane winner connector into it (e.g. Lower bracket
     // champion into the Grand Final) always shows, hover or not: it's the
@@ -182,11 +209,6 @@ export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: 
       const x = layout.positions.get(m.id)?.x ?? 0;
       laneMaxX.set(lane, Math.max(laneMaxX.get(lane) ?? 0, x));
     }
-    const qualifiers = graphContainers.flatMap((c) => c.graph?.qualifiers ?? []);
-    // Matches whose winner plays on further along the same lane. A loser dropping to another lane leaves the right side free.
-    const continuingMatchIds = new Set(
-      layoutEdges.filter((e) => e.fromResult === "winner" && matchLane.get(e.fromMatchId) === matchLane.get(e.toMatchId)).map((e) => e.fromMatchId),
-    );
     const qualifierNodes: Node<BracketQualifierNodeData>[] = qualifiers.map((q, i) => {
       const source = String(q.sourceMatchId);
       const siblings = qualifiers.filter((other) => other.sourceMatchId === q.sourceMatchId);
@@ -222,7 +244,27 @@ export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: 
         selectable: false,
       };
     });
-    const nodes: Node<BracketMatchNodeData | BracketQualifierNodeData>[] = [...matchNodes, ...qualifierNodes];
+    const containersWithMatches = graphContainers.filter((c) => c.graph && c.graph.matches.length > 0);
+    const labelNodes: Node<BracketContainerLabelNodeData>[] =
+      containersWithMatches.length < 2
+        ? []
+        : containersWithMatches.map((container) => {
+            const positions = (container.graph?.matches ?? []).map((m) => layout.positions.get(String(m.id)) ?? { x: 0, y: 0 });
+            const x = Math.min(...positions.map((p) => p.x));
+            // Top match of the container's first column, so the name sits right above a match.
+            const y = Math.min(...positions.filter((p) => p.x === x).map((p) => p.y));
+            return {
+              id: `container-label-${container.id}`,
+              type: "bracketContainerLabelNode",
+              position: { x, y: y - BRACKET_CONTAINER_LABEL_HEIGHT - CONTAINER_LABEL_GAP },
+              width: BRACKET_MATCH_NODE_WIDTH,
+              height: BRACKET_CONTAINER_LABEL_HEIGHT,
+              data: { name: container.name },
+              draggable: false,
+              selectable: false,
+            };
+          });
+    const nodes: Node<BracketMatchNodeData | BracketQualifierNodeData | BracketContainerLabelNodeData>[] = [...labelNodes, ...matchNodes, ...qualifierNodes];
     const qualifierEdges = qualifiers.map((q, i) => ({
       id: `${q.sourceMatchId}:${q.outcome}->qualifier-${i}`,
       source: String(q.sourceMatchId),

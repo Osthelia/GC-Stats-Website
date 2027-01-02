@@ -16,6 +16,7 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 import { gameHasIgl, type GameSlug } from "@gc-stats/db/game";
+import { areLanes, type LeagueRole } from "@gc-stats/lol-stats-engine/lanes";
 
 export const ROSTER_ROLES = ["player", "player-igl", "sub", "coach", "assistant coach", "performance coach", "analyst", "manager"] as const;
 
@@ -40,6 +41,22 @@ export const ROLES_WITH_LANES = ["player", "sub"] as const;
 
 export function roleHasLanes(role: string): boolean {
   return (ROLES_WITH_LANES as readonly string[]).includes(role);
+}
+
+/** A sub can cover several lanes, a player has one. */
+export function roleHasSeveralLanes(role: string): boolean {
+  return role === "sub";
+}
+
+/** The selected lanes (in the order they were selected) after switching to a role: a role with one lane keeps the latest. */
+export function lanesForRole(role: string, lanes: LeagueRole[]): LeagueRole[] {
+  return roleHasLanes(role) && !roleHasSeveralLanes(role) ? lanes.slice(-1) : lanes;
+}
+
+/** The error of the lanes sent for a role, or null. A role without lanes drops them on save, so their number does not matter there. */
+export function rosterLanesError(role: string, lanes: readonly string[]): "invalidLane" | "severalLanes" | null {
+  if (!areLanes(lanes)) return "invalidLane";
+  return roleHasLanes(role) && !roleHasSeveralLanes(role) && lanes.length > 1 ? "severalLanes" : null;
 }
 
 /** The roles a roster entry of this game can have: League has no in-game leader. */

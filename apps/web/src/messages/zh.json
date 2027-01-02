@@ -3636,6 +3636,7 @@
           "membershipNotFound": "该名单记录已不存在。",
           "invalidRole": "该角色已不再有效。",
           "invalidLane": "有一条分路无效。",
+          "severalLanes": "选手只能有一条分路。",
           "logoNotFound": "该商标记录已不存在。",
           "logoOverlap": "该时间段与历史记录中的另一个标志重叠。",
           "alreadyLinked": "该选手已绑定至另一个账户。",
@@ -4731,6 +4732,9 @@
         "save": "保存",
         "saving": "保存中…",
         "detailsSaveSuccess": "比赛已更新。",
+        "scoreSyncFailed": "队伍已保存，但无法根据对局计算比分。请检查本场比赛的结果。",
+        "nextMatchStarted": "下一场比赛已经开始，因此未更改其队伍。请检查队伍是否仍然正确。",
+        "typedScoreIgnored": "未使用您输入的比分：已记录的对局已决定本场比赛的结果。",
         "detailsError": {
           "required": "此字段为必填项。",
           "tooLong": "内容过长。",
@@ -5104,10 +5108,8 @@
           "firstPickLockedHint": "由导入设置（进行第一次禁用的一方）。",
           "firstPick": "先选",
           "phase": {
-            "ban1": "禁用阶段 1",
-            "pick1": "选用阶段 1",
-            "ban2": "禁用阶段 2",
-            "pick2": "选用阶段 2"
+            "ban": "禁用阶段",
+            "pick": "选用阶段"
           },
           "side": {
             "blue": "蓝方",
@@ -5309,7 +5311,12 @@
           },
           "lineupButton": "出场阵容",
           "resultLocked": "结果已保留：后续比赛已经开始，因此本场比赛的胜方和比分未更改。",
-          "resultKept": "结果已保留：已进行的地图数量不足以确认记录的比分。请检查本场比赛的结果。"
+          "resultKept": "结果已保留：已进行的地图数量不足以确认记录的比分。请检查本场比赛的结果。",
+          "draftState": {
+            "none": "无选角",
+            "unplaced": "选用未排序",
+            "set": "已录入选角"
+          }
         },
         "liquipediaImportButton": "Liquipedia 比赛导入",
         "lineup": {
@@ -6730,6 +6737,15 @@
         "organizationNotFound": "未找到组织。",
         "alreadyPartner": "该所有者已拥有合作伙伴访问权限，请在列表中编辑。"
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "简称已被使用",
+      "shortNameDescription": "简称 {shortName} 已被以下战队使用：",
+      "handleTitle": "该用户名已存在",
+      "handleDescription": "用户名 {handle} 已存在。请确认不是同一个人：",
+      "checkFailed": "无法检查重复项，未保存任何内容。请重试。",
+      "confirm": "仍然保存",
+      "cancel": "取消"
     }
   },
   "dashboard": {
@@ -9531,7 +9547,8 @@
     "UTILITY": "辅助",
     "label": "分路",
     "fromGames": "来自比赛：",
-    "invalid": "只能选择这五条分路。"
+    "invalid": "只能选择这五条分路。",
+    "onlyOne": "只能选择一条分路。"
   },
   "liquipediaHub": {
     "title": "Liquipedia",

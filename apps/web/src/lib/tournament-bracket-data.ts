@@ -23,6 +23,7 @@ import type { QualificationColor } from "@/lib/qualification-color";
 import { getStageFinalStandings } from "@/lib/bracket/final-standings";
 import { parseGroupConfig } from "@/lib/bracket/config-types";
 import { getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
+import { buildTeamDisplayResolver, entrantDisplayAt, tournamentDisplayDate } from "@/lib/historical-team-display";
 import { slugify } from "@/lib/entity-id";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -244,9 +245,9 @@ export async function getAdminTournamentStages(game: GameSlug, tournamentId: num
 }
 
 async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof listTournamentStages>>[number]): Promise<PublicStage> {
-  const { teams } = gameTables(game);
+  const { stages, teams, tournaments } = gameTables(game);
   const editorData = await getStageEditorData(game, stage.id);
-  const entrantNameById = new Map(editorData?.entrants.map((e) => [e.id, e.displayName]) ?? []);
+  const registeredNameById = new Map(editorData?.entrants.map((e) => [e.id, e.displayName]) ?? []);
   const entrantTeamIdById = new Map(editorData?.entrants.map((e) => [e.id, e.teamId]) ?? []);
   const stageTeamIds = [...new Set([...entrantTeamIdById.values()].filter((id): id is number => id !== null))];
 
@@ -259,12 +260,20 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
     teamId !== null && displayName !== null && !teamById.get(teamId)?.isGhost ? `/team/${teamId}/${slugify(displayName)}` : null;
 
   const finalStandingsPromise = getStageFinalStandings(game, db, stage.id);
-  const teamLogos: Map<number, { dark: string | null; light: string | null }> = stageTeamIds.length
-    ? await getCurrentLogoUrlsThemed("team", stageTeamIds, game)
-    : new Map();
-  const entrantLogos = (entrantId: number | null) => {
-    const teamId = entrantId !== null ? (entrantTeamIdById.get(entrantId) ?? null) : null;
-    return teamId !== null ? teamLogos.get(teamId) : undefined;
+  const [resolver, [tournament]] = await Promise.all([
+    buildTeamDisplayResolver(game, stageTeamIds),
+    db
+      .select({ startDate: tournaments.startDate, endDate: tournaments.endDate })
+      .from(stages)
+      .innerJoin(tournaments, eq(tournaments.id, stages.tournamentId))
+      .where(eq(stages.id, stage.id)),
+  ]);
+  // Standings cover the whole tournament, a bracket match has its own date.
+  const tournamentDate = tournament ? tournamentDisplayDate(tournament.startDate, tournament.endDate) : null;
+  const entrantDisplay = (entrantId: number | null, at: Date | null) => {
+    const registeredName = entrantId !== null ? registeredNameById.get(entrantId) : undefined;
+    if (entrantId === null || registeredName === undefined) return null;
+    return entrantDisplayAt(resolver, entrantTeamIdById.get(entrantId) ?? null, registeredName, at);
   };
   const containers: PublicStageContainer[] = await Promise.all(
     // A set only groups containers, it has nothing to show by itself
@@ -274,15 +283,20 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
         const isGroup = container.containerType === "group";
 
         const containerMatches = (editorData?.matches ?? []).filter((m) => m.containerId === container.id);
-        const resolvedMatches: PublicBracketMatch[] = containerMatches.map((m) => ({
-          ...m,
-          entrantAName: m.entrantAId !== null ? (entrantNameById.get(m.entrantAId) ?? null) : null,
-          entrantBName: m.entrantBId !== null ? (entrantNameById.get(m.entrantBId) ?? null) : null,
-          entrantALogoUrl: entrantLogos(m.entrantAId)?.dark ?? null,
-          entrantALogoUrlLight: entrantLogos(m.entrantAId)?.light ?? null,
-          entrantBLogoUrl: entrantLogos(m.entrantBId)?.dark ?? null,
-          entrantBLogoUrlLight: entrantLogos(m.entrantBId)?.light ?? null,
-        }));
+        const resolvedMatches: PublicBracketMatch[] = containerMatches.map((m) => {
+          const at = m.scheduledAt ? new Date(m.scheduledAt) : tournamentDate;
+          const a = entrantDisplay(m.entrantAId, at);
+          const b = entrantDisplay(m.entrantBId, at);
+          return {
+            ...m,
+            entrantAName: a?.name ?? null,
+            entrantBName: b?.name ?? null,
+            entrantALogoUrl: a?.logoUrl ?? null,
+            entrantALogoUrlLight: a?.logoUrlLight ?? null,
+            entrantBLogoUrl: b?.logoUrl ?? null,
+            entrantBLogoUrlLight: b?.logoUrlLight ?? null,
+          };
+        });
 
         // Group containers (Swiss and round-robin alike) never render in the
         // bracket-canvas graph — round-robin used to (as a grid of match
@@ -325,15 +339,15 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
             getContainerAdvancementRules(game, db, container.id),
           ]);
           standings = ranked.map((r) => {
-            const displayName = entrantNameById.get(Number(r.id)) ?? `#${r.id}`;
+            const display = entrantDisplay(Number(r.id), tournamentDate);
+            const displayName = display?.name ?? `#${r.id}`;
             const teamId = entrantTeamIdById.get(Number(r.id)) ?? null;
-            const logos = teamId !== null ? teamLogos.get(teamId) : undefined;
             return {
               ...r,
               displayName,
               teamHref: teamHref(teamId, displayName),
-              logoUrl: logos?.dark ?? null,
-              logoUrlLight: logos?.light ?? null,
+              logoUrl: display?.logoUrl ?? null,
+              logoUrlLight: display?.logoUrlLight ?? null,
             };
           });
           const groupConfig = parseGroupConfig(container.config);
@@ -353,9 +367,9 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
 
   const finalStandingsRaw = await finalStandingsPromise;
   const finalStandings: PublicFinalStandingRow[] = finalStandingsRaw.map((r) => {
-    const displayName = r.entrantId !== null ? (entrantNameById.get(r.entrantId) ?? `#${r.entrantId}`) : null;
+    const display = entrantDisplay(r.entrantId, tournamentDate);
+    const displayName = r.entrantId !== null ? (display?.name ?? `#${r.entrantId}`) : null;
     const teamId = r.entrantId !== null ? (entrantTeamIdById.get(r.entrantId) ?? null) : null;
-    const logos = teamId !== null ? teamLogos.get(teamId) : null;
     return {
       qualificationId: r.qualificationId,
       placement: r.placement!,
@@ -367,8 +381,8 @@ async function buildStageView(game: GameSlug, stage: Awaited<ReturnType<typeof l
       displayName,
       shortName: teamId !== null ? (teamById.get(teamId)?.shortName ?? null) : null,
       teamHref: teamHref(teamId, displayName),
-      logoUrl: logos?.dark ?? null,
-      logoUrlLight: logos?.light ?? null,
+      logoUrl: display?.logoUrl ?? null,
+      logoUrlLight: display?.logoUrlLight ?? null,
     };
   });
 

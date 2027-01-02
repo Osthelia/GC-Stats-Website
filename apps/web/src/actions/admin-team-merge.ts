@@ -26,7 +26,7 @@ export type { TeamPickerResult } from "@/lib/team-search";
 /** Typo-tolerant team search backing the team merge target picker — excludes the source team itself from results. */
 export async function searchTeamMergeTargets(game: GameSlug, sourceTeamId: number, query: string): Promise<TeamPickerResult[]> {
   await requireActorPermission(PERMISSIONS.teamsMerge, game);
-  return searchTeamsQuery(game, query, sourceTeamId, "include");
+  return searchTeamsQuery(game, query, sourceTeamId, "include", true);
 }
 
 export type TeamMergeSelection = {

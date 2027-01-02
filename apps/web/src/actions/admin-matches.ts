@@ -22,6 +22,7 @@ import { matchTag } from "@/lib/cache-tags";
 import { usesStageScope } from "@/lib/bracket/config-types";
 import { resolveMatch, resolveDoubleForfeit, MatchResolutionValidationError } from "@/lib/bracket/match-resolution-service";
 import { maybeAutoCompleteMatchFromMaps, type MatchSyncWarning } from "@/lib/bracket/auto-complete-match";
+import { reopenMatchResult } from "@/lib/bracket/reopen-match-result";
 import { syncGroupRecordsFromMatches } from "@/lib/bracket/group-progression";
 import { MAP_OPTIONS, MAP_UNKNOWN, VALORANT_MAP_POOL } from "@/lib/valorant-maps";
 import { VALORANT_AGENTS } from "@/lib/valorant-agents";
@@ -37,6 +38,7 @@ import { fetchMapData as runFetchMapData } from "@/lib/map-fetch/fetch-map-data"
 import { detectStartingAttacker } from "@/lib/map-fetch/detect-start-side";
 import type { FetchMapError, TeamColorRoster } from "@/lib/map-fetch/types";
 import { syncPlayedMapsFromVeto } from "@/lib/match-veto-maps";
+import { moveMatchEntrantData } from "@/lib/move-match-entrant-data";
 import { parseIsoInstant } from "@/lib/datetime-local";
 import { PATCH_MAX_LENGTH, MAX_NUMBER } from "@/lib/admin-validation";
 import { logActivity, diffChanges, type ActivityChanges, type ActivityLogClient } from "@/lib/activity-log";
@@ -78,7 +80,11 @@ export type MatchDetailsInput = {
   patch: string;
   label: string;
 };
-export type MatchDetailsResult = { ok: true } | { ok: false; fieldErrors: MatchDetailsFieldErrors };
+/** `completed`: the match was decided again from its games, after one of its teams was replaced or changed slot. `syncFailed`: that failed, the match has no result now.
+ * `score`: the score after that, null when the teams did not change. `nextMatchStarted`: a match fed by the old result has started, so its teams were left as they are. */
+export type MatchDetailsResult =
+  | { ok: true; completed: boolean; syncFailed: boolean; score: { a: number | null; b: number | null } | null; nextMatchStarted: boolean }
+  | { ok: false; fieldErrors: MatchDetailsFieldErrors };
 
 export async function updateMatchDetails(game: GameSlug, matchId: number, input: MatchDetailsInput): Promise<MatchDetailsResult> {
   const { matches, entrants, stageContainers, stages, groupEntries } = gameTables(game);
@@ -169,18 +175,41 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
     patch: input.patch.trim() || null,
     label: input.label.trim() || null,
   };
-  await db.transaction(async (tx) => {
+  // The result of a reopened bracket match has already put its teams in the next matches. When one of them leaves the
+  // match, it has to leave those too, the new result fills them again.
+  const teamLeft = [existing.entrantAId, existing.entrantBId].some((id) => id !== null && id !== input.entrantAId && id !== input.entrantBId);
+  const takeBackResult = !locked && teamLeft && existing.winnerId !== null;
+  const { teamsMoved, nextMatchStarted } = await db.transaction(async (tx) => {
+    const takenBack = !takeBackResult || (await reopenMatchResult(game, matchId, tx));
     await tx.update(matches).set(values).where(eq(matches.id, matchId));
+    const moved = locked
+      ? false
+      : await moveMatchEntrantData(game, tx, matchId, [existing.entrantAId, existing.entrantBId], [input.entrantAId, input.entrantBId]);
     if (reopenedGroupMatch) await syncGroupRecordsFromMatches(game, tx, existing.containerId);
     const changes = diffChanges(existing, values);
     if (Object.keys(changes).length > 0) {
       await logActivity({ game, subject: "match", subjectId: matchId, event: "updated", description: `Updated match #${matchId}`, actorUserId, changes }, tx);
     }
+    return { teamsMoved: moved, nextMatchStarted: !takenBack };
   });
+  let completed = false;
+  let syncFailed = false;
+  let score: { a: number | null; b: number | null } | null = null;
+  if (teamsMoved) {
+    // The result was dropped with the old teams or slots: the games now name the current ones and decide it again.
+    syncFailed = (await syncMatchScoreFromMaps(game, matchId)) === "syncFailed";
+    const [synced] = await db
+      .select({ status: matches.status, scoreA: matches.scoreA, scoreB: matches.scoreB })
+      .from(matches)
+      .where(eq(matches.id, matchId))
+      .limit(1);
+    completed = synced?.status === "completed";
+    if (synced) score = { a: synced.scoreA, b: synced.scoreB };
+  }
   updateTag(matchTag(game, matchId));
   if (gameHasDataDragon(game) && values.patch !== null) after(() => ensurePatchCatalog(values.patch));
 
-  return { ok: true };
+  return { ok: true, completed, syncFailed, score, nextMatchStarted };
 }
 
 export type DeleteMatchResult = { ok: true } | { ok: false; error: "notFound" | "completedLocked" };
@@ -462,12 +491,12 @@ async function validateMapInput(input: MapInput, currentMapId: number | null): P
 }
 
 /** Keeps the match score in line with its maps after a manual map change; never fails the map save itself. */
-async function syncMatchScoreFromMaps(game: GameSlug, matchId: number): Promise<MatchSyncWarning | undefined> {
+async function syncMatchScoreFromMaps(game: GameSlug, matchId: number): Promise<MatchSyncWarning | "syncFailed" | undefined> {
   try {
     return await maybeAutoCompleteMatchFromMaps(game, matchId);
   } catch (err) {
     console.warn("[admin-matches] match score sync failed for match #%s: %s", matchId, err instanceof Error ? err.message : String(err));
-    return undefined;
+    return "syncFailed";
   }
 }
 

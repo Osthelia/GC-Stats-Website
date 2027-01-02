@@ -3651,6 +3651,7 @@
           "membershipNotFound": "La voce del roster non esiste più.",
           "invalidRole": "Il ruolo non è più valido.",
           "invalidLane": "Una lane non è valida.",
+          "severalLanes": "Una giocatrice può avere una sola lane.",
           "logoNotFound": "La voce del logo non esiste più.",
           "logoOverlap": "Questo periodo si sovrappone a un altro logo dello storico.",
           "alreadyLinked": "Questa giocatrice è già collegata a un altro account.",
@@ -4750,6 +4751,9 @@
         "save": "Salva",
         "saving": "Salvataggio…",
         "detailsSaveSuccess": "Match aggiornato.",
+        "scoreSyncFailed": "Le squadre sono state salvate, ma non è stato possibile calcolare il punteggio dalle partite giocate. Controlla il risultato di questo match.",
+        "nextMatchStarted": "Il match successivo è già iniziato, quindi le sue squadre non sono state modificate. Controlla che siano ancora corrette.",
+        "typedScoreIgnored": "Il punteggio inserito non è stato usato: le partite registrate decidono già questo match.",
         "detailsError": {
           "required": "Questo campo è obbligatorio.",
           "tooLong": "Troppo lungo.",
@@ -5123,10 +5127,8 @@
           "firstPickLockedHint": "Impostato dall'import (il lato che ha fatto il primo ban).",
           "firstPick": "Primo pick",
           "phase": {
-            "ban1": "Fase di ban 1",
-            "pick1": "Fase di pick 1",
-            "ban2": "Fase di ban 2",
-            "pick2": "Fase di pick 2"
+            "ban": "Fase di ban",
+            "pick": "Fase di pick"
           },
           "side": {
             "blue": "Blu",
@@ -5328,7 +5330,12 @@
           },
           "lineupButton": "Formazione",
           "resultLocked": "Risultato mantenuto: le partite successive sono già iniziate, quindi il vincitore e il punteggio di questa partita non sono stati modificati.",
-          "resultKept": "Risultato mantenuto: non ci sono più abbastanza mappe giocate per confermare il punteggio registrato. Controlla il risultato di questa partita."
+          "resultKept": "Risultato mantenuto: non ci sono più abbastanza mappe giocate per confermare il punteggio registrato. Controlla il risultato di questa partita.",
+          "draftState": {
+            "none": "Nessun draft",
+            "unplaced": "Pick non assegnati",
+            "set": "Draft inserito"
+          }
         },
         "liquipediaImportButton": "Importa partita da Liquipedia",
         "lineup": {
@@ -6745,6 +6752,15 @@
         "organizationNotFound": "Organizzazione non trovata.",
         "alreadyPartner": "Questo proprietario ha già l'accesso partner, modificalo dall'elenco."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Nome breve già in uso",
+      "shortNameDescription": "Il nome breve {shortName} è già usato da:",
+      "handleTitle": "Il nickname esiste già",
+      "handleDescription": "Il nickname {handle} esiste già. Verifica che non sia la stessa persona:",
+      "checkFailed": "Impossibile verificare i duplicati, non è stato salvato nulla. Riprova.",
+      "confirm": "Salva comunque",
+      "cancel": "Annulla"
     }
   },
   "dashboard": {
@@ -9546,7 +9562,8 @@
     "UTILITY": "Support",
     "label": "Lane",
     "fromGames": "Dalle partite:",
-    "invalid": "Si possono selezionare solo le cinque lane."
+    "invalid": "Si possono selezionare solo le cinque lane.",
+    "onlyOne": "Si può selezionare una sola lane."
   },
   "liquipediaHub": {
     "title": "Liquipedia",

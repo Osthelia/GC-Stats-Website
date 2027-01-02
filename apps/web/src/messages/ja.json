@@ -3651,6 +3651,7 @@
           "membershipNotFound": "このロスター項目はすでに存在しません。",
           "invalidRole": "このロールはすでに無効です。",
           "invalidLane": "無効なレーンがあります。",
+          "severalLanes": "選手のレーンは1つのみです。",
           "logoNotFound": "このロゴ項目はすでに存在しません。",
           "logoOverlap": "この期間は履歴内の別のロゴと重複しています。",
           "alreadyLinked": "この選手はすでに別のアカウントに連携されています。",
@@ -4746,6 +4747,9 @@
         "save": "保存",
         "saving": "保存中…",
         "detailsSaveSuccess": "試合を更新しました。",
+        "scoreSyncFailed": "チームは保存されましたが、ゲームからスコアを計算できませんでした。この試合の結果を確認してください。",
+        "nextMatchStarted": "次の試合はすでに開始しているため、そのチームは変更されませんでした。正しいままか確認してください。",
+        "typedScoreIgnored": "入力したスコアは使用されませんでした。記録されたゲームでこの試合の勝敗はすでに決まっています。",
         "detailsError": {
           "required": "この項目は必須です。",
           "tooLong": "長すぎます。",
@@ -5119,10 +5123,8 @@
           "firstPickLockedHint": "インポートで設定されます（最初のBANを行ったサイド）。",
           "firstPick": "ファーストピック",
           "phase": {
-            "ban1": "BAN フェーズ 1",
-            "pick1": "PICK フェーズ 1",
-            "ban2": "BAN フェーズ 2",
-            "pick2": "PICK フェーズ 2"
+            "ban": "BAN フェーズ",
+            "pick": "PICK フェーズ"
           },
           "side": {
             "blue": "ブルー",
@@ -5324,7 +5326,12 @@
           },
           "lineupButton": "出場メンバー",
           "resultLocked": "結果は維持されました。後続の試合がすでに開始されているため、この試合の勝者とスコアは変更されていません。",
-          "resultKept": "結果は維持されました。記録されたスコアを確認できるだけのプレイ済みマップがありません。この試合の結果を確認してください。"
+          "resultKept": "結果は維持されました。記録されたスコアを確認できるだけのプレイ済みマップがありません。この試合の結果を確認してください。",
+          "draftState": {
+            "none": "ドラフトなし",
+            "unplaced": "未配置のPICKあり",
+            "set": "ドラフト入力済み"
+          }
         },
         "liquipediaImportButton": "Liquipedia試合インポート",
         "lineup": {
@@ -6745,6 +6752,15 @@
         "organizationNotFound": "組織が見つかりません。",
         "alreadyPartner": "この所有者はすでにパートナーアクセスを持っています。一覧から編集してください。"
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "この短縮名はすでに使われています",
+      "shortNameDescription": "短縮名「{shortName}」は次のチームが使用しています：",
+      "handleTitle": "このハンドルはすでに存在します",
+      "handleDescription": "ハンドル「{handle}」はすでに存在します。同じ人物でないか確認してください：",
+      "checkFailed": "重複を確認できなかったため、何も保存されていません。もう一度お試しください。",
+      "confirm": "このまま保存",
+      "cancel": "キャンセル"
     }
   },
   "dashboard": {
@@ -9546,7 +9562,8 @@
     "UTILITY": "サポート",
     "label": "レーン",
     "fromGames": "試合から:",
-    "invalid": "選択できるのは5つのレーンのみです。"
+    "invalid": "選択できるのは5つのレーンのみです。",
+    "onlyOne": "選択できるレーンは1つのみです。"
   },
   "liquipediaHub": {
     "title": "Liquipedia",

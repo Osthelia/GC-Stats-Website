@@ -3654,6 +3654,7 @@
           "membershipNotFound": "A entrada de roster não existe mais.",
           "invalidRole": "A função não é mais válida.",
           "invalidLane": "Uma rota não é válida.",
+          "severalLanes": "Uma jogadora só pode ter uma rota.",
           "logoNotFound": "A entrada de logo não existe mais.",
           "logoOverlap": "Este período sobrepõe outro logótipo do histórico.",
           "alreadyLinked": "Esta jogadora já está vinculada a outra conta.",
@@ -4749,6 +4750,9 @@
         "save": "Salvar",
         "saving": "Salvando…",
         "detailsSaveSuccess": "Partida atualizada.",
+        "scoreSyncFailed": "As equipas foram guardadas, mas não foi possível calcular o placar a partir dos jogos. Verifique o resultado desta partida.",
+        "nextMatchStarted": "A partida seguinte já começou, por isso as suas equipas não foram alteradas. Verifique se ainda estão corretas.",
+        "typedScoreIgnored": "O placar introduzido não foi usado: os jogos registados já decidem esta partida.",
         "detailsError": {
           "required": "Este campo é obrigatório.",
           "tooLong": "Longo demais.",
@@ -5122,10 +5126,8 @@
           "firstPickLockedHint": "Definido pela importação (o lado que fez o primeiro ban).",
           "firstPick": "Primeiro pick",
           "phase": {
-            "ban1": "Fase de bans 1",
-            "pick1": "Fase de picks 1",
-            "ban2": "Fase de bans 2",
-            "pick2": "Fase de picks 2"
+            "ban": "Fase de bans",
+            "pick": "Fase de picks"
           },
           "side": {
             "blue": "Azul",
@@ -5327,7 +5329,12 @@
           },
           "lineupButton": "Alinhamento",
           "resultLocked": "Resultado mantido: as partidas seguintes já começaram, por isso o vencedor e o placar desta partida não foram alterados.",
-          "resultKept": "Resultado mantido: já não há mapas jogados suficientes para confirmar o placar registado. Verifique o resultado desta partida."
+          "resultKept": "Resultado mantido: já não há mapas jogados suficientes para confirmar o placar registado. Verifique o resultado desta partida.",
+          "draftState": {
+            "none": "Sem draft",
+            "unplaced": "Picks não posicionados",
+            "set": "Draft preenchido"
+          }
         },
         "liquipediaImportButton": "Importar partida da Liquipedia",
         "lineup": {
@@ -6748,6 +6755,15 @@
         "organizationNotFound": "Organização não encontrada.",
         "alreadyPartner": "Este proprietário já tem acesso de parceiro, edite na lista."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Nome curto já em uso",
+      "shortNameDescription": "O nome curto {shortName} já é usado por:",
+      "handleTitle": "O nick já existe",
+      "handleDescription": "O nick {handle} já existe. Verifique se não é a mesma pessoa:",
+      "checkFailed": "Não foi possível verificar duplicados, nada foi guardado. Tente novamente.",
+      "confirm": "Salvar mesmo assim",
+      "cancel": "Cancelar"
     }
   },
   "dashboard": {
@@ -9549,7 +9565,8 @@
     "UTILITY": "Suporte",
     "label": "Rotas",
     "fromGames": "Das partidas:",
-    "invalid": "Só é possível selecionar as cinco rotas."
+    "invalid": "Só é possível selecionar as cinco rotas.",
+    "onlyOne": "Só é possível selecionar uma rota."
   },
   "liquipediaHub": {
     "title": "Liquipedia",

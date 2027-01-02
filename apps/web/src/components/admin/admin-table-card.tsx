@@ -16,18 +16,21 @@ type PagerProps = ComponentProps<typeof AdminListPager>;
 
 /** Card around an admin table. The header holds an optional search bar (and filters) on the left and optional actions (buttons) on the right, the footer an optional pager. */
 export function AdminTableCard({
+  id,
   search,
   actions,
   pager,
   children,
 }: {
+  /** Set it on a card further down a page: changing page then scrolls to the card, below the sticky header, instead of to the top of the page. */
+  id?: string;
   search?: SearchProps & { query: Record<string, string> };
   actions?: ReactNode;
   pager?: PagerProps;
   children: ReactNode;
 }) {
   return (
-    <Card className="gap-0 overflow-hidden py-0">
+    <Card id={id} className="scroll-mt-16 gap-0 overflow-hidden py-0">
       {(search || actions) && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
           {search && <AdminListToolbar {...search} />}
@@ -35,7 +38,7 @@ export function AdminTableCard({
         </div>
       )}
       {children}
-      {pager && <AdminListPager {...pager} />}
+      {pager && <AdminListPager hash={id} {...pager} />}
     </Card>
   );
 }

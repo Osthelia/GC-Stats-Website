@@ -3651,6 +3651,7 @@
           "membershipNotFound": "Kadro kaydı artık mevcut değil.",
           "invalidRole": "Rol artık geçerli değil.",
           "invalidLane": "Koridorlardan biri geçerli değil.",
+          "severalLanes": "Bir oyuncunun yalnızca bir koridoru olabilir.",
           "logoNotFound": "Logo kaydı artık mevcut değil.",
           "logoOverlap": "Bu dönem geçmişteki başka bir logoyla çakışıyor.",
           "alreadyLinked": "Bu oyuncu zaten başka bir hesaba bağlı.",
@@ -4746,6 +4747,9 @@
         "save": "Kaydet",
         "saving": "Kaydediliyor…",
         "detailsSaveSuccess": "Maç güncellendi.",
+        "scoreSyncFailed": "Takımlar kaydedildi ancak skor oyunlardan hesaplanamadı. Bu maçın sonucunu kontrol edin.",
+        "nextMatchStarted": "Sonraki maç zaten başladığı için takımları değiştirilmedi. Hâlâ doğru olduklarını kontrol edin.",
+        "typedScoreIgnored": "Girdiğiniz skor kullanılmadı: kayıtlı oyunlar bu maçı zaten belirliyor.",
         "detailsError": {
           "required": "Bu alan zorunludur.",
           "tooLong": "Çok uzun.",
@@ -5119,10 +5123,8 @@
           "firstPickLockedHint": "İçe aktarma tarafından belirlenir (ilk ban'ı yapan taraf).",
           "firstPick": "İlk pick",
           "phase": {
-            "ban1": "Ban aşaması 1",
-            "pick1": "Pick aşaması 1",
-            "ban2": "Ban aşaması 2",
-            "pick2": "Pick aşaması 2"
+            "ban": "Ban aşaması",
+            "pick": "Pick aşaması"
           },
           "side": {
             "blue": "Mavi",
@@ -5324,7 +5326,12 @@
           },
           "lineupButton": "Kadro dizilişi",
           "resultLocked": "Sonuç korundu: sonraki maçlar çoktan başladığı için bu maçın kazananı ve skoru değiştirilmedi.",
-          "resultKept": "Sonuç korundu: kayıtlı skoru doğrulayacak kadar oynanmış harita kalmadı. Bu maçın sonucunu kontrol edin."
+          "resultKept": "Sonuç korundu: kayıtlı skoru doğrulayacak kadar oynanmış harita kalmadı. Bu maçın sonucunu kontrol edin.",
+          "draftState": {
+            "none": "Draft yok",
+            "unplaced": "Yerleştirilmemiş seçimler",
+            "set": "Draft girildi"
+          }
         },
         "liquipediaImportButton": "Liquipedia maç içe aktarma",
         "lineup": {
@@ -6745,6 +6752,15 @@
         "organizationNotFound": "Organizasyon bulunamadı.",
         "alreadyPartner": "Bu sahibin zaten ortak erişimi var, listeden düzenleyin."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Kısa isim zaten kullanılıyor",
+      "shortNameDescription": "{shortName} kısa ismini zaten kullanan:",
+      "handleTitle": "Bu kullanıcı adı zaten var",
+      "handleDescription": "{handle} kullanıcı adı zaten var. Aynı kişi olmadığından emin olun:",
+      "checkFailed": "Yinelenen kayıtlar kontrol edilemedi, hiçbir şey kaydedilmedi. Tekrar deneyin.",
+      "confirm": "Yine de kaydet",
+      "cancel": "İptal"
     }
   },
   "dashboard": {
@@ -9546,7 +9562,8 @@
     "UTILITY": "Destek",
     "label": "Koridorlar",
     "fromGames": "Maçlardan:",
-    "invalid": "Yalnızca beş koridor seçilebilir."
+    "invalid": "Yalnızca beş koridor seçilebilir.",
+    "onlyOne": "Yalnızca bir koridor seçilebilir."
   },
   "liquipediaHub": {
     "title": "Liquipedia",

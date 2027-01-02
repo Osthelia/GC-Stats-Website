@@ -72,6 +72,7 @@ export function TournamentMatchesPanel({
 
   return (
     <AdminTableCard
+      id="matches"
       search={{
         searchPlaceholder: t("searchPlaceholder"),
         searchValue: search.value,

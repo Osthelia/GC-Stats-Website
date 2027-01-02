@@ -13,7 +13,7 @@
 import { and, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { gameTables, valorantTablesOf } from "@gc-stats/db";
-import { getCurrentLogoUrlsThemed } from "@/lib/admin-logos";
+import { buildTeamDisplayResolver, entrantDisplayAt, tournamentDisplayDate } from "@/lib/historical-team-display";
 import { mapsFilterConditions, type MapsFilters } from "@/lib/maps-filters";
 import type { GameSlug } from "@gc-stats/db/game";
 
@@ -167,7 +167,7 @@ export async function getTournamentMapComps(
   pickRatesByMap: Record<string, TournamentMapPickRate[]>;
   overallPickRates: TournamentMapPickRate[];
 }> {
-  const { entrants, matches, stageContainers, stages } = gameTables(game);
+  const { entrants, matches, stageContainers, stages, tournaments } = gameTables(game);
   const { maps, mapPlayerStats } = valorantTablesOf(game);
   // One row per (map, entrant) with the agents it drafted.
   const groups = await db
@@ -200,11 +200,23 @@ export async function getTournamentMapComps(
 
   const entrantIds = [...new Set(groups.flatMap((g) => [g.entrantId, g.entrantAId, g.entrantBId]).filter((id): id is number => id != null))];
   const entrantRows = entrantIds.length
-    ? await db.select({ id: entrants.id, displayName: entrants.displayName, teamId: entrants.teamId }).from(entrants).where(inArray(entrants.id, entrantIds))
+    ? await db
+        .select({
+          id: entrants.id,
+          displayName: entrants.displayName,
+          teamId: entrants.teamId,
+          startDate: tournaments.startDate,
+          endDate: tournaments.endDate,
+        })
+        .from(entrants)
+        .innerJoin(tournaments, eq(tournaments.id, entrants.tournamentId))
+        .where(inArray(entrants.id, entrantIds))
     : [];
-  const entrantById = new Map(entrantRows.map((e) => [e.id, e]));
   const teamIds = [...new Set(entrantRows.map((e) => e.teamId).filter((id): id is number => id != null))];
-  const logosByTeamId = await getCurrentLogoUrlsThemed("team", teamIds, game);
+  const resolver = await buildTeamDisplayResolver(game, teamIds);
+  const entrantById = new Map(
+    entrantRows.map((e) => [e.id, { teamId: e.teamId, ...entrantDisplayAt(resolver, e.teamId, e.displayName, tournamentDisplayDate(e.startDate, e.endDate)) }]),
+  );
 
   // key = mapName|sorted-agents — grouped by composition, not by team: several
   // teams drafting the exact same comp on a map merge into one entry, with a
@@ -223,7 +235,7 @@ export async function getTournamentMapComps(
     const ownScore = isEntrantA ? g.teamAScore : g.teamBScore;
     const oppScore = isEntrantA ? g.teamBScore : g.teamAScore;
     const opponentEntrantId = isEntrantA ? g.entrantBId : g.entrantAId;
-    const opponent = opponentEntrantId != null ? (entrantById.get(opponentEntrantId)?.displayName ?? "?") : "?";
+    const opponent = opponentEntrantId != null ? (entrantById.get(opponentEntrantId)?.name ?? "?") : "?";
     const won = (ownScore ?? 0) > (oppScore ?? 0);
 
     const key = `${g.mapName}|${agents.join(",")}`;
@@ -238,7 +250,7 @@ export async function getTournamentMapComps(
     acc.comp.matches.push({
       matchId: g.matchId,
       entrantId: g.entrantId,
-      teamName: entrant.displayName,
+      teamName: entrant.name,
       opponent,
       ownScore: ownScore ?? 0,
       oppScore: oppScore ?? 0,
@@ -249,9 +261,9 @@ export async function getTournamentMapComps(
     const usage = acc.teamUsageByEntrant.get(g.entrantId) ?? {
       entrantId: g.entrantId,
       teamId: entrant.teamId,
-      teamName: entrant.displayName,
-      logoUrl: entrant.teamId != null ? (logosByTeamId.get(entrant.teamId)?.dark ?? null) : null,
-      logoUrlLight: entrant.teamId != null ? (logosByTeamId.get(entrant.teamId)?.light ?? null) : null,
+      teamName: entrant.name,
+      logoUrl: entrant.logoUrl,
+      logoUrlLight: entrant.logoUrlLight,
       count: 0,
       wins: 0,
     };

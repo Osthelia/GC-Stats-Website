@@ -61,7 +61,7 @@ export function foldedIlikeExpr(expr: SQL, pattern: string) {
  * (lib/search.ts) — not swapped in for `foldedIlike`'s existing admin-list
  * callers, which don't need this and whose behavior shouldn't shift here.
  */
-export function specialCharFoldedIlike(column: AnyPgColumn, pattern: string) {
+export function specialCharFoldedIlike(column: SQL | AnyPgColumn, pattern: string) {
   return sql`${compactFoldSql(column)} LIKE ${`%${escapeLikePattern(pattern)}%`}`;
 }
 

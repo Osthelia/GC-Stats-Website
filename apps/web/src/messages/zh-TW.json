@@ -3643,6 +3643,7 @@
           "membershipNotFound": "該名單記錄已不存在。",
           "invalidRole": "該角色已不再有效。",
           "invalidLane": "有一條分路無效。",
+          "severalLanes": "選手只能有一條分路。",
           "logoNotFound": "該商標記錄已不存在。",
           "logoOverlap": "此期間與歷史紀錄中的另一個標誌重疊。",
           "alreadyLinked": "該選手已綁定至另一個帳戶。",
@@ -4742,6 +4743,9 @@
         "save": "儲存",
         "saving": "儲存中…",
         "detailsSaveSuccess": "比賽已更新。",
+        "scoreSyncFailed": "隊伍已儲存，但無法根據對局計算比分。請檢查本場比賽的結果。",
+        "nextMatchStarted": "下一場比賽已經開始，因此未變更其隊伍。請檢查隊伍是否仍然正確。",
+        "typedScoreIgnored": "未使用您輸入的比分：已記錄的對局已決定本場比賽的結果。",
         "detailsError": {
           "required": "此欄位為必填項。",
           "tooLong": "內容過長。",
@@ -5116,10 +5120,8 @@
           "firstPickLockedHint": "由匯入決定（先進行第一次禁用的一方）。",
           "firstPick": "先選",
           "phase": {
-            "ban1": "第 1 輪禁用",
-            "pick1": "第 1 輪選用",
-            "ban2": "第 2 輪禁用",
-            "pick2": "第 2 輪選用"
+            "ban": "禁用階段",
+            "pick": "選用階段"
           },
           "side": {
             "blue": "藍",
@@ -5321,7 +5323,12 @@
           },
           "lineupButton": "出賽陣容",
           "resultLocked": "結果已保留：後續比賽已經開始，因此本場比賽的勝方和比分未變更。",
-          "resultKept": "結果已保留：已進行的地圖數量不足以確認記錄的比分。請檢查本場比賽的結果。"
+          "resultKept": "結果已保留：已進行的地圖數量不足以確認記錄的比分。請檢查本場比賽的結果。",
+          "draftState": {
+            "none": "無禁選",
+            "unplaced": "選用未排序",
+            "set": "已輸入禁選"
+          }
         },
         "lineup": {
           "metaTitle": "出賽陣容",
@@ -6737,6 +6744,15 @@
         "organizationNotFound": "找不到組織。",
         "alreadyPartner": "此擁有者已有合作夥伴存取權，請在清單中編輯。"
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "簡稱已被使用",
+      "shortNameDescription": "簡稱 {shortName} 已被以下戰隊使用：",
+      "handleTitle": "該使用者名稱已存在",
+      "handleDescription": "使用者名稱 {handle} 已存在。請確認不是同一個人：",
+      "checkFailed": "無法檢查重複項目，未儲存任何內容。請重試。",
+      "confirm": "仍然儲存",
+      "cancel": "取消"
     }
   },
   "dashboard": {
@@ -9877,7 +9893,8 @@
     "UTILITY": "輔助",
     "label": "分路",
     "fromGames": "來自比賽：",
-    "invalid": "只能選擇這五條分路。"
+    "invalid": "只能選擇這五條分路。",
+    "onlyOne": "只能選擇一條分路。"
   },
   "game": {
     "switcherLabel": "遊戲",

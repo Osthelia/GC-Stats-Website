@@ -3651,6 +3651,7 @@
           "membershipNotFound": "Mục đội hình không còn tồn tại.",
           "invalidRole": "Vai trò không còn hợp lệ.",
           "invalidLane": "Có một đường không hợp lệ.",
+          "severalLanes": "Tuyển thủ chỉ có thể có một đường.",
           "logoNotFound": "Mục logo không còn tồn tại.",
           "logoOverlap": "Khoảng thời gian này trùng với một logo khác trong lịch sử.",
           "alreadyLinked": "Tuyển thủ này đã được liên kết với một tài khoản khác.",
@@ -4750,6 +4751,9 @@
         "save": "Lưu",
         "saving": "Đang lưu…",
         "detailsSaveSuccess": "Đã cập nhật trận đấu.",
+        "scoreSyncFailed": "Đã lưu các đội, nhưng không thể tính tỷ số từ các ván đấu. Hãy kiểm tra kết quả trận đấu này.",
+        "nextMatchStarted": "Trận đấu tiếp theo đã bắt đầu nên các đội của trận đó không được thay đổi. Hãy kiểm tra xem chúng còn đúng không.",
+        "typedScoreIgnored": "Tỷ số bạn nhập không được sử dụng: các ván đấu đã ghi đã quyết định trận đấu này.",
         "detailsError": {
           "required": "Trường này là bắt buộc.",
           "tooLong": "Quá dài.",
@@ -5124,10 +5128,8 @@
           "firstPickLockedHint": "Do bản nhập quyết định (bên đã cấm tướng đầu tiên).",
           "firstPick": "Chọn trước",
           "phase": {
-            "ban1": "Giai đoạn cấm 1",
-            "pick1": "Giai đoạn chọn 1",
-            "ban2": "Giai đoạn cấm 2",
-            "pick2": "Giai đoạn chọn 2"
+            "ban": "Giai đoạn cấm",
+            "pick": "Giai đoạn chọn"
           },
           "side": {
             "blue": "Xanh",
@@ -5329,7 +5331,12 @@
           },
           "lineupButton": "Đội hình ra sân",
           "resultLocked": "Kết quả được giữ nguyên: các trận tiếp theo đã bắt đầu nên đội thắng và tỷ số của trận này không thay đổi.",
-          "resultKept": "Đã giữ nguyên kết quả: không còn đủ bản đồ đã đấu để xác nhận tỷ số đã ghi. Hãy kiểm tra kết quả trận đấu này."
+          "resultKept": "Đã giữ nguyên kết quả: không còn đủ bản đồ đã đấu để xác nhận tỷ số đã ghi. Hãy kiểm tra kết quả trận đấu này.",
+          "draftState": {
+            "none": "Chưa có draft",
+            "unplaced": "Lượt chọn chưa xếp",
+            "set": "Đã nhập draft"
+          }
         },
         "lineup": {
           "metaTitle": "Đội hình ra sân",
@@ -6745,6 +6752,15 @@
         "organizationNotFound": "Không tìm thấy tổ chức.",
         "alreadyPartner": "Chủ sở hữu này đã có quyền đối tác, hãy chỉnh sửa trong danh sách."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Tên viết tắt đã được dùng",
+      "shortNameDescription": "Tên viết tắt {shortName} đã được dùng bởi:",
+      "handleTitle": "Biệt danh đã tồn tại",
+      "handleDescription": "Biệt danh {handle} đã tồn tại. Hãy kiểm tra xem có phải cùng một người không:",
+      "checkFailed": "Không thể kiểm tra trùng lặp, chưa có gì được lưu. Hãy thử lại.",
+      "confirm": "Vẫn lưu",
+      "cancel": "Hủy"
     }
   },
   "dashboard": {
@@ -9885,7 +9901,8 @@
     "UTILITY": "Hỗ trợ",
     "label": "Đường",
     "fromGames": "Theo các trận:",
-    "invalid": "Chỉ có thể chọn năm đường."
+    "invalid": "Chỉ có thể chọn năm đường.",
+    "onlyOne": "Chỉ có thể chọn một đường."
   },
   "game": {
     "switcherLabel": "Game",

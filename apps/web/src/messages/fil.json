@@ -3655,6 +3655,7 @@
           "membershipNotFound": "Wala na ang entry ng roster.",
           "invalidRole": "Hindi na wasto ang tungkulin.",
           "invalidLane": "May lane na hindi wasto.",
+          "severalLanes": "Isang lane lang ang puwede sa isang player.",
           "logoNotFound": "Wala na ang entry ng logo.",
           "logoOverlap": "Nagsasapawan ang panahong ito sa isa pang logo sa kasaysayan.",
           "alreadyLinked": "Naka-link na ang manlalarong ito sa ibang account.",
@@ -4754,6 +4755,9 @@
         "save": "I-save",
         "saving": "Sine-save…",
         "detailsSaveSuccess": "Na-update ang laban.",
+        "scoreSyncFailed": "Na-save ang mga team, pero hindi nakalkula ang score mula sa mga laro. Suriin ang resulta ng match na ito.",
+        "nextMatchStarted": "Nagsimula na ang susunod na match kaya hindi binago ang mga team nito. Suriin kung tama pa rin ang mga ito.",
+        "typedScoreIgnored": "Hindi ginamit ang inilagay mong score: ang mga naitalang laro na ang nagpasya sa match na ito.",
         "detailsError": {
           "required": "Kinakailangan ang field na ito.",
           "tooLong": "Masyadong mahaba.",
@@ -5128,10 +5132,8 @@
           "firstPickLockedHint": "Itinakda ng import (ang side na gumawa ng unang ban).",
           "firstPick": "Unang pick",
           "phase": {
-            "ban1": "Ban phase 1",
-            "pick1": "Pick phase 1",
-            "ban2": "Ban phase 2",
-            "pick2": "Pick phase 2"
+            "ban": "Ban phase",
+            "pick": "Pick phase"
           },
           "side": {
             "blue": "Blue",
@@ -5333,7 +5335,12 @@
           },
           "lineupButton": "Lineup",
           "resultLocked": "Napanatili ang resulta: nagsimula na ang mga susunod na laban, kaya hindi binago ang nanalo at iskor ng laban na ito.",
-          "resultKept": "Pinanatili ang resulta: kulang na ang mga nalarong mapa para makumpirma ang naitalang score. Suriin ang resulta ng match na ito."
+          "resultKept": "Pinanatili ang resulta: kulang na ang mga nalarong mapa para makumpirma ang naitalang score. Suriin ang resulta ng match na ito.",
+          "draftState": {
+            "none": "Walang draft",
+            "unplaced": "Hindi pa nailagay ang mga pick",
+            "set": "Nailagay na ang draft"
+          }
         },
         "lineup": {
           "metaTitle": "Lineup",
@@ -6749,6 +6756,15 @@
         "organizationNotFound": "Hindi nahanap ang organisasyon.",
         "alreadyPartner": "May partner access na ang may-ari na ito, i-edit ito mula sa listahan."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Ginagamit na ang maikling pangalan",
+      "shortNameDescription": "Ginagamit na ang maikling pangalang {shortName} ng:",
+      "handleTitle": "Mayroon nang ganitong handle",
+      "handleDescription": "Mayroon nang handle na {handle}. Tiyaking hindi ito ang parehong tao:",
+      "checkFailed": "Hindi nasuri kung may kapareho, walang na-save. Subukan muli.",
+      "confirm": "I-save pa rin",
+      "cancel": "Kanselahin"
     }
   },
   "dashboard": {
@@ -9889,7 +9905,8 @@
     "UTILITY": "Support",
     "label": "Mga lane",
     "fromGames": "Mula sa mga laro:",
-    "invalid": "Ang limang lane lang ang maaaring piliin."
+    "invalid": "Ang limang lane lang ang maaaring piliin.",
+    "onlyOne": "Isang lane lang ang maaaring piliin."
   },
   "game": {
     "switcherLabel": "Laro",

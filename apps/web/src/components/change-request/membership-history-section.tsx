@@ -19,7 +19,7 @@ import { gameHasLanes } from "@gc-stats/db/game";
 import { sortLanes, type LeagueRole } from "@gc-stats/lol-stats-engine/lanes";
 import { PublicLanePicker } from "@/components/change-request/public-lane-picker";
 import { PublicRosterSourceField } from "@/components/change-request/public-roster-source-field";
-import { rosterRoleStyles, rosterRolesFor, roleHasLanes } from "@/lib/roster-roles";
+import { rosterRoleStyles, lanesForRole, rosterRolesFor, roleHasLanes, roleHasSeveralLanes } from "@/lib/roster-roles";
 
 const inputClass =
   "rounded-[9px] border border-neutral-700 bg-[var(--gcs-surface-2)] px-2.5 py-1.5 text-[12.5px] text-neutral-50 outline-none transition-colors focus:border-[#e4ae22]/60";
@@ -200,8 +200,10 @@ export function MembershipHistorySection({
   function renderFields(value: MembershipFields, update: (patch: Partial<MembershipFields>) => void) {
     return (
       <div className="flex flex-col gap-2">
-        <PublicSelect value={value.role} onChange={(v) => update({ role: v })} options={roleOptions} />
-        {gameHasLanes(game) && roleHasLanes(value.role) && <PublicLanePicker lanes={value.lanes} onChange={(lanes) => update({ lanes })} />}
+        <PublicSelect value={value.role} onChange={(v) => update({ role: v, lanes: lanesForRole(v, value.lanes) })} options={roleOptions} />
+        {gameHasLanes(game) && roleHasLanes(value.role) && (
+          <PublicLanePicker lanes={value.lanes} onChange={(lanes) => update({ lanes })} several={roleHasSeveralLanes(value.role)} />
+        )}
         <div className="grid grid-cols-2 gap-1.5">
           <input type="date" value={value.since} onChange={(e) => update({ since: e.target.value })} className={inputClass} />
           <input

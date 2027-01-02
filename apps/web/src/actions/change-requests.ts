@@ -39,7 +39,7 @@ import {
 import { getUserLinkStatus, buildUserLinkItem, type UserLinkStatus } from "@/lib/user-link-request";
 import { normalizeDiscordValue } from "@/lib/person-social-keys";
 import { gameHasLanes, type GameSlug } from "@gc-stats/db/game";
-import { isRosterRoleOf } from "@/lib/roster-roles";
+import { isRosterRoleOf, rosterLanesError } from "@/lib/roster-roles";
 import { areLanes, type LeagueRole } from "@gc-stats/lol-stats-engine";
 import { getStoredLanes, lanesToStore } from "@/lib/roster-lanes";
 
@@ -60,9 +60,9 @@ const USER_LINK_ERRORS: Record<Exclude<UserLinkStatus["state"], "available">, st
   notFound: "notFound",
 };
 
-/** Lanes of a membership operation are optional, but when given they must be lanes. */
-function validLanes(lanes: unknown): boolean {
-  return lanes === undefined || (areLanes(lanes) && (lanes as unknown[]).length <= 5);
+/** Lanes of a membership operation are optional, but when given they must be lanes the role can have. */
+function validLanes(role: string, lanes: unknown): boolean {
+  return lanes === undefined || (areLanes(lanes) && (lanes as string[]).length <= 5 && !rosterLanesError(role, lanes as string[]));
 }
 
 /** The lanes of a membership operation as stored in the request: only League entries carry them, and only for roles that have lanes. */
@@ -213,7 +213,7 @@ export async function submitChangeRequest(
 
     for (const op of ops) {
       if (op.type === "add") {
-        if (!isRosterRoleOf(game, op.role) || !validLanes(op.lanes)) return { ok: false, fieldErrors: {}, formError: "invalidMembership" };
+        if (!isRosterRoleOf(game, op.role) || !validLanes(op.role, op.lanes)) return { ok: false, fieldErrors: {}, formError: "invalidMembership" };
         if (!DATE_RE.test(op.since)) return { ok: false, fieldErrors: {}, formError: "invalidMembership" };
         if (op.until && !DATE_RE.test(op.until)) return { ok: false, fieldErrors: {}, formError: "invalidMembership" };
         if (op.until && op.until <= op.since) return { ok: false, fieldErrors: {}, formError: "membershipDateOrder" };
@@ -268,7 +268,7 @@ export async function submitChangeRequest(
         if (op.type === "delete") {
           membershipItems.push({ field: "membership_delete", oldValue: { membershipId: op.membershipId }, newValue: null });
         } else {
-          if (!isRosterRoleOf(game, op.role) || !validLanes(op.lanes)) return { ok: false, fieldErrors: {}, formError: "invalidMembership" };
+          if (!isRosterRoleOf(game, op.role) || !validLanes(op.role, op.lanes)) return { ok: false, fieldErrors: {}, formError: "invalidMembership" };
           if (!DATE_RE.test(op.since)) return { ok: false, fieldErrors: {}, formError: "invalidMembership" };
           if (op.until && !DATE_RE.test(op.until)) return { ok: false, fieldErrors: {}, formError: "invalidMembership" };
           if (op.until && op.until <= op.since) return { ok: false, fieldErrors: {}, formError: "membershipDateOrder" };

@@ -22,14 +22,13 @@ import { requireActorPermission } from "@/lib/rbac";
 import { openRangeFrom, closeRange, utcDayBound, utcDayPeriod } from "@/lib/daterange";
 import { closeOpenMemberships } from "@/lib/roster-close";
 import { ROSTER_SOURCE_TEXTS, normalizeRosterSource, validateRosterSource } from "@/lib/roster-source";
-import { isRosterRoleOf, roleHasLanes } from "@/lib/roster-roles";
-import { areLanes } from "@gc-stats/lol-stats-engine";
-import { replaceEntryLanes } from "@/lib/roster-lanes";
+import { isRosterRoleOf, roleHasLanes, rosterLanesError } from "@/lib/roster-roles";
+import { getStoredLanes, replaceEntryLanes } from "@/lib/roster-lanes";
 import { notify, type NotificationType } from "@/lib/notify";
 import { logActivity } from "@/lib/activity-log";
 import { ensureGameProfile, personExists, updatePersonIdentity, updatePersonProfile, setPersonUser } from "@/lib/person-service";
 import { managesAGameOfPerson } from "@/lib/person-identity-access";
-import type { GameSlug } from "@gc-stats/db/game";
+import { gameHasLanes, type GameSlug } from "@gc-stats/db/game";
 
 type ItemStatus = "approved" | "rejected" | "failed";
 export type ResolveItemResult = { ok: true; status: ItemStatus; applyError: string | null } | { ok: false; error: string };
@@ -185,7 +184,8 @@ async function applyChangeRequestItem(
       lanes?: string[];
     };
     if (!isRosterRoleOf(game, v.role)) throw new Error("invalidRole");
-    if (v.lanes !== undefined && !areLanes(v.lanes)) throw new Error("invalidLane");
+    const lanesError = v.lanes && rosterLanesError(v.role, v.lanes);
+    if (lanesError) throw new Error(lanesError);
     if (validateRosterSource(v.joinSource, "join", { allowSelfDeclared: true }) || validateRosterSource(v.leftSource, "left", { allowSelfDeclared: true }))
       throw new Error("invalidSource");
     const person = await personExists(db, v.personId);
@@ -228,7 +228,10 @@ async function applyChangeRequestItem(
       lanes?: string[];
     };
     if (!isRosterRoleOf(game, v.role)) throw new Error("invalidRole");
-    if (v.lanes !== undefined && !areLanes(v.lanes)) throw new Error("invalidLane");
+    // A request without lanes (sent before they existed) keeps the saved ones, so the new role has to allow those.
+    const lanes = v.lanes ?? (gameHasLanes(game) ? (await getStoredLanes([v.membershipId])).get(v.membershipId) : undefined);
+    const lanesError = lanes && rosterLanesError(v.role, lanes);
+    if (lanesError) throw new Error(lanesError);
     if (validateRosterSource(v.joinSource, "join", { allowSelfDeclared: true }) || validateRosterSource(v.leftSource, "left", { allowSelfDeclared: true }))
       throw new Error("invalidSource");
     const [membership] = await db

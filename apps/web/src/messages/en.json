@@ -3651,6 +3651,7 @@
           "membershipNotFound": "The roster entry no longer exists.",
           "invalidRole": "The role is no longer valid.",
           "invalidLane": "A lane is not valid.",
+          "severalLanes": "A player can only have one lane.",
           "logoNotFound": "The logo entry no longer exists.",
           "logoOverlap": "This period overlaps another logo of the history.",
           "alreadyLinked": "This player is already linked to another account.",
@@ -4752,6 +4753,9 @@
         "save": "Save",
         "saving": "Saving…",
         "detailsSaveSuccess": "Match updated.",
+        "scoreSyncFailed": "The teams were saved, but the score could not be worked out from the games. Check the result of this match.",
+        "nextMatchStarted": "The next match has already started, so its teams were not changed. Check that they are still right.",
+        "typedScoreIgnored": "The score you entered was not used: the recorded games already decide this match.",
         "detailsError": {
           "required": "This field is required.",
           "tooLong": "Too long.",
@@ -5125,10 +5129,8 @@
           "firstPickLockedHint": "Set by the import (the side that made the first ban).",
           "firstPick": "First pick",
           "phase": {
-            "ban1": "Ban phase 1",
-            "pick1": "Pick phase 1",
-            "ban2": "Ban phase 2",
-            "pick2": "Pick phase 2"
+            "ban": "Ban phase",
+            "pick": "Pick phase"
           },
           "side": {
             "blue": "Blue",
@@ -5330,7 +5332,12 @@
           },
           "lineupButton": "Lineup",
           "resultLocked": "Result kept: later matches have already started, so the winner and score of this match were not changed.",
-          "resultKept": "Result kept: there are no longer enough played maps to confirm the recorded score. Check the result of this match."
+          "resultKept": "Result kept: there are no longer enough played maps to confirm the recorded score. Check the result of this match.",
+          "draftState": {
+            "none": "No draft",
+            "unplaced": "Picks not placed",
+            "set": "Draft entered"
+          }
         },
         "liquipediaImportButton": "Liquipedia Match Import",
         "lineup": {
@@ -6745,6 +6752,15 @@
         "organizationNotFound": "Organization not found.",
         "alreadyPartner": "This owner already has partner access, edit it from the list."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "Short name already taken",
+      "shortNameDescription": "The short name {shortName} is already used by:",
+      "handleTitle": "Handle already exists",
+      "handleDescription": "The handle {handle} already exists. Check that this is not the same person:",
+      "checkFailed": "Could not check for duplicates, nothing was saved. Try again.",
+      "confirm": "Save anyway",
+      "cancel": "Cancel"
     }
   },
   "dashboard": {
@@ -9546,7 +9562,8 @@
     "UTILITY": "Support",
     "label": "Lanes",
     "fromGames": "From games:",
-    "invalid": "Only the five lanes can be selected."
+    "invalid": "Only the five lanes can be selected.",
+    "onlyOne": "Only one lane can be selected."
   },
   "liquipediaHub": {
     "title": "Liquipedia",

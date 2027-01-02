@@ -18,14 +18,17 @@ import { Input } from "@osthelia/dashboard-ui/components/input";
 import { AdminField } from "@/components/admin/admin-field";
 import { AdminFormDialog } from "@/components/admin/admin-form-dialog";
 import { CountrySelect } from "@/components/admin/country-select";
-import { createTeam, type CreateTeamFieldErrors } from "@/actions/admin-teams";
+import { useDuplicateWarning } from "@/components/admin/duplicate-warning-dialog";
+import { createTeam, findTeamsWithShortName, type CreateTeamFieldErrors } from "@/actions/admin-teams";
 import { useGame } from "@/lib/use-game";
 import { gameHasVlr } from "@gc-stats/db/game";
 
 export function CreateTeamDialog() {
   const game = useGame();
   const t = useTranslations("admin.teams");
+  const tWarning = useTranslations("admin.duplicateWarning");
   const router = useRouter();
+  const { confirmDuplicates, checking, dialog: duplicateDialog } = useDuplicateWarning();
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [fieldErrors, setFieldErrors] = useState<CreateTeamFieldErrors>({});
@@ -43,8 +46,15 @@ export function CreateTeamDialog() {
     setFieldErrors({});
   }
 
-  function handleSubmit() {
+  async function handleSubmit() {
     setFieldErrors({});
+    const save = await confirmDuplicates({
+      title: tWarning("shortNameTitle"),
+      description: tWarning("shortNameDescription", { shortName: shortName.trim() }),
+      findMatches: () => findTeamsWithShortName(game, shortName),
+    });
+    if (!save) return;
+
     startTransition(async () => {
       const result = await createTeam(game, { name, shortName, countryCode, vlrId });
       if (!result.ok) {
@@ -79,7 +89,7 @@ export function CreateTeamDialog() {
         submitLabel={t("create.submit")}
         cancelLabel={t("create.cancel")}
         onSubmit={handleSubmit}
-        pending={isPending}
+        pending={isPending || checking}
       >
         <AdminField label={t("edit.fieldName")} htmlFor="create-team-name" required error={err("name")}>
           <Input id="create-team-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!fieldErrors.name} />
@@ -106,6 +116,7 @@ export function CreateTeamDialog() {
           </AdminField>
         )}
       </AdminFormDialog>
+      {duplicateDialog}
     </>
   );
 }

@@ -22,7 +22,7 @@ import { RosterLeftFields } from "@/components/admin/roster-left-fields";
 import { RosterSourceField } from "@/components/admin/roster-source-field";
 import { useRosterConflicts } from "@/components/admin/roster-conflict-dialog";
 import { addTeamRosterMember, updateRosterMemberEntry, type AddRosterMemberFieldErrors, type RosterEntryFieldErrors } from "@/actions/admin-teams";
-import { type ROSTER_ROLES, rosterRolesFor, roleHasLanes } from "@/lib/roster-roles";
+import { type ROSTER_ROLES, lanesForRole, rosterRolesFor, roleHasLanes, roleHasSeveralLanes } from "@/lib/roster-roles";
 import { gameHasLanes } from "@gc-stats/db/game";
 import type { LeagueRole } from "@gc-stats/lol-stats-engine";
 import type { AdminTeamRosterMember } from "@/lib/admin-teams";
@@ -182,7 +182,7 @@ export function TeamRosterMemberDialog({
               invalid={!!errors.role}
               value={form.role}
               options={rosterRolesFor(game).map((r) => ({ value: r, label: t(`role.${r}` as "role.player") }))}
-              onValueChange={(next) => set("role", next as RosterRole)}
+              onValueChange={(next) => setForm((prev) => ({ ...prev, role: next as RosterRole, lanes: lanesForRole(next, prev.lanes) }))}
             />
           </AdminField>
           <AdminField label={t("rosterInactiveSinceLabel")} htmlFor={`${idPrefix}-inactive`} error={err("inactiveSince")}>
@@ -191,7 +191,13 @@ export function TeamRosterMemberDialog({
         </div>
 
         {gameHasLanes(game) && roleHasLanes(form.role) && (
-          <LanePicker lanes={form.lanes} onChange={(lanes) => set("lanes", lanes)} gameLanes={member?.gameLanes} invalid={!!errors.lanes} />
+          <LanePicker
+            lanes={form.lanes}
+            onChange={(lanes) => set("lanes", lanes)}
+            several={roleHasSeveralLanes(form.role)}
+            gameLanes={member?.gameLanes}
+            error={errors.lanes}
+          />
         )}
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

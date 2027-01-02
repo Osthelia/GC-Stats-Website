@@ -3643,6 +3643,7 @@
           "membershipNotFound": "로스터 항목이 더 이상 존재하지 않습니다.",
           "invalidRole": "역할이 더 이상 유효하지 않습니다.",
           "invalidLane": "유효하지 않은 라인이 있습니다.",
+          "severalLanes": "선수는 라인을 하나만 가질 수 있습니다.",
           "logoNotFound": "로고 항목이 더 이상 존재하지 않습니다.",
           "logoOverlap": "이 기간은 기록의 다른 로고와 겹칩니다.",
           "alreadyLinked": "이 선수는 이미 다른 계정에 연동되어 있습니다.",
@@ -4738,6 +4739,9 @@
         "save": "저장",
         "saving": "저장 중…",
         "detailsSaveSuccess": "경기가 업데이트되었습니다.",
+        "scoreSyncFailed": "팀은 저장되었지만 게임에서 점수를 계산하지 못했습니다. 이 경기의 결과를 확인하세요.",
+        "nextMatchStarted": "다음 경기가 이미 시작되어 해당 경기의 팀은 변경되지 않았습니다. 팀이 여전히 올바른지 확인하세요.",
+        "typedScoreIgnored": "입력한 점수는 사용되지 않았습니다. 기록된 게임으로 이 경기의 결과가 이미 결정되었습니다.",
         "detailsError": {
           "required": "필수 항목입니다.",
           "tooLong": "너무 깁니다.",
@@ -5111,10 +5115,8 @@
           "firstPickLockedHint": "가져오기로 설정됩니다 (첫 밴을 한 진영).",
           "firstPick": "퍼스트 픽",
           "phase": {
-            "ban1": "밴 1 단계",
-            "pick1": "픽 1 단계",
-            "ban2": "밴 2 단계",
-            "pick2": "픽 2 단계"
+            "ban": "밴 단계",
+            "pick": "픽 단계"
           },
           "side": {
             "blue": "블루",
@@ -5316,7 +5318,12 @@
           },
           "lineupButton": "출전 명단",
           "resultLocked": "결과가 유지되었습니다. 이후 경기가 이미 시작되어 이 경기의 승자와 점수는 변경되지 않았습니다.",
-          "resultKept": "결과가 유지되었습니다. 기록된 점수를 확인할 만큼 플레이된 맵이 더 이상 없습니다. 이 경기의 결과를 확인하세요."
+          "resultKept": "결과가 유지되었습니다. 기록된 점수를 확인할 만큼 플레이된 맵이 더 이상 없습니다. 이 경기의 결과를 확인하세요.",
+          "draftState": {
+            "none": "드래프트 없음",
+            "unplaced": "배치되지 않은 픽",
+            "set": "드래프트 입력됨"
+          }
         },
         "liquipediaImportButton": "Liquipedia 경기 가져오기",
         "lineup": {
@@ -6737,6 +6744,15 @@
         "organizationNotFound": "단체를 찾을 수 없습니다.",
         "alreadyPartner": "이 소유자는 이미 파트너 액세스가 있습니다. 목록에서 수정하세요."
       }
+    },
+    "duplicateWarning": {
+      "shortNameTitle": "이미 사용 중인 약칭",
+      "shortNameDescription": "약칭 {shortName}을(를) 이미 사용하는 팀:",
+      "handleTitle": "이미 존재하는 핸들",
+      "handleDescription": "핸들 {handle}이(가) 이미 존재합니다. 같은 사람이 아닌지 확인하세요:",
+      "checkFailed": "중복 여부를 확인하지 못해 아무것도 저장되지 않았습니다. 다시 시도하세요.",
+      "confirm": "그래도 저장",
+      "cancel": "취소"
     }
   },
   "dashboard": {
@@ -9538,7 +9554,8 @@
     "UTILITY": "서포터",
     "label": "라인",
     "fromGames": "경기 기준:",
-    "invalid": "다섯 개의 라인만 선택할 수 있습니다."
+    "invalid": "다섯 개의 라인만 선택할 수 있습니다.",
+    "onlyOne": "라인은 하나만 선택할 수 있습니다."
   },
   "liquipediaHub": {
     "title": "Liquipedia",

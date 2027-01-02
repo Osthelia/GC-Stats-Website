@@ -22,11 +22,13 @@ import { AdminConfirmDialog } from "@/components/admin/admin-confirm-dialog";
 import { AdminSectionCard } from "@/components/admin/admin-section-card";
 import { LeagueGameDialog, type LeagueGameEntrant, type LeaguepediaLinkView } from "@/components/admin/league-game-dialog";
 import { deleteLeagueGame } from "@/actions/admin-lol-games";
-import type { AdminLeagueGameRow } from "@/lib/admin-matches";
+import type { AdminLeagueGameRow, LeagueDraftState } from "@/lib/admin-matches";
 import type { LeaguepediaGameOption } from "@/lib/admin-leaguepedia";
 import { useGame } from "@/lib/use-game";
 
 export type MatchGameView = AdminLeagueGameRow & { winnerName: string | null };
+
+const DRAFT_BADGE_VARIANTS: Record<LeagueDraftState, "success" | "warning" | "outline"> = { set: "success", unplaced: "warning", none: "outline" };
 
 type PanelTranslations = ReturnType<typeof useTranslations>;
 
@@ -57,6 +59,7 @@ function GameRow({
       <div className="flex shrink-0 items-center gap-2">
         {game.isForfeit && <span className="text-xs font-semibold text-destructive">{t("forfeit")}</span>}
         <Badge variant={game.isCompleted ? "secondary" : "success"}>{game.isCompleted ? t("finished") : t("notFinished")}</Badge>
+        {!game.isForfeit && <Badge variant={DRAFT_BADGE_VARIANTS[game.draftState]}>{t(`draftState.${game.draftState}`)}</Badge>}
         {!game.isForfeit && (
           <Button variant="outline" size="sm" asChild>
             <Link href={draftHref}>{t("draftButton")}</Link>
