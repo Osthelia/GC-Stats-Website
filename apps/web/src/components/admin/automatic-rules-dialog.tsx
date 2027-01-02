@@ -250,7 +250,9 @@ export function AutomaticRulesDialog({
                                 checked={groups.has(group.id)}
                                 onCheckedChange={(checked) => setGroups((prev) => toggle(prev, [group.id], checked === true))}
                               />
-                              <span className="min-w-0 truncate">{group.name}</span>
+                              <span className="min-w-0 truncate" title={group.name}>
+                                {group.name}
+                              </span>
                             </label>
                           ))}
                         </div>
