@@ -9,7 +9,8 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { entrantReplacements } from "./move-match-entrant-data";
+import { valorantTablesOf } from "@gc-stats/db";
+import { entrantReplacements, moveMatchEntrantData, type MatchSlots } from "./move-match-entrant-data";
 
 describe("entrantReplacements", () => {
   it("replaces the team of the same slot", () => {
@@ -37,5 +38,42 @@ describe("entrantReplacements", () => {
 
   it("leaves the data alone when two recorded teams could be meant", () => {
     expect(entrantReplacements([null, 2], [3, 2], [1, 2, 5])).toEqual([]);
+  });
+});
+
+/** Answers each select with the entrants the table names and keeps the updates. */
+function fakeTx(recorded: Map<unknown, number[]>) {
+  const updates: { table: unknown; values: Record<string, unknown> }[] = [];
+  const select = () => ({ from: (table: unknown) => ({ where: async () => (recorded.get(table) ?? []).map((id) => ({ id })) }) });
+  const tx = {
+    select,
+    selectDistinct: select,
+    update: (table: unknown) => ({ set: (values: Record<string, unknown>) => ({ where: async () => void updates.push({ table, values }) }) }),
+  } as unknown as Parameters<typeof moveMatchEntrantData>[1];
+  return { tx, updates };
+}
+
+describe("moveMatchEntrantData", () => {
+  const { maps, mapPlayerStats } = valorantTablesOf("valorant");
+
+  async function move(before: MatchSlots, after: MatchSlots) {
+    const { tx, updates } = fakeTx(new Map([[mapPlayerStats, [1, 2]]]));
+    const moved = await moveMatchEntrantData("valorant", tx, 1, before, after);
+    return { moved, swapsScores: updates.some((u) => u.table === maps), movesPlayersTo: updates.find((u) => u.table === mapPlayerStats)?.values.entrantId };
+  }
+
+  it("swaps the map scores whenever a remaining team changes slot", async () => {
+    expect(await move([1, 2], [2, 1])).toEqual({ moved: true, swapsScores: true, movesPlayersTo: undefined });
+    expect(await move([1, 2], [2, 3])).toEqual({ moved: true, swapsScores: true, movesPlayersTo: 3 });
+  });
+
+  it("swaps them once when the team is replaced in two saves", async () => {
+    expect(await move([1, 2], [2, null])).toEqual({ moved: true, swapsScores: true, movesPlayersTo: undefined });
+    expect(await move([2, null], [2, 3])).toEqual({ moved: true, swapsScores: false, movesPlayersTo: 3 });
+  });
+
+  it("keeps the scores when the other team stays in its slot, and does nothing when no team changes", async () => {
+    expect(await move([1, 2], [3, 2])).toEqual({ moved: true, swapsScores: false, movesPlayersTo: 3 });
+    expect(await move([1, 2], [1, 2])).toEqual({ moved: false, swapsScores: false, movesPlayersTo: undefined });
   });
 });

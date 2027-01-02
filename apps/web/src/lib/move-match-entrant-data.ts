@@ -44,9 +44,17 @@ export function entrantReplacements(before: MatchSlots, after: MatchSlots, recor
   return replacements;
 }
 
-/** Moves the match's recorded data to its new teams. Returns the replacements made, none when no team was replaced. */
-export async function moveMatchEntrantData(game: GameSlug, tx: Tx, matchId: number, before: MatchSlots, after: MatchSlots): Promise<EntrantReplacement[]> {
-  return gameHasSeriesGames(game) ? moveLeagueData(game, tx, matchId, before, after) : moveValorantData(game, tx, matchId, before, after);
+/** Whether a team that stays in the match went to the other slot. */
+function teamChangedSlot(before: MatchSlots, after: MatchSlots): boolean {
+  return before.some((id, slot) => id !== null && after[slot] !== id && after.includes(id));
+}
+
+/** Moves the match's recorded data to its new teams and slots. Returns whether a team was replaced or changed slot, the result then has to be decided again. */
+export async function moveMatchEntrantData(game: GameSlug, tx: Tx, matchId: number, before: MatchSlots, after: MatchSlots): Promise<boolean> {
+  const replacements = gameHasSeriesGames(game)
+    ? await moveLeagueData(game, tx, matchId, before, after)
+    : await moveValorantData(game, tx, matchId, before, after);
+  return replacements.length > 0 || teamChangedSlot(before, after);
 }
 
 async function moveLeagueData(game: GameSlug, tx: Tx, matchId: number, before: MatchSlots, after: MatchSlots): Promise<EntrantReplacement[]> {
@@ -114,8 +122,8 @@ async function moveValorantData(game: GameSlug, tx: Tx, matchId: number, before:
     }
   }
 
-  const changedSlot = before.some((id, slot) => id !== null && after[slot] !== id && after.includes(id));
-  if (replacements.length > 0 && changedSlot) {
+  // The scores of a map are stored by slot, not by team.
+  if (teamChangedSlot(before, after)) {
     await tx.update(maps).set({ teamAScore: maps.teamBScore, teamBScore: maps.teamAScore }).where(eq(maps.matchId, matchId));
   }
   return replacements;

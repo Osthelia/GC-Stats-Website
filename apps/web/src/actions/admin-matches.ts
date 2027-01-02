@@ -79,7 +79,7 @@ export type MatchDetailsInput = {
   patch: string;
   label: string;
 };
-/** `completed`: the match was decided again from its games, after one of its teams was replaced. */
+/** `completed`: the match was decided again from its games, after one of its teams was replaced or changed slot. */
 export type MatchDetailsResult = { ok: true; completed: boolean } | { ok: false; fieldErrors: MatchDetailsFieldErrors };
 
 export async function updateMatchDetails(game: GameSlug, matchId: number, input: MatchDetailsInput): Promise<MatchDetailsResult> {
@@ -171,9 +171,11 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
     patch: input.patch.trim() || null,
     label: input.label.trim() || null,
   };
-  const replacements = await db.transaction(async (tx) => {
+  const teamsMoved = await db.transaction(async (tx) => {
     await tx.update(matches).set(values).where(eq(matches.id, matchId));
-    const moved = locked ? [] : await moveMatchEntrantData(game, tx, matchId, [existing.entrantAId, existing.entrantBId], [input.entrantAId, input.entrantBId]);
+    const moved = locked
+      ? false
+      : await moveMatchEntrantData(game, tx, matchId, [existing.entrantAId, existing.entrantBId], [input.entrantAId, input.entrantBId]);
     if (reopenedGroupMatch) await syncGroupRecordsFromMatches(game, tx, existing.containerId);
     const changes = diffChanges(existing, values);
     if (Object.keys(changes).length > 0) {
@@ -182,8 +184,8 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
     return moved;
   });
   let completed = false;
-  if (replacements.length > 0) {
-    // The result was dropped with the old team: the games now name the new one and decide it again.
+  if (teamsMoved) {
+    // The result was dropped with the old teams or slots: the games now name the current ones and decide it again.
     await syncMatchScoreFromMaps(game, matchId);
     const [synced] = await db.select({ status: matches.status }).from(matches).where(eq(matches.id, matchId)).limit(1);
     completed = synced?.status === "completed";
