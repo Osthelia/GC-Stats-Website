@@ -26,6 +26,7 @@ import {
 } from "@/components/tournament/bracket-container-label-node";
 import { BracketElbowEdge } from "@/components/tournament/bracket-elbow-edge";
 import { layoutBracket } from "@osthelia/bracket-engine";
+import { spaceOutLanes } from "@/lib/bracket-lane-spacing";
 import { CONTROLS_DARK_STYLE } from "@/lib/bracket-controls-style";
 import { GOLD, RED } from "@/lib/theme-colors";
 import type { PublicBracketMatch, PublicStageContainer } from "@/lib/tournament-bracket-data";
@@ -133,27 +134,26 @@ export function TournamentBracketCanvas({ containers, tbdLabel }: { containers: 
       })),
     );
     const containerOrder = graphContainers.map((c) => String(c.id));
-    const layoutWithRowHeight = (rowHeight: number) =>
-      layoutBracket(layoutMatches, layoutEdges, containerOrder, { columnWidth: COLUMN_WIDTH, rowHeight, laneGap: LANE_GAP });
-    const compactLayout = layoutWithRowHeight(ROW_HEIGHT);
-    // Lanes don't depend on the row height, so they can be read before it is final.
+    const compactLayout = layoutBracket(layoutMatches, layoutEdges, containerOrder, {
+      columnWidth: COLUMN_WIDTH,
+      rowHeight: ROW_HEIGHT,
+      laneGap: LANE_GAP,
+    });
     const matchLane = new Map(layoutMatches.map((m) => [m.id, compactLayout.laneIndexByContainer.get(m.containerId)]));
     const qualifiers = graphContainers.flatMap((c) => c.graph?.qualifiers ?? []);
     // Matches whose winner plays on further along the same lane. A loser dropping to another lane leaves the right side free.
     const continuingMatchIds = new Set(
       layoutEdges.filter((e) => e.fromResult === "winner" && matchLane.get(e.fromMatchId) === matchLane.get(e.toMatchId)).map((e) => e.fromMatchId),
     );
-    // Qualifiers hanging below a match need room in its row, or they cover the match in the next one.
-    const belowCounts = new Map<string, number>();
+    // Qualifiers hanging below a match need room, or they cover the next match in the column.
+    const extraBelow = new Map<string, number>();
     for (const q of qualifiers) {
       const source = String(q.sourceMatchId);
-      if (continuingMatchIds.has(source)) belowCounts.set(source, (belowCounts.get(source) ?? 0) + 1);
+      if (!continuingMatchIds.has(source)) continue;
+      const above = extraBelow.get(source);
+      extraBelow.set(source, (above === undefined ? QUALIFIER_BELOW_GAP : above + QUALIFIER_GAP) + BRACKET_QUALIFIER_NODE_HEIGHT);
     }
-    const maxBelow = Math.max(0, ...belowCounts.values());
-    const layout =
-      maxBelow === 0
-        ? compactLayout
-        : layoutWithRowHeight(ROW_HEIGHT + QUALIFIER_BELOW_GAP + maxBelow * BRACKET_QUALIFIER_NODE_HEIGHT + (maxBelow - 1) * QUALIFIER_GAP);
+    const layout = spaceOutLanes(compactLayout, matchLane, extraBelow, { rowHeight: ROW_HEIGHT, laneGap: LANE_GAP });
     // A match nothing else feeds out of (the bracket's final, or a final
     // decider) — the cross-lane winner connector into it (e.g. Lower bracket
     // champion into the Grand Final) always shows, hover or not: it's the
