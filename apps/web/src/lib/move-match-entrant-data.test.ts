@@ -9,7 +9,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
+import { gameTables, leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
 import { entrantReplacements, moveMatchEntrantData, type MatchSlots } from "./move-match-entrant-data";
 
 describe("entrantReplacements", () => {
@@ -44,13 +44,15 @@ describe("entrantReplacements", () => {
 /** Answers each select with the entrants the table names and keeps the updates. */
 function fakeTx(recorded: Map<unknown, number[]>) {
   const updates: { table: unknown; values: Record<string, unknown> }[] = [];
+  const deletes: unknown[] = [];
   const select = () => ({ from: (table: unknown) => ({ where: async () => (recorded.get(table) ?? []).map((id) => ({ id })) }) });
   const tx = {
     select,
     selectDistinct: select,
     update: (table: unknown) => ({ set: (values: Record<string, unknown>) => ({ where: async () => void updates.push({ table, values }) }) }),
+    delete: (table: unknown) => ({ where: async () => void deletes.push(table) }),
   } as unknown as Parameters<typeof moveMatchEntrantData>[1];
-  return { tx, updates };
+  return { tx, updates, deletes };
 }
 
 describe("moveMatchEntrantData", () => {
@@ -82,6 +84,18 @@ describe("moveMatchEntrantData", () => {
     const league = fakeTx(new Map([[gameDraft, [1, 2]]]));
     await moveMatchEntrantData("lol", league.tx, 1, [null, 2], [3, 2]);
     expect(league.updates.find((u) => u.table === gameDraft)?.values).toEqual({ entrantId: 3 });
+  });
+
+  it("deletes the player streams of a replaced team, and none while no new team comes in", async () => {
+    const { matchPlayerPovs } = gameTables("valorant");
+    const replaced = fakeTx(new Map());
+    await moveMatchEntrantData("valorant", replaced.tx, 1, [null, 2], [3, 2]);
+    expect(replaced.deletes).toEqual([matchPlayerPovs]);
+
+    const swapped = fakeTx(new Map());
+    await moveMatchEntrantData("valorant", swapped.tx, 1, [1, 2], [2, 1]);
+    await moveMatchEntrantData("valorant", swapped.tx, 1, [1, 2], [null, 2]);
+    expect(swapped.deletes).toEqual([]);
   });
 
   it("keeps the scores when the other team stays in its slot, and does nothing when no team changes", async () => {

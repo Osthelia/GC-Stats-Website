@@ -11,12 +11,12 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, eq, inArray, isNotNull } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, notInArray } from "drizzle-orm";
 import type { adminDb } from "@gc-stats/db/client";
-import { leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
+import { gameTables, leagueTablesOf, valorantTablesOf } from "@gc-stats/db";
 import { gameHasSeriesGames, type GameSlug } from "@gc-stats/db/game";
 
-type Tx = Pick<typeof adminDb, "select" | "selectDistinct" | "update">;
+type Tx = Pick<typeof adminDb, "select" | "selectDistinct" | "update" | "delete">;
 
 /** The entrants of a match, slot A then slot B. */
 export type MatchSlots = readonly [number | null, number | null];
@@ -54,7 +54,15 @@ export async function moveMatchEntrantData(game: GameSlug, tx: Tx, matchId: numb
   const replacements = gameHasSeriesGames(game)
     ? await moveLeagueData(game, tx, matchId, before, after)
     : await moveValorantData(game, tx, matchId, before, after);
+  if (after.some((id) => id !== null && !before.includes(id))) await deletePovsOfOtherTeams(game, tx, matchId, after);
   return replacements.length > 0 || teamChangedSlot(before, after);
+}
+
+/** The player streams found for a match belong to the players of its teams, so those of a replaced team go. The scheduled job finds the new team's. */
+async function deletePovsOfOtherTeams(game: GameSlug, tx: Tx, matchId: number, slots: MatchSlots): Promise<void> {
+  const { matchPlayerPovs } = gameTables(game);
+  const entrantIds = slots.filter((id): id is number => id !== null);
+  await tx.delete(matchPlayerPovs).where(and(eq(matchPlayerPovs.matchId, matchId), notInArray(matchPlayerPovs.entrantId, entrantIds)));
 }
 
 async function moveLeagueData(game: GameSlug, tx: Tx, matchId: number, before: MatchSlots, after: MatchSlots): Promise<EntrantReplacement[]> {
