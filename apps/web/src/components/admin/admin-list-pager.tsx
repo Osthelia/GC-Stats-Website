@@ -20,6 +20,7 @@ export function AdminListPager({
   total,
   query,
   pageParam = "page",
+  hash,
 }: {
   pathname: string;
   page: number;
@@ -28,11 +29,13 @@ export function AdminListPager({
   query: Record<string, string>;
   /** Query parameter holding the page, for a page with several pagers. */
   pageParam?: string;
+  /** Id of the element to scroll to after changing page, instead of the top of the page. */
+  hash?: string;
 }) {
   const t = useTranslations("admin.dashboard");
   if (totalPages <= 1) return null;
   const clean = Object.fromEntries(Object.entries(query).filter(([k, v]) => v !== "" && k !== pageParam));
-  const href = (target: number) => ({ pathname, query: { ...clean, [pageParam]: String(target) } });
+  const href = (target: number) => ({ pathname, query: { ...clean, [pageParam]: String(target) }, hash });
 
   return (
     <div className="flex items-center justify-between gap-3 border-t px-4 py-3">
