@@ -9557,7 +9557,8 @@
     "UTILITY": "Suporte",
     "label": "Rotas",
     "fromGames": "Das partidas:",
-    "invalid": "Só é possível selecionar as cinco rotas."
+    "invalid": "Só é possível selecionar as cinco rotas.",
+    "onlyOne": "Só é possível selecionar uma rota."
   },
   "liquipediaHub": {
     "title": "Liquipedia",

@@ -9554,7 +9554,8 @@
     "UTILITY": "Destek",
     "label": "Koridorlar",
     "fromGames": "Maçlardan:",
-    "invalid": "Yalnızca beş koridor seçilebilir."
+    "invalid": "Yalnızca beş koridor seçilebilir.",
+    "onlyOne": "Yalnızca bir koridor seçilebilir."
   },
   "liquipediaHub": {
     "title": "Liquipedia",

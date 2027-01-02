@@ -9539,7 +9539,8 @@
     "UTILITY": "辅助",
     "label": "分路",
     "fromGames": "来自比赛：",
-    "invalid": "只能选择这五条分路。"
+    "invalid": "只能选择这五条分路。",
+    "onlyOne": "只能选择一条分路。"
   },
   "liquipediaHub": {
     "title": "Liquipedia",

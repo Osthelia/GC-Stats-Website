@@ -9558,7 +9558,8 @@
     "UTILITY": "Soporte",
     "label": "Líneas",
     "fromGames": "Según las partidas:",
-    "invalid": "Solo se pueden seleccionar las cinco líneas."
+    "invalid": "Solo se pueden seleccionar las cinco líneas.",
+    "onlyOne": "Solo se puede seleccionar una línea."
   },
   "liquipediaHub": {
     "title": "Liquipedia",

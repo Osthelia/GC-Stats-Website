@@ -20,8 +20,7 @@ import { isValidCountryCode } from "@/lib/countries";
 import { isEmail } from "@/lib/team-requests/contact";
 import { normalizeDiscordValue } from "@/lib/person-social-keys";
 import { isRangeOrderInvalid, openRangeFrom, rangeLower, rangeUpper } from "@/lib/daterange";
-import { isRosterRoleOf } from "@/lib/roster-roles";
-import { areLanes } from "@gc-stats/lol-stats-engine";
+import { isRosterRoleOf, rosterLanesError } from "@/lib/roster-roles";
 import { replaceEntryLanes } from "@/lib/roster-lanes";
 import { logActivity, diffChanges } from "@/lib/activity-log";
 import { logRosterChange } from "@/lib/roster-activity-log";
@@ -424,7 +423,8 @@ export async function addTeamRosterMember(
 
   if (!personId) fieldErrors.person = "required";
   if (!isRosterRoleOf(game, role)) fieldErrors.role = "invalidRole";
-  if (!areLanes(lanes)) fieldErrors.lanes = "invalidLane";
+  const lanesError = rosterLanesError(role, lanes);
+  if (lanesError) fieldErrors.lanes = lanesError;
   if (!DATE_RE.test(from)) fieldErrors.from = "invalidDate";
   if (until && !DATE_RE.test(until)) fieldErrors.until = "invalidDate";
   if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";
@@ -499,7 +499,8 @@ export async function updateRosterMemberEntry(
   const fieldErrors: RosterEntryFieldErrors = {};
 
   if (!isRosterRoleOf(game, role)) fieldErrors.role = "invalidRole";
-  if (!areLanes(lanes)) fieldErrors.lanes = "invalidLane";
+  const lanesError = rosterLanesError(role, lanes);
+  if (lanesError) fieldErrors.lanes = lanesError;
   if (!DATE_RE.test(from)) fieldErrors.from = "invalidDate";
   if (until && !DATE_RE.test(until)) fieldErrors.until = "invalidDate";
   if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";

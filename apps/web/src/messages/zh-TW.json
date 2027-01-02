@@ -9885,7 +9885,8 @@
     "UTILITY": "輔助",
     "label": "分路",
     "fromGames": "來自比賽：",
-    "invalid": "只能選擇這五條分路。"
+    "invalid": "只能選擇這五條分路。",
+    "onlyOne": "只能選擇一條分路。"
   },
   "game": {
     "switcherLabel": "遊戲",

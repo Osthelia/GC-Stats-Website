@@ -9546,7 +9546,8 @@
     "UTILITY": "서포터",
     "label": "라인",
     "fromGames": "경기 기준:",
-    "invalid": "다섯 개의 라인만 선택할 수 있습니다."
+    "invalid": "다섯 개의 라인만 선택할 수 있습니다.",
+    "onlyOne": "라인은 하나만 선택할 수 있습니다."
   },
   "liquipediaHub": {
     "title": "Liquipedia",

@@ -9893,7 +9893,8 @@
     "UTILITY": "Hỗ trợ",
     "label": "Đường",
     "fromGames": "Theo các trận:",
-    "invalid": "Chỉ có thể chọn năm đường."
+    "invalid": "Chỉ có thể chọn năm đường.",
+    "onlyOne": "Chỉ có thể chọn một đường."
   },
   "game": {
     "switcherLabel": "Game",

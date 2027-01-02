@@ -9557,7 +9557,8 @@
     "UTILITY": "Support",
     "label": "Lanes",
     "fromGames": "Aus Spielen:",
-    "invalid": "Es können nur die fünf Lanes ausgewählt werden."
+    "invalid": "Es können nur die fünf Lanes ausgewählt werden.",
+    "onlyOne": "Es kann nur eine Lane ausgewählt werden."
   },
   "liquipediaHub": {
     "title": "Liquipedia",

@@ -9900,7 +9900,8 @@
     "UTILITY": "Support",
     "label": "Lane",
     "fromGames": "Dari game:",
-    "invalid": "Hanya kelima lane yang dapat dipilih."
+    "invalid": "Hanya kelima lane yang dapat dipilih.",
+    "onlyOne": "Hanya satu lane yang dapat dipilih."
   },
   "game": {
     "switcherLabel": "Game",

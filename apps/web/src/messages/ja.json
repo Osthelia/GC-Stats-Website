@@ -9554,7 +9554,8 @@
     "UTILITY": "サポート",
     "label": "レーン",
     "fromGames": "試合から:",
-    "invalid": "選択できるのは5つのレーンのみです。"
+    "invalid": "選択できるのは5つのレーンのみです。",
+    "onlyOne": "選択できるレーンは1つのみです。"
   },
   "liquipediaHub": {
     "title": "Liquipedia",

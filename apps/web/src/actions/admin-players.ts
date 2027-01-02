@@ -22,8 +22,8 @@ import { isValidCountryCode } from "@/lib/countries";
 import { isRangeOrderInvalid, openRangeFrom } from "@/lib/daterange";
 import { closeOpenMemberships } from "@/lib/roster-close";
 import { normalizeRosterSource, validateRosterSource } from "@/lib/roster-source";
-import { isRosterRoleOf } from "@/lib/roster-roles";
-import { areLanes, formatRiotId, isRiotCluster, parseRiotId } from "@gc-stats/lol-stats-engine";
+import { isRosterRoleOf, rosterLanesError } from "@/lib/roster-roles";
+import { formatRiotId, isRiotCluster, parseRiotId } from "@gc-stats/lol-stats-engine";
 import { accountHolder, insertAccount, isAccountTaken } from "@/lib/lol-accounts";
 import { changeEsportsAccounts, findEsportsAccountHeldByOther, listEsportsPuuids } from "@/lib/val-esports-accounts";
 import { getLolAccountByRiotId, relayProblem } from "@/lib/lol-relay-client";
@@ -379,7 +379,8 @@ export async function addPlayerTeamHistoryEntry(
 
   if (!teamId) fieldErrors.team = "required";
   if (!isRosterRoleOf(game, role)) fieldErrors.role = "invalidRole";
-  if (!areLanes(lanes)) fieldErrors.lanes = "invalidLane";
+  const lanesError = rosterLanesError(role, lanes);
+  if (lanesError) fieldErrors.lanes = lanesError;
   if (!DATE_RE.test(from)) fieldErrors.from = "invalidDate";
   if (until && !DATE_RE.test(until)) fieldErrors.until = "invalidDate";
   if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";
@@ -453,7 +454,8 @@ export async function updatePlayerTeamHistoryEntry(
   const fieldErrors: TeamHistoryEntryFieldErrors = {};
 
   if (!isRosterRoleOf(game, role)) fieldErrors.role = "invalidRole";
-  if (!areLanes(lanes)) fieldErrors.lanes = "invalidLane";
+  const lanesError = rosterLanesError(role, lanes);
+  if (lanesError) fieldErrors.lanes = lanesError;
   if (!DATE_RE.test(from)) fieldErrors.from = "invalidDate";
   if (until && !DATE_RE.test(until)) fieldErrors.until = "invalidDate";
   if (!fieldErrors.from && !fieldErrors.until && isRangeOrderInvalid(from, until)) fieldErrors.until = "beforeStart";
