@@ -37,6 +37,7 @@ import { fetchMapData as runFetchMapData } from "@/lib/map-fetch/fetch-map-data"
 import { detectStartingAttacker } from "@/lib/map-fetch/detect-start-side";
 import type { FetchMapError, TeamColorRoster } from "@/lib/map-fetch/types";
 import { syncPlayedMapsFromVeto } from "@/lib/match-veto-maps";
+import { moveMatchEntrantData } from "@/lib/move-match-entrant-data";
 import { parseIsoInstant } from "@/lib/datetime-local";
 import { PATCH_MAX_LENGTH, MAX_NUMBER } from "@/lib/admin-validation";
 import { logActivity, diffChanges, type ActivityChanges, type ActivityLogClient } from "@/lib/activity-log";
@@ -78,7 +79,8 @@ export type MatchDetailsInput = {
   patch: string;
   label: string;
 };
-export type MatchDetailsResult = { ok: true } | { ok: false; fieldErrors: MatchDetailsFieldErrors };
+/** `completed`: the match was decided again from its games, after one of its teams was replaced. */
+export type MatchDetailsResult = { ok: true; completed: boolean } | { ok: false; fieldErrors: MatchDetailsFieldErrors };
 
 export async function updateMatchDetails(game: GameSlug, matchId: number, input: MatchDetailsInput): Promise<MatchDetailsResult> {
   const { matches, entrants, stageContainers, stages, groupEntries } = gameTables(game);
@@ -169,18 +171,27 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
     patch: input.patch.trim() || null,
     label: input.label.trim() || null,
   };
-  await db.transaction(async (tx) => {
+  const replacements = await db.transaction(async (tx) => {
     await tx.update(matches).set(values).where(eq(matches.id, matchId));
+    const moved = locked ? [] : await moveMatchEntrantData(game, tx, matchId, [existing.entrantAId, existing.entrantBId], [input.entrantAId, input.entrantBId]);
     if (reopenedGroupMatch) await syncGroupRecordsFromMatches(game, tx, existing.containerId);
     const changes = diffChanges(existing, values);
     if (Object.keys(changes).length > 0) {
       await logActivity({ game, subject: "match", subjectId: matchId, event: "updated", description: `Updated match #${matchId}`, actorUserId, changes }, tx);
     }
+    return moved;
   });
+  let completed = false;
+  if (replacements.length > 0) {
+    // The result was dropped with the old team: the games now name the new one and decide it again.
+    await syncMatchScoreFromMaps(game, matchId);
+    const [synced] = await db.select({ status: matches.status }).from(matches).where(eq(matches.id, matchId)).limit(1);
+    completed = synced?.status === "completed";
+  }
   updateTag(matchTag(game, matchId));
   if (gameHasDataDragon(game) && values.patch !== null) after(() => ensurePatchCatalog(values.patch));
 
-  return { ok: true };
+  return { ok: true, completed };
 }
 
 export type DeleteMatchResult = { ok: true } | { ok: false; error: "notFound" | "completedLocked" };

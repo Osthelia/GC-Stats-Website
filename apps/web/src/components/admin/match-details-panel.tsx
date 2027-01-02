@@ -109,7 +109,7 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
 
       const scoreAFilled = scoreA.trim() !== "";
       const scoreBFilled = scoreB.trim() !== "";
-      if (!locked && !noEntrantSet && (scoreAFilled || scoreBFilled)) {
+      if (!locked && !detailsResult.completed && !noEntrantSet && (scoreAFilled || scoreBFilled)) {
         if (!scoreAFilled || !scoreBFilled) {
           setResultErrors({ score: "invalid" });
           return;
