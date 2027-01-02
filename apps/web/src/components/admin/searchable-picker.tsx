@@ -3,7 +3,7 @@
  *
  * Searchable dropdown over options that are already loaded, so the filter runs in the browser (the same portaled
  * pattern as OrganizationPicker, without the server search). Arrow keys move through the options, Enter picks one,
- * and Escape or Tab closes the list.
+ * and Escape or Tab closes the list. The list opens upwards when there is no room for it below the select.
  *
  * @copyright Copyright (c) 2026 Osthelia - GC-Stats-Website
  * @license   https://github.com/Osthelia/GC-Stats-Website/blob/main/LICENSE.md Osthelia License v1.0
@@ -19,6 +19,9 @@ import { Input } from "@osthelia/dashboard-ui/components/input";
 import { cn } from "@/lib/utils";
 import { matchesSearchWords, searchWords } from "@/lib/search-words";
 import { useAnchorRect } from "@/hooks/use-anchor-rect";
+
+/** Height of the open list with its search box, in pixels: the most it can take. */
+const LIST_HEIGHT = 320;
 
 export interface SearchablePickerOption {
   id: string;
@@ -65,6 +68,9 @@ export function SearchablePicker({
   const contentRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const rect = useAnchorRect(open, triggerRef);
+
+  const roomBelow = rect ? window.innerHeight - rect.bottom : 0;
+  const opensUp = rect !== null && roomBelow < LIST_HEIGHT && rect.top > roomBelow;
 
   useEffect(() => setMounted(true), []);
 
@@ -172,7 +178,12 @@ export function SearchablePicker({
         createPortal(
           <div
             ref={contentRef}
-            style={{ position: "fixed", top: rect.bottom + 4, left: rect.left, width: Math.max(rect.width, 288) }}
+            style={{
+              position: "fixed",
+              ...(opensUp ? { bottom: window.innerHeight - rect.top + 4 } : { top: rect.bottom + 4 }),
+              left: rect.left,
+              width: Math.max(rect.width, 288),
+            }}
             className="z-50 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-soft-lg"
           >
             <div className="p-1.5">
