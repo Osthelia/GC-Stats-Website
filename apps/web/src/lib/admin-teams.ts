@@ -15,7 +15,8 @@ import { adminDb as db } from "@gc-stats/db/client";
 import { organizations, teamPrivateContacts, gameTables } from "@gc-stats/db";
 import { rangeLower, rangeUpper } from "@/lib/daterange";
 import { typoVariants } from "@/lib/search-typo";
-import { foldedIlike, foldedJsonValuesIlike, qualifiedColumn } from "@/lib/db-search";
+import { pastTeamNameMatches } from "@/lib/team-search";
+import { foldedIlike, foldedIlikeExpr, foldedJsonValuesIlike, qualifiedColumn } from "@/lib/db-search";
 import { gameHasLanes, gameHasVlr, type GameSlug } from "@gc-stats/db/game";
 import { resolveEntryLanes, splitEntryLanes, type EntryLanes } from "@/lib/roster-lanes";
 import { displayRosterRole } from "@/lib/roster-roles";
@@ -80,7 +81,12 @@ export async function listAdminTeams(
   if (q) {
     const numeric = /^\d+$/.test(q);
     const variants = typoVariants(q.toLowerCase());
-    const clauses = variants.flatMap((v) => [foldedIlike(teams.name, v), foldedIlike(teams.shortName, v), foldedJsonValuesIlike(teams.socials, v)]);
+    const clauses = variants.flatMap((v) => [
+      foldedIlike(teams.name, v),
+      foldedIlike(teams.shortName, v),
+      foldedJsonValuesIlike(teams.socials, v),
+      pastTeamNameMatches(game, (name) => foldedIlikeExpr(name, v)),
+    ]);
     if (numeric) {
       const n = Number(q);
       clauses.push(eq(teams.id, n), ...(gameHasVlr(game) ? [eq(teams.vlrId, n)] : []));

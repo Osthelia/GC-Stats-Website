@@ -10,15 +10,21 @@
  * @link      https://github.com/Osthelia/GC-Stats-Website
  */
 
-import { and, eq, ne, or } from "drizzle-orm";
+import { and, eq, ne, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@gc-stats/db/client";
 import { gameTables } from "@gc-stats/db";
 import { searchTermWords } from "@/lib/search-typo";
-import { specialCharFoldedIlike, matchAllWords } from "@/lib/db-search";
+import { specialCharFoldedIlike, matchAllWords, qualifiedColumn } from "@/lib/db-search";
 import { ghostScopeClause, type GhostScope } from "@/lib/ghost-visibility";
 import type { GameSlug } from "@gc-stats/db/game";
 
 export type TeamPickerResult = { id: number; name: string; countryCode: string | null };
+
+/** True when a name of the team's name history (an old name or an alias) matches, for a query whose FROM is the teams table. */
+export function pastTeamNameMatches(game: GameSlug, matches: (name: SQL) => SQL): SQL {
+  const { teams, teamNameHistory } = gameTables(game);
+  return sql`exists (select 1 from ${teamNameHistory} tnh where tnh.team_id = ${qualifiedColumn(teams, "id")} and ${matches(sql`tnh.name`)})`;
+}
 
 /**
  * Typo-tolerant team search backing TeamPicker — numeric input matches
@@ -29,9 +35,16 @@ export type TeamPickerResult = { id: number; name: string; countryCode: string |
  *
  * `excludeId` drops one team from the results (the team merge target picker
  * uses this to hide the source team itself) without needing a separate query
- * function. `ghosts` picks public teams, ghost teams or both.
+ * function. `ghosts` picks public teams, ghost teams or both. `pastNames` also
+ * matches old names and aliases, for the admin pickers.
  */
-export async function searchTeamsQuery(game: GameSlug, query: string, excludeId?: number, ghosts: GhostScope = "exclude"): Promise<TeamPickerResult[]> {
+export async function searchTeamsQuery(
+  game: GameSlug,
+  query: string,
+  excludeId?: number,
+  ghosts: GhostScope = "exclude",
+  pastNames = false,
+): Promise<TeamPickerResult[]> {
   const { teams } = gameTables(game);
   const q = query.trim();
   const excludeClause = and(excludeId !== undefined ? ne(teams.id, excludeId) : undefined, ghostScopeClause(teams.isGhost, ghosts));
@@ -41,7 +54,11 @@ export async function searchTeamsQuery(game: GameSlug, query: string, excludeId?
   }
 
   const numeric = /^\d+$/.test(q);
-  const words = matchAllWords(searchTermWords(q), (v) => [specialCharFoldedIlike(teams.name, v), specialCharFoldedIlike(teams.shortName, v)]);
+  const words = matchAllWords(searchTermWords(q), (v) => [
+    specialCharFoldedIlike(teams.name, v),
+    specialCharFoldedIlike(teams.shortName, v),
+    ...(pastNames ? [pastTeamNameMatches(game, (name) => specialCharFoldedIlike(name, v))] : []),
+  ]);
   const clauses = words ? [words] : [];
   if (numeric) {
     const n = Number(q);

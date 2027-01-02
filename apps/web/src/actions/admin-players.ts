@@ -350,7 +350,7 @@ export async function createPlayer(game: GameSlug, input: CreatePlayerInput): Pr
 /** Typo-tolerant team search backing TeamPicker — mirrors searchPeople above, for the player-side "add team history" picker. Ghost teams are included by default, admins can still place them. */
 export async function searchTeams(game: GameSlug, query: string, ghosts: "include" | "exclude" = "include") {
   await requireActorAccess(game);
-  return searchTeamsQuery(game, query, undefined, ghosts);
+  return searchTeamsQuery(game, query, undefined, ghosts, true);
 }
 
 export type AddTeamHistoryField = "team" | "role" | "lanes" | "from" | "until" | "inactiveSince" | "joinSource" | "leftSource";

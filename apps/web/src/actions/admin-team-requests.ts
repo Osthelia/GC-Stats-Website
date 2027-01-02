@@ -71,7 +71,7 @@ function isUniqueViolation(error: unknown): boolean {
 
 export async function searchRequestTeams(query: string) {
   await requireActorPermission(PERMISSIONS.teamRequestsManage, "valorant");
-  return searchTeamsQuery("valorant", typeof query === "string" ? query.slice(0, 100) : "");
+  return searchTeamsQuery("valorant", typeof query === "string" ? query.slice(0, 100) : "", undefined, "exclude", true);
 }
 
 export async function loadTeamRequestContext(teamId: number): Promise<TeamRequestContext | null> {
