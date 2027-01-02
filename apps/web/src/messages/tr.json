@@ -4748,6 +4748,7 @@
         "saving": "Kaydediliyor…",
         "detailsSaveSuccess": "Maç güncellendi.",
         "scoreSyncFailed": "Takımlar kaydedildi ancak skor oyunlardan hesaplanamadı. Bu maçın sonucunu kontrol edin.",
+        "typedScoreIgnored": "Girdiğiniz skor kullanılmadı: kayıtlı oyunlar bu maçı zaten belirliyor.",
         "detailsError": {
           "required": "Bu alan zorunludur.",
           "tooLong": "Çok uzun.",

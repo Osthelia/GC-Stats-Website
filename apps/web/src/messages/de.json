@@ -4751,6 +4751,7 @@
         "saving": "Speichern…",
         "detailsSaveSuccess": "Match aktualisiert.",
         "scoreSyncFailed": "Die Teams wurden gespeichert, aber der Spielstand konnte nicht aus den Spielen berechnet werden. Prüfe das Ergebnis dieses Matches.",
+        "typedScoreIgnored": "Der eingegebene Spielstand wurde nicht verwendet: Die erfassten Spiele entscheiden dieses Match bereits.",
         "detailsError": {
           "required": "Dieses Feld ist erforderlich.",
           "tooLong": "Zu lang.",

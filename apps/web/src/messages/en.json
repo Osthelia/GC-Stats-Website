@@ -4754,6 +4754,7 @@
         "saving": "Saving…",
         "detailsSaveSuccess": "Match updated.",
         "scoreSyncFailed": "The teams were saved, but the score could not be worked out from the games. Check the result of this match.",
+        "typedScoreIgnored": "The score you entered was not used: the recorded games already decide this match.",
         "detailsError": {
           "required": "This field is required.",
           "tooLong": "Too long.",

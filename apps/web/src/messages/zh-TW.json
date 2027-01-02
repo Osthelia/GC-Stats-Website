@@ -4744,6 +4744,7 @@
         "saving": "儲存中…",
         "detailsSaveSuccess": "比賽已更新。",
         "scoreSyncFailed": "隊伍已儲存，但無法根據對局計算比分。請檢查本場比賽的結果。",
+        "typedScoreIgnored": "未使用您輸入的比分：已記錄的對局已決定本場比賽的結果。",
         "detailsError": {
           "required": "此欄位為必填項。",
           "tooLong": "內容過長。",

@@ -183,7 +183,10 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
       }
 
       router.refresh();
-      toast.success(t("detailsSaveSuccess"));
+      const score = detailsResult.score;
+      const typedIgnored = detailsResult.completed && ((scoreAFilled && Number(scoreA) !== score?.a) || (scoreBFilled && Number(scoreB) !== score?.b));
+      if (typedIgnored) toast.warning(t("typedScoreIgnored"));
+      else toast.success(t("detailsSaveSuccess"));
     });
   }
 
