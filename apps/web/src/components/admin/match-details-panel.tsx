@@ -170,6 +170,10 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
           setResultErrors(resultResult.fieldErrors);
           return;
         }
+      } else if (detailsResult.syncFailed) {
+        router.refresh();
+        toast.warning(t("scoreSyncFailed"));
+        return;
       }
 
       router.refresh();

@@ -4751,6 +4751,7 @@
         "save": "Salva",
         "saving": "Salvataggio…",
         "detailsSaveSuccess": "Match aggiornato.",
+        "scoreSyncFailed": "Le squadre sono state salvate, ma non è stato possibile calcolare il punteggio dalle partite giocate. Controlla il risultato di questo match.",
         "detailsError": {
           "required": "Questo campo è obbligatorio.",
           "tooLong": "Troppo lungo.",

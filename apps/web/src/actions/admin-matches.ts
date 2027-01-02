@@ -79,8 +79,8 @@ export type MatchDetailsInput = {
   patch: string;
   label: string;
 };
-/** `completed`: the match was decided again from its games, after one of its teams was replaced or changed slot. */
-export type MatchDetailsResult = { ok: true; completed: boolean } | { ok: false; fieldErrors: MatchDetailsFieldErrors };
+/** `completed`: the match was decided again from its games, after one of its teams was replaced or changed slot. `syncFailed`: that failed, the match has no result now. */
+export type MatchDetailsResult = { ok: true; completed: boolean; syncFailed: boolean } | { ok: false; fieldErrors: MatchDetailsFieldErrors };
 
 export async function updateMatchDetails(game: GameSlug, matchId: number, input: MatchDetailsInput): Promise<MatchDetailsResult> {
   const { matches, entrants, stageContainers, stages, groupEntries } = gameTables(game);
@@ -184,16 +184,17 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
     return moved;
   });
   let completed = false;
+  let syncFailed = false;
   if (teamsMoved) {
     // The result was dropped with the old teams or slots: the games now name the current ones and decide it again.
-    await syncMatchScoreFromMaps(game, matchId);
+    syncFailed = (await syncMatchScoreFromMaps(game, matchId)) === "syncFailed";
     const [synced] = await db.select({ status: matches.status }).from(matches).where(eq(matches.id, matchId)).limit(1);
     completed = synced?.status === "completed";
   }
   updateTag(matchTag(game, matchId));
   if (gameHasDataDragon(game) && values.patch !== null) after(() => ensurePatchCatalog(values.patch));
 
-  return { ok: true, completed };
+  return { ok: true, completed, syncFailed };
 }
 
 export type DeleteMatchResult = { ok: true } | { ok: false; error: "notFound" | "completedLocked" };
@@ -475,12 +476,12 @@ async function validateMapInput(input: MapInput, currentMapId: number | null): P
 }
 
 /** Keeps the match score in line with its maps after a manual map change; never fails the map save itself. */
-async function syncMatchScoreFromMaps(game: GameSlug, matchId: number): Promise<MatchSyncWarning | undefined> {
+async function syncMatchScoreFromMaps(game: GameSlug, matchId: number): Promise<MatchSyncWarning | "syncFailed" | undefined> {
   try {
     return await maybeAutoCompleteMatchFromMaps(game, matchId);
   } catch (err) {
     console.warn("[admin-matches] match score sync failed for match #%s: %s", matchId, err instanceof Error ? err.message : String(err));
-    return undefined;
+    return "syncFailed";
   }
 }
 

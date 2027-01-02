@@ -4758,6 +4758,7 @@
         "save": "Simpan",
         "saving": "Menyimpan…",
         "detailsSaveSuccess": "Pertandingan diperbarui.",
+        "scoreSyncFailed": "Tim telah disimpan, tetapi skor tidak dapat dihitung dari game. Periksa hasil pertandingan ini.",
         "detailsError": {
           "required": "Kolom ini wajib diisi.",
           "tooLong": "Terlalu panjang.",

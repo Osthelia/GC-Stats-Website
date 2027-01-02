@@ -4739,6 +4739,7 @@
         "save": "저장",
         "saving": "저장 중…",
         "detailsSaveSuccess": "경기가 업데이트되었습니다.",
+        "scoreSyncFailed": "팀은 저장되었지만 게임에서 점수를 계산하지 못했습니다. 이 경기의 결과를 확인하세요.",
         "detailsError": {
           "required": "필수 항목입니다.",
           "tooLong": "너무 깁니다.",

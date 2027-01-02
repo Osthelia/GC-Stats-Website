@@ -4755,6 +4755,7 @@
         "save": "I-save",
         "saving": "Sine-save…",
         "detailsSaveSuccess": "Na-update ang laban.",
+        "scoreSyncFailed": "Na-save ang mga team, pero hindi nakalkula ang score mula sa mga laro. Suriin ang resulta ng match na ito.",
         "detailsError": {
           "required": "Kinakailangan ang field na ito.",
           "tooLong": "Masyadong mahaba.",

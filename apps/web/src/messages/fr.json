@@ -4757,6 +4757,7 @@
         "save": "Enregistrer",
         "saving": "Enregistrement…",
         "detailsSaveSuccess": "Match mis à jour.",
+        "scoreSyncFailed": "Les équipes ont été enregistrées, mais le score n'a pas pu être calculé à partir des parties. Vérifiez le résultat de ce match.",
         "detailsError": {
           "required": "Ce champ est requis.",
           "tooLong": "Trop long.",

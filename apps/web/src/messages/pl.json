@@ -4750,6 +4750,7 @@
         "save": "Zapisz",
         "saving": "Zapisywanie…",
         "detailsSaveSuccess": "Mecz zaktualizowany.",
+        "scoreSyncFailed": "Drużyny zapisano, ale nie udało się obliczyć wyniku na podstawie gier. Sprawdź wynik tego meczu.",
         "detailsError": {
           "required": "To pole jest wymagane.",
           "tooLong": "Za długie.",

@@ -4757,6 +4757,7 @@
         "save": "Guardar",
         "saving": "Guardando…",
         "detailsSaveSuccess": "Partido actualizado.",
+        "scoreSyncFailed": "Los equipos se guardaron, pero no se pudo calcular el marcador a partir de las partidas. Comprueba el resultado de este partido.",
         "detailsError": {
           "required": "Este campo es obligatorio.",
           "tooLong": "Demasiado largo.",

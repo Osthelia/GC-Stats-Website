@@ -4747,6 +4747,7 @@
         "save": "保存",
         "saving": "保存中…",
         "detailsSaveSuccess": "試合を更新しました。",
+        "scoreSyncFailed": "チームは保存されましたが、ゲームからスコアを計算できませんでした。この試合の結果を確認してください。",
         "detailsError": {
           "required": "この項目は必須です。",
           "tooLong": "長すぎます。",
