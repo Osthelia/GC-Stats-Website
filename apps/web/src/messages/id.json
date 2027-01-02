@@ -3658,6 +3658,7 @@
           "membershipNotFound": "Entri roster sudah tidak ada.",
           "invalidRole": "Peran tidak lagi valid.",
           "invalidLane": "Salah satu lane tidak valid.",
+          "severalLanes": "Seorang pemain hanya bisa punya satu lane.",
           "logoNotFound": "Entri logo sudah tidak ada.",
           "logoOverlap": "Periode ini tumpang tindih dengan logo lain dalam riwayat.",
           "alreadyLinked": "Pemain ini sudah tertaut ke akun lain.",
@@ -5131,10 +5132,8 @@
           "firstPickLockedHint": "Ditentukan oleh impor (sisi yang melakukan ban pertama).",
           "firstPick": "First pick",
           "phase": {
-            "ban1": "Fase ban 1",
-            "pick1": "Fase pick 1",
-            "ban2": "Fase ban 2",
-            "pick2": "Fase pick 2"
+            "ban": "Fase ban",
+            "pick": "Fase pick"
           },
           "side": {
             "blue": "Biru",

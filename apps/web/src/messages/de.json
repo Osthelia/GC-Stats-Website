@@ -3654,6 +3654,7 @@
           "membershipNotFound": "Der Roster Eintrag existiert nicht mehr.",
           "invalidRole": "Die Rolle ist nicht mehr gültig.",
           "invalidLane": "Eine Lane ist ungültig.",
+          "severalLanes": "Spieler:innen können nur eine Lane haben.",
           "logoNotFound": "Der Logo Eintrag existiert nicht mehr.",
           "logoOverlap": "Dieser Zeitraum überschneidet sich mit einem anderen Logo im Verlauf.",
           "alreadyLinked": "Diese:r Spieler:in ist bereits mit einem anderen Konto verknüpft.",
@@ -5122,10 +5123,8 @@
           "firstPickLockedHint": "Wird durch den Import festgelegt (die Seite mit dem ersten Ban).",
           "firstPick": "First Pick",
           "phase": {
-            "ban1": "Ban-Phase 1",
-            "pick1": "Pick-Phase 1",
-            "ban2": "Ban-Phase 2",
-            "pick2": "Pick-Phase 2"
+            "ban": "Ban-Phase",
+            "pick": "Pick-Phase"
           },
           "side": {
             "blue": "Blue",

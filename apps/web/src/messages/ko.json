@@ -3643,6 +3643,7 @@
           "membershipNotFound": "로스터 항목이 더 이상 존재하지 않습니다.",
           "invalidRole": "역할이 더 이상 유효하지 않습니다.",
           "invalidLane": "유효하지 않은 라인이 있습니다.",
+          "severalLanes": "선수는 라인을 하나만 가질 수 있습니다.",
           "logoNotFound": "로고 항목이 더 이상 존재하지 않습니다.",
           "logoOverlap": "이 기간은 기록의 다른 로고와 겹칩니다.",
           "alreadyLinked": "이 선수는 이미 다른 계정에 연동되어 있습니다.",
@@ -5111,10 +5112,8 @@
           "firstPickLockedHint": "가져오기로 설정됩니다 (첫 밴을 한 진영).",
           "firstPick": "퍼스트 픽",
           "phase": {
-            "ban1": "밴 1 단계",
-            "pick1": "픽 1 단계",
-            "ban2": "밴 2 단계",
-            "pick2": "픽 2 단계"
+            "ban": "밴 단계",
+            "pick": "픽 단계"
           },
           "side": {
             "blue": "블루",

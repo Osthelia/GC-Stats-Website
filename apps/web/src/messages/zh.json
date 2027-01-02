@@ -3636,6 +3636,7 @@
           "membershipNotFound": "该名单记录已不存在。",
           "invalidRole": "该角色已不再有效。",
           "invalidLane": "有一条分路无效。",
+          "severalLanes": "选手只能有一条分路。",
           "logoNotFound": "该商标记录已不存在。",
           "logoOverlap": "该时间段与历史记录中的另一个标志重叠。",
           "alreadyLinked": "该选手已绑定至另一个账户。",
@@ -5104,10 +5105,8 @@
           "firstPickLockedHint": "由导入设置（进行第一次禁用的一方）。",
           "firstPick": "先选",
           "phase": {
-            "ban1": "禁用阶段 1",
-            "pick1": "选用阶段 1",
-            "ban2": "禁用阶段 2",
-            "pick2": "选用阶段 2"
+            "ban": "禁用阶段",
+            "pick": "选用阶段"
           },
           "side": {
             "blue": "蓝方",

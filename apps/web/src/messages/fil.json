@@ -3655,6 +3655,7 @@
           "membershipNotFound": "Wala na ang entry ng roster.",
           "invalidRole": "Hindi na wasto ang tungkulin.",
           "invalidLane": "May lane na hindi wasto.",
+          "severalLanes": "Isang lane lang ang puwede sa isang player.",
           "logoNotFound": "Wala na ang entry ng logo.",
           "logoOverlap": "Nagsasapawan ang panahong ito sa isa pang logo sa kasaysayan.",
           "alreadyLinked": "Naka-link na ang manlalarong ito sa ibang account.",
@@ -5128,10 +5129,8 @@
           "firstPickLockedHint": "Itinakda ng import (ang side na gumawa ng unang ban).",
           "firstPick": "Unang pick",
           "phase": {
-            "ban1": "Ban phase 1",
-            "pick1": "Pick phase 1",
-            "ban2": "Ban phase 2",
-            "pick2": "Pick phase 2"
+            "ban": "Ban phase",
+            "pick": "Pick phase"
           },
           "side": {
             "blue": "Blue",

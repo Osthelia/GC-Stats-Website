@@ -3643,6 +3643,7 @@
           "membershipNotFound": "該名單記錄已不存在。",
           "invalidRole": "該角色已不再有效。",
           "invalidLane": "有一條分路無效。",
+          "severalLanes": "選手只能有一條分路。",
           "logoNotFound": "該商標記錄已不存在。",
           "logoOverlap": "此期間與歷史紀錄中的另一個標誌重疊。",
           "alreadyLinked": "該選手已綁定至另一個帳戶。",
@@ -5116,10 +5117,8 @@
           "firstPickLockedHint": "由匯入決定（先進行第一次禁用的一方）。",
           "firstPick": "先選",
           "phase": {
-            "ban1": "第 1 輪禁用",
-            "pick1": "第 1 輪選用",
-            "ban2": "第 2 輪禁用",
-            "pick2": "第 2 輪選用"
+            "ban": "禁用階段",
+            "pick": "選用階段"
           },
           "side": {
             "blue": "藍",

@@ -3654,6 +3654,7 @@
           "membershipNotFound": "Wpis w składzie już nie istnieje.",
           "invalidRole": "Rola nie jest już prawidłowa.",
           "invalidLane": "Jedna z linii jest nieprawidłowa.",
+          "severalLanes": "Zawodniczka może mieć tylko jedną linię.",
           "logoNotFound": "Wpis logo już nie istnieje.",
           "logoOverlap": "Ten okres nakłada się na inne logo w historii.",
           "alreadyLinked": "Ta zawodniczka jest już powiązana z innym kontem.",
@@ -5122,10 +5123,8 @@
           "firstPickLockedHint": "Ustawia import (strona, która wykonała pierwszy ban).",
           "firstPick": "Pierwszy pick",
           "phase": {
-            "ban1": "Faza banów 1",
-            "pick1": "Faza picków 1",
-            "ban2": "Faza banów 2",
-            "pick2": "Faza picków 2"
+            "ban": "Faza banów",
+            "pick": "Faza picków"
           },
           "side": {
             "blue": "Niebieska",

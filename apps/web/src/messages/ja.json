@@ -3651,6 +3651,7 @@
           "membershipNotFound": "このロスター項目はすでに存在しません。",
           "invalidRole": "このロールはすでに無効です。",
           "invalidLane": "無効なレーンがあります。",
+          "severalLanes": "選手のレーンは1つのみです。",
           "logoNotFound": "このロゴ項目はすでに存在しません。",
           "logoOverlap": "この期間は履歴内の別のロゴと重複しています。",
           "alreadyLinked": "この選手はすでに別のアカウントに連携されています。",
@@ -5119,10 +5120,8 @@
           "firstPickLockedHint": "インポートで設定されます（最初のBANを行ったサイド）。",
           "firstPick": "ファーストピック",
           "phase": {
-            "ban1": "BAN フェーズ 1",
-            "pick1": "PICK フェーズ 1",
-            "ban2": "BAN フェーズ 2",
-            "pick2": "PICK フェーズ 2"
+            "ban": "BAN フェーズ",
+            "pick": "PICK フェーズ"
           },
           "side": {
             "blue": "ブルー",

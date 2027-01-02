@@ -3651,6 +3651,7 @@
           "membershipNotFound": "La voce del roster non esiste più.",
           "invalidRole": "Il ruolo non è più valido.",
           "invalidLane": "Una lane non è valida.",
+          "severalLanes": "Una giocatrice può avere una sola lane.",
           "logoNotFound": "La voce del logo non esiste più.",
           "logoOverlap": "Questo periodo si sovrappone a un altro logo dello storico.",
           "alreadyLinked": "Questa giocatrice è già collegata a un altro account.",
@@ -5123,10 +5124,8 @@
           "firstPickLockedHint": "Impostato dall'import (il lato che ha fatto il primo ban).",
           "firstPick": "Primo pick",
           "phase": {
-            "ban1": "Fase di ban 1",
-            "pick1": "Fase di pick 1",
-            "ban2": "Fase di ban 2",
-            "pick2": "Fase di pick 2"
+            "ban": "Fase di ban",
+            "pick": "Fase di pick"
           },
           "side": {
             "blue": "Blu",

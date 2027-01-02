@@ -3655,6 +3655,7 @@
           "membershipNotFound": "Cette entrée de roster n'existe plus.",
           "invalidRole": "Ce rôle n'est plus valide.",
           "invalidLane": "Une lane n'est pas valide.",
+          "severalLanes": "Le rôle joueur·se ne peut avoir qu'une seule lane.",
           "logoNotFound": "Cette entrée de logo n'existe plus.",
           "logoOverlap": "Cette période chevauche un autre logo de l'historique.",
           "alreadyLinked": "Ce joueur est déjà lié à un autre compte.",
@@ -5129,10 +5130,8 @@
           "firstPickLockedHint": "Défini par l'import (le camp qui a fait le premier ban).",
           "firstPick": "Premier pick",
           "phase": {
-            "ban1": "Phase de bans 1",
-            "pick1": "Phase de picks 1",
-            "ban2": "Phase de bans 2",
-            "pick2": "Phase de picks 2"
+            "ban": "Phase de bans",
+            "pick": "Phase de picks"
           },
           "side": {
             "blue": "Bleu",

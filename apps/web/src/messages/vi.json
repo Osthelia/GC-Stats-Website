@@ -3651,6 +3651,7 @@
           "membershipNotFound": "Mục đội hình không còn tồn tại.",
           "invalidRole": "Vai trò không còn hợp lệ.",
           "invalidLane": "Có một đường không hợp lệ.",
+          "severalLanes": "Tuyển thủ chỉ có thể có một đường.",
           "logoNotFound": "Mục logo không còn tồn tại.",
           "logoOverlap": "Khoảng thời gian này trùng với một logo khác trong lịch sử.",
           "alreadyLinked": "Tuyển thủ này đã được liên kết với một tài khoản khác.",
@@ -5124,10 +5125,8 @@
           "firstPickLockedHint": "Do bản nhập quyết định (bên đã cấm tướng đầu tiên).",
           "firstPick": "Chọn trước",
           "phase": {
-            "ban1": "Giai đoạn cấm 1",
-            "pick1": "Giai đoạn chọn 1",
-            "ban2": "Giai đoạn cấm 2",
-            "pick2": "Giai đoạn chọn 2"
+            "ban": "Giai đoạn cấm",
+            "pick": "Giai đoạn chọn"
           },
           "side": {
             "blue": "Xanh",

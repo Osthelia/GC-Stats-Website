@@ -3651,6 +3651,7 @@
           "membershipNotFound": "Kadro kaydı artık mevcut değil.",
           "invalidRole": "Rol artık geçerli değil.",
           "invalidLane": "Koridorlardan biri geçerli değil.",
+          "severalLanes": "Bir oyuncunun yalnızca bir koridoru olabilir.",
           "logoNotFound": "Logo kaydı artık mevcut değil.",
           "logoOverlap": "Bu dönem geçmişteki başka bir logoyla çakışıyor.",
           "alreadyLinked": "Bu oyuncu zaten başka bir hesaba bağlı.",
@@ -5119,10 +5120,8 @@
           "firstPickLockedHint": "İçe aktarma tarafından belirlenir (ilk ban'ı yapan taraf).",
           "firstPick": "İlk pick",
           "phase": {
-            "ban1": "Ban aşaması 1",
-            "pick1": "Pick aşaması 1",
-            "ban2": "Ban aşaması 2",
-            "pick2": "Pick aşaması 2"
+            "ban": "Ban aşaması",
+            "pick": "Pick aşaması"
           },
           "side": {
             "blue": "Mavi",
