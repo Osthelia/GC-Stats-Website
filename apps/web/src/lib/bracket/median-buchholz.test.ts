@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { HeadToHeadRecord } from "@osthelia/bracket-engine";
-import { buchholzMedianOf } from "./median-buchholz";
+import { buchholzMedianOf, buchholzOf } from "./median-buchholz";
 
 const met = (wins: number, losses: number): HeadToHeadRecord => ({ wins, losses, mapDiff: 0, roundDiff: 0 });
 
@@ -75,5 +75,26 @@ describe("buchholzMedianOf with half wins", () => {
     ]);
     // 4 + 1.5 + 0 + 1 without the 4 and the 0.
     expect(buchholzMedianOf(meetings, (id) => wins[id] ?? 0)).toBe(250);
+  });
+});
+
+describe("buchholzOf", () => {
+  const wins: Record<number, number> = { 1: 4, 2: 1.5, 3: 0, 4: 1 };
+  const winsOf = (id: number) => wins[id] ?? 0;
+  const meetings = new Map([
+    ["1", met(1, 1)],
+    ["2", met(1, 0)],
+    ["3", met(1, 0)],
+    ["4", met(1, 0)],
+  ]);
+
+  it("adds every opponent's wins in hundredths, a rematch once per match", () => {
+    // 4 + 4 + 1.5 + 0 + 1.
+    expect(buchholzOf(meetings, winsOf)).toBe(1050);
+  });
+
+  it("leaves out an opponent that is not counted, and is 0 without any", () => {
+    expect(buchholzOf(meetings, winsOf, (id) => id !== 1)).toBe(250);
+    expect(buchholzOf(undefined, winsOf)).toBe(0);
   });
 });
