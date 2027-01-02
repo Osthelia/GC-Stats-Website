@@ -23,12 +23,12 @@ import { openRangeFrom, closeRange, utcDayBound, utcDayPeriod } from "@/lib/date
 import { closeOpenMemberships } from "@/lib/roster-close";
 import { ROSTER_SOURCE_TEXTS, normalizeRosterSource, validateRosterSource } from "@/lib/roster-source";
 import { isRosterRoleOf, roleHasLanes, rosterLanesError } from "@/lib/roster-roles";
-import { replaceEntryLanes } from "@/lib/roster-lanes";
+import { getStoredLanes, replaceEntryLanes } from "@/lib/roster-lanes";
 import { notify, type NotificationType } from "@/lib/notify";
 import { logActivity } from "@/lib/activity-log";
 import { ensureGameProfile, personExists, updatePersonIdentity, updatePersonProfile, setPersonUser } from "@/lib/person-service";
 import { managesAGameOfPerson } from "@/lib/person-identity-access";
-import type { GameSlug } from "@gc-stats/db/game";
+import { gameHasLanes, type GameSlug } from "@gc-stats/db/game";
 
 type ItemStatus = "approved" | "rejected" | "failed";
 export type ResolveItemResult = { ok: true; status: ItemStatus; applyError: string | null } | { ok: false; error: string };
@@ -228,7 +228,9 @@ async function applyChangeRequestItem(
       lanes?: string[];
     };
     if (!isRosterRoleOf(game, v.role)) throw new Error("invalidRole");
-    const lanesError = v.lanes && rosterLanesError(v.role, v.lanes);
+    // A request without lanes (sent before they existed) keeps the saved ones, so the new role has to allow those.
+    const lanes = v.lanes ?? (gameHasLanes(game) ? (await getStoredLanes([v.membershipId])).get(v.membershipId) : undefined);
+    const lanesError = lanes && rosterLanesError(v.role, lanes);
     if (lanesError) throw new Error(lanesError);
     if (validateRosterSource(v.joinSource, "join", { allowSelfDeclared: true }) || validateRosterSource(v.leftSource, "left", { allowSelfDeclared: true }))
       throw new Error("invalidSource");
