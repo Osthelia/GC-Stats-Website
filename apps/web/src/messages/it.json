@@ -5328,7 +5328,12 @@
           },
           "lineupButton": "Formazione",
           "resultLocked": "Risultato mantenuto: le partite successive sono già iniziate, quindi il vincitore e il punteggio di questa partita non sono stati modificati.",
-          "resultKept": "Risultato mantenuto: non ci sono più abbastanza mappe giocate per confermare il punteggio registrato. Controlla il risultato di questa partita."
+          "resultKept": "Risultato mantenuto: non ci sono più abbastanza mappe giocate per confermare il punteggio registrato. Controlla il risultato di questa partita.",
+          "draftState": {
+            "none": "Nessun draft",
+            "unplaced": "Pick non assegnati",
+            "set": "Draft inserito"
+          }
         },
         "liquipediaImportButton": "Importa partita da Liquipedia",
         "lineup": {

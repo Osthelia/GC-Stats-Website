@@ -5327,7 +5327,12 @@
           },
           "lineupButton": "Aufstellung",
           "resultLocked": "Ergebnis beibehalten: Spätere Matches haben bereits begonnen, daher wurden Sieger und Ergebnis dieses Matches nicht geändert.",
-          "resultKept": "Ergebnis beibehalten: Es gibt nicht mehr genug gespielte Maps, um den erfassten Spielstand zu bestätigen. Prüfe das Ergebnis dieses Matches."
+          "resultKept": "Ergebnis beibehalten: Es gibt nicht mehr genug gespielte Maps, um den erfassten Spielstand zu bestätigen. Prüfe das Ergebnis dieses Matches.",
+          "draftState": {
+            "none": "Kein Draft",
+            "unplaced": "Picks nicht zugeordnet",
+            "set": "Draft eingetragen"
+          }
         },
         "liquipediaImportButton": "Liquipedia Match Import",
         "lineup": {

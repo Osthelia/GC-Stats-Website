@@ -5336,7 +5336,12 @@
           },
           "lineupButton": "Lineup",
           "resultLocked": "Hasil dipertahankan: pertandingan berikutnya sudah dimulai, jadi pemenang dan skor pertandingan ini tidak diubah.",
-          "resultKept": "Hasil dipertahankan: jumlah map yang dimainkan tidak lagi cukup untuk mengonfirmasi skor yang tercatat. Periksa hasil pertandingan ini."
+          "resultKept": "Hasil dipertahankan: jumlah map yang dimainkan tidak lagi cukup untuk mengonfirmasi skor yang tercatat. Periksa hasil pertandingan ini.",
+          "draftState": {
+            "none": "Tidak ada draft",
+            "unplaced": "Pick belum ditempatkan",
+            "set": "Draft terisi"
+          }
         },
         "lineup": {
           "metaTitle": "Lineup",

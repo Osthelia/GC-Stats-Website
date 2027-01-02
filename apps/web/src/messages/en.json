@@ -5330,7 +5330,12 @@
           },
           "lineupButton": "Lineup",
           "resultLocked": "Result kept: later matches have already started, so the winner and score of this match were not changed.",
-          "resultKept": "Result kept: there are no longer enough played maps to confirm the recorded score. Check the result of this match."
+          "resultKept": "Result kept: there are no longer enough played maps to confirm the recorded score. Check the result of this match.",
+          "draftState": {
+            "none": "No draft",
+            "unplaced": "Picks not placed",
+            "set": "Draft entered"
+          }
         },
         "liquipediaImportButton": "Liquipedia Match Import",
         "lineup": {

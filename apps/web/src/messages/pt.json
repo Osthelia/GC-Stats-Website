@@ -5327,7 +5327,12 @@
           },
           "lineupButton": "Alinhamento",
           "resultLocked": "Resultado mantido: as partidas seguintes já começaram, por isso o vencedor e o placar desta partida não foram alterados.",
-          "resultKept": "Resultado mantido: já não há mapas jogados suficientes para confirmar o placar registado. Verifique o resultado desta partida."
+          "resultKept": "Resultado mantido: já não há mapas jogados suficientes para confirmar o placar registado. Verifique o resultado desta partida.",
+          "draftState": {
+            "none": "Sem draft",
+            "unplaced": "Picks não posicionados",
+            "set": "Draft preenchido"
+          }
         },
         "liquipediaImportButton": "Importar partida da Liquipedia",
         "lineup": {

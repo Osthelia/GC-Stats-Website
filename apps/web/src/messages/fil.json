@@ -5333,7 +5333,12 @@
           },
           "lineupButton": "Lineup",
           "resultLocked": "Napanatili ang resulta: nagsimula na ang mga susunod na laban, kaya hindi binago ang nanalo at iskor ng laban na ito.",
-          "resultKept": "Pinanatili ang resulta: kulang na ang mga nalarong mapa para makumpirma ang naitalang score. Suriin ang resulta ng match na ito."
+          "resultKept": "Pinanatili ang resulta: kulang na ang mga nalarong mapa para makumpirma ang naitalang score. Suriin ang resulta ng match na ito.",
+          "draftState": {
+            "none": "Walang draft",
+            "unplaced": "Hindi pa nailagay ang mga pick",
+            "set": "Nailagay na ang draft"
+          }
         },
         "lineup": {
           "metaTitle": "Lineup",

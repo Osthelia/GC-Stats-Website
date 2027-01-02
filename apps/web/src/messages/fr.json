@@ -5334,7 +5334,12 @@
           },
           "lineupButton": "Composition",
           "resultLocked": "Résultat conservé : des matchs suivants ont déjà commencé, le vainqueur et le score de ce match n'ont pas été modifiés.",
-          "resultKept": "Résultat conservé : il n'y a plus assez de maps jouées pour confirmer le score enregistré. Vérifiez le résultat de ce match."
+          "resultKept": "Résultat conservé : il n'y a plus assez de maps jouées pour confirmer le score enregistré. Vérifiez le résultat de ce match.",
+          "draftState": {
+            "none": "Pas de draft",
+            "unplaced": "Picks non placés",
+            "set": "Draft saisie"
+          }
         },
         "liquipediaImportButton": "Import de match Liquipedia",
         "lineup": {

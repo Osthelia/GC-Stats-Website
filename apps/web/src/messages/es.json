@@ -5334,7 +5334,12 @@
           },
           "lineupButton": "Alineación",
           "resultLocked": "Resultado conservado: los partidos siguientes ya han comenzado, así que el ganador y el marcador de este partido no se han modificado.",
-          "resultKept": "Resultado conservado: ya no hay suficientes mapas jugados para confirmar el marcador registrado. Comprueba el resultado de este partido."
+          "resultKept": "Resultado conservado: ya no hay suficientes mapas jugados para confirmar el marcador registrado. Comprueba el resultado de este partido.",
+          "draftState": {
+            "none": "Sin selección",
+            "unplaced": "Picks sin colocar",
+            "set": "Selección introducida"
+          }
         },
         "liquipediaImportButton": "Importar partido de Liquipedia",
         "lineup": {

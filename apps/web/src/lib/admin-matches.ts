@@ -14,6 +14,7 @@ import { cache } from "react";
 import { and, asc, desc, eq, inArray, lt, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { adminDb as db } from "@gc-stats/db/client";
+import { qualifiedColumn } from "@/lib/db-search";
 import { compareMatchPlayers } from "@/lib/match-player-order";
 import { gameTables, leagueTablesOf, valorantTables, valorantTablesOf } from "@gc-stats/db";
 import type { GameSlug } from "@gc-stats/db/game";
@@ -177,6 +178,9 @@ export async function listMatchMaps(matchId: number): Promise<AdminMapRow[]> {
     .orderBy(asc(maps.order), asc(maps.id));
 }
 
+/** "unplaced": the champions are known (from an import), but some picks have no place in the draft order yet. */
+export type LeagueDraftState = "none" | "unplaced" | "set";
+
 export type AdminLeagueGameRow = {
   id: number;
   order: number;
@@ -189,11 +193,13 @@ export type AdminLeagueGameRow = {
   note: string | null;
   /** A re-import found champions in the import that the saved draft does not have. */
   draftImportDiffers: boolean;
+  draftState: LeagueDraftState;
 };
 
 /** The games of a LoL series, in order, for the admin match page. */
 export async function listLeagueMatchGames(matchId: number): Promise<AdminLeagueGameRow[]> {
-  const { games } = leagueTablesOf("lol");
+  const { games, gameDraft } = leagueTablesOf("lol");
+  const gameId = qualifiedColumn(games, "id");
   return db
     .select({
       id: games.id,
@@ -205,6 +211,11 @@ export async function listLeagueMatchGames(matchId: number): Promise<AdminLeague
       source: games.source,
       note: games.note,
       draftImportDiffers: games.draftImportDiffers,
+      draftState: sql<LeagueDraftState>`case
+        when not exists (select 1 from ${gameDraft} gd where gd.game_id = ${gameId}) then 'none'
+        when exists (select 1 from ${gameDraft} gd where gd.game_id = ${gameId} and gd.type = 'pick' and gd."order" is null) then 'unplaced'
+        else 'set'
+      end`,
     })
     .from(games)
     .where(eq(games.matchId, matchId))

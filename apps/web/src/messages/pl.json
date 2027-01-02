@@ -5327,7 +5327,12 @@
           },
           "lineupButton": "Ustawienie",
           "resultLocked": "Wynik zachowany: kolejne mecze już się rozpoczęły, więc zwycięzca i wynik tego meczu nie zostały zmienione.",
-          "resultKept": "Wynik zachowany: nie ma już wystarczającej liczby rozegranych map, aby potwierdzić zapisany rezultat. Sprawdź wynik tego meczu."
+          "resultKept": "Wynik zachowany: nie ma już wystarczającej liczby rozegranych map, aby potwierdzić zapisany rezultat. Sprawdź wynik tego meczu.",
+          "draftState": {
+            "none": "Brak draftu",
+            "unplaced": "Nieprzypisane picki",
+            "set": "Draft wpisany"
+          }
         },
         "liquipediaImportButton": "Import meczu z Liquipedii",
         "lineup": {

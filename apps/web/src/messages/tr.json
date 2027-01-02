@@ -5324,7 +5324,12 @@
           },
           "lineupButton": "Kadro dizilişi",
           "resultLocked": "Sonuç korundu: sonraki maçlar çoktan başladığı için bu maçın kazananı ve skoru değiştirilmedi.",
-          "resultKept": "Sonuç korundu: kayıtlı skoru doğrulayacak kadar oynanmış harita kalmadı. Bu maçın sonucunu kontrol edin."
+          "resultKept": "Sonuç korundu: kayıtlı skoru doğrulayacak kadar oynanmış harita kalmadı. Bu maçın sonucunu kontrol edin.",
+          "draftState": {
+            "none": "Draft yok",
+            "unplaced": "Yerleştirilmemiş seçimler",
+            "set": "Draft girildi"
+          }
         },
         "liquipediaImportButton": "Liquipedia maç içe aktarma",
         "lineup": {

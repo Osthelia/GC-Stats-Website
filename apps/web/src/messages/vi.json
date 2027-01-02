@@ -5329,7 +5329,12 @@
           },
           "lineupButton": "Đội hình ra sân",
           "resultLocked": "Kết quả được giữ nguyên: các trận tiếp theo đã bắt đầu nên đội thắng và tỷ số của trận này không thay đổi.",
-          "resultKept": "Đã giữ nguyên kết quả: không còn đủ bản đồ đã đấu để xác nhận tỷ số đã ghi. Hãy kiểm tra kết quả trận đấu này."
+          "resultKept": "Đã giữ nguyên kết quả: không còn đủ bản đồ đã đấu để xác nhận tỷ số đã ghi. Hãy kiểm tra kết quả trận đấu này.",
+          "draftState": {
+            "none": "Chưa có draft",
+            "unplaced": "Lượt chọn chưa xếp",
+            "set": "Đã nhập draft"
+          }
         },
         "lineup": {
           "metaTitle": "Đội hình ra sân",
