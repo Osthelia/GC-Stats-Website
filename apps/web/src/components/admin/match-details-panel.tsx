@@ -107,6 +107,12 @@ export function MatchForm({ match, entrants, canManage }: { match: AdminMatchDet
         return;
       }
 
+      // Changing a team emptied the fields, but its games can give the same score as before. The form is not built again then.
+      if (detailsResult.score && scoreA.trim() === "" && scoreB.trim() === "") {
+        setScoreA(detailsResult.score.a !== null ? String(detailsResult.score.a) : "");
+        setScoreB(detailsResult.score.b !== null ? String(detailsResult.score.b) : "");
+      }
+
       const scoreAFilled = scoreA.trim() !== "";
       const scoreBFilled = scoreB.trim() !== "";
       if (!locked && !detailsResult.completed && !noEntrantSet && (scoreAFilled || scoreBFilled)) {

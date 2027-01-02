@@ -79,8 +79,11 @@ export type MatchDetailsInput = {
   patch: string;
   label: string;
 };
-/** `completed`: the match was decided again from its games, after one of its teams was replaced or changed slot. `syncFailed`: that failed, the match has no result now. */
-export type MatchDetailsResult = { ok: true; completed: boolean; syncFailed: boolean } | { ok: false; fieldErrors: MatchDetailsFieldErrors };
+/** `completed`: the match was decided again from its games, after one of its teams was replaced or changed slot. `syncFailed`: that failed, the match has no result now.
+ * `score`: the score after that, null when the teams did not change. */
+export type MatchDetailsResult =
+  | { ok: true; completed: boolean; syncFailed: boolean; score: { a: number | null; b: number | null } | null }
+  | { ok: false; fieldErrors: MatchDetailsFieldErrors };
 
 export async function updateMatchDetails(game: GameSlug, matchId: number, input: MatchDetailsInput): Promise<MatchDetailsResult> {
   const { matches, entrants, stageContainers, stages, groupEntries } = gameTables(game);
@@ -185,16 +188,22 @@ export async function updateMatchDetails(game: GameSlug, matchId: number, input:
   });
   let completed = false;
   let syncFailed = false;
+  let score: { a: number | null; b: number | null } | null = null;
   if (teamsMoved) {
     // The result was dropped with the old teams or slots: the games now name the current ones and decide it again.
     syncFailed = (await syncMatchScoreFromMaps(game, matchId)) === "syncFailed";
-    const [synced] = await db.select({ status: matches.status }).from(matches).where(eq(matches.id, matchId)).limit(1);
+    const [synced] = await db
+      .select({ status: matches.status, scoreA: matches.scoreA, scoreB: matches.scoreB })
+      .from(matches)
+      .where(eq(matches.id, matchId))
+      .limit(1);
     completed = synced?.status === "completed";
+    if (synced) score = { a: synced.scoreA, b: synced.scoreB };
   }
   updateTag(matchTag(game, matchId));
   if (gameHasDataDragon(game) && values.patch !== null) after(() => ensurePatchCatalog(values.patch));
 
-  return { ok: true, completed, syncFailed };
+  return { ok: true, completed, syncFailed, score };
 }
 
 export type DeleteMatchResult = { ok: true } | { ok: false; error: "notFound" | "completedLocked" };
